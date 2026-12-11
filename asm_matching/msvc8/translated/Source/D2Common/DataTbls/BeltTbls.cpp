@@ -103,7 +103,7 @@ void __stdcall FreeBeltsTxt() {
 
 // nIndex in EAX: returns &pTxtBelts[nIndex]; halts (BeltTbls.cpp line 121, sgptBeltInitStats) when the table is not loaded and (line 122) when the result is NULL.
 // No call site in 1.14d: GetInvRectFromBeltsTxt expands it (its halts carry this helper's lines 0x79/0x7a), and this out-of-line copy stays. Lines from docs/data/win-assert-oracle.tsv.
-static inline D2BeltsTxt * __stdcall TXT_Belts_GetLine(int nIndex) {
+static inline D2BeltsTxt * __stdcall BeltsGetLine(int nIndex) {
     if (!pTxtBelts) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
       exit(-1);
@@ -134,7 +134,7 @@ void __stdcall GetBeltsLine(int32_t nIndex, int32_t bHigherRes, D2BeltsTxt * pRe
 
 // 1.14d mac: 0013b3bb
 void __stdcall GetInvRectFromBeltsTxt(int32_t nIndex, int32_t bHigherRes, int32_t * pInvRect, int32_t nBoxId) {
-    D2BeltsTxt* pBeltsTxtRecord = TXT_Belts_GetLine(bHigherRes * 7 + nIndex);
+    D2BeltsTxt* pBeltsTxtRecord = BeltsGetLine(bHigherRes * 7 + nIndex);
     if (!pBeltsTxtRecord) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x8d);
       exit(-1);
@@ -152,6 +152,6 @@ void __stdcall GetInvRectFromBeltsTxt(int32_t nIndex, int32_t bHigherRes, int32_
     pInvRect[3] = pBeltEntry->nBottom;
 }
 
-static void * keep_00660c70 = (0 ? (TXT_Belts_GetLine(*(int *)0), (void *)0) : (void *)0);
+static void * keep_00660c70 = (0 ? (BeltsGetLine(*(int *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::DATATBLS::BeltsTbls

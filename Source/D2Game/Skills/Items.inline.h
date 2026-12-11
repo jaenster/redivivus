@@ -18,7 +18,7 @@ namespace D2Game::SKILLS::Items {
 // The rare affix group roll as the rare item generators expand it: the weighted table for items of
 // version 1 and later, the classic table before that.
 static inline uint16_t ITEMMOD_GetMaxAffixGroupVersionedInline(int32_t bPrefix, D2UnitStrc * pItem) {
-    if (D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pItem) >= 1) {
+    if (D2Common::ITEMS::Items::GetItemDataItemVersion(pItem) >= 1) {
       return GetMaxToRoll(bPrefix, pItem);
     }
 
@@ -30,9 +30,9 @@ static inline uint16_t ITEMMOD_GetMaxAffixGroupVersionedInline(int32_t bPrefix, 
 static D2_FORCEINLINE BOOL ITEMMOD_HasAffixOrAffixGroupInline(D2UnitStrc * pItem, uint16_t nAffix, int32_t bIsPrefix) {
     for (int nSlot = 0; nSlot < 3; ++nSlot) {
       const uint16_t nSlotAffix = bIsPrefix ? D2Common::ITEMS::Items::GetMagicPrefix(pItem, nSlot) : D2Common::ITEMS::Items::GetMagicSuffix(pItem, nSlot);
-      D2MagicAffixTxt* pSlotAffixTxt = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(nSlotAffix);
+      D2MagicAffixTxt* pSlotAffixTxt = D2Common::DATATBLS::ItemTbls::MagicaffixesGetLine(nSlotAffix);
       if (pSlotAffixTxt) {
-        D2MagicAffixTxt* pAffixTxt = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(nAffix);
+        D2MagicAffixTxt* pAffixTxt = D2Common::DATATBLS::ItemTbls::MagicaffixesGetLine(nAffix);
         if (nAffix == nSlotAffix || pAffixTxt->group == pSlotAffixTxt->group) {
           return TRUE;
         }
@@ -46,14 +46,14 @@ static D2_FORCEINLINE BOOL ITEMMOD_HasAffixOrAffixGroupInline(D2UnitStrc * pItem
 // rare item generators expand it in place (the asm has the loop inline; VC8 keeps a plain inline loop
 // out of line).
 static D2_FORCEINLINE void ITEMMOD_ApplyMagicAffixStatsInline(D2UnitStrc * pItem) {
-    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0);
     for (int nSlot = 0; nSlot < 3; ++nSlot) {
-      D2MagicAffixTxt* pPrefixTxt = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(D2Common::ITEMS::Items::GetMagicPrefix(pItem, nSlot));
+      D2MagicAffixTxt* pPrefixTxt = D2Common::DATATBLS::ItemTbls::MagicaffixesGetLine(D2Common::ITEMS::Items::GetMagicPrefix(pItem, nSlot));
       if (pPrefixTxt) {
         D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(0, nullptr, pItem, pPrefixTxt, 0, 0);
       }
 
-      D2MagicAffixTxt* pSuffixTxt = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(D2Common::ITEMS::Items::GetMagicSuffix(pItem, nSlot));
+      D2MagicAffixTxt* pSuffixTxt = D2Common::DATATBLS::ItemTbls::MagicaffixesGetLine(D2Common::ITEMS::Items::GetMagicSuffix(pItem, nSlot));
       if (pSuffixTxt) {
         D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(0, nullptr, pItem, pSuffixTxt, 0, 0);
       }

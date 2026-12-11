@@ -225,7 +225,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA2Q3Strc {
     /* 0x07 */ uint8_t field_0x07;
     /* 0x08 */ int32_t nViperAmuletUpdateFlag; // Used with SetupUpdateFlag for viper amulet object
     /* 0x0C */ int32_t nViperAmuletUnitGUID; // GUID of the viper amulet chest object
-    /* 0x10 */ struct D2RoomStrc * pAltarRoom; // room stored by OBJOP_A2Q3_ActivateHoradricStaffAltar, later passed to DRLGROOM_GetLevelIdFromRoom
+    /* 0x10 */ struct D2RoomStrc * pAltarRoom; // room stored by OBJOP_A2Q3_ActivateHoradricStaffAltar, later passed to DrlgRoomGetLevelIdFromRoom
     /* 0x14 */ D2QuestGUIDStrc sPlayerGUID; // Player GUID tracking for quest completion
     /* 0x98 */ int32_t nAltarLevelId;
     /* 0x9C */ int32_t nViperAmuletDropCount;
@@ -387,7 +387,7 @@ struct D2QuestDataA3Q0Strc {
     /* 0x12 */ uint8_t field_0x12;
     /* 0x13 */ uint8_t field_0x13;
     /* 0x14 */ int32_t field_0x14;
-    /* 0x18 */ struct D2MapAIStrc * pDrlgMap; // Pointer to DrlgMap for Hratli AI map AI moved via DRLGPRESET_TransferMapAI
+    /* 0x18 */ struct D2MapAIStrc * pDrlgMap; // Pointer to DrlgMap for Hratli AI map AI moved via TransferMapAI
 };
 
 #endif // D2_DEFINED_D2QuestDataA3Q0Strc
@@ -541,7 +541,7 @@ struct D2QuestDataA3Q6Strc {
     /* 0x21 */ uint8_t field_0x21;
     /* 0x22 */ uint8_t field_0x22;
     /* 0x23 */ uint8_t field_0x23;
-    /* 0x24 */ struct D2MapAIStrc * pDrlgMap; // Pointer to DrlgMap for Dark Wanderer map AI moved via DRLGPRESET_TransferMapAI
+    /* 0x24 */ struct D2MapAIStrc * pDrlgMap; // Pointer to DrlgMap for Dark Wanderer map AI moved via TransferMapAI
     /* 0x28 */ int32_t nPrevStateFlagPrev; // Stored nStateFlagPrev for NotifyGuardianStateToPlayers
     /* 0x2C */ int32_t nDarkWandererGUID; // GUID of Dark Wanderer monster unit
     /* 0x30 */ bool bDrlgMapTaken; // Set after DRLGPRESET_TakeFileFromDrlgMap for Dark Wanderer
@@ -646,7 +646,7 @@ struct D2QuestDataA4Q3Strc {
 #ifndef D2_DEFINED_D2QuestDataA5Q1Strc
 #define D2_DEFINED_D2QuestDataA5Q1Strc
 struct D2QuestDataA5Q1Strc {
-    /* 0x00 */ struct D2MapAIStrc * pPresetDrlgFile; // Copied preset-object DRLG file (DRLGPRESET_CopyPresetObjects); see Q31_OnPresetObjectLoad map AI moved via DRLGPRESET_TransferMapAI
+    /* 0x00 */ struct D2MapAIStrc * pPresetDrlgFile; // Copied preset-object DRLG file (DRLGPRESET_CopyPresetObjects); see Q31_OnPresetObjectLoad map AI moved via TransferMapAI
     /* 0x04 */ struct D2RoomStrc * pShenkRoom; // struct D2RoomStrc* room where Shenk died (read in Q31_CheckNearShenk, written via Callback_08)
     /* 0x08 */ uint8_t bLarzukTalked; // Talked to Larzuk NPC 0x1FF msg 0x4E6D
     /* 0x09 */ uint8_t field_0x09; // padding
@@ -745,8 +745,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA5Q3Strc {
     /* 0x101 */ uint8_t bIceScrollCollected; // Ice scroll quest item found
     /* 0x102 */ uint8_t bScrollOfResistanceUsed; // Resistance scroll used
     /* 0x103 */ uint8_t field_0x103;
-    /* 0x104 */ struct D2MapAIStrc * pDrlgMap; // DS1 map file reference map AI moved via DRLGPRESET_TransferMapAI
-    /* 0x108 */ struct D2MapAIStrc * pAnyaRescuedDrlgMap; // DS1 map reference for rescued-Anya escort path (Q33_OnPresetObjectLoad2) map AI moved via DRLGPRESET_TransferMapAI
+    /* 0x104 */ struct D2MapAIStrc * pDrlgMap; // DS1 map file reference map AI moved via TransferMapAI
+    /* 0x108 */ struct D2MapAIStrc * pAnyaRescuedDrlgMap; // DS1 map reference for rescued-Anya escort path (Q33_OnPresetObjectLoad2) map AI moved via TransferMapAI
     /* 0x10C */ uint8_t bDrlgMapTaken; // DS1 map transferred to AI
     /* 0x10D */ uint8_t bAnyaRescuedMapTaken; // Set when DRLG map transferred to rescued-Anya monster AI (Load2 counterpart to bDrlgMapTaken)
     /* 0x10E */ uint8_t field_0x10E;

@@ -328,8 +328,8 @@ void __fastcall AppearenceItems2(D2ClientStrc * pClient, D2UnitStrc * pUnit, uin
 }
 
 static void Unreferenced_00537ab0(D2RoomStrc * pRoom2, D2RoomStrc * pRoom1) {
-    D2Common::DUNGEON::Dungeon::DRLGROOM_SwapRoomDataForRoomEx(pRoom1, pRoom2);
-    D2Common::DUNGEON::Dungeon::DRLGROOM_SwapActiveRoomExBetweenLevels(pRoom1, pRoom2);
+    D2Common::DUNGEON::Dungeon::DrlgRoomSwapRoomDataForRoomEx(pRoom1, pRoom2);
+    D2Common::DUNGEON::Dungeon::DrlgRoomSwapActiveRoomExBetweenLevels(pRoom1, pRoom2);
 }
 
 // @sourcefile .\GAME\Clients.cpp
@@ -349,7 +349,7 @@ static void __stdcall CLIENT_UpdatePortalFlags(D2ClientStrc * gameContext) {
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(gameContext->pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(gameContext->pRoom);
     uint32_t nCurrentPortalFlags = D2Common::Units::GetPlayerPortalFlags(gameContext->pPlayer);
     nCurrentPortalFlags |= D2Common::DUNGEON::Dungeon::GetPortalFlagFromLevelId(eLevel);
     D2Common::Units::SetPlayerPortalFlags(gameContext->pPlayer, nCurrentPortalFlags);
@@ -369,14 +369,14 @@ static void __stdcall GAME_OnClientRoomChange(D2RoomStrc * pRoom, D2ClientStrc *
       return;
     }
 
-    D2Common::DUNGEON::Dungeon::DRLGROOM_SwapRoomDataForRoomEx(pRoom_00, pRoom);
-    D2Common::DUNGEON::Dungeon::DRLGROOM_SwapActiveRoomExBetweenLevels(pRoom_00, pRoom);
+    D2Common::DUNGEON::Dungeon::DrlgRoomSwapRoomDataForRoomEx(pRoom_00, pRoom);
+    D2Common::DUNGEON::Dungeon::DrlgRoomSwapActiveRoomExBetweenLevels(pRoom_00, pRoom);
     D2RoomStrc** ppNewAdjacentRooms;
     ppNewAdjacentRooms = 0;
     int nNewRoomCountTmp;
     nNewRoomCountTmp = 0;
     if (pRoom) {
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppNewAdjacentRooms, &nNewRoomCountTmp);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppNewAdjacentRooms, &nNewRoomCountTmp);
     }
 
     D2RoomStrc** ppOldAdjacentRooms;
@@ -384,7 +384,7 @@ static void __stdcall GAME_OnClientRoomChange(D2RoomStrc * pRoom, D2ClientStrc *
     int nOldRoomCount;
     nOldRoomCount = 0;
     if (pRoom_00) {
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom_00, &ppOldAdjacentRooms, &nOldRoomCount);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom_00, &ppOldAdjacentRooms, &nOldRoomCount);
     }
 
     int nNewRoomIdx;
@@ -455,7 +455,7 @@ static void __stdcall GAME_OnClientRoomChange(D2RoomStrc * pRoom, D2ClientStrc *
       return;
     }
 
-    eD2LevelId eNewLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eNewLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     uint32_t dwCurrentPortalFlags = D2Common::Units::GetPlayerPortalFlags(pClient->pPlayer);
     dwCurrentPortalFlags |= D2Common::DUNGEON::Dungeon::GetPortalFlagFromLevelId(eNewLevelId);
     D2Common::Units::SetPlayerPortalFlags(pClient->pPlayer, dwCurrentPortalFlags);
@@ -598,7 +598,7 @@ void __fastcall GAME_CollectNearbyUnitPositions(D2ClientStrc * pClient, uint32_t
       exit(-1);
     } else {
       D2UnitStrc* pPlayerUnit_lcl;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pClient->pRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pClient->pRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
       if (!ppAdjacentRooms) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70d);
         exit(-1);
@@ -647,10 +647,10 @@ void __fastcall UpdateSingleClient(::SGAMEDATA * pGame, D2ClientStrc * pClient) 
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     Level::GAME_SendRemoveObjectsForAdjacentRooms(pOldRoom, pClient);
     Level::SendAdjacentRoomUpdates(pGame, pOldRoom, pClient);
-    D2Common::Stats::StatsEx::STATLIST_IterateChangedStats(pUnit, pUnit, PLAYER::PlayerMsg::SendAttributeUpdate);
+    D2Common::Stats::StatsEx::IterateChangedStats(pUnit, pUnit, PLAYER::PlayerMsg::SendAttributeUpdate);
     if (FlagBit_D2UnitStrc_eUnitFlagsEx_21(pUnit)) {
       ITEMS::ItemMode::ITEMS_RecalcAndRefreshInventory(pGame, pUnit, 1, 1);
       ITEMS::ItemMode::ITEMMODE_ReturnZero3(pGame, pUnit, 1);
@@ -659,8 +659,8 @@ void __fastcall UpdateSingleClient(::SGAMEDATA * pGame, D2ClientStrc * pClient) 
     pClient->dwRoomTicker++;
     if (pOldRoom != pRoom) {
       eD2LevelId eLevel;
-      eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pOldRoom);
-      eLevelIdTwo = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pOldRoom);
+      eLevelIdTwo = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       if (eLevel != eLevelIdTwo) {
         Quests::QUESTS::QUEST_OnPlayerEnteredArea(pGame, eLevel, eLevelIdTwo, pUnit);
         UNIT::sunitproxy::IterateNpcIntroUnits(pGame, pUnit, eLevel, eLevelIdTwo);
@@ -670,12 +670,12 @@ void __fastcall UpdateSingleClient(::SGAMEDATA * pGame, D2ClientStrc * pClient) 
     }
 
     Arena::ARENA_UpdatePlayerKillState(pGame, pClient);
-    pOldRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    pOldRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pOldRoom) {
       return;
     }
 
-    D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
 }
 
 // 1.14d mac: 001a9cac
@@ -815,7 +815,7 @@ void __fastcall InitUnitForClient(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
 
     D2RoomStrc** ppAdjacentRooms;
     uint32_t nAdjacentRooms;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pClientRoom, &ppAdjacentRooms, (int*)&nAdjacentRooms);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pClientRoom, &ppAdjacentRooms, (int*)&nAdjacentRooms);
     uint32_t nRoom = 0;
     for (; nRoom < nAdjacentRooms; ++nRoom) {
       D2RoomStrc* pRoom = ppAdjacentRooms[nRoom];
@@ -844,13 +844,13 @@ void __fastcall RemoveUnitForClient(D2ClientStrc * pClient, D2UnitStrc * pUnit) 
       exit(-1);
     } else {
       D2RoomStrc* pUnitRoom;
-      pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (!pClient->pRoom) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x859);
         exit(-1);
       }
 
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pClient->pRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pClient->pRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
       nRoomIdx = 0;
       if (nAdjacentRoomCount > 0) {
         while (true) {
@@ -1022,7 +1022,7 @@ int32_t __fastcall GetCreateTime(D2ClientStrc * pClient) {
 
 // 1.14d mac: 001a9cd6
 BOOL __fastcall IsUnitNearClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -1615,8 +1615,8 @@ void __fastcall CLIENT_PlacePlayerInRoom(D2ClientStrc * pClient, D2UnitStrc * pU
       }
 
       D2DrlgRoomCoordsStrc sRoomCoords;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
-      SCmd::NET_D2GS_SERVER_Send_0x07_MapReveal(pClient, D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom), (uint16_t)sRoomCoords.sTileRect.left, (uint16_t)sRoomCoords.sTileRect.top);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
+      SCmd::NET_D2GS_SERVER_Send_0x07_MapReveal(pClient, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom), (uint16_t)sRoomCoords.sTileRect.left, (uint16_t)sRoomCoords.sTileRect.top);
     } else {
       nSpawnX = nXArg;
       nSpawnY = nYArg;
@@ -1630,13 +1630,13 @@ void __fastcall CLIENT_PlacePlayerInRoom(D2ClientStrc * pClient, D2UnitStrc * pU
     SCmd::NET_D2GS_SERVER_Send_0x15_WarpXY(pClient, '\x15', eUnitType, nUnitGUID, (uint16_t)nSpawnX, (uint16_t)nSpawnY, '\x01');
     SCmd::NET_D2GS_SERVER_Send_0x7E_LoadMonsterCof(pClient, pGame->dwMonSeed);
 
-    D2CorpseStrc* pCorpse = D2Common::INVENTORY::Inventory::INVENTORY_GetCorpse(pUnit->pInventory);
+    D2CorpseStrc* pCorpse = D2Common::INVENTORY::Inventory::GetCorpse(pUnit->pInventory);
     while (pCorpse) {
-      const uint32_t dwCorpseGUID = D2Common::INVENTORY::Inventory::ROOMCORPSE_GetGUID(pCorpse);
-      if (D2Common::INVENTORY::Inventory::CORPSE_GetData(pCorpse) == UNIT_PLAYER) {
-        const uint16_t wMercName = (uint16_t)D2Common::INVENTORY::Inventory::CORPSE_GetMercClassId(pCorpse);
-        pCorpse = D2Common::INVENTORY::Inventory::INVENTORY_GetNextCorpse(pCorpse);
-        D2Common::INVENTORY::Inventory::INVENTORY_RemoveCorpse(pUnit->pInventory, dwCorpseGUID, 0);
+      const uint32_t dwCorpseGUID = D2Common::INVENTORY::Inventory::RoomCorpseGetGUID(pCorpse);
+      if (D2Common::INVENTORY::Inventory::CorpseGetData(pCorpse) == UNIT_PLAYER) {
+        const uint16_t wMercName = (uint16_t)D2Common::INVENTORY::Inventory::CorpseGetMercClassId(pCorpse);
+        pCorpse = D2Common::INVENTORY::Inventory::GetNextCorpse(pCorpse);
+        D2Common::INVENTORY::Inventory::RemoveCorpse(pUnit->pInventory, dwCorpseGUID, 0);
         if (dwCorpseGUID && wMercName) {
           UNIT::SUNITNPC::CreateMerc(pGame, pUnit, wMercName, dwCorpseGUID, 0xffff, 0, 0);
         }
@@ -1653,7 +1653,7 @@ void __fastcall CLIENT_PlacePlayerInRoom(D2ClientStrc * pClient, D2UnitStrc * pU
           PLAYER::Player::PLAYER_PlaceCorpse(pGame, pCorpseRoom, dwCorpseGUID, &ptCorpsePos);
         }
 
-        pCorpse = D2Common::INVENTORY::Inventory::INVENTORY_GetNextCorpse(pCorpse);
+        pCorpse = D2Common::INVENTORY::Inventory::GetNextCorpse(pCorpse);
       }
     }
 
@@ -1662,7 +1662,7 @@ void __fastcall CLIENT_PlacePlayerInRoom(D2ClientStrc * pClient, D2UnitStrc * pU
     if (dwGolemGUID && dwGolemGUID != -1) {
       D2UnitStrc* pGolemItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwGolemGUID);
       if (pGolemItem) {
-        D2SkillStrc* pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, SKILL_IronGolem);
+        D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, SKILL_IronGolem);
         if (pSkill) {
           const int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
           D2Common::Units::SetXForStaticUnit(pGolemItem, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit));
@@ -1752,7 +1752,7 @@ int32_t __fastcall CLIENT_LoadCharacterAndSendGameData(D2ClientStrc * pClient, :
       CLIENT_SendHandshakePacket0x0B(pClient, pPlayerUnitOut);
       uPortalFlags = D2Common::Units::GetPlayerPortalFlags(pPlayerUnitOut);
       SCmd::NET_D2GS_SERVER_Send_0x5F_PortalFlags(pClient, '_', uPortalFlags);
-      D2Common::Stats::StatsEx::STATLIST_IterateChangedStats(pPlayerUnitOut, pPlayerUnitOut, PLAYER::PlayerMsg::SendAttributeUpdate);
+      D2Common::Stats::StatsEx::IterateChangedStats(pPlayerUnitOut, pPlayerUnitOut, PLAYER::PlayerMsg::SendAttributeUpdate);
       pPlayerUnit_lcl = pPlayerUnitOut;
       uPortalFlags = D2Common::Units::CheckFlagWithMask(pPlayerUnitOut, 1);
       if (uPortalFlags) {
@@ -1786,7 +1786,7 @@ int32_t __fastcall CLIENT_LoadCharacterAndSendGameData(D2ClientStrc * pClient, :
         SCmd::NET_D2GS_SERVER_Send_0x23_SetSkill(pClient, byUnitType, uPortalFlags, '\0', (short int)pPlayerData->eRightSkillId, pPlayerData->nRightSkillOwnerGUID);
       }
 
-      D2Common::Stats::StatsEx::STATLIST_IterateChangedStats(pPlayerUnitOut, pPlayerUnitOut, PLAYER::PlayerMsg::SendAttributeUpdate);
+      D2Common::Stats::StatsEx::IterateChangedStats(pPlayerUnitOut, pPlayerUnitOut, PLAYER::PlayerMsg::SendAttributeUpdate);
       PLAYER::PlayerMsg::NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate(pPlayerUnitOut, pPlayerUnitOut, 1);
       UNIT::ITEM_ProcessInventoryUpdates(pGame, pPlayerUnitOut);
       if (pGame->bExpansion) {
@@ -1884,7 +1884,7 @@ void __fastcall CLIENTS_FillCharacterPreviewInfo(D2ClientStrc * pClient, uint8_t
       char aColors[16];
       char aComponents[16];
       char aGfx[16];
-      const uint8_t nLevel = (uint8_t)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+      const uint8_t nLevel = (uint8_t)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
       const uint32_t nClassId = UnitGetClass(pUnit);
 
       memset(aComponents, 0xff, sizeof(aComponents));
@@ -2042,23 +2042,23 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
     Server::BroadcastPlayerLeave(pGame, pClient);
     D2UnitStrc* pUnit = CLIENTS_GetControlUnit(pClient, 0);
     if (pUnit) {
-      const int64_t nExperience = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
+      const int64_t nExperience = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_experience, 0);
       const int nClassId = UnitGetClass(pUnit);
-      const int nLevel = (uint16_t)D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
+      const int nLevel = (uint16_t)D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
       UNIT::Party::PARTY_RemoveUnitFromParty(pGame, pUnit);
       PLAYER::PlayerPets::FreePets(pGame, pUnit);
       UNIT::sunitproxy::SUNITPROXY_OnClientRemoved(pGame, pUnit);
       Quests::QUESTS::QUEST_OnPlayerDisconnect(pGame, pUnit);
       PLAYER::PlayerTrade::PLRTRADE_AbortTrade(pGame, pUnit);
-      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
         // codegen-chosen: the unit's type and id through their null-guarded reads
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? (uint32_t)-1 : UnitGetId(pUnit));
       }
 
       UNIT::SUnit::FreeServerUnit(pClient->pGame, pUnit);
-      D2Common::DUNGEON::Dungeon::DRLGROOM_SwapRoomDataForRoomEx(pRoom, nullptr);
-      D2Common::DUNGEON::Dungeon::DRLGROOM_SwapActiveRoomExBetweenLevels(pRoom, nullptr);
+      D2Common::DUNGEON::Dungeon::DrlgRoomSwapRoomDataForRoomEx(pRoom, nullptr);
+      D2Common::DUNGEON::Dungeon::DrlgRoomSwapActiveRoomExBetweenLevels(pRoom, nullptr);
       if (BattleNetServerService) {
         if (IsBadCodePtr((FARPROC)BattleNetServerService->fpLeaveGame)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a6);
@@ -2142,7 +2142,7 @@ void __fastcall UnusedClientJoinGame(D2ClientStrc * pClient, int nClass) {
     D2UnitStrc* pUnit;
     pClient->nClass = (uint8_t)nClass;
     pUnit = CLIENTS_GetControlUnit(pClient, 0);
-    pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    pRoom = D2Common::Units::UnitGetRoom(pUnit);
     pClient->nClass = (uint8_t)nClass;
     eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -2165,7 +2165,7 @@ void __fastcall UnusedClientJoinGame(D2ClientStrc * pClient, int nClass) {
     nOldUnitGUID = UnitGetId(pUnit);
     eUnitType = UnitGetType(pUnit);
     pGame = pClient->pGame;
-    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), eUnitType, nOldUnitGUID);
+    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), eUnitType, nOldUnitGUID);
     UNIT::SUnit::FreeServerUnit(pGame, pUnit);
     CLIENT_LoadCharacterAndSendGameData(pClient, pGame, 0, pRoom, nSpawnX, nSpawnY);
     CLIENT_PlacePlayerInRoom(pClient, pClient->pPlayer, pGame, pRoom, nSpawnX, nSpawnY);
@@ -2181,11 +2181,11 @@ void __fastcall UnusedClientJoinGame(D2ClientStrc * pClient, int nClass) {
 using ::D2Common::Units::GetTypeInline;
 void __fastcall UnusedClientJoinGame2(::SGAMEDATA * pGame, D2ClientStrc * pClient, uint8_t bActNo) {
     D2UnitStrc* pUnit = CLIENTS_GetControlUnit(pClient, 0);
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     pClient->nClass = bActNo;
     int nSpawnX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     int nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), GetTypeInline(pUnit), GetGUIDInline(pUnit));
+    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), GetTypeInline(pUnit), GetGUIDInline(pUnit));
     UNIT::SUnit::FreeServerUnit(pGame, pUnit);
     CLIENT_LoadCharacterAndSendGameData(pClient, pGame, 0, pRoom, nSpawnX, nSpawnY);
     CLIENT_PlacePlayerInRoom(pClient, pClient->pPlayer, pGame, pRoom, nSpawnX, nSpawnY);
@@ -2213,7 +2213,7 @@ void __fastcall UnusedUpdateFunctionForUnits(D2RoomStrc * pRoom, D2ClientStrc * 
       exit(-1);
     }
 
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, &nRoomCount);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, &nRoomCount);
     for (uint32_t nRoomIdx = 0; nRoomIdx < (uint32_t)nRoomCount; nRoomIdx++) {
       D2RoomStrc* pAdjacentRoom = ppAdjacentRooms[nRoomIdx];
       if (!pAdjacentRoom) {
@@ -2236,8 +2236,8 @@ void __fastcall FreePendingDrlgDeletes(::SGAMEDATA * pGame) {
       D2DrlgActStrc* pDrlgAct;
       pDrlgAct = *ppAct;
       if (pDrlgAct && pDrlgAct->bDrlgDeleteIsSet) {
-        for (pRoom = D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomFromAct(pDrlgAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
-          D2Common::DUNGEON::Dungeon::DRLGROOM_FreeDrlgDelete(pRoom);
+        for (pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(pDrlgAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
+          D2Common::DUNGEON::Dungeon::DrlgRoomFreeDrlgDelete(pRoom);
         }
 
         pDrlgAct->bDrlgDeleteIsSet = 0;
@@ -2287,7 +2287,7 @@ void __fastcall CLIENT_BroadcastMovementToAdjacentRooms(::SGAMEDATA * pGame, D2R
 
     {
       uint32_t nRoomIdx;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
       for (nRoomIdx = 0; nRoomIdx < nRoomCount; nRoomIdx++) {
         MovementUpdateForClient(pGame, (D2RoomStrc**)ppAdjacentRooms[nRoomIdx], pUnit);
       }

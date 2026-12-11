@@ -33,44 +33,44 @@ int nTxtCubeMainSize = 0; D2_GLOBAL_GUARD(nTxtCubeMainSize, "D2Common::Txt::Cube
 
 namespace D2Common::Txt::Cube {
 
-void __fastcall FIELDTBLS_FreePlayerData_STUB_Unref_006429d0(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData(D2UnitStrc * pUnit) {
 
 }
 
-void __fastcall FIELDTBLS_FreePlayerData_STUB_Unref_00648370(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData2(D2UnitStrc * pUnit) {
 
 }
 
-void __fastcall FIELDTBLS_FreePlayerData_STUB_Unref_00648380(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData3(D2UnitStrc * pUnit) {
 
 }
 
-void __fastcall FIELDTBLS_FreePlayerData_STUB_Unref_00648430(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData4(D2UnitStrc * pUnit) {
 
 }
 
-void __fastcall FIELDTBLS_FreePlayerData_STUB_Unref_00648440(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData5(D2UnitStrc * pUnit) {
 
 }
 
-void __fastcall FIELDTBLS_FreePlayerData_STUB_Unref_00648450(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData6(D2UnitStrc * pUnit) {
 
 }
 
-void __fastcall FIELDTBLS_FreePlayerData_STUB_Unref_00650ea0(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData7(D2UnitStrc * pUnit) {
 
 }
 
-void __stdcall FIELDTBLS_AllocPlayerData_NoOp_Unref_00663740(D2UnitStrc * dwUnused) {
+void __stdcall FieldTblsAllocPlayerDataNoOp(D2UnitStrc * dwUnused) {
 
 }
 
-int32_t __stdcall TXT_GetCharTemplateTxtRecordCount() {
+int32_t __stdcall GetCharTemplateTxtRecordCount() {
     return nTxtCharTemplateSize;
 }
 
 // Pads item code strings with spaces to 4 characters. Copies input string to output buffer and fills remaining characters with spaces (0x20). Used when parsing cube recipe item codes from CubMain.txt to normalize them for comparison.
-static void CUBE_PadItemCodeString(char * szText1, char * szText2) {
+static void sPadItemCodeString(char * szText1, char * szText2) {
     char cLast;
     if (*szText1 == '\0') {
       cLast = ' ';
@@ -106,7 +106,7 @@ static void CUBE_PadItemCodeString(char * szText1, char * szText2) {
 
 // Tokenizes a comma-delimited string and parses the first token as an integer. Updates the input pointer to point past the parsed token. Used for parsing multi-value cube output fields.
 // 1.14d mac: 00142241
-static int32_t CUBE_TokenizeAndParseInt(char * * ppszText, char * szText) {
+static int32_t sTokenizeAndParseInt(char * * ppszText, char * szText) {
     long int nParsedValue;
     char* _Str = *ppszText;
     size_t nSpanLen = strcspn(_Str, szText);
@@ -139,7 +139,7 @@ static inline char * CUBE_StripQuotesInline(char * szText) {
 
 static inline uint32_t CUBE_StringToCode(char * szText) {
     uint32_t dwCode;
-    CUBE_PadItemCodeString(szText, (char*)&dwCode);
+    sPadItemCodeString(szText, (char*)&dwCode);
     return dwCode;
 }
 
@@ -177,9 +177,9 @@ static D2_FORCEINLINE BOOL CUBE_FindUniqueOrSetInputItem(D2CubeInputStrc * pInpu
 
 // Parses one cube-recipe input-item token from cubemain.txt into a D2CubeInputStrc. Strips quotes, splits the leading code on the type-flag delimiters, and resolves it in order: "any" (wildcard, classid 0xffff), an item-type via GetClassIdFromName, an item code via ConvertItemCodeToClassIdAndGetItemsTxtLine, else a unique/set item by link-table lookup (sets quality 7/5 and nUniqueItemId). Then iterates the remaining comma/flag-separated tokens setting nQuality (low/nor/hiq/mag/set/rar/uni/crf/tmp = 1..9), quantity ("qty"=N), and the wFlagsAndUpgrade bitmask (nos/sock/noe/eth/upg/bas/exc/eli/nru). Returns 1 on success, 0 if the code cannot be resolved. Custom convention: pszField in EAX, pInput on stack.
 // 1.14d mac: 001411d7
-static BOOL __stdcall CUBE_ParseInputItem(char * pszField, D2CubeInputStrc * pInput) {
+static BOOL __stdcall sParseInputItem(char * pszField, D2CubeInputStrc * pInput) {
     // Static local variables (originally global data)
-    static int gaCubeRecipeItemTypeFlags_8 = 0x796e61; D2_STATIC_GUARD(gaCubeRecipeItemTypeFlags_8, "D2Common::Txt::Cube::CUBE_ParseInputItem::gaCubeRecipeItemTypeFlags_8");
+    static int gaCubeRecipeItemTypeFlags_8 = 0x796e61; D2_STATIC_GUARD(gaCubeRecipeItemTypeFlags_8, "D2Common::Txt::Cube::sParseInputItem::gaCubeRecipeItemTypeFlags_8");
 
     pszField = CUBE_StripQuotesInline(pszField);
 
@@ -382,10 +382,10 @@ static D2_FORCEINLINE BOOL CUBE_SetOutputItemBySpecialName(D2CubeOutputStrc * pO
     return FALSE;
 }
 
-// CUBE_ParseOutputItem
+// sParseOutputItem
 // Parses cubeserver output token into D2CubeOutputStrc (portals/useitem/usetype/item code, qty, pre/suf, quality, flags: eth/sock/mod/uns/rem/reg/exc/eli/rep/rch).
 // 1.14d mac: 001417d2
-static BOOL __stdcall CUBE_ParseOutputItem(D2CubeOutputStrc * pOutput, char * pszField) {
+static BOOL __stdcall sParseOutputItem(D2CubeOutputStrc * pOutput, char * pszField) {
     char* szText = CUBE_StripQuotesInline(pszField);
 
     char* pszNext = &szText[strcspn(szText, ",")];
@@ -441,7 +441,7 @@ static BOOL __stdcall CUBE_ParseOutputItem(D2CubeOutputStrc * pOutput, char * ps
           pOutput->wFlagsAndUpgrade |= 4;
         } else if (!strcmp(pszToken, "sock")) {
           pOutput->wFlagsAndUpgrade |= 2;
-          pOutput->nQuantity = CUBE_TokenizeAndParseInt(&pszNext, ",");
+          pOutput->nQuantity = sTokenizeAndParseInt(&pszNext, ",");
         } else if (!strcmp(pszToken, "mod")) {
           pOutput->wFlagsAndUpgrade |= 1;
         } else if (!strcmp(pszToken, "uns")) {
@@ -468,26 +468,26 @@ static BOOL __stdcall CUBE_ParseOutputItem(D2CubeOutputStrc * pOutput, char * ps
     return TRUE;
 }
 
-// Wrapper for parsing a single input item field from CubMain.txt. Calls CUBE_ParseInputItem to populate a D2CubeInputStrc at the specified index in the recipe's pInputItem array. Used during CubMain.txt loading.
-void __fastcall CUBE_ParseInputItemField(char * pszField, D2CubeMainTxt * pLine, int32_t index, uint32_t dwUnused1, uint32_t dwUnused2, uint32_t dwUnused3) {
+// Wrapper for parsing a single input item field from CubMain.txt. Calls sParseInputItem to populate a D2CubeInputStrc at the specified index in the recipe's pInputItem array. Used during CubMain.txt loading.
+void __fastcall ParseInputItemField(char * pszField, D2CubeMainTxt * pLine, int32_t index, uint32_t dwUnused1, uint32_t dwUnused2, uint32_t dwUnused3) {
     if (!(pLine && pszField && *pszField != '\0')) {
       return;
     }
 
-    CUBE_ParseInputItem(pszField, pLine->pInputItem + index);
+    sParseInputItem(pszField, pLine->pInputItem + index);
 }
 
-// Wrapper for parsing a single output item field from CubMain.txt. Calls CUBE_ParseOutputItem to populate a D2CubeOutputStrc at the specified index in the recipe's pOutputItem array. Used during CubMain.txt loading.
-void __fastcall CUBE_ParseOutputItemField(char * pszField, D2CubeMainTxt * pLine, int32_t index, uint32_t dwUnused1, uint32_t dwUnused2, uint32_t dwUnused3) {
+// Wrapper for parsing a single output item field from CubMain.txt. Calls sParseOutputItem to populate a D2CubeOutputStrc at the specified index in the recipe's pOutputItem array. Used during CubMain.txt loading.
+void __fastcall ParseOutputItemField(char * pszField, D2CubeMainTxt * pLine, int32_t index, uint32_t dwUnused1, uint32_t dwUnused2, uint32_t dwUnused3) {
     if (!(pLine && pszField && *pszField != '\0')) {
       return;
     }
 
-    CUBE_ParseOutputItem(pLine->pOutputItem + index, pszField);
+    sParseOutputItem(pLine->pOutputItem + index, pszField);
 }
 
 // 1.14d mac: 00141f82
-void __fastcall DATATBLS_LinkerItemStatCost(char * pszStatName, int32_t * pnStatId, int32_t nParam3, int32_t nParam4, int32_t nParam5, int32_t nParam6) {
+void __fastcall DataTblsLinkerItemStatCost(char * pszStatName, int32_t * pnStatId, int32_t nParam3, int32_t nParam4, int32_t nParam5, int32_t nParam6) {
     int32_t nStatIndex;
     if (!(pnStatId && pszStatName)) {
       return;
@@ -517,7 +517,7 @@ void __fastcall DATATBLS_LinkerItemStatCost(char * pszStatName, int32_t * pnStat
 
 // Loads and parses CubMain.txt (or cubeserver.txt/bin) into the pTxtCubeMain table. Allocates D2CubeMainTxt array, parses each line with 50+ fields including enabled, ladder, difficulty, class, op/param/value (conditions), nNumInputs, wVersion, 7 input descriptors (item code, quality, quantity, sockets, ethereal, etc.), and 3 output descriptors (type, level, quality, affixes, mods). Handles both text and binary formats. Stores result in pTxtCubeMain global.
 // 1.14d mac: 00141ff0
-void __fastcall CUBE_LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
+void __fastcall LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
     BOOL _bFileExists;
     bool bFileExists;
     void* pFileData;
@@ -527,19 +527,19 @@ void __fastcall CUBE_LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
       {"ladder", FIELDTYPE_CHAR, 0, 1, 0},
       {"min diff", FIELDTYPE_CHAR, 0, 2, 0},
       {"op", FIELDTYPE_CHAR, 0, 4, 0},
-      {"param", FIELDTYPE_INT, 0, 8, (void*)DATATBLS_LinkerItemStatCost},
+      {"param", FIELDTYPE_INT, 0, 8, (void*)DataTblsLinkerItemStatCost},
       {"value", FIELDTYPE_INT, 0, 0xc, 0},
       {"class", FIELDTYPE_CODE_CHAR, 0, 3, &DATATBLS::MonsterTbls::sgtDataTable.pTxtPlayerClassLink},
       {"numinputs", FIELDTYPE_CHAR, 0, 0x10, 0},
       {"version", FIELDTYPE_SHORT, 0, 0x12, 0},
-      {"input 1", FIELDTYPE_LINKER_BIT, 0, 0, (void*)CUBE_ParseInputItemField},
-      {"input 2", FIELDTYPE_LINKER_BIT, 0, 1, (void*)CUBE_ParseInputItemField},
-      {"input 3", FIELDTYPE_LINKER_BIT, 0, 2, (void*)CUBE_ParseInputItemField},
-      {"input 4", FIELDTYPE_LINKER_BIT, 0, 3, (void*)CUBE_ParseInputItemField},
-      {"input 5", FIELDTYPE_LINKER_BIT, 0, 4, (void*)CUBE_ParseInputItemField},
-      {"input 6", FIELDTYPE_LINKER_BIT, 0, 5, (void*)CUBE_ParseInputItemField},
-      {"input 7", FIELDTYPE_LINKER_BIT, 0, 6, (void*)CUBE_ParseInputItemField},
-      {"output", FIELDTYPE_LINKER_BIT, 0, 0, (void*)CUBE_ParseOutputItemField},
+      {"input 1", FIELDTYPE_LINKER_BIT, 0, 0, (void*)ParseInputItemField},
+      {"input 2", FIELDTYPE_LINKER_BIT, 0, 1, (void*)ParseInputItemField},
+      {"input 3", FIELDTYPE_LINKER_BIT, 0, 2, (void*)ParseInputItemField},
+      {"input 4", FIELDTYPE_LINKER_BIT, 0, 3, (void*)ParseInputItemField},
+      {"input 5", FIELDTYPE_LINKER_BIT, 0, 4, (void*)ParseInputItemField},
+      {"input 6", FIELDTYPE_LINKER_BIT, 0, 5, (void*)ParseInputItemField},
+      {"input 7", FIELDTYPE_LINKER_BIT, 0, 6, (void*)ParseInputItemField},
+      {"output", FIELDTYPE_LINKER_BIT, 0, 0, (void*)ParseOutputItemField},
       {"lvl", FIELDTYPE_CHAR, 0, 0x55, 0},
       {"plvl", FIELDTYPE_CHAR, 0, 0x56, 0},
       {"ilvl", FIELDTYPE_CHAR, 0, 0x57, 0},
@@ -568,7 +568,7 @@ void __fastcall CUBE_LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
       {"mod 5 param", FIELDTYPE_SHORT, 0, 0x98, 0},
       {"mod 5 min", FIELDTYPE_SHORT, 0, 0x9a, 0},
       {"mod 5 max", FIELDTYPE_SHORT, 0, 0x9c, 0},
-      {"output b", FIELDTYPE_LINKER_BIT, 0, 1, (void*)CUBE_ParseOutputItemField},
+      {"output b", FIELDTYPE_LINKER_BIT, 0, 1, (void*)ParseOutputItemField},
       {"b lvl", FIELDTYPE_CHAR, 0, 0xa9, 0},
       {"b plvl", FIELDTYPE_CHAR, 0, 0xaa, 0},
       {"b ilvl", FIELDTYPE_CHAR, 0, 0xab, 0},
@@ -597,7 +597,7 @@ void __fastcall CUBE_LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
       {"b mod 5 param", FIELDTYPE_SHORT, 0, 0xec, 0},
       {"b mod 5 min", FIELDTYPE_SHORT, 0, 0xee, 0},
       {"b mod 5 max", FIELDTYPE_SHORT, 0, 0xf0, 0},
-      {"output c", FIELDTYPE_LINKER_BIT, 0, 2, (void*)CUBE_ParseOutputItemField},
+      {"output c", FIELDTYPE_LINKER_BIT, 0, 2, (void*)ParseOutputItemField},
       {"c lvl", FIELDTYPE_CHAR, 0, 0xfd, 0},
       {"c plvl", FIELDTYPE_CHAR, 0, 0xfe, 0},
       {"c ilvl", FIELDTYPE_CHAR, 0, 0xff, 0},
@@ -660,13 +660,13 @@ void __fastcall CUBE_LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
 
 // Frees the CubMain.txt table from memory. Called during game shutdown to clean up cube recipe data.
 // 1.14d mac: 0014219b
-void __stdcall CUBE_FreeCubeMainTable() {
+void __stdcall FreeCubeMainTable() {
     DATATBLS::DataTbls::UnloadBin(pTxtCubeMain);
 }
 
 // Returns a pointer to a cube recipe by index. Validates index against nTxtCubeMainSize and returns pTxtCubeMain[index]. Returns NULL if index is out of bounds.
 // 1.14d mac: 001421ba
-D2CubeMainTxt * __stdcall CUBE_GetRecipeByIndex(int32_t nIndex) {
+D2CubeMainTxt * __stdcall GetRecipeByIndex(int32_t nIndex) {
     if (!pTxtCubeMain) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34e);
       exit(-1);
@@ -682,11 +682,11 @@ D2CubeMainTxt * __stdcall CUBE_GetRecipeByIndex(int32_t nIndex) {
 
 // Returns the total number of cube recipes loaded from CubMain.txt. Returns nTxtCubeMainSize global.
 // 1.14d mac: 00142230
-int32_t __stdcall CUBE_GetRecipeCount() {
+int32_t __stdcall GetRecipeCount() {
     return nTxtCubeMainSize;
 }
 
-void __stdcall nullsub_Unref_0066a210(D2UnitStrc * pUnit, uint32_t dwParam2) {
+void __stdcall Unknown1(D2UnitStrc * pUnit, uint32_t dwParam2) {
 
 }
 
@@ -696,44 +696,44 @@ void __stdcall nullsub(D2UnitStrc * pUnit, uint32_t dwParam2) {
 }
 
 // 1.14d mac: 0017bef7
-void __stdcall FIELDTBLS_AllocPlayerData_NoOp(D2UnitStrc * dwUnused) {
+void __stdcall FieldTblsAllocPlayerDataNoOp2(D2UnitStrc * dwUnused) {
 
 }
 
 // 1.14d mac: 0017befc
-void __fastcall FIELDTBLS_FreePlayerData_STUB(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData8(D2UnitStrc * pUnit) {
 
 }
 
 // 1.14d mac: 0014bb78
-void __fastcall FIELDTBLS_InitTxtFiles_NoOp(D2PoolManagerStrc * pMemory) {
+void __fastcall FieldTblsInitTxtFilesNoOp(D2PoolManagerStrc * pMemory) {
 
 }
 
-void __stdcall FIELDTBLS_FreeTables_NoOp() {
+void __stdcall FieldTblsFreeTablesNoOp() {
 
 }
 
 // Body is only the halt at line 101.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __stdcall FIELDTBLS_Unused_HaltLine101() {
+void __stdcall FieldTblsHaltLine101() {
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x65);
     exit(-1);
 }
 
-int32_t __stdcall FIELDTBLS_GetFieldDataTableWidth() {
+int32_t __stdcall FieldTblsGetFieldDataTableWidth() {
     return gnFieldDataTableWidth;
 }
 
-int32_t __stdcall FIELDTBLS_GetFieldDataTableHeight() {
+int32_t __stdcall FieldTblsGetFieldDataTableHeight() {
     return gnFieldDataTableHeight;
 }
 
-void __stdcall FIELDTBLS_FreeTables_NoOp_Unref_0066b7f0() {
+void __stdcall FieldTblsFreeTablesNoOp2() {
 
 }
 
-static void CUBE_PadItemCodeString_Unref_006bcd50(char * szText1, char * szText2) {
+static void PadItemCodeString(char * szText1, char * szText2) {
     char cVar1;
     if (*szText1 == '\0') {
       cVar1 = ' ';
@@ -768,7 +768,7 @@ static void CUBE_PadItemCodeString_Unref_006bcd50(char * szText1, char * szText2
 }
 
 static void * keep_00668560 = (0 ? (CUBE_StripQuotesInline(*(char * *)0), (void *)0) : (void *)0);
-static void * keep_006bcd50 = (0 ? (CUBE_PadItemCodeString_Unref_006bcd50(*(char * *)0, *(char * *)0), (void *)0) : (void *)0);
+static void * keep_006bcd50 = (0 ? (PadItemCodeString(*(char * *)0, *(char * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Txt::Cube
 

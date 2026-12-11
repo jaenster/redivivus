@@ -343,12 +343,12 @@
       "calledFunctions": [
         "Q14_CheckDurielLairAndComplete",
         "GetPlayerData",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetQuestState",
         "Q14_SetDurielComplete"
       ],
@@ -391,8 +391,8 @@
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "Q14_SetDurielComplete"
       ],
@@ -551,7 +551,7 @@
         "GetPlayerData",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "SERVER_SpawnPortal",
         "QUEST_SetStateFlag",
         "IteratePlayerOrMonsterUnits",
@@ -638,8 +638,8 @@
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState"
       ],
@@ -679,8 +679,8 @@
       "calledFunctions": [
         "Q14_CheckTombEntryAndPropagate",
         "GetPlayerData",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetQuestState",
         "SetQuestState",
         "Lair",
@@ -730,12 +730,12 @@
         "GetPartyId",
         "ExecuteFunctionForEveryPartyMember",
         "QUEST_StubEmpty",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "NotifyPlayersAboutEvent",
         "IteratePlayerOrMonsterUnits",
         "FindUnitFromTable",
         "ChangeAnimMode",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "SetEvent"
       ],
       "usedTypes": [
@@ -1071,12 +1071,12 @@
         "Q14_TimerCreatePortal",
         "FindUnitFromTable",
         "ChangeAnimMode",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "SetEvent",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
         "CreateUnit",
         "ToggleHasPortalFlagRoom"
       ],
@@ -1113,7 +1113,7 @@
       "namespace": "D2Game::Quests::QUESTS::A2Q6",
       "calledFunctions": [
         "TakeStairs",
-        "UNITS_GetRoom"
+        "UnitGetRoom"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg"
@@ -1274,8 +1274,8 @@
         "Q14_CompleteHoradricStaffOnPartyMember",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState",
         "IsInteractingWithPlayer",
@@ -1365,13 +1365,13 @@
         "GetQuestDataByQuestNoInternal",
         "AddQuestTimer",
         "ChangeAnimMode",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetYPos",
         "GetXPos",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "DungeonFindRoomGame",
         "ToggleHasPortalFlagRoom"
       ],
       "usedTypes": [

@@ -193,7 +193,7 @@ DC6 * __fastcall ARCHIVE_LoadSpellsClassSkillicon(short * pSkillId) {
     }
 
     int nCharClass = *pSkillId;
-    nCharClass = D2Common::Skills::SKILLS_GetCharClassFromSkillId(nCharClass);
+    nCharClass = D2Common::Skills::GetCharClassFromSkillId(nCharClass);
     if (nCharClass >= 0 && nCharClass <= 6) {
       DC6* pNewArchive;
       if (!pSpellsClassSkillicon[nCharClass].pD2Archive) {
@@ -480,11 +480,11 @@ void __fastcall SPELLSEL_DrawSkillIconWithQuantity(DC6 * pDC6, short * pSkillId,
           {
           pPlayerUnit_lcl = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
           if (pPlayerUnit_lcl) {
-            iVar1 = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pPlayerUnit_lcl);
+            iVar1 = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pPlayerUnit_lcl);
             if (iVar1) {
               bIsStackable = D2Common::ITEMS::Items::IsStackable(pPlayerUnit_lcl);
               if (bIsStackable) {
-                nQuantity = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayerUnit_lcl, UNITSTAT_quantity, 0);
+                nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayerUnit_lcl, UNITSTAT_quantity, 0);
               }
             }
           }
@@ -493,19 +493,19 @@ void __fastcall SPELLSEL_DrawSkillIconWithQuantity(DC6 * pDC6, short * pSkillId,
           case 4:
           {
             pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
-            pPlayerUnit_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-            pAltWeapon = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
+            pPlayerUnit_lcl = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+            pAltWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
             if (pEquippedWeapon == pPlayerUnit_lcl) {
               pPlayerUnit_lcl = pAltWeapon;
             }
             if (pPlayerUnit_lcl) {
-              bIsWeaponType = D2Common::ITEMS::Items::ITEMS_IsA(pPlayerUnit_lcl, ITEMTYPE_Weapon);
+              bIsWeaponType = D2Common::ITEMS::Items::ITEMSIsA(pPlayerUnit_lcl, ITEMTYPE_Weapon);
               if (bIsWeaponType) {
-                iVar1 = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pPlayerUnit_lcl);
+                iVar1 = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pPlayerUnit_lcl);
                 if (iVar1) {
                   bIsStackable = D2Common::ITEMS::Items::IsStackable(pPlayerUnit_lcl);
                   if (bIsStackable) {
-                    nQuantity = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayerUnit_lcl, UNITSTAT_quantity, 0);
+                    nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayerUnit_lcl, UNITSTAT_quantity, 0);
                   }
                 }
               }
@@ -522,7 +522,7 @@ void __fastcall SPELLSEL_DrawSkillIconWithQuantity(DC6 * pDC6, short * pSkillId,
 // 1.14d mac: 000ed4e7
 void __fastcall SPELLSEL_DrawSkillIcon(short * pSkillId, int32_t nSlotIndex, int32_t nSkillId, GLOBALPALLETE nGlobalPaletteShift, int32_t nIconX, int32_t nIconY, int32_t bIsLeftHand) {
     DC6* pSkillArchive;
-    uint32_t nSkillCharClass = D2Common::Skills::SKILLS_GetCharClassFromSkillId(*pSkillId);
+    uint32_t nSkillCharClass = D2Common::Skills::GetCharClassFromSkillId(*pSkillId);
     if (nSkillCharClass <= 6) {
       if (!pSpellsClassSkillicon[nSkillCharClass].pD2Archive) {
         pSpellsClassSkillicon[nSkillCharClass].pD2Archive = ui::ARCHIVE_LoadOverlayImageUsedInGame(pSpellsClassSkillicon[nSkillCharClass].szSpelliconPath);
@@ -582,7 +582,7 @@ static int32_t __stdcall SPELLSEL_RegisterSkillSlot(int32_t nSlotX, int32_t bLef
     gSpellSelGridRegion.aSkillGridRow2[gSpellSelGridRegion.sGridIndex[0]] = nSlotIndex;
     eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UI\\spellsel.cpp", 0x23d);
     gSpellSelGridRegion.aLeftHandSlots[gSpellSelGridRegion.sGridIndex[0]] = eSkillId;
-    D2Common::Skills::SKILLS_GetSkillData(pSkill, gSpellSelGridRegion.aRightHandSlots + gSpellSelGridRegion.sGridIndex[0], nullptr, nullptr, nullptr);
+    D2Common::Skills::GetSkillData(pSkill, gSpellSelGridRegion.aRightHandSlots + gSpellSelGridRegion.sGridIndex[0], nullptr, nullptr, nullptr);
     *(uint32_t*)((char*)&gSpellSelGridRegion.sGridIndex + 1) = nGridY;
     gSpellSelGridRegion.sGridIndex[0]++;
     if (!bLeftHand) {
@@ -602,7 +602,7 @@ int __fastcall SPELLSEL_FindChargedSkill1(D2UnitStrc * pUnit, int32_t nTargetSki
     }
 
     D2SkillStrc* pSkill = D2Common::Units::GetFirstSkill(pUnit);
-    while (pSkill && ((pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill) , !pSkillsTxt || (nQuantity = D2Common::Skills::SKILL_GetQuantity(pSkill) , nQuantity <= 0)) || pSkillsTxt->skill != nTargetSkillId)) {
+    while (pSkill && ((pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill) , !pSkillsTxt || (nQuantity = D2Common::Skills::GetQuantity(pSkill) , nQuantity <= 0)) || pSkillsTxt->skill != nTargetSkillId)) {
       pSkill = D2Common::Skills::GetNext(pSkill);
     }
 
@@ -618,7 +618,7 @@ int __fastcall SPELLSEL_FindChargedSkill2(D2UnitStrc * pUnit, int32_t nTargetSki
     }
 
     D2SkillStrc* pSkill = D2Common::Units::GetFirstSkill(pUnit);
-    while (pSkill && ((pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill) , !pSkillsTxt || (nQuantity = D2Common::Skills::SKILL_GetQuantity(pSkill) , nQuantity <= 0)) || pSkillsTxt->skill != nTargetSkillId)) {
+    while (pSkill && ((pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill) , !pSkillsTxt || (nQuantity = D2Common::Skills::GetQuantity(pSkill) , nQuantity <= 0)) || pSkillsTxt->skill != nTargetSkillId)) {
       pSkill = D2Common::Skills::GetNext(pSkill);
     }
 
@@ -634,7 +634,7 @@ int __fastcall SPELLSEL_FindChargedSkill3(D2UnitStrc * pUnit, int32_t nTargetSki
     }
 
     D2SkillStrc* pSkill = D2Common::Units::GetFirstSkill(pUnit);
-    while (pSkill && ((pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill) , !pSkillsTxt || (nQuantity = D2Common::Skills::SKILL_GetQuantity(pSkill) , nQuantity <= 0)) || pSkillsTxt->skill != nTargetSkillId)) {
+    while (pSkill && ((pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill) , !pSkillsTxt || (nQuantity = D2Common::Skills::GetQuantity(pSkill) , nQuantity <= 0)) || pSkillsTxt->skill != nTargetSkillId)) {
       pSkill = D2Common::Skills::GetNext(pSkill);
     }
 
@@ -650,7 +650,7 @@ int __fastcall SPELLSEL_FindChargedSkill4(D2UnitStrc * pUnit, int32_t nTargetSki
     }
 
     D2SkillStrc* pSkill = D2Common::Units::GetFirstSkill(pUnit);
-    while (pSkill && ((pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill) , !pSkillsTxt || (nQuantity = D2Common::Skills::SKILL_GetQuantity(pSkill) , nQuantity <= 0)) || pSkillsTxt->skill != nTargetSkillId)) {
+    while (pSkill && ((pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill) , !pSkillsTxt || (nQuantity = D2Common::Skills::GetQuantity(pSkill) , nQuantity <= 0)) || pSkillsTxt->skill != nTargetSkillId)) {
       pSkill = D2Common::Skills::GetNext(pSkill);
     }
 
@@ -675,7 +675,7 @@ void __stdcall INPUT_SpellSelectClick(D2UIMouseMsgStrc * pMsg) {
         D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(UNIT::Player::GetPlayerUnit_UI(), gSpellSelGridRegion.aLeftHandSlots[i], gSpellSelGridRegion.aRightHandSlots[i]);
         if (pSkill) {
           int nChargesLeft;
-          if (D2Common::Skills::GetOwnerGUID(pSkill) != -1 && D2Common::Skills::SKILLS_GetSkillData(pSkill, nullptr, nullptr, nullptr, &nChargesLeft) && nChargesLeft <= 0) {
+          if (D2Common::Skills::GetOwnerGUID(pSkill) != -1 && D2Common::Skills::GetSkillData(pSkill, nullptr, nullptr, nullptr, &nChargesLeft) && nChargesLeft <= 0) {
             if (ui::GetUIFlag(UI_SKILLSELECT)) {
               ui::SetUIFlag(UI_SKILLSELECT, UI_RESET, 0);
             }
@@ -743,7 +743,7 @@ void __stdcall SPELLSEL_ClearChargedSkillBindings() {
     do {
       pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
       if (pSkillsTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
-        nLine = D2Common::Skills::SKILL_GetQuantity(pSkill);
+        nLine = D2Common::Skills::GetQuantity(pSkill);
         SPELLSEL_ClearSkillBinding(&pSkillsTxt->skill, nLine);
       }
 
@@ -817,7 +817,7 @@ static int SPELLSEL_IsSkillSlotValid(int32_t nSlot) {
       return 1;
     }
 
-    BOOL bHasSkillData = D2Common::Skills::SKILLS_GetSkillData(pSkill, nullptr, nullptr, nullptr, &nChargesLeft);
+    BOOL bHasSkillData = D2Common::Skills::GetSkillData(pSkill, nullptr, nullptr, nullptr, &nChargesLeft);
     if (!(bHasSkillData && nChargesLeft <= 0)) {
       return 1;
     }
@@ -886,7 +886,7 @@ void __stdcall SPELLSEL_AutoBindNonChargedSkills() {
     int nFreeSlot = 0;
     int nGridIdx = 0;
     do {
-      pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, gSpellSelGridRegion.aLeftHandSlots[nGridIdx]);
+      pSkill = D2Common::Skills::GetSkillByEnum(pUnit, gSpellSelGridRegion.aLeftHandSlots[nGridIdx]);
       if (pSkill) {
         pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
         if (pSkillsTxt && !(pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) && nFreeSlot <= 0xf) {
@@ -990,15 +990,15 @@ void __fastcall SPELLSEL_DrawSkillGrid(D2UnitStrc * pUnit, int32_t nGridStartX, 
         if (pSkillsTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[4]) {
           continue;
         }
-        if (D2Common::Skills::SKILL_GetFlags(pCurSkill) & 8) {
+        if (D2Common::Skills::GetFlags(pCurSkill) & 8) {
           continue;
         }
         int32_t nOwnerGUID = -1;
         int32_t nChargesLeft = 0;
         int32_t nChargeQty = 0;
-        BOOL bIsCharged = D2Common::Skills::SKILLS_GetSkillData(pCurSkill, &nOwnerGUID, nullptr, nullptr, &nChargesLeft);
+        BOOL bIsCharged = D2Common::Skills::GetSkillData(pCurSkill, &nOwnerGUID, nullptr, nullptr, &nChargesLeft);
         if (!bWeaponSwap && !bIsCharged) {
-          nChargeQty = D2Common::Skills::SKILL_GetQuantity(pCurSkill);
+          nChargeQty = D2Common::Skills::GetQuantity(pCurSkill);
           if (nChargeQty > 0 && (pSkillsTxt->aFlagBytes[4] & Fog::BitBuffer::gadwBitMasks[4])) {
             bIsCharged = 1;
           }
@@ -1212,7 +1212,7 @@ void __stdcall SPELLSEL_ClearWaitingForSkillFlag() {
 int __stdcall SPELLSEL_IsWaitingForSkill() {
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     if (pUnit) {
-      BOOL eState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable);
+      BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable);
       if (!eState) {
         return BooleanWaitingForSkillingMaybe;
       }
@@ -1595,10 +1595,10 @@ void __stdcall INPUT_SkillTreeLeftClick(D2UIMouseMsgStrc * pMsg) {
     }
 
     if (nClickX > ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140 && nClickX < ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x58) {
-      if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, UNITSTAT_newskills, 0) <= 0) {
+      if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_newskills, 0) <= 0) {
         for (int i = 0; i < D2Common::Skills::AmountOfSkillsByClassId(nClassId); i++) {
-          eD2Skills eSkill = D2Common::Skills::SKILLS_GetClassSkillByIndex(nClassId, i);
-          D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
+          eD2Skills eSkill = D2Common::Skills::GetClassSkillByIndex(nClassId, i);
+          D2SkillsTxt* pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
           if (!pSkillTxt) {
             continue;
           }
@@ -1671,10 +1671,10 @@ void __stdcall INPUT_SkillTreeLeftClick(D2UIMouseMsgStrc * pMsg) {
     }
 
     if (nClickX > ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140 && nClickX < ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x58) {
-      if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, UNITSTAT_newskills, 0) > 0) {
+      if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_newskills, 0) > 0) {
         for (int i = 0; i < D2Common::Skills::AmountOfSkillsByClassId(nClassId); i++) {
-          eD2Skills eSkill = D2Common::Skills::SKILLS_GetClassSkillByIndex(nClassId, i);
-          if (!D2Common::Skills::TXT_Skills_GetLine(eSkill)) {
+          eD2Skills eSkill = D2Common::Skills::GetClassSkillByIndex(nClassId, i);
+          if (!D2Common::Skills::SkillsGetLine(eSkill)) {
             continue;
           }
 
@@ -1767,11 +1767,11 @@ void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
     }
 
     if (nClickX > ui::ScreenSizeX / 2) {
-      const int32_t nNewSkills = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_newskills, 0);
+      const int32_t nNewSkills = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_newskills, 0);
       if (nNewSkills > 0) {
         for (int skillIdOfClass = 0; skillIdOfClass < D2Common::Skills::AmountOfSkillsByClassId(classId); skillIdOfClass++) {
-          const eD2Skills eSkill = D2Common::Skills::SKILLS_GetClassSkillByIndex(classId, skillIdOfClass);
-          D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
+          const eD2Skills eSkill = D2Common::Skills::GetClassSkillByIndex(classId, skillIdOfClass);
+          D2SkillsTxt* pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
           if (!pSkillTxt) {
             continue;
           }
@@ -1806,7 +1806,7 @@ void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
                     nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
                   }
 
-                  if (nSkillLevel <= D2Common::Skills::SKILL_GetMaxLevelForSkill((int)pSkillTxt->skill) && !SPELLSEL_IsWaitingForSkill()) {
+                  if (nSkillLevel <= D2Common::Skills::GetMaxLevelForSkill((int)pSkillTxt->skill) && !SPELLSEL_IsWaitingForSkill()) {
                     GAME::Msg::NET_D2GS_CLIENT_Send_SHORT(';', (uint16_t)eSkill);
                     BooleanWaitingForSkillingMaybe = 0;
                   }
@@ -1963,10 +1963,10 @@ void __stdcall DRAW_UI_SkillSkillsWithAvailableSkills() {
     wszNewSkills[7] = L'\0';
     wszNewSkills[8] = L'\0';
     wszNewSkills[9] = L'\0';
-    wsprintfA(szNewSkills, "%i", D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, UNITSTAT_newskills, 0));
+    wsprintfA(szNewSkills, "%i", D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_newskills, 0));
     D2Lang::toUnicode(wszNewSkills, szNewSkills, 9);
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
-    if ((pUnit && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable)) || BooleanWaitingForSkillingMaybe) {
+    if ((pUnit && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) || BooleanWaitingForSkillingMaybe) {
       D2Win::Src::D2WinFont::D2WinFontDrawText(wszNewSkills, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x34, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 400, 1, 0);
     } else {
       D2Win::Src::D2WinFont::D2WinFontDrawText(wszNewSkills, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x34, Inv::gnPanelOffsetY + Inv::ScreenSizeY - 400, 0, 0);
@@ -1974,9 +1974,9 @@ void __stdcall DRAW_UI_SkillSkillsWithAvailableSkills() {
 
     BOOL bCanSkill;
     int nCurLevel;
-    int32_t nNewSkillPoints = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, UNITSTAT_newskills, 0);
+    int32_t nNewSkillPoints = D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_newskills, 0);
     for (int i = 0; i < D2Common::Skills::AmountOfSkillsByClassId(nClassId); i++) {
-      eD2Skills eSkill = D2Common::Skills::SKILLS_GetClassSkillByIndex(nClassId, i);
+      eD2Skills eSkill = D2Common::Skills::GetClassSkillByIndex(nClassId, i);
       D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
       if (!pSkillTxt) {
         continue;
@@ -1987,7 +1987,7 @@ void __stdcall DRAW_UI_SkillSkillsWithAvailableSkills() {
         continue;
       }
 
-      if (D2Common::Skills::SkillCalculateIfWeCanSkillThisSkill(pPlayer, eSkill)) {
+      if (D2Common::Skills::SkillCalcIfWeCanSkillThisSkill(pPlayer, eSkill)) {
         bCanSkill = TRUE;
         nCurLevel = 0;
         D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pPlayer, eSkill, -1);
@@ -1995,11 +1995,11 @@ void __stdcall DRAW_UI_SkillSkillsWithAvailableSkills() {
           nCurLevel = D2Common::Skills::GetSkillLevel(pPlayer, pSkill, 0);
         }
 
-        if (nCurLevel >= D2Common::Skills::SKILL_GetMaxLevelForSkill(pSkillTxt->skill)) {
+        if (nCurLevel >= D2Common::Skills::GetMaxLevelForSkill(pSkillTxt->skill)) {
           bCanSkill = FALSE;
         }
 
-        if (!D2Common::Skills::SKILLS_CheckRequiredAttributes(pPlayer, eSkill)) {
+        if (!D2Common::Skills::CheckRequiredAttributes(pPlayer, eSkill)) {
           bCanSkill = FALSE;
         }
 
@@ -2065,7 +2065,7 @@ void __stdcall SKILLTREE_DrawAllSkillNodes() {
     }
 
     for (int nSkillIdx = 0; nSkillIdx < D2Common::Skills::AmountOfSkillsByClassId(D2Common::Units::GetClassId(pUnit)); ++nSkillIdx) {
-      eD2Skills eSkill = D2Common::Skills::SKILLS_GetClassSkillByIndex(D2Common::Units::GetClassId(pUnit), nSkillIdx);
+      eD2Skills eSkill = D2Common::Skills::GetClassSkillByIndex(D2Common::Units::GetClassId(pUnit), nSkillIdx);
       D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
       if (!pSkillTxt) {
         continue;
@@ -2102,7 +2102,7 @@ void __stdcall DRAW_UI_SkillWindow() {
     gnSpellSelSkillTreeClickY = 1;
     SPELLSEL_DrawSkilltreeBackground(pSpellsClassSkilltree[nD2PlayerClassID].pD2Archive, nSkillTreeActiveTab);
     DRAW_UI_SkillsWindow_II();
-    int32_t nNewSkills = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_newskills, 0);
+    int32_t nNewSkills = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_newskills, 0);
     if (nNewSkills > 0) {
       gbSpellSelSkillTreeScrolling = 1;
       gnSpellSelSkillTreeOffsetY = 1;

@@ -273,7 +273,7 @@
         "MISC_InitD2IniAndIgnorelist",
         "memset",
         "MISC_GetValueFromD2Ini",
-        "MISC_InitIgnorelist",
+        "InitIgnorelist",
         "MISC_ParseCommandLineAndPutIntoD2IniData"
       ],
       "usedTypes": [
@@ -392,7 +392,7 @@
         "ApplicationRunCurrentMode",
         "FreeAsyncData",
         "FreeMCP",
-        "IGNORELIST_Shutdown",
+        "Shutdown",
         "FreeMemoryPool"
       ],
       "usedTypes": [

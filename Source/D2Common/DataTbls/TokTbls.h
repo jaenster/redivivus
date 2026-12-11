@@ -171,18 +171,18 @@ void __stdcall GetBodyDimensions(int32_t neInventoryPage, int32_t nScreenMode, s
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Loads and merges plrtype.txt and plrmode.txt token tables into a single contiguous server allocation. Compiles both tables (fields: name/ASCII, token/RAW4) via CompileTxt, concatenates them, frees the intermediate bins, and stores the combined pointer in pTxtPlrTypeMode1/2/3 with total count in nTxtPlrTypeModeSize.
 // @sourcefile .\DATATBLS\TokTbls.cpp
-void __fastcall TXT_AllocTxt_plrmode_plrtype(struct D2PoolManagerStrc * pMemory);
+void __fastcall AllocTxtPlrmodePlrtype(struct D2PoolManagerStrc * pMemory);
 // Defines the field schema for the monmode.txt data table and compiles it. Builds a D2BinFieldInputStrc array (name, token, and the per-mode direction-count bytes DT/NU/WL/GH/A1/A2/BL/SC/S1-S4/DD/KB/SQ/RN_Dir) describing each monster animation mode, then calls CompileTxt to load and pack the rows into a struct of stride 0x34. Stores the result and row count into the global pTxtMonMode1/2/3 and nTxtMonModeSize.
-void __fastcall TXT_AllocTxt_monmode(struct D2PoolManagerStrc * pMemory);
-// Loads and merges objtype.txt and objmode.txt token tables into a single contiguous server allocation. Mirrors TXT_AllocTxt_plrmode_plrtype but for object tokens; stores combined pointer in pTxtObjTypeMode with count in nTxtObjTypeModeSize.
+void __fastcall AllocTxtMonmode(struct D2PoolManagerStrc * pMemory);
+// Loads and merges objtype.txt and objmode.txt token tables into a single contiguous server allocation. Mirrors AllocTxtPlrmodePlrtype but for object tokens; stores combined pointer in pTxtObjTypeMode with count in nTxtObjTypeModeSize.
 // @sourcefile .\DATATBLS\TokTbls.cpp
-void __fastcall TXT_AllocTxt_objtype_objmode(struct D2PoolManagerStrc * pMemory);
-void __fastcall TXT_AllocTxt_composit(struct D2PoolManagerStrc * pMemory);
-void __fastcall TXT_AllocTxt_armtype(struct D2PoolManagerStrc * pMemory);
+void __fastcall AllocTxtObjtypeObjmode(struct D2PoolManagerStrc * pMemory);
+void __fastcall AllocTxtComposit(struct D2PoolManagerStrc * pMemory);
+void __fastcall AllocTxtArmtype(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\DATATBLS\TokTbls.cpp
 void __stdcall FreeTokenTables();
 // Builds the D2BinFieldInputStrc schema describing inventory.txt (the equipment/inventory grid layout panel) and compiles it via DataTbls::CompileTxt into the pTxtInventory table. Fields map per body-location screen rectangles (invLeft/Right/Top/Bottom, gridX/Y, gridBox W/H, and per-slot rArm/torso/lArm/head/neck/rHand/lHand/belt/feet/gloves left/right/top/bottom/width/height). Asserts the produced record count is exactly 0x20 (else fatal Fog error). Called once during table init; allocates from the passed D2PoolManagerStrc.
-void __fastcall TXT_AllocTxt_inventory(struct D2PoolManagerStrc * pMemory);
+void __fastcall AllocTxtInventory(struct D2PoolManagerStrc * pMemory);
 void __stdcall FreeInventoryTable();
 #endif // D2_MODULE_D2Common
 // 2 internal functions (defined in .cpp)

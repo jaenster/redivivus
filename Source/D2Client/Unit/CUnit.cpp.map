@@ -271,7 +271,7 @@
       "namespace": "D2Client::UNIT::CUnit",
       "calledFunctions": [
         "CLIENT_SendIdlePlayerMessage",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "PlayerMessage"
       ],
       "usedTypes": [
@@ -299,9 +299,9 @@
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
         "PLAYER_PlaceUnitInRoom",
-        "InitializeStaticPath",
+        "InitStaticPath",
         "BlockCollisionPath",
-        "DRLGROOM_AddUnitToRoom"
+        "DrlgRoomAddUnitToRoom"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -340,10 +340,10 @@
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
         "CLIENT_UpdateMonsterAllegiance",
-        "UNITS_GetRoom",
-        "DRLGROOM_IncreaseAlliedCount",
-        "PATH_UpdateCollisionWidth",
-        "DRLGROOM_DecreaseAlliedCount"
+        "UnitGetRoom",
+        "DrlgRoomIncreaseAlliedCount",
+        "UpdateCollisionWidth",
+        "DrlgRoomDecreaseAlliedCount"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -474,7 +474,7 @@
       "namespace": "D2Client::UNIT::CUnit",
       "calledFunctions": [
         "CLIENT_ClearChangedStatFlags_Thunk",
-        "STATLIST_ClearChangedStatFlags"
+        "ClearChangedStatFlags"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -733,8 +733,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UNITS_GetRoom",
-        "DUNGEON_GetLvlWarpTxtForWarpUnit",
+        "UnitGetRoom",
+        "GetLvlWarpTxtForWarpUnit",
         "GetXPos",
         "GetYPos",
         "CoordsMapToScreen"
@@ -907,7 +907,7 @@
         "SKILL_SelectProc_IsConvertibleCorpse",
         "D2CheckIfCorpseIsConsumable",
         "MONSTER_CanBeConverted",
-        "TXT_MonStats_GetBaseId"
+        "MonStatsGetBaseId"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1010,7 +1010,7 @@
       "calledFunctions": [
         "IsSelected",
         "GetSelectedUnit",
-        "TXT_Objects_GetLine"
+        "ObjectsGetLine"
       ],
       "usedTypes": [
         "D2ObjectsTxt",
@@ -1106,7 +1106,7 @@
         "ChangeAnimMode",
         "GetYPos",
         "GetXPos",
-        "PATH_SetDirectionToTarget"
+        "SetDirectionToTarget"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -1139,7 +1139,7 @@
         "exit",
         "GetYPos",
         "GetXPos",
-        "PATH_SetDirectionToTarget"
+        "SetDirectionToTarget"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -1201,7 +1201,7 @@
       "namespace": "D2Client::UNIT::CUnit",
       "calledFunctions": [
         "PlayerCanBeInterrupted",
-        "INVENTORY_GetHandItem",
+        "INVENTORYGetHandItem",
         "SKILL_IsSequenceInputReady"
       ],
       "usedTypes": [
@@ -1233,7 +1233,7 @@
       "namespace": "D2Client::UNIT::CUnit",
       "calledFunctions": [
         "GetCurrentRoom",
-        "UNITS_GetRoom"
+        "UnitGetRoom"
       ],
       "usedTypes": [
         "D2RoomStrc"
@@ -1252,7 +1252,7 @@
       "namespace": "D2Client::UNIT::CUnit",
       "calledFunctions": [
         "UpdateObjectAutoLightOnPeriodChange",
-        "DRLGENV_GetPeriodOfDayFromAct",
+        "DrlgEnvGetPeriodOfDayFromAct",
         "OBJECT_CheckAutoLight",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1339,7 +1339,7 @@
       "namespace": "D2Client::UNIT::CUnit",
       "calledFunctions": [
         "CUNIT_ClearDeadSetAttackable",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset"
+        "MonStatsMonStats2GetFlagsByBitOffset"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1414,8 +1414,8 @@
       "namespace": "D2Client::UNIT::CUnit",
       "calledFunctions": [
         "IsAlive",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset",
-        "TXT_Objects_GetLine"
+        "MonStatsMonStats2GetFlagsByBitOffset",
+        "ObjectsGetLine"
       ],
       "usedTypes": [
         "D2ObjectsTxt",
@@ -1609,7 +1609,7 @@
       "calledFunctions": [
         "ROOM_GetWarpDestinationName",
         "GetWarpDestinationLevel",
-        "TXT_Levels_GetLine"
+        "LevelsGetLine"
       ],
       "usedTypes": [
         "D2LevelsTxt",
@@ -1647,14 +1647,14 @@
         "exit",
         "PLAYER_GetMonsterOwnerId",
         "strlen",
-        "TXT_MonStats_GetLine",
+        "MonStatsGetLine",
         "GetLocaleString",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "CUNIT_IterateUntilWarp",
         "ROOM_GetWarpDestinationName",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "IsShrine",
-        "TXT_Items_GetLine"
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -1692,7 +1692,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UNIT_GetUnitState"
+        "StatsGetState"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1807,8 +1807,8 @@
       "namespace": "D2Client::UNIT::CUnit",
       "calledFunctions": [
         "CUNIT_IsItemInUnitInventory",
-        "INVENTORY_GetFirstItem",
-        "INVENTORY_GetNextItem",
+        "GetFirstItem",
+        "GetNextItem",
         "GetCarriedItem",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1932,7 +1932,7 @@
         "SKILL_IsTargetOwnedPet",
         "GetLeftSkill",
         "GetSkillId",
-        "TXT_Skills_GetLine",
+        "SkillsGetLine",
         "GetRightSkill",
         "GetRosterOwnerGUID"
       ],
@@ -2007,17 +2007,17 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "QSERVER_FindUnitInFirstActiveGame",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "PATH_GetCollisionTypeAt",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
+        "GetCollisionTypeAt",
         "memcpy",
-        "PATH_GetFlags0x20",
+        "GetFlags0x20",
         "SetUnsetFlags0x20",
         "GetCurrentSkill",
-        "SKILL_GetFlags",
-        "SKILL_SetFlags",
-        "PATH_SetOrClearFlag0x2000",
-        "DRLGROOM_IsRoomInTown",
+        "GetFlags",
+        "SetFlags",
+        "SetOrClearFlag0x2000",
+        "DrlgRoomIsRoomInTown",
         "ChangeAnimMode"
       ],
       "usedTypes": [
@@ -2076,8 +2076,8 @@
       "namespace": "D2Client::UNIT::CUnit",
       "calledFunctions": [
         "FindRoom",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
         "FindRoomBySubtileCoordinates",
         "SStrPrintf",
         "GetInstructionPointer",
@@ -2115,21 +2115,21 @@
         "CLIENT_TeleportUnitToPosition",
         "ClearSelectedUnit",
         "FindRoom",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetCurrentSkill",
         "GetSkillsTxt",
         "DRAW_WORLD_SetWarpFadeTimer",
         "UpdatePops",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "LVLTBLS_GetNoPer",
+        "DrlgRoomGetLevelIdFromRoom",
+        "GetNoPer",
         "SetPerspectiveCapable",
-        "TXT_Levels_GetLine",
+        "LevelsGetLine",
         "LoadActPalette",
         "PaletteSetAct",
-        "PATH_GetCollisionMaskAt",
+        "GetCollisionMaskAt",
         "GetUnitSizeX",
-        "GetFreeCoordinates_WithNeighboorRooms",
-        "PATH_GetCollisionTypeAt",
+        "GetFreeCoordinatesWithNeighboorRooms",
+        "GetCollisionTypeAt",
         "AUTOMAP_SetRefreshDelay",
         "WEATHER_ClearParticleArrays",
         "CLIENT_SendIdlePlayerMessage",
@@ -2229,7 +2229,7 @@
         "FreeStaticPath",
         "MISSILE_FreeClientMissile",
         "ITEM_FreeItemUnit",
-        "ITEMDATA_Free",
+        "Free",
         "RemoveUnitFromRoom",
         "FreeEventList",
         "FreeServerCmd",
@@ -2308,7 +2308,7 @@
         "GetTargetUnit",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "PATH_SetDirectionToTarget"
+        "SetDirectionToTarget"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -2340,13 +2340,13 @@
       "calledFunctions": [
         "IsAllyOf",
         "CanInteractWith",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
         "GetRosterOwnerGUID",
         "IsActive",
         "ROSTER_CheckPlayerCanLoot",
         "GetFlag",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset",
+        "MonStatsMonStats2GetFlagsByBitOffset",
         "SKILL_IsTargetOwnedPet"
       ],
       "usedTypes": [
@@ -2517,12 +2517,12 @@
         "InitCommonData",
         "CLIENT_CheckExpansion",
         "FindRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "SEED_InitDefault",
-        "STRUCT_CreateDataItem",
+        "InitDefault",
+        "CreateDataItem",
         "ResetItemSeed",
-        "InitSeed_Param_666",
+        "InitSeedParam666",
         "JoinRoomSetup",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2531,9 +2531,9 @@
         "AllocObjectData",
         "MISSILE_InitMissileUnit",
         "ITEM_SetAnimModeAndPlace",
-        "InitializeStaticPath",
+        "InitStaticPath",
         "BlockCollisionPath",
-        "DRLGROOM_AddUnitToRoom",
+        "DrlgRoomAddUnitToRoom",
         "WALL2_InitUnitGfx",
         "UpdateAnimSpeed",
         "FinalizeCreation",
@@ -2648,10 +2648,10 @@
         "AllocUnit",
         "CLIENT_CheckExpansion",
         "FindRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "SEED_InitDefault",
-        "InitSeed_Param_666",
+        "InitDefault",
+        "InitSeedParam666",
         "JoinRoomSetup",
         "WALL2_InitUnitGfx",
         "UpdateAnimSpeed",
@@ -2769,8 +2769,8 @@
         "ChangeAnimMode",
         "AllocUnit",
         "FindRoom",
-        "SEED_InitDefault",
-        "InitSeed_Param_666",
+        "InitDefault",
+        "InitSeedParam666",
         "MONSTER_SetMonStatsTxtAndType",
         "SetUnsetMonsterType",
         "CheckMonTypeForMonster",
@@ -2784,20 +2784,20 @@
         "SetStepNum",
         "CLIENT_PlaySkillVisualEffect",
         "IsMonsterUnique",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset",
+        "MonStatsMonStats2GetFlagsByBitOffset",
         "PALSHIFT_GenerateShiftDuration",
         "GetDificulity",
         "ROSTER_IsUnitHostileToPlayer",
         "GetBossId",
-        "TXT_SuperUniques_GetLine",
+        "SuperUniquesGetLine",
         "GFX_SetCofDataFlags",
         "GFX_SetPalShiftIndex",
         "FinalizeCreation",
         "GetSkillId",
         "GetSeed",
         "MERC_InitializeFromPacket",
-        "MONSTER_GetMercType",
-        "STRUCT_CreatePlayerInventory",
+        "GetMercType",
+        "CreatePlayerInventory",
         "PlayUnitInitSound"
       ],
       "usedTypes": [
@@ -2902,7 +2902,7 @@
       "namespace": "D2Client::UNIT::CUnit",
       "calledFunctions": [
         "ROOM_SpawnPresetUnitAtCoords",
-        "DRLGROOM_GetRoomCoordinates",
+        "DrlgRoomGetRoomCoordinates",
         "CreateMissileOrMonster"
       ],
       "usedTypes": [
@@ -2934,7 +2934,7 @@
       "calledFunctions": [
         "CreateUnitsForMissiles",
         "GetPresetUnitsFromRoom",
-        "DRLGROOM_GetRoomCoordinates",
+        "DrlgRoomGetRoomCoordinates",
         "CreateMissileOrMonster"
       ],
       "usedTypes": [
@@ -2971,12 +2971,12 @@
         "IsActive",
         "CheckFlags",
         "GetAnimOrSeqMode",
-        "SKILLS_GetStateTransformGfx",
+        "GetStateTransformGfx",
         "GetScreenX",
         "GetScreenY",
-        "TXT_MonStats_GetMonStats2",
+        "MonStatsGetMonStats2",
         "GFX_IsUnitInsideBounds",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "GetUIFlag",
         "WARP_IsPointInClickArea",
         "GetInstructionPointer",
@@ -3033,12 +3033,12 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "INVENTORY_GetFirstItem",
-        "INVENTORY_GetNextItem",
-        "ITEM_GetGUID",
+        "GetFirstItem",
+        "GetNextItem",
+        "ItemGetGUID",
         "CUNIT_IsItemInAnyInventory",
         "ITEM_RemoveItemStatsFromOwner",
-        "INVENTORY_RemoveItem",
+        "RemoveItem",
         "RemoveObject"
       ],
       "usedTypes": [

@@ -900,7 +900,7 @@
       ]
     },
     {
-      "name": "HasBonusStats",
+      "name": "sHasBonusStats",
       "address": "0064a850",
       "lines": [
         {
@@ -910,10 +910,10 @@
       ],
       "namespace": "D2Common::Units::Missile",
       "calledFunctions": [
-        "HasBonusStats",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "SKILLS_GetItemBonusDamage"
+        "sHasBonusStats",
+        "StatsGetCurrentStat",
+        "UnitGetStatValueUnchecked",
+        "GetItemBonusDamage"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -933,7 +933,7 @@
       ]
     },
     {
-      "name": "AddStatsToDamage",
+      "name": "sAddStatsToDamage",
       "address": "0064a930",
       "lines": [
         {
@@ -943,8 +943,8 @@
       ],
       "namespace": "D2Common::Units::Missile",
       "calledFunctions": [
-        "AddStatsToDamage",
-        "STATSEX_GetCurrentStat"
+        "sAddStatsToDamage",
+        "StatsGetCurrentStat"
       ],
       "usedTypes": [
         "D2MissileDamageDataStrc",
@@ -968,7 +968,7 @@
       ]
     },
     {
-      "name": "CalculateFinalDamage",
+      "name": "sCalcFinalDamage",
       "address": "0064aa60",
       "lines": [
         {
@@ -978,7 +978,7 @@
       ],
       "namespace": "D2Common::Units::Missile",
       "calledFunctions": [
-        "CalculateFinalDamage"
+        "sCalcFinalDamage"
       ],
       "usedTypes": [
         "D2MissileDamageDataStrc",
@@ -997,7 +997,7 @@
       ]
     },
     {
-      "name": "CalculateMasteryBonus",
+      "name": "sCalcMasteryBonus",
       "address": "0064aba0",
       "lines": [
         {
@@ -1007,8 +1007,8 @@
       ],
       "namespace": "D2Common::Units::Missile",
       "calledFunctions": [
-        "CalculateMasteryBonus",
-        "STATSEX_GetCurrentStat",
+        "sCalcMasteryBonus",
+        "StatsGetCurrentStat",
         "D2ApplyPercent"
       ],
       "usedTypes": [
@@ -1044,8 +1044,8 @@
       "namespace": "D2Common::Units::Missile",
       "calledFunctions": [
         "SetDamageStats",
-        "STATLIST_SetUnitStat",
-        "STATLIST_GetItemStatBonusValues"
+        "SetUnitStat",
+        "GetItemStatBonusValues"
       ],
       "usedTypes": [
         "D2MissileDamageDataStrc",
@@ -1086,8 +1086,8 @@
       "namespace": "D2Common::Units::Missile",
       "calledFunctions": [
         "GetMinDamage",
-        "SKILLS_GetValueByLevelBreakpoints",
-        "MISSILE_EvalMissileCalc",
+        "GetValueByLevelBreakpoints",
+        "EvalMissileCalc",
         "D2ApplyPercent"
       ],
       "usedTypes": [
@@ -1128,8 +1128,8 @@
       "namespace": "D2Common::Units::Missile",
       "calledFunctions": [
         "GetMaxDamage",
-        "SKILLS_GetValueByLevelBreakpoints",
-        "MISSILE_EvalMissileCalc",
+        "GetValueByLevelBreakpoints",
+        "EvalMissileCalc",
         "D2ApplyPercent"
       ],
       "usedTypes": [
@@ -1194,8 +1194,8 @@
       "namespace": "D2Common::Units::Missile",
       "calledFunctions": [
         "GetMinElemDamage",
-        "SKILLS_GetValueByLevelBreakpoints",
-        "MISSILE_EvalMissileCalc",
+        "GetValueByLevelBreakpoints",
+        "EvalMissileCalc",
         "D2ApplyPercent"
       ],
       "usedTypes": [
@@ -1235,8 +1235,8 @@
       "namespace": "D2Common::Units::Missile",
       "calledFunctions": [
         "GetMaxElemDamage",
-        "SKILLS_GetValueByLevelBreakpoints",
-        "MISSILE_EvalMissileCalc",
+        "GetValueByLevelBreakpoints",
+        "EvalMissileCalc",
         "D2ApplyPercent"
       ],
       "usedTypes": [
@@ -1319,7 +1319,7 @@
         "GetElementalLength",
         "GetMinDamage",
         "GetMaxDamage",
-        "SKILLS_CalcDiminishingReturns"
+        "CalcDiminishingReturns"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -1352,7 +1352,7 @@
       ]
     },
     {
-      "name": "MISSILE_Min",
+      "name": "Min",
       "address": "0064b700",
       "lines": [
         {
@@ -1362,7 +1362,7 @@
       ],
       "namespace": "D2Common::Units::Missile",
       "calledFunctions": [
-        "MISSILE_Min"
+        "Min"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1388,7 +1388,7 @@
       ]
     },
     {
-      "name": "MISSILE_Max",
+      "name": "Max",
       "address": "0064b710",
       "lines": [
         {
@@ -1398,7 +1398,7 @@
       ],
       "namespace": "D2Common::Units::Missile",
       "calledFunctions": [
-        "MISSILE_Max"
+        "Max"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1435,7 +1435,7 @@
       "namespace": "D2Common::Units::Missile",
       "calledFunctions": [
         "GetRandomNumberInRange",
-        "RANDOM_RandomNumberSelector"
+        "RandomRandomNumberSelector"
       ],
       "usedTypes": [
         "D2MissileRandCalcStrc",
@@ -1473,9 +1473,9 @@
       "namespace": "D2Common::Units::Missile",
       "calledFunctions": [
         "GetSpecialParamValueForSkillMissile",
-        "SKILLS_GetSkillByEnum",
+        "GetSkillByEnum",
         "GetSkillLevel",
-        "SKILLDESC_EvalDescCalcValue"
+        "EvalDescCalcValue"
       ],
       "usedTypes": [
         "D2MissileCalcContextStrc",
@@ -1505,7 +1505,7 @@
       ]
     },
     {
-      "name": "MISSILE_EvalMissileCalc",
+      "name": "EvalMissileCalc",
       "address": "0064b7c0",
       "lines": [
         {
@@ -1515,7 +1515,7 @@
       ],
       "namespace": "D2Common::Units::Missile",
       "calledFunctions": [
-        "MISSILE_EvalMissileCalc",
+        "EvalMissileCalc",
         "EvaluateCalcExpression"
       ],
       "usedTypes": [
@@ -1566,29 +1566,29 @@
         "GetMinElemDamage",
         "GetMaxElemDamage",
         "GetElementalLength",
-        "CalculateMasteryBonus",
+        "sCalcMasteryBonus",
         "GetSkillId",
-        "TXT_Skills_GetLine",
-        "SKILL_CalcMinDamage",
-        "SKILL_CalcMaxDamage",
-        "SERVER_MinDamage",
-        "SERVER_MaxDamage",
-        "SKILLS_GetElementalLength",
-        "HasBonusStats",
-        "STATSEX_GetCurrentStat",
+        "SkillsGetLine",
+        "CalcMinDamage",
+        "CalcMaxDamage",
+        "MinDamage",
+        "MaxDamage",
+        "GetElementalLength",
+        "sHasBonusStats",
+        "StatsGetCurrentStat",
         "GetWeaponBySkill",
         "GetEquippedWeapon",
-        "MONSTER_GetMercType",
+        "GetMercType",
         "IsTwoHanded",
-        "SKILLS_GetItemBonusDamage",
-        "ITEM_GetItemsTxt_wStrBonus",
-        "ITEM_GetItemsTxt_wDexBonus",
-        "ITEM_GetTxtItemTypes_throwable",
-        "INVENTORY_GetWeaponHandedness",
-        "ITEMS_IsA",
+        "GetItemBonusDamage",
+        "GetItemsTxtStrBonus",
+        "GetItemsTxtDexBonus",
+        "GetTxtItemTypesThrowable",
+        "GetWeaponHandedness",
+        "ITEMSIsA",
         "UpdateDualWieldStats",
-        "AddStatsToDamage",
-        "CalculateFinalDamage",
+        "sAddStatsToDamage",
+        "sCalcFinalDamage",
         "Unknown7"
       ],
       "usedTypes": [

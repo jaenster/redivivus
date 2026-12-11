@@ -273,7 +273,7 @@ BOOL __fastcall Q14_CheckDurielLairAndComplete(::SGAMEDATA * pGame, D2UnitStrc *
       D2RoomStrc* pRoom;
       D2QuestDataStrc* pQuestData;
     } frame;
-    frame.pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    frame.pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!frame.pRoom) {
       return 0;
     }
@@ -285,7 +285,7 @@ BOOL __fastcall Q14_CheckDurielLairAndComplete(::SGAMEDATA * pGame, D2UnitStrc *
     }
 
     bool bInDurielsLair = false;
-    if (D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(frame.pRoom) == LEVEL_DurielsLair) {
+    if (D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(frame.pRoom) == LEVEL_DurielsLair) {
       bInDurielsLair = true;
     }
 
@@ -322,12 +322,12 @@ void __fastcall Q14_SetDurielCompleteOnPartyMember(::SGAMEDATA * pGame, D2UnitSt
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
     if (neAct != ACT_II) {
       return;
@@ -445,7 +445,7 @@ void __fastcall Q14_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
         ppSpawnedPortal = 0;
         pSpecificData->bPortalSpawnInProgress = 1;
         eLevel = LEVEL_LutGholein;
-        bPortalSpawned = SKILLS::SkillsServer::SERVER_SpawnPortal(pQuestData->pGame, pQuestArgs->pPlayer, D2Common::Units::UNITS_GetRoom(pQuestArgs->pPlayer), D2Common::Units::GetXPosFromDynamicPathUnit(pQuestArgs->pPlayer), D2Common::Units::GetYPosFromDynamicPathUnit(pQuestArgs->pPlayer), eLevel, ppSpawnedPortal, nPortalClassId, bPortalSpawned);
+        bPortalSpawned = SKILLS::SkillsServer::SERVER_SpawnPortal(pQuestData->pGame, pQuestArgs->pPlayer, D2Common::Units::UnitGetRoom(pQuestArgs->pPlayer), D2Common::Units::GetXPosFromDynamicPathUnit(pQuestArgs->pPlayer), D2Common::Units::GetYPosFromDynamicPathUnit(pQuestArgs->pPlayer), eLevel, ppSpawnedPortal, nPortalClassId, bPortalSpawned);
         if (bPortalSpawned) {
           QUEST_SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x241);
           UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q14_CheckDurielLairAndComplete);
@@ -616,12 +616,12 @@ void __fastcall Q14_SetTombEntryOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * 
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
     if (neAct != ACT_II) {
       return;
@@ -637,10 +637,10 @@ BOOL __fastcall Q14_CheckTombEntryAndPropagate(::SGAMEDATA * pGame, D2UnitStrc *
     eD2LevelId eLevelId;
     BOOL bQuestState;
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       uint16_t nPartyId;
-      eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       if (eLevelId == LEVEL_DurielsLair) {
         /* GetQuestState(TheSevenTombs, 0=Completed) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
         if (!bQuestState) {
@@ -713,7 +713,7 @@ void __fastcall Q14_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
     pQuestData->sStateFunctions.fpQuestStateHandler[8] = (QUESTCALLBACKFN)0x0;
     pDurielRoom->bTombEntered = 1;
-    D2RoomStrc* pPlayerData = D2Common::Units::UNITS_GetRoom(pQuestArgs->pTarget);
+    D2RoomStrc* pPlayerData = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
     pDurielRoom->pDurielKillRoom = pPlayerData;
     NotifyPlayersAboutEvent(pQuestData->pGame, 8);
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q14_CheckTombEntryAndPropagate);
@@ -722,7 +722,7 @@ void __fastcall Q14_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
       if (pUnit) {
         D2Common::Units::ChangeAnimMode(pUnit, 1);
         int t2_c13 = UnitGetClass(pUnit);
-        pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(t2_c13);
+        pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(t2_c13);
         GAME::Event::SetEvent(pQuestData->pGame, pUnit, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pQuestData->pGame->dwGameFrame, 0, 0);
       }
     }
@@ -1060,7 +1060,7 @@ uint8_t __fastcall Q14_TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * 
               D2Common::Units::ChangeAnimMode(pDVar1, 2);
             } else {
               D2Common::Units::ChangeAnimMode(pDVar1, 1);
-              pOrificeTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(GetClassIdInline(pDVar1));
+              pOrificeTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pDVar1));
               GAME::Event::SetEvent(pQuestData->pGame, pDVar1, 1, (pOrificeTxt->FrameCnt[1] >> 8) + pQuestData->pGame->dwGameFrame, 0, 0);
             }
           }
@@ -1071,7 +1071,7 @@ uint8_t __fastcall Q14_TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * 
         if (pDVar1) {
           nOrificeX = D2Common::Units::GetXPosFromDynamicPathUnit(pDVar1) - 0xd;
           nOrificeY = D2Common::Units::GetYPosFromDynamicPathUnit(pDVar1) + 3;
-          pNearbyRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pDVar1), nOrificeX, nOrificeY);
+          pNearbyRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pDVar1), nOrificeX, nOrificeY);
           if (pNearbyRoom) {
             pUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 100, nOrificeX, nOrificeY, pGame, pNearbyRoom, 1, 1, 0);
             if (pUnit) {
@@ -1080,7 +1080,7 @@ uint8_t __fastcall Q14_TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * 
                 D2Common::Units::ChangeAnimMode(pUnit, 2);
               } else {
                 D2Common::Units::ChangeAnimMode(pUnit, 1);
-                D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UNITS_GetRoom(pDVar1), 1);
+                D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pDVar1), 1);
                 D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pNearbyRoom, 1);
               }
             }
@@ -1103,7 +1103,7 @@ uint8_t __fastcall Q14_TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * 
 // 1.14d mac: 00229a13 D2Game::Quests::QUESTS::A2Q6::TakeStairs
 void __fastcall TakeStairs(D2ObjectOperateFnArg * pOperateArg) {
     D2UnitStrc* pObject;
-    D2RoomStrc* pDVar1 = D2Common::Units::UNITS_GetRoom(pOperateArg->sArg.pVictim);
+    D2RoomStrc* pDVar1 = D2Common::Units::UnitGetRoom(pOperateArg->sArg.pVictim);
     for (pObject = pDVar1->pUnitList; pObject; pObject = pObject->pRoomNext) {
       if (UnitGetType(pObject) == UNIT_WARP) {
         UNIT::SUnit::TakeStairs(pOperateArg->sArg.pGame, pOperateArg->pAttacker, pObject);
@@ -1228,12 +1228,12 @@ void __fastcall Q14_CompleteHoradricStaffOnPartyMember(::SGAMEDATA * pGame, D2Un
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
     if (neAct != ACT_II) {
       return;
@@ -1358,7 +1358,7 @@ void __fastcall Q14_OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     }
 
     D2Common::Units::ChangeAnimMode(pUnit2, 1);
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit2);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit2);
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x686);
       exit(-1);
@@ -1382,7 +1382,7 @@ void __fastcall Q14_OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       nPosX = 0;
     }
 
-    D2RoomStrc* pRoom_00 = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nPosX - 0xd, nPosY + 3);
+    D2RoomStrc* pRoom_00 = D2Common::Collision::DungeonFindRoomGame(pRoom, nPosX - 0xd, nPosY + 3);
     D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 0);
     if (!pRoom_00) {
       return;

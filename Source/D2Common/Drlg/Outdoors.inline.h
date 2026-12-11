@@ -14,7 +14,7 @@
 
 namespace D2Common::Drlg {
 
-// DRLGOUTDOOR_GetSecondaryFloorGridFlags (0066f350) as the game expands it in DRLGOUTDOOR_MatchSubTileTypes.
+// sGetSecondaryFloorGridFlags (0066f350) as the game expands it in sMatchSubTileTypes.
 static inline int DRLGOUTDOOR_GetSecondaryFloorGridFlagsInline(int32_t nGridX, int32_t nGridY, D2LvlSubTxt * pLvlSub) {
     if (pLvlSub->pDrlgFile->nFloorLayers) {
       return DrlgGrid::GetGridFlags(&pLvlSub->pFloorGrid, nGridX, nGridY);
@@ -27,7 +27,7 @@ static inline int DRLGOUTDOOR_GetSecondaryFloorGridFlagsInline(int32_t nGridX, i
 
 namespace D2Common::Drlg::Outdoors {
 
-// DRLGOUTDOOR_GetPrimaryWallGridFlags (0066f380) as the game expands it in DRLGOUTDOOR_MatchSubTileTypes.
+// sGetPrimaryWallGridFlags (0066f380) as the game expands it in sMatchSubTileTypes.
 static inline int DRLGOUTDOOR_GetPrimaryWallGridFlagsInline(int32_t nGridX, int32_t nGridY, D2LvlSubTxt * pLvlSub) {
     if (pLvlSub->pDrlgFile->nWallLayers) {
       return DrlgGrid::GetGridFlags(&pLvlSub->pWallGrid[0], nGridX, nGridY);

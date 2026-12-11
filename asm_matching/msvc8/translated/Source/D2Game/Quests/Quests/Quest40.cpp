@@ -195,7 +195,7 @@ void __fastcall Objects_InitFn66_DrehyaStartInTown(D2ObjectInitFnArg * pInitArg)
                 ppDrlgMapAi = Ai::AiGeneral::GetMonsterMapAi(pSpawnedUnit);
                 pDrlgFile = (D2DrlgFileStrc*)pQuestSpecificA1Q4->pDrlgMap;
                 if (pDrlgFile && pDrlgFile->pDS1File && !pQuestSpecificA1Q4->bDrlgMapTaken) {
-                  D2Common::Drlg::Preset::DRLGPRESET_TransferMapAI(&pQuestSpecificA1Q4->pDrlgMap, ppDrlgMapAi);
+                  D2Common::Drlg::Preset::TransferMapAI(&pQuestSpecificA1Q4->pDrlgMap, ppDrlgMapAi);
                   pQuestSpecificA1Q4->bDrlgMapTaken = 1;
                 }
               }

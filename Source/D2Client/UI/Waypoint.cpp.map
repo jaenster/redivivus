@@ -156,7 +156,7 @@
       "calledFunctions": [
         "WAYPOINT_SendClosePacket",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "NET_D2GS_CLIENT_Send_INT_INT"
       ],
       "usedTypes": [
@@ -178,7 +178,7 @@
       "calledFunctions": [
         "WAYPOINT_Shutdown",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "NET_D2GS_CLIENT_Send_INT_INT",
         "Free",
         "FreeUiImages"
@@ -231,8 +231,8 @@
       "calledFunctions": [
         "WAYPOINT_PopulateList",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "FindWaypointIdByLevelId",
         "CheckWaypoint",
         "FindLevelIdByWaypointId"
@@ -260,8 +260,8 @@
       "calledFunctions": [
         "Unreferenced_0049c980",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "Waypoint_SetWaypointArea",
         "WAYPOINT_PopulateList"
@@ -284,7 +284,7 @@
         "IsPlayerDead",
         "SetUIFlag",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "NET_D2GS_CLIENT_Send_INT_INT",
         "SetAndReturnLastFont",
         "memset",
@@ -296,7 +296,7 @@
         "GetQuestInfo",
         "GetQuestState",
         "GetBuySellBtnDC6",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "CLIENT_GetLevelNameByLevelId",
         "D2WinFontDrawText",
         "GetLocaleString",
@@ -331,7 +331,7 @@
       "calledFunctions": [
         "INPUT_WaypointTravel",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "NET_D2GS_CLIENT_Send_INT_INT",
         "SetUIFlag",
         "SMsgBreakHandlerChain"
@@ -362,7 +362,7 @@
       "calledFunctions": [
         "WAYPOINT_SendOpenPacket",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "NET_D2GS_CLIENT_Send_INT_INT"
       ],
       "usedTypes": [
@@ -386,8 +386,8 @@
         "SetUIFlag",
         "UI_ResetInputState",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "Waypoint_SetWaypointArea",
         "WAYPOINT_PopulateList",
@@ -455,7 +455,7 @@
         "INPUT_WaypointMouseDown",
         "WAYPOINT_IsMouseInMiniPanel",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "NET_D2GS_CLIENT_Send_INT_INT",
         "SetUIFlag",
         "WAYPOINT_GetActIndexFromMouse",

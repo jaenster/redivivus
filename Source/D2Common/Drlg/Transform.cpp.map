@@ -32,7 +32,7 @@
       ]
     },
     {
-      "name": "DRLG_MapWorldToScreenCoords",
+      "name": "MapWorldToScreenCoords",
       "address": "00643290",
       "lines": [
         {
@@ -42,7 +42,7 @@
       ],
       "namespace": "D2Common::Drlg::Drlg::Transform",
       "calledFunctions": [
-        "DRLG_MapWorldToScreenCoords"
+        "MapWorldToScreenCoords"
       ],
       "usedTypes": [
         "int32_t"
@@ -60,7 +60,7 @@
       ]
     },
     {
-      "name": "DRLG_CoordsScreenToWorldTile",
+      "name": "CoordsScreenToWorldTile",
       "address": "006432c0",
       "lines": [
         {
@@ -70,7 +70,7 @@
       ],
       "namespace": "D2Common::Drlg::Drlg::Transform",
       "calledFunctions": [
-        "DRLG_CoordsScreenToWorldTile"
+        "CoordsScreenToWorldTile"
       ],
       "usedTypes": [
         "int32_t"
@@ -116,7 +116,7 @@
       ]
     },
     {
-      "name": "DRLG_OrthToIsoCoordsDiv160",
+      "name": "OrthToIsoCoordsDiv160",
       "address": "00643340",
       "lines": [
         {
@@ -126,7 +126,7 @@
       ],
       "namespace": "D2Common::Drlg::Drlg::Transform",
       "calledFunctions": [
-        "DRLG_OrthToIsoCoordsDiv160"
+        "OrthToIsoCoordsDiv160"
       ],
       "usedTypes": [
         "int32_t"
@@ -188,7 +188,7 @@
       ]
     },
     {
-      "name": "DRLG_OrthToIsoCoordsDiv32",
+      "name": "OrthToIsoCoordsDiv32",
       "address": "00643400",
       "lines": [
         {
@@ -198,7 +198,7 @@
       ],
       "namespace": "D2Common::Drlg::Drlg::Transform",
       "calledFunctions": [
-        "DRLG_OrthToIsoCoordsDiv32"
+        "OrthToIsoCoordsDiv32"
       ],
       "usedTypes": [
         "int32_t"
@@ -332,7 +332,7 @@
       ]
     },
     {
-      "name": "DRLG_ScreenToWorldShift5",
+      "name": "ScreenToWorldShift5",
       "address": "00643510",
       "lines": [
         {
@@ -342,7 +342,7 @@
       ],
       "namespace": "D2Common::Drlg::Drlg::Transform",
       "calledFunctions": [
-        "DRLG_ScreenToWorldShift5"
+        "ScreenToWorldShift5"
       ],
       "usedTypes": [
         "int32_t"
@@ -360,7 +360,7 @@
       ]
     },
     {
-      "name": "DRLG_ScreenToWorldNoShift",
+      "name": "ScreenToWorldNoShift",
       "address": "00643540",
       "lines": [
         {
@@ -370,7 +370,7 @@
       ],
       "namespace": "D2Common::Drlg::Drlg::Transform",
       "calledFunctions": [
-        "DRLG_ScreenToWorldNoShift"
+        "ScreenToWorldNoShift"
       ],
       "usedTypes": [
         "int32_t"

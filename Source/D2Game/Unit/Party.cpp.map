@@ -15,11 +15,11 @@
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
         "ChangeGoldForPlayer",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat",
+        "StatsGetCurrentStat",
+        "SetUnitStat",
         "GetInventoryGoldLimit",
         "GetStashGoldLimit",
-        "STATLIST_AddUnitStat"
+        "AddUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -400,7 +400,7 @@
       "calledFunctions": [
         "CountAliveUnitsLevelSum",
         "CheckForModeZeroDeath",
-        "STATSEX_GetCurrentStat"
+        "StatsGetCurrentStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -514,8 +514,8 @@
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
         "PARTY_IteratePartyMembersInSameLevel",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetPartyId",
         "FindPartyControlSub",
         "FindUnitFromTable"
@@ -563,7 +563,7 @@
       "calledFunctions": [
         "GoldCalculations",
         "GetInventoryGoldLimit",
-        "STATSEX_GetCurrentStat"
+        "StatsGetCurrentStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -640,7 +640,7 @@
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
         "GetPartyIdFromUnit",
-        "INVENTORY_GetOwnerGUID",
+        "GetOwnerGUID",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -723,7 +723,7 @@
       "calledFunctions": [
         "GetPartiedUnitsLevelSum",
         "GetPartyId",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "PARTY_IteratePartyMembersInSameLevel"
       ],
       "usedTypes": [
@@ -789,14 +789,14 @@
         "PARTY_SplitGoldToPartyMembers",
         "PARTY_IteratePartyMembersInSameLevel",
         "GetInventoryGoldLimit",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_AddUnitStat",
-        "STATLIST_SetUnitStat",
+        "StatsGetCurrentStat",
+        "AddUnitStat",
+        "SetUnitStat",
         "GetPartyId",
         "FindPartyControlSub",
         "ChangeGoldForPlayer",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "FindUnitFromTable",
         "GetAnimMode",
         "GoldCalculations"

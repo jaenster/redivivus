@@ -421,19 +421,19 @@ static void __stdcall RollSeed(::SGAMEDATA * pGamee) {
       /* LARGE_INTEGER * lpPerformanceCount for QueryPerformanceCounter */ pGamee->bInitSeed = 0;
       QueryPerformanceCounter(&sPerfCounter);
       pSeed = &pGamee->pGameSeed;
-      D2Common::Seed::SEED_InitDefault(pSeed);
-      nRandSeed = D2Common::Seed::SEED_GenerateRandomSeed(sPerfCounter.u.LowPart);
-      D2Common::Seed::InitSeed_Param_666(pSeed, nRandSeed);
+      D2Common::Seed::InitDefault(pSeed);
+      nRandSeed = D2Common::Seed::GenerateRandomSeed(sPerfCounter.u.LowPart);
+      D2Common::Seed::InitSeedParam666(pSeed, nRandSeed);
       seedResult = D2_SeedRoll(pSeed);
-      nRandSeed = D2Common::Seed::SEED_GenerateRandomSeed(seedResult);
+      nRandSeed = D2Common::Seed::GenerateRandomSeed(seedResult);
       pGamee->pInitSeed.nSeedLow = nRandSeed;
       return;
     }
 
     pGamee->bInitSeed = 1;
     pGamee->pInitSeed.nSeedLow = nGameSeedValue;
-    D2Common::Seed::SEED_InitDefault(&pGamee->pGameSeed);
-    D2Common::Seed::InitSeed_Param_666(&pGamee->pGameSeed, GameSeed);
+    D2Common::Seed::InitDefault(&pGamee->pGameSeed);
+    D2Common::Seed::InitSeedParam666(&pGamee->pGameSeed, GameSeed);
 }
 
 // 1.14d mac: 001abf20
@@ -506,8 +506,8 @@ void __fastcall BroadcastPlayerJoin(::SGAMEDATA * pGame, D2ClientStrc * pClient)
             SCmd::NET_D2GS_SERVER_Send_0x5B_PlayerJoin(pClient, pUnit, pClientOther);
             SCmd::NET_D2GS_SERVER_Send_0x5B_PlayerJoin(pClientOther, pUnitJoining, pClient);
             if (pUnit->pInventory) {
-              for (pRoomCorpse = D2Common::INVENTORY::Inventory::INVENTORY_GetCorpse(pUnit->pInventory); pRoomCorpse; pRoomCorpse = D2Common::INVENTORY::Inventory::INVENTORY_GetNextCorpse(pRoomCorpse)) {
-                dwCorpseGUIDArg = D2Common::INVENTORY::Inventory::ROOMCORPSE_GetGUID(pRoomCorpse);
+              for (pRoomCorpse = D2Common::INVENTORY::Inventory::GetCorpse(pUnit->pInventory); pRoomCorpse; pRoomCorpse = D2Common::INVENTORY::Inventory::GetNextCorpse(pRoomCorpse)) {
+                dwCorpseGUIDArg = D2Common::INVENTORY::Inventory::RoomCorpseGetGUID(pRoomCorpse);
                 if (dwCorpseGUIDArg != -1) {
                   SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign(pClient, D2Common::Units::GetGUID(pUnit), dwCorpseGUIDArg, true);
                 }
@@ -763,7 +763,7 @@ void __fastcall SavePlayerOnCleanUp(D2ClientStrc * pClient, ::SGAMEDATA * pGame)
           Clients::GetGuildInfo(pClientLoop, &nGuildRank, &nGuildEmblem, &nGuildUnknown);
           nClassId = UnitGetClass(pPlayer);
           ppfpUpdateLadder = &BattleNetServerService->fpUpdateCharacterLadder;
-          (*ppfpUpdateLadder)(Clients::GetCharName(pClientLoop), (uint16_t)nClassId, D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, UNITSTAT_level, 0), (uint32_t)D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, UNITSTAT_experience, 0), (uint16_t)Clients::GetCharacterStatus(pClientLoop), &pClientLoop->ftFileTime);
+          (*ppfpUpdateLadder)(Clients::GetCharName(pClientLoop), (uint16_t)nClassId, D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_level, 0), (uint32_t)D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_experience, 0), (uint16_t)Clients::GetCharacterStatus(pClientLoop), &pClientLoop->ftFileTime);
         }
       }
     }
@@ -787,9 +787,9 @@ void __fastcall SaveAllPlayers(::SGAMEDATA * pGame) {
         PLAYER::PlayerSave::SaveGameAllGameTypes(pGame, pPlayerUnit_lcl, Clients::GetCharName(pClient), 0);
         if (BattleNetServerService && BattleNetServerService->fpUpdateCharacterLadder && pGame->eGameType != GAMETYPE_SINGLEPLAYER) {
           Clients::GetGuildInfo(pClient, &nGuildRank, &nGuildEmblem, &nGuildUnknown);
-          nClassId = UnitGetClass(pPlayerUnit_lcl); // steer-ok: the original reads the class id before the argument calls GetCharName and SERVER_GetUnitStat; the order of call arguments is unspecified
+          nClassId = UnitGetClass(pPlayerUnit_lcl); // steer-ok: the original reads the class id before the argument calls GetCharName and GetUnitStat; the order of call arguments is unspecified
           pfpUpdateLadder = &BattleNetServerService->fpUpdateCharacterLadder;
-          (*pfpUpdateLadder)(Clients::GetCharName(pClient), (uint16_t)nClassId, D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayerUnit_lcl, UNITSTAT_level, 0), (uint32_t)D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayerUnit_lcl, UNITSTAT_experience, 0), (uint16_t)Clients::GetCharacterStatus(pClient), &pClient->ftFileTime);
+          (*pfpUpdateLadder)(Clients::GetCharName(pClient), (uint16_t)nClassId, D2Common::Stats::StatsEx::GetUnitStat(pPlayerUnit_lcl, UNITSTAT_level, 0), (uint32_t)D2Common::Stats::StatsEx::GetUnitStat(pPlayerUnit_lcl, UNITSTAT_experience, 0), (uint16_t)Clients::GetCharacterStatus(pClient), &pClient->ftFileTime);
         }
       }
     }
@@ -996,17 +996,17 @@ void __fastcall SetSomeRoomFlags(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
       Objects::OBJECT_PopulateRoomObjects(pGame, pRoom);
       Monsters::Spawn::MONSTER_SpawnRoomMonsters(pGame, pRoom);
       pRoom->eFlags |= 1;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_SetUnitInactiveProcessed(pRoom, 1);
+      D2Common::DUNGEON::Dungeon::DrlgRoomSetUnitInactiveProcessed(pRoom, 1);
       return;
     }
 
-    int32_t bInactiveProcessed = D2Common::DUNGEON::Dungeon::DRLGROOM_IsUnitInactiveProcessed(pRoom);
+    int32_t bInactiveProcessed = D2Common::DUNGEON::Dungeon::DrlgRoomIsUnitInactiveProcessed(pRoom);
     if (bInactiveProcessed) {
       return;
     }
 
     UNIT::SUnitInactive::SUNITINACTIVE_RoomInit(pGame, pRoom);
-    D2Common::DUNGEON::Dungeon::DRLGROOM_SetUnitInactiveProcessed(pRoom, 1);
+    D2Common::DUNGEON::Dungeon::DrlgRoomSetUnitInactiveProcessed(pRoom, 1);
 }
 
 // Initializes newly activated rooms across all 5 acts. For each act with dirty rooms (bRoomDirty flag), iterates all active rooms and populates uninitialized rooms (eFlags & 1 == 0) with wandering monsters, preset units, inactive units, objects, and room monsters. Also reinitializes inactive units for already-initialized rooms if not yet processed. Clears bRoomDirty flag after processing each act. Critical for dynamic content spawning as players explore.
@@ -1024,7 +1024,7 @@ static void InitNewRooms(::SGAMEDATA * pGame) {
     do {
       pAct = *ppActLoop;
       if (pAct && pAct->bRoomDirty) {
-        for (pRoomLoop = D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomFromAct(pAct); pRoomLoop; pRoomLoop = pRoomLoop->pDrlgRoomNext) {
+        for (pRoomLoop = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(pAct); pRoomLoop; pRoomLoop = pRoomLoop->pDrlgRoomNext) {
           Monsters::Spawn::MONSTER_TrySpawnWanderingMonster(pGame, pRoomLoop);
           if (!(pRoomLoop->eFlags & 1)) {
             UNIT::SUnit::SUNIT_SpawnPresetUnitsForRoom(pGame, pRoomLoop);
@@ -1032,12 +1032,12 @@ static void InitNewRooms(::SGAMEDATA * pGame) {
             Objects::OBJECT_PopulateRoomObjects(pGame, pRoomLoop);
             Monsters::Spawn::MONSTER_SpawnRoomMonsters(pGame, pRoomLoop);
             pRoomLoop->eFlags |= 1;
-            D2Common::DUNGEON::Dungeon::DRLGROOM_SetUnitInactiveProcessed(pRoomLoop, 1);
+            D2Common::DUNGEON::Dungeon::DrlgRoomSetUnitInactiveProcessed(pRoomLoop, 1);
           } else {
-            nErrorLine = D2Common::DUNGEON::Dungeon::DRLGROOM_IsUnitInactiveProcessed(pRoomLoop);
+            nErrorLine = D2Common::DUNGEON::Dungeon::DrlgRoomIsUnitInactiveProcessed(pRoomLoop);
             if (!nErrorLine) {
               UNIT::SUnitInactive::SUNITINACTIVE_RoomInit(pGame, pRoomLoop);
-              D2Common::DUNGEON::Dungeon::DRLGROOM_SetUnitInactiveProcessed(pRoomLoop, 1);
+              D2Common::DUNGEON::Dungeon::DrlgRoomSetUnitInactiveProcessed(pRoomLoop, 1);
             }
           }
         }
@@ -1053,7 +1053,7 @@ static void InitNewRooms(::SGAMEDATA * pGame) {
     } while (true);
 }
 
-// Frees idle rooms across all 5 acts to conserve memory. For each act, iterates active rooms and checks idle tick count via DRLGROOM_GetIdleTicks. Rooms idle for 10+ frames and passing TestRoomCanUntile (no players nearby) are candidates for cleanup. Moves all units in room to inactive lists via SERVER_GAME_UNIT_method, then removes room from act via RemoveRoomFromAct. Called every 12 frames from GAME_ServerGameLoop. Critical for dynamic memory management in large games.
+// Frees idle rooms across all 5 acts to conserve memory. For each act, iterates active rooms and checks idle tick count via DrlgRoomGetIdleTicks. Rooms idle for 10+ frames and passing TestRoomCanUntile (no players nearby) are candidates for cleanup. Moves all units in room to inactive lists via SERVER_GAME_UNIT_method, then removes room from act via RemoveRoomFromAct. Called every 12 frames from GAME_ServerGameLoop. Critical for dynamic memory management in large games.
 void __stdcall CleanupIdleRooms(::SGAMEDATA * pGame) {
     D2RoomStrc* pRoomNext;
     int32_t nIdleTicks;
@@ -1065,12 +1065,12 @@ void __stdcall CleanupIdleRooms(::SGAMEDATA * pGame) {
     int nActRemaining = 5;
     do {
       if (*ppActLoop) {
-        pRoomNext = D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomFromAct(*ppActLoop);
+        pRoomNext = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(*ppActLoop);
         while (pRoom = pRoomNext) {
           pRoomNext = pRoom->pDrlgRoomNext;
-          nIdleTicks = D2Common::DUNGEON::Dungeon::DRLGROOM_GetIdleTicks(pRoom);
+          nIdleTicks = D2Common::DUNGEON::Dungeon::DrlgRoomGetIdleTicks(pRoom);
           if (nIdleTicks > 10) {
-            bCanUntile = D2Common::DUNGEON::Dungeon::DRLGROOM_TestRoomCanUntile(*ppActLoop, pRoom);
+            bCanUntile = D2Common::DUNGEON::Dungeon::DrlgRoomTestRoomCanUntile(*ppActLoop, pRoom);
             if (bCanUntile) {
               pUnit = pRoom->pUnitList;
               while (pUnit) {
@@ -1079,7 +1079,7 @@ void __stdcall CleanupIdleRooms(::SGAMEDATA * pGame) {
                 pUnit = pUnitNext;
               }
 
-              D2Common::DUNGEON::Dungeon::DRLGROOM_RemoveRoomFromAct(*ppActLoop, pRoom);
+              D2Common::DUNGEON::Dungeon::DrlgRoomRemoveRoomFromAct(*ppActLoop, pRoom);
             }
           }
         }
@@ -1173,7 +1173,7 @@ static void UpdateClients(::SGAMEDATA * pGame) {
         case 3:
           {
             Clients::UpdateSingleClient(pGame, pClient);
-            if (D2Common::DUNGEON::Dungeon::DRLGROOM_AreAllNearRoomsActive(pClient->pRoom) && Clients::CLIENTS_GetControlUnit(pClient, 0)) {
+            if (D2Common::DUNGEON::Dungeon::DrlgRoomAreAllNearRoomsActive(pClient->pRoom) && Clients::CLIENTS_GetControlUnit(pClient, 0)) {
               SRVLog(6, "[JOIN 6] %d clientid, sUpdateClients: SCMD_STARTACT - Player(%s)", pClient->nClientNo, pClient->szCharName);
               SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 4);
               Clients::CLIENT_SetConnectionState(pClient, 4);
@@ -1188,7 +1188,7 @@ static void UpdateClients(::SGAMEDATA * pGame) {
                 pPlayer = Clients::CLIENTS_GetControlUnit(pClient, 0);
                 if (pPlayer && BattleNetServerService->fpEnterGame) {
                   int nClassId = UnitGetClass(pPlayer);
-                  BattleNetServerService->fpEnterGame(pGame->nServerToken, pClient->szCharName, nClassId, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_level, 0), pClient->nCharacterStatus);
+                  BattleNetServerService->fpEnterGame(pGame->nServerToken, pClient->szCharName, nClassId, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_level, 0), pClient->nCharacterStatus);
                 }
               }
 
@@ -1220,7 +1220,7 @@ static void UpdateClients(::SGAMEDATA * pGame) {
         case 5:
           {
             Clients::UpdateSingleClient(pGame, pClient);
-            if (D2Common::DUNGEON::Dungeon::DRLGROOM_AreAllNearRoomsActive(pClient->pRoom)) {
+            if (D2Common::DUNGEON::Dungeon::DrlgRoomAreAllNearRoomsActive(pClient->pRoom)) {
               SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 4);
               Clients::CLIENT_SetConnectionState(pClient, 4);
               D2UnitStrc* pPlayer = Clients::CLIENTS_GetControlUnit(pClient, 0);
@@ -1261,7 +1261,7 @@ static void UpdatePerformanceMetrics(::SGAMEDATA * pGame) {
     ++pGame->dwCycleCount;
 }
 
-// Updates day/night environment cycle for all 5 acts. For each act, checks if cycle index changed via DRLGENV_UpdateCycleIndex. When cycle changes, extracts new cycle index/tick count/eclipse flag, refreshes all player item states (charges/durability based on light level), and broadcasts 0x53 Darkness packet to all clients in that act. Environment cycles affect visibility, light radius, and missile behavior.
+// Updates day/night environment cycle for all 5 acts. For each act, checks if cycle index changed via DrlgEnvUpdateCycleIndex. When cycle changes, extracts new cycle index/tick count/eclipse flag, refreshes all player item states (charges/durability based on light level), and broadcasts 0x53 Darkness packet to all clients in that act. Environment cycles affect visibility, light radius, and missile behavior.
 void __fastcall UpdateActEnvironments(::SGAMEDATA * pGame) {
     D2GSPacketSrv0x53 packet0x53;
     BOOL bCycleChanged;
@@ -1274,15 +1274,15 @@ void __fastcall UpdateActEnvironments(::SGAMEDATA * pGame) {
     D2DrlgActStrc** ppActLoop = pGame->pAct;
     do {
       if (*ppActLoop) {
-        bCycleChanged = D2Common::Environment::DRLGENV_UpdateCycleIndex(*ppActLoop, nActIndex);
+        bCycleChanged = D2Common::Environment::DrlgEnvUpdateCycleIndex(*ppActLoop, nActIndex);
         if (bCycleChanged) {
-          D2Common::Environment::DRLGENV_GetCycleIndex_Ticks_EclipseFromAct(*ppActLoop, &nCycleOut, &nTicksOut, &bEclipseOut);
+          D2Common::Environment::DrlgEnvGetCycleIndexTicksEclipseFromAct(*ppActLoop, &nCycleOut, &nTicksOut, &bEclipseOut);
           pClient = pGame->pClient;
           packet0x53.nHeader = 'S';
           // The original fills the rest of the 0x53 frame from the three out-params here
           // (1.14d 0052d804-0052d80a: cycle index, ticks, eclipse byte). The decompiler drops
           // those stores into the escaping stack slot, so without them the packet carries 9
-          // bytes of stack garbage and the client halts in DRLGENV_InitializeEnvironment.
+          // bytes of stack garbage and the client halts in DrlgEnvInitEnvironment.
           // Retire-When: the generator recovers stores the decompiler dropped into an escaping stack slot.
           packet0x53.nCycleIndex = nCycleOut;
           packet0x53.nTicks = nTicksOut;
@@ -1592,7 +1592,7 @@ void __fastcall MonsterIdToName(char * szText, int32_t nId) {
 }
 
 void __fastcall ObjectIdToName(char * szText, int32_t nId) {
-    D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nId);
+    D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nId);
     if (pObjectsTxt) {
       strcpy(szText, pObjectsTxt->Name);
       return;
@@ -1602,7 +1602,7 @@ void __fastcall ObjectIdToName(char * szText, int32_t nId) {
 }
 
 void __fastcall ItemIdToName(char * szText, int32_t nId) {
-    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nId);
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nId);
     if (pItemsTxt) {
       uint16_t* pwszSrc;
       pwszSrc = D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr);
@@ -1661,7 +1661,7 @@ void __fastcall RemoveObject(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
       return;
     }
 
-    D2RoomStrc* pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2RoomStrc* pClientRoom = pClient->pRoom;
     if (!pClientRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15be);
@@ -1670,7 +1670,7 @@ void __fastcall RemoveObject(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
 
     D2RoomStrc** pAdjacentRooms;
     uint32_t nAdjacentCount;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pClientRoom, &pAdjacentRooms, (int*)&nAdjacentCount);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pClientRoom, &pAdjacentRooms, (int*)&nAdjacentCount);
     for (uint32_t i = 0; i < nAdjacentCount; ++i) {
       D2RoomStrc* pRoom = pAdjacentRooms[i];
       if (!pRoom) {
@@ -3276,7 +3276,7 @@ void __fastcall SetStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nValu
       return;
     }
     if (nValue < 0) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, eUnitStat, 0, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, eUnitStat, 0, 0);
       return;
     }
     if (UnitGetType(pUnit) == UNIT_PLAYER) {
@@ -3286,7 +3286,7 @@ void __fastcall SetStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nValu
           {
             nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit);
             if (nValue > (int)nGoldLimit) {
-              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
+              D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
               return;
             }
 
@@ -3296,7 +3296,7 @@ void __fastcall SetStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nValu
           {
             nGoldLimit = D2Common::Units::GetStashGoldLimit(pUnit);
             if (nValue > (int)nGoldLimit) {
-              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_goldbank, 0, 0);
+              D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_goldbank, 0, 0);
               return;
             }
 
@@ -3305,7 +3305,7 @@ void __fastcall SetStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nValu
       }
     }
 
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, eUnitStat, nValue, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, eUnitStat, nValue, 0);
 }
 
 void __stdcall _TableNullSub12_Unref_00532580() {

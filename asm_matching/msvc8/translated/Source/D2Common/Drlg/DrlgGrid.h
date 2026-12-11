@@ -28,24 +28,24 @@ namespace D2Common { namespace Drlg { namespace DrlgGrid {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-void __fastcall ResetGrid_Unref_0040f570(struct D2DrlgGridStrc * pDrlgGrid);
-void __fastcall ResetGrid_Unref_00416810(struct D2DrlgGridStrc * pDrlgGrid);
-void __fastcall ResetGrid_Unref_00416890(struct D2DrlgGridStrc * pDrlgGrid);
-void __fastcall ResetGrid_Unref_004168b0(struct D2DrlgGridStrc * pDrlgGrid);
-void __fastcall ResetGrid_Unref_00416960(struct D2DrlgGridStrc * pDrlgGrid);
-void __fastcall ResetGrid_Unref_004169a0(struct D2DrlgGridStrc * pDrlgGrid);
-void __fastcall ResetGrid_Unref_0041c390(struct D2DrlgGridStrc * pDrlgGrid);
-void __fastcall ResetGrid_Unref_004203e0(struct D2DrlgGridStrc * pDrlgGrid);
-void __fastcall ResetGrid_Unref_0044be20(struct D2DrlgGridStrc * pDrlgGrid);
-void __fastcall ResetGrid_Unref_0044de50(struct D2DrlgGridStrc * pDrlgGrid);
-void __fastcall ResetGrid_Unref_0044dee0(struct D2DrlgGridStrc * pDrlgGrid);
-void __fastcall ResetGrid_Unref_0045ba70(struct D2DrlgGridStrc * pDrlgGrid);
-void __fastcall ResetGrid_Unref_00601bb0(struct D2DrlgGridStrc * pDrlgGrid);
-void __fastcall ResetGrid_Unref_00601d20(struct D2DrlgGridStrc * pDrlgGrid);
-void __fastcall ResetGrid_Unref_00601db0(struct D2DrlgGridStrc * pDrlgGrid);
-void __fastcall ResetGrid_Unref_0060e290(struct D2DrlgGridStrc * pDrlgGrid);
+void __fastcall ResetGrid2(struct D2DrlgGridStrc * pDrlgGrid);
+void __fastcall ResetGrid3(struct D2DrlgGridStrc * pDrlgGrid);
+void __fastcall ResetGrid4(struct D2DrlgGridStrc * pDrlgGrid);
+void __fastcall ResetGrid5(struct D2DrlgGridStrc * pDrlgGrid);
+void __fastcall ResetGrid6(struct D2DrlgGridStrc * pDrlgGrid);
+void __fastcall ResetGrid7(struct D2DrlgGridStrc * pDrlgGrid);
+void __fastcall ResetGrid8(struct D2DrlgGridStrc * pDrlgGrid);
+void __fastcall ResetGrid9(struct D2DrlgGridStrc * pDrlgGrid);
+void __fastcall ResetGrid10(struct D2DrlgGridStrc * pDrlgGrid);
+void __fastcall ResetGrid11(struct D2DrlgGridStrc * pDrlgGrid);
+void __fastcall ResetGrid12(struct D2DrlgGridStrc * pDrlgGrid);
+void __fastcall ResetGrid13(struct D2DrlgGridStrc * pDrlgGrid);
+void __fastcall ResetGrid14(struct D2DrlgGridStrc * pDrlgGrid);
+void __fastcall ResetGrid15(struct D2DrlgGridStrc * pDrlgGrid);
+void __fastcall ResetGrid16(struct D2DrlgGridStrc * pDrlgGrid);
+void __fastcall ResetGrid17(struct D2DrlgGridStrc * pDrlgGrid);
 // Recursive 4-directional flood-fill on grid cells.
-void __fastcall DRLGGRID_FloodFillGridCoords(struct D2DrlgCoordIndexCtxStrc * pFloodFillContext, int nX, int nY, int nDirection);
+void __fastcall FloodFillGridCoords(struct D2DrlgCoordIndexCtxStrc * pFloodFillContext, int nX, int nY, int nDirection);
 void __fastcall OverwriteFlag(int * pFlag, int32_t nFlag);
 void __fastcall OrFlag(int * pFlag, int32_t nFlag);
 void __fastcall AndFlag(int * pFlag, int32_t nFlag);
@@ -53,12 +53,12 @@ void __fastcall XorFlag(int * pFlag, int32_t nFlag);
 void __fastcall OverwriteFlagIfZero(int * pFlag, int32_t nFlag);
 void __fastcall AndNegatedFlag(int * pFlag, int32_t nFlag);
 // Returns 1 if grid pointer is non-null and has data.
-BOOL __fastcall DRLGGRID_IsGridValid(struct D2DrlgGridStrc * pDrlgGrid);
+BOOL __fastcall IsGridValid(struct D2DrlgGridStrc * pDrlgGrid);
 BOOL __fastcall IsPointInsideGridArea(struct D2DrlgGridStrc * pDrlgGrid, int32_t nX, int32_t nY);
 // Applies a flag operation (set/clear/xor) to a single grid cell (nX,nY).
 void __fastcall AlterGridFlag(struct D2DrlgGridStrc * pDrlgGrid, int32_t nX, int32_t nY, int32_t nFlag, int32_t eOperation);
 // Applies a flag operation (set, clear, or, and, etc.) to a specific grid cell. Uses the apFlagOperations function pointer table indexed by the operation type. The grid cell is located via the row pointer array.
-void __fastcall DRLGGRID_ApplyFlagOperation(struct D2DrlgGridStrc * pDrlgGrid, struct D2DrlgCoordStrc * pCoord, int nFlag, int eOperation);
+void __fastcall ApplyFlagOperation(struct D2DrlgGridStrc * pDrlgGrid, struct D2DrlgCoordStrc * pCoord, int nFlag, int eOperation);
 eD2GridCellFlags * __fastcall GetOffset(struct D2DrlgGridStrc * pGrid1, uint32_t nOffsetx, int32_t nOffset);
 // Returns the grid flags at the specified (nX, nY) coordinates in the DRLG grid.
 int __fastcall GetGridFlags(struct D2DrlgGridStrc * pGrid, int nX, int nY);
@@ -66,28 +66,28 @@ int __fastcall GetGridFlags(struct D2DrlgGridStrc * pGrid, int nX, int nY);
 void __fastcall AlterAllGridFlags(struct D2DrlgGridStrc * pDrlgGrid, int32_t nFlag, int32_t eOperation);
 void __fastcall FlagOperations(struct D2DrlgGridStrc * pGrid, int32_t nOpIndex, int32_t nCount);
 // Applies a flag operation to all cells along the border edges of a DrlgGrid. First iterates the last row (bottom edge), then iterates the last column (right edge). Uses apFlagOperations function pointer table. Custom calling convention (ECX=grid, EDX=param).
-void __fastcall DRLGGRID_ApplyFlagToBorderCells(struct D2DrlgGridStrc * pDrlgGrid, int nFlag, int eOperation);
+void __fastcall ApplyFlagToBorderCells(struct D2DrlgGridStrc * pDrlgGrid, int nFlag, int eOperation);
 // Bresenham-like walk between vertices applying flags to each grid cell.
-void __fastcall DRLGGRID_SetEdgeGridFlags(struct D2DrlgGridStrc * pDrlgGrid, struct D2DrlgVertexStrc * pEdge, int nFlag, int eOperation, BOOL bIncludeEndpoints);
+void __fastcall SetEdgeGridFlags(struct D2DrlgGridStrc * pDrlgGrid, struct D2DrlgVertexStrc * pEdge, int nFlag, int eOperation, BOOL bIncludeEndpoints);
 // Bresenham line with perpendicular width, bounds-checked.
-void __fastcall DRLGGRID_SetLineFlagsWithWidth(struct D2DrlgGridStrc * pDrlgGrid, struct D2DrlgVertexStrc * pEdge, struct D2DrlgCoordsStrc * pDrlgCoords, int nFlag, int eOperation, int nLineWidth);
-void * __fastcall Unreferenced_0067cb60(struct D2DrlgGridStrc * pDstGrid, struct D2DrlgGridStrc * pSrcGrid);
+void __fastcall SetLineFlagsWithWidth(struct D2DrlgGridStrc * pDrlgGrid, struct D2DrlgVertexStrc * pEdge, struct D2DrlgCoordsStrc * pDrlgCoords, int nFlag, int eOperation, int nLineWidth);
+void * __fastcall CopyGridCellFlags(struct D2DrlgGridStrc * pDstGrid, struct D2DrlgGridStrc * pSrcGrid);
 // @sourcefile .\DRLG\DrlgGrid.cpp
-void __fastcall DRLGGRID_InitGridCells(struct D2PoolManagerStrc * pMemory, struct D2DrlgGridStrc * pDrlgGrid, int32_t nWidth, int32_t nHeight);
+void __fastcall InitGridCells(struct D2PoolManagerStrc * pMemory, struct D2DrlgGridStrc * pDrlgGrid, int32_t nWidth, int32_t nHeight);
 void __fastcall FillGrid(struct D2DrlgGridStrc * pDrlgGrid, int32_t nWidth, int32_t nHeight, int * pCellPos, int * pCellRowOffsets);
 // Allocates grid with row offset lookup table.
 // @sourcefile .\DRLG\DrlgGrid.cpp
-void __fastcall DRLGGRID_AllocGrid(struct D2PoolManagerStrc * pMemory, struct D2DrlgGridStrc * pDrlgGrid, eD2GridCellFlags * pCellsFlags, int nWidth, int nHeight);
+void __fastcall AllocGrid(struct D2PoolManagerStrc * pMemory, struct D2DrlgGridStrc * pDrlgGrid, eD2GridCellFlags * pCellsFlags, int nWidth, int nHeight);
 // Initializes a sub-grid view into parent cell flags using the tile data window; allocates row offsets with the parent stride.
 // @sourcefile .\DRLG\DrlgGrid.cpp
-void __fastcall DRLGGRID_InitGridFromTileData(struct D2PoolManagerStrc * pMemory, struct D2DrlgGridStrc * pGrid, eD2GridCellFlags * pParentCells, struct D2DrlgCoordStrc * pTileData, int nParentRowStride);
+void __fastcall InitGridFromTileData(struct D2PoolManagerStrc * pMemory, struct D2DrlgGridStrc * pGrid, eD2GridCellFlags * pParentCells, struct D2DrlgCoordStrc * pTileData, int nParentRowStride);
 // Builds a sub-grid view into an external cell flag array using the provided coordinate window and row stride.
 void __fastcall FillExternalCellFlags(struct D2DrlgGridStrc * pDrlgGrid, struct D2DrlgMapStrc * pCellPos, struct D2DrlgCoordStrc * pDrlgCoord, int32_t nWidth, int * pCellFlags);
 // @sourcefile .\DRLG\DrlgGrid.cpp
-void __fastcall DRLGGRID_FreeGrid(struct D2PoolManagerStrc * pMemory, struct D2DrlgGridStrc * pGrid);
+void __fastcall FreeGrid(struct D2PoolManagerStrc * pMemory, struct D2DrlgGridStrc * pGrid);
 // Clears grid metadata (flags/row offsets) and marks grid as unused.
 void __fastcall ResetGrid(struct D2DrlgGridStrc * pDrlgGrid);
-void __fastcall ResetGrid_Unref_006c4030(struct D2DrlgGridStrc * pDrlgGrid);
+void __fastcall ResetGrid18(struct D2DrlgGridStrc * pDrlgGrid);
 #endif // D2_MODULE_D2Common
 // 1 internal function (defined in .cpp)
 

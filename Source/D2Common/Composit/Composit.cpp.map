@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Composit/Composit.cpp",
   "functions": [
     {
-      "name": "COMPOSIT_ReadCompositeFileRow",
+      "name": "ReadCompositeFileRow",
       "address": "0064efe0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::COMPOSIT::Composit",
       "calledFunctions": [
-        "COMPOSIT_ReadCompositeFileRow"
+        "ReadCompositeFileRow"
       ],
       "usedTypes": [
         "int32_t",
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "name": "COMPOSIT_GetItemTypeIndex",
+      "name": "GetItemTypeIndex",
       "address": "0064f020",
       "lines": [
         {
@@ -43,7 +43,7 @@
       ],
       "namespace": "D2Common::COMPOSIT::Composit",
       "calledFunctions": [
-        "COMPOSIT_GetItemTypeIndex"
+        "GetItemTypeIndex"
       ],
       "usedTypes": [
         "int32_t"
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "name": "COMPOSIT_ResolveWeaponClass",
+      "name": "ResolveWeaponClass",
       "address": "0064f060",
       "lines": [
         {
@@ -67,19 +67,19 @@
       ],
       "namespace": "D2Common::COMPOSIT::Composit",
       "calledFunctions": [
-        "COMPOSIT_ResolveWeaponClass",
-        "TXT_MonStats_GetMonStats2",
-        "COMPOSIT_GetItemTypeIndex",
-        "INVENTORY_GetItemByGridOffset",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled",
-        "ITEM_GetItemsTxt_bComponent",
-        "ITEMS_IsA",
+        "ResolveWeaponClass",
+        "MonStatsGetMonStats2",
+        "GetItemTypeIndex",
+        "GetItemByGridOffset",
+        "CheckIfItemIsNotBrokenAndNotDisabled",
+        "GetItemsTxtComponent",
+        "ITEMSIsA",
         "GetEquipedWeapon",
-        "INVENTORY_UpdatePrimaryWeapon",
-        "ITEM_GetWeaponAnimClass",
-        "INVENTORY_GetWeaponHandedness",
-        "ITEM_GetItemsTxt_dwWClass",
-        "ITEM_GetItemsTxt_dw2HandedWClass"
+        "UpdatePrimaryWeapon",
+        "GetWeaponAnimClass",
+        "GetWeaponHandedness",
+        "GetItemsTxtWClass",
+        "GetItemsTxtDw2HandedWClass"
       ],
       "usedTypes": [
         "D2CharStatsTxt",
@@ -120,7 +120,7 @@
       ]
     },
     {
-      "name": "COMPOSIT_GetWeaponClassWithTransform",
+      "name": "GetWeaponClassWithTransform",
       "address": "0064f380",
       "lines": [
         {
@@ -130,10 +130,10 @@
       ],
       "namespace": "D2Common::COMPOSIT::Composit",
       "calledFunctions": [
-        "COMPOSIT_GetWeaponClassWithTransform",
+        "GetWeaponClassWithTransform",
         "GetAnimOrSeqMode",
-        "SKILLS_GetStateTransformGfx",
-        "COMPOSIT_ResolveWeaponClass"
+        "GetStateTransformGfx",
+        "ResolveWeaponClass"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -191,7 +191,7 @@
       ]
     },
     {
-      "name": "COMPOSIT_HasWeaponDrawn",
+      "name": "HasWeaponDrawn",
       "address": "0064f460",
       "lines": [
         {
@@ -201,10 +201,10 @@
       ],
       "namespace": "D2Common::COMPOSIT::Composit",
       "calledFunctions": [
-        "COMPOSIT_HasWeaponDrawn",
+        "HasWeaponDrawn",
         "GetAnimOrSeqMode",
-        "SKILLS_GetStateTransformGfx",
-        "COMPOSIT_ResolveWeaponClass"
+        "GetStateTransformGfx",
+        "ResolveWeaponClass"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -221,7 +221,7 @@
       ]
     },
     {
-      "name": "COMPOSIT_GetBodyPartTransform",
+      "name": "GetBodyPartTransform",
       "address": "0064f500",
       "lines": [
         {
@@ -231,7 +231,7 @@
       ],
       "namespace": "D2Common::COMPOSIT::Composit",
       "calledFunctions": [
-        "COMPOSIT_GetBodyPartTransform",
+        "GetBodyPartTransform",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -255,7 +255,7 @@
       ]
     },
     {
-      "name": "COMPOSIT_BuildCofPath",
+      "name": "BuildCofPath",
       "address": "0064f5b0",
       "lines": [
         {
@@ -265,11 +265,11 @@
       ],
       "namespace": "D2Common::COMPOSIT::Composit",
       "calledFunctions": [
-        "COMPOSIT_BuildCofPath",
+        "BuildCofPath",
         "TxtGetPlrTypeModeLine",
-        "COMPOSIT_ResolveWeaponClass",
+        "ResolveWeaponClass",
         "TxtGetMonModeLine",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset",
+        "MonStatsMonStats2GetFlagsByBitOffset",
         "TxtGetObjTypeModeLine"
       ],
       "usedTypes": [
@@ -323,7 +323,7 @@
       ]
     },
     {
-      "name": "COMPOSIT_GetCofPathWithTransform",
+      "name": "GetCofPathWithTransform",
       "address": "0064fa00",
       "lines": [
         {
@@ -333,13 +333,13 @@
       ],
       "namespace": "D2Common::COMPOSIT::Composit",
       "calledFunctions": [
-        "COMPOSIT_GetCofPathWithTransform",
+        "GetCofPathWithTransform",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetAnimOrSeqMode",
-        "SKILLS_GetStateTransformGfx",
-        "COMPOSIT_BuildCofPath"
+        "GetStateTransformGfx",
+        "BuildCofPath"
       ],
       "usedTypes": [
         "D2InventoryStrc",

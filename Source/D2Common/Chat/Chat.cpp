@@ -61,7 +61,7 @@ void __stdcall Free(D2PoolManagerStrc * pMemory, D2HoverTextStrc * pHoverText) {
     D2_FREE_POOL_AT(pMemory, pHoverText, ".\\Chat\\Chat.cpp", 0x44);
 }
 
-uint32_t __stdcall CHAT_GetChatField(uint32_t * pdwParam) {
+uint32_t __stdcall GetChatField(uint32_t * pdwParam) {
     return *pdwParam;
 }
 
@@ -70,19 +70,19 @@ int32_t __stdcall GetExpireFrame(D2HoverTextStrc * pHover) {
     return pHover->nExpireFrame;
 }
 
-void __stdcall TEXT_CopyHoverMessageString(D2HoverTextStrc * pHover, char * szMessageOut) {
+void __stdcall TextCopyHoverMessageString(D2HoverTextStrc * pHover, char * szMessageOut) {
     char cChar;
     char* pcSrc = pHover->szMessage;
     strcpy(szMessageOut, pcSrc);
 }
 
 // 1.14d mac: 00135a34
-void * __stdcall HOVERTEXT_GetTextLineList(D2HoverTextStrc * pHover) {
+void * __stdcall HoverTextGetTextLineList(D2HoverTextStrc * pHover) {
     return pHover->pTextLineList;
 }
 
 // 1.14d mac: 00135a3f
-void __stdcall HOVERTEXT_SetTextLineList(D2HoverTextStrc * pHoverText, void * pTextLineList) {
+void __stdcall HoverTextSetTextLineList(D2HoverTextStrc * pHoverText, void * pTextLineList) {
     pHoverText->pTextLineList = pTextLineList;
 }
 

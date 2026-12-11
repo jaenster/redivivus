@@ -41,8 +41,8 @@ void __fastcall Q09_AICallback_GreaterMummy(::SGAMEDATA * pGame, D2UnitStrc * pU
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevel != LEVEL_A2SewersLevel3) {
       return;
     }
@@ -411,13 +411,13 @@ void __fastcall Q10_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
 // 1.14d mac: 00223971
 void __fastcall Q10_Callback04_ItemPickedUp(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     const uint32_t nItemClassId = D2Common::Units::GetClassIdInline(pQuestArgs->pTarget);
-    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pQuestArgs->pPlayer);
     const BOOL bLeftTown = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheHoradricStaff, QUESTSTATE_Step0x03);
     pQuestData->nQuestPacketFlags = 0;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pQuestArgs->pPlayer);
-    const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pPlayer);
+    const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (pQuestData->nAct == D2Common::Drlg::GetActNoFromLevelNumber(eLevelId)) {
       Q10_CheckHoradricStaffState(pQuestArgs->pPlayer, pQuestArgs->pGame);
     }
@@ -475,7 +475,7 @@ void __fastcall Q10_Callback05_ItemDropped(D2QuestDataStrc * pQuestData, D2Quest
       nItemClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
-    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     D2UnitStrc* t2_c0 = pQuestArgs->pPlayer;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(t2_c0);
@@ -577,7 +577,7 @@ BOOL __fastcall OBJOP_A2Q2_OpenStaffOfKingsChest(D2ObjectOperateFnArg * pOperati
           int32_t nItemLevel;
           D2UnitStrc* pDroppedItem = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, &nItemLevel, nullptr, -1, 1);
           if (pDroppedItem) {
-            D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pDroppedItem, ITEMFLAG_IDENTIFIED, 1);
+            D2Common::ITEMS::Items::EditItemDataItemFlag(pDroppedItem, ITEMFLAG_IDENTIFIED, 1);
             pA2Q2Data->nMsfCount++;
             pA2Q2Data->bHasViperAmulet = true;
           }
@@ -910,7 +910,7 @@ void __fastcall Q10_Callback14_PlayerJoinedGame(D2QuestDataStrc * pQuestData, D2
 void __fastcall Q10_Callback09_PlayerDroppedWithQuestItem(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2QuestDataStrc* pOtherQuestData;
     D2QuestDataA2Q2Strc* pA2Q2Data = pQuestData->pQuestSpecificData.pA2Q2;
-    switch (D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pQuestArgs->pTarget)) {
+    switch (D2Common::ITEMS::Items::GetItemsTxtCode(pQuestArgs->pTarget)) {
       case 0x20747368:
         pA2Q2Data->nHstCount--;
         break;

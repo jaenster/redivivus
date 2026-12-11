@@ -95,7 +95,7 @@ BOOL __fastcall Skills_CltDoFunc_Nec_CurseCenter_StreamMissile(D2UnitStrc * pUni
     return 0;
 }
 
-// Client-side: spawns a single Bone Wall/Prison missile segment at the correct orientation. Gets target coords via GetCooordinates, computes delta from caster to target and distance, calculates a normalized direction for the wall segment. Fills D2SkillArgStrc with the given eMissileId, eSkill, nParam (as nToHit), nFlags=3, and perpendicular velocity components. After MakeMissile, sets the missile's facing via PATH_SetNewDirection to point toward the target. Returns 1 on success, 0 if coords unavailable or missile allocation failed.
+// Client-side: spawns a single Bone Wall/Prison missile segment at the correct orientation. Gets target coords via GetCooordinates, computes delta from caster to target and distance, calculates a normalized direction for the wall segment. Fills D2SkillArgStrc with the given eMissileId, eSkill, nParam (as nToHit), nFlags=3, and perpendicular velocity components. After MakeMissile, sets the missile's facing via SetNewDirection to point toward the target. Returns 1 on success, 0 if coords unavailable or missile allocation failed.
 static uint32_t __stdcall SKILLSNEC_CltSetBoneWallGfx(eD2Skills eSkill, int32_t nSkillLevel, eMissilesId eMissileId, D2UnitStrc * pUnit) {
     D2SkillArgStrc sSkillArg;
     int nTargetY;
@@ -162,7 +162,7 @@ static uint32_t __stdcall SKILLSNEC_CltSetBoneWallGfx(eD2Skills eSkill, int32_t 
       return 0;
     }
 
-    D2Common::PATH::DynamicPath::PATH_SetNewDirection(pMissileUnit->pPath.pDynamicPath, (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, nTargetX, nTargetY));
+    D2Common::PATH::DynamicPath::SetNewDirection(pMissileUnit->pPath.pDynamicPath, (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, nTargetX, nTargetY));
     return 1;
 }
 
@@ -200,9 +200,9 @@ BOOL __fastcall Skills_CltStFunc_CheckCorpseSetPositionParams(D2UnitStrc * pUnit
     }
 
     int32_t nPos = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-    D2Common::Skills::SKILL_SetParam1(pSkill, nPos);
+    D2Common::Skills::SetParam1(pSkill, nPos);
     nPos = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
-    D2Common::Skills::SKILL_SetParam2(pSkill, nPos);
+    D2Common::Skills::SetParam2(pSkill, nPos);
     return 1;
 }
 
@@ -227,11 +227,11 @@ BOOL __fastcall Skills_CltDoFunc_Nec_TargetedMissileAtParam(D2UnitStrc * pUnit, 
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nSkillLevel = nSkillLvl;
       sSkillArg.nMissileTxtNo = eMissileId;
-      sSkillArg.nX = D2Common::Skills::SKILL_GetParam1(pSkill);
-      sSkillArg.nY = D2Common::Skills::SKILL_GetParam2(pSkill);
+      sSkillArg.nX = D2Common::Skills::GetParam1(pSkill);
+      sSkillArg.nY = D2Common::Skills::GetParam2(pSkill);
       UNIT::Missile::MakeMissile(&sSkillArg);
-      D2Common::Skills::SKILL_SetParam1(pSkill, 0);
-      D2Common::Skills::SKILL_SetParam2(pSkill, 0);
+      D2Common::Skills::SetParam1(pSkill, 0);
+      D2Common::Skills::SetParam2(pSkill, 0);
       return 1;
     }
 
@@ -256,7 +256,7 @@ BOOL __fastcall Skills_CltStFunc_CheckSelectableCorpseSetParams(D2UnitStrc * pUn
 
     D2UnitStrc* pLocalPlayer = UNIT::Player::GetPlayerUnit_UI();
     if (pUnit == pLocalPlayer) {
-      nTargetPos = D2Common::Skills::SKILLS_IsSelectableCorpse2(pTarget);
+      nTargetPos = D2Common::Skills::IsSelectableCorpse2(pTarget);
       if (!nTargetPos) {
         return 0;
       }
@@ -271,7 +271,7 @@ BOOL __fastcall Skills_CltStFunc_CheckSelectableCorpseSetParams(D2UnitStrc * pUn
       nTargetPos = 0;
     }
 
-    D2Common::Skills::SKILL_SetParam1(pSkill, nTargetPos);
+    D2Common::Skills::SetParam1(pSkill, nTargetPos);
     eTargetType = UnitGetType(pTarget);
     if (eTargetType == UNIT_OBJECT || (int)eTargetType > 3 && (int)eTargetType <= 5) {
       nTargetPos = pTarget->pPath.pStaticPath->nPosY;
@@ -281,8 +281,8 @@ BOOL __fastcall Skills_CltStFunc_CheckSelectableCorpseSetParams(D2UnitStrc * pUn
       nTargetPos = 0;
     }
 
-    D2Common::Skills::SKILL_SetParam2(pSkill, nTargetPos);
-    D2Common::Skills::SKILL_SetParam3(pSkill, GetClassIdInline(pTarget));
+    D2Common::Skills::SetParam2(pSkill, nTargetPos);
+    D2Common::Skills::SetParam3(pSkill, GetClassIdInline(pTarget));
     return 1;
 }
 
@@ -303,7 +303,7 @@ int __fastcall SKILLSNEC_CltCreateTeethMissiles(D2UnitStrc * pUnit, eD2Skills eS
     }
 
     D2MonStats2Txt* pMonStats2;
-    pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nTargetClassId);
+    pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nTargetClassId);
     if (!pMonStats2) {
       return 0;
     }
@@ -316,9 +316,9 @@ int __fastcall SKILLSNEC_CltCreateTeethMissiles(D2UnitStrc * pUnit, eD2Skills eS
     sSkillArg.pOwner = pUnit;
     sSkillArg.pMissile = pUnit;
     uint32_t nSeedMod;
-    nSeedMod = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 3);
+    nSeedMod = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 3);
     sSkillArg.nUnitX = nSeedMod - 1 + nTargetX;
-    nSeedMod = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 3);
+    nSeedMod = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 3);
     sSkillArg.nUnitY = nSeedMod - 1 + nTargetY;
     sSkillArg.nX = nTargetX;
     sSkillArg.nY = nTargetY;
@@ -374,9 +374,9 @@ BOOL __fastcall Skills_CltDoFunc_Nec_CorpseExplosion(D2UnitStrc * pUnit, eD2Skil
       return 0;
     }
 
-    int32_t nTargetX = D2Common::Skills::SKILL_GetParam1(pSkill);
-    int32_t nTargetY = D2Common::Skills::SKILL_GetParam2(pSkill);
-    int32_t nTargetClassId = D2Common::Skills::SKILL_GetParam3(pSkill);
+    int32_t nTargetX = D2Common::Skills::GetParam1(pSkill);
+    int32_t nTargetY = D2Common::Skills::GetParam2(pSkill);
+    int32_t nTargetClassId = D2Common::Skills::GetParam3(pSkill);
     int bResult = SKILLSNEC_CltCreateTeethMissiles(pUnit, eSkill, nSkillLvl, nTargetX, nTargetY, nTargetClassId);
     return bResult;
 }
@@ -446,9 +446,9 @@ BOOL __fastcall Skills_CltDoFunc_Nec_PoisonExplosion(D2UnitStrc * pUnit, eD2Skil
       return 0;
     }
 
-    int32_t nTargetX = D2Common::Skills::SKILL_GetParam1(pSkill);
-    int32_t nTargetY = D2Common::Skills::SKILL_GetParam2(pSkill);
-    int32_t nTargetClassId = D2Common::Skills::SKILL_GetParam3(pSkill);
+    int32_t nTargetX = D2Common::Skills::GetParam1(pSkill);
+    int32_t nTargetY = D2Common::Skills::GetParam2(pSkill);
+    int32_t nTargetClassId = D2Common::Skills::GetParam3(pSkill);
     int bResult = SKILLSNEC_CltCreateBoneSpearMissile(pUnit, eSkill, nSkillLvl, nTargetX, nTargetY, nTargetClassId);
     return bResult;
 }
@@ -463,7 +463,7 @@ BOOL __fastcall Skills_CltStFunc_CheckCasterRoomNotInTownNec(D2UnitStrc * pUnit,
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -472,11 +472,11 @@ BOOL __fastcall Skills_CltStFunc_CheckCasterRoomNotInTownNec(D2UnitStrc * pUnit,
       return 0;
     }
 
-    pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nTargetX, nTargetY);
+    pRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nTargetX, nTargetY);
     if (!pRoom) {
       return 0;
     }
-    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
       return 0;
     }
 
@@ -494,7 +494,7 @@ BOOL __fastcall Skills_CltStFunc_CheckTargetIsUnclaimedGroundItem(D2UnitStrc * p
       return 0;
     }
 
-    uint32_t nItemBitField = D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x02(UnitGetClass(pTargetItem));
+    uint32_t nItemBitField = D2Common::ITEMS::Items::ItemsGetBitFieldAnd0x02(UnitGetClass(pTargetItem));
     if (!nItemBitField) {
       return 0;
     }
@@ -507,12 +507,12 @@ BOOL __fastcall Skills_CltStFunc_CheckTargetIsUnclaimedGroundItem(D2UnitStrc * p
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pTargetItem);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pTargetItem);
     if (!pRoom) {
       return 0;
     }
 
-    pTargetItem = D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pTargetItem, nullptr);
+    pTargetItem = D2Common::Stats::StatsEx::SeverItemGetOwner(pTargetItem, nullptr);
     return (uint32_t)!pTargetItem;
 }
 
@@ -525,7 +525,7 @@ D2UnitStrc * __fastcall Unreferenced_004f3fb0(D2UnitStrc * pUnit) {
       return nullptr;
     }
 
-    BOOL BVar1 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit_00), TXTMonStats2Field0x04DWORD_ns::revive);
+    BOOL BVar1 = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit_00), TXTMonStats2Field0x04DWORD_ns::revive);
     if (!BVar1) {
       return nullptr;
     }
@@ -552,7 +552,7 @@ BOOL __fastcall Skills_CltStFunc_SelectReviveMissileByMonsterSize(D2UnitStrc * p
       return 0;
     }
 
-    BOOL bCanRevive = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pCorpse), TXTMonStats2Field0x04DWORD_ns::revive);
+    BOOL bCanRevive = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pCorpse), TXTMonStats2Field0x04DWORD_ns::revive);
     if (!bCanRevive) {
       return 0;
     }
@@ -567,7 +567,7 @@ BOOL __fastcall Skills_CltStFunc_SelectReviveMissileByMonsterSize(D2UnitStrc * p
       return 0;
     }
 
-    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pCorpse));
+    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pCorpse));
     if (!pMonStats2) {
       return 0;
     }

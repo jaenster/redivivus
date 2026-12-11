@@ -50,7 +50,7 @@ __attribute__((noinline)) inline int32_t __fastcall SEED_RollRangeInclusive(D2Se
       return nMinValue;
     }
 
-    uint32_t nRandResult = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nMaxValue - nMinValue + 1);
+    uint32_t nRandResult = D2Common::Seed::RandomRandomNumberSelector(pSeed, nMaxValue - nMinValue + 1);
     return nRandResult + nMinValue;
 }
 #endif // D2_DEFINED_INLINE_004cc790

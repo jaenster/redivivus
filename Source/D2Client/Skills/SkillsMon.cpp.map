@@ -50,8 +50,8 @@
       "calledFunctions": [
         "Skills_CltStFunc_MonInitAndSpawnCltMissile",
         "InitAnimMode",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
@@ -59,9 +59,9 @@
         "GetXPos",
         "GetYPos",
         "GetUnitSizeX",
-        "GetFreeCoordinates_WithNeighboorRooms",
-        "PATH_GetCollisionTypeAt",
-        "AddCollision_Type"
+        "GetFreeCoordinatesWithNeighboorRooms",
+        "GetCollisionTypeAt",
+        "AddCollisionType"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -106,8 +106,8 @@
         "Skills_CltStFunc_ClearTargetableAndCollision",
         "GetYPos",
         "GetXPos",
-        "UNITS_GetRoom",
-        "RemoveCollision_Type"
+        "UnitGetRoom",
+        "RemoveCollisionType"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -183,9 +183,9 @@
         "GetConfirmedTargetUnit",
         "GetCurrentSkill",
         "GetXPos",
-        "SKILL_SetParam1",
+        "SetParam1",
         "GetYPos",
-        "SKILL_SetParam2"
+        "SetParam2"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -223,14 +223,14 @@
       "calledFunctions": [
         "Skills_CltDoFunc_Mon_CompositeDirMissile",
         "GetCurrentSkill",
-        "SKILL_GetParam1",
-        "SKILL_GetParam2",
+        "GetParam1",
+        "GetParam2",
         "GetCooordinates",
         "GetDirectionToCoords",
-        "MONSTERS_GetGfxOffsetTable2",
+        "GetGfxOffsetTable2",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "MONSTERS_GetCompositeDimensions",
+        "GetCompositeDimensions",
         "GetShiftedFrameMetrics",
         "MakeMissileAtXY"
       ],
@@ -274,10 +274,10 @@
         "GetConfirmedTargetUnit",
         "GetCurrentSkill",
         "OverwriteDistanceAndMaxDistance",
-        "PATH_SetPathType",
-        "PATH_CalculatePath",
+        "SetPathType",
+        "CalcPath",
         "GetPathPointsSize",
-        "SKILL_SetFlags"
+        "SetFlags"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -315,8 +315,8 @@
       "calledFunctions": [
         "Skills_CltDoFunc_Mon_SetSequenceFromCalc",
         "GetCurrentSkill",
-        "SKILL_GetFlags",
-        "SKILL_SetFlags",
+        "GetFlags",
+        "SetFlags",
         "D2GetSkillCalc",
         "SetSequenceFrame"
       ],
@@ -358,11 +358,11 @@
         "Skills_CltStFunc_MonSummonSpawnSetCollision",
         "GetCurrentSkill",
         "SummonOrSpawnMode",
-        "SKILL_SetParam2",
-        "SKILL_SetParam3",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "AddCollision_Type"
+        "SetParam2",
+        "SetParam3",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
+        "AddCollisionType"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -400,13 +400,13 @@
       "calledFunctions": [
         "Skills_CltDoFunc_Mon_RemoveCollisionAtParam",
         "GetCurrentSkill",
-        "SKILL_GetParam2",
-        "SKILL_GetParam3",
-        "SKILL_SetParam2",
-        "SKILL_SetParam3",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "RemoveCollision_Type"
+        "GetParam2",
+        "GetParam3",
+        "SetParam2",
+        "SetParam3",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
+        "RemoveCollisionType"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -699,7 +699,7 @@
       "calledFunctions": [
         "Skills_CltDoFunc_Mon_RandomDualMissile",
         "GetCooordinates",
-        "PATH_SetDirectionToTarget",
+        "SetDirectionToTarget",
         "SKILLSMON_CreateMissileWithSeed"
       ],
       "usedTypes": [
@@ -851,7 +851,7 @@
         "Skills_CltStFunc_SetParam1FromCltCalc",
         "GetCurrentSkill",
         "D2GetSkillCalc",
-        "SKILL_SetParam1"
+        "SetParam1"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -922,10 +922,10 @@
         "Skills_CltDoFunc_Mon_PeriodicMissile",
         "GetCurrentSkill",
         "D2GetSkillCalc",
-        "SKILL_GetParam1",
-        "SKILL_SetParam1",
+        "GetParam1",
+        "SetParam1",
         "GetCooordinates",
-        "PATH_SetDirectionToTarget",
+        "SetDirectionToTarget",
         "SKILLSMON_SetMonsterDeathFrame"
       ],
       "usedTypes": [
@@ -970,7 +970,7 @@
         "GetConfirmedTargetUnit",
         "GetXSP1",
         "GetYSP1",
-        "PATH_SetDirectionToTarget",
+        "SetDirectionToTarget",
         "MakeMissile",
         "SetTargetX"
       ],
@@ -1015,10 +1015,10 @@
         "SetTotalFrames",
         "SetCurrentFrame",
         "GetXSP1",
-        "InitSeed_Param_666",
-        "PATH_SetPathType",
+        "InitSeedParam666",
+        "SetPathType",
         "OverwriteDistanceAndMaxDistance",
-        "PATH_CalculatePath"
+        "CalcPath"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -1096,7 +1096,7 @@
       "calledFunctions": [
         "Skills_CltStFunc_ClearSkillFlags",
         "GetCurrentSkill",
-        "SKILL_SetFlags"
+        "SetFlags"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1136,15 +1136,15 @@
         "GetShiftedFrameMetrics",
         "GetTargetUnit",
         "GetDistanceBetweenUnits",
-        "SKILL_SetFlags",
+        "SetFlags",
         "SetSequenceFrame",
-        "SKILL_GetFlags",
+        "GetFlags",
         "D2GetSkillCalc",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "D2ApplyPercent",
         "SetVelocities",
-        "PATH_SetPathType",
-        "PATH_CalculatePath"
+        "SetPathType",
+        "CalcPath"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -1227,7 +1227,7 @@
       "calledFunctions": [
         "Skills_CltDoFunc_Mon_RadialMissileExplosion",
         "GetConfirmedTargetUnit",
-        "MISSILETBLS_CalculateVelocity",
+        "CalcVelocity",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -1275,13 +1275,13 @@
         "Skills_CltStFunc_SetRandomParamFromCalcRange",
         "GetCurrentSkill",
         "GetConfirmedTargetUnit",
-        "SEED_InitDefault",
-        "InitSeed_Param_666",
+        "InitDefault",
+        "InitSeedParam666",
         "D2GetSkillCalc",
-        "RANDOM_RandomNumberSelector",
-        "SKILL_SetParam1",
-        "SKILL_SetParam2",
-        "SKILL_SetParam3"
+        "RandomRandomNumberSelector",
+        "SetParam1",
+        "SetParam2",
+        "SetParam3"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -1321,12 +1321,12 @@
       "calledFunctions": [
         "Skills_CltDoFunc_Mon_MeleeRepeat",
         "GetCurrentSkill",
-        "SKILL_GetParam3",
-        "SKILL_GetParam2",
+        "GetParam3",
+        "GetParam2",
         "UNITS_FindClientSideUnit",
-        "SKILL_SetParam1",
+        "SetParam1",
         "IsInMeleeRange",
-        "SKILL_GetParam1",
+        "GetParam1",
         "SetSequenceFrame"
       ],
       "usedTypes": [
@@ -1442,10 +1442,10 @@
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
         "Skills_CltDoFunc_Mon_QueenDeath",
-        "SKILLS_GetSkillByEnum",
-        "SKILL_GetParam1",
+        "GetSkillByEnum",
+        "GetParam1",
         "SetSequenceFrame",
-        "SKILL_SetParam1",
+        "SetParam1",
         "UNITMODE_SetAnimMode",
         "SetDeadFlag"
       ],
@@ -1649,7 +1649,7 @@
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
         "Skills_CltDoFunc_Mon_ArrowModifier_MakeMissile",
-        "SKILL_GetArrowModifierSkill",
+        "GetArrowModifierSkill",
         "GetMissleById",
         "MISSILE_CreateFromUnitWithOffset",
         "MakeMissileAtSkillTarget"
@@ -1691,16 +1691,16 @@
       "calledFunctions": [
         "SKILLSMON_CltCreateSpiderLay",
         "Get8FlagsFromDynamicPath",
-        "SKILLS_GetSkillByEnum",
+        "GetSkillByEnum",
         "GetSkillLevel",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPos",
         "GetYPos",
         "UpdateDirection",
-        "MONSTERS_GetGfxOffsetTable2",
-        "MONSTERS_GetCompositeDimensions",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_IsRoomInTown",
+        "GetGfxOffsetTable2",
+        "GetCompositeDimensions",
+        "DungeonFindRoomGame",
+        "DrlgRoomIsRoomInTown",
         "memset",
         "MakeMissile",
         "SOUND_PlaySound"
@@ -1739,10 +1739,10 @@
         "SetTotalFrames",
         "SetCurrentFrame",
         "GetXSP1",
-        "InitSeed_Param_666",
-        "PATH_SetPathType",
+        "InitSeedParam666",
+        "SetPathType",
         "OverwriteDistanceAndMaxDistance",
-        "PATH_CalculatePath"
+        "CalcPath"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",

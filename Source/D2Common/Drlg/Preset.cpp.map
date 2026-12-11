@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "PRESET_EnterCriticalSection_0096d610",
+      "name": "PresetEnterCriticalSection",
       "address": "00665930",
       "lines": [
         {
@@ -38,12 +38,12 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "PRESET_EnterCriticalSection_0096d610"
+        "PresetEnterCriticalSection"
       ],
       "dh": "5d812042"
     },
     {
-      "name": "PRESET_LeaveCriticalSection_0096d610",
+      "name": "PresetLeaveCriticalSection",
       "address": "00665940",
       "lines": [
         {
@@ -53,7 +53,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "PRESET_LeaveCriticalSection_0096d610"
+        "PresetLeaveCriticalSection"
       ],
       "dh": "b3ec1a2a"
     },
@@ -71,9 +71,9 @@
         "ParsePresetsOfDrlgFile",
         "D2FILE_AllocAndLoadD2File",
         "SSTR_StringLength",
-        "DRLGPRESET_MapTileType",
-        "MONSTERTBLS_GetMonPresetRecord",
-        "MONSTERTBLS_GetSuperUniquesTxtCount",
+        "MapTileType",
+        "GetMonPresetRecord",
+        "GetSuperUniquesTxtCount",
         "CheckMonStatId",
         "strncpy",
         "tolower",
@@ -149,7 +149,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_CopyMapAI",
+      "name": "CopyMapAI",
       "address": "006660b0",
       "lines": [
         {
@@ -159,7 +159,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_CopyMapAI",
+        "CopyMapAI",
         "AllocServerMemory",
         "memcpy"
       ],
@@ -181,7 +181,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_TransferMapAI",
+      "name": "TransferMapAI",
       "address": "00666120",
       "lines": [
         {
@@ -192,7 +192,7 @@
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
         "GetMonsterMapAi",
-        "DRLGPRESET_TransferMapAI"
+        "TransferMapAI"
       ],
       "usedTypes": [
         "D2MapAIStrc",
@@ -211,7 +211,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_FreeSpawnPointList",
+      "name": "FreeSpawnPointList",
       "address": "00666130",
       "lines": [
         {
@@ -221,7 +221,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_FreeSpawnPointList",
+        "FreeSpawnPointList",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -241,7 +241,7 @@
       ]
     },
     {
-      "name": "CreatePresetObject_Unused",
+      "name": "sCreatePresetObject",
       "address": "00666170",
       "lines": [
         {
@@ -251,7 +251,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "CreatePresetObject_Unused",
+        "sCreatePresetObject",
         "AllocPresetUnit"
       ],
       "usedTypes": [
@@ -285,7 +285,7 @@
       ]
     },
     {
-      "name": "CreateObjectPresets",
+      "name": "sCreateObjectPresets",
       "address": "006661a0",
       "lines": [
         {
@@ -295,7 +295,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "CreateObjectPresets",
+        "sCreateObjectPresets",
         "CoordsRoomToWorld",
         "AllocPresetUnit"
       ],
@@ -326,7 +326,7 @@
       ]
     },
     {
-      "name": "CreateObjectPresets2",
+      "name": "sCreateObjectPresets2",
       "address": "00666220",
       "lines": [
         {
@@ -336,7 +336,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "CreateObjectPresets2",
+        "sCreateObjectPresets2",
         "CoordsRoomToWorld",
         "AllocPresetUnit",
         "GetGridFlags"
@@ -370,7 +370,7 @@
       ]
     },
     {
-      "name": "CreateObjectPresetsForMap",
+      "name": "sCreateObjectPresetsForMap",
       "address": "006663c0",
       "lines": [
         {
@@ -380,11 +380,11 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "CreateObjectPresetsForMap",
+        "sCreateObjectPresetsForMap",
         "FillExternalCellFlags",
         "GetGridFlags",
-        "CreateObjectPresets",
-        "CreateObjectPresets2",
+        "sCreateObjectPresets",
+        "sCreateObjectPresets2",
         "ResetGrid"
       ],
       "usedTypes": [
@@ -407,7 +407,7 @@
       ]
     },
     {
-      "name": "CreateMonsterPreset",
+      "name": "sCreateMonsterPreset",
       "address": "006664a0",
       "lines": [
         {
@@ -417,7 +417,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "CreateMonsterPreset",
+        "sCreateMonsterPreset",
         "CoordsRoomToWorld",
         "AllocPresetUnit"
       ],
@@ -440,7 +440,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_FreePresetRoomGrids",
+      "name": "sFreePresetRoomGrids",
       "address": "00666520",
       "lines": [
         {
@@ -450,8 +450,8 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_FreePresetRoomGrids",
-        "DRLGGRID_FreeGrid"
+        "sFreePresetRoomGrids",
+        "FreeGrid"
       ],
       "usedTypes": [
         "D2DrlgGridStrc",
@@ -472,7 +472,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_FreeRoomExDataPresetArea",
+      "name": "FreeRoomExDataPresetArea",
       "address": "006665b0",
       "lines": [
         {
@@ -482,8 +482,8 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGROOMEX_FreeRoomExDataPresetArea",
-        "DRLGPRESET_FreePresetRoomGrids",
+        "FreeRoomExDataPresetArea",
+        "sFreePresetRoomGrids",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -499,7 +499,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_FreePresetRoomGridsFromRoomEx",
+      "name": "FreePresetRoomGridsFromRoomEx",
       "address": "00666610",
       "lines": [
         {
@@ -509,8 +509,8 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_FreePresetRoomGridsFromRoomEx",
-        "DRLGPRESET_FreePresetRoomGrids"
+        "FreePresetRoomGridsFromRoomEx",
+        "sFreePresetRoomGrids"
       ],
       "usedTypes": [
         "D2RoomExStrc"
@@ -524,7 +524,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_AllocRoomExDataPresetArea",
+      "name": "AllocRoomExDataPresetArea",
       "address": "00666630",
       "lines": [
         {
@@ -534,7 +534,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGROOMEX_AllocRoomExDataPresetArea",
+        "AllocRoomExDataPresetArea",
         "AllocServerMemory",
         "memset"
       ],
@@ -551,7 +551,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_AllocRoomExTypePreset",
+      "name": "AllocRoomExTypePreset",
       "address": "00666680",
       "lines": [
         {
@@ -561,8 +561,8 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGROOMEX_AllocRoomExTypePreset",
-        "DRLGROOMEX_AllocRoomEx",
+        "AllocRoomExTypePreset",
+        "AllocRoomEx",
         "AddRoomExToLevel"
       ],
       "usedTypes": [
@@ -605,7 +605,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_AddAndSetPresetUnits",
+      "name": "sAddAndSetPresetUnits",
       "address": "00666710",
       "lines": [
         {
@@ -615,7 +615,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_AddAndSetPresetUnits",
+        "sAddAndSetPresetUnits",
         "CoordsRoomToWorld",
         "AreXYInsideCoordinates"
       ],
@@ -634,7 +634,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_InitGridsFromDS1File",
+      "name": "InitGridsFromDS1File",
       "address": "006667d0",
       "lines": [
         {
@@ -644,11 +644,11 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_InitGridsFromDS1File",
-        "DRLGGRID_InitGridFromTileData",
+        "InitGridsFromDS1File",
+        "InitGridFromTileData",
         "FlagOperations",
         "AlterAllGridFlags",
-        "DRLGPRESET_AddAndSetPresetUnits"
+        "sAddAndSetPresetUnits"
       ],
       "usedTypes": [
         "D2DrlgFileStrc",
@@ -667,7 +667,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_AllocRoomExData_WorldPointsBurialGrounds",
+      "name": "sAllocRoomExDataWorldPointsBurialGrounds",
       "address": "00666990",
       "lines": [
         {
@@ -677,7 +677,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGROOMEX_AllocRoomExData_WorldPointsBurialGrounds",
+        "sAllocRoomExDataWorldPointsBurialGrounds",
         "AllocServerMemory",
         "GetGridFlags",
         "CoordsRoomToWorld"
@@ -735,7 +735,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_InitializePresetRoom",
+      "name": "InitPresetRoom",
       "address": "00666ac0",
       "lines": [
         {
@@ -745,19 +745,19 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGROOMEX_InitializePresetRoom",
-        "DRLGROOMTILE_AllocRoomTileGrid",
+        "InitPresetRoom",
+        "AllocRoomTileGrid",
         "FillGrid",
-        "DRLGROOMTILE_CountTilesFromGrid",
-        "DRLGROOMTILE_CountAnimTilesFromGrid",
-        "DRLGROOMTILE_CountWallTilesFromGrid",
-        "DRLGROOMTILE_AllocTileDataArrays",
+        "CountTilesFromGrid",
+        "CountAnimTilesFromGrid",
+        "CountWallTilesFromGrid",
+        "AllocTileDataArrays",
         "InitRoomTiles",
-        "DRLGROOMTILE_AllocAnimTiles",
+        "AllocAnimTiles",
         "AllocDrlgCoordList",
-        "DRLGLOGIC_BuildRoomCoordList",
+        "BuildRoomCoordList",
         "ResetGrid",
-        "DRLGROOMEX_AllocRoomExData_WorldPointsBurialGrounds"
+        "sAllocRoomExDataWorldPointsBurialGrounds"
       ],
       "usedTypes": [
         "D2DrlgFileStrc",
@@ -779,7 +779,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_InitDrlgMapPopLocations",
+      "name": "sInitDrlgMapPopLocations",
       "address": "00666e00",
       "lines": [
         {
@@ -789,7 +789,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_InitDrlgMapPopLocations"
+        "sInitDrlgMapPopLocations"
       ],
       "usedTypes": [
         "D2DrlgMapStrc",
@@ -808,7 +808,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_SetPickedFileInDrlgMap",
+      "name": "SetPickedFileInDrlgMap",
       "address": "00666ec0",
       "lines": [
         {
@@ -818,7 +818,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_SetPickedFileInDrlgMap"
+        "SetPickedFileInDrlgMap"
       ],
       "usedTypes": [
         "D2DrlgMapStrc",
@@ -837,7 +837,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_AllocDrlgMap",
+      "name": "AllocDrlgMap",
       "address": "00666ed0",
       "lines": [
         {
@@ -847,10 +847,10 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_AllocDrlgMap",
+        "AllocDrlgMap",
         "AllocServerMemory",
         "memset",
-        "TXT_LvlPrest_GetLine"
+        "LvlPrestGetLine"
       ],
       "usedTypes": [
         "D2DrlgCoordStrc",
@@ -894,7 +894,7 @@
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
         "GetSizeX",
-        "TXT_LvlPrest_GetLine"
+        "LvlPrestGetLine"
       ],
       "usedTypes": [
         "D2LvlPrestTxt",
@@ -920,7 +920,7 @@
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
         "GetSizeY",
-        "TXT_LvlPrest_GetLine"
+        "LvlPrestGetLine"
       ],
       "usedTypes": [
         "D2LvlPrestTxt",
@@ -935,7 +935,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00666ff0",
+      "name": "GetPresetMazeGrid",
       "address": "00666ff0",
       "lines": [
         {
@@ -945,7 +945,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "Unreferenced_00666ff0"
+        "GetPresetMazeGrid"
       ],
       "usedTypes": [
         "D2DrlgGridStrc",
@@ -960,7 +960,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00667000",
+      "name": "GetOrientationGridCellFlags",
       "address": "00667000",
       "lines": [
         {
@@ -970,7 +970,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "Unreferenced_00667000"
+        "GetOrientationGridCellFlags"
       ],
       "usedTypes": [
         "D2RoomExStrc"
@@ -984,7 +984,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_GetPickedFilePathFromRoomEx",
+      "name": "GetPickedFilePathFromRoomEx",
       "address": "00667010",
       "lines": [
         {
@@ -994,7 +994,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_GetPickedFilePathFromRoomEx"
+        "GetPickedFilePathFromRoomEx"
       ],
       "usedTypes": [
         "D2DrlgMapStrc",
@@ -1009,7 +1009,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_GetDrlgFileSize",
+      "name": "GetDrlgFileSize",
       "address": "00667030",
       "lines": [
         {
@@ -1019,7 +1019,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_GetDrlgFileSize"
+        "GetDrlgFileSize"
       ],
       "usedTypes": [
         "D2DrlgPresetRoomStrc",
@@ -1043,7 +1043,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_UpdatePopTiles",
+      "name": "sUpdatePopTiles",
       "address": "00667060",
       "lines": [
         {
@@ -1053,7 +1053,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_UpdatePopTiles",
+        "sUpdatePopTiles",
         "AreXYInsideCoordinates",
         "GetIndex",
         "GetInstructionPointer",
@@ -1105,7 +1105,7 @@
         "UpdatePops",
         "GetTickCount",
         "AreXYInsideCoordinates",
-        "DRLGPRESET_UpdatePopTiles"
+        "sUpdatePopTiles"
       ],
       "usedTypes": [
         "D2DrlgCoordsStrc",
@@ -1135,7 +1135,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00667420",
+      "name": "GetPresetMapVertices",
       "address": "00667420",
       "lines": [
         {
@@ -1145,7 +1145,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "Unreferenced_00667420"
+        "GetPresetMapVertices"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -1160,7 +1160,7 @@
       ]
     },
     {
-      "name": "DRLGLEVEL_InitializeWithPresetArea",
+      "name": "InitWithPresetArea",
       "address": "00667430",
       "lines": [
         {
@@ -1170,14 +1170,14 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGLEVEL_InitializeWithPresetArea",
+        "InitWithPresetArea",
         "AllocServerMemory",
-        "TXT_LvlPrest_FindLineByLevelId",
+        "LvlPrestFindLineByLevelId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "RANDOM_RandomNumberSelector",
-        "DRLGLEVEL_SetLevelSizeAndAlignVsDependentLevel"
+        "RandomRandomNumberSelector",
+        "SetLevelSizeAndAlignVsDependentLevel"
       ],
       "usedTypes": [
         "D2DrlgLevelDataPresetArea",
@@ -1195,7 +1195,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_FreePresetLevelData",
+      "name": "FreePresetLevelData",
       "address": "006674d0",
       "lines": [
         {
@@ -1205,7 +1205,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_FreePresetLevelData",
+        "FreePresetLevelData",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -1236,7 +1236,7 @@
       "calledFunctions": [
         "CopyPresetUnit",
         "AllocServerMemory",
-        "DRLGPRESET_CopyMapAI"
+        "CopyMapAI"
       ],
       "usedTypes": [
         "D2MapAIStrc",
@@ -1266,7 +1266,7 @@
       ]
     },
     {
-      "name": "DRLGPRESETUNIT_FreeDrlgPresetUnit",
+      "name": "FreeDrlgPresetUnit",
       "address": "006675d0",
       "lines": [
         {
@@ -1276,7 +1276,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESETUNIT_FreeDrlgPresetUnit",
+        "FreeDrlgPresetUnit",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -1296,7 +1296,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_AddPresetUnitToDrlgMap",
+      "name": "AddPresetUnitToDrlgMap",
       "address": "00667620",
       "lines": [
         {
@@ -1306,9 +1306,9 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_AddPresetUnitToDrlgMap",
+        "AddPresetUnitToDrlgMap",
         "CoordsRoomToWorld",
-        "MONSTERTBLS_GetSuperUniquesTxtCount",
+        "GetSuperUniquesTxtCount",
         "CopyPresetUnit"
       ],
       "usedTypes": [
@@ -1336,7 +1336,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_CreateMonsterPresets",
+      "name": "CreateMonsterPresets",
       "address": "00667890",
       "lines": [
         {
@@ -1346,11 +1346,11 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_CreateMonsterPresets",
+        "CreateMonsterPresets",
         "AllocDrlgFile",
-        "DRLGPRESET_AddPresetUnitToDrlgMap",
-        "CreateMonsterPreset",
-        "CreateObjectPresetsForMap"
+        "AddPresetUnitToDrlgMap",
+        "sCreateMonsterPreset",
+        "sCreateObjectPresetsForMap"
       ],
       "usedTypes": [
         "D2DrlgMapStrc",
@@ -1367,7 +1367,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_BuildPresetArea",
+      "name": "sBuildPresetArea",
       "address": "00667970",
       "lines": [
         {
@@ -1377,20 +1377,20 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_BuildPresetArea",
-        "DRLGWARP_GetVisArrayFromLevelId",
-        "DRLGWARP_GetWarpDestinationFromArray",
+        "sBuildPresetArea",
+        "GetVisArrayFromLevelId",
+        "GetWarpDestinationFromArray",
         "AlterAllGridFlags",
         "AllocDrlgFile",
-        "DRLGPRESET_AddPresetUnitToDrlgMap",
+        "AddPresetUnitToDrlgMap",
         "AllocServerMemory",
         "memset",
         "FillExternalCellFlags",
         "GetGridFlags",
         "AlterGridFlag",
         "ResetGrid",
-        "DRLGPRESET_InitDrlgMapPopLocations",
-        "TXT_Objects_GetLine",
+        "sInitDrlgMapPopLocations",
+        "ObjectsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1447,11 +1447,11 @@
       "calledFunctions": [
         "BuildArea",
         "FillGrid",
-        "DRLGPRESET_BuildPresetArea",
+        "sBuildPresetArea",
         "GetGridFlags",
-        "DRLGROOMEX_AllocRoomExTypePreset",
+        "AllocRoomExTypePreset",
         "ResetGrid",
-        "DRLGROOMEX_AllocRoomEx",
+        "AllocRoomEx",
         "AddRoomExToLevel"
       ],
       "usedTypes": [
@@ -1484,7 +1484,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_InitializeRoomEx",
+      "name": "InitRoomEx",
       "address": "00668100",
       "lines": [
         {
@@ -1494,11 +1494,11 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_InitializeRoomEx",
-        "TXT_LvlPrest_FindLineByLevelId",
-        "DRLGPRESET_AllocDrlgMap",
+        "InitRoomEx",
+        "LvlPrestFindLineByLevelId",
+        "AllocDrlgMap",
         "BuildArea",
-        "DRLGWARP_GetVisArrayFromLevelId",
+        "GetVisArrayFromLevelId",
         "GetLevelAndAlloc",
         "InitLevel",
         "InitRoomEx"
@@ -1520,7 +1520,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_FreeDrlgFile",
+      "name": "FreeDrlgFile",
       "address": "00668240",
       "lines": [
         {
@@ -1530,7 +1530,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_FreeDrlgFile",
+        "FreeDrlgFile",
         "FreeClientMemory",
         "FreeServerMemory"
       ],
@@ -1548,7 +1548,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_ReleaseDrlgFile",
+      "name": "ReleaseDrlgFile",
       "address": "00668300",
       "lines": [
         {
@@ -1558,8 +1558,8 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_ReleaseDrlgFile",
-        "DRLGPRESET_FreeDrlgFile",
+        "ReleaseDrlgFile",
+        "FreeDrlgFile",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -1575,7 +1575,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_FreeDrlgMapList",
+      "name": "FreeDrlgMapList",
       "address": "006683d0",
       "lines": [
         {
@@ -1585,10 +1585,10 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_FreeDrlgMapList",
-        "DRLGGRID_FreeGrid",
-        "DRLGVER_FreeVertices",
-        "DRLGPRESET_ReleaseDrlgFile",
+        "FreeDrlgMapList",
+        "FreeGrid",
+        "FreeVertices",
+        "ReleaseDrlgFile",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -1610,7 +1610,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_FindPresetTypeIndex",
+      "name": "FindPresetTypeIndex",
       "address": "0066d960",
       "lines": [
         {
@@ -1620,7 +1620,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "DRLGPRESET_FindPresetTypeIndex"
+        "FindPresetTypeIndex"
       ],
       "usedTypes": [
         "int32_t",
@@ -1643,7 +1643,7 @@
       ]
     },
     {
-      "name": "StaticInit_CriticalSection_0096d610",
+      "name": "StaticInitDrlgFileCriticalSection",
       "address": "006cb010",
       "lines": [
         {
@@ -1653,13 +1653,13 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "StaticInit_CriticalSection_0096d610",
+        "StaticInitDrlgFileCriticalSection",
         "atexit"
       ],
       "dh": "43c3ce29"
     },
     {
-      "name": "StaticFini_CriticalSection_0096d610",
+      "name": "StaticFiniDrlgFileCriticalSection",
       "address": "006cb4e0",
       "lines": [
         {
@@ -1669,7 +1669,7 @@
       ],
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
-        "StaticFini_CriticalSection_0096d610"
+        "StaticFiniDrlgFileCriticalSection"
       ],
       "dh": "fbb0f1e1"
     }

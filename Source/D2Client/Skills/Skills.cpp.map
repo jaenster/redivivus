@@ -242,14 +242,14 @@
       "calledFunctions": [
         "SKILLS_CltCheckThrowableAmmo",
         "GetWeaponBySkill",
-        "ITEM_GetTxtItemTypes_shoots",
+        "GetTxtItemTypesShoots",
         "GetCurrentSkill",
         "GetSkillId",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "INVENTORY_GetItemByGridOffset",
+        "UnitGetStatValueUnchecked",
+        "GetItemByGridOffset",
         "IsStackable",
-        "ITEM_GetTxtItemTypes_throwable",
-        "ITEM_ValidateItemQuantity"
+        "GetTxtItemTypesThrowable",
+        "CheckItemQuantity"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -347,9 +347,9 @@
       "calledFunctions": [
         "PLAYER_ChooseAttackAnimation",
         "GetConfirmedTargetUnit",
-        "TXT_MonStats_GetMonStats2",
-        "COMPOSIT_HasWeaponDrawn",
-        "INVENTORY_GetEquippedWeaponInfo"
+        "MonStatsGetMonStats2",
+        "HasWeaponDrawn",
+        "GetEquippedWeaponInfo"
       ],
       "usedTypes": [
         "D2MonStats2Txt",
@@ -503,16 +503,16 @@
       "calledFunctions": [
         "CanInteractWith",
         "SKILL_ValidateTarget",
-        "MONSTER_IsMonsterUndead",
+        "IsMonsterUndead",
         "UnitIsMarkedBoss",
-        "MONSTERS_CheckMonStatFlag0xc_Bit7",
+        "CheckMonStatFlag0xcBit7",
         "GetMissleById",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
         "SKILLS_GetTargetTypeForSkill",
-        "TXT_MonStats_GetLine",
+        "MonStatsGetLine",
         "IsInMeleeRange",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "TestCollision"
@@ -554,7 +554,7 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "ROOM_IsPointInRadius",
-        "DRLGROOM_GetRoomCoordinates"
+        "DrlgRoomGetRoomCoordinates"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -594,17 +594,17 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "SKILL_ForEachUnitInRadius",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "DRLGROOM_GetAdjacentRoomsList",
-        "DRLGROOM_IsRoomInTown",
+        "DrlgRoomGetAdjacentRoomsList",
+        "DrlgRoomIsRoomInTown",
         "ROOM_IsPointInRadius",
         "GetYPos",
         "GetXPos",
         "GetDistanceSquaredXY",
         "SKILL_ValidateTarget",
-        "TXT_MonStats_GetFlagsByBitOffset"
+        "MonStatsGetFlagsByBitOffset"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -818,9 +818,9 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "Skills_CltStFunc_CheckThrowableAmmoOrWeapon",
-        "COMPOSIT_HasWeaponDrawn",
+        "HasWeaponDrawn",
         "GetWeaponBySkill",
-        "ITEMS_IsA",
+        "ITEMSIsA",
         "SKILLS_CltCheckThrowableAmmo"
       ],
       "usedTypes": [
@@ -963,10 +963,10 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "Skills_CltDoFunc_Bow_ShootArrow",
-        "COMPOSIT_HasWeaponDrawn",
+        "HasWeaponDrawn",
         "GetConfirmedTargetUnit",
         "ANIM_OnSkillCastStub",
-        "SKILL_GetArrowModifierSkill",
+        "GetArrowModifierSkill",
         "MakeMissileAtSkillTarget"
       ],
       "usedTypes": [
@@ -1004,8 +1004,8 @@
       "calledFunctions": [
         "Skills_CltDoFunc_Bow_ThrowItem",
         "GetWeaponBySkill",
-        "ITEM_GetItemsTxt_wMissileType",
-        "ITEM_GetItemData_wType",
+        "GetItemsTxtMissileType",
+        "GetItemDataType",
         "GetCooordinates",
         "MISSILE_CreateFromUnitWithOffset",
         "MakeMissileAtSkillTarget"
@@ -1047,29 +1047,29 @@
       "calledFunctions": [
         "SKILLS_CastSkillClient",
         "GetCooordinates",
-        "SKILLS_HasLineOfSightToUnit",
+        "HasLineOfSightToUnit",
         "SKILL_CanTargetDeadMonster",
         "GetCurrentSkill",
         "GetSkillId",
         "GetSkillByIdAndOwner",
         "AllocSkill",
         "GetPlayerUnit_UI",
-        "SKILL_SetFlags",
-        "SKILL_GetMaxLevelForSkill",
+        "SetFlags",
+        "GetMaxLevelForSkill",
         "AddSkill",
-        "SKILLS_SetSkillLevelBonus",
+        "SetSkillLevelBonus",
         "SetCurrentSkill",
-        "SKILLS_GetSkillData",
+        "GetSkillData",
         "GetSkillLevel",
         "GetConfirmedTargetUnit",
         "SKILL_IsTargetAlliedUnit",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
         "HandleMessage",
         "UNITSND_PlayPlayerSound",
         "GetSkillMode",
         "PLAYER_ChooseAttackAnimation",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "UNITMODE_SetAnimMode",
         "SOUND_PlaySound",
         "GetHitClassForPlayerOrMonster",
@@ -1313,7 +1313,7 @@
         "GetStatsByState",
         "AllocStatList",
         "SetState",
-        "STATLIST_AttachStatListToUnit",
+        "AttachStatListToUnit",
         "D2AddStatToStatsListEx",
         "GetCooordinates",
         "GetConfirmedTargetUnit",
@@ -1377,13 +1377,13 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "SKILLS_HandleDualWieldWeaponSwap",
-        "INVENTORY_GetItemByGridOffset",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled",
-        "ITEM_GetItemData_wType",
-        "ITEMS_IsA",
+        "GetItemByGridOffset",
+        "CheckIfItemIsNotBrokenAndNotDisabled",
+        "GetItemDataType",
+        "ITEMSIsA",
         "GetSkillByIdAndOwner",
-        "SKILL_GetParam4",
-        "SKILL_SetParam4",
+        "GetParam4",
+        "SetParam4",
         "SetCurrentSkill"
       ],
       "usedTypes": [
@@ -1425,7 +1425,7 @@
         "FaceTarget",
         "SKILLS_CastSkillClient",
         "HandleMessage",
-        "LOGGING_LogLine"
+        "LogLine"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1460,7 +1460,7 @@
         "SetSP1",
         "UpdateDirectionAndSpeed",
         "UpdateDirection",
-        "PATH_SetNewDirection",
+        "SetNewDirection",
         "SetTargetUnitForDynamicUnit",
         "SKILLS_CastSkillClient"
       ],
@@ -1615,10 +1615,10 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "SKILL_ProcessActiveStateEffects",
-        "STATES_HasActiveFlagState",
-        "UNIT_GetUnitState",
+        "StatesHasActiveFlagState",
+        "StatsGetState",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue"
+        "GetBaseStatValue"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1801,7 +1801,7 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "SKILL_GetWeaponClassMask",
-        "COMPOSIT_GetWeaponClassWithTransform"
+        "GetWeaponClassWithTransform"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1857,7 +1857,7 @@
       "calledFunctions": [
         "SKILL_SpawnRandomMissilesInArea",
         "GetCooordinates",
-        "InitSeed_Param_666",
+        "InitSeedParam666",
         "GetYPos",
         "GetXPos",
         "GetDistanceSquaredXY",
@@ -1914,8 +1914,8 @@
       "calledFunctions": [
         "SKILLS_CltProcessActiveSkill",
         "GetCurrentSkill",
-        "UNIT_GetUnitState",
-        "SKILL_GetFlags",
+        "StatsGetState",
+        "GetFlags",
         "GetSkillId",
         "SKILL_StopAndClearUninterruptable",
         "SKILL_StopAndClearSound",
@@ -1957,8 +1957,8 @@
       "calledFunctions": [
         "SKILL_CreateActiveSkillStatList",
         "AllocStatList",
-        "STATLIST_SetExpireFunction",
-        "STATLIST_AttachStatListToUnit"
+        "SetExpireFunc",
+        "AttachStatListToUnit"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1989,12 +1989,12 @@
         "GetNext",
         "GetSkillId",
         "GetSkillLevel",
-        "SKILLS_CheckSkillFlagBit1",
+        "CheckSkillFlagBit1",
         "GetOwnerGUID",
-        "SKILL_AdjustSkillLevelBonus",
+        "AdjustSkillLevelBonus",
         "GetSkillByIdAndOwner",
-        "SKILL_RemoveSkillCallback",
-        "SKILLS_UpdateAllPassiveSkills",
+        "RemoveSkillCallback",
+        "UpdateAllPassiveSkills",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2041,12 +2041,12 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "SKILL_CheckMissileCollisionAtTarget",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetCooordinates",
-        "CheckCollision_Vector"
+        "CheckCollisionVector"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2107,7 +2107,7 @@
       "calledFunctions": [
         "SKILLS_CltAllocStatListForSkill",
         "AllocStatList",
-        "STATLIST_AttachStatListToUnit",
+        "AttachStatListToUnit",
         "D2AddStatToStatsListEx",
         "UpdateAnimSpeed"
       ],

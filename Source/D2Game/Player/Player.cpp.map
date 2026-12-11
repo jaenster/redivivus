@@ -117,9 +117,9 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "STRUCT_CreatePlayerInventory",
-        "STRUCT_CreateSkillsList",
-        "STRUCT_FillSkillsList",
+        "CreatePlayerInventory",
+        "CreateSkillsList",
+        "FillSkillsList",
         "AllocStatListEx",
         "AllocPlayerData",
         "PLAYER_AllocPlayerInteractedArray",
@@ -163,11 +163,11 @@
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
         "PLAYER_FreeAllCorpseUnits",
-        "INVENTORY_GetCorpse",
-        "INVENTORY_GetNextCorpse",
-        "ROOMCORPSE_GetGUID",
+        "GetCorpse",
+        "GetNextCorpse",
+        "RoomCorpseGetGUID",
         "FindUnitFromTable",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "AllocDrlgDelete",
         "FreeServerUnit"
       ],
@@ -208,7 +208,7 @@
         "FreeCombat",
         "PLAYER_FreeAllCorpseUnits",
         "UNITS_FreeInventoryItems",
-        "STRUCT_FreeInventory",
+        "FreeInventory",
         "FreePlayerArena",
         "PLAYERDATA_FreeInteractions",
         "FreePlayerData",
@@ -346,7 +346,7 @@
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
         "PLAYER_PlaceItemInInventory",
-        "ITEM_SetItemData_ePage",
+        "SetItemDataPage",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "SERVER_ItemToInventory",
@@ -481,14 +481,14 @@
         "GetLevel",
         "ITEM_CreateFromTemplate",
         "GetStatList",
-        "STATLIST_RemoveAndRecalc",
+        "RemoveAndRecalc",
         "FreeStatList",
         "AllocStatList",
-        "STATLIST_AttachStatListToUnit",
+        "AttachStatListToUnit",
         "D2AddStatToStatsListEx",
         "IsStackable",
-        "ITEM_GetMaxStack",
-        "STATLIST_SetUnitStat"
+        "GetMaxStack",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2CharStatsTxt",
@@ -535,13 +535,13 @@
         "PLAYER_CreateStarterItems",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
         "PLAYER_CreateStartItemUnit",
-        "ITEM_EditItemData_eItemFlag",
+        "EditItemDataItemFlag",
         "SetBodyLoc",
-        "ITEM_GetTxtItemTypes_beltable",
+        "GetTxtItemTypesBeltable",
         "PLAYER_PlaceItemInInventory",
-        "ITEMS_IsA",
-        "STATLIST_GetMaxDurabilityFromUnit",
-        "STATLIST_SetUnitStat",
+        "ITEMSIsA",
+        "GetMaxDurabilityFromUnit",
+        "SetUnitStat",
         "PLAYER_EquipItemToBodyLoc",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -637,10 +637,10 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "INVENTORY_GetFirstItem",
-        "INVENTORY_GetNextItem",
+        "GetFirstItem",
+        "GetNextItem",
         "GetCarriedItem",
-        "ITEM_GetItemData_eD2InventoryGridType",
+        "ItemGetItemDataD2InventoryGridType",
         "Send0x9DItemEquip",
         "CLIENTS_GetControlUnit",
         "Send0x9CItemPutInContainer",
@@ -676,7 +676,7 @@
       "calledFunctions": [
         "GetPlayerTradeTickOrBusy",
         "GetInteractInfo",
-        "INVENTORY_GetHandItem",
+        "INVENTORYGetHandItem",
         "GetPlayerData"
       ],
       "usedTypes": [
@@ -742,7 +742,7 @@
         "Q35_OnPlayerLeavesSummit",
         "SUNITNPC_CloseNpcInteraction",
         "OBJMODE_HandleObjectDeactivation",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "CUBE_OnCubeInteractionEnd"
       ],
       "usedTypes": [
@@ -781,7 +781,7 @@
         "ClickButton",
         "SUNITNPC_CloseNpcInteraction",
         "OBJMODE_HandleObjectDeactivation",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "CUBE_OnCubeInteractionEnd",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x62_INTERACTION_STOP"
@@ -822,13 +822,13 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GetFreeCoordinates_WithIncrementValue",
+        "GetFreeCoordinatesWithIncrementValue",
         "FindUnitFromTable",
-        "PATH_GetCollisionTypeAt",
+        "GetCollisionTypeAt",
         "ChangeAnimMode",
         "SetState",
         "EVENT_RemoveUnitTimersByType",
-        "INVENTORY_GetOwnerGUID",
+        "GetOwnerGUID",
         "NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender"
       ],
       "usedTypes": [
@@ -940,7 +940,7 @@
         "FindUnitFromTable",
         "QUEST_OnPlayerLeaveArreatSummit",
         "UNITS_FindPortalOwnerUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "AllocDrlgDelete",
         "FreeServerUnit",
         "ToggleHasPortalFlagRoom",
@@ -980,7 +980,7 @@
       "calledFunctions": [
         "GOLD_DropGoldFromInventory",
         "FindUnitFromTable",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetInventoryGoldLimit",
         "GetCoords",
         "DROP_SpawnGoldPiles",
@@ -1120,8 +1120,8 @@
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
         "PLAYER_CountLivingPlayerInLevelCallback",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom"
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom"
       ],
       "usedTypes": [
         "D2LevelPlayerCountArgStrc",
@@ -1271,10 +1271,10 @@
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
         "PLAYER_ApplyGoldPenaltyOnDeath",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetOwnerUnit",
         "GetStashGoldLimit",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "GOLD_DropGoldFromInventory",
         "GetInventoryGoldLimit"
       ],
@@ -1312,11 +1312,11 @@
       "calledFunctions": [
         "EXP_ApplyDeathExpPenalty",
         "GetDifficultyLevels",
-        "STATSEX_GetCurrentStat",
-        "TXT_Experience_GetLineLevel",
+        "StatsGetCurrentStat",
+        "ExperienceGetLineLevel",
         "SUNIT_GetClient",
         "SetExperienceLoss",
-        "STATLIST_SetUnitStat"
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1519,14 +1519,14 @@
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
         "PLAYER_GetActiveWeaponForSkill",
-        "INVENTORY_GetEquippedWeaponInfo",
+        "GetEquippedWeaponInfo",
         "CanDualWield",
         "GetCurrentSkill",
         "GetSkillsTxt",
-        "SKILL_GetFlags",
-        "INVENTORY_FindWornItemByType",
-        "ITEMS_IsA",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled"
+        "GetFlags",
+        "FindWornItemByType",
+        "ITEMSIsA",
+        "CheckIfItemIsNotBrokenAndNotDisabled"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1555,10 +1555,10 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "STATLIST_SetItemStatActive",
+        "SetItemStatActive",
         "EQUIPMENT_RecalcDualWieldWeaponStats",
         "GetEquipedWeapon",
-        "SEVER_ITEM_GetOwner",
+        "SeverItemGetOwner",
         "GetPrimaryWeapon",
         "CanDualWield",
         "PLAYER_GetActiveWeaponForSkill"
@@ -1592,8 +1592,8 @@
       "calledFunctions": [
         "WEAPON_ApplyEquippedWeaponStats",
         "GetEquipedWeapon",
-        "SEVER_ITEM_GetOwner",
-        "STATLIST_SetItemStatActive",
+        "SeverItemGetOwner",
+        "SetItemStatActive",
         "GetPrimaryWeapon"
       ],
       "usedTypes": [

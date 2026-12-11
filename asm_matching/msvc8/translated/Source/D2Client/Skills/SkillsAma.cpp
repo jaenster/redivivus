@@ -41,7 +41,7 @@ BOOL __fastcall Skills_CltStFunc_SetParam1Zero(D2UnitStrc * pUnit, eD2Skills eSk
       return 0;
     }
 
-    D2Common::Skills::SKILL_SetParam1(pSkill, 0);
+    D2Common::Skills::SetParam1(pSkill, 0);
     return 1;
 }
 
@@ -80,17 +80,17 @@ BOOL __fastcall Skills_CltStFunc_CheckAmmoFindClosestTarget(D2UnitStrc * pUnit, 
 
     pFoundTarget = min(max(pFoundTarget, nMaxCount), nCalcMin); // steer-ok: windef.h min/max macros
 
-    D2Common::Skills::SKILL_SetParam1(pSkill, pFoundTarget);
+    D2Common::Skills::SetParam1(pSkill, pFoundTarget);
     if (pConfirmedTarget) {
-      D2Common::Skills::SKILL_SetParam2(pSkill, D2Common::Units::GetTypeInline(pConfirmedTarget));
-      D2Common::Skills::SKILL_SetParam3(pSkill, D2Common::Units::GetGUIDInline(pConfirmedTarget));
+      D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetTypeInline(pConfirmedTarget));
+      D2Common::Skills::SetParam3(pSkill, D2Common::Units::GetGUIDInline(pConfirmedTarget));
     } else {
-      D2Common::Skills::SKILL_SetParam2(pSkill, 1);
-      D2Common::Skills::SKILL_SetParam3(pSkill, -1);
+      D2Common::Skills::SetParam2(pSkill, 1);
+      D2Common::Skills::SetParam3(pSkill, -1);
     }
 
     if (pConfirmedTarget) {
-      D2Common::PATH::DynamicPath::PATH_SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pConfirmedTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pConfirmedTarget), 0);
+      D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pConfirmedTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pConfirmedTarget), 0);
     }
 
     return 1;
@@ -118,7 +118,7 @@ BOOL __fastcall Skills_CltStFunc_FindClosestMeleeTargetSetParams(D2UnitStrc * pU
     if (!pConfirmedTarget) {
       pConfirmedTarget = Skills::SKILL_FindClosestTargetWithStats(pUnit, 0, 0, nMeleeRange, 0x20003, -1, &pFoundTarget);
       if (!pConfirmedTarget) {
-        D2Common::Skills::SKILL_SetParam1(pSkill, 0);
+        D2Common::Skills::SetParam1(pSkill, 0);
         return 1;
       }
     } else {
@@ -130,7 +130,7 @@ BOOL __fastcall Skills_CltStFunc_FindClosestMeleeTargetSetParams(D2UnitStrc * pU
       pFoundTarget = nCalcMaxRange;
     }
 
-    D2Common::Skills::SKILL_SetParam1(pSkill, pFoundTarget);
+    D2Common::Skills::SetParam1(pSkill, pFoundTarget);
     eD2UnitType eUnitType = UnitGetType(pConfirmedTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSkillLvl = pConfirmedTarget->pPath.pStaticPath->nPosY;
@@ -149,9 +149,9 @@ BOOL __fastcall Skills_CltStFunc_FindClosestMeleeTargetSetParams(D2UnitStrc * pU
       nTargetX = 0;
     }
 
-    D2Common::PATH::DynamicPath::PATH_SetDirectionToTarget(pUnit->pPath.pDynamicPath, nTargetX, nSkillLvl, 0);
-    D2Common::Skills::SKILL_SetParam2(pSkill, GetTypeInline(pConfirmedTarget));
-    D2Common::Skills::SKILL_SetParam3(pSkill, GetGUIDInline(pConfirmedTarget));
+    D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, nTargetX, nSkillLvl, 0);
+    D2Common::Skills::SetParam2(pSkill, GetTypeInline(pConfirmedTarget));
+    D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pConfirmedTarget));
     return 1;
 }
 
@@ -177,12 +177,12 @@ BOOL __fastcall Skills_CltStFunc_FindMeleeTargetSetCalcParam(D2UnitStrc * pUnit,
     if (!pConfirmedTarget) {
       pConfirmedTarget = Skills::SKILL_FindClosestTargetWithStats(pUnit, 0, 0, nMeleeRange, 0x20003, -1, nullptr);
       if (!pConfirmedTarget) {
-        D2Common::Skills::SKILL_SetParam1(pSkill, 0);
+        D2Common::Skills::SetParam1(pSkill, 0);
         return 1;
       }
     }
 
-    D2Common::Skills::SKILL_SetParam1(pSkill, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl));
+    D2Common::Skills::SetParam1(pSkill, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl));
     eD2UnitType eUnitType = UnitGetType(pConfirmedTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSkillLvl = pConfirmedTarget->pPath.pStaticPath->nPosY;
@@ -201,9 +201,9 @@ BOOL __fastcall Skills_CltStFunc_FindMeleeTargetSetCalcParam(D2UnitStrc * pUnit,
       nTargetX = 0;
     }
 
-    D2Common::PATH::DynamicPath::PATH_SetDirectionToTarget(pUnit->pPath.pDynamicPath, nTargetX, nSkillLvl, 0);
-    D2Common::Skills::SKILL_SetParam2(pSkill, GetTypeInline(pConfirmedTarget));
-    D2Common::Skills::SKILL_SetParam3(pSkill, GetGUIDInline(pConfirmedTarget));
+    D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, nTargetX, nSkillLvl, 0);
+    D2Common::Skills::SetParam2(pSkill, GetTypeInline(pConfirmedTarget));
+    D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pConfirmedTarget));
     return 1;
 }
 
@@ -387,7 +387,7 @@ BOOL __fastcall Skills_CltDoFunc_Ama_LinearMissileSpray(D2UnitStrc * pUnit, eD2S
 }
 
 using ::D2Common::Units::GetGUIDInline;
-// Client-side do-function for the Amazon Strafe skill. Each call fires one missile (cltmissilea or cltmissileb based on weapon class) toward the current or nearest valid target within aura range, decrements the remaining shot counter (SKILL_GetParam1), and if shots remain, finds the next closest target (excluding the one just shot), redirects the unit's dynamic path toward it, and updates the stored target GUID/type in skill params 2/3. Returns FALSE when no target or no shots left.
+// Client-side do-function for the Amazon Strafe skill. Each call fires one missile (cltmissilea or cltmissileb based on weapon class) toward the current or nearest valid target within aura range, decrements the remaining shot counter (GetParam1), and if shots remain, finds the next closest target (excluding the one just shot), redirects the unit's dynamic path toward it, and updates the stored target GUID/type in skill params 2/3. Returns FALSE when no target or no shots left.
 // 1.14d mac: 00085297
 BOOL __fastcall Skills_CltDoFunc_Ama_Strafe(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int pCltMissileId;
@@ -406,14 +406,14 @@ BOOL __fastcall Skills_CltDoFunc_Ama_Strafe(D2UnitStrc * pUnit, eD2Skills eSkill
       return 0;
     }
 
-    int32_t nShotsLeft = D2Common::Skills::SKILL_GetParam1(pSkill);
+    int32_t nShotsLeft = D2Common::Skills::GetParam1(pSkill);
     if (nShotsLeft <= 0) {
       return 0;
     }
 
     int32_t nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurarangecalc, eCurrentSkill, nSkillLvl);
-    eMissilesId nPrevTargetGUID = D2Common::Skills::SKILL_GetParam3(pSkill);
-    eD2UnitType ePrevTargetType = D2Common::Skills::SKILL_GetParam2(pSkill);
+    eMissilesId nPrevTargetGUID = D2Common::Skills::GetParam3(pSkill);
+    eD2UnitType ePrevTargetType = D2Common::Skills::GetParam2(pSkill);
     D2UnitStrc* pTargetUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nPrevTargetGUID, ePrevTargetType);
     if (pTargetUnit || (pTargetUnit = Skills::SKILL_FindClosestTargetWithStats(pUnit, 0, 0, nAuraRange, 3, nPrevTargetGUID, nullptr) , pTargetUnit != 0)) {
       D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTargetUnit);
@@ -445,7 +445,7 @@ BOOL __fastcall Skills_CltDoFunc_Ama_Strafe(D2UnitStrc * pUnit, eD2Skills eSkill
     sSkillArg.nUnitY = nTargetX2;
     UNIT::Missile::MakeMissile(&sSkillArg);
     nShotsLeft--;
-    D2Common::Skills::SKILL_SetParam1(pSkill, nShotsLeft);
+    D2Common::Skills::SetParam1(pSkill, nShotsLeft);
     if (nShotsLeft <= 0) {
       return 1;
     }
@@ -460,9 +460,9 @@ BOOL __fastcall Skills_CltDoFunc_Ama_Strafe(D2UnitStrc * pUnit, eD2Skills eSkill
       return 0;
     }
 
-    D2Common::PATH::DynamicPath::PATH_SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pNextTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pNextTarget), 0);
-    D2Common::Skills::SKILL_SetParam2(pSkill, UnitGetType(pNextTarget));
-    D2Common::Skills::SKILL_SetParam3(pSkill, GetGUIDInline(pNextTarget));
+    D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pNextTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pNextTarget), 0);
+    D2Common::Skills::SetParam2(pSkill, UnitGetType(pNextTarget));
+    D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pNextTarget));
     nShotsLeft = D2Common::Skills::GetTxtSkillParam5(eCurrentSkill);
     Skills::SKILLS_ApplyDamageReduction(pUnit, nShotsLeft);
     return 1;
@@ -486,8 +486,8 @@ BOOL __fastcall Skills_CltDoFunc_Ama_Fend(D2UnitStrc * pUnit, eD2Skills eSkill, 
       return 0;
     }
 
-    int32_t nShotsLeft = D2Common::Skills::SKILL_GetParam3(pSkill);
-    eD2UnitType ePrevTargetType = D2Common::Skills::SKILL_GetParam2(pSkill);
+    int32_t nShotsLeft = D2Common::Skills::GetParam3(pSkill);
+    eD2UnitType ePrevTargetType = D2Common::Skills::GetParam2(pSkill);
     D2UnitStrc* pNextTarget = UNIT::CUnit::UNITS_FindClientSideUnit(nShotsLeft, ePrevTargetType);
     int32_t nMeleeRange = Skills::GetMeleeRangePlusFour(pUnit);
     if (!pNextTarget || (bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pNextTarget, 0) , !bInMeleeRange)) {
@@ -497,8 +497,8 @@ BOOL __fastcall Skills_CltDoFunc_Ama_Fend(D2UnitStrc * pUnit, eD2Skills eSkill, 
       }
     }
 
-    int nShots = D2Common::Skills::SKILL_GetParam1(pSkill) - 1;
-    D2Common::Skills::SKILL_SetParam1(pSkill, nShots);
+    int nShots = D2Common::Skills::GetParam1(pSkill) - 1;
+    D2Common::Skills::SetParam1(pSkill, nShots);
     if (nShots <= 0) {
       return 1;
     }
@@ -513,9 +513,9 @@ BOOL __fastcall Skills_CltDoFunc_Ama_Fend(D2UnitStrc * pUnit, eD2Skills eSkill, 
       return 0;
     }
 
-    D2Common::PATH::DynamicPath::PATH_SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pNextTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pNextTarget), 0);
-    D2Common::Skills::SKILL_SetParam2(pSkill, GetTypeInline(pNextTarget));
-    D2Common::Skills::SKILL_SetParam3(pSkill, GetGUIDInline(pNextTarget));
+    D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pNextTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pNextTarget), 0);
+    D2Common::Skills::SetParam2(pSkill, GetTypeInline(pNextTarget));
+    D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pNextTarget));
     eD2Skills eCurrentSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\SkillsAma.cpp", 0x250);
     nShotsLeft = D2Common::Skills::GetSkilParam1(eCurrentSkill);
     Skills::SKILLS_ApplyDamageReduction(pUnit, nShotsLeft);

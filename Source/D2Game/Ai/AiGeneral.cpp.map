@@ -945,7 +945,7 @@
       "namespace": "D2Game::Ai::AiGeneral",
       "calledFunctions": [
         "FreeMonsterAi",
-        "DRLGPRESET_FreeSpawnPointList",
+        "FreeSpawnPointList",
         "FreeServerMemory",
         "FreeAiCmds"
       ],

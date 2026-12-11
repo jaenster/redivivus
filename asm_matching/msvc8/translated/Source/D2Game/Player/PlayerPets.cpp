@@ -232,13 +232,13 @@ static void __stdcall PETS_FreeOrKillPetList(D2UnitStrc * pUnit, D2PetListStrc *
           memset(&sPetArgs, 0, sizeof(sPetArgs));
           sPetArgs.nPetGUID = pPetStrc->nPetGUID;
           UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)Send0x7aSummonLog, &sPetArgs);
-          D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pPetUnit), UNIT_MONSTER, !pPetUnit ? -1 : UnitGetId(pPetUnit));
+          D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pPetUnit), UNIT_MONSTER, !pPetUnit ? -1 : UnitGetId(pPetUnit));
           if (!bKillForRevive) {
             UNIT::SUnit::FreeServerUnit(pGame, pPetUnit);
           } else if (!(pPetStrc->nFlags & 1)) {
             pPetStrc->nFlags |= 1;
             pPetList->pPets = pPetStrc;
-            pPetRoom = D2Common::Units::UNITS_GetRoom(pPetUnit);
+            pPetRoom = D2Common::Units::UnitGetRoom(pPetUnit);
             if (pPetRoom) {
               Monster::MonsterMode::MONMODE_InitModeChange(pPetUnit, Death, &killData);
               killData.pTargetUnit = UNIT::SUnit::GetOwnerUnit(pGame, pPetUnit);
@@ -561,37 +561,37 @@ static void __stdcall PETS_TeleportToRoom(D2UnitStrc * pUnit, ::SGAMEDATA * pGam
     bool BVar1;
     eD2LevelId eLevelId;
     BOOL BVar2;
-    D2RoomStrc* pPrevRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pPrevRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       eAct neAct;
-      eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
       if (pUnit->nAct != neAct) {
-        D2Common::PATH::Path::PATH_GetCollisionMaskAt(pUnit->pPath.pDynamicPath, pUnit, nullptr, 0, 0);
+        D2Common::PATH::Path::GetCollisionMaskAt(pUnit->pPath.pDynamicPath, pUnit, nullptr, 0, 0);
       }
     }
 
-    D2Common::PATH::Path::PATH_GetCollisionMaskAt(pUnit->pPath.pDynamicPath, pUnit, pRoom, wPosX, wPosY);
+    D2Common::PATH::Path::GetCollisionMaskAt(pUnit->pPath.pDynamicPath, pUnit, pRoom, wPosX, wPosY);
     if (pRoom != pPrevRoom) {
       D2Common::Units::SetCurrentRoomInvalid(pUnit, 1);
       UNIT::SUnit::UNITS_UpdateRoomClientVisibility(pGame, pUnit, pPrevRoom);
     }
 
-    pPrevRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pPrevRoom);
+    pPrevRoom = D2Common::Units::UnitGetRoom(pUnit);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pPrevRoom);
     uint8_t eNewAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
     pUnit->nAct = eNewAct;
     pUnit->pDrlgAct = pGame->pAct[eNewAct];
-    D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
     pUnit->eUnitFlagsEx |= UNITFLAGEX_TELEPORTED;
-    D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
     Monster::MONSTERAI_RescheduleThink(pGame, pUnit);
     BVar2 = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit);
     if (!(!BVar2 && pUnit->pPath.pDynamicPath)) {
       return;
     }
 
-    D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pUnit->pPath.pDynamicPath, 0x100);
+    D2Common::PATH::DynamicPath::ChangeCollisionType(pUnit->pPath.pDynamicPath, 0x100);
 }
 
 static void __stdcall ROOM_SpawnPetsFromSaveData(D2RoomStrc * pRoom, uint16_t wPosX, ::SGAMEDATA * pGame, uint8_t * * ppPetListHead, uint16_t wPosY) {
@@ -978,7 +978,7 @@ void __fastcall PETS_ManagePetsByType(::SGAMEDATA * pGame, D2UnitStrc * pUnit, u
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     int nPetTypeSize = D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
     int nPetTypeIdx = 1;
     if (1 >= nPetTypeSize) {
@@ -1456,13 +1456,13 @@ uint32_t __fastcall GetCarry1FlagOfitem(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    nFileIndex = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
+    nFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
     if (nFileIndex < 0) {
       return 0;
     }
 
-    nFileIndex = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
-    D2UniqueItemsTxt* pUniqueItemTxt = D2Common::DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(nFileIndex);
+    nFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
+    D2UniqueItemsTxt* pUniqueItemTxt = D2Common::DATATBLS::ItemTbls::InvGetUniqueItemsTxtLine(nFileIndex);
     if (pUniqueItemTxt) {
       return (uint32_t)((pUniqueItemTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) != 0);
     }

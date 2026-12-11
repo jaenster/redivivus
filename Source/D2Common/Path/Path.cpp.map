@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Path/Path.cpp",
   "functions": [
     {
-      "name": "PATH_CheckPathPointsInRoom",
+      "name": "CheckPathPointsInRoom",
       "address": "00647fb0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_CheckPathPointsInRoom"
+        "CheckPathPointsInRoom"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "name": "PATH_GetTargetCoordinates",
+      "name": "sGetTargetCoordinates",
       "address": "00648020",
       "lines": [
         {
@@ -40,7 +40,7 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_GetTargetCoordinates"
+        "sGetTargetCoordinates"
       ],
       "usedTypes": [
         "int32_t"
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "name": "PATH_ExtendPathEndpoint",
+      "name": "sExtendPathEndpoint",
       "address": "00648050",
       "lines": [
         {
@@ -76,8 +76,8 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_ExtendPathEndpoint",
-        "CheckCollision_BlockPlayer_Type"
+        "sExtendPathEndpoint",
+        "CheckCollisionBlockPlayerType"
       ],
       "usedTypes": [
         "D2PathTypeArg",
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "name": "PATH_FindAlternateAroundObstacle",
+      "name": "sFindAlternateAroundObstacle",
       "address": "00648120",
       "lines": [
         {
@@ -103,13 +103,13 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_FindAlternateAroundObstacle",
+        "sFindAlternateAroundObstacle",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGPATH_GetDirectionTripletPacked",
-        "CheckCollision_BlockPlayer_Type",
-        "PATH_ExtendPathEndpoint"
+        "GetDirectionTripletPacked",
+        "CheckCollisionBlockPlayerType",
+        "sExtendPathEndpoint"
       ],
       "usedTypes": [
         "D2PathTypeArg",
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "name": "PATH_GetScreenVelocity",
+      "name": "GetScreenVelocity",
       "address": "00648300",
       "lines": [
         {
@@ -138,9 +138,9 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_GetScreenVelocity",
+        "GetScreenVelocity",
         "IsInMovingMode",
-        "DRLG_MapWorldToScreenCoords"
+        "MapWorldToScreenCoords"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "name": "PATH_CanMonsterPathInArea",
+      "name": "sCanMonsterPathInArea",
       "address": "006483a0",
       "lines": [
         {
@@ -173,10 +173,10 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_CanMonsterPathInArea",
-        "MONSTER_CanBeInTown",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_IsRoomInTown"
+        "sCanMonsterPathInArea",
+        "CanBeInTown",
+        "DungeonFindRoomGame",
+        "DrlgRoomIsRoomInTown"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -197,7 +197,7 @@
       ]
     },
     {
-      "name": "STRUCT_FreePath",
+      "name": "FreePath",
       "address": "00648460",
       "lines": [
         {
@@ -207,7 +207,7 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "STRUCT_FreePath",
+        "FreePath",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -226,7 +226,7 @@
       ]
     },
     {
-      "name": "PATH_GetMoveTestCollisionMaskFromMonStats",
+      "name": "sGetMoveTestCollisionMaskFromMonStats",
       "address": "00648480",
       "lines": [
         {
@@ -236,7 +236,7 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_GetMoveTestCollisionMaskFromMonStats"
+        "sGetMoveTestCollisionMaskFromMonStats"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -252,7 +252,7 @@
       ]
     },
     {
-      "name": "PATH_GetDynamicPathField",
+      "name": "GetDynamicPathField",
       "address": "006484e0",
       "lines": [
         {
@@ -262,7 +262,7 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_GetDynamicPathField"
+        "GetDynamicPathField"
       ],
       "usedTypes": [
         "D2MonStats2Txt",
@@ -289,8 +289,8 @@
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
         "GetInteractSize",
-        "MONSTER_CanBeInTown",
-        "TXT_MonStats_GetFlagsByBitOffset"
+        "CanBeInTown",
+        "MonStatsGetFlagsByBitOffset"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -310,7 +310,7 @@
       ]
     },
     {
-      "name": "PATH_SetDirection",
+      "name": "SetDirection",
       "address": "006485f0",
       "lines": [
         {
@@ -320,7 +320,7 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_SetDirection"
+        "SetDirection"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -340,7 +340,7 @@
       ]
     },
     {
-      "name": "PATH_InterpolateDirection",
+      "name": "InterpolateDirection",
       "address": "00648640",
       "lines": [
         {
@@ -350,7 +350,7 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_InterpolateDirection"
+        "InterpolateDirection"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -588,7 +588,7 @@
       ]
     },
     {
-      "name": "PATH_GetFlags0x20",
+      "name": "GetFlags0x20",
       "address": "00648770",
       "lines": [
         {
@@ -598,7 +598,7 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_GetFlags0x20"
+        "GetFlags0x20"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -667,7 +667,7 @@
       ]
     },
     {
-      "name": "PATH_GetPathPointIndex",
+      "name": "GetPathPointIndex",
       "address": "006487c0",
       "lines": [
         {
@@ -677,7 +677,7 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_GetPathPointIndex"
+        "GetPathPointIndex"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -772,7 +772,7 @@
       ]
     },
     {
-      "name": "PATH_SetNewDirection",
+      "name": "SetNewDirection",
       "address": "00648820",
       "lines": [
         {
@@ -782,7 +782,7 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_SetNewDirection",
+        "SetNewDirection",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1407,7 +1407,7 @@
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
         "SetSP1Shifted",
-        "DRLG_ScreenToWorldNoShift"
+        "ScreenToWorldNoShift"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -1652,7 +1652,7 @@
       ]
     },
     {
-      "name": "PATH_ChangeCollisionType",
+      "name": "ChangeCollisionType",
       "address": "00648c30",
       "lines": [
         {
@@ -1662,11 +1662,11 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_ChangeCollisionType",
-        "RemoveCollision_Type",
-        "RemoveCollision_Width",
-        "AddCollision_Width",
-        "AddCollision_Type"
+        "ChangeCollisionType",
+        "RemoveCollisionType",
+        "RemoveCollisionWidth",
+        "AddCollisionWidth",
+        "AddCollisionType"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -1687,7 +1687,7 @@
       ]
     },
     {
-      "name": "PATH_GetMoveTestCollisionMask",
+      "name": "GetMoveTestCollisionMask",
       "address": "00648cd0",
       "lines": [
         {
@@ -1697,7 +1697,7 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_GetMoveTestCollisionMask"
+        "GetMoveTestCollisionMask"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -1712,7 +1712,7 @@
       ]
     },
     {
-      "name": "PATH_SetMoveTestCollisionMask",
+      "name": "SetMoveTestCollisionMask",
       "address": "00648ce0",
       "lines": [
         {
@@ -1722,7 +1722,7 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_SetMoveTestCollisionMask"
+        "SetMoveTestCollisionMask"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -1741,7 +1741,7 @@
       ]
     },
     {
-      "name": "PATH_SetPathType",
+      "name": "SetPathType",
       "address": "00648cf0",
       "lines": [
         {
@@ -1751,7 +1751,7 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_SetPathType",
+        "SetPathType",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1774,7 +1774,7 @@
       ]
     },
     {
-      "name": "PATH_RestoreVelocityAndPathType",
+      "name": "RestoreVelocityAndPathType",
       "address": "00648dc0",
       "lines": [
         {
@@ -1784,11 +1784,11 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_RestoreVelocityAndPathType",
+        "RestoreVelocityAndPathType",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "PATH_SetPathType"
+        "SetPathType"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -1946,7 +1946,7 @@
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
         "CheckAndGetCollisionFlag",
-        "CheckCollision_BlockAll_Width"
+        "CheckCollisionBlockAllWidth"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -2215,7 +2215,7 @@
       ]
     },
     {
-      "name": "PATH_SetMissileOffsets",
+      "name": "SetMissileOffsets",
       "address": "006490c0",
       "lines": [
         {
@@ -2225,7 +2225,7 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_SetMissileOffsets"
+        "SetMissileOffsets"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -2335,7 +2335,7 @@
       ]
     },
     {
-      "name": "PATH_GetUnitCollisionPattern",
+      "name": "GetUnitCollisionPattern",
       "address": "00649180",
       "lines": [
         {
@@ -2345,7 +2345,7 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_GetUnitCollisionPattern"
+        "GetUnitCollisionPattern"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2360,7 +2360,7 @@
       ]
     },
     {
-      "name": "PATH_SetUnitCollisionPattern",
+      "name": "SetUnitCollisionPattern",
       "address": "00649190",
       "lines": [
         {
@@ -2370,7 +2370,7 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_SetUnitCollisionPattern"
+        "SetUnitCollisionPattern"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2389,7 +2389,7 @@
       ]
     },
     {
-      "name": "PATH_SetOrClearFlag0x2000",
+      "name": "SetOrClearFlag0x2000",
       "address": "006491b0",
       "lines": [
         {
@@ -2399,7 +2399,7 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_SetOrClearFlag0x2000",
+        "SetOrClearFlag0x2000",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2422,7 +2422,7 @@
       ]
     },
     {
-      "name": "PATH_PeriodicPathRecalc",
+      "name": "PeriodicPathRecalc",
       "address": "00649210",
       "lines": [
         {
@@ -2432,13 +2432,13 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_PeriodicPathRecalc",
+        "PeriodicPathRecalc",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "PATH_HasReachedTarget",
+        "HasReachedTarget",
         "GetTargetUnit",
-        "PATH_RecalculatePath",
+        "RecalculatePath",
         "ChangeAnimMode"
       ],
       "usedTypes": [
@@ -2492,7 +2492,7 @@
       ]
     },
     {
-      "name": "PATH_HasRemainingDistance",
+      "name": "HasRemainingDistance",
       "address": "006492c0",
       "lines": [
         {
@@ -2502,7 +2502,7 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_HasRemainingDistance"
+        "HasRemainingDistance"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -2517,7 +2517,7 @@
       ]
     },
     {
-      "name": "PATH_BuildDirectPathToTarget",
+      "name": "sBuildDirectPathToTarget",
       "address": "006492f0",
       "lines": [
         {
@@ -2527,10 +2527,10 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_BuildDirectPathToTarget",
+        "sBuildDirectPathToTarget",
         "GetXPos",
         "GetYPos",
-        "DRLGPATH_AdvanceAlongPathPoints"
+        "DrlgPathAdvanceAlongPathPoints"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -2550,7 +2550,7 @@
       ]
     },
     {
-      "name": "PATH_AddUnitCollision",
+      "name": "AddUnitCollision",
       "address": "00649400",
       "lines": [
         {
@@ -2560,14 +2560,14 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "AddCollision_Type",
-        "AddCollision_Vector",
-        "AddCollision_Width",
-        "PATH_AddUnitCollision",
+        "AddCollisionType",
+        "AddCollisionVector",
+        "AddCollisionWidth",
+        "AddUnitCollision",
         "GetYPos",
         "GetXPos",
         "GetCollisionType",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetUnitSizeY",
         "GetUnitSizeX",
         "GetYPosFromDynamicPathUnit",
@@ -2590,7 +2590,7 @@
       ]
     },
     {
-      "name": "PATH_RemoveUnitCollision",
+      "name": "RemoveUnitCollision",
       "address": "00649560",
       "lines": [
         {
@@ -2600,17 +2600,17 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_RemoveUnitCollision",
+        "RemoveUnitCollision",
         "GetYPos",
         "GetXPos",
         "GetCollisionType",
         "GetUnitSizeX",
-        "UNITS_GetRoom",
-        "RemoveCollision_Width",
+        "UnitGetRoom",
+        "RemoveCollisionWidth",
         "HasCollision",
         "GetUnitSizeY",
-        "RemoveCollision_Vector",
-        "RemoveCollision_Type"
+        "RemoveCollisionVector",
+        "RemoveCollisionType"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -2634,7 +2634,7 @@
       ]
     },
     {
-      "name": "PATH_CalculateMissilePath",
+      "name": "sCalcMissilePath",
       "address": "00649760",
       "lines": [
         {
@@ -2644,13 +2644,13 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_CalculateMissilePath",
-        "PATH_BuildDirectPathToTarget",
+        "sCalcMissilePath",
+        "sBuildDirectPathToTarget",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGPATH_BuildCircularPathPoints",
-        "DRLGPATH_BuildRandomizedPathPoints"
+        "BuildCircularPathPoints",
+        "BuildRandomizedPathPoints"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -2671,7 +2671,7 @@
       ]
     },
     {
-      "name": "PATH_ResolveTargetPosition",
+      "name": "sResolveTargetPosition",
       "address": "006498a0",
       "lines": [
         {
@@ -2681,10 +2681,10 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_ResolveTargetPosition",
+        "sResolveTargetPosition",
         "GetXPos",
         "GetYPos",
-        "DRLGPATH_ApplyMissileOffset",
+        "ApplyMissileOffset",
         "IsDoor",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2713,7 +2713,7 @@
       ]
     },
     {
-      "name": "PATH_CalculatePath",
+      "name": "CalcPath",
       "address": "00649970",
       "lines": [
         {
@@ -2723,23 +2723,23 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_CanMonsterPathInArea",
-        "PATH_CalculatePath",
+        "sCanMonsterPathInArea",
+        "CalcPath",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "PATH_CalculateMissilePath",
+        "sCalcMissilePath",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "PATH_ResolveTargetPosition",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "PATH_RemoveUnitCollision",
+        "sResolveTargetPosition",
+        "DungeonFindRoomGame",
+        "RemoveUnitCollision",
         "GetUnitSizeX",
-        "CheckCollision_BlockPlayer_Type",
-        "PATH_FindAlternateAroundObstacle",
-        "PATH_AddUnitCollision",
-        "DRLGPATH_AdvanceAlongPathPoints",
-        "PATH_CheckPathPointsInRoom"
+        "CheckCollisionBlockPlayerType",
+        "sFindAlternateAroundObstacle",
+        "AddUnitCollision",
+        "DrlgPathAdvanceAlongPathPoints",
+        "CheckPathPointsInRoom"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -2766,7 +2766,7 @@
       ]
     },
     {
-      "name": "PATH_UpdateCollisionWidth",
+      "name": "UpdateCollisionWidth",
       "address": "00649ca0",
       "lines": [
         {
@@ -2776,11 +2776,11 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_UpdateCollisionWidth",
-        "UNITS_GetRoom",
-        "PATH_RemoveUnitCollision",
+        "UpdateCollisionWidth",
+        "UnitGetRoom",
+        "RemoveUnitCollision",
         "GetInteractSize",
-        "PATH_AddUnitCollision"
+        "AddUnitCollision"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -2812,15 +2812,15 @@
         "memset",
         "GetUnitSizeX",
         "GetInteractSize",
-        "PATH_SetPathType",
-        "TXT_MonStats_GetBaseId",
-        "PATH_GetMoveTestCollisionMaskFromMonStats",
+        "SetPathType",
+        "MonStatsGetBaseId",
+        "sGetMoveTestCollisionMaskFromMonStats",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "PATH_AddUnitCollision",
-        "DRLGROOM_AddUnitToRoom",
-        "DRLG_MapWorldToScreenCoords"
+        "AddUnitCollision",
+        "DrlgRoomAddUnitToRoom",
+        "MapWorldToScreenCoords"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -2860,7 +2860,7 @@
       ]
     },
     {
-      "name": "PATH_SetDirectionToTarget",
+      "name": "SetDirectionToTarget",
       "address": "00649ef0",
       "lines": [
         {
@@ -2870,9 +2870,9 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_SetDirectionToTarget",
-        "PATH_ComputeDirectionFromPreciseCoords",
-        "PATH_SetDirection"
+        "SetDirectionToTarget",
+        "CalcDirectionFromPreciseCoords",
+        "SetDirection"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -2901,7 +2901,7 @@
       ]
     },
     {
-      "name": "PATH_RemoveCollision",
+      "name": "RemoveCollision",
       "address": "00649f50",
       "lines": [
         {
@@ -2911,8 +2911,8 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_RemoveCollision",
-        "PATH_RemoveUnitCollision"
+        "RemoveCollision",
+        "RemoveUnitCollision"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -2926,7 +2926,7 @@
       ]
     },
     {
-      "name": "PATH_SetCorpseCollision",
+      "name": "SetCorpseCollision",
       "address": "00649f70",
       "lines": [
         {
@@ -2936,12 +2936,12 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_SetCorpseCollision",
-        "PATH_RemoveUnitCollision",
-        "PATH_ChangeCollisionType",
-        "PATH_AddUnitCollision",
-        "PATH_SnapPositionToTile",
-        "AddCollision_Vector"
+        "SetCorpseCollision",
+        "RemoveUnitCollision",
+        "ChangeCollisionType",
+        "AddUnitCollision",
+        "SnapPositionToTile",
+        "AddCollisionVector"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -2961,7 +2961,7 @@
       ]
     },
     {
-      "name": "PATH_RestoreMonsterCollision",
+      "name": "RestoreMonsterCollision",
       "address": "00649ff0",
       "lines": [
         {
@@ -2971,17 +2971,17 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "PATH_RestoreMonsterCollision",
+        "RestoreMonsterCollision",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetUnitSizeX",
         "GetInteractSize",
-        "TXT_MonStats_GetBaseId",
-        "UNITS_GetRoom",
-        "PATH_ChangeCollisionType",
-        "PATH_RemoveUnitCollision",
-        "PATH_AddUnitCollision"
+        "MonStatsGetBaseId",
+        "UnitGetRoom",
+        "ChangeCollisionType",
+        "RemoveUnitCollision",
+        "AddUnitCollision"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -3002,7 +3002,7 @@
       ]
     },
     {
-      "name": "thunk_PATH_AddUnitCollision",
+      "name": "AddUnitCollisionThunk",
       "address": "0064a0e0",
       "lines": [
         {
@@ -3012,8 +3012,8 @@
       ],
       "namespace": "D2Common::PATH::DynamicPath",
       "calledFunctions": [
-        "thunk_PATH_AddUnitCollision",
-        "PATH_AddUnitCollision"
+        "AddUnitCollisionThunk",
+        "AddUnitCollision"
       ],
       "usedTypes": [
         "D2UnitStrc"

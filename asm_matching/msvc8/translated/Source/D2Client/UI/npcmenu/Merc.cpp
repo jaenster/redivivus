@@ -209,10 +209,10 @@ void __fastcall MERC_ClearHireInventory(D2UnitStrc * pUnit) {
       return;
     }
 
-    D2UnitStrc* pCurrentItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory);
+    D2UnitStrc* pCurrentItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
     while (pCurrentItem) {
       D2UnitStrc* pNextItem;
-      pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pCurrentItem);
+      pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pCurrentItem);
       pCarried = D2Common::INVENTORY::Inventory::GetCarriedItem(pCurrentItem);
       if (pCarried) {
         UNIT::CUnit::RemoveObjectFromServerObjectTable(GetGUIDInline(pCarried), GetTypeInline(pCarried));
@@ -221,7 +221,7 @@ void __fastcall MERC_ClearHireInventory(D2UnitStrc * pUnit) {
       pCurrentItem = pNextItem;
     }
 
-    D2Common::INVENTORY::Inventory::INVENTORY_RemoveAllItems(pInventory);
+    D2Common::INVENTORY::Inventory::RemoveAllItems(pInventory);
     D2Common::INVENTORY::Inventory::NullSub(pInventory);
 }
 

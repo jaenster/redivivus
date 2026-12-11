@@ -68,7 +68,7 @@ void __fastcall Q02_Callback10_PlayerLeavesGame(struct D2QuestDataStrc * pQuestD
 // A1Q2 reward-eligibility setter (Sisters' Burial Grounds), iterated over players
 // when Blood Raven dies. For each player, checks proximity to where Blood Raven
 // was killed: the player's room == Blood Raven's room, OR a directly adjacent
-// room (DRLGROOM_GetAdjacentRoomsList). If the player is near AND has not already
+// room (DrlgRoomGetAdjacentRoomsList). If the player is near AND has not already
 // Completed or RewardAwaits, marks JustCompleted + RewardAwaits in their
 // QuestRecord -- this is what makes the reward (rogue merc) claimable from Kashya.
 // Looks up Blood Raven via nBloodRavenGUID stashed by Q02_Callback_08.

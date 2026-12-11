@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Stats/StatsEx.cpp",
   "functions": [
     {
-      "name": "STATLIST_BinarySearchStatById",
+      "name": "sBinarySearchStatById",
       "address": "00624b90",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_BinarySearchStatById"
+        "sBinarySearchStatById"
       ],
       "usedTypes": [
         "D2StatInfoStrc",
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "name": "STATLIST_BinarySearchInsertPos",
+      "name": "sBinarySearchInsertPos",
       "address": "00624bd0",
       "lines": [
         {
@@ -43,7 +43,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_BinarySearchInsertPos"
+        "sBinarySearchInsertPos"
       ],
       "usedTypes": [
         "D2StatInfoStrc",
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "name": "STATLIST_BinarySearchStatInfoArray",
+      "name": "sBinarySearchStatInfoArray",
       "address": "00624c10",
       "lines": [
         {
@@ -72,7 +72,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_BinarySearchStatInfoArray"
+        "sBinarySearchStatInfoArray"
       ],
       "usedTypes": [
         "D2StatInfoStrc",
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "name": "STATLIST_InsertStatIntoArray",
+      "name": "sInsertStatIntoArray",
       "address": "00624c80",
       "lines": [
         {
@@ -101,8 +101,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_InsertStatIntoArray",
-        "STATLIST_BinarySearchInsertPos",
+        "sInsertStatIntoArray",
+        "sBinarySearchInsertPos",
         "ReAllocServerMemory",
         "memmove"
       ],
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "name": "STATLIST_RemoveStatFromArray",
+      "name": "sRemoveStatFromArray",
       "address": "00624d10",
       "lines": [
         {
@@ -139,7 +139,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_RemoveStatFromArray",
+        "sRemoveStatFromArray",
         "memmove",
         "ReAllocServerMemory"
       ],
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "name": "STATLIST_BinarySearchChangedInsertPos",
+      "name": "sBinarySearchChangedInsertPos",
       "address": "00624d90",
       "lines": [
         {
@@ -179,7 +179,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_BinarySearchChangedInsertPos"
+        "sBinarySearchChangedInsertPos"
       ],
       "usedTypes": [
         "D2ChangedStatArrayStrc",
@@ -198,7 +198,7 @@
       ]
     },
     {
-      "name": "STATLIST_TrackChangedStat",
+      "name": "sTrackChangedStat",
       "address": "00624dd0",
       "lines": [
         {
@@ -208,8 +208,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_TrackChangedStat",
-        "STATLIST_BinarySearchChangedInsertPos",
+        "sTrackChangedStat",
+        "sBinarySearchChangedInsertPos",
         "ReAllocServerMemory",
         "memmove"
       ],
@@ -233,7 +233,7 @@
       ]
     },
     {
-      "name": "STATLIST_LookupBaseStatWithMinAccr",
+      "name": "sFindBaseStatWithMinAccr",
       "address": "00624ed0",
       "lines": [
         {
@@ -243,8 +243,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_LookupBaseStatWithMinAccr",
-        "STATLIST_BinarySearchStatById"
+        "sFindBaseStatWithMinAccr",
+        "sBinarySearchStatById"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -269,7 +269,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetEffectiveStatsArray",
+      "name": "sGetEffectiveStatsArray",
       "address": "00624f40",
       "lines": [
         {
@@ -279,7 +279,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetEffectiveStatsArray"
+        "sGetEffectiveStatsArray"
       ],
       "usedTypes": [
         "D2StatInfoStrc",
@@ -294,7 +294,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetStatValueByKey",
+      "name": "sGetStatValueByKey",
       "address": "00624f60",
       "lines": [
         {
@@ -304,8 +304,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetStatValueByKey",
-        "STATLIST_BinarySearchStatById"
+        "sGetStatValueByKey",
+        "sBinarySearchStatById"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -332,7 +332,7 @@
       ]
     },
     {
-      "name": "STATLIST_CalcFullStatFromChildren",
+      "name": "sCalcFullStatFromChildren",
       "address": "00624fe0",
       "lines": [
         {
@@ -342,8 +342,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_CalcFullStatFromChildren",
-        "STATLIST_BinarySearchStatById"
+        "sCalcFullStatFromChildren",
+        "sBinarySearchStatById"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -368,7 +368,7 @@
       ]
     },
     {
-      "name": "STATLIST_PropagateStatDelta",
+      "name": "sPropagateStatDelta",
       "address": "006250b0",
       "lines": [
         {
@@ -378,10 +378,10 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_PropagateStatDelta",
-        "STATLIST_BinarySearchStatById",
-        "STATLIST_InsertStatIntoArray",
-        "STATLIST_RemoveStatFromArray"
+        "sPropagateStatDelta",
+        "sBinarySearchStatById",
+        "sInsertStatIntoArray",
+        "sRemoveStatFromArray"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -416,7 +416,7 @@
       ]
     },
     {
-      "name": "STATLIST_SetFullStatValue",
+      "name": "sSetFullStatValue",
       "address": "00625150",
       "lines": [
         {
@@ -426,10 +426,10 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_SetFullStatValue",
-        "STATLIST_BinarySearchStatById",
-        "STATLIST_InsertStatIntoArray",
-        "STATLIST_RemoveStatFromArray"
+        "sSetFullStatValue",
+        "sBinarySearchStatById",
+        "sInsertStatIntoArray",
+        "sRemoveStatFromArray"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -534,7 +534,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetStatCountFromStatList",
+      "name": "GetStatCountFromStatList",
       "address": "00625270",
       "lines": [
         {
@@ -544,7 +544,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetStatCountFromStatList"
+        "GetStatCountFromStatList"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -559,7 +559,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetUnitTotalStats",
+      "name": "GetUnitTotalStats",
       "address": "00625290",
       "lines": [
         {
@@ -569,7 +569,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetUnitTotalStats"
+        "GetUnitTotalStats"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -663,7 +663,7 @@
       ]
     },
     {
-      "name": "SetTimeout_WithFlag",
+      "name": "SetTimeoutWithFlag",
       "address": "00625310",
       "lines": [
         {
@@ -673,7 +673,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "SetTimeout_WithFlag"
+        "SetTimeoutWithFlag"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -692,7 +692,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetExpireFrame",
+      "name": "GetExpireFrame",
       "address": "00625330",
       "lines": [
         {
@@ -702,7 +702,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetExpireFrame"
+        "GetExpireFrame"
       ],
       "usedTypes": [
         "D2StatListExStrc"
@@ -716,7 +716,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetStatFromBaseArray",
+      "name": "GetStatFromBaseArray",
       "address": "00625350",
       "lines": [
         {
@@ -726,8 +726,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetStatFromBaseArray",
-        "STATLIST_LookupBaseStatWithMinAccr"
+        "GetStatFromBaseArray",
+        "sFindBaseStatWithMinAccr"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -752,7 +752,7 @@
       ]
     },
     {
-      "name": "SERVER_GetUnitStat",
+      "name": "GetUnitStat",
       "address": "006253b0",
       "lines": [
         {
@@ -762,8 +762,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "SERVER_GetUnitStat",
-        "STATLIST_LookupBaseStatWithMinAccr"
+        "GetUnitStat",
+        "sFindBaseStatWithMinAccr"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -788,7 +788,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetStatValueByIdAndLayer",
+      "name": "GetStatValueByIdAndLayer",
       "address": "00625420",
       "lines": [
         {
@@ -798,8 +798,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetStatValueByIdAndLayer",
-        "STATLIST_GetStatValueByKey"
+        "GetStatValueByIdAndLayer",
+        "sGetStatValueByKey"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -824,7 +824,7 @@
       ]
     },
     {
-      "name": "STATSEX_GetCurrentStat",
+      "name": "StatsGetCurrentStat",
       "address": "00625480",
       "lines": [
         {
@@ -834,8 +834,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATSEX_GetCurrentStat",
-        "STATLIST_GetStatValueByKey"
+        "StatsGetCurrentStat",
+        "sGetStatValueByKey"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -859,7 +859,7 @@
       ]
     },
     {
-      "name": "thunk_STATLIST_GetStatFromBaseArray",
+      "name": "GetStatFromBaseArrayThunk",
       "address": "006254e0",
       "lines": [
         {
@@ -869,8 +869,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "thunk_STATLIST_GetStatFromBaseArray",
-        "STATLIST_GetStatFromBaseArray"
+        "GetStatFromBaseArrayThunk",
+        "GetStatFromBaseArray"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -895,7 +895,7 @@
       ]
     },
     {
-      "name": "thunk_STATLIST_GetMinimalStatValueShifted",
+      "name": "GetMinimalStatValueShiftedThunk",
       "address": "006254f0",
       "lines": [
         {
@@ -905,8 +905,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "thunk_STATLIST_GetMinimalStatValueShifted",
-        "STATLIST_GetStatValueByIdAndLayer"
+        "GetMinimalStatValueShiftedThunk",
+        "GetStatValueByIdAndLayer"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -931,7 +931,7 @@
       ]
     },
     {
-      "name": "STATLIST_UnitGetStatValueUnchecked",
+      "name": "UnitGetStatValueUnchecked",
       "address": "00625500",
       "lines": [
         {
@@ -941,8 +941,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_UnitGetStatValueUnchecked",
-        "STATLIST_GetStatValueByIdAndLayer"
+        "UnitGetStatValueUnchecked",
+        "GetStatValueByIdAndLayer"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -967,7 +967,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetStatBonusFromList",
+      "name": "GetStatBonusFromList",
       "address": "00625520",
       "lines": [
         {
@@ -977,9 +977,9 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetStatBonusFromList",
-        "STATLIST_GetStatValueByIdAndLayer",
-        "STATLIST_GetStatFromBaseArray"
+        "GetStatBonusFromList",
+        "GetStatValueByIdAndLayer",
+        "GetStatFromBaseArray"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1004,7 +1004,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetStatBonusFromLists",
+      "name": "GetStatBonusFromLists",
       "address": "00625560",
       "lines": [
         {
@@ -1014,9 +1014,9 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetStatBonusFromLists",
-        "STATLIST_GetStatValueByIdAndLayer",
-        "STATLIST_GetStatFromBaseArray"
+        "GetStatBonusFromLists",
+        "GetStatValueByIdAndLayer",
+        "GetStatFromBaseArray"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1042,7 +1042,7 @@
       ]
     },
     {
-      "name": "STATLIST_CalcStatWithPercentBonus",
+      "name": "CalcStatWithPercentBonus",
       "address": "006255a0",
       "lines": [
         {
@@ -1052,9 +1052,9 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_CalcStatWithPercentBonus",
-        "STATLIST_GetStatValueByIdAndLayer",
-        "STATLIST_GetStatFromBaseArray",
+        "CalcStatWithPercentBonus",
+        "GetStatValueByIdAndLayer",
+        "GetStatFromBaseArray",
         "D2ApplyPercent"
       ],
       "usedTypes": [
@@ -1083,7 +1083,7 @@
       ]
     },
     {
-      "name": "UNITS_CalcUnitStatWithPercentBonus",
+      "name": "UnitsCalcUnitStatWithPercentBonus",
       "address": "00625600",
       "lines": [
         {
@@ -1093,8 +1093,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "UNITS_CalcUnitStatWithPercentBonus",
-        "STATLIST_CalcStatWithPercentBonus"
+        "UnitsCalcUnitStatWithPercentBonus",
+        "CalcStatWithPercentBonus"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1122,7 +1122,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetStatValueByIndex",
+      "name": "GetStatValueByIndex",
       "address": "00625620",
       "lines": [
         {
@@ -1132,7 +1132,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetStatValueByIndex"
+        "GetStatValueByIndex"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1241,7 +1241,7 @@
       ]
     },
     {
-      "name": "STATLIST_FindStatListWithFlags",
+      "name": "FindStatListWithFlags",
       "address": "00625730",
       "lines": [
         {
@@ -1251,7 +1251,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_FindStatListWithFlags"
+        "FindStatListWithFlags"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1373,7 +1373,7 @@
       ]
     },
     {
-      "name": "SEVER_ITEM_GetOwner",
+      "name": "SeverItemGetOwner",
       "address": "00625820",
       "lines": [
         {
@@ -1383,7 +1383,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "SEVER_ITEM_GetOwner"
+        "SeverItemGetOwner"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1403,7 +1403,7 @@
       ]
     },
     {
-      "name": "STATLIST_DispatchUnchangedStatToCallback",
+      "name": "DispatchUnchangedStatToCallback",
       "address": "00625870",
       "lines": [
         {
@@ -1413,9 +1413,9 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_DispatchUnchangedStatToCallback",
-        "STATLIST_BinarySearchChangedInsertPos",
-        "STATLIST_BinarySearchStatById"
+        "DispatchUnchangedStatToCallback",
+        "sBinarySearchChangedInsertPos",
+        "sBinarySearchStatById"
       ],
       "usedTypes": [
         "D2StatInfoStrc",
@@ -1445,7 +1445,7 @@
       ]
     },
     {
-      "name": "STATLIST_IterateChangedStats",
+      "name": "IterateChangedStats",
       "address": "006258d0",
       "lines": [
         {
@@ -1455,8 +1455,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_IterateChangedStats",
-        "STATLIST_BinarySearchStatById"
+        "IterateChangedStats",
+        "sBinarySearchStatById"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1481,7 +1481,7 @@
       ]
     },
     {
-      "name": "STATLIST_ClearChangedStatFlags",
+      "name": "ClearChangedStatFlags",
       "address": "00625960",
       "lines": [
         {
@@ -1491,7 +1491,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_ClearChangedStatFlags",
+        "ClearChangedStatFlags",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -1507,7 +1507,7 @@
       ]
     },
     {
-      "name": "STATSEX_GetAlignment",
+      "name": "StatsGetAlignment",
       "address": "006259b0",
       "lines": [
         {
@@ -1517,9 +1517,9 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATSEX_GetAlignment",
+        "StatsGetAlignment",
         "GetStatsByState",
-        "STATLIST_GetStatValueByIdAndLayer"
+        "GetStatValueByIdAndLayer"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1535,7 +1535,7 @@
       ]
     },
     {
-      "name": "STATLIST_SetOverlayPending",
+      "name": "SetOverlayPending",
       "address": "00625a00",
       "lines": [
         {
@@ -1545,7 +1545,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_SetOverlayPending"
+        "SetOverlayPending"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1559,7 +1559,7 @@
       ]
     },
     {
-      "name": "STATLIST_IsOverlayPending",
+      "name": "IsOverlayPending",
       "address": "00625a20",
       "lines": [
         {
@@ -1569,7 +1569,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_IsOverlayPending"
+        "IsOverlayPending"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1584,7 +1584,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetStatByState",
+      "name": "GetStatByState",
       "address": "00625a50",
       "lines": [
         {
@@ -1594,8 +1594,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetStatByState",
-        "STATLIST_GetStatValueByIdAndLayer"
+        "GetStatByState",
+        "GetStatValueByIdAndLayer"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1615,7 +1615,7 @@
       ]
     },
     {
-      "name": "STATLIST_SetUnitState",
+      "name": "SetUnitState",
       "address": "00625a70",
       "lines": [
         {
@@ -1625,9 +1625,9 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_SetUnitState",
-        "TXT_States_GetLine",
-        "ITEMSTATS_CheckUnitHasStateFlagIndex"
+        "SetUnitState",
+        "StatesGetLine",
+        "CheckUnitHasStateFlagIndex"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1709,7 +1709,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetUnitGfxFlags",
+      "name": "GetUnitGfxFlags",
       "address": "00625be0",
       "lines": [
         {
@@ -1719,7 +1719,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetUnitGfxFlags"
+        "GetUnitGfxFlags"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1734,7 +1734,7 @@
       ]
     },
     {
-      "name": "STATLIST_CopyStatsToBuffer",
+      "name": "CopyStatsToBuffer2",
       "address": "00625c30",
       "lines": [
         {
@@ -1744,7 +1744,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_CopyStatsToBuffer"
+        "CopyStatsToBuffer2"
       ],
       "usedTypes": [
         "D2StatKeyUnion",
@@ -1805,7 +1805,7 @@
       ]
     },
     {
-      "name": "STATLIST_SetExpireFunction",
+      "name": "SetExpireFunc",
       "address": "00625ce0",
       "lines": [
         {
@@ -1815,7 +1815,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_SetExpireFunction"
+        "SetExpireFunc"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1834,7 +1834,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetBaseStatValue",
+      "name": "GetBaseStatValue",
       "address": "00625d00",
       "lines": [
         {
@@ -1844,8 +1844,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetBaseStatValue",
-        "STATLIST_GetStatFromBaseArray"
+        "GetBaseStatValue",
+        "GetStatFromBaseArray"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1870,7 +1870,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetMaxLifeFromUnit",
+      "name": "GetMaxLifeFromUnit",
       "address": "00625d10",
       "lines": [
         {
@@ -1880,8 +1880,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetMaxLifeFromUnit",
-        "STATLIST_GetStatValueByKey"
+        "GetMaxLifeFromUnit",
+        "sGetStatValueByKey"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1896,7 +1896,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetMaxManaFromUnit",
+      "name": "GetMaxManaFromUnit",
       "address": "00625d60",
       "lines": [
         {
@@ -1906,8 +1906,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetMaxManaFromUnit",
-        "STATLIST_GetStatValueByKey"
+        "GetMaxManaFromUnit",
+        "sGetStatValueByKey"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1922,7 +1922,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetMaxStaminaFromUnit",
+      "name": "GetMaxStaminaFromUnit",
       "address": "00625db0",
       "lines": [
         {
@@ -1932,8 +1932,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetMaxStaminaFromUnit",
-        "STATLIST_GetStatValueByKey"
+        "GetMaxStaminaFromUnit",
+        "sGetStatValueByKey"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1948,7 +1948,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetMaxDurabilityFromUnit",
+      "name": "GetMaxDurabilityFromUnit",
       "address": "00625e00",
       "lines": [
         {
@@ -1958,9 +1958,9 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetMaxDurabilityFromUnit",
-        "STATLIST_LookupBaseStatWithMinAccr",
-        "STATLIST_GetStatValueByKey"
+        "GetMaxDurabilityFromUnit",
+        "sFindBaseStatWithMinAccr",
+        "sGetStatValueByKey"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -1977,7 +1977,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetMaxDamageFromUnit",
+      "name": "GetMaxDamageFromUnit",
       "address": "00625e60",
       "lines": [
         {
@@ -1987,8 +1987,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetMaxDamageFromUnit",
-        "STATLIST_GetStatValueByKey"
+        "GetMaxDamageFromUnit",
+        "sGetStatValueByKey"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2007,7 +2007,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetMinDamageFromUnit",
+      "name": "GetMinDamageFromUnit",
       "address": "00625ef0",
       "lines": [
         {
@@ -2017,8 +2017,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetMinDamageFromUnit",
-        "STATLIST_GetStatValueByKey"
+        "GetMinDamageFromUnit",
+        "sGetStatValueByKey"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2037,7 +2037,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetMaxThrowDamageFromUnit",
+      "name": "GetMaxThrowDamageFromUnit",
       "address": "00625f80",
       "lines": [
         {
@@ -2047,8 +2047,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetMaxThrowDamageFromUnit",
-        "STATLIST_GetStatValueByKey"
+        "GetMaxThrowDamageFromUnit",
+        "sGetStatValueByKey"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2063,7 +2063,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetMinThrowDamageFromUnit",
+      "name": "GetMinThrowDamageFromUnit",
       "address": "00625fd0",
       "lines": [
         {
@@ -2073,8 +2073,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetMinThrowDamageFromUnit",
-        "STATLIST_GetStatValueByKey"
+        "GetMinThrowDamageFromUnit",
+        "sGetStatValueByKey"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2089,7 +2089,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetDefenseFromUnit",
+      "name": "GetDefenseFromUnit",
       "address": "00626020",
       "lines": [
         {
@@ -2099,8 +2099,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetDefenseFromUnit",
-        "STATLIST_GetStatValueByKey"
+        "GetDefenseFromUnit",
+        "sGetStatValueByKey"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2115,7 +2115,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetStatForDamageCalc",
+      "name": "GetStatForDamageCalc",
       "address": "00626070",
       "lines": [
         {
@@ -2125,8 +2125,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetStatForDamageCalc",
-        "STATSEX_GetCurrentStat"
+        "GetStatForDamageCalc",
+        "StatsGetCurrentStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2150,7 +2150,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetFullListPtr",
+      "name": "GetFullListPtr",
       "address": "00626090",
       "lines": [
         {
@@ -2160,7 +2160,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetFullListPtr"
+        "GetFullListPtr"
       ],
       "usedTypes": [
         "D2StatListExStrc"
@@ -2174,7 +2174,7 @@
       ]
     },
     {
-      "name": "STATSEX_SetStatListTimeout",
+      "name": "SetStatListTimeout",
       "address": "006260b0",
       "lines": [
         {
@@ -2184,7 +2184,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATSEX_SetStatListTimeout"
+        "SetStatListTimeout"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -2310,7 +2310,7 @@
       ]
     },
     {
-      "name": "STATLIST_CopyStatPairsByStatIndex",
+      "name": "sCopyStatPairsByStatIndex",
       "address": "00626110",
       "lines": [
         {
@@ -2320,8 +2320,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_CopyStatPairsByStatIndex",
-        "STATLIST_BinarySearchStatInfoArray"
+        "sCopyStatPairsByStatIndex",
+        "sBinarySearchStatInfoArray"
       ],
       "usedTypes": [
         "D2StatInfoStrc",
@@ -2351,7 +2351,7 @@
       ]
     },
     {
-      "name": "STATSEX_CopyStatPairsFromStatList",
+      "name": "CopyStatPairsFromStatList",
       "address": "006261b0",
       "lines": [
         {
@@ -2361,8 +2361,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATSEX_CopyStatPairsFromStatList",
-        "STATLIST_CopyStatPairsByStatIndex"
+        "CopyStatPairsFromStatList",
+        "sCopyStatPairsByStatIndex"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -2391,7 +2391,7 @@
       ]
     },
     {
-      "name": "STATLIST_GetItemStatBonusValues",
+      "name": "GetItemStatBonusValues",
       "address": "006261d0",
       "lines": [
         {
@@ -2401,8 +2401,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_GetItemStatBonusValues",
-        "STATLIST_CopyStatPairsByStatIndex"
+        "GetItemStatBonusValues",
+        "sCopyStatPairsByStatIndex"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -2432,7 +2432,7 @@
       ]
     },
     {
-      "name": "STATLIST_CalcCombinedStatValue",
+      "name": "CalcCombinedStatValue",
       "address": "00626200",
       "lines": [
         {
@@ -2442,17 +2442,17 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_CalcCombinedStatValue",
-        "STATLIST_CalcFullStatFromChildren",
-        "SERVER_GetUnitStat",
-        "TXT_ItemStatCost_GetLine",
-        "STATLIST_GetStatValueByKey",
-        "STATSEX_GetCurrentStat",
-        "DRLGENV_GetPeriodOfDayFromAct",
-        "ITEMMODS_GetByTimeAdjustment",
+        "CalcCombinedStatValue",
+        "sCalcFullStatFromChildren",
+        "GetUnitStat",
+        "ItemStatCostGetLine",
+        "sGetStatValueByKey",
+        "StatsGetCurrentStat",
+        "DrlgEnvGetPeriodOfDayFromAct",
+        "GetByTimeAdjustment",
         "D2ApplyPercent",
-        "INV_GetCharStatsTxtLine",
-        "STATLIST_BinarySearchStatById"
+        "InvGetCharStatsTxtLine",
+        "sBinarySearchStatById"
       ],
       "usedTypes": [
         "D2CharStatsTxt",
@@ -2481,7 +2481,7 @@
       ]
     },
     {
-      "name": "STATLIST_ApplyComplexStatFormula",
+      "name": "ApplyComplexStatFormula",
       "address": "006266c0",
       "lines": [
         {
@@ -2491,11 +2491,11 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_ApplyComplexStatFormula",
-        "STATLIST_CalcCombinedStatValue",
-        "STATLIST_SetFullStatValue",
-        "STATLIST_GetStatValueByKey",
-        "STATSEX_GetCurrentStat"
+        "ApplyComplexStatFormula",
+        "CalcCombinedStatValue",
+        "sSetFullStatValue",
+        "sGetStatValueByKey",
+        "StatsGetCurrentStat"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -2527,7 +2527,7 @@
       ]
     },
     {
-      "name": "STATLIST_PropagateStatChange",
+      "name": "PropagateStatChange",
       "address": "00626920",
       "lines": [
         {
@@ -2537,9 +2537,9 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_PropagateStatChange",
-        "STATLIST_PropagateStatDelta",
-        "STATLIST_ApplyComplexStatFormula"
+        "PropagateStatChange",
+        "sPropagateStatDelta",
+        "ApplyComplexStatFormula"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -2569,7 +2569,7 @@
       ]
     },
     {
-      "name": "STATLIST_DetachAndRecalc",
+      "name": "DetachAndRecalc",
       "address": "006269f0",
       "lines": [
         {
@@ -2579,9 +2579,9 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_PropagateStatChange",
-        "STATLIST_DetachAndRecalc",
-        "STATLIST_ApplyComplexStatFormula"
+        "PropagateStatChange",
+        "DetachAndRecalc",
+        "ApplyComplexStatFormula"
       ],
       "usedTypes": [
         "D2StatInfoStrc",
@@ -2612,7 +2612,7 @@
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
         "FreeAnyStatList",
-        "STATLIST_DetachAndRecalc",
+        "DetachAndRecalc",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -2653,7 +2653,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00626cf0",
+      "name": "FreeStatListEx",
       "address": "00626cf0",
       "lines": [
         {
@@ -2663,7 +2663,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "Unreferenced_00626cf0",
+        "FreeStatListEx",
         "FreeAnyStatList"
       ],
       "usedTypes": [
@@ -2678,7 +2678,7 @@
       ]
     },
     {
-      "name": "STATLIST_FreeStatListMemory",
+      "name": "FreeStatListMemory",
       "address": "00626d10",
       "lines": [
         {
@@ -2688,7 +2688,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_FreeStatListMemory",
+        "FreeStatListMemory",
         "FreeAnyStatList"
       ],
       "usedTypes": [
@@ -2747,7 +2747,7 @@
       ]
     },
     {
-      "name": "STATLIST_AttachStatListToUnit",
+      "name": "AttachStatListToUnit",
       "address": "00626e10",
       "lines": [
         {
@@ -2757,12 +2757,12 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_AttachStatListToUnit",
-        "STATLIST_DetachAndRecalc",
-        "STATLIST_GetEffectiveStatsArray",
-        "TXT_ItemStatCost_GetLine",
-        "STATLIST_ApplyComplexStatFormula",
-        "STATLIST_PropagateStatChange"
+        "AttachStatListToUnit",
+        "DetachAndRecalc",
+        "sGetEffectiveStatsArray",
+        "ItemStatCostGetLine",
+        "ApplyComplexStatFormula",
+        "PropagateStatChange"
       ],
       "usedTypes": [
         "D2DataTableTxtStrc",
@@ -2791,7 +2791,7 @@
       ]
     },
     {
-      "name": "STATLIST_AddStatValue",
+      "name": "AddStatValue",
       "address": "00627030",
       "lines": [
         {
@@ -2801,12 +2801,12 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_AddStatValue",
-        "STATLIST_BinarySearchStatById",
-        "STATLIST_InsertStatIntoArray",
-        "STATLIST_RemoveStatFromArray",
-        "STATLIST_PropagateStatChange",
-        "STATLIST_TrackChangedStat"
+        "AddStatValue",
+        "sBinarySearchStatById",
+        "sInsertStatIntoArray",
+        "sRemoveStatFromArray",
+        "PropagateStatChange",
+        "sTrackChangedStat"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -2836,7 +2836,7 @@
       ]
     },
     {
-      "name": "STATLIST_SetStatValue",
+      "name": "SetStatValue",
       "address": "006270b0",
       "lines": [
         {
@@ -2846,12 +2846,12 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_SetStatValue",
-        "STATLIST_BinarySearchStatById",
-        "STATLIST_InsertStatIntoArray",
-        "STATLIST_RemoveStatFromArray",
-        "STATLIST_PropagateStatChange",
-        "STATLIST_TrackChangedStat"
+        "SetStatValue",
+        "sBinarySearchStatById",
+        "sInsertStatIntoArray",
+        "sRemoveStatFromArray",
+        "PropagateStatChange",
+        "sTrackChangedStat"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -2893,7 +2893,7 @@
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
         "D2AddStatToStatsListEx",
-        "STATLIST_SetStatValue"
+        "SetStatValue"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -2922,7 +2922,7 @@
       ]
     },
     {
-      "name": "STATLIST_SetStatValueInBaseArray",
+      "name": "SetStatValueInBaseArray",
       "address": "00627170",
       "lines": [
         {
@@ -2932,12 +2932,12 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_SetStatValueInBaseArray",
-        "STATLIST_BinarySearchStatById",
-        "STATLIST_InsertStatIntoArray",
-        "STATLIST_RemoveStatFromArray",
-        "STATLIST_PropagateStatChange",
-        "STATLIST_TrackChangedStat"
+        "SetStatValueInBaseArray",
+        "sBinarySearchStatById",
+        "sInsertStatIntoArray",
+        "sRemoveStatFromArray",
+        "PropagateStatChange",
+        "sTrackChangedStat"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -2973,7 +2973,7 @@
       ]
     },
     {
-      "name": "STATLIST_SetStatValueInBaseArraySafe",
+      "name": "SetStatValueInBaseArraySafe",
       "address": "00627220",
       "lines": [
         {
@@ -2983,8 +2983,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_SetStatValueInBaseArraySafe",
-        "STATLIST_SetStatValueInBaseArray"
+        "SetStatValueInBaseArraySafe",
+        "SetStatValueInBaseArray"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -3018,7 +3018,7 @@
       ]
     },
     {
-      "name": "thunk_STATLIST_SetStatValue",
+      "name": "SetStatValueThunk",
       "address": "00627250",
       "lines": [
         {
@@ -3028,8 +3028,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "thunk_STATLIST_SetStatValue",
-        "STATLIST_SetStatValue"
+        "SetStatValueThunk",
+        "SetStatValue"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -3058,7 +3058,7 @@
       ]
     },
     {
-      "name": "STATLIST_SetUnitStat",
+      "name": "SetUnitStat",
       "address": "00627260",
       "lines": [
         {
@@ -3068,9 +3068,9 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_SetUnitStat",
-        "STATLIST_SetStatValue",
-        "STATLIST_TrackChangedStat"
+        "SetUnitStat",
+        "SetStatValue",
+        "sTrackChangedStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3099,7 +3099,7 @@
       ]
     },
     {
-      "name": "thunk_STATLIST_AddStatValue",
+      "name": "AddStatValueThunk",
       "address": "006272a0",
       "lines": [
         {
@@ -3109,8 +3109,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "thunk_STATLIST_AddStatValue",
-        "STATLIST_AddStatValue"
+        "AddStatValueThunk",
+        "AddStatValue"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -3139,7 +3139,7 @@
       ]
     },
     {
-      "name": "STATLIST_AddUnitStat",
+      "name": "AddUnitStat",
       "address": "006272b0",
       "lines": [
         {
@@ -3149,8 +3149,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_AddUnitStat",
-        "STATLIST_AddStatValue"
+        "AddUnitStat",
+        "AddStatValue"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3179,7 +3179,7 @@
       ]
     },
     {
-      "name": "STATLIST_MarkUnitStatsChanged",
+      "name": "MarkUnitStatsChanged",
       "address": "006272e0",
       "lines": [
         {
@@ -3189,7 +3189,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_MarkUnitStatsChanged",
+        "MarkUnitStatsChanged",
         "SetState",
         "FreeAnyStatList"
       ],
@@ -3207,7 +3207,7 @@
       ]
     },
     {
-      "name": "STATLIST_RemoveAllStats",
+      "name": "RemoveAllStats",
       "address": "00627340",
       "lines": [
         {
@@ -3217,10 +3217,10 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_RemoveAllStats",
-        "STATLIST_RemoveStatFromArray",
-        "STATLIST_PropagateStatChange",
-        "STATLIST_TrackChangedStat"
+        "RemoveAllStats",
+        "sRemoveStatFromArray",
+        "PropagateStatChange",
+        "sTrackChangedStat"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -3237,7 +3237,7 @@
       ]
     },
     {
-      "name": "STATLIST_RemoveAllStatsFromOverlay",
+      "name": "RemoveAllStatsFromOverlay",
       "address": "00627410",
       "lines": [
         {
@@ -3247,9 +3247,9 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_RemoveAllStatsFromOverlay",
+        "RemoveAllStatsFromOverlay",
         "GetStatListByFlags",
-        "STATLIST_RemoveAllStats"
+        "RemoveAllStats"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -3296,7 +3296,7 @@
       ]
     },
     {
-      "name": "STATLIST_MergeBaseStats",
+      "name": "MergeBaseStats",
       "address": "006274f0",
       "lines": [
         {
@@ -3306,8 +3306,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_MergeBaseStats",
-        "STATLIST_AddStatValue"
+        "MergeBaseStats",
+        "AddStatValue"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -3326,7 +3326,7 @@
       ]
     },
     {
-      "name": "STATLIST_RecalcAfterRemove",
+      "name": "RecalcAfterRemove",
       "address": "00627540",
       "lines": [
         {
@@ -3336,8 +3336,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_RecalcAfterRemove",
-        "STATES_DoesStateStayOnDeath",
+        "RecalcAfterRemove",
+        "StatesDoesStateStayOnDeath",
         "FreeAnyStatList"
       ],
       "usedTypes": [
@@ -3364,11 +3364,11 @@
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
         "UpdateResourceStats",
-        "STATLIST_GetStatValueByKey",
-        "STATLIST_GetMaxStaminaFromUnit",
-        "STATLIST_AddStatValue",
-        "STATLIST_GetMaxManaFromUnit",
-        "STATLIST_GetMaxLifeFromUnit"
+        "sGetStatValueByKey",
+        "GetMaxStaminaFromUnit",
+        "AddStatValue",
+        "GetMaxManaFromUnit",
+        "GetMaxLifeFromUnit"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -3395,8 +3395,8 @@
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
         "ItemUpdateStatsAfterSocketing",
-        "STATLIST_CalcCombinedStatValue",
-        "STATLIST_SetFullStatValue"
+        "CalcCombinedStatValue",
+        "sSetFullStatValue"
       ],
       "usedTypes": [
         "D2DataTableTxtStrc",
@@ -3420,7 +3420,7 @@
       ]
     },
     {
-      "name": "STATLIST_RemoveAndRecalc",
+      "name": "RemoveAndRecalc",
       "address": "006277e0",
       "lines": [
         {
@@ -3430,8 +3430,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_RemoveAndRecalc",
-        "STATLIST_DetachAndRecalc"
+        "RemoveAndRecalc",
+        "DetachAndRecalc"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -3450,7 +3450,7 @@
       ]
     },
     {
-      "name": "STATLIST_RemoveFromOwnerAndRecalc",
+      "name": "RemoveFromOwnerAndRecalc",
       "address": "006277f0",
       "lines": [
         {
@@ -3460,8 +3460,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_RemoveFromOwnerAndRecalc",
-        "STATLIST_DetachAndRecalc"
+        "RemoveFromOwnerAndRecalc",
+        "DetachAndRecalc"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -3479,7 +3479,7 @@
       ]
     },
     {
-      "name": "STATLIST_SetStatValueSimple",
+      "name": "SetStatValueSimple",
       "address": "00627810",
       "lines": [
         {
@@ -3489,8 +3489,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_SetStatValueSimple",
-        "STATLIST_SetStatValue"
+        "SetStatValueSimple",
+        "SetStatValue"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -3518,7 +3518,7 @@
       ]
     },
     {
-      "name": "UNITS_CalcCombinedStatValue",
+      "name": "UnitsCalcCombinedStatValue",
       "address": "00627830",
       "lines": [
         {
@@ -3528,8 +3528,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "UNITS_CalcCombinedStatValue",
-        "STATLIST_CalcCombinedStatValue"
+        "UnitsCalcCombinedStatValue",
+        "CalcCombinedStatValue"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -3550,7 +3550,7 @@
       ]
     },
     {
-      "name": "STATLIST_ActivateItemStats",
+      "name": "ActivateItemStats",
       "address": "00627860",
       "lines": [
         {
@@ -3560,11 +3560,11 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_ActivateItemStats",
-        "STATLIST_GetEffectiveStatsArray",
-        "TXT_ItemStatCost_GetLine",
-        "STATLIST_PropagateStatChange",
-        "STATLIST_SetItemStatActive"
+        "ActivateItemStats",
+        "sGetEffectiveStatsArray",
+        "ItemStatCostGetLine",
+        "PropagateStatChange",
+        "SetItemStatActive"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -3587,7 +3587,7 @@
       ]
     },
     {
-      "name": "STATLIST_SetItemStatActive",
+      "name": "SetItemStatActive",
       "address": "00627910",
       "lines": [
         {
@@ -3597,12 +3597,12 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_SetItemStatActive",
+        "SetItemStatActive",
         "GetBodyLocation",
-        "STATLIST_DetachAndRecalc",
-        "STATLIST_DeactivateItemStats",
-        "STATLIST_ActivateItemStats",
-        "STATLIST_AttachStatListToUnit"
+        "DetachAndRecalc",
+        "DeactivateItemStats",
+        "ActivateItemStats",
+        "AttachStatListToUnit"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -3627,7 +3627,7 @@
       ]
     },
     {
-      "name": "STATLIST_ToggleStateDisabled",
+      "name": "ToggleStateDisabled",
       "address": "006279a0",
       "lines": [
         {
@@ -3637,10 +3637,10 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_ToggleStateDisabled",
+        "ToggleStateDisabled",
         "GetStatListByState",
-        "STATLIST_DetachAndRecalc",
-        "STATLIST_AttachStatListToUnit"
+        "DetachAndRecalc",
+        "AttachStatListToUnit"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -3665,7 +3665,7 @@
       ]
     },
     {
-      "name": "STATLIST_DeactivateItemStats",
+      "name": "DeactivateItemStats",
       "address": "00627a40",
       "lines": [
         {
@@ -3675,11 +3675,11 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "STATLIST_SetItemStatActive",
-        "STATLIST_DeactivateItemStats",
-        "STATLIST_GetEffectiveStatsArray",
-        "TXT_ItemStatCost_GetLine",
-        "STATLIST_PropagateStatChange"
+        "SetItemStatActive",
+        "DeactivateItemStats",
+        "sGetEffectiveStatsArray",
+        "ItemStatCostGetLine",
+        "PropagateStatChange"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -3702,7 +3702,7 @@
       ]
     },
     {
-      "name": "SKILLS_ValidateSkillDescIndex",
+      "name": "SkillsCheckSkillDescIndex",
       "address": "00627af0",
       "lines": [
         {
@@ -3712,7 +3712,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "SKILLS_ValidateSkillDescIndex"
+        "SkillsCheckSkillDescIndex"
       ],
       "usedTypes": [
         "int32_t"
@@ -3726,7 +3726,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00627b30",
+      "name": "GetItemTypesTxtCount",
       "address": "00627b30",
       "lines": [
         {
@@ -3736,7 +3736,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "Unreferenced_00627b30"
+        "GetItemTypesTxtCount"
       ],
       "dh": "6a153568"
     },
@@ -3769,7 +3769,7 @@
       ]
     },
     {
-      "name": "MATH_Min",
+      "name": "MathMin",
       "address": "00627b50",
       "lines": [
         {
@@ -3779,7 +3779,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "MATH_Min"
+        "MathMin"
       ],
       "usedTypes": [
         "int32_t",
@@ -3806,7 +3806,7 @@
       ]
     },
     {
-      "name": "MATH_Max",
+      "name": "MathMax",
       "address": "00627b60",
       "lines": [
         {
@@ -3816,7 +3816,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "MATH_Max"
+        "MathMax"
       ],
       "usedTypes": [
         "int32_t",
@@ -3843,7 +3843,7 @@
       ]
     },
     {
-      "name": "MATH_RandomRange",
+      "name": "MathRandomRange",
       "address": "00627b70",
       "lines": [
         {
@@ -3853,8 +3853,8 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "MATH_RandomRange",
-        "RANDOM_RandomNumberSelector"
+        "MathRandomRange",
+        "RandomRandomNumberSelector"
       ],
       "usedTypes": [
         "D2ItemCalcContextStrc",
@@ -3882,7 +3882,7 @@
       ]
     },
     {
-      "name": "UNITS_GetStatValueByType",
+      "name": "UnitsGetStatValueByType",
       "address": "00627bb0",
       "lines": [
         {
@@ -3892,11 +3892,11 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "UNITS_GetStatValueByType",
+        "UnitsGetStatValueByType",
         "GetAttackRate",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "SERVER_GetUnitStat"
+        "StatsGetCurrentStat",
+        "UnitGetStatValueUnchecked",
+        "GetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",

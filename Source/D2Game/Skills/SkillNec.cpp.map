@@ -15,7 +15,7 @@
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
         "SKILLNEC_ApplyBloodCost",
-        "STATLIST_GetMaxLifeFromUnit",
+        "GetMaxLifeFromUnit",
         "memset",
         "DAMAGE_ApplyDamageToUnit",
         "SERVER_GetHitCalculation"
@@ -60,8 +60,8 @@
       "calledFunctions": [
         "Skills_SrvStFunc_15_IsConsumableCorpseOutsideTown",
         "GetTargetEx",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
         "D2CheckIfCorpseIsConsumable"
       ],
       "usedTypes": [
@@ -105,10 +105,10 @@
       "calledFunctions": [
         "Skills_SrvStFunc_16_ApplyHitAndDamage",
         "GetTargetEx",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
         "memset",
-        "SKILLS_CalcToHit",
+        "CalcToHit",
         "DAMAGE_CalculateHitCheck",
         "D2GetSkillCalc",
         "SetDamageOnEvent",
@@ -157,9 +157,9 @@
       "calledFunctions": [
         "Skills_SrvStFunc_17_IsSelectableCorpseOutsideTown",
         "GetTargetEx",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
-        "SKILLS_IsSelectableCorpse2"
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
+        "IsSelectableCorpse2"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -200,11 +200,11 @@
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
         "SKILLNEC_ValidateCorpseTarget",
-        "STATSEX_GetAlignment",
+        "StatsGetAlignment",
         "SKILLS_CanSwitchAi",
         "CheckForModeZeroDeath",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
         "UNITS_CheckIfCanAttackTarget"
       ],
       "usedTypes": [
@@ -281,8 +281,8 @@
       "calledFunctions": [
         "Skills_SrvStFunc_19_IsTargetOutsideTown",
         "GetTargetEx",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown"
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -324,9 +324,9 @@
       "calledFunctions": [
         "Skills_SrvStFunc_20_IsGroundItemForIronGolem",
         "GetTargetEx",
-        "TXT_Items_GetBitFieldAnd0x02",
+        "ItemsGetBitFieldAnd0x02",
         "CheckItemFlag",
-        "SEVER_ITEM_GetOwner"
+        "SeverItemGetOwner"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -367,7 +367,7 @@
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
         "CorpseConsumedCheck",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset",
+        "MonStatsMonStats2GetFlagsByBitOffset",
         "CheckForModeZeroDeath",
         "D2CheckIfCorpseIsConsumable",
         "SKILLS_CanSwitchAi"
@@ -603,8 +603,8 @@
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
         "SKILLNEC_ClampResistPenalty",
-        "MONSTER_GetMercType",
-        "SERVER_GetUnitStat"
+        "GetMercType",
+        "GetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -640,7 +640,7 @@
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
         "SKILLNEC_ApplyCurseToUnit",
-        "STATSEX_GetAlignment",
+        "StatsGetAlignment",
         "SKILLS_CanSwitchAi",
         "SKILLNEC_ClampResistPenalty",
         "SKILLNEC_ValidateAttackableTarget",
@@ -720,7 +720,7 @@
         "D2GetSkillCalc",
         "SKILLNEC_ApplyCurseDifficultyDivisor",
         "memset",
-        "TXT_ItemStatCost_GetLine",
+        "ItemStatCostGetLine",
         "SKILLS_ApplyEffectToUnitsInRange"
       ],
       "usedTypes": [
@@ -936,7 +936,7 @@
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
         "SKILLNEC_ValidateReviveTarget",
-        "STATSEX_GetAlignment",
+        "StatsGetAlignment",
         "UNITS_CheckIfCanAttackTarget",
         "CheckForModeZeroDeath",
         "SKILLS_CanSwitchAi"
@@ -1059,7 +1059,7 @@
         "D2GetSkillCalc",
         "SKILLNEC_ApplyCurseDifficultyDivisor",
         "memset",
-        "TXT_ItemStatCost_GetLine",
+        "ItemStatCostGetLine",
         "SKILLS_ApplyEffectToUnitsInRange"
       ],
       "usedTypes": [
@@ -1104,9 +1104,9 @@
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
         "SKILLNEC_ApplySummonResistPassive",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "AllocStatList",
-        "STATLIST_AttachStatListToUnit",
+        "AttachStatListToUnit",
         "D2AddStatToStatsListEx"
       ],
       "usedTypes": [
@@ -1183,9 +1183,9 @@
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
         "SKILLNEC_RollSkeletonMastery",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "SKILLNEC_SetSkeletonComponentsByMasteryLvl"
       ],
       "usedTypes": [
@@ -1227,9 +1227,9 @@
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
         "SKILLNEC_SpawnSkeletonsForRevive",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "SKILLNEC_SetSkeletonComponentsByMasteryLvl"
       ],
       "usedTypes": [
@@ -1300,24 +1300,24 @@
       "calledFunctions": [
         "SKILLNEC_ApplySummonBuffs",
         "D2GetSkillCalc",
-        "STATLIST_AddUnitStat",
+        "AddUnitStat",
         "GetGUID",
         "UNITEVENT_FindByCallbackParams",
         "D2SetAuraEvent",
         "GetType",
         "AllocStatList",
-        "STATLIST_AttachStatListToUnit",
+        "AttachStatListToUnit",
         "D2AddStatToStatsListEx",
         "SetState",
-        "STATLIST_GetMaxLifeFromUnit",
+        "GetMaxLifeFromUnit",
         "_alldiv",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "SetSkill",
         "Server_SelectSkill",
         "SUNITEVENT_RemoveEventsByQueueAndOwner",
         "InitUmods",
         "SetOverlay",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "SKILLASS_EquipSummonItems"
       ],
       "usedTypes": [
@@ -1374,9 +1374,9 @@
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
         "SKILLS_SetSummonBaseStats",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat",
-        "STATLIST_AddUnitStat"
+        "StatsGetCurrentStat",
+        "SetUnitStat",
+        "AddUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1427,7 +1427,7 @@
         "SKILLS_GetSummonMonsterClassId",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "AllocDrlgDelete",
         "FreeServerUnit",
         "D2GetSkillCalc",
@@ -1563,19 +1563,19 @@
       "calledFunctions": [
         "Skills_SrvDoFunc_055_CorpseExplosion",
         "GetTargetEx",
-        "SKILLS_IsSelectableCorpse2",
+        "IsSelectableCorpse2",
         "SetState",
-        "ROOM_LinkUnitToUpdateList",
-        "SERVER_GetUnitStat",
+        "RoomLinkUnitToUpdateList",
+        "GetUnitStat",
         "memset",
-        "STATSEX_GetCurrentStat",
-        "MONSTER_CalculateLevelScaledStats",
+        "StatsGetCurrentStat",
+        "CalcLevelScaledStats",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "D2GetSkillCalc",
         "D2ApplyPercent",
-        "RANDOM_RandomNumberSelector",
-        "SKILLS_GetElementalLength",
+        "RandomRandomNumberSelector",
+        "GetElementalLength",
         "SERVER_AppendDamageToUnitEvent",
         "SKILLS_ApplyAreaEffect"
       ],
@@ -1757,11 +1757,11 @@
         "D2GetSkillCalc",
         "GetTargetEx",
         "SKILL_CreateSummon",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "AllocDrlgDelete",
-        "RemoveCollision_Vector",
+        "RemoveCollisionVector",
         "RemoveUnitFromRoom",
-        "ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2",
+        "GetTxtItemTypesBodyLoc1andBodyLoc2",
         "ChangeAnimMode",
         "SERVER_EquipItemToBodyLoc",
         "SKILLNEC_InitializeSummon",
@@ -1815,11 +1815,11 @@
         "SKILLNEC_ReviveCorpse",
         "GetYPos",
         "GetXPos",
-        "PATH_GetUnitCollisionPattern",
-        "UNITS_GetRoom",
-        "RemoveCollision_Type",
+        "GetUnitCollisionPattern",
+        "UnitGetRoom",
+        "RemoveCollisionType",
         "GetUnitSizeX",
-        "GetFreeCoordinates_WithNeighboorRooms",
+        "GetFreeCoordinatesWithNeighboorRooms",
         "MONSTERAI_RescheduleThink",
         "MONMODE_InitModeChange",
         "MONSTERAI_ExecuteLifecycleTransition",
@@ -1923,17 +1923,17 @@
         "SKILLNEC_ApplyBloodCost",
         "SKILLNEC_ReviveCorpse",
         "memset",
-        "STATSEX_GetCurrentStat",
-        "MONSTER_CalculateLevelScaledStats",
-        "RANDOM_RandomNumberSelector",
-        "STATLIST_SetUnitStat",
+        "StatsGetCurrentStat",
+        "CalcLevelScaledStats",
+        "RandomRandomNumberSelector",
+        "SetUnitStat",
         "D2ApplyPercent",
         "SKILLNEC_ApplySummonBuffs",
         "SKILLNEC_ApplyReviveToCorpse",
         "D2GetSkillCalc",
         "SKILL_ResummonPet",
         "CreateUnitNode",
-        "PATH_UpdateCollisionWidth"
+        "UpdateCollisionWidth"
       ],
       "usedTypes": [
         "D2MonStatsInitStrc",
@@ -1977,9 +1977,9 @@
       "calledFunctions": [
         "Skills_SrvDoFunc_060_SummonBoneWall",
         "SKILLS_GetTargetOrCursorPos",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
+        "DrlgRoomIsRoomInTown",
         "SKILLS_GetSummonMonsterClassId",
         "D2GetSkillCalc",
         "SKILL_CreateSummon",
@@ -2040,9 +2040,9 @@
       "calledFunctions": [
         "SKILLNEC_CreateSummonAtPosition",
         "SKILLS_GetSummonMonsterClassId",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
+        "DrlgRoomIsRoomInTown",
         "D2GetSkillCalc",
         "SKILL_CreateSummon",
         "SKILLNEC_ApplySummonBuffs",
@@ -2108,7 +2108,7 @@
         "StoreOwner",
         "GetYPos",
         "GetXPos",
-        "DRLGPATH_GetDirectionFromCoords",
+        "DrlgPathGetDirectionFromCoords",
         "SetDirectionAndNewDirection"
       ],
       "usedTypes": [
@@ -2152,9 +2152,9 @@
       "calledFunctions": [
         "Skills_SrvDoFunc_063_PoisonExplosion",
         "GetTargetEx",
-        "SKILLS_IsSelectableCorpse2",
+        "IsSelectableCorpse2",
         "SetState",
-        "ROOM_LinkUnitToUpdateList",
+        "RoomLinkUnitToUpdateList",
         "MISSILES_SpawnRadialPattern"
       ],
       "usedTypes": [
@@ -2196,9 +2196,9 @@
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
         "SKILLNEC_AddHitpoints",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_GetMaxLifeFromUnit",
-        "STATLIST_SetUnitStat"
+        "StatsGetCurrentStat",
+        "GetMaxLifeFromUnit",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2229,20 +2229,20 @@
       "calledFunctions": [
         "ITEMEVENT_AuraThornsWithLifeSteal",
         "CheckForModeZeroDeath",
-        "TXT_Skills_GetLine",
-        "UNIT_GetUnitState",
+        "SkillsGetLine",
+        "StatsGetState",
         "GetStatsByState",
         "GetOwnerGUID",
         "GetOwnerType",
         "FindUnitFromTable",
-        "MONSTER_GetMercType",
+        "GetMercType",
         "D2GetSkillCalc",
         "memset",
         "D2ApplyPercent",
         "DAMAGE_ApplyDamageToUnit",
         "SERVER_GetHitCalculation",
         "GetMonsterData",
-        "STATSEX_GetAlignment",
+        "StatsGetAlignment",
         "GetOwnerUnit",
         "SKILLNEC_AddHitpoints",
         "SetOverlay"
@@ -2305,17 +2305,17 @@
       "calledFunctions": [
         "ITEMEVENT_AuraHealTarget",
         "CheckForModeZeroDeath",
-        "TXT_Skills_GetLine",
-        "UNIT_GetUnitState",
+        "SkillsGetLine",
+        "StatsGetState",
         "GetStatsByState",
         "GetOwnerGUID",
         "GetOwnerType",
         "FindUnitFromTable",
         "D2GetSkillCalc",
         "D2ApplyPercent",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_GetMaxLifeFromUnit",
-        "STATLIST_SetUnitStat",
+        "StatsGetCurrentStat",
+        "GetMaxLifeFromUnit",
+        "SetUnitStat",
         "SetOverlay"
       ],
       "usedTypes": [
@@ -2374,10 +2374,10 @@
       "calledFunctions": [
         "ITEMEVENT_BoneArmorAbsorb",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "D2AddStatToStatsListEx",
         "SetState",
-        "STATLIST_RemoveAndRecalc",
+        "RemoveAndRecalc",
         "FreeStatList",
         "D2ApplyPercent",
         "D2StatesTogglegfx"
@@ -2438,12 +2438,12 @@
       "calledFunctions": [
         "ITEMEVENT_BloodGolemLifeSteal",
         "GetMonsterData",
-        "STATSEX_GetAlignment",
+        "StatsGetAlignment",
         "D2ApplyPercent",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetOwnerUnit",
         "CheckForModeZeroDeath",
-        "SKILLS_GetParam01WithDiminishing",
+        "GetParam01WithDiminishing",
         "GetSkilParam2",
         "SKILLNEC_AddHitpoints",
         "SetOverlay"
@@ -2505,11 +2505,11 @@
         "ITEMEVENT_BloodGolemShareDamage",
         "GetOwnerUnit",
         "CheckForModeZeroDeath",
-        "STATSEX_GetCurrentStat",
-        "TXT_MonStats_GetLine",
+        "StatsGetCurrentStat",
+        "MonStatsGetLine",
         "GetSkillParam4",
         "D2ApplyPercent",
-        "STATLIST_SetUnitStat"
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -2565,9 +2565,9 @@
       "calledFunctions": [
         "SetStateWithExpiryTime",
         "ITEMEVENT_ItemSlowTarget",
-        "STATLIST_UnitGetStatValueUnchecked",
+        "UnitGetStatValueUnchecked",
         "CheckMonsterType",
-        "STATLIST_SetStatValue",
+        "SetStatValue",
         "UpdateAnimSpeed"
       ],
       "usedTypes": [
@@ -2625,9 +2625,9 @@
       "calledFunctions": [
         "BloodGolemLifeLeech",
         "SERVER_GetUnitPetByTypeId",
-        "STATLIST_GetMaxLifeFromUnit",
-        "STATLIST_SetUnitStat",
-        "TXT_MonStats_GetLine",
+        "GetMaxLifeFromUnit",
+        "SetUnitStat",
+        "MonStatsGetLine",
         "GetTxtSkillParam5",
         "SKILLNEC_AddHitpoints"
       ],

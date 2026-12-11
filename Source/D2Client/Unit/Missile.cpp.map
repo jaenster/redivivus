@@ -62,12 +62,12 @@
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
         "MISSILE_InitializeVisual",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "SetPosVectorShifted",
         "GetDirection",
         "SetDirectionAndNewDirection",
         "SetUnsetFlags0x40",
-        "RANDOM_RandomNumberSelector"
+        "RandomRandomNumberSelector"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -198,7 +198,7 @@
         "GetDistanceToXY",
         "SetTarget",
         "GetCollisionDistance",
-        "PATH_CalculatePath"
+        "CalcPath"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -265,8 +265,8 @@
         "MISSILE_CltHitFn13_Homing",
         "MISSILE_GetOwnerUnit",
         "IsActive",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
         "GetTargetX",
         "GetCurrentFrame",
         "MISSILE_RetargetClosest",
@@ -335,10 +335,10 @@
         "MISSILE_SetPathFromTotalFrames_ForCatapultChargedBall",
         "GetTotalFrames",
         "GetXSP1",
-        "InitSeed_Param_666",
-        "PATH_SetPathType",
+        "InitSeedParam666",
+        "SetPathType",
         "OverwriteDistanceAndMaxDistance",
-        "PATH_CalculatePath"
+        "CalcPath"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -376,7 +376,7 @@
         "GetYPosFromDynamicPathUnit",
         "GetSkillId",
         "GetLevel",
-        "TXT_Skills_GetLine",
+        "SkillsGetLine",
         "D2GetSkillCalc",
         "SKILLS_CreateMissileSpiralGrid"
       ],
@@ -516,7 +516,7 @@
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
         "MISSILE_CanHitTarget",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "CheckUnitIfOwner",
         "CanInteractWith"
       ],
@@ -589,7 +589,7 @@
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
         "Missiles_SrvDoFuncData_01",
-        "STATSEX_GetAlignment",
+        "StatsGetAlignment",
         "MISSILE_CanHitTarget"
       ],
       "usedTypes": [
@@ -687,8 +687,8 @@
         "AllocMissileData",
         "ChangeAnimMode",
         "AllocDynamicPath",
-        "PATH_ChangeCollisionType",
-        "PATH_SetMoveTestCollisionMask"
+        "ChangeCollisionType",
+        "SetMoveTestCollisionMask"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -738,9 +738,9 @@
         "FreeMissileData",
         "FreeParticle",
         "FreeGfxInfo",
-        "PATH_RemoveCollision",
+        "RemoveCollision",
         "RemoveUnitFromRoom",
-        "STRUCT_FreePath"
+        "FreePath"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -766,7 +766,7 @@
       "calledFunctions": [
         "MISSILE_UpdateLightFlicker",
         "GetRadiusX",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "SetRadiusY"
       ],
       "usedTypes": [
@@ -866,8 +866,8 @@
       "calledFunctions": [
         "MISSILE_CheckAndDecrementPierce",
         "GetClassId",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat"
+        "StatsGetCurrentStat",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -962,12 +962,12 @@
       "calledFunctions": [
         "MISSILE_CalculatePierceCount",
         "GetClassId",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_UnitGetStatValueUnchecked",
+        "StatsGetCurrentStat",
+        "UnitGetStatValueUnchecked",
         "GetPlayerUnit_UI",
-        "SERVER_GetUnitStat",
-        "InitSeed_Param_666",
-        "STATLIST_SetUnitStat"
+        "GetUnitStat",
+        "InitSeedParam666",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -1002,12 +1002,12 @@
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
         "FindRoomBySubtileCoordinates",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "D2ApplyPercent",
         "_allmul",
         "_alldiv",
@@ -1022,11 +1022,11 @@
         "SetVelocities",
         "SetSP1",
         "SetTarget",
-        "PATH_CalculatePath",
+        "CalcPath",
         "SetOwner",
         "SetAcceleration",
         "SetMaxVelocity",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "SetDirectionAndNewDirection",
         "AllocParticle",
         "PARTICLE_SetStoppedWithFade",
@@ -1292,7 +1292,7 @@
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
         "MISSILE_SpawnAreaOfEffect",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "memset",
         "MISSILE_GetOwnerUnit",
         "GetSkillId",
@@ -1300,8 +1300,8 @@
         "GetXPos",
         "GetYPos",
         "TestCollision",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_IsRoomInTown",
+        "DungeonFindRoomGame",
+        "DrlgRoomIsRoomInTown",
         "MakeMissile"
       ],
       "usedTypes": [
@@ -1405,7 +1405,7 @@
       "calledFunctions": [
         "MISSILE_SpawnRandomScatter",
         "GetCurrentFrame",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "memset",
         "MISSILE_GetOwnerUnit",
         "GetSkillId",
@@ -1461,15 +1461,15 @@
         "MISSILE_CreatePeriodicTrail",
         "GetRemainingFrames",
         "MISSILE_GetOwnerUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPosFromDynamicPathUnit",
-        "InitSeed_Param_666",
+        "InitSeedParam666",
         "memset",
         "GetSkillId",
         "GetLevel",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "GetYPosFromDynamicPathUnit",
-        "CheckCollision_BlockPlayerMissile",
+        "CheckCollisionBlockPlayerMissile",
         "MakeMissile"
       ],
       "usedTypes": [
@@ -1575,7 +1575,7 @@
         "memset",
         "GetSkillId",
         "GetLevel",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "MakeMissile",
         "SetTargetX",
         "SetTargetY"
@@ -1673,7 +1673,7 @@
         "MISSILE_CreateSubWithSound",
         "MISSILE_CreateMultiShatter",
         "SOUND_PlaySound",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "memset",
         "GetSkillId",
         "GetLevel",
@@ -1726,15 +1726,15 @@
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
         "MISSILE_CreateRandomSubInRadius",
-        "UNITS_GetRoom",
-        "RANDOM_RandomNumberSelector",
+        "UnitGetRoom",
+        "RandomRandomNumberSelector",
         "memset",
         "GetSkillId",
         "GetLevel",
         "GetXPos",
         "GetYPos",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "CheckCollision_BlockPlayer_Type",
+        "DungeonFindRoomGame",
+        "CheckCollisionBlockPlayerType",
         "MakeMissile",
         "AllocParticle",
         "SetPosVectorShifted",
@@ -1861,8 +1861,8 @@
         "MISSILE_SpawnMissilesInArea",
         "MISSILE_GetOwnerUnit",
         "memset",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
         "MakeMissile"
       ],
       "usedTypes": [
@@ -2181,7 +2181,7 @@
         "SKILL_IsTargetOwnedPet",
         "SKILL_IsTargetAlliedUnit",
         "IsDemon",
-        "MONSTER_IsMonsterUndead",
+        "IsMonsterUndead",
         "memset",
         "GetSkillId",
         "GetLevel",
@@ -2223,7 +2223,7 @@
         "GetLevel",
         "MISSILE_GetOwnerUnit",
         "D2GetSkillCalc",
-        "MISSILE_EvalMissileCalc",
+        "EvalMissileCalc",
         "MISSILE_SpawnAreaOfEffect"
       ],
       "usedTypes": [
@@ -2263,7 +2263,7 @@
         "GetLevel",
         "GetSkillId",
         "MakeMissileAtXY",
-        "PATH_SetDirectionToTarget"
+        "SetDirectionToTarget"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2305,7 +2305,7 @@
         "GetYPosFromDynamicPathUnit",
         "GetSkillId",
         "GetLevel",
-        "TXT_Skills_GetLine",
+        "SkillsGetLine",
         "D2GetSkillCalc",
         "SKILL_FindClosestTargetWithStats",
         "memset",
@@ -2388,7 +2388,7 @@
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
         "MISSILE_CltHitFn19_RandomSubMissile",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "GetLevel",
         "GetSkillId",
         "MakeMissileAtXY"
@@ -2865,7 +2865,7 @@
         "memset",
         "GetSkillId",
         "GetTargetX",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "MakeMissile"
       ],
       "usedTypes": [
@@ -2902,8 +2902,8 @@
         "MISSILE_CltHitFn36_HellMeteorDown",
         "GetYPos",
         "GetXPos",
-        "UNITS_GetRoom",
-        "CheckCollision_BlockAll_Width",
+        "UnitGetRoom",
+        "CheckCollisionBlockAllWidth",
         "MISSILE_SpawnAreaOfEffect"
       ],
       "usedTypes": [
@@ -2982,7 +2982,7 @@
         "MISSILE_GetOwnerUnit",
         "GetLevel",
         "GetSkillId",
-        "TXT_Skills_GetLine",
+        "SkillsGetLine",
         "D2GetSkillCalc",
         "SKILL_SpawnRandomMissilesInArea",
         "GetYPosFromDynamicPathUnit",
@@ -3107,7 +3107,7 @@
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
         "MISSILE_CltHitFn52_MoltenBoulder",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset",
+        "MonStatsMonStats2GetFlagsByBitOffset",
         "GetLevel",
         "GetSkillId",
         "GetYPosFromDynamicPathUnit",
@@ -3459,7 +3459,7 @@
         "GetDirection",
         "memset",
         "MakeMissile",
-        "PATH_SetNewDirection",
+        "SetNewDirection",
         "SetDeadFlag"
       ],
       "usedTypes": [
@@ -3659,7 +3659,7 @@
       "calledFunctions": [
         "MISSILE_CltHitFn37_RadamentHandOfGod",
         "GetTargetY",
-        "InitSeed_Param_666",
+        "InitSeedParam666",
         "GetTargetX",
         "GetXPos",
         "GetYPos",
@@ -3816,7 +3816,7 @@
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
         "MISSILE_CreateAtMonsterFacing",
-        "MONSTERS_GetUpgradeSkillsAndCount",
+        "GetUpgradeSkillsAndCount",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -3947,8 +3947,8 @@
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
         "MISSILE_CreateDebrisWithCollision",
-        "UNITS_GetRoom",
-        "CheckCollision_BlockAll_Width",
+        "UnitGetRoom",
+        "CheckCollisionBlockAllWidth",
         "memset",
         "MISSILE_GetOwnerUnit",
         "GetSkillId",
@@ -3997,9 +3997,9 @@
       "calledFunctions": [
         "MISSILE_CltDoFn66_WorldStoneShake",
         "MISSILE_GetOwnerUnit",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "PATH_MoveUnitToUnitPosition",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
+        "MoveUnitToUnitPosition",
         "UpdateFrame",
         "GetTargetX",
         "SetShake",
@@ -4042,7 +4042,7 @@
         "GetLevel",
         "GetSkillId",
         "MakeMissileAtXY",
-        "PATH_SetDirectionToTarget",
+        "SetDirectionToTarget",
         "GetTotalFrames",
         "SetTotalFrames",
         "GetVelocity",
@@ -4083,8 +4083,8 @@
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
         "MISSILE_CreateSteamVent",
-        "UNITS_GetRoom",
-        "CheckCollision_BlockPlayerMissile",
+        "UnitGetRoom",
+        "CheckCollisionBlockPlayerMissile",
         "memset",
         "GetSkillId",
         "GetLevel",
@@ -4130,9 +4130,9 @@
         "MISSILE_CltHitFn62_BaalTauntLightning",
         "MISSILE_GetOwnerUnit",
         "GetXPosFromDynamicPathUnit",
-        "InitSeed_Param_666",
+        "InitSeedParam666",
         "GetYPosFromDynamicPathUnit",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "memset",
         "GetSkillId",
         "GetLevel",
@@ -4202,11 +4202,11 @@
         "MISSILE_ClientFrameUpdate",
         "MISSILE_RemoveClientSide",
         "MISSILE_UpdateLightFlicker",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetYPos",
         "GetXPos",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_IsRoomInTown"
+        "DungeonFindRoomGame",
+        "DrlgRoomIsRoomInTown"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4236,16 +4236,16 @@
       "calledFunctions": [
         "MISSILE_ClientHitExplode",
         "MISSILE_GetOwnerUnit",
-        "UNIT_GetUnitState",
-        "STATLIST_UnitGetStatValueUnchecked",
+        "StatsGetState",
+        "UnitGetStatValueUnchecked",
         "MISSILE_CheckAndDecrementPierce",
         "CheckUnitIfOwner",
         "SetOwner",
         "CanInteractWith",
         "AllocStatList",
         "SetState",
-        "STATLIST_SetExpireFunction",
-        "STATLIST_AttachStatListToUnit",
+        "SetExpireFunc",
+        "AttachStatListToUnit",
         "CUNITEVENT_DispatchCallbacks",
         "SOUND_PlaySound",
         "GetLevel",
@@ -4257,9 +4257,9 @@
         "SetPosVectorShifted",
         "PARTICLE_SetStopped",
         "PARTICLE_SetStoppedWithFade",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "GetDirection",
-        "PATH_SetNewDirection",
+        "SetNewDirection",
         "UNITSND_GetMissileSound",
         "SOUND_StopUnitSoundByIndex",
         "GetLightMap",
@@ -4310,7 +4310,7 @@
         "MISSILE_RemoveClientSide",
         "IsActive",
         "MISSILE_ClientHitExplode",
-        "PATH_MoveUnitToUnitPosition",
+        "MoveUnitToUnitPosition",
         "UpdateFrame"
       ],
       "usedTypes": [
@@ -4347,16 +4347,16 @@
         "SetFrameNonRate",
         "GetVelocity",
         "GetStepsOfMissileMovement",
-        "PATH_AdvanceUnitAlongPath",
+        "AdvanceUnitAlongPath",
         "SetCurrentFrame",
         "MISSILE_ClientHitExplode",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
         "GetAnimMode",
         "CheckAndGetCollisionFlag",
         "GetInitCoords",
         "GetUnitSizeX",
-        "CallCollisionFunction",
+        "CallCollisionFunc",
         "IsActive"
       ],
       "usedTypes": [
@@ -4429,7 +4429,7 @@
         "Get8FlagsFromDynamicPath",
         "GetLevel",
         "MISSILE_GetOwnerUnit",
-        "MISSILE_EvalMissileCalc",
+        "EvalMissileCalc",
         "MISSILE_CreateTrailMissile",
         "MISSILE_CltDoFn01_BasicMissile"
       ],
@@ -4487,7 +4487,7 @@
       "calledFunctions": [
         "MISSILE_CltDoFn05_FireWall",
         "MISSILE_RemoveClientSide",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "MISSILE_CltDoFn01_BasicMissile",
         "GetCurrentFrame"
       ],
@@ -4526,7 +4526,7 @@
         "GetYPosFromDynamicPathUnit",
         "GetSkillId",
         "GetLevel",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "MakeMissile",
         "GetPrecisionX",
         "GetPrecisionY",
@@ -4563,8 +4563,8 @@
       "calledFunctions": [
         "MISSILE_CltDoFn07_Homing",
         "MISSILE_GetOwnerUnit",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
         "GetTargetX",
         "ConfirmTarget",
         "GetTargetUnit",
@@ -4572,7 +4572,7 @@
         "CanInteractWith",
         "GetRemainingFrames",
         "GetCollisionDistance",
-        "PATH_CalculatePath",
+        "CalcPath",
         "MISSILE_CltDoFn01_BasicMissile",
         "MISSILE_RemoveClientSide"
       ],
@@ -4690,7 +4690,7 @@
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
         "MISSILE_CltDoFn10_MonBlizzCenter",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "GetLevel",
         "MISSILE_CreatePeriodicTrail",
         "MISSILE_SetupFallingZPos",
@@ -4819,7 +4819,7 @@
       "namespace": "D2Client::UNIT::Missile",
       "calledFunctions": [
         "MISSILE_CltDoFn13_Blizzard",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "GetSkillId",
         "MISSILE_GetOwnerUnit",
         "GetLevel",
@@ -4865,7 +4865,7 @@
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "SetSP1",
-        "PATH_CalculatePath",
+        "CalcPath",
         "MISSILE_CltDoFn01_BasicMissile",
         "MISSILE_RemoveClientSide"
       ],
@@ -4906,7 +4906,7 @@
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "SetSP1",
-        "PATH_CalculatePath",
+        "CalcPath",
         "memset",
         "GetTotalFrames",
         "GetSkillId",
@@ -4943,7 +4943,7 @@
         "MISSILE_GetOwnerUnit",
         "Get8FlagsFromDynamicPath",
         "memset",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetSkillId",
@@ -5106,7 +5106,7 @@
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "SetSP1",
-        "PATH_CalculatePath",
+        "CalcPath",
         "SetTargetX",
         "SetTargetY",
         "MISSILE_CltDoFn01_BasicMissile",
@@ -5142,7 +5142,7 @@
         "memset",
         "GetSkillId",
         "GetLevel",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "MakeMissile",
         "SetTargetX",
         "SetTargetY",
@@ -5191,7 +5191,7 @@
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "SetSP1",
-        "PATH_CalculatePath",
+        "CalcPath",
         "SetTargetX",
         "SetTargetY",
         "MISSILE_CltDoFn01_BasicMissile",
@@ -5256,7 +5256,7 @@
         "MISSILE_GetOwnerUnit",
         "MISSILE_CreatePeriodicTrail",
         "MISSILE_SetupDescentAnim",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetLevel",
         "GetSkillId",
         "GetYPosFromDynamicPathUnit",
@@ -5267,7 +5267,7 @@
         "SetTargetX",
         "memset",
         "MakeMissile",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "MISSILE_CltDoFn01_BasicMissile",
         "MISSILE_RemoveClientSide"
       ],
@@ -5301,7 +5301,7 @@
       "calledFunctions": [
         "MISSILE_CltDoFn25_Mist",
         "GetRemainingFrames",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "memset",
@@ -5348,7 +5348,7 @@
         "GetTargetY",
         "memset",
         "GetSkillId",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "MakeMissile",
         "SetTargetY",
         "MISSILE_RemoveClientSide"
@@ -5393,7 +5393,7 @@
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "SetSP1",
-        "PATH_CalculatePath",
+        "CalcPath",
         "SetTargetX",
         "SetTargetY",
         "MISSILE_CltDoFn01_BasicMissile"
@@ -5502,7 +5502,7 @@
         "GetRemainingFrames",
         "SetTargetY",
         "GetTargetY",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "memset",
         "MISSILE_GetOwnerUnit",
         "GetXPosFromDynamicPathUnit",
@@ -5547,7 +5547,7 @@
         "Get8FlagsFromDynamicPath",
         "GetLevel",
         "MakeMissileAtXY",
-        "PATH_MoveUnitToUnitPosition",
+        "MoveUnitToUnitPosition",
         "MISSILE_CltDoFn01_BasicMissile"
       ],
       "usedTypes": [
@@ -5721,17 +5721,17 @@
       "calledFunctions": [
         "MISSILE_CltDoFn48_EruptionCenter",
         "MISSILE_GetOwnerUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetSkillId",
-        "TXT_Skills_GetLine",
+        "SkillsGetLine",
         "GetLevel",
         "D2GetSkillCalc",
         "GetRemainingFrames",
         "GetXPosFromDynamicPathUnit",
-        "InitSeed_Param_666",
-        "RANDOM_RandomNumberSelector",
+        "InitSeedParam666",
+        "RandomRandomNumberSelector",
         "GetYPosFromDynamicPathUnit",
-        "CheckCollision_BlockPlayerMissile",
+        "CheckCollisionBlockPlayerMissile",
         "memset",
         "MakeMissile",
         "SetDeadFlag",
@@ -5805,11 +5805,11 @@
         "D2GetSkillCalc",
         "GetRemainingFrames",
         "GetTargetX",
-        "InitSeed_Param_666",
-        "UNIT_GetModuloFromSeed",
+        "InitSeedParam666",
+        "UnitGetModuloFromSeed",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "GetSeed_nSeedLow",
+        "GetSeedSeedLow2",
         "SetTargetX",
         "MISSILE_CreateFromUnitWithOffset",
         "MISSILE_CltDoFn01_BasicMissile",
@@ -5852,7 +5852,7 @@
         "GetSkillId",
         "GetLevel",
         "MakeMissile",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "SOUND_PlaySound",
         "MISSILE_CltDoFn01_BasicMissile",
         "MISSILE_RemoveClientSide"
@@ -5960,7 +5960,7 @@
         "GetRemainingFrames",
         "MISSILE_ClientHitExplode",
         "GetXPos",
-        "InitSeed_Param_666",
+        "InitSeedParam666",
         "memset",
         "MISSILE_GetOwnerUnit",
         "GetSkillId",
@@ -6009,8 +6009,8 @@
         "GetSkillId",
         "GetLevel",
         "MakeMissile",
-        "PATH_SetPathType",
-        "PATH_CalculatePath",
+        "SetPathType",
+        "CalcPath",
         "MISSILE_CltDoFn01_BasicMissile"
       ],
       "usedTypes": [
@@ -6043,13 +6043,13 @@
         "GetRemainingFrames",
         "MISSILE_CltDoFn01_BasicMissile",
         "GetTargetX",
-        "InitSeed_Param_666",
+        "InitSeedParam666",
         "GetTargetY",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "SetSP1",
-        "PATH_CalculatePath",
-        "GetSeed_nSeedLow",
+        "CalcPath",
+        "GetSeedSeedLow2",
         "SetTargetX",
         "SetTargetY"
       ],
@@ -6228,7 +6228,7 @@
         "MISSILE_CltDoFn42_IzualControl",
         "GetCurrentFrame",
         "MISSILE_GetOwnerUnit",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "GetXPosFromDynamicPathUnit",
         "memset",
         "GetYPosFromDynamicPathUnit",
@@ -6412,8 +6412,8 @@
         "GetYPosFromDynamicPathUnit",
         "SetSP1",
         "SetVelocities",
-        "PATH_CalculatePath",
-        "UNIT_GetModuloFromSeed",
+        "CalcPath",
+        "UnitGetModuloFromSeed",
         "PARTICLE_SetBoundsOffset",
         "PARTICLE_SetReverseDirection"
       ],
@@ -6600,7 +6600,7 @@
         "GetTargetX",
         "GetTargetY",
         "SetSP1",
-        "PATH_CalculatePath",
+        "CalcPath",
         "MISSILE_CltDoFn01_BasicMissile"
       ],
       "usedTypes": [
@@ -6641,7 +6641,7 @@
         "GetXPos",
         "CastAttack",
         "GetTargetY",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "MISSILE_CreateDebrisWithCollision"
       ],
@@ -6681,7 +6681,7 @@
         "MISSILE_CltDoFn01_BasicMissile",
         "GetTargetX",
         "UNITS_FindServerSideUnit",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "SetTargetY",
         "PARTICLE_SetStoppedWithFade",
         "SetVelocities",
@@ -6689,7 +6689,7 @@
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "SetSP1",
-        "PATH_CalculatePath"
+        "CalcPath"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -6835,7 +6835,7 @@
         "GetTargetX",
         "GetTargetY",
         "SetSP1",
-        "PATH_CalculatePath",
+        "CalcPath",
         "MISSILE_CltDoFn01_BasicMissile"
       ],
       "usedTypes": [

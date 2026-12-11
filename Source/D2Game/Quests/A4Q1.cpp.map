@@ -173,7 +173,7 @@
         "SetQuestState",
         "UnsetQuestState",
         "UnsetQuestStepStates",
-        "STATLIST_AddUnitStat",
+        "AddUnitStat",
         "SendQuestState",
         "QUESTGUID_AddPlayerToList"
       ],
@@ -322,8 +322,8 @@
         "Q26_PartyMember_SetCompleted",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState",
         "UnsetQuestStepStates"
@@ -464,12 +464,12 @@
       "namespace": "D2Game::Quests::QUESTS::A4Q1",
       "calledFunctions": [
         "Q26_PlayerCheckNearIzual",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState"

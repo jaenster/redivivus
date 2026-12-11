@@ -199,11 +199,11 @@ void __fastcall INTERACT_AnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
 
           int aSkillCastMsg[7];
           memset(aSkillCastMsg, 0, sizeof(aSkillCastMsg));
-          aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::SKILLS_GetSkillByEnum(pPlayerUnit, SKILL_Kick), ".\\UNIT\\UnitMode.cpp", 525);
+          aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::GetSkillByEnum(pPlayerUnit, SKILL_Kick), ".\\UNIT\\UnitMode.cpp", 525);
           if (UnitGetClass(pTargetUnit) == 0x194) {
             if (pTargetUnit->eAnimMode.ePlayerMode == Death) {
               D2UnitStrc* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pPlayerUnit->pInventory);
-              if (!pWeapon || D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pWeapon) != 0x20326671) {
+              if (!pWeapon || D2Common::ITEMS::Items::GetItemsTxtCode(pWeapon) != 0x20326671) {
                 UnitSnd::UNITSND_PlayPlayerSound(pPlayerUnit, 0x13);
                 return;
               }
@@ -218,7 +218,7 @@ void __fastcall INTERACT_AnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
 
             if (pTargetUnit->eAnimMode.ePlayerMode == Walk) {
               D2UnitStrc* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pPlayerUnit->pInventory);
-              if (!pWeapon || D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pWeapon) != 0x20686668) {
+              if (!pWeapon || D2Common::ITEMS::Items::GetItemsTxtCode(pWeapon) != 0x20686668) {
                 UnitSnd::UNITSND_PlayPlayerSound(pPlayerUnit, 0x13);
                 return;
               }
@@ -688,7 +688,7 @@ void __fastcall UNITMODE_ExecuteSkillAction(eD2UnitModeAction nActionType, D2Uni
         case UNITMODEACTION_RIGHTSKILL_COORD2:
         case UNITMODEACTION_RIGHTSKILL_UNIT3:
         case UNITMODEACTION_RIGHTSKILL_UNIT4:
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_pierce_idx, 0) + 1, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_pierce_idx, 0) + 1, 0);
           break;
       }
 

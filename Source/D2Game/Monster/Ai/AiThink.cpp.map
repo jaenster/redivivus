@@ -102,7 +102,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "AI_Fn1_Idle",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -139,7 +139,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "AI_FindClosestAllyOfSameType",
-        "TXT_MonStats_GetBaseId",
+        "MonStatsGetBaseId",
         "CheckIfMonsterIsDead",
         "GetDistanceBetween"
       ],
@@ -238,7 +238,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "TXT_MonStats_GetLine",
+        "MonStatsGetLine",
         "AI_CanSwitchAi",
         "CheckMonsterType",
         "CanSwitchAI"
@@ -281,14 +281,14 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "AttachCorrectAiFunctionToMonster",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "MONSTERAI_GetAiFunctionFromTable",
         "ResetAiGeneralStrc",
-        "TXT_MonStats_GetLine",
-        "TXT_MonStats_GetMonStats2"
+        "MonStatsGetLine",
+        "MonStatsGetMonStats2"
       ],
       "usedTypes": [
         "AI_Main",
@@ -333,7 +333,7 @@
         "MonsterNeedsToOpenDoor",
         "CheckAndGetCollisionFlag",
         "ForEach",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "Interact",
         "PlanNextAiMove"
       ],
@@ -417,7 +417,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "CheckStunnedOpenDoorAndParent",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "PlanNextAiMove",
         "MonsterNeedsToOpenDoor",
         "SUMMON_CheckOwnerAlive"
@@ -498,21 +498,21 @@
         "CheckIfBossNeedsToTeleport",
         "CheckForModeZeroDeath",
         "GetFlagBit",
-        "TXT_MonStats_GetBaseId",
-        "TXT_MonStats_GetFlagsByBitOffset",
+        "MonStatsGetBaseId",
+        "MonStatsGetFlagsByBitOffset",
         "GetCurrentLifePercentage",
-        "UNIT_GetModuloFromSeed",
-        "UNITS_GetRoom",
+        "UnitGetModuloFromSeed",
+        "UnitGetRoom",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "DRLGROOM_GetCoordListFromSubtilePos",
+        "DrlgRoomGetCoordListFromSubtilePos",
         "SPAWN_FindRandomPositionForMonster",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_IsRoomInTown",
-        "UNIT_GetUnitState",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_GetMaxLifeFromUnit",
-        "STATLIST_AddUnitStat",
+        "DungeonFindRoomGame",
+        "DrlgRoomIsRoomInTown",
+        "StatsGetState",
+        "StatsGetCurrentStat",
+        "GetMaxLifeFromUnit",
+        "AddUnitStat",
         "SERVER_UNIT_CastSkill"
       ],
       "usedTypes": [
@@ -556,11 +556,11 @@
         "DistanceAndCollisionChecks",
         "MonsterIsBossHasCloseByPlayerTarget",
         "CheckIfBossNeedsToTeleport",
-        "TXT_MonStats_GetFlagsByBitOffset",
+        "MonStatsGetFlagsByBitOffset",
         "GetSomeMonsterStatFlag",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_Levels_GetLine",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelsGetLine",
         "TestIfMonsterCanHitTarget",
         "ForEach",
         "WalkRandomOffset"

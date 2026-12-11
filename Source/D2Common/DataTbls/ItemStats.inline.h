@@ -20,7 +20,7 @@ namespace D2Common::DATATBLS::ItemStats {
 
 #ifndef D2_DEFINED_INLINE_0045c4f0
 #define D2_DEFINED_INLINE_0045c4f0
-__attribute__((noinline)) inline D2ItemStatCostTxt * __fastcall TXT_ItemStatCost_GetLine(eD2UnitStat eUnitStat) {
+__attribute__((noinline)) inline D2ItemStatCostTxt * __fastcall ItemStatCostGetLine(eD2UnitStat eUnitStat) {
     if ((int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
       return ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat;
     }

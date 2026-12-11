@@ -260,7 +260,7 @@
       "calledFunctions": [
         "INPUT_MiniPanelMouseUp",
         "GetPlayerUnit_UI",
-        "INVENTORY_GetHandItem",
+        "INVENTORYGetHandItem",
         "GetItemType",
         "ITEM_SetItemOnHand",
         "PANEL_GetBeltSlotHoverFlag",
@@ -301,7 +301,7 @@
       "calledFunctions": [
         "INPUT_MiniPanelMouseDown",
         "GetPlayerUnit_UI",
-        "INVENTORY_GetHandItem",
+        "INVENTORYGetHandItem",
         "PANEL_GetBeltSlotHoverFlag",
         "PANEL_CheckBeltUseBlocked",
         "GetUIFlag",

@@ -34,7 +34,7 @@ namespace D2Common::DATATBLS::AnimTbls {
 
 // @sourcefile .\DATATBLS\AnimTbls.cpp
 // 1.14d mac: 00139c96
-D2AnimDataStrc * __fastcall TXT_AllocTxt_AnimTbls(D2PoolManagerStrc * pMemory) {
+D2AnimDataStrc * __fastcall AllocTxtAnimTbls(D2PoolManagerStrc * pMemory) {
     char szFilePath[260];
     D2AnimDataStrc* pAnimTbls = D2_NEW_POOL_AT(nullptr, D2AnimDataStrc, ".\\DATATBLS\\AnimTbls.cpp", 0x83);
     memset(pAnimTbls, 0, sizeof(D2AnimDataStrc));
@@ -60,7 +60,7 @@ D2AnimDataStrc * __fastcall TXT_AllocTxt_AnimTbls(D2PoolManagerStrc * pMemory) {
 // Source: .\\DATATBLS\\AnimTbls.cpp
 // @sourcefile .\DATATBLS\AnimTbls.cpp
 // 1.14d mac: 00139d8c
-void __fastcall ANIMDATA_FreeAnimDataRecord(D2AnimDataStrc * pAnimData) {
+void __fastcall AnimDataFreeAnimDataRecord(D2AnimDataStrc * pAnimData) {
     if (!pAnimData) {
       return;
     }
@@ -70,7 +70,7 @@ void __fastcall ANIMDATA_FreeAnimDataRecord(D2AnimDataStrc * pAnimData) {
 }
 
 // The AnimData hash bucket of a name: the low byte of the sum of its bytes.
-// 0066a870 is the out-of-line copy, with no callers; ANIMDATA_GetRecordByNameHash expands it.
+// 0066a870 is the out-of-line copy, with no callers; sAnimDataGetRecordByNameHash expands it.
 static inline int ANIMDATA_HashName(LPSTR szName) {
     int nHashValue = 0;
     for (uint8_t* pbCursor = (uint8_t*)szName; *pbCursor; pbCursor++) {
@@ -82,7 +82,7 @@ static inline int ANIMDATA_HashName(LPSTR szName) {
 
 // pdwName1 in EDI, pdwName2 in ESI: TRUE when both 8-byte names match as two dwords. Halts (AnimTbls.cpp lines 217/218, StringLength((LPCTSTR)pdwName2) <= 8) on a name longer than 8.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-static BOOL __stdcall ANIMDATA_CompareNames(uint32_t * pdwName1, uint32_t * pdwName2) {
+static BOOL __stdcall AnimDataCompareNames(uint32_t * pdwName1, uint32_t * pdwName2) {
     uint32_t nNameLen = D2Hell::SSTR_StringLength((char*)pdwName1);
     if (!(nNameLen <= 8)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
@@ -106,7 +106,7 @@ static BOOL __stdcall ANIMDATA_CompareNames(uint32_t * pdwName1, uint32_t * pdwN
 // Returns pointer to the matching record or NULL.
 // Source: .\\DATATBLS\\AnimTbls.cpp
 // 1.14d mac: 00139e8d
-static D2AnimDataRecordStrc * ANIMDATA_GetRecordByNameHash(LPSTR szCofName) {
+static D2AnimDataRecordStrc * sAnimDataGetRecordByNameHash(LPSTR szCofName) {
     char* pszChar;
     for (pszChar = szCofName; *pszChar; pszChar++) {
       if (*pszChar >= 'a') {
@@ -116,7 +116,7 @@ static D2AnimDataRecordStrc * ANIMDATA_GetRecordByNameHash(LPSTR szCofName) {
       }
     }
 
-    D2AnimDataStrc* pAnimTbls = DataTbls::TXT_AnimTbls_Get();
+    D2AnimDataStrc* pAnimTbls = DataTbls::AnimTblsGet();
     D2AnimDataBucketStrc* pBucket = pAnimTbls->pHashTable[ANIMDATA_HashName(szCofName)];
     int nRecordCount = pBucket->nCount;
     D2AnimDataRecordStrc* szRecordName = pBucket->aRecords;
@@ -149,18 +149,18 @@ static D2AnimDataRecordStrc * ANIMDATA_GetRecordByNameHash(LPSTR szCofName) {
 }
 
 // Gets the AnimData record for a unit. Builds the composit animation
-// name via COMPOSIT_BuildCofPath, then looks it up via ANIMDATA_GetRecordByNameHash.
+// name via BuildCofPath, then looks it up via sAnimDataGetRecordByNameHash.
 // Called by SetAnimData and composit rendering code.
 // 1.14d mac: 00139df0
-D2AnimDataRecordStrc * __fastcall ANIMDATA_GetAnimDataForUnit(D2UnitStrc * pUnit, uint32_t nClassId, uint32_t nCofMode, uint32_t nWeaponClass, D2InventoryStrc * pInventory) {
+D2AnimDataRecordStrc * __fastcall AnimDataGetAnimDataForUnit(D2UnitStrc * pUnit, uint32_t nClassId, uint32_t nCofMode, uint32_t nWeaponClass, D2InventoryStrc * pInventory) {
     D2AnimDataStrc* pDVar1;
     char szCofName[8];
     int32_t nCofNameLen = 0;
     memset(szCofName, 0, sizeof(szCofName));
-    COMPOSIT::Composit::COMPOSIT_BuildCofPath(pUnit, nClassId, nCofMode, nWeaponClass, pInventory, szCofName, &nCofNameLen, 0, 1);
-    D2AnimDataRecordStrc* pRecord = ANIMDATA_GetRecordByNameHash(szCofName);
+    COMPOSIT::Composit::BuildCofPath(pUnit, nClassId, nCofMode, nWeaponClass, pInventory, szCofName, &nCofNameLen, 0, 1);
+    D2AnimDataRecordStrc* pRecord = sAnimDataGetRecordByNameHash(szCofName);
     if (!pRecord) {
-      pDVar1 = DataTbls::TXT_AnimTbls_Get();
+      pDVar1 = DataTbls::AnimTblsGet();
       pRecord = &pDVar1->pDefaultRecord;
     }
 
@@ -169,12 +169,12 @@ D2AnimDataRecordStrc * __fastcall ANIMDATA_GetAnimDataForUnit(D2UnitStrc * pUnit
 
 // Sets the animation speed value in an AnimData record for a unit.
 // Builds composit name, looks up record, writes nParam to the speed field.
-void __stdcall ANIMDATA_SetAnimSpeedForUnit(D2UnitStrc * pUnit, int32_t nAnimSpeed) {
+void __stdcall AnimDataSetAnimSpeedForUnit(D2UnitStrc * pUnit, int32_t nAnimSpeed) {
     char szCofName[8];
     int nCofNameLen = 0;
     memset(szCofName, 0, sizeof(szCofName));
-    COMPOSIT::Composit::COMPOSIT_GetCofPathWithTransform(pUnit, szCofName, &nCofNameLen, 0, 1, pUnit->pInventory, -1);
-    D2AnimDataRecordStrc* pRecord = ANIMDATA_GetRecordByNameHash(szCofName);
+    COMPOSIT::Composit::GetCofPathWithTransform(pUnit, szCofName, &nCofNameLen, 0, 1, pUnit->pInventory, -1);
+    D2AnimDataRecordStrc* pRecord = sAnimDataGetRecordByNameHash(szCofName);
     if (pRecord) {
       pRecord->nAnimSpeed = nAnimSpeed;
     }
@@ -185,9 +185,9 @@ void __stdcall ANIMDATA_SetAnimSpeedForUnit(D2UnitStrc * pUnit, int32_t nAnimSpe
 // per-frame event array (up to 0x90 bytes). Returns 1 on success, 0 on
 // fallback to default record.
 // 1.14d mac: 00139f7c
-BOOL __stdcall ANIMDATA_GetFramesSpeedAndTrigger(char * pszName, uint32_t * pnFrameCount, int * pnAnimSpeed, uint32_t * pnTriggerFrame) {
+BOOL __stdcall AnimDataGetFramesSpeedAndTrigger(char * pszName, uint32_t * pnFrameCount, int * pnAnimSpeed, uint32_t * pnTriggerFrame) {
     uint32_t nFrameIndex;
-    D2AnimDataRecordStrc* pRecord = ANIMDATA_GetRecordByNameHash(pszName);
+    D2AnimDataRecordStrc* pRecord = sAnimDataGetRecordByNameHash(pszName);
     if (pRecord) {
       *pnFrameCount = pRecord->nFrames;
       *pnAnimSpeed = pRecord->nAnimSpeed;
@@ -202,14 +202,14 @@ BOOL __stdcall ANIMDATA_GetFramesSpeedAndTrigger(char * pszName, uint32_t * pnFr
     }
 
     D2AnimDataStrc* pAnimTbls;
-    pAnimTbls = DataTbls::TXT_AnimTbls_Get();
+    pAnimTbls = DataTbls::AnimTblsGet();
     *pnFrameCount = pAnimTbls->pDefaultRecord.nFrames;
     *pnAnimSpeed = pAnimTbls->pDefaultRecord.nAnimSpeed;
     *pnTriggerFrame = *pnFrameCount;
     return 0;
 }
 
-static void * keep_0066a890 = (0 ? (ANIMDATA_CompareNames(*(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
+static void * keep_0066a890 = (0 ? (AnimDataCompareNames(*(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
 
 static void * keep_0066a870 = (0 ? (ANIMDATA_HashName(*(LPSTR *)0), (void *)0) : (void *)0);
 

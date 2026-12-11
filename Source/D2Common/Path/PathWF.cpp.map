@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Path/PathWF.cpp",
   "functions": [
     {
-      "name": "DRLGPATH_GetSquaredDistancePacked",
+      "name": "GetSquaredDistancePacked",
       "address": "0067b9c0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetSquaredDistancePacked"
+        "GetSquaredDistancePacked"
       ],
       "usedTypes": [
         "int32_t",
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_BuildBresenhamPointList",
+      "name": "sBuildBresenhamPointList",
       "address": "0067b9f0",
       "lines": [
         {
@@ -43,7 +43,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_BuildBresenhamPointList"
+        "sBuildBresenhamPointList"
       ],
       "usedTypes": [
         "D2PathPointStrc",
@@ -75,7 +75,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_GetDirectionLookupFromPacked",
+      "name": "GetDirectionLookupFromPacked",
       "address": "0067bbc0",
       "lines": [
         {
@@ -85,7 +85,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetDirectionLookupFromPacked"
+        "GetDirectionLookupFromPacked"
       ],
       "usedTypes": [
         "uint32_t"
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_TryStepWithFallbackDirections",
+      "name": "sTryStepWithFallbackDirections",
       "address": "0067bbf0",
       "lines": [
         {
@@ -113,8 +113,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_TryStepWithFallbackDirections",
-        "CheckCollision_BlockPlayer_Type",
+        "sTryStepWithFallbackDirections",
+        "CheckCollisionBlockPlayerType",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -140,7 +140,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_InsertWaypointsIntoBuffer",
+      "name": "sInsertWaypointsIntoBuffer",
       "address": "0067bd80",
       "lines": [
         {
@@ -150,7 +150,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_InsertWaypointsIntoBuffer",
+        "sInsertWaypointsIntoBuffer",
         "memmove",
         "memcpy"
       ],
@@ -184,7 +184,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_FindPathDualScan",
+      "name": "FindPathDualScan",
       "address": "0067bdf0",
       "lines": [
         {
@@ -194,13 +194,13 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_FindPathDualScan",
+        "FindPathDualScan",
         "memset",
-        "DRLGPATH_TryStepWithFallbackDirections",
+        "sTryStepWithFallbackDirections",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGPATH_InsertWaypointsIntoBuffer"
+        "sInsertWaypointsIntoBuffer"
       ],
       "usedTypes": [
         "D2DrlgPathScannerStrc",
@@ -242,7 +242,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_SimplifyCollinearWaypoints",
+      "name": "SimplifyCollinearWaypoints",
       "address": "0067c1e0",
       "lines": [
         {
@@ -252,7 +252,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_SimplifyCollinearWaypoints"
+        "SimplifyCollinearWaypoints"
       ],
       "usedTypes": [
         "D2PathPointStrc",
@@ -280,7 +280,7 @@
       ]
     },
     {
-      "name": "PATH_FindPathTowardFallback",
+      "name": "FindPathTowardFallback",
       "address": "0067c2d0",
       "lines": [
         {
@@ -290,14 +290,14 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "PATH_FindPathTowardFallback",
+        "FindPathTowardFallback",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGPATH_BuildBresenhamPointList",
-        "CheckCollision_BlockPlayer_Type",
-        "DRLGPATH_FindPathDualScan",
-        "DRLGPATH_SimplifyCollinearWaypoints"
+        "sBuildBresenhamPointList",
+        "CheckCollisionBlockPlayerType",
+        "FindPathDualScan",
+        "SimplifyCollinearWaypoints"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",

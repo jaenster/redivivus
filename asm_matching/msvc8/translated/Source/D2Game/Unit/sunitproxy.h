@@ -27,7 +27,7 @@ typedef uint32_t eD2LevelId;
 #ifndef D2_DEFINED_D2LevelPlayerCountArgStrc
 #define D2_DEFINED_D2LevelPlayerCountArgStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2LevelPlayerCountArgStrc {
-    /* 0x00 */ eD2LevelId eLevelId; // Level to count in; compared with DRLGROOM_GetLevelIdFromRoom of each unit's room
+    /* 0x00 */ eD2LevelId eLevelId; // Level to count in; compared with DrlgRoomGetLevelIdFromRoom of each unit's room
     /* 0x04 */ int32_t nCount; // Incremented by the IterateAllUnits callback for each unit whose room is in eLevelId; IterateAllUnits walks only pUnitList[0], so these are players
 }; __pragma(pack(pop)) D2_PACKED_END
 
@@ -155,8 +155,8 @@ void __fastcall SUNITPROXY_AllocNpcControl(::SGAMEDATA * pGame);
 // @sourcefile .\UNIT\sunitproxy.cpp
 void __fastcall FreeNpcControl(::SGAMEDATA * pGame);
 void __fastcall SUNITPROXY_QueueTradeAction(struct D2UnitStrc * pNpcUnit, ::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwTradeParam, uint32_t nTradeAction);
-// IterateAllUnits callback: when pUnit has a room (UNITS_GetRoom) whose level
-// (DRLGROOM_GetLevelIdFromRoom) equals pArgs->eLevelId (+0), increments pArgs->nCount (+4).
+// IterateAllUnits callback: when pUnit has a room (UnitGetRoom) whose level
+// (DrlgRoomGetLevelIdFromRoom) equals pArgs->eLevelId (+0), increments pArgs->nCount (+4).
 // IterateAllUnits only walks pGame->pUnitList[0] (players, skipping state 7), so in practice it counts players.
 // Callers IterateNpcIntroUnits and SERVER_InitClassicTowns pass an {eLevelId, nCount} pair from their stack.
 void __fastcall SUNITPROXY_CountPlayerInLevel(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2LevelPlayerCountArgStrc * pArgs);
@@ -181,7 +181,7 @@ void __stdcall SUNITPROXY_BuildNpcItemTables(int32_t nNpcIndex);
 void __stdcall SUNITPROXY_InitAllNpcItemTables();
 // @sourcefile .\UNIT\sunitproxy.cpp
 void __stdcall SUNITPROXY_FreeAllNpcItemTables();
-// Removes a specific player's proxy trade inventory from an NPC's trade list. Looks up the NPC by pProxyUnit->nClassId, then searches the trade-node linked list (unk0x08) for the node matching pPlayerUnit->nUnitGUID. If found, unlinks the node, frees its inventory via SUNITPROXY_FreeInventoryItems + STRUCT_FreeInventory, and returns the memory to pGame->pMemoryPool.
+// Removes a specific player's proxy trade inventory from an NPC's trade list. Looks up the NPC by pProxyUnit->nClassId, then searches the trade-node linked list (unk0x08) for the node matching pPlayerUnit->nUnitGUID. If found, unlinks the node, frees its inventory via SUNITPROXY_FreeInventoryItems + FreeInventory, and returns the memory to pGame->pMemoryPool.
 // @sourcefile .\UNIT\sunitproxy.cpp
 void __fastcall SUNITPROXY_RemovePlayerProxyInventory(::SGAMEDATA * pGame, struct D2UnitStrc * pProxyUnit, struct D2UnitStrc * pPlayerUnit);
 // Refreshes all NPC proxies that belong to act nAct. When bResult==0 and 240 s have elapsed since last update, marks the proxy dirty. When bResult!=0, verifies the backing live monster still exists with the correct class; if not, resets the proxy inventory; if yes and no AI-counted monsters remain, resets via SUNITPROXY_ResetNpcProxy; otherwise marks proxy dirty. Iterates pGame->pNpcControl->pNpc using GetTickCount for time checks.

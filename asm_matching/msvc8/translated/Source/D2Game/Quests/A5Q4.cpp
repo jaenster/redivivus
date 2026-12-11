@@ -119,7 +119,7 @@ static bool __stdcall Q34_SpawnNihlathakPortal(D2QuestDataStrc * pQuestData, D2U
     eD2LevelId eLevel = LEVEL_NihlathaksTemple;
     nPosY += 5;
     nPosX += 10;
-    BVar1 = SKILLS::SkillsServer::SERVER_SpawnPortal(pQuestData->pGame, nullptr, D2Common::Units::UNITS_GetRoom(pUnit), nPosX, nPosY, eLevel, ppPortal, nClassId, BVar1);
+    BVar1 = SKILLS::SkillsServer::SERVER_SpawnPortal(pQuestData->pGame, nullptr, D2Common::Units::UnitGetRoom(pUnit), nPosX, nPosY, eLevel, ppPortal, nClassId, BVar1);
     if (BVar1) {
       pQuestSpecificData->bPortalSpawned = 1;
       pQuestSpecificData->bNotifiedCompletion = 0;
@@ -343,7 +343,7 @@ BOOL __fastcall Q34_CheckNearNihlathak(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     uint32_t nAdjacentRoomCount;
     D2UnitDataPlayerStrc* pA5Q4Data = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pA5Q4Data->pQuestRecord[pGame->nDifficulty];
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -365,7 +365,7 @@ BOOL __fastcall Q34_CheckNearNihlathak(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       bIsNearNihlathak = '\x01';
     } else {
       uint32_t nAdjacentIdx;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
       for (nAdjacentIdx = 0; nAdjacentIdx < nAdjacentRoomCount; nAdjacentIdx++) {
         if (ppAdjacentRooms[nAdjacentIdx] == (D2RoomStrc*)pBetrayalQuest->pRoomTarget) {
           bIsNearNihlathak = '\x01';
@@ -427,12 +427,12 @@ void __fastcall Q34_SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * 
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevel == LEVEL_None) {
       return;
     }
@@ -536,7 +536,7 @@ void __fastcall Q34_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
       return;
     }
 
-    D2RoomStrc* pDVar2 = D2Common::Units::UNITS_GetRoom(pQuestArgs->pTarget);
+    D2RoomStrc* pDVar2 = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
     if (!pDVar2) {
       return;
     }
@@ -759,8 +759,8 @@ void __fastcall Q34_NpcSpawnPortalInAct5(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
     if (eActNo != ACT_V) {
       return;
@@ -790,7 +790,7 @@ void __fastcall Q34_NpcSpawnPortalInAct5(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     eLevelId = LEVEL_NihlathaksTemple;
     int nPortalY = nUnitPosY + 5;
     nUnitPosX += 10;
-    bIgnoreSpawnLocation = SKILLS::SkillsServer::SERVER_SpawnPortal(pGame, nullptr, D2Common::Units::UNITS_GetRoom(pUnit), nUnitPosX, nPortalY, eLevelId, ppPortalOut, nClassId, bIgnoreSpawnLocation);
+    bIgnoreSpawnLocation = SKILLS::SkillsServer::SERVER_SpawnPortal(pGame, nullptr, D2Common::Units::UnitGetRoom(pUnit), nUnitPosX, nPortalY, eLevelId, ppPortalOut, nClassId, bIgnoreSpawnLocation);
     if (!bIgnoreSpawnLocation) {
       return;
     }

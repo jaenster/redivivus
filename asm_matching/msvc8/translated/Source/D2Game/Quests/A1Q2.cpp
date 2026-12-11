@@ -254,7 +254,7 @@ void __fastcall Q02_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2
 // A1Q2 reward-eligibility setter (Sisters' Burial Grounds), iterated over players
 // when Blood Raven dies. For each player, checks proximity to where Blood Raven
 // was killed: the player's room == Blood Raven's room, OR a directly adjacent
-// room (DRLGROOM_GetAdjacentRoomsList). If the player is near AND has not already
+// room (DrlgRoomGetAdjacentRoomsList). If the player is near AND has not already
 // Completed or RewardAwaits, marks JustCompleted + RewardAwaits in their
 // QuestRecord -- this is what makes the reward (rogue merc) claimable from Kashya.
 // Looks up Blood Raven via nBloodRavenGUID stashed by Q02_Callback_08.
@@ -270,7 +270,7 @@ BOOL __fastcall Q02_SetRewardForNearbyPlayers(::SGAMEDATA * pGame, D2UnitStrc * 
     int bIsNearBloodRaven;
     D2BitBufferStrc* pBitBuffer;
     D2UnitStrc* pUnitLocal = pUnit;
-    D2RoomStrc* pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_SistersBurialGrounds);
     if (!pQuestData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x133);
@@ -279,19 +279,19 @@ BOOL __fastcall Q02_SetRewardForNearbyPlayers(::SGAMEDATA * pGame, D2UnitStrc * 
     if (pQuestData->pQuestSpecificData.pA1Q2->bRewardGiven) {
       D2UnitStrc* pBloodRaven;
       pBloodRaven = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pQuestData->pQuestSpecificData.pA1Q2->nBloodRavenGUID);
-      pBloodRavenRoom = D2Common::Units::UNITS_GetRoom(pBloodRaven);
+      pBloodRavenRoom = D2Common::Units::UnitGetRoom(pBloodRaven);
       if (pUnitRoom) {
         bIsNearBloodRaven = 0;
         if (pUnitRoom == pBloodRavenRoom) {
           bIsNearBloodRaven = 1;
         } else {
-          pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnitLocal);
+          pUnitRoom = D2Common::Units::UnitGetRoom(pUnitLocal);
           if (!pUnitRoom) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14e);
             exit(-1);
           }
 
-          D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pUnitRoom, &pAdjacentRooms, (int*)&nAdjacentRoomCount);
+          D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pUnitRoom, &pAdjacentRooms, (int*)&nAdjacentRoomCount);
           for (nRoomIdx = 0; nRoomIdx < nAdjacentRoomCount; nRoomIdx++) {
             if (pAdjacentRooms[nRoomIdx] == pBloodRavenRoom) {
               bIsNearBloodRaven = 1;
@@ -334,12 +334,12 @@ void __fastcall fpExecuteOnUnitFunction(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevel == LEVEL_None) {
       return;
     }

@@ -40,7 +40,7 @@ typedef int (__fastcall *fpMissileSrvDoFuncData)(D2UnitStrc * pUnit, void * pCon
 namespace D2Common { namespace Collision {
 
 // 1.14d mac: 00135c70
-static void __stdcall TileLibrary_AddCollision(uint32_t nY, uint32_t nX, D2TileLibraryEntryStrc * pTileLibraryEntry, D2RoomCollisionGridStrc * pCollisionMap) {
+static void __stdcall sTileLibraryAddCollision(uint32_t nY, uint32_t nX, D2TileLibraryEntryStrc * pTileLibraryEntry, D2RoomCollisionGridStrc * pCollisionMap) {
     if (!pCollisionMap || !pCollisionMap->pMapStart) {
       return;
     }
@@ -63,7 +63,7 @@ static void __stdcall TileLibrary_AddCollision(uint32_t nY, uint32_t nX, D2TileL
     }
 }
 
-static void __stdcall TileLibrary_RemoveCollision(uint32_t nY, uint32_t nX, D2TileLibraryEntryStrc * pTileLibraryEntry, D2RoomCollisionGridStrc * pCollisionMap) {
+static void __stdcall sTileLibraryRemoveCollision(uint32_t nY, uint32_t nX, D2TileLibraryEntryStrc * pTileLibraryEntry, D2RoomCollisionGridStrc * pCollisionMap) {
     if (!pCollisionMap || !pCollisionMap->pMapStart) {
       return;
     }
@@ -86,7 +86,7 @@ static void __stdcall TileLibrary_RemoveCollision(uint32_t nY, uint32_t nX, D2Ti
     }
 }
 
-static void __stdcall TileLibrary_SetCollision(D2TileLibraryEntryStrc * pTileLibraryEntry, int32_t nX, int32_t nY, D2RoomCollisionGridStrc * pCollisionMap) {
+static void __stdcall sTileLibrarySetCollision(D2TileLibraryEntryStrc * pTileLibraryEntry, int32_t nX, int32_t nY, D2RoomCollisionGridStrc * pCollisionMap) {
     if (!pCollisionMap || !pCollisionMap->pMapStart) {
       return;
     }
@@ -109,7 +109,7 @@ static void __stdcall TileLibrary_SetCollision(D2TileLibraryEntryStrc * pTileLib
     }
 }
 
-static void __stdcall AddCollisionFlagToCoords(int32_t nY, int32_t nX, D2RoomCollisionGridStrc * pCollisionMap, eCollisionFlags eCollisionFlag) {
+static void __stdcall sAddCollisionFlagToCoords(int32_t nY, int32_t nX, D2RoomCollisionGridStrc * pCollisionMap, eCollisionFlags eCollisionFlag) {
     if (!pCollisionMap || !pCollisionMap->pMapStart) {
       return;
     }
@@ -130,7 +130,7 @@ static void __stdcall AddCollisionFlagToCoords(int32_t nY, int32_t nX, D2RoomCol
 }
 
 // Stamps collision flags from a tile library array (pTileData, nTilesSize tiles) into pCollisionMap for tiles that fall inside the room bounds. Derives eCollisionFlags from per-tile nFlags bits (COLLIDE_ALTERNATE_FLOOR / BLOCK_PLAYER / WALL). bReplace selects between AddCollision and SetCollision (overwrite vs. OR). Called during room collision grid build.
-static void __stdcall TileLibrary_SetupCollision(D2DrlgTileDataStrc * pTileData, int32_t nTilesSize, D2RoomCollisionGridStrc * pCollisionMap, D2RoomCollisionGridStrc * pCollisionMapCurrent, BOOL bReplace) {
+static void __stdcall sTileLibraryInitCollision(D2DrlgTileDataStrc * pTileData, int32_t nTilesSize, D2RoomCollisionGridStrc * pCollisionMap, D2RoomCollisionGridStrc * pCollisionMapCurrent, BOOL bReplace) {
     for (int nTile = 0; nTile < nTilesSize; nTile++) {
       int nWorldX = pTileData[nTile].nPosX + pCollisionMapCurrent->sCoords.sTileRect.left;
       int nWorldY = pTileData[nTile].nPosY + pCollisionMapCurrent->sCoords.sTileRect.top;
@@ -139,9 +139,9 @@ static void __stdcall TileLibrary_SetupCollision(D2DrlgTileDataStrc * pTileData,
         int nRelX = nWorldX - pCollisionMap->sCoords.dwXStart;
         int nRelY = nWorldY - pCollisionMap->sCoords.dwYStart;
         if (bReplace) {
-          TileLibrary_SetCollision(pTileData[nTile].pTileLibraryEntry, nRelX, nRelY, pCollisionMap);
+          sTileLibrarySetCollision(pTileData[nTile].pTileLibraryEntry, nRelX, nRelY, pCollisionMap);
         } else {
-          TileLibrary_AddCollision(nRelX, nRelY, pTileData[nTile].pTileLibraryEntry, pCollisionMap);
+          sTileLibraryAddCollision(nRelX, nRelY, pTileData[nTile].pTileLibraryEntry, pCollisionMap);
         }
 
         int nCollisionFlags = COLBIT_NONE;
@@ -155,19 +155,19 @@ static void __stdcall TileLibrary_SetupCollision(D2DrlgTileDataStrc * pTileData,
           nCollisionFlags |= COLBIT_MISSILE_BARRIER;
         }
         if (nCollisionFlags) {
-          AddCollisionFlagToCoords(nRelX, nRelY, pCollisionMap, (eCollisionFlags)nCollisionFlags);
+          sAddCollisionFlagToCoords(nRelX, nRelY, pCollisionMap, (eCollisionFlags)nCollisionFlags);
         }
       }
     }
 }
 
 // 1.14d mac: 00135a68
-void __fastcall TileLibrary_UpdateCollision(D2RoomStrc * pRoom, D2DrlgTileDataStrc * pTileData, D2TileLibraryEntryStrc * pTileLibraryEntry) {
+void __fastcall TileLibraryUpdateCollision(D2RoomStrc * pRoom, D2DrlgTileDataStrc * pTileData, D2TileLibraryEntryStrc * pTileLibraryEntry) {
     if (!pRoom) {
       return;
     }
 
-    D2RoomCollisionGridStrc* pCollision = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom);
+    D2RoomCollisionGridStrc* pCollision = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom);
     if (!pCollision) {
       return;
     }
@@ -175,27 +175,27 @@ void __fastcall TileLibrary_UpdateCollision(D2RoomStrc * pRoom, D2DrlgTileDataSt
     int32_t nWorldX = pCollision->sCoords.sTileRect.left + pTileData->nPosX;
     int32_t nWorldY = pCollision->sCoords.sTileRect.top + pTileData->nPosY;
     Drlg::Transform::CoordsRoomToWorld(&nWorldX, &nWorldY);
-    D2RoomStrc* pBetterRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nWorldX, nWorldY);
+    D2RoomStrc* pBetterRoom = DungeonFindRoomGame(pRoom, nWorldX, nWorldY);
     if (!pBetterRoom) {
       return;
     }
 
-    pCollision = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pBetterRoom);
+    pCollision = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom);
     if (!pCollision) {
       return;
     }
 
     uint32_t nY = nWorldX - pCollision->sCoords.dwXStart;
     uint32_t nX = nWorldY - pCollision->sCoords.dwYStart;
-    TileLibrary_RemoveCollision(nY, nX, pTileData->pTileLibraryEntry, pCollision);
+    sTileLibraryRemoveCollision(nY, nX, pTileData->pTileLibraryEntry, pCollision);
     if (!pTileLibraryEntry) {
       return;
     }
 
-    TileLibrary_AddCollision(nY, nX, pTileLibraryEntry, pCollision);
+    sTileLibraryAddCollision(nY, nX, pTileLibraryEntry, pCollision);
 }
 
-// Allocates and populates the collision grid (D2RoomCollisionGridStrc) for pRoom from the server memory pool. Copies room coordinates into the grid header, zeroes the map, then calls TileLibrary_SetupCollision for floor, wall, and roof tile layers of each adjacent room. Side effect: sets the collision grid pointer in pRoom via DRLGROOM_SetCollisionGridInRoom.
+// Allocates and populates the collision grid (D2RoomCollisionGridStrc) for pRoom from the server memory pool. Copies room coordinates into the grid header, zeroes the map, then calls sTileLibraryInitCollision for floor, wall, and roof tile layers of each adjacent room. Side effect: sets the collision grid pointer in pRoom via DrlgRoomSetCollisionGridInRoom.
 // @sourcefile .\COLLISN\Collisn.cpp
 // 1.14d mac: 00135d4e
 void __fastcall AllocRoomCollisionGrid(D2PoolManagerStrc * pMemPool, D2RoomStrc * pRoom) {
@@ -210,26 +210,26 @@ void __fastcall AllocRoomCollisionGrid(D2PoolManagerStrc * pMemPool, D2RoomStrc 
     }
 
     D2RoomStrc* pRoomSaved = pRoom;
-    DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
+    DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
     int nRoomCoordsCount = sRoomCoords.dwXSize * sRoomCoords.dwYSize;
     D2RoomCollisionGridStrc* pCollisionMapNew = (D2RoomCollisionGridStrc*)D2_ALLOC_POOL_AT(pMemPool, (nRoomCoordsCount + offsetof(D2RoomCollisionGridStrc, aMap) / sizeof(eCollisionFlags) + sRoomCoords.dwYSize * 2) * sizeof(eCollisionFlags), ".\\COLLISN\\Collisn.cpp", 0x185);
     D2RoomStrc* pRoomAdj = pRoomSaved;
     D2DrlgRoomCoordsStrc* pCoordsIter = &sRoomCoords;
     int* pCollisionMapWriter = (int*)pCollisionMapNew;
     memcpy(pCollisionMapWriter, pCoordsIter, sizeof(D2DrlgRoomCoordsStrc));
-    DUNGEON::Dungeon::DRLGROOM_SetCollisionGridInRoom(pRoomSaved, pCollisionMapNew);
+    DUNGEON::Dungeon::DrlgRoomSetCollisionGridInRoom(pRoomSaved, pCollisionMapNew);
     pCollisionMapNew->pMapStart = pCollisionMapNew->aMap;
     memset(pCollisionMapNew->aMap, 0, nRoomCoordsCount * sizeof(eCollisionFlags));
-    DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoomAdj, &pRoomsNear, &nAdjacentRoomsCount);
+    DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoomAdj, &pRoomsNear, &nAdjacentRoomsCount);
     for (nRoomsNearIndex = 0; nRoomsNearIndex < nAdjacentRoomsCount; nRoomsNearIndex++) {
       D2RoomCollisionGridStrc* pCollisionMapCurrent;
-      pCollisionMapCurrent = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoomsNear[nRoomsNearIndex]);
-      pTileData = DUNGEON::Dungeon::DRLGROOM_GetFloorTilesFromRoom(pRoomsNear[nRoomsNearIndex], &nTilesSize);
-      TileLibrary_SetupCollision(pTileData, nTilesSize, pCollisionMapNew, pCollisionMapCurrent, 0);
-      pTileData = DUNGEON::Dungeon::DRLGROOM_GetWallTilesFromRoom(pRoomsNear[nRoomsNearIndex], &nTilesSize);
-      TileLibrary_SetupCollision(pTileData, nTilesSize, pCollisionMapNew, pCollisionMapCurrent, 0);
-      pTileData = DUNGEON::Dungeon::DRLGROOM_GetRoofTilesFromRoom(pRoomsNear[nRoomsNearIndex], &nTilesSize);
-      TileLibrary_SetupCollision(pTileData, nTilesSize, pCollisionMapNew, pCollisionMapCurrent, 0);
+      pCollisionMapCurrent = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoomsNear[nRoomsNearIndex]);
+      pTileData = DUNGEON::Dungeon::DrlgRoomGetFloorTilesFromRoom(pRoomsNear[nRoomsNearIndex], &nTilesSize);
+      sTileLibraryInitCollision(pTileData, nTilesSize, pCollisionMapNew, pCollisionMapCurrent, 0);
+      pTileData = DUNGEON::Dungeon::DrlgRoomGetWallTilesFromRoom(pRoomsNear[nRoomsNearIndex], &nTilesSize);
+      sTileLibraryInitCollision(pTileData, nTilesSize, pCollisionMapNew, pCollisionMapCurrent, 0);
+      pTileData = DUNGEON::Dungeon::DrlgRoomGetRoofTilesFromRoom(pRoomsNear[nRoomsNearIndex], &nTilesSize);
+      sTileLibraryInitCollision(pTileData, nTilesSize, pCollisionMapNew, pCollisionMapCurrent, 0);
     }
 }
 
@@ -240,23 +240,23 @@ void __fastcall FreeRoomCollisionGrid(D2PoolManagerStrc * pMemory, D2RoomStrc * 
       return;
     }
 
-    D2RoomCollisionGridStrc* pDrlgRoomCollsionMap = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom);
+    D2RoomCollisionGridStrc* pDrlgRoomCollsionMap = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom);
     if (!pDrlgRoomCollsionMap) {
       return;
     }
 
     D2_FREE_POOL_AT(pMemory, pDrlgRoomCollsionMap, ".\\COLLISN\\Collisn.cpp", 0x1c1);
-    DUNGEON::Dungeon::DRLGROOM_SetCollisionGridInRoom(pRoom, nullptr);
+    DUNGEON::Dungeon::DrlgRoomSetCollisionGridInRoom(pRoom, nullptr);
 }
 
 // 1.14d mac: 001360df
-static D2_INLINE eCollisionFlags __stdcall COLLISN_CheckCellMask_RegArgs(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
-    D2RoomStrc* pBetterRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+static D2_INLINE eCollisionFlags __stdcall sCollisnCheckCellMaskRegArgs(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
+    D2RoomStrc* pBetterRoom = DungeonFindRoomGame(pRoom, nX, nY);
     if (!pBetterRoom) {
       return COLLISION_INVALID;
     }
 
-    D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pBetterRoom);
+    D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom);
     if (pCollisionMap && pCollisionMap->pMapStart) {
       return pCollisionMap->pMapStart[(nY - pCollisionMap->sCoords.dwYStart) * pCollisionMap->sCoords.dwXSize - pCollisionMap->sCoords.dwXStart + nX] & (eCollisionFlags)eCollisionFlag;
     }
@@ -265,13 +265,13 @@ static D2_INLINE eCollisionFlags __stdcall COLLISN_CheckCellMask_RegArgs(D2RoomS
 }
 
 // 1.14d mac: 001362bf
-static void __stdcall RemoveCollision_Vector1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
-    D2RoomStrc* pNearbyRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+static void __stdcall sRemoveCollisionVector1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
+    D2RoomStrc* pNearbyRoom = DungeonFindRoomGame(pRoom, nX, nY);
     if (!pNearbyRoom) {
       return;
     }
 
-    D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pNearbyRoom);
+    D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pNearbyRoom);
     if (!(pCollisionMap && pCollisionMap->pMapStart)) {
       return;
     }
@@ -281,13 +281,13 @@ static void __stdcall RemoveCollision_Vector1(D2RoomStrc * pRoom, int32_t nX, in
 }
 
 // 1.14d mac: 001361d7
-static void __stdcall AddCollision_Vector1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
-    D2RoomStrc* pNearbyRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+static void __stdcall sAddCollisionVector1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
+    D2RoomStrc* pNearbyRoom = DungeonFindRoomGame(pRoom, nX, nY);
     if (!pNearbyRoom) {
       return;
     }
 
-    D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pNearbyRoom);
+    D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pNearbyRoom);
     if (!(pCollisionMap && pCollisionMap->pMapStart)) {
       return;
     }
@@ -299,9 +299,9 @@ static void __stdcall AddCollision_Vector1(D2RoomStrc * pRoom, int32_t nX, int32
 // The masked collision cell at (nX,nY), COLLISION_INVALID without a room or grid. Inlined by its
 // callers: the mask is taken in 16 bits and widened on return.
 static inline eCollisionFlags COLLISN_GetCellMaskInline(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
-    D2RoomStrc* pBetterRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+    D2RoomStrc* pBetterRoom = DungeonFindRoomGame(pRoom, nX, nY);
     if (pBetterRoom) {
-      D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pBetterRoom);
+      D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom);
       if (pCollisionMap && pCollisionMap->pMapStart) {
         return pCollisionMap->pMapStart[(nY - pCollisionMap->sCoords.dwYStart) * pCollisionMap->sCoords.dwXSize - pCollisionMap->sCoords.dwXStart + nX] & eCollisionFlag;
       }
@@ -310,17 +310,17 @@ static inline eCollisionFlags COLLISN_GetCellMaskInline(D2RoomStrc * pRoom, int3
     return COLLISION_INVALID;
 }
 
-eCollisionFlags __stdcall CheckCollision_BlockPlayerMissile(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
+eCollisionFlags __stdcall CheckCollisionBlockPlayerMissile(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
     return COLLISN_GetCellMaskInline(pRoom, nX, nY, eCollisionFlag);
 }
 
 void __stdcall AddCollision(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
-    D2RoomStrc* pNearbyRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+    D2RoomStrc* pNearbyRoom = DungeonFindRoomGame(pRoom, nX, nY);
     if (!pNearbyRoom) {
       return;
     }
 
-    D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pNearbyRoom);
+    D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pNearbyRoom);
     if (!(pCollisionMap && pCollisionMap->pMapStart)) {
       return;
     }
@@ -330,12 +330,12 @@ void __stdcall AddCollision(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisi
 }
 
 void __stdcall RemoveCollision(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
-    D2RoomStrc* pNearbyRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+    D2RoomStrc* pNearbyRoom = DungeonFindRoomGame(pRoom, nX, nY);
     if (!pNearbyRoom) {
       return;
     }
 
-    D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pNearbyRoom);
+    D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pNearbyRoom);
     if (!(pCollisionMap && pCollisionMap->pMapStart)) {
       return;
     }
@@ -345,7 +345,7 @@ void __stdcall RemoveCollision(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32
 }
 
 // 1.14d mac: 00138f48
-static eCollisionFlags __stdcall CollisionGrid_CheckCollision_BoundingBox(D2RoomCollisionGridStrc * pCollisionMap, D2BoundingBoxStrc * pBoundingBox, eCollisionFlags eCollisionFlag) {
+static eCollisionFlags __stdcall sCheckCollisionBoundingBox(D2RoomCollisionGridStrc * pCollisionMap, D2BoundingBoxStrc * pBoundingBox, eCollisionFlags eCollisionFlag) {
     eCollisionFlags eResult = COLBIT_NONE;
     int nEndY = pBoundingBox->nTop - pCollisionMap->sCoords.dwYStart;
     int nBeginY = pBoundingBox->nBottom - pCollisionMap->sCoords.dwYStart;
@@ -367,7 +367,7 @@ static eCollisionFlags __stdcall CollisionGrid_CheckCollision_BoundingBox(D2Room
     return eResult;
 }
 
-static void __stdcall CollisionGrid_RemoveCollision_BoundingBox(D2RoomCollisionGridStrc * pCollisionMap, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
+static void __stdcall sRemoveCollisionBoundingBox(D2RoomCollisionGridStrc * pCollisionMap, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
     int nEndY = pBoundingBox->nTop - pCollisionMap->sCoords.dwYStart;
     int nBeginY = pBoundingBox->nBottom - pCollisionMap->sCoords.dwYStart;
     int nEndX = pBoundingBox->nRight - pCollisionMap->sCoords.dwXStart;
@@ -387,7 +387,7 @@ static void __stdcall CollisionGrid_RemoveCollision_BoundingBox(D2RoomCollisionG
     }
 }
 
-static void __stdcall CollisionGrid_AddCollision_BoundingBox(D2RoomCollisionGridStrc * pCollisionMap, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
+static void __stdcall sAddCollisionBoundingBox(D2RoomCollisionGridStrc * pCollisionMap, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
     int nEndY = pBoundingBox->nTop - pCollisionMap->sCoords.dwYStart;
     int nBeginY = pBoundingBox->nBottom - pCollisionMap->sCoords.dwYStart;
     int nEndX = pBoundingBox->nRight - pCollisionMap->sCoords.dwXStart;
@@ -408,12 +408,12 @@ static void __stdcall CollisionGrid_AddCollision_BoundingBox(D2RoomCollisionGrid
 
 // Clips pBoundingBoxes to the collision grid bounds of pRoom, writing up to 3 sub-boxes into pBoundingBox[]. Returns the count of output boxes (0 on invalid/no-grid, 1–3 when the box spans grid edges in X and/or Y). Used to split a large bounding box across room boundaries before collision checks.
 // 1.14d mac: 00138d47
-static int32_t __stdcall BoundnigBox_AdaptBoundingBoxToGrid(D2RoomStrc * pRoom, D2BoundingBoxStrc * pBoundingBox, D2BoundingBoxStrc * pBoundingBoxes) {
+static int32_t __stdcall sBoundnigBoxAdaptBoundingBoxToGrid(D2RoomStrc * pRoom, D2BoundingBoxStrc * pBoundingBox, D2BoundingBoxStrc * pBoundingBoxes) {
     if (pBoundingBoxes->nBottom > pBoundingBoxes->nTop || pBoundingBoxes->nLeft > pBoundingBoxes->nRight) {
       return 0;
     }
 
-    D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom);
+    D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom);
     if (!pCollisionMap) {
       return 0;
     }
@@ -445,34 +445,34 @@ static int32_t __stdcall BoundnigBox_AdaptBoundingBoxToGrid(D2RoomStrc * pRoom, 
     return nBoxes;
 }
 
-// The two stack locals at -0x38 and -0x28 are ONE D2BoundingBoxStrc[3]. BoundnigBox_AdaptBoundingBoxToGrid (0064cdf0) writes up to 3 sub-boxes through the pointer it is handed and the loop here walks elements 1..n-1 from it; naming only the first two elements made the callee's third write land on whatever local the compiler put next, which smashed pCollisionGrid with a tile coordinate.
+// The two stack locals at -0x38 and -0x28 are ONE D2BoundingBoxStrc[3]. sBoundnigBoxAdaptBoundingBoxToGrid (0064cdf0) writes up to 3 sub-boxes through the pointer it is handed and the loop here walks elements 1..n-1 from it; naming only the first two elements made the callee's third write land on whatever local the compiler put next, which smashed pCollisionGrid with a tile coordinate.
 // 1.14d mac: 001363f6
-int16_t __fastcall CheckCollision_BoundingBox(D2RoomStrc * pRoom, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
+int16_t __fastcall CheckCollisionBoundingBox(D2RoomStrc * pRoom, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
     D2BoundingBoxStrc* pBoundingBox_00;
     int nBboxRemaining;
     D2BoundingBoxStrc aBboxSplit[3];
-    D2RoomStrc* pRoom_00 = DRLGROOM_FindBetterNearbyRoom(pRoom, pBoundingBox->nLeft, pBoundingBox->nBottom);
+    D2RoomStrc* pRoom_00 = DungeonFindRoomGame(pRoom, pBoundingBox->nLeft, pBoundingBox->nBottom);
     if (!pRoom_00) {
       return 0x27;
     }
 
-    D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom_00);
+    D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom_00);
     if (!pCollisionGrid) {
       return 0x27;
     }
 
-    int32_t nBboxCount = BoundnigBox_AdaptBoundingBoxToGrid(pRoom_00, aBboxSplit, pBoundingBox);
+    int32_t nBboxCount = sBoundnigBoxAdaptBoundingBoxToGrid(pRoom_00, aBboxSplit, pBoundingBox);
     if (nBboxCount <= 0) {
       return 0x27;
     }
 
-    short int eCollisionAccum = CollisionGrid_CheckCollision_BoundingBox(pCollisionGrid, aBboxSplit, (eCollisionFlags)eCollisionFlag);
+    short int eCollisionAccum = sCheckCollisionBoundingBox(pCollisionGrid, aBboxSplit, (eCollisionFlags)eCollisionFlag);
     if (nBboxCount > 1) {
       uint16_t eCollisionResult;
       pBoundingBox_00 = &aBboxSplit[1];
       nBboxRemaining = nBboxCount - 1;
       do {
-        eCollisionResult = CheckCollision_BoundingBox(pRoom_00, pBoundingBox_00, eCollisionFlag);
+        eCollisionResult = CheckCollisionBoundingBox(pRoom_00, pBoundingBox_00, eCollisionFlag);
         eCollisionAccum |= eCollisionResult;
         pBoundingBox_00++;
         nBboxRemaining--;
@@ -482,33 +482,33 @@ int16_t __fastcall CheckCollision_BoundingBox(D2RoomStrc * pRoom, D2BoundingBoxS
     return eCollisionAccum;
 }
 
-// Tests whether any cell within pBoundingBox has eCollisionFlag set in the nearby room's collision grid. Resolves the best containing room, splits the box with BoundnigBox_AdaptBoundingBoxToGrid, and recurses for overflow sub-boxes. Returns COLLIDE_NONE if all cells pass, COLLIDE_BLOCK_PLAYER if any cell is blocked or no grid is found.
-// The stack locals at -0x38 and -0x28 are ONE D2BoundingBoxStrc[3], the same frame group as CheckCollision_BoundingBox (0064ceb0). BoundnigBox_AdaptBoundingBoxToGrid writes up to 3 sub-boxes through the pointer it is handed; naming them separately lets a write land on an unrelated local.
+// Tests whether any cell within pBoundingBox has eCollisionFlag set in the nearby room's collision grid. Resolves the best containing room, splits the box with sBoundnigBoxAdaptBoundingBoxToGrid, and recurses for overflow sub-boxes. Returns COLLIDE_NONE if all cells pass, COLLIDE_BLOCK_PLAYER if any cell is blocked or no grid is found.
+// The stack locals at -0x38 and -0x28 are ONE D2BoundingBoxStrc[3], the same frame group as CheckCollisionBoundingBox (0064ceb0). sBoundnigBoxAdaptBoundingBoxToGrid writes up to 3 sub-boxes through the pointer it is handed; naming them separately lets a write land on an unrelated local.
 // 1.14d mac: 00138e08
-int32_t __fastcall CheckCollision_BlockPlayer_BoundingBox(D2RoomStrc * pRoom, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
+int32_t __fastcall CheckCollisionBlockPlayerBoundingBox(D2RoomStrc * pRoom, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
     D2BoundingBoxStrc aBboxSplit[3];
-    D2RoomStrc* pBetterRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, pBoundingBox->nLeft, pBoundingBox->nBottom);
+    D2RoomStrc* pBetterRoom = DungeonFindRoomGame(pRoom, pBoundingBox->nLeft, pBoundingBox->nBottom);
     if (!pBetterRoom) {
       return 1;
     }
 
-    D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pBetterRoom);
+    D2RoomCollisionGridStrc* pCollisionMap = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom);
     if (!pCollisionMap) {
       return 1;
     }
 
-    int32_t nBboxCount = BoundnigBox_AdaptBoundingBoxToGrid(pBetterRoom, aBboxSplit, pBoundingBox);
+    int32_t nBboxCount = sBoundnigBoxAdaptBoundingBoxToGrid(pBetterRoom, aBboxSplit, pBoundingBox);
     if (nBboxCount <= 0) {
       return 1;
     }
 
-    eCollisionFlags eCheckResult = CollisionGrid_CheckCollision_BoundingBox(pCollisionMap, aBboxSplit, (eCollisionFlags)eCollisionFlag);
+    eCollisionFlags eCheckResult = sCheckCollisionBoundingBox(pCollisionMap, aBboxSplit, (eCollisionFlags)eCollisionFlag);
     if (eCheckResult != COLBIT_NONE) {
       return 1;
     }
 
     for (int nBboxIndex = 1; nBboxIndex < nBboxCount; nBboxIndex++) {
-      if (CheckCollision_BlockPlayer_BoundingBox(pBetterRoom, &aBboxSplit[nBboxIndex], eCollisionFlag)) {
+      if (CheckCollisionBlockPlayerBoundingBox(pBetterRoom, &aBboxSplit[nBboxIndex], eCollisionFlag)) {
         return 1;
       }
     }
@@ -517,51 +517,51 @@ int32_t __fastcall CheckCollision_BlockPlayer_BoundingBox(D2RoomStrc * pRoom, D2
 }
 
 // 1.14d mac: 00137485
-void __fastcall RemoveCollision_BoundingBox(D2RoomStrc * pRoom, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
+void __fastcall RemoveCollisionBoundingBox(D2RoomStrc * pRoom, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
     D2BoundingBoxStrc aBboxSplit[3];
     D2RoomCollisionGridStrc* pCollisionMap;
-    D2RoomStrc* pNewRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, pBoundingBox->nLeft, pBoundingBox->nBottom);
+    D2RoomStrc* pNewRoom = DungeonFindRoomGame(pRoom, pBoundingBox->nLeft, pBoundingBox->nBottom);
     if (!pNewRoom) {
       return;
     }
 
-    D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pNewRoom);
+    D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pNewRoom);
     if (!pCollisionGrid) {
       return;
     }
 
-    int nBboxCount = BoundnigBox_AdaptBoundingBoxToGrid(pNewRoom, aBboxSplit, pBoundingBox);
+    int nBboxCount = sBoundnigBoxAdaptBoundingBoxToGrid(pNewRoom, aBboxSplit, pBoundingBox);
     if (nBboxCount <= 0) {
       return;
     }
 
-    CollisionGrid_RemoveCollision_BoundingBox(pCollisionGrid, aBboxSplit, eCollisionFlag);
+    sRemoveCollisionBoundingBox(pCollisionGrid, aBboxSplit, eCollisionFlag);
     for (int i = 1; i < nBboxCount; i++) {
-      RemoveCollision_BoundingBox(pNewRoom, &aBboxSplit[i], eCollisionFlag);
+      RemoveCollisionBoundingBox(pNewRoom, &aBboxSplit[i], eCollisionFlag);
     }
 }
 
 // 1.14d mac: 00137686
-void __fastcall AddCollision_BoundingBox(D2RoomStrc * pRoom, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
+void __fastcall AddCollisionBoundingBox(D2RoomStrc * pRoom, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
     D2BoundingBoxStrc aBboxSplit[3];
-    D2RoomStrc* pBetterRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, pBoundingBox->nLeft, pBoundingBox->nBottom);
+    D2RoomStrc* pBetterRoom = DungeonFindRoomGame(pRoom, pBoundingBox->nLeft, pBoundingBox->nBottom);
     if (!pBetterRoom) {
       return;
     }
 
-    D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pBetterRoom);
+    D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom);
     if (!pCollisionGrid) {
       return;
     }
 
-    int32_t nBboxCount = BoundnigBox_AdaptBoundingBoxToGrid(pBetterRoom, aBboxSplit, pBoundingBox);
+    int32_t nBboxCount = sBoundnigBoxAdaptBoundingBoxToGrid(pBetterRoom, aBboxSplit, pBoundingBox);
     if (nBboxCount <= 0) {
       return;
     }
 
-    CollisionGrid_AddCollision_BoundingBox(pCollisionGrid, aBboxSplit, eCollisionFlag);
+    sAddCollisionBoundingBox(pCollisionGrid, aBboxSplit, eCollisionFlag);
     for (int i = 1; i < nBboxCount; i++) {
-      AddCollision_BoundingBox(pBetterRoom, &aBboxSplit[i], eCollisionFlag);
+      AddCollisionBoundingBox(pBetterRoom, &aBboxSplit[i], eCollisionFlag);
     }
 }
 
@@ -578,12 +578,12 @@ static void * keep_0064d0d0 = (0 ? (BoundingBox(*(D2BoundingBoxStrc * *)0, *(int
 
 // ORs the collision flags of the center cell plus its four cardinal neighbours (N/S/E/W) at (nX,nY) in the room collision grid, masked by eCollisionFlag. Handles edge/boundary cases by fetching adjacent-room flags via CheckCollision_BlockPlayerMissile_Internal1 when any neighbour lies outside the current room grid. Returns the combined masked flags, or eCollisionFlag if the room/grid is missing.
 // 1.14d mac: 001365d8
-static eCollisionFlags __stdcall CheckCollision_Cross(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag)
+static eCollisionFlags __stdcall sCheckCollisionCross(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag)
 {
     eCollisionFlags eCollisionMask = (eCollisionFlags)eCollisionFlag;
-    pRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+    pRoom = DungeonFindRoomGame(pRoom, nX, nY);
     if (pRoom) {
-      D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom);
+      D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom);
       if (pCollisionGrid) {
         eCollisionFlags* pMapStart = pCollisionGrid->pMapStart;
         if (pMapStart) {
@@ -612,28 +612,28 @@ static eCollisionFlags __stdcall CheckCollision_Cross(D2RoomStrc * pRoom, int32_
               nResult = (eCollisionMask & (*pCell | pCell[1] | pCell[-1] | pCell[-nStride] | pCell[nStride]));
               break;
             case 1:
-              nResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX - 1, nY, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[1] | pCell[-nStride] | pCell[nStride]));
+              nResult = sCollisnCheckCellMaskRegArgs(pRoom, nX - 1, nY, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[1] | pCell[-nStride] | pCell[nStride]));
               break;
             case 2:
-              nResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY - 1, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[1] | pCell[-1] | pCell[nStride]));
+              nResult = sCollisnCheckCellMaskRegArgs(pRoom, nX, nY - 1, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[1] | pCell[-1] | pCell[nStride]));
               break;
             case 3:
-              nResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX - 1, nY, eCollisionFlag) | COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY - 1, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[1] | pCell[nStride]));
+              nResult = sCollisnCheckCellMaskRegArgs(pRoom, nX - 1, nY, eCollisionFlag) | sCollisnCheckCellMaskRegArgs(pRoom, nX, nY - 1, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[1] | pCell[nStride]));
               break;
             case 4:
-              nResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX + 1, nY, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[-1] | pCell[-nStride] | pCell[nStride]));
+              nResult = sCollisnCheckCellMaskRegArgs(pRoom, nX + 1, nY, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[-1] | pCell[-nStride] | pCell[nStride]));
               break;
             case 6:
-              nResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX + 1, nY, eCollisionFlag) | COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY - 1, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[-1] | pCell[nStride]));
+              nResult = sCollisnCheckCellMaskRegArgs(pRoom, nX + 1, nY, eCollisionFlag) | sCollisnCheckCellMaskRegArgs(pRoom, nX, nY - 1, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[-1] | pCell[nStride]));
               break;
             case 8:
-              nResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY + 1, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[1] | pCell[-1] | pCell[-nStride]));
+              nResult = sCollisnCheckCellMaskRegArgs(pRoom, nX, nY + 1, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[1] | pCell[-1] | pCell[-nStride]));
               break;
             case 9:
-              nResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX - 1, nY, eCollisionFlag) | COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY + 1, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[1] | pCell[-nStride]));
+              nResult = sCollisnCheckCellMaskRegArgs(pRoom, nX - 1, nY, eCollisionFlag) | sCollisnCheckCellMaskRegArgs(pRoom, nX, nY + 1, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[1] | pCell[-nStride]));
               break;
             case 12:
-              nResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX + 1, nY, eCollisionFlag) | COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY + 1, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[-1] | pCell[-nStride]));
+              nResult = sCollisnCheckCellMaskRegArgs(pRoom, nX + 1, nY, eCollisionFlag) | sCollisnCheckCellMaskRegArgs(pRoom, nX, nY + 1, eCollisionFlag) | (eCollisionMask & (*pCell | pCell[-1] | pCell[-nStride]));
               break;
             default:
               nResult = eCollisionMask;
@@ -649,26 +649,26 @@ static eCollisionFlags __stdcall CheckCollision_Cross(D2RoomStrc * pRoom, int32_
 }
 
 // Both early-outs share the epilogue at 0064d48f (MOV EAX,0x27 / POP ESI / POP EBP / RET 4); the success path reaches 0064d488 (MOVZX EAX,AX). The return really is EAX:4, and 0x27 is COLLISION_INVALID - the "no room, no collision grid" answer. Without explicit return storage the decompiler dropped the constant and fabricated a never-assigned local for both early exits.
-static eCollisionFlags __stdcall COLLISN_CheckCellMaskOrBlocked(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
+static eCollisionFlags __stdcall sCollisnCheckCellMaskOrBlocked(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
     return COLLISN_GetCellMaskInline(pRoom, nX, nY, eCollisionFlag);
 }
 
-static eCollisionFlags __stdcall CheckCollision_BoundingBox1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
+static eCollisionFlags __stdcall sCheckCollisionBoundingBox1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
     D2BoundingBoxStrc bbox1x1;
     BoundingBox(&bbox1x1, nX, nY, 3, 3);
-    eCollisionFlags eCollisionResult = CheckCollision_BoundingBox(pRoom, &bbox1x1, eCollisionFlag);
+    eCollisionFlags eCollisionResult = CheckCollisionBoundingBox(pRoom, &bbox1x1, eCollisionFlag);
     return eCollisionResult;
 }
 
-// Tests player collision in a plus/cross pattern (center + 4 orthogonal neighbors) at tile (nX,nY) against eCollisionFlag in the room's collision grid. Resolves the owning room via DRLGROOM_FindBetterNearbyRoom and the grid via DRLGROOM_GetCollisionGridFromRoom; returns COLLIDE_BLOCK_PLAYER if the room/grid is missing. Builds an edge-case mask (cEdgeCase bits) for cells that fall outside the current room's bounds and recurses into the neighbor room via CheckCollision_BlockPlayerMissile_Internal1 for those. Returns COLLIDE_NONE only if all sampled cells are clear, else COLLIDE_BLOCK_PLAYER. Uses custom register args (eCollisionFlag in SI).
+// Tests player collision in a plus/cross pattern (center + 4 orthogonal neighbors) at tile (nX,nY) against eCollisionFlag in the room's collision grid. Resolves the owning room via DungeonFindRoomGame and the grid via DrlgRoomGetCollisionGridFromRoom; returns COLLIDE_BLOCK_PLAYER if the room/grid is missing. Builds an edge-case mask (cEdgeCase bits) for cells that fall outside the current room's bounds and recurses into the neighbor room via CheckCollision_BlockPlayerMissile_Internal1 for those. Returns COLLIDE_NONE only if all sampled cells are clear, else COLLIDE_BLOCK_PLAYER. Uses custom register args (eCollisionFlag in SI).
 // 1.14d mac: 00136a94
-static int32_t __stdcall CheckCollision_BlockPlayer_Cross(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
-    pRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+static int32_t __stdcall sCheckCollisionBlockPlayerCross(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
+    pRoom = DungeonFindRoomGame(pRoom, nX, nY);
     if (!pRoom) {
       return 1;
     }
 
-    D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom);
+    D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom);
     if (!pCollisionGrid || !pCollisionGrid->pMapStart) {
       return 1;
     }
@@ -711,7 +711,7 @@ static int32_t __stdcall CheckCollision_BlockPlayer_Cross(D2RoomStrc * pRoom, in
             || (eCollisionMask & pCell[1])
             || (eCollisionMask & pCell[-nStride])
             || (eCollisionMask & pCell[nStride])
-            || COLLISN_CheckCellMask_RegArgs(pRoom, nX - 1, nY, eCollisionFlag)) {
+            || sCollisnCheckCellMaskRegArgs(pRoom, nX - 1, nY, eCollisionFlag)) {
           nResult = 1;
         } else {
           nResult = 0;
@@ -722,7 +722,7 @@ static int32_t __stdcall CheckCollision_BlockPlayer_Cross(D2RoomStrc * pRoom, in
             || (eCollisionMask & pCell[-1])
             || (eCollisionMask & pCell[1])
             || (eCollisionMask & pCell[nStride])
-            || COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY - 1, eCollisionFlag)) {
+            || sCollisnCheckCellMaskRegArgs(pRoom, nX, nY - 1, eCollisionFlag)) {
           nResult = 1;
         } else {
           nResult = 0;
@@ -732,8 +732,8 @@ static int32_t __stdcall CheckCollision_BlockPlayer_Cross(D2RoomStrc * pRoom, in
         if ((eCollisionMask & *pCell)
             || (eCollisionMask & pCell[1])
             || (eCollisionMask & pCell[nStride])
-            || COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY - 1, eCollisionFlag)
-            || COLLISN_CheckCellMask_RegArgs(pRoom, nX - 1, nY, eCollisionFlag)) {
+            || sCollisnCheckCellMaskRegArgs(pRoom, nX, nY - 1, eCollisionFlag)
+            || sCollisnCheckCellMaskRegArgs(pRoom, nX - 1, nY, eCollisionFlag)) {
           nResult = 1;
         } else {
           nResult = 0;
@@ -744,7 +744,7 @@ static int32_t __stdcall CheckCollision_BlockPlayer_Cross(D2RoomStrc * pRoom, in
             || (eCollisionMask & pCell[-1])
             || (eCollisionMask & pCell[-nStride])
             || (eCollisionMask & pCell[nStride])
-            || COLLISN_CheckCellMask_RegArgs(pRoom, nX + 1, nY, eCollisionFlag)) {
+            || sCollisnCheckCellMaskRegArgs(pRoom, nX + 1, nY, eCollisionFlag)) {
           nResult = 1;
         } else {
           nResult = 0;
@@ -754,8 +754,8 @@ static int32_t __stdcall CheckCollision_BlockPlayer_Cross(D2RoomStrc * pRoom, in
         if ((eCollisionMask & *pCell)
             || (eCollisionMask & pCell[-1])
             || (eCollisionMask & pCell[nStride])
-            || COLLISN_CheckCellMask_RegArgs(pRoom, nX + 1, nY, eCollisionFlag)
-            || COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY - 1, eCollisionFlag)) {
+            || sCollisnCheckCellMaskRegArgs(pRoom, nX + 1, nY, eCollisionFlag)
+            || sCollisnCheckCellMaskRegArgs(pRoom, nX, nY - 1, eCollisionFlag)) {
           nResult = 1;
         } else {
           nResult = 0;
@@ -766,7 +766,7 @@ static int32_t __stdcall CheckCollision_BlockPlayer_Cross(D2RoomStrc * pRoom, in
             || (eCollisionMask & pCell[-1])
             || (eCollisionMask & pCell[1])
             || (eCollisionMask & pCell[-nStride])
-            || COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY + 1, eCollisionFlag)) {
+            || sCollisnCheckCellMaskRegArgs(pRoom, nX, nY + 1, eCollisionFlag)) {
           nResult = 1;
         } else {
           nResult = 0;
@@ -776,8 +776,8 @@ static int32_t __stdcall CheckCollision_BlockPlayer_Cross(D2RoomStrc * pRoom, in
         if ((eCollisionMask & *pCell)
             || (eCollisionMask & pCell[1])
             || (eCollisionMask & pCell[-nStride])
-            || COLLISN_CheckCellMask_RegArgs(pRoom, nX - 1, nY, eCollisionFlag)
-            || COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY + 1, eCollisionFlag)) {
+            || sCollisnCheckCellMaskRegArgs(pRoom, nX - 1, nY, eCollisionFlag)
+            || sCollisnCheckCellMaskRegArgs(pRoom, nX, nY + 1, eCollisionFlag)) {
           nResult = 1;
         } else {
           nResult = 0;
@@ -787,8 +787,8 @@ static int32_t __stdcall CheckCollision_BlockPlayer_Cross(D2RoomStrc * pRoom, in
         if ((eCollisionMask & *pCell)
             || (eCollisionMask & pCell[-1])
             || (eCollisionMask & pCell[-nStride])
-            || COLLISN_CheckCellMask_RegArgs(pRoom, nX + 1, nY, eCollisionFlag)
-            || COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY + 1, eCollisionFlag)) {
+            || sCollisnCheckCellMaskRegArgs(pRoom, nX + 1, nY, eCollisionFlag)
+            || sCollisnCheckCellMaskRegArgs(pRoom, nX, nY + 1, eCollisionFlag)) {
           nResult = 1;
         } else {
           nResult = 0;
@@ -802,48 +802,48 @@ static int32_t __stdcall CheckCollision_BlockPlayer_Cross(D2RoomStrc * pRoom, in
     return nResult;
 }
 
-static int32_t __stdcall CheckCollision_BlockPlayer_BoundingBox1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
+static int32_t __stdcall sCheckCollisionBlockPlayerBoundingBox1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
     D2BoundingBoxStrc bbox1x1;
     BoundingBox(&bbox1x1, nX, nY, 3, 3);
-    int32_t iVar1 = CheckCollision_BlockPlayer_BoundingBox(pRoom, &bbox1x1, eCollisionFlag);
+    int32_t iVar1 = CheckCollisionBlockPlayerBoundingBox(pRoom, &bbox1x1, eCollisionFlag);
     return iVar1;
 }
 
 // 1.14d mac: 00136388
-D2_INLINE eCollisionFlags __stdcall CheckCollision_Vector(D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nVectorX, uint32_t nVectorY, int32_t eCollisionFlag) {
+D2_INLINE eCollisionFlags __stdcall CheckCollisionVector(D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nVectorX, uint32_t nVectorY, int32_t eCollisionFlag) {
     eCollisionFlags eBBoxCollisionResult;
     D2BoundingBoxStrc bboxFromVector;
     if ((int)nVectorX <= 1 && (int)nVectorY <= 1) {
-      eBBoxCollisionResult = COLLISN_CheckCellMask_RegArgs(pRoom, nX, nY, eCollisionFlag);
+      eBBoxCollisionResult = sCollisnCheckCellMaskRegArgs(pRoom, nX, nY, eCollisionFlag);
       return eBBoxCollisionResult;
     }
 
     BoundingBox(&bboxFromVector, nX, nY, nVectorX, nVectorY);
-    eBBoxCollisionResult = CheckCollision_BoundingBox(pRoom, &bboxFromVector, eCollisionFlag);
+    eBBoxCollisionResult = CheckCollisionBoundingBox(pRoom, &bboxFromVector, eCollisionFlag);
     return eBBoxCollisionResult;
 }
 
 // 1.14d mac: 0013654a
-eCollisionFlags __stdcall CheckCollision_BlockAll_Type(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionShapeType nType, int32_t eCollisionFlag) {
+eCollisionFlags __stdcall CheckCollisionBlockAllType(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionShapeType nType, int32_t eCollisionFlag) {
     eCollisionFlags eCollisionResult;
     eCollisionFlags eSmallNoPresenceResult;
     int32_t nBlockPlayerMissileResult;
     switch (nType) {
       case COLLISION_PATTERN_NONE:
-        nBlockPlayerMissileResult = COLLISN_CheckCellMaskOrBlocked(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
+        nBlockPlayerMissileResult = sCollisnCheckCellMaskOrBlocked(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
       return (eCollisionFlags)nBlockPlayerMissileResult;
       case COLLISION_PATTERN_SMALL_UNIT_PRESENCE:
 
       case COLLISION_PATTERN_SMALL_PET_PRESENCE:
-        eCollisionResult = CheckCollision_Cross(pRoom, nX, nY, eCollisionFlag);
+        eCollisionResult = sCheckCollisionCross(pRoom, nX, nY, eCollisionFlag);
       return eCollisionResult;
       case COLLISION_PATTERN_BIG_UNIT_PRESENCE:
 
       case COLLISION_PATTERN_BIG_PET_PRESENCE:
-        eCollisionResult = CheckCollision_BoundingBox1(pRoom, nX, nY, eCollisionFlag);
+        eCollisionResult = sCheckCollisionBoundingBox1(pRoom, nX, nY, eCollisionFlag);
       return eCollisionResult;
       case COLLISION_PATTERN_SMALL_NO_PRESENCE:
-        eSmallNoPresenceResult = CheckCollision_Cross(pRoom, nX, nY, eCollisionFlag);
+        eSmallNoPresenceResult = sCheckCollisionCross(pRoom, nX, nY, eCollisionFlag);
       return eSmallNoPresenceResult;
       default:
         return COLLISION_ALL;
@@ -852,26 +852,26 @@ eCollisionFlags __stdcall CheckCollision_BlockAll_Type(D2RoomStrc * pRoom, int32
 
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 // 1.14d mac: 00136a04
-int32_t __stdcall CheckCollision_BlockPlayer_Type(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionShapeType nType, int32_t eCollisionFlag) {
+int32_t __stdcall CheckCollisionBlockPlayerType(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionShapeType nType, int32_t eCollisionFlag) {
     int32_t _eBlockResult;
     eCollisionFlags eBlockResult;
     uint32_t dwCellResult;
     switch (nType) {
       case COLLISION_PATTERN_NONE:
-        dwCellResult = COLLISN_CheckCellMaskOrBlocked(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
+        dwCellResult = sCollisnCheckCellMaskOrBlocked(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
       return (uint16_t)dwCellResult;
       case COLLISION_PATTERN_SMALL_UNIT_PRESENCE:
 
       case COLLISION_PATTERN_SMALL_PET_PRESENCE:
-        _eBlockResult = CheckCollision_BlockPlayer_Cross(pRoom, nX, nY, eCollisionFlag);
+        _eBlockResult = sCheckCollisionBlockPlayerCross(pRoom, nX, nY, eCollisionFlag);
       return _eBlockResult;
       case COLLISION_PATTERN_BIG_UNIT_PRESENCE:
 
       case COLLISION_PATTERN_BIG_PET_PRESENCE:
-        _eBlockResult = CheckCollision_BlockPlayer_BoundingBox1(pRoom, nX, nY, eCollisionFlag);
+        _eBlockResult = sCheckCollisionBlockPlayerBoundingBox1(pRoom, nX, nY, eCollisionFlag);
       return _eBlockResult;
       case COLLISION_PATTERN_SMALL_NO_PRESENCE:
-        _eBlockResult = CheckCollision_BlockPlayer_Cross(pRoom, nX, nY, eCollisionFlag);
+        _eBlockResult = sCheckCollisionBlockPlayerCross(pRoom, nX, nY, eCollisionFlag);
       return _eBlockResult;
       default:
         return 1;
@@ -879,74 +879,74 @@ int32_t __stdcall CheckCollision_BlockPlayer_Type(D2RoomStrc * pRoom, int32_t nX
 }
 
 // 1.14d mac: 00136f4c
-eCollisionFlags __stdcall CheckCollision_BlockAll_Width(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag) {
+eCollisionFlags __stdcall CheckCollisionBlockAllWidth(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag) {
     eCollisionFlags eCheckResult2;
     eCollisionFlags eBoundingBoxResult;
     int32_t eInternalCheckResult;
     switch (nWidth) {
       case COLLISION_UNIT_SIZE_NONE:
-        eInternalCheckResult = COLLISN_CheckCellMaskOrBlocked(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
+        eInternalCheckResult = sCollisnCheckCellMaskOrBlocked(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
       return (eCollisionFlags)eInternalCheckResult;
       case COLLISION_UNIT_SIZE_POINT:
-        eInternalCheckResult = COLLISN_CheckCellMaskOrBlocked(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
+        eInternalCheckResult = sCollisnCheckCellMaskOrBlocked(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
       return (eCollisionFlags)eInternalCheckResult;
       case COLLISION_UNIT_SIZE_SMALL:
-        eCheckResult2 = CheckCollision_Cross(pRoom, nX, nY, eCollisionFlag);
+        eCheckResult2 = sCheckCollisionCross(pRoom, nX, nY, eCollisionFlag);
       return eCheckResult2;
       case COLLISION_UNIT_SIZE_BIG:
-        eBoundingBoxResult = CheckCollision_BoundingBox1(pRoom, nX, nY, eCollisionFlag);
+        eBoundingBoxResult = sCheckCollisionBoundingBox1(pRoom, nX, nY, eCollisionFlag);
       return eBoundingBoxResult;
       default:
         return COLLISION_ALL;
     }
 }
 
-// Clears eCollisionFlag from the 5-cell cross pattern centered at (nX,nY): the center cell and its 4 cardinal neighbours. Each cell is looked up via DRLGROOM_FindBetterNearbyRoom so cells that span room boundaries are handled correctly. Inverse of AddCollision_Cross.
+// Clears eCollisionFlag from the 5-cell cross pattern centered at (nX,nY): the center cell and its 4 cardinal neighbours. Each cell is looked up via DungeonFindRoomGame so cells that span room boundaries are handled correctly. Inverse of sAddCollisionCross.
 // 1.14d mac: 0013703c
-static void __stdcall RemoveCollision_Cross(D2RoomStrc * pRoom1, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
+static void __stdcall sRemoveCollisionCross(D2RoomStrc * pRoom1, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
     D2RoomStrc* pRoom;
     D2RoomCollisionGridStrc* pGrid;
     int nCellX;
     eCollisionFlags* pCell;
     int nCellY;
     nCellX = nX - 1;
-    pRoom = DRLGROOM_FindBetterNearbyRoom(pRoom1, nCellX, nY);
-    if (pRoom && (pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom)) != 0 && pGrid->pMapStart) {
+    pRoom = DungeonFindRoomGame(pRoom1, nCellX, nY);
+    if (pRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom)) != 0 && pGrid->pMapStart) {
       pCell = pGrid->pMapStart + ((nY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nCellX);
       *pCell &= ~eCollisionFlag;
     }
-    pRoom = DRLGROOM_FindBetterNearbyRoom(pRoom1, nX, nY);
-    if (pRoom && (pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom)) != 0 && pGrid->pMapStart) {
+    pRoom = DungeonFindRoomGame(pRoom1, nX, nY);
+    if (pRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom)) != 0 && pGrid->pMapStart) {
       pCell = pGrid->pMapStart + ((nY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nX);
       *pCell &= ~eCollisionFlag;
     }
     nCellX = nX + 1;
-    pRoom = DRLGROOM_FindBetterNearbyRoom(pRoom1, nCellX, nY);
-    if (pRoom && (pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom)) != 0 && pGrid->pMapStart) {
+    pRoom = DungeonFindRoomGame(pRoom1, nCellX, nY);
+    if (pRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom)) != 0 && pGrid->pMapStart) {
       pCell = pGrid->pMapStart + ((nY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nCellX);
       *pCell &= ~eCollisionFlag;
     }
     nCellY = nY - 1;
-    pRoom = DRLGROOM_FindBetterNearbyRoom(pRoom1, nX, nCellY);
-    if (pRoom && (pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom)) != 0 && pGrid->pMapStart) {
+    pRoom = DungeonFindRoomGame(pRoom1, nX, nCellY);
+    if (pRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom)) != 0 && pGrid->pMapStart) {
       pCell = pGrid->pMapStart + ((nCellY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nX);
       *pCell &= ~eCollisionFlag;
     }
     nCellY = nY + 1;
-    pRoom = DRLGROOM_FindBetterNearbyRoom(pRoom1, nX, nCellY);
-    if (pRoom && (pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom)) != 0 && pGrid->pMapStart) {
+    pRoom = DungeonFindRoomGame(pRoom1, nX, nCellY);
+    if (pRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom)) != 0 && pGrid->pMapStart) {
       pCell = pGrid->pMapStart + ((nCellY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nX);
       *pCell &= ~eCollisionFlag;
     }
 }
 
-static void __stdcall COLLISN_ClearCellMask(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
-    D2RoomStrc* pBetterRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+static void __stdcall sCollisnClearCellMask(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
+    D2RoomStrc* pBetterRoom = DungeonFindRoomGame(pRoom, nX, nY);
     if (!pBetterRoom) {
       return;
     }
 
-    D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pBetterRoom);
+    D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom);
     if (!(pCollisionGrid && pCollisionGrid->pMapStart)) {
       return;
     }
@@ -955,72 +955,72 @@ static void __stdcall COLLISN_ClearCellMask(D2RoomStrc * pRoom, int32_t nX, int3
     *peTargetCell &= ~eCollisionFlag;
 }
 
-static void __stdcall RemoveCollision_BoundingBox1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
+static void __stdcall sRemoveCollisionBoundingBox1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
     D2BoundingBoxStrc sBoundingBox;
     BoundingBox(&sBoundingBox, nX, nY, 3, 3);
-    RemoveCollision_BoundingBox(pRoom, &sBoundingBox, eCollisionFlag);
+    RemoveCollisionBoundingBox(pRoom, &sBoundingBox, eCollisionFlag);
 }
 
-// 1.14d mac: 00137410 D2Common::Collision::Collision::RemoveCollision_Vector
-void __stdcall RemoveCollision_Vector(D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nVectorX, uint32_t nVectorY, int32_t eCollisionFlag) {
+// 1.14d mac: 00137410 D2Common::Collision::Collision::RemoveCollisionVector
+void __stdcall RemoveCollisionVector(D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nVectorX, uint32_t nVectorY, int32_t eCollisionFlag) {
     D2BoundingBoxStrc sBoundingBox;
     if (!((int)nVectorX > 0 && (int)nVectorY > 0)) {
       return;
     }
     if (nVectorX == 1 && nVectorY == 1) {
-      RemoveCollision_Vector1(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
+      sRemoveCollisionVector1(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
       return;
     }
 
     BoundingBox(&sBoundingBox, nX, nY, nVectorX, nVectorY);
-    RemoveCollision_BoundingBox(pRoom, &sBoundingBox, eCollisionFlag);
+    RemoveCollisionBoundingBox(pRoom, &sBoundingBox, eCollisionFlag);
 }
 
-// ORs eCollisionFlag into the 5-cell cross pattern centered at (nX,nY): the center cell and its 4 cardinal neighbours. Each cell is resolved through DRLGROOM_FindBetterNearbyRoom so cross-room boundaries are handled. Inverse of RemoveCollision_Cross. Used to mark unit presence / blocking around a subtile position.
-static void __stdcall AddCollision_Cross(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
+// ORs eCollisionFlag into the 5-cell cross pattern centered at (nX,nY): the center cell and its 4 cardinal neighbours. Each cell is resolved through DungeonFindRoomGame so cross-room boundaries are handled. Inverse of sRemoveCollisionCross. Used to mark unit presence / blocking around a subtile position.
+static void __stdcall sAddCollisionCross(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
     D2RoomStrc* pBetterRoom;
     D2RoomCollisionGridStrc* pGrid;
     int nCellX;
     eCollisionFlags* pCell;
     int nCellY;
     nCellX = nX - 1;
-    pBetterRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nCellX, nY);
-    if (pBetterRoom && (pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pBetterRoom)) != 0 && pGrid->pMapStart) {
+    pBetterRoom = DungeonFindRoomGame(pRoom, nCellX, nY);
+    if (pBetterRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom)) != 0 && pGrid->pMapStart) {
       pCell = pGrid->pMapStart + ((nY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nCellX);
       *pCell |= eCollisionFlag;
     }
-    pBetterRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
-    if (pBetterRoom && (pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pBetterRoom)) != 0 && pGrid->pMapStart) {
+    pBetterRoom = DungeonFindRoomGame(pRoom, nX, nY);
+    if (pBetterRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom)) != 0 && pGrid->pMapStart) {
       pCell = pGrid->pMapStart + ((nY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nX);
       *pCell |= eCollisionFlag;
     }
     nCellX = nX + 1;
-    pBetterRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nCellX, nY);
-    if (pBetterRoom && (pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pBetterRoom)) != 0 && pGrid->pMapStart) {
+    pBetterRoom = DungeonFindRoomGame(pRoom, nCellX, nY);
+    if (pBetterRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom)) != 0 && pGrid->pMapStart) {
       pCell = pGrid->pMapStart + ((nY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nCellX);
       *pCell |= eCollisionFlag;
     }
     nCellY = nY - 1;
-    pBetterRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nCellY);
-    if (pBetterRoom && (pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pBetterRoom)) != 0 && pGrid->pMapStart) {
+    pBetterRoom = DungeonFindRoomGame(pRoom, nX, nCellY);
+    if (pBetterRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom)) != 0 && pGrid->pMapStart) {
       pCell = pGrid->pMapStart + ((nCellY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nX);
       *pCell |= eCollisionFlag;
     }
     nCellY = nY + 1;
-    pBetterRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nCellY);
-    if (pBetterRoom && (pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pBetterRoom)) != 0 && pGrid->pMapStart) {
+    pBetterRoom = DungeonFindRoomGame(pRoom, nX, nCellY);
+    if (pBetterRoom && (pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom)) != 0 && pGrid->pMapStart) {
       pCell = pGrid->pMapStart + ((nCellY - pGrid->sCoords.dwYStart) * pGrid->sCoords.dwXSize - pGrid->sCoords.dwXStart + nX);
       *pCell |= eCollisionFlag;
     }
 }
 
-static void __stdcall COLLISN_SetCellMask(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
-    D2RoomStrc* pBetterRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+static void __stdcall sCollisnSetCellMask(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag) {
+    D2RoomStrc* pBetterRoom = DungeonFindRoomGame(pRoom, nX, nY);
     if (!pBetterRoom) {
       return;
     }
 
-    D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pBetterRoom);
+    D2RoomCollisionGridStrc* pCollisionGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pBetterRoom);
     if (!(pCollisionGrid && pCollisionGrid->pMapStart)) {
       return;
     }
@@ -1029,25 +1029,25 @@ static void __stdcall COLLISN_SetCellMask(D2RoomStrc * pRoom, int32_t nX, int32_
     *peTargetCell |= eCollisionFlag;
 }
 
-static void __stdcall AddCollision_BoundingBox1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
+static void __stdcall sAddCollisionBoundingBox1(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
     D2BoundingBoxStrc sBoundingBox;
     BoundingBox(&sBoundingBox, nX, nY, 3, 3);
-    AddCollision_BoundingBox(pRoom, &sBoundingBox, eCollisionFlag);
+    AddCollisionBoundingBox(pRoom, &sBoundingBox, eCollisionFlag);
 }
 
 // 1.14d mac: 0013761b
-void __stdcall AddCollision_Vector(D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nVectorX, uint32_t nVectorY, int32_t eCollisionFlag) {
+void __stdcall AddCollisionVector(D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nVectorX, uint32_t nVectorY, int32_t eCollisionFlag) {
     D2BoundingBoxStrc sBoundingBox;
     if (nVectorX == 1 && nVectorY == 1) {
-      AddCollision_Vector1(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
+      sAddCollisionVector1(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
       return;
     }
 
     BoundingBox(&sBoundingBox, nX, nY, nVectorX, nVectorY);
-    AddCollision_BoundingBox(pRoom, &sBoundingBox, eCollisionFlag);
+    AddCollisionBoundingBox(pRoom, &sBoundingBox, eCollisionFlag);
 }
 
-// Finds the nearest passable tile to a desired position for a unit of given size, minimizing distance from the origin. Takes pPoint (in/out: desired position, overwritten with the chosen free tile), an optional pFieldCoords path-source for line-of-fire/path validation, the unit footprint size, and collision masks. First tests the exact spot (room resolved via DRLGROOM_FindBetterNearbyRoom + CheckCollision_BlockAll_Width, optionally FIELDTBLS_TracePathCheckCollision for a clear path); if free, returns its room. Otherwise spirals outward in expanding square rings (step nPosIncrementValue, up to nMaxDistance) testing each candidate tile, keeping the one with the smallest manhattan distance to the origin that is collision-free (and path-clear when pFieldCoords given), writing it back into pPoint. Returns the containing room of the chosen tile, or NULL if none found (unless bAllowNeighboorRooms, which returns a fallback nearby room). Halts via Fog error if pPoint is NULL or the field-path alloc fails. Used to place spawned units/items on valid ground.
+// Finds the nearest passable tile to a desired position for a unit of given size, minimizing distance from the origin. Takes pPoint (in/out: desired position, overwritten with the chosen free tile), an optional pFieldCoords path-source for line-of-fire/path validation, the unit footprint size, and collision masks. First tests the exact spot (room resolved via DungeonFindRoomGame + CheckCollisionBlockAllWidth, optionally TracePathCheckCollision for a clear path); if free, returns its room. Otherwise spirals outward in expanding square rings (step nPosIncrementValue, up to nMaxDistance) testing each candidate tile, keeping the one with the smallest manhattan distance to the origin that is collision-free (and path-clear when pFieldCoords given), writing it back into pPoint. Returns the containing room of the chosen tile, or NULL if none found (unless bAllowNeighboorRooms, which returns a fallback nearby room). Halts via Fog error if pPoint is NULL or the field-path alloc fails. Used to place spawned units/items on valid ground.
 // 1.14d mac: 001383a6
 D2RoomStrc * __stdcall GetFreeCoordinates(D2RoomStrc * pRoom, POINT * pPoint, POINT * pFieldCoords, int32_t nUnitSize, int32_t eCollisionFlag, int32_t eCollisionFlagField, BOOL bAllowNeighboorRooms, int32_t nMaxDistance, int32_t nPosIncrementValue) {
     if (!pPoint) {
@@ -1058,7 +1058,7 @@ D2RoomStrc * __stdcall GetFreeCoordinates(D2RoomStrc * pRoom, POINT * pPoint, PO
     const POINT tStart = *pPoint;
     POINT* pFieldPath = nullptr;
     if (pFieldCoords) {
-      pFieldPath = DATATBLS::FieldTbls::FIELDTBLS_AllocPoint();
+      pFieldPath = DATATBLS::FieldTbls::AllocPoint();
       if (!pFieldPath) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x730);
         exit(-1);
@@ -1067,11 +1067,11 @@ D2RoomStrc * __stdcall GetFreeCoordinates(D2RoomStrc * pRoom, POINT * pPoint, PO
       DATATBLS::FieldTbls::SetXY(pFieldPath, pFieldCoords->x, pFieldCoords->y);
     }
 
-    pRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, pPoint->x, pPoint->y);
-    if (pRoom && !CheckCollision_BlockAll_Width(pRoom, pPoint->x, pPoint->y, nUnitSize, eCollisionFlag)) {
-      if (!pFieldCoords || !DATATBLS::FieldTbls::FIELDTBLS_TracePathCheckCollision(pFieldPath, pRoom, pPoint->x, pPoint->y, eCollisionFlagField)) {
+    pRoom = DungeonFindRoomGame(pRoom, pPoint->x, pPoint->y);
+    if (pRoom && !CheckCollisionBlockAllWidth(pRoom, pPoint->x, pPoint->y, nUnitSize, eCollisionFlag)) {
+      if (!pFieldCoords || !DATATBLS::FieldTbls::TracePathCheckCollision(pFieldPath, pRoom, pPoint->x, pPoint->y, eCollisionFlagField)) {
         if (pFieldPath) {
-          DATATBLS::FieldTbls::FIELDTBLS_FreePoint(pFieldPath);
+          DATATBLS::FieldTbls::FreePoint(pFieldPath);
         }
 
         return pRoom;
@@ -1083,11 +1083,11 @@ D2RoomStrc * __stdcall GetFreeCoordinates(D2RoomStrc * pRoom, POINT * pPoint, PO
       nBestDist = -1;
       for (int nY = tStart.y - nRing; nY <= tStart.y + nRing; nY += nPosIncrementValue) {
         for (int nX = tStart.x - nRing; nX <= tStart.x + nRing; nX += 2 * nRing) {
-          D2RoomStrc* pFoundRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+          D2RoomStrc* pFoundRoom = DungeonFindRoomGame(pRoom, nX, nY);
           if (pFoundRoom) {
             pRoom = pFoundRoom;
-            if (!CheckCollision_BlockAll_Width(pFoundRoom, nX, nY, nUnitSize, eCollisionFlag)
-              && (!pFieldCoords || !DATATBLS::FieldTbls::FIELDTBLS_TracePathCheckCollision(pFieldPath, pFoundRoom, nX, nY, eCollisionFlagField))) {
+            if (!CheckCollisionBlockAllWidth(pFoundRoom, nX, nY, nUnitSize, eCollisionFlag)
+              && (!pFieldCoords || !DATATBLS::FieldTbls::TracePathCheckCollision(pFieldPath, pFoundRoom, nX, nY, eCollisionFlagField))) {
               int nDistX = nX - tStart.x < 0 ? -(nX - tStart.x) : nX - tStart.x;
               int nDistY = nY - tStart.y;
               if (nDistY < 0) {
@@ -1106,11 +1106,11 @@ D2RoomStrc * __stdcall GetFreeCoordinates(D2RoomStrc * pRoom, POINT * pPoint, PO
 
       for (int nX = tStart.x - nRing + 1; nX <= tStart.x + nRing - 1; nX += nPosIncrementValue) {
         for (int nY = tStart.y - nRing; nY <= tStart.y + nRing; nY += 2 * nRing) {
-          D2RoomStrc* pFoundRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+          D2RoomStrc* pFoundRoom = DungeonFindRoomGame(pRoom, nX, nY);
           if (pFoundRoom) {
             pRoom = pFoundRoom;
-            if (!CheckCollision_BlockAll_Width(pFoundRoom, nX, nY, nUnitSize, eCollisionFlag)
-              && (!pFieldCoords || !DATATBLS::FieldTbls::FIELDTBLS_TracePathCheckCollision(pFieldPath, pFoundRoom, nX, nY, eCollisionFlagField))) {
+            if (!CheckCollisionBlockAllWidth(pFoundRoom, nX, nY, nUnitSize, eCollisionFlag)
+              && (!pFieldCoords || !DATATBLS::FieldTbls::TracePathCheckCollision(pFieldPath, pFoundRoom, nX, nY, eCollisionFlagField))) {
               int nDistX = nX - tStart.x;
               if (nDistX < 0) {
                 nDistX = -nDistX;
@@ -1132,20 +1132,20 @@ D2RoomStrc * __stdcall GetFreeCoordinates(D2RoomStrc * pRoom, POINT * pPoint, PO
     }
 
     if (pFieldPath) {
-      DATATBLS::FieldTbls::FIELDTBLS_FreePoint(pFieldPath);
+      DATATBLS::FieldTbls::FreePoint(pFieldPath);
     }
 
     if (nBestDist != -1) {
-      return DRLGROOM_FindBetterNearbyRoom(pRoom, pPoint->x, pPoint->y);
+      return DungeonFindRoomGame(pRoom, pPoint->x, pPoint->y);
     }
     if (bAllowNeighboorRooms) {
-      return DRLGROOM_FindBetterNearbyRoom(pRoom, pPoint->x, pPoint->y);
+      return DungeonFindRoomGame(pRoom, pPoint->x, pPoint->y);
     }
 
     return nullptr;
 }
 
-// Line-of-sight / collision raycast across the dungeon collision grid. Walks a Bresenham line from the start point (nIterY in/out) to pPoint2 within pRoom, testing each subtile cell of the room collision grid (DRLGROOM_GetCollisionGridFromRoom) against eCollisionFlag; crosses room boundaries by re-resolving the room via DRLGROOM_FindBetterNearbyRoom and clipping to room coords. Handles the axis-aligned (dx==0 / dy==0), shallow and steep diagonal cases separately. Returns TRUE (1) if the line reaches the destination without hitting a blocking cell (and writes the reached point back into pPoint2); returns FALSE (0) as soon as a cell matching the collision mask is hit (the cell where it stopped is reported via pPoint2). Used for missile/skill/movement LoS and path-blocking checks. NOTE: param nIterY/pPoint2 typed POINT* but used as {x,y} subtile coords; several locals carry mislabeled types from the decompiler.
+// Line-of-sight / collision raycast across the dungeon collision grid. Walks a Bresenham line from the start point (nIterY in/out) to pPoint2 within pRoom, testing each subtile cell of the room collision grid (DrlgRoomGetCollisionGridFromRoom) against eCollisionFlag; crosses room boundaries by re-resolving the room via DungeonFindRoomGame and clipping to room coords. Handles the axis-aligned (dx==0 / dy==0), shallow and steep diagonal cases separately. Returns TRUE (1) if the line reaches the destination without hitting a blocking cell (and writes the reached point back into pPoint2); returns FALSE (0) as soon as a cell matching the collision mask is hit (the cell where it stopped is reported via pPoint2). Used for missile/skill/movement LoS and path-blocking checks. NOTE: param nIterY/pPoint2 typed POINT* but used as {x,y} subtile coords; several locals carry mislabeled types from the decompiler.
 // 1.14d mac: 00137aa1 D2Common::Collision::Collision::TestCollision
 BOOL __stdcall TestCollision(D2RoomStrc * pRoom, POINT * nIterY, POINT * pPoint2, int32_t eCollisionFlag) {
     // Room bounds of pRoom, reloaded each time the line crosses into another room.
@@ -1156,7 +1156,7 @@ BOOL __stdcall TestCollision(D2RoomStrc * pRoom, POINT * nIterY, POINT * pPoint2
     nRoomYEnd = nRoomYStart + pRoom->sCoords.dwYSize;
 #define TESTCOLLISION_IN_ROOM() (nX >= nRoomXStart && nX < nRoomXEnd && nY >= nRoomYStart && nY < nRoomYEnd)
 #define TESTCOLLISION_NEXT_ROOM()                                \
-    pRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);        \
+    pRoom = DungeonFindRoomGame(pRoom, nX, nY);        \
     if (!pRoom) {                                                \
       goto blocked;                                              \
     }                                                            \
@@ -1199,7 +1199,7 @@ BOOL __stdcall TestCollision(D2RoomStrc * pRoom, POINT * nIterY, POINT * pPoint2
 
     if (nDeltaX == 0) {
       if (nDeltaY == 0) {
-        D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom);
+        D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom);
         if (eCollisionFlag & pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->sCoords.dwXSize]) {
           goto blocked;
         }
@@ -1223,7 +1223,7 @@ BOOL __stdcall TestCollision(D2RoomStrc * pRoom, POINT * nIterY, POINT * pPoint2
           nDeltaY = nInRoom;
         }
 
-        D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom);
+        D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom);
         eCollisionFlags* pCell = &pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->sCoords.dwXSize];
         const int nStride = pRoom->sCoords.dwXSize * nDirY;
         eCollisionFlags* pCellEnd = pCell + nStride * nDeltaY;
@@ -1262,7 +1262,7 @@ BOOL __stdcall TestCollision(D2RoomStrc * pRoom, POINT * nIterY, POINT * pPoint2
           nDeltaX = nInRoom;
         }
 
-        D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom);
+        D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom);
         eCollisionFlags* pCell = &pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->sCoords.dwXSize];
         eCollisionFlags* pCellEnd = pCell + nDirX * nDeltaX;
         while (pCell != pCellEnd) {
@@ -1294,7 +1294,7 @@ BOOL __stdcall TestCollision(D2RoomStrc * pRoom, POINT * nIterY, POINT * pPoint2
           goto blocked;
         }
 
-        D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom);
+        D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom);
         eCollisionFlags* pCell = &pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->sCoords.dwXSize];
         const int nStride = pRoom->sCoords.dwXSize * nDirY;
         while (true) {
@@ -1337,7 +1337,7 @@ BOOL __stdcall TestCollision(D2RoomStrc * pRoom, POINT * nIterY, POINT * pPoint2
           goto blocked;
         }
 
-        D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom);
+        D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DrlgRoomGetCollisionGridFromRoom(pRoom);
         eCollisionFlags* pCell = &pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->sCoords.dwXSize];
         const int nStride = pRoom->sCoords.dwXSize * nDirY;
         while (true) {
@@ -1381,55 +1381,55 @@ blocked:
 }
 
 // 1.14d mac: 00138361
-D2RoomStrc * __stdcall GetFreeCoordinates_WithMaxDistance(D2RoomStrc * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, BOOL bAllowNeighboorRooms, int32_t nMaxDistance) {
+D2RoomStrc * __stdcall GetFreeCoordinatesWithMaxDistance(D2RoomStrc * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, BOOL bAllowNeighboorRooms, int32_t nMaxDistance) {
     D2RoomStrc* pResultRoom = GetFreeCoordinates(pRoom, pPoint, nullptr, nUnitSize, eCollisionFlag, eCollisionFlag, bAllowNeighboorRooms, nMaxDistance, 1);
     return pResultRoom;
 }
 
 // 1.14d mac: 00138a17
-D2RoomStrc * __stdcall GetFreeCoordinates_WithNeighboorRooms(D2RoomStrc * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, BOOL bAllowNeighboorRooms) {
+D2RoomStrc * __stdcall GetFreeCoordinatesWithNeighboorRooms(D2RoomStrc * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, BOOL bAllowNeighboorRooms) {
     D2RoomStrc* pResultRoom = GetFreeCoordinates(pRoom, pPoint, nullptr, nUnitSize, eCollisionFlag, eCollisionFlag, bAllowNeighboorRooms, 0x32, 1);
     return pResultRoom;
 }
 
 // 1.14d mac: 00138a5d
-D2RoomStrc * __stdcall GetFreeCoordinates_WithIncrementValue(D2RoomStrc * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, int32_t nPosIncrementValue) {
+D2RoomStrc * __stdcall GetFreeCoordinatesWithIncrementValue(D2RoomStrc * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, int32_t nPosIncrementValue) {
     D2RoomStrc* pResultRoom = GetFreeCoordinates(pRoom, pPoint, nullptr, nUnitSize, eCollisionFlag, eCollisionFlag, 0, 0x32, nPosIncrementValue);
     return pResultRoom;
 }
 
 // 1.14d mac: 00138aa3
-D2RoomStrc * __stdcall GetFreeCoordinates_WithFieldCoords(D2RoomStrc * pRoom, POINT * pPoint, POINT * pFieldCoords, int32_t nUnitSize, int32_t eCollisionFlag, int32_t eCollisionFlagField, BOOL bAllowNeighboorRooms) {
+D2RoomStrc * __stdcall GetFreeCoordinatesWithFieldCoords(D2RoomStrc * pRoom, POINT * pPoint, POINT * pFieldCoords, int32_t nUnitSize, int32_t eCollisionFlag, int32_t eCollisionFlagField, BOOL bAllowNeighboorRooms) {
     D2RoomStrc* pResultRoom = GetFreeCoordinates(pRoom, pPoint, pFieldCoords, nUnitSize, eCollisionFlag, eCollisionFlagField, bAllowNeighboorRooms, 0x32, 1);
     return pResultRoom;
 }
 
-// COLLISION_FindFreeCoordSpiral - Spirals outward from a point to find a collision-free position within a room. Used by SERVER_RoomInitInternal and SERVER_SpawnMonsterInternal to place units at valid locations.
+// FindFreeCoordSpiral - Spirals outward from a point to find a collision-free position within a room. Used by SERVER_RoomInitInternal and SERVER_SpawnMonsterInternal to place units at valid locations.
 // 1.14d mac: 00138aeb
-void __fastcall COLLISION_FindFreeCoordSpiral(D2RoomStrc * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, D2RoomStrc * * ppRoom) {
+void __fastcall FindFreeCoordSpiral(D2RoomStrc * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, D2RoomStrc * * ppRoom) {
     POINT tCenter;
     tCenter.x = pPoint->x;
     tCenter.y = pPoint->y;
     D2DrlgRoomCoordsStrc sRoomCoords;
-    DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
+    DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
     for (int nRadius = 1; nRadius < 50; ++nRadius) {
       for (int nOffsetY = -nRadius; nOffsetY < nRadius; nOffsetY += 2) {
         D2RoomStrc* pRowRoom = pRoom;
         pPoint->y = nOffsetY + tCenter.y;
         if (pPoint->y < sRoomCoords.dwYStart || pPoint->y >= sRoomCoords.dwYStart + sRoomCoords.dwYSize) {
-          pRowRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, pPoint->x, pPoint->y);
+          pRowRoom = DungeonFindRoomGame(pRoom, pPoint->x, pPoint->y);
         }
 
         if (pRowRoom) {
           for (int nOffsetX = -nRadius; nOffsetX < nRadius; nOffsetX += 2) {
             D2RoomStrc* pTestRoom = pRowRoom;
-            DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRowRoom, &sRoomCoords);
+            DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRowRoom, &sRoomCoords);
             pPoint->x = nOffsetX + tCenter.x;
             if (pPoint->x < sRoomCoords.dwXStart || pPoint->x >= sRoomCoords.dwXStart + sRoomCoords.dwXSize) {
-              pTestRoom = DRLGROOM_FindBetterNearbyRoom(pRowRoom, pPoint->x, pPoint->y);
+              pTestRoom = DungeonFindRoomGame(pRowRoom, pPoint->x, pPoint->y);
             }
 
-            if (pTestRoom && !CheckCollision_Vector(pTestRoom, pPoint->x, pPoint->y, nUnitSize + 2, nUnitSize + 2, eCollisionFlag)) {
+            if (pTestRoom && !CheckCollisionVector(pTestRoom, pPoint->x, pPoint->y, nUnitSize + 2, nUnitSize + 2, eCollisionFlag)) {
               *ppRoom = pTestRoom;
               return;
             }
@@ -1442,69 +1442,69 @@ void __fastcall COLLISION_FindFreeCoordSpiral(D2RoomStrc * pRoom, POINT * pPoint
 }
 
 // 1.14d mac: 00136fd4
-void __stdcall AddCollision_Width(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag) {
+void __stdcall AddCollisionWidth(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag) {
     D2BoundingBoxStrc sBox;
     switch (nWidth) {
       case COLLISION_UNIT_SIZE_POINT:
         {
-          COLLISN_SetCellMask(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
+          sCollisnSetCellMask(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
           break;
         }
       case COLLISION_UNIT_SIZE_SMALL:
         {
-          AddCollision_Cross(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
+          sAddCollisionCross(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
           return;
         }
       case COLLISION_UNIT_SIZE_BIG:
         {
           BoundingBox(&sBox, nX, nY, 3, 3);
-          AddCollision_BoundingBox(pRoom, &sBox, eCollisionFlag);
+          AddCollisionBoundingBox(pRoom, &sBox, eCollisionFlag);
           return;
         }
     }
 }
 
-// Applies eCollisionFlag to the collision grid at (nX,nY) using the shape specified by nType (eD2CollisionShapeType). Small shapes use AddCollision_Cross; big shapes use AddCollision_BoundingBox1. For unit/pet presence patterns also adds a secondary COLLIDE_UNIT_RELATED or COLLIDE_PET flag via AddCollision_Internal. Dispatches on COLLISION_PATTERN_* enum cases.
+// Applies eCollisionFlag to the collision grid at (nX,nY) using the shape specified by nType (eD2CollisionShapeType). Small shapes use sAddCollisionCross; big shapes use sAddCollisionBoundingBox1. For unit/pet presence patterns also adds a secondary COLLIDE_UNIT_RELATED or COLLIDE_PET flag via AddCollision_Internal. Dispatches on COLLISION_PATTERN_* enum cases.
 // 1.14d mac: 001370c0
-void __stdcall AddCollision_Type(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionShapeType nType, int32_t eCollisionFlag) {
+void __stdcall AddCollisionType(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionShapeType nType, int32_t eCollisionFlag) {
     eCollisionFlags eCollisionFlag_00 = (eCollisionFlags)eCollisionFlag;
     switch (nType) {
       case COLLISION_PATTERN_NONE:
         return;
       case COLLISION_PATTERN_SMALL_UNIT_PRESENCE:
-        AddCollision_Cross(pRoom, nX, nY, eCollisionFlag_00);
+        sAddCollisionCross(pRoom, nX, nY, eCollisionFlag_00);
       if (eCollisionFlag) {
-        COLLISN_SetCellMask(pRoom, nX, nY, COLLIDE_UNIT_RELATED);
+        sCollisnSetCellMask(pRoom, nX, nY, COLLIDE_UNIT_RELATED);
         return;
       }
 
       break;
       case COLLISION_PATTERN_BIG_UNIT_PRESENCE:
-        AddCollision_BoundingBox1(pRoom, nX, nY, eCollisionFlag);
+        sAddCollisionBoundingBox1(pRoom, nX, nY, eCollisionFlag);
       if (eCollisionFlag) {
-        AddCollision_Cross(pRoom, nX, nY, COLLIDE_UNIT_RELATED);
+        sAddCollisionCross(pRoom, nX, nY, COLLIDE_UNIT_RELATED);
         return;
       }
 
       break;
       case COLLISION_PATTERN_SMALL_PET_PRESENCE:
-        AddCollision_Cross(pRoom, nX, nY, eCollisionFlag_00);
+        sAddCollisionCross(pRoom, nX, nY, eCollisionFlag_00);
       if (eCollisionFlag) {
-        COLLISN_SetCellMask(pRoom, nX, nY, COLLIDE_PET);
+        sCollisnSetCellMask(pRoom, nX, nY, COLLIDE_PET);
         return;
       }
 
       break;
       case COLLISION_PATTERN_BIG_PET_PRESENCE:
-        AddCollision_BoundingBox1(pRoom, nX, nY, eCollisionFlag);
+        sAddCollisionBoundingBox1(pRoom, nX, nY, eCollisionFlag);
       if (eCollisionFlag) {
-        AddCollision_Cross(pRoom, nX, nY, COLLIDE_PET);
+        sAddCollisionCross(pRoom, nX, nY, COLLIDE_PET);
         return;
       }
 
       break;
       case COLLISION_PATTERN_SMALL_NO_PRESENCE:
-        AddCollision_Cross(pRoom, nX, nY, eCollisionFlag_00);
+        sAddCollisionCross(pRoom, nX, nY, eCollisionFlag_00);
       break;
       default:
         break;
@@ -1512,7 +1512,7 @@ void __stdcall AddCollision_Type(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2
 }
 
 // 1.14d mac: 001371e0
-void __stdcall RemoveCollision_Width(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag) {
+void __stdcall RemoveCollisionWidth(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag) {
     if (!pRoom) {
       return;
     }
@@ -1521,20 +1521,20 @@ void __stdcall RemoveCollision_Width(D2RoomStrc * pRoom, int32_t nX, int32_t nY,
       case COLLISION_UNIT_SIZE_NONE:
         return;
       case COLLISION_UNIT_SIZE_POINT:
-        COLLISN_ClearCellMask(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
+        sCollisnClearCellMask(pRoom, nX, nY, (eCollisionFlags)eCollisionFlag);
         return;
       case COLLISION_UNIT_SIZE_SMALL:
-        RemoveCollision_Cross(pRoom, nX, nY, eCollisionFlag);
+        sRemoveCollisionCross(pRoom, nX, nY, eCollisionFlag);
         return;
       case COLLISION_UNIT_SIZE_BIG:
-        RemoveCollision_BoundingBox1(pRoom, nX, nY, eCollisionFlag);
+        sRemoveCollisionBoundingBox1(pRoom, nX, nY, eCollisionFlag);
         return;
     }
 }
 
-// Removes eCollisionFlag from the collision grid at (nX,nY) using the shape specified by nType, mirroring AddCollision_Type exactly. Small shapes use RemoveCollision_Cross; big shapes use RemoveCollision_BoundingBox1; secondary COLLIDE_UNIT_RELATED/COLLIDE_PET flags are also cleared. No-ops if pRoom is null.
+// Removes eCollisionFlag from the collision grid at (nX,nY) using the shape specified by nType, mirroring AddCollisionType exactly. Small shapes use sRemoveCollisionCross; big shapes use sRemoveCollisionBoundingBox1; secondary COLLIDE_UNIT_RELATED/COLLIDE_PET flags are also cleared. No-ops if pRoom is null.
 // 1.14d mac: 001372d0
-void __stdcall RemoveCollision_Type(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionShapeType nType, int32_t eCollisionFlag) {
+void __stdcall RemoveCollisionType(D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionShapeType nType, int32_t eCollisionFlag) {
     if (!pRoom) {
       return;
     }
@@ -1543,126 +1543,126 @@ void __stdcall RemoveCollision_Type(D2RoomStrc * pRoom, int32_t nX, int32_t nY, 
       case COLLISION_PATTERN_NONE:
         break;
       case COLLISION_PATTERN_SMALL_UNIT_PRESENCE:
-        RemoveCollision_Cross(pRoom, nX, nY, eCollisionFlag);
+        sRemoveCollisionCross(pRoom, nX, nY, eCollisionFlag);
       if (eCollisionFlag) {
-        COLLISN_ClearCellMask(pRoom, nX, nY, COLLIDE_UNIT_RELATED);
+        sCollisnClearCellMask(pRoom, nX, nY, COLLIDE_UNIT_RELATED);
         return;
       }
 
       break;
       case COLLISION_PATTERN_BIG_UNIT_PRESENCE:
-        RemoveCollision_BoundingBox1(pRoom, nX, nY, eCollisionFlag);
+        sRemoveCollisionBoundingBox1(pRoom, nX, nY, eCollisionFlag);
       if (eCollisionFlag) {
-        RemoveCollision_Cross(pRoom, nX, nY, 0x1000);
+        sRemoveCollisionCross(pRoom, nX, nY, 0x1000);
         return;
       }
 
       break;
       case COLLISION_PATTERN_SMALL_PET_PRESENCE:
-        RemoveCollision_Cross(pRoom, nX, nY, eCollisionFlag);
+        sRemoveCollisionCross(pRoom, nX, nY, eCollisionFlag);
       if (eCollisionFlag) {
-        COLLISN_ClearCellMask(pRoom, nX, nY, COLLIDE_PET);
+        sCollisnClearCellMask(pRoom, nX, nY, COLLIDE_PET);
         return;
       }
 
       break;
       case COLLISION_PATTERN_BIG_PET_PRESENCE:
-        RemoveCollision_BoundingBox1(pRoom, nX, nY, eCollisionFlag);
+        sRemoveCollisionBoundingBox1(pRoom, nX, nY, eCollisionFlag);
       if (eCollisionFlag) {
-        RemoveCollision_Cross(pRoom, nX, nY, 0x2000);
+        sRemoveCollisionCross(pRoom, nX, nY, 0x2000);
         return;
       }
 
       break;
       case COLLISION_PATTERN_SMALL_NO_PRESENCE:
-        RemoveCollision_Cross(pRoom, nX, nY, eCollisionFlag);
+        sRemoveCollisionCross(pRoom, nX, nY, eCollisionFlag);
       break;
       default:
         return;
     }
 }
 
-eCollisionFlags __fastcall RemoveGetCollision_Width(D2RoomStrc * pRoom, int32_t nOldX, int32_t nOldY, int32_t nNewX, int32_t nNewY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag, int32_t eCollFlags) {
-    RemoveCollision_Width(pRoom, nOldX, nOldY, nWidth, eCollisionFlag);
-    eCollisionFlags eCollisionResult = CheckCollision_BlockAll_Width(pRoom, nNewX, nNewY, nWidth, eCollFlags);
+eCollisionFlags __fastcall RemoveGetCollisionWidth(D2RoomStrc * pRoom, int32_t nOldX, int32_t nOldY, int32_t nNewX, int32_t nNewY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag, int32_t eCollFlags) {
+    RemoveCollisionWidth(pRoom, nOldX, nOldY, nWidth, eCollisionFlag);
+    eCollisionFlags eCollisionResult = CheckCollisionBlockAllWidth(pRoom, nNewX, nNewY, nWidth, eCollFlags);
     if ((eCollisionResult & (COLBIT_MISSILE_BARRIER | COLBIT_WALL)) != COLBIT_NONE) {
-      AddCollision_Width(pRoom, nOldX, nOldY, nWidth, eCollisionFlag);
+      AddCollisionWidth(pRoom, nOldX, nOldY, nWidth, eCollisionFlag);
       return eCollisionResult;
     }
 
-    AddCollision_Width(pRoom, nNewX, nNewY, nWidth, eCollisionFlag);
+    AddCollisionWidth(pRoom, nNewX, nNewY, nWidth, eCollisionFlag);
     return eCollisionResult;
 }
 
 // 1.14d mac: 001378c1
-eCollisionFlags __fastcall RemoveGetCollision_Type(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nCheckX, int32_t nCheckY, int32_t nType, int32_t eCollisionFlag, int32_t eCheckCollisionFlag) {
-    RemoveCollision_Type(pRoom, nX, nY, nType, eCollisionFlag);
-    eCollisionFlags eCollisionResult = CheckCollision_BlockAll_Type(pRoom, nCheckX, nCheckY, nType, eCheckCollisionFlag);
+eCollisionFlags __fastcall RemoveGetCollisionType(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nCheckX, int32_t nCheckY, int32_t nType, int32_t eCollisionFlag, int32_t eCheckCollisionFlag) {
+    RemoveCollisionType(pRoom, nX, nY, nType, eCollisionFlag);
+    eCollisionFlags eCollisionResult = CheckCollisionBlockAllType(pRoom, nCheckX, nCheckY, nType, eCheckCollisionFlag);
     if (eCollisionResult == COLBIT_NONE) {
-      AddCollision_Type(pRoom, nCheckX, nCheckY, nType, eCollisionFlag);
+      AddCollisionType(pRoom, nCheckX, nCheckY, nType, eCollisionFlag);
     } else {
-      AddCollision_Type(pRoom, nX, nY, nType, eCollisionFlag);
+      AddCollisionType(pRoom, nX, nY, nType, eCollisionFlag);
     }
 
     return eCollisionResult;
 }
 
-int32_t __fastcall UpdateGetCollision_Unused(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nCheckX, int32_t nCheckY, int32_t nType, int32_t eCollisionFlag, int32_t eCheckCollisionFlags) {
+int32_t __fastcall UpdateGetCollision(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nCheckX, int32_t nCheckY, int32_t nType, int32_t eCollisionFlag, int32_t eCheckCollisionFlags) {
     int32_t _eCheckResult;
     eCollisionFlags eCheckResult;
-    RemoveCollision_Type(pRoom, nX, nY, nType, eCollisionFlag);
-    _eCheckResult = CheckCollision_BlockPlayer_Type(pRoom, nCheckX, nCheckY, nType, eCheckCollisionFlags);
-    AddCollision_Type(pRoom, nX, nY, nType, eCollisionFlag);
+    RemoveCollisionType(pRoom, nX, nY, nType, eCollisionFlag);
+    _eCheckResult = CheckCollisionBlockPlayerType(pRoom, nCheckX, nCheckY, nType, eCheckCollisionFlags);
+    AddCollisionType(pRoom, nX, nY, nType, eCollisionFlag);
     return _eCheckResult;
 }
 
 // 1.14d mac: 0013795c
-eCollisionFlags __fastcall UpdateGetCollision_Width(D2RoomStrc * pOldRoom, int32_t nOldX, int32_t nOldY, D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag, int32_t eCollisionFlagCheck) {
+eCollisionFlags __fastcall UpdateGetCollisionWidth(D2RoomStrc * pOldRoom, int32_t nOldX, int32_t nOldY, D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag, int32_t eCollisionFlagCheck) {
     if (pOldRoom) {
-      RemoveCollision_Width(pOldRoom, nOldX, nOldY, nWidth, eCollisionFlag);
+      RemoveCollisionWidth(pOldRoom, nOldX, nOldY, nWidth, eCollisionFlag);
     }
 
-    eCollisionFlags eOldCollision = CheckCollision_BlockAll_Width(pRoom, nX, nY, nWidth, eCollisionFlagCheck);
-    AddCollision_Width(pRoom, nX, nY, nWidth, eCollisionFlag);
+    eCollisionFlags eOldCollision = CheckCollisionBlockAllWidth(pRoom, nX, nY, nWidth, eCollisionFlagCheck);
+    AddCollisionWidth(pRoom, nX, nY, nWidth, eCollisionFlag);
     return eOldCollision;
 }
 
 // 1.14d mac: 001379e2
-uint16_t __fastcall UpdateCollision_Width(D2RoomStrc * pOldRoom, int32_t nOldX, int32_t nOldY, D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag) {
+uint16_t __fastcall UpdateCollisionWidth(D2RoomStrc * pOldRoom, int32_t nOldX, int32_t nOldY, D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag) {
     if (pOldRoom) {
-      RemoveCollision_Width(pOldRoom, nOldX, nOldY, nWidth, eCollisionFlag);
+      RemoveCollisionWidth(pOldRoom, nOldX, nOldY, nWidth, eCollisionFlag);
     }
 
-    AddCollision_Width(pRoom, nX, nY, nWidth, eCollisionFlag);
+    AddCollisionWidth(pRoom, nX, nY, nWidth, eCollisionFlag);
     return 0;
 }
 
-int32_t __fastcall UpdateGetCollision_Type(D2RoomStrc * pOldRoom, int32_t nOldX, int32_t nOldY, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nType, int32_t eCollisionFlag, int32_t eCollFlags) {
+int32_t __fastcall UpdateGetCollisionType(D2RoomStrc * pOldRoom, int32_t nOldX, int32_t nOldY, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nType, int32_t eCollisionFlag, int32_t eCollFlags) {
     int32_t _eCheckResult;
     eCollisionFlags eCheckResult;
     if (pOldRoom) {
-      RemoveCollision_Type(pOldRoom, nOldX, nOldY, nType, eCollisionFlag);
+      RemoveCollisionType(pOldRoom, nOldX, nOldY, nType, eCollisionFlag);
     }
 
-    _eCheckResult = CheckCollision_BlockPlayer_Type(pRoom, nX, nY, nType, eCollFlags);
+    _eCheckResult = CheckCollisionBlockPlayerType(pRoom, nX, nY, nType, eCollFlags);
     if (!_eCheckResult) {
-      AddCollision_Type(pRoom, nX, nY, nType, eCollisionFlag);
+      AddCollisionType(pRoom, nX, nY, nType, eCollisionFlag);
     } else {
       if (pOldRoom) {
-        AddCollision_Type(pOldRoom, nOldX, nOldY, nType, eCollisionFlag);
+        AddCollisionType(pOldRoom, nOldX, nOldY, nType, eCollisionFlag);
       }
     }
 
     return _eCheckResult;
 }
 
-void __fastcall UpdateCollision_Type(D2RoomStrc * pOldRoom, int32_t nOldX, int32_t nOldY, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nType, int32_t eCollisionFlag) {
+void __fastcall UpdateCollisionType(D2RoomStrc * pOldRoom, int32_t nOldX, int32_t nOldY, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nType, int32_t eCollisionFlag) {
     if (!pOldRoom) {
       return;
     }
 
-    RemoveCollision_Type(pOldRoom, nOldX, nOldY, nType, eCollisionFlag);
-    AddCollision_Type(pRoom, nX, nY, nType, eCollisionFlag);
+    RemoveCollisionType(pOldRoom, nOldX, nOldY, nType, eCollisionFlag);
+    AddCollisionType(pRoom, nX, nY, nType, eCollisionFlag);
 }
 
 }} // namespace D2Common::Collision

@@ -175,11 +175,11 @@ static void __stdcall Q27_SpawnDiabloPortal(D2QuestArgStrc * pQuestArgs, D2Quest
     int32_t nSpawnMaxTries;
     D2Common::Units::GetCoords(pQuestArgs->pTarget, &ptSpawnPos);
     ptSpawnPos.x += 5;
-    pPortalRoom = D2Common::Units::UNITS_GetRoom(pQuestArgs->pTarget);
+    pPortalRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
     nSearchIterations = 100;
     nSpawnMaxTries = 0xc;
     pRoomsNear = &pPortalRoom;
-    FindSpawnableLocation(D2Common::Units::UNITS_GetRoom(pQuestArgs->pTarget), &ptSpawnPos, 2, 0x400, pRoomsNear, nSpawnMaxTries, nSearchIterations);
+    FindSpawnableLocation(D2Common::Units::UnitGetRoom(pQuestArgs->pTarget), &ptSpawnPos, 2, 0x400, pRoomsNear, nSpawnMaxTries, nSearchIterations);
     if (!pPortalRoom) {
       return;
     }
@@ -440,7 +440,7 @@ uint8_t __fastcall QuitGameAfterDia(::SGAMEDATA * pGame, D2QuestDataStrc * pQues
       if ((uint32_t)pDVar1->nDiabloKillTick >= 10 && pDVar1->bWaitingForSealSpawn != '\0') {
         pDVar2 = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pDVar1->nSealObjectGUID);
         if (pDVar2) {
-          pDVar2 = Q27_SpawnDiablo(pQuestData->pGame, D2Common::Units::UNITS_GetRoom(pDVar2), D2Common::Units::GetXPosFromDynamicPathUnit(pDVar2), D2Common::Units::GetYPosFromDynamicPathUnit(pDVar2), pDVar1);
+          pDVar2 = Q27_SpawnDiablo(pQuestData->pGame, D2Common::Units::UnitGetRoom(pDVar2), D2Common::Units::GetXPosFromDynamicPathUnit(pDVar2), D2Common::Units::GetYPosFromDynamicPathUnit(pDVar2), pDVar1);
           if (pDVar2) {
             pDVar1->bWaitingForDiabloSpawn = 0;
             pDVar1->bDiabloSpawnStarted = 0;
@@ -528,12 +528,12 @@ void __fastcall Q27_PartyMember_SetCompleted(::SGAMEDATA * pGame, D2UnitStrc * p
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
     if (neAct != ACT_IV) {
       return;
@@ -737,7 +737,7 @@ BOOL __fastcall Q27_PlayerCheckNearDiablo(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -753,7 +753,7 @@ BOOL __fastcall Q27_PlayerCheckNearDiablo(::SGAMEDATA * pGame, D2UnitStrc * pUni
       bIsNearDiablo = 1;
     } else {
       uint32_t i;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
       for (i = 0; i < nAdjacentRoomCount; i++) {
         if (ppAdjacentRooms[i] == (D2RoomStrc*)pDVar1->pDiabloRoom) {
           bIsNearDiablo = 1;
@@ -802,9 +802,9 @@ static void __stdcall Q27_ActivateAllSealsKillChaos(D2QuestDataA4Q2Strc * pQuest
 
     pQuestSpecificData->bAllSealsActivated = 1;
     NotifyPlayersAboutEvent(pGame, 0xc);
-    for (pRoom = D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomFromAct(pGame->pAct[3]); pRoom; pRoom = pRoom->pDrlgRoomNext) {
+    for (pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(pGame->pAct[3]); pRoom; pRoom = pRoom->pDrlgRoomNext) {
       eD2LevelId eRoomLevel;
-      eRoomLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      eRoomLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       if (eRoomLevel == LEVEL_ChaosSanctuary) {
         pNextUnit = pRoom->pUnitList;
         while (pUnit = pNextUnit) {
@@ -812,7 +812,7 @@ static void __stdcall Q27_ActivateAllSealsKillChaos(D2QuestDataA4Q2Strc * pQuest
           if (UnitGetType(pUnit) == UNIT_MONSTER && UnitGetClass(pUnit) != 0xf3) {
             bMonDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
             if (!bMonDead) {
-              nMonAlignment = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit);
+              nMonAlignment = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
               if (!nMonAlignment) {
                 Monster::MonsterMode::MONMODE_InitModeChange(pUnit, Death, &sMonsterKill);
                 Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
@@ -864,7 +864,7 @@ void __fastcall Q27_Callback_08_KillHandler(D2QuestDataStrc * pQuestData, D2Ques
 
       pQuestSpecificData->bDiabloKilledBroadcast = 1;
       bKillerNotCompleted = false;
-      pDiabloRoom = D2Common::Units::UNITS_GetRoom(pQuestArgs->pTarget);
+      pDiabloRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
       if (pDiabloRoom) {
         pQuestSpecificData->pDiabloRoom = (uint8_t*)pDiabloRoom;
         if (pQuestArgs->pPlayer) {
@@ -993,7 +993,7 @@ BOOL __fastcall OBJOP_A4Q2_DiabloSealActivateKillChaos(D2ObjectOperateFnArg * pO
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;
     if (!pVictim || pVictim->eAnimMode.ePlayerMode == Death) {
       D2Common::Units::ChangeAnimMode(pVictim, 1);
-      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pOperation->nObjectClassId);
+      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       ::SGAMEDATA* pGame = pOperation->sArg.pGame;
       GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 7) + pGame->dwGameFrame, 0, 0);
       D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TerrorsEnd);
@@ -1155,12 +1155,12 @@ BOOL __fastcall OBJOP_A4Q2_PandemoniumFortressGate(D2ObjectOperateFnArg * pOpera
       }
     }
 
-    D2RoomStrc* pAttackerRoom = D2Common::Units::UNITS_GetRoom(pOperation->pAttacker);
+    D2RoomStrc* pAttackerRoom = D2Common::Units::UnitGetRoom(pOperation->pAttacker);
     if (!pAttackerRoom) {
       return 0;
     }
 
-    eD2LevelId ePlayerLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pAttackerRoom);
+    eD2LevelId ePlayerLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pAttackerRoom);
     eAct ePlayerAct = D2Common::Drlg::GetActNoFromLevelNumber(ePlayerLevel);
     if (ePlayerAct != ACT_IV) {
       return 0;

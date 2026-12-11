@@ -15,7 +15,7 @@
       "namespace": "D2Common::Waypoints",
       "calledFunctions": [
         "FindLevelIdByWaypointId",
-        "TXT_Levels_GetLine"
+        "LevelsGetLine"
       ],
       "usedTypes": [
         "D2LevelsTxt",
@@ -46,7 +46,7 @@
       "namespace": "D2Common::Waypoints",
       "calledFunctions": [
         "FindWaypointIdByLevelId",
-        "TXT_Levels_GetLine"
+        "LevelsGetLine"
       ],
       "usedTypes": [
         "D2LevelsTxt",
@@ -160,7 +160,7 @@
       ]
     },
     {
-      "name": "WAYPOINT_UpgradeSignature",
+      "name": "UpgradeSignature",
       "address": "00660f80",
       "lines": [
         {
@@ -170,7 +170,7 @@
       ],
       "namespace": "D2Common::Waypoints",
       "calledFunctions": [
-        "WAYPOINT_UpgradeSignature",
+        "UpgradeSignature",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

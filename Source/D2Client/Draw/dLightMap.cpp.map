@@ -377,9 +377,9 @@
       "calledFunctions": [
         "ROOM_GetAmbientLightColor",
         "ROOM_GetLevelLightColor",
-        "GetRGB_IntensityFromRoom",
-        "DRLGENV_GetLightColorFromAct",
-        "DRLGENV_GetIntensityFromAct"
+        "GetRGBIntensityFromRoom",
+        "DrlgEnvGetLightColorFromAct",
+        "DrlgEnvGetIntensityFromAct"
       ],
       "usedTypes": [
         "D2ColorInfo",
@@ -427,11 +427,11 @@
       "calledFunctions": [
         "LIGHTMAP_InitFromPlayerAndRooms",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "LIGHTMAP_FillGridRect",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "ROOM_GetAmbientLightColor",
-        "DRLGROOM_GetRoomCoordinates"
+        "DrlgRoomGetRoomCoordinates"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -461,7 +461,7 @@
       "calledFunctions": [
         "LIGHTMAP_ClearToBlack",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "LIGHTMAP_FillGridRect"
       ],
       "usedTypes": [
@@ -697,10 +697,10 @@
         "memset",
         "UNITS_FindClientSideUnit",
         "UNITS_FindServerSideUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "CheckCollision_BlockPlayerMissile",
+        "CheckCollisionBlockPlayerMissile",
         "LIGHTMAP_ComputeInterpolationDir",
         "LIGHTMAP_InterpolateCell",
         "GetInstructionPointer",
@@ -811,9 +811,9 @@
       "calledFunctions": [
         "LIGHTMAP_BuildCollisionFlags",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "CheckCollision_BlockPlayerMissile"
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
+        "CheckCollisionBlockPlayerMissile"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -906,10 +906,10 @@
         "exit",
         "UNITS_FindClientSideUnit",
         "UNITS_FindServerSideUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPos",
         "GetYPos",
-        "DRLGROOM_FindBetterNearbyRoom"
+        "DungeonFindRoomGame"
       ],
       "usedTypes": [
         "D2LightMapStrc",

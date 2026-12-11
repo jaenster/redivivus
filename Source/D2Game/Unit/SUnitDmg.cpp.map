@@ -45,7 +45,7 @@
       "calledFunctions": [
         "DAMAGE_RollPhysicalDamageRange",
         "D2ApplyPercent",
-        "RANDOM_RandomNumberSelector"
+        "RandomRandomNumberSelector"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -92,7 +92,7 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_RollElementalDamageWithBonus",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "DAMAGE_RollPhysicalDamageRange"
       ],
       "usedTypes": [
@@ -170,10 +170,10 @@
       "calledFunctions": [
         "DAMAGE_ApplyHealingToUnit",
         "CheckForModeZeroDeath",
-        "UNIT_GetUnitState",
-        "STATLIST_GetMaxLifeFromUnit",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat"
+        "StatsGetState",
+        "GetMaxLifeFromUnit",
+        "StatsGetCurrentStat",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -203,9 +203,9 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_ApplyManaToUnit",
-        "STATLIST_GetMaxManaFromUnit",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat"
+        "GetMaxManaFromUnit",
+        "StatsGetCurrentStat",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -235,8 +235,8 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_DrainManaFromUnit",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat"
+        "StatsGetCurrentStat",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -266,8 +266,8 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_DrainStaminaFromUnit",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat"
+        "StatsGetCurrentStat",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -299,16 +299,16 @@
         "DAMAGE_ApplyStun",
         "CheckMonsterType",
         "UnitIsMarkedBoss",
-        "TXT_MonStats_GetLine",
-        "MONSTER_GetMercType",
+        "MonStatsGetLine",
+        "GetMercType",
         "GetStatsByState",
         "GetGamePointer",
-        "SetTimeout_WithFlag",
+        "SetTimeoutWithFlag",
         "SetEvent",
         "AllocStatList",
         "SetState",
-        "STATLIST_SetExpireFunction",
-        "STATLIST_AttachStatListToUnit"
+        "SetExpireFunc",
+        "AttachStatListToUnit"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -354,11 +354,11 @@
         "SetEvent",
         "SetState",
         "AllocStatList",
-        "STATLIST_SetStatValue",
-        "STATLIST_SetExpireFunction",
-        "STATLIST_AttachStatListToUnit",
-        "STATLIST_GetBaseStatValue",
-        "STATSEX_SetStatListTimeout",
+        "SetStatValue",
+        "SetExpireFunc",
+        "AttachStatListToUnit",
+        "GetBaseStatValue",
+        "SetStatListTimeout",
         "D2AddStatToStatsListEx"
       ],
       "usedTypes": [
@@ -401,7 +401,7 @@
       "calledFunctions": [
         "DAMAGE_OnColdExpire",
         "CheckForModeZeroDeath",
-        "STATES_DoesStateStayOnDeath",
+        "StatesDoesStateStayOnDeath",
         "SetState",
         "UpdateAnimSpeed"
       ],
@@ -445,11 +445,11 @@
         "SetEvent",
         "SetState",
         "AllocStatList",
-        "STATLIST_SetStatValue",
-        "STATLIST_SetExpireFunction",
-        "STATLIST_AttachStatListToUnit",
-        "STATLIST_GetBaseStatValue",
-        "STATSEX_SetStatListTimeout",
+        "SetStatValue",
+        "SetExpireFunc",
+        "AttachStatListToUnit",
+        "GetBaseStatValue",
+        "SetStatListTimeout",
         "D2AddStatToStatsListEx"
       ],
       "usedTypes": [
@@ -527,13 +527,13 @@
         "SetState",
         "AllocStatList",
         "SetEvent",
-        "STATLIST_SetExpireFunction",
-        "STATLIST_AttachStatListToUnit",
-        "STATLIST_SetStatValue",
+        "SetExpireFunc",
+        "AttachStatListToUnit",
+        "SetStatValue",
         "UpdateAnimSpeed",
-        "STATLIST_GetExpireFrame",
-        "SetTimeout_WithFlag",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset"
+        "GetExpireFrame",
+        "SetTimeoutWithFlag",
+        "MonStatsMonStats2GetFlagsByBitOffset"
       ],
       "usedTypes": [
         "D2DifficultyLevelsTxt",
@@ -573,7 +573,7 @@
       "calledFunctions": [
         "SUNITDMG_StatExpireCallback_ResumeAI",
         "CheckForModeZeroDeath",
-        "STATES_DoesStateStayOnDeath",
+        "StatesDoesStateStayOnDeath",
         "SetState",
         "GetGamePointer",
         "FreeCombatAndChangeAnimMode",
@@ -619,21 +619,21 @@
         "SUNITDMG_StatExpireCallback_ResumeAI",
         "DAMAGE_ApplyFreeze",
         "DAMAGE_ApplyCold",
-        "UNIT_GetUnitState",
-        "TXT_MonStats_GetLine",
+        "StatsGetState",
+        "MonStatsGetLine",
         "UnitIsMarkedBoss",
         "CheckMonsterType",
-        "MONSTER_GetMercType",
+        "GetMercType",
         "GetStatsByState",
         "GetGamePointer",
         "DAMAGE_GetMonsterColdEffect",
         "GetDifficultyLevels",
         "SetState",
         "AllocStatList",
-        "STATLIST_SetExpireFunction",
-        "STATLIST_AttachStatListToUnit",
-        "STATLIST_GetExpireFrame",
-        "SetTimeout_WithFlag",
+        "SetExpireFunc",
+        "AttachStatListToUnit",
+        "GetExpireFrame",
+        "SetTimeoutWithFlag",
         "SetEvent",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -680,13 +680,13 @@
         "D2ApplyPercent",
         "DAMAGE_CalculatePhysicalDamage",
         "PLAYER_GetActiveWeaponForSkill",
-        "STATSEX_GetCurrentStat",
-        "INVENTORY_GetWeaponHandedness",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "ITEM_GetItemsTxt_wStrBonus",
-        "ITEM_GetItemsTxt_wDexBonus",
-        "SKILLS_GetItemBonusDamage",
-        "RANDOM_RandomNumberSelector"
+        "StatsGetCurrentStat",
+        "GetWeaponHandedness",
+        "UnitGetStatValueUnchecked",
+        "GetItemsTxtStrBonus",
+        "GetItemsTxtDexBonus",
+        "GetItemBonusDamage",
+        "RandomRandomNumberSelector"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -744,7 +744,7 @@
       "calledFunctions": [
         "DAMAGE_ApplyDemonBonus",
         "IsDemon",
-        "STATLIST_UnitGetStatValueUnchecked"
+        "UnitGetStatValueUnchecked"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -780,10 +780,10 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_ApplyUndeadBonusDamage",
-        "MONSTER_IsMonsterUndead",
+        "IsMonsterUndead",
         "PLAYER_GetActiveWeaponForSkill",
-        "ITEMS_IsA",
-        "STATLIST_UnitGetStatValueUnchecked"
+        "ITEMSIsA",
+        "UnitGetStatValueUnchecked"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -819,7 +819,7 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_ApplyMonsterTypeBonusDamage",
-        "STATLIST_GetItemStatBonusValues"
+        "GetItemStatBonusValues"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -882,24 +882,24 @@
       "calledFunctions": [
         "DAMAGE_CalculateOffensiveDamage",
         "EQUIPMENT_RecalcDualWieldWeaponStats",
-        "STATSEX_GetAlignment",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat",
+        "StatsGetAlignment",
+        "UnitGetStatValueUnchecked",
+        "StatsGetCurrentStat",
+        "SetUnitStat",
         "IsDemon",
         "DAMAGE_ApplyUndeadBonusDamage",
         "DAMAGE_ApplyMonsterTypeBonusDamage",
         "DAMAGE_CalculatePhysicalDamage",
         "PLAYER_GetActiveWeaponForSkill",
-        "SKILLS_GetItemBonusDamage",
+        "GetItemBonusDamage",
         "RollBetweenMinAndMax",
         "DAMAGE_RollElementalDamageWithBonus",
-        "MONSTER_GetMercType",
+        "GetMercType",
         "DAMAGE_RollPhysicalDamageRange",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "UNITEVENT_DispatchEventsByType",
         "D2ApplyPercent",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "ApplyDamageCritical",
         "WEAPON_ApplyEquippedWeaponStats"
       ],
@@ -953,9 +953,9 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_CalculateResistance",
-        "STATSEX_GetCurrentStat",
-        "UNIT_GetUnitState",
-        "MONSTER_IsMonsterUndead"
+        "StatsGetCurrentStat",
+        "StatsGetState",
+        "IsMonsterUndead"
       ],
       "usedTypes": [
         "D2DamageContext",
@@ -986,7 +986,7 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_AbsorbDamageByPercent",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "D2ApplyPercent"
       ],
       "usedTypes": [
@@ -1061,10 +1061,10 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_CalculateExperienceMultiplier",
-        "MONSTER_GetMercType",
+        "GetMercType",
         "CheckFlags",
         "UnitIsMarkedBoss",
-        "MONSTERS_CheckMonStatFlag0xc_Bit7"
+        "CheckMonStatFlag0xcBit7"
       ],
       "usedTypes": [
         "D2DamageContext",
@@ -1092,8 +1092,8 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_ProcessFreezeAndPoisonImmunity",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "UNIT_GetUnitState"
+        "UnitGetStatValueUnchecked",
+        "StatsGetState"
       ],
       "usedTypes": [
         "D2DamageContext",
@@ -1120,13 +1120,13 @@
       "calledFunctions": [
         "DAMAGE_ApplyDefensiveReduction",
         "GetDifficultyLevels",
-        "MONSTER_GetMercType",
-        "STATSEX_GetCurrentStat",
+        "GetMercType",
+        "StatsGetCurrentStat",
         "D2ApplyPercent",
         "DAMAGE_CalculateExperienceMultiplier",
         "UNITEVENT_DispatchEventsByType",
         "DAMAGE_ProcessFreezeAndPoisonImmunity",
-        "MONSTER_IsMonsterUndead",
+        "IsMonsterUndead",
         "IsDemon",
         "DAMAGE_ApplyElementalDamageWithResist"
       ],
@@ -1201,18 +1201,18 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_ApplyLifeAndManaLeech",
-        "SKILLS_GetStateTransformGfx",
-        "STATSEX_GetCurrentStat",
+        "GetStateTransformGfx",
+        "StatsGetCurrentStat",
         "D2ApplyPercent",
-        "STATLIST_GetMaxLifeFromUnit",
-        "STATLIST_AddUnitStat",
+        "GetMaxLifeFromUnit",
+        "AddUnitStat",
         "GetGamePointer",
         "GetDifficultyLevels",
-        "MONSTER_GetMercType",
+        "GetMercType",
         "DAMAGE_ApplyManaToUnit",
         "DAMAGE_ApplyHealingToUnit",
         "SetOverlay",
-        "UNIT_GetModuloFromSeed"
+        "UnitGetModuloFromSeed"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1258,19 +1258,19 @@
       "calledFunctions": [
         "DAMAGE_ApplyDamageToUnit",
         "UNITS_CheckIfCanAttackTarget",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
-        "TXT_MonStats_GetLine",
-        "TXT_MonStats_GetFlagsByBitOffset",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
+        "MonStatsGetLine",
+        "MonStatsGetFlagsByBitOffset",
         "CheckForModeZeroDeath",
         "StoreLastAttacker",
         "DAMAGE_ApplyDefensiveReduction",
         "UNITEVENT_DispatchEventsByType",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "DAMAGE_ApplyLifeAndManaLeech",
         "MONSTER_DispatchUModOnAttack",
         "DAMAGE_ApplyHealingToUnit",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "DAMAGE_DrainManaFromUnit",
         "DAMAGE_DrainStaminaFromUnit",
         "DAMAGE_ApplyStun",
@@ -1434,9 +1434,9 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_ShouldSkipHitRecovery",
-        "UNIT_GetUnitState",
-        "STATLIST_GetMaxLifeFromUnit",
-        "RNG_GetRandomInRange",
+        "StatsGetState",
+        "GetMaxLifeFromUnit",
+        "RngGetRandomInRange",
         "GetSomeMonsterStatFlag"
       ],
       "usedTypes": [
@@ -1473,10 +1473,10 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_RemoveObjectAtSameCoords",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetCoords",
         "ChangeAnimMode",
-        "RemoveCollision_Vector"
+        "RemoveCollisionVector"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1508,7 +1508,7 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "SERVER_KillMonster",
-        "TXT_MonStats_GetFlagsByBitOffset",
+        "MonStatsGetFlagsByBitOffset",
         "GetOwnerUnit",
         "SERVERUNIT_RemovePetFromUnit",
         "SERVER_AwardKillExperience",
@@ -1521,7 +1521,7 @@
         "GetDirectionToCoords",
         "MONSTERAI_ExecuteLifecycleTransition",
         "QUEST_OnMonsterKilled",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset",
+        "MonStatsMonStats2GetFlagsByBitOffset",
         "DAMAGE_RemoveObjectAtSameCoords"
       ],
       "usedTypes": [
@@ -1636,24 +1636,24 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "SERVER_GetHitCalculation",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
-        "TXT_MonStats_GetLine",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
+        "MonStatsGetLine",
         "DAMAGE_GetElementalDamageTypeFlags",
-        "UNIT_GetUnitState",
-        "STATSEX_GetCurrentStat",
+        "StatsGetState",
+        "StatsGetCurrentStat",
         "PLRMODES_MoveToLocation",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "PLRMODES_StartModeID",
         "GetStatsByState",
         "DAMAGE_ShouldSkipHitRecovery",
-        "ROOM_LinkUnitToUpdateList",
-        "STATLIST_GetBaseStatValue",
-        "SKILLS_GetSkillByEnum",
-        "TXT_Skills_GetLine",
+        "RoomLinkUnitToUpdateList",
+        "GetBaseStatValue",
+        "GetSkillByEnum",
+        "SkillsGetLine",
         "SetupUpdateEvent_AttachEventSound",
-        "SKILL_GetFlags",
-        "SKILL_SetFlags",
+        "GetFlags",
+        "SetFlags",
         "GetSomeMonsterStatFlag",
         "MONSTER_SetSandLeaperHitResultFlag",
         "SERVER_KillMonster",
@@ -1715,9 +1715,9 @@
         "DAMAGE_ReduceEquipmentDurability",
         "PLAYER_GetActiveWeaponForSkill",
         "ITEMS_ReduceDurability",
-        "INVENTORY_GetItemByGridOffset",
-        "ITEMS_IsA",
-        "RANDOM_RandomNumberSelector"
+        "GetItemByGridOffset",
+        "ITEMSIsA",
+        "RandomRandomNumberSelector"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1885,7 +1885,7 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_CheckPreventHealAndSetState",
-        "STATLIST_UnitGetStatValueUnchecked",
+        "UnitGetStatValueUnchecked",
         "SetStateWithExpiryTime"
       ],
       "usedTypes": [
@@ -1917,13 +1917,13 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_ApplyIgnoreAndFractionalAC",
-        "STATLIST_UnitGetStatValueUnchecked",
+        "UnitGetStatValueUnchecked",
         "CheckMonsterType",
         "UnitIsMarkedBoss",
-        "MONSTER_GetMercType",
+        "GetMercType",
         "D2ApplyPercent",
         "IsDemon",
-        "MONSTER_IsMonsterUndead"
+        "IsMonsterUndead"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1962,15 +1962,15 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_RollAttackHit",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetDefense",
         "GetAttackRate",
         "DAMAGE_ApplyIgnoreAndFractionalAC",
         "PLAYER_GetActiveWeaponForSkill",
-        "SKILLS_GetItemBonusDamage",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "TXT_MonStats_GetLine",
-        "STATLIST_GetItemStatBonusValues",
+        "GetItemBonusDamage",
+        "UnitGetStatValueUnchecked",
+        "MonStatsGetLine",
+        "GetItemStatBonusValues",
         "DAMAGE_CheckMonsterTypeVsMonsterType",
         "D2ApplyPercent",
         "GetGamePointer",
@@ -2020,7 +2020,7 @@
         "DAMAGE_CalculateAndApplyDamage",
         "DAMAGE_CalculateOffensiveDamage",
         "DAMAGE_ApplyDefensiveReduction",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "DAMAGE_AddDamageListEntry"
       ],
       "usedTypes": [
@@ -2067,9 +2067,9 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_GetPassiveWeaponBlock",
-        "INVENTORY_GetItemByGridOffset",
-        "STATLIST_GetItemStatBonusValues",
-        "ITEMS_IsA"
+        "GetItemByGridOffset",
+        "GetItemStatBonusValues",
+        "ITEMSIsA"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -2099,12 +2099,12 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_CheckDefenseEvasion",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetGamePointer",
         "SUNITDMG_DebugTraceAvoidRoll",
         "DAMAGE_GetPassiveWeaponBlock",
-        "COMPOSIT_GetWeaponClassWithTransform",
-        "UNIT_GetModuloFromSeed"
+        "GetWeaponClassWithTransform",
+        "UnitGetModuloFromSeed"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2188,15 +2188,15 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_ApplyAreaOfEffectDamage",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
         "memset",
-        "InitializeUnitFindData",
-        "UNITFINDS_FindCullRange",
+        "InitUnitFindData",
+        "UnitFindCullRange",
         "GetOwnerUnit",
         "FreeUnitFindData",
         "UNITS_CheckIfCanAttackTarget",
-        "SKILLS_HasLineOfSightToUnit",
+        "HasLineOfSightToUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -2310,8 +2310,8 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "SKILL_CalculateDamageForEvent",
-        "SKILL_CalcMinDamage",
-        "SKILL_CalcMaxDamage",
+        "CalcMinDamage",
+        "CalcMaxDamage",
         "DAMAGE_CalculatePhysicalDamage",
         "SetDamageOnEvent"
       ],
@@ -2429,7 +2429,7 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "XP_ApplyLevelExpRatio",
-        "TXT_Experience_GetExpRatio"
+        "ExperienceGetExpRatio"
       ],
       "usedTypes": [
         "int32_t",
@@ -2504,10 +2504,10 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "SERVER_CalculateExperienceForUnit",
-        "TXT_Experience_GetMaxLevel",
+        "ExperienceGetMaxLevel",
         "EXPERIENCE_ApplyLevelDiffPenaulty",
         "XP_ApplyLevelExpRatio",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "D2ApplyPercent",
         "CALC_Experience"
       ],
@@ -2554,11 +2554,11 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "SERVER_PlayerUpdateExperience",
-        "SERVER_GetUnitStat",
-        "TXT_Experience_GetMaxLevel",
-        "TXT_Experience_GetLineLevel",
-        "STATLIST_SetUnitStat",
-        "DATATBLS_GetLevelFromExperience",
+        "GetUnitStat",
+        "ExperienceGetMaxLevel",
+        "ExperienceGetLineLevel",
+        "SetUnitStat",
+        "GetLevelFromExperience",
         "PLAYERSTATS_LevelUp",
         "UNITEVENT_DispatchEventsByType"
       ],
@@ -2606,7 +2606,7 @@
         "GetYPos",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2700,7 +2700,7 @@
       "calledFunctions": [
         "SERVER_GetOwnerFromMonsterUnit",
         "GetOwnerUnit",
-        "STATES_HasExpFlagState",
+        "StatesHasExpFlagState",
         "GetStatsByFlags",
         "GetOwnerType",
         "GetOwnerGUID",
@@ -2743,10 +2743,10 @@
         "SERVER_SEND_MercExperience",
         "GetPlayersPetData",
         "GetHirelingText",
-        "STATSEX_GetCurrentStat",
-        "SERVER_GetUnitStat",
-        "TXT_Experience_GetMaxLevel",
-        "STATLIST_SetUnitStat",
+        "StatsGetCurrentStat",
+        "GetUnitStat",
+        "ExperienceGetMaxLevel",
+        "SetUnitStat",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0xA1_0xA2_0xA0_MercExperience",
         "GetBaseExperience",
@@ -2801,7 +2801,7 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "SERVER_KillExperience",
-        "SERVER_GetUnitStat",
+        "GetUnitStat",
         "SERVER_GetOwnerFromMonsterUnit",
         "SERVER_GetUnitPetByTypeId",
         "SERVER_CalculateExperienceForUnit",
@@ -2844,7 +2844,7 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_AwardKillExperience",
-        "SERVER_GetUnitStat",
+        "GetUnitStat",
         "SERVER_PlayerUpdateExperience",
         "GetOwnerUnit",
         "SERVER_SEND_MercExperience"
@@ -2882,11 +2882,11 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "DAMAGE_SetUnitToLevel",
-        "SERVER_GetUnitStat",
-        "TXT_Experience_GetLineLevel",
+        "GetUnitStat",
+        "ExperienceGetLineLevel",
         "SERVER_PlayerUpdateExperience",
         "GetOwnerUnit",
-        "TXT_Experience_GetMaxLevel",
+        "ExperienceGetMaxLevel",
         "GetPlayersPetData",
         "GetHirelingText",
         "GetBaseExperience",
@@ -2934,7 +2934,7 @@
         "IsInMeleeRange",
         "DAMAGE_RollAttackHit",
         "DAMAGE_CheckBlockAndEvasion",
-        "UNIT_GetUnitState"
+        "StatsGetState"
       ],
       "usedTypes": [
         "D2UnitStrc",

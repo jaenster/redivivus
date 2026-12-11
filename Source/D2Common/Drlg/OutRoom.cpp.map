@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Drlg/OutRoom.cpp",
   "functions": [
     {
-      "name": "DRLGROOMEX_AllocAndInitRoomGrids",
+      "name": "AllocAndInitRoomGrids",
       "address": "0067d2d0",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Common::Drlg",
       "calledFunctions": [
-        "DRLGROOMEX_AllocAndInitRoomGrids",
+        "AllocAndInitRoomGrids",
         "GetActNoFromLevelNumber",
-        "TXT_LevelDefs_GetLine",
-        "DRLGGRID_InitGridCells",
+        "LevelDefsGetLine",
+        "InitGridCells",
         "AlterGridFlag",
-        "DRLGOUTROOM_InitAct1RoomGridCells",
-        "DRLGROOMTILE_AllocRoomTileGrid",
+        "InitAct1RoomGridCells",
+        "AllocRoomTileGrid",
         "memset",
         "SubTypeWpShrine",
         "GetGridFlags",
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "name": "DRLGOUTROOM_FreeDrlgOutdoorRoomData",
+      "name": "FreeDrlgOutdoorRoomData",
       "address": "0067d610",
       "lines": [
         {
@@ -56,9 +56,9 @@
       ],
       "namespace": "D2Common::Drlg::OutRoom",
       "calledFunctions": [
-        "DRLGOUTROOM_FreeDrlgOutdoorRoomData",
-        "DRLGGRID_FreeGrid",
-        "DRLGVER_FreeVertices",
+        "FreeDrlgOutdoorRoomData",
+        "FreeGrid",
+        "FreeVertices",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "name": "DRLGOUTROOM_FreeOutRoomEx",
+      "name": "FreeOutRoomEx",
       "address": "0067d680",
       "lines": [
         {
@@ -84,9 +84,9 @@
       ],
       "namespace": "D2Common::Drlg::OutRoom",
       "calledFunctions": [
-        "DRLGOUTROOM_FreeOutRoomEx",
-        "DRLGGRID_FreeGrid",
-        "DRLGVER_FreeVertices"
+        "FreeOutRoomEx",
+        "FreeGrid",
+        "FreeVertices"
       ],
       "usedTypes": [
         "D2DrlgOutdoorRoomStrc",
@@ -102,7 +102,7 @@
       ]
     },
     {
-      "name": "DRLGOUTROOM_AllocOutdoorRoomData",
+      "name": "AllocOutdoorRoomData",
       "address": "0067d6d0",
       "lines": [
         {
@@ -112,7 +112,7 @@
       ],
       "namespace": "D2Common::Drlg::OutRoom",
       "calledFunctions": [
-        "DRLGOUTROOM_AllocOutdoorRoomData",
+        "AllocOutdoorRoomData",
         "AllocServerMemory",
         "memset"
       ],

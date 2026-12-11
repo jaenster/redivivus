@@ -583,8 +583,8 @@
         "GFX_GetUnitSpriteOffset",
         "PARTICLE_GetX",
         "PARTICLE_GetScreenZ",
-        "DRLG_ScreenToWorldShift5",
-        "DRLG_MapWorldToScreenCoords"
+        "ScreenToWorldShift5",
+        "MapWorldToScreenCoords"
       ],
       "usedTypes": [
         "D2ParticleStrc",

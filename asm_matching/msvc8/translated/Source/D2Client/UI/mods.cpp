@@ -168,7 +168,7 @@ void __fastcall SKILLDESC_FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszT
     uint16_t* wszToSeparator = D2Lang::StrTable::strtable::GetLocaleString(0xfa3);
     uint16_t* wszText2 = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
 
-    const int32_t nStatCount = D2Common::Stats::StatsEx::STATLIST_GetItemStatBonusValues(pUnit, nParam2, anStatValues, 0x80);
+    const int32_t nStatCount = D2Common::Stats::StatsEx::GetItemStatBonusValues(pUnit, nParam2, anStatValues, 0x80);
     for (int i = 0; i < nStatCount; i++) {
       wString2[0] = L'\0';
       wString1[0] = L'\0';
@@ -205,7 +205,7 @@ void __fastcall SKILLDESC_FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszT
       if (nParam2 == 0x6b) {
         D2Lang::Unicode::UNISYS::toUnicode(wString2, wszText2);
         int nCharClass = 7;
-        if (D2Common::Skills::SKILLS_GetCharClassFromSkillId_Validated(nSkillId, &nCharClass)) {
+        if (D2Common::Skills::GetCharClassFromSkillIdValidated(nSkillId, &nCharClass)) {
           if (nCharClass < 0 || nCharClass >= 7) {
             D2Lang::Unicode::UNISYS::toUnicode(wString2, wszMinus);
             D2Lang::Unicode::UNISYS::toUnicode(wszText, wString2);
@@ -857,75 +857,75 @@ static void __stdcall SKILLDESC_BuildStatListDesc(D2UnitStrc * pUnit, D2StatList
         if (eUnitStat != ~UNITSTAT_strength && true) {
           switch (eUnitStat) {
             case UNITSTAT_firemindam:
-              iVar1 = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eUnitStat, 0);
+              iVar1 = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x18] = iVar1;
             break;
             case UNITSTAT_firemaxdam:
-              iVar1 = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eUnitStat, 0);
+              iVar1 = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x19] = iVar1;
             break;
             case UNITSTAT_lightmindam:
-              iVar1 = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eUnitStat, 0);
+              iVar1 = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x12] = iVar1;
             break;
             case UNITSTAT_lightmaxdam:
-              iVar1 = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eUnitStat, 0);
+              iVar1 = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x13] = iVar1;
             break;
             case UNITSTAT_magicmindam:
-              iVar1 = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eUnitStat, 0);
+              iVar1 = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x24] = iVar1;
             break;
             case UNITSTAT_magicmaxdam:
-              iVar1 = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eUnitStat, 0);
+              iVar1 = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x25] = iVar1;
             break;
             case UNITSTAT_coldmindam:
-              iVar1 = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eUnitStat, 0);
+              iVar1 = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0xc] = iVar1;
             break;
             case UNITSTAT_coldmaxdam:
-              iVar1 = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eUnitStat, 0);
+              iVar1 = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0xd] = iVar1;
             break;
             case UNITSTAT_poisonmindam:
-              iVar1 = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eUnitStat, 0);
+              iVar1 = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x1e] = iVar1;
             break;
             case UNITSTAT_poisonmaxdam:
-              iVar1 = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eUnitStat, 0);
+              iVar1 = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x1f] = iVar1;
             break;
             case UNITSTAT_poisonlength:
-              iVar1 = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eUnitStat, 0);
+              iVar1 = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x20] = iVar1;
-            iVar1 = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
+            iVar1 = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
             pnStatValues[0x21] = iVar1;
             break;
             case UNITSTAT_mindamage:
-              iVar1 = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eUnitStat, 0);
+              iVar1 = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             *pnStatValues = iVar1;
             if (!iVar1) {
-              iVar1 = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_secondary_mindamage, 0);
+              iVar1 = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_secondary_mindamage, 0);
               *pnStatValues = iVar1;
             }
 
             break;
             case UNITSTAT_maxdamage:
-              iVar1 = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eUnitStat, 0);
+              iVar1 = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[1] = iVar1;
             if (!iVar1) {
-              iVar1 = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_secondary_maxdamage, 0);
+              iVar1 = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_secondary_maxdamage, 0);
               pnStatValues[1] = iVar1;
             }
 
             break;
             case UNITSTAT_item_mindamage_percent:
-              iVar1 = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eUnitStat, 0);
+              iVar1 = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[6] = iVar1;
             break;
             case UNITSTAT_item_maxdamage_percent:
-              iVar1 = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, eUnitStat, 0);
+              iVar1 = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[7] = iVar1;
             break;
           }
@@ -969,11 +969,11 @@ static int32_t __stdcall SKILLDESC_CalcStatGroupValue(int32_t nStatValue, D2Item
         return 0;
       }
 
-      nStatValue = (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), eBaseStat, 0) >> D2_SHIFT_COUNT(pBaseStatTxt->valshift)) * nStatValue >> D2_SHIFT_COUNT(pItemStatCostTxt->opParam);
+      nStatValue = (D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), eBaseStat, 0) >> D2_SHIFT_COUNT(pBaseStatTxt->valshift)) * nStatValue >> D2_SHIFT_COUNT(pItemStatCostTxt->opParam);
     }
 
     nStatValue >>= D2_SHIFT_COUNT(pItemStatCostTxt->valshift);
-    if (eStat == UNITSTAT_item_undeaddamage_percent && pUnit && UnitGetType(pUnit) == UNIT_ITEM && D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Blunt)) {
+    if (eStat == UNITSTAT_item_undeaddamage_percent && pUnit && UnitGetType(pUnit) == UNIT_ITEM && D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Blunt)) {
       nStatValue += 0x32;
     }
 
@@ -993,7 +993,7 @@ BOOL __stdcall SKILLDESC_CalcStatGroupMinMax(D2UnitStrc * pUnit, D2StatListExStr
 
       if (pItemStatCostTxt->dgrp == pStatCostEntry->dgrp) {
         *pbIsFirstInGroup = nStatId == eUnitStat;
-        const int32_t nStatValue = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, nStatId, 0);
+        const int32_t nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, nStatId, 0);
         if (nGroupValue != SKILLDESC_CalcStatGroupValue(nStatValue, pStatCostEntry, pUnit, nStatId)) {
           return 0;
         }
@@ -1216,7 +1216,7 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
           return 0;
         }
 
-        D2CharStatsTxt* pCharStatsTxt = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLine(nStatParam);
+        D2CharStatsTxt* pCharStatsTxt = D2Common::DATATBLS::DataTbls::InvGetCharStatsTxtLine(nStatParam);
         if (!pCharStatsTxt) {
           return 0;
         }
@@ -1236,7 +1236,7 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
       case 14:
       {
         const int nSkillTab = nStatParam & 7;
-        D2CharStatsTxt* pCharStatsTxt = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLine(nStatParam >> 3);
+        D2CharStatsTxt* pCharStatsTxt = D2Common::DATATBLS::DataTbls::InvGetCharStatsTxtLine(nStatParam >> 3);
         if (!pCharStatsTxt) {
           return 0;
         }
@@ -1281,12 +1281,12 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
         uint32_t nPeriodOfDay = 0;
         int32_t nBaseTime = 0;
         if (GAME::Game::sgpDrlgAct) {
-          nPeriodOfDay = D2Common::Environment::DRLGENV_GetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, &nBaseTime);
+          nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, &nBaseTime);
         }
 
         int nMinValue;
         int nMaxValue;
-        int nAmount = D2Common::ITEMS::ItemMods::ITEMMODS_GetByTimeAdjustment(nGroupValue, nPeriodOfDay, nBaseTime, &nPeriodOfDay, &nMinValue, &nMaxValue);
+        int nAmount = D2Common::ITEMS::ItemMods::GetByTimeAdjustment(nGroupValue, nPeriodOfDay, nBaseTime, &nPeriodOfDay, &nMinValue, &nMaxValue);
         if (!GAME::Game::sgpDrlgAct) {
           nAmount = nMinValue;
         }
@@ -1359,7 +1359,7 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
       }
       case 23:
       {
-        D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nStatParam);
+        D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nStatParam);
         if (!pMonStatsTxt) {
           return 0;
         }
@@ -1466,14 +1466,14 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
         D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
 
         uSkillSlot.nCharClass = 7;
-        if (!D2Common::Skills::SKILLS_GetCharClassFromSkillId_Validated(nStatParam, &uSkillSlot.nCharClass)) {
+        if (!D2Common::Skills::GetCharClassFromSkillIdValidated(nStatParam, &uSkillSlot.nCharClass)) {
           break;
         }
         if (uSkillSlot.nCharClass < 0 || uSkillSlot.nCharClass > 6) {
           break;
         }
 
-        D2CharStatsTxt* pCharStatsTxt = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLine(uSkillSlot.nCharClass);
+        D2CharStatsTxt* pCharStatsTxt = D2Common::DATATBLS::DataTbls::InvGetCharStatsTxtLine(uSkillSlot.nCharClass);
         if (!pCharStatsTxt) {
           break;
         }
@@ -1487,7 +1487,7 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
           break;
         }
 
-        uSkillSlot.pSkillsTxt = D2Common::Skills::TXT_Skills_GetLine(nStatParam);
+        uSkillSlot.pSkillsTxt = D2Common::Skills::SkillsGetLine(nStatParam);
         if (!uSkillSlot.pSkillsTxt) {
           break;
         }
@@ -1709,7 +1709,7 @@ static void __stdcall SKILLDESC_BuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_
     sLocals.wszNewline = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
     sLocals.wszSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
     sLocals.wszPlus = D2Lang::StrTable::strtable::GetLocaleString(0xfa2);
-    sLocals.nFileIndex = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
+    sLocals.nFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
 
     uint32_t nChargeSkillIndex = 0;
     if (nChargeSkillIndex < gnSkillChargeDescCount) {
@@ -1719,7 +1719,7 @@ static void __stdcall SKILLDESC_BuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_
         if (pnStatData->nFileIndex == sLocals.nFileIndex) {
           sText.wszTooltipLine[0].wChar = 0;
           sText.wszValueFormatted[0].wChar = 0;
-          int nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_value, 0);
+          int nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_value, 0);
           const int nFileIndex = pnStatData->nFileIndex;
           if (nFileIndex == 8 || nFileIndex == 9) {
             nStatValue >>= 8;
@@ -1784,7 +1784,7 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
     int anStatValues[42];
     int aStatBonusEntries[1022];
 
-    if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit) == ITEMTYPE_Elixir) {
+    if (D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_Elixir) {
       SKILLDESC_BuildChargeSkillDesc(pUnit, wszOutputBuffer, gaSkillChargeDescTable);
       return;
     }
@@ -1795,26 +1795,26 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
     }
 
     D2StatListExStrc* pStatListNew = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pUnit ? 0 : pUnit->pMemory, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
-    D2Common::Stats::StatsEx::STATLIST_MergeBaseStats(pStatListNew, pStatListEx);
+    D2Common::Stats::StatsEx::MergeBaseStats(pStatListNew, pStatListEx);
     if (eState2 != STATE_none) {
       D2StatListExStrc* pExtraStats = D2Common::Stats::StatsEx::GetStatList(pUnit, eState2, eStatListFlags);
       if (pExtraStats) {
-        D2Common::Stats::StatsEx::STATLIST_MergeBaseStats(pStatListNew, pExtraStats);
+        D2Common::Stats::StatsEx::MergeBaseStats(pStatListNew, pExtraStats);
       }
     }
 
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pInventory) {
-      D2UnitStrc* pInvItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory);
+      D2UnitStrc* pInvItem = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
       while (pInvItem) {
         D2UnitStrc* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem);
         if (!pCarriedItem) {
           break;
         }
 
-        pInvItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pInvItem);
+        pInvItem = D2Common::INVENTORY::Inventory::GetNextItem(pInvItem);
         D2StatListExStrc* pItemStats = D2Common::Stats::StatsEx::GetStatList(pCarriedItem, eState, eStatListFlags);
         if (pItemStats) {
-          D2Common::Stats::StatsEx::STATLIST_MergeBaseStats(pStatListNew, pItemStats);
+          D2Common::Stats::StatsEx::MergeBaseStats(pStatListNew, pItemStats);
         }
       }
     }
@@ -1822,7 +1822,7 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
     uint16_t* const wszNewline = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
     uint16_t* const wszText2 = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
     uint16_t* const wszSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf0c);
-    if (bIncludeUndeadDamage && D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Blunt) && !D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_undeaddamage_percent, 0)) {
+    if (bIncludeUndeadDamage && D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Blunt) && !D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_undeaddamage_percent, 0)) {
       DamageToUndeadText(pUnit, (short*)wszTempBuffer, 0x80);
       D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszTempBuffer);
     }
@@ -1835,7 +1835,7 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
         continue;
       }
 
-      const int nCount = D2Common::Stats::StatsEx::STATSEX_CopyStatPairsFromStatList(pStatListNew, nStatId, (D2StatStrc*)aStatBonusEntries, 0x1ff);
+      const int nCount = D2Common::Stats::StatsEx::CopyStatPairsFromStatList(pStatListNew, nStatId, (D2StatStrc*)aStatBonusEntries, 0x1ff);
       for (int j = 0; j < nCount; j++) {
         const int nStatValue = aStatBonusEntries[j * 2 + 1];
         const int nStatLayer = *(uint16_t*)(aStatBonusEntries + j * 2);
@@ -1853,12 +1853,12 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
 
         switch (nStatId) {
           case 0x17:
-            if (D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatListNew, UNITSTAT_mindamage, 0)) {
+            if (D2Common::Stats::StatsEx::GetBaseStatValue(pStatListNew, UNITSTAT_mindamage, 0)) {
               continue;
             }
             break;
           case 0x18:
-            if (D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatListNew, UNITSTAT_maxdamage, 0)) {
+            if (D2Common::Stats::StatsEx::GetBaseStatValue(pStatListNew, UNITSTAT_maxdamage, 0)) {
               continue;
             }
             break;
@@ -1880,8 +1880,8 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       // codegen-chosen: the class id read into a local first
       const int nItemClassId = UnitGetClass(pUnit);
-      D2ItemsTxt* pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
-      if (!pItemsTxtLine->bNoDurability && pItemsTxtLine->bDurability && D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_indesctructible, 0) <= 0 && !D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pUnit)) {
+      D2ItemsTxt* pItemsTxtLine = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+      if (!pItemsTxtLine->bNoDurability && pItemsTxtLine->bDurability && D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_indesctructible, 0) <= 0 && !D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pUnit)) {
         uint16_t* const wszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x52f8);
         if (bHasLine && !bAppendNewline) {
           D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
@@ -1968,8 +1968,8 @@ void __fastcall SKILLDESC_AppendItemBuffText(D2UnitStrc * pUnit, D2UnitStrc * pI
     switch (pSetItemsTxt->addFunc) {
       case 1:
         {
-          nEquippedSetMask = D2Common::ITEMS::Items::ITEMS_GetEquippedSetItemsMask(pUnit, pItem, 0);
-          iVar1 = D2Common::ITEMS::Items::ITEM_GetTxtSetItems_setIndex(pItem);
+          nEquippedSetMask = D2Common::ITEMS::Items::GetEquippedSetItemsMask(pUnit, pItem, 0);
+          iVar1 = D2Common::ITEMS::Items::GetTxtSetItemsSetIndex(pItem);
           nItemQuality = 0;
           do {
             nSetStateIndex = nItemQuality * 4;
@@ -1989,7 +1989,7 @@ void __fastcall SKILLDESC_AppendItemBuffText(D2UnitStrc * pUnit, D2UnitStrc * pI
         }
       case 2:
         {
-          nEquippedSetMask = D2Common::ITEMS::Items::ITEMS_GetEquippedSetItemsMask(pUnit, pItem, 1);
+          nEquippedSetMask = D2Common::ITEMS::Items::GetEquippedSetItemsMask(pUnit, pItem, 1);
           if (nEquippedSetMask >= 0x40) {
             nItemQuality = 0;
           } else {
@@ -2019,7 +2019,7 @@ void __fastcall SKILLDESC_AppendSetBonusTextByStateValue(D2UnitStrc * pUnit, D2U
       return;
     }
 
-    nFileIndex = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit2);
+    nFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit2);
     D2SetItemsTxt* pSetItemsTxt = nFileIndex >= 0 && nFileIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtSetItemsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSetItems + nFileIndex : nullptr;
     if (!pSetItemsTxt) {
       return;
@@ -2030,7 +2030,7 @@ void __fastcall SKILLDESC_AppendSetBonusTextByStateValue(D2UnitStrc * pUnit, D2U
       D2StatListExStrc* pStatList;
       pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, gaeSetBonusStates[i]);
       if (pStatList) {
-        nSetValue = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_value, 0);
+        nSetValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_value, 0);
         if (pSetItemsTxt->set == nSetValue) {
           break;
         }
@@ -2060,7 +2060,7 @@ void __fastcall SKILLDESC_FormatMagicPrefixDesc(D2UnitStrc * pUnit, D2GemsTxt * 
 
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_none, 0x40);
     if (pStatList) {
-      D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStatList);
+      D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
       D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
     }
 
@@ -2077,7 +2077,7 @@ void __fastcall SKILLDESC_FormatMagicSuffixDesc(D2UnitStrc * pUnit, D2GemsTxt * 
 
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_none, 0x40);
     if (pStatList) {
-      D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStatList);
+      D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
       D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
     }
 
@@ -2097,7 +2097,7 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
       wszAffixLine[nClearCount] = L'\0';
     }
 
-    uint32_t bIsSocketFiller = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_SocketFiller);
+    uint32_t bIsSocketFiller = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_SocketFiller);
     if (!bIsSocketFiller) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21a);
       exit(-1);
@@ -2109,16 +2109,16 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
         bIsSocketFiller = UnitGetClass(pUnit);
       }
 
-      pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(bIsSocketFiller);
+      pItemsTxtLine = D2Common::DATATBLS::ItemTbls::ItemsGetLine(bIsSocketFiller);
       if (!pItemsTxtLine) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21c);
         exit(-1);
       }
 
       *wszText = L'\0';
-      bIsSocketFiller = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Gem);
+      bIsSocketFiller = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Gem);
       if (bIsSocketFiller) {
-        pGemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Gems_GetLine(pItemsTxtLine->dwGemOffset);
+        pGemsTxtLine = D2Common::DATATBLS::ItemTbls::GemsGetLine(pItemsTxtLine->dwGemOffset);
         if (!pGemsTxtLine) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x223);
           exit(-1);
@@ -2157,12 +2157,12 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         SKILLDESC_FormatMagicSuffixDesc(pUnit, pGemsTxtLine, 0, wszText, nMaxBufferSize, wszAffixLine);
       } else {
-        bIsSocketFiller = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Rune);
+        bIsSocketFiller = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Rune);
         if (!bIsSocketFiller) {
           return;
         }
 
-        pGemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Gems_GetLine(pItemsTxtLine->dwGemOffset);
+        pGemsTxtLine = D2Common::DATATBLS::ItemTbls::GemsGetLine(pItemsTxtLine->dwGemOffset);
         if (!pGemsTxtLine) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x245);
           exit(-1);

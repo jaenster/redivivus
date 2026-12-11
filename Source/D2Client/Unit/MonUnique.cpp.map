@@ -262,16 +262,16 @@
       "calledFunctions": [
         "DefineSuperMonster",
         "toUnicode",
-        "TXT_SuperUniques_GetLine",
+        "SuperUniquesGetLine",
         "GetLocaleString",
         "SetSuperUniqueName",
         "IsMonsterChampion",
         "wsprintf",
-        "InitSeed_Param_666",
-        "MONSTER_GetRandomUniqueSuffix",
-        "MONSTER_GetRandomUniquePrefix",
-        "UNIT_GetModuloFromSeed",
-        "MONSTER_GetRandomUniqueAppelation"
+        "InitSeedParam666",
+        "GetRandomUniqueSuffix",
+        "GetRandomUniquePrefix2",
+        "UnitGetModuloFromSeed",
+        "GetRandomUniqueAppelation"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -313,7 +313,7 @@
         "MONUNIQUE_ApplyModifierBishbosh",
         "FreeLightMap",
         "AllocLightMap",
-        "TXT_MonStats_GetMonStats2",
+        "MonStatsGetMonStats2",
         "GetRadiusX",
         "SetLightRadius"
       ],
@@ -387,7 +387,7 @@
       "calledFunctions": [
         "MONUNIQUE_ApplyModifierBloodRaven",
         "AddSkill",
-        "SKILLS_GetSkillByEnum",
+        "GetSkillByEnum",
         "SetSkillMode"
       ],
       "usedTypes": [
@@ -423,8 +423,8 @@
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
         "SetResistances",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat"
+        "StatsGetCurrentStat",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -607,8 +607,8 @@
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
         "MONUNIQUE_SpawnDeathMissile",
-        "MISSILETBLS_CalculateVelocity",
-        "STATSEX_GetCurrentStat",
+        "CalcVelocity",
+        "StatsGetCurrentStat",
         "SKILL_SpawnMissilesAtTarget",
         "GetShiftedFrameMetrics",
         "GetYPosFromDynamicPathUnit",
@@ -730,7 +730,7 @@
       "calledFunctions": [
         "MONUNIQUE_ApplyModifierGriswold",
         "GetShiftedFrameMetrics",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "MONUNIQUE_SpawnDirectionalMissiles"
       ],
       "usedTypes": [
@@ -765,7 +765,7 @@
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
         "MONUNIQUE_ApplyModifierTheSmith",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "MONUNIQUE_SpawnDirectionalMissiles"
       ],
       "usedTypes": [
@@ -801,7 +801,7 @@
       "calledFunctions": [
         "MONUNIQUE_SpawnBugLightning",
         "GetShiftedFrameMetrics",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "MONUNIQUE_SpawnDirectionalMissiles"
       ],
       "usedTypes": [
@@ -843,8 +843,8 @@
         "GetYSP1",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "SEED_InitDefault",
-        "InitSeed_Param_666",
+        "InitDefault",
+        "InitSeedParam666",
         "GetLevel",
         "GetSkillId",
         "MakeMissileAtXY"

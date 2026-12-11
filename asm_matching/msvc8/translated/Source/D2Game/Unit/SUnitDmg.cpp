@@ -85,7 +85,7 @@ static uint32_t __stdcall DAMAGE_RollPhysicalDamageRange(int32_t nMinPctBonus, D
       nDamageRange += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nDamageRange, nRangePctBonus, 100);
       nDamageAccum += nDamageMin;
       if (nDamageRange > nDamageMin) {
-        nDamageAccum += D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nDamageRange - nDamageMin);
+        nDamageAccum += D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nDamageRange - nDamageMin);
       }
     }
 
@@ -94,14 +94,14 @@ static uint32_t __stdcall DAMAGE_RollPhysicalDamageRange(int32_t nMinPctBonus, D
 
 // 1.14d mac: 0027c6b0
 static uint32_t __stdcall DAMAGE_RollElementalDamageWithBonus(eD2UnitStat eUnitStat, eD2UnitStat eStat1, int32_t nMinPctBonus, int32_t nRangePctBonus, uint32_t nDamageAccum, D2UnitStrc * pUnit, eD2UnitStat eStat2) {
-    const int nMaxDamage = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, eStat2, 0) << 8;
+    const int nMaxDamage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, eStat2, 0) << 8;
     if (nMaxDamage < 8) {
       return (int)nDamageAccum < 0 ? 0 : nDamageAccum;
     }
 
-    const int nMinDamage = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, eUnitStat, 0) << 8;
+    const int nMinDamage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, eUnitStat, 0) << 8;
     if (eStat1 != ~UNITSTAT_strength) {
-      const int nBonusStat = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, eStat1, 0);
+      const int nBonusStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, eStat1, 0);
       nMinPctBonus += nBonusStat;
       nRangePctBonus += nBonusStat;
     }
@@ -112,12 +112,12 @@ static uint32_t __stdcall DAMAGE_RollElementalDamageWithBonus(eD2UnitStat eUnitS
 // Takes nDamage off pUnit's hitpoints; anything below one point (256) leaves it at zero.
 static D2_FORCEINLINE void DAMAGE_ApplyLifeDamage(D2UnitStrc * pUnit, int32_t nDamage) {
     if (nDamage > 0) {
-      int32_t nHitpoints = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) - nDamage;
+      int32_t nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) - nDamage;
       if (nHitpoints < 0x100) {
         nHitpoints = 0;
       }
 
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nHitpoints, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nHitpoints, 0);
     }
 }
 
@@ -134,15 +134,15 @@ static int32_t __stdcall DAMAGE_ApplyHealingToUnit(int32_t nHealAmount, D2UnitSt
       return 0;
     }
 
-    _bIsDead = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_death_delay);
+    _bIsDead = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_death_delay);
     if (_bIsDead) {
       return 0;
     }
 
-    int32_t nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
-    int nCurHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    int nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
     int32_t nValue = nCurHp + nHealAmount < nMaxHp ? nCurHp + nHealAmount : nMaxHp;
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nValue, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nValue, 0);
     if (nValue != nMaxHp) {
       return nHealAmount;
     }
@@ -155,10 +155,10 @@ static int32_t __stdcall DAMAGE_ApplyManaToUnit(int32_t nManaAmount, D2UnitStrc 
       return 0;
     }
 
-    int32_t nMaxMana = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
-    int nCurMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    int32_t nMaxMana = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);
+    int nCurMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
     int nValue = nCurMana + nManaAmount < nMaxMana ? nCurMana + nManaAmount : nMaxMana;
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nValue, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, nValue, 0);
     if (nValue != nMaxMana) {
       return nManaAmount;
     }
@@ -171,13 +171,13 @@ static uint32_t DAMAGE_DrainManaFromUnit(D2UnitStrc * pUnit, uint32_t nManaDrain
       return 0;
     }
 
-    int nNewMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    int nNewMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
     nNewMana -= nManaDrain;
     if (nNewMana < 0x100) {
       nNewMana = 0;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nNewMana, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, nNewMana, 0);
     return nNewMana ? nManaDrain : 0;
 }
 
@@ -186,13 +186,13 @@ static uint32_t DAMAGE_DrainStaminaFromUnit(uint32_t nStaminaDrain, D2UnitStrc *
       return 0;
     }
 
-    int nNewStamina = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_stamina, 0);
+    int nNewStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_stamina, 0);
     nNewStamina -= nStaminaDrain;
     if (nNewStamina < 0 || nNewStamina < 0x100) {
       nNewStamina = 0;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_stamina, nNewStamina, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, nNewStamina, 0);
     return nNewStamina ? nStaminaDrain : 0;
 }
 
@@ -208,10 +208,10 @@ static void __stdcall DAMAGE_ApplyStun(D2UnitStrc * pUnit, int32_t nStunFrames, 
       if (D2Common::Monsters::MONSTERS::UnitIsMarkedBoss(nullptr, pUnit2)) {
         return;
       }
-      if (!D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit2))->Velocity) {
+      if (!D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit2))->Velocity) {
         return;
       }
-      if (D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit2) && nStunFrames >= 0xd) {
+      if (D2Common::Monsters::MONSTERS::GetMercType(pUnit2) && nStunFrames >= 0xd) {
         nStunFrames = 0xd;
       } else if (nStunFrames > 0xfa) {
         nStunFrames = 0xfa;
@@ -227,11 +227,11 @@ static void __stdcall DAMAGE_ApplyStun(D2UnitStrc * pUnit, int32_t nStunFrames, 
       D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nTimeout, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nTimeout, 0, 0);
       D2Common::Stats::StatsEx::SetState(pNewStatList, STATE_stunned);
-      D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pNewStatList, SKILLS::SkillsServer::DefaultExpireFunction);
-      D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit2, pNewStatList, 1);
+      D2Common::Stats::StatsEx::SetExpireFunc(pNewStatList, SKILLS::SkillsServer::DefaultExpireFunction);
+      D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit2, pNewStatList, 1);
       D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_stunned, 1);
     } else {
-      D2Common::Stats::StatsEx::SetTimeout_WithFlag(pStunStatList, nTimeout);
+      D2Common::Stats::StatsEx::SetTimeoutWithFlag(pStunStatList, nTimeout);
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nTimeout, 0, 0);
     }
 }
@@ -254,12 +254,12 @@ static void __stdcall DAMAGE_ApplyPoison(D2UnitStrc * pUnit, D2UnitStrc * pUnit2
       D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_poison, 1);
       D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nEndFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nEndFrame, 0, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetStatValue(pNewStatList, UNITSTAT_hpregen, -nPoisonRate, 0);
+      D2Common::Stats::StatsEx::SetStatValue(pNewStatList, UNITSTAT_hpregen, -nPoisonRate, 0);
       D2Common::Stats::StatsEx::SetState(pNewStatList, STATE_poison);
-      D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pNewStatList, SKILLS::SkillsServer::DefaultExpireFunction);
-      D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit2, pNewStatList, 1);
-    } else if (-D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pPoisonStatList, UNITSTAT_hpregen, 0) <= nPoisonRate) {
-      D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pPoisonStatList, nEndFrame);
+      D2Common::Stats::StatsEx::SetExpireFunc(pNewStatList, SKILLS::SkillsServer::DefaultExpireFunction);
+      D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit2, pNewStatList, 1);
+    } else if (-D2Common::Stats::StatsEx::GetBaseStatValue(pPoisonStatList, UNITSTAT_hpregen, 0) <= nPoisonRate) {
+      D2Common::Stats::StatsEx::SetStatListTimeout(pPoisonStatList, nEndFrame);
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nEndFrame, 0, 0);
       D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pPoisonStatList, UNITSTAT_hpregen, -nPoisonRate, 0);
     }
@@ -271,7 +271,7 @@ void __fastcall DAMAGE_OnColdExpire(D2UnitStrc * pUnit, eD2States eState, D2Stat
     BOOL bIsDead = SUnit::CheckForModeZeroDeath(pUnit);
     if (bIsDead) {
       uint32_t bStateActive;
-      bStateActive = D2Common::DATATBLS::ItemStats::STATES_DoesStateStayOnDeath(pUnit, eState);
+      bStateActive = D2Common::DATATBLS::ItemStats::StatesDoesStateStayOnDeath(pUnit, eState);
       if (bStateActive) {
         return;
       }
@@ -304,12 +304,12 @@ static void __stdcall DAMAGE_ApplyBurning(D2UnitStrc * pUnit, D2UnitStrc * pUnit
       D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_burning, 1);
       D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nEndFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nEndFrame, 0, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetStatValue(pNewStatList, UNITSTAT_hpregen, -nBurnRate, 0);
+      D2Common::Stats::StatsEx::SetStatValue(pNewStatList, UNITSTAT_hpregen, -nBurnRate, 0);
       D2Common::Stats::StatsEx::SetState(pNewStatList, STATE_burning);
-      D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pNewStatList, SKILLS::SkillsServer::DefaultExpireFunction);
-      D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit2, pNewStatList, 1);
-    } else if (-D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pBurnStatList, UNITSTAT_hpregen, 0) <= nBurnRate) {
-      D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pBurnStatList, nEndFrame);
+      D2Common::Stats::StatsEx::SetExpireFunc(pNewStatList, SKILLS::SkillsServer::DefaultExpireFunction);
+      D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit2, pNewStatList, 1);
+    } else if (-D2Common::Stats::StatsEx::GetBaseStatValue(pBurnStatList, UNITSTAT_hpregen, 0) <= nBurnRate) {
+      D2Common::Stats::StatsEx::SetStatListTimeout(pBurnStatList, nEndFrame);
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nEndFrame, 0, 0);
       D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pBurnStatList, UNITSTAT_hpregen, -nBurnRate, 0);
     }
@@ -322,7 +322,7 @@ static inline BOOL DAMAGE_CanShatter_Unref_0057af00(D2UnitStrc * pUnit) {
       return FALSE;
     }
 
-    return !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), deadCol);
+    return !D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), deadCol);
 }
 
 // 1.14d mac: 0027b58c
@@ -378,18 +378,18 @@ static void __stdcall DAMAGE_ApplyCold(D2UnitStrc * pUnit, int32_t nColdLength, 
       D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nExpireFrame, 0, 0);
       D2Common::Stats::StatsEx::SetState(pNewStatList, STATE_cold);
-      D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pNewStatList, DAMAGE_OnColdExpire);
-      D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit2, pNewStatList, 1);
-      D2Common::Stats::StatsEx::STATLIST_SetStatValue(pNewStatList, UNITSTAT_velocitypercent, nColdEffectPct, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetStatValue(pNewStatList, UNITSTAT_attackrate, nColdEffectPct, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetStatValue(pNewStatList, UNITSTAT_other_animrate, nColdEffectPct, 0);
+      D2Common::Stats::StatsEx::SetExpireFunc(pNewStatList, DAMAGE_OnColdExpire);
+      D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit2, pNewStatList, 1);
+      D2Common::Stats::StatsEx::SetStatValue(pNewStatList, UNITSTAT_velocitypercent, nColdEffectPct, 0);
+      D2Common::Stats::StatsEx::SetStatValue(pNewStatList, UNITSTAT_attackrate, nColdEffectPct, 0);
+      D2Common::Stats::StatsEx::SetStatValue(pNewStatList, UNITSTAT_other_animrate, nColdEffectPct, 0);
       D2Common::Units::UpdateAnimSpeed(pUnit2, ".\\UNIT\\SUnitDmg.cpp", 0x1dc);
-    } else if (D2Common::Stats::StatsEx::STATLIST_GetExpireFrame(pColdStatList) < nExpireFrame) {
-      D2Common::Stats::StatsEx::SetTimeout_WithFlag(pColdStatList, nExpireFrame);
+    } else if (D2Common::Stats::StatsEx::GetExpireFrame(pColdStatList) < nExpireFrame) {
+      D2Common::Stats::StatsEx::SetTimeoutWithFlag(pColdStatList, nExpireFrame);
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nExpireFrame, 0, 0);
     }
 
-    if ((int)(D2_SeedRoll(&pUnit2->sSeed) % 100) < 0x14 && pUnit2 && UnitGetType(pUnit2) == UNIT_MONSTER && !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit2), deadCol)) {
+    if ((int)(D2_SeedRoll(&pUnit2->sSeed) % 100) < 0x14 && pUnit2 && UnitGetType(pUnit2) == UNIT_MONSTER && !D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit2), deadCol)) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_shatter, 1);
       return;
     }
@@ -401,7 +401,7 @@ static void __stdcall DAMAGE_ApplyCold(D2UnitStrc * pUnit, int32_t nColdLength, 
 void __fastcall SUNITDMG_StatExpireCallback_ResumeAI(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
     BOOL bIsModeZeroDeath = SUnit::CheckForModeZeroDeath(pUnit);
     uint32_t bStateActive;
-    bStateActive = bIsModeZeroDeath ? D2Common::DATATBLS::ItemStats::STATES_DoesStateStayOnDeath(pUnit, eState) : 0;
+    bStateActive = bIsModeZeroDeath ? D2Common::DATATBLS::ItemStats::StatesDoesStateStayOnDeath(pUnit, eState) : 0;
     if (!bStateActive) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
       SUnit::FreeCombatAndChangeAnimMode(SUnit::GetGamePointer(pUnit), pUnit, 1);
@@ -453,14 +453,14 @@ static void __stdcall DAMAGE_ApplyFreeze(D2UnitStrc * pUnit, int32_t nFreezeFram
         DAMAGE_ApplyCold(pUnit, nFreezeFrames, pUnit2);
         return;
       case UNIT_MONSTER:
-        if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit2, STATE_uninterruptable)) {
+        if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, STATE_uninterruptable)) {
           return;
         }
-        if (D2Common::Monsters::MONSTERS::UnitIsMarkedBoss(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(!pUnit2 ? -1 : UnitGetClass(pUnit2)), pUnit2) || Monsters::CheckMonsterType(pUnit2, 8)) {
+        if (D2Common::Monsters::MONSTERS::UnitIsMarkedBoss(D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(!pUnit2 ? -1 : UnitGetClass(pUnit2)), pUnit2) || Monsters::CheckMonsterType(pUnit2, 8)) {
           DAMAGE_ApplyCold(pUnit, nFreezeFrames, pUnit2);
           return;
         }
-        if (D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit2)) {
+        if (D2Common::Monsters::MONSTERS::GetMercType(pUnit2)) {
           DAMAGE_ApplyCold(pUnit, nFreezeFrames, pUnit2);
           return;
         }
@@ -488,12 +488,12 @@ static void __stdcall DAMAGE_ApplyFreeze(D2UnitStrc * pUnit, int32_t nFreezeFram
       D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_freeze, 1);
       D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       D2Common::Stats::StatsEx::SetState(pNewStatList, STATE_freeze);
-      D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pNewStatList, SUNITDMG_StatExpireCallback_ResumeAI);
-      D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit2, pNewStatList, 1);
+      D2Common::Stats::StatsEx::SetExpireFunc(pNewStatList, SUNITDMG_StatExpireCallback_ResumeAI);
+      D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit2, pNewStatList, 1);
     } else {
-      const int nListExpireFrame = D2Common::Stats::StatsEx::STATLIST_GetExpireFrame(pFreezeStatList);
+      const int nListExpireFrame = D2Common::Stats::StatsEx::GetExpireFrame(pFreezeStatList);
       if (nListExpireFrame < nExpireFrame) {
-        D2Common::Stats::StatsEx::SetTimeout_WithFlag(pFreezeStatList, nExpireFrame);
+        D2Common::Stats::StatsEx::SetTimeoutWithFlag(pFreezeStatList, nExpireFrame);
       } else {
         nExpireFrame = nListExpireFrame;
       }
@@ -518,20 +518,20 @@ uint32_t __fastcall DAMAGE_CalculatePhysicalDamage(D2UnitStrc * pUnit, int32_t b
       }
 
       if (pWeapon) {
-        if (D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pUnit->pInventory) == 2) {
-          nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_mindamage, 0);
-          nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
+        if (D2Common::INVENTORY::Inventory::GetWeaponHandedness(pUnit, pUnit->pInventory) == 2) {
+          nMinDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_secondary_mindamage, 0);
+          nMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
         } else {
-          nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
-          nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
+          nMinDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
+          nMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
         }
       } else {
-        nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
+        nMinDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
         if (nMinDmg <= 0) {
           nMinDmg = 1;
         }
 
-        nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
+        nMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
         if (nMaxDmg <= 1) {
           nMaxDmg = 2;
         }
@@ -541,7 +541,7 @@ uint32_t __fastcall DAMAGE_CalculatePhysicalDamage(D2UnitStrc * pUnit, int32_t b
       nMaxDmg <<= 8;
     }
 
-    int32_t nNormDmgBonus = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_normaldamage, 0);
+    int32_t nNormDmgBonus = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_normaldamage, 0);
     nMaxDmg += nNormDmgBonus * 0x100;
     nMinDmg += nNormDmgBonus * 0x100;
     if (nMinDmg < 1) {
@@ -551,23 +551,23 @@ uint32_t __fastcall DAMAGE_CalculatePhysicalDamage(D2UnitStrc * pUnit, int32_t b
       nMaxDmg = nMinDmg + 0x100;
     }
 
-    nBonusPercent += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
-    int32_t nMinDamagePercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_mindamage_percent, 0);
-    int32_t nMaxDamagePercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
+    nBonusPercent += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
+    int32_t nMinDamagePercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_mindamage_percent, 0);
+    int32_t nMaxDamagePercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
     if (pWeapon) {
-      int32_t nStatBonus = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wStrBonus(pWeapon);
+      int32_t nStatBonus = D2Common::ITEMS::Items::GetItemsTxtStrBonus(pWeapon);
       if (nStatBonus) {
-        nBonusPercent += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0) * nStatBonus / 100;
+        nBonusPercent += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) * nStatBonus / 100;
       }
 
-      nStatBonus = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wDexBonus(pWeapon);
+      nStatBonus = D2Common::ITEMS::Items::GetItemsTxtDexBonus(pWeapon);
       if (nStatBonus) {
-        nBonusPercent += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0) * nStatBonus / 100;
+        nBonusPercent += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_dexterity, 0) * nStatBonus / 100;
       }
 
-      nBonusPercent += D2Common::Skills::SKILLS_GetItemBonusDamage(pUnit, pWeapon, nullptr, 1);
+      nBonusPercent += D2Common::Skills::GetItemBonusDamage(pUnit, pWeapon, nullptr, 1);
     } else if (bUseWeaponStats) {
-      nBonusPercent += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0);
+      nBonusPercent += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0);
     }
 
     if (nBonusPercent <= -0x5a) {
@@ -579,7 +579,7 @@ uint32_t __fastcall DAMAGE_CalculatePhysicalDamage(D2UnitStrc * pUnit, int32_t b
       int32_t nMaxDamage = nMaxDmg + D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxDmg, nMaxDamagePercent + nBonusPercent, 100);
       nDamage = nMinDamage + nFlatDamage;
       if (nMaxDamage > nMinDamage) {
-        nDamage += D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nMaxDamage - nMinDamage);
+        nDamage += D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nMaxDamage - nMinDamage);
       }
     }
 
@@ -597,7 +597,7 @@ static void __stdcall DAMAGE_ApplyDemonBonus(D2UnitStrc * pUnit, D2UnitStrc * pU
       return;
     }
 
-    int32_t nDemonDmgPct = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_demondamage_percent, 0);
+    int32_t nDemonDmgPct = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_demondamage_percent, 0);
     if (nDemonDmgPct <= 0) {
       return;
     }
@@ -606,7 +606,7 @@ static void __stdcall DAMAGE_ApplyDemonBonus(D2UnitStrc * pUnit, D2UnitStrc * pU
 }
 
 static void DAMAGE_ApplyUndeadBonusDamage(D2DamageStrc * pDamage, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    BOOL nUndeadOrBluntBonus = D2Common::Monsters::MONSTERS::MONSTER_IsMonsterUndead(pUnit2);
+    BOOL nUndeadOrBluntBonus = D2Common::Monsters::MONSTERS::IsMonsterUndead(pUnit2);
     if (!nUndeadOrBluntBonus) {
       return;
     }
@@ -615,13 +615,13 @@ static void DAMAGE_ApplyUndeadBonusDamage(D2DamageStrc * pDamage, D2UnitStrc * p
     D2UnitStrc* pActiveWeapon = PLAYER::Player::PLAYER_GetActiveWeaponForSkill(pUnit);
     if (pActiveWeapon) {
       uint32_t bIsBlunt;
-      bIsBlunt = D2Common::ITEMS::Items::ITEMS_IsA(pActiveWeapon, ITEMTYPE_Blunt);
+      bIsBlunt = D2Common::ITEMS::Items::ITEMSIsA(pActiveWeapon, ITEMTYPE_Blunt);
       if (bIsBlunt) {
         nBluntBonusPct = 0x32;
       }
     }
 
-    int32_t nUndeadDmgPct = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_undeaddamage_percent, 0);
+    int32_t nUndeadDmgPct = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_undeaddamage_percent, 0);
     nBluntBonusPct += nUndeadDmgPct;
     if (nBluntBonusPct > 0) {
       pDamage->dwEnDmgPct += nBluntBonusPct;
@@ -650,7 +650,7 @@ static void __stdcall DAMAGE_ApplyMonsterTypeBonusDamage(D2UnitStrc * pUnit, D2D
       if (pMonStatsTxt && pMonStatsTxt->MonType > 0) {
         D2StatStrc anBonusValues[128];
         const int nMonType = pMonStatsTxt->MonType;
-        const int32_t nBonusCount = D2Common::Stats::StatsEx::STATLIST_GetItemStatBonusValues(pUnit, 0xb4, anBonusValues, 0x80);
+        const int32_t nBonusCount = D2Common::Stats::StatsEx::GetItemStatBonusValues(pUnit, 0xb4, anBonusValues, 0x80);
         for (int i = 0; i < nBonusCount; ++i) {
           if (DAMAGE_MonTypeMatches((uint16_t)anBonusValues[i].uKey.sKey.wSubIndex, nMonType)) {
             pDamage->dwEnDmgPct += anBonusValues[i].nStatValue;
@@ -662,13 +662,13 @@ static void __stdcall DAMAGE_ApplyMonsterTypeBonusDamage(D2UnitStrc * pUnit, D2D
 
 // Lowers pTarget's armor class by pUnit's item_damagetargetac, never below zero.
 static D2_FORCEINLINE void DAMAGE_ApplyTargetArmorClassReduction(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    int32_t nTargetAcReduction = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_damagetargetac, 0);
+    int32_t nTargetAcReduction = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_damagetargetac, 0);
     if (nTargetAcReduction) {
-      int32_t nArmorClass = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_armorclass, 0) + nTargetAcReduction;
+      int32_t nArmorClass = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_armorclass, 0) + nTargetAcReduction;
       if (nArmorClass < 0) {
         nArmorClass = 0;
       }
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pTarget, UNITSTAT_armorclass, nArmorClass, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pTarget, UNITSTAT_armorclass, nArmorClass, 0);
     }
 }
 
@@ -686,10 +686,10 @@ void __fastcall DAMAGE_CalculateOffensiveDamage(::SGAMEDATA * pGame, D2UnitStrc 
     eD2UnitType eAttackerType = UnitGetType(pUnit);
     eD2UnitType eTargetType = UnitGetType(pTarget);
     pDmgStrc->dwHitFlags |= 0x20;
-    if ((eAttackerType == UNIT_PLAYER || D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit) == 2) && eTargetType == UNIT_MONSTER) {
+    if ((eAttackerType == UNIT_PLAYER || D2Common::Stats::StatsEx::StatsGetAlignment(pUnit) == 2) && eTargetType == UNIT_MONSTER) {
       DAMAGE_ApplyTargetArmorClassReduction(pUnit, pTarget);
       if (D2Common::Monsters::MONSTERS::IsDemon(pTarget)) {
-        int32_t nDemonDamagePct = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_demondamage_percent, 0);
+        int32_t nDemonDamagePct = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_demondamage_percent, 0);
         if (nDemonDamagePct > 0) {
           pDmgStrc->dwEnDmgPct += nDemonDamagePct;
         }
@@ -703,9 +703,9 @@ void __fastcall DAMAGE_CalculateOffensiveDamage(::SGAMEDATA * pGame, D2UnitStrc 
       D2UnitStrc* pWeapon;
       int32_t nChance;
       if (!bResetWeaponStats && (pWeapon = PLAYER::Player::PLAYER_GetActiveWeaponForSkill(pUnit)) != nullptr
-          && (nChance = D2Common::Skills::SKILLS_GetItemBonusDamage(pUnit, pWeapon, nullptr, 2)) > 0 && Seed::RollBetweenMinAndMax(&pUnit->sSeed, 0, 100) < nChance
-        || (nChance = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_critical_strike, 0)) > 0 && Seed::RollBetweenMinAndMax(&pUnit->sSeed, 0, 100) < nChance
-        || (nChance = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_deadlystrike, 0)) > 0 && Seed::RollBetweenMinAndMax(&pUnit->sSeed, 0, 100) < nChance) {
+          && (nChance = D2Common::Skills::GetItemBonusDamage(pUnit, pWeapon, nullptr, 2)) > 0 && Seed::RollBetweenMinAndMax(&pUnit->sSeed, 0, 100) < nChance
+        || (nChance = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_critical_strike, 0)) > 0 && Seed::RollBetweenMinAndMax(&pUnit->sSeed, 0, 100) < nChance
+        || (nChance = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_deadlystrike, 0)) > 0 && Seed::RollBetweenMinAndMax(&pUnit->sSeed, 0, 100) < nChance) {
         pDmgStrc->dwPhysDamage *= 2;
         pDmgStrc->wResultFlags |= 0x2000;
       }
@@ -727,7 +727,7 @@ void __fastcall DAMAGE_CalculateOffensiveDamage(::SGAMEDATA * pGame, D2UnitStrc 
       pDmgStrc->dwMagDamage = DAMAGE_RollElementalDamageWithBonus(UNITSTAT_magicmindam, UNITSTAT_passive_mag_mastery, 0, 0, pDmgStrc->dwMagDamage, pUnit, UNITSTAT_magicmaxdam);
     }
 
-    uint32_t nMercType = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit);
+    uint32_t nMercType = D2Common::Monsters::MONSTERS::GetMercType(pUnit);
     if (eAttackerType == UNIT_MONSTER && !nMercType) {
       if (!(pDmgStrc->dwHitFlags & 4)) {
         pDmgStrc->dwLifeLeech += (int32_t)DAMAGE_RollElementalDamageWithBonus(UNITSTAT_lifedrainmindam, ~UNITSTAT_strength, 0, 0, pDmgStrc->dwLifeLeech, pUnit, UNITSTAT_lifedrainmaxdam) * byScale / 128;
@@ -740,54 +740,54 @@ void __fastcall DAMAGE_CalculateOffensiveDamage(::SGAMEDATA * pGame, D2UnitStrc 
       }
     } else if (eAttackerType == UNIT_PLAYER || nMercType) {
       if (!(pDmgStrc->dwHitFlags & 4)) {
-        pDmgStrc->dwLifeLeech += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_lifedrainmindam, 0);
+        pDmgStrc->dwLifeLeech += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_lifedrainmindam, 0);
       }
       if (!(pDmgStrc->dwHitFlags & 8)) {
-        pDmgStrc->dwManaLeech += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_manadrainmindam, 0);
+        pDmgStrc->dwManaLeech += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_manadrainmindam, 0);
       }
-      if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_bypass_undead, 0)) {
+      if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_skill_bypass_undead, 0)) {
         pDmgStrc->dwHitFlags |= 0x100;
       }
-      if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_bypass_demons, 0)) {
+      if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_skill_bypass_demons, 0)) {
         pDmgStrc->dwHitFlags |= 0x200;
       }
-      if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_bypass_beasts, 0)) {
+      if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_skill_bypass_beasts, 0)) {
         pDmgStrc->dwHitFlags |= 0x400;
       }
     }
 
-    int32_t nPoisonMin = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonmindam, 0);
-    int32_t nPoisonMax = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonmaxdam, 0);
+    int32_t nPoisonMin = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonmindam, 0);
+    int32_t nPoisonMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonmaxdam, 0);
     int32_t nPoisonMastery = 0;
     if (nPoisonMax > 0) {
-      nPoisonMastery = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_pois_mastery, 0);
+      nPoisonMastery = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_pois_mastery, 0);
     }
     int32_t nPoison = DAMAGE_RollPhysicalDamageRange(nPoisonMastery, pUnit, nPoisonMin, nPoisonMax, nPoisonMastery, pDmgStrc->dwPoisDamage);
     pDmgStrc->dwPoisDamage = nPoison * byScale / 128;
     if (pDmgStrc->dwPoisDamage) {
-      int32_t nOverrideLength = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_poison_override_length, 0);
+      int32_t nOverrideLength = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_skill_poison_override_length, 0);
       if (nOverrideLength > 0) {
         pDmgStrc->dwPoisLength += nOverrideLength;
       } else {
-        pDmgStrc->dwPoisLength += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonlength, 0);
-        int32_t nPoisonCount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
+        pDmgStrc->dwPoisLength += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonlength, 0);
+        int32_t nPoisonCount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
         if (nPoisonCount > 1) {
           pDmgStrc->dwPoisLength /= nPoisonCount;
         }
       }
     }
     if (pDmgStrc->dwColdDmg > 0) {
-      pDmgStrc->dwColdLength += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_coldlength, 0) * byScale / 128;
+      pDmgStrc->dwColdLength += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_coldlength, 0) * byScale / 128;
     }
     if (!pDmgStrc->dwStunLen) {
-      pDmgStrc->dwStunLen += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_stunlength, 0) * byScale / 128;
+      pDmgStrc->dwStunLen += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_stunlength, 0) * byScale / 128;
     }
 
     int32_t nBurn = pDmgStrc->dwBurnDmg * byScale + 0x13c;
-    nBurn += D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, 1);
+    nBurn += D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, 1);
     pDmgStrc->dwBurnDmg += (nBurn < 0 ? 0 : nBurn) / 128;
     if (pDmgStrc->dwBurnLen) {
-      pDmgStrc->dwBurnLen += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_firelength, 0) * byScale / 128;
+      pDmgStrc->dwBurnLen += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_firelength, 0) * byScale / 128;
     }
     if ((eAttackerType == UNIT_PLAYER || nMercType) && !(pDmgStrc->wResultFlags & 0x20)) {
       SUnitEvent::UNITEVENT_DispatchEventsByType(pGame, 3, pTarget, pUnit, pDmgStrc);
@@ -799,7 +799,7 @@ void __fastcall DAMAGE_CalculateOffensiveDamage(::SGAMEDATA * pGame, D2UnitStrc 
       pDmgStrc->dwPhysDamage = pDmgStrc->dwPhysDamage <= 0 ? 0 : pDmgStrc->dwPhysDamage;
       uint8_t nConvType = pDmgStrc->nConvType;
       if (nConvType == ELEMENTAL_RANDOM) {
-        nConvType = (uint8_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 5) + ELEMENTAL_FIRE;
+        nConvType = (uint8_t)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 5) + ELEMENTAL_FIRE;
       }
       switch (nConvType) {
         case ELEMENTAL_FIRE:
@@ -845,7 +845,7 @@ static inline int32_t DAMAGE_ApplyResistPierce(D2ResistTableEntry * pEntry, D2Da
       return nResist;
     }
 
-    int32_t nPierce = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pAttacker, pEntry->ePierceStat, 0);
+    int32_t nPierce = D2Common::Stats::StatsEx::StatsGetCurrentStat(pCtx->pAttacker, pEntry->ePierceStat, 0);
     if (!nPierce) {
       return nResist;
     }
@@ -857,7 +857,7 @@ static inline int32_t DAMAGE_ApplyResistPierce(D2ResistTableEntry * pEntry, D2Da
 static int32_t DAMAGE_CalculateResistance(D2ResistTableEntry * pEntry, D2DamageContext * pCtx) {
     int32_t nResist = 0;
     if (pEntry->eResistStat != ~UNITSTAT_strength) {
-      nResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pDefender, pEntry->eResistStat, 0);
+      nResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pCtx->pDefender, pEntry->eResistStat, 0);
     }
 
     nResist = DAMAGE_ApplyResistPierce(pEntry, pCtx, nResist);
@@ -890,7 +890,7 @@ static int32_t DAMAGE_CalculateResistance(D2ResistTableEntry * pEntry, D2DamageC
       int32_t nMaxResist = 75;
       eD2UnitStat eMaxResistStat = pEntry->eMaxResistStat;
       if (eMaxResistStat != ~UNITSTAT_strength) {
-        nMaxResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pDefender, eMaxResistStat, 0) + 75;
+        nMaxResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pCtx->pDefender, eMaxResistStat, 0) + 75;
       } else if (pEntry->eResistStat == UNITSTAT_damageresist) {
         nMaxResist = 50;
       }
@@ -903,7 +903,7 @@ static int32_t DAMAGE_CalculateResistance(D2ResistTableEntry * pEntry, D2DamageC
       nResist = (nResist > -100 ? nResist : -100) < nMaxResist ? (nResist > -100 ? nResist : -100) : nMaxResist;
     }
 
-    if (pEntry->eResistStat == UNITSTAT_damageresist && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pCtx->pAttacker, STATE_sanctuary) && D2Common::Monsters::MONSTERS::MONSTER_IsMonsterUndead(pCtx->pDefender)) {
+    if (pEntry->eResistStat == UNITSTAT_damageresist && D2Common::DATATBLS::ItemStats::StatsGetState(pCtx->pAttacker, STATE_sanctuary) && D2Common::Monsters::MONSTERS::IsMonsterUndead(pCtx->pDefender)) {
       nResist = 0;
     }
 
@@ -918,7 +918,7 @@ static int32_t DAMAGE_AbsorbDamageByPercent(D2DamageContext * pCtx, D2ResistTabl
       return nDamage;
     }
 
-    nAbsorbPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pDefender, pEntry->eAbsorbPctStat, 0);
+    nAbsorbPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pCtx->pDefender, pEntry->eAbsorbPctStat, 0);
     if (nAbsorbPct >= 0x28) {
       nAbsorbPct = 0x28;
     }
@@ -928,7 +928,7 @@ static int32_t DAMAGE_AbsorbDamageByPercent(D2DamageContext * pCtx, D2ResistTabl
       nDamage -= nAbsorbPct;
     }
 
-    nFlatAbsorbAmt = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCtx->pDefender, pEntry->eAbsorbFlatStat, 0) << 8;
+    nFlatAbsorbAmt = D2Common::Stats::StatsEx::StatsGetCurrentStat(pCtx->pDefender, pEntry->eAbsorbFlatStat, 0) << 8;
     if (nFlatAbsorbAmt > 0) {
       if (nFlatAbsorbAmt >= nDamage) {
         nFlatAbsorbAmt = nDamage;
@@ -991,12 +991,12 @@ static int32_t DAMAGE_CalculateExperienceMultiplier(D2DamageContext * pCtx) {
     }
     if (UnitGetType(pDefender) == UNIT_PLAYER) {
       if (UnitGetType(pAttackerSave) != UNIT_PLAYER) {
-        uMercType = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pAttackerSave);
+        uMercType = D2Common::Monsters::MONSTERS::GetMercType(pAttackerSave);
         if (!uMercType) {
           pAttackerSave = pCtx->pAttacker;
           uMercType = D2Common::Units::CheckFlags(pAttackerSave, UNITFLAG_ISREVIVE);
           if (!uMercType) {
-            uMercType = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pAttackerSave);
+            uMercType = D2Common::Monsters::MONSTERS::GetMercType(pAttackerSave);
             if (!uMercType) {
               return 100;
             }
@@ -1007,15 +1007,15 @@ static int32_t DAMAGE_CalculateExperienceMultiplier(D2DamageContext * pCtx) {
       return 0x11;
     }
 
-    uMercType = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pDefender);
+    uMercType = D2Common::Monsters::MONSTERS::GetMercType(pDefender);
     if (uMercType) {
-      uMercType = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pCtx->pAttacker);
+      uMercType = D2Common::Monsters::MONSTERS::GetMercType(pCtx->pAttacker);
       if (uMercType) {
         return 0x19;
       }
     }
 
-    uMercType = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pCtx->pAttacker);
+    uMercType = D2Common::Monsters::MONSTERS::GetMercType(pCtx->pAttacker);
     if (uMercType) {
       uMercType = D2Common::Monsters::MONSTERS::UnitIsMarkedBoss(nullptr, pCtx->pDefender);
       if (uMercType) {
@@ -1027,12 +1027,12 @@ static int32_t DAMAGE_CalculateExperienceMultiplier(D2DamageContext * pCtx) {
       }
     }
 
-    uMercType = D2Common::Monsters::MONSTERS::MONSTERS_CheckMonStatFlag0xc_Bit7(pCtx->pAttacker);
+    uMercType = D2Common::Monsters::MONSTERS::CheckMonStatFlag0xcBit7(pCtx->pAttacker);
     if (uMercType) {
       pAttackerSave = pCtx->pDefender;
       uMercType = D2Common::Units::CheckFlags(pAttackerSave, UNITFLAG_ISREVIVE);
       if (uMercType) {
-        uMercType = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pAttackerSave);
+        uMercType = D2Common::Monsters::MONSTERS::GetMercType(pAttackerSave);
         return uMercType ? 0xc8 : 400;
       }
     }
@@ -1045,12 +1045,12 @@ static void DAMAGE_ProcessFreezeAndPoisonImmunity(D2DamageContext * pCtx) {
     BOOL eStateResult;
     if (pCtx->pDamage->dwColdLength > 0 || pCtx->pDamage->dwFrzLength > 0) {
       int32_t nCannotBeFrozen;
-      nCannotBeFrozen = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pCtx->pDefender, UNITSTAT_item_cannotbefrozen, 0);
+      nCannotBeFrozen = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pCtx->pDefender, UNITSTAT_item_cannotbefrozen, 0);
       if (nCannotBeFrozen) {
         pCtx->pDamage->dwColdLength = 0;
         pCtx->pDamage->dwFrzLength = 0;
       } else {
-        nCannotBeFrozen = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pCtx->pDefender, UNITSTAT_item_halffreezeduration, 0);
+        nCannotBeFrozen = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pCtx->pDefender, UNITSTAT_item_halffreezeduration, 0);
         if (nCannotBeFrozen) {
           pCtx->pDamage->dwColdLength /= 2;
           pCtx->pDamage->dwFrzLength /= 2;
@@ -1058,7 +1058,7 @@ static void DAMAGE_ProcessFreezeAndPoisonImmunity(D2DamageContext * pCtx) {
       }
     }
     if (pCtx->pDamage->dwPoisLength > 0) {
-      eStateResult = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pCtx->pDefender, STATE_shrine_resist_poison);
+      eStateResult = D2Common::DATATBLS::ItemStats::StatsGetState(pCtx->pDefender, STATE_shrine_resist_poison);
       if (eStateResult) {
         pCtx->pDamage->dwPoisLength = 0;
       }
@@ -1067,7 +1067,7 @@ static void DAMAGE_ProcessFreezeAndPoisonImmunity(D2DamageContext * pCtx) {
       return;
     }
 
-    eStateResult = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pCtx->pDefender, STATE_shrine_resist_fire);
+    eStateResult = D2Common::DATATBLS::ItemStats::StatsGetState(pCtx->pDefender, STATE_shrine_resist_fire);
     if (!eStateResult) {
       return;
     }
@@ -1255,17 +1255,17 @@ void __fastcall DAMAGE_ApplyDefensiveReduction(::SGAMEDATA * pGame, D2UnitStrc *
     dmgCtx.pAttacker = pUnit2;
     dmgCtx.pDefender = pUnit;
     dmgCtx.pDamage = pBypassFlags;
-    dmgCtx.bAttackerIsMonster = pUnit2 && UnitGetType(pUnit2) == UNIT_MONSTER && !D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit2);
-    dmgCtx.bDefenderIsMonster = pUnit && UnitGetType(pUnit) == UNIT_MONSTER && !D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit);
+    dmgCtx.bAttackerIsMonster = pUnit2 && UnitGetType(pUnit2) == UNIT_MONSTER && !D2Common::Monsters::MONSTERS::GetMercType(pUnit2);
+    dmgCtx.bDefenderIsMonster = pUnit && UnitGetType(pUnit) == UNIT_MONSTER && !D2Common::Monsters::MONSTERS::GetMercType(pUnit);
     dmgCtx.anDamageReduction[0] = 0;
 
-    int nReduction = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_normal_damage_reduction, 0) << 8;
+    int nReduction = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_normal_damage_reduction, 0) << 8;
     if (nReduction > 0 && pBypassFlags->dwPiercePct > 0) {
       nReduction = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nReduction, pBypassFlags->dwPiercePct, 0x400);
     }
     dmgCtx.anDamageReduction[1] = nReduction;
 
-    nReduction = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_magic_damage_reduction, 0) << 8;
+    nReduction = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_magic_damage_reduction, 0) << 8;
     if (nReduction > 0 && pBypassFlags->dwPiercePct > 0) {
       nReduction = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nReduction, pBypassFlags->dwPiercePct, 0x400);
     }
@@ -1292,7 +1292,7 @@ void __fastcall DAMAGE_ApplyDefensiveReduction(::SGAMEDATA * pGame, D2UnitStrc *
 
     BOOL bBypass = FALSE;
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-      const BOOL bUndead = D2Common::Monsters::MONSTERS::MONSTER_IsMonsterUndead(pUnit);
+      const BOOL bUndead = D2Common::Monsters::MONSTERS::IsMonsterUndead(pUnit);
       const BOOL bDemon = D2Common::Monsters::MONSTERS::IsDemon(pUnit);
       if (bUndead && (pBypassFlags->dwHitFlags & 0x100)) {
         bBypass = TRUE;
@@ -1387,18 +1387,18 @@ static void __stdcall DAMAGE_ApplyLifeAndManaLeech(::SGAMEDATA * pGame, D2UnitSt
       if (pDiffLevels->ManaStealDivisor) {
         pDmgStrc->dwManaLeech /= pDiffLevels->ManaStealDivisor;
       }
-    } else if (!pAttacker || UnitGetType(pAttacker) != UNIT_MONSTER || !D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pAttacker)) {
+    } else if (!pAttacker || UnitGetType(pAttacker) != UNIT_MONSTER || !D2Common::Monsters::MONSTERS::GetMercType(pAttacker)) {
       eD2UnitType eAttackerType;
       {
         eD2UnitType eTransformType = D2Common::Units::GetTypeInline(pAttacker);
         int nAttackerClassId = D2Common::Units::GetClassIdInline(pAttacker);
         int nAttackerMode = D2Common::Units::GetAnimModeInline(pAttacker);
-        D2Common::Skills::SKILLS_GetStateTransformGfx(pAttacker, &eTransformType, &nAttackerClassId, &nAttackerMode, ".\\UNIT\\SUnitDmg.cpp", 0x64c);
+        D2Common::Skills::GetStateTransformGfx(pAttacker, &eTransformType, &nAttackerClassId, &nAttackerMode, ".\\UNIT\\SUnitDmg.cpp", 0x64c);
         eAttackerType = eTransformType;
       }
       if (eAttackerType != UNIT_PLAYER) {
-        const int nMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pDefender, UNITSTAT_mana, 0);
-        const int nStamina = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pDefender, UNITSTAT_stamina, 0);
+        const int nMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pDefender, UNITSTAT_mana, 0);
+        const int nStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(pDefender, UNITSTAT_stamina, 0);
         pDmgStrc->dwLifeLeech /= 64;
         pDmgStrc->dwManaLeech /= 64;
         int nLeech = 0;
@@ -1410,11 +1410,11 @@ static void __stdcall DAMAGE_ApplyLifeAndManaLeech(::SGAMEDATA * pGame, D2UnitSt
             nLeech = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nLeech, nDrain, 100);
           }
 
-          const int nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pAttacker);
-          const int nHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pAttacker, UNITSTAT_hitpoints, 0);
+          const int nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pAttacker);
+          const int nHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pAttacker, UNITSTAT_hitpoints, 0);
           nLeech = nLeech < nMaxHp - nHp ? nLeech : nMaxHp - nHp;
           if (nLeech > 0) {
-            D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pAttacker, UNITSTAT_hitpoints, nLeech, 0);
+            D2Common::Stats::StatsEx::AddUnitStat(pAttacker, UNITSTAT_hitpoints, nLeech, 0);
             D2Common::Units::SetOverlay(pAttacker, 0x97, 0);
           }
         }
@@ -1445,7 +1445,7 @@ static void __stdcall DAMAGE_ApplyLifeAndManaLeech(::SGAMEDATA * pGame, D2UnitSt
 
       DAMAGE_ApplyHealingToUnit(nLeechedLife / 64, pAttacker);
       if (bManaLeeched) {
-        if (!D2Common::Seed::UNIT_GetModuloFromSeed(&pAttacker->sSeed, 2)) {
+        if (!D2Common::Seed::UnitGetModuloFromSeed(&pAttacker->sSeed, 2)) {
           D2Common::Units::SetOverlay(pAttacker, 0x97, 0);
         } else {
           D2Common::Units::SetOverlay(pAttacker, 0x98, 0);
@@ -1465,17 +1465,17 @@ void __fastcall DAMAGE_ApplyDamageToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       pDamage->wResultFlags &= 0xfffc;
       return;
     }
-    if (!D2Common::Units::UNITS_GetRoom(pVictim)) {
+    if (!D2Common::Units::UnitGetRoom(pVictim)) {
       pDamage->wResultFlags &= 0xfffc;
       return;
     }
-    if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pVictim))) {
+    if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pVictim))) {
       if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
         pDamage->wResultFlags &= 0xfffd;
         return;
       }
 
-      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit));
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
       if (!pMonStatsTxt || !(pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
         pDamage->wResultFlags &= 0xfffd;
         return;
@@ -1494,7 +1494,7 @@ void __fastcall DAMAGE_ApplyDamageToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       eVictimType = UNIT_COUNT;
     } else {
       eVictimType = UnitGetType(pVictim);
-      if (eVictimType == UNIT_MONSTER && !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(UnitGetClass(pVictim), killable)) {
+      if (eVictimType == UNIT_MONSTER && !D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(UnitGetClass(pVictim), killable)) {
         return;
       }
     }
@@ -1523,7 +1523,7 @@ void __fastcall DAMAGE_ApplyDamageToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     }
 
     const int nPhysDamage = pDamage->dwPhysDamage;
-    pDamage->dwPhysDamage = nPhysDamage < D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_hitpoints, 0) ? nPhysDamage : D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_hitpoints, 0);
+    pDamage->dwPhysDamage = nPhysDamage < D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_hitpoints, 0) ? nPhysDamage : D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_hitpoints, 0);
     DAMAGE_ApplyLifeAndManaLeech(pGame, pVictim, pUnit, pDamage);
     if (eAttackerType == UNIT_MONSTER && pDamage->wResultFlags & 1) {
       Monsters::MONSTER_DispatchUModOnAttack(pGame, pUnit);
@@ -1538,10 +1538,10 @@ void __fastcall DAMAGE_ApplyDamageToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     DAMAGE_ApplyFreeze(pUnit, pDamage->dwFrzLength, pVictim);
     DAMAGE_ApplyPoison(pUnit, pVictim, pDamage->dwPoisDamage, pDamage->dwPoisLength);
     DAMAGE_ApplyBurning(pUnit, pVictim, pDamage->dwBurnDmg, pDamage->dwBurnLen);
-    if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_hitpoints, 0) > 0) {
+    if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_hitpoints, 0) > 0) {
       pDamage->wResultFlags &= 0xfffd;
       if (pDamage->dwDmgTotal && eVictimType == UNIT_MONSTER) {
-        if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_hpregen, 0)) {
+        if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_hpregen, 0)) {
           GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pVictim, UNITEVENTCALLBACK_STATREGEN, 0);
           GAME::Event::SetEvent(pGame, pVictim, UNITEVENTCALLBACK_STATREGEN, pGame->dwGameFrame + 1, 0, 0);
         }
@@ -1636,7 +1636,7 @@ static void __stdcall DAMAGE_AddDamageListEntry(::SGAMEDATA * nGamePtr, D2Damage
 // Returns 1 (no knockback) if unit is frozen, damage is pure poison, or total damage is below 256. Otherwise tests whether damage meets a fraction of max HP threshold (divisor varies by elemental type: physical=16, lightning/drain/burn=8, cold=32, poison=64) with probabilistic fallback rolls. Also checks a monster stat flag (index 3) to allow knockback immunity on specific monster types. Returns 0 if knockback should be applied.
 // 1.14d mac: 0027f333
 static BOOL __stdcall DAMAGE_ShouldSkipHitRecovery(D2UnitStrc * pUnit, D2DamageStrc * pDamage, int32_t nHitClass) {
-    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_freeze)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze)) {
       return 1;
     }
 
@@ -1644,7 +1644,7 @@ static BOOL __stdcall DAMAGE_ShouldSkipHitRecovery(D2UnitStrc * pUnit, D2DamageS
       return 1;
     }
 
-    int32_t nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
+    int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     int32_t nKbDivisor;
     switch (nHitClass) {
       case 2:
@@ -1692,11 +1692,11 @@ static BOOL __stdcall DAMAGE_ShouldSkipHitRecovery(D2UnitStrc * pUnit, D2DamageS
       return 1;
     }
 
-    if (pDamage->dwDmgTotal < nMaxHp / (nKbDivisor / 2) && !D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2)) {
+    if (pDamage->dwDmgTotal < nMaxHp / (nKbDivisor / 2) && !D2Common::Seed::RngGetRandomInRange(&pUnit->sSeed, 2)) {
       return 1;
     }
 
-    if (pDamage->dwDmgTotal < nMaxHp / (nKbDivisor / 4) && !D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 4)) {
+    if (pDamage->dwDmgTotal < nMaxHp / (nKbDivisor / 4) && !D2Common::Seed::RngGetRandomInRange(&pUnit->sSeed, 4)) {
       return 1;
     }
 
@@ -1711,7 +1711,7 @@ static BOOL __stdcall DAMAGE_ShouldSkipHitRecovery(D2UnitStrc * pUnit, D2DamageS
 static void __stdcall DAMAGE_RemoveObjectAtSameCoords(int32_t nClassId, D2UnitStrc * pUnit) {
     POINT ptObjPos;
     POINT ptUnitPos;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -1729,7 +1729,7 @@ static void __stdcall DAMAGE_RemoveObjectAtSameCoords(int32_t nClassId, D2UnitSt
         D2Common::Units::GetCoords(pUnit, &ptObjPos);
         if (ptUnitPos.x == ptObjPos.x && ptUnitPos.y == ptObjPos.y) {
           D2Common::Units::ChangeAnimMode(pCurObj, 2);
-          D2Common::Units::RemoveCollision_Vector(pCurObj);
+          D2Common::Units::RemoveCollisionVector(pCurObj);
           return;
         }
       }
@@ -1794,7 +1794,7 @@ void __fastcall SERVER_KillMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
             return;
           }
 
-          bMonStats2_objCol = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(UnitGetClass(pUnit), killable);
+          bMonStats2_objCol = D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(UnitGetClass(pUnit), killable);
           if (!bMonStats2_objCol) {
             return;
           }
@@ -1839,7 +1839,7 @@ void __fastcall SERVER_KillMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Un
     /* objCol: boolean, 
                          The explanation in the old guide is unclear,
                          I don't know what to look for when testing self.
-                         Probably has to do if the unit is handled like an object while alive. */ bMonStats2_objCol = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nMonStatsId, objCol);
+                         Probably has to do if the unit is handled like an object while alive. */ bMonStats2_objCol = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nMonStatsId, objCol);
     if (!bMonStats2_objCol) {
       return;
     }
@@ -1928,13 +1928,13 @@ static inline void DAMAGE_SetElementalHitClass(D2DamageStrc * pDamage) {
 // Server-side post-hit reaction dispatcher: given the resolved D2DamageStrc result flags, drives the victim's response. Early-outs if the victim is in town (unless attacker is an inTown monster) or has STATE_uninterruptable (only setting death_delay if the hit was lethal). For players, maps result flags to dodge/avoid/evade/block/gethit/knockback: sets the corresponding state, plays the avoid/evade skill sound, and starts the matching player mode (PLRMODES_StartModeID/MoveToLocation), honoring faster-block-rate timing. For monsters, kills the victim on a lethal flag (SERVER_KillMonster), or dispatches Knockback/GetHit/Block/death-special transitions through the monster AI lifecycle (SetCurrentSkill + MONSTERAI_ExecuteLifecycleTransition) and flags HP-percent resync. __fastcall(pGame,pUnit attacker,pVictim,pDamage); no return value, all effects are side-effects on pVictim.
 void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUnit, D2UnitStrc * pVictim, D2DamageStrc * pDamage) {
     // pUnit is the attacker.
-    if (D2Common::Units::UNITS_GetRoom(pVictim) && D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pVictim))) {
+    if (D2Common::Units::UnitGetRoom(pVictim) && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pVictim))) {
       // In town only a monster with the inTown flag gets a reaction out of the victim.
       if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
         return;
       }
 
-      D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit));
+      D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
       if (!pMonStats || !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
         return;
       }
@@ -1945,7 +1945,7 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
       pVictim->dwLastHitClass = pDamage->dwHitClass;
     }
 
-    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pVictim, STATE_uninterruptable)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pVictim, STATE_uninterruptable)) {
       if (pDamage->wResultFlags & 2) {
         D2Common::DATATBLS::ItemStats::SetState(pVictim, STATE_death_delay, 1);
       }
@@ -1967,12 +1967,12 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
             return;
           }
 
-          D2SkillStrc* pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pVictim, D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0));
+          D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pVictim, D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0));
           if (!pSkill) {
             return;
           }
 
-          D2Common::Skills::SKILL_SetFlags(pSkill, D2Common::Skills::SKILL_GetFlags(pSkill) | 4);
+          D2Common::Skills::SetFlags(pSkill, D2Common::Skills::GetFlags(pSkill) | 4);
           PLAYER::PlayerModes::PLRMODES_StartModeID(pGameIn, pVictim, pSkill, 0xd, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit), 0);
           return;
         }
@@ -1983,12 +1983,12 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
             return;
           }
 
-          D2SkillStrc* pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pVictim, D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0));
+          D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pVictim, D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0));
           if (!pSkill) {
             return;
           }
 
-          D2Common::Skills::SKILL_SetFlags(pSkill, D2Common::Skills::SKILL_GetFlags(pSkill) | 4);
+          D2Common::Skills::SetFlags(pSkill, D2Common::Skills::GetFlags(pSkill) | 4);
           PLAYER::PlayerModes::PLRMODES_StartModeID(pGameIn, pVictim, pSkill, 0xd, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit), 0);
           return;
         }
@@ -1999,12 +1999,12 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
             return;
           }
 
-          eD2Skills eSkill = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-          if (!D2Common::Skills::SKILLS_GetSkillByEnum(pVictim, eSkill)) {
+          eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
+          if (!D2Common::Skills::GetSkillByEnum(pVictim, eSkill)) {
             return;
           }
 
-          D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
+          D2SkillsTxt* pSkillsTxt = D2Common::Skills::SkillsGetLine(eSkill);
           if (!pSkillsTxt || pSkillsTxt->stsound <= 0) {
             return;
           }
@@ -2019,14 +2019,14 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
           }
 
           // Blocking again has to wait out the faster-block-rate recovery since the last block.
-          int nLastBlockFrame = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_lastblockframe, 0);
-          int nFasterBlockRate = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_item_fasterblockrate, 0);
+          int nLastBlockFrame = D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_lastblockframe, 0);
+          int nFasterBlockRate = D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_item_fasterblockrate, 0);
           if (pGameIn->dwGameFrame - nLastBlockFrame <= nFasterBlockRate / 8 + 0xf) {
             return;
           }
 
           PLAYER::PlayerModes::PLRMODES_MoveToLocation(pGameIn, pVictim, nullptr, 9, 0, 0, 0);
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pVictim, UNITSTAT_lastblockframe, pGameIn->dwGameFrame, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pVictim, UNITSTAT_lastblockframe, pGameIn->dwGameFrame, 0);
           return;
         }
 
@@ -2053,7 +2053,7 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
           return;
         }
 
-        D2Common::Unit::ROOM_LinkUnitToUpdateList(pVictim);
+        D2Common::Unit::RoomLinkUnitToUpdateList(pVictim);
         if (pVictim) {
           pVictim->eUnitFlags |= UNITFLAG_UPGRLIFENHITCLASS;
         }
@@ -2113,7 +2113,7 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
             return;
           }
 
-          D2Common::Unit::ROOM_LinkUnitToUpdateList(pVictim);
+          D2Common::Unit::RoomLinkUnitToUpdateList(pVictim);
           pVictim->eUnitFlags |= UNITFLAG_UPGRLIFENHITCLASS;
           D2Game::Monster::SetAiState(pVictim, 0x13);
           Monsters::MONSTER_DispatchUModDamaged(pGameIn, pVictim);
@@ -2121,7 +2121,7 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
         }
 
         if (wFlags & 0x4000) {
-          D2Common::Unit::ROOM_LinkUnitToUpdateList(pVictim);
+          D2Common::Unit::RoomLinkUnitToUpdateList(pVictim);
           pVictim->eUnitFlags |= UNITFLAG_UPGRLIFENHITCLASS;
           D2Game::Monster::SetAiState(pVictim, 0x13);
           Monsters::MONSTER_DispatchUModDamaged(pGameIn, pVictim);
@@ -2133,7 +2133,7 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
         }
 
         // Only resend the life bar when it moved by more than four 128ths.
-        uint8_t nLastHpPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_last_sent_hp_pct, 0);
+        uint8_t nLastHpPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_last_sent_hp_pct, 0);
         int nDelta = nLastHpPct - Monsters::MONSTER_GetHpPercent128(pVictim);
         if (nDelta < 0) {
           nDelta = -nDelta;
@@ -2142,7 +2142,7 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
           return;
         }
 
-        D2Common::Unit::ROOM_LinkUnitToUpdateList(pVictim);
+        D2Common::Unit::RoomLinkUnitToUpdateList(pVictim);
         pVictim->eUnitFlags |= UNITFLAG_UPGRLIFENHITCLASS;
         return;
       }
@@ -2198,9 +2198,9 @@ static void __stdcall DAMAGE_ReduceEquipmentDurability(::SGAMEDATA * pGame, D2Un
     }
 
     do {
-      pUnitResult = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, gaArmorDurabilityWeights[i * 2]);
+      pUnitResult = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, gaArmorDurabilityWeights[i * 2]);
       if (pUnitResult) {
-        uRandSlot = D2Common::ITEMS::Items::ITEMS_IsA(pUnitResult, ITEMTYPE_AnyArmor);
+        uRandSlot = D2Common::ITEMS::Items::ITEMSIsA(pUnitResult, ITEMTYPE_AnyArmor);
         if (uRandSlot) {
           uTotalWeight += gaArmorDurabilityWeights[i * 2 + 1];
           aEquipSlots[i] = pUnitResult;
@@ -2214,8 +2214,8 @@ static void __stdcall DAMAGE_ReduceEquipmentDurability(::SGAMEDATA * pGame, D2Un
       return;
     }
 
-    uRandSlot = D2Common::Seed::RANDOM_RandomNumberSelector(&pVictim->sSeed, gnArmorBodyLocCount);
-    uTotalWeight = D2Common::Seed::RANDOM_RandomNumberSelector(&pVictim->sSeed, uTotalWeight);
+    uRandSlot = D2Common::Seed::RandomRandomNumberSelector(&pVictim->sSeed, gnArmorBodyLocCount);
+    uTotalWeight = D2Common::Seed::RandomRandomNumberSelector(&pVictim->sSeed, uTotalWeight);
     do {
       if (aEquipSlots[uRandSlot]) {
         if ((int)uTotalWeight < gaArmorDurabilityWeights[uRandSlot * 2 + 1]) {
@@ -2390,7 +2390,7 @@ static void DAMAGE_CheckPreventHealAndSetState(D2UnitStrc * pDefender, D2UnitStr
       return;
     }
 
-    int32_t nPreventHeal = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pAttacker, UNITSTAT_item_preventheal, 0);
+    int32_t nPreventHeal = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pAttacker, UNITSTAT_item_preventheal, 0);
     if (!(nPreventHeal && (UnitGetClass(pDefender) < 0x2c0 || UnitGetClass(pDefender) > 0x2c5))) {
       return;
     }
@@ -2412,13 +2412,13 @@ static void DAMAGE_CheckPreventHealAndSetState(D2UnitStrc * pDefender, D2UnitStr
 static void __stdcall DAMAGE_ApplyIgnoreAndFractionalAC(int * pnHitChance, int * pnArmorClass, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     uint32_t bIsBossOrUnique;
     int32_t nIgnoreACFlag;
-    nIgnoreACFlag = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_ignoretargetac, 0);
+    nIgnoreACFlag = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_ignoretargetac, 0);
     if (nIgnoreACFlag && pUnit2 && UnitGetType(pUnit2) == UNIT_MONSTER) {
       bIsBossOrUnique = Monsters::CheckMonsterType(pUnit2, 10);
       if (!bIsBossOrUnique) {
         bIsBossOrUnique = D2Common::Monsters::MONSTERS::UnitIsMarkedBoss(nullptr, pUnit2);
         if (!bIsBossOrUnique) {
-          bIsBossOrUnique = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit2);
+          bIsBossOrUnique = D2Common::Monsters::MONSTERS::GetMercType(pUnit2);
           if (!bIsBossOrUnique) {
             *pnArmorClass = 0;
           }
@@ -2427,7 +2427,7 @@ static void __stdcall DAMAGE_ApplyIgnoreAndFractionalAC(int * pnHitChance, int *
     }
 
     uint32_t nFractionalACPercent;
-    nFractionalACPercent = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_fractionaltargetac, 0);
+    nFractionalACPercent = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_fractionaltargetac, 0);
     if ((int)nFractionalACPercent > 0) {
       int32_t nACReduction;
       if (pUnit2) {
@@ -2440,7 +2440,7 @@ static void __stdcall DAMAGE_ApplyIgnoreAndFractionalAC(int * pnHitChance, int *
           if (!bIsBossOrUnique) {
             bIsBossOrUnique = Monsters::CheckMonsterType(pUnit2, 2);
             if (!bIsBossOrUnique) {
-              bIsBossOrUnique = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit2);
+              bIsBossOrUnique = D2Common::Monsters::MONSTERS::GetMercType(pUnit2);
               if (!bIsBossOrUnique) {
                 goto apply_fractional_ac;
               }
@@ -2459,7 +2459,7 @@ static void __stdcall DAMAGE_ApplyIgnoreAndFractionalAC(int * pnHitChance, int *
       *pnArmorClass = nIgnoreACFlag - nACReduction;
     }
 
-    nIgnoreACFlag = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_demon_tohit, 0);
+    nIgnoreACFlag = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_demon_tohit, 0);
     if (nIgnoreACFlag) {
       bIsBossOrUnique = D2Common::Monsters::MONSTERS::IsDemon(pUnit2);
       if (bIsBossOrUnique) {
@@ -2467,12 +2467,12 @@ static void __stdcall DAMAGE_ApplyIgnoreAndFractionalAC(int * pnHitChance, int *
       }
     }
 
-    nIgnoreACFlag = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_undead_tohit, 0);
+    nIgnoreACFlag = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_undead_tohit, 0);
     if (!nIgnoreACFlag) {
       return;
     }
 
-    BOOL bIsUndead = D2Common::Monsters::MONSTERS::MONSTER_IsMonsterUndead(pUnit2);
+    BOOL bIsUndead = D2Common::Monsters::MONSTERS::IsMonsterUndead(pUnit2);
     if (!bIsUndead) {
       return;
     }
@@ -2486,7 +2486,7 @@ static inline int DAMAGE_GetUnitType(D2UnitStrc * pUnit) {
 
 static inline D2MonStatsTxt * DAMAGE_GetMonStatsTxt(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-      return D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit));
+      return D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
     }
     return nullptr;
 }
@@ -2506,15 +2506,15 @@ BOOL __fastcall DAMAGE_RollAttackHit(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, in
       return 0;
     }
 
-    const int nDefenderLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_level, 0);
+    const int nDefenderLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_level, 0);
     int nTotalAC = D2Common::Units::GetDefense(pUnit2);
     if (bIsRangedAttack) {
-      nTotalAC += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_armorclass_vs_missile, 0);
+      nTotalAC += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_armorclass_vs_missile, 0);
     } else {
-      nTotalAC += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_armorclass_vs_hth, 0);
+      nTotalAC += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_armorclass_vs_hth, 0);
     }
 
-    const int nAttackerLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    const int nAttackerLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     int nAttackRate = 0;
     int nToHitBonus = 0;
     const int nAttackerType = DAMAGE_GetUnitType(pUnit);
@@ -2524,17 +2524,17 @@ BOOL __fastcall DAMAGE_RollAttackHit(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, in
       if (!bIsRangedAttack) {
         D2UnitStrc* pActiveWeapon = PLAYER::Player::PLAYER_GetActiveWeaponForSkill(pUnit);
         if (pActiveWeapon) {
-          nToHitBonus = D2Common::Skills::SKILLS_GetItemBonusDamage(pUnit, pActiveWeapon, nullptr, 0);
+          nToHitBonus = D2Common::Skills::GetItemBonusDamage(pUnit, pActiveWeapon, nullptr, 0);
         }
       }
 
-      nToHitBonus += nToHitBonusExtra + D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_tohit_percent, 0);
+      nToHitBonus += nToHitBonusExtra + D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_tohit_percent, 0);
       {
         D2MonStatsTxt* pMonStatsTxt = DAMAGE_GetMonStatsTxt(pUnit2);
         if (pMonStatsTxt && pMonStatsTxt->MonType > 0) {
           const int nMonType = pMonStatsTxt->MonType;
           D2StatStrc aMonTypeStatEntries[128];
-          const int nStats = D2Common::Stats::StatsEx::STATLIST_GetItemStatBonusValues(pUnit, 0xb3, aMonTypeStatEntries, 0x80);
+          const int nStats = D2Common::Stats::StatsEx::GetItemStatBonusValues(pUnit, 0xb3, aMonTypeStatEntries, 0x80);
           for (int i = 0; i < nStats; ++i) {
             if (DAMAGE_CheckMonsterTypeVsMonsterType((uint16_t)aMonTypeStatEntries[i].uKey.sKey.wSubIndex, nMonType)) {
               nToHitBonus += aMonTypeStatEntries[i].nStatValue;
@@ -2543,9 +2543,9 @@ BOOL __fastcall DAMAGE_RollAttackHit(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, in
         }
       }
     } else {
-      nAttackRate = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_tohit, 0);
-      nAttackRate += nToHitBonusExtra + 5 * D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
-      nToHitBonus = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_tohit_percent, 0);
+      nAttackRate = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_tohit, 0);
+      nAttackRate += nToHitBonusExtra + 5 * D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
+      nToHitBonus = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_tohit_percent, 0);
     }
 
     nAttackRate += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nAttackRate, nToHitBonus, 100);
@@ -2599,7 +2599,7 @@ void __fastcall DAMAGE_CalculateAndApplyDamage(::SGAMEDATA * pGame, D2UnitStrc *
         nTotalDamage += pDamage->dwLifeLeech;
       }
 
-      nCurHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_hitpoints, 0);
+      nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_hitpoints, 0);
       if ((int)(nTotalDamage & -256) > (int)(nCurHp & -256)) {
         pDamage->wResultFlags |= 2;
       }
@@ -2620,23 +2620,23 @@ static int32_t DAMAGE_GetPassiveWeaponBlock(D2UnitStrc * pUnit) {
     D2UnitStrc* pRightWeapon = 0;
     D2UnitStrc* pLeftWeapon = 0;
     if (pInventory) {
-      pRightWeapon = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-      pLeftWeapon = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
+      pRightWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+      pLeftWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
     }
 
     D2StatStrc aStatEntries[32];
-    const int32_t nCount = D2Common::Stats::StatsEx::STATLIST_GetItemStatBonusValues(pUnit, 0x15c, aStatEntries, 0x20);
+    const int32_t nCount = D2Common::Stats::StatsEx::GetItemStatBonusValues(pUnit, 0x15c, aStatEntries, 0x20);
     int32_t nBestBonus = 0;
     for (i = 0; i < nCount; ++i) {
       const int nItemType = (uint16_t)aStatEntries[i].uKey.sKey.wSubIndex;
       const int nBonusVal = aStatEntries[i].nStatValue;
       if (nItemType <= 0) {
         nBestBonus = nBonusVal;
-      } else if (pLeftWeapon && D2Common::ITEMS::Items::ITEMS_IsA(pLeftWeapon, (eD2ItemTypes)nItemType)) {
+      } else if (pLeftWeapon && D2Common::ITEMS::Items::ITEMSIsA(pLeftWeapon, (eD2ItemTypes)nItemType)) {
         if (nBonusVal > nBestBonus) {
           nBestBonus = nBonusVal;
         }
-      } else if (pRightWeapon && D2Common::ITEMS::Items::ITEMS_IsA(pRightWeapon, (eD2ItemTypes)nItemType)) {
+      } else if (pRightWeapon && D2Common::ITEMS::Items::ITEMSIsA(pRightWeapon, (eD2ItemTypes)nItemType)) {
         if (nBonusVal > nBestBonus) {
           nBestBonus = nBonusVal;
         }
@@ -2652,7 +2652,7 @@ static uint32_t __stdcall DAMAGE_CheckDefenseEvasion(int32_t bIsMissile, D2UnitS
     uint32_t nResult = 0;
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run || pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Walk) {
-        int nEvade = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_evade, 0);
+        int nEvade = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_evade, 0);
         if (nEvade > 0) {
           int nRoll = D2_SeedRoll(&pUnit->sSeed) % 100;
           SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nEvade, nRoll, "evades");
@@ -2666,9 +2666,9 @@ static uint32_t __stdcall DAMAGE_CheckDefenseEvasion(int32_t bIsMissile, D2UnitS
       int nBlock = DAMAGE_GetPassiveWeaponBlock(pUnit);
       if (nBlock > 0) {
         uint32_t nWeaponClass;
-        D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pUnit->pInventory, &nWeaponClass, -1, 1);
+        D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pUnit->pInventory, &nWeaponClass, -1, 1);
         if (nWeaponClass == 0xd) {
-          int nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
+          int nRoll = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100);
           SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nBlock, nRoll, "block");
           if (nRoll < nBlock) {
             return 0x10;
@@ -2676,18 +2676,18 @@ static uint32_t __stdcall DAMAGE_CheckDefenseEvasion(int32_t bIsMissile, D2UnitS
         }
       }
       if (!bIsMissile) {
-        int nDodge = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_dodge, 0);
+        int nDodge = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_dodge, 0);
         if (nDodge > 0) {
-          int nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
+          int nRoll = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100);
           SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nDodge, nRoll, "dodges");
           if (nRoll < nDodge) {
             return 4;
           }
         }
       } else {
-        int nAvoid = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_avoid, 0);
+        int nAvoid = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_avoid, 0);
         if (nAvoid > 0) {
-          int nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
+          int nRoll = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100);
           SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nAvoid, nRoll, "avoids");
           if (nRoll < nAvoid) {
             return 2;
@@ -2700,9 +2700,9 @@ static uint32_t __stdcall DAMAGE_CheckDefenseEvasion(int32_t bIsMissile, D2UnitS
         int nBlock = DAMAGE_GetPassiveWeaponBlock(pUnit);
         if (nBlock > 0) {
           uint32_t nWeaponClass;
-          D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pUnit->pInventory, &nWeaponClass, -1, 1);
+          D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pUnit->pInventory, &nWeaponClass, -1, 1);
           if (nWeaponClass == 0xd) {
-            int nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
+            int nRoll = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100);
             SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nBlock, nRoll, "block");
             if (nRoll < nBlock) {
               return 0x10;
@@ -2710,18 +2710,18 @@ static uint32_t __stdcall DAMAGE_CheckDefenseEvasion(int32_t bIsMissile, D2UnitS
           }
         }
         if (!bIsMissile) {
-          int nDodge = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_dodge, 0);
+          int nDodge = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_dodge, 0);
           if (nDodge > 0) {
-            int nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
+            int nRoll = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100);
             SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nDodge, nRoll, "dodges");
             if (nRoll < nDodge) {
               return 4;
             }
           }
         } else {
-          int nAvoid = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_avoid, 0);
+          int nAvoid = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_avoid, 0);
           if (nAvoid > 0) {
-            int nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
+            int nRoll = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100);
             SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nAvoid, nRoll, "avoids");
             if (nRoll < nAvoid) {
               return 2;
@@ -2729,7 +2729,7 @@ static uint32_t __stdcall DAMAGE_CheckDefenseEvasion(int32_t bIsMissile, D2UnitS
           }
         }
       } else {
-        int nEvade = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_evade, 0);
+        int nEvade = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_evade, 0);
         if (nEvade > 0) {
           int nRoll = D2_SeedRoll(&pUnit->sSeed) % 100;
           SUNITDMG_DebugTraceAvoidRoll(SUnit::GetGamePointer(pUnit2), pUnit2, pUnit, nEvade, nRoll, "evades");
@@ -2782,8 +2782,8 @@ uint32_t __fastcall DAMAGE_CheckBlockAndEvasion(::SGAMEDATA * pGame, D2UnitStrc 
 // 1.14d mac: 00280611
 BOOL __fastcall DAMAGE_ApplyAreaOfEffectDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nCenterX, int32_t nCenterY, int32_t nRadius, D2DamageStrc * pDamage, BOOL bHitOwner, BOOL bHitOwnerOwner, pfnAoEDamageFilter pfnProc, int32_t nUnitFlags) {
     BOOL bAnyHit = FALSE;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nCenterX, nCenterY);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    pRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nCenterX, nCenterY);
     if (!nUnitFlags) {
       nUnitFlags = 0x583;
     }
@@ -2795,8 +2795,8 @@ BOOL __fastcall DAMAGE_ApplyAreaOfEffectDamage(::SGAMEDATA * pGame, D2UnitStrc *
     sUnitFindArg.nY = nCenterY;
     sUnitFindArg.nX = nCenterX;
     D2UnitFindDataStrc sUnitFindData;
-    D2Common::Units::UnitFinds::InitializeUnitFindData(pGame->pMemoryPool, &sUnitFindData, pRoom, nCenterX, nCenterY, nRadius, nullptr, &sUnitFindArg);
-    D2Common::Units::UnitFinds::UNITFINDS_FindCullRange(&sUnitFindData);
+    D2Common::Units::UnitFinds::InitUnitFindData(pGame->pMemoryPool, &sUnitFindData, pRoom, nCenterX, nCenterY, nRadius, nullptr, &sUnitFindArg);
+    D2Common::Units::UnitFinds::UnitFindCullRange(&sUnitFindData);
     D2UnitStrc* pOwner = SUnit::GetOwnerUnit(pGame, pUnit);
     D2UnitStrc* pOwnerOwner = pOwner ? SUnit::GetOwnerUnit(pGame, pOwner) : nullptr;
     if (!pOwner) {
@@ -2807,7 +2807,7 @@ BOOL __fastcall DAMAGE_ApplyAreaOfEffectDamage(::SGAMEDATA * pGame, D2UnitStrc *
     for (int i = 0; i < sUnitFindData.nCountedUnits; i++) {
       if ((pOwnerOwner != sUnitFindData.pUnitsArray->aFoundUnitsList[i] || bHitOwnerOwner) && (pOwner != sUnitFindData.pUnitsArray->aFoundUnitsList[i] || bHitOwner)
           && SUnit::UNITS_CheckIfCanAttackTarget(pGame, pOwner, sUnitFindData.pUnitsArray->aFoundUnitsList[i])
-          && D2Common::Skills::SKILLS_HasLineOfSightToUnit(nCenterX, nCenterY, sUnitFindData.pUnitsArray->aFoundUnitsList[i], 0x805)) {
+          && D2Common::Skills::HasLineOfSightToUnit(nCenterX, nCenterY, sUnitFindData.pUnitsArray->aFoundUnitsList[i], 0x805)) {
         D2DamageStrc sDamage = *pDamage;
         if (pfnProc) {
           if (IsBadCodePtr((FARPROC)pfnProc)) {
@@ -2843,8 +2843,8 @@ void __fastcall SKILL_CalculateDamageForEvent(::SGAMEDATA * pGame, D2UnitStrc * 
       return;
     }
 
-    int32_t nMinDmg = D2Common::Skills::SKILL_CalcMinDamage(pUnit, eSkill, nSkillLevel, 0);
-    int32_t nMaxDmg = D2Common::Skills::SKILL_CalcMaxDamage(pUnit, eSkill, nSkillLevel, 0);
+    int32_t nMinDmg = D2Common::Skills::CalcMinDamage(pUnit, eSkill, nSkillLevel, 0);
+    int32_t nMaxDmg = D2Common::Skills::CalcMaxDamage(pUnit, eSkill, nSkillLevel, 0);
     uint32_t nPhysDmg = DAMAGE_CalculatePhysicalDamage(pUnit, 0, nullptr, nMinDmg, nMaxDmg, 0, 0, 0x80);
     pDamage->dwPhysDamage = nPhysDmg;
     SKILLS::SkillsServer::SetDamageOnEvent(pUnit, pDamage, eSkill, nSkillLevel);
@@ -2928,8 +2928,8 @@ static int32_t __stdcall XP_ApplyLevelExpRatio(int32_t nLevel, int32_t nExperien
       return nExperience;
     }
 
-    int nRatioLevel = D2Common::DATATBLS::DataTbls::TXT_Experience_GetExpRatio(nLevel);
-    int nRatioBase = D2Common::DATATBLS::DataTbls::TXT_Experience_GetExpRatio(0);
+    int nRatioLevel = D2Common::DATATBLS::DataTbls::ExperienceGetExpRatio(nLevel);
+    int nRatioBase = D2Common::DATATBLS::DataTbls::ExperienceGetExpRatio(0);
     if (nRatioBase > 0 && nRatioBase < 32) {
       if (nExperience > (0x7fffffff >> D2_SHIFT_COUNT(nRatioBase + (nRatioLevel >> D2_SHIFT_COUNT(nRatioBase))))) {
         nExperience = nRatioLevel * (nExperience >> D2_SHIFT_COUNT(nRatioBase));
@@ -2981,13 +2981,13 @@ static uint32_t __stdcall SERVER_CalculateExperienceForUnit(::SGAMEDATA * pGame,
     }
 
     const int nClassId = (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) ? UnitGetClass(pUnit) : 0;
-    if (nPlayerLevel >= D2Common::DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(nClassId)) {
+    if (nPlayerLevel >= D2Common::DATATBLS::DataTbls::ExperienceGetMaxLevel(nClassId)) {
       return 0;
     }
 
     int nResult = EXPERIENCE_ApplyLevelDiffPenaulty(nPlayerLevel, nBaseExperience, nKillerLevel);
     nResult = XP_ApplyLevelExpRatio(nPlayerLevel, nResult);
-    int nPercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_addexperience, 0);
+    int nPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_addexperience, 0);
     if (nPercent) {
       nResult += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nResult, nPercent, 100);
     }
@@ -3002,17 +3002,17 @@ static void __stdcall SERVER_PlayerUpdateExperience(::SGAMEDATA * pGame, D2UnitS
       return;
     }
 
-    int32_t nCurrentXp = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
+    int32_t nCurrentXp = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_experience, 0);
     int32_t ePlayerClass_00 = UnitGetClass(pUnit);
     uint32_t nValue = nCurrentXp + nXpGain;
-    DWORD nMaxXp = D2Common::DATATBLS::DataTbls::TXT_Experience_GetLineLevel(ePlayerClass_00, D2Common::DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(ePlayerClass_00) - 1);
+    DWORD nMaxXp = D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(ePlayerClass_00, D2Common::DATATBLS::DataTbls::ExperienceGetMaxLevel(ePlayerClass_00) - 1);
     if ((uint32_t)(nCurrentXp + nXpGain) > nMaxXp) {
       nValue = nMaxXp;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lastexp, nValue - nCurrentXp, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_experience, nValue, 0);
-    int nNewLevel = D2Common::DATATBLS::DataTbls::DATATBLS_GetLevelFromExperience(ePlayerClass_00, nValue);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_lastexp, nValue - nCurrentXp, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_experience, nValue, 0);
+    int nNewLevel = D2Common::DATATBLS::DataTbls::GetLevelFromExperience(ePlayerClass_00, nValue);
     if (nPrevLevel == nNewLevel) {
       return;
     }
@@ -3054,7 +3054,7 @@ void __fastcall ExperienceLoopOverPlayers(::SGAMEDATA * pGame, D2UnitStrc * pUni
     }
 
     pPartyExp->pPlayers[pPartyExp->nPlayers] = pUnit;
-    pPartyExp->nPlayerLevels[pPartyExp->nPlayers] = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    pPartyExp->nPlayerLevels[pPartyExp->nPlayers] = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     pPartyExp->nPlayerLevelSum += pPartyExp->nPlayerLevels[pPartyExp->nPlayers];
     pPartyExp->nPlayers++;
 }
@@ -3106,12 +3106,12 @@ static D2UnitStrc * __stdcall SERVER_GetOwnerFromMonsterUnit(::SGAMEDATA * pGame
         {
           pMonsterOwner = Ai::AiGeneral::GetOwnerUnit(pAttacker);
           pStatList = 0;
-          bHasCurse = D2Common::DATATBLS::ItemStats::STATES_HasExpFlagState(pAttacker);
+          bHasCurse = D2Common::DATATBLS::ItemStats::StatesHasExpFlagState(pAttacker);
           if (bHasCurse) {
             pStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pAttacker, 0x800);
           }
           if (pVictim) {
-            bHasCurse = D2Common::DATATBLS::ItemStats::STATES_HasExpFlagState(pVictim);
+            bHasCurse = D2Common::DATATBLS::ItemStats::StatesHasExpFlagState(pVictim);
             if (bHasCurse) {
               pStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pVictim, 0x800);
             }
@@ -3158,19 +3158,19 @@ static void __stdcall SERVER_SEND_MercExperience(::SGAMEDATA * pGame, D2UnitStrc
       return;
     }
 
-    int32_t nOwnerLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    int32_t nOwnerLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     if (nMercLevel >= nOwnerLevel) {
       return;
     }
 
-    uint32_t nOldExperience = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit2, UNITSTAT_experience, 0);
+    uint32_t nOldExperience = D2Common::Stats::StatsEx::GetUnitStat(pUnit2, UNITSTAT_experience, 0);
     uint32_t nNewExperience = nOldExperience + nExperience * 2;
-    int32_t nMaxLevel = D2Common::DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0) - 1;
+    int32_t nMaxLevel = D2Common::DATATBLS::DataTbls::ExperienceGetMaxLevel(0) - 1;
     if (nMercLevel >= nMaxLevel) {
       return;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_experience, nNewExperience, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_experience, nNewExperience, 0);
     GAME::SCmd::NET_D2GS_SERVER_Send_0xA1_0xA2_0xA0_MercExperience(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUnitDmg.cpp", 0xfbd), pUnit2, 0xd, nOldExperience, nNewExperience);
     int32_t nLevel;
     for (nLevel = nMercLevel; nLevel < nMaxLevel; nLevel++) {
@@ -3193,7 +3193,7 @@ void __fastcall SERVER_KillExperience(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       return;
     }
 
-    const int32_t nBaseExperience = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pVictim, UNITSTAT_experience, 0);
+    const int32_t nBaseExperience = D2Common::Stats::StatsEx::GetUnitStat(pVictim, UNITSTAT_experience, 0);
     if (nBaseExperience <= 0) {
       return;
     }
@@ -3203,10 +3203,10 @@ void __fastcall SERVER_KillExperience(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       return;
     }
 
-    const int32_t nVictimLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pVictim, UNITSTAT_level, 0);
+    const int32_t nVictimLevel = D2Common::Stats::StatsEx::GetUnitStat(pVictim, UNITSTAT_level, 0);
     D2UnitStrc* pMerc = PLAYER::PlayerPets::SERVER_GetUnitPetByTypeId(pGame, pPlayerOwner, PETTYPE_hireable, 0);
     if (pMerc) {
-      const int32_t nMercLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pMerc, UNITSTAT_level, 0);
+      const int32_t nMercLevel = D2Common::Stats::StatsEx::GetUnitStat(pMerc, UNITSTAT_level, 0);
       int nExperience = SERVER_CalculateExperienceForUnit(pGame, pMerc, nMercLevel, nVictimLevel, nBaseExperience);
       if (pUnit != pMerc) {
         nExperience = 86 * nExperience / 256;
@@ -3215,7 +3215,7 @@ void __fastcall SERVER_KillExperience(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       SERVER_SEND_MercExperience(pGame, pPlayerOwner, pMerc, nMercLevel, nExperience);
     }
 
-    const int32_t nPlayerLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayerOwner, UNITSTAT_level, 0);
+    const int32_t nPlayerLevel = D2Common::Stats::StatsEx::GetUnitStat(pPlayerOwner, UNITSTAT_level, 0);
     if (SUnit::GetPartyId(pPlayerOwner) != 0xffff) {
       SERVER_PartyShareExperience(pGame, pPlayerOwner, pVictim, nPlayerLevel, nVictimLevel, nBaseExperience);
     } else {
@@ -3229,7 +3229,7 @@ void __fastcall DAMAGE_AwardKillExperience(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return;
     }
 
-    const int32_t nKillerLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
+    const int32_t nKillerLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
     if (UnitGetType(pUnit) == UNIT_PLAYER) {
       SERVER_PlayerUpdateExperience(pGame, pUnit, nKillerLevel, nXpGain);
     } else {
@@ -3247,15 +3247,15 @@ void __fastcall DAMAGE_SetUnitToLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
       return;
     }
 
-    const int32_t nCurrentLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
+    const int32_t nCurrentLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
     if (nTargetLevel <= nCurrentLevel) {
       return;
     }
 
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
       const int32_t nClassId = UnitGetClass(pUnit);
-      const uint32_t nCurrentXp = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
-      const uint32_t nTargetXp = D2Common::DATATBLS::DataTbls::TXT_Experience_GetLineLevel(nClassId, nTargetLevel);
+      const uint32_t nCurrentXp = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_experience, 0);
+      const uint32_t nTargetXp = D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(nClassId, nTargetLevel);
       if (nTargetXp > nCurrentXp) {
         SERVER_PlayerUpdateExperience(pGame, pUnit, nCurrentLevel, nTargetXp - nCurrentXp);
       }
@@ -3263,7 +3263,7 @@ void __fastcall DAMAGE_SetUnitToLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
     }
 
     D2UnitStrc* pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
-    if (!pOwnerUnit || D2Common::Units::GetTypeInline(pOwnerUnit) != UNIT_PLAYER || nCurrentLevel >= D2Common::DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0)) {
+    if (!pOwnerUnit || D2Common::Units::GetTypeInline(pOwnerUnit) != UNIT_PLAYER || nCurrentLevel >= D2Common::DATATBLS::DataTbls::ExperienceGetMaxLevel(0)) {
       return;
     }
 
@@ -3277,7 +3277,7 @@ void __fastcall DAMAGE_SetUnitToLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
       return;
     }
 
-    const int32_t nCurrentXp = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
+    const int32_t nCurrentXp = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_experience, 0);
     SERVER_SEND_MercExperience(pGame, pOwnerUnit, pUnit, nCurrentLevel, D2Common::Merc::GetBaseExperience(nTargetLevel, pHirelingTxt->expPerLvl) - nCurrentXp);
 }
 
@@ -3366,7 +3366,7 @@ uint16_t __fastcall DAMAGE_CalculateHitCheck(::SGAMEDATA * pGame, D2UnitStrc * p
       wHitFlags &= 0xfffe;
     }
     if (wHitFlags & 1) {
-      _bInMeleeRange = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit2, STATE_uninterruptable);
+      _bInMeleeRange = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, STATE_uninterruptable);
       if (!_bInMeleeRange) {
         wHitFlags |= 4;
       }

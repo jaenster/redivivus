@@ -104,7 +104,7 @@
         "memset",
         "MakeMissile",
         "GetDirectionToCoords",
-        "PATH_SetNewDirection"
+        "SetNewDirection"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -188,9 +188,9 @@
         "GetConfirmedTargetUnit",
         "D2CheckIfCorpseIsConsumable",
         "GetXPosFromDynamicPathUnit",
-        "SKILL_SetParam1",
+        "SetParam1",
         "GetYPosFromDynamicPathUnit",
-        "SKILL_SetParam2"
+        "SetParam2"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -230,11 +230,11 @@
         "SKILLSASS_GetCltMissileByAuraLevel",
         "GetCurrentSkill",
         "memset",
-        "SKILL_GetParam1",
-        "SKILL_GetParam2",
+        "GetParam1",
+        "GetParam2",
         "MakeMissile",
-        "SKILL_SetParam1",
-        "SKILL_SetParam2"
+        "SetParam1",
+        "SetParam2"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -275,12 +275,12 @@
         "GetCurrentSkill",
         "GetConfirmedTargetUnit",
         "GetPlayerUnit_UI",
-        "SKILLS_IsSelectableCorpse2",
+        "IsSelectableCorpse2",
         "GetXPos",
-        "SKILL_SetParam1",
+        "SetParam1",
         "GetYPos",
-        "SKILL_SetParam2",
-        "SKILL_SetParam3"
+        "SetParam2",
+        "SetParam3"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -317,9 +317,9 @@
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
         "SKILLSNEC_CltCreateTeethMissiles",
-        "TXT_MonStats_GetMonStats2",
+        "MonStatsGetMonStats2",
         "memset",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "SKILLS_CreateMissileScatter",
         "GetMissleById",
         "MakeMissile",
@@ -378,9 +378,9 @@
       "calledFunctions": [
         "Skills_CltDoFunc_Nec_CorpseExplosion",
         "GetCurrentSkill",
-        "SKILL_GetParam1",
-        "SKILL_GetParam2",
-        "SKILL_GetParam3",
+        "GetParam1",
+        "GetParam2",
+        "GetParam3",
         "SKILLSNEC_CltCreateTeethMissiles"
       ],
       "usedTypes": [
@@ -472,9 +472,9 @@
       "calledFunctions": [
         "Skills_CltDoFunc_Nec_PoisonExplosion",
         "GetCurrentSkill",
-        "SKILL_GetParam1",
-        "SKILL_GetParam2",
-        "SKILL_GetParam3",
+        "GetParam1",
+        "GetParam2",
+        "GetParam3",
         "SKILLSNEC_CltCreateBoneSpearMissile"
       ],
       "usedTypes": [
@@ -511,10 +511,10 @@
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
         "Skills_CltStFunc_CheckCasterRoomNotInTownNec",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetCooordinates",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_IsRoomInTown"
+        "DungeonFindRoomGame",
+        "DrlgRoomIsRoomInTown"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -552,10 +552,10 @@
       "calledFunctions": [
         "Skills_CltStFunc_CheckTargetIsUnclaimedGroundItem",
         "GetConfirmedTargetUnit",
-        "TXT_Items_GetBitFieldAnd0x02",
+        "ItemsGetBitFieldAnd0x02",
         "CheckItemFlag",
-        "UNITS_GetRoom",
-        "SEVER_ITEM_GetOwner"
+        "UnitGetRoom",
+        "SeverItemGetOwner"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -593,7 +593,7 @@
       "calledFunctions": [
         "Unreferenced_004f3fb0",
         "GetConfirmedTargetUnit",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset",
+        "MonStatsMonStats2GetFlagsByBitOffset",
         "D2CheckIfCorpseIsConsumable",
         "MONSTER_CanBeConverted"
       ],
@@ -621,10 +621,10 @@
       "calledFunctions": [
         "Skills_CltStFunc_SelectReviveMissileByMonsterSize",
         "GetConfirmedTargetUnit",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset",
+        "MonStatsMonStats2GetFlagsByBitOffset",
         "D2CheckIfCorpseIsConsumable",
         "MONSTER_CanBeConverted",
-        "TXT_MonStats_GetMonStats2",
+        "MonStatsGetMonStats2",
         "memset",
         "MakeMissile"
       ],

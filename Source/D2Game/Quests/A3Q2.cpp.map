@@ -247,7 +247,7 @@
         "Q19_Callback04_ItemPickedUp",
         "GetPlayerData",
         "GetQuestState",
-        "ITEM_GetItemsTxt_szCode",
+        "GetItemsTxtCode",
         "HasQuestItem",
         "Q19_SendQuestStatePacket"
       ],
@@ -376,7 +376,7 @@
         "GetQuestDataByQuestNoInternal",
         "FindUnitFromTable",
         "ChangeAnimMode",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "SetEvent"
       ],
       "usedTypes": [
@@ -409,7 +409,7 @@
         "Q19_UpdateSewerStairsObject",
         "FindUnitFromTable",
         "ChangeAnimMode",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "SetEvent"
       ],
       "usedTypes": [

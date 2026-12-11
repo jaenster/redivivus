@@ -116,14 +116,14 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "STATLIST_AddStatValue",
+        "AddStatValue",
         "ITEMMOD_RollStaffModSkills",
         "GetItemSeed",
         "GetStatList",
         "GetGUID",
         "GetMemPool",
         "AllocStatList",
-        "STATLIST_AttachStatListToUnit",
+        "AttachStatListToUnit",
         "D2AddStatToStatsListEx"
       ],
       "usedTypes": [
@@ -165,14 +165,14 @@
       "calledFunctions": [
         "STAFFMOD_RollStaffModSkills",
         "GetItemSeed",
-        "ITEM_GetItemData_wItemVersion",
+        "GetItemDataItemVersion",
         "GetItemQuality",
-        "ITEMS_IsA",
+        "ITEMSIsA",
         "GetStatList",
         "GetGUID",
         "GetMemPool",
         "AllocStatList",
-        "STATLIST_AttachStatListToUnit",
+        "AttachStatListToUnit",
         "D2AddStatToStatsListEx"
       ],
       "usedTypes": [
@@ -217,10 +217,10 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "StaffMod",
-        "ITEM_GetTxtItemTypes_staffmods",
+        "GetTxtItemTypesStaffmods",
         "AmountOfSkillsByClassId",
-        "SKILLS_GetClassSkillByIndex",
-        "ITEM_GetItemData_wItemVersion",
+        "GetClassSkillByIndex",
+        "GetItemDataItemVersion",
         "ITEMMOD_RollStaffModSkills",
         "STAFFMOD_RollStaffModSkills"
       ],
@@ -255,11 +255,11 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "ITEMMOD_RollMagicAffixLegacy",
-        "TXT_MagicAffixes_GetTableInfo",
+        "MagicAffixesGetTableInfo",
         "GetItemSeed",
-        "ITEM_GetItemData_wItemVersion",
-        "ITEM_GetItemData_nItemLevel",
-        "ITEMMOD_CanApplyAutomod",
+        "GetItemDataItemVersion",
+        "GetItemDataItemLevel",
+        "CanApplyAutomod",
         "RollBetweenMinAndMax",
         "ApplyRuneAndGemStats"
       ],
@@ -313,7 +313,7 @@
       "calledFunctions": [
         "HasSufixOrPrefix",
         "GetMagicPrefix",
-        "TXT_magicaffixes_GetLine",
+        "MagicaffixesGetLine",
         "GetMagicSuffix"
       ],
       "usedTypes": [
@@ -346,15 +346,15 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "ITEMMOD_RollMagicAffix",
-        "TXT_MagicAffixes_GetTableInfo",
+        "MagicAffixesGetTableInfo",
         "GetItemSeed",
-        "ITEM_GetItemData_wItemVersion",
-        "ITEM_GetItemsTxt_nLevel",
-        "ITEM_GetItemData_nItemLevel",
-        "TXT_Items_GetLine",
+        "GetItemDataItemVersion",
+        "GetItemsTxtLevel",
+        "GetItemDataItemLevel",
+        "ItemsGetLine",
         "GetItemQuality",
-        "ITEMMOD_CanApplyAutomod",
-        "TXT_ItemTypes_GetClass",
+        "CanApplyAutomod",
+        "ItemTypesGetClass",
         "HasSufixOrPrefix",
         "SKILLITEMS_SetDispatchTableEntry",
         "RollBetweenMinAndMax",
@@ -418,7 +418,7 @@
         "ITEMMOD_RollMagicAffixLegacy",
         "ITEMMOD_RollMagicAffix",
         "ITEMMOD_RollMagicAffixVersioned",
-        "ITEM_GetItemData_wItemVersion"
+        "GetItemDataItemVersion"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -468,7 +468,7 @@
         "ITEMMOD_RollMagicAffix",
         "ITEMMOD_RollMagicAffixLegacy",
         "ITEMMOD_RollMagicAffixVersionedEx",
-        "ITEM_GetItemData_wItemVersion"
+        "GetItemDataItemVersion"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -519,8 +519,8 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "ITEMMOD_GetMaxAffixGroupClassic",
-        "TXT_RareAffixes_GetTableInfo",
-        "ITEMMOD_CanApplyAffix",
+        "RareAffixesGetTableInfo",
+        "CanApplyAffix",
         "GetItemSeed",
         "RollBetweenMinAndMax"
       ],
@@ -558,8 +558,8 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "GetMaxToRoll",
-        "TXT_RareAffixes_GetTableInfo",
-        "ITEMMOD_CanApplyAffix",
+        "RareAffixesGetTableInfo",
+        "CanApplyAffix",
         "GetItemSeed",
         "RollBetweenMinAndMax"
       ],
@@ -597,7 +597,7 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "ITEMMOD_SelectMagicAffixVersioned",
-        "ITEM_GetItemData_wItemVersion",
+        "GetItemDataItemVersion",
         "GetMaxToRoll",
         "ITEMMOD_GetMaxAffixGroupClassic"
       ],
@@ -630,13 +630,13 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "ITEMMOD_GenerateRareAffixes",
-        "ITEM_GetItemData_wItemVersion",
+        "GetItemDataItemVersion",
         "ITEMMOD_GetMaxAffixGroupClassic",
         "GetMaxToRoll",
         "SetRarePrefix",
         "SetRareSuffix",
         "GetItemSeed",
-        "ITEM_GetItemData_wType",
+        "GetItemDataType",
         "RollBetweenMinAndMax",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -644,9 +644,9 @@
         "ITEMMOD_RollMagicAffix",
         "SetMagicSuffix",
         "SetMagixPrefix",
-        "ITEM_EditItemData_eItemFlag",
+        "EditItemDataItemFlag",
         "GetMagicPrefix",
-        "TXT_magicaffixes_GetLine",
+        "MagicaffixesGetLine",
         "ApplyRuneAndGemStats",
         "GetMagicSuffix",
         "StaffMod"
@@ -684,22 +684,22 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "RollPrefixes",
-        "ITEM_GetItemData_wItemVersion",
+        "GetItemDataItemVersion",
         "ITEMMOD_GetMaxAffixGroupClassic",
         "GetMaxToRoll",
         "SetRarePrefix",
         "SetRareSuffix",
         "GetItemSeed",
-        "ITEM_GetItemData_wType",
+        "GetItemDataType",
         "RollBetweenMinAndMax",
         "ITEMMOD_RollMagicAffixLegacy",
         "ITEMMOD_RollMagicAffix",
         "GetMagicSuffix",
-        "TXT_magicaffixes_GetLine",
+        "MagicaffixesGetLine",
         "SetMagicSuffix",
         "GetMagicPrefix",
         "SetMagixPrefix",
-        "ITEM_EditItemData_eItemFlag",
+        "EditItemDataItemFlag",
         "ApplyRuneAndGemStats",
         "StaffMod"
       ],
@@ -736,8 +736,8 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "RollingItem",
-        "ITEM_GetTxtItemTypes_rare",
-        "ITEM_GetItemData_wItemVersion",
+        "GetTxtItemTypesRare",
+        "GetItemDataItemVersion",
         "ITEMMOD_GenerateRareAffixes",
         "RollPrefixes"
       ],
@@ -771,15 +771,15 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "ITEMMOD_RollRareAffixes",
-        "ITEM_GetItemData_wItemVersion",
+        "GetItemDataItemVersion",
         "ITEMMOD_GetMaxAffixGroupClassic",
         "GetMaxToRoll",
         "SetRarePrefix",
         "SetRareSuffix",
         "GetItemSeed",
-        "ITEM_EditItemData_eItemFlag",
+        "EditItemDataItemFlag",
         "GetMagicPrefix",
-        "TXT_magicaffixes_GetLine",
+        "MagicaffixesGetLine",
         "ApplyRuneAndGemStats",
         "GetMagicSuffix",
         "StaffMod",
@@ -821,8 +821,8 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "ITEMMOD_GetScrollBookIndex",
-        "TXT_Books_GetTableInfo",
-        "TXT_Items_GetLine"
+        "BooksGetTableInfo",
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2BooksTableStrc",
@@ -856,13 +856,13 @@
       "calledFunctions": [
         "ApplyRuneAndGemStats",
         "ITEMMOD_GenerateSetItem",
-        "TXT_Items_GetLine",
-        "ITEM_GetItemData_wItemVersion",
-        "ITEM_GetItemData_nItemLevel",
-        "ITEM_SetItemData_nFileIndex",
-        "ITEM_EditItemData_eItemFlag",
+        "ItemsGetLine",
+        "GetItemDataItemVersion",
+        "GetItemDataItemLevel",
+        "SetItemDataFileIndex",
+        "EditItemDataItemFlag",
         "GetItemSeed",
-        "RANDOM_RandomNumberSelector"
+        "RandomRandomNumberSelector"
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
@@ -897,17 +897,17 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "ITEMMOD_GenerateLegacySetItem",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "GetItemSeed",
-        "GetSeed_nSeedLow",
-        "ITEM_GetItemData_wItemVersion",
-        "STATSEX_GetCurrentStat",
-        "SERVER_GetUnitStat",
-        "STATLIST_SetUnitStat",
-        "ITEM_SetItemData_nFileIndex",
-        "ITEM_EditItemData_eItemFlag",
+        "GetSeedSeedLow2",
+        "GetItemDataItemVersion",
+        "StatsGetCurrentStat",
+        "GetUnitStat",
+        "SetUnitStat",
+        "SetItemDataFileIndex",
+        "EditItemDataItemFlag",
         "ApplyRuneAndGemStats",
-        "InitSeed_Param_666"
+        "InitSeedParam666"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -936,7 +936,7 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "ITEMMOD_GenerateSetOrUniqueVersioned",
-        "ITEM_GetItemData_wItemVersion",
+        "GetItemDataItemVersion",
         "ITEMMOD_GenerateSetItem",
         "ITEMMOD_GenerateLegacySetItem"
       ],
@@ -970,13 +970,13 @@
       "calledFunctions": [
         "StaffMod",
         "ITEMMOD_GenerateQualityItem",
-        "TXT_QualityItems_GetTableInfo",
-        "TXT_Items_GetLine",
-        "ITEM_GetTxtItemTypes_throwable",
+        "QualityItemsGetTableInfo",
+        "ItemsGetLine",
+        "GetTxtItemTypesThrowable",
         "GetItemSeed",
-        "TXT_QualityItems_GetLine",
-        "ITEMMOD_MatchesRepairType",
-        "ITEM_SetItemData_nFileIndex",
+        "QualityItemsGetLine",
+        "MatchesRepairType",
+        "SetItemDataFileIndex",
         "ApplyRuneAndGemStats",
         "__security_check_cookie"
       ],
@@ -1014,7 +1014,7 @@
       "calledFunctions": [
         "ITEMMOD_GenerateQualityItem",
         "ITEMMOD_RollSuperiorQualityMods",
-        "ITEM_GetItemData_wItemVersion"
+        "GetItemDataItemVersion"
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
@@ -1044,18 +1044,18 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "ITEMMOD_ApplyCrudeQuality",
-        "TXT_LowQualityItems_GetTableInfo",
-        "TXT_Items_GetLine",
+        "LowQualityItemsGetTableInfo",
+        "ItemsGetLine",
         "GetItemSeed",
-        "UNIT_GetModuloFromSeed",
-        "ITEM_SetItemData_nFileIndex",
-        "ITEM_CheckIfItemHasDurability",
-        "RANDOM_RandomNumberSelector",
-        "STATLIST_SetUnitStat",
-        "ITEMS_IsA",
-        "SERVER_GetUnitStat",
-        "ITEM_GetTxtItemTypes_throwable",
-        "STATLIST_UnitGetStatValueUnchecked",
+        "UnitGetModuloFromSeed",
+        "SetItemDataFileIndex",
+        "CheckIfItemHasDurability",
+        "RandomRandomNumberSelector",
+        "SetUnitStat",
+        "ITEMSIsA",
+        "GetUnitStat",
+        "GetTxtItemTypesThrowable",
+        "UnitGetStatValueUnchecked",
         "SKILLITEMS_ApplyPercentWithMinimum"
       ],
       "usedTypes": [
@@ -1087,18 +1087,18 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "ITEMMOD_ApplyCrudeQualityClassic",
-        "TXT_LowQualityItems_GetTableInfo",
-        "TXT_Items_GetLine",
+        "LowQualityItemsGetTableInfo",
+        "ItemsGetLine",
         "GetItemSeed",
-        "UNIT_GetModuloFromSeed",
-        "ITEM_SetItemData_nFileIndex",
-        "ITEM_CheckIfItemHasDurability",
-        "RANDOM_RandomNumberSelector",
-        "STATLIST_SetUnitStat",
-        "ITEMS_IsA",
-        "SERVER_GetUnitStat",
-        "ITEM_GetTxtItemTypes_throwable",
-        "STATLIST_UnitGetStatValueUnchecked",
+        "UnitGetModuloFromSeed",
+        "SetItemDataFileIndex",
+        "CheckIfItemHasDurability",
+        "RandomRandomNumberSelector",
+        "SetUnitStat",
+        "ITEMSIsA",
+        "GetUnitStat",
+        "GetTxtItemTypesThrowable",
+        "UnitGetStatValueUnchecked",
         "SKILLITEMS_ApplyPercentWithMinimum",
         "StaffMod"
       ],
@@ -1136,7 +1136,7 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "ITEMMOD_ApplyCrudeQualityVersioned",
-        "ITEM_GetItemData_wItemVersion",
+        "GetItemDataItemVersion",
         "ITEMMOD_ApplyCrudeQualityClassic",
         "ITEMMOD_ApplyCrudeQuality"
       ],

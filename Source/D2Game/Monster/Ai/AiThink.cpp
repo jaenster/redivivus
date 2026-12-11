@@ -269,7 +269,7 @@ void __fastcall AI_Fn1_None(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
 
 // 1.14d mac: 001a408d
 void __fastcall AI_Fn1_Idle(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -284,8 +284,8 @@ D2UnitStrc * __fastcall AI_FindClosestAllyOfSameType(int nUnusedCtx, D2UnitStrc 
     uint32_t pDistSqAsPtr;
     if (pCandidate && UnitGetType(pCandidate) == UNIT_MONSTER && pUnit != pCandidate) {
       int32_t nBaseIdUnit;
-      nBaseIdUnit = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pUnit);
-      nBaseIdCandidate = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pCandidate);
+      nBaseIdUnit = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
+      nBaseIdCandidate = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate);
       if (nBaseIdUnit == nBaseIdCandidate) {
         BVar1 = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pCandidate);
         if (!BVar1) {
@@ -324,7 +324,7 @@ void __fastcall SetDwArgsIfNotNeg0x29a(D2AiGeneralStrc * pMonsterAi, int32_t dwA
     pMonsterAi->nArgs[2] = dwArg2;
 }
 
-// EDX pMonStatsTxtRecord: callers pass TXT_MonStats_GetLine(pUnit->dwClassId); not read here.
+// EDX pMonStatsTxtRecord: callers pass MonStatsGetLine(pUnit->dwClassId); not read here.
 // 1.14d mac: 001a44dc
 uint32_t __fastcall AI_CanSwitchAi(D2UnitStrc * pUnit, D2MonStatsTxt * pMonStatsTxtRecord, int32_t nAiSpecialState, int32_t nParam) {
     uint32_t bCanSwitch;
@@ -352,7 +352,7 @@ uint32_t __fastcall AI_CanSwitchAi(D2UnitStrc * pUnit, D2MonStatsTxt * pMonStats
 // Assigns or switches the active AI function for a monster unit. Validates pGame/pUnit/pMonsterAiGeneral and that nFunctionId < 0x12. If the monster is in STATE_uninterruptable, halts with an error. If the current fpFunction differs from the table entry or there is no secondary function, resets dwArg0/1/2, calls ResetAiGeneralStrc, looks up the new AI entry, runs its fpInit initializer (populating a scratch D2AiParamStrc), then sets fpFunction to fpMain (or AI_Function1_Idle if null). If a valid secondary function exists, installs it instead without reinitializing.
 // 1.14d mac: 001a41b8
 void __fastcall AttachCorrectAiFunctionToMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pMonsterAiGeneral, int32_t nFunctionId) {
-    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a6);
       exit(-1);
     }
@@ -386,8 +386,8 @@ void __fastcall AttachCorrectAiFunctionToMonster(::SGAMEDATA * pGame, D2UnitStrc
       D2AiParamStrc sAiParam;
       memset(&sAiParam, 0, sizeof(sAiParam));
       sAiParam.pMonsterAiGeneral = pMonsterAiGeneral;
-      sAiParam.pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nMonsterClassId);
-      sAiParam.pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nMonsterClassId);
+      sAiParam.pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonsterClassId);
+      sAiParam.pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nMonsterClassId);
       if (!sAiParam.pMonStats || !sAiParam.pMonStats2) {
         return;
       }
@@ -418,7 +418,7 @@ BOOL __fastcall MonsterNeedsToOpenDoor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         params.nBestDistance = 9;
         ForEach(pGame, pUnit, &params, nullptr, 8);
         D2UnitStrc* pDoor = params.pBestUnit;
-        if (pDoor && D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(GetClassIdInline(pDoor))->MonsterOK) {
+        if (pDoor && D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pDoor))->MonsterOK) {
           Objects::ObjectsMode::Interact(pGame, pUnit, 2, GetGUIDInline(pDoor));
           PlanNextAiMove(pGame, pUnit, 5);
           return 1;
@@ -481,7 +481,7 @@ BOOL __fastcall SUMMON_CheckOwnerAlive(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 BOOL __fastcall CheckStunnedOpenDoorAndParent(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     bool bOpenedDoor;
     bool bOwnerAlive;
-    BOOL eStunState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_stunned);
+    BOOL eStunState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_stunned);
     if (eStunState) {
       PlanNextAiMove(pGame, pUnit, 3);
       return 1;
@@ -540,9 +540,9 @@ BOOL __fastcall CheckIfBossNeedsToTeleport(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return 0;
     }
 
-    const int nId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pUnit);
+    const int nId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
     const int nBaseMonId = nId >= 0 && nId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? nId : -1;
-    BOOL bNoHeal = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(!pUnit ? -1 : UnitGetClass(pUnit), isMelee);
+    BOOL bNoHeal = D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(!pUnit ? -1 : UnitGetClass(pUnit), isMelee);
     if (nBaseMonId == 10 || nBaseMonId == 0x159 || nBaseMonId == 0x22d) {
       bNoHeal = 1;
     }
@@ -558,23 +558,23 @@ BOOL __fastcall CheckIfBossNeedsToTeleport(::SGAMEDATA * pGame, D2UnitStrc * pUn
       }
     }
 
-    if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < 0xf) {
-      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      D2RoomCoordListStrc* pRoomCoordList = D2Common::DUNGEON::Dungeon::DRLGROOM_GetCoordListFromSubtilePos(pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+    if ((int)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) < 0xf) {
+      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      D2RoomCoordListStrc* pRoomCoordList = D2Common::DUNGEON::Dungeon::DrlgRoomGetCoordListFromSubtilePos(pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
       int32_t nSpawnX;
       int32_t nSpawnY;
       if (Monsters::Spawn::SPAWN_FindRandomPositionForMonster(pGame, pRoom, pRoomCoordList, nBaseMonId, &nSpawnX, &nSpawnY, 0)) {
-        D2RoomStrc* pTargetRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nSpawnX, nSpawnY);
-        if (pTargetRoom && !D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pTargetRoom)) {
-          if (nLifePct < 0x1e && (int)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < 0x19 && !D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_preventheal)) {
-            int nHeal = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0) << 8;
-            const int nCurrentHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-            const int32_t nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
+        D2RoomStrc* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nSpawnX, nSpawnY);
+        if (pTargetRoom && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTargetRoom)) {
+          if (nLifePct < 0x1e && (int)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) < 0x19 && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_preventheal)) {
+            int nHeal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0) << 8;
+            const int nCurrentHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+            const int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
             if (nCurrentHp + nHeal > nMaxHp) {
               nHeal = nMaxHp - nCurrentHp;
             }
 
-            D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_hitpoints, nHeal, 0);
+            D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_hitpoints, nHeal, 0);
           }
 
           SERVER_UNIT_CastSkill(pGame, pUnit, 4, SKILL_MonTeleport, nullptr, nSpawnX, nSpawnY);
@@ -619,7 +619,7 @@ BOOL __fastcall DistanceAndCollisionChecks(::SGAMEDATA * pGame, D2UnitStrc * pUn
       nClassId = UnitGetClass(pUnit);
     }
 
-    bBossTeleported = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(nClassId, isMelee);
+    bBossTeleported = D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(nClassId, isMelee);
     if (!bBossTeleported) {
       return 0;
     }
@@ -634,13 +634,13 @@ BOOL __fastcall DistanceAndCollisionChecks(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevelId);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
+    D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eLevelId);
     int nMonSpcWalk = (uint8_t)pLevelsTxt->MonSpcWalk;
     if (nMonSpcWalk <= 0) {
       return 0;

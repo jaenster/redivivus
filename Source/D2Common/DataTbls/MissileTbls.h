@@ -23,18 +23,18 @@ namespace D2Common::DATATBLS::MissileTbls {
 
 // Function declarations
 __attribute__((noinline)) inline struct D2MissilesTxt * __fastcall GetMissleById(int32_t nMissileId);
-int32_t __stdcall MISSILETBLS_CalculateVelocity(int32_t nMissileId, int32_t nLevel);
+int32_t __stdcall CalcVelocity(int32_t nMissileId, int32_t nLevel);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 int32_t __fastcall MapMissilesTxtKeywordToNumber(char * szKey);
 // Validates and resolves a calc-code string (szText) for a missile table column. For nCalcType==1: looks up the code in the skills link table (nLinkType==3) or missiles link table (nLinkType==4); sets *pdwParam=1 on a successful lookup, 0 on fallback via GetClassIdFromName on the misc-calc link. For other nCalcType values: packs the up-to-4-char string into a uint32 and calls GetClassIdFromName on the miss-calc link, always setting *pdwParam=0.
-int __fastcall MISSILETBLS_ValidateCalcCode(char * szText, int * pOutHasResolvedToConstant, int nAST, int nKeywordNumber);
+int __fastcall CheckCalcCode(char * szText, int * pOutHasResolvedToConstant, int nAST, int nKeywordNumber);
 void __fastcall MissileCalcLinker(char * pSrc, void * pRecord, int32_t nOffset, int32_t nSize, int32_t nTxtRow, int32_t nTxtColumn);
-// Builds the 147-column field-descriptor table for Missiles.txt (boolean bit-flags packed at offset 4, client/server Do/Hit/Dmg function-pointer columns, param/calc columns wired through MissileCalcLinker, sub-missile and overlay name links, damage/elemental-damage-by-level rows, velocity/accel, graphics, and collision columns) and compiles it into sgtDataTable.pTxtMissiles via CompileTxt (row stride 0x1a4). Post-compile: clamps each row's CollideType into 0..8. Finally serializes the compiled missile code table to a bin file via TXT_SaveTableToBinFile ("misscode"). __fastcall, pMemory = data-table pool. Called once at data-table load.
+// Builds the 147-column field-descriptor table for Missiles.txt (boolean bit-flags packed at offset 4, client/server Do/Hit/Dmg function-pointer columns, param/calc columns wired through MissileCalcLinker, sub-missile and overlay name links, damage/elemental-damage-by-level rows, velocity/accel, graphics, and collision columns) and compiles it into sgtDataTable.pTxtMissiles via CompileTxt (row stride 0x1a4). Post-compile: clamps each row's CollideType into 0..8. Finally serializes the compiled missile code table to a bin file via SaveTableToBinFile ("misscode"). __fastcall, pMemory = data-table pool. Called once at data-table load.
 // @sourcefile .\DATATBLS\MissileTbls.cpp
-void __fastcall TXT_AllocTxt_missiles(struct D2PoolManagerStrc * pMemory);
+void __fastcall AllocTxtMissiles(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\DATATBLS\MissileTbls.cpp
-void __stdcall MISSILETBLS_FreeTxt();
+void __stdcall FreeTxt();
 #endif // D2_MODULE_D2Common
 // 2 internal functions (defined in .cpp)
 

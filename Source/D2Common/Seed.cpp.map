@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Seed.cpp",
   "functions": [
     {
-      "name": "UNIT_GetModuloFromSeed",
+      "name": "UnitGetModuloFromSeed",
       "address": "0045c390",
       "lines": [
         {
@@ -15,7 +15,7 @@
       "namespace": "D2Common::Seed",
       "definedIn": "D2Common/Seed.inline.h",
       "calledFunctions": [
-        "UNIT_GetModuloFromSeed"
+        "UnitGetModuloFromSeed"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "name": "RANDOM_RandomNumberSelector",
+      "name": "RandomRandomNumberSelector",
       "address": "0045c3e0",
       "lines": [
         {
@@ -46,7 +46,7 @@
       "namespace": "D2Common::Seed",
       "definedIn": "D2Common/Seed.inline.h",
       "calledFunctions": [
-        "RANDOM_RandomNumberSelector"
+        "RandomRandomNumberSelector"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "name": "RNG_GetRandomInRange",
+      "name": "RngGetRandomInRange",
       "address": "00472210",
       "lines": [
         {
@@ -75,7 +75,7 @@
       ],
       "namespace": "D2Common::Seed",
       "calledFunctions": [
-        "RNG_GetRandomInRange"
+        "RngGetRandomInRange"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -95,7 +95,7 @@
       ]
     },
     {
-      "name": "GetSeed_nSeedLow_Unref_0060dcf0",
+      "name": "GetSeedSeedLow",
       "address": "0060dcf0",
       "lines": [
         {
@@ -105,7 +105,7 @@
       ],
       "namespace": "D2Common::Seed",
       "calledFunctions": [
-        "GetSeed_nSeedLow_Unref_0060dcf0"
+        "GetSeedSeedLow"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -120,7 +120,7 @@
       ]
     },
     {
-      "name": "SEED_GetTime32",
+      "name": "GetTime32",
       "address": "00650dd0",
       "lines": [
         {
@@ -131,7 +131,7 @@
       "namespace": "D2Common::Seed",
       "calledFunctions": [
         "_time32",
-        "SEED_GetTime32"
+        "GetTime32"
       ],
       "usedTypes": [
         "__time32_t"
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "name": "SEED_GenerateRandomSeed",
+      "name": "GenerateRandomSeed",
       "address": "00650de0",
       "lines": [
         {
@@ -155,7 +155,7 @@
       ],
       "namespace": "D2Common::Seed",
       "calledFunctions": [
-        "SEED_GenerateRandomSeed",
+        "GenerateRandomSeed",
         "_time32",
         "GetTickCount"
       ],
@@ -172,7 +172,7 @@
       ]
     },
     {
-      "name": "SEED_InitDefault",
+      "name": "InitDefault",
       "address": "00650e30",
       "lines": [
         {
@@ -182,7 +182,7 @@
       ],
       "namespace": "D2Common::Seed",
       "calledFunctions": [
-        "SEED_InitDefault"
+        "InitDefault"
       ],
       "usedTypes": [
         "D2SeedStrc"
@@ -196,7 +196,7 @@
       ]
     },
     {
-      "name": "InitSeed_Param_666",
+      "name": "InitSeedParam666",
       "address": "00650e40",
       "lines": [
         {
@@ -206,7 +206,7 @@
       ],
       "namespace": "D2Common::Seed",
       "calledFunctions": [
-        "InitSeed_Param_666"
+        "InitSeedParam666"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -225,7 +225,7 @@
       ]
     },
     {
-      "name": "GetSeed_nSeedLow",
+      "name": "GetSeedSeedLow2",
       "address": "00650e50",
       "lines": [
         {
@@ -235,7 +235,7 @@
       ],
       "namespace": "D2Common::Seed",
       "calledFunctions": [
-        "GetSeed_nSeedLow"
+        "GetSeedSeedLow2"
       ],
       "usedTypes": [
         "D2SeedStrc",

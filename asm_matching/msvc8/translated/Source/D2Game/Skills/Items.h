@@ -57,7 +57,7 @@ struct D2RareAffixCandidateStrc {
 #ifndef D2_DEFINED_D2RareAffixTableStrc
 #define D2_DEFINED_D2RareAffixTableStrc
 struct D2RareAffixTableStrc {
-    /* 0x00 */ int nSize; // row count; TXT_RareAffixes_GetLine bounds-checks against this
+    /* 0x00 */ int nSize; // row count; RareAffixesGetLine bounds-checks against this
     /* 0x04 */ struct D2RareAffixTxt * pTable; // base of the 0x48-byte row array
     /* 0x08 */ struct D2RareAffixTxt * pSuffixStart; // first suffix row; GetMaxToRoll(0) iterates from here to pPrefixStart
     /* 0x0C */ struct D2RareAffixTxt * pPrefixStart; // first prefix row; GetMaxToRoll(1) iterates from here to the end of the table
@@ -103,7 +103,7 @@ namespace D2Game { namespace SKILLS { namespace Items {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-// Rolls 1-3 staff mod skills. Classic: tier-based (5 skills per tier). Expansion: type-restricted (skill.itypea1 must match item). Skill level: [1, 3]. Applies via STATLIST_AddStatValue(UNITSTAT_item_singleskill).
+// Rolls 1-3 staff mod skills. Classic: tier-based (5 skills per tier). Expansion: type-restricted (skill.itypea1 must match item). Skill level: [1, 3]. Applies via AddStatValue(UNITSTAT_item_singleskill).
 void __stdcall ITEMMOD_RollStaffModSkills(struct D2UnitStrc * pUnit, int32_t nItemLevel, int32_t nClassFirstSkill);
 // Expansion staff mod skill roller. Filters skills by itypea1/itypeb1/itypec1 matching item type. Counts valid, rolls RNG % count, walks to nth skill. Returns skill ID + level [1, 3].
 void __stdcall STAFFMOD_RollStaffModSkills(struct D2UnitStrc * pUnit, int32_t nItemLevel, int32_t nClassFirstSkill, int32_t nLevelBonus);
@@ -121,9 +121,9 @@ uint16_t __stdcall ITEMMOD_RollMagicAffix(struct D2UnitStrc * pItem, int32_t bSp
 int16_t __fastcall ITEMMOD_RollMagicAffixVersioned(struct D2UnitStrc * pUnit, int32_t bSpawnableOnly, int bForceRoll, int32_t bApplyAffixStats, int bIsPrefix, int nForcedAffix);
 // Version dispatcher: tail-calls ITEMMOD_RollMagicAffix (char*, "affix index+1") or ITEMMOD_RollMagicAffixLegacy (uint32_t, "affix index") as a bare statement, dropping the result both branches compute.
 uint16_t __fastcall ITEMMOD_RollMagicAffixVersionedEx(struct D2UnitStrc * pUnit, int32_t bSpawnableOnly, int bForceRoll, int32_t bApplyAffixStats, int bIsPrefix, int nForcedAffix, int nAutoMagicGroup);
-// Selects a random eligible rare affix group for classic item generation. Iterates the prefix (this==0) or suffix half of the rare affix table, filters each entry with ITEMMOD_CanApplyAffix, builds a candidate index array (max 511 entries), then rolls the item seed to pick one. Returns the chosen table index + 1, or 0 if no candidates pass.
+// Selects a random eligible rare affix group for classic item generation. Iterates the prefix (this==0) or suffix half of the rare affix table, filters each entry with CanApplyAffix, builds a candidate index array (max 511 entries), then rolls the item seed to pick one. Returns the chosen table index + 1, or 0 if no candidates pass.
 uint16_t __fastcall ITEMMOD_GetMaxAffixGroupClassic(int32_t pThis, int, struct D2UnitStrc * pUnit);
-// Selects a random valid rare affix index for an item. Iterates the prefix (this==0) or suffix (this!=0) range of the rare-affix table, calls ITEMMOD_CanApplyAffix for each entry to build a candidate list (up to 511), then rolls a random index via the item's seed. Returns the 1-based affix table index of the chosen affix, or 0 if no valid affix found.
+// Selects a random valid rare affix index for an item. Iterates the prefix (this==0) or suffix (this!=0) range of the rare-affix table, calls CanApplyAffix for each entry to build a candidate list (up to 511), then rolls a random index via the item's seed. Returns the 1-based affix table index of the chosen affix, or 0 if no valid affix found.
 uint16_t __fastcall GetMaxToRoll(int32_t pThis, int, struct D2UnitStrc * pUnit);
 // Version dispatcher: tail-calls GetMaxToRoll or ITEMMOD_GetMaxAffixGroupClassic, both uint32_t-returning ("chosen affix table index + 1, or 0"), as a bare statement.
 uint16_t __fastcall ITEMMOD_SelectMagicAffixVersioned(struct D2UnitStrc * pUnit, int32_t bIsPrefix);
@@ -131,17 +131,17 @@ uint16_t __fastcall ITEMMOD_SelectMagicAffixVersioned(struct D2UnitStrc * pUnit,
 BOOL __fastcall RollingItem(struct D2UnitStrc * pUnit, struct D2ItemGenContextStrc * pItemGenContext);
 // Rare affix selection. Count: 1-6 based on ilvl (>70=4-6, >50=3-6, >30=2-6, else 1-6). Alternates prefix/suffix by seed LSB. Enforces 3-slot cap per type. 252 retry limit for duplicates. Applies name filtering from RarePrefix/RareSuffix tables.
 BOOL __fastcall ITEMMOD_RollRareAffixes(struct D2UnitStrc * pUnit, struct D2ItemGenContextStrc * pItemGenContext);
-// Returns the book-table index for a scroll or tome item. Fetches the global book table via TXT_Books_GetTableInfo; looks up the item's class code in that table, matching either the book code (nParam==0) or the scroll code (nParam!=0). Returns the matched index, or the total book count if not found, or -1 if the table is null.
+// Returns the book-table index for a scroll or tome item. Fetches the global book table via BooksGetTableInfo; looks up the item's class code in that table, matching either the book code (nParam==0) or the scroll code (nParam!=0). Returns the matched index, or the total book count if not found, or -1 if the table is null.
 int32_t __fastcall ITEMMOD_GetScrollBookIndex(struct D2UnitStrc * pUnit, int32_t bMatchScrollCode);
 // Body continues at 005c276a, the JNZ target of 005c2761 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'ITEMMOD_GenerateUniqueItemInternal'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from 'ITEMMOD_GenerateUniqueItemInternal':
 // Server-side: attempts to convert an item into a random Set item. Doubles the item's durability/maxdurability (clamped to 255), counts eligible set entries from sgptDataTable->pTxtSets (version<100), then uses the item's RNG seed to pick a set index. Iterates the set's items to find one whose base-item code matches this unit, sets that file index, marks it IDENTIFIED, and applies rune/gem stats. Restores the original seed (low=saved, high=0x29a) on failure. Returns 1 if an item was assigned, 0 otherwise.
 BOOL __stdcall ITEMMOD_GenerateLegacySetItem(struct D2UnitStrc * pItem);
 // Called by ITEM_ApplyQualityAndAffixes for QUALITY_SET: when the item version
-// (ITEM_GetItemData_wItemVersion) is non-zero returns ITEMMOD_GenerateSetItem, otherwise
+// (GetItemDataItemVersion) is non-zero returns ITEMMOD_GenerateSetItem, otherwise
 // ITEMMOD_GenerateUniqueItem. It makes no magic item.
 BOOL __fastcall ITEMMOD_GenerateSetOrUniqueVersioned(struct D2UnitStrc * pUnit, struct D2ItemGenContextStrc * pItemGenContext);
-// Reads the item version (ITEM_GetItemData_wItemVersion, result unused) and returns
+// Reads the item version (GetItemDataItemVersion, result unused) and returns
 // ITEMMOD_GenerateQualityItem(pUnit, pItemGenContext): rolls a superior-quality mod row from
 // QualityItems.txt. Callers: ITEM_ApplyQualityAndAffixes case QUALITY_SUPERIOR and
 // ITEM_FallbackToSuperiorQuality. It applies no set affixes.

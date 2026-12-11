@@ -31,7 +31,7 @@ __attribute__((noinline)) inline D2InventoryStrc * __fastcall CLIENT_GetEffectiv
 
     {
       BOOL bHasStateFlag;
-      bHasStateFlag = D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25);
+      bHasStateFlag = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25);
       if (bHasStateFlag) {
         pOwnerUnit = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
         if (pOwnerUnit) {

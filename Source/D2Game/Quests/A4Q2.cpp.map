@@ -242,7 +242,7 @@
       "calledFunctions": [
         "Q27_SpawnDiabloPortal",
         "GetCoords",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "FindSpawnableLocation",
         "CreateUnit"
       ],
@@ -563,7 +563,7 @@
         "FindUnitFromTable",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "Q27_SpawnDiablo"
       ],
       "usedTypes": [
@@ -638,8 +638,8 @@
         "Q27_PartyMember_SetCompleted",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "Q27_SetTerrorsEndCompleted"
       ],
@@ -918,9 +918,9 @@
         "Q27_PlayerCheckNearDiablo",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetQuestDataByQuestNoInternal",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "Q27_SetTerrorsEndCompleted"
       ],
       "usedTypes": [
@@ -985,10 +985,10 @@
       "calledFunctions": [
         "Q27_ActivateAllSealsKillChaos",
         "NotifyPlayersAboutEvent",
-        "DRLGROOM_GetRoomFromAct",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetRoomFromAct",
+        "DrlgRoomGetLevelIdFromRoom",
         "CheckForModeZeroDeath",
-        "STATSEX_GetAlignment",
+        "StatsGetAlignment",
         "MONMODE_InitModeChange",
         "MONSTERAI_ExecuteLifecycleTransition"
       ],
@@ -1027,7 +1027,7 @@
         "Q27_ActivateAllSealsKillChaos",
         "AddQuestTimer",
         "NotifyPlayersAboutEvent",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetTickCount",
         "GetPlayerData",
         "GetQuestState",
@@ -1147,7 +1147,7 @@
         "Q27_ActivateAllSealsKillChaos",
         "OBJOP_A4Q2_DiabloSealActivateKillChaos",
         "ChangeAnimMode",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "SetEvent",
         "GetQuestDataByQuestNoInternal",
         "AddQuestTimer"
@@ -1296,8 +1296,8 @@
         "GetPlayerData",
         "GetQuestState",
         "SetupUpdateEvent_AttachEventSound",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState",
         "SUNIT_GetClient",

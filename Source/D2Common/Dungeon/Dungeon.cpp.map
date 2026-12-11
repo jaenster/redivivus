@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Dungeon/Dungeon.cpp",
   "functions": [
     {
-      "name": "GetRoomExFromRoom_Unref_005a6220",
+      "name": "GetRoomExFromRoom2",
       "address": "005a6220",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "GetRoomExFromRoom_Unref_005a6220"
+        "GetRoomExFromRoom2"
       ],
       "usedTypes": [
         "D2RoomExStrc",
@@ -42,8 +42,8 @@
         "AllocAct",
         "AllocServerMemory",
         "memset",
-        "DRLG_AllocDrlgActMisc",
-        "DRLGENV_AllocEnvironment",
+        "AllocDrlgActMisc",
+        "DrlgEnvAllocEnvironment",
         "InitCache"
       ],
       "usedTypes": [
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_SetWarpTileSelect",
+      "name": "DrlgRoomSetWarpTileSelect",
       "address": "00619560",
       "lines": [
         {
@@ -133,11 +133,11 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_SetWarpTileSelect",
+        "DrlgRoomSetWarpTileSelect",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGWARP_SetAllWarpTilesSelectValue"
+        "SetAllWarpTilesSelectValue"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -167,7 +167,7 @@
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
         "TakeStairsInternal",
-        "DRLGWARP_GetWarpDestinationRoom",
+        "GetWarpDestinationRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -196,7 +196,7 @@
       ]
     },
     {
-      "name": "DUNGEON_GetLvlWarpTxtForWarpUnit",
+      "name": "GetLvlWarpTxtForWarpUnit",
       "address": "00619620",
       "lines": [
         {
@@ -206,11 +206,11 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DUNGEON_GetLvlWarpTxtForWarpUnit",
+        "GetLvlWarpTxtForWarpUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_GetLvlWarpTxtForWarpUnit"
+        "GetLvlWarpTxtForWarpUnit"
       ],
       "usedTypes": [
         "D2LvlWarpTxt",
@@ -231,7 +231,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetFloorTilesFromRoom",
+      "name": "DrlgRoomGetFloorTilesFromRoom",
       "address": "00619660",
       "lines": [
         {
@@ -241,7 +241,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_GetFloorTilesFromRoom"
+        "DrlgRoomGetFloorTilesFromRoom"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
@@ -260,7 +260,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetWallTilesFromRoom",
+      "name": "DrlgRoomGetWallTilesFromRoom",
       "address": "006196a0",
       "lines": [
         {
@@ -270,7 +270,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_GetWallTilesFromRoom",
+        "DrlgRoomGetWallTilesFromRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -293,7 +293,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetRoofTilesFromRoom",
+      "name": "DrlgRoomGetRoofTilesFromRoom",
       "address": "006196e0",
       "lines": [
         {
@@ -303,7 +303,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_GetRoofTilesFromRoom",
+        "DrlgRoomGetRoofTilesFromRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -351,7 +351,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetRoomCoordinates",
+      "name": "DrlgRoomGetRoomCoordinates",
       "address": "00619730",
       "lines": [
         {
@@ -361,7 +361,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_GetRoomCoordinates",
+        "DrlgRoomGetRoomCoordinates",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -384,7 +384,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetAdjacentRoomsList",
+      "name": "DrlgRoomGetAdjacentRoomsList",
       "address": "00619790",
       "lines": [
         {
@@ -394,7 +394,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -421,7 +421,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_AllocRoomStrc",
+      "name": "DrlgRoomAllocRoomStrc",
       "address": "006197d0",
       "lines": [
         {
@@ -431,7 +431,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_AllocRoomStrc",
+        "DrlgRoomAllocRoomStrc",
         "AllocServerMemory",
         "memset"
       ],
@@ -448,7 +448,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_UpdateRoomsNearAndCount",
+      "name": "sDrlgRoomUpdateRoomsNearAndCount",
       "address": "00619800",
       "lines": [
         {
@@ -458,7 +458,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_UpdateRoomsNearAndCount",
+        "sDrlgRoomUpdateRoomsNearAndCount",
         "GetRoomsNearCount",
         "AllocServerMemory",
         "GetRealRoomsNearCount",
@@ -502,9 +502,9 @@
         "exit",
         "AllocServerMemory",
         "memset",
-        "InitSeed_Param_666",
+        "InitSeedParam666",
         "SetRoom",
-        "DRLGROOM_UpdateRoomsNearAndCount",
+        "sDrlgRoomUpdateRoomsNearAndCount",
         "AllocRoomCollisionGrid"
       ],
       "usedTypes": [
@@ -613,7 +613,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetRoomShape",
+      "name": "DrlgRoomGetRoomShape",
       "address": "00619a50",
       "lines": [
         {
@@ -623,7 +623,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_GetRoomShape",
+        "DrlgRoomGetRoomShape",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -755,7 +755,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetMinimapRect",
+      "name": "DrlgRoomGetMinimapRect",
       "address": "00619c40",
       "lines": [
         {
@@ -765,7 +765,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_GetMinimapRect",
+        "DrlgRoomGetMinimapRect",
         "SizeMiniMapToScreen",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -821,7 +821,7 @@
       ]
     },
     {
-      "name": "GetRGB_IntensityFromRoom",
+      "name": "GetRGBIntensityFromRoom",
       "address": "00619d70",
       "lines": [
         {
@@ -831,8 +831,8 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "GetRGB_IntensityFromRoom",
-        "GetRGB_IntensityFromRoomEx"
+        "GetRGBIntensityFromRoom",
+        "GetRGBIntensityFromRoomEx"
       ],
       "usedTypes": [
         "D2RoomStrc"
@@ -946,7 +946,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGSPAWN_FindSpawnLocationInLevel"
+        "FindSpawnLocationInLevel"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -979,7 +979,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetFirstUnitInRoom",
+      "name": "DrlgRoomGetFirstUnitInRoom",
       "address": "00619ea0",
       "lines": [
         {
@@ -989,7 +989,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_GetFirstUnitInRoom",
+        "DrlgRoomGetFirstUnitInRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1009,7 +1009,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_IncreaseAlliedCount",
+      "name": "DrlgRoomIncreaseAlliedCount",
       "address": "00619ee0",
       "lines": [
         {
@@ -1019,7 +1019,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_IncreaseAlliedCount"
+        "DrlgRoomIncreaseAlliedCount"
       ],
       "usedTypes": [
         "D2RoomStrc"
@@ -1058,7 +1058,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_DecreaseAlliedCount",
+      "name": "DrlgRoomDecreaseAlliedCount",
       "address": "00619f20",
       "lines": [
         {
@@ -1068,7 +1068,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_DecreaseAlliedCount",
+        "DrlgRoomDecreaseAlliedCount",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1086,7 +1086,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetUnitListFromRoom",
+      "name": "DrlgRoomGetUnitListFromRoom",
       "address": "00619f60",
       "lines": [
         {
@@ -1096,7 +1096,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_GetUnitListFromRoom",
+        "DrlgRoomGetUnitListFromRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1115,7 +1115,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetUnitUpdateListFromRoom",
+      "name": "DrlgRoomGetUnitUpdateListFromRoom",
       "address": "00619f90",
       "lines": [
         {
@@ -1125,7 +1125,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_GetUnitUpdateListFromRoom",
+        "DrlgRoomGetUnitUpdateListFromRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1178,7 +1178,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetCollisionGridFromRoom",
+      "name": "DrlgRoomGetCollisionGridFromRoom",
       "address": "0061a010",
       "lines": [
         {
@@ -1188,7 +1188,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_GetCollisionGridFromRoom",
+        "DrlgRoomGetCollisionGridFromRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1207,7 +1207,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_SetCollisionGridInRoom",
+      "name": "DrlgRoomSetCollisionGridInRoom",
       "address": "0061a040",
       "lines": [
         {
@@ -1217,7 +1217,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_SetCollisionGridInRoom",
+        "DrlgRoomSetCollisionGridInRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1302,7 +1302,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOMEX_RemoveRoomDataPrepare"
+        "DrlgRoomExRemoveRoomDataPrepare"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -1336,7 +1336,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_SwapRoomDataForRoomEx",
+      "name": "DrlgRoomSwapRoomDataForRoomEx",
       "address": "0061a110",
       "lines": [
         {
@@ -1346,8 +1346,8 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_SwapRoomDataForRoomEx",
-        "DRLGROOMEX_SwapActiveRoomEx"
+        "DrlgRoomSwapRoomDataForRoomEx",
+        "DrlgRoomExSwapActiveRoomEx"
       ],
       "usedTypes": [
         "D2RoomExStrc",
@@ -1366,7 +1366,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetRoomFromActAndCoord",
+      "name": "DrlgRoomGetRoomFromActAndCoord",
       "address": "0061a140",
       "lines": [
         {
@@ -1376,8 +1376,8 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOMEX_GetRoomByCoords",
-        "DRLGROOM_GetRoomFromActAndCoord",
+        "DrlgRoomExGetRoomByCoords",
+        "DrlgRoomGetRoomFromActAndCoord",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1404,7 +1404,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetRoomFromAct",
+      "name": "DrlgRoomGetRoomFromAct",
       "address": "0061a180",
       "lines": [
         {
@@ -1414,7 +1414,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_GetRoomFromAct",
+        "DrlgRoomGetRoomFromAct",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1433,7 +1433,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetLevelIdFromRoom",
+      "name": "DrlgRoomGetLevelIdFromRoom",
       "address": "0061a1b0",
       "lines": [
         {
@@ -1443,7 +1443,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetLevelId"
       ],
       "usedTypes": [
@@ -1469,7 +1469,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGWARP_GetWarpDestinationLevel",
+        "GetWarpDestinationLevel",
         "GetWarpDestinationLevel"
       ],
       "usedTypes": [
@@ -1604,7 +1604,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_FreeDrlgDelete",
+      "name": "DrlgRoomFreeDrlgDelete",
       "address": "0061a2c0",
       "lines": [
         {
@@ -1614,7 +1614,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_FreeDrlgDelete",
+        "DrlgRoomFreeDrlgDelete",
         "FreeServerMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1664,7 +1664,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetActMiscSubA0FromAct",
+      "name": "DrlgRoomGetActMiscSubA0FromAct",
       "address": "0061a360",
       "lines": [
         {
@@ -1674,11 +1674,11 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_GetActMiscSubA0FromAct",
+        "DrlgRoomGetActMiscSubA0FromAct",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOMEX_GetCurrentSubA0"
+        "DrlgRoomExGetCurrentSubA0"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -1694,7 +1694,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetActMiscSubA0FromRoom",
+      "name": "DrlgRoomGetActMiscSubA0FromRoom",
       "address": "0061a3a0",
       "lines": [
         {
@@ -1704,8 +1704,8 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_GetActMiscSubA0FromRoom",
-        "DRLGROOMEX_GetSubA0ForRoom",
+        "DrlgRoomGetActMiscSubA0FromRoom",
+        "DrlgRoomExGetSubA0ForRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1728,7 +1728,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_TestRoomCanUntile",
+      "name": "DrlgRoomTestRoomCanUntile",
       "address": "0061a3f0",
       "lines": [
         {
@@ -1738,8 +1738,8 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_TestRoomCanUntile",
-        "DRLGROOMEX_TestCanUntile",
+        "DrlgRoomTestRoomCanUntile",
+        "DrlgRoomExTestCanUntile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1789,7 +1789,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_AreAllNearRoomsActive",
+      "name": "DrlgRoomAreAllNearRoomsActive",
       "address": "0061a460",
       "lines": [
         {
@@ -1799,7 +1799,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_AreAllNearRoomsActive",
+        "DrlgRoomAreAllNearRoomsActive",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1820,7 +1820,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_IsUnitInactiveProcessed",
+      "name": "DrlgRoomIsUnitInactiveProcessed",
       "address": "0061a4d0",
       "lines": [
         {
@@ -1830,7 +1830,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_IsUnitInactiveProcessed",
+        "DrlgRoomIsUnitInactiveProcessed",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1848,7 +1848,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_SetUnitInactiveProcessed",
+      "name": "DrlgRoomSetUnitInactiveProcessed",
       "address": "0061a510",
       "lines": [
         {
@@ -1858,7 +1858,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_SetUnitInactiveProcessed",
+        "DrlgRoomSetUnitInactiveProcessed",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1880,7 +1880,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_ValidateClientList",
+      "name": "DrlgRoomCheckClientList",
       "address": "0061a550",
       "lines": [
         {
@@ -1890,7 +1890,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_ValidateClientList",
+        "DrlgRoomCheckClientList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1910,7 +1910,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_SortClientList",
+      "name": "sDrlgRoomSortClientList",
       "address": "0061a5a0",
       "lines": [
         {
@@ -1920,8 +1920,8 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_SortClientList",
-        "DRLGROOM_ValidateClientList",
+        "sDrlgRoomSortClientList",
+        "DrlgRoomCheckClientList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1942,7 +1942,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_AddClientToRoom",
+      "name": "DrlgRoomAddClientToRoom",
       "address": "0061a660",
       "lines": [
         {
@@ -1952,10 +1952,10 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_AddClientToRoom",
-        "DRLGROOM_ValidateClientList",
+        "DrlgRoomAddClientToRoom",
+        "DrlgRoomCheckClientList",
         "ReAllocServerMemory",
-        "DRLGROOM_SortClientList",
+        "sDrlgRoomSortClientList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1980,7 +1980,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_RemoveClientFromRoom",
+      "name": "DrlgRoomRemoveClientFromRoom",
       "address": "0061a700",
       "lines": [
         {
@@ -1990,13 +1990,13 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_RemoveClientFromRoom",
+        "DrlgRoomRemoveClientFromRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_RemoveClientFromRoom_HaltTail",
-        "DRLGROOM_ValidateClientList",
-        "DRLGROOM_SortClientList"
+        "DrlgRoomCheckClientList",
+        "sDrlgRoomSortClientList"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2041,7 +2041,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetIdleTicks",
+      "name": "DrlgRoomGetIdleTicks",
       "address": "0061a790",
       "lines": [
         {
@@ -2051,7 +2051,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_GetIdleTicks",
+        "DrlgRoomGetIdleTicks",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2069,7 +2069,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_HasUniqueClient",
+      "name": "DrlgRoomHasUniqueClient",
       "address": "0061a7e0",
       "lines": [
         {
@@ -2079,7 +2079,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_HasUniqueClient"
+        "DrlgRoomHasUniqueClient"
       ],
       "usedTypes": [
         "D2ClientStrc *",
@@ -2109,9 +2109,9 @@
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
         "FreeRoom",
-        "DRLGROOM_ClearUnitRoomLink",
+        "DrlgRoomClearUnitRoomLink",
         "FreeRoomCollisionGrid",
-        "DRLGROOM_FreeDrlgDelete",
+        "DrlgRoomFreeDrlgDelete",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -2132,7 +2132,7 @@
       ]
     },
     {
-      "name": "DUNGEON_ClearRoomTiles",
+      "name": "ClearRoomTiles",
       "address": "0061a8e0",
       "lines": [
         {
@@ -2142,7 +2142,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DUNGEON_ClearRoomTiles",
+        "ClearRoomTiles",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2159,7 +2159,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_RemoveRoomFromAct",
+      "name": "DrlgRoomRemoveRoomFromAct",
       "address": "0061a910",
       "lines": [
         {
@@ -2169,7 +2169,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_RemoveRoomFromAct",
+        "DrlgRoomRemoveRoomFromAct",
         "FreeDrlgRoomEx",
         "FreeRoom",
         "GetInstructionPointer",
@@ -2196,7 +2196,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_SwapActiveRoomExBetweenLevels",
+      "name": "DrlgRoomSwapActiveRoomExBetweenLevels",
       "address": "0061a9f0",
       "lines": [
         {
@@ -2206,7 +2206,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_SwapActiveRoomExBetweenLevels",
+        "DrlgRoomSwapActiveRoomExBetweenLevels",
         "ChangeActiveRoomBetweenLevels"
       ],
       "usedTypes": [
@@ -2237,7 +2237,7 @@
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
         "FreeDungeons",
-        "DRLG_FreeInactiveLevelData"
+        "FreeInactiveLevelData"
       ],
       "usedTypes": [
         "D2DrlgActStrc"
@@ -2251,7 +2251,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_CheckLOSDraw",
+      "name": "DrlgRoomCheckLOSDraw",
       "address": "0061aa40",
       "lines": [
         {
@@ -2262,7 +2262,7 @@
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
         "CheckLOSDraw",
-        "DRLGROOM_CheckLOSDraw"
+        "DrlgRoomCheckLOSDraw"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2277,7 +2277,7 @@
       ]
     },
     {
-      "name": "DRLGENV_GetEnvironmentFromAct",
+      "name": "DrlgEnvGetEnvironmentFromAct",
       "address": "0061aa60",
       "lines": [
         {
@@ -2287,7 +2287,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGENV_GetEnvironmentFromAct",
+        "DrlgEnvGetEnvironmentFromAct",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2396,7 +2396,7 @@
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
         "IsTownLevelId",
-        "LEVEL_CheckIfLevelIsTown"
+        "LevelCheckIfLevelIsTown"
       ],
       "usedTypes": [
         "int32_t"
@@ -2410,7 +2410,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_IsRoomInTown",
+      "name": "DrlgRoomIsRoomInTown",
       "address": "0061ab00",
       "lines": [
         {
@@ -2420,9 +2420,9 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_IsRoomInTown",
+        "DrlgRoomIsRoomInTown",
         "GetLevelId",
-        "LEVEL_CheckIfLevelIsTown"
+        "LevelCheckIfLevelIsTown"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2448,7 +2448,7 @@
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
         "Return0",
-        "DRLG_ReturnZero",
+        "Unknown1",
         "GetLevelId"
       ],
       "usedTypes": [
@@ -2465,7 +2465,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_IsUpdateLocked",
+      "name": "DrlgRoomIsUpdateLocked",
       "address": "0061ab60",
       "lines": [
         {
@@ -2475,7 +2475,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_IsUpdateLocked"
+        "DrlgRoomIsUpdateLocked"
       ],
       "usedTypes": [
         "D2RoomStrc"
@@ -2518,7 +2518,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_HasOutdoorBorder",
+      "name": "DrlgRoomHasOutdoorBorder",
       "address": "0061abb0",
       "lines": [
         {
@@ -2528,11 +2528,11 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_HasOutdoorBorder",
+        "DrlgRoomHasOutdoorBorder",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOMEX_IsPresetWithOutdoorBorder"
+        "IsPresetWithOutdoorBorder"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2559,7 +2559,7 @@
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
         "GetNumberOfPopulatedRoomsInLevel",
-        "ACTMISC_CountLevelRooms"
+        "ActMiscCountLevelRooms"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -2593,7 +2593,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGWARP_GetWarpCoordinatesFromRoomEx"
+        "GetWarpCoordinatesFromRoomEx"
       ],
       "usedTypes": [
         "D2DrlgLevelWarpCoordinatesStrc",
@@ -2623,7 +2623,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGWARP_UpdateWarpRoomExSelect"
+        "UpdateWarpRoomExSelect"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2657,7 +2657,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGWARP_UpdateWarpRoomExDeselect"
+        "UpdateWarpRoomExDeselect"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2750,7 +2750,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetCoordListFromSubtilePos",
+      "name": "DrlgRoomGetCoordListFromSubtilePos",
       "address": "0061ad30",
       "lines": [
         {
@@ -2760,8 +2760,8 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DRLGROOM_GetCoordListFromSubtilePos",
-        "DRLGLOGIC_GetCoordListFromSubtilePos"
+        "DrlgRoomGetCoordListFromSubtilePos",
+        "GetCoordListFromSubtilePos"
       ],
       "usedTypes": [
         "D2RoomCoordListStrc",
@@ -2999,7 +2999,7 @@
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
         "InitRoomTileAnimation",
-        "DRLGANIM_PropagateAnimationData"
+        "PropagateAnimationData"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -3099,9 +3099,9 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGACT_FreeDrlgActMisc",
+        "FreeDrlgActMisc",
         "FreeRoom",
-        "DRLGENV_FreeEnvironment",
+        "DrlgEnvFreeEnvironment",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -3129,10 +3129,10 @@
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
         "SpawnUnit",
-        "DRLGSPAWN_FindSpawnLocationInLevel",
+        "FindSpawnLocationInLevel",
         "CoordsRoomToWorld",
-        "GetFreeCoordinates_WithNeighboorRooms",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "GetFreeCoordinatesWithNeighboorRooms",
+        "DungeonFindRoomGame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3185,8 +3185,8 @@
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
         "GetGridIndex",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLG_ROOMEX_GetGridIndex"
+        "DungeonFindRoomGame",
+        "GetGridIndex"
       ],
       "usedTypes": [
         "D2RoomStrc",

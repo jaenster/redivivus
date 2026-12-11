@@ -18,9 +18,9 @@
         "GetXPos",
         "GetYPos",
         "memset",
-        "UNITS_GetRoom",
-        "InitializeUnitFindData",
-        "UNITFINDS_FindCullRange",
+        "UnitGetRoom",
+        "InitUnitFindData",
+        "UnitFindCullRange",
         "CastAttack",
         "GetTotalFrames",
         "SetTotalFrames",
@@ -71,7 +71,7 @@
         "memset",
         "MakeMissile",
         "D2GetSkillCalc",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "SetPosVectorShifted",
         "SetTargetX",
         "SetTargetY"
@@ -119,8 +119,8 @@
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
         "Skills_CltDoFunc_MultiMissileDirected",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
         "UNITSND_GetMissileSound",
         "SOUND_PlaySound",
         "SOUND_StopUnitSoundByIndex",
@@ -279,10 +279,10 @@
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
         "SKILLSCLT_CreateMissileWithGfx",
-        "InitSeed_Param_666",
+        "InitSeedParam666",
         "memset",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
         "MakeMissile"
       ],
       "usedTypes": [
@@ -391,10 +391,10 @@
         "GetTotalFrames",
         "SetTotalFrames",
         "SetCurrentFrame",
-        "InitSeed_Param_666",
-        "PATH_SetPathType",
+        "InitSeedParam666",
+        "SetPathType",
         "OverwriteDistanceAndMaxDistance",
-        "PATH_CalculatePath"
+        "CalcPath"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -426,7 +426,7 @@
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
         "SKILLSCLT_CltCreateMissileAtTarget",
-        "InitSeed_Param_666",
+        "InitSeedParam666",
         "memset",
         "MakeMissile",
         "GetSkilParam1",
@@ -496,8 +496,8 @@
         "GetTotalFrames",
         "SetTotalFrames",
         "SetCurrentFrame",
-        "InitSeed_Param_666",
-        "PATH_SetPathType",
+        "InitSeedParam666",
+        "SetPathType",
         "OverwriteDistanceAndMaxDistance",
         "GetPathPoint",
         "GetXPos",
@@ -505,7 +505,7 @@
         "GetYSP1",
         "GetXSP1",
         "GetDirectionToCoords",
-        "MONSTERS_GetGfxOffsetTable2",
+        "GetGfxOffsetTable2",
         "SetPathPointsSize"
       ],
       "usedTypes": [
@@ -545,7 +545,7 @@
       "calledFunctions": [
         "SetTargetX",
         "SKILLS_CltCreateMissileSpreadAtTarget_ExtendedPath",
-        "InitSeed_Param_666",
+        "InitSeedParam666",
         "memset",
         "MakeMissile",
         "GetSkilParam1"
@@ -613,7 +613,7 @@
         "Skills_CltDoFunc_AuraLevel_MissilesOnTargetVelocity",
         "SKILLSASS_GetCltMissileByAuraLevel",
         "GetConfirmedTargetUnit",
-        "MISSILETBLS_CalculateVelocity",
+        "CalcVelocity",
         "SKILL_SpawnMissilesAtTarget"
       ],
       "usedTypes": [
@@ -738,7 +738,7 @@
         "Skills_CltDoFunc_AuraState_OverlayOnTarget",
         "GetConfirmedTargetUnit",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "GFX_AddOverlayToUnit",
         "SOUND_PlaySound"
       ],
@@ -780,7 +780,7 @@
       "calledFunctions": [
         "Skills_CltDoFunc_AuraState_OverlayOnCaster",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "GFX_AddOverlayToUnit",
         "SOUND_PlaySound"
       ],
@@ -821,10 +821,10 @@
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
         "SKILLSCLT_CreateProjectileMissile",
-        "InitSeed_Param_666",
+        "InitSeedParam666",
         "memset",
         "MakeMissile",
-        "GetSeed_nSeedLow",
+        "GetSeedSeedLow2",
         "SetTargetX",
         "SetTargetY"
       ],

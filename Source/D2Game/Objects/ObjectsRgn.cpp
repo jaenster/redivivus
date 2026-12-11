@@ -52,14 +52,14 @@ int32_t __fastcall AllocObjectControl(::SGAMEDATA * pGame) {
 
     D2ObjectControlStrc* pObjectControl = D2_NEW_POOL_AT(pGame->pMemoryPool, D2ObjectControlStrc, ".\\OBJECTS\\objrgn.cpp", 0x2a);
     pGame->pObjectControl = pObjectControl;
-    D2Common::Seed::SEED_InitDefault(&pObjectControl->sSeed);
+    D2Common::Seed::InitDefault(&pObjectControl->sSeed);
     int32_t nSeed = D2_SeedRoll(&pGame->pGameSeed);
-    D2Common::Seed::InitSeed_Param_666(&pObjectControl->sSeed, nSeed);
+    D2Common::Seed::InitSeedParam666(&pObjectControl->sSeed, nSeed);
     pObjectControl->aLevelsRng[0] = 0;
     pObjectControl->pSub0x1110 = 0;
     for (int nLevel = 1; nLevel < D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize; nLevel++) {
       D2ObjectRngStrc* pLevelObjRng = D2_NEW_POOL_AT(pGame->pMemoryPool, D2ObjectRngStrc, ".\\OBJECTS\\objrgn.cpp", 0x36);
-      D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(nLevel);
+      D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(nLevel);
       memset(pLevelObjRng, 0, sizeof(*pLevelObjRng));
       pLevelObjRng->nMonClassId = -1;
       pLevelObjRng->nAct = pLevelsTxt->Act;
@@ -71,7 +71,7 @@ int32_t __fastcall AllocObjectControl(::SGAMEDATA * pGame) {
     int32_t aShrineClassCounts[8];
     memset(aShrineClassCounts, 0, sizeof(aShrineClassCounts));
     for (int nShrine = 0; nShrine < nShrinesTxtCount; nShrine++) {
-      uint8_t nEffectClass = D2Common::DATATBLS::ObjectTbls::TXT_Shrines_GetLine(nShrine)->nEffectClass;
+      uint8_t nEffectClass = D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(nShrine)->nEffectClass;
       if (nEffectClass < (int)_countof(aShrineClassCounts)) {
         ++aShrineClassCounts[nEffectClass];
       }
@@ -88,7 +88,7 @@ int32_t __fastcall AllocObjectControl(::SGAMEDATA * pGame) {
     }
 
     for (int nShrine = 0; nShrine < nShrinesTxtCount; nShrine++) {
-      uint8_t nEffectClass = D2Common::DATATBLS::ObjectTbls::TXT_Shrines_GetLine(nShrine)->nEffectClass;
+      uint8_t nEffectClass = D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(nShrine)->nEffectClass;
       if (nEffectClass < (int)_countof(aShrineClassCounts)) {
         ((int32_t*)pObjectControl->sShrinesRng.aShrinesRng[nEffectClass])[pObjectControl->sShrinesRng.nShrinesCount[nEffectClass]] = nShrine;
         pObjectControl->sShrinesRng.nShrinesCount[nEffectClass] += 1;
@@ -254,7 +254,7 @@ void __fastcall Objects_InitFn17_Waypoint(D2ObjectInitFnArg * pInitArg) {
               dwUnitClassId = UnitGetClass(pInitArg->pObject);
             }
 
-            pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(dwUnitClassId);
+            pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(dwUnitClassId);
             GAME::Event::SetEvent(pInitArg->pGame, pInitArg->pObject, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pInitArg->pGame->dwGameFrame, 0, 0);
           }
 
@@ -267,7 +267,7 @@ void __fastcall Objects_InitFn17_Waypoint(D2ObjectInitFnArg * pInitArg) {
       } while (pSub0x1110);
     }
 
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pInitArg->pRoom);
+    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pInitArg->pRoom);
     if (!bIsInTown) {
       return;
     }
@@ -418,7 +418,7 @@ int32_t __fastcall OBJECTRGN_GetTrapMonsterClassId(D2ObjectModeArg * pObjectMode
     int32_t nAct2MonId;
     int nMonCount;
     int anActMonIds[6];
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pObjectModeArg->pVictim));
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pObjectModeArg->pVictim));
     eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
     pLevelRng = pObjectModeArg->pGame->pObjectControl->aLevelsRng[eLevel];
     if (pLevelRng->nMonClassId < 0 || pLevelRng->nMonClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {

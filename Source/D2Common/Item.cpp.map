@@ -24,7 +24,7 @@
       ]
     },
     {
-      "name": "ITEM_UpdateSetItemStates",
+      "name": "ItemUpdateSetItemStates",
       "address": "00663a20",
       "lines": [
         {
@@ -34,11 +34,11 @@
       ],
       "namespace": "D2Common::Item",
       "calledFunctions": [
-        "ITEM_UpdateSetItemStates",
+        "ItemUpdateSetItemStates",
         "GetItemQuality",
         "GetSetItemsLine",
-        "ITEM_GetTxtSetItems_setIndex",
-        "STATLIST_ToggleStateDisabled"
+        "GetTxtSetItemsSetIndex",
+        "ToggleStateDisabled"
       ],
       "usedTypes": [
         "D2SetItemsTxt",
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "name": "ITEM_ManageSetBonusStatList",
+      "name": "ItemManageSetBonusStatList",
       "address": "00663b40",
       "lines": [
         {
@@ -71,20 +71,20 @@
       ],
       "namespace": "D2Common::Item",
       "calledFunctions": [
-        "ITEM_ManageSetBonusStatList",
+        "ItemManageSetBonusStatList",
         "GetItemQuality",
-        "ITEM_CheckItemData_ItemQualityIsMagicOrBetter",
-        "ITEM_GetItemData_nFileIndex",
+        "CheckItemDataItemQualityIsMagicOrBetter",
+        "GetItemDataFileIndex",
         "GetSetItemsLine",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
-        "STATLIST_RemoveAllStats",
+        "GetBaseStatValue",
+        "RemoveAllStats",
         "AllocStatList",
-        "STATLIST_AttachStatListToUnit",
+        "AttachStatListToUnit",
         "SetState",
-        "STATLIST_AddStatValue",
-        "ITEMMOD_ApplySetBonuses",
-        "STATLIST_RemoveAndRecalc",
+        "AddStatValue",
+        "ApplySetBonuses",
+        "RemoveAndRecalc",
         "FreeStatList"
       ],
       "usedTypes": [
@@ -111,7 +111,7 @@
       ]
     },
     {
-      "name": "ITEM_ProcessSetItemEquip",
+      "name": "ItemProcessSetItemEquip",
       "address": "00663cc0",
       "lines": [
         {
@@ -121,12 +121,12 @@
       ],
       "namespace": "D2Common::Item",
       "calledFunctions": [
-        "ITEM_ProcessSetItemEquip",
-        "INVENTORY_IsItemOwnedBy",
-        "ITEM_GetItemData_eD2InventoryGridType",
-        "ITEMS_GetEquippedSetItemsMask",
-        "ITEM_UpdateSetItemStates",
-        "ITEM_ManageSetBonusStatList"
+        "ItemProcessSetItemEquip",
+        "IsItemOwnedBy",
+        "ItemGetItemDataD2InventoryGridType",
+        "GetEquippedSetItemsMask",
+        "ItemUpdateSetItemStates",
+        "ItemManageSetBonusStatList"
       ],
       "usedTypes": [
         "D2UnitStrc",

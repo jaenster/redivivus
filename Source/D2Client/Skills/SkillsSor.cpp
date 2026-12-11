@@ -73,7 +73,7 @@ BOOL __fastcall Skills_CltStFunc_ApplyInfernoState(D2UnitStrc * pUnit, eD2Skills
       return 0;
     }
 
-    BOOL eCurrentState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno);
+    BOOL eCurrentState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
     if (!eCurrentState) {
       short int nOverlayId;
       nOverlayId = pSkillTxt->prgoverlay;
@@ -92,14 +92,14 @@ BOOL __fastcall Skills_CltStFunc_ApplyInfernoState(D2UnitStrc * pUnit, eD2Skills
         return 0;
       }
 
-      D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatList, 1);
-      D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pStatList, SKILLSSOR_StatExpireCallback_ClearState);
+      D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
+      D2Common::Stats::StatsEx::SetExpireFunc(pStatList, SKILLSSOR_StatExpireCallback_ClearState);
       D2Common::Stats::StatsEx::SetState(pStatList, STATE_inferno);
       D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 1);
     } else {
       D2Common::Units::SetSequenceFrame(pUnit, 8);
       pUnit->nFrameCount = 0x500;
-      D2Common::Stats::StatsEx::STATSEX_SetStatListTimeout(pStatList, 7);
+      D2Common::Stats::StatsEx::SetStatListTimeout(pStatList, 7);
     }
 
     return 1;
@@ -147,7 +147,7 @@ D2UnitStrc * __fastcall SKILLSSOR_CltCreateInfernoMissile(D2UnitStrc * pUnit, eD
     if (bGotCoords) {
       uint32_t nSeedRoll;
       if ((int)eMissileIdB >= 0) {
-        nSeedRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 2);
+        nSeedRoll = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 2);
         if (nSeedRoll) {
           eMissileIdA = eMissileIdB;
         }
@@ -173,7 +173,7 @@ D2UnitStrc * __fastcall SKILLSSOR_CltCreateInfernoMissile(D2UnitStrc * pUnit, eD
         SKILLSSOR_SetInfernoFrames(pMissile, nTotalFrames);
       }
 
-      if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno)) {
+      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno)) {
         if (pUnit->pAnimSeq) {
           D2Common::Units::SetSequenceFrame(pUnit, 8);
           pUnit->nFrameCount = 0x500;
@@ -213,13 +213,13 @@ BOOL __fastcall Skills_CltStFunc_CheckTargetInAuraRange(D2UnitStrc * pUnit, eD2S
     }
 
     if (D2Common::Units::GetTypeInline(pTargetUnit) <= UNIT_MONSTER) {
-      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      if (!pRoom || D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
         return 0;
       }
 
-      pRoom = D2Common::Units::UNITS_GetRoom(pTargetUnit);
-      if (!pRoom || D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom) || !UNIT::CUnit::CanInteractWith(pUnit, pTargetUnit)) {
+      pRoom = D2Common::Units::UnitGetRoom(pTargetUnit);
+      if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom) || !UNIT::CUnit::CanInteractWith(pUnit, pTargetUnit)) {
         return 0;
       }
     }
@@ -242,7 +242,7 @@ BOOL __fastcall Skills_CltDoFunc_Nova(D2UnitStrc * pUnit, eD2Skills eSkill, int3
         pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
       }
 
-      nBaseVelocity = D2Common::DATATBLS::MissileTbls::MISSILETBLS_CalculateVelocity(eMissileId, nSkillLvl);
+      nBaseVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(eMissileId, nSkillLvl);
       nBaseVelocity += (int32_t)D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[0], eSkill, nSkillLvl);
       Skills::SKILL_SpawnMissilesAtTarget(pUnit, pUnit, eMissileId, ~MISSILE_Arrow, eSkill, nSkillLvl, nBaseVelocity);
       return 1;
@@ -284,14 +284,14 @@ BOOL __fastcall Skills_CltDoFunc_Sor_FireWall(D2UnitStrc * pUnit, eD2Skills eSki
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
-    pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nCoordsX, nTargetPosX);
+    pRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nCoordsX, nTargetPosX);
     if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-      bGotCoords = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
+      bGotCoords = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
       if (bGotCoords) {
         return 0;
       }
@@ -423,7 +423,7 @@ BOOL __fastcall Skills_CltDoFunc_Sor_CollisionCheckedMissile(D2UnitStrc * pUnit,
 BOOL __fastcall Skills_CltStFunc_CheckCasterHasRoomNotInTown(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nPosX;
     int32_t nPosY;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -431,7 +431,7 @@ BOOL __fastcall Skills_CltStFunc_CheckCasterHasRoomNotInTown(D2UnitStrc * pUnit,
       return 0;
     }
 
-    pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nPosX, nPosY);
+    pRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nPosX, nPosY);
     if (!pRoom) {
       return 0;
     }
@@ -440,7 +440,7 @@ BOOL __fastcall Skills_CltStFunc_CheckCasterHasRoomNotInTown(D2UnitStrc * pUnit,
     if (!pSkillsTxt) {
       return 0;
     }
-    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
       return 0;
     }
 
@@ -486,8 +486,8 @@ void __fastcall SKILLSSOR_CltCreateBlazeMissile(D2UnitStrc * pUnit) {
       return;
     }
 
-    eD2Skills eSkill = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-    int nSkillLvl = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
+    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
+    int nSkillLvl = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
     if (!((int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount)) {
       return;
     }
@@ -495,14 +495,14 @@ void __fastcall SKILLSSOR_CltCreateBlazeMissile(D2UnitStrc * pUnit) {
       nSkillLvl = 1;
     }
 
-    D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
+    D2SkillsTxt* pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
     int nMissileId;
     if (!(pSkillTxt && (nMissileId = pSkillTxt->cltmissile[1]) >= 0 && nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (bIsInTown) {
       return;
     }
@@ -519,7 +519,7 @@ void __fastcall SKILLSSOR_CltCreateBlazeMissile(D2UnitStrc * pUnit) {
     sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->cltmissile[1];
     if (pSkillTxt->cltmissile[2] >= 0) {
       if (pSkillTxt->cltmissile[3] >= 0) {
-        nPathFlags = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 3);
+        nPathFlags = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 3);
         switch (nPathFlags) {
           case 0:
             {
@@ -535,7 +535,7 @@ void __fastcall SKILLSSOR_CltCreateBlazeMissile(D2UnitStrc * pUnit) {
             }
         }
       } else {
-        nPathFlags = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 2);
+        nPathFlags = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 2);
         if (!nPathFlags) {
           sSkillArg.nMissileTxtNo = (eMissilesId)pSkillTxt->cltmissile[2];
         }
@@ -620,7 +620,7 @@ int32_t __fastcall SKILLSSOR_StateCltEventFn01_ChillingArmor(int32_t nParam1, D2
         return 0;
       }
 
-      pSkillTxt = D2Common::Skills::TXT_Skills_GetLine(eSkill);
+      pSkillTxt = D2Common::Skills::SkillsGetLine(eSkill);
       if (!pSkillTxt) {
         return 0;
       }
@@ -664,7 +664,7 @@ BOOL __fastcall Skills_CltDoFunc_Sor_RandomRadiusMissile(D2UnitStrc * pUnit, eD2
       return 0;
     }
 
-    D2SkillStrc* pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, eSkill);
+    D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, eSkill);
     if (!pSkill) {
       return 0;
     }
@@ -684,19 +684,19 @@ BOOL __fastcall Skills_CltDoFunc_Sor_RandomRadiusMissile(D2UnitStrc * pUnit, eD2
       return 0;
     }
 
-    int32_t nTick = D2Common::Skills::SKILL_GetParam1(pSkill);
-    D2Common::Skills::SKILL_SetParam1(pSkill, nTick + 1);
+    int32_t nTick = D2Common::Skills::GetParam1(pSkill);
+    D2Common::Skills::SetParam1(pSkill, nTick + 1);
     if (!(nTick % nFireInterval)) {
       D2SeedStrc* pSeed = &pUnit->sSeed;
       if (!pSeed) {
         return 0;
       }
 
-      int32_t nX = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nRadius * 2 + 1) - nRadius;
+      int32_t nX = D2Common::Seed::UnitGetModuloFromSeed(pSeed, nRadius * 2 + 1) - nRadius;
       nX += D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      int32_t nY = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nRadius * 2 + 1) - nRadius;
+      int32_t nY = D2Common::Seed::UnitGetModuloFromSeed(pSeed, nRadius * 2 + 1) - nRadius;
       nY += D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      UNIT::Missile::MISSILE_CreateFromUnitWithOffset(pUnit, eMissileId, 0, 0, nX, nY, eSkill, nSkillLvl, D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nDuration));
+      UNIT::Missile::MISSILE_CreateFromUnitWithOffset(pUnit, eMissileId, 0, 0, nX, nY, eSkill, nSkillLvl, D2Common::Seed::UnitGetModuloFromSeed(pSeed, nDuration));
     }
 
     return 1;

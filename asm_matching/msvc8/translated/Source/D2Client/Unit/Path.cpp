@@ -196,7 +196,7 @@ void __fastcall ConfirmTarget(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0012739b
 void __fastcall thunk_PATH_SnapPositionToTile(D2UnitStrc * pUnit) {
-    D2Common::PATH::Path::PATH_SnapPositionToTile(pUnit->pPath.pDynamicPath);
+    D2Common::PATH::Path::SnapPositionToTile(pUnit->pPath.pDynamicPath);
 }
 
 // 1.14d mac: 001273b4
@@ -204,7 +204,7 @@ uint32_t __fastcall PATH_SetTargetAndCalculate(D2UnitStrc * pUnit, int nTargetX,
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nTargetX, nTargetY);
     eD2UnitFlags t2_c2 = pUnit->eUnitFlags;
-    uint32_t nResult = D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, t2_c2 >> 0x15 & 1);
+    uint32_t nResult = D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, t2_c2 >> 0x15 & 1);
     return nResult;
 }
 
@@ -233,7 +233,7 @@ void __fastcall PATH_MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t n
 
     pUnit->uSideData.pClientSide.nLastClickX = nX;
     pUnit->uSideData.pClientSide.nLastClickY = nY;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     int32_t bMove = 0;
     const int32_t nCurX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     const int32_t nCurY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
@@ -314,7 +314,7 @@ void __fastcall PATH_MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t n
       }
     }
 
-    D2RoomStrc* pNewRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+    D2RoomStrc* pNewRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
     if (!pNewRoom) {
       pNewRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::sgpDrlgAct, nX, nY);
       if (!pNewRoom) {
@@ -331,7 +331,7 @@ void __fastcall PATH_MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t n
       // codegen-chosen: the coordinates go out as full words through a cast of the callee; it reads only the low half
       ((void (__fastcall *)(D2UnitStrc *, D2RoomStrc *, int32_t, int32_t))&Player::CLIENT_WarpPlayerAndContinueMove)(pUnit, pNewRoom, nX, nY);
     } else {
-      ((BOOL (__stdcall *)(D2DynamicPathStrc *, D2UnitStrc *, D2RoomStrc *, int32_t, int32_t))&D2Common::PATH::Path::PATH_MoveUnitToRoomPosition)(pUnit->pPath.pDynamicPath, pUnit, pNewRoom, nX, nY);
+      ((BOOL (__stdcall *)(D2DynamicPathStrc *, D2UnitStrc *, D2RoomStrc *, int32_t, int32_t))&D2Common::PATH::Path::MoveUnitToRoomPosition)(pUnit->pPath.pDynamicPath, pUnit, pNewRoom, nX, nY);
     }
 }
 
@@ -344,25 +344,25 @@ uint32_t __fastcall PATH_SetTargetUnitAndCalculate(D2UnitStrc * pUnit, eD2UnitTy
       return 0;
     }
 
-    uint32_t bPathResult = D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
+    uint32_t bPathResult = D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
     return bPathResult;
 }
 
 // 1.14d mac: 00127aaf
 uint32_t __fastcall PATH_StepAndCreateTrailEffects(D2UnitStrc * pUnit) {
     ConfirmTarget(pUnit);
-    eD2States eState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_blaze);
+    eD2States eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_blaze);
     if (eState != STATE_none) {
       SKILLS::SkillsSor::SKILLSSOR_CltCreateBlazeMissile(pUnit);
     }
 
-    BOOL bPathAdvanced = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_spiderlay);
+    BOOL bPathAdvanced = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_spiderlay);
     if (bPathAdvanced) {
       SKILLS::SkillsMon::SKILLSMON_CltCreateSpiderLay(pUnit);
     }
 
     uint32_t pExternalPath = GAME::Game::GetStepsOfMissileMovement();
-    bPathAdvanced = D2Common::PATH::Path::PATH_AdvanceUnitAlongPath(pUnit, pExternalPath);
+    bPathAdvanced = D2Common::PATH::Path::AdvanceUnitAlongPath(pUnit, pExternalPath);
     return (uint32_t)!bPathAdvanced;
 }
 

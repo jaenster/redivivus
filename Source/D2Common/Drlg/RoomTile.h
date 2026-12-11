@@ -44,39 +44,39 @@ namespace D2Common::Drlg::RoomTile {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Allocates the next wall tile slot in pRoomEx's tile grid, links it into the *ppTileHead list, converts minimap coords to screen coords, sets colour/type/flags, then recursively creates a shadow tile (type 4) when nTileType==3 and propagates nGridFlags bits into that shadow tile's flags.
-struct D2DrlgTileDataStrc * __fastcall DRLGROOMTILE_CreateWallTileData(struct D2RoomExStrc * pRoomEx, struct D2DrlgTileDataStrc * * ppTileHead, int nPosX, int nPosY, uint32_t nGridFlags, struct D2TileLibraryEntryStrc * pTileLibEntry, int nTileType);
+struct D2DrlgTileDataStrc * __fastcall CreateWallTileData(struct D2RoomExStrc * pRoomEx, struct D2DrlgTileDataStrc * * ppTileHead, int nPosX, int nPosY, uint32_t nGridFlags, struct D2TileLibraryEntryStrc * pTileLibEntry, int nTileType);
 // Initializes D2DrlgTileDataStrc: sets library entry, RGB to 0xFF, maps grid flags to tile flags.
-void __fastcall DRLGROOMTILE_FillTileData(struct D2RoomExStrc * pRoomEx, struct D2DrlgTileDataStrc * pTileData, int nPosX, int nPosY, uint32_t nGridFlags, struct D2TileLibraryEntryStrc * pTileLibEntry);
+void __fastcall FillTileData(struct D2RoomExStrc * pRoomEx, struct D2DrlgTileDataStrc * pTileData, int nPosX, int nPosY, uint32_t nGridFlags, struct D2TileLibraryEntryStrc * pTileLibEntry);
 // Allocates from floor tile array, links into floor list, calls FillTileData.
-struct D2DrlgTileDataStrc * __fastcall DRLGROOMTILE_CreateFloorTileData(struct D2RoomExStrc * pRoomEx, struct D2DrlgTileDataStrc * * ppTileHead, int nPosX, int nPosY, uint32_t nGridFlags, struct D2TileLibraryEntryStrc * pTileLibEntry);
+struct D2DrlgTileDataStrc * __fastcall CreateFloorTileData(struct D2RoomExStrc * pRoomEx, struct D2DrlgTileDataStrc * * ppTileHead, int nPosX, int nPosY, uint32_t nGridFlags, struct D2TileLibraryEntryStrc * pTileLibEntry);
 // Allocates the next shadow tile entry from the room's pRoofTiles array, links it into the ppTileHead list, increments the shadow count, converts world coords to room-relative and screen coords (with +0x28 Y bias), copies RGB=white, hardcodes nTileType=0xD, and maps nGridFlags bits to nFlags (flip/lighting/transition bits).
-struct D2DrlgTileDataStrc * __fastcall DRLGROOMTILE_CreateShadowTileData(struct D2RoomExStrc * pRoomEx, struct D2DrlgTileDataStrc * * ppTileHead, int nPosX, int nPosY, uint32_t nGridFlags, struct D2TileLibraryEntryStrc * pTileLibEntry);
+struct D2DrlgTileDataStrc * __fastcall CreateShadowTileData(struct D2RoomExStrc * pRoomEx, struct D2DrlgTileDataStrc * * ppTileHead, int nPosX, int nPosY, uint32_t nGridFlags, struct D2TileLibraryEntryStrc * pTileLibEntry);
 // Creates a shadow tile data entry from grid cell flags. Gets the tile library entry for shadow type (0xd) and creates the shadow tile data for the room.
-void __fastcall DRLGROOMTILE_CreateShadowTileFromGrid(struct D2RoomExStrc * pRoomEx, int nPosX, int nPosY, uint32_t nGridFlags);
+void __fastcall CreateShadowTileFromGrid(struct D2RoomExStrc * pRoomEx, int nPosX, int nPosY, uint32_t nGridFlags);
 // Shrinks/reallocs tile data array.
 // @sourcefile .\DRLG\RoomTile.cpp
-void __fastcall DRLGROOMTILE_CompactTileDataArray(struct D2RoomExStrc * pRoomEx);
+void __fastcall CompactTileDataArray(struct D2RoomExStrc * pRoomEx);
 // Returns the warp direction byte based on the tile orientation. Returns 0x72 for orientation 0xb (special case), or 0x6c otherwise. From RoomTile.cpp.
-char __stdcall DRLGROOMTILE_GetWarpDirectionByte(int nTileType);
+char __stdcall GetWarpDirectionByte(int nTileType);
 void __fastcall InitRoomTiles(struct D2RoomExStrc * pRoomEx, struct D2DrlgGridStrc * pGrid, struct D2DrlgGridStrc * pOtherGrid, int32_t nTileParam, int32_t bKillEdgeX, int32_t bKillEdgeY);
 // Counts wall/floor/shadow tiles from grid flags.
-void __fastcall DRLGROOMTILE_CountTilesFromGrid(struct D2RoomExStrc * pRoomEx, struct D2DrlgGridStrc * pGrid, int bCountFloors, int bKillEdgeX, int bKillEdgeY);
+void __fastcall CountTilesFromGrid(struct D2RoomExStrc * pRoomEx, struct D2DrlgGridStrc * pGrid, int bCountFloors, int bKillEdgeX, int bKillEdgeY);
 // Secondary counting pass for specific wall/shadow flag combos.
-void __fastcall DRLGROOMTILE_CountWallTilesFromGrid(struct D2RoomExStrc * pRoomEx, struct D2DrlgGridStrc * pFloorGrid, struct D2DrlgGridStrc * pOrientGrid, int bKillEdgeX, int bKillEdgeY);
+void __fastcall CountWallTilesFromGrid(struct D2RoomExStrc * pRoomEx, struct D2DrlgGridStrc * pFloorGrid, struct D2DrlgGridStrc * pOrientGrid, int bKillEdgeX, int bKillEdgeY);
 void __fastcall InitGridCells(struct D2RoomExStrc * pRoomEx);
 void __fastcall InitializorForDrlgType(struct D2RoomExStrc * pRoomEx);
 // Allocates 0x2C byte D2DrlgTileGridStrc at pRoomEx->pRoomTiles (offset 0x54)
 // @sourcefile .\DRLG\RoomTile.cpp
-void __fastcall DRLGROOMTILE_AllocRoomTileGrid(struct D2RoomExStrc * pRoomEx);
+void __fastcall AllocRoomTileGrid(struct D2RoomExStrc * pRoomEx);
 // Allocates wall/floor/roof tile data arrays based on counted tile maximums in pRoomTiles
 // @sourcefile .\DRLG\RoomTile.cpp
-void __fastcall DRLGROOMTILE_AllocTileDataArrays(struct D2RoomExStrc * pRoomEx);
+void __fastcall AllocTileDataArrays(struct D2RoomExStrc * pRoomEx);
 // Grows tile data array capacity via realloc.
 // @sourcefile .\DRLG\RoomTile.cpp
-void __fastcall DRLGROOMTILE_GrowTileDataArray(struct D2PoolManagerStrc * pMemory, struct D2DrlgTileGridStrc * pTileGrid, int nAdditionalTiles);
-int __fastcall Unreferenced_0066f030(struct D2RoomStrc * pRoom);
+void __fastcall GrowTileDataArray(struct D2PoolManagerStrc * pMemory, struct D2DrlgTileGridStrc * pTileGrid, int nAdditionalTiles);
+int __fastcall GetRoomShadowCount(struct D2RoomStrc * pRoom);
 // @sourcefile .\DRLG\RoomTile.cpp
-void __fastcall DRLGROOMTILE_FreeRoomTilesAll(struct D2RoomExStrc * pRoomEx);
+void __fastcall FreeRoomTilesAll(struct D2RoomExStrc * pRoomEx);
 #endif // D2_MODULE_D2Common
 // 15 internal functions (defined in .cpp)
 

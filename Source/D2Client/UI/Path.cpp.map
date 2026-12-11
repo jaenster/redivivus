@@ -163,7 +163,7 @@
       "calledFunctions": [
         "ConvertCoordToPerspectiveView",
         "IsPerspectiveActive",
-        "DRLG_ScreenToWorldShift5"
+        "ScreenToWorldShift5"
       ],
       "usedTypes": [
         "uint32_t"
@@ -192,7 +192,7 @@
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
         "DRAW_DrawRoomUnits",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "GetScreenX",
         "GetScreenY",
         "DrawSolidRectEx",
@@ -260,8 +260,8 @@
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
         "DEBUG_DrawUnitShadowBounds",
-        "UNITS_GetRoom",
-        "DUNGEON_GetLvlWarpTxtForWarpUnit",
+        "UnitGetRoom",
+        "GetLvlWarpTxtForWarpUnit",
         "GetXPos",
         "GetYPos",
         "CoordsMapToScreen",
@@ -297,7 +297,7 @@
       "calledFunctions": [
         "DEBUG_DrawWarpUnitBounds",
         "GetCurrentRoom",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "DEBUG_DrawUnitShadowBounds"
       ],
       "usedTypes": [
@@ -343,7 +343,7 @@
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
         "DRAW_DrawRoomCollisionGrid",
-        "DRLGROOM_GetRoomCoordinates",
+        "DrlgRoomGetRoomCoordinates",
         "GetGridIndex",
         "CoordsMapToScreen",
         "DrawRect",
@@ -375,11 +375,11 @@
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
         "DRAW_DrawRoomWallTiles",
-        "DRLGROOM_GetWallTilesFromRoom",
+        "DrlgRoomGetWallTilesFromRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_GetRoomCoordinates",
+        "DrlgRoomGetRoomCoordinates",
         "CoordsMapToScreen",
         "TileProjectGetTileCount",
         "DEBUG_DrawRoomBoundsRect",
@@ -421,7 +421,7 @@
         "GetPlayerUnit_Net",
         "GetXPos",
         "GetYPos",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetGridIndex",
         "DrawString",
         "DRAW_DrawRoomCollisionGrid",

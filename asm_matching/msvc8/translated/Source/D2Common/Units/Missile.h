@@ -99,7 +99,7 @@ void __stdcall SetTargetX(struct D2UnitStrc * pUnit, int32_t nTargetX);
 int32_t __stdcall GetTargetX(struct D2UnitStrc * pUnit);
 void __stdcall SetTargetY(struct D2UnitStrc * pUnit, int32_t nTargetY);
 int32_t __stdcall GetTargetY(struct D2UnitStrc * pUnit);
-// Writes all damage stats from a D2MissileDamageDataStrc onto a missile unit via STATLIST_SetUnitStat. Covers physical, fire, lightning, magic, cold, poison, life/mana/stamina drain, stun, burning, demon/undead damage%, target-AC, and bypass flags. Also copies damage-vs-montype bonus layers from the caster (pUnit) to the missile if pUnit is non-null.
+// Writes all damage stats from a D2MissileDamageDataStrc onto a missile unit via SetUnitStat. Covers physical, fire, lightning, magic, cold, poison, life/mana/stamina drain, stun, burning, demon/undead damage%, target-AC, and bypass flags. Also copies damage-vs-montype bonus layers from the caster (pUnit) to the missile if pUnit is non-null.
 void __stdcall SetDamageStats(struct D2UnitStrc * pUnit, struct D2UnitStrc * pMissile, struct D2MissileDamageDataStrc * pMissileDamageData, int32_t nLevel);
 // Returns the minimum physical damage for a missile at a given level. Resolves nMissileId and nLevel from the pUnit missile if not provided. Looks up D2MissilesTxt base MinDamage + level breakpoint bonus (MinLevDam1), optionally scales by DmgSymPerCalc calc expression, then shifts result left by HitShift. Returns 0 for non-missile units or invalid missile IDs.
 int32_t __stdcall GetMinDamage(struct D2UnitStrc * pUnit, struct D2UnitStrc * pOwner, int32_t nMissileId, int32_t nLevel);
@@ -112,7 +112,7 @@ int32_t __stdcall GetMinElemDamage(struct D2UnitStrc * pUnit, struct D2UnitStrc 
 int32_t __stdcall GetMaxElemDamage(struct D2UnitStrc * pUnit, struct D2UnitStrc * pOwner, int32_t nMissileId, int32_t nLevel);
 int32_t __stdcall GetElementalLength(struct D2UnitStrc * nUnused, struct D2UnitStrc * pUnit, int32_t nMissileId, int32_t nLevel);
 // Evaluates missile calc expression using missile/owner context and resolved missile id/level; dispatches into the calc VM callback path.
-int32_t __stdcall MISSILE_EvalMissileCalc(struct D2UnitStrc * pMissile, struct D2UnitStrc * pOwner, uint32_t nCalcExpression, int32_t nMissileId, int32_t nMissileLevel);
+int32_t __stdcall EvalMissileCalc(struct D2UnitStrc * pMissile, struct D2UnitStrc * pOwner, uint32_t nCalcExpression, int32_t nMissileId, int32_t nMissileLevel);
 // Computes the full damage profile for a missile into a D2MissileDamageDataStrc (zeroed first, 0x7c bytes). Resolves base/elemental damage either from missiles.txt fields (SrcDamage/SrcMissDmg, EType, GetMin/MaxDamage, mastery bonus) or, when the missile carries a skill, from that skill's calc functions (SKILL_CalcMin/MaxDamage, SERVER_Min/MaxDamage, synergy). When SrcDamage applies, folds in the owner's weapon-derived physical damage (mindamage/maxdamage scaled by SrcDamage%, two-handed halving, str/dex item bonuses, throwing/secondary/two-hand weapon-damage stats, blunt-vs-undead bonus) plus damage%, item min/max-damage%, demon/undead/targetAC% and skill bypass-undead/demon/beast flags. When SrcMissDmg applies instead, pulls those stats from pUnit2. Routes elemental min/max/length into the matching fire/light/magic/cold/poison/drain/stun/burning fields, then calls AddStatsToDamage + CalculateFinalDamage. Core server missile-damage calc; no output if the missile/owner is invalid.
 void __stdcall EvaluateMissileFormula(struct D2MissileDamageDataStrc * pMissileDamageData, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2UnitStrc * pMissile, int32_t nLevel);
 // Module-private: no other module references these
@@ -122,10 +122,10 @@ void __fastcall SetStream(struct D2UnitStrc * pUnit, struct D2MissileStreamStrc 
 struct D2MissileStreamStrc * __fastcall GetStream(struct D2UnitStrc * pUnit);
 void __stdcall SetHomeType(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
 void __stdcall GetHomeType(struct D2UnitStrc * pUnit, int * nHomeType, int * nHomeGUID);
-// Resolves a numeric parameter from a missile's Missiles.txt row, selected by nParamId. Validates pUnit is a UNIT_MISSILE (or null) and nMissileId is in range, then switch(nParamId) returns either a raw txt column (Param1-5, CltParam1-5, sHitPar/cHitPar 1-3, dParam1-2, level), a computed elemental/physical min/max damage (via GetMin/MaxElemDamage / GetMin/MaxDamage, some >>8 fixed-point), a range (LevRange*level+Range), or a per-level scaling (linear param1+(lvl-1)*param2 or SKILLS_CalcDiminishingReturns). Returns 0 if validation fails or nParamId is unhandled. Used by missile damage/behavior calc.
+// Resolves a numeric parameter from a missile's Missiles.txt row, selected by nParamId. Validates pUnit is a UNIT_MISSILE (or null) and nMissileId is in range, then switch(nParamId) returns either a raw txt column (Param1-5, CltParam1-5, sHitPar/cHitPar 1-3, dParam1-2, level), a computed elemental/physical min/max damage (via GetMin/MaxElemDamage / GetMin/MaxDamage, some >>8 fixed-point), a range (LevRange*level+Range), or a per-level scaling (linear param1+(lvl-1)*param2 or CalcDiminishingReturns). Returns 0 if validation fails or nParamId is unhandled. Used by missile damage/behavior calc.
 int32_t __stdcall GetSpecialParamValue(struct D2UnitStrc * pUnit, struct D2UnitStrc * pOwner, uint8_t nParamId, int32_t nMissileId, int32_t nLevel);
-int __fastcall MISSILE_Min(int nLeft, int nRight, uint32_t nOperand3, void * pContext);
-int __fastcall MISSILE_Max(int nLeft, int nRight, uint32_t nOperand3, void * pContext);
+int __fastcall Min(int nLeft, int nRight, uint32_t nOperand3, void * pContext);
+int __fastcall Max(int nLeft, int nRight, uint32_t nOperand3, void * pContext);
 int32_t __fastcall GetRandomNumberInRange(int32_t nMin, int32_t nMax, int32_t nUnused, struct D2MissileRandCalcStrc * pCalc);
 int32_t __fastcall GetSpecialParamValueForSkillMissile(eD2Skills eSkill, uint8_t nParamId, int32_t nUnused, struct D2MissileCalcContextStrc * pMissileCalc);
 #endif // D2_MODULE_D2Common

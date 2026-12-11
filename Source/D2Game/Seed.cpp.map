@@ -86,7 +86,7 @@
       "definedIn": "D2Game/Seed.inline.h",
       "calledFunctions": [
         "SEED_RollRangeInclusive",
-        "RANDOM_RandomNumberSelector"
+        "RandomRandomNumberSelector"
       ],
       "usedTypes": [
         "D2SeedStrc",

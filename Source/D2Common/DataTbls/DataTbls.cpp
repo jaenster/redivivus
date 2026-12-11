@@ -67,7 +67,7 @@ namespace D2Common::DATATBLS::MonsterTbls {
 // The skills table pointer and its count (sgtDataTable +0xB98 and +0xBA0) as globals of
 // their own at the same addresses. VC8 keeps a scalar global in a register across the
 // stores into the rest of the table where it reloads a struct member, which decides the
-// skill loops in TXT_AllocTxt_skill_skilldesc. Its build defines them as parts of the
+// skill loops in AllocTxtSkillSkilldesc. Its build defines them as parts of the
 // table's storage (Source/globals/D2Common.cpp); for other compilers they name the members.
 // codegen-chosen: separate symbols for two members of sgtDataTable
 #if defined(_MSC_VER) && _MSC_VER < 1800
@@ -83,7 +83,7 @@ extern int gnTxtSkillsCount;
 
 namespace D2Common::DATATBLS::DataTbls {
 
-static void DATATBLS_NormalizeCodeTo4Chars(char * szText1, char * szText2) {
+static void sNormalizeCodeTo4Chars(char * szText1, char * szText2) {
     char cChar;
     if (*szText1 == '\0') {
       cChar = ' ';
@@ -117,7 +117,7 @@ static void DATATBLS_NormalizeCodeTo4Chars(char * szText1, char * szText2) {
     szText2[3] = cChar;
 }
 
-int32_t __fastcall DATATBLS_LookupStringId(char * szKey) {
+int32_t __fastcall FindStringId(char * szKey) {
     uint16_t* pwszResult;
     uint32_t nStringId = D2Lang::StrTable::strtable::FindString((uint8_t*)szKey, &pwszResult);
     if (!(uint16_t)nStringId) {
@@ -127,7 +127,7 @@ int32_t __fastcall DATATBLS_LookupStringId(char * szKey) {
     return nStringId;
 }
 
-uint32_t __stdcall DATATBLS_GetCompCodeByIndex(int32_t nIndex) {
+uint32_t __stdcall GetCompCodeByIndex(int32_t nIndex) {
     if (nIndex >= MonsterTbls::sgtDataTable.nTxtCompCodeSize) {
       return 0;
     }
@@ -135,7 +135,7 @@ uint32_t __stdcall DATATBLS_GetCompCodeByIndex(int32_t nIndex) {
     return *(uint32_t*)MonsterTbls::sgtDataTable.pTxtCompCode[nIndex].code;
 }
 
-DWORD __stdcall TXT_Experience_GetLineLevel(int32_t ePlayerClass, int32_t nLevel) {
+DWORD __stdcall ExperienceGetLineLevel(int32_t ePlayerClass, int32_t nLevel) {
     if (ePlayerClass < 0 || ePlayerClass >= 7) {
       ePlayerClass = 0;
     }
@@ -145,7 +145,7 @@ DWORD __stdcall TXT_Experience_GetLineLevel(int32_t ePlayerClass, int32_t nLevel
 
 // Returns experience.txt row 0 (the MaxLvl row) Class[ePlayerClass], falling back to Class[0] outside 0..6.
 // Evidence: reads only [pTxtExperience + class*4]; callers clamp levels to it (006442a0, 0062b5b0, 0057eb10).
-D2_INLINE int32_t __stdcall TXT_Experience_GetMaxLevel(int32_t ePlayerClass) {
+D2_INLINE int32_t __stdcall ExperienceGetMaxLevel(int32_t ePlayerClass) {
     if (ePlayerClass < 0 || ePlayerClass >= CLASS_COUNT) {
       ePlayerClass = 0;
     }
@@ -154,13 +154,13 @@ D2_INLINE int32_t __stdcall TXT_Experience_GetMaxLevel(int32_t ePlayerClass) {
 }
 
 // Computes nLevel (EAX) throughout the search loop and falls to bare return; the two known callers (UpdateGameInfo, SERVER_PlayerUpdateExperience) both feed the result straight into an unassigned nNewLevel used to gate a level-up branch.
-int __stdcall DATATBLS_GetLevelFromExperience(int32_t ePlayerClass, uint32_t nExperience) {
+int __stdcall GetLevelFromExperience(int32_t ePlayerClass, uint32_t nExperience) {
     if (ePlayerClass < 0 || ePlayerClass >= CLASS_COUNT) {
       ePlayerClass = 0;
     }
 
     D2ExperienceTxt* pExperienceTxt = MonsterTbls::sgtDataTable.pTxtExperience;
-    int32_t nMaxLevel = TXT_Experience_GetMaxLevel(ePlayerClass);
+    int32_t nMaxLevel = ExperienceGetMaxLevel(ePlayerClass);
     int32_t nLevel = 0;
     while (nExperience >= (uint32_t)pExperienceTxt[nLevel + 1].Class[ePlayerClass] && nLevel < nMaxLevel) {
       nLevel++;
@@ -170,7 +170,7 @@ int __stdcall DATATBLS_GetLevelFromExperience(int32_t ePlayerClass, uint32_t nEx
 }
 
 // @sourcefile .\DATATBLS\DataTbls.cpp
-int32_t __fastcall DATATBLS_AppendDataToBuffer(void * * ppBuffer, int * pnSize, int * pnCapacity, void * pSrc, uint32_t nSize) {
+int32_t __fastcall AppendDataToBuffer(void * * ppBuffer, int * pnSize, int * pnCapacity, void * pSrc, uint32_t nSize) {
     while ((int)(*pnSize + nSize) >= *pnCapacity) {
       void* pRealloced;
       *pnCapacity += 0x400;
@@ -188,7 +188,7 @@ int32_t __fastcall DATATBLS_AppendDataToBuffer(void * * ppBuffer, int * pnSize, 
     return nOffset;
 }
 
-int __fastcall DATATBLS_CalcExpr_ParseTokenType(char * szKey) {
+int __fastcall CalcExprParseTokenType(char * szKey) {
     int32_t nCmpResult = Storm::Source::SSTR::SStrCmpI(szKey, "min", 0x20);
     if (!nCmpResult) {
       return 0;
@@ -223,12 +223,12 @@ int __fastcall DATATBLS_CalcExpr_ParseTokenType(char * szKey) {
     return nCmpResult ? -1 : 6;
 }
 
-int __fastcall DATATBLS_CalcExpr_GetArgCount(int nFunctionIndex) {
+int __fastcall CalcExprGetArgCount(int nFunctionIndex) {
     return nFunctionIndex == 6 ? 3 : 2;
 }
 
 // Resolves a text code to a table row index for the given code type/subtype. For nCodeType==1 it dispatches on nSubType: 3=skills link, 4=missiles link, 5=itemstatcost link (with special-cased base/mod/accr names), 6=skill-calc link; on link-table miss it normalizes szText to a packed 4-char code and looks it up via Excel link tables. Writes the resolved type tag into *pdwOutType (1 = found via link index, 0 = resolved via class-id/code fallback). Returns the table index (or -1/0 on failure). __fastcall.
-int __fastcall DATATBLS_LookupCalcCode(char * szText, int * pOutHasResolvedToConstant, int nAST, int nKeywordNumber) {
+int __fastcall FindCalcCode(char * szText, int * pOutHasResolvedToConstant, int nAST, int nKeywordNumber) {
     int32_t nResult;
     char cFirstChar;
     if (nAST == 1) {
@@ -239,7 +239,7 @@ int __fastcall DATATBLS_LookupCalcCode(char * szText, int * pOutHasResolvedToCon
             *pOutHasResolvedToConstant = 1;
             return nLinkIndex;
           }
-          DATATBLS_NormalizeCodeTo4Chars(szText, (char*)&nAST);
+          sNormalizeCodeTo4Chars(szText, (char*)&nAST);
           nResult = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTable.pTxtSkillCalcLink, nAST, 1);
           *pOutHasResolvedToConstant = 0;
           return nResult;
@@ -248,7 +248,7 @@ int __fastcall DATATBLS_LookupCalcCode(char * szText, int * pOutHasResolvedToCon
             *pOutHasResolvedToConstant = 1;
             return nLinkIndex;
           }
-          DATATBLS_NormalizeCodeTo4Chars(szText, (char*)&nAST);
+          sNormalizeCodeTo4Chars(szText, (char*)&nAST);
           nResult = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTable.pTxtMissCalcLink, nAST, 1);
           *pOutHasResolvedToConstant = 0;
           return nResult;
@@ -273,7 +273,7 @@ int __fastcall DATATBLS_LookupCalcCode(char * szText, int * pOutHasResolvedToCon
             *pOutHasResolvedToConstant = 1;
             return nLinkIndex;
           }
-          DATATBLS_NormalizeCodeTo4Chars(szText, (char*)&nAST);
+          sNormalizeCodeTo4Chars(szText, (char*)&nAST);
           nResult = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTable.pTxtSkillCalcLink, nAST, 1);
           *pOutHasResolvedToConstant = 0;
           return nResult;
@@ -316,7 +316,7 @@ int __fastcall DATATBLS_LookupCalcCode(char * szText, int * pOutHasResolvedToCon
     return nResult;
 }
 
-void __fastcall DATATBLS_CompileSkillCode(char * szText, char * pRecord, int32_t nOffset, int32_t nSize, int32_t nTxtRow, int32_t nTxtColumn) {
+void __fastcall CompileSkillCode(char * szText, char * pRecord, int32_t nOffset, int32_t nSize, int32_t nTxtRow, int32_t nTxtColumn) {
     uint32_t nByteCodeLen;
     uint32_t nCompiledLen;
     uint8_t aByteCodeBuf[1024];
@@ -328,17 +328,17 @@ void __fastcall DATATBLS_CompileSkillCode(char * szText, char * pRecord, int32_t
       return;
     }
 
-    nByteCodeLen = Fog::Skills::ParseCalcExpression(szText, aByteCodeBuf, 0x400, DATATBLS_CalcExpr_ParseTokenType, DATATBLS_CalcExpr_GetArgCount, DATATBLS_LookupCalcCode);
+    nByteCodeLen = Fog::Skills::ParseCalcExpression(szText, aByteCodeBuf, 0x400, CalcExprParseTokenType, CalcExprGetArgCount, FindCalcCode);
     if ((int)nByteCodeLen <= 0) {
       *(uint32_t*)(pRecord + nOffset) = -1;
       return;
     }
 
-    nCompiledLen = DATATBLS_AppendDataToBuffer(&MonsterTbls::sgtDataTable.pSkillsCode, &MonsterTbls::sgtDataTable.nSkillsCodeSize, &MonsterTbls::sgtDataTable.nSkillsCodeCapacity, aByteCodeBuf, nByteCodeLen);
+    nCompiledLen = AppendDataToBuffer(&MonsterTbls::sgtDataTable.pSkillsCode, &MonsterTbls::sgtDataTable.nSkillsCodeSize, &MonsterTbls::sgtDataTable.nSkillsCodeCapacity, aByteCodeBuf, nByteCodeLen);
     *(uint32_t*)(pRecord + nOffset) = nCompiledLen;
 }
 
-void __fastcall DATATBLS_CompileSkillDescCode(char * szText, char * pRecord, int32_t nOffset, int32_t nSize, int32_t nTxtRow, int32_t nTxtColumn) {
+void __fastcall CompileSkillDescCode(char * szText, char * pRecord, int32_t nOffset, int32_t nSize, int32_t nTxtRow, int32_t nTxtColumn) {
     uint32_t nByteCodeLen;
     uint32_t nCompiledLen;
     uint8_t aByteCodeBuf[1024];
@@ -350,21 +350,21 @@ void __fastcall DATATBLS_CompileSkillDescCode(char * szText, char * pRecord, int
       return;
     }
 
-    nByteCodeLen = Fog::Skills::ParseCalcExpression(szText, aByteCodeBuf, 0x400, DATATBLS_CalcExpr_ParseTokenType, DATATBLS_CalcExpr_GetArgCount, DATATBLS_LookupCalcCode);
+    nByteCodeLen = Fog::Skills::ParseCalcExpression(szText, aByteCodeBuf, 0x400, CalcExprParseTokenType, CalcExprGetArgCount, FindCalcCode);
     if ((int)nByteCodeLen <= 0) {
       *(uint32_t*)(pRecord + nOffset) = -1;
       return;
     }
 
-    nCompiledLen = DATATBLS_AppendDataToBuffer(&MonsterTbls::sgtDataTable.pSkillDescCode, &MonsterTbls::sgtDataTable.nSkillDescCodeSize, &MonsterTbls::sgtDataTable.nSkillDescCodeCapacity, aByteCodeBuf, nByteCodeLen);
+    nCompiledLen = AppendDataToBuffer(&MonsterTbls::sgtDataTable.pSkillDescCode, &MonsterTbls::sgtDataTable.nSkillDescCodeSize, &MonsterTbls::sgtDataTable.nSkillDescCodeCapacity, aByteCodeBuf, nByteCodeLen);
     *(uint32_t*)(pRecord + nOffset) = nCompiledLen;
 }
 
-D2AnimDataStrc * __stdcall TXT_GetCharStatsTable() {
+D2AnimDataStrc * __stdcall GetCharStatsTable() {
     return (D2AnimDataStrc*)MonsterTbls::sgtDataTable.pTxtCharStats;
 }
 
-D2AnimDataStrc * __stdcall TXT_AnimTbls_Get() {
+D2AnimDataStrc * __stdcall AnimTblsGet() {
     return MonsterTbls::sgtDataTable.pAnimTbls;
 }
 
@@ -377,7 +377,7 @@ D2DifficultyLevelsTxt * __stdcall GetDifficultyLevels(int32_t nDifficulty) {
     return MonsterTbls::sgtDataTable.pTxtDifficultyLevels + nIndex;
 }
 
-void __fastcall DATATBLS_BuildStatesDataBitMask(D2StatesDataTbls * pStatesData, uint32_t nFlagBit) {
+void __fastcall BuildStatesDataBitMask(D2StatesDataTbls * pStatesData, uint32_t nFlagBit) {
     D2StatesTxt* pTxtStates = MonsterTbls::sgtDataTable.pTxtStates;
     for (uint32_t nStateIdx = 0; (int)nStateIdx < MonsterTbls::sgtDataTable.nTxtStatesSize; nStateIdx++) {
       if ((uint8_t)Fog::BitBuffer::gadwBitMasks[nFlagBit & 7] & *((uint8_t*)pTxtStates[nStateIdx].overlay + ((int)nFlagBit >> 3) + 0xe)) {
@@ -387,7 +387,7 @@ void __fastcall DATATBLS_BuildStatesDataBitMask(D2StatesDataTbls * pStatesData, 
 }
 
 // @sourcefile .\DATATBLS\DataTbls.cpp
-void __fastcall DATATBLS_BuildStatesDataList(D2AllStatesDataTbl * * ppAllStatesData, short * pCounter, uint32_t nFlag) {
+void __fastcall BuildStatesDataList(D2AllStatesDataTbl * * ppAllStatesData, short * pCounter, uint32_t nFlag) {
     D2AllStatesDataTbl* pAllStates = (D2AllStatesDataTbl*)D2_ALLOC_POOL_AT(nullptr, MonsterTbls::sgtDataTable.nTxtStatesSize * sizeof(D2AllStatesDataTbl), ".\\DATATBLS\\DataTbls.cpp", 0x64b);
     *ppAllStatesData = pAllStates;
     memset(pAllStates, 0, MonsterTbls::sgtDataTable.nTxtStatesSize * sizeof(D2AllStatesDataTbl));
@@ -402,7 +402,7 @@ void __fastcall DATATBLS_BuildStatesDataList(D2AllStatesDataTbl * * ppAllStatesD
 }
 
 // @sourcefile .\DATATBLS\DataTbls.cpp
-void __fastcall TXT_States_AllocItemTypesStateDataTable(D2AllStatesDataTbl * * ppAllStatesData, short * pCounter, int32_t nOffset) {
+void __fastcall StatesAllocItemTypesStateDataTable(D2AllStatesDataTbl * * ppAllStatesData, short * pCounter, int32_t nOffset) {
     D2AllStatesDataTbl* pAllocTable = (D2AllStatesDataTbl*)D2_ALLOC_POOL_AT(nullptr, MonsterTbls::sgtDataTable.nTxtStatesSize * sizeof(D2AllStatesDataTbl), ".\\DATATBLS\\DataTbls.cpp", 0x662);
     *ppAllStatesData = pAllocTable;
     memset(pAllocTable, 0, MonsterTbls::sgtDataTable.nTxtStatesSize * sizeof(D2AllStatesDataTbl));
@@ -425,7 +425,7 @@ void __fastcall TXT_States_AllocItemTypesStateDataTable(D2AllStatesDataTbl * * p
     } while (nStateIdx < MonsterTbls::sgtDataTable.nTxtStatesSize);
 }
 
-static void GetPlayerClassIdToName(char * szResult, size_t nSize, int32_t nClassId) {
+static void sGetPlayerClassIdToName(char * szResult, size_t nSize, int32_t nClassId) {
     if ((int)nSize <= 0) {
       return;
     }
@@ -445,7 +445,7 @@ static void GetPlayerClassIdToName(char * szResult, size_t nSize, int32_t nClass
     szResult[nSize - 1] = '\0';
 }
 
-static void GetMonsterClassIdToName(char * szResult, uint32_t nSize, int32_t nClassId) {
+static void sGetMonsterClassIdToName(char * szResult, uint32_t nSize, int32_t nClassId) {
     uint16_t wNameStr;
     if ((int)nSize <= 0) {
       return;
@@ -466,12 +466,12 @@ static void GetMonsterClassIdToName(char * szResult, uint32_t nSize, int32_t nCl
     szResult[nSize - 1] = '\0';
 }
 
-static void GetObjectClassIdToName(char * szResult, size_t nSize, int32_t nClassId) {
+static void sGetObjectClassIdToName(char * szResult, size_t nSize, int32_t nClassId) {
     if ((int)nSize <= 0) {
       return;
     }
 
-    D2ObjectsTxt* _Source = ObjectTbls::TXT_Objects_GetLine(nClassId);
+    D2ObjectsTxt* _Source = ObjectTbls::ObjectsGetLine(nClassId);
     if (_Source && _Source->Name[0] != '\0') {
       strncpy(szResult, _Source->Name, nSize);
     } else {
@@ -481,8 +481,8 @@ static void GetObjectClassIdToName(char * szResult, size_t nSize, int32_t nClass
     szResult[nSize - 1] = '\0';
 }
 
-static void GetItemClassIdToName(char * szResult, uint32_t nSize, int32_t nClassId) {
-    D2ItemsTxt* pTxtItem = ItemTbls::TXT_Items_GetLine(nClassId);
+static void sGetItemClassIdToName(char * szResult, uint32_t nSize, int32_t nClassId) {
+    D2ItemsTxt* pTxtItem = ItemTbls::ItemsGetLine(nClassId);
     if (pTxtItem && pTxtItem->wNameStr != 0x1506) {
       uint16_t* pwszLocaleName;
       pwszLocaleName = D2Lang::StrTable::strtable::GetLocaleString(pTxtItem->wNameStr);
@@ -497,7 +497,7 @@ static void GetItemClassIdToName(char * szResult, uint32_t nSize, int32_t nClass
     szResult[nSize - 1] = '\0';
 }
 
-static void GetMissileClassIdToName(char * szResult, size_t nSize, int32_t nClassId) {
+static void sGetMissileClassIdToName(char * szResult, size_t nSize, int32_t nClassId) {
     if ((int)nSize <= 0) {
       return;
     }
@@ -515,19 +515,19 @@ char * __stdcall GetUnitClassIdToName(D2UnitStrc * pUnit, char * szResult, uint3
 
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
-        GetPlayerClassIdToName(szResult, nSize, UnitGetClass(pUnit));
+        sGetPlayerClassIdToName(szResult, nSize, UnitGetClass(pUnit));
         break;
       case UNIT_MONSTER:
-        GetMonsterClassIdToName(szResult, nSize, UnitGetClass(pUnit));
+        sGetMonsterClassIdToName(szResult, nSize, UnitGetClass(pUnit));
         break;
       case UNIT_OBJECT:
-        GetObjectClassIdToName(szResult, nSize, UnitGetClass(pUnit));
+        sGetObjectClassIdToName(szResult, nSize, UnitGetClass(pUnit));
         break;
       case UNIT_MISSILE:
-        GetMissileClassIdToName(szResult, nSize, UnitGetClass(pUnit));
+        sGetMissileClassIdToName(szResult, nSize, UnitGetClass(pUnit));
         break;
       case UNIT_ITEM:
-        GetItemClassIdToName(szResult, nSize, UnitGetClass(pUnit));
+        sGetItemClassIdToName(szResult, nSize, UnitGetClass(pUnit));
         break;
       default:
         printf(szResult, "Invalid Unit");
@@ -541,13 +541,13 @@ char * __stdcall GetNameByClassIdAndType(eD2UnitType eUnitType, int16_t nClassId
     *szResult = '\0';
     switch (eUnitType) {
       case UNIT_PLAYER:
-        GetPlayerClassIdToName(szResult, nSize, (int)nClassId);
+        sGetPlayerClassIdToName(szResult, nSize, (int)nClassId);
       return szResult;
       case UNIT_MONSTER:
-        GetMonsterClassIdToName(szResult, nSize, (int)nClassId);
+        sGetMonsterClassIdToName(szResult, nSize, (int)nClassId);
       return szResult;
       case UNIT_OBJECT:
-        GetObjectClassIdToName(szResult, nSize, (int)nClassId);
+        sGetObjectClassIdToName(szResult, nSize, (int)nClassId);
       return szResult;
       case UNIT_MISSILE:
         if ((int)nSize > 0) {
@@ -557,7 +557,7 @@ char * __stdcall GetNameByClassIdAndType(eD2UnitType eUnitType, int16_t nClassId
         }
       break;
       case UNIT_ITEM:
-        GetItemClassIdToName(szResult, nSize, (int)nClassId);
+        sGetItemClassIdToName(szResult, nSize, (int)nClassId);
       return szResult;
       default:
         printf(szResult, "Invalid Unit Type");
@@ -578,14 +578,14 @@ void __stdcall StoreDataTables(char * szFileName, void * pWriteBuffer, size_t nS
 }
 
 // @sourcefile .\DATATBLS\DataTbls.cpp
-void * __fastcall ARCHIVE_LoadDataTables(D2PoolManagerStrc * pMemory, char * szTableName, char * szExtension, uint32_t * pSize, char * szFile, int32_t nLine) {
+void * __fastcall ArchiveLoadDataTables(D2PoolManagerStrc * pMemory, char * szTableName, char * szExtension, uint32_t * pSize, char * szFile, int32_t nLine) {
     char szFilePath[260];
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFilePath, "%s\\%s%s", "DATA\\GLOBAL\\EXCEL", szTableName, szExtension);
     void* pDVar1 = D2Hell::D2FILE_AllocAndLoadD2File(pMemory, szFilePath, pSize, ".\\DATATBLS\\DataTbls.cpp", 0x82f);
     return pDVar1;
 }
 
-// Loads and compiles a DataTbls .txt/.bin table into a parsed binary struct array. If sgtDataTable.bUseTxt is set, loads the .txt via ARCHIVE_LoadDataTables (mapping "leveldefs"->"levels"), parses each line into nEndOffset-sized records via Fog Excel, and writes a ".bin" cache through StoreDataTables. Then loads the table for use (.bin if gpaMiscTxtTables else freshly parsed .txt), returns the record buffer and writes the row count to *nTxtTableSize. Halts via ErrorManager on load failure.
+// Loads and compiles a DataTbls .txt/.bin table into a parsed binary struct array. If sgtDataTable.bUseTxt is set, loads the .txt via ArchiveLoadDataTables (mapping "leveldefs"->"levels"), parses each line into nEndOffset-sized records via Fog Excel, and writes a ".bin" cache through StoreDataTables. Then loads the table for use (.bin if gpaMiscTxtTables else freshly parsed .txt), returns the record buffer and writes the row count to *nTxtTableSize. Halts via ErrorManager on load failure.
 // @sourcefile .\DATATBLS\DataTbls.cpp
 void * __stdcall CompileTxt(D2PoolManagerStrc * pMemory, char * szTableName, D2BinFieldInputStrc * pBinFieldInput, int * nTxtTableSize, int32_t nEndOffset) {
     int nStrCmpResult;
@@ -602,9 +602,9 @@ void * __stdcall CompileTxt(D2PoolManagerStrc * pMemory, char * szTableName, D2B
       void* pArchiveTxt;
       nStrCmpResult = _stricmp(szTableName, "leveldefs");
       if (!nStrCmpResult) {
-        pArchiveTxt = ARCHIVE_LoadDataTables(pMemory, "levels", ".txt", &nSize, ".\\DATATBLS\\DataTbls.cpp", 0x8b9);
+        pArchiveTxt = ArchiveLoadDataTables(pMemory, "levels", ".txt", &nSize, ".\\DATATBLS\\DataTbls.cpp", 0x8b9);
       } else {
-        pArchiveTxt = ARCHIVE_LoadDataTables(pMemory, szTableName, ".txt", &nSize, ".\\DATATBLS\\DataTbls.cpp", 0x8c0);
+        pArchiveTxt = ArchiveLoadDataTables(pMemory, szTableName, ".txt", &nSize, ".\\DATATBLS\\DataTbls.cpp", 0x8c0);
       }
       if (!pArchiveTxt) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c2);
@@ -625,13 +625,13 @@ void * __stdcall CompileTxt(D2PoolManagerStrc * pMemory, char * szTableName, D2B
     }
     void* pArchive2;
     if (gbTxtAllocCountHeader) {
-      pArchive2 = ARCHIVE_LoadDataTables(pMemory, szTableName, ".bin", &nSize, ".\\DATATBLS\\DataTbls.cpp", 0x8de);
+      pArchive2 = ArchiveLoadDataTables(pMemory, szTableName, ".bin", &nSize, ".\\DATATBLS\\DataTbls.cpp", 0x8de);
     } else {
       nStrCmpResult = _stricmp(szTableName, "leveldefs");
       if (!nStrCmpResult) {
-        pArchive2 = ARCHIVE_LoadDataTables(pMemory, "levels", ".txt", &nSize, ".\\DATATBLS\\DataTbls.cpp", 0x8e2);
+        pArchive2 = ArchiveLoadDataTables(pMemory, "levels", ".txt", &nSize, ".\\DATATBLS\\DataTbls.cpp", 0x8e2);
       } else {
-        pArchive2 = ARCHIVE_LoadDataTables(pMemory, szTableName, ".txt", &nSize, ".\\DATATBLS\\DataTbls.cpp", 0x8e4);
+        pArchive2 = ArchiveLoadDataTables(pMemory, szTableName, ".txt", &nSize, ".\\DATATBLS\\DataTbls.cpp", 0x8e4);
       }
     }
     if (!pArchive2) {
@@ -656,7 +656,7 @@ void * __stdcall CompileTxt(D2PoolManagerStrc * pMemory, char * szTableName, D2B
     return pParsedData;
 }
 
-void __stdcall sgtDataTableSetupIfUseTxt(int32_t nMode) {
+void __stdcall SgtDataTableSetupIfUseTxt(int32_t nMode) {
     MonsterTbls::sgtDataTable.bUseTxt = (uint32_t)!nMode;
 }
 
@@ -710,7 +710,7 @@ void * WidenBinTable(void * pTxtTable, int32_t nRecords, int32_t nSrcStride, siz
 #endif
 
 // Populates the wide-string class-name field in every row of the CharStats txt table. For each row, looks up the string-table key via GetStringByKey; if not found, formats a fallback like "&lt;keyname&gt;" and writes the wide string (up to nWstringSize chars) into the destination field at the computed struct offset.
-void __fastcall TXT_CharStats_DefineWideStringClass(D2CharStatsTxt * pTxtCharStats, int32_t nTxtCharStatsSize, int32_t nStructStride, int32_t nSrcFieldOffset, int32_t nDstFieldOffset, uint32_t nWstringSize) {
+void __fastcall CharStatsDefineWideStringClass(D2CharStatsTxt * pTxtCharStats, int32_t nTxtCharStatsSize, int32_t nStructStride, int32_t nSrcFieldOffset, int32_t nDstFieldOffset, uint32_t nWstringSize) {
     int i;
     uint16_t wszTmpBuf[512];
     uint16_t wszSrcBuf[512];
@@ -745,7 +745,7 @@ void __fastcall TXT_CharStats_DefineWideStringClass(D2CharStatsTxt * pTxtCharSta
 
 // One-time startup loader for the many small single-column code/name lookup tables in DataTbls. Always compiles compcode. If sgtDataTable.bUseTxt is set, also creates a TxtLink struct and compiles each of: playerclass, bodylocs, storepage, elemtypes, hitclass, colors, hiredesc, monmode, plrmode, monai, monplace, skillcalc, misscalc, skills, events. Each is a CODE4 or NAME_I_WORD keyed table whose compiled pointer + link are stored into the corresponding sgtDataTable.pTxt*/pTxt*Link/nTxt*Size globals. Allocates from pMemory. Pure init side-effects, no return.
 // @sourcefile .\DATATBLS\DataTbls.cpp
-static void TXT_AllocTxt_VariousSmallTables(D2PoolManagerStrc * pMemory) {
+static void sAllocTxtVariousSmallTables(D2PoolManagerStrc * pMemory) {
     int nLinesCount;
     D2BinFieldInputStrc compcode[2] = {
       {"code", FIELDTYPE_CODE4, 0, 0, &MonsterTbls::sgtDataTable.pTxtCompCodeLink},
@@ -851,7 +851,7 @@ static void TXT_AllocTxt_VariousSmallTables(D2PoolManagerStrc * pMemory) {
 
 // Shutdown teardown for the miscellaneous data tables in sgtDataTable. Always frees compcode (table + its TxtLink); then, only when bUseTxt is set, frees the remaining misc txt tables and their TxtLinks: playerclass, bodylocs, storepage, elemtypes, hitclass, colors, hiredesc, monmode, plrmode, monai, monplace, skillcalc, misscalc, skillsheader, events. The base-pointer fixup before FreeServerMemory differs by table (-1 or -2 element offset) and the source-line code passed to the allocator depends on whether gpaMiscTxtTables is set (aggregate vs individual allocation), mirroring how each was allocated.
 // @sourcefile .\DATATBLS\DataTbls.cpp
-void __stdcall DATATBLS_FreeMiscTxtTables() {
+void __stdcall FreeMiscTxtTables() {
     D2PlayerClassTxt* pMemoryToFree_00;
     D2BodyLocsTxt* pMemoryToFree_01;
     D2StorePageTxt* pMemoryToFree_02;
@@ -1082,8 +1082,8 @@ void __stdcall DATATBLS_FreeMiscTxtTables() {
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtEventsLink);
 }
 
-// Builds the D2BinFieldInputStrc schema for charstats.txt (per-class base stats and starting gear) and compiles it via DataTbls::CompileTxt into sgtDataTable.pTxtCharStats. Schema covers base str/dex/vit/int/stamina/hpadd, per-level and per-attribute growth (Life/Mana/StaminaPerLevel, LifePerVitality, ManaPerMagic, etc.), block/to-hit/walk-run velocity, StrAllSkills/SkillTab/ClassOnly string keys (FIELDTYPE_KEY_WORD via DATATBLS_LookupStringId), 10 class skills (linked to pTxtSkillsLink), 10 starting item body-loc slots (linked to pTxtBodyLocsLink) plus item/count columns. Record stride 0xc4. Then calls TXT_CharStats_DefineWideStringClass to register the class-name wide strings.
-void __stdcall TXT_AllocTxt_charstats(D2PoolManagerStrc * pMemory) {
+// Builds the D2BinFieldInputStrc schema for charstats.txt (per-class base stats and starting gear) and compiles it via DataTbls::CompileTxt into sgtDataTable.pTxtCharStats. Schema covers base str/dex/vit/int/stamina/hpadd, per-level and per-attribute growth (Life/Mana/StaminaPerLevel, LifePerVitality, ManaPerMagic, etc.), block/to-hit/walk-run velocity, StrAllSkills/SkillTab/ClassOnly string keys (FIELDTYPE_KEY_WORD via FindStringId), 10 class skills (linked to pTxtSkillsLink), 10 starting item body-loc slots (linked to pTxtBodyLocsLink) plus item/count columns. Record stride 0xc4. Then calls CharStatsDefineWideStringClass to register the class-name wide strings.
+void __stdcall AllocTxtCharstats(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc charstats[72] = {
       {"class", FIELDTYPE_ASCII, 0xf, 0x20, 0},
       {"str", FIELDTYPE_CHAR, 0, 0x30, 0},
@@ -1109,11 +1109,11 @@ void __stdcall TXT_AllocTxt_charstats(D2PoolManagerStrc * pMemory) {
       {"ManaPerMagic", FIELDTYPE_CHAR, 0, 0x48, 0},
       {"BlockFactor", FIELDTYPE_CHAR, 0, 0x49, 0},
       {"basewclass", FIELDTYPE_RAW4, 0, 0x4c, 0},
-      {"StrAllSkills", FIELDTYPE_KEY_WORD, 0, 0x52, (void*)DATATBLS_LookupStringId},
-      {"StrSkillTab1", FIELDTYPE_KEY_WORD, 0, 0x54, (void*)DATATBLS_LookupStringId},
-      {"StrSkillTab2", FIELDTYPE_KEY_WORD, 0, 0x56, (void*)DATATBLS_LookupStringId},
-      {"StrSkillTab3", FIELDTYPE_KEY_WORD, 0, 0x58, (void*)DATATBLS_LookupStringId},
-      {"StrClassOnly", FIELDTYPE_KEY_WORD, 0, 0x5a, (void*)DATATBLS_LookupStringId},
+      {"StrAllSkills", FIELDTYPE_KEY_WORD, 0, 0x52, (void*)FindStringId},
+      {"StrSkillTab1", FIELDTYPE_KEY_WORD, 0, 0x54, (void*)FindStringId},
+      {"StrSkillTab2", FIELDTYPE_KEY_WORD, 0, 0x56, (void*)FindStringId},
+      {"StrSkillTab3", FIELDTYPE_KEY_WORD, 0, 0x58, (void*)FindStringId},
+      {"StrClassOnly", FIELDTYPE_KEY_WORD, 0, 0x5a, (void*)FindStringId},
       {"StartSkill", FIELDTYPE_NAME_SHORT, 0, 0xac, &MonsterTbls::sgtDataTable.pTxtSkillsLink},
       {"Skill 1", FIELDTYPE_NAME_SHORT, 0, 0xae, &MonsterTbls::sgtDataTable.pTxtSkillsLink},
       {"Skill 2", FIELDTYPE_NAME_SHORT, 0, 0xb0, &MonsterTbls::sgtDataTable.pTxtSkillsLink},
@@ -1159,11 +1159,11 @@ void __stdcall TXT_AllocTxt_charstats(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     MonsterTbls::sgtDataTable.pTxtCharStats = (D2CharStatsTxt*)CompileTxt(pMemory, "charstats", charstats, &MonsterTbls::sgtDataTable.nTxtCharStatsSize, 0xc4);
-    TXT_CharStats_DefineWideStringClass(MonsterTbls::sgtDataTable.pTxtCharStats, MonsterTbls::sgtDataTable.nTxtCharStatsSize, 0xc4, 0x20, 0, 0x10);
+    CharStatsDefineWideStringClass(MonsterTbls::sgtDataTable.pTxtCharStats, MonsterTbls::sgtDataTable.nTxtCharStatsSize, 0xc4, 0x20, 0, 0x10);
 }
 
 // Defines and compiles the experience.txt binary field descriptor table. Registers 8 INT fields (one per player class: Amazon through Assassin) plus an ExpRatio field at consecutive 4-byte offsets, then calls CompileTxt to parse experience.txt into sgtDataTable.pTxtExperience using the provided memory pool.
-void __stdcall TXT_AllocTxt_experience(D2PoolManagerStrc * pMemory) {
+void __stdcall AllocTxtExperience(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc experience[9] = {
       {"Amazon", FIELDTYPE_INT, 0, 0, 0},
       {"Sorceress", FIELDTYPE_INT, 0, 4, 0},
@@ -1178,7 +1178,7 @@ void __stdcall TXT_AllocTxt_experience(D2PoolManagerStrc * pMemory) {
     MonsterTbls::sgtDataTable.pTxtExperience = (D2ExperienceTxt*)CompileTxt(pMemory, "experience", experience, nullptr, 0x20);
 }
 
-DWORD __stdcall TXT_Experience_GetExpRatio(int32_t nLevel) {
+DWORD __stdcall ExperienceGetExpRatio(int32_t nLevel) {
     if (!MonsterTbls::sgtDataTable.pTxtExperience) {
       return 0;
     }
@@ -1193,7 +1193,7 @@ DWORD __stdcall TXT_Experience_GetExpRatio(int32_t nLevel) {
 }
 
 // @sourcefile .\DATATBLS\DataTbls.cpp
-void __fastcall TXT_SaveTableToBinFile(D2PoolManagerStrc * pMemory, char * szTableName, D2ArchiveStrc * * ppInput, int * pSize2, int * pSize1) {
+void __fastcall SaveTableToBinFile(D2PoolManagerStrc * pMemory, char * szTableName, D2ArchiveStrc * * ppInput, int * pSize2, int * pSize1) {
     FILE* pFile;
     uint32_t nLoadedSize;
     char szFilePath[260];
@@ -1208,7 +1208,7 @@ void __fastcall TXT_SaveTableToBinFile(D2PoolManagerStrc * pMemory, char * szTab
       D2_FREE_POOL_AT(nullptr, *ppInput, ".\\DATATBLS\\DataTbls.cpp", 0x275);
     }
 
-    void* pLoadedArchive = ARCHIVE_LoadDataTables(pMemory, szTableName, ".bin", &nLoadedSize, ".\\DATATBLS\\DataTbls.cpp", 0x27a);
+    void* pLoadedArchive = ArchiveLoadDataTables(pMemory, szTableName, ".bin", &nLoadedSize, ".\\DATATBLS\\DataTbls.cpp", 0x27a);
     *ppInput = (D2ArchiveStrc*)pLoadedArchive;
     *pSize1 = nLoadedSize;
     *pSize2 = nLoadedSize;
@@ -1216,7 +1216,7 @@ void __fastcall TXT_SaveTableToBinFile(D2PoolManagerStrc * pMemory, char * szTab
 
 // Loads and compiles Skills.txt and SkillDesc.txt into the engine's runtime tables. Builds two large D2BinFieldInputStrc schemas (skills: flags, mana/level reqs, damage, elemental, calc/srvprgfunc string-linker columns, state and reqskill cross-links; skilldesc) and compiles both into sgtDataTable (pTxtSkills/nTxtSkillsCount, pTxtSkillDesc/nTxtSkillDescSize, their txt-links, nPassiveSkillsCount). Also derives per-class skill index tables (pSkillsPerClassStrc, pPassiveSkillsPerClassStrc, pSkillsPerClassCounter, nSkillCountMaxPerClass) and cross-references pets (pTxtPetType.nSkillId). Caches skillscode/skilldesccode bins. Must run after pTxtPetType is loaded; halts via ErrorManager on count overflow. Skill record stride 0x23c. __stdcall(pMemory).
 // @sourcefile .\DATATBLS\DataTbls.cpp
-void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
+void __stdcall AllocTxtSkillSkilldesc(D2PoolManagerStrc * pMemory) {
     D2TxtLinkStrc* pRangeLink = 0;
     D2TxtLinkStrc* pMonStatsLink = 0;
     D2TxtLinkStrc* pSkillDescLink = 0;
@@ -1233,112 +1233,112 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
       {"ListRow", FIELDTYPE_CHAR, 0, 5, 0},
       {"ListPool", FIELDTYPE_CHAR, 0, 6, 0},
       {"iconcel", FIELDTYPE_CHAR, 0, 7, 0},
-      {"str name", FIELDTYPE_KEY_WORD, 0, 8, (void*)DATATBLS_LookupStringId},
-      {"str short", FIELDTYPE_KEY_WORD, 0, 10, (void*)DATATBLS_LookupStringId},
-      {"str long", FIELDTYPE_KEY_WORD, 0, 0xc, (void*)DATATBLS_LookupStringId},
-      {"str alt", FIELDTYPE_KEY_WORD, 0, 0xe, (void*)DATATBLS_LookupStringId},
-      {"str mana", FIELDTYPE_KEY_WORD, 0, 0x10, (void*)DATATBLS_LookupStringId},
+      {"str name", FIELDTYPE_KEY_WORD, 0, 8, (void*)FindStringId},
+      {"str short", FIELDTYPE_KEY_WORD, 0, 10, (void*)FindStringId},
+      {"str long", FIELDTYPE_KEY_WORD, 0, 0xc, (void*)FindStringId},
+      {"str alt", FIELDTYPE_KEY_WORD, 0, 0xe, (void*)FindStringId},
+      {"str mana", FIELDTYPE_KEY_WORD, 0, 0x10, (void*)FindStringId},
       {"descdam", FIELDTYPE_SHORT, 0, 0x12, 0},
       {"descatt", FIELDTYPE_SHORT, 0, 0x14, 0},
-      {"ddam calc1", FIELDTYPE_LINKER_INT, 0, 0x18, (void*)DATATBLS_CompileSkillDescCode},
-      {"ddam calc2", FIELDTYPE_LINKER_INT, 0, 0x1c, (void*)DATATBLS_CompileSkillDescCode},
+      {"ddam calc1", FIELDTYPE_LINKER_INT, 0, 0x18, (void*)CompileSkillDescCode},
+      {"ddam calc2", FIELDTYPE_LINKER_INT, 0, 0x1c, (void*)CompileSkillDescCode},
       {"p1dmelem", FIELDTYPE_CODE_CHAR, 0, 0x20, &MonsterTbls::sgtDataTable.pTxtElemTypesLink},
-      {"p1dmmin", FIELDTYPE_LINKER_INT, 0, 0x24, (void*)DATATBLS_CompileSkillDescCode},
-      {"p1dmmax", FIELDTYPE_LINKER_INT, 0, 0x30, (void*)DATATBLS_CompileSkillDescCode},
+      {"p1dmmin", FIELDTYPE_LINKER_INT, 0, 0x24, (void*)CompileSkillDescCode},
+      {"p1dmmax", FIELDTYPE_LINKER_INT, 0, 0x30, (void*)CompileSkillDescCode},
       {"p2dmelem", FIELDTYPE_CODE_CHAR, 0, 0x21, &MonsterTbls::sgtDataTable.pTxtElemTypesLink},
-      {"p2dmmin", FIELDTYPE_LINKER_INT, 0, 0x28, (void*)DATATBLS_CompileSkillDescCode},
-      {"p2dmmax", FIELDTYPE_LINKER_INT, 0, 0x34, (void*)DATATBLS_CompileSkillDescCode},
+      {"p2dmmin", FIELDTYPE_LINKER_INT, 0, 0x28, (void*)CompileSkillDescCode},
+      {"p2dmmax", FIELDTYPE_LINKER_INT, 0, 0x34, (void*)CompileSkillDescCode},
       {"p3dmelem", FIELDTYPE_CODE_CHAR, 0, 0x22, &MonsterTbls::sgtDataTable.pTxtElemTypesLink},
-      {"p3dmmin", FIELDTYPE_LINKER_INT, 0, 0x2c, (void*)DATATBLS_CompileSkillDescCode},
-      {"p3dmmax", FIELDTYPE_LINKER_INT, 0, 0x38, (void*)DATATBLS_CompileSkillDescCode},
+      {"p3dmmin", FIELDTYPE_LINKER_INT, 0, 0x2c, (void*)CompileSkillDescCode},
+      {"p3dmmax", FIELDTYPE_LINKER_INT, 0, 0x38, (void*)CompileSkillDescCode},
       {"descmissile1", FIELDTYPE_NAME_SHORT, 0, 0x3c, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
       {"descmissile2", FIELDTYPE_NAME_SHORT, 0, 0x3e, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
       {"descmissile3", FIELDTYPE_NAME_SHORT, 0, 0x40, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
       {"descline1", FIELDTYPE_CHAR, 0, 0x42, 0},
-      {"desctexta1", FIELDTYPE_KEY_WORD, 0, 0x54, (void*)DATATBLS_LookupStringId},
-      {"desctextb1", FIELDTYPE_KEY_WORD, 0, 0x76, (void*)DATATBLS_LookupStringId},
-      {"desccalca1", FIELDTYPE_LINKER_INT, 0, 0x98, (void*)DATATBLS_CompileSkillDescCode},
-      {"desccalcb1", FIELDTYPE_LINKER_INT, 0, 0xdc, (void*)DATATBLS_CompileSkillDescCode},
+      {"desctexta1", FIELDTYPE_KEY_WORD, 0, 0x54, (void*)FindStringId},
+      {"desctextb1", FIELDTYPE_KEY_WORD, 0, 0x76, (void*)FindStringId},
+      {"desccalca1", FIELDTYPE_LINKER_INT, 0, 0x98, (void*)CompileSkillDescCode},
+      {"desccalcb1", FIELDTYPE_LINKER_INT, 0, 0xdc, (void*)CompileSkillDescCode},
       {"descline2", FIELDTYPE_CHAR, 0, 0x43, 0},
-      {"desctexta2", FIELDTYPE_KEY_WORD, 0, 0x56, (void*)DATATBLS_LookupStringId},
-      {"desctextb2", FIELDTYPE_KEY_WORD, 0, 0x78, (void*)DATATBLS_LookupStringId},
-      {"desccalca2", FIELDTYPE_LINKER_INT, 0, 0x9c, (void*)DATATBLS_CompileSkillDescCode},
-      {"desccalcb2", FIELDTYPE_LINKER_INT, 0, 0xe0, (void*)DATATBLS_CompileSkillDescCode},
+      {"desctexta2", FIELDTYPE_KEY_WORD, 0, 0x56, (void*)FindStringId},
+      {"desctextb2", FIELDTYPE_KEY_WORD, 0, 0x78, (void*)FindStringId},
+      {"desccalca2", FIELDTYPE_LINKER_INT, 0, 0x9c, (void*)CompileSkillDescCode},
+      {"desccalcb2", FIELDTYPE_LINKER_INT, 0, 0xe0, (void*)CompileSkillDescCode},
       {"descline3", FIELDTYPE_CHAR, 0, 0x44, 0},
-      {"desctexta3", FIELDTYPE_KEY_WORD, 0, 0x58, (void*)DATATBLS_LookupStringId},
-      {"desctextb3", FIELDTYPE_KEY_WORD, 0, 0x7a, (void*)DATATBLS_LookupStringId},
-      {"desccalca3", FIELDTYPE_LINKER_INT, 0, 0xa0, (void*)DATATBLS_CompileSkillDescCode},
-      {"desccalcb3", FIELDTYPE_LINKER_INT, 0, 0xe4, (void*)DATATBLS_CompileSkillDescCode},
+      {"desctexta3", FIELDTYPE_KEY_WORD, 0, 0x58, (void*)FindStringId},
+      {"desctextb3", FIELDTYPE_KEY_WORD, 0, 0x7a, (void*)FindStringId},
+      {"desccalca3", FIELDTYPE_LINKER_INT, 0, 0xa0, (void*)CompileSkillDescCode},
+      {"desccalcb3", FIELDTYPE_LINKER_INT, 0, 0xe4, (void*)CompileSkillDescCode},
       {"descline4", FIELDTYPE_CHAR, 0, 0x45, 0},
-      {"desctexta4", FIELDTYPE_KEY_WORD, 0, 0x5a, (void*)DATATBLS_LookupStringId},
-      {"desctextb4", FIELDTYPE_KEY_WORD, 0, 0x7c, (void*)DATATBLS_LookupStringId},
-      {"desccalca4", FIELDTYPE_LINKER_INT, 0, 0xa4, (void*)DATATBLS_CompileSkillDescCode},
-      {"desccalcb4", FIELDTYPE_LINKER_INT, 0, 0xe8, (void*)DATATBLS_CompileSkillDescCode},
+      {"desctexta4", FIELDTYPE_KEY_WORD, 0, 0x5a, (void*)FindStringId},
+      {"desctextb4", FIELDTYPE_KEY_WORD, 0, 0x7c, (void*)FindStringId},
+      {"desccalca4", FIELDTYPE_LINKER_INT, 0, 0xa4, (void*)CompileSkillDescCode},
+      {"desccalcb4", FIELDTYPE_LINKER_INT, 0, 0xe8, (void*)CompileSkillDescCode},
       {"descline5", FIELDTYPE_CHAR, 0, 0x46, 0},
-      {"desctexta5", FIELDTYPE_KEY_WORD, 0, 0x5c, (void*)DATATBLS_LookupStringId},
-      {"desctextb5", FIELDTYPE_KEY_WORD, 0, 0x7e, (void*)DATATBLS_LookupStringId},
-      {"desccalca5", FIELDTYPE_LINKER_INT, 0, 0xa8, (void*)DATATBLS_CompileSkillDescCode},
-      {"desccalcb5", FIELDTYPE_LINKER_INT, 0, 0xec, (void*)DATATBLS_CompileSkillDescCode},
+      {"desctexta5", FIELDTYPE_KEY_WORD, 0, 0x5c, (void*)FindStringId},
+      {"desctextb5", FIELDTYPE_KEY_WORD, 0, 0x7e, (void*)FindStringId},
+      {"desccalca5", FIELDTYPE_LINKER_INT, 0, 0xa8, (void*)CompileSkillDescCode},
+      {"desccalcb5", FIELDTYPE_LINKER_INT, 0, 0xec, (void*)CompileSkillDescCode},
       {"descline6", FIELDTYPE_CHAR, 0, 0x47, 0},
-      {"desctexta6", FIELDTYPE_KEY_WORD, 0, 0x5e, (void*)DATATBLS_LookupStringId},
-      {"desctextb6", FIELDTYPE_KEY_WORD, 0, 0x80, (void*)DATATBLS_LookupStringId},
-      {"desccalca6", FIELDTYPE_LINKER_INT, 0, 0xac, (void*)DATATBLS_CompileSkillDescCode},
-      {"desccalcb6", FIELDTYPE_LINKER_INT, 0, 0xf0, (void*)DATATBLS_CompileSkillDescCode},
+      {"desctexta6", FIELDTYPE_KEY_WORD, 0, 0x5e, (void*)FindStringId},
+      {"desctextb6", FIELDTYPE_KEY_WORD, 0, 0x80, (void*)FindStringId},
+      {"desccalca6", FIELDTYPE_LINKER_INT, 0, 0xac, (void*)CompileSkillDescCode},
+      {"desccalcb6", FIELDTYPE_LINKER_INT, 0, 0xf0, (void*)CompileSkillDescCode},
       {"dsc2line1", FIELDTYPE_CHAR, 0, 0x48, 0},
-      {"dsc2texta1", FIELDTYPE_KEY_WORD, 0, 0x60, (void*)DATATBLS_LookupStringId},
-      {"dsc2textb1", FIELDTYPE_KEY_WORD, 0, 0x82, (void*)DATATBLS_LookupStringId},
-      {"dsc2calca1", FIELDTYPE_LINKER_INT, 0, 0xb0, (void*)DATATBLS_CompileSkillDescCode},
-      {"dsc2calcb1", FIELDTYPE_LINKER_INT, 0, 0xf4, (void*)DATATBLS_CompileSkillDescCode},
+      {"dsc2texta1", FIELDTYPE_KEY_WORD, 0, 0x60, (void*)FindStringId},
+      {"dsc2textb1", FIELDTYPE_KEY_WORD, 0, 0x82, (void*)FindStringId},
+      {"dsc2calca1", FIELDTYPE_LINKER_INT, 0, 0xb0, (void*)CompileSkillDescCode},
+      {"dsc2calcb1", FIELDTYPE_LINKER_INT, 0, 0xf4, (void*)CompileSkillDescCode},
       {"dsc2line2", FIELDTYPE_CHAR, 0, 0x49, 0},
-      {"dsc2texta2", FIELDTYPE_KEY_WORD, 0, 0x62, (void*)DATATBLS_LookupStringId},
-      {"dsc2textb2", FIELDTYPE_KEY_WORD, 0, 0x84, (void*)DATATBLS_LookupStringId},
-      {"dsc2calca2", FIELDTYPE_LINKER_INT, 0, 0xb4, (void*)DATATBLS_CompileSkillDescCode},
-      {"dsc2calcb2", FIELDTYPE_LINKER_INT, 0, 0xf8, (void*)DATATBLS_CompileSkillDescCode},
+      {"dsc2texta2", FIELDTYPE_KEY_WORD, 0, 0x62, (void*)FindStringId},
+      {"dsc2textb2", FIELDTYPE_KEY_WORD, 0, 0x84, (void*)FindStringId},
+      {"dsc2calca2", FIELDTYPE_LINKER_INT, 0, 0xb4, (void*)CompileSkillDescCode},
+      {"dsc2calcb2", FIELDTYPE_LINKER_INT, 0, 0xf8, (void*)CompileSkillDescCode},
       {"dsc2line3", FIELDTYPE_CHAR, 0, 0x4a, 0},
-      {"dsc2texta3", FIELDTYPE_KEY_WORD, 0, 100, (void*)DATATBLS_LookupStringId},
-      {"dsc2textb3", FIELDTYPE_KEY_WORD, 0, 0x86, (void*)DATATBLS_LookupStringId},
-      {"dsc2calca3", FIELDTYPE_LINKER_INT, 0, 0xb8, (void*)DATATBLS_CompileSkillDescCode},
-      {"dsc2calcb3", FIELDTYPE_LINKER_INT, 0, 0xfc, (void*)DATATBLS_CompileSkillDescCode},
+      {"dsc2texta3", FIELDTYPE_KEY_WORD, 0, 100, (void*)FindStringId},
+      {"dsc2textb3", FIELDTYPE_KEY_WORD, 0, 0x86, (void*)FindStringId},
+      {"dsc2calca3", FIELDTYPE_LINKER_INT, 0, 0xb8, (void*)CompileSkillDescCode},
+      {"dsc2calcb3", FIELDTYPE_LINKER_INT, 0, 0xfc, (void*)CompileSkillDescCode},
       {"dsc2line4", FIELDTYPE_CHAR, 0, 0x4b, 0},
-      {"dsc2texta4", FIELDTYPE_KEY_WORD, 0, 0x66, (void*)DATATBLS_LookupStringId},
-      {"dsc2textb4", FIELDTYPE_KEY_WORD, 0, 0x88, (void*)DATATBLS_LookupStringId},
-      {"dsc2calca4", FIELDTYPE_LINKER_INT, 0, 0xbc, (void*)DATATBLS_CompileSkillDescCode},
-      {"dsc2calcb4", FIELDTYPE_LINKER_INT, 0, 0x100, (void*)DATATBLS_CompileSkillDescCode},
+      {"dsc2texta4", FIELDTYPE_KEY_WORD, 0, 0x66, (void*)FindStringId},
+      {"dsc2textb4", FIELDTYPE_KEY_WORD, 0, 0x88, (void*)FindStringId},
+      {"dsc2calca4", FIELDTYPE_LINKER_INT, 0, 0xbc, (void*)CompileSkillDescCode},
+      {"dsc2calcb4", FIELDTYPE_LINKER_INT, 0, 0x100, (void*)CompileSkillDescCode},
       {"dsc3line1", FIELDTYPE_CHAR, 0, 0x4c, 0},
-      {"dsc3texta1", FIELDTYPE_KEY_WORD, 0, 0x68, (void*)DATATBLS_LookupStringId},
-      {"dsc3textb1", FIELDTYPE_KEY_WORD, 0, 0x8a, (void*)DATATBLS_LookupStringId},
-      {"dsc3calca1", FIELDTYPE_LINKER_INT, 0, 0xc0, (void*)DATATBLS_CompileSkillDescCode},
-      {"dsc3calcb1", FIELDTYPE_LINKER_INT, 0, 0x104, (void*)DATATBLS_CompileSkillDescCode},
+      {"dsc3texta1", FIELDTYPE_KEY_WORD, 0, 0x68, (void*)FindStringId},
+      {"dsc3textb1", FIELDTYPE_KEY_WORD, 0, 0x8a, (void*)FindStringId},
+      {"dsc3calca1", FIELDTYPE_LINKER_INT, 0, 0xc0, (void*)CompileSkillDescCode},
+      {"dsc3calcb1", FIELDTYPE_LINKER_INT, 0, 0x104, (void*)CompileSkillDescCode},
       {"dsc3line2", FIELDTYPE_CHAR, 0, 0x4d, 0},
-      {"dsc3texta2", FIELDTYPE_KEY_WORD, 0, 0x6a, (void*)DATATBLS_LookupStringId},
-      {"dsc3textb2", FIELDTYPE_KEY_WORD, 0, 0x8c, (void*)DATATBLS_LookupStringId},
-      {"dsc3calca2", FIELDTYPE_LINKER_INT, 0, 0xc4, (void*)DATATBLS_CompileSkillDescCode},
-      {"dsc3calcb2", FIELDTYPE_LINKER_INT, 0, 0x108, (void*)DATATBLS_CompileSkillDescCode},
+      {"dsc3texta2", FIELDTYPE_KEY_WORD, 0, 0x6a, (void*)FindStringId},
+      {"dsc3textb2", FIELDTYPE_KEY_WORD, 0, 0x8c, (void*)FindStringId},
+      {"dsc3calca2", FIELDTYPE_LINKER_INT, 0, 0xc4, (void*)CompileSkillDescCode},
+      {"dsc3calcb2", FIELDTYPE_LINKER_INT, 0, 0x108, (void*)CompileSkillDescCode},
       {"dsc3line3", FIELDTYPE_CHAR, 0, 0x4e, 0},
-      {"dsc3texta3", FIELDTYPE_KEY_WORD, 0, 0x6c, (void*)DATATBLS_LookupStringId},
-      {"dsc3textb3", FIELDTYPE_KEY_WORD, 0, 0x8e, (void*)DATATBLS_LookupStringId},
-      {"dsc3calca3", FIELDTYPE_LINKER_INT, 0, 200, (void*)DATATBLS_CompileSkillDescCode},
-      {"dsc3calcb3", FIELDTYPE_LINKER_INT, 0, 0x10c, (void*)DATATBLS_CompileSkillDescCode},
+      {"dsc3texta3", FIELDTYPE_KEY_WORD, 0, 0x6c, (void*)FindStringId},
+      {"dsc3textb3", FIELDTYPE_KEY_WORD, 0, 0x8e, (void*)FindStringId},
+      {"dsc3calca3", FIELDTYPE_LINKER_INT, 0, 200, (void*)CompileSkillDescCode},
+      {"dsc3calcb3", FIELDTYPE_LINKER_INT, 0, 0x10c, (void*)CompileSkillDescCode},
       {"dsc3line4", FIELDTYPE_CHAR, 0, 0x4f, 0},
-      {"dsc3texta4", FIELDTYPE_KEY_WORD, 0, 0x6e, (void*)DATATBLS_LookupStringId},
-      {"dsc3textb4", FIELDTYPE_KEY_WORD, 0, 0x90, (void*)DATATBLS_LookupStringId},
-      {"dsc3calca4", FIELDTYPE_LINKER_INT, 0, 0xcc, (void*)DATATBLS_CompileSkillDescCode},
-      {"dsc3calcb4", FIELDTYPE_LINKER_INT, 0, 0x110, (void*)DATATBLS_CompileSkillDescCode},
+      {"dsc3texta4", FIELDTYPE_KEY_WORD, 0, 0x6e, (void*)FindStringId},
+      {"dsc3textb4", FIELDTYPE_KEY_WORD, 0, 0x90, (void*)FindStringId},
+      {"dsc3calca4", FIELDTYPE_LINKER_INT, 0, 0xcc, (void*)CompileSkillDescCode},
+      {"dsc3calcb4", FIELDTYPE_LINKER_INT, 0, 0x110, (void*)CompileSkillDescCode},
       {"dsc3line5", FIELDTYPE_CHAR, 0, 0x50, 0},
-      {"dsc3texta5", FIELDTYPE_KEY_WORD, 0, 0x70, (void*)DATATBLS_LookupStringId},
-      {"dsc3textb5", FIELDTYPE_KEY_WORD, 0, 0x92, (void*)DATATBLS_LookupStringId},
-      {"dsc3calca5", FIELDTYPE_LINKER_INT, 0, 0xd0, (void*)DATATBLS_CompileSkillDescCode},
-      {"dsc3calcb5", FIELDTYPE_LINKER_INT, 0, 0x114, (void*)DATATBLS_CompileSkillDescCode},
+      {"dsc3texta5", FIELDTYPE_KEY_WORD, 0, 0x70, (void*)FindStringId},
+      {"dsc3textb5", FIELDTYPE_KEY_WORD, 0, 0x92, (void*)FindStringId},
+      {"dsc3calca5", FIELDTYPE_LINKER_INT, 0, 0xd0, (void*)CompileSkillDescCode},
+      {"dsc3calcb5", FIELDTYPE_LINKER_INT, 0, 0x114, (void*)CompileSkillDescCode},
       {"dsc3line6", FIELDTYPE_CHAR, 0, 0x51, 0},
-      {"dsc3texta6", FIELDTYPE_KEY_WORD, 0, 0x72, (void*)DATATBLS_LookupStringId},
-      {"dsc3textb6", FIELDTYPE_KEY_WORD, 0, 0x94, (void*)DATATBLS_LookupStringId},
-      {"dsc3calca6", FIELDTYPE_LINKER_INT, 0, 0xd4, (void*)DATATBLS_CompileSkillDescCode},
-      {"dsc3calcb6", FIELDTYPE_LINKER_INT, 0, 0x118, (void*)DATATBLS_CompileSkillDescCode},
+      {"dsc3texta6", FIELDTYPE_KEY_WORD, 0, 0x72, (void*)FindStringId},
+      {"dsc3textb6", FIELDTYPE_KEY_WORD, 0, 0x94, (void*)FindStringId},
+      {"dsc3calca6", FIELDTYPE_LINKER_INT, 0, 0xd4, (void*)CompileSkillDescCode},
+      {"dsc3calcb6", FIELDTYPE_LINKER_INT, 0, 0x118, (void*)CompileSkillDescCode},
       {"dsc3line7", FIELDTYPE_CHAR, 0, 0x52, 0},
-      {"dsc3texta7", FIELDTYPE_KEY_WORD, 0, 0x74, (void*)DATATBLS_LookupStringId},
-      {"dsc3textb7", FIELDTYPE_KEY_WORD, 0, 0x96, (void*)DATATBLS_LookupStringId},
-      {"dsc3calca7", FIELDTYPE_LINKER_INT, 0, 0xd8, (void*)DATATBLS_CompileSkillDescCode},
-      {"dsc3calcb7", FIELDTYPE_LINKER_INT, 0, 0x11c, (void*)DATATBLS_CompileSkillDescCode},
+      {"dsc3texta7", FIELDTYPE_KEY_WORD, 0, 0x74, (void*)FindStringId},
+      {"dsc3textb7", FIELDTYPE_KEY_WORD, 0, 0x96, (void*)FindStringId},
+      {"dsc3calca7", FIELDTYPE_LINKER_INT, 0, 0xd8, (void*)CompileSkillDescCode},
+      {"dsc3calcb7", FIELDTYPE_LINKER_INT, 0, 0x11c, (void*)CompileSkillDescCode},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     D2BinFieldInputStrc skills[239] = {
@@ -1350,9 +1350,9 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
       {"srvprgfunc1", FIELDTYPE_SHORT, 0, 0x30, 0},
       {"srvprgfunc2", FIELDTYPE_SHORT, 0, 0x32, 0},
       {"srvprgfunc3", FIELDTYPE_SHORT, 0, 0x34, 0},
-      {"prgcalc1", FIELDTYPE_LINKER_INT, 0, 0x38, (void*)DATATBLS_CompileSkillCode},
-      {"prgcalc2", FIELDTYPE_LINKER_INT, 0, 0x3c, (void*)DATATBLS_CompileSkillCode},
-      {"prgcalc3", FIELDTYPE_LINKER_INT, 0, 0x40, (void*)DATATBLS_CompileSkillCode},
+      {"prgcalc1", FIELDTYPE_LINKER_INT, 0, 0x38, (void*)CompileSkillCode},
+      {"prgcalc2", FIELDTYPE_LINKER_INT, 0, 0x3c, (void*)CompileSkillCode},
+      {"prgcalc3", FIELDTYPE_LINKER_INT, 0, 0x40, (void*)CompileSkillCode},
       {"prgdam", FIELDTYPE_CHAR, 0, 0x44, 0},
       {"srvmissile", FIELDTYPE_NAME_SHORT, 0, 0x46, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
       {"srvmissilea", FIELDTYPE_NAME_SHORT, 0, 0x48, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
@@ -1365,20 +1365,20 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
       {"aurafilter", FIELDTYPE_INT, 0, 0x50, 0},
       {"aurastate", FIELDTYPE_NAME_SHORT, 0, 0x80, &MonsterTbls::sgtDataTable.pTxtStatesLink},
       {"auratargetstate", FIELDTYPE_NAME_SHORT, 0, 0x82, &MonsterTbls::sgtDataTable.pTxtStatesLink},
-      {"auralencalc", FIELDTYPE_LINKER_INT, 0, 0x60, (void*)DATATBLS_CompileSkillCode},
-      {"aurarangecalc", FIELDTYPE_LINKER_INT, 0, 100, (void*)DATATBLS_CompileSkillCode},
+      {"auralencalc", FIELDTYPE_LINKER_INT, 0, 0x60, (void*)CompileSkillCode},
+      {"aurarangecalc", FIELDTYPE_LINKER_INT, 0, 100, (void*)CompileSkillCode},
       {"aurastat1", FIELDTYPE_NAME_SHORT, 0, 0x54, &MonsterTbls::sgtDataTable.pTxtItemStatCostLink},
-      {"aurastatcalc1", FIELDTYPE_LINKER_INT, 0, 0x68, (void*)DATATBLS_CompileSkillCode},
+      {"aurastatcalc1", FIELDTYPE_LINKER_INT, 0, 0x68, (void*)CompileSkillCode},
       {"aurastat2", FIELDTYPE_NAME_SHORT, 0, 0x56, &MonsterTbls::sgtDataTable.pTxtItemStatCostLink},
-      {"aurastatcalc2", FIELDTYPE_LINKER_INT, 0, 0x6c, (void*)DATATBLS_CompileSkillCode},
+      {"aurastatcalc2", FIELDTYPE_LINKER_INT, 0, 0x6c, (void*)CompileSkillCode},
       {"aurastat3", FIELDTYPE_NAME_SHORT, 0, 0x58, &MonsterTbls::sgtDataTable.pTxtItemStatCostLink},
-      {"aurastatcalc3", FIELDTYPE_LINKER_INT, 0, 0x70, (void*)DATATBLS_CompileSkillCode},
+      {"aurastatcalc3", FIELDTYPE_LINKER_INT, 0, 0x70, (void*)CompileSkillCode},
       {"aurastat4", FIELDTYPE_NAME_SHORT, 0, 0x5a, &MonsterTbls::sgtDataTable.pTxtItemStatCostLink},
-      {"aurastatcalc4", FIELDTYPE_LINKER_INT, 0, 0x74, (void*)DATATBLS_CompileSkillCode},
+      {"aurastatcalc4", FIELDTYPE_LINKER_INT, 0, 0x74, (void*)CompileSkillCode},
       {"aurastat5", FIELDTYPE_NAME_SHORT, 0, 0x5c, &MonsterTbls::sgtDataTable.pTxtItemStatCostLink},
-      {"aurastatcalc5", FIELDTYPE_LINKER_INT, 0, 0x78, (void*)DATATBLS_CompileSkillCode},
+      {"aurastatcalc5", FIELDTYPE_LINKER_INT, 0, 0x78, (void*)CompileSkillCode},
       {"aurastat6", FIELDTYPE_NAME_SHORT, 0, 0x5e, &MonsterTbls::sgtDataTable.pTxtItemStatCostLink},
-      {"aurastatcalc6", FIELDTYPE_LINKER_INT, 0, 0x7c, (void*)DATATBLS_CompileSkillCode},
+      {"aurastatcalc6", FIELDTYPE_LINKER_INT, 0, 0x7c, (void*)CompileSkillCode},
       {"auraevent1", FIELDTYPE_NAME_SHORT, 0, 0x84, &MonsterTbls::sgtDataTable.pTxtEventsLink},
       {"auraeventfunc1", FIELDTYPE_SHORT, 0, 0x8a, 0},
       {"auraevent2", FIELDTYPE_NAME_SHORT, 0, 0x86, &MonsterTbls::sgtDataTable.pTxtEventsLink},
@@ -1390,31 +1390,31 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
       {"passivestate", FIELDTYPE_NAME_SHORT, 0, 0x94, &MonsterTbls::sgtDataTable.pTxtStatesLink},
       {"passiveitype", FIELDTYPE_CODE_SHORT, 0, 0x96, &MonsterTbls::sgtDataTable.pTxtItemTypesLink},
       {"passivestat1", FIELDTYPE_NAME_SHORT, 0, 0x98, &MonsterTbls::sgtDataTable.pTxtItemStatCostLink},
-      {"passivecalc1", FIELDTYPE_LINKER_INT, 0, 0xa4, (void*)DATATBLS_CompileSkillCode},
+      {"passivecalc1", FIELDTYPE_LINKER_INT, 0, 0xa4, (void*)CompileSkillCode},
       {"passivestat2", FIELDTYPE_NAME_SHORT, 0, 0x9a, &MonsterTbls::sgtDataTable.pTxtItemStatCostLink},
-      {"passivecalc2", FIELDTYPE_LINKER_INT, 0, 0xa8, (void*)DATATBLS_CompileSkillCode},
+      {"passivecalc2", FIELDTYPE_LINKER_INT, 0, 0xa8, (void*)CompileSkillCode},
       {"passivestat3", FIELDTYPE_NAME_SHORT, 0, 0x9c, &MonsterTbls::sgtDataTable.pTxtItemStatCostLink},
-      {"passivecalc3", FIELDTYPE_LINKER_INT, 0, 0xac, (void*)DATATBLS_CompileSkillCode},
+      {"passivecalc3", FIELDTYPE_LINKER_INT, 0, 0xac, (void*)CompileSkillCode},
       {"passivestat4", FIELDTYPE_NAME_SHORT, 0, 0x9e, &MonsterTbls::sgtDataTable.pTxtItemStatCostLink},
-      {"passivecalc4", FIELDTYPE_LINKER_INT, 0, 0xb0, (void*)DATATBLS_CompileSkillCode},
+      {"passivecalc4", FIELDTYPE_LINKER_INT, 0, 0xb0, (void*)CompileSkillCode},
       {"passivestat5", FIELDTYPE_NAME_SHORT, 0, 0xa0, &MonsterTbls::sgtDataTable.pTxtItemStatCostLink},
-      {"passivecalc5", FIELDTYPE_LINKER_INT, 0, 0xb4, (void*)DATATBLS_CompileSkillCode},
+      {"passivecalc5", FIELDTYPE_LINKER_INT, 0, 0xb4, (void*)CompileSkillCode},
       {"passiveevent", FIELDTYPE_NAME_SHORT, 0, 0xb8, &MonsterTbls::sgtDataTable.pTxtEventsLink},
       {"passiveeventfunc", FIELDTYPE_SHORT, 0, 0xba, 0},
       {"summon", FIELDTYPE_NAME_SHORT, 0, 0xbc, &pMonStatsLink},
       {"pettype", FIELDTYPE_NAME_CHAR, 0, 0xbe, &MonsterTbls::sgtDataTable.pTxtPetTypeLink},
       {"summode", FIELDTYPE_CODE_CHAR, 0, 0xbf, &MonsterTbls::sgtDataTable.pTxtMonModeLink},
-      {"petmax", FIELDTYPE_LINKER_INT, 0, 0xc0, (void*)DATATBLS_CompileSkillCode},
+      {"petmax", FIELDTYPE_LINKER_INT, 0, 0xc0, (void*)CompileSkillCode},
       {"sumskill1", FIELDTYPE_NAME_SHORT, 0, 0xc4, &MonsterTbls::sgtDataTable.pTxtSkillsLink},
-      {"sumsk1calc", FIELDTYPE_LINKER_INT, 0, 0xd0, (void*)DATATBLS_CompileSkillCode},
+      {"sumsk1calc", FIELDTYPE_LINKER_INT, 0, 0xd0, (void*)CompileSkillCode},
       {"sumskill2", FIELDTYPE_NAME_SHORT, 0, 0xc6, &MonsterTbls::sgtDataTable.pTxtSkillsLink},
-      {"sumsk2calc", FIELDTYPE_LINKER_INT, 0, 0xd4, (void*)DATATBLS_CompileSkillCode},
+      {"sumsk2calc", FIELDTYPE_LINKER_INT, 0, 0xd4, (void*)CompileSkillCode},
       {"sumskill3", FIELDTYPE_NAME_SHORT, 0, 200, &MonsterTbls::sgtDataTable.pTxtSkillsLink},
-      {"sumsk3calc", FIELDTYPE_LINKER_INT, 0, 0xd8, (void*)DATATBLS_CompileSkillCode},
+      {"sumsk3calc", FIELDTYPE_LINKER_INT, 0, 0xd8, (void*)CompileSkillCode},
       {"sumskill4", FIELDTYPE_NAME_SHORT, 0, 0xca, &MonsterTbls::sgtDataTable.pTxtSkillsLink},
-      {"sumsk4calc", FIELDTYPE_LINKER_INT, 0, 0xdc, (void*)DATATBLS_CompileSkillCode},
+      {"sumsk4calc", FIELDTYPE_LINKER_INT, 0, 0xdc, (void*)CompileSkillCode},
       {"sumskill5", FIELDTYPE_NAME_SHORT, 0, 0xcc, &MonsterTbls::sgtDataTable.pTxtSkillsLink},
-      {"sumsk5calc", FIELDTYPE_LINKER_INT, 0, 0xe0, (void*)DATATBLS_CompileSkillCode},
+      {"sumsk5calc", FIELDTYPE_LINKER_INT, 0, 0xe0, (void*)CompileSkillCode},
       {"sumumod", FIELDTYPE_SHORT, 0, 0xe4, 0},
       {"sumoverlay", FIELDTYPE_NAME_SHORT, 0, 0xe6, &MonsterTbls::sgtDataTable.pTxtOverlayLink},
       {"cltmissile", FIELDTYPE_NAME_SHORT, 0, 0xe8, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
@@ -1442,9 +1442,9 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
       {"cltoverlayb", FIELDTYPE_NAME_SHORT, 0, 0x112, &MonsterTbls::sgtDataTable.pTxtOverlayLink},
       {"prgsound", FIELDTYPE_NAME_SHORT, 0, 0x10e, &MonsterTbls::sgtDataTable.pTxtSoundsLink},
       {"prgoverlay", FIELDTYPE_NAME_SHORT, 0, 0x10c, &MonsterTbls::sgtDataTable.pTxtOverlayLink},
-      {"cltcalc1", FIELDTYPE_LINKER_INT, 0, 0x114, (void*)DATATBLS_CompileSkillCode},
-      {"cltcalc2", FIELDTYPE_LINKER_INT, 0, 0x118, (void*)DATATBLS_CompileSkillCode},
-      {"cltcalc3", FIELDTYPE_LINKER_INT, 0, 0x11c, (void*)DATATBLS_CompileSkillCode},
+      {"cltcalc1", FIELDTYPE_LINKER_INT, 0, 0x114, (void*)CompileSkillCode},
+      {"cltcalc2", FIELDTYPE_LINKER_INT, 0, 0x118, (void*)CompileSkillCode},
+      {"cltcalc3", FIELDTYPE_LINKER_INT, 0, 0x11c, (void*)CompileSkillCode},
       {"warp", FIELDTYPE_BIT, 0x26, 4, 0},
       {"anim", FIELDTYPE_CODE_CHAR, 0, 0x10, &MonsterTbls::sgtDataTable.pTxtPlrModeLink},
       {"seqtrans", FIELDTYPE_CODE_CHAR, 0, 0x12, &MonsterTbls::sgtDataTable.pTxtPlrModeLink},
@@ -1475,7 +1475,7 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
       {"passive", FIELDTYPE_BIT, 4, 4, 0},
       {"aura", FIELDTYPE_BIT, 5, 4, 0},
       {"periodic", FIELDTYPE_BIT, 6, 4, 0},
-      {"perdelay", FIELDTYPE_LINKER_INT, 0, 0x128, (void*)DATATBLS_CompileSkillCode},
+      {"perdelay", FIELDTYPE_LINKER_INT, 0, 0x128, (void*)CompileSkillCode},
       {"general", FIELDTYPE_BIT, 0x23, 4, 0},
       {"scroll", FIELDTYPE_BIT, 0x24, 4, 0},
       {"ItemEffect", FIELDTYPE_SHORT, 0, 0x16a, 0},
@@ -1507,7 +1507,7 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
       {"interrupt", FIELDTYPE_BIT, 0x1f, 4, 0},
       {"TgtPlaceCheck", FIELDTYPE_BIT, 0x20, 4, 0},
       {"repeat", FIELDTYPE_BIT, 0xb, 4, 0},
-      {"skpoints", FIELDTYPE_LINKER_INT, 0, 0x170, (void*)DATATBLS_CompileSkillCode},
+      {"skpoints", FIELDTYPE_LINKER_INT, 0, 0x170, (void*)CompileSkillCode},
       {"reqlevel", FIELDTYPE_SHORT, 0, 0x174, 0},
       {"reqstr", FIELDTYPE_SHORT, 0, 0x176, 0},
       {"reqdex", FIELDTYPE_SHORT, 0, 0x178, 0},
@@ -1516,7 +1516,7 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
       {"reqskill1", FIELDTYPE_NAME_SHORT, 0, 0x17e, &MonsterTbls::sgtDataTable.pTxtSkillsLink},
       {"reqskill2", FIELDTYPE_NAME_SHORT, 0, 0x180, &MonsterTbls::sgtDataTable.pTxtSkillsLink},
       {"reqskill3", FIELDTYPE_NAME_SHORT, 0, 0x182, &MonsterTbls::sgtDataTable.pTxtSkillsLink},
-      {"delay", FIELDTYPE_LINKER_INT, 0, 400, (void*)DATATBLS_CompileSkillCode},
+      {"delay", FIELDTYPE_LINKER_INT, 0, 400, (void*)CompileSkillCode},
       {"usemanaondo", FIELDTYPE_BIT, 0x25, 4, 0},
       {"startmana", FIELDTYPE_SHORT, 0, 0x184, 0},
       {"minmana", FIELDTYPE_SHORT, 0, 0x186, 0},
@@ -1531,13 +1531,13 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
       {"Param6", FIELDTYPE_INT, 0, 0x15c, 0},
       {"Param7", FIELDTYPE_INT, 0, 0x160, 0},
       {"Param8", FIELDTYPE_INT, 0, 0x164, 0},
-      {"calc1", FIELDTYPE_LINKER_INT, 0, 0x138, (void*)DATATBLS_CompileSkillCode},
-      {"calc2", FIELDTYPE_LINKER_INT, 0, 0x13c, (void*)DATATBLS_CompileSkillCode},
-      {"calc3", FIELDTYPE_LINKER_INT, 0, 0x140, (void*)DATATBLS_CompileSkillCode},
-      {"calc4", FIELDTYPE_LINKER_INT, 0, 0x144, (void*)DATATBLS_CompileSkillCode},
+      {"calc1", FIELDTYPE_LINKER_INT, 0, 0x138, (void*)CompileSkillCode},
+      {"calc2", FIELDTYPE_LINKER_INT, 0, 0x13c, (void*)CompileSkillCode},
+      {"calc3", FIELDTYPE_LINKER_INT, 0, 0x140, (void*)CompileSkillCode},
+      {"calc4", FIELDTYPE_LINKER_INT, 0, 0x144, (void*)CompileSkillCode},
       {"ToHit", FIELDTYPE_INT, 0, 0x198, 0},
       {"LevToHit", FIELDTYPE_INT, 0, 0x19c, 0},
-      {"ToHitCalc", FIELDTYPE_LINKER_INT, 0, 0x1a0, (void*)DATATBLS_CompileSkillCode},
+      {"ToHitCalc", FIELDTYPE_LINKER_INT, 0, 0x1a0, (void*)CompileSkillCode},
       {"HitShift", FIELDTYPE_CHAR, 0, 0x1a4, 0},
       {"SrcDam", FIELDTYPE_CHAR, 0, 0x1a5, 0},
       {"MinDam", FIELDTYPE_INT, 0, 0x1a8, 0},
@@ -1552,7 +1552,7 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
       {"MaxLevDam3", FIELDTYPE_INT, 0, 0x1cc, 0},
       {"MaxLevDam4", FIELDTYPE_INT, 0, 0x1d0, 0},
       {"MaxLevDam5", FIELDTYPE_INT, 0, 0x1d4, 0},
-      {"DmgSymPerCalc", FIELDTYPE_LINKER_INT, 0, 0x1d8, (void*)DATATBLS_CompileSkillCode},
+      {"DmgSymPerCalc", FIELDTYPE_LINKER_INT, 0, 0x1d8, (void*)CompileSkillCode},
       {"EType", FIELDTYPE_CODE_CHAR, 0, 0x1dc, &MonsterTbls::sgtDataTable.pTxtElemTypesLink},
       {"EMin", FIELDTYPE_INT, 0, 0x1e0, 0},
       {"EMinLev1", FIELDTYPE_INT, 0, 0x1e8, 0},
@@ -1566,12 +1566,12 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
       {"EMaxLev3", FIELDTYPE_INT, 0, 0x204, 0},
       {"EMaxLev4", FIELDTYPE_INT, 0, 0x208, 0},
       {"EMaxLev5", FIELDTYPE_INT, 0, 0x20c, 0},
-      {"EDmgSymPerCalc", FIELDTYPE_LINKER_INT, 0, 0x210, (void*)DATATBLS_CompileSkillCode},
+      {"EDmgSymPerCalc", FIELDTYPE_LINKER_INT, 0, 0x210, (void*)CompileSkillCode},
       {"ELen", FIELDTYPE_INT, 0, 0x214, 0},
       {"ELevLen1", FIELDTYPE_INT, 0, 0x218, 0},
       {"ELevLen2", FIELDTYPE_INT, 0, 0x21c, 0},
       {"ELevLen3", FIELDTYPE_INT, 0, 0x220, 0},
-      {"ELenSymPerCalc", FIELDTYPE_LINKER_INT, 0, 0x224, (void*)DATATBLS_CompileSkillCode},
+      {"ELenSymPerCalc", FIELDTYPE_LINKER_INT, 0, 0x224, (void*)CompileSkillCode},
       {"restrict", FIELDTYPE_CHAR, 0, 0x228, 0},
       {"state1", FIELDTYPE_NAME_SHORT, 0, 0x22a, &MonsterTbls::sgtDataTable.pTxtStatesLink},
       {"state2", FIELDTYPE_NAME_SHORT, 0, 0x22c, &MonsterTbls::sgtDataTable.pTxtStatesLink},
@@ -1626,8 +1626,8 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
       UnloadBin(pSkillDescTable);
     }
 
-    TXT_SaveTableToBinFile(pMemory, "skillscode", (D2ArchiveStrc**)&MonsterTbls::sgtDataTable.pSkillsCode, &MonsterTbls::sgtDataTable.nSkillsCodeSize, &MonsterTbls::sgtDataTable.nSkillsCodeCapacity);
-    TXT_SaveTableToBinFile(pMemory, "skilldesccode", (D2ArchiveStrc**)&MonsterTbls::sgtDataTable.pSkillDescCode, &MonsterTbls::sgtDataTable.nSkillDescCodeSize, &MonsterTbls::sgtDataTable.nSkillDescCodeCapacity);
+    SaveTableToBinFile(pMemory, "skillscode", (D2ArchiveStrc**)&MonsterTbls::sgtDataTable.pSkillsCode, &MonsterTbls::sgtDataTable.nSkillsCodeSize, &MonsterTbls::sgtDataTable.nSkillsCodeCapacity);
+    SaveTableToBinFile(pMemory, "skilldesccode", (D2ArchiveStrc**)&MonsterTbls::sgtDataTable.pSkillDescCode, &MonsterTbls::sgtDataTable.nSkillDescCodeSize, &MonsterTbls::sgtDataTable.nSkillDescCodeCapacity);
     MonsterTbls::sgtDataTable.pSkillsPerClassCounter = D2_NEW_POOL_AT(nullptr, D2SkillsPerClassCounter, ".\\DATATBLS\\DataTbls.cpp", 0x556);
     for (int nClass = 0; nClass < 7; nClass++) {
       (&MonsterTbls::sgtDataTable.pSkillsPerClassCounter->Amazon)[nClass] = 0;
@@ -1693,13 +1693,13 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
     }
 }
 
-void __fastcall Unreferenced_00617c20(D2PoolManagerStrc * pMemPool) {
-    TXT_AllocTxt_skill_skilldesc(pMemPool);
+void __fastcall AllocTxtSkillSkilldescThunk(D2PoolManagerStrc * pMemPool) {
+    AllocTxtSkillSkilldesc(pMemPool);
 }
 
 // Frees all skills and skill-description txt table allocations from the global sgtDataTable. Releases pSkillsPerClassCounter, pSkillsPerClassStrc, pPassiveSkillsPerClassStrc, pSkillsCodeUnk1, pSkillsDescCodeUnk1, pTxtSkills (with a -1 entry offset when gpaMiscTxtTables is set), and pTxtSkillDesc. Also frees the txt link structures for skills and skill descriptions and resets all associated counts to zero.
 // @sourcefile .\DATATBLS\DataTbls.cpp
-void __stdcall DATATBLS_FreeSkillsTxtTables() {
+void __stdcall FreeSkillsTxtTables() {
     D2SkillDescTxt* pMemoryToFree_00;
     int32_t nTmp;
     if (MonsterTbls::sgtDataTable.pSkillsPerClassCounter) {
@@ -1764,7 +1764,7 @@ void __stdcall DATATBLS_FreeSkillsTxtTables() {
 }
 
 // Loads and parses difficultylevels.txt into sgtDataTable.pTxtDifficultyLevels. Builds the D2BinFieldInputStrc field-binding schema (ResistPenalty, DeathExpPenalty, Uber/UltraCodeOdds, Life/ManaStealDivisor, Monster*Divisor, *DamageBonus/Percent, StaticFieldMin, Gamble* odds, etc., each mapped to its struct offset) and calls CompileTxt (record stride 0x58) to allocate the parsed rows from the pMemory pool. Asserts exactly 3 rows (Normal/Nightmare/Hell), halting with Fog error 0x61f otherwise. Called once during data-table init.
-void __stdcall TXT_AllocTxt_difficultylevels(D2PoolManagerStrc * pMemory) {
+void __stdcall AllocTxtDifficultylevels(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc difficultylevels[23] = {
       {"ResistPenalty", FIELDTYPE_INT, 0, 0, 0},
       {"DeathExpPenalty", FIELDTYPE_INT, 0, 4, 0},
@@ -1799,9 +1799,9 @@ void __stdcall TXT_AllocTxt_difficultylevels(D2PoolManagerStrc * pMemory) {
     exit(-1);
 }
 
-// Loads and compiles states.txt into sgtDataTable.pTxtStates (record stride 0x3C). Builds the column-binding descriptor: state name (linked to the States txt-link), group, a large block of behavior bit-flags (nosend/hide/transform/aura/active/curse/curable/staydeath variants/bossinv/shatter/etc.), per-state overlays (overlay1-4/pgsv/cast/rem), linked stat/missile/skill/sounds/itemtype/itemtrans, gfx fields, and client/server event+func indices. Creates the txt-link, calls CompileTxt, and error-halts if more than 255 states. Then allocates and zero-fills the per-state bitmask data tables (pStatesDataTbls, one 32-bit-rounded bitmask block per state, 0x28 entries) via DATATBLS_BuildStatesDataBitMask, and builds the grouped state lists for flag classes 0x04/0x0B/0x10/0x05 and the item-types state-data table. __fastcall(pMemory). Side effect: populates global state data tables.
+// Loads and compiles states.txt into sgtDataTable.pTxtStates (record stride 0x3C). Builds the column-binding descriptor: state name (linked to the States txt-link), group, a large block of behavior bit-flags (nosend/hide/transform/aura/active/curse/curable/staydeath variants/bossinv/shatter/etc.), per-state overlays (overlay1-4/pgsv/cast/rem), linked stat/missile/skill/sounds/itemtype/itemtrans, gfx fields, and client/server event+func indices. Creates the txt-link, calls CompileTxt, and error-halts if more than 255 states. Then allocates and zero-fills the per-state bitmask data tables (pStatesDataTbls, one 32-bit-rounded bitmask block per state, 0x28 entries) via BuildStatesDataBitMask, and builds the grouped state lists for flag classes 0x04/0x0B/0x10/0x05 and the item-types state-data table. __fastcall(pMemory). Side effect: populates global state data tables.
 // @sourcefile .\DATATBLS\DataTbls.cpp
-void __fastcall TXT_AllocTxt_states(D2PoolManagerStrc * pMemory) {
+void __fastcall AllocTxtStates(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc states[70] = {
       {"state", FIELDTYPE_NAME_I_WORD, 0, 0, &MonsterTbls::sgtDataTable.pTxtStatesLink},
       {"group", FIELDTYPE_SHORT, 0, 0x1e, 0},
@@ -1888,19 +1888,19 @@ void __fastcall TXT_AllocTxt_states(D2PoolManagerStrc * pMemory) {
     for (int nStateIdx = 0; nStateIdx < (int)(sizeof(MonsterTbls::sgtDataTable.pSingleStateDataTbl) / sizeof(MonsterTbls::sgtDataTable.pSingleStateDataTbl[0])); nStateIdx++) {
       D2StatesDataTbls* pStateDataEntry = (D2StatesDataTbls*)((uint32_t*)MonsterTbls::sgtDataTable.pStatesDataTbls + nStateIdx * (nMaskBytes >> 2));
       MonsterTbls::sgtDataTable.pSingleStateDataTbl[nStateIdx] = pStateDataEntry;
-      DATATBLS_BuildStatesDataBitMask(pStateDataEntry, nStateIdx);
+      BuildStatesDataBitMask(pStateDataEntry, nStateIdx);
     }
 
-    DATATBLS_BuildStatesDataList(&MonsterTbls::sgtDataTable.pAllStatesDataTblFlag0x04, &MonsterTbls::sgtDataTable.nAllStatesDataTblFlag0x04Size, 4);
-    DATATBLS_BuildStatesDataList(&MonsterTbls::sgtDataTable.pAllStatesDataTblFlag0x0B, &MonsterTbls::sgtDataTable.nAllStatesDataTblFlag0x0BSize, 0xb);
-    DATATBLS_BuildStatesDataList((D2AllStatesDataTbl**)&MonsterTbls::sgtDataTable.pAllStatesDataTblFlag0x10, &MonsterTbls::sgtDataTable.nAllStatesDataTblFlag0x10Size, 0x10);
-    DATATBLS_BuildStatesDataList((D2AllStatesDataTbl**)&MonsterTbls::sgtDataTable.pAllStatesDataTblFlag0x05, &MonsterTbls::sgtDataTable.nAllStatesDataTblFlag0x05Size, 5);
-    TXT_States_AllocItemTypesStateDataTable((D2AllStatesDataTbl**)&MonsterTbls::sgtDataTable.pStatesItemTypesDataTbl, &MonsterTbls::sgtDataTable.nStatesItemTypesDataTblSize, 0x2a);
+    BuildStatesDataList(&MonsterTbls::sgtDataTable.pAllStatesDataTblFlag0x04, &MonsterTbls::sgtDataTable.nAllStatesDataTblFlag0x04Size, 4);
+    BuildStatesDataList(&MonsterTbls::sgtDataTable.pAllStatesDataTblFlag0x0B, &MonsterTbls::sgtDataTable.nAllStatesDataTblFlag0x0BSize, 0xb);
+    BuildStatesDataList((D2AllStatesDataTbl**)&MonsterTbls::sgtDataTable.pAllStatesDataTblFlag0x10, &MonsterTbls::sgtDataTable.nAllStatesDataTblFlag0x10Size, 0x10);
+    BuildStatesDataList((D2AllStatesDataTbl**)&MonsterTbls::sgtDataTable.pAllStatesDataTblFlag0x05, &MonsterTbls::sgtDataTable.nAllStatesDataTblFlag0x05Size, 5);
+    StatesAllocItemTypesStateDataTable((D2AllStatesDataTbl**)&MonsterTbls::sgtDataTable.pStatesItemTypesDataTbl, &MonsterTbls::sgtDataTable.nStatesItemTypesDataTblSize, 0x2a);
 }
 
 // Frees all states.txt-derived allocations from sgtDataTable: the D2StatesDataTbls block, four D2AllStatesDataTbl flag-indexed blocks (0x04, 0x0B, 0x10, 0x05), zeroes the single-state array, frees pTxtStates (adjusting the pointer by -1 row if gpaMiscTxtTables is set), and releases the Excel txt-link. Sets each pointer to null after freeing.
 // @sourcefile .\DATATBLS\DataTbls.cpp
-void __stdcall DATATBLS_FreeStatesTxtTables() {
+void __stdcall FreeStatesTxtTables() {
     if (MonsterTbls::sgtDataTable.pStatesDataTbls) {
       D2_FREE_POOL_AT(nullptr, MonsterTbls::sgtDataTable.pStatesDataTbls, ".\\DATATBLS\\DataTbls.cpp", 0x6e8);
       MonsterTbls::sgtDataTable.pStatesDataTbls = 0;
@@ -1939,7 +1939,7 @@ void __stdcall DATATBLS_FreeStatesTxtTables() {
 
 // DataTbls init: builds the column descriptor list for pettype.txt and compiles it into the global pet-type table. Fills a local D2BinFieldInputStrc array describing each column (pet type id, group, basemax, the warp/range/partysend/unsummon/automap/drawhp bitflags, icontype, baseicon, mclass1-4/micon1-4, name keyword) with offsets/types into D2PetTypeTxt, creates the TxtLink, then calls CompileTxt to load the file. Stores result and row count in sgtDataTable.pTxtPetType / nTxtPetTypeSize. Halts if more than 255 rows; clamps size to 0x100. Called once during table loading.
 // @sourcefile .\DATATBLS\DataTbls.cpp
-void __fastcall TXT_AllocTxt_pettype(D2PoolManagerStrc * pMemory) {
+void __fastcall AllocTxtPettype(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc aFieldDefs[21] = {
       {"pet type", FIELDTYPE_NAME_I_INT, 0, 0, &MonsterTbls::sgtDataTable.pTxtPetTypeLink},
       {"group", FIELDTYPE_SHORT, 0, 8, 0},
@@ -1960,7 +1960,7 @@ void __fastcall TXT_AllocTxt_pettype(D2PoolManagerStrc * pMemory) {
       {"micon3", FIELDTYPE_ASCII, 0x20, 0x6f, 0},
       {"mclass4", FIELDTYPE_SHORT, 0, 0xb8, 0},
       {"micon4", FIELDTYPE_ASCII, 0x20, 0x8f, 0},
-      {"name", FIELDTYPE_KEY_WORD, 0, 0xc, (void*)DATATBLS_LookupStringId},
+      {"name", FIELDTYPE_KEY_WORD, 0, 0xc, (void*)FindStringId},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     MonsterTbls::sgtDataTable.pTxtPetTypeLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x729);
@@ -1979,7 +1979,7 @@ void __fastcall TXT_AllocTxt_pettype(D2PoolManagerStrc * pMemory) {
 }
 
 // @sourcefile .\DATATBLS\DataTbls.cpp
-void __stdcall DATATBLS_FreePetTypeTxtTables() {
+void __stdcall FreePetTypeTxtTables() {
     if (MonsterTbls::sgtDataTable.pTxtPetType) {
       D2PetTypeTxt* pMemoryToFree;
       if (gbTxtAllocCountHeader) {
@@ -2000,7 +2000,7 @@ void __stdcall FreeTables() {
     D2PetTypeTxt* pMemoryToFree_00;
     D2ExperienceTxt* pMemoryToFree_01;
     int32_t nLineNum;
-    DATATBLS_FreeMiscTxtTables();
+    FreeMiscTxtTables();
     if (MonsterTbls::sgtDataTable.pTxtCharStats) {
       D2CharStatsTxt* pMemoryToFree;
       if (gbTxtAllocCountHeader) {
@@ -2014,11 +2014,11 @@ void __stdcall FreeTables() {
       }
     }
 
-    MissileTbls::MISSILETBLS_FreeTxt();
-    OverlayTbls::OVERLAYTBLS_FreeOverlayTables();
-    DATATBLS_FreeSkillsTxtTables();
-    ItemTbls::ITEMTBLS_FreeItemStatCost();
-    DATATBLS_FreeStatesTxtTables();
+    MissileTbls::FreeTxt();
+    OverlayTbls::FreeOverlayTables();
+    FreeSkillsTxtTables();
+    ItemTbls::FreeItemStatCost();
+    FreeStatesTxtTables();
     if (MonsterTbls::sgtDataTable.pTxtPetType) {
       if (gbTxtAllocCountHeader) {
         nLineNum = 0x924;
@@ -2032,20 +2032,20 @@ void __stdcall FreeTables() {
     }
 
     Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtPetTypeLink);
-    ItemTbls::TXT_FreeTxt_Items();
-    ItemTbls::ITEMTBLS_FreeProperties();
-    ItemTbls::ITEMTBLS_FreeMagicAffixes();
-    ItemTbls::ITEMTBLS_FreeRareAffixes();
-    ItemTbls::ITEMTBLS_FreeUniqueItems();
-    ItemTbls::ITEMTBLS_FreeSetsAndSetItems();
-    ItemTbls::DATATBLS_UnloadQualityItemsTxt();
-    ItemTbls::DATATBLS_UnloadLowQualityItemsTxt();
-    ItemTbls::DATATBLS_UnloadGemsTxt();
-    ItemTbls::DATATBLS_UnloadBooksTxt();
-    ItemTbls::DATATBLS_UnloadItemRatioTxt();
+    ItemTbls::FreeTxtItems();
+    ItemTbls::FreeProperties();
+    ItemTbls::FreeMagicAffixes();
+    ItemTbls::FreeRareAffixes();
+    ItemTbls::FreeUniqueItems();
+    ItemTbls::FreeSetsAndSetItems();
+    ItemTbls::UnloadQualityItemsTxt();
+    ItemTbls::UnloadLowQualityItemsTxt();
+    ItemTbls::UnloadGemsTxt();
+    ItemTbls::UnloadBooksTxt();
+    ItemTbls::UnloadItemRatioTxt();
     ItemTbls::FreeGambleTable();
-    ItemTbls::ITEMTBLS_FreeItemTypes();
-    MonsterTbls::DATATBLS_UnloadMonTypeTxt();
+    ItemTbls::FreeItemTypes();
+    MonsterTbls::UnloadMonTypeTxt();
     TokTbls::FreeTokenTables();
     if (MonsterTbls::sgtDataTable.pTxtExperience) {
       if (gbTxtAllocCountHeader) {
@@ -2059,29 +2059,29 @@ void __stdcall FreeTables() {
       }
     }
 
-    AnimTbls::ANIMDATA_FreeAnimDataRecord(MonsterTbls::sgtDataTable.pAnimTbls);
-    MonsterTbls::MONSTERTBLS_UnloadMonsterTxts();
-    LvlTbls::LVLTBLS_FreeLevelsTxt();
-    LvlTbls::LVLTBLS_FreeLevelDefsTxt();
-    LvlTbls::DATATBLS_UnloadLevelTypesTxt();
-    LvlTbls::TXT_LvlTbls_Free();
-    LvlTbls::TXT_LvlWarp_Free();
-    LvlTbls::TXT_FreeTxt_LvlMaze();
-    LvlTbls::LVLTBLS_FreeLvlTypeTileLibraries();
-    LvlTbls::TXT_FreeTxt_LvlSub();
+    AnimTbls::AnimDataFreeAnimDataRecord(MonsterTbls::sgtDataTable.pAnimTbls);
+    MonsterTbls::UnloadMonsterTxts();
+    LvlTbls::FreeLevelsTxt();
+    LvlTbls::FreeLevelDefsTxt();
+    LvlTbls::UnloadLevelTypesTxt();
+    LvlTbls::LvlTblsFree();
+    LvlTbls::LvlWarpFree();
+    LvlTbls::FreeTxtLvlMaze();
+    LvlTbls::FreeLvlTypeTileLibraries();
+    LvlTbls::FreeTxtLvlSub();
     LvlTbls::FreeAutoMapLvlTbls();
-    ObjectTbls::TXT_FreeTxt_Objects();
-    ObjectTbls::OBJECTTBLS_FreeObjGroupTxt();
-    ObjectTbls::TXT_Shrines_Free();
+    ObjectTbls::FreeTxtObjects();
+    ObjectTbls::FreeObjGroupTxt();
+    ObjectTbls::ShrinesFree();
     TokTbls::FreeInventoryTable();
-    ItemTbls::ITEMTBLS_FreeRunes();
-    FieldTbls::FIELDTBLS_FreeFieldData();
+    ItemTbls::FreeRunes();
+    FieldTbls::FreeFieldData();
     BeltsTbls::FreeBeltsTxt();
-    MonsterTbls::DATATBLS_UnloadMonItemPercentTxt();
+    MonsterTbls::UnloadMonItemPercentTxt();
     ArenaTbls::FreeArenaTxt();
-    Txt::Cube::CUBE_FreeCubeMainTable();
+    Txt::Cube::FreeCubeMainTable();
     ArenaTbls::FreeCharTemplateTxt();
-    Txt::Cube::FIELDTBLS_FreeTables_NoOp();
+    Txt::Cube::FieldTblsFreeTablesNoOp();
     if (!MonsterTbls::sgtDataTable.pTxtDifficultyLevels) {
       return;
     }
@@ -2094,67 +2094,67 @@ void __stdcall FreeTables() {
 }
 
 // Initialises all D2Common game-data text tables by sequentially calling individual TXT_AllocTxt_* loaders for every table category (items, monsters, skills, sounds, overlays, stats, levels, objects, arena, cubemod, belts, etc.). Called once at startup with the Fog memory pool; bGametypeIsOBNetHost and nZero2 gate expansion-specific level sub-tables.
-void __stdcall TXT_InitTxtFiles(D2PoolManagerStrc * pMemory, int32_t nZero2, int32_t bGametypeIsOBNetHost) {
-    TXT_AllocTxt_VariousSmallTables(pMemory);
-    ItemTbls::TXT_AllocTxt_itemtypes(pMemory);
-    MonsterTbls::TXT_AllocTxt_montype(pMemory);
-    MonsterTbls::TXT_AllocTxt_sounds(pMemory);
-    TXT_AllocTxt_pettype(pMemory);
-    OverlayTbls::TXT_AllocTxt_overlay(pMemory);
-    ItemTbls::TXT_AllocTxt_itemstatcost(pMemory);
-    ItemTbls::TXT_AllocTxt_properties(pMemory);
-    MissileTbls::TXT_AllocTxt_missiles(pMemory);
-    TXT_AllocTxt_states(pMemory);
-    TXT_AllocTxt_skill_skilldesc(pMemory);
-    TXT_AllocTxt_charstats(pMemory);
-    ArenaTbls::TXT_LoadArenaTxt(pMemory);
-    ArenaTbls::TXT_LoadCharTemplateTxt(pMemory);
-    ItemTbls::TXT_AllocTxt_items(pMemory);
-    ItemTbls::TXT_AllocTxt_MagicAffixes(pMemory);
-    ItemTbls::TXT_AllocTxt_RareAffixes(pMemory);
-    ItemTbls::TXT_AllocTxt_uniqueitems(pMemory);
-    ItemTbls::TXT_AllocTxt_setitems(pMemory);
-    ItemTbls::TXT_AllocTxt_gems(pMemory);
-    ItemTbls::TXT_AllocTxt_books(pMemory);
-    ItemTbls::TXT_AllocTxt_qualityitems(pMemory);
-    ItemTbls::TXT_AllocTxt_lowqualityitems(pMemory);
-    ItemTbls::TXT_AllocTxt_runes(pMemory);
-    ItemTbls::TXT_AllocTxt_itemratio(pMemory);
-    ItemTbls::TXT_AllocTxt_gamble(pMemory);
-    TokTbls::TXT_AllocTxt_plrmode_plrtype(pMemory);
-    TokTbls::TXT_AllocTxt_monmode(pMemory);
-    TokTbls::TXT_AllocTxt_objtype_objmode(pMemory);
-    TokTbls::TXT_AllocTxt_composit(pMemory);
-    TokTbls::TXT_AllocTxt_armtype(pMemory);
-    TXT_AllocTxt_experience(pMemory);
-    MonsterTbls::sgtDataTable.pAnimTbls = AnimTbls::TXT_AllocTxt_AnimTbls(pMemory);
-    MonsterTbls::TXT_AllocMonsterTables(pMemory);
-    LvlTbls::TXT_AllocTxt_levels(pMemory);
-    LvlTbls::TXT_AllocTxt_leveldefs(pMemory);
-    LvlTbls::TXT_AllocTxt_lvltypes(pMemory);
+void __stdcall InitTxtFiles(D2PoolManagerStrc * pMemory, int32_t nZero2, int32_t bGametypeIsOBNetHost) {
+    sAllocTxtVariousSmallTables(pMemory);
+    ItemTbls::AllocTxtItemtypes(pMemory);
+    MonsterTbls::AllocTxtMontype(pMemory);
+    MonsterTbls::AllocTxtSounds(pMemory);
+    AllocTxtPettype(pMemory);
+    OverlayTbls::AllocTxtOverlay(pMemory);
+    ItemTbls::AllocTxtItemstatcost(pMemory);
+    ItemTbls::AllocTxtProperties(pMemory);
+    MissileTbls::AllocTxtMissiles(pMemory);
+    AllocTxtStates(pMemory);
+    AllocTxtSkillSkilldesc(pMemory);
+    AllocTxtCharstats(pMemory);
+    ArenaTbls::LoadArenaTxt(pMemory);
+    ArenaTbls::LoadCharTemplateTxt(pMemory);
+    ItemTbls::AllocTxtItems(pMemory);
+    ItemTbls::AllocTxtMagicAffixes(pMemory);
+    ItemTbls::AllocTxtRareAffixes(pMemory);
+    ItemTbls::AllocTxtUniqueitems(pMemory);
+    ItemTbls::AllocTxtSetitems(pMemory);
+    ItemTbls::AllocTxtGems(pMemory);
+    ItemTbls::AllocTxtBooks(pMemory);
+    ItemTbls::AllocTxtQualityitems(pMemory);
+    ItemTbls::AllocTxtLowqualityitems(pMemory);
+    ItemTbls::AllocTxtRunes(pMemory);
+    ItemTbls::AllocTxtItemratio(pMemory);
+    ItemTbls::AllocTxtGamble(pMemory);
+    TokTbls::AllocTxtPlrmodePlrtype(pMemory);
+    TokTbls::AllocTxtMonmode(pMemory);
+    TokTbls::AllocTxtObjtypeObjmode(pMemory);
+    TokTbls::AllocTxtComposit(pMemory);
+    TokTbls::AllocTxtArmtype(pMemory);
+    AllocTxtExperience(pMemory);
+    MonsterTbls::sgtDataTable.pAnimTbls = AnimTbls::AllocTxtAnimTbls(pMemory);
+    MonsterTbls::AllocMonsterTables(pMemory);
+    LvlTbls::AllocTxtLevels(pMemory);
+    LvlTbls::AllocTxtLeveldefs(pMemory);
+    LvlTbls::AllocTxtLvltypes(pMemory);
     if (nZero2) {
-      LvlTbls::LVLTBLS_LoadLvlTypeTileLibraries(pMemory);
+      LvlTbls::LoadLvlTypeTileLibraries(pMemory);
     }
 
-    LvlTbls::TXT_AllocTxt_lvlprest(pMemory, nZero2);
-    LvlTbls::TXT_AllocTxt_lvlwarp(pMemory);
-    LvlTbls::TXT_AllocTxt_lvlmaze(pMemory);
-    LvlTbls::TXT_AllocTxt_lvlsub(pMemory, nZero2, bGametypeIsOBNetHost);
-    LvlTbls::TXT_AllocTxt_automap(pMemory);
-    ObjectTbls::TXT_AllocTxt_objects(pMemory);
-    ObjectTbls::TXT_AllocTxt_objgroup(pMemory);
-    ObjectTbls::TXT_AllocTxt_shrines(pMemory);
-    TokTbls::TXT_AllocTxt_inventory(pMemory);
-    FieldTbls::FIELDTBLS_LoadExpFieldFile(pMemory);
+    LvlTbls::AllocTxtLvlprest(pMemory, nZero2);
+    LvlTbls::AllocTxtLvlwarp(pMemory);
+    LvlTbls::AllocTxtLvlmaze(pMemory);
+    LvlTbls::AllocTxtLvlsub(pMemory, nZero2, bGametypeIsOBNetHost);
+    LvlTbls::AllocTxtAutomap(pMemory);
+    ObjectTbls::AllocTxtObjects(pMemory);
+    ObjectTbls::AllocTxtObjgroup(pMemory);
+    ObjectTbls::AllocTxtShrines(pMemory);
+    TokTbls::AllocTxtInventory(pMemory);
+    FieldTbls::LoadExpFieldFile(pMemory);
     BeltsTbls::LoadBeltsTxt(pMemory);
-    MonsterTbls::DATATBLS_LoadMonItemPercentTxt(pMemory);
-    Txt::Cube::FIELDTBLS_InitTxtFiles_NoOp(pMemory);
-    Txt::Cube::CUBE_LoadCubeMainTable(pMemory);
-    TXT_AllocTxt_difficultylevels(pMemory);
-    MonsterTbls::TXT_FreeTxt_sounds();
+    MonsterTbls::LoadMonItemPercentTxt(pMemory);
+    Txt::Cube::FieldTblsInitTxtFilesNoOp(pMemory);
+    Txt::Cube::LoadCubeMainTable(pMemory);
+    AllocTxtDifficultylevels(pMemory);
+    MonsterTbls::FreeTxtSounds();
 }
 
-D2AnimDataStrc * __stdcall LOGGING_GetLogFile() {
+D2AnimDataStrc * __stdcall LoggingGetLogFile() {
     return (D2AnimDataStrc*)Logging::pLOGFILE;
 }
 

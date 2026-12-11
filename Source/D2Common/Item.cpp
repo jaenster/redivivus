@@ -20,7 +20,7 @@ static int gaSetItemBonusStates[6] = { 0xa5, 0xa6, 0xa7, 0xa8, 0xa9, 0xaa }; D2_
 namespace D2Common {
 
 // The number of set pieces an equipped-pieces bitmask holds (0 for an out-of-range mask).
-// 00663a10 is the out-of-line copy, with no callers; ITEM_UpdateSetItemStates expands it (the Mac too).
+// 00663a10 is the out-of-line copy, with no callers; ItemUpdateSetItemStates expands it (the Mac too).
 static inline int ITEM_CountSetPieces(uint32_t nEquippedMask) {
     // Static local variables (originally global data)
     static int gnItemQualityByBaseId[64] = {
@@ -93,9 +93,9 @@ static inline int ITEM_CountSetPieces(uint32_t nEquippedMask) {
     return nEquippedMask >= 0x40 ? 0 : gnItemQualityByBaseId[nEquippedMask];
 }
 
-// Enables/disables the partial-set-bonus states on a set item according to how many set pieces are currently equipped. Only acts on quality==5 (set) items whose setitems.txt addFunc is nonzero. For addFunc==1 it iterates the set's other members and toggles each gaSetItemBonusStates entry disabled/enabled via STATLIST_ToggleStateDisabled based on the corresponding bit in nEquippedMask (the equipped-pieces bitmask). For addFunc==2 it derives a piece count and enables the first N bonus states while disabling the rest. Returns 1 if a set-bonus update was applied, 0 otherwise.
+// Enables/disables the partial-set-bonus states on a set item according to how many set pieces are currently equipped. Only acts on quality==5 (set) items whose setitems.txt addFunc is nonzero. For addFunc==1 it iterates the set's other members and toggles each gaSetItemBonusStates entry disabled/enabled via ToggleStateDisabled based on the corresponding bit in nEquippedMask (the equipped-pieces bitmask). For addFunc==2 it derives a piece count and enables the first N bonus states while disabling the rest. Returns 1 if a set-bonus update was applied, 0 otherwise.
 // 1.14d mac: 0017b3db
-BOOL __fastcall ITEM_UpdateSetItemStates(D2UnitStrc * pUnit, uint32_t nEquippedMask) {
+BOOL __fastcall ItemUpdateSetItemStates(D2UnitStrc * pUnit, uint32_t nEquippedMask) {
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_ITEM) {
       return FALSE;
     }
@@ -112,7 +112,7 @@ BOOL __fastcall ITEM_UpdateSetItemStates(D2UnitStrc * pUnit, uint32_t nEquippedM
       case 0:
         return FALSE;
       case 1: {
-        int nSetIndex = ITEMS::Items::ITEM_GetTxtSetItems_setIndex(pUnit);
+        int nSetIndex = ITEMS::Items::GetTxtSetItemsSetIndex(pUnit);
         for (int i = 0; i < 6; i++) {
           int nStateIdx = i;
           if (i != nSetIndex) {
@@ -120,9 +120,9 @@ BOOL __fastcall ITEM_UpdateSetItemStates(D2UnitStrc * pUnit, uint32_t nEquippedM
               nStateIdx--;
             }
             if (nEquippedMask & (1 << i)) {
-              Stats::StatsEx::STATLIST_ToggleStateDisabled(pUnit, (eD2States)gaSetItemBonusStates[nStateIdx], 0);
+              Stats::StatsEx::ToggleStateDisabled(pUnit, (eD2States)gaSetItemBonusStates[nStateIdx], 0);
             } else {
-              Stats::StatsEx::STATLIST_ToggleStateDisabled(pUnit, (eD2States)gaSetItemBonusStates[nStateIdx], 1);
+              Stats::StatsEx::ToggleStateDisabled(pUnit, (eD2States)gaSetItemBonusStates[nStateIdx], 1);
             }
           }
         }
@@ -131,12 +131,12 @@ BOOL __fastcall ITEM_UpdateSetItemStates(D2UnitStrc * pUnit, uint32_t nEquippedM
       case 2: {
         int nCount = ITEM_CountSetPieces(nEquippedMask) - 1;
         for (int i = 0; i < nCount; i++) {
-          Stats::StatsEx::STATLIST_ToggleStateDisabled(pUnit, (eD2States)gaSetItemBonusStates[i], 0);
+          Stats::StatsEx::ToggleStateDisabled(pUnit, (eD2States)gaSetItemBonusStates[i], 0);
         }
         if (nCount < 5) {
           int* pStateEntry = &gaSetItemBonusStates[nCount];
           do {
-            Stats::StatsEx::STATLIST_ToggleStateDisabled(pUnit, (eD2States)*pStateEntry, 1);
+            Stats::StatsEx::ToggleStateDisabled(pUnit, (eD2States)*pStateEntry, 1);
             pStateEntry++;
           } while ((intptr_t)pStateEntry < (intptr_t)&gaSetItemBonusStates[5]);
         }
@@ -146,9 +146,9 @@ BOOL __fastcall ITEM_UpdateSetItemStates(D2UnitStrc * pUnit, uint32_t nEquippedM
     return TRUE;
 }
 
-// Manages a set-bonus stat list on pUnit for the set item pUnit2. nMode=0: allocate (if needed) and apply ITEMMOD_ApplySetBonuses into one of 6 gaSetItemBonusStates slots. nMode=1: locate and free the matching stat list. Guards against applying bonuses to items that are themselves magic-or-better quality.
+// Manages a set-bonus stat list on pUnit for the set item pUnit2. nMode=0: allocate (if needed) and apply ApplySetBonuses into one of 6 gaSetItemBonusStates slots. nMode=1: locate and free the matching stat list. Guards against applying bonuses to items that are themselves magic-or-better quality.
 // 1.14d mac: 0017b529
-BOOL __fastcall ITEM_ManageSetBonusStatList(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nMode) {
+BOOL __fastcall ItemManageSetBonusStatList(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nMode) {
     if (nMode > 1) {
       return 0;
     }
@@ -156,11 +156,11 @@ BOOL __fastcall ITEM_ManageSetBonusStatList(D2UnitStrc * pUnit, D2UnitStrc * pUn
     if (!pUnit || !pUnit2 || (!pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2)) != UNIT_ITEM || ITEMS::Items::GetItemQuality(pUnit2) != 5) {
       return 0;
     }
-    if ((!pUnit ? UNIT_COUNT : UnitGetType(pUnit)) == UNIT_ITEM && ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pUnit)) {
+    if ((!pUnit ? UNIT_COUNT : UnitGetType(pUnit)) == UNIT_ITEM && ITEMS::Items::CheckItemDataItemQualityIsMagicOrBetter(pUnit)) {
       return 0;
     }
 
-    D2SetItemsTxt* pSetItemTxt = DATATBLS::ItemTbls::GetSetItemsLine(ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit2));
+    D2SetItemsTxt* pSetItemTxt = DATATBLS::ItemTbls::GetSetItemsLine(ITEMS::Items::GetItemDataFileIndex(pUnit2));
     if (!pSetItemTxt) {
       return 0;
     }
@@ -182,9 +182,9 @@ BOOL __fastcall ITEM_ManageSetBonusStatList(D2UnitStrc * pUnit, D2UnitStrc * pUn
       eState = gaSetItemBonusStates[nSlot];
       pStatList = Stats::StatsEx::GetStatsByState(pUnit, eState);
       if (pStatList) {
-        if (nSetId == Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_value, 0)) {
+        if (nSetId == Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_value, 0)) {
           if (nMode == 0) {
-            Stats::StatsEx::STATLIST_RemoveAllStats(pStatList);
+            Stats::StatsEx::RemoveAllStats(pStatList);
           }
 
           goto apply_or_remove_set_bonus;
@@ -208,16 +208,16 @@ BOOL __fastcall ITEM_ManageSetBonusStatList(D2UnitStrc * pUnit, D2UnitStrc * pUn
       D2PoolManagerStrc* const pPool = pUnit->pMemory;
       pStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(pPool, 0, 0, !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2), nItemId);
     }
-    Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatList, 1);
+    Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
     Stats::StatsEx::SetState(pStatList, eState);
 apply_or_remove_set_bonus:
     switch (nMode) {
       case 0:
-        Stats::StatsEx::STATLIST_AddStatValue(pStatList, UNITSTAT_value, nSetId, 0);
-        ITEMS::ItemMods::ITEMMOD_ApplySetBonuses(pUnit, pUnit2, eState);
+        Stats::StatsEx::AddStatValue(pStatList, UNITSTAT_value, nSetId, 0);
+        ITEMS::ItemMods::ApplySetBonuses(pUnit, pUnit2, eState);
         break;
       case 1:
-        Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStatList);
+        Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
         Stats::StatsEx::FreeStatList(&pStatList->sStatList);
         break;
     }
@@ -225,7 +225,7 @@ apply_or_remove_set_bonus:
     return 1;
 }
 
-BOOL __stdcall ITEM_ProcessSetItemEquip(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nEquipMode, int32_t bUpdateStates) {
+BOOL __stdcall ItemProcessSetItemEquip(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nEquipMode, int32_t bUpdateStates) {
     if (!pUnit) {
       return 0;
     }
@@ -233,20 +233,20 @@ BOOL __stdcall ITEM_ProcessSetItemEquip(D2UnitStrc * pUnit, D2UnitStrc * pUnit2,
       return 0;
     }
 
-    D2UnitStrc* pOwnerUnit = INVENTORY::Inventory::INVENTORY_IsItemOwnedBy(pUnit->pInventory, pUnit2);
+    D2UnitStrc* pOwnerUnit = INVENTORY::Inventory::IsItemOwnedBy(pUnit->pInventory, pUnit2);
     uint32_t nSetMask;
     if (!pOwnerUnit) {
       nSetMask = 0;
-    } else if (INVENTORY::Inventory::ITEM_GetItemData_eD2InventoryGridType(pOwnerUnit) != 3) {
+    } else if (INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pOwnerUnit) != 3) {
       nSetMask = 0;
     } else {
-      nSetMask = ITEMS::Items::ITEMS_GetEquippedSetItemsMask(pUnit, pUnit2, 1);
+      nSetMask = ITEMS::Items::GetEquippedSetItemsMask(pUnit, pUnit2, 1);
     }
     if (bUpdateStates || !nEquipMode) {
-      ITEM_UpdateSetItemStates(pUnit2, nSetMask);
+      ItemUpdateSetItemStates(pUnit2, nSetMask);
     }
 
-    ITEM_ManageSetBonusStatList(pUnit, pUnit2, nEquipMode);
+    ItemManageSetBonusStatList(pUnit, pUnit2, nEquipMode);
     return 1;
 }
 

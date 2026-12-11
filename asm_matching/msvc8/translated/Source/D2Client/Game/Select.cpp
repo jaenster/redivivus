@@ -255,7 +255,7 @@ static void SetSelectedUnit_I(D2UnitStrc * pUnit) {
     if (!bSameUnitAsLast && _Selection::bHasSelectedUnit && _Selection::eSelectedUnitType == UNIT_WARP) {
       D2UnitStrc* pPrevWarp = UNIT::CUnit::UNITS_FindClientSideUnit(_Selection::nSelectedUnitGUID, UNIT_WARP);
       if (pPrevWarp) {
-        D2Common::DUNGEON::Dungeon::UpdateWarpRoomDeselect(D2Common::Units::UNITS_GetRoom(pPrevWarp), UnitGetClass(pPrevWarp));
+        D2Common::DUNGEON::Dungeon::UpdateWarpRoomDeselect(D2Common::Units::UnitGetRoom(pPrevWarp), UnitGetClass(pPrevWarp));
         View::SetFlag0x1(Game::D2GameView);
       }
     }
@@ -273,7 +273,7 @@ static void SetSelectedUnit_I(D2UnitStrc * pUnit) {
     switch (_Selection::eSelectedUnitType) {
       case UNIT_WARP:
         if (!bSameUnitAsLast) {
-          D2Common::DUNGEON::Dungeon::UpdateWarpRoomSelect(D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetClassIdInline(pUnit));
+          D2Common::DUNGEON::Dungeon::UpdateWarpRoomSelect(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetClassIdInline(pUnit));
           View::SetFlag0x1(Game::D2GameView);
         }
         break;
@@ -292,9 +292,9 @@ static void SetSelectedUnit_I(D2UnitStrc * pUnit) {
       case UNIT_MONSTER:
         if (!bSameUnitAsLast) {
           const int nClassId = UnitGetClass(pUnit);
-          D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
+          D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
           if (pMonStats) {
-            D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassId);
+            D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nClassId);
             if (pMonStats2 && !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && pMonStats->Align != 1 && pMonStats2->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
               if (!(pMonStats2->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
                 gnSelectConstant13_X = nClassId;
@@ -386,7 +386,7 @@ static BOOL SELECT_HandleMouseInput(int * pnMouseX, int * pnMouseY) {
         if (_Selection::bHasSelectedUnit && _Selection::eSelectedUnitType == UNIT_WARP) {
           D2UnitStrc* pWarp = UNIT::CUnit::UNITS_FindClientSideUnit(_Selection::nSelectedUnitGUID, UNIT_WARP);
           if (pWarp) {
-            D2Common::DUNGEON::Dungeon::UpdateWarpRoomDeselect(D2Common::Units::UNITS_GetRoom(pWarp), D2Common::Units::GetClassIdInline(pWarp));
+            D2Common::DUNGEON::Dungeon::UpdateWarpRoomDeselect(D2Common::Units::UnitGetRoom(pWarp), D2Common::Units::GetClassIdInline(pWarp));
             View::SetFlag0x1(Game::D2GameView);
           }
         }
@@ -576,7 +576,7 @@ static D2UnitStrc * __stdcall SKILL_FindTargetInRange(D2SkillStrc * pSkill, D2Un
     if (eSkillId == SKILL_IronGolem) {
       if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
         int32_t nItemClassId = UnitGetClass(pUnit);
-        bHitTest = D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x02(nItemClassId);
+        bHitTest = D2Common::ITEMS::Items::ItemsGetBitFieldAnd0x02(nItemClassId);
         if (bHitTest) {
           return pUnit;
         }
@@ -596,9 +596,9 @@ static D2UnitStrc * __stdcall SKILL_FindTargetInRange(D2SkillStrc * pSkill, D2Un
     sUnitFindArg.nX = nX;
     sUnitFindArg.nY = nY;
     sUnitFindArg.nDistance = 9;
-    D2Common::Units::UnitFinds::InitializeUnitFindData(nullptr, &sUnitFindData, UNIT::CUnit::GetCurrentRoom(), nX, nY, nRadius, nfpUnitTest, pFindArg);
+    D2Common::Units::UnitFinds::InitUnitFindData(nullptr, &sUnitFindData, UNIT::CUnit::GetCurrentRoom(), nX, nY, nRadius, nfpUnitTest, pFindArg);
     sUnitFindData.nFlags = nFindFlags;
-    D2Common::Units::UnitFinds::UNITFINDS_FindCullRange(&sUnitFindData);
+    D2Common::Units::UnitFinds::UnitFindCullRange(&sUnitFindData);
     int nSkill = 0xa;
     for (nFindFlags = 0; nFindFlags < sUnitFindData.nCountedUnits; nFindFlags++) {
       int32_t nDistToUnit;
@@ -642,8 +642,8 @@ static D2UnitStrc * __stdcall SELECT_FindTargetInFacingDirection(D2UnitStrc * pP
     int nUnitY;
     D2UnitStrc* pTargetUnit;
     eD2UnitType eUnitType;
-    uint32_t nDirBase = D2Common::Units::PATH_GetCurrentDirection(pPlayerUnit_lcl) >> 3;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl);
+    uint32_t nDirBase = D2Common::Units::PathGetCurrentDirection(pPlayerUnit_lcl) >> 3;
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
     for (int i = 0; i < (int)_countof(gaTargetSelectionAngleTable); i++) {
       uint32_t nDirIdx = gaTargetSelectionAngleTable[i] + nDirBase & 7;
       eUnitType = UnitGetType(pPlayerUnit_lcl);
@@ -666,10 +666,10 @@ static D2UnitStrc * __stdcall SELECT_FindTargetInFacingDirection(D2UnitStrc * pP
       }
 
       int nY = gnGameSelectGameState[nDirIdx] + nUnitY;
-      if (D2Common::Collision::CheckCollision_BlockAll_Width(pRoom, nX, nY, COLLISION_UNIT_SIZE_POINT, 0x180) != COLLIDE_NONE) {
-        pTargetUnit = D2Common::Collision::CallCollisionFunction(pRoom, nX, nY, (fpMissileSrvDoFuncData)UnitIsOfTypeMonster, nullptr, 1);
+      if (D2Common::Collision::CheckCollisionBlockAllWidth(pRoom, nX, nY, COLLISION_UNIT_SIZE_POINT, 0x180) != COLLIDE_NONE) {
+        pTargetUnit = D2Common::Collision::CallCollisionFunc(pRoom, nX, nY, (fpMissileSrvDoFuncData)UnitIsOfTypeMonster, nullptr, 1);
         if (pTargetUnit && FlagBit_D2UnitStrc_eUnitFlags_2(pTargetUnit)) {
-          if (!(pSkillsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) || UnitGetType(pTargetUnit) == UNIT_MONSTER && D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pTargetUnit), shiftSel) || UNIT::CUnit::CanInteractWith(pPlayerUnit_lcl, pTargetUnit)) {
+          if (!(pSkillsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) || UnitGetType(pTargetUnit) == UNIT_MONSTER && D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pTargetUnit), shiftSel) || UNIT::CUnit::CanInteractWith(pPlayerUnit_lcl, pTargetUnit)) {
             D2Common::Units::SetTargetUnitForDynamicUnit(pPlayerUnit_lcl, pTargetUnit);
             return pTargetUnit;
           }
@@ -680,7 +680,7 @@ static D2UnitStrc * __stdcall SELECT_FindTargetInFacingDirection(D2UnitStrc * pP
     return nullptr;
 }
 
-// Resolves world coordinates for a click target. If pUnit is null, reads X/Y directly from pnOutX/pnOutY. Otherwise extracts the unit's position from its static or dynamic path. Then checks the local player's room for movement collision; if blocked, calls GetFreeCoordinates_WithMaxDistance (radius 7) to find the nearest walkable tile and writes the adjusted coords back to pnOutX/pnOutY. Returns null on success, or pUnit if no adjustment was needed.
+// Resolves world coordinates for a click target. If pUnit is null, reads X/Y directly from pnOutX/pnOutY. Otherwise extracts the unit's position from its static or dynamic path. Then checks the local player's room for movement collision; if blocked, calls GetFreeCoordinatesWithMaxDistance (radius 7) to find the nearest walkable tile and writes the adjusted coords back to pnOutX/pnOutY. Returns null on success, or pUnit if no adjustment was needed.
 static D2UnitStrc * __stdcall SELECT_GetTargetCoords(int * pnOutX, D2UnitStrc * pUnit, int * pnOutY) {
     POINT ptCoord;
     eD2UnitType eUnitType;
@@ -718,12 +718,12 @@ static D2UnitStrc * __stdcall SELECT_GetTargetCoords(int * pnOutX, D2UnitStrc * 
       return pUnit;
     }
 
-    eCollisionFlags eCollision = D2Common::Collision::CheckCollision_BlockPlayerMissile(pRoom, ptCoord.x, ptCoord.y, COLLIDE_BLOCK_PLAYER);
+    eCollisionFlags eCollision = D2Common::Collision::CheckCollisionBlockPlayerMissile(pRoom, ptCoord.x, ptCoord.y, COLLIDE_BLOCK_PLAYER);
     if (eCollision == COLLIDE_NONE) {
       return pUnit;
     }
 
-    pRoom = D2Common::Collision::GetFreeCoordinates_WithMaxDistance(pRoom, &ptCoord, 1, 1, 0, 7);
+    pRoom = D2Common::Collision::GetFreeCoordinatesWithMaxDistance(pRoom, &ptCoord, 1, 1, 0, 7);
     if (pRoom) {
       *pnOutX = ptCoord.x;
       *pnOutY = ptCoord.y;
@@ -884,7 +884,7 @@ void __stdcall SELECT_UpdateSelectedUnit() {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit);
     if (!pRoom) {
       return;
     }
@@ -901,7 +901,7 @@ void __stdcall SELECT_UpdateSelectedUnit() {
     D2UnitStrc* pBestUnit = 0;
     D2RoomStrc** ppRoomList;
     uint32_t nRoomCount;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppRoomList, (int*)&nRoomCount);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRoomList, (int*)&nRoomCount);
     for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; ++nRoomIndex) {
       D2UnitStrc* pUnit = ppRoomList[nRoomIndex]->pUnitList;
       D2UnitStrc* pPrevUnit = 0;
@@ -961,7 +961,7 @@ void __stdcall SELECT_UpdateSelectedUnit() {
             nPriority = -8;
           }
 
-          if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_attached)) {
+          if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_attached)) {
             continue;
           }
         }

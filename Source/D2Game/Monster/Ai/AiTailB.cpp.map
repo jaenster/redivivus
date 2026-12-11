@@ -15,12 +15,12 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "MONSTERAI_FindRandomWalkPoint",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPos",
         "GetYPos",
-        "PATH_GetUnitCollisionPattern",
+        "GetUnitCollisionPattern",
         "GetCollisionType",
-        "CheckCollision_BlockAll_Type",
+        "CheckCollisionBlockAllType",
         "SetSP1"
       ],
       "usedTypes": [
@@ -252,7 +252,7 @@
       "calledFunctions": [
         "SKILL_CastOnTargetUnit",
         "GetGamePointer",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "AI_Monster_CastItemEffectSkill",
         "UnitQueuePacket0x99"
       ],
@@ -301,7 +301,7 @@
       "calledFunctions": [
         "MONSTERAI_CastItemEffectSkill",
         "GetGamePointer",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "AI_Monster_CastItemEffectSkill",
         "UnitQueuePacket0x9A"
       ],

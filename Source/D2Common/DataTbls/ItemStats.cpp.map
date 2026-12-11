@@ -4,7 +4,7 @@
   "file": "Source/D2Common/DataTbls/ItemStats.cpp",
   "functions": [
     {
-      "name": "TXT_ItemStatCost_GetLine",
+      "name": "ItemStatCostGetLine",
       "address": "0045c4f0",
       "lines": [
         {
@@ -15,7 +15,7 @@
       "namespace": "D2Common::DATATBLS::ItemStats",
       "definedIn": "D2Common/DATATBLS/ItemStats.inline.h",
       "calledFunctions": [
-        "TXT_ItemStatCost_GetLine"
+        "ItemStatCostGetLine"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -41,8 +41,8 @@
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
         "SetState",
-        "STATLIST_SetUnitState",
-        "ROOM_LinkUnitToUpdateList"
+        "SetUnitState",
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "name": "UNIT_GetUnitState",
+      "name": "StatsGetState",
       "address": "00639df0",
       "lines": [
         {
@@ -76,7 +76,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "GetStateBitFlag"
       ],
       "usedTypes": [
@@ -108,8 +108,8 @@
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
         "D2StatesTogglegfx",
-        "STATLIST_GetUnitGfxFlags",
-        "ROOM_LinkUnitToUpdateList"
+        "GetUnitGfxFlags",
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -144,7 +144,7 @@
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
         "GetStateGfxFlag",
-        "STATLIST_GetUnitGfxFlags"
+        "GetUnitGfxFlags"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -164,7 +164,7 @@
       ]
     },
     {
-      "name": "STATES_ClearGfxFlags",
+      "name": "StatesClearGfxFlags",
       "address": "00639ee0",
       "lines": [
         {
@@ -174,8 +174,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_ClearGfxFlags",
-        "STATLIST_GetUnitGfxFlags",
+        "StatesClearGfxFlags",
+        "GetUnitGfxFlags",
         "memset"
       ],
       "usedTypes": [
@@ -190,7 +190,7 @@
       ]
     },
     {
-      "name": "STATES_HasAnyGfxFlag",
+      "name": "StatesHasAnyGfxFlag",
       "address": "00639f20",
       "lines": [
         {
@@ -200,8 +200,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasAnyGfxFlag",
-        "STATLIST_GetUnitGfxFlags"
+        "StatesHasAnyGfxFlag",
+        "GetUnitGfxFlags"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -216,7 +216,7 @@
       ]
     },
     {
-      "name": "STATES_AssertGetGfxFlags",
+      "name": "StatesAssertGetGfxFlags",
       "address": "00639f70",
       "lines": [
         {
@@ -226,11 +226,11 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_AssertGetGfxFlags",
+        "StatesAssertGetGfxFlags",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "STATLIST_GetUnitGfxFlags"
+        "GetUnitGfxFlags"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -245,7 +245,7 @@
       ]
     },
     {
-      "name": "STATES_FilterStatesByContext",
+      "name": "StatesFilterStatesByContext",
       "address": "00639fb0",
       "lines": [
         {
@@ -255,10 +255,10 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_FilterStatesByContext",
-        "STATLIST_GetUnitGfxFlags",
+        "StatesFilterStatesByContext",
+        "GetUnitGfxFlags",
         "GetStateFlags",
-        "ROOM_LinkUnitToUpdateList"
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -278,7 +278,7 @@
       ]
     },
     {
-      "name": "thunk_UNIT_GetStateList_StateFlags",
+      "name": "UnitGetStateListStateFlagsThunk",
       "address": "0063a100",
       "lines": [
         {
@@ -288,7 +288,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "thunk_UNIT_GetStateList_StateFlags",
+        "UnitGetStateListStateFlagsThunk",
         "GetStateFlags"
       ],
       "usedTypes": [
@@ -314,7 +314,7 @@
       "namespace": "D2Common::DATATBLS::ItemStats"
     },
     {
-      "name": "STATES_HasMatchingStateFlag",
+      "name": "sStatesHasMatchingStateFlag",
       "address": "0063a130",
       "lines": [
         {
@@ -324,7 +324,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasMatchingStateFlag",
+        "sStatesHasMatchingStateFlag",
         "GetStateFlags"
       ],
       "usedTypes": [
@@ -345,7 +345,7 @@
       ]
     },
     {
-      "name": "STATES_MoveToGfxFlags",
+      "name": "StatesMoveToGfxFlags",
       "address": "0063a180",
       "lines": [
         {
@@ -355,10 +355,10 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_MoveToGfxFlags",
-        "STATLIST_GetUnitGfxFlags",
+        "StatesMoveToGfxFlags",
+        "GetUnitGfxFlags",
         "GetStateFlags",
-        "ROOM_LinkUnitToUpdateList"
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -377,7 +377,7 @@
       ]
     },
     {
-      "name": "ITEMSTATS_CheckStateFlagArray1",
+      "name": "CheckStateFlagArray1",
       "address": "0063a210",
       "lines": [
         {
@@ -387,7 +387,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "ITEMSTATS_CheckStateFlagArray1"
+        "CheckStateFlagArray1"
       ],
       "usedTypes": [
         "eD2States",
@@ -402,7 +402,7 @@
       ]
     },
     {
-      "name": "STATES_HasAuraFlagState",
+      "name": "StatesHasAuraFlagState",
       "address": "0063a250",
       "lines": [
         {
@@ -412,8 +412,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasAuraFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasAuraFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -427,7 +427,7 @@
       ]
     },
     {
-      "name": "ITEMSTATS_CheckStateFlagArray4",
+      "name": "CheckStateFlagArray4",
       "address": "0063a270",
       "lines": [
         {
@@ -437,7 +437,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "ITEMSTATS_CheckStateFlagArray4"
+        "CheckStateFlagArray4"
       ],
       "usedTypes": [
         "eD2States",
@@ -452,7 +452,7 @@
       ]
     },
     {
-      "name": "STATES_HasPgsvFlagState",
+      "name": "StatesHasPgsvFlagState",
       "address": "0063a2b0",
       "lines": [
         {
@@ -462,8 +462,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasPgsvFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasPgsvFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -477,7 +477,7 @@
       ]
     },
     {
-      "name": "STATES_MovePgsvToGfx",
+      "name": "StatesMovePgsvToGfx",
       "address": "0063a2d0",
       "lines": [
         {
@@ -487,8 +487,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_MovePgsvToGfx",
-        "STATES_MoveToGfxFlags"
+        "StatesMovePgsvToGfx",
+        "StatesMoveToGfxFlags"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -502,7 +502,7 @@
       ]
     },
     {
-      "name": "ITEMSTATS_CheckStateFlagArray2",
+      "name": "CheckStateFlagArray2",
       "address": "0063a2f0",
       "lines": [
         {
@@ -512,7 +512,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "ITEMSTATS_CheckStateFlagArray2"
+        "CheckStateFlagArray2"
       ],
       "usedTypes": [
         "eD2States",
@@ -527,7 +527,7 @@
       ]
     },
     {
-      "name": "STATES_HasHideFlagState",
+      "name": "StatesHasHideFlagState",
       "address": "0063a320",
       "lines": [
         {
@@ -537,8 +537,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasHideFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasHideFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -552,7 +552,7 @@
       ]
     },
     {
-      "name": "STATES_HasActiveFlagState",
+      "name": "StatesHasActiveFlagState",
       "address": "0063a340",
       "lines": [
         {
@@ -562,8 +562,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasActiveFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasActiveFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -577,7 +577,7 @@
       ]
     },
     {
-      "name": "STATES_HasRemHitFlagState",
+      "name": "StatesHasRemHitFlagState",
       "address": "0063a360",
       "lines": [
         {
@@ -587,8 +587,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasRemHitFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasRemHitFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -602,7 +602,7 @@
       ]
     },
     {
-      "name": "STATES_HasDamBlueFlagState",
+      "name": "StatesHasDamBlueFlagState",
       "address": "0063a380",
       "lines": [
         {
@@ -612,8 +612,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasDamBlueFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasDamBlueFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -627,7 +627,7 @@
       ]
     },
     {
-      "name": "STATES_HasDamRedFlagState",
+      "name": "StatesHasDamRedFlagState",
       "address": "0063a3a0",
       "lines": [
         {
@@ -637,8 +637,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasDamRedFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasDamRedFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -652,7 +652,7 @@
       ]
     },
     {
-      "name": "STATES_HasAttBlueFlagState",
+      "name": "StatesHasAttBlueFlagState",
       "address": "0063a3c0",
       "lines": [
         {
@@ -662,8 +662,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasAttBlueFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasAttBlueFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -677,7 +677,7 @@
       ]
     },
     {
-      "name": "STATES_HasAttRedFlagState",
+      "name": "StatesHasAttRedFlagState",
       "address": "0063a3e0",
       "lines": [
         {
@@ -687,8 +687,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasAttRedFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasAttRedFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -702,7 +702,7 @@
       ]
     },
     {
-      "name": "UNITS_IsShapeshifted",
+      "name": "UnitsIsShapeshifted",
       "address": "0063a400",
       "lines": [
         {
@@ -712,7 +712,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "UNITS_IsShapeshifted"
+        "UnitsIsShapeshifted"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -726,7 +726,7 @@
       ]
     },
     {
-      "name": "ITEMSTATS_CheckStateFlagArray11",
+      "name": "CheckStateFlagArray11",
       "address": "0063a420",
       "lines": [
         {
@@ -736,7 +736,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "ITEMSTATS_CheckStateFlagArray11"
+        "CheckStateFlagArray11"
       ],
       "usedTypes": [
         "eD2States",
@@ -751,7 +751,7 @@
       ]
     },
     {
-      "name": "ITEMSTATS_CheckStateFlagArray12",
+      "name": "CheckStateFlagArray12",
       "address": "0063a460",
       "lines": [
         {
@@ -761,7 +761,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "ITEMSTATS_CheckStateFlagArray12"
+        "CheckStateFlagArray12"
       ],
       "usedTypes": [
         "uint32_t"
@@ -775,7 +775,7 @@
       ]
     },
     {
-      "name": "STATES_DoesStateStayOnDeath",
+      "name": "StatesDoesStateStayOnDeath",
       "address": "0063a4a0",
       "lines": [
         {
@@ -785,7 +785,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_DoesStateStayOnDeath"
+        "StatesDoesStateStayOnDeath"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -804,7 +804,7 @@
       ]
     },
     {
-      "name": "STATES_HasRestrictFlagState",
+      "name": "StatesHasRestrictFlagState",
       "address": "0063a510",
       "lines": [
         {
@@ -814,8 +814,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasRestrictFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasRestrictFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -829,7 +829,7 @@
       ]
     },
     {
-      "name": "STATES_HasBlueFlagState",
+      "name": "StatesHasBlueFlagState",
       "address": "0063a530",
       "lines": [
         {
@@ -839,8 +839,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasBlueFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasBlueFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -854,7 +854,7 @@
       ]
     },
     {
-      "name": "STATES_HasArmBlueFlagState",
+      "name": "StatesHasArmBlueFlagState",
       "address": "0063a550",
       "lines": [
         {
@@ -864,8 +864,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasArmBlueFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasArmBlueFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -879,7 +879,7 @@
       ]
     },
     {
-      "name": "STATES_HasRfBlueFlagState",
+      "name": "StatesHasRfBlueFlagState",
       "address": "0063a570",
       "lines": [
         {
@@ -889,8 +889,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasRfBlueFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasRfBlueFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -904,7 +904,7 @@
       ]
     },
     {
-      "name": "STATES_HasRcBlueFlagState",
+      "name": "StatesHasRcBlueFlagState",
       "address": "0063a590",
       "lines": [
         {
@@ -914,8 +914,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasRcBlueFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasRcBlueFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -929,7 +929,7 @@
       ]
     },
     {
-      "name": "STATES_HasRlBlueFlagState",
+      "name": "StatesHasRlBlueFlagState",
       "address": "0063a5b0",
       "lines": [
         {
@@ -939,8 +939,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasRlBlueFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasRlBlueFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -954,7 +954,7 @@
       ]
     },
     {
-      "name": "STATES_HasRpBlueFlagState",
+      "name": "StatesHasRpBlueFlagState",
       "address": "0063a5d0",
       "lines": [
         {
@@ -964,8 +964,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasRpBlueFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasRpBlueFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -979,7 +979,7 @@
       ]
     },
     {
-      "name": "STATES_HasArmRedFlagState",
+      "name": "StatesHasArmRedFlagState",
       "address": "0063a5f0",
       "lines": [
         {
@@ -989,8 +989,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasArmRedFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasArmRedFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1004,7 +1004,7 @@
       ]
     },
     {
-      "name": "STATES_HasRfRedFlagState",
+      "name": "StatesHasRfRedFlagState",
       "address": "0063a610",
       "lines": [
         {
@@ -1014,8 +1014,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasRfRedFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasRfRedFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1029,7 +1029,7 @@
       ]
     },
     {
-      "name": "STATES_HasRcRedFlagState",
+      "name": "StatesHasRcRedFlagState",
       "address": "0063a630",
       "lines": [
         {
@@ -1039,8 +1039,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasRcRedFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasRcRedFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1054,7 +1054,7 @@
       ]
     },
     {
-      "name": "STATES_HasRlRedFlagState",
+      "name": "StatesHasRlRedFlagState",
       "address": "0063a650",
       "lines": [
         {
@@ -1064,8 +1064,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasRlRedFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasRlRedFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1079,7 +1079,7 @@
       ]
     },
     {
-      "name": "STATES_HasRpRedFlagState",
+      "name": "StatesHasRpRedFlagState",
       "address": "0063a670",
       "lines": [
         {
@@ -1089,8 +1089,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasRpRedFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasRpRedFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1104,7 +1104,7 @@
       ]
     },
     {
-      "name": "STATES_HasExpFlagState",
+      "name": "StatesHasExpFlagState",
       "address": "0063a690",
       "lines": [
         {
@@ -1114,8 +1114,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasExpFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasExpFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1129,7 +1129,7 @@
       ]
     },
     {
-      "name": "ITEMSTATS_CheckStateFlagArray30",
+      "name": "CheckStateFlagArray30",
       "address": "0063a6b0",
       "lines": [
         {
@@ -1139,7 +1139,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "ITEMSTATS_CheckStateFlagArray30"
+        "CheckStateFlagArray30"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1153,7 +1153,7 @@
       ]
     },
     {
-      "name": "STATES_HasShatterFlagState",
+      "name": "StatesHasShatterFlagState",
       "address": "0063a6f0",
       "lines": [
         {
@@ -1163,8 +1163,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasShatterFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasShatterFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1178,7 +1178,7 @@
       ]
     },
     {
-      "name": "ITEMSTATS_CheckStateFlagArray31",
+      "name": "CheckStateFlagArray31",
       "address": "0063a710",
       "lines": [
         {
@@ -1188,7 +1188,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "ITEMSTATS_CheckStateFlagArray31"
+        "CheckStateFlagArray31"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1202,7 +1202,7 @@
       ]
     },
     {
-      "name": "STATES_HasLifeFlagState",
+      "name": "StatesHasLifeFlagState",
       "address": "0063a750",
       "lines": [
         {
@@ -1212,8 +1212,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasLifeFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasLifeFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1227,7 +1227,7 @@
       ]
     },
     {
-      "name": "STATES_HasUdeadFlagState",
+      "name": "StatesHasUdeadFlagState",
       "address": "0063a770",
       "lines": [
         {
@@ -1237,8 +1237,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasUdeadFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasUdeadFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1252,7 +1252,7 @@
       ]
     },
     {
-      "name": "STATES_HasGreenFlagState",
+      "name": "StatesHasGreenFlagState",
       "address": "0063a790",
       "lines": [
         {
@@ -1262,8 +1262,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "STATES_HasGreenFlagState",
-        "STATES_HasMatchingStateFlag"
+        "StatesHasGreenFlagState",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1277,7 +1277,7 @@
       ]
     },
     {
-      "name": "ITEMSTATS_CheckUnitHasStateFlagIndex",
+      "name": "CheckUnitHasStateFlagIndex",
       "address": "0063a7b0",
       "lines": [
         {
@@ -1287,8 +1287,8 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "ITEMSTATS_CheckUnitHasStateFlagIndex",
-        "STATES_HasMatchingStateFlag"
+        "CheckUnitHasStateFlagIndex",
+        "sStatesHasMatchingStateFlag"
       ],
       "usedTypes": [
         "D2UnitStrc",

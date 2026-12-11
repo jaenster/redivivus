@@ -56,7 +56,7 @@ static D2UniqueCandidatePoolStrc gUniqueCandidatePool = {}; D2_STATIC_GUARD(gUni
 namespace D2Game::ITEMS::Items::Drop {
 
 int Unreferenced_00555cc0() {
-    D2ItemsTableStrc* pDVar1 = D2Common::DATATBLS::ItemTbls::TXT_Items_GetSize();
+    D2ItemsTableStrc* pDVar1 = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     if (!pDVar1) {
       return 0;
     }
@@ -91,7 +91,7 @@ void __fastcall ITEM_InitializeDroppedItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGa
       pUnit->eUnitFlags = pUnit->eUnitFlags & ~UNITFLAG_ISVALIDTARGET | UNITFLAG_TARGETABLE;
     }
 
-    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 1);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 1);
     D2Common::Stats::StatsEx::AllocStatListEx(pUnit, 0, nullptr, nullptr);
     if (!pUnit) {
       nItemClassId = -1;
@@ -99,7 +99,7 @@ void __fastcall ITEM_InitializeDroppedItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGa
       nItemClassId = UnitGetClass(pUnit);
     }
 
-    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (pItemsTxt->bQuest) {
       Quests::QUESTS::QUEST_AttachToUnitByQuestId(pGame, pUnit, pItemsTxt->bQuest - QUESTINT_DenOfEvil);
     }
@@ -111,7 +111,7 @@ void __fastcall ITEM_InitializeDroppedItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGa
 D2_INLINE D2RoomStrc * __fastcall FindBestSpotToSpawnItem(D2RoomStrc * pRoom, POINT * pPoint, POINT * pNewPosition, uint32_t nCollisionMask, uint8_t nMaxSearchRadius) {
     int nX = pPoint->x + 2;
     int nY = pPoint->y + 3;
-    D2RoomStrc* pFoundRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+    D2RoomStrc* pFoundRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
     if (pFoundRoom) {
       pNewPosition->x = nX;
       pNewPosition->y = nY;
@@ -120,11 +120,11 @@ D2_INLINE D2RoomStrc * __fastcall FindBestSpotToSpawnItem(D2RoomStrc * pRoom, PO
       pNewPosition->y = pPoint->y;
     }
 
-    pFoundRoom = D2Common::Collision::GetFreeCoordinates_WithFieldCoords(pRoom, pNewPosition, pPoint, nCollisionMask, 0x3e01, 0x801, (uint32_t)nMaxSearchRadius);
+    pFoundRoom = D2Common::Collision::GetFreeCoordinatesWithFieldCoords(pRoom, pNewPosition, pPoint, nCollisionMask, 0x3e01, 0x801, (uint32_t)nMaxSearchRadius);
     return pFoundRoom;
 }
 
-// Returns 1 when ItemsTxt row pItemsTxt may drop in level eLevel: spawnable, not a quest item, nLevel <= eLevel, wType == nItemTypeFilter (-1 = any) and, unless bSkipRarityRoll, a RANDOM_RandomNumberSelector(pSeed, nRarity - act) roll of 0.
+// Returns 1 when ItemsTxt row pItemsTxt may drop in level eLevel: spawnable, not a quest item, nLevel <= eLevel, wType == nItemTypeFilter (-1 = any) and, unless bSkipRarityRoll, a RandomRandomNumberSelector(pSeed, nRarity - act) roll of 0.
 // Called by ITEMDROP_RollNormal/Exceptional/EliteItemClass; 1.14d asm 00555e00.
 // 1.14d mac: 001c1aed
 static BOOL __stdcall ITEMDROP_IsItemClassEligible(D2SeedStrc * pSeed, int32_t bSkipRarityRoll, int32_t nItemLevel, D2ItemsTxt * pItemsTxt, int32_t nItemTypeFilter) {
@@ -140,7 +140,7 @@ static BOOL __stdcall ITEMDROP_IsItemClassEligible(D2SeedStrc * pSeed, int32_t b
       neAct = D2Common::Drlg::GetActNoFromLevelNumber(nItemLevel);
       nActDelta = (uint32_t)(uint8_t)pItemsTxt->nRarity - (uint32_t)neAct;
       if ((int)nActDelta > 0) {
-        nActDelta = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nActDelta);
+        nActDelta = D2Common::Seed::RandomRandomNumberSelector(pSeed, nActDelta);
         if (nActDelta) {
           return 0;
         }
@@ -157,7 +157,7 @@ static BOOL __stdcall ITEMDROP_IsItemClassEligible(D2SeedStrc * pSeed, int32_t b
 // 1.14d mac: 001c19be
 int32_t __fastcall ITEMDROP_RollArmorItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemLevel, int32_t nItemTypeFilter, int32_t bSkipRarityRoll) {
     D2ItemClassCandidateStrc aCandidates[1024];
-    D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::TXT_Items_GetSize();
+    D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     D2ItemsTxt* pItemTxt = pItemsTable->pArmor;
     int nStartIdx = (int)(pItemTxt - pItemsTable->pItems);
     int nItemCount = (int)(pItemsTable->pMisc - pItemTxt);
@@ -196,7 +196,7 @@ int32_t __fastcall ITEMDROP_RollArmorItemClass(::SGAMEDATA * pGame, D2SeedStrc *
 // 1.14d mac: 001c1b8e
 int32_t __fastcall ITEMDROP_RollWeaponItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemLevel, int32_t nItemTypeFilter, int32_t bSkipRarityRoll) {
     D2ItemClassCandidateStrc aCandidates[1024];
-    D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::TXT_Items_GetSize();
+    D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     D2ItemsTxt* pItemTxt = pItemsTable->pWeapons;
     int nStartIdx = (int)(pItemTxt - pItemsTable->pItems);
     int nItemCount = (int)(pItemsTable->pArmor - pItemTxt);
@@ -235,7 +235,7 @@ int32_t __fastcall ITEMDROP_RollWeaponItemClass(::SGAMEDATA * pGame, D2SeedStrc 
 // 1.14d mac: 001c1cbd
 int32_t __fastcall ITEMDROP_RollMiscItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemLevel, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, int32_t bIsMonsterDrop) {
     D2ItemClassCandidateStrc aiCandidateArr[1024];
-    D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::TXT_Items_GetSize();
+    D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     D2ItemsTxt* pItemTxt = pItemsTable->pMisc;
     int nFirstIndex = (int)(pItemTxt - pItemsTable->pItems);
     int nItemCount = (int)(&pItemsTable->pItems[pItemsTable->nSize] - pItemTxt);
@@ -272,7 +272,7 @@ static int32_t __stdcall ITEMDROP_RollItemClassByLevel(::SGAMEDATA * pGame, D2Se
 
     if (!(gUniqueCandidatePool.nGoldCodeInitFlag & 1)) {
       gUniqueCandidatePool.nGoldCodeInitFlag |= 1;
-      gnItemClassIdGold = D2Common::DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(0x20646c67);
+      gnItemClassIdGold = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(0x20646c67);
     }
     if (gnItemClassIdGold == -1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17c);
@@ -326,7 +326,7 @@ static void ITEM_RollBaseArmorClass(D2UnitStrc * pUnit) {
       nClassId = UnitGetClass(pUnit);
     }
 
-    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nClassId);
     if (!pItemsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c9);
       exit(-1);
@@ -340,7 +340,7 @@ static void ITEM_RollBaseArmorClass(D2UnitStrc * pUnit) {
         exit(-1);
       }
 
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_armorclass, nValue, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_armorclass, nValue, 0);
       return;
     }
 }
@@ -353,29 +353,29 @@ static void ITEM_SetBaseDamageStats(D2UnitStrc * pUnit) {
       nItemClassId = UnitGetClass(pUnit);
     }
 
-    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (!pItemsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1db);
       exit(-1);
     }
     if (pItemsTxt->nMaxDam) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxdamage, (uint32_t)pItemsTxt->nMaxDam, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdamage, (uint32_t)pItemsTxt->nMaxDam, 0);
     }
     if (pItemsTxt->nMinDam) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mindamage, (uint32_t)pItemsTxt->nMinDam, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mindamage, (uint32_t)pItemsTxt->nMinDam, 0);
     }
     if (pItemsTxt->n2HandMinDam) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_secondary_mindamage, (uint32_t)pItemsTxt->n2HandMinDam, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_mindamage, (uint32_t)pItemsTxt->n2HandMinDam, 0);
     }
     if (pItemsTxt->n2HandMaxDam) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, (uint32_t)pItemsTxt->n2HandMaxDam, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, (uint32_t)pItemsTxt->n2HandMaxDam, 0);
     }
     if (pItemsTxt->nMaxMisDam == '\0') {
       return;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, (uint32_t)pItemsTxt->nMinMisDam, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, (uint32_t)pItemsTxt->nMaxMisDam, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, (uint32_t)pItemsTxt->nMinMisDam, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, (uint32_t)pItemsTxt->nMaxMisDam, 0);
 }
 
 // codegen-chosen: the game comes first, which decides this static's register order
@@ -397,18 +397,18 @@ uint32_t __fastcall ITEM_IsUniqueAlreadyDropped(::SGAMEDATA * pGame, D2UnitStrc 
       return 0;
     }
 
-    uint32_t nFileIndex = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
+    uint32_t nFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
     return !pGame ? 0 : nFileIndex <= 0x1000 ? pGame->fUniqueSpawn[(int)nFileIndex >> 5] & Fog::BitBuffer::gadwBitMasks[nFileIndex & 0x1f] : 1;
 }
 
 static BOOL __stdcall ITEM_MarkUniqueAsDropped(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     uint32_t nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
-    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nClassId);
     if (!pItemsTxt) {
       return 0;
     }
 
-    uint32_t nFileIndex = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
+    uint32_t nFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
     D2UniqueItemsTxt* pUniqueItemsTxt = (int)nFileIndex >= 0 && (int)nFileIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems + nFileIndex : nullptr;
     if (pUniqueItemsTxt) {
       if (pUniqueItemsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
@@ -465,7 +465,7 @@ static BOOL __stdcall ITEM_RollMagicPrefixSuffix(D2ItemGenContextStrc * pItemGen
       return 0;
     }
 
-    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(*ppUnit, ITEMFLAG_IDENTIFIED, 0);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(*ppUnit, ITEMFLAG_IDENTIFIED, 0);
     SKILLS::Items::StaffMod(*ppUnit, pItemGenCtx);
     return 1;
 }
@@ -474,31 +474,31 @@ static BOOL __stdcall ITEM_RollMagicPrefixSuffix(D2ItemGenContextStrc * pItemGen
 BOOL __stdcall ITEM_RollUniqueItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     // codegen-chosen: the host game type is read through a pointer taken up front, which keeps pGame reloaded in the scans
     const eD2HostGameType* const pnGameType = &pGame->nGameType;
-    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pUnit ? -1 : UnitGetClass(pUnit));
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pUnit ? -1 : UnitGetClass(pUnit));
     if (!pItemsTxt) {
       return 0;
     }
 
-    uint16_t wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
-    if (D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(pUnit) && !wItemVersion) {
-      int nDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_durability, 0);
-      int nMaxDurability = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_maxdurability, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_durability, nDurability * 5 < 0xff ? nDurability * 5 : 0xff, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxdurability, nMaxDurability * 5 < 0xff ? nMaxDurability * 5 : 0xff, 0);
+    uint16_t wItemVersion = D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit);
+    if (D2Common::ITEMS::Items::CheckIfItemHasDurability(pUnit) && !wItemVersion) {
+      int nDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_durability, 0);
+      int nMaxDurability = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_maxdurability, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_durability, nDurability * 5 < 0xff ? nDurability * 5 : 0xff, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdurability, nMaxDurability * 5 < 0xff ? nMaxDurability * 5 : 0xff, 0);
     }
 
     if (pItemGenContext->bFromCustomData) {
-      D2UniqueItemsTxt* pForcedTxt = D2Common::DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(pItemGenContext->dwFileIndex);
+      D2UniqueItemsTxt* pForcedTxt = D2Common::DATATBLS::ItemTbls::InvGetUniqueItemsTxtLine(pItemGenContext->dwFileIndex);
       if (!pForcedTxt) {
         return 0;
       }
 
-      D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pUnit, pItemGenContext->dwFileIndex);
+      D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, pItemGenContext->dwFileIndex);
       if (pForcedTxt->dwItemCode != pItemsTxt->dwCode) {
         return 1;
       }
 
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0);
       D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(3, nullptr, pUnit, nullptr, 0, 0);
       return 1;
     }
@@ -513,8 +513,8 @@ BOOL __stdcall ITEM_RollUniqueItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2It
             if (*pnGameType != SGAMETYPE_BNET_HOST || pGame->eGameType != GAMETYPE_SINGLEPLAYER || !(pRecord->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[3])) {
               if (pItemsTxt->dwCode == pRecord->dwItemCode) {
                 if (!ITEM_CheckUniqueBitmask(pGame, nUniqueIdx) || pItemsTxt->bQuest) {
-                  D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pUnit, nUniqueIdx);
-                  D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0);
+                  D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, nUniqueIdx);
+                  D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0);
                   D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(3, nullptr, pUnit, nullptr, 0, 0);
                   return 1;
                 }
@@ -540,7 +540,7 @@ BOOL __stdcall ITEM_RollUniqueItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2It
       if (GAME_IsSinglePlayer(pGame) && Fog::BitBuffer::gadwBitMasks[3] & pUniqueItemsTxt->aFlagBytes[0]) {
         continue;
       }
-      if (pUniqueItemsTxt->lvl > D2Common::ITEMS::Items::ITEM_GetItemData_nItemLevel(pUnit)) {
+      if (pUniqueItemsTxt->lvl > D2Common::ITEMS::Items::GetItemDataItemLevel(pUnit)) {
         continue;
       }
 
@@ -559,7 +559,7 @@ BOOL __stdcall ITEM_RollUniqueItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2It
         return 1;
       }
 
-      D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pUnit, -1);
+      D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, -1);
       return 0;
     }
 
@@ -576,20 +576,20 @@ BOOL __stdcall ITEM_RollUniqueItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2It
     }
 
     if (pItemsTxt->bQuest || !ITEM_CheckUniqueBitmask(pGame, nUniqueId)) {
-      D2UniqueItemsTxt* pChosenTxt = D2Common::DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(nUniqueId);
+      D2UniqueItemsTxt* pChosenTxt = D2Common::DATATBLS::ItemTbls::InvGetUniqueItemsTxtLine(nUniqueId);
       if (!pChosenTxt || pItemsTxt->dwCode != pChosenTxt->dwItemCode) {
         return 0;
       }
 
-      D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pUnit, nUniqueId);
+      D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, nUniqueId);
       if (ITEM_MarkUniqueAsDropped(pGame, pUnit)) {
-        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0);
         D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(3, nullptr, pUnit, nullptr, 0, 0);
         return 1;
       }
     }
 
-    D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pUnit, -1);
+    D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, -1);
     return 0;
 }
 
@@ -619,11 +619,11 @@ static int __stdcall ITEM_RollForcedMagicAffix(D2ItemGenContextStrc * pItemGenCt
       D2Common::ITEMS::Items::SetMagicSuffix(pUnit, wForcedPrefixOrRandomSuffix, 0);
     }
     if (!wForcedPrefixOrRandomSuffix && !wRandomPrefixOrForcedSuffix) {
-      D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pUnit);
+      D2Common::ITEMS::Items::GetItemsTxtCode(pUnit);
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x372);
       exit(-1);
     }
-    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0);
     return 1;
 }
 
@@ -631,7 +631,7 @@ static int __stdcall ITEM_RollForcedMagicAffix(D2ItemGenContextStrc * pItemGenCt
 // for items below magic quality, items without an inventory graphic, stackables, or items with no
 // max socket count. Caps the max socket count by pGame->nDifficulty (+0x6D, MOVZX at 556ba9):
 // normal 3, nightmare 4, hell 6. Items with version < 100 that are armor get no sockets. Rolls
-// UNIT_GetModuloFromSeed(seed,100); the roll is forced to 0 when gen-context flag 0x10 is set and
+// UnitGetModuloFromSeed(seed,100); the roll is forced to 0 when gen-context flag 0x10 is set and
 // any item with flag 0x8 is skipped. Unless the context forces sockets (0x800), the roll must be
 // below 0x21. On success sets ITEMFLAG_SOCKETED and calls the D2Common ITEM_RollSocketCount with
 // modseed % max + 1 (versioned items) or the max capped at 3, 2 for helms (version 0). No return value.
@@ -640,17 +640,17 @@ static void __stdcall ITEM_RollSocketCount(::SGAMEDATA * pGame, D2UnitStrc * pUn
     if (D2Common::ITEMS::Items::GetItemQuality(pUnit) < 2) {
       return;
     }
-    if (!D2Common::ITEMS::Items::ITEM_GetItemsTxt_bHasInv(pUnit)) {
+    if (!D2Common::ITEMS::Items::GetItemsTxtHasInv(pUnit)) {
       return;
     }
     if (D2Common::ITEMS::Items::IsStackable(pUnit)) {
       return;
     }
-    if (!D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pUnit)) {
+    if (!D2Common::ITEMS::Items::GetMaxSockCount(pUnit)) {
       return;
     }
 
-    int nMaxSockCount = D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pUnit);
+    int nMaxSockCount = D2Common::ITEMS::Items::GetMaxSockCount(pUnit);
     switch (pGame->nDifficulty) {
       case 0:
         if (nMaxSockCount >= 3) {
@@ -671,11 +671,11 @@ static void __stdcall ITEM_RollSocketCount(::SGAMEDATA * pGame, D2UnitStrc * pUn
     if (nMaxSockCount <= 0) {
       return;
     }
-    if (D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) < 100 && D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Armor)) {
+    if (D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit) < 100 && D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Armor)) {
       return;
     }
 
-    int nSocketRoll = D2Common::Seed::UNIT_GetModuloFromSeed(D2Common::ITEMS::Items::GetItemSeed(pUnit), 100);
+    int nSocketRoll = D2Common::Seed::UnitGetModuloFromSeed(D2Common::ITEMS::Items::GetItemSeed(pUnit), 100);
     if (pItemGenContext->nFlags & ITEMFLAG_IGNORE) {
       return;
     }
@@ -686,15 +686,15 @@ static void __stdcall ITEM_RollSocketCount(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return;
     }
 
-    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_SOCKETED, 1);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_SOCKETED, 1);
     int nSockets;
-    if (D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) >= 1) {
+    if (D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit) >= 1) {
       nSockets = D2Common::ITEMS::Items::GetModSeed(pUnit) % nMaxSockCount + 1;
     } else {
       if (nMaxSockCount > 3) {
         nMaxSockCount = 3;
       }
-      if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Helm) && nMaxSockCount > 2) {
+      if (D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Helm) && nMaxSockCount > 2) {
         nMaxSockCount = 2;
       }
 
@@ -704,15 +704,15 @@ static void __stdcall ITEM_RollSocketCount(::SGAMEDATA * pGame, D2UnitStrc * pUn
     D2Common::ITEMS::Items::ITEM_RollSocketCount(pUnit, nSockets);
 }
 
-// Conditionally makes an item ethereal during drop generation. Eligible items are weapons or armor with durability, not unique or set quality, not quest items, and not flagged to suppress ethereal (pItemGenContext bit 1). Triggers on a 5% RNG roll or if the drop context forces ethereal (bit 2 or flag 0x400000). Applies ITEMMOD_ApplyEtherealBonus and halves max durability (setting current durability to the new max).
+// Conditionally makes an item ethereal during drop generation. Eligible items are weapons or armor with durability, not unique or set quality, not quest items, and not flagged to suppress ethereal (pItemGenContext bit 1). Triggers on a 5% RNG roll or if the drop context forces ethereal (bit 2 or flag 0x400000). Applies ApplyEtherealBonus and halves max durability (setting current durability to the new max).
 static void ITEM_ApplyEthereal(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     if (pItemGenContext->nFlags & 2) {
       return;
     }
-    if (!D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon) && !D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_AnyArmor)) {
+    if (!D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon) && !D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_AnyArmor)) {
       return;
     }
-    if (!D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(pUnit)) {
+    if (!D2Common::ITEMS::Items::CheckIfItemHasDurability(pUnit)) {
       return;
     }
     switch (D2Common::ITEMS::Items::GetItemQuality(pUnit)) {
@@ -725,19 +725,19 @@ static void ITEM_ApplyEthereal(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemG
     }
 
     BOOL bEthereal = FALSE;
-    if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(D2Common::ITEMS::Items::GetItemSeed(pUnit), 100) < 5) {
+    if ((int)D2Common::Seed::UnitGetModuloFromSeed(D2Common::ITEMS::Items::GetItemSeed(pUnit), 100) < 5) {
       bEthereal = TRUE;
     }
     if (pItemGenContext->neD2ItemFlag & ITEMFLAG_ETHEREAL) {
       bEthereal = TRUE;
     }
     if ((pItemGenContext->nFlags & 4) || bEthereal) {
-      D2Common::ITEMS::ItemMods::ITEMMOD_ApplyEtherealBonus(pUnit);
-      if (D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(pUnit)) {
-        int32_t nMaxDurability = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_maxdurability, 0) / 2 + 1;
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxdurability, nMaxDurability, 0);
-        int32_t nDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdurability, 0);
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_durability, nDurability, 0);
+      D2Common::ITEMS::ItemMods::ApplyEtherealBonus(pUnit);
+      if (D2Common::ITEMS::Items::CheckIfItemHasDurability(pUnit)) {
+        int32_t nMaxDurability = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_maxdurability, 0) / 2 + 1;
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdurability, nMaxDurability, 0);
+        int32_t nDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxdurability, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_durability, nDurability, 0);
       }
     }
 }
@@ -748,7 +748,7 @@ static void __stdcall ITEM_ApplySpecialTypeProperties(D2UnitStrc * pUnit, ::SGAM
     uint32_t dwFileIndex;
     int32_t nIndex;
     int32_t nSuffixParam;
-    eD2ItemTypes eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit);
+    eD2ItemTypes eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit);
     switch (eItemType) {
       case ITEMTYPE_Charm:
         ITEM_RollForcedMagicAffix(pItemGenContext, pUnit);
@@ -759,7 +759,7 @@ static void __stdcall ITEM_ApplySpecialTypeProperties(D2UnitStrc * pUnit, ::SGAM
         dwFileIndex_00 = UnitGetClass(pItemGenContext->pUnit);
       }
 
-      D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pUnit, dwFileIndex_00);
+      D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, dwFileIndex_00);
       return;
       case ITEMTYPE_PlayerBodyPart:
         dwFileIndex = pItemGenContext->dwFileIndex;
@@ -767,8 +767,8 @@ static void __stdcall ITEM_ApplySpecialTypeProperties(D2UnitStrc * pUnit, ::SGAM
         dwFileIndex = UnitGetClass(pItemGenContext->pUnit);
       }
 
-      D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pUnit, dwFileIndex);
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_BODYPART, 1);
+      D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, dwFileIndex);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_BODYPART, 1);
       return;
       case ITEMTYPE_Scroll:
         nSuffixParam = 0;
@@ -787,12 +787,12 @@ static void __stdcall ITEM_ApplySpecialTypeProperties(D2UnitStrc * pUnit, ::SGAM
 // Expansion variant of ITEM_ApplySpecialTypeProperties. Applies all type-specific fixups non-exclusively using IsOfType checks (no switch): Charm gets forced magic affix, BodyPart/PlayerBodyPart get file index from ctx, Scroll/Book get magic suffix from scroll-book index. Does NOT roll sockets; always falls through to StaffMod.
 static void ITEM_ApplySpecialTypePropertiesExp(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     uint32_t dwFileIndex;
-    uint32_t bIsType = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Charm);
+    uint32_t bIsType = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Charm);
     if (bIsType) {
       ITEM_RollForcedMagicAffix(pItemGenContext, pUnit);
     }
 
-    uint32_t bTypeCheck = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_BodyPart);
+    uint32_t bTypeCheck = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_BodyPart);
     if (bTypeCheck) {
       DWORD dwFileIndex_00;
       dwFileIndex_00 = pItemGenContext->dwFileIndex;
@@ -800,26 +800,26 @@ static void ITEM_ApplySpecialTypePropertiesExp(D2UnitStrc * pUnit, D2ItemGenCont
         dwFileIndex_00 = UnitGetClass(pItemGenContext->pUnit);
       }
 
-      D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pUnit, dwFileIndex_00);
+      D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, dwFileIndex_00);
     }
 
-    bTypeCheck = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_PlayerBodyPart);
+    bTypeCheck = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_PlayerBodyPart);
     if (bTypeCheck) {
       dwFileIndex = pItemGenContext->dwFileIndex;
       if (pItemGenContext->pUnit) {
         dwFileIndex = UnitGetClass(pItemGenContext->pUnit);
       }
 
-      D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pUnit, dwFileIndex);
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_BODYPART, 1);
+      D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, dwFileIndex);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_BODYPART, 1);
     }
 
-    bTypeCheck = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Scroll);
+    bTypeCheck = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Scroll);
     if (bTypeCheck) {
       D2Common::ITEMS::Items::SetMagicSuffix(pUnit, (int16_t)SKILLS::Items::ITEMMOD_GetScrollBookIndex(pUnit, 1), 0);
     }
 
-    bTypeCheck = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Book);
+    bTypeCheck = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Book);
     if (bTypeCheck) {
       D2Common::ITEMS::Items::SetMagicSuffix(pUnit, (int16_t)SKILLS::Items::ITEMMOD_GetScrollBookIndex(pUnit, 0), 0);
     }
@@ -829,7 +829,7 @@ static void ITEM_ApplySpecialTypePropertiesExp(D2UnitStrc * pUnit, D2ItemGenCont
 
 // 1.14d mac: 001c30c6
 static void __stdcall ITEM_ApplyNormalTypeProperties(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
-    uint16_t wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
+    uint16_t wItemVersion = D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit);
     if (!wItemVersion) {
       ITEM_ApplySpecialTypeProperties(pUnit, pGame, pItemGenContext);
       return;
@@ -844,7 +844,7 @@ uint32_t __stdcall ITEM_RollItemQuality(D2UnitStrc * pUnit, D2ItemGenContextStrc
     // Static local variables (originally global data)
     static int gaItemQualityTierTable[6] = { 0x7, 0x6, 0x5, 0x4, 0x3, 0x2 }; D2_STATIC_GUARD(gaItemQualityTierTable, "D2Game::ITEMS::Items::Drop::ITEM_RollItemQuality::gaItemQualityTierTable");
 
-    if (D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) >= 1 && pItemGenContext->eQuality != QUALITY_INVALID) {
+    if (D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit) >= 1 && pItemGenContext->eQuality != QUALITY_INVALID) {
       return pItemGenContext->eQuality;
     }
 
@@ -854,14 +854,14 @@ uint32_t __stdcall ITEM_RollItemQuality(D2UnitStrc * pUnit, D2ItemGenContextStrc
       exit(-1);
     }
 
-    uint16_t nQualityTier = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) >= 1 ? 100 : 0;
-    D2ItemRatioTxt* pQualityRatioRow = D2Common::DATATBLS::ItemTbls::TXT_QualityRatio_GetLine(!pUnit ? -1 : UnitGetClass(pUnit), pGame->nDifficulty, nQualityTier);
+    uint16_t nQualityTier = D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit) >= 1 ? 100 : 0;
+    D2ItemRatioTxt* pQualityRatioRow = D2Common::DATATBLS::ItemTbls::QualityRatioGetLine(!pUnit ? -1 : UnitGetClass(pUnit), pGame->nDifficulty, nQualityTier);
     if (!pQualityRatioRow) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x486);
       exit(-1);
     }
 
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pUnit ? -1 : UnitGetClass(pUnit));
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pUnit ? -1 : UnitGetClass(pUnit));
     if (!pItemTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x489);
       exit(-1);
@@ -873,8 +873,8 @@ uint32_t __stdcall ITEM_RollItemQuality(D2UnitStrc * pUnit, D2ItemGenContextStrc
 
     int32_t nItemLevel = pItemGenContext->nItemLevel;
     int32_t nChance = 0;
-    if (D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) >= 1) {
-      if (D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Miscellaneous)) {
+    if (D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit) >= 1) {
+      if (D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Miscellaneous)) {
         nItemLevel = 1;
       } else {
         nItemLevel -= pItemTxt->nLevel;
@@ -885,7 +885,7 @@ uint32_t __stdcall ITEM_RollItemQuality(D2UnitStrc * pUnit, D2ItemGenContextStrc
     }
 
     eD2ItemQuality eQuality = QUALITY_LOW;
-    if (D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) >= 1) {
+    if (D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit) >= 1) {
       for (uint32_t i = 0; i < 6; ++i) {
         switch (gaItemQualityTierTable[i]) {
           case QUALITY_UNIQUE:
@@ -914,7 +914,7 @@ uint32_t __stdcall ITEM_RollItemQuality(D2UnitStrc * pUnit, D2ItemGenContextStrc
             break;
         }
 
-        if (nChance <= 0 || !D2Common::Seed::RANDOM_RandomNumberSelector(D2Common::ITEMS::Items::GetItemSeed(pUnit), nChance)) {
+        if (nChance <= 0 || !D2Common::Seed::RandomRandomNumberSelector(D2Common::ITEMS::Items::GetItemSeed(pUnit), nChance)) {
           return eQuality;
         }
       }
@@ -951,7 +951,7 @@ uint32_t __stdcall ITEM_RollItemQuality(D2UnitStrc * pUnit, D2ItemGenContextStrc
           nChance = 1;
         }
 
-        if (!D2Common::Seed::RANDOM_RandomNumberSelector(D2Common::ITEMS::Items::GetItemSeed(pUnit), nChance)) {
+        if (!D2Common::Seed::RandomRandomNumberSelector(D2Common::ITEMS::Items::GetItemSeed(pUnit), nChance)) {
           return eQuality;
         }
       }
@@ -971,7 +971,7 @@ static void ITEM_ClearAllMagicAffixes(D2UnitStrc * * ppUnit) {
 
     D2Common::ITEMS::Items::SetRarePrefix(*ppUnit, 0);
     D2Common::ITEMS::Items::SetRareSuffix(*ppUnit, 0);
-    D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(*ppUnit, -1);
+    D2Common::ITEMS::Items::SetItemDataFileIndex(*ppUnit, -1);
 }
 
 // 1.14d mac: 001c3050
@@ -979,12 +979,12 @@ static void __stdcall ITEM_FallbackToNormalQuality(::SGAMEDATA * pGame, D2ItemGe
     ITEM_ClearAllMagicAffixes(ppUnit);
     D2Common::ITEMS::Items::SetModSeed(*ppUnit, nModSeedVal);
     D2SeedStrc* pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppUnit);
-    D2Common::Seed::InitSeed_Param_666(pSeed, nModSeedVal);
+    D2Common::Seed::InitSeedParam666(pSeed, nModSeedVal);
     ITEM_RollItemQuality(*ppUnit, pItemGenContext);
     D2Common::ITEMS::Items::SetItemQuality(*ppUnit, QUALITY_NORMAL);
     pItemGenContext->eQuality = QUALITY_NORMAL;
     D2UnitStrc* pUnit = *ppUnit;
-    int16_t wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
+    int16_t wItemVersion = D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit);
     if (!wItemVersion) {
       ITEM_ApplySpecialTypeProperties(pUnit, pGame, pItemGenContext);
       return;
@@ -999,12 +999,12 @@ static BOOL ITEM_FallbackToSuperiorQuality(D2ItemGenContextStrc * pItemGenContex
     ITEM_ClearAllMagicAffixes(ppUnit);
     D2Common::ITEMS::Items::SetModSeed(*ppUnit, *pnSeed);
     D2SeedStrc* pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppUnit);
-    D2Common::Seed::InitSeed_Param_666(pSeed, *pnSeed);
+    D2Common::Seed::InitSeedParam666(pSeed, *pnSeed);
     ITEM_RollItemQuality(*ppUnit, pItemGenContext);
     D2Common::ITEMS::Items::SetItemQuality(*ppUnit, QUALITY_SUPERIOR);
     pItemGenContext->eQuality = QUALITY_SUPERIOR;
     pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppUnit);
-    int32_t nNewSeedLow = D2Common::Seed::GetSeed_nSeedLow(pSeed);
+    int32_t nNewSeedLow = D2Common::Seed::GetSeedSeedLow2(pSeed);
     *pnSeed = nNewSeedLow;
     BOOL BVar1 = SKILLS::Items::ITEMMOD_RollSuperiorQualityMods(*ppUnit, pItemGenContext);
     return BVar1;
@@ -1016,12 +1016,12 @@ static BOOL __stdcall ITEM_FallbackToMagicQuality(D2ItemGenContextStrc * pItemGe
     ITEM_ClearAllMagicAffixes(ppUnit);
     D2Common::ITEMS::Items::SetModSeed(*ppUnit, *pnSeed);
     D2SeedStrc* pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppUnit);
-    D2Common::Seed::InitSeed_Param_666(pSeed, *pnSeed);
+    D2Common::Seed::InitSeedParam666(pSeed, *pnSeed);
     ITEM_RollItemQuality(*ppUnit, pItemGenContext);
     D2Common::ITEMS::Items::SetItemQuality(*ppUnit, QUALITY_MAGIC);
     pItemGenContext->eQuality = QUALITY_MAGIC;
     pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppUnit);
-    uint32_t nNewSeedLow = D2Common::Seed::GetSeed_nSeedLow(pSeed);
+    uint32_t nNewSeedLow = D2Common::Seed::GetSeedSeedLow2(pSeed);
     *pnSeed = nNewSeedLow;
     BOOL BVar1 = ITEM_RollMagicPrefixSuffix(pItemGenContext, ppUnit);
     return BVar1;
@@ -1032,12 +1032,12 @@ static BOOL ITEM_FallbackToRareQuality(D2ItemGenContextStrc * pItemGenContext, D
     ITEM_ClearAllMagicAffixes(ppUnit);
     D2Common::ITEMS::Items::SetModSeed(*ppUnit, *pnSeed);
     D2SeedStrc* pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppUnit);
-    D2Common::Seed::InitSeed_Param_666(pSeed, *pnSeed);
+    D2Common::Seed::InitSeedParam666(pSeed, *pnSeed);
     ITEM_RollItemQuality(*ppUnit, pItemGenContext);
     D2Common::ITEMS::Items::SetItemQuality(*ppUnit, QUALITY_RARE);
     pItemGenContext->eQuality = QUALITY_RARE;
     pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppUnit);
-    uint32_t nNewSeedLow = D2Common::Seed::GetSeed_nSeedLow(pSeed);
+    uint32_t nNewSeedLow = D2Common::Seed::GetSeedSeedLow2(pSeed);
     *pnSeed = nNewSeedLow;
     BOOL BVar1 = SKILLS::Items::RollingItem(*ppUnit, pItemGenContext);
     return BVar1;
@@ -1051,7 +1051,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
       return 0;
     }
 
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pItem ? -1 : UnitGetClass(pItem));
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pItem ? -1 : UnitGetClass(pItem));
     if (!pItemTxt) {
       return 0;
     }
@@ -1070,20 +1070,20 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
     }
     D2Common::ITEMS::Items::SetItemQuality(*ppItem, eQuality);
 
-    if (D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_magic(*ppItem)) {
+    if (D2Common::ITEMS::Items::GetTxtItemTypesMagic(*ppItem)) {
       if (D2Common::ITEMS::Items::IsQuestItem(*ppItem)) {
         D2Common::ITEMS::Items::SetItemQuality(*ppItem, QUALITY_UNIQUE);
-      } else if (!D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(*ppItem)) {
+      } else if (!D2Common::ITEMS::Items::CheckItemDataItemQualityIsMagicOrBetter(*ppItem)) {
         D2Common::ITEMS::Items::SetItemQuality(*ppItem, QUALITY_MAGIC);
       }
     }
-    if (!D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_rare(*ppItem) && D2Common::ITEMS::Items::GetItemQuality(*ppItem) == QUALITY_RARE) {
+    if (!D2Common::ITEMS::Items::GetTxtItemTypesRare(*ppItem) && D2Common::ITEMS::Items::GetItemQuality(*ppItem) == QUALITY_RARE) {
       D2Common::ITEMS::Items::SetItemQuality(*ppItem, QUALITY_MAGIC);
     }
     if (D2Common::ITEMS::Items::IsUnique(*ppItem)) {
       D2Common::ITEMS::Items::SetItemQuality(*ppItem, QUALITY_UNIQUE);
     }
-    if (D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_normal(*ppItem)) {
+    if (D2Common::ITEMS::Items::GetTxtItemTypesNormal(*ppItem)) {
       D2Common::ITEMS::Items::SetItemQuality(*ppItem, QUALITY_NORMAL);
     }
 
@@ -1092,7 +1092,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
     int32_t nMaxDurability;
     switch (D2Common::ITEMS::Items::GetItemQuality(*ppItem)) {
       case QUALITY_LOW: {
-        int nLowSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
+        int nLowSeed = D2Common::Seed::GetSeedSeedLow2(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
         if (!SKILLS::Items::ITEMMOD_ApplyCrudeQualityVersioned(*ppItem, pItemGenContext)) {
           ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nLowSeed);
         }
@@ -1102,8 +1102,8 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
         ITEM_ApplyNormalTypeProperties(pGame, *ppItem, pItemGenContext);
         break;
       case QUALITY_SUPERIOR: {
-        D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(*ppItem, -1);
-        int nLowSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
+        D2Common::ITEMS::Items::SetItemDataFileIndex(*ppItem, -1);
+        int nLowSeed = D2Common::Seed::GetSeedSeedLow2(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
         if (!SKILLS::Items::ITEMMOD_RollSuperiorQualityMods(*ppItem, pItemGenContext)) {
           ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nLowSeed);
         }
@@ -1112,7 +1112,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
       case QUALITY_RARE:
         D2Common::ITEMS::Items::SetRarePrefix(*ppItem, 0);
         D2Common::ITEMS::Items::SetRareSuffix(*ppItem, 0);
-        nSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
+        nSeed = D2Common::Seed::GetSeedSeedLow2(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
         if (!SKILLS::Items::RollingItem(*ppItem, pItemGenContext)) {
           if (!ITEM_FallbackToMagicQuality(pItemGenContext, ppItem, &nSeed) && !ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
             ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
@@ -1120,7 +1120,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
         }
         break;
       case QUALITY_MAGIC:
-        nSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
+        nSeed = D2Common::Seed::GetSeedSeedLow2(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
         if (!ITEM_RollMagicPrefixSuffix(pItemGenContext, ppItem)) {
           if (!ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
             ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
@@ -1128,14 +1128,14 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
         }
         break;
       case QUALITY_UNIQUE:
-        D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(*ppItem, -1);
-        nSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
+        D2Common::ITEMS::Items::SetItemDataFileIndex(*ppItem, -1);
+        nSeed = D2Common::Seed::GetSeedSeedLow2(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
         if (!ITEM_RollUniqueItem(pGame, *ppItem, pItemGenContext)) {
-          if (D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(*ppItem) && D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(*ppItem) >= 1) {
-            nDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(*ppItem, UNITSTAT_durability, 0);
-            nMaxDurability = D2Common::Stats::StatsEx::SERVER_GetUnitStat(*ppItem, UNITSTAT_maxdurability, 0);
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_durability, 3 * nDurability < 0xff ? 3 * nDurability : 0xff, 0);
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_maxdurability, 3 * nMaxDurability < 0xff ? 3 * nMaxDurability : 0xff, 0);
+          if (D2Common::ITEMS::Items::CheckIfItemHasDurability(*ppItem) && D2Common::ITEMS::Items::GetItemDataItemVersion(*ppItem) >= 1) {
+            nDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(*ppItem, UNITSTAT_durability, 0);
+            nMaxDurability = D2Common::Stats::StatsEx::GetUnitStat(*ppItem, UNITSTAT_maxdurability, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_durability, 3 * nDurability < 0xff ? 3 * nDurability : 0xff, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_maxdurability, 3 * nMaxDurability < 0xff ? 3 * nMaxDurability : 0xff, 0);
           }
           if (!ITEM_FallbackToRareQuality(pItemGenContext, ppItem, &nSeed) && !ITEM_FallbackToMagicQuality(pItemGenContext, ppItem, &nSeed) && !ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
             ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
@@ -1145,7 +1145,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
       case QUALITY_CRAFTED: {
         D2Common::ITEMS::Items::SetRarePrefix(*ppItem, 0);
         D2Common::ITEMS::Items::SetRareSuffix(*ppItem, 0);
-        int nLowSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
+        int nLowSeed = D2Common::Seed::GetSeedSeedLow2(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
         if (!SKILLS::Items::ITEMMOD_RollRareAffixes(*ppItem, pItemGenContext)) {
           ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nLowSeed);
         }
@@ -1154,7 +1154,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
       case QUALITY_TAMPERED: {
         D2Common::ITEMS::Items::SetRarePrefix(*ppItem, 0);
         D2Common::ITEMS::Items::SetRareSuffix(*ppItem, 0);
-        nSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
+        nSeed = D2Common::Seed::GetSeedSeedLow2(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
         uint16_t wPrefix = SKILLS::Items::ITEMMOD_SelectMagicAffixVersioned(*ppItem, 1);
         uint16_t wSuffix = SKILLS::Items::ITEMMOD_SelectMagicAffixVersioned(*ppItem, 0);
         if (wPrefix && wSuffix) {
@@ -1166,14 +1166,14 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
         break;
       }
       case QUALITY_SET:
-        D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(*ppItem, -1);
-        nSeed = D2Common::Seed::GetSeed_nSeedLow(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
+        D2Common::ITEMS::Items::SetItemDataFileIndex(*ppItem, -1);
+        nSeed = D2Common::Seed::GetSeedSeedLow2(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
         if (!SKILLS::Items::ITEMMOD_GenerateSetOrUniqueVersioned(*ppItem, pItemGenContext)) {
-          if (D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(*ppItem) && D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(*ppItem) >= 1) {
-            nDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(*ppItem, UNITSTAT_durability, 0);
-            nMaxDurability = D2Common::Stats::StatsEx::SERVER_GetUnitStat(*ppItem, UNITSTAT_maxdurability, 0);
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_durability, 2 * nDurability < 0xff ? 2 * nDurability : 0xff, 0);
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_maxdurability, 2 * nMaxDurability < 0xff ? 2 * nMaxDurability : 0xff, 0);
+          if (D2Common::ITEMS::Items::CheckIfItemHasDurability(*ppItem) && D2Common::ITEMS::Items::GetItemDataItemVersion(*ppItem) >= 1) {
+            nDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(*ppItem, UNITSTAT_durability, 0);
+            nMaxDurability = D2Common::Stats::StatsEx::GetUnitStat(*ppItem, UNITSTAT_maxdurability, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_durability, 2 * nDurability < 0xff ? 2 * nDurability : 0xff, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_maxdurability, 2 * nMaxDurability < 0xff ? 2 * nMaxDurability : 0xff, 0);
           }
           if (!ITEM_FallbackToMagicQuality(pItemGenContext, ppItem, &nSeed) && !ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
             ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
@@ -1187,7 +1187,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
     if (D2Common::ITEMS::Items::GetItemQuality(*ppItem) <= 0 || D2Common::ITEMS::Items::GetItemQuality(*ppItem) >= 10) {
       return 0;
     }
-    if (D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(*ppItem) >= 100) {
+    if (D2Common::ITEMS::Items::GetItemDataItemVersion(*ppItem) >= 100) {
       ITEM_ApplyEthereal(*ppItem, pItemGenContext);
     }
     switch (D2Common::ITEMS::Items::GetItemQuality(*ppItem)) {
@@ -1198,7 +1198,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
         break;
     }
 
-    if (D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(*ppItem) >= 100) {
+    if (D2Common::ITEMS::Items::GetItemDataItemVersion(*ppItem) >= 100) {
       switch (D2Common::ITEMS::Items::GetItemQuality(*ppItem)) {
         case QUALITY_LOW:
         case QUALITY_NORMAL:
@@ -1212,7 +1212,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
             uint16_t wAutoAffix = SKILLS::Items::ITEMMOD_RollMagicAffixVersionedEx(*ppItem, 0, 1, 0, 1, 0, nAutoPrefix);
             if (wAutoAffix > 0) {
               D2Common::ITEMS::Items::SetAutoMagic(*ppItem, wAutoAffix);
-              D2MagicAffixTxt* pMagicAffixTxt = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(wAutoAffix);
+              D2MagicAffixTxt* pMagicAffixTxt = D2Common::DATATBLS::ItemTbls::MagicaffixesGetLine(wAutoAffix);
               D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(0, nullptr, *ppItem, pMagicAffixTxt, 0, 0);
             }
           }
@@ -1225,22 +1225,22 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
 
 static inline void ITEM_RollVariantGraphic(D2UnitStrc * pUnit) {
     DWORD dwVariant;
-    if (!D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_varinvgfx(pUnit)) {
+    if (!D2Common::ITEMS::Items::GetTxtItemTypesVarinvgfx(pUnit)) {
       return;
     }
 
-    *(uint8_t*)&dwVariant = (uint8_t)Seed::RollBetweenMinAndMax(&pUnit->sSeed, 0, D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_varinvgfx(pUnit));
-    D2Common::ITEMS::Items::ITEM_SetItemData_bVariant(pUnit, (BYTE)dwVariant);
+    *(uint8_t*)&dwVariant = (uint8_t)Seed::RollBetweenMinAndMax(&pUnit->sSeed, 0, D2Common::ITEMS::Items::GetTxtItemTypesVarinvgfx(pUnit));
+    D2Common::ITEMS::Items::SetItemDataVariant(pUnit, (BYTE)dwVariant);
 }
 
 // Initializes the base (pre-affix) stats of a freshly created item unit based on its item type. Gold items get a seeded random gold amount (clamped to inventory limit if owned by a player). Quivers/stackables roll a quantity between min and max stack (seeded), forced to 1 if magic-or-better; weapons/armor roll durability and max-durability (seeded, capped at 255), armor also sets block% and rolls base AC, weapons set attack/velocity rate and base damage. Rolls varinvgfx variant. If bApplyQuality and a generation context is supplied, calls ITEM_ApplyQualityAndAffixes and, for quest items, attaches a stat list storing the quest item difficulty and marks it identified. pGame/pItem=target item, pItemGenCtx=generation parameters (preset quantity etc.). Returns a BOOL in EAX.
 // Returns a BOOL: the epilogue loads EAX explicitly and two of the three callers branch on it, so every server-side item creation decided whether to keep or immediately free the item from whatever was in EAX. Parameter 2 is a D2UnitStrc** - the body dereferences it immediately and every call site passes the address of a local unit pointer; typed one level short it only worked because eUnitType sits at offset 0 and is 4 bytes wide.
 int __fastcall ITEM_InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem, D2ItemGenContextStrc * pItemGenCtx, int32_t bApplyQuality) {
-    if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(*ppItem) == ITEMTYPE_Gold) {
+    if (D2Common::ITEMS::Items::GetItemDataType(*ppItem) == ITEMTYPE_Gold) {
       int nQuantity = 1;
       if (pItemGenCtx) {
         int nItemLevel = pItemGenCtx->nItemLevel;
-        nQuantity = D2Common::Seed::UNIT_GetModuloFromSeed(&(*ppItem)->sSeed, 5 * nItemLevel) + nItemLevel;
+        nQuantity = D2Common::Seed::UnitGetModuloFromSeed(&(*ppItem)->sSeed, 5 * nItemLevel) + nItemLevel;
         if (nQuantity <= 0) {
           nQuantity = 1;
         }
@@ -1253,16 +1253,16 @@ int __fastcall ITEM_InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem
       D2UnitStrc* pItem = *ppItem;
       if (pItem) {
         if (nQuantity < 0) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_gold, 0, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_gold, 0, 0);
         } else if (UnitGetType(pItem) == UNIT_PLAYER && nQuantity > D2Common::Units::GetInventoryGoldLimit(pItem)) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_gold, 0, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_gold, 0, 0);
         } else {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_gold, nQuantity, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_gold, nQuantity, 0);
         }
       }
-    } else if (D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_quiver(*ppItem)) {
-      int32_t nMinStack = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwMinStack(*ppItem);
-      int nQuantity = nMinStack + D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, D2Common::ITEMS::Items::ITEM_GetMaxStack(*ppItem) - nMinStack);
+    } else if (D2Common::ITEMS::Items::GetTxtItemTypesQuiver(*ppItem)) {
+      int32_t nMinStack = D2Common::ITEMS::Items::GetItemsTxtMinStack(*ppItem);
+      int nQuantity = nMinStack + D2Common::Seed::RandomRandomNumberSelector(&(*ppItem)->sSeed, D2Common::ITEMS::Items::GetMaxStack(*ppItem) - nMinStack);
       if (nQuantity < 1) {
         nQuantity = 1;
       }
@@ -1271,32 +1271,32 @@ int __fastcall ITEM_InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem
         nQuantity = pItemGenCtx->nPresetQuantity;
       }
 
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_quantity, nQuantity, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_quantity, nQuantity, 0);
     } else {
-      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!*ppItem ? -1 : (*ppItem)->nClassId);
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(!*ppItem ? -1 : (*ppItem)->nClassId);
       if (!pItemsTxt) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x686);
         exit(-1);
       }
 
-      if (D2Common::ITEMS::Items::ITEMS_IsA(*ppItem, ITEMTYPE_AnyArmor)) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_toblock, pItemsTxt->bBlock, 0);
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_velocitypercent, -pItemsTxt->dwSpeed, 0);
+      if (D2Common::ITEMS::Items::ITEMSIsA(*ppItem, ITEMTYPE_AnyArmor)) {
+        D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_toblock, pItemsTxt->bBlock, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_velocitypercent, -pItemsTxt->dwSpeed, 0);
         uint32_t nMaxDurability = pItemsTxt->bDurability;
         uint32_t nHalfDurability = nMaxDurability >> 1;
-        uint32_t nDurability = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nHalfDurability) + nHalfDurability;
+        uint32_t nDurability = D2Common::Seed::RandomRandomNumberSelector(&(*ppItem)->sSeed, nHalfDurability) + nHalfDurability;
         if (nDurability >= 255) {
           nDurability = 255;
         }
 
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_durability, nDurability, 0);
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_maxdurability, nMaxDurability >= 255 ? 255 : nMaxDurability, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_durability, nDurability, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_maxdurability, nMaxDurability >= 255 ? 255 : nMaxDurability, 0);
         ITEM_RollBaseArmorClass(*ppItem);
-      } else if (D2Common::ITEMS::Items::ITEMS_IsA(*ppItem, ITEMTYPE_Weapon)) {
+      } else if (D2Common::ITEMS::Items::ITEMSIsA(*ppItem, ITEMTYPE_Weapon)) {
         if (D2Common::ITEMS::Items::IsStackable(*ppItem)) {
-          int32_t nMinStack = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwMinStack(*ppItem);
-          int nMaxStack = D2Common::ITEMS::Items::ITEM_GetMaxStack(*ppItem);
-          uint32_t nQuantity = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nMaxStack - nMinStack) + nMinStack;
+          int32_t nMinStack = D2Common::ITEMS::Items::GetItemsTxtMinStack(*ppItem);
+          int nMaxStack = D2Common::ITEMS::Items::GetMaxStack(*ppItem);
+          uint32_t nQuantity = D2Common::Seed::RandomRandomNumberSelector(&(*ppItem)->sSeed, nMaxStack - nMinStack) + nMinStack;
           if (pItemGenCtx && pItemGenCtx->nPresetQuantity > 0) {
             nQuantity = pItemGenCtx->nPresetQuantity;
           }
@@ -1305,42 +1305,42 @@ int __fastcall ITEM_InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem
             nQuantity = 1;
           }
 
-          if (D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(*ppItem)) {
+          if (D2Common::ITEMS::Items::CheckItemDataItemQualityIsMagicOrBetter(*ppItem)) {
             nQuantity = 1;
           }
 
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_quantity, nQuantity, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_quantity, nQuantity, 0);
         }
 
         uint32_t nMaxDurability = pItemsTxt->bDurability;
-        uint32_t nDurability = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nMaxDurability >> 1) + (nMaxDurability >> 1);
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_durability, nDurability >= 255 ? 255 : nDurability, 0);
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_maxdurability, nMaxDurability >= 255 ? 255 : nMaxDurability, 0);
+        uint32_t nDurability = D2Common::Seed::RandomRandomNumberSelector(&(*ppItem)->sSeed, nMaxDurability >> 1) + (nMaxDurability >> 1);
+        D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_durability, nDurability >= 255 ? 255 : nDurability, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_maxdurability, nMaxDurability >= 255 ? 255 : nMaxDurability, 0);
         ITEM_SetBaseDamageStats(*ppItem);
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_attackrate, -pItemsTxt->dwSpeed, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_attackrate, -pItemsTxt->dwSpeed, 0);
       } else {
         if (D2Common::ITEMS::Items::IsStackable(*ppItem)) {
-          int32_t nMinStack = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwMinStack(*ppItem);
-          int nMaxStack = D2Common::ITEMS::Items::ITEM_GetMaxStack(*ppItem);
-          int32_t nSpawnStack = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwSpawnStack(*ppItem);
+          int32_t nMinStack = D2Common::ITEMS::Items::GetItemsTxtMinStack(*ppItem);
+          int nMaxStack = D2Common::ITEMS::Items::GetMaxStack(*ppItem);
+          int32_t nSpawnStack = D2Common::ITEMS::Items::GetItemsTxtSpawnStack(*ppItem);
           if (nSpawnStack < nMinStack || !nSpawnStack) {
             nSpawnStack = nMinStack > nMaxStack ? nMinStack : nMaxStack;
           }
 
-          uint32_t nQuantity = D2Common::Seed::RANDOM_RandomNumberSelector(&(*ppItem)->sSeed, nSpawnStack - nMinStack) + nMinStack;
+          uint32_t nQuantity = D2Common::Seed::RandomRandomNumberSelector(&(*ppItem)->sSeed, nSpawnStack - nMinStack) + nMinStack;
           if (pItemGenCtx && pItemGenCtx->nPresetQuantity > 0) {
             nQuantity = pItemGenCtx->nPresetQuantity;
           }
 
-          if (D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(*ppItem) || nQuantity < 1) {
+          if (D2Common::ITEMS::Items::CheckItemDataItemQualityIsMagicOrBetter(*ppItem) || nQuantity < 1) {
             nQuantity = 1;
           }
 
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(*ppItem, UNITSTAT_quantity, nQuantity, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_quantity, nQuantity, 0);
         }
 
-        if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(*ppItem) == ITEMTYPE_Elixir) {
-          D2Common::ITEMS::ItemMods::ITEMMOD_RollGemRuneType(*ppItem);
+        if (D2Common::ITEMS::Items::GetItemDataType(*ppItem) == ITEMTYPE_Elixir) {
+          D2Common::ITEMS::ItemMods::RollGemRuneType(*ppItem);
         }
       }
     }
@@ -1349,16 +1349,16 @@ int __fastcall ITEM_InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem
     int nResult = 1;
     if (bApplyQuality && pItemGenCtx) {
       nResult = ITEM_ApplyQualityAndAffixes(pGame, ppItem, pItemGenCtx);
-      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!*ppItem ? -1 : (*ppItem)->nClassId);
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(!*ppItem ? -1 : (*ppItem)->nClassId);
       if (pItemsTxt && pItemsTxt->bQuest && pItemsTxt->bQuestDiffCheck) {
         D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(*ppItem, STATE_none, 0x40);
         if (!pStatList) {
           pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!*ppItem ? nullptr : (*ppItem)->pMemory, 0x40, 0, UNIT_ITEM, !*ppItem ? -1 : (*ppItem)->nUnitGUID);
-          D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(*ppItem, pStatList, 1);
+          D2Common::Stats::StatsEx::AttachStatListToUnit(*ppItem, pStatList, 1);
         }
 
         D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_questitemdifficulty, pGame->nDifficulty, 0);
-        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(*ppItem, ITEMFLAG_IDENTIFIED, 1);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(*ppItem, ITEMFLAG_IDENTIFIED, 1);
       }
     }
 
@@ -1367,17 +1367,17 @@ int __fastcall ITEM_InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem
 
 // 1.14d mac: 001c5481
 void __fastcall ITEM_FreeItemInventoryAndTimers(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    int32_t iVar1 = D2Common::ITEMS::Items::ITEM_GetItemsTxt_bHasInv(pUnit);
+    int32_t iVar1 = D2Common::ITEMS::Items::GetItemsTxtHasInv(pUnit);
     if (iVar1) {
       UNIT::SUnit::UNITS_FreeInventoryItems(pGame, pUnit);
-      D2Common::INVENTORY::Inventory::STRUCT_FreeInventory(pUnit->pInventory);
+      D2Common::INVENTORY::Inventory::FreeInventory(pUnit->pInventory);
     }
 
     GAME::Event::EVENT_FreeAllTimersForUnit(pGame, pUnit);
 }
 
 static void INVENTORY_RemoveItemFromOwner(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
-    D2UnitStrc* pCurItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory);
+    D2UnitStrc* pCurItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
     while (true) {
       D2UnitStrc* pCarriedItem;
       if (pCurItem) {
@@ -1386,19 +1386,19 @@ static void INVENTORY_RemoveItemFromOwner(D2InventoryStrc * pInventory, D2UnitSt
           break;
         }
 
-        pCurItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pCurItem);
+        pCurItem = D2Common::INVENTORY::Inventory::GetNextItem(pCurItem);
       } else {
-        pCurItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
+        pCurItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
         if (!(pCurItem && pCurItem == pUnit)) {
           return;
         }
 
-        D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, nullptr);
+        D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, nullptr);
         return;
       }
     }
 
-    D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pUnit);
+    D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pUnit);
 }
 
 // IterateAllUnits per-unit callback: removes pItem from this unit's inventory.
@@ -1431,11 +1431,11 @@ BOOL __fastcall AlreadyHoldingItem(D2UnitStrc * punit, D2UnitStrc * pItem, D2Inv
       pUnitInventory = pInventory;
     }
 
-    if (pItem == D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnitInventory)) {
+    if (pItem == D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnitInventory)) {
       return 1;
     }
 
-    for (D2UnitStrc* pInvItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnitInventory); pInvItem; pInvItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pInvItem)) {
+    for (D2UnitStrc* pInvItem = D2Common::INVENTORY::Inventory::GetFirstItem(pUnitInventory); pInvItem; pInvItem = D2Common::INVENTORY::Inventory::GetNextItem(pInvItem)) {
       if (pItem == D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem)) {
         return 1;
       }
@@ -1455,14 +1455,14 @@ D2UnitStrc * __fastcall ITEM_FindUniqueItemByFileIndex(D2UnitStrc * pUnit, int n
       return nullptr;
     }
 
-    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
-    if (pItem && UnitGetType(pItem) == UNIT_ITEM && D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_UNIQUE && D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pItem) == nFileIndex) {
+    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
+    if (pItem && UnitGetType(pItem) == UNIT_ITEM && D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_UNIQUE && D2Common::ITEMS::Items::GetItemDataFileIndex(pItem) == nFileIndex) {
       return pItem;
     }
 
-    for (D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory); pNode; pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pNode)) {
+    for (D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory); pNode; pNode = D2Common::INVENTORY::Inventory::GetNextItem(pNode)) {
       pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
-      if (pItem && UnitGetType(pItem) == UNIT_ITEM && D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_UNIQUE && D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pItem) == nFileIndex && D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem) != INVPAGE_TRADEGRID1) {
+      if (pItem && UnitGetType(pItem) == UNIT_ITEM && D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_UNIQUE && D2Common::ITEMS::Items::GetItemDataFileIndex(pItem) == nFileIndex && D2Common::ITEMS::Items::GetContainingInventoryPage(pItem) != INVPAGE_TRADEGRID1) {
         return pItem;
       }
     }
@@ -1482,11 +1482,11 @@ D2UnitStrc * __fastcall HasQuestItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
       /* Check cursor item: do code and mode (norm, nightmare, hell) match ? */ return nullptr;
     }
 
-    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnitInventory);
+    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnitInventory);
     if (pItem) {
-      nItemClassId = D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pItem);
+      nItemClassId = D2Common::ITEMS::Items::GetItemsTxtCode(pItem);
       if (dwItemCode == nItemClassId) {
-        pItemData = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pItem));
+        pItemData = D2Common::DATATBLS::ItemTbls::ItemsGetLine(UnitGetClass(pItem));
         if (!pItemData) {
           /* Iterate over all items in inventory and check them one by one: do code and
                          mode (norm, nightmare, hell) match ? */ return pItem;
@@ -1496,7 +1496,7 @@ D2UnitStrc * __fastcall HasQuestItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
                          mode (norm, nightmare, hell) match ? */ return pItem;
         }
 
-        nQuestItemDifficulty = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_questitemdifficulty, 0);
+        nQuestItemDifficulty = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_questitemdifficulty, 0);
         if ((int)(uint32_t)pGame->nDifficulty <= nQuestItemDifficulty) {
           /* Iterate over all items in inventory and check them one by one: do code and
                          mode (norm, nightmare, hell) match ? */ return pItem;
@@ -1504,7 +1504,7 @@ D2UnitStrc * __fastcall HasQuestItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
       }
     }
 
-    pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnitInventory);
+    pItem = D2Common::INVENTORY::Inventory::GetFirstItem(pUnitInventory);
     do {
       D2UnitStrc* pCarriedItem;
       if (!pItem) {
@@ -1512,9 +1512,9 @@ D2UnitStrc * __fastcall HasQuestItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
       }
 
       pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
-      nItemClassId = D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pCarriedItem);
+      nItemClassId = D2Common::ITEMS::Items::GetItemsTxtCode(pCarriedItem);
       if (dwItemCode == nItemClassId) {
-        pCarriedItemLocation = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pCarriedItem);
+        pCarriedItemLocation = D2Common::ITEMS::Items::GetContainingInventoryPage(pCarriedItem);
         if (pCarriedItemLocation != INVPAGE_TRADEGRID1) {
           if (!pCarriedItem) {
             nItemClassId = -1;
@@ -1522,7 +1522,7 @@ D2UnitStrc * __fastcall HasQuestItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
             nItemClassId = UnitGetClass(pCarriedItem);
           }
 
-          pItemData = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+          pItemData = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
           if (!pItemData) {
             return pCarriedItem;
           }
@@ -1533,14 +1533,14 @@ D2UnitStrc * __fastcall HasQuestItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
             return pCarriedItem;
           }
 
-          nQuestItemDifficulty = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCarriedItem, UNITSTAT_questitemdifficulty, 0);
+          nQuestItemDifficulty = D2Common::Stats::StatsEx::StatsGetCurrentStat(pCarriedItem, UNITSTAT_questitemdifficulty, 0);
           if ((int)(uint32_t)pGame->nDifficulty <= nQuestItemDifficulty) {
             return pCarriedItem;
           }
         }
       }
 
-      pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItem);
+      pItem = D2Common::INVENTORY::Inventory::GetNextItem(pItem);
     } while (true);
 }
 
@@ -1551,16 +1551,16 @@ int32_t __fastcall GetLevel(D2UnitStrc * pUnit, eD2LevelId eLevel) {
     if (pUnit) {
       D2RoomStrc* pRoom;
       if (UnitGetType(pUnit) == UNIT_MONSTER) {
-        nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+        nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
         goto clamp_level;
       }
       if (UnitGetType(pUnit) == UNIT_PLAYER) {
-        nLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
+        nLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
         goto clamp_level;
       }
 
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     } else {
       if (eLevel == LEVEL_None) {
         return 1;
@@ -1569,7 +1569,7 @@ int32_t __fastcall GetLevel(D2UnitStrc * pUnit, eD2LevelId eLevel) {
 
     ::SGAMEDATA* pGame;
     pGame = UNIT::SUnit::GetGamePointer(pUnit);
-    nLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
+    nLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
     clamp_level:
     if (nLevel <= 1) {
       return 1;
@@ -1590,10 +1590,10 @@ void __fastcall ITEMS_FillItemGenerationData(::SGAMEDATA * pGame, D2ItemGenConte
     memset(pItemGenCtx, 0, sizeof(*pItemGenCtx));
     pItemGenCtx->pGame = pGame;
     uint16_t wItemVersion;
-    wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit);
+    wItemVersion = D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit);
     pItemGenCtx->wItemFormat = wItemVersion;
     int32_t nTmp;
-    nTmp = D2Common::ITEMS::Items::ITEM_GetItemData_nItemLevel(pUnit);
+    nTmp = D2Common::ITEMS::Items::GetItemDataItemLevel(pUnit);
     pItemGenCtx->nItemLevel = nTmp;
     if (nTmp <= 0) {
       pItemGenCtx->nItemLevel = 1;
@@ -1637,16 +1637,16 @@ void __fastcall ITEMS_FillItemGenerationData(::SGAMEDATA * pGame, D2ItemGenConte
 
     pItemGenCtx->nPosY = nTmp;
     eD2ItemTypes eItemType;
-    eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit);
+    eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit);
     if (eItemType == ITEMTYPE_Gold) {
-      nClassId = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
+      nClassId = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
     } else {
       bHasPlayerNameFlag = D2Common::ITEMS::Items::IsStackable(pUnit);
       if (!bHasPlayerNameFlag) {
         goto copy_seeds_and_flags;
       }
 
-      nClassId = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_quantity, 0);
+      nClassId = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
       if (nClassId < 0) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca9);
         exit(-1);
@@ -1660,21 +1660,21 @@ void __fastcall ITEMS_FillItemGenerationData(::SGAMEDATA * pGame, D2ItemGenConte
     pItemGenCtx->nInitSeed = pUnit->nInitSeed;
     nTmp = D2Common::ITEMS::Items::GetModSeed(pUnit);
     pItemGenCtx->nModSeed = nTmp;
-    uint32_t dwFileIndex = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
+    uint32_t dwFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
     pItemGenCtx->dwFileIndex = dwFileIndex;
-    eD2ItemFlag eItemFlag = D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pUnit);
+    eD2ItemFlag eItemFlag = D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pUnit);
     pItemGenCtx->neD2ItemFlag = eItemFlag;
-    nClassId = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_durability, 0);
+    nClassId = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_durability, 0);
     pItemGenCtx->durability = nClassId;
-    nTmp = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_maxdurability, 0);
+    nTmp = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_maxdurability, 0);
     pItemGenCtx->maxDurability = nTmp;
-    dwFileIndex = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
+    dwFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
     pItemGenCtx->dwFileIndex = dwFileIndex;
     pItemGenCtx->bFromCustomData = 0;
-    eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit);
+    eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit);
     if (eItemType == ITEMTYPE_PlayerBodyPart) {
       uint8_t bIsBodyPart;
-      pcSrcName = D2Common::ITEMS::Items::ITEM_GetItemData_szPlayerName(pUnit);
+      pcSrcName = D2Common::ITEMS::Items::GetItemDataPlayerName(pUnit);
       pcDstName = pItemGenCtx->szCustomName;
       do {
         cNameChar = *pcSrcName;
@@ -1683,7 +1683,7 @@ void __fastcall ITEMS_FillItemGenerationData(::SGAMEDATA * pGame, D2ItemGenConte
         pcDstName++;
       } while (cNameChar != '\0');
 
-      bIsBodyPart = D2Common::ITEMS::Items::ITEM_GetItemData_nEarLevel(pUnit);
+      bIsBodyPart = D2Common::ITEMS::Items::GetItemDataEarLevel(pUnit);
       pItemGenCtx->bGrade = bIsBodyPart;
       return;
     }
@@ -1693,7 +1693,7 @@ void __fastcall ITEMS_FillItemGenerationData(::SGAMEDATA * pGame, D2ItemGenConte
       return;
     }
 
-    pcSrcName = D2Common::ITEMS::Items::ITEM_GetItemData_szPlayerName(pUnit);
+    pcSrcName = D2Common::ITEMS::Items::GetItemDataPlayerName(pUnit);
     pcDstName = pItemGenCtx->szCustomName;
     do {
       cNameChar = *pcSrcName;
@@ -1710,13 +1710,13 @@ int32_t __fastcall UNIT_GetMaxAvailableHPCharCode(D2UnitStrc * pUnit) {
     static int HPLISTSIZE = 0x4; D2_STATIC_GUARD(HPLISTSIZE, "D2Game::ITEMS::Items::Drop::UNIT_GetMaxAvailableHPCharCode::HPLISTSIZE");
 
     uint32_t szHpCode;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd5e);
       exit(-1);
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
     if (pGame && pGame->nDifficulty > 0) {
@@ -1737,13 +1737,13 @@ int32_t __fastcall UNIT_GetMaxAvailableMPCharCode(D2UnitStrc * pUnit) {
     static int MPLISTSIZE = 0x4; D2_STATIC_GUARD(MPLISTSIZE, "D2Game::ITEMS::Items::Drop::UNIT_GetMaxAvailableMPCharCode::MPLISTSIZE");
 
     uint32_t szMpCode;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd7d);
       exit(-1);
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
     if (pGame && pGame->nDifficulty > 0) {
@@ -1759,7 +1759,7 @@ int32_t __fastcall UNIT_GetMaxAvailableMPCharCode(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001c4059
 void __fastcall RefreshDurability(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    int nReplenishDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_replenish_durability, 0);
+    int nReplenishDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_replenish_durability, 0);
     if (!nReplenishDurability) {
       return;
     }
@@ -1774,7 +1774,7 @@ void __fastcall RefreshDurability(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001c40e1
 void __fastcall RefreshQuantity(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    int nReplenishQuantity = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_replenish_quantity, 0);
+    int nReplenishQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_replenish_quantity, 0);
     if (!nReplenishQuantity) {
       return;
     }
@@ -1792,10 +1792,10 @@ static int32_t ITEM_GetTotalMagicFind(D2UnitStrc * pUnit) {
     int32_t nOwnerMagicFind;
     if (pUnit && UnitGetType(pUnit) <= UNIT_MONSTER) {
       int32_t nMagicFind;
-      nMagicFind = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_magicbonus, 0);
+      nMagicFind = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_magicbonus, 0);
       pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
       if (pOwner) {
-        nOwnerMagicFind = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pOwner, UNITSTAT_item_magicbonus, 0);
+        nOwnerMagicFind = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pOwner, UNITSTAT_item_magicbonus, 0);
         nMagicFind += nOwnerMagicFind;
       }
 
@@ -1819,12 +1819,12 @@ int32_t __fastcall ITEMDROP_AdjustDrop(int32_t nMagicFind, int32_t nDiminishFact
 // Item quality selector. QualityRatio.txt cascading rolls: Unique(128/idx) -> Set(128/idx) -> Rare(128/idx if allowed) -> Magic(128/idx) -> Superior(128/idx) else Normal. MF applies diminishing returns via ITEMDROP_AdjustDrop. The quality modifiers in pMagicFindUnit ([0]=magic, [1]=rare, [2]=set, [3]=unique, in 1024ths) reduce each roll chance. Returns eD2ItemTypes quality enum.
 static int32_t __stdcall GAME_GetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, uint16_t * pQualityMods, int32_t nVictimLevel, uint32_t nItemClassId) {
     BOOL bHasMagicFind = FALSE;
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (!pItemTxt) {
       return 0;
     }
 
-    D2ItemTypesTxt* pItemTypeTxt = D2Common::ITEMS::Items::ItemTypes_GetLineInline(D2Common::ITEMS::Items::TXT_Items_GetType(nItemClassId));
+    D2ItemTypesTxt* pItemTypeTxt = D2Common::ITEMS::Items::ItemTypes_GetLineInline(D2Common::ITEMS::Items::ItemsGetType(nItemClassId));
     if (!pItemTypeTxt) {
       return 0;
     }
@@ -1841,7 +1841,7 @@ static int32_t __stdcall GAME_GetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * p
       return QUALITY_UNIQUE;
     }
 
-    D2ItemRatioTxt* pQualityRatio = D2Common::DATATBLS::ItemTbls::TXT_QualityRatio_GetLine(nItemClassId, pGame->nDifficulty, 100);
+    D2ItemRatioTxt* pQualityRatio = D2Common::DATATBLS::ItemTbls::QualityRatioGetLine(nItemClassId, pGame->nDifficulty, 100);
     if (!pQualityRatio) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe8d);
       exit(-1);
@@ -1874,7 +1874,7 @@ static int32_t __stdcall GAME_GetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * p
         return QUALITY_UNIQUE;
       }
 
-      if (D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
+      if (D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
         return QUALITY_UNIQUE;
       }
 
@@ -1895,7 +1895,7 @@ static int32_t __stdcall GAME_GetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * p
         return QUALITY_SET;
       }
 
-      if (D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
+      if (D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
         return QUALITY_SET;
       }
 
@@ -1917,7 +1917,7 @@ static int32_t __stdcall GAME_GetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * p
           return QUALITY_RARE;
         }
 
-        if (D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
+        if (D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
           return QUALITY_RARE;
         }
       }
@@ -1940,7 +1940,7 @@ static int32_t __stdcall GAME_GetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * p
         return QUALITY_MAGIC;
       }
 
-      if (D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
+      if (D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
         return QUALITY_MAGIC;
       }
     }
@@ -1950,7 +1950,7 @@ static int32_t __stdcall GAME_GetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * p
       return QUALITY_SUPERIOR;
     }
 
-    if (D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
+    if (D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nChance) < 128) {
       return QUALITY_SUPERIOR;
     }
 
@@ -1959,7 +1959,7 @@ static int32_t __stdcall GAME_GetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * p
       return QUALITY_NORMAL;
     }
 
-    return D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nChance) < 128 ? QUALITY_NORMAL : QUALITY_LOW;
+    return D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nChance) < 128 ? QUALITY_NORMAL : QUALITY_LOW;
 }
 
 static void ITEM_ApplyGoldBonus(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
@@ -1967,20 +1967,20 @@ static void ITEM_ApplyGoldBonus(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
       return;
     }
 
-    eD2ItemTypes eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit);
+    eD2ItemTypes eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit);
     if (eItemType != ITEMTYPE_Gold) {
       return;
     }
 
-    int32_t nGoldBonusPct = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit2, UNITSTAT_item_goldbonus, 0);
+    int32_t nGoldBonusPct = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit2, UNITSTAT_item_goldbonus, 0);
     int nTotalGoldBonusPct = nGoldBonusPct + 100;
     D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit2);
     if (pOwner) {
-      nGoldBonusPct = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pOwner, UNITSTAT_item_goldbonus, 0);
+      nGoldBonusPct = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pOwner, UNITSTAT_item_goldbonus, 0);
       nTotalGoldBonusPct += nGoldBonusPct;
     }
 
-    int nGoldAmount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
+    int nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
     GAME::Server::SetStat(pUnit, UNITSTAT_gold, nGoldAmount * nTotalGoldBonusPct / 100);
 }
 
@@ -1997,15 +1997,15 @@ int32_t __fastcall ITEM_CalculateDespawnTimer(::SGAMEDATA * pGame, D2UnitStrc * 
         return pGame->dwGameFrame + 45000;
       }
 
-      if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit) == ITEMTYPE_Gold) {
-        if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0) > 10000) {
+      if (D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_Gold) {
+        if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0) > 10000) {
           return pGame->dwGameFrame + 45000;
         }
 
         return pGame->dwGameFrame + 15000;
       }
 
-      if (D2Common::ITEMS::Items::ITEM_IsSocketable(pUnit)) {
+      if (D2Common::ITEMS::Items::IsSocketable(pUnit)) {
         return pGame->dwGameFrame + 30000;
       }
 
@@ -2021,15 +2021,15 @@ void __fastcall DropItem(::SGAMEDATA * pGame, D2UnitStrc * pSourceUnit, D2UnitSt
       return;
     }
 
-    D2Common::Units::InitializeStaticPath(pUnit, pRoom, x, y);
+    D2Common::Units::InitStaticPath(pUnit, pRoom, x, y);
     D2Common::Units::BlockCollisionPath(pUnit, pRoom, x, y);
-    D2Common::Unit::DRLGROOM_AddUnitToRoom(pUnit, pRoom);
+    D2Common::Unit::DrlgRoomAddUnitToRoom(pUnit, pRoom);
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_SENDREFRESHMSG | UNITFLAG_TARGETABLE;
     }
 
     D2Common::Units::ChangeAnimMode(pUnit, 3);
-    D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pUnit, INVPAGE_None);
+    D2Common::ITEMS::Items::SetItemDataPage(pUnit, INVPAGE_None);
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_ISRESURRECT;
     }
@@ -2049,10 +2049,10 @@ inline void __fastcall ITEM_FreeGroundItem(::SGAMEDATA * pGame, D2UnitStrc * pIt
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pItem);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pItem);
     if (pRoom) {
       D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UnitGetType(pItem), UnitGetId(pItem));
-      D2Common::Units::RemoveCollision_Vector(pItem);
+      D2Common::Units::RemoveCollisionVector(pItem);
       D2Common::Unit::RemoveUnitFromRoom(pItem);
     }
 
@@ -2071,7 +2071,7 @@ void __fastcall FreeUnusedItems(::SGAMEDATA * pGame, int32_t nAct) {
     }
 
     int nGameFrame = pGame->dwGameFrame;
-    for (pRoomIter = D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomFromAct(pGame->pAct[nAct]); pRoomIter; pRoomIter = pRoomIter->pDrlgRoomNext) {
+    for (pRoomIter = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(pGame->pAct[nAct]); pRoomIter; pRoomIter = pRoomIter->pDrlgRoomNext) {
       D2UnitStrc* pUnitNext = pRoomIter->pUnitList;
       while (pUnitNext) {
         pUnit = pUnitNext;
@@ -2092,23 +2092,23 @@ void __fastcall ITEM_RemoveRuneword(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    eD2ItemFlag eItemFlags = D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pUnit);
+    eD2ItemFlag eItemFlags = D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pUnit);
     if ((eItemFlags & ITEMFLAG_RUNEWORD) == ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD)) {
       return;
     }
 
-    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_RUNEWORD, 0);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_RUNEWORD, 0);
     D2Common::ITEMS::Items::SetMagixPrefix(pUnit, 0, 0);
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_runeword, 0x40);
     if (!pStatList) {
       return;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStatList);
+    D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
     D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
 }
 
-// Deserialises a saved item into a live server unit. Validates game pointer and classId bounds, allocates a unit via CreateUnit, loads save-data blob via ITEM_LoadFromSaveData, sets SERVER/clears NEW flags, refreshes durability and quantity. Returns null on any failure and frees the partially-created unit.
+// Deserialises a saved item into a live server unit. Validates game pointer and classId bounds, allocates a unit via CreateUnit, loads save-data blob via LoadFromSaveData, sets SERVER/clears NEW flags, refreshes durability and quantity. Returns null on any failure and frees the partially-created unit.
 // 1.14d mac: 001c3f18
 D2UnitStrc * __fastcall ITEM_CreateFromSaveData(::SGAMEDATA * pGame, D2RoomStrc * pRoom, uint8_t * pSaveData, size_t nSaveDataSize, uint32_t bCheckItemHeader, D2UnitDataItemDetailsStrc * pUnitDataItemDetails, int * pnBytesConsumed, uint32_t nVersion) {
     int nItemsTableSize;
@@ -2121,7 +2121,7 @@ D2UnitStrc * __fastcall ITEM_CreateFromSaveData(::SGAMEDATA * pGame, D2RoomStrc 
     D2UnitDataItemDetailsStrc* pDVar1 = pUnitDataItemDetails;
     if ((int)pUnitDataItemDetails->classId >= 0) {
       D2ItemsTableStrc* pnItemsTxtSize;
-      pnItemsTxtSize = D2Common::DATATBLS::ItemTbls::TXT_Items_GetSize();
+      pnItemsTxtSize = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
       nItemsTableSize = !pnItemsTxtSize ? 0 : pnItemsTxtSize->nSize; // steer-ok: the table size is loaded before the classId compare, as the asm orders it
       if ((int)pDVar1->classId < nItemsTableSize) {
         pUnit = UNIT::SUnit::CreateUnit(UNIT_ITEM, pDVar1->classId, (uint32_t)pDVar1->x, (uint32_t)pDVar1->y, pGame, pRoom, 1, (uint32_t)pDVar1->nAnimMode, 0);
@@ -2130,11 +2130,11 @@ D2UnitStrc * __fastcall ITEM_CreateFromSaveData(::SGAMEDATA * pGame, D2RoomStrc 
         }
 
         int nLoadFailed;
-        nBytesConsumed = D2Common::ITEMS::Items::ITEM_LoadFromSaveData(pUnit, pSaveData, nSaveDataSize, bCheckItemHeader, nullptr, nVersion, &nLoadFailed);
+        nBytesConsumed = D2Common::ITEMS::Items::LoadFromSaveData(pUnit, pSaveData, nSaveDataSize, bCheckItemHeader, nullptr, nVersion, &nLoadFailed);
         *pnBytesConsumed = nBytesConsumed;
         if (nBytesConsumed && !nLoadFailed) {
-          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_SERVER, 1);
-          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_NEW, 0);
+          D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_SERVER, 1);
+          D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_NEW, 0);
           RefreshDurability(pGame, pUnit);
           RefreshQuantity(pGame, pUnit);
           return pUnit;
@@ -2154,7 +2154,7 @@ D2UnitStrc * __fastcall ITEM_CreateFromSaveData(::SGAMEDATA * pGame, D2RoomStrc 
 // 1.14d mac: 001c4169
 D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenContextStrc * pItemGenCtx, int32_t bFromCustomData) {
     if (!pGame->bExpansion) {
-      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pItemGenCtx->nItemClassid);
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(pItemGenCtx->nItemClassid);
       if (!pItemsTxt) {
         return nullptr;
       }
@@ -2163,7 +2163,7 @@ D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenCo
       }
     }
 
-    D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::TXT_Items_GetSize();
+    D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     if (!pItemsTable) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f0);
       exit(-1);
@@ -2181,60 +2181,60 @@ D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenCo
       exit(-1);
     }
 
-    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_SERVER, 1);
-    D2Common::ITEMS::Items::ITEM_SetItemData_wItemVersion(pItem, pItemGenCtx->wItemFormat);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_SERVER, 1);
+    D2Common::ITEMS::Items::SetItemDataItemVersion(pItem, pItemGenCtx->wItemFormat);
     if (bFromCustomData || pItemGenCtx->bFromCustomData) {
       pItem->nInitSeed = pItemGenCtx->nInitSeed;
-      D2Common::Seed::InitSeed_Param_666(&pItem->sSeed, pItemGenCtx->nInitSeed);
+      D2Common::Seed::InitSeedParam666(&pItem->sSeed, pItemGenCtx->nInitSeed);
       D2Common::ITEMS::Items::SetModSeed(pItem, pItemGenCtx->nModSeed);
-      D2Common::Seed::InitSeed_Param_666(D2Common::ITEMS::Items::GetItemSeed(pItem), pItemGenCtx->nModSeed);
+      D2Common::Seed::InitSeedParam666(D2Common::ITEMS::Items::GetItemSeed(pItem), pItemGenCtx->nModSeed);
     }
     if (pItemGenCtx->nItemLevel <= 0) {
       pItemGenCtx->nItemLevel = 1;
     }
 
-    D2Common::ITEMS::Items::ITEM_SetItemData_nItemLevel(pItem, pItemGenCtx->nItemLevel);
+    D2Common::ITEMS::Items::SetItemDataItemLevel(pItem, pItemGenCtx->nItemLevel);
     if (!pItemGenCtx->bFromCustomData) {
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_NEW, 1);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_NEW, 1);
     }
 
-    D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_None);
+    D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
     if (!ITEM_InitItemBaseStats(pGame, &pInitItem, pItemGenCtx, 1)) {
       UNIT::SUnit::FreeServerUnit(pGame, pItem);
       return nullptr;
     }
 
     if (pItemGenCtx->bFromCustomData) {
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_IDENTIFIED, D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_IDENTIFIED));
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_MONSTER, D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_MONSTER));
-      if (!D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pItem) && !D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Armor) && D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_SOCKETED) && !D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pItem), ITEMFLAG_SOCKETED)) {
-        if (D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pItem)) {
-          D2Common::ITEMS::Items::ITEM_RollSocketCount(pItem, D2Common::ITEMS::Items::GetModSeed(pItem) % D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pItem) + 1);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_IDENTIFIED));
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_MONSTER, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_MONSTER));
+      if (!D2Common::ITEMS::Items::GetItemDataItemVersion(pItem) && !D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Armor) && D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_SOCKETED) && !D2Common::ITEMS::Items::CheckFlag(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pItem), ITEMFLAG_SOCKETED)) {
+        if (D2Common::ITEMS::Items::GetMaxSockCount(pItem)) {
+          D2Common::ITEMS::Items::ITEM_RollSocketCount(pItem, D2Common::ITEMS::Items::GetModSeed(pItem) % D2Common::ITEMS::Items::GetMaxSockCount(pItem) + 1);
         } else {
-          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_SOCKETED, 0);
+          D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_SOCKETED, 0);
         }
       }
 
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_SOCKETED, D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_SOCKETED));
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_BROKEN, D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_BROKEN));
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_BEGINNER, D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_BEGINNER));
-      if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem) == ITEMTYPE_Gold) {
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_SOCKETED, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_SOCKETED));
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_BROKEN, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_BROKEN));
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_BEGINNER, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_BEGINNER));
+      if (D2Common::ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_Gold) {
         GAME::Server::SetStat(pItem, UNITSTAT_gold, pItemGenCtx->nQuantity);
       } else {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_quantity, pItemGenCtx->nQuantity, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_quantity, pItemGenCtx->nQuantity, 0);
       }
 
       pItemGenCtx->maxDurability = min(pItemGenCtx->maxDurability, 0xff);
       pItemGenCtx->durability = min(pItemGenCtx->durability, pItemGenCtx->maxDurability);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_durability, pItemGenCtx->durability, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_maxdurability, pItemGenCtx->maxDurability, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_durability, pItemGenCtx->durability, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_maxdurability, pItemGenCtx->maxDurability, 0);
     }
 
-    if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem) == ITEMTYPE_PlayerBodyPart) {
+    if (D2Common::ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_PlayerBodyPart) {
       if (pItemGenCtx->bFromCustomData) {
-        D2Common::ITEMS::Items::ITEMS_SetPlayerName(pItem, pItemGenCtx->szCustomName);
-        D2Common::ITEMS::Items::ITEM_SetItemData_nEarLevel(pItem, pItemGenCtx->bGrade);
-        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_HARDCORE, D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_HARDCORE));
+        D2Common::ITEMS::Items::SetPlayerName(pItem, pItemGenCtx->szCustomName);
+        D2Common::ITEMS::Items::SetItemDataEarLevel(pItem, pItemGenCtx->bGrade);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_HARDCORE, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_HARDCORE));
       } else {
         if (!pItemGenCtx->pUnit || UnitGetType(pItemGenCtx->pUnit) != UNIT_PLAYER) {
           UNIT::SUnit::FreeServerUnit(pGame, pItem);
@@ -2247,18 +2247,18 @@ D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenCo
           return nullptr;
         }
 
-        D2Common::ITEMS::Items::ITEMS_SetPlayerName(pItem, pPlayerData->szCharName);
-        D2Common::ITEMS::Items::ITEM_SetItemData_nEarLevel(pItem, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItemGenCtx->pUnit, UNITSTAT_level, 0));
+        D2Common::ITEMS::Items::SetPlayerName(pItem, pPlayerData->szCharName);
+        D2Common::ITEMS::Items::SetItemDataEarLevel(pItem, D2Common::Stats::StatsEx::StatsGetCurrentStat(pItemGenCtx->pUnit, UNITSTAT_level, 0));
         D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pItemGenCtx->pUnit, ".\\ITEMS\\Items.cpp", 0x880);
         if (pClient) {
-          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_HARDCORE, GAME::Clients::CLIENT_TestFileFlags(pClient, 4));
+          D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_HARDCORE, GAME::Clients::CLIENT_TestFileFlags(pClient, 4));
         }
       }
     }
 
-    if (D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pItem), ITEMFLAG_PLAYERNAME)) {
+    if (D2Common::ITEMS::Items::CheckFlag(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pItem), ITEMFLAG_PLAYERNAME)) {
       if (pItemGenCtx->bFromCustomData) {
-        D2Common::ITEMS::Items::ITEMS_SetPlayerName(pItem, pItemGenCtx->szCustomName);
+        D2Common::ITEMS::Items::SetPlayerName(pItem, pItemGenCtx->szCustomName);
       } else {
         D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pItemGenCtx->pUnit);
         if (!pPlayerData) {
@@ -2266,7 +2266,7 @@ D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenCo
           exit(-1);
         }
 
-        D2Common::ITEMS::Items::ITEMS_SetPlayerName(pItem, pPlayerData->szCharName);
+        D2Common::ITEMS::Items::SetPlayerName(pItem, pPlayerData->szCharName);
       }
     }
 
@@ -2278,8 +2278,8 @@ D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenCo
 // Spawns a single randomly-rolled item at or near pCoords inside pRoom. Derives item level from the room's level entry clamped to [1,64], rolls an item class via ITEMDROP_RollItemClassByLevel, searches for a collision-free spawn tile, then creates the item instance via ITEM_CreateItemInstance. If pItemGenCtxOut is non-null, copies the item-gen context (0x21 dwords) out to it. Returns the created item, or null when no free tile is found. Operates server-side; uses room seed for RNG.
 // 1.14d mac: 001c4799
 D2UnitStrc * __fastcall DROP_SpawnRandomItemInRoom(::SGAMEDATA * pGame, D2RoomStrc * pRoom, POINT * pCoords, D2ItemGenContextStrc * pItemGenCtxOut) {
-    const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    int32_t nItemLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevelId, pGame->nDifficulty, pGame->bExpansion);
+    const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
+    int32_t nItemLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevelId, pGame->nDifficulty, pGame->bExpansion);
     if (nItemLevel > 1) {
       nItemLevel -= 1;
     }
@@ -2318,7 +2318,7 @@ D2UnitStrc * __fastcall DROP_SpawnRandomItemInRoom(::SGAMEDATA * pGame, D2RoomSt
     return nullptr;
 }
 
-// Spawns a gold item at or near pCoords in pRoom. Derives monster level from the room's level ID and game difficulty, resolves a nearby open tile via GetFreeCoordinates_WithFieldCoords (SPAWN_ITEM_COLLISION), then calls ITEM_CreateItemInstance with a fully populated D2ItemGenContextStrc (gold class ID, mode=3, quality=INVALID). Clears ITEMFLAG_NEW on the created unit.
+// Spawns a gold item at or near pCoords in pRoom. Derives monster level from the room's level ID and game difficulty, resolves a nearby open tile via GetFreeCoordinatesWithFieldCoords (SPAWN_ITEM_COLLISION), then calls ITEM_CreateItemInstance with a fully populated D2ItemGenContextStrc (gold class ID, mode=3, quality=INVALID). Clears ITEMFLAG_NEW on the created unit.
 // 1.14d mac: 001c4b16
 D2UnitStrc * __fastcall DROP_SpawnGoldInRoom(::SGAMEDATA * pGame, D2RoomStrc * pRoom, POINT * pCoords) {
     // Static local variables (originally global data)
@@ -2329,8 +2329,8 @@ D2UnitStrc * __fastcall DROP_SpawnGoldInRoom(::SGAMEDATA * pGame, D2RoomStrc * p
     POINT ptSpawnPos;
     D2ItemGenContextStrc sItemGenCtx;
     POINT* pCoordsIn = pCoords;
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    int32_t nMonsterLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
+    int32_t nMonsterLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
     if (nMonsterLevel > 1) {
       nMonsterLevel--;
     }
@@ -2362,7 +2362,7 @@ D2UnitStrc * __fastcall DROP_SpawnGoldInRoom(::SGAMEDATA * pGame, D2RoomStrc * p
       sItemGenCtx.nItemLevel = nMonsterLevel;
       pUnit = ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
       if (pUnit) {
-        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_NEW, 0);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_NEW, 0);
       }
 
       return pUnit;
@@ -2380,8 +2380,8 @@ D2UnitStrc * __fastcall DROP_SpawnArmorItem(::SGAMEDATA * pGame, D2RoomStrc * pR
     D2ItemGenContextStrc sItemGenCtx;
     POINT* pCoordsIn = pCoords;
     D2UnitStrc* pSourceUnit = pUnit;
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    int32_t nEffectiveItemLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevelId, pGame->nDifficulty, pGame->bExpansion);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
+    int32_t nEffectiveItemLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevelId, pGame->nDifficulty, pGame->bExpansion);
     if (nEffectiveItemLevel > 1) {
       nEffectiveItemLevel--;
     }
@@ -2421,8 +2421,8 @@ D2UnitStrc * __fastcall DROP_SpawnArmorItem(::SGAMEDATA * pGame, D2RoomStrc * pR
 // Spawns a normal-quality item drop in the world. Rolls an item class from the treasure-class system (up to 6 retries) using the room seed and effective monster level, finds a free collision-clear tile near the requested coordinates, populates a D2ItemGenContextStrc, and calls ITEM_CreateItemInstance. Silently returns (no item) if no valid class rolls or no free tile is found.
 // 1.14d mac: 001c4e6a
 D2UnitStrc * __fastcall DROP_SpawnWeaponItem(::SGAMEDATA * pGame, D2RoomStrc * pRoom, POINT * pCoords, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, D2UnitStrc * pUnit) {
-    const eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    int32_t nItemLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
+    const eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
+    int32_t nItemLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
     if (nItemLevel > 1) {
       nItemLevel -= 1;
     }
@@ -2431,7 +2431,7 @@ D2UnitStrc * __fastcall DROP_SpawnWeaponItem(::SGAMEDATA * pGame, D2RoomStrc * p
     int nItemClassId = -1;
     for (int i = 0; i < 6; ++i) {
       nItemClassId = ITEMDROP_RollWeaponItemClass(pGame, pRoomSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll);
-      if (nItemClassId >= 0 && D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x02(nItemClassId)) {
+      if (nItemClassId >= 0 && D2Common::ITEMS::Items::ItemsGetBitFieldAnd0x02(nItemClassId)) {
         break;
       }
     }
@@ -2465,7 +2465,7 @@ D2UnitStrc * __fastcall DROP_SpawnWeaponItem(::SGAMEDATA * pGame, D2RoomStrc * p
     return nullptr;
 }
 
-// Spawns a single elite/special drop item into the world near pCoords in pRoom. Derives an effective item level from the room's level id (clamped, monster-level-for-difficulty, or 1 in town/no level), then rolls an item class via ITEMDROP_RollEliteItemClass (using the room seed, treasure-class filter nTCFilter, monster level, and whether pUnit is a monster). Finds a nearby better room and a free collision-clear coordinate (GetFreeCoordinates_WithFieldCoords); if a valid spawn spot is found, fills a D2ItemGenContextStrc (mode 3, quality invalid/auto, the rolled class id and item level) and creates the item instance via ITEM_CreateItemInstance. Uses Fog GuardStack as the tail epilogue. No return; side effect is the new world item.
+// Spawns a single elite/special drop item into the world near pCoords in pRoom. Derives an effective item level from the room's level id (clamped, monster-level-for-difficulty, or 1 in town/no level), then rolls an item class via ITEMDROP_RollEliteItemClass (using the room seed, treasure-class filter nTCFilter, monster level, and whether pUnit is a monster). Finds a nearby better room and a free collision-clear coordinate (GetFreeCoordinatesWithFieldCoords); if a valid spawn spot is found, fills a D2ItemGenContextStrc (mode 3, quality invalid/auto, the rolled class id and item level) and creates the item instance via ITEM_CreateItemInstance. Uses Fog GuardStack as the tail epilogue. No return; side effect is the new world item.
 D2UnitStrc * __fastcall DROP_SpawnMiscItem(::SGAMEDATA * pGame, D2RoomStrc * pRoom, POINT * pCoords, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, D2UnitStrc * pUnit) {
     BOOL _bIsTown;
     bool bIsTown;
@@ -2477,11 +2477,11 @@ D2UnitStrc * __fastcall DROP_SpawnMiscItem(::SGAMEDATA * pGame, D2RoomStrc * pRo
     D2UnitStrc* pSourceUnit;
     pSourceUnit = pUnit;
     eD2LevelId eLevel;
-    eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevel != LEVEL_None) {
-      _bIsTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
+      _bIsTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
       if (!_bIsTown) {
-        nEffectiveMonLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
+        nEffectiveMonLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
         if (nEffectiveMonLevel > 1) {
           nEffectiveMonLevel--;
         }
@@ -2529,22 +2529,22 @@ D2UnitStrc * __fastcall DROP_SpawnMiscItem(::SGAMEDATA * pGame, D2RoomStrc * pRo
 static D2_FORCEINLINE int GetLevelInline(D2UnitStrc * pUnit, eD2LevelId eLevel) {
     if (pUnit) {
       if (UnitGetType(pUnit) == UNIT_MONSTER) {
-        int nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+        int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
         return nLevel > 1 ? nLevel : 1;
       }
 
       if (UnitGetType(pUnit) == UNIT_PLAYER) {
-        int nLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
+        int nLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
         return nLevel > 1 ? nLevel : 1;
       }
 
-      eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit));
+      eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit));
     } else if (eLevel == LEVEL_None) {
       return 1;
     }
 
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
-    int nLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
+    int nLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
     return nLevel > 1 ? nLevel : 1;
 }
 
@@ -2568,7 +2568,7 @@ D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * 
       nItemClassId = ITEMDROP_RollItemClassByLevel(pGame, pSeed, nItemTypeFilter, bSkipRarityRoll, bIsMonster, *pnItemLevel);
       if (eQuality == QUALITY_MAGIC) {
         int32_t nRollRetry = 0;
-        D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+        D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
         while (!pItemsTxt || !(pItemsTxt->dwBitfield1 & 1)) {
           if (nRollRetry > 10) {
             nItemClassId = ITEMDROP_RollWeaponItemClass(pGame, pSeed, *pnItemLevel, nItemTypeFilter, bSkipRarityRoll);
@@ -2576,12 +2576,12 @@ D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * 
             nItemClassId = ITEMDROP_RollItemClassByLevel(pGame, pSeed, nItemTypeFilter, bSkipRarityRoll, bIsMonster, *pnItemLevel);
           }
 
-          pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+          pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
           nRollRetry += 1;
         }
       }
     } else {
-      nItemClassId = D2Common::DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(pUnit->dwDropItemCode);
+      nItemClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(pUnit->dwDropItemCode);
       if (nItemClassId == -1) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9ea);
         exit(-1);
@@ -2591,7 +2591,7 @@ D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * 
     POINT ptSpawnPos;
     POINT ptUnitPos;
     D2Common::Units::GetCoords(pUnit, &ptUnitPos);
-    D2RoomStrc* pSpawnRoom = FindBestSpotToSpawnItem(D2Common::Units::UNITS_GetRoom(pUnit), &ptUnitPos, &ptSpawnPos, 1, 1);
+    D2RoomStrc* pSpawnRoom = FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pUnit), &ptUnitPos, &ptSpawnPos, 1, 1);
     if (pSpawnRoom) {
       D2ItemGenContextStrc sItemGenCtx;
       memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
@@ -2653,7 +2653,7 @@ D2UnitStrc * __fastcall ITEM_CreateFromTemplate(D2UnitStrc * pUnit, int32_t nIte
 
     D2UnitStrc* pCreatedItem = ITEM_CreateItemInstance(pGame, &sItemGenCtx, nCreateParam);
     if (pCreatedItem) {
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pCreatedItem, ITEMFLAG_IDENTIFIED, 1);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pCreatedItem, ITEMFLAG_IDENTIFIED, 1);
     }
 
     return pCreatedItem;
@@ -2672,15 +2672,15 @@ void __fastcall ITEMS_ReduceDurability(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     D2UnitStrc* pItemUnit;
     pItemUnit = pItem;
     uint32_t bIsArmor;
-    bIsArmor = D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_AnyArmor);
+    bIsArmor = D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_AnyArmor);
     uint32_t bIsWeapon;
-    bIsWeapon = D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Weapon);
+    bIsWeapon = D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Weapon);
     if (!bIsArmor && !bIsWeapon) {
       return;
     }
 
     uint32_t bHasDurability;
-    bHasDurability = D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(pItem);
+    bHasDurability = D2Common::ITEMS::Items::CheckIfItemHasDurability(pItem);
     if (!bHasDurability) {
       return;
     }
@@ -2688,7 +2688,7 @@ void __fastcall ITEMS_ReduceDurability(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     int nItem;
     nItem = (int)0x4;
     if (!bIsArmor) {
-      _bIsThrowable = D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pItemUnit);
+      _bIsThrowable = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pItemUnit);
       if (!_bIsThrowable) {
         goto roll_durability_loss;
       }
@@ -2704,16 +2704,16 @@ void __fastcall ITEMS_ReduceDurability(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       return;
     }
 
-    int nCurDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItemUnit, UNITSTAT_durability, 0);
+    int nCurDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItemUnit, UNITSTAT_durability, 0);
     bIsArmor = nCurDurability - 1;
     if ((int)bIsArmor > 0) {
-      _bIsThrowable = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pItemUnit);
+      _bIsThrowable = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItemUnit);
       if ((int)bIsArmor >= _bIsThrowable) {
-        bIsArmor = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pItemUnit);
+        bIsArmor = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItemUnit);
       }
 
       RefreshDurability(pGame, pItemUnit);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItemUnit, UNITSTAT_durability, bIsArmor, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pItemUnit, UNITSTAT_durability, bIsArmor, 0);
       wStatLayer = 0;
       GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\Items.cpp", 0xc5a), pItemUnit, '\x01', 0x48, bIsArmor, wStatLayer);
     } else {
@@ -2726,34 +2726,34 @@ void __fastcall ITEMS_ReduceDurability(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         }
       }
 
-      wItemVersion = D2Common::ITEMS::Items::ITEM_GetItemData_wItemVersion(pItemUnit);
+      wItemVersion = D2Common::ITEMS::Items::GetItemDataItemVersion(pItemUnit);
       if (wItemVersion >= 1) {
-        bIsArmor = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItemUnit, UNITSTAT_quantity, 0);
+        bIsArmor = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItemUnit, UNITSTAT_quantity, 0);
         if ((int)bIsArmor > 1) {
           bIsArmor--;
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItemUnit, UNITSTAT_quantity, bIsArmor, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pItemUnit, UNITSTAT_quantity, bIsArmor, 0);
           wStatLayer = 0;
           _bIsThrowable = 0x46;
           GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\Items.cpp", 0xc70), pItemUnit, true, _bIsThrowable, bIsArmor, wStatLayer);
-          bIsArmor = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pItemUnit);
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItemUnit, UNITSTAT_durability, bIsArmor, 0);
+          bIsArmor = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItemUnit);
+          D2Common::Stats::StatsEx::SetUnitStat(pItemUnit, UNITSTAT_durability, bIsArmor, 0);
           wStatLayer = 0;
           _bIsThrowable = 0x48;
           GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\Items.cpp", 0xc73), pItemUnit, '\x01', _bIsThrowable, bIsArmor, wStatLayer);
         } else {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItemUnit, UNITSTAT_durability, 0, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pItemUnit, UNITSTAT_durability, 0, 0);
           wStatLayer = 0;
           bIsWeapon = 0;
           _bIsThrowable = 0x48;
           GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\Items.cpp", 0xc78), pItemUnit, '\x01', _bIsThrowable, bIsWeapon, wStatLayer);
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItemUnit, UNITSTAT_quantity, 0, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pItemUnit, UNITSTAT_quantity, 0, 0);
           wStatLayer = 0;
           _bIsThrowable = 0x46;
           GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\Items.cpp", 0xc7b), pItemUnit, '\x01', _bIsThrowable, bIsArmor, wStatLayer);
           PLAYER::PlayerModes::PLRMODES_CheckWeaponQuantityAndDurability(pGame, pUnit);
         }
 
-        nCurDurability = D2Common::ITEMS::Items::ITEM_GetMaxStack(pItemUnit);
+        nCurDurability = D2Common::ITEMS::Items::GetMaxStack(pItemUnit);
         if (nCurDurability <= 0) {
           return;
         }
@@ -2762,7 +2762,7 @@ void __fastcall ITEMS_ReduceDurability(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         return;
       }
 
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItemUnit, UNITSTAT_durability, 0, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pItemUnit, UNITSTAT_durability, 0, 0);
       bIsArmor = 0;
       wStatLayer = 0;
       GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\Items.cpp", 0xc87), pItemUnit, '\x01', 0x48, bIsArmor, wStatLayer);
@@ -2784,7 +2784,7 @@ void __fastcall DROP_SpawnGoldPiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
       return;
     }
 
-    D2RoomStrc* pCurrentRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pCurrentRoom = D2Common::Units::UnitGetRoom(pUnit);
     int32_t nGoldAllocated = 0;
     uint32_t nGoldRemaining = nGoldAmount;
     if (nGoldAmount <= 0) {
@@ -2813,11 +2813,11 @@ void __fastcall DROP_SpawnGoldPiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
       pGoldItem = ITEM_CreateFromTemplate(pUnit, nGoldClassId, pGameSaved, 4, QUALITY_NORMAL, 1, 1, 1, 0, 0, 0);
       if (pGoldItem) {
         if (nPileAmount < 0) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pGoldItem, UNITSTAT_gold, 0, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pGoldItem, UNITSTAT_gold, 0, 0);
         } else if (UnitGetType(pGoldItem) == UNIT_PLAYER && nPileAmount > D2Common::Units::GetInventoryGoldLimit(pGoldItem)) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pGoldItem, UNITSTAT_gold, 0, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pGoldItem, UNITSTAT_gold, 0, 0);
         } else {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pGoldItem, UNITSTAT_gold, nPileAmount, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pGoldItem, UNITSTAT_gold, nPileAmount, 0);
         }
         DropItem(pGameSaved, pUnit, pGoldItem, pCurrentRoom, ptSpawnPos.x, ptSpawnPos.y);
         pUnitTable[*pnUnitCount] = pGoldItem;
@@ -2845,12 +2845,12 @@ void __fastcall ITEM_DropEarOnPvpDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
     bool bCheckPassable = true;
     uint32_t bUseBestSpot = 1;
     POINT* pNewPosition = &ptSpawnPos;
-    D2RoomStrc* pSpawnRoom = FindBestSpotToSpawnItem(D2Common::Units::UNITS_GetRoom(pUnit), &ptUnitPos, pNewPosition, bUseBestSpot, bCheckPassable);
+    D2RoomStrc* pSpawnRoom = FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pUnit), &ptUnitPos, pNewPosition, bUseBestSpot, bCheckPassable);
     if (!pSpawnRoom) {
       return;
     }
 
-    D2UnitStrc* pUnit_00 = ITEM_CreateFromTemplate(pUnit, nEarClassId, pGame, 4, QUALITY_NORMAL, 1, 1, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0), 0, 0, 0);
+    D2UnitStrc* pUnit_00 = ITEM_CreateFromTemplate(pUnit, nEarClassId, pGame, 4, QUALITY_NORMAL, 1, 1, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0), 0, 0, 0);
     if (!pUnit_00) {
       return;
     }
@@ -2866,7 +2866,7 @@ D2UnitStrc * __fastcall ITEM_CloneFromSerializedData(::SGAMEDATA * pGame, D2Unit
     uint8_t aSerializedItemData[1024];
     D2UnitDataItemDetailsStrc stItemDetails;
     int nBytesConsumed;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     size_t nSerializedSize = D2Common::ITEMS::Items::SerializeItem(pUnit, aSerializedItemData, 0x400, (D2StatListExStrc*)0x1, 1, 0);
     D2Common::ITEMS::Items::ExtractItemDetails(aSerializedItemData, nSerializedSize, 1, &stItemDetails);
     D2UnitStrc* pClonedItem = ITEM_CreateFromSaveData(pGame, pRoom, aSerializedItemData, nSerializedSize, 1, &stItemDetails, &nBytesConsumed, 0x60);
@@ -2876,8 +2876,8 @@ D2UnitStrc * __fastcall ITEM_CloneFromSerializedData(::SGAMEDATA * pGame, D2Unit
 
     uint8_t* pSocketDataCursor = aSerializedItemData + nBytesConsumed;
     nSerializedSize -= nBytesConsumed;
-    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pClonedItem, ITEMFLAG_SERVER, 1);
-    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pClonedItem, ITEMFLAG_NEW, 0);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(pClonedItem, ITEMFLAG_SERVER, 1);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(pClonedItem, ITEMFLAG_NEW, 0);
     if (bCloneSockets && stItemDetails.usedSockets) {
       int nUsedSocketCount = stItemDetails.usedSockets;
       for (int nSocket = 0; nSocket < nUsedSocketCount; ++nSocket) {
@@ -2896,25 +2896,25 @@ D2UnitStrc * __fastcall ITEM_CloneFromSerializedData(::SGAMEDATA * pGame, D2Unit
           exit(-1);
         }
 
-        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pSocketedGem, ITEMFLAG_SERVER, 1);
-        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pSocketedGem, ITEMFLAG_NEW, 0);
-        D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pSocketedGem, ITEMCMD_DELETE, 0);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pSocketedGem, ITEMFLAG_SERVER, 1);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pSocketedGem, ITEMFLAG_NEW, 0);
+        D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pSocketedGem, ITEMCMD_DELETE, 0);
       }
     }
 
-    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_MAGICAL, 1);
-    int nReplenishDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pClonedItem, UNITSTAT_item_replenish_durability, 0);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_MAGICAL, 1);
+    int nReplenishDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pClonedItem, UNITSTAT_item_replenish_durability, 0);
     if (nReplenishDurability && !GAME::Event::EVENT_GetTimerFrame(pGame, pClonedItem, UNITEVENTCALLBACK_STATREGEN)) {
       GAME::Event::SetEvent(pGame, pClonedItem, 3, pGame->dwGameFrame + 0x9c4 / nReplenishDurability + 1, 0, 0);
     }
 
-    int nReplenishQuantity = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pClonedItem, UNITSTAT_item_replenish_quantity, 0);
+    int nReplenishQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pClonedItem, UNITSTAT_item_replenish_quantity, 0);
     if (nReplenishQuantity && !GAME::Event::EVENT_GetTimerFrame(pGame, pClonedItem, UNITEVENTCALLBACK_STATREGEN)) {
       GAME::Event::SetEvent(pGame, pClonedItem, 3, pGame->dwGameFrame + 0x9c4 / nReplenishQuantity + 1, 0, 0);
     }
 
     UNIT::ITEM_ClearFlagsAndCommands(pGame, pClonedItem);
-    D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pClonedItem, ITEMCMD_DELETE, 0);
+    D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pClonedItem, ITEMCMD_DELETE, 0);
     return pClonedItem;
 }
 
@@ -2940,7 +2940,7 @@ static D2UnitStrc * __stdcall ITEMGEN_CreateItemFromClassIdAndQuality(int32_t nI
     POINT* pSpawnPos;
     pSpawnPos = &ptSpawnPos;
     D2RoomStrc* pItemRoom;
-    pItemRoom = FindBestSpotToSpawnItem(D2Common::Units::UNITS_GetRoom(pUnit), &ptUnitPos, pSpawnPos, bUseBestSpot, bCheckPassable);
+    pItemRoom = FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pUnit), &ptUnitPos, pSpawnPos, bUseBestSpot, bCheckPassable);
     if (!pItemRoom) {
       return nullptr;
     }
@@ -2960,14 +2960,14 @@ static D2UnitStrc * __stdcall ITEMGEN_CreateItemFromClassIdAndQuality(int32_t nI
     int nItemLevel;
     if (pUnit) {
       if (UnitGetType(pUnit) == UNIT_MONSTER) {
-        nItemLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+        nItemLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
       } else if (UnitGetType(pUnit) == UNIT_PLAYER) {
-        nItemLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
+        nItemLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
       } else {
-        D2RoomStrc* pSpawnRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-        eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pSpawnRoom);
+        D2RoomStrc* pSpawnRoom = D2Common::Units::UnitGetRoom(pUnit);
+        eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pSpawnRoom);
         pUnitGame = UNIT::SUnit::GetGamePointer(pUnit);
-        nItemLevel = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetMonLvlForDifficulty(eLevelId, pUnitGame->nDifficulty, pUnitGame->bExpansion);
+        nItemLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevelId, pUnitGame->nDifficulty, pUnitGame->bExpansion);
       }
       if (nItemLevel <= 1) {
         nItemLevel = 1;
@@ -3069,7 +3069,7 @@ void __fastcall SERVER_ITEM_RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUn
               }
               nPlayerCount += (PLAYER::Player::SERVER_GAME_CountPlayers(pGame) - nPlayerCount) / 2;
               if (pUnit && D2Common::Units::GetType(pUnit) == UNIT_MONSTER) {
-                int nMonsterPlayerCount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_monster_playercount, 0);
+                int nMonsterPlayerCount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_monster_playercount, 0);
                 if (nMonsterPlayerCount < 1) {
                   nMonsterPlayerCount = 1;
                 }
@@ -3151,7 +3151,7 @@ void __fastcall SERVER_ITEM_RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUn
           }
 
           if (pTC->pEntries[nIndex].nFlags & TC_Monster) {
-            D2ParsedTreasureClassStrc* pNestedTC = D2Common::DATATBLS::MonsterTbls::TC_GetParsedTreasureClassByLevel(pTC->pEntries[nIndex].nItemClassId, 0);
+            D2ParsedTreasureClassStrc* pNestedTC = D2Common::DATATBLS::MonsterTbls::TcGetParsedTreasureClassByLevel(pTC->pEntries[nIndex].nItemClassId, 0);
             const int nParentDepth = nTCStackDepth;
             if (nPicksLeft > 0) {
               nTCStackDepth++;
@@ -3196,7 +3196,7 @@ void __fastcall SERVER_ITEM_RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUn
           }
 
           if (!bIsExpansion) {
-            D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+            D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
             if (!pItemsTxt || (uint16_t)pItemsTxt->wVersion >= 100) {
               continue;
             }
@@ -3245,19 +3245,19 @@ void __fastcall SERVER_ITEM_RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUn
           if (nChance > 0 && (D2_SeedRoll(&pUnit->sSeed) & 0x3ff) < nChance) {
             nDropFlags |= 0x10;
           }
-          if (!pGame->bExpansion && D2Common::ITEMS::Items::TXT_ItemTypes_CheckIfTypeIsThrowable(D2Common::ITEMS::Items::TXT_Items_GetType(nItemClassId))) {
+          if (!pGame->bExpansion && D2Common::ITEMS::Items::ItemTypesCheckIfTypeIsThrowable(D2Common::ITEMS::Items::ItemsGetType(nItemClassId))) {
             if (nThrowableCount++ < 10) {
               ++*pPicks;
               continue;
             }
 
-            nItemClassId = D2Common::DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(0x2064736c);
+            nItemClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(0x2064736c);
           }
 
           D2UnitStrc* pItem = ITEMGEN_CreateItemFromClassIdAndQuality(nItemClassId, pUnit, pGame, eItemQuality, nFileIndex, nDropFlags);
           if (pItem) {
-            if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Gold) && (uint16_t)pTC->pEntries[nIndex].nItemLinkNodeId) {
-              GAME::Server::SetStat(pItem, UNITSTAT_gold, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_gold, 0) * (uint16_t)pTC->pEntries[nIndex].nItemLinkNodeId >> 8);
+            if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Gold) && (uint16_t)pTC->pEntries[nIndex].nItemLinkNodeId) {
+              GAME::Server::SetStat(pItem, UNITSTAT_gold, D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_gold, 0) * (uint16_t)pTC->pEntries[nIndex].nItemLinkNodeId >> 8);
             }
             if (pUnitTable) {
               pUnitTable[*pUnitIndex] = pItem;
@@ -3280,13 +3280,13 @@ void __fastcall SERVER_ITEM_RollItemAndGetTreasureClass(::SGAMEDATA * pGame, D2U
     int pnMonsterLevel = 0;
     if (pGame->bExpansion && pGame->nDifficulty > 0 && pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       D2MonStatsTxt* pMonStatsTxt;
-      pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit));
+      pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
       if (pMonStatsTxt && !(Fog::BitBuffer::gadwBitMasks[2] & pMonStatsTxt->aFlagBytes[0]) && !(Fog::BitBuffer::gadwBitMasks[6] & pMonStatsTxt->aFlagBytes[0])) {
-        pnMonsterLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+        pnMonsterLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
       }
     }
 
-    D2ParsedTreasureClassStrc* pTreasure = D2Common::DATATBLS::MonsterTbls::TC_GetParsedTreasureClassByLevel(nSelectedTC, pnMonsterLevel);
+    D2ParsedTreasureClassStrc* pTreasure = D2Common::DATATBLS::MonsterTbls::TcGetParsedTreasureClassByLevel(nSelectedTC, pnMonsterLevel);
     if (!pTreasure) {
       return;
     }
@@ -3305,7 +3305,7 @@ void __fastcall ITEM_GiveGoldOrDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int
     D2UnitStrc* apGoldPileUnits[32];
     ::SGAMEDATA* pGameSaved = pGame;
     uint32_t nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit);
-    uint32_t nCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
+    uint32_t nCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
     if (nCurrentGold == nGoldLimit) {
       DROP_SpawnGoldPiles(pGameSaved, pUnit, nGoldAmount, apGoldPileUnits, &nGoldAmount, 0x20);
       return;

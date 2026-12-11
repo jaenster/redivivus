@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Drlg/OutSiege.cpp",
   "functions": [
     {
-      "name": "DRLGOUTROOM_PlaceAct5SpecialPresets",
+      "name": "sPlaceAct5SpecialPresets",
       "address": "0067da70",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Common::Drlg::OutSiege",
       "calledFunctions": [
-        "DRLGOUTROOM_PlaceAct5SpecialPresets",
-        "TXT_LvlPrest_GetLine",
+        "sPlaceAct5SpecialPresets",
+        "LvlPrestGetLine",
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "name": "DRLGOUTROOM_SpawnPresetIfGridFlagged",
+      "name": "sSpawnPresetIfGridFlagged",
       "address": "0067db00",
       "lines": [
         {
@@ -42,7 +42,7 @@
       ],
       "namespace": "D2Common::Drlg::OutSiege",
       "calledFunctions": [
-        "DRLGOUTROOM_SpawnPresetIfGridFlagged",
+        "sSpawnPresetIfGridFlagged",
         "GetGridFlags",
         "SpawnOutdoorLevelPresetEx"
       ],
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "name": "DRLGOUTROOM_PlaceAct5BorderPresets",
+      "name": "PlaceAct5BorderPresets",
       "address": "0067db50",
       "lines": [
         {
@@ -86,7 +86,7 @@
       ],
       "namespace": "D2Common::Drlg::OutSiege",
       "calledFunctions": [
-        "DRLGOUTROOM_PlaceAct5BorderPresets",
+        "PlaceAct5BorderPresets",
         "GetGridFlags",
         "SpawnOutdoorLevelPresetEx"
       ],
@@ -104,7 +104,7 @@
       ]
     },
     {
-      "name": "DRLGOUTROOM_GetGridDivisionSize",
+      "name": "GetGridDivisionSize",
       "address": "0067dce0",
       "lines": [
         {
@@ -114,7 +114,7 @@
       ],
       "namespace": "D2Common::Drlg::OutSiege",
       "calledFunctions": [
-        "DRLGOUTROOM_GetGridDivisionSize"
+        "GetGridDivisionSize"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "name": "DRLGOUTROOM_PlaceAct5RoadPath",
+      "name": "PlaceAct5RoadPath",
       "address": "0067dcf0",
       "lines": [
         {
@@ -139,12 +139,12 @@
       ],
       "namespace": "D2Common::Drlg::OutSiege",
       "calledFunctions": [
-        "DRLGOUTROOM_PlaceAct5RoadPath",
+        "PlaceAct5RoadPath",
         "GetCoordDiff",
-        "DRLGOUTPLACE_GetRoadPresetId",
+        "GetRoadPresetId",
         "SpawnOutdoorLevelPresetEx",
         "AlterGridFlag",
-        "DRLGOUTPLACE_GetAdjacentRoadPresetId"
+        "GetAdjacentRoadPresetId"
       ],
       "usedTypes": [
         "D2DrlgGridStrc",
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "name": "DRLGOUTROOM_PlaceAct5OuterWalls",
+      "name": "PlaceAct5OuterWalls",
       "address": "0067def0",
       "lines": [
         {
@@ -173,7 +173,7 @@
       ],
       "namespace": "D2Common::Drlg::OutSiege",
       "calledFunctions": [
-        "DRLGOUTROOM_PlaceAct5OuterWalls",
+        "PlaceAct5OuterWalls",
         "GetGridFlags",
         "SpawnOutdoorLevelPresetEx"
       ],
@@ -190,7 +190,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_GetSecondaryBorderPresetFromLvlSub",
+      "name": "GetSecondaryBorderPresetFromLvlSub",
       "address": "0067e000",
       "lines": [
         {
@@ -200,7 +200,7 @@
       ],
       "namespace": "D2Common::Drlg::OutSiege",
       "calledFunctions": [
-        "DRLGOUTDOOR_GetSecondaryBorderPresetFromLvlSub",
+        "GetSecondaryBorderPresetFromLvlSub",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -227,7 +227,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_ValidateSecondaryBorderCell",
+      "name": "CheckSecondaryBorderCell",
       "address": "0067e080",
       "lines": [
         {
@@ -237,9 +237,9 @@
       ],
       "namespace": "D2Common::Drlg::OutSiege",
       "calledFunctions": [
-        "DRLGOUTDOOR_ValidateSecondaryBorderCell",
-        "DRLGOUTDOOR_GetSecondaryBorderPresetFromLvlSub",
-        "DRLGOUTDOOR_IsGridCellPresetFree"
+        "CheckSecondaryBorderCell",
+        "GetSecondaryBorderPresetFromLvlSub",
+        "IsGridCellPresetFree"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -275,7 +275,7 @@
       ]
     },
     {
-      "name": "DRLGOUTROOM_PlaceAct5SecondaryBorder",
+      "name": "sPlaceAct5SecondaryBorder",
       "address": "0067e0e0",
       "lines": [
         {
@@ -285,7 +285,7 @@
       ],
       "namespace": "D2Common::Drlg::OutSiege",
       "calledFunctions": [
-        "DRLGOUTROOM_PlaceAct5SecondaryBorder",
+        "sPlaceAct5SecondaryBorder",
         "memset",
         "AddSecondaryBorder"
       ],
@@ -303,7 +303,7 @@
       ]
     },
     {
-      "name": "DRLGOUTROOM_PlaceAct5SceneryPresets",
+      "name": "PlaceAct5SceneryPresets",
       "address": "0067e160",
       "lines": [
         {
@@ -313,7 +313,7 @@
       ],
       "namespace": "D2Common::Drlg::OutSiege",
       "calledFunctions": [
-        "DRLGOUTROOM_PlaceAct5SceneryPresets",
+        "PlaceAct5SceneryPresets",
         "SpawnOutdoorLevelPreset",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -332,7 +332,7 @@
       ]
     },
     {
-      "name": "DRLGOUTPLACE_PlaceAct5BloodyFoothillsRandomPresets",
+      "name": "sPlaceAct5BloodyFoothillsRandomPresets",
       "address": "0067e240",
       "lines": [
         {
@@ -342,9 +342,9 @@
       ],
       "namespace": "D2Common::Drlg::OutSiege",
       "calledFunctions": [
-        "DRLGOUTPLACE_PlaceAct5BloodyFoothillsRandomPresets",
-        "UNIT_GetModuloFromSeed",
-        "DRLGOUTDOOR_GetPresetCoordFromGrid",
+        "sPlaceAct5BloodyFoothillsRandomPresets",
+        "UnitGetModuloFromSeed",
+        "GetPresetCoordFromGrid",
         "SpawnOutdoorLevelPresetEx",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -366,7 +366,7 @@
       ]
     },
     {
-      "name": "DRLGOUTPLACE_PlaceAct5SiegePresets",
+      "name": "sPlaceAct5SiegePresets",
       "address": "0067e4b0",
       "lines": [
         {
@@ -376,8 +376,8 @@
       ],
       "namespace": "D2Common::Drlg::OutSiege",
       "calledFunctions": [
-        "DRLGOUTPLACE_PlaceAct5SiegePresets",
-        "TXT_LvlPrest_GetLine",
+        "sPlaceAct5SiegePresets",
+        "LvlPrestGetLine",
         "SpawnOutdoorLevelPresetEx",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -398,7 +398,7 @@
       ]
     },
     {
-      "name": "DRLGOUTPLACE_PlaceAct5WallPresets",
+      "name": "PlaceAct5WallPresets",
       "address": "0067e560",
       "lines": [
         {
@@ -408,8 +408,8 @@
       ],
       "namespace": "D2Common::Drlg::OutSiege",
       "calledFunctions": [
-        "DRLGOUTPLACE_PlaceAct5WallPresets",
-        "TXT_LvlPrest_GetLine",
+        "PlaceAct5WallPresets",
+        "LvlPrestGetLine",
         "SpawnOutdoorLevelPresetEx",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -441,16 +441,16 @@
       "namespace": "D2Common::Drlg::OutSiege",
       "calledFunctions": [
         "InitAct5OutdoorLevel",
-        "DRLGOUTPLACE_PlaceAct5WallPresets",
+        "PlaceAct5WallPresets",
         "SetOutGridLinkFlags",
-        "DRLGOUTROOM_PlaceAct5RoadPath",
-        "DRLGOUTROOM_PlaceAct5OuterWalls",
-        "DRLGOUTROOM_PlaceAct5BorderPresets",
-        "DRLGOUTROOM_PlaceAct5SpecialPresets",
-        "DRLGOUTPLACE_PlaceAct5SiegePresets",
-        "DRLGOUTROOM_PlaceAct5SecondaryBorder",
-        "DRLGOUTPLACE_PlaceAct5BloodyFoothillsRandomPresets",
-        "DRLGOUTROOM_PlaceAct5SceneryPresets"
+        "PlaceAct5RoadPath",
+        "PlaceAct5OuterWalls",
+        "PlaceAct5BorderPresets",
+        "sPlaceAct5SpecialPresets",
+        "sPlaceAct5SiegePresets",
+        "sPlaceAct5SecondaryBorder",
+        "sPlaceAct5BloodyFoothillsRandomPresets",
+        "PlaceAct5SceneryPresets"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc"

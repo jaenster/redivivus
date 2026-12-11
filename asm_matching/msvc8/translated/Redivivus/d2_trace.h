@@ -12,7 +12,7 @@ extern "C" void D2TraceFmt(const char* pszFormat, ...);
 
 // A release build traces nothing (D2Trace returns at once), and it does not evaluate
 // the arguments either: a trace line is free to read state that is only safe to read
-// in a development build. DRLGACTMISC_AllocDrlgLevel's LVL-ALLOC line takes
+// in a development build. AllocDrlgLevel's LVL-ALLOC line takes
 // __builtin_return_address(1) and (2), which walk the EBP chain; off a frame without one
 // that faults, and as a call the release build evaluated it on every level allocation.
 // The definitions in d2_trace.cpp spell the names in parentheses, which no

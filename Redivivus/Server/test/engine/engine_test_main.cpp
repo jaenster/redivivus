@@ -150,7 +150,7 @@ std::string HostPath(const char * szPath) {
             return nullptr;
         }
     }
-    D2Common::Seed::InitSeed_Param_666(&pGame->pInitSeed, nInitSeed);
+    D2Common::Seed::InitSeedParam666(&pGame->pInitSeed, nInitSeed);
     return pGame;
 }
 

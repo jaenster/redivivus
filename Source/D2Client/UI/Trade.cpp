@@ -66,7 +66,7 @@ void __stdcall DRAW_UI_TradePrompt() {
     if (pPlayer) {
       D2RoomStrc* pCurrentRoom;
       pPlayer = UNIT::Player::GetPlayerUnit_UI();
-      pCurrentRoom = D2Common::Units::UNITS_GetRoom(pPlayer);
+      pCurrentRoom = D2Common::Units::UnitGetRoom(pPlayer);
       bIsDialogActive = UNIT::Player::IsPlayerDead();
       if (bIsDialogActive) {
         cancel_trade:
@@ -83,7 +83,7 @@ void __stdcall DRAW_UI_TradePrompt() {
         return;
       }
       if (pCurrentRoom) {
-        eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pCurrentRoom);
+        eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pCurrentRoom);
         bIsTown = D2Common::DUNGEON::Dungeon::IsTownLevelId(eLevelId);
         if (!bIsTown) {
           goto cancel_trade;
@@ -305,7 +305,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x77_TRADEREQUEST(uint8_t * pBytes) {
       case 1:
         if (!g_nTradeWindowState) {
           D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
-          if (D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory)) {
+          if (D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory)) {
             GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 2, 0, 0);
             return;
           }

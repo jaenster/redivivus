@@ -113,7 +113,7 @@ static D2DrlgActEnvironmentData aENVIRONMENTDATA2[6] = {
 namespace D2Common::Environment {
 
 // Per-tick update of the environment's global light intensity (nGlobalLightIntensity). Act 3 (Hell): clamps intensity toward a level-specific cap (Pandemonium=0x80, Outer Steppes=0x40, etc.) by ±1 per tick, resets to cap if it reaches 0. Other acts: during eclipse, ramps down toward 0x20 by 8 per tick; otherwise computes a day/night cosine curve and scales between day and night light values from the environment txt, capped at 0xFF (0xAA in Act 4). Special case: Arreat Summit is fixed at 200.
-static void DRLGENV_UpdateLightIntensity(D2DrlgEnvironmentStrc * pDrlgEnvironment, eD2LevelId eLevel, int32_t nActNo) {
+static void sDrlgEnvUpdateLightIntensity(D2DrlgEnvironmentStrc * pDrlgEnvironment, eD2LevelId eLevel, int32_t nActNo) {
     if (nActNo == 3) {
       int nIntensityCap = 0x10;
       switch (eLevel) {
@@ -170,7 +170,7 @@ static void DRLGENV_UpdateLightIntensity(D2DrlgEnvironmentStrc * pDrlgEnvironmen
     }
 }
 
-static void __stdcall DRLGENV_UpdateLightColor(int32_t nActNo, D2DrlgEnvironmentStrc * pDrlgEnvironment) {
+static void __stdcall sDrlgEnvUpdateLightColor(int32_t nActNo, D2DrlgEnvironmentStrc * pDrlgEnvironment) {
     D2DrlgActEnvironmentData* pDataCurrent;
     D2DrlgActEnvironmentData* pDataNext;
     int nTimeIndex = pDrlgEnvironment->nTimeIndex;
@@ -203,7 +203,7 @@ static void __stdcall DRLGENV_UpdateLightColor(int32_t nActNo, D2DrlgEnvironment
 }
 
 // Initializes a DRLG environment cycle from the current time index. Sets the environment data type and tick count from lookup tables, using eclipse-specific tables when pEclipse is active.
-static void DRLGENV_InitEnvironmentCycle(D2DrlgEnvironmentStrc * pDrlgEnvironment) {
+static void sDrlgEnvInitEnvironmentCycle(D2DrlgEnvironmentStrc * pDrlgEnvironment) {
     D2DrlgActEnvironmentData* pEnvData;
     if (!pDrlgEnvironment->bEclipse) {
       pEnvData = &((D2DrlgActEnvironmentData*)aENVIRONMENTDATA1)[pDrlgEnvironment->nTimeIndex];
@@ -218,7 +218,7 @@ static void DRLGENV_InitEnvironmentCycle(D2DrlgEnvironmentStrc * pDrlgEnvironmen
 }
 
 // 1.14d mac: 001668d2
-D2DrlgEnvironmentStrc * __fastcall DRLGENV_AllocEnvironment(D2PoolManagerStrc * pMemory) {
+D2DrlgEnvironmentStrc * __fastcall DrlgEnvAllocEnvironment(D2PoolManagerStrc * pMemory) {
     D2DrlgEnvironmentStrc* pEnv = D2_NEW_POOL_AT(pMemory, D2DrlgEnvironmentStrc, ".\\ENVIRONMENT\\Env.cpp", 0x12a);
     memset(pEnv, 0, sizeof(D2DrlgEnvironmentStrc));
     pEnv->nTimeIndex = 2;
@@ -230,8 +230,8 @@ D2DrlgEnvironmentStrc * __fastcall DRLGENV_AllocEnvironment(D2PoolManagerStrc * 
 
     pEnv->nEnvironmentData = pDataTable->nEnvData;
     pEnv->nTicks = pEnv->nTimeRate * pDataTable->nLenght;
-    DRLGENV_UpdateLightIntensity(pEnv, LEVEL_None, 0);
-    DRLGENV_UpdateLightColor(0, pEnv);
+    sDrlgEnvUpdateLightIntensity(pEnv, LEVEL_None, 0);
+    sDrlgEnvUpdateLightColor(0, pEnv);
     pEnv->nUnused = 0;
     DWORD dwInitTick = GetTickCount();
     pEnv->bEclipse = 0;
@@ -240,12 +240,12 @@ D2DrlgEnvironmentStrc * __fastcall DRLGENV_AllocEnvironment(D2PoolManagerStrc * 
 }
 
 // 1.14d mac: 00166beb
-void __fastcall DRLGENV_FreeEnvironment(D2PoolManagerStrc * pMemory, D2DrlgEnvironmentStrc * pDrlgEnvironment) {
+void __fastcall DrlgEnvFreeEnvironment(D2PoolManagerStrc * pMemory, D2DrlgEnvironmentStrc * pDrlgEnvironment) {
     D2_FREE_POOL_AT(pMemory, pDrlgEnvironment, ".\\ENVIRONMENT\\Env.cpp", 0x13f);
 }
 
 // Advances the day/night environment cycle by one tick. Act 2 and 3 have accelerated cycle rates. Updates phase index and intensity when thresholds are crossed.
-static D2DrlgEnvironmentStrc * DRLGENV_UpdateEnvironmentCycle(D2DrlgEnvironmentStrc * pEnvironment, int nActNo) {
+static D2DrlgEnvironmentStrc * sDrlgEnvUpdateEnvironmentCycle(D2DrlgEnvironmentStrc * pEnvironment, int nActNo) {
     D2DrlgActEnvironmentData* pEnvData1 = (D2DrlgActEnvironmentData*)aENVIRONMENTDATA1;
     D2DrlgActEnvironmentData* pNextData;
     pEnvironment->nTicks++;
@@ -299,7 +299,7 @@ static D2DrlgEnvironmentStrc * DRLGENV_UpdateEnvironmentCycle(D2DrlgEnvironmentS
 
 // Advances the day/night environment cycle for an act's DRLG environment by one tick and updates lighting. Increments nTicks (with act-specific bias for acts 2/3 and eclipse handling), wraps at nTimeRate*360, and when the tick threshold for the next time-index entry (from aENVIRONMENTDATA1/2/3 tables, chosen by eclipse flag and act) is passed, advances nTimeIndex and stores the new nEnvironmentData. Then recomputes global light intensity and color; forces a fixed sky-blue tint for level 0x78. Returns nonzero (TRUE) if the environment-data value changed this tick, signaling callers to refresh.
 // 1.14d mac: 00166c28
-BOOL __stdcall DRLGENV_UpdatePeriodOfDay(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom) {
+BOOL __stdcall DrlgEnvUpdatePeriodOfDay(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom) {
     char eActNoByte;
     DWORD dwActNo;
     int nTicksWithBias;
@@ -307,18 +307,18 @@ BOOL __stdcall DRLGENV_UpdatePeriodOfDay(D2DrlgActStrc * pDrlgAct, D2RoomStrc * 
     uint32_t* pNextEnvData;
     int nNextTimeIndexWrapped;
     int bIsEclipse;
-    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DRLGENV_GetEnvironmentFromAct(pDrlgAct);
+    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     int nPrevEnvironmentData = pEnv->nEnvironmentData; // steer-ok: the value before the updates, compared after them
     eD2LevelId nDrlgAct = (eD2LevelId)0x0;
     if (pRoom) {
-      nDrlgAct = DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      nDrlgAct = DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     }
 
     *(uint8_t*)(char*)&dwActNo = Drlg::GetActNoFromLevelNumber(nDrlgAct);
     dwActNo = (DWORD)(eAct)dwActNo;
-    DRLGENV_UpdateEnvironmentCycle(pEnv, dwActNo);
-    DRLGENV_UpdateLightIntensity(pEnv, nDrlgAct, dwActNo);
-    DRLGENV_UpdateLightColor(dwActNo, pEnv);
+    sDrlgEnvUpdateEnvironmentCycle(pEnv, dwActNo);
+    sDrlgEnvUpdateLightIntensity(pEnv, nDrlgAct, dwActNo);
+    sDrlgEnvUpdateLightColor(dwActNo, pEnv);
     if (nDrlgAct == LEVEL_ArreatSummit) {
       pEnv->nGlobalLightRed = 0xf5;
       pEnv->nGlobalLightGreen = 0xf0;
@@ -330,16 +330,16 @@ BOOL __stdcall DRLGENV_UpdatePeriodOfDay(D2DrlgActStrc * pDrlgAct, D2RoomStrc * 
 
 // Advances the day/night environment cycle for a DRLG act and reports whether the lighting/sky state changed. Fetches the act's environment struct; increments its tick counter, with act-specific adjustments (act 3 adds 0xF; act 2 adds extra ticks when the current ENVIRONMENTDATA1 phase flag==2) unless an eclipse is active. Wraps ticks at nTimeRate*0x168. Selects the next cycle index (0..5 wrap) from the appropriate ENVIRONMENTDATA table (1=normal, 2=eclipse/act!=3, 3=eclipse act 3); when ticks exceed that phase's duration*rate it advances nTimeIndex and updates nEnvironmentData/nTicks. Returns TRUE if the derived base-time bucket moved more than 0x10, or if env-data or time-index changed; FALSE otherwise. Drives sky color/light cycling in outdoor acts.
 // 1.14d mac: 00166d86
-BOOL __stdcall DRLGENV_UpdateCycleIndex(D2DrlgActStrc * pDrlgAct, int32_t nActNo) {
+BOOL __stdcall DrlgEnvUpdateCycleIndex(D2DrlgActStrc * pDrlgAct, int32_t nActNo) {
     int nTimeRate;
-    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DRLGENV_GetEnvironmentFromAct(pDrlgAct);
+    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     if (!pEnv) {
       return 0;
     }
 
     int nOldTimeIndex = pEnv->nTimeIndex;
     int nOldEnvData = pEnv->nEnvironmentData;
-    DRLGENV_UpdateEnvironmentCycle(pEnv, nActNo);
+    sDrlgEnvUpdateEnvironmentCycle(pEnv, nActNo);
     if (pEnv->nTimeRate) {
       int bEclipse;
       nTimeRate = pEnv->nTicks / pEnv->nTimeRate;
@@ -359,8 +359,8 @@ BOOL __stdcall DRLGENV_UpdateCycleIndex(D2DrlgActStrc * pDrlgAct, int32_t nActNo
     return 0;
 }
 
-void __stdcall DRLGENV_GetLightColorFromAct(D2DrlgActStrc * pDrlgAct, uint8_t * nRed, uint8_t * nGreen, uint8_t * nBlue) {
-    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DRLGENV_GetEnvironmentFromAct(pDrlgAct);
+void __stdcall DrlgEnvGetLightColorFromAct(D2DrlgActStrc * pDrlgAct, uint8_t * nRed, uint8_t * nGreen, uint8_t * nBlue) {
+    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     if (!pEnv) {
       return;
     }
@@ -370,8 +370,8 @@ void __stdcall DRLGENV_GetLightColorFromAct(D2DrlgActStrc * pDrlgAct, uint8_t * 
     *nBlue = pEnv->nGlobalLightBlue;
 }
 
-int32_t __stdcall DRLGENV_GetIntensityFromAct(D2DrlgActStrc * pDrlgAct) {
-    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DRLGENV_GetEnvironmentFromAct(pDrlgAct);
+int32_t __stdcall DrlgEnvGetIntensityFromAct(D2DrlgActStrc * pDrlgAct) {
+    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     if (!pEnv) {
       return 0;
     }
@@ -380,8 +380,8 @@ int32_t __stdcall DRLGENV_GetIntensityFromAct(D2DrlgActStrc * pDrlgAct) {
 }
 
 // 1.14d mac: 00166e47
-int32_t __stdcall DRLGENV_GetPeriodOfDayFromAct(D2DrlgActStrc * pDrlgAct, int32_t * pBaseTime) {
-    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DRLGENV_GetEnvironmentFromAct(pDrlgAct);
+int32_t __stdcall DrlgEnvGetPeriodOfDayFromAct(D2DrlgActStrc * pDrlgAct, int32_t * pBaseTime) {
+    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     if (!pEnv) {
       if (pBaseTime) {
         *pBaseTime = 0;
@@ -400,8 +400,8 @@ int32_t __stdcall DRLGENV_GetPeriodOfDayFromAct(D2DrlgActStrc * pDrlgAct, int32_
     return pEnv->nEnvironmentData;
 }
 
-int32_t __stdcall DRLGENV_GetUnusedMember(D2DrlgActStrc * pDrlgAct) {
-    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DRLGENV_GetEnvironmentFromAct(pDrlgAct);
+int32_t __stdcall DrlgEnvGetUnusedMember(D2DrlgActStrc * pDrlgAct) {
+    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     if (!pEnv) {
       return 0;
     }
@@ -409,9 +409,9 @@ int32_t __stdcall DRLGENV_GetUnusedMember(D2DrlgActStrc * pDrlgAct) {
     return pEnv->nUnused;
 }
 
-void __stdcall DRLGENV_NextEnvCycle(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom) {
+void __stdcall DrlgEnvNextEnvCycle(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom) {
     D2DrlgActEnvironmentData* pDVar1;
-    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DRLGENV_GetEnvironmentFromAct(pDrlgAct);
+    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     pEnv->nTimeIndex++;
     if (pEnv->nTimeIndex >= 6) {
       pEnv->nTimeIndex = 0;
@@ -426,12 +426,12 @@ void __stdcall DRLGENV_NextEnvCycle(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom
     pEnv->nTicks = pEnv->nTimeRate * pDVar1->nLenght;
     eD2LevelId nDrlgAct = (eD2LevelId)0x0;
     if (pRoom) {
-      nDrlgAct = DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      nDrlgAct = DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     }
 
     eAct eActNo = Drlg::GetActNoFromLevelNumber(nDrlgAct);
-    DRLGENV_UpdateLightIntensity(pEnv, nDrlgAct, (uint32_t)eActNo);
-    DRLGENV_UpdateLightColor((uint32_t)eActNo, pEnv);
+    sDrlgEnvUpdateLightIntensity(pEnv, nDrlgAct, (uint32_t)eActNo);
+    sDrlgEnvUpdateLightColor((uint32_t)eActNo, pEnv);
     if (nDrlgAct != LEVEL_ArreatSummit) {
       return;
     }
@@ -441,19 +441,19 @@ void __stdcall DRLGENV_NextEnvCycle(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom
     pEnv->nGlobalLightBlue = 0xff;
 }
 
-int32_t __stdcall DRLGENV_GetCycleIndexFromAct(D2DrlgActStrc * pDrlgAct) {
-    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DRLGENV_GetEnvironmentFromAct(pDrlgAct);
+int32_t __stdcall DrlgEnvGetCycleIndexFromAct(D2DrlgActStrc * pDrlgAct) {
+    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     return pEnv->nTimeIndex;
 }
 
 // Sets the time-of-day state (nIndex 0–5, nAngle ticks) and eclipse flag in the act's D2DrlgEnvironmentStrc, then updates ambient light intensity and color. Selects ENVIRONMENTDATA1 or ENVIRONMENTDATA2 based on bEclipse. Applies Act 4-specific global light color override. Halts with an internal error if nIndex or nAngle are out of range.
 // 1.14d mac: 00166eae
-void __stdcall DRLGENV_InitializeEnvironment(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom, int32_t nIndex, int32_t nAngle, BOOL bEclipse) {
+void __stdcall DrlgEnvInitEnvironment(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom, int32_t nIndex, int32_t nAngle, BOOL bEclipse) {
     eAct eActNo;
     D2DrlgActEnvironmentData* pDVar1;
     uint32_t nActNo;
     eD2LevelId nDrlgAct;
-    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DRLGENV_GetEnvironmentFromAct(pDrlgAct);
+    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     if (nIndex < 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x210);
       exit(-1);
@@ -480,17 +480,17 @@ void __stdcall DRLGENV_InitializeEnvironment(D2DrlgActStrc * pDrlgAct, D2RoomStr
       pEnv->nEnvironmentData = pDVar1->nEnvData;
       nDrlgAct = (eD2LevelId)0x0;
       if (pRoom) {
-        nDrlgAct = DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+        nDrlgAct = DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       }
 
       eActNo = Drlg::GetActNoFromLevelNumber(nDrlgAct);
       nActNo = (uint32_t)eActNo;
-      DRLGENV_UpdateLightIntensity(pEnv, nDrlgAct, nActNo);
+      sDrlgEnvUpdateLightIntensity(pEnv, nDrlgAct, nActNo);
       pEnv->bEclipse = bEclipse;
       if (bEclipse) {
-        DRLGENV_InitEnvironmentCycle(pEnv);
-        DRLGENV_UpdateLightIntensity(pEnv, nDrlgAct, nActNo);
-        DRLGENV_UpdateLightColor(nActNo, pEnv);
+        sDrlgEnvInitEnvironmentCycle(pEnv);
+        sDrlgEnvUpdateLightIntensity(pEnv, nDrlgAct, nActNo);
+        sDrlgEnvUpdateLightColor(nActNo, pEnv);
       }
       if (nDrlgAct != LEVEL_ArreatSummit) {
         return;
@@ -504,29 +504,29 @@ void __stdcall DRLGENV_InitializeEnvironment(D2DrlgActStrc * pDrlgAct, D2RoomStr
 }
 
 // 1.14d mac: 00166ff0
-void __stdcall DRLGENV_GetCycleIndex_Ticks_EclipseFromAct(D2DrlgActStrc * pDrlgAct, int * pTimeIndex, int * pTicks, BOOL * pEclipse) {
-    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DRLGENV_GetEnvironmentFromAct(pDrlgAct);
+void __stdcall DrlgEnvGetCycleIndexTicksEclipseFromAct(D2DrlgActStrc * pDrlgAct, int * pTimeIndex, int * pTicks, BOOL * pEclipse) {
+    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     *pTimeIndex = pEnv->nTimeIndex;
     *pTicks = pEnv->nTicks;
     *pEclipse = pEnv->bEclipse;
 }
 
-void __stdcall DRLGENV_GetStatistics(D2DrlgActStrc * pDrlgAct, float * pCos, float * pLast, float * pSin, int * a5) {
-    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DRLGENV_GetEnvironmentFromAct(pDrlgAct);
+void __stdcall DrlgEnvGetStatistics(D2DrlgActStrc * pDrlgAct, float * pCos, float * pLast, float * pSin, int * a5) {
+    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     *pCos = pEnv->fCos;
     *pLast = pEnv->fLast;
     *pSin = pEnv->fSin;
     *a5 = 0;
 }
 
-int32_t __stdcall DRLGENV_GetTimeRateFromAct(D2DrlgActStrc * pDrlgAct) {
-    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DRLGENV_GetEnvironmentFromAct(pDrlgAct);
+int32_t __stdcall DrlgEnvGetTimeRateFromAct(D2DrlgActStrc * pDrlgAct) {
+    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     return pEnv->nTimeRate;
 }
 
-void __stdcall DRLGENV_SetNextTimeRate(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom) {
+void __stdcall DrlgEnvSetNextTimeRate(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pRoom) {
     D2DrlgActEnvironmentData* pDVar1;
-    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DRLGENV_GetEnvironmentFromAct(pDrlgAct);
+    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     pEnv->nTimeRateIndex++;
     if (pEnv->nTimeRateIndex >= 3) {
       pEnv->nTimeRateIndex = 0;
@@ -544,12 +544,12 @@ void __stdcall DRLGENV_SetNextTimeRate(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pR
     pEnv->nTicks = pDVar1->nLenght * nTimeRate;
     eD2LevelId nDrlgAct = (eD2LevelId)0x0;
     if (pRoom) {
-      nDrlgAct = DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      nDrlgAct = DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     }
 
     eAct eActNo = Drlg::GetActNoFromLevelNumber(nDrlgAct);
-    DRLGENV_UpdateLightIntensity(pEnv, nDrlgAct, (uint32_t)eActNo);
-    DRLGENV_UpdateLightColor((uint32_t)eActNo, pEnv);
+    sDrlgEnvUpdateLightIntensity(pEnv, nDrlgAct, (uint32_t)eActNo);
+    sDrlgEnvUpdateLightColor((uint32_t)eActNo, pEnv);
     if (nDrlgAct != LEVEL_ArreatSummit) {
       return;
     }
@@ -560,34 +560,34 @@ void __stdcall DRLGENV_SetNextTimeRate(D2DrlgActStrc * pDrlgAct, D2RoomStrc * pR
 }
 
 // 1.14d mac: 0016701d
-void __stdcall DRLGENV_TaintedSunBegin(D2DrlgActStrc * pDrlgAct) {
-    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DRLGENV_GetEnvironmentFromAct(pDrlgAct);
+void __stdcall DrlgEnvTaintedSunBegin(D2DrlgActStrc * pDrlgAct) {
+    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     pEnv->nTimeRateIndex = 1;
     pEnv->nTimeRate = gnTimeRates[1];
-    pEnv = DUNGEON::Dungeon::DRLGENV_GetEnvironmentFromAct(pDrlgAct);
+    pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     pEnv->nTimeIndex = 0;
     pEnv->nTicks = 0;
     pEnv->nEnvironmentData = aENVIRONMENTDATA2[0].nEnvData;
     eAct eActNo = Drlg::GetActNoFromLevelNumber(LEVEL_None);
     uint32_t nActNo = (uint32_t)eActNo;
-    DRLGENV_UpdateLightIntensity(pEnv, LEVEL_None, nActNo);
+    sDrlgEnvUpdateLightIntensity(pEnv, LEVEL_None, nActNo);
     pEnv->bEclipse = 1;
-    DRLGENV_InitEnvironmentCycle(pEnv);
-    DRLGENV_UpdateLightIntensity(pEnv, LEVEL_None, nActNo);
-    DRLGENV_UpdateLightColor(nActNo, pEnv);
+    sDrlgEnvInitEnvironmentCycle(pEnv);
+    sDrlgEnvUpdateLightIntensity(pEnv, LEVEL_None, nActNo);
+    sDrlgEnvUpdateLightColor(nActNo, pEnv);
 }
 
 // 1.14d mac: 0016706b
-void __stdcall DRLGENV_TaintedSunEnd(D2DrlgActStrc * pDrlgAct) {
-    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DRLGENV_GetEnvironmentFromAct(pDrlgAct);
+void __stdcall DrlgEnvTaintedSunEnd(D2DrlgActStrc * pDrlgAct) {
+    D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     pEnv->nTimeRateIndex = 0;
     pEnv->nTimeRate = gnTimeRates[0];
-    pEnv = DUNGEON::Dungeon::DRLGENV_GetEnvironmentFromAct(pDrlgAct);
+    pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     pEnv->nTimeIndex = 2;
     pEnv->nTicks = 0;
     pEnv->nEnvironmentData = aENVIRONMENTDATA1[7];
     eAct eActNo = Drlg::GetActNoFromLevelNumber(LEVEL_None);
-    DRLGENV_UpdateLightIntensity(pEnv, LEVEL_None, (uint32_t)eActNo);
+    sDrlgEnvUpdateLightIntensity(pEnv, LEVEL_None, (uint32_t)eActNo);
     pEnv->bEclipse = 0;
 }
 

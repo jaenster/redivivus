@@ -198,7 +198,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q1",
       "calledFunctions": [
-        "STATLIST_AddUnitStat",
+        "AddUnitStat",
         "Q01_Callback11_ScrollMessage",
         "GetPlayerData",
         "QUEST_SetStateFlag",
@@ -365,8 +365,8 @@
         "Q01_SetPartyMemberRewardStates",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState"
       ],

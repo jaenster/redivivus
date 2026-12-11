@@ -379,9 +379,9 @@
       "calledFunctions": [
         "Q06_OnPlayerEnterCatacombsL4",
         "GetPlayerData",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetQuestState",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetQuestDataByQuestNoInternal",
         "QUESTGUID_AddPlayerToList",
         "Q06_SetQuestCompletedAndReward"
@@ -424,8 +424,8 @@
         "Q06_RegisterActIPlayerForCompletion",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetQuestDataByQuestNoInternal",
         "QUESTGUID_AddPlayerToList",
@@ -542,8 +542,8 @@
       "namespace": "D2Game::Quests::QUESTS::A1Q6",
       "calledFunctions": [
         "Q06_SpawnReturnPortal",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetCoords",
         "SERVER_SpawnPortal"
       ],

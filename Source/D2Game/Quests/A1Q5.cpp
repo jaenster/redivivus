@@ -386,12 +386,12 @@ BOOL __fastcall Q05_SetRewardForPlayersInTower(::SGAMEDATA * pGame, D2UnitStrc *
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId != LEVEL_TowerCellarLevel5) {
       return 0;
     }
@@ -430,7 +430,7 @@ BOOL __fastcall OBJOP_A1Q5_ReadTowerTome(D2ObjectOperateFnArg * pOperation) {
     if (!pUnit || pUnit->eAnimMode.ePlayerMode == Death) {
       D2ObjectsTxt* pObjectsTxt;
       D2Common::Units::ChangeAnimMode(pUnit, 1);
-      pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pOperation->nObjectClassId);
+      pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       pGame = pOperation->sArg.pGame;
       GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
     }
@@ -463,12 +463,12 @@ BOOL __fastcall Q05_MarkCompleteForPlayersInTower(::SGAMEDATA * pGame, D2UnitStr
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId == LEVEL_TowerCellarLevel5) {
       D2QuestDataStrc* pQuestData;
       /* SetQuestState(ForgottenTower, JustCompleted=0xd) — player in Tower Cellar
@@ -664,12 +664,12 @@ void __fastcall Q05_SetPartyMemberRewardStates(::SGAMEDATA * pGame, D2UnitStrc *
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevel == LEVEL_None) {
       return;
     }
@@ -778,13 +778,13 @@ void __stdcall Q05_SpawnCountessDeathEffect(D2QuestDataStrc * pQuestData, D2Ques
         nY = pA1Q5Data->ptCountessDeath.y;
         sCountessKillPos.y = nY;
         if (!pCountessDeathActor) {
-          pNearbyRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pChestUnit), sCountessKillPos.x, nY);
+          pNearbyRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pChestUnit), sCountessKillPos.x, nY);
           if (!pNearbyRoom || (pCountessDeathActor = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, pNearbyRoom, sCountessKillPos.x, sCountessKillPos.y, 0x146, eD2MonsterAnimMode_ns::Dead, -1, 8) , !pCountessDeathActor)) {
             D2Common::Units::GetCoords(pChestUnit, &sCountessKillPos);
             sCountessKillPos.x += 5;
             nFallbackPosY = sCountessKillPos.y + 5;
             sCountessKillPos.y = nFallbackPosY;
-            pNearbyRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pChestUnit), sCountessKillPos.x, nFallbackPosY);
+            pNearbyRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pChestUnit), sCountessKillPos.x, nFallbackPosY);
             pCountessDeathActor = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, pNearbyRoom, sCountessKillPos.x, sCountessKillPos.y, 0x146, eD2MonsterAnimMode_ns::Dead, -1, 8);
             if (!pCountessDeathActor) {
               goto next_chest;
@@ -815,7 +815,7 @@ void __stdcall Q05_SpawnCountessDeathEffect(D2QuestDataStrc * pQuestData, D2Ques
         if (pChestUnit) {
           D2Common::Units::Missile::SetTargetX(pChestUnit, *pnChestGUIDList);
           D2Common::Units::Missile::SetTargetY(pChestUnit, 0);
-          pNearbyRoom = D2Common::Units::UNITS_GetRoom(pChestUnit);
+          pNearbyRoom = D2Common::Units::UnitGetRoom(pChestUnit);
           D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pNearbyRoom, 0);
         }
       }

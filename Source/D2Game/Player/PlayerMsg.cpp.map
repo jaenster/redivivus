@@ -123,7 +123,7 @@
       "calledFunctions": [
         "SendUnitCast0x4d",
         "GetCurrentSkill",
-        "SKILL_GetFlags",
+        "GetFlags",
         "CLIENTS_GetControlUnit",
         "GetTargetEx",
         "GetSkillId",
@@ -461,12 +461,12 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "GetHPRegen",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_GetMaxLifeFromUnit",
+        "StatsGetCurrentStat",
+        "GetMaxLifeFromUnit",
         "GetStatsByState",
         "GetGamePointer",
-        "STATLIST_GetFullListPtr",
-        "STATLIST_GetBaseStatValue"
+        "GetFullListPtr",
+        "GetBaseStatValue"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -495,11 +495,11 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "GetMPRegen",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_GetMaxManaFromUnit",
+        "StatsGetCurrentStat",
+        "GetMaxManaFromUnit",
         "GetStatsByState",
         "GetGamePointer",
-        "STATLIST_GetFullListPtr"
+        "GetFullListPtr"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -530,8 +530,8 @@
         "NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate",
         "SUNIT_GetClient",
         "CLIENT_GetPlayerBasicsData",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_GetMaxLifeFromUnit",
+        "StatsGetCurrentStat",
+        "GetMaxLifeFromUnit",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetXSP1",
@@ -583,7 +583,7 @@
       "calledFunctions": [
         "SendInitUpdateAttributes",
         "CLIENTS_GetControlUnit",
-        "SERVER_GetUnitStat",
+        "GetUnitStat",
         "SendAttributeUpdate"
       ],
       "usedTypes": [
@@ -617,7 +617,7 @@
       "calledFunctions": [
         "StartModeID",
         "PLRMODES_StartModeID",
-        "PLAYER_SetSkillHitFlagAndStoreTarget"
+        "PlayerSetSkillHitFlagAndStoreTarget"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -661,8 +661,8 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "IsOtherAct",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber"
       ],
       "usedTypes": [
@@ -696,8 +696,8 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "PLAYER_AreInDifferentActs",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber"
       ],
       "usedTypes": [
@@ -739,7 +739,7 @@
         "IsInteractingWithPlayer",
         "PLRMODES_PickupCorpse",
         "CheckIfCanStartTradeWithPlayer",
-        "TXT_MonStats_GetLine",
+        "MonStatsGetLine",
         "ZeroPathPointsSize",
         "SetAiArgument",
         "EVENT_RemoveUnitTimersByType",
@@ -747,7 +747,7 @@
         "GetPlayerTradeTickOrBusy",
         "GetMonsterAI",
         "NPC_BeginInteractionFromUnit",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -902,8 +902,8 @@
         "CloseEnoughToInteract",
         "FindUnitFromTable",
         "AlreadyHoldingItem",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetXPos",
         "GetYPos",
@@ -1020,7 +1020,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
-        "INVENTORY_GetHandItem"
+        "INVENTORYGetHandItem"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1061,7 +1061,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
-        "INVENTORY_CheckDoItemBelongToInventory"
+        "CheckDoItemBelongToInventory"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1102,7 +1102,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
-        "INVENTORY_CheckDoItemBelongToInventory"
+        "CheckDoItemBelongToInventory"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1143,8 +1143,8 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
-        "INVENTORY_CheckDoItemBelongToInventory",
-        "INVENTORY_GetHandItem"
+        "CheckDoItemBelongToInventory",
+        "INVENTORYGetHandItem"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1201,7 +1201,7 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "Unreferenced_005492a0",
-        "INVENTORY_GetItemByGridOffset"
+        "GetItemByGridOffset"
       ],
       "usedTypes": [
         "int32_t"
@@ -1230,7 +1230,7 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "PLRMSG_CheckWeaponSlotEmpty",
-        "INVENTORY_GetItemByGridOffset"
+        "GetItemByGridOffset"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1264,7 +1264,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
-        "INVENTORY_CheckDoItemBelongToInventory"
+        "CheckDoItemBelongToInventory"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1395,8 +1395,8 @@
       "calledFunctions": [
         "CheckIfCanBeSkilled",
         "IsSkillBoundToClass",
-        "SkillCalculateIfWeCanSkillThisSkill",
-        "SKILLS_CheckRequiredAttributes"
+        "SkillCalcIfWeCanSkillThisSkill",
+        "CheckRequiredAttributes"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1502,8 +1502,8 @@
       "calledFunctions": [
         "PlayerCanInteractWithWaypoint",
         "FindUnitFromTable",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetXPos",
         "GetYPos",
@@ -1843,13 +1843,13 @@
       "calledFunctions": [
         "GetDualSwingSkill",
         "GetSkillId",
-        "INVENTORY_GetItemByGridOffset",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled",
-        "ITEM_GetItemData_wType",
-        "ITEMS_IsA",
-        "SKILL_GetParam4",
+        "GetItemByGridOffset",
+        "CheckIfItemIsNotBrokenAndNotDisabled",
+        "GetItemDataType",
+        "ITEMSIsA",
+        "GetParam4",
         "GetSkillByIdAndOwner",
-        "SKILL_SetParam4",
+        "SetParam4",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1919,7 +1919,7 @@
         "CastSkillOnLocation",
         "CanDualWield",
         "GetDualSwingSkill",
-        "SKILLS_CanUseSkill",
+        "CanUseSkill",
         "GetSkillsTxt",
         "GetSkillByIdAndOwner",
         "GetSkillMode",
@@ -1972,14 +1972,14 @@
         "PLAYER_ProcessSkillOnEntity",
         "CanDualWield",
         "GetDualSwingSkill",
-        "SKILLS_CanUseSkill",
+        "CanUseSkill",
         "GetSkillsTxt",
         "GetSkillByIdAndOwner",
         "GetSkillMode",
         "FindUnitFromTable",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "GetOwnerUnit",
-        "SKILLS_GetSkillWeaponClass",
+        "GetSkillWeaponClass",
         "IsInMovingModeEx",
         "IsInMeleeRange",
         "GetSkillId",
@@ -2037,8 +2037,8 @@
         "SCMD_0x05_LeftSkillOnLocation",
         "CheckIfInrangeAndReassign",
         "GetLeftSkill",
-        "SERVER_GetUnitStat",
-        "STATLIST_SetUnitStat",
+        "GetUnitStat",
+        "SetUnitStat",
         "CastSkillOnLocation"
       ],
       "usedTypes": [
@@ -2085,8 +2085,8 @@
         "SCMD_0x06_LeftSkillOnEntity",
         "AnyPacketClickOnMap",
         "GetLeftSkill",
-        "SERVER_GetUnitStat",
-        "STATLIST_SetUnitStat",
+        "GetUnitStat",
+        "SetUnitStat",
         "PLAYER_ProcessSkillOnEntity"
       ],
       "usedTypes": [
@@ -2133,8 +2133,8 @@
         "SCMD_0x07_LeftSkillOnEntityEx",
         "AnyPacketClickOnMap",
         "GetLeftSkill",
-        "SERVER_GetUnitStat",
-        "STATLIST_SetUnitStat",
+        "GetUnitStat",
+        "SetUnitStat",
         "PLAYER_ProcessSkillOnEntity"
       ],
       "usedTypes": [
@@ -2356,8 +2356,8 @@
         "SCMD_0x0C_RightSkillOnLocation",
         "CheckIfInrangeAndReassign",
         "GetRightSkill",
-        "SERVER_GetUnitStat",
-        "STATLIST_SetUnitStat",
+        "GetUnitStat",
+        "SetUnitStat",
         "CastSkillOnLocation"
       ],
       "usedTypes": [
@@ -2404,8 +2404,8 @@
         "SCMD_0x0D_RightSkillOnEntity",
         "AnyPacketClickOnMap",
         "GetRightSkill",
-        "SERVER_GetUnitStat",
-        "STATLIST_SetUnitStat",
+        "GetUnitStat",
+        "SetUnitStat",
         "PLAYER_ProcessSkillOnEntity"
       ],
       "usedTypes": [
@@ -2451,8 +2451,8 @@
         "SCMD_0x0E_RightSkillOnEntityEx",
         "AnyPacketClickOnMap",
         "GetRightSkill",
-        "SERVER_GetUnitStat",
-        "STATLIST_SetUnitStat",
+        "GetUnitStat",
+        "SetUnitStat",
         "PLAYER_ProcessSkillOnEntity"
       ],
       "usedTypes": [
@@ -2679,7 +2679,7 @@
         "Free",
         "Alloc",
         "SetLanguageCode",
-        "ROOM_LinkUnitToUpdateList",
+        "RoomLinkUnitToUpdateList",
         "GetExpireFrame",
         "SetEvent"
       ],
@@ -2871,7 +2871,7 @@
         "__security_check_cookie",
         "SUNIT_GetClient",
         "GetCharName",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "SStrChr",
         "ForEachClient",
         "NET_D2GS_SERVER_Send_0x26_CHATSTART",
@@ -3156,11 +3156,11 @@
         "SCMD_0x18_ItemToInventory",
         "SERVER_IsItemOnCursor",
         "FindUnitFromTable",
-        "ITEM_SetItemData_ePage",
+        "SetItemDataPage",
         "SERVER_ItemToInventory",
         "GetPlayerTradeTickOrBusy",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
         "IsInteractingWithPlayer"
       ],
       "usedTypes": [
@@ -3205,9 +3205,9 @@
       "calledFunctions": [
         "SCMD_0x19_PickUpToCursor",
         "IsPlayerTheOwner",
-        "INVENTORY_GetHandItem",
+        "INVENTORYGetHandItem",
         "FindUnitFromTable",
-        "ITEM_GetContainingInventoryPage",
+        "GetContainingInventoryPage",
         "CheckItemMovePermission",
         "SERVER_TakeItemToCursor",
         "PLAYER_SendInventoryFullMessage"
@@ -3337,7 +3337,7 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "SCMD_0x1C_UnequipToCursor",
-        "INVENTORY_GetItemByGridOffset",
+        "GetItemByGridOffset",
         "CheckItemMovePermission",
         "PLAYERTRADE_CheckNoEquippedTradeItems",
         "ITEMMODE_TakeItemFromBodyLoc"
@@ -3383,7 +3383,7 @@
       "calledFunctions": [
         "SCMD_0x1D_SwapBodyItem",
         "SERVER_IsItemOnCursor",
-        "INVENTORY_GetItemByGridOffset",
+        "GetItemByGridOffset",
         "PLAYERTRADE_CheckNoEquippedTradeItems",
         "CheckItemMovePermission",
         "SERVER_Swap2HandItem"
@@ -3429,7 +3429,7 @@
       "calledFunctions": [
         "SCMD_0x1E_EquipToWeaponSwap",
         "SERVER_IsItemOnCursor",
-        "INVENTORY_GetItemByGridOffset",
+        "GetItemByGridOffset",
         "CheckItemMovePermission",
         "ITEMMODE_EquipItemToBodyLoc"
       ],
@@ -3475,7 +3475,7 @@
         "SERVER_IsItemOnCursor",
         "IsPlayerTheOwner",
         "FindUnitFromTable",
-        "ITEM_GetContainingInventoryPage",
+        "GetContainingInventoryPage",
         "CheckItemMovePermission",
         "ITEMMODE_ExchangeInventoryItem"
       ],
@@ -3735,7 +3735,7 @@
         "SCMD_0x24_ItemFromBelt",
         "ItemBelongsToInventoryOf",
         "CheckItemMovePermission",
-        "INVENTORY_GetHandItem",
+        "INVENTORYGetHandItem",
         "SERVER_BeltTakeItem"
       ],
       "usedTypes": [
@@ -4080,8 +4080,8 @@
       "calledFunctions": [
         "LoadAreaOrSpawnPortal",
         "GetActNoFromLevelNumber",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetTownLevelIdFromActNo",
         "InitLevel",
         "GetXPos",
@@ -4722,7 +4722,7 @@
         "NET_D2GS_SERVER_Send_0x21_SETSKILLLEVEL",
         "GetSkillByIdAndOwner",
         "GetSkillLevel",
-        "SKILL_GetMaxLevelForSkill",
+        "GetMaxLevelForSkill",
         "SKILL_AllocSkillPoint",
         "ITEMMODE_ReturnZero3",
         "SKILLS_UpdatePassivesAndPets"
@@ -4863,8 +4863,8 @@
         "SCMD_0x3E_QuestItemPickup",
         "FindUnitFromTable",
         "AlreadyHoldingItem",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetXPos",
         "GetYPos",
@@ -5001,15 +5001,15 @@
         "SERVER_DisconnectClient",
         "NullSub",
         "SKILLS_ApplyAllPassiveStates",
-        "STATLIST_GetMaxLifeFromUnit",
-        "STATLIST_GetMaxManaFromUnit",
-        "STATLIST_GetMaxStaminaFromUnit",
-        "STATLIST_SetUnitStat",
+        "GetMaxLifeFromUnit",
+        "GetMaxManaFromUnit",
+        "GetMaxStaminaFromUnit",
+        "SetUnitStat",
         "SendAttributeUpdate",
         "SetState",
         "GetActNoFromLevelNumber",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetTownLevelIdFromActNo",
         "InitLevel",
         "PLRMODES_MoveToLocation",
@@ -5585,7 +5585,7 @@
         "SCMD_0x4B_ForceUnitUpdate",
         "FindUnitFromTable",
         "AreUnitsInNeighboredRooms",
-        "ROOM_LinkUnitToUpdateList"
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2GSPacketClt0x4B_ForceUnitUpdate",
@@ -5839,7 +5839,7 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "SCMD_0x53_StartRunning",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "ChangeAnimMode"
       ],
       "usedTypes": [
@@ -5968,7 +5968,7 @@
         "SCMD_0x59_CommandNPC",
         "FindUnitFromTable",
         "GetDistanceBetweenUnits",
-        "TXT_MonStats_GetLine",
+        "MonStatsGetLine",
         "ZeroPathPointsSize",
         "EVENT_RemoveUnitTimersByType",
         "SetEvent",
@@ -6015,20 +6015,20 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "ValidateSyncWarpPath",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "UNIT_GetUnitState",
-        "PATH_GetMoveTestCollisionMask",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
+        "StatsGetState",
+        "GetMoveTestCollisionMask",
         "GetPathType",
         "GetMaxDistance",
         "GetTargetEx",
         "GetXSP1",
         "GetYSP1",
-        "PATH_SetMoveTestCollisionMask",
-        "PATH_SetPathType",
+        "SetMoveTestCollisionMask",
+        "SetPathType",
         "OverwriteDistanceAndMaxDistance",
         "SetSP1",
-        "PATH_CalculatePath",
+        "CalcPath",
         "GetLastPathPointX",
         "GetLastPathPointY",
         "SetTarget"
@@ -6114,8 +6114,8 @@
         "CheckSyncWarpRateExceeded",
         "SetState",
         "AllocStatList",
-        "STATLIST_SetExpireFunction",
-        "STATLIST_AttachStatListToUnit",
+        "SetExpireFunc",
+        "AttachStatListToUnit",
         "SetEvent"
       ],
       "usedTypes": [
@@ -6164,7 +6164,7 @@
         "GetCurrentSkill",
         "CheckForModeZeroDeath",
         "GetDistanceToXY",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "ValidateSyncWarpPath",
         "RelocateAndApplySyncWarp",
         "SendReassignPlayer",
@@ -6260,32 +6260,32 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "MERC_SwapEquippedItem",
-        "STRUCT_CreatePlayerInventory",
-        "ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2",
-        "INVENTORY_GetItemByGridOffset",
-        "ITEMS_IsA",
+        "CreatePlayerInventory",
+        "GetTxtItemTypesBodyLoc1andBodyLoc2",
+        "GetItemByGridOffset",
+        "ITEMSIsA",
         "ITEM_CloneFromSerializedData",
         "ChangeAnimMode",
         "EVENT_RemoveUnitTimersByType",
         "SERVER_EquipItemToBodyLoc",
         "ITEMMODE_RemoveItemIfOnCursor",
-        "INVENTORY_SetCursorItem",
+        "SetCursorItem",
         "ITEMMODE_PutItemOnCursor",
         "ITEMS_RecalcAndRefreshInventory",
         "ITEMMODE_ReturnZero3",
         "SetEvent",
-        "INVENTORY_RemoveItem",
-        "NullSub_2Arg",
+        "RemoveItem",
+        "Unknown5",
         "ITEMMODE_UnequipItemStats",
-        "ITEM_CheckEquipRequirements",
-        "ITEM_EditItemData_eD2ItemCmd",
+        "CheckEquipRequirements",
+        "EditItemDataD2ItemCmd",
         "UpsertToUpdateList",
-        "ITEM_EditItemData_eItemFlag",
+        "EditItemDataItemFlag",
         "RefreshInventory",
-        "INVENTORY_GetItemAtBodyLoc",
+        "GetItemAtBodyLoc",
         "PutItemInInventory",
         "SetBodyLoc",
-        "ITEM_SetItemData_ePage",
+        "SetItemDataPage",
         "ITEMMODE_AddStatsList_ForMercSwap"
       ],
       "usedTypes": [
@@ -6327,17 +6327,17 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "EquipOrUnequipMercItem",
-        "INVENTORY_GetItemByGridOffset",
-        "INVENTORY_RemoveItem",
-        "NullSub_2Arg",
+        "GetItemByGridOffset",
+        "RemoveItem",
+        "Unknown5",
         "ITEMMODE_UnequipItemStats",
-        "ITEM_EditItemData_eD2ItemCmd",
+        "EditItemDataD2ItemCmd",
         "UpsertToUpdateList",
         "RefreshInventory",
         "ITEM_CloneFromSerializedData",
-        "INVENTORY_SetCursorItem",
+        "SetCursorItem",
         "ITEMMODE_PutItemOnCursor",
-        "ITEM_EditItemData_eItemFlag",
+        "EditItemDataItemFlag",
         "ITEMS_RecalcAndRefreshInventory",
         "ITEMMODE_RecalcAllEquippedStats",
         "ITEMMODE_ReturnZero3"
@@ -6382,12 +6382,12 @@
       "calledFunctions": [
         "MERC_CanEquipItem",
         "CheckItemFlag",
-        "ITEMS_IsA",
+        "ITEMSIsA",
         "SKILLITEM_DispatchItemSpell",
         "ITEMMODE_RemoveItemIfOnCursor",
-        "INVENTORY_SetCursorItem",
+        "SetCursorItem",
         "IsTwoHanded",
-        "ITEM_CheckEquipRequirements",
+        "CheckEquipRequirements",
         "MERC_SwapEquippedItem",
         "SetupUpdateEvent_AttachEventSound"
       ],
@@ -6436,7 +6436,7 @@
         "CheckForModeZeroDeath",
         "SERVER_GetUnitPetByTypeId",
         "AreUnitsInNeighboredRooms",
-        "INVENTORY_GetHandItem",
+        "INVENTORYGetHandItem",
         "EquipOrUnequipMercItem",
         "IsQuestItem",
         "MERC_CanEquipItem"
@@ -6484,27 +6484,27 @@
       "calledFunctions": [
         "SCMD_0x63_ItemToBeltAuto",
         "IsPlayerTheOwner",
-        "INVENTORY_GetHandItem",
+        "INVENTORYGetHandItem",
         "FindUnitFromTable",
-        "ITEM_GetTxtItemTypes_beltable",
-        "ITEM_GetContainingInventoryPage",
-        "INVENTORY_FindBeltSlotForPotion",
+        "GetTxtItemTypesBeltable",
+        "GetContainingInventoryPage",
+        "FindBeltSlotForPotion",
         "CheckItemMovePermission",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "INVENTORY_RemoveItem",
-        "UNITS_GetInventoryRecordId",
+        "RemoveItem",
+        "GetInventoryRecordId",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "UnusedDebug",
-        "ITEM_SetItemData_ePreviousPage",
-        "ITEM_SetItemData_ePage",
+        "Debug",
+        "SetItemDataPreviousPage",
+        "SetItemDataPage",
         "SUNIT_GetClient",
         "Send0x9DRemoveItemFromContainer",
         "ChangeAnimMode",
-        "ITEM_GetItemsTxt_nWidthAndHeight",
-        "INVENTORY_CanPlaceItemInBelt",
+        "GetItemsTxtWidthAndHeight",
+        "CanPlaceItemInBelt",
         "PutItemInInventory",
         "Send0x9CItemPutInBelt",
         "RefreshInventory",
@@ -6693,7 +6693,7 @@
         "SendPlayerStopAndAtributeUpdate",
         "SendPlayerStop",
         "CLIENTS_GetControlUnit",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "SendAttributeUpdate"
       ],
       "usedTypes": [

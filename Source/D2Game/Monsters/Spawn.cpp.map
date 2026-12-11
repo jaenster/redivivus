@@ -15,7 +15,7 @@
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
         "GetRoomCorners",
-        "DRLGROOM_GetRoomCoordinates",
+        "DrlgRoomGetRoomCoordinates",
         "CoordsRoomToWorld"
       ],
       "usedTypes": [
@@ -63,9 +63,9 @@
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
         "CheckWarpSpawnCoords",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetWarpCoordinatesFromRoom",
-        "TXT_Levels_GetLine",
+        "LevelsGetLine",
         "GetActNoFromLevelNumber",
         "FindActSpawnLocation",
         "CoordsRoomToWorld"
@@ -231,12 +231,12 @@
         "SPAWN_SpawnMonsterWithMinions",
         "SPAWN_FindRandomPositionForMonster",
         "SpawnMonsterInRoomCoordList",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset",
-        "ValidateClassId",
+        "MonStatsMonStats2GetFlagsByBitOffset",
+        "CheckClassId",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "CreateUnit",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "SpawnMonsterAtCoordList"
       ],
       "usedTypes": [
@@ -288,9 +288,9 @@
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
         "MONSTER_SpawnMonsterGroup",
-        "DRLGROOM_GetCoordListFromSubtilePos",
+        "DrlgRoomGetCoordListFromSubtilePos",
         "SpawnMonsterInRoomCoordList",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "SpawnMonsterAtCoordList"
       ],
       "usedTypes": [
@@ -518,13 +518,13 @@
       "calledFunctions": [
         "SPAWN_SpawnMonsterWithCollisionObj",
         "CheckIntroductionFlagByInternalQuestId",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset",
+        "MonStatsMonStats2GetFlagsByBitOffset",
         "SpawnMonsterAtRoomPos",
         "SPAWN_CanRetrySpawn",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "CreateUnit",
-        "ValidateClassId"
+        "CheckClassId"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -575,9 +575,9 @@
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
         "SpawnMonster",
-        "MONSTERTBLS_GetSuperUniquesTxtCount",
+        "GetSuperUniquesTxtCount",
         "SPAWN_UniqueMonster",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "CheckIntroductionFlagByInternalQuestId",
         "SPAWN_SpawnMonsterWithCollisionObj",
         "GetLevelIdFromPopulatedRoom",
@@ -587,14 +587,14 @@
         "SpawnMonsterAtRoomPos",
         "MONSTER_AddUniqueModifier",
         "MONSTER_SetMinionsForBoss",
-        "MONSTER_GetMonsterClassByDifficulty",
+        "GetMonsterClassByDifficulty",
         "CheckMonStatId",
         "GetMonsterBaseId",
         "MONSTER_SpawnMonsterGroup",
         "MONSTER_ValidateSpawnForLevel",
-        "TXT_MonStats_GetLine",
-        "ValidateClassId",
-        "UNIT_GetModuloFromSeed",
+        "MonStatsGetLine",
+        "CheckClassId",
+        "UnitGetModuloFromSeed",
         "SetEvent"
       ],
       "usedTypes": [
@@ -648,7 +648,7 @@
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
         "MONSTER_CanSpawnInRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "ReturnMonsterRegionEntryForLevel",
         "GetLevelIdFromPopulatedRoom",
         "GetNumberOfPopulatedRoomsInLevel",
@@ -760,7 +760,7 @@
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
         "MONSTER_InitWanderingMonsterRegion",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "SPAWN_FindRandomPositionForMonster",
         "SpawnMonsterAtRoomPos",
         "AddNodeToTable"
@@ -851,8 +851,8 @@
       "namespace": "D2Game::Monsters::Monsters::Spawn",
       "calledFunctions": [
         "MONSTER_TrySpawnWanderingMonster",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_Levels_GetLine",
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelsGetLine",
         "MONSTER_InitWanderingForLevel"
       ],
       "usedTypes": [

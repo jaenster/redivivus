@@ -99,14 +99,14 @@ BOOL __fastcall SKILLAMA_SrvStFn06_PowerStrike(::SGAMEDATA * pGame, D2UnitStrc *
 static void __stdcall UseQuanityAndDurability(::SGAMEDATA * pGame, int32_t nChancePct, int32_t nDurabilityLoss, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     int nCurrentDurability;
     uint32_t sNewSeed;
-    uint32_t bIsWeapon = D2Common::ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon);
+    uint32_t bIsWeapon = D2Common::ITEMS::Items::ITEMSIsA(pUnit2, ITEMTYPE_Weapon);
     if (!bIsWeapon) {
       return;
     }
 
     BOOL fIsStackableCheck = D2Common::ITEMS::Items::IsStackable(pUnit2);
     if (fIsStackableCheck) {
-      nCurrentDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_quantity, 0);
+      nCurrentDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_quantity, 0);
       if (nCurrentDurability > 0) {
         sNewSeed = D2_SeedRoll(&pUnit->sSeed);
         if ((int)(sNewSeed % 100) < nChancePct) {
@@ -115,14 +115,14 @@ static void __stdcall UseQuanityAndDurability(::SGAMEDATA * pGame, int32_t nChan
         }
       }
     } else {
-      bIsWeapon = D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(pUnit2);
+      bIsWeapon = D2Common::ITEMS::Items::CheckIfItemHasDurability(pUnit2);
       if (bIsWeapon) {
         sNewSeed = D2_SeedRoll(&pUnit->sSeed);
         if ((int)(sNewSeed % 100) < nChancePct) {
-          nCurrentDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_durability, 0);
+          nCurrentDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_durability, 0);
           bIsWeapon = nCurrentDurability - nDurabilityLoss;
           if ((int)bIsWeapon >= 0 && bIsWeapon) {
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit2, UNITSTAT_durability, bIsWeapon, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_durability, bIsWeapon, 0);
             GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\SKILLS\\SkillAma.cpp", 0x9b), pUnit2, true, 0x48, bIsWeapon, 0);
             return;
           }
@@ -133,7 +133,7 @@ static void __stdcall UseQuanityAndDurability(::SGAMEDATA * pGame, int32_t nChan
     }
 }
 
-// Amazon skill strike-step handler. Checks attack validity, then rolls a ToHit check (SKILLS_CalcToHit + DAMAGE_CalculateHitCheck). On hit: computes physical damage via calc[0], optional elemental conversion, calls SetDamageOnEvent, drains weapon quantity/durability via calc[1]/calc[2] (UseQuanityAndDurability), then applies damage with SrcDam=0x80.
+// Amazon skill strike-step handler. Checks attack validity, then rolls a ToHit check (CalcToHit + DAMAGE_CalculateHitCheck). On hit: computes physical damage via calc[0], optional elemental conversion, calls SetDamageOnEvent, drains weapon quantity/durability via calc[1]/calc[2] (UseQuanityAndDurability), then applies damage with SrcDam=0x80.
 // 1.14d mac: 00245f58
 BOOL __fastcall SKILLAMA_SrvStFn07_Impale(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nDurCost;
@@ -153,7 +153,7 @@ BOOL __fastcall SKILLAMA_SrvStFn07_Impale(::SGAMEDATA * pGame, D2UnitStrc * pUni
     if (nHitResult) {
       D2UnitStrc* pWeapon;
       memset(&sDamage, 0, sizeof(sDamage));
-      sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, D2Common::Skills::SKILLS_CalcToHit(pUnit, eSkill, nSkillLvl), 0);
+      sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl), 0);
       if (sDamage.wResultFlags & 1U) {
         nCalcVal = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
         sDamage.dwPhysDamage = UNIT::SUnitDmg::DAMAGE_CalculatePhysicalDamage(pUnit, 1, nullptr, 0, 0, nCalcVal, 0, pSkillsTxt->SrcDam);
@@ -168,7 +168,7 @@ BOOL __fastcall SKILLAMA_SrvStFn07_Impale(::SGAMEDATA * pGame, D2UnitStrc * pUni
         sDamage.dwHitFlags = 1;
         pWeapon = PLAYER::Player::PLAYER_GetActiveWeaponForSkill(pUnit);
         if (pWeapon) {
-          nHitResult = D2Common::ITEMS::Items::ITEM_CheckIfItemHasDurability(pWeapon);
+          nHitResult = D2Common::ITEMS::Items::CheckIfItemHasDurability(pWeapon);
           if (nHitResult) {
             nCalcVal = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLvl);
             nDurCost = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[2], eSkill, nSkillLvl);
@@ -219,13 +219,13 @@ BOOL __fastcall SKILLAMA_SrvStFn08_Strafe(::SGAMEDATA * pGame, D2UnitStrc * pUni
     }
 
     nTargetCount = min(max(nTargetCount, nMinShots), nMaxShots);
-    D2Common::Skills::SKILL_SetParam1(pSkill, nTargetCount);
+    D2Common::Skills::SetParam1(pSkill, nTargetCount);
     if (pTarget) {
-      D2Common::Skills::SKILL_SetParam2(pSkill, D2Common::Units::GetTypeInline(pTarget));
-      D2Common::Skills::SKILL_SetParam3(pSkill, D2Common::Units::GetGUIDInline(pTarget));
+      D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetTypeInline(pTarget));
+      D2Common::Skills::SetParam3(pSkill, D2Common::Units::GetGUIDInline(pTarget));
     } else {
-      D2Common::Skills::SKILL_SetParam2(pSkill, 1);
-      D2Common::Skills::SKILL_SetParam3(pSkill, -1);
+      D2Common::Skills::SetParam2(pSkill, 1);
+      D2Common::Skills::SetParam3(pSkill, -1);
     }
 
     SkillsServer::RemoveQuanityOnUse(pGame, pUnit);
@@ -255,7 +255,7 @@ BOOL __fastcall SKILLAMA_SrvStFn09_Fend(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     if (!pTarget) {
       pTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nMeleeRange, 0x20003, -1, &nHitCount);
       if (!pTarget) {
-        D2Common::Skills::SKILL_SetParam1(pSkill, 0);
+        D2Common::Skills::SetParam1(pSkill, 0);
         return 1;
       }
     } else {
@@ -267,9 +267,9 @@ BOOL __fastcall SKILLAMA_SrvStFn09_Fend(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       nHitCount = nMaxHits;
     }
 
-    D2Common::Skills::SKILL_SetParam1(pSkill, nHitCount);
-    D2Common::Skills::SKILL_SetParam2(pSkill, GetTypeInline(pTarget));
-    D2Common::Skills::SKILL_SetParam3(pSkill, GetGUIDInline(pTarget));
+    D2Common::Skills::SetParam1(pSkill, nHitCount);
+    D2Common::Skills::SetParam2(pSkill, GetTypeInline(pTarget));
+    D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pTarget));
     return 1;
 }
 
@@ -292,30 +292,30 @@ BOOL __fastcall SKILLAMA_SrvStFn37_MultiStrike(::SGAMEDATA * pGame, D2UnitStrc *
     if (!pTarget) {
       pTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nMeleeRangePlusFour, 0x20003, -1, nullptr);
       if (!pTarget) {
-        D2Common::Skills::SKILL_SetParam1(pSkill, 0);
+        D2Common::Skills::SetParam1(pSkill, 0);
         return 0;
       }
     }
 
     nMeleeRangePlusFour = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
-    D2Common::Skills::SKILL_SetParam1(pSkill, nMeleeRangePlusFour);
+    D2Common::Skills::SetParam1(pSkill, nMeleeRangePlusFour);
     eD2UnitType eTargetType = UNIT_COUNT;
     if (pTarget) {
       eTargetType = UnitGetType(pTarget);
     }
 
-    D2Common::Skills::SKILL_SetParam2(pSkill, eTargetType);
+    D2Common::Skills::SetParam2(pSkill, eTargetType);
     if (!pTarget) {
       nStoredGUID = -1;
     } else {
       nStoredGUID = UnitGetId(pTarget);
     }
 
-    D2Common::Skills::SKILL_SetParam3(pSkill, nStoredGUID);
+    D2Common::Skills::SetParam3(pSkill, nStoredGUID);
     return 1;
 }
 
-// Amazon lightning-damage strike-step. After a standard auto-hit check, rolls a random lightning damage value between SERVER_MinDamage and SERVER_MaxDamage, stores it in sDamage.dwLtngDamage, sets enhanced-damage bonus (calc[0]) and optional elemental conversion (calc[3]/EType), then applies via DAMAGE_CalculateAndApplyDamage. Defaults SrcDam to 0x80 if zero.
+// Amazon lightning-damage strike-step. After a standard auto-hit check, rolls a random lightning damage value between MinDamage and MaxDamage, stores it in sDamage.dwLtngDamage, sets enhanced-damage bonus (calc[0]) and optional elemental conversion (calc[3]/EType), then applies via DAMAGE_CalculateAndApplyDamage. Defaults SrcDam to 0x80 if zero.
 // 1.14d mac: 00246863
 BOOL __fastcall SKILLAMA_SrvStFn10_LightningStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nMaxDmg;
@@ -340,9 +340,9 @@ BOOL __fastcall SKILLAMA_SrvStFn10_LightningStrike(::SGAMEDATA * pGame, D2UnitSt
     sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pUnit2, 0, 0);
     if (sDamage.wResultFlags & 1U) {
       int32_t nMinDmg;
-      nMinDmg = D2Common::Skills::SERVER_MinDamage(pUnit, eSkill, nSkillLvl, 1);
-      nMaxDmg = D2Common::Skills::SERVER_MaxDamage(pUnit, eSkill, nSkillLvl, 1);
-      nDamageRoll = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nMaxDmg - nMinDmg);
+      nMinDmg = D2Common::Skills::MinDamage(pUnit, eSkill, nSkillLvl, 1);
+      nMaxDmg = D2Common::Skills::MaxDamage(pUnit, eSkill, nSkillLvl, 1);
+      nDamageRoll = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nMaxDmg - nMinDmg);
       sDamage.dwLtngDamage = nDamageRoll + nMinDmg;
       sDamage.dwEnDmgPct = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
       if ((uint8_t)pSkillsTxt->EType > ELEMENTAL_NONE) {
@@ -416,7 +416,7 @@ BOOL __fastcall Skills_SrvDoFunc_007_Jab(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
     memset(&sDamage, 0, sizeof(sDamage));
     int nUnitType = !pUnit ? 6 : UnitGetType(pUnit);
-    uint32_t nToHitBonusExtra = D2Common::Skills::SKILLS_CalcToHit(pUnit, eSkill, nSkillLvl);
+    uint32_t nToHitBonusExtra = D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl);
     if (nUnitType == 1) {
       Monsters::MONSTER_RecalculateCombatStats(pUnit, eD2MonsterAnimMode_ns::Skill1);
     }
@@ -568,8 +568,8 @@ void __fastcall SKILLS_AmazonDamagePercentCallback(D2UnitStrc * pUnit, intptr_t 
       return;
     }
 
-    int nCurDamagePercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_damagepercent, nCurDamagePercent + (int32_t)nDamagePercent, 0);
+    int nCurDamagePercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_damagepercent, nCurDamagePercent + (int32_t)nDamagePercent, 0);
 }
 
 // Server SrvDoFunc for Guided Arrow (skill 010). Sets UNITFLAG_SKSRVDOFUNC on the caster, selects srvmissilea or srvmissileb depending on weapon class, then spawns the Guided Arrow missile. If a damage-percent calc value is present, attaches the AmazonDamagePercentCallback. Encodes the direction delta (cursor minus caster position) into the missile's TargetY field for homing.
@@ -699,13 +699,13 @@ BOOL __fastcall Skills_SrvDoFunc_012_StrafeContinue(::SGAMEDATA * pGame, D2UnitS
     }
 
     const int32_t nRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
-    int32_t nArrowsLeft = D2Common::Skills::SKILL_GetParam1(pSkill);
+    int32_t nArrowsLeft = D2Common::Skills::GetParam1(pSkill);
     if (!nArrowsLeft) {
       return 0;
     }
 
-    const uint32_t nTargetGUID = D2Common::Skills::SKILL_GetParam3(pSkill);
-    D2UnitStrc* pTarget = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Skills::SKILL_GetParam2(pSkill), nTargetGUID);
+    const uint32_t nTargetGUID = D2Common::Skills::GetParam3(pSkill);
+    D2UnitStrc* pTarget = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Skills::GetParam2(pSkill), nTargetGUID);
     if (!pTarget) {
       pTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nRange, 3, nTargetGUID, nullptr);
       if (!pTarget) {
@@ -741,15 +741,15 @@ BOOL __fastcall Skills_SrvDoFunc_012_StrafeContinue(::SGAMEDATA * pGame, D2UnitS
     sSkillArg.nFunctionParam = nDamagePercent;
     MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
     --nArrowsLeft;
-    D2Common::Skills::SKILL_SetParam1(pSkill, nArrowsLeft);
+    D2Common::Skills::SetParam1(pSkill, nArrowsLeft);
     if (nArrowsLeft <= 0) {
       return 0;
     }
 
     D2UnitStrc* pNextTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nRange, 3, D2Common::Units::GetGUIDInline(pTarget), nullptr);
     if (pNextTarget) {
-      D2Common::Skills::SKILL_SetParam2(pSkill, D2Common::Units::GetTypeInline(pNextTarget));
-      D2Common::Skills::SKILL_SetParam3(pSkill, D2Common::Units::GetGUIDInline(pNextTarget));
+      D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetTypeInline(pNextTarget));
+      D2Common::Skills::SetParam3(pSkill, D2Common::Units::GetGUIDInline(pNextTarget));
       SkillsServer::SKILLS_SetupAnimTimerPercent(pUnit, D2Common::Skills::GetTxtSkillParam5(eSkill));
     }
 
@@ -773,12 +773,12 @@ BOOL __fastcall Skills_SrvDoFunc_013_MultiHitAttack(::SGAMEDATA * pGame, D2UnitS
     }
 
     int32_t nMeleeSearchRange = SkillsServer::GetMeleeRangePlusFour(pUnit);
-    uint32_t nPrevTargetGUID = D2Common::Skills::SKILL_GetParam3(pSkill);
-    D2UnitStrc* pNextTarget = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Skills::SKILL_GetParam2(pSkill), nPrevTargetGUID);
+    uint32_t nPrevTargetGUID = D2Common::Skills::GetParam3(pSkill);
+    D2UnitStrc* pNextTarget = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Skills::GetParam2(pSkill), nPrevTargetGUID);
     if (pNextTarget && (bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pNextTarget, 0) , bInMeleeRange != 0) || (pNextTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nMeleeSearchRange, 0x20003, nPrevTargetGUID, nullptr) , pNextTarget != 0)) {
       uint32_t nHitResult;
       memset(&sDamage, 0, sizeof(sDamage));
-      sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pNextTarget, D2Common::Skills::SKILLS_CalcToHit(pUnit, eSkill, nSkillLvl), 0);
+      sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pNextTarget, D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl), 0);
       if (sDamage.wResultFlags & 1U) {
         sDamage.dwEnDmgPct = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
         if ((uint8_t)pSkillTxt->EType > ELEMENTAL_NONE) {
@@ -798,8 +798,8 @@ BOOL __fastcall Skills_SrvDoFunc_013_MultiHitAttack(::SGAMEDATA * pGame, D2UnitS
 
       UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pNextTarget, &sDamage, (uint8_t)nSkillLvl);
       UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pNextTarget, 4);
-      nHitsLeft = D2Common::Skills::SKILL_GetParam1(pSkill) - 1;
-      D2Common::Skills::SKILL_SetParam1(pSkill, nHitsLeft);
+      nHitsLeft = D2Common::Skills::GetParam1(pSkill) - 1;
+      D2Common::Skills::SetParam1(pSkill, nHitsLeft);
       if (nHitsLeft > 0) {
         if (!pNextTarget) {
           nHitResult = -1;
@@ -809,8 +809,8 @@ BOOL __fastcall Skills_SrvDoFunc_013_MultiHitAttack(::SGAMEDATA * pGame, D2UnitS
 
         pNextTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nMeleeSearchRange, 0x20003, nHitResult, nullptr);
         if (pNextTarget) {
-          D2Common::Skills::SKILL_SetParam2(pSkill, GetTypeInline(pNextTarget));
-          D2Common::Skills::SKILL_SetParam3(pSkill, GetGUIDInline(pNextTarget));
+          D2Common::Skills::SetParam2(pSkill, GetTypeInline(pNextTarget));
+          D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pNextTarget));
           nMeleeSearchRange = D2Common::Skills::GetSkilParam1(eSkill);
           SkillsServer::SKILLS_SetupAnimTimerPercent(pUnit, nMeleeSearchRange);
         }
@@ -923,12 +923,12 @@ BOOL __fastcall Skills_SrvDoFunc_015_SummonDecoy(::SGAMEDATA * pGame, D2UnitStrc
     }
 
     D2Common::Units::StoreOwner(pSummon, pUnit);
-    int32_t nDecoyHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
+    int32_t nDecoyHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     nDecoyHp = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nDecoyHp, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[2], eSkill, nSkillLvl), 100);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pSummon, UNITSTAT_hitpoints, nDecoyHp, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pSummon, UNITSTAT_maxhp, nDecoyHp, 0);
-    const int nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pSummon, UNITSTAT_level, nLevel, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pSummon, UNITSTAT_hitpoints, nDecoyHp, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pSummon, UNITSTAT_maxhp, nDecoyHp, 0);
+    const int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pSummon, UNITSTAT_level, nLevel, 0);
     SkillNec::SKILLS_SetSummonBaseStats(pGame, pUnit, pSummon, 0, nSkillLvl);
     SkillNec::SKILLNEC_ApplySummonBuffs(pGame, pUnit, pSummon, eSkill, nSkillLvl, 0);
     const int32_t nDuration = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);

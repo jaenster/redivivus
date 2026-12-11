@@ -701,7 +701,7 @@ pub fn differingLines(ours_v: []const NInsn, ref: []const NInsn) ![]u32 {
     return lines.items;
 }
 
-// 0064eba0 RemoveCollision_Width: the same instruction bytes, but case 0 jumps to case 1's
+// 0064eba0 RemoveCollisionWidth: the same instruction bytes, but case 0 jumps to case 1's
 // block where the original's returns. The entries are compared as targets, not skipped.
 test "jump tables compare by the targets their entries name" {
     const ours_t = Tables{ .jumps = &.{.{ .off = 0x5c, .targets = &.{ 0x1a, 0x1a, 0x2e, 0x45 } }} };

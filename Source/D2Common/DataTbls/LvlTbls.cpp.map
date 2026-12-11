@@ -15,7 +15,7 @@
       "namespace": "D2Common::DATATBLS::LvlTbls"
     },
     {
-      "name": "TXT_AllocTxt_levels",
+      "name": "AllocTxtLevels",
       "address": "0061c540",
       "lines": [
         {
@@ -26,7 +26,7 @@
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
         "CompileTxt",
-        "TXT_AllocTxt_levels",
+        "AllocTxtLevels",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "name": "TXT_Levels_GetLine",
+      "name": "LevelsGetLine",
       "address": "0061db70",
       "lines": [
         {
@@ -59,7 +59,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_Levels_GetLine"
+        "LevelsGetLine"
       ],
       "usedTypes": [
         "D2LevelsTxt",
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "name": "LEVEL_CanHaveRain",
+      "name": "LevelCanHaveRain",
       "address": "0061dba0",
       "lines": [
         {
@@ -84,7 +84,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "LEVEL_CanHaveRain"
+        "LevelCanHaveRain"
       ],
       "usedTypes": [
         "eD2LevelId",
@@ -99,7 +99,7 @@
       ]
     },
     {
-      "name": "LVLTBLS_GetNoPer",
+      "name": "GetNoPer",
       "address": "0061dbe0",
       "lines": [
         {
@@ -109,7 +109,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "LVLTBLS_GetNoPer"
+        "GetNoPer"
       ],
       "usedTypes": [
         "uint32_t",
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "name": "LEVEL_CanHaveMud",
+      "name": "LevelCanHaveMud",
       "address": "0061dc20",
       "lines": [
         {
@@ -134,7 +134,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "LEVEL_CanHaveMud"
+        "LevelCanHaveMud"
       ],
       "usedTypes": [
         "eD2LevelId",
@@ -149,7 +149,7 @@
       ]
     },
     {
-      "name": "LVLTBLS_FreeLevelsTxt",
+      "name": "FreeLevelsTxt",
       "address": "0061dc60",
       "lines": [
         {
@@ -159,13 +159,13 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "LVLTBLS_FreeLevelsTxt",
+        "FreeLevelsTxt",
         "UnloadBin"
       ],
       "dh": "55d9cebd"
     },
     {
-      "name": "TXT_Levels_GetMonLvlForDifficulty",
+      "name": "LevelsGetMonLvlForDifficulty",
       "address": "0061dca0",
       "lines": [
         {
@@ -175,7 +175,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_Levels_GetMonLvlForDifficulty"
+        "LevelsGetMonLvlForDifficulty"
       ],
       "usedTypes": [
         "D2LevelsTxt",
@@ -200,7 +200,7 @@
       ]
     },
     {
-      "name": "LVLTBLS_BuildPortalLevelArray",
+      "name": "sBuildPortalLevelArray",
       "address": "0061dd00",
       "lines": [
         {
@@ -210,7 +210,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "LVLTBLS_BuildPortalLevelArray",
+        "sBuildPortalLevelArray",
         "AllocServerMemory",
         "memset",
         "GetInstructionPointer",
@@ -255,7 +255,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_leveldefs",
+      "name": "AllocTxtLeveldefs",
       "address": "0061de00",
       "lines": [
         {
@@ -265,9 +265,9 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_leveldefs",
+        "AllocTxtLeveldefs",
         "CompileTxt",
-        "LVLTBLS_BuildPortalLevelArray"
+        "sBuildPortalLevelArray"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -282,7 +282,7 @@
       ]
     },
     {
-      "name": "LVLTBLS_FreeLevelDefsTxt",
+      "name": "FreeLevelDefsTxt",
       "address": "0061e440",
       "lines": [
         {
@@ -292,14 +292,14 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "LVLTBLS_FreeLevelDefsTxt",
+        "FreeLevelDefsTxt",
         "UnloadBin",
         "FreeServerMemory"
       ],
       "dh": "d93d84e0"
     },
     {
-      "name": "TXT_LevelDefs_GetLine",
+      "name": "LevelDefsGetLine",
       "address": "0061e470",
       "lines": [
         {
@@ -309,7 +309,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_LevelDefs_GetLine"
+        "LevelDefsGetLine"
       ],
       "usedTypes": [
         "D2LevelDefsTxt",
@@ -324,7 +324,7 @@
       ]
     },
     {
-      "name": "LVLTBLS_FixPathSlashes",
+      "name": "FixPathSlashes",
       "address": "0061e4a0",
       "lines": [
         {
@@ -334,7 +334,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "LVLTBLS_FixPathSlashes",
+        "FixPathSlashes",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -353,7 +353,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_lvltypes",
+      "name": "AllocTxtLvltypes",
       "address": "0061e520",
       "lines": [
         {
@@ -363,9 +363,9 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_lvltypes",
+        "AllocTxtLvltypes",
         "CompileTxt",
-        "LVLTBLS_FixPathSlashes"
+        "FixPathSlashes"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -381,7 +381,7 @@
       ]
     },
     {
-      "name": "DATATBLS_UnloadLevelTypesTxt",
+      "name": "UnloadLevelTypesTxt",
       "address": "0061ea90",
       "lines": [
         {
@@ -391,13 +391,13 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "DATATBLS_UnloadLevelTypesTxt",
+        "UnloadLevelTypesTxt",
         "UnloadBin"
       ],
       "dh": "8fd7a09b"
     },
     {
-      "name": "TXT_LvlTypes_GetLine",
+      "name": "LvlTypesGetLine",
       "address": "0061eaa0",
       "lines": [
         {
@@ -407,7 +407,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_LvlTypes_GetLine",
+        "LvlTypesGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -425,7 +425,7 @@
       ]
     },
     {
-      "name": "TXT_LvlTypes_CheckIfTypeIsAssignedToAct",
+      "name": "LvlTypesCheckIfTypeIsAssignedToAct",
       "address": "0061eae0",
       "lines": [
         {
@@ -435,7 +435,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_LvlTypes_CheckIfTypeIsAssignedToAct",
+        "LvlTypesCheckIfTypeIsAssignedToAct",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -456,7 +456,7 @@
       ]
     },
     {
-      "name": "LVLTBLS_GetLvlTypeFilename",
+      "name": "GetLvlTypeFilename",
       "address": "0061eb40",
       "lines": [
         {
@@ -466,7 +466,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "LVLTBLS_GetLvlTypeFilename",
+        "GetLvlTypeFilename",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -493,7 +493,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_lvlprest",
+      "name": "AllocTxtLvlprest",
       "address": "0061ebb0",
       "lines": [
         {
@@ -503,12 +503,12 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_lvlprest",
+        "AllocTxtLvlprest",
         "CompileTxt",
         "AllocClientMemory",
         "memset",
         "D2CheckExpansionGame",
-        "LVLTBLS_FixPathSlashes",
+        "FixPathSlashes",
         "AllocDrlgFile"
       ],
       "usedTypes": [
@@ -532,7 +532,7 @@
       ]
     },
     {
-      "name": "TXT_LvlTbls_Free",
+      "name": "LvlTblsFree",
       "address": "0061f030",
       "lines": [
         {
@@ -542,8 +542,8 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_LvlTbls_Free",
-        "DRLGPRESET_ReleaseDrlgFile",
+        "LvlTblsFree",
+        "ReleaseDrlgFile",
         "FreeClientMemory",
         "UnloadBin"
       ],
@@ -553,7 +553,7 @@
       "dh": "91320cfb"
     },
     {
-      "name": "TXT_LvlPrest_GetLine",
+      "name": "LvlPrestGetLine",
       "address": "0061f0b0",
       "lines": [
         {
@@ -563,7 +563,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_LvlPrest_GetLine"
+        "LvlPrestGetLine"
       ],
       "usedTypes": [
         "D2LvlPrestTxt",
@@ -578,7 +578,7 @@
       ]
     },
     {
-      "name": "TXT_LvlPrest_FindLineByLevelId",
+      "name": "LvlPrestFindLineByLevelId",
       "address": "0061f0e0",
       "lines": [
         {
@@ -588,7 +588,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_LvlPrest_FindLineByLevelId"
+        "LvlPrestFindLineByLevelId"
       ],
       "usedTypes": [
         "D2LvlPrestTxt",
@@ -603,7 +603,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_lvlwarp",
+      "name": "AllocTxtLvlwarp",
       "address": "0061f130",
       "lines": [
         {
@@ -613,7 +613,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_lvlwarp",
+        "AllocTxtLvlwarp",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -629,7 +629,7 @@
       ]
     },
     {
-      "name": "TXT_LvlWarp_Free",
+      "name": "LvlWarpFree",
       "address": "0061f300",
       "lines": [
         {
@@ -639,13 +639,13 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_LvlWarp_Free",
+        "LvlWarpFree",
         "UnloadBin"
       ],
       "dh": "1a73bf3b"
     },
     {
-      "name": "TXT_LvlWarp_Setup",
+      "name": "LvlWarpInit",
       "address": "0061f310",
       "lines": [
         {
@@ -655,7 +655,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_LvlWarp_Setup",
+        "LvlWarpInit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -678,7 +678,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_lvlmaze",
+      "name": "AllocTxtLvlmaze",
       "address": "0061f380",
       "lines": [
         {
@@ -688,7 +688,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_lvlmaze",
+        "AllocTxtLvlmaze",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -704,7 +704,7 @@
       ]
     },
     {
-      "name": "TXT_FreeTxt_LvlMaze",
+      "name": "FreeTxtLvlMaze",
       "address": "0061f480",
       "lines": [
         {
@@ -714,13 +714,13 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_FreeTxt_LvlMaze",
+        "FreeTxtLvlMaze",
         "UnloadBin"
       ],
       "dh": "a9ca8a57"
     },
     {
-      "name": "TXT_LvlMaze_FindLineByLevelId",
+      "name": "LvlMazeFindLineByLevelId",
       "address": "0061f490",
       "lines": [
         {
@@ -730,7 +730,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_LvlMaze_FindLineByLevelId",
+        "LvlMazeFindLineByLevelId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -748,7 +748,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_lvlsub",
+      "name": "AllocTxtLvlsub",
       "address": "0061f500",
       "lines": [
         {
@@ -759,13 +759,13 @@
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
         "AllocDrlgFile",
-        "TXT_AllocTxt_lvlsub",
+        "AllocTxtLvlsub",
         "CompileTxt",
         "AllocServerMemory",
         "memset",
         "AllocClientMemory",
         "D2CheckExpansionGame",
-        "LVLTBLS_FixPathSlashes",
+        "FixPathSlashes",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -793,7 +793,7 @@
       ]
     },
     {
-      "name": "TXT_FreeTxt_LvlSub",
+      "name": "FreeTxtLvlSub",
       "address": "0061f9c0",
       "lines": [
         {
@@ -803,10 +803,10 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_FreeTxt_LvlSub",
-        "DRLGPRESET_ReleaseDrlgFile",
+        "FreeTxtLvlSub",
+        "ReleaseDrlgFile",
         "FreeClientMemory",
-        "DRLGTILESUB_FreeDrlgFile",
+        "FreeDrlgFile",
         "UnloadBin",
         "FreeServerMemory"
       ],
@@ -816,7 +816,7 @@
       "dh": "0888d044"
     },
     {
-      "name": "TXT_LvlSub_GetLineFromSubType",
+      "name": "LvlSubGetLineFromSubType",
       "address": "0061fa90",
       "lines": [
         {
@@ -826,7 +826,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_LvlSub_GetLineFromSubType",
+        "LvlSubGetLineFromSubType",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -844,7 +844,7 @@
       ]
     },
     {
-      "name": "LVLTBLS_LoadLvlTypeTileLibraries",
+      "name": "LoadLvlTypeTileLibraries",
       "address": "0061fae0",
       "lines": [
         {
@@ -854,7 +854,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "LVLTBLS_LoadLvlTypeTileLibraries",
+        "LoadLvlTypeTileLibraries",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -877,7 +877,7 @@
       ]
     },
     {
-      "name": "LVLTBLS_FreeLvlTypeTileLibraries",
+      "name": "FreeLvlTypeTileLibraries",
       "address": "0061fbf0",
       "lines": [
         {
@@ -887,13 +887,13 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "LVLTBLS_FreeLvlTypeTileLibraries",
+        "FreeLvlTypeTileLibraries",
         "FreeServerMemory"
       ],
       "dh": "74d01001"
     },
     {
-      "name": "LVLTBLS_GetAutomapLevelId",
+      "name": "sGetAutomapLevelId",
       "address": "0061fc10",
       "lines": [
         {
@@ -903,7 +903,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "LVLTBLS_GetAutomapLevelId",
+        "sGetAutomapLevelId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -922,7 +922,7 @@
       ]
     },
     {
-      "name": "LVLTBLS_GetAutomapTileId",
+      "name": "sGetAutomapTileId",
       "address": "0061fc80",
       "lines": [
         {
@@ -932,7 +932,7 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "LVLTBLS_GetAutomapTileId",
+        "sGetAutomapTileId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -951,7 +951,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_automap",
+      "name": "AllocTxtAutomap",
       "address": "0061fcf0",
       "lines": [
         {
@@ -961,14 +961,14 @@
       ],
       "namespace": "D2Common::DATATBLS::LvlTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_automap",
-        "SEED_InitDefault",
-        "InitSeed_Param_666",
+        "AllocTxtAutomap",
+        "InitDefault",
+        "InitSeedParam666",
         "CompileTxt",
         "AllocServerMemory",
         "memset",
-        "LVLTBLS_GetAutomapLevelId",
-        "LVLTBLS_GetAutomapTileId",
+        "sGetAutomapLevelId",
+        "sGetAutomapTileId",
         "UnloadBin",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1005,7 +1005,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "RANDOM_RandomNumberSelector"
+        "RandomRandomNumberSelector"
       ],
       "usedTypes": [
         "D2AutoMapLvlTbls",

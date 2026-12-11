@@ -367,7 +367,7 @@ void __fastcall PARTYSCREEN_SetHostileForPlayer(::SGAMEDATA * pGame, D2UnitStrc 
       return;
     }
 
-    int32_t nUnitLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
+    int32_t nUnitLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
     if (nUnitLevel < 9) {
       return;
     }
@@ -400,7 +400,7 @@ static void __stdcall PARTYSCREEN_SetHostileWithParty(::SGAMEDATA * pGame, D2Uni
       return;
     }
 
-    int32_t nTargetLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit2, UNITSTAT_level, 0);
+    int32_t nTargetLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit2, UNITSTAT_level, 0);
     if (nTargetLevel < 9) {
       return;
     }
@@ -411,8 +411,8 @@ static void __stdcall PARTYSCREEN_SetHostileWithParty(::SGAMEDATA * pGame, D2Uni
 // @sourcefile .\PLAYER\PartyScreen.cpp
 // 1.14d mac: 001f6113
 void __fastcall PARTYSCREEN_ToggleHostile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint32_t bWantHostile, int * pnError) {
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (!pRoom || !D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom) || D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0) < 9 || D2Common::Stats::StatsEx::SERVER_GetUnitStat(pTarget, UNITSTAT_level, 0) < 9) {
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    if (!pRoom || !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom) || D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0) < 9 || D2Common::Stats::StatsEx::GetUnitStat(pTarget, UNITSTAT_level, 0) < 9) {
       *pnError = 1;
       return;
     }
@@ -424,7 +424,7 @@ void __fastcall PARTYSCREEN_ToggleHostile(::SGAMEDATA * pGame, D2UnitStrc * pUni
       UNIT::PlayerList::PARTY_SendRelationshipForPlayer(pGame, pTarget, pUnit);
       return;
     }
-    if (!UNIT::PlayerList::PLAYERLIST_GetFlagsMasked(pUnit, pTarget, 8) && D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_level, 0) < 9) {
+    if (!UNIT::PlayerList::PLAYERLIST_GetFlagsMasked(pUnit, pTarget, 8) && D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_level, 0) < 9) {
       return;
     }
 

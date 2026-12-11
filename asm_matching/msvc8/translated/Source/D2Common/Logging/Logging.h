@@ -17,19 +17,19 @@
 namespace D2Common { namespace Logging {
 
 // Function declarations
-void LOGGING_LogLine(int32_t nGame, int32_t nFrame, int32_t nClient, int32_t nLogType, char * szFilename, int32_t nLine, char * szFormatString, ...);
+void LogLine(int32_t nGame, int32_t nFrame, int32_t nClient, int32_t nLogType, char * szFilename, int32_t nLine, char * szFormatString, ...);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-void __fastcall D2COMMON_Set_gpItemTypeTableContext(uint32_t nSize);
-void __stdcall MISC_SafeStrncpy(char * szText, size_t nSize);
-void LOGGING_FilePrintf(FILE * pFile, uint32_t dwGame, uint32_t dwFrame, uint32_t dwClient, uint32_t dwLogType, char * szFilename, uint32_t nLine, char * szFormatString, ...);
+void __fastcall SetGpItemTypeTableContext(uint32_t nSize);
+void __stdcall SafeStrncpy(char * szText, size_t nSize);
+void FilePrintf(FILE * pFile, uint32_t dwGame, uint32_t dwFrame, uint32_t dwClient, uint32_t dwLogType, char * szFilename, uint32_t nLine, char * szFormatString, ...);
 // @wasnamed StoreLogging - one name on two different functions.
 // @evidence Has its own critical section 0096ca30 and its own pLOGFILE, and formats
 // "Game:%02d\tFrame:%d\tClient:%02d\t" plus Type:System/Type:Game and Size:%d. 00624780 is the generic
 // time/thread/level logger. Two different loggers, one name.
 // @caveat zero xrefs - called through a pointer or dead. Name derived from its format strings.
 void StoreGameLogging(int32_t nGame, int32_t nFrame, int32_t nClient, int32_t nLogType, int32_t nLogTypeArg, char * szFormat, ...);
-int32_t __fastcall LOGGING_OpenLogFile(char * szLogFileName);
+int32_t __fastcall OpenLogFile(char * szLogFileName);
 void __stdcall CloseLogging();
 #endif // D2_MODULE_D2Common
 // 1 internal function (defined in .cpp)

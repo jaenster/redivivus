@@ -198,11 +198,11 @@
         "SUNITPROXY_AllocNpcControl",
         "AllocServerMemory",
         "memset",
-        "SEED_InitDefault",
-        "InitSeed_Param_666",
+        "InitDefault",
+        "InitSeedParam666",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
-        "TXT_Items_GetSize",
-        "STRUCT_CreatePlayerInventory",
+        "ItemsGetSize",
+        "CreatePlayerInventory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -239,13 +239,13 @@
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
         "SUNITPROXY_FreeInventoryItems",
-        "INVENTORY_GetFirstItem",
+        "GetFirstItem",
         "GetCarriedItem",
-        "INVENTORY_GetNextItem",
+        "GetNextItem",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ITEM_GetItemData_eD2InventoryGridType",
+        "ItemGetItemDataD2InventoryGridType",
         "FreeServerUnit"
       ],
       "usedTypes": [
@@ -279,7 +279,7 @@
       "calledFunctions": [
         "SUNITPROXY_FreeNpcProxyData",
         "SUNITPROXY_FreeInventoryItems",
-        "STRUCT_FreeInventory",
+        "FreeInventory",
         "FreeServerMemory",
         "ITEM_DeleteItemAndFreeUnit"
       ],
@@ -434,8 +434,8 @@
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
         "SUNITPROXY_CountPlayerInLevel",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom"
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom"
       ],
       "usedTypes": [
         "D2LevelPlayerCountArgStrc",
@@ -507,14 +507,14 @@
         "SUNITNPC_DiscardTradeListRolls",
         "SUNITPROXY_ProcessNpcItemQueue",
         "GetGameNpcbyClassId",
-        "INVENTORY_GetFirstItem",
+        "GetFirstItem",
         "GetCarriedItem",
-        "INVENTORY_GetNextItem",
+        "GetNextItem",
         "GetItemQuality",
         "SUNITNPC_RemoveStoreItem",
         "SERVER_ItemToInventory",
-        "ITEM_GetContainingInventoryPage",
-        "ITEM_SetItemData_ePage",
+        "GetContainingInventoryPage",
+        "SetItemDataPage",
         "SUNITNPC_SetItemForNpc",
         "FreeServerMemory"
       ],
@@ -609,7 +609,7 @@
         "SUNITPROXY_RemovePlayerFromNpc",
         "GetGameNpcbyClassId",
         "SUNITPROXY_FreeInventoryItems",
-        "STRUCT_FreeInventory",
+        "FreeInventory",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -724,7 +724,7 @@
       "calledFunctions": [
         "SUNITPROXY_ResetNpcProxy",
         "SUNITPROXY_FreeNpcProxyData",
-        "STRUCT_CreatePlayerInventory"
+        "CreatePlayerInventory"
       ],
       "usedTypes": [
         "D2GameNpcStrc",
@@ -760,7 +760,7 @@
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
         "SUNITPROXY_BuildNpcItemTables",
-        "TXT_Items_GetSize",
+        "ItemsGetSize",
         "AllocServerMemory",
         "memset"
       ],
@@ -831,7 +831,7 @@
         "SUNITPROXY_RemovePlayerProxyInventory",
         "GetGameNpcbyClassId",
         "SUNITPROXY_FreeInventoryItems",
-        "STRUCT_FreeInventory",
+        "FreeInventory",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -872,7 +872,7 @@
         "GetTickCount",
         "FindUnitFromTable",
         "SUNITPROXY_FreeNpcProxyData",
-        "STRUCT_CreatePlayerInventory",
+        "CreatePlayerInventory",
         "GetMonsterAI",
         "CountMonstersByAi",
         "SUNITPROXY_ResetNpcProxy"
@@ -958,8 +958,8 @@
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
         "SUNITPROXY_OnClientRemoved",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "IterateAllUnits",
         "SUNITPROXY_UpdateNpcProxiesForAct"
       ],

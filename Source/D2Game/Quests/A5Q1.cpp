@@ -270,7 +270,7 @@ BOOL __fastcall Q31_CheckNearShenk(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void
     uint32_t nAdjRoomCount;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     /* GetQuestState Completed(0) on Q35/SiegeOnHarrogath: bail if reward already
                          taken */ if (!pRoom) {
       return 0;
@@ -288,7 +288,7 @@ BOOL __fastcall Q31_CheckNearShenk(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void
       bIsNearShenkRoom = '\x01';
     } else {
       uint32_t nAdjRoomIdx;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &pAdjacentRooms, (int*)&nAdjRoomCount);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &pAdjacentRooms, (int*)&nAdjRoomCount);
       for (nAdjRoomIdx = 0; nAdjRoomIdx < nAdjRoomCount; nAdjRoomIdx++) {
         if (pAdjacentRooms[nAdjRoomIdx] == pA5Q1Data->pShenkRoom) {
           bIsNearShenkRoom = '\x01';
@@ -329,12 +329,12 @@ void __fastcall Q31_SetCompleteForPartyMember(::SGAMEDATA * pGameRaw, D2UnitStrc
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId == LEVEL_None) {
       return;
     }
@@ -403,7 +403,7 @@ void __fastcall Q31_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
       return;
     }
 
-    D2RoomStrc* pShenkRoomRaw = D2Common::Units::UNITS_GetRoom(pQuestArgs->pTarget);
+    D2RoomStrc* pShenkRoomRaw = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
     if (!pShenkRoomRaw) {
       return;
     }
@@ -655,7 +655,7 @@ void __fastcall Objects_InitFn71_LarzukStandard(D2ObjectInitFnArg * pInitArg) {
     }
 
     pMonsterMapAi = Ai::AiGeneral::GetMonsterMapAi(pSpawnedUnit);
-    D2Common::Drlg::Preset::DRLGPRESET_TransferMapAI(&ppSrcMapAI->pPresetDrlgFile, pMonsterMapAi);
+    D2Common::Drlg::Preset::TransferMapAI(&ppSrcMapAI->pPresetDrlgFile, pMonsterMapAi);
     ppSrcMapAI->bDrlgMapTaken = 1;
 }
 
@@ -684,7 +684,7 @@ void __fastcall Q31_OnPresetObjectLoad(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     }
 
     D2QuestDataA5Q1Strc* ppSrcMapAI = pQuestData->pQuestSpecificData.pA5Q1;
-    D2MapAIStrc* pDrlgFileCopy = D2Common::Drlg::Preset::DRLGPRESET_CopyMapAI(pQuestData->pGame->pMemoryPool, pMapAI);
+    D2MapAIStrc* pDrlgFileCopy = D2Common::Drlg::Preset::CopyMapAI(pQuestData->pGame->pMemoryPool, pMapAI);
     ppSrcMapAI->pPresetDrlgFile = pDrlgFileCopy;
     if (!ppSrcMapAI->bShenkSpawned) {
       return;
@@ -696,7 +696,7 @@ void __fastcall Q31_OnPresetObjectLoad(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     }
 
     D2MapAIStrc** pMonsterMapAi = Ai::AiGeneral::GetMonsterMapAi(pShenkUnit);
-    D2Common::Drlg::Preset::DRLGPRESET_TransferMapAI(&ppSrcMapAI->pPresetDrlgFile, pMonsterMapAi);
+    D2Common::Drlg::Preset::TransferMapAI(&ppSrcMapAI->pPresetDrlgFile, pMonsterMapAi);
     ppSrcMapAI->bDrlgMapTaken = 1;
 }
 

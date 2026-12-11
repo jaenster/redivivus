@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Collision.cpp",
   "functions": [
     {
-      "name": "DRLGROOM_FindBetterNearbyRoom",
+      "name": "DungeonFindRoomGame",
       "address": "00463740",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetAdjacentRoomsList"
+        "DungeonFindRoomGame",
+        "DrlgRoomGetAdjacentRoomsList"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -143,7 +143,7 @@
       ]
     },
     {
-      "name": "COLLISION_IsUnitInRange",
+      "name": "IsUnitInRange",
       "address": "00641890",
       "lines": [
         {
@@ -153,7 +153,7 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "COLLISION_IsUnitInRange",
+        "IsUnitInRange",
         "GetXPos",
         "GetYPos"
       ],
@@ -180,7 +180,7 @@
       ]
     },
     {
-      "name": "CoordIsInRoom",
+      "name": "sCoordIsInRoom",
       "address": "00641930",
       "lines": [
         {
@@ -190,8 +190,8 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "CoordIsInRoom",
-        "DRLGROOM_GetRoomCoordinates"
+        "sCoordIsInRoom",
+        "DrlgRoomGetRoomCoordinates"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -219,7 +219,7 @@
       ]
     },
     {
-      "name": "COLLISION_FindNearbyUnitByCallback",
+      "name": "FindNearbyUnitByCallback",
       "address": "006419f0",
       "lines": [
         {
@@ -229,13 +229,13 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "COLLISION_FindNearbyUnitByCallback",
+        "FindNearbyUnitByCallback",
         "GetUnitSizeX",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "DRLGROOM_GetAdjacentRoomsList",
-        "CoordIsInRoom",
+        "DrlgRoomGetAdjacentRoomsList",
+        "sCoordIsInRoom",
         "GetXPos",
         "GetYPos"
       ],
@@ -264,7 +264,7 @@
       ]
     },
     {
-      "name": "CallCollisionFunction",
+      "name": "CallCollisionFunc",
       "address": "00641cb0",
       "lines": [
         {
@@ -274,9 +274,9 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "CallCollisionFunction",
-        "DRLGROOM_GetAdjacentRoomsList",
-        "CoordIsInRoom",
+        "CallCollisionFunc",
+        "DrlgRoomGetAdjacentRoomsList",
+        "sCoordIsInRoom",
         "GetUnitSizeX",
         "GetXPos",
         "GetYPos"
@@ -317,7 +317,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0064c8f0",
+      "name": "Unknown1",
       "address": "0064c8f0",
       "lines": [
         {
@@ -327,7 +327,7 @@
       ],
       "namespace": "D2Common::Collision",
       "calledFunctions": [
-        "Unreferenced_0064c8f0"
+        "Unknown1"
       ],
       "dh": "e2b65d4a"
     }

@@ -13,7 +13,7 @@
       ]
     },
     {
-      "name": "PROFCORE_RegisterSlot",
+      "name": "RegisterSlot",
       "address": "00611620",
       "lines": [
         {
@@ -23,7 +23,7 @@
       ],
       "namespace": "D2Common::Logging::ProfCore",
       "calledFunctions": [
-        "PROFCORE_RegisterSlot"
+        "RegisterSlot"
       ],
       "usedTypes": [
         "fpProfCoreRegisterSlotCb",
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00611650",
+      "name": "CallInitCallback",
       "address": "00611650",
       "lines": [
         {
@@ -56,12 +56,12 @@
       ],
       "namespace": "D2Common::Logging::ProfCore",
       "calledFunctions": [
-        "Unreferenced_00611650"
+        "CallInitCallback"
       ],
       "dh": "5c4c9e2f"
     },
     {
-      "name": "PROFCORE_AccumulateTime",
+      "name": "AccumulateTime",
       "address": "00611660",
       "lines": [
         {
@@ -71,7 +71,7 @@
       ],
       "namespace": "D2Common::Logging::ProfCore",
       "calledFunctions": [
-        "PROFCORE_AccumulateTime"
+        "AccumulateTime"
       ],
       "usedTypes": [
         "LARGE_INTEGER",
@@ -101,7 +101,7 @@
       "namespace": "D2Common::Logging::ProfCore",
       "calledFunctions": [
         "D2ProfileDump",
-        "LOGGING_LogLine"
+        "LogLine"
       ],
       "usedTypes": [
         "LARGE_INTEGER"
@@ -120,7 +120,7 @@
       "namespace": "D2Common::Logging::ProfCore"
     },
     {
-      "name": "TXT_FreeParsedTC_Thunk",
+      "name": "FreeParsedTCThunk",
       "address": "00654ef0",
       "lines": [
         {
@@ -130,7 +130,7 @@
       ],
       "namespace": "D2Common::Logging::ProfCore",
       "calledFunctions": [
-        "TXT_FreeParsedTC_Thunk",
+        "FreeParsedTCThunk",
         "FreeParsedTC"
       ],
       "dh": "67ddfdca"

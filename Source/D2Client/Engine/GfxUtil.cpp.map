@@ -309,9 +309,9 @@
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
         "GFXUTIL_GetArmorAppearanceFromTorso",
-        "INVENTORY_GetItemByGridOffset",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled",
-        "TXT_Items_GetLine"
+        "GetItemByGridOffset",
+        "CheckIfItemIsNotBrokenAndNotDisabled",
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -395,15 +395,15 @@
       "calledFunctions": [
         "GFXUTIL_SetItemGfxFile",
         "CLIENT_GetEffectiveClassId",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "GetItemQuality",
-        "ITEM_GetItemData_nFileIndex",
-        "INV_GetUniqueItemsTxtLine",
+        "GetItemDataFileIndex",
+        "InvGetUniqueItemsTxtLine",
         "GetSetItemsLine",
-        "ITEM_GetItemData_bVariant",
+        "GetItemDataVariant",
         "CheckItemFlag",
-        "ITEM_GetTxtItemTypes_varinvgfx",
-        "ITEM_GetTxtItemTypes_invgfx"
+        "GetTxtItemTypesVarinvgfx",
+        "GetTxtItemTypesInvgfx"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -476,13 +476,13 @@
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
         "GFXUTIL_GetBodyLocWeaponToken",
-        "ITEMSTATS_CheckUnitHasStateFlagIndex",
+        "CheckUnitHasStateFlagIndex",
         "MISSILE_GetOwnerUnit",
-        "COMPOSIT_GetWeaponClassWithTransform",
-        "UNIT_GetUnitState",
-        "INVENTORY_GetEquippedShield",
-        "INVENTORY_FindWornItemByType",
-        "TXT_Items_GetLine"
+        "GetWeaponClassWithTransform",
+        "StatsGetState",
+        "GetEquippedShield",
+        "FindWornItemByType",
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -516,9 +516,9 @@
       "calledFunctions": [
         "GFXUTIL_UnitHasAnimMode",
         "GetAnimOrSeqMode",
-        "SKILLS_GetStateTransformGfx",
-        "TXT_MonStats_GetMonStats2",
-        "TXT_Objects_GetLine"
+        "GetStateTransformGfx",
+        "MonStatsGetMonStats2",
+        "ObjectsGetLine"
       ],
       "usedTypes": [
         "D2MonStats2Txt",
@@ -553,7 +553,7 @@
       "calledFunctions": [
         "GFXUTIL_GetNumDirectionsForUnit",
         "GetPlayerUnit_UI",
-        "TXT_MonStats_GetMonStats2",
+        "MonStatsGetMonStats2",
         "GFX_GetModeStatusEntry",
         "GetMissleById",
         "GFXUTIL_GetOverlayNumDirections"
@@ -863,7 +863,7 @@
       "calledFunctions": [
         "GFXUTIL_UpdateDirectionForMode",
         "GetAnimOrSeqMode",
-        "SKILLS_GetStateTransformGfx",
+        "GetStateTransformGfx",
         "SetDirectionAndNewDirection"
       ],
       "usedTypes": [
@@ -1005,15 +1005,15 @@
       "calledFunctions": [
         "GFXUTIL_GetEtherealTransparency",
         "CLIENT_GetEffectiveUnitType",
-        "STATSEX_GetCurrentStat",
-        "INVENTORY_GetFirstItem",
+        "StatsGetCurrentStat",
+        "GetFirstItem",
         "GetCarriedItem",
         "CheckItemFlag",
-        "INVENTORY_GetNextItem",
-        "TXT_Items_GetLine",
-        "ITEMSTATS_CheckUnitHasStateFlagIndex",
+        "GetNextItem",
+        "ItemsGetLine",
+        "CheckUnitHasStateFlagIndex",
         "MISSILE_GetOwnerUnit",
-        "INVENTORY_FindWornItemByType"
+        "FindWornItemByType"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1056,12 +1056,12 @@
       "calledFunctions": [
         "GFXUTIL_GetItemColorForBodyLoc",
         "CLIENT_GetEffectiveUnitType",
-        "ITEMSTATS_CheckUnitHasStateFlagIndex",
+        "CheckUnitHasStateFlagIndex",
         "MISSILE_GetOwnerUnit",
-        "INVENTORY_FindWornItemByType",
+        "FindWornItemByType",
         "DoesBodyHaveAppearanceColors",
         "CheckItemFlag",
-        "ITEM_GetItemsTxt_dwAlternateGfxIfExists",
+        "GetItemsTxtAlternateGfxIfExists",
         "GetItemColor"
       ],
       "usedTypes": [
@@ -1109,9 +1109,9 @@
         "AdjustPerspectivePosition",
         "DRAW_GetTypeOfBorder",
         "GFX_IsUnitOnScreen",
-        "ITEMSTATS_CheckUnitHasStateFlagIndex",
+        "CheckUnitHasStateFlagIndex",
         "MISSILE_GetOwnerUnit",
-        "COMPOSIT_GetWeaponClassWithTransform",
+        "GetWeaponClassWithTransform",
         "GFX_FindGfxInfoByModeAndWeapon",
         "GFX_EnsureUnitCofLoaded",
         "CLIENT_GetEffectiveAnimMode",
@@ -1151,25 +1151,25 @@
       "calledFunctions": [
         "GFXUTIL_BuildCofParams",
         "GetAnimOrSeqMode",
-        "SKILLS_GetStateTransformGfx",
+        "GetStateTransformGfx",
         "CLIENT_GetEffectiveInventory",
-        "COMPOSIT_GetWeaponClassWithTransform",
+        "GetWeaponClassWithTransform",
         "GFX_FindGfxInfoByModeAndWeapon",
         "GFX_EnsureUnitCofLoaded",
         "GFX_GetGfxInfoCofData",
         "GetGfxInfo",
         "GFXUTIL_GetUnitToken",
         "GFXUTIL_GetCompositePaletteIndex",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset",
-        "MONSTER_GetComponentOverlay",
+        "MonStatsMonStats2GetFlagsByBitOffset",
+        "MonsterGetComponentOverlay",
         "GetPlayerUnit_UI",
         "GFXUTIL_GetArmorAppearanceFromTorso",
-        "INVENTORY_FindWornItemByType",
+        "FindWornItemByType",
         "DoesBodyHaveAppearanceColors",
         "GFXUTIL_GetBodyLocWeaponToken",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled",
-        "ITEM_GetItemsTxt_dwAlternateGfxIfExists",
-        "COMPOSIT_GetBodyPartTransform",
+        "CheckIfItemIsNotBrokenAndNotDisabled",
+        "GetItemsTxtAlternateGfxIfExists",
+        "GetBodyPartTransform",
         "GFXUTIL_PadTokenString",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
         "GFXUTIL_SetMissileCelFile",
@@ -1277,8 +1277,8 @@
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
         "GFXUTIL_BuildMonsterCofParams",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset",
-        "OVERLAYTBLS_GetMonsterComponentOverlay",
+        "MonStatsMonStats2GetFlagsByBitOffset",
+        "GetMonsterComponentOverlay",
         "GFXUTIL_PadTokenString",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

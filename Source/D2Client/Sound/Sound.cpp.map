@@ -423,7 +423,7 @@
       "namespace": "D2Client::Sound",
       "calledFunctions": [
         "Unreferenced_004e41e0",
-        "DRLGENV_GetCycleIndexFromAct"
+        "DrlgEnvGetCycleIndexFromAct"
       ],
       "dh": "123d8cfa"
     },
@@ -515,7 +515,7 @@
         "SOUND_UpdateEnvironmentAmbience",
         "SOUND_IsInitialized",
         "SOUND_GetCurrentLevelId",
-        "DRLGENV_GetCycleIndexFromAct",
+        "DrlgEnvGetCycleIndexFromAct",
         "GetSoundEnv",
         "GetSoundEnvironLine",
         "WEATHER_CanHaveRain",

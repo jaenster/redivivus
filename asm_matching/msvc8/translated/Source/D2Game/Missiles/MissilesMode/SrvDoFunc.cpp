@@ -120,7 +120,7 @@ static BOOL __stdcall fpMissileDoSrvFuncHandler(::SGAMEDATA * pGame, D2UnitStrc 
       return 0;
     }
     if (pMissileTxt->NextHit != '\0') {
-      eState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit2, STATE_justhit);
+      eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, STATE_justhit);
       if (eState) {
         return 0;
       }
@@ -168,7 +168,7 @@ int32_t __fastcall fpMissileSrvDoFuncData_PlayerOrAllyMonster(D2UnitStrc * pUnit
       case UNIT_PLAYER:
         break;
       case UNIT_MONSTER:
-        if (D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit) != 2) {
+        if (D2Common::Stats::StatsEx::StatsGetAlignment(pUnit) != 2) {
           return 0;
         }
         break;

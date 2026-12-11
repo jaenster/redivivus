@@ -43,8 +43,8 @@
       "calledFunctions": [
         "Q23_CheckDuranceOfHateLevel2",
         "GetQuestDataByQuestNoInternal",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom"
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -200,9 +200,9 @@
       "calledFunctions": [
         "Q23_PlayerCheckDuranceLevel3Complete",
         "GetPlayerData",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetQuestState",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetQuestDataByQuestNoInternal",
         "Q23_SetGuardianQuestComplete"
       ],
@@ -486,8 +486,8 @@
         "Q23_PartyMember_SetCompleted",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "Q23_SetGuardianQuestComplete",
         "GetQuestDataByQuestNoInternal"
@@ -652,7 +652,7 @@
         "QUEST_SetQuestRecordState",
         "FindUnitFromTable",
         "ChangeAnimMode",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "SetEvent",
         "ITEM_RewardItemToDrop",
         "Q28_EmptyCallback",
@@ -693,10 +693,10 @@
       "namespace": "D2Game::Quests::QUESTS::A3Q6",
       "calledFunctions": [
         "Q23_TimerCallback_MephistoApproach",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetDistanceBetweenUnits",
         "ChangeAnimMode",
-        "RemoveCollision_Vector",
+        "RemoveCollisionVector",
         "SetEvent"
       ],
       "usedTypes": [
@@ -760,7 +760,7 @@
       "calledFunctions": [
         "Objects_InitFn44_HellGatePortal",
         "GetQuestDataByQuestNoInternal",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "ChangeAnimMode"
       ],
       "usedTypes": [

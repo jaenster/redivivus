@@ -247,10 +247,10 @@ using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimModeInline;
 
-// Picks a random walkable tile within ±20 units of the monster's current position. Iterates up to 10 times drawing from the unit's RNG seed; for each candidate (x,y) checks collision via CheckCollision_BlockAll_Type. On first clear tile writes it to DynamicPath SP1 (waypoint) and returns 1; returns 0 if no clear tile found or room is null.
+// Picks a random walkable tile within ±20 units of the monster's current position. Iterates up to 10 times drawing from the unit's RNG seed; for each candidate (x,y) checks collision via CheckCollisionBlockAllType. On first clear tile writes it to DynamicPath SP1 (waypoint) and returns 1; returns 0 if no clear tile found or room is null.
 // 1.14d mac: 0025c5e8
 BOOL __fastcall MONSTERAI_FindRandomWalkPoint(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills nSkillId, int32_t nSubSkill) {
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -262,7 +262,7 @@ BOOL __fastcall MONSTERAI_FindRandomWalkPoint(::SGAMEDATA * pGame, D2UnitStrc * 
       return 0;
     }
 
-    const eD2CollisionShapeType nType = D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit);
+    const eD2CollisionShapeType nType = D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit);
     const int32_t eCollisionFlag = D2Common::PATH::DynamicPath::GetCollisionType(pUnit->pPath.pDynamicPath);
     for (int i = 0; i < 10; ++i) {
       // Both seed rolls are written out: VC8 then keeps the first roll's result in registers for the
@@ -275,7 +275,7 @@ BOOL __fastcall MONSTERAI_FindRandomWalkPoint(::SGAMEDATA * pGame, D2UnitStrc * 
       pSeed->nSeedHigh = (uint32_t)(lSeed >> 32);
       pSeed->nSeedLow = (uint32_t)lSeed;
       const int nY = nUnitY + (uint32_t)lSeed % 40 - 20;
-      if (D2Common::Collision::CheckCollision_BlockAll_Type(pRoom, nX, nY, nType, eCollisionFlag) == COLLIDE_NONE) {
+      if (D2Common::Collision::CheckCollisionBlockAllType(pRoom, nX, nY, nType, eCollisionFlag) == COLLIDE_NONE) {
         D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nX, nY);
         return 1;
       }
@@ -421,7 +421,7 @@ BOOL __fastcall SKILL_CastOnTargetUnit(D2UnitStrc * pUnit, eD2Skills eSkill, int
         return 0;
       }
 
-      eUnitState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable);
+      eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable);
       if (eUnitState) {
         return 0;
       }
@@ -459,7 +459,7 @@ BOOL __fastcall MONSTERAI_CastItemEffectSkill(D2UnitStrc * pUnit, eD2Skills eSki
       return 0;
     }
 
-    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
       return 0;
     }
 

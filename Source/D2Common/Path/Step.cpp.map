@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_UpdateUnitRoom",
+      "name": "sDrlgPathUpdateUnitRoom",
       "address": "0064fad0",
       "lines": [
         {
@@ -38,11 +38,11 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "DRLGPATH_UpdateUnitRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "sDrlgPathUpdateUnitRoom",
+        "DungeonFindRoomGame",
         "RemoveUnitFromRoom",
-        "DRLGROOM_AddUnitToRoom",
-        "ROOM_LinkUnitToUpdateList"
+        "DrlgRoomAddUnitToRoom",
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_SetPathPosition",
+      "name": "sDrlgPathSetPathPosition",
       "address": "0064fb90",
       "lines": [
         {
@@ -73,10 +73,10 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "DRLGPATH_SetPathPosition",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLG_MapWorldToScreenCoords",
-        "DRLGPATH_UpdateUnitRoom"
+        "sDrlgPathSetPathPosition",
+        "DungeonFindRoomGame",
+        "MapWorldToScreenCoords",
+        "sDrlgPathUpdateUnitRoom"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_ClearPathPosition",
+      "name": "DrlgPathClearPathPosition",
       "address": "0064fc20",
       "lines": [
         {
@@ -115,7 +115,7 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "DRLGPATH_ClearPathPosition",
+        "DrlgPathClearPathPosition",
         "RemoveUnitFromRoom"
       ],
       "usedTypes": [
@@ -130,7 +130,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_CalcDirectionVector",
+      "name": "DrlgPathCalcDirectionVector",
       "address": "0064fc60",
       "lines": [
         {
@@ -140,7 +140,7 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "DRLGPATH_CalcDirectionVector"
+        "DrlgPathCalcDirectionVector"
       ],
       "usedTypes": [
         "POINT",
@@ -175,7 +175,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_CalcPathDirection",
+      "name": "DrlgPathCalcPathDirection",
       "address": "0064fd70",
       "lines": [
         {
@@ -185,8 +185,8 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "DRLGPATH_CalcPathDirection",
-        "DRLGPATH_CalcDirectionVector"
+        "DrlgPathCalcPathDirection",
+        "DrlgPathCalcDirectionVector"
       ],
       "usedTypes": [
         "POINT",
@@ -213,7 +213,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_GetDirectionFromCoords",
+      "name": "DrlgPathGetDirectionFromCoords",
       "address": "0064fdc0",
       "lines": [
         {
@@ -223,8 +223,8 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "DRLGPATH_GetDirectionFromCoords",
-        "DRLGPATH_CalcDirectionVector"
+        "DrlgPathGetDirectionFromCoords",
+        "DrlgPathCalcDirectionVector"
       ],
       "usedTypes": [
         "POINT",
@@ -252,7 +252,7 @@
       ]
     },
     {
-      "name": "PATH_ComputeDirectionFromPreciseCoords",
+      "name": "CalcDirectionFromPreciseCoords",
       "address": "0064fe10",
       "lines": [
         {
@@ -262,8 +262,8 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_ComputeDirectionFromPreciseCoords",
-        "DRLGPATH_CalcDirectionVector"
+        "CalcDirectionFromPreciseCoords",
+        "DrlgPathCalcDirectionVector"
       ],
       "usedTypes": [
         "uint32_t"
@@ -289,7 +289,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_AdvanceAlongPathPoints",
+      "name": "DrlgPathAdvanceAlongPathPoints",
       "address": "0064fe40",
       "lines": [
         {
@@ -299,9 +299,9 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "DRLGPATH_AdvanceAlongPathPoints",
-        "DRLGPATH_CalcDirectionVector",
-        "PATH_SetDirection"
+        "DrlgPathAdvanceAlongPathPoints",
+        "DrlgPathCalcDirectionVector",
+        "SetDirection"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -326,7 +326,7 @@
       ]
     },
     {
-      "name": "PATH_CheckCollisionOnStep",
+      "name": "sCheckCollisionOnStep",
       "address": "0064ff90",
       "lines": [
         {
@@ -336,13 +336,13 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "RemoveGetCollision_Width",
-        "PATH_CheckCollisionOnStep",
-        "UpdateCollision_Type",
+        "RemoveGetCollisionWidth",
+        "sCheckCollisionOnStep",
+        "UpdateCollisionType",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "RemoveGetCollision_Type"
+        "RemoveGetCollisionType"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -367,7 +367,7 @@
       ]
     },
     {
-      "name": "PATH_ComputeDirectMovementVector",
+      "name": "sCalcDirectMovementVector",
       "address": "00650090",
       "lines": [
         {
@@ -377,7 +377,7 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_ComputeDirectMovementVector"
+        "sCalcDirectMovementVector"
       ],
       "usedTypes": [
         "D2DynamicPathStrc"
@@ -395,7 +395,7 @@
       ]
     },
     {
-      "name": "PATH_TraceCollisionPath",
+      "name": "sTraceCollisionPath",
       "address": "00650150",
       "lines": [
         {
@@ -405,9 +405,9 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_TraceCollisionPath",
-        "DRLGPATH_NormalizeFixedPointPair",
-        "PATH_CheckCollisionOnStep"
+        "sTraceCollisionPath",
+        "NormalizeFixedPointPair",
+        "sCheckCollisionOnStep"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -440,7 +440,7 @@
       ]
     },
     {
-      "name": "PATH_UpdateVelocityWithAcceleration",
+      "name": "sUpdateVelocityWithAcceleration",
       "address": "006502d0",
       "lines": [
         {
@@ -450,7 +450,7 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_UpdateVelocityWithAcceleration"
+        "sUpdateVelocityWithAcceleration"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -469,7 +469,7 @@
       ]
     },
     {
-      "name": "PATH_RecalculatePath",
+      "name": "RecalculatePath",
       "address": "00650350",
       "lines": [
         {
@@ -479,11 +479,11 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_RecalculatePath",
+        "RecalculatePath",
         "GetDistanceCastedToInt",
-        "ROOM_LinkUnitToUpdateList",
+        "RoomLinkUnitToUpdateList",
         "AddToDistance",
-        "PATH_CalculatePath"
+        "CalcPath"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -504,7 +504,7 @@
       ]
     },
     {
-      "name": "PATH_CheckIfTargetReached",
+      "name": "sCheckIfTargetReached",
       "address": "006503f0",
       "lines": [
         {
@@ -514,10 +514,10 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_CheckIfTargetReached",
-        "PATH_RecalculatePath",
+        "sCheckIfTargetReached",
+        "RecalculatePath",
         "GetDistanceBetweenUnits",
-        "DRLGPATH_GetMissileTargetPosition"
+        "GetMissileTargetPosition"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -536,7 +536,7 @@
       ]
     },
     {
-      "name": "PATH_CheckPathCollision",
+      "name": "CheckPathCollision",
       "address": "006504f0",
       "lines": [
         {
@@ -546,7 +546,7 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_CheckPathCollision"
+        "CheckPathCollision"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -566,7 +566,7 @@
       ]
     },
     {
-      "name": "PATH_HasReachedTarget",
+      "name": "HasReachedTarget",
       "address": "00650540",
       "lines": [
         {
@@ -576,7 +576,7 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_HasReachedTarget",
+        "HasReachedTarget",
         "GetDistanceBetweenUnits"
       ],
       "usedTypes": [
@@ -593,7 +593,7 @@
       ]
     },
     {
-      "name": "PATH_SnapPositionToTile",
+      "name": "SnapPositionToTile",
       "address": "00650590",
       "lines": [
         {
@@ -603,8 +603,8 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_SnapPositionToTile",
-        "DRLGPATH_SetPathPosition"
+        "SnapPositionToTile",
+        "sDrlgPathSetPathPosition"
       ],
       "usedTypes": [
         "D2DynamicPathStrc"
@@ -643,7 +643,7 @@
       ]
     },
     {
-      "name": "PATH_MoveUnitToUnitPosition",
+      "name": "MoveUnitToUnitPosition",
       "address": "006505e0",
       "lines": [
         {
@@ -653,8 +653,8 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_MoveUnitToUnitPosition",
-        "DRLGPATH_SetPathPosition",
+        "MoveUnitToUnitPosition",
+        "sDrlgPathSetPathPosition",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -677,7 +677,7 @@
       ]
     },
     {
-      "name": "PATH_ComputeMovementStep",
+      "name": "sCalcMovementStep",
       "address": "00650660",
       "lines": [
         {
@@ -687,10 +687,10 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_ComputeMovementStep",
-        "PATH_ComputeDirectMovementVector",
-        "PATH_TraceCollisionPath",
-        "PATH_RecalculatePath"
+        "sCalcMovementStep",
+        "sCalcDirectMovementVector",
+        "sTraceCollisionPath",
+        "RecalculatePath"
       ],
       "usedTypes": [
         "D2CoordStrc",
@@ -715,7 +715,7 @@
       ]
     },
     {
-      "name": "PATH_ResetPathState",
+      "name": "sResetPathState",
       "address": "006507b0",
       "lines": [
         {
@@ -725,8 +725,8 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_ResetPathState",
-        "DRLGPATH_SetPathPosition"
+        "sResetPathState",
+        "sDrlgPathSetPathPosition"
       ],
       "usedTypes": [
         "D2DynamicPathStrc"
@@ -740,7 +740,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00650800",
+      "name": "GetMovingDynamicPath",
       "address": "00650800",
       "lines": [
         {
@@ -750,8 +750,8 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "Unreferenced_00650800",
-        "PATH_ResetPathState"
+        "GetMovingDynamicPath",
+        "sResetPathState"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -766,7 +766,7 @@
       ]
     },
     {
-      "name": "PATH_AdvanceUnitAlongPath",
+      "name": "AdvanceUnitAlongPath",
       "address": "00650840",
       "lines": [
         {
@@ -776,13 +776,13 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_AdvanceUnitAlongPath",
-        "PATH_CheckIfTargetReached",
-        "PATH_UpdateVelocityWithAcceleration",
-        "PATH_ComputeMovementStep",
-        "DRLGPATH_SetPathPosition",
-        "DRLGPATH_AdvanceAlongPathPoints",
-        "PATH_ResetPathState"
+        "AdvanceUnitAlongPath",
+        "sCheckIfTargetReached",
+        "sUpdateVelocityWithAcceleration",
+        "sCalcMovementStep",
+        "sDrlgPathSetPathPosition",
+        "DrlgPathAdvanceAlongPathPoints",
+        "sResetPathState"
       ],
       "usedTypes": [
         "D2CoordStrc",
@@ -803,7 +803,7 @@
       ]
     },
     {
-      "name": "PATH_MoveUnitToPosition",
+      "name": "sMoveUnitToPosition",
       "address": "00650910",
       "lines": [
         {
@@ -813,17 +813,17 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_MoveUnitToPosition",
-        "UpdateCollision_Type",
-        "RemoveCollision_Type",
-        "RemoveCollision_Width",
-        "UpdateGetCollision_Width",
-        "DRLGPATH_SetPathPosition",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "sMoveUnitToPosition",
+        "UpdateCollisionType",
+        "RemoveCollisionType",
+        "RemoveCollisionWidth",
+        "UpdateGetCollisionWidth",
+        "sDrlgPathSetPathPosition",
+        "DungeonFindRoomGame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "PATH_ResetPathState"
+        "sResetPathState"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -850,7 +850,7 @@
       ]
     },
     {
-      "name": "PATH_MoveObjectToPosition",
+      "name": "sMoveObjectToPosition",
       "address": "00650aa0",
       "lines": [
         {
@@ -860,17 +860,17 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_MoveObjectToPosition",
-        "UpdateCollision_Type",
-        "RemoveCollision_Type",
-        "RemoveCollision_Width",
-        "UpdateCollision_Width",
-        "DRLGPATH_SetPathPosition",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "sMoveObjectToPosition",
+        "UpdateCollisionType",
+        "RemoveCollisionType",
+        "RemoveCollisionWidth",
+        "UpdateCollisionWidth",
+        "sDrlgPathSetPathPosition",
+        "DungeonFindRoomGame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "PATH_ResetPathState"
+        "sResetPathState"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -896,7 +896,7 @@
       ]
     },
     {
-      "name": "PATH_GetCollisionMaskAt",
+      "name": "GetCollisionMaskAt",
       "address": "00650be0",
       "lines": [
         {
@@ -906,8 +906,8 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_GetCollisionMaskAt",
-        "PATH_MoveUnitToPosition"
+        "GetCollisionMaskAt",
+        "sMoveUnitToPosition"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -940,7 +940,7 @@
       ]
     },
     {
-      "name": "PATH_GetCollisionTypeAt",
+      "name": "GetCollisionTypeAt",
       "address": "00650c20",
       "lines": [
         {
@@ -950,8 +950,8 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_GetCollisionTypeAt",
-        "PATH_MoveObjectToPosition"
+        "GetCollisionTypeAt",
+        "sMoveObjectToPosition"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -984,7 +984,7 @@
       ]
     },
     {
-      "name": "PATH_MoveUnitToRoomPosition",
+      "name": "MoveUnitToRoomPosition",
       "address": "00650c60",
       "lines": [
         {
@@ -994,8 +994,8 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_MoveUnitToRoomPosition",
-        "PATH_MoveUnitToPosition"
+        "MoveUnitToRoomPosition",
+        "sMoveUnitToPosition"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -1028,7 +1028,7 @@
       ]
     },
     {
-      "name": "PATH_TestLineOfSight",
+      "name": "TestLineOfSight",
       "address": "00650ca0",
       "lines": [
         {
@@ -1038,11 +1038,11 @@
       ],
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
-        "PATH_TestLineOfSight",
-        "UpdateGetCollision_Type",
-        "DRLGPATH_SetPathPosition",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "PATH_ResetPathState",
+        "TestLineOfSight",
+        "UpdateGetCollisionType",
+        "sDrlgPathSetPathPosition",
+        "DungeonFindRoomGame",
+        "sResetPathState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1089,7 +1089,7 @@
       "namespace": "D2Common::PATH::Path",
       "calledFunctions": [
         "IsAllyOf",
-        "STATSEX_GetAlignment"
+        "StatsGetAlignment"
       ],
       "usedTypes": [
         "D2UnitStrc",

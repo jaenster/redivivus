@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Units/UnitRoom.cpp",
   "functions": [
     {
-      "name": "DRLGROOM_ValidateUnitPosition",
+      "name": "sDrlgRoomCheckUnitPosition",
       "address": "0064bf60",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Common::Unit",
       "calledFunctions": [
-        "DRLGROOM_ValidateUnitPosition",
-        "DRLGROOM_GetRoomCoordinates",
+        "sDrlgRoomCheckUnitPosition",
+        "DrlgRoomGetRoomCoordinates",
         "GetXPos",
         "GetYPos",
         "GetInstructionPointer",
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "name": "ROOM_LinkUnitToUpdateList",
+      "name": "RoomLinkUnitToUpdateList",
       "address": "0064c040",
       "lines": [
         {
@@ -56,13 +56,13 @@
       ],
       "namespace": "D2Common::Unit",
       "calledFunctions": [
-        "ROOM_LinkUnitToUpdateList",
+        "RoomLinkUnitToUpdateList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsUpdateLocked",
-        "DRLGROOM_GetUnitUpdateListFromRoom"
+        "UnitGetRoom",
+        "DrlgRoomIsUpdateLocked",
+        "DrlgRoomGetUnitUpdateListFromRoom"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -90,7 +90,7 @@
       "namespace": "D2Common::Unit",
       "calledFunctions": [
         "SortUnitListByTargetY",
-        "DRLGROOM_GetUnitListFromRoom",
+        "DrlgRoomGetUnitListFromRoom",
         "GetScreenY"
       ],
       "usedTypes": [
@@ -108,7 +108,7 @@
       ]
     },
     {
-      "name": "ROOM_ClearUnitUpdateList",
+      "name": "RoomClearUnitUpdateList",
       "address": "0064c160",
       "lines": [
         {
@@ -118,8 +118,8 @@
       ],
       "namespace": "D2Common::Unit",
       "calledFunctions": [
-        "ROOM_ClearUnitUpdateList",
-        "DRLGROOM_GetUnitUpdateListFromRoom"
+        "RoomClearUnitUpdateList",
+        "DrlgRoomGetUnitUpdateListFromRoom"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -135,7 +135,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_RemoveUnitFromUpdateList",
+      "name": "DrlgRoomRemoveUnitFromUpdateList",
       "address": "0064c1b0",
       "lines": [
         {
@@ -145,12 +145,12 @@
       ],
       "namespace": "D2Common::Unit",
       "calledFunctions": [
-        "DRLGROOM_RemoveUnitFromUpdateList",
+        "DrlgRoomRemoveUnitFromUpdateList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetUnitUpdateListFromRoom"
+        "UnitGetRoom",
+        "DrlgRoomGetUnitUpdateListFromRoom"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -167,7 +167,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_IsUnitInRoom",
+      "name": "DrlgRoomIsUnitInRoom",
       "address": "0064c260",
       "lines": [
         {
@@ -177,11 +177,11 @@
       ],
       "namespace": "D2Common::Unit",
       "calledFunctions": [
-        "DRLGROOM_IsUnitInRoom",
+        "DrlgRoomIsUnitInRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_GetUnitListFromRoom"
+        "DrlgRoomGetUnitListFromRoom"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -202,7 +202,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_AddUnitToRoomList",
+      "name": "DrlgRoomAddUnitToRoomList",
       "address": "0064c2c0",
       "lines": [
         {
@@ -212,12 +212,12 @@
       ],
       "namespace": "D2Common::Unit",
       "calledFunctions": [
-        "DRLGROOM_AddUnitToRoomList",
-        "DRLGROOM_ValidateUnitPosition",
-        "DRLGROOM_GetUnitListFromRoom",
-        "ROOM_LinkUnitToUpdateList",
-        "STATSEX_GetAlignment",
-        "DRLGROOM_IncreaseAlliedCount",
+        "DrlgRoomAddUnitToRoomList",
+        "sDrlgRoomCheckUnitPosition",
+        "DrlgRoomGetUnitListFromRoom",
+        "RoomLinkUnitToUpdateList",
+        "StatsGetAlignment",
+        "DrlgRoomIncreaseAlliedCount",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -246,7 +246,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_AddUnitToRoom",
+      "name": "DrlgRoomAddUnitToRoom",
       "address": "0064c350",
       "lines": [
         {
@@ -256,8 +256,8 @@
       ],
       "namespace": "D2Common::Unit",
       "calledFunctions": [
-        "DRLGROOM_AddUnitToRoom",
-        "DRLGROOM_AddUnitToRoomList"
+        "DrlgRoomAddUnitToRoom",
+        "DrlgRoomAddUnitToRoomList"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -290,11 +290,11 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetUnitListFromRoom",
-        "STATSEX_GetAlignment",
-        "DRLGROOM_DecreaseAlliedCount",
-        "DRLGROOM_RemoveUnitFromUpdateList",
+        "UnitGetRoom",
+        "DrlgRoomGetUnitListFromRoom",
+        "StatsGetAlignment",
+        "DrlgRoomDecreaseAlliedCount",
+        "DrlgRoomRemoveUnitFromUpdateList",
         "ResetRoom"
       ],
       "usedTypes": [
@@ -312,7 +312,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_ClearUnitRoomLink",
+      "name": "DrlgRoomClearUnitRoomLink",
       "address": "0064c450",
       "lines": [
         {
@@ -322,11 +322,11 @@
       ],
       "namespace": "D2Common::Unit",
       "calledFunctions": [
-        "DRLGROOM_ClearUnitRoomLink",
+        "DrlgRoomClearUnitRoomLink",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGPATH_ClearPathPosition",
+        "DrlgPathClearPathPosition",
         "RemoveUnitFromRoom"
       ],
       "usedTypes": [

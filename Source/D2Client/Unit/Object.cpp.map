@@ -77,7 +77,7 @@
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
         "OBJECT_CheckAutoLight",
-        "DRLGENV_GetPeriodOfDayFromAct",
+        "DrlgEnvGetPeriodOfDayFromAct",
         "GFX_LoadUnitModeCof",
         "InitAnimMode",
         "SetMonsterFlags",
@@ -117,12 +117,12 @@
         "AllocObjectData",
         "AllocClientMemory",
         "memset",
-        "TXT_Objects_GetLine",
-        "InitializeStaticPath",
+        "ObjectsGetLine",
+        "InitStaticPath",
         "BlockCollisionPath",
-        "DRLGROOM_AddUnitToRoom",
+        "DrlgRoomAddUnitToRoom",
         "InitAnimMode",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetTownLevelIdFromActNo",
         "GetInstructionPointer",
@@ -207,7 +207,7 @@
       "calledFunctions": [
         "FreeObjectData",
         "FreeGfxInfo",
-        "RemoveCollision_Vector",
+        "RemoveCollisionVector",
         "RemoveUnitFromRoom",
         "FreeLightMap",
         "FreeClientMemory"
@@ -238,7 +238,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "RemoveCollision_Vector",
+        "RemoveCollisionVector",
         "GFX_LoadUnitModeCof",
         "InitAnimMode"
       ],
@@ -303,7 +303,7 @@
         "GFX_RemoveOverlayById",
         "SetMonsterFlags",
         "OBJECT_SetLightRGB",
-        "RemoveCollision_Vector"
+        "RemoveCollisionVector"
       ],
       "usedTypes": [
         "D2ObjectsTxt",
@@ -339,9 +339,9 @@
         "GFX_LoadUnitModeCof",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "BlockCollisionPath",
-        "RemoveCollision_Vector"
+        "RemoveCollisionVector"
       ],
       "usedTypes": [
         "D2ObjectsTxt",
@@ -382,7 +382,7 @@
         "ChangeAnimMode",
         "GFX_LoadUnitModeCof",
         "GFX_AddOverlayToUnit",
-        "RemoveCollision_Vector",
+        "RemoveCollisionVector",
         "OBJECT_SetLightRGB",
         "OBJECT_HandlePortalOpen",
         "UpdateUnitSfxOnModeChange",
@@ -456,7 +456,7 @@
         "memset",
         "GetXPos",
         "GetYPos",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "MakeMissile"
       ],
       "usedTypes": [
@@ -496,7 +496,7 @@
         "memset",
         "GetXPos",
         "GetYPos",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "MakeMissile"
       ],
       "usedTypes": [
@@ -536,7 +536,7 @@
         "memset",
         "GetXPos",
         "GetYPos",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "MakeMissile"
       ],
       "usedTypes": [
@@ -645,7 +645,7 @@
       "calledFunctions": [
         "OBJECT_DispatchShrineServerActivate",
         "IsShrine",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "GetShrineTxtRecordFromObject",
         "UNITS_FindClientSideUnit",
         "OBJECT_PlayShrineSound"
@@ -711,7 +711,7 @@
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
         "SetShrineTextInfo",
-        "TXT_Shrines_GetLine",
+        "ShrinesGetLine",
         "SetShrineTxtRecordInObjectData",
         "OBJECT_DispatchShrineClientFunc"
       ],
@@ -1278,7 +1278,7 @@
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
         "OBJECT_ExecuteClientFunction",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

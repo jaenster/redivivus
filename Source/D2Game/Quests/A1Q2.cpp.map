@@ -295,13 +295,13 @@
       "namespace": "D2Game::Quests::QUESTS::A1Q2",
       "calledFunctions": [
         "Q02_SetRewardForNearbyPlayers",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState"
@@ -347,8 +347,8 @@
         "fpExecuteOnUnitFunction",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState"
       ],

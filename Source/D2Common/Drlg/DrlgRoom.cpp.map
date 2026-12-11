@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Drlg/DrlgRoom.cpp",
   "functions": [
     {
-      "name": "DRLGWARP_GetWarpDestinationRoom",
+      "name": "GetWarpDestinationRoom",
       "address": "0066ab00",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGWARP_GetWarpDestinationRoom",
+        "GetWarpDestinationRoom",
         "InitRoomEx"
       ],
       "usedTypes": [
@@ -45,7 +45,7 @@
       ]
     },
     {
-      "name": "DRLGWARP_SetAllWarpTilesSelectValue",
+      "name": "SetAllWarpTilesSelectValue",
       "address": "0066ab70",
       "lines": [
         {
@@ -55,7 +55,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGWARP_SetAllWarpTilesSelectValue"
+        "SetAllWarpTilesSelectValue"
       ],
       "usedTypes": [
         "D2DrlgRoomExRoomTileNodeStrc",
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "name": "DRLGWARP_UpdateWarpRoomExSelect",
+      "name": "UpdateWarpRoomExSelect",
       "address": "0066ab90",
       "lines": [
         {
@@ -84,7 +84,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGWARP_UpdateWarpRoomExSelect"
+        "UpdateWarpRoomExSelect"
       ],
       "usedTypes": [
         "D2DrlgRoomExRoomTileNodeStrc",
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "name": "DRLGWARP_UpdateWarpRoomExDeselect",
+      "name": "UpdateWarpRoomExDeselect",
       "address": "0066abe0",
       "lines": [
         {
@@ -115,7 +115,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGWARP_UpdateWarpRoomExDeselect"
+        "UpdateWarpRoomExDeselect"
       ],
       "usedTypes": [
         "D2DrlgRoomExRoomTileNodeStrc",
@@ -147,7 +147,7 @@
       "namespace": "D2Common::Drlg::DrlgRoom"
     },
     {
-      "name": "DRLGSPAWN_GetRandomPresetSpawnPoint",
+      "name": "GetRandomPresetSpawnPoint",
       "address": "0066ac40",
       "lines": [
         {
@@ -157,7 +157,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGSPAWN_GetRandomPresetSpawnPoint",
+        "GetRandomPresetSpawnPoint",
         "GetRoomOfCoords"
       ],
       "usedTypes": [
@@ -189,7 +189,7 @@
       ]
     },
     {
-      "name": "DRLGSPAWN_FindWaypointRoomAndCoords",
+      "name": "sFindWaypointRoomAndCoords",
       "address": "0066ad80",
       "lines": [
         {
@@ -199,10 +199,10 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGSPAWN_FindWaypointRoomAndCoords",
+        "sFindWaypointRoomAndCoords",
         "GetWaypointFlags",
         "InitRoomEx",
-        "TXT_Objects_GetLine"
+        "ObjectsGetLine"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -228,7 +228,7 @@
       ]
     },
     {
-      "name": "DRLGSPAWN_GetRoomAtLevelCenterOffset",
+      "name": "GetRoomAtLevelCenterOffset",
       "address": "0066ae30",
       "lines": [
         {
@@ -238,7 +238,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGSPAWN_GetRoomAtLevelCenterOffset",
+        "GetRoomAtLevelCenterOffset",
         "GetRoomOfCoord"
       ],
       "usedTypes": [
@@ -263,7 +263,7 @@
       ]
     },
     {
-      "name": "DRLGSPAWN_GetRandomRoomFromLevel",
+      "name": "sGetRandomRoomFromLevel",
       "address": "0066ae70",
       "lines": [
         {
@@ -273,8 +273,8 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGSPAWN_GetRandomRoomFromLevel",
-        "RANDOM_RandomNumberSelector",
+        "sGetRandomRoomFromLevel",
+        "RandomRandomNumberSelector",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -294,7 +294,7 @@
       ]
     },
     {
-      "name": "DRLGWARP_ValidateWarpFlagsAgainstVis",
+      "name": "sCheckWarpFlagsAgainstVis",
       "address": "0066b1f0",
       "lines": [
         {
@@ -304,11 +304,11 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGWARP_ValidateWarpFlagsAgainstVis",
+        "sCheckWarpFlagsAgainstVis",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TXT_LevelDefs_GetLine"
+        "LevelDefsGetLine"
       ],
       "usedTypes": [
         "D2DrlgActWarpsInfoStrc",
@@ -327,7 +327,7 @@
       ]
     },
     {
-      "name": "DRLGSPAWN_FindSpawnLocationInLevel",
+      "name": "FindSpawnLocationInLevel",
       "address": "0066b2b0",
       "lines": [
         {
@@ -337,16 +337,16 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGSPAWN_FindSpawnLocationInLevel",
-        "TXT_LevelDefs_GetLine",
+        "FindSpawnLocationInLevel",
+        "LevelDefsGetLine",
         "GetLevelAndAlloc",
         "InitLevel",
-        "DRLGSPAWN_FindWaypointRoomAndCoords",
+        "sFindWaypointRoomAndCoords",
         "InitRoomEx",
-        "DRLGSPAWN_GetRandomPresetSpawnPoint",
-        "DRLGWARP_ValidateWarpFlagsAgainstVis",
+        "GetRandomPresetSpawnPoint",
+        "sCheckWarpFlagsAgainstVis",
         "GetRoomOfCoord",
-        "DRLGSPAWN_GetRandomRoomFromLevel"
+        "sGetRandomRoomFromLevel"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -382,7 +382,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_AllocRoomEx",
+      "name": "AllocRoomEx",
       "address": "0066b3e0",
       "lines": [
         {
@@ -392,12 +392,12 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGROOMEX_AllocRoomEx",
+        "AllocRoomEx",
         "AllocServerMemory",
         "memset",
-        "InitSeed_Param_666",
-        "DRLGOUTROOM_AllocOutdoorRoomData",
-        "DRLGROOMEX_AllocRoomExDataPresetArea"
+        "InitSeedParam666",
+        "AllocOutdoorRoomData",
+        "AllocRoomExDataPresetArea"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -452,7 +452,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_FreeDrlgRoomTile",
+      "name": "FreeDrlgRoomTile",
       "address": "0066b4f0",
       "lines": [
         {
@@ -462,7 +462,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGROOMEX_FreeDrlgRoomTile",
+        "FreeDrlgRoomTile",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -513,7 +513,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_AllocNodesFromRoomExToRoomEx",
+      "name": "AllocNodesFromRoomExToRoomEx",
       "address": "0066b560",
       "lines": [
         {
@@ -523,7 +523,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGROOMEX_AllocNodesFromRoomExToRoomEx",
+        "AllocNodesFromRoomExToRoomEx",
         "AllocServerMemory"
       ],
       "usedTypes": [
@@ -548,7 +548,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_AllocNodesForBothRoomEx",
+      "name": "AllocNodesForBothRoomEx",
       "address": "0066b5e0",
       "lines": [
         {
@@ -558,8 +558,8 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGROOMEX_AllocNodesForBothRoomEx",
-        "DRLGROOMEX_AllocNodesFromRoomExToRoomEx"
+        "AllocNodesForBothRoomEx",
+        "AllocNodesFromRoomExToRoomEx"
       ],
       "usedTypes": [
         "D2RoomExStrc",
@@ -582,7 +582,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_FreeOrthToRoomEx",
+      "name": "FreeOrthToRoomEx",
       "address": "0066b610",
       "lines": [
         {
@@ -592,7 +592,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGROOMEX_FreeOrthToRoomEx",
+        "FreeOrthToRoomEx",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -617,7 +617,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_FindReplaceAndFreeSub00ForBothRoomEx",
+      "name": "FindReplaceAndFreeSub00ForBothRoomEx",
       "address": "0066b670",
       "lines": [
         {
@@ -627,8 +627,8 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGROOMEX_FindReplaceAndFreeSub00ForBothRoomEx",
-        "DRLGROOMEX_FreeOrthToRoomEx"
+        "FindReplaceAndFreeSub00ForBothRoomEx",
+        "FreeOrthToRoomEx"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -651,7 +651,7 @@
       ]
     },
     {
-      "name": "DRLGORTH_CompareByDirectionAndCoord",
+      "name": "CompareByDirectionAndCoord",
       "address": "0066b6a0",
       "lines": [
         {
@@ -661,7 +661,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGORTH_CompareByDirectionAndCoord"
+        "CompareByDirectionAndCoord"
       ],
       "usedTypes": [
         "D2DrlgOrthStrc",
@@ -680,7 +680,7 @@
       ]
     },
     {
-      "name": "DRLGORTH_InsertSorted",
+      "name": "sInsertSorted",
       "address": "0066b720",
       "lines": [
         {
@@ -690,8 +690,8 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGORTH_InsertSorted",
-        "DRLGORTH_CompareByDirectionAndCoord"
+        "sInsertSorted",
+        "CompareByDirectionAndCoord"
       ],
       "usedTypes": [
         "D2DrlgOrthStrc",
@@ -722,7 +722,7 @@
       "calledFunctions": [
         "AllocDrlgOrth",
         "AllocServerMemory",
-        "DRLGORTH_InsertSorted"
+        "sInsertSorted"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -751,7 +751,7 @@
       ]
     },
     {
-      "name": "DRLGCOORDS_IsWithinDistance",
+      "name": "IsWithinDistance",
       "address": "0066b800",
       "lines": [
         {
@@ -761,7 +761,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGCOORDS_IsWithinDistance"
+        "IsWithinDistance"
       ],
       "usedTypes": [
         "D2DrlgCoordsStrc",
@@ -792,7 +792,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_CoordsWithinDistance",
+      "name": "CoordsWithinDistance",
       "address": "0066b860",
       "lines": [
         {
@@ -802,8 +802,8 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGROOM_CoordsWithinDistance",
-        "DRLGCOORDS_IsWithinDistance"
+        "CoordsWithinDistance",
+        "IsWithinDistance"
       ],
       "usedTypes": [
         "D2DrlgCoordsStrc",
@@ -826,7 +826,7 @@
       ]
     },
     {
-      "name": "DRLGCOORDS_IsAdjacentOrOverlapping",
+      "name": "IsAdjacentOrOverlapping",
       "address": "0066b880",
       "lines": [
         {
@@ -836,7 +836,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGCOORDS_IsAdjacentOrOverlapping"
+        "IsAdjacentOrOverlapping"
       ],
       "usedTypes": [
         "D2DrlgCoordsStrc",
@@ -859,7 +859,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_IsRoomClearOfOthers",
+      "name": "IsRoomClearOfOthers",
       "address": "0066b900",
       "lines": [
         {
@@ -869,7 +869,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGROOM_IsRoomClearOfOthers"
+        "IsRoomClearOfOthers"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -959,7 +959,7 @@
       ]
     },
     {
-      "name": "DRLGCOORDS_IsPointInside",
+      "name": "IsPointInside",
       "address": "0066b9d0",
       "lines": [
         {
@@ -969,7 +969,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGCOORDS_IsPointInside"
+        "IsPointInside"
       ],
       "usedTypes": [
         "D2DrlgCoordsStrc",
@@ -993,7 +993,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_CheckWorldCoordsInRoomBounds",
+      "name": "CheckWorldCoordsInRoomBounds",
       "address": "0066ba20",
       "lines": [
         {
@@ -1003,7 +1003,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGROOMEX_CheckWorldCoordsInRoomBounds"
+        "CheckWorldCoordsInRoomBounds"
       ],
       "usedTypes": [
         "D2DrlgCoordsStrc",
@@ -1052,7 +1052,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_IsPresetWithOutdoorBorder",
+      "name": "IsPresetWithOutdoorBorder",
       "address": "0066ba90",
       "lines": [
         {
@@ -1062,8 +1062,8 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGROOMEX_IsPresetWithOutdoorBorder",
-        "DRLGOUTROOM_HasOutdoorBorderFlag"
+        "IsPresetWithOutdoorBorder",
+        "HasOutdoorBorderFlag"
       ],
       "usedTypes": [
         "D2RoomExStrc",
@@ -1128,7 +1128,7 @@
       ]
     },
     {
-      "name": "DRLGWARP_GetWarpDestinationLevel",
+      "name": "GetWarpDestinationLevel",
       "address": "0066bac0",
       "lines": [
         {
@@ -1138,8 +1138,8 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGWARP_GetWarpDestinationLevel",
-        "DRLGWARP_GetWarpDestinationRoom",
+        "GetWarpDestinationLevel",
+        "GetWarpDestinationRoom",
         "GetRoomExFromRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1233,7 +1233,7 @@
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
         "GetPickedLevelPrestFilePathFromRoomEx",
-        "DRLGPRESET_GetPickedFilePathFromRoomEx"
+        "GetPickedFilePathFromRoomEx"
       ],
       "usedTypes": [
         "D2RoomExStrc"
@@ -1247,7 +1247,7 @@
       ]
     },
     {
-      "name": "ReorderNearRoomList",
+      "name": "sReorderNearRoomList",
       "address": "0066bbc0",
       "lines": [
         {
@@ -1257,7 +1257,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "ReorderNearRoomList"
+        "sReorderNearRoomList"
       ],
       "usedTypes": [
         "D2RoomExStrc",
@@ -1276,7 +1276,7 @@
       ]
     },
     {
-      "name": "DefineRoomsNear",
+      "name": "sDefineRoomsNear",
       "address": "0066bc20",
       "lines": [
         {
@@ -1286,8 +1286,8 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DefineRoomsNear",
-        "ReorderNearRoomList",
+        "sDefineRoomsNear",
+        "sReorderNearRoomList",
         "AllocServerMemory"
       ],
       "usedTypes": [
@@ -1364,7 +1364,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_FlagRoomExBorderingTown",
+      "name": "sFlagRoomExBorderingTown",
       "address": "0066bd50",
       "lines": [
         {
@@ -1374,8 +1374,8 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGROOM_FlagRoomExBorderingTown",
-        "LEVEL_CheckIfLevelIsTown"
+        "sFlagRoomExBorderingTown",
+        "LevelCheckIfLevelIsTown"
       ],
       "usedTypes": [
         "D2RoomExStrc"
@@ -1389,7 +1389,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_ResizeArrayAndAddNewNearRoom",
+      "name": "sResizeArrayAndAddNewNearRoom",
       "address": "0066bda0",
       "lines": [
         {
@@ -1399,12 +1399,12 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGROOMEX_ResizeArrayAndAddNewNearRoom",
+        "sResizeArrayAndAddNewNearRoom",
         "ReAllocServerMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ReorderNearRoomList"
+        "sReorderNearRoomList"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -1429,7 +1429,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_AllocRoomTile",
+      "name": "sAllocRoomTile",
       "address": "0066be10",
       "lines": [
         {
@@ -1439,9 +1439,9 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGROOMEX_AllocRoomTile",
+        "sAllocRoomTile",
         "AllocServerMemory",
-        "DRLGLEVEL_GetWarpsIdIfExistsAndSetup"
+        "GetWarpsIdIfExistsAndInit"
       ],
       "usedTypes": [
         "D2DrlgRoomExRoomTileNodeStrc",
@@ -1466,7 +1466,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_LinkNearRoomByDirection",
+      "name": "sLinkNearRoomByDirection",
       "address": "0066be80",
       "lines": [
         {
@@ -1476,9 +1476,9 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGROOMEX_LinkNearRoomByDirection",
-        "DRLGROOMEX_ResizeArrayAndAddNewNearRoom",
-        "DRLGROOMEX_AllocRoomTile"
+        "sLinkNearRoomByDirection",
+        "sResizeArrayAndAddNewNearRoom",
+        "sAllocRoomTile"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -1623,7 +1623,7 @@
       ]
     },
     {
-      "name": "GetRGB_IntensityFromRoomEx",
+      "name": "GetRGBIntensityFromRoomEx",
       "address": "0066bfd0",
       "lines": [
         {
@@ -1633,8 +1633,8 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "GetRGB_IntensityFromRoomEx",
-        "TXT_LevelDefs_GetLine"
+        "GetRGBIntensityFromRoomEx",
+        "LevelDefsGetLine"
       ],
       "usedTypes": [
         "D2LevelDefsTxt",
@@ -1665,7 +1665,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0066c020",
+      "name": "GetDrlgTypeFromRoomEx",
       "address": "0066c020",
       "lines": [
         {
@@ -1675,8 +1675,8 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "Unreferenced_0066c020",
-        "TXT_LevelDefs_GetLine"
+        "GetDrlgTypeFromRoomEx",
+        "LevelDefsGetLine"
       ],
       "usedTypes": [
         "D2RoomExStrc"
@@ -1690,7 +1690,7 @@
       ]
     },
     {
-      "name": "DRLGWARP_GetVisArrayFromLevelId",
+      "name": "GetVisArrayFromLevelId",
       "address": "0066c040",
       "lines": [
         {
@@ -1700,8 +1700,8 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGWARP_GetVisArrayFromLevelId",
-        "TXT_LevelDefs_GetLine",
+        "GetVisArrayFromLevelId",
+        "LevelDefsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1726,7 +1726,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0066c090",
+      "name": "GetVisArrayFromLevel",
       "address": "0066c090",
       "lines": [
         {
@@ -1736,8 +1736,8 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "Unreferenced_0066c090",
-        "DRLGWARP_GetVisArrayFromLevelId"
+        "GetVisArrayFromLevel",
+        "GetVisArrayFromLevelId"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc"
@@ -1780,7 +1780,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_FreeDrlgRoomEx",
+      "name": "FreeDrlgRoomEx2",
       "address": "0066c100",
       "lines": [
         {
@@ -1790,15 +1790,15 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGROOMEX_FreeDrlgRoomEx",
-        "DRLGROOMEX_FreeDrlgRoomTile",
+        "FreeDrlgRoomEx2",
+        "FreeDrlgRoomTile",
         "FreeServerMemory",
-        "DRLGOUTROOM_FreeDrlgOutdoorRoomData",
-        "DRLGROOMEX_FreeRoomExDataPresetArea",
-        "DRLGPRESETUNIT_FreeDrlgPresetUnit",
-        "DRLGROOMEX_FreeOrthToRoomEx",
+        "FreeDrlgOutdoorRoomData",
+        "FreeRoomExDataPresetArea",
+        "FreeDrlgPresetUnit",
+        "FreeOrthToRoomEx",
         "FreeRoomData",
-        "DRLGROOMTILE_FreeRoomTilesAll",
+        "FreeRoomTilesAll",
         "FreeDrlgCoordList"
       ],
       "usedTypes": [
@@ -1817,7 +1817,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_LinkNearRoomsByVis",
+      "name": "LinkNearRoomsByVis",
       "address": "0066c220",
       "lines": [
         {
@@ -1827,15 +1827,15 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGROOMEX_LinkNearRoomsByVis",
+        "LinkNearRoomsByVis",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGWARP_GetVisArrayFromLevelId",
+        "GetVisArrayFromLevelId",
         "GetLevelAndAlloc",
-        "DRLGWARP_GetWarpDestinationFromArray",
+        "GetWarpDestinationFromArray",
         "InitLevel",
-        "DRLGROOMEX_LinkNearRoomByDirection"
+        "sLinkNearRoomByDirection"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -1862,7 +1862,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_InitNearRoomsAndVisTiles",
+      "name": "InitNearRoomsAndVisTiles",
       "address": "0066c370",
       "lines": [
         {
@@ -1872,10 +1872,10 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGROOMEX_InitNearRoomsAndVisTiles",
-        "DefineRoomsNear",
-        "DRLGROOMEX_LinkNearRoomsByVis",
-        "DRLGROOM_FlagRoomExBorderingTown"
+        "InitNearRoomsAndVisTiles",
+        "sDefineRoomsNear",
+        "LinkNearRoomsByVis",
+        "sFlagRoomExBorderingTown"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",

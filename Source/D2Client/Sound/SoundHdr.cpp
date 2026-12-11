@@ -150,25 +150,25 @@ eD2LevelId __stdcall SOUND_GetCurrentLevelId() {
       return LEVEL_None;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return LEVEL_None;
     }
 
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     return eLevelId;
 }
 
 // 1.14d mac: 00094d9a
 uint32_t __stdcall GetSoundEnv() {
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
-    D2RoomStrc* pRoom = pUnit ? D2Common::Units::UNITS_GetRoom(pUnit) : nullptr;
-    eD2LevelId eLevel = pRoom ? D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom) : LEVEL_None;
+    D2RoomStrc* pRoom = pUnit ? D2Common::Units::UnitGetRoom(pUnit) : nullptr;
+    eD2LevelId eLevel = pRoom ? D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : LEVEL_None;
     if (eLevel == LEVEL_None) {
       return 0;
     }
 
-    D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel);
+    D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eLevel);
     return (uint32_t)pLevelsTxt->SoundEnv;
 }
 

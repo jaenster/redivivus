@@ -51,8 +51,8 @@
       "calledFunctions": [
         "GetAct",
         "PLAYER_InitBaseStats",
-        "STATLIST_SetUnitStat",
-        "TXT_Experience_GetLineLevel",
+        "SetUnitStat",
+        "ExperienceGetLineLevel",
         "DAMAGE_SetUnitToLevel"
       ],
       "usedTypes": [
@@ -147,15 +147,15 @@
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
         "PLAYERSTATS_LevelUp",
-        "SERVER_GetUnitStat",
-        "STATSEX_GetCurrentStat",
-        "DATATBLS_GetLevelFromExperience",
-        "STATLIST_SetUnitStat",
-        "TXT_Experience_GetLineLevel",
-        "STATLIST_GetMaxLifeFromUnit",
-        "STATLIST_GetMaxManaFromUnit",
-        "STATLIST_GetMaxStaminaFromUnit",
-        "STATLIST_AddUnitStat",
+        "GetUnitStat",
+        "StatsGetCurrentStat",
+        "GetLevelFromExperience",
+        "SetUnitStat",
+        "ExperienceGetLineLevel",
+        "GetMaxLifeFromUnit",
+        "GetMaxManaFromUnit",
+        "GetMaxStaminaFromUnit",
+        "AddUnitStat",
         "SUNITPROXY_RefreshGambleForAllNpcs",
         "SetupUpdateEvent_AttachEventSound",
         "IterateAllUnits",
@@ -220,9 +220,9 @@
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
         "PLAYER_AddEnergyStatPoints",
-        "STATLIST_AddUnitStat",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat"
+        "AddUnitStat",
+        "StatsGetCurrentStat",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2CharStatsTxt",
@@ -277,9 +277,9 @@
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
         "PLAYER_AddVitalityStatPoints",
-        "STATLIST_AddUnitStat",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat"
+        "AddUnitStat",
+        "StatsGetCurrentStat",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2CharStatsTxt",
@@ -310,9 +310,9 @@
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
         "ClearStats",
-        "SERVER_GetUnitStat",
-        "STATLIST_AddUnitStat",
-        "ROOM_LinkUnitToUpdateList",
+        "GetUnitStat",
+        "AddUnitStat",
+        "RoomLinkUnitToUpdateList",
         "PLAYER_AddEnergyStatPoints",
         "PLAYER_AddVitalityStatPoints"
       ],
@@ -346,9 +346,9 @@
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
         "PLAYER_AssignStatPoint",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_AddUnitStat",
-        "ROOM_LinkUnitToUpdateList",
+        "StatsGetCurrentStat",
+        "AddUnitStat",
+        "RoomLinkUnitToUpdateList",
         "PLAYER_AddEnergyStatPoints",
         "PLAYER_AddVitalityStatPoints"
       ],
@@ -394,7 +394,7 @@
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
         "PLAYER_SendStateListToClient",
-        "thunk_UNIT_GetStateList_StateFlags",
+        "UnitGetStateListStateFlagsThunk",
         "memcpy",
         "InitBitBuffer",
         "GetLowestSetBitIndex",
@@ -443,10 +443,10 @@
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
         "PLAYER_SendStateDeltaToClient",
-        "STATES_AssertGetGfxFlags",
+        "StatesAssertGetGfxFlags",
         "memcpy",
         "GetLowestSetBitIndex",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "NET_D2GS_SERVER_Send_0xA9_UNITSTATE_OFF_EX",
         "GetStatsByState",
         "NET_D2GS_SERVER_Send_0xA7_UNITSTATE_ON_EX",
@@ -533,7 +533,7 @@
       "calledFunctions": [
         "PLAYER_SendOverlayToClient",
         "GetStatsByFlags",
-        "STATLIST_GetStatByState",
+        "GetStatByState",
         "NET_D2GS_SERVER_Send_0x11_UnitDoOverlay"
       ],
       "usedTypes": [
@@ -600,7 +600,7 @@
         "CLIENTS_GetControlUnit",
         "GetLanguageCode",
         "memset",
-        "TEXT_CopyHoverMessageString",
+        "TextCopyHoverMessageString",
         "NET_D2GS_SERVER_Send_0x26_CHATSTART",
         "__security_check_cookie",
         "PLAYERLIST_GetFlagsMasked",
@@ -696,7 +696,7 @@
       "calledFunctions": [
         "UnitQueuePacket0x99",
         "AllocServerMemory",
-        "ROOM_LinkUnitToUpdateList"
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -748,7 +748,7 @@
       "calledFunctions": [
         "UnitQueuePacket0x9A",
         "AllocServerMemory",
-        "ROOM_LinkUnitToUpdateList"
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -802,7 +802,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocServerMemory",
-        "ROOM_LinkUnitToUpdateList"
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -844,7 +844,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocServerMemory",
-        "ROOM_LinkUnitToUpdateList"
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -886,7 +886,7 @@
       "calledFunctions": [
         "UnitQueuePacket0xAB",
         "AllocServerMemory",
-        "ROOM_LinkUnitToUpdateList"
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -920,7 +920,7 @@
       "calledFunctions": [
         "SERVER_SendUnitMessagePacket",
         "AllocServerMemory",
-        "ROOM_LinkUnitToUpdateList"
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -978,7 +978,7 @@
         "UnitQueuePacket0xA5",
         "SetState",
         "AllocServerMemory",
-        "ROOM_LinkUnitToUpdateList"
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -1012,7 +1012,7 @@
       "calledFunctions": [
         "SERVER_UnitQueuePacket0xA4",
         "AllocServerMemory",
-        "ROOM_LinkUnitToUpdateList"
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -1045,7 +1045,7 @@
       "calledFunctions": [
         "SERVER_SendPacket0x23",
         "AllocServerMemory",
-        "ROOM_LinkUnitToUpdateList"
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -1170,13 +1170,13 @@
         "CLIENTS_GetControlUnit",
         "NET_D2GS_SERVER_Send_0x59_AssignPlayer",
         "CheckForModeZeroDeath",
-        "STATES_HasHideFlagState",
+        "StatesHasHideFlagState",
         "NET_D2GS_SERVER_Send_0xAC_AddMonster",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "MONSTER_GetUnitData_AiGeneral_Offset0x3C",
         "NET_D2GS_SERVER_Send_0x98_SETSPAWNERMONSTER",
-        "TXT_MonStats_GetLine",
-        "SKILLS_GetSkillByEnum",
+        "MonStatsGetLine",
+        "GetSkillByEnum",
         "GetSkillLevel",
         "NET_D2GS_SERVER_Send_0x21_SETSKILLLEVEL",
         "PLAYER_SendStateListToClient",
@@ -1192,9 +1192,9 @@
         "Send0x9CItemAddToGround",
         "NET_D2GS_SERVER_Send_0x09_NEWUNIT",
         "SendInitUpdateAttributes",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "PLAYER_SendAllItemsToClient",
-        "INVENTORY_GetOwnerGUID",
+        "GetOwnerGUID",
         "FindUnitFromTable",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

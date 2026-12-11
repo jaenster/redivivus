@@ -251,7 +251,7 @@
       ]
     },
     {
-      "name": "Return_Unref_005fe100",
+      "name": "Unknown1",
       "address": "005fe100",
       "lines": [
         {
@@ -261,7 +261,7 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "Return_Unref_005fe100"
+        "Unknown1"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -502,8 +502,8 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "Free",
-        "STATLIST_FreeStatListMemory",
-        "SKILLS_FreeSkillList",
+        "FreeStatListMemory",
+        "FreeSkillList",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -518,7 +518,7 @@
       ]
     },
     {
-      "name": "UNITS_SetWarpStaticPathCoords",
+      "name": "SetWarpStaticPathCoords",
       "address": "00620360",
       "lines": [
         {
@@ -528,7 +528,7 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "UNITS_SetWarpStaticPathCoords",
+        "SetWarpStaticPathCoords",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -698,7 +698,7 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "GetUnitSizeX",
-        "TXT_MonStats_GetMonStats2",
+        "MonStatsGetMonStats2",
         "GetMissleById"
       ],
       "usedTypes": [
@@ -730,7 +730,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TXT_MonStats_GetMonStats2",
+        "MonStatsGetMonStats2",
         "GetMissleById"
       ],
       "usedTypes": [
@@ -1088,7 +1088,7 @@
         "GetUnitSizeX",
         "GetUnitSizeY",
         "GetCollisionType",
-        "AddCollision_Vector"
+        "AddCollisionVector"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1117,7 +1117,7 @@
       ]
     },
     {
-      "name": "InitializeStaticPath",
+      "name": "InitStaticPath",
       "address": "00620ae0",
       "lines": [
         {
@@ -1127,7 +1127,7 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "InitializeStaticPath",
+        "InitStaticPath",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1190,7 +1190,7 @@
       ]
     },
     {
-      "name": "UNITS_GetRoom",
+      "name": "UnitGetRoom",
       "address": "00620bb0",
       "lines": [
         {
@@ -1200,7 +1200,7 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1361,7 +1361,7 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "SetAnimSpeedForMonster",
-        "STATSEX_GetCurrentStat"
+        "StatsGetCurrentStat"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -1415,7 +1415,7 @@
       ]
     },
     {
-      "name": "UNITS_AddRunVelocityBonus",
+      "name": "sAddRunVelocityBonus",
       "address": "00620e80",
       "lines": [
         {
@@ -1425,10 +1425,10 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "UNITS_AddRunVelocityBonus",
+        "sAddRunVelocityBonus",
         "AllocStatList",
-        "STATLIST_SetStatValue",
-        "STATLIST_AttachStatListToUnit"
+        "SetStatValue",
+        "AttachStatListToUnit"
       ],
       "usedTypes": [
         "D2CharStatsTxt",
@@ -1465,7 +1465,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ANIMDATA_GetAnimDataForUnit"
+        "AnimDataGetAnimDataForUnit"
       ],
       "usedTypes": [
         "D2AnimDataRecordStrc",
@@ -1568,7 +1568,7 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "RefreshInventory",
-        "ROOM_LinkUnitToUpdateList"
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1586,7 +1586,7 @@
       ]
     },
     {
-      "name": "UNITS_GetInventoryRecordId",
+      "name": "GetInventoryRecordId",
       "address": "00621050",
       "lines": [
         {
@@ -1596,7 +1596,7 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "UNITS_GetInventoryRecordId",
+        "GetInventoryRecordId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1712,7 +1712,7 @@
       ]
     },
     {
-      "name": "UpdateSequenceMode",
+      "name": "sUpdateSequenceMode",
       "address": "00621210",
       "lines": [
         {
@@ -1722,8 +1722,8 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "UpdateSequenceMode",
-        "ANIM_GetSequenceFrameInfo"
+        "sUpdateSequenceMode",
+        "AnimGetSequenceFrameInfo"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1744,7 +1744,7 @@
       ]
     },
     {
-      "name": "InitializeSequence",
+      "name": "InitSequence",
       "address": "00621260",
       "lines": [
         {
@@ -1754,11 +1754,11 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "InitializeSequence",
-        "MERC_GetSequenceTxt",
+        "InitSequence",
+        "GetSequenceTxt",
         "GetCounter1",
         "GetCounter2",
-        "UpdateSequenceMode"
+        "sUpdateSequenceMode"
       ],
       "usedTypes": [
         "D2MonSeqTxt",
@@ -1864,7 +1864,7 @@
       ]
     },
     {
-      "name": "UNITS_GetBaseWalkVelocity",
+      "name": "sGetBaseWalkVelocity",
       "address": "00621360",
       "lines": [
         {
@@ -1874,7 +1874,7 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "UNITS_GetBaseWalkVelocity"
+        "sGetBaseWalkVelocity"
       ],
       "usedTypes": [
         "eD2UnitType",
@@ -1893,7 +1893,7 @@
       ]
     },
     {
-      "name": "UNITS_GetAnimFrameTime",
+      "name": "sGetAnimFrameTime",
       "address": "006213d0",
       "lines": [
         {
@@ -1903,7 +1903,7 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "UNITS_GetAnimFrameTime"
+        "sGetAnimFrameTime"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -1927,7 +1927,7 @@
       ]
     },
     {
-      "name": "UNITS_GetAnimTableEntry",
+      "name": "sGetAnimTableEntry",
       "address": "00621420",
       "lines": [
         {
@@ -1937,7 +1937,7 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "UNITS_GetAnimTableEntry"
+        "sGetAnimTableEntry"
       ],
       "usedTypes": [
         "int32_t"
@@ -1955,7 +1955,7 @@
       ]
     },
     {
-      "name": "UNITS_CanAnimModeUseVelocityModifier",
+      "name": "sCanAnimModeUseVelocityModifier",
       "address": "006214a0",
       "lines": [
         {
@@ -1965,12 +1965,12 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "UNITS_CanAnimModeUseVelocityModifier",
+        "sCanAnimModeUseVelocityModifier",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetCurrentSkill",
-        "SKILL_GetFlags"
+        "GetFlags"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2000,7 +2000,7 @@
       ]
     },
     {
-      "name": "UNITS_CanAnimModeUseAttackRate",
+      "name": "CanAnimModeUseAttackRate",
       "address": "00621580",
       "lines": [
         {
@@ -2010,13 +2010,13 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "UNITS_CanAnimModeUseAttackRate",
+        "CanAnimModeUseAttackRate",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetCurrentSkill",
         "GetSkillId",
-        "TXT_Skills_GetLine"
+        "SkillsGetLine"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2048,7 +2048,7 @@
       ]
     },
     {
-      "name": "UNITS_IsAnimModeSpeedFixed",
+      "name": "sIsAnimModeSpeedFixed",
       "address": "00621630",
       "lines": [
         {
@@ -2058,7 +2058,7 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "UNITS_IsAnimModeSpeedFixed"
+        "sIsAnimModeSpeedFixed"
       ],
       "usedTypes": [
         "eD2UnitType",
@@ -2081,7 +2081,7 @@
       ]
     },
     {
-      "name": "UNITS_IsAnimSpeedSetByCastRate",
+      "name": "sIsAnimSpeedSetByCastRate",
       "address": "006216e0",
       "lines": [
         {
@@ -2091,10 +2091,10 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "UNITS_IsAnimSpeedSetByCastRate",
+        "sIsAnimSpeedSetByCastRate",
         "GetCurrentSkill",
         "GetSkillId",
-        "TXT_Skills_GetLine"
+        "SkillsGetLine"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2121,7 +2121,7 @@
       ]
     },
     {
-      "name": "GetDiminishedStat",
+      "name": "sGetDiminishedStat",
       "address": "00621740",
       "lines": [
         {
@@ -2131,8 +2131,8 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "GetDiminishedStat",
-        "STATLIST_UnitGetStatValueUnchecked"
+        "sGetDiminishedStat",
+        "UnitGetStatValueUnchecked"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2323,8 +2323,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "MERC_GetSequenceTxt",
-        "ANIM_GetSequenceFrameInfo"
+        "GetSequenceTxt",
+        "AnimGetSequenceFrameInfo"
       ],
       "usedTypes": [
         "D2MonSeqTxt",
@@ -2587,7 +2587,7 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "UpdateDirectionAndSpeed",
-        "PATH_SetDirectionToTarget"
+        "SetDirectionToTarget"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2610,7 +2610,7 @@
       ]
     },
     {
-      "name": "StoreOwnerTypeAndGUID",
+      "name": "sStoreOwnerTypeAndGUID",
       "address": "00621c30",
       "lines": [
         {
@@ -2620,11 +2620,11 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "StoreOwnerTypeAndGUID",
+        "sStoreOwnerTypeAndGUID",
         "SetState",
         "GetStatsByState",
         "AllocStatList",
-        "STATLIST_AttachStatListToUnit",
+        "AttachStatListToUnit",
         "D2AddStatToStatsListEx"
       ],
       "usedTypes": [
@@ -2661,7 +2661,7 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "StoreOwnerInfo",
-        "StoreOwnerTypeAndGUID"
+        "sStoreOwnerTypeAndGUID"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2698,9 +2698,9 @@
         "StoreOwner",
         "SetState",
         "GetStatsByState",
-        "STATLIST_RemoveAndRecalc",
+        "RemoveAndRecalc",
         "FreeStatList",
-        "StoreOwnerTypeAndGUID"
+        "sStoreOwnerTypeAndGUID"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -2765,7 +2765,7 @@
         "GetDirectionToCoords",
         "GetXPos",
         "GetYPos",
-        "DRLGPATH_GetDirectionFromCoords"
+        "DrlgPathGetDirectionFromCoords"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2803,10 +2803,10 @@
         "SetOverlay",
         "GetStatsByFlags",
         "AllocStatList",
-        "STATLIST_AttachStatListToUnit",
-        "STATLIST_SetOverlayPending",
-        "STATLIST_SetStatValueSimple",
-        "ROOM_LinkUnitToUpdateList"
+        "AttachStatListToUnit",
+        "SetOverlayPending",
+        "SetStatValueSimple",
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -2844,7 +2844,7 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "GetBeltType",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2874,8 +2874,8 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "GetCurrentLifePercentage",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_GetMaxLifeFromUnit"
+        "StatsGetCurrentStat",
+        "GetMaxLifeFromUnit"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2901,7 +2901,7 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "IsSoftMonster",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset"
+        "MonStatsMonStats2GetFlagsByBitOffset"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -2932,7 +2932,7 @@
         "CreateBitBuffer",
         "Alloc",
         "GetPortalFlagFromLevelId",
-        "FIELDTBLS_AllocPlayerData_NoOp",
+        "FieldTblsAllocPlayerDataNoOp2",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2967,7 +2967,7 @@
         "FreePlayerData",
         "FreeQuestRecordPool",
         "Free",
-        "FIELDTBLS_FreePlayerData_STUB",
+        "FieldTblsFreePlayerData8",
         "FreeServerMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -3276,7 +3276,7 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "GetOverlayHeight",
-        "TXT_MonStats_GetMonStats2"
+        "MonStatsGetMonStats2"
       ],
       "usedTypes": [
         "D2MonStats2Txt",
@@ -3304,13 +3304,13 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "GetDefense",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "UNIT_GetUnitState",
+        "StatsGetCurrentStat",
+        "UnitGetStatValueUnchecked",
+        "StatsGetState",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
-        "TXT_Skills_GetLine",
-        "INVENTORY_GetEquippedShield",
+        "GetBaseStatValue",
+        "SkillsGetLine",
+        "GetEquippedShield",
         "D2GetSkillCalc",
         "D2ApplyPercent"
       ],
@@ -3344,7 +3344,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "STATSEX_GetCurrentStat"
+        "StatsGetCurrentStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3370,7 +3370,7 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "HasShield",
-        "MONSTER_GetComponentOverlay",
+        "MonsterGetComponentOverlay",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine"
       ],
       "usedTypes": [
@@ -3400,8 +3400,8 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "GetBlockRate",
-        "INVENTORY_GetEquippedShield",
-        "STATSEX_GetCurrentStat",
+        "GetEquippedShield",
+        "StatsGetCurrentStat",
         "HasShield"
       ],
       "usedTypes": [
@@ -3434,7 +3434,7 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "GetEquippedWeapon",
-        "INVENTORY_GetEquippedWeaponInfo"
+        "GetEquippedWeaponInfo"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3463,10 +3463,10 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "INVENTORY_GetEquippedWeaponInfo",
-        "ITEM_GetItemsTxt_nRangeAdder",
-        "TXT_MonStats_GetMonStats2",
-        "COMPOSIT_GetWeaponClassWithTransform"
+        "GetEquippedWeaponInfo",
+        "GetItemsTxtRangeAdder",
+        "MonStatsGetMonStats2",
+        "GetWeaponClassWithTransform"
       ],
       "usedTypes": [
         "D2MonStats2Txt",
@@ -3548,7 +3548,7 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "TestCollisionByCoordinates",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPos",
         "GetYPos",
         "GetUnitSizeX",
@@ -3592,7 +3592,7 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "TestCollisionWithUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetUnitSizeX",
@@ -3634,14 +3634,14 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "TestCollisionBetweenInteractingUnits",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetCollisionType",
-        "PATH_RemoveUnitCollision",
+        "RemoveUnitCollision",
         "GetUnitSizeX",
         "TestCollision",
-        "PATH_AddUnitCollision"
+        "AddUnitCollision"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -3677,7 +3677,7 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "IsInMeleeRange",
-        "TXT_MonStats_GetBaseId",
+        "MonStatsGetBaseId",
         "GetDistanceBetweenUnits",
         "GetMeleeRange",
         "TestCollisionWithUnit"
@@ -3715,8 +3715,8 @@
       "calledFunctions": [
         "IsInMovingMode",
         "GetAnimOrSeqMode",
-        "TXT_MonStats_GetBaseId",
-        "ValidateClassId",
+        "MonStatsGetBaseId",
+        "CheckClassId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3761,7 +3761,7 @@
       ]
     },
     {
-      "name": "UNITS_GetHealingCost",
+      "name": "GetHealingCost",
       "address": "00622de0",
       "lines": [
         {
@@ -3771,10 +3771,10 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "UNITS_GetHealingCost",
-        "STATLIST_GetMaxLifeFromUnit",
-        "STATLIST_GetMaxManaFromUnit",
-        "STATSEX_GetCurrentStat"
+        "GetHealingCost",
+        "GetMaxLifeFromUnit",
+        "GetMaxManaFromUnit",
+        "StatsGetCurrentStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3800,7 +3800,7 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "GetInventoryGoldLimit",
-        "STATSEX_GetCurrentStat"
+        "StatsGetCurrentStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4548,8 +4548,8 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "IsCorpseUseable",
-        "TXT_MonStats_GetMonStats2",
-        "STATES_HasUdeadFlagState"
+        "MonStatsGetMonStats2",
+        "StatesHasUdeadFlagState"
       ],
       "usedTypes": [
         "D2MonStats2Txt",
@@ -4600,7 +4600,7 @@
       ]
     },
     {
-      "name": "RemoveCollision_Vector",
+      "name": "RemoveCollisionVector",
       "address": "00623830",
       "lines": [
         {
@@ -4610,13 +4610,13 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "RemoveCollision_Vector",
+        "RemoveCollisionVector",
         "GetYPos",
         "GetXPos",
         "GetCollisionType",
         "GetUnitSizeY",
         "GetUnitSizeX",
-        "UNITS_GetRoom"
+        "UnitGetRoom"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -4634,7 +4634,7 @@
       ]
     },
     {
-      "name": "PATH_GetCurrentDirection",
+      "name": "PathGetCurrentDirection",
       "address": "006238c0",
       "lines": [
         {
@@ -4644,7 +4644,7 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "PATH_GetCurrentDirection",
+        "PathGetCurrentDirection",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -4682,15 +4682,15 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "GetWeaponBySkill",
-        "INVENTORY_GetEquippedWeaponInfo",
+        "GetEquippedWeaponInfo",
         "CanDualWield",
         "GetCurrentSkill",
         "GetSkillsTxt",
-        "SKILL_GetFlags",
-        "INVENTORY_FindWornItemByType",
-        "ITEMS_IsA",
+        "GetFlags",
+        "FindWornItemByType",
+        "ITEMSIsA",
         "CheckFlagWithMask",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled"
+        "CheckIfItemIsNotBrokenAndNotDisabled"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -4713,7 +4713,7 @@
       ]
     },
     {
-      "name": "UNITS_GetFrameBonus",
+      "name": "GetFrameBonus",
       "address": "00623b10",
       "lines": [
         {
@@ -4723,10 +4723,10 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "SKILLS_GetStateTransformGfx",
-        "UNITS_GetFrameBonus",
+        "GetStateTransformGfx",
+        "GetFrameBonus",
         "GetWeaponBySkill",
-        "ITEM_GetWeaponAnimClass",
+        "GetWeaponAnimClass",
         "CanDualWield"
       ],
       "usedTypes": [
@@ -4757,8 +4757,8 @@
       "calledFunctions": [
         "GetHitClassForPlayerOrMonster",
         "GetWeaponBySkill",
-        "ITEM_GetItemsTxt_bHitClass",
-        "TXT_MonStats_GetMonStats2"
+        "GetItemsTxtHitClass",
+        "MonStatsGetMonStats2"
       ],
       "usedTypes": [
         "D2MonStats2Txt",
@@ -4787,7 +4787,7 @@
       "calledFunctions": [
         "GetWeaponClass",
         "GetWeaponBySkill",
-        "ITEM_GetWeaponAnimClass"
+        "GetWeaponAnimClass"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4817,8 +4817,8 @@
         "CanDualWield",
         "GetWeaponBySkill",
         "GetEquipedWeapon",
-        "SEVER_ITEM_GetOwner",
-        "STATLIST_SetItemStatActive",
+        "SeverItemGetOwner",
+        "SetItemStatActive",
         "GetPrimaryWeapon"
       ],
       "usedTypes": [
@@ -4850,12 +4850,12 @@
       "calledFunctions": [
         "GetItemComponent",
         "GetBodyLocation",
-        "INVENTORY_GetItemByGridOffset",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled",
+        "GetItemByGridOffset",
+        "CheckIfItemIsNotBrokenAndNotDisabled",
         "IsTwoHanded",
         "CanDualWield",
         "GetEquipedWeapon",
-        "ITEM_GetItemsTxt_bComponent"
+        "GetItemsTxtComponent"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -4887,8 +4887,8 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "AdvanceAnimFrame",
-        "UNITS_GetFrameBonus",
-        "UpdateSequenceMode"
+        "GetFrameBonus",
+        "sUpdateSequenceMode"
       ],
       "usedTypes": [
         "D2AnimDataRecordStrc",
@@ -4915,25 +4915,25 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "UpdateAnimSpeed",
-        "SKILLS_GetStateTransformGfx",
+        "GetStateTransformGfx",
         "SetAnimData",
-        "UNITS_IsAnimSpeedSetByCastRate",
-        "GetDiminishedStat",
-        "UNIT_GetUnitState",
-        "UNITS_GetAnimFrameTime",
+        "sIsAnimSpeedSetByCastRate",
+        "sGetDiminishedStat",
+        "StatsGetState",
+        "sGetAnimFrameTime",
         "SetVelocities",
-        "UNITS_CanAnimModeUseVelocityModifier",
-        "STATSEX_GetCurrentStat",
-        "UNITS_GetBaseWalkVelocity",
-        "UNITS_CanAnimModeUseAttackRate",
+        "sCanAnimModeUseVelocityModifier",
+        "StatsGetCurrentStat",
+        "sGetBaseWalkVelocity",
+        "CanAnimModeUseAttackRate",
         "UpdateDualWieldStats",
         "CanDualWield",
-        "INVENTORY_GetItemByGridOffset",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled",
-        "ITEMS_IsA",
-        "ITEMSTATS_CheckUnitHasStateFlagIndex",
-        "SKILL_CalcAttackFrames",
-        "UNITS_IsAnimModeSpeedFixed"
+        "GetItemByGridOffset",
+        "CheckIfItemIsNotBrokenAndNotDisabled",
+        "ITEMSIsA",
+        "CheckUnitHasStateFlagIndex",
+        "CalcAttackFrames",
+        "sIsAnimModeSpeedFixed"
       ],
       "usedTypes": [
         "D2AnimDataRecordStrc",
@@ -4971,14 +4971,14 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "InitAnimMode",
-        "UNITS_GetFrameBonus",
-        "SKILLS_GetStateTransformGfx",
-        "UNITS_AddRunVelocityBonus",
+        "GetFrameBonus",
+        "GetStateTransformGfx",
+        "sAddRunVelocityBonus",
         "UpdateAnimSpeed",
-        "InitializeSequence",
-        "UNITS_IsShapeshifted",
-        "TXT_Objects_GetLine",
-        "RANDOM_RandomNumberSelector",
+        "InitSequence",
+        "UnitsIsShapeshifted",
+        "ObjectsGetLine",
+        "RandomRandomNumberSelector",
         "GetMissleById",
         "_allmul",
         "_alldiv",
@@ -5015,8 +5015,8 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "ChangeAnimMode",
-        "ROOM_LinkUnitToUpdateList",
-        "STATLIST_MarkUnitStatsChanged",
+        "RoomLinkUnitToUpdateList",
+        "MarkUnitStatsChanged",
         "InitAnimMode"
       ],
       "usedTypes": [

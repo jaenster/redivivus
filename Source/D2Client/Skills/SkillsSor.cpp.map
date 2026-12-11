@@ -59,15 +59,15 @@
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
         "Skills_CltStFunc_ApplyInfernoState",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "GFX_AddOverlayToUnit",
         "SOUND_PlaySound",
         "GetStatsByState",
         "SetSequenceFrame",
-        "STATSEX_SetStatListTimeout",
+        "SetStatListTimeout",
         "AllocStatList",
-        "STATLIST_AttachStatListToUnit",
-        "STATLIST_SetExpireFunction",
+        "AttachStatListToUnit",
+        "SetExpireFunc",
         "SetState"
       ],
       "usedTypes": [
@@ -137,12 +137,12 @@
       "calledFunctions": [
         "SKILLSSOR_CltCreateInfernoMissile",
         "GetCooordinates",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "D2GetSkillCalc",
         "memset",
         "MakeMissile",
         "SKILLSSOR_SetInfernoFrames",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "SetSequenceFrame"
       ],
       "usedTypes": [
@@ -222,8 +222,8 @@
         "GetYPos",
         "GetXPos",
         "GetDistanceSquaredXY",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
         "CanInteractWith"
       ],
       "usedTypes": [
@@ -264,7 +264,7 @@
       "calledFunctions": [
         "Skills_CltDoFunc_Nova",
         "SKILLSASS_GetCltMissileByAuraLevel",
-        "MISSILETBLS_CalculateVelocity",
+        "CalcVelocity",
         "D2GetSkillCalc",
         "SKILL_SpawnMissilesAtTarget"
       ],
@@ -305,9 +305,9 @@
         "Skills_CltDoFunc_Sor_FireWall",
         "GetCooordinates",
         "SKILL_CheckMissileCollisionAtTarget",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
+        "DrlgRoomIsRoomInTown",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -476,10 +476,10 @@
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
         "Skills_CltStFunc_CheckCasterHasRoomNotInTown",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetCooordinates",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_IsRoomInTown"
+        "DungeonFindRoomGame",
+        "DrlgRoomIsRoomInTown"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -554,14 +554,14 @@
         "SKILLSSOR_CltCreateBlazeMissile",
         "Get8FlagsFromDynamicPath",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
-        "TXT_Skills_GetLine",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
+        "GetBaseStatValue",
+        "SkillsGetLine",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "memset",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "MakeMissile"
       ],
       "usedTypes": [
@@ -643,7 +643,7 @@
         "MISSILE_GetOwnerUnit",
         "CanInteractWith",
         "GetMissleById",
-        "TXT_Skills_GetLine",
+        "SkillsGetLine",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -701,11 +701,11 @@
       "calledFunctions": [
         "Skills_CltDoFunc_Sor_RandomRadiusMissile",
         "SKILLSASS_GetCltMissileByAuraLevel",
-        "SKILLS_GetSkillByEnum",
+        "GetSkillByEnum",
         "D2GetSkillCalc",
-        "SKILL_GetParam1",
-        "SKILL_SetParam1",
-        "UNIT_GetModuloFromSeed",
+        "GetParam1",
+        "SetParam1",
+        "UnitGetModuloFromSeed",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "MISSILE_CreateFromUnitWithOffset"

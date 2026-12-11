@@ -19,7 +19,7 @@ namespace D2Common { namespace Seed {
 
 #ifndef D2_DEFINED_INLINE_0045c390
 #define D2_DEFINED_INLINE_0045c390
-__declspec(noinline) inline uint32_t __fastcall UNIT_GetModuloFromSeed(D2SeedStrc * pSeed, uint32_t nModulo) {
+__declspec(noinline) inline uint32_t __fastcall UnitGetModuloFromSeed(D2SeedStrc * pSeed, uint32_t nModulo) {
     if ((int)nModulo <= 0) {
       return 0;
     }
@@ -33,7 +33,7 @@ __declspec(noinline) inline uint32_t __fastcall UNIT_GetModuloFromSeed(D2SeedStr
 
 #ifndef D2_DEFINED_INLINE_0045c3e0
 #define D2_DEFINED_INLINE_0045c3e0
-__declspec(noinline) inline uint32_t __fastcall RANDOM_RandomNumberSelector(D2SeedStrc * pSeed, uint32_t nModulo) {
+__declspec(noinline) inline uint32_t __fastcall RandomRandomNumberSelector(D2SeedStrc * pSeed, uint32_t nModulo) {
 #ifdef D2_SEED_SELECTOR_LIMITED_ROLL
     // codegen-chosen: the forced-inline limited roll keeps a multiply in each arm, as the copy at
     // 0045c3e0 has; only the TU that copy comes from selects it, so no other TU's symbol phase moves

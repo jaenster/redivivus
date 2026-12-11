@@ -83,7 +83,7 @@
         "FindUnitFromTable",
         "SpawnMonsterAtRoomPos",
         "GetMonsterMapAi",
-        "DRLGPRESET_TransferMapAI"
+        "TransferMapAI"
       ],
       "usedTypes": [
         "D2MapAIStrc *",
@@ -115,7 +115,7 @@
         "GetQuestDataByQuestNoInternal",
         "FindUnitFromTable",
         "GetMonsterMapAi",
-        "DRLGPRESET_TransferMapAI"
+        "TransferMapAI"
       ],
       "usedTypes": [
         "D2MapAIStrc",
@@ -338,10 +338,10 @@
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
         "CompleteQuestStates",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetPlayerData",
         "GetQuestState",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState",
         "QUEST_SendQuestInfoToUnit"
@@ -385,7 +385,7 @@
         "RewardStatPoints",
         "GetPlayerData",
         "GetQuestState",
-        "STATLIST_AddUnitStat",
+        "AddUnitStat",
         "SendQuestState",
         "UnsetQuestState"
       ],
@@ -879,8 +879,8 @@
         "HasQuestItem",
         "GetPartyId",
         "ExecuteFunctionForEveryPartyMember",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber"
       ],
       "usedTypes": [

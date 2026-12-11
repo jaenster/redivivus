@@ -25,7 +25,7 @@ struct D2UnitStrc;
 struct D2NpcGreetingSoundsStrc {
     /* 0x00 */ int nGreetingSoundId; // <npc>_greeting_1 (Sounds.txt), the default pick.
     /* 0x04 */ int nInactiveSoundId; // <npc>_greeting_inactive_1, picked 1 in 2 when nMode is 0.
-    /* 0x08 */ int nTimeOfDaySoundId; // <npc>_greeting_time_1; +0/+1/+2 by DRLGENV_GetCycleIndexFromAct.
+    /* 0x08 */ int nTimeOfDaySoundId; // <npc>_greeting_time_1; +0/+1/+2 by DrlgEnvGetCycleIndexFromAct.
     /* 0x0C */ int nReturnSoundId; // <npc>_greeting_return, returned directly for nMode 2.
     /* 0x10 */ int nLastSoundId; // last chosen id, avoids an immediate repeat (written [EDI+0x10])
     /* 0x14 */ int nLastRecordingIdx; // gnRecordingIndex() when it was chosen (written [EDI+0x14])
@@ -162,7 +162,7 @@ void __fastcall SOUND_SetBackgroundSoundsActive(BOOL bActive);
 void __stdcall SOUND_ShutdownAudio_Thunk();
 // Plays a positioned (panned) sound effect using the game's channel system. Resolves the sound ID (randomizing from a group if flagged), checks for a duplicate already-playing instance, loads the sound file if needed, selects a mono/stereo/EAX channel, sets reverb and frequency, loads WAV data or opens a streaming file, and calls Play/OpenAndStreamFile. Returns the allocated channel slot on success, null on failure or if a duplicate throttle fires.
 struct D2ClientSoundChannelStrc * __fastcall SOUND_PlaySoundWithPanning(struct D2SoundChannelStrc * pMemory);
-// Returns a greeting sound id from pUnit's class-id greeting set, or 0 when the class has none. nMode 2 returns nReturnSoundId directly; otherwise picks nGreetingSoundId, or nInactiveSoundId 1 in 2 when nMode is 0, or the time-of-day id (+0/+1/+2 by DRLGENV_GetCycleIndexFromAct), retrying up to 20 times to avoid repeating nLastSoundId, and records the pick.
+// Returns a greeting sound id from pUnit's class-id greeting set, or 0 when the class has none. nMode 2 returns nReturnSoundId directly; otherwise picks nGreetingSoundId, or nInactiveSoundId 1 in 2 when nMode is 0, or the time-of-day id (+0/+1/+2 by DrlgEnvGetCycleIndexFromAct), retrying up to 20 times to avoid repeating nLastSoundId, and records the pick.
 // Provenance: 1.14d asm 004e0590; callers pass nMode 1 (004b510e greeting, 004cc04d mercenary) or the greeting mode (004b691b).
 int32_t __fastcall SOUND_SelectNpcGreetingSound(struct D2UnitStrc * pUnit, int32_t nMode);
 BOOL __stdcall SOUND_GetDialogDataInitialized();

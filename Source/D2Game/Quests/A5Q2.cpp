@@ -300,12 +300,12 @@ void __fastcall Q32_SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * 
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId == LEVEL_None) {
       return;
     }
@@ -432,12 +432,12 @@ void __fastcall Q32_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     }
 
     if (pQuestArgs->pTarget && UnitGetClass(pQuestArgs->pTarget) == 0x1b2) {
-      D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UNITS_GetRoom(pQuestArgs->pTarget), 0);
-      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pQuestArgs->pTarget);
+      D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pQuestArgs->pTarget), 0);
+      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
       if (pRoom) {
         D2RoomStrc** ppAdjacentRooms;
         int nAdjacentRooms;
-        D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, &nAdjacentRooms);
+        D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, &nAdjacentRooms);
         for (uint32_t i = 0; i < (uint32_t)nAdjacentRooms; ++i) {
           for (D2UnitStrc* pUnit = ppAdjacentRooms[i]->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
             if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && UnitGetClass(pUnit) == MonsterUnitPOW && pUnit->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Dead && pUnit->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Death && D2Common::Collision::GetCollisionDistance(pUnit, pQuestArgs->pTarget) < 15) {
@@ -848,8 +848,8 @@ void __fastcall Q32_OnBarricadeDestroyed(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       POINT sPortalCoords;
       sPortalCoords.x = pA5Q2Data->aBarricadePos[nGroupIndex].x + 12;
       sPortalCoords.y = pA5Q2Data->aBarricadePos[nGroupIndex].y;
-      D2RoomStrc* pPortalRoom = D2Common::Units::UNITS_GetRoom(pBarricadeUnit);
-      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      D2RoomStrc* pPortalRoom = D2Common::Units::UnitGetRoom(pBarricadeUnit);
+      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       bool bPrisonerFound = false;
       if (!pRoom) {
         return;
@@ -857,7 +857,7 @@ void __fastcall Q32_OnBarricadeDestroyed(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
       D2RoomStrc** ppAdjacentRooms;
       uint32_t nRoomCount;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
       for (uint32_t nRoom = 0; nRoom < nRoomCount; ++nRoom) {
         D2UnitStrc* pPrisoner = ppAdjacentRooms[nRoom]->pUnitList;
         while (pPrisoner) {
@@ -869,7 +869,7 @@ void __fastcall Q32_OnBarricadeDestroyed(::SGAMEDATA * pGame, D2UnitStrc * pUnit
         }
 
         if (pPrisoner) {
-          pPortalRoom = D2Common::Units::UNITS_GetRoom(pPrisoner);
+          pPortalRoom = D2Common::Units::UnitGetRoom(pPrisoner);
           D2Common::Units::GetCoords(pPrisoner, &sPortalCoords);
           sPortalCoords.x += 2;
           bPrisonerFound = true;
@@ -881,7 +881,7 @@ void __fastcall Q32_OnBarricadeDestroyed(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       }
 
       pA5Q2Data->abBarricadeGroupComplete[nGroupIndex] = 1;
-      pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pPortalRoom, sPortalCoords.x, sPortalCoords.y);
+      pRoom = D2Common::Collision::DungeonFindRoomGame(pPortalRoom, sPortalCoords.x, sPortalCoords.y);
       D2UnitStrc* pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x, sPortalCoords.y, pQuestData->pGame, pRoom, 1, 1, 0);
       if (!pPortal) {
         pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sPortalCoords.x - 2, sPortalCoords.y, pQuestData->pGame, pRoom, 1, 1, 0);
@@ -900,7 +900,7 @@ void __fastcall Q32_OnBarricadeDestroyed(::SGAMEDATA * pGame, D2UnitStrc * pUnit
         pA5Q2Data->abBarricadePortalSpawned[nGroupIndex] = 1;
         pA5Q2Data->anBarricadePortalGUID[nGroupIndex] = D2Common::Units::GetGUIDInline(pPortal);
         GAME::Event::SetEvent(pQuestData->pGame, pPortal, 7, pQuestData->pGame->dwGameFrame + 25, 0, 0);
-        D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UNITS_GetRoom(pPortal), 0);
+        D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pPortal), 0);
       }
 
       D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);

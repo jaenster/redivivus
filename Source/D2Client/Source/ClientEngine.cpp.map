@@ -16,7 +16,7 @@
       "calledFunctions": [
         "CLIENT_QuestEvent_CairnStonesPortal",
         "GetPlayerUnit_Net",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -42,8 +42,8 @@
         "DenOfEvilSpecific",
         "GetPlayerUnit_Net",
         "memset",
-        "DRLGROOM_GetRoomCoordinates",
-        "CheckCollision_BlockPlayerMissile",
+        "DrlgRoomGetRoomCoordinates",
+        "CheckCollisionBlockPlayerMissile",
         "MakeMissile"
       ],
       "usedTypes": [
@@ -91,8 +91,8 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "ClientLight_ApplyDenOfEvilLighting",
-        "DRLGROOM_GetRoomFromAct",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetRoomFromAct",
+        "DrlgRoomGetLevelIdFromRoom",
         "DenOfEvilSpecific"
       ],
       "usedTypes": [
@@ -114,7 +114,7 @@
       "calledFunctions": [
         "CLIENT_QuestEvent_PlaceHoradricStaff",
         "GetPlayerUnit_Net",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "WALL2_ScheduleSoundSequence",
         "GetXPosFromDynamicPathUnit",
@@ -147,7 +147,7 @@
       "calledFunctions": [
         "CLIENT_QuestEvent_RestoreTaintedSun",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "GetYPos",
         "GetXPos",
@@ -174,8 +174,8 @@
       "calledFunctions": [
         "CLIENT_QuestEvent_DiabloSpawnInChaosSanctuary",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "CastAttack",
@@ -202,7 +202,7 @@
       "calledFunctions": [
         "CLIENT_QuestEvent_HoradricForge",
         "GetPlayerUnit_Net",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "WALL2_ScheduleSoundSequence",
         "SOUND_PlaySound",
@@ -281,7 +281,7 @@
       "calledFunctions": [
         "CLIENT_QuestEvent_FreeAnyaFromIce",
         "GetPlayerUnit_Net",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
@@ -309,7 +309,7 @@
       "calledFunctions": [
         "CLIENT_QuestEvent_NihlathakTransformation",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -349,7 +349,7 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "CLIENT_SpawnAncientDeathMissile",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "memset",
         "GetXPos",
@@ -439,7 +439,7 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "CLIENT_SpawnTowerMistEffect",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "GetXPos",
         "GetYPos",
@@ -475,7 +475,7 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "CLIENT_SpawnOrbMistEffect",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "GetXPos",
         "GetYPos",
@@ -710,7 +710,7 @@
       "calledFunctions": [
         "CLIENT_BossDeath_Baal",
         "GetPlayerUnit_Net",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "GetYPos",
         "GetXPos",
@@ -785,7 +785,7 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "ROOM_GetLevelLightColor",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "CLIENT_GetDenOfEvilLightIntensity"
       ],
       "usedTypes": [
@@ -827,7 +827,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "DenOfEvilSpecific"
       ],
       "usedTypes": [
@@ -872,7 +872,7 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "CLIENT_CheckWorldstoneShake",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetPlayerUnit_Net",
         "MakeMissileAtSkillTarget"
       ],
@@ -943,7 +943,7 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "CLIENT_SpawnWorldstoneShakeParticle",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "FindUnitInNeighboredRooms",
         "AllocParticle",
         "SetPosVectorShifted",
@@ -1016,8 +1016,8 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "ROOM_FindSpawnPositionForMonster",
-        "DRLGROOM_GetRoomCoordinates",
-        "CheckCollision_BlockAll_Width",
+        "DrlgRoomGetRoomCoordinates",
+        "CheckCollisionBlockAllWidth",
         "CreateMissileOrMonster"
       ],
       "usedTypes": [
@@ -1057,10 +1057,10 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "CLIENT_SpawnMonstersAroundUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetCoords",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "CheckCollision_BlockAll_Width",
+        "DungeonFindRoomGame",
+        "CheckCollisionBlockAllWidth",
         "CreateMissileOrMonster"
       ],
       "usedTypes": [
@@ -1100,9 +1100,9 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "DRLGROOM_SpawnRandomMonsters",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_Levels_GetLine",
-        "RANDOM_RandomNumberSelector",
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelsGetLine",
+        "RandomRandomNumberSelector",
         "ROOM_FindSpawnPositionForMonster"
       ],
       "usedTypes": [
@@ -1133,8 +1133,8 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "CLIENT_ForEachUnitInAdjacentRooms",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetAdjacentRoomsList"
+        "UnitGetRoom",
+        "DrlgRoomGetAdjacentRoomsList"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1219,7 +1219,7 @@
         "CLIENT_FindNearbyCorpseCallback",
         "GetCollisionDistance",
         "GetPlayerUnit_UI",
-        "UNIT_GetModuloFromSeed"
+        "UnitGetModuloFromSeed"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1388,8 +1388,8 @@
         "GetXPos",
         "GetYPos",
         "GetCollisionType",
-        "UNITS_GetRoom",
-        "CheckCollision_BlockAll_Width",
+        "UnitGetRoom",
+        "CheckCollisionBlockAllWidth",
         "GetPathType",
         "GetMaxDistance",
         "MonsterMessage"
@@ -1657,7 +1657,7 @@
       "calledFunctions": [
         "MONSTER_FindAndChaseNearestEnemy",
         "CLIENT_ForEachUnitInAdjacentRooms",
-        "PATH_ChangeCollisionType",
+        "ChangeCollisionType",
         "MONSTER_TryMoveTowardTarget",
         "CLIENT_SendMonsterMoveToRandomNearbyPosMessage",
         "GetMonsterAi"
@@ -1802,7 +1802,7 @@
         "MONSTER_TryMoveTowardTarget",
         "CLIENT_ForEachUnitInAdjacentRooms",
         "MONSTER_GetAiDataPtr",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "CLIENT_SendMonsterMoveToRandomNearbyPosMessage",
         "GetMonsterAi",
         "CLIENT_SendMonsterWanderMessage",
@@ -1846,7 +1846,7 @@
         "CLIENT_CheckIfUnitPositionsMatch",
         "CLIENT_SendMonsterAttackMessage",
         "MONSTER_TryMoveTowardTarget",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "GetMonsterAi",
         "CLIENT_SendMonsterWanderMessage",
         "CLIENT_SendMonsterMoveToRandomNearbyPosMessage"
@@ -1886,14 +1886,14 @@
         "CLIENT_MonsterSeekCorpse",
         "GetYPos",
         "GetXPos",
-        "UNITS_GetRoom",
-        "CheckCollision_BlockPlayerMissile",
+        "UnitGetRoom",
+        "CheckCollisionBlockPlayerMissile",
         "CLIENT_SendMonsterAttackMessage",
         "CLIENT_ForEachUnitInAdjacentRooms",
-        "PATH_ChangeCollisionType",
+        "ChangeCollisionType",
         "MONSTER_TryMoveTowardTarget",
         "CLIENT_SendMonsterMoveToRandomNearbyPosMessage",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "GetMonsterAi"
       ],
       "usedTypes": [
@@ -2025,7 +2025,7 @@
         "GetPlayerUnit_UI",
         "CLIENT_SendMonsterWanderMessage",
         "CLIENT_SetMonsterAiTimer",
-        "TXT_MonStats_GetFlagsByBitOffset",
+        "MonStatsGetFlagsByBitOffset",
         "MONSTER_ProcessPathCallback",
         "CLIENT_MonsterSeekCorpse",
         "MONSTER_FindAndChaseNearestEnemy",
@@ -2085,7 +2085,7 @@
       "calledFunctions": [
         "CLIENT_GetEffectiveUnitType",
         "GetAnimOrSeqMode",
-        "SKILLS_GetStateTransformGfx"
+        "GetStateTransformGfx"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2113,7 +2113,7 @@
       "calledFunctions": [
         "CLIENT_GetEffectiveAnimMode",
         "GetAnimOrSeqMode",
-        "SKILLS_GetStateTransformGfx"
+        "GetStateTransformGfx"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2141,7 +2141,7 @@
       "calledFunctions": [
         "CLIENT_GetEffectiveClassId",
         "GetAnimOrSeqMode",
-        "SKILLS_GetStateTransformGfx"
+        "GetStateTransformGfx"
       ],
       "usedTypes": [
         "D2UnitStrc",

@@ -670,7 +670,7 @@
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
         "SendLeaveGame",
-        "MISC_GetIgnorelist",
+        "GetIgnorelist",
         "SIDSend"
       ],
       "usedTypes": [

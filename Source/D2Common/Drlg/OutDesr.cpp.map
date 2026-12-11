@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Drlg/OutDesr.cpp",
   "functions": [
     {
-      "name": "PlacePresetVariants",
+      "name": "sPlacePresetVariants",
       "address": "0067f470",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Common::Drlg::OutDesr",
       "calledFunctions": [
-        "PlacePresetVariants",
-        "TXT_LvlPrest_GetLine",
+        "sPlacePresetVariants",
+        "LvlPrestGetLine",
         "SpawnOutdoorLevelPreset"
       ],
       "usedTypes": [
@@ -45,7 +45,7 @@
       ]
     },
     {
-      "name": "DRLGOUTPLACE_PlaceAct2CanyonExitPresets",
+      "name": "PlaceAct2CanyonExitPresets",
       "address": "0067f560",
       "lines": [
         {
@@ -55,7 +55,7 @@
       ],
       "namespace": "D2Common::Drlg::OutDesr",
       "calledFunctions": [
-        "DRLGOUTPLACE_PlaceAct2CanyonExitPresets",
+        "PlaceAct2CanyonExitPresets",
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "PlaceCliffs",
+      "name": "sPlaceCliffs",
       "address": "0067f5c0",
       "lines": [
         {
@@ -82,7 +82,7 @@
       ],
       "namespace": "D2Common::Drlg::OutDesr",
       "calledFunctions": [
-        "PlaceCliffs",
+        "sPlaceCliffs",
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
@@ -99,7 +99,7 @@
       ]
     },
     {
-      "name": "AddAct124SecondaryBorderSubId213",
+      "name": "sAddAct124SecondaryBorderSubId213",
       "address": "0067f630",
       "lines": [
         {
@@ -109,7 +109,7 @@
       ],
       "namespace": "D2Common::Drlg::OutDesr",
       "calledFunctions": [
-        "AddAct124SecondaryBorderSubId213",
+        "sAddAct124SecondaryBorderSubId213",
         "AddAct124SecondaryBorder"
       ],
       "usedTypes": [
@@ -153,7 +153,7 @@
       ]
     },
     {
-      "name": "PlaceFillsInRockyWaste",
+      "name": "sPlaceFillsInRockyWaste",
       "address": "0067f6f0",
       "lines": [
         {
@@ -163,8 +163,8 @@
       ],
       "namespace": "D2Common::Drlg::OutDesr",
       "calledFunctions": [
-        "PlaceFillsInRockyWaste",
-        "PlacePresetVariants"
+        "sPlaceFillsInRockyWaste",
+        "sPlacePresetVariants"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -179,7 +179,7 @@
       ]
     },
     {
-      "name": "PlaceFillsInDryHills",
+      "name": "sPlaceFillsInDryHills",
       "address": "0067f740",
       "lines": [
         {
@@ -189,8 +189,8 @@
       ],
       "namespace": "D2Common::Drlg::OutDesr",
       "calledFunctions": [
-        "PlaceFillsInDryHills",
-        "PlacePresetVariants"
+        "sPlaceFillsInDryHills",
+        "sPlacePresetVariants"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -205,7 +205,7 @@
       ]
     },
     {
-      "name": "DRLGOUTPLACE_PlaceAct2DesertVariants",
+      "name": "sPlaceAct2DesertVariants",
       "address": "0067f7a0",
       "lines": [
         {
@@ -215,8 +215,8 @@
       ],
       "namespace": "D2Common::Drlg::OutDesr",
       "calledFunctions": [
-        "DRLGOUTPLACE_PlaceAct2DesertVariants",
-        "PlacePresetVariants"
+        "sPlaceAct2DesertVariants",
+        "sPlacePresetVariants"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -231,7 +231,7 @@
       ]
     },
     {
-      "name": "PlaceFillsInFarOasis",
+      "name": "sPlaceFillsInFarOasis",
       "address": "0067f7d0",
       "lines": [
         {
@@ -241,8 +241,8 @@
       ],
       "namespace": "D2Common::Drlg::OutDesr",
       "calledFunctions": [
-        "PlaceFillsInFarOasis",
-        "PlacePresetVariants"
+        "sPlaceFillsInFarOasis",
+        "sPlacePresetVariants"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -257,7 +257,7 @@
       ]
     },
     {
-      "name": "PlaceRuinsInLostCity",
+      "name": "sPlaceRuinsInLostCity",
       "address": "0067f830",
       "lines": [
         {
@@ -267,8 +267,8 @@
       ],
       "namespace": "D2Common::Drlg::OutDesr",
       "calledFunctions": [
-        "PlaceRuinsInLostCity",
-        "PlacePresetVariants"
+        "sPlaceRuinsInLostCity",
+        "sPlacePresetVariants"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -283,7 +283,7 @@
       ]
     },
     {
-      "name": "PlaceFillsInLostCity",
+      "name": "sPlaceFillsInLostCity",
       "address": "0067f870",
       "lines": [
         {
@@ -293,8 +293,8 @@
       ],
       "namespace": "D2Common::Drlg::OutDesr",
       "calledFunctions": [
-        "PlaceFillsInLostCity",
-        "PlacePresetVariants"
+        "sPlaceFillsInLostCity",
+        "sPlacePresetVariants"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -309,7 +309,7 @@
       ]
     },
     {
-      "name": "PlaceTombEntriesInCanyon",
+      "name": "sPlaceTombEntriesInCanyon",
       "address": "0067f8d0",
       "lines": [
         {
@@ -319,7 +319,7 @@
       ],
       "namespace": "D2Common::Drlg::OutDesr",
       "calledFunctions": [
-        "PlaceTombEntriesInCanyon",
+        "sPlaceTombEntriesInCanyon",
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
@@ -335,7 +335,7 @@
       ]
     },
     {
-      "name": "PlaceFillsInCanyon",
+      "name": "sPlaceFillsInCanyon",
       "address": "0067f920",
       "lines": [
         {
@@ -345,8 +345,8 @@
       ],
       "namespace": "D2Common::Drlg::OutDesr",
       "calledFunctions": [
-        "PlaceFillsInCanyon",
-        "PlacePresetVariants"
+        "sPlaceFillsInCanyon",
+        "sPlacePresetVariants"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -374,20 +374,20 @@
         "InitAct2OutdoorLevel",
         "SetOutGridLinkFlags",
         "PlaceAct1245OutdoorBorders",
-        "DRLGOUTPLACE_PlaceAct2CanyonExitPresets",
-        "AddAct124SecondaryBorderSubId213",
+        "PlaceAct2CanyonExitPresets",
+        "sAddAct124SecondaryBorderSubId213",
         "AddExits",
         "SpawnAct12Shrines",
-        "PlaceFillsInRockyWaste",
-        "PlaceCliffs",
+        "sPlaceFillsInRockyWaste",
+        "sPlaceCliffs",
         "SpawnAct12Waypoint",
-        "PlaceFillsInDryHills",
-        "PlacePresetVariants",
-        "PlaceFillsInFarOasis",
-        "PlaceRuinsInLostCity",
-        "PlaceFillsInLostCity",
-        "PlaceTombEntriesInCanyon",
-        "PlaceFillsInCanyon",
+        "sPlaceFillsInDryHills",
+        "sPlacePresetVariants",
+        "sPlaceFillsInFarOasis",
+        "sPlaceRuinsInLostCity",
+        "sPlaceFillsInLostCity",
+        "sPlaceTombEntriesInCanyon",
+        "sPlaceFillsInCanyon",
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [

@@ -104,7 +104,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "MONSTERAI_FindNearestUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "ForEach"
       ],
       "usedTypes": [
@@ -439,7 +439,7 @@
         "WalkRandomOffset",
         "GetXPos",
         "GetYPos",
-        "RANDOM_RandomNumberSelector"
+        "RandomRandomNumberSelector"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -483,7 +483,7 @@
         "sprintf",
         "Free",
         "Alloc",
-        "ROOM_LinkUnitToUpdateList",
+        "RoomLinkUnitToUpdateList",
         "GetExpireFrame",
         "SetEvent"
       ],
@@ -807,11 +807,11 @@
         "MONSTERAI_IsMonsterAttacking",
         "GetSomeMonsterStatFlag",
         "WalkRandomOffset",
-        "PATH_GetUnitCollisionPattern",
+        "GetUnitCollisionPattern",
         "GetYPos",
         "GetXPos",
-        "UNITS_GetRoom",
-        "CheckCollision_BlockPlayer_Type",
+        "UnitGetRoom",
+        "CheckCollisionBlockPlayerType",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -860,11 +860,11 @@
       "calledFunctions": [
         "MONSTERAI_GetTarget_Hidden",
         "MONSTERAI_FindBestTarget",
-        "PATH_GetUnitCollisionPattern",
+        "GetUnitCollisionPattern",
         "GetYPos",
         "GetXPos",
-        "UNITS_GetRoom",
-        "CheckCollision_BlockPlayer_Type",
+        "UnitGetRoom",
+        "CheckCollisionBlockPlayerType",
         "GetSomeMonsterStatFlag",
         "WalkRandomOffset",
         "EVENT_RemoveUnitTimersByType",
@@ -977,7 +977,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "StartMonsterMove",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "ResetEngagedCombatAndStats",
         "SetStepNum",
         "MONMODE_InitModeChange",
@@ -1281,7 +1281,7 @@
       "calledFunctions": [
         "MONSTERAI_ExecuteLifecycleTransition",
         "MONSTERAI_CommandMoveToCoords",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "ResetEngagedCombatAndStats",
         "SetStepNum",
         "MONMODE_InitModeChange"
@@ -1369,7 +1369,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "MONSTERAI_CommandMoveToCoordsRetry",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "ResetEngagedCombatAndStats",
         "SetStepNum",
         "MONMODE_InitModeChange",
@@ -1685,7 +1685,7 @@
         "MONSTERAI_CommandWalkRandomOffset",
         "GetXPos",
         "GetYPos",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "SetStepNum",
         "MONMODE_InitModeChange"
       ],
@@ -1733,7 +1733,7 @@
         "WalkRandomOffsetAroundUnit",
         "GetXPos",
         "GetYPos",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "SetStepNum",
         "MONMODE_InitModeChange",
         "MONSTERAI_ExecuteLifecycleTransition",
@@ -1783,8 +1783,8 @@
         "AI_BloodRaven_MoveRandomNearTarget",
         "GetXPos",
         "GetYPos",
-        "RANDOM_RandomNumberSelector",
-        "UNIT_GetUnitState",
+        "RandomRandomNumberSelector",
+        "StatsGetState",
         "ResetEngagedCombatAndStats",
         "SetStepNum",
         "MONMODE_InitModeChange"

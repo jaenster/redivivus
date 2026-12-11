@@ -464,7 +464,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         return;
     }
     // npc.txt drives every shop price. CalculateTransactionCost falls through to a Fog assert
-    // when TXT_npc_GetLine returns null, so the size and the .npc column are what to look at.
+    // when NpcGetLine returns null, so the size and the .npc column are what to look at.
     if (!strncmp(line, "npctbl", 6)) {
         static char ntOut[2048];
         int u = wsprintfA(ntOut, "{\"size\":%d,\"ptr\":\"0x%p\",\"npc\":[",
@@ -476,7 +476,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                 u += wsprintfA(ntOut + u, "%s%d", n++ ? "," : "", (int)D2Common::ITEMS::Items::sgptDataTable->pTxtNpc[i].npc);
         }
         u += wsprintfA(ntOut + u, "],\"lookup178\":\"0x%p\"}",
-            (void*)(uintptr_t)D2Common::DATATBLS::MonsterTbls::TXT_npc_GetLine(178));
+            (void*)(uintptr_t)D2Common::DATATBLS::MonsterTbls::NpcGetLine(178));
         lstrcpynA(reply, ntOut, replyMax);
         return;
     }
@@ -768,7 +768,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     if (!strncmp(line, "roomunits", 9)) {
         static char ro[1024];
         D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnit_UI();
-        D2RoomStrc* pRoom = pPl ? D2Common::Units::UNITS_GetRoom(pPl) : nullptr;
+        D2RoomStrc* pRoom = pPl ? D2Common::Units::UnitGetRoom(pPl) : nullptr;
         if (!pRoom) { lstrcpynA(reply, "{\"err\":\"no room\"}", replyMax); return; }
         int nTotal = 0, nBad = 0, nRooms = 0;
         int aMax[8] = { 0 };
@@ -879,8 +879,8 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         static char on[512];
         int a = 409, b = 408;
         sscanf(line, "objname %d %d", &a, &b);
-        D2ObjectsTxt* pA = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(a);
-        D2ObjectsTxt* pB = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(b);
+        D2ObjectsTxt* pA = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(a);
+        D2ObjectsTxt* pB = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(b);
         wsprintfA(on,
             "{\"%d\":{\"tok\":\"%c%c\",\"draw\":%d,\"pieces\":%d,\"mode0\":%d,"
             "\"frameCnt\":\"%d %d %d %d %d %d %d %d\"},"
@@ -902,7 +902,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     if (!strncmp(line, "levelrooms", 10)) {
         static char lr[1024];
         D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnit_UI();
-        D2RoomStrc* pRoom = pPl ? D2Common::Units::UNITS_GetRoom(pPl) : nullptr;
+        D2RoomStrc* pRoom = pPl ? D2Common::Units::UnitGetRoom(pPl) : nullptr;
         if (!pRoom) { lstrcpynA(reply, "{\"err\":\"no room\"}", replyMax); return; }
         D2GameViewStrc* pGV = D2Client::GAME::Game::D2GameView;
         int L = pGV ? pGV->nCenterX : 0, T = pGV ? pGV->nCenterY : 0;
@@ -976,7 +976,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                     if (tt >= 0 && tt < 24) aT[tt]++;
                 }
             int mm[4] = { 0, 0, 0, 0 };
-            D2Common::DUNGEON::Dungeon::DRLGROOM_GetMinimapRect(pR, mm);
+            D2Common::DUNGEON::Dungeon::DrlgRoomGetMinimapRect(pR, mm);
             if (mm[0] <= R && mm[1] <= B + 400 && L - 200 <= mm[2] && T <= mm[3]) {
                 nPass++; nTilesPass += nW;
             }
@@ -1008,7 +1008,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     if (!strncmp(line, "roomtiles", 9)) {
         static char rt[6144];
         D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnit_UI();
-        D2RoomStrc* pRoom = pPl ? D2Common::Units::UNITS_GetRoom(pPl) : nullptr;
+        D2RoomStrc* pRoom = pPl ? D2Common::Units::UnitGetRoom(pPl) : nullptr;
         if (!pRoom) { lstrcpynA(reply, "{\"err\":\"no room\"}", replyMax); return; }
         int aType[24] = { 0 }, aNeg[24] = { 0 }, aOn[24] = { 0 }, aNoLayer[24] = { 0 }, nRooms = 0, nTiles = 0, nOther = 0;
         // nScreenX/Y on a tile are ABSOLUTE iso coords; subtract the camera origin to get
@@ -1073,7 +1073,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                         aRejY[t]++;
                     } else {
                         int32_t ix = 0, iy = 0;
-                        D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv160(rawX, rawY, &ix, &iy);
+                        D2Common::Drlg::Transform::OrthToIsoCoordsDiv160(rawX, rawY, &ix, &iy);
                         if (!D2Client::GAME::Wall2::WALL2_IsInDrawGrid_Extern(ix, iy - 1, pAllocB))
                             aRejG[t]++;
                         else
@@ -1406,16 +1406,16 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         int nCodeR = 0, nCodeL = 0;
         int bUsableR = pRight ? (int)D2Client::UNIT::Player::PLAYER_CheckSkillUsability_Extern(&nCodeR, pPl, &pRight) : -1;
         int bUsableL = pLeft  ? (int)D2Client::UNIT::Player::PLAYER_CheckSkillUsability_Extern(&nCodeL, pPl, &pLeft)  : -1;
-        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pPl);
+        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPl);
         wsprintfA(whyOut,
             "{\"life\":%d,\"mana\":%d,\"maxmana\":%d,\"intown\":%d,"
             "\"right\":{\"usable\":%d,\"code\":%d,\"can\":%d},"
             "\"left\":{\"usable\":%d,\"code\":%d,\"can\":%d},"
             "\"mouse\":[%d,%d],\"panelY\":%d}",
-            (int)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPl, UNITSTAT_hitpoints, 0) >> 8,
-            (int)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPl, UNITSTAT_mana, 0) >> 8,
-            (int)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPl, UNITSTAT_maxmana, 0) >> 8,
-            (int)D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom),
+            (int)D2Common::Stats::StatsEx::StatsGetCurrentStat(pPl, UNITSTAT_hitpoints, 0) >> 8,
+            (int)D2Common::Stats::StatsEx::StatsGetCurrentStat(pPl, UNITSTAT_mana, 0) >> 8,
+            (int)D2Common::Stats::StatsEx::StatsGetCurrentStat(pPl, UNITSTAT_maxmana, 0) >> 8,
+            (int)D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom),
             bUsableR, nCodeR,
             pRight ? (int)D2Client::UNIT::PlrSkills::PLRSKILLS_CanUseSkillCheck(pPl, pRight) : -1,
             bUsableL, nCodeL,
@@ -1467,31 +1467,31 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         if (!pPl) { lstrcpynA(reply, "{\"err\":\"no player\"}", replyMax); return; }
         char szCof[16]; memset(szCof, 0, sizeof(szCof));
         int32_t nWc = 0;
-        D2Common::COMPOSIT::Composit::COMPOSIT_BuildCofPath(
+        D2Common::COMPOSIT::Composit::BuildCofPath(
             pPl, (uint32_t)pPl->nClassId, (uint32_t)nMode, 0, pPl->pInventory,
             szCof, &nWc, 0, 1);
         int32_t nScratch = 0;
-        uint32_t nRes = D2Common::COMPOSIT::Composit::COMPOSIT_ResolveWeaponClass(
+        uint32_t nRes = D2Common::COMPOSIT::Composit::ResolveWeaponClass(
             pPl, 0, pPl->nClassId, nMode, pPl->pInventory, &nScratch);
         int u = wsprintfA(cnOut, "{\"mode\":%d,\"cls\":%d,\"inv\":\"%p\",\"cof\":\"",
                           nMode, (int)pPl->nClassId, (void*)pPl->pInventory);
         for (int i = 0; i < 12 && szCof[i]; i++)
             u += wsprintfA(cnOut + u, "%02X", (unsigned char)szCof[i]);
         D2UnitStrc* pRight = pPl->pInventory
-            ? D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pPl->pInventory, 4) : nullptr;
+            ? D2Common::INVENTORY::Inventory::GetItemByGridOffset(pPl->pInventory, 4) : nullptr;
         D2UnitStrc* pLeft = pPl->pInventory
-            ? D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pPl->pInventory, 5) : nullptr;
+            ? D2Common::INVENTORY::Inventory::GetItemByGridOffset(pPl->pInventory, 5) : nullptr;
         wsprintfA(cnOut + u, "\",\"wc\":\"%08X\",\"resolve\":\"%08X\",\"scratch\":\"%08X\","
                   "\"r\":\"%p\",\"rcomp\":%d,\"rwcl\":\"%08X\",\"rwcl2h\":\"%08X\","
                   "\"l\":\"%p\",\"lcomp\":%d,\"hand\":%d}",
                   (unsigned)nWc, (unsigned)nRes, (unsigned)nScratch,
                   (void*)pRight,
-                  pRight ? (int)D2Common::ITEMS::Items::ITEM_GetItemsTxt_bComponent(pRight) : -1,
-                  pRight ? (unsigned)D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwWClass(pRight) : 0,
-                  pRight ? (unsigned)D2Common::ITEMS::Items::ITEM_GetItemsTxt_dw2HandedWClass(pRight) : 0,
+                  pRight ? (int)D2Common::ITEMS::Items::GetItemsTxtComponent(pRight) : -1,
+                  pRight ? (unsigned)D2Common::ITEMS::Items::GetItemsTxtWClass(pRight) : 0,
+                  pRight ? (unsigned)D2Common::ITEMS::Items::GetItemsTxtDw2HandedWClass(pRight) : 0,
                   (void*)pLeft,
-                  pLeft ? (int)D2Common::ITEMS::Items::ITEM_GetItemsTxt_bComponent(pLeft) : -1,
-                  pPl->pInventory ? (int)D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pPl, pPl->pInventory) : -1);
+                  pLeft ? (int)D2Common::ITEMS::Items::GetItemsTxtComponent(pLeft) : -1,
+                  pPl->pInventory ? (int)D2Common::INVENTORY::Inventory::GetWeaponHandedness(pPl, pPl->pInventory) : -1);
         lstrcpynA(reply, cnOut, replyMax);
         return;
     }
@@ -1513,11 +1513,11 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             "\"left\":{\"id\":%d,\"canuse\":%d,\"skillmode\":%d,\"txt\":%d}}",
             (void*)pSrv, (int)pSrv->eAnimMode.ePlayerMode,
             pR ? (int)D2Common::Skills::GetSkillId(pR, "", 0) : -1,
-            pR ? (int)D2Common::Skills::SKILLS_CanUseSkill(pSrv, pR) : -1,
+            pR ? (int)D2Common::Skills::CanUseSkill(pSrv, pR) : -1,
             pR ? (int)D2Common::Skills::GetSkillMode(pSrv, pR) : -1,
             pR ? (D2Common::Skills::GetSkillsTxt(pR) ? 1 : 0) : -1,
             pL ? (int)D2Common::Skills::GetSkillId(pL, "", 0) : -1,
-            pL ? (int)D2Common::Skills::SKILLS_CanUseSkill(pSrv, pL) : -1,
+            pL ? (int)D2Common::Skills::CanUseSkill(pSrv, pL) : -1,
             pL ? (int)D2Common::Skills::GetSkillMode(pSrv, pL) : -1,
             pL ? (D2Common::Skills::GetSkillsTxt(pL) ? 1 : 0) : -1);
         lstrcpynA(reply, svOut, replyMax);
@@ -2443,13 +2443,13 @@ static int UnitsReply(char* out, int outMax, int nWantType) {
                 if (pUnit->eUnitType == UNIT_OBJECT)
                     bShrine = D2Common::Units::IsShrine(pUnit) ? 1 : 0;
                 if (pUnit->eUnitType == UNIT_ITEM)
-                    nPage = (int)D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pUnit);
+                    nPage = (int)D2Common::ITEMS::Items::GetContainingInventoryPage(pUnit);
                 if (pUnit->eUnitType == UNIT_MONSTER && D2Common::ITEMS::Items::sgptDataTable &&
                     pUnit->nClassId >= 0 && pUnit->nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
                     const D2MonStatsTxt* pRow = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[pUnit->nClassId];
                     bNpc = pRow->npc; bInteract = pRow->interact; bInTown = pRow->inTown;
                     const D2MonStats2Txt* p2 =
-                        D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
+                        D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(pUnit->nClassId);
                     if (p2) { bIsAtt = p2->isAtt; bIsSel = p2->isSel; }
                     const uint16_t* pwsz = D2Lang::StrTable::strtable::GetLocaleString(pRow->NameStr);
                     if (pwsz) { int k = 0; for (; k < 32 && pwsz[k]; k++) szName[k] = (char)(pwsz[k] & 0x7f); szName[k] = 0; }
@@ -2459,7 +2459,7 @@ static int UnitsReply(char* out, int outMax, int nWantType) {
                     "\"npc\":%d,\"intr\":%d,\"town\":%d,\"uf\":\"0x%X\",\"isatt\":%d,\"issel\":%d,\"page\":%d,\"shrine\":%d,\"name\":\"%s\"}",
                     nFound ? "," : "", nTable, (int)pUnit->eUnitType, (int)pUnit->nClassId,
                     (int)pUnit->nUnitGUID, nX, nY, (void*)pUnit,
-                    D2Common::Units::UNITS_GetRoom(pUnit) ? 1 : 0, bNpc, bInteract, bInTown,
+                    D2Common::Units::UnitGetRoom(pUnit) ? 1 : 0, bNpc, bInteract, bInTown,
                     (unsigned)pUnit->eUnitFlags, bIsAtt, bIsSel, nPage, bShrine, szName);
                 nFound++;
             }
@@ -2612,8 +2612,8 @@ extern "C" void D2CONTROL_Pump(void) {
     int nPlayerLevelId = -1, nPlayerAct = -1;
     if (D2Client::UNIT::CUnit::pPlayerUnit) {
         nPlayerAct = (int)D2Client::UNIT::CUnit::pPlayerUnit->nAct;
-        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(D2Client::UNIT::CUnit::pPlayerUnit);
-        if (pRoom) nPlayerLevelId = (int)D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(D2Client::UNIT::CUnit::pPlayerUnit);
+        if (pRoom) nPlayerLevelId = (int)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     }
 
     // Publish a snapshot. pPlayerUnit going non-null is the signal that a character is
@@ -2718,9 +2718,9 @@ extern "C" void D2CONTROL_Pump(void) {
             D2Client::UI::npcmenu::gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
         D2InventoryStrc* pInv = pNpc ? pNpc->pInventory : nullptr;
         if (pInv) {
-            for (D2UnitStrc* pIt = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInv);
+            for (D2UnitStrc* pIt = D2Common::INVENTORY::Inventory::GetFirstItem(pInv);
                  pIt && u < (int)sizeof(g_shopList) - 80;
-                 pIt = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pIt)) {
+                 pIt = D2Common::INVENTORY::Inventory::GetNextItem(pIt)) {
                 u += wsprintfA(g_shopList + u, "%s{\"guid\":%d,\"cls\":%d}",
                                n++ ? "," : "", (int)pIt->nUnitGUID, (int)pIt->nClassId);
             }
@@ -2734,12 +2734,12 @@ extern "C" void D2CONTROL_Pump(void) {
         D2UnitStrc* pPl = D2Client::UNIT::Player::GetPlayerUnit_UI();
         D2InventoryStrc* pInv = pPl ? pPl->pInventory : nullptr;
         if (pInv) {
-            for (D2UnitStrc* pIt = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInv);
+            for (D2UnitStrc* pIt = D2Common::INVENTORY::Inventory::GetFirstItem(pInv);
                  pIt && u < (int)sizeof(g_myList) - 90;
-                 pIt = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pIt)) {
+                 pIt = D2Common::INVENTORY::Inventory::GetNextItem(pIt)) {
                 u += wsprintfA(g_myList + u, "%s{\"guid\":%d,\"cls\":%d,\"page\":%d}",
                                n++ ? "," : "", (int)pIt->nUnitGUID, (int)pIt->nClassId,
-                               (int)D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pIt));
+                               (int)D2Common::ITEMS::Items::GetContainingInventoryPage(pIt));
             }
         }
         wsprintfA(g_myList + u, "],\"n\":%d}", n);

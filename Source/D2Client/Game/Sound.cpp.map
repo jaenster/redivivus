@@ -686,7 +686,7 @@
         "SOUND_SelectNpcGreetingSound",
         "SOUND_GetNpcGreetingSounds",
         "RollRandomNumerUpToArgument",
-        "DRLGENV_GetCycleIndexFromAct",
+        "DrlgEnvGetCycleIndexFromAct",
         "SOUNDHDR_RandomizeSoundFromGroup",
         "gnRecordingIndex"
       ],

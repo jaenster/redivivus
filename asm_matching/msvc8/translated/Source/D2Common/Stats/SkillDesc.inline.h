@@ -10,14 +10,14 @@
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2Common.globals.h"
 
-// SKILLS_ValidateSkillDescIndex (00627af0), an inline function of the original's headers.
-// ITEM_DeserializeFromBitBuffer calls it rather than expanding it (the reader halts, so VC8 refuses
+// SkillsCheckSkillDescIndex (00627af0), an inline function of the original's headers.
+// DeserializeFromBitBuffer calls it rather than expanding it (the reader halts, so VC8 refuses
 // the inline), but its frame layout shows VC8 saw the body. Nothing in StatsEx.cpp calls it, so the
 // out-of-line copy the link keeps is the one the item code emits.
 
 namespace D2Common { namespace Stats { namespace StatsEx {
 
-inline BOOL __fastcall SKILLS_ValidateSkillDescIndex(int32_t nSkillId) {
+inline BOOL __fastcall SkillsCheckSkillDescIndex(int32_t nSkillId) {
     D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (pSkillsTxt) {
       int nSkillDescIndex;

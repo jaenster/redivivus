@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Drlg/IDAstar.cpp",
   "functions": [
     {
-      "name": "DRLGPATH_GetSimpleDistancePacked",
+      "name": "GetSimpleDistancePacked",
       "address": "0067a550",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetSimpleDistancePacked"
+        "GetSimpleDistancePacked"
       ],
       "usedTypes": [
         "int32_t",
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_GetDirectionDeltaTable",
+      "name": "sGetDirectionDeltaTable",
       "address": "0067a5d0",
       "lines": [
         {
@@ -43,7 +43,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetDirectionDeltaTable"
+        "sGetDirectionDeltaTable"
       ],
       "usedTypes": [
         "int32_t"
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_IsPositionInBounds",
+      "name": "IsPositionInBounds",
       "address": "0067a5f0",
       "lines": [
         {
@@ -71,7 +71,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_IsPositionInBounds"
+        "IsPositionInBounds"
       ],
       "usedTypes": [
         "D2DrlgAStarContextStrc",
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_AdvanceNodeDirection",
+      "name": "sAdvanceNodeDirection",
       "address": "0067a630",
       "lines": [
         {
@@ -101,7 +101,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_AdvanceNodeDirection"
+        "sAdvanceNodeDirection"
       ],
       "usedTypes": [
         "D2DrlgAStarContextStrc",
@@ -121,7 +121,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_AdvancePathNodeChain",
+      "name": "sAdvancePathNodeChain",
       "address": "0067a690",
       "lines": [
         {
@@ -131,8 +131,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_AdvancePathNodeChain",
-        "DRLGPATH_AdvanceNodeDirection"
+        "sAdvancePathNodeChain",
+        "sAdvanceNodeDirection"
       ],
       "usedTypes": [
         "D2DrlgAStarContextStrc",
@@ -152,7 +152,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_AStarExpandNode",
+      "name": "sAStarExpandNode",
       "address": "0067a740",
       "lines": [
         {
@@ -162,10 +162,10 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_AStarExpandNode",
-        "CheckCollision_BlockPlayer_Type",
-        "DRLGPATH_AdvancePathNodeChain",
-        "DRLGPATH_GetPathDirectionPacked"
+        "sAStarExpandNode",
+        "CheckCollisionBlockPlayerType",
+        "sAdvancePathNodeChain",
+        "GetPathDirectionPacked"
       ],
       "usedTypes": [
         "D2DrlgAStarContextStrc",
@@ -194,7 +194,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_ExtractPathFromResult",
+      "name": "sExtractPathFromResult",
       "address": "0067a9f0",
       "lines": [
         {
@@ -204,7 +204,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_ExtractPathFromResult",
+        "sExtractPathFromResult",
         "memcpy"
       ],
       "usedTypes": [
@@ -227,7 +227,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_FindPathAStar",
+      "name": "FindPathAStar",
       "address": "0067aaa0",
       "lines": [
         {
@@ -237,14 +237,14 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_FindPathAStar",
+        "FindPathAStar",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
-        "DRLGPATH_GetPathDirectionPacked",
-        "DRLGPATH_AStarExpandNode",
-        "DRLGPATH_ExtractPathFromResult"
+        "GetPathDirectionPacked",
+        "sAStarExpandNode",
+        "sExtractPathFromResult"
       ],
       "usedTypes": [
         "D2DrlgAStarContextStrc",

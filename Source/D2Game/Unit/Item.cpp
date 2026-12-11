@@ -120,7 +120,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_4(D2UnitStrc * p)
     return p->eUnitFlagsEx >> 4 & 1;
 }
 
-// Server-side item-action dispatcher: given an item and the player that just acted on it, determines the pending item command (via ITEM_CheckItemData_eD2ItemCmd) and sends the matching 0x9C/0x9D item-state network packet to the client. Handles the full item-interaction matrix: shop buy/sell trade-screen open (0x9C with '8'/'9' when the targeted NPC matches the interacted NPC), ground pickup, copy-to-cursor, put/take in inventory container, equip/unequip/swap body-loc items, stack quantity, swap-in-container, belt put/take/swap, set-to-cursor, weapon switch, auto-unequip, and move-to-bodyloc. For broken/restored/reload item flags it instead sends a 0x7D set-item-flags or generic update-item packet, gated on the item's anim mode (Neutral/Walk/Death) and whether pUnit is the acting player. Most actions require pUnit==pPlayer. Returns 1 when a packet was sent/handled, 0 otherwise. __fastcall-style register params (pClient EBX, pUnit EDI, pItem ESI).
+// Server-side item-action dispatcher: given an item and the player that just acted on it, determines the pending item command (via CheckItemDataD2ItemCmd) and sends the matching 0x9C/0x9D item-state network packet to the client. Handles the full item-interaction matrix: shop buy/sell trade-screen open (0x9C with '8'/'9' when the targeted NPC matches the interacted NPC), ground pickup, copy-to-cursor, put/take in inventory container, equip/unequip/swap body-loc items, stack quantity, swap-in-container, belt put/take/swap, set-to-cursor, weapon switch, auto-unequip, and move-to-bodyloc. For broken/restored/reload item flags it instead sends a 0x7D set-item-flags or generic update-item packet, gated on the item's anim mode (Neutral/Walk/Death) and whether pUnit is the acting player. Most actions require pUnit==pPlayer. Returns 1 when a packet was sent/handled, 0 otherwise. __fastcall-style register params (pClient EBX, pUnit EDI, pItem ESI).
 // @sourcefile .\INVENTORY\InvMode.cpp
 static BOOL Pre0x9DAnd0x9CPacket(D2ClientStrc * pClient, D2UnitStrc * pUnit, D2UnitStrc * pItem) {
     BOOL bItemFlag;
@@ -156,104 +156,104 @@ static BOOL Pre0x9DAnd0x9CPacket(D2ClientStrc * pClient, D2UnitStrc * pUnit, D2U
       }
     }
 
-    uint32_t nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_CURSOR_PICKUP_ITEM);
+    uint32_t nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_CURSOR_PICKUP_ITEM);
     if (nItemCmdResult && pUnit == pPlayer) {
       GAME::SCmd::Send0x9CItemPickedFromGround(pClient, pUnit, pItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
       return 1;
     }
 
-    nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_80000);
+    nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_80000);
     if (nItemCmdResult && pUnit == pPlayer) {
       GAME::SCmd::Send0x9DItemCopyToCursor(pClient, pUnit, pItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
       return 1;
     }
 
-    nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_INVENTORY_PUT_ITEM);
-    if ((nItemCmdResult || (nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_INVENTORY_ADD_ITEM) , nItemCmdResult != 0)) && pUnit == pPlayer) {
+    nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_INVENTORY_PUT_ITEM);
+    if ((nItemCmdResult || (nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_INVENTORY_ADD_ITEM) , nItemCmdResult != 0)) && pUnit == pPlayer) {
       GAME::SCmd::Send0x9CItemPutInContainer(pClient, pUnit, pItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
       return 1;
     }
 
-    nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_INVENTORY_TAKE_ITEM);
+    nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_INVENTORY_TAKE_ITEM);
     if (nItemCmdResult && pUnit == pPlayer) {
       GAME::SCmd::Send0x9DRemoveItemFromContainer(pClient, pUnit, pItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
       return 1;
     }
 
-    nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_BODYLOC_PUT_ITEM);
-    if (nItemCmdResult || (nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_BODYLOC_ADD_ITEM) , nItemCmdResult != 0)) {
+    nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_PUT_ITEM);
+    if (nItemCmdResult || (nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_ADD_ITEM) , nItemCmdResult != 0)) {
       GAME::SCmd::Send0x9DItemEquip(pClient, pUnit, pItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
       return 1;
     }
 
-    nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_OPPOSITE_ITEM);
+    nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_OPPOSITE_ITEM);
     if (nItemCmdResult) {
       GAME::SCmd::Send0x9DIndirectSwapBodyItem(pClient, pUnit, pItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
       return 1;
     }
 
-    nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_BODYLOC_TAKE_ITEM);
+    nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_TAKE_ITEM);
     if (nItemCmdResult) {
       GAME::SCmd::Send0x9DItemUnequip(pClient, pUnit, pItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
       return 1;
     }
 
-    nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM);
+    nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM);
     if (nItemCmdResult) {
       GAME::SCmd::Send0x9DItemSwapBodyItem(pClient, pUnit, pItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
       return 1;
     }
 
-    nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_CURSOR_STACK_ITEM);
+    nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_CURSOR_STACK_ITEM);
     if (nItemCmdResult && pUnit == pPlayer) {
       GAME::SCmd::Send0x9CItemAddQuantity(pClient, pUnit, pItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
       return 1;
     }
 
-    nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_INVENTORY_EXCHANGE_ITEM);
+    nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_INVENTORY_EXCHANGE_ITEM);
     if (nItemCmdResult && pUnit == pPlayer) {
       GAME::SCmd::Send0x9CItemSwapInContainer(pClient, pUnit, pItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
       return 1;
     }
 
-    nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_BELT_PUT_ITEM);
-    if ((nItemCmdResult || (nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_BELT_ADD_ITEM) , nItemCmdResult != 0)) && pUnit == pPlayer) {
+    nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BELT_PUT_ITEM);
+    if ((nItemCmdResult || (nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BELT_ADD_ITEM) , nItemCmdResult != 0)) && pUnit == pPlayer) {
       GAME::SCmd::Send0x9CItemPutInBelt(pClient, pUnit, pItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
       return 1;
     }
 
-    nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_BELT_TAKE_ITEM);
+    nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BELT_TAKE_ITEM);
     if (nItemCmdResult && pUnit == pPlayer) {
       GAME::SCmd::Send0x9CItemRemoveFromBelt(pClient, pUnit, pItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
       return 1;
     }
 
-    nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_BELT_EXCHANGE_ITEM);
+    nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BELT_EXCHANGE_ITEM);
     if (nItemCmdResult && pUnit == pPlayer) {
       GAME::SCmd::Send0x9CItemSwapInBelt(pClient, pUnit, pItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
       return 1;
     }
 
-    nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_CURSOR_SET_ITEM);
+    nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_CURSOR_SET_ITEM);
     if (nItemCmdResult && pUnit == pPlayer) {
       GAME::SCmd::Send0x9CItemToCursor(pClient, pUnit, pItem);
       return 1;
     }
 
-    nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_BODYLOC_SWAP_ITEMS);
+    nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_SWAP_ITEMS);
     if (nItemCmdResult) {
       GAME::SCmd::Send0x9DItemWeaponSwitch(pClient, pUnit, pItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
       return 1;
     }
 
-    nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_INVENTORY_SET_ITEM);
+    nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_INVENTORY_SET_ITEM);
     if (nItemCmdResult) {
       GAME::SCmd::Send0x9DItemAutoUnequip(pClient, pUnit, pItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
       return 1;
     }
 
     eD2ItemAnimMode eItemAnimMode;
-    nItemCmdResult = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_INVENTORY_MOVE_ITEM_TO_BODYLOC);
+    nItemCmdResult = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_INVENTORY_MOVE_ITEM_TO_BODYLOC);
     if (nItemCmdResult) {
       GAME::SCmd::Send0x9DItemMoveToBodyLoc(pClient, pUnit, pItem, ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD));
       return 1;
@@ -352,7 +352,7 @@ void __fastcall SendUpdatedItemsToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       pUpdates = D2Common::INVENTORY::Inventory::GetNextUpdate(pUpdates);
     } while (pUpdates);
 
-    dwItemGUID = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit);
+    dwItemGUID = D2Common::Monsters::MONSTERS::GetMercType(pUnit);
     if (!dwItemGUID) {
       return;
     }
@@ -397,11 +397,11 @@ void __fastcall ITEM_ClearFlagsAndCommands(::SGAMEDATA * pGameStrc, D2UnitStrc *
     }
 
     for (nIdx = 0; nIdx < gnItemClearCommandCount; nIdx++) {
-      D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pUnit, gaItemClearCommandTable[nIdx], 0);
+      D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pUnit, gaItemClearCommandTable[nIdx], 0);
     }
 
     for (nIdx = 0; nIdx < gnItemClearFlagCount; nIdx++) {
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, gaItemClearFlagTable[nIdx], 0);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, gaItemClearFlagTable[nIdx], 0);
     }
 }
 
@@ -443,9 +443,9 @@ BOOL __fastcall ITEM_HasPendingInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc 
 
 static void __stdcall Unreferenced_00597aa0(D2UnitStrc * pItem) {
     uint32_t uVar1;
-    uVar1 = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_BODYLOC_TAKE_ITEM);
+    uVar1 = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_TAKE_ITEM);
     if (!uVar1) {
-      uVar1 = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_INVENTORY_SET_ITEM);
+      uVar1 = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_INVENTORY_SET_ITEM);
       if (!uVar1) {
         goto LAB_00597ac3;
       }
@@ -453,7 +453,7 @@ static void __stdcall Unreferenced_00597aa0(D2UnitStrc * pItem) {
 
     D2Common::ITEMS::Items::SetBodyLoc(pItem, BODYLOC_NONE);
     LAB_00597ac3:
-    uVar1 = D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM);
+    uVar1 = D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM);
     if (!uVar1) {
       return;
     }
@@ -490,10 +490,10 @@ void __fastcall ITEM_ProcessInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * p
       if (!pItem) {
         continue;
       }
-      if (D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_BODYLOC_TAKE_ITEM) || D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_INVENTORY_SET_ITEM)) {
+      if (D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_TAKE_ITEM) || D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_INVENTORY_SET_ITEM)) {
         D2Common::ITEMS::Items::SetBodyLoc(pItem, BODYLOC_NONE);
       }
-      if (D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM) && D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_TAKEN, 0x180, ".\\INVENTORY\\InvMode.cpp")) {
+      if (D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM) && D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_TAKEN, 0x180, ".\\INVENTORY\\InvMode.cpp")) {
         D2Common::ITEMS::Items::SetBodyLoc(pItem, BODYLOC_NONE);
       }
 
@@ -515,7 +515,7 @@ void __fastcall ITEM_ProcessInventoryUpdates(::SGAMEDATA * pGame, D2UnitStrc * p
 
         D2Common::INVENTORY::Inventory::FreeUpdatesFromInventory(pSubInventory);
       }
-      if (D2Common::ITEMS::Items::ITEM_CheckItemData_eD2ItemCmd(pItem, ITEMCMD_DELETE)) {
+      if (D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_DELETE)) {
         ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pItem);
       }
     }
@@ -553,7 +553,7 @@ using ::D2Common::Units::GetGUIDInline;
 static void __stdcall MONSTER_SendNpcHealthUpdate(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     uint8_t nHitClass = (uint8_t)pUnit->dwLastHitClass;
     uint8_t byHpPct = Monsters::MONSTER_GetHpPercent128(pUnit);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_last_sent_hp_pct, (uint32_t)byHpPct, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_last_sent_hp_pct, (uint32_t)byHpPct, 0);
     if (byHpPct > 1) {
       byHpPct--;
     }
@@ -618,7 +618,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_0(D2UnitStrc * p) {
     return p->eUnitFlags >> 0 & 1;
 }
 
-// Server-side per-unit update flush: emits all pending network packets for one unit to one client (pClient) based on the unit's eUnitFlags/eUnitFlagsEx. Sends a 0x15 reassign packet on UNITFLAGEX_TELEPORTED (with current x/y) and refreshes room visibility; flushes monster update (DOUPDATE), queued unit messages, hover text, proxy/merc inventory items (HASINV), sound, NPC health, and (when nIsNew==0) state/overlay/enchant updates. Reads STATES_HasAnyGfxFlag / STATLIST_HasChangedStats to decide state/overlay sends, and clears UNITFLAG_MONMODEISCHANGING.
+// Server-side per-unit update flush: emits all pending network packets for one unit to one client (pClient) based on the unit's eUnitFlags/eUnitFlagsEx. Sends a 0x15 reassign packet on UNITFLAGEX_TELEPORTED (with current x/y) and refreshes room visibility; flushes monster update (DOUPDATE), queued unit messages, hover text, proxy/merc inventory items (HASINV), sound, NPC health, and (when nIsNew==0) state/overlay/enchant updates. Reads StatesHasAnyGfxFlag / STATLIST_HasChangedStats to decide state/overlay sends, and clears UNITFLAG_MONMODEISCHANGING.
 // 1.14d mac: 001dd4dd D2Game::UNIT::Item::PacketUpdateForClient
 void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ClientStrc * pClient, int32_t nIsNew) {
     int32_t wPosX;
@@ -657,7 +657,7 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
           }
         }
 
-        nMercType = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pUnit);
+        nMercType = D2Common::Monsters::MONSTERS::GetMercType(pUnit);
         if (nMercType) {
           pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
           if (pOwner == pPlayer) {
@@ -675,13 +675,13 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       }
     }
     if (!nIsNew) {
-      fHasGfxFlag = D2Common::DATATBLS::ItemStats::STATES_HasAnyGfxFlag(pUnit);
+      fHasGfxFlag = D2Common::DATATBLS::ItemStats::StatesHasAnyGfxFlag(pUnit);
       if (fHasGfxFlag) {
         SUnitMsg::PLAYER_SendStateUpdate(pUnit, pClient, 0);
       }
     }
 
-    nMercType = D2Common::Stats::StatsEx::STATLIST_IsOverlayPending(pUnit);
+    nMercType = D2Common::Stats::StatsEx::IsOverlayPending(pUnit);
     if (nMercType) {
       SUnitMsg::PLAYER_SendOverlayToClient(pUnit, pClient);
     }

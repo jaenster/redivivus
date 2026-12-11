@@ -66,7 +66,7 @@ void __fastcall SKILL_ComputePerpendicularUnitVector(int * pVX, int * pVY);
 // 004c57b0 builds the full D2SkillArgStrc with nOffsetX/Y.
 struct D2UnitStrc * __fastcall MakeMissileAtSkillTarget(struct D2UnitStrc * pUnit, eMissilesId neMissilesId, eD2Skills eSkill, int32_t nSkillLevel);
 struct D2UnitStrc * __fastcall CastAttackWithDistanceCheck(struct D2UnitStrc * pUnit, eMissilesId neMissilesId, eD2Skills eSkill, int32_t nSkillLevel);
-// Client-side check that the player has usable throwable/stackable ammo for the current skill. Returns 0 if no ammo, 1 if infinite (magic arrow stat, non-throwable weapon, or NPC), or the remaining quantity from ITEM_ValidateItemQuantity for the right-hand or left-hand belt/ammo slot. Skips non-player units.
+// Client-side check that the player has usable throwable/stackable ammo for the current skill. Returns 0 if no ammo, 1 if infinite (magic arrow stat, non-throwable weapon, or NPC), or the remaining quantity from CheckItemQuantity for the right-hand or left-hand belt/ammo slot. Skips non-player units.
 // @sourcefile .\SKILLS\Skills.cpp
 BOOL __fastcall SKILLS_CltCheckThrowableAmmo(struct D2UnitStrc * pUnit);
 void __stdcall MISSILE_SetSpeedByDistance(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
@@ -82,7 +82,7 @@ struct D2UnitStrc * __fastcall MakeMissile(eMissilesId neMissilesId, struct D2Un
 uint32_t __fastcall SKILLS_GetTargetTypeForSkill(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
 // Tests whether pUnit2 is a legal skill target for caster pUnit under the skill's target-flags bitmask (nTargetFlags). Switches on the target's unit type, requiring the matching allow-bit (player/monster/object/missile/item) and checking liveness/anim-mode (e.g. dead/death rejected unless the corpse-target bit 0x1000 is set). Applies optional filters per bit: undead-only (0x4), exclude-boss (0x4000), monster-stat flag (0x40000), not-in-town (0x100), skill-target-type & non-NPC (0x10000), CanInteractWith (0x8000), in-melee-range (0x20000), not just-hit (0x80000), and line-of-sight wall collision (0x200). Returns 1 if the target passes all applicable checks, 0 otherwise.
 uint32_t __fastcall SKILL_ValidateTarget(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, uint32_t nTargetFlags);
-// Iterates all units in adjacent rooms within nRadius of (nCenterX, nCenterY) and invokes fpCallback for each valid target. Builds a room list via DRLGROOM_GetAdjacentRoomsList, skips town rooms if nTargetFlags has bit 0x2000, filters by distance-squared, calls SKILL_ValidateTarget with nTargetFlags, optionally skips aura-immune monsters (bExcludeAuraImmune), and passes a D2fpSkillFuncArg to the callback. Accumulates hit count in sCallbackArg.nSize.
+// Iterates all units in adjacent rooms within nRadius of (nCenterX, nCenterY) and invokes fpCallback for each valid target. Builds a room list via DrlgRoomGetAdjacentRoomsList, skips town rooms if nTargetFlags has bit 0x2000, filters by distance-squared, calls SKILL_ValidateTarget with nTargetFlags, optionally skips aura-immune monsters (bExcludeAuraImmune), and passes a D2fpSkillFuncArg to the callback. Accumulates hit count in sCallbackArg.nSize.
 void __fastcall SKILL_ForEachUnitInRadius(struct D2UnitStrc * pUnit, int32_t nCenterX, int32_t nCenterY, int32_t nRadius, uint32_t nTargetFlags, fpSkillsFunc fpCallback, void * pCallbackData, int32_t bExcludeAuraImmune);
 BOOL __fastcall SKILLS_RadiusCallback_IncrementCounter(struct D2fpSkillFuncArg * pFuncArg, struct D2UnitStrc * pUnit);
 int32_t __fastcall SKILL_FindClosestTarget(struct D2UnitStrc * pUnit, int32_t nCenterX, int32_t nCenterY, int32_t nRadius, uint32_t nTargetFlags);
@@ -125,7 +125,7 @@ uint32_t __fastcall SKILL_SpawnRandomMissilesInArea(struct D2UnitStrc * pUnit, e
 // @sourcefile .\SKILLS\Skills.cpp
 void __fastcall SKILLS_CltProcessActiveSkill(struct D2UnitStrc * pUnit, eD2Skills eExpiredSkill, struct D2StatListExStrc * nExpiredSkillLevel);
 void __fastcall SKILL_CreateActiveSkillStatList(struct D2UnitStrc * pUnit);
-// Iterates all skills in a player's skill list and adjusts bonus levels by nBonusDelta for skills matching eSkillEType (element type, 0=all) and nSkillPage (skill tree tab, 4=all). Only affects player-owned skills (owner GUID == -1) with base level > 0 and flag bit 1 set. Removes skills whose total level drops to 0. Triggers SKILLS_UpdateAllPassiveSkills afterward.
+// Iterates all skills in a player's skill list and adjusts bonus levels by nBonusDelta for skills matching eSkillEType (element type, 0=all) and nSkillPage (skill tree tab, 4=all). Only affects player-owned skills (owner GUID == -1) with base level > 0 and flag bit 1 set. Removes skills whose total level drops to 0. Triggers UpdateAllPassiveSkills afterward.
 // @sourcefile .\SKILLS\Skills.cpp
 void __fastcall SKILLS_CltAdjustSkillTabBonuses(struct D2UnitStrc * pUnit, int32_t nBonusDelta, uint32_t neSkillEType, uint8_t nSkillPage);
 uint32_t __fastcall SKILL_CheckMissileCollisionAtTarget(struct D2UnitStrc * pUnit, int32_t nMissileId);

@@ -26,14 +26,14 @@ prose is stale the moment the next fix lands. Read `evidence/audit.tsv.summary`.
 ```sh
 asm_matching/msvc8/oracle setup     # once: Game.exe 1.14d + the VC8 toolchain (~4 GB download)
 asm_matching/msvc8/oracle all       # build every TU, map, libmap, audit
-asm_matching/msvc8/oracle diff DRLGENV_UpdateLightIntensity
+asm_matching/msvc8/oracle diff sDrlgEnvUpdateLightIntensity
 ```
 
 After editing one source file:
 
 ```sh
 asm_matching/msvc8/oracle build Source/D2Common/Environment   # recompiles what the edit touched
-asm_matching/msvc8/oracle diff DRLGENV_UpdateLightIntensity
+asm_matching/msvc8/oracle diff sDrlgEnvUpdateLightIntensity
 ```
 
 `oracle audit` re-judges every mapped function (two seconds with zig, else

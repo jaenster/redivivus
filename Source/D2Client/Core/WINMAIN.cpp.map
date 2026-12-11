@@ -500,7 +500,7 @@
         "GetMemoryPool",
         "TablesLoadStrings",
         "TablesGetLangAbbreviation",
-        "TXT_InitTxtFiles",
+        "InitTxtFiles",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",

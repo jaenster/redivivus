@@ -1053,7 +1053,7 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "GameLoop",
-        "DRLGROOM_GetRoomFromAct",
+        "DrlgRoomGetRoomFromAct",
         "DRLGROOM_SpawnRandomMonsters",
         "CreateUnitsForMissiles",
         "DenOfEvilLight"
@@ -1083,10 +1083,10 @@
         "AnimateTiles",
         "ClientLight_UpdateLightTimers",
         "GFXProcessGameGfxLists",
-        "DRLGENV_UpdatePeriodOfDay",
+        "DrlgEnvUpdatePeriodOfDay",
         "UpdateObjectAutoLightOnPeriodChange",
         "GetDrlgFromAct",
-        "DRLGROOMEX_UpdateClientRoomExActivation",
+        "DrlgRoomExUpdateClientRoomExActivation",
         "AUTOMAP_Update"
       ],
       "usedTypes": [
@@ -1108,7 +1108,7 @@
       "calledFunctions": [
         "GAMEDATA_InitializeEclipseEnvironment",
         "GetCurrentRoom",
-        "DRLGENV_InitializeEnvironment"
+        "DrlgEnvInitEnvironment"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1259,8 +1259,8 @@
       "calledFunctions": [
         "GAMEDATA_GetCurrentLevelBlankScreen",
         "GetCurrentRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_Levels_GetLine",
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1289,11 +1289,11 @@
         "SetCenterXY",
         "GAMEVIEW_PrepareScene",
         "WeatherEffects",
-        "DRLGENV_GetLightColorFromAct",
+        "DrlgEnvGetLightColorFromAct",
         "SetGlobalLight",
         "GetCurrentRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_Levels_GetLine",
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -2476,7 +2476,7 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "ClientInit_Log",
-        "LOGGING_EnableLogFile"
+        "LoggingEnableLogFile"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -2819,7 +2819,7 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "ClientInit_UseTxt",
-        "sgtDataTableSetupIfUseTxt"
+        "SgtDataTableSetupIfUseTxt"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -3168,8 +3168,8 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "GAMEDATA_LoadActTiles",
-        "TXT_LvlTypes_CheckIfTypeIsAssignedToAct",
-        "LVLTBLS_GetLvlTypeFilename",
+        "LvlTypesCheckIfTypeIsAssignedToAct",
+        "GetLvlTypeFilename",
         "Alloc"
       ],
       "usedTypes": [
@@ -3537,7 +3537,7 @@
         "FreeAct",
         "AllocAct",
         "GetCurrentRoom",
-        "DRLGENV_InitializeEnvironment",
+        "DrlgEnvInitEnvironment",
         "SetActNo",
         "Draw_UI_LoadGame",
         "AUTOMAP_InitPaletteColors",

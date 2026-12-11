@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Drlg/PathMisc.cpp",
   "functions": [
     {
-      "name": "DRLGPATH_StepPathWithCollisionCheck",
+      "name": "StepPathWithCollisionCheck",
       "address": "00678f70",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_StepPathWithCollisionCheck",
-        "DRLGPATH_UpdatePathVelocityAndDirection",
-        "DRLGPATH_NormalizeFixedPointPair",
+        "StepPathWithCollisionCheck",
+        "UpdatePathVelocityAndDirection",
+        "NormalizeFixedPointPair",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "CheckCollision_BlockAll_Width"
+        "CheckCollisionBlockAllWidth"
       ],
       "usedTypes": [
         "D2PathTypeArg",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_ApplyMissileOffset",
+      "name": "ApplyMissileOffset",
       "address": "00679190",
       "lines": [
         {
@@ -52,7 +52,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_ApplyMissileOffset",
+        "ApplyMissileOffset",
         "GetDirection",
         "MathSinTableF32GetOffset",
         "MathSinTableF32Get",
@@ -75,7 +75,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_GetMissileTargetPosition",
+      "name": "GetMissileTargetPosition",
       "address": "00679250",
       "lines": [
         {
@@ -85,7 +85,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetMissileTargetPosition",
+        "GetMissileTargetPosition",
         "GetXPos",
         "GetYPos",
         "GetDirection",
@@ -116,7 +116,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_GetWeightedDistancePacked",
+      "name": "GetWeightedDistancePacked",
       "address": "00679380",
       "lines": [
         {
@@ -126,7 +126,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetWeightedDistancePacked"
+        "GetWeightedDistancePacked"
       ],
       "usedTypes": [
         "int32_t",
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_FindNonBlockedDirectionFromTriplet",
+      "name": "sFindNonBlockedDirectionFromTriplet",
       "address": "006793e0",
       "lines": [
         {
@@ -155,8 +155,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_FindNonBlockedDirectionFromTriplet",
-        "CheckCollision_BlockPlayer_Type",
+        "sFindNonBlockedDirectionFromTriplet",
+        "CheckCollisionBlockPlayerType",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -189,7 +189,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_RaycastCollisionLine",
+      "name": "sRaycastCollisionLine",
       "address": "00679530",
       "lines": [
         {
@@ -199,9 +199,9 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_RaycastCollisionLine",
-        "DRLGPATH_NormalizeFixedPointPair",
-        "CheckCollision_BlockPlayer_Type",
+        "sRaycastCollisionLine",
+        "NormalizeFixedPointPair",
+        "CheckCollisionBlockPlayerType",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -235,7 +235,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_RaycastBresenhamLine",
+      "name": "sRaycastBresenhamLine",
       "address": "00679720",
       "lines": [
         {
@@ -245,8 +245,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_RaycastBresenhamLine",
-        "CheckCollision_BlockPlayer_Type"
+        "sRaycastBresenhamLine",
+        "CheckCollisionBlockPlayerType"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -274,7 +274,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_CheckTargetReachable",
+      "name": "sCheckTargetReachable",
       "address": "00679a60",
       "lines": [
         {
@@ -284,9 +284,9 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_CheckTargetReachable",
-        "DRLGPATH_AdvanceAlongPathPoints",
-        "DRLGPATH_RaycastBresenhamLine",
+        "sCheckTargetReachable",
+        "DrlgPathAdvanceAlongPathPoints",
+        "sRaycastBresenhamLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -310,7 +310,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_SmoothPathPoints",
+      "name": "SmoothPathPoints",
       "address": "00679b30",
       "lines": [
         {
@@ -320,9 +320,9 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_SmoothPathPoints",
-        "DRLGPATH_GetPathDirectionTripletPacked",
-        "DRLGPATH_FindNonBlockedDirectionFromTriplet"
+        "SmoothPathPoints",
+        "GetPathDirectionTripletPacked",
+        "sFindNonBlockedDirectionFromTriplet"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -340,7 +340,7 @@
       ]
     },
     {
-      "name": "PATH_FindPathToward",
+      "name": "FindPathToward",
       "address": "00679c80",
       "lines": [
         {
@@ -350,12 +350,12 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "PATH_FindPathToward",
-        "DRLGPATH_SmoothPathPoints",
-        "DRLGPATH_CheckTargetReachable",
-        "DRLGPATH_GetWeightedDistancePacked",
-        "DRLGPATH_GetPathDirectionTripletPacked",
-        "DRLGPATH_FindNonBlockedDirectionFromTriplet"
+        "FindPathToward",
+        "SmoothPathPoints",
+        "sCheckTargetReachable",
+        "GetWeightedDistancePacked",
+        "GetPathDirectionTripletPacked",
+        "sFindNonBlockedDirectionFromTriplet"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -374,7 +374,7 @@
       ]
     },
     {
-      "name": "PATH_FindPathTowardFromStart",
+      "name": "FindPathTowardFromStart",
       "address": "00679e50",
       "lines": [
         {
@@ -384,8 +384,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "PATH_FindPathTowardFromStart",
-        "PATH_FindPathToward"
+        "FindPathTowardFromStart",
+        "FindPathToward"
       ],
       "usedTypes": [
         "D2PathTypeArg",
@@ -400,7 +400,7 @@
       ]
     },
     {
-      "name": "PATH_FindPathSmoothed",
+      "name": "FindPathSmoothed",
       "address": "00679e60",
       "lines": [
         {
@@ -410,8 +410,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "PATH_FindPathSmoothed",
-        "DRLGPATH_SmoothPathPoints"
+        "FindPathSmoothed",
+        "SmoothPathPoints"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -427,7 +427,7 @@
       ]
     },
     {
-      "name": "PATH_FindPathTowardWithAStarFallback",
+      "name": "FindPathTowardWithAStarFallback",
       "address": "00679ed0",
       "lines": [
         {
@@ -437,10 +437,10 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "PATH_FindPathToward",
-        "PATH_FindPathTowardWithAStarFallback",
-        "DRLGPATH_GetWeightedDistancePacked",
-        "PATH_FindPathAStarLocalPool"
+        "FindPathToward",
+        "FindPathTowardWithAStarFallback",
+        "GetWeightedDistancePacked",
+        "FindPathAStarLocalPool"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -458,7 +458,7 @@
       ]
     },
     {
-      "name": "PATH_FindPathSingleStep",
+      "name": "FindPathSingleStep",
       "address": "00679f70",
       "lines": [
         {
@@ -468,8 +468,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "PATH_FindPathSingleStep",
-        "DRLGPATH_CheckTargetReachable"
+        "FindPathSingleStep",
+        "sCheckTargetReachable"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -486,7 +486,7 @@
       ]
     },
     {
-      "name": "PATH_FindPathForceMove",
+      "name": "FindPathForceMove",
       "address": "00679fd0",
       "lines": [
         {
@@ -496,8 +496,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "PATH_FindPathForceMove",
-        "DRLGPATH_CheckTargetReachable"
+        "FindPathForceMove",
+        "sCheckTargetReachable"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -513,7 +513,7 @@
       ]
     },
     {
-      "name": "PATH_FindPathKnockback",
+      "name": "FindPathKnockback",
       "address": "0067a000",
       "lines": [
         {
@@ -523,10 +523,10 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "PATH_FindPathKnockback",
+        "FindPathKnockback",
         "GetXPos",
         "GetYPos",
-        "DRLGPATH_RaycastBresenhamLine",
+        "sRaycastBresenhamLine",
         "SetSP1"
       ],
       "usedTypes": [
@@ -547,7 +547,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_BuildCircularPathPoints",
+      "name": "BuildCircularPathPoints",
       "address": "0067a140",
       "lines": [
         {
@@ -557,7 +557,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_BuildCircularPathPoints",
+        "BuildCircularPathPoints",
         "MathSinTableF32GetOffset",
         "MathSinTableF32Get"
       ],
@@ -576,7 +576,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_BuildRandomizedPathPoints",
+      "name": "BuildRandomizedPathPoints",
       "address": "0067a240",
       "lines": [
         {
@@ -586,8 +586,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_BuildRandomizedPathPoints",
-        "DRLGPATH_GetPathDirectionTripletPacked"
+        "BuildRandomizedPathPoints",
+        "GetPathDirectionTripletPacked"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -608,7 +608,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_ScaleVelocityVector",
+      "name": "ScaleVelocityVector",
       "address": "0067a390",
       "lines": [
         {
@@ -618,8 +618,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_ScaleVelocityVector",
-        "DRLGPATH_CalcPathDirection",
+        "ScaleVelocityVector",
+        "DrlgPathCalcPathDirection",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -650,7 +650,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_CheckRayCollisionToTarget",
+      "name": "sCheckRayCollisionToTarget",
       "address": "0067a420",
       "lines": [
         {
@@ -660,13 +660,13 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_CheckRayCollisionToTarget",
-        "DRLGPATH_ScaleVelocityVector",
+        "sCheckRayCollisionToTarget",
+        "ScaleVelocityVector",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGPATH_NormalizeFixedPointPair",
-        "DRLGPATH_RaycastCollisionLine"
+        "NormalizeFixedPointPair",
+        "sRaycastCollisionLine"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -691,7 +691,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_ValidateFullPath",
+      "name": "CheckFullPath",
       "address": "0067a4a0",
       "lines": [
         {
@@ -701,9 +701,9 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_ValidateFullPath",
-        "CheckCollision_BlockPlayer_Type",
-        "DRLGPATH_CheckRayCollisionToTarget"
+        "CheckFullPath",
+        "CheckCollisionBlockPlayerType",
+        "sCheckRayCollisionToTarget"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",

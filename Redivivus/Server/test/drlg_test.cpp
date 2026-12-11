@@ -2,7 +2,7 @@
 //
 // Map generation checks that need the game's tables, run in the server library's process.
 //
-// The Barracks: DRLGMAZE_GenerateBarracksLayout places the Barracks against the side of the
+// The Barracks: GenerateBarracksLayout places the Barracks against the side of the
 // Outer Cloister that the cloister's picked map file opens on. On a 64-bit build that file
 // index was once read through the wrong member of the level's data union (a maze txt record
 // instead of the preset data), which put the Barracks on the wrong side of a north gate: the
@@ -66,7 +66,7 @@ int CountRoomsLinkedTo(D2DrlgStrc * pDrlg, D2DrlgLevelStrc * pLevel, int nOther)
     int nLinked = 0;
     for (D2RoomExStrc * pRoomEx = pLevel->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
         if (!pRoomEx->nDrlgRoomsExNearCount) {
-            D2Common::Drlg::DrlgRoom::DRLGROOMEX_InitNearRoomsAndVisTiles(pDrlg->pMemoryPool, pRoomEx);
+            D2Common::Drlg::DrlgRoom::InitNearRoomsAndVisTiles(pDrlg->pMemoryPool, pRoomEx);
         }
         for (int i = 0; i < pRoomEx->nDrlgRoomsExNearCount; i++) {
             if ((int)pRoomEx->ppDrlgRoomsExNear[i]->pLevel->eD2LevelId == nOther) {

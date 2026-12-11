@@ -741,7 +741,7 @@ void __stdcall NET_D2GS_CLIENT_HandleAllNonVariableSizePackets() {
 // Client-side world tick: init room, missiles, and DenOfEvil lighting for current act.
 void __stdcall GameLoop() {
     D2RoomStrc* pRoom;
-    for (pRoom = D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomFromAct(sgpDrlgAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
+    for (pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(sgpDrlgAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
       if (!(pRoom->eFlags & 1)) {
         Source::ClientEngine::DRLGROOM_SpawnRandomMonsters(pRoom);
         UNIT::CUnit::CreateUnitsForMissiles(pRoom);
@@ -764,13 +764,13 @@ void __stdcall ClientSideGameLoop() {
     Source::ClientEngine::ClientLight_UpdateLightTimers();
     Engine::Gfx::GFXProcessGameGfxLists(1);
     pRoom = UNIT::CUnit::GetCurrentRoom();
-    BOOL periodChanged = D2Common::Environment::DRLGENV_UpdatePeriodOfDay(sgpDrlgAct, pRoom);
+    BOOL periodChanged = D2Common::Environment::DrlgEnvUpdatePeriodOfDay(sgpDrlgAct, pRoom);
     if (periodChanged) {
       UNIT::CUnit::UpdateObjectAutoLightOnPeriodChange();
     }
 
     D2DrlgStrc* pDrlgAct = D2Common::DUNGEON::Dungeon::GetDrlgFromAct(sgpDrlgAct);
-    D2Common::DUNGEON::Dungeon::DRLGROOMEX_UpdateClientRoomExActivation(pDrlgAct);
+    D2Common::DUNGEON::Dungeon::DrlgRoomExUpdateClientRoomExActivation(pDrlgAct);
     UI::Automap::AUTOMAP_Update();
     gClientGameData.gnRecordEntryIndex++;
     if (gClientGameData.gnRecordEntryIndex % 0xd != 0) {
@@ -783,7 +783,7 @@ void __stdcall ClientSideGameLoop() {
 // 1.14d mac: 0006e65f
 void __stdcall GAMEDATA_InitializeEclipseEnvironment() {
     if (sgpDrlgAct) {
-      D2Common::Environment::DRLGENV_InitializeEnvironment(sgpDrlgAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
+      D2Common::Environment::DrlgEnvInitEnvironment(sgpDrlgAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
       return;
     }
 
@@ -854,8 +854,8 @@ static inline int ROOM_GetLevelBlankScreen(D2RoomStrc * pRoom) {
       return 0;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    D2LevelsTxt* pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
+    D2LevelsTxt* pLevelTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eLevel);
     if (!pLevelTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5de);
       exit(-1);
@@ -870,8 +870,8 @@ int __stdcall GAMEDATA_GetCurrentLevelBlankScreen() {
       return 0;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    D2LevelsTxt* pDVar1 = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
+    D2LevelsTxt* pDVar1 = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eLevel);
     if (!pDVar1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5de);
       exit(-1);
@@ -919,7 +919,7 @@ void __fastcall InGameDraw(int32_t bSkipCursor) {
     uint8_t nRed;
     uint8_t nGreen;
     uint8_t nBlue;
-    D2Common::Environment::DRLGENV_GetLightColorFromAct(sgpDrlgAct, &nRed, &nGreen, &nBlue);
+    D2Common::Environment::DrlgEnvGetLightColorFromAct(sgpDrlgAct, &nRed, &nGreen, &nBlue);
     D2gfx::D2GFX::SetGlobalLight(nRed, nGreen, nBlue);
     BOOL bSceneBegun = D2gfx::D2GFX::BeginScene(ROOM_GetLevelBlankScreen(UNIT::CUnit::GetCurrentRoom()), 0, 0, 0);
     if (!bSceneBegun) {
@@ -1694,7 +1694,7 @@ void __fastcall ClientInit_Log(D2IniConfigStrc * pIniConfig) {
       return;
     }
 
-    D2Common::Src::LogManager::LOGGING_EnableLogFile(1);
+    D2Common::Src::LogManager::LoggingEnableLogFile(1);
 }
 
 // Apply forced game seed from config.
@@ -1795,7 +1795,7 @@ void __fastcall ClientInit_NoCompression(D2IniConfigStrc * pIniConfig) {
 // Enable use of TXT data tables (modding/dev override).
 // 1.14d mac: 00071d32
 void __fastcall ClientInit_UseTxt(D2IniConfigStrc * pIniConfig) {
-    D2Common::DATATBLS::DataTbls::sgtDataTableSetupIfUseTxt((uint32_t)!pIniConfig->bTXT);
+    D2Common::DATATBLS::DataTbls::SgtDataTableSetupIfUseTxt((uint32_t)!pIniConfig->bTXT);
 }
 
 // 1.14d mac: 00071d55
@@ -1969,9 +1969,9 @@ void __stdcall GAMEDATA_LoadActTiles(uint8_t nAct) {
     D2TileLibraryHashStrc* pTileLibrary;
     nAct++;
     for (int nLvlTypeId = 0; nLvlTypeId < 0x24; nLvlTypeId++) {
-      if (D2Common::DATATBLS::LvlTbls::TXT_LvlTypes_CheckIfTypeIsAssignedToAct(nLvlTypeId, nAct)) {
+      if (D2Common::DATATBLS::LvlTbls::LvlTypesCheckIfTypeIsAssignedToAct(nLvlTypeId, nAct)) {
         for (int nFileIndex = 0; nFileIndex < 0x20; nFileIndex++) {
-          D2Common::DATATBLS::LvlTbls::LVLTBLS_GetLvlTypeFilename(nLvlTypeId, nFileIndex, (uint8_t*)szFilename);
+          D2Common::DATATBLS::LvlTbls::GetLvlTypeFilename(nLvlTypeId, nFileIndex, (uint8_t*)szFilename);
           if (szFilename[0] != '0' && szFilename[0] != '\0') {
             D2CMP::SRC::TileProjects::Alloc(&pTileLibrary, szFilename);
           }
@@ -2140,7 +2140,7 @@ void __fastcall CLIENT_AllocAct(uint8_t nActNo, int32_t nMapSeed, int32_t nAutom
 
     sgpDrlgAct = D2Common::DUNGEON::Dungeon::AllocAct(nActNo, nMapSeed, 1, nullptr, CLIENT_nDifficulty, nullptr, eLevel, UI::Automap::AUTOMAP_RevealRoomCallback, (fTownAutoMap)UI::Automap::AUTOMAP_RevealTownCallback);
     if (gbActInitExpansionFlag != '\0' && nActNo == 1 && sgpDrlgAct) {
-      D2Common::Environment::DRLGENV_InitializeEnvironment(sgpDrlgAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
+      D2Common::Environment::DrlgEnvInitEnvironment(sgpDrlgAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
     }
 
     gbActInitExpansionFlag = 0;

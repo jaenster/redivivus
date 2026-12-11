@@ -1139,7 +1139,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxUnknown_0xa8 {
     /* 0x0C */ int32_t nValue1; // 0xc. = nValue1 param (general case only).
     /* 0x10 */ int32_t nValue2; // 0x10. = nValue2 param (general case only).
     /* 0x14 */ int32_t nAnimRate; // 0x14. = pOverlayTxt->AnimRate << 4, then += RANDOM(nRandomMod << 4) when nRandomMod != 0.
-    /* 0x18 */ uint32_t nRandomOffset; // 0x18. = RANDOM_RandomNumberSelector(...) - set when nOverlayType == 6, and again from nColorScale << 8 when nColorScale != 0.
+    /* 0x18 */ uint32_t nRandomOffset; // 0x18. = RandomRandomNumberSelector(...) - set when nOverlayType == 6, and again from nColorScale << 8 when nColorScale != 0.
     /* 0x1C */ uint32_t nFrameDelay; // 0x1c. = GFXUTIL_GetOverlayFrameDelay(pUnit, pOverlay).
     /* 0x20 */ int32_t nOffsetX; // 0x20. = pOverlayTxt->Xoffset.
     /* 0x24 */ int32_t nOffsetY; // 0x24. = pOverlayTxt->Yoffset, then += Height1..Height4 (or 0x4b) per GetOverlayHeight.
@@ -2155,7 +2155,7 @@ struct D2ItemWeaponClassCodeStrc {
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
 
     /* 0x00 */ uint32_t dwCode; // ItemsTxt wclass code, e.g. 'bow ', '1hs '
-    /* 0x04 */ uint32_t nWeaponClass; // value ITEM_GetWeaponAnimClass returns for that code
+    /* 0x04 */ uint32_t nWeaponClass; // value GetWeaponAnimClass returns for that code
 };
 #endif // D2_DEFINED_D2ItemWeaponClassCodeStrc
 #ifndef D2_DEFINED_D2KeyBindStrc
@@ -2569,7 +2569,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2NpcCashTabStrc {
 struct D2NpcGreetingSoundsStrc {
     /* 0x00 */ int nGreetingSoundId; // <npc>_greeting_1 (Sounds.txt), the default pick.
     /* 0x04 */ int nInactiveSoundId; // <npc>_greeting_inactive_1, picked 1 in 2 when nMode is 0.
-    /* 0x08 */ int nTimeOfDaySoundId; // <npc>_greeting_time_1; +0/+1/+2 by DRLGENV_GetCycleIndexFromAct.
+    /* 0x08 */ int nTimeOfDaySoundId; // <npc>_greeting_time_1; +0/+1/+2 by DrlgEnvGetCycleIndexFromAct.
     /* 0x0C */ int nReturnSoundId; // <npc>_greeting_return, returned directly for nMode 2.
     /* 0x10 */ int nLastSoundId; // last chosen id, avoids an immediate repeat (written [EDI+0x10])
     /* 0x14 */ int nLastRecordingIdx; // gnRecordingIndex() when it was chosen (written [EDI+0x14])
@@ -2721,7 +2721,7 @@ struct D2PlayerListSubStrc {
 #ifndef D2_DEFINED_D2PlayerModeAttribsStrc
 #define D2_DEFINED_D2PlayerModeAttribsStrc
 struct D2PlayerModeAttribsStrc {
-    /* 0x00 */ int nStepMode; // 0 = no movement; 1 = step the path + play footstep sound (Walk/Run/TownWalk/KnockBack); 2 = skill/action mode: step the path only while SKILL_GetFlags bit0 is set, then re-issue the current skill
+    /* 0x00 */ int nStepMode; // 0 = no movement; 1 = step the path + play footstep sound (Walk/Run/TownWalk/KnockBack); 2 = skill/action mode: step the path only while GetFlags bit0 is set, then re-issue the current skill
     /* 0x04 */ int nFrameAdvanceMode; // 0 = advance every frame (loop); 1 = advance only while not at end of frame cycle; 2 = at end of cycle set nGfxCurrentFrame = nFrameCount - 0x100 and halt (nAnimSpeed = 0); 3 = clamp nGfxCurrentFrame to 0x100 and halt
     /* 0x08 */ int nCompleteMode; // When the mode is considered finished: 0 = never (Death/Neutral/Dead); 1 = when the path step reports done; 2 or 3 = when IsAtEndOfFrameCycle reports done
 };
@@ -3759,7 +3759,7 @@ fnAppModeRun * (__fastcall AppModeClientInit)(HMODULE hModule);
 void __stdcall AppModeClientShutdown();
 } // namespace D2Client::ClientModeInGame
 namespace D2Client::Draw::LightMap {
-// Client-side light-map activation callback. Iterates the gpLightMap linked list looking for dynamic (nLightType==2) entries. For each, resolves the owning unit (client- or server-side lookup via bUnknown flag) and checks whether the light radius edge (±nRadiusX>>3 cells in X and Y) touches pRoom via DRLGROOM_FindBetterNearbyRoom. If the light bleeds into pRoom, marks bPixelMapReady=0 so the renderer will rebuild the pixel map for that room on the next frame.
+// Client-side light-map activation callback. Iterates the gpLightMap linked list looking for dynamic (nLightType==2) entries. For each, resolves the owning unit (client- or server-side lookup via bUnknown flag) and checks whether the light radius edge (±nRadiusX>>3 cells in X and Y) touches pRoom via DungeonFindRoomGame. If the light bleeds into pRoom, marks bPixelMapReady=0 so the renderer will rebuild the pixel map for that room on the next frame.
 void __fastcall ACTCALLBACKFN(struct D2RoomStrc * pRoom);
 } // namespace D2Client::Draw::LightMap
 namespace D2Client::Engine {

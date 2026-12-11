@@ -46,7 +46,7 @@
       "calledFunctions": [
         "PLAYERLIST_AddPlayerEntry",
         "GetPlayerData",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "PLAYERLIST_FindEntry",
         "AllocServerMemory",
         "GetPartyId"

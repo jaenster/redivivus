@@ -66,15 +66,15 @@ BOOL __fastcall Skills_CltDoFunc_Pal_Sacrifice(D2UnitStrc * pUnit, eD2Skills eSk
     if (D2Common::PATH::DynamicPath::GetVelocity(pUnit->pPath.pDynamicPath)) {
       nDirection = D2Common::Units::GetDirection(pUnit) >> 3;
     } else {
-      nDirection = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 8);
+      nDirection = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 8);
     }
 
-    nDirection = (D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 3) + (nDirection + 4) % 8 - 1) & 7;
+    nDirection = (D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 3) + (nDirection + 4) % 8 - 1) & 7;
     int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + gnPaladinSkillIndexTable[nDirection];
     int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + gnPaladinSkillOffsetTable[nDirection];
     int32_t nRandomRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[0], eSkill, nSkillLvl);
     if (nRandomRange > 0) {
-      nMissile += D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, nRandomRange);
+      nMissile += D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, nRandomRange);
     }
 
     UNIT::Missile::MakeMissileAtXY(pUnit, (eMissilesId)nMissile, nX, nY, eSkill, nSkillLvl);
@@ -119,8 +119,8 @@ BOOL __fastcall Skills_CltDoFunc_Pal_BlessedHammer(D2UnitStrc * pUnit, eD2Skills
       D2DynamicPathStrc* pDynamicPath;
       pDynamicPath = pMissileUnit->pPath.pDynamicPath;
       if (pDynamicPath) {
-        D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 0xe);
-        D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pMissileUnit, 0);
+        D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 0xe);
+        D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pMissileUnit, 0);
         return 1;
       }
     }
@@ -175,8 +175,8 @@ BOOL __fastcall Skills_CltDoFunc_Pal_FistOfHeavens(D2UnitStrc * pUnit, eD2Skills
 // Client-side do-function for Paladin aura skills that scatter missiles in a random radius field (e.g. Holy Fire/Freeze). Computes missile count scaled by aura radius squared, then for each missile picks a random (x,y) within the radius circle, spawns the aura's CltSubMissile there, and assigns a random direction. Returns 0 in town or if skill/missile data is invalid.
 // 1.14d mac: 000912c3
 BOOL __fastcall Skills_CltDoFunc_Pal_RandomRadiusMissileField(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (!pRoom || D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
       return 0;
     }
 
@@ -202,7 +202,7 @@ BOOL __fastcall Skills_CltDoFunc_Pal_RandomRadiusMissileField(D2UnitStrc * pUnit
 
     int32_t nRadiusSq = nRadius * nRadius;
     int32_t nRange = 2 * nRadius + 1;
-    int32_t nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 18);
+    int32_t nRoll = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 18);
     int32_t nCount = nRadiusSq / (nSpacing * nSpacing) / (nRoll + 1);
     int32_t nCenterX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     int32_t nCenterY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
@@ -214,14 +214,14 @@ BOOL __fastcall Skills_CltDoFunc_Pal_RandomRadiusMissileField(D2UnitStrc * pUnit
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     for (int32_t i = 0; i < nCount; ++i) {
-      int32_t nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nRange) - nRadius;
-      int32_t nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nRange) - nRadius;
+      int32_t nOffsetX = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nRange) - nRadius;
+      int32_t nOffsetY = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nRange) - nRadius;
       if (nOffsetY * nOffsetY + nOffsetX * nOffsetX < nRadiusSq) {
         sSkillArg.nX = nOffsetX + nCenterX + 2;
         sSkillArg.nY = nOffsetY + nCenterY + 2;
         D2UnitStrc* pMissile = UNIT::Missile::MakeMissile(&sSkillArg);
         if (pMissile) {
-          D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pMissile->pPath.pDynamicPath, (uint8_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 0x40));
+          D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pMissile->pPath.pDynamicPath, (uint8_t)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 0x40));
         }
       }
     }
@@ -229,7 +229,7 @@ BOOL __fastcall Skills_CltDoFunc_Pal_RandomRadiusMissileField(D2UnitStrc * pUnit
     return 1;
 }
 
-// Client-side particle FX: draws a fading trail of charge particles behind a moving unit (e.g. Charge/Leap). Gets the unit's current skill and screen velocity via PATH_GetScreenVelocity; bails if velocity Y sign doesn't match nDirectionFlag (selects above- vs below-ground trail half). Normalizes velocity to a length-15 step, walks SKILL_GetParam3 frames backward through the unit's animation frames, and at each step calls DRAW_WORLD_Unit_1 to redraw the unit at an interpolated offset, passing nGamma through as its EDX gamma/brightness byte (perspective-corrected when D2GFX perspective is active). Restores the unit's original gfx frame before returning.
+// Client-side particle FX: draws a fading trail of charge particles behind a moving unit (e.g. Charge/Leap). Gets the unit's current skill and screen velocity via GetScreenVelocity; bails if velocity Y sign doesn't match nDirectionFlag (selects above- vs below-ground trail half). Normalizes velocity to a length-15 step, walks GetParam3 frames backward through the unit's animation frames, and at each step calls DRAW_WORLD_Unit_1 to redraw the unit at an interpolated offset, passing nGamma through as its EDX gamma/brightness byte (perspective-corrected when D2GFX perspective is active). Restores the unit's original gfx frame before returning.
 // 1.14d mac: 000915c4
 void __fastcall SKILL_DrawChargeTrail(D2UnitStrc * pUnit, uint32_t nGamma, int32_t nDirectionFlag) {
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
@@ -241,7 +241,7 @@ void __fastcall SKILL_DrawChargeTrail(D2UnitStrc * pUnit, uint32_t nGamma, int32
     int32_t nScreenY = D2Common::Units::GetScreenY(pUnit);
     int nVelX = 0;
     int nVelY = 0;
-    D2Common::PATH::Path::PATH_GetScreenVelocity(pUnit, &nVelX, &nVelY);
+    D2Common::PATH::Path::GetScreenVelocity(pUnit, &nVelX, &nVelY);
     if (nDirectionFlag) {
       if (nVelY < 0) {
         return;
@@ -268,7 +268,7 @@ void __fastcall SKILL_DrawChargeTrail(D2UnitStrc * pUnit, uint32_t nGamma, int32
     uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     int32_t nStartFrame = pUnit->nGfxCurrentFrame >> 8;
     int32_t nFrame = nStartFrame;
-    int32_t nCount = D2Common::Skills::SKILL_GetParam3(pSkill);
+    int32_t nCount = D2Common::Skills::GetParam3(pSkill);
     for (int32_t i = 0; i < nCount; ++i) {
       int nDrawX = 0;
       int nDrawY = 0;
@@ -314,7 +314,7 @@ BOOL __fastcall Skills_CltStFunc_SetupHolyChargeMovement(D2UnitStrc * pUnit, eD2
       return 0;
     }
 
-    if (D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\SkillsPal.cpp", 0x176) == eSkill && pUnit == UNIT::Player::GetPlayerUnit_UI() && (D2Common::Skills::SKILL_GetFlags(pSkill) & 1)) {
+    if (D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\SkillsPal.cpp", 0x176) == eSkill && pUnit == UNIT::Player::GetPlayerUnit_UI() && (D2Common::Skills::GetFlags(pSkill) & 1)) {
       return 0;
     }
 
@@ -340,51 +340,51 @@ BOOL __fastcall Skills_CltStFunc_SetupHolyChargeMovement(D2UnitStrc * pUnit, eD2
     }
 
     if (pTarget) {
-      if (!D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTarget, STATE_uninterruptable)) {
-        D2Common::Skills::SKILL_SetParam1(pSkill, D2Common::Units::GetTypeInline(pTarget));
-        D2Common::Skills::SKILL_SetParam2(pSkill, D2Common::Units::GetGUIDInline(pTarget));
+      if (!D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_uninterruptable)) {
+        D2Common::Skills::SetParam1(pSkill, D2Common::Units::GetTypeInline(pTarget));
+        D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetGUIDInline(pTarget));
       } else {
-        D2Common::Skills::SKILL_SetParam1(pSkill, UNIT_COUNT);
-        D2Common::Skills::SKILL_SetParam2(pSkill, 0);
+        D2Common::Skills::SetParam1(pSkill, UNIT_COUNT);
+        D2Common::Skills::SetParam2(pSkill, 0);
       }
     } else {
-      D2Common::Skills::SKILL_SetParam1(pSkill, UNIT_COUNT);
-      D2Common::Skills::SKILL_SetParam2(pSkill, 0);
+      D2Common::Skills::SetParam1(pSkill, UNIT_COUNT);
+      D2Common::Skills::SetParam2(pSkill, 0);
     }
 
     int32_t nVelocity = 0x100;
-    D2Common::Skills::SKILL_SetParam4(pSkill, 7);
+    D2Common::Skills::SetParam4(pSkill, 7);
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
-      D2CharStatsTxt* pCharStatsTxt = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLine(UnitGetClass(pUnit));
+      D2CharStatsTxt* pCharStatsTxt = D2Common::DATATBLS::DataTbls::InvGetCharStatsTxtLine(UnitGetClass(pUnit));
       if (pCharStatsTxt) {
         nVelocity = pCharStatsTxt->RunVelocity << 8;
       }
     } else {
       int32_t nClassId = UnitGetClass(pUnit);
-      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
       if (pMonStatsTxt) {
         nVelocity = pMonStatsTxt->Run << 8;
         if (nClassId == 0xd3) {
-          D2Common::Skills::SKILL_SetParam4(pSkill, 0xf);
+          D2Common::Skills::SetParam4(pSkill, 0xf);
         }
 
         D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pPath, 0x1e);
       }
     }
 
-    int32_t nVelocityPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+    int32_t nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
     if (nVelocityPct <= 50) {
       nVelocityPct = 50;
     }
 
-    D2Common::PATH::DynamicPath::SetVelocities(pPath, D2Common::DATATBLS::DataTbls::D2ApplyPercent(nVelocity, D2Common::Skills::SKILLS_GetManaCostMultiplier(eSkill) + nVelocityPct, 100), ".\\SKILLS\\SkillsPal.cpp", 0x1ca);
-    D2Common::PATH::DynamicPath::PATH_CalculatePath(pPath, pUnit, 0);
+    D2Common::PATH::DynamicPath::SetVelocities(pPath, D2Common::DATATBLS::DataTbls::D2ApplyPercent(nVelocity, D2Common::Skills::GetManaCostMultiplier(eSkill) + nVelocityPct, 100), ".\\SKILLS\\SkillsPal.cpp", 0x1ca);
+    D2Common::PATH::DynamicPath::CalcPath(pPath, pUnit, 0);
     if (pTarget) {
       UNIT::CUnit::FaceTarget(pUnit, 1);
     }
 
-    D2Common::Skills::SKILL_SetFlags(pSkill, 0x1001);
-    D2Common::Skills::SKILL_SetParam3(pSkill, 0);
+    D2Common::Skills::SetFlags(pSkill, 0x1001);
+    D2Common::Skills::SetParam3(pSkill, 0);
     Skills::SKILL_CreateActiveSkillStatList(pUnit);
     return 1;
 }
@@ -397,7 +397,7 @@ static inline D2UnitStrc * __stdcall SKILLS_FindClosestTargetExcludingGUID(D2Uni
 // 1.14d mac: 00091ba6
 int32_t __fastcall SKILL_GetSequenceEventFrame(D2UnitStrc * pUnit) {
     int nFrameIdx;
-    D2MonSeqTxt* pSeqTxt = D2Common::Merc::MERC_GetSequenceTxt(pUnit);
+    D2MonSeqTxt* pSeqTxt = D2Common::Merc::GetSequenceTxt(pUnit);
     if (!pSeqTxt) {
       return 7;
     }
@@ -425,9 +425,9 @@ BOOL __fastcall Skills_CltDoFunc_Pal_Charge(D2UnitStrc * pUnit, eD2Skills eSkill
       return 0;
     }
 
-    uint32_t nSkillFlags = D2Common::Skills::SKILL_GetFlags(pSkill);
+    uint32_t nSkillFlags = D2Common::Skills::GetFlags(pSkill);
     int32_t nFrameRate = 0xf;
-    D2MonSeqTxt* pSeqTxt = D2Common::Merc::MERC_GetSequenceTxt(pUnit);
+    D2MonSeqTxt* pSeqTxt = D2Common::Merc::GetSequenceTxt(pUnit);
     if (pSeqTxt) {
       nFrameRate = D2Common::Merc::GetCounter2(pUnit);
     }
@@ -436,8 +436,8 @@ BOOL __fastcall Skills_CltDoFunc_Pal_Charge(D2UnitStrc * pUnit, eD2Skills eSkill
     if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER && UnitGetType(pUnit) != UNIT_MONSTER || pUnit->nActionFrame != 3) {
       int32_t pSavedTarget;
       pCurrentTarget = 0;
-      eUnitType = D2Common::Skills::SKILL_GetParam1(pSkill);
-      pSavedTarget = D2Common::Skills::SKILL_GetParam2(pSkill);
+      eUnitType = D2Common::Skills::GetParam1(pSkill);
+      pSavedTarget = D2Common::Skills::GetParam2(pSkill);
       if (eUnitType != UNIT_COUNT) {
         pCurrentTarget = UNIT::CUnit::UNITS_FindClientSideUnit(pSavedTarget, eUnitType);
       }
@@ -445,7 +445,7 @@ BOOL __fastcall Skills_CltDoFunc_Pal_Charge(D2UnitStrc * pUnit, eD2Skills eSkill
         if (pCurrentTarget) {
           bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pCurrentTarget, 0);
           if (bInMeleeRange) {
-            D2Common::Skills::SKILL_SetFlags(pSkill, 0);
+            D2Common::Skills::SetFlags(pSkill, 0);
             D2Common::Units::SetSequenceFrame(pUnit, nEventFrame + 1);
             pUnit->nFrameCount = nFrameRate << 8;
             return 1;
@@ -456,17 +456,17 @@ BOOL __fastcall Skills_CltDoFunc_Pal_Charge(D2UnitStrc * pUnit, eD2Skills eSkill
           if (pFindResult) {
             bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pFindResult, 0);
             if (bInMeleeRange) {
-              D2Common::Skills::SKILL_SetFlags(pSkill, 0);
-              D2Common::Skills::SKILL_SetParam1(pSkill, GetTypeInline(pFindResult));
-              D2Common::Skills::SKILL_SetParam2(pSkill, GetGUIDInline(pFindResult));
+              D2Common::Skills::SetFlags(pSkill, 0);
+              D2Common::Skills::SetParam1(pSkill, GetTypeInline(pFindResult));
+              D2Common::Skills::SetParam2(pSkill, GetGUIDInline(pFindResult));
               return 1;
             }
           }
 
-          D2Common::Skills::SKILL_SetFlags(pSkill, 0);
+          D2Common::Skills::SetFlags(pSkill, 0);
           if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-            nFrameRate = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pUnit);
-            nFrameRate = D2Common::DATATBLS::MonsterTbls::ValidateClassId(nFrameRate);
+            nFrameRate = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
+            nFrameRate = D2Common::DATATBLS::MonsterTbls::CheckClassId(nFrameRate);
             switch (nFrameRate) {
               case 0x1b4:
                 {
@@ -485,28 +485,28 @@ BOOL __fastcall Skills_CltDoFunc_Pal_Charge(D2UnitStrc * pUnit, eD2Skills eSkill
         if (pUnit->nSeqFrame >> 8 >= nEventFrame) {
           D2Common::Units::SetSequenceFrame(pUnit, 0);
           pUnit->nFrameCount = nFrameRate << 8;
-          D2Common::Skills::SKILL_SetFlags(pSkill, 1);
+          D2Common::Skills::SetFlags(pSkill, 1);
         }
 
         pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
-        nFrameRate = D2Common::Skills::SKILL_GetParam3(pSkill);
+        nFrameRate = D2Common::Skills::GetParam3(pSkill);
         if (nFrameRate < 2) {
           nFrameRate++;
         }
 
-        D2Common::Skills::SKILL_SetParam3(pSkill, nFrameRate);
+        D2Common::Skills::SetParam3(pSkill, nFrameRate);
         return 1;
       }
 
-      D2Common::Skills::SKILL_SetFlags(pSkill, 0);
-      D2Common::Skills::SKILL_SetParam1(pSkill, 0);
-      D2Common::Skills::SKILL_SetParam2(pSkill, 0);
+      D2Common::Skills::SetFlags(pSkill, 0);
+      D2Common::Skills::SetParam1(pSkill, 0);
+      D2Common::Skills::SetParam2(pSkill, 0);
       pUnit->nFrameCount = (nFrameRate - (pUnit->nSeqFrame >> 8)) * 0x100;
       if (!pCurrentTarget && !(pCurrentTarget = Skills::SKILL_FindClosestTargetWithStats(pUnit, 0, 0, 3, 3, -1, nullptr))) {
         return 0;
       }
 
-      D2Common::PATH::DynamicPath::PATH_SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pCurrentTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pCurrentTarget), 0);
+      D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pCurrentTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pCurrentTarget), 0);
       return 1;
     } else {
       UNIT::UnitSnd::UNITSND_PlayAttackSound(pUnit, pUnit->eAnimMode.ePlayerMode, 0);
@@ -517,10 +517,10 @@ BOOL __fastcall Skills_CltDoFunc_Pal_Charge(D2UnitStrc * pUnit, eD2Skills eSkill
 
 // 1.14d mac: 00091f95
 void __fastcall SKILL_StopAndClearUninterruptable(D2UnitStrc * pUnit, eD2Skills eSkill) {
-    D2SkillStrc* pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, eSkill);
-    uint32_t nSkillFlags = D2Common::Skills::SKILL_GetFlags(pSkill);
+    D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, eSkill);
+    uint32_t nSkillFlags = D2Common::Skills::GetFlags(pSkill);
     if (nSkillFlags & 1) {
-      D2Common::Skills::SKILL_SetFlags(pSkill, nSkillFlags | 2);
+      D2Common::Skills::SetFlags(pSkill, nSkillFlags | 2);
     }
 
     D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_uninterruptable, 0);
@@ -561,7 +561,7 @@ BOOL __fastcall SKILL_ExecuteItemCast(D2UnitStrc * pUnit, eD2Skills eSkill, int3
     uint32_t nClientDoFuncResult = 0;
     if (pSkillTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
       BOOL bCorpseStateSet = FALSE;
-      if (pTargetUnit && UNIT::CUnit::IsActive(pTargetUnit) && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTargetUnit, STATE_corpse_noselect)) {
+      if (pTargetUnit && UNIT::CUnit::IsActive(pTargetUnit) && D2Common::DATATBLS::ItemStats::StatsGetState(pTargetUnit, STATE_corpse_noselect)) {
         bCorpseStateSet = TRUE;
         D2Common::DATATBLS::ItemStats::SetState(pTargetUnit, STATE_corpse_noselect, 0);
       }

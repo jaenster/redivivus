@@ -33,7 +33,7 @@ namespace D2Common { namespace Drlg { namespace Path {
 
 // Applies a directional offset to a missile's position based on the owner's facing direction and an offset radius. Uses sin/cos lookup tables to compute the X/Y displacement.
 // 1.14d mac: 0018261f
-void __fastcall DRLGPATH_ApplyMissileOffset(D2DynamicPathStrc * pDynamicPath) {
+void __fastcall ApplyMissileOffset(D2DynamicPathStrc * pDynamicPath) {
     if (!pDynamicPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ea);
       exit(-1);
@@ -52,7 +52,7 @@ void __fastcall DRLGPATH_ApplyMissileOffset(D2DynamicPathStrc * pDynamicPath) {
 
 // Writes the effective target position (pOutPos->nX, pOutPos->nY) for a missile by reading its owner unit's position via pGfxDataCopy (static or dynamic path). If the missile carries a non-zero offset radius in uSideData[4], applies a direction-based polar offset using the sinTable, allowing missiles to spiral or orbit around their target point.
 // 1.14d mac: 001826f7
-void __fastcall DRLGPATH_GetMissileTargetPosition(D2PathPointStrc * pOutPos, D2DynamicPathStrc * pDynamicPath) {
+void __fastcall GetMissileTargetPosition(D2PathPointStrc * pOutPos, D2DynamicPathStrc * pDynamicPath) {
     if (!pDynamicPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x201);
       exit(-1);
@@ -75,7 +75,7 @@ void __fastcall DRLGPATH_GetMissileTargetPosition(D2PathPointStrc * pOutPos, D2D
 
 // Computes a weighted distance between two packed coordinates. Uses a lookup table for distances within 8 tiles, falls back to a simple heuristic (minor + major*2) for larger distances.
 // 1.14d mac: 00182839
-int32_t __stdcall DRLGPATH_GetWeightedDistancePacked(uint32_t nPackedPos1, uint32_t nPackedPos2) {
+int32_t __stdcall GetWeightedDistancePacked(uint32_t nPackedPos1, uint32_t nPackedPos2) {
     // Static local variables (originally global data)
     static int gaPathWeightTable[64] = {
     -0x1,
@@ -142,7 +142,7 @@ int32_t __stdcall DRLGPATH_GetWeightedDistancePacked(uint32_t nPackedPos1, uint3
     0x9,
     0xa,
     0xb
-}; D2_STATIC_GUARD(gaPathWeightTable, "D2Common::Drlg::Path::DRLGPATH_GetWeightedDistancePacked::gaPathWeightTable");
+}; D2_STATIC_GUARD(gaPathWeightTable, "D2Common::Drlg::Path::GetWeightedDistancePacked::gaPathWeightTable");
 
     int nAbsDX = (uint16_t)nPackedPos1 - (uint16_t)nPackedPos2;
     if (nAbsDX < 0) {
@@ -169,7 +169,7 @@ int32_t __stdcall DRLGPATH_GetWeightedDistancePacked(uint32_t nPackedPos1, uint3
 
 // Given a triplet of candidate directions (from GetPathDirectionTriplet), checks each against collision and returns the first non-blocked direction. Used by path smoothing and movement.
 // 1.14d mac: 001815fb
-static BOOL __stdcall DRLGPATH_FindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint, int * pnDirTriplet, int * pnChosenDir, D2PathTypeArg * pPathTypeArg) {
+static BOOL __stdcall sFindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint, int * pnDirTriplet, int * pnChosenDir, D2PathTypeArg * pPathTypeArg) {
     if (!(Units::GetTypeInline(pPathTypeArg->pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetTypeInline(pPathTypeArg->pDynamicPath->pOwner) == UNIT_MONSTER)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34);
       exit(-1);
@@ -180,14 +180,14 @@ static BOOL __stdcall DRLGPATH_FindNonBlockedDirectionFromTriplet(D2PathPointStr
     const int nCollisionMask = pPathTypeArg->nCollisionMask;
     const int nX0 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[0]].x);
     const int nY0 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[0]].y);
-    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, nX0, nY0, nCollisionPattern, nCollisionMask)) {
+    if (!Collision::CheckCollisionBlockPlayerType(pRoom, nX0, nY0, nCollisionPattern, nCollisionMask)) {
       *pnChosenDir = pnDirTriplet[0];
       return 1;
     }
 
     const int nX1 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[1]].x);
     const int nY1 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[1]].y);
-    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, nX1, nY1, nCollisionPattern, nCollisionMask)) {
+    if (!Collision::CheckCollisionBlockPlayerType(pRoom, nX1, nY1, nCollisionPattern, nCollisionMask)) {
       *pnChosenDir = pnDirTriplet[1];
       return 1;
     }
@@ -199,7 +199,7 @@ static BOOL __stdcall DRLGPATH_FindNonBlockedDirectionFromTriplet(D2PathPointStr
 
     const int nX2 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[2]].x);
     const int nY2 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[2]].y);
-    if (!Collision::CheckCollision_BlockPlayer_Type(pRoom, nX2, nY2, nCollisionPattern, nCollisionMask)) {
+    if (!Collision::CheckCollisionBlockPlayerType(pRoom, nX2, nY2, nCollisionPattern, nCollisionMask)) {
       *pnChosenDir = pnDirTriplet[2];
       return 1;
     }
@@ -207,9 +207,9 @@ static BOOL __stdcall DRLGPATH_FindNonBlockedDirectionFromTriplet(D2PathPointStr
     return 0;
 }
 
-// Raycasts a straight line from a packed source coord (nParam, hi/lo = x/y) toward a packed destination coord (*pnParam) in fixed-point 16.16, stepping by the normalized velocity vector (pVelocity[0]/[1]) along the major axis. At each cell transition it calls Collision::CheckCollision_BlockPlayer_Type with the path's unit width and collision pattern. Returns 1 if the line is clear; on a blocked cell returns 0 and writes the last free position back into *pnParam. Degenerate inputs trigger UnrecoverableInternalErrorHalt.
-// Stack-slot reuse: the nParam slot holds the packed current cell (Y << 16 | X) passed to CheckCollision_BlockPlayer_Type.
-static BOOL __stdcall DRLGPATH_RaycastCollisionLine(D2DynamicPathStrc * pPathArg, POINT * pVelocity, D2PathPointStrc tStartCoord, D2PathPointStrc * pDestination) {
+// Raycasts a straight line from a packed source coord (nParam, hi/lo = x/y) toward a packed destination coord (*pnParam) in fixed-point 16.16, stepping by the normalized velocity vector (pVelocity[0]/[1]) along the major axis. At each cell transition it calls Collision::CheckCollisionBlockPlayerType with the path's unit width and collision pattern. Returns 1 if the line is clear; on a blocked cell returns 0 and writes the last free position back into *pnParam. Degenerate inputs trigger UnrecoverableInternalErrorHalt.
+// Stack-slot reuse: the nParam slot holds the packed current cell (Y << 16 | X) passed to CheckCollisionBlockPlayerType.
+static BOOL __stdcall sRaycastCollisionLine(D2DynamicPathStrc * pPathArg, POINT * pVelocity, D2PathPointStrc tStartCoord, D2PathPointStrc * pDestination) {
     D2RoomStrc* pRoom = pPathArg->pRoom;
     eD2CollisionShapeType nCollisionPattern = pPathArg->nCollisionPattern;
     int32_t nCollisionMask = pPathArg->nMoveTestCollisionMask;
@@ -226,7 +226,7 @@ static BOOL __stdcall DRLGPATH_RaycastCollisionLine(D2DynamicPathStrc * pPathArg
       exit(-1);
     }
 
-    DRLGPATH_NormalizeFixedPointPair(&nVelocityX, &nVelocityY);
+    NormalizeFixedPointPair(&nVelocityX, &nVelocityY);
     if ((nDeltaX < 0 ? -nDeltaX : nDeltaX) > (nDeltaY < 0 ? -nDeltaY : nDeltaY)) {
       while (tPrevPoint.nX != tTargetPoint.nX) {
         int nNewX = nVelocityX + nX;
@@ -235,7 +235,7 @@ static BOOL __stdcall DRLGPATH_RaycastCollisionLine(D2DynamicPathStrc * pPathArg
         tNewPoint.nX = (uint16_t)(nNewX >> 16);
         tNewPoint.nY = (uint16_t)(nNewY >> 16);
         if (tPrevPoint.nX != tNewPoint.nX || tPrevPoint.nY != tNewPoint.nY) {
-          if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tNewPoint.nX, tNewPoint.nY, nCollisionPattern, nCollisionMask)) {
+          if (Collision::CheckCollisionBlockPlayerType(pRoom, tNewPoint.nX, tNewPoint.nY, nCollisionPattern, nCollisionMask)) {
             *pDestination = tPrevPoint;
             return 0;
           }
@@ -252,7 +252,7 @@ static BOOL __stdcall DRLGPATH_RaycastCollisionLine(D2DynamicPathStrc * pPathArg
         tNewPoint.nX = (uint16_t)(nNewX >> 16);
         tNewPoint.nY = (uint16_t)(nNewY >> 16);
         if (tPrevPoint.nX != tNewPoint.nX || tPrevPoint.nY != tNewPoint.nY) {
-          if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tNewPoint.nX, tNewPoint.nY, nCollisionPattern, nCollisionMask)) {
+          if (Collision::CheckCollisionBlockPlayerType(pRoom, tNewPoint.nX, tNewPoint.nY, nCollisionPattern, nCollisionMask)) {
             *pDestination = tPrevPoint;
             return 0;
           }
@@ -276,7 +276,7 @@ static BOOL __stdcall DRLGPATH_RaycastCollisionLine(D2DynamicPathStrc * pPathArg
 
 // Performs a Bresenham line raycast between two packed positions, checking collision at each step. Handles all octant cases (X-major, Y-major, diagonal). Returns 0 if blocked, 1 if path is clear.
 // 1.14d mac: 00181dfb
-static BOOL __stdcall DRLGPATH_RaycastBresenhamLine(D2PathPointStrc tStartCoord, D2PathPointStrc * pTargetPos, D2DynamicPathStrc * pDynamicPath) {
+static BOOL __stdcall sRaycastBresenhamLine(D2PathPointStrc tStartCoord, D2PathPointStrc * pTargetPos, D2DynamicPathStrc * pDynamicPath) {
     D2RoomStrc* pRoom = pDynamicPath->pRoom;
     eD2CollisionShapeType nCollisionPattern = pDynamicPath->nCollisionPattern;
     int32_t nCollisionMask = pDynamicPath->nMoveTestCollisionMask;
@@ -295,7 +295,7 @@ static BOOL __stdcall DRLGPATH_RaycastBresenhamLine(D2PathPointStrc tStartCoord,
         nStepY = nDeltaY >= 0 ? 1 : -1;
         while (tLastFree.nY != tTargetPoint.nY) {
           tCurPoint.nY += nStepY;
-          if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tStartCoord.nX, tCurPoint.nY, nCollisionPattern, nCollisionMask)) {
+          if (Collision::CheckCollisionBlockPlayerType(pRoom, tStartCoord.nX, tCurPoint.nY, nCollisionPattern, nCollisionMask)) {
             *pTargetPos = tLastFree;
             return 0;
           }
@@ -309,7 +309,7 @@ static BOOL __stdcall DRLGPATH_RaycastBresenhamLine(D2PathPointStrc tStartCoord,
       int nError = nPointsY;
       while (tLastFree.nX != tTargetPoint.nX) {
         tCurPoint.nX += nStepX;
-        if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tCurPoint.nX, tCurPoint.nY, nCollisionPattern, nCollisionMask)) {
+        if (Collision::CheckCollisionBlockPlayerType(pRoom, tCurPoint.nX, tCurPoint.nY, nCollisionPattern, nCollisionMask)) {
           *pTargetPos = tLastFree;
           return 0;
         }
@@ -318,7 +318,7 @@ static BOOL __stdcall DRLGPATH_RaycastBresenhamLine(D2PathPointStrc tStartCoord,
           nError -= nPointsX;
           tCurPoint.nY += nStepY;
           if (nError > 0) {
-            if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tCurPoint.nX, tCurPoint.nY, nCollisionPattern, nCollisionMask)) {
+            if (Collision::CheckCollisionBlockPlayerType(pRoom, tCurPoint.nX, tCurPoint.nY, nCollisionPattern, nCollisionMask)) {
               *pTargetPos = tLastFree;
               return 0;
             }
@@ -334,7 +334,7 @@ static BOOL __stdcall DRLGPATH_RaycastBresenhamLine(D2PathPointStrc tStartCoord,
         nStepX = nDeltaX >= 0 ? 1 : -1;
         while (tLastFree.nX != tTargetPoint.nX) {
           tCurPoint.nX += nStepX;
-          if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tCurPoint.nX, tStartCoord.nY, nCollisionPattern, nCollisionMask)) {
+          if (Collision::CheckCollisionBlockPlayerType(pRoom, tCurPoint.nX, tStartCoord.nY, nCollisionPattern, nCollisionMask)) {
             *pTargetPos = tLastFree;
             return 0;
           }
@@ -348,7 +348,7 @@ static BOOL __stdcall DRLGPATH_RaycastBresenhamLine(D2PathPointStrc tStartCoord,
       int nError = nPointsX;
       while (tLastFree.nY != tTargetPoint.nY) {
         tCurPoint.nY += nStepY;
-        if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tCurPoint.nX, tCurPoint.nY, nCollisionPattern, nCollisionMask)) {
+        if (Collision::CheckCollisionBlockPlayerType(pRoom, tCurPoint.nX, tCurPoint.nY, nCollisionPattern, nCollisionMask)) {
           *pTargetPos = tLastFree;
           return 0;
         }
@@ -357,7 +357,7 @@ static BOOL __stdcall DRLGPATH_RaycastBresenhamLine(D2PathPointStrc tStartCoord,
           nError -= nPointsY;
           tCurPoint.nX += nStepX;
           if (nError > 0) {
-            if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tCurPoint.nX, tCurPoint.nY, nCollisionPattern, nCollisionMask)) {
+            if (Collision::CheckCollisionBlockPlayerType(pRoom, tCurPoint.nX, tCurPoint.nY, nCollisionPattern, nCollisionMask)) {
               *pTargetPos = tLastFree;
               return 0;
             }
@@ -373,7 +373,7 @@ static BOOL __stdcall DRLGPATH_RaycastBresenhamLine(D2PathPointStrc tStartCoord,
     while (tLastFree.nX != tTargetPoint.nX) {
       tCurPoint.nX += nStepX;
       tCurPoint.nY += nStepY;
-      if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tCurPoint.nX, tCurPoint.nY, nCollisionPattern, nCollisionMask)) {
+      if (Collision::CheckCollisionBlockPlayerType(pRoom, tCurPoint.nX, tCurPoint.nY, nCollisionPattern, nCollisionMask)) {
         *pTargetPos = tLastFree;
         return 0;
       }
@@ -384,7 +384,7 @@ static BOOL __stdcall DRLGPATH_RaycastBresenhamLine(D2PathPointStrc tStartCoord,
 
 // Checks if a target position is reachable from a unit's current dynamic path position. Validates unit type (player/monster), handles zero-velocity case, and performs a Bresenham line collision check.
 // 1.14d mac: 001819a2
-static BOOL DRLGPATH_CheckTargetReachable(D2PathPointStrc * pTargetPos, D2DynamicPathStrc * pDynamicPath) {
+static BOOL sCheckTargetReachable(D2PathPointStrc * pTargetPos, D2DynamicPathStrc * pDynamicPath) {
     D2PathPointStrc tPoint;
     if (!(Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_MONSTER)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x144);
@@ -412,7 +412,7 @@ static BOOL DRLGPATH_CheckTargetReachable(D2PathPointStrc * pTargetPos, D2Dynami
       return 0;
     }
 
-    PATH::Path::DRLGPATH_AdvanceAlongPathPoints(pDynamicPath, 1, 1);
+    PATH::Path::DrlgPathAdvanceAlongPathPoints(pDynamicPath, 1, 1);
     if (!pDynamicPath->dwVelocity) {
       pTargetPos->nX = pDynamicPath->Coords.tSubtile.nPosX;
       pTargetPos->nY = pDynamicPath->Coords.tSubtile.nPosY;
@@ -421,12 +421,12 @@ static BOOL DRLGPATH_CheckTargetReachable(D2PathPointStrc * pTargetPos, D2Dynami
 
     tPoint.nX = pDynamicPath->Coords.tSubtile.nPosX;
     tPoint.nY = pDynamicPath->Coords.tSubtile.nPosY;
-    return DRLGPATH_RaycastBresenhamLine(tPoint, pTargetPos, pDynamicPath);
+    return sRaycastBresenhamLine(tPoint, pTargetPos, pDynamicPath);
 }
 
-// Smooths a path by iterating through waypoints, choosing the best non-blocked direction at each step using direction triplets and collision checks. Builds a refined path with fewer unnecessary turns. Returns the waypoint count, which it also stores into pDynamicPath->dwPathPoints - the tail is MOV [ECX+0x28],EAX at 00679c71, so the count is live in EAX at the RET. PATH_FindPathToward tail-returns it for the nDirOffset case; typing this void made that caller return an uninitialised local, which reached PATH_CalculatePath as a waypoint count of ~2e9 and indexed PathPoints[] off the end.
+// Smooths a path by iterating through waypoints, choosing the best non-blocked direction at each step using direction triplets and collision checks. Builds a refined path with fewer unnecessary turns. Returns the waypoint count, which it also stores into pDynamicPath->dwPathPoints - the tail is MOV [ECX+0x28],EAX at 00679c71, so the count is live in EAX at the RET. FindPathToward tail-returns it for the nDirOffset case; typing this void made that caller return an uninitialised local, which reached CalcPath as a waypoint count of ~2e9 and indexed PathPoints[] off the end.
 // 1.14d mac: 0018141b
-int32_t __fastcall DRLGPATH_SmoothPathPoints(D2PathTypeArg * pPathTypeArg) {
+int32_t __fastcall SmoothPathPoints(D2PathTypeArg * pPathTypeArg) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
     int nPrevDir = 0xff;
     int nPathPoints = pDynamicPath->dwPathPoints;
@@ -444,12 +444,12 @@ int32_t __fastcall DRLGPATH_SmoothPathPoints(D2PathTypeArg * pPathTypeArg) {
 
       bSegmentEndAdded = FALSE;
       int32_t aDirTriplet[3];
-      vc8_thiscall(DRLGPATH_GetPathDirectionTripletPacked)(aDirTriplet, tSegmentEnd, tTarget);
+      vc8_thiscall(GetPathDirectionTripletPacked)(aDirTriplet, tSegmentEnd, tTarget);
       aDirTriplet[0] = aDirTriplet[0] + nDirOffset & 7;
       aDirTriplet[1] = aDirTriplet[1] + nDirOffset & 7;
       aDirTriplet[2] = aDirTriplet[2] + nDirOffset & 7;
       int nDir;
-      if (!DRLGPATH_FindNonBlockedDirectionFromTriplet(tSegmentEnd, aDirTriplet, &nDir, pPathTypeArg) || (nDir - 4 & 7) == nPrevDir) {
+      if (!sFindNonBlockedDirectionFromTriplet(tSegmentEnd, aDirTriplet, &nDir, pPathTypeArg) || (nDir - 4 & 7) == nPrevDir) {
         break;
       }
 
@@ -474,25 +474,25 @@ int32_t __fastcall DRLGPATH_SmoothPathPoints(D2PathTypeArg * pPathTypeArg) {
     return nPathPoints;
 }
 
-// Builds a coarse dynamic path from the unit's current position toward the target stored in pPathTypeArg, writing waypoints into pDynamicPath->PathPoints and returning the count. If a direction offset is already set, delegates to DRLGPATH_SmoothPathPoints. Otherwise: if the target is directly reachable (CheckTargetReachable) or within the IDA* distance threshold, emits a single waypoint; else walks step-by-step toward the target via DRLGPATH_GetPathDirectionTripletPacked + FindNonBlockedDirectionFromTriplet (using gPathDirectionOffsetsX/Y), recording a waypoint each time the chosen direction changes, bounded by nDistMax iterations and anti-backtracking.
+// Builds a coarse dynamic path from the unit's current position toward the target stored in pPathTypeArg, writing waypoints into pDynamicPath->PathPoints and returning the count. If a direction offset is already set, delegates to SmoothPathPoints. Otherwise: if the target is directly reachable (CheckTargetReachable) or within the IDA* distance threshold, emits a single waypoint; else walks step-by-step toward the target via GetPathDirectionTripletPacked + FindNonBlockedDirectionFromTriplet (using gPathDirectionOffsetsX/Y), recording a waypoint each time the chosen direction changes, bounded by nDistMax iterations and anti-backtracking.
 // 1.14d mac: 00181779
-int32_t __fastcall PATH_FindPathToward(D2PathTypeArg * pPathTypeArg) {
+int32_t __fastcall FindPathToward(D2PathTypeArg * pPathTypeArg) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
     pDynamicPath->nPathPointIndex = 0;
     pDynamicPath->dwPathPoints = 0;
     if (pDynamicPath->nDirOffset) {
-      return DRLGPATH_SmoothPathPoints(pPathTypeArg);
+      return SmoothPathPoints(pPathTypeArg);
     }
 
     D2PathPointStrc ptNext = pPathTypeArg->tTargetCoord;
     pDynamicPath->PathPoints[0] = ptNext;
-    if (DRLGPATH_CheckTargetReachable(&ptNext, pDynamicPath)) {
+    if (sCheckTargetReachable(&ptNext, pDynamicPath)) {
       pDynamicPath->PathPoints[pDynamicPath->dwPathPoints] = ptNext;
       pDynamicPath->dwPathPoints++;
       return pDynamicPath->dwPathPoints;
     }
 
-    if (DRLGPATH_GetWeightedDistancePacked((uint32_t)d2_bits_of(ptNext), (uint32_t)d2_bits_of(pPathTypeArg->tTargetCoord)) <= (int)(uint32_t)pPathTypeArg->nIdaStarVariable) {
+    if (GetWeightedDistancePacked((uint32_t)d2_bits_of(ptNext), (uint32_t)d2_bits_of(pPathTypeArg->tTargetCoord)) <= (int)(uint32_t)pPathTypeArg->nIdaStarVariable) {
       pDynamicPath->PathPoints[pDynamicPath->dwPathPoints] = ptNext;
       pDynamicPath->dwPathPoints++;
       return pDynamicPath->dwPathPoints;
@@ -521,9 +521,9 @@ int32_t __fastcall PATH_FindPathToward(D2PathTypeArg * pPathTypeArg) {
 
         bTurned = FALSE;
         int aDirTriplet[3];
-        vc8_thiscall(DRLGPATH_GetPathDirectionTripletPacked)(aDirTriplet, (uint32_t)d2_bits_of(ptPoint), (uint32_t)d2_bits_of(ptNext));
+        vc8_thiscall(GetPathDirectionTripletPacked)(aDirTriplet, (uint32_t)d2_bits_of(ptPoint), (uint32_t)d2_bits_of(ptNext));
         uint32_t nDir;
-        if (!DRLGPATH_FindNonBlockedDirectionFromTriplet((uint32_t)d2_bits_of(ptPoint), aDirTriplet, (int*)&nDir, pPathTypeArg) || ((nDir - 4) & 7) == nPrevDir) {
+        if (!sFindNonBlockedDirectionFromTriplet((uint32_t)d2_bits_of(ptPoint), aDirTriplet, (int*)&nDir, pPathTypeArg) || ((nDir - 4) & 7) == nPrevDir) {
           break;
         }
 
@@ -554,29 +554,29 @@ int32_t __fastcall PATH_FindPathToward(D2PathTypeArg * pPathTypeArg) {
 }
 
 // 1.14d mac: 00181ab3
-int32_t __fastcall PATH_FindPathTowardFromStart(D2PathTypeArg * pPathTypeArg) {
+int32_t __fastcall FindPathTowardFromStart(D2PathTypeArg * pPathTypeArg) {
     pPathTypeArg->pDynamicPath->nPathPointIndex = 0;
-    int32_t nResult = PATH_FindPathToward(pPathTypeArg);
+    int32_t nResult = FindPathToward(pPathTypeArg);
     return nResult;
 }
 
 // 1.14d mac: 00181ac9
-int32_t __fastcall PATH_FindPathSmoothed(D2PathTypeArg * pPathTypeArg) {
+int32_t __fastcall FindPathSmoothed(D2PathTypeArg * pPathTypeArg) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
     pDynamicPath->nPathPointIndex = 0;
     pDynamicPath->nDirOffset = -4;
-    int32_t nSmoothedCount1 = DRLGPATH_SmoothPathPoints(pPathTypeArg);
+    int32_t nSmoothedCount1 = SmoothPathPoints(pPathTypeArg);
     if (!nSmoothedCount1) {
       return 0;
     }
 
     pDynamicPath->dwPathPoints = nSmoothedCount1;
     pDynamicPath->nDirOffset = -2;
-    int32_t nSmoothedCount2 = DRLGPATH_SmoothPathPoints(pPathTypeArg);
+    int32_t nSmoothedCount2 = SmoothPathPoints(pPathTypeArg);
     int nCountDelta = nSmoothedCount2 - nSmoothedCount1;
     if (!nCountDelta) {
       pDynamicPath->nDirOffset = 2;
-      nCountDelta = DRLGPATH_SmoothPathPoints(pPathTypeArg);
+      nCountDelta = SmoothPathPoints(pPathTypeArg);
       nCountDelta -= nSmoothedCount1;
     }
 
@@ -584,16 +584,16 @@ int32_t __fastcall PATH_FindPathSmoothed(D2PathTypeArg * pPathTypeArg) {
     return nCountDelta + nSmoothedCount1;
 }
 
-// Finds a path from source to destination by first trying PATH_FindPathToward (greedy/directional). If the result doesn't reach the destination and the straight-line distance is short enough (squared distance &lt; 0x145), falls back to PATH_FindPathAStarAlt; if A* also fails, retries the directional search. Returns the waypoint count.
+// Finds a path from source to destination by first trying FindPathToward (greedy/directional). If the result doesn't reach the destination and the straight-line distance is short enough (squared distance &lt; 0x145), falls back to PATH_FindPathAStarAlt; if A* also fails, retries the directional search. Returns the waypoint count.
 // 1.14d mac: 00181b42
-int32_t __fastcall PATH_FindPathTowardWithAStarFallback(D2PathTypeArg * pPathTypeArg) {
+int32_t __fastcall FindPathTowardWithAStarFallback(D2PathTypeArg * pPathTypeArg) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
     pDynamicPath->nPathPointIndex = 0;
     pDynamicPath->dwPathPoints = 0;
-    int32_t nPathPoints = PATH_FindPathToward(pPathTypeArg);
+    int32_t nPathPoints = FindPathToward(pPathTypeArg);
     if (nPathPoints) {
       D2PathPointStrc tLastPoint = pDynamicPath->PathPoints[nPathPoints - 1];
-      if (DRLGPATH_GetWeightedDistancePacked(tLastPoint, pPathTypeArg->tTargetCoord) <= pPathTypeArg->nIdaStarVariable
+      if (GetWeightedDistancePacked(tLastPoint, pPathTypeArg->tTargetCoord) <= pPathTypeArg->nIdaStarVariable
         && (tLastPoint.nX != pPathTypeArg->tStartCoord.nX || tLastPoint.nY != pPathTypeArg->tStartCoord.nY)) {
         return nPathPoints;
       }
@@ -604,13 +604,13 @@ int32_t __fastcall PATH_FindPathTowardWithAStarFallback(D2PathTypeArg * pPathTyp
     int32_t nDeltaY = pPathTypeArg->tStartCoord.nY - pPathTypeArg->tTargetCoord.nY;
     int32_t nAbsDeltaY = nDeltaY < 0 ? -nDeltaY : nDeltaY;
     if (nAbsDeltaX * nAbsDeltaX + nAbsDeltaY * nAbsDeltaY <= 18 * 18) {
-      int32_t nAStarPathPoints = PATH_FindPathAStarLocalPool(pPathTypeArg);
+      int32_t nAStarPathPoints = FindPathAStarLocalPool(pPathTypeArg);
       if (nAStarPathPoints) {
         return nAStarPathPoints;
       }
 
       if (nPathPoints) {
-        nPathPoints = PATH_FindPathToward(pPathTypeArg);
+        nPathPoints = FindPathToward(pPathTypeArg);
       }
     }
 
@@ -618,12 +618,12 @@ int32_t __fastcall PATH_FindPathTowardWithAStarFallback(D2PathTypeArg * pPathTyp
 }
 
 // 1.14d mac: 00181c17
-int32_t __fastcall PATH_FindPathSingleStep(D2PathTypeArg * pPathTypeArg) {
+int32_t __fastcall FindPathSingleStep(D2PathTypeArg * pPathTypeArg) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
     pDynamicPath->nPathPointIndex = 0;
     D2PathPointStrc ptTarget = pPathTypeArg->tTargetCoord;
     pDynamicPath->PathPoints[0] = ptTarget;
-    DRLGPATH_CheckTargetReachable(&ptTarget, pDynamicPath);
+    sCheckTargetReachable(&ptTarget, pDynamicPath);
     if (pPathTypeArg->tStartCoord.nX == ptTarget.nX && pPathTypeArg->tStartCoord.nY == ptTarget.nY) {
       return 0;
     }
@@ -634,17 +634,17 @@ int32_t __fastcall PATH_FindPathSingleStep(D2PathTypeArg * pPathTypeArg) {
 }
 
 // 1.14d mac: 00181c73
-int32_t __fastcall PATH_FindPathForceMove(D2PathTypeArg * pPathTypeArg) {
+int32_t __fastcall FindPathForceMove(D2PathTypeArg * pPathTypeArg) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
     pDynamicPath->nPathPointIndex = 0;
     pDynamicPath->PathPoints[0] = pPathTypeArg->tTargetCoord;
-    DRLGPATH_CheckTargetReachable(pDynamicPath->PathPoints, pDynamicPath);
+    sCheckTargetReachable(pDynamicPath->PathPoints, pDynamicPath);
     return 1;
 }
 
 // Pathfinding callback that computes a knockback destination for a unit. Derives displacement from source to target using the dominant-axis normalisation scaled by half the path's nDist, then raycasts (Bresenham) the resulting endpoint back through collision geometry. Writes the final reachable point into pDynamicPath->PathPoints[0] and sets dwPathPoints=1. Returns 1 if the unit actually moved, 0 if blocked at source.
 // 1.14d mac: 00181ca4
-int32_t __fastcall PATH_FindPathKnockback(D2PathTypeArg * pPathTypeArg) {
+int32_t __fastcall FindPathKnockback(D2PathTypeArg * pPathTypeArg) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
     int nDeltaX = 0;
     int nDeltaY = 0;
@@ -667,7 +667,7 @@ int32_t __fastcall PATH_FindPathKnockback(D2PathTypeArg * pPathTypeArg) {
     }
 
     pDynamicPath->PathPoints[0] = tFinal;
-    DRLGPATH_RaycastBresenhamLine(pPathTypeArg->tStartCoord, &tFinal, pDynamicPath);
+    sRaycastBresenhamLine(pPathTypeArg->tStartCoord, &tFinal, pDynamicPath);
     PATH::DynamicPath::SetSP1(pDynamicPath, tFinal.nX, tFinal.nY);
     if (tFinal.nX == pPathTypeArg->tStartCoord.nX && tFinal.nY == pPathTypeArg->tStartCoord.nY) {
       return 0;
@@ -680,7 +680,7 @@ int32_t __fastcall PATH_FindPathKnockback(D2PathTypeArg * pPathTypeArg) {
 
 // Builds a circular set of path points around the origin using sin/cos lookup tables. Generates up to 77 waypoints in a spiral pattern, stored in the static path structure. Used for circular movement patterns.
 // 1.14d mac: 00182162
-int32_t __fastcall DRLGPATH_BuildCircularPathPoints(D2DynamicPathStrc * pStaticPath, D2SeedStrc * pSeed) {
+int32_t __fastcall BuildCircularPathPoints(D2DynamicPathStrc * pStaticPath, D2SeedStrc * pSeed) {
     const POINT tCenter = pStaticPath->Coords.tFixed;
     POINT tPrev = tCenter;
     int nAngle = 0;
@@ -707,7 +707,7 @@ int32_t __fastcall DRLGPATH_BuildCircularPathPoints(D2DynamicPathStrc * pStaticP
 
 // Builds a set of randomized path waypoints using a seed-based random direction offset. Computes direction triplets and applies random perturbations to create organic-looking movement paths.
 // 1.14d mac: 00182231
-int __fastcall DRLGPATH_BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc, D2SeedStrc * pSeed) {
+int __fastcall BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc, D2SeedStrc * pSeed) {
     int aDirOffsets[32] = {
       -1, 0, 1,
       -1, 0, 1,
@@ -729,7 +729,7 @@ int __fastcall DRLGPATH_BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc,
     tPoint.nY = pPathStrc->Coords.tSubtile.nPosY;
 
     int aDirTriplet[3];
-    vc8_thiscall(DRLGPATH_GetPathDirectionTripletPacked)(aDirTriplet, tPoint, pPathStrc->tTargetCoord);
+    vc8_thiscall(GetPathDirectionTripletPacked)(aDirTriplet, tPoint, pPathStrc->tTargetCoord);
 
     for (; nPointIndex < nMaxPathPoints; nPointIndex++) {
       uint32_t nDir = aDirOffsets[D2_SeedRoll(pSeed) & 31];
@@ -746,8 +746,8 @@ int __fastcall DRLGPATH_BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc,
 }
 
 // Scales a direction vector by a velocity factor (fixed-point). Computes a normalized velocity direction and validates the resulting magnitude does not exceed 0x200000.
-void __fastcall DRLGPATH_ScaleVelocityVector(int32_t nVelocityScale, POINT * pPoint, uint32_t nPackedSrc, uint32_t nPackedDst) {
-    PATH::Path::DRLGPATH_CalcPathDirection(pPoint, &nPackedDst, nPackedSrc, nPackedDst);
+void __fastcall ScaleVelocityVector(int32_t nVelocityScale, POINT * pPoint, uint32_t nPackedSrc, uint32_t nPackedDst) {
+    PATH::Path::DrlgPathCalcPathDirection(pPoint, &nPackedDst, nPackedSrc, nPackedDst);
     int nVelX = pPoint->x * nVelocityScale >> 8;
     int nVelY = pPoint->y * nVelocityScale >> 8;
     pPoint->x = nVelX;
@@ -758,26 +758,26 @@ void __fastcall DRLGPATH_ScaleVelocityVector(int32_t nVelocityScale, POINT * pPo
     }
 }
 
-// Checks if a ray from source to target position is collision-free. Normalizes the direction vector and delegates to DRLGPATH_RaycastCollisionLine. Used when waypoints are more than 1 tile apart.
-static BOOL __stdcall DRLGPATH_CheckRayCollisionToTarget(D2PathPointStrc tStartCoord, D2PathPointStrc tTargetCoord, D2DynamicPathStrc * pDynamicPath)
+// Checks if a ray from source to target position is collision-free. Normalizes the direction vector and delegates to sRaycastCollisionLine. Used when waypoints are more than 1 tile apart.
+static BOOL __stdcall sCheckRayCollisionToTarget(D2PathPointStrc tStartCoord, D2PathPointStrc tTargetCoord, D2DynamicPathStrc * pDynamicPath)
 {
     if (!pDynamicPath->dwVelocity) {
       return 0;
     }
 
     POINT ptVelocity;
-    DRLGPATH_ScaleVelocityVector(pDynamicPath->dwVelocity, &ptVelocity, tStartCoord, tTargetCoord);
+    ScaleVelocityVector(pDynamicPath->dwVelocity, &ptVelocity, tStartCoord, tTargetCoord);
     if (!((ptVelocity.x < 0 ? -ptVelocity.x : ptVelocity.x) > 0 || (ptVelocity.y < 0 ? -ptVelocity.y : ptVelocity.y) > 0)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x342);
       exit(-1);
     }
 
-    DRLGPATH_NormalizeFixedPointPair((int*)&ptVelocity.x, (int*)&ptVelocity.y);
-    return DRLGPATH_RaycastCollisionLine(pDynamicPath, &ptVelocity, tStartCoord, &tTargetCoord);
+    NormalizeFixedPointPair((int*)&ptVelocity.x, (int*)&ptVelocity.y);
+    return sRaycastCollisionLine(pDynamicPath, &ptVelocity, tStartCoord, &tTargetCoord);
 }
 
 // Validates an entire path by checking collision between each consecutive pair of waypoints. For adjacent tiles, does a direct collision check; for distant tiles, uses ray collision testing. Returns 1 if valid, 0 if any segment is blocked.
-uint32_t __fastcall DRLGPATH_ValidateFullPath(D2PathTypeArg * pPathTypeArgs) {
+uint32_t __fastcall CheckFullPath(D2PathTypeArg * pPathTypeArgs) {
     D2PathPointStrc tPrev = pPathTypeArgs->tStartCoord;
     D2DynamicPathStrc* pDynamicPath = pPathTypeArgs->pDynamicPath;
     // codegen-chosen: the loop state lives in one stack record, laid out as the original's slots
@@ -801,10 +801,10 @@ uint32_t __fastcall DRLGPATH_ValidateFullPath(D2PathTypeArg * pPathTypeArgs) {
       }
       int nDeltaY;
       if (nDeltaX <= 1 && ((nDeltaY = tPoint.nY - tPrev.nY) < 0 ? -nDeltaY : nDeltaY) <= 1) {
-        if (Collision::CheckCollision_BlockPlayer_Type(sLoop.pRoom, tPoint.nX, tPoint.nY, sLoop.nCollisionPattern, sLoop.nCollisionMask)) {
+        if (Collision::CheckCollisionBlockPlayerType(sLoop.pRoom, tPoint.nX, tPoint.nY, sLoop.nCollisionPattern, sLoop.nCollisionMask)) {
           return 0;
         }
-      } else if (!DRLGPATH_CheckRayCollisionToTarget(tPrev, tPoint, pDynamicPath)) {
+      } else if (!sCheckRayCollisionToTarget(tPrev, tPoint, pDynamicPath)) {
         return 0;
       }
 

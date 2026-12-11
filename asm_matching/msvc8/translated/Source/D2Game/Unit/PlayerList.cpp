@@ -71,12 +71,12 @@ void __fastcall PLAYERLIST_AddPlayerEntry(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    eD2States eState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit2, STATE_playerbody);
+    eD2States eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, STATE_playerbody);
     if (eState != STATE_none) {
       return;
     }
 
-    BOOL eState2 = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit1, STATE_playerbody);
+    BOOL eState2 = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit1, STATE_playerbody);
     if (eState2) {
       return;
     }

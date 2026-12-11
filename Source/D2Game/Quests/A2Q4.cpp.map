@@ -220,7 +220,7 @@
         "IteratePlayerOrMonsterUnits",
         "FindUnitFromTable",
         "ChangeAnimMode",
-        "RemoveCollision_Vector"
+        "RemoveCollisionVector"
       ],
       "usedTypes": [
         "D2QuestDataA2Q4Strc",
@@ -257,7 +257,7 @@
         "UnsetQuestState",
         "QUESTGUID_AddPlayerToList",
         "QUEST_SetStateAndBroadcast",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetCoords",
         "FindSpawnableLocation",
         "SERVER_SpawnPortal",
@@ -374,8 +374,8 @@
         "Q12_SetArcaneCompleteOnPartyMember",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState",
         "UnsetQuestStepStates"
@@ -416,8 +416,8 @@
         "Q12_CheckArcaneAndReward",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "SetQuestState",
         "UnsetQuestStepStates",
         "GetPartyId",
@@ -652,7 +652,7 @@
       "calledFunctions": [
         "BlockHaremRoomForPlayerAccess",
         "GetCoords",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "CreateUnit"
       ],
       "usedTypes": [
@@ -691,7 +691,7 @@
         "Objects_InitFn30_HaremBlocker",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode",
-        "RemoveCollision_Vector"
+        "RemoveCollisionVector"
       ],
       "usedTypes": [
         "D2ObjectInitFnArg",
@@ -849,11 +849,11 @@
       "calledFunctions": [
         "OBJOP_A2Q4_ReadHorazonsJournal",
         "ChangeAnimMode",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "SetEvent",
         "GetQuestDataByQuestNoInternal",
         "QUEST_SendNpcInfoPacket",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "QUEST_SetStateFlag",
         "IteratePlayerOrMonsterUnits"
       ],
@@ -884,9 +884,9 @@
       "calledFunctions": [
         "Objects_InitFn29_ArcaneSanctuaryPortal",
         "GetQuestDataByQuestNoInternal",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "ChangeAnimMode",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "SetEvent"
       ],
       "usedTypes": [
@@ -952,7 +952,7 @@
         "ClearAISub",
         "RemoveObjects",
         "GetQuestDataByQuestNoInternal",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "DungeonFindRoomGame",
         "FindSpawnableLocation",
         "SpawnMonsterAtRoomPos"
       ],
@@ -998,7 +998,7 @@
         "RemoveObjects",
         "ClearAISub",
         "GetCoords",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "ReplaceJerhyn",
         "QUESTGUID_RemovePlayerFromQuest",
         "GetQuestState",
@@ -1201,8 +1201,8 @@
         "MONSTERAI_GetDistanceToCoords",
         "FindUnitFromTable",
         "GetCoords",
-        "UNITS_GetRoom",
-        "GetFreeCoordinates_WithNeighboorRooms",
+        "UnitGetRoom",
+        "GetFreeCoordinatesWithNeighboorRooms",
         "SUNIT_RelocateUnit"
       ],
       "usedTypes": [

@@ -16,8 +16,8 @@
       "calledFunctions": [
         "Skills_CltStFunc_CheckTargetLivingAndOutOfTown",
         "GetConfirmedTargetUnit",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
         "CanInteractWith"
       ],
       "usedTypes": [
@@ -56,8 +56,8 @@
       "calledFunctions": [
         "Skills_CltDoFunc_Ass_Melee_TargetValidate",
         "GetConfirmedTargetUnit",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
         "CanInteractWith"
       ],
       "usedTypes": [
@@ -97,7 +97,7 @@
         "Skills_CltStFunc_SetParam1FromCalc",
         "GetConfirmedTargetUnit",
         "GetCurrentSkill",
-        "SKILL_SetParam1",
+        "SetParam1",
         "D2GetSkillCalc"
       ],
       "usedTypes": [
@@ -137,8 +137,8 @@
         "Skills_CltDoFunc_Ass_Blade_DecrementCharge",
         "GetCurrentSkill",
         "GetConfirmedTargetUnit",
-        "SKILL_GetParam1",
-        "SKILL_SetParam1",
+        "GetParam1",
+        "SetParam1",
         "SKILLS_ApplyDamageReduction"
       ],
       "usedTypes": [
@@ -176,7 +176,7 @@
       "calledFunctions": [
         "SKILLSASS_GetCltMissileByAuraLevel",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue"
+        "GetBaseStatValue"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -210,7 +210,7 @@
         "SKILLSASS_GetPrgCalcByAuraLevel",
         "D2GetSkillCalc",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue"
+        "GetBaseStatValue"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -289,7 +289,7 @@
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
         "Skills_CltStFunc_CheckAuraStateInactive",
-        "UNIT_GetUnitState"
+        "StatsGetState"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -324,18 +324,18 @@
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
         "SKILLSASS_CltSetChargeUpState",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "GFX_AddOverlayToUnit",
         "SOUND_PlaySound",
         "GetStatsByState",
         "AllocStatList",
-        "SKILLS_GetSkillByEnum",
-        "SKILL_SetParam1",
-        "STATLIST_AttachStatListToUnit",
-        "STATLIST_SetExpireFunction",
+        "GetSkillByEnum",
+        "SetParam1",
+        "AttachStatListToUnit",
+        "SetExpireFunc",
         "SetState",
         "SetSequenceFrame",
-        "STATSEX_SetStatListTimeout"
+        "SetStatListTimeout"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -410,15 +410,15 @@
       "calledFunctions": [
         "Skills_CltDoFunc_Ass_AuraLevel_SpawnMissileCharge",
         "SKILLSASS_GetCltMissileByAuraLevel",
-        "SKILLS_GetSkillByEnum",
+        "GetSkillByEnum",
         "SKILLSASS_GetPrgCalcByAuraLevel",
         "GetCooordinates",
-        "SKILL_GetParam1",
+        "GetParam1",
         "memset",
         "MakeMissile",
         "SetPosVectorShifted",
-        "SKILL_SetParam1",
-        "UNIT_GetUnitState",
+        "SetParam1",
+        "StatsGetState",
         "SetSequenceFrame"
       ],
       "usedTypes": [

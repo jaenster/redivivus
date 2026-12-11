@@ -971,8 +971,8 @@
         "CLIENT_PreloadMonsterCofsInAdjacentRooms",
         "GetPlayerUnit_Net",
         "GetCurrentRoom",
-        "DRLGROOM_GetAdjacentRoomsList",
-        "UNIT_GetUnitState",
+        "DrlgRoomGetAdjacentRoomsList",
+        "StatsGetState",
         "GFX_LoadUnitModeCof"
       ],
       "usedTypes": [
@@ -995,8 +995,8 @@
       "namespace": "D2Client::Engine",
       "calledFunctions": [
         "CLIENT_UpdateUnitLightRadius",
-        "TXT_MonStats_GetMonStats2",
-        "MONSTERS_GetMaxLightRadiusFromEquipment",
+        "MonStatsGetMonStats2",
+        "GetMaxLightRadiusFromEquipment",
         "LIGHTMAP_SetRadius"
       ],
       "usedTypes": [

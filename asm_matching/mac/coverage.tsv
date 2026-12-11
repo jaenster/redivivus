@@ -1341,15 +1341,15 @@ addr	name	bytes	orig_file	file_evidence	redivivus	class	status	body_file	at_path
 001360b9	D2Common::Collision::Collision::COLLISN_CheckCellMask	38	D2Common/COLLISN/Collisn.cpp	file-map	-	compiler	missing		-			
 001361b4	D2Common::Collision::Collision::AddCollision_Vector1_StackArgs	35	D2Common/COLLISN/Collisn.cpp	file-map	-	compiler	missing		-			
 0013629c	D2Common::Collision::Collision::RemoveCollision_Vector1_StackArgs	35	D2Common/COLLISN/Collisn.cpp	file-map	-	compiler	missing		-			
-0013724c	D2Common::Collision::Collision::RemoveCollision_Cross	132	D2Common/COLLISN/Collisn.cpp	file-map	Source/D2Common/COLLISN/Collisn.cpp	shared-unpaired	missing		-	0064da40		
+0013724c	D2Common::Collision::Collision::sRemoveCollisionCross	132	D2Common/COLLISN/Collisn.cpp	file-map	Source/D2Common/COLLISN/Collisn.cpp	shared-unpaired	missing		-	0064da40		
 00139c88	D2Common::FUN_00139c88	5	?	unpaired	-	compiler	missing		-			
 001401ca	D2Common::DATATBLS::DataTbls::DATATBLS_SwapTableRecords	63	D2Common/DATATBLS/DataTbls.cpp	file-map	Source/D2Common/DATATBLS/DataTbls.cpp	blizzard-mac	nonmatch	Source/D2Common/DataTbls/DataTbls.cpp	yes		pic-ref	the tree file of its paired neighbours: Source/D2Common/DataTbls/DataTbls.cpp
 00148121	D2Common::DATATBLS::MonsterTbls::MONSTER_GetRandomUniqueNameString	130	D2Common/DATATBLS/MonsterTbls.cpp	file-map	Source/D2Common/DATATBLS/MonsterTbls.cpp	shared-unpaired	missing		-	00653ed0		
 0014bb7d	D2Common::FUN_0014bb7d	5	?	unpaired	-	compiler	missing		-			
 0014bcc3	D2Common::FUN_0014bcc3	69	?	unpaired	?	shared-unpaired	missing		-	0061b690		
-0014c077	D2Common::DUNGEON::Dungeon::DRLGROOMEX_RecalcPriority_Case4	12	D2Common/DUNGEON/Dungeon.cpp	file-map	-	compiler	missing		-			
-0014c083	D2Common::DUNGEON::Dungeon::DRLGROOMEX_RecalcPriority_Case5	12	D2Common/DUNGEON/Dungeon.cpp	file-map	-	compiler	missing		-			
-0014c08f	D2Common::DUNGEON::Dungeon::DRLGROOMEX_RecalcPriority_Case6	12	D2Common/DUNGEON/Dungeon.cpp	file-map	-	compiler	missing		-			
+0014c077	D2Common::DUNGEON::Dungeon::DrlgRoomExRecalcPriority	12	D2Common/DUNGEON/Dungeon.cpp	file-map	-	compiler	missing		-			
+0014c083	D2Common::DUNGEON::Dungeon::DrlgRoomExRecalcPriority2	12	D2Common/DUNGEON/Dungeon.cpp	file-map	-	compiler	missing		-			
+0014c08f	D2Common::DUNGEON::Dungeon::DrlgRoomExRecalcPriority3	12	D2Common/DUNGEON/Dungeon.cpp	file-map	-	compiler	missing		-			
 0014f2d3	D2Common::Drlg::DrlgLogic::DRLGLOGIC_GetCoordListFromTilePos	109	?	unpaired	?	shared-unpaired	missing		-	0066ceb0		
 0015c10a	D2Common::Drlg::OutRoom::DRLGOUTROOM_FreeOutdoorGridsAndVertices	91	D2Common/DRLG/OutRoom.cpp	file-map	Source/D2Common/DRLG/OutRoom.cpp	shared-unpaired	missing		-	0067d680		
 00161490	D2Common::FUN_00161490	63	?	unpaired	-	compiler	missing		-			

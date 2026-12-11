@@ -20,7 +20,7 @@
         "FindUnitFromTable",
         "SpawnMonsterAtRoomPos",
         "GetMonsterMapAi",
-        "DRLGPRESET_TransferMapAI"
+        "TransferMapAI"
       ],
       "usedTypes": [
         "D2MapAIStrc *",
@@ -117,7 +117,7 @@
         "GetQuestDataByQuestNoInternal",
         "FindUnitFromTable",
         "GetMonsterMapAi",
-        "DRLGPRESET_TransferMapAI"
+        "TransferMapAI"
       ],
       "usedTypes": [
         "D2MapAIStrc",
@@ -273,7 +273,7 @@
       "calledFunctions": [
         "Objects_InitFn43_DarkWanderer",
         "GetQuestDataByQuestNoInternal",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "DungeonFindRoomGame",
         "SpawnMonsterAtRoomPos"
       ],
       "usedTypes": [
@@ -306,8 +306,8 @@
         "Q24_PartyMember_SetAbleGoToAct4",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState"
       ],
@@ -411,7 +411,7 @@
         "IteratePlayerOrMonsterUnits",
         "FindUnitFromTable",
         "GetQuestControlSeed",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetCoords",
         "FindSpawnableLocation",
         "CreateUnit"

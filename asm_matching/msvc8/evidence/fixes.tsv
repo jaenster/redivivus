@@ -12,7 +12,7 @@ fix_compare	fe34d5a	1344	1118	18	registers masked in the alignment, flag-neutral
 fix_ifelse	fe34d5a	42	27	0	registers masked in the alignment
 fix_guardstack	988531e	340	281	20
 fix_idioms	71cef89	141	125	7	seed_mod, seed_divides
-fix_uninline	25b80f9	35	33	4	InitSeed_Param_666
+fix_uninline	25b80f9	35	33	4	InitSeedParam666
 fix_ifelse	da0360d	32	20	0	
 fix_ifelse	da0360d	1401	1253	66	
 fix_compare	da0360d	300	81	0	

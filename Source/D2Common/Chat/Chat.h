@@ -32,14 +32,14 @@ struct D2HoverTextStrc * __stdcall Alloc(struct D2PoolManagerStrc * pMemory, cha
 // @sourcefile .\Chat\Chat.cpp
 void __stdcall Free(struct D2PoolManagerStrc * pMemory, struct D2HoverTextStrc * pHoverText);
 int32_t __stdcall GetExpireFrame(struct D2HoverTextStrc * pHover);
-void __stdcall TEXT_CopyHoverMessageString(struct D2HoverTextStrc * pHover, char * szMessageOut);
-void * __stdcall HOVERTEXT_GetTextLineList(struct D2HoverTextStrc * pHover);
-void __stdcall HOVERTEXT_SetTextLineList(struct D2HoverTextStrc * pHoverText, void * pTextLineList);
+void __stdcall TextCopyHoverMessageString(struct D2HoverTextStrc * pHover, char * szMessageOut);
+void * __stdcall HoverTextGetTextLineList(struct D2HoverTextStrc * pHover);
+void __stdcall HoverTextSetTextLineList(struct D2HoverTextStrc * pHoverText, void * pTextLineList);
 uint8_t __stdcall GetLanguageCode(struct D2HoverTextStrc * pHoverText);
 void __stdcall SetLanguageCode(struct D2HoverTextStrc * pHover, uint8_t nLanguageCode);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-uint32_t __stdcall CHAT_GetChatField(uint32_t * pdwParam);
+uint32_t __stdcall GetChatField(uint32_t * pdwParam);
 #endif // D2_MODULE_D2Common
 
 } // namespace D2Common::Chat

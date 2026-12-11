@@ -104,41 +104,41 @@ namespace D2Common::Txt::Cube {
 
 // Function declarations
 // Returns a pointer to a cube recipe by index. Validates index against nTxtCubeMainSize and returns pTxtCubeMain[index]. Returns NULL if index is out of bounds.
-struct D2CubeMainTxt * __stdcall CUBE_GetRecipeByIndex(int32_t nIndex);
+struct D2CubeMainTxt * __stdcall GetRecipeByIndex(int32_t nIndex);
 // Returns the total number of cube recipes loaded from CubMain.txt. Returns nTxtCubeMainSize global.
-int32_t __stdcall CUBE_GetRecipeCount();
+int32_t __stdcall GetRecipeCount();
 void __stdcall nullsub(struct D2UnitStrc * pUnit, uint32_t dwParam2);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-void __fastcall FIELDTBLS_FreePlayerData_STUB_Unref_006429d0(struct D2UnitStrc * pUnit);
-void __fastcall FIELDTBLS_FreePlayerData_STUB_Unref_00648370(struct D2UnitStrc * pUnit);
-void __fastcall FIELDTBLS_FreePlayerData_STUB_Unref_00648380(struct D2UnitStrc * pUnit);
-void __fastcall FIELDTBLS_FreePlayerData_STUB_Unref_00648430(struct D2UnitStrc * pUnit);
-void __fastcall FIELDTBLS_FreePlayerData_STUB_Unref_00648440(struct D2UnitStrc * pUnit);
-void __fastcall FIELDTBLS_FreePlayerData_STUB_Unref_00648450(struct D2UnitStrc * pUnit);
-void __fastcall FIELDTBLS_FreePlayerData_STUB_Unref_00650ea0(struct D2UnitStrc * pUnit);
-void __stdcall FIELDTBLS_AllocPlayerData_NoOp_Unref_00663740(struct D2UnitStrc * dwUnused);
-int32_t __stdcall TXT_GetCharTemplateTxtRecordCount();
-// Wrapper for parsing a single input item field from CubMain.txt. Calls CUBE_ParseInputItem to populate a D2CubeInputStrc at the specified index in the recipe's pInputItem array. Used during CubMain.txt loading.
-void __fastcall CUBE_ParseInputItemField(char * pszField, struct D2CubeMainTxt * pLine, int32_t index, uint32_t dwUnused1, uint32_t dwUnused2, uint32_t dwUnused3);
-// Wrapper for parsing a single output item field from CubMain.txt. Calls CUBE_ParseOutputItem to populate a D2CubeOutputStrc at the specified index in the recipe's pOutputItem array. Used during CubMain.txt loading.
-void __fastcall CUBE_ParseOutputItemField(char * pszField, struct D2CubeMainTxt * pLine, int32_t index, uint32_t dwUnused1, uint32_t dwUnused2, uint32_t dwUnused3);
-void __fastcall DATATBLS_LinkerItemStatCost(char * pszStatName, int32_t * pnStatId, int32_t nParam3, int32_t nParam4, int32_t nParam5, int32_t nParam6);
+void __fastcall FieldTblsFreePlayerData(struct D2UnitStrc * pUnit);
+void __fastcall FieldTblsFreePlayerData2(struct D2UnitStrc * pUnit);
+void __fastcall FieldTblsFreePlayerData3(struct D2UnitStrc * pUnit);
+void __fastcall FieldTblsFreePlayerData4(struct D2UnitStrc * pUnit);
+void __fastcall FieldTblsFreePlayerData5(struct D2UnitStrc * pUnit);
+void __fastcall FieldTblsFreePlayerData6(struct D2UnitStrc * pUnit);
+void __fastcall FieldTblsFreePlayerData7(struct D2UnitStrc * pUnit);
+void __stdcall FieldTblsAllocPlayerDataNoOp(struct D2UnitStrc * dwUnused);
+int32_t __stdcall GetCharTemplateTxtRecordCount();
+// Wrapper for parsing a single input item field from CubMain.txt. Calls sParseInputItem to populate a D2CubeInputStrc at the specified index in the recipe's pInputItem array. Used during CubMain.txt loading.
+void __fastcall ParseInputItemField(char * pszField, struct D2CubeMainTxt * pLine, int32_t index, uint32_t dwUnused1, uint32_t dwUnused2, uint32_t dwUnused3);
+// Wrapper for parsing a single output item field from CubMain.txt. Calls sParseOutputItem to populate a D2CubeOutputStrc at the specified index in the recipe's pOutputItem array. Used during CubMain.txt loading.
+void __fastcall ParseOutputItemField(char * pszField, struct D2CubeMainTxt * pLine, int32_t index, uint32_t dwUnused1, uint32_t dwUnused2, uint32_t dwUnused3);
+void __fastcall DataTblsLinkerItemStatCost(char * pszStatName, int32_t * pnStatId, int32_t nParam3, int32_t nParam4, int32_t nParam5, int32_t nParam6);
 // Loads and parses CubMain.txt (or cubeserver.txt/bin) into the pTxtCubeMain table. Allocates D2CubeMainTxt array, parses each line with 50+ fields including enabled, ladder, difficulty, class, op/param/value (conditions), nNumInputs, wVersion, 7 input descriptors (item code, quality, quantity, sockets, ethereal, etc.), and 3 output descriptors (type, level, quality, affixes, mods). Handles both text and binary formats. Stores result in pTxtCubeMain global.
-void __fastcall CUBE_LoadCubeMainTable(struct D2PoolManagerStrc * pMemory);
+void __fastcall LoadCubeMainTable(struct D2PoolManagerStrc * pMemory);
 // Frees the CubMain.txt table from memory. Called during game shutdown to clean up cube recipe data.
-void __stdcall CUBE_FreeCubeMainTable();
-void __stdcall nullsub_Unref_0066a210(struct D2UnitStrc * pUnit, uint32_t dwParam2);
-void __stdcall FIELDTBLS_AllocPlayerData_NoOp(struct D2UnitStrc * dwUnused);
-void __fastcall FIELDTBLS_FreePlayerData_STUB(struct D2UnitStrc * pUnit);
-void __fastcall FIELDTBLS_InitTxtFiles_NoOp(struct D2PoolManagerStrc * pMemory);
-void __stdcall FIELDTBLS_FreeTables_NoOp();
+void __stdcall FreeCubeMainTable();
+void __stdcall Unknown1(struct D2UnitStrc * pUnit, uint32_t dwParam2);
+void __stdcall FieldTblsAllocPlayerDataNoOp2(struct D2UnitStrc * dwUnused);
+void __fastcall FieldTblsFreePlayerData8(struct D2UnitStrc * pUnit);
+void __fastcall FieldTblsInitTxtFilesNoOp(struct D2PoolManagerStrc * pMemory);
+void __stdcall FieldTblsFreeTablesNoOp();
 // Body is only the halt at line 101.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __stdcall FIELDTBLS_Unused_HaltLine101();
-int32_t __stdcall FIELDTBLS_GetFieldDataTableWidth();
-int32_t __stdcall FIELDTBLS_GetFieldDataTableHeight();
-void __stdcall FIELDTBLS_FreeTables_NoOp_Unref_0066b7f0();
+void __stdcall FieldTblsHaltLine101();
+int32_t __stdcall FieldTblsGetFieldDataTableWidth();
+int32_t __stdcall FieldTblsGetFieldDataTableHeight();
+void __stdcall FieldTblsFreeTablesNoOp2();
 #endif // D2_MODULE_D2Common
 // 5 internal functions (defined in .cpp)
 

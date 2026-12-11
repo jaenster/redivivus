@@ -574,11 +574,11 @@ _RTL_CRITICAL_SECTION lpCriticalSection_0096d610 = {}; D2_GLOBAL_GUARD(lpCritica
 
 namespace D2Common::Drlg::Preset {
 
-void PRESET_EnterCriticalSection_0096d610() {
+void PresetEnterCriticalSection() {
     EnterCriticalSection(&lpCriticalSection_0096d610);
 }
 
-void PRESET_LeaveCriticalSection_0096d610() {
+void PresetLeaveCriticalSection() {
     LeaveCriticalSection(&lpCriticalSection_0096d610);
 }
 
@@ -620,11 +620,11 @@ static inline BOOL DRLGPRESET_HasSubstGroups(D2DrlgFileStrc * pFile) {
     return FALSE;
 }
 
-// Maps nCount pre-version-7 tile types in place through DRLGPRESET_MapTileType. Unreferenced
+// Maps nCount pre-version-7 tile types in place through MapTileType. Unreferenced
 // out-of-line copy at 00665900; ParsePresetsOfDrlgFile expands it.
 static D2_INLINE void DRLGPRESET_MapTileTypes(int * pTileType, int nCount) {
     for (int i = 0; i < nCount; ++i) {
-      *pTileType = DrlgAnim::DRLGPRESET_MapTileType(*pTileType);
+      *pTileType = DrlgAnim::MapTileType(*pTileType);
       ++pTileType;
     }
 }
@@ -721,13 +721,13 @@ void __fastcall ParsePresetsOfDrlgFile(D2DrlgFileStrc * pFile, D2PoolManagerStrc
             nMode = 1;
             if (nVersion > 4) {
               int nRecords = 0;
-              D2MonPresetTxt* pMonPreset = DATATBLS::MonsterTbls::MONSTERTBLS_GetMonPresetRecord(nAct, &nRecords);
+              D2MonPresetTxt* pMonPreset = DATATBLS::MonsterTbls::GetMonPresetRecord(nAct, &nRecords);
               if (pMonPreset && nIndex < nRecords) {
                 uint8_t nPlace = pMonPreset[nIndex].nType;
                 nIndex = pMonPreset[nIndex].wPlace;
                 switch (nPlace) {
                   case 0:
-                    nIndex += DATATBLS::MonsterTbls::MONSTERTBLS_GetSuperUniquesTxtCount();
+                    nIndex += DATATBLS::MonsterTbls::GetSuperUniquesTxtCount();
                     nIndex += ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
                     break;
                   case 1:
@@ -925,7 +925,7 @@ static D2_FORCEINLINE void DRLGPRESET_FindCachedFile(D2DrlgFileStrc * * ppDrlgFi
 // @sourcefile .\DRLG\Preset.cpp
 // Deep-copies a preset unit's D2MapAIStrc path (8-byte header + nSize*12-byte D2PathPosStrc).
 // 1.14d mac: 0015ed41
-D2MapAIStrc * __fastcall DRLGPRESET_CopyMapAI(D2PoolManagerStrc * pMemory, D2MapAIStrc * pSrcMapAI) {
+D2MapAIStrc * __fastcall CopyMapAI(D2PoolManagerStrc * pMemory, D2MapAIStrc * pSrcMapAI) {
     D2MapAIStrc* pNewMapAI = D2_NEW_POOL_AT(pMemory, D2MapAIStrc, ".\\DRLG\\Preset.cpp", 0x574);
     memset(pNewMapAI, 0, sizeof(*pNewMapAI));
     int nMode = pSrcMapAI->nSize;
@@ -942,7 +942,7 @@ D2MapAIStrc * __fastcall DRLGPRESET_CopyMapAI(D2PoolManagerStrc * pMemory, D2Map
 // to take ownership of a DrlgFile pointer from a DrlgMap.
 // Moves a D2MapAIStrc*: *ppDst = *ppSrc, *ppSrc = NULL. Every caller passes GetMonsterMapAi() (D2MapAIStrc**) on one side.
 // 1.14d mac: 0015ee45
-D2MapAIStrc * __fastcall DRLGPRESET_TransferMapAI(D2MapAIStrc * * ppSrcMapAI, D2MapAIStrc * * ppDstMapAI) {
+D2MapAIStrc * __fastcall TransferMapAI(D2MapAIStrc * * ppSrcMapAI, D2MapAIStrc * * ppDstMapAI) {
     *ppDstMapAI = *ppSrcMapAI;
     *ppSrcMapAI = 0;
     return *ppDstMapAI;
@@ -950,12 +950,12 @@ D2MapAIStrc * __fastcall DRLGPRESET_TransferMapAI(D2MapAIStrc * * ppSrcMapAI, D2
 
 // @sourcefile .\DRLG\Preset.cpp
 // 1.14d mac: 0015eddf
-void __fastcall DRLGPRESET_FreeSpawnPointList(D2PoolManagerStrc * pMemory, D2MapAIStrc * pMapAI) {
+void __fastcall FreeSpawnPointList(D2PoolManagerStrc * pMemory, D2MapAIStrc * pMapAI) {
     D2_FREE_POOL_AT(pMemory, pMapAI->pPosition, ".\\DRLG\\Preset.cpp", 0x597);
     D2_FREE_POOL_AT(pMemory, pMapAI, ".\\DRLG\\Preset.cpp", 0x598);
 }
 
-// CreatePresetObject_Unused (00666170) as the original expands it in CreateObjectPresets2 (00666220).
+// sCreatePresetObject (00666170) as the original expands it in CreateObjectPresets2 (00666220).
 static inline void CreatePresetObjectInline(int32_t nPosX, int32_t nClassId, D2PoolManagerStrc * pMemory, int32_t nPosY, D2DrlgMapStrc * pDrlgMap) {
     D2PresetUnitStrc* pPresetUnit = DrlgRoom::AllocPresetUnit(nullptr, pMemory, UNIT_OBJECT, nClassId, 0, nPosX, nPosY);
     pPresetUnit->nFlags |= 1;
@@ -963,12 +963,12 @@ static inline void CreatePresetObjectInline(int32_t nPosX, int32_t nClassId, D2P
     pDrlgMap->pPresetUnit = pPresetUnit;
 }
 
-static void __stdcall CreatePresetObject_Unused(int32_t nPosX, int32_t nClassId, D2PoolManagerStrc * pMemory, int32_t nPosY, D2DrlgMapStrc * pDrlgMap) {
+static void __stdcall sCreatePresetObject(int32_t nPosX, int32_t nClassId, D2PoolManagerStrc * pMemory, int32_t nPosY, D2DrlgMapStrc * pDrlgMap) {
     CreatePresetObjectInline(nPosX, nClassId, pMemory, nPosY, pDrlgMap);
 }
 
 // Spawns repeated object presets (class 0x41) along a vertical line in world coords from start to end, spaced by 0x28. Prepends each to pMap->pPresetUnit and marks flag bit 0x1.
-static void CreateObjectPresets(int nWorldX, int nWorldY, D2DrlgMapStrc * pMap, D2PoolManagerStrc * pMemory) {
+static void sCreateObjectPresets(int nWorldX, int nWorldY, D2DrlgMapStrc * pMap, D2PoolManagerStrc * pMemory) {
     int32_t worldYStart = 0;
     int worldX = nWorldX;
     int worldY = nWorldY;
@@ -987,7 +987,7 @@ static void CreateObjectPresets(int nWorldX, int nWorldY, D2DrlgMapStrc * pMap, 
 
 // Populates a vertical strip of the preset map with a row of five object presets per Y tile (IDs 0x28, 0x29, 0x29, 0x29, 0x2A at X offsets 0/+5/+10/+15/+20). Skips ahead by +3 rows when the grid cell has specific floor-type flags (type 4, certain subtypes), all linked into pMapStrc->pPresetUnit.
 // 1.14d mac: 0016127b
-static void __stdcall CreateObjectPresets2(uint32_t xOffset, D2DrlgGridStrc * pGrid, D2PoolManagerStrc * pMemory, D2DrlgMapStrc * pMapStrc) {
+static void __stdcall sCreateObjectPresets2(uint32_t xOffset, D2DrlgGridStrc * pGrid, D2PoolManagerStrc * pMemory, D2DrlgMapStrc * pMapStrc) {
     for (int nY = 0; nY < pMapStrc->nSizeY; ++nY) {
       int nX = (int)xOffset > 0 ? xOffset : 0;
       int nObjectX = pMapStrc->nRealOffsetX + xOffset;
@@ -1018,7 +1018,7 @@ static void __stdcall CreateObjectPresets2(uint32_t xOffset, D2DrlgGridStrc * pG
 }
 
 // Scans floor layer flags to decide object preset placement. Builds a sub-grid view, checks for a specific cell flag pattern (type 2, subtype 0x18), and invokes CreateObjectPresets/CreateObjectPresets2. Special-cases Def==0x1b to place globally.
-static void CreateObjectPresetsForMap(D2DrlgMapStrc * pMapStrc, D2PoolManagerStrc * pMemory) {
+static void sCreateObjectPresetsForMap(D2DrlgMapStrc * pMapStrc, D2PoolManagerStrc * pMemory) {
     int floorFlagsBuf[256];
     D2DrlgGridStrc floorGrid;
     D2DrlgCoordStrc mapCoords;
@@ -1031,16 +1031,16 @@ static void CreateObjectPresetsForMap(D2DrlgMapStrc * pMapStrc, D2PoolManagerStr
     mapCoords.nPosX = pMapStrc->nRealOffsetX;
     mapCoords.nPosY = pMapStrc->nRealOffsetY;
     if (pMapStrc->pTxtLevelPrest->Def == 0x1b) {
-      CreateObjectPresets(mapCoords.nPosX, mapCoords.nPosY, pMapStrc, pMemory);
-      CreateObjectPresets2(-1, &floorGrid, pMemory, pMapStrc);
+      sCreateObjectPresets(mapCoords.nPosX, mapCoords.nPosY, pMapStrc, pMemory);
+      sCreateObjectPresets2(-1, &floorGrid, pMemory, pMapStrc);
     } else {
       uint32_t cellFlags;
       if (mapCoords.nWidth > 0) {
         do {
           cellFlags = DrlgGrid::GetGridFlags(&floorGrid, xIndex, 0);
           if (((uint8_t)(cellFlags >> 0x14) & 0x3f) == 2 && (char)(cellFlags >> 8) == '\x18') {
-            CreateObjectPresets(xIndex + 1 + mapCoords.nPosX, mapCoords.nPosY, pMapStrc, pMemory);
-            CreateObjectPresets2(xIndex, &floorGrid, pMemory, pMapStrc);
+            sCreateObjectPresets(xIndex + 1 + mapCoords.nPosX, mapCoords.nPosY, pMapStrc, pMemory);
+            sCreateObjectPresets2(xIndex, &floorGrid, pMemory, pMapStrc);
             xIndex += 4;
           }
 
@@ -1053,7 +1053,7 @@ static void CreateObjectPresetsForMap(D2DrlgMapStrc * pMapStrc, D2PoolManagerStr
     return;
 }
 
-static void __stdcall CreateMonsterPreset(D2PoolManagerStrc * pMemory, D2DrlgMapStrc * pDrlgMap) {
+static void __stdcall sCreateMonsterPreset(D2PoolManagerStrc * pMemory, D2DrlgMapStrc * pDrlgMap) {
     int32_t nX = pDrlgMap->nSizeX / 2 + pDrlgMap->nRealOffsetX;
     int32_t nY = pDrlgMap->nSizeY / 2 + pDrlgMap->nRealOffsetY;
     Transform::CoordsRoomToWorld(&nX, &nY);
@@ -1065,7 +1065,7 @@ static void __stdcall CreateMonsterPreset(D2PoolManagerStrc * pMemory, D2DrlgMap
 
 // Frees all tile grids associated with a preset room's D2DrlgPresetRoomStrc. The room data arrives in EAX and the pool manager in EDI; EAX was modelled as a local, so the reconstruction freed grids off an uninitialised pointer.
 // 1.14d mac: 0015f35a
-static void DRLGPRESET_FreePresetRoomGrids(D2RoomExStrc * pRoomExData, D2PoolManagerStrc * pPoolManagerStrc) {
+static void sFreePresetRoomGrids(D2RoomExStrc * pRoomExData, D2PoolManagerStrc * pPoolManagerStrc) {
     D2DrlgPresetRoomStrc* pPresetRoomDataRaw = pRoomExData->pRoomExData.pRoomExDataPreset;
     if (!(pPresetRoomDataRaw && pPresetRoomDataRaw->pMap)) {
       return;
@@ -1078,28 +1078,28 @@ static void DRLGPRESET_FreePresetRoomGrids(D2RoomExStrc * pRoomExData, D2PoolMan
 
     int nWallLayers = pDVar1->nWallLayers;
     for (int i = 0; i < nWallLayers; i++) {
-      DrlgGrid::DRLGGRID_FreeGrid(pPoolManagerStrc, &pPresetRoomDataRaw->pOrientationGrid[i]);
-      DrlgGrid::DRLGGRID_FreeGrid(pPoolManagerStrc, &pPresetRoomDataRaw->pWallGrid[i]);
+      DrlgGrid::FreeGrid(pPoolManagerStrc, &pPresetRoomDataRaw->pOrientationGrid[i]);
+      DrlgGrid::FreeGrid(pPoolManagerStrc, &pPresetRoomDataRaw->pWallGrid[i]);
     }
 
     int nFloorLayers = pDVar1->nFloorLayers;
     for (int i = 0; i < nFloorLayers; i++) {
-      DrlgGrid::DRLGGRID_FreeGrid(pPoolManagerStrc, &pPresetRoomDataRaw->pFloorGrid[i]);
+      DrlgGrid::FreeGrid(pPoolManagerStrc, &pPresetRoomDataRaw->pFloorGrid[i]);
     }
 
-    DrlgGrid::DRLGGRID_FreeGrid(pPoolManagerStrc, &pPresetRoomDataRaw->pCellGrid);
+    DrlgGrid::FreeGrid(pPoolManagerStrc, &pPresetRoomDataRaw->pCellGrid);
 }
 
 // @sourcefile .\DRLG\Preset.cpp
 // 1.14d mac: 0015f2c3
-void __fastcall DRLGROOMEX_FreeRoomExDataPresetArea(D2RoomExStrc * pRoomEx) {
+void __fastcall FreeRoomExDataPresetArea(D2RoomExStrc * pRoomEx) {
     D2DrlgPresetRoomStrc* pMemoryToFree = pRoomEx->pRoomExData.pRoomExDataPreset;
     D2PoolManagerStrc* pMemory_00 = pRoomEx->pLevel->pDrlg->pMemoryPool;
     if (!pMemoryToFree) {
       return;
     }
 
-    DRLGPRESET_FreePresetRoomGrids(pRoomEx, pMemory_00);
+    sFreePresetRoomGrids(pRoomEx, pMemory_00);
     if (pMemoryToFree->pNavigationPoints) {
       D2_FREE_POOL_AT(pMemory_00, pMemoryToFree->pNavigationPoints, ".\\DRLG\\Preset.cpp", 0x6f7);
     }
@@ -1108,27 +1108,27 @@ void __fastcall DRLGROOMEX_FreeRoomExDataPresetArea(D2RoomExStrc * pRoomEx) {
     pRoomEx->pRoomExData.pRoomExDataPreset = 0;
 }
 
-void __fastcall DRLGPRESET_FreePresetRoomGridsFromRoomEx(D2RoomExStrc * pRoomEx) {
+void __fastcall FreePresetRoomGridsFromRoomEx(D2RoomExStrc * pRoomEx) {
     if (!pRoomEx->pRoomExData.pRoomExDataOutdoorRoom) {
       return;
     }
 
-    DRLGPRESET_FreePresetRoomGrids(pRoomEx, pRoomEx->pLevel->pDrlg->pMemoryPool);
+    sFreePresetRoomGrids(pRoomEx, pRoomEx->pLevel->pDrlg->pMemoryPool);
 }
 
 // @sourcefile .\DRLG\Preset.cpp
 // 1.14d mac: 0015f415
-void __fastcall DRLGROOMEX_AllocRoomExDataPresetArea(D2RoomExStrc * pRoomEx) {
+void __fastcall AllocRoomExDataPresetArea(D2RoomExStrc * pRoomEx) {
     D2DrlgPresetRoomStrc* pPresetData = D2_NEW_POOL_AT(pRoomEx->pLevel->pDrlg->pMemoryPool, D2DrlgPresetRoomStrc, ".\\DRLG\\Preset.cpp", 0x70f);
     memset(pPresetData, 0, sizeof(D2DrlgPresetRoomStrc));
     pRoomEx->pRoomExData.pRoomExDataPreset = pPresetData;
 }
 
 // 1.14d mac: 0015f47b
-D2RoomExStrc * __fastcall DRLGROOMEX_AllocRoomExTypePreset(D2DrlgLevelStrc * pLevel, D2DrlgMapStrc * pDrlgMap, D2DrlgCoordStrc * pCoord, int32_t nDT1Mask, int32_t dwRoomExFlags, int32_t nPickedFile, D2DrlgMapStrc * pParentDrlgMap) {
+D2RoomExStrc * __fastcall AllocRoomExTypePreset(D2DrlgLevelStrc * pLevel, D2DrlgMapStrc * pDrlgMap, D2DrlgCoordStrc * pCoord, int32_t nDT1Mask, int32_t dwRoomExFlags, int32_t nPickedFile, D2DrlgMapStrc * pParentDrlgMap) {
     D2DrlgPresetRoomStrc* pDVar1;
     int nDef;
-    D2RoomExStrc* pRoomEx = DrlgRoom::DRLGROOMEX_AllocRoomEx(pLevel, 2);
+    D2RoomExStrc* pRoomEx = DrlgRoom::AllocRoomEx(pLevel, 2);
     pRoomEx->nDT1Mask = nDT1Mask;
     pRoomEx->eRoomExFlags |= dwRoomExFlags;
     pRoomEx->sCoords.WorldPosition.x = pCoord->nPosX;
@@ -1154,7 +1154,7 @@ D2RoomExStrc * __fastcall DRLGROOMEX_AllocRoomExTypePreset(D2DrlgLevelStrc * pLe
 }
 
 // Moves preset units from the level's preset list into this room by checking coordinate bounds, adjusting positions to room-local, and linking them into pRoomEx->pPresetUnits.
-static void DRLGPRESET_AddAndSetPresetUnits(D2RoomExStrc * pRoomEx) {
+static void sAddAndSetPresetUnits(D2RoomExStrc * pRoomEx) {
     D2DrlgCoordsStrc roomCoords;
     D2PresetUnitStrc* pCurrent;
     D2PresetUnitStrc* pPrevPresetUnit;
@@ -1193,9 +1193,9 @@ static void DRLGPRESET_AddAndSetPresetUnits(D2RoomExStrc * pRoomEx) {
     }
 }
 
-// Populates all DRLG grids (orientation, wall, floor, shadow/cell) for a preset room from its DS1 file layers. Iterates wall and floor layers calling DRLGGRID_InitGridFromTileData and AlterAllGridFlags for each, then calls DRLGPRESET_AddAndSetPresetUnits to spawn the room's static objects.
+// Populates all DRLG grids (orientation, wall, floor, shadow/cell) for a preset room from its DS1 file layers. Iterates wall and floor layers calling InitGridFromTileData and AlterAllGridFlags for each, then calls sAddAndSetPresetUnits to spawn the room's static objects.
 // 1.14d mac: 0015f507
-void __fastcall DRLGPRESET_InitGridsFromDS1File(D2RoomExStrc * pRoom) {
+void __fastcall InitGridsFromDS1File(D2RoomExStrc * pRoom) {
     D2DrlgCoordStrc tCoord;
     D2DrlgPresetRoomStrc* pPreset = pRoom->pRoomExData.pRoomExDataPreset;
     D2DrlgMapStrc* pMap = pPreset->pMap;
@@ -1208,8 +1208,8 @@ void __fastcall DRLGPRESET_InitGridsFromDS1File(D2RoomExStrc * pRoom) {
     int nStride = pMap->nSizeX + 1;
     int i;
     for (i = 0; i < pFile->nWallLayers; i++) {
-      DrlgGrid::DRLGGRID_InitGridFromTileData(pMemory, &pPreset->pWallGrid[i], (eD2GridCellFlags*)pFile->pTileTypeLayer[i + 4], &tCoord, nStride);
-      DrlgGrid::DRLGGRID_InitGridFromTileData(pMemory, &pPreset->pOrientationGrid[i], (eD2GridCellFlags*)pFile->pTileTypeLayer[i], &tCoord, nStride);
+      DrlgGrid::InitGridFromTileData(pMemory, &pPreset->pWallGrid[i], (eD2GridCellFlags*)pFile->pTileTypeLayer[i + 4], &tCoord, nStride);
+      DrlgGrid::InitGridFromTileData(pMemory, &pPreset->pOrientationGrid[i], (eD2GridCellFlags*)pFile->pTileTypeLayer[i], &tCoord, nStride);
     }
     if (pFile->nWallLayers) {
       DrlgGrid::FlagOperations(pPreset->pWallGrid, 0x84, 0);
@@ -1220,22 +1220,22 @@ void __fastcall DRLGPRESET_InitGridsFromDS1File(D2RoomExStrc * pRoom) {
     }
 
     for (i = 0; i < pFile->nFloorLayers; i++) {
-      DrlgGrid::DRLGGRID_InitGridFromTileData(pMemory, &pPreset->pFloorGrid[i], (eD2GridCellFlags*)pFile->pFloorLayer[i], &tCoord, nStride);
+      DrlgGrid::InitGridFromTileData(pMemory, &pPreset->pFloorGrid[i], (eD2GridCellFlags*)pFile->pFloorLayer[i], &tCoord, nStride);
       DrlgGrid::AlterAllGridFlags(&pPreset->pFloorGrid[i], i << 0x12, 0);
     }
 
-    DrlgGrid::DRLGGRID_InitGridFromTileData(pMemory, &pPreset->pCellGrid, (eD2GridCellFlags*)pFile->pShadowLayer, &tCoord, nStride);
+    DrlgGrid::InitGridFromTileData(pMemory, &pPreset->pCellGrid, (eD2GridCellFlags*)pFile->pShadowLayer, &tCoord, nStride);
     for (i = 0; i < pFile->nFloorLayers; i++) {
       DrlgGrid::FlagOperations(&pPreset->pFloorGrid[i], 0x84, 0);
     }
 
     DrlgGrid::FlagOperations(&pPreset->pCellGrid, 0x84, 0);
-    DRLGPRESET_AddAndSetPresetUnits(pRoom);
+    sAddAndSetPresetUnits(pRoom);
 }
 
 // Allocates up to 6 navigation waypoints (POINT array, 0x30 bytes) for a preset room, scanning the wall grid for tiles with type==10 and subtype 0x17..0x1B (burial-ground passage markers). Converts matching grid coordinates to world space (+2 offset) and stores them in pRoomExData->pNavigationPoints; only runs if the array is not yet allocated.
 // @sourcefile .\DRLG\Preset.cpp
-static void DRLGROOMEX_AllocRoomExData_WorldPointsBurialGrounds(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoomEx) {
+static void sAllocRoomExDataWorldPointsBurialGrounds(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoomEx) {
     D2DrlgPresetRoomStrc* pRoomExData = pRoomEx->pRoomExData.pRoomExDataPreset;
     int nIndex = 0;
     if (pRoomExData->pNavigationPoints) {
@@ -1278,10 +1278,10 @@ void __fastcall GetTombStoneTileCoords(D2RoomExStrc * pRoomEx, D2CoordStrc * * p
     *pnTombStoneTiles = pRoomExData->nNavigationPointsCount;
 }
 
-// Initializes the tile data for a preset-area (LvlPrest) DRLG room. Allocates the room tile grid, reads Animate/FillBlanks/KillEdge flags from the LvlPrest txt row, and computes KillEdgeX/Y when the room sits on the map border. For Burial-Grounds-style presets (nLevelPrest 1 or 0x6c) builds two scratch grids. Two passes over the floor layers, wall layers and the cell grid: first DRLGROOMTILE_CountTilesFromGrid/CountWallTilesFromGrid (plus anim counts) to size the arrays, then AllocTileDataArrays, then InitRoomTiles to populate them. Allocates anim tiles if Animate set, fixes up the room's max wall/floor/roof tile counts, and builds the room coordinate list (BuildRoomCoordList if Logicals else AllocDrlgCoordList). Special-cases level 0x11 (Burial Grounds world points). Side effects: heavy server-pool allocation, fully populates pRoomEx tile/collision data. Server-side D2Common DRLG preset rooms.
+// Initializes the tile data for a preset-area (LvlPrest) DRLG room. Allocates the room tile grid, reads Animate/FillBlanks/KillEdge flags from the LvlPrest txt row, and computes KillEdgeX/Y when the room sits on the map border. For Burial-Grounds-style presets (nLevelPrest 1 or 0x6c) builds two scratch grids. Two passes over the floor layers, wall layers and the cell grid: first CountTilesFromGrid/CountWallTilesFromGrid (plus anim counts) to size the arrays, then AllocTileDataArrays, then InitRoomTiles to populate them. Allocates anim tiles if Animate set, fixes up the room's max wall/floor/roof tile counts, and builds the room coordinate list (BuildRoomCoordList if Logicals else AllocDrlgCoordList). Special-cases level 0x11 (Burial Grounds world points). Side effects: heavy server-pool allocation, fully populates pRoomEx tile/collision data. Server-side D2Common DRLG preset rooms.
 // 1.14d mac: 0015f7e6
-void __fastcall DRLGROOMEX_InitializePresetRoom(D2RoomExStrc * pRoomEx) {
-    RoomTile::DRLGROOMTILE_AllocRoomTileGrid(pRoomEx);
+void __fastcall InitPresetRoom(D2RoomExStrc * pRoomEx) {
+    RoomTile::AllocRoomTileGrid(pRoomEx);
 
     D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
     D2DrlgPresetRoomStrc* pPresetRoom = pRoomEx->pRoomExData.pRoomExDataPreset;
@@ -1316,30 +1316,30 @@ void __fastcall DRLGROOMEX_InitializePresetRoom(D2RoomExStrc * pRoomEx) {
     const int nFloorLayers = pPresetRoom->pMap->pDrlgFile->nFloorLayers;
 
     for (int i = 0; i < nFloorLayers; ++i) {
-      RoomTile::DRLGROOMTILE_CountTilesFromGrid(pRoomEx, &pPresetRoom->pFloorGrid[i], i == 0 && bFillBlanks, bKillEdgeX, bKillEdgeY);
+      RoomTile::CountTilesFromGrid(pRoomEx, &pPresetRoom->pFloorGrid[i], i == 0 && bFillBlanks, bKillEdgeX, bKillEdgeY);
       if (bAnimate) {
-        DrlgAnim::DRLGROOMTILE_CountAnimTilesFromGrid(pRoomEx, &pPresetRoom->pFloorGrid[i], nullptr, 0, bKillEdgeX, bKillEdgeY);
+        DrlgAnim::CountAnimTilesFromGrid(pRoomEx, &pPresetRoom->pFloorGrid[i], nullptr, 0, bKillEdgeX, bKillEdgeY);
       }
     }
 
     for (int i = 0; i < nWallLayers; ++i) {
-      RoomTile::DRLGROOMTILE_CountWallTilesFromGrid(pRoomEx, &pPresetRoom->pWallGrid[i], &pPresetRoom->pOrientationGrid[i], bKillEdgeX, bKillEdgeY);
-      RoomTile::DRLGROOMTILE_CountTilesFromGrid(pRoomEx, &pPresetRoom->pWallGrid[i], 0, bKillEdgeX, bKillEdgeY);
+      RoomTile::CountWallTilesFromGrid(pRoomEx, &pPresetRoom->pWallGrid[i], &pPresetRoom->pOrientationGrid[i], bKillEdgeX, bKillEdgeY);
+      RoomTile::CountTilesFromGrid(pRoomEx, &pPresetRoom->pWallGrid[i], 0, bKillEdgeX, bKillEdgeY);
       if (bAnimate) {
-        DrlgAnim::DRLGROOMTILE_CountAnimTilesFromGrid(pRoomEx, &pPresetRoom->pWallGrid[i], &pPresetRoom->pOrientationGrid[i], 0, bKillEdgeX, bKillEdgeY);
+        DrlgAnim::CountAnimTilesFromGrid(pRoomEx, &pPresetRoom->pWallGrid[i], &pPresetRoom->pOrientationGrid[i], 0, bKillEdgeX, bKillEdgeY);
       }
     }
 
-    RoomTile::DRLGROOMTILE_CountTilesFromGrid(pRoomEx, &pPresetRoom->pCellGrid, 0, bKillEdgeX, bKillEdgeY);
+    RoomTile::CountTilesFromGrid(pRoomEx, &pPresetRoom->pCellGrid, 0, bKillEdgeX, bKillEdgeY);
     if (bAnimate) {
-      DrlgAnim::DRLGROOMTILE_CountAnimTilesFromGrid(pRoomEx, &pPresetRoom->pCellGrid, nullptr, 0xd, bKillEdgeX, bKillEdgeY);
+      DrlgAnim::CountAnimTilesFromGrid(pRoomEx, &pPresetRoom->pCellGrid, nullptr, 0xd, bKillEdgeX, bKillEdgeY);
     }
 
     if (bTownOrGraveyard) {
-      RoomTile::DRLGROOMTILE_CountTilesFromGrid(pRoomEx, &tTileInfoGrid, 0, bKillEdgeX, bKillEdgeY);
+      RoomTile::CountTilesFromGrid(pRoomEx, &tTileInfoGrid, 0, bKillEdgeX, bKillEdgeY);
     }
 
-    RoomTile::DRLGROOMTILE_AllocTileDataArrays(pRoomEx);
+    RoomTile::AllocTileDataArrays(pRoomEx);
 
     for (int i = 0; i < nFloorLayers; ++i) {
       RoomTile::InitRoomTiles(pRoomEx, &pPresetRoom->pFloorGrid[i], nullptr, i == 0 && bFillBlanks, bKillEdgeX, bKillEdgeY);
@@ -1355,7 +1355,7 @@ void __fastcall DRLGROOMEX_InitializePresetRoom(D2RoomExStrc * pRoomEx) {
     }
 
     if (bAnimate) {
-      DrlgAnim::DRLGROOMTILE_AllocAnimTiles(pRoomEx, pPresetRoom->pMap->pTxtLevelPrest->nFrameStep, pPresetRoom->pWallGrid, nWallLayers, pPresetRoom->pFloorGrid, nFloorLayers, &pPresetRoom->pCellGrid);
+      DrlgAnim::AllocAnimTiles(pRoomEx, pPresetRoom->pMap->pTxtLevelPrest->nFrameStep, pPresetRoom->pWallGrid, nWallLayers, pPresetRoom->pFloorGrid, nFloorLayers, &pPresetRoom->pCellGrid);
     }
 
     D2DrlgTileGridStrc* pTileGrid = pRoomEx->pRoomTiles;
@@ -1365,7 +1365,7 @@ void __fastcall DRLGROOMEX_InitializePresetRoom(D2RoomExStrc * pRoomEx) {
     pRoomTiles->nRoofTilesCount = pTileGrid->nShadows;
 
     if (pPresetRoom->pMap->pTxtLevelPrest->Logicals) {
-      DrlgLogic::DRLGLOGIC_BuildRoomCoordList(pRoomEx, pPresetRoom->pOrientationGrid, pPresetRoom->pFloorGrid, pPresetRoom->pWallGrid);
+      DrlgLogic::BuildRoomCoordList(pRoomEx, pPresetRoom->pOrientationGrid, pPresetRoom->pFloorGrid, pPresetRoom->pWallGrid);
     } else {
       DrlgLogic::AllocDrlgCoordList(pRoomEx);
     }
@@ -1376,15 +1376,15 @@ void __fastcall DRLGROOMEX_InitializePresetRoom(D2RoomExStrc * pRoomEx) {
     }
 
     if (pRoomEx->pLevel->eD2LevelId == LEVEL_BurialGrounds) {
-      DRLGROOMEX_AllocRoomExData_WorldPointsBurialGrounds(pMemory, pRoomEx);
+      sAllocRoomExDataWorldPointsBurialGrounds(pMemory, pRoomEx);
     }
 }
 
-// DRLGPRESET_InitDrlgMapPopLocations
+// sInitDrlgMapPopLocations
 // Called by BuildPresetArea after pop tile scanning. Converts pop location boxes
 // from min/max coordinate format to position/size format, adjusts coordinates
 // relative to the DrlgMap origin, and normalizes pop orientation values (divide by 4, subtract 1).
-static void __stdcall DRLGPRESET_InitDrlgMapPopLocations(int32_t nPopCount, D2DrlgMapStrc * pDrlgMap) {
+static void __stdcall sInitDrlgMapPopLocations(int32_t nPopCount, D2DrlgMapStrc * pDrlgMap) {
     int nY0;
     int nX0;
     int nMinY;
@@ -1432,7 +1432,7 @@ static void __stdcall DRLGPRESET_InitDrlgMapPopLocations(int32_t nPopCount, D2Dr
 }
 
 // 1.14d mac: 001608e7
-int32_t __fastcall DRLGPRESET_SetPickedFileInDrlgMap(D2DrlgMapStrc * pDrlgMap, int32_t nPickedFile) {
+int32_t __fastcall SetPickedFileInDrlgMap(D2DrlgMapStrc * pDrlgMap, int32_t nPickedFile) {
     pDrlgMap->nRandomMapFileSelector = nPickedFile;
     return nPickedFile;
 }
@@ -1440,14 +1440,14 @@ int32_t __fastcall DRLGPRESET_SetPickedFileInDrlgMap(D2DrlgMapStrc * pDrlgMap, i
 // Allocates and initializes D2DrlgMapStrc from LvlPrest. Chooses random map file selector (power-of-two fast path), sets size/offset from coord or LvlPrest defaults, links into level map list.
 // @sourcefile .\DRLG\Preset.cpp
 // 1.14d mac: 001608f5
-D2DrlgMapStrc * __fastcall DRLGPRESET_AllocDrlgMap(D2DrlgLevelStrc * pLevel, int32_t nLvlPrestId, D2DrlgCoordStrc * pDrlgCoord, D2SeedStrc * pSeed) {
+D2DrlgMapStrc * __fastcall AllocDrlgMap(D2DrlgLevelStrc * pLevel, int32_t nLvlPrestId, D2DrlgCoordStrc * pDrlgCoord, D2SeedStrc * pSeed) {
     uint32_t nNumFiles;
     int nSizeY;
     uint32_t nFileSelector;
     uint32_t seedProduct;
     D2DrlgMapStrc* pDrlgMap = D2_NEW_POOL_AT(pLevel->pDrlg->pMemoryPool, D2DrlgMapStrc, ".\\DRLG\\Preset.cpp", 0x9ad);
     memset(pDrlgMap, 0, sizeof(D2DrlgMapStrc));
-    D2LvlPrestTxt* pLvlPrest = DATATBLS::LvlTbls::TXT_LvlPrest_GetLine(nLvlPrestId);
+    D2LvlPrestTxt* pLvlPrest = DATATBLS::LvlTbls::LvlPrestGetLine(nLvlPrestId);
     pDrlgMap->pTxtLevelPrest = pLvlPrest;
     pDrlgMap->nNumber = nLvlPrestId;
     uint32_t nFiles = pLvlPrest->Files;
@@ -1474,39 +1474,39 @@ D2DrlgMapStrc * __fastcall DRLGPRESET_AllocDrlgMap(D2DrlgLevelStrc * pLevel, int
 
 // 1.14d mac: 001609e5
 int32_t __fastcall GetSizeX(int32_t nLvlPrestId) {
-    D2LvlPrestTxt* pLvlPrest = DATATBLS::LvlTbls::TXT_LvlPrest_GetLine(nLvlPrestId);
+    D2LvlPrestTxt* pLvlPrest = DATATBLS::LvlTbls::LvlPrestGetLine(nLvlPrestId);
     return pLvlPrest->SizeX;
 }
 
 // 1.14d mac: 001609fe
 int32_t __fastcall GetSizeY(int32_t nLvlPrestId) {
-    D2LvlPrestTxt* pLvlPrest = DATATBLS::LvlTbls::TXT_LvlPrest_GetLine(nLvlPrestId);
+    D2LvlPrestTxt* pLvlPrest = DATATBLS::LvlTbls::LvlPrestGetLine(nLvlPrestId);
     return pLvlPrest->SizeY;
 }
 
-D2DrlgGridStrc * __fastcall Unreferenced_00666ff0(D2RoomExStrc * pRoomEx) {
+D2DrlgGridStrc * __fastcall GetPresetMazeGrid(D2RoomExStrc * pRoomEx) {
     return pRoomEx->pRoomExData.pRoomExDataPreset->pMazeGrid;
 }
 
-eD2GridCellFlags * __fastcall Unreferenced_00667000(D2RoomExStrc * pRoomEx) {
+eD2GridCellFlags * __fastcall GetOrientationGridCellFlags(D2RoomExStrc * pRoomEx) {
     return pRoomEx->pRoomExData.pRoomExDataOutdoorRoom->pOrientationGrid.pCellsFlags;
 }
 
-// DRLGPRESET_GetPickedFilePathFromRoomEx
+// GetPickedFilePathFromRoomEx
 // Returns the file path string for the randomly selected preset map file.
 // Accesses pRoomEx->pRoomExDataPreset->pMap->pTxtLevelPrest->File[nRandomMapFileSelector].
 // Called by GetPickedLevelPrestFilePathFromRoomEx.
-char * __fastcall DRLGPRESET_GetPickedFilePathFromRoomEx(D2RoomExStrc * pRoomEx) {
+char * __fastcall GetPickedFilePathFromRoomEx(D2RoomExStrc * pRoomEx) {
     D2DrlgRoomExDataUnion t2_c2 = pRoomEx->pRoomExData;
     D2DrlgMapStrc* pMap = t2_c2.pRoomExDataPreset->pMap;
     return pMap->pTxtLevelPrest->File[pMap->nRandomMapFileSelector];
 }
 
-// DRLGPRESET_GetDrlgFileSize
+// GetDrlgFileSize
 // Reads the width and height from a DrlgFile structure (at offset 0x20->0x08).
 // Outputs values to optional pWidth and pHeight out parameters.
 // Appears to be an unreferenced/unused accessor function.
-void __fastcall DRLGPRESET_GetDrlgFileSize(D2RoomExStrc * pDrlgMap, int32_t * pnWidth, int32_t * pnHeight) {
+void __fastcall GetDrlgFileSize(D2RoomExStrc * pDrlgMap, int32_t * pnWidth, int32_t * pnHeight) {
     D2DrlgPresetRoomStrc* pVertices = pDrlgMap->pRoomExData.pRoomExDataPreset;
     if (pnWidth) {
       *pnWidth = pVertices->pMap->nNumber;
@@ -1527,7 +1527,7 @@ static inline BOOL DRLGPRESET_IsTileInsideCoords(D2DrlgCoordsStrc * pCoords, D2R
 
 // Already documented — existing description is accurate and meaningful.
 // 1.14d mac: 00160da8
-static void __stdcall DRLGPRESET_UpdatePopTiles(D2RoomExStrc * pRoomEx, uint32_t nMatchTileLibIndex, D2DrlgCoordsStrc * pPopLocation, int nTickCount, uint32_t bFadeIn) {
+static void __stdcall sUpdatePopTiles(D2RoomExStrc * pRoomEx, uint32_t nMatchTileLibIndex, D2DrlgCoordsStrc * pPopLocation, int nTickCount, uint32_t bFadeIn) {
     if (!pRoomEx->pRoomTiles) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 2619);
       exit(-1);
@@ -1573,7 +1573,7 @@ static void __stdcall DRLGPRESET_UpdatePopTiles(D2RoomExStrc * pRoomEx, uint32_t
     }
 }
 
-// DRLG preset-area "POP" (preset-object population) updater. Given a RoomEx and an (nX,nY) world coordinate plus bOtherRoom flag: if the room is a preset (type 2), finds which POP bounds rectangle the point falls inside and notes its matched POP id. Then iterates the room's nearby preset RoomEx neighbors and, comparing POP tick deadlines, calls DRLGPRESET_UpdatePopTiles to refresh/expire POP tiles (a fresh GetTickCount+500 deadline for the matched POP, or the stored deadline otherwise). If any update occurred, does a second pass writing back the new deadlines (0 for non-matching POPs, the new deadline for the matched POP). No return. NOTE: pRoomExData POP sub-structure accessed via raw +0x40/+0x44/+0x4c/+0x50 offsets - shared struct lacks named fields here.
+// DRLG preset-area "POP" (preset-object population) updater. Given a RoomEx and an (nX,nY) world coordinate plus bOtherRoom flag: if the room is a preset (type 2), finds which POP bounds rectangle the point falls inside and notes its matched POP id. Then iterates the room's nearby preset RoomEx neighbors and, comparing POP tick deadlines, calls sUpdatePopTiles to refresh/expire POP tiles (a fresh GetTickCount+500 deadline for the matched POP, or the stored deadline otherwise). If any update occurred, does a second pass writing back the new deadlines (0 for non-matching POPs, the new deadline for the matched POP). No return. NOTE: pRoomExData POP sub-structure accessed via raw +0x40/+0x44/+0x4c/+0x50 offsets - shared struct lacks named fields here.
 // 1.14d mac: 00160b5d D2Common::Drlg::Preset::UpdatePops
 void __fastcall UpdatePops(D2RoomExStrc * pRoomEx, int32_t nX, int32_t nY, BOOL bOtherRoom) {
     D2DrlgMapStrc* pDrlgMap = nullptr;
@@ -1607,15 +1607,15 @@ void __fastcall UpdatePops(D2RoomExStrc * pRoomEx, int32_t nX, int32_t nY, BOOL 
         for (j = 0; j < pNearMap->nPops; ++j) {
           nOrientation = pNearMap->pPopsOrientation[j];
           if ((pNearMap != pDrlgMap || pNearMap->pPopsIndex[j] != nPopIndex) && nOrientation) {
-            DRLGPRESET_UpdatePopTiles(pNearRoomEx, pNearMap->pPopsSubIndex[j], (D2DrlgCoordsStrc*)&pNearMap->pPosLocation[j], nTick, 1);
+            sUpdatePopTiles(pNearRoomEx, pNearMap->pPopsSubIndex[j], (D2DrlgCoordsStrc*)&pNearMap->pPosLocation[j], nTick, 1);
             bUpdate = TRUE;
           }
           if (pNearMap == pDrlgMap && pNearMap->pPopsIndex[j] == nPopIndex) {
             if (!nOrientation) {
-              DRLGPRESET_UpdatePopTiles(pNearRoomEx, pNearMap->pPopsSubIndex[j], (D2DrlgCoordsStrc*)&pNearMap->pPosLocation[j], nTick, 0);
+              sUpdatePopTiles(pNearRoomEx, pNearMap->pPopsSubIndex[j], (D2DrlgCoordsStrc*)&pNearMap->pPosLocation[j], nTick, 0);
               bUpdate = TRUE;
             } else if (bOtherRoom) {
-              DRLGPRESET_UpdatePopTiles(pNearRoomEx, pNearMap->pPopsSubIndex[j], (D2DrlgCoordsStrc*)&pNearMap->pPosLocation[j], nOrientation, 0);
+              sUpdatePopTiles(pNearRoomEx, pNearMap->pPopsSubIndex[j], (D2DrlgCoordsStrc*)&pNearMap->pPosLocation[j], nOrientation, 0);
               bUpdate = TRUE;
             }
           }
@@ -1641,17 +1641,17 @@ void __fastcall UpdatePops(D2RoomExStrc * pRoomEx, int32_t nX, int32_t nY, BOOL 
     }
 }
 
-D2DrlgVertexStrc * __fastcall Unreferenced_00667420(D2DrlgLevelStrc * pLevel) {
+D2DrlgVertexStrc * __fastcall GetPresetMapVertices(D2DrlgLevelStrc * pLevel) {
     return pLevel->pDrlgLevelData.pDrlgLevelPresetData->pDrlgMap->pVertices;
 }
 
 // @sourcefile .\DRLG\Preset.cpp
 // 1.14d mac: 00160f14
-void __fastcall DRLGLEVEL_InitializeWithPresetArea(D2DrlgLevelStrc * pLevel) {
+void __fastcall InitWithPresetArea(D2DrlgLevelStrc * pLevel) {
     uint32_t nRandomFile;
     D2PoolManagerStrc* t2_c0 = pLevel->pDrlg->pMemoryPool;
     D2DrlgLevelDataPresetArea* pDrlgLevelPresetData = D2_NEW_POOL_AT(t2_c0, D2DrlgLevelDataPresetArea, ".\\DRLG\\Preset.cpp", 0xaf9);
-    D2LvlPrestTxt* pLvlPrest = DATATBLS::LvlTbls::TXT_LvlPrest_FindLineByLevelId(pLevel->eD2LevelId);
+    D2LvlPrestTxt* pLvlPrest = DATATBLS::LvlTbls::LvlPrestFindLineByLevelId(pLevel->eD2LevelId);
     if (!pLvlPrest) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xafb);
       exit(-1);
@@ -1660,18 +1660,18 @@ void __fastcall DRLGLEVEL_InitializeWithPresetArea(D2DrlgLevelStrc * pLevel) {
     pLevel->pDrlgLevelData.pDrlgLevelPresetData = pDrlgLevelPresetData;
     memset(pDrlgLevelPresetData, 0, sizeof(*pDrlgLevelPresetData));
     if (pLvlPrest->Files) {
-      nRandomFile = Seed::RANDOM_RandomNumberSelector(&pLevel->sSeed, pLvlPrest->Files);
+      nRandomFile = Seed::RandomRandomNumberSelector(&pLevel->sSeed, pLvlPrest->Files);
       pDrlgLevelPresetData->nPickedFile = nRandomFile;
     } else {
       pDrlgLevelPresetData->nPickedFile = -1;
     }
 
-    DRLGLEVEL_SetLevelSizeAndAlignVsDependentLevel(pLevel->pDrlg, pLevel);
+    SetLevelSizeAndAlignVsDependentLevel(pLevel->pDrlg, pLevel);
 }
 
 // @sourcefile .\DRLG\Preset.cpp
 // 1.14d mac: 00161174
-void __fastcall DRLGPRESET_FreePresetLevelData(D2DrlgLevelStrc * pLevel, BOOL bKeepData) {
+void __fastcall FreePresetLevelData(D2DrlgLevelStrc * pLevel, BOOL bKeepData) {
     pLevel->pDrlgLevelData.pDrlgLevelPresetData->pDrlgMap = 0;
     if (bKeepData) {
       return;
@@ -1695,7 +1695,7 @@ D2PresetUnitStrc * __fastcall CopyPresetUnit(D2PoolManagerStrc * pMemory, D2Pres
     pNewPreset->nPosY = pPresetUnit->nPosY + nY;
     pNewPreset->nFlags = pPresetUnit->nFlags;
     if (pPresetUnit->pMapAI) {
-      pNewPreset->pMapAI = DRLGPRESET_CopyMapAI(pMemory, pPresetUnit->pMapAI);
+      pNewPreset->pMapAI = CopyMapAI(pMemory, pPresetUnit->pMapAI);
       for (i = 0; i < (uint32_t)pNewPreset->pMapAI->nSize; i++) {
         pNewPreset->pMapAI->pPosition[i].nXpos += nX;
         pNewPreset->pMapAI->pPosition[i].nYpos += nY;
@@ -1707,7 +1707,7 @@ D2PresetUnitStrc * __fastcall CopyPresetUnit(D2PoolManagerStrc * pMemory, D2Pres
 
 // @sourcefile .\DRLG\Preset.cpp
 // 1.14d mac: 0015eaff
-void __fastcall DRLGPRESETUNIT_FreeDrlgPresetUnit(D2PoolManagerStrc * pMemory, D2PresetUnitStrc * pPresetUnit) {
+void __fastcall FreeDrlgPresetUnit(D2PoolManagerStrc * pMemory, D2PresetUnitStrc * pPresetUnit) {
     D2MapAIStrc* pMemoryToFree = pPresetUnit->pMapAI;
     if (pMemoryToFree) {
       D2_FREE_POOL_AT(pMemory, pMemoryToFree->pPosition, ".\\DRLG\\Preset.cpp", 0x597);
@@ -1719,7 +1719,7 @@ void __fastcall DRLGPRESETUNIT_FreeDrlgPresetUnit(D2PoolManagerStrc * pMemory, D
 
 // Copies preset units from the DS1 into the drlg map list, with RNG-gated inclusion for specific monster/object class ids. Converts room offset to world coords before copying and prepends each new unit to pDrlgMap->pPresetUnit.
 // 1.14d mac: 0015ee5c
-void __fastcall DRLGPRESET_AddPresetUnitToDrlgMap(D2PoolManagerStrc * pMemory, D2DrlgMapStrc * pDrlgMap, D2SeedStrc * pSeed) {
+void __fastcall AddPresetUnitToDrlgMap(D2PoolManagerStrc * pMemory, D2DrlgMapStrc * pDrlgMap, D2SeedStrc * pSeed) {
     D2PresetUnitStrc* pPresetUnit = pDrlgMap->pDrlgFile->pPresetUnit;
     int nWorldX = pDrlgMap->nRealOffsetX;
     int nWorldY = pDrlgMap->nRealOffsetY;
@@ -1740,9 +1740,9 @@ void __fastcall DRLGPRESET_AddPresetUnitToDrlgMap(D2PoolManagerStrc * pMemory, D
                 }
                 break;
             }
-          } else if (pPresetUnit->nClassId - nMonStatsSize >= DATATBLS::MonsterTbls::MONSTERTBLS_GetSuperUniquesTxtCount()) {
+          } else if (pPresetUnit->nClassId - nMonStatsSize >= DATATBLS::MonsterTbls::GetSuperUniquesTxtCount()) {
             nMonStatsSize = ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
-            switch (pPresetUnit->nClassId - nMonStatsSize - DATATBLS::MonsterTbls::MONSTERTBLS_GetSuperUniquesTxtCount()) {
+            switch (pPresetUnit->nClassId - nMonStatsSize - DATATBLS::MonsterTbls::GetSuperUniquesTxtCount()) {
               case 0x21:
                 if (!(D2_SeedRoll(pSeed) & 3)) {
                   continue;
@@ -1787,13 +1787,13 @@ void __fastcall DRLGPRESET_AddPresetUnitToDrlgMap(D2PoolManagerStrc * pMemory, D
 
 // Ensures DS1/preset data is loaded and adds preset units. Then, based on LvlPrest id and room flags, creates monster/object presets and sets eRoomExFlags bit 0x2000000 to mark presets done.
 // 1.14d mac: 0015f012
-void __fastcall DRLGPRESET_CreateMonsterPresets(D2RoomExStrc * pRoomEx) {
+void __fastcall CreateMonsterPresets(D2RoomExStrc * pRoomEx) {
     D2DrlgMapStrc* pDrlgMap = pRoomEx->pRoomExData.pRoomExDataPreset->pMap;
     D2DrlgStrc* pDrlgStrc = pRoomEx->pLevel->pDrlg;
     D2PoolManagerStrc* pMemory = pDrlgStrc->pMemoryPool;
     if (!pDrlgMap->pDrlgFile) {
       AllocDrlgFile(&pDrlgMap->pDrlgFile, pDrlgStrc->pDS1MemPool, pDrlgMap->pTxtLevelPrest->File[pDrlgMap->nRandomMapFileSelector]);
-      DRLGPRESET_AddPresetUnitToDrlgMap(pMemory, pDrlgMap, &pRoomEx->sSeed);
+      AddPresetUnitToDrlgMap(pMemory, pDrlgMap, &pRoomEx->sSeed);
     }
     if (pDrlgMap->bInited == 1) {
       pDrlgMap->bInited = 0;
@@ -1805,7 +1805,7 @@ void __fastcall DRLGPRESET_CreateMonsterPresets(D2RoomExStrc * pRoomEx) {
         case 0x1c:
         case 300:
           if (pRoomEx->eRoomExFlags & 0x40000U) {
-            CreateObjectPresetsForMap(pDrlgMap, pMemory);
+            sCreateObjectPresetsForMap(pDrlgMap, pMemory);
           }
           break;
         case 4:
@@ -1813,7 +1813,7 @@ void __fastcall DRLGPRESET_CreateMonsterPresets(D2RoomExStrc * pRoomEx) {
         case 6:
         case 7:
           if (pRoomEx->pLevel->eD2LevelId == 2 && pDrlgMap->nRandomMapFileSelector == 3) {
-            CreateMonsterPreset(pMemory, pDrlgMap);
+            sCreateMonsterPreset(pMemory, pDrlgMap);
           }
           break;
       }
@@ -1824,13 +1824,13 @@ void __fastcall DRLGPRESET_CreateMonsterPresets(D2RoomExStrc * pRoomEx) {
 
 // Builds preset-area grid flags from DS1 data. Sets vis/warp flag bits, loads DS1 file if needed, allocates pops arrays, scans wall layers to mark vis flags and pop locations, records spawn points, and marks grid flags for special objects. Uses LvlPrest Scan/Pops settings to control scanning.
 // @sourcefile .\DRLG\Preset.cpp
-static void __stdcall DRLGPRESET_BuildPresetArea(D2DrlgMapStrc * pDrlgMap, D2DrlgLevelStrc * pLevel, D2DrlgGridStrc * pDrlgGrid, int32_t nFlags, BOOL bSingleRoom) {
+static void __stdcall sBuildPresetArea(D2DrlgMapStrc * pDrlgMap, D2DrlgLevelStrc * pLevel, D2DrlgGridStrc * pDrlgGrid, int32_t nFlags, BOOL bSingleRoom) {
     D2DrlgStrc* pDrlg = pLevel->pDrlg;
     D2PoolManagerStrc* pMemoryPool = pDrlg->pMemoryPool;
-    int* pVisArray = DrlgRoom::DRLGWARP_GetVisArrayFromLevelId(pDrlg, pLevel->eD2LevelId);
+    int* pVisArray = DrlgRoom::GetVisArrayFromLevelId(pDrlg, pLevel->eD2LevelId);
     int nWarpFlag = 0x10;
     for (int i = 0; i < 8; ++i) {
-      if (pVisArray[i] && DrlgWarp::DRLGWARP_GetWarpDestinationFromArray(pLevel, (uint8_t)i) == -1) {
+      if (pVisArray[i] && DrlgWarp::GetWarpDestinationFromArray(pLevel, (uint8_t)i) == -1) {
         nFlags |= nWarpFlag;
       }
 
@@ -1846,7 +1846,7 @@ static void __stdcall DRLGPRESET_BuildPresetArea(D2DrlgMapStrc * pDrlgMap, D2Drl
     }
 
     AllocDrlgFile(&pDrlgMap->pDrlgFile, pDrlg->pDS1MemPool, pDrlgMap->pTxtLevelPrest->File[pDrlgMap->nRandomMapFileSelector]);
-    DRLGPRESET_AddPresetUnitToDrlgMap(pMemoryPool, pDrlgMap, &pLevel->sSeed);
+    AddPresetUnitToDrlgMap(pMemoryPool, pDrlgMap, &pLevel->sSeed);
     if (pDrlgMap->pDrlgFile->nWidth != pDrlgMap->nSizeX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b9);
       exit(-1);
@@ -1954,12 +1954,12 @@ static void __stdcall DRLGPRESET_BuildPresetArea(D2DrlgMapStrc * pDrlgMap, D2Drl
     }
 
     if (nPops) {
-      DRLGPRESET_InitDrlgMapPopLocations(nPopCount, pDrlgMap);
+      sInitDrlgMapPopLocations(nPopCount, pDrlgMap);
     }
 
     if (bScan) {
       for (D2PresetUnitStrc* pPresetUnit = pFile->pPresetUnit; pPresetUnit; pPresetUnit = pPresetUnit->pPresetUnitNext) {
-        if (pPresetUnit->eType == UNIT_OBJECT && pPresetUnit->nClassId < 0x23d && DATATBLS::ObjectTbls::TXT_Objects_GetLine(pPresetUnit->nClassId)->SubClass & 0x40) {
+        if (pPresetUnit->eType == UNIT_OBJECT && pPresetUnit->nClassId < 0x23d && DATATBLS::ObjectTbls::ObjectsGetLine(pPresetUnit->nClassId)->SubClass & 0x40) {
           int nGridX;
           int nGridY;
           if (bSingleRoom) {
@@ -1976,7 +1976,7 @@ static void __stdcall DRLGPRESET_BuildPresetArea(D2DrlgMapStrc * pDrlgMap, D2Drl
     }
 }
 
-// Builds preset-area RoomEx grid. Creates a temp grid from map size, runs DRLGPRESET_BuildPresetArea, then either:
+// Builds preset-area RoomEx grid. Creates a temp grid from map size, runs sBuildPresetArea, then either:
 // - Single-room: allocate one RoomEx covering the whole map with dt1 mask and room data.
 // - Multi-room: iterate in 8x8 chunks, compute grid flags and allocate preset RoomEx tiles.
 // Returns last allocated RoomEx (or NULL).
@@ -1993,13 +1993,13 @@ D2RoomExStrc * __fastcall BuildArea(D2DrlgLevelStrc * pLevel, D2DrlgMapStrc * pD
     }
 
     DrlgGrid::FillGrid(&tmpGrid, nGridWidth, nGridHeight, gridCellBuf, gridLinkBuf);
-    DRLGPRESET_BuildPresetArea(pDrlgMap, pLevel, &tmpGrid, nFlags, bSingleRoom);
+    sBuildPresetArea(pDrlgMap, pLevel, &tmpGrid, nFlags, bSingleRoom);
 
     const int nDT1Mask = pDrlgMap->pTxtLevelPrest->Dt1Mask;
     D2RoomExStrc* pLastRoomEx = nullptr;
     if (bSingleRoom) {
       const uint32_t nGridFlags = DrlgGrid::GetGridFlags(&tmpGrid, 0, 0);
-      D2RoomExStrc* pRoomEx = DrlgRoom::DRLGROOMEX_AllocRoomEx(pLevel, 2);
+      D2RoomExStrc* pRoomEx = DrlgRoom::AllocRoomEx(pLevel, 2);
       pRoomEx->nDT1Mask = nDT1Mask;
       pRoomEx->eRoomExFlags |= nGridFlags;
       pRoomEx->sCoords.WorldPosition.x = pDrlgMap->nRealOffsetX;
@@ -2042,7 +2042,7 @@ D2RoomExStrc * __fastcall BuildArea(D2DrlgLevelStrc * pLevel, D2DrlgMapStrc * pD
           const int nCellFlags = DrlgGrid::GetGridFlags(&tmpGrid, nGridX, nGridY);
           const int nMapGridFlags = pDrlgMap->pVertices ? DrlgGrid::GetGridFlags(&pDrlgMap->pMapGrid, nGridX, nGridY) : 0;
           if (sTileCoord.nWidth && sTileCoord.nHeight) {
-            pLastRoomEx = DRLGROOMEX_AllocRoomExTypePreset(pLevel, pDrlgMap, &sTileCoord, nDT1Mask, nCellFlags, 0, (D2DrlgMapStrc*)nMapGridFlags);
+            pLastRoomEx = AllocRoomExTypePreset(pLevel, pDrlgMap, &sTileCoord, nDT1Mask, nCellFlags, 0, (D2DrlgMapStrc*)nMapGridFlags);
           }
         }
       }
@@ -2054,14 +2054,14 @@ D2RoomExStrc * __fastcall BuildArea(D2DrlgLevelStrc * pLevel, D2DrlgMapStrc * pD
 
 // Preset level initialization: allocate DRLG map from LvlPrest, build area, set random map selector, run automap hooks for town/non-town levels, ensure adjacent levels initialized, and init all RoomEx for automap.
 // 1.14d mac: 0016100b
-void __fastcall DRLGPRESET_InitializeRoomEx(D2DrlgLevelStrc * pLevel) {
+void __fastcall InitRoomEx(D2DrlgLevelStrc * pLevel) {
     eD2LevelId* pVisLevels;
     D2DrlgLevelStrc* pAdjacentLevel;
     int nVisIndex;
     D2RoomExStrc* pRoomEx;
     D2DrlgLevelDataPresetArea* pDVar1 = pLevel->pDrlgLevelData.pDrlgLevelPresetData;
-    D2LvlPrestTxt* pLvlPrest = DATATBLS::LvlTbls::TXT_LvlPrest_FindLineByLevelId(pLevel->eD2LevelId);
-    D2DrlgMapStrc* pDrlgMap = DRLGPRESET_AllocDrlgMap(pLevel, pLvlPrest->Def, (D2DrlgCoordStrc*)&pLevel->sCoordinatesAndSize, &pLevel->sSeed);
+    D2LvlPrestTxt* pLvlPrest = DATATBLS::LvlTbls::LvlPrestFindLineByLevelId(pLevel->eD2LevelId);
+    D2DrlgMapStrc* pDrlgMap = AllocDrlgMap(pLevel, pLvlPrest->Def, (D2DrlgCoordStrc*)&pLevel->sCoordinatesAndSize, &pLevel->sSeed);
     pDVar1->pDrlgMap = pDrlgMap;
     if (pDVar1->nPickedFile == -1) {
       pDVar1->nPickedFile = pDrlgMap->nRandomMapFileSelector;
@@ -2078,7 +2078,7 @@ void __fastcall DRLGPRESET_InitializeRoomEx(D2DrlgLevelStrc * pLevel) {
         (*pfTownAutoMapCallback)(eLevelId, pDrlgMap->nRandomMapFileSelector, pLevel->sCoordinatesAndSize.WorldSize.x / 2 + pLevel->sCoordinatesAndSize.WorldPosition.x, pLevel->sCoordinatesAndSize.WorldSize.y / 2 + pLevel->sCoordinatesAndSize.WorldPosition.y);
       }
     } else if (pLevel->pDrlg->pfAutoMap && pDrlgMap->pTxtLevelPrest->AutoMap) {
-      pVisLevels = (eD2LevelId*)DrlgRoom::DRLGWARP_GetVisArrayFromLevelId(pLevel->pDrlg, eLevelId);
+      pVisLevels = (eD2LevelId*)DrlgRoom::GetVisArrayFromLevelId(pLevel->pDrlg, eLevelId);
       nVisIndex = 0;
       do {
         if (pVisLevels[nVisIndex] != LEVEL_None) {
@@ -2105,7 +2105,7 @@ void __fastcall DRLGPRESET_InitializeRoomEx(D2DrlgLevelStrc * pLevel) {
 }
 
 // @sourcefile .\DRLG\Preset.cpp
-void __fastcall DRLGPRESET_FreeDrlgFile(D2DrlgFileStrc * pDrlgFile) {
+void __fastcall FreeDrlgFile(D2DrlgFileStrc * pDrlgFile) {
     D2MapAIStrc* pPath;
     if (pDrlgFile->pDS1File) {
       D2_FREE_AT(pDrlgFile->pDS1File, ".\\DRLG\\Preset.cpp", 0x4f8);
@@ -2130,9 +2130,9 @@ void __fastcall DRLGPRESET_FreeDrlgFile(D2DrlgFileStrc * pDrlgFile) {
     D2_FREE_POOL_AT(nullptr, pDrlgFile, ".\\DRLG\\Preset.cpp", 0x505);
 }
 
-// Decrements the ref-count on the global DS1 file cache entry for *ppDrlgFile under a critical section. If the count drops below 1, unlinks the node from gpDrlgFileCache, frees the DS1 data via DRLGPRESET_FreeDrlgFile, frees the cache node, and nulls *ppDrlgFile. No-op if *ppDrlgFile is already null.
+// Decrements the ref-count on the global DS1 file cache entry for *ppDrlgFile under a critical section. If the count drops below 1, unlinks the node from gpDrlgFileCache, frees the DS1 data via FreeDrlgFile, frees the cache node, and nulls *ppDrlgFile. No-op if *ppDrlgFile is already null.
 // @sourcefile .\DRLG\Preset.cpp
-void __fastcall DRLGPRESET_ReleaseDrlgFile(D2DrlgFileStrc * * ppDrlgFile) {
+void __fastcall ReleaseDrlgFile(D2DrlgFileStrc * * ppDrlgFile) {
     if (!*ppDrlgFile) {
       return;
     }
@@ -2150,7 +2150,7 @@ void __fastcall DRLGPRESET_ReleaseDrlgFile(D2DrlgFileStrc * * ppDrlgFile) {
       }
 
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0096d610);
-      DRLGPRESET_FreeDrlgFile(*ppDrlgFile);
+      FreeDrlgFile(*ppDrlgFile);
       D2_FREE_POOL_AT(nullptr, pCacheEntry, ".\\DRLG\\Preset.cpp", 0x538);
       *ppDrlgFile = 0;
       return;
@@ -2159,19 +2159,19 @@ void __fastcall DRLGPRESET_ReleaseDrlgFile(D2DrlgFileStrc * * ppDrlgFile) {
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0096d610);
 }
 
-// Walks the entire D2DrlgMapStrc linked list (pDrlgMap->pNext) and frees every allocation: grid (DRLGGRID_FreeGrid), vertices (DRLGVER_FreeVertices), DS1 file ref (DRLGPRESET_ReleaseDrlgFile), all preset units (including their path coordinate arrays), and the POPS placement arrays (pPopsIndex/SubIndex/Orientation/PosLocation). Finally frees each map node itself.
+// Walks the entire D2DrlgMapStrc linked list (pDrlgMap->pNext) and frees every allocation: grid (FreeGrid), vertices (FreeVertices), DS1 file ref (ReleaseDrlgFile), all preset units (including their path coordinate arrays), and the POPS placement arrays (pPopsIndex/SubIndex/Orientation/PosLocation). Finally frees each map node itself.
 // @sourcefile .\DRLG\Preset.cpp
 // 1.14d mac: 00160a17
-void __fastcall DRLGPRESET_FreeDrlgMapList(D2PoolManagerStrc * pMemory, D2DrlgMapStrc * pDrlgMap) {
+void __fastcall FreeDrlgMapList(D2PoolManagerStrc * pMemory, D2DrlgMapStrc * pDrlgMap) {
     D2MapAIStrc* pPath;
     D2PresetUnitStrc* pPresetUnit;
     D2DrlgMapStrc* pMap = pDrlgMap;
     while (pMap) {
       D2DrlgMapStrc* pNext;
       pNext = pMap->pNext;
-      DrlgGrid::DRLGGRID_FreeGrid(pMemory, &pMap->pMapGrid);
-      DrlgVer::DRLGVER_FreeVertices(pMemory, &pMap->pVertices);
-      DRLGPRESET_ReleaseDrlgFile(&pMap->pDrlgFile);
+      DrlgGrid::FreeGrid(pMemory, &pMap->pMapGrid);
+      DrlgVer::FreeVertices(pMemory, &pMap->pVertices);
+      ReleaseDrlgFile(&pMap->pDrlgFile);
       pPresetUnit = pMap->pPresetUnit;
       while (pPresetUnit) {
         D2PresetUnitStrc* pCurrent = pPresetUnit;
@@ -2204,7 +2204,7 @@ void __fastcall DRLGPRESET_FreeDrlgMapList(D2PoolManagerStrc * pMemory, D2DrlgMa
 }
 
 // Searches for a matching preset type in the static preset type table. Compares the level ID, orientation bits, sub-type byte, and additional parameter against the table entries. Returns the matching index or -1 if not found. From Preset.cpp area.
-int32_t __stdcall DRLGPRESET_FindPresetTypeIndex(int32_t nLevelType, uint32_t nOrientationFlags, uint32_t nSubIndex) {
+int32_t __stdcall FindPresetTypeIndex(int32_t nLevelType, uint32_t nOrientationFlags, uint32_t nSubIndex) {
     for (int i = 0; i < (int)(sizeof(gPresetTypeTables.aIndex) / sizeof(gPresetTypeTables.aIndex[0])); i++) {
       if (gPresetTypeTables.aIndex[i].nLevelId == nLevelType) {
         int nLast = gPresetTypeTables.aIndex[i].nLastIndex;
@@ -2221,17 +2221,17 @@ int32_t __stdcall DRLGPRESET_FindPresetTypeIndex(int32_t nLevelType, uint32_t nO
     return -1;
 }
 
-void StaticInit_CriticalSection_0096d610() {
+void StaticInitDrlgFileCriticalSection() {
     InitializeCriticalSection(&lpCriticalSection_0096d610);
-    atexit(StaticFini_CriticalSection_0096d610);
+    atexit(StaticFiniDrlgFileCriticalSection);
 }
 
-void StaticFini_CriticalSection_0096d610() {
+void StaticFiniDrlgFileCriticalSection() {
     DeleteCriticalSection(&lpCriticalSection_0096d610);
 }
 
 static void * keep_00665900 = (0 ? (DRLGPRESET_MapTileTypes(*(int * *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_00666070 = (0 ? (DRLGPRESET_FindCachedFile(*(D2DrlgFileStrc * * *)0, *(D2DrlgFileCacheNodeStrc * * *)0, *(D2DrlgFileCacheNodeStrc * * *)0), (void *)0) : (void *)0);
-static void * keep_00666170 = (0 ? (CreatePresetObject_Unused(*(int32_t *)0, *(int32_t *)0, *(D2PoolManagerStrc * *)0, *(int32_t *)0, *(D2DrlgMapStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00666170 = (0 ? (sCreatePresetObject(*(int32_t *)0, *(int32_t *)0, *(D2PoolManagerStrc * *)0, *(int32_t *)0, *(D2DrlgMapStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::Preset

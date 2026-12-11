@@ -29,14 +29,14 @@
 
 namespace D2Common::ITEMS::Items {
 
-// ITEM_GetItemsTxt_nWidthAndHeight (006286c0) as the game inlines it: ITEM_SetSocketCount 0062be00.
+// GetItemsTxtWidthAndHeight (006286c0) as the game inlines it: SetSocketCount 0062be00.
 static inline void ITEM_GetItemsTxt_nWidthAndHeightInline(D2UnitStrc * pUnit, uint8_t * pWidth, uint8_t * pHeight) {
     if (!(pUnit && pUnit->eUnitType == UNIT_ITEM)) {
       return;
     }
 
     int nClassId = pUnit->nClassId;
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
+    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
     if (!pItemsTxt) {
       return;
     }
@@ -53,7 +53,7 @@ static D2_FORCEINLINE eD2ItemFlag ITEM_GetItemData_eD2ItemFlagInline(D2UnitStrc 
     return 0;
 }
 
-// An item-data flag test as the game inlines it: ITEMS_CalcTransactionCost 0062efb0 reads the
+// An item-data flag test as the game inlines it: CalcTransactionCost 0062efb0 reads the
 // flags without a null check on the unit.
 static inline uint32_t ITEM_CheckItemDataFlagInline(D2UnitStrc * pItem, eD2ItemFlag eItemFlag) {
     if (pItem->eUnitType == UNIT_ITEM && pItem->pUnitData.pUnitDataItem) {
@@ -71,7 +71,7 @@ static inline D2ItemStatCostTxt * TXT_ItemStatCost_GetLineInline(eD2UnitStat eUn
     return nullptr;
 }
 
-// Two more stat-cost line getters that ITEM_DeserializeFromBitBuffer (0062cbe0) expands, each with
+// Two more stat-cost line getters that DeserializeFromBitBuffer (0062cbe0) expands, each with
 // its own bounds-test order (the asm tells the three apart). The reader halts, so VC8 refuses a
 // plain inline there.
 static D2_FORCEINLINE D2ItemStatCostTxt * ITEMS_GetStatCostRecordInline(eD2UnitStat eUnitStat) {
@@ -110,7 +110,7 @@ static inline BOOL ITEMS_IsOnGroundInline(D2UnitStrc * pItem) {
     return FALSE;
 }
 
-// ItemTypes_GetLine (D2Common::ITEMS::Items) as the game inlines it: GAME_GetItemQuality 00558640.
+// GetLine (D2Common::ITEMS::Items) as the game inlines it: GAME_GetItemQuality 00558640.
 static inline D2ItemTypesTxt * ItemTypes_GetLineInline(int32_t nItemType) {
     if (nItemType >= 0 && nItemType < sgptDataTable->nTxtItemTypesSize) {
       return sgptDataTable->pTxtItemTypes + nItemType;

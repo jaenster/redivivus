@@ -161,12 +161,12 @@ could still roll differently from 1.14d, it is in one of these:
 |`0055a6d0`|D2Game::ITEMS::Items::Drop::SERVER_ITEM_RollItemToDrop|OUR+11|2253|
 |`005c1560`|D2Game::SKILLS::Items::ITEMMOD_RollMagicAffix|OUR+2|883|
 |`0062fff0`|D2Common::ITEMS::Items::SerializeComplexItem|OUR-73|4800|
-|`0065c730`|D2Common::ITEMS::ItemMods::ITEMMOD_GetPropertyFromAffix|OUR+8|112|
-|`0065ea50`|D2Common::ITEMS::ItemMods::ITEMMOD_AddStatToItem|OUR-1|223|
-|`0065f470`|D2Common::ITEMS::ItemMods::ITEMPROP_AddSkillOnEvent|INSN_COUNT_MATCH|288|
+|`0065c730`|D2Common::ITEMS::ItemMods::sGetPropertyFromAffix|OUR+8|112|
+|`0065ea50`|D2Common::ITEMS::ItemMods::AddStatToItem|OUR-1|223|
+|`0065f470`|D2Common::ITEMS::ItemMods::AddSkillOnEvent|INSN_COUNT_MATCH|288|
 |`0065fec0`|D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats|OUR-1|476|
-|`00626200`|D2Common::Stats::StatsEx::STATLIST_CalcCombinedStatValue|OUR+8|1212|
-|`00627340`|D2Common::Stats::StatsEx::STATLIST_RemoveAllStats|INSN_MATCH|195|
+|`00626200`|D2Common::Stats::StatsEx::CalcCombinedStatValue|OUR+8|1212|
+|`00627340`|D2Common::Stats::StatsEx::RemoveAllStats|INSN_MATCH|195|
 |`00553060`|D2Game::UNIT::SUnit::UNITS_InsertUnitIntoHashTable|OUR-2|137|
 |`005416b0`|D2Game::GAME::Event::SetEventInternal|INSN_COUNT_MATCH|276|
 |`005b2a00`|D2Game::Monster::Create::CreateMonster|OUR+9|1300|
@@ -174,14 +174,14 @@ could still roll differently from 1.14d, it is in one of these:
 |`005475e0`|D2Game::Monster::MonsterRegion::MONREGION_PopulateMonsterTypes|OUR+8|991|
 |`00536070`|D2Game::UNIT::sunitproxy::SUNITPROXY_AllocNpcControl|OUR+1|1176|
 |`00623f50`|D2Common::Units::UpdateAnimSpeed|OUR-4|1086|
-|`0061bb80`|D2Common::Environment::DRLGENV_UpdateLightIntensity|OUR+1|344|
-|`00642da0`|D2Common::Drlg::DRLG_AllocDrlgActMisc|OUR+3|460|
-|`0066ac40`|D2Common::Drlg::DrlgRoom::DRLGSPAWN_GetRandomPresetSpawnPoint|INSN_MATCH|316|
-|`0066c220`|D2Common::Drlg::DrlgRoom::DRLGROOMEX_LinkNearRoomsByVis|OUR+1|329|
-|`006772c0`|D2Common::Drlg::OutPlace::DRLGLEVEL_ParseLevelData|OUR+8|762|
-|`00680200`|D2Common::Drlg::OutWild::DRLGOUTROOM_FillBorderCornersAndPresets|INSN_COUNT_MATCH|451|
-|`00681000`|D2Common::Drlg::DRLGOUTROOM_ComputeExitTargetPositions|OUR-1|576|
-|`00681630`|D2Common::Drlg::DRLGOUTROOM_PathSearchStep|OUR+1|406|
+|`0061bb80`|D2Common::Environment::sDrlgEnvUpdateLightIntensity|OUR+1|344|
+|`00642da0`|D2Common::Drlg::AllocDrlgActMisc|OUR+3|460|
+|`0066ac40`|D2Common::Drlg::DrlgRoom::GetRandomPresetSpawnPoint|INSN_MATCH|316|
+|`0066c220`|D2Common::Drlg::DrlgRoom::LinkNearRoomsByVis|OUR+1|329|
+|`006772c0`|D2Common::Drlg::OutPlace::sParseLevelData|OUR+8|762|
+|`00680200`|D2Common::Drlg::OutWild::FillBorderCornersAndPresets|INSN_COUNT_MATCH|451|
+|`00681000`|D2Common::Drlg::CalcExitTargetPositions|OUR-1|576|
+|`00681630`|D2Common::Drlg::PathSearchStep|OUR+1|406|
 |`004107d0`|Fog::Src::LogManager::Atomic64Load|OUR+5|20|
 |`00413800`|Storm::Source::SSTR::SStrPack|OUR-4|502|
 |`0041aad0`|Storm::Source::SFile::SFileReadFileEx2|OUR-8|1165|
@@ -214,7 +214,7 @@ sweep catches them again if they come back.
   nested class read its parent's quality ratios and drop flags from the wrong entry. It is
   `sizeof` now, with a `static_assert` that the 32-bit size stays 0x14.
 - **Two pointers read as a rectangle.** The road search of the Act I wilderness
-  (`DRLGOUTROOM_PathSearchStep`) checks each step against the bounds of the level's 8-tile grid,
+  (`PathSearchStep`) checks each step against the bounds of the level's 8-tile grid,
   which it reads as a `D2DrlgCoordsStrc` at offset 0x54 of the wilderness data: on 32-bit the
   two grid pointers there (always null) are the origin, then the width and height. With 8-byte
   pointers the width and height read as zero, every step failed, the Act I wilderness levels got
@@ -233,7 +233,7 @@ LvlPrest row and picked file, or the maze or outdoor sub-type, sub-theme and pic
 near rooms `DefineRoomsNear` finds (as indices into the level's room list) and the count of
 orthogonal links; for a wilderness level the vertex chain of each road. Tile coordinates
 throughout, as the dump has them. Two things the dump did through a hook are done by hand: its
-`oflags` predate `DRLG_ApplyRoomExStateFlags`, so the bit that sets is taken back out, and the
+`oflags` predate `sApplyRoomExStateFlags`, so the bit that sets is taken back out, and the
 near list is `DefineRoomsNear`'s, which is file-static in the tree, so the test follows it with
 the same distance test and bubble pass.
 
@@ -281,15 +281,15 @@ not MATCH:
 
 |Address|Function|Status|Bytes|
 |-|-|-|-|
-|`00642da0`|D2Common::Drlg::DRLG_AllocDrlgActMisc|OUR+3|460|
-|`006772c0`|D2Common::Drlg::OutPlace::DRLGLEVEL_ParseLevelData|OUR+8|762|
-|`00677880`|D2Common::Drlg::OutPlace::DRLGLEVEL_FixDrlgLevelForSpiderForest|OUR-18|4232|
-|`00670eb0`|D2Common::Drlg::Maze::DRLGMAZE_AddSpecialPreset|INSN_COUNT_MATCH|164|
-|`0067d830`|D2Common::Drlg::DRLGPLACE_OrientedFixedOffset|INSN_MATCH|163|
-|`00680200`|D2Common::Drlg::OutWild::DRLGOUTROOM_FillBorderCornersAndPresets|INSN_COUNT_MATCH|451|
-|`00681000`|D2Common::Drlg::DRLGOUTROOM_ComputeExitTargetPositions|OUR-1|576|
-|`00681630`|D2Common::Drlg::DRLGOUTROOM_PathSearchStep|OUR+1|406|
-|`0061bb80`|D2Common::Environment::DRLGENV_UpdateLightIntensity|OUR+1|344|
+|`00642da0`|D2Common::Drlg::AllocDrlgActMisc|OUR+3|460|
+|`006772c0`|D2Common::Drlg::OutPlace::sParseLevelData|OUR+8|762|
+|`00677880`|D2Common::Drlg::OutPlace::sFixDrlgLevelForSpiderForest|OUR-18|4232|
+|`00670eb0`|D2Common::Drlg::Maze::sAddSpecialPreset|INSN_COUNT_MATCH|164|
+|`0067d830`|D2Common::Drlg::OrientedFixedOffset|INSN_MATCH|163|
+|`00680200`|D2Common::Drlg::OutWild::FillBorderCornersAndPresets|INSN_COUNT_MATCH|451|
+|`00681000`|D2Common::Drlg::CalcExitTargetPositions|OUR-1|576|
+|`00681630`|D2Common::Drlg::PathSearchStep|OUR+1|406|
+|`0061bb80`|D2Common::Environment::sDrlgEnvUpdateLightIntensity|OUR+1|344|
 |`00536070`|D2Game::UNIT::sunitproxy::SUNITPROXY_AllocNpcControl|OUR+1|1176|
 |`005475e0`|D2Game::Monster::MonsterRegion::MONREGION_PopulateMonsterTypes|OUR+8|991|
 |`004107d0`|Fog::Src::LogManager::Atomic64Load|OUR+5|20|

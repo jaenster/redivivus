@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Drlg/DrlgVer.cpp",
   "functions": [
     {
-      "name": "DRLGVER_AllocVertex",
+      "name": "AllocVertex",
       "address": "0067cdd0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgVer",
       "calledFunctions": [
-        "DRLGVER_AllocVertex",
+        "AllocVertex",
         "AllocServerMemory"
       ],
       "usedTypes": [
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "name": "DRLGVER_SetVertexFlags",
+      "name": "sSetVertexFlags",
       "address": "0067ce00",
       "lines": [
         {
@@ -45,7 +45,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgVer",
       "calledFunctions": [
-        "DRLGVER_SetVertexFlags"
+        "sSetVertexFlags"
       ],
       "usedTypes": [
         "D2DrlgVertexStrc"
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "name": "DRLGVER_CreateVerticesFromEdges",
+      "name": "CreateVerticesFromEdges",
       "address": "0067ce20",
       "lines": [
         {
@@ -73,7 +73,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgVer",
       "calledFunctions": [
-        "DRLGVER_CreateVerticesFromEdges",
+        "CreateVerticesFromEdges",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -112,7 +112,7 @@
       ]
     },
     {
-      "name": "DRLGVER_CreateRoomVertices",
+      "name": "CreateRoomVertices",
       "address": "0067d050",
       "lines": [
         {
@@ -122,9 +122,9 @@
       ],
       "namespace": "D2Common::Drlg::DrlgVer",
       "calledFunctions": [
-        "DRLGVER_CreateRoomVertices",
+        "CreateRoomVertices",
         "AllocServerMemory",
-        "DRLGVER_CreateVerticesFromEdges"
+        "CreateVerticesFromEdges"
       ],
       "usedTypes": [
         "D2DrlgCoordStrc",
@@ -159,7 +159,7 @@
       ]
     },
     {
-      "name": "DRLGVER_FreeVertices",
+      "name": "FreeVertices",
       "address": "0067d1e0",
       "lines": [
         {
@@ -169,7 +169,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgVer",
       "calledFunctions": [
-        "DRLGVER_FreeVertices",
+        "FreeVertices",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -190,7 +190,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0067d250",
+      "name": "ReverseVertexList",
       "address": "0067d250",
       "lines": [
         {
@@ -200,7 +200,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgVer",
       "calledFunctions": [
-        "Unreferenced_0067d250"
+        "ReverseVertexList"
       ],
       "usedTypes": [
         "D2DrlgVertexStrc *"

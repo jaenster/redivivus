@@ -1047,12 +1047,12 @@ BOOL __stdcall CHAT_ProcessBattleNetMessage() {
       int nEventId = sChatEvent.nEventId;
       char* szSender = sChatEvent.szUserAndText;
       char* szText = szSender + strlen(szSender) + 1;
-      ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+      ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
       if (pIgnoreList->CheckIgnored(szSender)) {
         return 1;
       }
 
-      ::IgnoreList* pAccountIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+      ::IgnoreList* pAccountIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
       if (pAccountIgnoreList->CheckAccountNameIgnored(szText)) {
         return 1;
       }
@@ -1300,12 +1300,12 @@ static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * ps
       }
 
       if (!CHAT_CompareCaseInsensitive(pszInput, "/ignorepersist")) {
-        ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-        D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->SavePersistentSetting(!pIgnoreList->GetPersistentSetting());
+        ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
+        D2Common::Chat::Ignorelist::GetIgnorelist()->SavePersistentSetting(!pIgnoreList->GetPersistentSetting());
         uint16_t wszText[0x104];
         Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x104, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         D2Lang::toUnicode(wszText, "<BattleNet>: ", 0x208);
-        pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+        pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
         if (pIgnoreList->GetPersistentSetting()) {
           D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba1));
         } else {
@@ -1325,7 +1325,7 @@ static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * ps
         if (Storm::Source::SSTR::SStrCmpI(&szName[1], ClientModeInGame::D2IniData_client->szLastBnetAccount, 0x7fffffff)) {
           D2Lang::toUnicode(wszLine, "<BattleNet>: ", 0x208);
           D2Lang::toUnicode(wszName, szName, 0x22);
-          ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+          ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
           if (pIgnoreList->AddByPattern(szName)) {
             D2Lang::Unicode::UNISYS::sprintf(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba3), wszName);
           } else {
@@ -1347,7 +1347,7 @@ static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * ps
         CHAT_ExtractCommandParameter(sizeof(szName), pszInput, szName);
         D2Lang::toUnicode(wszLine, "<BattleNet>: ", 0x208);
         D2Lang::toUnicode(wszName, szName, 0x22);
-        ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+        ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
         if (pIgnoreList->RemoveByPattern(szName)) {
           D2Lang::Unicode::UNISYS::sprintf(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba5), wszName);
         } else {
@@ -1362,7 +1362,7 @@ static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * ps
         char szFilter[0x104];
         CHAT_ExtractCommandParameter(sizeof(szFilter), pszInput, szFilter);
         D2Lang::toUnicode(wszText, "<BattleNet>: ", 0x208);
-        ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+        ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
         if (pIgnoreList->AddByAccountName(szFilter)) {
           D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba7));
         } else {
@@ -1376,7 +1376,7 @@ static void __thiscall ChatCommandProcessor(uint16_t * pwInputMessage, char * ps
         char szFilter[0x104];
         CHAT_ExtractCommandParameter(sizeof(szFilter), pszInput, szFilter);
         D2Lang::toUnicode(wszText, "<BattleNet>: ", 0x208);
-        ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+        ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
         if (pIgnoreList->RemoveByAccountName(szFilter)) {
           D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba9));
         } else {

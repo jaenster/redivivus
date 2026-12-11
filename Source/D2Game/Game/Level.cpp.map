@@ -101,7 +101,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "SendRoomUnitUpdates"
       ],
       "usedTypes": [
@@ -139,7 +139,7 @@
       "namespace": "D2Game::GAME::Level",
       "calledFunctions": [
         "GAME_SendRemoveObjectsForAdjacentRooms",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "CLIENTS_GetControlUnit",
         "GetDrlgDeleteFromRoom",
         "NET_D2GS_SERVER_Send_0x0A_REMOVEUNIT",
@@ -181,10 +181,10 @@
       "namespace": "D2Game::GAME::Level",
       "calledFunctions": [
         "CLIENT_RevealRoomAndSendUnits",
-        "DRLGROOM_GetRoomCoordinates",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetRoomCoordinates",
+        "DrlgRoomGetLevelIdFromRoom",
         "NET_D2GS_SERVER_Send_0x07_MapReveal",
-        "DRLGROOM_AddClientToRoom",
+        "DrlgRoomAddClientToRoom",
         "MONSTERAI_RescheduleThink",
         "CLIENTS_GetControlUnit",
         "SERVER_SendInitUnitPacket",
@@ -231,10 +231,10 @@
       "calledFunctions": [
         "RoomClearForClientAndHideMap",
         "SendRemoveObject",
-        "DRLGROOM_RemoveClientFromRoom",
+        "DrlgRoomRemoveClientFromRoom",
         "MONSTER_RemoveAiAndRegenTimers",
-        "DRLGROOM_GetRoomCoordinates",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetRoomCoordinates",
+        "DrlgRoomGetLevelIdFromRoom",
         "NET_D2GS_SERVER_Send_0x08_REMOVEROOM",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -281,8 +281,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_GetAdjacentRoomsList",
-        "DRLGROOM_RemoveClientFromRoom"
+        "DrlgRoomGetAdjacentRoomsList",
+        "DrlgRoomRemoveClientFromRoom"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -318,7 +318,7 @@
         "GetAct",
         "GetTownLevelIdFromAct",
         "NET_D2GS_SERVER_Send_0x03_NEWACT",
-        "DRLGENV_GetCycleIndex_Ticks_EclipseFromAct",
+        "DrlgEnvGetCycleIndexTicksEclipseFromAct",
         "NET_D2GS_SERVER_Send_0x53_ACTTIMEOFDAY"
       ],
       "usedTypes": [
@@ -395,18 +395,18 @@
         "CLIENT_SetConnectionState",
         "CLIENTS_GetControlUnit",
         "PETS_FreeAllPetsByType",
-        "STATES_RemoveDisguiseStates",
+        "StatesRemoveDisguiseStates",
         "GetUnitSizeX",
         "SpawnUnit",
-        "GetFreeCoordinates_WithIncrementValue",
-        "UNITS_GetRoom",
-        "PATH_GetCollisionMaskAt",
+        "GetFreeCoordinatesWithIncrementValue",
+        "UnitGetRoom",
+        "GetCollisionMaskAt",
         "UNITS_UpdateRoomClientVisibility",
         "CLIENT_SetRoom",
         "NET_D2GS_SERVER_SendStateCommand",
         "CLIENT_SetAct",
         "TellClientToLoadAct",
-        "ROOM_LinkUnitToUpdateList",
+        "RoomLinkUnitToUpdateList",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "PETS_ManagePetsByType",
@@ -463,8 +463,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetAct",
         "IterateNpcIntroUnits",
         "CLIENT_WarpToAct",
@@ -573,9 +573,9 @@
       "namespace": "D2Game::GAME::Level",
       "calledFunctions": [
         "ProcessUnitUpdateFlags",
-        "DRLGROOM_GetRoomFromAct",
+        "DrlgRoomGetRoomFromAct",
         "UNITS_ClearUpdateData",
-        "ROOM_ClearUnitUpdateList",
+        "RoomClearUnitUpdateList",
         "ARENA_ClearUpdateFlag"
       ],
       "usedTypes": [
@@ -608,7 +608,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_GetRoomFromAct"
+        "DrlgRoomGetRoomFromAct"
       ],
       "usedTypes": [
         "D2RoomStrc",

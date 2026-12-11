@@ -366,24 +366,24 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitStatDiminishedEntryStrc {
 namespace D2Common::Unit {
 
 // Function declarations
-void __stdcall ROOM_LinkUnitToUpdateList(struct D2UnitStrc * pUnit);
-void __stdcall ROOM_ClearUnitUpdateList(struct D2RoomStrc * pRoom);
-// DRLGROOM_IsUnitInRoom - Checks whether a unit exists in a given room's unit list by iterating the pRoomFirstUnit chain. Returns 1 if found, 0 otherwise.
-BOOL __stdcall DRLGROOM_IsUnitInRoom(struct D2RoomStrc * pRoom, struct D2UnitStrc * pUnit);
-// DRLGROOM_AddUnitToRoomList - Core function that prepends a unit to a room's unit linked list. Checks collision flags, links via pRoomFirstUnit, increments allied count for players/allied monsters.
-BOOL __stdcall DRLGROOM_AddUnitToRoomList(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, eD2UnitType nUnitType);
-// DRLGROOM_AddUnitToRoom - Adds a unit to a room's unit list. Wrapper for DRLGROOM_AddUnitToRoomList with bUpdate=1. Called by DropItem, AllocDynamicPath, AllocObjectData.
-void __stdcall DRLGROOM_AddUnitToRoom(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom);
-// Unlinks pUnit from its current room's unit linked-list and clears its room reference. Walks the room's unit list via pRoomNext, patches the predecessor's link when found, then calls DRLGROOM_DecreaseAlliedCount if the unit is a player or an allied monster. Also removes the unit from the room update list and clears UNITFLAG_ISLINKREFRESHMSG. Halts with an internal error if pUnit is null or if it has a pRoomNext but no room pointer.
+void __stdcall RoomLinkUnitToUpdateList(struct D2UnitStrc * pUnit);
+void __stdcall RoomClearUnitUpdateList(struct D2RoomStrc * pRoom);
+// DrlgRoomIsUnitInRoom - Checks whether a unit exists in a given room's unit list by iterating the pRoomFirstUnit chain. Returns 1 if found, 0 otherwise.
+BOOL __stdcall DrlgRoomIsUnitInRoom(struct D2RoomStrc * pRoom, struct D2UnitStrc * pUnit);
+// DrlgRoomAddUnitToRoomList - Core function that prepends a unit to a room's unit linked list. Checks collision flags, links via pRoomFirstUnit, increments allied count for players/allied monsters.
+BOOL __stdcall DrlgRoomAddUnitToRoomList(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, eD2UnitType nUnitType);
+// DrlgRoomAddUnitToRoom - Adds a unit to a room's unit list. Wrapper for DrlgRoomAddUnitToRoomList with bUpdate=1. Called by DropItem, AllocDynamicPath, AllocObjectData.
+void __stdcall DrlgRoomAddUnitToRoom(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom);
+// Unlinks pUnit from its current room's unit linked-list and clears its room reference. Walks the room's unit list via pRoomNext, patches the predecessor's link when found, then calls DrlgRoomDecreaseAlliedCount if the unit is a player or an allied monster. Also removes the unit from the room update list and clears UNITFLAG_ISLINKREFRESHMSG. Halts with an internal error if pUnit is null or if it has a pRoomNext but no room pointer.
 void __stdcall RemoveUnitFromRoom(struct D2UnitStrc * pUnit);
-// DRLGROOM_ClearUnitRoomLink - Clears a unit's association with its current room. For dynamic path units, clears path position. For static path units (objects/items), removes from room and nullifies room pointer.
-void __stdcall DRLGROOM_ClearUnitRoomLink(struct D2UnitStrc * pUnit);
+// DrlgRoomClearUnitRoomLink - Clears a unit's association with its current room. For dynamic path units, clears path position. For static path units (objects/items), removes from room and nullifies room pointer.
+void __stdcall DrlgRoomClearUnitRoomLink(struct D2UnitStrc * pUnit);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Sorts the room's unit linked list (pRoom->pUnitList via pRoomNext) in ascending order of target Y coordinate using an in-place bubble sort. Used to establish rendering/update draw order for units in a room tile.
 void __stdcall SortUnitListByTargetY(struct D2RoomStrc * pRoom);
-// DRLGROOM_RemoveUnitFromUpdateList - Removes a unit from the room's update-tracking linked list (pUnitNext_0 chain). Unlinks the unit from the singly-linked list maintained via GetUnitUpdateListFromRoom.
-void __stdcall DRLGROOM_RemoveUnitFromUpdateList(struct D2UnitStrc * pUnit);
+// DrlgRoomRemoveUnitFromUpdateList - Removes a unit from the room's update-tracking linked list (pUnitNext_0 chain). Unlinks the unit from the singly-linked list maintained via GetUnitUpdateListFromRoom.
+void __stdcall DrlgRoomRemoveUnitFromUpdateList(struct D2UnitStrc * pUnit);
 #endif // D2_MODULE_D2Common
 // 1 internal function (defined in .cpp)
 

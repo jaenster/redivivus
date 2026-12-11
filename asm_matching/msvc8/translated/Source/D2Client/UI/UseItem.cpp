@@ -173,12 +173,12 @@ void __stdcall INPUT_UseItemClick(D2UIMouseMsgStrc * pMsg) {
     }
 
     D2InventoryStrc* pInventory = pPlayer->pInventory;
-    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory);
+    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
     if (!(pItem && nMouseX - 0x7b <= 0x58 && uMouseY - 0x6a <= 0x72)) {
       return;
     }
 
-    D2ItemsTxt* pItemTxtRow = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(GetClassIdInline(pItem));
+    D2ItemsTxt* pItemTxtRow = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pItem));
     if (!pItemTxtRow) {
       return;
     }
@@ -186,8 +186,8 @@ void __stdcall INPUT_UseItemClick(D2UIMouseMsgStrc * pMsg) {
     if (!(D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0x210, ".\\UI\\UseItem.cpp")
         && (nHoradricCubeUIState == 1
             ? (npcmenu::GetInteractedUnitClassId() == 0x9a && D2Common::ITEMS::Items::IsValidImbumeItem(pItem))
-              || (npcmenu::GetInteractedUnitClassId() == 0x1ff && D2Common::ITEMS::Items::ITEM_CheckIfItemCanHaveSockets(pItem))
-              || (npcmenu::GetInteractedUnitClassId() == 0x200 && D2Common::ITEMS::Items::ITEM_CheckIfItemCanBeNamed(pItem))
+              || (npcmenu::GetInteractedUnitClassId() == 0x1ff && D2Common::ITEMS::Items::CheckIfItemCanHaveSockets(pItem))
+              || (npcmenu::GetInteractedUnitClassId() == 0x200 && D2Common::ITEMS::Items::CheckIfItemCanBeNamed(pItem))
             : !nHoradricCubeUIState && pItemTxtRow->dwCode == 0x20747368))) {
       Sound::SOUND_PlaySound(SOUND_CURSOR_ERROR, nullptr, 0, 0, 0);
       return;
@@ -306,7 +306,7 @@ void __stdcall UI_CloseHoradricCubeWindow() {
     ui::gnPlayerCashDisplay = 0;
     D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
     if (pCursorItem_lcl) {
-      pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pCursorItem_lcl->pInventory);
+      pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pCursorItem_lcl->pInventory);
     } else {
       pCursorItem_lcl = 0;
     }
@@ -356,7 +356,7 @@ void __stdcall PACKET_SendUnitInteraction0x44(D2UIMouseMsgStrc * pMsg) {
 
       D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
       D2InventoryStrc* pInventory = pPlayer ? pPlayer->pInventory : nullptr;
-      Cursor::ITEM_SetItemOnHand(pPlayer ? D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory) : nullptr);
+      Cursor::ITEM_SetItemOnHand(pPlayer ? D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory) : nullptr);
     }
 
     if (!UseItem::nHoradricCubeUIState) {
@@ -435,7 +435,7 @@ BOOL __stdcall NPCSHOP_IsRepairTabActive() {
       pDVar1 = UNIT::Player::GetPlayerUnit_UI();
       if (pDVar1) {
         D2InventoryStrc* t2_c0 = pDVar1->pInventory;
-        pDVar1 = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(t2_c0);
+        pDVar1 = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(t2_c0);
       } else {
         pDVar1 = 0;
       }
@@ -578,7 +578,7 @@ void __fastcall UI_HandleHoradricCubePacket(uint8_t * pPacket) {
 
       case 5: {
         D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
-        D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, nullptr);
+        D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, nullptr);
         if (pPacket[6]) {
           Sound::SOUND_PlaySound(SOUND_CURSOR_POINT_DROP, nullptr, 0, 0, 0);
         } else {

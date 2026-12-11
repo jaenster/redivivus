@@ -15,7 +15,7 @@
       "namespace": "D2Common::ITEMS::ItemMods"
     },
     {
-      "name": "TXT_magixaffixes_GetModEntry",
+      "name": "sMagixaffixesGetModEntry",
       "address": "0065c660",
       "lines": [
         {
@@ -25,7 +25,7 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "TXT_magixaffixes_GetModEntry",
+        "sMagixaffixesGetModEntry",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "name": "TXT_UniqueItems_GetModEntry",
+      "name": "UniqueItemsGetModEntry",
       "address": "0065c6a0",
       "lines": [
         {
@@ -59,7 +59,7 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "TXT_UniqueItems_GetModEntry",
+        "UniqueItemsGetModEntry",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_GetMaxLevelAtIndex",
+      "name": "sGetMaxLevelAtIndex",
       "address": "0065c6d0",
       "lines": [
         {
@@ -90,7 +90,7 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_GetMaxLevelAtIndex",
+        "sGetMaxLevelAtIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_GetPropertyFromAffix",
+      "name": "sGetPropertyFromAffix",
       "address": "0065c730",
       "lines": [
         {
@@ -128,9 +128,9 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_GetPropertyFromAffix",
-        "TXT_magixaffixes_GetModEntry",
-        "ITEMMOD_GetMaxLevelAtIndex",
+        "sGetPropertyFromAffix",
+        "sMagixaffixesGetModEntry",
+        "sGetMaxLevelAtIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "name": "ITEMMODS_UnpackSkillAndLevel",
+      "name": "UnpackSkillAndLevel",
       "address": "0065c7a0",
       "lines": [
         {
@@ -173,7 +173,7 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMODS_UnpackSkillAndLevel"
+        "UnpackSkillAndLevel"
       ],
       "usedTypes": [
         "uint32_t"
@@ -195,7 +195,7 @@
       ]
     },
     {
-      "name": "ITEMMODS_UnpackChargedSkill",
+      "name": "UnpackChargedSkill",
       "address": "0065c7d0",
       "lines": [
         {
@@ -205,7 +205,7 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMODS_UnpackChargedSkill"
+        "UnpackChargedSkill"
       ],
       "usedTypes": [
         "uint32_t"
@@ -235,7 +235,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_FindChargedSkill",
+      "name": "FindChargedSkill",
       "address": "0065c820",
       "lines": [
         {
@@ -245,13 +245,13 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_FindChargedSkill",
+        "FindChargedSkill",
         "GetStatsByFlags",
-        "INVENTORY_GetFirstItem",
-        "INVENTORY_GetNextItem",
+        "GetFirstItem",
+        "GetNextItem",
         "GetCarriedItem",
-        "STATLIST_GetBaseStatValue",
-        "STATLIST_FindStatListWithFlags"
+        "GetBaseStatValue",
+        "FindStatListWithFlags"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -285,7 +285,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_SetChargedSkillCharges",
+      "name": "SetChargedSkillCharges",
       "address": "0065c940",
       "lines": [
         {
@@ -295,13 +295,13 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_SetChargedSkillCharges",
+        "SetChargedSkillCharges",
         "GetStatsByFlags",
-        "STATLIST_FindStatListWithFlags",
-        "STATLIST_GetBaseStatValue",
-        "STATLIST_SetStatValueInBaseArraySafe",
-        "INVENTORY_GetFirstItem",
-        "INVENTORY_GetNextItem",
+        "FindStatListWithFlags",
+        "GetBaseStatValue",
+        "SetStatValueInBaseArraySafe",
+        "GetFirstItem",
+        "GetNextItem",
         "GetCarriedItem"
       ],
       "usedTypes": [
@@ -331,7 +331,7 @@
       ]
     },
     {
-      "name": "ITEMMODS_GetByTimeAdjustment",
+      "name": "GetByTimeAdjustment",
       "address": "0065ca30",
       "lines": [
         {
@@ -341,7 +341,7 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMODS_GetByTimeAdjustment"
+        "GetByTimeAdjustment"
       ],
       "usedTypes": [
         "int32_t",
@@ -376,7 +376,7 @@
       ]
     },
     {
-      "name": "ITEMMODS_PackSkillAndLevel",
+      "name": "PackSkillAndLevel",
       "address": "0065cb00",
       "lines": [
         {
@@ -386,7 +386,7 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMODS_PackSkillAndLevel"
+        "PackSkillAndLevel"
       ],
       "usedTypes": [
         "int32_t"
@@ -404,7 +404,7 @@
       ]
     },
     {
-      "name": "ITEMMODS_UnpackSkillLevelChance",
+      "name": "UnpackSkillLevelChance",
       "address": "0065cb10",
       "lines": [
         {
@@ -414,7 +414,7 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMODS_UnpackSkillLevelChance"
+        "UnpackSkillLevelChance"
       ],
       "usedTypes": [
         "uint32_t"
@@ -440,7 +440,7 @@
       ]
     },
     {
-      "name": "ITEMMODS_PackSkillLevelChance",
+      "name": "PackSkillLevelChance",
       "address": "0065cb40",
       "lines": [
         {
@@ -450,7 +450,7 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMODS_PackSkillLevelChance"
+        "PackSkillLevelChance"
       ],
       "usedTypes": [
         "int32_t"
@@ -472,7 +472,7 @@
       ]
     },
     {
-      "name": "ITEMMODS_UnpackSkillTab",
+      "name": "UnpackSkillTab",
       "address": "0065cb60",
       "lines": [
         {
@@ -482,7 +482,7 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMODS_UnpackSkillTab",
+        "UnpackSkillTab",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -512,7 +512,7 @@
       ]
     },
     {
-      "name": "ITEMMODS_GetQualityField3",
+      "name": "GetQualityField3",
       "address": "0065cbd0",
       "lines": [
         {
@@ -522,7 +522,7 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMODS_GetQualityField3"
+        "GetQualityField3"
       ],
       "usedTypes": [
         "int32_t"
@@ -544,7 +544,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_GetOrCreateStatList",
+      "name": "sGetOrCreateStatList",
       "address": "0065cbf0",
       "lines": [
         {
@@ -554,10 +554,10 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_GetOrCreateStatList",
+        "sGetOrCreateStatList",
         "GetStatListByStateOrFlagsIfNotExists",
         "AllocStatList",
-        "STATLIST_AttachStatListToUnit",
+        "AttachStatListToUnit",
         "SetState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -590,7 +590,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0065cca0",
+      "name": "IsEnhancedPercentStat",
       "address": "0065cca0",
       "lines": [
         {
@@ -600,7 +600,7 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "Unreferenced_0065cca0"
+        "IsEnhancedPercentStat"
       ],
       "usedTypes": [
         "int32_t"
@@ -614,7 +614,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_MaximizeStatForEnhanced",
+      "name": "sMaximizeStatForEnhanced",
       "address": "0065ccc0",
       "lines": [
         {
@@ -624,13 +624,13 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_MaximizeStatForEnhanced",
-        "ITEM_GetItemsTxt_szCode",
+        "sMaximizeStatForEnhanced",
+        "GetItemsTxtCode",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
-        "ITEMS_IsA",
-        "SERVER_GetUnitStat",
-        "STATLIST_SetUnitStat",
-        "ITEM_GetTxtItemTypes_throwable"
+        "ITEMSIsA",
+        "GetUnitStat",
+        "SetUnitStat",
+        "GetTxtItemTypesThrowable"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -652,7 +652,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_ScaleValueForStatType",
+      "name": "ScaleValueForStatType",
       "address": "0065ce40",
       "lines": [
         {
@@ -662,7 +662,7 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_ScaleValueForStatType"
+        "ScaleValueForStatType"
       ],
       "usedTypes": [
         "eD2UnitStat"
@@ -680,7 +680,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_ApplyRandomStatValue",
+      "name": "sApplyRandomStatValue",
       "address": "0065cf40",
       "lines": [
         {
@@ -690,15 +690,15 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_ApplyRandomStatValue",
-        "ITEM_GetItemData_wItemVersion",
+        "sApplyRandomStatValue",
+        "GetItemDataItemVersion",
         "GetItemSeed",
-        "RANDOM_RandomNumberSelector",
-        "ITEMMOD_MaximizeStatForEnhanced",
-        "ITEMMOD_ScaleValueForStatType",
-        "ITEMMOD_GetOrCreateStatList",
-        "STATLIST_GetBaseStatValue",
-        "STATLIST_AddStatValue",
+        "RandomRandomNumberSelector",
+        "sMaximizeStatForEnhanced",
+        "ScaleValueForStatType",
+        "sGetOrCreateStatList",
+        "GetBaseStatValue",
+        "AddStatValue",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -754,7 +754,7 @@
       ]
     },
     {
-      "name": "PropertyFunc_SimpleStat",
+      "name": "sPropertyFuncSimpleStat",
       "address": "0065d070",
       "lines": [
         {
@@ -764,15 +764,15 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFunc_SimpleStat",
-        "ITEMMOD_MaximizeStatForEnhanced",
-        "ITEMMOD_ScaleValueForStatType",
-        "ITEMMOD_GetOrCreateStatList",
+        "sPropertyFuncSimpleStat",
+        "sMaximizeStatForEnhanced",
+        "ScaleValueForStatType",
+        "sGetOrCreateStatList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "STATLIST_GetBaseStatValue",
-        "STATLIST_AddStatValue"
+        "GetBaseStatValue",
+        "AddStatValue"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -822,7 +822,7 @@
       ]
     },
     {
-      "name": "PropertyFunc_SimpleStatWithContext",
+      "name": "PropertyFuncSimpleStatWithContext",
       "address": "0065d110",
       "lines": [
         {
@@ -832,12 +832,12 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFunc_SimpleStatWithContext",
-        "ITEMMOD_MaximizeStatForEnhanced",
-        "ITEMMOD_ScaleValueForStatType",
-        "ITEMMOD_GetOrCreateStatList",
-        "STATLIST_GetBaseStatValue",
-        "STATLIST_AddStatValue",
+        "PropertyFuncSimpleStatWithContext",
+        "sMaximizeStatForEnhanced",
+        "ScaleValueForStatType",
+        "sGetOrCreateStatList",
+        "GetBaseStatValue",
+        "AddStatValue",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -891,7 +891,7 @@
       ]
     },
     {
-      "name": "ITEMMODS_PropFunc_ApplyRolledStat",
+      "name": "PropFuncApplyRolledStat",
       "address": "0065d1c0",
       "lines": [
         {
@@ -901,8 +901,8 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_ApplyRandomStatValue",
-        "ITEMMODS_PropFunc_ApplyRolledStat"
+        "sApplyRandomStatValue",
+        "PropFuncApplyRolledStat"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -952,7 +952,7 @@
       ]
     },
     {
-      "name": "PropertyFunc_SimpleStatThunk1",
+      "name": "sPropertyFuncSimpleStatThunk1",
       "address": "0065d1f0",
       "lines": [
         {
@@ -962,8 +962,8 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFunc_SimpleStatThunk1",
-        "PropertyFunc_SimpleStat"
+        "sPropertyFuncSimpleStatThunk1",
+        "sPropertyFuncSimpleStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1008,7 +1008,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_ApplySocketCount",
+      "name": "ApplySocketCount",
       "address": "0065d220",
       "lines": [
         {
@@ -1018,12 +1018,12 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_ApplySocketCount",
+        "ApplySocketCount",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ITEM_EditItemData_eItemFlag",
-        "ITEM_SetSocketCount"
+        "EditItemDataItemFlag",
+        "SetSocketCount"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -1073,7 +1073,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_ApplyIndestructible",
+      "name": "ApplyIndestructible",
       "address": "0065d270",
       "lines": [
         {
@@ -1083,8 +1083,8 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_ApplyIndestructible",
-        "STATLIST_SetUnitStat"
+        "ApplyIndestructible",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -1134,7 +1134,7 @@
       ]
     },
     {
-      "name": "ITEMMODS_PropFunc_ApplyRolledStatAndMaximize",
+      "name": "PropFuncApplyRolledStatAndMaximize",
       "address": "0065d2b0",
       "lines": [
         {
@@ -1144,8 +1144,8 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_ApplyRandomStatValue",
-        "ITEMMODS_PropFunc_ApplyRolledStatAndMaximize"
+        "sApplyRandomStatValue",
+        "PropFuncApplyRolledStatAndMaximize"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -1195,7 +1195,7 @@
       ]
     },
     {
-      "name": "PropertyFunc_SimpleStatThunk2",
+      "name": "sPropertyFuncSimpleStatThunk2",
       "address": "0065d2e0",
       "lines": [
         {
@@ -1205,8 +1205,8 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFunc_SimpleStatThunk2",
-        "PropertyFunc_SimpleStat"
+        "sPropertyFuncSimpleStatThunk2",
+        "sPropertyFuncSimpleStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1251,7 +1251,7 @@
       ]
     },
     {
-      "name": "PropertyFunc_AllResistances",
+      "name": "PropertyFuncAllResistances",
       "address": "0065d310",
       "lines": [
         {
@@ -1261,12 +1261,12 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFunc_AllResistances",
-        "ITEM_GetItemData_wItemVersion",
-        "ITEMMOD_ApplyRandomStatValue",
+        "PropertyFuncAllResistances",
+        "GetItemDataItemVersion",
+        "sApplyRandomStatValue",
         "GetItemSeed",
-        "RANDOM_RandomNumberSelector",
-        "PropertyFunc_SimpleStat",
+        "RandomRandomNumberSelector",
+        "sPropertyFuncSimpleStat",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1321,7 +1321,7 @@
       ]
     },
     {
-      "name": "PropertyFunc_AllMaxResistances",
+      "name": "PropertyFuncAllMaxResistances",
       "address": "0065d4b0",
       "lines": [
         {
@@ -1331,12 +1331,12 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFunc_AllMaxResistances",
-        "ITEM_GetItemData_wItemVersion",
-        "ITEMMOD_ApplyRandomStatValue",
+        "PropertyFuncAllMaxResistances",
+        "GetItemDataItemVersion",
+        "sApplyRandomStatValue",
         "GetItemSeed",
-        "RANDOM_RandomNumberSelector",
-        "PropertyFunc_SimpleStat",
+        "RandomRandomNumberSelector",
+        "sPropertyFuncSimpleStat",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1391,7 +1391,7 @@
       ]
     },
     {
-      "name": "PropertyFunc_MinDamage",
+      "name": "PropertyFuncMinDamage",
       "address": "0065d650",
       "lines": [
         {
@@ -1401,14 +1401,14 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFunc_MinDamage",
-        "ITEM_GetItemData_wItemVersion",
+        "PropertyFuncMinDamage",
+        "GetItemDataItemVersion",
         "GetItemSeed",
-        "RANDOM_RandomNumberSelector",
-        "TXT_Items_GetLine",
-        "ITEMS_IsA",
-        "PropertyFunc_SimpleStat",
-        "ITEM_GetTxtItemTypes_throwable",
+        "RandomRandomNumberSelector",
+        "ItemsGetLine",
+        "ITEMSIsA",
+        "sPropertyFuncSimpleStat",
+        "GetTxtItemTypesThrowable",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1464,7 +1464,7 @@
       ]
     },
     {
-      "name": "PropertyFunc_MaxDamage",
+      "name": "PropertyFuncMaxDamage",
       "address": "0065d7d0",
       "lines": [
         {
@@ -1474,14 +1474,14 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFunc_MaxDamage",
-        "ITEM_GetItemData_wItemVersion",
+        "PropertyFuncMaxDamage",
+        "GetItemDataItemVersion",
         "GetItemSeed",
-        "RANDOM_RandomNumberSelector",
-        "TXT_Items_GetLine",
-        "ITEMS_IsA",
-        "PropertyFunc_SimpleStat",
-        "ITEM_GetTxtItemTypes_throwable",
+        "RandomRandomNumberSelector",
+        "ItemsGetLine",
+        "ITEMSIsA",
+        "sPropertyFuncSimpleStat",
+        "GetTxtItemTypesThrowable",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1537,7 +1537,7 @@
       ]
     },
     {
-      "name": "PropertyFunc_EnhancedDamage",
+      "name": "PropertyFuncEnhancedDamage",
       "address": "0065d950",
       "lines": [
         {
@@ -1547,15 +1547,15 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFunc_EnhancedDamage",
-        "ITEM_GetItemData_wItemVersion",
-        "ITEMMOD_ApplyRandomStatValue",
+        "PropertyFuncEnhancedDamage",
+        "GetItemDataItemVersion",
+        "sApplyRandomStatValue",
         "GetItemSeed",
-        "RANDOM_RandomNumberSelector",
-        "TXT_Items_GetLine",
-        "ITEMS_IsA",
-        "PropertyFunc_SimpleStat",
-        "ITEM_GetTxtItemTypes_throwable",
+        "RandomRandomNumberSelector",
+        "ItemsGetLine",
+        "ITEMSIsA",
+        "sPropertyFuncSimpleStat",
+        "GetTxtItemTypesThrowable",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1612,7 +1612,7 @@
       ]
     },
     {
-      "name": "PropertyFunc_AllSkills",
+      "name": "PropertyFuncAllSkills",
       "address": "0065db90",
       "lines": [
         {
@@ -1622,8 +1622,8 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFunc_AllSkills",
-        "ITEMMOD_ApplyRandomStatValue"
+        "PropertyFuncAllSkills",
+        "sApplyRandomStatValue"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -1673,7 +1673,7 @@
       ]
     },
     {
-      "name": "PropertyFunc_Charges",
+      "name": "PropertyFuncCharges",
       "address": "0065dbc0",
       "lines": [
         {
@@ -1683,13 +1683,13 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFunc_Charges",
-        "TXT_Skills_GetReqLevel",
-        "ITEM_GetItemData_nItemLevel",
-        "SKILL_GetMaxLevelForSkill",
+        "PropertyFuncCharges",
+        "SkillsGetReqLevel",
+        "GetItemDataItemLevel",
+        "GetMaxLevelForSkill",
         "GetItemSeed",
-        "RANDOM_RandomNumberSelector",
-        "ITEMMOD_GetOrCreateStatList",
+        "RandomRandomNumberSelector",
+        "sGetOrCreateStatList",
         "D2AddStatToStatsListEx"
       ],
       "usedTypes": [
@@ -1742,7 +1742,7 @@
       ]
     },
     {
-      "name": "PropertyFunc_PackedStat",
+      "name": "PropertyFuncPackedStat",
       "address": "0065dd80",
       "lines": [
         {
@@ -1752,8 +1752,8 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFunc_PackedStat",
-        "ITEMMOD_GetOrCreateStatList",
+        "PropertyFuncPackedStat",
+        "sGetOrCreateStatList",
         "D2AddStatToStatsListEx",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1808,7 +1808,7 @@
       ]
     },
     {
-      "name": "PropertyFunc_MinMaxDamagePair",
+      "name": "PropertyFuncMinMaxDamagePair",
       "address": "0065de40",
       "lines": [
         {
@@ -1818,18 +1818,18 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFunc_MinMaxDamagePair",
-        "ITEMMOD_ScaleValueForStatType",
-        "TXT_Items_GetLine",
-        "ITEMS_IsA",
-        "PropertyFunc_SimpleStat",
-        "ITEM_GetTxtItemTypes_throwable",
-        "ITEMMOD_GetOrCreateStatList",
+        "PropertyFuncMinMaxDamagePair",
+        "ScaleValueForStatType",
+        "ItemsGetLine",
+        "ITEMSIsA",
+        "sPropertyFuncSimpleStat",
+        "GetTxtItemTypesThrowable",
+        "sGetOrCreateStatList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "STATLIST_GetBaseStatValue",
-        "STATLIST_AddStatValue"
+        "GetBaseStatValue",
+        "AddStatValue"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -1881,7 +1881,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_ApplyTripleStat",
+      "name": "ApplyTripleStat",
       "address": "0065e070",
       "lines": [
         {
@@ -1891,11 +1891,11 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_ApplyTripleStat",
-        "ITEMMOD_ScaleValueForStatType",
-        "ITEMMOD_GetOrCreateStatList",
-        "STATLIST_GetBaseStatValue",
-        "STATLIST_AddStatValue",
+        "ApplyTripleStat",
+        "ScaleValueForStatType",
+        "sGetOrCreateStatList",
+        "GetBaseStatValue",
+        "AddStatValue",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1949,7 +1949,7 @@
       ]
     },
     {
-      "name": "PropertyFunc_SingleSkillBonus",
+      "name": "PropertyFuncSingleSkillBonus",
       "address": "0065e170",
       "lines": [
         {
@@ -1959,13 +1959,13 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFunc_SingleSkillBonus",
-        "ITEM_GetItemData_wItemVersion",
+        "PropertyFuncSingleSkillBonus",
+        "GetItemDataItemVersion",
         "GetItemSeed",
-        "RANDOM_RandomNumberSelector",
-        "ITEMMOD_GetOrCreateStatList",
-        "thunk_STATLIST_GetStatFromBaseArray",
-        "STATLIST_AddStatValue"
+        "RandomRandomNumberSelector",
+        "sGetOrCreateStatList",
+        "GetStatFromBaseArrayThunk",
+        "AddStatValue"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -2018,7 +2018,7 @@
       ]
     },
     {
-      "name": "PropertyFunc_ElemSkillBonus",
+      "name": "PropertyFuncElemSkillBonus",
       "address": "0065e230",
       "lines": [
         {
@@ -2028,13 +2028,13 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFunc_ElemSkillBonus",
-        "ITEM_GetItemData_wItemVersion",
+        "PropertyFuncElemSkillBonus",
+        "GetItemDataItemVersion",
         "GetItemSeed",
-        "RANDOM_RandomNumberSelector",
-        "ITEMMOD_GetOrCreateStatList",
-        "thunk_STATLIST_GetStatFromBaseArray",
-        "STATLIST_AddStatValue"
+        "RandomRandomNumberSelector",
+        "sGetOrCreateStatList",
+        "GetStatFromBaseArrayThunk",
+        "AddStatValue"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -2087,7 +2087,7 @@
       ]
     },
     {
-      "name": "PropertyFunc_ClassSkillsBonus",
+      "name": "PropertyFuncClassSkillsBonus",
       "address": "0065e2d0",
       "lines": [
         {
@@ -2097,13 +2097,13 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFunc_ClassSkillsBonus",
-        "ITEM_GetItemData_wItemVersion",
+        "PropertyFuncClassSkillsBonus",
+        "GetItemDataItemVersion",
         "GetItemSeed",
-        "RANDOM_RandomNumberSelector",
-        "ITEMMOD_GetOrCreateStatList",
-        "thunk_STATLIST_GetStatFromBaseArray",
-        "STATLIST_AddStatValue"
+        "RandomRandomNumberSelector",
+        "sGetOrCreateStatList",
+        "GetStatFromBaseArrayThunk",
+        "AddStatValue"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -2156,7 +2156,7 @@
       ]
     },
     {
-      "name": "PropertyFunc_ReturnTrue",
+      "name": "PropertyFuncReturnTrue",
       "address": "0065e440",
       "lines": [
         {
@@ -2166,7 +2166,7 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFunc_ReturnTrue"
+        "PropertyFuncReturnTrue"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -2216,7 +2216,7 @@
       ]
     },
     {
-      "name": "PropertyFunc_SimpleStatWithRoll",
+      "name": "PropertyFuncSimpleStatWithRoll",
       "address": "0065e450",
       "lines": [
         {
@@ -2226,11 +2226,11 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "PropertyFunc_SimpleStatWithRoll",
-        "ITEM_GetItemData_wItemVersion",
+        "PropertyFuncSimpleStatWithRoll",
+        "GetItemDataItemVersion",
         "GetItemSeed",
-        "RANDOM_RandomNumberSelector",
-        "PropertyFunc_SimpleStat"
+        "RandomRandomNumberSelector",
+        "sPropertyFuncSimpleStat"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -2282,7 +2282,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_ApplyEtherealBonus",
+      "name": "ApplyEtherealBonus",
       "address": "0065e4d0",
       "lines": [
         {
@@ -2292,14 +2292,14 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_ApplyEtherealBonus",
+        "ApplyEtherealBonus",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ITEM_EditItemData_eItemFlag",
-        "ITEMS_IsA",
-        "SERVER_GetUnitStat",
-        "STATLIST_SetUnitStat"
+        "EditItemDataItemFlag",
+        "ITEMSIsA",
+        "GetUnitStat",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2316,7 +2316,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0065e610",
+      "name": "Unknown1",
       "address": "0065e610",
       "lines": [
         {
@@ -2326,12 +2326,12 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "Unreferenced_0065e610"
+        "Unknown1"
       ],
       "dh": "15e32253"
     },
     {
-      "name": "ITEMMOD_CanApplyAutomod",
+      "name": "CanApplyAutomod",
       "address": "0065e620",
       "lines": [
         {
@@ -2341,13 +2341,13 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_CanApplyAutomod",
-        "ITEM_GetItemData_wItemVersion",
+        "CanApplyAutomod",
+        "GetItemDataItemVersion",
         "IsStackable",
-        "ITEM_GetTxtItemTypes_throwable",
-        "ITEM_GetItemsTxt_bHasInv",
-        "ITEM_GetMaxSockCount",
-        "ITEMS_IsA"
+        "GetTxtItemTypesThrowable",
+        "GetItemsTxtHasInv",
+        "GetMaxSockCount",
+        "ITEMSIsA"
       ],
       "usedTypes": [
         "D2MagicAffixTxt",
@@ -2369,7 +2369,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_CanApplyAffix",
+      "name": "CanApplyAffix",
       "address": "0065e710",
       "lines": [
         {
@@ -2379,11 +2379,11 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_CanApplyAffix",
-        "ITEM_GetItemData_wItemVersion",
+        "CanApplyAffix",
+        "GetItemDataItemVersion",
         "IsStackable",
-        "ITEM_GetTxtItemTypes_throwable",
-        "ITEMS_IsA"
+        "GetTxtItemTypesThrowable",
+        "ITEMSIsA"
       ],
       "usedTypes": [
         "D2RareAffixTxt",
@@ -2404,7 +2404,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_MatchesRepairType",
+      "name": "MatchesRepairType",
       "address": "0065e7d0",
       "lines": [
         {
@@ -2414,9 +2414,9 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_MatchesRepairType",
-        "ITEM_GetItemData_wType",
-        "ITEMS_IsA"
+        "MatchesRepairType",
+        "GetItemDataType",
+        "ITEMSIsA"
       ],
       "usedTypes": [
         "D2RepairTypeEntryStrc",
@@ -2437,7 +2437,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_RollGemRuneType",
+      "name": "RollGemRuneType",
       "address": "0065e8e0",
       "lines": [
         {
@@ -2447,10 +2447,10 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_RollGemRuneType",
+        "RollGemRuneType",
         "GetItemSeed",
-        "ITEM_SetItemData_nFileIndex",
-        "STATLIST_SetUnitStat"
+        "SetItemDataFileIndex",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -2466,7 +2466,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0065e9b0",
+      "name": "GetItemsTxtLineWithFallback",
       "address": "0065e9b0",
       "lines": [
         {
@@ -2476,8 +2476,8 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "Unreferenced_0065e9b0",
-        "TXT_Items_GetLine"
+        "GetItemsTxtLineWithFallback",
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -2496,7 +2496,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_RollRandomValue",
+      "name": "RollRandomValue",
       "address": "0065e9e0",
       "lines": [
         {
@@ -2506,8 +2506,8 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_RollRandomValue",
-        "RANDOM_RandomNumberSelector",
+        "RollRandomValue",
+        "RandomRandomNumberSelector",
         "GetItemSeed"
       ],
       "usedTypes": [
@@ -2533,7 +2533,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_AddStatToItem",
+      "name": "AddStatToItem",
       "address": "0065ea50",
       "lines": [
         {
@@ -2543,11 +2543,11 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_AddStatToItem",
-        "ITEMMOD_GetOrCreateStatList",
-        "STATLIST_AddStatValue",
+        "AddStatToItem",
+        "sGetOrCreateStatList",
+        "AddStatValue",
         "D2AddStatToStatsListEx",
-        "STATLIST_GetBaseStatValue"
+        "GetBaseStatValue"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -2600,7 +2600,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddStat_EnhancedIfItem",
+      "name": "AddStatEnhancedIfItem",
       "address": "0065eb30",
       "lines": [
         {
@@ -2610,10 +2610,10 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddStat_EnhancedIfItem",
-        "ITEMMOD_MaximizeStatForEnhanced",
-        "ITEMMOD_RollRandomValue",
-        "ITEMMOD_AddStatToItem"
+        "AddStatEnhancedIfItem",
+        "sMaximizeStatForEnhanced",
+        "RollRandomValue",
+        "AddStatToItem"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -2670,7 +2670,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddStat_EnhancedAlways",
+      "name": "AddStatEnhancedAlways",
       "address": "0065eba0",
       "lines": [
         {
@@ -2680,10 +2680,10 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddStat_EnhancedAlways",
-        "ITEMMOD_MaximizeStatForEnhanced",
-        "ITEMMOD_RollRandomValue",
-        "ITEMMOD_AddStatToItem"
+        "AddStatEnhancedAlways",
+        "sMaximizeStatForEnhanced",
+        "RollRandomValue",
+        "AddStatToItem"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -2740,7 +2740,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddStat_PreserveRolledValue_EnhancedIfItem",
+      "name": "AddStatPreserveRolledValueEnhancedIfItem",
       "address": "0065ec10",
       "lines": [
         {
@@ -2750,10 +2750,10 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddStat_PreserveRolledValue_EnhancedIfItem",
-        "ITEMMOD_MaximizeStatForEnhanced",
-        "ITEMMOD_RollRandomValue",
-        "ITEMMOD_AddStatToItem"
+        "AddStatPreserveRolledValueEnhancedIfItem",
+        "sMaximizeStatForEnhanced",
+        "RollRandomValue",
+        "AddStatToItem"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -2810,7 +2810,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddStat_PreserveRolledValue",
+      "name": "AddStatPreserveRolledValue",
       "address": "0065ec80",
       "lines": [
         {
@@ -2820,10 +2820,10 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddStat_PreserveRolledValue",
-        "ITEMMOD_MaximizeStatForEnhanced",
-        "ITEMMOD_RollRandomValue",
-        "ITEMMOD_AddStatToItem"
+        "AddStatPreserveRolledValue",
+        "sMaximizeStatForEnhanced",
+        "RollRandomValue",
+        "AddStatToItem"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -2880,7 +2880,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddMinDamage",
+      "name": "AddMinDamage",
       "address": "0065ecf0",
       "lines": [
         {
@@ -2890,12 +2890,12 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddMinDamage",
-        "TXT_Items_GetLine",
-        "ITEMMOD_RollRandomValue",
-        "ITEMS_IsA",
-        "ITEMMOD_AddStatToItem",
-        "ITEM_GetTxtItemTypes_throwable"
+        "AddMinDamage",
+        "ItemsGetLine",
+        "RollRandomValue",
+        "ITEMSIsA",
+        "AddStatToItem",
+        "GetTxtItemTypesThrowable"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -2954,7 +2954,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddMaxDamage",
+      "name": "AddMaxDamage",
       "address": "0065ee80",
       "lines": [
         {
@@ -2964,12 +2964,12 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddMaxDamage",
-        "TXT_Items_GetLine",
-        "ITEMMOD_RollRandomValue",
-        "ITEMS_IsA",
-        "ITEMMOD_AddStatToItem",
-        "ITEM_GetTxtItemTypes_throwable"
+        "AddMaxDamage",
+        "ItemsGetLine",
+        "RollRandomValue",
+        "ITEMSIsA",
+        "AddStatToItem",
+        "GetTxtItemTypesThrowable"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -3028,7 +3028,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddEnhancedDamage",
+      "name": "AddEnhancedDamage",
       "address": "0065f010",
       "lines": [
         {
@@ -3038,17 +3038,17 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddEnhancedDamage",
-        "ITEMMOD_RollRandomValue",
-        "TXT_Items_GetLine",
-        "ITEM_GetItemsTxt_szCode",
+        "AddEnhancedDamage",
+        "RollRandomValue",
+        "ItemsGetLine",
+        "GetItemsTxtCode",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
-        "ITEMS_IsA",
-        "STATLIST_SetUnitStat",
-        "ITEM_GetTxtItemTypes_throwable",
+        "ITEMSIsA",
+        "SetUnitStat",
+        "GetTxtItemTypesThrowable",
         "D2ApplyPercent",
-        "ITEMPROP_AddMaxDamage",
-        "ITEMMOD_AddStatToItem"
+        "AddMaxDamage",
+        "AddStatToItem"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -3108,7 +3108,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddStat_Simple",
+      "name": "AddStatSimple",
       "address": "0065f2b0",
       "lines": [
         {
@@ -3118,9 +3118,9 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddStat_Simple",
-        "ITEMMOD_RollRandomValue",
-        "ITEMMOD_AddStatToItem"
+        "AddStatSimple",
+        "RollRandomValue",
+        "AddStatToItem"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -3177,7 +3177,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddSkillBonus",
+      "name": "AddSkillBonus",
       "address": "0065f310",
       "lines": [
         {
@@ -3187,9 +3187,9 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddSkillBonus",
-        "ITEMMOD_RollRandomValue",
-        "ITEMMOD_AddStatToItem"
+        "AddSkillBonus",
+        "RollRandomValue",
+        "AddStatToItem"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -3246,7 +3246,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddStat_WithLayerFromParam4",
+      "name": "AddStatWithLayerFromParam4",
       "address": "0065f390",
       "lines": [
         {
@@ -3256,9 +3256,9 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddStat_WithLayerFromParam4",
-        "ITEMMOD_RollRandomValue",
-        "ITEMMOD_AddStatToItem"
+        "AddStatWithLayerFromParam4",
+        "RollRandomValue",
+        "AddStatToItem"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -3315,7 +3315,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddSkillTabBonus",
+      "name": "AddSkillTabBonus",
       "address": "0065f3f0",
       "lines": [
         {
@@ -3325,9 +3325,9 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddSkillTabBonus",
-        "ITEMMOD_RollRandomValue",
-        "ITEMMOD_AddStatToItem"
+        "AddSkillTabBonus",
+        "RollRandomValue",
+        "AddStatToItem"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -3384,7 +3384,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddSkillOnEvent",
+      "name": "AddSkillOnEvent",
       "address": "0065f470",
       "lines": [
         {
@@ -3394,11 +3394,11 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddSkillOnEvent",
-        "TXT_Skills_GetReqLevel",
-        "ITEM_GetItemData_nItemLevel",
-        "SKILL_GetMaxLevelForSkill",
-        "ITEMMOD_AddStatToItem"
+        "AddSkillOnEvent",
+        "SkillsGetReqLevel",
+        "GetItemDataItemLevel",
+        "GetMaxLevelForSkill",
+        "AddStatToItem"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -3456,7 +3456,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_SetSockets",
+      "name": "SetSockets",
       "address": "0065f590",
       "lines": [
         {
@@ -3466,12 +3466,12 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_SetSockets",
-        "ITEM_GetItemsTxt_nWidthAndHeight",
-        "ITEM_GetMaxSockCount",
-        "ITEMMOD_RollRandomValue",
-        "ITEM_EditItemData_eItemFlag",
-        "STATLIST_SetUnitStat"
+        "SetSockets",
+        "GetItemsTxtWidthAndHeight",
+        "GetMaxSockCount",
+        "RollRandomValue",
+        "EditItemDataItemFlag",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -3529,7 +3529,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddSkillCharges",
+      "name": "AddSkillCharges",
       "address": "0065f6a0",
       "lines": [
         {
@@ -3539,14 +3539,14 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddSkillCharges",
-        "TXT_Skills_GetLine",
-        "TXT_Skills_GetReqLevel",
-        "ITEM_GetItemData_nItemLevel",
-        "SKILL_GetMaxLevelForSkill",
+        "AddSkillCharges",
+        "SkillsGetLine",
+        "SkillsGetReqLevel",
+        "GetItemDataItemLevel",
+        "GetMaxLevelForSkill",
         "GetItemSeed",
-        "RANDOM_RandomNumberSelector",
-        "ITEMMOD_GetOrCreateStatList",
+        "RandomRandomNumberSelector",
+        "sGetOrCreateStatList",
         "D2AddStatToStatsListEx"
       ],
       "usedTypes": [
@@ -3608,7 +3608,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddTimedStat",
+      "name": "AddTimedStat",
       "address": "0065f870",
       "lines": [
         {
@@ -3618,8 +3618,8 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddTimedStat",
-        "ITEMMOD_GetOrCreateStatList",
+        "AddTimedStat",
+        "sGetOrCreateStatList",
         "D2AddStatToStatsListEx"
       ],
       "usedTypes": [
@@ -3678,7 +3678,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_SetFixedMinDamage",
+      "name": "SetFixedMinDamage",
       "address": "0065f960",
       "lines": [
         {
@@ -3688,9 +3688,9 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_SetFixedMinDamage",
-        "ITEMPROP_AddMinDamage",
-        "ITEMMOD_AddStatToItem"
+        "SetFixedMinDamage",
+        "AddMinDamage",
+        "AddStatToItem"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -3747,7 +3747,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_SetFixedMaxDamage",
+      "name": "SetFixedMaxDamage",
       "address": "0065f9d0",
       "lines": [
         {
@@ -3757,9 +3757,9 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_SetFixedMaxDamage",
-        "ITEMPROP_AddMaxDamage",
-        "ITEMMOD_AddStatToItem"
+        "SetFixedMaxDamage",
+        "AddMaxDamage",
+        "AddStatToItem"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -3816,7 +3816,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddStat_FixedOrRolledMaxDamageAware",
+      "name": "AddStatFixedOrRolledMaxDamageAware",
       "address": "0065fa40",
       "lines": [
         {
@@ -3826,10 +3826,10 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddStat_FixedOrRolledMaxDamageAware",
-        "ITEMMOD_RollRandomValue",
-        "ITEMMOD_AddStatToItem",
-        "ITEMPROP_AddMaxDamage"
+        "AddStatFixedOrRolledMaxDamageAware",
+        "RollRandomValue",
+        "AddStatToItem",
+        "AddMaxDamage"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -3886,7 +3886,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_SetIndestructible",
+      "name": "SetIndestructible",
       "address": "0065fae0",
       "lines": [
         {
@@ -3896,9 +3896,9 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_SetIndestructible",
-        "ITEMMOD_GetOrCreateStatList",
-        "STATLIST_AddStatValue"
+        "SetIndestructible",
+        "sGetOrCreateStatList",
+        "AddStatValue"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -3956,7 +3956,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddStat_WithLayerFromParam7",
+      "name": "AddStatWithLayerFromParam7",
       "address": "0065fb50",
       "lines": [
         {
@@ -3966,9 +3966,9 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddStat_WithLayerFromParam7",
-        "ITEMMOD_RollRandomValue",
-        "ITEMMOD_AddStatToItem"
+        "AddStatWithLayerFromParam7",
+        "RollRandomValue",
+        "AddStatToItem"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -4025,7 +4025,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddStat_LayerFromRoll_ValueFromParam7",
+      "name": "AddStatLayerFromRollValueFromParam7",
       "address": "0065fba0",
       "lines": [
         {
@@ -4035,9 +4035,9 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddStat_LayerFromRoll_ValueFromParam7",
-        "ITEMMOD_RollRandomValue",
-        "ITEMMOD_AddStatToItem"
+        "AddStatLayerFromRollValueFromParam7",
+        "RollRandomValue",
+        "AddStatToItem"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -4094,7 +4094,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddStat_LayerFromParam4Lo",
+      "name": "AddStatLayerFromParam4Lo",
       "address": "0065fbf0",
       "lines": [
         {
@@ -4104,9 +4104,9 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddStat_LayerFromParam4Lo",
-        "ITEMMOD_RollRandomValue",
-        "ITEMMOD_AddStatToItem"
+        "AddStatLayerFromParam4Lo",
+        "RollRandomValue",
+        "AddStatToItem"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -4163,7 +4163,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddStat_RandLevelAsLayer",
+      "name": "AddStatRandLevelAsLayer",
       "address": "0065fc40",
       "lines": [
         {
@@ -4173,9 +4173,9 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddStat_RandLevelAsLayer",
-        "ITEMMOD_RollRandomValue",
-        "ITEMMOD_AddStatToItem"
+        "AddStatRandLevelAsLayer",
+        "RollRandomValue",
+        "AddStatToItem"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -4232,7 +4232,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_AddStat_WithMaxDurabilityReset",
+      "name": "AddStatWithMaxDurabilityReset",
       "address": "0065fc90",
       "lines": [
         {
@@ -4242,12 +4242,12 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_AddStat_WithMaxDurabilityReset",
-        "ITEMMOD_MaximizeStatForEnhanced",
-        "ITEMMOD_RollRandomValue",
-        "ITEMMOD_AddStatToItem",
-        "STATLIST_GetMaxDurabilityFromUnit",
-        "STATLIST_SetUnitStat"
+        "AddStatWithMaxDurabilityReset",
+        "sMaximizeStatForEnhanced",
+        "RollRandomValue",
+        "AddStatToItem",
+        "GetMaxDurabilityFromUnit",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -4304,7 +4304,7 @@
       ]
     },
     {
-      "name": "ITEMPROP_ApplyEthereal",
+      "name": "ApplyEthereal",
       "address": "0065fd20",
       "lines": [
         {
@@ -4314,10 +4314,10 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMPROP_ApplyEthereal",
-        "ITEM_GetItemData_eD2ItemFlag_IsEthereal",
-        "ITEM_CheckIfItemHasDurability",
-        "ITEMMOD_ApplyEtherealBonus"
+        "ApplyEthereal",
+        "GetItemDataD2ItemFlagIsEthereal",
+        "CheckIfItemHasDurability",
+        "ApplyEtherealBonus"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
@@ -4374,7 +4374,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_ApplyPropertyToUnitStatsExpansion",
+      "name": "ApplyPropertyToUnitStatsExpansion",
       "address": "0065fd70",
       "lines": [
         {
@@ -4384,7 +4384,7 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_ApplyPropertyToUnitStatsExpansion"
+        "ApplyPropertyToUnitStatsExpansion"
       ],
       "usedTypes": [
         "D2PropertiesTxt",
@@ -4438,7 +4438,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_ApplyPropertyToUnitStats",
+      "name": "sApplyPropertyToUnitStats",
       "address": "0065fe10",
       "lines": [
         {
@@ -4448,9 +4448,9 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_ApplyPropertyToUnitStatsExpansion",
-        "ITEMMOD_ApplyPropertyToUnitStats",
-        "ITEM_GetItemData_wItemVersion",
+        "ApplyPropertyToUnitStatsExpansion",
+        "sApplyPropertyToUnitStats",
+        "GetItemDataItemVersion",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -4522,12 +4522,12 @@
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
         "ApplyRuneAndGemStats",
-        "ITEM_GetItemData_nFileIndex",
-        "INV_GetUniqueItemsTxtLine",
-        "ITEMMOD_ApplyPropertyToUnitStats",
+        "GetItemDataFileIndex",
+        "InvGetUniqueItemsTxtLine",
+        "sApplyPropertyToUnitStats",
         "GetSetItemsLine",
-        "ITEM_GetItemData_wItemVersion",
-        "ITEMMOD_GetPropertyFromAffix"
+        "GetItemDataItemVersion",
+        "sGetPropertyFromAffix"
       ],
       "usedTypes": [
         "D2MagicAffixTxt",
@@ -4578,10 +4578,10 @@
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
         "RollRunewordMostlikely",
-        "CalculateRunewordByItem",
+        "CalcRunewordByItem",
         "GetStatListByStateOrFlagsIfNotExists",
-        "ITEM_EditItemData_eItemFlag",
-        "ITEMMOD_ApplyPropertyToUnitStatsExpansion"
+        "EditItemDataItemFlag",
+        "ApplyPropertyToUnitStatsExpansion"
       ],
       "usedTypes": [
         "D2RuneTableStrc",
@@ -4608,7 +4608,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_ApplySetBonuses",
+      "name": "ApplySetBonuses",
       "address": "00660120",
       "lines": [
         {
@@ -4618,13 +4618,13 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_ApplyPropertyToUnitStats",
-        "ITEMMOD_ApplySetBonuses",
+        "sApplyPropertyToUnitStats",
+        "ApplySetBonuses",
         "GetItemQuality",
-        "ITEM_GetItemData_nFileIndex",
+        "GetItemDataFileIndex",
         "GetSetItemsLine",
         "GetSetsLine",
-        "ITEMS_GetEquippedSetItemsMask"
+        "GetEquippedSetItemsMask"
       ],
       "usedTypes": [
         "D2SetItemsTxt",
@@ -4651,7 +4651,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_ApplyRunewordProperties",
+      "name": "ApplyRunewordProperties",
       "address": "00660240",
       "lines": [
         {
@@ -4661,10 +4661,10 @@
       ],
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
-        "ITEMMOD_ApplyRunewordProperties",
-        "ITEMMOD_ApplyPropertyToUnitStats",
+        "ApplyRunewordProperties",
+        "sApplyPropertyToUnitStats",
         "CheckItemFlag",
-        "ITEMMOD_ApplyEtherealBonus"
+        "ApplyEtherealBonus"
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",

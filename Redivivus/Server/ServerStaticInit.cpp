@@ -92,7 +92,7 @@ extern "C" __attribute__((constructor(200))) void D2RunServerStaticInitializers(
     // [61] 006cafc0 is the compiler's dynamic initializer of the cel-list cache gCelCmpCacheHandler
     // (D2CMP/Src/CelCmp.cpp): the object's own constructor, run with that TU's initializers.
     D2Trace("server staticinit[62] 006cb010");
-    D2Common::Drlg::Preset::StaticInit_CriticalSection_0096d610();
+    D2Common::Drlg::Preset::StaticInitDrlgFileCriticalSection();
     D2Trace("server staticinit[63] 006cb030");
     Storm::Source::StaticInitGStormCmdListBackslash();
     D2Trace("server staticinit[64] 006cb050");

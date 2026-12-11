@@ -678,7 +678,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemGenContextStrc {
 #ifndef D2_DEFINED_D2LevelPlayerCountArgStrc
 #define D2_DEFINED_D2LevelPlayerCountArgStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2LevelPlayerCountArgStrc {
-    /* 0x00 */ eD2LevelId eLevelId; // Level to count in; compared with DRLGROOM_GetLevelIdFromRoom of each unit's room
+    /* 0x00 */ eD2LevelId eLevelId; // Level to count in; compared with DrlgRoomGetLevelIdFromRoom of each unit's room
     /* 0x04 */ int32_t nCount; // Incremented by the IterateAllUnits callback for each unit whose room is in eLevelId; IterateAllUnits walks only pUnitList[0], so these are players
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2LevelPlayerCountArgStrc
@@ -1199,18 +1199,18 @@ struct D2PathPosStrc {
 #define D2_DEFINED_D2PathTypeArg
 #pragma pack(push, 1)
 struct D2PathTypeArg {
-    /* 0x00 */ D2PathPointStrc tStartCoord; // Search start point (X, Y); PATH_CalculatePath stores the unit's subtile X | Y << 16 here (0x00649a0a)
-    /* 0x04 */ D2PathPointStrc tTargetCoord; // Search target point (X, Y); PATH_CalculatePath copies nTargetX/nTargetY here as one dword (0x00649a68)
+    /* 0x00 */ D2PathPointStrc tStartCoord; // Search start point (X, Y); CalcPath stores the unit's subtile X | Y << 16 here (0x00649a0a)
+    /* 0x04 */ D2PathPointStrc tTargetCoord; // Search target point (X, Y); CalcPath copies nTargetX/nTargetY here as one dword (0x00649a68)
     /* 0x08 */ struct D2RoomStrc * pRoom; // Source room
     /* 0x0C */ struct D2RoomStrc * pRoomNext; // Destination room
-    /* 0x10 */ int field_0x10; // Unused 4-byte gap: never read or written by any path consumer (PATH_CalculatePath builder, ResolveTargetPosition, FindAlternate, CanMonsterPathInArea, A* builders). Likely struct-alignment slack. Left unnamed - no evidence for a name.
+    /* 0x10 */ int field_0x10; // Unused 4-byte gap: never read or written by any path consumer (CalcPath builder, ResolveTargetPosition, FindAlternate, CanMonsterPathInArea, A* builders). Likely struct-alignment slack. Left unnamed - no evidence for a name.
     /* 0x14 */ uint8_t nIdaStarVariable; // IDA* depth
     /* 0x15 */ uint8_t _pad15; // Alignment padding after nIdaStarVariable (byte@20); aligns nDistMax@24 to 4-byte boundary. Never read/written by any path consumer.
     /* 0x16 */ uint8_t _pad16; // Alignment padding (see _pad15).
     /* 0x17 */ uint8_t _pad17; // Alignment padding (see _pad15).
     /* 0x18 */ int nDistMax; // Max search distance
-    /* 0x1C */ uint8_t nIdaStarInitCopy; // Byte copy of D2DynamicPathStrc::nIdaStarVariable; used as A* minimum heuristic cost lower-bound in DRLGPATH_FindPathAStar (read as a byte at 0067ac69)
-    /* 0x1D */ uint8_t _pad1D[3]; // Never read or written: PATH_CalculatePath stores only the byte.
+    /* 0x1C */ uint8_t nIdaStarInitCopy; // Byte copy of D2DynamicPathStrc::nIdaStarVariable; used as A* minimum heuristic cost lower-bound in FindPathAStar (read as a byte at 0067ac69)
+    /* 0x1D */ uint8_t _pad1D[3]; // Never read or written: CalcPath stores only the byte.
     /* 0x20 */ int ePathType; // eD2PathTypes for this search
     /* 0x24 */ int nUnitSize; // Unit collision size
     /* 0x28 */ eD2CollisionShapeType nCollisionPattern; // Unit interaction width
@@ -1536,7 +1536,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA2Q3Strc {
     /* 0x07 */ uint8_t field_0x07;
     /* 0x08 */ int32_t nViperAmuletUpdateFlag; // Used with SetupUpdateFlag for viper amulet object
     /* 0x0C */ int32_t nViperAmuletUnitGUID; // GUID of the viper amulet chest object
-    /* 0x10 */ struct D2RoomStrc * pAltarRoom; // room stored by OBJOP_A2Q3_ActivateHoradricStaffAltar, later passed to DRLGROOM_GetLevelIdFromRoom
+    /* 0x10 */ struct D2RoomStrc * pAltarRoom; // room stored by OBJOP_A2Q3_ActivateHoradricStaffAltar, later passed to DrlgRoomGetLevelIdFromRoom
     /* 0x14 */ D2QuestGUIDStrc sPlayerGUID; // Player GUID tracking for quest completion
     /* 0x98 */ int32_t nAltarLevelId;
     /* 0x9C */ int32_t nViperAmuletDropCount;
@@ -1680,7 +1680,7 @@ struct D2QuestDataA3Q0Strc {
     /* 0x12 */ uint8_t field_0x12;
     /* 0x13 */ uint8_t field_0x13;
     /* 0x14 */ int32_t field_0x14;
-    /* 0x18 */ struct D2MapAIStrc * pDrlgMap; // Pointer to DrlgMap for Hratli AI map AI moved via DRLGPRESET_TransferMapAI
+    /* 0x18 */ struct D2MapAIStrc * pDrlgMap; // Pointer to DrlgMap for Hratli AI map AI moved via TransferMapAI
 };
 #endif // D2_DEFINED_D2QuestDataA3Q0Strc
 #ifndef D2_DEFINED_D2QuestDataA3Q1Strc
@@ -1828,7 +1828,7 @@ struct D2QuestDataA3Q6Strc {
     /* 0x21 */ uint8_t field_0x21;
     /* 0x22 */ uint8_t field_0x22;
     /* 0x23 */ uint8_t field_0x23;
-    /* 0x24 */ struct D2MapAIStrc * pDrlgMap; // Pointer to DrlgMap for Dark Wanderer map AI moved via DRLGPRESET_TransferMapAI
+    /* 0x24 */ struct D2MapAIStrc * pDrlgMap; // Pointer to DrlgMap for Dark Wanderer map AI moved via TransferMapAI
     /* 0x28 */ int32_t nPrevStateFlagPrev; // Stored nStateFlagPrev for NotifyGuardianStateToPlayers
     /* 0x2C */ int32_t nDarkWandererGUID; // GUID of Dark Wanderer monster unit
     /* 0x30 */ bool bDrlgMapTaken; // Set after DRLGPRESET_TakeFileFromDrlgMap for Dark Wanderer
@@ -1928,7 +1928,7 @@ struct D2QuestDataA4Q3Strc {
 #ifndef D2_DEFINED_D2QuestDataA5Q1Strc
 #define D2_DEFINED_D2QuestDataA5Q1Strc
 struct D2QuestDataA5Q1Strc {
-    /* 0x00 */ struct D2MapAIStrc * pPresetDrlgFile; // Copied preset-object DRLG file (DRLGPRESET_CopyPresetObjects); see Q31_OnPresetObjectLoad map AI moved via DRLGPRESET_TransferMapAI
+    /* 0x00 */ struct D2MapAIStrc * pPresetDrlgFile; // Copied preset-object DRLG file (DRLGPRESET_CopyPresetObjects); see Q31_OnPresetObjectLoad map AI moved via TransferMapAI
     /* 0x04 */ struct D2RoomStrc * pShenkRoom; // struct D2RoomStrc* room where Shenk died (read in Q31_CheckNearShenk, written via Callback_08)
     /* 0x08 */ uint8_t bLarzukTalked; // Talked to Larzuk NPC 0x1FF msg 0x4E6D
     /* 0x09 */ uint8_t field_0x09; // padding
@@ -2025,8 +2025,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA5Q3Strc {
     /* 0x101 */ uint8_t bIceScrollCollected; // Ice scroll quest item found
     /* 0x102 */ uint8_t bScrollOfResistanceUsed; // Resistance scroll used
     /* 0x103 */ uint8_t field_0x103;
-    /* 0x104 */ struct D2MapAIStrc * pDrlgMap; // DS1 map file reference map AI moved via DRLGPRESET_TransferMapAI
-    /* 0x108 */ struct D2MapAIStrc * pAnyaRescuedDrlgMap; // DS1 map reference for rescued-Anya escort path (Q33_OnPresetObjectLoad2) map AI moved via DRLGPRESET_TransferMapAI
+    /* 0x104 */ struct D2MapAIStrc * pDrlgMap; // DS1 map file reference map AI moved via TransferMapAI
+    /* 0x108 */ struct D2MapAIStrc * pAnyaRescuedDrlgMap; // DS1 map reference for rescued-Anya escort path (Q33_OnPresetObjectLoad2) map AI moved via TransferMapAI
     /* 0x10C */ uint8_t bDrlgMapTaken; // DS1 map transferred to AI
     /* 0x10D */ uint8_t bAnyaRescuedMapTaken; // Set when DRLG map transferred to rescued-Anya monster AI (Load2 counterpart to bDrlgMapTaken)
     /* 0x10E */ uint8_t field_0x10E;
@@ -2223,7 +2223,7 @@ struct D2QuestTimerStrc {
 #ifndef D2_DEFINED_D2RareAffixTableStrc
 #define D2_DEFINED_D2RareAffixTableStrc
 struct D2RareAffixTableStrc {
-    /* 0x00 */ int nSize; // row count; TXT_RareAffixes_GetLine bounds-checks against this
+    /* 0x00 */ int nSize; // row count; RareAffixesGetLine bounds-checks against this
     /* 0x04 */ struct D2RareAffixTxt * pTable; // base of the 0x48-byte row array
     /* 0x08 */ struct D2RareAffixTxt * pSuffixStart; // first suffix row; GetMaxToRoll(0) iterates from here to pPrefixStart
     /* 0x0C */ struct D2RareAffixTxt * pPrefixStart; // first prefix row; GetMaxToRoll(1) iterates from here to the end of the table
@@ -2738,7 +2738,7 @@ __attribute__((noinline)) inline int32_t __fastcall SEED_RollRangeInclusive(D2Se
       return nMinValue;
     }
 
-    uint32_t nRandResult = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nMaxValue - nMinValue + 1);
+    uint32_t nRandResult = D2Common::Seed::RandomRandomNumberSelector(pSeed, nMaxValue - nMinValue + 1);
     return nRandResult + nMinValue;
 }
 #endif // D2_DEFINED_INLINE_004cc790

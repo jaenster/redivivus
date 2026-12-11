@@ -19,12 +19,12 @@
 namespace D2Common { namespace Unit {
 
 // Validates that pUnit's current tile coordinates lie within pRoom's bounds and that pUnit is in the room's unit list. Returns 1 if position is valid and unit is found in list. If coordinates are out of bounds or the unit is absent from the list, halts with a fatal error (nParam=1) or returns 0 (nParam=0). Handles both dynamic-path (monsters/players) and static-path (objects/items) coordinate sources.
-static BOOL __stdcall DRLGROOM_ValidateUnitPosition(int32_t bHaltIfPresent, D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
+static BOOL __stdcall sDrlgRoomCheckUnitPosition(int32_t bHaltIfPresent, D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
     int nUnitX;
     int nUnitY;
     D2DrlgRoomCoordsStrc roomCoords;
     int nRoomXStart;
-    DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &roomCoords);
+    DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
     eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitX = pUnit->pPath.pStaticPath->nPosX;
@@ -69,25 +69,25 @@ static BOOL __stdcall DRLGROOM_ValidateUnitPosition(int32_t bHaltIfPresent, D2Ro
 }
 
 // 1.14d mac: 0018e268
-void __stdcall ROOM_LinkUnitToUpdateList(D2UnitStrc * pUnit) {
+void __stdcall RoomLinkUnitToUpdateList(D2UnitStrc * pUnit) {
     D2UnitStrc** ppUpdateListHead;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b);
       exit(-1);
     }
 
-    D2RoomStrc* pRoom = Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    BOOL bIsInUpdateList = DUNGEON::Dungeon::DRLGROOM_IsUpdateLocked(pRoom);
+    BOOL bIsInUpdateList = DUNGEON::Dungeon::DrlgRoomIsUpdateLocked(pRoom);
     if (!(!bIsInUpdateList && !(pUnit->eUnitFlags & UNITFLAG_ISLINKREFRESHMSG))) {
       return;
     }
 
     pUnit->eUnitFlags |= UNITFLAG_ISLINKREFRESHMSG;
-    ppUpdateListHead = DUNGEON::Dungeon::DRLGROOM_GetUnitUpdateListFromRoom(pRoom, 1);
+    ppUpdateListHead = DUNGEON::Dungeon::DrlgRoomGetUnitUpdateListFromRoom(pRoom, 1);
     if (!ppUpdateListHead) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e);
       exit(-1);
@@ -102,7 +102,7 @@ void __stdcall ROOM_LinkUnitToUpdateList(D2UnitStrc * pUnit) {
 void __stdcall SortUnitListByTargetY(D2RoomStrc * pRoom) {
     int32_t nTargetYCur;
     BOOL bSwapped;
-    D2UnitStrc** ppUnitList = DUNGEON::Dungeon::DRLGROOM_GetUnitListFromRoom(pRoom);
+    D2UnitStrc** ppUnitList = DUNGEON::Dungeon::DrlgRoomGetUnitListFromRoom(pRoom);
     D2UnitStrc* pUnitCur = *ppUnitList;
     D2UnitStrc* pPrev = 0;
     if (!pUnitCur) {
@@ -139,8 +139,8 @@ void __stdcall SortUnitListByTargetY(D2RoomStrc * pRoom) {
     } while (bSwapped);
 }
 
-void __stdcall ROOM_ClearUnitUpdateList(D2RoomStrc * pRoom) {
-    D2UnitStrc** ppUpdateList = DUNGEON::Dungeon::DRLGROOM_GetUnitUpdateListFromRoom(pRoom, 0);
+void __stdcall RoomClearUnitUpdateList(D2RoomStrc * pRoom) {
+    D2UnitStrc** ppUpdateList = DUNGEON::Dungeon::DrlgRoomGetUnitUpdateListFromRoom(pRoom, 0);
     D2UnitStrc* pUnit = *ppUpdateList;
     while (pUnit) {
       D2UnitStrc* pNext;
@@ -153,8 +153,8 @@ void __stdcall ROOM_ClearUnitUpdateList(D2RoomStrc * pRoom) {
     *ppUpdateList = 0;
 }
 
-// DRLGROOM_RemoveUnitFromUpdateList - Removes a unit from the room's update-tracking linked list (pUnitNext_0 chain). Unlinks the unit from the singly-linked list maintained via GetUnitUpdateListFromRoom.
-void __stdcall DRLGROOM_RemoveUnitFromUpdateList(D2UnitStrc * pUnit) {
+// DrlgRoomRemoveUnitFromUpdateList - Removes a unit from the room's update-tracking linked list (pUnitNext_0 chain). Unlinks the unit from the singly-linked list maintained via GetUnitUpdateListFromRoom.
+void __stdcall DrlgRoomRemoveUnitFromUpdateList(D2UnitStrc * pUnit) {
     D2UnitStrc* pCurrent;
     D2UnitStrc* pPrevious;
     if (!pUnit) {
@@ -162,7 +162,7 @@ void __stdcall DRLGROOM_RemoveUnitFromUpdateList(D2UnitStrc * pUnit) {
       exit(-1);
     }
 
-    D2RoomStrc* pRoom = Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       if (pUnit->pChangeNextUnit) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x138);
@@ -170,7 +170,7 @@ void __stdcall DRLGROOM_RemoveUnitFromUpdateList(D2UnitStrc * pUnit) {
       }
     } else {
       D2UnitStrc** ppUpdateList;
-      ppUpdateList = DUNGEON::Dungeon::DRLGROOM_GetUnitUpdateListFromRoom(pRoom, 0);
+      ppUpdateList = DUNGEON::Dungeon::DrlgRoomGetUnitUpdateListFromRoom(pRoom, 0);
       pCurrent = *ppUpdateList;
       pPrevious = 0;
       if (pCurrent) {
@@ -196,9 +196,9 @@ void __stdcall DRLGROOM_RemoveUnitFromUpdateList(D2UnitStrc * pUnit) {
     }
 }
 
-// DRLGROOM_IsUnitInRoom - Checks whether a unit exists in a given room's unit list by iterating the pRoomFirstUnit chain. Returns 1 if found, 0 otherwise.
+// DrlgRoomIsUnitInRoom - Checks whether a unit exists in a given room's unit list by iterating the pRoomFirstUnit chain. Returns 1 if found, 0 otherwise.
 // 1.14d mac: 0018e693
-BOOL __stdcall DRLGROOM_IsUnitInRoom(D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
+BOOL __stdcall DrlgRoomIsUnitInRoom(D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
       exit(-1);
@@ -207,7 +207,7 @@ BOOL __stdcall DRLGROOM_IsUnitInRoom(D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
       return 0;
     }
 
-    D2UnitStrc* pUnitIter = *DUNGEON::Dungeon::DRLGROOM_GetUnitListFromRoom(pRoom);
+    D2UnitStrc* pUnitIter = *DUNGEON::Dungeon::DrlgRoomGetUnitListFromRoom(pRoom);
     while (pUnitIter != pUnit) {
       pUnitIter = pUnitIter->pRoomNext;
       if (!pUnitIter) {
@@ -218,9 +218,9 @@ BOOL __stdcall DRLGROOM_IsUnitInRoom(D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
     return 1;
 }
 
-// DRLGROOM_AddUnitToRoomList - Core function that prepends a unit to a room's unit linked list. Checks collision flags, links via pRoomFirstUnit, increments allied count for players/allied monsters.
+// DrlgRoomAddUnitToRoomList - Core function that prepends a unit to a room's unit linked list. Checks collision flags, links via pRoomFirstUnit, increments allied count for players/allied monsters.
 // 1.14d mac: 0018e0b4
-BOOL __stdcall DRLGROOM_AddUnitToRoomList(D2UnitStrc * pUnit, D2RoomStrc * pRoom, eD2UnitType nUnitType) {
+BOOL __stdcall DrlgRoomAddUnitToRoomList(D2UnitStrc * pUnit, D2RoomStrc * pRoom, eD2UnitType nUnitType) {
     BOOL _bValid;
     bool bValid;
     D2UnitStrc** ppUnitList;
@@ -232,19 +232,19 @@ BOOL __stdcall DRLGROOM_AddUnitToRoomList(D2UnitStrc * pUnit, D2RoomStrc * pRoom
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49);
       exit(-1);
     } else {
-      _bValid = DRLGROOM_ValidateUnitPosition(1, pRoom, pUnit);
+      _bValid = sDrlgRoomCheckUnitPosition(1, pRoom, pUnit);
       if (!_bValid) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
         exit(-1);
       } else {
-        ppUnitList = DUNGEON::Dungeon::DRLGROOM_GetUnitListFromRoom(pRoom);
+        ppUnitList = DUNGEON::Dungeon::DrlgRoomGetUnitListFromRoom(pRoom);
         if (!ppUnitList) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x57);
           exit(-1);
         } else {
           pUnit->pRoomNext = *ppUnitList;
           *ppUnitList = pUnit;
-          ROOM_LinkUnitToUpdateList(pUnit);
+          RoomLinkUnitToUpdateList(pUnit);
           switch (UnitGetType(pUnit)) {
             default:
               {
@@ -252,14 +252,14 @@ BOOL __stdcall DRLGROOM_AddUnitToRoomList(D2UnitStrc * pUnit, D2RoomStrc * pRoom
               }
             case UNIT_MONSTER:
               {
-                nLine = Stats::StatsEx::STATSEX_GetAlignment(pUnit);
+                nLine = Stats::StatsEx::StatsGetAlignment(pUnit);
                 if (nLine != 2) {
                   return 1;
                 }
               }
             case UNIT_PLAYER:
               {
-                DUNGEON::Dungeon::DRLGROOM_IncreaseAlliedCount(pRoom);
+                DUNGEON::Dungeon::DrlgRoomIncreaseAlliedCount(pRoom);
                 return 1;
               }
           }
@@ -268,13 +268,13 @@ BOOL __stdcall DRLGROOM_AddUnitToRoomList(D2UnitStrc * pUnit, D2RoomStrc * pRoom
     }
 }
 
-// DRLGROOM_AddUnitToRoom - Adds a unit to a room's unit list. Wrapper for DRLGROOM_AddUnitToRoomList with bUpdate=1. Called by DropItem, AllocDynamicPath, AllocObjectData.
+// DrlgRoomAddUnitToRoom - Adds a unit to a room's unit list. Wrapper for DrlgRoomAddUnitToRoomList with bUpdate=1. Called by DropItem, AllocDynamicPath, AllocObjectData.
 // 1.14d mac: 0018e314
-void __stdcall DRLGROOM_AddUnitToRoom(D2UnitStrc * pUnit, D2RoomStrc * pRoom) {
-    DRLGROOM_AddUnitToRoomList(pUnit, pRoom, UNIT_MONSTER);
+void __stdcall DrlgRoomAddUnitToRoom(D2UnitStrc * pUnit, D2RoomStrc * pRoom) {
+    DrlgRoomAddUnitToRoomList(pUnit, pRoom, UNIT_MONSTER);
 }
 
-// Unlinks pUnit from its current room's unit linked-list and clears its room reference. Walks the room's unit list via pRoomNext, patches the predecessor's link when found, then calls DRLGROOM_DecreaseAlliedCount if the unit is a player or an allied monster. Also removes the unit from the room update list and clears UNITFLAG_ISLINKREFRESHMSG. Halts with an internal error if pUnit is null or if it has a pRoomNext but no room pointer.
+// Unlinks pUnit from its current room's unit linked-list and clears its room reference. Walks the room's unit list via pRoomNext, patches the predecessor's link when found, then calls DrlgRoomDecreaseAlliedCount if the unit is a player or an allied monster. Also removes the unit from the room update list and clears UNITFLAG_ISLINKREFRESHMSG. Halts with an internal error if pUnit is null or if it has a pRoomNext but no room pointer.
 // 1.14d mac: 0018e452
 void __stdcall RemoveUnitFromRoom(D2UnitStrc * pUnit) {
     D2UnitStrc* pFirst;
@@ -286,7 +286,7 @@ void __stdcall RemoveUnitFromRoom(D2UnitStrc * pUnit) {
       exit(-1);
     }
 
-    D2RoomStrc* pRoom = Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       if (pUnit->pRoomNext) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfd);
@@ -294,7 +294,7 @@ void __stdcall RemoveUnitFromRoom(D2UnitStrc * pUnit) {
       }
     } else {
       D2UnitStrc** pCurrent;
-      pCurrent = DUNGEON::Dungeon::DRLGROOM_GetUnitListFromRoom(pRoom);
+      pCurrent = DUNGEON::Dungeon::DrlgRoomGetUnitListFromRoom(pRoom);
       pFirst = *pCurrent;
       pPrevious = 0;
       while (pNext = pFirst) {
@@ -310,11 +310,11 @@ void __stdcall RemoveUnitFromRoom(D2UnitStrc * pUnit) {
             pNext->pRoomNext = 0;
             switch (UnitGetType(pUnit)) {
             case UNIT_PLAYER:
-              DUNGEON::Dungeon::DRLGROOM_DecreaseAlliedCount(pRoom);
+              DUNGEON::Dungeon::DrlgRoomDecreaseAlliedCount(pRoom);
               break;
             case UNIT_MONSTER:
-              if (Stats::StatsEx::STATSEX_GetAlignment(pUnit) == 2) {
-                DUNGEON::Dungeon::DRLGROOM_DecreaseAlliedCount(pRoom);
+              if (Stats::StatsEx::StatsGetAlignment(pUnit) == 2) {
+                DUNGEON::Dungeon::DrlgRoomDecreaseAlliedCount(pRoom);
               }
               break;
             }
@@ -327,7 +327,7 @@ void __stdcall RemoveUnitFromRoom(D2UnitStrc * pUnit) {
         pFirst = pNext->pRoomNext;
       }
 
-      DRLGROOM_RemoveUnitFromUpdateList(pUnit);
+      DrlgRoomRemoveUnitFromUpdateList(pUnit);
       pUnit->eUnitFlags &= ~UNITFLAG_ISLINKREFRESHMSG;
       if (bFound) {
         Units::ResetRoom(pUnit);
@@ -335,9 +335,9 @@ void __stdcall RemoveUnitFromRoom(D2UnitStrc * pUnit) {
     }
 }
 
-// DRLGROOM_ClearUnitRoomLink - Clears a unit's association with its current room. For dynamic path units, clears path position. For static path units (objects/items), removes from room and nullifies room pointer.
+// DrlgRoomClearUnitRoomLink - Clears a unit's association with its current room. For dynamic path units, clears path position. For static path units (objects/items), removes from room and nullifies room pointer.
 // 1.14d mac: 0018e3e3
-void __stdcall DRLGROOM_ClearUnitRoomLink(D2UnitStrc * pUnit) {
+void __stdcall DrlgRoomClearUnitRoomLink(D2UnitStrc * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd2);
       exit(-1);
@@ -345,7 +345,7 @@ void __stdcall DRLGROOM_ClearUnitRoomLink(D2UnitStrc * pUnit) {
 
     eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType != UNIT_OBJECT && ((int)eUnitType <= 3 || (int)eUnitType > 5)) {
-      PATH::Path::DRLGPATH_ClearPathPosition(pUnit->pPath.pDynamicPath);
+      PATH::Path::DrlgPathClearPathPosition(pUnit->pPath.pDynamicPath);
       return;
     }
 

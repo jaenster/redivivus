@@ -106,7 +106,7 @@ void __fastcall ConvertCoordToPerspectiveView(int * pX, int * pY) {
 
     nY += MouseYOffset;
     nX += MouseXOffset - MouseYRelatedB;
-    D2Common::Drlg::Transform::DRLG_ScreenToWorldShift5(&nX, &nY);
+    D2Common::Drlg::Transform::ScreenToWorldShift5(&nX, &nY);
     *pX = nX;
     *pY = nY;
 }
@@ -114,7 +114,7 @@ void __fastcall ConvertCoordToPerspectiveView(int * pX, int * pY) {
 void __fastcall DRAW_DrawRoomUnits(D2RoomStrc * pRoom) {
     D2RoomStrc** ppAdjacentRooms;
     uint32_t nRoomCount;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
     for (uint32_t i = 0; i < nRoomCount; i++) {
       for (D2UnitStrc* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
         const int nX = D2Common::Units::GetScreenX(pUnit) - MouseXOffset;
@@ -144,8 +144,8 @@ void __fastcall DEBUG_DrawRoomBoundsRect(int32_t nX, int32_t nY, BYTE bColor) {
 }
 
 void __stdcall DEBUG_DrawUnitShadowBounds(D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    D2LvlWarpTxt* pLvlWarpTxt = D2Common::DUNGEON::Dungeon::DUNGEON_GetLvlWarpTxtForWarpUnit(pRoom, pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    D2LvlWarpTxt* pLvlWarpTxt = D2Common::DUNGEON::Dungeon::GetLvlWarpTxtForWarpUnit(pRoom, pUnit);
     if (!pLvlWarpTxt) {
       return;
     }
@@ -191,7 +191,7 @@ void __stdcall DEBUG_DrawWarpUnitBounds() {
       return;
     }
 
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
     for (i = 0; i < nRoomCount; i++) {
       for (pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
         if (UnitGetType(pUnit) == UNIT_WARP) {
@@ -235,7 +235,7 @@ void __stdcall DRAW_DrawRoomCollisionGrid(D2RoomStrc * pRoom) {
     RECT rect;
     int nScreenY;
     int nScreenX;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &roomCoords);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
     int nY = roomCoords.dwYStart + 2;
     if (!(nY < roomCoords.dwYSize + 5 + roomCoords.dwYStart)) {
       return;
@@ -272,14 +272,14 @@ void __stdcall DRAW_DrawRoomCollisionGrid(D2RoomStrc * pRoom) {
 
 void __stdcall DRAW_DrawRoomWallTiles(D2RoomStrc * pRoom) {
     int nTileCount;
-    D2DrlgTileDataStrc* pWallTiles = D2Common::DUNGEON::Dungeon::DRLGROOM_GetWallTilesFromRoom(pRoom, &nTileCount);
+    D2DrlgTileDataStrc* pWallTiles = D2Common::DUNGEON::Dungeon::DrlgRoomGetWallTilesFromRoom(pRoom, &nTileCount);
     if (!pWallTiles && nTileCount) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d5);
       exit(-1);
     }
 
     D2DrlgRoomCoordsStrc roomCoords;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &roomCoords);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
     for (uint32_t i = 0; i < (uint32_t)nTileCount; ++i) {
       D2DrlgTileDataStrc* pTile = &pWallTiles[i];
       if (!pTile->pRoomCoordList) {
@@ -369,7 +369,7 @@ void __stdcall DEBUG_DrawLogicalRoomOverlay() {
       nY = 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     int32_t nGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(pRoom, nX, nY);
     D2gfx::D2GFX::DrawString(10, 0x37, "Logical Room->%d", nGridIndex);
     DRAW_DrawRoomCollisionGrid(pRoom);

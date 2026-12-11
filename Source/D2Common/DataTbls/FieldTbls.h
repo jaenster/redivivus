@@ -37,42 +37,42 @@ namespace D2Common::DATATBLS::FieldTbls {
 // offset lookup tables used for automap/collision field stepping.
 // Source: .\\DATATBLS\\FieldTbls.cpp
 // @sourcefile .\DATATBLS\FieldTbls.cpp
-int __stdcall FIELDTBLS_InitFieldData(uint8_t * pExpField, uint32_t nFileSize);
+int __stdcall InitFieldData(uint8_t * pExpField, uint32_t nFileSize);
 // Frees the global field table data and zeroes all field dimensions/offsets.
 // Source: .\\DATATBLS\\FieldTbls.cpp
 // @sourcefile .\DATATBLS\FieldTbls.cpp
-int __stdcall FIELDTBLS_FreeFieldData();
+int __stdcall FreeFieldData();
 // Returns the center offsets (half width, half height) of the loaded field data.
-void __stdcall FIELDTBLS_GetFieldCenterOffsets(uint32_t * pdwHalfWidth, uint32_t * pdwHalfHeight);
+void __stdcall GetFieldCenterOffsets(uint32_t * pdwHalfWidth, uint32_t * pdwHalfHeight);
 // Allocates and zeroes an 8-byte POINT (x=0, y=0) from the server pool, used as the
-// field-path source object for FIELDTBLS_TracePathCheckCollision. Paired with
-// FIELDTBLS_FreePoint @ 0066a500. It is NOT a constructor: it takes no `this`, it
+// field-path source object for TracePathCheckCollision. Paired with
+// FreePoint @ 0066a500. It is NOT a constructor: it takes no `this`, it
 // allocates its own storage and returns it.
 // @sourcefile .\DATATBLS\FieldTbls.cpp
-POINT * __stdcall FIELDTBLS_AllocPoint();
-// Frees a POINT allocated by FIELDTBLS_AllocPoint @ 0066a4b0 back to the server pool.
+POINT * __stdcall AllocPoint();
+// Frees a POINT allocated by AllocPoint @ 0066a4b0 back to the server pool.
 // It is NOT a destructor: a destructor does not free its own storage, and this takes the
 // pointer as an ordinary __stdcall stack parameter.
 // @sourcefile .\DATATBLS\FieldTbls.cpp
-void __stdcall FIELDTBLS_FreePoint(POINT * pPoint);
+void __stdcall FreePoint(POINT * pPoint);
 void __stdcall SetXY(POINT * pPoint, LONG nX, LONG nY);
 // Reads a byte value from the field data at the given world coordinates.
 // Used for automap or collision field lookups. Halts on null input.
-uint32_t __stdcall FIELDTBLS_GetFieldValueAtCoords(int * pnFieldOrigin, int32_t nX, int32_t nY);
+uint32_t __stdcall GetFieldValueAtCoords(int * pnFieldOrigin, int32_t nX, int32_t nY);
 // Steps one cell through the field towards a target point, adjusting pX/pY
 // using a directional offset table. Returns nonzero if the destination has
 // not been reached (field value != 8). Used by collision path tracing.
-// Called by: FIELDTBLS_TracePathCheckCollision, TestUnit
-uint32_t __stdcall FIELDTBLS_StepFieldTowardsPoint(POINT * pPoint, int * pX, int * pY);
+// Called by: TracePathCheckCollision, TestUnit
+uint32_t __stdcall StepFieldTowardsPoint(POINT * pPoint, int * pX, int * pY);
 // Traces a path from (nX,nY) toward pPoint, checking collision flags
 // at each step. Returns 1 if any step hits a collision, 0 if the
 // path is clear. Called by GetFreeCoordinates (3 times).
-BOOL __stdcall FIELDTBLS_TracePathCheckCollision(POINT * pPoint, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag);
+BOOL __stdcall TracePathCheckCollision(POINT * pPoint, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag);
 // Loads DATA\GLOBAL\expfield.d2 from MPQ archive and calls
-// FIELDTBLS_InitFieldData to parse it into global field tables.
+// InitFieldData to parse it into global field tables.
 // Source: .\\DATATBLS\\FieldTbls.cpp
 // @sourcefile .\DATATBLS\FieldTbls.cpp
-void __fastcall FIELDTBLS_LoadExpFieldFile(struct D2PoolManagerStrc * pMemory);
+void __fastcall LoadExpFieldFile(struct D2PoolManagerStrc * pMemory);
 #endif // D2_MODULE_D2Common
 
 } // namespace D2Common::DATATBLS::FieldTbls

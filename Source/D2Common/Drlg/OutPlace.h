@@ -46,19 +46,19 @@ namespace D2Common::Drlg::OutPlace {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Looks up road preset ID from direction data tables.
-int32_t __fastcall DRLGOUTPLACE_GetRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nRoadType);
+int32_t __fastcall GetRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nRoadType);
 // Extended road preset lookup with directional offsets.
-int32_t __fastcall DRLGOUTPLACE_GetAdjacentRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nPrevDirX, int32_t nPrevDirY, int32_t nRoadType);
+int32_t __fastcall GetAdjacentRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nPrevDirX, int32_t nPrevDirY, int32_t nRoadType);
 // Iterates all four border edges of an outdoor DRLG level grid, scanning inward from each edge and marking contiguous non-solid cells with flag 0x100 (blank/border) until a solid cell is encountered. Used during outdoor level generation to suppress tile rendering at level boundaries.
 void __fastcall SetBlankBorderGridCells(struct D2DrlgLevelStrc * pLevel);
 void __fastcall SetOutGridLinkFlags(struct D2DrlgLevelStrc * pLevel);
 // DRLG outdoor wilderness border/road generator: walks the level's polygon outline (linked list of D2DrlgVertexStrc edges) and stamps edge presets, corner presets and grid border flags into the outdoor preset grid. For each edge it picks a road/border preset type from the level type (case 2 dirt, 0x10, 0x1b, 0x1f siege-grid-division) and direction lookup tables (gaRoadPresetDirectionLookup / gaOutPlaceRoadPresetLookup / gRoadPresetIdLookupTable), then spawns presets along the edge via SpawnOutdoorLevelPresetEx and flags cells via AlterGridFlag. Has act-specific corner handling for acts I/II/IV/V (and special-cases level 0x11) plus joint/corner presets at each vertex. Finishes with SetBlankBorderGridCells. Used during outdoor level layout for acts 1,2,4,5.
 void __fastcall PlaceAct1245OutdoorBorders(struct D2DrlgLevelStrc * pLevel);
-struct D2DrlgLevelStrc * __stdcall DRLGLEVEL_FixDrlgLevelForLowerKurast(struct D2DrlgLevelStrc * pLevel);
-// Act-specific level setup dispatcher: moves pDrlg to EAX and tail-jumps through a 5-entry table to DRLGActMisc_InitAct1..InitAct5 by nActNo; nActNo above 4 returns.
+struct D2DrlgLevelStrc * __stdcall FixDrlgLevelForLowerKurast(struct D2DrlgLevelStrc * pLevel);
+// Act-specific level setup dispatcher: moves pDrlg to EAX and tail-jumps through a 5-entry table to DrlgActMiscInitAct1..InitAct5 by nActNo; nActNo above 4 returns.
 // 1.14d: jump table at 00678afc, stubs 00678ae1..00678af5.
-void __fastcall DRLGACTMISC_AllocDrlgLevelForAct(struct D2DrlgStrc * pDrlg, eAct nActNo);
-struct D2RoomExStrc * __fastcall DRLGOUTROOM_CreateOutdoorRoomEx(struct D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY, int32_t nWidth, int32_t nHeight, int32_t dwRoomFlags, int32_t dwOutdoorFlags, int32_t dwOutdoorFlagsEx, int32_t dwDT1Mask);
+void __fastcall AllocDrlgLevelForAct(struct D2DrlgStrc * pDrlg, eAct nActNo);
+struct D2RoomExStrc * __fastcall CreateOutdoorRoomEx(struct D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY, int32_t nWidth, int32_t nHeight, int32_t dwRoomFlags, int32_t dwOutdoorFlags, int32_t dwOutdoorFlagsEx, int32_t dwDT1Mask);
 // Selects and spawns border tiles and random preset rooms for the three Kurast outdoor levels (Docktown 0x4F, Upper Kurast 0x50, Causeway 0x51) and the spider-cavern placeholder (0x52). Dispatches to level-specific border builders then places fixed and randomly-seeded DS1 preset files.
 void __fastcall BuildKurast(struct D2DrlgLevelStrc * pLevel);
 void __fastcall BuildTravincal(struct D2DrlgLevelStrc * pLevel);

@@ -643,11 +643,11 @@ void __stdcall CLIENT_PreloadMonsterCofsInAdjacentRooms() {
       return;
     }
 
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &pAdjacentRooms, (int*)&nRoomCount);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &pAdjacentRooms, (int*)&nRoomCount);
     for (nCount = 0; nCount < nRoomCount; nCount++) {
       for (pUnit = pAdjacentRooms[nCount]->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
         if (GetTypeInline(pUnit) == UNIT_MONSTER) {
-          eState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_dopplezon);
+          eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_dopplezon);
           if (eState) {
             Gfx::GFX_LoadUnitModeCof(pUnit, 0);
           }
@@ -677,12 +677,12 @@ void __fastcall CLIENT_UpdateUnitLightRadius(D2UnitStrc * pUnit, int32_t nRadius
       nLightRadius = 0xd;
     } else {
       int32_t bVar1;
-      pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
+      pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
       if (!pMonStats2) {
         return;
       }
 
-      bVar1 = D2Common::Monsters::MONSTERS::MONSTERS_GetMaxLightRadiusFromEquipment(pUnit);
+      bVar1 = D2Common::Monsters::MONSTERS::GetMaxLightRadiusFromEquipment(pUnit);
       nLightRadius = (uint32_t)bVar1;
       if (bVar1 < pMonStats2->byLight) {
         nLightRadius = (uint32_t)pMonStats2->byLight;

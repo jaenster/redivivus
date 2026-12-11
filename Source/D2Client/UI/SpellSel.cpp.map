@@ -65,7 +65,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "ARCHIVE_LoadSpellsClassSkillicon",
-        "SKILLS_GetCharClassFromSkillId",
+        "GetCharClassFromSkillId",
         "ARCHIVE_LoadOverlayImageUsedInGame"
       ],
       "usedTypes": [
@@ -394,11 +394,11 @@
         "SPELLSEL_DrawKeyBindingsForLeftHand",
         "GetPlayerUnit_UI",
         "GetEquipedWeapon",
-        "ITEM_GetTxtItemTypes_throwable",
+        "GetTxtItemTypesThrowable",
         "IsStackable",
-        "STATSEX_GetCurrentStat",
-        "INVENTORY_GetItemByGridOffset",
-        "ITEMS_IsA",
+        "StatsGetCurrentStat",
+        "GetItemByGridOffset",
+        "ITEMSIsA",
         "SPELLSEL_DrawSkillLevel"
       ],
       "usedTypes": [
@@ -459,7 +459,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "SPELLSEL_DrawSkillIcon",
-        "SKILLS_GetCharClassFromSkillId",
+        "GetCharClassFromSkillId",
         "ARCHIVE_LoadOverlayImageUsedInGame",
         "GetMouseX",
         "GetMouseY",
@@ -522,7 +522,7 @@
       "calledFunctions": [
         "SPELLSEL_RegisterSkillSlot",
         "GetSkillId",
-        "SKILLS_GetSkillData"
+        "GetSkillData"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -571,7 +571,7 @@
         "SPELLSEL_FindChargedSkill1",
         "GetFirstSkill",
         "GetSkillsTxt",
-        "SKILL_GetQuantity",
+        "GetQuantity",
         "GetNext"
       ],
       "usedTypes": [
@@ -606,7 +606,7 @@
         "SPELLSEL_FindChargedSkill2",
         "GetFirstSkill",
         "GetSkillsTxt",
-        "SKILL_GetQuantity",
+        "GetQuantity",
         "GetNext"
       ],
       "usedTypes": [
@@ -641,7 +641,7 @@
         "SPELLSEL_FindChargedSkill3",
         "GetFirstSkill",
         "GetSkillsTxt",
-        "SKILL_GetQuantity",
+        "GetQuantity",
         "GetNext"
       ],
       "usedTypes": [
@@ -676,7 +676,7 @@
         "SPELLSEL_FindChargedSkill4",
         "GetFirstSkill",
         "GetSkillsTxt",
-        "SKILL_GetQuantity",
+        "GetQuantity",
         "GetNext"
       ],
       "usedTypes": [
@@ -717,7 +717,7 @@
         "GetMouseX",
         "GetSkillByIdAndOwner",
         "GetOwnerGUID",
-        "SKILLS_GetSkillData",
+        "GetSkillData",
         "GetUIFlag",
         "SetUIFlag",
         "NET_D2GS_CLIENT_Send_INT_INT",
@@ -785,7 +785,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetSkillsTxt",
-        "SKILL_GetQuantity",
+        "GetQuantity",
         "SPELLSEL_ClearSkillBinding",
         "GetNext"
       ],
@@ -840,7 +840,7 @@
         "GetPlayerUnit_UI",
         "GetSkillByIdAndOwner",
         "GetOwnerGUID",
-        "SKILLS_GetSkillData"
+        "GetSkillData"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -972,7 +972,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SKILLS_GetSkillByEnum",
+        "GetSkillByEnum",
         "GetSkillsTxt",
         "SPELLSEL_AssignSkillToSlot"
       ],
@@ -1050,9 +1050,9 @@
         "GetFirstSkill",
         "GetNext",
         "GetSkillsTxt",
-        "SKILL_GetFlags",
-        "SKILLS_GetSkillData",
-        "SKILL_GetQuantity",
+        "GetFlags",
+        "GetSkillData",
+        "GetQuantity",
         "PLRSKILLS_CanUseSkillCheck",
         "SPELLSEL_DrawSkillIcon",
         "SPELLSEL_RegisterSkillSlot",
@@ -1260,7 +1260,7 @@
       "calledFunctions": [
         "SPELLSEL_IsWaitingForSkill",
         "GetPlayerUnit_UI",
-        "UNIT_GetUnitState"
+        "StatsGetState"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1601,10 +1601,10 @@
         "GetPlayerUnit_UI",
         "GAMEDATA_ClearQueuedClicks",
         "SMsgBreakHandlerChain",
-        "SERVER_GetUnitStat",
+        "GetUnitStat",
         "AmountOfSkillsByClassId",
-        "SKILLS_GetClassSkillByIndex",
-        "TXT_Skills_GetLine",
+        "GetClassSkillByIndex",
+        "SkillsGetLine",
         "GetSkillDescription",
         "SPELLSEL_GetSkillTreeRowOffset",
         "SPELLSEL_GetSkillTreeColumnOffset",
@@ -1648,17 +1648,17 @@
         "PANEL_CalculateBeltSlotIndex",
         "GAMEDATA_ClearQueuedClicks",
         "SMsgBreakHandlerChain",
-        "SERVER_GetUnitStat",
+        "GetUnitStat",
         "AmountOfSkillsByClassId",
-        "SKILLS_GetClassSkillByIndex",
-        "TXT_Skills_GetLine",
+        "GetClassSkillByIndex",
+        "SkillsGetLine",
         "GetSkillDescription",
         "SPELLSEL_GetSkillTreeRowOffset",
         "SPELLSEL_GetSkillTreeColumnOffset",
         "GetSkillByIdAndOwner",
         "GetSkillLevel",
         "D2GetSkillCalc",
-        "SKILL_GetMaxLevelForSkill",
+        "GetMaxLevelForSkill",
         "SPELLSEL_IsWaitingForSkill",
         "NET_D2GS_CLIENT_Send_SHORT",
         "SKILLTREE_IsMouseOnSkillNode",
@@ -1784,17 +1784,17 @@
       "calledFunctions": [
         "DRAW_UI_SkillSkillsWithAvailableSkills",
         "GetPlayerUnit_UI",
-        "SERVER_GetUnitStat",
+        "GetUnitStat",
         "toUnicode",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "D2WinFontDrawText",
         "AmountOfSkillsByClassId",
-        "SKILLS_GetClassSkillByIndex",
-        "SkillCalculateIfWeCanSkillThisSkill",
+        "GetClassSkillByIndex",
+        "SkillCalcIfWeCanSkillThisSkill",
         "GetSkillByIdAndOwner",
         "GetSkillLevel",
-        "SKILL_GetMaxLevelForSkill",
-        "SKILLS_CheckRequiredAttributes",
+        "GetMaxLevelForSkill",
+        "CheckRequiredAttributes",
         "D2GetSkillCalc",
         "SKILLTREE_DrawSkillNode"
       ],
@@ -1827,7 +1827,7 @@
         "UI_DrawTextCentered",
         "GetClassId",
         "AmountOfSkillsByClassId",
-        "SKILLS_GetClassSkillByIndex",
+        "GetClassSkillByIndex",
         "GetSkillByIdAndOwner",
         "GetSkillLevel",
         "SKILLTREE_DrawSkillNode"
@@ -1859,7 +1859,7 @@
         "SetAndReturnLastFont",
         "SPELLSEL_DrawSkilltreeBackground",
         "DRAW_UI_SkillsWindow_II",
-        "SERVER_GetUnitStat",
+        "GetUnitStat",
         "SKILLTREE_DrawAllSkillNodes",
         "DRAW_UI_SkillSkillsWithAvailableSkills",
         "SKILLTREE_DrawBackground",

@@ -113,12 +113,12 @@ void __fastcall Q28_PlayerCompleteForgeInAct4(::SGAMEDATA * pGame, D2UnitStrc * 
       return;
     }
 
-    D2RoomStrc* pPlayerRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pPlayerRoom) {
       return;
     }
 
-    eD2LevelId ePlayerLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pPlayerRoom);
+    eD2LevelId ePlayerLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pPlayerRoom);
     if (ePlayerLevel == LEVEL_None) {
       return;
     }
@@ -194,7 +194,7 @@ BOOL __fastcall OBJOP_A4Q3_HellforgeSmash(D2ObjectOperateFnArg * pOperation) {
           nForgeObjClassId = UnitGetClass(pQuestItem);
         }
 
-        pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nForgeObjClassId);
+        pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nForgeObjClassId);
         pQuestItem = pOperation->sArg.pVictim;
         eForgeMode = !pQuestItem ? eD2ObjectAnimMode_ns::Neutral : pQuestItem->eAnimMode.eObjectMode;
 
@@ -240,7 +240,7 @@ BOOL __fastcall OBJOP_A4Q3_HellforgeSmash(D2ObjectOperateFnArg * pOperation) {
 
                 pQuestItem = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pOperation->pAttacker->pInventory);
                 if (pQuestItem) {
-                  if (D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pQuestItem ? -1 : UnitGetClass(pQuestItem))->dwCode == 0x20686668) {
+                  if (D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pQuestItem ? -1 : UnitGetClass(pQuestItem))->dwCode == 0x20686668) {
                     pA4Q3Data->nHammerStrikeCount++;
                     if (pA4Q3Data->nHammerStrikeCount <= 2) {
                       return 0;
@@ -589,7 +589,7 @@ void __fastcall Q28_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2Que
 // 1.14d mac: 00238d75
 void __fastcall Q28_DecrementHellforgeWeaponCount(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2QuestDataA4Q3Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA4Q3;
-    uint32_t nItemCode = D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pQuestArgs->pTarget);
+    uint32_t nItemCode = D2Common::ITEMS::Items::GetItemsTxtCode(pQuestArgs->pTarget);
     /* Horadric Malus 0x20686668 = " hfh" */ if (nItemCode != 0x20686668) {
       return;
     }
@@ -806,7 +806,7 @@ void __fastcall Q28_TimerCallback_DropForgeRunes(D2QuestDataStrc * pQuestData, D
               break;
           }
 
-          pUnit->dwDropItemCode = pRuneTable[D2Common::Seed::UNIT_GetModuloFromSeed(GetQuestControlSeed(pQuestData->pGame), 11)];
+          pUnit->dwDropItemCode = pRuneTable[D2Common::Seed::UnitGetModuloFromSeed(GetQuestControlSeed(pQuestData->pGame), 11)];
           ITEMS::Items::Drop::ITEM_RewardItemToDrop(pQuestData->pGame, pUnit, QUALITY_NORMAL, &nItemLevel, nullptr, -1, 0);
         }
       } else {

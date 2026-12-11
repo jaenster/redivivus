@@ -50,7 +50,7 @@
       "dh": "772f095d"
     },
     {
-      "name": "TXT_Belts_GetLine",
+      "name": "BeltsGetLine",
       "address": "00660c70",
       "lines": [
         {
@@ -60,7 +60,7 @@
       ],
       "namespace": "D2Common::DATATBLS::BeltsTbls",
       "calledFunctions": [
-        "TXT_Belts_GetLine",
+        "BeltsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

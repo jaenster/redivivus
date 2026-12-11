@@ -24,59 +24,59 @@ typedef uint32_t eD2UnitStat;
 namespace D2Common::DATATBLS::ItemStats {
 
 // Function declarations
-__attribute__((noinline)) inline struct D2ItemStatCostTxt * __fastcall TXT_ItemStatCost_GetLine(eD2UnitStat eUnitStat);
+__attribute__((noinline)) inline struct D2ItemStatCostTxt * __fastcall ItemStatCostGetLine(eD2UnitStat eUnitStat);
 void __stdcall SetState(struct D2UnitStrc * pUnit, eD2States eState, int32_t bSet);
 // No register arguments: ECX is loaded from pUnit [EBP+8] at 00639df3 before any use (1.14d asm).
-BOOL __stdcall UNIT_GetUnitState(struct D2UnitStrc * pUnit, eD2States eState);
+BOOL __stdcall StatsGetState(struct D2UnitStrc * pUnit, eD2States eState);
 void __stdcall D2StatesTogglegfx(struct D2UnitStrc * pUnit, int32_t nStateId, int32_t bSet);
-void __stdcall STATES_ClearGfxFlags(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasAnyGfxFlag(struct D2UnitStrc * pUnit);
-int * __stdcall STATES_AssertGetGfxFlags(struct D2UnitStrc * pUnit);
-// Splits a unit's active state bitmask into server-side and GFX-side halves based on context. Uses pSingleStateDataTbl[0xd] (player) or [0xe] (non-player) when nParam==0, and [0xf] when nParam!=0, masking the state flags array so only context-relevant states remain in the server copy while visual-only states are ORed into the GFX flags. Calls ROOM_LinkUnitToUpdateList after filtering (unless non-player with nParam==0).
-void __stdcall STATES_FilterStatesByContext(struct D2UnitStrc * pUnit, int32_t bIsBoss);
-int * __stdcall thunk_UNIT_GetStateList_StateFlags(struct D2UnitStrc * pUnit);
-uint32_t __stdcall ITEMSTATS_CheckStateFlagArray1(eD2States eState);
-BOOL __stdcall STATES_HasAuraFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasPgsvFlagState(struct D2UnitStrc * pUnit);
-void __stdcall STATES_MovePgsvToGfx(struct D2UnitStrc * pUnit);
-int __stdcall STATES_HasHideFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasActiveFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasRemHitFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasDamBlueFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasDamRedFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasAttBlueFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasAttRedFlagState(struct D2UnitStrc * pUnit);
+void __stdcall StatesClearGfxFlags(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasAnyGfxFlag(struct D2UnitStrc * pUnit);
+int * __stdcall StatesAssertGetGfxFlags(struct D2UnitStrc * pUnit);
+// Splits a unit's active state bitmask into server-side and GFX-side halves based on context. Uses pSingleStateDataTbl[0xd] (player) or [0xe] (non-player) when nParam==0, and [0xf] when nParam!=0, masking the state flags array so only context-relevant states remain in the server copy while visual-only states are ORed into the GFX flags. Calls RoomLinkUnitToUpdateList after filtering (unless non-player with nParam==0).
+void __stdcall StatesFilterStatesByContext(struct D2UnitStrc * pUnit, int32_t bIsBoss);
+int * __stdcall UnitGetStateListStateFlagsThunk(struct D2UnitStrc * pUnit);
+uint32_t __stdcall CheckStateFlagArray1(eD2States eState);
+BOOL __stdcall StatesHasAuraFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasPgsvFlagState(struct D2UnitStrc * pUnit);
+void __stdcall StatesMovePgsvToGfx(struct D2UnitStrc * pUnit);
+int __stdcall StatesHasHideFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasActiveFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasRemHitFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasDamBlueFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasDamRedFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasAttBlueFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasAttRedFlagState(struct D2UnitStrc * pUnit);
 // Returns (pUnit->eUnitFlagsEx >> 3) & 1, the UNITFLAGEX_ISSHAPESHIFTED bit; 0 for a NULL unit. Evidence: 0063a40e MOV EAX,[EAX+0xc8]; SHR 3; AND 1.
-BOOL __stdcall UNITS_IsShapeshifted(struct D2UnitStrc * pUnit);
-uint32_t __stdcall ITEMSTATS_CheckStateFlagArray11(eD2States eState);
-uint32_t __stdcall ITEMSTATS_CheckStateFlagArray12(uint32_t nStateId);
-uint32_t __stdcall STATES_DoesStateStayOnDeath(struct D2UnitStrc * pUnit, int nStateId);
-BOOL __stdcall STATES_HasArmBlueFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasRfBlueFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasRcBlueFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasRlBlueFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasRpBlueFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasArmRedFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasRfRedFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasRcRedFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasRlRedFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasRpRedFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasExpFlagState(struct D2UnitStrc * pUnit);
-uint32_t __stdcall ITEMSTATS_CheckStateFlagArray30(uint32_t nStateId);
-BOOL __stdcall STATES_HasShatterFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasLifeFlagState(struct D2UnitStrc * pUnit);
-int __stdcall STATES_HasUdeadFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasGreenFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall ITEMSTATS_CheckUnitHasStateFlagIndex(struct D2UnitStrc * pUnit, uint32_t nFlagArrayIdx);
+BOOL __stdcall UnitsIsShapeshifted(struct D2UnitStrc * pUnit);
+uint32_t __stdcall CheckStateFlagArray11(eD2States eState);
+uint32_t __stdcall CheckStateFlagArray12(uint32_t nStateId);
+uint32_t __stdcall StatesDoesStateStayOnDeath(struct D2UnitStrc * pUnit, int nStateId);
+BOOL __stdcall StatesHasArmBlueFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasRfBlueFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasRcBlueFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasRlBlueFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasRpBlueFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasArmRedFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasRfRedFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasRcRedFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasRlRedFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasRpRedFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasExpFlagState(struct D2UnitStrc * pUnit);
+uint32_t __stdcall CheckStateFlagArray30(uint32_t nStateId);
+BOOL __stdcall StatesHasShatterFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasLifeFlagState(struct D2UnitStrc * pUnit);
+int __stdcall StatesHasUdeadFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasGreenFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall CheckUnitHasStateFlagIndex(struct D2UnitStrc * pUnit, uint32_t nFlagArrayIdx);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 uint32_t __stdcall GetStateGfxFlag(struct D2UnitStrc * pUnit, eD2States eState);
-void __stdcall STATES_MoveToGfxFlags(struct D2UnitStrc * pUnit, uint32_t * pMaskWords);
-uint32_t __stdcall ITEMSTATS_CheckStateFlagArray4(eD2States eState);
-uint32_t __stdcall ITEMSTATS_CheckStateFlagArray2(eD2States eState);
-BOOL __fastcall STATES_HasRestrictFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall STATES_HasBlueFlagState(struct D2UnitStrc * pUnit);
-uint32_t __stdcall ITEMSTATS_CheckStateFlagArray31(uint32_t nStateId);
+void __stdcall StatesMoveToGfxFlags(struct D2UnitStrc * pUnit, uint32_t * pMaskWords);
+uint32_t __stdcall CheckStateFlagArray4(eD2States eState);
+uint32_t __stdcall CheckStateFlagArray2(eD2States eState);
+BOOL __fastcall StatesHasRestrictFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasBlueFlagState(struct D2UnitStrc * pUnit);
+uint32_t __stdcall CheckStateFlagArray31(uint32_t nStateId);
 #endif // D2_MODULE_D2Common
 // 1 internal function (defined in .cpp)
 

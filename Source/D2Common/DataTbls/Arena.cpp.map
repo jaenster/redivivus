@@ -4,7 +4,7 @@
   "file": "Source/D2Common/DataTbls/Arena.cpp",
   "functions": [
     {
-      "name": "TXT_LoadArenaTxt",
+      "name": "LoadArenaTxt",
       "address": "006649b0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ArenaTbls",
       "calledFunctions": [
-        "TXT_LoadArenaTxt",
+        "LoadArenaTxt",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -74,7 +74,7 @@
       "dh": "ed941d60"
     },
     {
-      "name": "TXT_BuildCharTemplateLevelIndex",
+      "name": "sBuildCharTemplateLevelIndex",
       "address": "00664b10",
       "lines": [
         {
@@ -84,7 +84,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ArenaTbls",
       "calledFunctions": [
-        "TXT_BuildCharTemplateLevelIndex",
+        "sBuildCharTemplateLevelIndex",
         "memset",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -108,7 +108,7 @@
       ]
     },
     {
-      "name": "TXT_LoadCharTemplateTxt",
+      "name": "LoadCharTemplateTxt",
       "address": "00664b80",
       "lines": [
         {
@@ -118,9 +118,9 @@
       ],
       "namespace": "D2Common::DATATBLS::ArenaTbls",
       "calledFunctions": [
-        "TXT_LoadCharTemplateTxt",
+        "LoadCharTemplateTxt",
         "CompileTxt",
-        "TXT_BuildCharTemplateLevelIndex"
+        "sBuildCharTemplateLevelIndex"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -151,7 +151,7 @@
       "dh": "365611e4"
     },
     {
-      "name": "TXT_CharTemplate_GetLine",
+      "name": "CharTemplateGetLine",
       "address": "00665770",
       "lines": [
         {
@@ -161,7 +161,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ArenaTbls",
       "calledFunctions": [
-        "TXT_CharTemplate_GetLine",
+        "CharTemplateGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

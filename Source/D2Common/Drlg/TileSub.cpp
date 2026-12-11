@@ -20,7 +20,7 @@
 
 namespace D2Common::Drlg::TileSub {
 
-static void __stdcall DRLGOUTDOOR_ApplySubstitutionGroup(D2UnkOutdoorStrc * pUnkOutdoor, D2LvlSubTxt * pLvlSub) {
+static void __stdcall sApplySubstitutionGroup(D2UnkOutdoorStrc * pUnkOutdoor, D2LvlSubTxt * pLvlSub) {
     D2DrlgFileStrc* pFile = pLvlSub->pDrlgFile;
     D2DrlgLevelStrc* pLevel = pUnkOutdoor->pLevel;
     int nModulo = pFile->nSubstGroups;
@@ -32,10 +32,10 @@ static void __stdcall DRLGOUTDOOR_ApplySubstitutionGroup(D2UnkOutdoorStrc * pUnk
       pUnkOutdoor->nPrevBorderPresetId = 0x3e;
     }
     if (!pLvlSub->BordType) {
-      nRandStartGroup = Seed::RANDOM_RandomNumberSelector(&pLevel->sSeed, nModulo);
+      nRandStartGroup = Seed::RandomRandomNumberSelector(&pLevel->sSeed, nModulo);
     }
     for (int nGroupIter = 0; nGroupIter < nModulo; nGroupIter++) {
-      if (Outdoors::DRLGOUTDOOR_PlaceRandomBorderSubTiles(pUnkOutdoor, pLvlSub, (int*)(pFile->pSubstGroups + (nRandStartGroup + nGroupIter) % nModulo)) && !pLvlSub->BordType) {
+      if (Outdoors::PlaceRandomBorderSubTiles(pUnkOutdoor, pLvlSub, (int*)(pFile->pSubstGroups + (nRandStartGroup + nGroupIter) % nModulo)) && !pLvlSub->BordType) {
         return;
       }
     }
@@ -43,7 +43,7 @@ static void __stdcall DRLGOUTDOOR_ApplySubstitutionGroup(D2UnkOutdoorStrc * pUnk
 
 // Ensures pLvlSubTxtRecord->pDrlgFile is loaded, then initializes per-layer grids (wall/floor/shadow) from the DS1 tile-type layers. Also applies a per-wall-layer flag mask and validates that substitution groups exist.
 // 1.14d mac: 00163a99
-void __fastcall InitializeDrlgFile(D2PoolManagerStrc * pMemory, D2LvlSubTxt * pLvlSubTxtRecord) {
+void __fastcall InitDrlgFile(D2PoolManagerStrc * pMemory, D2LvlSubTxt * pLvlSubTxtRecord) {
     D2DrlgCoordStrc tDrlgCoord;
     int nGridWidth;
     int nGridHeight;
@@ -65,8 +65,8 @@ void __fastcall InitializeDrlgFile(D2PoolManagerStrc * pMemory, D2LvlSubTxt * pL
     }
 
     for (i = 0; i < pLvlSubTxtRecord->pDrlgFile->nWallLayers; i++) {
-      DrlgGrid::DRLGGRID_InitGridFromTileData(nullptr, &pLvlSubTxtRecord->pWallGrid[i], (eD2GridCellFlags*)pLvlSubTxtRecord->pDrlgFile->pWallLayer[i], &tDrlgCoord, nGridWidth);
-      DrlgGrid::DRLGGRID_InitGridFromTileData(nullptr, &pLvlSubTxtRecord->pTileTypeGrid[i], (eD2GridCellFlags*)pLvlSubTxtRecord->pDrlgFile->pTileTypeLayer[i], &tDrlgCoord, nGridWidth);
+      DrlgGrid::InitGridFromTileData(nullptr, &pLvlSubTxtRecord->pWallGrid[i], (eD2GridCellFlags*)pLvlSubTxtRecord->pDrlgFile->pWallLayer[i], &tDrlgCoord, nGridWidth);
+      DrlgGrid::InitGridFromTileData(nullptr, &pLvlSubTxtRecord->pTileTypeGrid[i], (eD2GridCellFlags*)pLvlSubTxtRecord->pDrlgFile->pTileTypeLayer[i], &tDrlgCoord, nGridWidth);
     }
 
     for (i = 1; i < pLvlSubTxtRecord->pDrlgFile->nWallLayers; i++) {
@@ -74,26 +74,26 @@ void __fastcall InitializeDrlgFile(D2PoolManagerStrc * pMemory, D2LvlSubTxt * pL
     }
 
     if (pLvlSubTxtRecord->pDrlgFile->nFloorLayers) {
-      DrlgGrid::DRLGGRID_InitGridFromTileData(nullptr, &pLvlSubTxtRecord->pFloorGrid, (eD2GridCellFlags*)pLvlSubTxtRecord->pDrlgFile->pFloorLayer[0], &tDrlgCoord, nGridWidth);
+      DrlgGrid::InitGridFromTileData(nullptr, &pLvlSubTxtRecord->pFloorGrid, (eD2GridCellFlags*)pLvlSubTxtRecord->pDrlgFile->pFloorLayer[0], &tDrlgCoord, nGridWidth);
     }
 
     if (pLvlSubTxtRecord->pDrlgFile->pShadowLayer) {
-      DrlgGrid::DRLGGRID_InitGridFromTileData(nullptr, &pLvlSubTxtRecord->pShadowGrid, (eD2GridCellFlags*)pLvlSubTxtRecord->pDrlgFile->pShadowLayer, &tDrlgCoord, nGridWidth);
+      DrlgGrid::InitGridFromTileData(nullptr, &pLvlSubTxtRecord->pShadowGrid, (eD2GridCellFlags*)pLvlSubTxtRecord->pDrlgFile->pShadowLayer, &tDrlgCoord, nGridWidth);
     }
 }
 
 // 1.14d mac: 001631ab
 void __fastcall AddSecondaryBorder(D2UnkOutdoorStrc * pOutdoorCtx) {
     D2LvlSubTxt* pDVar1;
-    D2LvlSubTxt* pLvlSubTxtRecord = DATATBLS::LvlTbls::TXT_LvlSub_GetLineFromSubType(pOutdoorCtx->nLvlSubId);
+    D2LvlSubTxt* pLvlSubTxtRecord = DATATBLS::LvlTbls::LvlSubGetLineFromSubType(pOutdoorCtx->nLvlSubId);
     D2PoolManagerStrc* pMemory = pOutdoorCtx->pLevel->pDrlg->pDS1MemPool;
     if (pLvlSubTxtRecord->Type != pOutdoorCtx->nLvlSubId) {
       return;
     }
 
     do {
-      InitializeDrlgFile(pMemory, pLvlSubTxtRecord);
-      DRLGOUTDOOR_ApplySubstitutionGroup(pOutdoorCtx, pLvlSubTxtRecord);
+      InitDrlgFile(pMemory, pLvlSubTxtRecord);
+      sApplySubstitutionGroup(pOutdoorCtx, pLvlSubTxtRecord);
       pDVar1 = pLvlSubTxtRecord + 1;
       pLvlSubTxtRecord++;
     } while (pDVar1->Type == pOutdoorCtx->nLvlSubId);

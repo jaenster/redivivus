@@ -97,8 +97,8 @@
         "AITHINK_Fn1_Zombie",
         "AI_ChangeModeAndTargetUnit",
         "MONSTERAI_IsMonsterAttacking",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "WalkRandomOffset",
         "AITACTICS_SetPathOverrides",
         "MONSTERAI_CommandRunToUnitDirect"
@@ -144,7 +144,7 @@
         "thunk_GetCurrentLifePercentage",
         "AI_ChangeModeAndTargetUnit",
         "FindTargetAndDistance",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "MONSTERAI_CommandWalkToUnit",
         "AITACTICS_SetPathOverrides",
         "WalkTowardsUnitOffset",
@@ -234,10 +234,10 @@
         "PlanNextAiMove",
         "AITHINK_Fn1_Fallen",
         "EVENT_RemoveUnitTimersByType",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "FindUnitFromTable",
         "GetCollisionDistanceFromXY",
         "FreeAi",
@@ -248,7 +248,7 @@
         "MONSTERAI_IsMonsterAttacking",
         "MONSTERAI_CommandWalkToUnit",
         "GetOwnerUnit",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "CreateMinion",
         "CreateAiCmdAndFill",
         "AI_ChangeModeAndTargetUnit",
@@ -296,7 +296,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "MONSTERAI_FindNearestEvilMonster",
-        "STATSEX_GetAlignment",
+        "StatsGetAlignment",
         "CheckIfMonsterIsDead",
         "GetDistanceBetween"
       ],
@@ -347,7 +347,7 @@
         "MONSTERAI_CommandWalkToUnit",
         "SetCombatStateAndApproachTarget",
         "SERVER_UNIT_CastSkill",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "AI_ChangeModeAndTargetUnit"
       ],
       "usedTypes": [
@@ -430,7 +430,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "AITHINK_Fn1_CorruptRogue",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "MONSTER_InitLevelDifficultyScaling",
         "AITACTICS_SetPathOverrides",
         "MONSTERAI_CommandRunToUnitMinStep",
@@ -480,9 +480,9 @@
         "GetCurrentLifePercentage",
         "MONSTERAI_CommandWalkToUnitPathType13",
         "MONSTERAI_IsMonsterAttacking",
-        "UNIT_GetModuloFromSeed",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat",
+        "UnitGetModuloFromSeed",
+        "StatsGetCurrentStat",
+        "SetUnitStat",
         "AITACTICS_SetPathOverrides",
         "WalkTowardsUnitOffset",
         "SetCombatStateAndApproachTarget",
@@ -611,10 +611,10 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "MONSTERAI_FindFallenForRevival",
-        "TXT_MonStats_GetBaseId",
-        "STATSEX_GetAlignment",
-        "STATES_HasUdeadFlagState",
-        "STATES_HasHideFlagState",
+        "MonStatsGetBaseId",
+        "StatsGetAlignment",
+        "StatesHasUdeadFlagState",
+        "StatesHasHideFlagState",
         "GetDistanceBetween",
         "CheckMonsterType"
       ],
@@ -756,7 +756,7 @@
         "SERVER_UNIT_CastSkill",
         "ScheduleAiThink",
         "thunk_GetCurrentLifePercentage",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "AI_ChangeModeAndTargetUnit",
         "SetCombatStateAndApproachTarget"
       ],
@@ -1110,15 +1110,15 @@
       "calledFunctions": [
         "MONSTERAI_FindMonsterToResurrect",
         "IsAllyOf",
-        "STATSEX_GetAlignment",
-        "STATES_HasUdeadFlagState",
-        "TXT_MonStats_GetLine",
-        "MONSTER_IsMonsterUndead",
+        "StatsGetAlignment",
+        "StatesHasUdeadFlagState",
+        "MonStatsGetLine",
+        "IsMonsterUndead",
         "CheckMonsterType",
         "GetDistanceBetween",
-        "STATES_HasHideFlagState",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_GetMaxLifeFromUnit"
+        "StatesHasHideFlagState",
+        "StatsGetCurrentStat",
+        "GetMaxLifeFromUnit"
       ],
       "usedTypes": [
         "D2AiResurrectScanStrc",
@@ -1213,10 +1213,10 @@
         "ClearCollisionAndResetPath",
         "GetYPos",
         "GetXPos",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "RemoveCollision",
-        "PATH_SetUnitCollisionPattern",
-        "PATH_SetMoveTestCollisionMask",
+        "SetUnitCollisionPattern",
+        "SetMoveTestCollisionMask",
         "RestartAiThink"
       ],
       "usedTypes": [
@@ -1250,14 +1250,14 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "AI_Monster_ShrinkCollisionSize",
-        "PATH_GetUnitCollisionPattern",
+        "GetUnitCollisionPattern",
         "GetYPos",
         "GetXPos",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "SUNIT_RelocateUnit",
-        "AddCollision_Type",
-        "PATH_SetUnitCollisionPattern",
-        "PATH_SetMoveTestCollisionMask",
+        "AddCollisionType",
+        "SetUnitCollisionPattern",
+        "SetMoveTestCollisionMask",
         "RestartAiThink"
       ],
       "usedTypes": [
@@ -1295,8 +1295,8 @@
         "MONSTERAI_FindLowHpTarget",
         "CheckIfMonsterIsDead",
         "GetDistanceBetween",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_GetMaxLifeFromUnit"
+        "StatsGetCurrentStat",
+        "GetMaxLifeFromUnit"
       ],
       "usedTypes": [
         "D2AiLowLifeScanStrc",
@@ -1339,23 +1339,23 @@
         "AITHINK_Fn1_Vulture",
         "AI_Monster_ShrinkCollisionSize",
         "GetDistanceBetween",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "MONSTERAI_CommandWalkToDistance",
         "MONSTERAI_MoveToDistance",
         "RestartAiThink",
         "GetOwnerUnit",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "ClearCollisionAndResetPath",
-        "RNG_GetRandomInRange",
+        "RngGetRandomInRange",
         "ForEach",
         "GetXPos",
         "GetYPos",
         "MONSTERAI_GetDistanceToCoords",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "AITACTICS_SetPathOverrides",
         "MONSTERAI_CommandMoveToPosition",
         "GetUnitSizeX",
-        "GetFreeCoordinates_WithNeighboorRooms",
+        "GetFreeCoordinatesWithNeighboorRooms",
         "AI_ChangeModeAndTargetUnit",
         "SetCombatStateAndApproachTarget"
       ],
@@ -1446,7 +1446,7 @@
       "calledFunctions": [
         "MONSTERAI_IsSpecificMonsterAlive",
         "CheckIfMonsterIsDead",
-        "TXT_MonStats_GetBaseId"
+        "MonStatsGetBaseId"
       ],
       "usedTypes": [
         "D2UnitFindArgStrc",
@@ -1479,13 +1479,13 @@
       "calledFunctions": [
         "AITHINK_Fn1_WillOWisp",
         "GetDistanceBetween",
-        "UNIT_GetModuloFromSeed",
-        "UNITS_GetRoom",
+        "UnitGetModuloFromSeed",
+        "UnitGetRoom",
         "GetXPos",
         "GetYPos",
         "memset",
-        "InitializeUnitFindData",
-        "UNITFINDS_FindCullRange",
+        "InitUnitFindData",
+        "UnitFindCullRange",
         "SetAiArgument",
         "PlanNextAiMove",
         "FreeUnitFindData",
@@ -1500,9 +1500,9 @@
         "CheckForModeZeroDeath",
         "AllocStatList",
         "D2AddStatToStatsListEx",
-        "STATSEX_SetStatListTimeout",
+        "SetStatListTimeout",
         "SetEvent",
-        "STATLIST_AttachStatListToUnit"
+        "AttachStatListToUnit"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -1549,12 +1549,12 @@
         "GetCurrentLifePercentage",
         "MONSTERAI_CommandWalkToUnitPathType13",
         "SetCombatStateAndApproachTarget",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "MONSTERAI_IsMonsterAttacking",
         "WalkTowardsUnitOffset",
         "WalkRandomOffset",
         "PlanNextAiMove",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "SERVER_UNIT_CastSkill",
         "AI_ChangeModeAndTargetUnit"
       ],
@@ -1597,7 +1597,7 @@
       "calledFunctions": [
         "AITHINK_Fn1_ThornHulk",
         "MONSTERAI_CommandWalkToUnitPathType13",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "PlanNextAiMove",
         "SetCombatStateAndApproachTarget",
         "SERVER_UNIT_CastSkill",
@@ -1645,7 +1645,7 @@
         "AITHINK_Fn1_Vampire",
         "FindTargetAndDistance",
         "MONSTERAI_IsMonsterAttacking",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "GetCurrentLifePercentage",
         "MONSTERAI_CommandWalkToUnit",
         "AITACTICS_SetPathOverrides",
@@ -1735,13 +1735,13 @@
         "GetCurrentLifePercentage",
         "AI_ChangeModeAndTargetUnit",
         "RestartAiThink",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat",
+        "StatsGetCurrentStat",
+        "SetUnitStat",
         "MONSTERAI_CommandWalkToUnit",
         "PlanNextAiMove",
         "WalkTowardsUnitOffset",
         "MONSTERAI_IsMonsterAttacking",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "WalkRandomOffset"
       ],
       "usedTypes": [
@@ -1790,7 +1790,7 @@
         "PlanNextAiMove",
         "SetCombatStateAndApproachTarget",
         "WalkTowardsUnitOffset",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "AI_ChangeModeAndTargetUnit"
       ],
       "usedTypes": [
@@ -1833,7 +1833,7 @@
       "calledFunctions": [
         "AITHINK_Fn1_HellMeteor",
         "GetXPos",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "GetYPos",
         "SERVER_UNIT_CastSkill",
         "PlanNextAiMove"
@@ -1878,7 +1878,7 @@
         "AndarielAi_DecideSkillCast",
         "SERVER_UNIT_CastSkill",
         "AI_ChangeModeAndTargetUnit",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "AITACTICS_SetPathOverrides",
         "MONSTERAI_CommandWalkToUnit"
       ],
@@ -1925,7 +1925,7 @@
         "AI_ChangeModeAndTargetUnit",
         "AITACTICS_SetPathOverrides",
         "MONSTERAI_CommandRunAwayFromUnit",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "MONSTERAI_CommandWalkToUnitMinStep",
         "MONSTERAI_CommandRunToUnitMinStep",
         "SERVER_UNIT_CastSkill"
@@ -1973,7 +1973,7 @@
         "PlanNextAiMove",
         "MONSTERAI_CommandWalkToUnitMinStep",
         "SERVER_UNIT_CastSkill",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "AI_ChangeModeAndTargetUnit"
       ],
       "usedTypes": [
@@ -2217,7 +2217,7 @@
         "MONSTERAI_CommandSkillAtPosition",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "MONSTERAI_CanSpawnMonsterAt",
         "SERVER_UNIT_CastSkill"
       ],
@@ -2307,7 +2307,7 @@
         "MONSTERAI_CommandSkillAtPosition",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "MONSTERAI_CanSpawnMonsterAt",
         "SERVER_UNIT_CastSkill"
       ],
@@ -2354,7 +2354,7 @@
         "AI_ChangeModeAndTargetUnit",
         "PlanNextAiMove",
         "SetEvent",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "WalkRandomOffset",
         "MONSTERAI_CommandWalkToUnit"
       ],
@@ -2463,8 +2463,8 @@
         "GetCurrentLifePercentage",
         "AIGENERAL_GetOwnerData",
         "FindUnitFromTable",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetPlayerData",
         "GetQuestState",
@@ -2474,11 +2474,11 @@
         "MONSTERAI_IsMonsterAttacking",
         "GetYPos",
         "GetXPos",
-        "CheckCollision_BlockPlayerMissile",
+        "CheckCollisionBlockPlayerMissile",
         "SetCombatStateAndApproachTarget",
         "MONSTERAI_CommandWalkToUnit",
         "MONSTERAI_CommandRunToUnitDirect",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "PlanNextAiMove",
         "AI_ChangeModeAndTargetUnit"
       ],
@@ -2528,10 +2528,10 @@
       "calledFunctions": [
         "AI_ZakarumPriest_FindWoundedAllyCallback",
         "IsAllyOf",
-        "STATSEX_GetAlignment",
+        "StatsGetAlignment",
         "CheckIfMonsterIsDead",
-        "TXT_MonStats_GetBaseId",
-        "ValidateClassId",
+        "MonStatsGetBaseId",
+        "CheckClassId",
         "GetDistanceBetween",
         "GetCurrentLifePercentage"
       ],
@@ -2583,7 +2583,7 @@
         "AI_ChangeModeAndTargetUnit",
         "ForEach",
         "CollisionWithWall",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "SetCombatStateAndApproachTarget",
         "PlanNextAiMove"
       ],
@@ -2630,7 +2630,7 @@
         "CheckForModeZeroDeath",
         "UNITS_CheckIfCanAttackTarget",
         "GetDistanceBetween",
-        "STATSEX_GetCurrentStat"
+        "StatsGetCurrentStat"
       ],
       "usedTypes": [
         "D2AiMephistoScanStrc",
@@ -2717,7 +2717,7 @@
         "SetCombatStateAndApproachTarget",
         "PlanNextAiMove",
         "WalkTowardsUnitOffset",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "AI_ChangeModeAndTargetUnit",
         "SERVER_UNIT_CastSkill",
         "WalkRandomOffsetAroundUnit",
@@ -2808,8 +2808,8 @@
         "AI_BAAL_FindRandomTargetPlayer",
         "GetXPos",
         "GetYPos",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "CheckForModeZeroDeath",
         "GetCollisionDistanceFromXY",
         "GetInstructionPointer",
@@ -2930,10 +2930,10 @@
         "AI_Monster_ShrinkCollisionSize",
         "GetYPos",
         "GetXPos",
-        "UNITS_GetRoom",
-        "CheckCollision_BlockPlayerMissile",
+        "UnitGetRoom",
+        "CheckCollisionBlockPlayerMissile",
         "PlanNextAiMove",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "MONSTERAI_CommandWalkToUnitMinStep",
         "SetCombatStateAndApproachTarget",
         "AI_ChangeModeAndTargetUnit"
@@ -2981,7 +2981,7 @@
         "Q13_AICallback_Summoner",
         "AI_Fn1_Summoner",
         "WalkTowardsUnitOffset",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetXPos",
         "GetYPos",
         "SERVER_UNIT_CastSkill",
@@ -3032,7 +3032,7 @@
         "GetYPos",
         "Q26_NotifyIzualKilledToPlayers",
         "PlanNextAiMove",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "SERVER_UNIT_CastSkill",
         "AI_ChangeModeAndTargetUnit",
         "MONSTERAI_CommandWalkToDistance",
@@ -3078,11 +3078,11 @@
         "AI_Fn1_UberIzual",
         "GetXPos",
         "GetYPos",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "SERVER_UNIT_CastSkill",
         "TestCollisionWithUnit",
         "PlanNextAiMove",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "AI_ChangeModeAndTargetUnit",
         "MONSTERAI_CommandWalkToDistance",
         "MONSTERAI_CommandWalkToUnit"
@@ -3130,7 +3130,7 @@
         "GetTargetEx",
         "SERVER_UNIT_CastSkill",
         "RestartAiThink",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "AI_ChangeModeAndTargetUnit",
         "PlanNextAiMove"
       ],
@@ -3174,7 +3174,7 @@
         "AI_Fn1_TentacleHead",
         "SERVER_UNIT_CastSkill",
         "RestartAiThink",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "FindTargetAndDistance",
         "PlanNextAiMove",
         "AI_ChangeModeAndTargetUnit"
@@ -3306,7 +3306,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "FetishShamanAi_ClearInfernoState",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "SetState",
         "AttachCorrectAiFunctionToMonster",
         "PlanNextAiMove"
@@ -3345,11 +3345,11 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "AI_FetishShaman_FindFetishCallback",
-        "STATES_HasUdeadFlagState",
+        "StatesHasUdeadFlagState",
         "GetOwnerUnit",
-        "TXT_MonStats_GetBaseId",
-        "ValidateClassId",
-        "STATSEX_GetAlignment",
+        "MonStatsGetBaseId",
+        "CheckClassId",
+        "StatsGetAlignment",
         "CheckMonsterType",
         "GetDistanceBetween"
       ],
@@ -3394,7 +3394,7 @@
         "AI_Fn1_FetishShaman",
         "GetSkillByIdAndOwner",
         "GetSkillLevel",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "CreateMinion",
         "SERVER_UNIT_CastSkill",
         "SetState",
@@ -3450,9 +3450,9 @@
         "GetXPosFromDynamicPathUnit",
         "MONSTERAI_CommandMoveToPosition",
         "RestartAiThink",
-        "MONSTER_GetSpawnParameters",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "GetSpawnParameters",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
         "SpawnMonsterAtRoomPos"
       ],
       "usedTypes": [
@@ -3497,10 +3497,10 @@
         "GetYPos",
         "GetXPos",
         "GetDirectionToCoords",
-        "MONSTERS_GetGfxOffsetTable2",
-        "MONSTERS_GetCompositeDimensions",
+        "GetGfxOffsetTable2",
+        "GetCompositeDimensions",
         "CheckMonStatId",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "MONSTERAI_CanSpawnMonsterAt",
         "SERVER_UNIT_CastSkill",
         "__security_check_cookie"
@@ -3547,9 +3547,9 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "AI_Fn1_VileMother",
-        "MONSTERTBLS_GetUpgradeDataByMonStatsId",
-        "MONSTER_GetMonsterClassByDifficulty",
-        "STATSEX_GetAlignment",
+        "GetUpgradeDataByMonStatsId",
+        "GetMonsterClassByDifficulty",
+        "StatsGetAlignment",
         "ForEach",
         "AI_Monster_CastDirectionalSkillAtTarget",
         "AI_ChangeModeAndTargetUnit",
@@ -3643,8 +3643,8 @@
         "PlanNextAiMove",
         "GetOwnerUnit",
         "MONSTERAI_CommandWalkToUnit",
-        "UNIT_GetModuloFromSeed",
-        "UNIT_GetUnitState",
+        "UnitGetModuloFromSeed",
+        "StatsGetState",
         "AI_ChangeModeAndTargetUnit",
         "SetCombatStateAndApproachTarget",
         "SERVER_UNIT_CastSkill"
@@ -3688,9 +3688,9 @@
       "calledFunctions": [
         "MONSTERAI_FindCorpseForRaising",
         "CheckIfMonsterIsDead",
-        "STATES_HasUdeadFlagState",
-        "STATSEX_GetAlignment",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset",
+        "StatesHasUdeadFlagState",
+        "StatsGetAlignment",
+        "MonStatsMonStats2GetFlagsByBitOffset",
         "GetDistanceBetween"
       ],
       "usedTypes": [
@@ -3740,7 +3740,7 @@
         "SERVER_UNIT_CastSkill",
         "AI_ChangeModeAndTargetUnit",
         "ForEach",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "MONSTERAI_CommandWalkToUnit"
       ],
       "usedTypes": [
@@ -3821,8 +3821,8 @@
       "calledFunctions": [
         "AI_Fn1_AbyssKnight",
         "GetCurrentLifePercentage",
-        "UNIT_GetUnitState",
-        "UNIT_GetModuloFromSeed",
+        "StatsGetState",
+        "UnitGetModuloFromSeed",
         "SERVER_UNIT_CastSkill",
         "AI_ChangeModeAndTargetUnit",
         "PlanNextAiMove",
@@ -3869,10 +3869,10 @@
       "calledFunctions": [
         "AI_OblivionKnight_ScanCallback",
         "CheckIfMonsterIsDead",
-        "TXT_MonStats_GetBaseId",
+        "MonStatsGetBaseId",
         "GetDistanceBetween",
         "IsAllyOf",
-        "STATSEX_GetAlignment",
+        "StatsGetAlignment",
         "GetCurrentLifePercentage"
       ],
       "usedTypes": [
@@ -3915,14 +3915,14 @@
       "calledFunctions": [
         "AI_Fn1_OblivionKnight",
         "ForEach",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "GetDistanceBetween",
         "MONSTERAI_CommandWalkToUnit",
         "AITACTICS_SetPathOverrides",
         "WalkTowardsUnitOffset",
         "SERVER_UNIT_CastSkill",
         "FindTargetAndDistance",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "WalkRandomOffsetAroundUnit",
         "PlanNextAiMove",
         "SetCombatStateAndApproachTarget"
@@ -4011,9 +4011,9 @@
       "calledFunctions": [
         "AI_Fn1_EvilHole",
         "PlanNextAiMove",
-        "MONSTER_GetSpawnParameters",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "GetSpawnParameters",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
         "SpawnMonsterAtRoomPos",
         "SetState",
         "SetOverlay",
@@ -4098,8 +4098,8 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "AI_GetMonsterRegionBehaviorType",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "ReturnMonsterRegionEntryForLevel",
         "SEED_RollRange"
       ],

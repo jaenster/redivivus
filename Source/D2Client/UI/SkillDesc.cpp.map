@@ -162,7 +162,7 @@
       "calledFunctions": [
         "ApplyPassiveFireMasteryDamage",
         "GetPlayerUnit_UI",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "D2ApplyPercent"
       ],
       "usedTypes": [
@@ -199,7 +199,7 @@
       "calledFunctions": [
         "ApplyPassiveLightningMasteryDamage",
         "GetPlayerUnit_UI",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "D2ApplyPercent"
       ],
       "usedTypes": [
@@ -286,10 +286,10 @@
       "calledFunctions": [
         "SKILLDESC_GetAuraBonusDamage",
         "GetPlayerUnit_UI",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
-        "TXT_Skills_GetSkillRange"
+        "GetBaseStatValue",
+        "SkillsGetSkillRange"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -313,13 +313,13 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_AccumulateAuraBonusDmg",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "GetSkillDescription",
-        "SERVER_MinDamage",
-        "SERVER_MaxDamage",
-        "SKILLS_EvalDescCalcBytecode",
+        "MinDamage",
+        "MaxDamage",
+        "EvalDescCalcBytecode",
         "SKILLDESC_ElemTypeToColorIndex"
       ],
       "usedTypes": [
@@ -364,9 +364,9 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_CalcSkillElemDamage",
-        "SKILLS_GetElementalLength",
-        "SERVER_MinDamage",
-        "SERVER_MaxDamage"
+        "GetElementalLength",
+        "MinDamage",
+        "MaxDamage"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -1432,17 +1432,17 @@
         "SKILLDESC_CalcWeaponDamageRange",
         "GetSkillsTxt",
         "GetEquipedWeapon",
-        "STATSEX_GetCurrentStat",
-        "TXT_Items_GetLine",
-        "INVENTORY_GetWeaponHandedness",
-        "STATLIST_GetStatForDamageCalc",
-        "SKILLS_GetItemBonusDamage",
+        "StatsGetCurrentStat",
+        "ItemsGetLine",
+        "GetWeaponHandedness",
+        "GetStatForDamageCalc",
+        "GetItemBonusDamage",
         "SKILLDESC_GetAuraBonusDamage",
-        "ITEM_GetItemsTxt_wStrBonus",
-        "ITEM_GetItemsTxt_wDexBonus",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "STATES_HasDamBlueFlagState",
-        "STATES_HasDamRedFlagState"
+        "GetItemsTxtStrBonus",
+        "GetItemsTxtDexBonus",
+        "UnitGetStatValueUnchecked",
+        "StatesHasDamBlueFlagState",
+        "StatesHasDamRedFlagState"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1509,12 +1509,12 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_CalcElemDamageRange",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "_alldiv",
         "GetSkillsTxt",
         "SKILLDESC_AccumulateAuraBonusDmg",
-        "STATES_HasDamBlueFlagState",
-        "STATES_HasDamRedFlagState"
+        "StatesHasDamBlueFlagState",
+        "StatesHasDamRedFlagState"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1559,7 +1559,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "AdjustDamageByType",
-        "STATSEX_GetCurrentStat"
+        "StatsGetCurrentStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1601,13 +1601,13 @@
         "GetSkillsTxt",
         "GetAttackRate",
         "GetEquipedWeapon",
-        "ITEM_GetItemData_wType",
-        "SKILLS_GetItemBonusDamage",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "SKILLS_CalcToHit",
-        "STATSEX_GetCurrentStat",
-        "STATES_HasAttBlueFlagState",
-        "STATES_HasAttRedFlagState"
+        "GetItemDataType",
+        "GetItemBonusDamage",
+        "UnitGetStatValueUnchecked",
+        "CalcToHit",
+        "StatsGetCurrentStat",
+        "StatesHasAttBlueFlagState",
+        "StatesHasAttRedFlagState"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1775,14 +1775,14 @@
         "SKILLDESC_CalcCompareAttackRate",
         "GetEquipedWeapon",
         "GetAttackRate",
-        "SEVER_ITEM_GetOwner",
-        "STATLIST_SetItemStatActive",
-        "STATLIST_RemoveFromOwnerAndRecalc",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "SKILLS_CalcToHit",
-        "STATSEX_GetCurrentStat",
-        "STATES_HasAttBlueFlagState",
-        "STATES_HasAttRedFlagState"
+        "SeverItemGetOwner",
+        "SetItemStatActive",
+        "RemoveFromOwnerAndRecalc",
+        "UnitGetStatValueUnchecked",
+        "CalcToHit",
+        "StatsGetCurrentStat",
+        "StatesHasAttBlueFlagState",
+        "StatesHasAttRedFlagState"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1842,13 +1842,13 @@
         "GetSkillsTxt",
         "GetAttackRate",
         "GetEquipedWeapon",
-        "ITEM_GetItemData_wType",
-        "UNIT_GetUnitState",
-        "SKILLS_GetItemBonusDamage",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "SKILLS_CalcToHit",
-        "STATES_HasAttBlueFlagState",
-        "STATES_HasAttRedFlagState"
+        "GetItemDataType",
+        "StatsGetState",
+        "GetItemBonusDamage",
+        "UnitGetStatValueUnchecked",
+        "CalcToHit",
+        "StatesHasAttBlueFlagState",
+        "StatesHasAttRedFlagState"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1901,11 +1901,11 @@
         "CanDualWield",
         "GetEquipedWeapon",
         "GetBodyLocation",
-        "INVENTORY_GetItemByGridOffset",
-        "ITEMS_IsA",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled",
-        "SEVER_ITEM_GetOwner",
-        "STATLIST_SetItemStatActive"
+        "GetItemByGridOffset",
+        "ITEMSIsA",
+        "CheckIfItemIsNotBrokenAndNotDisabled",
+        "SeverItemGetOwner",
+        "SetItemStatActive"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1936,10 +1936,10 @@
         "CanDualWield",
         "GetEquipedWeapon",
         "GetBodyLocation",
-        "INVENTORY_GetItemByGridOffset",
-        "ITEMS_IsA",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled",
-        "STATLIST_SetItemStatActive"
+        "GetItemByGridOffset",
+        "ITEMSIsA",
+        "CheckIfItemIsNotBrokenAndNotDisabled",
+        "SetItemStatActive"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1968,11 +1968,11 @@
       "calledFunctions": [
         "SKILLDESC_CalcDualWieldDamage",
         "CanDualWield",
-        "INVENTORY_GetItemByGridOffset",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled",
-        "ITEMS_IsA",
+        "GetItemByGridOffset",
+        "CheckIfItemIsNotBrokenAndNotDisabled",
+        "ITEMSIsA",
         "GetEquipedWeapon",
-        "STATLIST_SetItemStatActive",
+        "SetItemStatActive",
         "SKILLDESC_GetPrimaryWeapon",
         "SKILLDESC_GetSecondaryWeapon"
       ],
@@ -2603,10 +2603,10 @@
         "SKILLDESC_DrawSkillDmgElemental",
         "SKILLDESC_DrawElemDamageWithRange",
         "SKILLDESC_ElemTypeToColorIndex",
-        "SKILL_CalcMinDamage",
-        "SKILL_CalcMaxDamage",
-        "SERVER_MinDamage",
-        "SERVER_MaxDamage",
+        "CalcMinDamage",
+        "CalcMaxDamage",
+        "MinDamage",
+        "MaxDamage",
         "AdjustDamageByType",
         "SKILLDESC_DrawDamageNumbers",
         "CONTAINER_InitializeBuffer",
@@ -2667,14 +2667,14 @@
         "SKILLDESC_DrawSkillDmgWithElem",
         "GetSkillDescription",
         "GetSkillId",
-        "SKILLS_EvalDescCalcBytecode",
+        "EvalDescCalcBytecode",
         "SKILLDESC_CalcWeaponDamageRange",
         "SKILLDESC_CalcElemDamageRange",
         "D2ApplyPercent",
-        "SKILL_CalcMinDamage",
-        "SKILL_CalcMaxDamage",
-        "SERVER_MinDamage",
-        "SERVER_MaxDamage",
+        "CalcMinDamage",
+        "CalcMaxDamage",
+        "MinDamage",
+        "MaxDamage",
         "SKILLDESC_DrawDamageNumbers"
       ],
       "usedTypes": [
@@ -2734,7 +2734,7 @@
         "GetSkillDescription",
         "CanDualWield",
         "GetSkillId",
-        "SKILLS_EvalDescCalcBytecode",
+        "EvalDescCalcBytecode",
         "SKILLDESC_DrawSkillDmgPhysical",
         "SKILLDESC_DrawSkillDmgWithElem"
       ],
@@ -2794,7 +2794,7 @@
         "GetSkillDescription",
         "CanDualWield",
         "GetSkillId",
-        "SKILLS_EvalDescCalcBytecode",
+        "EvalDescCalcBytecode",
         "SKILLDESC_DrawSkillDmgPhysical",
         "SKILLDESC_DrawSkillDmgWithElem"
       ],
@@ -2854,7 +2854,7 @@
         "GetSkillDescription",
         "CanDualWield",
         "GetSkillId",
-        "SKILLS_EvalDescCalcBytecode",
+        "EvalDescCalcBytecode",
         "SKILLDESC_DrawSkillDmgPhysical",
         "SKILLDESC_DrawDamageWithRange",
         "SKILLDESC_DrawDamageNumbers"
@@ -2912,7 +2912,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_DrawSkillDmgBasic",
-        "STATLIST_UnitGetStatValueUnchecked",
+        "UnitGetStatValueUnchecked",
         "SKILLDESC_DrawDamageNumbers"
       ],
       "usedTypes": [
@@ -2966,16 +2966,16 @@
       "calledFunctions": [
         "SKILLDESC_CalcAuraDamageRange",
         "GetEquipedWeapon",
-        "ITEM_GetTxtItemTypes_throwable",
-        "ITEMS_IsA",
-        "ITEM_GetItemsTxt_wStrBonus",
-        "STATSEX_GetCurrentStat",
-        "ITEM_GetItemsTxt_wDexBonus",
-        "UNIT_GetUnitState",
-        "SKILLS_GetItemBonusDamage",
+        "GetTxtItemTypesThrowable",
+        "ITEMSIsA",
+        "GetItemsTxtStrBonus",
+        "StatsGetCurrentStat",
+        "GetItemsTxtDexBonus",
+        "StatsGetState",
+        "GetItemBonusDamage",
         "D2ApplyPercent",
         "SKILLDESC_CalcElemDamageRange",
-        "ITEM_GetItemsTxt_wMissileType",
+        "GetItemsTxtMissileType",
         "GetMinDamage",
         "GetMinElemDamage",
         "GetMaxDamage",
@@ -3044,12 +3044,12 @@
       "calledFunctions": [
         "SKILLDESC_DrawSkillDmgAura",
         "GetEquipedWeapon",
-        "ITEM_GetTxtItemTypes_throwable",
-        "ITEM_GetItemsTxt_wStrBonus",
-        "STATSEX_GetCurrentStat",
-        "ITEM_GetItemsTxt_wDexBonus",
-        "UNIT_GetUnitState",
-        "SKILLS_GetItemBonusDamage",
+        "GetTxtItemTypesThrowable",
+        "GetItemsTxtStrBonus",
+        "StatsGetCurrentStat",
+        "GetItemsTxtDexBonus",
+        "StatsGetState",
+        "GetItemBonusDamage",
         "D2ApplyPercent",
         "AdjustDamageByType",
         "SKILLDESC_CalcSkillElemDamage",
@@ -3279,11 +3279,11 @@
         "SKILLDESC_DrawSkillDmgElem2H",
         "SKILLDESC_ElemTypeToColorIndex",
         "SKILLDESC_DrawElemDamageWithRange",
-        "SKILL_CalcMinDamage",
-        "SKILL_CalcMaxDamage",
-        "SKILLS_GetElementalLength",
-        "SERVER_MinDamage",
-        "SERVER_MaxDamage",
+        "CalcMinDamage",
+        "CalcMaxDamage",
+        "GetElementalLength",
+        "MinDamage",
+        "MaxDamage",
         "SKILLDESC_DrawDamageNumbers"
       ],
       "usedTypes": [
@@ -3338,12 +3338,12 @@
       "calledFunctions": [
         "SKILLDESC_DrawSkillDmgElem2HAlt",
         "SKILLDESC_ElemTypeToColorIndex",
-        "SKILL_CalcMinDamage",
-        "SKILL_CalcMaxDamage",
+        "CalcMinDamage",
+        "CalcMaxDamage",
         "SKILLDESC_DrawElemDamageWithRange",
-        "SKILLS_GetElementalLength",
-        "SERVER_MinDamage",
-        "SERVER_MaxDamage",
+        "GetElementalLength",
+        "MinDamage",
+        "MaxDamage",
         "SKILLDESC_DrawDamageNumbers"
       ],
       "usedTypes": [
@@ -3511,11 +3511,11 @@
       "calledFunctions": [
         "SKILLDESC_DrawSkillDmgPoisonRange",
         "GetSkillDescription",
-        "SERVER_MinDamage",
-        "SERVER_MaxDamage",
+        "MinDamage",
+        "MaxDamage",
         "SKILLDESC_ElemTypeToColorIndex",
         "GetSkillId",
-        "SKILLS_EvalDescCalcBytecode",
+        "EvalDescCalcBytecode",
         "SKILLDESC_DrawDamageNumbers"
       ],
       "usedTypes": [
@@ -3571,8 +3571,8 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_DrawSkillDmgBow",
-        "SERVER_MinDamage",
-        "SERVER_MaxDamage",
+        "MinDamage",
+        "MaxDamage",
         "SKILLDESC_ElemTypeToColorIndex",
         "SKILLDESC_DrawElemDamageWithRange",
         "SKILLDESC_DrawDamageNumbers"
@@ -3628,19 +3628,19 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_DrawSkillDmgThrow",
-        "INVENTORY_GetEquippedShield",
-        "TXT_Items_GetLine",
+        "GetEquippedShield",
+        "ItemsGetLine",
         "GetSkillByIdAndOwner",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "GetSkillLevel",
-        "SKILL_CalcMinDamage",
-        "SKILL_CalcMaxDamage",
-        "MISSILE_GetBoltSpeed",
-        "ITEM_GetItemsTxt_wStrBonus",
-        "STATSEX_GetCurrentStat",
-        "ITEM_GetItemsTxt_wDexBonus",
-        "STATES_HasDamBlueFlagState",
-        "STATES_HasDamRedFlagState",
+        "CalcMinDamage",
+        "CalcMaxDamage",
+        "MissileGetBoltSpeed",
+        "GetItemsTxtStrBonus",
+        "StatsGetCurrentStat",
+        "GetItemsTxtDexBonus",
+        "StatesHasDamBlueFlagState",
+        "StatesHasDamRedFlagState",
         "SKILLDESC_DrawDamageNumbers"
       ],
       "usedTypes": [
@@ -3699,8 +3699,8 @@
         "SKILLDESC_ElemTypeToColorIndex",
         "SKILLDESC_DrawElemDamageWithRange",
         "GetWeaponBySkill",
-        "INVENTORY_GetWeaponHandedness",
-        "STATSEX_GetCurrentStat",
+        "GetWeaponHandedness",
+        "StatsGetCurrentStat",
         "D2GetSkillCalc",
         "D2ApplyPercent",
         "SKILLDESC_DrawDamageNumbers"
@@ -3759,8 +3759,8 @@
         "SKILLDESC_DrawSkillDmgFist",
         "CLIENT_CheckExpansion",
         "SKILLDESC_CalcSkillElemDamage",
-        "STATSEX_GetCurrentStat",
-        "SKILL_GetConcentrationDamageBonus",
+        "StatsGetCurrentStat",
+        "GetConcentrationDamageBonus",
         "SKILLDESC_DrawDamageNumbers"
       ],
       "usedTypes": [
@@ -3869,11 +3869,11 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_DrawSkillDmgConversion",
-        "SKILL_CalcMinDamage",
-        "SKILL_CalcMaxDamage",
+        "CalcMinDamage",
+        "CalcMaxDamage",
         "SKILLDESC_GetAuraBonusDamage",
-        "TXT_Skills_GetSkillRange",
-        "SKILL_CalcKickDamage",
+        "SkillsGetSkillRange",
+        "CalcKickDamage",
         "D2ApplyPercent",
         "SKILLDESC_AccumulateAuraBonusDmg",
         "SKILLDESC_DrawDamageNumbers"
@@ -3930,19 +3930,19 @@
       "calledFunctions": [
         "SKILLDESC_DrawSkillDmgSummon",
         "SKILLDESC_ElemTypeToColorIndex",
-        "SKILL_CalcMinDamage",
-        "SKILL_CalcMaxDamage",
+        "CalcMinDamage",
+        "CalcMaxDamage",
         "SKILLDESC_GetAuraBonusDamage",
-        "SKILL_CalcKickDamage",
+        "CalcKickDamage",
         "D2ApplyPercent",
         "D2GetSkillCalc",
         "GetEquipedWeapon",
         "GetBodyLocation",
-        "INVENTORY_GetItemByGridOffset",
-        "ITEMS_IsA",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled",
-        "SEVER_ITEM_GetOwner",
-        "STATLIST_SetItemStatActive",
+        "GetItemByGridOffset",
+        "ITEMSIsA",
+        "CheckIfItemIsNotBrokenAndNotDisabled",
+        "SeverItemGetOwner",
+        "SetItemStatActive",
         "SKILLDESC_CalcElemDamageRange",
         "SKILLDESC_DrawDamageNumbers"
       ],
@@ -4001,7 +4001,7 @@
       "calledFunctions": [
         "SKILLDESC_DrawSkillDmgProgressive",
         "GetSkillDescription",
-        "SKILLS_EvalDescCalcBytecode",
+        "EvalDescCalcBytecode",
         "SKILLDESC_CalcWeaponDamageRange",
         "SKILLDESC_CalcElemDamageRange",
         "SKILLDESC_CalcSkillElemDamage",
@@ -4121,7 +4121,7 @@
         "GetDificulity",
         "memset",
         "GAMEDATA_GetLadderOrGameType",
-        "MONSTER_CalculateLevelScaledStats",
+        "CalcLevelScaledStats",
         "SKILLDESC_FormatSignedValue"
       ],
       "usedTypes": [
@@ -4209,8 +4209,8 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_DescLineA_AppendDamageType",
-        "SERVER_MinDamage",
-        "SERVER_MaxDamage",
+        "MinDamage",
+        "MaxDamage",
         "DamgeTypeToText"
       ],
       "usedTypes": [
@@ -4308,8 +4308,8 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_DescLine9_ElemDamage",
-        "SKILL_CalcMinDamage",
-        "SKILL_CalcMaxDamage",
+        "CalcMinDamage",
+        "CalcMaxDamage",
         "_alldiv",
         "toUnicode",
         "GetLocaleString",
@@ -4362,7 +4362,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_DescLine8_AppendToHit",
-        "SKILLS_CalcToHit",
+        "CalcToHit",
         "SKILLDESC_FormatSignedRangeOrValue"
       ],
       "usedTypes": [
@@ -4495,8 +4495,8 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_DescLine1B_AppendDamage",
-        "SERVER_MinDamage",
-        "SERVER_MaxDamage",
+        "MinDamage",
+        "MaxDamage",
         "SKILLDESC_FormatMissileDamage"
       ],
       "usedTypes": [
@@ -4536,8 +4536,8 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_DescLine1A_SkillDamage",
-        "SERVER_MinDamage",
-        "SERVER_MaxDamage",
+        "MinDamage",
+        "MaxDamage",
         "SKILLDESC_FormatMissileDamage"
       ],
       "usedTypes": [
@@ -4864,7 +4864,7 @@
         "memset",
         "GetDificulity",
         "GAMEDATA_GetLadderOrGameType",
-        "MONSTER_CalculateLevelScaledStats",
+        "CalcLevelScaledStats",
         "D2GetSkillCalc",
         "_alldiv",
         "DamgeTypeToText"
@@ -4919,7 +4919,7 @@
         "GetDificulity",
         "memset",
         "GAMEDATA_GetLadderOrGameType",
-        "MONSTER_CalculateLevelScaledStats",
+        "CalcLevelScaledStats",
         "GetDamageTypeLocale",
         "toUnicode",
         "GetLocaleString",
@@ -5005,7 +5005,7 @@
         "memset",
         "GetDificulity",
         "GAMEDATA_GetLadderOrGameType",
-        "MONSTER_CalculateLevelScaledStats",
+        "CalcLevelScaledStats",
         "D2GetSkillCalc",
         "_alldiv",
         "DamgeTypeToText"
@@ -5314,7 +5314,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_DescLineB_SignedFormat",
-        "SKILLS_GetElementalLength",
+        "GetElementalLength",
         "SKILLDESC_FormatValueWithSign"
       ],
       "usedTypes": [
@@ -5359,9 +5359,9 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_DescLineE_PerLevelBonus",
-        "SKILLS_GetElementalLength",
-        "SERVER_MinDamage",
-        "SERVER_MaxDamage",
+        "GetElementalLength",
+        "MinDamage",
+        "MaxDamage",
         "SKILLDESC_FormatValueWithSign",
         "GetDamageTypeLocale",
         "toUnicode",
@@ -5416,7 +5416,7 @@
         "SKILLDESC_DescLineB_SignedFormat",
         "SKILLDESC_DescLineA_AppendDamageType",
         "SKILLDESC_DescLine9_ElemDamage",
-        "SKILLS_CalcToHit",
+        "CalcToHit",
         "SKILLDESC_FormatSignedRangeOrValue"
       ],
       "usedTypes": [
@@ -5463,7 +5463,7 @@
       "calledFunctions": [
         "SKILLDESC_ProcessDescLine",
         "GetSkillDescription",
-        "SKILLS_EvalDescCalcBytecode",
+        "EvalDescCalcBytecode",
         "SKILLDESC_DescLine1_SkillParams",
         "SKILLDESC_FormatSignedRangeOrValue",
         "SKILLDESC_FormatSignedValue",
@@ -5502,8 +5502,8 @@
         "sprintf",
         "SKILLDESC_FormatDamageMinMax",
         "SKILLDESC_DescLine30_DamageMinMax",
-        "SKILL_CalcMinDamage",
-        "SKILL_CalcMaxDamage",
+        "CalcMinDamage",
+        "CalcMaxDamage",
         "SKILLDESC_DescLine32_MissileDamage",
         "SKILLDESC_FormatStringWithCalc",
         "SPELLSEL_FindChargedSkill1",
@@ -5585,7 +5585,7 @@
         "GetSkillLevel",
         "GetLocaleString",
         "strcpy",
-        "SKILL_GetMaxLevelForSkill",
+        "GetMaxLevelForSkill",
         "SKILLDESC_ProcessDescLine",
         "toUnicode",
         "toUnicode",

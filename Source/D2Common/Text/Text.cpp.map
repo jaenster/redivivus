@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Text/Text.cpp",
   "functions": [
     {
-      "name": "STRUCT_AllocTxtMessageForPacket0x27",
+      "name": "AllocTxtMessageForPacket0x27",
       "address": "00661240",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::Text::Text",
       "calledFunctions": [
-        "STRUCT_AllocTxtMessageForPacket0x27",
+        "AllocTxtMessageForPacket0x27",
         "AllocServerMemory"
       ],
       "usedTypes": [
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "name": "TEXT_FreeAllMessages",
+      "name": "sFreeAllMessages",
       "address": "00661270",
       "lines": [
         {
@@ -40,7 +40,7 @@
       ],
       "namespace": "D2Common::Text::Text",
       "calledFunctions": [
-        "TEXT_FreeAllMessages",
+        "sFreeAllMessages",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "name": "STRUCT_FreeTxtMessageForPacket0x27",
+      "name": "FreeTxtMessageForPacket0x27",
       "address": "006612a0",
       "lines": [
         {
@@ -66,7 +66,7 @@
       ],
       "namespace": "D2Common::Text::Text",
       "calledFunctions": [
-        "STRUCT_FreeTxtMessageForPacket0x27",
+        "FreeTxtMessageForPacket0x27",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -117,7 +117,7 @@
       ]
     },
     {
-      "name": "TEXT_RemoveMessageById",
+      "name": "RemoveMessageById",
       "address": "00661330",
       "lines": [
         {
@@ -127,7 +127,7 @@
       ],
       "namespace": "D2Common::Text::Text",
       "calledFunctions": [
-        "TEXT_RemoveMessageById",
+        "RemoveMessageById",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -148,7 +148,7 @@
       ]
     },
     {
-      "name": "TEXT_CountMessagesOfType2",
+      "name": "CountMessagesOfType2",
       "address": "00661390",
       "lines": [
         {
@@ -158,7 +158,7 @@
       ],
       "namespace": "D2Common::Text::Text",
       "calledFunctions": [
-        "TEXT_CountMessagesOfType2"
+        "CountMessagesOfType2"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x27_EntryStrc",
@@ -174,7 +174,7 @@
       ]
     },
     {
-      "name": "TEXT_GetMessageByIndex",
+      "name": "GetMessageByIndex",
       "address": "006613c0",
       "lines": [
         {
@@ -184,7 +184,7 @@
       ],
       "namespace": "D2Common::Text::Text",
       "calledFunctions": [
-        "TEXT_GetMessageByIndex"
+        "GetMessageByIndex"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x27_EntryStrc",
@@ -205,7 +205,7 @@
       ]
     },
     {
-      "name": "OVERHEAD_GetMessageType0",
+      "name": "OverheadGetMessageType0",
       "address": "00661400",
       "lines": [
         {
@@ -215,7 +215,7 @@
       ],
       "namespace": "D2Common::Text::Text",
       "calledFunctions": [
-        "OVERHEAD_GetMessageType0"
+        "OverheadGetMessageType0"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x27_EntryStrc",
@@ -236,7 +236,7 @@
       ]
     },
     {
-      "name": "OVERHEAD_GetMessageType1",
+      "name": "OverheadGetMessageType1",
       "address": "00661440",
       "lines": [
         {
@@ -246,7 +246,7 @@
       ],
       "namespace": "D2Common::Text::Text",
       "calledFunctions": [
-        "OVERHEAD_GetMessageType1"
+        "OverheadGetMessageType1"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x27_EntryStrc",
@@ -312,7 +312,7 @@
       "namespace": "D2Common::Text::Text",
       "calledFunctions": [
         "StoreMessages",
-        "TEXT_FreeAllMessages",
+        "sFreeAllMessages",
         "AllocServerMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -337,7 +337,7 @@
       ]
     },
     {
-      "name": "TEXT_CompareMessagesByCode",
+      "name": "CompareMessagesByCode",
       "address": "006615d0",
       "lines": [
         {
@@ -347,7 +347,7 @@
       ],
       "namespace": "D2Common::Text::Text",
       "calledFunctions": [
-        "TEXT_CompareMessagesByCode"
+        "CompareMessagesByCode"
       ],
       "usedTypes": [
         "int32_t",
@@ -366,7 +366,7 @@
       ]
     },
     {
-      "name": "TEXT_SortMessages",
+      "name": "SortMessages",
       "address": "006615f0",
       "lines": [
         {
@@ -376,7 +376,7 @@
       ],
       "namespace": "D2Common::Text::Text",
       "calledFunctions": [
-        "TEXT_SortMessages"
+        "SortMessages"
       ],
       "usedTypes": [
         "int32_t",
@@ -401,7 +401,7 @@
       ]
     },
     {
-      "name": "TEXT_SortMessageList",
+      "name": "SortMessageList",
       "address": "006616e0",
       "lines": [
         {
@@ -411,12 +411,12 @@
       ],
       "namespace": "D2Common::Text::Text",
       "calledFunctions": [
-        "TEXT_SortMessageList",
+        "SortMessageList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocServerMemory",
-        "TEXT_SortMessages",
+        "SortMessages",
         "FreeServerMemory"
       ],
       "usedTypes": [

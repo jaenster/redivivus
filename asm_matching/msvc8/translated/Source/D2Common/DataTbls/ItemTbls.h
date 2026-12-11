@@ -131,7 +131,7 @@ struct D2ItemsTableStrc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 struct D2ItemStatCostDescPriorityStrc {
     /* 0x00 */ short nStatId; // ItemStatCost row index
-    /* 0x02 */ short nDescPriority; // descpriority column; qsort key (SORT_ItemDescPriority)
+    /* 0x02 */ short nDescPriority; // descpriority column; qsort key (SortItemDescPriority)
 };
 
 #endif // D2_MODULE_D2Common
@@ -187,7 +187,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QualityItemsTxt {
 #ifndef D2_DEFINED_D2RareAffixTableStrc
 #define D2_DEFINED_D2RareAffixTableStrc
 struct D2RareAffixTableStrc {
-    /* 0x00 */ int nSize; // row count; TXT_RareAffixes_GetLine bounds-checks against this
+    /* 0x00 */ int nSize; // row count; RareAffixesGetLine bounds-checks against this
     /* 0x04 */ struct D2RareAffixTxt * pTable; // base of the 0x48-byte row array
     /* 0x08 */ struct D2RareAffixTxt * pSuffixStart; // first suffix row; GetMaxToRoll(0) iterates from here to pPrefixStart
     /* 0x0C */ struct D2RareAffixTxt * pPrefixStart; // first prefix row; GetMaxToRoll(1) iterates from here to the end of the table
@@ -208,121 +208,121 @@ namespace D2Common { namespace DATATBLS { namespace ItemTbls {
 // Function declarations
 __declspec(noinline) inline struct D2SetsTxt * __fastcall GetSetsLine(int32_t nSetId);
 __declspec(noinline) inline struct D2SetItemsTxt * __fastcall GetSetItemsLine(int32_t nSetItemId);
-inline struct D2UniqueItemsTxt * __fastcall INV_GetUniqueItemsTxtLine(int32_t nFileIndex);
+inline struct D2UniqueItemsTxt * __fastcall InvGetUniqueItemsTxtLine(int32_t nFileIndex);
 // Returns the items.txt table record - the 32 bytes at 0096ca58 holding {nSize, pItems, pWeapons, nWeaponsSize, pArmor, nArmorSize, pMisc, nMiscSize}, not a lone int.
 // Callers index the whole record off the return: ITEMDROP_RollNormalItemClass at 00555fcc reads [ESI+8], [ESI+4] and [ESI+0x10]; SUNITPROXY_BuildNpcItemTables at 00536d79 reads [EDI] and [EDI+4]. With only nSize named the emitter produced eight independent globals whose relative layout the linker chooses, so every member past the first was garbage - and this record drives which items a vendor's stock is built from.
-struct D2ItemsTableStrc * __stdcall TXT_Items_GetSize();
-uint32_t __stdcall DATATBLS_MapOldItemIndexToCurrent(int32_t nOldItemIndex);
-struct D2ItemsTxt * __stdcall TXT_Items_GetLine(uint32_t nItemClassId);
+struct D2ItemsTableStrc * __stdcall ItemsGetSize();
+uint32_t __stdcall MapOldItemIndexToCurrent(int32_t nOldItemIndex);
+struct D2ItemsTxt * __stdcall ItemsGetLine(uint32_t nItemClassId);
 struct D2ItemsTxt * __stdcall ConvertItemCodeToClassIdAndGetItemsTxtLine(uint32_t dwItemCode, int * pClassId);
-int32_t __stdcall TXT_Items_ConvertItemCodeToItemClassId(uint32_t szTag);
+int32_t __stdcall ItemsConvertItemCodeToItemClassId(uint32_t szTag);
 // Returns the magic-affix table record - the 20-byte run at 0096ca7c holding {nSize, pTable, pSuffixStart, pPrefixStart, pAutoMagicStart}, not a lone int.
 // ITEMMOD_RollMagicAffix/Classic picks its candidate range straight out of this record: automagic uses [pAutoMagicStart, pTable + nSize*0x90), prefix uses [pPrefixStart, pAutoMagicStart), suffix uses [pSuffixStart, pPrefixStart). With only the first dword named, the emitter produced five independent globals the linker may lay out in any order, so every one of those ranges was garbage.
-struct D2MagicAffixTableStrc * __stdcall TXT_MagicAffixes_GetTableInfo();
-struct D2MagicAffixTxt * __stdcall TXT_magicaffixes_GetLine(int32_t nAffixIndex);
+struct D2MagicAffixTableStrc * __stdcall MagicAffixesGetTableInfo();
+struct D2MagicAffixTxt * __stdcall MagicaffixesGetLine(int32_t nAffixIndex);
 // Returns the rare-affix table record - the 16-byte run at 0096caa0 holding {nSize, pTable, pSuffixStart, pPrefixStart}, not a lone int.
-// Ghidra had only the first dword named (nTxtRareAffixesSize) and this returned &that, so every caller reached the other three fields as [1]/[2]/[3] off an int*. The emitter then produced four independent C++ globals whose relative layout the linker chooses freely, and GetMaxToRoll read pRareAffixTableInfo[2] as a row pointer when it was really whatever the linker put next - 0x7D on the recompiled build. Opening a merchant's window generates the vendor stock, which rolls rare affixes, so the first click on TRADE/REPAIR faulted in ITEMMOD_CanApplyAffix reading *(uint16_t*)(0x7D + 0xe).
-struct D2RareAffixTableStrc * __stdcall TXT_RareAffixes_GetTableInfo();
+// Ghidra had only the first dword named (nTxtRareAffixesSize) and this returned &that, so every caller reached the other three fields as [1]/[2]/[3] off an int*. The emitter then produced four independent C++ globals whose relative layout the linker chooses freely, and GetMaxToRoll read pRareAffixTableInfo[2] as a row pointer when it was really whatever the linker put next - 0x7D on the recompiled build. Opening a merchant's window generates the vendor stock, which rolls rare affixes, so the first click on TRADE/REPAIR faulted in CanApplyAffix reading *(uint16_t*)(0x7D + 0xe).
+struct D2RareAffixTableStrc * __stdcall RareAffixesGetTableInfo();
 // Returns rare affix group line for given 1-based index (72 bytes/entry). Used for rare item name generation (GetItemName).
-struct D2RareAffixTxt * __stdcall TXT_RareAffixes_GetLine(int32_t nIndex);
+struct D2RareAffixTxt * __stdcall RareAffixesGetLine(int32_t nIndex);
 // Returns pointer to nTxtQualityItemsSize global. Used for unique/set item lookup.
-struct D2QualityItemsTableStrc * __stdcall TXT_QualityItems_GetTableInfo();
+struct D2QualityItemsTableStrc * __stdcall QualityItemsGetTableInfo();
 // Returns D2QualityItemsTxt* for given index. Used for unique/set item table lookup.
-struct D2QualityItemsTxt * __stdcall TXT_QualityItems_GetLine(int32_t nIndex);
+struct D2QualityItemsTxt * __stdcall QualityItemsGetLine(int32_t nIndex);
 // Returns gem/rune table line for given index (192 bytes/entry). Used for socketed item property application.
-struct D2GemsTxt * __stdcall TXT_Gems_GetLine(int32_t nIndex);
+struct D2GemsTxt * __stdcall GemsGetLine(int32_t nIndex);
 // Returns the books.txt table record - the 8 bytes at 0096cc60 holding {nSize, pTable}, not a lone int.
 // ITEMMOD_GetScrollBookIndex reads both members off the returned pointer: 005c256f MOV EAX,[ESI] is the count it returns when nothing matches, 005c2575 MOV EDX,[ESI+0x4] with a TEST is the null-check on the table base, and 005c2584 ADD EDX,0x1c reaches the first row's code field. With only nSize named the emitter produced two independent globals whose order the linker chooses, so [1] was whatever it placed next.
-struct D2BooksTableStrc * __stdcall TXT_Books_GetTableInfo();
+struct D2BooksTableStrc * __stdcall BooksGetTableInfo();
 // Returns book table line for given index (32 bytes/entry). Used for scroll/book skill ID lookup.
-struct D2BooksTxt * __stdcall TXT_Books_GetLine(int32_t nIndex);
+struct D2BooksTxt * __stdcall BooksGetLine(int32_t nIndex);
 // Returns pointer to nTxtLowQualityItemsSize global. Used for crude/damaged quality item lookup.
-struct D2LowQualityItemsTableStrc * __stdcall TXT_LowQualityItems_GetTableInfo();
+struct D2LowQualityItemsTableStrc * __stdcall LowQualityItemsGetTableInfo();
 // Returns low quality item table line for given index (34 bytes/entry). Used for crude/damaged quality application.
-struct D2LowQualityItemsTxt * __stdcall TXT_LowQualityItems_GetLine(int32_t nIndex);
+struct D2LowQualityItemsTxt * __stdcall LowQualityItemsGetLine(int32_t nIndex);
 // QualityRatio.txt row lookup. Returns quality upgrade chance ratios for treasure class calculations. Used by ITEM_RollItemQuality to apply TC quality bonuses during quality cascade.
-struct D2ItemRatioTxt * __stdcall TXT_QualityRatio_GetLine(uint32_t nItemClassId, uint32_t dwUnused, uint16_t nQualityTier);
+struct D2ItemRatioTxt * __stdcall QualityRatioGetLine(uint32_t nItemClassId, uint32_t dwUnused, uint16_t nQualityTier);
 struct D2GambleTableStrc * __stdcall GetGambleTableSize();
 // @sourcefile .\DATATBLS\ItemTbls.cpp
-void __stdcall ITEMTBLS_CopyRunewordRecord(int32_t nRunewordId, char * pSourceRecord);
+void __stdcall CopyRunewordRecord(int32_t nRunewordId, char * pSourceRecord);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-int32_t __fastcall ITEMTBLS_ParseItemStatCostOrBase(char * szFieldValue, int32_t * pResultType, int32_t nFieldType, int32_t nTableId);
-void __fastcall ITEMTBLS_CompileItemCodeExpression(char * szExpression, char * pRecord, int32_t nOffset, int32_t nSize, int32_t nTxtRow, int32_t nTxtColumn);
+int32_t __fastcall ParseItemStatCostOrBase(char * szFieldValue, int32_t * pResultType, int32_t nFieldType, int32_t nTableId);
+void __fastcall CompileItemCodeExpression(char * szExpression, char * pRecord, int32_t nOffset, int32_t nSize, int32_t nTxtRow, int32_t nTxtColumn);
 // Loads and compiles items.txt into the engine's runtime ItemsTxt table. Builds the ~194-field D2BinFieldInputStrc schema (code/version/type/damage/req/inv/vendor min-max/quality columns, with code/string/sound/stat/state link resolvers and calc-string compilers), then compiles the weapons, armor and misc .txt files separately and memcpy-merges them into one contiguous sgpTxtItems array (sgpTxtWeapons/sgpTxtArmor/sgpTxtMisc point into it). Registers each item code in the items code link (FillUpTxtLinkSub0x08) unless bUseTxt, saves the itemscode bin, and builds sgpTxtItemsVersion: a short index table of all rows whose version==0 (classic items). __fastcall(pMemory).
 // @sourcefile .\DATATBLS\ItemTbls.cpp
-void __fastcall TXT_AllocTxt_items(struct D2PoolManagerStrc * pMemory);
+void __fastcall AllocTxtItems(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\DATATBLS\ItemTbls.cpp
-void __stdcall TXT_FreeTxt_Items();
+void __stdcall FreeTxtItems();
 // TXT field linker: resolves a string value to an integer ID by trying in order: numeric parse, skills.txt lookup, monstypes.txt lookup, states.txt lookup. Writes the resolved ID (or 0 on failure) to nRecordBase+nFieldOffset. Used when a skills.txt/itemtypes.txt field can reference any of those three tables.
-void __fastcall ITEMTBLS_ParseSkillMonTypeOrStateId(char * szValue, char * pRecord, int32_t nOffset, int32_t nSize, int32_t nTxtRow, int32_t nTxtColumn);
+void __fastcall ParseSkillMonTypeOrStateId(char * szValue, char * pRecord, int32_t nOffset, int32_t nSize, int32_t nTxtRow, int32_t nTxtColumn);
 // Loads and concatenates the magicsuffix/magicprefix/automagic .txt files into a single pTxtMagicAffixes table. Builds a D2BinFieldInputStrc descriptor array (name/spawnable/level/itypeN/etypeN/modNcode..max, etc.), calls DataTbls::CompileTxt for each of the three files (0x90-byte rows), allocates one combined server buffer (count*0x90), memcpys the three blocks in order (suffix, prefix, automagic), frees the temporaries, then resolves each row's display-name string id via FindString. Sets global nTxtMagicAffixesSize/pTxtMagicAffixes. Part of D2Common item-data table initialization.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
-void __fastcall TXT_AllocTxt_MagicAffixes(struct D2PoolManagerStrc * pMemory);
+void __fastcall AllocTxtMagicAffixes(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\DATATBLS\ItemTbls.cpp
-void __stdcall ITEMTBLS_FreeMagicAffixes();
+void __stdcall FreeMagicAffixes();
 // Loads and compiles the rare-affix data tables. Defines the shared field schema (name, version, itype1-7, etype1-4 with itemtypes linker) and compiles both raresuffix.txt and rareprefix.txt via CompileTxt (row stride 0x48), then allocates one combined buffer (pTxtRareAffixes = suffix rows followed by prefix rows) and frees the temporaries. Finally resolves each row's name string into its string-table id (FindString) stored at row offset 0xc. Populates globals pTxtRareAffixes/pTxtRareSuffix/pTxtRarePrefix and nTxtRareAffixesSize.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
-void __fastcall TXT_AllocTxt_RareAffixes(struct D2PoolManagerStrc * pMemory);
+void __fastcall AllocTxtRareAffixes(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\DATATBLS\ItemTbls.cpp
-void __stdcall ITEMTBLS_FreeRareAffixes();
-// Loads and compiles uniqueitems.txt into sgtDataTable.pTxtUniqueItems (record stride 0x14C). Builds the column-binding descriptor: index, version, enabled/ladder/nolimit/carry1 bit flags, code (item base), rarity, lvl, lvl req, chr/inv transform colors, flippyfile/invfile graphics, cost mult/add, drop/use sounds, and the 12 prop/par/min/max modifier groups (props linked to the Properties table, par parsed via ITEMTBLS_ParseSkillMonTypeOrStateId). Creates the unique-items txt-link, calls CompileTxt, and error-halts if more than 0x7FFE rows. Then for each record: writes its sequential index, parses the index string field, and resolves the display-name string-table id (defaulting to 0x1507 if not found). __stdcall(void). Side effect: populates the global unique-items data table.
+void __stdcall FreeRareAffixes();
+// Loads and compiles uniqueitems.txt into sgtDataTable.pTxtUniqueItems (record stride 0x14C). Builds the column-binding descriptor: index, version, enabled/ladder/nolimit/carry1 bit flags, code (item base), rarity, lvl, lvl req, chr/inv transform colors, flippyfile/invfile graphics, cost mult/add, drop/use sounds, and the 12 prop/par/min/max modifier groups (props linked to the Properties table, par parsed via ParseSkillMonTypeOrStateId). Creates the unique-items txt-link, calls CompileTxt, and error-halts if more than 0x7FFE rows. Then for each record: writes its sequential index, parses the index string field, and resolves the display-name string-table id (defaulting to 0x1507 if not found). __stdcall(void). Side effect: populates the global unique-items data table.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
-void __fastcall TXT_AllocTxt_uniqueitems(struct D2PoolManagerStrc * pMemory);
-void __stdcall ITEMTBLS_FreeUniqueItems();
-// Builds the field-descriptor tables for SetItems.txt (and the embedded Sets.txt schema) and compiles both into the global sgtDataTable bin tables via CompileTxt. Wires record links (pTxtSets/pTxtSetItems) and property/parameter linkers (ITEMTBLS_ParseSkillMonTypeOrStateId). Post-compile: assigns each set-item record its row id, resolves its display string id (default 0x1507 if missing), and back-links each set-item into its parent Sets record (max 6 per set), copying version. Halts via Fog ErrorManager if a table exceeds 0x7fff rows. Called once at data-table load.
+void __fastcall AllocTxtUniqueitems(struct D2PoolManagerStrc * pMemory);
+void __stdcall FreeUniqueItems();
+// Builds the field-descriptor tables for SetItems.txt (and the embedded Sets.txt schema) and compiles both into the global sgtDataTable bin tables via CompileTxt. Wires record links (pTxtSets/pTxtSetItems) and property/parameter linkers (ParseSkillMonTypeOrStateId). Post-compile: assigns each set-item record its row id, resolves its display string id (default 0x1507 if missing), and back-links each set-item into its parent Sets record (max 6 per set), copying version. Halts via Fog ErrorManager if a table exceeds 0x7fff rows. Called once at data-table load.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
-void __fastcall TXT_AllocTxt_setitems(struct D2PoolManagerStrc * pMemory);
-void __stdcall ITEMTBLS_FreeSetsAndSetItems();
+void __fastcall AllocTxtSetitems(struct D2PoolManagerStrc * pMemory);
+void __stdcall FreeSetsAndSetItems();
 // Compiles QualityItems.txt into the in-memory pTxtQualityItems table during data-table init. Declares the column schema (nummods, mod1/2 code+param+min+max, effect1/effect2 strings, and the per-equipment-type applicability flags armor/weapon/shield/scepter/wand/staff/bow/boots/gloves/belt) with field types and struct offsets, linking mod codes to the Properties table, then calls DataTbls::CompileTxt (record size 0x70). Post-process: for each row resolves the effect1/effect2 string-table keys via FindString and writes the looked-up string indices back into the record. Side effect: sets the global pTxtQualityItems / nTxtQualityItemsSize. Allocates from pMemory.
-void __fastcall TXT_AllocTxt_qualityitems(struct D2PoolManagerStrc * pMemory);
-void __stdcall DATATBLS_UnloadQualityItemsTxt();
+void __fastcall AllocTxtQualityitems(struct D2PoolManagerStrc * pMemory);
+void __stdcall UnloadQualityItemsTxt();
 // Compiles the gems.txt data table into the runtime pTxtGems array via CompileTxt with a 42-field schema (gem name/letter/code plus weapon/helm/shield mod triplets). For each row, resolves the 3-char gem letter code to a string-table index (FindString) stored at +0x2c, and links each gem to its owning item record: writes 0xFFFFFFFF placeholder gem-offset into the item's szCode area (+0x70) and sets sgpTxtItems[code].dwGemOffset to the gem's row index. Called once during item data-table init.
-void __fastcall TXT_AllocTxt_gems(struct D2PoolManagerStrc * pMemory);
-void __stdcall DATATBLS_UnloadGemsTxt();
-void * __stdcall DATATBLS_GetGemDataTables();
+void __fastcall AllocTxtGems(struct D2PoolManagerStrc * pMemory);
+void __stdcall UnloadGemsTxt();
+void * __stdcall GetGemDataTables();
 // Defines the binary field schema for books.txt (name/KEY_WORD, scrollspellcode/RAW4, bookspellcode/RAW4, pSpell/INT, scrollskill/NAME_INT, bookskill/NAME_INT, spellicon/CHAR, basecost/INT, costpercharge/INT) and calls CompileTxt to parse it into pTxtBooks. In: pMemory pool.
-void __fastcall TXT_AllocTxt_books(struct D2PoolManagerStrc * pMemory);
-void __stdcall DATATBLS_UnloadBooksTxt();
-void __fastcall TXT_AllocTxt_lowqualityitems(struct D2PoolManagerStrc * pMemory);
-void __stdcall DATATBLS_UnloadLowQualityItemsTxt();
+void __fastcall AllocTxtBooks(struct D2PoolManagerStrc * pMemory);
+void __stdcall UnloadBooksTxt();
+void __fastcall AllocTxtLowqualityitems(struct D2PoolManagerStrc * pMemory);
+void __stdcall UnloadLowQualityItemsTxt();
 // Loads and compiles the ItemRatio.txt data table. Builds a D2BinFieldInputStrc field-definition array (Version, Uber, Class Specific, then Unique/Rare/Set/Magic/HiQuality/Normal drop-chance + Divisor + Min columns at their struct offsets) and passes it to DataTbls::CompileTxt with row size 0x44, storing the parsed table into the global pTxtItemRatio and its row count into nTxtItemRatioSize. Allocates from the supplied D2PoolManagerStrc. Called once during data-table init.
-void __fastcall TXT_AllocTxt_itemratio(struct D2PoolManagerStrc * pMemory);
-void __stdcall DATATBLS_UnloadItemRatioTxt();
-void * __stdcall DATATBLS_GetItemRatioDataTables();
-int SORT_ItemDescPriority(const struct D2ItemStatCostDescPriorityStrc * pEntry1, const struct D2ItemStatCostDescPriorityStrc * pEntry2);
-// Builds the itemstatcost.txt field-descriptor array (52 columns) and compiles it into the in-memory ItemStatCost table via DataTbls::CompileTxt (record size 0x144), enforcing a max of 0x1FF stats (fatal error otherwise). Then post-processes op-relationships: clears each stat's aOpBaseDependents arrays to -1, derives the charged-skill-level bit count (clamped 1..8, default 6) and its mask, and for every stat with an op walks its op-base/op-stat references to populate the dependency graph (aOpBaseDependents, aOpRelations, bHasOpBaseDependencies/bHasOp4Or5Dependency flags) plus special-case stat flag bits. Finally collects stats with a nonzero descpriority, qsorts them via SORT_ItemDescPriority, and allocates/stores the sorted pItemStatCostDescPriority list. __fastcall, pMemory in ECX.
+void __fastcall AllocTxtItemratio(struct D2PoolManagerStrc * pMemory);
+void __stdcall UnloadItemRatioTxt();
+void * __stdcall GetItemRatioDataTables();
+int SortItemDescPriority(const struct D2ItemStatCostDescPriorityStrc * pEntry1, const struct D2ItemStatCostDescPriorityStrc * pEntry2);
+// Builds the itemstatcost.txt field-descriptor array (52 columns) and compiles it into the in-memory ItemStatCost table via DataTbls::CompileTxt (record size 0x144), enforcing a max of 0x1FF stats (fatal error otherwise). Then post-processes op-relationships: clears each stat's aOpBaseDependents arrays to -1, derives the charged-skill-level bit count (clamped 1..8, default 6) and its mask, and for every stat with an op walks its op-base/op-stat references to populate the dependency graph (aOpBaseDependents, aOpRelations, bHasOpBaseDependencies/bHasOp4Or5Dependency flags) plus special-case stat flag bits. Finally collects stats with a nonzero descpriority, qsorts them via SortItemDescPriority, and allocates/stores the sorted pItemStatCostDescPriority list. __fastcall, pMemory in ECX.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
-void __fastcall TXT_AllocTxt_itemstatcost(struct D2PoolManagerStrc * pMemory);
+void __fastcall AllocTxtItemstatcost(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\DATATBLS\ItemTbls.cpp
-void __stdcall ITEMTBLS_FreeItemStatCost();
+void __stdcall FreeItemStatCost();
 // Loads and compiles the properties.txt data table. Builds a 30-entry D2BinFieldInputStrc schema mapping the txt columns (code, set1..7, val1..7, func1..7, stat1..7 linked to ItemStatCost) to D2PropertiesTxt field offsets/types, creates the txt link record, then calls DataTbls::CompileTxt to parse properties into sgtDataTable.pTxtProperties and store the row count in nTxtPropertiesSize. pMemory is the pool allocator. One-time table init at startup.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
-void __fastcall TXT_AllocTxt_properties(struct D2PoolManagerStrc * pMemory);
-void __stdcall ITEMTBLS_FreeProperties();
-int TXT_Gamble_SortFunction(const struct D2GambleTxt * pEntry1, const struct D2GambleTxt * pEntry2);
+void __fastcall AllocTxtProperties(struct D2PoolManagerStrc * pMemory);
+void __stdcall FreeProperties();
+int GambleSortFunc(const struct D2GambleTxt * pEntry1, const struct D2GambleTxt * pEntry2);
 // One-time loader for gamble.txt. Compiles the binary "gamble" table (code field only), resolves each item code to a class id via the items link, then sorts the entries by level and builds two side-tables: GambleTable (sorted class-id array) and the per-level row counts (anLevelLimit) (per-level upper-bound cache for [1..99]).
 // @sourcefile .\DATATBLS\ItemTbls.cpp
-void __fastcall TXT_AllocTxt_gamble(struct D2PoolManagerStrc * pMemory);
+void __fastcall AllocTxtGamble(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 void __stdcall FreeGambleTable();
 // Breadth-first traversal of the itemtypes.txt equiv1/equiv2 parent-type tree to test whether nItemTypeId is a subtype of nTargetTypeId. Returns 1 if nTargetTypeId &lt; 1 (wildcard), 1 if target found in the type hierarchy, 0 if out-of-range or stack depth exceeds 124. Used by item-type membership checks.
-BOOL __fastcall ITEMTBLS_CheckItemTypeRecursive(int32_t nItemTypeId, int32_t nTargetTypeId);
-// Loads and compiles the itemtypes.txt data table at startup. Builds the 36-entry field-definition array (code/equiv1-2/bodyloc/shoots/quiver/maxsock/class/storepage/invgfx1-6/etc., with code/bodyloc/class/storepage columns linked to their lookup tables), creates the itemtypes TxtLink, and calls CompileTxt to populate sgtDataTable.pTxtItemTypes (record size 0xE4) and its row count. Then allocates and fills pTxtItemTypesUnknown, a per-type bitmap (ceil(count/32) dwords per type) where bit j is set if type j is a recursive subtype of type i (via ITEMTBLS_CheckItemTypeRecursive), giving fast item-type ancestry tests.
+BOOL __fastcall CheckItemTypeRecursive(int32_t nItemTypeId, int32_t nTargetTypeId);
+// Loads and compiles the itemtypes.txt data table at startup. Builds the 36-entry field-definition array (code/equiv1-2/bodyloc/shoots/quiver/maxsock/class/storepage/invgfx1-6/etc., with code/bodyloc/class/storepage columns linked to their lookup tables), creates the itemtypes TxtLink, and calls CompileTxt to populate sgtDataTable.pTxtItemTypes (record size 0xE4) and its row count. Then allocates and fills pTxtItemTypesUnknown, a per-type bitmap (ceil(count/32) dwords per type) where bit j is set if type j is a recursive subtype of type i (via CheckItemTypeRecursive), giving fast item-type ancestry tests.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
-void __fastcall TXT_AllocTxt_itemtypes(struct D2PoolManagerStrc * pMemory);
+void __fastcall AllocTxtItemtypes(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\DATATBLS\ItemTbls.cpp
-void __stdcall ITEMTBLS_FreeItemTypes();
+void __stdcall FreeItemTypes();
 // Builds the Runes.txt (rune word) data table for D2Common. Defines the column schema (name, rune name, complete/server flags, itype1-6/etype1-3 item-type filters linked to ItemTypes, rune1-6 base codes linked to Items, and 7 t1code/param/min/max stat triplets linked to Properties), loads "runessrv" (.txt/.bin/.xls, halting via Fog ErrorManager if none found), compiles it into pTxtRunes (stride 0x120, count nTxtRunesSize), then resolves each row's "complete" string-table key into its string id at offset 0x82. ECX = pool manager. No return.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
-void __fastcall TXT_AllocTxt_runes(struct D2PoolManagerStrc * pMemory);
-void __stdcall ITEMTBLS_FreeRunes();
-struct D2RunesTxtTableStrc * __stdcall TXT_GetRuneTableSize();
-struct D2RunesTxt * __stdcall ITEMTBLS_GetRunewordTxtRecord(int32_t nRunewordId);
-void * __stdcall DATATBLS_GetMonItemPercentDataTables();
-void * __stdcall DATATBLS_GetPlrTypeModeDataTables();
-void * __stdcall DATATBLS_GetMonModeDataTables();
-void * __stdcall DATATBLS_GetObjTypeModeDataTables();
+void __fastcall AllocTxtRunes(struct D2PoolManagerStrc * pMemory);
+void __stdcall FreeRunes();
+struct D2RunesTxtTableStrc * __stdcall GetRuneTableSize();
+struct D2RunesTxt * __stdcall GetRunewordTxtRecord(int32_t nRunewordId);
+void * __stdcall GetMonItemPercentDataTables();
+void * __stdcall GetPlrTypeModeDataTables();
+void * __stdcall GetMonModeDataTables();
+void * __stdcall GetObjTypeModeDataTables();
 #endif // D2_MODULE_D2Common
 // 1 internal function (defined in .cpp)
 

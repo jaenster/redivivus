@@ -564,7 +564,7 @@
       "calledFunctions": [
         "MONSTER_SelectChampionMod",
         "MONSTER_CanApplyUniqueModifier",
-        "UNIT_GetModuloFromSeed"
+        "UnitGetModuloFromSeed"
       ],
       "usedTypes": [
         "D2MonUModTxt",
@@ -639,7 +639,7 @@
       "calledFunctions": [
         "MONSTER_RollAndAssignUMods",
         "CountActiveUMods",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "MONSTER_SelectChampionMod",
         "MONSTER_AddEnchantmentToList",
         "__security_check_cookie",
@@ -720,7 +720,7 @@
         "SPAWN_FindRandomPositionForMonster",
         "SpawnMonsterAtRoomPos",
         "SpawnMonsterAtRoomPosGuid",
-        "COLLISION_FindFreeCoordSpiral",
+        "FindFreeCoordSpiral",
         "SpawnMonsterInRoomCoordList",
         "SetUniqueMonsterType",
         "QUEST_CheckGoldenBirdDrop",
@@ -810,7 +810,7 @@
         "SpawnMonster",
         "MONSTER_SpawnMinionsForBoss",
         "MONSTER_GetMinion1MonstatId",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "SpawnMonsterAtUnit",
         "SpawnMonsterAtCoordList",
         "MONSTER_TransferEnchantments",
@@ -898,9 +898,9 @@
       "namespace": "D2Game::Monsters::Monsters::Umod",
       "calledFunctions": [
         "UMOD_IncreaseMonsterHp",
-        "STATLIST_GetMaxLifeFromUnit",
+        "GetMaxLifeFromUnit",
         "_alldiv",
-        "STATLIST_SetUnitStat"
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -935,7 +935,7 @@
         "GetUmodConstant",
         "UMOD_IncreaseMonsterHp",
         "CheckMonsterType",
-        "STATLIST_SetUnitStat"
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -972,9 +972,9 @@
       "namespace": "D2Game::Monsters::Monsters::Umod",
       "calledFunctions": [
         "MONUMOD_ApplyChampionLevelBonus",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat",
-        "SERVER_GetUnitStat"
+        "StatsGetCurrentStat",
+        "SetUnitStat",
+        "GetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1009,13 +1009,13 @@
       "calledFunctions": [
         "MONUMOD_ApplyChampionStats",
         "GetGamePointer",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat",
-        "SERVER_GetUnitStat",
+        "StatsGetCurrentStat",
+        "SetUnitStat",
+        "GetUnitStat",
         "GetDifficultyLevels",
-        "TXT_MonStats_GetBaseId",
-        "ValidateClassId",
-        "STATLIST_AddUnitStat"
+        "MonStatsGetBaseId",
+        "CheckClassId",
+        "AddUnitStat"
       ],
       "usedTypes": [
         "D2DifficultyLevelsTxt",
@@ -1055,11 +1055,11 @@
         "GetUmodConstant",
         "MONUMOD_ApplyGhostly",
         "GetGamePointer",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "MONUMOD_ApplyChampionStats",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetMonLvlTxt",
-        "STATLIST_AddUnitStat"
+        "AddUnitStat"
       ],
       "usedTypes": [
         "D2MonLvlTxt",
@@ -1098,7 +1098,7 @@
       "namespace": "D2Game::Monsters::Monsters::Umod",
       "calledFunctions": [
         "MONUMOD_ApplyFanatic",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "MONUMOD_ApplyChampionStats"
       ],
       "usedTypes": [
@@ -1172,9 +1172,9 @@
         "GetGamePointer",
         "UMOD_IncreaseMonsterHp",
         "GetDifficultyLevels",
-        "TXT_MonStats_GetBaseId",
-        "ValidateClassId",
-        "STATLIST_AddUnitStat"
+        "MonStatsGetBaseId",
+        "CheckClassId",
+        "AddUnitStat"
       ],
       "usedTypes": [
         "D2DifficultyLevelsTxt",
@@ -1246,8 +1246,8 @@
       "namespace": "D2Game::Monsters::Monsters::Umod",
       "calledFunctions": [
         "MagicResist",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat"
+        "StatsGetCurrentStat",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1282,7 +1282,7 @@
       "calledFunctions": [
         "TeleHeal",
         "SetSkill",
-        "SKILLS_GetSkillByEnum",
+        "GetSkillByEnum",
         "SetSkillMode",
         "SetUnsetAiFlags0x20"
       ],
@@ -1318,10 +1318,10 @@
       "namespace": "D2Game::Monsters::Monsters::Umod",
       "calledFunctions": [
         "AuraEnchanted",
-        "STATSEX_GetCurrentStat",
-        "SEED_InitDefault",
-        "InitSeed_Param_666",
-        "UNIT_GetModuloFromSeed",
+        "StatsGetCurrentStat",
+        "InitDefault",
+        "InitSeedParam666",
+        "UnitGetModuloFromSeed",
         "SetSkill",
         "Server_SelectSkill"
       ],
@@ -1362,8 +1362,8 @@
         "ExtraStrong",
         "GetGamePointer",
         "GetDifficultyLevels",
-        "TXT_MonStats_GetBaseId",
-        "STATLIST_AddUnitStat"
+        "MonStatsGetBaseId",
+        "AddUnitStat"
       ],
       "usedTypes": [
         "D2DifficultyLevelsTxt",
@@ -1400,7 +1400,7 @@
       "namespace": "D2Game::Monsters::Monsters::Umod",
       "calledFunctions": [
         "ExtraFast",
-        "STATLIST_AddUnitStat"
+        "AddUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1435,9 +1435,9 @@
       "calledFunctions": [
         "FireEnchanted",
         "GetGamePointer",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetUmodConstant",
-        "STATLIST_AddUnitStat",
+        "AddUnitStat",
         "MagicResist"
       ],
       "usedTypes": [
@@ -1477,8 +1477,8 @@
         "GetUmodConstant",
         "LightningEnchanted",
         "GetGamePointer",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_AddUnitStat",
+        "StatsGetCurrentStat",
+        "AddUnitStat",
         "MagicResist"
       ],
       "usedTypes": [
@@ -1517,9 +1517,9 @@
       "calledFunctions": [
         "ColdEnchanted",
         "GetGamePointer",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetUmodConstant",
-        "STATLIST_AddUnitStat",
+        "AddUnitStat",
         "MagicResist"
       ],
       "usedTypes": [
@@ -1558,9 +1558,9 @@
       "calledFunctions": [
         "PoisonEnchanted",
         "GetGamePointer",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetUmodConstant",
-        "STATLIST_AddUnitStat",
+        "AddUnitStat",
         "MagicResist"
       ],
       "usedTypes": [
@@ -1600,8 +1600,8 @@
         "GetUmodConstant",
         "ManaBurn",
         "GetGamePointer",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_AddUnitStat",
+        "StatsGetCurrentStat",
+        "AddUnitStat",
         "MagicResist"
       ],
       "usedTypes": [
@@ -1723,8 +1723,8 @@
       "calledFunctions": [
         "D2AddStatToStatsListEx",
         "MONSTER_SetElementalDamageFromLevel",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat",
+        "StatsGetCurrentStat",
+        "SetUnitStat",
         "GetStatsByFlags"
       ],
       "usedTypes": [
@@ -1817,7 +1817,7 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "MONSTER_CastAmplifyDamageOnHit",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "D2GetSkillCalc",
         "SKILLS_ForEachUnitInRangeCallback"
       ],
@@ -1904,13 +1904,13 @@
         "GetYPos",
         "CreatingAMissile",
         "memset",
-        "STATSEX_GetCurrentStat",
-        "MONSTER_CalculateLevelScaledStats",
+        "StatsGetCurrentStat",
+        "CalcLevelScaledStats",
         "GetDifficultyLevels",
         "D2ApplyPercent",
         "_allmul",
         "_alldiv",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "DAMAGE_ApplyAreaOfEffectDamage"
       ],
       "usedTypes": [
@@ -2004,10 +2004,10 @@
       "calledFunctions": [
         "MONSTER_ShadowDeathNova",
         "GetOwnerUnit",
-        "SKILLS_GetSkillByEnum",
+        "GetSkillByEnum",
         "GetSkillLevel",
         "GetCurrentLifePercentage",
-        "MISSILETBLS_CalculateVelocity",
+        "CalcVelocity",
         "SKILLS_CreateMissileRing"
       ],
       "usedTypes": [
@@ -2049,7 +2049,7 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "MONSTER_CastLightningUniqueBolts",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "memset",
         "GetXPos",
         "GetYPos",
@@ -2136,8 +2136,8 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "MONSTER_DeathMissileRing",
-        "STATSEX_GetCurrentStat",
-        "MISSILETBLS_CalculateVelocity",
+        "StatsGetCurrentStat",
+        "CalcVelocity",
         "SKILLS_CreateMissileRing"
       ],
       "usedTypes": [
@@ -2178,7 +2178,7 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "MONSTER_DeathPoisonCloud",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetYPos",
         "GetXPos",
         "CreatingAMissile"
@@ -2305,7 +2305,7 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "UMOD_AddBaseDamageBonus",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetStatsByFlags",
         "D2AddStatToStatsListEx"
       ],
@@ -2348,9 +2348,9 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "MONSTER_ScaleMissileDamageByOwner",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetOwnerUnit",
-        "STATLIST_SetUnitStat"
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2393,7 +2393,7 @@
         "memset",
         "GetXPos",
         "GetYPos",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "CreatingMissile"
       ],
       "usedTypes": [
@@ -2518,16 +2518,16 @@
       "calledFunctions": [
         "MONSTER_StealPotionFromBelt",
         "GetTargetEx",
-        "INVENTORY_GetItemInBeltSlot",
-        "INVENTORY_GetHandItem",
+        "GetItemInBeltSlot",
+        "INVENTORYGetHandItem",
         "ITEM_CloneFromSerializedData",
         "GetCoords",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "FindBestSpotToSpawnItem",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ITEM_EditItemData_eItemFlag",
+        "EditItemDataItemFlag",
         "DropItem",
         "GetXPosFromDynamicPathUnit",
         "ITEMMODE_ConsumeItemAndRemove",
@@ -2627,7 +2627,7 @@
         "memset",
         "GetXPos",
         "GetYPos",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "CreatingMissile"
       ],
       "usedTypes": [
@@ -2677,8 +2677,8 @@
         "GetYSP1",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "SEED_InitDefault",
-        "InitSeed_Param_666",
+        "InitDefault",
+        "InitSeedParam666",
         "GetLevel",
         "GetSkillId",
         "CreatingAMissile"
@@ -2804,7 +2804,7 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "MONSTER_OnDeathTryScheduleRevive",
-        "STATSEX_GetAlignment",
+        "StatsGetAlignment",
         "EVENT_RemoveUnitTimersByType",
         "SetEvent"
       ],
@@ -2850,12 +2850,12 @@
         "MONSTER_SelfResurrect",
         "EVENT_RemoveUnitTimersByType",
         "CheckForModeZeroDeath",
-        "STATES_HasUdeadFlagState",
-        "STATSEX_GetAlignment",
+        "StatesHasUdeadFlagState",
+        "StatsGetAlignment",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "UNITS_GetRoom",
-        "CheckCollision_BlockAll_Type",
+        "UnitGetRoom",
+        "CheckCollisionBlockAllType",
         "SetEvent",
         "GetAiArgument",
         "D2CheckIfCorpseIsConsumable",
@@ -2944,7 +2944,7 @@
       "calledFunctions": [
         "MONSTER_HandleMinionDeath",
         "CheckForModeZeroDeath",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "SetEvent",
         "GetOwnerUnit",
         "RemovePetByGuidAndNotify",
@@ -2990,10 +2990,10 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "UMOD_SetLevelAndAttackRating",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_Levels_GetMonLvlForDifficulty",
-        "STATLIST_SetUnitStat",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelsGetMonLvlForDifficulty",
+        "SetUnitStat",
         "GetStatsByFlags",
         "D2AddStatToStatsListEx",
         "GetInstructionPointer",
@@ -3041,7 +3041,7 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "MONSTER_AoEPhysicalDamage",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "memset",
         "GetXPos",
         "GetYPos",
@@ -3134,8 +3134,8 @@
       "calledFunctions": [
         "MONSTER_SuicideExplosion",
         "memset",
-        "STATSEX_GetCurrentStat",
-        "MONSTER_CalculateLevelScaledStats",
+        "StatsGetCurrentStat",
+        "CalcLevelScaledStats",
         "GetYPos",
         "GetXPos",
         "CreatingAMissile",
@@ -3734,7 +3734,7 @@
         "MONSTER_AddUniqueModifier",
         "SetUniqueMonsterType",
         "CountActiveUMods",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "UMOD_ApplyEnchantmentsToMonster"
       ],
       "usedTypes": [
@@ -3774,7 +3774,7 @@
         "MONSTER_PromoteToUnique",
         "SetUniqueMonsterType",
         "MONSTER_RollAndAssignUMods",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "UMOD_ApplyEnchantmentsToMonster",
         "SetUnsetSummonerFlags"
       ],
@@ -3808,7 +3808,7 @@
       "calledFunctions": [
         "SPAWN_UniqueMonster",
         "__security_check_cookie",
-        "TXT_SuperUniques_GetLine",
+        "SuperUniquesGetLine",
         "SERVER_SpawnMonsterInternal",
         "GetMonUModList",
         "MONSTER_SetMonsterDataField0x26",
@@ -3821,12 +3821,12 @@
         "QUEST_AttachToUnitByQuestId",
         "AttachCorrectAiFunctionToMonster",
         "InitUmods",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "SpawnMonsterAtUnit",
         "SpawnMinions_BySlot",
         "QUEST_OnUniqueMonsterSpawned",
         "AssignMinionOwner",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetMonsterBaseId"
       ],
       "usedTypes": [
@@ -3967,15 +3967,15 @@
         "MONSTER_RecalculateCombatStats",
         "SKILLS_CalcPetSkillDamage",
         "GetStatsByFlags",
-        "STATLIST_RemoveAllStats",
+        "RemoveAllStats",
         "GetGamePointer",
-        "STATSEX_GetAlignment",
-        "STATSEX_GetCurrentStat",
+        "StatsGetAlignment",
+        "StatsGetCurrentStat",
         "MONSTER_CalculateCorpseBombDamage",
         "memset",
-        "MONSTER_CalculateLevelScaledStats",
+        "CalcLevelScaledStats",
         "D2AddStatToStatsListEx",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "GetClassId"
       ],
       "usedTypes": [
@@ -4094,7 +4094,7 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "MONSTER_SetSandLeaperHitResultFlag",
-        "UNIT_GetUnitState"
+        "StatsGetState"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -4161,8 +4161,8 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "MONSTER_GetHpPercent128",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_GetMaxLifeFromUnit"
+        "StatsGetCurrentStat",
+        "GetMaxLifeFromUnit"
       ],
       "usedTypes": [
         "D2UnitStrc",

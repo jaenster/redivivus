@@ -290,7 +290,7 @@
         "MONSTER_FreeAllResources",
         "FreeCombat",
         "UNITS_FreeInventoryItems",
-        "STRUCT_FreeInventory",
+        "FreeInventory",
         "Free",
         "FreeMonsterAi",
         "MONSTERDATA_FreeMonsterMode",
@@ -363,7 +363,7 @@
         "MONSTERAI_RescheduleThink",
         "EVENT_RemoveUnitTimersByType",
         "SetEvent",
-        "TXT_MonStats_GetBaseId"
+        "MonStatsGetBaseId"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -520,7 +520,7 @@
       "calledFunctions": [
         "MONSTER_RollComponentAppearance",
         "GetComponentsData",
-        "RANDOM_RandomNumberSelector"
+        "RandomRandomNumberSelector"
       ],
       "usedTypes": [
         "D2MonsterRegionFieldStrc",
@@ -579,16 +579,16 @@
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
         "MONSTER_CreateAndEquipItem",
-        "STRUCT_CreatePlayerInventory",
+        "CreatePlayerInventory",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
         "ITEM_CreateFromTemplate",
-        "ITEM_EditItemData_eItemFlag",
+        "EditItemDataItemFlag",
         "SetBodyLoc",
         "GetBodyLocation",
         "SERVER_EquipItemToBodyLoc",
         "FreeServerUnit",
-        "STATLIST_GetMaxDurabilityFromUnit",
-        "STATLIST_SetUnitStat"
+        "GetMaxDurabilityFromUnit",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -638,10 +638,10 @@
       "calledFunctions": [
         "MONSTER_KillAllInLevel",
         "GetActNoFromLevelNumber",
-        "DRLGROOM_GetRoomFromAct",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetRoomFromAct",
+        "DrlgRoomGetLevelIdFromRoom",
         "CheckForModeZeroDeath",
-        "STATSEX_GetAlignment",
+        "StatsGetAlignment",
         "MONMODE_InitModeChange",
         "MONSTERAI_ExecuteLifecycleTransition"
       ],
@@ -687,30 +687,30 @@
       "calledFunctions": [
         "MONSTER_InitStats",
         "MONSTER_RollComponentAppearance",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "MONSTER_InitLevelDifficultyScaling",
-        "MONSTER_GetMercType",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_Levels_GetMonLvlForDifficulty",
+        "GetMercType",
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelsGetMonLvlForDifficulty",
         "AllocStatListEx",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "memset",
-        "MONSTER_CalculateLevelScaledStats",
-        "RANDOM_RandomNumberSelector",
+        "CalcLevelScaledStats",
+        "RandomRandomNumberSelector",
         "D2ApplyPercent",
-        "MONSTER_ApplyDifficultyScaling",
+        "ApplyDifficultyScaling",
         "AllocStatList",
-        "STATLIST_AttachStatListToUnit",
-        "STRUCT_CreatePlayerInventory",
-        "ValidateClassId",
+        "AttachStatListToUnit",
+        "CreatePlayerInventory",
+        "CheckClassId",
         "SUNITPROXY_GetNpcInventory",
-        "STRUCT_CreateSkillsList",
+        "CreateSkillsList",
         "SetSkill",
-        "SKILLS_GetSkillByEnum",
+        "GetSkillByEnum",
         "SetSkillMode",
-        "MONSTERS_OnInitMonster_NoOp",
+        "OnInitMonsterNoOp3",
         "MONSTER_GetMonPropTxtRecord",
-        "ITEMMOD_ApplyPropertyToUnitStatsExpansion",
+        "ApplyPropertyToUnitStatsExpansion",
         "SKILLASS_EquipSummonItems",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -773,7 +773,7 @@
         "InitializeSpawnCount",
         "MONSTER_InitStats",
         "AttachCorrectAiFunctionToMonster",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "AttachToUnit",
         "InitAnimFrame",
         "FreeCombatAndChangeAnimMode"
@@ -824,7 +824,7 @@
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
         "MONSTER_TransformMonsterClass",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "MONSTER_FreeAllResources",
         "STRUCT_FillDataMonster",
         "ChangeAnimMode"

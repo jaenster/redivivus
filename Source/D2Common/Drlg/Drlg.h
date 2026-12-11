@@ -102,8 +102,8 @@ struct D2DrlgLevelDataList {
 #ifndef D2_DEFINED_D2DrlgLevelDataPresetArea
 #define D2_DEFINED_D2DrlgLevelDataPresetArea
 struct D2DrlgLevelDataPresetArea {
-    /* 0x00 */ struct D2DrlgMapStrc * pDrlgMap; // Pointer to the main DrlgMap for this preset level. Set in InitializeRoomEx via DRLGPRESET_AllocDrlgMap. Cleared to NULL on free.
-    /* 0x04 */ int nPickedFile; // Index of the randomly picked map file variant (0-based). Set from RANDOM_RandomNumberSelector over LvlPrest.Files count. -1 if only one file variant.
+    /* 0x00 */ struct D2DrlgMapStrc * pDrlgMap; // Pointer to the main DrlgMap for this preset level. Set in InitializeRoomEx via AllocDrlgMap. Cleared to NULL on free.
+    /* 0x04 */ int nPickedFile; // Index of the randomly picked map file variant (0-based). Set from RandomRandomNumberSelector over LvlPrest.Files count. -1 if only one file variant.
 };
 
 #endif // D2_DEFINED_D2DrlgLevelDataPresetArea
@@ -280,10 +280,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgLevelDataWildernessLevel {
     /* 0x060 */ int nGridCoordsHeight; // Coords grid height = WorldSize.y / 8
     /* 0x064 */ struct D2DrlgVertexStrc * pVertices; // Main vertex circular linked list defining level boundary
     /* 0x068 */ struct D2DrlgVertexStrc * pAdjacentVertices[6]; // Per-exit adjacent-level vertex lists / path heads, indexed by exit index (0..5)
-    /* 0x080 */ D2DrlgExitPointStrc aExitPoints1[6]; // Per-exit point array (6 exits). Built by DRLGOUTROOM_BuildExitPointArray; source side in FindPathBetweenExits
-    /* 0x0F8 */ D2DrlgExitPointStrc aExitPoints2[6]; // Per-exit point array (6 exits). START coords in DRLGOUTROOM_FindPathBetweenExits
-    /* 0x170 */ D2DrlgExitPointStrc aExitPoints3[6]; // Per-exit point array (6 exits). TARGET coords in DRLGOUTROOM_FindPathBetweenExits
-    /* 0x1E8 */ D2DrlgExitPointStrc aExitPoints4[6]; // Per-exit point array (6 exits). Computed target positions by DRLGOUTROOM_ComputeExitTargetPositions
+    /* 0x080 */ D2DrlgExitPointStrc aExitPoints1[6]; // Per-exit point array (6 exits). Built by BuildExitPointArray; source side in FindPathBetweenExits
+    /* 0x0F8 */ D2DrlgExitPointStrc aExitPoints2[6]; // Per-exit point array (6 exits). START coords in FindPathBetweenExits
+    /* 0x170 */ D2DrlgExitPointStrc aExitPoints3[6]; // Per-exit point array (6 exits). TARGET coords in FindPathBetweenExits
+    /* 0x1E8 */ D2DrlgExitPointStrc aExitPoints4[6]; // Per-exit point array (6 exits). Computed target positions by CalcExitTargetPositions
     /* 0x260 */ int nExitCount; // Number of exit points (0..6); zeroed then incremented as exits are built
     /* 0x264 */ struct D2DrlgOrthStrc * pOrthData; // Linked list of orthogonal room connection data, freed by FreeRoomData
 }; D2_PACKED_END
@@ -309,139 +309,139 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgPresetTypeTablesStrc {
 namespace D2Common::Drlg {
 
 // Function declarations
-void __fastcall PLAYER_SetSkillHitFlagAndStoreTarget(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nUnitType, int32_t nUid);
-int32_t __stdcall TXT_LevelDefs_GetLevelType(eD2LevelId eLevel);
+void __fastcall PlayerSetSkillHitFlagAndStoreTarget(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nUnitType, int32_t nUid);
+int32_t __stdcall LevelDefsGetLevelType(eD2LevelId eLevel);
 eAct __stdcall GetActNoFromLevelNumber(eD2LevelId eLevel);
-int32_t __stdcall TXT_LevelDefs_GetSaveMonsters(eD2LevelId eLevel);
-int32_t __stdcall TXT_LevelDefs_GetLOSDraw(eD2LevelId eLevel);
-// Iterates all substitution groups in a DRLG level-sub file and attempts to place each group's tile pattern on the outdoor room grid. Act 1: sweeps interior grid positions, applies overlap-checked tiles directly. Act 2: matches tile types and applies a randomly selected variant (using pSubTxt probability and the room seed) at each matching grid cell. Writes tile data via DRLGOUTDOOR_ApplyLvlSubTileData.
+int32_t __stdcall LevelDefsGetSaveMonsters(eD2LevelId eLevel);
+int32_t __stdcall LevelDefsGetLOSDraw(eD2LevelId eLevel);
+// Iterates all substitution groups in a DRLG level-sub file and attempts to place each group's tile pattern on the outdoor room grid. Act 1: sweeps interior grid positions, applies overlap-checked tiles directly. Act 2: matches tile types and applies a randomly selected variant (using pSubTxt probability and the room seed) at each matching grid cell. Writes tile data via ApplyLvlSubTileData.
 void __stdcall CheckAll(struct D2DrlgWallLayerGridsStrc * pWallLayerGrids, struct D2LvlSubTxt * pSubTxt);
 // DRLG level-placement iterator: for the current node in pLevelUnknown, seeds or advances a directional-rotation state (8 compass directions, mod-8 wraparound) then computes the node's world-space position relative to its predecessor entry. Returns 0 when all 8 directions have been exhausted for this node (backtrack signal), 1 on a valid placement.
-BOOL __fastcall fpLevelDataEntry(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall LevelDataEntry(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Loads act-specific town tile project (.dt1) for Acts I–III by building a DATA\GLOBAL\Tiles path and loading into pDrlg->apTileProjects.
-void __fastcall DRLGACTMISC_LoadTileProjects(struct D2DrlgStrc * pDrlg);
-void __fastcall DRLGACT_FreeDrlgActMisc(struct D2DrlgStrc * pDrlg);
+void __fastcall LoadTileProjects(struct D2DrlgStrc * pDrlg);
+void __fastcall FreeDrlgActMisc(struct D2DrlgStrc * pDrlg);
 eD2LevelId __fastcall GetHoradricStaffTombLevelId(struct D2DrlgStrc * pDrlg);
 eDrlgDirection __fastcall GetDirectionFromCoordinates(struct D2DrlgCoordsStrc * pDrlgCoords, struct D2DrlgCoordsStrc * pDrlgCoords2);
 // The run at -0x2c is ONE 32-byte D2DrlgRoomCoordsStrc. Ghidra had the BASE right and the SIZE wrong: it typed only the first 16 bytes (the coords pair) and left the tile rect as loose stack, so AllocRoom copied stack garbage as the room's tile rect. Widening it to the full 32 bytes also recovers AllocRoom's first argument, which had decompiled as *(D2DrlgActStrc **)(sTileRect.bottom + 0x46c) and is really pDrlg->pAct.
 // Method note: fixing the PROTOTYPE and letting the decompiler derive the frame works; forcing a struct onto a frame offset that is one dword off produces coherent-looking but wrong field assignments. QUEST_OnNpcDeactivate (00543d50) is the same lesson from the other direction - once its three arguments were declared, Ghidra found the D2QuestArgStrc on its own.
 void __fastcall RollSeed(struct D2DrlgStrc * pDrlg, struct D2RoomExStrc * pRoomEx);
-struct D2DrlgLevelWarpCoordinatesStrc * __fastcall DRLGWARP_GetWarpCoordinatesFromRoomEx(struct D2RoomExStrc * pRoomEx);
+struct D2DrlgLevelWarpCoordinatesStrc * __fastcall GetWarpCoordinatesFromRoomEx(struct D2RoomExStrc * pRoomEx);
 // Initializes a level's seed and dispatches generation based on eDrlgType (maze / preset / outdoor). Always runs InitRelated and initializes warp coordinates after generation.
 void __stdcall InitLevel(struct D2DrlgLevelStrc * pLevel);
 // Gets the bounding rectangle (min/max X/Y) of all rooms in a level by iterating pRoomExFirst linked list and comparing each room's sCoords.
 void __fastcall GetMinAndMaxCoordinatesFromLevel(struct D2DrlgLevelStrc * pLevel, int * pOutMinX, int * pOutMinY, int * pOutMaxX, int * pOutMaxY);
 // Adjusts all RoomEx world positions in a level to match the level's own world position. Called by GenerateLevel after rooms are placed. Asserts level and rooms exist, and that room extents fit within level size.
-void __fastcall DRLGLEVEL_AdjustRoomCoordinates(struct D2DrlgLevelStrc * pLevel);
+void __fastcall AdjustRoomCoordinates(struct D2DrlgLevelStrc * pLevel);
 struct D2RoomExStrc * __fastcall GetRoomOfCoord(struct D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY);
-BOOL __fastcall LEVEL_CheckIfLevelIsTown(eD2LevelId eLevel);
-BOOL __fastcall DRLG_ReturnZero(eD2LevelId eLevelId);
-int __fastcall Unreferenced_00642770(eD2LevelId eLevel);
+BOOL __fastcall LevelCheckIfLevelIsTown(eD2LevelId eLevel);
+BOOL __fastcall Unknown1(eD2LevelId eLevelId);
+int __fastcall GetDrlgTypeFromLevelId(eD2LevelId eLevel);
 int __fastcall GetRoomByCoordsByLevel(struct D2DrlgStrc * pDrlg, int32_t nX, int32_t nY);
 // Allocates or returns existing D2DrlgActWarpsInfoStrc for a level. Copies Vis[8] and Warp[8] from LevelDefs.txt into nTargetArea[8] and nWarpId[8]. Linked list stored at pDrlg->pWarpsInfo (offset 0x90). Size: 0x48 bytes. Source: Drlg.cpp line 0x3E0.
-struct D2DrlgActWarpsInfoStrc * __fastcall DRLGACT_AllocWarpsInfo(struct D2DrlgStrc * pDrlg, eD2LevelId eLevel);
+struct D2DrlgActWarpsInfoStrc * __fastcall AllocWarpsInfo(struct D2DrlgStrc * pDrlg, eD2LevelId eLevel);
 // Sets a warp connection in the warps info structure. First searches for existing entry matching eLevel, then finds an empty slot if nWarpInfoIndex is -1. Empty slot = nTargetArea[i]==0 && nWarpId[i]==-1.
-struct D2DrlgActWarpsInfoStrc * __fastcall DRLGACT_SetWarpConnection(struct D2DrlgActWarpsInfoStrc * pDrlgActWarpsInfo, eD2LevelId eLevel, int32_t nWarpId, int32_t nWarpInfoIndex);
-eAct __stdcall TXT_LvlTypes_GetActFromLvlTypeId(int32_t nLvlTypeId);
-BOOL __fastcall DRLGACTMISC_CheckFlag0x1(struct D2DrlgStrc * pDrlg);
-// Initializes the per-act tile cache entry (D2DrlgTileDataStrc) for a given D2DrlgStrc by looking up the first matching tile from all tile projects using TileProjectFindTilesInAllProjects, then populating pDrlgActSub18 via DRLGROOMTILE_FillTileData. Act 0 uses tile type 0/subtype 0, Act 1 uses subtype 1, Act 2 uses type 0x1d/subtype 0xC. Halts on null inputs or no tile found.
+struct D2DrlgActWarpsInfoStrc * __fastcall SetWarpConnection(struct D2DrlgActWarpsInfoStrc * pDrlgActWarpsInfo, eD2LevelId eLevel, int32_t nWarpId, int32_t nWarpInfoIndex);
+eAct __stdcall LvlTypesGetActFromLvlTypeId(int32_t nLvlTypeId);
+BOOL __fastcall CheckFlag0x1(struct D2DrlgStrc * pDrlg);
+// Initializes the per-act tile cache entry (D2DrlgTileDataStrc) for a given D2DrlgStrc by looking up the first matching tile from all tile projects using TileProjectFindTilesInAllProjects, then populating pDrlgActSub18 via FillTileData. Act 0 uses tile type 0/subtype 0, Act 1 uses subtype 1, Act 2 uses type 0x1d/subtype 0xC. Halts on null inputs or no tile found.
 void __fastcall InitCache(struct D2DrlgStrc * pDrlg, struct D2DrlgTileDataStrc * pDrlgActSub18);
 // Allocates and initializes a D2DrlgLevelStrc (0x230 bytes).
 // Sets eDrlgType from LevelDefs.txt DrlgType, then dispatches:
-//   Type 1 (DRLGTYPE_RandomMaze): pDrlgLevelData = D2LvlMazeTxt* (from TXT_LvlMaze_FindLineByLevelId)
+//   Type 1 (DRLGTYPE_RandomMaze): pDrlgLevelData = D2LvlMazeTxt* (from LvlMazeFindLineByLevelId)
 //   Type 2 (DRLGTYPE_PresetArea): pDrlgLevelData = D2DrlgLevelDataPresetArea* (8 bytes allocated)
 //   Type 3 (DRLGTYPE_WildernessLevel): pDrlgLevelData = D2DrlgLevelDataWildernessLevel* (0x268 bytes allocated)
-struct D2DrlgLevelStrc * __fastcall DRLGACTMISC_AllocDrlgLevel(struct D2DrlgStrc * pDrlg, eD2LevelId eLevel);
-// Finds a D2DrlgLevelStrc by level ID in the pDrlg->pLevel linked list. If not found, allocates a new level via DRLGACTMISC_AllocDrlgLevel.
+struct D2DrlgLevelStrc * __fastcall AllocDrlgLevel(struct D2DrlgStrc * pDrlg, eD2LevelId eLevel);
+// Finds a D2DrlgLevelStrc by level ID in the pDrlg->pLevel linked list. If not found, allocates a new level via AllocDrlgLevel.
 struct D2DrlgLevelStrc * __stdcall GetLevelAndAlloc(struct D2DrlgStrc * pDrlg, int eLevelId);
-int32_t __fastcall ACTMISC_CountLevelRooms(struct D2DrlgStrc * pDrlg, eD2LevelId eLevel);
+int32_t __fastcall ActMiscCountLevelRooms(struct D2DrlgStrc * pDrlg, eD2LevelId eLevel);
 // Returns the D2RoomExStrc containing world coordinates (nX, nY). First checks pRoom itself then its nearby-room list; if not found, resolves the level via GetRoomByCoordsByLevel, allocating and initializing it if needed, then delegates to GetRoomOfCoord. Used to map world-space positions to their enclosing room during path-finding and spatial queries.
 struct D2RoomExStrc * __fastcall GetRoomOfCoords(int32_t nX, int32_t nY, struct D2DrlgStrc * pDrlg, struct D2RoomExStrc * pRoom, struct D2DrlgLevelStrc * pLevel);
-void __fastcall DRLGLEVEL_SetLevelSizeAndAlignVsDependentLevel(struct D2DrlgStrc * pDrlg, struct D2DrlgLevelStrc * pLevel);
+void __fastcall SetLevelSizeAndAlignVsDependentLevel(struct D2DrlgStrc * pDrlg, struct D2DrlgLevelStrc * pLevel);
 // Alloc/initialize D2DrlgStrc for an act. Seeds RNG from init seed, records seedLast. Act II: choose staff/boss tomb offsets (0..6) ensuring they differ. Act III: set act3 flag from seed LSB. Then load tile projects, init RoomEx priority queues, allocate levels for act, and init town level if requested.
-struct D2DrlgStrc * __fastcall DRLG_AllocDrlgActMisc(struct D2DrlgActStrc * pAct, eAct nActNo, struct D2PoolManagerStrc * pDS1MemPool, uint32_t dwInitSeed, eD2LevelId nTownLevelId, DWORD dwFlags, ::SGAMEDATA * pGame, BYTE nDifficulty, fAutoMap pfAutoMap, fTownAutoMap pfTownAutoMap);
+struct D2DrlgStrc * __fastcall AllocDrlgActMisc(struct D2DrlgActStrc * pAct, eAct nActNo, struct D2PoolManagerStrc * pDS1MemPool, uint32_t dwInitSeed, eD2LevelId nTownLevelId, DWORD dwFlags, ::SGAMEDATA * pGame, BYTE nDifficulty, fAutoMap pfAutoMap, fTownAutoMap pfTownAutoMap);
 void __fastcall AddActiveCountToDrlgLevel(struct D2DrlgLevelStrc * pLevel, int32_t nCount);
 void __fastcall ChangeActiveRoomBetweenLevels(struct D2RoomExStrc * pRoomEx, struct D2RoomExStrc * pRoomEx2);
 // Frees room tile data and near-room arrays for neighboring level rooms.
-BOOL __stdcall DRLG_FreeAdjacentLevelRoomData(struct D2DrlgLevelStrc * pLevel);
-void __fastcall DRLG_FreeInactiveLevelData(struct D2DrlgStrc * pDrlg);
-BOOL __stdcall DRLG_ReturnZero_Unref_00643600();
+BOOL __stdcall FreeAdjacentLevelRoomData(struct D2DrlgLevelStrc * pLevel);
+void __fastcall FreeInactiveLevelData(struct D2DrlgStrc * pDrlg);
+BOOL __stdcall Unknown3();
 // Propagates tile animation data from one room's tile list to another. Copies animation frame data from the source room's tiles to the destination room's tiles. From DrlgAnim.cpp.
-void __fastcall DRLGANIM_PropagateAnimationData(struct D2RoomExStrc * pRoomExSrc, struct D2RoomExStrc * pRoomExDst);
+void __fastcall PropagateAnimationData(struct D2RoomExStrc * pRoomExSrc, struct D2RoomExStrc * pRoomExDst);
 // Looks up tile library entry by type/index/subindex, randomly selects variant.
 // @blizzard FindHTile
-struct D2TileLibraryEntryStrc * __fastcall DRLG_FindHTile(struct D2RoomExStrc * pRoomEx, int nTileType, uint32_t nGridFlags);
+struct D2TileLibraryEntryStrc * __fastcall FindHTile(struct D2RoomExStrc * pRoomEx, int nTileType, uint32_t nGridFlags);
 void __fastcall FreeRoomEx(struct D2RoomExStrc * pRoomEx, BOOL bServerSide);
 // Loads DT1 tile files from LvlTypes.txt based on nDT1Mask, plus Blank/InvisWal/Warp.dt1.
-void __fastcall DRLGROOMEX_InitTileData(struct D2RoomExStrc * pRoomEx);
+void __fastcall InitTileData(struct D2RoomExStrc * pRoomEx);
 // Frees all grid and file data from a maze room's preset data.
-void __fastcall DRLGTILESUB_FreeDrlgFile(struct D2LvlSubTxt * pLvlSubTxtRecord);
-uint32_t __fastcall DRLGROOMEX_RollLevelSubstitutionMask(struct D2RoomExStrc * pRoomEx, int32_t nSubType, int32_t nSubTheme);
+void __fastcall FreeDrlgFile(struct D2LvlSubTxt * pLvlSubTxtRecord);
+uint32_t __fastcall RollLevelSubstitutionMask(struct D2RoomExStrc * pRoomEx, int32_t nSubType, int32_t nSubTheme);
 void __fastcall SubTypeWpShrine(struct D2DrlgWallLayerGridsStrc * pWallLayerGrids);
 // Returns whether the room's selected preset is a single-file type.
-BOOL __fastcall DRLGMAZE_IsPresetSingleFile(struct D2DrlgLevelStrc * pDrlgMap);
-BOOL __fastcall fpLDE1(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall IsPresetSingleFile(struct D2DrlgLevelStrc * pDrlgMap);
+BOOL __fastcall LDE1(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
 // Level-placement direction-enumeration callback (all 4 cardinal directions). On first call for a node, picks a random initial direction from the seeded RNG; on subsequent calls advances to the next direction (mod 4). Computes the candidate world-position of the current node relative to its predecessor's coords for each direction. Returns FALSE when all 4 directions have been exhausted.
-BOOL __fastcall fpLDE2(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall LDE2(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
 // DRLG level placement direction/flip iterator. Given the current node in pLevelUnknown, advances to the next (direction, flip) combination using the level seed RNG. On the first call initialises the direction and flip state; on subsequent calls steps to the next combo, returning FALSE when all combos for this node are exhausted. Computes the world-space position of the node relative to its predecessor entry for each of the 4 compass directions and 2 flip states.
-BOOL __fastcall fpLDE4(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall LDE4(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
 // DRLG level-placement step callback (LDE variant 3): computes the world position and size of the current maze/level node relative to its predecessor. On first visit for a node it seed-randomizes an initial direction (0..3) and flip bit; on later visits it advances the direction/step counter and returns FALSE when it cycles back to the initial state (no more placements). Sets the node's WorldSize (0x38x0x60 or rotated 0x60x0x38 by orientation) then, switching on direction and step parity, positions it adjacent to the previous node's coords (with 0x10 gap adjustments). Returns TRUE while a valid placement was produced, FALSE when exhausted.
-BOOL __fastcall fpLDE3(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
-BOOL __fastcall fpLDE5(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall LDE3(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall LDE5(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
 // Level-placement direction-enumeration callback restricted to 2 adjacent directions (dirs 1 and 2). On first call picks one of the two randomly from the seeded RNG; on the second call tries the other; returns FALSE when both are exhausted. Computes candidate world-position of the current node relative to its predecessor for each tried direction. Used by the placement backtracker for corridors/narrow-linkage nodes.
-BOOL __fastcall DRLGPLACE_Adjacent2DirRandom(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall Adjacent2DirRandom(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
 // For the current placement node, iterates through all 8 cardinal/diagonal directions (seeded randomly on first visit) and positions the node adjacent to its predecessor in the chosen direction. Returns FALSE when all 8 directions have been exhausted (backtrack signal).
-BOOL __fastcall DRLGPLACE_Adjacent8DirAligned(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall Adjacent8DirAligned(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
 // Places the current DRLG level node adjacent to its predecessor in one of 4 cardinal directions (dir 0-3), with random mirroring controlled by a single seed bit. Sets the node's WorldPosition relative to the previous node's WorldPosition+WorldSize; the mirrored path sets gdwDrlgLevelPlacementFlags=0x800000 (connector side flag) and the non-mirrored path sets 0x400000. Always returns TRUE.
-BOOL __fastcall DRLGPLACE_Adjacent4DirMirrored(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall Adjacent4DirMirrored(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
 // DRLG Act 1 wilderness level-placement validator (level-data fn 1). For the candidate placement at index nIndexMax, checks its room rect does not overlap any prior placed room (FreeRoomEx) except its declared previous node. Then applies level-specific rules: Rogue Encampment returns a layout code from RogueEncampentLayout indexed by the current and previous nodes' direction/step counters; Burial Grounds rejects (returns 0) if another entry shares the same previous-node and same current direction. Returns 1 (valid) / 0 (invalid) or the encampment layout selector. Part of the recursive Act 1 level graph builder.
-int32_t __fastcall DRLGPLACE_ACT1_ValidatePlacementList1(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
+int32_t __fastcall CheckPlacementList1(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
 // Validates that the candidate node at nIndexMax does not overlap any previously placed nodes (excluding its predecessor). As a special Act 1 rule, it also temporarily inflates node 0's bounding box by 200 units north/south and checks non-overlap against the last node, enforcing a minimum gap between the dungeon entrance and exit.
-int __fastcall DRLGPLACE_ACT1_ValidatePlacementList2WithGap(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
-int32_t __fastcall DRLGPLACE_ACT2_ValidatePlacementList1(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
-int __fastcall DRLGPLACE_ACT2_ValidatePlacementList2(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
-int32_t __fastcall DRLGPLACE_ACT5_ValidatePlacementList3(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
-int32_t __fastcall DRLGPLACE_ACT4_ValidatePlacementList1(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
-int __fastcall DRLGPLACE_ACT4_ValidatePlacementList2(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
+int __fastcall CheckPlacementList2WithGap(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
+int32_t __fastcall CheckPlacementList1B(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
+int __fastcall CheckPlacementList2(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
+int32_t __fastcall CheckPlacementList3(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
+int32_t __fastcall CheckPlacementList1C(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
+int __fastcall CheckPlacementList2B(struct D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax);
 // For outdoor (eDrlgType==3) Act 1 wilderness levels, walks the gaWildernessLevelSeedOffsets table and OR-writes orientation/connectivity flags into the level's pDrlgLevelData. Each 30-entry table record encodes five conditional rules matching level ID, excluded IDs, and two direction-table values; matching rules contribute a flag bit to the level data.
-void __fastcall ACT1_fpLevelDataFn2_A(struct D2DrlgLevelStrc * pLevel, int nNodeOffset, int * nDirTableBase);
+void __fastcall SetWildernessLevelFlags(struct D2DrlgLevelStrc * pLevel, int nNodeOffset, int * nDirTableBase);
 // Lays out a connected group of DRLG levels from a level-data list. Seeds a temporary placement struct from the DRLG seed, fills each node's world size from LevelDefs (per difficulty), then drives a placement callback per node with backtracking (failed placement rewinds to the previous node). Second pass allocates each level (GetLevelAndAlloc), copies computed world position/size, sets the preset file for Rogue Encampment (1) / Lut Gholein (0x28) from the placement direction, and for Black Marsh (6) picks the Outer Cloister (0x1b) layout file via seed advance, invokes the optional per-level callback, and wires prev/next warp connections (skipped for act 4). Inputs: level-data list, two optional callbacks, target DRLG.
-void __fastcall DRLGGRID_OrFlagOnCellList(struct D2DrlgGridStrc * nGridPtr, struct D2DrlgVertexStrc * pnCellNode, int32_t nFlag);
+void __fastcall OrFlagOnCellList(struct D2DrlgGridStrc * nGridPtr, struct D2DrlgVertexStrc * pnCellNode, int32_t nFlag);
 // Initializes the DRLG collision/tile grids for a room during level generation. Allocates three D2DrlgGridStrc grids (tile-type, wall, floor) sized to the room's world dimensions from the room's memory pool, seeds the floor grid's border cells, and runs Act-1 outdoor room grid setup for ACT_I. Decodes the room's waypoint and shrine sub-counts from eRoomExFlags and lays out their sub-tiles via SubTypeWpShrine using the level's SubWaypoint/SubShrine ids. Applies a level-type-specific grid flag (special areas) to empty floor cells, then finalizes the wall and floor grids. __fastcall, no return value.
-void __fastcall DRLGROOMEX_AllocAndInitRoomGrids(struct D2RoomExStrc * pRoomEx);
-void __fastcall DRLGROOMEX_InitializeOutdoorRoom(struct D2RoomExStrc * pRoomEx);
+void __fastcall AllocAndInitRoomGrids(struct D2RoomExStrc * pRoomEx);
+void __fastcall InitOutdoorRoom(struct D2RoomExStrc * pRoomEx);
 // Returns nonzero if outdoor border flag (0x80) is set in room data.
-uint32_t __fastcall DRLGOUTROOM_HasOutdoorBorderFlag(struct D2RoomExStrc * pRoomEx);
-BOOL __fastcall DRLGPLACE_OrientedFixedOffset(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
-BOOL __fastcall DRLGPLACE_OrientedAbsolutePos(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+uint32_t __fastcall HasOutdoorBorderFlag(struct D2RoomExStrc * pRoomEx);
+BOOL __fastcall OrientedFixedOffset(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall OrientedAbsolutePos(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
 // Chooses a binary orientation (0=vertical 0x40×0xA0, 1=horizontal 0xA0×0x40) for the current placement node, cycling through both on successive calls (returns FALSE when both tried). Positions the node relative to its predecessor using a 4-entry offset table indexed by (curDir*2 + prevDir), from gnDrlgLevelGenerationState/Flags globals.
-BOOL __fastcall DRLGPLACE_OrientedTableLookup(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
+BOOL __fastcall OrientedTableLookup(struct D2DrlgLevelPlacementStrc * pLevelUnknown);
 // Places border presets (Type A pattern) for Act 3 Kurast outdoor levels. Spawns north/south edge presets (0x25D-0x25E) with special portal variants, east/west walls (0x25F-0x260), and four corner presets (0x261-0x264). Called by BuildKurast.
-void __fastcall DRLGOUTJUNG_BuildKurastDocktownBorders(struct D2DrlgLevelStrc * pLevel);
+void __fastcall BuildKurastDocktownBorders(struct D2DrlgLevelStrc * pLevel);
 // Places border presets (Type B pattern) for Act 3 Kurast outdoor levels. Similar to Type A but with different preset IDs (0x26B-0x272) and swapped portal placement logic on the borders. Called by BuildKurast.
-void __fastcall DRLGOUTJUNG_BuildKurastUpperBorders(struct D2DrlgLevelStrc * pLevel);
+void __fastcall BuildKurastUpperBorders(struct D2DrlgLevelStrc * pLevel);
 // Places border presets (Type C pattern) for Act 3 Kurast outdoor levels. Uses preset IDs 0x27C-0x283. The north edge has centered portal variants while the south edge uses offset-based variants. Called by BuildKurast.
-void __fastcall DRLGOUTJUNG_BuildKurastCausewayBorders(struct D2DrlgLevelStrc * pLevel);
-// Finds an exit point at the half-width column of the outdoor level. Wrapper around FindExitPointOnColumn that passes X = (level width / 2) - 1. Called by DRLGOUTROOM_ComputeExitTargetPositions.
-void __fastcall DRLGOUTROOM_FindLeftExitPosition(struct D2DrlgLevelStrc * pLevel, int * pOutX, int * pOutY);
+void __fastcall BuildKurastCausewayBorders(struct D2DrlgLevelStrc * pLevel);
+// Finds an exit point at the half-width column of the outdoor level. Wrapper around FindExitPointOnColumn that passes X = (level width / 2) - 1. Called by CalcExitTargetPositions.
+void __fastcall FindLeftExitPosition(struct D2DrlgLevelStrc * pLevel, int * pOutX, int * pOutY);
 // Finds an exit point at the near-full-width column of the outdoor level. Wrapper around FindExitPointOnColumn that passes X = level width - 2.
-void __fastcall DRLGOUTROOM_FindRightExitPosition(struct D2DrlgLevelStrc * pLevel, int * pOutX, int * pOutY);
+void __fastcall FindRightExitPosition(struct D2DrlgLevelStrc * pLevel, int * pOutX, int * pOutY);
 // Autotiling: computes 8-bit neighbor mask, looks up wall orientation from 256-entry table.
-void __stdcall DRLGOUTROOM_ComputeWallOrientations(struct D2RoomExStrc * pLevel);
+void __stdcall CalcWallOrientations(struct D2RoomExStrc * pLevel);
 // Orchestrator: initializes grid, clips vertices, computes wall orientations for Act1 outdoor rooms.
-void __fastcall DRLGOUTROOM_InitAct1RoomGridCells(struct D2DrlgLevelStrc * pLevel, struct D2RoomExStrc * pLevelRoom);
-// Builds the wilderness outdoor-level exit-point array. For levels with linked orth (sub-level) data, emits one exit per orth link (positioned by DrlgDirection NE/NW/SE/SW or special 0x1a), setting eType from the direction. For grid-based levels, scans the level's preset + outdoor grid cells, classifying each cell's GetGridFlags preset code (4/5/6/7/0x18/0x19/0x1c/0x33/0x34) into an exit eType (0..3, 4=none) and recording world X/Y. Increments pDrlgLevelData->nExitCount per emitted exit (into aExitPoints1), then snaps each vertex to the grid via DRLGOUTROOM_SnapVertexToGrid. Side effect: populates the level's exit-point table used for connecting adjacent wilderness levels.
-void __stdcall DRLGOUTROOM_BuildExitPointArray(struct D2DrlgLevelStrc * pLevel);
-// DRLG outdoor wilderness level generation: computes target positions for each of a level's exits, writing into the wilderness level data's aExitPoints4 array. If the level has the left-exit flag (0x10) and DRLGOUTROOM_FindLeftExitPosition yields a valid cell, all exits are placed along that left edge (eType 0 or 2 by X comparison). Otherwise it averages the existing exit grid positions (or uses the grid center for a single exit) and does an 8-ring spiral search (gaExitSpiralOffsetX/Y) for the first empty grid cell via DRLGOUTDOOR_IsGridCellEmpty, placing exit 0 there (eType 4) and copying it to the rest. Finally snaps every exit vertex to the grid via DRLGOUTROOM_SnapVertexToGrid.
-void __stdcall DRLGOUTROOM_ComputeExitTargetPositions(struct D2DrlgLevelStrc * pLevel);
+void __fastcall InitAct1RoomGridCells(struct D2DrlgLevelStrc * pLevel, struct D2RoomExStrc * pLevelRoom);
+// Builds the wilderness outdoor-level exit-point array. For levels with linked orth (sub-level) data, emits one exit per orth link (positioned by DrlgDirection NE/NW/SE/SW or special 0x1a), setting eType from the direction. For grid-based levels, scans the level's preset + outdoor grid cells, classifying each cell's GetGridFlags preset code (4/5/6/7/0x18/0x19/0x1c/0x33/0x34) into an exit eType (0..3, 4=none) and recording world X/Y. Increments pDrlgLevelData->nExitCount per emitted exit (into aExitPoints1), then snaps each vertex to the grid via sSnapVertexToGrid. Side effect: populates the level's exit-point table used for connecting adjacent wilderness levels.
+void __stdcall BuildExitPointArray(struct D2DrlgLevelStrc * pLevel);
+// DRLG outdoor wilderness level generation: computes target positions for each of a level's exits, writing into the wilderness level data's aExitPoints4 array. If the level has the left-exit flag (0x10) and FindLeftExitPosition yields a valid cell, all exits are placed along that left edge (eType 0 or 2 by X comparison). Otherwise it averages the existing exit grid positions (or uses the grid center for a single exit) and does an 8-ring spiral search (gaExitSpiralOffsetX/Y) for the first empty grid cell via IsGridCellEmpty, placing exit 0 there (eType 4) and copying it to the rest. Finally snaps every exit vertex to the grid via sSnapVertexToGrid.
+void __stdcall CalcExitTargetPositions(struct D2DrlgLevelStrc * pLevel);
 // Main exit linker: builds exits, computes targets, A* pathfinds, builds vertex paths.
-void __fastcall DRLGOUTROOM_LinkOutdoorRoomExits(struct D2DrlgLevelStrc * pLevel);
+void __fastcall LinkOutdoorRoomExits(struct D2DrlgLevelStrc * pLevel);
 // Core A* loop: expands nodes, computes f=g+h, uses 900-node pool.
-struct D2DrlgOutRoomPathNodeStrc * __stdcall DRLGOUTROOM_PathSearchStep(struct D2DrlgOutRoomPathPoolStrc * ppNodeList, int32_t nMaxFCost, struct D2DrlgLevelStrc * pLevelCtx, int * pnTargetPos);
-// DRLG level-generation: builds the room-graph path connecting wilderness level exit pair nExitIndex (aExitPoints2 start -> aExitPoints3 target, both converted from world to 8-unit grid coords). If the two exits are adjacent (Manhattan <=1) it just allocates two vertices directly. Otherwise runs an iterative A*-style search (DRLGOUTROOM_PathSearchStep over a ~9000-int node pool, growing the cost bound each pass) and, on success, walks the result node chain allocating a D2DrlgVertexStrc list into pWildData->pAdjacentVertices[nExitIndex] (positions from node[3]/[4]). Returns TRUE if a path was built, FALSE if no path within the cost budget. Vertices come from the level's DRLG memory pool.
-BOOL __fastcall DRLGOUTROOM_FindPathBetweenExits(struct D2DrlgLevelStrc * pLevel, int32_t nExitIndex);
+struct D2DrlgOutRoomPathNodeStrc * __stdcall PathSearchStep(struct D2DrlgOutRoomPathPoolStrc * ppNodeList, int32_t nMaxFCost, struct D2DrlgLevelStrc * pLevelCtx, int * pnTargetPos);
+// DRLG level-generation: builds the room-graph path connecting wilderness level exit pair nExitIndex (aExitPoints2 start -> aExitPoints3 target, both converted from world to 8-unit grid coords). If the two exits are adjacent (Manhattan <=1) it just allocates two vertices directly. Otherwise runs an iterative A*-style search (PathSearchStep over a ~9000-int node pool, growing the cost bound each pass) and, on success, walks the result node chain allocating a D2DrlgVertexStrc list into pWildData->pAdjacentVertices[nExitIndex] (positions from node[3]/[4]). Returns TRUE if a path was built, FALSE if no path within the cost budget. Vertices come from the level's DRLG memory pool.
+BOOL __fastcall FindPathBetweenExits(struct D2DrlgLevelStrc * pLevel, int32_t nExitIndex);
 #endif // D2_MODULE_D2Common
 // 21 internal functions (defined in .cpp)
 

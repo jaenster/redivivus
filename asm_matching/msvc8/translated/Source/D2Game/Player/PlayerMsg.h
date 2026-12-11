@@ -458,7 +458,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSPacketClt0x33_NpcSell {
     /* 0x05 */ int nItemGUID;
     /* 0x09 */ uint16_t nMode;
     /* 0x0B */ uint16_t wUnused;
-    /* 0x0D */ int32_t nPrice; // Client-computed sell price: CalculateTransactionCost_Thunk result, sent by ClickItemLeft at 0049024c. The server ignores it and recomputes.
+    /* 0x0D */ int32_t nPrice; // Client-computed sell price: CalcTransactionCostThunk result, sent by ClickItemLeft at 0049024c. The server ignores it and recomputes.
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_MODULE_D2Game

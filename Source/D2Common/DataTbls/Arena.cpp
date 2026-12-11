@@ -20,7 +20,7 @@ namespace D2Common::DATATBLS::ArenaTbls {
 
 // Defines the binary field layout for arena.txt (Suicide, PlayerKill, PlayerKillPercent, MonsterKill, PlayerDeath, PlayerDeathPercent, MonsterDeath — all INT) and calls CompileTxt to parse and store the result into sgpTxtArena. In: pMemory pool.
 // 1.14d mac: 00139fea
-void __fastcall TXT_LoadArenaTxt(D2PoolManagerStrc * pMemory) {
+void __fastcall LoadArenaTxt(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc arena[8] = {
       {"Suicide", FIELDTYPE_INT, 0, 0, 0},
       {"PlayerKill", FIELDTYPE_INT, 0, 4, 0},
@@ -51,7 +51,7 @@ void __stdcall FreeArenaTxt() {
 }
 
 // Builds sgCharTemplateLevelIndex (int[64]): for each CharTemplate level the index of its first row. Rows (stride 0xf0, level byte at +0x1f) must be sorted by ascending level; halts at line 0x5c otherwise.
-static void __stdcall TXT_BuildCharTemplateLevelIndex(D2CharTemplateTxt * pCharTemplateTxt, int32_t nCount) {
+static void __stdcall sBuildCharTemplateLevelIndex(D2CharTemplateTxt * pCharTemplateTxt, int32_t nCount) {
     memset(sgCharTemplateLevelIndex, 0, sizeof(sgCharTemplateLevelIndex));
     int nPrevLevel = 0;
     int i = 0;
@@ -75,9 +75,9 @@ static void __stdcall TXT_BuildCharTemplateLevelIndex(D2CharTemplateTxt * pCharT
     } while (i < nCount);
 }
 
-// Arena preset-fighter roster loader (= beta D2Common ARENA_LoadCharTemplatesTxt, DATATBLS\Arena.cpp). LIVE in 1.14d: called by TXT_InitTxtFiles at game init, compiles chartemplate.txt into the level-indexed ArenaCharTemplate[] (0xF8-byte records: Name, class->index, level, str/int/Hitpoints/Mana/ManaRegenBonus/Velocity/AttackRate/OtherRate, RightSkill, Skill1-9+SkillLevel1-9, item1-15 (code/loc/count)). Retail ships no chartemplate.txt so it loads 0 rows. Provide the data file to populate the arena roster for arena mode; spawn via the GetCharTemplateRecord(level,n) accessors. Arena GAMEPLAY (rounds/combat) was the part actually cut.
+// Arena preset-fighter roster loader (= beta D2Common ARENA_LoadCharTemplatesTxt, DATATBLS\Arena.cpp). LIVE in 1.14d: called by InitTxtFiles at game init, compiles chartemplate.txt into the level-indexed ArenaCharTemplate[] (0xF8-byte records: Name, class->index, level, str/int/Hitpoints/Mana/ManaRegenBonus/Velocity/AttackRate/OtherRate, RightSkill, Skill1-9+SkillLevel1-9, item1-15 (code/loc/count)). Retail ships no chartemplate.txt so it loads 0 rows. Provide the data file to populate the arena roster for arena mode; spawn via the GetCharTemplateRecord(level,n) accessors. Arena GAMEPLAY (rounds/combat) was the part actually cut.
 // 1.14d mac: 0013a0da
-void __fastcall TXT_LoadCharTemplateTxt(D2PoolManagerStrc * pMemory) {
+void __fastcall LoadCharTemplateTxt(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc chartemplate[79] = {
       {"Name", FIELDTYPE_ASCII, 0x1d, 0, 0},
       {"class", FIELDTYPE_CODE_CHAR, 0, 0x1e, &ITEMS::Items::sgptDataTable->pTxtPlayerClassLink},
@@ -160,7 +160,7 @@ void __fastcall TXT_LoadCharTemplateTxt(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     sgpTxtCharTemplate = (D2CharTemplateTxt*)DataTbls::CompileTxt(pMemory, "chartemplate", chartemplate, &nTxtCharTemplateSize, 0xf0);
-    TXT_BuildCharTemplateLevelIndex(sgpTxtCharTemplate, nTxtCharTemplateSize);
+    sBuildCharTemplateLevelIndex(sgpTxtCharTemplate, nTxtCharTemplateSize);
 }
 
 // 1.14d mac: 0013b1ae
@@ -172,7 +172,7 @@ void __stdcall FreeCharTemplateTxt() {
 // Returns sgpTxtCharTemplate[sgCharTemplateLevelIndex[nLevelIndex] + nTemplate - 1]; halts (Arena.cpp line 245, nTemplate > 0) when nTemplate < 1 and (line 248) past nTxtCharTemplateSize.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 0013b1d7
-D2CharTemplateTxt * __fastcall TXT_CharTemplate_GetLine(int nTemplate, int nLevelIndex) {
+D2CharTemplateTxt * __fastcall CharTemplateGetLine(int nTemplate, int nLevelIndex) {
     if (nTemplate <= 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf5);
       exit(-1);

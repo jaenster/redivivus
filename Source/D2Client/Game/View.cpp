@@ -362,7 +362,7 @@ void __fastcall VIEW_ConvertViewCoordsToIsometric(D2GameViewStrc * pGameView, in
         exit(-1);
       }
 
-      D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv32(pGameView->nCenterX + nOffsetX, pGameView->nCenterY + nOffsetY, pOutX, pOutY);
+      D2Common::Drlg::Transform::OrthToIsoCoordsDiv32(pGameView->nCenterX + nOffsetX, pGameView->nCenterY + nOffsetY, pOutX, pOutY);
       return;
     }
 }
@@ -411,7 +411,7 @@ static D2_FORCEINLINE uint32_t VIEW_SeedRollBelow(D2SeedStrc * pSeed, int32_t nM
 void __stdcall VIEW_GenerateRandomViewParams(int32_t nStarIndex, int32_t bRespawn) {
     int32_t* const pStarX = &gaArcaneStarXPos[nStarIndex];
     D2SeedStrc* pStarSeed = gpArcaneStarsSeed;
-    const int32_t nStarXPos = bRespawn ? (D2_SeedRoll(pStarSeed) & 7) + UI::SpellSel::WindowSizeX - 1 : D2Common::Seed::UNIT_GetModuloFromSeed(pStarSeed, UI::SpellSel::WindowSizeX);
+    const int32_t nStarXPos = bRespawn ? (D2_SeedRoll(pStarSeed) & 7) + UI::SpellSel::WindowSizeX - 1 : D2Common::Seed::UnitGetModuloFromSeed(pStarSeed, UI::SpellSel::WindowSizeX);
     const int nWindowHeight = UI::ui::WindowSizeY;
     *pStarX = nStarXPos;
     gaArcaneStarYPos[nStarIndex] = VIEW_SeedRollBelow(pStarSeed, nWindowHeight);
@@ -426,8 +426,8 @@ void __stdcall DRAW_Overlay_ArcaneStars() {
     static uint32_t gbArcaneStarsInitialized; D2_STATIC_GUARD_BSS(gbArcaneStarsInitialized, "D2Client::GAME::View::DRAW_Overlay_ArcaneStars::gbArcaneStarsInitialized");
 
     if (!gbArcaneStarsInitialized) {
-      D2Common::Seed::SEED_InitDefault(gpArcaneStarsSeed);
-      D2Common::Seed::InitSeed_Param_666(gpArcaneStarsSeed, D2Common::Seed::SEED_GenerateRandomSeed(SHAKE_StartTickcount));
+      D2Common::Seed::InitDefault(gpArcaneStarsSeed);
+      D2Common::Seed::InitSeedParam666(gpArcaneStarsSeed, D2Common::Seed::GenerateRandomSeed(SHAKE_StartTickcount));
       for (int nShade = 0; nShade < 8; ++nShade) {
         int nBase = nShade * 0x80 / 7 + 0x80;
         D2SeedStrc* pSeed = gpArcaneStarsSeed;
@@ -577,14 +577,14 @@ static void DRAW_Background_Ancients(D2UnitStrc * pPlayerUnit) {
     D2SeedStrc* pAncientsCloudSeed = gpAncientsCloudSeed;
     if (gbAncientsCloudInitialized == '\0') {
       uint32_t nCloudSeedVal;
-      D2Common::Seed::SEED_InitDefault(gpAncientsCloudSeed);
+      D2Common::Seed::InitDefault(gpAncientsCloudSeed);
       dwResMode = GetTickCount();
-      nCloudSeedVal = D2Common::Seed::SEED_GenerateRandomSeed(dwResMode);
-      D2Common::Seed::InitSeed_Param_666(gpAncientsCloudSeed, nCloudSeedVal);
+      nCloudSeedVal = D2Common::Seed::GenerateRandomSeed(dwResMode);
+      D2Common::Seed::InitSeedParam666(gpAncientsCloudSeed, nCloudSeedVal);
       pAncientsCloudSeed = gpAncientsCloudSeed;
       nScrollOffset = 0;
       do {
-        nCloudSeedVal = D2Common::Seed::UNIT_GetModuloFromSeed(pAncientsCloudSeed, UI::SpellSel::WindowSizeX << 4);
+        nCloudSeedVal = D2Common::Seed::UnitGetModuloFromSeed(pAncientsCloudSeed, UI::SpellSel::WindowSizeX << 4);
         *(uint32_t*)((char*)gaAncientsCloudXPos + nScrollOffset) = nCloudSeedVal;
         ullSeedValue = D2_SeedRoll(pAncientsCloudSeed);
         *(uint32_t*)((char*)gaAncientsCloudYPos + nScrollOffset) = ullSeedValue % 0xfa;
@@ -779,7 +779,7 @@ void __fastcall ViewDraw2(D2GameViewStrc * pGameView) {
       if (SHAKE_Amplitude) {
         nShakeOffsetX = SHAKE_OFFSET_X << 0x10;
         nShakeOffsetY = SHAKE_OFFSET_Y << 0x10;
-        D2Common::Drlg::Transform::DRLG_ScreenToWorldShift5(&nShakeOffsetX, &nShakeOffsetY);
+        D2Common::Drlg::Transform::ScreenToWorldShift5(&nShakeOffsetX, &nShakeOffsetY);
         nXScale += nShakeOffsetX;
         nYScale += nShakeOffsetY;
       }
@@ -795,13 +795,13 @@ void __fastcall ViewDraw2(D2GameViewStrc * pGameView) {
 
     Draw::dInitWallDraw();
     pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl);
-    eD2LevelId level = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
+    eD2LevelId level = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (level == LEVEL_ArcaneSanctuary) {
       DRAW_Overlay_ArcaneStars();
     }
 
-    level = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    level = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (level == LEVEL_ArreatSummit) {
       DRAW_Background_Ancients(pPlayerUnit_lcl);
     } else {

@@ -48,7 +48,7 @@ typedef int (__fastcall *fpUnitTest)(D2UnitStrc *, D2UnitStrc *);
 
 namespace D2Common { namespace Units { namespace UnitFinds {
 
-// Returns TRUE if pUnit and pSrcUnit are in the same room or adjacent (neighbored) rooms. Gets the adjacent room list of pSrcUnit's room via DRLGROOM_GetAdjacentRoomsList, then linearly scans for pUnit's room. Asserts non-null inputs; halts with an internal error if either unit is null.
+// Returns TRUE if pUnit and pSrcUnit are in the same room or adjacent (neighbored) rooms. Gets the adjacent room list of pSrcUnit's room via DrlgRoomGetAdjacentRoomsList, then linearly scans for pUnit's room. Asserts non-null inputs; halts with an internal error if either unit is null.
 BOOL __stdcall AreUnitsInNeighboredRooms(D2UnitStrc * pUnit, D2UnitStrc * pSrcUnit) {
     D2RoomStrc* pUnitRoom;
     int nRoomIdx;
@@ -64,18 +64,18 @@ BOOL __stdcall AreUnitsInNeighboredRooms(D2UnitStrc * pUnit, D2UnitStrc * pSrcUn
         exit(-1);
       }
 
-      pSrcRoom = UNITS_GetRoom(pSrcUnit);
+      pSrcRoom = UnitGetRoom(pSrcUnit);
       if (!pSrcRoom) {
         return 0;
       }
 
-      pUnitRoom = UNITS_GetRoom(pUnitSaved);
+      pUnitRoom = UnitGetRoom(pUnitSaved);
       if (!pUnitRoom) {
         return 0;
       }
 
       D2RoomStrc** ppAdjacentRooms;
-      DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pSrcRoom, &ppAdjacentRooms, &nUnit);
+      DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pSrcRoom, &ppAdjacentRooms, &nUnit);
       for (nRoomIdx = 0; nRoomIdx < nUnit; nRoomIdx++) {
         if (ppAdjacentRooms[nRoomIdx] == pUnitRoom) {
           return 1;
@@ -86,7 +86,7 @@ BOOL __stdcall AreUnitsInNeighboredRooms(D2UnitStrc * pUnit, D2UnitStrc * pSrcUn
     }
 }
 
-// Searches all rooms adjacent to pRoom for a unit matching eUnitType and nClassId. Gets the adjacent room list via DRLGROOM_GetAdjacentRoomsList, then iterates each room's pUnitList chain comparing eUnitType and nClassId. Returns the first matching D2UnitStrc*, or NULL if not found. Halts with an internal error if pRoom is null.
+// Searches all rooms adjacent to pRoom for a unit matching eUnitType and nClassId. Gets the adjacent room list via DrlgRoomGetAdjacentRoomsList, then iterates each room's pUnitList chain comparing eUnitType and nClassId. Returns the first matching D2UnitStrc*, or NULL if not found. Halts with an internal error if pRoom is null.
 // 1.14d mac: 0018d856
 D2UnitStrc * __stdcall FindUnitInNeighboredRooms(D2RoomStrc * pRoom, eD2UnitType eUnitType, int32_t nClassId) {
     D2RoomStrc** ppAdjacentRooms;
@@ -96,7 +96,7 @@ D2UnitStrc * __stdcall FindUnitInNeighboredRooms(D2RoomStrc * pRoom, eD2UnitType
       exit(-1);
     }
 
-    DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoom);
+    DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoom);
     for (int nAdjacentRoomIdx = 0; nAdjacentRoomIdx < nRoom; nAdjacentRoomIdx++) {
       for (D2UnitStrc* pUnitIter = ppAdjacentRooms[nAdjacentRoomIdx]->pUnitList; pUnitIter; pUnitIter = pUnitIter->pRoomNext) {
         if ((!pUnitIter ? UNIT_COUNT : UnitGetType(pUnitIter)) == eUnitType && (!pUnitIter ? -1 : UnitGetClass(pUnitIter)) == nClassId) {
@@ -108,9 +108,9 @@ D2UnitStrc * __stdcall FindUnitInNeighboredRooms(D2RoomStrc * pRoom, eD2UnitType
     return nullptr;
 }
 
-static BOOL CheckRoomIfNotInRange(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nDistance) {
+static BOOL sCheckRoomIfNotInRange(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nDistance) {
     D2DrlgRoomCoordsStrc pCoords;
-    DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &pCoords);
+    DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &pCoords);
     if (nX - nDistance > pCoords.dwXStart && nY - nDistance > pCoords.dwYStart && nX + nDistance < pCoords.dwXSize + pCoords.dwXStart && nY + nDistance < pCoords.dwYSize + pCoords.dwYStart) {
       return 0;
     }
@@ -119,9 +119,9 @@ static BOOL CheckRoomIfNotInRange(D2RoomStrc * pRoom, int32_t nX, int32_t nY, in
 }
 
 // 1.14d mac: 0018da25
-static BOOL CheckRoomIfInRange(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nDistance) {
+static BOOL sCheckRoomIfInRange(D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nDistance) {
     D2DrlgRoomCoordsStrc pRoomCoords;
-    DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &pRoomCoords);
+    DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &pRoomCoords);
     if (!(nX + nDistance < pRoomCoords.dwXStart)) {
       if (nY + nDistance >= pRoomCoords.dwYStart || nY - nDistance <= pRoomCoords.dwYSize + pRoomCoords.dwYStart) {
         return 1;
@@ -174,13 +174,13 @@ D2UnitStrc * __stdcall GetNearestTestedUnit(D2UnitStrc * pUnit, int32_t nX, int3
     int32_t nBestDist;
     D2RoomStrc** ppRoomList;
     D2UnitStrc* pCandUnit;
-    D2RoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = UnitGetRoom(pUnit);
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x90);
       exit(-1);
     } else {
       BOOL bBadPtr;
-      DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppRoomList, &nRoomCount);
+      DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRoomList, &nRoomCount);
       pBestUnit = 0;
       nBestDist = 0xffff;
       if (!nRoomIdx) {
@@ -194,7 +194,7 @@ D2UnitStrc * __stdcall GetNearestTestedUnit(D2UnitStrc * pUnit, int32_t nX, int3
       }
 
       for (int i = 0; i < nRoomCount; i++) {
-        bBadPtr = CheckRoomIfInRange(ppRoomList[i], nX, nY, nRoomIdx);
+        bBadPtr = sCheckRoomIfInRange(ppRoomList[i], nX, nY, nRoomIdx);
         if (bBadPtr) {
           for (pCandUnit = ppRoomList[i]->pUnitList; pCandUnit; pCandUnit = pCandUnit->pRoomNext) {
             nDistToUnit = Collision::GetDistanceToXY(pCandUnit, nX, nY);
@@ -214,7 +214,7 @@ D2UnitStrc * __stdcall GetNearestTestedUnit(D2UnitStrc * pUnit, int32_t nX, int3
 }
 
 // @sourcefile .\UNITS\UnitFinds.cpp
-static void ExpandUnitFinds(D2UnitFindDataStrc * pUnitFindData, D2UnitStrc * pUnit) {
+static void sExpandUnitFinds(D2UnitFindDataStrc * pUnitFindData, D2UnitStrc * pUnit) {
     if (!pUnitFindData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc0);
       exit(-1);
@@ -228,7 +228,7 @@ static void ExpandUnitFinds(D2UnitFindDataStrc * pUnitFindData, D2UnitStrc * pUn
 
 // @sourcefile .\UNITS\UnitFinds.cpp
 // 1.14d mac: 0018da7e
-void __stdcall InitializeUnitFindData(D2PoolManagerStrc * pMemPool, D2UnitFindDataStrc * pUnitFindData, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nDistance, UNITFINDTEST nfpUnitTest, D2UnitFindArgStrc * pUnitFindArg) {
+void __stdcall InitUnitFindData(D2PoolManagerStrc * pMemPool, D2UnitFindDataStrc * pUnitFindData, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nDistance, UNITFINDTEST nfpUnitTest, D2UnitFindArgStrc * pUnitFindArg) {
     if (!pUnitFindData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe2);
       exit(-1);
@@ -267,7 +267,7 @@ void __stdcall FreeUnitFindData(D2UnitFindDataStrc * pUnitFindData) {
     pUnitFindData->pUnitsArray = 0;
 }
 
-// Predicate callback for the unit-find / nearby-unit search system. Tests one candidate pUnit against the search criteria in pUnitFindArg (center nX/nY, radius nDistance, type/state bitmask nFlags). Rejects on: result array full; out of squared range; unit type not enabled by flags; wrong life/death state (flag 0x1000 inverts to require dead); monster undead-only filter (4); missile non-targetable; not attackable (high bit) / not valid target (0x400); in-town exclusion (0x100); and a line-of-sight wall check (0x200) stepping cells via FIELDTBLS_StepFieldTowardsPoint + CheckCollision_BlockPlayerMissile. Optionally invokes a custom fpUnitTest (0x800). On pass, increments pUnitFindArg->nIndex and returns 1; else 0.
+// Predicate callback for the unit-find / nearby-unit search system. Tests one candidate pUnit against the search criteria in pUnitFindArg (center nX/nY, radius nDistance, type/state bitmask nFlags). Rejects on: result array full; out of squared range; unit type not enabled by flags; wrong life/death state (flag 0x1000 inverts to require dead); monster undead-only filter (4); missile non-targetable; not attackable (high bit) / not valid target (0x400); in-town exclusion (0x100); and a line-of-sight wall check (0x200) stepping cells via StepFieldTowardsPoint + CheckCollisionBlockPlayerMissile. Optionally invokes a custom fpUnitTest (0x800). On pass, increments pUnitFindArg->nIndex and returns 1; else 0.
 // 1.14d mac: 0018de03
 int32_t __stdcall TestUnit(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg) {
     BOOL bIsUndead;
@@ -351,7 +351,7 @@ int32_t __stdcall TestUnit(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg)
         }
       }
       if (nSearchFlags & 4) {
-        bIsUndead = Monsters::MONSTERS::MONSTER_IsMonsterUndead(pTestUnit);
+        bIsUndead = Monsters::MONSTERS::IsMonsterUndead(pTestUnit);
         bFailed = !bIsUndead;
         if (bFailed) {
           return 0;
@@ -395,24 +395,24 @@ int32_t __stdcall TestUnit(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg)
       return 0;
     }
     if (nSearchFlags & 0x100) {
-      pTownRoom = UNITS_GetRoom(pTestUnit);
-      bInTown = DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pTownRoom);
+      pTownRoom = UnitGetRoom(pTestUnit);
+      bInTown = DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTownRoom);
       if (bInTown) {
         return 0;
       }
     }
     if (pArgs->nFlags & 0x200U) {
       eCollisionFlags eCollision;
-      pUnitRoom = UNITS_GetRoom(pTestUnit);
+      pUnitRoom = UnitGetRoom(pTestUnit);
       if (pUnitRoom) {
-        bLOSStep = DATATBLS::FieldTbls::FIELDTBLS_StepFieldTowardsPoint(pArgs->pCoords, &nUnitFindArg, &nUnit);
+        bLOSStep = DATATBLS::FieldTbls::StepFieldTowardsPoint(pArgs->pCoords, &nUnitFindArg, &nUnit);
         while (bLOSStep) {
-          eCollision = Collision::CheckCollision_BlockPlayerMissile(pUnitRoom, nUnitFindArg, nUnit, COLLIDE_WALL);
+          eCollision = Collision::CheckCollisionBlockPlayerMissile(pUnitRoom, nUnitFindArg, nUnit, COLLIDE_WALL);
           if (eCollision == COLBIT_MISSILE_BARRIER) {
             return 0;
           }
 
-          bLOSStep = DATATBLS::FieldTbls::FIELDTBLS_StepFieldTowardsPoint(pArgs->pCoords, &nUnitFindArg, &nUnit);
+          bLOSStep = DATATBLS::FieldTbls::StepFieldTowardsPoint(pArgs->pCoords, &nUnitFindArg, &nUnit);
         }
       }
     }
@@ -424,10 +424,10 @@ int32_t __stdcall TestUnit(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFindArg)
     return 1;
 }
 
-// Searches the room containing pUnitFindData->pRoom and all adjacent rooms for units passing a caller-supplied filter. If the source room is out of the search range only the source room is checked; otherwise DRLGROOM_GetAdjacentRoomsList is used. For each in-range room iterates the room's unit linked-list, calling fpUnitTest (or TestUnit if NULL), accumulating matching units in pUnitFindData->pUnitsArray (auto-expanded via ExpandUnitFinds). Returns and stores the total found count. Aborts with an unrecoverable error if pUnitFindData is NULL or fpUnitTest fails IsBadCodePtr.
+// Searches the room containing pUnitFindData->pRoom and all adjacent rooms for units passing a caller-supplied filter. If the source room is out of the search range only the source room is checked; otherwise DrlgRoomGetAdjacentRoomsList is used. For each in-range room iterates the room's unit linked-list, calling fpUnitTest (or TestUnit if NULL), accumulating matching units in pUnitFindData->pUnitsArray (auto-expanded via ExpandUnitFinds). Returns and stores the total found count. Aborts with an unrecoverable error if pUnitFindData is NULL or fpUnitTest fails IsBadCodePtr.
 // @blizzard UnitFindCullRange
 // 1.14d mac: 0018dbac
-int32_t __stdcall UNITFINDS_FindCullRange(D2UnitFindDataStrc * pUnitFindData) {
+int32_t __stdcall UnitFindCullRange(D2UnitFindDataStrc * pUnitFindData) {
     if (!pUnitFindData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10a);
       exit(-1);
@@ -440,19 +440,19 @@ int32_t __stdcall UNITFINDS_FindCullRange(D2UnitFindDataStrc * pUnitFindData) {
 
     D2RoomStrc** ppRoomList;
     uint32_t nRoomCount;
-    if (!CheckRoomIfNotInRange(pUnitFindData->pRoom, pUnitFindData->nX, pUnitFindData->nY, pUnitFindData->nDistance)) {
+    if (!sCheckRoomIfNotInRange(pUnitFindData->pRoom, pUnitFindData->nX, pUnitFindData->nY, pUnitFindData->nDistance)) {
       ppRoomList = &pUnitFindData->pRoom;
       nRoomCount = 1;
     } else {
-      DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pUnitFindData->pRoom, &ppRoomList, (int*)&nRoomCount);
+      DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pUnitFindData->pRoom, &ppRoomList, (int*)&nRoomCount);
     }
 
     int32_t nCount = 0;
     for (uint32_t i = 0; i < nRoomCount; ++i) {
-      if ((pUnitFindData->nFlags & 0x2000U) && DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(ppRoomList[i])) {
+      if ((pUnitFindData->nFlags & 0x2000U) && DUNGEON::Dungeon::DrlgRoomIsRoomInTown(ppRoomList[i])) {
         continue;
       }
-      if (!CheckRoomIfInRange(ppRoomList[i], pUnitFindData->nX, pUnitFindData->nY, pUnitFindData->nDistance)) {
+      if (!sCheckRoomIfInRange(ppRoomList[i], pUnitFindData->nX, pUnitFindData->nY, pUnitFindData->nDistance)) {
         continue;
       }
 
@@ -474,7 +474,7 @@ int32_t __stdcall UNITFINDS_FindCullRange(D2UnitFindDataStrc * pUnitFindData) {
           pUnitFindData->pUnitsArray->aFoundUnitsList[nCount] = pUnit;
           ++nCount;
           if (nCount == pUnitFindData->nUnitFindsSize) {
-            ExpandUnitFinds(pUnitFindData, pNext);
+            sExpandUnitFinds(pUnitFindData, pNext);
           }
         }
         pUnit = pNext;

@@ -371,8 +371,8 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "QUEST_DispatchBroadcast",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -534,11 +534,11 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "QUEST_OnPlayerDisconnect",
-        "INVENTORY_GetFirstItem",
+        "GetFirstItem",
         "QUEST_DispatchBroadcast",
-        "INVENTORY_GetNextItem",
+        "GetNextItem",
         "GetCarriedItem",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -938,15 +938,15 @@
       "calledFunctions": [
         "QUEST_RemoveItemFromInventory",
         "SUNIT_GetClient",
-        "ITEM_SetServerSideFlag",
-        "ITEM_GetContainingInventoryPage",
-        "ITEM_SetItemData_ePreviousPage",
+        "SetServerSideFlag",
+        "GetContainingInventoryPage",
+        "SetItemDataPreviousPage",
         "Send0x9DRemoveItemFromContainer",
         "ITEMMODE_DeleteItemFromInventory",
-        "INVENTORY_GetItemXPosition",
+        "GetItemXPosition",
         "ITEMMODE_TakeItemFromBodyLoc",
         "ITEMMODE_RemoveItemIfOnCursor",
-        "INVENTORY_SetCursorItem"
+        "SetCursorItem"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1030,8 +1030,8 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SUNIT_GetClient",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetPlayerData",
         "QUEST_GetQuestLogDisplayState",
@@ -1569,7 +1569,7 @@
         "QUEST_HandleClientQuestMessage",
         "FindUnitFromTable",
         "AlreadyHoldingItem",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "Q04_SendStonesOrderToClient",
         "Q14_SendTombLevelInfo"
       ],
@@ -1747,9 +1747,9 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "QUESTS_DispatchObjectEvent",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "Q19_UpdateSewerStairsObject",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "Q04_UpdateCainPortalInTown",
         "Q33_AnyaTimerCallback",
@@ -1831,8 +1831,8 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "QUEST_CheckGoldenBirdDrop",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "Q21_CheckGoldenBirdDropConditions"
       ],
@@ -1868,8 +1868,8 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "QUEST_OnGoldenBirdCouncilKilled",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "Q22_OnCouncilMemberKilled"
       ],
@@ -2068,10 +2068,10 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "Unreferenced_005451b0",
-        "INVENTORY_GetFirstItem",
+        "GetFirstItem",
         "GetCarriedItem",
-        "TXT_Items_GetLine",
-        "INVENTORY_GetNextItem"
+        "ItemsGetLine",
+        "GetNextItem"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2290,9 +2290,9 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "FindSpawnableLocation",
-        "DRLGROOM_GetRoomCoordinates",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "CheckCollision_Vector"
+        "DrlgRoomGetRoomCoordinates",
+        "DungeonFindRoomGame",
+        "CheckCollisionVector"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -2347,9 +2347,9 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "Unreferenced_005454e0",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "AllocDrlgDelete",
-        "RemoveCollision_Vector",
+        "RemoveCollisionVector",
         "RemoveUnitFromRoom",
         "ITEM_DeleteItemAndFreeUnit"
       ],
@@ -2608,13 +2608,13 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "QUEST_SendNpcGossipPacket",
-        "STRUCT_AllocTxtMessageForPacket0x27",
+        "AllocTxtMessageForPacket0x27",
         "SUNIT_GetClient",
         "CLIENT_GetGame",
         "QUEST_DispatchBroadcast",
         "BuildPacket0x27Messages",
         "NET_D2GS_SERVER_Send_0x27_NpcInfo",
-        "STRUCT_FreeTxtMessageForPacket0x27",
+        "FreeTxtMessageForPacket0x27",
         "NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare"
       ],
       "usedTypes": [
@@ -2694,7 +2694,7 @@
       "calledFunctions": [
         "QUESTS_OpenQuestChest",
         "GetCoords",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "ChangeAnimMode",
         "SetEvent"
       ],
@@ -2758,8 +2758,8 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "QUEST_SendQuestStatePacket",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x5D_QuestState"
@@ -2834,10 +2834,10 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "QUEST_SpawnMonsterNearCoords",
-        "DRLGROOM_GetRoomCoordinates",
+        "DrlgRoomGetRoomCoordinates",
         "FindSpawnableLocation",
         "SpawnMonsterAtRoomPos",
-        "DRLGROOM_FindBetterNearbyRoom"
+        "DungeonFindRoomGame"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -2888,8 +2888,8 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "QUEST_OnUniqueMonsterSpawned",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "Q22_TrackCouncilKill",
         "Q35_Noop"
       ],
@@ -2966,9 +2966,9 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "QUEST_SpawnSuperUniqueAtPoint",
-        "MONSTERTBLS_MapSuperUniqueId",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "MapSuperUniqueId",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
         "SpawnMonster"
       ],
       "usedTypes": [
@@ -3051,8 +3051,8 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "AttachToUnit",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_Levels_GetLine",
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelsGetLine",
         "QUEST_AttachToUnitByQuestId",
         "PrepareClientMessage"
       ],
@@ -3140,8 +3140,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SEED_InitDefault",
-        "InitSeed_Param_666",
+        "InitDefault",
+        "InitSeedParam666",
         "CreateBitBuffer"
       ],
       "usedTypes": [
@@ -3332,14 +3332,14 @@
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
         "GetLevel",
         "ITEM_CreateFromTemplate",
-        "STATLIST_GetMaxDurabilityFromUnit",
-        "STATLIST_SetUnitStat",
-        "ITEM_SetItemData_ePage",
+        "GetMaxDurabilityFromUnit",
+        "SetUnitStat",
+        "SetItemDataPage",
         "SERVER_ItemToInventory",
         "CheckItemFlag",
         "ITEMMODE_IdentifyItem",
         "GetCoords",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "FindSpawnableLocation",
         "DropItem",
         "ITEM_DeleteItemAndFreeUnit"
@@ -3512,8 +3512,8 @@
         "Q32_CheckNearbyPrisoners",
         "GetFirstClientOfGame",
         "CLIENTS_GetControlUnit",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetAdjacentRoomsList"
+        "UnitGetRoom",
+        "DrlgRoomGetAdjacentRoomsList"
       ],
       "usedTypes": [
         "D2ClientStrc",

@@ -109,12 +109,12 @@ void __fastcall BuildJungle(D2DrlgLevelStrc * pLevel) {
         return;
     }
 
-    D2LevelDefsTxt* pSpiderForestDefs = DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(LEVEL_SpiderForest);
+    D2LevelDefsTxt* pSpiderForestDefs = DATATBLS::LvlTbls::LevelDefsGetLine(LEVEL_SpiderForest);
     int nDifficulty = (int)pLevel->pDrlg->nDifficulty;
     int nLevelWidthCells = pSpiderForestDefs->SizeX[nDifficulty] / 32;
     int nLevelHeightCells = pSpiderForestDefs->SizeY[nDifficulty] / 32;
     int nPresetArrayIdx = 0;
-    uint32_t nSeedModulo = Seed::UNIT_GetModuloFromSeed(&pLevel->sSeed, pLevel->nSpecialPresetCellCount == 3 ? 0x6U : 0x2U);
+    uint32_t nSeedModulo = Seed::UnitGetModuloFromSeed(&pLevel->sSeed, pLevel->nSpecialPresetCellCount == 3 ? 0x6U : 0x2U);
     int nSpecialPresetCount = 0;
     if (!pLevel->pAutomapEx) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27);
@@ -157,7 +157,7 @@ namespace D2Common { namespace Drlg {
 
 // Places border presets (Type A pattern) for Act 3 Kurast outdoor levels. Spawns north/south edge presets (0x25D-0x25E) with special portal variants, east/west walls (0x25F-0x260), and four corner presets (0x261-0x264). Called by BuildKurast.
 // 1.14d mac: 0015701b
-void __fastcall DRLGOUTJUNG_BuildKurastDocktownBorders(D2DrlgLevelStrc * pLevel) {
+void __fastcall BuildKurastDocktownBorders(D2DrlgLevelStrc * pLevel) {
     int nXIter;
     int nYIter;
     const int nX = pLevel->sCoordinatesAndSize.WorldSize.x / 8 - 1;
@@ -186,7 +186,7 @@ void __fastcall DRLGOUTJUNG_BuildKurastDocktownBorders(D2DrlgLevelStrc * pLevel)
 
 // Places border presets (Type B pattern) for Act 3 Kurast outdoor levels. Similar to Type A but with different preset IDs (0x26B-0x272) and swapped portal placement logic on the borders. Called by BuildKurast.
 // 1.14d mac: 00157268
-void __fastcall DRLGOUTJUNG_BuildKurastUpperBorders(D2DrlgLevelStrc * pLevel) {
+void __fastcall BuildKurastUpperBorders(D2DrlgLevelStrc * pLevel) {
     int nIter;
     int nX = pLevel->sCoordinatesAndSize.WorldSize.x / 8 - 1;
     int nY = pLevel->sCoordinatesAndSize.WorldSize.y / 8 - 1;
@@ -210,7 +210,7 @@ void __fastcall DRLGOUTJUNG_BuildKurastUpperBorders(D2DrlgLevelStrc * pLevel) {
 
 // Places border presets (Type C pattern) for Act 3 Kurast outdoor levels. Uses preset IDs 0x27C-0x283. The north edge has centered portal variants while the south edge uses offset-based variants. Called by BuildKurast.
 // 1.14d mac: 00157487
-void __fastcall DRLGOUTJUNG_BuildKurastCausewayBorders(D2DrlgLevelStrc * pLevel) {
+void __fastcall BuildKurastCausewayBorders(D2DrlgLevelStrc * pLevel) {
     int nIter;
     const int nX = pLevel->sCoordinatesAndSize.WorldSize.x / 8 - 1;
     const int nY = pLevel->sCoordinatesAndSize.WorldSize.y / 8 - 1;

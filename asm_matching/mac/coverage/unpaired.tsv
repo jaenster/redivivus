@@ -47,7 +47,7 @@ addr	class	win_addr	evidence
 0005ca4a	shared-unpaired	0051d6d0	BNNewsEnsureCapacityWithGrowth: same reserve/round-up logic, RoundToPowerOfTwo+RoundUpToMultiple inlined
 0005caba	shared-unpaired	004216e0	Same SMemReAlloc-with-alloc/copy/free fallback as win TSFixedArrayUiReallocData (004216e0); here element size 0x408
 0005cbb0	compiler		Static initialiser zeroing news array globals and __cxa_atexit registration
-0005d12d	shared-unpaired	0044b400	AppModeClientInit: IGNORELIST_Initialize + ServerInit_nullsub, stores module, returns app-mode table
+0005d12d	shared-unpaired	0044b400	AppModeClientInit: Init7 + ServerInit_nullsub, stores module, returns app-mode table
 0005d157	shared-unpaired	0044b420	AppModeClientShutdown: ServerClose_nullsub + CloseProfCore (mac calls the D2Game/D2Common shutdown stubs)
 0005d16b	compiler		Empty stub returning 1
 0005d175	compiler		Empty stub returning 1
@@ -83,7 +83,7 @@ addr	class	win_addr	evidence
 0006ae2e	shared-unpaired	004db050	GFXUTIL_GetCofFrameCount: COF layer scan by component (<16) returning byte +3; win name FrameCount, mac name Transparent (name conflict); sole mac caller is DRAW_WORLD_Unit_1
 0006af14	shared-unpaired	004db140	GFXUTIL_GetCofDrawOrder: same scan, returns byte +4 else 5; win name DrawOrder, used as draw mode in GFX_DrawUnitComponents
 0006af92	shared-unpaired	004db1c0	GFXUTIL_SetGfxInfoComponent: writes GfxInfo->flags[mode*2]=val via GetGfxInfo; same signature (pUnit,mode,val)
-0006d30e	shared-unpaired	00473770	WEATHER_GetCurrentLevelWeatherFlags: win returns LEVEL_CanHaveMud(level of player room) = mac returned mud flag
+0006d30e	shared-unpaired	00473770	WEATHER_GetCurrentLevelWeatherFlags: win returns LevelCanHaveMud(level of player room) = mac returned mud flag
 0006d387	shared-unpaired	00473f50	WeatherEffects: win per-frame fn: can-rain/mud flags, InitDataArray clears, WEATHER_UpdateParticles/UpdateParticleCount/Splashes/Bubbles; mac inlined those
 0006d8f8	shared-unpaired	00473910	DRAW_Overlay_Weather: win DRAW_Overlay_Weather = lightning flash + DrawParticles (00473470, inlined in mac); mac only caller is ViewDraw2
 0006e0b7	compiler		5-byte unnamed body with no callers: jump-island/stub shape
@@ -125,7 +125,7 @@ addr	class	win_addr	evidence
 000761fe	shared-unpaired	0047a5e0	GetFlag(me, roster, 8); win ROSTER_HasOutgoingHostile (0047a5e0) same body
 00076240	shared-unpaired	0047a610	GetFlag(roster, me, 1); win ROSTER_HasIncomingLoot (0047a610) same body
 00076284	shared-unpaired	00479c20	GetFlag(me, roster, 1) != 0; win ROSTER_GetLootFlag (00479c20) same flag read, win falls back to -1 when no player
-00076e9e	shared-unpaired	0045c960	CLIENT_GetUnitAct: UNITS_GetRoom -> level id -> act, halt line 0x538 if no room; win flagged unreferenced
+00076e9e	shared-unpaired	0045c960	CLIENT_GetUnitAct: UnitGetRoom -> level id -> act, halt line 0x538 if no room; win flagged unreferenced
 0007ada4	shared-unpaired	0045afa0	GetMouseXOffset
 0007c26b	mac-only		Returns non-null pointer whose int equals 1; no verified win twin
 0007c2b1	shared-unpaired	00475df0	VIEW_InitLookupTables: same asserts at lines 0xca..0xce, palette tables 0x9000/0x20000 and lerp tables
@@ -232,7 +232,7 @@ addr	class	win_addr	evidence
 000cabce	shared-unpaired	004b5890	NPCMENU_ShowTalkDialog: builds gpNpcGossipDialog; Mac callers (Gossip option cb, scroll-complete) mirror Windows TalkOption/ReopenTalkDialog; Mac refs intro/gossip callbacks cb0a8/cb153 as data [med confidence]
 000cb060	shared-unpaired	004b4010	NPCMENU_CloseGossipDialog: close callback of gossip dialog; returns 0 in talk mode, frees gpNpcGossipDialog; Mac inlines CloseAndResetAll
 000cb0a8	shared-unpaired	004b41e0	NPCMENU_CainIdentifyCallback: first (introduction 0xd47) dialog entry callback in BuildGossipDialog data refs; looks up player+npc then starts talk text; Mac lost class switch in decompile [med confidence]
-000cb17c	shared-unpaired	004b1a80	NPCMENU_ShowSelectedDialogOption: selected line >= first topic line (bNoIntro?2:3), fatal 0x710 on missing overhead log, TEXT_GetMessageByIndex, scroll-complete callback
+000cb17c	shared-unpaired	004b1a80	NPCMENU_ShowSelectedDialogOption: selected line >= first topic line (bNoIntro?2:3), fatal 0x710 on missing overhead log, GetMessageByIndex, scroll-complete callback
 000cb42d	shared-unpaired	004b18c0	NPCMENU_ScrollCompleteShowNextMessage: scroll-complete cb: FindNextUnhandledMessage (000c5302), restart text else reset mode and reopen talk dialog (ReopenTalkDialog inlined)
 000cb509	shared-unpaired	004b40d0	NPCMENU_SendCainIdentifyItems: bUseGossip(DL)+speech idx(ECX): sets mode 1, frees gossip dialog, randomizes dialogs once, TEXT_StartNpcScrollingText pBank[idx%count]
 000cb97b	shared-unpaired	004b6410	NPCMENU_EnableKashyaHireOption: row 11 option slot1 string 0xd45 callback BuildMercHireMenu; table offset matches row 11
@@ -347,7 +347,7 @@ addr	class	win_addr	evidence
 000f979b	compiler		returns constant 0; no verified win twin
 000fa1c0	compiler		Static initialiser: only referenced from the __mod_init_func table
 000fa535	shared-unpaired	004c0450	NPCSHOP_GetActiveTabIndex: hit test of the two cash tabs (gaNpcCashTabs), cursor-pass sound, tab 0 opens the dialog (TEXT_HandleMouseMove, inlined on the Mac), tab 1 the repair-tab check, then clears both states
-000fa9be	shared-unpaired		inlined: GetPlayerUnit_UI + INVENTORY_GetHandItem in callers: trivial wrapper; no named Win fn found [med confidence]
+000fa9be	shared-unpaired		inlined: GetPlayerUnit_UI + INVENTORYGetHandItem in callers: trivial wrapper; no named Win fn found [med confidence]
 000fb318	compiler		returns constant 0; used as a dialog callback stub
 000fb34a	shared-unpaired	0049c700	WAYPOINT_Shutdown: same close packet, Free(pWaypoint), then FreeUiImages (the three DC6 frees)
 000fb436	shared-unpaired	0049c9c0	DRAW_UI_Waypoint is the panel draw; Mac name WAYPOINT_DrawPanel is only the Ghidra label
@@ -355,9 +355,9 @@ addr	class	win_addr	evidence
 000fbd68	shared-unpaired	0049c6c0	Mac wrapper around WAYPOINT_SendClosePacket; Windows callers call WAYPOINT_SendClosePacket (0049c6c0) directly
 000fc1e0	shared-unpaired	0049d160	INPUT_WaypointMouseDown: panel-outside close, tab select, entry select, close button
 000fd004	shared-unpaired	00466200	UNIT_CreatePlayer: AllocUnit(PLAYER)+InitCommonData+SetNameInPlayerData; Win body has InitCommonData inlined; source fn untagged [med confidence]
-000fe88e	shared-unpaired	00464210	Decompile comment states Win 0x00464210 pair (tier T2); forwards to SKILLS_IsSelectableCorpse2
+000fe88e	shared-unpaired	00464210	Decompile comment states Win 0x00464210 pair (tier T2); forwards to IsSelectableCorpse2
 000fe8a4	shared-unpaired	00464220	Decompile comment states Win 0x00464220 pair (tier T1d); forwards to FUN_00188f88
-000fe968	shared-unpaired	004642a0	SKILL_SelectProc_IsSelectableCorpse: select-proc table slot 5 thunk to SKILLS_IsSelectableCorpse (mac 1890a5); table slots 4 (fe952) and 6 adjacent
+000fe968	shared-unpaired	004642a0	SKILL_SelectProc_IsSelectableCorpse: select-proc table slot 5 thunk to IsSelectableCorpse (mac 1890a5); table slots 4 (fe952) and 6 adjacent
 000fe97e	shared-unpaired	00464290	SKILL_SelectProc_CanReviveMonster: select-proc table slot 6 thunk (adjacent to fe968 at 003b1b68) [med confidence]
 000ffac9	shared-unpaired	00464600	PlayerCanBeInterrupted: same hand-item/unit-type/mode switch; Win calls SKILL_IsSequenceInputReady (mac inlines)
 00100691	shared-unpaired	004642b0	SKILL_ExecuteSelectProc: SkillsTxt SelectProc 1..6 -> g_aSkillSelectProcHandlers call
@@ -437,48 +437,48 @@ addr	class	win_addr	evidence
 001351e2	shared-unpaired	0060a390	Same name on Win (FixupMinimalPointers) and same fatal line 0x37f shape; not win-decompiled; pairer score -3 rejected
 00135375	shared-unpaired	0060a390	FixupMinimalPointers: null argument halts (line 0x3c9, the HaltTail 0060a3a0) else fixup
 001353b9	shared-unpaired	00604a30	GfxSetSpriteCacheFreeCallback: forwards to SetFreeEntryCallback
-001360b9	compiler		Stack-arg thunk forwarding to COLLISN_CheckCellMask_RegArgs
-001361b4	compiler		Stack-arg thunk forwarding to AddCollision_Vector1
-0013629c	compiler		Stack-arg thunk forwarding to RemoveCollision_Vector1
-0013724c	shared-unpaired	0064da40	RemoveCollision_Cross: same name on Win (__stdcall, 5-cell cross via DRLGROOM_FindBetterNearbyRoom)
-00138aeb	shared-unpaired	0064e840	spiral search calling DRLGROOM_GetAdjacentRoomsList and CheckCollision_Vector; no platform API; pairer candidate COLLISION_FindFreeCoordSpiral
+001360b9	compiler		Stack-arg thunk forwarding to sCollisnCheckCellMaskRegArgs
+001361b4	compiler		Stack-arg thunk forwarding to sAddCollisionVector1
+0013629c	compiler		Stack-arg thunk forwarding to sRemoveCollisionVector1
+0013724c	shared-unpaired	0064da40	sRemoveCollisionCross: same name on Win (__stdcall, 5-cell cross via DungeonFindRoomGame)
+00138aeb	shared-unpaired	0064e840	spiral search calling DrlgRoomGetAdjacentRoomsList and CheckCollisionVector; no platform API; pairer candidate FindFreeCoordSpiral
 00139c88	compiler		bare return, empty stub
 00139c8d	shared-unpaired	00624b20	Mac wrapper around the log close; Windows CloseLogging (00624b20) is the same close
 0013a06d	shared-unpaired	00664ab0	table row index with fatal on idx>0; name matches candidate GetArenaTxtRecord; no platform API
 0013b1ae	shared-unpaired	00665740	UnloadBin on sgpTxtCharTemplate then NULL; matches candidate FreeCharTemplateTxt
-0013b1d7	shared-unpaired	00665770	level and template index with fatal checks; Mac comment cites Windows TXT_CharTemplate_GetLine 00665770
+0013b1d7	shared-unpaired	00665770	level and template index with fatal checks; Mac comment cites Windows CharTemplateGetLine 00665770
 001401ca	mac-only		Mac table fix-up hook (forwards to Fog 002f268e) called after CompileTxt in monstats, monpreset and cube (Mac blocks in MonsterTbls.cpp and Cube.cpp); win has no such call; ported in DataTbls.cpp
 001411d7	shared-unpaired	00668600	cube input spec string parser (any, item, qty, quality tokens); no platform API; name matches candidate
 001417d2	shared-unpaired	00668a90	cube output string parser (portals, prefix/suffix, quality flags); no platform API; name matches candidate
-00141f82	shared-unpaired	006690e0	DATATBLS_LinkerItemStatCost: same name on Win, stat-name to id parse
-0014219b	shared-unpaired	0066a1a0	CUBE_FreeCubeMainTable: UnloadBin of the 0x148-byte cubemain record table
-00142230	shared-unpaired	0066a200	CUBE_GetRecipeCount: same name on Win, returns nTxtCubeMainSize
-00142241	shared-unpaired	006685c0	CUBE_TokenizeAndParseInt: strcspn on comma, terminate, atoi
-0014228b	shared-unpaired	0065b660	TXT_AllocTxt_inventory: CompileTxt inventory, record 0xf0, halts unless 0x20 records
+00141f82	shared-unpaired	006690e0	DataTblsLinkerItemStatCost: same name on Win, stat-name to id parse
+0014219b	shared-unpaired	0066a1a0	FreeCubeMainTable: UnloadBin of the 0x148-byte cubemain record table
+00142230	shared-unpaired	0066a200	GetRecipeCount: same name on Win, returns nTxtCubeMainSize
+00142241	shared-unpaired	006685c0	sTokenizeAndParseInt: strcspn on comma, terminate, atoi
+0014228b	shared-unpaired	0065b660	AllocTxtInventory: CompileTxt inventory, record 0xf0, halts unless 0x20 records
 0014233b	shared-unpaired	0065c130	FreeInventoryTable: UnloadBin of the inventory table
-001423bb	shared-unpaired	0065c140	TXT_Inventory_GetLine: indexed record with halt when the table is null
-001451a8	shared-unpaired	0061de00	win TXT_AllocTxt_leveldefs (CompileTxt leveldefs 0x9c) with LVLTBLS_BuildPortalLevelArray 0061dd00 inlined
-001455f6	shared-unpaired	0061eb40	LVLTBLS_GetLvlTypeFilename: Mac name differs in case only
-0014809e	shared-unpaired	00653d30	win Unreferenced_00653d30: UnloadBin and FreeTxtLink of MonStats, same body
-00148121	shared-unpaired	00653ed0	win MONSTER_GetRandomUniquePrefix/Suffix/Appelation inline this seed roll and string pick
-001481fd	shared-unpaired	00653f90	win TC_ExtendTreasureClassSize: link table add, realloc by 16 (line 0x3a2), zero 0x2c record
+001423bb	shared-unpaired	0065c140	InventoryGetLine: indexed record with halt when the table is null
+001451a8	shared-unpaired	0061de00	win AllocTxtLeveldefs (CompileTxt leveldefs 0x9c) with sBuildPortalLevelArray 0061dd00 inlined
+001455f6	shared-unpaired	0061eb40	GetLvlTypeFilename: Mac name differs in case only
+0014809e	shared-unpaired	00653d30	win UnloadMonStatsTxt: UnloadBin and FreeTxtLink of MonStats, same body
+00148121	shared-unpaired	00653ed0	win GetRandomUniquePrefix2/Suffix/Appelation inline this seed roll and string pick
+001481fd	shared-unpaired	00653f90	win TcExtendTreasureClassSize: link table add, realloc by 16 (line 0x3a2), zero 0x2c record
 0014831b	shared-unpaired	006540c0	win AdjustRarities: shifts the cumulative weights of the 0x1c-byte TC entries
-001492bf	shared-unpaired	006552a0	win Unreferenced_006552a0 (MonUmod free: link, bin, count)
-001494bf	shared-unpaired	006556a0	win Unreferenced_006556a0 (SuperUniques free: link, bin, count)
+001492bf	shared-unpaired	006552a0	win UnloadMonUModTxt (MonUmod free: link, bin, count)
+001494bf	shared-unpaired	006556a0	win UnloadSuperUniquesTxt (SuperUniques free: link, bin, count)
 00149afd	shared-unpaired	00656900	linear npc-id search; Mac comment cites Windows 00656900 as its pair
-00149b3a	shared-unpaired	00656f60	win DATATBLS_UnloadMonSoundsTxt (UnloadBin, FreeTxtLink, count)
-00149db7	shared-unpaired	00658440	win Unreferenced_00658440 (MonStatsEx UnloadBin and FreeTxtLink)
-0014a086	shared-unpaired	006594d0	win Unreferenced_006594d0 (MonProp free, count 0)
-0014ab27	shared-unpaired	00654410	TC_ExtractNextIntModifier: same name on Win, 39-byte parser
-0014ad55	shared-unpaired	00640f20	TXT_AllocTxt_objgroup: CompileTxt objgroup, record 0x34
-0014adfd	shared-unpaired	00641320	TXT_AllocTxt_shrines: CompileTxt shrines, record 0xb8
-0014af01	shared-unpaired	00641510	TXT_Shrines_Free: UnloadBin of the shrines table
+00149b3a	shared-unpaired	00656f60	win UnloadMonSoundsTxt (UnloadBin, FreeTxtLink, count)
+00149db7	shared-unpaired	00658440	win UnloadMonStats2Txt (MonStatsEx UnloadBin and FreeTxtLink)
+0014a086	shared-unpaired	006594d0	win UnloadMonPropTxt (MonProp free, count 0)
+0014ab27	shared-unpaired	00654410	sTcExtractNextIntModifier: same name on Win, 39-byte parser
+0014ad55	shared-unpaired	00640f20	AllocTxtObjgroup: CompileTxt objgroup, record 0x34
+0014adfd	shared-unpaired	00641320	AllocTxtShrines: CompileTxt shrines, record 0xb8
+0014af01	shared-unpaired	00641510	ShrinesFree: UnloadBin of the shrines table
 0014bb7d	compiler		bare return, empty stub
-0014bcc3	shared-unpaired	0061b690	DRLGROOMEX_RemoveRoomDataPrepare inlines the same counter decrement, deactivation handler and PropagateDecRefCount (depth 1); Mac keeps it as a helper taking the depth
-0014c008	shared-unpaired	0061b5b0	DRLGROOMEX_PropagateDecRefCount: same name on Win, recursive refcount propagation over near rooms
-0014c077	compiler		one-line tail call to DRLGROOMEX_RecalcPriority; dispatch-table thunk
-0014c083	compiler		one-line tail call to DRLGROOMEX_RecalcPriority; dispatch-table thunk
-0014c08f	compiler		one-line tail call to DRLGROOMEX_RecalcPriority; dispatch-table thunk
+0014bcc3	shared-unpaired	0061b690	DrlgRoomExRemoveRoomDataPrepare inlines the same counter decrement, deactivation handler and PropagateDecRefCount (depth 1); Mac keeps it as a helper taking the depth
+0014c008	shared-unpaired	0061b5b0	DrlgRoomExPropagateDecRefCount: same name on Win, recursive refcount propagation over near rooms
+0014c077	compiler		one-line tail call to sDrlgRoomExRecalcPriority; dispatch-table thunk
+0014c083	compiler		one-line tail call to sDrlgRoomExRecalcPriority; dispatch-table thunk
+0014c08f	compiler		one-line tail call to sDrlgRoomExRecalcPriority; dispatch-table thunk
 0014c29f	shared-unpaired	0061b2c0	Win candidate 0061b2c0 has same name; Mac body is a 14-byte wrapper moving roomex to activation list
 0014d0dd	shared-unpaired	00642520	win GetMinAndMaxCoordinatesFromLevel: same room list bounds walk
 0014d937	shared-unpaired	0066d410	Exact name AnimateTiles at 0066d410; walks animated tile lists, no Mac API calls
@@ -488,71 +488,71 @@ addr	class	win_addr	evidence
 0014e712	shared-unpaired	0067c420	DrlgGrid::OverwriteFlag: same name on Win
 0014e71f	shared-unpaired	0067c460	DrlgGrid::OverwriteFlagIfZero: same name on Win
 0014e731	shared-unpaired	0067c470	DrlgGrid::AndNegatedFlag: same name on Win
-0014f255	shared-unpaired	0066ce30	Exact name DRLG_ROOMEX_GetGridIndex at 0066ce30; subtile-to-tile /5 and coord list lookup, no Mac API
-0014f29b	shared-unpaired	0066ceb0	Exact name DRLGLOGIC_GetCoordListFromSubtilePos at 0066ceb0; /5 math then list lookup, no Mac API
-0014f2d3	shared-unpaired	0066ceb0	DRLGLOGIC_GetCoordListFromSubtilePos: same lookup (Mac Ghidra label says TilePos)
-0014f381	shared-unpaired	0066cf60	DRLGLOGIC_LinkCoordListEntry: same name on Win, links two rooms' coord-list grids at border point
+0014f255	shared-unpaired	0066ce30	Exact name GetGridIndex at 0066ce30; subtile-to-tile /5 and coord list lookup, no Mac API
+0014f29b	shared-unpaired	0066ceb0	Exact name GetCoordListFromSubtilePos at 0066ceb0; /5 math then list lookup, no Mac API
+0014f2d3	shared-unpaired	0066ceb0	GetCoordListFromSubtilePos: same lookup (Mac Ghidra label says TilePos)
+0014f381	shared-unpaired	0066cf60	sLinkCoordListEntry: same name on Win, links two rooms' coord-list grids at border point
 0014f413	shared-unpaired	0066c770	InitializeDrlgCoordList: same name on Win, replaces grid index across connected rooms
-0014f879	shared-unpaired	0066c100	Exact name DRLGROOMEX_FreeDrlgRoomEx at 0066c100; DrlgRoom.cpp free routine, no Mac API
+0014f879	shared-unpaired	0066c100	Exact name FreeDrlgRoomEx2 at 0066c100; DrlgRoom.cpp free routine, no Mac API
 00150025	shared-unpaired	0066bd00	win GetRealRoomsNearCount: copies non-null pRoom of near rooms, same list
 0015323e	shared-unpaired	006718c0	win GenerateWolrdstoneAndTombs: seed roll, 3 rooms, level types 0x11/0x22 preset patch
 001533f9	shared-unpaired	006724e0	win ReplaceRoom: replace by preset id else alloc beside, *pRoll mod 4
-0015348b	shared-unpaired	00671320	DRLGMAZE_ExpandRoomsWithPresets: same name on Win, Maze.cpp file literal matches
-0015834a	shared-unpaired	00681630	DRLGOUTROOM_PathSearchStep: Windows allocates from sPathPool (900 nodes) inline, Mac has the allocator as its own function
-0015a9cc	shared-unpaired	006772c0	DRLGLEVEL_ParseLevelData: same name on Win, lays out level group with backtracking
-0015af30	shared-unpaired	00677030	Exact name DRLGPLACE_ACT5_ValidatePlacementList3 at 00677030; placement validator, no Mac API
-0015aff1	shared-unpaired	006770a0	DRLGPLACE_ACT4_ValidatePlacementList1: box check of node against earlier nodes except its linked node (Mac table 003e003c holds the Act 4 levels 0x67-0x6a)
-0015b05f	shared-unpaired	00677110	DRLGPLACE_ACT4_ValidatePlacementList2: same check on the second Act 4 list (Mac table 003e012c, level 0x6c)
-0015b0cd	shared-unpaired	00676c00	DRLGPLACE_Adjacent4DirMirrored: direction fixed to 3, one seed roll, flags 0x400000/0x800000; Windows inlines the border calc
+0015348b	shared-unpaired	00671320	sExpandRoomsWithPresets: same name on Win, Maze.cpp file literal matches
+0015834a	shared-unpaired	00681630	PathSearchStep: Windows allocates from sPathPool (900 nodes) inline, Mac has the allocator as its own function
+0015a9cc	shared-unpaired	006772c0	sParseLevelData: same name on Win, lays out level group with backtracking
+0015af30	shared-unpaired	00677030	Exact name CheckPlacementList3 at 00677030; placement validator, no Mac API
+0015aff1	shared-unpaired	006770a0	CheckPlacementList1C: box check of node against earlier nodes except its linked node (Mac table 003e003c holds the Act 4 levels 0x67-0x6a)
+0015b05f	shared-unpaired	00677110	CheckPlacementList2B: same check on the second Act 4 list (Mac table 003e012c, level 0x6c)
+0015b0cd	shared-unpaired	00676c00	Adjacent4DirMirrored: direction fixed to 3, one seed roll, flags 0x400000/0x800000; Windows inlines the border calc
 0015b186	shared-unpaired	00676150	fpLDE2: four directions mod 4, random start, returns 0 on wrap; Windows inlines CalcEdgeBorderCoords
-0015b3c0	shared-unpaired	00676f50	DRLGPLACE_ACT2_ValidatePlacementList1: same check (Mac table 003e021c holds the Act 2 levels 0x28-0x2d)
-0015b42e	shared-unpaired	00676fc0	DRLGPLACE_ACT2_ValidatePlacementList2: same check on the second Act 2 list (Mac table 003e030c, level 0x2e)
-0015b49c	shared-unpaired	006769a0	DRLGPLACE_Adjacent2DirRandom: directions 1 or 2 only, random first pick
+0015b3c0	shared-unpaired	00676f50	CheckPlacementList1B: same check (Mac table 003e021c holds the Act 2 levels 0x28-0x2d)
+0015b42e	shared-unpaired	00676fc0	CheckPlacementList2: same check on the second Act 2 list (Mac table 003e030c, level 0x2e)
+0015b49c	shared-unpaired	006769a0	Adjacent2DirRandom: directions 1 or 2 only, random first pick
 0015b566	shared-unpaired	00676280	fpLevelDataEntry: eight directions mod 8 (paired with 0015b622 by address order; Windows has two 8-direction callbacks)
-0015b622	shared-unpaired	00676ae0	DRLGPLACE_Adjacent8DirAligned: eight directions mod 8 (paired with 0015b566 by address order)
+0015b622	shared-unpaired	00676ae0	Adjacent8DirAligned: eight directions mod 8 (paired with 0015b566 by address order)
 0015ba0b	shared-unpaired	006768c0	fpLDE5: initial and current direction set to 0, no seed
 0015ba7c	shared-unpaired	00676650	fpLDE3: four directions plus flip bit, node size 0x38/0x60 by parity (paired with 0015bbea by address order)
 0015bbea	shared-unpaired	00676450	fpLDE4: four directions plus flip bit (paired with 0015ba7c by address order)
-0015c10a	shared-unpaired	0067d680	win DRLGOUTROOM_FreeOutRoomEx frees the 4 grids and the vertices inline
-0015cff8	shared-unpaired	0067e240	DRLGOUTPLACE_PlaceAct5BloodyFoothillsRandomPresets: the 0x393..0x39a preset test then SpawnOutdoorLevelPresetEx(+0x10) is inlined in its loop
-0015d1d0	shared-unpaired	0067fc20	Exact name DRLGOUTROOM_FindLeftExitPosition at 0067fc20; exit position search, no Mac API
+0015c10a	shared-unpaired	0067d680	win FreeOutRoomEx frees the 4 grids and the vertices inline
+0015cff8	shared-unpaired	0067e240	sPlaceAct5BloodyFoothillsRandomPresets: the 0x393..0x39a preset test then SpawnOutdoorLevelPresetEx(+0x10) is inlined in its loop
+0015d1d0	shared-unpaired	0067fc20	Exact name FindLeftExitPosition at 0067fc20; exit position search, no Mac API
 0015fe70	shared-unpaired	00667ed0	Exact name BuildArea at 00667ed0; Preset.cpp 2659 bytes, pure DRLG logic, no Mac API
 00161490	compiler		static initialiser: CRITSECT_Init plus __cxa_atexit destructor registration
-001646f1	shared-unpaired	0066fcf0	DRLGOUTDOOR_CheckSubTileOverlap: same rectangle scan, (flags & 0x3f0ff02) != 2 equals the Windows test (flags & 0x3f0ff00 || !(flags & 2))
-0016706b	shared-unpaired	0061c4d0	same-name Windows function 0061c4d0 (DRLGENV_TaintedSunEnd); was: Resets nTimeRate=0x80 then DRLGENV_InitializeEnvironment; no win function of this name found
-0016852a	shared-unpaired	0063d340	Same job as win INVENTORY_GetWeaponHandedness (slots 4/5, BARBARIAN_CheckItemData_b1or2Handed, IsTwoHanded, returns -1/1/2)
-00168ad3	shared-unpaired	0063c3b0	Same job as win INVENTORY_FindMatchingScrollBook: Book with matching magic suffix and quantity below max stack, from page list
-00169121	shared-unpaired	0063c9b0	Same job as win INVENTORY_GetEquippedWeaponInfo: weapon in slot 4 then 5, IsA(ITEMTYPE_Weapon), primary-hand flag
-001691f0	shared-unpaired	0063cb00	Win INVENTORY_CanMoveEquippedToPage does the same check: equipped cell then INVENTORY_FindItemGridPosition on target page
-0016a831	shared-unpaired	0063b620	Same job as win INVENTORY_FindBestGridPosition: row-major scan, placement score, early exit on 0xFF
-0016a91a	shared-unpaired	0063b540	Same job as win INVENTORY_FindFirstEmptySlot: first empty cell where item rect fits, returns x/y, no scoring
-0016aa22	shared-unpaired	0063b340	Same job as win INVENTORY_CalcGridPlacementScore: perimeter occupancy count, 0xFF when fully blocked
-0016ab58	shared-unpaired	0065c7a0	Win ITEMMODS_UnpackSkillAndLevel at 0065c7a0 is the same 9-bit id / 5-bit level split; pairer candidate was wrong
-0016ab78	shared-unpaired	0065c7d0	Win ITEMMODS_UnpackChargedSkill at 0065c7d0 is the same four-field bit split; pairer candidate was wrong
-0016be52	shared-unpaired	0065e9b0	win Unreferenced_0065e9b0: item class id from the unit or fallback, TXT_Items_GetLine
-0016d98d	shared-unpaired	0065c6d0	win ITEMMOD_GetMaxLevelAtIndex: same 3x3 gem mod table, halts 0x8f/0x90
-0016f440	shared-unpaired	0065e9e0	win ITEMMOD_RollRandomValue: ordered min/max roll with the item seed and version quirk
-0016ffad	shared-unpaired	0062e5d0	win ITEM_IsReplenishable: repair type, throwable, stackable, flag test
+001646f1	shared-unpaired	0066fcf0	CheckSubTileOverlap: same rectangle scan, (flags & 0x3f0ff02) != 2 equals the Windows test (flags & 0x3f0ff00 || !(flags & 2))
+0016706b	shared-unpaired	0061c4d0	same-name Windows function 0061c4d0 (DrlgEnvTaintedSunEnd); was: Resets nTimeRate=0x80 then DrlgEnvInitEnvironment; no win function of this name found
+0016852a	shared-unpaired	0063d340	Same job as win GetWeaponHandedness (slots 4/5, BARBARIAN_CheckItemData_b1or2Handed, IsTwoHanded, returns -1/1/2)
+00168ad3	shared-unpaired	0063c3b0	Same job as win FindMatchingScrollBook: Book with matching magic suffix and quantity below max stack, from page list
+00169121	shared-unpaired	0063c9b0	Same job as win GetEquippedWeaponInfo: weapon in slot 4 then 5, IsA(ITEMTYPE_Weapon), primary-hand flag
+001691f0	shared-unpaired	0063cb00	Win CanMoveEquippedToPage does the same check: equipped cell then FindItemGridPosition on target page
+0016a831	shared-unpaired	0063b620	Same job as win sFindBestGridPosition: row-major scan, placement score, early exit on 0xFF
+0016a91a	shared-unpaired	0063b540	Same job as win sFindFirstEmptySlot: first empty cell where item rect fits, returns x/y, no scoring
+0016aa22	shared-unpaired	0063b340	Same job as win sCalcGridPlacementScore: perimeter occupancy count, 0xFF when fully blocked
+0016ab58	shared-unpaired	0065c7a0	Win UnpackSkillAndLevel at 0065c7a0 is the same 9-bit id / 5-bit level split; pairer candidate was wrong
+0016ab78	shared-unpaired	0065c7d0	Win UnpackChargedSkill at 0065c7d0 is the same four-field bit split; pairer candidate was wrong
+0016be52	shared-unpaired	0065e9b0	win GetItemsTxtLineWithFallback: item class id from the unit or fallback, ItemsGetLine
+0016d98d	shared-unpaired	0065c6d0	win sGetMaxLevelAtIndex: same 3x3 gem mod table, halts 0x8f/0x90
+0016f440	shared-unpaired	0065e9e0	win RollRandomValue: ordered min/max roll with the item seed and version quirk
+0016ffad	shared-unpaired	0062e5d0	win sIsReplenishable: repair type, throwable, stackable, flag test
 0017b8bd	shared-unpaired	00624b20	Windows CloseLogging: fclose of pLOGFILE then DeleteCriticalSection, the Mac body uses the pthread-backed one
-0017e166	shared-unpaired	0067b200	DRLGPATH_TryExpandNeighborNode: A* neighbour add (Windows source cites it as the expand helper)
-0017ef68	shared-unpaired	0067a690	DRLGPATH_AdvancePathNodeChain: visit-count advance, direction update through gnDrlgMemoryMax[seed & 0x1f], walk to parent at count 5
+0017e166	shared-unpaired	0067b200	GenerateSucc: A* neighbour add (Windows source cites it as the expand helper)
+0017ef68	shared-unpaired	0067a690	sAdvancePathNodeChain: visit-count advance, direction update through gnDrlgMemoryMax[seed & 0x1f], walk to parent at count 5
 00180f5c	shared-unpaired	00648cd0	same-name Windows function 00648cd0 (PATH_GetCollisionPattern); was: Getter for path +0x50; no win function of this name found (win-side inlining unverified)
-0018258c	shared-unpaired	00678f00	DRLGPATH_NormalizeFixedPointPair: shifts both halves until within +-0x10000, checked against the Windows body
-001837f9	shared-unpaired	00650590	PATH_SnapPositionToTile: tile origin plus 0x8000 on both axes, then DRLGPATH_SetPathPosition
-0018702b	shared-unpaired	00647320	Win SKILLS_AddOrRemoveItemSkill at 00647320 (Skills.cpp literal, same args, same add/update/remove logic)
-0018849e	shared-unpaired	0056e050	win inlines GetSkillLevel(unit, SKILLS_GetSkillByEnum(unit, id), 1) in SKILLS_CalcPetSkillDamage, its only caller
-00188f88	shared-unpaired	006454c0	win SKILLS_CheckMonsterCorpseSelectable called directly (mac wrapper)
-001890a5	shared-unpaired	006454c0	win SKILLS_CheckMonsterCorpseSelectable called directly with 0 (mac wrapper)
-001890c2	shared-unpaired	006454c0	win SKILLS_CheckMonsterCorpseSelectable plus IsSoftMonster inlined at callers (mac wrapper)
-001890f5	shared-unpaired	00645680	same-name Windows function 00645680 (SKILLS_IsSelectableCorpse2); was: Thin wrapper over SKILLS_CheckMonsterCorpseSelectable; no win wrapper of this shape identified
-00189112	shared-unpaired	006454c0	win SKILLS_CheckMonsterCorpseSelectable called directly with 0 (mac wrapper)
-0018a158	shared-unpaired	00643d60	SKILLS_GetWeaponByHand: slot 4 when the arg is 5, else 5, checked against the Windows body
+0018258c	shared-unpaired	00678f00	NormalizeFixedPointPair: shifts both halves until within +-0x10000, checked against the Windows body
+001837f9	shared-unpaired	00650590	SnapPositionToTile: tile origin plus 0x8000 on both axes, then sDrlgPathSetPathPosition
+0018702b	shared-unpaired	00647320	Win AddOrRemoveItemSkill at 00647320 (Skills.cpp literal, same args, same add/update/remove logic)
+0018849e	shared-unpaired	0056e050	win inlines GetSkillLevel(unit, GetSkillByEnum(unit, id), 1) in SKILLS_CalcPetSkillDamage, its only caller
+00188f88	shared-unpaired	006454c0	win sCheckMonsterCorpseSelectable called directly (mac wrapper)
+001890a5	shared-unpaired	006454c0	win sCheckMonsterCorpseSelectable called directly with 0 (mac wrapper)
+001890c2	shared-unpaired	006454c0	win sCheckMonsterCorpseSelectable plus IsSoftMonster inlined at callers (mac wrapper)
+001890f5	shared-unpaired	00645680	same-name Windows function 00645680 (IsSelectableCorpse2); was: Thin wrapper over sCheckMonsterCorpseSelectable; no win wrapper of this shape identified
+00189112	shared-unpaired	006454c0	win sCheckMonsterCorpseSelectable called directly with 0 (mac wrapper)
+0018a158	shared-unpaired	00643d60	sGetWeaponByHand: slot 4 when the arg is 5, else 5, checked against the Windows body
 0018b52f	shared-unpaired	0064b860	EvaluateMissileFormula: fills the 0x7c D2MissileDamageDataStrc from the missile row, skill and owner stats; Mac inlines the Add/CalculateFinal/Mastery helpers the Windows build calls
 001904df	shared-unpaired	006218d0	win SetAnimActionFrame: same frame flag 1-4 copy
 0019074b	compiler		Empty void body; a call-target stub kept out of line, not a real function
 00193aa0	shared-unpaired		Skills.inline.h StoreLastSkillHit: sets bHasPendingInteract and the queued skill, target type and GUID; Windows inlines it (callers SERVER_InteractOrPick, PLAYER_ProcessSkillOnEntity)
-00193d4c	shared-unpaired	00660f80	win WAYPOINT_UpgradeSignature: same 0x101/0x102 check, halt line 0x113
-001965de	shared-unpaired	00627340	win STATLIST_RemoveAllStats: same loop
+00193d4c	shared-unpaired	00660f80	win UpgradeSignature: same 0x101/0x102 check, halt line 0x113
+001965de	shared-unpaired	00627340	win RemoveAllStats: same loop
 00197ddc	compiler		Destructor wrapper for IgnoreList calling its Destructor body; compiler-generated dtor
 00198e46	compiler		Destructor wrapper for TSHashTable<MappingEntryNode> calling Destructor; compiler-generated dtor
 00198e50	compiler		Destructor wrapper for TSHashTable<StringEntryNode> calling Destructor; compiler-generated dtor

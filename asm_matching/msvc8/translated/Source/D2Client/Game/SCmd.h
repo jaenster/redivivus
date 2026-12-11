@@ -709,14 +709,14 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x16_UPDATE(char * pBytes);
 void __fastcall NET_D2GS_CLIENT_Incoming0x28_INTERACTION_ENABLE(struct D2GSPacketSrv0x28 * pBytes);
 void __fastcall NET_D2GS_CLIENT_Incoming0x62_INTERACTION_STOP(struct D2GSPacketSrv0x62 * pBytes);
 void __fastcall NET_D2GS_CLIENT_Incoming0x29_GAMEQUESTRECORD(struct D2GSPacketSrv0x29 * pBytes);
-// Recomputes stat contributions of all items in pUnit's inventory. Snapshots the unit's current left/right skills, iterates every item via INVENTORY_GetFirstItem/GetNextItem, and for each carried item whose owner is confirmed, strips and re-applies its stat list via STATLIST_RemoveFromOwnerAndRecalc + STATLIST_SetItemStatActive. Finally re-selects the saved left/right skills to update skill state. Called after inventory changes that may alter active stats.
+// Recomputes stat contributions of all items in pUnit's inventory. Snapshots the unit's current left/right skills, iterates every item via GetFirstItem/GetNextItem, and for each carried item whose owner is confirmed, strips and re-applies its stat list via RemoveFromOwnerAndRecalc + SetItemStatActive. Finally re-selects the saved left/right skills to update skill state. Called after inventory changes that may alter active stats.
 void __fastcall SCMD_RecalcInventoryItemStats(struct D2UnitStrc * pUnit);
-// Server→client handler for stat-update opcodes 0x9E–0xA2 targeting a monster unit. Decodes the stat id (byte 1) and a value (bytes 6+, width varies by opcode: byte/word/dword). Opcodes 0xA1/0xA2 add to the stat (STATLIST_AddUnitStat); others set it (STATLIST_SetUnitStat). If the stat is UNITSTAT_level, also triggers ITEM_CltRecalcEquippedFromUnit to refresh item-level requirements.
+// Server→client handler for stat-update opcodes 0x9E–0xA2 targeting a monster unit. Decodes the stat id (byte 1) and a value (bytes 6+, width varies by opcode: byte/word/dword). Opcodes 0xA1/0xA2 add to the stat (AddUnitStat); others set it (SetUnitStat). If the stat is UNITSTAT_level, also triggers ITEM_CltRecalcEquippedFromUnit to refresh item-level requirements.
 void __fastcall NET_D2GS_CLIENT_Incoming0x9Eto0xA2(uint8_t * pBytes);
 void __fastcall NET_D2GS_CLIENT_Incoming0xA3_PROGRESSIVE_SKILL(struct D2GSPacketSrv0xA3 * pBytes);
 void __fastcall NET_D2GS_CLIENT_Incoming0xA5_FORCESTOPSKILL(struct D2GSPacketSrv0xA5 * pBytes);
 void __fastcall NET_D2GS_CLIENT_Incoming0xA4_PRELOAD_MONSTER(char * pBytes);
-// Server→client handler for stat-set/add opcodes 0x19–0x1F targeting the local player. Opcodes 0x19–0x1B add gold or experience (delta from bytes 1–4, varying width); 0x1C sets experience outright; 0x1D–0x1F set an arbitrary stat (id=byte 1, value bytes 2+, byte/word/dword). Calls STATLIST_SetUnitStat then SCMD_HandleStatChangeEffect to apply side-effects (level-up UI, sound, etc.).
+// Server→client handler for stat-set/add opcodes 0x19–0x1F targeting the local player. Opcodes 0x19–0x1B add gold or experience (delta from bytes 1–4, varying width); 0x1C sets experience outright; 0x1D–0x1F set an arbitrary stat (id=byte 1, value bytes 2+, byte/word/dword). Calls SetUnitStat then SCMD_HandleStatChangeEffect to apply side-effects (level-up UI, sound, etc.).
 void __fastcall NET_D2GS_CLIENT_Incoming0x19_STATCHANGE_CONTROL_GOLD_BYTE_DELTA(char * pBytes);
 void __fastcall NET_D2GS_CLIENT_Incoming0x20(struct D2GSPacketSrv0x20 * pBytes);
 void __fastcall NET_D2GS_CLIENT_Incoming0x18_PLAYERCOMMONSTATCHANGE_BIG(char * pBytes);
@@ -774,7 +774,7 @@ void __fastcall SCMD_Rcv0x66_Ignore(char * pBytes);
 // Server-to-client SCMD 0x73 handler: spawns a missile on the client from a D2GSPacketSrv0x73 descriptor. Reads missile class, owner GUID/type, spawn coords, target coords, skill level, pierce index, and current frame. Builds a D2SkillArgStrc (flags 0x40000001; adds 0x20 if target coords are non-zero), calls MakeMissile, stores owner info, sets pierce-idx stat if present, sets the current frame, then randomises nGfxCurrentFrame within the frame count.
 // Blizzard packet name SCMD_CREATEMISSILE. The body memsets a D2SkillArgStrc, fills
 // nMissileTxtNo / nX / nY / nUnitX / nUnitY / nToHit, and calls
-// D2Common::Unit::Missile::MakeMissile, then StoreOwnerInfo, STATLIST_SetUnitStat(UNITSTAT_pierce_idx)
+// D2Common::Unit::Missile::MakeMissile, then StoreOwnerInfo, SetUnitStat(UNITSTAT_pierce_idx)
 // and Missile::SetCurrentFrame on the returned unit. It creates a missile.
 void __fastcall NET_D2GS_CLIENT_Incoming0x73_CreateMissile(struct D2GSPacketSrv0x73 * pBytes);
 void __fastcall NET_D2GS_CLIENT_Incoming0x74(struct D2GSPacketSrv0x74 * pBytes);

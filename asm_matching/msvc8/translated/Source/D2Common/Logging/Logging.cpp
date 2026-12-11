@@ -10,15 +10,15 @@
 
 namespace D2Common { namespace Logging {
 
-void __fastcall D2COMMON_Set_gpItemTypeTableContext(uint32_t nSize) {
+void __fastcall SetGpItemTypeTableContext(uint32_t nSize) {
     // Static local variables (originally global data)
-    static unsigned long long gpItemTypeTableContext = 0; D2_STATIC_GUARD(gpItemTypeTableContext, "D2Common::Logging::D2COMMON_Set_gpItemTypeTableContext::gpItemTypeTableContext");
+    static unsigned long long gpItemTypeTableContext = 0; D2_STATIC_GUARD(gpItemTypeTableContext, "D2Common::Logging::SetGpItemTypeTableContext::gpItemTypeTableContext");
 
     *(uint32_t*)(char*)&gpItemTypeTableContext = nSize;
 }
 
 // Opens the log file for writing, in text mode.
-// 00624720 is the out-of-line copy, with no callers; LOGGING_OpenLogFile expands it.
+// 00624720 is the out-of-line copy, with no callers; OpenLogFile expands it.
 static inline FILE * LOGGING_OpenFile(char * szLogFileName) {
     return fopen(szLogFileName, "wt");
 }
@@ -29,7 +29,7 @@ static inline void LOGGING_CloseFile(FILE * pFile) {
     fclose(pFile);
 }
 
-void __stdcall MISC_SafeStrncpy(char * szText, size_t nSize) {
+void __stdcall SafeStrncpy(char * szText, size_t nSize) {
     _SYSTEMTIME szLogBuf;
     /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ GetLocalTime(&szLogBuf);
     Storm::Source::SSTR::SStrPrintf(szText, nSize, "%02u:%02u:%02u.%03u\t", (uint32_t)szLogBuf.wHour, (uint32_t)szLogBuf.wMinute, (uint32_t)szLogBuf.wSecond, (uint32_t)szLogBuf.wMilliseconds);
@@ -59,14 +59,14 @@ static void __fastcall StoreLogging(FILE * pFile, uint32_t nThreadId, uint32_t n
     }
 }
 
-void LOGGING_FilePrintf(FILE * pFile, uint32_t dwGame, uint32_t dwFrame, uint32_t dwClient, uint32_t dwLogType, char * szFilename, uint32_t nLine, char * szFormatString, ...) {
+void FilePrintf(FILE * pFile, uint32_t dwGame, uint32_t dwFrame, uint32_t dwClient, uint32_t dwLogType, char * szFilename, uint32_t nLine, char * szFormatString, ...) {
     va_list __va;
     va_start(__va, szFormatString);
     StoreLogging(pFile, dwGame, dwFrame, dwClient, dwLogType, szFilename, nLine, szFormatString, __va);
 }
 
 // 1.14d mac: 0017ba7d
-void LOGGING_LogLine(int32_t nGame, int32_t nFrame, int32_t nClient, int32_t nLogType, char * szFilename, int32_t nLine, char * szFormatString, ...) {
+void LogLine(int32_t nGame, int32_t nFrame, int32_t nClient, int32_t nLogType, char * szFilename, int32_t nLine, char * szFormatString, ...) {
     va_list __va;
     va_start(__va, szFormatString);
     if (!pLOGFILE) {
@@ -111,7 +111,7 @@ void StoreGameLogging(int32_t nGame, int32_t nFrame, int32_t nClient, int32_t nL
 }
 
 // 1.14d mac: 0017b828
-int32_t __fastcall LOGGING_OpenLogFile(char * szLogFileName) {
+int32_t __fastcall OpenLogFile(char * szLogFileName) {
     if (pLOGFILE) {
       return 1;
     }
@@ -122,7 +122,7 @@ int32_t __fastcall LOGGING_OpenLogFile(char * szLogFileName) {
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_0096ca30);
-    LOGGING_LogLine(1, 8, 2, 0x80000, ".\\Logging\\Logging.cpp", 0xf9, "Log Started");
+    LogLine(1, 8, 2, 0x80000, ".\\Logging\\Logging.cpp", 0xf9, "Log Started");
     return 1;
 }
 

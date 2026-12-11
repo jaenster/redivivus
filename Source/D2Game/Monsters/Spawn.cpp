@@ -26,7 +26,7 @@ namespace D2Game::Monsters::Spawn {
 static void __stdcall GetRoomCorners(D2RoomStrc * pRoom, int * pnRight, int * pnLeft, int * pnTop, int * pnBottom, D2RoomCoordListStrc * pCoordList) {
     D2DrlgRoomCoordsStrc pDrlgRoomCoords;
     if (!pCoordList) {
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &pDrlgRoomCoords);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &pDrlgRoomCoords);
       *pnLeft = pDrlgRoomCoords.dwXStart + 1;
       *pnTop = pDrlgRoomCoords.dwYStart + 1;
       *pnRight = pDrlgRoomCoords.dwXSize - 1;
@@ -49,7 +49,7 @@ static BOOL __stdcall CheckWarpSpawnCoords(D2RoomStrc * pRoom, ::SGAMEDATA * pGa
       return 0;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevel == LEVEL_None) {
       return 0;
     }
@@ -59,7 +59,7 @@ static BOOL __stdcall CheckWarpSpawnCoords(D2RoomStrc * pRoom, ::SGAMEDATA * pGa
       return 0;
     }
 
-    int nWarpDistSq = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel)->WarpDist;
+    int nWarpDistSq = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eLevel)->WarpDist;
     for (int i = 0; i < pWarpCoords->nEntriesCount; i++) {
       int nDX = nX - pWarpCoords->anX[i];
       int nDY = nY - pWarpCoords->anY[i];
@@ -220,9 +220,9 @@ static D2UnitStrc * __stdcall SPAWN_SpawnMonsterWithMinions(::SGAMEDATA * pGame,
 
       byGroupSizeMin--;
       byGroupSizeMax--;
-      bFoundPos = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nClassId, objCol);
+      bFoundPos = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nClassId, objCol);
       if (bFoundPos) {
-        bHasObjColFlag = D2Common::DATATBLS::MonsterTbls::ValidateClassId(nClassId);
+        bHasObjColFlag = D2Common::DATATBLS::MonsterTbls::CheckClassId(nClassId);
         if (bHasObjColFlag == 0x210) {
           nMinionCount = 0;
           nObjClassId = 0;
@@ -231,7 +231,7 @@ static D2UnitStrc * __stdcall SPAWN_SpawnMonsterWithMinions(::SGAMEDATA * pGame,
         }
       }
 
-      nMinionCount = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, byGroupSizeMax - byGroupSizeMin + 1);
+      nMinionCount = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, byGroupSizeMax - byGroupSizeMin + 1);
       for (nMinionIdx = nMinionCount + byGroupSizeMin; nMinionIdx > 0; nMinionIdx--) {
         Monster::Create::SpawnMonsterAtCoordList(pGame, pCoordList, pUnit, nClassId, eD2MonsterAnimMode_ns::Neutral, 3, 0);
       }
@@ -257,7 +257,7 @@ static D2UnitStrc * __stdcall MONSTER_SpawnMonsterGroup(::SGAMEDATA * pGame, D2R
     uint8_t byMaxGrp = pMonStatLine->MaxGrp;
     if (byMinGrp && byMaxGrp && byMaxGrp >= byMinGrp) {
       D2RoomCoordListStrc* pCoordList;
-      pCoordList = D2Common::DUNGEON::Dungeon::DRLGROOM_GetCoordListFromSubtilePos(pRoom, nX, nY);
+      pCoordList = D2Common::DUNGEON::Dungeon::DrlgRoomGetCoordListFromSubtilePos(pRoom, nX, nY);
       if (!pCoordList) {
         return nullptr;
       }
@@ -268,7 +268,7 @@ static D2UnitStrc * __stdcall MONSTER_SpawnMonsterGroup(::SGAMEDATA * pGame, D2R
       }
 
       byMinGrp -= 1;
-      nMinionCount = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, (uint32_t)(uint8_t)(byMaxGrp - 1) - (uint32_t)(uint8_t)byMinGrp + 1);
+      nMinionCount = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, (uint32_t)(uint8_t)(byMaxGrp - 1) - (uint32_t)(uint8_t)byMinGrp + 1);
       for (nMinionIdx = nMinionCount + (uint8_t)byMinGrp; nMinionIdx > 0; nMinionIdx--) {
         Monster::Create::SpawnMonsterAtCoordList(pGame, pCoordList, pUnit, nClassId, eD2MonsterAnimMode_ns::Neutral, 3, 0);
       }
@@ -420,7 +420,7 @@ static D2UnitStrc * __stdcall SPAWN_SpawnMonsterWithCollisionObj(::SGAMEDATA * p
       }
     }
 
-    _bObjColFlag = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nClassId, TXTMonStats2Field0x04DWORD_ns::critter);
+    _bObjColFlag = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nClassId, TXTMonStats2Field0x04DWORD_ns::critter);
     if (_bObjColFlag) {
       return nullptr;
     }
@@ -443,7 +443,7 @@ static D2UnitStrc * __stdcall SPAWN_SpawnMonsterWithCollisionObj(::SGAMEDATA * p
       }
     }
 
-    _bObjColFlag = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nClassId, objCol);
+    _bObjColFlag = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nClassId, objCol);
     if (!_bObjColFlag) {
       return pMonster;
     }
@@ -453,7 +453,7 @@ static D2UnitStrc * __stdcall SPAWN_SpawnMonsterWithCollisionObj(::SGAMEDATA * p
       return pMonster;
     }
 
-    int32_t nValidatedClassId = D2Common::DATATBLS::MonsterTbls::ValidateClassId(nClassId);
+    int32_t nValidatedClassId = D2Common::DATATBLS::MonsterTbls::CheckClassId(nClassId);
     if (nValidatedClassId == 0x1b1) {
       _bRescueQuestDone = 0;
       UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x23c, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), pGame, pRoom, true, 0, _bRescueQuestDone);
@@ -482,7 +482,7 @@ D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, in
     BOOL bMonStatsId = TRUE;
     if (nMonCode >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       nMonCode -= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
-      int nSuperUniques = D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_GetSuperUniquesTxtCount();
+      int nSuperUniques = D2Common::DATATBLS::MonsterTbls::GetSuperUniquesTxtCount();
       if (nMonCode >= nSuperUniques) {
         nMonCode -= nSuperUniques;
         bMonStatsId = FALSE;
@@ -491,16 +491,16 @@ D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, in
       }
     }
 
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (bMonStatsId == TRUE) {
       switch (SPAWN_SanitizeClassId(nMonCode)) {
         case 0x1f2:
-          if (Quests::QUESTS::CheckIntroductionFlagByInternalQuestId(pGame, QUESTINT_SiegeOnHaggorath) && D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom) == LEVEL_BloodyFoothills) {
+          if (Quests::QUESTS::CheckIntroductionFlagByInternalQuestId(pGame, QUESTINT_SiegeOnHaggorath) && D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) == LEVEL_BloodyFoothills) {
             nMonCode = SPAWN_SanitizeClassId(0x1f3);
           }
           break;
         case 0x205:
-          if (Quests::QUESTS::CheckIntroductionFlagByInternalQuestId(pGame, QUESTINT_SiegeOnHaggorath) && D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom) == LEVEL_BloodyFoothills) {
+          if (Quests::QUESTS::CheckIntroductionFlagByInternalQuestId(pGame, QUESTINT_SiegeOnHaggorath) && D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) == LEVEL_BloodyFoothills) {
             nMonCode = SPAWN_SanitizeClassId(0x206);
           }
           break;
@@ -550,7 +550,7 @@ D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, in
               break;
           }
 
-          int nClassId = D2Common::Monsters::MONSTERS::MONSTER_GetMonsterClassByDifficulty(SPAWN_SanitizeClassId(0x105), nDifficultySteps);
+          int nClassId = D2Common::Monsters::MONSTERS::GetMonsterClassByDifficulty(SPAWN_SanitizeClassId(0x105), nDifficultySteps);
           pMonster = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nClassId, nAnimMode, -1, nSpawnFlags);
           break;
         }
@@ -644,7 +644,7 @@ D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, in
 
           nClassId = MONSTER_ValidateSpawnForLevel(D2Common::Monsters::MONSTERS::GetMonsterBaseId(pRoom, D2Common::DATATBLS::MonsterTbls::CheckMonStatId(nClassId)), eLevelId);
           int16_t nSpawnFlags = 0;
-          D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
+          D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
           if (pMonStatsTxt->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[2]) {
             nSpawnFlags = 8;
           }
@@ -657,8 +657,8 @@ D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, in
             }
           }
 
-          if (D2Common::DATATBLS::MonsterTbls::ValidateClassId(nClassId) == 0x1b6) {
-            int nEventFrame = D2Common::Seed::UNIT_GetModuloFromSeed(&pMonster->sSeed, 50) + pGame->dwGameFrame + 250;
+          if (D2Common::DATATBLS::MonsterTbls::CheckClassId(nClassId) == 0x1b6) {
+            int nEventFrame = D2Common::Seed::UnitGetModuloFromSeed(&pMonster->sSeed, 50) + pGame->dwGameFrame + 250;
             GAME::Event::SetEvent(pGame, pMonster, 7, nEventFrame, 0, 0);
           }
 
@@ -694,7 +694,7 @@ D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, in
 }
 
 static BOOL MONSTER_CanSpawnInRoom(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     D2MonsterRegionStrc* pMonsterRegion = Monster::MonsterRegion::ReturnMonsterRegionEntryForLevel(pGame->pMonsterRegion, eLevelId);
     if (!pMonsterRegion) {
       return 0;
@@ -717,7 +717,7 @@ static BOOL MONSTER_CanSpawnInRoom(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
       return 0;
     }
 
-    eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId == LEVEL_ChaosSanctuary) {
       BOOL bAllSealsActive = Quests::QUESTS::A4Q2::Q27_GetAllSealsActivated(pGame);
       if (bAllSealsActive) {
@@ -853,7 +853,7 @@ static void __stdcall MONSTER_InitWanderingMonsterRegion(D2MonsterRegionStrc * p
       pSeed = 0;
     }
 
-    uint32_t nWanderingClassId = gaWanderingMonsterClassIds[D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, nPoolSize) + nPoolStart];
+    uint32_t nWanderingClassId = gaWanderingMonsterClassIds[D2Common::Seed::UnitGetModuloFromSeed(pSeed, nPoolSize) + nPoolStart];
     BOOL bFoundPos = SPAWN_FindRandomPositionForMonster(pGame, pRoom, nullptr, nWanderingClassId, &nX, &nY, 0);
     if (!bFoundPos) {
       return;
@@ -889,8 +889,8 @@ void __fastcall MONSTER_TrySpawnWanderingMonster(::SGAMEDATA * pGame, D2RoomStrc
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
+    D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eLevel);
     if (pLevelsTxt->MonWndr && pLevelsTxt->MonDen) {
       MONSTER_InitWanderingForLevel(pGame, eLevel, pRoom, pLevelsTxt);
     }

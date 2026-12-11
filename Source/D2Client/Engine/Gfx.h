@@ -7140,7 +7140,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxUnknown_0xa8 {
     /* 0x0C */ int32_t nValue1; // 0xc. = nValue1 param (general case only).
     /* 0x10 */ int32_t nValue2; // 0x10. = nValue2 param (general case only).
     /* 0x14 */ int32_t nAnimRate; // 0x14. = pOverlayTxt->AnimRate << 4, then += RANDOM(nRandomMod << 4) when nRandomMod != 0.
-    /* 0x18 */ uint32_t nRandomOffset; // 0x18. = RANDOM_RandomNumberSelector(...) - set when nOverlayType == 6, and again from nColorScale << 8 when nColorScale != 0.
+    /* 0x18 */ uint32_t nRandomOffset; // 0x18. = RandomRandomNumberSelector(...) - set when nOverlayType == 6, and again from nColorScale << 8 when nColorScale != 0.
     /* 0x1C */ uint32_t nFrameDelay; // 0x1c. = GFXUTIL_GetOverlayFrameDelay(pUnit, pOverlay).
     /* 0x20 */ int32_t nOffsetX; // 0x20. = pOverlayTxt->Xoffset.
     /* 0x24 */ int32_t nOffsetY; // 0x24. = pOverlayTxt->Yoffset, then += Height1..Height4 (or 0x4b) per GetOverlayHeight.

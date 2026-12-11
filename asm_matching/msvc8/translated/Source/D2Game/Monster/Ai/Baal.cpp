@@ -63,19 +63,19 @@ static int32_t __stdcall RiskAssignmentBaal(D2UnitStrc * pUnit, D2UnitStrc * pTa
       nAnchorBonus = 100;
     }
 
-    int nPhysRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_damageresist, 0);
-    int nFireRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_fireresist, 0);
-    int nLightRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_lightresist, 0);
-    int nMagicRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_magicresist, 0);
-    int nColdRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_coldresist, 0);
+    int nPhysRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_damageresist, 0);
+    int nFireRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_fireresist, 0);
+    int nLightRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_lightresist, 0);
+    int nMagicRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_magicresist, 0);
+    int nColdRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_coldresist, 0);
     int nRisk = (nColdRes + nLightRes + (nPhysRes + nMagicRes * 2) * 4 + nFireRes) / 0xf;
-    int nTotalMaxDam = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_maxdamage, 0);
-    int nFireMaxDam = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_firemaxdam, 0);
-    int nLightMaxDam = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_lightmaxdam, 0);
-    int nMagicMaxDam = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_magicmaxdam, 0);
-    int nColdMaxDam = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_coldmaxdam, 0);
-    int nDamScore = ((D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_poisonmaxdam, 0) >> 8) + nColdMaxDam + nMagicMaxDam + nLightMaxDam + nFireMaxDam + nTotalMaxDam) / 2;
-    int nColdScore = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTarget, STATE_cold) ? 100 : 0;
+    int nTotalMaxDam = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_maxdamage, 0);
+    int nFireMaxDam = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_firemaxdam, 0);
+    int nLightMaxDam = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_lightmaxdam, 0);
+    int nMagicMaxDam = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_magicmaxdam, 0);
+    int nColdMaxDam = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_coldmaxdam, 0);
+    int nDamScore = ((D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_poisonmaxdam, 0) >> 8) + nColdMaxDam + nMagicMaxDam + nLightMaxDam + nFireMaxDam + nTotalMaxDam) / 2;
+    int nColdScore = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_cold) ? 100 : 0;
     int nLifeScore = D2Common::Units::GetCurrentLifePercentage(pTarget) < 0x14 ? 100 : 0;
     int nLeftSkillLevel = 0;
     int nRightSkillLevel = 0;
@@ -122,7 +122,7 @@ static int32_t __stdcall RiskAssignmentBaal(D2UnitStrc * pUnit, D2UnitStrc * pTa
     return nRisk;
 }
 
-// Baal-AI target selector: scans the game's per-act player unit-node lists (pGame->pUnitNodes[0..]) to pick the highest-scoring player target for the Baal monster pUnit2. For the first list it calls an indirect predicate (pUnit, called as code ptr) to gate candidates, skipping dead/dying players, then scores survivors via RiskAssignmentBaal; later lists are filtered by matching act. Tracks a separate best-of-secondary-list candidate and, if it's very close (collision dist <5) and not already in melee range, repaths Baal toward it (SetTarget/PATH_CalculatePath); if no path, that candidate becomes the result. Writes candidate count to *pnParam2 and best score to *pnParam1; returns the chosen target unit. Halts via Fog error if pUnit is null or a node holds a non-player. Custom calling convention (pUnit2 in EBX).
+// Baal-AI target selector: scans the game's per-act player unit-node lists (pGame->pUnitNodes[0..]) to pick the highest-scoring player target for the Baal monster pUnit2. For the first list it calls an indirect predicate (pUnit, called as code ptr) to gate candidates, skipping dead/dying players, then scores survivors via RiskAssignmentBaal; later lists are filtered by matching act. Tracks a separate best-of-secondary-list candidate and, if it's very close (collision dist <5) and not already in melee range, repaths Baal toward it (SetTarget/CalcPath); if no path, that candidate becomes the result. Writes candidate count to *pnParam2 and best score to *pnParam1; returns the chosen target unit. Halts via Fog error if pUnit is null or a node holds a non-player. Custom calling convention (pUnit2 in EBX).
 // 1.14d mac: 0019fb67
 static D2UnitStrc * __stdcall SelectTargetBaal(::SGAMEDATA * pGame, int * pBestScore, int * pCandidateCount, D2MonsterAiCmdStrc * pAnchorData, fpAiTargetPredicate pUnit, D2UnitStrc * pUnit2) {
     if (!pUnit) {
@@ -209,8 +209,8 @@ static D2UnitStrc * __stdcall SelectTargetBaal(::SGAMEDATA * pGame, int * pBestS
       if (pSecondTarget && GetCollisionDistanceFromXY(pSecondTarget, nUnitPosX, nUnitPosY) < 5 && !D2Common::Units::IsInMeleeRange(pUnit2, pBestTarget, 0)) {
         D2DynamicPathStrc* pPath = pUnit2->pPath.pDynamicPath;
         D2Common::PATH::DynamicPath::SetTarget(pPath, pBestTarget);
-        D2Common::PATH::DynamicPath::PATH_SetPathType(pPath, 2);
-        D2Common::PATH::DynamicPath::PATH_CalculatePath(pPath, pUnit2, 0);
+        D2Common::PATH::DynamicPath::SetPathType(pPath, 2);
+        D2Common::PATH::DynamicPath::CalcPath(pPath, pUnit2, 0);
         if (!D2Common::PATH::DynamicPath::GetPathPointsSize(pPath)) {
           pBestTarget = pSecondTarget;
           nBestRisk = nSecondRisk;
@@ -334,7 +334,7 @@ static int32_t __stdcall AI_BAAL_CloneChooseAction(::SGAMEDATA * pGame, D2UnitSt
     }
 
     anWeights[1] += 100 - D2Common::Units::GetCurrentLifePercentage(pUnit2);
-    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_cold)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_cold)) {
       anWeights[8] = 0;
       anWeights[0xd] = 0;
       anWeights[0xb] = 0;
@@ -467,7 +467,7 @@ static int32_t __stdcall AI_Baal_SelectActionWeighted(::SGAMEDATA * pGame, D2AiG
     }
 
     D2MonsterLevelDataStrc levelDiffData;
-    MONSTER_InitLevelDifficultyScaling(pGame, &levelDiffData, D2Common::Units::UNITS_GetRoom(pUnit2), pUnit2);
+    MONSTER_InitLevelDifficultyScaling(pGame, &levelDiffData, D2Common::Units::UnitGetRoom(pUnit2), pUnit2);
     if (nCandidateCount < 2 && (int)levelDiffData.nDifficulty < 2) {
       anWeights[8] = 0;
     }
@@ -560,7 +560,7 @@ static int32_t __stdcall AI_BaalEvaluateCombatAction(D2UnitStrc * pUnit, ::SGAME
 
       eCollisionFlag = 0x40;
       nCollisionWidth = COLLISION_PATTERN_BIG_UNIT_PRESENCE;
-      nAction = D2Common::Collision::CheckCollision_BlockPlayer_Type(D2Common::Units::UNITS_GetRoom(pUnit), nDistToAnchorPt, nAction, nCollisionWidth, eCollisionFlag);
+      nAction = D2Common::Collision::CheckCollisionBlockPlayerType(D2Common::Units::UnitGetRoom(pUnit), nDistToAnchorPt, nAction, nCollisionWidth, eCollisionFlag);
       if (nAction) {
         return 4;
       }
@@ -577,8 +577,8 @@ static int32_t __stdcall AI_BaalEvaluateCombatAction(D2UnitStrc * pUnit, ::SGAME
       nFoundGUID = PLAYER::Player::GetPlayerUniqueId(pUnit2);
       pFoundUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, nFoundGUID);
       if (pFoundUnit) {
-        pRoom = D2Common::Units::UNITS_GetRoom(pFoundUnit);
-        eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+        pRoom = D2Common::Units::UnitGetRoom(pFoundUnit);
+        eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         if (eLevelId == LEVEL_TheWorldstoneChamber && (!pAnchorAiCmd || (nDistToAnchor = D2Common::Collision::GetDistanceToXY(pFoundUnit, pAnchorAiCmd->nCmdArg[1], pAnchorAiCmd->nCmdArg[2]) , nDistToAnchor < 0x4b))) {
           _bInThroneRoom = 1;
         }
@@ -639,7 +639,7 @@ static bool __stdcall AI_Baal_SpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * 
     uint32_t nSpawnX;
     uint32_t nSpawnY;
     eD2MonsterAnimMode eSpawnMode = eD2MonsterAnimMode_ns::Neutral;
-    D2Common::Monsters::MONSTERS::MONSTER_GetSpawnParameters(pUnit, &nCloneClassId, &nSpawnX, &nSpawnY, &eSpawnMode, pGame->nDifficulty, nullptr);
+    D2Common::Monsters::MONSTERS::GetSpawnParameters(pUnit, &nCloneClassId, &nSpawnX, &nSpawnY, &eSpawnMode, pGame->nDifficulty, nullptr);
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     int32_t nX = pTarget ? D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget) : D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     int32_t nY = pTarget ? D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget) : D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
@@ -649,12 +649,12 @@ static bool __stdcall AI_Baal_SpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * 
     pSeed->nSeedHigh = sSeed.nSeedHigh;
     pSeed->nSeedLow = sSeed.nSeedLow;
     nSpawnY = nY + D2_SeedRoll(pSeed) % 24 - 12;
-    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nSpawnX, nSpawnY);
+    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nSpawnX, nSpawnY);
     if (!pRoom) {
       return false;
     }
 
-    D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nSpawnX, nSpawnY);
+    D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nSpawnX, nSpawnY);
     D2UnitStrc* pClone = Create::SpawnMonsterAtRoomPos(pGame, pRoom, nSpawnX, nSpawnY, nCloneClassId, eSpawnMode, -1, 0);
     if (pClone) {
       pClone->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
@@ -662,9 +662,9 @@ static bool __stdcall AI_Baal_SpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * 
       Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetTypeInline(pUnit), 1, 0);
       Ai::AiGeneral::AddMinionToList(pGame, pUnit, pClone);
       Ai::AiGeneral::AssignMinionOwner(pGame, pClone, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetTypeInline(pUnit), 1, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pClone, UNITSTAT_maxhp, D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit) / 3, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pClone, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) / 3, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pClone, UNITSTAT_hpregen, 0, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pClone, UNITSTAT_maxhp, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) / 3, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pClone, UNITSTAT_hitpoints, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) / 3, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pClone, UNITSTAT_hpregen, 0, 0);
       D2Common::Units::StoreOwner(pClone, pUnit);
       D2Common::Units::StoreOwner(pUnit, pClone);
       UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x10, nullptr);
@@ -729,7 +729,7 @@ void __fastcall AI_Baal_ExecuteAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
           return;
         }
 
-        if (pMonStats->aSkill[5] > 0 && (D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pTarget) > D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pTarget) || UnitGetType(pTarget) != UNIT_PLAYER)) {
+        if (pMonStats->aSkill[5] > 0 && (D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pTarget) > D2Common::Stats::StatsEx::GetMaxManaFromUnit(pTarget) || UnitGetType(pTarget) != UNIT_PLAYER)) {
           SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[5], pMonStats->aSkill[5], pTarget, 0, 0);
         } else if (pMonStats->aSkill[6] > 0 && UnitGetType(pTarget) == UNIT_PLAYER) {
           SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[6], pMonStats->aSkill[6], pTarget, 0, 0);
@@ -758,7 +758,7 @@ void __fastcall AI_Baal_ExecuteAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
             return;
           }
 
-          if (Monsters::Spawn::SPAWN_FindRandomPositionForMonster(pGame, D2Common::Units::UNITS_GetRoom(pUnit), 0, UnitGetClass(pUnit), &nDestX, &nDestY, 0)) {
+          if (Monsters::Spawn::SPAWN_FindRandomPositionForMonster(pGame, D2Common::Units::UnitGetRoom(pUnit), 0, UnitGetClass(pUnit), &nDestX, &nDestY, 0)) {
             SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[4], pMonStats->aSkill[4], nullptr, nDestX, nDestY);
           } else {
             AI_Baal_ExecuteAction(pGame, pUnit, nParam, pTarget, 0, pClientSideData);
@@ -801,7 +801,7 @@ void __fastcall BaalCrabAi_ResetInfernoAndReattach(::SGAMEDATA * pGame, D2UnitSt
       storedCommandArg2 = pInfernoCommand->nCmdArg[2];
     }
 
-    BOOL currentInfernoState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno);
+    BOOL currentInfernoState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
     if (currentInfernoState) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 0);
     }
@@ -864,7 +864,7 @@ void __fastcall AI_Fn1_BaalCrab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     RestartAiThink(pGameCopy, pUnit, 0x19);
 }
 
-// Spawns one of Baal's three tentacle monster variants (classIds 0x2DB/0x2DC/0x2DD) adjacent to Baal. Uses unit RNG bit 0 to pick variant index; finds a free non-monster-blocked tile via GetFreeCoordinates_WithNeighboorRooms within size-2 radius of Baal's position. Spawned tentacle gets UNITFLAG_NOXP and STATE_uberminion.
+// Spawns one of Baal's three tentacle monster variants (classIds 0x2DB/0x2DC/0x2DD) adjacent to Baal. Uses unit RNG bit 0 to pick variant index; finds a free non-monster-blocked tile via GetFreeCoordinatesWithNeighboorRooms within size-2 radius of Baal's position. Spawned tentacle gets UNITFLAG_NOXP and STATE_uberminion.
 void __fastcall AI_Baal_SpawnTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     uint32_t aTentacleClassIds[3];
     eD2MonsterAnimMode aeAnimModes[3];
@@ -905,7 +905,7 @@ void __fastcall AI_Baal_SpawnTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     aeAnimModes[1] = 7;
     aeAnimModes[2] = 8;
     uint32_t nRandBit = sNewSeed.nSeedLow & 1;
-    D2RoomStrc* pSpawnRoom = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(D2Common::Units::UNITS_GetRoom(pUnit), pSpawnPoint, nUnitSize, eCollisionFlag, bAllowNeighboorRooms);
+    D2RoomStrc* pSpawnRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), pSpawnPoint, nUnitSize, eCollisionFlag, bAllowNeighboorRooms);
     if (!pSpawnRoom) {
       return;
     }

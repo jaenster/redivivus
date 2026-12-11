@@ -112,31 +112,31 @@ static int INT_ARRAY_006eb308[16] = {
 }; D2_STATIC_GUARD(INT_ARRAY_006eb308, "INT_ARRAY_006eb308");
 static D2ItemsEventMethodStrc gaSkillCalcMethods[7] = {
     {
-        /* .pfnMethod = */ (pfnSkillCalcOp)&D2Common::Skills::SKILLS_Min,
+        /* .pfnMethod = */ (pfnSkillCalcOp)&D2Common::Skills::Min,
         /* .nArgCount = */ 0x2
     },
     {
-        /* .pfnMethod = */ (pfnSkillCalcOp)&D2Common::Skills::SKILLS_Max,
+        /* .pfnMethod = */ (pfnSkillCalcOp)&D2Common::Skills::Max,
         /* .nArgCount = */ 0x2
     },
     {
-        /* .pfnMethod = */ (pfnSkillCalcOp)&D2Common::Skills::SKILLS_RandomRange,
+        /* .pfnMethod = */ (pfnSkillCalcOp)&D2Common::Skills::RandomRange,
         /* .nArgCount = */ 0x2
     },
     {
-        /* .pfnMethod = */ (pfnSkillCalcOp)&D2Common::Skills::SKILLS_EvalSkillDescCalc_CurrentLevel,
+        /* .pfnMethod = */ (pfnSkillCalcOp)&D2Common::Skills::EvalSkillDescCalcCurrentLevel,
         /* .nArgCount = */ 0x2
     },
     {
-        /* .pfnMethod = */ (pfnSkillCalcOp)&D2Common::Skills::SKILLS_GetMissileSpecialParam,
+        /* .pfnMethod = */ (pfnSkillCalcOp)&D2Common::Skills::GetMissileSpecialParam,
         /* .nArgCount = */ 0x2
     },
     {
-        /* .pfnMethod = */ (pfnSkillCalcOp)&D2Common::Skills::SKILLS_GetUnitStatValue,
+        /* .pfnMethod = */ (pfnSkillCalcOp)&D2Common::Skills::GetUnitStatValue,
         /* .nArgCount = */ 0x2
     },
     {
-        /* .pfnMethod = */ (pfnSkillCalcOp)&D2Common::Skills::SKILLS_EvalSkillDescCalc_Chained,
+        /* .pfnMethod = */ (pfnSkillCalcOp)&D2Common::Skills::EvalSkillDescCalcChained,
         /* .nArgCount = */ 0x3
     }
 }; D2_STATIC_GUARD(gaSkillCalcMethods, "gaSkillCalcMethods");
@@ -156,7 +156,7 @@ static D2_FORCEINLINE int32_t __stdcall D2GetSkillCalcInline(D2UnitStrc * pUnit,
     sCalcCtx.pUnit = pUnit;
     sCalcCtx.nSkillId = eSkill;
     sCalcCtx.nSkillLevel = nSkillLvl;
-    return Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + calc), ITEMS::Items::sgptDataTable->nSkillsCodeSize - calc, (fnSkillCalcMethod)SKILLS_DescCalcCallback_Eval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
+    return Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + calc), ITEMS::Items::sgptDataTable->nSkillsCodeSize - calc, (fnSkillCalcMethod)DescCalcCallbackEval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
 }
 
 // 1.14d mac: 001860eb
@@ -165,7 +165,7 @@ int32_t __stdcall D2GetSkillCalc(D2UnitStrc * pUnit, int32_t calc, eD2Skills eSk
 }
 
 // Calculates a skill parameter value using Param[6] and Param[7] from SkillsTxt. Formula: (level - 1) * Param[7] + Param[6]. Returns 0 if skill ID or level is invalid.
-int32_t __fastcall SKILLS_CalcSkillParam(eD2Skills eSkill, int32_t nSkillLevel) {
+int32_t __fastcall CalcSkillParam(eD2Skills eSkill, int32_t nSkillLevel) {
     const D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
@@ -177,11 +177,11 @@ int32_t __fastcall SKILLS_CalcSkillParam(eD2Skills eSkill, int32_t nSkillLevel) 
     return (nSkillLevel - 1) * pSkillsTxt->Param[7] + pSkillsTxt->Param[6];
 }
 
-int Unreferenced_006435c0() {
+int GetPassiveSkillsCount() {
     return ITEMS::Items::sgptDataTable->nPassiveSkillsCount;
 }
 
-short __fastcall Unreferenced_006435d0(int nIndex) {
+short __fastcall GetPassiveSkillId(int nIndex) {
     if (nIndex >= 0 && nIndex < ITEMS::Items::sgptDataTable->nPassiveSkillsCount) {
       return ITEMS::Items::sgptDataTable->pPassiveSkillsPerClassStrc[nIndex].nSkillId;
     }
@@ -191,19 +191,19 @@ short __fastcall Unreferenced_006435d0(int nIndex) {
 
 // Gets or allocates a stat list associated with a given state on a unit. If arg1 is nonzero and no stat list exists for the state, allocates one and attaches it. If arg1 is zero, frees the existing stat list for that state.
 // 1.14d mac: 0018666b
-static inline D2StatListExStrc * __stdcall SKILLS_GetOrAllocStateStatList(int32_t bAlloc, D2UnitStrc * pUnit, eD2States eState) {
+static inline D2StatListExStrc * __stdcall sGetOrAllocStateStatList(int32_t bAlloc, D2UnitStrc * pUnit, eD2States eState) {
     D2StatListExStrc* pStateStatList = Stats::StatsEx::GetStatsByState(pUnit, eState);
     if (bAlloc) {
       if (!pStateStatList) {
         pStateStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(!pUnit ? 0 : pUnit->pMemory, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
         Stats::StatsEx::SetState(pStateStatList, eState);
-        Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStateStatList, 1);
+        Stats::StatsEx::AttachStatListToUnit(pUnit, pStateStatList, 1);
       }
 
       return pStateStatList;
     }
     if (pStateStatList) {
-      Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStateStatList);
+      Stats::StatsEx::RemoveAndRecalc(pUnit, pStateStatList);
       Stats::StatsEx::FreeStatList(&pStateStatList->sStatList);
     }
 
@@ -212,7 +212,7 @@ static inline D2StatListExStrc * __stdcall SKILLS_GetOrAllocStateStatList(int32_
 
 // Returns the passivestate field from D2SkillsTxt for the given skill ID. Returns 0 if invalid or no passive state.
 // 1.14d mac: 00184ecc
-int __stdcall TXT_Skills_GetPassiveState(int nSkillId) {
+int __stdcall SkillsGetPassiveState(int nSkillId) {
     D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
@@ -227,7 +227,7 @@ int __stdcall TXT_Skills_GetPassiveState(int nSkillId) {
 }
 
 // 1.14d mac: 001861a1
-int __fastcall SKILLS_Min(int nLeft, int nRight, uint32_t nOperand3, void * pContext) {
+int __fastcall Min(int nLeft, int nRight, uint32_t nOperand3, void * pContext) {
     if (nLeft < nRight) {
       return nLeft;
     }
@@ -237,7 +237,7 @@ int __fastcall SKILLS_Min(int nLeft, int nRight, uint32_t nOperand3, void * pCon
 }
 
 // 1.14d mac: 001861b1
-int __fastcall SKILLS_Max(int nLeft, int nRight, uint32_t nOperand3, void * pContext) {
+int __fastcall Max(int nLeft, int nRight, uint32_t nOperand3, void * pContext) {
     if (nLeft > nRight) {
       return nLeft;
     }
@@ -247,7 +247,7 @@ int __fastcall SKILLS_Max(int nLeft, int nRight, uint32_t nOperand3, void * pCon
 }
 
 // 1.14d mac: 001861c1
-int __fastcall SKILLS_RandomRange(int32_t pnMinVal, int32_t nRange, uint32_t nUnused, D2SkillCalcContextStrc * pnSeed) {
+int __fastcall RandomRange(int32_t pnMinVal, int32_t nRange, uint32_t nUnused, D2SkillCalcContextStrc * pnSeed) {
     if (!pnSeed) {
       return 0;
     }
@@ -257,11 +257,11 @@ int __fastcall SKILLS_RandomRange(int32_t pnMinVal, int32_t nRange, uint32_t nUn
       return pnMinVal;
     }
 
-    return Seed::RANDOM_RandomNumberSelector(pUnitSeed, nRange - pnMinVal + 1) + pnMinVal;
+    return Seed::RandomRandomNumberSelector(pUnitSeed, nRange - pnMinVal + 1) + pnMinVal;
 }
 
 // 1.14d mac: 00186282
-int __fastcall SKILLS_GetMissileSpecialParam(int32_t nParamIndex, uint8_t bParamType, uint32_t nUnused, D2SkillCalcContextStrc * ppContext) {
+int __fastcall GetMissileSpecialParam(int32_t nParamIndex, uint8_t bParamType, uint32_t nUnused, D2SkillCalcContextStrc * ppContext) {
     if (!ppContext) {
       return 0;
     }
@@ -271,7 +271,7 @@ int __fastcall SKILLS_GetMissileSpecialParam(int32_t nParamIndex, uint8_t bParam
 }
 
 // 1.14d mac: 001862c4
-int32_t __fastcall SKILLS_GetUnitStatValue(eD2UnitStat eUnitStat, int32_t nShiftCount, uint32_t nUnused, D2UnitStrc * * ppContext) {
+int32_t __fastcall GetUnitStatValue(eD2UnitStat eUnitStat, int32_t nShiftCount, uint32_t nUnused, D2UnitStrc * * ppContext) {
     int32_t nResult;
     int nStatValue;
     if (!ppContext) {
@@ -290,17 +290,17 @@ int32_t __fastcall SKILLS_GetUnitStatValue(eD2UnitStat eUnitStat, int32_t nShift
     switch (nShiftCount) {
       case 1:
         {
-          nResult = Stats::StatsEx::SERVER_GetUnitStat(pUnit, eUnitStat, 0);
+          nResult = Stats::StatsEx::GetUnitStat(pUnit, eUnitStat, 0);
           return nResult;
         }
       case 2:
         {
-          nResult = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, eUnitStat, 0);
+          nResult = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, eUnitStat, 0);
           return nResult;
         }
       default:
         {
-          nStatValue = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, eUnitStat, 0);
+          nStatValue = Stats::StatsEx::StatsGetCurrentStat(pUnit, eUnitStat, 0);
           return nStatValue;
         }
     }
@@ -329,7 +329,7 @@ static inline D2SkillStrc * SKILLS_FindSkillByIdAndOwner(D2UnitStrc * pUnit, eD2
     return pSkill;
 }
 
-static D2SkillStrc * GetSkill(D2UnitStrc * pUnit, eD2Skills eSkill) {
+static D2SkillStrc * sGetSkill(D2UnitStrc * pUnit, eD2Skills eSkill) {
     D2SkillListStrc* pSkillList = pUnit->pSkillsList;
     if (!pSkillList) {
       return nullptr;
@@ -356,7 +356,7 @@ int __stdcall GetSkillMode(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     return 0;
 }
 
-int32_t __stdcall SKILLS_GetSkillsTxtField0x14(D2SkillStrc * pSkill) {
+int32_t __stdcall GetSkillsTxtField0x14(D2SkillStrc * pSkill) {
     if (!pSkill) {
       return 0;
     }
@@ -369,7 +369,7 @@ int32_t __stdcall SKILLS_GetSkillsTxtField0x14(D2SkillStrc * pSkill) {
 
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 001867e5
-D2SkillListStrc * __stdcall STRUCT_CreateSkillsList(D2PoolManagerStrc * pMemory) {
+D2SkillListStrc * __stdcall CreateSkillsList(D2PoolManagerStrc * pMemory) {
     D2SkillListStrc* pPlayerSkills = D2_NEW_POOL_AT(pMemory, D2SkillListStrc, ".\\SKILLS\\Skills.cpp", 0x37f);
     memset(pPlayerSkills, 0, sizeof(*pPlayerSkills));
     pPlayerSkills->pMemory = pMemory;
@@ -440,8 +440,8 @@ static D2_INLINE D2SkillStrc * GetSkillByIdAndOwnerInline(D2UnitStrc * pUnit, eD
 }
 
 // 1.14d mac: 00186035
-D2_INLINE D2SkillStrc * __fastcall SKILLS_GetSkillByEnum(D2UnitStrc * pUnit, eD2Skills eSkill) {
-    D2SkillStrc* pSkill = GetSkill(pUnit, eSkill);
+D2_INLINE D2SkillStrc * __fastcall GetSkillByEnum(D2UnitStrc * pUnit, eD2Skills eSkill) {
+    D2SkillStrc* pSkill = sGetSkill(pUnit, eSkill);
     return pSkill;
 }
 
@@ -461,7 +461,7 @@ D2LightMapStrc * __stdcall SwapLightMap(D2UnitStrc * pUnit, D2LightMapStrc * pLi
     return pOldLight;
 }
 
-D2LightMapStrc * __stdcall SKILLS_GetUnitField0xa8_0x14(D2UnitStrc * pUnit) {
+D2LightMapStrc * __stdcall GetUnitField0xa8And0x14(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return nullptr;
     }
@@ -475,7 +475,7 @@ D2LightMapStrc * __stdcall SKILLS_GetUnitField0xa8_0x14(D2UnitStrc * pUnit) {
 // Frees the entire skill list on a unit. Iterates through pFirstSkill linked list, freeing each D2SkillStrc, then frees the D2SkillListStrc itself. Sets pUnit->pSkillsList to NULL. Called by FreeUnit.
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 00186ed1
-void __stdcall SKILLS_FreeSkillList(D2UnitStrc * pUnit) {
+void __stdcall FreeSkillList(D2UnitStrc * pUnit) {
     int32_t nLine;
     D2SkillStrc* pNextSkill;
     char* szFile;
@@ -515,7 +515,7 @@ int32_t __stdcall GetOwnerGUID(D2SkillStrc * pSkill) {
 
 // Extracts skill data fields from a skill record structure. Returns skill ID at offset 0x34 (or 0 if -1), and optionally fills output pointers with values at offsets 0x0, 0x28, and 0x38. Used by skill selection and AI code.
 // 1.14d mac: 001872b4
-BOOL __stdcall SKILLS_GetSkillData(D2SkillStrc * pSkill, int32_t * pOwnerGUID, eD2Skills * pSkillId, int32_t * pLevel, int32_t * pCharges) {
+BOOL __stdcall GetSkillData(D2SkillStrc * pSkill, int32_t * pOwnerGUID, eD2Skills * pSkillId, int32_t * pLevel, int32_t * pCharges) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x641);
       exit(-1);
@@ -539,7 +539,7 @@ BOOL __stdcall SKILLS_GetSkillData(D2SkillStrc * pSkill, int32_t * pOwnerGUID, e
     return 1;
 }
 
-BOOL __stdcall SKILLS_SetCharges(D2SkillStrc * pSkill, int32_t nCharges) {
+BOOL __stdcall SetCharges(D2SkillStrc * pSkill, int32_t nCharges) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x657);
       exit(-1);
@@ -650,7 +650,7 @@ uint32_t __fastcall GetSequenceId(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
       return 0;
     }
 
-    D2MonStatsTxt* pMonStats = DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
+    D2MonStatsTxt* pMonStats = DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
     int i = 0;
     short int* pSkillEntry = pMonStats->aSkill;
     do {
@@ -667,14 +667,14 @@ uint32_t __fastcall GetSequenceId(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
 
 // Returns the item equipped in either the right arm (BODYLOC_R_ARM) or left arm (BODYLOC_L_ARM) slot from inventory, based on the hand parameter (5 = right, else left).
 // 1.14d mac: 0018a158
-static D2UnitStrc * __stdcall SKILLS_GetWeaponByHand(int32_t nBodyLoc, D2InventoryStrc * pInventory) {
+static D2UnitStrc * __stdcall sGetWeaponByHand(int32_t nBodyLoc, D2InventoryStrc * pInventory) {
     D2UnitStrc* pWeapon;
     if (nBodyLoc == 5) {
-      pWeapon = INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
+      pWeapon = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
       return pWeapon;
     }
 
-    pWeapon = INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
+    pWeapon = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
     return pWeapon;
 }
 
@@ -682,7 +682,7 @@ static D2UnitStrc * __stdcall SKILLS_GetWeaponByHand(int32_t nBodyLoc, D2Invento
 // @sourcefile .\SKILLS\Skills.cpp
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 // 1.14d mac: 00189eb7
-static int32_t __stdcall SKILLS_CheckItemTypeRequirement(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, short * psSkillFields, int32_t nHandIdx) {
+static int32_t __stdcall sCheckItemTypeRequirement(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, short * psSkillFields, int32_t nHandIdx) {
     if (!pUnit) {
       if (psSkillFields[nHandIdx * 2 + 0x12] <= 0 && psSkillFields[nHandIdx * 3 + 0xc] <= 0) {
         return 1;
@@ -690,12 +690,12 @@ static int32_t __stdcall SKILLS_CheckItemTypeRequirement(D2UnitStrc * pUnit, D2U
 
       short sTypeId = psSkillFields[0xc];
       if ((sTypeId == ITEMTYPE_Weapon || sTypeId == ITEMTYPE_MeleeWeapon || sTypeId == ITEMTYPE_HandtoHand) && psSkillFields[0xf] <= 0) {
-        if (!ITEMS::Items::ITEMS_IsA(nullptr, ITEMTYPE_Weapon) && !ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon)) {
+        if (!ITEMS::Items::ITEMSIsA(nullptr, ITEMTYPE_Weapon) && !ITEMS::Items::ITEMSIsA(pUnit2, ITEMTYPE_Weapon)) {
           return 1;
         }
       }
       if (psSkillFields[0xc] == ITEMTYPE_HandtoHand && psSkillFields[0xf] <= 0) {
-        if (!ITEMS::Items::ITEMS_IsA(nullptr, ITEMTYPE_Weapon) && !ITEMS::Items::ITEMS_IsA(pUnit2, ITEMTYPE_Weapon)) {
+        if (!ITEMS::Items::ITEMSIsA(nullptr, ITEMTYPE_Weapon) && !ITEMS::Items::ITEMSIsA(pUnit2, ITEMTYPE_Weapon)) {
           return 1;
         }
       }
@@ -708,7 +708,7 @@ static int32_t __stdcall SKILLS_CheckItemTypeRequirement(D2UnitStrc * pUnit, D2U
       if (sExcludeType <= 0) {
         break;
       }
-      if (ITEMS::Items::ITEMS_IsA(pUnit, sExcludeType)) {
+      if (ITEMS::Items::ITEMSIsA(pUnit, sExcludeType)) {
         return 0;
       }
     }
@@ -718,28 +718,28 @@ static int32_t __stdcall SKILLS_CheckItemTypeRequirement(D2UnitStrc * pUnit, D2U
       if (sIncludeType <= 0) {
         return i == 0;
       }
-      if (ITEMS::Items::ITEMS_IsA(pUnit, sIncludeType)) {
+      if (ITEMS::Items::ITEMSIsA(pUnit, sIncludeType)) {
         if (ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_DISABLED, 0x810, ".\\SKILLS\\Skills.cpp") ||
             ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_BROKEN, 0x811, ".\\SKILLS\\Skills.cpp")) {
           return *psSkillFields == 0;
         }
 
-        if (ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pUnit) && !(*(uint8_t*)(psSkillFields + 3) & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-          if (!*psSkillFields && Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_magicarrow, 0)) {
+        if (ITEMS::Items::GetTxtItemTypesShoots(pUnit) && !(*(uint8_t*)(psSkillFields + 3) & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+          if (!*psSkillFields && Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_magicarrow, 0)) {
             return 1;
           }
           if (!pUnit2) {
             return 0;
           }
 
-          eD2ItemTypes eItemType = ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pUnit);
-          if (!ITEMS::Items::ITEMS_IsA(pUnit2, eItemType)) {
+          eD2ItemTypes eItemType = ITEMS::Items::GetTxtItemTypesShoots(pUnit);
+          if (!ITEMS::Items::ITEMSIsA(pUnit2, eItemType)) {
             return 0;
           }
-          if (!*psSkillFields && Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit2, UNITSTAT_item_magicarrow, 0)) {
+          if (!*psSkillFields && Stats::StatsEx::UnitGetStatValueUnchecked(pUnit2, UNITSTAT_item_magicarrow, 0)) {
             return 1;
           }
-          if (ITEMS::Items::ITEM_GetMaxStack(pUnit2) && Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_quantity, 0) <= 0) {
+          if (ITEMS::Items::GetMaxStack(pUnit2) && Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_quantity, 0) <= 0) {
             return 0;
           }
         }
@@ -752,7 +752,7 @@ static int32_t __stdcall SKILLS_CheckItemTypeRequirement(D2UnitStrc * pUnit, D2U
 }
 
 // Checks if the unit's equipped weapons satisfy a skill's weapon type requirements (itypea/etypea fields). Gets right and left arm items, handles throw/kick skill special case, then calls CheckItemTypeRequirement for both hands. Returns true if requirements are met.
-static BOOL __stdcall SKILLS_CheckWeaponRequirements(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
+static BOOL __stdcall sCheckWeaponRequirements(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     if (!pSkill) {
       return 0;
     }
@@ -770,8 +770,8 @@ static BOOL __stdcall SKILLS_CheckWeaponRequirements(D2UnitStrc * pUnit, D2Skill
       return 0;
     }
 
-    D2UnitStrc* pRightItem = INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-    pUnit = INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
+    D2UnitStrc* pRightItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+    pUnit = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
     if (psSkillFields->skill == 4 || psSkillFields->skill == 5) {
       D2UnitStrc* pActiveWeapon;
       pActiveWeapon = INVENTORY::Inventory::GetEquipedWeapon(pInventory);
@@ -782,15 +782,15 @@ static BOOL __stdcall SKILLS_CheckWeaponRequirements(D2UnitStrc * pUnit, D2Skill
       }
     }
 
-    int32_t iVar1 = SKILLS_CheckItemTypeRequirement(pRightItem, pUnit, &psSkillFields->skill, 0);
+    int32_t iVar1 = sCheckItemTypeRequirement(pRightItem, pUnit, &psSkillFields->skill, 0);
     if (iVar1) {
-      iVar1 = SKILLS_CheckItemTypeRequirement(pUnit, pRightItem, &psSkillFields->skill, 1);
+      iVar1 = sCheckItemTypeRequirement(pUnit, pRightItem, &psSkillFields->skill, 1);
       return iVar1;
     }
 
-    iVar1 = SKILLS_CheckItemTypeRequirement(pRightItem, pUnit, &psSkillFields->skill, 1);
+    iVar1 = sCheckItemTypeRequirement(pRightItem, pUnit, &psSkillFields->skill, 1);
     if (iVar1) {
-      iVar1 = SKILLS_CheckItemTypeRequirement(pUnit, pRightItem, &psSkillFields->skill, 0);
+      iVar1 = sCheckItemTypeRequirement(pUnit, pRightItem, &psSkillFields->skill, 0);
       return iVar1;
     }
 
@@ -798,7 +798,7 @@ static BOOL __stdcall SKILLS_CheckWeaponRequirements(D2UnitStrc * pUnit, D2Skill
 }
 
 // Checks whether a skill's use-restriction condition is satisfied for the caster. Reads the restrict field from the skill record: 0 = requires no active poison state (returns true if not poisoned); 1 = always allowed; 2 = requires a poison state AND at least one of the skill's three state[] entries active on the unit. Returns 1 if the restriction passes, 0 otherwise. Returns 0 immediately if unit or skill pointer is null.
-static int SKILLS_CheckRestriction(D2UnitStrc * pUnitStrc, D2SkillStrc * pSkillTxt) {
+static int sCheckRestriction(D2UnitStrc * pUnitStrc, D2SkillStrc * pSkillTxt) {
     if (!pUnitStrc || !pSkillTxt) {
       return 0;
     }
@@ -810,11 +810,11 @@ static int SKILLS_CheckRestriction(D2UnitStrc * pUnitStrc, D2SkillStrc * pSkillT
 
     switch ((uint8_t)pSkillRecord->restrict) {
       case 0:
-        return !DATATBLS::ItemStats::STATES_HasRestrictFlagState(pUnitStrc);
+        return !DATATBLS::ItemStats::StatesHasRestrictFlagState(pUnitStrc);
       case 1:
         return 1;
       case 2:
-        if (!DATATBLS::ItemStats::STATES_HasRestrictFlagState(pUnitStrc)) {
+        if (!DATATBLS::ItemStats::StatesHasRestrictFlagState(pUnitStrc)) {
           return 0;
         }
 
@@ -823,7 +823,7 @@ static int SKILLS_CheckRestriction(D2UnitStrc * pUnitStrc, D2SkillStrc * pSkillT
           if (nState < 0) {
             return 0;
           }
-          if (DATATBLS::ItemStats::UNIT_GetUnitState(pUnitStrc, nState)) {
+          if (DATATBLS::ItemStats::StatsGetState(pUnitStrc, nState)) {
             return 1;
           }
         }
@@ -835,15 +835,15 @@ static int SKILLS_CheckRestriction(D2UnitStrc * pUnitStrc, D2SkillStrc * pSkillT
 }
 
 // NOTE: Callee-saved register params inferred (medium confidence): pint (ESI): int*, pint (EDI): int*
-static BOOL SKILLS_CheckStartMana(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
+static BOOL sCheckStartMana(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     BOOL eInfernoState;
     int32_t nManaCost;
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pSkill->pRecord->startmana > 0) {
       int32_t nCurrentMana;
-      nCurrentMana = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
+      nCurrentMana = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
       nManaCost = pSkill->pRecord->startmana * 0x100;
       if (nCurrentMana < nManaCost) {
-        eInfernoState = DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno);
+        eInfernoState = DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
         if (!eInfernoState) {
           return 0;
         }
@@ -864,7 +864,7 @@ D2SkillsTxt * __fastcall GetSkillsTxt(D2SkillStrc * pSkill) {
 
 int32_t __stdcall GetShrineBonus(D2UnitStrc * pUnit) {
     int32_t nBonus = 0;
-    if (DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_shrine_skill)) {
+    if (DATATBLS::ItemStats::StatsGetState(pUnit, STATE_shrine_skill)) {
       nBonus += 2;
     }
 
@@ -872,7 +872,7 @@ int32_t __stdcall GetShrineBonus(D2UnitStrc * pUnit) {
 }
 
 // Computes the total effective skill-level bonus for a unit/skill pair from all bonus sources: shrine bonus, +all skills, +class skills, +skill-tab bonus (for same-class player), +non-class single-skill bonus (capped at 3), and +elemental-type skill bonus. Returns 0 if skill or record pointer is NULL or skill id is out of range. Result is added to the base nLevelBonus from the D2SkillStrc.
-static int32_t __stdcall SKILL_GetLevelBonus(D2SkillStrc * pSkill, D2UnitStrc * pUnit) {
+static int32_t __stdcall sGetLevelBonus(D2SkillStrc * pSkill, D2UnitStrc * pUnit) {
     if (!pSkill || !pSkill->pRecord) {
       return 0;
     }
@@ -885,32 +885,32 @@ static int32_t __stdcall SKILL_GetLevelBonus(D2SkillStrc * pSkill, D2UnitStrc * 
 
     int32_t nSkillLevel = pSkill->nLevelBonus;
     nSkillLevel += GetShrineBonus(pUnit);
-    nSkillLevel += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_allskills, 0);
+    nSkillLevel += Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_allskills, 0);
 
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       int32_t nClassId = UnitGetClass(pUnit);
       if (pSkillsTxt->charclass == nClassId) {
-        nSkillLevel += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_addclassskills, nClassId);
+        nSkillLevel += Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_addclassskills, nClassId);
 
         D2SkillDescTxt* pSkillDesc = GetSkillDescription((eD2Skills)nSkillId);
         if (pSkillDesc->skillpage) {
           int32_t nTab = GetClassIdInline(pUnit) * 8 + pSkillDesc->skillpage - 1;
-          nSkillLevel += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_addskill_tab, nTab);
+          nSkillLevel += Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_addskill_tab, nTab);
         }
 
-        int32_t nBonus = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_nonclassskill, nSkillId);
+        int32_t nBonus = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_nonclassskill, nSkillId);
         if (nBonus > 3) {
           nBonus = 3;
         }
         nSkillLevel += nBonus;
       } else {
-        nSkillLevel += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_nonclassskill, nSkillId);
+        nSkillLevel += Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_nonclassskill, nSkillId);
       }
     } else {
       if (pSkill->nLevel <= 0) {
-        nSkillLevel += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_nonclassskill, nSkillId);
+        nSkillLevel += Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_nonclassskill, nSkillId);
       } else {
-        int32_t nBonus = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_nonclassskill, nSkillId);
+        int32_t nBonus = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_nonclassskill, nSkillId);
         if (nBonus) {
           if (nBonus > 3) {
             nBonus = 3;
@@ -922,10 +922,10 @@ static int32_t __stdcall SKILL_GetLevelBonus(D2SkillStrc * pSkill, D2UnitStrc * 
 
     uint8_t nEType = pSkillsTxt->EType;
     if (nEType > ELEMENTAL_NONE) {
-      nSkillLevel += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_elemskill, nEType);
+      nSkillLevel += Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_elemskill, nEType);
     }
 
-    return nSkillLevel + Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_singleskill, nSkillId);
+    return nSkillLevel + Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_singleskill, nSkillId);
 }
 
 // Returns the effective level of a skill, optionally including level bonuses. Clamps result between 0 and max experience table level.
@@ -938,17 +938,17 @@ int __stdcall GetSkillLevel(D2UnitStrc * pUnit, D2SkillStrc * pSkill, BOOL bAppl
 
     uint32_t nLevel = pSkill->nLevel;
     if (bApplyBonus && pSkill->nOwnerGUID == -1) {
-      nLevelBonus = SKILL_GetLevelBonus(pSkill, pUnit);
+      nLevelBonus = sGetLevelBonus(pSkill, pUnit);
       nLevel += nLevelBonus;
     }
 
     nLevel = (int)nLevel <= 0 ? 0 : nLevel;
-    nLevelBonus = DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0);
+    nLevelBonus = DATATBLS::DataTbls::ExperienceGetMaxLevel(0);
     if ((int)nLevel < nLevelBonus) {
       return nLevel;
     }
 
-    nLevelBonus = DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0);
+    nLevelBonus = DATATBLS::DataTbls::ExperienceGetMaxLevel(0);
     return nLevelBonus;
 }
 
@@ -961,7 +961,7 @@ int32_t __stdcall GetSkillBonus(D2UnitStrc * pUnit, eD2Skills eSkill) {
     D2SkillStrc* pSkill = GetSkillByIdAndOwner(pUnit, eSkill, -1);
     if (pSkill && pSkill->nOwnerGUID == -1) {
       int32_t nBonus;
-      nBonus = SKILL_GetLevelBonus(pSkill, pUnit);
+      nBonus = sGetLevelBonus(pSkill, pUnit);
       return nBonus;
     }
 
@@ -978,7 +978,7 @@ void __stdcall SetSkillMode(D2SkillStrc * pSkill, uint32_t nMode) {
 }
 
 // 1.14d mac: 00187e04
-int32_t __stdcall SKILL_GetMode(D2SkillStrc * pSkill) {
+int32_t __stdcall GetMode(D2SkillStrc * pSkill) {
     if (!pSkill) {
       return 0;
     }
@@ -986,7 +986,7 @@ int32_t __stdcall SKILL_GetMode(D2SkillStrc * pSkill) {
     return pSkill->nMode;
 }
 
-int __stdcall SKILLS_GetField0x10(D2SkillStrc * pSkill) {
+int __stdcall GetField0x10(D2SkillStrc * pSkill) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa23);
       exit(-1);
@@ -995,7 +995,7 @@ int __stdcall SKILLS_GetField0x10(D2SkillStrc * pSkill) {
     return pSkill->dwTargetInfo;
 }
 
-void __stdcall SKILLS_SetField0x10(D2SkillStrc * pSkill, int32_t nTargetInfo) {
+void __stdcall SetField0x10(D2SkillStrc * pSkill, int32_t nTargetInfo) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa2c);
       exit(-1);
@@ -1004,7 +1004,7 @@ void __stdcall SKILLS_SetField0x10(D2SkillStrc * pSkill, int32_t nTargetInfo) {
     pSkill->dwTargetInfo = nTargetInfo;
 }
 
-int __stdcall SKILLS_GetField0x14(D2SkillStrc * pSkill) {
+int __stdcall GetField0x14(D2SkillStrc * pSkill) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa35);
       exit(-1);
@@ -1013,7 +1013,7 @@ int __stdcall SKILLS_GetField0x14(D2SkillStrc * pSkill) {
     return pSkill->dwTargetType;
 }
 
-void __stdcall SKILLS_SetField0x14(D2SkillStrc * pSkill, int32_t nTargetType) {
+void __stdcall SetField0x14(D2SkillStrc * pSkill, int32_t nTargetType) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3e);
       exit(-1);
@@ -1022,7 +1022,7 @@ void __stdcall SKILLS_SetField0x14(D2SkillStrc * pSkill, int32_t nTargetType) {
     pSkill->dwTargetType = nTargetType;
 }
 
-void __stdcall SKILLS_ClearFields0x10_0x14(D2SkillStrc * pSkill) {
+void __stdcall ClearFields0x10And0x14(D2SkillStrc * pSkill) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa47);
       exit(-1);
@@ -1033,7 +1033,7 @@ void __stdcall SKILLS_ClearFields0x10_0x14(D2SkillStrc * pSkill) {
 }
 
 // 1.14d mac: 00187e1a
-int32_t __stdcall SKILL_GetParam1(D2SkillStrc * pSkill) {
+int32_t __stdcall GetParam1(D2SkillStrc * pSkill) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa52);
       exit(-1);
@@ -1043,7 +1043,7 @@ int32_t __stdcall SKILL_GetParam1(D2SkillStrc * pSkill) {
 }
 
 // 1.14d mac: 00187e58
-int32_t __stdcall SKILL_GetParam2(D2SkillStrc * pSkill) {
+int32_t __stdcall GetParam2(D2SkillStrc * pSkill) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5b);
       exit(-1);
@@ -1053,7 +1053,7 @@ int32_t __stdcall SKILL_GetParam2(D2SkillStrc * pSkill) {
 }
 
 // 1.14d mac: 00187e96
-int32_t __stdcall SKILL_GetParam3(D2SkillStrc * pSkill) {
+int32_t __stdcall GetParam3(D2SkillStrc * pSkill) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa64);
       exit(-1);
@@ -1063,7 +1063,7 @@ int32_t __stdcall SKILL_GetParam3(D2SkillStrc * pSkill) {
 }
 
 // 1.14d mac: 00187ed4
-int32_t __stdcall SKILL_GetParam4(D2SkillStrc * pSkill) {
+int32_t __stdcall GetParam4(D2SkillStrc * pSkill) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa6d);
       exit(-1);
@@ -1073,7 +1073,7 @@ int32_t __stdcall SKILL_GetParam4(D2SkillStrc * pSkill) {
 }
 
 // 1.14d mac: 00187f12
-void __stdcall SKILL_SetParam1(D2SkillStrc * pSkill, int32_t nPar1) {
+void __stdcall SetParam1(D2SkillStrc * pSkill, int32_t nPar1) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa76);
       exit(-1);
@@ -1083,7 +1083,7 @@ void __stdcall SKILL_SetParam1(D2SkillStrc * pSkill, int32_t nPar1) {
 }
 
 // 1.14d mac: 00187f55
-void __stdcall SKILL_SetParam2(D2SkillStrc * pSkill, int32_t nPar2) {
+void __stdcall SetParam2(D2SkillStrc * pSkill, int32_t nPar2) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa7f);
       exit(-1);
@@ -1093,7 +1093,7 @@ void __stdcall SKILL_SetParam2(D2SkillStrc * pSkill, int32_t nPar2) {
 }
 
 // 1.14d mac: 00187f98
-void __stdcall SKILL_SetParam3(D2SkillStrc * pSkill, int32_t nPar3) {
+void __stdcall SetParam3(D2SkillStrc * pSkill, int32_t nPar3) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa88);
       exit(-1);
@@ -1103,7 +1103,7 @@ void __stdcall SKILL_SetParam3(D2SkillStrc * pSkill, int32_t nPar3) {
 }
 
 // 1.14d mac: 00187fdb
-void __stdcall SKILL_SetParam4(D2SkillStrc * pSkill, int32_t nPar4) {
+void __stdcall SetParam4(D2SkillStrc * pSkill, int32_t nPar4) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa91);
       exit(-1);
@@ -1113,7 +1113,7 @@ void __stdcall SKILL_SetParam4(D2SkillStrc * pSkill, int32_t nPar4) {
 }
 
 // 1.14d mac: 0018801e
-void __stdcall SKILL_SetFlags(D2SkillStrc * pSkill, int32_t nFlags) {
+void __stdcall SetFlags(D2SkillStrc * pSkill, int32_t nFlags) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa9a);
       exit(-1);
@@ -1123,7 +1123,7 @@ void __stdcall SKILL_SetFlags(D2SkillStrc * pSkill, int32_t nFlags) {
 }
 
 // 1.14d mac: 00188061
-int32_t __stdcall SKILL_GetFlags(D2SkillStrc * pSkill) {
+int32_t __stdcall GetFlags(D2SkillStrc * pSkill) {
     if (pSkill) {
       return pSkill->fFlags;
     }
@@ -1132,7 +1132,7 @@ int32_t __stdcall SKILL_GetFlags(D2SkillStrc * pSkill) {
 }
 
 // 1.14d mac: 00188309
-static int32_t UNIT_GetSkillBySkillId(D2UnitStrc * pUnit, D2SkillsTxt * pSkillsTxt) {
+static int32_t sUnitGetSkillBySkillId(D2UnitStrc * pUnit, D2SkillsTxt * pSkillsTxt) {
     D2SkillStrc* pSkillIter = Units::GetFirstSkill(pUnit);
     if (!pSkillIter) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xab0);
@@ -1151,7 +1151,7 @@ static int32_t UNIT_GetSkillBySkillId(D2UnitStrc * pUnit, D2SkillsTxt * pSkillsT
 }
 
 // 1.14d mac: 00188074
-int32_t __stdcall TXT_Skills_GetReqLevel(eD2Skills eSkill) {
+int32_t __stdcall SkillsGetReqLevel(eD2Skills eSkill) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0x7fffffff;
@@ -1161,7 +1161,7 @@ int32_t __stdcall TXT_Skills_GetReqLevel(eD2Skills eSkill) {
 }
 
 // 1.14d mac: 001880b7
-int32_t __stdcall SKILL_GetRequiredLevel(D2UnitStrc * pUnit, eD2Skills eSkill) {
+int32_t __stdcall GetRequiredLevel(D2UnitStrc * pUnit, eD2Skills eSkill) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0x7fffffff;
@@ -1191,19 +1191,19 @@ int32_t __fastcall GetSkillLevelById(D2UnitStrc * pUnit, eD2Skills eSkill) {
 
 // Returns 1 if pUnit meets all prerequisites to skill-point-invest in eSkill, 0 otherwise. Checks: skill index in range and txt entry valid; unit level >= required level; up to three prerequisite skills (reqskill[0..2]) each owned and at level >= 1. Used by the skill tree UI/server to gate skill point allocation.
 // 1.14d mac: 00188124
-BOOL __stdcall SkillCalculateIfWeCanSkillThisSkill(D2UnitStrc * pUnit, eD2Skills eSkill) {
+BOOL __stdcall SkillCalcIfWeCanSkillThisSkill(D2UnitStrc * pUnit, eD2Skills eSkill) {
     D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
 
-    const int32_t nUnitLevel = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-    if (SKILL_GetRequiredLevel(pUnit, eSkill) > nUnitLevel) {
+    const int32_t nUnitLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    if (GetRequiredLevel(pUnit, eSkill) > nUnitLevel) {
       return 0;
     }
 
     if (pSkillTxt->reqskill[0] < 0) {
-      if (SKILL_GetRequiredLevel(pUnit, eSkill) > nUnitLevel) {
+      if (GetRequiredLevel(pUnit, eSkill) > nUnitLevel) {
         return 0;
       }
     } else {
@@ -1211,7 +1211,7 @@ BOOL __stdcall SkillCalculateIfWeCanSkillThisSkill(D2UnitStrc * pUnit, eD2Skills
       if (!pReqSkillTxt) {
         return 0;
       }
-      if (!UNIT_GetSkillBySkillId(pUnit, pReqSkillTxt)) {
+      if (!sUnitGetSkillBySkillId(pUnit, pReqSkillTxt)) {
         return 0;
       }
       if (!pUnit) {
@@ -1225,11 +1225,11 @@ BOOL __stdcall SkillCalculateIfWeCanSkillThisSkill(D2UnitStrc * pUnit, eD2Skills
     }
 
     if (pSkillTxt->reqskill[1] >= 0) {
-      D2SkillsTxt* pReqSkillTxt = TXT_Skills_GetLine((eD2Skills)pSkillTxt->reqskill[1]);
+      D2SkillsTxt* pReqSkillTxt = SkillsGetLine((eD2Skills)pSkillTxt->reqskill[1]);
       if (!pReqSkillTxt) {
         return 0;
       }
-      if (!UNIT_GetSkillBySkillId(pUnit, pReqSkillTxt)) {
+      if (!sUnitGetSkillBySkillId(pUnit, pReqSkillTxt)) {
         return 0;
       }
       if (GetSkillLevelById(pUnit, (eD2Skills)pSkillTxt->reqskill[1]) <= 0) {
@@ -1238,11 +1238,11 @@ BOOL __stdcall SkillCalculateIfWeCanSkillThisSkill(D2UnitStrc * pUnit, eD2Skills
     }
 
     if (pSkillTxt->reqskill[2] >= 0) {
-      D2SkillsTxt* pReqSkillTxt = TXT_Skills_GetLine((eD2Skills)pSkillTxt->reqskill[2]);
+      D2SkillsTxt* pReqSkillTxt = SkillsGetLine((eD2Skills)pSkillTxt->reqskill[2]);
       if (!pReqSkillTxt) {
         return 0;
       }
-      if (!UNIT_GetSkillBySkillId(pUnit, pReqSkillTxt)) {
+      if (!sUnitGetSkillBySkillId(pUnit, pReqSkillTxt)) {
         return 0;
       }
       if (GetSkillLevelById(pUnit, (eD2Skills)pSkillTxt->reqskill[2]) <= 0) {
@@ -1254,7 +1254,7 @@ BOOL __stdcall SkillCalculateIfWeCanSkillThisSkill(D2UnitStrc * pUnit, eD2Skills
 }
 
 // 1.14d mac: 00188363
-uint32_t __stdcall SKILLS_CheckRequiredAttributes(D2UnitStrc * pUnit, eD2Skills eSkill) {
+uint32_t __stdcall CheckRequiredAttributes(D2UnitStrc * pUnit, eD2Skills eSkill) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
@@ -1263,33 +1263,33 @@ uint32_t __stdcall SKILLS_CheckRequiredAttributes(D2UnitStrc * pUnit, eD2Skills 
       return 0;
     }
 
-    int nStatValue = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
-    int32_t nReqLevel = SKILL_GetRequiredLevel(pUnit, eSkill);
+    int nStatValue = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    int32_t nReqLevel = GetRequiredLevel(pUnit, eSkill);
     if (nReqLevel > nStatValue) {
       return 0;
     }
 
-    nStatValue = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0);
+    nStatValue = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0);
     if (pSkillTxt->reqstr > nStatValue) {
       return 0;
     }
 
-    nStatValue = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
+    nStatValue = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
     if (pSkillTxt->reqdex > nStatValue) {
       return 0;
     }
 
-    nStatValue = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_energy, 0);
+    nStatValue = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_energy, 0);
     if (pSkillTxt->reqint > nStatValue) {
       return 0;
     }
 
-    nStatValue = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_vitality, 0);
+    nStatValue = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_vitality, 0);
     return (uint32_t)(pSkillTxt->reqvit <= nStatValue);
 }
 
 // 1.14d mac: 00185ef3
-uint32_t __stdcall SKILLS_CalcToHit(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel) {
+uint32_t __stdcall CalcToHit(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel) {
     D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
@@ -1304,25 +1304,25 @@ uint32_t __stdcall SKILLS_CalcToHit(D2UnitStrc * pUnit, eD2Skills eSkill, int32_
     return (nSkillLevel - 1) * pSkillTxt->LevToHit + pSkillTxt->ToHit;
 }
 
-int32_t __stdcall SKILLS_GetTotalSkillLevel(D2UnitStrc * pUnit, eD2Skills eSkill) {
+int32_t __stdcall GetTotalSkillLevel(D2UnitStrc * pUnit, eD2Skills eSkill) {
     uint32_t nLevel;
     if (pUnit) {
-      D2SkillStrc* pSkill = GetSkill(pUnit, eSkill);
+      D2SkillStrc* pSkill = sGetSkill(pUnit, eSkill);
       if (pSkill) {
         int32_t nLevelBonus;
         nLevel = pSkill->nLevel;
         if (pSkill->nOwnerGUID == -1) {
-          nLevelBonus = SKILL_GetLevelBonus(pSkill, pUnit);
+          nLevelBonus = sGetLevelBonus(pSkill, pUnit);
           nLevel += nLevelBonus;
         }
 
         nLevel = (int)nLevel <= 0 ? 0 : nLevel;
-        nLevelBonus = DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0);
+        nLevelBonus = DATATBLS::DataTbls::ExperienceGetMaxLevel(0);
         if ((int)nLevel < nLevelBonus) {
           return nLevel;
         }
 
-        nLevelBonus = DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0);
+        nLevelBonus = DATATBLS::DataTbls::ExperienceGetMaxLevel(0);
         return nLevelBonus;
       }
 
@@ -1341,7 +1341,7 @@ int32_t __stdcall SKILLS_GetTotalSkillLevel(D2UnitStrc * pUnit, eD2Skills eSkill
 // Output feeds into missile spawn and damage calculation.
 // Heart of skill scaling system.
 // 1.14d mac: 001884d9
-int32_t __stdcall SKILLS_CalculateManaCost(eD2Skills eSkillId, int32_t nSkillLevel) {
+int32_t __stdcall CalcManaCost(eD2Skills eSkillId, int32_t nSkillLevel) {
     D2SkillsTxt* pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
@@ -1351,7 +1351,7 @@ int32_t __stdcall SKILLS_CalculateManaCost(eD2Skills eSkillId, int32_t nSkillLev
 }
 
 // 1.14d mac: 00188535
-int32_t __fastcall SKILLS_GetValueByLevelBreakpoints(int32_t nLevel, int * pLevelArray) {
+int32_t __fastcall GetValueByLevelBreakpoints(int32_t nLevel, int * pLevelArray) {
     if (nLevel <= 1 || !pLevelArray) {
       return 0;
     }
@@ -1372,13 +1372,13 @@ int32_t __fastcall SKILLS_GetValueByLevelBreakpoints(int32_t nLevel, int * pLeve
 }
 
 // 1.14d mac: 001887da
-static int32_t __stdcall SKILLS_CalculateBaseDamageFromStats(int32_t nType, D2UnitStrc * pUnit) {
+static int32_t __stdcall sCalcBaseDamageFromStats(int32_t nType, D2UnitStrc * pUnit) {
     int nDamage;
     if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER) {
-      nDamage = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+      nDamage = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
       nDamage *= 3;
     } else {
-      nDamage = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0) + Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0) - 0x14;
+      nDamage = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_dexterity, 0) + Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) - 0x14;
     }
     if (nDamage < 1) {
       nDamage = 1;
@@ -1392,12 +1392,12 @@ static int32_t __stdcall SKILLS_CalculateBaseDamageFromStats(int32_t nType, D2Un
 
 // Applies an Sorceress elemental mastery passive bonus to a base damage value. Given an element type (fire/lightning/cold/freeze/poison), reads the corresponding passive mastery stat from pUnit and scales nBaseDamage by that percentage via D2ApplyPercent. Returns the adjusted damage, or 0 if no mastery bonus or unrecognized element type.
 // 1.14d mac: 00188a8e
-static int32_t SKILLS_ApplyElementalMasteryBonus(eD2ElementalDamageTypeDWORD eElementType, int32_t nBaseDamage, D2UnitStrc * pUnit) {
+static int32_t sApplyElementalMasteryBonus(eD2ElementalDamageTypeDWORD eElementType, int32_t nBaseDamage, D2UnitStrc * pUnit) {
     int nMasteryBonus;
     int32_t nAdjustedDamage;
     switch (eElementType) {
       case ELEMENTAL_FIRE:
-        nMasteryBonus = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_fire_mastery, 0);
+        nMasteryBonus = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_fire_mastery, 0);
       if (nMasteryBonus) {
         nAdjustedDamage = DATATBLS::DataTbls::D2ApplyPercent(nBaseDamage, nMasteryBonus, 100);
         return nAdjustedDamage;
@@ -1405,7 +1405,7 @@ static int32_t SKILLS_ApplyElementalMasteryBonus(eD2ElementalDamageTypeDWORD eEl
 
       break;
       case ELEMENTAL_LIGHTNING:
-        nMasteryBonus = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_ltng_mastery, 0);
+        nMasteryBonus = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_ltng_mastery, 0);
       if (nMasteryBonus) {
         nAdjustedDamage = DATATBLS::DataTbls::D2ApplyPercent(nBaseDamage, nMasteryBonus, 100);
         return nAdjustedDamage;
@@ -1415,7 +1415,7 @@ static int32_t SKILLS_ApplyElementalMasteryBonus(eD2ElementalDamageTypeDWORD eEl
       case ELEMENTAL_COLD:
 
       case ELEMENTAL_FREEZE:
-        nMasteryBonus = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_cold_mastery, 0);
+        nMasteryBonus = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_cold_mastery, 0);
       if (nMasteryBonus) {
         nAdjustedDamage = DATATBLS::DataTbls::D2ApplyPercent(nBaseDamage, nMasteryBonus, 100);
         return nAdjustedDamage;
@@ -1423,7 +1423,7 @@ static int32_t SKILLS_ApplyElementalMasteryBonus(eD2ElementalDamageTypeDWORD eEl
 
       break;
       case ELEMENTAL_POISON:
-        nMasteryBonus = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_passive_pois_mastery, 0);
+        nMasteryBonus = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_pois_mastery, 0);
       if (nMasteryBonus) {
         nAdjustedDamage = DATATBLS::DataTbls::D2ApplyPercent(nBaseDamage, nMasteryBonus, 100);
         return nAdjustedDamage;
@@ -1435,7 +1435,7 @@ static int32_t SKILLS_ApplyElementalMasteryBonus(eD2ElementalDamageTypeDWORD eEl
 
 // Calculates the minimum elemental damage for a skill at a given level. Looks up the skill in sgptDataTable, computes base min damage from EMinLev breakpoints and EMin, then optionally evaluates the EDmgSymPerCalc formula via SKILLS_CompileSkillFormula, and if bApplyMastery is set, further scales by the caster's elemental mastery passive stat. Returns 0 if skill ID or level is invalid.
 // 1.14d mac: 00185a77
-int32_t __stdcall SERVER_MinDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkillLevel, BOOL bApplyMastery) {
+int32_t __stdcall MinDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkillLevel, BOOL bApplyMastery) {
     int32_t nElemMasteryBonus;
     D2SkillsTxt* pSkillTxt = eSkillId >= 0 && eSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (!pSkillTxt) {
@@ -1445,7 +1445,7 @@ int32_t __stdcall SERVER_MinDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t
       return 0;
     }
 
-    int32_t nDamage = SKILLS_GetValueByLevelBreakpoints(nSkillLevel, pSkillTxt->EMinLev);
+    int32_t nDamage = GetValueByLevelBreakpoints(nSkillLevel, pSkillTxt->EMinLev);
     nDamage = nDamage + pSkillTxt->EMin << D2_SHIFT_COUNT(pSkillTxt->HitShift);
     uint32_t uCalcResult = pSkillTxt->EDmgSymPerCalc;
     if (uCalcResult != -1 && (nDamage > 0x100 || pSkillTxt->EMinLev[0]) && ITEMS::Items::sgptDataTable->pSkillsCode && uCalcResult < (uint32_t)ITEMS::Items::sgptDataTable->nSkillsCodeSize) {
@@ -1453,14 +1453,14 @@ int32_t __stdcall SERVER_MinDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t
       sCalcCtx.pUnit = pUnit;
       sCalcCtx.nSkillId = eSkillId;
       sCalcCtx.nSkillLevel = nSkillLevel;
-      uCalcResult = Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + uCalcResult), ITEMS::Items::sgptDataTable->nSkillsCodeSize - uCalcResult, (fnSkillCalcMethod)SKILLS_DescCalcCallback_Eval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
+      uCalcResult = Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + uCalcResult), ITEMS::Items::sgptDataTable->nSkillsCodeSize - uCalcResult, (fnSkillCalcMethod)DescCalcCallbackEval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
       if (uCalcResult) {
         nElemMasteryBonus = DATATBLS::DataTbls::D2ApplyPercent(nDamage, uCalcResult, 100);
         nDamage += nElemMasteryBonus;
       }
     }
     if (bApplyMastery && pUnit) {
-      nElemMasteryBonus = SKILLS_ApplyElementalMasteryBonus((eD2ElementalDamageTypeDWORD)pSkillTxt->EType, nDamage, pUnit);
+      nElemMasteryBonus = sApplyElementalMasteryBonus((eD2ElementalDamageTypeDWORD)pSkillTxt->EType, nDamage, pUnit);
       nDamage += nElemMasteryBonus;
     }
 
@@ -1468,7 +1468,7 @@ int32_t __stdcall SERVER_MinDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t
 }
 
 // 1.14d mac: 00185c08
-int32_t __stdcall SERVER_MaxDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkillLevel, int32_t bApplyElemBonus) {
+int32_t __stdcall MaxDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkillLevel, int32_t bApplyElemBonus) {
     int32_t nElemMasteryBonus;
     D2SkillsTxt* pSkillTxt = eSkillId >= 0 && eSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (!pSkillTxt) {
@@ -1478,7 +1478,7 @@ int32_t __stdcall SERVER_MaxDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t
       return 0;
     }
 
-    int32_t nDamage = SKILLS_GetValueByLevelBreakpoints(nSkillLevel, pSkillTxt->EMaxLev);
+    int32_t nDamage = GetValueByLevelBreakpoints(nSkillLevel, pSkillTxt->EMaxLev);
     nDamage = nDamage + pSkillTxt->EMax << D2_SHIFT_COUNT(pSkillTxt->HitShift);
     uint32_t uCalcResult = pSkillTxt->EDmgSymPerCalc;
     if (uCalcResult != -1 && ITEMS::Items::sgptDataTable->pSkillsCode && uCalcResult < (uint32_t)ITEMS::Items::sgptDataTable->nSkillsCodeSize) {
@@ -1486,14 +1486,14 @@ int32_t __stdcall SERVER_MaxDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t
       sCalcCtx.pUnit = pUnit;
       sCalcCtx.nSkillId = eSkillId;
       sCalcCtx.nSkillLevel = nSkillLevel;
-      uCalcResult = Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + uCalcResult), ITEMS::Items::sgptDataTable->nSkillsCodeSize - uCalcResult, (fnSkillCalcMethod)SKILLS_DescCalcCallback_Eval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
+      uCalcResult = Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + uCalcResult), ITEMS::Items::sgptDataTable->nSkillsCodeSize - uCalcResult, (fnSkillCalcMethod)DescCalcCallbackEval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
       if (uCalcResult) {
         nElemMasteryBonus = DATATBLS::DataTbls::D2ApplyPercent(nDamage, uCalcResult, 100);
         nDamage += nElemMasteryBonus;
       }
     }
     if (bApplyElemBonus && pUnit) {
-      nElemMasteryBonus = SKILLS_ApplyElementalMasteryBonus((eD2ElementalDamageTypeDWORD)pSkillTxt->EType, nDamage, pUnit);
+      nElemMasteryBonus = sApplyElementalMasteryBonus((eD2ElementalDamageTypeDWORD)pSkillTxt->EType, nDamage, pUnit);
       nDamage += nElemMasteryBonus;
     }
 
@@ -1502,7 +1502,7 @@ int32_t __stdcall SERVER_MaxDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t
 
 // Computes the synergy duration/length bonus for a skill at a given level. Uses the ELevLen breakpoint array (three tiers: levels 1-8, 9-16, 17+) to compute a scaled length offset added to ELen, then optionally evaluates ELenSymPerCalc formula for a percent modifier. Used to calculate e.g. cold duration granted by a synergy skill. Returns 0 if skill or level is invalid.
 // 1.14d mac: 00185d88
-int32_t __stdcall SKILLS_GetElementalLength(D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkillLevel, int32_t nUnused) {
+int32_t __stdcall GetElementalLength(D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkillLevel, int32_t nUnused) {
     int nLevelLength;
     D2SkillsTxt* pSkillTxt = TXT_Skills_GetLineInline((eD2Skills)eSkillId);
     if (!pSkillTxt) {
@@ -1531,7 +1531,7 @@ int32_t __stdcall SKILLS_GetElementalLength(D2UnitStrc * pUnit, int32_t eSkillId
 }
 
 // 1.14d mac: 00188be7
-int32_t __stdcall SKILLS_GetCharClassFromSkillId(int32_t eSkillId) {
+int32_t __stdcall GetCharClassFromSkillId(int32_t eSkillId) {
     const D2SkillsTxt* pSkill;
     if (eSkillId < 0 || eSkillId >= ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
       pSkill = 0;
@@ -1545,7 +1545,7 @@ int32_t __stdcall SKILLS_GetCharClassFromSkillId(int32_t eSkillId) {
 }
 
 // 1.14d mac: 00188c31
-uint32_t __stdcall SKILLS_GetCharClassFromSkillId_Validated(int32_t eSkillId, int * pOutCharClass) {
+uint32_t __stdcall GetCharClassFromSkillIdValidated(int32_t eSkillId, int * pOutCharClass) {
     if (!pOutCharClass) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd79);
       exit(-1);
@@ -1564,7 +1564,7 @@ uint32_t __stdcall SKILLS_GetCharClassFromSkillId_Validated(int32_t eSkillId, in
 }
 
 // 1.14d mac: 00188c84
-int32_t __stdcall SKILL_GetQuantity(D2SkillStrc * pSkill) {
+int32_t __stdcall GetQuantity(D2SkillStrc * pSkill) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda4);
       exit(-1);
@@ -1574,7 +1574,7 @@ int32_t __stdcall SKILL_GetQuantity(D2SkillStrc * pSkill) {
 }
 
 // 1.14d mac: 00188cc2
-void __stdcall SKILL_SetQuantity(D2SkillStrc * pSkill, int32_t nQuantity) {
+void __stdcall SetQuantity(D2SkillStrc * pSkill, int32_t nQuantity) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdad);
       exit(-1);
@@ -1583,7 +1583,7 @@ void __stdcall SKILL_SetQuantity(D2SkillStrc * pSkill, int32_t nQuantity) {
     pSkill->nQuantity = nQuantity;
 }
 
-static uint32_t __stdcall SKILLS_GetAnimModeIndex(int32_t nPlayerClass, int32_t nMonMode) {
+static uint32_t __stdcall sGetAnimModeIndex(int32_t nPlayerClass, int32_t nMonMode) {
     if (nPlayerClass == 6 && nMonMode == 4) {
       return 0xc;
     }
@@ -1592,7 +1592,7 @@ static uint32_t __stdcall SKILLS_GetAnimModeIndex(int32_t nPlayerClass, int32_t 
 }
 
 // Validates that a monster supports a given animation mode, falling back to a supported substitute if not. Checks the monster's MonStats2 byModeFlags bitfield; if the requested mode is unsupported, maps it to a nearby fallback (e.g. modes 5/7→4, 6→3, 9-11→8, 15→2, default→1). Used before playing a skill animation on a monster to avoid unsupported mode crashes.
-int __stdcall SKILLS_ValidateAnimModeForMonster(int32_t eAnimMode, int32_t nMonId) {
+int __stdcall CheckAnimModeForMonster(int32_t eAnimMode, int32_t nMonId) {
     // Static local variables (originally global data)
     static uint32_t gdwAnimModeValidFlagsTable[20] = {
     0x0,
@@ -1615,7 +1615,7 @@ int __stdcall SKILLS_ValidateAnimModeForMonster(int32_t eAnimMode, int32_t nMonI
     0xc,
     0xe,
     0xd
-}; D2_STATIC_GUARD(gdwAnimModeValidFlagsTable, "D2Common::Skills::SKILLS_ValidateAnimModeForMonster::gdwAnimModeValidFlagsTable");
+}; D2_STATIC_GUARD(gdwAnimModeValidFlagsTable, "D2Common::Skills::CheckAnimModeForMonster::gdwAnimModeValidFlagsTable");
 
     uint32_t uAnimFlag = gdwAnimModeValidFlagsTable[eAnimMode];
     while (true) {
@@ -1665,14 +1665,14 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(D2UnitStrc * p)
 }
 
 // Resolves the visual transform imposed on a unit by its active transformation state (flag 0x08 on eUnitFlagsEx). Iterates the global transform-state list; for each active state with gfxtype==1 (monster form) or gfxtype==2 (player form), writes the target unit type and gfx class to the out-params, and remaps *pAnimMode for cross-type animation compatibility. Returns without writing if no transform state is active or the unit lacks the transform flag.
-void __stdcall SKILLS_GetStateTransformGfx(D2UnitStrc * pUnit, eD2UnitType * pUnitType, int * pGfxClass, int * pAnimMode, char * szFile, int32_t nLine) {
+void __stdcall GetStateTransformGfx(D2UnitStrc * pUnit, eD2UnitType * pUnitType, int * pGfxClass, int * pAnimMode, char * szFile, int32_t nLine) {
     if (!FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit)) {
       return;
     }
 
     for (int32_t nCounter = 0; nCounter < ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x10Size; ++nCounter) {
       int16_t nState = ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x10[nCounter];
-      if (DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, nState)) {
+      if (DATATBLS::ItemStats::StatsGetState(pUnit, nState)) {
         D2StatesTxt* pStatesTxt = DATATBLS::DataTbls::TXT_States_GetLineInline(nState);
         if (pStatesTxt) {
           switch (pStatesTxt->gfxtype) {
@@ -1692,7 +1692,7 @@ void __stdcall SKILLS_GetStateTransformGfx(D2UnitStrc * pUnit, eD2UnitType * pUn
               int32_t nMonsterId = pStatesTxt->gfxclass;
               *pGfxClass = nMonsterId;
               if (UnitGetType(pUnit) == UNIT_PLAYER) {
-                *pAnimMode = SKILLS_ValidateAnimModeForMonster(*pAnimMode, nMonsterId);
+                *pAnimMode = CheckAnimModeForMonster(*pAnimMode, nMonsterId);
               }
               return;
             }
@@ -1711,7 +1711,7 @@ extern "C" void _ReadWriteBarrier(void);
 #define SKILLS_COMPILER_BARRIER() __asm__ __volatile__("" ::: "memory")
 #endif
 
-void __stdcall SKILLS_InitSkillSequence(D2UnitStrc * pUnit, int32_t bIsPlayerUnit, int32_t nSeqId) {
+void __stdcall InitSkillSequence(D2UnitStrc * pUnit, int32_t bIsPlayerUnit, int32_t nSeqId) {
     // codegen-chosen: compiler barriers pin the original's load and store order
     D2SkillStrc* pSeqEntry = SKILLS_FindSkillByIdAndOwner(pUnit, (eD2Skills)nSeqId, -1);
     int nPosSeed;
@@ -1741,13 +1741,13 @@ void __stdcall SKILLS_InitSkillSequence(D2UnitStrc * pUnit, int32_t bIsPlayerUni
       pSeqEntry->nPar1 = nPosSeed;
     }
 
-    Seed::InitSeed_Param_666(&pUnit->sSeed, pSeqEntry->nPar2);
+    Seed::InitSeedParam666(&pUnit->sSeed, pSeqEntry->nPar2);
 }
 
 #undef SKILLS_COMPILER_BARRIER
 
 // 1.14d mac: 00188f1e
-int32_t __stdcall SKILLS_GetSkillWeaponClass(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
+int32_t __stdcall GetSkillWeaponClass(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     if (!pSkill) {
       return 0;
     }
@@ -1760,13 +1760,13 @@ int32_t __stdcall SKILLS_GetSkillWeaponClass(D2UnitStrc * pUnit, D2SkillStrc * p
       return nRange;
     }
 
-    BOOL bHasWeaponDrawn = COMPOSIT::Composit::COMPOSIT_HasWeaponDrawn(pUnit);
+    BOOL bHasWeaponDrawn = COMPOSIT::Composit::HasWeaponDrawn(pUnit);
     nRange = bHasWeaponDrawn != 0 ? 2 : 1;
     if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER && nRange != 1)) {
       return nRange;
     }
 
-    bHasWeaponDrawn = DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x26);
+    bHasWeaponDrawn = DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x26);
     if (!bHasWeaponDrawn) {
       return nRange;
     }
@@ -1775,7 +1775,7 @@ int32_t __stdcall SKILLS_GetSkillWeaponClass(D2UnitStrc * pUnit, D2SkillStrc * p
 }
 
 // 1.14d mac: 00188fcd
-static uint32_t __stdcall SKILLS_CheckMonsterCorpseSelectable(int32_t bCheckDead, D2UnitStrc * pUnit) {
+static uint32_t __stdcall sCheckMonsterCorpseSelectable(int32_t bCheckDead, D2UnitStrc * pUnit) {
     if (!pUnit) {
       return 0;
     }
@@ -1786,21 +1786,21 @@ static uint32_t __stdcall SKILLS_CheckMonsterCorpseSelectable(int32_t bCheckDead
       return 0;
     }
 
-    int bHasPassiveState = DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit);
+    int bHasPassiveState = DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit);
     if (bHasPassiveState) {
       return 0;
     }
 
-    BOOL bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel);
+    BOOL bCorpseSelFlag = DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel);
     return (uint32_t)(bCorpseSelFlag != 0);
 }
 
 uint32_t __stdcall D2CheckIfCorpseIsConsumable(D2UnitStrc * pUnit, int32_t bCheckDead) {
     int32_t nMonStatsId;
     BOOL bCorpseSelFlag = 0;
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && (pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead || (bCheckDead && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Death)) && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit)) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && (pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead || (bCheckDead && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Death)) && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit)) {
       nMonStatsId = UnitGetClass(pUnit);
-      bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nMonStatsId, corpseSel);
+      bCorpseSelFlag = DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nMonStatsId, corpseSel);
     }
     if (!bCorpseSelFlag) {
       return 0;
@@ -1811,10 +1811,10 @@ uint32_t __stdcall D2CheckIfCorpseIsConsumable(D2UnitStrc * pUnit, int32_t bChec
 }
 
 // 1.14d mac: 00189072
-uint32_t __stdcall SKILLS_IsCorpseValidForRevive(D2UnitStrc * pUnit) {
+uint32_t __stdcall IsCorpseValidForRevive(D2UnitStrc * pUnit) {
     BOOL bCorpseSelFlag = 0;
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit)) {
-      bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel);
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit)) {
+      bCorpseSelFlag = DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel);
     }
 
     if (!bCorpseSelFlag) {
@@ -1824,8 +1824,8 @@ uint32_t __stdcall SKILLS_IsCorpseValidForRevive(D2UnitStrc * pUnit) {
     return (uint32_t)(Units::IsSoftMonster(pUnit) != 0);
 }
 
-int __stdcall SKILLS_IsSelectableCorpse(D2UnitStrc * pUnit) {
-    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel) : 0;
+int __stdcall IsSelectableCorpse(D2UnitStrc * pUnit) {
+    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel) : 0;
     if (!bCorpseSel) {
       return 0;
     }
@@ -1833,10 +1833,10 @@ int __stdcall SKILLS_IsSelectableCorpse(D2UnitStrc * pUnit) {
     return 1;
 }
 
-uint32_t __stdcall SKILL_CanReviveMonster(D2UnitStrc * pUnit) {
+uint32_t __stdcall CanReviveMonster(D2UnitStrc * pUnit) {
     BOOL bCorpseSelFlag = 0;
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit)) {
-      bCorpseSelFlag = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel);
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit)) {
+      bCorpseSelFlag = DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel);
     }
 
     if (!bCorpseSelFlag) {
@@ -1847,8 +1847,8 @@ uint32_t __stdcall SKILL_CanReviveMonster(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001890f5
-int __stdcall SKILLS_IsSelectableCorpse2(D2UnitStrc * pUnit) {
-    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel) : 0;
+int __stdcall IsSelectableCorpse2(D2UnitStrc * pUnit) {
+    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel) : 0;
     if (!bCorpseSel) {
       return 0;
     }
@@ -1856,8 +1856,8 @@ int __stdcall SKILLS_IsSelectableCorpse2(D2UnitStrc * pUnit) {
     return 1;
 }
 
-int __stdcall SKILLS_IsSelectableCorpse3(D2UnitStrc * pUnit) {
-    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel) : 0;
+int __stdcall IsSelectableCorpse3(D2UnitStrc * pUnit) {
+    BOOL bCorpseSel = (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead && !DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit) ? DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), corpseSel) : 0;
     if (!bCorpseSel) {
       return 0;
     }
@@ -1865,9 +1865,9 @@ int __stdcall SKILLS_IsSelectableCorpse3(D2UnitStrc * pUnit) {
     return 1;
 }
 
-// Returns the best matching thrown-weapon bonus value for a unit's equipped throwable item and the given skill. Queries stats 0x159/0x15A/0x15B (min/max/bonus depending on nParam 0/1/2) via STATLIST_GetItemStatBonusValues, then iterates entries to find the highest value whose item type matches pUnit1. Returns 0 if the item is not throwable, the skill has no applicable range-2 throwable type, or nParam is out of range.
+// Returns the best matching thrown-weapon bonus value for a unit's equipped throwable item and the given skill. Queries stats 0x159/0x15A/0x15B (min/max/bonus depending on nParam 0/1/2) via GetItemStatBonusValues, then iterates entries to find the highest value whose item type matches pUnit1. Returns 0 if the item is not throwable, the skill has no applicable range-2 throwable type, or nParam is out of range.
 // 1.14d mac: 0018912f
-int32_t __stdcall SKILL_GetThrownWeaponBonus(D2UnitStrc * pUnit, D2UnitStrc * pUnit1, D2SkillStrc * pSkill, int32_t nThrowBonusType, D2UnitStrc * pUnit2) {
+int32_t __stdcall GetThrownWeaponBonus(D2UnitStrc * pUnit, D2UnitStrc * pUnit1, D2SkillStrc * pSkill, int32_t nThrowBonusType, D2UnitStrc * pUnit2) {
     int32_t _bIsThrowable;
     bool bIsThrowable;
     int nIdx;
@@ -1882,7 +1882,7 @@ int32_t __stdcall SKILL_GetThrownWeaponBonus(D2UnitStrc * pUnit, D2UnitStrc * pU
       }
     }
 
-    _bIsThrowable = ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pUnit1);
+    _bIsThrowable = ITEMS::Items::GetTxtItemTypesThrowable(pUnit1);
     if (!(_bIsThrowable && pSkill)) {
       return 0;
     }
@@ -1892,7 +1892,7 @@ int32_t __stdcall SKILL_GetThrownWeaponBonus(D2UnitStrc * pUnit, D2UnitStrc * pU
       return 0;
     }
 
-    uint32_t uStatOrResult = ITEMS::Items::ITEMS_CheckItemTypeEquivalence((int)pSkillTxt->itypea1, ITEMTYPE_ThrownWeapon);
+    uint32_t uStatOrResult = ITEMS::Items::CheckItemTypeEquivalence((int)pSkillTxt->itypea1, ITEMTYPE_ThrownWeapon);
     if (!(uStatOrResult && pSkillTxt->range == '\x02')) {
       return 0;
     }
@@ -1919,10 +1919,10 @@ int32_t __stdcall SKILL_GetThrownWeaponBonus(D2UnitStrc * pUnit, D2UnitStrc * pU
         }
     }
 
-    _bIsThrowable = Stats::StatsEx::STATLIST_GetItemStatBonusValues(pUnit, uStatOrResult, aBonusEntries, 0x20);
+    _bIsThrowable = Stats::StatsEx::GetItemStatBonusValues(pUnit, uStatOrResult, aBonusEntries, 0x20);
     int nBestThrowBonus = 0;
     for (nIdx = 0; nIdx < _bIsThrowable; nIdx++) {
-      uStatOrResult = ITEMS::Items::ITEMS_IsA(pUnit1, (eD2ItemTypes)(uint16_t)aBonusEntries[nIdx].uKey.sKey.wSubIndex);
+      uStatOrResult = ITEMS::Items::ITEMSIsA(pUnit1, (eD2ItemTypes)(uint16_t)aBonusEntries[nIdx].uKey.sKey.wSubIndex);
       if (uStatOrResult && aBonusEntries[nIdx].nStatValue > nBestThrowBonus) {
         nBestThrowBonus = aBonusEntries[nIdx].nStatValue;
       }
@@ -1935,9 +1935,9 @@ int32_t __stdcall SKILL_GetThrownWeaponBonus(D2UnitStrc * pUnit, D2UnitStrc * pU
     return nBestThrowBonus;
 }
 
-// Returns the highest item-type-specific bonus damage for the caster's active skill against a target item. Checks for a thrown weapon bonus first via SKILL_GetThrownWeaponBonus; if none, queries stat 0x156/0x157/0x158 (min/max/elemental bonus per item type) from the caster's stat list and finds the best matching entry where the item passes IsOfType. nDamageType selects min(0)/max(1)/elemental(2).
+// Returns the highest item-type-specific bonus damage for the caster's active skill against a target item. Checks for a thrown weapon bonus first via GetThrownWeaponBonus; if none, queries stat 0x156/0x157/0x158 (min/max/elemental bonus per item type) from the caster's stat list and finds the best matching entry where the item passes IsOfType. nDamageType selects min(0)/max(1)/elemental(2).
 // 1.14d mac: 0018926c
-int32_t __stdcall SKILLS_GetItemBonusDamage(D2UnitStrc * pUnit, D2UnitStrc * pItem, D2SkillStrc * pSkill, int32_t nDamageType) {
+int32_t __stdcall GetItemBonusDamage(D2UnitStrc * pUnit, D2UnitStrc * pItem, D2SkillStrc * pSkill, int32_t nDamageType) {
     uint32_t uStatId;
     int nIdx;
     D2StatStrc aBonusEntries[32];
@@ -1954,7 +1954,7 @@ int32_t __stdcall SKILLS_GetItemBonusDamage(D2UnitStrc * pUnit, D2UnitStrc * pIt
 
     int32_t nBonusCount = nDamageType;
     pUnit = 0;
-    int32_t nThrownBonus = SKILL_GetThrownWeaponBonus(pCaster, pThrownWeaponTypeUnit, pResolvedSkill, nDamageType, (D2UnitStrc*)&pUnit);
+    int32_t nThrownBonus = GetThrownWeaponBonus(pCaster, pThrownWeaponTypeUnit, pResolvedSkill, nDamageType, (D2UnitStrc*)&pUnit);
     if (pUnit) {
       return nThrownBonus;
     }
@@ -1981,10 +1981,10 @@ int32_t __stdcall SKILLS_GetItemBonusDamage(D2UnitStrc * pUnit, D2UnitStrc * pIt
         }
     }
 
-    nBonusCount = Stats::StatsEx::STATLIST_GetItemStatBonusValues(pCaster, uStatId, aBonusEntries, 0x20);
+    nBonusCount = Stats::StatsEx::GetItemStatBonusValues(pCaster, uStatId, aBonusEntries, 0x20);
     int nBestBonus = 0;
     for (nIdx = 0; nIdx < nBonusCount; nIdx++) {
-      uStatId = ITEMS::Items::ITEMS_IsA(pItem, (eD2ItemTypes)(uint16_t)aBonusEntries[nIdx].uKey.sKey.wSubIndex);
+      uStatId = ITEMS::Items::ITEMSIsA(pItem, (eD2ItemTypes)(uint16_t)aBonusEntries[nIdx].uKey.sKey.wSubIndex);
       if (uStatId && aBonusEntries[nIdx].nStatValue > nBestBonus) {
         nBestBonus = aBonusEntries[nIdx].nStatValue;
       }
@@ -1993,9 +1993,9 @@ int32_t __stdcall SKILLS_GetItemBonusDamage(D2UnitStrc * pUnit, D2UnitStrc * pIt
     return nBestBonus;
 }
 
-// SKILLS_HasLineOfSight - Tests line-of-sight between two coordinate pairs by calling Collision::TestCollision. Returns 1 if the path is clear (no collision), 0 if blocked. Used by skill targeting and missile pathing.
+// HasLineOfSight - Tests line-of-sight between two coordinate pairs by calling Collision::TestCollision. Returns 1 if the path is clear (no collision), 0 if blocked. Used by skill targeting and missile pathing.
 // 1.14d mac: 0018937c
-uint32_t __stdcall SKILLS_HasLineOfSight(LONG nSrcX, LONG nSrcY, LONG nDestX, LONG nDestY, D2RoomStrc * pRoom, int32_t eCollisionFlag) {
+uint32_t __stdcall HasLineOfSight(LONG nSrcX, LONG nSrcY, LONG nDestX, LONG nDestY, D2RoomStrc * pRoom, int32_t eCollisionFlag) {
     POINT ptSrc;
     POINT ptDest;
     ptSrc.x = nSrcX;
@@ -2006,9 +2006,9 @@ uint32_t __stdcall SKILLS_HasLineOfSight(LONG nSrcX, LONG nSrcY, LONG nDestX, LO
     return (uint32_t)!bCollisionResult;
 }
 
-// SKILLS_HasLineOfSightToUnit - Tests line-of-sight from a coordinate pair to a unit's current position. Gets the unit's position from its path structure and calls Collision::TestCollision. Returns 1 if clear, 0 if blocked.
+// HasLineOfSightToUnit - Tests line-of-sight from a coordinate pair to a unit's current position. Gets the unit's position from its path structure and calls Collision::TestCollision. Returns 1 if clear, 0 if blocked.
 // 1.14d mac: 001893c7
-uint32_t __stdcall SKILLS_HasLineOfSightToUnit(LONG nSrcX, LONG nSrcY, D2UnitStrc * pUnit, int32_t eCollisionFlag) {
+uint32_t __stdcall HasLineOfSightToUnit(LONG nSrcX, LONG nSrcY, D2UnitStrc * pUnit, int32_t eCollisionFlag) {
     int32_t nUnitY;
     POINT ptSrc;
     POINT ptUnitPos;
@@ -2031,7 +2031,7 @@ uint32_t __stdcall SKILLS_HasLineOfSightToUnit(LONG nSrcX, LONG nSrcY, D2UnitStr
       xValue = 0;
     }
 
-    D2RoomStrc* pUnitRoom = Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pUnitRoom = Units::UnitGetRoom(pUnit);
     ptUnitPos.x = xValue;
     ptSrc.x = nSrcX;
     ptSrc.y = nSrcY;
@@ -2041,7 +2041,7 @@ uint32_t __stdcall SKILLS_HasLineOfSightToUnit(LONG nSrcX, LONG nSrcY, D2UnitStr
 }
 
 // 1.14d mac: 00189472
-int32_t __stdcall SKILLS_CalculateManaCostShifted(int32_t eSkillId, int32_t nSkillLevel) {
+int32_t __stdcall CalcManaCostShifted(int32_t eSkillId, int32_t nSkillLevel) {
     D2SkillsTxt* pSkillsTxt;
     int32_t nLine;
     pSkillsTxt = eSkillId >= 0 && eSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
@@ -2058,15 +2058,15 @@ int32_t __stdcall SKILLS_CalculateManaCostShifted(int32_t eSkillId, int32_t nSki
     return nLine;
 }
 
-int32_t __stdcall SKILLS_CalculateDamageReduction(int32_t nParam) {
+int32_t __stdcall CalcDamageReduction(int32_t nParam) {
     return (nParam + 1) * 100 / (nParam + 8);
 }
 
-int32_t __fastcall SKILLS_CalculateSynergyValue_Recursive(int32_t nLevel, int32_t nMinVal, int32_t nMaxVal) {
+int32_t __fastcall CalcSynergyValueRecursive(int32_t nLevel, int32_t nMinVal, int32_t nMaxVal) {
     int32_t nCurrentVal = nLevel * 0x6e / (nLevel + 6) * (nMaxVal - nMinVal) / 100 + nMinVal;
     if (nCurrentVal <= (nLevel * 0x6e - 0x6e) / (nLevel + 5) * (nMaxVal - nMinVal) / 100 + 1 + nMinVal) {
       int32_t nResult;
-      nResult = SKILLS_CalculateSynergyValue_Recursive(nLevel - 1, nMinVal, nMaxVal);
+      nResult = CalcSynergyValueRecursive(nLevel - 1, nMinVal, nMaxVal);
       return nResult + 1;
     }
     if (nCurrentVal > nMaxVal) {
@@ -2077,7 +2077,7 @@ int32_t __fastcall SKILLS_CalculateSynergyValue_Recursive(int32_t nLevel, int32_
 }
 
 // 1.14d mac: 00185a39
-int32_t __stdcall SKILLS_CalcDiminishingReturns(int32_t nLevel, int32_t nMinVal, int32_t nMaxVal) {
+int32_t __stdcall CalcDiminishingReturns(int32_t nLevel, int32_t nMinVal, int32_t nMaxVal) {
     int nResult = nLevel * 0x6e / (nLevel + 6) * (nMaxVal - nMinVal) / 100 + nMinVal;
     if (nResult <= nMaxVal) {
       return nResult;
@@ -2088,7 +2088,7 @@ int32_t __stdcall SKILLS_CalcDiminishingReturns(int32_t nLevel, int32_t nMinVal,
 }
 
 // 1.14d mac: 001858c8
-int32_t __stdcall SKILLS_GetParam01WithDiminishing(int32_t nLevel, int32_t nSkillId) {
+int32_t __stdcall GetParam01WithDiminishing(int32_t nLevel, int32_t nSkillId) {
     const D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
@@ -2097,12 +2097,12 @@ int32_t __stdcall SKILLS_GetParam01WithDiminishing(int32_t nLevel, int32_t nSkil
       return 0;
     }
 
-    int32_t nResult = SKILLS_CalcDiminishingReturns(nLevel, pSkillsTxt->Param[0], pSkillsTxt->Param[1]);
+    int32_t nResult = CalcDiminishingReturns(nLevel, pSkillsTxt->Param[0], pSkillsTxt->Param[1]);
     return nResult;
 }
 
 // 1.14d mac: 00185943
-int32_t __stdcall SKILLS_GetParam23WithDiminishing(int32_t nLevel, int32_t nSkillId) {
+int32_t __stdcall GetParam23WithDiminishing(int32_t nLevel, int32_t nSkillId) {
     const D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
@@ -2111,12 +2111,12 @@ int32_t __stdcall SKILLS_GetParam23WithDiminishing(int32_t nLevel, int32_t nSkil
       return 0;
     }
 
-    int32_t nResult = SKILLS_CalcDiminishingReturns(nLevel, pSkillsTxt->Param[2], pSkillsTxt->Param[3]);
+    int32_t nResult = CalcDiminishingReturns(nLevel, pSkillsTxt->Param[2], pSkillsTxt->Param[3]);
     return nResult;
 }
 
 // 1.14d mac: 001859be
-int32_t __stdcall SKILLS_GetParam45WithDiminishing(int32_t nLevel, int32_t nSkillId) {
+int32_t __stdcall GetParam45WithDiminishing(int32_t nLevel, int32_t nSkillId) {
     const D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
@@ -2125,28 +2125,28 @@ int32_t __stdcall SKILLS_GetParam45WithDiminishing(int32_t nLevel, int32_t nSkil
       return 0;
     }
 
-    int32_t nResult = SKILLS_CalcDiminishingReturns(nLevel, pSkillsTxt->Param[4], pSkillsTxt->Param[5]);
+    int32_t nResult = CalcDiminishingReturns(nLevel, pSkillsTxt->Param[4], pSkillsTxt->Param[5]);
     return nResult;
 }
 
-static BOOL __stdcall SKILLS_IsCoordInTown(int32_t nX, int32_t nY, D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom = Units::UNITS_GetRoom(pUnit);
+static BOOL __stdcall sIsCoordInTown(int32_t nX, int32_t nY, D2UnitStrc * pUnit) {
+    D2RoomStrc* pRoom = Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
-    pRoom = Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+    pRoom = Collision::DungeonFindRoomGame(pRoom, nX, nY);
     if (!pRoom) {
       return 0;
     }
 
-    BOOL bInTown = DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
+    BOOL bInTown = DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     return (uint32_t)!bInTown;
 }
 
-// Computes a valid teleport/leap destination for pUnit. Returns 0 immediately if pUnit2 is given and already in melee range. Otherwise derives a target point (pUnit2's position, or the caster's SP1 target if pUnit2 is null), extends 2 tiles past it along the caster->target vector, and validates it: if the cell blocks players (CheckCollision_BlockPlayer_Type) it searches for free coordinates in the room/neighbors (GetFreeCoordinates_WithNeighboorRooms), failing with 0 if none. Then requires line of sight (SKILLS_HasLineOfSight, COLLISION_LOS_WALL) from caster to the point. On success writes the chosen tile to *pnDestX/*pnDestY and returns whether that coordinate is inside town (SKILLS_IsCoordInTown). Returns 0 on any failure. Halts via ErrorManager if the caster has no room.
+// Computes a valid teleport/leap destination for pUnit. Returns 0 immediately if pUnit2 is given and already in melee range. Otherwise derives a target point (pUnit2's position, or the caster's SP1 target if pUnit2 is null), extends 2 tiles past it along the caster->target vector, and validates it: if the cell blocks players (CheckCollisionBlockPlayerType) it searches for free coordinates in the room/neighbors (GetFreeCoordinatesWithNeighboorRooms), failing with 0 if none. Then requires line of sight (HasLineOfSight, COLLISION_LOS_WALL) from caster to the point. On success writes the chosen tile to *pnDestX/*pnDestY and returns whether that coordinate is inside town (sIsCoordInTown). Returns 0 on any failure. Halts via ErrorManager if the caster has no room.
 // 1.14d mac: 001894f8
-uint32_t __stdcall SKILL_FindTeleportPosition(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_t * pnDestX, uint32_t * pnDestY) {
+uint32_t __stdcall FindTeleportPosition(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_t * pnDestX, uint32_t * pnDestY) {
     if (pUnit2 && Units::IsInMeleeRange(pUnit, pUnit2, 0)) {
       return 0;
     }
@@ -2170,18 +2170,18 @@ uint32_t __stdcall SKILL_FindTeleportPosition(D2UnitStrc * pUnit, D2UnitStrc * p
 
     uint32_t nX = (int32_t)((nTargetX - nUnitX) * 2) / nDistance + nTargetX;
     uint32_t nY = (int32_t)((nTargetY - nUnitY) * 2) / nDistance + nTargetY;
-    D2RoomStrc* pRoom = Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10be);
       exit(-1);
     }
 
-    eD2CollisionShapeType nPattern = PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit);
-    if (Collision::CheckCollision_BlockPlayer_Type(pRoom, nX, nY, nPattern, 0x1c09)) {
+    eD2CollisionShapeType nPattern = PATH::DynamicPath::GetUnitCollisionPattern(pUnit);
+    if (Collision::CheckCollisionBlockPlayerType(pRoom, nX, nY, nPattern, 0x1c09)) {
       POINT ptFreeCoord;
       ptFreeCoord.x = nTargetX;
       ptFreeCoord.y = nTargetY;
-      pRoom = Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, &ptFreeCoord, Units::GetUnitSizeX(pUnit), 0x1c09, 0);
+      pRoom = Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &ptFreeCoord, Units::GetUnitSizeX(pUnit), 0x1c09, 0);
       if (!pRoom) {
         return 0;
       }
@@ -2190,25 +2190,25 @@ uint32_t __stdcall SKILL_FindTeleportPosition(D2UnitStrc * pUnit, D2UnitStrc * p
       nY = ptFreeCoord.y;
     }
 
-    if (!SKILLS_HasLineOfSight(Units::GetXPosFromDynamicPathUnitInline(pUnit), Units::GetYPosFromDynamicPathUnitInline(pUnit), nX, nY, pRoom, 0x804)) {
+    if (!HasLineOfSight(Units::GetXPosFromDynamicPathUnitInline(pUnit), Units::GetYPosFromDynamicPathUnitInline(pUnit), nX, nY, pRoom, 0x804)) {
       return 0;
     }
 
     *pnDestX = nX;
     *pnDestY = nY;
-    return SKILLS_IsCoordInTown(nX, nY, pUnit) != 0;
+    return sIsCoordInTown(nX, nY, pUnit) != 0;
 }
 
 // Returns the arrow-modifier skill ID active on pUnit (player or monster with bow/xbow): checks UNITSTAT_item_magicarrow and UNITSTAT_item_explosivearrow stats; writes the stat level to *pnParam if provided. Returns 0x1b (Magic Arrow), 0x29 (Explosive Arrow), 0x1f (default), or 0/–1 if no bow or not applicable.
 // 1.14d mac: 0018984c
-int __stdcall SKILL_GetArrowModifierSkill(D2UnitStrc * pUnit, int * pnStatLevel) {
+int __stdcall GetArrowModifierSkill(D2UnitStrc * pUnit, int * pnStatLevel) {
     int32_t nStatLevel = 0;
     if (!pUnit) {
       return 0;
     }
 
     if (UnitGetType(pUnit) != UNIT_PLAYER) {
-      nStatLevel = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_magicarrow, 0);
+      nStatLevel = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_magicarrow, 0);
       if (nStatLevel > 0) {
         if (pnStatLevel) {
           *pnStatLevel = nStatLevel;
@@ -2216,7 +2216,7 @@ int __stdcall SKILL_GetArrowModifierSkill(D2UnitStrc * pUnit, int * pnStatLevel)
         return MISSILE_Magicarrow;
       }
 
-      nStatLevel = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_explosivearrow, 0);
+      nStatLevel = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_explosivearrow, 0);
       if (nStatLevel > 0) {
         if (pnStatLevel) {
           *pnStatLevel = nStatLevel;
@@ -2229,7 +2229,7 @@ int __stdcall SKILL_GetArrowModifierSkill(D2UnitStrc * pUnit, int * pnStatLevel)
 
     uint32_t nWeaponClass = Units::GetWeaponClass(pUnit);
     if (nWeaponClass == 1) {
-      nStatLevel = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_magicarrow, 0);
+      nStatLevel = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_magicarrow, 0);
       if (nStatLevel > 0) {
         if (pnStatLevel) {
           *pnStatLevel = nStatLevel;
@@ -2237,7 +2237,7 @@ int __stdcall SKILL_GetArrowModifierSkill(D2UnitStrc * pUnit, int * pnStatLevel)
         return MISSILE_Magicarrow;
       }
 
-      nStatLevel = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_explosivearrow, 0);
+      nStatLevel = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_explosivearrow, 0);
       if (nStatLevel > 0) {
         if (pnStatLevel) {
           *pnStatLevel = nStatLevel;
@@ -2249,7 +2249,7 @@ int __stdcall SKILL_GetArrowModifierSkill(D2UnitStrc * pUnit, int * pnStatLevel)
     }
 
     if (nWeaponClass == 7) {
-      nStatLevel = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_magicarrow, 0);
+      nStatLevel = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_magicarrow, 0);
       if (nStatLevel > 0) {
         if (pnStatLevel) {
           *pnStatLevel = nStatLevel;
@@ -2257,7 +2257,7 @@ int __stdcall SKILL_GetArrowModifierSkill(D2UnitStrc * pUnit, int * pnStatLevel)
         return MISSILE_Magicarrow;
       }
 
-      nStatLevel = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_explosivearrow, 0);
+      nStatLevel = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_explosivearrow, 0);
       if (nStatLevel > 0) {
         if (pnStatLevel) {
           *pnStatLevel = nStatLevel;
@@ -2272,7 +2272,7 @@ int __stdcall SKILL_GetArrowModifierSkill(D2UnitStrc * pUnit, int * pnStatLevel)
 }
 
 // 1.14d mac: 0018991d
-uint32_t __stdcall SKILLS_CheckSkillFlagBit1(int32_t nSkillId) {
+uint32_t __stdcall CheckSkillFlagBit1(int32_t nSkillId) {
     D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
@@ -2281,19 +2281,19 @@ uint32_t __stdcall SKILLS_CheckSkillFlagBit1(int32_t nSkillId) {
     return pSkillsTxt->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[1];
 }
 
-// Removes the disguise (shapeshift) states from a unit. Iterates sgptDataTable->pAllStatesDataTblFlag0x10 (the list built with bit index 0x10, the disguise states), and for each state currently active on pUnit, removes the associated stat list via STATLIST_RemoveAndRecalc + FreeStatList and clears the state via SetState. Returns 1 if the unit type is eligible (ITEMSTATS_CheckItemStatCostFlag200Bit3), 0 otherwise.
+// Removes the disguise (shapeshift) states from a unit. Iterates sgptDataTable->pAllStatesDataTblFlag0x10 (the list built with bit index 0x10, the disguise states), and for each state currently active on pUnit, removes the associated stat list via RemoveAndRecalc + FreeStatList and clears the state via SetState. Returns 1 if the unit type is eligible (ITEMSTATS_CheckItemStatCostFlag200Bit3), 0 otherwise.
 // 1.14d mac: 00189968
-BOOL __stdcall STATES_RemoveDisguiseStates(D2UnitStrc * pUnit) {
-    if (!DATATBLS::ItemStats::UNITS_IsShapeshifted(pUnit)) {
+BOOL __stdcall StatesRemoveDisguiseStates(D2UnitStrc * pUnit) {
+    if (!DATATBLS::ItemStats::UnitsIsShapeshifted(pUnit)) {
       return 0;
     }
 
     for (int i = 0; i < ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x10Size; i++) {
       int16_t nState = ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x10[i];
-      if (DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, nState)) {
+      if (DATATBLS::ItemStats::StatsGetState(pUnit, nState)) {
         D2StatListExStrc* pStatList = Stats::StatsEx::GetStatsByState(pUnit, nState);
         if (pStatList) {
-          Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStatList);
+          Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
           Stats::StatsEx::FreeStatList(&pStatList->sStatList);
         }
 
@@ -2304,12 +2304,12 @@ BOOL __stdcall STATES_RemoveDisguiseStates(D2UnitStrc * pUnit) {
     return 1;
 }
 
-void __stdcall Unreferenced_006460b0(int nUnused1, int nUnused2, int nUnused3) {
+void __stdcall Unknown1(int nUnused1, int nUnused2, int nUnused3) {
 
 }
 
 // 1.14d mac: 00189a26
-eD2Skills __stdcall SKILLS_GetClassSkillByIndex(uint32_t nClassId, int32_t nSkillIndex) {
+eD2Skills __stdcall GetClassSkillByIndex(uint32_t nClassId, int32_t nSkillIndex) {
     if (nClassId <= 6) {
       if (nSkillIndex >= 0 && nSkillIndex < (&ITEMS::Items::sgptDataTable->pSkillsPerClassCounter->Amazon)[nClassId]) {
         return (int)ITEMS::Items::sgptDataTable->pSkillsPerClassStrc[ITEMS::Items::sgptDataTable->nSkillCountMaxPerClass * nClassId + nSkillIndex];
@@ -2331,18 +2331,18 @@ int32_t __stdcall AmountOfSkillsByClassId(uint32_t nClassId) {
 }
 
 // 1.14d mac: 00189a9b
-int __stdcall SKILL_CalcAttackFrames(D2UnitStrc * pUnit) {
+int __stdcall CalcAttackFrames(D2UnitStrc * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER)) {
       return 0;
     }
-    if (!DATATBLS::ItemStats::UNITS_IsShapeshifted(pUnit)) {
+    if (!DATATBLS::ItemStats::UnitsIsShapeshifted(pUnit)) {
       return 0;
     }
 
     int32_t nAttackSpeed = 0x13;
     D2UnitStrc* pWeapon = Units::GetWeaponBySkill(pUnit, 0);
     if (pWeapon) {
-      nAttackSpeed = ITEMS::Items::ITEM_CalcWeaponAttackSpeed(pUnit, pWeapon);
+      nAttackSpeed = ITEMS::Items::CalcWeaponAttackSpeed(pUnit, pWeapon);
       if (nAttackSpeed <= 0) {
         return 0;
       }
@@ -2352,8 +2352,8 @@ int __stdcall SKILL_CalcAttackFrames(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00189afe
-int32_t __stdcall SKILL_GetConcentrationDamageBonus(D2UnitStrc * pUnit, int32_t nSkillId) {
-    BOOL eConcentrationState = DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_concentration);
+int32_t __stdcall GetConcentrationDamageBonus(D2UnitStrc * pUnit, int32_t nSkillId) {
+    BOOL eConcentrationState = DATATBLS::ItemStats::StatsGetState(pUnit, STATE_concentration);
     if (!eConcentrationState) {
       return 0;
     }
@@ -2363,19 +2363,19 @@ int32_t __stdcall SKILL_GetConcentrationDamageBonus(D2UnitStrc * pUnit, int32_t 
       return 0;
     }
 
-    int32_t nDamagePct = Stats::StatsEx::STATLIST_GetBaseStatValue(pConcentrationStatList, UNITSTAT_damagepercent, 0);
+    int32_t nDamagePct = Stats::StatsEx::GetBaseStatValue(pConcentrationStatList, UNITSTAT_damagepercent, 0);
     D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     return (!pSkillsTxt ? 0 : pSkillsTxt->Param[0]) * nDamagePct / 8;
 }
 
 // Computes the kick (Assassin Dragon Talon etc.) damage range and bonus and accumulates it into the three out-params (min/max/bonus). Reads item_kickdamage stat, temporarily marks the equipped weapon and off-hand weapon item-stats active, then derives base min/max from the equipped boots' ItemsTxt nMinDam/nMaxDam plus strength/dexterity %-bonuses (D2ApplyPercent) and the damagepercent/maxdamage_percent stats. Clamps damage% to >= -90. Server-side; no return value, results written through pnParam1/2/3.
 // 1.14d mac: 00189b9e
-void __stdcall SKILL_CalcKickDamage(D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, int * pnDamagePercent) {
+void __stdcall CalcKickDamage(D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, int * pnDamagePercent) {
     if (!pUnit) {
       return;
     }
 
-    int32_t nKickDamage = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_kickdamage, 0);
+    int32_t nKickDamage = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_kickdamage, 0);
     *pnMinDamage += nKickDamage;
     *pnMaxDamage += nKickDamage;
 
@@ -2388,42 +2388,42 @@ void __stdcall SKILL_CalcKickDamage(D2UnitStrc * pUnit, int * pnMinDamage, int *
     D2UnitStrc* pOtherHand = nullptr;
     if (pWeapon) {
       int32_t eBodyLoc = ITEMS::Items::GetBodyLocation(pWeapon);
-      pOtherHand = INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, eBodyLoc == BODYLOC_R_ARM ? BODYLOC_L_ARM : BODYLOC_R_ARM);
+      pOtherHand = INVENTORY::Inventory::GetItemByGridOffset(pInventory, eBodyLoc == BODYLOC_R_ARM ? BODYLOC_L_ARM : BODYLOC_R_ARM);
     }
 
-    if (ITEMS::Items::ITEMS_IsA(pWeapon, ITEMTYPE_Weapon) && ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pWeapon) && Stats::StatsEx::SEVER_ITEM_GetOwner(pWeapon, nullptr)) {
-      Stats::StatsEx::STATLIST_SetItemStatActive(pUnit, pWeapon, 0);
+    if (ITEMS::Items::ITEMSIsA(pWeapon, ITEMTYPE_Weapon) && ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pWeapon) && Stats::StatsEx::SeverItemGetOwner(pWeapon, nullptr)) {
+      Stats::StatsEx::SetItemStatActive(pUnit, pWeapon, 0);
     } else {
       pWeapon = nullptr;
     }
 
-    if (pOtherHand && pOtherHand != pWeapon && ITEMS::Items::ITEMS_IsA(pOtherHand, ITEMTYPE_Weapon) && ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pOtherHand) && Stats::StatsEx::SEVER_ITEM_GetOwner(pOtherHand, nullptr)) {
-      Stats::StatsEx::STATLIST_SetItemStatActive(pUnit, pOtherHand, 0);
+    if (pOtherHand && pOtherHand != pWeapon && ITEMS::Items::ITEMSIsA(pOtherHand, ITEMTYPE_Weapon) && ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pOtherHand) && Stats::StatsEx::SeverItemGetOwner(pOtherHand, nullptr)) {
+      Stats::StatsEx::SetItemStatActive(pUnit, pOtherHand, 0);
     }
 
-    D2UnitStrc* pBoots = INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_FEET);
+    D2UnitStrc* pBoots = INVENTORY::Inventory::GetItemByGridOffset(pInventory, BODYLOC_FEET);
     if (pBoots && UnitGetType(pBoots) == UNIT_ITEM) {
-      D2ItemsTxt* pBootsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(GetClassIdInline(pBoots));
+      D2ItemsTxt* pBootsTxt = DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pBoots));
       if (pBootsTxt) {
         int32_t nMinDamage = nKickDamage + pBootsTxt->nMinDam;
         int32_t nMaxDamage = nKickDamage + pBootsTxt->nMaxDam;
         int32_t nDamageBonus = 0;
-        int32_t nAttributeFactor = ITEMS::Items::ITEM_GetItemsTxt_wStrBonus(pBoots);
+        int32_t nAttributeFactor = ITEMS::Items::GetItemsTxtStrBonus(pBoots);
         if (nAttributeFactor) {
-          nDamageBonus = DATATBLS::DataTbls::D2ApplyPercent(Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0), nAttributeFactor, 100);
+          nDamageBonus = DATATBLS::DataTbls::D2ApplyPercent(Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0), nAttributeFactor, 100);
         }
 
-        nAttributeFactor = ITEMS::Items::ITEM_GetItemsTxt_wDexBonus(pBoots);
+        nAttributeFactor = ITEMS::Items::GetItemsTxtDexBonus(pBoots);
         if (nAttributeFactor) {
-          nDamageBonus += DATATBLS::DataTbls::D2ApplyPercent(Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0), nAttributeFactor, 100);
+          nDamageBonus += DATATBLS::DataTbls::D2ApplyPercent(Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_dexterity, 0), nAttributeFactor, 100);
         }
 
-        nDamageBonus += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
+        nDamageBonus += Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
         if (nDamageBonus <= -90) {
           nDamageBonus = -90;
         }
 
-        int32_t nMaxDamagePercent = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
+        int32_t nMaxDamagePercent = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
         if (nMinDamage >= nMaxDamage) {
           nMaxDamage = nMinDamage;
         }
@@ -2435,13 +2435,13 @@ void __stdcall SKILL_CalcKickDamage(D2UnitStrc * pUnit, int * pnMinDamage, int *
     }
 
     if (pWeapon) {
-      Stats::StatsEx::STATLIST_SetItemStatActive(pUnit, pWeapon, 1);
+      Stats::StatsEx::SetItemStatActive(pUnit, pWeapon, 1);
     }
 }
 
 // Evaluates one skill-description calc code (bParam selects which, 0..0x48) for skill eSkill at level/param nParam, optionally for unit pUnit; returns the computed value. Dispatches a large switch over the calc selector to skill range, mana cost (and shifted variants), to-hit, min/max/synergy damage (>>8 for display scaling), per-element min/max damage and length from the skill's descmissile entries, missile range, unit level/skill-level, aura/passive radii, and the raw skills.txt calc-column fields (auralencalc, calc[0..3], aurarangecalc, aurastatcalc[0..5], passivecalc[0..4], petmax, skpoints). For the raw-field cases it then runs the value through SKILLS_CompileSkillFormula against the skills calc-code blob. Bounds-checks eSkill; returns 0 on invalid skill/missile or out-of-range selector.
 // 1.14d mac: 00184f13
-uint32_t __stdcall SKILLDESC_EvalDescCalcValue(D2UnitStrc * pUnit, uint8_t byCalcType, eD2Skills eSkill, int nSkillLevel) {
+uint32_t __stdcall EvalDescCalcValue(D2UnitStrc * pUnit, uint8_t byCalcType, eD2Skills eSkill, int nSkillLevel) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
@@ -2454,31 +2454,31 @@ uint32_t __stdcall SKILLDESC_EvalDescCalcValue(D2UnitStrc * pUnit, uint8_t byCal
     uint32_t nCalcIndex = byCalcType;
     switch (nCalcIndex) {
       case 0x0:
-        nResult = TXT_Skills_GetSkillRange(eSkill, nSkillLevel);
+        nResult = SkillsGetSkillRange(eSkill, nSkillLevel);
         break;
       case 0x1:
-        nResult = SKILLS_GetParam01WithDiminishing(nSkillLevel, eSkill);
+        nResult = GetParam01WithDiminishing(nSkillLevel, eSkill);
         break;
       case 0x2:
-        nResult = MISSILE_GetBoltSpeed(eSkill, nSkillLevel);
+        nResult = MissileGetBoltSpeed(eSkill, nSkillLevel);
         break;
       case 0x3:
-        nResult = SKILLS_GetParam23WithDiminishing(nSkillLevel, eSkill);
+        nResult = GetParam23WithDiminishing(nSkillLevel, eSkill);
         break;
       case 0x4:
         nResult = D2Common::Skills::GetSkillParam4(eSkill, nSkillLevel);
         break;
       case 0x5:
-        nResult = SKILLS_GetParam45WithDiminishing(nSkillLevel, eSkill);
+        nResult = GetParam45WithDiminishing(nSkillLevel, eSkill);
         break;
       case 0x6:
-        nResult = SKILLS_CalcSkillParam(eSkill, nSkillLevel);
+        nResult = CalcSkillParam(eSkill, nSkillLevel);
         break;
       case 0x7:
-        nResult = SKILLS_CalcDiminishingReturns(nSkillLevel, pSkillTxt->Param[6], pSkillTxt->Param[7]);
+        nResult = CalcDiminishingReturns(nSkillLevel, pSkillTxt->Param[6], pSkillTxt->Param[7]);
         break;
       case 0x8:
-        nResult = SKILLS_GetManaCostMultiplier(eSkill);
+        nResult = GetManaCostMultiplier(eSkill);
         break;
       case 0x9:
         nResult = GetSkilParam1(eSkill);
@@ -2505,16 +2505,16 @@ uint32_t __stdcall SKILLDESC_EvalDescCalcValue(D2UnitStrc * pUnit, uint8_t byCal
         nResult = nSkillLevel;
         break;
       case 0x11:
-        nResult = SERVER_MinDamage(pUnit, eSkill, nSkillLevel, 0) >> 8;
+        nResult = MinDamage(pUnit, eSkill, nSkillLevel, 0) >> 8;
         break;
       case 0x12:
-        nResult = SERVER_MaxDamage(pUnit, eSkill, nSkillLevel, 0) >> 8;
+        nResult = MaxDamage(pUnit, eSkill, nSkillLevel, 0) >> 8;
         break;
       case 0x13:
-        nResult = SKILLS_GetElementalLength(pUnit, eSkill, nSkillLevel, 0);
+        nResult = GetElementalLength(pUnit, eSkill, nSkillLevel, 0);
         break;
       case 0x14:
-        nResult = SKILLS_CalcToHit(pUnit, eSkill, nSkillLevel);
+        nResult = CalcToHit(pUnit, eSkill, nSkillLevel);
         break;
       case 0x15:
         if (nSkillLevel > 0) {
@@ -2531,13 +2531,13 @@ uint32_t __stdcall SKILLDESC_EvalDescCalcValue(D2UnitStrc * pUnit, uint8_t byCal
         nResult = 0;
         break;
       case 0x17:
-        nResult = SKILL_GetPassiveElementCalc(pUnit, eSkill, nSkillLevel, 0);
+        nResult = GetPassiveElementCalc(pUnit, eSkill, nSkillLevel, 0);
         break;
       case 0x18:
-        nResult = SKILL_GetPassiveElementCalc(pUnit, eSkill, nSkillLevel, 1);
+        nResult = GetPassiveElementCalc(pUnit, eSkill, nSkillLevel, 1);
         break;
       case 0x19:
-        nResult = SKILL_GetPassiveElementCalc(pUnit, eSkill, nSkillLevel, 2);
+        nResult = GetPassiveElementCalc(pUnit, eSkill, nSkillLevel, 2);
         break;
       case 0x1a:
       case 0x1d:
@@ -2602,21 +2602,21 @@ uint32_t __stdcall SKILLDESC_EvalDescCalcValue(D2UnitStrc * pUnit, uint8_t byCal
         break;
       }
       case 0x26:
-        nResult = SERVER_MinDamage(pUnit, eSkill, nSkillLevel, 0);
+        nResult = MinDamage(pUnit, eSkill, nSkillLevel, 0);
         break;
       case 0x27:
-        nResult = SERVER_MaxDamage(pUnit, eSkill, nSkillLevel, 0);
+        nResult = MaxDamage(pUnit, eSkill, nSkillLevel, 0);
         break;
       case 0x28:
         if (pUnit) {
-          nResult = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+          nResult = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
           break;
         }
         nResult = 0;
         break;
       case 0x29:
         if (pUnit) {
-          D2SkillStrc* pSkill = SKILLS_GetSkillByEnum(pUnit, eSkill);
+          D2SkillStrc* pSkill = GetSkillByEnum(pUnit, eSkill);
           if (pSkill) {
             nResult = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
             break;
@@ -2664,19 +2664,19 @@ uint32_t __stdcall SKILLDESC_EvalDescCalcValue(D2UnitStrc * pUnit, uint8_t byCal
         nResult = 0;
         break;
       case 0x31:
-        nResult = SERVER_MinDamage(pUnit, eSkill, nSkillLevel, 1) >> 8;
+        nResult = MinDamage(pUnit, eSkill, nSkillLevel, 1) >> 8;
         break;
       case 0x32:
-        nResult = SERVER_MaxDamage(pUnit, eSkill, nSkillLevel, 1) >> 8;
+        nResult = MaxDamage(pUnit, eSkill, nSkillLevel, 1) >> 8;
         break;
       case 0x33:
-        nResult = SKILLS_GetElementalLength(pUnit, eSkill, nSkillLevel, 1);
+        nResult = GetElementalLength(pUnit, eSkill, nSkillLevel, 1);
         break;
       case 0x34:
-        nResult = SERVER_MinDamage(pUnit, eSkill, nSkillLevel, 1);
+        nResult = MinDamage(pUnit, eSkill, nSkillLevel, 1);
         break;
       case 0x35:
-        nResult = SERVER_MaxDamage(pUnit, eSkill, nSkillLevel, 1);
+        nResult = MaxDamage(pUnit, eSkill, nSkillLevel, 1);
         break;
       case 0x36:
         nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->auralencalc, eSkill, nSkillLevel);
@@ -2744,17 +2744,17 @@ uint32_t __stdcall SKILLDESC_EvalDescCalcValue(D2UnitStrc * pUnit, uint8_t byCal
 }
 
 // 1.14d mac: 00186167
-uint32_t __fastcall SKILLS_DescCalcCallback_Eval(uint8_t nCalcCode, D2SkillCalcContextStrc * pCalcCtx) {
+uint32_t __fastcall DescCalcCallbackEval(uint8_t nCalcCode, D2SkillCalcContextStrc * pCalcCtx) {
     if (!pCalcCtx) {
       return 0;
     }
 
-    uint32_t uResult = SKILLDESC_EvalDescCalcValue(pCalcCtx->pUnit, nCalcCode, pCalcCtx->nSkillId, pCalcCtx->nSkillLevel);
+    uint32_t uResult = EvalDescCalcValue(pCalcCtx->pUnit, nCalcCode, pCalcCtx->nSkillId, pCalcCtx->nSkillLevel);
     return uResult;
 }
 
 // 1.14d mac: 00186212
-int __fastcall SKILLS_EvalSkillDescCalc_CurrentLevel(eD2Skills eSkill, uint8_t byCalcType, uint32_t nUnused, D2UnitStrc * * ppUnit) {
+int __fastcall EvalSkillDescCalcCurrentLevel(eD2Skills eSkill, uint8_t byCalcType, uint32_t nUnused, D2UnitStrc * * ppUnit) {
     if (!ppUnit) {
       return 0;
     }
@@ -2763,29 +2763,29 @@ int __fastcall SKILLS_EvalSkillDescCalc_CurrentLevel(eD2Skills eSkill, uint8_t b
     int nSkillLevel = 0;
     if (pUnit) {
       D2SkillStrc* pSkill;
-      pSkill = SKILLS_GetSkillByEnum(pUnit, eSkill);
+      pSkill = GetSkillByEnum(pUnit, eSkill);
       if (pSkill) {
         nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
       }
     }
 
-    uint32_t uVar1 = SKILLDESC_EvalDescCalcValue(*ppUnit, byCalcType, eSkill, nSkillLevel);
+    uint32_t uVar1 = EvalDescCalcValue(*ppUnit, byCalcType, eSkill, nSkillLevel);
     return uVar1;
 }
 
 // 1.14d mac: 00186359
-uint32_t __fastcall SKILLS_EvalSkillDescCalc_Chained(eD2Skills eSkill, uint8_t byInnerCalcType, uint8_t bCalcIndex, D2SkillCalcContextStrc * ppUnit) {
+uint32_t __fastcall EvalSkillDescCalcChained(eD2Skills eSkill, uint8_t byInnerCalcType, uint8_t bCalcIndex, D2SkillCalcContextStrc * ppUnit) {
     if (!ppUnit) {
       return 0;
     }
 
-    uint32_t uChainedResult = SKILLDESC_EvalDescCalcValue(ppUnit->pUnit, byInnerCalcType, ppUnit->nSkillId, ppUnit->nSkillLevel);
-    uChainedResult = SKILLDESC_EvalDescCalcValue(ppUnit->pUnit, bCalcIndex, eSkill, uChainedResult);
+    uint32_t uChainedResult = EvalDescCalcValue(ppUnit->pUnit, byInnerCalcType, ppUnit->nSkillId, ppUnit->nSkillLevel);
+    uChainedResult = EvalDescCalcValue(ppUnit->pUnit, bCalcIndex, eSkill, uChainedResult);
     return uChainedResult;
 }
 
 // 1.14d mac: 001863b8
-uint32_t __stdcall SKILLS_EvalDescCalcBytecode(D2UnitStrc * pUnit, uint32_t nCalcOffset, eD2Skills eSkillId, int32_t nSkillLevel) {
+uint32_t __stdcall EvalDescCalcBytecode(D2UnitStrc * pUnit, uint32_t nCalcOffset, eD2Skills eSkillId, int32_t nSkillLevel) {
     D2SkillCalcContextStrc sCalcCtx;
     if (!ITEMS::Items::sgptDataTable->pSkillDescCode) {
       return 0;
@@ -2797,13 +2797,13 @@ uint32_t __stdcall SKILLS_EvalDescCalcBytecode(D2UnitStrc * pUnit, uint32_t nCal
     sCalcCtx.pUnit = pUnit;
     sCalcCtx.nSkillId = eSkillId;
     sCalcCtx.nSkillLevel = nSkillLevel;
-    uint32_t uResult = Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillDescCode + nCalcOffset), ITEMS::Items::sgptDataTable->nSkillDescCodeSize - nCalcOffset, (fnSkillCalcMethod)SKILLS_DescCalcCallback_Eval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
+    uint32_t uResult = Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillDescCode + nCalcOffset), ITEMS::Items::sgptDataTable->nSkillDescCodeSize - nCalcOffset, (fnSkillCalcMethod)DescCalcCallbackEval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
     return uResult;
 }
 
 // Recalculates and applies passive-skill stat bonuses for the given skill on pUnit. If the passive state is not yet set, allocates or retrieves the state stat list and writes all passivestat/passivecalc entries at the current skill level; if the level hasn't changed, returns early. If a conflicting passive aura state exists, removes and frees it instead.
 // 1.14d mac: 00186434
-void __stdcall SKILLS_UpdatePassiveSkillStats(D2UnitStrc * pUnit, eD2Skills eSkill) {
+void __stdcall UpdatePassiveSkillStats(D2UnitStrc * pUnit, eD2Skills eSkill) {
     D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return;
@@ -2814,20 +2814,20 @@ void __stdcall SKILLS_UpdatePassiveSkillStats(D2UnitStrc * pUnit, eD2Skills eSki
       return;
     }
 
-    D2SkillStrc* pSkill = SKILLS_GetSkillByEnum(pUnit, eSkill);
+    D2SkillStrc* pSkill = GetSkillByEnum(pUnit, eSkill);
     if (!pSkill) {
-      SKILLS_GetOrAllocStateStatList(0, pUnit, (eD2States)nPassiveState);
+      sGetOrAllocStateStatList(0, pUnit, (eD2States)nPassiveState);
       return;
     }
 
-    if (pSkillsTxt->aurastate > 0 && DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, pSkillsTxt->aurastate)) {
-      SKILLS_GetOrAllocStateStatList(0, pUnit, (eD2States)pSkillsTxt->passivestate);
+    if (pSkillsTxt->aurastate > 0 && DATATBLS::ItemStats::StatsGetState(pUnit, pSkillsTxt->aurastate)) {
+      sGetOrAllocStateStatList(0, pUnit, (eD2States)pSkillsTxt->passivestate);
       return;
     }
 
     int32_t nSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-    D2StatListExStrc* pStatList = SKILLS_GetOrAllocStateStatList(nSkillLvl, pUnit, pSkillsTxt->passivestate);
-    if (!pStatList || Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0) == nSkillLvl) {
+    D2StatListExStrc* pStatList = sGetOrAllocStateStatList(nSkillLvl, pUnit, pSkillsTxt->passivestate);
+    if (!pStatList || Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0) == nSkillLvl) {
       return;
     }
 
@@ -2850,7 +2850,7 @@ void __stdcall SKILLS_UpdatePassiveSkillStats(D2UnitStrc * pUnit, eD2Skills eSki
 }
 
 // 1.14d mac: 00186712
-void __stdcall SKILLS_UpdateAllPassiveSkills(D2UnitStrc * pUnit) {
+void __stdcall UpdateAllPassiveSkills(D2UnitStrc * pUnit) {
     int nCount = ITEMS::Items::sgptDataTable->nPassiveSkillsCount;
     for (int i = 0; i < nCount; i++) {
       short nSkillId = i < 0 || i >= ITEMS::Items::sgptDataTable->nPassiveSkillsCount ? -1 : ITEMS::Items::sgptDataTable->pPassiveSkillsPerClassStrc[i].nSkillId;
@@ -2858,8 +2858,8 @@ void __stdcall SKILLS_UpdateAllPassiveSkills(D2UnitStrc * pUnit) {
       D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
       if (pSkillsTxt) {
         short nPassiveState = pSkillsTxt->passivestate;
-        if (nPassiveState > 0 && SKILLS_GetSkillByEnum(pUnit, eSkill) && DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, nPassiveState)) {
-          SKILLS_UpdatePassiveSkillStats(pUnit, eSkill);
+        if (nPassiveState > 0 && GetSkillByEnum(pUnit, eSkill) && DATATBLS::ItemStats::StatsGetState(pUnit, nPassiveState)) {
+          UpdatePassiveSkillStats(pUnit, eSkill);
         }
       }
     }
@@ -2868,7 +2868,7 @@ void __stdcall SKILLS_UpdateAllPassiveSkills(D2UnitStrc * pUnit) {
 // Removes a permanent skill entry from pUnit's skill list. Clears the associated passive state if any, deselects the skill from left/right/current slots if it was active, and either decrements the skill's level (when decrement flag is set and level remains >= 1) or fully unlinks and frees the D2SkillStrc node. Finishes by updating passive skill stats.
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 00186d4c
-static void __stdcall SKILLS_RemoveSkill(D2UnitStrc * pUnitStrc, eD2Skills eSkill, BOOL bDecrementLevel) {
+static void __stdcall sRemoveSkill(D2UnitStrc * pUnitStrc, eD2Skills eSkill, BOOL bDecrementLevel) {
     if (!pUnitStrc) {
       return;
     }
@@ -2883,7 +2883,7 @@ static void __stdcall SKILLS_RemoveSkill(D2UnitStrc * pUnitStrc, eD2Skills eSkil
       return;
     }
 
-    eD2States ePassiveState = TXT_Skills_GetPassiveState(eSkill);
+    eD2States ePassiveState = SkillsGetPassiveState(eSkill);
     if (ePassiveState != STATE_none) {
       DATATBLS::ItemStats::SetState(pUnitStrc, ePassiveState, 0);
     }
@@ -2910,7 +2910,7 @@ static void __stdcall SKILLS_RemoveSkill(D2UnitStrc * pUnitStrc, eD2Skills eSkil
       pSlotSkill = pSkillToRemove;
       pSkillToRemove = *ppDVar1;
       if (!*ppDVar1) {
-        SKILLS_UpdatePassiveSkillStats(pUnitStrc, eSkill);
+        UpdatePassiveSkillStats(pUnitStrc, eSkill);
         return;
       }
     }
@@ -2925,12 +2925,12 @@ static void __stdcall SKILLS_RemoveSkill(D2UnitStrc * pUnitStrc, eD2Skills eSkil
       D2_FREE_POOL_AT(pUnitStrc->pMemory, pSkillToRemove, ".\\SKILLS\\Skills.cpp", 0x4ac);
     }
 
-    SKILLS_UpdatePassiveSkillStats(pUnitStrc, eSkill);
+    UpdatePassiveSkillStats(pUnitStrc, eSkill);
 }
 
 // 1.14d mac: 00186d2f
-void __stdcall SKILL_RemoveSkillCallback(D2UnitStrc * pUnit, eD2Skills eSkill, char * szSourceFile, int32_t nLine) {
-    SKILLS_RemoveSkill(pUnit, eSkill, 1);
+void __stdcall RemoveSkillCallback(D2UnitStrc * pUnit, eD2Skills eSkill, char * szSourceFile, int32_t nLine) {
+    sRemoveSkill(pUnit, eSkill, 1);
 }
 
 // Grants a skill to a unit. If the unit already owns the skill (pRecord match, nOwnerGUID==-1), increments its level up to the txt-defined max (uncapped for monsters) and refreshes passive stats. Otherwise allocates a new D2SkillStrc from the unit's skill memory pool, sets anim mode (monster vs. player; special-case Druid Left-Hand Swing = 0x10), level=1, and appends it to the skill list. Activates any passive state from the skill txt record.
@@ -2949,7 +2949,7 @@ D2SkillStrc * __stdcall AllocSkill(D2UnitStrc * pUnit, eD2Skills eSkill) {
       return nullptr;
     }
 
-    eD2States ePassiveState = TXT_Skills_GetPassiveState(eSkill);
+    eD2States ePassiveState = SkillsGetPassiveState(eSkill);
     if (ePassiveState != STATE_none) {
       DATATBLS::ItemStats::SetState(pUnit, ePassiveState, 1);
     }
@@ -2991,17 +2991,17 @@ D2SkillStrc * __stdcall AllocSkill(D2UnitStrc * pUnit, eD2Skills eSkill) {
         pSkillsList->pFirstSkill = pNewSkill;
       }
 
-      SKILLS_UpdatePassiveSkillStats(pUnit, eSkill);
+      UpdatePassiveSkillStats(pUnit, eSkill);
       return pNewSkill;
     }
 
     nCurrentLevel = pSkill->nLevel;
-    nMaxLevel = SKILL_GetMaxLevelForSkill(eSkill);
+    nMaxLevel = GetMaxLevelForSkill(eSkill);
     if (nCurrentLevel < nMaxLevel || UnitGetType(pUnit) == UNIT_MONSTER) {
       pSkill->nLevel = nCurrentLevel + 1;
     }
 
-    SKILLS_UpdatePassiveSkillStats(pUnit, eSkill);
+    UpdatePassiveSkillStats(pUnit, eSkill);
     return pSkill;
 }
 
@@ -3010,7 +3010,7 @@ D2_INLINE void __stdcall AddSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t 
     D2SkillStrc* pSkill;
     if (!nSkillLevel) {
       if (bRemoveAtZero) {
-        SKILLS_RemoveSkill(pUnit, eSkill, 0);
+        sRemoveSkill(pUnit, eSkill, 0);
       } else {
         pSkill = GetSkillByIdAndOwner(pUnit, eSkill, -1);
         if (!pSkill) {
@@ -3033,13 +3033,13 @@ D2_INLINE void __stdcall AddSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t 
       }
     }
 
-    SKILLS_UpdatePassiveSkillStats(pUnit, eSkill);
+    UpdatePassiveSkillStats(pUnit, eSkill);
 }
 
 // Adds or removes an item-granted skill on a player unit's skill list, keyed by (nOwnerGUID, skill record). bRemove!=0: deselects the skill if it is the current left/right/active skill, then unlinks and frees the matching D2SkillStrc node from the player's skill list. bRemove==0: if a matching item-skill node already exists it just updates its level/charges; otherwise allocates a new 0x40-byte D2SkillStrc, sets its anim-derived mode (defaults 10), level, charges, bItemSkill=1, owner GUID, and appends it to the list. No-op for non-player units, level<1, or out-of-range eSkill.
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 0018702b
-void __stdcall SKILLS_AddOrRemoveItemSkill(D2UnitStrc * pUnit, int32_t nOwnerGUID, eD2Skills eSkill, int32_t nLevel, int32_t nCharges, int32_t bRemove) {
+void __stdcall AddOrRemoveItemSkill(D2UnitStrc * pUnit, int32_t nOwnerGUID, eD2Skills eSkill, int32_t nLevel, int32_t nCharges, int32_t bRemove) {
     if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER) {
       return;
     }
@@ -3149,12 +3149,12 @@ void __stdcall SKILLS_AddOrRemoveItemSkill(D2UnitStrc * pUnit, int32_t nOwnerGUI
     }
 }
 
-void __stdcall thunk_SKILLS_AddOrRemoveItemSkill(D2UnitStrc * pUnit, int32_t nOwnerGUID, int32_t eSkill, int32_t nLevel, int32_t nCharges, int32_t bRemove) {
-    SKILLS_AddOrRemoveItemSkill(pUnit, nOwnerGUID, eSkill, nLevel, nCharges, bRemove);
+void __stdcall AddOrRemoveItemSkillThunk(D2UnitStrc * pUnit, int32_t nOwnerGUID, int32_t eSkill, int32_t nLevel, int32_t nCharges, int32_t bRemove) {
+    AddOrRemoveItemSkill(pUnit, nOwnerGUID, eSkill, nLevel, nCharges, bRemove);
 }
 
 // Returns nonzero if pUnit has sufficient mana (or HP under Blood Mana state) to cast pSkillStrc. Computes effective skill level, applies lvlmana+mana formula with manashift, checks STATE_blood_mana; special-cases charged skills (nCharges) and Berserk (stat cost flag 0x200 bit 3). Returns 0 or 1.
-static BOOL SKILLS_HasEnoughManaForSkill(D2UnitStrc * pUnitStrc, D2SkillStrc * pSkillStrc) {
+static BOOL sHasEnoughManaForSkill(D2UnitStrc * pUnitStrc, D2SkillStrc * pSkillStrc) {
     int32_t nClampedLevel;
     int nEffectiveLevel;
     int nLevel;
@@ -3171,12 +3171,12 @@ static BOOL SKILLS_HasEnoughManaForSkill(D2UnitStrc * pUnitStrc, D2SkillStrc * p
     pSkillTxt = pSkillStrc->pRecord;
     if (pUnitStrc) {
       nEffectiveLevel = pSkillStrc->nLevel;
-      nEffectiveLevel += SKILL_GetLevelBonus(pSkillStrc, pUnitStrc);
+      nEffectiveLevel += sGetLevelBonus(pSkillStrc, pUnitStrc);
       nEffectiveLevel = nEffectiveLevel <= 0 ? 0 : nEffectiveLevel;
-      if (nEffectiveLevel < DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0)) {
+      if (nEffectiveLevel < DATATBLS::DataTbls::ExperienceGetMaxLevel(0)) {
         nLevel = nEffectiveLevel;
       } else {
-        nLevel = DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0);
+        nLevel = DATATBLS::DataTbls::ExperienceGetMaxLevel(0);
       }
     } else {
       nLevel = 0;
@@ -3192,18 +3192,18 @@ static BOOL SKILLS_HasEnoughManaForSkill(D2UnitStrc * pUnitStrc, D2SkillStrc * p
     }
 
     nManaCost = pSkillTxt->lvlmana * nClampedLevel + (int)pSkillTxt->mana << D2_SHIFT_COUNT(pSkillTxt->manashift);
-    if (DATATBLS::ItemStats::UNIT_GetUnitState(pUnitStrc, STATE_blood_mana)) {
-      return (uint32_t)(Stats::StatsEx::STATSEX_GetCurrentStat(pUnitStrc, UNITSTAT_hitpoints, 0) >= nManaCost);
+    if (DATATBLS::ItemStats::StatsGetState(pUnitStrc, STATE_blood_mana)) {
+      return (uint32_t)(Stats::StatsEx::StatsGetCurrentStat(pUnitStrc, UNITSTAT_hitpoints, 0) >= nManaCost);
     }
-    if (pSkillTxt->srvdofunc == 0x74 && DATATBLS::ItemStats::UNITS_IsShapeshifted(pUnitStrc)) {
+    if (pSkillTxt->srvdofunc == 0x74 && DATATBLS::ItemStats::UnitsIsShapeshifted(pUnitStrc)) {
       return 1;
     }
 
-    return (uint32_t)(Stats::StatsEx::STATSEX_GetCurrentStat(pUnitStrc, UNITSTAT_mana, 0) >= nManaCost);
+    return (uint32_t)(Stats::StatsEx::StatsGetCurrentStat(pUnitStrc, UNITSTAT_mana, 0) >= nManaCost);
 }
 
-// Checks whether the unit satisfies a skill's weapon/ammo requirement before the skill can be used. If the skill record has flag 0x10 set it instead checks the skill's nQuantity (charge/ammo count > 0). Otherwise it branches on the skill record's weapon-requirement code: 2 and 4 require an equipped throwable weapon (or its item_throwable stat) in main/alt hand via INVENTORY_GetEquippedWeaponInfo + SKILLS_GetWeaponByHand; 5 requires a melee weapon of ITEMTYPE_Weapon and dual-wield capability. Any other code returns 1 (no requirement). Returns nonzero if the requirement is met, 0 otherwise.
-static uint32_t SKILLS_HasRequiredWeaponOrQuantity(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
+// Checks whether the unit satisfies a skill's weapon/ammo requirement before the skill can be used. If the skill record has flag 0x10 set it instead checks the skill's nQuantity (charge/ammo count > 0). Otherwise it branches on the skill record's weapon-requirement code: 2 and 4 require an equipped throwable weapon (or its item_throwable stat) in main/alt hand via GetEquippedWeaponInfo + sGetWeaponByHand; 5 requires a melee weapon of ITEMTYPE_Weapon and dual-wield capability. Any other code returns 1 (no requirement). Returns nonzero if the requirement is met, 0 otherwise.
+static uint32_t HasRequiredWeaponOrQuantity(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     D2UnitStrc* pWeapon;
     int32_t nWeaponSlot;
     int nHandedness;
@@ -3230,21 +3230,21 @@ static uint32_t SKILLS_HasRequiredWeaponOrQuantity(D2UnitStrc * pUnit, D2SkillSt
         }
 
         if (Units::CanDualWield(pUnit)) {
-          if (INVENTORY::Inventory::INVENTORY_GetEquippedWeaponInfo(pInventory, &pWeapon, &nWeaponSlot, &nHandedness)) {
+          if (INVENTORY::Inventory::GetEquippedWeaponInfo(pInventory, &pWeapon, &nWeaponSlot, &nHandedness)) {
             if (!nHandedness) {
-              pWeapon = SKILLS_GetWeaponByHand(nWeaponSlot, pInventory);
+              pWeapon = sGetWeaponByHand(nWeaponSlot, pInventory);
             }
             if (pWeapon) {
-              bRequirementMet = ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pWeapon);
+              bRequirementMet = ITEMS::Items::GetTxtItemTypesThrowable(pWeapon);
               if (!bRequirementMet) {
-                bRequirementMet = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pWeapon, UNITSTAT_item_throwable, 0);
+                bRequirementMet = Stats::StatsEx::UnitGetStatValueUnchecked(pWeapon, UNITSTAT_item_throwable, 0);
               }
             }
           }
-        } else if (INVENTORY::Inventory::INVENTORY_GetEquippedWeaponInfo(pInventory, &pWeapon, &nWeaponSlot, &nHandedness) && nHandedness) {
-          bRequirementMet = ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pWeapon);
+        } else if (INVENTORY::Inventory::GetEquippedWeaponInfo(pInventory, &pWeapon, &nWeaponSlot, &nHandedness) && nHandedness) {
+          bRequirementMet = ITEMS::Items::GetTxtItemTypesThrowable(pWeapon);
           if (!bRequirementMet) {
-            bRequirementMet = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pWeapon, UNITSTAT_item_throwable, 0);
+            bRequirementMet = Stats::StatsEx::UnitGetStatValueUnchecked(pWeapon, UNITSTAT_item_throwable, 0);
           }
         }
         return bRequirementMet;
@@ -3254,19 +3254,19 @@ static uint32_t SKILLS_HasRequiredWeaponOrQuantity(D2UnitStrc * pUnit, D2SkillSt
           return 0;
         }
 
-        if (INVENTORY::Inventory::INVENTORY_GetEquippedWeaponInfo(pInventory, &pWeapon, &nWeaponSlot, &nHandedness)) {
+        if (INVENTORY::Inventory::GetEquippedWeaponInfo(pInventory, &pWeapon, &nWeaponSlot, &nHandedness)) {
           if (nHandedness) {
-            D2UnitStrc* pAltWeapon = SKILLS_GetWeaponByHand(nWeaponSlot, pInventory);
+            D2UnitStrc* pAltWeapon = sGetWeaponByHand(nWeaponSlot, pInventory);
             if (pAltWeapon) {
-              bRequirementMet = ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pAltWeapon);
+              bRequirementMet = ITEMS::Items::GetTxtItemTypesThrowable(pAltWeapon);
               if (!bRequirementMet) {
-                bRequirementMet = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pAltWeapon, UNITSTAT_item_throwable, 0);
+                bRequirementMet = Stats::StatsEx::UnitGetStatValueUnchecked(pAltWeapon, UNITSTAT_item_throwable, 0);
               }
             }
           } else {
-            bRequirementMet = ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pWeapon);
+            bRequirementMet = ITEMS::Items::GetTxtItemTypesThrowable(pWeapon);
             if (!bRequirementMet) {
-              bRequirementMet = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pWeapon, UNITSTAT_item_throwable, 0);
+              bRequirementMet = Stats::StatsEx::UnitGetStatValueUnchecked(pWeapon, UNITSTAT_item_throwable, 0);
             }
           }
         }
@@ -3280,14 +3280,14 @@ static uint32_t SKILLS_HasRequiredWeaponOrQuantity(D2UnitStrc * pUnit, D2SkillSt
         }
 
         bRequirementMet = 0;
-        if (INVENTORY::Inventory::INVENTORY_GetEquippedWeaponInfo(pInventory, &pWeapon, &nWeaponSlot, &nHandedness)) {
+        if (INVENTORY::Inventory::GetEquippedWeaponInfo(pInventory, &pWeapon, &nWeaponSlot, &nHandedness)) {
           if (nHandedness) {
-            D2UnitStrc* pAltWeapon = SKILLS_GetWeaponByHand(nWeaponSlot, pInventory);
+            D2UnitStrc* pAltWeapon = sGetWeaponByHand(nWeaponSlot, pInventory);
             if (pAltWeapon) {
-              bRequirementMet = ITEMS::Items::ITEMS_IsA(pAltWeapon, ITEMTYPE_Weapon);
+              bRequirementMet = ITEMS::Items::ITEMSIsA(pAltWeapon, ITEMTYPE_Weapon);
             }
           } else {
-            bRequirementMet = ITEMS::Items::ITEMS_IsA(pWeapon, ITEMTYPE_Weapon);
+            bRequirementMet = ITEMS::Items::ITEMSIsA(pWeapon, ITEMTYPE_Weapon);
           }
         }
         return bRequirementMet;
@@ -3297,7 +3297,7 @@ static uint32_t SKILLS_HasRequiredWeaponOrQuantity(D2UnitStrc * pUnit, D2SkillSt
 }
 
 // NOTE: Callee-saved register params inferred (medium confidence): pSkillStrc (EBX): D2SkillStrc*
-static uint32_t SKILLS_CheckItemChargesRemaining(D2UnitStrc * pUnit, D2SkillStrc * pSkillStrc) {
+static uint32_t sCheckItemChargesRemaining(D2UnitStrc * pUnit, D2SkillStrc * pSkillStrc) {
     if (!pUnit || !pSkillStrc) {
       return 0;
     }
@@ -3312,22 +3312,22 @@ static uint32_t SKILLS_CheckItemChargesRemaining(D2UnitStrc * pUnit, D2SkillStrc
 
     int nSkillId = pSkillStrc->pRecord->skill;
     int nSkillLayer = (D2Common::Skills::GetSkillLevel(pUnit, pSkillStrc, 0) & 0x3f) + (nSkillId << 6);
-    for (D2UnitStrc* pItem = INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory); pItem; pItem = INVENTORY::Inventory::INVENTORY_GetNextItem(pItem)) {
+    for (D2UnitStrc* pItem = INVENTORY::Inventory::GetFirstItem(pInventory); pItem; pItem = INVENTORY::Inventory::GetNextItem(pItem)) {
       D2UnitStrc* pCarriedItem = INVENTORY::Inventory::GetCarriedItem(pItem);
       if (pCarriedItem && UnitGetId(pCarriedItem) == pSkillStrc->nOwnerGUID) {
-        return (int)(Stats::StatsEx::STATSEX_GetCurrentStat(pCarriedItem, UNITSTAT_item_charged_skill, nSkillLayer) & 0xff) > 0;
+        return (int)(Stats::StatsEx::StatsGetCurrentStat(pCarriedItem, UNITSTAT_item_charged_skill, nSkillLayer) & 0xff) > 0;
       }
     }
 
     return 1;
 }
 
-static uint32_t __stdcall SKILL_IsDelayExpired(D2SkillStrc * pSkill, D2UnitStrc * pUnit) {
+static uint32_t __stdcall sIsDelayExpired(D2SkillStrc * pSkill, D2UnitStrc * pUnit) {
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_PLAYER) {
       return 1;
     }
 
-    if (!DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_skilldelay)) {
+    if (!DATATBLS::ItemStats::StatsGetState(pUnit, STATE_skilldelay)) {
       return 1;
     }
 
@@ -3341,9 +3341,9 @@ static uint32_t __stdcall SKILL_IsDelayExpired(D2SkillStrc * pSkill, D2UnitStrc 
     return D2GetSkillCalc(pUnit, pSkillTxt->delay, nSkillId, nSkillLevel) <= 0;
 }
 
-// Validates whether pUnit can currently activate pSkill. Returns an error code: 0=ok/can use (via SKILL_IsDelayExpired returning non-zero producing 8), 1=not enough mana or start-mana check failed, 2=no item charges or missing required weapon/quantity, 3=skill record missing or flag2 bit2 clear (not usable), 4=restriction check failed, 5=skill flag bit4 set, 6=skill flag bit5 set, 7=skill level zero. Halts with an internal error if pSkill is null.
+// Validates whether pUnit can currently activate pSkill. Returns an error code: 0=ok/can use (via sIsDelayExpired returning non-zero producing 8), 1=not enough mana or start-mana check failed, 2=no item charges or missing required weapon/quantity, 3=skill record missing or flag2 bit2 clear (not usable), 4=restriction check failed, 5=skill flag bit4 set, 6=skill flag bit5 set, 7=skill level zero. Halts with an internal error if pSkill is null.
 // 1.14d mac: 001873c9
-int32_t __stdcall SKILLS_CanUseSkill(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
+int32_t __stdcall CanUseSkill(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     if (!pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e9);
       exit(-1);
@@ -3365,39 +3365,39 @@ int32_t __stdcall SKILLS_CanUseSkill(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
       return 5;
     }
 
-    uint32_t bCheckResult = SKILLS_HasRequiredWeaponOrQuantity(pUnit, pSkill);
-    BOOL bCheckPassed = bCheckResult ? SKILLS_CheckWeaponRequirements(pUnit, pSkill) : 0;
+    uint32_t bCheckResult = HasRequiredWeaponOrQuantity(pUnit, pSkill);
+    BOOL bCheckPassed = bCheckResult ? sCheckWeaponRequirements(pUnit, pSkill) : 0;
     if (!bCheckPassed) {
       return 2;
     }
 
-    bCheckPassed = SKILLS_HasEnoughManaForSkill(pUnit, pSkill);
+    bCheckPassed = sHasEnoughManaForSkill(pUnit, pSkill);
     if (!bCheckPassed) {
       return 1;
     }
 
-    int iVar1 = SKILLS_CheckRestriction(pUnit, pSkill);
+    int iVar1 = sCheckRestriction(pUnit, pSkill);
     if (!iVar1) {
       return 4;
     }
 
-    bCheckPassed = SKILLS_CheckStartMana(pUnit, pSkill);
+    bCheckPassed = sCheckStartMana(pUnit, pSkill);
     if (!bCheckPassed) {
       return 1;
     }
 
-    uint32_t bCheckFlag = SKILLS_CheckItemChargesRemaining(pUnit, pSkill);
+    uint32_t bCheckFlag = sCheckItemChargesRemaining(pUnit, pSkill);
     if (!bCheckFlag) {
       return 2;
     }
 
-    bCheckFlag = SKILL_IsDelayExpired(pSkill, pUnit);
+    bCheckFlag = sIsDelayExpired(pSkill, pUnit);
     return bCheckFlag ? 0 : 8;
 }
 
-// Sets the nLevelBonus field on a unit's skill entry for item-granted skill bonuses (nOwnerGUID == -1). If the skill doesn't exist yet and the bonus is positive, allocates it via AllocSkill and initialises its level to 0. Ignores non-item-owned skills (nOwnerGUID != -1). Calls SKILLS_UpdatePassiveSkillStats after any change to propagate passive stat recalculations.
+// Sets the nLevelBonus field on a unit's skill entry for item-granted skill bonuses (nOwnerGUID == -1). If the skill doesn't exist yet and the bonus is positive, allocates it via AllocSkill and initialises its level to 0. Ignores non-item-owned skills (nOwnerGUID != -1). Calls UpdatePassiveSkillStats after any change to propagate passive stat recalculations.
 // 1.14d mac: 00187ce7
-void __stdcall SKILLS_SetSkillLevelBonus(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nLevelBonus) {
+void __stdcall SetSkillLevelBonus(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nLevelBonus) {
     if (!pUnit) {
       return;
     }
@@ -3419,13 +3419,13 @@ void __stdcall SKILLS_SetSkillLevelBonus(D2UnitStrc * pUnit, eD2Skills eSkill, i
 
     if (pFoundSkill->nOwnerGUID == -1) {
       pFoundSkill->nLevelBonus = nLevelBonus;
-      SKILLS_UpdatePassiveSkillStats(pUnit, eSkill);
+      UpdatePassiveSkillStats(pUnit, eSkill);
     }
 }
 
 // Adjusts the +skill-level bonus (nLevelBonus) for the given skill on a unit's innate skill list (owner GUID -1). Searches the unit's skill list for the matching skill; if absent and nDelta>0, allocates it (initializing nLevel to 0 and updating passive stats). Adds nDelta to nLevelBonus, clamping the result to a floor of 0. No-op for negative delta when the skill isn't present.
 // 1.14d mac: 00187d68
-void __stdcall SKILL_AdjustSkillLevelBonus(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nDelta) {
+void __stdcall AdjustSkillLevelBonus(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nDelta) {
     D2SkillStrc* pFoundSkill = GetSkillByIdAndOwnerInline(pUnit, eSkill, -1);
     if (!pFoundSkill) {
       if (nDelta <= 0) {
@@ -3450,7 +3450,7 @@ void __stdcall SKILL_AdjustSkillLevelBonus(D2UnitStrc * pUnit, eD2Skills eSkill,
 
 // Calculates the minimum damage for a skill at a given level. For kick skills (skills.txt Kick flag, D2SkillsTxt byte +5 mask 0x2), derives base from STR+DEX-20 (player) or level×3 (non-player), floored at 1, returned as /4 shifted left 8. For other skills, optionally sources weapon min-damage (SrcDam scaled by percentage) using two-handed detection; adds MinDam txt value plus level-breakpoint bonus (MinLevDam). If DmgSymPerCalc is set, adds a skill-calc percentage bonus. Returns the result shifted left by HitShift bits.
 // 1.14d mac: 001885c4
-int32_t __stdcall SKILL_CalcMinDamage(D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t bUseWeaponDamage) {
+int32_t __stdcall CalcMinDamage(D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t bUseWeaponDamage) {
     D2SkillsTxt* pSkillTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillTxt) {
       return 1;
@@ -3459,9 +3459,9 @@ int32_t __stdcall SKILL_CalcMinDamage(D2UnitStrc * pUnit, int32_t nSkillId, int3
     if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
       int32_t nDamage;
       if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
-        nDamage = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0) + Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0) - 20;
+        nDamage = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_dexterity, 0) + Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) - 20;
       } else {
-        nDamage = 3 * Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+        nDamage = 3 * Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
       }
 
       if (nDamage < 1) {
@@ -3476,18 +3476,18 @@ int32_t __stdcall SKILL_CalcMinDamage(D2UnitStrc * pUnit, int32_t nSkillId, int3
       D2UnitStrc* pWeapon = Units::GetWeaponBySkill(pUnit, 0);
       int32_t nWeaponDamage;
       if (pWeapon) {
-        if (INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pUnit->pInventory) == 2) {
-          nWeaponDamage = Stats::StatsEx::STATLIST_GetMinDamageFromUnit(pWeapon, 1);
+        if (INVENTORY::Inventory::GetWeaponHandedness(pUnit, pUnit->pInventory) == 2) {
+          nWeaponDamage = Stats::StatsEx::GetMinDamageFromUnit(pWeapon, 1);
         } else {
-          nWeaponDamage = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
+          nWeaponDamage = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
         }
       } else {
-        nWeaponDamage = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
+        nWeaponDamage = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
       }
       nDamage = nWeaponDamage * pSkillTxt->SrcDam / 128;
     }
 
-    nDamage += pSkillTxt->MinDam + SKILLS_GetValueByLevelBreakpoints(nSkillLevel, pSkillTxt->MinLevDam);
+    nDamage += pSkillTxt->MinDam + GetValueByLevelBreakpoints(nSkillLevel, pSkillTxt->MinLevDam);
 
     if (pSkillTxt->DmgSymPerCalc != -1) {
       int32_t nBonus = D2GetSkillCalc(pUnit, pSkillTxt->DmgSymPerCalc, nSkillId, nSkillLevel);
@@ -3499,9 +3499,9 @@ int32_t __stdcall SKILL_CalcMinDamage(D2UnitStrc * pUnit, int32_t nSkillId, int3
     return nDamage << D2_SHIFT_COUNT(pSkillTxt->HitShift);
 }
 
-// Calculates the maximum damage for a skill at a given level. For kick skills (skills.txt Kick flag, D2SkillsTxt byte +5 mask 0x2), delegates to SKILLS_CalculateBaseDamageFromStats: STR+DEX-20 (player) or level×3, floored at 1, /3 shifted left 8. Otherwise, optionally scales weapon max damage by SrcDam (handling two-handed weapons), adds MaxLev breakpoint bonus and MaxDam base, optionally applies DmgSymPerCalc formula percent modifier, and finally left-shifts by HitShift. bUseWeaponDamage controls whether weapon damage contributes.
+// Calculates the maximum damage for a skill at a given level. For kick skills (skills.txt Kick flag, D2SkillsTxt byte +5 mask 0x2), delegates to sCalcBaseDamageFromStats: STR+DEX-20 (player) or level×3, floored at 1, /3 shifted left 8. Otherwise, optionally scales weapon max damage by SrcDam (handling two-handed weapons), adds MaxLev breakpoint bonus and MaxDam base, optionally applies DmgSymPerCalc formula percent modifier, and finally left-shifts by HitShift. bUseWeaponDamage controls whether weapon damage contributes.
 // 1.14d mac: 0018887b
-int32_t __stdcall SKILL_CalcMaxDamage(D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t bUseWeaponDamage) {
+int32_t __stdcall CalcMaxDamage(D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t bUseWeaponDamage) {
     D2SkillsTxt* pSkillTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillTxt) {
       return 2;
@@ -3509,25 +3509,25 @@ int32_t __stdcall SKILL_CalcMaxDamage(D2UnitStrc * pUnit, int32_t nSkillId, int3
 
     int32_t nDamage = 0;
     if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
-      return SKILLS_CalculateBaseDamageFromStats(0, pUnit);
+      return sCalcBaseDamageFromStats(0, pUnit);
     }
 
     if (pSkillTxt->SrcDam && bUseWeaponDamage) {
       D2UnitStrc* pWeapon = Units::GetWeaponBySkill(pUnit, 0);
       int32_t nWeaponDamage = 0;
       if (pWeapon) {
-        if (INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pUnit->pInventory) == 2) {
-          nWeaponDamage = Stats::StatsEx::STATLIST_GetMaxDamageFromUnit(pWeapon, 24);
+        if (INVENTORY::Inventory::GetWeaponHandedness(pUnit, pUnit->pInventory) == 2) {
+          nWeaponDamage = Stats::StatsEx::GetMaxDamageFromUnit(pWeapon, 24);
         } else {
-          nWeaponDamage = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
+          nWeaponDamage = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
         }
       } else {
-        nWeaponDamage = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
+        nWeaponDamage = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
       }
       nDamage = nWeaponDamage * pSkillTxt->SrcDam / 128;
     }
 
-    nDamage += pSkillTxt->MaxDam + SKILLS_GetValueByLevelBreakpoints(nSkillLevel, pSkillTxt->MaxLevDam);
+    nDamage += pSkillTxt->MaxDam + GetValueByLevelBreakpoints(nSkillLevel, pSkillTxt->MaxLevDam);
 
     if (pSkillTxt->DmgSymPerCalc != -1) {
       int32_t nBonus = D2GetSkillCalc(pUnit, pSkillTxt->DmgSymPerCalc, nSkillId, nSkillLevel);
@@ -3541,7 +3541,7 @@ int32_t __stdcall SKILL_CalcMaxDamage(D2UnitStrc * pUnit, int32_t nSkillId, int3
 
 // Evaluates a passive skill's elemental calc value for a specific element type (0=min fire/0x156, 1=min cold/0x157, 2=min lightning/0x158). Searches the skill's passivestat array for the matching stat ID, then calls D2GetSkillCalc on the corresponding passivecalc slot. Returns 0 if the skill/level is invalid or the element type is not found in passivestat.
 // 1.14d mac: 00185f71
-uint32_t __stdcall SKILL_GetPassiveElementCalc(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nElementType) {
+uint32_t __stdcall GetPassiveElementCalc(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nElementType) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
@@ -3585,7 +3585,7 @@ uint32_t __stdcall SKILL_GetPassiveElementCalc(D2UnitStrc * pUnit, eD2Skills eSk
 
 // Initialises a unit's skill list with class default skills if not already populated. Checks whether the base Attack skill (skill 0, nOwnerGUID -1) is present; if not, allocates it plus all class-specific skills from CharStats.txt (up to 10 entries). Also ensures left and right skill slots are assigned, defaulting to Attack (left) and skill 0 (right) if unset.
 // 1.14d mac: 0018683d
-void __stdcall STRUCT_FillSkillsList(D2UnitStrc * pUnit) {
+void __stdcall FillSkillsList(D2UnitStrc * pUnit) {
     D2SkillStrc* pSkill;
     if (pUnit->pSkillsList) {
       for (pSkill = pUnit->pSkillsList->pFirstSkill; pSkill; pSkill = pSkill->pNext) {
@@ -3635,7 +3635,7 @@ void __stdcall STRUCT_FillSkillsList(D2UnitStrc * pUnit) {
 }
 
 static void * keep_006437e0 = (0 ? (SKILLS_FindSkillByIdAndOwner(*(D2UnitStrc * *)0, *(eD2Skills *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00645160 = (0 ? (SKILLS_GetAnimModeIndex(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_006454c0 = (0 ? (SKILLS_CheckMonsterCorpseSelectable(*(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00645160 = (0 ? (sGetAnimModeIndex(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_006454c0 = (0 ? (sCheckMonsterCorpseSelectable(*(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }} // namespace D2Common::Skills

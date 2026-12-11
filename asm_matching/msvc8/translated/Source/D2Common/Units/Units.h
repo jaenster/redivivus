@@ -62,11 +62,11 @@ int32_t __stdcall GetScreenY(struct D2UnitStrc * pUnit);
 // NOTE: Return type changed void→short int (1 callers, MEDIUM confidence)
 void __stdcall GetCoords(struct D2UnitStrc * pUnit, POINT * pPoint);
 void __stdcall GetScreenCoords(struct D2UnitStrc * pUnit, POINT * pPoint);
-// Returns nothing: every exit leaves AddCollision_Vector's or GetUnitSizeY's EAX, and none of the 17 call sites reads it.
+// Returns nothing: every exit leaves AddCollisionVector's or GetUnitSizeY's EAX, and none of the 17 call sites reads it.
 void __stdcall BlockCollisionPath(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
-void __stdcall InitializeStaticPath(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
+void __stdcall InitStaticPath(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
 // @blizzard UnitGetRoom
-struct D2RoomStrc * __stdcall UNITS_GetRoom(struct D2UnitStrc * pUnit);
+struct D2RoomStrc * __stdcall UnitGetRoom(struct D2UnitStrc * pUnit);
 void __stdcall SetTargetUnitForDynamicUnit(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
 void __stdcall GetRunAndWalkVelocityForPlayer(struct D2UnitStrc * nUnused, int32_t ePlayerClassId, int * pWalkVelocity, int * pRunVelocity);
 void __stdcall SetAnimData(struct D2UnitStrc * pUnit, int32_t nUnitType, int32_t nClassId, int32_t nMode);
@@ -74,10 +74,10 @@ uint32_t __stdcall NeedsRoomUpdate(struct D2UnitStrc * pUnit);
 void __stdcall SetCurrentRoomInvalid(struct D2UnitStrc * pUnit, int32_t bInvalid);
 void __stdcall RefreshInventory(struct D2UnitStrc * pUnit, BOOL bHasInventory);
 // Returns the eInventoryPage for a given unit and page index. For players, maps nInvPage (1-4) to trade/transmog/bank pages, or performs a class-specific lookup. For monsters, always returns INVPAGE_Monster. For objects, recognises Guild Vault (0x152) and Trophy Case (0x153). Returns INVPAGE_None on mismatch or null input (halts on null). RETURN WIDTH: every exit writes the whole of EAX (MOV EAX,imm32 / LEA EAX,[EAX*4+8] / MOV EAX,[ECX*8+0x744548]) and InitializeiInventoryPages takes it with MOV ESI,EAX - no MOVZX anywhere.
-int32_t __stdcall UNITS_GetInventoryRecordId(struct D2UnitStrc * pUnit, uint8_t nInvPage, BOOL bLoD);
+int32_t __stdcall GetInventoryRecordId(struct D2UnitStrc * pUnit, uint8_t nInvPage, BOOL bLoD);
 struct D2LightMapStrc * __stdcall GetLightMap(struct D2UnitStrc * pUnit);
 int32_t __stdcall GetAnimOrSeqMode(struct D2UnitStrc * pUnit);
-void __stdcall InitializeSequence(struct D2UnitStrc * pUnit);
+void __stdcall InitSequence(struct D2UnitStrc * pUnit);
 void __stdcall SetSequenceFrame(struct D2UnitStrc * pUnit, int32_t nSequenceFrame);
 void __stdcall UpdateFrame(struct D2UnitStrc * pUnit);
 void __stdcall SetFrameNonRate(struct D2UnitStrc * pUnit, int32_t nRate, int32_t nFailRate);
@@ -122,13 +122,13 @@ int32_t __stdcall GetBlockRate(struct D2UnitStrc * pUnit, BOOL bExpansion);
 int32_t __stdcall GetMeleeRange(struct D2UnitStrc * pUnit);
 BOOL __stdcall TestCollisionByCoordinates(struct D2UnitStrc * pUnit, int32_t nX, int32_t nY, int32_t eCollisionFlag);
 BOOL __stdcall TestCollisionWithUnit(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, int32_t eCollisionFlag);
-// Tests whether two units collide, temporarily suppressing each unit's own collision contribution if its collision type matches the provided eCollisionFlag. Fetches dynamic-path positions for both units, calls PATH_RemoveUnitCollision on each flagged unit, invokes TestCollision with their sizes, then restores collision via PATH_AddUnitCollision. Returns FALSE if either unit is null or has no room.
+// Tests whether two units collide, temporarily suppressing each unit's own collision contribution if its collision type matches the provided eCollisionFlag. Fetches dynamic-path positions for both units, calls RemoveUnitCollision on each flagged unit, invokes TestCollision with their sizes, then restores collision via AddUnitCollision. Returns FALSE if either unit is null or has no room.
 BOOL __stdcall TestCollisionBetweenInteractingUnits(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, int32_t eCollisionFlag);
 BOOL __stdcall IsInMeleeRange(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, int32_t nAttackerExtendRange);
 // Returns TRUE if the unit is currently in a movement animation mode. For players, checks GetAnimOrSeqMode result: modes 2, 3, or 6. For monsters, checks for Walk or Skill3 mode, plus special-cases base ID 0x6E (Oblivion Knight with Decrepify walk). Returns FALSE for missiles (halts) and all other types.
 BOOL __stdcall IsInMovingMode(struct D2UnitStrc * pUnit);
 BOOL __stdcall IsInMovingModeEx(struct D2UnitStrc * pUnit);
-uint32_t __stdcall UNITS_GetHealingCost(struct D2UnitStrc * nMpDeficit);
+uint32_t __stdcall GetHealingCost(struct D2UnitStrc * nMpDeficit);
 int32_t __stdcall GetInventoryGoldLimit(struct D2UnitStrc * pUnit);
 // @sourcefile .\UNITS\Units.cpp
 void __stdcall InitRightSkill(struct D2UnitStrc * pUnit);
@@ -160,32 +160,32 @@ BOOL __stdcall CanDualWield(struct D2UnitStrc * pUnit);
 BOOL __stdcall IsCorpseUseable(struct D2UnitStrc * pUnit);
 // Returns TRUE if pUnit is close enough to interact with object pObject. pObject must be UNIT_OBJECT or returns FALSE. Returns TRUE immediately if distance is 0. Otherwise compares both units' world positions (static or dynamic path), centering the object by its X/Y size, and tests against a +/-1 or +/-2 tile bounding box depending on whether the object has a positive footprint and on the unit's own X size. Pure geometric range check; no side effects.
 BOOL __stdcall IsObjectInInteractRange(struct D2UnitStrc * pUnit, struct D2UnitStrc * pObject);
-void __stdcall RemoveCollision_Vector(struct D2UnitStrc * pUnit);
+void __stdcall RemoveCollisionVector(struct D2UnitStrc * pUnit);
 // Returns the current facing direction (0–15) for a unit based on its path. For objects/portals uses the static path position; for units with a dynamic path, compares current XY to the next-step waypoint (SP1). If both X and Y match (unit is at its next waypoint), falls back to DynamicPath::UpdateDirection. Otherwise calls GetDirectionToCoords toward the next SP1 position.
-uint8_t __stdcall PATH_GetCurrentDirection(struct D2UnitStrc * pUnit);
+uint8_t __stdcall PathGetCurrentDirection(struct D2UnitStrc * pUnit);
 // Returns the active weapon unit for a dual-wield-capable player, taking the current skill's weapsel field into account. weapsel 1=right hand, 2=skill-flag-driven left/right selection, 3=animation-frame-driven slot, 4=no weapon. Falls back to the default equipped weapon when the unit cannot dual-wield or the skill txt is missing. Returns NULL if no valid non-broken weapon is found.
 struct D2UnitStrc * __stdcall GetWeaponBySkill(struct D2UnitStrc * pUnit, int32_t nParam);
-// Returns the weapon animation-class field used to drive a player unit's attack/cast animation selection. Resolves the unit's effective type/class/anim-mode through SKILLS_GetStateTransformGfx (handling shape-shift transforms). Only meaningful for players in Attack1/Attack2 or (when dual-wield capable) Skill3/Skill4 modes: fetches the relevant weapon via GetWeaponBySkill, reads its weapon anim class (ITEM_GetWeaponAnimClass), and indexes gdwUnitStrucFieldMask by (transformed-class * 7 + animclass) to return the field mask/value. Returns 0 for non-players or other modes. pUnit = the unit being animated.
+// Returns the weapon animation-class field used to drive a player unit's attack/cast animation selection. Resolves the unit's effective type/class/anim-mode through GetStateTransformGfx (handling shape-shift transforms). Only meaningful for players in Attack1/Attack2 or (when dual-wield capable) Skill3/Skill4 modes: fetches the relevant weapon via GetWeaponBySkill, reads its weapon anim class (GetWeaponAnimClass), and indexes gdwUnitStrucFieldMask by (transformed-class * 7 + animclass) to return the field mask/value. Returns 0 for non-players or other modes. pUnit = the unit being animated.
 // @sourcefile .\UNITS\Units.cpp
-uint32_t __stdcall UNITS_GetFrameBonus(struct D2UnitStrc * pUnit);
+uint32_t __stdcall GetFrameBonus(struct D2UnitStrc * pUnit);
 uint32_t __fastcall GetHitClassForPlayerOrMonster(struct D2UnitStrc * pUnit);
 uint32_t __fastcall GetWeaponClass(struct D2UnitStrc * pUnit);
-// Returns the visual component index for an item equipped on a unit. For arm-slot items (L_ARM/R_ARM), checks both arm slots for non-broken items; if both slots are occupied with one-handed weapons and the unit can dual-wield, returns component 6 for the secondary weapon. Falls back to ITEM_GetItemsTxt_bComponent for the default component from ItemsTxt.
+// Returns the visual component index for an item equipped on a unit. For arm-slot items (L_ARM/R_ARM), checks both arm slots for non-broken items; if both slots are occupied with one-handed weapons and the unit can dual-wield, returns component 6 for the secondary weapon. Falls back to GetItemsTxtComponent for the default component from ItemsTxt.
 uint8_t __stdcall GetItemComponent(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem);
 // Advances pUnit's animation by one tick. Clears nActionFrame, then if not in sequence mode: increments nGfxCurrentFrame by nAnimSpeed, wraps on reaching nFrameCount (looping through GetWeaponAnimClass offsets), and scans the AnimData hash table for action-frame markers (values 1-4) crossed during the advance. In sequence mode: advances nSeqFrame by nSeqAnimSpeed with wrap, decrements nFrameCount, calls UpdateSequenceMode and sets UNITFLAG_SQGFXCHANGE if the sequence mode changed.
 void __stdcall AdvanceAnimFrame(struct D2UnitStrc * pUnit);
-// Recomputes a unit's animation speed (nAnimSpeed / nSeqAnimSpeed) and movement velocities for its current anim mode. Resolves the effective composite anim-mode/class via SKILLS_GetStateTransformGfx + SetAnimData, then branches per mode: sequence-transition uses FRW-diminished rate; Block/TownWalk applies FBR (+holy shield bonus); GetHit/Run apply FHR; KnockBack/Skill1 use fixed frame time + 0x1000 velocity; walk modes scale base walk velocity by velocitypercent and set dynamic-path velocities; attack modes combine attackrate, dual-wield averaging of both weapon attackrates, sequence penalty, and SKILL_CalcAttackFrames. All speeds clamped to [.. ,0x7FFF]. Pure recompute on pUnit fields; szFile/nLine are caller source-location for sub-calls. No-op if pUnit null or eUnitType>4 / ==missile.
+// Recomputes a unit's animation speed (nAnimSpeed / nSeqAnimSpeed) and movement velocities for its current anim mode. Resolves the effective composite anim-mode/class via GetStateTransformGfx + SetAnimData, then branches per mode: sequence-transition uses FRW-diminished rate; Block/TownWalk applies FBR (+holy shield bonus); GetHit/Run apply FHR; KnockBack/Skill1 use fixed frame time + 0x1000 velocity; walk modes scale base walk velocity by velocitypercent and set dynamic-path velocities; attack modes combine attackrate, dual-wield averaging of both weapon attackrates, sequence penalty, and CalcAttackFrames. All speeds clamped to [.. ,0x7FFF]. Pure recompute on pUnit fields; szFile/nLine are caller source-location for sub-calls. No-op if pUnit null or eUnitType>4 / ==missile.
 // @sourcefile .\UNITS\Units.cpp
 void __stdcall UpdateAnimSpeed(struct D2UnitStrc * pUnit, char * szFile, int32_t nLine);
-// Initializes a unit's animation playback state when its eAnimMode changes. Resets action frame, computes the weapon anim class into the high byte of nGfxCurrentFrame, applies state-transform gfx overrides (SKILLS_GetStateTransformGfx), then branches by eUnitType: PLAYER/MONSTER set up the sequence (InitializeSequence for the special death/sequence mode, else clear pAnimSeq and derive nFrameCount from the anim-data hash table) and recompute anim speed (UpdateAnimSpeed); OBJECT reads FrameCnt/FrameDelta/Start from Objects.txt and randomizes speed unless Sync; MISSILE derives anim speed from Missiles.txt animrate (fixed-point) and frame count from AnimLen; ITEM sets fixed speeds/frame counts for drop/ground modes. Halts via ERROR_UnrecoverableInternalError on null unit or bad object mode. Returns 1 normally.
+// Initializes a unit's animation playback state when its eAnimMode changes. Resets action frame, computes the weapon anim class into the high byte of nGfxCurrentFrame, applies state-transform gfx overrides (GetStateTransformGfx), then branches by eUnitType: PLAYER/MONSTER set up the sequence (InitializeSequence for the special death/sequence mode, else clear pAnimSeq and derive nFrameCount from the anim-data hash table) and recompute anim speed (UpdateAnimSpeed); OBJECT reads FrameCnt/FrameDelta/Start from Objects.txt and randomizes speed unless Sync; MISSILE derives anim speed from Missiles.txt animrate (fixed-point) and frame count from AnimLen; ITEM sets fixed speeds/frame counts for drop/ground modes. Halts via ERROR_UnrecoverableInternalError on null unit or bad object mode. Returns 1 normally.
 // @sourcefile .\UNITS\Units.cpp
 BOOL __stdcall InitAnimMode(struct D2UnitStrc * pUnitArg);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 int32_t __stdcall ChangeAnimMode(struct D2UnitStrc * pUnit, int32_t nMode);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-void __stdcall Return_Unref_005fe100(struct D2UnitStrc * pUnit, int32_t nParam);
-void __fastcall UNITS_SetWarpStaticPathCoords(struct D2UnitStrc * pUnit, int32_t nPosX, int32_t nPosY, int32_t nUnkX, int32_t nUnkY);
+void __stdcall Unknown1(struct D2UnitStrc * pUnit, int32_t nParam);
+void __fastcall SetWarpStaticPathCoords(struct D2UnitStrc * pUnit, int32_t nPosX, int32_t nPosY, int32_t nUnkX, int32_t nUnkY);
 int32_t __stdcall GetAbsoluteXDistance(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
 int32_t __stdcall GetAbsoluteYDistance(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
 void __stdcall SetScreenX(struct D2UnitStrc * pUnit, int32_t nTargetX);
@@ -200,17 +200,17 @@ void __stdcall SetAnimSpeedForMonster(struct D2UnitStrc * pUnit);
 void __stdcall SetAnimOrSeqMode(struct D2UnitStrc * pUnit, int32_t nAnimMode);
 // Returns non-zero if the unit's current animation mode triggers at frame-end. Checks offset [3] of the anim-table entry for unconditional frame-end; if offset [2] is set, also checks the current skill's SkillsTxt nFlags bit 3 (animate-at-end flag). Dispatches per unit type (player vs monster) to the appropriate table (gaPlayerAnimModeCheckTable / gaAnimTableClassic / gaAnimTableExpansion).
 // @sourcefile .\UNITS\Units.cpp
-uint32_t __fastcall UNITS_CanAnimModeUseAttackRate(int32_t nAnimMode, eD2UnitType eUnitType, struct D2UnitStrc * pUnit, int32_t nClassId);
+uint32_t __fastcall CanAnimModeUseAttackRate(int32_t nAnimMode, eD2UnitType eUnitType, struct D2UnitStrc * pUnit, int32_t nClassId);
 void __stdcall GetFrameMetrics(struct D2UnitStrc * pUnit, int * pCurrentFrame, int * pFrameCount);
 void __stdcall SetAnimActionFrame(struct D2UnitStrc * pUnit, int32_t nFrame);
 int32_t __stdcall GetEventFrameInfo(struct D2UnitStrc * pUnit, int32_t nFrame);
 struct D2SkillStrc * __stdcall GetSkillFromSkillId(struct D2UnitStrc * pUnit, eD2Skills eSkill);
 BOOL __fastcall CheckIfObjectOrientationIs1(struct D2UnitStrc * pUnit);
-// Returns 1 if the monster unit is considered to have a shield for block/defense purposes. Hard-codes TRUE for Diablo, DoomKnight, and DiabloClone; FALSE for Wolf. For other monsters, reads the body component slot 7 code, resolves it via MONSTER_GetComponentOverlay, then looks up the item code: returns 1 if the resolved item's wType is 2 (shield base type). Returns 0 on any lookup failure.
+// Returns 1 if the monster unit is considered to have a shield for block/defense purposes. Hard-codes TRUE for Diablo, DoomKnight, and DiabloClone; FALSE for Wolf. For other monsters, reads the body component slot 7 code, resolves it via MonsterGetComponentOverlay, then looks up the item code: returns 1 if the resolved item's wType is 2 (shield base type). Returns 0 on any lookup failure.
 BOOL __fastcall HasShield(struct D2UnitStrc * pUnit);
 struct D2UnitStrc * __stdcall GetEquippedWeapon(struct D2UnitStrc * pUnit);
 void __stdcall Unknown7(struct D2UnitStrc * pUnit, int32_t nParam);
-// Activates/deactivates item stat lists for dual-wield players based on the skill currently being cast (nParam). Calls GetWeaponBySkill to determine the active weapon, compares it to the equipped weapon, and calls STATLIST_SetItemStatActive to mark the correct weapon's stat list active (1) and the other inactive (0). No-ops if the unit cannot dual-wield.
+// Activates/deactivates item stat lists for dual-wield players based on the skill currently being cast (nParam). Calls GetWeaponBySkill to determine the active weapon, compares it to the equipped weapon, and calls SetItemStatActive to mark the correct weapon's stat list active (1) and the other inactive (0). No-ops if the unit cannot dual-wield.
 void __stdcall UpdateDualWieldStats(struct D2UnitStrc * pUnit, int32_t nParam);
 #endif // D2_MODULE_D2Common
 // 11 internal functions (defined in .cpp)

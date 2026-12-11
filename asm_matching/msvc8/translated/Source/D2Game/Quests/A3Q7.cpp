@@ -63,7 +63,7 @@ void __fastcall Objects_InitFn52_NatalyaStart(D2ObjectInitFnArg * pInitArg) {
     }
 
     D2MapAIStrc** ppMapAiFile = Ai::AiGeneral::GetMonsterMapAi(pGuardianQuest);
-    D2Common::Drlg::Preset::DRLGPRESET_TransferMapAI(&pQuestSpecific->pDrlgMap, ppMapAiFile);
+    D2Common::Drlg::Preset::TransferMapAI(&pQuestSpecific->pDrlgMap, ppMapAiFile);
     pQuestSpecific->bDrlgMapTaken = true;
 }
 
@@ -140,7 +140,7 @@ void __fastcall Q24_SetupDarkWandererMapAi(void * pThis, int, D2MapAIStrc * pMap
     }
 
     D2MapAIStrc** ppDstMapAI = Ai::AiGeneral::GetMonsterMapAi(pMonster);
-    D2Common::Drlg::Preset::DRLGPRESET_TransferMapAI(&pQuestSpecificData->pDrlgMap, ppDstMapAI);
+    D2Common::Drlg::Preset::TransferMapAI(&pQuestSpecificData->pDrlgMap, ppDstMapAI);
     pQuestSpecificData->bDrlgMapTaken = true;
 }
 
@@ -216,7 +216,7 @@ BOOL __fastcall Q24_GetDarkWandererSpawnCoords(::SGAMEDATA * pGame, D2UnitStrc *
 
 // Object init function that works on the A3Q7 data of quest slot
 // QUESTINT_UnknownDuplicate1. If bQuestCompleted (+1) is set, it stores (nX+7, nY) in
-// tDarkWandererCoords (+4), picks a room with DRLGROOM_FindBetterNearbyRoom and spawns monster
+// tDarkWandererCoords (+4), picks a room with DungeonFindRoomGame and spawns monster
 // class 0x170 there with SpawnMonsterAtRoomPos. If the spawn succeeds it clears bQuestCompleted.
 // It always sets bHasSpawnCoords (+0) so that Q24_GetDarkWandererSpawnCoords can answer.
 // 1.14d mac: 00233ab9
@@ -234,7 +234,7 @@ void __fastcall Objects_InitFn43_DarkWanderer(D2ObjectInitFnArg * pInitArg) {
       pA3Q7Data->tDarkWandererCoords.nX = pInitArg->nX + 7;
       nSpawnY = pInitArg->nY;
       pA3Q7Data->tDarkWandererCoords.nY = nSpawnY;
-      pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pInitArg->pRoom, pA3Q7Data->tDarkWandererCoords.nX, nSpawnY);
+      pRoom = D2Common::Collision::DungeonFindRoomGame(pInitArg->pRoom, pA3Q7Data->tDarkWandererCoords.nX, nSpawnY);
       pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pRoom, pA3Q7Data->tDarkWandererCoords.nX, pA3Q7Data->tDarkWandererCoords.nY, 0x170, eD2MonsterAnimMode_ns::Neutral, -1, 0);
       if (pSpawnedMonster) {
         pA3Q7Data->bQuestCompleted = false;
@@ -257,10 +257,10 @@ BOOL __fastcall Q24_PartyMember_SetAbleGoToAct4(::SGAMEDATA * pGame, D2UnitStrc 
     BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_UnknownDuplicate1, QUESTSTATE_Completed);
     if (!BVar1) {
       eAct eActNo;
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
-        pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-        eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+        pRoom = D2Common::Units::UnitGetRoom(pUnit);
+        eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         if (eLevel != LEVEL_None) {
           eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
           if (eActNo == ACT_III) {
@@ -346,7 +346,7 @@ uint8_t __fastcall Q24_TimerCallback_SpawnPortals(::SGAMEDATA * pGame, D2QuestDa
       D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pQuestSpecificData->nDarkWandererGUID);
       if (pUnit) {
         uint32_t nRand = D2_SeedRoll(GetQuestControlSeed(pGame));
-        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
         POINT ptUnitPos;
         D2Common::Units::GetCoords(pUnit, &ptUnitPos);
         for (uint32_t i = nRand & 1; i < 8; ++i) {

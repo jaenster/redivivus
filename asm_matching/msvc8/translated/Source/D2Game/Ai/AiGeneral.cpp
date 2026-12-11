@@ -725,7 +725,7 @@ void __fastcall FreeMonsterAi(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral)
       return;
     }
     if (pAiGeneral->pMapAi) {
-      D2Common::Drlg::Preset::DRLGPRESET_FreeSpawnPointList(pGame->pMemoryPool, pAiGeneral->pMapAi);
+      D2Common::Drlg::Preset::FreeSpawnPointList(pGame->pMemoryPool, pAiGeneral->pMapAi);
     }
 
     D2MonsterDataMinionList* pMemoryToFree = pAiGeneral->pMinionList;

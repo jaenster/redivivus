@@ -569,8 +569,8 @@ static uint32_t __stdcall MONSTERAI_CanTargetUnit(::SGAMEDATA * pGame, D2UnitStr
       return 0;
     }
 
-    D2RoomStrc* pTargetRoom = D2Common::Units::UNITS_GetRoom(pTarget);
-    bCheckResult = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pTargetRoom);
+    D2RoomStrc* pTargetRoom = D2Common::Units::UnitGetRoom(pTarget);
+    bCheckResult = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTargetRoom);
     if (bCheckResult) {
       return 0;
     }
@@ -580,12 +580,12 @@ static uint32_t __stdcall MONSTERAI_CanTargetUnit(::SGAMEDATA * pGame, D2UnitStr
       return 0;
     }
 
-    bCheckResult = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTarget, STATE_invis);
+    bCheckResult = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_invis);
     if (bCheckResult) {
       switch (UnitGetType(pTarget)) {
         case UNIT_PLAYER:
           {
-            _bAttackable = D2Common::Seed::UNIT_GetModuloFromSeed(&pTarget->sSeed, 100);
+            _bAttackable = D2Common::Seed::UnitGetModuloFromSeed(&pTarget->sSeed, 100);
             if ((int)_bAttackable < 0x50) {
               bCheckResult = D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0);
               if (!bCheckResult) {
@@ -641,14 +641,14 @@ D2UnitStrc * __fastcall AI_ForEachFn05_ScanTargetsByThreat(::SGAMEDATA * pGame, 
     if ((int)UnitGetType(pOther) < 0 || (int)UnitGetType(pOther) > 1 || (_bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pOther) , _bIsDead != 0) || !FlagBit_D2UnitStrc_eUnitFlags_2(pOther) || (_bCanAttack = UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pOther) , !_bCanAttack)) {
       int32_t nOtherY;
       if (UnitGetType(pOther) == UNIT_MONSTER && (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER)) {
-        nOtherY = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit);
+        nOtherY = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
         if (!nOtherY && pScan->bNeedLOS) {
           _bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pOther);
           if (!_bIsDead) {
             pAiGeneral = UNIT::Monster::GetAiGeneral(pOther);
             if (pAiGeneral->nAiFlags & 8) {
               pGridIndex = D2Common::Units::GetYPosFromDynamicPathUnit(pOther);
-              pGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UNITS_GetRoom(pOther), D2Common::Units::GetXPosFromDynamicPathUnit(pOther), pGridIndex);
+              pGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UnitGetRoom(pOther), D2Common::Units::GetXPosFromDynamicPathUnit(pOther), pGridIndex);
               if (pScan->nGridIndex == pGridIndex) {
                 *(uint16_t*)&pAiGeneral->nAiFlags |= 8;
                 pScan->bNeedLOS = 0;
@@ -811,7 +811,7 @@ D2UnitStrc * __fastcall AI_ForEachFn09_FindOwnMinionCorpse(::SGAMEDATA * pGame, 
     int32_t pDistAsUnit = AI::GetDistance(pUnit, pOther);
     if (pDistAsUnit <= pScan->nMaxScanRadius && (pOther ? UnitGetType(pOther) : UNIT_COUNT) == UNIT_MONSTER && pOther->eAnimMode.ePlayerMode == Kick && FlagBit_D2UnitStrc_eUnitFlags_1(pOther)) {
       D2UnitStrc* pOwner;
-      _bHasPassiveState = D2Common::DATATBLS::ItemStats::STATES_HasUdeadFlagState(pOther);
+      _bHasPassiveState = D2Common::DATATBLS::ItemStats::StatesHasUdeadFlagState(pOther);
       if (!_bHasPassiveState) {
         pOwner = Ai::AiGeneral::GetOwnerUnit(pOther);
         if (pOwner == pUnit) {
@@ -856,12 +856,12 @@ static D2UnitStrc * __stdcall ForEachCallOther(::SGAMEDATA * pGame, D2MonsterAiP
     uint32_t nRoomCount;
     uint32_t nRoomIndex;
     D2UnitStrc* pUnitIter;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppRoomList, (int*)&nRoomCount);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRoomList, (int*)&nRoomCount);
     for (nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
       for (pUnitIter = ppRoomList[nRoomIndex]->pUnitList; pUnitIter; pUnitIter = pUnitIter->pRoomNext) {
         nCallbackResult = (*pFunc)(pGame, pUnit, pUnitIter, pParams);
@@ -884,12 +884,12 @@ D2UnitStrc * __stdcall ForEachCallType1(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     uint32_t nAdjacentRooms;
     uint32_t nRoomIdx;
     uint32_t nClientsCount;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppDStack_10, (int*)&nAdjacentRooms);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppDStack_10, (int*)&nAdjacentRooms);
     for (nRoomIdx = 0; nRoomIdx < nAdjacentRooms; nRoomIdx++) {
       D2ClientStrc** ppDVar1;
       nClientsCount = ppDStack_10[nRoomIdx]->nClientsCount;
@@ -924,15 +924,15 @@ static D2UnitStrc * __stdcall ForEachCallType2(::SGAMEDATA * pGame, D2MonsterAiP
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppRoomList, (int*)&nRoomCount);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRoomList, (int*)&nRoomCount);
     for (nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
       // codegen-chosen: the room re-read from the list and its client count tested against itself
-      if (!D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(ppRoomList[nRoomIndex]) && (ppRoomList[nRoomIndex]->nClientsCount & ppRoomList[nRoomIndex]->nClientsCount)) {
+      if (!D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(ppRoomList[nRoomIndex]) && (ppRoomList[nRoomIndex]->nClientsCount & ppRoomList[nRoomIndex]->nClientsCount)) {
         for (pOther = ppRoomList[nRoomIndex]->pUnitList; pOther; pOther = pOther->pRoomNext) {
           nCallbackResult = (*pFunc)(pGame, pUnit, pOther, pParams);
           if (nCallbackResult) {
@@ -1231,7 +1231,7 @@ D2UnitStrc * __fastcall AI_FindUnitAtPositionByBaseId(uint32_t nUnused, D2RoomSt
     }
 
     // codegen-chosen: the better room replaces the parameter
-    pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nTargetX, nTargetY);
+    pRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nTargetX, nTargetY);
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a4);
       exit(-1);
@@ -1276,7 +1276,7 @@ BOOL __fastcall MONSTERAI_CanSwitchAi(D2UnitStrc * pUnit, int32_t nAiSpecialStat
       return 0;
     }
 
-    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
       return 0;
     }
 
@@ -1293,7 +1293,7 @@ BOOL __fastcall MONSTERAI_CanSwitchAi(D2UnitStrc * pUnit, int32_t nAiSpecialStat
     }
 
     if (nAiSpecialState != 0x13) {
-      D2MonStatsTxt* pMonStatsTxtRecord = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit));
+      D2MonStatsTxt* pMonStatsTxtRecord = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
       if (!AI_CanSwitchAi(pUnit, pMonStatsTxtRecord, nAiSpecialState, 1)) {
         return 0;
       }
@@ -1329,11 +1329,11 @@ static BOOL __stdcall MONSTERAI_ValidateSwitchTarget(D2UnitStrc * * ppUnit, int 
         nPathSP1X = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
         nPathSP1Y = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
         D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, pSwitchTarget);
-        D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 2);
-        D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
+        D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 2);
+        D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
         D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, pPrevTarget);
         D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nPathSP1X, nPathSP1Y);
-        D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, nSavedPathType);
+        D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, nSavedPathType);
         int32_t nPathPointsSize = D2Common::PATH::DynamicPath::GetPathPointsSize(pDynamicPath);
         if (!nPathPointsSize) {
           nPathPoints = 7;
@@ -1412,14 +1412,14 @@ static BOOL __stdcall MONSTERAI_FindSwitchAiTarget(int32_t bNeedLOS, int32_t bRe
         }
         break;
       case 3: {
-        const int32_t nAlignment = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit);
+        const int32_t nAlignment = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
         if (nAlignment == 1) {
-          if (D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2)) {
+          if (D2Common::Seed::RngGetRandomInRange(&pUnit->sSeed, 2)) {
             UNIT::SUnit::SetAlignment(pUnit, 2, 1);
           } else {
             UNIT::SUnit::SetAlignment(pUnit, 0, 1);
           }
-        } else if (D2Common::Seed::RNG_GetRandomInRange(&pUnit->sSeed, 2)) {
+        } else if (D2Common::Seed::RngGetRandomInRange(&pUnit->sSeed, 2)) {
           if (nAlignment == 0) {
             UNIT::SUnit::SetAlignment(pUnit, 2, 1);
           } else if (nAlignment == 2) {
@@ -1434,7 +1434,7 @@ static BOOL __stdcall MONSTERAI_FindSwitchAiTarget(int32_t bNeedLOS, int32_t bRe
         if (!bRequireLOS) {
           sAiParams.sThreat.pBestUnit = nullptr;
           sAiParams.sThreat.nBestDistance = 0x7fffffff;
-          const int32_t nGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+          const int32_t nGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
           sAiParams.sThreat.bNeedLOS = bNeedLOS;
           sAiParams.sThreat.nMaxScanRadius = 35;
           sAiParams.sThreat.nGridIndex = nGridIndex;
@@ -1481,7 +1481,7 @@ static BOOL __stdcall MONSTERAI_FindSwitchAiTarget(int32_t bNeedLOS, int32_t bRe
 // 5. Set bEngagedInCombat if in melee range
 // 1.14d mac: 001a5dd2
 D2UnitStrc * __fastcall MONSTERAI_FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pMonsterAiGeneral, int32_t * pnDistanceToTarget, BOOL * bEngagedInCombat) {
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return nullptr;
     }
@@ -1493,7 +1493,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc
     if (wAiFlags & 0x40) {
       bNeedLOS = TRUE;
       *(uint16_t*)&pMonsterAiGeneral->nAiFlags = wAiFlags & ~0x40;
-    } else if (D2Common::DUNGEON::Dungeon::DRLGROOM_CheckLOSDraw(pRoom)) {
+    } else if (D2Common::DUNGEON::Dungeon::DrlgRoomCheckLOSDraw(pRoom)) {
       bNeedLOS = FALSE;
     } else {
       bNeedLOS = ((uint8_t)pMonsterAiGeneral->nAiFlags >> 3 & 1) == 0;
@@ -1510,7 +1510,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc
     int32_t nBestDist;
     uint32_t nNearestPlayerDist = 0x7fffffff;
     if (!MONSTERAI_FindSwitchAiTarget(bNeedLOS, 0, &pBestTarget, &nBestDist, pGame, pUnit)) {
-      if (!D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit)) {
+      if (!D2Common::Stats::StatsEx::StatsGetAlignment(pUnit)) {
         // Hostile: the nearest player in the act, then the units in the last two node lists.
         D2UnitNodeStrc** ppNodeList = pGame->pUnitNodes;
         D2UnitNodeStrc* pNode = *ppNodeList;
@@ -1538,7 +1538,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc
             }
 
             // Only the list's head is checked for town and death; the rest of its list follows it.
-            if (nAct == pPlayer->nAct && D2Common::Units::UNITS_GetRoom(pPlayer) && !D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pPlayer))) {
+            if (nAct == pPlayer->nAct && D2Common::Units::UnitGetRoom(pPlayer) && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pPlayer))) {
               uint32_t nDist = GetCollisionDistanceFromXY(pPlayer, nX, nY);
               if (nDist < nNearestPlayerDist) {
                 nNearestPlayerDist = nDist;
@@ -1630,7 +1630,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc
       return nullptr;
     }
 
-    if (D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit) != 2) {
+    if (D2Common::Stats::StatsEx::StatsGetAlignment(pUnit) != 2) {
       *(uint16_t*)&pMonsterAiGeneral->nAiFlags |= 8;
       if (pSpawnCoords) {
         pSpawnCoords->nRoomActive = !bRoomActive;
@@ -1697,7 +1697,7 @@ void __fastcall MONSTERAI_ApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc *
       return;
     }
 
-    bIsDead = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pTargetMonster, STATE_uninterruptable);
+    bIsDead = D2Common::DATATBLS::ItemStats::StatsGetState(pTargetMonster, STATE_uninterruptable);
     if (bIsDead) {
       return;
     }
@@ -1720,7 +1720,7 @@ void __fastcall MONSTERAI_ApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc *
       return;
     }
 
-    D2MonStatsTxt* pMonStatsTxtRecord = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pTargetMonster));
+    D2MonStatsTxt* pMonStatsTxtRecord = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pTargetMonster));
     nCheckResult = AI_CanSwitchAi(pTargetMonster, pMonStatsTxtRecord, 0xb, 1);
     if (!nCheckResult) {
       return;

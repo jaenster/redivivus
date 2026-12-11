@@ -73,7 +73,7 @@ fnAppModeRun * (__fastcall AppModeClientInit)(HMODULE hModule) {
     // Static local variables (originally global data)
     static fnAppModeRun gpfnClientAppModeRun = &D2Client::ClientModeInGame::fAPPMODE_client_ReturnAppMode_Caller; D2_STATIC_GUARD(gpfnClientAppModeRun, "D2Client::ClientModeInGame::AppModeClientInit::gpfnClientAppModeRun");
 
-    D2Common::Chat::Ignorelist::IGNORELIST_Initialize();
+    D2Common::Chat::Ignorelist::Init7();
     D2Game::GAME::Server::ServerInit_nullsub();
     *(HMODULE*)((char*)&gMCPGameListBuffer + 28672) = hModule;
     return &gpfnClientAppModeRun;

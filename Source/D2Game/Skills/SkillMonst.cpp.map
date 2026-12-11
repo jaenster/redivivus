@@ -18,7 +18,7 @@
         "GetTargetEx",
         "SKILLBAR_SrvStFn32_StrikeWithAuraState",
         "memset",
-        "SKILLS_CalcToHit",
+        "CalcToHit",
         "DAMAGE_CalculateHitCheck",
         "MONSTER_RecalculateCombatStats",
         "DAMAGE_CalculateAndApplyDamage"
@@ -107,7 +107,7 @@
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
         "SKILLMONST_SrvStFn43_MaggotEgg",
-        "PATH_SetCorpseCollision"
+        "SetCorpseCollision"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -195,7 +195,7 @@
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
         "Skills_SrvDoFunc_085_FireUpgradedMissile",
-        "MONSTERTBLS_GetUpgradeDataByMonStatsId",
+        "GetUpgradeDataByMonStatsId",
         "CreatingAMissile"
       ],
       "usedTypes": [
@@ -239,9 +239,9 @@
         "SKILLMONST_SrvStFn44_MaggotUp",
         "GetYPos",
         "GetXPos",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "SUNIT_RelocateUnit",
-        "AddCollision_Type"
+        "AddCollisionType"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -287,8 +287,8 @@
         "SKILLMONST_SrvStFn45_MaggotDown",
         "GetYPos",
         "GetXPos",
-        "UNITS_GetRoom",
-        "RemoveCollision_Type"
+        "UnitGetRoom",
+        "RemoveCollisionType"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -334,10 +334,10 @@
         "Skills_SrvDoFunc_086_SelfHeal",
         "GetShiftedFrameMetrics",
         "D2GetSkillCalc",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_GetMaxLifeFromUnit",
+        "StatsGetCurrentStat",
+        "GetMaxLifeFromUnit",
         "D2ApplyPercent",
-        "STATLIST_SetUnitStat"
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -383,9 +383,9 @@
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "GetDirectionToCoords",
-        "MONSTERS_GetGfxOffsetTable2",
-        "MONSTERS_GetCompositeDimensions",
-        "UNITS_GetRoom",
+        "GetGfxOffsetTable2",
+        "GetCompositeDimensions",
+        "UnitGetRoom",
         "SpawnMonsterAtRoomPos"
       ],
       "usedTypes": [
@@ -432,9 +432,9 @@
         "GetTargetEx",
         "GetCurrentSkill",
         "GetXPos",
-        "SKILL_SetParam1",
+        "SetParam1",
         "GetYPos",
-        "SKILL_SetParam2"
+        "SetParam2"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -477,14 +477,14 @@
       "calledFunctions": [
         "Skills_SrvDoFunc_088_FireMissileFromBodyPart",
         "GetCurrentSkill",
-        "SKILL_GetParam1",
-        "SKILL_GetParam2",
+        "GetParam1",
+        "GetParam2",
         "SKILLS_GetTargetOrCursorPos",
         "GetDirectionToCoords",
-        "MONSTERS_GetGfxOffsetTable2",
+        "GetGfxOffsetTable2",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "MONSTERS_GetCompositeDimensions",
+        "GetCompositeDimensions",
         "GetShiftedFrameMetrics",
         "memset",
         "CreatingMissile"
@@ -533,28 +533,28 @@
       "calledFunctions": [
         "SKILLMONST_SrvStFn47_Jump",
         "GetCurrentSkill",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "GetTargetEx",
         "GetXSP1",
         "GetYSP1",
-        "SKILL_SetParam4",
+        "SetParam4",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
         "memset",
-        "SKILLS_CalcToHit",
+        "CalcToHit",
         "DAMAGE_CalculateHitCheck",
         "D2GetSkillCalc",
         "SetDamageOnEvent",
         "DAMAGE_CalculateAndApplyDamage",
-        "SKILL_SetParam3",
-        "PATH_GetUnitCollisionPattern",
-        "AddCollision_Type",
+        "SetParam3",
+        "GetUnitCollisionPattern",
+        "AddCollisionType",
         "SetUninterruptableState",
-        "SKILL_SetParam1",
-        "SKILL_SetParam2",
-        "SKILL_SetFlags"
+        "SetParam1",
+        "SetParam2",
+        "SetFlags"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -601,33 +601,33 @@
         "Skills_SrvDoFunc_089_ChargeLeapAttack",
         "GetCurrentSkill",
         "EVENT_RemoveUnitTimersByType",
-        "SKILL_GetParam4",
-        "SKILL_GetParam3",
+        "GetParam4",
+        "GetParam3",
         "FindUnitFromTable",
         "DAMAGE_ProcessCombatQueueEntry",
-        "SKILL_GetFlags",
-        "SKILL_GetParam1",
-        "SKILL_GetParam2",
+        "GetFlags",
+        "GetParam1",
+        "GetParam2",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "TXT_MonStats_GetBaseId",
-        "ValidateClassId",
+        "MonStatsGetBaseId",
+        "CheckClassId",
         "SetSequenceFrame",
-        "SKILL_SetFlags",
+        "SetFlags",
         "SetUninterruptableState",
-        "PATH_GetUnitCollisionPattern",
-        "UNITS_GetRoom",
-        "RemoveCollision_Type",
-        "PATH_ChangeCollisionType",
-        "PATH_SetMoveTestCollisionMask",
-        "PATH_SetPathType",
-        "PATH_SnapPositionToTile",
+        "GetUnitCollisionPattern",
+        "UnitGetRoom",
+        "RemoveCollisionType",
+        "ChangeCollisionType",
+        "SetMoveTestCollisionMask",
+        "SetPathType",
+        "SnapPositionToTile",
         "OverwriteDistanceAndMaxDistance",
         "SetStepNum",
         "SetTarget",
         "SetSP1",
         "SetDistance",
-        "PATH_CalculatePath",
+        "CalcPath",
         "SKILLS_GetUnitWalkVelocity",
         "SetVelocities"
       ],
@@ -678,10 +678,10 @@
         "GetTargetEx",
         "GetCurrentSkill",
         "OverwriteDistanceAndMaxDistance",
-        "PATH_SetPathType",
-        "PATH_CalculatePath",
+        "SetPathType",
+        "CalcPath",
         "GetPathPointsSize",
-        "SKILL_SetFlags"
+        "SetFlags"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -724,8 +724,8 @@
       "calledFunctions": [
         "Skills_SrvDoFunc_090_SetAnimFrameFromCalc",
         "GetCurrentSkill",
-        "SKILL_GetFlags",
-        "SKILL_SetFlags",
+        "GetFlags",
+        "SetFlags",
         "D2GetSkillCalc",
         "SetSequenceFrame"
       ],
@@ -772,13 +772,13 @@
         "SKILLMONST_SrvStFn49_NestSpawn",
         "GetCurrentSkill",
         "SKILLS_GetSummonMonsterClassId",
-        "SKILL_SetParam1",
-        "SKILL_SetParam2",
-        "SKILL_SetParam3",
-        "SKILL_SetParam4",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "AddCollision_Type",
+        "SetParam1",
+        "SetParam2",
+        "SetParam3",
+        "SetParam4",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
+        "AddCollisionType",
         "SetUninterruptableState",
         "EVENT_RemoveUnitTimersByType"
       ],
@@ -826,13 +826,13 @@
         "GetCurrentSkill",
         "EVENT_RemoveUnitTimersByType",
         "SetUninterruptableState",
-        "SKILL_GetParam1",
-        "SKILL_GetParam2",
-        "SKILL_GetParam3",
-        "SKILL_GetParam4",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "RemoveCollision_Type",
+        "GetParam1",
+        "GetParam2",
+        "GetParam3",
+        "GetParam4",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
+        "RemoveCollisionType",
         "SpawnMonsterAtRoomPos",
         "SetOverlay"
       ],
@@ -925,7 +925,7 @@
         "GetTargetEx",
         "DAMAGE_ProcessCombatQueueEntry",
         "DAMAGE_RemoveDamageListEntry",
-        "MONSTER_GetMissileForAnimEvent",
+        "GetMissileForAnimEvent",
         "CreatingAMissile"
       ],
       "usedTypes": [
@@ -1132,8 +1132,8 @@
         "SKILLMONST_SrvStFn53_MonInferno",
         "GetCurrentSkill",
         "D2GetSkillCalc",
-        "SKILL_SetParam1",
-        "UNIT_GetUnitState",
+        "SetParam1",
+        "StatsGetState",
         "SetState"
       ],
       "usedTypes": [
@@ -1292,8 +1292,8 @@
         "CreatingMissile",
         "SKILLMONST_UpdateInfernoAnimationParameters",
         "SKILLS_SetInfernoFrame",
-        "SKILL_GetParam1",
-        "UNIT_GetUnitState",
+        "GetParam1",
+        "StatsGetState",
         "D2GetSkillCalc",
         "EVENT_RemoveUnitTimersByType",
         "SetEvent",
@@ -1349,8 +1349,8 @@
         "CreatingMissile",
         "SKILLMONST_UpdateInfernoAnimationParameters",
         "SKILLS_SetInfernoFrame",
-        "SKILL_GetParam1",
-        "UNIT_GetUnitState",
+        "GetParam1",
+        "StatsGetState",
         "D2GetSkillCalc",
         "EVENT_RemoveUnitTimersByType",
         "SetEvent",
@@ -1399,11 +1399,11 @@
         "Skills_SrvDoFunc_096_HealTarget",
         "GetTargetEx",
         "D2GetSkillCalc",
-        "RANDOM_RandomNumberSelector",
-        "STATLIST_GetMaxLifeFromUnit",
+        "RandomRandomNumberSelector",
+        "GetMaxLifeFromUnit",
         "D2ApplyPercent",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat"
+        "StatsGetCurrentStat",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -1445,18 +1445,18 @@
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
         "SKILLMONST_ResurrectUnit",
-        "UNITS_GetRoom",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat",
+        "UnitGetRoom",
+        "StatsGetCurrentStat",
+        "SetUnitStat",
         "MONSTERAI_RescheduleThink",
         "DecreaseMonKillCount",
         "AttachToUnit",
-        "PATH_ChangeCollisionType",
-        "PATH_UpdateCollisionWidth",
+        "ChangeCollisionType",
+        "UpdateCollisionWidth",
         "GetYPos",
         "GetXPos",
-        "PATH_GetUnitCollisionPattern",
-        "AddCollision_Type"
+        "GetUnitCollisionPattern",
+        "AddCollisionType"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1492,12 +1492,12 @@
         "Skills_SrvDoFunc_097_ResurrectDeadMonster",
         "GetTargetEx",
         "CheckIfMonsterIsDead",
-        "STATES_HasHideFlagState",
+        "StatesHasHideFlagState",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "UNITS_GetRoom",
-        "PATH_GetUnitCollisionPattern",
-        "CheckCollision_BlockPlayer_Type",
+        "UnitGetRoom",
+        "GetUnitCollisionPattern",
+        "CheckCollisionBlockPlayerType",
         "SetTarget",
         "SKILLMONST_ResurrectUnit",
         "MONSTERAI_GetResurrectMode",
@@ -1552,11 +1552,11 @@
         "Skills_SrvDoFunc_098_TeleportToStoredPosition",
         "GetXSP1",
         "GetYSP1",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
         "GetOwnerUnit",
         "SUNIT_RelocateUnit",
-        "ROOM_LinkUnitToUpdateList"
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1648,10 +1648,10 @@
         "Skills_SrvDoFunc_100_FreezingMeleeAttack",
         "GetTargetEx",
         "memset",
-        "SKILLS_GetElementalLength",
+        "GetElementalLength",
         "SetDamageOnEvent",
         "DAMAGE_ApplyDamageToUnit",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "SERVER_GetHitCalculation",
         "SetOverlay"
       ],
@@ -1702,7 +1702,7 @@
         "GetTargetEx",
         "GetXSP1",
         "GetYSP1",
-        "PATH_SetDirectionToTarget",
+        "SetDirectionToTarget",
         "CreatingMissile"
       ],
       "usedTypes": [
@@ -1751,10 +1751,10 @@
         "SetTotalFrames",
         "SetCurrentFrame",
         "GetXSP1",
-        "InitSeed_Param_666",
-        "PATH_SetPathType",
+        "InitSeedParam666",
+        "SetPathType",
         "OverwriteDistanceAndMaxDistance",
-        "PATH_CalculatePath"
+        "CalcPath"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -1837,9 +1837,9 @@
         "SKILLMONST_SrvStFn54_DiabRun",
         "GetCurrentSkill",
         "GetTargetEx",
-        "SKILL_SetFlags",
-        "SKILL_SetParam1",
-        "SKILL_SetParam2",
+        "SetFlags",
+        "SetParam1",
+        "SetParam2",
         "SetTarget",
         "GetYPos",
         "GetXPos",
@@ -1886,12 +1886,12 @@
       "calledFunctions": [
         "Skills_SrvDoFunc_103_ChargeAndMeleeStrike",
         "GetCurrentSkill",
-        "SKILL_GetFlags",
-        "SKILL_SetFlags",
+        "GetFlags",
+        "SetFlags",
         "SetSequenceFrame",
         "GetShiftedFrameMetrics",
-        "SKILL_GetParam1",
-        "SKILL_GetParam2",
+        "GetParam1",
+        "GetParam2",
         "FindUnitFromTable",
         "IsInMeleeRange",
         "memset",
@@ -1899,13 +1899,13 @@
         "SKILLS_AddRandomSkillDamage",
         "SetDamageOnEvent",
         "DAMAGE_ApplyDamageToUnit",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "SERVER_GetHitCalculation",
         "D2GetSkillCalc",
         "D2ApplyPercent",
         "SetVelocities",
-        "PATH_SetPathType",
-        "PATH_CalculatePath"
+        "SetPathType",
+        "CalcPath"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1956,8 +1956,8 @@
         "GetYSP1",
         "GetXSP1",
         "FindUnitFromTable",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
         "MONSTER_SpawnPredefinedAtUnit"
       ],
       "usedTypes": [
@@ -2051,7 +2051,7 @@
       "calledFunctions": [
         "Skills_SrvDoFunc_106_FireMissileRingOnTarget",
         "GetTargetEx",
-        "MISSILETBLS_CalculateVelocity",
+        "CalcVelocity",
         "SKILLS_CreateMissileRing"
       ],
       "usedTypes": [
@@ -2095,13 +2095,13 @@
         "SKILLMONST_SrvStFn55_Mosquito",
         "GetCurrentSkill",
         "GetTargetEx",
-        "SEED_InitDefault",
-        "InitSeed_Param_666",
+        "InitDefault",
+        "InitSeedParam666",
         "D2GetSkillCalc",
-        "RANDOM_RandomNumberSelector",
-        "SKILL_SetParam1",
-        "SKILL_SetParam2",
-        "SKILL_SetParam3"
+        "RandomRandomNumberSelector",
+        "SetParam1",
+        "SetParam2",
+        "SetParam3"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -2146,26 +2146,26 @@
       "calledFunctions": [
         "Skills_SrvDoFunc_107_LeechMeleeMultiHit",
         "GetCurrentSkill",
-        "SKILL_GetParam2",
-        "SKILL_GetParam3",
+        "GetParam2",
+        "GetParam3",
         "FindUnitFromTable",
         "IsInMeleeRange",
-        "SKILL_GetParam1",
+        "GetParam1",
         "memset",
-        "SKILL_CalcMinDamage",
-        "SKILL_CalcMaxDamage",
+        "CalcMinDamage",
+        "CalcMaxDamage",
         "SKILLS_AddRandomSkillDamage",
         "SetDamageOnEvent",
-        "RANDOM_RandomNumberSelector",
-        "SKILLS_GetElementalLength",
+        "RandomRandomNumberSelector",
+        "GetElementalLength",
         "D2GetSkillCalc",
         "D2ApplyPercent",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_GetMaxLifeFromUnit",
-        "STATLIST_SetUnitStat",
+        "StatsGetCurrentStat",
+        "GetMaxLifeFromUnit",
+        "SetUnitStat",
         "DAMAGE_ApplyDamageToUnit",
         "SERVER_GetHitCalculation",
-        "SKILL_SetParam1",
+        "SetParam1",
         "SetSequenceFrame"
       ],
       "usedTypes": [
@@ -2212,15 +2212,15 @@
       "calledFunctions": [
         "Skills_SrvDoFunc_108_DevourMinionForHP",
         "GetTargetEx",
-        "MONSTER_GetMercType",
-        "STATLIST_GetMaxLifeFromUnit",
-        "UNITS_GetRoom",
+        "GetMercType",
+        "GetMaxLifeFromUnit",
+        "UnitGetRoom",
         "AllocDrlgDelete",
         "FreeServerUnit",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "D2GetSkillCalc",
         "D2ApplyPercent",
-        "STATLIST_SetUnitStat"
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2265,9 +2265,9 @@
       "calledFunctions": [
         "Skills_SrvDoFunc_109_MonsterFrenzyAttack",
         "SKILLMONST_GetMonFrenzySequenceFrame",
-        "MERC_GetSequenceTxt",
+        "GetSequenceTxt",
         "GetCounter1",
-        "ANIM_GetEventFrame"
+        "AnimGetEventFrame"
       ],
       "usedTypes": [
         "D2MonSeqTxt",
@@ -2298,14 +2298,14 @@
         "SKILLMONST_SingleTargetSkillAttack",
         "SetTargetUnitForDynamicUnit",
         "memset",
-        "SKILLS_CalcToHit",
+        "CalcToHit",
         "DAMAGE_CalculateHitCheck",
         "D2GetSkillCalc",
         "SetDamageOnEvent",
         "DAMAGE_CalculateAndApplyDamage",
         "DAMAGE_ProcessCombatQueueEntry",
         "GetCurrentSkill",
-        "SKILL_SetParam1"
+        "SetParam1"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -2399,7 +2399,7 @@
         "SKILLMONST_GetMonFrenzySequenceFrame",
         "SKILLS_SrvStartSkill",
         "SKILLMONST_SingleTargetSkillAttack",
-        "SKILL_GetParam1",
+        "GetParam1",
         "SKILLBAR_ApplyFrenzyStack"
       ],
       "usedTypes": [
@@ -2538,7 +2538,7 @@
         "SKILLS_CreateMissileFromUnit",
         "Skills_SrvDoFunc_110_FireArrowModMissile",
         "GetTargetEx",
-        "SKILL_GetArrowModifierSkill",
+        "GetArrowModifierSkill",
         "GetMissleById",
         "CreatingAMissile"
       ],
@@ -2585,7 +2585,7 @@
         "Skills_SrvDoFunc_112_RandomCurse",
         "D2GetSkillCalc",
         "memset",
-        "SKILLS_GetParam45WithDiminishing",
+        "GetParam45WithDiminishing",
         "SKILLS_ApplyEffectToUnitsInRange"
       ],
       "usedTypes": [
@@ -2632,14 +2632,14 @@
         "SKILLMONST_SpiderLayTrail",
         "Get8FlagsFromDynamicPath",
         "UpdateDirection",
-        "MONSTERS_GetGfxOffsetTable2",
-        "MONSTERS_GetCompositeDimensions",
-        "SKILLS_GetSkillByEnum",
+        "GetGfxOffsetTable2",
+        "GetCompositeDimensions",
+        "GetSkillByEnum",
         "GetSkillLevel",
         "GetXPos",
         "GetYPos",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
         "memset",
         "CreatingMissile",
         "__security_check_cookie"

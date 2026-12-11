@@ -163,7 +163,7 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 00609120	D2CMP::SRC::LRUCache::PopOldest	D2CMP/SRC/LRUCache	convention	edx			
 0060de00	D2Common::Chat::Ignorelist::IgnoreList::SavePersistentSetting	D2Common/Chat/Ignorelist/IgnoreList	convention	ecx			
 0060df10	D2Common::Chat::Ignorelist::IgnoreList::AppendLineToFile	D2Common/Chat/Ignorelist/IgnoreList	convention	ecx			
-0060dff0	D2Common::Chat::Ignorelist::IGNORELIST_ParsePattern	D2Common/Chat/Ignorelist	convention	ecx			
+0060dff0	D2Common::Chat::Ignorelist::ParsePattern	D2Common/Chat/Ignorelist	convention	ecx			
 0060e7a0	TSHashTable<>::Delete	D2Common/Chat/stpl_StringEntryNode	convention	ecx			
 0060e9e0	CopyConstructor_Unreferenced	D2Common/Chat/stpl_StringEntryNode	convention	ecx			
 0060eaa0	TSHashTable<>::Next	D2Common/Chat/stpl_StringEntryNode	convention	ecx	D2Common/Chat/Ignorelist/IgnoreList:1		
@@ -186,20 +186,20 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 00611200	D2Common::Chat::Ignorelist::IgnoreList::Constructor	D2Common/Chat/Ignorelist/IgnoreList	convention	ecx	D2Common/Chat/Ignorelist:2		.\Chat\Ignorelist.cpp
 00611320	D2Common::Chat::Ignorelist::IgnoreList::AddAccountMapping	D2Common/Chat/Ignorelist/IgnoreList	convention	ecx		.\Chat\Ignorelist.cpp	
 0061b390	D2Common::DUNGEON::Dungeon::InitNearRooms	D2Common/DUNGEON/Dungeon	convention	ecx+edx			
-00624b90	D2Common::Logging::STATLIST_BinarySearchStatById	D2Common/Logging	object	eax+edi	D2Common/Stats/StatsEx:10		
-006342b0	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_uniqueitems	D2Common/DATATBLS/ItemTbls	convention	ecx	D2Common/DATATBLS/DataTbls:1	.\DATATBLS\ItemTbls.cpp	
-00634dc0	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_setitems	D2Common/DATATBLS/ItemTbls	convention	ecx	D2Common/DATATBLS/DataTbls:1	.\DATATBLS\ItemTbls.cpp	
-00637910	D2Common::DATATBLS::ItemTbls::TXT_QualityRatio_GetLine	D2Common/DATATBLS/ItemTbls	object	edi	D2Game/ITEMS/Items/Drop:2		
-0063b5e0	D2Common::INVENTORY::Inventory::INVENTORY_FindPlacementSlot	D2Common/INVENTORY/Inventory	convention	ecx+edx			
-0063b790	D2Common::INVENTORY::Inventory::INVENTORY_FindGridPositionByOwner	D2Common/INVENTORY/Inventory	convention	ecx+edx			
-0063b7d0	D2Common::INVENTORY::Inventory::INVENTORY_FindGridPositionByOwner2	D2Common/INVENTORY/Inventory	convention	ecx+edx			
-0063b810	D2Common::INVENTORY::Inventory::INVENTORY_FindGridPositionByOwner3	D2Common/INVENTORY/Inventory	convention	ecx+edx			
-00642390	D2Common::Drlg::DRLG_ApplyRoomExStateFlags	D2Common/Drlg/Drlg	convention	edx			
+00624b90	D2Common::Logging::sBinarySearchStatById	D2Common/Logging	object	eax+edi	D2Common/Stats/StatsEx:10		
+006342b0	D2Common::DATATBLS::ItemTbls::AllocTxtUniqueitems	D2Common/DATATBLS/ItemTbls	convention	ecx	D2Common/DATATBLS/DataTbls:1	.\DATATBLS\ItemTbls.cpp	
+00634dc0	D2Common::DATATBLS::ItemTbls::AllocTxtSetitems	D2Common/DATATBLS/ItemTbls	convention	ecx	D2Common/DATATBLS/DataTbls:1	.\DATATBLS\ItemTbls.cpp	
+00637910	D2Common::DATATBLS::ItemTbls::QualityRatioGetLine	D2Common/DATATBLS/ItemTbls	object	edi	D2Game/ITEMS/Items/Drop:2		
+0063b5e0	D2Common::INVENTORY::Inventory::sFindPlacementSlot	D2Common/INVENTORY/Inventory	convention	ecx+edx			
+0063b790	D2Common::INVENTORY::Inventory::sFindGridPositionByOwner	D2Common/INVENTORY/Inventory	convention	ecx+edx			
+0063b7d0	D2Common::INVENTORY::Inventory::sFindGridPositionByOwner2	D2Common/INVENTORY/Inventory	convention	ecx+edx			
+0063b810	D2Common::INVENTORY::Inventory::sFindGridPositionByOwner3	D2Common/INVENTORY/Inventory	convention	ecx+edx			
+00642390	D2Common::Drlg::sApplyRoomExStateFlags	D2Common/Drlg/Drlg	convention	edx			
 00643bc0	D2Common::Skills::SelectSkillLeft	D2Common/Skills	object	esi	D2Client/GAME/SCmd:2, D2Client/UI/Panel:1, D2Client/UI/SpellSel:1, D2Client/UNIT/Item:1, D2Game/Monster/AI/AI:5, D2Game/SKILLS/SkillsServer:1		.\SKILLS\Skills.cpp
 00643c50	D2Common::Skills::SelectSkillRight	D2Common/Skills	object	esi	D2Client/GAME/SCmd:2, D2Client/UI/Panel:1, D2Client/UI/SpellSel:1, D2Client/UNIT/Item:1, D2Game/Monster/AI/AI:2, D2Game/SKILLS/SkillNec:1, D2Game/SKILLS/SkillsServer:1		.\SKILLS\Skills.cpp
-006724e0	D2Common::Drlg::Maze::ReplaceRoom	D2Common/Drlg/Maze	convention	edx			
-006793e0	D2Common::Drlg::Path::DRLGPATH_FindNonBlockedDirectionFromTriplet	D2Common/Drlg/Path	object	eax	D2Common/Drlg/Drlg:1		
-0067b9f0	D2Common::Drlg::Path::DRLGPATH_BuildBresenhamPointList	D2Common/Drlg/Path	object	esi	D2Common/Drlg/Drlg:1		
+006724e0	D2Common::Drlg::Maze::sReplaceRoom	D2Common/Drlg/Maze	convention	edx			
+006793e0	D2Common::Drlg::Path::sFindNonBlockedDirectionFromTriplet	D2Common/Drlg/Path	object	eax	D2Common/Drlg/Drlg:1		
+0067b9f0	D2Common::Drlg::Path::sBuildBresenhamPointList	D2Common/Drlg/Path	object	esi	D2Common/Drlg/Drlg:1		
 006b87a0	D2Direct3D::Renderer::BuildWallTileVerticesNoPerspective	D2Direct3D/Renderer/Direct3D	convention	ecx			
 006be510	Fog::Src::_unused_broken	Fog/Src/QServer/QServer	convention	ecx			
 006be980	Fog::Src::HacklCheckAndResetHacklistEntry	Fog/Src/QServer/QServer	convention	ecx	Fog/Src/QServer/QServerNT:1		

@@ -120,8 +120,8 @@
         "Q28_PlayerCompleteForgeInAct4",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "QUEST_RemoveQuestItemFromPlayer",
         "SetQuestState",
@@ -207,7 +207,7 @@
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "HasQuestItem",
         "ChangeAnimMode",
         "SetEvent",
@@ -216,7 +216,7 @@
         "SetupUpdateEvent_AttachEventSound",
         "QUEST_SetStateFlag",
         "GetEquipedWeapon",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "GetQuestBitBuffer",
         "SetQuestState",
         "UnsetQuestStepStates",
@@ -559,7 +559,7 @@
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
         "Q28_DecrementHellforgeWeaponCount",
-        "ITEM_GetItemsTxt_szCode"
+        "GetItemsTxtCode"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -723,7 +723,7 @@
         "ChangeAnimMode",
         "GetQuestControlSeed",
         "ITEM_RewardItemToDrop",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "SetEvent"
       ],
       "usedTypes": [

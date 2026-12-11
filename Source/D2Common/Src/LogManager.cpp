@@ -11,10 +11,10 @@
 namespace D2Common::Src::LogManager {
 
 // 1.14d mac: 0017b7f3
-void __fastcall LOGGING_EnableLogFile(BOOL bEnable) {
+void __fastcall LoggingEnableLogFile(BOOL bEnable) {
     Logging::bLOGFILE_ENABLED = bEnable;
     if (bEnable) {
-      Logging::LOGGING_OpenLogFile("d2log.txt");
+      Logging::OpenLogFile("d2log.txt");
       return;
     }
     if (!Logging::pLOGFILE) {

@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Drlg/Path.cpp",
   "functions": [
     {
-      "name": "DRLGPATH_GetApproxDistance",
+      "name": "GetApproxDistance",
       "address": "00678b10",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetApproxDistance"
+        "GetApproxDistance"
       ],
       "usedTypes": [
         "int32_t"
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_GetApproxDistancePacked",
+      "name": "GetApproxDistancePacked",
       "address": "00678b40",
       "lines": [
         {
@@ -50,7 +50,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetApproxDistancePacked"
+        "GetApproxDistancePacked"
       ],
       "usedTypes": [
         "int32_t",
@@ -69,7 +69,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_GetDirectionIndex",
+      "name": "sGetDirectionIndex",
       "address": "00678b80",
       "lines": [
         {
@@ -79,7 +79,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetDirectionIndex"
+        "sGetDirectionIndex"
       ],
       "usedTypes": [
         "int32_t",
@@ -106,7 +106,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_GetDirectionIndexPacked",
+      "name": "GetDirectionIndexPacked",
       "address": "00678c10",
       "lines": [
         {
@@ -116,7 +116,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetDirectionIndexPacked"
+        "GetDirectionIndexPacked"
       ],
       "usedTypes": [
         "int32_t",
@@ -135,7 +135,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_GetDirection",
+      "name": "GetDirection",
       "address": "00678cb0",
       "lines": [
         {
@@ -145,8 +145,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetDirection",
-        "DRLGPATH_GetDirectionIndex"
+        "GetDirection",
+        "sGetDirectionIndex"
       ],
       "usedTypes": [
         "int32_t",
@@ -173,7 +173,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_GetDirectionPacked",
+      "name": "GetDirectionPacked",
       "address": "00678cd0",
       "lines": [
         {
@@ -183,8 +183,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetDirectionPacked",
-        "DRLGPATH_GetDirectionIndexPacked"
+        "GetDirectionPacked",
+        "GetDirectionIndexPacked"
       ],
       "usedTypes": [
         "int32_t",
@@ -203,7 +203,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_GetPathDirection",
+      "name": "GetPathDirection",
       "address": "00678cf0",
       "lines": [
         {
@@ -213,8 +213,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetPathDirection",
-        "DRLGPATH_GetDirectionIndex"
+        "GetPathDirection",
+        "sGetDirectionIndex"
       ],
       "usedTypes": [
         "int32_t"
@@ -240,7 +240,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_GetPathDirectionPacked",
+      "name": "GetPathDirectionPacked",
       "address": "00678d10",
       "lines": [
         {
@@ -250,8 +250,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetPathDirectionPacked",
-        "DRLGPATH_GetDirectionIndexPacked"
+        "GetPathDirectionPacked",
+        "GetDirectionIndexPacked"
       ],
       "usedTypes": [
         "int32_t",
@@ -270,7 +270,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_GetPathDirectionTriplet",
+      "name": "GetPathDirectionTriplet",
       "address": "00678d30",
       "lines": [
         {
@@ -280,8 +280,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetPathDirectionTriplet",
-        "DRLGPATH_GetDirectionIndex"
+        "GetPathDirectionTriplet",
+        "sGetDirectionIndex"
       ],
       "usedTypes": [
         "int32_t"
@@ -311,7 +311,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_GetPathDirectionTripletPacked",
+      "name": "GetPathDirectionTripletPacked",
       "address": "00678d70",
       "lines": [
         {
@@ -321,8 +321,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetPathDirectionTripletPacked",
-        "DRLGPATH_GetDirectionIndexPacked"
+        "GetPathDirectionTripletPacked",
+        "GetDirectionIndexPacked"
       ],
       "usedTypes": [
         "int32_t",
@@ -345,7 +345,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_GetDirectionTriplet",
+      "name": "GetDirectionTriplet",
       "address": "00678db0",
       "lines": [
         {
@@ -355,8 +355,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetDirectionTriplet",
-        "DRLGPATH_GetDirectionIndex"
+        "GetDirectionTriplet",
+        "sGetDirectionIndex"
       ],
       "usedTypes": [
         "int32_t",
@@ -387,7 +387,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_GetDirectionTripletPacked",
+      "name": "GetDirectionTripletPacked",
       "address": "00678df0",
       "lines": [
         {
@@ -397,8 +397,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetDirectionTripletPacked",
-        "DRLGPATH_GetDirectionIndexPacked"
+        "GetDirectionTripletPacked",
+        "GetDirectionIndexPacked"
       ],
       "usedTypes": [
         "int32_t",
@@ -421,7 +421,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_UpdatePathVelocityAndDirection",
+      "name": "UpdatePathVelocityAndDirection",
       "address": "00678e30",
       "lines": [
         {
@@ -431,8 +431,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_UpdatePathVelocityAndDirection",
-        "DRLGPATH_CalcPathDirection"
+        "UpdatePathVelocityAndDirection",
+        "DrlgPathCalcPathDirection"
       ],
       "usedTypes": [
         "uint32_t"
@@ -446,7 +446,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_NormalizeFixedPointPair",
+      "name": "NormalizeFixedPointPair",
       "address": "00678f00",
       "lines": [
         {
@@ -456,7 +456,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_NormalizeFixedPointPair"
+        "NormalizeFixedPointPair"
       ],
       "dh": "36333d35",
       "paramStorage": [
@@ -471,7 +471,7 @@
       ]
     },
     {
-      "name": "PATH_FindPathAStar",
+      "name": "FindPathAStar2",
       "address": "0067ad00",
       "lines": [
         {
@@ -481,9 +481,9 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "PATH_FindPathAStar",
-        "DRLGROOM_GetRoomCoordinates",
-        "DRLGPATH_FindPathAStar"
+        "FindPathAStar2",
+        "DrlgRoomGetRoomCoordinates",
+        "FindPathAStar"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -500,7 +500,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_GetSimpleDistancePacked2",
+      "name": "GetSimpleDistancePacked2",
       "address": "0067adc0",
       "lines": [
         {
@@ -510,7 +510,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_GetSimpleDistancePacked2"
+        "GetSimpleDistancePacked2"
       ],
       "usedTypes": [
         "int32_t",
@@ -529,7 +529,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_FindNodeInOpenList",
+      "name": "CheckOPEN",
       "address": "0067ae00",
       "lines": [
         {
@@ -539,7 +539,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_FindNodeInOpenList"
+        "CheckOPEN"
       ],
       "usedTypes": [
         "D2CoordsShort",
@@ -559,7 +559,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_FindNodeInClosedList",
+      "name": "CheckCLOSED",
       "address": "0067ae50",
       "lines": [
         {
@@ -569,7 +569,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_FindNodeInClosedList"
+        "CheckCLOSED"
       ],
       "usedTypes": [
         "D2CoordsShort",
@@ -589,7 +589,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_InsertNodeSorted",
+      "name": "Insert",
       "address": "0067aed0",
       "lines": [
         {
@@ -599,7 +599,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_InsertNodeSorted"
+        "Insert"
       ],
       "usedTypes": [
         "D2DrlgPathNodeStrc",
@@ -619,7 +619,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_PopBestNodeFromOpenList",
+      "name": "ReturnBestNode",
       "address": "0067af40",
       "lines": [
         {
@@ -629,7 +629,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_PopBestNodeFromOpenList"
+        "ReturnBestNode"
       ],
       "usedTypes": [
         "D2DrlgPathNodeStrc",
@@ -646,7 +646,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_PropagateNodeCosts",
+      "name": "PropagateDown",
       "address": "0067afe0",
       "lines": [
         {
@@ -656,7 +656,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_PropagateNodeCosts"
+        "PropagateDown"
       ],
       "usedTypes": [
         "D2DrlgPathNodeStrc",
@@ -677,7 +677,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_AllocPathNode",
+      "name": "GetPathNode",
       "address": "0067b1c0",
       "lines": [
         {
@@ -687,7 +687,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_AllocPathNode",
+        "GetPathNode",
         "memset"
       ],
       "usedTypes": [
@@ -703,7 +703,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_TryExpandNeighborNode",
+      "name": "GenerateSucc",
       "address": "0067b200",
       "lines": [
         {
@@ -713,13 +713,13 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_TryExpandNeighborNode",
-        "DRLGPATH_FindNodeInOpenList",
-        "DRLGPATH_FindNodeInClosedList",
-        "DRLGPATH_AllocPathNode",
-        "DRLGPATH_GetSimpleDistancePacked2",
-        "DRLGPATH_InsertNodeSorted",
-        "DRLGPATH_PropagateNodeCosts"
+        "GenerateSucc",
+        "CheckOPEN",
+        "CheckCLOSED",
+        "GetPathNode",
+        "GetSimpleDistancePacked2",
+        "Insert",
+        "PropagateDown"
       ],
       "usedTypes": [
         "D2DrlgPathNodeStrc",
@@ -748,7 +748,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_ExpandAllNeighbors",
+      "name": "sExpandAllNeighbors",
       "address": "0067b440",
       "lines": [
         {
@@ -758,9 +758,9 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_ExpandAllNeighbors",
-        "CheckCollision_BlockPlayer_Type",
-        "DRLGPATH_TryExpandNeighborNode"
+        "sExpandAllNeighbors",
+        "CheckCollisionBlockPlayerType",
+        "GenerateSucc"
       ],
       "usedTypes": [
         "D2DrlgPathSearchCtxStrc",
@@ -792,7 +792,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_ExtractPathFromResult2",
+      "name": "sExtractPathFromResult2",
       "address": "0067b690",
       "lines": [
         {
@@ -802,7 +802,7 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_ExtractPathFromResult2",
+        "sExtractPathFromResult2",
         "memcpy"
       ],
       "usedTypes": [
@@ -824,7 +824,7 @@
       ]
     },
     {
-      "name": "DRLGPATH_CheckSurroundingCollisions",
+      "name": "sCheckSurroundingCollisions",
       "address": "0067b740",
       "lines": [
         {
@@ -834,8 +834,8 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "DRLGPATH_CheckSurroundingCollisions",
-        "CheckCollision_BlockPlayer_Type"
+        "sCheckSurroundingCollisions",
+        "CheckCollisionBlockPlayerType"
       ],
       "usedTypes": [
         "D2PathTypeArg",
@@ -853,7 +853,7 @@
       ]
     },
     {
-      "name": "PATH_FindPathAStarLocalPool",
+      "name": "FindPathAStarLocalPool",
       "address": "0067b850",
       "lines": [
         {
@@ -863,13 +863,13 @@
       ],
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
-        "PATH_FindPathAStarLocalPool",
-        "DRLGPATH_CheckSurroundingCollisions",
+        "FindPathAStarLocalPool",
+        "sCheckSurroundingCollisions",
         "memset",
-        "DRLGPATH_InsertNodeSorted",
-        "DRLGPATH_PopBestNodeFromOpenList",
-        "DRLGPATH_ExpandAllNeighbors",
-        "DRLGPATH_ExtractPathFromResult2"
+        "Insert",
+        "ReturnBestNode",
+        "sExpandAllNeighbors",
+        "sExtractPathFromResult2"
       ],
       "usedTypes": [
         "D2DrlgPathNodeStrc",

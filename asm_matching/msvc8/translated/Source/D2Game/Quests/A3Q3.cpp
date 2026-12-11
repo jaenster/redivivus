@@ -411,12 +411,12 @@ void __fastcall Q20_PlayerCheckInAct3SetStep06(::SGAMEDATA * pGame, D2UnitStrc *
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
     if (neAct != ACT_III) {
       return;
@@ -599,7 +599,7 @@ void __fastcall Q20_Callback04_ItemPickedUp(D2QuestDataStrc * pQuestData, D2Ques
       nItemClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
-    D2ItemsTxt* pDVar2 = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+    D2ItemsTxt* pDVar2 = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (pQuestData->bIsNotIntroduction != '\0' && pDVar2->dwCode == 0x20333367) {
       ::SGAMEDATA* pSVar1;
       pQuestData->nQuestPacketFlags = '\0';
@@ -677,7 +677,7 @@ void __fastcall Q20_Callback14_PlayerJoinedGame(D2QuestDataStrc * pQuestData, D2
 // 1.14d mac: 0022f8da
 void __fastcall Q20_Callback09_PlayerDroppedWithQuestItem(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2QuestDataA3Q3Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA3Q3;
-    uint32_t nItemCode = D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pQuestArgs->pTarget);
+    uint32_t nItemCode = D2Common::ITEMS::Items::GetItemsTxtCode(pQuestArgs->pTarget);
     if (nItemCode != 0x20333367) {
       return;
     }
@@ -875,7 +875,7 @@ uint8_t __fastcall Q20_QuestUpdate(::SGAMEDATA * pGame, D2QuestDataStrc * pQuest
         if (pSpawnRoom) {
           D2RoomStrc** ppAdjacentRooms;
           uint32_t nAdjacentCount;
-          D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pSpawnRoom, &ppAdjacentRooms, (int*)&nAdjacentCount);
+          D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pSpawnRoom, &ppAdjacentRooms, (int*)&nAdjacentCount);
           for (uint32_t nRoomIdx = 0; nRoomIdx < nAdjacentCount; ++nRoomIdx) {
             for (D2UnitStrc* pIterUnit = ppAdjacentRooms[nRoomIdx]->pUnitList; pIterUnit; pIterUnit = pIterUnit->pRoomNext) {
               if (GetTypeInline(pIterUnit) == UNIT_PLAYER) {
@@ -951,7 +951,7 @@ BOOL __fastcall OBJOP_A3Q3_ActivateGidbinn(D2ObjectOperateFnArg * pOperation) {
 
             pA2Q3Data = (D2QuestDataA2Q3Strc*)pQuestData->pQuestSpecificData.pA2Q3;
             D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
-            pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pOperation->nObjectClassId);
+            pObjTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
             pGame = pOperation->sArg.pGame;
             GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pObjTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
             pA2Q3Data->bViperAmuletInitPending = '\x01';
@@ -1036,7 +1036,7 @@ void __fastcall Q20_ActivateSerpentObject(::SGAMEDATA * pGame) {
 
     D2Common::Units::ChangeAnimMode(pSerpentObj, 1);
     int t2_c0 = UnitGetClass(pSerpentObj);
-    D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(t2_c0);
+    D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(t2_c0);
     GAME::Event::SetEvent(pGame, pSerpentObj, 1, (pObjTxt->FrameCnt[1] >> 8) + 1 + pGame->dwGameFrame, 0, 0);
     pA2Q3Data->nQuestStage = 2;
 }

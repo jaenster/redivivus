@@ -74,17 +74,17 @@ BOOL __fastcall SendQuestBitsIfNeeded(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
 // 1.14d mac: 0024421f
 BOOL __fastcall CreateObject0x235Tentacle4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2RoomStrc* pSpawnRoom;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId == LEVEL_TheWorldstoneChamber) {
       POINT ptSpawnPos;
       D2Common::Units::GetCoords(pUnit, &ptSpawnPos);
       ptSpawnPos.x += 5;
-      pSpawnRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      pSpawnRoom = D2Common::Units::UnitGetRoom(pUnit);
       FindSpawnableLocation(pRoom, &ptSpawnPos, 5, 0x400, &pSpawnRoom, 0x12, 100);
       if (pSpawnRoom) {
         UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x235, ptSpawnPos.x, ptSpawnPos.y, pGame, pSpawnRoom, 1, 1, 0);
@@ -125,12 +125,12 @@ BOOL __fastcall SetStep0x2And0x3(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void *
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevel == LEVEL_None) {
       return 0;
     }
@@ -279,12 +279,12 @@ void __fastcall Q36_SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * 
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevel == LEVEL_None) {
       return;
     }
@@ -398,14 +398,14 @@ BOOL __fastcall Q36_CheckWorldstoneChamber(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
     D2UnitDataPlayerStrc* pPlayerData2 = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer_00 = pPlayerData2->pQuestRecord[pGame->nDifficulty];
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     /* GetQuestState(QUEST_EveOfDestruction, 0=Completed) — re-check in Worldstone
                          Chamber (lvl 0x84) before crediting */ if (eLevelId != LEVEL_TheWorldstoneChamber) {
       return 0;
@@ -441,7 +441,7 @@ void __fastcall Q36_Callback_08_CompleteQuest(D2QuestDataStrc * pQuestData, D2Qu
     if (pQuestData->bIsNotIntroduction != '\0') {
       D2RoomStrc* pRoom;
       bPlayerNotYetComplete = false;
-      pRoom = D2Common::Units::UNITS_GetRoom(pQuestArgs->pTarget);
+      pRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
       pA5Q6Data->pRoomTarget = (uint8_t*)pRoom;
       if (!pRoom) {
         return;
@@ -509,7 +509,7 @@ void __fastcall Q36_Callback_08_CompleteQuest(D2QuestDataStrc * pQuestData, D2Qu
       return;
     }
 
-    D2RoomStrc* pRoom_00 = D2Common::Units::UNITS_GetRoom(pMissile);
+    D2RoomStrc* pRoom_00 = D2Common::Units::UnitGetRoom(pMissile);
     D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom_00, 0);
 }
 
@@ -787,12 +787,12 @@ BOOL __fastcall OBJOP_A5Q6_WorldstoneLevelTransition(D2ObjectOperateFnArg * pOpe
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pOperation->pAttacker);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pOperation->pAttacker);
     if (!pRoom) {
       return 0;
     }
 
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId == LEVEL_ThroneOfDestruction) {
       if (pQuestData->pQuestSpecificData.pA5Q6->bAcceptedQuest == 1) {
         GAME::Level::InitLevel(pOperation->sArg.pGame, pOperation->pAttacker, LEVEL_TheWorldstoneChamber, 0xb);

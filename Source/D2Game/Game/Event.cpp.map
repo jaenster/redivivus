@@ -897,7 +897,7 @@
         "SetUninterruptableState",
         "SetEventInternal",
         "EVENT_TriggerTimerInternal",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "EVENT_AllocTimerToUnit"
       ],
       "usedTypes": [

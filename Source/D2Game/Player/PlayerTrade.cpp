@@ -73,13 +73,13 @@ BOOL __fastcall Objects_OperateFn32_OpenStash(D2ObjectOperateFnArg * pOperation)
     D2UnitStrc* pStashUnit;
     if (pOperation->nObjectClassId == 0x10b) {
       D2RoomStrc* pRoom;
-      pRoom = D2Common::Units::UNITS_GetRoom(pOperation->pAttacker);
+      pRoom = D2Common::Units::UnitGetRoom(pOperation->pAttacker);
       if (pRoom) {
-        bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
+        bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
         if (bIsInTown) {
-          pRoom = D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim);
+          pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim);
           if (pRoom) {
-            bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
+            bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
             if (bIsInTown) {
               pStashUnit = pOperation->sArg.pVictim;
               if (!pStashUnit) {
@@ -113,22 +113,22 @@ static void __stdcall GOLD_HandleStashGoldTransaction(int32_t nGoldAmount, ::SGA
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
+    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (!bIsInTown) {
       return;
     }
 
-    pRoom = D2Common::Units::UNITS_GetRoom(pStashUnit);
+    pRoom = D2Common::Units::UnitGetRoom(pStashUnit);
     if (!pRoom) {
       return;
     }
 
-    bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
+    bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (!bIsInTown) {
       return;
     }
@@ -144,9 +144,9 @@ static void __stdcall GOLD_HandleStashGoldTransaction(int32_t nGoldAmount, ::SGA
     }
     case 0x13:
       if (nGoldAmount > 0) {
-        nCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_goldbank, 0);
+        nCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldbank, 0);
         if (nGoldAmount <= nCurrentGold) {
-          if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0) + nGoldAmount <= D2Common::Units::GetInventoryGoldLimit(pUnit)) {
+          if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0) + nGoldAmount <= D2Common::Units::GetInventoryGoldLimit(pUnit)) {
             ITEMS::Items::Drop::ITEM_GiveGoldOrDrop(pGame, pUnit, nGoldAmount);
             UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_goldbank, -nGoldAmount);
             return;
@@ -159,10 +159,10 @@ static void __stdcall GOLD_HandleStashGoldTransaction(int32_t nGoldAmount, ::SGA
       return;
     case 0x14:
       if (nGoldAmount > 0) {
-        nCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
+        nCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
         if (nGoldAmount <= nCurrentGold) {
           nGoldLimit = D2Common::Units::GetStashGoldLimit(pUnit);
-          nBankGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_goldbank, 0);
+          nBankGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldbank, 0);
           if (nBankGold + nGoldAmount > nGoldLimit) {
             if (nBankGold < nGoldLimit) {
               UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_goldbank, nGoldLimit - nBankGold);
@@ -195,17 +195,17 @@ static int32_t __stdcall CUBE_RemoveAllCubeItems(::SGAMEDATA * pGame, D2ClientSt
     }
 
     int nRemovedCount = 0;
-    D2UnitStrc* pInvNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory);
+    D2UnitStrc* pInvNode = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
     while (pInvNode) {
       D2UnitStrc* pItem;
       pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvNode);
-      pInvNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pInvNode);
+      pInvNode = D2Common::INVENTORY::Inventory::GetNextItem(pInvNode);
       if (pItem) {
-        invPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem);
+        invPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
         if (invPage == INVPAGE_CUBE) {
           itemFlagMask = ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD);
-          D2Common::ITEMS::Items::ITEM_SetServerSideFlag((uint32_t*)&itemFlagMask, 0x20, 1);
-          D2Common::ITEMS::Items::ITEM_SetItemData_ePreviousPage(pItem, 3);
+          D2Common::ITEMS::Items::SetServerSideFlag((uint32_t*)&itemFlagMask, 0x20, 1);
+          D2Common::ITEMS::Items::SetItemDataPreviousPage(pItem, 3);
           GAME::SCmd::Send0x9DRemoveItemFromContainer(pClient, pUnit, pItem, itemFlagMask);
           ITEMS::ItemMode::ITEMMODE_DeleteItemFromInventory(pGame, pUnit, pItem, 0);
           nRemovedCount++;
@@ -220,12 +220,12 @@ static int32_t __stdcall CUBE_RemoveAllCubeItems(::SGAMEDATA * pGame, D2ClientSt
 static int32_t CUBE_CountCubeItems(D2InventoryStrc * pInventory) {
     D2UnitStrc* pItem;
     int nItemCount = 0;
-    D2UnitStrc* pInventoryNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory);
+    D2UnitStrc* pInventoryNode = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
     while (pInventoryNode) {
       eInventoryPage eItemPage;
       pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInventoryNode);
-      pInventoryNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pInventoryNode);
-      eItemPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem);
+      pInventoryNode = D2Common::INVENTORY::Inventory::GetNextItem(pInventoryNode);
+      eItemPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
       if (eItemPage == INVPAGE_CUBE) {
         nItemCount++;
       }
@@ -253,7 +253,7 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
 
     D2ItemsTxt* pInputItemTxt = nullptr;
     if ((pRecipe->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 1) && pRecipe->pInputItem[nInputSlotIndex].nItemClassId != 0xffff) {
-      pInputItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pRecipe->pInputItem[nInputSlotIndex].nItemClassId);
+      pInputItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(pRecipe->pInputItem[nInputSlotIndex].nItemClassId);
     }
 
     D2UnitStrc* pCubeItem;
@@ -263,23 +263,23 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
     int32_t nValue;
     uint32_t nItemCode;
     int32_t nCubeItems = 0;
-    D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory);
+    D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
     while (pNode) {
       D2CubeMainTxt* pRecord = pRecipe;
       pCubeItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
-      pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pNode);
-      if (!pCubeItem || D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pCubeItem) != INVPAGE_CUBE) {
+      pNode = D2Common::INVENTORY::Inventory::GetNextItem(pNode);
+      if (!pCubeItem || D2Common::ITEMS::Items::GetContainingInventoryPage(pCubeItem) != INVPAGE_CUBE) {
         continue;
       }
 
       ++nCubeItems;
       const int32_t nItemClassId = UnitGetClass(pCubeItem);
-      pCubeItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+      pCubeItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
       if (!pCubeItemTxt) {
         continue;
       }
 
-      nItemCode = D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pCubeItem);
+      nItemCode = D2Common::ITEMS::Items::GetItemsTxtCode(pCubeItem);
       if (pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 1) {
         if (pRecord->pInputItem[nInputSlotIndex].nItemClassId != 0xffff) {
           if (pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x80) {
@@ -303,38 +303,38 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
           }
         }
       } else if (pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 2) {
-        if (!D2Common::ITEMS::Items::ITEMS_IsA(pCubeItem, (eD2ItemTypes)pRecord->pInputItem[nInputSlotIndex].nItemClassId)) {
+        if (!D2Common::ITEMS::Items::ITEMSIsA(pCubeItem, (eD2ItemTypes)pRecord->pInputItem[nInputSlotIndex].nItemClassId)) {
           continue;
         }
       }
 
       if (pRecipe->pInputItem[nInputSlotIndex].nQuality && D2Common::ITEMS::Items::GetItemQuality(pCubeItem) != pRecipe->pInputItem[nInputSlotIndex].nQuality) {
         if (pRecipe->pInputItem[nInputSlotIndex].nQuality == QUALITY_TAMPERED) {
-          D2Common::Stats::StatsEx::STATLIST_GetUnitTotalStats(pCubeItem);
+          D2Common::Stats::StatsEx::GetUnitTotalStats(pCubeItem);
         }
         continue;
       }
 
-      if ((pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x40) && D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pCubeItem) != pRecord->pInputItem[nInputSlotIndex].nUniqueItemId - 1) {
+      if ((pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x40) && D2Common::ITEMS::Items::GetItemDataFileIndex(pCubeItem) != pRecord->pInputItem[nInputSlotIndex].nUniqueItemId - 1) {
         continue;
       }
 
       if (pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 4) {
-        if ((uint8_t)D2Common::ITEMS::Items::ITEM_GetSocketsCount(pCubeItem) > 0) {
+        if ((uint8_t)D2Common::ITEMS::Items::GetSocketsCount(pCubeItem) > 0) {
           continue;
         }
       } else if (pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 8) {
-        if ((uint8_t)D2Common::ITEMS::Items::ITEM_GetSocketsCount(pCubeItem) <= 0) {
+        if ((uint8_t)D2Common::ITEMS::Items::GetSocketsCount(pCubeItem) <= 0) {
           continue;
         }
       }
 
       if (pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x20) {
-        if (D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag_IsEthereal(pCubeItem)) {
+        if (D2Common::ITEMS::Items::GetItemDataD2ItemFlagIsEthereal(pCubeItem)) {
           continue;
         }
       } else if (pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x10) {
-        if (!D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag_IsEthereal(pCubeItem)) {
+        if (!D2Common::ITEMS::Items::GetItemDataD2ItemFlagIsEthereal(pCubeItem)) {
           continue;
         }
       }
@@ -353,15 +353,15 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
         }
       }
 
-      if ((pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x800) && (D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pCubeItem) & ITEMFLAG_RUNEWORD)) {
+      if ((pRecord->pInputItem[nInputSlotIndex].wFlagsAndUpgrade & 0x800) && (D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pCubeItem) & ITEMFLAG_RUNEWORD)) {
         continue;
       }
 
-      if (pRecord->nOp == 0x1c && pCubeItemTxt->bQuest && pCubeItemTxt->bQuestDiffCheck && D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, UNITSTAT_questitemdifficulty, 0) < pGame->nDifficulty) {
+      if (pRecord->nOp == 0x1c && pCubeItemTxt->bQuest && pCubeItemTxt->bQuestDiffCheck && D2Common::Stats::StatsEx::StatsGetCurrentStat(pCubeItem, UNITSTAT_questitemdifficulty, 0) < pGame->nDifficulty) {
         continue;
       }
 
-      if (!nInputSlotIndex && (pRecord->pOutputItem[0].nType == 0xff || pRecord->pOutputItem[0].nType == 0xfe) && (pRecord->pOutputItem[0].wFlagsAndUpgrade & 2) && !D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pCubeItem)) {
+      if (!nInputSlotIndex && (pRecord->pOutputItem[0].nType == 0xff || pRecord->pOutputItem[0].nType == 0xfe) && (pRecord->pOutputItem[0].wFlagsAndUpgrade & 2) && !D2Common::ITEMS::Items::GetMaxSockCount(pCubeItem)) {
         continue;
       }
 
@@ -375,13 +375,13 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
           case 0xf: {
             eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
               nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
-              if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, eStatId, 0) < nValue) {
+              if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pCubeItem, eStatId, 0) < nValue) {
                 continue;
               }
             }
@@ -390,13 +390,13 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
           case 0x10: {
             eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
               nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
-              if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, eStatId, 0) > nValue) {
+              if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pCubeItem, eStatId, 0) > nValue) {
                 continue;
               }
             }
@@ -405,13 +405,13 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
           case 0x11: {
             eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
               nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
-              if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, eStatId, 0) == nValue) {
+              if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pCubeItem, eStatId, 0) == nValue) {
                 continue;
               }
             }
@@ -420,13 +420,13 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
           case 0x12: {
             eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
               nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
-              if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pCubeItem, eStatId, 0) != nValue) {
+              if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pCubeItem, eStatId, 0) != nValue) {
                 continue;
               }
             }
@@ -435,13 +435,13 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
           case 0x13: {
             eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
               nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
-              if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pCubeItem, eStatId, 0) < nValue) {
+              if (D2Common::Stats::StatsEx::GetUnitStat(pCubeItem, eStatId, 0) < nValue) {
                 continue;
               }
             }
@@ -450,13 +450,13 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
           case 0x14: {
             eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
               nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
-              if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pCubeItem, eStatId, 0) > nValue) {
+              if (D2Common::Stats::StatsEx::GetUnitStat(pCubeItem, eStatId, 0) > nValue) {
                 continue;
               }
             }
@@ -465,13 +465,13 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
           case 0x15: {
             eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
               nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
-              if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pCubeItem, eStatId, 0) == nValue) {
+              if (D2Common::Stats::StatsEx::GetUnitStat(pCubeItem, eStatId, 0) == nValue) {
                 continue;
               }
             }
@@ -480,13 +480,13 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
           case 0x16: {
             eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
               nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
-              if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pCubeItem, eStatId, 0) != nValue) {
+              if (D2Common::Stats::StatsEx::GetUnitStat(pCubeItem, eStatId, 0) != nValue) {
                 continue;
               }
             }
@@ -495,13 +495,13 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
           case 0x17: {
             eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
               nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
-              if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pCubeItem, eStatId, 0) < nValue) {
+              if (D2Common::Stats::StatsEx::GetStatBonusFromLists(pCubeItem, eStatId, 0) < nValue) {
                 continue;
               }
             }
@@ -510,13 +510,13 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
           case 0x18: {
             eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
               nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
-              if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pCubeItem, eStatId, 0) > nValue) {
+              if (D2Common::Stats::StatsEx::GetStatBonusFromLists(pCubeItem, eStatId, 0) > nValue) {
                 continue;
               }
             }
@@ -525,13 +525,13 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
           case 0x19: {
             eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
               nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
-              if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pCubeItem, eStatId, 0) == nValue) {
+              if (D2Common::Stats::StatsEx::GetStatBonusFromLists(pCubeItem, eStatId, 0) == nValue) {
                 continue;
               }
             }
@@ -540,20 +540,20 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
           case 0x1a: {
             eStatId = pRecord->nParam;
             if ((int32_t)eStatId >= 0 && (int32_t)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
+              pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStatId);
               if (!pItemStatCostTxt) {
                 continue;
               }
 
               nValue = pRecord->nValue >> pItemStatCostTxt->valshift;
-              if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pCubeItem, eStatId, 0) != nValue) {
+              if (D2Common::Stats::StatsEx::GetStatBonusFromLists(pCubeItem, eStatId, 0) != nValue) {
                 continue;
               }
             }
             break;
           }
           case 0x1b: {
-            if (D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pCubeItem) == pRecord->nValue) {
+            if (D2Common::ITEMS::Items::GetItemDataFileIndex(pCubeItem) == pRecord->nValue) {
               continue;
             }
             break;
@@ -564,7 +564,7 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
         }
 
         for (int32_t i = 0; i < 3; ++i) {
-          pMatchedItems->entry[i].nItemLevel = D2Common::ITEMS::Items::ITEM_GetItemData_nItemLevel(pCubeItem);
+          pMatchedItems->entry[i].nItemLevel = D2Common::ITEMS::Items::GetItemDataItemLevel(pCubeItem);
           if (pRecord->pOutputItem[0].wFlagsAndUpgrade & 1) {
             pMatchedItems->entry[i].pUnit1 = pCubeItem;
           }
@@ -576,7 +576,7 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
             if (pCubeItemTxt->dwUberCode != 0x20202020) {
               const int32_t nUpgradeClassId = Fog::Src::Excel::GetClassIdFromName(D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink, pCubeItemTxt->dwUberCode, 0);
               if (nUpgradeClassId >= 0) {
-                D2ItemsTxt* pUpgradeItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nUpgradeClassId);
+                D2ItemsTxt* pUpgradeItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nUpgradeClassId);
                 if (pUpgradeItemTxt && (pGame->bExpansion || (uint16_t)pUpgradeItemTxt->wVersion < 100)) {
                   pMatchedItems->entry[i].nClassId = nUpgradeClassId;
                 }
@@ -586,7 +586,7 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
             if (pCubeItemTxt->dwUltraCode != 0x20202020) {
               const int32_t nUpgradeClassId = Fog::Src::Excel::GetClassIdFromName(D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink, pCubeItemTxt->dwUltraCode, 0);
               if (nUpgradeClassId >= 0) {
-                D2ItemsTxt* pUpgradeItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nUpgradeClassId);
+                D2ItemsTxt* pUpgradeItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nUpgradeClassId);
                 if (pUpgradeItemTxt && (pGame->bExpansion || (uint16_t)pUpgradeItemTxt->wVersion < 100)) {
                   pMatchedItems->entry[i].nClassId = nUpgradeClassId;
                 }
@@ -600,7 +600,7 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
             if (pCubeItemTxt->dwUberCode != 0x20202020) {
               const int32_t nUpgradeClassId = Fog::Src::Excel::GetClassIdFromName(D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink, pCubeItemTxt->dwUberCode, 0);
               if (nUpgradeClassId >= 0) {
-                D2ItemsTxt* pUpgradeItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nUpgradeClassId);
+                D2ItemsTxt* pUpgradeItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nUpgradeClassId);
                 if (pUpgradeItemTxt && (pGame->bExpansion || (uint16_t)pUpgradeItemTxt->wVersion < 100)) {
                   pMatchedItems->entry[i].nClassId = nUpgradeClassId;
                 }
@@ -610,7 +610,7 @@ uint32_t __fastcall CUBE_MatchInputDescriptorToCubeItems(::SGAMEDATA * pGame, D2
             if (pCubeItemTxt->dwUltraCode != 0x20202020) {
               const int32_t nUpgradeClassId = Fog::Src::Excel::GetClassIdFromName(D2Common::ITEMS::Items::sgptDataTable->sTxtItemsLink, pCubeItemTxt->dwUltraCode, 0);
               if (nUpgradeClassId >= 0) {
-                D2ItemsTxt* pUpgradeItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nUpgradeClassId);
+                D2ItemsTxt* pUpgradeItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nUpgradeClassId);
                 if (pUpgradeItemTxt && (pGame->bExpansion || (uint16_t)pUpgradeItemTxt->wVersion < 100)) {
                   pMatchedItems->entry[i].nClassId = nUpgradeClassId;
                 }
@@ -667,14 +667,14 @@ static BOOL __stdcall CUBE_ValidateRecipeInputs(::SGAMEDATA * pGame, D2CubeSetup
 uint16_t __fastcall ITEM_SelectRandomItemClassByType(::SGAMEDATA * pGame, int32_t nItemLevel, eD2ItemTypes eItemType) {
     BOOL bTypeMatch;
     uint16_t aCandidateIds[256];
-    D2ItemsTableStrc* pItemTbl = D2Common::DATATBLS::ItemTbls::TXT_Items_GetSize();
+    D2ItemsTableStrc* pItemTbl = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     uint32_t nCandidateCount = 0;
     if (!pItemTbl) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 900);
       exit(-1);
     }
 
-    const uint32_t nFirstId = D2Common::Seed::RANDOM_RandomNumberSelector(&pGame->pGameSeed, pItemTbl->nSize);
+    const uint32_t nFirstId = D2Common::Seed::RandomRandomNumberSelector(&pGame->pGameSeed, pItemTbl->nSize);
     uint32_t nEndId = nFirstId - 1;
     if ((int)nEndId < 0) {
       nEndId = pItemTbl->nSize - 1;
@@ -686,7 +686,7 @@ uint16_t __fastcall ITEM_SelectRandomItemClassByType(::SGAMEDATA * pGame, int32_
           break;
         }
 
-        bTypeMatch = D2Common::ITEMS::Items::TXT_ItemTypes_CheckEquivalence(nCurrentId, eItemType);
+        bTypeMatch = D2Common::ITEMS::Items::ItemTypesCheckEquivalence(nCurrentId, eItemType);
         if (bTypeMatch) {
           const uint16_t nExpansionItemFormat = 100;
           const D2ItemsTxt* pItemRecord = pItemTbl->pItems + nCurrentId;
@@ -706,7 +706,7 @@ uint16_t __fastcall ITEM_SelectRandomItemClassByType(::SGAMEDATA * pGame, int32_
     if (!nCandidateCount) {
       return 0;
     }
-    const uint32_t nSelection = D2Common::Seed::RANDOM_RandomNumberSelector(&pGame->pGameSeed, nCandidateCount);
+    const uint32_t nSelection = D2Common::Seed::RandomRandomNumberSelector(&pGame->pGameSeed, nCandidateCount);
     return aCandidateIds[nSelection];
 }
 
@@ -787,13 +787,13 @@ D2UnitStrc * __fastcall CUBE_GenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pU
         nItemLevel = pOutput->nLvl;
       } else {
         if (pOutput->nPLvl) {
-          nItemLevel = CUBE_ApplyPercent(D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0), pOutput->nPLvl, 100);
+          nItemLevel = CUBE_ApplyPercent(D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0), pOutput->nPLvl, 100);
         }
         if (pOutput->nILvl) {
           nItemLevel += CUBE_ApplyPercent(pMatchedItems->entry[nOutput].nItemLevel, pOutput->nILvl, 100);
         }
       }
-      nItemLevel = min(max(nItemLevel, 1), D2Common::DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(0));
+      nItemLevel = min(max(nItemLevel, 1), D2Common::DATATBLS::DataTbls::ExperienceGetMaxLevel(0));
 
       if (pOutput->nType && pOutput->nType < 4) {
         D2CubeSpecialOutput pfSpecialOutput = CUBESPECIALOUTPUT[pOutput->nType];
@@ -804,7 +804,7 @@ D2UnitStrc * __fastcall CUBE_GenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pU
 
       if (pOutput->wFlagsAndUpgrade & 1) {
         D2UnitStrc* pInputItem = pMatchedItems->entry[nOutput].pUnit1;
-        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pInputItem, INVPAGE_None);
+        D2Common::ITEMS::Items::SetItemDataPage(pInputItem, INVPAGE_None);
         D2Common::Units::ChangeAnimMode(pInputItem, 4);
         D2UnitStrc* pItem = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pInputItem, nullptr, abRemoveInput[nOutput] == FALSE);
         int nClassId = 0;
@@ -824,15 +824,15 @@ D2UnitStrc * __fastcall CUBE_GenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pU
         ITEMS::Items::Drop::ITEM_InitItemBaseStats(pGame, &pItem, nullptr, 0);
         apOutputItems[nOutput] = pItem;
         D2Common::Units::ChangeAnimMode(pItem, 4);
-        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pInputItem, INVPAGE_CUBE);
+        D2Common::ITEMS::Items::SetItemDataPage(pInputItem, INVPAGE_CUBE);
       } else if (pOutput->nType == 0xfe) {
         D2UnitStrc* pInputItem = pMatchedItems->entry[nOutput].pUnit1;
-        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pInputItem, INVPAGE_None);
+        D2Common::ITEMS::Items::SetItemDataPage(pInputItem, INVPAGE_None);
         D2Common::Units::ChangeAnimMode(pInputItem, 4);
         D2UnitStrc* pItem = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pInputItem, nullptr, abRemoveInput[nOutput] == FALSE);
         apOutputItems[nOutput] = pItem;
         D2Common::Units::ChangeAnimMode(pItem, 4);
-        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pInputItem, INVPAGE_CUBE);
+        D2Common::ITEMS::Items::SetItemDataPage(pInputItem, INVPAGE_CUBE);
         if (pOutput->nQuality == QUALITY_TAMPERED) {
           uint16_t wRarePrefix = SKILLS::Items::ITEMMOD_SelectMagicAffixVersioned(pItem, 1);
           uint16_t wRareSuffix = SKILLS::Items::ITEMMOD_SelectMagicAffixVersioned(pItem, 0);
@@ -857,9 +857,9 @@ D2UnitStrc * __fastcall CUBE_GenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pU
             D2UnitStrc* pInputItem = pMatchedItems->entry[nOutput].pUnit1;
             if (pInputItem) {
               nQuality = (uint8_t)D2Common::ITEMS::Items::GetItemQuality(pInputItem);
-              int nFileIndex = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pInputItem);
+              int nFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pInputItem);
               wFileIndex = (uint16_t)(nFileIndex + 1);
-              nItemLevel = D2Common::ITEMS::Items::ITEM_GetItemData_nItemLevel(pInputItem);
+              nItemLevel = D2Common::ITEMS::Items::GetItemDataItemLevel(pInputItem);
               if (nQuality == QUALITY_UNIQUE && !(pGame->fUniqueSpawn[nFileIndex >> 5] & Fog::BitBuffer::gadwBitMasks[nFileIndex & 0x1f])) {
                 nUniqueIndex = nFileIndex;
               }
@@ -924,14 +924,14 @@ D2UnitStrc * __fastcall CUBE_GenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pU
           if (pOutput->wFlagsAndUpgrade & 0x20) {
             D2UnitStrc* pInputItem = pMatchedItems->entry[nOutput].pUnit1;
             if (pInputItem && pInputItem->pInventory) {
-              D2UnitStrc* pSocketNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInputItem->pInventory);
+              D2UnitStrc* pSocketNode = D2Common::INVENTORY::Inventory::GetFirstItem(pInputItem->pInventory);
               while (pSocketNode) {
-                D2UnitStrc* pNextNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pSocketNode);
+                D2UnitStrc* pNextNode = D2Common::INVENTORY::Inventory::GetNextItem(pSocketNode);
                 D2UnitStrc* pSocketed = D2Common::INVENTORY::Inventory::GetCarriedItem(pSocketNode);
                 if (pSocketed) {
                   D2UnitStrc* pExtracted = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pSocketed, nullptr, 1);
                   if (pExtracted) {
-                    D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pExtracted, INVPAGE_None);
+                    D2Common::ITEMS::Items::SetItemDataPage(pExtracted, INVPAGE_None);
                     D2Common::Units::ChangeAnimMode(pExtracted, 4);
                     apExtractedItems[nExtractedItemCount++] = pExtracted;
                   }
@@ -951,26 +951,26 @@ D2UnitStrc * __fastcall CUBE_GenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pU
               sProperty.fparam = pMod->nModParam;
               sProperty.fmin = pMod->nModMin;
               sProperty.fmax = pMod->nModMax;
-              D2Common::ITEMS::ItemMods::ITEMMOD_ApplyRunewordProperties(pItem, &sProperty, pGame->bExpansion);
+              D2Common::ITEMS::ItemMods::ApplyRunewordProperties(pItem, &sProperty, pGame->bExpansion);
             }
           }
         }
 
         if (pOutput->wFlagsAndUpgrade & 0x200) {
           if (D2Common::ITEMS::Items::IsStackable(pItem) && pOutput->nQuantity > 0) {
-            int nQuantity = D2Common::ITEMS::Items::ITEM_GetMaxStack(pItem);
+            int nQuantity = D2Common::ITEMS::Items::GetMaxStack(pItem);
             if (nQuantity >= pOutput->nQuantity) {
               nQuantity = pOutput->nQuantity;
             }
-            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_quantity, nQuantity, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_quantity, nQuantity, 0);
           }
 
           if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0x504, ".\\PLAYER\\PlrTrade.cpp")) {
             ITEMS::ItemMode::ITEMMODE_ProcessItemFlags(pGame, pUnit, pItem);
           } else {
-            int nMaxDurability = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_maxdurability, 0);
-            if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pItem, UNITSTAT_durability, 0) < nMaxDurability) {
-              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_durability, nMaxDurability, 0);
+            int nMaxDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_maxdurability, 0);
+            if (D2Common::Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_durability, 0) < nMaxDurability) {
+              D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_durability, nMaxDurability, 0);
             }
           }
         }
@@ -980,8 +980,8 @@ D2UnitStrc * __fastcall CUBE_GenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pU
         }
 
         if (pOutput->wFlagsAndUpgrade & 2) {
-          if (pOutput->nQuantity && !D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_item_numsockets, 0) && !(D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pItem) & ITEMFLAG_SOCKETED)) {
-            int nSockets = D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pItem);
+          if (pOutput->nQuantity && !D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_item_numsockets, 0) && !(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pItem) & ITEMFLAG_SOCKETED)) {
+            int nSockets = D2Common::ITEMS::Items::GetMaxSockCount(pItem);
             if (nSockets >= pOutput->nQuantity) {
               nSockets = pOutput->nQuantity;
             }
@@ -1002,16 +1002,16 @@ D2UnitStrc * __fastcall CUBE_GenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pU
                 break;
             }
             if (nSockets > 0) {
-              D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_SOCKETED, 1);
+              D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_SOCKETED, 1);
               D2Common::ITEMS::Items::ITEM_RollSocketCount(pItem, nSockets);
             }
           }
         } else if (pOutput->nQuantity && D2Common::ITEMS::Items::IsStackable(pItem)) {
-          int nQuantity = D2Common::ITEMS::Items::ITEM_GetMaxStack(pItem);
+          int nQuantity = D2Common::ITEMS::Items::GetMaxStack(pItem);
           if (nQuantity >= pOutput->nQuantity) {
             nQuantity = pOutput->nQuantity;
           }
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pItem, UNITSTAT_quantity, nQuantity, 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_quantity, nQuantity, 0);
         }
       }
     }
@@ -1025,12 +1025,12 @@ D2UnitStrc * __fastcall CUBE_GenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pU
           continue;
         }
 
-        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_CUBE);
+        D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_CUBE);
         if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\PLAYER\\PlrTrade.cpp", 0x55b, pGame, pUnit, !pItem ? -1 : UnitGetId(pItem), 0, 0, 1, 1, nullptr)) {
           UNIT::SUnit::FreeServerUnit(pGame, pItem);
         } else {
-          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
-          D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pItem ? -1 : UnitGetClass(pItem));
+          D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
+          D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pItem ? -1 : UnitGetClass(pItem));
           if (pItemTxt->bQuest) {
             if (pItemTxt->dwCode == 0x20747368) {
               Quests::QUESTS::A2Q2::Q10_OnStaffAssembledViaCube(pGame, pUnit);
@@ -1047,11 +1047,11 @@ D2UnitStrc * __fastcall CUBE_GenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pU
           continue;
         }
 
-        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_CUBE);
+        D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_CUBE);
         if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\PLAYER\\PlrTrade.cpp", 0x57c, pGame, pUnit, !pItem ? -1 : UnitGetId(pItem), 0, 0, 1, 1, nullptr)) {
           UNIT::SUnit::FreeServerUnit(pGame, pItem);
         } else {
-          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
+          D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
         }
       }
 
@@ -1070,7 +1070,7 @@ void __stdcall GetDateUnused(int * pnDate) {
     pnDate[3] = (uint32_t)sSystemTime.wYear;
 }
 
-// Server-side Horadric Cube recipe engine. Counts items currently in the player's cube, then scans every CubMain.txt recipe checking gating conditions: enabled (or debug-allow-disabled), expansion/version, ladder-only vs SP, min difficulty, required class, exact input count. Recipes with nOp 1-2 add calendar gates (day-of-month range, day-of-week); nOp 3-14 add a player-stat threshold compared (</>/==) against nValue right-shifted by the stat's valshift, where the stat is read three different ways (3-6 GetStatUnsignedValue, 7-10 SERVER_GetUnitStat, 11-14 STATLIST_GetStatBonusFromLists). On the first recipe whose gates pass AND whose item inputs validate (CUBE_ValidateRecipeInputs), calls CUBE_GenerateOutput to consume inputs and produce the result, then returns. No-op if player null or cube empty.
+// Server-side Horadric Cube recipe engine. Counts items currently in the player's cube, then scans every CubMain.txt recipe checking gating conditions: enabled (or debug-allow-disabled), expansion/version, ladder-only vs SP, min difficulty, required class, exact input count. Recipes with nOp 1-2 add calendar gates (day-of-month range, day-of-week); nOp 3-14 add a player-stat threshold compared (</>/==) against nValue right-shifted by the stat's valshift, where the stat is read three different ways (3-6 GetStatUnsignedValue, 7-10 GetUnitStat, 11-14 GetStatBonusFromLists). On the first recipe whose gates pass AND whose item inputs validate (CUBE_ValidateRecipeInputs), calls CUBE_GenerateOutput to consume inputs and produce the result, then returns. No-op if player null or cube empty.
 static void __stdcall CUBE_MatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
     // Static local variables (originally global data)
     static BOOL gbCubeAllowDisabledRecipes; D2_STATIC_GUARD_BSS(gbCubeAllowDisabledRecipes, "D2Game::PLAYER::PlayerTrade::CUBE_MatchAndExecuteRecipe::gbCubeAllowDisabledRecipes");
@@ -1079,7 +1079,7 @@ static void __stdcall CUBE_MatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc
       return;
     }
 
-    const int nTotalRecipes = D2Common::Txt::Cube::CUBE_GetRecipeCount();
+    const int nTotalRecipes = D2Common::Txt::Cube::GetRecipeCount();
     const int nCubeItemCount = CUBE_CountCubeItems(pPlayer->pInventory);
     if (nCubeItemCount <= 0) {
       return;
@@ -1091,7 +1091,7 @@ static void __stdcall CUBE_MatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc
     int aDate[4];
     aDate[0] = sLocalTime.wDayOfWeek + 1;
     for (int iRecipe = 0; iRecipe < nTotalRecipes; iRecipe++) {
-      D2CubeMainTxt* pRecipe = D2Common::Txt::Cube::CUBE_GetRecipeByIndex(iRecipe);
+      D2CubeMainTxt* pRecipe = D2Common::Txt::Cube::GetRecipeByIndex(iRecipe);
       if (!pRecipe) {
         return;
       }
@@ -1118,144 +1118,144 @@ static void __stdcall CUBE_MatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc
             break;
           case 3:
             if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nParam);
               if (!pStatCostTxt) {
                 continue;
               }
               const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
-              if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, pRecipe->nParam, 0) < nThreshold) {
+              if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, pRecipe->nParam, 0) < nThreshold) {
                 continue;
               }
             }
             break;
           case 4:
             if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nParam);
               if (!pStatCostTxt) {
                 continue;
               }
               const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
-              if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, pRecipe->nParam, 0) > nThreshold) {
+              if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, pRecipe->nParam, 0) > nThreshold) {
                 continue;
               }
             }
             break;
           case 5:
             if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nParam);
               if (!pStatCostTxt) {
                 continue;
               }
               const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
-              if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, pRecipe->nParam, 0) == nThreshold) {
+              if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, pRecipe->nParam, 0) == nThreshold) {
                 continue;
               }
             }
             break;
           case 6:
             if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nParam);
               if (!pStatCostTxt) {
                 continue;
               }
               const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
-              if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, pRecipe->nParam, 0) != nThreshold) {
+              if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, pRecipe->nParam, 0) != nThreshold) {
                 continue;
               }
             }
             break;
           case 7:
             if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nParam);
               if (!pStatCostTxt) {
                 continue;
               }
               const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
-              if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, pRecipe->nParam, 0) < nThreshold) {
+              if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, pRecipe->nParam, 0) < nThreshold) {
                 continue;
               }
             }
             break;
           case 8:
             if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nParam);
               if (!pStatCostTxt) {
                 continue;
               }
               const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
-              if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, pRecipe->nParam, 0) > nThreshold) {
+              if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, pRecipe->nParam, 0) > nThreshold) {
                 continue;
               }
             }
             break;
           case 9:
             if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nParam);
               if (!pStatCostTxt) {
                 continue;
               }
               const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
-              if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, pRecipe->nParam, 0) == nThreshold) {
+              if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, pRecipe->nParam, 0) == nThreshold) {
                 continue;
               }
             }
             break;
           case 10:
             if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nParam);
               if (!pStatCostTxt) {
                 continue;
               }
               const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
-              if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, pRecipe->nParam, 0) != nThreshold) {
+              if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, pRecipe->nParam, 0) != nThreshold) {
                 continue;
               }
             }
             break;
           case 11:
             if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nParam);
               if (!pStatCostTxt) {
                 continue;
               }
               const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
-              if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pPlayer, pRecipe->nParam, 0) < nThreshold) {
+              if (D2Common::Stats::StatsEx::GetStatBonusFromLists(pPlayer, pRecipe->nParam, 0) < nThreshold) {
                 continue;
               }
             }
             break;
           case 12:
             if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nParam);
               if (!pStatCostTxt) {
                 continue;
               }
               const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
-              if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pPlayer, pRecipe->nParam, 0) > nThreshold) {
+              if (D2Common::Stats::StatsEx::GetStatBonusFromLists(pPlayer, pRecipe->nParam, 0) > nThreshold) {
                 continue;
               }
             }
             break;
           case 13:
             if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nParam);
               if (!pStatCostTxt) {
                 continue;
               }
               const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
-              if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pPlayer, pRecipe->nParam, 0) == nThreshold) {
+              if (D2Common::Stats::StatsEx::GetStatBonusFromLists(pPlayer, pRecipe->nParam, 0) == nThreshold) {
                 continue;
               }
             }
             break;
           case 14:
             if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(pRecipe->nParam);
               if (!pStatCostTxt) {
                 continue;
               }
               const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
-              if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pPlayer, pRecipe->nParam, 0) != nThreshold) {
+              if (D2Common::Stats::StatsEx::GetStatBonusFromLists(pPlayer, pRecipe->nParam, 0) != nThreshold) {
                 continue;
               }
             }
@@ -1317,7 +1317,7 @@ static bool InitCopyInventoryForTrade(::SGAMEDATA * pGame, D2UnitStrc * pUnitStr
       pCopy->pUidPairList = 0;
       pCopy->nGoldOffered = 0;
       pCopy->dwAcceptLockEndTick = 0;
-      uint32_t nCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnitStrc, UNITSTAT_gold, 0);
+      uint32_t nCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnitStrc, UNITSTAT_gold, 0);
       pCopy->nGold = nCurrentGold;
       pPlayerData->pTradeCopyInventory = pCopy;
       return true;
@@ -1380,7 +1380,7 @@ void __fastcall TRADE_RestoreInventoryFromBackup(::SGAMEDATA * pGame, D2UnitStrc
       int iInvPage;
       i = 1;
       do {
-        D2Common::INVENTORY::Inventory::NullSub_2Arg(pUnit->pInventory, i);
+        D2Common::INVENTORY::Inventory::Unknown5(pUnit->pInventory, i);
         i++;
       } while (i < 0xd);
 
@@ -1392,7 +1392,7 @@ void __fastcall TRADE_RestoreInventoryFromBackup(::SGAMEDATA * pGame, D2UnitStrc
 
       GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, 0);
       PlayerSave::PLRSAVE_DispatchItemLoadByFormat(pGame, pUnit, pTradeCopy->pSaveBuffer, 0x60, 0x2000, 0, (uint32_t*)&pSavePtr);
-      iInvPage = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
+      iInvPage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
       uD2UnitMode t1_c1 = pUnit->eAnimMode;
       if (!(iInvPage > 0 && t1_c1.ePlayerMode != Death && t1_c1.ePlayerMode != eD2PlayerAnimMode_ns::Dead)) {
         return;
@@ -1427,10 +1427,10 @@ void __fastcall SendEventMsg(D2UnitStrc * pUnit, uint8_t nMessageType, char * sz
 
 // Checks if player has any items in the cube. Returns 1 if at least one item is in INVPAGE_CUBE, 0 otherwise. Used by trade validation to prevent trading while items are in the cube.
 static BOOL CUBE_HasAnyItemsInCube(D2UnitStrc * pPlayer) {
-    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pPlayer->pInventory);
+    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetFirstItem(pPlayer->pInventory);
     while (pItem) {
-      D2UnitStrc* pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItem);
-      if (D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(D2Common::INVENTORY::Inventory::GetCarriedItem(pItem)) == INVPAGE_CUBE) {
+      D2UnitStrc* pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pItem);
+      if (D2Common::ITEMS::Items::GetContainingInventoryPage(D2Common::INVENTORY::Inventory::GetCarriedItem(pItem)) == INVPAGE_CUBE) {
         return 1;
       }
 
@@ -1470,7 +1470,7 @@ void __fastcall CheckIfCanStartTradeWithPlayer(::SGAMEDATA * pGame, D2UnitStrc *
           SendEventMsg(pUnit, '\t', nullptr);
           pDataSelf->nAiState = dwTick;
         }
-      } else if (D2Common::DUNGEON::Dungeon::IsTownLevelId(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit))) && D2Common::DUNGEON::Dungeon::IsTownLevelId(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pOtherUnit)))) {
+      } else if (D2Common::DUNGEON::Dungeon::IsTownLevelId(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit))) && D2Common::DUNGEON::Dungeon::IsTownLevelId(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pOtherUnit)))) {
         UNIT::SUnit::SetInteractInfo(pUnit, UNIT_PLAYER, !pOtherUnit ? -1 : UnitGetId(pOtherUnit));
         UNIT::SUnit::SetInteractInfo(pOtherUnit, UNIT_PLAYER, !pUnit ? -1 : UnitGetId(pUnit));
         GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x947), 0);
@@ -1498,12 +1498,12 @@ void __thiscall TRADE_SendTradeCompleteToPlayers(D2UnitStrc * pThis, D2UnitStrc 
 // @sourcefile .\PLAYER\PlrTrade.cpp
 static void __stdcall SetStatsOnEar(BOOL bHardcore, D2UnitStrc * pUnit, D2UnitStrc * pOther) {
     char* szPlayerName;
-    eD2ItemTypes eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pOther);
+    eD2ItemTypes eItemType = D2Common::ITEMS::Items::GetItemDataType(pOther);
     if (eItemType == ITEMTYPE_PlayerBodyPart) {
-      szPlayerName = D2Common::ITEMS::Items::ITEM_GetItemData_szPlayerName(pUnit);
-      D2Common::ITEMS::Items::ITEMS_SetPlayerName(pOther, szPlayerName);
-      D2Common::ITEMS::Items::ITEM_SetItemData_nEarLevel(pOther, D2Common::ITEMS::Items::ITEM_GetItemData_nEarLevel(pUnit));
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pOther, ITEMFLAG_HARDCORE, bHardcore);
+      szPlayerName = D2Common::ITEMS::Items::GetItemDataPlayerName(pUnit);
+      D2Common::ITEMS::Items::SetPlayerName(pOther, szPlayerName);
+      D2Common::ITEMS::Items::SetItemDataEarLevel(pOther, D2Common::ITEMS::Items::GetItemDataEarLevel(pUnit));
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pOther, ITEMFLAG_HARDCORE, bHardcore);
       return;
     }
 
@@ -1512,8 +1512,8 @@ static void __stdcall SetStatsOnEar(BOOL bHardcore, D2UnitStrc * pUnit, D2UnitSt
       return;
     }
 
-    szPlayerName = D2Common::ITEMS::Items::ITEM_GetItemData_szPlayerName(pUnit);
-    D2Common::ITEMS::Items::ITEMS_SetPlayerName(pOther, szPlayerName);
+    szPlayerName = D2Common::ITEMS::Items::GetItemDataPlayerName(pUnit);
+    D2Common::ITEMS::Items::SetPlayerName(pOther, szPlayerName);
 }
 
 // Trade/corpse-recovery helper: iterates all items in pUnit's inventory, clones each INVPAGE_MERC item via ITEM_CloneFromSerializedData, sets ear stats if applicable, marks it for update, moves it to INVPAGE_INVENTORY, and places it into pUnit2's inventory via SERVER_ItemToInventory. Also iterates INVPAGE_CORPSE items: strips them from pUnit's inventory (sends 0x9D remove packet) and deletes them. Sends trade-action packet 0x77 opcode 10 (fail) to both parties and returns 0 on any placement failure; returns 1 on full success.
@@ -1521,17 +1521,17 @@ static void __stdcall SetStatsOnEar(BOOL bHardcore, D2UnitStrc * pUnit, D2UnitSt
 // 1.14d mac: 00212e8f
 static uint8_t __stdcall LoopsOverAllItemsAndPutInInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     const BOOL bHardcore = GAME::Clients::CLIENT_TestFileFlags(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x9bb), 4);
-    D2UnitStrc* pItemNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory);
+    D2UnitStrc* pItemNode = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
     if (pItemNode) {
       do {
         D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItemNode);
-        D2UnitStrc* pNextNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItemNode);
-        if (D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem) == INVPAGE_TRADEGRID2) {
+        D2UnitStrc* pNextNode = D2Common::INVENTORY::Inventory::GetNextItem(pItemNode);
+        if (D2Common::ITEMS::Items::GetContainingInventoryPage(pItem) == INVPAGE_TRADEGRID2) {
           D2UnitStrc* pClonedItem = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pItem, nullptr, 0);
           if (pClonedItem) {
             SetStatsOnEar(bHardcore, pItem, pClonedItem);
             D2Common::Units::ChangeAnimMode(pClonedItem, 4);
-            D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pClonedItem, INVPAGE_INVENTORY);
+            D2Common::ITEMS::Items::SetItemDataPage(pClonedItem, INVPAGE_INVENTORY);
             const uint32_t nClonedItemGUID = UnitGetId(pClonedItem);
             if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\PLAYER\\PlrTrade.cpp", 0x9cf, pGame, pUnit2, nClonedItemGUID, 0, 0, 1, 1, nullptr)) {
               GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x9d1), 10);
@@ -1552,19 +1552,19 @@ static uint8_t __stdcall LoopsOverAllItemsAndPutInInventory(::SGAMEDATA * pGame,
     }
 
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x9e4);
-    pItemNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory);
+    pItemNode = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
     while (pItemNode) {
-      D2UnitStrc* pNextNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItemNode);
+      D2UnitStrc* pNextNode = D2Common::INVENTORY::Inventory::GetNextItem(pItemNode);
       D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItemNode);
-      const eInventoryPage ePage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem);
+      const eInventoryPage ePage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
       if (ePage == INVPAGE_TRADEGRID1 || ePage == INVPAGE_TRADEGRID2) {
         if (ePage == INVPAGE_TRADEGRID2) {
           ITEMS::ItemMode::ITEMMODE_ResetBookScrollSkillQuantity(pUnit, pItem);
         }
 
         uint32_t nItemFlags = 0;
-        D2Common::ITEMS::Items::ITEM_SetServerSideFlag(&nItemFlags, 0x20, 1);
-        D2Common::ITEMS::Items::ITEM_SetItemData_ePreviousPage(pItem, ePage);
+        D2Common::ITEMS::Items::SetServerSideFlag(&nItemFlags, 0x20, 1);
+        D2Common::ITEMS::Items::SetItemDataPreviousPage(pItem, ePage);
         GAME::SCmd::Send0x9DRemoveItemFromContainer(pClient, pUnit, pItem, nItemFlags);
         ITEMS::ItemMode::ITEMMODE_DeleteItemFromInventory(pGame, pUnit, pItem, 0);
       }
@@ -1577,11 +1577,11 @@ static uint8_t __stdcall LoopsOverAllItemsAndPutInInventory(::SGAMEDATA * pGame,
 
 // 1.14d mac: 00212e29
 static BOOL __stdcall HasMercItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit2, D2UnitStrc * pUnit) {
-    D2UnitStrc* pItemNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit2->pInventory);
+    D2UnitStrc* pItemNode = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit2->pInventory);
     while (pItemNode) {
       D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItemNode);
-      pItemNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItemNode);
-      if (D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem) == INVPAGE_TRADEGRID2 && !ITEMS::ItemMode::SERVER_CheckIfPickable(pGame, pUnit, pItem)) {
+      pItemNode = D2Common::INVENTORY::Inventory::GetNextItem(pItemNode);
+      if (D2Common::ITEMS::Items::GetContainingInventoryPage(pItem) == INVPAGE_TRADEGRID2 && !ITEMS::ItemMode::SERVER_CheckIfPickable(pGame, pUnit, pItem)) {
         return 0;
       }
     }
@@ -1775,7 +1775,7 @@ uint32_t __fastcall PLRTRADE_ValidateAndInitiateTrade(::SGAMEDATA * pGame, D2Uni
           bTradeAllowed = 0;
         }
         if (pItemUnit && UnitGetType(pItemUnit) == UNIT_ITEM) {
-          pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(GetClassIdInline(pItemUnit));
+          pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pItemUnit));
           if (pItemTxt->bQuest != '\0') {
             /* box */ if (pItemTxt->dwCode == 0x20786f62) {
               _bInteractValid = CUBE_HasAnyItemsInCube(pUnit);
@@ -1830,9 +1830,9 @@ BOOL __fastcall PLAYERTRADE_CheckNoEquippedTradeItems(::SGAMEDATA * pGameStrc, D
       return 1;
     }
 
-    for (pItemNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory); pItemNode; pItemNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItemNode)) {
+    for (pItemNode = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); pItemNode; pItemNode = D2Common::INVENTORY::Inventory::GetNextItem(pItemNode)) {
       int32_t iVar1;
-      iVar1 = D2Common::INVENTORY::Inventory::ITEM_GetItemData_eD2InventoryGridType(pItemNode);
+      iVar1 = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pItemNode);
       if (iVar1 == 2) {
         return 0;
       }
@@ -1868,23 +1868,23 @@ void __fastcall RemoveTradeItemMabye(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
     GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x84f), 0x92, 0, D2Common::Units::GetGUIDInline(pUnit));
     UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)SendRemoveItemDisplayPacket0x92, pUnit);
     D2UnitStrc* pNext;
-    for (D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory); pNode; pNode = pNext) {
+    for (D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); pNode; pNode = pNext) {
       D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
-      pNext = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pNode);
+      pNext = D2Common::INVENTORY::Inventory::GetNextItem(pNode);
       if (pItem && UnitGetType(pItem) == UNIT_ITEM) {
         if (pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Container) {
           ITEMS::ItemMode::ITEMMODE_ResetBookScrollSkillQuantity(pUnit, pItem);
         }
 
         D2Common::INVENTORY::Inventory::UpsertToUpdateList(pUnit->pInventory, pItem);
-        D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pItem, ITEMCMD_DELETE, 1);
+        D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pItem, ITEMCMD_DELETE, 1);
       }
     }
 
-    D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory);
+    D2UnitStrc* pCursorItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory);
     if (pCursorItem && UnitGetType(pCursorItem) == UNIT_ITEM) {
       D2Common::INVENTORY::Inventory::UpsertToUpdateList(pUnit->pInventory, pCursorItem);
-      D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pCursorItem, ITEMCMD_DELETE, 1);
+      D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pCursorItem, ITEMCMD_DELETE, 1);
     }
 
     ITEMS::ItemMode::ITEMMODE_RemoveEquippedItemsAndStats(pGame, pUnit);
@@ -1964,12 +1964,12 @@ static void __stdcall PLRTRADE_ExecuteTrade(::SGAMEDATA * pGame, D2UnitStrc * pU
     {
       D2TradeRecordStrc* pTradeRecord = pPlayerData1->pTradeCopyInventory;
       if (pTradeRecord->nGoldOffered) {
-        if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_gold, 0) < (int)pTradeRecord->nGoldOffered) {
+        if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_gold, 0) < (int)pTradeRecord->nGoldOffered) {
           PLRTRADE_ResetTradeState(pPlayerData1, pPlayerData2, pUnit2, pGame, pUnit);
           return;
         }
 
-        if ((uint32_t)(D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0) + pTradeRecord->nGoldOffered) > (uint32_t)D2Common::Units::GetInventoryGoldLimit(pUnit)) {
+        if ((uint32_t)(D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0) + pTradeRecord->nGoldOffered) > (uint32_t)D2Common::Units::GetInventoryGoldLimit(pUnit)) {
           PLRTRADE_ResetTradeState(pPlayerData1, pPlayerData2, pUnit2, pGame, pUnit);
           GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0xa2d), 10);
           GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xa2e), 9);
@@ -1981,12 +1981,12 @@ static void __stdcall PLRTRADE_ExecuteTrade(::SGAMEDATA * pGame, D2UnitStrc * pU
     {
       D2TradeRecordStrc* pTradeRecord = pPlayerData2->pTradeCopyInventory;
       if (pTradeRecord->nGoldOffered) {
-        if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0) < (int)pTradeRecord->nGoldOffered) {
+        if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0) < (int)pTradeRecord->nGoldOffered) {
           PLRTRADE_ResetTradeState(pPlayerData1, pPlayerData2, pUnit2, pGame, pUnit);
           return;
         }
 
-        if ((uint32_t)(D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_gold, 0) + pTradeRecord->nGoldOffered) > (uint32_t)D2Common::Units::GetInventoryGoldLimit(pUnit2)) {
+        if ((uint32_t)(D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_gold, 0) + pTradeRecord->nGoldOffered) > (uint32_t)D2Common::Units::GetInventoryGoldLimit(pUnit2)) {
           PLRTRADE_ResetTradeState(pPlayerData1, pPlayerData2, pUnit2, pGame, pUnit);
           GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0xa41), 9);
           GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xa42), 10);
@@ -1996,7 +1996,7 @@ static void __stdcall PLRTRADE_ExecuteTrade(::SGAMEDATA * pGame, D2UnitStrc * pU
     }
 
     BOOL bInventoryFull = 0;
-    if (!D2Common::INVENTORY::Inventory::INVENTORY_CanItemsBeTraded(pGame->pMemoryPool, pUnit2, pUnit, &bInventoryFull)) {
+    if (!D2Common::INVENTORY::Inventory::CanItemsBeTraded(pGame->pMemoryPool, pUnit2, pUnit, &bInventoryFull)) {
       pPlayerData1->pTradeCopyInventory->nGoldOffered = 0;
       pPlayerData2->pTradeCopyInventory->nGoldOffered = 0;
       if (bInventoryFull) {
@@ -2035,7 +2035,7 @@ static void __stdcall PLRTRADE_ExecuteTrade(::SGAMEDATA * pGame, D2UnitStrc * pU
 
       D2TradeRecordStrc* pTradeRecord = pPlayerData1->pTradeCopyInventory;
       if (pTradeRecord->nGoldOffered) {
-        if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_gold, 0) >= (int)pTradeRecord->nGoldOffered) {
+        if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_gold, 0) >= (int)pTradeRecord->nGoldOffered) {
           UNIT::Party::ChangeGoldForPlayer(pUnit2, UNITSTAT_gold, -(int)pTradeRecord->nGoldOffered);
         }
 
@@ -2044,7 +2044,7 @@ static void __stdcall PLRTRADE_ExecuteTrade(::SGAMEDATA * pGame, D2UnitStrc * pU
 
       pTradeRecord = pPlayerData2->pTradeCopyInventory;
       if (pTradeRecord->nGoldOffered) {
-        if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0) >= (int)pTradeRecord->nGoldOffered) {
+        if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0) >= (int)pTradeRecord->nGoldOffered) {
           UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_gold, -(int)pTradeRecord->nGoldOffered);
         }
 
@@ -2172,13 +2172,13 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, D2UnitStrc *
             break;
           }
           case 8: {
-            if (nGoldAmount > D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0)) {
+            if (nGoldAmount > D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0)) {
               if (!UNIT::ITEM_HasPendingInventoryUpdates(pGame, pUnit) && !UNIT::ITEM_HasPendingInventoryUpdates(pGame, pTradePartner)) {
                 PLRTRADE_CancelTradeAndCleanup(pGame, pUnit, pTradePartner, pPlayerData, pPartnerData, 9);
               }
             } else {
               const uint32_t nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pTradePartner);
-              const uint32_t nPartnerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTradePartner, UNITSTAT_gold, 0);
+              const uint32_t nPartnerGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTradePartner, UNITSTAT_gold, 0);
               if (nPartnerGold + nGoldAmount > nGoldLimit) {
                 nGoldAmount = nGoldLimit - nPartnerGold;
               }
@@ -2203,7 +2203,7 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, D2UnitStrc *
                 return SERVERSTATUS_OK;
               }
 
-              if (D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory)) {
+              if (D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory)) {
                 GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbd7), 6);
                 return SERVERSTATUS_OK;
               }
@@ -2328,7 +2328,7 @@ void __fastcall PLRTRADE_AddItemToTrade(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     const int32_t nClonePosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem);
     const int32_t nClonePosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pItem);
     D2Common::Units::ChangeAnimMode(pClonedItem, 4);
-    D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pClonedItem, INVPAGE_TRADEGRID1);
+    D2Common::ITEMS::Items::SetItemDataPage(pClonedItem, INVPAGE_TRADEGRID1);
 
     if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\PLAYER\\PlrTrade.cpp", 0xcad, pGame, pTradePartner, D2Common::Units::GetGUIDInline(pClonedItem), nClonePosX, nClonePosY, 0, 1, nullptr)) {
       ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pClonedItem);

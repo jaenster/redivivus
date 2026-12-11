@@ -76,7 +76,7 @@ namespace D2Common::Drlg::DrlgAnim {
 
 // Scans every cell in the room's grid, looks up the tile in all tile projects, and for any tile whose library flags include bit 0x100 (animated) adds (matchCount-1) to the floor, wall, or roof animated tile counters in pRoomTiles and sets the animated-room flag 0x8000000 on pRoomEx.
 // 1.14d mac: 0014d783
-void __fastcall DRLGROOMTILE_CountAnimTilesFromGrid(D2RoomExStrc * pRoomEx, D2DrlgGridStrc * pGrid, D2DrlgGridStrc * pOrientGrid, int32_t pUnused, int nKillEdgeX, int nKillEdgeY) {
+void __fastcall CountAnimTilesFromGrid(D2RoomExStrc * pRoomEx, D2DrlgGridStrc * pGrid, D2DrlgGridStrc * pOrientGrid, int32_t pUnused, int nKillEdgeX, int nKillEdgeY) {
     D2TileLibraryEntryStrc* aTileResults[40];
     int nWidth = (uint32_t)!nKillEdgeX + pRoomEx->sCoords.WorldSize.x;
     int nHeight = (uint32_t)!nKillEdgeY + pRoomEx->sCoords.WorldSize.y;
@@ -113,7 +113,7 @@ void __fastcall DRLGROOMTILE_CountAnimTilesFromGrid(D2RoomExStrc * pRoomEx, D2Dr
     }
 }
 
-static void AnimateTile(D2RoomExStrc * pRoomEx) {
+static void sAnimateTile(D2RoomExStrc * pRoomEx) {
     D2DrlgAnimTileGridStrc* pAnimTile;
     if (!(pRoomEx->eRoomExFlags & 0x8000000U && pRoomEx->pRoomTiles)) {
       return;
@@ -139,7 +139,7 @@ static void AnimateTile(D2RoomExStrc * pRoomEx) {
 void __fastcall AnimateTiles(D2RoomExStrc * pRoomEx) {
     int nIndex;
     for (nIndex = 0; nIndex < pRoomEx->nDrlgRoomsExNearCount; nIndex++) {
-      AnimateTile(pRoomEx->ppDrlgRoomsExNear[nIndex]);
+      sAnimateTile(pRoomEx->ppDrlgRoomsExNear[nIndex]);
     }
 }
 
@@ -148,7 +148,7 @@ void __fastcall AnimateTiles(D2RoomExStrc * pRoomEx) {
 // 1.14d mac: 0014da2a
 // codegen-chosen: file-local and not inlined, parameters ordered room first, so VC8 picks the
 // original's registers (grids in ecx, room in edx); the last parameter is unused.
-static __attribute__((noinline)) void __fastcall DRLGANIM_AllocAnimatedTiles(D2RoomExStrc * pRoomEx, int nFrameStep, D2DrlgTileDataStrc * pTiles, int nTileCount, D2DrlgGridStrc * pGrids, int nUnused) {
+static __attribute__((noinline)) void __fastcall AllocAnimatedTiles(D2RoomExStrc * pRoomEx, int nFrameStep, D2DrlgTileDataStrc * pTiles, int nTileCount, D2DrlgGridStrc * pGrids, int nUnused) {
     D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
     if (!pTiles) {
       return;
@@ -221,12 +221,12 @@ static __attribute__((noinline)) void __fastcall DRLGANIM_AllocAnimatedTiles(D2R
           D2DrlgTileDataStrc* pTileCreated;
           if (pTile->nTileType) {
             if (pTile->nTileType != 0xd) {
-              pTileCreated = RoomTile::DRLGROOMTILE_CreateWallTileData(pRoomEx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nEntry], pTile->nTileType);
+              pTileCreated = RoomTile::CreateWallTileData(pRoomEx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nEntry], pTile->nTileType);
             } else {
-              pTileCreated = RoomTile::DRLGROOMTILE_CreateShadowTileData(pRoomEx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nEntry]);
+              pTileCreated = RoomTile::CreateShadowTileData(pRoomEx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nEntry]);
             }
           } else {
-            pTileCreated = RoomTile::DRLGROOMTILE_CreateFloorTileData(pRoomEx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nEntry]);
+            pTileCreated = RoomTile::CreateFloorTileData(pRoomEx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nEntry]);
           }
 
           pAnimTileGrid->ppTileData[nRarity] = pTileCreated;
@@ -236,22 +236,22 @@ static __attribute__((noinline)) void __fastcall DRLGANIM_AllocAnimatedTiles(D2R
     }
 }
 
-// Wrapper calling DRLGANIM_AllocAnimatedTiles for wall/floor/shadow.
+// Wrapper calling AllocAnimatedTiles for wall/floor/shadow.
 // 1.14d mac: 0014d9b9
-void __fastcall DRLGROOMTILE_AllocAnimTiles(D2RoomExStrc * pRoomEx, int nFrameStep, D2DrlgGridStrc * pWallGrids, int nUnused1, D2DrlgGridStrc * pFloorGrids, int nUnused2, D2DrlgGridStrc * pRoofGrids) {
+void __fastcall AllocAnimTiles(D2RoomExStrc * pRoomEx, int nFrameStep, D2DrlgGridStrc * pWallGrids, int nUnused1, D2DrlgGridStrc * pFloorGrids, int nUnused2, D2DrlgGridStrc * pRoofGrids) {
     D2DrlgTileGridStrc* pTileGrid = pRoomEx->pRoomTiles;
-    DRLGANIM_AllocAnimatedTiles(pRoomEx, nFrameStep, pTileGrid->sRoomTiles.pWallTiles, pTileGrid->nWalls, pWallGrids, nUnused1);
-    DRLGANIM_AllocAnimatedTiles(pRoomEx, nFrameStep, pTileGrid->sRoomTiles.pFloorTiles, pTileGrid->nFloors, pFloorGrids, nUnused2);
-    DRLGANIM_AllocAnimatedTiles(pRoomEx, nFrameStep, pTileGrid->sRoomTiles.pRoofTiles, pTileGrid->nShadows, pRoofGrids, 1);
+    AllocAnimatedTiles(pRoomEx, nFrameStep, pTileGrid->sRoomTiles.pWallTiles, pTileGrid->nWalls, pWallGrids, nUnused1);
+    AllocAnimatedTiles(pRoomEx, nFrameStep, pTileGrid->sRoomTiles.pFloorTiles, pTileGrid->nFloors, pFloorGrids, nUnused2);
+    AllocAnimatedTiles(pRoomEx, nFrameStep, pTileGrid->sRoomTiles.pRoofTiles, pTileGrid->nShadows, pRoofGrids, 1);
 }
 
-int __fastcall DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0(int nAnimIndex) {
+int __fastcall GetOrientationFromIndex(int nAnimIndex) {
     return gaDs1TileTypeConversion[nAnimIndex + 0x1a];
 }
 
 // Returns the tile orientation value for a given animation index by indexing the static gnDrlgAnimFrameCounter lookup table. Maps DS1 animation indices to their corresponding DRLG orientation constants.
 // 1.14d mac: 001614cf
-int __fastcall DRLGPRESET_MapTileType(int nAnimIndex) {
+int __fastcall MapTileType(int nAnimIndex) {
     return gaDs1TileTypeConversion[nAnimIndex];
 }
 

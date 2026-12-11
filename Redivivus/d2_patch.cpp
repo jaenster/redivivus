@@ -232,7 +232,7 @@ void __fastcall D2PATCH_LRUCACHE_MoveToFront(D2LRUCacheStrc* pCache, D2LRUCacheN
 const int kLevelsRows114d = 137;
 
 void (__fastcall* g_pfnAllocTxtLevels)(D2PoolManagerStrc*) =
-    &D2Common::DATATBLS::LvlTbls::TXT_AllocTxt_levels;
+    &D2Common::DATATBLS::LvlTbls::AllocTxtLevels;
 
 void __fastcall D2PATCH_TXT_AllocTxt_levels(D2PoolManagerStrc* pMemory) {
     g_pfnAllocTxtLevels(pMemory);
@@ -442,7 +442,7 @@ void D2PATCH_InstallAll(void) {
     D2PATCH_RedirectFormatString(szNeedle, szVersion, 2);
 
     // One call, from DATATBLS_LoadAllTxts.
-    D2PATCH_RedirectAllCalls((void*)&D2Common::DATATBLS::LvlTbls::TXT_AllocTxt_levels,
+    D2PATCH_RedirectAllCalls((void*)&D2Common::DATATBLS::LvlTbls::AllocTxtLevels,
                              (void*)&D2PATCH_TXT_AllocTxt_levels, 1);
 }
 

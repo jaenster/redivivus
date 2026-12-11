@@ -69,7 +69,7 @@
         "memset",
         "D2GetSkillCalc",
         "PARTICLE_GetPosZShifted",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "MakeMissile",
         "OverwriteDistanceAndMaxDistance",
         "SetAnimationSpeed",
@@ -205,7 +205,7 @@
       "calledFunctions": [
         "Skills_CltStFunc_CastMissileWithPositionOffset",
         "SKILLSASS_GetCltMissileByAuraLevel",
-        "MONSTERS_GetUpgradeSkillsAndCount",
+        "GetUpgradeSkillsAndCount",
         "CastAttackWithDistanceCheck",
         "D2GetSkillCalc",
         "CoordsMapToScreen",
@@ -547,7 +547,7 @@
         "GetYPosFromDynamicPathUnit",
         "CastAttack",
         "GetDirection",
-        "PATH_SetNewDirection",
+        "SetNewDirection",
         "GetTotalFrames",
         "SetTotalFrames",
         "SetCurrentFrame",
@@ -596,8 +596,8 @@
         "GetCurrentSkill",
         "D2GetSkillCalc",
         "GetEntryIndex",
-        "SKILL_SetParam1",
-        "UNIT_GetUnitState",
+        "SetParam1",
+        "StatsGetState",
         "SetState"
       ],
       "usedTypes": [
@@ -636,7 +636,7 @@
       "calledFunctions": [
         "Skills_CltDoFunc_EMon_InfernoWithZ",
         "GetCurrentSkill",
-        "SKILL_GetParam1",
+        "GetParam1",
         "GetEntryIndex",
         "SetState",
         "SKILLSSOR_CltCreateInfernoMissile",
@@ -684,9 +684,9 @@
         "GetCurrentSkill",
         "GetConfirmedTargetUnit",
         "GetXPos",
-        "SKILL_SetParam1",
+        "SetParam1",
         "GetYPos",
-        "SKILL_SetParam2"
+        "SetParam2"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -724,8 +724,8 @@
       "calledFunctions": [
         "Skills_CltDoFunc_EMon_MissileAtParam",
         "GetCurrentSkill",
-        "SKILL_GetParam1",
-        "SKILL_GetParam2",
+        "GetParam1",
+        "GetParam2",
         "CastAttack",
         "SOUND_PlaySound"
       ],
@@ -767,12 +767,12 @@
         "Skills_CltStFunc_CheckReviveCorpseSetParams",
         "GetCurrentSkill",
         "GetConfirmedTargetUnit",
-        "SKILLS_IsCorpseValidForRevive",
+        "IsCorpseValidForRevive",
         "GetXPosFromDynamicPathUnit",
-        "SKILL_SetParam1",
+        "SetParam1",
         "GetYPosFromDynamicPathUnit",
-        "SKILL_SetParam2",
-        "SKILL_SetParam3"
+        "SetParam2",
+        "SetParam3"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -810,8 +810,8 @@
       "calledFunctions": [
         "Skills_CltDoFunc_EMon_MissileAtParamSP1",
         "GetCurrentSkill",
-        "SKILL_GetParam1",
-        "SKILL_GetParam2",
+        "GetParam1",
+        "GetParam2",
         "SetSP1",
         "CastAttack"
       ],
@@ -852,7 +852,7 @@
       "calledFunctions": [
         "Skills_CltDoFunc_EMon_HomingToOwner",
         "MISSILE_GetOwnerUnit",
-        "PATH_MoveUnitToUnitPosition"
+        "MoveUnitToUnitPosition"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -916,24 +916,24 @@
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
         "Skills_CltDoFunc_EMon_VineAttack",
-        "SKILLS_GetSkillByEnum",
+        "GetSkillByEnum",
         "AddSkill",
         "GetSkillId",
         "GetSkillLevel",
-        "SKILL_GetParam1",
-        "SKILL_SetParam1",
-        "SKILL_GetParam2",
-        "SKILL_GetParam3",
+        "GetParam1",
+        "SetParam1",
+        "GetParam2",
+        "GetParam3",
         "D2GetSkillCalc",
         "GetDistanceToXY",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "UNITS_GetRoom",
-        "CallCollisionFunction",
+        "UnitGetRoom",
+        "CallCollisionFunc",
         "MISSILE_ClientHitExplode",
-        "UNIT_GetModuloFromSeed",
-        "SKILL_SetParam2",
-        "SKILL_SetParam3",
+        "UnitGetModuloFromSeed",
+        "SetParam2",
+        "SetParam3",
         "SKILLSEMON_CltCreateMissileAtUnit"
       ],
       "usedTypes": [
@@ -1026,7 +1026,7 @@
         "MakeMissile",
         "GetTotalFrames",
         "SKILLSSOR_SetInfernoFrames",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "SetSequenceFrame"
       ],
       "usedTypes": [

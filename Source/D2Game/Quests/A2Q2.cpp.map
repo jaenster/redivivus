@@ -16,8 +16,8 @@
       "calledFunctions": [
         "Q09_AICallback_GreaterMummy",
         "GetQuestDataByQuestNoInternal",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "QUEST_SetStateFlag",
         "QUEST_SetStateAndBroadcast",
         "IteratePlayerOrMonsterUnits"
@@ -499,11 +499,11 @@
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
         "Q10_Callback04_ItemPickedUp",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "Q10_CheckHoradricStaffState",
         "Q10_NotifyHoradricStaffActive",
@@ -541,7 +541,7 @@
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
         "Q10_Callback05_ItemDropped",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "GetPlayerData",
         "GetQuestState",
         "UnsetQuestState"
@@ -675,7 +675,7 @@
         "GetQuestDataByQuestNoInternal",
         "IteratePlayerOrMonsterUnits",
         "ITEM_RewardItemToDrop",
-        "ITEM_EditItemData_eItemFlag",
+        "EditItemDataItemFlag",
         "RollChestDrops",
         "GetQuestControlSeed",
         "SpawnDrop"
@@ -1004,7 +1004,7 @@
       "namespace": "D2Game::Quests::QUESTS::A2Q2",
       "calledFunctions": [
         "Q10_Callback09_PlayerDroppedWithQuestItem",
-        "ITEM_GetItemsTxt_szCode",
+        "GetItemsTxtCode",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [

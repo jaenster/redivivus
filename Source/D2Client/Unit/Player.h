@@ -49,7 +49,7 @@ struct D2PlayerInitStatsStrc {
 #ifndef D2_DEFINED_D2PlayerModeAttribsStrc
 #define D2_DEFINED_D2PlayerModeAttribsStrc
 struct D2PlayerModeAttribsStrc {
-    /* 0x00 */ int nStepMode; // 0 = no movement; 1 = step the path + play footstep sound (Walk/Run/TownWalk/KnockBack); 2 = skill/action mode: step the path only while SKILL_GetFlags bit0 is set, then re-issue the current skill
+    /* 0x00 */ int nStepMode; // 0 = no movement; 1 = step the path + play footstep sound (Walk/Run/TownWalk/KnockBack); 2 = skill/action mode: step the path only while GetFlags bit0 is set, then re-issue the current skill
     /* 0x04 */ int nFrameAdvanceMode; // 0 = advance every frame (loop); 1 = advance only while not at end of frame cycle; 2 = at end of cycle set nGfxCurrentFrame = nFrameCount - 0x100 and halt (nAnimSpeed = 0); 3 = clamp nGfxCurrentFrame to 0x100 and halt
     /* 0x08 */ int nCompleteMode; // When the mode is considered finished: 0 = never (Death/Neutral/Dead); 1 = when the path step reports done; 2 or 3 = when IsAtEndOfFrameCycle reports done
 };
@@ -98,7 +98,7 @@ namespace D2Client::UNIT::Player {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-// Client-side reaction handler invoked when a unit stat changes; dwStatIdAndSubIndex packs the stat id (high 16 bits, eD2UnitStat) and a sub-index (low 16 bits), nValue is the new value. Dispatches on stat id: item_lightradius/item_lightcolor update the unit's rendered light; item_nonclassskill/item_singleskill add or remove a granted skill on a player (AddSkill when newly granted and class-eligible, SKILL_RemoveSkillCallback when value drops to 0 and skill level is gone); item_charged_skill adds/removes a charged item skill (decoding charge level/max from the sub-index and item charge count, gated on the item owner matching the player). All other stats are no-ops here. Player/UI-side only.
+// Client-side reaction handler invoked when a unit stat changes; dwStatIdAndSubIndex packs the stat id (high 16 bits, eD2UnitStat) and a sub-index (low 16 bits), nValue is the new value. Dispatches on stat id: item_lightradius/item_lightcolor update the unit's rendered light; item_nonclassskill/item_singleskill add or remove a granted skill on a player (AddSkill when newly granted and class-eligible, RemoveSkillCallback when value drops to 0 and skill level is gone); item_charged_skill adds/removes a charged item skill (decoding charge level/max from the sub-index and item charge count, gated on the item owner matching the player). All other stats are no-ops here. Player/UI-side only.
 // @sourcefile .\UNIT\Player.cpp
 void __fastcall CLIENT_OnStatChanged(uint32_t dwUnused, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, uint32_t dwStatIdAndSubIndex, uint32_t dwUnused2, int32_t nValue);
 // Initialises a player unit entering a room on the client side: registers the unit in the active slot, allocates a dynamic path, creates inventory and skill list, allocates stat list with base rates at 100, sets unit flags, handles dead/corpse collision state, allocates a light map (dimmed for other players), seeds the RNG direction for non-local players, and preloads adjacent-room monster COFs.

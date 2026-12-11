@@ -123,7 +123,7 @@ BOOL __fastcall Skills_SrvDoFunc_044_SummonBladeSentinel(::SGAMEDATA * pGame, st
 BOOL __fastcall Skills_SrvDoFunc_045_SummonTrapSentry(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 BOOL __fastcall SKILLASS_SrvStFn25_DragonClaw(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 BOOL __fastcall Skills_SrvDoFunc_046_DragonClaw(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// Removes all active charge-up states from pUnit. If the unit has any blue-state, copies the state bitmask, iterates every set state bit, and for each that is in the charge-up single-state table: detaches its stat list (STATLIST_RemoveAndRecalc + FreeStatList) and clears the state flag.
+// Removes all active charge-up states from pUnit. If the unit has any blue-state, copies the state bitmask, iterates every set state bit, and for each that is in the charge-up single-state table: detaches its stat list (RemoveAndRecalc + FreeStatList) and clears the state flag.
 void __fastcall SKILLASS_ClearAllChargeUpStates(struct D2UnitStrc * pUnit);
 // Server-side skill event handler. Builds a D2StateExArgStrc from the event context and applies a timed state via SetStateWithExpiryTime, wiring SKILLNEC_OnCurseExpire as the expiry callback. Copies up to 5 stats into the new stat list, and for monster targets (re)attaches the correct AI. Returns 1 on success, 0 if the unit is dead or state allocation fails.
 uint32_t __fastcall SKILL_ApplyTimedStateWithCurseExpiry(struct D2SkillCallbackContextStrc * pContext, struct D2UnitStrc * pUnit);
@@ -157,7 +157,7 @@ BOOL __fastcall Skills_SrvDoFunc_053_Venom_BladeShield_AreaPulse(::SGAMEDATA * p
 // Per-unit callback of the do slot 142 area attack (Skills_SrvDoFunc_142_BladeShield_SpinDamage). Copies the prebuilt damage from the D2SkillAreaDamageArgStrc, rolls missile to-hit, and on a hit adds the arg's hit flags, applies offensive damage and queues the combat entry. Returns 1.
 // From the single xref at 0x005d7de7 and the callee names.
 uint32_t __fastcall SKILLASSN_AuraCallback_AreaDamage(struct D2SkillCallbackContextStrc * pContext, struct D2UnitStrc * pUnit);
-// Blade Shield spin-damage SrvDoFunc. Computes AoE radius via SKILLASS_GetChargeUpCalcValue (fallback aurarangecalc), builds a damage struct (dwHitFlags=2, random skill damage, SetDamageOnEvent, HitClass from txt), conditionally runs SKILLS_CalcToHit if ResultFlags bit 0 is clear, then calls SKILLS_ApplyAreaEffect centred on the caster (0,0) using SKILLASSN_AuraCallback_AreaDamage as per-unit callback.
+// Blade Shield spin-damage SrvDoFunc. Computes AoE radius via SKILLASS_GetChargeUpCalcValue (fallback aurarangecalc), builds a damage struct (dwHitFlags=2, random skill damage, SetDamageOnEvent, HitClass from txt), conditionally runs CalcToHit if ResultFlags bit 0 is clear, then calls SKILLS_ApplyAreaEffect centred on the caster (0,0) using SKILLASSN_AuraCallback_AreaDamage as per-unit callback.
 // @sourcefile .\SKILLS\SkillAss.cpp
 BOOL __fastcall Skills_SrvDoFunc_142_BladeShield_SpinDamage(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 BOOL __fastcall Skills_SrvDoFunc_054_BladeShield_Activate(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);

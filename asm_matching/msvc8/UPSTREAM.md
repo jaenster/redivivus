@@ -63,7 +63,7 @@ function: `.\MONSTER\MonsterMode.cpp` speaks for the Dispatch/Monster
 functions next to MONSTER_SetVelocityPercent, 005a6380), else with most of
 them - at its address among them, and keep its namespace, which is its name;
 make static what only that file then calls. Name prefixes are no evidence:
-they are the database's, and DRLGPATH_SetPathPosition (0064fb90) lies among
+they are the database's, and sDrlgPathSetPathPosition (0064fb90) lies among
 Source/D2Common/Path/Path's functions. A group whose callers lie hundreds of
 functions apart is no object - /GL, or a misread convention - and stays
 where it is (`evidence/objects.tsv` lists what is left).
@@ -125,7 +125,7 @@ tree's d2_platform.h helper puts back together before dividing; written as
 original does (D2ApplyPercent, 00483360). The same 64-bit cast hides the
 32-bit remainder of the seed's low dword, `(uint32_t)(((uint64_t)d2_bits_of(s)
 & 0xffffffff) % (uint64_t)n)`: Ghidra's reading of `xor edx, edx; div`, which
-is `s.nSeedLow % n` (UNIT_GetModuloFromSeed, 0045c390, the inlined
+is `s.nSeedLow % n` (UnitGetModuloFromSeed, 0045c390, the inlined
 SEED_RollLimitedRandomNumber); likewise the quotient, and a bit test of the
 low dword, `(uint64_t)d2_bits_of(s) & 1`, is `s.nSeedLow & 1`. A zero extension, a
 cast to a byte or a word, comes back as a mask, `nUpper & 0xff`: compiled as
@@ -168,9 +168,9 @@ for instance with macros that take the location as arguments.
 
 **Functions marked inline that the original calls** (`fix_uninline.py`). A
 function marked inline is decompiled into its callers; the original calls
-it. InitSeed_Param_666 (00650e40) is the clear case: its two assignments
+it. InitSeedParam666 (00650e40) is the clear case: its two assignments
 stand where the original has `call 00650e40`. StringZeroOneWCHAR
-(0042f530) and UNIT_GetModuloFromSeed (0045c390) are called by the original
+(0042f530) and UnitGetModuloFromSeed (0045c390) are called by the original
 from functions the tree inlines them into.
 
 **Return values the signatures dropped** (`fix_return.py`). A function the
@@ -198,7 +198,7 @@ no trace in the function, only in its callers: GetObjectControlSeed
 (00546fa0) is `mov eax, [ecx+0x10f0]; ret`, yet all but one of its callers
 load EDX with the room first - its signature is `(pGame, pRoom)`. The tree had
 one parameter, and the decompiler dropped the room computed for it (a bare
-`UNITS_GetRoom(pUnit);` statement before the call); the tree now passes it.
+`UnitGetRoom(pUnit);` statement before the call); the tree now passes it.
 GFX_LoadUnitModeCof (00470610) is the same: its callers load EDX with 0
 (STATES_ResetUnitGfxAndMode with 1), and the tree now passes it. Where
 callers set ECX or EDX right before calling a function that does not read
@@ -226,8 +226,8 @@ function, so the generator has to emit it as a member
 1b24c75 took the convention off functions whose original shows it, and
 every caller then cleans up after them or pushes what the original passes in
 registers: CheckItemFlag (006280a0), GetSkillId (0064a280),
-ITEM_GetItemData_eD2ItemFlag_IsEthereal (0062a8d0), GetMagicSuffix and
-ITEM_GetItemData_nItemLevel end in `ret N` (`__stdcall`); SHA1_Init
+GetItemDataD2ItemFlagIsEthereal (0062a8d0), GetMagicSuffix and
+GetItemDataItemLevel end in `ret N` (`__stdcall`); SHA1_Init
 (00529f50), CheckMonsterType, MONSTERTBLS_GetMonSeqFrameCount,
 IsInInventoryScreenRange and INV_IsMouseOverCloseButton take their first
 arguments in ECX and EDX (`__fastcall`). The branch restores them, and
@@ -274,7 +274,7 @@ buffers typed `void *` - D2DataTableTxt's
 pSkillsCode, pSkillDescCode, pMissCode, pItemsCode, pTxtItemTypesUnknown and
 pTxtMonTypeUnknown, the shrine tables' aShrinesRng - are indexed with
 arithmetic on `void *`, which GCC takes as byte arithmetic and VC8 refuses
-(C2036), so every function doing it was quarantined (ITEMS_IsA, 00629bb0,
+(C2036), so every function doing it was quarantined (ITEMSIsA, 00629bb0,
 and more); the tree now casts to `uint8_t *` at those sites, the database
 should type the members as byte pointers. The signedness of variables is the
 other recurring type difference: `oracle classify --tag signedness` lists

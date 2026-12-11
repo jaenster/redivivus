@@ -56,8 +56,8 @@ BOOL __fastcall Skills_CltStFunc_MonInitAndSpawnCltMissile(D2UnitStrc * pUnit, e
     eMissilesId eMissileId = (eMissilesId)pSkillTxt->cltmissile[1];
     if ((int)eMissileId > 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       eAct neAct;
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
       if (neAct == ACT_II) {
         sMissileB = pSkillTxt->cltmissile[2];
@@ -91,7 +91,7 @@ BOOL __fastcall Skills_CltStFunc_MonInitAndSpawnCltMissile(D2UnitStrc * pUnit, e
     }
 
     ptSpawnPos.y = yValue;
-    pRoom = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(D2Common::Units::UNITS_GetRoom(pUnit), &ptSpawnPos, D2Common::Units::GetUnitSizeX(pUnit), 0x1c09, 1);
+    pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), &ptSpawnPos, D2Common::Units::GetUnitSizeX(pUnit), 0x1c09, 1);
     if (!pRoom) {
       return 0;
     }
@@ -99,14 +99,14 @@ BOOL __fastcall Skills_CltStFunc_MonInitAndSpawnCltMissile(D2UnitStrc * pUnit, e
       return 0;
     }
 
-    int32_t nCollisionType = D2Common::PATH::Path::PATH_GetCollisionTypeAt(pUnit->pPath.pDynamicPath, pUnit, pRoom, ptSpawnPos.x, ptSpawnPos.y);
+    int32_t nCollisionType = D2Common::PATH::Path::GetCollisionTypeAt(pUnit->pPath.pDynamicPath, pUnit, pRoom, ptSpawnPos.x, ptSpawnPos.y);
     if (!nCollisionType) {
       return 0;
     }
 
     int32_t eCollisionFlag = 0x1000;
     eD2CollisionShapeType nCollSubType = COLLISION_PATTERN_SMALL_UNIT_PRESENCE;
-    D2Common::Collision::AddCollision_Type(D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), nCollSubType, eCollisionFlag);
+    D2Common::Collision::AddCollisionType(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), nCollSubType, eCollisionFlag);
     return 1;
 }
 
@@ -138,7 +138,7 @@ BOOL __fastcall Skills_CltStFunc_ClearTargetableAndCollision(D2UnitStrc * pUnit,
 
     int32_t eCollisionFlag = 0x1000;
     eD2CollisionShapeType nCollSubType = COLLISION_PATTERN_SMALL_NO_PRESENCE;
-    D2Common::Collision::RemoveCollision_Type(D2Common::Units::UNITS_GetRoom(pUnit), nX, nY, nCollSubType, eCollisionFlag);
+    D2Common::Collision::RemoveCollisionType(D2Common::Units::UnitGetRoom(pUnit), nX, nY, nCollSubType, eCollisionFlag);
     return 1;
 }
 
@@ -178,7 +178,7 @@ BOOL __fastcall Skills_CltStFunc_SetParamsFromTargetPosition(D2UnitStrc * pUnit,
       nTargetX = 0;
     }
 
-    D2Common::Skills::SKILL_SetParam1(pSkill, nTargetX);
+    D2Common::Skills::SetParam1(pSkill, nTargetX);
     eTargetUnitType = UnitGetType(pTarget);
     int32_t nPar2;
     if (eTargetUnitType == UNIT_OBJECT || (int)eTargetUnitType > 3 && (int)eTargetUnitType <= 5) {
@@ -189,7 +189,7 @@ BOOL __fastcall Skills_CltStFunc_SetParamsFromTargetPosition(D2UnitStrc * pUnit,
       nPar2 = 0;
     }
 
-    D2Common::Skills::SKILL_SetParam2(pSkill, nPar2);
+    D2Common::Skills::SetParam2(pSkill, nPar2);
     return 1;
 }
 
@@ -304,19 +304,19 @@ BOOL __fastcall Skills_CltDoFunc_Mon_CompositeDirMissile(D2UnitStrc * pUnit, eD2
       return 0;
     }
 
-    int nTargetX = D2Common::Skills::SKILL_GetParam1(pSkill);
-    int nTargetY = D2Common::Skills::SKILL_GetParam2(pSkill);
+    int nTargetX = D2Common::Skills::GetParam1(pSkill);
+    int nTargetY = D2Common::Skills::GetParam2(pSkill);
     if ((!nTargetX || !nTargetY) && !Skills::GetCooordinates(pUnit, &nTargetX, &nTargetY)) {
       return 0;
     }
 
     uint8_t nDirection = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, nTargetX, nTargetY);
-    uint8_t nIndex = D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2(nDirection) & 7;
+    uint8_t nIndex = D2Common::Monsters::MONSTERS::GetGfxOffsetTable2(nDirection) & 7;
     nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     int nOffsetX;
     int nOffsetY;
-    D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(gaSkillCompositeDirMissileData[nIndex], &nOffsetX, &nOffsetY);
+    D2Common::Monsters::MONSTERS::GetCompositeDimensions(gaSkillCompositeDirMissileData[nIndex], &nOffsetX, &nOffsetY);
     nTargetX += nOffsetX;
     nTargetY += nOffsetY;
     int nFrame;
@@ -327,7 +327,7 @@ BOOL __fastcall Skills_CltDoFunc_Mon_CompositeDirMissile(D2UnitStrc * pUnit, eD2
     nFrame = nClamped < 8 ? nClamped : 8;
     uint8_t nFrameDir = gaSkillCompositeDirectionalMissileConst[nIndex][nFrame];
     if (nFrameDir != 99) {
-      D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(nFrameDir, &nOffsetX, &nOffsetY);
+      D2Common::Monsters::MONSTERS::GetCompositeDimensions(nFrameDir, &nOffsetX, &nOffsetY);
       nTargetX += nOffsetX;
       nTargetY += nOffsetY;
     }
@@ -354,19 +354,19 @@ BOOL __fastcall Skills_CltStFunc_CalcPathToTargetSetFlag(D2UnitStrc * pUnit, eD2
     }
 
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, 5);
-    D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 2);
-    D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
+    D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 2);
+    D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
     int32_t nPathPoints = D2Common::PATH::DynamicPath::GetPathPointsSize(pDynamicPath);
     if (nPathPoints <= 0) {
-      D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 1);
-      D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
+      D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 1);
+      D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
       nPathPoints = D2Common::PATH::DynamicPath::GetPathPointsSize(pDynamicPath);
       if (nPathPoints <= 0) {
         return 0;
       }
     }
 
-    D2Common::Skills::SKILL_SetFlags(pSkill, 1);
+    D2Common::Skills::SetFlags(pSkill, 1);
     return 1;
 }
 
@@ -382,8 +382,8 @@ BOOL __fastcall Skills_CltDoFunc_Mon_SetSequenceFromCalc(D2UnitStrc * pUnit, eD2
       return 0;
     }
 
-    if (D2Common::Skills::SKILL_GetFlags(pSkill) & 2) {
-      D2Common::Skills::SKILL_SetFlags(pSkill, 0);
+    if (D2Common::Skills::GetFlags(pSkill) & 2) {
+      D2Common::Skills::SetFlags(pSkill, 0);
       D2Common::Units::SetSequenceFrame(pUnit, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl));
     } else {
       D2Common::Units::SetSequenceFrame(pUnit, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl));
@@ -412,11 +412,11 @@ BOOL __fastcall Skills_CltStFunc_MonSummonSpawnSetCollision(D2UnitStrc * pUnit, 
       return 0;
     }
 
-    D2Common::Skills::SKILL_SetParam2(pSkill, nSpawnY);
-    D2Common::Skills::SKILL_SetParam3(pSkill, nSpawnX);
+    D2Common::Skills::SetParam2(pSkill, nSpawnY);
+    D2Common::Skills::SetParam3(pSkill, nSpawnX);
     nSummonResult = nSpawnX;
-    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nSpawnY, nSummonResult);
-    D2Common::Collision::AddCollision_Type(pRoom, nSpawnY, nSpawnX, COLLISION_PATTERN_SMALL_UNIT_PRESENCE, 0x100);
+    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nSpawnY, nSummonResult);
+    D2Common::Collision::AddCollisionType(pRoom, nSpawnY, nSpawnX, COLLISION_PATTERN_SMALL_UNIT_PRESENCE, 0x100);
     return 1;
 }
 
@@ -427,17 +427,17 @@ BOOL __fastcall Skills_CltDoFunc_Mon_RemoveCollisionAtParam(D2UnitStrc * pUnit, 
       return 0;
     }
 
-    int32_t nX = D2Common::Skills::SKILL_GetParam2(pSkill);
-    int32_t nY = D2Common::Skills::SKILL_GetParam3(pSkill);
+    int32_t nX = D2Common::Skills::GetParam2(pSkill);
+    int32_t nY = D2Common::Skills::GetParam3(pSkill);
     if (!(nX && nY)) {
       return 0;
     }
 
-    D2Common::Skills::SKILL_SetParam2(pSkill, 0);
-    D2Common::Skills::SKILL_SetParam3(pSkill, 0);
-    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nX, nY);
+    D2Common::Skills::SetParam2(pSkill, 0);
+    D2Common::Skills::SetParam3(pSkill, 0);
+    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nY);
     if (pRoom) {
-      D2Common::Collision::RemoveCollision_Type(pRoom, nX, nY, COLLISION_PATTERN_SMALL_UNIT_PRESENCE, 0x100);
+      D2Common::Collision::RemoveCollisionType(pRoom, nX, nY, COLLISION_PATTERN_SMALL_UNIT_PRESENCE, 0x100);
       return 1;
     }
 
@@ -777,7 +777,7 @@ BOOL __fastcall Skills_CltDoFunc_Mon_RandomDualMissile(D2UnitStrc * pUnit, eD2Sk
     BOOL bGotCoords = Skills::GetCooordinates(pUnit, &nTargetX, &nTargetY);
     if (bGotCoords) {
       int nSelectedMissileId;
-      D2Common::PATH::DynamicPath::PATH_SetDirectionToTarget(pUnit->pPath.pDynamicPath, nTargetX, nTargetY, 0);
+      D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, nTargetX, nTargetY, 0);
       nMissileCountDown = 2;
       do {
         nSelectedMissileId = nMissileA;
@@ -926,7 +926,7 @@ BOOL __fastcall Skills_CltStFunc_SetParam1FromCltCalc(D2UnitStrc * pUnit, eD2Ski
     }
 
     int32_t nSkillCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[0], eSkill, nSkillLvl);
-    D2Common::Skills::SKILL_SetParam1(pSkill, nSkillCalc);
+    D2Common::Skills::SetParam1(pSkill, nSkillCalc);
     return 1;
 }
 
@@ -1004,15 +1004,15 @@ BOOL __fastcall Skills_CltDoFunc_Mon_PeriodicMissile(D2UnitStrc * pUnit, eD2Skil
     }
 
     int32_t nMaxRepeat = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[0], eSkill, nSkillLvl);
-    int32_t nCurrentCount = D2Common::Skills::SKILL_GetParam1(pSkill);
+    int32_t nCurrentCount = D2Common::Skills::GetParam1(pSkill);
     if (nCurrentCount + 1 < nMaxRepeat) {
-      D2Common::Skills::SKILL_SetParam1(pSkill, nCurrentCount + 1);
+      D2Common::Skills::SetParam1(pSkill, nCurrentCount + 1);
     } else {
       BOOL bGotCoords;
-      D2Common::Skills::SKILL_SetParam1(pSkill, 0);
+      D2Common::Skills::SetParam1(pSkill, 0);
       bGotCoords = Skills::GetCooordinates(pUnit, &nTargetX, &nTargetY);
       if (bGotCoords) {
-        D2Common::PATH::DynamicPath::PATH_SetDirectionToTarget(pUnit->pPath.pDynamicPath, nTargetX, nTargetY, 0);
+        D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, nTargetX, nTargetY, 0);
         SKILLSMON_CreateMissileWithSeed((int32_t*)gnMercenaryMaxHireCount, nTargetX, nTargetY, eSkill, nSkillLvl, pUnit, nMissileId);
         SKILLSMON_SetMonsterDeathFrame(pSkillTxt, pUnit);
         return 1;
@@ -1057,7 +1057,7 @@ BOOL __fastcall Skills_CltDoFunc_Mon_DirectionalBeam(D2UnitStrc * pUnit, eD2Skil
     sSkillArg.nSubLoopMult = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
     D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (pTarget) {
-      D2Common::PATH::DynamicPath::PATH_SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget), 0);
+      D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget), 0);
       sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget) - D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
       sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget) - D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     } else {
@@ -1088,15 +1088,15 @@ void __fastcall SKILLSMON_SetMissilePathRandom(D2UnitStrc * pUnit, intptr_t nSee
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     D2SeedStrc* pSeed = &pUnit->sSeed;
-    D2Common::Seed::InitSeed_Param_666(pSeed, D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath) + (int32_t)nSeedOffset);
+    D2Common::Seed::InitSeedParam666(pSeed, D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath) + (int32_t)nSeedOffset);
     uint32_t sNewSeed = D2_SeedRoll(pSeed);
     if (!((int32_t)(sNewSeed % 100) >= 0x14)) {
       return;
     }
 
-    D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 10);
+    D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 10);
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, (uint8_t)nTotalFrames);
-    D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
+    D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
 }
 
 // Client do-func that spawns N randomly-directed missiles (N = calc[0]) from the caster's position toward the target area. Fills a shared D2SkillArgStrc with flag 0x21, owner, position, skill level, and SKILLSMON_SetMissilePathRandom callback, then calls MakeMissile once per missile index. Sets UNITFLAG_SKSRVDOFUNC.
@@ -1146,7 +1146,7 @@ BOOL __fastcall Skills_CltStFunc_ClearSkillFlags(D2UnitStrc * pUnit, eD2Skills e
       return 0;
     }
 
-    D2Common::Skills::SKILL_SetFlags(pSkill, 0);
+    D2Common::Skills::SetFlags(pSkill, 0);
     return 1;
 }
 
@@ -1184,16 +1184,16 @@ BOOL __fastcall Skills_CltDoFunc_Mon_ChargeAnim(D2UnitStrc * pUnit, eD2Skills eS
     if (pTarget) {
       nDist = D2Common::Collision::GetDistanceBetweenUnits(pTarget, pUnit);
       if (nDist <= 1) {
-        D2Common::Skills::SKILL_SetFlags(pSkill, 0);
+        D2Common::Skills::SetFlags(pSkill, 0);
         pUnit->nFrameCount = pSkillTxt->Param[0] << 8;
         D2Common::Units::SetSequenceFrame(pUnit, pSkillTxt->Param[1]);
         return 1;
       }
     }
 
-    uint32_t nSkillFlags = D2Common::Skills::SKILL_GetFlags(pSkill);
+    uint32_t nSkillFlags = D2Common::Skills::GetFlags(pSkill);
     if (nSkillFlags & 2) {
-      D2Common::Skills::SKILL_SetFlags(pSkill, 0);
+      D2Common::Skills::SetFlags(pSkill, 0);
       pUnit->nFrameCount = pSkillTxt->Param[0] << 8;
       nPercent = pSkillTxt->Param[1];
       D2Common::Units::SetSequenceFrame(pUnit, nPercent);
@@ -1206,13 +1206,13 @@ BOOL __fastcall Skills_CltDoFunc_Mon_ChargeAnim(D2UnitStrc * pUnit, eD2Skills eS
           nDist = 0x100;
         }
 
-        nPercent = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+        nPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
         nLine = 0x466;
         szFile = ".\\SKILLS\\SkillsMon.cpp";
         D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, D2Common::DATATBLS::DataTbls::D2ApplyPercent(nDist, nPercent, 100), szFile, nLine);
-        D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 1);
-        D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
-        D2Common::Skills::SKILL_SetFlags(pSkill, 1);
+        D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 1);
+        D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
+        D2Common::Skills::SetFlags(pSkill, 1);
         return 1;
       }
       if (nCurrentFrame != pSkillTxt->Param[3]) {
@@ -1304,7 +1304,7 @@ BOOL __fastcall Skills_CltDoFunc_Mon_LineMissileSpread(D2UnitStrc * pUnit, eD2Sk
     return 1;
 }
 
-// Client-side monster skill DoFunc: emits a radial burst of 64 client missiles outward from the caster as a visual explosion. Validates eSkill against skills.txt, resolves the skill's cltmissilea missile id, marks the caster with UNITFLAG_SKSRVDOFUNC, and requires a confirmed target. Computes per-missile velocity (MISSILETBLS_CalculateVelocity), then loops the 64 entries of the global skill-DoFunc cos/sin spread tables building a D2SkillArgStrc (origin at caster path pos, nToHit=skill level) and calls MakeMissile for each; each spawned particle gets stopped-with-fade, reverse-direction, offset/bounds/pos vectors set via the client Particle engine. Returns 1 on success, 0 if skill/missile/target invalid. __fastcall: pUnit(ECX), eSkill(EDX), nSkillLvl(stack).
+// Client-side monster skill DoFunc: emits a radial burst of 64 client missiles outward from the caster as a visual explosion. Validates eSkill against skills.txt, resolves the skill's cltmissilea missile id, marks the caster with UNITFLAG_SKSRVDOFUNC, and requires a confirmed target. Computes per-missile velocity (CalcVelocity), then loops the 64 entries of the global skill-DoFunc cos/sin spread tables building a D2SkillArgStrc (origin at caster path pos, nToHit=skill level) and calls MakeMissile for each; each spawned particle gets stopped-with-fade, reverse-direction, offset/bounds/pos vectors set via the client Particle engine. Returns 1 on success, 0 if skill/missile/target invalid. __fastcall: pUnit(ECX), eSkill(EDX), nSkillLvl(stack).
 // 1.14d mac: 0008ebe3
 BOOL __fastcall Skills_CltDoFunc_Mon_RadialMissileExplosion(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     // Static local variables (originally global data)
@@ -1459,7 +1459,7 @@ BOOL __fastcall Skills_CltDoFunc_Mon_RadialMissileExplosion(D2UnitStrc * pUnit, 
     D2UnitStrc* pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (pTargetUnit) {
       int32_t nVelocity;
-      nVelocity = D2Common::DATATBLS::MissileTbls::MISSILETBLS_CalculateVelocity(eMissileId, nSkillLvl);
+      nVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(eMissileId, nSkillLvl);
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 3;
       sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
@@ -1511,18 +1511,18 @@ BOOL __fastcall Skills_CltStFunc_SetRandomParamFromCalcRange(D2UnitStrc * pUnit,
     }
 
     D2SeedStrc sSeed;
-    D2Common::Seed::SEED_InitDefault(&sSeed);
-    D2Common::Seed::InitSeed_Param_666(&sSeed, D2Common::Units::GetGUIDInline(pUnit) + D2Common::Units::GetGUIDInline(pTarget));
+    D2Common::Seed::InitDefault(&sSeed);
+    D2Common::Seed::InitSeedParam666(&sSeed, D2Common::Units::GetGUIDInline(pUnit) + D2Common::Units::GetGUIDInline(pTarget));
     int32_t nCalcMin = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
     int32_t nCalcMax = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
-    int32_t nValue = D2Common::Seed::RANDOM_RandomNumberSelector(&sSeed, nCalcMax - nCalcMin) + nCalcMin;
+    int32_t nValue = D2Common::Seed::RandomRandomNumberSelector(&sSeed, nCalcMax - nCalcMin) + nCalcMin;
     if (nValue < 1) {
       nValue = 1;
     }
 
-    D2Common::Skills::SKILL_SetParam1(pSkill, nValue);
-    D2Common::Skills::SKILL_SetParam2(pSkill, D2Common::Units::GetGUIDInline(pTarget));
-    D2Common::Skills::SKILL_SetParam3(pSkill, UnitGetType(pTarget));
+    D2Common::Skills::SetParam1(pSkill, nValue);
+    D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetGUIDInline(pTarget));
+    D2Common::Skills::SetParam3(pSkill, UnitGetType(pTarget));
     return 1;
 }
 
@@ -1538,19 +1538,19 @@ BOOL __fastcall Skills_CltDoFunc_Mon_MeleeRepeat(D2UnitStrc * pUnit, eD2Skills e
       return 0;
     }
 
-    eD2UnitType eUnitType = D2Common::Skills::SKILL_GetParam3(pSkill);
-    int32_t nTargetGUID = D2Common::Skills::SKILL_GetParam2(pSkill);
+    eD2UnitType eUnitType = D2Common::Skills::GetParam3(pSkill);
+    int32_t nTargetGUID = D2Common::Skills::GetParam2(pSkill);
     D2UnitStrc* pTarget = UNIT::CUnit::UNITS_FindClientSideUnit(nTargetGUID, eUnitType);
     if (!pTarget) {
-      D2Common::Skills::SKILL_SetParam1(pSkill, 0);
+      D2Common::Skills::SetParam1(pSkill, 0);
     } else {
       BOOL bInRange;
       bInRange = D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0);
       if (bInRange) {
-        nTargetGUID = D2Common::Skills::SKILL_GetParam1(pSkill);
+        nTargetGUID = D2Common::Skills::GetParam1(pSkill);
         nTargetGUID -= 1;
         if (nTargetGUID > 0) {
-          D2Common::Skills::SKILL_SetParam1(pSkill, nTargetGUID);
+          D2Common::Skills::SetParam1(pSkill, nTargetGUID);
           D2Common::Units::SetSequenceFrame(pUnit, pSkillsTxtBase->Param[0]);
           pUnit->nFrameCount = (pUnit->nFrameCount & 0xffffff00U) + 0x100;
           return 1;
@@ -1615,8 +1615,8 @@ BOOL __fastcall Skills_CltDoFunc_Mon_ScatterDoubleMissile(D2UnitStrc * pUnit, eD
 
 // 1.14d mac: 0008f24f
 BOOL __fastcall Skills_CltDoFunc_Mon_QueenDeath(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillStrc* pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, eSkill);
-    int32_t nRepeatCount = D2Common::Skills::SKILL_GetParam1(pSkill);
+    D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, eSkill);
+    int32_t nRepeatCount = D2Common::Skills::GetParam1(pSkill);
     int nFrame = pUnit->nGfxCurrentFrame >> 8;
     switch (nFrame) {
       case 6:
@@ -1633,7 +1633,7 @@ BOOL __fastcall Skills_CltDoFunc_Mon_QueenDeath(D2UnitStrc * pUnit, eD2Skills eS
             return 1;
           }
 
-          D2Common::Skills::SKILL_SetParam1(pSkill, nRepeatCount + 1);
+          D2Common::Skills::SetParam1(pSkill, nRepeatCount + 1);
           return 1;
         }
       case 0x1e:
@@ -1888,7 +1888,7 @@ BOOL __fastcall Skills_CltDoFunc_Mon_ArrowModifier_MakeMissile(D2UnitStrc * pUni
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    eMissilesId eArrowMissile = D2Common::Skills::SKILL_GetArrowModifierSkill(pUnit, &nSkillLvl);
+    eMissilesId eArrowMissile = D2Common::Skills::GetArrowModifierSkill(pUnit, &nSkillLvl);
     if (eArrowMissile != MISSILE_Arrow && eArrowMissile != MISSILE_Bolt) {
       if (D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(eArrowMissile)) {
         Skills::MakeMissileAtSkillTarget(pUnit, eArrowMissile, eSkill, nSkillLvl);
@@ -1912,14 +1912,14 @@ BOOL __fastcall Skills_CltDoFunc_Mon_ArrowModifier_MakeMissile(D2UnitStrc * pUni
     return 1;
 }
 
-// Client-side handler that spawns a Spider Lay (web) missile for a spider monster. Requires a valid dynamic path with non-zero 8-flags (direction). Reads the unit's SpiderLay skill level, determines the unit's facing direction via UpdateDirection+MONSTERS_GetGfxOffsetTable2, looks up a fixed per-direction offset table to offset the spawn point, rejects town rooms, then fires MISSILE_Spidergoolay via MakeMissile with nFlags=0x25, playing SOUND_SORCERESS_ENERGYSHIELD_HIT_3 on success.
+// Client-side handler that spawns a Spider Lay (web) missile for a spider monster. Requires a valid dynamic path with non-zero 8-flags (direction). Reads the unit's SpiderLay skill level, determines the unit's facing direction via UpdateDirection+GetGfxOffsetTable2, looks up a fixed per-direction offset table to offset the spawn point, rejects town rooms, then fires MISSILE_Spidergoolay via MakeMissile with nFlags=0x25, playing SOUND_SORCERESS_ENERGYSHIELD_HIT_3 on success.
 // 1.14d mac: 0008fb8d
 D2UnitStrc * __fastcall SKILLSMON_CltCreateSpiderLay(D2UnitStrc * pUnit) {
     D2UnitStrc* pMissile = nullptr;
     D2DynamicPathStrc* pPath = pUnit->pPath.pDynamicPath;
     if (pPath && D2Common::PATH::Path::Get8FlagsFromDynamicPath(pPath)) {
-      int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, SKILL_SpiderLay), 1);
-      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, SKILL_SpiderLay), 1);
+      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
       int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
       uint8_t nDirOffset[8];
@@ -1931,13 +1931,13 @@ D2UnitStrc * __fastcall SKILLSMON_CltCreateSpiderLay(D2UnitStrc * pUnit) {
       nDirOffset[5] = 16;
       nDirOffset[6] = 14;
       nDirOffset[7] = 12;
-      uint8_t nDirection = nDirOffset[D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2(D2Common::PATH::DynamicPath::UpdateDirection(pPath))];
+      uint8_t nDirection = nDirOffset[D2Common::Monsters::MONSTERS::GetGfxOffsetTable2(D2Common::PATH::DynamicPath::UpdateDirection(pPath))];
       int nOffsetX;
       int nOffsetY;
-      D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(nDirection, &nOffsetX, &nOffsetY);
+      D2Common::Monsters::MONSTERS::GetCompositeDimensions(nDirection, &nOffsetX, &nOffsetY);
       int32_t nSpawnX = nUnitX + nOffsetX;
       int32_t nSpawnY = nUnitY + nOffsetY;
-      if (!D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nSpawnX, nSpawnY))) {
+      if (!D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Collision::DungeonFindRoomGame(pRoom, nSpawnX, nSpawnY))) {
         D2SkillArgStrc sSkillArg;
         memset(&sSkillArg, 0, sizeof(sSkillArg));
         sSkillArg.nFlags = 0x25;
@@ -1971,10 +1971,10 @@ void __fastcall SKILLSMON_SetMissilePathLinear(D2UnitStrc * pUnit, intptr_t nSee
     }
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    D2Common::Seed::InitSeed_Param_666(&pUnit->sSeed, D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath) + (int32_t)nSeedOffset);
-    D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 10);
+    D2Common::Seed::InitSeedParam666(&pUnit->sSeed, D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath) + (int32_t)nSeedOffset);
+    D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 10);
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, (uint8_t)nTotalFrames);
-    D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
+    D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
 }
 
 } // namespace D2Client::SKILLS::SkillsMon

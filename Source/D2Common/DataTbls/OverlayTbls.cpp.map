@@ -4,7 +4,7 @@
   "file": "Source/D2Common/DataTbls/OverlayTbls.cpp",
   "functions": [
     {
-      "name": "TXT_AllocTxt_overlay",
+      "name": "AllocTxtOverlay",
       "address": "00664150",
       "lines": [
         {
@@ -15,7 +15,7 @@
       "namespace": "D2Common::DATATBLS::OverlayTbls",
       "calledFunctions": [
         "CompileTxt",
-        "TXT_AllocTxt_overlay",
+        "AllocTxtOverlay",
         "CreateTxtLinkStrc"
       ],
       "usedTypes": [
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "name": "OVERLAYTBLS_FreeOverlayTables",
+      "name": "FreeOverlayTables",
       "address": "00664530",
       "lines": [
         {
@@ -41,14 +41,14 @@
       ],
       "namespace": "D2Common::DATATBLS::OverlayTbls",
       "calledFunctions": [
-        "OVERLAYTBLS_FreeOverlayTables",
+        "FreeOverlayTables",
         "FreeTxtLink",
         "UnloadBin"
       ],
       "dh": "89d25e19"
     },
     {
-      "name": "OVERLAYTBLS_GetFrames",
+      "name": "GetFrames",
       "address": "00664560",
       "lines": [
         {
@@ -58,7 +58,7 @@
       ],
       "namespace": "D2Common::DATATBLS::OverlayTbls",
       "calledFunctions": [
-        "OVERLAYTBLS_GetFrames"
+        "GetFrames"
       ],
       "usedTypes": [
         "int32_t"
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "OVERLAYTBLS_GetPreDraw",
+      "name": "GetPreDraw",
       "address": "006645a0",
       "lines": [
         {
@@ -82,7 +82,7 @@
       ],
       "namespace": "D2Common::DATATBLS::OverlayTbls",
       "calledFunctions": [
-        "OVERLAYTBLS_GetPreDraw"
+        "GetPreDraw"
       ],
       "usedTypes": [
         "int32_t",
@@ -97,7 +97,7 @@
       ]
     },
     {
-      "name": "OVERLAYTBLS_GetXOffset",
+      "name": "GetXOffset",
       "address": "006645e0",
       "lines": [
         {
@@ -107,7 +107,7 @@
       ],
       "namespace": "D2Common::DATATBLS::OverlayTbls",
       "calledFunctions": [
-        "OVERLAYTBLS_GetXOffset"
+        "GetXOffset"
       ],
       "usedTypes": [
         "int32_t"
@@ -121,7 +121,7 @@
       ]
     },
     {
-      "name": "OVERLAYTBLS_GetYOffset",
+      "name": "GetYOffset",
       "address": "00664620",
       "lines": [
         {
@@ -131,7 +131,7 @@
       ],
       "namespace": "D2Common::DATATBLS::OverlayTbls",
       "calledFunctions": [
-        "OVERLAYTBLS_GetYOffset"
+        "GetYOffset"
       ],
       "usedTypes": [
         "int32_t"
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "name": "OVERLAYTBLS_GetTrans",
+      "name": "GetTrans",
       "address": "00664660",
       "lines": [
         {
@@ -155,7 +155,7 @@
       ],
       "namespace": "D2Common::DATATBLS::OverlayTbls",
       "calledFunctions": [
-        "OVERLAYTBLS_GetTrans"
+        "GetTrans"
       ],
       "usedTypes": [
         "int32_t",
@@ -170,7 +170,7 @@
       ]
     },
     {
-      "name": "OVERLAYTBLS_GetLightRadiusAndRGB",
+      "name": "GetLightRadiusAndRGB",
       "address": "006646a0",
       "lines": [
         {
@@ -180,7 +180,7 @@
       ],
       "namespace": "D2Common::DATATBLS::OverlayTbls",
       "calledFunctions": [
-        "OVERLAYTBLS_GetLightRadiusAndRGB"
+        "GetLightRadiusAndRGB"
       ],
       "usedTypes": [
         "D2OverlayTxt",
@@ -215,7 +215,7 @@
       ]
     },
     {
-      "name": "OVERLAYTBLS_Get1ofN",
+      "name": "Get1ofN",
       "address": "00664740",
       "lines": [
         {
@@ -225,7 +225,7 @@
       ],
       "namespace": "D2Common::DATATBLS::OverlayTbls",
       "calledFunctions": [
-        "OVERLAYTBLS_Get1ofN"
+        "Get1ofN"
       ],
       "usedTypes": [
         "int32_t"
@@ -239,7 +239,7 @@
       ]
     },
     {
-      "name": "OVERLAYTBLS_GetDir",
+      "name": "GetDir",
       "address": "00664780",
       "lines": [
         {
@@ -249,7 +249,7 @@
       ],
       "namespace": "D2Common::DATATBLS::OverlayTbls",
       "calledFunctions": [
-        "OVERLAYTBLS_GetDir"
+        "GetDir"
       ],
       "usedTypes": [
         "int32_t",
@@ -275,7 +275,7 @@
       "namespace": "D2Common::DATATBLS::OverlayTbls",
       "calledFunctions": [
         "GetComponentsData",
-        "TXT_MonStats_GetMonStats2"
+        "MonStatsGetMonStats2"
       ],
       "usedTypes": [
         "D2MonStats2Txt",
@@ -295,7 +295,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00664800",
+      "name": "GetMonStats2Component",
       "address": "00664800",
       "lines": [
         {
@@ -305,7 +305,7 @@
       ],
       "namespace": "D2Common::DATATBLS::OverlayTbls",
       "calledFunctions": [
-        "Unreferenced_00664800"
+        "GetMonStats2Component"
       ],
       "dh": "c55edfa2",
       "paramStorage": [
@@ -320,7 +320,7 @@
       ]
     },
     {
-      "name": "MONSTER_GetComponentOverlay",
+      "name": "MonsterGetComponentOverlay",
       "address": "00664860",
       "lines": [
         {
@@ -330,14 +330,14 @@
       ],
       "namespace": "D2Common::DATATBLS::OverlayTbls",
       "calledFunctions": [
-        "MONSTER_GetComponentOverlay",
-        "TXT_MonStats_GetMonStats2",
-        "DATATBLS_GetCompCodeByIndex",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "MonsterGetComponentOverlay",
+        "MonStatsGetMonStats2",
+        "GetCompCodeByIndex",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "TXT_MonStats_GetBaseId",
-        "ValidateClassId"
+        "MonStatsGetBaseId",
+        "CheckClassId"
       ],
       "usedTypes": [
         "D2MonStats2Txt",
@@ -365,7 +365,7 @@
       ]
     },
     {
-      "name": "OVERLAYTBLS_GetMonsterComponentOverlay",
+      "name": "GetMonsterComponentOverlay",
       "address": "00664930",
       "lines": [
         {
@@ -375,8 +375,8 @@
       ],
       "namespace": "D2Common::DATATBLS::OverlayTbls",
       "calledFunctions": [
-        "OVERLAYTBLS_GetMonsterComponentOverlay",
-        "DATATBLS_GetCompCodeByIndex"
+        "GetMonsterComponentOverlay",
+        "GetCompCodeByIndex"
       ],
       "usedTypes": [
         "D2MonStats2Txt",

@@ -218,7 +218,7 @@
         "GetQuestDataByQuestNoInternal",
         "SpawnUnit",
         "SetSomeRoomFlags",
-        "GetFreeCoordinates_WithIncrementValue"
+        "GetFreeCoordinatesWithIncrementValue"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -353,7 +353,7 @@
         "GetQuestState",
         "QUEST_GetQuestRecordState",
         "GetQuestDataByQuestNoInternal",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "AddGossipMessageOnMonster"
       ],
       "usedTypes": [

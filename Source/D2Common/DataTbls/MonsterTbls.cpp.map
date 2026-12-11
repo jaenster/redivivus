@@ -4,7 +4,7 @@
   "file": "Source/D2Common/DataTbls/MonsterTbls.cpp",
   "functions": [
     {
-      "name": "TXT_MonStats_GetLine",
+      "name": "MonStatsGetLine",
       "address": "00451f80",
       "lines": [
         {
@@ -15,7 +15,7 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "definedIn": "D2Common/DATATBLS/MonsterTbls.inline.h",
       "calledFunctions": [
-        "TXT_MonStats_GetLine"
+        "MonStatsGetLine"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "name": "TXT_MonStats_GetMonStats2",
+      "name": "MonStatsGetMonStats2",
       "address": "00451fe0",
       "lines": [
         {
@@ -41,7 +41,7 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "definedIn": "D2Common/DATATBLS/MonsterTbls.inline.h",
       "calledFunctions": [
-        "TXT_MonStats_GetMonStats2"
+        "MonStatsGetMonStats2"
       ],
       "usedTypes": [
         "D2MonStats2Txt",
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "name": "TXT_MonStats_GetFlagsByBitOffset",
+      "name": "MonStatsGetFlagsByBitOffset",
       "address": "00457490",
       "lines": [
         {
@@ -67,7 +67,7 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "definedIn": "D2Common/DATATBLS/MonsterTbls.inline.h",
       "calledFunctions": [
-        "TXT_MonStats_GetFlagsByBitOffset"
+        "MonStatsGetFlagsByBitOffset"
       ],
       "usedTypes": [
         "TxtMonStatsField0x0c",
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "name": "TXT_MonStats_GetBaseId",
+      "name": "MonStatsGetBaseId",
       "address": "00463860",
       "lines": [
         {
@@ -97,7 +97,7 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "definedIn": "D2Common/DATATBLS/MonsterTbls.inline.h",
       "calledFunctions": [
-        "TXT_MonStats_GetBaseId"
+        "MonStatsGetBaseId"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -112,7 +112,7 @@
       ]
     },
     {
-      "name": "TXT_MonStats_MonStats2_GetFlagsByBitOffset",
+      "name": "MonStatsMonStats2GetFlagsByBitOffset",
       "address": "004638a0",
       "lines": [
         {
@@ -123,7 +123,7 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "definedIn": "D2Common/DATATBLS/MonsterTbls.inline.h",
       "calledFunctions": [
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset"
+        "MonStatsMonStats2GetFlagsByBitOffset"
       ],
       "usedTypes": [
         "TXTMonStats2Field0x04DWORD",
@@ -142,7 +142,7 @@
       ]
     },
     {
-      "name": "ValidateClassId",
+      "name": "CheckClassId",
       "address": "00463900",
       "lines": [
         {
@@ -222,7 +222,7 @@
       ]
     },
     {
-      "name": "FilterNameString",
+      "name": "sFilterNameString",
       "address": "00650eb0",
       "lines": [
         {
@@ -232,7 +232,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "FilterNameString"
+        "sFilterNameString"
       ],
       "dh": "a7d5bbe9",
       "paramStorage": [
@@ -247,7 +247,7 @@
       ]
     },
     {
-      "name": "MONSTERTBLS_AllocateTransformArrays",
+      "name": "AllocTransformArrays",
       "address": "00650f00",
       "lines": [
         {
@@ -257,8 +257,8 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTERTBLS_AllocateTransformArrays",
-        "ANIMDATA_GetAnimDataForUnit"
+        "AllocTransformArrays",
+        "AnimDataGetAnimDataForUnit"
       ],
       "usedTypes": [
         "D2AnimDataRecordStrc",
@@ -274,7 +274,7 @@
       ]
     },
     {
-      "name": "MONSTERTBLS_FreeTransformArrays",
+      "name": "FreeTransformArrays",
       "address": "00651040",
       "lines": [
         {
@@ -284,7 +284,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTERTBLS_FreeTransformArrays"
+        "FreeTransformArrays"
       ],
       "usedTypes": [
         "D2MonStatsTxt"
@@ -292,7 +292,7 @@
       "dh": "73dca031"
     },
     {
-      "name": "MONSTERTBLS_GetUpgradeDataByMonStatsId",
+      "name": "GetUpgradeDataByMonStatsId",
       "address": "006510c0",
       "lines": [
         {
@@ -302,7 +302,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTERTBLS_GetUpgradeDataByMonStatsId"
+        "GetUpgradeDataByMonStatsId"
       ],
       "usedTypes": [
         "int32_t",
@@ -325,7 +325,7 @@
       ]
     },
     {
-      "name": "MONSTERTBLS_ParseMonStatsField",
+      "name": "ParseMonStatsField",
       "address": "00651150",
       "lines": [
         {
@@ -335,8 +335,8 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTERTBLS_ParseMonStatsField",
-        "FilterNameString",
+        "ParseMonStatsField",
+        "sFilterNameString",
         "GetClassIdFromName",
         "GetLinkNodeIndex"
       ],
@@ -373,7 +373,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_monstats",
+      "name": "AllocTxtMonstats",
       "address": "00651210",
       "lines": [
         {
@@ -383,14 +383,14 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_monstats",
+        "AllocTxtMonstats",
         "CreateTxtLinkStrc",
         "CompileTxt",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "MONSTERTBLS_FreeTransformArrays",
-        "MONSTERTBLS_AllocateTransformArrays"
+        "FreeTransformArrays",
+        "AllocTransformArrays"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -406,7 +406,7 @@
       ]
     },
     {
-      "name": "MONSTER_CalculateLevelScaledStats",
+      "name": "CalcLevelScaledStats",
       "address": "006538a0",
       "lines": [
         {
@@ -417,7 +417,7 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
         "D2ApplyPercent",
-        "MONSTER_CalculateLevelScaledStats"
+        "CalcLevelScaledStats"
       ],
       "usedTypes": [
         "D2MonLvlTxt",
@@ -455,7 +455,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00653d30",
+      "name": "UnloadMonStatsTxt",
       "address": "00653d30",
       "lines": [
         {
@@ -465,14 +465,14 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "Unreferenced_00653d30",
+        "UnloadMonStatsTxt",
         "UnloadBin",
         "FreeTxtLink"
       ],
       "dh": "9c2e4d89"
     },
     {
-      "name": "MONSTER_SetVelocityByIndex",
+      "name": "SetVelocityByIndex",
       "address": "00653d60",
       "lines": [
         {
@@ -482,7 +482,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTER_SetVelocityByIndex",
+        "SetVelocityByIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -504,7 +504,7 @@
       ]
     },
     {
-      "name": "DATATBLS_CompileUniqueTitleTxt",
+      "name": "CompileUniqueTitleTxt",
       "address": "00653db0",
       "lines": [
         {
@@ -514,7 +514,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "DATATBLS_CompileUniqueTitleTxt",
+        "CompileUniqueTitleTxt",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -540,7 +540,7 @@
       ]
     },
     {
-      "name": "TXT_UnloadUniqueMonsterNameTables",
+      "name": "UnloadUniqueMonsterNameTables",
       "address": "00653e20",
       "lines": [
         {
@@ -550,7 +550,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_UnloadUniqueMonsterNameTables",
+        "UnloadUniqueMonsterNameTables",
         "UnloadBin"
       ],
       "usedTypes": [
@@ -559,7 +559,7 @@
       "dh": "2531797e"
     },
     {
-      "name": "Unreferenced_00653e50",
+      "name": "GetRandomUniqueName",
       "address": "00653e50",
       "lines": [
         {
@@ -569,8 +569,8 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "Unreferenced_00653e50",
-        "RANDOM_RandomNumberSelector",
+        "GetRandomUniqueName",
+        "RandomRandomNumberSelector",
         "GetLocaleString"
       ],
       "usedTypes": [
@@ -590,7 +590,7 @@
       ]
     },
     {
-      "name": "MONSTER_GetRandomUniquePrefix_Unref_00653e90",
+      "name": "GetRandomUniquePrefix",
       "address": "00653e90",
       "lines": [
         {
@@ -600,8 +600,8 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTER_GetRandomUniquePrefix_Unref_00653e90",
-        "RANDOM_RandomNumberSelector",
+        "GetRandomUniquePrefix",
+        "RandomRandomNumberSelector",
         "GetLocaleString"
       ],
       "usedTypes": [
@@ -617,7 +617,7 @@
       ]
     },
     {
-      "name": "MONSTER_GetRandomUniquePrefix",
+      "name": "GetRandomUniquePrefix2",
       "address": "00653ed0",
       "lines": [
         {
@@ -627,8 +627,8 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTER_GetRandomUniquePrefix",
-        "RANDOM_RandomNumberSelector",
+        "GetRandomUniquePrefix2",
+        "RandomRandomNumberSelector",
         "GetLocaleString"
       ],
       "usedTypes": [
@@ -645,7 +645,7 @@
       ]
     },
     {
-      "name": "MONSTER_GetRandomUniqueSuffix",
+      "name": "GetRandomUniqueSuffix",
       "address": "00653f10",
       "lines": [
         {
@@ -655,8 +655,8 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTER_GetRandomUniqueSuffix",
-        "RANDOM_RandomNumberSelector",
+        "GetRandomUniqueSuffix",
+        "RandomRandomNumberSelector",
         "GetLocaleString"
       ],
       "usedTypes": [
@@ -673,7 +673,7 @@
       ]
     },
     {
-      "name": "MONSTER_GetRandomUniqueAppelation",
+      "name": "GetRandomUniqueAppelation",
       "address": "00653f50",
       "lines": [
         {
@@ -683,8 +683,8 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTER_GetRandomUniqueAppelation",
-        "RANDOM_RandomNumberSelector",
+        "GetRandomUniqueAppelation",
+        "RandomRandomNumberSelector",
         "GetLocaleString"
       ],
       "usedTypes": [
@@ -701,7 +701,7 @@
       ]
     },
     {
-      "name": "TC_ExtendTreasureClassSize",
+      "name": "TcExtendTreasureClassSize",
       "address": "00653f90",
       "lines": [
         {
@@ -711,7 +711,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TC_ExtendTreasureClassSize",
+        "TcExtendTreasureClassSize",
         "ParseStringField",
         "ReAllocServerMemory",
         "memset"
@@ -826,7 +826,7 @@
       ]
     },
     {
-      "name": "TC_GenerateAutoItemTypeTreasureClasses",
+      "name": "TcGenerateAutoItemTypeTreasureClasses",
       "address": "006541c0",
       "lines": [
         {
@@ -836,14 +836,14 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TC_GenerateAutoItemTypeTreasureClasses",
-        "TC_ExtendTreasureClassSize",
-        "TXT_Items_GetSize",
+        "TcGenerateAutoItemTypeTreasureClasses",
+        "TcExtendTreasureClassSize",
+        "ItemsGetSize",
         "GetTxtLinkRecord",
         "SStrPrintf",
-        "TXT_Items_GetLine",
-        "TXT_ItemTypes_CheckEquivalence",
-        "ItemTypes_GetLine",
+        "ItemsGetLine",
+        "ItemTypesCheckEquivalence",
+        "GetLine",
         "AddOneParsedTCEntry",
         "AdjustRarities",
         "__security_check_cookie"
@@ -861,7 +861,7 @@
       "dh": "05ea03e9"
     },
     {
-      "name": "Unreferenced_006543c0",
+      "name": "StripQuotes",
       "address": "006543c0",
       "lines": [
         {
@@ -871,7 +871,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "Unreferenced_006543c0"
+        "StripQuotes"
       ],
       "dh": "d44265f6",
       "paramStorage": [
@@ -882,7 +882,7 @@
       ]
     },
     {
-      "name": "TC_ExtractNextIntModifier",
+      "name": "sTcExtractNextIntModifier",
       "address": "00654410",
       "lines": [
         {
@@ -892,7 +892,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TC_ExtractNextIntModifier",
+        "sTcExtractNextIntModifier",
         "strchr"
       ],
       "usedTypes": [
@@ -913,7 +913,7 @@
       ]
     },
     {
-      "name": "TC_ParseTreasureClassEntry",
+      "name": "sTcParseTreasureClassEntry",
       "address": "00654440",
       "lines": [
         {
@@ -923,14 +923,14 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TC_ParseTreasureClassEntry",
+        "sTcParseTreasureClassEntry",
         "strchr",
-        "FilterNameString",
+        "sFilterNameString",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
         "AddOneParsedTCEntry",
         "GetLinkNodeIndex",
         "AdjustRarities",
-        "TC_ExtractNextIntModifier"
+        "sTcExtractNextIntModifier"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -957,7 +957,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_TreasureClassEx",
+      "name": "AllocTxtTreasureClassEx",
       "address": "006547d0",
       "lines": [
         {
@@ -967,10 +967,10 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_TreasureClassEx",
+        "AllocTxtTreasureClassEx",
         "CompileTxt",
-        "TC_ExtendTreasureClassSize",
-        "TC_ParseTreasureClassEntry",
+        "TcExtendTreasureClassSize",
+        "sTcParseTreasureClassEntry",
         "UnloadBin"
       ],
       "usedTypes": [
@@ -1006,7 +1006,7 @@
       "dh": "a9cb1151"
     },
     {
-      "name": "TC_LookupTreasureClassByName",
+      "name": "TcFindTreasureClassByName",
       "address": "00654dd0",
       "lines": [
         {
@@ -1016,7 +1016,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TC_LookupTreasureClassByName",
+        "TcFindTreasureClassByName",
         "GetLinkNodeIndex"
       ],
       "usedTypes": [
@@ -1032,7 +1032,7 @@
       ]
     },
     {
-      "name": "TC_GetParsedTreasureClassByLevel",
+      "name": "TcGetParsedTreasureClassByLevel",
       "address": "00654e00",
       "lines": [
         {
@@ -1042,7 +1042,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TC_GetParsedTreasureClassByLevel"
+        "TcGetParsedTreasureClassByLevel"
       ],
       "usedTypes": [
         "D2ParsedTreasureClassStrc",
@@ -1062,7 +1062,7 @@
       ]
     },
     {
-      "name": "DATATBLS_GetChestTreasureClass",
+      "name": "GetChestTreasureClass",
       "address": "00654e80",
       "lines": [
         {
@@ -1072,7 +1072,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "DATATBLS_GetChestTreasureClass"
+        "GetChestTreasureClass"
       ],
       "usedTypes": [
         "D2ParsedTreasureClassStrc",
@@ -1096,7 +1096,7 @@
       ]
     },
     {
-      "name": "MONSTERTBLS_Unused_HaltLine1710",
+      "name": "HaltLine1710",
       "address": "00654f00",
       "lines": [
         {
@@ -1106,7 +1106,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTERTBLS_Unused_HaltLine1710",
+        "HaltLine1710",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1114,7 +1114,7 @@
       "dh": "4301f741"
     },
     {
-      "name": "DATATBLS_LoadMonItemPercentTxt",
+      "name": "LoadMonItemPercentTxt",
       "address": "00654f20",
       "lines": [
         {
@@ -1124,7 +1124,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "DATATBLS_LoadMonItemPercentTxt",
+        "LoadMonItemPercentTxt",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -1140,7 +1140,7 @@
       ]
     },
     {
-      "name": "DATATBLS_UnloadMonItemPercentTxt",
+      "name": "UnloadMonItemPercentTxt",
       "address": "00654fc0",
       "lines": [
         {
@@ -1150,13 +1150,13 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "DATATBLS_UnloadMonItemPercentTxt",
+        "UnloadMonItemPercentTxt",
         "UnloadBin"
       ],
       "dh": "f1318b9d"
     },
     {
-      "name": "DATATBLS_GetMonItemPercentDataTables",
+      "name": "GetMonItemPercentDataTables",
       "address": "00654fd0",
       "lines": [
         {
@@ -1166,12 +1166,12 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "DATATBLS_GetMonItemPercentDataTables"
+        "GetMonItemPercentDataTables"
       ],
       "dh": "e505c9bf"
     },
     {
-      "name": "DATATBLS_GetMonItemPercentTxtRecord",
+      "name": "GetMonItemPercentTxtRecord",
       "address": "00654fe0",
       "lines": [
         {
@@ -1181,7 +1181,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "DATATBLS_GetMonItemPercentTxtRecord",
+        "GetMonItemPercentTxtRecord",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1199,7 +1199,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_monumod",
+      "name": "AllocTxtMonumod",
       "address": "00655030",
       "lines": [
         {
@@ -1209,7 +1209,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_monumod",
+        "AllocTxtMonumod",
         "CreateTxtLinkStrc",
         "CompileTxt"
       ],
@@ -1226,7 +1226,7 @@
       ]
     },
     {
-      "name": "Unreferenced_006552a0",
+      "name": "UnloadMonUModTxt",
       "address": "006552a0",
       "lines": [
         {
@@ -1236,14 +1236,14 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "Unreferenced_006552a0",
+        "UnloadMonUModTxt",
         "FreeTxtLink",
         "UnloadBin"
       ],
       "dh": "17027b05"
     },
     {
-      "name": "TXT_AllocTxt_superuniques",
+      "name": "AllocTxtSuperuniques",
       "address": "006552e0",
       "lines": [
         {
@@ -1253,7 +1253,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_superuniques",
+        "AllocTxtSuperuniques",
         "CreateTxtLinkStrc",
         "CompileTxt",
         "GetInstructionPointer",
@@ -1275,7 +1275,7 @@
       ]
     },
     {
-      "name": "Unreferenced_006556a0",
+      "name": "UnloadSuperUniquesTxt",
       "address": "006556a0",
       "lines": [
         {
@@ -1285,14 +1285,14 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "Unreferenced_006556a0",
+        "UnloadSuperUniquesTxt",
         "FreeTxtLink",
         "UnloadBin"
       ],
       "dh": "d1bd8e20"
     },
     {
-      "name": "TXT_SuperUniques_GetLine",
+      "name": "SuperUniquesGetLine",
       "address": "006556e0",
       "lines": [
         {
@@ -1302,7 +1302,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_SuperUniques_GetLine"
+        "SuperUniquesGetLine"
       ],
       "usedTypes": [
         "D2SuperUniquesTxt",
@@ -1317,7 +1317,7 @@
       ]
     },
     {
-      "name": "MONSTERTBLS_GetSuperUniquesTxtCount",
+      "name": "GetSuperUniquesTxtCount",
       "address": "00655710",
       "lines": [
         {
@@ -1327,7 +1327,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTERTBLS_GetSuperUniquesTxtCount"
+        "GetSuperUniquesTxtCount"
       ],
       "usedTypes": [
         "int32_t"
@@ -1335,7 +1335,7 @@
       "dh": "41a7feec"
     },
     {
-      "name": "TXT_AllocTxt_hireling",
+      "name": "AllocTxtHireling",
       "address": "00655720",
       "lines": [
         {
@@ -1345,7 +1345,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_hireling",
+        "AllocTxtHireling",
         "CompileTxt",
         "D2CheckExpansionGame",
         "FindString",
@@ -1369,7 +1369,7 @@
       ]
     },
     {
-      "name": "MONSTERTBLS_FreeHirelingTxt",
+      "name": "FreeHirelingTxt",
       "address": "006562b0",
       "lines": [
         {
@@ -1379,7 +1379,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTERTBLS_FreeHirelingTxt",
+        "FreeHirelingTxt",
         "UnloadBin"
       ],
       "dh": "3deab9ba"
@@ -1558,7 +1558,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_npc",
+      "name": "AllocTxtNpc",
       "address": "00656620",
       "lines": [
         {
@@ -1568,7 +1568,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_npc",
+        "AllocTxtNpc",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -1584,7 +1584,7 @@
       ]
     },
     {
-      "name": "DATATBLS_UnloadNpcTxt",
+      "name": "UnloadNpcTxt",
       "address": "006568f0",
       "lines": [
         {
@@ -1594,13 +1594,13 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "DATATBLS_UnloadNpcTxt",
+        "UnloadNpcTxt",
         "UnloadBin"
       ],
       "dh": "5bae180a"
     },
     {
-      "name": "TXT_npc_GetLine",
+      "name": "NpcGetLine",
       "address": "00656900",
       "lines": [
         {
@@ -1610,7 +1610,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_npc_GetLine"
+        "NpcGetLine"
       ],
       "usedTypes": [
         "D2NpcTxt",
@@ -1625,7 +1625,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_monsounds",
+      "name": "AllocTxtMonsounds",
       "address": "00656930",
       "lines": [
         {
@@ -1635,7 +1635,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_monsounds",
+        "AllocTxtMonsounds",
         "CreateTxtLinkStrc",
         "CompileTxt"
       ],
@@ -1652,7 +1652,7 @@
       ]
     },
     {
-      "name": "DATATBLS_UnloadMonSoundsTxt",
+      "name": "UnloadMonSoundsTxt",
       "address": "00656f60",
       "lines": [
         {
@@ -1662,7 +1662,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "DATATBLS_UnloadMonSoundsTxt",
+        "UnloadMonSoundsTxt",
         "UnloadBin",
         "FreeTxtLink"
       ],
@@ -1694,7 +1694,7 @@
       ]
     },
     {
-      "name": "MONSTERTBLS_GetMonSoundsTxtRecord",
+      "name": "GetMonSoundsTxtRecord",
       "address": "00656fc0",
       "lines": [
         {
@@ -1704,7 +1704,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTERTBLS_GetMonSoundsTxtRecord"
+        "GetMonSoundsTxtRecord"
       ],
       "usedTypes": [
         "D2MonSoundsTxt",
@@ -1719,7 +1719,7 @@
       ]
     },
     {
-      "name": "MONSTERTBLS_ParseMonStats2ComponentVariants",
+      "name": "ParseMonStats2ComponentVariants",
       "address": "00657010",
       "lines": [
         {
@@ -1729,7 +1729,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTERTBLS_ParseMonStats2ComponentVariants",
+        "ParseMonStats2ComponentVariants",
         "strchr",
         "GetClassIdFromName"
       ],
@@ -1767,7 +1767,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_monstats2",
+      "name": "AllocTxtMonstats2",
       "address": "006571a0",
       "lines": [
         {
@@ -1777,7 +1777,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_monstats2",
+        "AllocTxtMonstats2",
         "CreateTxtLinkStrc",
         "CompileTxt"
       ],
@@ -1794,7 +1794,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00658440",
+      "name": "UnloadMonStats2Txt",
       "address": "00658440",
       "lines": [
         {
@@ -1804,14 +1804,14 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "Unreferenced_00658440",
+        "UnloadMonStats2Txt",
         "UnloadBin",
         "FreeTxtLink"
       ],
       "dh": "a6763d72"
     },
     {
-      "name": "MONSTERTBLS_CheckNestedMonsterTypes",
+      "name": "CheckNestedMonsterTypes",
       "address": "00658460",
       "lines": [
         {
@@ -1821,7 +1821,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTERTBLS_CheckNestedMonsterTypes"
+        "CheckNestedMonsterTypes"
       ],
       "usedTypes": [
         "int32_t"
@@ -1839,7 +1839,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_montype",
+      "name": "AllocTxtMontype",
       "address": "00658520",
       "lines": [
         {
@@ -1849,12 +1849,12 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_montype",
+        "AllocTxtMontype",
         "CreateTxtLinkStrc",
         "CompileTxt",
         "AllocServerMemory",
         "memset",
-        "MONSTERTBLS_CheckNestedMonsterTypes"
+        "CheckNestedMonsterTypes"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -1870,7 +1870,7 @@
       ]
     },
     {
-      "name": "DATATBLS_UnloadMonTypeTxt",
+      "name": "UnloadMonTypeTxt",
       "address": "006586d0",
       "lines": [
         {
@@ -1880,7 +1880,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "DATATBLS_UnloadMonTypeTxt",
+        "UnloadMonTypeTxt",
         "UnloadBin",
         "FreeTxtLink",
         "FreeServerMemory"
@@ -1888,7 +1888,7 @@
       "dh": "7eb3725a"
     },
     {
-      "name": "TXT_AllocTxt_monprop",
+      "name": "AllocTxtMonprop",
       "address": "00658720",
       "lines": [
         {
@@ -1898,7 +1898,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_monprop",
+        "AllocTxtMonprop",
         "CreateTxtLinkStrc",
         "CompileTxt"
       ],
@@ -1915,7 +1915,7 @@
       ]
     },
     {
-      "name": "Unreferenced_006594d0",
+      "name": "UnloadMonPropTxt",
       "address": "006594d0",
       "lines": [
         {
@@ -1925,14 +1925,14 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "Unreferenced_006594d0",
+        "UnloadMonPropTxt",
         "UnloadBin",
         "FreeTxtLink"
       ],
       "dh": "f2b18b1e"
     },
     {
-      "name": "TXT_AllocTxt_monlvl",
+      "name": "AllocTxtMonlvl",
       "address": "00659500",
       "lines": [
         {
@@ -1942,7 +1942,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_monlvl",
+        "AllocTxtMonlvl",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -1958,7 +1958,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00659970",
+      "name": "UnloadMonLvlTxt",
       "address": "00659970",
       "lines": [
         {
@@ -1968,13 +1968,13 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "Unreferenced_00659970",
+        "UnloadMonLvlTxt",
         "UnloadBin"
       ],
       "dh": "2af8ae40"
     },
     {
-      "name": "DATATBLS_LinkerMonsterPreset",
+      "name": "LinkerMonsterPreset",
       "address": "00659990",
       "lines": [
         {
@@ -1984,7 +1984,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "DATATBLS_LinkerMonsterPreset",
+        "LinkerMonsterPreset",
         "GetLinkNodeIndex"
       ],
       "usedTypes": [
@@ -2019,7 +2019,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_monpreset",
+      "name": "AllocTxtMonpreset",
       "address": "00659a10",
       "lines": [
         {
@@ -2029,7 +2029,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_monpreset",
+        "AllocTxtMonpreset",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -2046,7 +2046,7 @@
       ]
     },
     {
-      "name": "MONSTERTBLS_FreeMonPresetTxt",
+      "name": "FreeMonPresetTxt",
       "address": "00659af0",
       "lines": [
         {
@@ -2056,13 +2056,13 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTERTBLS_FreeMonPresetTxt",
+        "FreeMonPresetTxt",
         "UnloadBin"
       ],
       "dh": "993bb2e7"
     },
     {
-      "name": "MONSTERTBLS_GetMonPresetRecord",
+      "name": "GetMonPresetRecord",
       "address": "00659b40",
       "lines": [
         {
@@ -2072,7 +2072,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTERTBLS_GetMonPresetRecord"
+        "GetMonPresetRecord"
       ],
       "usedTypes": [
         "D2MonPresetTxt",
@@ -2091,7 +2091,7 @@
       ]
     },
     {
-      "name": "MONSTERTBLS_MapSuperUniqueId",
+      "name": "MapSuperUniqueId",
       "address": "00659b80",
       "lines": [
         {
@@ -2101,7 +2101,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTERTBLS_MapSuperUniqueId"
+        "MapSuperUniqueId"
       ],
       "usedTypes": [
         "int32_t"
@@ -2119,7 +2119,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_sounds",
+      "name": "AllocTxtSounds",
       "address": "00659bb0",
       "lines": [
         {
@@ -2129,7 +2129,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_sounds",
+        "AllocTxtSounds",
         "CreateTxtLinkStrc",
         "CompileTxt"
       ],
@@ -2146,7 +2146,7 @@
       ]
     },
     {
-      "name": "TXT_FreeTxt_sounds",
+      "name": "FreeTxtSounds",
       "address": "00659c30",
       "lines": [
         {
@@ -2156,14 +2156,14 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_FreeTxt_sounds",
+        "FreeTxtSounds",
         "UnloadBin",
         "FreeTxtLink"
       ],
       "dh": "d0db020b"
     },
     {
-      "name": "TXT_AllocTxt_monseq",
+      "name": "AllocTxtMonseq",
       "address": "00659c60",
       "lines": [
         {
@@ -2173,7 +2173,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_monseq",
+        "AllocTxtMonseq",
         "CreateTxtLinkStrc",
         "CompileTxt",
         "AllocServerMemory",
@@ -2192,7 +2192,7 @@
       ]
     },
     {
-      "name": "DATATBLS_UnloadMonSeqTxt",
+      "name": "UnloadMonSeqTxt",
       "address": "00659de0",
       "lines": [
         {
@@ -2202,7 +2202,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "DATATBLS_UnloadMonSeqTxt",
+        "UnloadMonSeqTxt",
         "UnloadBin",
         "FreeTxtLink",
         "FreeServerMemory"
@@ -2235,7 +2235,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_MonEquip",
+      "name": "AllocTxtMonEquip",
       "address": "00659e60",
       "lines": [
         {
@@ -2245,7 +2245,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_MonEquip",
+        "AllocTxtMonEquip",
         "CompileTxt",
         "GetClassIdFromName",
         "GetInstructionPointer",
@@ -2268,7 +2268,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0065a170",
+      "name": "UnloadMonEquipTxt",
       "address": "0065a170",
       "lines": [
         {
@@ -2278,13 +2278,13 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "Unreferenced_0065a170",
+        "UnloadMonEquipTxt",
         "UnloadBin"
       ],
       "dh": "0d926c35"
     },
     {
-      "name": "MONSTERTBLS_UnloadMonsterTxts",
+      "name": "UnloadMonsterTxts",
       "address": "0065a190",
       "lines": [
         {
@@ -2294,19 +2294,19 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "MONSTERTBLS_UnloadMonsterTxts",
+        "UnloadMonsterTxts",
         "UnloadBin",
-        "MONSTERTBLS_FreeHirelingTxt",
-        "MONSTERTBLS_FreeMonPresetTxt",
+        "FreeHirelingTxt",
+        "FreeMonPresetTxt",
         "FreeTxtLink",
-        "DATATBLS_UnloadMonSeqTxt",
+        "UnloadMonSeqTxt",
         "FreeParsedTC",
-        "TXT_UnloadUniqueMonsterNameTables"
+        "UnloadUniqueMonsterNameTables"
       ],
       "dh": "c9fce363"
     },
     {
-      "name": "TXT_AllocParsedTreasureClassDiffActChestABC",
+      "name": "AllocParsedTreasureClassDiffActChestABC",
       "address": "0065a2c0",
       "lines": [
         {
@@ -2316,7 +2316,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocParsedTreasureClassDiffActChestABC",
+        "AllocParsedTreasureClassDiffActChestABC",
         "SStrPrintf",
         "GetLinkNodeIndex",
         "__security_check_cookie"
@@ -2331,7 +2331,7 @@
       "dh": "d032122c"
     },
     {
-      "name": "TXT_AllocItemDropData",
+      "name": "AllocItemDropData",
       "address": "0065a390",
       "lines": [
         {
@@ -2341,11 +2341,11 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocItemDropData",
+        "AllocItemDropData",
         "CreateTxtLinkStrc",
-        "TC_GenerateAutoItemTypeTreasureClasses",
-        "TXT_AllocTxt_TreasureClassEx",
-        "TXT_AllocParsedTreasureClassDiffActChestABC",
+        "TcGenerateAutoItemTypeTreasureClasses",
+        "AllocTxtTreasureClassEx",
+        "AllocParsedTreasureClassDiffActChestABC",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2363,7 +2363,7 @@
       ]
     },
     {
-      "name": "TXT_AllocItemDropData_Thunk",
+      "name": "AllocItemDropDataThunk",
       "address": "0065a3f0",
       "lines": [
         {
@@ -2373,8 +2373,8 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocItemDropData_Thunk",
-        "TXT_AllocItemDropData"
+        "AllocItemDropDataThunk",
+        "AllocItemDropData"
       ],
       "usedTypes": [
         "D2PoolManagerStrc"
@@ -2388,7 +2388,7 @@
       ]
     },
     {
-      "name": "TXT_AllocMonsterTables",
+      "name": "AllocMonsterTables",
       "address": "0065a400",
       "lines": [
         {
@@ -2398,21 +2398,21 @@
       ],
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
-        "TXT_AllocMonsterTables",
+        "AllocMonsterTables",
         "CompileTxt",
-        "TXT_AllocTxt_monlvl",
-        "TXT_AllocItemDropData",
-        "TXT_AllocTxt_monstats2",
-        "TXT_AllocTxt_monprop",
-        "TXT_AllocTxt_monsounds",
-        "TXT_AllocTxt_monseq",
-        "TXT_AllocTxt_monstats",
-        "TXT_AllocTxt_monumod",
-        "TXT_AllocTxt_superuniques",
-        "TXT_AllocTxt_monpreset",
-        "TXT_AllocTxt_hireling",
-        "TXT_AllocTxt_npc",
-        "TXT_AllocTxt_MonEquip"
+        "AllocTxtMonlvl",
+        "AllocItemDropData",
+        "AllocTxtMonstats2",
+        "AllocTxtMonprop",
+        "AllocTxtMonsounds",
+        "AllocTxtMonseq",
+        "AllocTxtMonstats",
+        "AllocTxtMonumod",
+        "AllocTxtSuperuniques",
+        "AllocTxtMonpreset",
+        "AllocTxtHireling",
+        "AllocTxtNpc",
+        "AllocTxtMonEquip"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",

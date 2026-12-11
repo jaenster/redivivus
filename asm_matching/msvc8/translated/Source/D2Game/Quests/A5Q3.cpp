@@ -138,12 +138,12 @@ void __fastcall Q33_SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * 
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevel == LEVEL_None) {
       return;
     }
@@ -251,7 +251,7 @@ static void __stdcall Q33_SpawnAnyaAndPortal(D2QuestDataStrc * pQuestData, D2Que
     }
 
     D2ObjectInitFnArg sInitArg;
-    sInitArg.pRoom = D2Common::Units::UNITS_GetRoom(pPresetObject);
+    sInitArg.pRoom = D2Common::Units::UnitGetRoom(pPresetObject);
     sInitArg.nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pPresetObject);
     sInitArg.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pPresetObject);
     if (pA5Q3->bFrozenAnyaSpawned) {
@@ -268,12 +268,12 @@ static void __stdcall Q33_SpawnAnyaAndPortal(D2QuestDataStrc * pQuestData, D2Que
     D2MapAIStrc** ppMapAi = Ai::AiGeneral::GetMonsterMapAi(pAnya);
     if (pA5Q3->pDrlgMap && ((D2DrlgFileStrc*)pA5Q3->pDrlgMap)->pDS1File && !pA5Q3->bDrlgMapTaken) {
       pA5Q3->bDrlgMapTaken = 1;
-      D2Common::Drlg::Preset::DRLGPRESET_TransferMapAI(&pA5Q3->pDrlgMap, ppMapAi);
+      D2Common::Drlg::Preset::TransferMapAI(&pA5Q3->pDrlgMap, ppMapAi);
     }
 
     POINT sCoords;
     D2Common::Units::GetCoords(pAnya, &sCoords);
-    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pAnya), sCoords.x, sCoords.y);
+    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pAnya), sCoords.x, sCoords.y);
     if (pRoom) {
       D2UnitStrc* pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sCoords.x, sCoords.y, pQuestData->pGame, pRoom, 1, 1, 0);
       if (pPortal) {
@@ -305,12 +305,12 @@ static void __fastcall A5Q3_KillMonsterInstantly(D2UnitStrc * pUnitStrc, D2Quest
 
     D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnitStrc->pPath.pDynamicPath);
     GAME::Event::EVENT_RemoveUnitTimersByType(pQuestData->pGame, pUnitStrc, UNITEVENTCALLBACK_AITHINK, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnitStrc, UNITSTAT_hitpoints, 0, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnitStrc, UNITSTAT_hitpoints, 0, 0);
     Monster::MonsterMode::MONMODE_InitModeChange(pUnitStrc, eD2MonsterAnimMode_ns::Dead, &sKillInfo);
     sKillInfo.nTargetX = 0;
     sKillInfo.nTargetY = 0;
     Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pQuestData->pGame, &sKillInfo, 1);
-    D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnitStrc);
+    D2Common::Unit::RoomLinkUnitToUpdateList(pUnitStrc);
     pUnitStrc->eUnitFlags |= UNITFLAG_DOUPDATE;
 }
 
@@ -342,8 +342,8 @@ static void Q33_CleanupQuestMonsters(D2QuestDataStrc * pQuestData) {
         Monster::MonsterMode::MONMODE_InitModeChange(pAnyaUnit, eD2MonsterAnimMode_ns::Dead, &sMonsterKill);
         Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pQuestData->pGame, &sMonsterKill, 1);
         eUnitType = UnitGetType(pAnyaUnit);
-        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pAnyaUnit), eUnitType, pSpecificData->nFrozenAnyaGUID);
-        D2Common::Units::RemoveCollision_Vector(pAnyaUnit);
+        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pAnyaUnit), eUnitType, pSpecificData->nFrozenAnyaGUID);
+        D2Common::Units::RemoveCollisionVector(pAnyaUnit);
         D2Common::Unit::RemoveUnitFromRoom(pAnyaUnit);
       } else {
         UNIT::SUnitInactive::SUNITINACTIVE_RemoveInactiveUnitByTypeAndId(pQuestData->pGame, 1, 0x200, 4);
@@ -608,7 +608,7 @@ void __fastcall Q33_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       }
 
       D2Quest33RewardListStrc* pClassRewards = &D2Quest33RewardListStrc_NORMAL;
-      uint32_t nPlayerLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pQuestArgs->pPlayer, UNITSTAT_level, 0);
+      uint32_t nPlayerLevel = D2Common::Stats::StatsEx::GetUnitStat(pQuestArgs->pPlayer, UNITSTAT_level, 0);
       switch (pQuestArgs->pGame->nDifficulty) {
         case 1:
           if (pQuestArgs->pGame->nGameType == SGAMETYPE_SINGLEPLAYER || nPlayerLevel > 45) {
@@ -628,7 +628,7 @@ void __fastcall Q33_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       }
 
       int nPlayerClassId = !pQuestArgs->pPlayer ? -1 : UnitGetClass(pQuestArgs->pPlayer);
-      uint32_t nRandIndex = D2Common::Seed::UNIT_GetModuloFromSeed(GetQuestControlSeed(pQuestArgs->pGame), pClassRewards->sClassRewads[nPlayerClassId].nPriceCount);
+      uint32_t nRandIndex = D2Common::Seed::UnitGetModuloFromSeed(GetQuestControlSeed(pQuestArgs->pGame), pClassRewards->sClassRewads[nPlayerClassId].nPriceCount);
       int32_t nItemCode = ((const int32_t*)pClassRewards->sClassRewads[nPlayerClassId].szPriceList)[nRandIndex];
       D2UnitStrc* pItem = ITEM_RewardItemInInventory(pQuestArgs->pGame, pQuestArgs->pPlayer, nItemCode, ITEMS::Items::Drop::GetLevel(pQuestArgs->pPlayer, LEVEL_None), QUALITY_RARE, 1);
       if (!pItem) {
@@ -641,7 +641,7 @@ void __fastcall Q33_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       sPacket.nPacketId = 0x5d;
       sPacket.nAlertFlags = 0x10;
       sPacket.nQuestId = 33;
-      D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+      D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
       if (pItemTxt && pItemTxt->wDropSound > 0) {
         sPacket.nExtra = pItemTxt->wDropSound;
       }
@@ -960,7 +960,7 @@ void __fastcall AddBonusResistances(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
       return;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatsEx, 1);
+    D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
     D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_fireresist, nBonusValue, 0);
     D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_lightresist, nBonusValue, 0);
     D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_coldresist, nBonusValue, 0);
@@ -1227,7 +1227,7 @@ void __fastcall SpawnFrozenAnya(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    D2UnitStrc* pFrozenAnya = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x22e, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), pGame, D2Common::Units::UNITS_GetRoom(pUnit), true, 0, 0);
+    D2UnitStrc* pFrozenAnya = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x22e, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), pGame, D2Common::Units::UnitGetRoom(pUnit), true, 0, 0);
     if (pFrozenAnya) {
       pFrozenAnya->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
       pQuestSpecificData->bFrozenAnyaSpawning = '\x01';
@@ -1299,7 +1299,7 @@ void __fastcall Objects_InitFn68_NihlathakStartInTown(D2ObjectInitFnArg * pInitA
       return;
     }
 
-    D2Common::Drlg::Preset::DRLGPRESET_TransferMapAI(&pvTmp->pAnyaRescuedDrlgMap, ppDrlgMapAi);
+    D2Common::Drlg::Preset::TransferMapAI(&pvTmp->pAnyaRescuedDrlgMap, ppDrlgMapAi);
     pvTmp->bAnyaRescuedMapTaken = 1;
 }
 
@@ -1318,7 +1318,7 @@ void __fastcall Objects_InitFn69_NihlathakStartOutsideTown(D2ObjectInitFnArg * p
     }
 
     const uint32_t nSuperUnique = static_cast<uint16_t>(D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x3c]);
-    int32_t nMonsterClassId = D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_MapSuperUniqueId(2, nSuperUnique);
+    int32_t nMonsterClassId = D2Common::DATATBLS::MonsterTbls::MapSuperUniqueId(2, nSuperUnique);
     D2UnitStrc* pSpawnedMonster = Monsters::Spawn::SpawnMonster(pInitArg->pGame, pInitArg->pRoom, nMonsterClassId, pInitArg->nX, pInitArg->nY, 1);
     if (!pSpawnedMonster) {
       return;
@@ -1351,8 +1351,8 @@ void __fastcall Q33_AnyaTimerCallback(D2QuestDataStrc * pQuestData, D2UnitStrc *
       case Walk:
         {
           pA5Q3Data = pQuestData->pQuestSpecificData.pA5Q3;
-          pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-          eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pUnitRoom);
+          pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
+          eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pUnitRoom);
           if (eLevelId == LEVEL_Harrogath) {
             pA5Q3Data->nWalkTickCount++;
             if (pA5Q3Data->nWalkTickCount > 5) {
@@ -1418,7 +1418,7 @@ BOOL __fastcall Q33_SpawnPortalNearAnya(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
       return 0;
     }
 
-    D2RoomStrc* pNearbyRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), pDVar2->sAnyaPosition.x, pDVar2->sAnyaPosition.y);
+    D2RoomStrc* pNearbyRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), pDVar2->sAnyaPosition.x, pDVar2->sAnyaPosition.y);
     if (!pNearbyRoom) {
       pDVar2->sAnyaPosition.x += 3;
       pDVar2->sAnyaPosition.y += 3;
@@ -1574,22 +1574,22 @@ uint8_t __fastcall Q33_TransformFrozenAnya(::SGAMEDATA * pGame, D2QuestDataStrc 
       if (!nFrozenAnyaGUID) {
         if (pFrozenAnyaObj) {
           D2Common::Units::ChangeAnimMode(pFrozenAnyaObj, 2);
-          D2Common::Units::RemoveCollision_Vector(pFrozenAnyaObj);
+          D2Common::Units::RemoveCollisionVector(pFrozenAnyaObj);
         }
 
         pA1Q4Specific->nTransformStep = 1;
         return '\0';
       }
       if (nFrozenAnyaGUID == 1 && (pA1Q4Specific->nTransformStep = 2 , pFrozenAnyaObj != 0)) {
-        pAnyaMonster = QUEST_SpawnMonsterNearCoords(pGame, pA1Q4Specific->nTransformX, pA1Q4Specific->nTransformY, D2Common::Units::UNITS_GetRoom(pFrozenAnyaObj), nFrozenAnyaGUID, 0x20f);
+        pAnyaMonster = QUEST_SpawnMonsterNearCoords(pGame, pA1Q4Specific->nTransformX, pA1Q4Specific->nTransformY, D2Common::Units::UnitGetRoom(pFrozenAnyaObj), nFrozenAnyaGUID, 0x20f);
         if (pAnyaMonster) {
           nFrozenAnyaGUID = UnitGetId(pFrozenAnyaObj);
           eUnitType = UnitGetType(pFrozenAnyaObj);
-          D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pFrozenAnyaObj), eUnitType, nFrozenAnyaGUID);
+          D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pFrozenAnyaObj), eUnitType, nFrozenAnyaGUID);
           D2Common::Unit::RemoveUnitFromRoom(pFrozenAnyaObj);
           ppMapAi = Ai::AiGeneral::GetMonsterMapAi(pAnyaMonster);
           if (pA1Q4Specific->pDrlgMap && pA1Q4Specific->pDrlgMap->pPosition && !pA1Q4Specific->bDrlgMapTaken) {
-            D2Common::Drlg::Preset::DRLGPRESET_TransferMapAI(&pA1Q4Specific->pDrlgMap, ppMapAi);
+            D2Common::Drlg::Preset::TransferMapAI(&pA1Q4Specific->pDrlgMap, ppMapAi);
             pA1Q4Specific->bDrlgMapTaken = 1;
           }
 
@@ -1663,7 +1663,7 @@ BOOL __fastcall OBJOP_A5Q3_RescueAnyaFromPortal(D2ObjectOperateFnArg * pOperatio
               nTransformCoord = D2Common::Units::GetYPosFromDynamicPathUnit(pOperation->sArg.pVictim);
               pA5Q3Data->nTransformY = nTransformCoord;
               AddQuestTimer(pPrisonQuest, Q33_TransformFrozenAnya, 1);
-              D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim), 0);
+              D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim), 0);
             }
           }
         }
@@ -1687,7 +1687,7 @@ void __fastcall Q33_OnPresetObjectLoad1(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       return;
     }
 
-    D2MapAIStrc* pCopiedPreset = D2Common::Drlg::Preset::DRLGPRESET_CopyMapAI(pQuestData->pGame->pMemoryPool, pMapAI);
+    D2MapAIStrc* pCopiedPreset = D2Common::Drlg::Preset::CopyMapAI(pQuestData->pGame->pMemoryPool, pMapAI);
     pQuestSpecificData->pDrlgMap = pCopiedPreset;
     if (!pQuestSpecificData->bFrozenAnyaSpawned) {
       return;
@@ -1699,7 +1699,7 @@ void __fastcall Q33_OnPresetObjectLoad1(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     }
 
     D2MapAIStrc** ppMonsterMapAi = Ai::AiGeneral::GetMonsterMapAi(pFrozenAnya);
-    D2Common::Drlg::Preset::DRLGPRESET_TransferMapAI(&pQuestSpecificData->pDrlgMap, ppMonsterMapAi);
+    D2Common::Drlg::Preset::TransferMapAI(&pQuestSpecificData->pDrlgMap, ppMonsterMapAi);
     pQuestSpecificData->bDrlgMapTaken = 1;
 }
 
@@ -1712,7 +1712,7 @@ void __fastcall Q33_OnPresetObjectLoad2(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     }
 
     D2QuestDataA5Q3Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q3;
-    D2MapAIStrc* pCopiedPreset = D2Common::Drlg::Preset::DRLGPRESET_CopyMapAI(pQuestData->pGame->pMemoryPool, pMapAI);
+    D2MapAIStrc* pCopiedPreset = D2Common::Drlg::Preset::CopyMapAI(pQuestData->pGame->pMemoryPool, pMapAI);
     pQuestSpecificData->pAnyaRescuedDrlgMap = pCopiedPreset;
     if (!pQuestSpecificData->bAnyaMonsterAlive) {
       return;
@@ -1724,7 +1724,7 @@ void __fastcall Q33_OnPresetObjectLoad2(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     }
 
     D2MapAIStrc** ppMonsterMapAi = Ai::AiGeneral::GetMonsterMapAi(pAnyaCorpse);
-    D2Common::Drlg::Preset::DRLGPRESET_TransferMapAI(&pQuestSpecificData->pAnyaRescuedDrlgMap, ppMonsterMapAi);
+    D2Common::Drlg::Preset::TransferMapAI(&pQuestSpecificData->pAnyaRescuedDrlgMap, ppMonsterMapAi);
     pQuestSpecificData->bAnyaRescuedMapTaken = 1;
 }
 

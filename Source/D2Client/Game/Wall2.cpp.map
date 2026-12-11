@@ -83,9 +83,9 @@
       "calledFunctions": [
         "DRAW_WORLD_IsUnitInLineOfSight",
         "GetPlayerUnit_Net",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_LevelDefs_GetLOSDraw",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelDefsGetLOSDraw",
         "TestCollisionWithUnit"
       ],
       "usedTypes": [
@@ -115,7 +115,7 @@
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
         "DRAW_WORLD_Unit",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "IsPerspectiveActive",
         "GetPrecisionX",
         "GetPrecisionY",
@@ -123,7 +123,7 @@
         "DRAW_WORLD_IsUnitInLineOfSight",
         "GetScreenX",
         "GetScreenY",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "GetAnimOrSeqMode",
         "PerspecitveScalePosition",
         "DRAW_GetWorldOffsetX",
@@ -475,7 +475,7 @@
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
         "WALL2_IsTileOccludingPlayer",
-        "DRLGROOM_GetRoomCoordinates"
+        "DrlgRoomGetRoomCoordinates"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -509,7 +509,7 @@
         "WALL2_AddWallTile",
         "GetTickCount",
         "WALL2_IsTileOccludingPlayer",
-        "DRLGROOM_GetRoomCoordinates"
+        "DrlgRoomGetRoomCoordinates"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -552,7 +552,7 @@
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
         "WALL2_AddLowerWallTile",
-        "DRLGROOM_GetRoomCoordinates"
+        "DrlgRoomGetRoomCoordinates"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -595,7 +595,7 @@
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
         "WALL2_AddRoofTile",
-        "DRLGROOM_GetRoomCoordinates"
+        "DrlgRoomGetRoomCoordinates"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -638,7 +638,7 @@
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
         "WALL2_AddShadowPassTile",
-        "DRLGROOM_GetRoomCoordinates"
+        "DrlgRoomGetRoomCoordinates"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -759,17 +759,17 @@
       "namespace": "D2Client::GAME::Wall2",
       "calledFunctions": [
         "WALL2_CollectRoomTilesAndUnits",
-        "DRLGROOM_GetMinimapRect",
-        "DRLGROOM_GetWallTilesFromRoom",
+        "DrlgRoomGetMinimapRect",
+        "DrlgRoomGetWallTilesFromRoom",
         "TileProjectGetRoofHeightIndex",
-        "DRLG_OrthToIsoCoordsDiv160",
+        "OrthToIsoCoordsDiv160",
         "WALL2_IsInDrawGrid",
         "WALL2_AddShadowPassTile",
         "WALL2_AddRoofTile",
         "WALL2_AddLowerWallTile",
         "WALL2_AddWallTile",
-        "DRLGROOM_GetRoofTilesFromRoom",
-        "DRLGROOM_GetFirstUnitInRoom",
+        "DrlgRoomGetRoofTilesFromRoom",
+        "DrlgRoomGetFirstUnitInRoom",
         "GetScreenX",
         "GetScreenY",
         "GetInstructionPointer",
@@ -821,12 +821,12 @@
         "WALL2_AllocDrawList",
         "IsPerspectiveActive",
         "memset",
-        "DRLG_OrthToIsoCoordsDiv160",
+        "OrthToIsoCoordsDiv160",
         "GetPlayerUnit_UI",
         "GetCurrentRoom",
         "GetXPos",
         "GetYPos",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetGridIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

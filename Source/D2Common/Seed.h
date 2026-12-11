@@ -20,18 +20,18 @@ struct D2SeedStrc;
 namespace D2Common::Seed {
 
 // Function declarations
-__attribute__((noinline)) inline uint32_t __fastcall UNIT_GetModuloFromSeed(struct D2SeedStrc * pSeed, uint32_t nModulo);
-__attribute__((noinline)) inline uint32_t __fastcall RANDOM_RandomNumberSelector(struct D2SeedStrc * pSeed, uint32_t nModulo);
-uint32_t __fastcall RNG_GetRandomInRange(struct D2SeedStrc * pSeed, int32_t nMax);
-uint32_t __fastcall SEED_GenerateRandomSeed(int32_t nSeedOffset);
-void __fastcall SEED_InitDefault(struct D2SeedStrc * pSeed);
-void __fastcall InitSeed_Param_666(struct D2SeedStrc * pSeed, int32_t nInitSeed);
-uint32_t __fastcall GetSeed_nSeedLow(struct D2SeedStrc * pSeed);
+__attribute__((noinline)) inline uint32_t __fastcall UnitGetModuloFromSeed(struct D2SeedStrc * pSeed, uint32_t nModulo);
+__attribute__((noinline)) inline uint32_t __fastcall RandomRandomNumberSelector(struct D2SeedStrc * pSeed, uint32_t nModulo);
+uint32_t __fastcall RngGetRandomInRange(struct D2SeedStrc * pSeed, int32_t nMax);
+uint32_t __fastcall GenerateRandomSeed(int32_t nSeedOffset);
+void __fastcall InitDefault(struct D2SeedStrc * pSeed);
+void __fastcall InitSeedParam666(struct D2SeedStrc * pSeed, int32_t nInitSeed);
+uint32_t __fastcall GetSeedSeedLow2(struct D2SeedStrc * pSeed);
 void __fastcall SetSeed(struct D2SeedStrc * pSeed, uint32_t nSeedLow, uint32_t nSeedHigh);
 void __fastcall GetSeed(struct D2SeedStrc * pSeed, uint32_t * nSeedLow, uint32_t * nSeedHigh);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-uint32_t __fastcall GetSeed_nSeedLow_Unref_0060dcf0(struct D2SeedStrc * pSeed);
+uint32_t __fastcall GetSeedSeedLow(struct D2SeedStrc * pSeed);
 #endif // D2_MODULE_D2Common
 // 1 internal function (defined in .cpp)
 

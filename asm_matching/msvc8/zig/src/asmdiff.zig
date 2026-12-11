@@ -22,7 +22,7 @@ const USAGE =
     \\asmdiff - one function, ours beside the original.
     \\
     \\    oracle diff [--funcmap FILE] <name | original address>
-    \\        e.g.  oracle diff DRLGENV_UpdateLightIntensity
+    \\        e.g.  oracle diff sDrlgEnvUpdateLightIntensity
     \\              oracle diff 0045a2b0
     \\
     \\Markers between the columns: blank = identical; ! = identical bytes, but a

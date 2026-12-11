@@ -21,26 +21,26 @@ struct D2UnitStrc;
 namespace D2Common::DATATBLS::OverlayTbls {
 
 // Function declarations
-int32_t __stdcall OVERLAYTBLS_Get1ofN(int32_t nOverlayId);
+int32_t __stdcall Get1ofN(int32_t nOverlayId);
 // 2022.01.09 - dzik
 uint32_t __stdcall GetComponentsData(struct D2UnitStrc * pUnit, uint32_t nIndex);
-// Resolves the graphic-component (DCC/COF token) for one of a monster's render components by index and variant. Validates the unit is a monster, reads its MonStats2 component table, bounds-checks the variant, and looks up the base comp-code via DATATBLS_GetCompCodeByIndex. For Act II monsters it may override the component from the gnOverlayTblsCount / gnOverlayTblsMaxId tables depending on the monster's validated base class id (special-cases base id 0xaa). Returns the resolved component token (cast as D2UnitStrc*), or NULL for non-monsters / out-of-range component or variant.
-uint32_t __stdcall MONSTER_GetComponentOverlay(struct D2UnitStrc * pUnit, uint32_t nComponentIdx, uint32_t nVariantIdx);
+// Resolves the graphic-component (DCC/COF token) for one of a monster's render components by index and variant. Validates the unit is a monster, reads its MonStats2 component table, bounds-checks the variant, and looks up the base comp-code via GetCompCodeByIndex. For Act II monsters it may override the component from the gnOverlayTblsCount / gnOverlayTblsMaxId tables depending on the monster's validated base class id (special-cases base id 0xaa). Returns the resolved component token (cast as D2UnitStrc*), or NULL for non-monsters / out-of-range component or variant.
+uint32_t __stdcall MonsterGetComponentOverlay(struct D2UnitStrc * pUnit, uint32_t nComponentIdx, uint32_t nVariantIdx);
 // 2022.01.09 - dzik
-uint32_t __stdcall OVERLAYTBLS_GetMonsterComponentOverlay(int32_t nMonStatId, uint32_t nComponentIdx, uint32_t nVariantIdx);
+uint32_t __stdcall GetMonsterComponentOverlay(int32_t nMonStatId, uint32_t nComponentIdx, uint32_t nVariantIdx);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Compiles Overlay.txt into the in-memory overlay table during data-table init. Declares the column schema (overlay name, filename, version, Frames, PreDraw, 1ofN, Dir, animrate, Beta, X/Yoffset, height/range/light fields, Trans, RGB color, NumDirections, LocalBlood) with field types and struct offsets, creates the overlay TxtLink lookup (CreateTxtLinkStrc) into sgtDataTable.pTxtOverlayLink, then calls DataTbls::CompileTxt (record size 0x84) storing the result in sgtDataTable.pTxtOverlay / nTxtOverlaySize. Allocates from pMemory. (Several column-name string literals decompile as raw global addresses; they are the in-binary .rdata column names.)
-void __fastcall TXT_AllocTxt_overlay(struct D2PoolManagerStrc * pMemory);
-void __stdcall OVERLAYTBLS_FreeOverlayTables();
-int32_t __stdcall OVERLAYTBLS_GetFrames(int32_t nOverlayId);
-uint32_t __stdcall OVERLAYTBLS_GetPreDraw(int32_t nOverlayId);
-int32_t __stdcall OVERLAYTBLS_GetXOffset(int32_t nOverlayId);
-int32_t __stdcall OVERLAYTBLS_GetYOffset(int32_t nOverlayId);
-uint32_t __stdcall OVERLAYTBLS_GetTrans(int32_t nOverlayId);
-uint32_t __stdcall OVERLAYTBLS_GetLightRadiusAndRGB(int32_t nOverlayId, int * pnInitRadius, int * pnRadius, char * pbyRed, char * pbyGreen, char * pbyBlue);
-uint32_t __stdcall OVERLAYTBLS_GetDir(int32_t nOverlayId);
-int __fastcall Unreferenced_00664800(int nMonStatsId, int nIndex);
+void __fastcall AllocTxtOverlay(struct D2PoolManagerStrc * pMemory);
+void __stdcall FreeOverlayTables();
+int32_t __stdcall GetFrames(int32_t nOverlayId);
+uint32_t __stdcall GetPreDraw(int32_t nOverlayId);
+int32_t __stdcall GetXOffset(int32_t nOverlayId);
+int32_t __stdcall GetYOffset(int32_t nOverlayId);
+uint32_t __stdcall GetTrans(int32_t nOverlayId);
+uint32_t __stdcall GetLightRadiusAndRGB(int32_t nOverlayId, int * pnInitRadius, int * pnRadius, char * pbyRed, char * pbyGreen, char * pbyBlue);
+uint32_t __stdcall GetDir(int32_t nOverlayId);
+int __fastcall GetMonStats2Component(int nMonStatsId, int nIndex);
 #endif // D2_MODULE_D2Common
 
 } // namespace D2Common::DATATBLS::OverlayTbls

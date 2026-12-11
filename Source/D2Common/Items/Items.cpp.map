@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Items/Items.cpp",
   "functions": [
     {
-      "name": "ItemTypes_GetLine",
+      "name": "GetLine",
       "address": "00555c90",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ItemTypes_GetLine"
+        "GetLine"
       ],
       "usedTypes": [
         "D2ItemTypesTxt",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "ITEMMODS_EvaluateItemFormula",
+      "name": "EvaluateItemFormula",
       "address": "00627c20",
       "lines": [
         {
@@ -39,7 +39,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMMODS_EvaluateItemFormula",
+        "EvaluateItemFormula",
         "EvaluateCalcExpression"
       ],
       "usedTypes": [
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "name": "STRUCT_CreateDataItem",
+      "name": "CreateDataItem",
       "address": "00627c90",
       "lines": [
         {
@@ -74,7 +74,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "STRUCT_CreateDataItem",
+        "CreateDataItem",
         "AllocServerMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "name": "ITEMDATA_Free",
+      "name": "Free",
       "address": "00627d00",
       "lines": [
         {
@@ -110,8 +110,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMDATA_Free",
-        "INVENTORY_RemoveItemFromInventory",
+        "Free",
+        "RemoveItemFromInventory",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -221,7 +221,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "ResetItemSeed",
-        "SEED_InitDefault"
+        "InitDefault"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -672,7 +672,7 @@
       ]
     },
     {
-      "name": "ITEM_EditItemData_eItemFlag",
+      "name": "EditItemDataItemFlag",
       "address": "006280d0",
       "lines": [
         {
@@ -682,7 +682,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_EditItemData_eItemFlag"
+        "EditItemDataItemFlag"
       ],
       "usedTypes": [
         "D2UnitDataItemStrc",
@@ -706,7 +706,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemData_eD2ItemFlag",
+      "name": "GetItemDataD2ItemFlag",
       "address": "00628110",
       "lines": [
         {
@@ -716,7 +716,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemData_eD2ItemFlag"
+        "GetItemDataD2ItemFlag"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -731,7 +731,7 @@
       ]
     },
     {
-      "name": "ITEM_CheckItemData_eD2ItemCmd",
+      "name": "CheckItemDataD2ItemCmd",
       "address": "00628140",
       "lines": [
         {
@@ -741,7 +741,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_CheckItemData_eD2ItemCmd"
+        "CheckItemDataD2ItemCmd"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -761,7 +761,7 @@
       ]
     },
     {
-      "name": "ITEM_EditItemData_eD2ItemCmd",
+      "name": "EditItemDataD2ItemCmd",
       "address": "00628170",
       "lines": [
         {
@@ -771,7 +771,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_EditItemData_eD2ItemCmd"
+        "EditItemDataD2ItemCmd"
       ],
       "usedTypes": [
         "D2UnitDataItemStrc",
@@ -795,7 +795,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemData_eD2ItemCmd",
+      "name": "GetItemDataD2ItemCmd",
       "address": "006281b0",
       "lines": [
         {
@@ -805,7 +805,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemData_eD2ItemCmd"
+        "GetItemDataD2ItemCmd"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -820,7 +820,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemData_nItemLevel",
+      "name": "GetItemDataItemLevel",
       "address": "006281e0",
       "lines": [
         {
@@ -830,7 +830,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemData_nItemLevel"
+        "GetItemDataItemLevel"
       ],
       "usedTypes": [
         "D2UnitDataItemStrc",
@@ -846,7 +846,7 @@
       ]
     },
     {
-      "name": "ITEM_SetItemData_nItemLevel",
+      "name": "SetItemDataItemLevel",
       "address": "00628220",
       "lines": [
         {
@@ -856,7 +856,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_SetItemData_nItemLevel"
+        "SetItemDataItemLevel"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -875,7 +875,7 @@
       ]
     },
     {
-      "name": "ITEM_GetContainingInventoryPage",
+      "name": "GetContainingInventoryPage",
       "address": "00628250",
       "lines": [
         {
@@ -885,7 +885,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetContainingInventoryPage"
+        "GetContainingInventoryPage"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -900,7 +900,7 @@
       ]
     },
     {
-      "name": "ITEM_SetItemData_ePage",
+      "name": "SetItemDataPage",
       "address": "00628280",
       "lines": [
         {
@@ -910,7 +910,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_SetItemData_ePage"
+        "SetItemDataPage"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -929,7 +929,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemData_eExchangePage",
+      "name": "GetItemDataExchangePage",
       "address": "006282a0",
       "lines": [
         {
@@ -939,7 +939,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemData_eExchangePage"
+        "GetItemDataExchangePage"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -954,7 +954,7 @@
       ]
     },
     {
-      "name": "ITEM_SetItemData_eExchangePage",
+      "name": "SetItemDataExchangePage",
       "address": "006282d0",
       "lines": [
         {
@@ -964,7 +964,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_SetItemData_eExchangePage"
+        "SetItemDataExchangePage"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -983,7 +983,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemData_ePreviousPage",
+      "name": "GetItemDataPreviousPage",
       "address": "006282f0",
       "lines": [
         {
@@ -993,7 +993,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemData_ePreviousPage"
+        "GetItemDataPreviousPage"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1008,7 +1008,7 @@
       ]
     },
     {
-      "name": "ITEM_SetItemData_ePreviousPage",
+      "name": "SetItemDataPreviousPage",
       "address": "00628320",
       "lines": [
         {
@@ -1018,7 +1018,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_SetItemData_ePreviousPage"
+        "SetItemDataPreviousPage"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1037,7 +1037,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemData_szPlayerName",
+      "name": "GetItemDataPlayerName",
       "address": "00628340",
       "lines": [
         {
@@ -1047,7 +1047,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemData_szPlayerName"
+        "GetItemDataPlayerName"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1061,7 +1061,7 @@
       ]
     },
     {
-      "name": "ITEMS_SetPlayerName",
+      "name": "SetPlayerName",
       "address": "00628370",
       "lines": [
         {
@@ -1071,7 +1071,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_SetPlayerName"
+        "SetPlayerName"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1089,7 +1089,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemData_nEarLevel",
+      "name": "GetItemDataEarLevel",
       "address": "006283a0",
       "lines": [
         {
@@ -1099,7 +1099,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemData_nEarLevel"
+        "GetItemDataEarLevel"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1114,7 +1114,7 @@
       ]
     },
     {
-      "name": "ITEM_SetItemData_nEarLevel",
+      "name": "SetItemDataEarLevel",
       "address": "006283d0",
       "lines": [
         {
@@ -1124,7 +1124,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_SetItemData_nEarLevel"
+        "SetItemDataEarLevel"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1143,7 +1143,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemData_bVariant",
+      "name": "GetItemDataVariant",
       "address": "006283f0",
       "lines": [
         {
@@ -1153,7 +1153,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemData_bVariant"
+        "GetItemDataVariant"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1168,7 +1168,7 @@
       ]
     },
     {
-      "name": "ITEM_SetItemData_bVariant",
+      "name": "SetItemDataVariant",
       "address": "00628420",
       "lines": [
         {
@@ -1178,7 +1178,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_SetItemData_bVariant"
+        "SetItemDataVariant"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1196,7 +1196,7 @@
       ]
     },
     {
-      "name": "ITEMS_GetAmmoTypeFromItemType",
+      "name": "GetAmmoTypeFromItemType",
       "address": "00628440",
       "lines": [
         {
@@ -1206,7 +1206,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_GetAmmoTypeFromItemType"
+        "GetAmmoTypeFromItemType"
       ],
       "usedTypes": [
         "int32_t"
@@ -1220,7 +1220,7 @@
       ]
     },
     {
-      "name": "ITEMTYPE_IsQuiver",
+      "name": "IsQuiver",
       "address": "00628480",
       "lines": [
         {
@@ -1230,7 +1230,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMTYPE_IsQuiver"
+        "IsQuiver"
       ],
       "usedTypes": [
         "int32_t"
@@ -1244,7 +1244,7 @@
       ]
     },
     {
-      "name": "ITEMTYPE_IsAutostack",
+      "name": "IsAutostack",
       "address": "006284c0",
       "lines": [
         {
@@ -1254,7 +1254,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMTYPE_IsAutostack"
+        "IsAutostack"
       ],
       "usedTypes": [
         "int32_t"
@@ -1268,7 +1268,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemsTxt_dwWClass",
+      "name": "GetItemsTxtWClass",
       "address": "00628500",
       "lines": [
         {
@@ -1278,8 +1278,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemsTxt_dwWClass",
-        "TXT_Items_GetLine"
+        "GetItemsTxtWClass",
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -1295,7 +1295,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemsTxt_dw2HandedWClass",
+      "name": "GetItemsTxtDw2HandedWClass",
       "address": "00628530",
       "lines": [
         {
@@ -1305,8 +1305,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemsTxt_dw2HandedWClass",
-        "TXT_Items_GetLine",
+        "GetItemsTxtDw2HandedWClass",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1325,7 +1325,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemsTxt_szCode",
+      "name": "GetItemsTxtCode",
       "address": "00628590",
       "lines": [
         {
@@ -1335,8 +1335,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemsTxt_szCode",
-        "TXT_Items_GetLine",
+        "GetItemsTxtCode",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1356,7 +1356,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemsTxt_dwAlternateGfxIfExists",
+      "name": "GetItemsTxtAlternateGfxIfExists",
       "address": "006285f0",
       "lines": [
         {
@@ -1366,8 +1366,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemsTxt_dwAlternateGfxIfExists",
-        "TXT_Items_GetLine",
+        "GetItemsTxtAlternateGfxIfExists",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1386,7 +1386,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemsTxt_bComponent",
+      "name": "GetItemsTxtComponent",
       "address": "00628660",
       "lines": [
         {
@@ -1396,8 +1396,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemsTxt_bComponent",
-        "TXT_Items_GetLine",
+        "GetItemsTxtComponent",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1417,7 +1417,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemsTxt_nWidthAndHeight",
+      "name": "GetItemsTxtWidthAndHeight",
       "address": "006286c0",
       "lines": [
         {
@@ -1427,8 +1427,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemsTxt_nWidthAndHeight",
-        "TXT_Items_GetLine"
+        "GetItemsTxtWidthAndHeight",
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -1460,7 +1460,7 @@
       ]
     },
     {
-      "name": "TXT_Items_GetType",
+      "name": "ItemsGetType",
       "address": "00628700",
       "lines": [
         {
@@ -1470,8 +1470,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_Items_GetType",
-        "TXT_Items_GetLine",
+        "ItemsGetType",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1491,7 +1491,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemsTxt_nLevel",
+      "name": "GetItemsTxtLevel",
       "address": "00628740",
       "lines": [
         {
@@ -1501,8 +1501,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemsTxt_nLevel",
-        "TXT_Items_GetLine",
+        "GetItemsTxtLevel",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1522,7 +1522,7 @@
       ]
     },
     {
-      "name": "ITEMFLAG_CheckFlag",
+      "name": "CheckFlag",
       "address": "006287a0",
       "lines": [
         {
@@ -1532,7 +1532,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMFLAG_CheckFlag"
+        "CheckFlag"
       ],
       "usedTypes": [
         "eD2ItemFlag",
@@ -1551,7 +1551,7 @@
       ]
     },
     {
-      "name": "ITEM_SetServerSideFlag",
+      "name": "SetServerSideFlag",
       "address": "006287b0",
       "lines": [
         {
@@ -1561,7 +1561,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_SetServerSideFlag"
+        "SetServerSideFlag"
       ],
       "usedTypes": [
         "int32_t",
@@ -1584,7 +1584,7 @@
       ]
     },
     {
-      "name": "IITEM_GetItemsTxt_dwNormCode",
+      "name": "IItemGetItemsTxtNormCode",
       "address": "006287d0",
       "lines": [
         {
@@ -1594,8 +1594,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "IITEM_GetItemsTxt_dwNormCode",
-        "TXT_Items_GetLine",
+        "IItemGetItemsTxtNormCode",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1614,7 +1614,7 @@
       ]
     },
     {
-      "name": "ITEMS_AccumulateAffixLevelRequirement",
+      "name": "AccumulateAffixLevelRequirement",
       "address": "00628830",
       "lines": [
         {
@@ -1624,7 +1624,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_AccumulateAffixLevelRequirement"
+        "AccumulateAffixLevelRequirement"
       ],
       "usedTypes": [
         "D2MagicAffixTxt",
@@ -1648,7 +1648,7 @@
       ]
     },
     {
-      "name": "TXT_ItemTypes_CheckIfTypeIsThrowable",
+      "name": "ItemTypesCheckIfTypeIsThrowable",
       "address": "00628860",
       "lines": [
         {
@@ -1658,7 +1658,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_ItemTypes_CheckIfTypeIsThrowable"
+        "ItemTypesCheckIfTypeIsThrowable"
       ],
       "usedTypes": [
         "int32_t"
@@ -1672,7 +1672,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemsTxt_wMissileType",
+      "name": "GetItemsTxtMissileType",
       "address": "006288a0",
       "lines": [
         {
@@ -1682,8 +1682,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemsTxt_wMissileType",
-        "TXT_Items_GetLine"
+        "GetItemsTxtMissileType",
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -1699,7 +1699,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemsTxt_nRangeAdder",
+      "name": "GetItemsTxtRangeAdder",
       "address": "006288d0",
       "lines": [
         {
@@ -1709,8 +1709,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemsTxt_nRangeAdder",
-        "TXT_Items_GetLine"
+        "GetItemsTxtRangeAdder",
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -1726,7 +1726,7 @@
       ]
     },
     {
-      "name": "TXT_Items_ConfirmWClass",
+      "name": "ItemsConfirmWClass",
       "address": "00628900",
       "lines": [
         {
@@ -1736,8 +1736,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_Items_ConfirmWClass",
-        "TXT_Items_GetLine",
+        "ItemsConfirmWClass",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1771,7 +1771,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "HasWeaponClass",
-        "TXT_Items_ConfirmWClass"
+        "ItemsConfirmWClass"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1790,7 +1790,7 @@
       ]
     },
     {
-      "name": "TXT_Items_Getb2Handed",
+      "name": "ItemsGetb2Handed",
       "address": "00628980",
       "lines": [
         {
@@ -1800,8 +1800,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_Items_Getb2Handed",
-        "TXT_Items_GetLine",
+        "ItemsGetb2Handed",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1831,7 +1831,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "IsTwoHanded",
-        "TXT_Items_Getb2Handed"
+        "ItemsGetb2Handed"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1856,7 +1856,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "IsStackable",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1875,7 +1875,7 @@
       ]
     },
     {
-      "name": "ITEM_CheckIfBothItemsAreSameTypeOfPotions",
+      "name": "CheckIfBothItemsAreSameTypeOfPotions",
       "address": "00628a40",
       "lines": [
         {
@@ -1885,8 +1885,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_CheckIfBothItemsAreSameTypeOfPotions",
-        "TXT_Items_GetLine"
+        "CheckIfBothItemsAreSameTypeOfPotions",
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -1906,7 +1906,7 @@
       ]
     },
     {
-      "name": "INVENTORY_CheckIfItemCanBeAutoBelted",
+      "name": "InventoryCheckIfItemCanBeAutoBelted",
       "address": "00628ba0",
       "lines": [
         {
@@ -1916,9 +1916,9 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "INVENTORY_CheckIfItemCanBeAutoBelted",
-        "TXT_Items_GetLine",
-        "INVENTORY_CanAutoBeltItem",
+        "InventoryCheckIfItemCanBeAutoBelted",
+        "ItemsGetLine",
+        "CanAutoBeltItem",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1953,7 +1953,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "IsUseable",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1983,7 +1983,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "IsUnique",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2013,7 +2013,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "IsQuestItem",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2032,7 +2032,7 @@
       ]
     },
     {
-      "name": "ITEMS_CalcChargedSkillPriceModifier",
+      "name": "CalcChargedSkillPriceModifier",
       "address": "00628d30",
       "lines": [
         {
@@ -2042,8 +2042,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_CalcChargedSkillPriceModifier",
-        "STATLIST_GetItemStatBonusValues"
+        "CalcChargedSkillPriceModifier",
+        "GetItemStatBonusValues"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -2064,7 +2064,7 @@
       ]
     },
     {
-      "name": "ITEM_AddStatCostsToPrices",
+      "name": "AddStatCostsToPrices",
       "address": "00628e70",
       "lines": [
         {
@@ -2074,10 +2074,10 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_AddStatCostsToPrices",
-        "STATLIST_CopyStatsToBuffer",
-        "STATLIST_GetStatBonusFromLists",
-        "ITEMMODS_GetByTimeAdjustment"
+        "AddStatCostsToPrices",
+        "CopyStatsToBuffer2",
+        "GetStatBonusFromLists",
+        "GetByTimeAdjustment"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -2113,7 +2113,7 @@
       ]
     },
     {
-      "name": "ITEMS_AddInventoryValueToTotal",
+      "name": "sAddInventoryValueToTotal",
       "address": "006292f0",
       "lines": [
         {
@@ -2123,11 +2123,11 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_AddInventoryValueToTotal",
-        "INVENTORY_GetFirstItem",
+        "sAddInventoryValueToTotal",
+        "GetFirstItem",
         "GetCarriedItem",
-        "INVENTORY_GetNextItem",
-        "TXT_Items_GetLine"
+        "GetNextItem",
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -2154,7 +2154,7 @@
       ]
     },
     {
-      "name": "ITEMS_CalculateGamblePrice",
+      "name": "sCalcGamblePrice",
       "address": "00629370",
       "lines": [
         {
@@ -2164,10 +2164,10 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_CalculateGamblePrice",
-        "IITEM_GetItemsTxt_dwNormCode",
-        "TXT_Items_ConvertItemCodeToItemClassId",
-        "TXT_Items_GetLine",
+        "sCalcGamblePrice",
+        "IItemGetItemsTxtNormCode",
+        "ItemsConvertItemCodeToItemClassId",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -2193,7 +2193,7 @@
       ]
     },
     {
-      "name": "TXT_Items_GetMaxStack",
+      "name": "ItemsGetMaxStack",
       "address": "00629570",
       "lines": [
         {
@@ -2203,8 +2203,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_Items_GetMaxStack",
-        "TXT_Items_GetLine",
+        "ItemsGetMaxStack",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2223,7 +2223,7 @@
       ]
     },
     {
-      "name": "ITEM_GetMaxStack",
+      "name": "GetMaxStack",
       "address": "006295b0",
       "lines": [
         {
@@ -2233,9 +2233,9 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetMaxStack",
-        "TXT_Items_GetMaxStack",
-        "STATSEX_GetCurrentStat",
+        "GetMaxStack",
+        "ItemsGetMaxStack",
+        "StatsGetCurrentStat",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2253,7 +2253,7 @@
       ]
     },
     {
-      "name": "TXT_Items_GetSpawnStack",
+      "name": "ItemsGetSpawnStack",
       "address": "00629620",
       "lines": [
         {
@@ -2263,8 +2263,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_Items_GetSpawnStack",
-        "TXT_Items_GetLine",
+        "ItemsGetSpawnStack",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2283,7 +2283,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemsTxt_dwSpawnStack",
+      "name": "GetItemsTxtSpawnStack",
       "address": "00629660",
       "lines": [
         {
@@ -2293,8 +2293,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemsTxt_dwSpawnStack",
-        "TXT_Items_GetSpawnStack",
+        "GetItemsTxtSpawnStack",
+        "ItemsGetSpawnStack",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2312,7 +2312,7 @@
       ]
     },
     {
-      "name": "TXT_Items_GetMinStack",
+      "name": "ItemsGetMinStack",
       "address": "006296b0",
       "lines": [
         {
@@ -2322,8 +2322,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_Items_GetMinStack",
-        "TXT_Items_GetLine",
+        "ItemsGetMinStack",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2342,7 +2342,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemsTxt_dwMinStack",
+      "name": "GetItemsTxtMinStack",
       "address": "006296f0",
       "lines": [
         {
@@ -2352,8 +2352,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemsTxt_dwMinStack",
-        "TXT_Items_GetMinStack",
+        "GetItemsTxtMinStack",
+        "ItemsGetMinStack",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2371,7 +2371,7 @@
       ]
     },
     {
-      "name": "TXT_Items_GetBitFieldAnd0x08",
+      "name": "ItemsGetBitFieldAnd0x08",
       "address": "00629740",
       "lines": [
         {
@@ -2381,8 +2381,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_Items_GetBitFieldAnd0x08",
-        "TXT_Items_GetLine",
+        "ItemsGetBitFieldAnd0x08",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2402,7 +2402,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemsTxt_bDurWarning",
+      "name": "GetItemsTxtDurWarning",
       "address": "006297a0",
       "lines": [
         {
@@ -2412,8 +2412,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemsTxt_bDurWarning",
-        "TXT_Items_GetLine",
+        "GetItemsTxtDurWarning",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2432,7 +2432,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemsTxt_bQntWarning",
+      "name": "GetItemsTxtQntWarning",
       "address": "00629800",
       "lines": [
         {
@@ -2442,8 +2442,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemsTxt_bQntWarning",
-        "TXT_Items_GetLine",
+        "GetItemsTxtQntWarning",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2462,7 +2462,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemsTxt_wStrBonus",
+      "name": "GetItemsTxtStrBonus",
       "address": "00629860",
       "lines": [
         {
@@ -2472,8 +2472,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemsTxt_wStrBonus",
-        "TXT_Items_GetLine"
+        "GetItemsTxtStrBonus",
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -2489,7 +2489,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemsTxt_wDexBonus",
+      "name": "GetItemsTxtDexBonus",
       "address": "006298a0",
       "lines": [
         {
@@ -2499,8 +2499,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemsTxt_wDexBonus",
-        "TXT_Items_GetLine"
+        "GetItemsTxtDexBonus",
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -2516,7 +2516,7 @@
       ]
     },
     {
-      "name": "TXT_Items_GetHavInv",
+      "name": "ItemsGetHavInv",
       "address": "006298e0",
       "lines": [
         {
@@ -2526,8 +2526,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_Items_GetHavInv",
-        "TXT_Items_GetLine"
+        "ItemsGetHavInv",
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -2542,7 +2542,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemsTxt_bHasInv",
+      "name": "GetItemsTxtHasInv",
       "address": "00629900",
       "lines": [
         {
@@ -2552,8 +2552,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemsTxt_bHasInv",
-        "TXT_Items_GetLine"
+        "GetItemsTxtHasInv",
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -2569,7 +2569,7 @@
       ]
     },
     {
-      "name": "ITEM_CheckIfItemHasDurability",
+      "name": "CheckIfItemHasDurability",
       "address": "00629930",
       "lines": [
         {
@@ -2579,10 +2579,10 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_CheckIfItemHasDurability",
-        "TXT_Items_GetLine",
-        "STATLIST_GetMaxDurabilityFromUnit",
-        "STATSEX_GetCurrentStat"
+        "CheckIfItemHasDurability",
+        "ItemsGetLine",
+        "GetMaxDurabilityFromUnit",
+        "StatsGetCurrentStat"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -2599,7 +2599,7 @@
       ]
     },
     {
-      "name": "TXT_Items_GetGemSockets",
+      "name": "ItemsGetGemSockets",
       "address": "00629990",
       "lines": [
         {
@@ -2609,8 +2609,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_Items_GetGemSockets",
-        "TXT_Items_GetLine"
+        "ItemsGetGemSockets",
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -2625,7 +2625,7 @@
       ]
     },
     {
-      "name": "ITEM_GetSocketsCount",
+      "name": "GetSocketsCount",
       "address": "006299b0",
       "lines": [
         {
@@ -2635,8 +2635,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetSocketsCount",
-        "STATSEX_GetCurrentStat",
+        "GetSocketsCount",
+        "StatsGetCurrentStat",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2654,7 +2654,7 @@
       ]
     },
     {
-      "name": "TXT_Items_GetGemApplyType",
+      "name": "ItemsGetGemApplyType",
       "address": "00629a00",
       "lines": [
         {
@@ -2664,8 +2664,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_Items_GetGemApplyType",
-        "TXT_Items_GetLine",
+        "ItemsGetGemApplyType",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2683,7 +2683,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemsTxt_bGemApplyType",
+      "name": "GetItemsTxtGemApplyType",
       "address": "00629a40",
       "lines": [
         {
@@ -2693,8 +2693,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemsTxt_bGemApplyType",
-        "TXT_Items_GetGemApplyType",
+        "GetItemsTxtGemApplyType",
+        "ItemsGetGemApplyType",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2713,7 +2713,7 @@
       ]
     },
     {
-      "name": "TXT_ItemTypes_CheckEquivalence",
+      "name": "ItemTypesCheckEquivalence",
       "address": "00629a90",
       "lines": [
         {
@@ -2723,9 +2723,9 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_ItemTypes_CheckEquivalence",
-        "TXT_Items_GetLine",
-        "TXT_Items_GetType"
+        "ItemTypesCheckEquivalence",
+        "ItemsGetLine",
+        "ItemsGetType"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -2745,7 +2745,7 @@
       ]
     },
     {
-      "name": "ITEMS_CheckItemTypeEquivalence",
+      "name": "CheckItemTypeEquivalence",
       "address": "00629b50",
       "lines": [
         {
@@ -2755,7 +2755,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_CheckItemTypeEquivalence"
+        "CheckItemTypeEquivalence"
       ],
       "usedTypes": [
         "eD2ItemTypes",
@@ -2774,7 +2774,7 @@
       ]
     },
     {
-      "name": "ITEMS_IsA",
+      "name": "ITEMSIsA",
       "address": "00629bb0",
       "lines": [
         {
@@ -2784,9 +2784,9 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_IsA",
-        "TXT_Items_GetType",
-        "TXT_Items_GetLine"
+        "ITEMSIsA",
+        "ItemsGetType",
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -2807,7 +2807,7 @@
       ]
     },
     {
-      "name": "TXT_Items_GetBitFieldAnd0x01",
+      "name": "ItemsGetBitFieldAnd0x01",
       "address": "00629c80",
       "lines": [
         {
@@ -2817,8 +2817,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_Items_GetBitFieldAnd0x01",
-        "TXT_Items_GetLine",
+        "ItemsGetBitFieldAnd0x01",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2836,7 +2836,7 @@
       ]
     },
     {
-      "name": "TXT_Items_GetBitFieldAnd0x02",
+      "name": "ItemsGetBitFieldAnd0x02",
       "address": "00629cc0",
       "lines": [
         {
@@ -2846,8 +2846,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_Items_GetBitFieldAnd0x02",
-        "TXT_Items_GetLine",
+        "ItemsGetBitFieldAnd0x02",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2865,7 +2865,7 @@
       ]
     },
     {
-      "name": "TXT_Items_GetBitFieldAnd0x04",
+      "name": "ItemsGetBitFieldAnd0x04",
       "address": "00629d00",
       "lines": [
         {
@@ -2875,8 +2875,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_Items_GetBitFieldAnd0x04",
-        "TXT_Items_GetLine",
+        "ItemsGetBitFieldAnd0x04",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2894,7 +2894,7 @@
       ]
     },
     {
-      "name": "TXT_Items_IsNotQuestOrHammerType",
+      "name": "ItemsIsNotQuestOrHammerType",
       "address": "00629d40",
       "lines": [
         {
@@ -2904,8 +2904,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_Items_IsNotQuestOrHammerType",
-        "TXT_Items_GetLine",
+        "ItemsIsNotQuestOrHammerType",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2923,7 +2923,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemData_nFileIndex",
+      "name": "GetItemDataFileIndex",
       "address": "00629da0",
       "lines": [
         {
@@ -2933,7 +2933,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemData_nFileIndex",
+        "GetItemDataFileIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2951,7 +2951,7 @@
       ]
     },
     {
-      "name": "ITEM_SetItemData_nFileIndex",
+      "name": "SetItemDataFileIndex",
       "address": "00629df0",
       "lines": [
         {
@@ -2961,7 +2961,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_SetItemData_nFileIndex",
+        "SetItemDataFileIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2983,7 +2983,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemData_0x1Cand0x20",
+      "name": "GetItemData0x1Cand0x20",
       "address": "00629e40",
       "lines": [
         {
@@ -2993,7 +2993,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemData_0x1Cand0x20"
+        "GetItemData0x1Cand0x20"
       ],
       "usedTypes": [
         "D2UnitDataItemStrc",
@@ -3016,7 +3016,7 @@
       ]
     },
     {
-      "name": "ITEM_SetItemData_0x1Cand0x20",
+      "name": "SetItemData0x1Cand0x20",
       "address": "00629ea0",
       "lines": [
         {
@@ -3026,7 +3026,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_SetItemData_0x1Cand0x20"
+        "SetItemData0x1Cand0x20"
       ],
       "usedTypes": [
         "D2UnitDataItemStrc",
@@ -3050,7 +3050,7 @@
       ]
     },
     {
-      "name": "ITEM_SetItemData_nPlayerGUID",
+      "name": "SetItemDataPlayerGUID",
       "address": "00629ed0",
       "lines": [
         {
@@ -3060,7 +3060,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_SetItemData_nPlayerGUID",
+        "SetItemDataPlayerGUID",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3082,7 +3082,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemData_nPlayerGUID",
+      "name": "GetItemDataPlayerGUID",
       "address": "00629f20",
       "lines": [
         {
@@ -3092,7 +3092,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemData_nPlayerGUID",
+        "GetItemDataPlayerGUID",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3110,7 +3110,7 @@
       ]
     },
     {
-      "name": "TXT_Items_CheckIfHasClass",
+      "name": "ItemsCheckIfHasClass",
       "address": "00629f70",
       "lines": [
         {
@@ -3120,8 +3120,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_Items_CheckIfHasClass",
-        "TXT_Items_GetLine",
+        "ItemsCheckIfHasClass",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3141,7 +3141,7 @@
       ]
     },
     {
-      "name": "ITEM_GetWeaponAnimClass",
+      "name": "GetWeaponAnimClass",
       "address": "00629fe0",
       "lines": [
         {
@@ -3151,8 +3151,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetWeaponAnimClass",
-        "TXT_Items_GetLine",
+        "GetWeaponAnimClass",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3173,7 +3173,7 @@
       ]
     },
     {
-      "name": "TXT_Items_CheckTransmogrify",
+      "name": "ItemsCheckTransmogrify",
       "address": "0062a060",
       "lines": [
         {
@@ -3183,8 +3183,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_Items_CheckTransmogrify",
-        "TXT_Items_GetLine",
+        "ItemsCheckTransmogrify",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3203,7 +3203,7 @@
       ]
     },
     {
-      "name": "ITEM_CheckItemsTxt_bTransmogrify",
+      "name": "CheckItemsTxtTransmogrify",
       "address": "0062a0a0",
       "lines": [
         {
@@ -3213,8 +3213,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_CheckItemsTxt_bTransmogrify",
-        "TXT_Items_CheckTransmogrify",
+        "CheckItemsTxtTransmogrify",
+        "ItemsCheckTransmogrify",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3232,7 +3232,7 @@
       ]
     },
     {
-      "name": "ITEM_CheckItemData_ItemQualityIsMagicOrBetter",
+      "name": "CheckItemDataItemQualityIsMagicOrBetter",
       "address": "0062a0f0",
       "lines": [
         {
@@ -3242,7 +3242,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_CheckItemData_ItemQualityIsMagicOrBetter"
+        "CheckItemDataItemQualityIsMagicOrBetter"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3258,7 +3258,7 @@
       ]
     },
     {
-      "name": "ITEM_CheckItemData_eD2ItemFlag_Monster",
+      "name": "CheckItemDataD2ItemFlagMonster",
       "address": "0062a130",
       "lines": [
         {
@@ -3268,8 +3268,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_CheckItemData_eD2ItemFlag_Monster",
-        "TXT_Items_IsNotQuestOrHammerType"
+        "CheckItemDataD2ItemFlagMonster",
+        "ItemsIsNotQuestOrHammerType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3284,7 +3284,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemsTxt_bHitClass",
+      "name": "GetItemsTxtHitClass",
       "address": "0062a180",
       "lines": [
         {
@@ -3294,8 +3294,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemsTxt_bHitClass",
-        "TXT_Items_GetLine",
+        "GetItemsTxtHitClass",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3315,7 +3315,7 @@
       ]
     },
     {
-      "name": "BARBARIAN_CheckItemData_b1or2Handed_isTrue",
+      "name": "BarbarianCheckItemDataB1or2HandedIsTrue",
       "address": "0062a1e0",
       "lines": [
         {
@@ -3325,8 +3325,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "BARBARIAN_CheckItemData_b1or2Handed_isTrue",
-        "TXT_Items_GetLine",
+        "BarbarianCheckItemDataB1or2HandedIsTrue",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3349,7 +3349,7 @@
       ]
     },
     {
-      "name": "ITEMS_ValidateItemQualityCode",
+      "name": "sCheckItemQualityCode",
       "address": "0062a250",
       "lines": [
         {
@@ -3359,7 +3359,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_ValidateItemQualityCode"
+        "sCheckItemQualityCode"
       ],
       "usedTypes": [
         "int32_t",
@@ -3378,7 +3378,7 @@
       ]
     },
     {
-      "name": "ITEMS_HasSocketedItems",
+      "name": "sHasSocketedItems",
       "address": "0062a270",
       "lines": [
         {
@@ -3388,10 +3388,10 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_HasSocketedItems",
-        "INVENTORY_GetFirstItem",
+        "sHasSocketedItems",
+        "GetFirstItem",
         "GetCarriedItem",
-        "INVENTORY_GetNextItem"
+        "GetNextItem"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -3405,7 +3405,7 @@
       ]
     },
     {
-      "name": "ITEMS_GetCompactSaveFlag",
+      "name": "sGetCompactSaveFlag",
       "address": "0062a2b0",
       "lines": [
         {
@@ -3415,8 +3415,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_GetCompactSaveFlag",
-        "TXT_Items_GetLine",
+        "sGetCompactSaveFlag",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3436,7 +3436,7 @@
       ]
     },
     {
-      "name": "QualityCanHaveSockets",
+      "name": "sQualityCanHaveSockets",
       "address": "0062a2f0",
       "lines": [
         {
@@ -3446,7 +3446,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "QualityCanHaveSockets"
+        "sQualityCanHaveSockets"
       ],
       "usedTypes": [
         "eD2ItemQuality"
@@ -3460,7 +3460,7 @@
       ]
     },
     {
-      "name": "ITEM_ValidateItemQuantity",
+      "name": "CheckItemQuantity",
       "address": "0062a310",
       "lines": [
         {
@@ -3470,11 +3470,11 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_ValidateItemQuantity",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "ITEM_GetMaxStack",
-        "STATLIST_SetUnitStat"
+        "CheckItemQuantity",
+        "StatsGetCurrentStat",
+        "UnitGetStatValueUnchecked",
+        "GetMaxStack",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3489,7 +3489,7 @@
       ]
     },
     {
-      "name": "ReturnFalse",
+      "name": "Unknown1",
       "address": "0062a360",
       "lines": [
         {
@@ -3499,7 +3499,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ReturnFalse"
+        "Unknown1"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -3517,7 +3517,7 @@
       ]
     },
     {
-      "name": "ITEMS_GetEquippedSetItemsMask",
+      "name": "GetEquippedSetItemsMask",
       "address": "0062a370",
       "lines": [
         {
@@ -3527,13 +3527,13 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_GetEquippedSetItemsMask",
-        "ITEM_GetItemData_nFileIndex",
+        "GetEquippedSetItemsMask",
+        "GetItemDataFileIndex",
         "GetSetItemsLine",
         "GetSetsLine",
-        "INVENTORY_GetFirstItem",
-        "INVENTORY_GetNextItem",
-        "ITEM_GetItemData_eD2InventoryGridType",
+        "GetFirstItem",
+        "GetNextItem",
+        "ItemGetItemDataD2InventoryGridType",
         "GetCarriedItem",
         "GetItemQuality",
         "CheckItemFlag"
@@ -3574,7 +3574,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetSetItemsLine",
-        "ITEM_GetItemData_nFileIndex"
+        "GetItemDataFileIndex"
       ],
       "usedTypes": [
         "D2SetItemsTxt",
@@ -3589,7 +3589,7 @@
       ]
     },
     {
-      "name": "ITEM_CheckIfItemIsNotBrokenAndNotDisabled",
+      "name": "CheckIfItemIsNotBrokenAndNotDisabled",
       "address": "0062a4e0",
       "lines": [
         {
@@ -3599,7 +3599,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled"
+        "CheckIfItemIsNotBrokenAndNotDisabled"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -3613,7 +3613,7 @@
       ]
     },
     {
-      "name": "PLAYER_GetUnidentifiedItemsCount",
+      "name": "PlayerGetUnidentifiedItemsCount",
       "address": "0062a530",
       "lines": [
         {
@@ -3623,11 +3623,11 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "PLAYER_GetUnidentifiedItemsCount",
-        "INVENTORY_GetFirstItem",
+        "PlayerGetUnidentifiedItemsCount",
+        "GetFirstItem",
         "GetCarriedItem",
-        "ITEM_GetItemData_eD2InventoryGridType",
-        "INVENTORY_GetNextItem"
+        "ItemGetItemDataD2InventoryGridType",
+        "GetNextItem"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3642,7 +3642,7 @@
       ]
     },
     {
-      "name": "ITEMS_GetBonusLifeBasedOnClass",
+      "name": "GetBonusLifeBasedOnClass",
       "address": "0062a5d0",
       "lines": [
         {
@@ -3652,7 +3652,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_GetBonusLifeBasedOnClass"
+        "GetBonusLifeBasedOnClass"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3671,7 +3671,7 @@
       ]
     },
     {
-      "name": "ITEMS_GetBonusManaBasedOnClass",
+      "name": "GetBonusManaBasedOnClass",
       "address": "0062a620",
       "lines": [
         {
@@ -3681,7 +3681,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_GetBonusManaBasedOnClass"
+        "GetBonusManaBasedOnClass"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3700,7 +3700,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemData_wItemVersion",
+      "name": "GetItemDataItemVersion",
       "address": "0062a670",
       "lines": [
         {
@@ -3710,7 +3710,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemData_wItemVersion",
+        "GetItemDataItemVersion",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3729,7 +3729,7 @@
       ]
     },
     {
-      "name": "ITEM_SetItemData_wItemVersion",
+      "name": "SetItemDataItemVersion",
       "address": "0062a6c0",
       "lines": [
         {
@@ -3739,7 +3739,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_SetItemData_wItemVersion",
+        "SetItemDataItemVersion",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3762,7 +3762,7 @@
       ]
     },
     {
-      "name": "ITEM_CalcWeaponAttackSpeed",
+      "name": "CalcWeaponAttackSpeed",
       "address": "0062a710",
       "lines": [
         {
@@ -3772,14 +3772,14 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_CalcWeaponAttackSpeed",
-        "ITEMS_IsA",
-        "ITEM_GetItemsTxt_dwWClass",
-        "COMPOSIT_BuildCofPath",
-        "ANIMDATA_GetFramesSpeedAndTrigger",
+        "CalcWeaponAttackSpeed",
+        "ITEMSIsA",
+        "GetItemsTxtWClass",
+        "BuildCofPath",
+        "AnimDataGetFramesSpeedAndTrigger",
         "__security_check_cookie",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "STATSEX_GetCurrentStat",
+        "UnitGetStatValueUnchecked",
+        "StatsGetCurrentStat",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3802,7 +3802,7 @@
       ]
     },
     {
-      "name": "ITEMS_CheckChargedSkillFullyCharged",
+      "name": "CheckChargedSkillFullyCharged",
       "address": "0062a840",
       "lines": [
         {
@@ -3812,8 +3812,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_CheckChargedSkillFullyCharged",
-        "STATLIST_GetItemStatBonusValues"
+        "CheckChargedSkillFullyCharged",
+        "GetItemStatBonusValues"
       ],
       "usedTypes": [
         "D2StatStrc",
@@ -3833,7 +3833,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemData_eD2ItemFlag_IsEthereal",
+      "name": "GetItemDataD2ItemFlagIsEthereal",
       "address": "0062a8d0",
       "lines": [
         {
@@ -3843,7 +3843,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemData_eD2ItemFlag_IsEthereal"
+        "GetItemDataD2ItemFlagIsEthereal"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3858,7 +3858,7 @@
       ]
     },
     {
-      "name": "ITEMS_CountContainerItems",
+      "name": "sCountContainerItems",
       "address": "0062a900",
       "lines": [
         {
@@ -3868,10 +3868,10 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_CountContainerItems",
-        "TXT_Items_GetLine",
-        "INVENTORY_GetFirstItem",
-        "INVENTORY_GetNextItem"
+        "sCountContainerItems",
+        "ItemsGetLine",
+        "GetFirstItem",
+        "GetNextItem"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -3911,7 +3911,7 @@
       ]
     },
     {
-      "name": "ITEMS_DeserializeItemHeader",
+      "name": "sDeserializeItemHeader",
       "address": "0062a970",
       "lines": [
         {
@@ -3921,28 +3921,28 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_DeserializeItemHeader",
+        "sDeserializeItemHeader",
         "ReadUnsigned",
-        "ITEM_SetItemData_wItemVersion",
+        "SetItemDataItemVersion",
         "SetXForStaticUnit",
         "SetYForStaticUnit",
         "ChangeAnimMode",
-        "TXT_Items_ConvertItemCodeToItemClassId",
-        "ITEMS_IsA",
-        "STATLIST_SetUnitStat",
+        "ItemsConvertItemCodeToItemClassId",
+        "ITEMSIsA",
+        "SetUnitStat",
         "SetMagicSuffix",
-        "ITEM_SetItemData_nFileIndex",
-        "ITEM_GetItemsTxt_szCode",
+        "SetItemDataFileIndex",
+        "GetItemsTxtCode",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetStatListByStateOrFlagsIfNotExists",
         "AllocStatList",
-        "STATLIST_AttachStatListToUnit",
+        "AttachStatListToUnit",
         "D2AddStatToStatsListEx",
-        "ITEM_SetItemData_0x1Cand0x20",
-        "InitSeed_Param_666"
+        "SetItemData0x1Cand0x20",
+        "InitSeedParam666"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -3975,7 +3975,7 @@
       ]
     },
     {
-      "name": "ITEMS_DeserializeSingleStat",
+      "name": "sDeserializeSingleStat",
       "address": "0062ac80",
       "lines": [
         {
@@ -3985,7 +3985,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_DeserializeSingleStat",
+        "sDeserializeSingleStat",
         "ReadUnsigned",
         "D2AddStatToStatsListEx"
       ],
@@ -4026,7 +4026,7 @@
       ]
     },
     {
-      "name": "ReadInfoFromStreamVersioned",
+      "name": "ITEMSReadInfoFromStreamVersioned",
       "address": "0062ae20",
       "lines": [
         {
@@ -4036,11 +4036,11 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ReadInfoFromStreamVersioned",
+        "ITEMSReadInfoFromStreamVersioned",
         "InitBitBuffer",
         "ReadSigned",
         "ReadUnsigned",
-        "TXT_Items_ConvertItemCodeToItemClassId"
+        "ItemsConvertItemCodeToItemClassId"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -4075,7 +4075,7 @@
       ]
     },
     {
-      "name": "ITEMS_WriteClampedValueToBitBuffer",
+      "name": "WriteClampedValueToBitBuffer",
       "address": "0062af50",
       "lines": [
         {
@@ -4085,7 +4085,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_WriteClampedValueToBitBuffer",
+        "WriteClampedValueToBitBuffer",
         "WriteValueToBitBuffer"
       ],
       "usedTypes": [
@@ -4121,22 +4121,22 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "SerializeSimpleItem",
-        "TXT_Items_GetLine",
-        "ITEM_GetItemData_wItemVersion",
+        "ItemsGetLine",
+        "GetItemDataItemVersion",
         "WriteValueToBitBuffer",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetXPos",
         "GetYPos",
-        "ITEM_GetItemsTxt_szCode",
-        "ITEMS_IsA",
-        "STATSEX_GetCurrentStat",
-        "ITEMS_WriteClampedValueToBitBuffer",
-        "ITEM_GetItemData_nFileIndex",
+        "GetItemsTxtCode",
+        "ITEMSIsA",
+        "StatsGetCurrentStat",
+        "WriteClampedValueToBitBuffer",
+        "GetItemDataFileIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ITEM_GetItemData_0x1Cand0x20"
+        "GetItemData0x1Cand0x20"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -4167,7 +4167,7 @@
       ]
     },
     {
-      "name": "ITEM_GetTxtSetItems_setIndex",
+      "name": "GetTxtSetItemsSetIndex",
       "address": "0062b3a0",
       "lines": [
         {
@@ -4177,8 +4177,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetTxtSetItems_setIndex",
-        "ITEM_GetItemData_nFileIndex"
+        "GetTxtSetItemsSetIndex",
+        "GetItemDataFileIndex"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4193,7 +4193,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemData_wType",
+      "name": "GetItemDataType",
       "address": "0062b400",
       "lines": [
         {
@@ -4203,11 +4203,11 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetItemData_wType",
+        "GetItemDataType",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TXT_Items_GetType"
+        "ItemsGetType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4223,7 +4223,7 @@
       ]
     },
     {
-      "name": "ITEMS_SumSocketedItemStats",
+      "name": "sSumSocketedItemStats",
       "address": "0062b450",
       "lines": [
         {
@@ -4233,13 +4233,13 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_SumSocketedItemStats",
-        "TXT_Items_GetLine",
-        "INVENTORY_GetFirstItem",
-        "INVENTORY_GetNextItem",
+        "sSumSocketedItemStats",
+        "ItemsGetLine",
+        "GetFirstItem",
+        "GetNextItem",
         "GetCarriedItem",
         "GetAnimMode",
-        "STATSEX_GetCurrentStat"
+        "StatsGetCurrentStat"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -4264,7 +4264,7 @@
       ]
     },
     {
-      "name": "ITEMS_CheckIfUpgradeable",
+      "name": "CheckIfUpgradeable",
       "address": "0062b4d0",
       "lines": [
         {
@@ -4274,9 +4274,9 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_CheckIfUpgradeable",
-        "TXT_Items_GetLine",
-        "TXT_ItemTypes_CheckEquivalence",
+        "CheckIfUpgradeable",
+        "ItemsGetLine",
+        "ItemTypesCheckEquivalence",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -4295,7 +4295,7 @@
       ]
     },
     {
-      "name": "ITEM_ValidateAndGetClass",
+      "name": "CheckAndGetClass",
       "address": "0062b560",
       "lines": [
         {
@@ -4305,8 +4305,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_ValidateAndGetClass",
-        "ITEMS_CheckIfUpgradeable",
+        "CheckAndGetClass",
+        "CheckIfUpgradeable",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -4325,7 +4325,7 @@
       ]
     },
     {
-      "name": "ITEM_CalcRequiredLevel",
+      "name": "CalcRequiredLevel",
       "address": "0062b5b0",
       "lines": [
         {
@@ -4335,26 +4335,26 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_CalcRequiredLevel",
+        "CalcRequiredLevel",
         "GetMagicPrefix",
-        "TXT_magicaffixes_GetLine",
+        "MagicaffixesGetLine",
         "GetMagicSuffix",
         "GetAutoMagic",
-        "ITEMS_AccumulateAffixLevelRequirement",
-        "ITEM_GetItemData_nFileIndex",
+        "AccumulateAffixLevelRequirement",
+        "GetItemDataFileIndex",
         "GetSetItemsLine",
-        "INV_GetUniqueItemsTxtLine",
+        "InvGetUniqueItemsTxtLine",
         "CheckFlagWithMask",
-        "ITEM_GetItemData_wItemVersion",
-        "TXT_Experience_GetMaxLevel",
-        "TXT_Items_GetLine",
-        "INVENTORY_GetFirstItem",
+        "GetItemDataItemVersion",
+        "ExperienceGetMaxLevel",
+        "ItemsGetLine",
+        "GetFirstItem",
         "GetCarriedItem",
-        "INVENTORY_GetNextItem",
-        "STATLIST_GetItemStatBonusValues",
+        "GetNextItem",
+        "GetItemStatBonusValues",
         "GetType",
         "GetClassId",
-        "STATSEX_GetCurrentStat"
+        "StatsGetCurrentStat"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -4384,7 +4384,7 @@
       ]
     },
     {
-      "name": "ITEM_GetRequiredLevel",
+      "name": "GetRequiredLevel",
       "address": "0062ba60",
       "lines": [
         {
@@ -4394,8 +4394,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetRequiredLevel",
-        "ITEM_CalcRequiredLevel"
+        "GetRequiredLevel",
+        "CalcRequiredLevel"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4414,7 +4414,7 @@
       ]
     },
     {
-      "name": "ITEM_GetTxtItemTypes_throwable",
+      "name": "GetTxtItemTypesThrowable",
       "address": "0062ba80",
       "lines": [
         {
@@ -4424,8 +4424,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetTxtItemTypes_throwable",
-        "ITEM_GetItemData_wType"
+        "GetTxtItemTypesThrowable",
+        "GetItemDataType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4441,7 +4441,7 @@
       ]
     },
     {
-      "name": "ITEM_GetTxtItemTypes_beltable",
+      "name": "GetTxtItemTypesBeltable",
       "address": "0062bad0",
       "lines": [
         {
@@ -4451,8 +4451,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetTxtItemTypes_beltable",
-        "ITEM_GetItemData_wType"
+        "GetTxtItemTypesBeltable",
+        "GetItemDataType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4468,7 +4468,7 @@
       ]
     },
     {
-      "name": "ITEM_GetSpellIcon",
+      "name": "GetSpellIcon",
       "address": "0062bb20",
       "lines": [
         {
@@ -4478,10 +4478,10 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetSpellIcon",
-        "ITEMS_IsA",
-        "TXT_Items_GetLine",
-        "TXT_Books_GetLine",
+        "GetSpellIcon",
+        "ITEMSIsA",
+        "ItemsGetLine",
+        "BooksGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -4501,7 +4501,7 @@
       ]
     },
     {
-      "name": "ITEM_GetTxtItemTypes_staffmods",
+      "name": "GetTxtItemTypesStaffmods",
       "address": "0062bbd0",
       "lines": [
         {
@@ -4511,8 +4511,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetTxtItemTypes_staffmods",
-        "ITEM_GetItemData_wType"
+        "GetTxtItemTypesStaffmods",
+        "GetItemDataType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4528,7 +4528,7 @@
       ]
     },
     {
-      "name": "ITEM_GetMaxSockCount",
+      "name": "GetMaxSockCount",
       "address": "0062bc20",
       "lines": [
         {
@@ -4538,10 +4538,10 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetMaxSockCount",
-        "ITEM_GetItemData_wType",
-        "TXT_Items_GetLine",
-        "ITEM_GetItemData_nItemLevel"
+        "GetMaxSockCount",
+        "GetItemDataType",
+        "ItemsGetLine",
+        "GetItemDataItemLevel"
       ],
       "usedTypes": [
         "D2ItemTypesTxt",
@@ -4572,10 +4572,10 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "ITEM_RollSocketCount",
-        "TXT_Items_GetLine",
-        "STATSEX_GetCurrentStat",
-        "ITEM_GetMaxSockCount",
-        "STATLIST_SetUnitStat"
+        "ItemsGetLine",
+        "StatsGetCurrentStat",
+        "GetMaxSockCount",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -4598,7 +4598,7 @@
       ]
     },
     {
-      "name": "ITEM_SetSocketCount",
+      "name": "SetSocketCount",
       "address": "0062be00",
       "lines": [
         {
@@ -4608,10 +4608,10 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_SetSocketCount",
-        "TXT_Items_GetLine",
-        "ITEM_GetMaxSockCount",
-        "STATLIST_SetUnitStat"
+        "SetSocketCount",
+        "ItemsGetLine",
+        "GetMaxSockCount",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -4633,7 +4633,7 @@
       ]
     },
     {
-      "name": "ITEM_IsSocketable",
+      "name": "IsSocketable",
       "address": "0062beb0",
       "lines": [
         {
@@ -4643,8 +4643,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_IsSocketable",
-        "ITEMS_IsA"
+        "IsSocketable",
+        "ITEMSIsA"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4659,7 +4659,7 @@
       ]
     },
     {
-      "name": "CalculateRunewordByItem",
+      "name": "CalcRunewordByItem",
       "address": "0062bed0",
       "lines": [
         {
@@ -4669,14 +4669,14 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "CalculateRunewordByItem",
-        "TXT_Items_GetLine",
-        "INVENTORY_GetFirstItem",
+        "CalcRunewordByItem",
+        "ItemsGetLine",
+        "GetFirstItem",
         "GetCarriedItem",
-        "INVENTORY_GetNextItem",
-        "ITEM_GetSocketsCount",
-        "TXT_GetRuneTableSize",
-        "ITEMS_IsA"
+        "GetNextItem",
+        "GetSocketsCount",
+        "GetRuneTableSize",
+        "ITEMSIsA"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -4695,7 +4695,7 @@
       ]
     },
     {
-      "name": "TXT_ItemTypes_CheckClass",
+      "name": "ItemTypesCheckClass",
       "address": "0062c060",
       "lines": [
         {
@@ -4705,8 +4705,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_ItemTypes_CheckClass",
-        "ITEM_GetItemData_wType"
+        "ItemTypesCheckClass",
+        "GetItemDataType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4722,7 +4722,7 @@
       ]
     },
     {
-      "name": "TXT_ItemTypes_GetClass",
+      "name": "ItemTypesGetClass",
       "address": "0062c0b0",
       "lines": [
         {
@@ -4732,8 +4732,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "TXT_ItemTypes_GetClass",
-        "ITEM_GetItemData_wType"
+        "ItemTypesGetClass",
+        "GetItemDataType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4761,23 +4761,23 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "GetItemColor",
-        "UNIT_GetUnitState",
-        "ITEMS_IsA",
+        "StatsGetState",
+        "ITEMSIsA",
         "GetClassId",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "PaletteGetItemPalette",
-        "TXT_magicaffixes_GetLine",
-        "ITEM_GetItemData_nFileIndex",
+        "MagicaffixesGetLine",
+        "GetItemDataFileIndex",
         "GetSetItemsLine",
-        "ITEMS_ValidateItemQualityCode",
-        "INV_GetUniqueItemsTxtLine",
-        "ITEM_GetMaxSockCount",
-        "INVENTORY_GetFirstItem",
+        "sCheckItemQualityCode",
+        "InvGetUniqueItemsTxtLine",
+        "GetMaxSockCount",
+        "GetFirstItem",
         "GetCarriedItem",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TXT_Gems_GetLine"
+        "GemsGetLine"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -4826,12 +4826,12 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TXT_Items_GetType",
-        "TXT_Items_GetBitFieldAnd0x01",
-        "ITEM_GetTxtItemTypes_throwable",
-        "TXT_Items_GetLine",
-        "ITEM_GetItemsTxt_szCode",
-        "ITEMS_HasSocketedItems",
+        "ItemsGetType",
+        "ItemsGetBitFieldAnd0x01",
+        "GetTxtItemTypesThrowable",
+        "ItemsGetLine",
+        "GetItemsTxtCode",
+        "sHasSocketedItems",
         "CheckItemFlag",
         "GetItemQuality"
       ],
@@ -4851,7 +4851,7 @@
       ]
     },
     {
-      "name": "ITEM_CheckIfItemCanBeNamed",
+      "name": "CheckIfItemCanBeNamed",
       "address": "0062c6a0",
       "lines": [
         {
@@ -4861,16 +4861,16 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_CheckIfItemCanBeNamed",
+        "CheckIfItemCanBeNamed",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TXT_Items_GetType",
-        "ITEM_GetItemData_wType",
+        "ItemsGetType",
+        "GetItemDataType",
         "CheckItemFlag",
-        "ITEM_GetItemData_eD2ItemFlag",
-        "ITEMS_GetCompactSaveFlag",
-        "TXT_Items_GetLine"
+        "GetItemDataD2ItemFlag",
+        "sGetCompactSaveFlag",
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -4888,7 +4888,7 @@
       ]
     },
     {
-      "name": "ITEM_CheckIfItemCanHaveSockets",
+      "name": "CheckIfItemCanHaveSockets",
       "address": "0062c770",
       "lines": [
         {
@@ -4898,17 +4898,17 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_CheckIfItemCanHaveSockets",
+        "CheckIfItemCanHaveSockets",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TXT_Items_GetType",
-        "TXT_Items_GetLine",
-        "ITEM_GetItemsTxt_szCode",
-        "ITEMS_HasSocketedItems",
+        "ItemsGetType",
+        "ItemsGetLine",
+        "GetItemsTxtCode",
+        "sHasSocketedItems",
         "CheckItemFlag",
-        "ITEM_GetMaxSockCount",
-        "ITEM_GetSocketsCount"
+        "GetMaxSockCount",
+        "GetSocketsCount"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -4927,7 +4927,7 @@
       ]
     },
     {
-      "name": "ITEMS_AreStackablesEqual",
+      "name": "AreStackablesEqual",
       "address": "0062c850",
       "lines": [
         {
@@ -4937,14 +4937,14 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_AreStackablesEqual",
-        "ITEM_GetItemData_nFileIndex",
+        "AreStackablesEqual",
+        "GetItemDataFileIndex",
         "IsStackable",
-        "ITEM_GetItemData_eD2ItemFlag_IsEthereal",
+        "GetItemDataD2ItemFlagIsEthereal",
         "GetItemQuality",
-        "QualityCanHaveSockets",
-        "STATSEX_GetCurrentStat",
-        "ITEM_GetSocketsCount"
+        "sQualityCanHaveSockets",
+        "StatsGetCurrentStat",
+        "GetSocketsCount"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4965,7 +4965,7 @@
       ]
     },
     {
-      "name": "ITEM_ResolvePercentStatToBaseValue",
+      "name": "sResolvePercentStatToBaseValue",
       "address": "0062c9f0",
       "lines": [
         {
@@ -4975,13 +4975,13 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "STATLIST_SetUnitStat",
-        "ITEM_ResolvePercentStatToBaseValue",
-        "ITEM_GetItemsTxt_szCode",
+        "SetUnitStat",
+        "sResolvePercentStatToBaseValue",
+        "GetItemsTxtCode",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
-        "ITEMS_IsA",
-        "SERVER_GetUnitStat",
-        "ITEM_GetTxtItemTypes_throwable"
+        "ITEMSIsA",
+        "GetUnitStat",
+        "GetTxtItemTypesThrowable"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -5004,7 +5004,7 @@
       ]
     },
     {
-      "name": "ITEM_DeserializeFromBitBuffer",
+      "name": "DeserializeFromBitBuffer",
       "address": "0062cbe0",
       "lines": [
         {
@@ -5014,52 +5014,52 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_DeserializeFromBitBuffer",
+        "DeserializeFromBitBuffer",
         "ReadUnsigned",
-        "ITEM_SetItemData_wItemVersion",
+        "SetItemDataItemVersion",
         "SetXForStaticUnit",
         "SetYForStaticUnit",
         "ChangeAnimMode",
-        "TXT_Items_ConvertItemCodeToItemClassId",
-        "InitSeed_Param_666",
-        "TXT_MagicAffixes_GetTableInfo",
-        "ITEM_SetItemData_nFileIndex",
-        "ITEMS_IsA",
-        "ITEM_GetItemData_eD2ItemFlag",
+        "ItemsConvertItemCodeToItemClassId",
+        "InitSeedParam666",
+        "MagicAffixesGetTableInfo",
+        "SetItemDataFileIndex",
+        "ITEMSIsA",
+        "GetItemDataD2ItemFlag",
         "SetMagicSuffix",
         "SetMagixPrefix",
         "GetSetsLine",
         "GetSetItemsLine",
         "SetRarePrefix",
         "SetRareSuffix",
-        "ITEM_SetItemData_0x1Cand0x20",
-        "TXT_Items_GetLine",
-        "STATLIST_SetUnitStat",
+        "SetItemData0x1Cand0x20",
+        "ItemsGetLine",
+        "SetUnitStat",
         "GetItemQuality",
-        "ITEM_GetItemData_eD2ItemFlag_IsEthereal",
-        "SERVER_GetUnitStat",
+        "GetItemDataD2ItemFlagIsEthereal",
+        "GetUnitStat",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "IsStackable",
-        "ITEM_SetSocketCount",
+        "SetSocketCount",
         "GetStatListByStateOrFlagsIfNotExists",
         "GetGUID",
         "GetMemPool",
         "AllocStatList",
-        "STATLIST_AttachStatListToUnit",
+        "AttachStatListToUnit",
         "SetState",
-        "ITEMS_DeserializeSingleStat",
+        "sDeserializeSingleStat",
         "D2AddStatToStatsListEx",
-        "ITEM_ResolvePercentStatToBaseValue",
-        "STATLIST_SetStatValue",
-        "ITEMMODS_UnpackSkillAndLevel",
-        "TXT_ItemStatCost_GetLine",
-        "SKILLS_ValidateSkillDescIndex",
-        "ITEMMODS_UnpackSkillTab",
-        "ITEMMODS_UnpackSkillLevelChance",
-        "ITEMMODS_UnpackChargedSkill",
-        "STATLIST_GetBaseStatValue"
+        "sResolvePercentStatToBaseValue",
+        "SetStatValue",
+        "UnpackSkillAndLevel",
+        "ItemStatCostGetLine",
+        "SkillsCheckSkillDescIndex",
+        "UnpackSkillTab",
+        "UnpackSkillLevelChance",
+        "UnpackChargedSkill",
+        "GetBaseStatValue"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -5121,7 +5121,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "ExtractItemDetails",
-        "ReadInfoFromStreamVersioned"
+        "ITEMSReadInfoFromStreamVersioned"
       ],
       "usedTypes": [
         "D2UnitDataItemDetailsStrc",
@@ -5148,7 +5148,7 @@
       ]
     },
     {
-      "name": "ITEM_LoadFromSaveData",
+      "name": "LoadFromSaveData",
       "address": "0062e430",
       "lines": [
         {
@@ -5158,9 +5158,9 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_DeserializeFromBitBuffer",
-        "ITEMS_DeserializeItemHeader",
-        "ITEM_LoadFromSaveData",
+        "DeserializeFromBitBuffer",
+        "sDeserializeItemHeader",
+        "LoadFromSaveData",
         "InitBitBuffer",
         "ReadSigned",
         "ReadUnsigned",
@@ -5207,7 +5207,7 @@
       ]
     },
     {
-      "name": "ITEM_IsReplenishable",
+      "name": "sIsReplenishable",
       "address": "0062e5d0",
       "lines": [
         {
@@ -5217,14 +5217,14 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_IsReplenishable",
+        "sIsReplenishable",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TXT_Items_GetType",
-        "ITEM_GetTxtItemTypes_throwable",
+        "ItemsGetType",
+        "GetTxtItemTypesThrowable",
         "IsStackable",
-        "ITEM_GetItemData_eD2ItemFlag_IsEthereal"
+        "GetItemDataD2ItemFlagIsEthereal"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -5241,7 +5241,7 @@
       ]
     },
     {
-      "name": "ITEM_CanBeRepaired",
+      "name": "CanBeRepaired",
       "address": "0062e660",
       "lines": [
         {
@@ -5251,12 +5251,12 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_CanBeRepaired",
-        "ITEMS_CheckChargedSkillFullyCharged",
-        "ITEM_GetItemData_wType",
-        "ItemTypes_GetLine",
-        "ITEM_IsReplenishable",
-        "ITEM_CheckIfItemHasDurability"
+        "CanBeRepaired",
+        "CheckChargedSkillFullyCharged",
+        "GetItemDataType",
+        "GetLine",
+        "sIsReplenishable",
+        "CheckIfItemHasDurability"
       ],
       "usedTypes": [
         "D2ItemTypesTxt",
@@ -5274,7 +5274,7 @@
       ]
     },
     {
-      "name": "ITEM_GetTxtItemTypes_shoots",
+      "name": "GetTxtItemTypesShoots",
       "address": "0062e6f0",
       "lines": [
         {
@@ -5284,8 +5284,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetTxtItemTypes_shoots",
-        "ITEM_GetItemData_wType"
+        "GetTxtItemTypesShoots",
+        "GetItemDataType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -5301,7 +5301,7 @@
       ]
     },
     {
-      "name": "ITEM_GetTxtItemTypes_quiver",
+      "name": "GetTxtItemTypesQuiver",
       "address": "0062e740",
       "lines": [
         {
@@ -5311,8 +5311,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetTxtItemTypes_quiver",
-        "ITEM_GetItemData_wType"
+        "GetTxtItemTypesQuiver",
+        "GetItemDataType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -5328,7 +5328,7 @@
       ]
     },
     {
-      "name": "ITEM_GetTxtItemTypes_autostack",
+      "name": "GetTxtItemTypesAutostack",
       "address": "0062e790",
       "lines": [
         {
@@ -5338,8 +5338,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetTxtItemTypes_autostack",
-        "ITEM_GetItemData_wType"
+        "GetTxtItemTypesAutostack",
+        "GetItemDataType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -5355,7 +5355,7 @@
       ]
     },
     {
-      "name": "ITEM_GetTxtItemTypes_reload",
+      "name": "GetTxtItemTypesReload",
       "address": "0062e7e0",
       "lines": [
         {
@@ -5365,8 +5365,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetTxtItemTypes_reload",
-        "ITEM_GetItemData_wType"
+        "GetTxtItemTypesReload",
+        "GetItemDataType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -5382,7 +5382,7 @@
       ]
     },
     {
-      "name": "ITEM_GetTxtItemTypes_reequip",
+      "name": "GetTxtItemTypesReequip",
       "address": "0062e830",
       "lines": [
         {
@@ -5392,8 +5392,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetTxtItemTypes_reequip",
-        "ITEM_GetItemData_wType"
+        "GetTxtItemTypesReequip",
+        "GetItemDataType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -5409,7 +5409,7 @@
       ]
     },
     {
-      "name": "ITEM_GetTxtItemTypes_storepage",
+      "name": "GetTxtItemTypesStorepage",
       "address": "0062e880",
       "lines": [
         {
@@ -5419,8 +5419,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetTxtItemTypes_storepage",
-        "ITEM_GetItemData_wType"
+        "GetTxtItemTypesStorepage",
+        "GetItemDataType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -5436,7 +5436,7 @@
       ]
     },
     {
-      "name": "ITEM_GetTxtItemTypes_varinvgfx",
+      "name": "GetTxtItemTypesVarinvgfx",
       "address": "0062e8d0",
       "lines": [
         {
@@ -5446,8 +5446,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetTxtItemTypes_varinvgfx",
-        "ITEM_GetItemData_wType"
+        "GetTxtItemTypesVarinvgfx",
+        "GetItemDataType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -5463,7 +5463,7 @@
       ]
     },
     {
-      "name": "ITEM_GetTxtItemTypes_invgfx",
+      "name": "GetTxtItemTypesInvgfx",
       "address": "0062e920",
       "lines": [
         {
@@ -5473,8 +5473,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetTxtItemTypes_invgfx",
-        "ITEM_GetItemData_wType"
+        "GetTxtItemTypesInvgfx",
+        "GetItemDataType"
       ],
       "usedTypes": [
         "D2ItemTypesTxt",
@@ -5496,7 +5496,7 @@
       ]
     },
     {
-      "name": "ITEM_GetTxtItemTypes_rare",
+      "name": "GetTxtItemTypesRare",
       "address": "0062e990",
       "lines": [
         {
@@ -5506,8 +5506,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetTxtItemTypes_rare",
-        "ITEM_GetItemData_wType"
+        "GetTxtItemTypesRare",
+        "GetItemDataType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -5523,7 +5523,7 @@
       ]
     },
     {
-      "name": "ITEM_GetTxtItemTypes_magic",
+      "name": "GetTxtItemTypesMagic",
       "address": "0062e9e0",
       "lines": [
         {
@@ -5533,8 +5533,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetTxtItemTypes_magic",
-        "ITEM_GetItemData_wType"
+        "GetTxtItemTypesMagic",
+        "GetItemDataType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -5550,7 +5550,7 @@
       ]
     },
     {
-      "name": "ITEM_GetTxtItemTypes_normal",
+      "name": "GetTxtItemTypesNormal",
       "address": "0062ea30",
       "lines": [
         {
@@ -5560,8 +5560,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetTxtItemTypes_normal",
-        "ITEM_GetItemData_wType"
+        "GetTxtItemTypesNormal",
+        "GetItemDataType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -5577,7 +5577,7 @@
       ]
     },
     {
-      "name": "ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2",
+      "name": "GetTxtItemTypesBodyLoc1andBodyLoc2",
       "address": "0062ea80",
       "lines": [
         {
@@ -5587,8 +5587,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2",
-        "ITEM_GetItemData_wType"
+        "GetTxtItemTypesBodyLoc1andBodyLoc2",
+        "GetItemDataType"
       ],
       "usedTypes": [
         "D2ItemTypesTxt",
@@ -5613,7 +5613,7 @@
       ]
     },
     {
-      "name": "ITEM_CheckEquipRequirements",
+      "name": "CheckEquipRequirements",
       "address": "0062eaf0",
       "lines": [
         {
@@ -5623,17 +5623,17 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_CheckEquipRequirements",
-        "TXT_Items_GetLine",
-        "STATLIST_UnitGetStatValueUnchecked",
+        "CheckEquipRequirements",
+        "ItemsGetLine",
+        "UnitGetStatValueUnchecked",
         "D2ApplyPercent",
-        "STATSEX_GetCurrentStat",
-        "SEVER_ITEM_GetOwner",
-        "ITEMS_SumSocketedItemStats",
-        "ITEM_CalcRequiredLevel",
-        "ITEM_GetItemData_wType",
-        "TXT_ItemTypes_GetClass",
-        "ValidateClassId"
+        "StatsGetCurrentStat",
+        "SeverItemGetOwner",
+        "sSumSocketedItemStats",
+        "CalcRequiredLevel",
+        "GetItemDataType",
+        "ItemTypesGetClass",
+        "CheckClassId"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -5674,7 +5674,7 @@
       ]
     },
     {
-      "name": "ITEMS_CheckBodyLocationFit",
+      "name": "CheckBodyLocationFit",
       "address": "0062ed50",
       "lines": [
         {
@@ -5684,8 +5684,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_CheckBodyLocationFit",
-        "ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2"
+        "CheckBodyLocationFit",
+        "GetTxtItemTypesBodyLoc1andBodyLoc2"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -5705,7 +5705,7 @@
       ]
     },
     {
-      "name": "ITEMS_CalcStaffModsPriceModifier",
+      "name": "sCalcStaffModsPriceModifier",
       "address": "0062edd0",
       "lines": [
         {
@@ -5715,9 +5715,9 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_CalcStaffModsPriceModifier",
-        "ITEM_GetItemData_wType",
-        "STATLIST_GetItemStatBonusValues"
+        "sCalcStaffModsPriceModifier",
+        "GetItemDataType",
+        "GetItemStatBonusValues"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -5751,7 +5751,7 @@
       ]
     },
     {
-      "name": "ITEMS_CalcTransactionCost",
+      "name": "CalcTransactionCost",
       "address": "0062efb0",
       "lines": [
         {
@@ -5761,48 +5761,48 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_CalcTransactionCost",
-        "STATSEX_GetCurrentStat",
-        "ITEM_CanBeRepaired",
-        "TXT_Items_GetLine",
-        "ITEM_GetItemData_wItemVersion",
-        "IITEM_GetItemsTxt_dwNormCode",
-        "TXT_Items_ConvertItemCodeToItemClassId",
-        "ITEMS_CalculateGamblePrice",
+        "CalcTransactionCost",
+        "StatsGetCurrentStat",
+        "CanBeRepaired",
+        "ItemsGetLine",
+        "GetItemDataItemVersion",
+        "IItemGetItemsTxtNormCode",
+        "ItemsConvertItemCodeToItemClassId",
+        "sCalcGamblePrice",
         "D2ApplyPercent",
-        "ITEM_GetItemData_eD2ItemFlag",
-        "ITEMS_IsA",
-        "ITEM_GetTxtItemTypes_quiver",
+        "GetItemDataD2ItemFlag",
+        "ITEMSIsA",
+        "GetTxtItemTypesQuiver",
         "IsStackable",
-        "ITEM_GetMaxStack",
+        "GetMaxStack",
         "GetMagicSuffix",
-        "TXT_Books_GetLine",
-        "ITEM_GetItemData_nFileIndex",
-        "TXT_MonStats_GetLine",
-        "ITEM_GetItemData_nEarLevel",
-        "SERVER_GetUnitStat",
+        "BooksGetLine",
+        "GetItemDataFileIndex",
+        "MonStatsGetLine",
+        "GetItemDataEarLevel",
+        "GetUnitStat",
         "CheckItemFlag",
-        "ITEM_CheckItemData_ItemQualityIsMagicOrBetter",
+        "CheckItemDataItemQualityIsMagicOrBetter",
         "GetItemQuality",
-        "ITEMS_CalcStaffModsPriceModifier",
+        "sCalcStaffModsPriceModifier",
         "GetAutoMagic",
-        "TXT_magicaffixes_GetLine",
+        "MagicaffixesGetLine",
         "GetSetItemsLine",
         "GetMagicPrefix",
-        "INV_GetUniqueItemsTxtLine",
-        "ITEMS_AddInventoryValueToTotal",
-        "TXT_ItemTypes_CheckClass",
-        "ITEM_GetItemData_eD2ItemFlag_IsEthereal",
-        "ITEM_CheckIfItemHasDurability",
-        "STATLIST_GetMaxDurabilityFromUnit",
-        "ITEM_GetTxtItemTypes_throwable",
-        "TXT_npc_GetLine",
+        "InvGetUniqueItemsTxtLine",
+        "sAddInventoryValueToTotal",
+        "ItemTypesCheckClass",
+        "GetItemDataD2ItemFlagIsEthereal",
+        "CheckIfItemHasDurability",
+        "GetMaxDurabilityFromUnit",
+        "GetTxtItemTypesThrowable",
+        "NpcGetLine",
         "GetQuestState",
-        "ITEMS_CalcChargedSkillPriceModifier",
+        "CalcChargedSkillPriceModifier",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ITEM_AddStatCostsToPrices"
+        "AddStatCostsToPrices"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -5850,7 +5850,7 @@
       ]
     },
     {
-      "name": "CalculateTransactionCost_Thunk",
+      "name": "CalcTransactionCostThunk",
       "address": "0062fdc0",
       "lines": [
         {
@@ -5860,8 +5860,8 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "CalculateTransactionCost_Thunk",
-        "ITEMS_CalcTransactionCost"
+        "CalcTransactionCostThunk",
+        "CalcTransactionCost"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -5897,7 +5897,7 @@
       ]
     },
     {
-      "name": "ITEMS_GetRequiredBodyType",
+      "name": "GetRequiredBodyType",
       "address": "0062fdf0",
       "lines": [
         {
@@ -5907,9 +5907,9 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_GetRequiredBodyType",
-        "ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2",
-        "ITEM_GetItemData_wType"
+        "GetRequiredBodyType",
+        "GetTxtItemTypesBodyLoc1andBodyLoc2",
+        "GetItemDataType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -5925,7 +5925,7 @@
       ]
     },
     {
-      "name": "ITEMS_CalculateRepairAllCost",
+      "name": "CalcRepairAllCost",
       "address": "0062fe60",
       "lines": [
         {
@@ -5935,16 +5935,16 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEMS_CalculateRepairAllCost",
-        "INVENTORY_GetItemByGridOffset",
-        "ITEM_CanBeRepaired",
-        "ITEM_CheckIfItemHasDurability",
-        "STATLIST_GetMaxDurabilityFromUnit",
-        "STATSEX_GetCurrentStat",
-        "ITEM_IsReplenishable",
-        "ITEM_GetMaxStack",
-        "ITEMS_CheckChargedSkillFullyCharged",
-        "ITEMS_CalcTransactionCost"
+        "CalcRepairAllCost",
+        "GetItemByGridOffset",
+        "CanBeRepaired",
+        "CheckIfItemHasDurability",
+        "GetMaxDurabilityFromUnit",
+        "StatsGetCurrentStat",
+        "sIsReplenishable",
+        "GetMaxStack",
+        "CheckChargedSkillFullyCharged",
+        "CalcTransactionCost"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -5984,7 +5984,7 @@
       ]
     },
     {
-      "name": "ITEM_IsActiveCharm",
+      "name": "IsActiveCharm",
       "address": "0062ff70",
       "lines": [
         {
@@ -5994,9 +5994,9 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_IsActiveCharm",
-        "ITEMS_IsA",
-        "ITEM_CheckEquipRequirements"
+        "IsActiveCharm",
+        "ITEMSIsA",
+        "CheckEquipRequirements"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -6034,30 +6034,30 @@
         "GetYPos",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "IITEM_GetItemsTxt_dwNormCode",
-        "ITEM_GetItemsTxt_szCode",
-        "ITEMS_CountContainerItems",
-        "ITEM_GetTxtItemTypes_varinvgfx",
-        "TXT_MagicAffixes_GetTableInfo",
-        "ITEMS_IsA",
-        "ITEM_GetItemData_eD2ItemFlag",
+        "IItemGetItemsTxtNormCode",
+        "GetItemsTxtCode",
+        "sCountContainerItems",
+        "GetTxtItemTypesVarinvgfx",
+        "MagicAffixesGetTableInfo",
+        "ITEMSIsA",
+        "GetItemDataD2ItemFlag",
         "GetMagicSuffix",
-        "ITEM_GetItemData_nFileIndex",
+        "GetItemDataFileIndex",
         "GetMagicPrefix",
         "GetRarePrefix",
         "GetRareSuffix",
-        "CalculateRunewordByItem",
-        "ITEM_GetItemData_0x1Cand0x20",
-        "STATSEX_GetCurrentStat",
-        "SERVER_GetUnitStat",
-        "ITEMS_WriteClampedValueToBitBuffer",
+        "CalcRunewordByItem",
+        "GetItemData0x1Cand0x20",
+        "StatsGetCurrentStat",
+        "GetUnitStat",
+        "WriteClampedValueToBitBuffer",
         "IsStackable",
         "GetStatList",
         "GetStatListByStateOrFlagsIfNotExists",
         "memset",
         "CopyStatsToBuffer",
-        "TXT_ItemStatCost_GetLine",
-        "STATLIST_GetBaseStatValue"
+        "ItemStatCostGetLine",
+        "GetBaseStatValue"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -6111,12 +6111,12 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "SerializeItemToBitBuffer",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "WriteValueToBitBuffer",
         "SerializeComplexItem",
         "SerializeSimpleItem",
-        "INVENTORY_GetFirstItem",
-        "INVENTORY_GetNextItem",
+        "GetFirstItem",
+        "GetNextItem",
         "GetCarriedItem",
         "BitBufferEndCurrentByte",
         "GetNextPositon",
@@ -6209,7 +6209,7 @@
       ]
     },
     {
-      "name": "ReturnFalse_Unref_00648390",
+      "name": "Unknown2",
       "address": "00648390",
       "lines": [
         {
@@ -6219,7 +6219,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ReturnFalse_Unref_00648390"
+        "Unknown2"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -6237,7 +6237,7 @@
       ]
     },
     {
-      "name": "ReturnFalse_Unref_00654e70",
+      "name": "Unknown3",
       "address": "00654e70",
       "lines": [
         {
@@ -6247,7 +6247,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ReturnFalse_Unref_00654e70"
+        "Unknown3"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -6265,7 +6265,7 @@
       ]
     },
     {
-      "name": "ReturnFalse_Unref_0066a230",
+      "name": "Unknown4",
       "address": "0066a230",
       "lines": [
         {
@@ -6275,7 +6275,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ReturnFalse_Unref_0066a230"
+        "Unknown4"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -6293,7 +6293,7 @@
       ]
     },
     {
-      "name": "ReturnFalse_Unref_0066a240",
+      "name": "Unknown5",
       "address": "0066a240",
       "lines": [
         {
@@ -6303,7 +6303,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ReturnFalse_Unref_0066a240"
+        "Unknown5"
       ],
       "usedTypes": [
         "D2UnitStrc"

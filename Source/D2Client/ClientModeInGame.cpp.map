@@ -15,7 +15,7 @@
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
         "AppModeClientInit",
-        "IGNORELIST_Initialize",
+        "Init7",
         "ServerInit_nullsub"
       ],
       "usedTypes": [

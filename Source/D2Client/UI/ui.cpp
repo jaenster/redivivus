@@ -3174,11 +3174,11 @@ int32_t __fastcall UI_GetMonsterHpBarValue(D2UnitStrc * pUnit) {
       if (!bInteractable && nPetHpPercent > 0) {
         nBarValue = min(max((nPetHpPercent << 7) / 100, 2), 0x80);
       } else {
-        const int32_t nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
+        const int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
         if (!nMaxHp) {
           nBarValue = 0x80;
         } else {
-          const int32_t nHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+          const int32_t nHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
           nBarValue = min(max((nHp << 7) / nMaxHp, 2), 0x80);
         }
       }
@@ -3241,7 +3241,7 @@ static void UI_BuildUberBossImmunityString(D2UnitStrc * pUnit) {
     uint16_t* pImmunityTblEntry = &gaUberBossImmunities[0].nStringId;
     do {
       uint16_t wszLine[256];
-      nResist = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, ((D2UberBossImmunityStrc*)(pImmunityTblEntry - 2))->nStat, 0);
+      nResist = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, ((D2UberBossImmunityStrc*)(pImmunityTblEntry - 2))->nStat, 0);
       if (nResist >= 100) {
         for (nResist = 0; nResist < 0x100; nResist++) {
           wszLine[nResist] = L'\0';
@@ -3311,21 +3311,21 @@ void __fastcall UI_FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszT
     }
 
     // The class id read behind the original null test.
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pUnit ? -1 : UnitGetClass(pUnit));
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pUnit ? -1 : UnitGetClass(pUnit));
     if (pItemTxt->bQuest && pItemTxt->dwCode != 0x2067656c) {
       nColor = 4;
     }
 
     uint32_t dwCode = pItemTxt->dwCode;
-    if (dwCode == 0x20686563 || dwCode == 0x20746562 || dwCode == 0x20736574 || dwCode == 0x20646566 || dwCode == 0x20616f74 || dwCode == 0x206e6864 || dwCode == 0x20796562 || dwCode == 0x2072626d || dwCode == 0x20316b70 || dwCode == 0x20326b70 || dwCode == 0x20336b70 || D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Rune)) {
+    if (dwCode == 0x20686563 || dwCode == 0x20746562 || dwCode == 0x20736574 || dwCode == 0x20646566 || dwCode == 0x20616f74 || dwCode == 0x206e6864 || dwCode == 0x20796562 || dwCode == 0x2072626d || dwCode == 0x20316b70 || dwCode == 0x20326b70 || dwCode == 0x20336b70 || D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Rune)) {
       nColor = 8;
     }
 
     UiWideChar aName[0x80] = {0};
     uint16_t* wszName = &aName[0].wChar;
-    if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit) == ITEMTYPE_Gold) {
+    if (D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_Gold) {
       char szGold[12];
-      int nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
+      int nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
       UiWideChar aGold[10];
       uint16_t* wszGold = &aGold[0].wChar;
       wsprintfA(szGold, "%i", nGold);
@@ -3635,10 +3635,10 @@ void __stdcall DRAW_UI_DeathMessage() {
       if (ClientModeInGame::CLIENTMODE_IsHardcoreCharacter()) {
         D2Lang::Unicode::UNISYS::strcpy(wszDeathMessage, D2Lang::StrTable::strtable::GetLocaleString(0x13e8));
       } else {
-        if (!D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_goldlost, 0)) {
+        if (!D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldlost, 0)) {
           goto difficulty_message;
         }
-        D2Lang::Unicode::UNISYS::sprintf(0x100, wszDeathMessage, D2Lang::StrTable::strtable::GetLocaleString(0x13e6), D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_goldlost, 0));
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszDeathMessage, D2Lang::StrTable::strtable::GetLocaleString(0x13e6), D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldlost, 0));
       }
       nY += 0x30;
       D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
@@ -3732,7 +3732,7 @@ void __stdcall UI_DrawPlayerStateOverlays() {
     }
 
     pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_Net();
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
     if (!(pRoom && gnLastPacketTickTimestamp)) {
       return;
     }
@@ -3748,15 +3748,15 @@ void __stdcall UI_DrawPlayerStateOverlays() {
     for (i = 0; i < D2Common::ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x04Size; i++) {
       BOOL nActiveState;
       eState = (eD2States)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x04[i].nStateId;
-      nActiveState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pPlayerUnit_lcl, eState);
+      nActiveState = D2Common::DATATBLS::ItemStats::StatsGetState(pPlayerUnit_lcl, eState);
       if (nActiveState) {
         pStatList = D2Common::Stats::StatsEx::GetStatsByState(pPlayerUnit_lcl, eState);
         if (pStatList) {
-          pStateTxt = D2Common::DATATBLS::DataTbls::TXT_States_GetLine(eState);
+          pStateTxt = D2Common::DATATBLS::DataTbls::StatesGetLine(eState);
           if (pStateTxt && pStateTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4] && pStateTxt->pgsvoverlay > 0 && (int)pStateTxt->pgsvoverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
             nStatId = pStateTxt->stat;
             if (nStatId >= 0 && (int)nStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-              nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayerUnit_lcl, (int)nStatId, 0);
+              nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayerUnit_lcl, (int)nStatId, 0);
               if (nStatValue >= 0x1 && nStatValue <= 0x3) {
                 Engine::Gfx::GFX_DrawOverlayOnUnit(pPlayerUnit_lcl, pStateTxt->pgsvoverlay - 1 + nStatValue, nScreenX, nScreenY);
                 nScreenX -= gnStateOverlayXSpacing;
@@ -4219,7 +4219,7 @@ void __stdcall UI_FreeAllPanelAssets() {
 // 1.14d mac: 000f70d8
 uint16_t * __fastcall CLIENT_GetLevelNameByLevelId(eD2LevelId eLevel) {
     uint16_t* pwszName;
-    D2LevelsTxt* pLevelLine = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel);
+    D2LevelsTxt* pLevelLine = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eLevel);
     if (pLevelLine) {
       if (eLevel == LEVEL_DenOfEvil) {
         uint32_t bQuestAvailable;
@@ -4313,9 +4313,9 @@ int __stdcall UI_GoldDialogScrollCallback() {
     uint32_t uGoldAmount = gnGoldDialogTransactionMode;
     uint16_t nLayer = 0;
     if (gnGoldDialogTransactionType == 4) {
-      uMaxGoldAvailable = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_goldbank, nLayer);
+      uMaxGoldAvailable = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_goldbank, nLayer);
     } else {
-      uMaxGoldAvailable = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, nLayer);
+      uMaxGoldAvailable = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, nLayer);
     }
     if (nScrollDirection == 1) {
       uGoldAmount += uScrollDelta;
@@ -4404,7 +4404,7 @@ void __fastcall UI_ShowGoldTransactionDialog(int32_t nTransactionType) {
       return;
     }
 
-    if (D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(UNIT::Player::GetPlayerUnit_UI()->pInventory)) {
+    if (D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(UNIT::Player::GetPlayerUnit_UI()->pInventory)) {
       UI_CloseCurrentDialog();
       return;
     }
@@ -4423,27 +4423,27 @@ void __fastcall UI_ShowGoldTransactionDialog(int32_t nTransactionType) {
       case 0:
         UI_SetGoldStashMode();
         wPromptLocaleId = 0xfc1;
-        pnCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
+        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
         break;
       case 1:
         wPromptLocaleId = 0xfc1;
         Inv::INV_StashOpenedWithGold(1);
-        pnCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
+        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
         break;
       case 2:
         wPromptLocaleId = 0xfce;
         Inv::INV_StashOpenedWithGold(2);
-        pnCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
+        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
         break;
       case 3:
         wPromptLocaleId = 0xfd1;
         Inv::INV_StashOpenedWithGold(3);
-        pnCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
+        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
         break;
       case 4:
         wPromptLocaleId = 0xfd2;
         Inv::INV_StashOpenedWithGold(4);
-        pnCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_goldbank, 0);
+        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_goldbank, 0);
         break;
       default:
         UI_CloseCurrentDialog();
@@ -4457,8 +4457,8 @@ void __fastcall UI_ShowGoldTransactionDialog(int32_t nTransactionType) {
     Fog::File::CONTAINER_InitializeBuffer(wszPromptText, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
     memset(wszPromptText, 0, 0x200);
     if (nTransactionType == 5) {
-        int nGoldBank = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_goldbank, 0);
-        nGoldBank += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
+        int nGoldBank = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_goldbank, 0);
+        nGoldBank += D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
         D2Lang::Unicode::UNISYS::sprintf(0x100, wszPromptText, D2Lang::StrTable::strtable::GetLocaleString(wPromptLocaleId), nGoldBank);
     } else {
         pwszPrompt = D2Lang::StrTable::strtable::GetLocaleString(wPromptLocaleId);
@@ -4725,7 +4725,7 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
       wszNameBuf[i] = 0;
     }
     if (!(Fog::BitBuffer::gadwBitMasks[1] & pMonStats->aFlagBytes[1]) && (Fog::BitBuffer::gadwBitMasks[7] & pMonStats->aFlagBytes[1]) && pMonStats->NameStr) {
-      pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(!pUnit ? -1 : UnitGetClass(pUnit));
+      pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(!pUnit ? -1 : UnitGetClass(pUnit));
       if (pMonStats2) {
         gnMercenaryHealthBarScreenY -= pMonStats2->pixHeight;
       }
@@ -4734,7 +4734,7 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
       D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, UNIT::CUnit::GetName(pUnit));
       D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
       if (pUnit && pUnit->eAnimMode.ePlayerMode == Kick) {
-        if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
+        if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
           return;
         }
         bDead = 1;
@@ -4773,11 +4773,11 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
         const int nX = ((anViewportBounds[2] + anViewportBounds[0]) >> 1) - (D2Win::Src::D2WinFont::DrawText0(wszNameBuf) >> 1);
         D2Win::Src::D2WinFont::SetTooltipAttributesWithCustomField(wszNameBuf, nX, 0x20, nNameColor, 0, nHpBarValue);
         if (!bDead) {
-          D2MonStatsTxt* pMonStatsLine = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(!pUnit ? -1 : UnitGetClass(pUnit));
+          D2MonStatsTxt* pMonStatsLine = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(!pUnit ? -1 : UnitGetClass(pUnit));
           uint16_t wMonTypeStrId = 0;
           if (D2Common::Monsters::MONSTERS::IsDemon(pUnit)) {
             wMonTypeStrId = 0x275e;
-          } else if (D2Common::Monsters::MONSTERS::MONSTER_IsMonsterUndead(pUnit)) {
+          } else if (D2Common::Monsters::MONSTERS::IsMonsterUndead(pUnit)) {
             wMonTypeStrId = 0x275d;
           }
           if (!UI_GetUniqueMonsterName(pUnit, wMonTypeStrId)) {
@@ -4803,7 +4803,7 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
       gnMonsterHealthBarValue[0] = 0;
       int nInteractGuid;
       if (!npcmenu::GetInteractedUnitGuid(&nInteractGuid) && !Text::TEXT_IsScrollingTextActive()) {
-        pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(!pUnit ? -1 : UnitGetClass(pUnit));
+        pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(!pUnit ? -1 : UnitGetClass(pUnit));
         if (pMonStats2) {
           gnMercenaryHealthBarScreenY -= pMonStats2->pixHeight;
         }
@@ -4895,7 +4895,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
 
           UI_ShowMonsterNameBar(pUnit, 0);
         } else {
-          D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
+          D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
           if (pMonStats) {
             D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(pMonStats->NameStr));
             UI_ShowMonsterNameBar(pUnit, 0);
@@ -4926,7 +4926,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
         uint16_t* pwszName = UNIT::CUnit::GetName(pUnit);
         int nObjectClassId = UnitGetClass(pUnit);
         int nNameOffset = D2Common::Units::GetNameOffsetFromObject(pUnit);
-        uint8_t nSubClass = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine((uint16_t)nObjectClassId)->SubClass;
+        uint8_t nSubClass = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine((uint16_t)nObjectClassId)->SubClass;
         if (nSubClass & 4) {
           uint16_t wszPortalOwner[0x80];
           Fog::File::CONTAINER_InitializeBuffer(wszPortalOwner, 2, 0x80, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
@@ -4953,12 +4953,12 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
         }
         if (nSubClass & 0x40) {
           uint16_t* pwszObjectName = UNIT::CUnit::GetName(pUnit);
-          D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+          D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
           if (!pRoom) {
             return;
           }
 
-          D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
+          D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
           D2Lang::Unicode::UNISYS::strcpy(wszLine, pwszObjectName);
           D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
           D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
@@ -4971,15 +4971,15 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
         return;
       }
       case UNIT_WARP: {
-        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
         int nWarpClassId = UnitGetClass(pUnit);
         eD2LevelId eDestLevel = D2Common::DUNGEON::Dungeon::GetWarpDestinationLevel(pRoom, nWarpClassId);
-        D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eDestLevel);
+        D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eDestLevel);
         if (!pLevelsTxt) {
           return;
         }
 
-        D2LvlWarpTxt* pLvlWarpTxt = D2Common::DUNGEON::Dungeon::DUNGEON_GetLvlWarpTxtForWarpUnit(pRoom, pUnit);
+        D2LvlWarpTxt* pLvlWarpTxt = D2Common::DUNGEON::Dungeon::GetLvlWarpTxtForWarpUnit(pRoom, pUnit);
         if (!pLvlWarpTxt) {
           return;
         }
@@ -5075,7 +5075,7 @@ void __stdcall DRAW_Overlay_EnteringAreaX() {
         gnAreaNameOverlay.dwDurationMs = 0;
       }
 
-      eRoomLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      eRoomLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       if (eRoomLevel != gnAreaNameCurrentLevelId) {
         Hireables::InitializeHealthBarColors(1);
         if (DC6_EnteredAreaName) {
@@ -5101,7 +5101,7 @@ void __stdcall DRAW_Overlay_EnteringAreaX() {
           return;
         }
       } else {
-        pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eRoomLevel);
+        pLevelTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eRoomLevel);
         if ((int)eRoomLevel >= 0x6d) {
           memcpy(szActDir, "EXPANSION", 10);
         } else {

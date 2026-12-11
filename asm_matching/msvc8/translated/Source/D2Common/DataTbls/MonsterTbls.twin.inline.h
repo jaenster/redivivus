@@ -15,7 +15,7 @@
 
 namespace D2Common { namespace DATATBLS { namespace MonsterTbls {
 
-// TXT_MonStats_GetMonStats2 as the game inlines it: the MonStats2 record of a MonStats line.
+// MonStatsGetMonStats2 as the game inlines it: the MonStats2 record of a MonStats line.
 static D2_FORCEINLINE D2MonStats2Txt * TXT_MonStats_GetMonStats2Inline(int32_t nClassId) {
     if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       const int32_t nMonStats2Id = ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;

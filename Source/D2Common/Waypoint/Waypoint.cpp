@@ -158,7 +158,7 @@ BOOL __stdcall FindLevelIdByWaypointId(uint16_t nWaypointId, eD2LevelId * pLevel
 
       do {
         D2LevelsTxt* pLevelsTxt;
-        pLevelsTxt = DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel);
+        pLevelsTxt = DATATBLS::LvlTbls::LevelsGetLine(eLevel);
         if (pLevelsTxt->Waypoint == nWaypointId) {
           *pLevelId = eLevel;
           return 1;
@@ -176,7 +176,7 @@ BOOL __stdcall FindWaypointIdByLevelId(eD2LevelId eLevel, int16_t * pWaypointId)
     *pWaypointId = 0xff;
     if ((int)eLevel < ITEMS::Items::sgptDataTable->nTxtLevelsSize) {
       D2LevelsTxt* pLevelsTxt;
-      pLevelsTxt = DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel);
+      pLevelsTxt = DATATBLS::LvlTbls::LevelsGetLine(eLevel);
       if (pLevelsTxt) {
         *pWaypointId = pLevelsTxt->Waypoint;
         if (*pWaypointId != 0xff) {
@@ -238,7 +238,7 @@ D2WaypointStrc * __stdcall Alloc(D2PoolManagerStrc * pMemory) {
 // TRUE when the waypoint history already carries signature 0x102. Otherwise it requires 0 or 0x101 (halt, Waypoint.cpp line 275, pHistory[0] == 0 OR pHistory[0] == 0x101), then stores 0x102 and returns FALSE.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 00193d4c
-BOOL __fastcall WAYPOINT_UpgradeSignature(D2WaypointStrc * pWaypoint) {
+BOOL __fastcall UpgradeSignature(D2WaypointStrc * pWaypoint) {
     uint16_t wSignature = pWaypoint->nSignature;
     if (wSignature != 0x102) {
       if (wSignature && wSignature != 0x101) {

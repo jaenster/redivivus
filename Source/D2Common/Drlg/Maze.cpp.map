@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Drlg/Maze.cpp",
   "functions": [
     {
-      "name": "DRLGMAZE_IsPresetSingleFile",
+      "name": "IsPresetSingleFile",
       "address": "00670810",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::Drlg",
       "calledFunctions": [
-        "DRLGMAZE_IsPresetSingleFile",
+        "IsPresetSingleFile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_PlaceRoomAdjacent",
+      "name": "PlaceRoomAdjacent",
       "address": "00670880",
       "lines": [
         {
@@ -42,9 +42,9 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_PlaceRoomAdjacent",
-        "DRLGROOM_IsRoomClearOfOthers",
-        "DRLGROOM_CoordsWithinDistance"
+        "PlaceRoomAdjacent",
+        "IsRoomClearOfOthers",
+        "CoordsWithinDistance"
       ],
       "usedTypes": [
         "D2DrlgCoordsStrc",
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_SetRoomPresetDirect",
+      "name": "sSetRoomPresetDirect",
       "address": "00670970",
       "lines": [
         {
@@ -78,7 +78,7 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_SetRoomPresetDirect"
+        "sSetRoomPresetDirect"
       ],
       "usedTypes": [
         "D2RoomExStrc",
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_PickRoomPreset",
+      "name": "sPickRoomPreset",
       "address": "006709b0",
       "lines": [
         {
@@ -115,11 +115,11 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_PickRoomPreset",
+        "sPickRoomPreset",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGMAZE_IsPresetSingleFile"
+        "IsPresetSingleFile"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_FindAndReplacePreset",
+      "name": "sFindAndReplacePreset",
       "address": "00670c10",
       "lines": [
         {
@@ -151,7 +151,7 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_FindAndReplacePreset"
+        "sFindAndReplacePreset"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -182,7 +182,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_PickRoomPresets",
+      "name": "PickRoomPresets",
       "address": "00670c70",
       "lines": [
         {
@@ -192,11 +192,11 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_PickRoomPresets",
-        "DRLGCOORDS_IsWithinDistance",
+        "PickRoomPresets",
+        "IsWithinDistance",
         "GetDirectionFromCoordinates",
-        "DRLGROOMEX_AllocNodesForBothRoomEx",
-        "DRLGMAZE_PickRoomPreset"
+        "AllocNodesForBothRoomEx",
+        "sPickRoomPreset"
       ],
       "usedTypes": [
         "D2DrlgOrthStrc",
@@ -214,7 +214,7 @@
       ]
     },
     {
-      "name": "AllocateRoomEx",
+      "name": "sAllocRoomEx",
       "address": "00670d70",
       "lines": [
         {
@@ -224,12 +224,12 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "AllocateRoomEx",
-        "DRLGROOMEX_AllocRoomEx",
-        "DRLGMAZE_PlaceRoomAdjacent",
-        "DRLGROOMEX_FreeDrlgRoomEx",
-        "DRLGROOMEX_AllocNodesForBothRoomEx",
-        "DRLGMAZE_PickRoomPresets",
+        "sAllocRoomEx",
+        "AllocRoomEx",
+        "PlaceRoomAdjacent",
+        "FreeDrlgRoomEx2",
+        "AllocNodesForBothRoomEx",
+        "PickRoomPresets",
         "AddRoomExToLevel"
       ],
       "usedTypes": [
@@ -254,7 +254,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_AllocRoomExAndPickPreset",
+      "name": "sAllocRoomExAndPickPreset",
       "address": "00670de0",
       "lines": [
         {
@@ -264,13 +264,13 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_AllocRoomExAndPickPreset",
-        "DRLGROOMEX_AllocRoomEx",
-        "DRLGMAZE_PlaceRoomAdjacent",
-        "DRLGROOMEX_FreeDrlgRoomEx",
-        "DRLGROOMEX_AllocNodesForBothRoomEx",
+        "sAllocRoomExAndPickPreset",
+        "AllocRoomEx",
+        "PlaceRoomAdjacent",
+        "FreeDrlgRoomEx2",
+        "AllocNodesForBothRoomEx",
         "AddRoomExToLevel",
-        "DRLGMAZE_PickRoomPreset"
+        "sPickRoomPreset"
       ],
       "usedTypes": [
         "D2LvlMazeTxt",
@@ -304,7 +304,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_AllocRoomAndPickPreset",
+      "name": "sAllocRoomAndPickPreset",
       "address": "00670e70",
       "lines": [
         {
@@ -314,9 +314,9 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_AllocRoomAndPickPreset",
-        "AllocateRoomEx",
-        "DRLGMAZE_PickRoomPreset"
+        "sAllocRoomAndPickPreset",
+        "sAllocRoomEx",
+        "sPickRoomPreset"
       ],
       "usedTypes": [
         "D2RoomExStrc",
@@ -339,7 +339,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_AddSpecialPreset",
+      "name": "sAddSpecialPreset",
       "address": "00670eb0",
       "lines": [
         {
@@ -349,13 +349,13 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_AddSpecialPreset",
-        "DRLGROOMEX_AllocRoomEx",
-        "DRLGMAZE_PlaceRoomAdjacent",
-        "DRLGROOMEX_FreeDrlgRoomEx",
-        "DRLGROOMEX_AllocNodesForBothRoomEx",
+        "sAddSpecialPreset",
+        "AllocRoomEx",
+        "PlaceRoomAdjacent",
+        "FreeDrlgRoomEx2",
+        "AllocNodesForBothRoomEx",
         "AddRoomExToLevel",
-        "DRLGMAZE_PickRoomPreset"
+        "sPickRoomPreset"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -384,7 +384,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_BuildRoomGrid",
+      "name": "sBuildRoomGrid",
       "address": "00670f60",
       "lines": [
         {
@@ -394,14 +394,14 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_BuildRoomGrid",
-        "DRLGROOMEX_AllocRoomEx",
-        "DRLGMAZE_PlaceRoomAdjacent",
-        "DRLGROOMEX_FreeDrlgRoomEx",
-        "DRLGROOMEX_AllocNodesForBothRoomEx",
-        "DRLGMAZE_PickRoomPresets",
+        "sBuildRoomGrid",
+        "AllocRoomEx",
+        "PlaceRoomAdjacent",
+        "FreeDrlgRoomEx2",
+        "AllocNodesForBothRoomEx",
+        "PickRoomPresets",
         "AddRoomExToLevel",
-        "DRLGMAZE_PickRoomPreset"
+        "sPickRoomPreset"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -462,13 +462,13 @@
       "calledFunctions": [
         "ActualLevelGeneration",
         "GetRandomRoomExFromLevel",
-        "DRLGROOMEX_AllocRoomEx",
-        "DRLGMAZE_PlaceRoomAdjacent",
-        "DRLGROOMEX_FreeDrlgRoomEx",
-        "DRLGROOMEX_AllocNodesForBothRoomEx",
-        "DRLGMAZE_PickRoomPresets",
+        "AllocRoomEx",
+        "PlaceRoomAdjacent",
+        "FreeDrlgRoomEx2",
+        "AllocNodesForBothRoomEx",
+        "PickRoomPresets",
         "AddRoomExToLevel",
-        "DRLGMAZE_PickRoomPreset"
+        "sPickRoomPreset"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -486,7 +486,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_ExpandRoomsWithPresets",
+      "name": "sExpandRoomsWithPresets",
       "address": "00671320",
       "lines": [
         {
@@ -496,12 +496,12 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_ExpandRoomsWithPresets",
+        "sExpandRoomsWithPresets",
         "AllocServerMemory",
-        "DRLGROOMEX_AllocRoomEx",
-        "DRLGMAZE_PlaceRoomAdjacent",
-        "DRLGROOMEX_FreeDrlgRoomEx",
-        "DRLGROOMEX_AllocNodesForBothRoomEx",
+        "AllocRoomEx",
+        "PlaceRoomAdjacent",
+        "FreeDrlgRoomEx2",
+        "AllocNodesForBothRoomEx",
         "AddRoomExToLevel",
         "FreeServerMemory"
       ],
@@ -531,7 +531,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_PlaceAct5LavaPresets",
+      "name": "sPlaceAct5LavaPresets",
       "address": "00671430",
       "lines": [
         {
@@ -541,12 +541,12 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_PlaceAct5LavaPresets",
+        "sPlaceAct5LavaPresets",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGMAZE_AllocRoomExAndPickPreset",
-        "DRLGMAZE_ExpandRoomsWithPresets"
+        "sAllocRoomExAndPickPreset",
+        "sExpandRoomsWithPresets"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -563,7 +563,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_ExpandCatacombsLevel",
+      "name": "ExpandCatacombsLevel",
       "address": "006714d0",
       "lines": [
         {
@@ -573,14 +573,14 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_ExpandCatacombsLevel",
-        "DRLGROOMEX_AllocRoomEx",
-        "DRLGMAZE_PlaceRoomAdjacent",
-        "DRLGROOMEX_FreeDrlgRoomEx",
-        "DRLGROOMEX_AllocNodesForBothRoomEx",
-        "DRLGMAZE_PickRoomPresets",
+        "ExpandCatacombsLevel",
+        "AllocRoomEx",
+        "PlaceRoomAdjacent",
+        "FreeDrlgRoomEx2",
+        "AllocNodesForBothRoomEx",
+        "PickRoomPresets",
         "AddRoomExToLevel",
-        "DRLGMAZE_PickRoomPreset"
+        "sPickRoomPreset"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -614,13 +614,13 @@
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
         "GenerateWolrdstoneAndTombs",
-        "DRLGROOMEX_AllocRoomEx",
-        "DRLGMAZE_PlaceRoomAdjacent",
-        "DRLGROOMEX_FreeDrlgRoomEx",
-        "DRLGROOMEX_AllocNodesForBothRoomEx",
-        "DRLGMAZE_PickRoomPresets",
+        "AllocRoomEx",
+        "PlaceRoomAdjacent",
+        "FreeDrlgRoomEx2",
+        "AllocNodesForBothRoomEx",
+        "PickRoomPresets",
         "AddRoomExToLevel",
-        "DRLGMAZE_PickRoomPreset"
+        "sPickRoomPreset"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -650,13 +650,13 @@
       "calledFunctions": [
         "RollArcaneTypePath",
         "memset",
-        "DRLGROOMEX_AllocRoomEx",
-        "DRLGMAZE_PlaceRoomAdjacent",
-        "DRLGROOMEX_FreeDrlgRoomEx",
-        "DRLGROOMEX_AllocNodesForBothRoomEx",
-        "DRLGMAZE_PickRoomPresets",
+        "AllocRoomEx",
+        "PlaceRoomAdjacent",
+        "FreeDrlgRoomEx2",
+        "AllocNodesForBothRoomEx",
+        "PickRoomPresets",
         "AddRoomExToLevel",
-        "DRLGMAZE_PickRoomPreset"
+        "sPickRoomPreset"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -675,7 +675,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_CanPlaceRoomInDirection",
+      "name": "sCanPlaceRoomInDirection",
       "address": "00672340",
       "lines": [
         {
@@ -685,13 +685,13 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_CanPlaceRoomInDirection",
-        "DRLGROOMEX_AllocRoomEx",
-        "DRLGMAZE_PlaceRoomAdjacent",
-        "DRLGROOMEX_FreeDrlgRoomEx",
-        "DRLGROOMEX_AllocNodesForBothRoomEx",
+        "sCanPlaceRoomInDirection",
+        "AllocRoomEx",
+        "PlaceRoomAdjacent",
+        "FreeDrlgRoomEx2",
+        "AllocNodesForBothRoomEx",
         "AddRoomExToLevel",
-        "DRLGMAZE_PickRoomPreset"
+        "sPickRoomPreset"
       ],
       "usedTypes": [
         "D2DrlgOrthStrc",
@@ -712,7 +712,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_FindTopMostRoom",
+      "name": "sFindTopMostRoom",
       "address": "006723e0",
       "lines": [
         {
@@ -722,8 +722,8 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_FindTopMostRoom",
-        "DRLGMAZE_CanPlaceRoomInDirection"
+        "sFindTopMostRoom",
+        "sCanPlaceRoomInDirection"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -738,7 +738,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_FindLeftMostRoom",
+      "name": "FindLeftMostRoom",
       "address": "00672420",
       "lines": [
         {
@@ -748,8 +748,8 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_FindLeftMostRoom",
-        "DRLGMAZE_CanPlaceRoomInDirection"
+        "FindLeftMostRoom",
+        "sCanPlaceRoomInDirection"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -764,7 +764,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_FindRightMostRoom",
+      "name": "FindRightMostRoom",
       "address": "00672460",
       "lines": [
         {
@@ -774,8 +774,8 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_FindRightMostRoom",
-        "DRLGMAZE_CanPlaceRoomInDirection"
+        "FindRightMostRoom",
+        "sCanPlaceRoomInDirection"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -790,7 +790,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_FindBottomMostRoom",
+      "name": "FindBottomMostRoom",
       "address": "006724a0",
       "lines": [
         {
@@ -800,8 +800,8 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_FindBottomMostRoom",
-        "DRLGMAZE_CanPlaceRoomInDirection"
+        "FindBottomMostRoom",
+        "sCanPlaceRoomInDirection"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -816,7 +816,7 @@
       ]
     },
     {
-      "name": "ReplaceRoom",
+      "name": "sReplaceRoom",
       "address": "006724e0",
       "lines": [
         {
@@ -826,8 +826,8 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "ReplaceRoom",
-        "DRLGMAZE_AddSpecialPreset"
+        "sReplaceRoom",
+        "sAddSpecialPreset"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -853,7 +853,7 @@
       ]
     },
     {
-      "name": "Caves",
+      "name": "sCaves",
       "address": "00672550",
       "lines": [
         {
@@ -863,8 +863,8 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "Caves",
-        "ReplaceRoom"
+        "sCaves",
+        "sReplaceRoom"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -881,7 +881,7 @@
       ]
     },
     {
-      "name": "Crypt",
+      "name": "sCrypt",
       "address": "00672610",
       "lines": [
         {
@@ -891,8 +891,8 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "Crypt",
-        "ReplaceRoom"
+        "sCrypt",
+        "sReplaceRoom"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -907,7 +907,7 @@
       ]
     },
     {
-      "name": "RollRooms",
+      "name": "sRollRooms",
       "address": "006726d0",
       "lines": [
         {
@@ -917,8 +917,8 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "RollRooms",
-        "ReplaceRoom"
+        "sRollRooms",
+        "sReplaceRoom"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -933,7 +933,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_ReplaceCatacombsRooms",
+      "name": "sReplaceCatacombsRooms",
       "address": "006727a0",
       "lines": [
         {
@@ -943,8 +943,8 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_ReplaceCatacombsRooms",
-        "ReplaceRoom"
+        "sReplaceCatacombsRooms",
+        "sReplaceRoom"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -960,7 +960,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_GenerateSewerLevel",
+      "name": "sGenerateSewerLevel",
       "address": "00672810",
       "lines": [
         {
@@ -970,18 +970,18 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_GenerateSewerLevel",
-        "DRLGMAZE_FindTopMostRoom",
-        "DRLGROOMEX_AllocRoomEx",
-        "DRLGMAZE_PlaceRoomAdjacent",
-        "DRLGROOMEX_FreeDrlgRoomEx",
-        "DRLGROOMEX_AllocNodesForBothRoomEx",
-        "DRLGMAZE_PickRoomPresets",
+        "sGenerateSewerLevel",
+        "sFindTopMostRoom",
+        "AllocRoomEx",
+        "PlaceRoomAdjacent",
+        "FreeDrlgRoomEx2",
+        "AllocNodesForBothRoomEx",
+        "PickRoomPresets",
         "AddRoomExToLevel",
-        "DRLGMAZE_PickRoomPreset",
-        "DRLGMAZE_AllocRoomExAndPickPreset",
-        "DRLGMAZE_FindRightMostRoom",
-        "ReplaceRoom"
+        "sPickRoomPreset",
+        "sAllocRoomExAndPickPreset",
+        "FindRightMostRoom",
+        "sReplaceRoom"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -999,7 +999,7 @@
       ]
     },
     {
-      "name": "ReplaceAreas",
+      "name": "sReplaceAreas",
       "address": "00672be0",
       "lines": [
         {
@@ -1009,11 +1009,11 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "ReplaceAreas",
+        "sReplaceAreas",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ReplaceRoom"
+        "sReplaceRoom"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -1032,7 +1032,7 @@
       ]
     },
     {
-      "name": "Lair",
+      "name": "sLair",
       "address": "00672dc0",
       "lines": [
         {
@@ -1042,8 +1042,8 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "Lair",
-        "ReplaceRoom"
+        "sLair",
+        "sReplaceRoom"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -1070,7 +1070,7 @@
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
         "PickSummonerLocation",
-        "ReplaceRoom"
+        "sReplaceRoom"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -1085,7 +1085,7 @@
       ]
     },
     {
-      "name": "DungeonRoll",
+      "name": "sDungeonRoll",
       "address": "00672ea0",
       "lines": [
         {
@@ -1095,8 +1095,8 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DungeonRoll",
-        "ReplaceRoom"
+        "sDungeonRoll",
+        "sReplaceRoom"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -1111,7 +1111,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_ReplaceSewerRooms",
+      "name": "sReplaceSewerRooms",
       "address": "00672f00",
       "lines": [
         {
@@ -1121,8 +1121,8 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_ReplaceSewerRooms",
-        "ReplaceRoom"
+        "sReplaceSewerRooms",
+        "sReplaceRoom"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -1138,7 +1138,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_ReplaceDuranceRooms",
+      "name": "sReplaceDuranceRooms",
       "address": "00672f60",
       "lines": [
         {
@@ -1149,8 +1149,8 @@
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
         "exit",
-        "DRLGMAZE_ReplaceDuranceRooms",
-        "ReplaceRoom"
+        "sReplaceDuranceRooms",
+        "sReplaceRoom"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -1165,7 +1165,7 @@
       ]
     },
     {
-      "name": "ReplaceRooms",
+      "name": "sReplaceRooms",
       "address": "00673000",
       "lines": [
         {
@@ -1175,8 +1175,8 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "ReplaceRooms",
-        "ReplaceRoom",
+        "sReplaceRooms",
+        "sReplaceRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1195,7 +1195,7 @@
       ]
     },
     {
-      "name": "PutRedNextLevelAreasInPlace",
+      "name": "sPutRedNextLevelAreasInPlace",
       "address": "006730b0",
       "lines": [
         {
@@ -1205,8 +1205,8 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "PutRedNextLevelAreasInPlace",
-        "ReplaceRoom"
+        "sPutRedNextLevelAreasInPlace",
+        "sReplaceRoom"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -1221,7 +1221,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_GenerateBarracksLayout",
+      "name": "GenerateBarracksLayout",
       "address": "00673120",
       "lines": [
         {
@@ -1231,11 +1231,11 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_GenerateBarracksLayout",
+        "GenerateBarracksLayout",
         "GetLevelAndAlloc",
-        "DRLGMAZE_AllocRoomExAndPickPreset",
+        "sAllocRoomExAndPickPreset",
         "AllocDrlgOrth",
-        "ReplaceRoom",
+        "sReplaceRoom",
         "GetMinAndMaxCoordinatesFromLevel"
       ],
       "usedTypes": [
@@ -1255,7 +1255,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_GenerateRiverOfFlames",
+      "name": "sGenerateRiverOfFlames",
       "address": "00673320",
       "lines": [
         {
@@ -1265,19 +1265,19 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_GenerateRiverOfFlames",
+        "sGenerateRiverOfFlames",
         "GetLevelAndAlloc",
-        "DRLGMAZE_FindBottomMostRoom",
-        "DRLGMAZE_AllocRoomExAndPickPreset",
-        "DRLGMAZE_FindTopMostRoom",
-        "DRLGROOMEX_AllocRoomEx",
-        "DRLGMAZE_PlaceRoomAdjacent",
-        "DRLGROOMEX_FreeDrlgRoomEx",
-        "DRLGROOMEX_AllocNodesForBothRoomEx",
+        "FindBottomMostRoom",
+        "sAllocRoomExAndPickPreset",
+        "sFindTopMostRoom",
+        "AllocRoomEx",
+        "PlaceRoomAdjacent",
+        "FreeDrlgRoomEx2",
+        "AllocNodesForBothRoomEx",
         "AddRoomExToLevel",
         "AllocDrlgOrth",
-        "ReplaceRoom",
-        "DRLGMAZE_ExpandRoomsWithPresets",
+        "sReplaceRoom",
+        "sExpandRoomsWithPresets",
         "GetMinAndMaxCoordinatesFromLevel"
       ],
       "usedTypes": [
@@ -1295,7 +1295,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_ReplaceIceCavesRooms",
+      "name": "sReplaceIceCavesRooms",
       "address": "00673530",
       "lines": [
         {
@@ -1305,8 +1305,8 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_ReplaceIceCavesRooms",
-        "ReplaceRoom"
+        "sReplaceIceCavesRooms",
+        "sReplaceRoom"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -1345,7 +1345,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_SelectRandomPresetFile",
+      "name": "sSelectRandomPresetFile",
       "address": "006738c0",
       "lines": [
         {
@@ -1355,9 +1355,9 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_SelectRandomPresetFile",
+        "sSelectRandomPresetFile",
         "AllocServerMemory",
-        "RANDOM_RandomNumberSelector"
+        "RandomRandomNumberSelector"
       ],
       "usedTypes": [
         "D2DrlgLevelLinkNodeStrc",
@@ -1383,7 +1383,7 @@
       ]
     },
     {
-      "name": "InitAllRoomsEx",
+      "name": "sInitAllRoomsEx",
       "address": "00673a60",
       "lines": [
         {
@@ -1393,12 +1393,12 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "InitAllRoomsEx",
-        "DRLGPRESET_AllocDrlgMap",
-        "DRLGMAZE_SelectRandomPresetFile",
+        "sInitAllRoomsEx",
+        "AllocDrlgMap",
+        "sSelectRandomPresetFile",
         "BuildArea",
-        "DRLGROOMEX_AllocNodesForBothRoomEx",
-        "DRLGROOMEX_FreeDrlgRoomEx"
+        "AllocNodesForBothRoomEx",
+        "FreeDrlgRoomEx2"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -1419,7 +1419,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_InitializeLevel",
+      "name": "InitLevel",
       "address": "00673b10",
       "lines": [
         {
@@ -1429,9 +1429,9 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_InitializeLevel",
-        "TXT_LvlMaze_FindLineByLevelId",
-        "DRLGLEVEL_SetLevelSizeAndAlignVsDependentLevel"
+        "InitLevel",
+        "LvlMazeFindLineByLevelId",
+        "SetLevelSizeAndAlignVsDependentLevel"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -1446,7 +1446,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_GenerateLevel",
+      "name": "GenerateLevel",
       "address": "00673b30",
       "lines": [
         {
@@ -1456,38 +1456,38 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_GenerateLevel",
-        "DRLGROOMEX_AllocRoomEx",
+        "GenerateLevel",
+        "AllocRoomEx",
         "AddRoomExToLevel",
         "ActualLevelGeneration",
-        "Caves",
-        "Crypt",
-        "DRLGMAZE_BuildRoomGrid",
-        "RollRooms",
-        "DRLGMAZE_ExpandCatacombsLevel",
-        "DRLGMAZE_ReplaceCatacombsRooms",
-        "DRLGMAZE_GenerateSewerLevel",
+        "sCaves",
+        "sCrypt",
+        "sBuildRoomGrid",
+        "sRollRooms",
+        "ExpandCatacombsLevel",
+        "sReplaceCatacombsRooms",
+        "sGenerateSewerLevel",
         "GenerateWolrdstoneAndTombs",
-        "ReplaceAreas",
-        "Lair",
+        "sReplaceAreas",
+        "sLair",
         "RollArcaneTypePath",
         "PickSummonerLocation",
-        "DRLGMAZE_ReplaceDuranceRooms",
-        "DungeonRoll",
-        "DRLGMAZE_ReplaceSewerRooms",
+        "sReplaceDuranceRooms",
+        "sDungeonRoll",
+        "sReplaceSewerRooms",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ReplaceRooms",
-        "UNIT_GetModuloFromSeed",
-        "DRLGMAZE_ReplaceIceCavesRooms",
-        "PutRedNextLevelAreasInPlace",
-        "DRLGMAZE_PlaceAct5LavaPresets",
-        "DRLGMAZE_GenerateBarracksLayout",
-        "DRLGMAZE_GenerateRiverOfFlames",
-        "DRLGLEVEL_AdjustRoomCoordinates",
+        "sReplaceRooms",
+        "UnitGetModuloFromSeed",
+        "sReplaceIceCavesRooms",
+        "sPutRedNextLevelAreasInPlace",
+        "sPlaceAct5LavaPresets",
+        "GenerateBarracksLayout",
+        "sGenerateRiverOfFlames",
+        "AdjustRoomCoordinates",
         "ForAllButDenOfEvil",
-        "InitAllRoomsEx"
+        "sInitAllRoomsEx"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -1507,7 +1507,7 @@
       ]
     },
     {
-      "name": "DRLGMAZE_ResetMazeRecord",
+      "name": "ResetMazeRecord",
       "address": "00673fe0",
       "lines": [
         {
@@ -1517,7 +1517,7 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "DRLGMAZE_ResetMazeRecord"
+        "ResetMazeRecord"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc"

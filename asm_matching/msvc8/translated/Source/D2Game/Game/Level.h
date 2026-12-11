@@ -42,7 +42,7 @@ void __fastcall InitLevel(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Lev
 void __fastcall EnsureDrlgActLoaded(::SGAMEDATA * pGame, char nActNo);
 void __fastcall FreeAllUnits(::SGAMEDATA * pGame);
 void __fastcall ProcessUnitUpdateFlags(::SGAMEDATA * pGame);
-// Counts the rooms of pGame->pAct[nAct] (DRLGROOM_GetRoomFromAct, pDrlgRoomNext chain); halts (line 660) when nAct >= 5.
+// Counts the rooms of pGame->pAct[nAct] (DrlgRoomGetRoomFromAct, pDrlgRoomNext chain); halts (line 660) when nAct >= 5.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall LEVEL_CountRoomsInAct(::SGAMEDATA * pGame, uint8_t nAct);
 #endif // D2_MODULE_D2Game

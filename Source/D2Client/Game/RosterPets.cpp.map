@@ -425,8 +425,8 @@
       "calledFunctions": [
         "UpdateLifeAndArea",
         "UNITS_FindClientSideUnit",
-        "STATLIST_GetMaxLifeFromUnit",
-        "STATLIST_SetUnitStat"
+        "GetMaxLifeFromUnit",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2RosterPetStrc",

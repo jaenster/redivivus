@@ -4,7 +4,7 @@
   "file": "Source/D2Common/DataTbls/DataTbls.cpp",
   "functions": [
     {
-      "name": "TXT_States_GetLine",
+      "name": "StatesGetLine",
       "address": "00452040",
       "lines": [
         {
@@ -15,7 +15,7 @@
       "namespace": "D2Common::DATATBLS::DataTbls",
       "definedIn": "D2Common/DATATBLS/DataTbls.inline.h",
       "calledFunctions": [
-        "TXT_States_GetLine"
+        "StatesGetLine"
       ],
       "usedTypes": [
         "D2StatesTxt",
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "name": "INV_GetCharStatsTxtLine",
+      "name": "InvGetCharStatsTxtLine",
       "address": "004833e0",
       "lines": [
         {
@@ -76,7 +76,7 @@
       "namespace": "D2Common::DATATBLS::DataTbls",
       "definedIn": "D2Common/DATATBLS/DataTbls.inline.h",
       "calledFunctions": [
-        "INV_GetCharStatsTxtLine"
+        "InvGetCharStatsTxtLine"
       ],
       "usedTypes": [
         "D2CharStatsTxt",
@@ -117,7 +117,7 @@
       ]
     },
     {
-      "name": "DATATBLS_NormalizeCodeTo4Chars",
+      "name": "sNormalizeCodeTo4Chars",
       "address": "00611760",
       "lines": [
         {
@@ -127,7 +127,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "DATATBLS_NormalizeCodeTo4Chars"
+        "sNormalizeCodeTo4Chars"
       ],
       "dh": "f56b8b3c",
       "paramStorage": [
@@ -142,7 +142,7 @@
       ]
     },
     {
-      "name": "DATATBLS_LookupStringId",
+      "name": "FindStringId",
       "address": "006117b0",
       "lines": [
         {
@@ -152,7 +152,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "DATATBLS_LookupStringId",
+        "FindStringId",
         "FindString"
       ],
       "usedTypes": [
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "name": "DATATBLS_GetCompCodeByIndex",
+      "name": "GetCompCodeByIndex",
       "address": "006117d0",
       "lines": [
         {
@@ -179,7 +179,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "DATATBLS_GetCompCodeByIndex"
+        "GetCompCodeByIndex"
       ],
       "usedTypes": [
         "int32_t",
@@ -194,7 +194,7 @@
       ]
     },
     {
-      "name": "TXT_Experience_GetLineLevel",
+      "name": "ExperienceGetLineLevel",
       "address": "00611800",
       "lines": [
         {
@@ -204,7 +204,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "TXT_Experience_GetLineLevel"
+        "ExperienceGetLineLevel"
       ],
       "usedTypes": [
         "int32_t"
@@ -222,7 +222,7 @@
       ]
     },
     {
-      "name": "TXT_Experience_GetMaxLevel",
+      "name": "ExperienceGetMaxLevel",
       "address": "00611830",
       "lines": [
         {
@@ -232,7 +232,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "TXT_Experience_GetMaxLevel"
+        "ExperienceGetMaxLevel"
       ],
       "usedTypes": [
         "int32_t"
@@ -246,7 +246,7 @@
       ]
     },
     {
-      "name": "DATATBLS_GetLevelFromExperience",
+      "name": "GetLevelFromExperience",
       "address": "00611860",
       "lines": [
         {
@@ -256,7 +256,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "DATATBLS_GetLevelFromExperience"
+        "GetLevelFromExperience"
       ],
       "usedTypes": [
         "int32_t",
@@ -275,7 +275,7 @@
       ]
     },
     {
-      "name": "DATATBLS_AppendDataToBuffer",
+      "name": "AppendDataToBuffer",
       "address": "006118b0",
       "lines": [
         {
@@ -285,7 +285,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "DATATBLS_AppendDataToBuffer",
+        "AppendDataToBuffer",
         "ReAllocServerMemory",
         "memcpy"
       ],
@@ -318,7 +318,7 @@
       ]
     },
     {
-      "name": "DATATBLS_CalcExpr_ParseTokenType",
+      "name": "CalcExprParseTokenType",
       "address": "00611930",
       "lines": [
         {
@@ -328,7 +328,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "DATATBLS_CalcExpr_ParseTokenType",
+        "CalcExprParseTokenType",
         "SStrCmpI"
       ],
       "usedTypes": [
@@ -343,7 +343,7 @@
       ]
     },
     {
-      "name": "DATATBLS_CalcExpr_GetArgCount",
+      "name": "CalcExprGetArgCount",
       "address": "006119e0",
       "lines": [
         {
@@ -353,7 +353,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "DATATBLS_CalcExpr_GetArgCount"
+        "CalcExprGetArgCount"
       ],
       "dh": "b5a030b2",
       "paramStorage": [
@@ -364,7 +364,7 @@
       ]
     },
     {
-      "name": "DATATBLS_LookupCalcCode",
+      "name": "FindCalcCode",
       "address": "006119f0",
       "lines": [
         {
@@ -374,9 +374,9 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "DATATBLS_LookupCalcCode",
+        "FindCalcCode",
         "GetLinkNodeIndex",
-        "DATATBLS_NormalizeCodeTo4Chars",
+        "sNormalizeCodeTo4Chars",
         "GetClassIdFromName",
         "SStrCmpI"
       ],
@@ -404,7 +404,7 @@
       ]
     },
     {
-      "name": "DATATBLS_CompileSkillCode",
+      "name": "CompileSkillCode",
       "address": "00611bd0",
       "lines": [
         {
@@ -414,10 +414,10 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "DATATBLS_CompileSkillCode",
+        "CompileSkillCode",
         "__security_check_cookie",
         "ParseCalcExpression",
-        "DATATBLS_AppendDataToBuffer"
+        "AppendDataToBuffer"
       ],
       "usedTypes": [
         "int32_t",
@@ -453,7 +453,7 @@
       ]
     },
     {
-      "name": "DATATBLS_CompileSkillDescCode",
+      "name": "CompileSkillDescCode",
       "address": "00611c70",
       "lines": [
         {
@@ -463,10 +463,10 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "DATATBLS_CompileSkillDescCode",
+        "CompileSkillDescCode",
         "__security_check_cookie",
         "ParseCalcExpression",
-        "DATATBLS_AppendDataToBuffer"
+        "AppendDataToBuffer"
       ],
       "usedTypes": [
         "int32_t",
@@ -502,7 +502,7 @@
       ]
     },
     {
-      "name": "TXT_GetCharStatsTable",
+      "name": "GetCharStatsTable",
       "address": "00611d10",
       "lines": [
         {
@@ -512,7 +512,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "TXT_GetCharStatsTable"
+        "GetCharStatsTable"
       ],
       "usedTypes": [
         "D2AnimDataStrc"
@@ -520,7 +520,7 @@
       "dh": "fa45b047"
     },
     {
-      "name": "TXT_AnimTbls_Get",
+      "name": "AnimTblsGet",
       "address": "00611d20",
       "lines": [
         {
@@ -530,7 +530,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "TXT_AnimTbls_Get"
+        "AnimTblsGet"
       ],
       "usedTypes": [
         "D2AnimDataStrc"
@@ -563,7 +563,7 @@
       ]
     },
     {
-      "name": "DATATBLS_BuildStatesDataBitMask",
+      "name": "BuildStatesDataBitMask",
       "address": "00611d60",
       "lines": [
         {
@@ -573,7 +573,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "DATATBLS_BuildStatesDataBitMask"
+        "BuildStatesDataBitMask"
       ],
       "usedTypes": [
         "D2StatesDataTbls",
@@ -593,7 +593,7 @@
       ]
     },
     {
-      "name": "DATATBLS_BuildStatesDataList",
+      "name": "BuildStatesDataList",
       "address": "00611dc0",
       "lines": [
         {
@@ -603,7 +603,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "DATATBLS_BuildStatesDataList",
+        "BuildStatesDataList",
         "AllocServerMemory",
         "memset"
       ],
@@ -631,7 +631,7 @@
       ]
     },
     {
-      "name": "TXT_States_AllocItemTypesStateDataTable",
+      "name": "StatesAllocItemTypesStateDataTable",
       "address": "00611e60",
       "lines": [
         {
@@ -641,7 +641,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "TXT_States_AllocItemTypesStateDataTable",
+        "StatesAllocItemTypesStateDataTable",
         "AllocServerMemory",
         "memset"
       ],
@@ -668,7 +668,7 @@
       ]
     },
     {
-      "name": "GetPlayerClassIdToName",
+      "name": "sGetPlayerClassIdToName",
       "address": "00611ee0",
       "lines": [
         {
@@ -678,7 +678,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "GetPlayerClassIdToName",
+        "sGetPlayerClassIdToName",
         "strncpy",
         "_snprintf"
       ],
@@ -702,7 +702,7 @@
       ]
     },
     {
-      "name": "GetMonsterClassIdToName",
+      "name": "sGetMonsterClassIdToName",
       "address": "00611f40",
       "lines": [
         {
@@ -712,7 +712,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "GetMonsterClassIdToName",
+        "sGetMonsterClassIdToName",
         "GetLocaleString",
         "WideToMultiByte",
         "_snprintf"
@@ -739,7 +739,7 @@
       ]
     },
     {
-      "name": "GetObjectClassIdToName",
+      "name": "sGetObjectClassIdToName",
       "address": "00611fa0",
       "lines": [
         {
@@ -749,8 +749,8 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "GetObjectClassIdToName",
-        "TXT_Objects_GetLine",
+        "sGetObjectClassIdToName",
+        "ObjectsGetLine",
         "strncpy",
         "_snprintf"
       ],
@@ -775,7 +775,7 @@
       ]
     },
     {
-      "name": "GetItemClassIdToName",
+      "name": "sGetItemClassIdToName",
       "address": "00611fe0",
       "lines": [
         {
@@ -785,8 +785,8 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "GetItemClassIdToName",
-        "TXT_Items_GetLine",
+        "sGetItemClassIdToName",
+        "ItemsGetLine",
         "GetLocaleString",
         "WideToMultiByte",
         "_snprintf"
@@ -813,7 +813,7 @@
       ]
     },
     {
-      "name": "GetMissileClassIdToName",
+      "name": "sGetMissileClassIdToName",
       "address": "00612030",
       "lines": [
         {
@@ -823,7 +823,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "GetMissileClassIdToName",
+        "sGetMissileClassIdToName",
         "_snprintf"
       ],
       "usedTypes": [
@@ -857,11 +857,11 @@
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
         "GetUnitClassIdToName",
-        "GetPlayerClassIdToName",
-        "GetMonsterClassIdToName",
-        "GetObjectClassIdToName",
-        "GetMissileClassIdToName",
-        "GetItemClassIdToName",
+        "sGetPlayerClassIdToName",
+        "sGetMonsterClassIdToName",
+        "sGetObjectClassIdToName",
+        "sGetMissileClassIdToName",
+        "sGetItemClassIdToName",
         "printf"
       ],
       "usedTypes": [
@@ -895,11 +895,11 @@
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
         "GetNameByClassIdAndType",
-        "GetPlayerClassIdToName",
-        "GetMonsterClassIdToName",
-        "GetObjectClassIdToName",
+        "sGetPlayerClassIdToName",
+        "sGetMonsterClassIdToName",
+        "sGetObjectClassIdToName",
         "_snprintf",
-        "GetItemClassIdToName",
+        "sGetItemClassIdToName",
         "printf"
       ],
       "usedTypes": [
@@ -968,7 +968,7 @@
       ]
     },
     {
-      "name": "ARCHIVE_LoadDataTables",
+      "name": "ArchiveLoadDataTables",
       "address": "00612280",
       "lines": [
         {
@@ -978,7 +978,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "ARCHIVE_LoadDataTables",
+        "ArchiveLoadDataTables",
         "D2FILE_AllocAndLoadD2File",
         "__security_check_cookie"
       ],
@@ -1027,7 +1027,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "ARCHIVE_LoadDataTables",
+        "ArchiveLoadDataTables",
         "CompileTxt",
         "_stricmp",
         "CreateBinFieldExcelAndFillData",
@@ -1077,7 +1077,7 @@
       ]
     },
     {
-      "name": "sgtDataTableSetupIfUseTxt",
+      "name": "SgtDataTableSetupIfUseTxt",
       "address": "006125a0",
       "lines": [
         {
@@ -1087,7 +1087,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "sgtDataTableSetupIfUseTxt"
+        "SgtDataTableSetupIfUseTxt"
       ],
       "usedTypes": [
         "int32_t"
@@ -1123,7 +1123,7 @@
       ]
     },
     {
-      "name": "TXT_CharStats_DefineWideStringClass",
+      "name": "CharStatsDefineWideStringClass",
       "address": "00612600",
       "lines": [
         {
@@ -1133,7 +1133,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "TXT_CharStats_DefineWideStringClass",
+        "CharStatsDefineWideStringClass",
         "toUnicode",
         "memset",
         "GetStringByKey",
@@ -1178,7 +1178,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_VariousSmallTables",
+      "name": "sAllocTxtVariousSmallTables",
       "address": "00612750",
       "lines": [
         {
@@ -1188,7 +1188,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_VariousSmallTables",
+        "sAllocTxtVariousSmallTables",
         "CreateTxtLinkStrc",
         "CompileTxt"
       ],
@@ -1205,7 +1205,7 @@
       ]
     },
     {
-      "name": "DATATBLS_FreeMiscTxtTables",
+      "name": "FreeMiscTxtTables",
       "address": "00612ea0",
       "lines": [
         {
@@ -1215,7 +1215,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "DATATBLS_FreeMiscTxtTables",
+        "FreeMiscTxtTables",
         "FreeServerMemory",
         "FreeTxtLink"
       ],
@@ -1241,7 +1241,7 @@
       "dh": "865a4bfc"
     },
     {
-      "name": "TXT_AllocTxt_charstats",
+      "name": "AllocTxtCharstats",
       "address": "00613260",
       "lines": [
         {
@@ -1251,9 +1251,9 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_charstats",
+        "AllocTxtCharstats",
         "CompileTxt",
-        "TXT_CharStats_DefineWideStringClass"
+        "CharStatsDefineWideStringClass"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -1268,7 +1268,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_experience",
+      "name": "AllocTxtExperience",
       "address": "00613d30",
       "lines": [
         {
@@ -1278,7 +1278,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_experience",
+        "AllocTxtExperience",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -1294,7 +1294,7 @@
       ]
     },
     {
-      "name": "TXT_Experience_GetExpRatio",
+      "name": "ExperienceGetExpRatio",
       "address": "00613e60",
       "lines": [
         {
@@ -1304,7 +1304,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "TXT_Experience_GetExpRatio"
+        "ExperienceGetExpRatio"
       ],
       "usedTypes": [
         "int32_t"
@@ -1318,7 +1318,7 @@
       ]
     },
     {
-      "name": "TXT_SaveTableToBinFile",
+      "name": "SaveTableToBinFile",
       "address": "00613e90",
       "lines": [
         {
@@ -1328,12 +1328,12 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "TXT_SaveTableToBinFile",
+        "SaveTableToBinFile",
         "fopen",
         "fwrite",
         "fclose",
         "FreeServerMemory",
-        "ARCHIVE_LoadDataTables",
+        "ArchiveLoadDataTables",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1368,7 +1368,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_skill_skilldesc",
+      "name": "AllocTxtSkillSkilldesc",
       "address": "00613f80",
       "lines": [
         {
@@ -1378,13 +1378,13 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_skill_skilldesc",
+        "AllocTxtSkillSkilldesc",
         "CreateTxtLinkStrc",
         "AddTxtLinkRecord",
         "CompileTxt",
         "FreeTxtLink",
         "UnloadBin",
-        "TXT_SaveTableToBinFile",
+        "SaveTableToBinFile",
         "AllocServerMemory",
         "memset",
         "GetInstructionPointer",
@@ -1408,7 +1408,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00617c20",
+      "name": "AllocTxtSkillSkilldescThunk",
       "address": "00617c20",
       "lines": [
         {
@@ -1418,8 +1418,8 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "Unreferenced_00617c20",
-        "TXT_AllocTxt_skill_skilldesc"
+        "AllocTxtSkillSkilldescThunk",
+        "AllocTxtSkillSkilldesc"
       ],
       "usedTypes": [
         "D2PoolManagerStrc"
@@ -1433,7 +1433,7 @@
       ]
     },
     {
-      "name": "DATATBLS_FreeSkillsTxtTables",
+      "name": "FreeSkillsTxtTables",
       "address": "00617c30",
       "lines": [
         {
@@ -1443,7 +1443,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "DATATBLS_FreeSkillsTxtTables",
+        "FreeSkillsTxtTables",
         "FreeServerMemory",
         "FreeTxtLink"
       ],
@@ -1455,7 +1455,7 @@
       "dh": "66a873ca"
     },
     {
-      "name": "TXT_AllocTxt_difficultylevels",
+      "name": "AllocTxtDifficultylevels",
       "address": "00617d90",
       "lines": [
         {
@@ -1466,7 +1466,7 @@
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
         "CompileTxt",
-        "TXT_AllocTxt_difficultylevels",
+        "AllocTxtDifficultylevels",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1485,7 +1485,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_states",
+      "name": "AllocTxtStates",
       "address": "00618100",
       "lines": [
         {
@@ -1495,7 +1495,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_states",
+        "AllocTxtStates",
         "CreateTxtLinkStrc",
         "CompileTxt",
         "GetInstructionPointer",
@@ -1503,9 +1503,9 @@
         "exit",
         "AllocServerMemory",
         "memset",
-        "DATATBLS_BuildStatesDataBitMask",
-        "DATATBLS_BuildStatesDataList",
-        "TXT_States_AllocItemTypesStateDataTable"
+        "BuildStatesDataBitMask",
+        "BuildStatesDataList",
+        "StatesAllocItemTypesStateDataTable"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -1523,7 +1523,7 @@
       ]
     },
     {
-      "name": "DATATBLS_FreeStatesTxtTables",
+      "name": "FreeStatesTxtTables",
       "address": "00618c90",
       "lines": [
         {
@@ -1533,7 +1533,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "DATATBLS_FreeStatesTxtTables",
+        "FreeStatesTxtTables",
         "FreeServerMemory",
         "memset",
         "FreeTxtLink"
@@ -1545,7 +1545,7 @@
       "dh": "8eb9e17a"
     },
     {
-      "name": "TXT_AllocTxt_pettype",
+      "name": "AllocTxtPettype",
       "address": "00618d90",
       "lines": [
         {
@@ -1555,7 +1555,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_pettype",
+        "AllocTxtPettype",
         "CreateTxtLinkStrc",
         "CompileTxt",
         "GetInstructionPointer",
@@ -1576,7 +1576,7 @@
       ]
     },
     {
-      "name": "DATATBLS_FreePetTypeTxtTables",
+      "name": "FreePetTypeTxtTables",
       "address": "00619100",
       "lines": [
         {
@@ -1586,7 +1586,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "DATATBLS_FreePetTypeTxtTables",
+        "FreePetTypeTxtTables",
         "FreeServerMemory",
         "FreeTxtLink"
       ],
@@ -1608,52 +1608,52 @@
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
         "FreeTables",
-        "DATATBLS_FreeMiscTxtTables",
+        "FreeMiscTxtTables",
         "FreeServerMemory",
-        "MISSILETBLS_FreeTxt",
-        "OVERLAYTBLS_FreeOverlayTables",
-        "DATATBLS_FreeSkillsTxtTables",
-        "ITEMTBLS_FreeItemStatCost",
-        "DATATBLS_FreeStatesTxtTables",
+        "FreeTxt",
+        "FreeOverlayTables",
+        "FreeSkillsTxtTables",
+        "FreeItemStatCost",
+        "FreeStatesTxtTables",
         "FreeTxtLink",
-        "TXT_FreeTxt_Items",
-        "ITEMTBLS_FreeProperties",
-        "ITEMTBLS_FreeMagicAffixes",
-        "ITEMTBLS_FreeRareAffixes",
-        "ITEMTBLS_FreeUniqueItems",
-        "ITEMTBLS_FreeSetsAndSetItems",
-        "DATATBLS_UnloadQualityItemsTxt",
-        "DATATBLS_UnloadLowQualityItemsTxt",
-        "DATATBLS_UnloadGemsTxt",
-        "DATATBLS_UnloadBooksTxt",
-        "DATATBLS_UnloadItemRatioTxt",
+        "FreeTxtItems",
+        "FreeProperties",
+        "FreeMagicAffixes",
+        "FreeRareAffixes",
+        "FreeUniqueItems",
+        "FreeSetsAndSetItems",
+        "UnloadQualityItemsTxt",
+        "UnloadLowQualityItemsTxt",
+        "UnloadGemsTxt",
+        "UnloadBooksTxt",
+        "UnloadItemRatioTxt",
         "FreeGambleTable",
-        "ITEMTBLS_FreeItemTypes",
-        "DATATBLS_UnloadMonTypeTxt",
+        "FreeItemTypes",
+        "UnloadMonTypeTxt",
         "FreeTokenTables",
-        "ANIMDATA_FreeAnimDataRecord",
-        "MONSTERTBLS_UnloadMonsterTxts",
-        "LVLTBLS_FreeLevelsTxt",
-        "LVLTBLS_FreeLevelDefsTxt",
-        "DATATBLS_UnloadLevelTypesTxt",
-        "TXT_LvlTbls_Free",
-        "TXT_LvlWarp_Free",
-        "TXT_FreeTxt_LvlMaze",
-        "LVLTBLS_FreeLvlTypeTileLibraries",
-        "TXT_FreeTxt_LvlSub",
+        "AnimDataFreeAnimDataRecord",
+        "UnloadMonsterTxts",
+        "FreeLevelsTxt",
+        "FreeLevelDefsTxt",
+        "UnloadLevelTypesTxt",
+        "LvlTblsFree",
+        "LvlWarpFree",
+        "FreeTxtLvlMaze",
+        "FreeLvlTypeTileLibraries",
+        "FreeTxtLvlSub",
         "FreeAutoMapLvlTbls",
-        "TXT_FreeTxt_Objects",
-        "OBJECTTBLS_FreeObjGroupTxt",
-        "TXT_Shrines_Free",
+        "FreeTxtObjects",
+        "FreeObjGroupTxt",
+        "ShrinesFree",
         "FreeInventoryTable",
-        "ITEMTBLS_FreeRunes",
-        "FIELDTBLS_FreeFieldData",
+        "FreeRunes",
+        "FreeFieldData",
         "FreeBeltsTxt",
-        "DATATBLS_UnloadMonItemPercentTxt",
+        "UnloadMonItemPercentTxt",
         "FreeArenaTxt",
-        "CUBE_FreeCubeMainTable",
+        "FreeCubeMainTable",
         "FreeCharTemplateTxt",
-        "FIELDTBLS_FreeTables_NoOp"
+        "FieldTblsFreeTablesNoOp"
       ],
       "usedTypes": [
         "D2CharStatsTxt",
@@ -1664,7 +1664,7 @@
       "dh": "75c2c9ef"
     },
     {
-      "name": "TXT_InitTxtFiles",
+      "name": "InitTxtFiles",
       "address": "00619300",
       "lines": [
         {
@@ -1674,61 +1674,61 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "TXT_InitTxtFiles",
-        "TXT_AllocTxt_VariousSmallTables",
-        "TXT_AllocTxt_itemtypes",
-        "TXT_AllocTxt_montype",
-        "TXT_AllocTxt_sounds",
-        "TXT_AllocTxt_pettype",
-        "TXT_AllocTxt_overlay",
-        "TXT_AllocTxt_itemstatcost",
-        "TXT_AllocTxt_properties",
-        "TXT_AllocTxt_missiles",
-        "TXT_AllocTxt_states",
-        "TXT_AllocTxt_skill_skilldesc",
-        "TXT_AllocTxt_charstats",
-        "TXT_LoadArenaTxt",
-        "TXT_LoadCharTemplateTxt",
-        "TXT_AllocTxt_items",
-        "TXT_AllocTxt_MagicAffixes",
-        "TXT_AllocTxt_RareAffixes",
-        "TXT_AllocTxt_uniqueitems",
-        "TXT_AllocTxt_setitems",
-        "TXT_AllocTxt_gems",
-        "TXT_AllocTxt_books",
-        "TXT_AllocTxt_qualityitems",
-        "TXT_AllocTxt_lowqualityitems",
-        "TXT_AllocTxt_runes",
-        "TXT_AllocTxt_itemratio",
-        "TXT_AllocTxt_gamble",
-        "TXT_AllocTxt_plrmode_plrtype",
-        "TXT_AllocTxt_monmode",
-        "TXT_AllocTxt_objtype_objmode",
-        "TXT_AllocTxt_composit",
-        "TXT_AllocTxt_armtype",
-        "TXT_AllocTxt_experience",
-        "TXT_AllocTxt_AnimTbls",
-        "TXT_AllocMonsterTables",
-        "TXT_AllocTxt_levels",
-        "TXT_AllocTxt_leveldefs",
-        "TXT_AllocTxt_lvltypes",
-        "LVLTBLS_LoadLvlTypeTileLibraries",
-        "TXT_AllocTxt_lvlprest",
-        "TXT_AllocTxt_lvlwarp",
-        "TXT_AllocTxt_lvlmaze",
-        "TXT_AllocTxt_lvlsub",
-        "TXT_AllocTxt_automap",
-        "TXT_AllocTxt_objects",
-        "TXT_AllocTxt_objgroup",
-        "TXT_AllocTxt_shrines",
-        "TXT_AllocTxt_inventory",
-        "FIELDTBLS_LoadExpFieldFile",
+        "InitTxtFiles",
+        "sAllocTxtVariousSmallTables",
+        "AllocTxtItemtypes",
+        "AllocTxtMontype",
+        "AllocTxtSounds",
+        "AllocTxtPettype",
+        "AllocTxtOverlay",
+        "AllocTxtItemstatcost",
+        "AllocTxtProperties",
+        "AllocTxtMissiles",
+        "AllocTxtStates",
+        "AllocTxtSkillSkilldesc",
+        "AllocTxtCharstats",
+        "LoadArenaTxt",
+        "LoadCharTemplateTxt",
+        "AllocTxtItems",
+        "AllocTxtMagicAffixes",
+        "AllocTxtRareAffixes",
+        "AllocTxtUniqueitems",
+        "AllocTxtSetitems",
+        "AllocTxtGems",
+        "AllocTxtBooks",
+        "AllocTxtQualityitems",
+        "AllocTxtLowqualityitems",
+        "AllocTxtRunes",
+        "AllocTxtItemratio",
+        "AllocTxtGamble",
+        "AllocTxtPlrmodePlrtype",
+        "AllocTxtMonmode",
+        "AllocTxtObjtypeObjmode",
+        "AllocTxtComposit",
+        "AllocTxtArmtype",
+        "AllocTxtExperience",
+        "AllocTxtAnimTbls",
+        "AllocMonsterTables",
+        "AllocTxtLevels",
+        "AllocTxtLeveldefs",
+        "AllocTxtLvltypes",
+        "LoadLvlTypeTileLibraries",
+        "AllocTxtLvlprest",
+        "AllocTxtLvlwarp",
+        "AllocTxtLvlmaze",
+        "AllocTxtLvlsub",
+        "AllocTxtAutomap",
+        "AllocTxtObjects",
+        "AllocTxtObjgroup",
+        "AllocTxtShrines",
+        "AllocTxtInventory",
+        "LoadExpFieldFile",
         "LoadBeltsTxt",
-        "DATATBLS_LoadMonItemPercentTxt",
-        "FIELDTBLS_InitTxtFiles_NoOp",
-        "CUBE_LoadCubeMainTable",
-        "TXT_AllocTxt_difficultylevels",
-        "TXT_FreeTxt_sounds"
+        "LoadMonItemPercentTxt",
+        "FieldTblsInitTxtFilesNoOp",
+        "LoadCubeMainTable",
+        "AllocTxtDifficultylevels",
+        "FreeTxtSounds"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -1751,7 +1751,7 @@
       ]
     },
     {
-      "name": "LOGGING_GetLogFile",
+      "name": "LoggingGetLogFile",
       "address": "00624710",
       "lines": [
         {
@@ -1761,7 +1761,7 @@
       ],
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
-        "LOGGING_GetLogFile"
+        "LoggingGetLogFile"
       ],
       "usedTypes": [
         "D2AnimDataStrc"

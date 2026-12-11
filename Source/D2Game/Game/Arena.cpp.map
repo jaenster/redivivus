@@ -245,7 +245,7 @@
         "ARENA_ApplyScoreModifier",
         "GetPlayerData",
         "GetArenaTxtRecord",
-        "ROOM_LinkUnitToUpdateList",
+        "RoomLinkUnitToUpdateList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -297,7 +297,7 @@
         "SERVER_ARENA_KillHandler",
         "GetPlayerData",
         "GetArenaTxtRecord",
-        "ROOM_LinkUnitToUpdateList",
+        "RoomLinkUnitToUpdateList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

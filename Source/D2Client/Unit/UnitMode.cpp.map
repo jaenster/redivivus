@@ -25,10 +25,10 @@
         "GetUIFlag",
         "NET_D2GS_CLIENT_Send_INT_INT_INT",
         "SetTarget",
-        "SKILLS_GetSkillByEnum",
+        "GetSkillByEnum",
         "GetSkillId",
         "GetEquipedWeapon",
-        "ITEM_GetItemsTxt_szCode",
+        "GetItemsTxtCode",
         "UNITSND_PlayPlayerSound",
         "GetSkillByIdAndOwner",
         "SKILLS_CltStartSkillCast"
@@ -412,8 +412,8 @@
         "UNITS_FindClientSideUnit",
         "CheckFlags",
         "HandleMessage",
-        "SERVER_GetUnitStat",
-        "STATLIST_SetUnitStat",
+        "GetUnitStat",
+        "SetUnitStat",
         "ClickWithSkillOnUnitOrCoord"
       ],
       "usedTypes": [

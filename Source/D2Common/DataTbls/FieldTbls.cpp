@@ -67,7 +67,7 @@ namespace D2Common::DATATBLS::FieldTbls {
 // Source: .\\DATATBLS\\FieldTbls.cpp
 // @sourcefile .\DATATBLS\FieldTbls.cpp
 // 1.14d mac: 00140e1e
-int __stdcall FIELDTBLS_InitFieldData(uint8_t * pExpField, uint32_t nFileSize) {
+int __stdcall InitFieldData(uint8_t * pExpField, uint32_t nFileSize) {
     // expfield.d2 is a D2ExpFieldFileStrc header followed by width * height field bytes.
     uint8_t* pFile = pExpField;
     pExpField += sizeof(uint16_t);
@@ -101,7 +101,7 @@ int __stdcall FIELDTBLS_InitFieldData(uint8_t * pExpField, uint32_t nFileSize) {
 // Source: .\\DATATBLS\\FieldTbls.cpp
 // @sourcefile .\DATATBLS\FieldTbls.cpp
 // 1.14d mac: 00140f01
-int __stdcall FIELDTBLS_FreeFieldData() {
+int __stdcall FreeFieldData() {
     if (gpFieldDataTable) {
       D2_FREE_POOL_AT(nullptr, gpFieldDataTable, ".\\DATATBLS\\FieldTbls.cpp", 0x5b);
     }
@@ -116,18 +116,18 @@ int __stdcall FIELDTBLS_FreeFieldData() {
 }
 
 // Returns the center offsets (half width, half height) of the loaded field data.
-void __stdcall FIELDTBLS_GetFieldCenterOffsets(uint32_t * pdwHalfWidth, uint32_t * pdwHalfHeight) {
+void __stdcall GetFieldCenterOffsets(uint32_t * pdwHalfWidth, uint32_t * pdwHalfHeight) {
     *pdwHalfWidth = gnFieldTableHalfWidth;
     *pdwHalfHeight = gnFieldTableHalfHeight;
 }
 
 // Allocates and zeroes an 8-byte POINT (x=0, y=0) from the server pool, used as the
-// field-path source object for FIELDTBLS_TracePathCheckCollision. Paired with
-// FIELDTBLS_FreePoint @ 0066a500. It is NOT a constructor: it takes no `this`, it
+// field-path source object for TracePathCheckCollision. Paired with
+// FreePoint @ 0066a500. It is NOT a constructor: it takes no `this`, it
 // allocates its own storage and returns it.
 // @sourcefile .\DATATBLS\FieldTbls.cpp
 // 1.14d mac: 00140f7f
-POINT * __stdcall FIELDTBLS_AllocPoint() {
+POINT * __stdcall AllocPoint() {
     POINT* pPoint = D2_NEW_POOL_AT(nullptr, POINT, ".\\DATATBLS\\FieldTbls.cpp", 0x87);
     if (!pPoint) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x88);
@@ -138,12 +138,12 @@ POINT * __stdcall FIELDTBLS_AllocPoint() {
     return pPoint;
 }
 
-// Frees a POINT allocated by FIELDTBLS_AllocPoint @ 0066a4b0 back to the server pool.
+// Frees a POINT allocated by AllocPoint @ 0066a4b0 back to the server pool.
 // It is NOT a destructor: a destructor does not free its own storage, and this takes the
 // pointer as an ordinary __stdcall stack parameter.
 // @sourcefile .\DATATBLS\FieldTbls.cpp
 // 1.14d mac: 00140ff9
-void __stdcall FIELDTBLS_FreePoint(POINT * pPoint) {
+void __stdcall FreePoint(POINT * pPoint) {
     if (!pPoint) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
       exit(-1);
@@ -165,7 +165,7 @@ void __stdcall SetXY(POINT * pPoint, LONG nX, LONG nY) {
 
 // Reads a byte value from the field data at the given world coordinates.
 // Used for automap or collision field lookups. Halts on null input.
-uint32_t __stdcall FIELDTBLS_GetFieldValueAtCoords(int * pnFieldOrigin, int32_t nX, int32_t nY) {
+uint32_t __stdcall GetFieldValueAtCoords(int * pnFieldOrigin, int32_t nX, int32_t nY) {
     if (!pnFieldOrigin) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb0);
       exit(-1);
@@ -177,8 +177,8 @@ uint32_t __stdcall FIELDTBLS_GetFieldValueAtCoords(int * pnFieldOrigin, int32_t 
 // Steps one cell through the field towards a target point, adjusting pX/pY
 // using a directional offset table. Returns nonzero if the destination has
 // not been reached (field value != 8). Used by collision path tracing.
-// Called by: FIELDTBLS_TracePathCheckCollision, TestUnit
-uint32_t __stdcall FIELDTBLS_StepFieldTowardsPoint(POINT * pPoint, int * pX, int * pY) {
+// Called by: TracePathCheckCollision, TestUnit
+uint32_t __stdcall StepFieldTowardsPoint(POINT * pPoint, int * pX, int * pY) {
     if (!pPoint) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbf);
       exit(-1);
@@ -193,45 +193,45 @@ uint32_t __stdcall FIELDTBLS_StepFieldTowardsPoint(POINT * pPoint, int * pX, int
 // Traces a path from (nX,nY) toward pPoint, checking collision flags
 // at each step. Returns 1 if any step hits a collision, 0 if the
 // path is clear. Called by GetFreeCoordinates (3 times).
-BOOL __stdcall FIELDTBLS_TracePathCheckCollision(POINT * pPoint, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
+BOOL __stdcall TracePathCheckCollision(POINT * pPoint, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag) {
     if (!pRoom) {
       return 0;
     }
 
     eCollisionFlags eCollisionFlag_00 = (eCollisionFlags)eCollisionFlag;
-    eCollisionFlags eCollisionResult = Collision::CheckCollision_BlockPlayerMissile(pRoom, nX, nY, eCollisionFlag_00);
+    eCollisionFlags eCollisionResult = Collision::CheckCollisionBlockPlayerMissile(pRoom, nX, nY, eCollisionFlag_00);
     if (eCollisionResult != COLLIDE_NONE) {
       return 1;
     }
 
-    uint32_t bMoreSteps = FIELDTBLS_StepFieldTowardsPoint(pPoint, &nX, &nY);
+    uint32_t bMoreSteps = StepFieldTowardsPoint(pPoint, &nX, &nY);
     while (true) {
       if (!bMoreSteps) {
         return 0;
       }
 
-      eCollisionResult = Collision::CheckCollision_BlockPlayerMissile(pRoom, nX, nY, eCollisionFlag_00);
+      eCollisionResult = Collision::CheckCollisionBlockPlayerMissile(pRoom, nX, nY, eCollisionFlag_00);
       if (eCollisionResult != COLLIDE_NONE) {
         break;
       }
 
-      bMoreSteps = FIELDTBLS_StepFieldTowardsPoint(pPoint, &nX, &nY);
+      bMoreSteps = StepFieldTowardsPoint(pPoint, &nX, &nY);
     }
 
     return 1;
 }
 
 // Loads DATA\GLOBAL\expfield.d2 from MPQ archive and calls
-// FIELDTBLS_InitFieldData to parse it into global field tables.
+// InitFieldData to parse it into global field tables.
 // Source: .\\DATATBLS\\FieldTbls.cpp
 // @sourcefile .\DATATBLS\FieldTbls.cpp
 // 1.14d mac: 00140d95
-void __fastcall FIELDTBLS_LoadExpFieldFile(D2PoolManagerStrc * pMemory) {
+void __fastcall LoadExpFieldFile(D2PoolManagerStrc * pMemory) {
     uint32_t nFileSize;
     char szFilePath[260];
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFilePath, "%s\\expfield.d2", "DATA\\GLOBAL");
     uint8_t* pExpField = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(pMemory, szFilePath, &nFileSize, ".\\DATATBLS\\FieldTbls.cpp", 0x28);
-    FIELDTBLS_InitFieldData(pExpField, nFileSize);
+    InitFieldData(pExpField, nFileSize);
 }
 
 } // namespace D2Common::DATATBLS::FieldTbls

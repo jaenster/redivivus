@@ -47,7 +47,7 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "SKILL_SelectProc_IsSelectableCorpse2",
-        "SKILLS_IsSelectableCorpse2"
+        "IsSelectableCorpse2"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -76,7 +76,7 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "SKILL_SelectProc_IsCorpseValidForRevive",
-        "SKILLS_IsCorpseValidForRevive"
+        "IsCorpseValidForRevive"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -106,7 +106,7 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "SKILL_SelectProc_CanReviveMonster",
-        "SKILL_CanReviveMonster"
+        "CanReviveMonster"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -136,7 +136,7 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "SKILL_SelectProc_IsSelectableCorpse",
-        "SKILLS_IsSelectableCorpse"
+        "IsSelectableCorpse"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -165,7 +165,7 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "ITEM_IsQuestItem",
-        "TXT_Items_GetBitFieldAnd0x02"
+        "ItemsGetBitFieldAnd0x02"
       ],
       "usedTypes": [
         "D2UnitFindArgStrc",
@@ -879,8 +879,8 @@
       "calledFunctions": [
         "UI_ToggleBeltRows",
         "GetPlayerUnit_UI",
-        "INVENTORY_GetItemByGridOffset",
-        "ITEMS_IsA",
+        "GetItemByGridOffset",
+        "ITEMSIsA",
         "SetUIFlag"
       ],
       "usedTypes": [
@@ -1085,7 +1085,7 @@
         "GetCurrentRoom",
         "ROOM_GetAmbientLightColor",
         "MathSinTableF32GetOffset",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "memset"
       ],
       "usedTypes": [
@@ -1494,7 +1494,7 @@
       "calledFunctions": [
         "TRADE_SendGoldToPartner",
         "GetPlayerUnit_UI",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT"
       ],
       "usedTypes": [

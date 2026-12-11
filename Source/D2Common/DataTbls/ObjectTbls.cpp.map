@@ -4,7 +4,7 @@
   "file": "Source/D2Common/DataTbls/ObjectTbls.cpp",
   "functions": [
     {
-      "name": "TXT_AllocTxt_objects",
+      "name": "AllocTxtObjects",
       "address": "0063f690",
       "lines": [
         {
@@ -15,7 +15,7 @@
       "namespace": "D2Common::DATATBLS::ObjectTbls",
       "calledFunctions": [
         "CompileTxt",
-        "TXT_AllocTxt_objects",
+        "AllocTxtObjects",
         "memset",
         "GetStringByKey",
         "strncpy"
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "name": "TXT_Objects_GetLine",
+      "name": "ObjectsGetLine",
       "address": "00640e90",
       "lines": [
         {
@@ -44,7 +44,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ObjectTbls",
       "calledFunctions": [
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "name": "TXT_FreeTxt_Objects",
+      "name": "FreeTxtObjects",
       "address": "00640ee0",
       "lines": [
         {
@@ -72,13 +72,13 @@
       ],
       "namespace": "D2Common::DATATBLS::ObjectTbls",
       "calledFunctions": [
-        "TXT_FreeTxt_Objects",
+        "FreeTxtObjects",
         "UnloadBin"
       ],
       "dh": "6341ec46"
     },
     {
-      "name": "OBJECTTBLS_FreeObjGroupTxt",
+      "name": "FreeObjGroupTxt",
       "address": "00640f00",
       "lines": [
         {
@@ -88,13 +88,13 @@
       ],
       "namespace": "D2Common::DATATBLS::ObjectTbls",
       "calledFunctions": [
-        "OBJECTTBLS_FreeObjGroupTxt",
+        "FreeObjGroupTxt",
         "UnloadBin"
       ],
       "dh": "76d4abc7"
     },
     {
-      "name": "TXT_AllocTxt_objgroup",
+      "name": "AllocTxtObjgroup",
       "address": "00640f20",
       "lines": [
         {
@@ -105,7 +105,7 @@
       "namespace": "D2Common::DATATBLS::ObjectTbls",
       "calledFunctions": [
         "CompileTxt",
-        "TXT_AllocTxt_objgroup"
+        "AllocTxtObjgroup"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -120,7 +120,7 @@
       ]
     },
     {
-      "name": "DATATBLS_GetObjGroupTxtRecord",
+      "name": "GetObjGroupTxtRecord",
       "address": "006412f0",
       "lines": [
         {
@@ -130,7 +130,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ObjectTbls",
       "calledFunctions": [
-        "DATATBLS_GetObjGroupTxtRecord"
+        "GetObjGroupTxtRecord"
       ],
       "usedTypes": [
         "D2ObjGroupTxt",
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_shrines",
+      "name": "AllocTxtShrines",
       "address": "00641320",
       "lines": [
         {
@@ -155,7 +155,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ObjectTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_shrines",
+        "AllocTxtShrines",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -171,7 +171,7 @@
       ]
     },
     {
-      "name": "TXT_Shrines_GetLine",
+      "name": "ShrinesGetLine",
       "address": "006414b0",
       "lines": [
         {
@@ -181,7 +181,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ObjectTbls",
       "calledFunctions": [
-        "TXT_Shrines_GetLine",
+        "ShrinesGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -217,7 +217,7 @@
       "dh": "76ac1b0e"
     },
     {
-      "name": "TXT_Shrines_Free",
+      "name": "ShrinesFree",
       "address": "00641510",
       "lines": [
         {
@@ -227,7 +227,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ObjectTbls",
       "calledFunctions": [
-        "TXT_Shrines_Free",
+        "ShrinesFree",
         "UnloadBin"
       ],
       "dh": "b7b1cdd1"

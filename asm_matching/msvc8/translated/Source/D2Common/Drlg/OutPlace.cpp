@@ -70,31 +70,31 @@ static int gRoadPresetIdLookupTable[24] = {
 D2DrlgLevelDataList ACT1_D2DrlgLevelData1 = {
     /* .aEntry = */ {
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE1,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE1,
             /* .neD2LevelId = */ LEVEL_StonyField,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE2,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE2,
             /* .neD2LevelId = */ LEVEL_ColdPlains,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE3,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE3,
             /* .neD2LevelId = */ LEVEL_BloodMoor,
             /* .nNodeLevelEntryIdPrev = */ 0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE4,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE4,
             /* .neD2LevelId = */ LEVEL_RogueEncampment,
             /* .nNodeLevelEntryIdPrev = */ 0x2,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE2,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE2,
             /* .neD2LevelId = */ LEVEL_BurialGrounds,
             /* .nNodeLevelEntryIdPrev = */ 0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
@@ -164,31 +164,31 @@ D2DrlgLevelDataList ACT1_D2DrlgLevelData1 = {
 D2DrlgLevelDataList ACT1_D2DrlgLevelData2 = {
     /* .aEntry = */ {
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE1,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE1,
             /* .neD2LevelId = */ LEVEL_MooMooFarm,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE1,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE1,
             /* .neD2LevelId = */ LEVEL_MonasteryGate,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE5,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE5,
             /* .neD2LevelId = */ LEVEL_TamoeHighland,
             /* .nNodeLevelEntryIdPrev = */ 0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE2,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE2,
             /* .neD2LevelId = */ LEVEL_BlackMarsh,
             /* .nNodeLevelEntryIdPrev = */ 0x2,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE2,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE2,
             /* .neD2LevelId = */ LEVEL_DarkWood,
             /* .nNodeLevelEntryIdPrev = */ 0x3,
             /* .nNodeLevelEntryIdNext = */ -0x1
@@ -258,37 +258,37 @@ D2DrlgLevelDataList ACT1_D2DrlgLevelData2 = {
 D2DrlgLevelDataList ACT2_D2DrlgLevelData1 = {
     /* .aEntry = */ {
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE1,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE1,
             /* .neD2LevelId = */ LEVEL_LutGholein,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::DRLGPLACE_Adjacent2DirRandom,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::Adjacent2DirRandom,
             /* .neD2LevelId = */ LEVEL_RockyWaste,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLevelDataEntry,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LevelDataEntry,
             /* .neD2LevelId = */ LEVEL_DryHills,
             /* .nNodeLevelEntryIdPrev = */ 0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLevelDataEntry,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LevelDataEntry,
             /* .neD2LevelId = */ LEVEL_FarOasis,
             /* .nNodeLevelEntryIdPrev = */ 0x2,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLevelDataEntry,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LevelDataEntry,
             /* .neD2LevelId = */ LEVEL_LostCity,
             /* .nNodeLevelEntryIdPrev = */ 0x3,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::DRLGPLACE_Adjacent8DirAligned,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::Adjacent8DirAligned,
             /* .neD2LevelId = */ LEVEL_ValleyOfSnakes,
             /* .nNodeLevelEntryIdPrev = */ 0x4,
             /* .nNodeLevelEntryIdNext = */ -0x1
@@ -352,7 +352,7 @@ D2DrlgLevelDataList ACT2_D2DrlgLevelData1 = {
 D2DrlgLevelDataList ACT2_D2DrlgLevelData2 = {
     /* .aEntry = */ {
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE1,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE1,
             /* .neD2LevelId = */ LEVEL_CanyonOfTheMagi,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
@@ -446,13 +446,13 @@ D2DrlgLevelDataList ACT2_D2DrlgLevelData2 = {
 D2DrlgLevelDataList ACT5_D2DrlgLevelData3 = {
     /* .aEntry = */ {
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE1,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE1,
             /* .neD2LevelId = */ LEVEL_FogottenSands,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE1,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE1,
             /* .neD2LevelId = */ LEVEL_UberTristram,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
@@ -540,25 +540,25 @@ D2DrlgLevelDataList ACT5_D2DrlgLevelData3 = {
 D2DrlgLevelDataList ACT4_D2DrlgLevelData1 = {
     /* .aEntry = */ {
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE1,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE1,
             /* .neD2LevelId = */ LEVEL_ThePandemoniumFortress,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::DRLGPLACE_Adjacent4DirMirrored,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::Adjacent4DirMirrored,
             /* .neD2LevelId = */ LEVEL_OuterSteppes,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE2,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE2,
             /* .neD2LevelId = */ LEVEL_PlainsOfDespair,
             /* .nNodeLevelEntryIdPrev = */ 0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE2,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE2,
             /* .neD2LevelId = */ LEVEL_CityOfTheDamned,
             /* .nNodeLevelEntryIdPrev = */ 0x2,
             /* .nNodeLevelEntryIdNext = */ -0x1
@@ -634,7 +634,7 @@ D2DrlgLevelDataList ACT4_D2DrlgLevelData1 = {
 D2DrlgLevelDataList ACT4_D2DrlgLevelData2 = {
     /* .aEntry = */ {
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE1,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE1,
             /* .neD2LevelId = */ LEVEL_ChaosSanctuary,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
@@ -728,25 +728,25 @@ D2DrlgLevelDataList ACT4_D2DrlgLevelData2 = {
 static D2DrlgLevelDataList ACT5_D2DrlgLevelData1 = {
     /* .aEntry = */ {
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE1,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE1,
             /* .neD2LevelId = */ LEVEL_Harrogath,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::fpLDE1,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::LDE1,
             /* .neD2LevelId = */ LEVEL_BloodyFoothills,
             /* .nNodeLevelEntryIdPrev = */ 0x0,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::DRLGPLACE_OrientedFixedOffset,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::OrientedFixedOffset,
             /* .neD2LevelId = */ LEVEL_FrigidHighlands,
             /* .nNodeLevelEntryIdPrev = */ 0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
         },
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::DRLGPLACE_OrientedTableLookup,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::OrientedTableLookup,
             /* .neD2LevelId = */ LEVEL_ArreatPlateau,
             /* .nNodeLevelEntryIdPrev = */ 0x2,
             /* .nNodeLevelEntryIdNext = */ -0x1
@@ -822,7 +822,7 @@ static D2DrlgLevelDataList ACT5_D2DrlgLevelData1 = {
 static D2DrlgLevelDataList ACT5_D2DrlgLevelData2 = {
     /* .aEntry = */ {
         {
-            /* .nfpLevelDataEntry = */ &D2Common::Drlg::DRLGPLACE_OrientedAbsolutePos,
+            /* .nfpLevelDataEntry = */ &D2Common::Drlg::OrientedAbsolutePos,
             /* .neD2LevelId = */ LEVEL_FrozenTundra,
             /* .nNodeLevelEntryIdPrev = */ -0x1,
             /* .nNodeLevelEntryIdNext = */ -0x1
@@ -1012,7 +1012,7 @@ namespace D2Common { namespace Drlg { namespace OutPlace {
 
 // Looks up road preset ID from direction data tables.
 // 1.14d mac: 00158400
-D2_INLINE int32_t __fastcall DRLGOUTPLACE_GetRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nRoadType) {
+D2_INLINE int32_t __fastcall GetRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nRoadType) {
     int32_t nDirection = gaRoadPresetDirectionLookup[nDirX + nDirY * 3 + 4];
     if (nRoadType >= 4) {
       return gRoadPresetIdLookupTable[nRoadType - 4 + nDirection * 2];
@@ -1023,7 +1023,7 @@ D2_INLINE int32_t __fastcall DRLGOUTPLACE_GetRoadPresetId(int32_t nDirX, int32_t
 
 // Extended road preset lookup with directional offsets.
 // 1.14d mac: 00158441
-D2_INLINE int32_t __fastcall DRLGOUTPLACE_GetAdjacentRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nPrevDirX, int32_t nPrevDirY, int32_t nRoadType) {
+D2_INLINE int32_t __fastcall GetAdjacentRoadPresetId(int32_t nDirX, int32_t nDirY, int32_t nPrevDirX, int32_t nPrevDirY, int32_t nRoadType) {
     if (nDirX < 0) {
       nDirX += -2;
     } else if (0 < nDirX) {
@@ -1058,7 +1058,7 @@ D2_FORCEINLINE int32_t __fastcall DRLGOUTPLACE_GetRoadTypeInline(D2DrlgLevelStrc
       case 0x1b:
         return 3;
       case 0x1f:
-        return OutSiege::DRLGOUTROOM_GetGridDivisionSize(pLevel);
+        return OutSiege::GetGridDivisionSize(pLevel);
     }
 
     return -1;
@@ -1111,8 +1111,8 @@ void __fastcall SetOutGridLinkFlags(D2DrlgLevelStrc * pLevel) {
       if (pDrlgVertex->dwFlags & 1) {
         nLinkVisFlag = Outdoors::GetOutLinkVisFlag(pLevel, pDrlgVertex);
         const uint32_t nGridFlags = pDrlgVertex->nDirection != 0 ? 0x3U : 0x1U;
-        DrlgGrid::DRLGGRID_SetEdgeGridFlags(&pLevelData->sGridLink, pDrlgVertex, nLinkVisFlag, 0, 1);
-        DrlgGrid::DRLGGRID_SetEdgeGridFlags(&pLevelData->sGridOutdoor, pDrlgVertex, nGridFlags, 0, 1);
+        DrlgGrid::SetEdgeGridFlags(&pLevelData->sGridLink, pDrlgVertex, nLinkVisFlag, 0, 1);
+        DrlgGrid::SetEdgeGridFlags(&pLevelData->sGridOutdoor, pDrlgVertex, nGridFlags, 0, 1);
       }
 
       pDrlgVertex = pNextVertex;
@@ -1188,7 +1188,7 @@ void __fastcall PlaceAct1245OutdoorBorders(D2DrlgLevelStrc * pLevel) {
 
       uint8_t nDirection = pVertex->nDirection;
       int nGridFlags = nDirection != 0 ? 3 : 1;
-      int nPresetId = DRLGOUTPLACE_GetRoadPresetId(nDx, nDy, DRLGOUTPLACE_GetRoadTypeInline(pLevel, nDirection != 0));
+      int nPresetId = GetRoadPresetId(nDx, nDy, DRLGOUTPLACE_GetRoadTypeInline(pLevel, nDirection != 0));
 
       if (!(pVertex->dwFlags & 2)) {
         while (nCurX != nNextX || nCurY != nNextY) {
@@ -1241,15 +1241,15 @@ void __fastcall PlaceAct1245OutdoorBorders(D2DrlgLevelStrc * pLevel) {
       int nRoadType = DRLGOUTPLACE_GetRoadTypeInline(pLevel, nDirection != 0);
       if (pVertex->dwFlags & 2) {
         if (pNext->dwFlags & 2) {
-          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetId(nDx, nDy, nNextDx, nNextDy, nRoadType);
+          nPresetId = GetAdjacentRoadPresetId(nDx, nDy, nNextDx, nNextDy, nRoadType);
         } else {
-          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetId(nDx, nDy, 2 * nNextDx, 2 * nNextDy, nRoadType);
+          nPresetId = GetAdjacentRoadPresetId(nDx, nDy, 2 * nNextDx, 2 * nNextDy, nRoadType);
         }
       } else {
         if (pNext->dwFlags & 2) {
-          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetId(2 * nDx, 2 * nDy, nNextDx, nNextDy, nRoadType);
+          nPresetId = GetAdjacentRoadPresetId(2 * nDx, 2 * nDy, nNextDx, nNextDy, nRoadType);
         } else {
-          nPresetId = DRLGOUTPLACE_GetAdjacentRoadPresetId(2 * nDx, 2 * nDy, 2 * nNextDx, 2 * nNextDy, nRoadType);
+          nPresetId = GetAdjacentRoadPresetId(2 * nDx, 2 * nDy, 2 * nNextDx, 2 * nNextDy, nRoadType);
         }
       }
 
@@ -1290,7 +1290,7 @@ static unsigned int gdwDrlgLevelPlacementFlags; D2_STATIC_GUARD_BSS(gdwDrlgLevel
 // Adjusts position by +/-16 or +/-8 based on sub-variant.
 // UNREFERENCED - likely dead code or cut from final build.
 // 1.14d mac: 0015b242
-static D2_INLINE void __stdcall DRLGOUTPLACE_CalcEdgeBorderCoords(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
+static D2_INLINE void __stdcall sCalcEdgeBorderCoords(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
     switch (nDirection) {
       case 0:
         pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x;
@@ -1335,7 +1335,7 @@ static D2_INLINE void __stdcall DRLGOUTPLACE_CalcEdgeBorderCoords(D2DrlgCoordsSt
 // nDirection = direction (0-3), pOutCoords = output rect.
 // UNREFERENCED - likely dead code or cut from final build.
 // 1.14d mac: 0015b300
-static D2_INLINE void __stdcall DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
+static D2_INLINE void __stdcall sCalcEdgeBorderCoordsFlipped(D2DrlgCoordsStrc * pOutCoords, D2DrlgCoordsStrc * pLevelCoords, int32_t nVariant, int32_t nDirection) {
     switch (nDirection) {
       case 0:
         pOutCoords->WorldPosition.x = pLevelCoords->WorldPosition.x + pLevelCoords->WorldSize.x - pOutCoords->WorldSize.x;
@@ -1381,7 +1381,7 @@ static D2_INLINE void __stdcall DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped(D2DrlgC
 // Adjusts by +/- (w/2 + 8) or (h/2 + 8) for centering on corners.
 // UNREFERENCED - likely dead code or cut from final build.
 // 1.14d mac: 0015b6de
-static void __stdcall DRLGOUTPLACE_CalcCornerBorderCoords(D2DrlgCoordsStrc * pLevelCoords, D2DrlgCoordsStrc * pOutCoords, int32_t nVariant, int32_t nCornerType) {
+static void __stdcall sCalcCornerBorderCoords(D2DrlgCoordsStrc * pLevelCoords, D2DrlgCoordsStrc * pOutCoords, int32_t nVariant, int32_t nCornerType) {
     int nAdjustedPos;
     switch (nCornerType) {
       case 0:
@@ -1459,12 +1459,12 @@ static void __stdcall DRLGOUTPLACE_CalcCornerBorderCoords(D2DrlgCoordsStrc * pLe
 }
 
 // 1.14d mac: 0015af9e
-BOOL __fastcall fpLDE1(D2DrlgLevelPlacementStrc * pLevelUnknown) {
+BOOL __fastcall LDE1(D2DrlgLevelPlacementStrc * pLevelUnknown) {
     if (pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode] == -1) {
       pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode] = pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode];
     }
 
-    D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(pLevelUnknown->neD2LevelId);
+    D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(pLevelUnknown->neD2LevelId);
     pLevelUnknown->aCoordsAndSize[pLevelUnknown->nCurrentNode].WorldPosition.x = pLevelDefs->OffsetX;
     pLevelUnknown->aCoordsAndSize[pLevelUnknown->nCurrentNode].WorldPosition.y = pLevelDefs->OffsetY;
     return 1;
@@ -1535,7 +1535,7 @@ static inline void DRLGPLACE_SetAdjacentCoords8Dir(D2DrlgCoordsStrc * pPrevCoord
 
 // Level-placement direction-enumeration callback (all 4 cardinal directions). On first call for a node, picks a random initial direction from the seeded RNG; on subsequent calls advances to the next direction (mod 4). Computes the candidate world-position of the current node relative to its predecessor's coords for each direction. Returns FALSE when all 4 directions have been exhausted.
 // 1.14d mac: 0015b186
-BOOL __fastcall fpLDE2(D2DrlgLevelPlacementStrc * pLevelUnknown) {
+BOOL __fastcall LDE2(D2DrlgLevelPlacementStrc * pLevelUnknown) {
     if (pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode] == -1) {
       pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode] = D2_SeedRoll(&pLevelUnknown->sSeed) & 3;
       pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode] = pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode];
@@ -1548,13 +1548,13 @@ BOOL __fastcall fpLDE2(D2DrlgLevelPlacementStrc * pLevelUnknown) {
       pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode] = nNextDir;
     }
 
-    DRLGOUTPLACE_CalcEdgeBorderCoords(&pLevelUnknown->aCoordsAndSize[pLevelUnknown->nCurrentNode], &pLevelUnknown->aCoordsAndSize[pLevelUnknown->pLevelData->aEntry[pLevelUnknown->nCurrentNode].nNodeLevelEntryIdPrev], 1, pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode]);
+    sCalcEdgeBorderCoords(&pLevelUnknown->aCoordsAndSize[pLevelUnknown->nCurrentNode], &pLevelUnknown->aCoordsAndSize[pLevelUnknown->pLevelData->aEntry[pLevelUnknown->nCurrentNode].nNodeLevelEntryIdPrev], 1, pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode]);
     return 1;
 }
 
 // DRLG level-placement iterator: for the current node in pLevelUnknown, seeds or advances a directional-rotation state (8 compass directions, mod-8 wraparound) then computes the node's world-space position relative to its predecessor entry. Returns 0 when all 8 directions have been exhausted for this node (backtrack signal), 1 on a valid placement.
 // 1.14d mac: 0015b566
-BOOL __fastcall fpLevelDataEntry(D2DrlgLevelPlacementStrc * pLevelUnknown) {
+BOOL __fastcall LevelDataEntry(D2DrlgLevelPlacementStrc * pLevelUnknown) {
     if (pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode] == -1) {
       pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode] = D2_SeedRoll(&pLevelUnknown->sSeed) & 7;
       pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode] = pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode];
@@ -1573,7 +1573,7 @@ BOOL __fastcall fpLevelDataEntry(D2DrlgLevelPlacementStrc * pLevelUnknown) {
 
 // DRLG level placement direction/flip iterator. Given the current node in pLevelUnknown, advances to the next (direction, flip) combination using the level seed RNG. On the first call initialises the direction and flip state; on subsequent calls steps to the next combo, returning FALSE when all combos for this node are exhausted. Computes the world-space position of the node relative to its predecessor entry for each of the 4 compass directions and 2 flip states.
 // 1.14d mac: 0015bbea
-BOOL __fastcall fpLDE4(D2DrlgLevelPlacementStrc * pLevelUnknown) {
+BOOL __fastcall LDE4(D2DrlgLevelPlacementStrc * pLevelUnknown) {
     uint32_t nFlipNext;
     LONG nOffsetX;
     uint32_t sNextSeed;
@@ -1653,7 +1653,7 @@ BOOL __fastcall fpLDE4(D2DrlgLevelPlacementStrc * pLevelUnknown) {
 
 // DRLG level-placement step callback (LDE variant 3): computes the world position and size of the current maze/level node relative to its predecessor. On first visit for a node it seed-randomizes an initial direction (0..3) and flip bit; on later visits it advances the direction/step counter and returns FALSE when it cycles back to the initial state (no more placements). Sets the node's WorldSize (0x38x0x60 or rotated 0x60x0x38 by orientation) then, switching on direction and step parity, positions it adjacent to the previous node's coords (with 0x10 gap adjustments). Returns TRUE while a valid placement was produced, FALSE when exhausted.
 // 1.14d mac: 0015ba7c
-BOOL __fastcall fpLDE3(D2DrlgLevelPlacementStrc * pLevelUnknown) {
+BOOL __fastcall LDE3(D2DrlgLevelPlacementStrc * pLevelUnknown) {
     if (pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode] == -1) {
       pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode] = D2_SeedRoll(&pLevelUnknown->sSeed) & 3;
       pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode] = pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode];
@@ -1676,16 +1676,16 @@ BOOL __fastcall fpLDE3(D2DrlgLevelPlacementStrc * pLevelUnknown) {
     int nCurrentNode = pLevelUnknown->nCurrentNode;
     D2DrlgCoordsStrc* pPrevCoords = &pLevelUnknown->aCoordsAndSize[pLevelUnknown->pLevelData->aEntry[nCurrentNode].nNodeLevelEntryIdPrev];
     if (pLevelUnknown->aStepCounter[nCurrentNode] == 1) {
-      DRLGOUTPLACE_CalcEdgeBorderCoords(&pLevelUnknown->aCoordsAndSize[nCurrentNode], pPrevCoords, 1, pLevelUnknown->aCurrentDir[nCurrentNode]);
+      sCalcEdgeBorderCoords(&pLevelUnknown->aCoordsAndSize[nCurrentNode], pPrevCoords, 1, pLevelUnknown->aCurrentDir[nCurrentNode]);
     } else {
-      DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped(&pLevelUnknown->aCoordsAndSize[nCurrentNode], pPrevCoords, 1, pLevelUnknown->aCurrentDir[nCurrentNode]);
+      sCalcEdgeBorderCoordsFlipped(&pLevelUnknown->aCoordsAndSize[nCurrentNode], pPrevCoords, 1, pLevelUnknown->aCurrentDir[nCurrentNode]);
     }
 
     return 1;
 }
 
 // 1.14d mac: 0015ba0b
-BOOL __fastcall fpLDE5(D2DrlgLevelPlacementStrc * pLevelUnknown) {
+BOOL __fastcall LDE5(D2DrlgLevelPlacementStrc * pLevelUnknown) {
     pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode] = 0;
     pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode] = pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode];
     int nCurrentNode = pLevelUnknown->nCurrentNode;
@@ -1713,7 +1713,7 @@ BOOL __fastcall fpLDE5(D2DrlgLevelPlacementStrc * pLevelUnknown) {
 
 // Level-placement direction-enumeration callback restricted to 2 adjacent directions (dirs 1 and 2). On first call picks one of the two randomly from the seeded RNG; on the second call tries the other; returns FALSE when both are exhausted. Computes candidate world-position of the current node relative to its predecessor for each tried direction. Used by the placement backtracker for corridors/narrow-linkage nodes.
 // 1.14d mac: 0015b49c
-BOOL __fastcall DRLGPLACE_Adjacent2DirRandom(D2DrlgLevelPlacementStrc * pLevelUnknown) {
+BOOL __fastcall Adjacent2DirRandom(D2DrlgLevelPlacementStrc * pLevelUnknown) {
     uint32_t sNextSeed;
     int nNodeIdx = pLevelUnknown->nCurrentNode;
     if (pLevelUnknown->aInitialDir[nNodeIdx] == -1) {
@@ -1761,7 +1761,7 @@ BOOL __fastcall DRLGPLACE_Adjacent2DirRandom(D2DrlgLevelPlacementStrc * pLevelUn
 
 // For the current placement node, iterates through all 8 cardinal/diagonal directions (seeded randomly on first visit) and positions the node adjacent to its predecessor in the chosen direction. Returns FALSE when all 8 directions have been exhausted (backtrack signal).
 // 1.14d mac: 0015b622
-BOOL __fastcall DRLGPLACE_Adjacent8DirAligned(D2DrlgLevelPlacementStrc * pLevelUnknown) {
+BOOL __fastcall Adjacent8DirAligned(D2DrlgLevelPlacementStrc * pLevelUnknown) {
     if (pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode] == -1) {
       pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode] = D2_SeedRoll(&pLevelUnknown->sSeed) & 7;
       pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode] = pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode];
@@ -1780,7 +1780,7 @@ BOOL __fastcall DRLGPLACE_Adjacent8DirAligned(D2DrlgLevelPlacementStrc * pLevelU
 
 // Places the current DRLG level node adjacent to its predecessor in one of 4 cardinal directions (dir 0-3), with random mirroring controlled by a single seed bit. Sets the node's WorldPosition relative to the previous node's WorldPosition+WorldSize; the mirrored path sets gdwDrlgLevelPlacementFlags=0x800000 (connector side flag) and the non-mirrored path sets 0x400000. Always returns TRUE.
 // 1.14d mac: 0015b0cd
-BOOL __fastcall DRLGPLACE_Adjacent4DirMirrored(D2DrlgLevelPlacementStrc * pLevelUnknown) {
+BOOL __fastcall Adjacent4DirMirrored(D2DrlgLevelPlacementStrc * pLevelUnknown) {
     pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode] = 3;
     pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode] = pLevelUnknown->aInitialDir[pLevelUnknown->nCurrentNode];
     int nPrevNode = pLevelUnknown->pLevelData->aEntry[pLevelUnknown->nCurrentNode].nNodeLevelEntryIdPrev;
@@ -1836,7 +1836,7 @@ BOOL __fastcall DRLGPLACE_Adjacent4DirMirrored(D2DrlgLevelPlacementStrc * pLevel
 
 // DRLG Act 1 wilderness level-placement validator (level-data fn 1). For the candidate placement at index nIndexMax, checks its room rect does not overlap any prior placed room (FreeRoomEx) except its declared previous node. Then applies level-specific rules: Rogue Encampment returns a layout code from RogueEncampentLayout indexed by the current and previous nodes' direction/step counters; Burial Grounds rejects (returns 0) if another entry shares the same previous-node and same current direction. Returns 1 (valid) / 0 (invalid) or the encampment layout selector. Part of the recursive Act 1 level graph builder.
 // 1.14d mac: 0015b7f0
-int32_t __fastcall DRLGPLACE_ACT1_ValidatePlacementList1(D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax) {
+int32_t __fastcall CheckPlacementList1(D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax) {
     // Static local variables (originally global data)
     static int RogueEncampentLayout[64] = {
     0x1,
@@ -1903,7 +1903,7 @@ int32_t __fastcall DRLGPLACE_ACT1_ValidatePlacementList1(D2DrlgLevelPlacementStr
     0x0,
     0x1,
     0x1
-}; D2_STATIC_GUARD(RogueEncampentLayout, "D2Common::Drlg::DRLGPLACE_ACT1_ValidatePlacementList1::RogueEncampentLayout");
+}; D2_STATIC_GUARD(RogueEncampentLayout, "D2Common::Drlg::CheckPlacementList1::RogueEncampentLayout");
 
     int* pLevelDataEntryPtr;
     int* pCurrentDirPtr;
@@ -1912,7 +1912,7 @@ int32_t __fastcall DRLGPLACE_ACT1_ValidatePlacementList1(D2DrlgLevelPlacementStr
     if (nIndexMax > 0) {
       D2DrlgCoordsStrc* pCoords = pLevelUnknown->aCoordsAndSize;
       for (; i < nIndexMax; i++, pCoords++) {
-        if (i != nPrevId && !DrlgRoom::DRLGROOM_CoordsWithinDistance(pLevelUnknown->aCoordsAndSize + nIndexMax, pCoords, 0)) {
+        if (i != nPrevId && !DrlgRoom::CoordsWithinDistance(pLevelUnknown->aCoordsAndSize + nIndexMax, pCoords, 0)) {
           return 0;
         }
       }
@@ -1948,7 +1948,7 @@ int32_t __fastcall DRLGPLACE_ACT1_ValidatePlacementList1(D2DrlgLevelPlacementStr
 
 // Validates that the candidate node at nIndexMax does not overlap any previously placed nodes (excluding its predecessor). As a special Act 1 rule, it also temporarily inflates node 0's bounding box by 200 units north/south and checks non-overlap against the last node, enforcing a minimum gap between the dungeon entrance and exit.
 // 1.14d mac: 0015b956
-int __fastcall DRLGPLACE_ACT1_ValidatePlacementList2WithGap(D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax) {
+int __fastcall CheckPlacementList2WithGap(D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax) {
     int _bNoOverlap;
     bool bNoOverlap;
     int nPrevId = ACT1_D2DrlgLevelData2.aEntry[nIndexMax].nNodeLevelEntryIdPrev;
@@ -1958,7 +1958,7 @@ int __fastcall DRLGPLACE_ACT1_ValidatePlacementList2WithGap(D2DrlgLevelPlacement
       pCoords = pLevelUnknown->aCoordsAndSize;
       do {
         if (i != nPrevId) {
-          _bNoOverlap = DrlgRoom::DRLGROOM_CoordsWithinDistance(pLevelUnknown->aCoordsAndSize + nIndexMax, pCoords, 0);
+          _bNoOverlap = DrlgRoom::CoordsWithinDistance(pLevelUnknown->aCoordsAndSize + nIndexMax, pCoords, 0);
           if (!_bNoOverlap) {
             return 0;
           }
@@ -1973,7 +1973,7 @@ int __fastcall DRLGPLACE_ACT1_ValidatePlacementList2WithGap(D2DrlgLevelPlacement
     if (nIndexMax) {
       pLevelUnknown->aCoordsAndSize[0].WorldSize.y += 200;
       pLevelUnknown->aCoordsAndSize[0].WorldPosition.y += -200;
-      nPrevId = DrlgRoom::DRLGROOM_CoordsWithinDistance(pLevelUnknown->aCoordsAndSize, pLevelUnknown->aCoordsAndSize + i, 0);
+      nPrevId = DrlgRoom::CoordsWithinDistance(pLevelUnknown->aCoordsAndSize, pLevelUnknown->aCoordsAndSize + i, 0);
       pLevelUnknown->aCoordsAndSize[0].WorldSize.y += -200;
       pLevelUnknown->aCoordsAndSize[0].WorldPosition.y += 200;
     }
@@ -1982,7 +1982,7 @@ int __fastcall DRLGPLACE_ACT1_ValidatePlacementList2WithGap(D2DrlgLevelPlacement
 }
 
 // 1.14d mac: 0015b3c0
-int32_t __fastcall DRLGPLACE_ACT2_ValidatePlacementList1(D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax) {
+int32_t __fastcall CheckPlacementList1B(D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax) {
     int _bNoOverlap;
     bool bNoOverlap;
     int nPrevId = ACT2_D2DrlgLevelData1.aEntry[nIndexMax].nNodeLevelEntryIdPrev;
@@ -1991,7 +1991,7 @@ int32_t __fastcall DRLGPLACE_ACT2_ValidatePlacementList1(D2DrlgLevelPlacementStr
       D2DrlgCoordsStrc* pCoords = pLevelUnknown->aCoordsAndSize;
       do {
         if (i != nPrevId) {
-          _bNoOverlap = DrlgRoom::DRLGROOM_CoordsWithinDistance(pLevelUnknown->aCoordsAndSize + nIndexMax, pCoords, 0);
+          _bNoOverlap = DrlgRoom::CoordsWithinDistance(pLevelUnknown->aCoordsAndSize + nIndexMax, pCoords, 0);
           if (!_bNoOverlap) {
             return 0;
           }
@@ -2006,7 +2006,7 @@ int32_t __fastcall DRLGPLACE_ACT2_ValidatePlacementList1(D2DrlgLevelPlacementStr
 }
 
 // 1.14d mac: 0015b42e
-int __fastcall DRLGPLACE_ACT2_ValidatePlacementList2(D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax) {
+int __fastcall CheckPlacementList2(D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax) {
     int _bNoOverlap;
     bool bNoOverlap;
     int nPrevId = ACT2_D2DrlgLevelData2.aEntry[nIndexMax].nNodeLevelEntryIdPrev;
@@ -2015,7 +2015,7 @@ int __fastcall DRLGPLACE_ACT2_ValidatePlacementList2(D2DrlgLevelPlacementStrc * 
       D2DrlgCoordsStrc* pCoords = pLevelUnknown->aCoordsAndSize;
       do {
         if (i != nPrevId) {
-          _bNoOverlap = DrlgRoom::DRLGROOM_CoordsWithinDistance(pLevelUnknown->aCoordsAndSize + nIndexMax, pCoords, 0);
+          _bNoOverlap = DrlgRoom::CoordsWithinDistance(pLevelUnknown->aCoordsAndSize + nIndexMax, pCoords, 0);
           if (!_bNoOverlap) {
             return 0;
           }
@@ -2030,7 +2030,7 @@ int __fastcall DRLGPLACE_ACT2_ValidatePlacementList2(D2DrlgLevelPlacementStrc * 
 }
 
 // 1.14d mac: 0015af30
-int32_t __fastcall DRLGPLACE_ACT5_ValidatePlacementList3(D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax) {
+int32_t __fastcall CheckPlacementList3(D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax) {
     int _bNoOverlap;
     bool bNoOverlap;
     int nPrevId = ACT5_D2DrlgLevelData3.aEntry[nIndexMax].nNodeLevelEntryIdPrev;
@@ -2039,7 +2039,7 @@ int32_t __fastcall DRLGPLACE_ACT5_ValidatePlacementList3(D2DrlgLevelPlacementStr
       D2DrlgCoordsStrc* pCoords = pLevelUnknown->aCoordsAndSize;
       do {
         if (i != nPrevId) {
-          _bNoOverlap = DrlgRoom::DRLGROOM_CoordsWithinDistance(pLevelUnknown->aCoordsAndSize + nIndexMax, pCoords, 0);
+          _bNoOverlap = DrlgRoom::CoordsWithinDistance(pLevelUnknown->aCoordsAndSize + nIndexMax, pCoords, 0);
           if (!_bNoOverlap) {
             return 0;
           }
@@ -2054,7 +2054,7 @@ int32_t __fastcall DRLGPLACE_ACT5_ValidatePlacementList3(D2DrlgLevelPlacementStr
 }
 
 // 1.14d mac: 0015aff1
-int32_t __fastcall DRLGPLACE_ACT4_ValidatePlacementList1(D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax) {
+int32_t __fastcall CheckPlacementList1C(D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax) {
     int _bNoOverlap;
     bool bNoOverlap;
     int nPrevId = ACT4_D2DrlgLevelData1.aEntry[nIndexMax].nNodeLevelEntryIdPrev;
@@ -2063,7 +2063,7 @@ int32_t __fastcall DRLGPLACE_ACT4_ValidatePlacementList1(D2DrlgLevelPlacementStr
       D2DrlgCoordsStrc* pCoords = pLevelUnknown->aCoordsAndSize;
       do {
         if (i != nPrevId) {
-          _bNoOverlap = DrlgRoom::DRLGROOM_CoordsWithinDistance(pLevelUnknown->aCoordsAndSize + nIndexMax, pCoords, 0);
+          _bNoOverlap = DrlgRoom::CoordsWithinDistance(pLevelUnknown->aCoordsAndSize + nIndexMax, pCoords, 0);
           if (!_bNoOverlap) {
             return 0;
           }
@@ -2078,7 +2078,7 @@ int32_t __fastcall DRLGPLACE_ACT4_ValidatePlacementList1(D2DrlgLevelPlacementStr
 }
 
 // 1.14d mac: 0015b05f
-int __fastcall DRLGPLACE_ACT4_ValidatePlacementList2(D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax) {
+int __fastcall CheckPlacementList2B(D2DrlgLevelPlacementStrc * pLevelUnknown, int32_t nIndexMax) {
     int _bNoOverlap;
     bool bNoOverlap;
     int nPrevId = ACT4_D2DrlgLevelData2.aEntry[nIndexMax].nNodeLevelEntryIdPrev;
@@ -2087,7 +2087,7 @@ int __fastcall DRLGPLACE_ACT4_ValidatePlacementList2(D2DrlgLevelPlacementStrc * 
       D2DrlgCoordsStrc* pCoords = pLevelUnknown->aCoordsAndSize;
       do {
         if (i != nPrevId) {
-          _bNoOverlap = DrlgRoom::DRLGROOM_CoordsWithinDistance(pLevelUnknown->aCoordsAndSize + nIndexMax, pCoords, 0);
+          _bNoOverlap = DrlgRoom::CoordsWithinDistance(pLevelUnknown->aCoordsAndSize + nIndexMax, pCoords, 0);
           if (!_bNoOverlap) {
             return 0;
           }
@@ -2103,7 +2103,7 @@ int __fastcall DRLGPLACE_ACT4_ValidatePlacementList2(D2DrlgLevelPlacementStrc * 
 
 // For outdoor (eDrlgType==3) Act 1 wilderness levels, walks the gaWildernessLevelSeedOffsets table and OR-writes orientation/connectivity flags into the level's pDrlgLevelData. Each 30-entry table record encodes five conditional rules matching level ID, excluded IDs, and two direction-table values; matching rules contribute a flag bit to the level data.
 // 1.14d mac: 0015b8f1
-void __fastcall ACT1_fpLevelDataFn2_A(D2DrlgLevelStrc * pLevel, int nNodeOffset, int * nDirTableBase) {
+void __fastcall SetWildernessLevelFlags(D2DrlgLevelStrc * pLevel, int nNodeOffset, int * nDirTableBase) {
     if (pLevel->eDrlgType != 3) {
       return;
     }
@@ -2116,16 +2116,16 @@ void __fastcall ACT1_fpLevelDataFn2_A(D2DrlgLevelStrc * pLevel, int nNodeOffset,
     }
 }
 
-static void * keep_00675de0 = (0 ? (DRLGOUTPLACE_CalcEdgeBorderCoords(*(D2DrlgCoordsStrc * *)0, *(D2DrlgCoordsStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00675eb0 = (0 ? (DRLGOUTPLACE_CalcEdgeBorderCoordsFlipped(*(D2DrlgCoordsStrc * *)0, *(D2DrlgCoordsStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00675f80 = (0 ? (DRLGOUTPLACE_CalcCornerBorderCoords(*(D2DrlgCoordsStrc * *)0, *(D2DrlgCoordsStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00675de0 = (0 ? (sCalcEdgeBorderCoords(*(D2DrlgCoordsStrc * *)0, *(D2DrlgCoordsStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00675eb0 = (0 ? (sCalcEdgeBorderCoordsFlipped(*(D2DrlgCoordsStrc * *)0, *(D2DrlgCoordsStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00675f80 = (0 ? (sCalcCornerBorderCoords(*(D2DrlgCoordsStrc * *)0, *(D2DrlgCoordsStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }} // namespace D2Common::Drlg
 
 namespace D2Common { namespace Drlg { namespace OutPlace {
 
 // Lays out a connected group of DRLG levels from a level-data list. Seeds a temporary placement struct from the DRLG seed, fills each node's world size from LevelDefs (per difficulty), then drives a placement callback per node with backtracking (failed placement rewinds to the previous node). Second pass allocates each level (GetLevelAndAlloc), copies computed world position/size, sets the preset file for Rogue Encampment (1) / Lut Gholein (0x28) from the placement direction, and for Black Marsh (6) picks the Outer Cloister (0x1b) layout file via seed advance, invokes the optional per-level callback, and wires prev/next warp connections (skipped for act 4). Inputs: level-data list, two optional callbacks, target DRLG.
-static void __stdcall DRLGLEVEL_ParseLevelData(D2DrlgLevelDataList * pLevelData, fpLevelDataFn1 fnPlacementValidator, fpLevelDataFn2 fnLevelDataCallback, D2DrlgStrc * pDrlg) {
+static void __stdcall sParseLevelData(D2DrlgLevelDataList * pLevelData, fpLevelDataFn1 fnPlacementValidator, fpLevelDataFn2 fnLevelDataCallback, D2DrlgStrc * pDrlg) {
     D2DrlgLevelPlacementStrc tPlacement;
     memset(&tPlacement, 0, sizeof(tPlacement));
     D2DrlgLevelDataEntry* const pEntries = pLevelData->aEntry;
@@ -2145,7 +2145,7 @@ static void __stdcall DRLGLEVEL_ParseLevelData(D2DrlgLevelDataList * pLevelData,
     tPlacement.sSeed = pDrlg->nSeed;
 
     for (int i = 0; pEntries[i].neD2LevelId; ++i) {
-      D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(pEntries[i].neD2LevelId);
+      D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(pEntries[i].neD2LevelId);
       tPlacement.aCoordsAndSize[i].WorldSize.x = pLevelDefs->SizeX[pDrlg->nDifficulty];
       tPlacement.aCoordsAndSize[i].WorldSize.y = pLevelDefs->SizeY[pDrlg->nDifficulty];
     }
@@ -2220,17 +2220,17 @@ static void __stdcall DRLGLEVEL_ParseLevelData(D2DrlgLevelDataList * pLevelData,
 
       if (pDrlg->nActNo != 4) {
         if (eLevelIdPrev) {
-          D2DrlgActWarpsInfoStrc* pWarps = DRLGACT_AllocWarpsInfo(pDrlg, eLevelId);
-          D2DrlgActWarpsInfoStrc* pWarpsPrev = DRLGACT_AllocWarpsInfo(pDrlg, eLevelIdPrev);
-          DRLGACT_SetWarpConnection(pWarps, eLevelIdPrev, -1, -1);
-          DRLGACT_SetWarpConnection(pWarpsPrev, eLevelId, -1, -1);
+          D2DrlgActWarpsInfoStrc* pWarps = AllocWarpsInfo(pDrlg, eLevelId);
+          D2DrlgActWarpsInfoStrc* pWarpsPrev = AllocWarpsInfo(pDrlg, eLevelIdPrev);
+          SetWarpConnection(pWarps, eLevelIdPrev, -1, -1);
+          SetWarpConnection(pWarpsPrev, eLevelId, -1, -1);
         }
 
         if (eLevelIdNext) {
-          D2DrlgActWarpsInfoStrc* pWarps = DRLGACT_AllocWarpsInfo(pDrlg, eLevelId);
-          D2DrlgActWarpsInfoStrc* pWarpsNext = DRLGACT_AllocWarpsInfo(pDrlg, eLevelIdNext);
-          DRLGACT_SetWarpConnection(pWarps, eLevelIdNext, -1, -1);
-          DRLGACT_SetWarpConnection(pWarpsNext, eLevelId, -1, -1);
+          D2DrlgActWarpsInfoStrc* pWarps = AllocWarpsInfo(pDrlg, eLevelId);
+          D2DrlgActWarpsInfoStrc* pWarpsNext = AllocWarpsInfo(pDrlg, eLevelIdNext);
+          SetWarpConnection(pWarps, eLevelIdNext, -1, -1);
+          SetWarpConnection(pWarpsNext, eLevelId, -1, -1);
         }
       }
 
@@ -2239,8 +2239,8 @@ static void __stdcall DRLGLEVEL_ParseLevelData(D2DrlgLevelDataList * pLevelData,
     }
 }
 
-// Coordinate-adjacency warp connector over level range [eLevelFirst, nLevelLast]. For each ordered pair (outer,inner) in the range, alloc both levels and outer's warps-info; if outer!=inner and their coords are adjacent/overlapping (DRLGCOORDS_IsAdjacentOrOverlapping(...,-1)), set a warp connection (DRLGACT_SetWarpConnection(pWarps,inner,-1,-1)). Range params eLevelFirst(stack:0x4)/nLevelLast(stack:0x8) were dropped phantom stack params; pDrlgStrc in EBX (callee-saved). Act5 callers pass 0x6f..0x70 (recovered from call site 00678a96: PUSH 0x70; PUSH 0x6f; MOV EBX,ESI).
-static void __stdcall DRLGACT_SetWarpConnectionsBetweenTwoAreas(D2DrlgStrc * pDrlgStrc, eD2LevelId eLevelFirst, int nLevelLast) {
+// Coordinate-adjacency warp connector over level range [eLevelFirst, nLevelLast]. For each ordered pair (outer,inner) in the range, alloc both levels and outer's warps-info; if outer!=inner and their coords are adjacent/overlapping (IsAdjacentOrOverlapping(...,-1)), set a warp connection (SetWarpConnection(pWarps,inner,-1,-1)). Range params eLevelFirst(stack:0x4)/nLevelLast(stack:0x8) were dropped phantom stack params; pDrlgStrc in EBX (callee-saved). Act5 callers pass 0x6f..0x70 (recovered from call site 00678a96: PUSH 0x70; PUSH 0x6f; MOV EBX,ESI).
+static void __stdcall sSetWarpConnectionsBetweenTwoAreas(D2DrlgStrc * pDrlgStrc, eD2LevelId eLevelFirst, int nLevelLast) {
     D2DrlgActWarpsInfoStrc* pDrlgActWarpsInfo;
     D2DrlgLevelStrc* pLevel2;
     BOOL bAdjacent;
@@ -2249,14 +2249,14 @@ static void __stdcall DRLGACT_SetWarpConnectionsBetweenTwoAreas(D2DrlgStrc * pDr
     for (eLevelOuter = eLevelFirst; (int)eLevelOuter <= nLevelLast; eLevelOuter += LEVEL_RogueEncampment) {
       D2DrlgLevelStrc* pLevel1;
       pLevel1 = GetLevelAndAlloc(pDrlgStrc, eLevelOuter);
-      pDrlgActWarpsInfo = DRLGACT_AllocWarpsInfo(pDrlgStrc, eLevelOuter);
+      pDrlgActWarpsInfo = AllocWarpsInfo(pDrlgStrc, eLevelOuter);
       eLevelInner = eLevelFirst;
       do {
         if (eLevelOuter != eLevelInner) {
           pLevel2 = GetLevelAndAlloc(pDrlgStrc, eLevelInner);
-          bAdjacent = DrlgRoom::DRLGCOORDS_IsAdjacentOrOverlapping(&pLevel1->sCoordinatesAndSize, &pLevel2->sCoordinatesAndSize, -1);
+          bAdjacent = DrlgRoom::IsAdjacentOrOverlapping(&pLevel1->sCoordinatesAndSize, &pLevel2->sCoordinatesAndSize, -1);
           if (bAdjacent) {
-            DRLGACT_SetWarpConnection(pDrlgActWarpsInfo, eLevelInner, -1, -1);
+            SetWarpConnection(pDrlgActWarpsInfo, eLevelInner, -1, -1);
           }
         }
 
@@ -2267,7 +2267,7 @@ static void __stdcall DRLGACT_SetWarpConnectionsBetweenTwoAreas(D2DrlgStrc * pDr
 
 // Allocates a DrlgOrth connection between a level's RoomEx data and an adjacent level: allocates eLevel in pLevelData->pDrlg, computes the direction between the two levels' coordinate rects, then calls AllocDrlgOrth on the orth list at +0x264 of the level's wilderness data.
 // No caller in 1.14d (no call, jump or address reference in Game.exe).
-static void DRLGLEVEL_AllocOrthForAdjacentLevel(D2DrlgLevelStrc * pLevelData, eD2LevelId eLevel) {
+static void AllocOrthForAdjacentLevel(D2DrlgLevelStrc * pLevelData, eD2LevelId eLevel) {
     D2DrlgStrc* pDrlg;
     D2DrlgLevelDataWildernessLevel* pLevelDataBase = pLevelData->pDrlgLevelData.pDrlgLevelOutdoorsData;
     D2DrlgLevelStrc* pLevel = GetLevelAndAlloc(pLevelData->pDrlg, eLevel);
@@ -2276,7 +2276,7 @@ static void DRLGLEVEL_AllocOrthForAdjacentLevel(D2DrlgLevelStrc * pLevelData, eD
 }
 
 // 1.14d mac: 0015ae54
-static void __stdcall DRLGLEVEL_AllocDrlgLevelFromLevelIdToLevelId(D2DrlgStrc * pDrlg, eD2LevelId eLevel, eD2LevelId nLevelIdStart) {
+static void __stdcall sAllocDrlgLevelFromLevelIdToLevelId(D2DrlgStrc * pDrlg, eD2LevelId eLevel, eD2LevelId nLevelIdStart) {
     int* pVisArray;
     int* pWarpIds;
     D2DrlgLevelStrc* pLevel;
@@ -2288,8 +2288,8 @@ static void __stdcall DRLGLEVEL_AllocDrlgLevelFromLevelIdToLevelId(D2DrlgStrc * 
       D2DrlgLevelStrc* pCurLevel;
       pCurLevel = GetLevelAndAlloc(pDrlg, nLevelId);
       if (pCurLevel->eDrlgType == 3) {
-        pVisArray = DrlgRoom::DRLGWARP_GetVisArrayFromLevelId(pDrlg, nLevelId);
-        pWarpIds = DrlgRoom::DRLGACTMISC_GetWarpsIdIfExists(pDrlg, nLevelId);
+        pVisArray = DrlgRoom::GetVisArrayFromLevelId(pDrlg, nLevelId);
+        pWarpIds = DrlgRoom::GetWarpsIdIfExists(pDrlg, nLevelId);
         for (nVisCount = 0; nVisCount < 8; nVisCount++) {
           if (pVisArray[nVisCount] && pWarpIds[nVisCount] == -1) {
             pLevelData = pCurLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
@@ -2302,20 +2302,20 @@ static void __stdcall DRLGLEVEL_AllocDrlgLevelFromLevelIdToLevelId(D2DrlgStrc * 
     }
 }
 
-static void DRLGActMisc_InitAct1(D2DrlgStrc * pDrlg) {
-    DRLGLEVEL_ParseLevelData(&ACT1_D2DrlgLevelData1, (fpLevelDataFn1)DRLGPLACE_ACT1_ValidatePlacementList1, (fpLevelDataFn2)ACT1_fpLevelDataFn2_A, pDrlg);
-    DRLGLEVEL_ParseLevelData(&ACT1_D2DrlgLevelData2, (fpLevelDataFn1)DRLGPLACE_ACT1_ValidatePlacementList2WithGap, (fpLevelDataFn2)ACT1_fpLevelDataFn2_A, pDrlg);
-    DRLGLEVEL_AllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_BurialGrounds, LEVEL_RogueEncampment);
+static void DrlgActMiscInitAct1(D2DrlgStrc * pDrlg) {
+    sParseLevelData(&ACT1_D2DrlgLevelData1, (fpLevelDataFn1)CheckPlacementList1, (fpLevelDataFn2)SetWildernessLevelFlags, pDrlg);
+    sParseLevelData(&ACT1_D2DrlgLevelData2, (fpLevelDataFn1)CheckPlacementList2WithGap, (fpLevelDataFn2)SetWildernessLevelFlags, pDrlg);
+    sAllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_BurialGrounds, LEVEL_RogueEncampment);
 }
 
-static void DRLGActMisc_InitAct2(D2DrlgStrc * pDrlg) {
-    DRLGLEVEL_ParseLevelData(&ACT2_D2DrlgLevelData1, (fpLevelDataFn1)DRLGPLACE_ACT2_ValidatePlacementList1, nullptr, pDrlg);
-    DRLGLEVEL_ParseLevelData(&ACT2_D2DrlgLevelData2, (fpLevelDataFn1)DRLGPLACE_ACT2_ValidatePlacementList2, nullptr, pDrlg);
-    DRLGLEVEL_AllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_CanyonOfTheMagi, LEVEL_LutGholein);
+static void DrlgActMiscInitAct2(D2DrlgStrc * pDrlg) {
+    sParseLevelData(&ACT2_D2DrlgLevelData1, (fpLevelDataFn1)CheckPlacementList1B, nullptr, pDrlg);
+    sParseLevelData(&ACT2_D2DrlgLevelData2, (fpLevelDataFn1)CheckPlacementList2, nullptr, pDrlg);
+    sAllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_CanyonOfTheMagi, LEVEL_LutGholein);
 }
 
 // Calculates placement coordinates for a sub-level within the outdoor grid, writing results to pOutCoords.
-static void __stdcall DRLGOUTPLACE_CalcSubLevelPlacement(int nHeight, int nWidth, D2DrlgSubLevelPlaceStrc * pOutCoords, D2DrlgSubLevelPlaceStrc * pBasePlace, int32_t nDirection) {
+static void __stdcall sCalcSubLevelPlacement(int nHeight, int nWidth, D2DrlgSubLevelPlaceStrc * pOutCoords, D2DrlgSubLevelPlaceStrc * pBasePlace, int32_t nDirection) {
     int nOffsetX = 0;
     int nOffsetY = 0;
     switch (nDirection) {
@@ -2348,12 +2348,12 @@ static void __stdcall DRLGOUTPLACE_CalcSubLevelPlacement(int nHeight, int nWidth
     pOutCoords->nDirection = nDirection;
 }
 
-static BOOL __stdcall Unreferenced_00677870(void * pFirst, void * pSecond) {
+static BOOL __stdcall Unknown1(void * pFirst, void * pSecond) {
     return (uint32_t)(*(int*)((char*)pFirst + 4) > *(int*)((char*)pSecond + 4));
 }
 
 // Server-side DRLG out-of-placement generator for the Spider Forest level (LEVEL_SpiderForest). Places three procedurally-connected sub-levels (ids 0x4c..0x4e) inside the forest using the drlg RNG seed: picks non-overlapping room placements (FreeRoomEx), allocates four scratch tile maps from the level memory pool, carves a maze of connecting paths/exits between sub-levels (flood/adjacency passes building per-cell connection-flag bitmasks 0x10/0x20/0x40/0x80), maps cell flags to tile codes via the gdwOutPlaceMap* lookup tables, writes the resulting grids back into each sub-level, sorts the three sub-levels, then GetLevelAndAllocs each and stores coords/size/automap. Frees the scratch maps and returns the last allocated sub-level. Halts via Fog ErrorManager on overflow/invalid tile. pLevel passed in EAX (custom convention); mutates pDrlg->nSeed throughout.
-static D2DrlgLevelStrc * DRLGLEVEL_FixDrlgLevelForSpiderForest(D2DrlgLevelStrc * pLevel) {
+static D2DrlgLevelStrc * sFixDrlgLevelForSpiderForest(D2DrlgLevelStrc * pLevel) {
     D2DrlgSubLevelPlaceStrc aSubLevels[3];
     D2DrlgSubLevelPlaceStrc sSwap;
     D2SeedStrc sSeed;
@@ -2363,7 +2363,7 @@ static D2DrlgLevelStrc * DRLGLEVEL_FixDrlgLevelForSpiderForest(D2DrlgLevelStrc *
     int y;
     int j;
 
-    D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(LEVEL_SpiderForest);
+    D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(LEVEL_SpiderForest);
     D2DrlgStrc* pDrlg = pLevel->pDrlg;
     int nSizeY = pLevelDefs->SizeY[pDrlg->nDifficulty];
     D2PoolManagerStrc* pMemPool = pDrlg->pMemoryPool;
@@ -2386,10 +2386,10 @@ static D2DrlgLevelStrc * DRLGLEVEL_FixDrlgLevelForSpiderForest(D2DrlgLevelStrc *
     D2DrlgSubLevelPlaceStrc* pNew = &aSubLevels[1];
     while (nPlaced < 3) {
         int nParent = D2_SeedRollLimited(&pDrlg->nSeed, nPlaced);
-        DRLGOUTPLACE_CalcSubLevelPlacement(nSizeY, nSizeX, pNew, &aSubLevels[nParent], D2_SeedRoll(&pDrlg->nSeed) % 5);
+        sCalcSubLevelPlacement(nSizeY, nSizeX, pNew, &aSubLevels[nParent], D2_SeedRoll(&pDrlg->nSeed) % 5);
 
         for (i = 0; i < nPlaced; i++) {
-            if (!DrlgRoom::DRLGROOM_CoordsWithinDistance(&aSubLevels[i].sCoords, &pNew->sCoords, 0)) {
+            if (!DrlgRoom::CoordsWithinDistance(&aSubLevels[i].sCoords, &pNew->sCoords, 0)) {
                 break;
             }
         }
@@ -2839,14 +2839,14 @@ retry:
     return pSubLevel;
 }
 
-D2DrlgLevelStrc * __stdcall DRLGLEVEL_FixDrlgLevelForLowerKurast(D2DrlgLevelStrc * pLevel) {
+D2DrlgLevelStrc * __stdcall FixDrlgLevelForLowerKurast(D2DrlgLevelStrc * pLevel) {
     D2DrlgLevelStrc* pSubLevel;
     D2DrlgStrc* pDrlgActMisc = pLevel->pDrlg;
     int nHalfParentSizeX = pLevel->sCoordinatesAndSize.WorldSize.x / 2;
     int nYOffset = 0;
     eD2LevelId eLevel = LEVEL_LowerKurast;
     for (int nSubLevel = 0; nSubLevel < 5; nSubLevel++) {
-      D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(eLevel);
+      D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(eLevel);
       int nSubSizeX = pLevelDefs->SizeX[pDrlgActMisc->nDifficulty];
       int nSubSizeY = pLevelDefs->SizeY[pDrlgActMisc->nDifficulty];
       nYOffset -= nSubSizeY;
@@ -2861,63 +2861,63 @@ D2DrlgLevelStrc * __stdcall DRLGLEVEL_FixDrlgLevelForLowerKurast(D2DrlgLevelStrc
     return pSubLevel;
 }
 
-static void DRLGActMisc_InitAct3(D2DrlgStrc * pDrlg) {
+static void sDrlgActMiscInitAct3(D2DrlgStrc * pDrlg) {
     D2DrlgLevelStrc* pLevel = GetLevelAndAlloc(pDrlg, 0x4b);
-    D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(LEVEL_KurastDocktown);
+    D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(LEVEL_KurastDocktown);
     pLevel->sCoordinatesAndSize.WorldPosition.x = pLevelDefs->OffsetX;
     pLevel->sCoordinatesAndSize.WorldPosition.y = pLevelDefs->OffsetY;
     pLevel->sCoordinatesAndSize.WorldSize.x = pLevelDefs->SizeX[pDrlg->nDifficulty];
     pLevel->sCoordinatesAndSize.WorldSize.y = pLevelDefs->SizeY[pDrlg->nDifficulty];
-    pLevel = DRLGLEVEL_FixDrlgLevelForSpiderForest(pLevel);
-    DRLGLEVEL_FixDrlgLevelForLowerKurast(pLevel);
-    DRLGACT_SetWarpConnectionsBetweenTwoAreas(pDrlg, LEVEL_KurastDocktown, 0x53);
-    DRLGLEVEL_AllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_Travincal, LEVEL_KurastDocktown);
+    pLevel = sFixDrlgLevelForSpiderForest(pLevel);
+    FixDrlgLevelForLowerKurast(pLevel);
+    sSetWarpConnectionsBetweenTwoAreas(pDrlg, LEVEL_KurastDocktown, 0x53);
+    sAllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_Travincal, LEVEL_KurastDocktown);
 }
 
-static void DRLGActMisc_InitAct4(D2DrlgStrc * pDrlg) {
-    DRLGLEVEL_ParseLevelData(&ACT4_D2DrlgLevelData1, (fpLevelDataFn1)DRLGPLACE_ACT4_ValidatePlacementList1, nullptr, pDrlg);
-    DRLGLEVEL_ParseLevelData(&ACT4_D2DrlgLevelData2, (fpLevelDataFn1)DRLGPLACE_ACT4_ValidatePlacementList2, nullptr, pDrlg);
+static void DrlgActMiscInitAct4(D2DrlgStrc * pDrlg) {
+    sParseLevelData(&ACT4_D2DrlgLevelData1, (fpLevelDataFn1)CheckPlacementList1C, nullptr, pDrlg);
+    sParseLevelData(&ACT4_D2DrlgLevelData2, (fpLevelDataFn1)CheckPlacementList2B, nullptr, pDrlg);
     D2DrlgLevelStrc* pDVar1 = GetLevelAndAlloc(pDrlg, 0x68);
     pDVar1->pDrlgLevelData.pTxtLvlMaze->Level |= gdwDrlgLevelPlacementFlags;
-    DRLGLEVEL_AllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_CityOfTheDamned, LEVEL_ThePandemoniumFortress);
+    sAllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_CityOfTheDamned, LEVEL_ThePandemoniumFortress);
 }
 
-static void DRLGActMisc_InitAct5(D2DrlgStrc * pDrlg) {
-    DRLGLEVEL_ParseLevelData(&ACT5_D2DrlgLevelData1, nullptr, nullptr, pDrlg);
-    DRLGLEVEL_ParseLevelData(&ACT5_D2DrlgLevelData2, nullptr, nullptr, pDrlg);
-    DRLGACT_SetWarpConnectionsBetweenTwoAreas(pDrlg, LEVEL_FrigidHighlands, 0x70);
-    DRLGLEVEL_AllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_ArreatPlateau, LEVEL_FrigidHighlands);
-    DRLGACT_SetWarpConnectionsBetweenTwoAreas(pDrlg, LEVEL_BloodyFoothills, 0x6f);
-    DRLGACT_SetWarpConnectionsBetweenTwoAreas(pDrlg, LEVEL_Harrogath, 0x6e);
-    DRLGLEVEL_ParseLevelData(&ACT5_D2DrlgLevelData3, (fpLevelDataFn1)DRLGPLACE_ACT5_ValidatePlacementList3, nullptr, pDrlg);
+static void DrlgActMiscInitAct5(D2DrlgStrc * pDrlg) {
+    sParseLevelData(&ACT5_D2DrlgLevelData1, nullptr, nullptr, pDrlg);
+    sParseLevelData(&ACT5_D2DrlgLevelData2, nullptr, nullptr, pDrlg);
+    sSetWarpConnectionsBetweenTwoAreas(pDrlg, LEVEL_FrigidHighlands, 0x70);
+    sAllocDrlgLevelFromLevelIdToLevelId(pDrlg, LEVEL_ArreatPlateau, LEVEL_FrigidHighlands);
+    sSetWarpConnectionsBetweenTwoAreas(pDrlg, LEVEL_BloodyFoothills, 0x6f);
+    sSetWarpConnectionsBetweenTwoAreas(pDrlg, LEVEL_Harrogath, 0x6e);
+    sParseLevelData(&ACT5_D2DrlgLevelData3, (fpLevelDataFn1)CheckPlacementList3, nullptr, pDrlg);
 }
 
-// Act-specific level setup dispatcher: moves pDrlg to EAX and tail-jumps through a 5-entry table to DRLGActMisc_InitAct1..InitAct5 by nActNo; nActNo above 4 returns.
+// Act-specific level setup dispatcher: moves pDrlg to EAX and tail-jumps through a 5-entry table to DrlgActMiscInitAct1..InitAct5 by nActNo; nActNo above 4 returns.
 // 1.14d: jump table at 00678afc, stubs 00678ae1..00678af5.
 // 1.14d mac: 00158be4
-void __fastcall DRLGACTMISC_AllocDrlgLevelForAct(D2DrlgStrc * pDrlg, eAct nActNo) {
+void __fastcall AllocDrlgLevelForAct(D2DrlgStrc * pDrlg, eAct nActNo) {
     switch (nActNo) {
       case ACT_I:
-        DRLGActMisc_InitAct1(pDrlg);
+        DrlgActMiscInitAct1(pDrlg);
         return;
       case ACT_II:
-        DRLGActMisc_InitAct2(pDrlg);
+        DrlgActMiscInitAct2(pDrlg);
         return;
       case ACT_III:
-        DRLGActMisc_InitAct3(pDrlg);
+        sDrlgActMiscInitAct3(pDrlg);
         return;
       case ACT_IV:
-        DRLGActMisc_InitAct4(pDrlg);
+        DrlgActMiscInitAct4(pDrlg);
         return;
       case ACT_V:
-        DRLGActMisc_InitAct5(pDrlg);
+        DrlgActMiscInitAct5(pDrlg);
         return;
     }
 }
 
 // 1.14d mac: 0015bffc
-D2RoomExStrc * __fastcall DRLGOUTROOM_CreateOutdoorRoomEx(D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY, int32_t nWidth, int32_t nHeight, int32_t dwRoomFlags, int32_t dwOutdoorFlags, int32_t dwOutdoorFlagsEx, int32_t dwDT1Mask) {
-    D2RoomExStrc* pRoomEx = DrlgRoom::DRLGROOMEX_AllocRoomEx(pLevel, 1);
+D2RoomExStrc * __fastcall CreateOutdoorRoomEx(D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY, int32_t nWidth, int32_t nHeight, int32_t dwRoomFlags, int32_t dwOutdoorFlags, int32_t dwOutdoorFlagsEx, int32_t dwDT1Mask) {
+    D2RoomExStrc* pRoomEx = DrlgRoom::AllocRoomEx(pLevel, 1);
     pRoomEx->sCoords.WorldPosition.x = nX;
     pRoomEx->sCoords.WorldPosition.y = nY;
     pRoomEx->sCoords.WorldSize.x = nWidth;
@@ -2928,10 +2928,10 @@ D2RoomExStrc * __fastcall DRLGOUTROOM_CreateOutdoorRoomEx(D2DrlgLevelStrc * pLev
     D2DrlgOutdoorRoomStrc* pRoomExDataOutRoom = pRoomEx->pRoomExData.pRoomExDataOutdoorRoom;
     pRoomExDataOutRoom->dwFlags = dwOutdoorFlags;
     pRoomExDataOutRoom->dwFlagsEx = dwOutdoorFlagsEx;
-    D2LevelDefsTxt* pTxtLevelDefsLine = DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(pLevel->eD2LevelId);
+    D2LevelDefsTxt* pTxtLevelDefsLine = DATATBLS::LvlTbls::LevelDefsGetLine(pLevel->eD2LevelId);
     pRoomExDataOutRoom->nSubType = pTxtLevelDefsLine->SubType;
     pRoomExDataOutRoom->nSubTheme = pTxtLevelDefsLine->SubTheme;
-    uint32_t nSubThemePicked = DRLGROOMEX_RollLevelSubstitutionMask(pRoomEx, pTxtLevelDefsLine->SubType, pTxtLevelDefsLine->SubTheme);
+    uint32_t nSubThemePicked = RollLevelSubstitutionMask(pRoomEx, pTxtLevelDefsLine->SubType, pTxtLevelDefsLine->SubTheme);
     pRoomExDataOutRoom->nSubThemePicked = nSubThemePicked;
     return pRoomEx;
 }
@@ -2943,17 +2943,17 @@ void __fastcall BuildKurast(D2DrlgLevelStrc * pLevel) {
     switch (nLevelWidthCells) {
       case 0x4f:
         {
-          DRLGOUTJUNG_BuildKurastDocktownBorders(pLevel);
+          BuildKurastDocktownBorders(pLevel);
           break;
         }
       case 0x50:
         {
-          DRLGOUTJUNG_BuildKurastUpperBorders(pLevel);
+          BuildKurastUpperBorders(pLevel);
           break;
         }
       case 0x51:
         {
-          DRLGOUTJUNG_BuildKurastCausewayBorders(pLevel);
+          BuildKurastCausewayBorders(pLevel);
           break;
         }
     }
@@ -3016,7 +3016,7 @@ void __fastcall InitAct3OutdoorLevel(D2DrlgLevelStrc * pLevel) {
 }
 
 static void * keep_006757e0 = (0 ? (DRLGOUTPLACE_GetRoadTypeInline(*(D2DrlgLevelStrc * *)0, *(bool *)0), (void *)0) : (void *)0);
-static void * keep_00677640 = (0 ? (DRLGLEVEL_AllocOrthForAdjacentLevel(*(D2DrlgLevelStrc * *)0, *(eD2LevelId *)0), (void *)0) : (void *)0);
-static void * keep_00677870 = (0 ? (Unreferenced_00677870(*(void * *)0, *(void * *)0), (void *)0) : (void *)0);
+static void * keep_00677640 = (0 ? (AllocOrthForAdjacentLevel(*(D2DrlgLevelStrc * *)0, *(eD2LevelId *)0), (void *)0) : (void *)0);
+static void * keep_00677870 = (0 ? (Unknown1(*(void * *)0, *(void * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Drlg::OutPlace

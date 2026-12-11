@@ -43,7 +43,7 @@
         "GetCurrentSkill",
         "STATES_IsUnitTransformable",
         "GetSkillId",
-        "SKILL_GetFlags",
+        "GetFlags",
         "SKILL_DrawChargeTrail",
         "SKILL_DrawUnitAtRotatedAngle"
       ],
@@ -103,7 +103,7 @@
         "GetCurrentSkill",
         "STATES_IsUnitTransformable",
         "GetSkillId",
-        "SKILL_GetFlags",
+        "GetFlags",
         "SKILL_DrawChargeTrail",
         "SKILL_DrawUnitAtRotatedAngle"
       ],
@@ -160,7 +160,7 @@
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
         "STATES_RemoveOverlayById",
-        "OVERLAYTBLS_Get1ofN",
+        "Get1ofN",
         "GFX_RemoveOverlayById"
       ],
       "usedTypes": [
@@ -192,7 +192,7 @@
       "calledFunctions": [
         "PLRSKILLS_StateSetFn01_ProgressiveCharge",
         "GFX_RemoveOverlayById",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GFX_AddOverlayToUnit"
       ],
       "usedTypes": [
@@ -253,11 +253,11 @@
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
         "PLRSKILLS_StateSetFn02_CloakOfShadows",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "D2GetSkillCalc",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "CMD_InitKeyConfigUI"
       ],
       "usedTypes": [
@@ -295,12 +295,12 @@
         "PLRSKILLS_StateSetFn03_Blaze",
         "GetPlayerUnit_UI",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "GetSkillByIdAndOwner",
         "GetSkillLevel",
-        "SKILL_GetMaxLevelForSkill",
+        "GetMaxLevelForSkill",
         "AddSkill",
-        "SKILLS_SetSkillLevelBonus"
+        "SetSkillLevelBonus"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -335,7 +335,7 @@
       "calledFunctions": [
         "PLRSKILLS_StateSetFn04_SourceUnit",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "StoreOwnerInfo"
       ],
       "usedTypes": [
@@ -399,12 +399,12 @@
       "calledFunctions": [
         "PLRSKILLS_StateSetFn05_ChangeClass",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "MONSTER_TransformToClassId",
         "UNITMODE_SetAnimMode",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "PATH_SetDirectionToTarget"
+        "SetDirectionToTarget"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -498,7 +498,7 @@
       "calledFunctions": [
         "PLRSKILLS_StateSetFn06_BoneArmor",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "D2AddStatToStatsListEx",
         "PLRSKILLS_StateRemFn03_BoneArmor",
         "GFX_AddOverlayToUnit",
@@ -594,7 +594,7 @@
       "calledFunctions": [
         "PLRSKILLS_StateSetFn08_CycloneArmor",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "D2AddStatToStatsListEx",
         "PLRSKILLS_StateRemFn05_CycloneArmor",
         "GFX_AddOverlayToUnit",
@@ -631,7 +631,7 @@
       "calledFunctions": [
         "PLRSKILLS_StateSetFn07_Hurricane",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "SOUND_PlaySound"
       ],
       "usedTypes": [
@@ -665,7 +665,7 @@
       "calledFunctions": [
         "PLRSKILLS_StateRemFn04_Hurricane",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "UNITSND_GetMissileSound",
         "SOUND_StopUnitSoundByIndex"
       ],
@@ -700,7 +700,7 @@
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
         "PLRSKILLS_StateSetFn09_ShrineSkill",
-        "SKILLS_UpdateAllPassiveSkills"
+        "UpdateAllPassiveSkills"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -730,7 +730,7 @@
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
         "PLRSKILLS_StateRemFn06_ShrineSkill",
-        "SKILLS_UpdateAllPassiveSkills"
+        "UpdateAllPassiveSkills"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -796,13 +796,13 @@
         "PLRSKILLS_StateRemFn07_Uninterruptable",
         "GetCurrentSkill",
         "GetSkillId",
-        "SKILL_GetParam2",
-        "SKILL_GetParam3",
-        "SKILL_SetParam2",
-        "SKILL_SetParam3",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "RemoveCollision_Type"
+        "GetParam2",
+        "GetParam3",
+        "SetParam2",
+        "SetParam3",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
+        "RemoveCollisionType"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1006,7 +1006,7 @@
         "GetXPos",
         "GetYPos",
         "HandleMessage",
-        "PATH_SetNewDirection"
+        "SetNewDirection"
       ],
       "usedTypes": [
         "D2ServerMessageHandleStrc",
@@ -1039,7 +1039,7 @@
       "calledFunctions": [
         "PLRSKILLS_StateSetFn15_Revive",
         "UNITMODE_SetAnimMode",
-        "PATH_UpdateCollisionWidth"
+        "UpdateCollisionWidth"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1070,7 +1070,7 @@
       "calledFunctions": [
         "PLRSKILLS_StateSetFn16_StackOverlay",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "D2GetSkillCalc",
         "GFX_HasOverlayOfType",
         "GFX_AddOverlayToUnit",
@@ -1234,7 +1234,7 @@
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
         "STATES_UpdateColorShiftAndLight",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "GetPlayerUnit_UI",
         "IsWindowMode",
         "SetRGB"
@@ -1266,11 +1266,11 @@
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
         "STATES_AddStateOverlays",
-        "ITEMSTATS_CheckStateFlagArray1",
-        "OVERLAYTBLS_Get1ofN",
-        "RANDOM_RandomNumberSelector",
+        "CheckStateFlagArray1",
+        "Get1ofN",
+        "RandomRandomNumberSelector",
         "SetState",
-        "STATES_HasAuraFlagState",
+        "StatesHasAuraFlagState",
         "GFX_AddOverlayToUnit"
       ],
       "usedTypes": [
@@ -1335,14 +1335,14 @@
       "calledFunctions": [
         "STATES_SetStateOnUnit",
         "SetState",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "SOUND_PlaySound",
         "GetStatsByState",
-        "STATLIST_RemoveAllStats",
+        "RemoveAllStats",
         "STATES_UpdateColorShiftAndLight",
         "STATES_AddStateOverlays",
         "IsActive",
-        "STATES_HasHideFlagState",
+        "StatesHasHideFlagState",
         "STATES_ResetUnitGfxAndMode"
       ],
       "usedTypes": [
@@ -1374,16 +1374,16 @@
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
         "PLRSKILLS_RemoveStateFromUnit",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "GetStatsByState",
         "GetState",
-        "STATLIST_RemoveAndRecalc",
+        "RemoveAndRecalc",
         "FreeStatList",
         "SOUND_PlaySound",
         "SetState",
         "STATES_UpdateColorShiftAndLight",
-        "OVERLAYTBLS_Get1ofN",
-        "RANDOM_RandomNumberSelector",
+        "Get1ofN",
+        "RandomRandomNumberSelector",
         "GFX_AddOverlayToUnit",
         "STATES_RemoveOverlayById",
         "STATES_ResetUnitGfxAndMode",
@@ -1424,8 +1424,8 @@
         "GetStatsByState",
         "AllocStatList",
         "SetState",
-        "STATLIST_AttachStatListToUnit",
-        "STATLIST_GetBaseStatValue",
+        "AttachStatListToUnit",
+        "GetBaseStatValue",
         "D2AddStatToStatsListEx",
         "CLIENT_UpdateMonsterAllegiance",
         "UpdateAnimSpeed"
@@ -1479,7 +1479,7 @@
       "calledFunctions": [
         "STATES_DispatchSetFunc",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "AttachClientStateHandler"
       ],
       "usedTypes": [
@@ -1544,7 +1544,7 @@
       "namespace": "D2Client::UNIT::PlrSkills",
       "calledFunctions": [
         "PLRSKILLS_CanUseSkillCheck",
-        "SKILLS_CanUseSkill",
+        "CanUseSkill",
         "GetPlayerUnit_Net",
         "GetEntryIndex",
         "GAME_GetSkillDelayEndFrame"

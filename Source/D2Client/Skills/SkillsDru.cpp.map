@@ -15,7 +15,7 @@
       "namespace": "D2Client::SKILLS::SkillsDru",
       "calledFunctions": [
         "Skills_CltStFunc_AddAuraToggleOverlay",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "GFX_AddOverlayToUnit"
       ],
       "usedTypes": [

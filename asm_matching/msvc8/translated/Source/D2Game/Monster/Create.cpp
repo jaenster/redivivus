@@ -81,7 +81,7 @@ void __fastcall MONSTER_SetClearPartyFlags(::SGAMEDATA * pGame, D2UnitStrc * pUn
 static void __fastcall MONSTER_EquipFromClassTable(D2UnitStrc * pUnit) {
     const int nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
-    const int nMonsterLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    const int nMonsterLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     const D2MonEquipEntryStrc* pEquipEntry = (const D2MonEquipEntryStrc*)&gaMonsterEquipTable[0][nClassId - 540];
 
     int nItemId;
@@ -319,7 +319,7 @@ D2UnitStrc * __fastcall SpawnMonsterAtUnit(::SGAMEDATA * pGame, D2UnitStrc * pUn
     sCreateParams.nGUID = 0;
     sCreateParams.nClassId = nClassId;
     sCreateParams.eMode = eMode;
-    sCreateParams.pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    sCreateParams.pRoom = D2Common::Units::UnitGetRoom(pUnit);
     sCreateParams.nSpawnRadius = nSpawnRadius;
     sCreateParams.nFlags = nFlags;
     sCreateParams.pGame = pGame;
@@ -331,7 +331,7 @@ D2UnitStrc * __fastcall SpawnMonsterAtUnit(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 // 1.14d mac: 001e2a05
 D2UnitStrc * __fastcall SpawnMonsterBase(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMonsterId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags) {
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom);
     if (eLevelId == LEVEL_None) {
       return nullptr;
@@ -425,7 +425,7 @@ BOOL __fastcall SpawnMinions_ByPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     }
 
     BOOL bSpawnedAny = 0;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     int nSpawnerGUID = UnitGetId(pUnit);
     int nUnitX;
     eD2UnitType eUnitType = UnitGetType(pUnit);
@@ -499,7 +499,7 @@ BOOL __stdcall FindDiagonalNonCollisionCoords(D2RoomStrc * pRoom, int * pX, int 
 
     D2DrlgRoomCoordsStrc sRoomCoords;
     uint32_t nFloorTileCount;
-    D2DrlgTileDataStrc* pFloorTiles = D2Common::DUNGEON::Dungeon::DRLGROOM_GetFloorTilesFromRoom(pRoom, (int*)&nFloorTileCount);
+    D2DrlgTileDataStrc* pFloorTiles = D2Common::DUNGEON::Dungeon::DrlgRoomGetFloorTilesFromRoom(pRoom, (int*)&nFloorTileCount);
     if (!pFloorTiles) {
       return 0;
     }
@@ -507,12 +507,12 @@ BOOL __stdcall FindDiagonalNonCollisionCoords(D2RoomStrc * pRoom, int * pX, int 
       return 0;
     }
 
-    uint32_t nStartTileIdx = D2Common::Seed::RANDOM_RandomNumberSelector(pRoom ? &pRoom->sSeed : nullptr, nFloorTileCount);
+    uint32_t nStartTileIdx = D2Common::Seed::RandomRandomNumberSelector(pRoom ? &pRoom->sSeed : nullptr, nFloorTileCount);
     if (!nStartTileIdx) {
       nStartTileIdx = 1;
     }
 
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
     uint32_t nSearchTileIdx = nStartTileIdx;
     uint32_t nStopTileIdx = nSearchTileIdx - 1;
     for (; nSearchTileIdx != nStopTileIdx; nSearchTileIdx = (nSearchTileIdx + 1) % nFloorTileCount) {
@@ -520,9 +520,9 @@ BOOL __stdcall FindDiagonalNonCollisionCoords(D2RoomStrc * pRoom, int * pX, int 
       if (pFloorTile->pTileLibraryEntry && D2CMP::DUNGEON::Dungeon::TileProjectGetTileCount(pFloorTile->pTileLibraryEntry) & 2) {
         int nX = (pFloorTile->nPosX + sRoomCoords.sTileRect.left) * 5 + 3;
         int nY = (pFloorTile->nPosY + sRoomCoords.sTileRect.top) * 5 + 3;
-        if (D2Common::Collision::CheckCollision_BlockPlayerMissile(pRoom, nX, nY, COLLIDE_MONSTER) == COLLIDE_NONE) {
+        if (D2Common::Collision::CheckCollisionBlockPlayerMissile(pRoom, nX, nY, COLLIDE_MONSTER) == COLLIDE_NONE) {
           for (int i = 0; i < (int)(sizeof(gaPathDiagonalOffsets) / sizeof(gaPathDiagonalOffsets[0])); i++) {
-            if (D2Common::Collision::CheckCollision_BlockAll_Width(pRoom, gaPathDiagonalOffsets[i].x + nX, gaPathDiagonalOffsets[i].y + nY, COLLISION_UNIT_SIZE_SMALL, 0x1c09) == COLLIDE_NONE) {
+            if (D2Common::Collision::CheckCollisionBlockAllWidth(pRoom, gaPathDiagonalOffsets[i].x + nX, gaPathDiagonalOffsets[i].y + nY, COLLISION_UNIT_SIZE_SMALL, 0x1c09) == COLLIDE_NONE) {
               *pX = nX;
               *pY = nY;
               return 1;
@@ -547,7 +547,7 @@ static void MONSTER_SpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitS
       return;
     }
 
-    D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(nPartySize, nullptr, &eUpgradeSkill);
+    D2Common::DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(nPartySize, nullptr, &eUpgradeSkill);
     ::SGAMEDATA* pGameInst = pGame->pGame;
     uint16_t wMinionType = pGame->nFlags;
     if (!(pMonStats->minion1 >= 0 && (int)pMonStats->minion1 < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
@@ -655,7 +655,7 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
     int bCheckGridZone;
     if (!pMonsterSpawnData->pCoordList) {
       D2DrlgRoomCoordsStrc sRoomCoords;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
       sSpawnRect.bottom = sRoomCoords.dwYStart + sRoomCoords.dwYSize;
       sSpawnRect.left = sRoomCoords.dwXStart;
       sSpawnRect.right = sRoomCoords.dwXStart + sRoomCoords.dwXSize;
@@ -693,7 +693,7 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
     int nSpawnX = 0;
     if (pMonStats2->spawnCol == 1 && !(pMonsterSpawnData->nClassId >= 0x102 && pMonsterSpawnData->nClassId <= 0x107) && pMonsterSpawnData->nClassId != 0x99) {
       FindDiagonalNonCollisionCoords(pRoom, &nSpawnX, &nSpawnY);
-      pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nSpawnX, nSpawnY);
+      pRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nSpawnX, nSpawnY);
     } else {
       if (nRadius > nMaxRadius) {
         return nullptr;
@@ -712,17 +712,17 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
         if (CreateMonster_RollSeed(pSeed) & 1) {
           nOffsetX = nRadius;
           if (nX) {
-            nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nDiameter >> 1);
+            nOffsetY = D2Common::Seed::RandomRandomNumberSelector(pSeed, nDiameter >> 1);
           } else {
-            nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nDiameter >> 1);
+            nOffsetY = D2Common::Seed::RandomRandomNumberSelector(pSeed, nDiameter >> 1);
           }
           nStepX = 0;
           nStepY = 1;
         } else {
           if (nX && nRadius) {
-            nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nDiameter >> 1);
+            nOffsetX = D2Common::Seed::RandomRandomNumberSelector(pSeed, nDiameter >> 1);
           } else {
-            nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nDiameter >> 1);
+            nOffsetX = D2Common::Seed::RandomRandomNumberSelector(pSeed, nDiameter >> 1);
           }
           nOffsetY = nRadius;
           nStepX = 1;
@@ -779,7 +779,7 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
           if (PtInRect(&sSpawnRect, pt)
               && (!bCheckGridZone || D2Common::DUNGEON::Dungeon::GetGridIndex(pRoom, nX, nY) == nGridZoneIdx)
               && AI::MONSTERAI_CanSpawnMonsterAt(pMonsterSpawnData->nClassId, pRoom, nX, nY, 1)
-              && (D2Common::Collision::CheckCollision_BlockAll_Width(pRoom, nX, nY, (int)pMonStats2->SizeX, nCollisionMask) == COLLIDE_NONE || (pMonsterSpawnData->nFlags & 0x80))) {
+              && (D2Common::Collision::CheckCollisionBlockAllWidth(pRoom, nX, nY, (int)pMonStats2->SizeX, nCollisionMask) == COLLIDE_NONE || (pMonsterSpawnData->nFlags & 0x80))) {
             nSpawnX = nX;
             nSpawnY = nY;
             nRadius = nMaxRadius;
@@ -823,7 +823,7 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
       MonsterRegion::IncreaseMonsterSpawnCount(pMonsterSpawnData->pGame->pMonsterRegion, pRoom, pUnit, bNeverCount);
       D2RoomCoordListStrc* pCoordList = pMonsterSpawnData->pCoordList;
       if (!pCoordList) {
-        pCoordList = D2Common::DUNGEON::Dungeon::DRLGROOM_GetCoordListFromSubtilePos(pRoom, nSpawnX, nSpawnY);
+        pCoordList = D2Common::DUNGEON::Dungeon::DrlgRoomGetCoordListFromSubtilePos(pRoom, nSpawnX, nSpawnY);
       }
       Objects::MONSTER_SetSpawnCoordList(pUnit, pCoordList);
       switch (pMonStatsTxt->Align) {
@@ -871,7 +871,7 @@ D2UnitStrc * __fastcall SpawnMonsterAtCoordList(::SGAMEDATA * pGame, D2RoomCoord
     sSpawnParams.nGUID = 0;
     sSpawnParams.nClassId = nClassId;
     sSpawnParams.eMode = eMode;
-    sSpawnParams.pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    sSpawnParams.pRoom = D2Common::Units::UnitGetRoom(pUnit);
     sSpawnParams.nSpawnRadius = nSpawnRadius;
     sSpawnParams.nFlags = nFlags;
     eD2UnitType eUnitTypeX = UnitGetType(pUnit);
@@ -984,7 +984,7 @@ BOOL __fastcall SpawnMinions_AtXY(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     int nOwnerGUID = UnitGetId(pUnit);
     for (int i = 0; i < nMinionCount; i++) {
       D2UnknownCreateMonsterStrc sMonsterSpawnData;
@@ -1159,13 +1159,13 @@ BOOL __fastcall MONSTER_SpawnPredefinedAtUnit(::SGAMEDATA * pGame, D2RoomStrc * 
 // Spawns a random spawnable monster at (nX, nY) in pRoom. Reads the level's valid monster list from LevelsTxt; asserts nValidMonCount > 0. Picks a random starting index via the room seed, then walks the monster list cyclically until it finds an entry with isSpawn != 0 (up to nValidMonCount attempts). Fills D2UnknownCreateMonsterStrc (Neutral mode, radius 5) and calls CreateMonster. Returns TRUE if a unit was created, FALSE if no spawnable monster found or nValidMonCount==0. Halts on bad list state.
 // 1.14d mac: 001e3245
 BOOL __fastcall SpawnRandomMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
-    D2LevelsTxt* pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
+    D2LevelsTxt* pLevelTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
     if (!pLevelTxt->nValidMonCount) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f0);
       exit(-1);
     }
 
-    int nMonIndex = D2Common::Seed::RANDOM_RandomNumberSelector(pRoom ? &pRoom->sSeed : nullptr, (uint32_t)pLevelTxt->nValidMonCount);
+    int nMonIndex = D2Common::Seed::RandomRandomNumberSelector(pRoom ? &pRoom->sSeed : nullptr, (uint32_t)pLevelTxt->nValidMonCount);
     int nMonCount = pLevelTxt->nValidMonCount;
     int nClassId = -1;
     int i;

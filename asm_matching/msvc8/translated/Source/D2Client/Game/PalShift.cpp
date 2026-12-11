@@ -172,7 +172,7 @@ void __fastcall PALSHIFT_LoadMonsterPalShift(int32_t nMonsterId) {
     D2MonStatsTxt* pMonStatsTxt;
     char szFilePath[256];
 
-    pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nMonsterId);
+    pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonsterId);
     if (!pMonStatsTxt) {
       return;
     }
@@ -276,7 +276,7 @@ D2GamePalShiftRandTransformStrc * * __fastcall PALSHIFT_GetMonsterTransform(D2Un
       }
 
       if (Game::GAMEDATA_GetBloodFlag()) {
-        D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
+        D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
         if (pMonStats2 && pMonStats2->byLocalBlood == 2) {
           return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[nPalShiftIndex * 0x100 + 0x800];
         }
@@ -297,7 +297,7 @@ int32_t __fastcall PALSHIFT_GenerateShiftDuration(D2UnitStrc * pUnitSeedBase, ui
     }
 
     D2SeedStrc* pSeed = &pUnitSeedBase->sSeed;
-    D2Common::Seed::InitSeed_Param_666(pSeed, (uint32_t)nSeedInput + GetClassIdInline(pUnitSeedBase));
+    D2Common::Seed::InitSeedParam666(pSeed, (uint32_t)nSeedInput + GetClassIdInline(pUnitSeedBase));
     uint32_t qwRandState = D2_SeedRoll(pSeed);
     return qwRandState % 0x1e + 9;
 }

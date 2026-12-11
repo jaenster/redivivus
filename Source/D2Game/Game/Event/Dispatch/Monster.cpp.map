@@ -56,7 +56,7 @@
         "MONMODE_UpdateHoverTextExpiry",
         "GetExpireFrame",
         "Free",
-        "ROOM_LinkUnitToUpdateList",
+        "RoomLinkUnitToUpdateList",
         "SetEvent"
       ],
       "usedTypes": [
@@ -137,7 +137,7 @@
       "namespace": "D2Game::GAME::Event::Dispatch::Monster",
       "calledFunctions": [
         "MONSTEREVENT_DefaultCallback",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "CheckForModeZeroDeath"
       ],
       "usedTypes": [
@@ -222,7 +222,7 @@
       "namespace": "D2Game::GAME::Event::Dispatch::Monster",
       "calledFunctions": [
         "MONSTER_EndOfFrameAiDispatch",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "CheckForModeZeroDeath",
         "MONSTERAI_ExecuteAiFunction",
         "SetUninterruptableState",
@@ -263,10 +263,10 @@
       "calledFunctions": [
         "MONMODE_EndTrappedSoulAttack",
         "SetCurrentSkill",
-        "TXT_MonStats_GetMonStats2",
+        "MonStatsGetMonStats2",
         "GetTargetEx",
         "MONSTERAI_ExecuteLifecycleTransition",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "CheckForModeZeroDeath",
         "MONSTERAI_ExecuteAiFunction"
       ],
@@ -302,10 +302,10 @@
       "calledFunctions": [
         "MONMODE_EndTrappedSoulSkill",
         "SetCurrentSkill",
-        "TXT_MonStats_GetMonStats2",
+        "MonStatsGetMonStats2",
         "GetTargetEx",
         "MONSTERAI_ExecuteLifecycleTransition",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "CheckForModeZeroDeath",
         "MONSTERAI_ExecuteAiFunction"
       ],
@@ -340,7 +340,7 @@
       "namespace": "D2Game::GAME::Event::Dispatch::Monster",
       "calledFunctions": [
         "MONMODE_ProcessWalkWithTrails",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "BlazePath",
         "SKILLMONST_SpiderLayTrail",
         "UNITS_ProcessUnitMovement",
@@ -407,10 +407,10 @@
       "namespace": "D2Game::GAME::Event::Dispatch::Monster",
       "calledFunctions": [
         "MONMODE_EndKnockback",
-        "PATH_RestoreVelocityAndPathType",
+        "RestoreVelocityAndPathType",
         "GetSomeMonsterStatFlag",
         "SetEvent",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "SetCurrentSkill",
         "MONSTERAI_ExecuteLifecycleTransition"
       ],
@@ -482,10 +482,10 @@
         "IsAtEndOfFrameCycle",
         "MONSTER_EndOfFrameAiDispatch",
         "GetCurrentSkill",
-        "SKILL_GetFlags",
+        "GetFlags",
         "GetTarget",
         "UNITS_ProcessUnitMovement",
-        "SKILL_SetFlags",
+        "SetFlags",
         "SKILLS_PeriodicSkillSpawnAndTimer",
         "AdvanceAnimFrame"
       ],

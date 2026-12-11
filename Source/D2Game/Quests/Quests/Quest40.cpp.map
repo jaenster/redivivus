@@ -220,7 +220,7 @@
         "Q33_SequenceFilter",
         "QUEST_SpawnMonsterNearCoords",
         "GetMonsterMapAi",
-        "DRLGPRESET_TransferMapAI",
+        "TransferMapAI",
         "SetEvent"
       ],
       "usedTypes": [

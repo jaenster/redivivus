@@ -353,11 +353,11 @@
       "calledFunctions": [
         "MONSTERAI_CanTargetUnit",
         "CheckForModeZeroDeath",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
         "CheckFlags",
-        "UNIT_GetUnitState",
-        "UNIT_GetModuloFromSeed",
+        "StatsGetState",
+        "UnitGetModuloFromSeed",
         "IsInMeleeRange",
         "UNITS_CheckIfCanAttackTarget"
       ],
@@ -433,12 +433,12 @@
         "AI_ForEachFn05_ScanTargetsByThreat",
         "CheckForModeZeroDeath",
         "UNITS_CheckIfCanAttackTarget",
-        "STATSEX_GetAlignment",
+        "StatsGetAlignment",
         "CheckIfMonsterIsDead",
         "GetAiGeneral",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetGridIndex",
         "GetDistance",
         "MONSTERAI_GetThreatLevel",
@@ -659,7 +659,7 @@
       "calledFunctions": [
         "AI_ForEachFn09_FindOwnMinionCorpse",
         "GetDistance",
-        "STATES_HasUdeadFlagState",
+        "StatesHasUdeadFlagState",
         "GetOwnerUnit"
       ],
       "usedTypes": [
@@ -742,8 +742,8 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "ForEachCallOther",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetAdjacentRoomsList"
+        "UnitGetRoom",
+        "DrlgRoomGetAdjacentRoomsList"
       ],
       "usedTypes": [
         "D2MonsterAiParameterStruct",
@@ -787,8 +787,8 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "ForEachCallType1",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "UnitGetRoom",
+        "DrlgRoomGetAdjacentRoomsList",
         "CLIENTS_GetControlUnit"
       ],
       "usedTypes": [
@@ -832,9 +832,9 @@
       "calledFunctions": [
         "ForEachCallType2",
         "CheckForModeZeroDeath",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetAdjacentRoomsList",
-        "DRLGROOM_IsRoomInTown"
+        "UnitGetRoom",
+        "DrlgRoomGetAdjacentRoomsList",
+        "DrlgRoomIsRoomInTown"
       ],
       "usedTypes": [
         "D2MonsterAiParameterStruct",
@@ -1276,7 +1276,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "AI_FindUnitAtPositionByBaseId",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "DungeonFindRoomGame",
         "GetXPos",
         "GetYPos",
         "GetInstructionPointer",
@@ -1326,12 +1326,12 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "MONSTERAI_CanSwitchAi",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "CanSwitchAI",
         "CheckFlags",
         "CheckForModeZeroDeath",
         "CheckMonsterType",
-        "TXT_MonStats_GetLine",
+        "MonStatsGetLine",
         "AI_CanSwitchAi"
       ],
       "usedTypes": [
@@ -1368,8 +1368,8 @@
         "GetXSP1",
         "GetYSP1",
         "SetTarget",
-        "PATH_SetPathType",
-        "PATH_CalculatePath",
+        "SetPathType",
+        "CalcPath",
         "SetSP1",
         "GetPathPointsSize",
         "GetGamePointer",
@@ -1422,12 +1422,12 @@
         "MONSTERAI_FindSwitchAiTarget",
         "AI_GetSwitchAiParam1",
         "AI_GetSwitchAiParam2",
-        "STATSEX_GetAlignment",
-        "RNG_GetRandomInRange",
+        "StatsGetAlignment",
+        "RngGetRandomInRange",
         "SetAlignment",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetGridIndex",
         "ForEach",
         "FindUnitFromTable",
@@ -1486,16 +1486,16 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "MONSTERAI_FindBestTarget",
-        "UNITS_GetRoom",
-        "DRLGROOM_CheckLOSDraw",
+        "UnitGetRoom",
+        "DrlgRoomCheckLOSDraw",
         "MONSTERAI_FindSwitchAiTarget",
-        "STATSEX_GetAlignment",
+        "StatsGetAlignment",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_IsRoomInTown",
+        "DrlgRoomIsRoomInTown",
         "GetCollisionDistanceFromXY",
         "CheckForModeZeroDeath",
         "TestCollisionWithUnit",
@@ -1600,11 +1600,11 @@
         "SetStateWithExpiryTime",
         "MONSTERAI_ApplyTerrorToMonster",
         "CheckForModeZeroDeath",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "CanSwitchAI",
         "CheckFlags",
         "CheckMonsterType",
-        "TXT_MonStats_GetLine",
+        "MonStatsGetLine",
         "AI_CanSwitchAi",
         "SetTargetUnitForDynamicUnit",
         "AttachCorrectAiFunctionToMonster",

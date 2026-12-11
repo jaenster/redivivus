@@ -292,7 +292,7 @@ BOOL __fastcall OBJECT_CheckAutoLight(D2UnitStrc * pUnit, int32_t bSkipCofLoad) 
       return 0;
     }
 
-    int32_t nPeriodOfDay = D2Common::Environment::DRLGENV_GetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, nullptr);
+    int32_t nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, nullptr);
     if (nPeriodOfDay) {
       if (nPeriodOfDay >= 0x1 && nPeriodOfDay <= 0x3) {
         if (pUnit->eAnimMode.ePlayerMode == Death) {
@@ -348,7 +348,7 @@ void __fastcall AllocObjectData(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t 
     memset(pObjectData, 0, sizeof(*pObjectData));
     pUnit->pUnitData.pUnitDataObject->unk0x10 = 0;
     pUnit->pUnitData.pUnitDataObject->unk0x14 = 0;
-    D2ObjectsTxt* pTxtLine = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
+    D2ObjectsTxt* pTxtLine = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
     if (pTxtLine->Selectable[pUnit->eAnimMode.ePlayerMode]) {
       pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
     } else {
@@ -356,7 +356,7 @@ void __fastcall AllocObjectData(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t 
     }
 
     pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine = pTxtLine;
-    D2Common::Units::InitializeStaticPath(pUnit, pRoom, nXPos, nYPos);
+    D2Common::Units::InitStaticPath(pUnit, pRoom, nXPos, nYPos);
     if (pTxtLine->HasCollision[pUnit->eAnimMode.ePlayerMode]) {
       D2Common::Units::BlockCollisionPath(pUnit, pRoom, nXPos, nYPos);
     }
@@ -366,7 +366,7 @@ void __fastcall AllocObjectData(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t 
       pUnit->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
     }
 
-    D2Common::Unit::DRLGROOM_AddUnitToRoom(pUnit, pRoom);
+    D2Common::Unit::DrlgRoomAddUnitToRoom(pUnit, pRoom);
     pUnit->eUnitFlags &= ~UNITFLAG_ISVALIDTARGET;
     D2Common::Units::InitAnimMode(pUnit);
     if (!pTxtLine->BlocksLight[pUnit->eAnimMode.ePlayerMode]) {
@@ -381,7 +381,7 @@ void __fastcall AllocObjectData(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t 
     switch (UnitGetClass(pUnit)) {
       case 0x3b:
         {
-          eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+          eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
           nAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
           eLevelId = D2Common::DUNGEON::Dungeon::GetTownLevelIdFromActNo(nAct);
           if ((int)eLevelId > 0xff) {
@@ -394,7 +394,7 @@ void __fastcall AllocObjectData(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t 
         }
       case 0x3c:
         {
-          eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+          eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
           if (eLevelId == LEVEL_Tristram) {
             pUnit->pUnitData.pUnitDataObject->nShrineId = LEVEL_StonyField;
           } else if (eLevelId == LEVEL_StonyField) {
@@ -461,7 +461,7 @@ void __fastcall OBJECT_AddVisualOverlay(D2UnitStrc * pUnit) {
 void __fastcall FreeObjectData(D2UnitStrc * pUnit) {
     Engine::Gfx::FreeGfxInfo(pUnit);
     if (GAME::Game::sgpDrlgAct) {
-      D2Common::Units::RemoveCollision_Vector(pUnit);
+      D2Common::Units::RemoveCollisionVector(pUnit);
       D2Common::Unit::RemoveUnitFromRoom(pUnit);
       CUnit::FreeLightMap(pUnit);
     }
@@ -478,7 +478,7 @@ static void OBJECT_ToggleDoorState(D2UnitStrc * pUnit) {
       pUnit->nGfxCurrentFrame = (uint32_t)byStartFrame;
     } else {
       if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral) {
-        D2Common::Units::RemoveCollision_Vector(pUnit);
+        D2Common::Units::RemoveCollisionVector(pUnit);
         pUnit->eAnimMode.ePlayerMode = Walk;
         byStartFrame = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[2];
         pUnit->nGfxCurrentFrame = (uint32_t)byStartFrame;
@@ -591,7 +591,7 @@ static void OBJECT_UpdateAnimation(D2UnitStrc * pUnit) {
         SetMonsterFlags(pUnit, UNITFLAG_TARGETABLE, pTxtLine->Selectable[pUnit->eAnimMode.eObjectMode]);
         OBJECT_SetLightRGB(pUnit, pTxtLine->Lit[Opened], pTxtLine->Red, pTxtLine->Green, pTxtLine->Blue);
         if (!pTxtLine->HasCollision[pUnit->eAnimMode.eObjectMode] && pTxtLine->HasCollision[Operating]) {
-          D2Common::Units::RemoveCollision_Vector(pUnit);
+          D2Common::Units::RemoveCollisionVector(pUnit);
         }
         return;
       }
@@ -644,7 +644,7 @@ static void __stdcall OBJECT_HandlePortalOpen(int32_t bTargetable, int32_t nNewA
       D2Common::Units::ChangeAnimMode(pUnit, eD2ObjectAnimMode_ns::Special1);
       Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
       pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-      D2Common::Units::BlockCollisionPath(pUnit, D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+      D2Common::Units::BlockCollisionPath(pUnit, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
     } else if (nNewAnimMode == eD2ObjectAnimMode_ns::Opened && pUnit->eAnimMode.eObjectMode == eD2ObjectAnimMode_ns::Neutral && nOpenFrames != 0x100) {
       D2Common::Units::ChangeAnimMode(pUnit, eD2ObjectAnimMode_ns::Operating);
       Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
@@ -661,10 +661,10 @@ static void __stdcall OBJECT_HandlePortalOpen(int32_t bTargetable, int32_t nNewA
       if (nNewAnimMode != eCurAnimMode) {
         if (nNewAnimMode == eD2ObjectAnimMode_ns::Special2 || nNewAnimMode == eD2ObjectAnimMode_ns::Opened || nNewAnimMode == eD2ObjectAnimMode_ns::Special3) {
           if (eCurAnimMode != eD2ObjectAnimMode_ns::Special3 && eCurAnimMode != eD2ObjectAnimMode_ns::Opened && eCurAnimMode != eD2ObjectAnimMode_ns::Special2) {
-            D2Common::Units::RemoveCollision_Vector(pUnit);
+            D2Common::Units::RemoveCollisionVector(pUnit);
           }
         } else if (nNewAnimMode == eD2ObjectAnimMode_ns::Neutral && eCurAnimMode != eD2ObjectAnimMode_ns::Neutral) {
-          D2Common::Units::BlockCollisionPath(pUnit, D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+          D2Common::Units::BlockCollisionPath(pUnit, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
         }
 
         D2Common::Units::ChangeAnimMode(pUnit, nNewAnimMode);
@@ -698,7 +698,7 @@ static void OBJECT_UpdateModeAndProperties(D2UnitStrc * pUnit, D2ServerMessageHa
         pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
       }
       if (!pDVar1->HasCollision[pUnit->eAnimMode.ePlayerMode]) {
-        D2Common::Units::RemoveCollision_Vector(pUnit);
+        D2Common::Units::RemoveCollisionVector(pUnit);
       }
       if (pDVar1->OrderFlag[pUnit->eAnimMode.ePlayerMode] == '\x01') {
         pUnit->eUnitFlags |= UNITFLAG_PREDRAW;
@@ -743,7 +743,7 @@ void __fastcall OBJECT_SpawnFireballGrid(D2UnitStrc * pUnit, D2UnitStrc * pPlaye
         sSkillArg.nUnitY = (j & 1) ? 5 * j : -5 * j;
         sSkillArg.pOwner = pPlayer;
         sSkillArg.nMissileTxtNo = MISSILE_Fireball;
-        int32_t nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_level, 0) / 5;
+        int32_t nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_level, 0) / 5;
         if (nLevel < 1) {
           nLevel = 1;
         } else if (nLevel > 8) {
@@ -795,7 +795,7 @@ void __fastcall OBJECT_SpawnExplosivePotionGrid(D2UnitStrc * pUnit, D2UnitStrc *
       sSkillArg.pMissile = pUnit;
       sSkillArg.nParticleParam = 1;
       sSkillArg.nMissileTxtNo = MISSILE_Explosivepotion;
-      nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_level, 0) / 5;
+      nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_level, 0) / 5;
       if (nLevel < 1) {
         nLevel = 1;
       } else if (nLevel > 8) {
@@ -847,7 +847,7 @@ void __fastcall OBJECT_SpawnChokingGasGrid(D2UnitStrc * pUnit, D2UnitStrc * pPla
       sSkillArg.pMissile = pUnit;
       sSkillArg.nParticleParam = 1;
       sSkillArg.nMissileTxtNo = MISSILE_Chokinggaspoition;
-      nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_level, 0) / 5;
+      nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_level, 0) / 5;
       if (nLevel < 1) {
         nLevel = 1;
       } else if (nLevel > 8) {
@@ -919,7 +919,7 @@ static void __stdcall OBJECT_DispatchShrineServerActivate(int * pMessage, D2Unit
       byShrineCode = pShrinesTxt->nCode;
     } else {
       int32_t dwUnitClassId = !pUnit ? -1 : UnitGetClass(pUnit);
-      pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(dwUnitClassId);
+      pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(dwUnitClassId);
       byShrineCode = pObjectsTxt->ShrineFunction;
     }
 
@@ -959,7 +959,7 @@ static void OBJECT_DispatchShrineClientFunc(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0011f807
 void __fastcall SetShrineTextInfo(D2UnitStrc * pUnit) {
-    D2ShrinesTxt* pShrinesTxt = D2Common::DATATBLS::ObjectTbls::TXT_Shrines_GetLine((uint32_t)pUnit->pUnitData.pUnitDataObject->nShrineId);
+    D2ShrinesTxt* pShrinesTxt = D2Common::DATATBLS::ObjectTbls::ShrinesGetLine((uint32_t)pUnit->pUnitData.pUnitDataObject->nShrineId);
     D2Common::Units::SetShrineTxtRecordInObjectData(pUnit, pShrinesTxt);
     OBJECT_DispatchShrineClientFunc(pUnit);
 }
@@ -1373,7 +1373,7 @@ bool __fastcall OBJECT_ClientFn_Zoo(D2UnitStrc * pUnit) {
 // Runs the object's client-side per-frame behaviour: looks up D2ObjectsTxt.ClientFn (+0x1b4) for the unit's class, halts if >= 0x13 (line 0x546), and for a non-zero value tail-calls gpObjectClientFunctionDispatchTable[ClientFn](pUnit), returning its result; ClientFn 0 returns TRUE.
 // Provenance: 1.14d asm 004bdf19-004bdf26 (MOV EAX,[EDX*4+0x7277f0]; MOV ECX,ESI; POP ESI; JMP EAX).
 bool __fastcall OBJECT_ExecuteClientFunction(D2UnitStrc * pUnit) {
-    D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(UnitGetClass(pUnit));
+    D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(UnitGetClass(pUnit));
     eD2ObjectClientFn byClientFn = pObjectsTxt->ClientFn;
     if (byClientFn >= sizeof(gpObjectClientFunctionDispatchTable) / sizeof(gpObjectClientFunctionDispatchTable[0])) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x546);

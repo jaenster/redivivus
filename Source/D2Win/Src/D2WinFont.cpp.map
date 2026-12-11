@@ -823,7 +823,7 @@
       "calledFunctions": [
         "DrawTextWithOptionalBackground",
         "sTextCalcTextWidth",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "sDrawWideStringWithDrawMode"
       ],
       "usedTypes": [

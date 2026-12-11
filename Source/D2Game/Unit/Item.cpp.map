@@ -20,7 +20,7 @@
         "GetInteractedNpc",
         "SUNITNPC_OpenTradeScreen",
         "Send0x9CItemHandleInShop",
-        "ITEM_CheckItemData_eD2ItemCmd",
+        "CheckItemDataD2ItemCmd",
         "Send0x9CItemPickedFromGround",
         "Send0x9DItemCopyToCursor",
         "Send0x9CItemPutInContainer",
@@ -85,7 +85,7 @@
         "FindUnitFromTable",
         "Pre0x9DAnd0x9CPacket",
         "GetNextUpdate",
-        "MONSTER_GetMercType",
+        "GetMercType",
         "ITEMS_RecalcAndRefreshInventory",
         "ITEMMODE_ReturnZero3"
       ],
@@ -130,8 +130,8 @@
       "namespace": "D2Game::UNIT::Item",
       "calledFunctions": [
         "ITEM_ClearFlagsAndCommands",
-        "ITEM_EditItemData_eD2ItemCmd",
-        "ITEM_EditItemData_eItemFlag"
+        "EditItemDataD2ItemCmd",
+        "EditItemDataItemFlag"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -197,7 +197,7 @@
       "namespace": "D2Game::UNIT::Item",
       "calledFunctions": [
         "Unreferenced_00597aa0",
-        "ITEM_CheckItemData_eD2ItemCmd",
+        "CheckItemDataD2ItemCmd",
         "SetBodyLoc",
         "CheckItemFlag"
       ],
@@ -228,7 +228,7 @@
         "GetUpdates",
         "GetUpdatesUUid",
         "FindUnitFromTable",
-        "ITEM_CheckItemData_eD2ItemCmd",
+        "CheckItemDataD2ItemCmd",
         "SetBodyLoc",
         "CheckItemFlag",
         "ITEM_ClearFlagsAndCommands",
@@ -308,7 +308,7 @@
       "calledFunctions": [
         "MONSTER_SendNpcHealthUpdate",
         "MONSTER_GetHpPercent128",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "CheckMonsterType",
         "NET_D2GS_SERVER_Send_0x0C_UNITCHANGE"
       ],
@@ -352,14 +352,14 @@
         "CLIENTS_GetControlUnit",
         "NpcStateIs2",
         "SUNITPROXY_SendProxyItemsToClient",
-        "MONSTER_GetMercType",
+        "GetMercType",
         "GetOwnerUnit",
         "SendUpdatedItemsToClient",
         "UNITMSG_SendSoundPacketToClient",
         "MONSTER_SendNpcHealthUpdate",
-        "STATES_HasAnyGfxFlag",
+        "StatesHasAnyGfxFlag",
         "PLAYER_SendStateUpdate",
-        "STATLIST_IsOverlayPending",
+        "IsOverlayPending",
         "PLAYER_SendOverlayToClient",
         "MONSTER_SendNpcEnchantsToClient"
       ],

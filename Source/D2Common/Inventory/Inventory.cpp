@@ -55,11 +55,11 @@ static uint32_t gaItemTypeBaseIdTable[510] = {}; D2_STATIC_GUARD(gaItemTypeBaseI
 
 namespace D2Common::INVENTORY::Inventory {
 
-void __stdcall NullSub_Unref_00611610(D2InventoryStrc * pInventory) {
+void __stdcall Unknown1(D2InventoryStrc * pInventory) {
 
 }
 
-void __stdcall NullSub_Unref_00611640(D2InventoryStrc * pInventory) {
+void __stdcall Unknown2(D2InventoryStrc * pInventory) {
 
 }
 
@@ -77,7 +77,7 @@ static inline D2ItemInventoryNodeStrc * GetItemInvNodeInline(D2UnitStrc * pUnit)
 }
 
 // Returns the item's inventory node (&pItemData->pInventory, D2UnitDataItemStrc +0x5c), not a D2InventoryStrc; NULL when pUnit is not an item or has no item data. Provenance: 1.14d asm 0063a7f0 ADD EAX,0x5c.
-static D2ItemInventoryNodeStrc * INVENTORY_GetItemInventoryNode(D2UnitStrc * pUnit) {
+static D2ItemInventoryNodeStrc * sGetItemInventoryNode(D2UnitStrc * pUnit) {
     /* Please note that an item can have an inventory, its called sockets (or a
                          cube) */ if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
       return &pUnit->pUnitData.pUnitDataItem->sInvNode;
@@ -87,7 +87,7 @@ static D2ItemInventoryNodeStrc * INVENTORY_GetItemInventoryNode(D2UnitStrc * pUn
 }
 
 // Unlinks an item unit from a doubly-linked inventory list. Updates prev/next pointers in D2UnitDataItemStrc at offsets 0x60/0x64.
-static void INVENTORY_UnlinkItemFromList(D2UnitStrc * * pItemListHead, D2UnitStrc * pItem) {
+static void sUnlinkItemFromList(D2UnitStrc * * pItemListHead, D2UnitStrc * pItem) {
     if ((pItem ? UnitGetType(pItem) : UNIT_COUNT) != UNIT_ITEM) {
       return;
     }
@@ -137,7 +137,7 @@ static void INVENTORY_UnlinkItemFromList(D2UnitStrc * * pItemListHead, D2UnitStr
 }
 
 // 1.14d mac: 0016a7c4
-static BOOL __stdcall INVENTORY_IsGridRectEmpty(D2InventoryGridInfoStrc * pGridInfo, int32_t nStartCol, int32_t nStartRow, uint8_t byWidth, uint8_t byHeight) {
+static BOOL __stdcall sIsGridRectEmpty(D2InventoryGridInfoStrc * pGridInfo, int32_t nStartCol, int32_t nStartRow, uint8_t byWidth, uint8_t byHeight) {
     for (int nRow = nStartRow; nRow < nStartRow + byHeight; nRow++) {
       D2UnitStrc** pRowCells = &pGridInfo->pGridCells[nRow * pGridInfo->bWidth];
       for (int nCol = nStartCol; nCol < nStartCol + byWidth; nCol++) {
@@ -150,7 +150,7 @@ static BOOL __stdcall INVENTORY_IsGridRectEmpty(D2InventoryGridInfoStrc * pGridI
     return TRUE;
 }
 
-static void __stdcall INVENTORY_FillGridRect(D2InventoryGridInfoStrc * pGridInfo, int32_t nStartCol, int32_t nStartRow, uint8_t byWidth, uint8_t byHeight, D2UnitStrc * pFillItem) {
+static void __stdcall sFillGridRect(D2InventoryGridInfoStrc * pGridInfo, int32_t nStartCol, int32_t nStartRow, uint8_t byWidth, uint8_t byHeight, D2UnitStrc * pFillItem) {
     for (int nRow = nStartRow; nRow < nStartRow + byHeight; nRow++) {
       D2UnitStrc** pRowCells = &pGridInfo->pGridCells[nRow * pGridInfo->bWidth];
       for (int nCol = nStartCol; nCol < nStartCol + byWidth; nCol++) {
@@ -161,7 +161,7 @@ static void __stdcall INVENTORY_FillGridRect(D2InventoryGridInfoStrc * pGridInfo
 
 // Unlinks pItem from the doubly-linked page list (prev/next pointers in D2UnitDataItemStrc) and clears the corresponding grid-cell slots in pPageList->pGridCells. When bUseWidthHeight is non-zero, clears all width×height cells occupied by the item; otherwise clears only the single origin cell. Resets eInventoryGrid to INVENTORY_GRID_BODYLOC and nulls the prev/next links.
 // @sourcefile .\INVENTORY\Inventory.cpp
-static void __stdcall INVENTORY_RemoveItemFromGrid(D2UnitStrc * pItem, D2InventoryGridInfoStrc * pPageList, int bUseWidthHeight) {
+static void __stdcall sRemoveItemFromGrid(D2UnitStrc * pItem, D2InventoryGridInfoStrc * pPageList, int bUseWidthHeight) {
     if ((pItem ? UnitGetType(pItem) : UNIT_COUNT) != UNIT_ITEM) {
       return;
     }
@@ -212,7 +212,7 @@ static void __stdcall INVENTORY_RemoveItemFromGrid(D2UnitStrc * pItem, D2Invento
         char nHeight;
         int nX = Units::GetXPosFromDynamicPathUnit(pItem);
         int nY = Units::GetYPosFromDynamicPathUnit(pItem);
-        ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pItem, &nWidth, &nHeight, ".\\INVENTORY\\Inventory.cpp", 0x199);
+        ITEMS::Items::GetItemsTxtWidthAndHeight(pItem, &nWidth, &nHeight, ".\\INVENTORY\\Inventory.cpp", 0x199);
         for (int nCellY = nY; nCellY < nY + (uint8_t)nHeight; nCellY++) {
           D2UnitStrc** pRow = &pPageList->pGridCells[pPageList->bWidth * nCellY];
           for (int nCellX = nX; nCellX < nX + (uint8_t)nWidth; nCellX++) {
@@ -231,7 +231,7 @@ static void __stdcall INVENTORY_RemoveItemFromGrid(D2UnitStrc * pItem, D2Invento
     pNode->eInventoryGrid = INVENTORY_GRID_BODYLOC;
 }
 
-int __fastcall Unreferenced_0063aad0(D2UnitStrc * pUnit) {
+int __fastcall IsUnitItem(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       return 1;
     }
@@ -239,9 +239,9 @@ int __fastcall Unreferenced_0063aad0(D2UnitStrc * pUnit) {
     return 0;
 }
 
-// Removes an item unit from its owning D2InventoryStrc. Validates inventory signature (0x1020304), removes the item from its grid slot, clears the cursor-item pointer or unlinks it from the item list, zeroes the item's inventory/grid references, clears the owner's stat bonuses via STATLIST_RemoveFromOwnerAndRecalc, and clears dwPrimaryWeaponGUID if it matched. Returns 1 on success, 0 on any validation failure.
+// Removes an item unit from its owning D2InventoryStrc. Validates inventory signature (0x1020304), removes the item from its grid slot, clears the cursor-item pointer or unlinks it from the item list, zeroes the item's inventory/grid references, clears the owner's stat bonuses via RemoveFromOwnerAndRecalc, and clears dwPrimaryWeaponGUID if it matched. Returns 1 on success, 0 on any validation failure.
 // 1.14d mac: 001670b9
-BOOL __fastcall INVENTORY_RemoveItemFromInventory(D2UnitStrc * pItem) {
+BOOL __fastcall RemoveItemFromInventory(D2UnitStrc * pItem) {
     if (Units::GetTypeInline(pItem) == UNIT_ITEM) {
       D2ItemInventoryNodeStrc* pItemNode = GetItemInvNodeInline(pItem);
       if (!pItemNode) {
@@ -258,22 +258,22 @@ BOOL __fastcall INVENTORY_RemoveItemFromInventory(D2UnitStrc * pItem) {
       if ((char)pItemNode->eInventoryGrid > 0) {
         int nGrid = (char)pItemNode->eInventoryGrid - 1;
         if (pInventory->nGridCount > nGrid) {
-          INVENTORY_RemoveItemFromGrid(pItem, &pInventory->pGrids[nGrid], nGrid >= 1);
+          sRemoveItemFromGrid(pItem, &pInventory->pGrids[nGrid], nGrid >= 1);
         }
       }
       if (pInventory->pCursorItem == pItem) {
         pInventory->pCursorItem = nullptr;
       } else {
-        INVENTORY_UnlinkItemFromList(&pInventory->pFirstItem, pItem);
+        sUnlinkItemFromList(&pInventory->pFirstItem, pItem);
         pInventory->nItemCount--;
       }
 
       pItemNode->pInventory = nullptr;
       pItemNode->eInventoryGrid = INVENTORY_GRID_BODYLOC;
       pItemNode->eInventoryGridType = INVENTORY_GRID_TYPE_NONE;
-      ITEMS::Items::ITEM_SetItemData_nPlayerGUID(pItem, -1);
+      ITEMS::Items::SetItemDataPlayerGUID(pItem, -1);
       if (pInventory->pOwner) {
-        Stats::StatsEx::STATLIST_RemoveFromOwnerAndRecalc(pInventory->pOwner, pItem);
+        Stats::StatsEx::RemoveFromOwnerAndRecalc(pInventory->pOwner, pItem);
       }
       if (pInventory->dwPrimaryWeaponGUID == Units::GetGUIDInline(pItem)) {
         pInventory->dwPrimaryWeaponGUID = -1;
@@ -288,7 +288,7 @@ BOOL __fastcall INVENTORY_RemoveItemFromInventory(D2UnitStrc * pItem) {
 using ::D2Common::Units::GetGUIDInline;
 
 // 1.14d mac: 0016737f
-D2_INLINE D2InventoryStrc * __stdcall STRUCT_CreatePlayerInventory(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit) {
+D2_INLINE D2InventoryStrc * __stdcall CreatePlayerInventory(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit) {
     if (!pMemory && pUnit) {
       pMemory = pUnit->pMemory;
     }
@@ -310,22 +310,22 @@ D2_INLINE D2InventoryStrc * __stdcall STRUCT_CreatePlayerInventory(D2PoolManager
     return pInventoryStrc;
 }
 
-// Destroys a D2InventoryStrc and frees all associated memory. Removes the cursor item and every item in the linked list via INVENTORY_RemoveItemFromInventory, frees each grid cell array, the grids array itself, the pending-update list, and the corpse-delete list, then frees the inventory struct itself. Clears the back-pointer on the owner unit. Guards on nSignatureMagic == 0x1020304.
+// Destroys a D2InventoryStrc and frees all associated memory. Removes the cursor item and every item in the linked list via RemoveItemFromInventory, frees each grid cell array, the grids array itself, the pending-update list, and the corpse-delete list, then frees the inventory struct itself. Clears the back-pointer on the owner unit. Guards on nSignatureMagic == 0x1020304.
 // @sourcefile .\INVENTORY\Inventory.cpp
 // 1.14d mac: 00167412
-void __stdcall STRUCT_FreeInventory(D2InventoryStrc * pInventory) {
+void __stdcall FreeInventory(D2InventoryStrc * pInventory) {
     D2CorpseStrc* pNextCorpse;
     D2InventoryToBeUpdatedStrc* pNextUpdate;
     if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
       return;
     }
     if (pInventory->pCursorItem) {
-      INVENTORY_RemoveItemFromInventory(pInventory->pCursorItem);
+      RemoveItemFromInventory(pInventory->pCursorItem);
     }
 
     D2UnitStrc* pUnit = pInventory->pFirstItem;
     while (pUnit) {
-      INVENTORY_RemoveItemFromInventory(pUnit);
+      RemoveItemFromInventory(pUnit);
       pUnit = pInventory->pFirstItem;
     }
 
@@ -360,7 +360,7 @@ void __stdcall STRUCT_FreeInventory(D2InventoryStrc * pInventory) {
 }
 
 // 1.14d mac: 00167593
-BOOL __stdcall INVENTORY_CheckDoItemBelongToInventory(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
+BOOL __stdcall CheckDoItemBelongToInventory(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
     if (!pInventory) {
       return 0;
     }
@@ -383,7 +383,7 @@ BOOL __stdcall INVENTORY_CheckDoItemBelongToInventory(D2InventoryStrc * pInvento
 }
 
 // 1.14d mac: 001675c1
-D2UnitStrc * __stdcall INVENTORY_RemoveItem(D2InventoryStrc * pInventory, D2UnitStrc * pItem) {
+D2UnitStrc * __stdcall RemoveItem(D2InventoryStrc * pInventory, D2UnitStrc * pItem) {
     if (!pInventory) {
       return nullptr;
     }
@@ -391,9 +391,9 @@ D2UnitStrc * __stdcall INVENTORY_RemoveItem(D2InventoryStrc * pInventory, D2Unit
       return nullptr;
     }
 
-    BOOL bBelongs = INVENTORY_CheckDoItemBelongToInventory(pInventory, pItem);
+    BOOL bBelongs = CheckDoItemBelongToInventory(pInventory, pItem);
     if (bBelongs) {
-      INVENTORY_RemoveItemFromInventory(pItem);
+      RemoveItemFromInventory(pItem);
       return pItem;
     }
 
@@ -403,7 +403,7 @@ D2UnitStrc * __stdcall INVENTORY_RemoveItem(D2InventoryStrc * pInventory, D2Unit
 // Ensures that grid slot nNewGridSize exists in pInventory and optionally allocates its cell array. If the slot index is within the existing pGrids array, validates or allocates the cell buffer to match pInventorySize (Width x Height). If the slot is beyond the current count, reallocates pGrids to hold the new index and allocates a zeroed cell array. Returns a pointer to the target D2InventoryGridInfoStrc, or NULL on mismatch/failure. Called before any grid read/write to lazily expand the inventory grid table.
 // @sourcefile .\INVENTORY\Inventory.cpp
 // 1.14d mac: 00167a76
-static D2InventoryGridInfoStrc * __stdcall ReinitializeInventoryGrid(int32_t nNewGridSize, D2InventorySizesStrc * pInventorySize, D2InventoryStrc * pInventory) {
+static D2InventoryGridInfoStrc * __stdcall sReinitializeInventoryGrid(int32_t nNewGridSize, D2InventorySizesStrc * pInventorySize, D2InventoryStrc * pInventory) {
     D2UnitStrc** pNewGrid;
     D2InventoryGridInfoStrc* pGridInfo;
     uint8_t byWidth;
@@ -448,7 +448,7 @@ static D2InventoryGridInfoStrc * __stdcall ReinitializeInventoryGrid(int32_t nNe
 
 // Links pItem onto the tail of pInventoryStrc's item linked list (pFirstItem/pLastItem chain). Validates that pItem is a unit of type UNIT_ITEM (eUnitType==4) with valid pUnitData and pStatsEx. Sets pUnitDataItem->pInventory to the previous last item and pStatsEx to the inventory pointer.
 // 1.14d mac: 001676b1
-static void INVENTORY_AppendItemToList(D2InventoryStrc * pInventoryStrc, D2UnitStrc * pItem) {
+static void sAppendItemToList(D2InventoryStrc * pInventoryStrc, D2UnitStrc * pItem) {
     if ((pItem ? UnitGetType(pItem) : UNIT_COUNT) != UNIT_ITEM) {
       return;
     }
@@ -483,7 +483,7 @@ static void INVENTORY_AppendItemToList(D2InventoryStrc * pInventoryStrc, D2UnitS
     pDVar1->pInventory = pInventoryStrc;
 }
 
-static void __stdcall INVENTORY_InsertItemInPageList(D2InventoryStrc * pInventory, D2UnitStrc * pItem, D2InventoryGridInfoStrc * pGridInfo) {
+static void __stdcall sInsertItemInPageList(D2InventoryStrc * pInventory, D2UnitStrc * pItem, D2InventoryGridInfoStrc * pGridInfo) {
     if ((pItem ? UnitGetType(pItem) : UNIT_COUNT) != UNIT_ITEM) {
       return;
     }
@@ -517,10 +517,10 @@ static void __stdcall INVENTORY_InsertItemInPageList(D2InventoryStrc * pInventor
     pGridInfo->pLastItem = pItem;
 }
 
-// Places an item unit (pUnit, must be UNIT_ITEM with a valid signature 0x1020304 inventory) into a target inventory page grid at cell (nnX,nnY). Reads the item's width/height from D2ItemsTxt; for special pages (nParam1 0=stash-like via UINT_ARRAY_00744660, 1=default config) forces a 1x1 footprint, otherwise resolves the page grid dimensions (GetGridDimensions on eInventoryPage nParam2) and bounds-checks the rect. Reinitializes the grid, requires the target rect empty (INVENTORY_IsGridRectEmpty), then if the item was on the ground (Run anim) removes its room/collision presence, unlinks it from any prior inventory, links it in, fills the grid rect, sets owner GUID and page/location bytes, increments item count, and sets the item's static X/Y. Returns 1 on success, 0 on any validation failure.
+// Places an item unit (pUnit, must be UNIT_ITEM with a valid signature 0x1020304 inventory) into a target inventory page grid at cell (nnX,nnY). Reads the item's width/height from D2ItemsTxt; for special pages (nParam1 0=stash-like via UINT_ARRAY_00744660, 1=default config) forces a 1x1 footprint, otherwise resolves the page grid dimensions (GetGridDimensions on eInventoryPage nParam2) and bounds-checks the rect. Reinitializes the grid, requires the target rect empty (sIsGridRectEmpty), then if the item was on the ground (Run anim) removes its room/collision presence, unlinks it from any prior inventory, links it in, fills the grid rect, sets owner GUID and page/location bytes, increments item count, and sets the item's static X/Y. Returns 1 on success, 0 on any validation failure.
 // @sourcefile .\INVENTORY\Inventory.cpp
 // 1.14d mac: 00167cb1
-static BOOL __stdcall INVENTORY_PlaceItemInGrid(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int32_t nX, int32_t nY, int32_t nInventoryGrid, int32_t nInventoryPage) {
+static BOOL __stdcall sPlaceItemInGrid(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int32_t nX, int32_t nY, int32_t nInventoryGrid, int32_t nInventoryPage) {
     if (!pInventory || pInventory->nSignatureMagic != 0x1020304) {
       return 0;
     }
@@ -532,7 +532,7 @@ static BOOL __stdcall INVENTORY_PlaceItemInGrid(D2InventoryStrc * pInventory, D2
 
     uint8_t nWidth;
     uint8_t nHeight;
-    ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pUnit, (char*)&nWidth, (char*)&nHeight, ".\\INVENTORY\\Inventory.cpp", 869);
+    ITEMS::Items::GetItemsTxtWidthAndHeight(pUnit, (char*)&nWidth, (char*)&nHeight, ".\\INVENTORY\\Inventory.cpp", 869);
     if (nWidth <= 0 || nHeight <= 0) {
       return 0;
     }
@@ -545,16 +545,16 @@ static BOOL __stdcall INVENTORY_PlaceItemInGrid(D2InventoryStrc * pInventory, D2
         return 0;
       }
 
-      pGridInfo = ReinitializeInventoryGrid(nInventoryGrid, (D2InventorySizesStrc*)&sGridDims, pInventory);
+      pGridInfo = sReinitializeInventoryGrid(nInventoryGrid, (D2InventorySizesStrc*)&sGridDims, pInventory);
     } else {
       nWidth = 1;
       nHeight = 1;
       switch (nInventoryGrid) {
         case INVENTORY_GRID_BODYLOC:
-          pGridInfo = ReinitializeInventoryGrid(INVENTORY_GRID_BODYLOC, &gsInventoryBodyLocGridSize, pInventory);
+          pGridInfo = sReinitializeInventoryGrid(INVENTORY_GRID_BODYLOC, &gsInventoryBodyLocGridSize, pInventory);
           break;
         case INVENTORY_GRID_BELT:
-          pGridInfo = ReinitializeInventoryGrid(INVENTORY_GRID_BELT, &g_InventorySizesDefaultConfig, pInventory);
+          pGridInfo = sReinitializeInventoryGrid(INVENTORY_GRID_BELT, &g_InventorySizesDefaultConfig, pInventory);
           break;
         default:
           return 0;
@@ -564,23 +564,23 @@ static BOOL __stdcall INVENTORY_PlaceItemInGrid(D2InventoryStrc * pInventory, D2
     if (!pGridInfo) {
       return 0;
     }
-    if (!INVENTORY_IsGridRectEmpty(pGridInfo, nX, nY, nWidth, nHeight)) {
+    if (!sIsGridRectEmpty(pGridInfo, nX, nY, nWidth, nHeight)) {
       return 0;
     }
 
-    if (Units::GetAnimModeInline(pUnit) == eD2ItemAnimMode_ns::Ground && Units::UNITS_GetRoom(pUnit)) {
+    if (Units::GetAnimModeInline(pUnit) == eD2ItemAnimMode_ns::Ground && Units::UnitGetRoom(pUnit)) {
       if (Units::CheckFlagWithMask(pUnit, UNITFLAGEX_SERVERUNIT)) {
-        DUNGEON::Dungeon::AllocDrlgDelete(Units::UNITS_GetRoom(pUnit), Units::GetTypeInline(pUnit), Units::GetGUIDInline(pUnit));
+        DUNGEON::Dungeon::AllocDrlgDelete(Units::UnitGetRoom(pUnit), Units::GetTypeInline(pUnit), Units::GetGUIDInline(pUnit));
       }
 
-      Units::RemoveCollision_Vector(pUnit);
+      Units::RemoveCollisionVector(pUnit);
       Unit::RemoveUnitFromRoom(pUnit);
     }
 
-    INVENTORY_RemoveItemFromInventory(pUnit);
-    INVENTORY_AppendItemToList(pInventory, pUnit);
-    INVENTORY_InsertItemInPageList(pInventory, pUnit, pGridInfo);
-    INVENTORY_FillGridRect(pGridInfo, nX, nY, nWidth, nHeight, pUnit);
+    RemoveItemFromInventory(pUnit);
+    sAppendItemToList(pInventory, pUnit);
+    sInsertItemInPageList(pInventory, pUnit, pGridInfo);
+    sFillGridRect(pGridInfo, nX, nY, nWidth, nHeight, pUnit);
 
     pNode->eInventoryGrid = nInventoryGrid + 1;
     pInventory->nItemCount++;
@@ -589,13 +589,13 @@ static BOOL __stdcall INVENTORY_PlaceItemInGrid(D2InventoryStrc * pInventory, D2
     Units::SetYForStaticUnit(pUnit, nY);
 
     if (pInventory->pOwner && UnitGetType(pInventory->pOwner) == UNIT_PLAYER) {
-      ITEMS::Items::ITEM_SetItemData_nPlayerGUID(pUnit, Units::GetGUIDInline(pInventory->pOwner));
+      ITEMS::Items::SetItemDataPlayerGUID(pUnit, Units::GetGUIDInline(pInventory->pOwner));
     } else {
-      ITEMS::Items::ITEM_SetItemData_nPlayerGUID(pUnit, -1);
+      ITEMS::Items::SetItemDataPlayerGUID(pUnit, -1);
     }
 
     if (nInventoryGrid >= INVENTORY_GRID_INVENTORY) {
-      ITEMS::Items::ITEM_SetItemData_ePage(pUnit, nInventoryGrid - INVENTORY_GRID_INVENTORY);
+      ITEMS::Items::SetItemDataPage(pUnit, nInventoryGrid - INVENTORY_GRID_INVENTORY);
     }
 
     switch (nInventoryGrid) {
@@ -635,24 +635,24 @@ BOOL __stdcall PutItemInInventory(D2InventoryStrc * pInventory, D2UnitStrc * pUn
       return 1;
     }
 
-    D2ItemInventoryNodeStrc* pItemNode = INVENTORY_GetItemInventoryNode(pUnit);
+    D2ItemInventoryNodeStrc* pItemNode = sGetItemInventoryNode(pUnit);
     if (!pItemNode) {
       return 0;
     }
 
-    INVENTORY_RemoveItemFromInventory(pUnit);
-    INVENTORY_AppendItemToList(pInventory, pUnit);
+    RemoveItemFromInventory(pUnit);
+    sAppendItemToList(pInventory, pUnit);
     Units::SetXForStaticUnit(pUnit, pInventory->nItemCount);
     Units::SetYForStaticUnit(pUnit, 0);
     pItemNode->eInventoryGrid = INVENTORY_GRID_BODYLOC;
     pItemNode->eInventoryGridType = INVENTORY_GRID_TYPE_INVENTORY;
     ++pInventory->nItemCount;
-    ITEMS::Items::ITEM_SetItemData_nPlayerGUID(pUnit, -1);
+    ITEMS::Items::SetItemDataPlayerGUID(pUnit, -1);
     return 1;
 }
 
 // 1.14d mac: 00167701
-D2_INLINE D2UnitStrc * __stdcall INVENTORY_GetFirstItem(D2InventoryStrc * pInventory) {
+D2_INLINE D2UnitStrc * __stdcall GetFirstItem(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return nullptr;
     }
@@ -663,7 +663,7 @@ D2_INLINE D2UnitStrc * __stdcall INVENTORY_GetFirstItem(D2InventoryStrc * pInven
     return pInventory->pFirstItem;
 }
 
-D2UnitStrc * __stdcall INVENTORY_GetLastItem(D2InventoryStrc * pInventory) {
+D2UnitStrc * __stdcall GetLastItem(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return nullptr;
     }
@@ -681,16 +681,16 @@ static inline BOOL INVENTORY_CanItemBePlacedAtPosInline(D2InventoryGridInfoStrc 
       return FALSE;
     }
 
-    return INVENTORY_IsGridRectEmpty(pGridInfo, nX, nY, byWidth, byHeight);
+    return sIsGridRectEmpty(pGridInfo, nX, nY, byWidth, byHeight);
 }
 
-static BOOL __stdcall INVENTORY_CheckItemFitsInGrid(D2InventoryGridInfoStrc * pGridInfo, int32_t nX, int32_t nY, uint8_t byWidth, uint8_t byHeight) {
+static BOOL __stdcall sCheckItemFitsInGrid(D2InventoryGridInfoStrc * pGridInfo, int32_t nX, int32_t nY, uint8_t byWidth, uint8_t byHeight) {
     return INVENTORY_CanItemBePlacedAtPosInline(pGridInfo, nX, nY, byWidth, byHeight);
 }
 
 // Scores a candidate inventory grid placement for an item of dimensions (byItemWidth x byItemHeight) at grid position (nStartRow, nStartCol). Counts occupied neighbouring cells on all four sides (left column, right column, top row, bottom row) of the placement rectangle; adds byItemWidth or byItemHeight when the rectangle touches a grid boundary. Returns the score (lower = more isolated = better fit); returns 0xFF if the score equals or exceeds the item perimeter, indicating a fully surrounded or impossible placement. byItemHeight is a single byte: the prologue does MOVZX EDX, CL, so the upper 24 bits of ECX are dead and callers set only CL.
 // 1.14d mac: 0016aa22
-static uint8_t __stdcall INVENTORY_CalcGridPlacementScore(D2InventoryGridInfoStrc * pGridInfo, int32_t nX, uint8_t byWidth, uint8_t byHeight, int32_t nY) {
+static uint8_t __stdcall sCalcGridPlacementScore(D2InventoryGridInfoStrc * pGridInfo, int32_t nX, uint8_t byWidth, uint8_t byHeight, int32_t nY) {
     int nScore = 0;
 
     if (nX > 0) {
@@ -744,13 +744,13 @@ static uint8_t __stdcall INVENTORY_CalcGridPlacementScore(D2InventoryGridInfoStr
     return nScore;
 }
 
-// Scans the grid (pGridInfo) in reverse column order for an empty rectangle that fits byItemWidth x byItemHeight, scoring each candidate via INVENTORY_CalcGridPlacementScore. Writes the best column and row to *ppnOutX/*pnOutY. Returns 1 if a valid placement was found, 0 otherwise. Exits early with score 1 if a perfect-score (0xFF) slot is found. Companion to INVENTORY_FindBestGridPosition (row-first scan).
-static BOOL __stdcall INVENTORY_FindBestPlacementWithScore(D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
+// Scans the grid (pGridInfo) in reverse column order for an empty rectangle that fits byItemWidth x byItemHeight, scoring each candidate via sCalcGridPlacementScore. Writes the best column and row to *ppnOutX/*pnOutY. Returns 1 if a valid placement was found, 0 otherwise. Exits early with score 1 if a perfect-score (0xFF) slot is found. Companion to sFindBestGridPosition (row-first scan).
+static BOOL __stdcall sFindBestPlacementWithScore(D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
     uint8_t nBestScore = 0;
     for (int nX = pGridInfo->bWidth - 1; nX >= 0; nX--) {
       for (int nY = pGridInfo->bHeight - 1; nY >= 0; nY--) {
         if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth] && INVENTORY_CanItemBePlacedAtPosInline(pGridInfo, nX, nY, byWidth, byHeight)) {
-          const uint8_t nScore = INVENTORY_CalcGridPlacementScore(pGridInfo, nX, byWidth, byHeight, nY);
+          const uint8_t nScore = sCalcGridPlacementScore(pGridInfo, nX, byWidth, byHeight, nY);
           if (nScore > nBestScore) {
             nBestScore = nScore;
             *pnOutX = nX;
@@ -766,9 +766,9 @@ static BOOL __stdcall INVENTORY_FindBestPlacementWithScore(D2InventoryGridInfoSt
     return nBestScore > 0;
 }
 
-// Scans the grid (pGridInfo) in reverse column order for the first empty cell where an item of size byItemWidth x byItemHeight fits, verified by INVENTORY_IsGridRectEmpty. Writes the column to *pnOutX and row to *pnOutY. Returns 1 on success, 0 if no slot found. Does not score placements — use INVENTORY_FindBestGridPosition for scored placement.
+// Scans the grid (pGridInfo) in reverse column order for the first empty cell where an item of size byItemWidth x byItemHeight fits, verified by sIsGridRectEmpty. Writes the column to *pnOutX and row to *pnOutY. Returns 1 on success, 0 if no slot found. Does not score placements — use sFindBestGridPosition for scored placement.
 // 1.14d mac: 0016a91a
-static BOOL __stdcall INVENTORY_FindFirstEmptySlot(D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
+static BOOL __stdcall sFindFirstEmptySlot(D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
     for (int nX = pGridInfo->bWidth - 1; nX >= 0; nX--) {
       for (int nY = 0; nY < pGridInfo->bHeight; nY++) {
         if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth] && INVENTORY_CanItemBePlacedAtPosInline(pGridInfo, nX, nY, byWidth, byHeight)) {
@@ -782,28 +782,28 @@ static BOOL __stdcall INVENTORY_FindFirstEmptySlot(D2InventoryGridInfoStrc * pGr
     return FALSE;
 }
 
-static BOOL __stdcall INVENTORY_FindPlacementSlot(D2InventoryStrc * pInventory, D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
+static BOOL __stdcall sFindPlacementSlot(D2InventoryStrc * pInventory, D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
     if (!pInventory) {
       return FALSE;
     }
 
     if (pInventory->pOwner && UnitGetType(pInventory->pOwner) == UNIT_PLAYER) {
-      return INVENTORY_FindBestPlacementWithScore(pGridInfo, pnOutX, pnOutY, byWidth, byHeight);
+      return sFindBestPlacementWithScore(pGridInfo, pnOutX, pnOutY, byWidth, byHeight);
     }
 
-    return INVENTORY_FindFirstEmptySlot(pGridInfo, pnOutX, pnOutY, byWidth, byHeight);
+    return sFindFirstEmptySlot(pGridInfo, pnOutX, pnOutY, byWidth, byHeight);
 }
 
-// Scans the grid (pGridInfo) in row-major order for the highest-scoring empty placement that fits byItemWidth x byItemHeight, using INVENTORY_IsGridRectEmpty and INVENTORY_CalcGridPlacementScore. Writes best column to *ppnOutX and row to *pnOutY. Returns 1 if any valid placement found, 0 otherwise. Exits early on a perfect score (0xFF). Row-major counterpart to INVENTORY_FindBestPlacementWithScore.
+// Scans the grid (pGridInfo) in row-major order for the highest-scoring empty placement that fits byItemWidth x byItemHeight, using sIsGridRectEmpty and sCalcGridPlacementScore. Writes best column to *ppnOutX and row to *pnOutY. Returns 1 if any valid placement found, 0 otherwise. Exits early on a perfect score (0xFF). Row-major counterpart to sFindBestPlacementWithScore.
 // 1.14d mac: 0016a831
-static BOOL __stdcall INVENTORY_FindBestGridPosition(D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
+static BOOL __stdcall sFindBestGridPosition(D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
     int nX;
     int nY;
     uint8_t nBestScore = 0;
     for (nY = 0; nY < pGridInfo->bHeight; nY++) {
       for (nX = 0; nX < pGridInfo->bWidth; nX++) {
         if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth] && INVENTORY_CanItemBePlacedAtPosInline(pGridInfo, nX, nY, byWidth, byHeight)) {
-          const uint8_t nScore = INVENTORY_CalcGridPlacementScore(pGridInfo, nX, byWidth, byHeight, nY);
+          const uint8_t nScore = sCalcGridPlacementScore(pGridInfo, nX, byWidth, byHeight, nY);
           if (nScore > nBestScore) {
             nBestScore = nScore;
             *pnOutX = nX;
@@ -820,7 +820,7 @@ static BOOL __stdcall INVENTORY_FindBestGridPosition(D2InventoryGridInfoStrc * p
 }
 
 // Finds the first empty grid slot that fits byItemWidth x byItemHeight for non-player inventories (e.g. stash, cube), iterating column-major. Uses raw field offsets relative to pGridInfo->pOwner instead of the player-side grid accessors. Writes result to *pnOutX / *pnOutY. Returns 1 on success, 0 if no slot found. Note: the pGridInfo parameter is typed D2InventoryStrc* but used as a raw grid info block here.
-static BOOL __stdcall INVENTORY_FindBestGridPositionNonPlayer(D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
+static BOOL __stdcall sFindBestGridPositionNonPlayer(D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
     for (int nX = 0; nX < pGridInfo->bWidth; nX++) {
       for (int nY = 0; nY < pGridInfo->bHeight; nY++) {
         if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth] && INVENTORY_CanItemBePlacedAtPosInline(pGridInfo, nX, nY, byWidth, byHeight)) {
@@ -834,46 +834,46 @@ static BOOL __stdcall INVENTORY_FindBestGridPositionNonPlayer(D2InventoryGridInf
     return FALSE;
 }
 
-static BOOL __stdcall INVENTORY_FindGridPositionByOwner(D2InventoryStrc * pInventory, D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
+static BOOL __stdcall sFindGridPositionByOwner(D2InventoryStrc * pInventory, D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
     if (!pInventory) {
       return FALSE;
     }
 
     if (pInventory->pOwner && UnitGetType(pInventory->pOwner) == UNIT_PLAYER) {
-      return INVENTORY_FindBestGridPosition(pGridInfo, pnOutX, pnOutY, byWidth, byHeight);
+      return sFindBestGridPosition(pGridInfo, pnOutX, pnOutY, byWidth, byHeight);
     }
 
-    return INVENTORY_FindBestGridPositionNonPlayer(pGridInfo, pnOutX, pnOutY, byWidth, byHeight);
+    return sFindBestGridPositionNonPlayer(pGridInfo, pnOutX, pnOutY, byWidth, byHeight);
 }
 
-static BOOL __stdcall INVENTORY_FindGridPositionByOwner2(D2InventoryStrc * pInventory, D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
+static BOOL __stdcall sFindGridPositionByOwner2(D2InventoryStrc * pInventory, D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
     if (!pInventory) {
       return FALSE;
     }
 
     if (pInventory->pOwner && UnitGetType(pInventory->pOwner) == UNIT_PLAYER) {
-      return INVENTORY_FindBestGridPosition(pGridInfo, pnOutX, pnOutY, byWidth, byHeight);
+      return sFindBestGridPosition(pGridInfo, pnOutX, pnOutY, byWidth, byHeight);
     }
 
-    return INVENTORY_FindBestGridPositionNonPlayer(pGridInfo, pnOutX, pnOutY, byWidth, byHeight);
+    return sFindBestGridPositionNonPlayer(pGridInfo, pnOutX, pnOutY, byWidth, byHeight);
 }
 
-static BOOL __stdcall INVENTORY_FindGridPositionByOwner3(D2InventoryStrc * pInventory, D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
+static BOOL __stdcall sFindGridPositionByOwner3(D2InventoryStrc * pInventory, D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
     if (!pInventory) {
       return FALSE;
     }
 
     if (pInventory->pOwner && UnitGetType(pInventory->pOwner) == UNIT_PLAYER) {
-      return INVENTORY_FindBestGridPosition(pGridInfo, pnOutX, pnOutY, byWidth, byHeight);
+      return sFindBestGridPosition(pGridInfo, pnOutX, pnOutY, byWidth, byHeight);
     }
 
-    return INVENTORY_FindBestGridPositionNonPlayer(pGridInfo, pnOutX, pnOutY, byWidth, byHeight);
+    return sFindBestGridPositionNonPlayer(pGridInfo, pnOutX, pnOutY, byWidth, byHeight);
 }
 
-// Finds a valid grid position in pInventory for pUnit (must be UNIT_ITEM) on the inventory page eInvPage. Queries the item's width/height via ITEM_GetItemsTxt_nWidthAndHeight, retrieves or creates the grid via ReinitializeInventoryGrid, then dispatches to INVENTORY_FindPlacementSlot, INVENTORY_FindGridPositionByOwner, INVENTORY_FindGridPositionByOwner2, or INVENTORY_FindGridPositionByOwner3 depending on item/inventory size class. Returns 0 on any validation failure.
+// Finds a valid grid position in pInventory for pUnit (must be UNIT_ITEM) on the inventory page eInvPage. Queries the item's width/height via GetItemsTxtWidthAndHeight, retrieves or creates the grid via ReinitializeInventoryGrid, then dispatches to sFindPlacementSlot, sFindGridPositionByOwner, sFindGridPositionByOwner2, or sFindGridPositionByOwner3 depending on item/inventory size class. Returns 0 on any validation failure.
 // @sourcefile .\INVENTORY\Inventory.cpp
 // 1.14d mac: 0016771a
-int __stdcall INVENTORY_FindItemGridPosition(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int32_t eInvPage, int * ppnOutX, int * pnOutY, uint8_t byPage) {
+int __stdcall FindItemGridPosition(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int32_t eInvPage, int * ppnOutX, int * pnOutY, uint8_t byPage) {
     if (!pInventory) {
       return 0;
     }
@@ -888,56 +888,56 @@ int __stdcall INVENTORY_FindItemGridPosition(D2InventoryStrc * pInventory, D2Uni
 
     uint8_t nWidth;
     uint8_t nHeight;
-    ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pUnit, (char*)&nWidth, (char*)&nHeight, ".\\INVENTORY\\Inventory.cpp", 1452);
+    ITEMS::Items::GetItemsTxtWidthAndHeight(pUnit, (char*)&nWidth, (char*)&nHeight, ".\\INVENTORY\\Inventory.cpp", 1452);
     if (nWidth <= 0 || nHeight <= 0) {
       return 0;
     }
 
     D2GridScreenCoordinates sGridDims;
     DATATBLS::TokTbls::GetGridDimensions(eInvPage, 0, &sGridDims);
-    D2InventoryGridInfoStrc* pGridInfo = ReinitializeInventoryGrid(byPage + 2, (D2InventorySizesStrc*)&sGridDims, pInventory);
+    D2InventoryGridInfoStrc* pGridInfo = sReinitializeInventoryGrid(byPage + 2, (D2InventorySizesStrc*)&sGridDims, pInventory);
     if (!pGridInfo) {
       return 0;
     }
 
     if (nHeight == 1) {
-      return INVENTORY_FindPlacementSlot(pInventory, pGridInfo, ppnOutX, pnOutY, nWidth, nHeight);
+      return sFindPlacementSlot(pInventory, pGridInfo, ppnOutX, pnOutY, nWidth, nHeight);
     }
     if (nHeight == 3 && nWidth <= 2) {
-      return INVENTORY_FindGridPositionByOwner(pInventory, pGridInfo, ppnOutX, pnOutY, nWidth, nHeight);
+      return sFindGridPositionByOwner(pInventory, pGridInfo, ppnOutX, pnOutY, nWidth, nHeight);
     }
     if (nHeight == 2 && nWidth == 2) {
-      return INVENTORY_FindGridPositionByOwner2(pInventory, pGridInfo, ppnOutX, pnOutY, nWidth, nHeight);
+      return sFindGridPositionByOwner2(pInventory, pGridInfo, ppnOutX, pnOutY, nWidth, nHeight);
     }
 
-    return INVENTORY_FindGridPositionByOwner3(pInventory, pGridInfo, ppnOutX, pnOutY, nWidth, nHeight);
+    return sFindGridPositionByOwner3(pInventory, pGridInfo, ppnOutX, pnOutY, nWidth, nHeight);
 }
 
-// @wasnamed INVENTORY_PlaceItemInGrid - one name on two different functions.
-// @evidence Calls INVENTORY_FindItemGridPosition first, then 0063afd0 with
+// @wasnamed sPlaceItemInGrid - one name on two different functions.
+// @evidence Calls FindItemGridPosition first, then 0063afd0 with
 // the found x/y. The explicit-position placement is 0063afd0.
 // 1.14d mac: 00167c2d
-BOOL __stdcall INVENTORY_AutoPlaceItemInGrid(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int32_t eInvPage, int32_t nGridX, uint8_t nPage, char * szFile, int32_t nLine) {
+BOOL __stdcall AutoPlaceItemInGrid(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int32_t eInvPage, int32_t nGridX, uint8_t nPage, char * szFile, int32_t nLine) {
     int nFoundX;
     int nFoundY;
     if (!pInventory) {
       return 0;
     }
     if (Units::GetTypeInline(pUnit) == UNIT_ITEM) {
-      if (!INVENTORY_FindItemGridPosition(pInventory, pUnit, eInvPage, &nFoundX, &nFoundY, nPage)) {
+      if (!FindItemGridPosition(pInventory, pUnit, eInvPage, &nFoundX, &nFoundY, nPage)) {
         return 0;
       }
 
-      return INVENTORY_PlaceItemInGrid(pInventory, pUnit, nFoundX, nFoundY, nPage + INVENTORY_GRID_INVENTORY, eInvPage);
+      return sPlaceItemInGrid(pInventory, pUnit, nFoundX, nFoundY, nPage + INVENTORY_GRID_INVENTORY, eInvPage);
     }
 
     return 0;
 }
 
-// Checks whether an item (pUnit) can be placed at grid position (nGridX, nGridY) on page eInvPage in pInventory without colliding with existing items. Reads item dimensions via ITEM_GetItemsTxt_nWidthAndHeight, reinitializes the grid layout, then walks the item's footprint cells. Writes collision count to *pnParam; returns 1 if all cells are clear, 0 if any cell is occupied or inputs are invalid.
+// Checks whether an item (pUnit) can be placed at grid position (nGridX, nGridY) on page eInvPage in pInventory without colliding with existing items. Reads item dimensions via GetItemsTxtWidthAndHeight, reinitializes the grid layout, then walks the item's footprint cells. Writes collision count to *pnParam; returns 1 if all cells are clear, 0 if any cell is occupied or inputs are invalid.
 // @sourcefile .\INVENTORY\Inventory.cpp
 // 1.14d mac: 00167fd0
-BOOL __stdcall INVENTORY_CheckGridCollisions(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, D2UnitStrc * * ppCollidedItemOut, int * pnCollidingItemCount, uint8_t nPage) {
+BOOL __stdcall CheckGridCollisions(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, D2UnitStrc * * ppCollidedItemOut, int * pnCollidingItemCount, uint8_t nPage) {
     *pnCollidingItemCount = 0;
     if (!pInventory) {
       return 0;
@@ -957,14 +957,14 @@ BOOL __stdcall INVENTORY_CheckGridCollisions(D2InventoryStrc * pInventory, D2Uni
 
     char nItemWidth;
     char nItemHeight;
-    ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pUnit, &nItemWidth, &nItemHeight, ".\\INVENTORY\\Inventory.cpp", 0x656);
+    ITEMS::Items::GetItemsTxtWidthAndHeight(pUnit, &nItemWidth, &nItemHeight, ".\\INVENTORY\\Inventory.cpp", 0x656);
     if ((uint8_t)nItemWidth <= 0 || (uint8_t)nItemHeight <= 0) {
       return 0;
     }
 
     D2GridScreenCoordinates sGridDims;
     DATATBLS::TokTbls::GetGridDimensions(eInvPage, 0, &sGridDims);
-    D2InventoryGridInfoStrc* pGridInfo = ReinitializeInventoryGrid(nPage + 2, (D2InventorySizesStrc*)&sGridDims, pInventory);
+    D2InventoryGridInfoStrc* pGridInfo = sReinitializeInventoryGrid(nPage + 2, (D2InventorySizesStrc*)&sGridDims, pInventory);
     if (!pGridInfo) {
       return 0;
     }
@@ -1001,7 +1001,7 @@ BOOL __stdcall INVENTORY_CheckGridCollisions(D2InventoryStrc * pInventory, D2Uni
 // Checks whether the rectangular region [nGridX, nGridY, nGridX+itemW, nGridY+itemH] in the inventory grid for eInvPage is clear enough to place pUnit. Iterates every cell in the bounding box via the reinitialised grid; returns 0 if a box-code item blocks placement (when bCheckBox set) or if more than one distinct item occupies the region, otherwise returns 1. Writes a blocking item pointer to *pnOutItem when a conflict is found.
 // @sourcefile .\INVENTORY\Inventory.cpp
 // 1.14d mac: 00168123
-BOOL __stdcall INVENTORY_CheckGridOccupancy(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, D2UnitStrc * * pnOutItem, uint8_t nPageByte, int bCheckBox) {
+BOOL __stdcall CheckGridOccupancy(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, D2UnitStrc * * pnOutItem, uint8_t nPageByte, int bCheckBox) {
     if (!pInventory) {
       return 0;
     }
@@ -1020,14 +1020,14 @@ BOOL __stdcall INVENTORY_CheckGridOccupancy(D2InventoryStrc * pInventory, D2Unit
 
     char nItemWidth;
     char nItemHeight;
-    ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pUnit, &nItemWidth, &nItemHeight, ".\\INVENTORY\\Inventory.cpp", 0x6bb);
+    ITEMS::Items::GetItemsTxtWidthAndHeight(pUnit, &nItemWidth, &nItemHeight, ".\\INVENTORY\\Inventory.cpp", 0x6bb);
     if ((uint8_t)nItemWidth <= 0 || (uint8_t)nItemHeight <= 0) {
       return 0;
     }
 
     D2GridScreenCoordinates sGridDims;
     DATATBLS::TokTbls::GetGridDimensions(eInvPage, 0, &sGridDims);
-    D2InventoryGridInfoStrc* pGridInfo = ReinitializeInventoryGrid(nPageByte + 2, (D2InventorySizesStrc*)&sGridDims, pInventory);
+    D2InventoryGridInfoStrc* pGridInfo = sReinitializeInventoryGrid(nPageByte + 2, (D2InventorySizesStrc*)&sGridDims, pInventory);
     if (!pGridInfo) {
       return 0;
     }
@@ -1042,7 +1042,7 @@ BOOL __stdcall INVENTORY_CheckGridOccupancy(D2InventoryStrc * pInventory, D2Unit
         D2UnitStrc* pGridItem = pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth];
         if (pGridItem) {
           *pnOutItem = pGridItem;
-          D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pGridItem));
+          D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassIdInline(pGridItem));
           if (bCheckBox && pItemsTxt->dwCode == 0x20786f62) {
             return 0;
           }
@@ -1062,22 +1062,22 @@ BOOL __stdcall INVENTORY_CheckGridOccupancy(D2InventoryStrc * pInventory, D2Unit
     return 1;
 }
 
-int __stdcall Unreferenced_0063bcb0(int param_1, int param_2, int param_3, int param_4) {
+int __stdcall Unknown3(int param_1, int param_2, int param_3, int param_4) {
     return 1;
 }
 
 // 1.14d mac: 001682d5
-BOOL __stdcall INVENTORY_PlaceItemAtCoords(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, int32_t nUnused, uint8_t bGridIndex) {
+BOOL __stdcall PlaceItemAtCoords(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, int32_t nUnused, uint8_t bGridIndex) {
     if (!pInventory) {
       return 0;
     }
 
-    BOOL BVar1 = INVENTORY_PlaceItemInGrid(pInventory, pUnit, nGridX, nGridY, bGridIndex + 2, eInvPage);
+    BOOL BVar1 = sPlaceItemInGrid(pInventory, pUnit, nGridX, nGridY, bGridIndex + 2, eInvPage);
     return BVar1;
 }
 
 // 1.14d mac: 0016831a
-void __stdcall UnusedDebug(char * szFilename, uint32_t nLine, D2InventoryStrc * pInventory, int32_t nX, int32_t nY, eInventoryPage eDebugPage, uint32_t dwParam, uint8_t nInvPage) {
+void __stdcall Debug(char * szFilename, uint32_t nLine, D2InventoryStrc * pInventory, int32_t nX, int32_t nY, eInventoryPage eDebugPage, uint32_t dwParam, uint8_t nInvPage) {
 
 }
 
@@ -1098,7 +1098,7 @@ D2UnitStrc * __stdcall GetUnitAndXAndY(D2InventoryStrc * pInventory, int32_t nGr
     }
 
     DATATBLS::TokTbls::GetGridDimensions(eInvPage, 0, &sGridDims);
-    D2InventoryGridInfoStrc* pGridInfo = ReinitializeInventoryGrid(nGridSize + 2, (D2InventorySizesStrc*)&sGridDims, pInventory);
+    D2InventoryGridInfoStrc* pGridInfo = sReinitializeInventoryGrid(nGridSize + 2, (D2InventorySizesStrc*)&sGridDims, pInventory);
     if (!pGridInfo) {
       return nullptr;
     }
@@ -1118,10 +1118,10 @@ D2UnitStrc * __stdcall GetUnitAndXAndY(D2InventoryStrc * pInventory, int32_t nGr
 }
 
 // 1.14d mac: 00168414
-BOOL __stdcall INVENTORY_GetItemAtBodyLoc(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int32_t eBodyLoc) {
+BOOL __stdcall GetItemAtBodyLoc(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int32_t eBodyLoc) {
     if (pInventory && (uint32_t)eBodyLoc <= 0xc) {
       BOOL pResult;
-      pResult = INVENTORY_PlaceItemInGrid(pInventory, pUnit, eBodyLoc, 0, 0, 0);
+      pResult = sPlaceItemInGrid(pInventory, pUnit, eBodyLoc, 0, 0, 0);
       return pResult;
     }
 
@@ -1129,7 +1129,7 @@ BOOL __stdcall INVENTORY_GetItemAtBodyLoc(D2InventoryStrc * pInventory, D2UnitSt
 }
 
 // 1.14d mac: 00168455
-D2_INLINE D2UnitStrc * __stdcall INVENTORY_GetItemByGridOffset(D2InventoryStrc * pInventory, int32_t nGridOffset) {
+D2_INLINE D2UnitStrc * __stdcall GetItemByGridOffset(D2InventoryStrc * pInventory, int32_t nGridOffset) {
     D2InventoryGridStrc* pInventoryGrid;
     if (!pInventory) {
       return nullptr;
@@ -1143,7 +1143,7 @@ D2_INLINE D2UnitStrc * __stdcall INVENTORY_GetItemByGridOffset(D2InventoryStrc *
       return pItem;
     }
 
-    D2InventoryGridInfoStrc* pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+    D2InventoryGridInfoStrc* pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
     if (!pGridInfo) {
       return nullptr;
     }
@@ -1155,12 +1155,12 @@ D2_INLINE D2UnitStrc * __stdcall INVENTORY_GetItemByGridOffset(D2InventoryStrc *
 // @wasnamed NullSub - one name on two different functions.
 // @evidence Bare RET, 2 parameters. 0063bd00 is a bare RET with 1 parameter.
 // 1.14d mac: 0016849b
-void __stdcall NullSub_2Arg(D2InventoryStrc * pInventory, uint32_t dwParam2) {
+void __stdcall Unknown5(D2InventoryStrc * pInventory, uint32_t dwParam2) {
 
 }
 
-// Returns 1 if pInventory has a non-broken, non-disabled item matching weapon class ConfirmWClass equipped in either the primary right-arm slot (grid cell 5) or primary left-arm slot (grid cell 4). Checks both slots independently via ITEM_CheckIfItemIsNotBrokenAndNotDisabled and HasWeaponClass. Returns 0 if no match or inventory is invalid.
-BOOL __stdcall INVENTORY_HasEquippedWeaponClass(D2InventoryStrc * pInventory, int32_t ConfirmWClass) {
+// Returns 1 if pInventory has a non-broken, non-disabled item matching weapon class ConfirmWClass equipped in either the primary right-arm slot (grid cell 5) or primary left-arm slot (grid cell 4). Checks both slots independently via CheckIfItemIsNotBrokenAndNotDisabled and HasWeaponClass. Returns 0 if no match or inventory is invalid.
+BOOL __stdcall HasEquippedWeaponClass(D2InventoryStrc * pInventory, int32_t ConfirmWClass) {
     D2InventoryGridInfoStrc* pGridInfo;
     D2UnitStrc* pItem;
     if (!pInventory) {
@@ -1169,7 +1169,7 @@ BOOL __stdcall INVENTORY_HasEquippedWeaponClass(D2InventoryStrc * pInventory, in
     if (pInventory->nSignatureMagic != 0x1020304) {
       pItem = 0;
     } else {
-      pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+      pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
       if (!pGridInfo) {
         pItem = 0;
       } else {
@@ -1177,13 +1177,13 @@ BOOL __stdcall INVENTORY_HasEquippedWeaponClass(D2InventoryStrc * pInventory, in
       }
     }
 
-    if (ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pItem) && ITEMS::Items::HasWeaponClass(pItem, ConfirmWClass)) {
+    if (ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem) && ITEMS::Items::HasWeaponClass(pItem, ConfirmWClass)) {
       return 1;
     }
     if (pInventory->nSignatureMagic != 0x1020304) {
       pItem = 0;
     } else {
-      pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+      pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
       if (!pGridInfo) {
         pItem = 0;
       } else {
@@ -1191,7 +1191,7 @@ BOOL __stdcall INVENTORY_HasEquippedWeaponClass(D2InventoryStrc * pInventory, in
       }
     }
 
-    if (ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pItem) && ITEMS::Items::HasWeaponClass(pItem, ConfirmWClass)) {
+    if (ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem) && ITEMS::Items::HasWeaponClass(pItem, ConfirmWClass)) {
       return 1;
     }
 
@@ -1212,19 +1212,19 @@ D2UnitStrc * __stdcall GetEquipedWeapon(D2InventoryStrc * pInventory) {
       return nullptr;
     }
 
-    pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+    pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
     if (pGridInfo) {
       pUnit = pGridInfo->pGridCells[5];
-      if (pUnit && ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon) && GetGUIDInline(pUnit) == pInventory->dwPrimaryWeaponGUID) {
+      if (pUnit && ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon) && GetGUIDInline(pUnit) == pInventory->dwPrimaryWeaponGUID) {
         return pUnit;
       }
     }
 
     if (pInventory->nSignatureMagic == 0x1020304) {
-      pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+      pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
       if (pGridInfo) {
         pUnit = pGridInfo->pGridCells[4];
-        if (pUnit && ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon) && GetGUIDInline(pUnit) == pInventory->dwPrimaryWeaponGUID) {
+        if (pUnit && ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon) && GetGUIDInline(pUnit) == pInventory->dwPrimaryWeaponGUID) {
           return pUnit;
         }
       }
@@ -1245,19 +1245,19 @@ D2UnitStrc * __stdcall GetPrimaryWeapon(D2InventoryStrc * pInventory) {
       return nullptr;
     }
 
-    D2UnitStrc* pItem = INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_L_ARM);
+    D2UnitStrc* pItem = GetItemByGridOffset(pInventory, BODYLOC_L_ARM);
     D2UnitStrc* pLeftItem;
     if (pItem) {
       pLeftItem = pItem;
-      if (!ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Weapon)) {
+      if (!ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Weapon)) {
         pLeftItem = nullptr;
       }
     } else {
       pLeftItem = nullptr;
     }
 
-    D2UnitStrc* pRightItem = INVENTORY_GetItemByGridOffset(pInventory, BODYLOC_R_ARM);
-    if (!pRightItem || !ITEMS::Items::ITEMS_IsA(pRightItem, ITEMTYPE_Weapon)) {
+    D2UnitStrc* pRightItem = GetItemByGridOffset(pInventory, BODYLOC_R_ARM);
+    if (!pRightItem || !ITEMS::Items::ITEMSIsA(pRightItem, ITEMTYPE_Weapon)) {
       pRightItem = nullptr;
     }
     if (pLeftItem && Units::GetGUIDInline(pLeftItem) == pInventory->dwPrimaryWeaponGUID) {
@@ -1270,9 +1270,9 @@ D2UnitStrc * __stdcall GetPrimaryWeapon(D2InventoryStrc * pInventory) {
     return nullptr;
 }
 
-// Searches all equipped body slots (11 slots, stride 4) for an item matching nItemType. For weapon-animation-class items (anim 2, 3, or 0xC), type 6 returns the non-primary weapon and type 5 returns the primary weapon. For other items, matches via ITEM_GetItemsTxt_bComponent against nItemType. Returns the first matching D2UnitStrc* or NULL. Used to locate worn items by visual/functional category (e.g. right-arm vs left-arm weapon).
+// Searches all equipped body slots (11 slots, stride 4) for an item matching nItemType. For weapon-animation-class items (anim 2, 3, or 0xC), type 6 returns the non-primary weapon and type 5 returns the primary weapon. For other items, matches via GetItemsTxtComponent against nItemType. Returns the first matching D2UnitStrc* or NULL. Used to locate worn items by visual/functional category (e.g. right-arm vs left-arm weapon).
 // 1.14d mac: 00168759
-D2UnitStrc * __stdcall INVENTORY_FindWornItemByType(D2InventoryStrc * pInventory, uint32_t nItemType) {
+D2UnitStrc * __stdcall FindWornItemByType(D2InventoryStrc * pInventory, uint32_t nItemType) {
     if (!pInventory) {
       return nullptr;
     }
@@ -1280,7 +1280,7 @@ D2UnitStrc * __stdcall INVENTORY_FindWornItemByType(D2InventoryStrc * pInventory
       return nullptr;
     }
 
-    D2InventoryGridInfoStrc* pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+    D2InventoryGridInfoStrc* pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
     if (!pGridInfo) {
       return nullptr;
     }
@@ -1289,7 +1289,7 @@ D2UnitStrc * __stdcall INVENTORY_FindWornItemByType(D2InventoryStrc * pInventory
     for (int32_t nSlot = 0; nSlot < 11; ++nSlot) {
       D2UnitStrc* pItem = pGridInfo->pGridCells[nSlot];
       if (pItem) {
-        int32_t nAnimClass = ITEMS::Items::ITEM_GetWeaponAnimClass(pItem);
+        int32_t nAnimClass = ITEMS::Items::GetWeaponAnimClass(pItem);
         if (nAnimClass == 2 || nAnimClass == 3 || nAnimClass == 0xc) {
           if (nItemType == 6) {
             if (pItem != pEquipedWeapon) {
@@ -1298,7 +1298,7 @@ D2UnitStrc * __stdcall INVENTORY_FindWornItemByType(D2InventoryStrc * pInventory
           } else if (nItemType == 5 && pItem == pEquipedWeapon) {
             return pItem;
           }
-        } else if (ITEMS::Items::ITEM_GetItemsTxt_bComponent(pItem) == nItemType) {
+        } else if (ITEMS::Items::GetItemsTxtComponent(pItem) == nItemType) {
           return pItem;
         }
       }
@@ -1308,7 +1308,7 @@ D2UnitStrc * __stdcall INVENTORY_FindWornItemByType(D2InventoryStrc * pInventory
 }
 
 // 1.14d mac: 00168810
-uint32_t __stdcall INVENTORY_IsItemLocationValid(D2InventoryStrc * pInventory, D2UnitStrc * pItem) {
+uint32_t __stdcall IsItemLocationValid(D2InventoryStrc * pInventory, D2UnitStrc * pItem) {
     if (pInventory && pInventory->nSignatureMagic == 0x1020304 && pItem && UnitGetType(pItem) == UNIT_ITEM) {
       uint32_t nXPos;
       nXPos = Units::GetXPosFromDynamicPathUnit(pItem);
@@ -1319,7 +1319,7 @@ uint32_t __stdcall INVENTORY_IsItemLocationValid(D2InventoryStrc * pInventory, D
 }
 
 // 1.14d mac: 00168842
-int32_t __stdcall INVENTORY_GetItemXPosition(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
+int32_t __stdcall GetItemXPosition(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
     if (pInventory && pInventory->nSignatureMagic == 0x1020304 && pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       int32_t nXPos;
       nXPos = Units::GetXPosFromDynamicPathUnit(pUnit);
@@ -1330,7 +1330,7 @@ int32_t __stdcall INVENTORY_GetItemXPosition(D2InventoryStrc * pInventory, D2Uni
 }
 
 // 1.14d mac: 0016886a
-void __stdcall INVENTORY_SetCursorItem(D2InventoryStrc * pInventory, D2UnitStrc * pItem) {
+void __stdcall SetCursorItem(D2InventoryStrc * pInventory, D2UnitStrc * pItem) {
     D2ItemInventoryNodeStrc* ppInventory;
     if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
       return;
@@ -1339,7 +1339,7 @@ void __stdcall INVENTORY_SetCursorItem(D2InventoryStrc * pInventory, D2UnitStrc 
       D2UnitStrc* pCursorItem_lcl;
       pCursorItem_lcl = pInventory->pCursorItem;
       if (pCursorItem_lcl && UnitGetType(pCursorItem_lcl) == UNIT_ITEM && pCursorItem_lcl->pUnitData.pUnitDataItem && (ppInventory = &pCursorItem_lcl->pUnitData.pUnitDataItem->sInvNode , ppInventory != 0)) {
-        INVENTORY_RemoveItemFromInventory(pCursorItem_lcl);
+        RemoveItemFromInventory(pCursorItem_lcl);
         return;
       }
     } else if (UnitGetType(pItem) == UNIT_ITEM && pItem->pUnitData.pUnitDataItem && (ppInventory = &pItem->pUnitData.pUnitDataItem->sInvNode , ppInventory != 0)) {
@@ -1350,7 +1350,7 @@ void __stdcall INVENTORY_SetCursorItem(D2InventoryStrc * pInventory, D2UnitStrc 
 
 // @blizzard INVENTORYGetHandItem
 // 1.14d mac: 001688c3
-D2UnitStrc * __stdcall INVENTORY_GetHandItem(D2InventoryStrc * pInventory) {
+D2UnitStrc * __stdcall INVENTORYGetHandItem(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return nullptr;
     }
@@ -1363,7 +1363,7 @@ D2UnitStrc * __stdcall INVENTORY_GetHandItem(D2InventoryStrc * pInventory) {
 
 // Searches the stash inventory page for the first item that is socketable with pUnit1 (the socketing reagent) and has remaining stack capacity (quantity &lt; maxStack). If pUnit2 is non-null, scanning starts after pUnit2 in the page-linked list (used to resume past a previously checked item). Returns the matching D2UnitStrc* or null if none found.
 // 1.14d mac: 001688dc
-D2UnitStrc * __stdcall INVENTORY_FindBackpackItemForStack(D2InventoryStrc * pInventory, D2UnitStrc * pUnit1, D2UnitStrc * pUnit2) {
+D2UnitStrc * __stdcall FindBackpackItemForStack(D2InventoryStrc * pInventory, D2UnitStrc * pUnit1, D2UnitStrc * pUnit2) {
     D2GridScreenCoordinates sGridDims;
     if (!pInventory) {
       return nullptr;
@@ -1376,12 +1376,12 @@ D2UnitStrc * __stdcall INVENTORY_FindBackpackItemForStack(D2InventoryStrc * pInv
     D2GridScreenCoordinates* pGridDims = 0;
     if (pItem && UnitGetType(pItem) == UNIT_PLAYER) {
       int32_t neInventoryPage;
-      neInventoryPage = Units::UNITS_GetInventoryRecordId(pItem, '\0', 1);
+      neInventoryPage = Units::GetInventoryRecordId(pItem, '\0', 1);
       DATATBLS::TokTbls::GetGridDimensions(neInventoryPage, 0, &sGridDims);
       pGridDims = &sGridDims;
     }
 
-    D2InventoryGridInfoStrc* pStashGridInfo = ReinitializeInventoryGrid(2, (D2InventorySizesStrc*)pGridDims, pInventory);
+    D2InventoryGridInfoStrc* pStashGridInfo = sReinitializeInventoryGrid(2, (D2InventorySizesStrc*)pGridDims, pInventory);
     if (!pStashGridInfo) {
       return nullptr;
     }
@@ -1408,7 +1408,7 @@ D2UnitStrc * __stdcall INVENTORY_FindBackpackItemForStack(D2InventoryStrc * pInv
     }
 
     while (pItem) {
-      if (ITEMS::Items::ITEMS_AreStackablesEqual(pItem, pUnit1) && Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_quantity, 0) < ITEMS::Items::ITEM_GetMaxStack(pItem)) {
+      if (ITEMS::Items::AreStackablesEqual(pItem, pUnit1) && Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0) < ITEMS::Items::GetMaxStack(pItem)) {
         return pItem;
       }
       if (UnitGetType(pItem) != UNIT_ITEM) {
@@ -1433,7 +1433,7 @@ D2UnitStrc * __stdcall INVENTORY_FindBackpackItemForStack(D2InventoryStrc * pInv
 
 // Scans the main inventory grid of pInventory for the first item that is socketable (per IsItemSocketable) relative to pUnit1, is not fully stacked, and — if pUnit2 is non-null — appears after pUnit2 in the item list. Returns the matching D2UnitStrc* or NULL.
 // 1.14d mac: 001689f5
-D2UnitStrc * __stdcall INVENTORY_FindEquippedItemForStack(D2InventoryStrc * pInventory, D2UnitStrc * pUnit1, D2UnitStrc * pUnit2) {
+D2UnitStrc * __stdcall FindEquippedItemForStack(D2InventoryStrc * pInventory, D2UnitStrc * pUnit1, D2UnitStrc * pUnit2) {
     if (!pInventory) {
       return nullptr;
     }
@@ -1442,7 +1442,7 @@ D2UnitStrc * __stdcall INVENTORY_FindEquippedItemForStack(D2InventoryStrc * pInv
     }
 
     D2InventoryGridInfoStrc* pMainGridInfo;
-    pMainGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+    pMainGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
     if (!pMainGridInfo) {
       return nullptr;
     }
@@ -1469,7 +1469,7 @@ D2UnitStrc * __stdcall INVENTORY_FindEquippedItemForStack(D2InventoryStrc * pInv
     }
 
     while (pItem) {
-      if (ITEMS::Items::ITEMS_AreStackablesEqual(pItem, pUnit1) && Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_quantity, 0) < ITEMS::Items::ITEM_GetMaxStack(pItem)) {
+      if (ITEMS::Items::AreStackablesEqual(pItem, pUnit1) && Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0) < ITEMS::Items::GetMaxStack(pItem)) {
         return pItem;
       }
       if (UnitGetType(pItem) != UNIT_ITEM) {
@@ -1494,7 +1494,7 @@ D2UnitStrc * __stdcall INVENTORY_FindEquippedItemForStack(D2InventoryStrc * pInv
 
 // Searches the player inventory grid for a tome (ITEMTYPE_Book) that matches pScrollItem's magic suffix and is not yet full (quantity < max stack). Iterates the stash grid's item linked list starting from pStartAfterItem (or from the beginning if NULL). Returns the first matching non-full tome, or NULL if none found. Used when auto-stacking a scroll pickup into an existing tome.
 // 1.14d mac: 00168ad3
-D2UnitStrc * __stdcall INVENTORY_FindMatchingScrollBook(D2InventoryStrc * pInventory, D2UnitStrc * pScrollItem, D2UnitStrc * pStartAfterItem) {
+D2UnitStrc * __stdcall FindMatchingScrollBook(D2InventoryStrc * pInventory, D2UnitStrc * pScrollItem, D2UnitStrc * pStartAfterItem) {
     D2GridScreenCoordinates sGridDims;
     if (!pInventory) {
       return nullptr;
@@ -1507,12 +1507,12 @@ D2UnitStrc * __stdcall INVENTORY_FindMatchingScrollBook(D2InventoryStrc * pInven
     D2GridScreenCoordinates* pGridDims = 0;
     if (pItem && UnitGetType(pItem) == UNIT_PLAYER) {
       int32_t neInventoryPage;
-      neInventoryPage = Units::UNITS_GetInventoryRecordId(pItem, '\0', 1);
+      neInventoryPage = Units::GetInventoryRecordId(pItem, '\0', 1);
       DATATBLS::TokTbls::GetGridDimensions(neInventoryPage, 0, &sGridDims);
       pGridDims = &sGridDims;
     }
 
-    D2InventoryGridInfoStrc* pStashGridInfo = ReinitializeInventoryGrid(2, (D2InventorySizesStrc*)pGridDims, pInventory);
+    D2InventoryGridInfoStrc* pStashGridInfo = sReinitializeInventoryGrid(2, (D2InventorySizesStrc*)pGridDims, pInventory);
     if (!pStashGridInfo) {
       return nullptr;
     }
@@ -1539,7 +1539,7 @@ D2UnitStrc * __stdcall INVENTORY_FindMatchingScrollBook(D2InventoryStrc * pInven
     }
 
     while (pItem) {
-      if (ITEMS::Items::ITEM_GetItemData_wType(pItem) == ITEMTYPE_Book && ITEMS::Items::GetMagicSuffix(pItem, 0) == ITEMS::Items::GetMagicSuffix(pScrollItem, 0) && Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_quantity, 0) < ITEMS::Items::ITEM_GetMaxStack(pItem)) {
+      if (ITEMS::Items::GetItemDataType(pItem) == ITEMTYPE_Book && ITEMS::Items::GetMagicSuffix(pItem, 0) == ITEMS::Items::GetMagicSuffix(pScrollItem, 0) && Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0) < ITEMS::Items::GetMaxStack(pItem)) {
         return pItem;
       }
       if (UnitGetType(pItem) != UNIT_ITEM) {
@@ -1563,10 +1563,10 @@ D2UnitStrc * __stdcall INVENTORY_FindMatchingScrollBook(D2InventoryStrc * pInven
 }
 
 // 1.14d mac: 00168c91
-static BOOL INVENTORY_PlaceItemInBeltSlot(int * pnBeltType, D2InventoryStrc * pInventory, uint32_t nBeltSlot) {
+static BOOL sPlaceItemInBeltSlot(int * pnBeltType, D2InventoryStrc * pInventory, uint32_t nBeltSlot) {
     if (pnBeltType && pInventory && pInventory->nSignatureMagic == 4 && nBeltSlot <= 0xf) {
       BOOL nGridResult;
-      nGridResult = INVENTORY_PlaceItemInGrid((D2InventoryStrc*)pnBeltType, (D2UnitStrc*)pInventory, nBeltSlot, 0, 1, 0);
+      nGridResult = sPlaceItemInGrid((D2InventoryStrc*)pnBeltType, (D2UnitStrc*)pInventory, nBeltSlot, 0, 1, 0);
       return nGridResult;
     }
 
@@ -1575,22 +1575,22 @@ static BOOL INVENTORY_PlaceItemInBeltSlot(int * pnBeltType, D2InventoryStrc * pI
 
 // @sourcefile .\INVENTORY\Inventory.cpp
 // 1.14d mac: 00168c18
-BOOL __stdcall INVENTORY_CanPlaceItemInBelt(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, uint32_t nBeltSlot) {
+BOOL __stdcall CanPlaceItemInBelt(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, uint32_t nBeltSlot) {
     char byItemHeight;
     char pUnitSlot;
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 0;
     }
 
-    int32_t iVar1 = ITEMS::Items::ITEM_GetTxtItemTypes_beltable(pUnit);
+    int32_t iVar1 = ITEMS::Items::GetTxtItemTypesBeltable(pUnit);
     if (!iVar1) {
       return 0;
     }
 
-    ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pUnit, (char*)&pUnitSlot, &byItemHeight, ".\\INVENTORY\\Inventory.cpp", 0xaab);
+    ITEMS::Items::GetItemsTxtWidthAndHeight(pUnit, (char*)&pUnitSlot, &byItemHeight, ".\\INVENTORY\\Inventory.cpp", 0xaab);
     if ((uint8_t)pUnitSlot == '\x01' && byItemHeight == '\x01') {
       BOOL bPlaceResult;
-      bPlaceResult = INVENTORY_PlaceItemInBeltSlot(&pInventory->nSignatureMagic, (D2InventoryStrc*)pUnit, nBeltSlot);
+      bPlaceResult = sPlaceItemInBeltSlot(&pInventory->nSignatureMagic, (D2InventoryStrc*)pUnit, nBeltSlot);
       return bPlaceResult;
     }
 
@@ -1598,14 +1598,14 @@ BOOL __stdcall INVENTORY_CanPlaceItemInBelt(D2InventoryStrc * pInventory, D2Unit
 }
 
 // 1.14d mac: 00168cd5
-void __stdcall INVENTORY_OnBeltChanged_NoOp(D2InventoryStrc * pInventory, uint32_t dwParam2) {
+void __stdcall OnBeltChangedNoOp(D2InventoryStrc * pInventory, uint32_t dwParam2) {
 
 }
 
 using ::D2Common::Units::GetClassIdInline;
 
 // 1.14d mac: 00168cda
-BOOL __stdcall INVENTORY_CanAutoBeltItem(D2InventoryStrc * pInventory, D2UnitStrc * pItem) {
+BOOL __stdcall CanAutoBeltItem(D2InventoryStrc * pInventory, D2UnitStrc * pItem) {
     BOOL _bSamePotion;
     bool bSamePotion;
     D2UnitStrc* pItemEx;
@@ -1619,19 +1619,19 @@ BOOL __stdcall INVENTORY_CanAutoBeltItem(D2InventoryStrc * pInventory, D2UnitStr
       return 0;
     }
 
-    D2ItemsTxt* pItemsTxtLine = DATATBLS::ItemTbls::TXT_Items_GetLine(GetClassIdInline(pItem));
+    D2ItemsTxt* pItemsTxtLine = DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pItem));
     if (!(pItemsTxtLine && pItemsTxtLine->dwCode != 0x20637369 && pItemsTxtLine->dwCode != 0x20637374)) {
       return 0;
     }
 
-    D2InventoryGridInfoStrc* pGridInfo = ReinitializeInventoryGrid(1, &g_InventorySizesDefaultConfig, pInventory);
+    D2InventoryGridInfoStrc* pGridInfo = sReinitializeInventoryGrid(1, &g_InventorySizesDefaultConfig, pInventory);
     if (pGridInfo) {
       int32_t nGridOffset;
       nGridOffset = 0;
       do {
         pItemEx = pGridInfo->pGridCells[nGridOffset];
         if (pItemEx) {
-          _bSamePotion = ITEMS::Items::ITEM_CheckIfBothItemsAreSameTypeOfPotions(pItem, pItemEx);
+          _bSamePotion = ITEMS::Items::CheckIfBothItemsAreSameTypeOfPotions(pItem, pItemEx);
           if (_bSamePotion) {
             return 1;
           }
@@ -1649,7 +1649,7 @@ BOOL __stdcall INVENTORY_CanAutoBeltItem(D2InventoryStrc * pInventory, D2UnitStr
 // Finds the best belt slot index for pUnit (a potion item) and writes it to *dwParam. Prefers a column already containing the same potion type (stacking behaviour), falling back to any empty slot if the item's txt entry has bAutoBelt set. Only considers 1x1 beltable items; slot count is capped by the equipped belt's nBoxes. Does nothing if no valid slot is found.
 // @sourcefile .\INVENTORY\Inventory.cpp
 // 1.14d mac: 00168d7a
-BOOL __stdcall INVENTORY_FindBeltSlotForPotion(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int * pnOutSlotIndex) {
+BOOL __stdcall FindBeltSlotForPotion(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, int * pnOutSlotIndex) {
     D2UnitStrc* pBeltItem;
     int32_t nBeltTypeId;
     D2InventoryGridInfoStrc* pGridInfo;
@@ -1665,30 +1665,30 @@ BOOL __stdcall INVENTORY_FindBeltSlotForPotion(D2InventoryStrc * pInventory, D2U
     if (pInventory->nSignatureMagic != 0x1020304 || (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_ITEM) {
       return 0;
     }
-    if (!ITEMS::Items::ITEM_GetTxtItemTypes_beltable(pUnit)) {
+    if (!ITEMS::Items::GetTxtItemTypesBeltable(pUnit)) {
       return 0;
     }
 
-    ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pUnit, &byItemW, &byItemH, ".\\INVENTORY\\Inventory.cpp", 0xb27);
+    ITEMS::Items::GetItemsTxtWidthAndHeight(pUnit, &byItemW, &byItemH, ".\\INVENTORY\\Inventory.cpp", 0xb27);
     if (byItemW != '\x01' || byItemH != '\x01') {
       return 0;
     }
 
-    pBeltItem = INVENTORY_GetItemByGridOffset(pInventory, 8);
+    pBeltItem = GetItemByGridOffset(pInventory, 8);
     nBeltTypeId = 2;
     if (pBeltItem) {
       nBeltTypeId = Units::GetBeltType(pBeltItem);
     }
 
     DATATBLS::BeltsTbls::GetBeltsLine(nBeltTypeId, 0, &sBeltsLine);
-    pGridInfo = ReinitializeInventoryGrid(1, &g_InventorySizesDefaultConfig, pInventory);
+    pGridInfo = sReinitializeInventoryGrid(1, &g_InventorySizesDefaultConfig, pInventory);
     if (!pGridInfo) {
       return 0;
     }
 
     for (iBeltSlot = 0; iBeltSlot < 4; iBeltSlot++) {
       D2UnitStrc* pCellItem = pGridInfo->pGridCells[iBeltSlot];
-      if (pCellItem && ITEMS::Items::ITEM_CheckIfBothItemsAreSameTypeOfPotions(pUnit, pCellItem)) {
+      if (pCellItem && ITEMS::Items::CheckIfBothItemsAreSameTypeOfPotions(pUnit, pCellItem)) {
         for (nSlotIndex = iBeltSlot; nSlotIndex < (int)(uint32_t)(uint8_t)sBeltsLine.nBoxes; nSlotIndex += 4) {
           if (!pGridInfo->pGridCells[nSlotIndex]) {
             *pnOutSlotIndex = nSlotIndex;
@@ -1698,7 +1698,7 @@ BOOL __stdcall INVENTORY_FindBeltSlotForPotion(D2InventoryStrc * pInventory, D2U
       }
     }
 
-    pItemsTxtLine = DATATBLS::ItemTbls::TXT_Items_GetLine(GetClassIdInline(pUnit));
+    pItemsTxtLine = DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pUnit));
     if (pItemsTxtLine && pItemsTxtLine->bAutoBelt) {
       for (nSlotIndex = 0; nSlotIndex < 4; nSlotIndex++) {
         if (!pGridInfo->pGridCells[nSlotIndex]) {
@@ -1712,9 +1712,9 @@ BOOL __stdcall INVENTORY_FindBeltSlotForPotion(D2InventoryStrc * pInventory, D2U
 }
 
 // 1.14d mac: 00168ef8
-int __stdcall INVENTORY_PlacePotionInBelt(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
+int __stdcall PlacePotionInBelt(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
     int32_t nBeltSlot = 0;
-    BOOL bFoundSlot = INVENTORY_FindBeltSlotForPotion(pInventory, pUnit, &nBeltSlot);
+    BOOL bFoundSlot = FindBeltSlotForPotion(pInventory, pUnit, &nBeltSlot);
     if (!bFoundSlot || !pInventory || !pUnit || UnitGetType(pUnit) != UNIT_ITEM) {
       return 0;
     }
@@ -1725,16 +1725,16 @@ int __stdcall INVENTORY_PlacePotionInBelt(D2InventoryStrc * pInventory, D2UnitSt
       return 0;
     }
 
-    return INVENTORY_PlaceItemInGrid(pInventory, pUnit, nBeltSlot, 0, 1, 0);
+    return sPlaceItemInGrid(pInventory, pUnit, nBeltSlot, 0, 1, 0);
 }
 
 // 1.14d mac: 00168f3e
-D2UnitStrc * __stdcall INVENTORY_GetItemInBeltSlot(D2InventoryStrc * pInventory, uint32_t nBeltSlot) {
+D2UnitStrc * __stdcall GetItemInBeltSlot(D2InventoryStrc * pInventory, uint32_t nBeltSlot) {
     if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
       return nullptr;
     }
 
-    D2InventoryGridInfoStrc* pGridInfo = ReinitializeInventoryGrid(1, &g_InventorySizesDefaultConfig, pInventory);
+    D2InventoryGridInfoStrc* pGridInfo = sReinitializeInventoryGrid(1, &g_InventorySizesDefaultConfig, pInventory);
     if (pGridInfo && nBeltSlot <= 0xf) {
       return pGridInfo->pGridCells[nBeltSlot];
     }
@@ -1744,7 +1744,7 @@ D2UnitStrc * __stdcall INVENTORY_GetItemInBeltSlot(D2InventoryStrc * pInventory,
 
 // @sourcefile .\INVENTORY\Inventory.cpp
 // 1.14d mac: 00168f87
-BOOL __stdcall INVENTORY_CheckBeltSlotAndGetItem(D2InventoryStrc * pInventory, D2UnitStrc * pItemUnit, uint32_t nBeltSlot, D2UnitStrc * * ppOutItem) {
+BOOL __stdcall CheckBeltSlotAndGetItem(D2InventoryStrc * pInventory, D2UnitStrc * pItemUnit, uint32_t nBeltSlot, D2UnitStrc * * ppOutItem) {
     char byItemHeight;
     char pInventorySlot;
     if (!pInventory) {
@@ -1754,7 +1754,7 @@ BOOL __stdcall INVENTORY_CheckBeltSlotAndGetItem(D2InventoryStrc * pInventory, D
       return 0;
     }
 
-    D2InventoryGridInfoStrc* pGridInfo = ReinitializeInventoryGrid(1, &g_InventorySizesDefaultConfig, pInventory);
+    D2InventoryGridInfoStrc* pGridInfo = sReinitializeInventoryGrid(1, &g_InventorySizesDefaultConfig, pInventory);
     D2UnitStrc* pCurItem = pItemUnit;
     if (!pGridInfo) {
       return 0;
@@ -1763,20 +1763,20 @@ BOOL __stdcall INVENTORY_CheckBeltSlotAndGetItem(D2InventoryStrc * pInventory, D
       return 0;
     }
 
-    int32_t iVar1 = ITEMS::Items::ITEM_GetTxtItemTypes_beltable(pItemUnit);
+    int32_t iVar1 = ITEMS::Items::GetTxtItemTypesBeltable(pItemUnit);
     if (!iVar1) {
       return 0;
     }
 
-    ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pCurItem, (char*)&pInventorySlot, &byItemHeight, ".\\INVENTORY\\Inventory.cpp", 0xbc9);
+    ITEMS::Items::GetItemsTxtWidthAndHeight(pCurItem, (char*)&pInventorySlot, &byItemHeight, ".\\INVENTORY\\Inventory.cpp", 0xbc9);
     if (!((uint8_t)pInventorySlot == '\x01' && byItemHeight == '\x01')) {
       return 0;
     }
 
     int t2_c0 = UnitGetClass(pCurItem);
-    D2ItemsTxt* pItemsTxtLine = DATATBLS::ItemTbls::TXT_Items_GetLine(t2_c0);
+    D2ItemsTxt* pItemsTxtLine = DATATBLS::ItemTbls::ItemsGetLine(t2_c0);
     if (pItemsTxtLine && pItemsTxtLine->bUseable == '\x01' && pItemsTxtLine->bBelt == '\x01') {
-      pCurItem = INVENTORY_GetItemInBeltSlot(pInventory, nBeltSlot);
+      pCurItem = GetItemInBeltSlot(pInventory, nBeltSlot);
       *ppOutItem = pCurItem;
       return 1;
     }
@@ -1786,7 +1786,7 @@ BOOL __stdcall INVENTORY_CheckBeltSlotAndGetItem(D2InventoryStrc * pInventory, D
 
 // Returns true if a non-broken, non-disabled shield is equipped in either the primary (grid cell 4) or secondary (grid cell 5) weapon slot of the inventory. If ppUnit is non-null, writes the found shield unit pointer to *ppUnit. Returns false and leaves *ppUnit null if no shield is equipped.
 // 1.14d mac: 00169068
-BOOL __stdcall INVENTORY_GetEquippedShield(D2InventoryStrc * pInventory, D2UnitStrc * * ppUnit) {
+BOOL __stdcall GetEquippedShield(D2InventoryStrc * pInventory, D2UnitStrc * * ppUnit) {
     BOOL _BVar1;
     uint32_t _bIsShield;
     bool BVar1;
@@ -1802,7 +1802,7 @@ BOOL __stdcall INVENTORY_GetEquippedShield(D2InventoryStrc * pInventory, D2UnitS
     if (pInventory->nSignatureMagic != 0x1020304) {
       pUnit = 0;
     } else {
-      pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+      pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
       if (!pGridInfo) {
         pUnit = 0;
       } else {
@@ -1810,9 +1810,9 @@ BOOL __stdcall INVENTORY_GetEquippedShield(D2InventoryStrc * pInventory, D2UnitS
       }
     }
 
-    _BVar1 = ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pUnit);
+    _BVar1 = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pUnit);
     if (_BVar1) {
-      _bIsShield = ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_AnyShield);
+      _bIsShield = ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_AnyShield);
       if (_bIsShield) {
         goto return_shield;
       }
@@ -1820,7 +1820,7 @@ BOOL __stdcall INVENTORY_GetEquippedShield(D2InventoryStrc * pInventory, D2UnitS
     if (pInventory->nSignatureMagic != 0x1020304) {
       pUnit = 0;
     } else {
-      pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+      pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
       if (!pGridInfo) {
         pUnit = 0;
       } else {
@@ -1828,12 +1828,12 @@ BOOL __stdcall INVENTORY_GetEquippedShield(D2InventoryStrc * pInventory, D2UnitS
       }
     }
 
-    _BVar1 = ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pUnit);
+    _BVar1 = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pUnit);
     if (!_BVar1) {
       return 0;
     }
 
-    _bIsShield = ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_AnyShield);
+    _bIsShield = ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_AnyShield);
     if (_bIsShield) {
       return_shield:
       if (ppUnit) {
@@ -1847,7 +1847,7 @@ BOOL __stdcall INVENTORY_GetEquippedShield(D2InventoryStrc * pInventory, D2UnitS
 
 // Returns the currently equipped weapon from the primary (body-loc 4) or secondary (body-loc 5) weapon slot. Checks each slot via ReinitializeInventoryGrid grid-cell [4]/[5], verifies the item is not broken/disabled and is of type ITEMTYPE_Weapon, writes it to *ppUnit and its body-loc index to *eBodyLoc. Sets *bResult=1 if the returned item matches the active weapon hand. Returns 0 if no valid weapon is equipped.
 // 1.14d mac: 00169121
-BOOL __stdcall INVENTORY_GetEquippedWeaponInfo(D2InventoryStrc * pInventory, D2UnitStrc * * ppUnit, int32_t * eBodyLoc, BOOL * bResult) {
+BOOL __stdcall GetEquippedWeaponInfo(D2InventoryStrc * pInventory, D2UnitStrc * * ppUnit, int32_t * eBodyLoc, BOOL * bResult) {
     D2InventoryGridInfoStrc* pGridInfo;
     uint32_t bIsWeapon;
     D2UnitStrc* pItem;
@@ -1860,7 +1860,7 @@ BOOL __stdcall INVENTORY_GetEquippedWeaponInfo(D2InventoryStrc * pInventory, D2U
     if (pInventory->nSignatureMagic != 0x1020304) {
       pItem = 0;
     } else {
-      pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+      pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
       if (!pGridInfo) {
         pItem = 0;
       } else {
@@ -1868,9 +1868,9 @@ BOOL __stdcall INVENTORY_GetEquippedWeaponInfo(D2InventoryStrc * pInventory, D2U
       }
     }
 
-    BOOL BVar1 = ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pItem);
+    BOOL BVar1 = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem);
     if (BVar1) {
-      bIsWeapon = ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Weapon);
+      bIsWeapon = ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Weapon);
       if (bIsWeapon) {
         *ppUnit = pItem;
         *eBodyLoc = 4;
@@ -1884,7 +1884,7 @@ BOOL __stdcall INVENTORY_GetEquippedWeaponInfo(D2InventoryStrc * pInventory, D2U
     if (pInventory->nSignatureMagic != 0x1020304) {
       pItem = 0;
     } else {
-      pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+      pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
       if (!pGridInfo) {
         pItem = 0;
       } else {
@@ -1892,9 +1892,9 @@ BOOL __stdcall INVENTORY_GetEquippedWeaponInfo(D2InventoryStrc * pInventory, D2U
       }
     }
 
-    BVar1 = ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pItem);
+    BVar1 = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem);
     if (BVar1) {
-      bIsWeapon = ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Weapon);
+      bIsWeapon = ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Weapon);
       if (bIsWeapon) {
         *ppUnit = pItem;
         *eBodyLoc = 5;
@@ -1910,12 +1910,12 @@ BOOL __stdcall INVENTORY_GetEquippedWeaponInfo(D2InventoryStrc * pInventory, D2U
     return 0;
 }
 
-BOOL __stdcall INVENTORY_CheckHasArmorEquipped(D2InventoryStrc * pInventory) {
+BOOL __stdcall CheckHasArmorEquipped(D2InventoryStrc * pInventory) {
     if (pInventory && pInventory->nSignatureMagic == 0x1020304) {
-      D2InventoryGridInfoStrc* pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+      D2InventoryGridInfoStrc* pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
       if (pGridInfo) {
         D2UnitStrc* pArmor = pGridInfo->pGridCells[3];
-        if (pArmor && ITEMS::Items::ITEMS_IsA(pArmor, ITEMTYPE_Armor)) {
+        if (pArmor && ITEMS::Items::ITEMSIsA(pArmor, ITEMTYPE_Armor)) {
           return 1;
         }
       }
@@ -1925,7 +1925,7 @@ BOOL __stdcall INVENTORY_CheckHasArmorEquipped(D2InventoryStrc * pInventory) {
 }
 
 // 1.14d mac: 001691f0
-uint32_t __stdcall INVENTORY_CanMoveEquippedToPage(D2InventoryStrc * pInventory, D2UnitStrc * pPlayer, uint32_t nBodyLoc, int32_t ePage) {
+uint32_t __stdcall CanMoveEquippedToPage(D2InventoryStrc * pInventory, D2UnitStrc * pPlayer, uint32_t nBodyLoc, int32_t ePage) {
     D2InventoryGridInfoStrc* pEquippedGrid;
     D2UnitStrc* pItem;
     int nX;
@@ -1934,11 +1934,11 @@ uint32_t __stdcall INVENTORY_CanMoveEquippedToPage(D2InventoryStrc * pInventory,
       return 0;
     }
 
-    pEquippedGrid = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+    pEquippedGrid = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
     if (pEquippedGrid) {
       pItem = pEquippedGrid->pGridCells[nBodyLoc];
       if (pItem && pPlayer) {
-        return INVENTORY_FindItemGridPosition(pInventory, pItem, ePage, &nX, &nY, 0) != 0;
+        return FindItemGridPosition(pInventory, pItem, ePage, &nX, &nY, 0) != 0;
       }
     }
 
@@ -1946,14 +1946,14 @@ uint32_t __stdcall INVENTORY_CanMoveEquippedToPage(D2InventoryStrc * pInventory,
 }
 
 // 1.14d mac: 0016924f
-void __stdcall INVENTORY_RemoveAllItems(D2InventoryStrc * pInventory) {
+void __stdcall RemoveAllItems(D2InventoryStrc * pInventory) {
     if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
       return;
     }
 
     D2UnitStrc* pUnit = pInventory->pFirstItem;
     while (pUnit) {
-      INVENTORY_RemoveItemFromInventory(pUnit);
+      RemoveItemFromInventory(pUnit);
       pUnit = pInventory->pFirstItem;
     }
 }
@@ -1989,7 +1989,7 @@ void __stdcall FreeUpdatesFromInventory(D2InventoryStrc * pInventory) {
     pInventory->pUpdatesLast = 0;
 }
 
-BOOL __stdcall SERVER_IsInToBeUpdatedList(D2InventoryStrc * pInventory, int32_t nUnitGuid) {
+BOOL __stdcall IsInToBeUpdatedList(D2InventoryStrc * pInventory, int32_t nUnitGuid) {
     D2InventoryToBeUpdatedStrc* pUpdateEntry;
     if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
       return 0;
@@ -2011,7 +2011,7 @@ void __stdcall UpsertToUpdateList(D2InventoryStrc * pInventory, D2UnitStrc * pIt
       return;
     }
 
-    BOOL bIsAlreadyInList = SERVER_IsInToBeUpdatedList(pInventory, UnitGetId(pItem));
+    BOOL bIsAlreadyInList = IsInToBeUpdatedList(pInventory, UnitGetId(pItem));
     if (bIsAlreadyInList) {
       return;
     }
@@ -2053,7 +2053,7 @@ uint32_t __stdcall GetUpdatesUUid(D2InventoryToBeUpdatedStrc * pInventoryToBeUpd
 }
 
 // 1.14d mac: 00169406
-int32_t __stdcall ITEM_ItemsInItem(D2InventoryStrc * pInventory) {
+int32_t __stdcall ItemItemsInItem(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return 0;
     }
@@ -2066,7 +2066,7 @@ int32_t __stdcall ITEM_ItemsInItem(D2InventoryStrc * pInventory) {
 
 // Walks the inventory item list and returns the first item matching nItemType (via IsOfType). If pAfterItem is non-null, skips items until that item is found, then continues searching from the next grid. Validates inventory magic signature before iterating. Returns NULL if the inventory is invalid, the type is not found, or iteration detects a corrupt chain.
 // 1.14d mac: 0016941f
-D2UnitStrc * __stdcall INVENTORY_FindItemByType(D2InventoryStrc * pInventory, int nItemType, D2UnitStrc * pAfterItem) {
+D2UnitStrc * __stdcall FindItemByType(D2InventoryStrc * pInventory, int nItemType, D2UnitStrc * pAfterItem) {
     D2GridScreenCoordinates sGridDims;
     D2UnitDataItemStrc* pItemData;
     if (!pInventory) {
@@ -2080,12 +2080,12 @@ D2UnitStrc * __stdcall INVENTORY_FindItemByType(D2InventoryStrc * pInventory, in
     D2GridScreenCoordinates* pGridDims = 0;
     if (pCurItem && UnitGetType(pCurItem) == UNIT_PLAYER) {
       int32_t neInventoryPage;
-      neInventoryPage = Units::UNITS_GetInventoryRecordId(pCurItem, '\0', 1);
+      neInventoryPage = Units::GetInventoryRecordId(pCurItem, '\0', 1);
       DATATBLS::TokTbls::GetGridDimensions(neInventoryPage, 0, &sGridDims);
       pGridDims = &sGridDims;
     }
 
-    D2InventoryGridInfoStrc* pGridInfo = ReinitializeInventoryGrid(2, (D2InventorySizesStrc*)pGridDims, pInventory);
+    D2InventoryGridInfoStrc* pGridInfo = sReinitializeInventoryGrid(2, (D2InventorySizesStrc*)pGridDims, pInventory);
     if (!pGridInfo) {
       return nullptr;
     }
@@ -2117,7 +2117,7 @@ D2UnitStrc * __stdcall INVENTORY_FindItemByType(D2InventoryStrc * pInventory, in
         pCurItem = pNode->pNextItemInPage;
       }
 
-      pNode = INVENTORY_GetItemInventoryNode(pCurItem);
+      pNode = sGetItemInventoryNode(pCurItem);
       if (!pNode) {
         return nullptr;
       }
@@ -2126,7 +2126,7 @@ D2UnitStrc * __stdcall INVENTORY_FindItemByType(D2InventoryStrc * pInventory, in
     }
 
     while (pCurItem) {
-      if (ITEMS::Items::ITEMS_IsA(pCurItem, nItemType)) {
+      if (ITEMS::Items::ITEMSIsA(pCurItem, nItemType)) {
         return pCurItem;
       }
       if (UnitGetType(pCurItem) != UNIT_ITEM) {
@@ -2150,7 +2150,7 @@ D2UnitStrc * __stdcall INVENTORY_FindItemByType(D2InventoryStrc * pInventory, in
 }
 
 // Iterates the main inventory grid linked list to find the first item of the given eD2ItemTypes, optionally starting after pAfterItem. Returns the matching D2UnitStrc* or NULL. Only searches items with X position &lt; 11 (main grid) and validates the page signature (0x1020304) first.
-D2UnitStrc * __stdcall INVENTORY_GetEquippedItemByType(D2InventoryStrc * pInventory, eD2ItemTypes nItemTypeToFind, D2UnitStrc * pAfterItem) {
+D2UnitStrc * __stdcall GetEquippedItemByType(D2InventoryStrc * pInventory, eD2ItemTypes nItemTypeToFind, D2UnitStrc * pAfterItem) {
     if (!pInventory) {
       return nullptr;
     }
@@ -2159,7 +2159,7 @@ D2UnitStrc * __stdcall INVENTORY_GetEquippedItemByType(D2InventoryStrc * pInvent
     }
 
     D2InventoryGridInfoStrc* pGridInfo;
-    pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+    pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
     if (!pGridInfo) {
       return nullptr;
     }
@@ -2186,7 +2186,7 @@ D2UnitStrc * __stdcall INVENTORY_GetEquippedItemByType(D2InventoryStrc * pInvent
     }
 
     while (pUnit) {
-      if (ITEMS::Items::ITEMS_IsA(pUnit, nItemTypeToFind)) {
+      if (ITEMS::Items::ITEMSIsA(pUnit, nItemTypeToFind)) {
         uint32_t nPosX;
         eD2UnitType eUnitType = UnitGetType(pUnit);
         if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -2223,7 +2223,7 @@ D2UnitStrc * __stdcall INVENTORY_GetEquippedItemByType(D2InventoryStrc * pInvent
 }
 
 // Searches the player's main inventory grid (page 0, grid index 0x4F) for an item matching nItemCode (4-char item code). Converts the code to a class id via ConvertItemCodeToClassIdAndGetItemsTxtLine, then walks the item linked list starting after pAfterItem (NULL = from the beginning). Returns the first matching D2UnitStrc* whose nClassId matches and whose X position is below column 11, or NULL if not found.
-D2UnitStrc * __stdcall INVENTORY_FindItemByCodeInMain(D2InventoryStrc * pInventory, uint32_t nItemCode, D2UnitStrc * pAfterItem) {
+D2UnitStrc * __stdcall FindItemByCodeInMain(D2InventoryStrc * pInventory, uint32_t nItemCode, D2UnitStrc * pAfterItem) {
     eD2UnitType eUnitType;
     D2UnitDataItemStrc* pItemData;
     int nInventory;
@@ -2241,7 +2241,7 @@ D2UnitStrc * __stdcall INVENTORY_FindItemByCodeInMain(D2InventoryStrc * pInvento
     }
 
     D2InventoryGridInfoStrc* pDVar1;
-    pDVar1 = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+    pDVar1 = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
     if (!pDVar1) {
       return nullptr;
     }
@@ -2314,8 +2314,8 @@ D2UnitStrc * __stdcall INVENTORY_FindItemByCodeInMain(D2InventoryStrc * pInvento
     return nullptr;
 }
 
-// Same logic as INVENTORY_FindItemByCodeInMain but targets the stash grid (page index 2, grid 0x4F). Searches the stash item linked list for the first item whose class id matches nItemCode and X position is below column 11, optionally starting after pAfterItem. Returns the matching D2UnitStrc* or NULL.
-D2UnitStrc * __stdcall INVENTORY_FindItemByCodeInStash(D2InventoryStrc * pInventory, uint32_t nItemCode, D2UnitStrc * pAfterItem) {
+// Same logic as FindItemByCodeInMain but targets the stash grid (page index 2, grid 0x4F). Searches the stash item linked list for the first item whose class id matches nItemCode and X position is below column 11, optionally starting after pAfterItem. Returns the matching D2UnitStrc* or NULL.
+D2UnitStrc * __stdcall FindItemByCodeInStash(D2InventoryStrc * pInventory, uint32_t nItemCode, D2UnitStrc * pAfterItem) {
     eD2UnitType eUnitType;
     D2UnitDataItemStrc* pItemData;
     int nInventory;
@@ -2333,7 +2333,7 @@ D2UnitStrc * __stdcall INVENTORY_FindItemByCodeInStash(D2InventoryStrc * pInvent
     }
 
     D2InventoryGridInfoStrc* pDVar1;
-    pDVar1 = ReinitializeInventoryGrid(2, &gsInventoryBodyLocGridSize, pInventory);
+    pDVar1 = sReinitializeInventoryGrid(2, &gsInventoryBodyLocGridSize, pInventory);
     if (!pDVar1) {
       return nullptr;
     }
@@ -2407,7 +2407,7 @@ D2UnitStrc * __stdcall INVENTORY_FindItemByCodeInStash(D2InventoryStrc * pInvent
 }
 
 // Counts how many items belonging to a specific set (nSetIndex) are present in the player's main inventory grid (not belt/cube). Iterates the inventory's first-item linked list, checking item quality == 5 (set) and nFileIndex == nSetIndex; only counts items whose X position is ≤ 10 (main grid columns). Returns 0 if the inventory is null or has an invalid signature.
-int32_t __stdcall INVENTORY_CountEquippedSetItems(D2InventoryStrc * pInventory, int32_t nItemFileIndex) {
+int32_t __stdcall CountEquippedSetItems(D2InventoryStrc * pInventory, int32_t nItemFileIndex) {
     int nItemQualityOrFileIdx;
     uint32_t nPosX;
     eD2UnitType eUnitType;
@@ -2423,7 +2423,7 @@ int32_t __stdcall INVENTORY_CountEquippedSetItems(D2InventoryStrc * pInventory, 
     }
 
     D2InventoryGridInfoStrc* pGridInfo;
-    pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+    pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
     if (!pGridInfo) {
       return 0;
     }
@@ -2434,7 +2434,7 @@ int32_t __stdcall INVENTORY_CountEquippedSetItems(D2InventoryStrc * pInventory, 
     while (pUnit) {
       nItemQualityOrFileIdx = ITEMS::Items::GetItemQuality(pUnit);
       if (nItemQualityOrFileIdx == 5) {
-        nItemQualityOrFileIdx = ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
+        nItemQualityOrFileIdx = ITEMS::Items::GetItemDataFileIndex(pUnit);
         if (nItemQualityOrFileIdx == nItemFileIndex) {
           eUnitType = UnitGetType(pUnit);
           if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -2471,7 +2471,7 @@ int32_t __stdcall INVENTORY_CountEquippedSetItems(D2InventoryStrc * pInventory, 
     return nCount;
 }
 
-D2_INLINE void __fastcall INVENTORY_SetOrClearCursorItem(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, BOOL bSet) {
+D2_INLINE void __fastcall SetOrClearCursorItem(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, BOOL bSet) {
     if (pInventory && pInventory->nSignatureMagic == 0x1020304 && pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       int32_t nUnitGUID = GetGUIDInline(pUnit);
       if (bSet) {
@@ -2483,14 +2483,14 @@ D2_INLINE void __fastcall INVENTORY_SetOrClearCursorItem(D2InventoryStrc * pInve
 }
 
 // 1.14d mac: 00169508
-void __stdcall INVENTORY_UpdatePrimaryWeapon(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
+void __stdcall UpdatePrimaryWeapon(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
     if (!pInventory) {
       return;
     }
     if (Units::GetTypeInline(pUnit) != UNIT_ITEM) {
       return;
     }
-    if (!ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon)) {
+    if (!ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon)) {
       return;
     }
 
@@ -2499,33 +2499,33 @@ void __stdcall INVENTORY_UpdatePrimaryWeapon(D2InventoryStrc * pInventory, D2Uni
       return;
     }
 
-    if (!ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pUnit)) {
-      INVENTORY_SetOrClearCursorItem(pInventory, pUnit, FALSE);
+    if (!ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pUnit)) {
+      SetOrClearCursorItem(pInventory, pUnit, FALSE);
       return;
     }
 
     D2UnitStrc* pEquipedWeapon = GetEquipedWeapon(pInventory);
     if (!pEquipedWeapon) {
-      INVENTORY_SetOrClearCursorItem(pInventory, pUnit, TRUE);
+      SetOrClearCursorItem(pInventory, pUnit, TRUE);
       return;
     }
-    if (!ITEMS::Items::ITEMS_IsA(pEquipedWeapon, ITEMTYPE_Weapon)) {
-      INVENTORY_SetOrClearCursorItem(pInventory, pUnit, TRUE);
+    if (!ITEMS::Items::ITEMSIsA(pEquipedWeapon, ITEMTYPE_Weapon)) {
+      SetOrClearCursorItem(pInventory, pUnit, TRUE);
       return;
     }
-    if (ITEMS::Items::ITEMS_IsA(pEquipedWeapon, ITEMTYPE_MissilePotion)) {
-      INVENTORY_SetOrClearCursorItem(pInventory, pUnit, TRUE);
+    if (ITEMS::Items::ITEMSIsA(pEquipedWeapon, ITEMTYPE_MissilePotion)) {
+      SetOrClearCursorItem(pInventory, pUnit, TRUE);
       return;
     }
 
-    INVENTORY_SetOrClearCursorItem(pInventory, pUnit, FALSE);
+    SetOrClearCursorItem(pInventory, pUnit, FALSE);
 }
 
 // 1.14d mac: 001695eb
-void __stdcall INVENTORY_SwapPrimaryWeaponOnRemoval(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
+void __stdcall SwapPrimaryWeaponOnRemoval(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
     D2UnitStrc* pOtherArmWeapon;
     // codegen-chosen: a volatile read loads the unit type into a register before the compare
-    if (!pInventory || !pUnit || *(volatile int*)&pUnit->eUnitType != UNIT_ITEM || !ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon)) {
+    if (!pInventory || !pUnit || *(volatile int*)&pUnit->eUnitType != UNIT_ITEM || !ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon)) {
       return;
     }
 
@@ -2535,19 +2535,19 @@ void __stdcall INVENTORY_SwapPrimaryWeaponOnRemoval(D2InventoryStrc * pInventory
 
     int32_t eOtherArmLoc = ITEMS::Items::GetBodyLocation(pUnit);
     if (eOtherArmLoc == BODYLOC_R_ARM) {
-      pOtherArmWeapon = INVENTORY_GetItemByGridOffset(pInventory, 5);
+      pOtherArmWeapon = GetItemByGridOffset(pInventory, 5);
     } else {
       if (eOtherArmLoc != BODYLOC_L_ARM) {
         return;
       }
 
-      pOtherArmWeapon = INVENTORY_GetItemByGridOffset(pInventory, 4);
+      pOtherArmWeapon = GetItemByGridOffset(pInventory, 4);
     }
     if (!pOtherArmWeapon) {
       return;
     }
 
-    BOOL bIsNotBroken = ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pOtherArmWeapon);
+    BOOL bIsNotBroken = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pOtherArmWeapon);
     if (!(bIsNotBroken && pInventory->nSignatureMagic == 0x1020304 && UnitGetType(pOtherArmWeapon) == UNIT_ITEM)) {
       return;
     }
@@ -2557,7 +2557,7 @@ void __stdcall INVENTORY_SwapPrimaryWeaponOnRemoval(D2InventoryStrc * pInventory
 
 // Determines the equipped-weapon handedness for a unit. Returns -1 (no weapon), 1 (dual-wield / Barbarian dual-handed), or 2 (two-handed weapon). Reads the left-arm (slot 5) and right-arm (slot 4) body-location cells from the equipment grid, checks IsTwoHanded and BARBARIAN_CheckItemData for each combination.
 // 1.14d mac: 0016852a
-int __stdcall INVENTORY_GetWeaponHandedness(D2UnitStrc * pUnit, D2InventoryStrc * pInventory) {
+int __stdcall GetWeaponHandedness(D2UnitStrc * pUnit, D2InventoryStrc * pInventory) {
     D2InventoryGridInfoStrc* pGridInfo;
     D2UnitStrc* pLeftArmItem;
     D2UnitStrc* pRightArmItem;
@@ -2565,7 +2565,7 @@ int __stdcall INVENTORY_GetWeaponHandedness(D2UnitStrc * pUnit, D2InventoryStrc 
       if (pInventory->nSignatureMagic != 0x1020304) {
         pLeftArmItem = 0;
       } else {
-        pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+        pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
         if (!pGridInfo) {
           pLeftArmItem = 0;
         } else {
@@ -2575,7 +2575,7 @@ int __stdcall INVENTORY_GetWeaponHandedness(D2UnitStrc * pUnit, D2InventoryStrc 
       if (pInventory->nSignatureMagic != 0x1020304) {
         pRightArmItem = 0;
       } else {
-        pGridInfo = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+        pGridInfo = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
         if (!pGridInfo) {
           pRightArmItem = 0;
         } else {
@@ -2584,16 +2584,16 @@ int __stdcall INVENTORY_GetWeaponHandedness(D2UnitStrc * pUnit, D2InventoryStrc 
       }
       if (pLeftArmItem) {
         if (pRightArmItem) {
-          if (ITEMS::Items::BARBARIAN_CheckItemData_b1or2Handed_isTrue(pUnit, pLeftArmItem) || ITEMS::Items::BARBARIAN_CheckItemData_b1or2Handed_isTrue(pUnit, pRightArmItem)) {
+          if (ITEMS::Items::BarbarianCheckItemDataB1or2HandedIsTrue(pUnit, pLeftArmItem) || ITEMS::Items::BarbarianCheckItemDataB1or2HandedIsTrue(pUnit, pRightArmItem)) {
             return 1;
           }
           if (ITEMS::Items::IsTwoHanded(pLeftArmItem) || ITEMS::Items::IsTwoHanded(pRightArmItem)) {
             return 2;
           }
-        } else if (ITEMS::Items::IsTwoHanded(pLeftArmItem) || ITEMS::Items::BARBARIAN_CheckItemData_b1or2Handed_isTrue(pUnit, pLeftArmItem)) {
+        } else if (ITEMS::Items::IsTwoHanded(pLeftArmItem) || ITEMS::Items::BarbarianCheckItemDataB1or2HandedIsTrue(pUnit, pLeftArmItem)) {
           return 2;
         }
-      } else if (pRightArmItem && (ITEMS::Items::IsTwoHanded(pRightArmItem) || ITEMS::Items::BARBARIAN_CheckItemData_b1or2Handed_isTrue(pUnit, pRightArmItem))) {
+      } else if (pRightArmItem && (ITEMS::Items::IsTwoHanded(pRightArmItem) || ITEMS::Items::BarbarianCheckItemDataB1or2HandedIsTrue(pUnit, pRightArmItem))) {
         return 2;
       }
     }
@@ -2602,7 +2602,7 @@ int __stdcall INVENTORY_GetWeaponHandedness(D2UnitStrc * pUnit, D2InventoryStrc 
 }
 
 // 1.14d mac: 0016969b
-void __stdcall INVENTORY_SetOwnerGUID(D2InventoryStrc * pInventory, int32_t nUnitGUID) {
+void __stdcall SetOwnerGUID(D2InventoryStrc * pInventory, int32_t nUnitGUID) {
     if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
       return;
     }
@@ -2611,7 +2611,7 @@ void __stdcall INVENTORY_SetOwnerGUID(D2InventoryStrc * pInventory, int32_t nUni
 }
 
 // 1.14d mac: 001696b5
-int32_t __stdcall INVENTORY_GetOwnerGUID(D2InventoryStrc * pInventory) {
+int32_t __stdcall GetOwnerGUID(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return -1;
     }
@@ -2625,7 +2625,7 @@ int32_t __stdcall INVENTORY_GetOwnerGUID(D2InventoryStrc * pInventory) {
 // @sourcefile .\INVENTORY\Inventory.cpp
 // Appends a D2CorpseStrc {eUnitType, nUnitGUID, dwFlags, pNext} to pInventory->pCorpse/pCorpseLast and counts non-player corpses. The first arg carries the 0x1020304 inventory signature.
 // 1.14d mac: 001696d1
-void __stdcall INVENTORY_AddCorpse(D2InventoryStrc * pInventory, int32_t nUnitGUID, uint32_t dwFlags, eD2UnitType eUnitType) {
+void __stdcall AddCorpse(D2InventoryStrc * pInventory, int32_t nUnitGUID, uint32_t dwFlags, eD2UnitType eUnitType) {
     if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
       return;
     }
@@ -2652,7 +2652,7 @@ void __stdcall INVENTORY_AddCorpse(D2InventoryStrc * pInventory, int32_t nUnitGU
 // Removes a corpse entry from pInventory's pCorpse linked list, matched by nGUID and eUnitType. Unlinks it from the list (updating pCorpseLast when needed), decrements nCorpseCount if the entry is not a player corpse, then frees its memory. Returns 1 on successful removal, 0 if not found or inventory is invalid.
 // @sourcefile .\INVENTORY\Inventory.cpp
 // 1.14d mac: 00169769
-BOOL __stdcall INVENTORY_RemoveCorpse(D2InventoryStrc * pInventory, int32_t nGUID, int32_t eUnitType) {
+BOOL __stdcall RemoveCorpse(D2InventoryStrc * pInventory, int32_t nGUID, int32_t eUnitType) {
     D2CorpseStrc* pMemoryToFree;
     if (!pInventory) {
       return 0;
@@ -2696,7 +2696,7 @@ BOOL __stdcall INVENTORY_RemoveCorpse(D2InventoryStrc * pInventory, int32_t nGUI
     return 1;
 }
 
-D2CorpseStrc * __stdcall INVENTORY_GetCorpse(D2InventoryStrc * pInventory) {
+D2CorpseStrc * __stdcall GetCorpse(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return nullptr;
     }
@@ -2708,7 +2708,7 @@ D2CorpseStrc * __stdcall INVENTORY_GetCorpse(D2InventoryStrc * pInventory) {
 }
 
 // @sourcefile .\INVENTORY\Inventory.cpp
-void __stdcall INVENTORY_FreeNotifications(D2InventoryStrc * pInventory) {
+void __stdcall FreeNotifications(D2InventoryStrc * pInventory) {
     if (!(pInventory && pInventory->nSignatureMagic == 0x1020304)) {
       return;
     }
@@ -2726,7 +2726,7 @@ void __stdcall INVENTORY_FreeNotifications(D2InventoryStrc * pInventory) {
 }
 
 // 1.14d mac: 0016983d
-uint32_t __stdcall INVENTORY_GetCorpseCount(D2InventoryStrc * pInventory) {
+uint32_t __stdcall GetCorpseCount(D2InventoryStrc * pInventory) {
     if (!pInventory) {
       return 0;
     }
@@ -2739,7 +2739,7 @@ uint32_t __stdcall INVENTORY_GetCorpseCount(D2InventoryStrc * pInventory) {
 
 // Returns pCorpse->pNext (+0xc).
 // 1.14d mac: 00169856
-D2CorpseStrc * __stdcall INVENTORY_GetNextCorpse(D2CorpseStrc * pCorpse) {
+D2CorpseStrc * __stdcall GetNextCorpse(D2CorpseStrc * pCorpse) {
     if (!pCorpse) {
       return nullptr;
     }
@@ -2747,7 +2747,7 @@ D2CorpseStrc * __stdcall INVENTORY_GetNextCorpse(D2CorpseStrc * pCorpse) {
     return pCorpse->pNext;
 }
 
-int32_t __stdcall ROOMCORPSE_GetGUID(D2CorpseStrc * pCorpse) {
+int32_t __stdcall RoomCorpseGetGUID(D2CorpseStrc * pCorpse) {
     if (!pCorpse) {
       return 0;
     }
@@ -2756,7 +2756,7 @@ int32_t __stdcall ROOMCORPSE_GetGUID(D2CorpseStrc * pCorpse) {
 }
 
 // 1.14d mac: 0016987c
-int32_t __stdcall CORPSE_GetMercClassId(D2CorpseStrc * pCorpse) {
+int32_t __stdcall CorpseGetMercClassId(D2CorpseStrc * pCorpse) {
     if (!pCorpse) {
       return 0;
     }
@@ -2765,7 +2765,7 @@ int32_t __stdcall CORPSE_GetMercClassId(D2CorpseStrc * pCorpse) {
 }
 
 // 1.14d mac: 0016988f
-eD2UnitType __stdcall CORPSE_GetData(D2CorpseStrc * pRoom) {
+eD2UnitType __stdcall CorpseGetData(D2CorpseStrc * pRoom) {
     if (!pRoom) {
       return UNIT_PLAYER;
     }
@@ -2783,10 +2783,10 @@ struct D2ItemComponentsStrc {
     uint8_t nLSPad;
 };
 
-static void ITEM_GetBodyComponents(D2UnitStrc * pUnit, D2ItemComponentsStrc * pComponents) {
+static void sItemGetBodyComponents(D2UnitStrc * pUnit, D2ItemComponentsStrc * pComponents) {
     if (pUnit) {
       int nClassId = UnitGetClass(pUnit);
-      D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
+      D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
       if (!pItemsTxt) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x121e);
         exit(-1);
@@ -2806,7 +2806,7 @@ static void ITEM_GetBodyComponents(D2UnitStrc * pUnit, D2ItemComponentsStrc * pC
 }
 
 // One-time initializer (guarded by gbItemTypeTableInitialized) that builds gaItemTypeBaseIdTable and gwItemTypeEquivByIndex — a compact lookup table mapping item base-type IDs to their item-type equivalence index. Iterates all Items.txt rows, filters out non-equippable types (no weapons/armor/shields/helms/circlets), deduplicates by base-type ID, and assigns slots by weapon/armor category match. Also seeds gaItemTypeStringBuffer literals ("lit", "med", "hvy") and gnItemTypeAltGfxSentinel=0xFF.
-void __stdcall INVENTORY_InitializeItemTypeTable() {
+void __stdcall InitItemTypeTable() {
     // Static local variables (originally global data)
     static D2ItemTypeDefaultSlotStrc geItemTypeEnumDefault[282] = {
     {
@@ -3937,15 +3937,15 @@ void __stdcall INVENTORY_InitializeItemTypeTable() {
         /* .nItemTypeEquiv = */ 0x24,
         /* .szItemCode = */ { 'q', 'f', '2', ' ' }
     }
-}; D2_STATIC_GUARD(geItemTypeEnumDefault, "D2Common::INVENTORY::Inventory::INVENTORY_InitializeItemTypeTable::geItemTypeEnumDefault");
-    static int gnItemTypeAltGfxSentinel; D2_STATIC_GUARD_BSS(gnItemTypeAltGfxSentinel, "D2Common::INVENTORY::Inventory::INVENTORY_InitializeItemTypeTable::gnItemTypeAltGfxSentinel");
-    static unsigned int gbItemTypeTableInitialized; D2_STATIC_GUARD_BSS(gbItemTypeTableInitialized, "D2Common::INVENTORY::Inventory::INVENTORY_InitializeItemTypeTable::gbItemTypeTableInitialized");
+}; D2_STATIC_GUARD(geItemTypeEnumDefault, "D2Common::INVENTORY::Inventory::InitItemTypeTable::geItemTypeEnumDefault");
+    static int gnItemTypeAltGfxSentinel; D2_STATIC_GUARD_BSS(gnItemTypeAltGfxSentinel, "D2Common::INVENTORY::Inventory::InitItemTypeTable::gnItemTypeAltGfxSentinel");
+    static unsigned int gbItemTypeTableInitialized; D2_STATIC_GUARD_BSS(gbItemTypeTableInitialized, "D2Common::INVENTORY::Inventory::InitItemTypeTable::gbItemTypeTableInitialized");
 
     if (!gbItemTypeTableInitialized) {
       gbItemTypeTableInitialized = 1;
       memset(gaItemTypeBaseIdTable, 0, sizeof(gaItemTypeBaseIdTable));
 
-      D2ItemsTableStrc* pItemsTable = DATATBLS::ItemTbls::TXT_Items_GetSize();
+      D2ItemsTableStrc* pItemsTable = DATATBLS::ItemTbls::ItemsGetSize();
 
       gaItemTypeBaseIdTable[2] = 0x2074696c;
       gaItemTypeBaseIdTable[3] = ITEMTYPE_Armor;
@@ -3966,11 +3966,11 @@ void __stdcall INVENTORY_InitializeItemTypeTable() {
         }
 
         int bAdd = 1;
-        if (!(ITEMS::Items::ITEMS_CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_Weapon)
-            || ITEMS::Items::ITEMS_CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_Armor)
-            || ITEMS::Items::ITEMS_CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_AnyShield)
-            || ITEMS::Items::ITEMS_CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_Helm))
-            || ITEMS::Items::ITEMS_CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_Circlet)) {
+        if (!(ITEMS::Items::CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_Weapon)
+            || ITEMS::Items::CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_Armor)
+            || ITEMS::Items::CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_AnyShield)
+            || ITEMS::Items::CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_Helm))
+            || ITEMS::Items::CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_Circlet)) {
           bAdd = 0;
         }
 
@@ -3984,8 +3984,8 @@ void __stdcall INVENTORY_InitializeItemTypeTable() {
 
         if (!bFound && bAdd == 1) {
           int nSlot = nTableCount;
-          while (ITEMS::Items::ITEMS_CheckItemTypeEquivalence(geItemTypeEnumDefault[nSlot].nItemTypeEquiv, ITEMTYPE_Weapon) && ITEMS::Items::ITEMS_CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_Weapon)
-              || ITEMS::Items::ITEMS_CheckItemTypeEquivalence(geItemTypeEnumDefault[nSlot].nItemTypeEquiv, ITEMTYPE_AnyArmor) && ITEMS::Items::ITEMS_CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_AnyArmor)
+          while (ITEMS::Items::CheckItemTypeEquivalence(geItemTypeEnumDefault[nSlot].nItemTypeEquiv, ITEMTYPE_Weapon) && ITEMS::Items::CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_Weapon)
+              || ITEMS::Items::CheckItemTypeEquivalence(geItemTypeEnumDefault[nSlot].nItemTypeEquiv, ITEMTYPE_AnyArmor) && ITEMS::Items::CheckItemTypeEquivalence(pItemsTxt->wType, ITEMTYPE_AnyArmor)
               || gaItemTypeBaseIdTable[nSlot * 2]) {
             nSlot++;
           }
@@ -4007,8 +4007,8 @@ void __stdcall INVENTORY_InitializeItemTypeTable() {
 }
 
 // 1.14d mac: 00169cca
-static uint32_t INVENTORY_GetAlternateGfxIndex(int32_t dwAltGfxCode, int32_t dwItemCode) {
-    INVENTORY_InitializeItemTypeTable();
+static uint32_t sGetAlternateGfxIndex(int32_t dwAltGfxCode, int32_t dwItemCode) {
+    InitItemTypeTable();
     uint32_t nTableIdx = 1;
     while (true) {
       if (gaItemTypeBaseIdTable[nTableIdx * 2] == dwAltGfxCode) {
@@ -4029,8 +4029,8 @@ static uint32_t INVENTORY_GetAlternateGfxIndex(int32_t dwAltGfxCode, int32_t dwI
     return nTableIdx;
 }
 
-// Updates the composite (component-layer) weapon graphic index when an item is worn in BODYLOC_R_ARM or BODYLOC_L_ARM. For bow-class weapons with an off-hand item, queries INVENTORY_GetAlternateGfxIndex and writes the result (or 0xFF sentinel) into the composite-param slots at offsets +5/+6. Called when equip state changes.
-static void __stdcall INVENTORY_UpdateCompositeWeaponGfx(char * pComponentGfx, char * pComponentColors, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+// Updates the composite (component-layer) weapon graphic index when an item is worn in BODYLOC_R_ARM or BODYLOC_L_ARM. For bow-class weapons with an off-hand item, queries sGetAlternateGfxIndex and writes the result (or 0xFF sentinel) into the composite-param slots at offsets +5/+6. Called when equip state changes.
+static void __stdcall sUpdateCompositeWeaponGfx(char * pComponentGfx, char * pComponentColors, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13b3);
       exit(-1);
@@ -4046,21 +4046,21 @@ static void __stdcall INVENTORY_UpdateCompositeWeaponGfx(char * pComponentGfx, c
     if (eBodyLoc == BODYLOC_R_ARM || eBodyLoc == BODYLOC_L_ARM) {
       D2InventoryStrc* pInventory = pUnit->pInventory;
       int nWeaponClassOut;
-      const uint32_t nWeaponCode = COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventory, (uint32_t*)&nWeaponClassOut, -1, 1);
-      const uint8_t nComponent = ITEMS::Items::ITEM_GetItemsTxt_bComponent(pUnit2);
+      const uint32_t nWeaponCode = COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventory, (uint32_t*)&nWeaponClassOut, -1, 1);
+      const uint8_t nComponent = ITEMS::Items::GetItemsTxtComponent(pUnit2);
       if (nWeaponCode == 0x20776278) {
         if (nComponent == 5 || nComponent == 6) {
           if (pInventory) {
-            D2UnitStrc* pOffhandItem = INVENTORY_FindWornItemByType(pInventory, 5);
+            D2UnitStrc* pOffhandItem = FindWornItemByType(pInventory, 5);
             if (pOffhandItem) {
               const int nOffhandClass = UnitGetClass(pOffhandItem);
-              D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nOffhandClass);
+              D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nOffhandClass);
               if (!pItemsTxt) {
                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13cf);
                 exit(-1);
               }
 
-              const int nAltGfxIdx = (int)INVENTORY_GetAlternateGfxIndex(pItemsTxt->dwAlternateGfx, pItemsTxt->dwCode);
+              const int nAltGfxIdx = (int)sGetAlternateGfxIndex(pItemsTxt->dwAlternateGfx, pItemsTxt->dwCode);
               if (nAltGfxIdx <= 0) {
                 ((uint8_t*)pComponentGfx)[6] = 0xff;
                 ((uint8_t*)pComponentColors)[6] = 0xff;
@@ -4075,7 +4075,7 @@ static void __stdcall INVENTORY_UpdateCompositeWeaponGfx(char * pComponentGfx, c
           int nLitClassId;
           D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(0x2074696c, &nLitClassId);
           if (pItemsTxt) {
-            const int nAltGfxIdx = (int)INVENTORY_GetAlternateGfxIndex(pItemsTxt->dwAlternateGfx, pItemsTxt->dwCode);
+            const int nAltGfxIdx = (int)sGetAlternateGfxIndex(pItemsTxt->dwAlternateGfx, pItemsTxt->dwCode);
             if (!nAltGfxIdx) {
               ((uint8_t*)pComponentGfx)[5] = 0xff;
               ((uint8_t*)pComponentColors)[5] = 0xff;
@@ -4088,8 +4088,8 @@ static void __stdcall INVENTORY_UpdateCompositeWeaponGfx(char * pComponentGfx, c
     }
 }
 
-// Updates the visual appearance arrays (szText1 = component GFX indices, szText2 = color codes) for pItem equipped on pUnit. Determines the item's component slot via ITEM_GetItemsTxt_bComponent, resolves the alternate GFX index via INVENTORY_GetAlternateGfxIndex, and overrides the slot to 5 or 6 for right/left arm weapons. Clears the slot to -1 if no alt-GFX; otherwise writes the GFX index and resolves the color via GetItemColor, then updates composite weapon GFX. Halts fatally if the items-txt entry is missing.
-static void __stdcall INVENTORY_SetEquippedItemAppearance(D2UnitStrc * pUnit, char * szText1, char * szText2, D2UnitStrc * pItem) {
+// Updates the visual appearance arrays (szText1 = component GFX indices, szText2 = color codes) for pItem equipped on pUnit. Determines the item's component slot via GetItemsTxtComponent, resolves the alternate GFX index via sGetAlternateGfxIndex, and overrides the slot to 5 or 6 for right/left arm weapons. Clears the slot to -1 if no alt-GFX; otherwise writes the GFX index and resolves the color via GetItemColor, then updates composite weapon GFX. Halts fatally if the items-txt entry is missing.
+static void __stdcall sSetEquippedItemAppearance(D2UnitStrc * pUnit, char * szText1, char * szText2, D2UnitStrc * pItem) {
     uint32_t nAltGfxIdx;
     uint8_t* pbVar1;
     char* pColor;
@@ -4098,22 +4098,22 @@ static void __stdcall INVENTORY_SetEquippedItemAppearance(D2UnitStrc * pUnit, ch
       return;
     }
 
-    D2UnitStrc* pRightArmItem = INVENTORY_FindWornItemByType(pInventory, 5);
-    D2UnitStrc* pLeftArmItem = INVENTORY_FindWornItemByType(pInventory, 6);
+    D2UnitStrc* pRightArmItem = FindWornItemByType(pInventory, 5);
+    D2UnitStrc* pLeftArmItem = FindWornItemByType(pInventory, 6);
     if (!pItem) {
       nAltGfxIdx = -1;
     } else {
       nAltGfxIdx = UnitGetClass(pItem);
     }
 
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nAltGfxIdx);
+    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nAltGfxIdx);
     if (!pItemsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x140c);
       exit(-1);
     }
 
-    uint8_t byComponent = ITEMS::Items::ITEM_GetItemsTxt_bComponent(pItem);
-    nAltGfxIdx = INVENTORY_GetAlternateGfxIndex(pItemsTxt->dwAlternateGfx, pItemsTxt->dwCode);
+    uint8_t byComponent = ITEMS::Items::GetItemsTxtComponent(pItem);
+    nAltGfxIdx = sGetAlternateGfxIndex(pItemsTxt->dwAlternateGfx, pItemsTxt->dwCode);
     if (!nAltGfxIdx) {
       if (byComponent < 0x10) {
         szText1[byComponent] = -1;
@@ -4130,7 +4130,7 @@ static void __stdcall INVENTORY_SetEquippedItemAppearance(D2UnitStrc * pUnit, ch
       }
 
       szText1[byComponent] = (char)nAltGfxIdx;
-      INVENTORY_UpdateCompositeWeaponGfx(szText1, szText2, pUnit, pItem);
+      sUpdateCompositeWeaponGfx(szText1, szText2, pUnit, pItem);
       pColor = szText2 + byComponent;
       pbVar1 = ITEMS::Items::GetItemColor(pUnit, pItem, pColor, 0);
       if (!pbVar1) {
@@ -4142,7 +4142,7 @@ static void __stdcall INVENTORY_SetEquippedItemAppearance(D2UnitStrc * pUnit, ch
     }
 }
 
-static int32_t __stdcall INVENTORY_CalculateSwapActionCode(int32_t nParam1, int32_t nParam2) {
+static int32_t __stdcall sCalcSwapActionCode(int32_t nParam1, int32_t nParam2) {
     if (nParam1) {
       return nParam2 != 0 ? 0x5U : 0x1U;
     }
@@ -4152,41 +4152,41 @@ static int32_t __stdcall INVENTORY_CalculateSwapActionCode(int32_t nParam1, int3
 
 // Decides whether an item can be equipped alongside the unit's current weapon for dual-wield. pUnit=currently-equipped weapon item, pItem1=item being equipped, pCharUnit=the character. Returns 1 if compatible/allowed, 0 if not. Rejects shoots+ammo mismatches and quivers; blocks two-handers unless the Barbarian's 2H-as-1H check passes; otherwise requires both to be weapons and gates on class (Barbarian dual-wield, Assassin/Druid hand-to-hand) via ValidateClassId. Used by item-equip placement logic.
 // 1.14d mac: 0016a5e7
-static BOOL INVENTORY_CanDualWieldItems(D2UnitStrc * pUnit, D2UnitStrc * pItem1, D2UnitStrc * pCharUnit) {
+static BOOL sCanDualWieldItems(D2UnitStrc * pUnit, D2UnitStrc * pItem1, D2UnitStrc * pCharUnit) {
     if (!pItem1 || !pUnit) {
       return 1;
     }
 
-    if (ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pItem1) && ITEMS::Items::ITEMS_IsA(pUnit, ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pItem1))) {
+    if (ITEMS::Items::GetTxtItemTypesShoots(pItem1) && ITEMS::Items::ITEMSIsA(pUnit, ITEMS::Items::GetTxtItemTypesShoots(pItem1))) {
       return 1;
     }
 
-    if (ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pUnit) && ITEMS::Items::ITEMS_IsA(pItem1, ITEMS::Items::ITEM_GetTxtItemTypes_shoots(pUnit))) {
+    if (ITEMS::Items::GetTxtItemTypesShoots(pUnit) && ITEMS::Items::ITEMSIsA(pItem1, ITEMS::Items::GetTxtItemTypesShoots(pUnit))) {
       return 1;
     }
 
-    if (ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pItem1) || ITEMS::Items::ITEM_GetTxtItemTypes_quiver(pUnit)) {
+    if (ITEMS::Items::GetTxtItemTypesQuiver(pItem1) || ITEMS::Items::GetTxtItemTypesQuiver(pUnit)) {
       return 0;
     }
 
-    if (ITEMS::Items::IsTwoHanded(pItem1) && !ITEMS::Items::BARBARIAN_CheckItemData_b1or2Handed_isTrue(pCharUnit, pItem1)) {
+    if (ITEMS::Items::IsTwoHanded(pItem1) && !ITEMS::Items::BarbarianCheckItemDataB1or2HandedIsTrue(pCharUnit, pItem1)) {
       return 0;
     }
 
-    if (ITEMS::Items::IsTwoHanded(pUnit) && !ITEMS::Items::BARBARIAN_CheckItemData_b1or2Handed_isTrue(pCharUnit, pUnit)) {
+    if (ITEMS::Items::IsTwoHanded(pUnit) && !ITEMS::Items::BarbarianCheckItemDataB1or2HandedIsTrue(pCharUnit, pUnit)) {
       return 0;
     }
 
-    if (ITEMS::Items::ITEMS_IsA(pItem1, ITEMTYPE_Weapon) && ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon)) {
+    if (ITEMS::Items::ITEMSIsA(pItem1, ITEMTYPE_Weapon) && ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon)) {
       if (!pCharUnit) {
         return 0;
       }
 
       if (UnitGetType(pCharUnit) == UNIT_MONSTER) {
-        switch (DATATBLS::MonsterTbls::ValidateClassId(UnitGetClass(pCharUnit))) {
+        switch (DATATBLS::MonsterTbls::CheckClassId(UnitGetClass(pCharUnit))) {
           case 0x1a1:
           case 0x1a2:
-            return ITEMS::Items::ITEMS_IsA(pItem1, ITEMTYPE_HandtoHand) && ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_HandtoHand);
+            return ITEMS::Items::ITEMSIsA(pItem1, ITEMTYPE_HandtoHand) && ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_HandtoHand);
           case 0x21c:
           case 0x21d:
           case 0x21e:
@@ -4204,40 +4204,40 @@ static BOOL INVENTORY_CanDualWieldItems(D2UnitStrc * pUnit, D2UnitStrc * pItem1,
         return 1;
       }
 
-      if (UnitGetClass(pCharUnit) == 6 && ITEMS::Items::ITEMS_IsA(pItem1, ITEMTYPE_HandtoHand) && ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_HandtoHand)) {
+      if (UnitGetClass(pCharUnit) == 6 && ITEMS::Items::ITEMSIsA(pItem1, ITEMTYPE_HandtoHand) && ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_HandtoHand)) {
         return 1;
       }
 
       return 0;
     }
 
-    return ITEMS::Items::ITEMS_IsA(pItem1, ITEMTYPE_Weapon) || ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon);
+    return ITEMS::Items::ITEMSIsA(pItem1, ITEMTYPE_Weapon) || ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon);
 }
 
-// Determines the equip-swap action code (0-7) when equipping pNewItem into a weapon slot on pUnit1, given the current items pUnit (paired slot) and pUnit2 (current slot). Returns: 0=equip empty, 1=replace, 2=can't dual-wield, 3=move to stash, 4=two-hander blocks, 5=dual-wield swap, 6=socket insert, 7=move to stash (page check). Used by INVENTORY_GetEquipActionForBodySlot to decide what happens when a weapon slot changes.
+// Determines the equip-swap action code (0-7) when equipping pNewItem into a weapon slot on pUnit1, given the current items pUnit (paired slot) and pUnit2 (current slot). Returns: 0=equip empty, 1=replace, 2=can't dual-wield, 3=move to stash, 4=two-hander blocks, 5=dual-wield swap, 6=socket insert, 7=move to stash (page check). Used by GetEquipActionForBodySlot to decide what happens when a weapon slot changes.
 // 1.14d mac: 0016a093
-static uint32_t __stdcall INVENTORY_GetEquipSwapAction(D2UnitStrc * pUnit1, uint32_t nPairedBodyLoc, D2UnitStrc * pNewItem, D2UnitStrc * pUnit2, D2UnitStrc * pUnit) {
+static uint32_t __stdcall sGetEquipSwapAction(D2UnitStrc * pUnit1, uint32_t nPairedBodyLoc, D2UnitStrc * pNewItem, D2UnitStrc * pUnit2, D2UnitStrc * pUnit) {
     bool bIsTwoHanded;
     BOOL bIsSocketable;
     D2InventoryStrc* pInventory = pUnit1->pInventory;
     if (pNewItem) {
       if (pUnit2) {
-        bIsSocketable = ITEMS::Items::ITEMS_AreStackablesEqual(pUnit2, pNewItem);
+        bIsSocketable = ITEMS::Items::AreStackablesEqual(pUnit2, pNewItem);
         if (bIsSocketable) {
           return 6;
         }
 
-        int32_t bDualWield = INVENTORY_CanDualWieldItems(pUnit, pNewItem, pUnit1);
+        int32_t bDualWield = sCanDualWieldItems(pUnit, pNewItem, pUnit1);
         if (bDualWield) {
           return 5;
         }
 
-        int32_t ePage = Units::UNITS_GetInventoryRecordId(pUnit1, '\0', 1);
-        uint32_t bCanMoveToPage = INVENTORY_CanMoveEquippedToPage(pInventory, pNewItem, nPairedBodyLoc, ePage);
+        int32_t ePage = Units::GetInventoryRecordId(pUnit1, '\0', 1);
+        uint32_t bCanMoveToPage = CanMoveEquippedToPage(pInventory, pNewItem, nPairedBodyLoc, ePage);
         return bCanMoveToPage ? 7 : 0;
       }
       if (pUnit) {
-        bIsSocketable = INVENTORY_CanDualWieldItems(pUnit, pNewItem, pUnit1);
+        bIsSocketable = sCanDualWieldItems(pUnit, pNewItem, pUnit1);
         return bIsSocketable != 0 ? 1 : 2;
       }
 
@@ -4256,9 +4256,9 @@ static uint32_t __stdcall INVENTORY_GetEquipSwapAction(D2UnitStrc * pUnit1, uint
     return 0;
 }
 
-// Returns the equip action code for placing pItem into body slot nParam on pUnit. First validates body location fit and equipment requirements. For arm slots (R_ARM/L_ARM and their swap pairs), retrieves both the current and paired slot items and delegates to INVENTORY_GetEquipSwapAction. For other slots, returns 1 (replace) if the slot is occupied or 1 if placing a new item; returns 3 (move to stash) if clearing an occupied slot. Returns 0 on null unit/inventory or failed fit/req check.
+// Returns the equip action code for placing pItem into body slot nParam on pUnit. First validates body location fit and equipment requirements. For arm slots (R_ARM/L_ARM and their swap pairs), retrieves both the current and paired slot items and delegates to sGetEquipSwapAction. For other slots, returns 1 (replace) if the slot is occupied or 1 if placing a new item; returns 3 (move to stash) if clearing an occupied slot. Returns 0 on null unit/inventory or failed fit/req check.
 // 1.14d mac: 00169f65
-int32_t __stdcall INVENTORY_GetEquipActionForBodySlot(D2UnitStrc * pUnit, eD2BodyLocDWORD nBodyLoc, D2UnitStrc * pItem, int bSkipRequirementsCheck) {
+int32_t __stdcall GetEquipActionForBodySlot(D2UnitStrc * pUnit, eD2BodyLocDWORD nBodyLoc, D2UnitStrc * pItem, int bSkipRequirementsCheck) {
     BOOL nReqCheckResult;
     uint32_t nPairedBodyLoc;
     D2UnitStrc* pPairedSlotItem;
@@ -4275,8 +4275,8 @@ int32_t __stdcall INVENTORY_GetEquipActionForBodySlot(D2UnitStrc * pUnit, eD2Bod
     }
     if (pItem) {
       int32_t nFitOrReqCheck;
-      nFitOrReqCheck = ITEMS::Items::ITEMS_CheckBodyLocationFit(pItem, nBodyLoc);
-      if (!nFitOrReqCheck || !bSkipRequirementsCheck && (nReqCheckResult = ITEMS::Items::ITEM_CheckEquipRequirements(pItem, pUnit, 1, nullptr, nullptr, nullptr) , !nReqCheckResult)) {
+      nFitOrReqCheck = ITEMS::Items::CheckBodyLocationFit(pItem, nBodyLoc);
+      if (!nFitOrReqCheck || !bSkipRequirementsCheck && (nReqCheckResult = ITEMS::Items::CheckEquipRequirements(pItem, pUnit, 1, nullptr, nullptr, nullptr) , !nReqCheckResult)) {
         return 0;
       }
     }
@@ -4288,21 +4288,21 @@ int32_t __stdcall INVENTORY_GetEquipActionForBodySlot(D2UnitStrc * pUnit, eD2Bod
 
       case BODYLOC_L_ARM:
         uVar1 = nBodyLoc != BODYLOC_L_ARM ? 5 : 4;
-      pCurrentSlotItem = INVENTORY_GetItemByGridOffset(pInventory, nBodyLoc);
-      pPairedSlotItem = INVENTORY_GetItemByGridOffset(pInventory, uVar1);
-      uVar1 = INVENTORY_GetEquipSwapAction(pUnit, uVar1, pItem, pCurrentSlotItem, pPairedSlotItem);
+      pCurrentSlotItem = GetItemByGridOffset(pInventory, nBodyLoc);
+      pPairedSlotItem = GetItemByGridOffset(pInventory, uVar1);
+      uVar1 = sGetEquipSwapAction(pUnit, uVar1, pItem, pCurrentSlotItem, pPairedSlotItem);
       return uVar1;
       case BODYLOC_SWAPPED_R_ARM:
 
       case BODYLOC_SWAPPED_L_ARM:
         nPairedBodyLoc = nBodyLoc != BODYLOC_SWAPPED_L_ARM ? 0xc : 0xb;
-      pCurrentSlotItem = INVENTORY_GetItemByGridOffset(pInventory, nBodyLoc);
-      pPairedSlotItem = INVENTORY_GetItemByGridOffset(pInventory, nPairedBodyLoc);
-      uVar1 = INVENTORY_GetEquipSwapAction(pUnit, nPairedBodyLoc, pItem, pCurrentSlotItem, pPairedSlotItem);
+      pCurrentSlotItem = GetItemByGridOffset(pInventory, nBodyLoc);
+      pPairedSlotItem = GetItemByGridOffset(pInventory, nPairedBodyLoc);
+      uVar1 = sGetEquipSwapAction(pUnit, nPairedBodyLoc, pItem, pCurrentSlotItem, pPairedSlotItem);
       return uVar1;
     }
 
-    pCurrentSlotItem = INVENTORY_GetItemByGridOffset(pInventory, nBodyLoc);
+    pCurrentSlotItem = GetItemByGridOffset(pInventory, nBodyLoc);
     if (pItem) {
       return pCurrentSlotItem != 0 ? 0x5U : 0x1U;
     }
@@ -4313,7 +4313,7 @@ int32_t __stdcall INVENTORY_GetEquipActionForBodySlot(D2UnitStrc * pUnit, eD2Bod
 using ::D2Common::Units::GetTypeInline;
 
 // 1.14d mac: 00169f41
-D2_INLINE D2UnitStrc * __stdcall INVENTORY_GetNextItem(D2UnitStrc * pUnit) {
+D2_INLINE D2UnitStrc * __stdcall GetNextItem(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return nullptr;
     }
@@ -4340,7 +4340,7 @@ D2_INLINE D2UnitStrc * __stdcall GetCarriedItem(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0016a184
-int32_t __stdcall ITEM_GetGUID(D2UnitStrc * pUnit) {
+int32_t __stdcall ItemGetGUID(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return 0;
     }
@@ -4353,7 +4353,7 @@ int32_t __stdcall ITEM_GetGUID(D2UnitStrc * pUnit) {
 
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 // 1.14d mac: 0016a19a
-int32_t __stdcall ITEM_GetItemData_eD2InventoryGridType(D2UnitStrc * pUnit) {
+int32_t __stdcall ItemGetItemDataD2InventoryGridType(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return 0;
     }
@@ -4376,7 +4376,7 @@ static inline D2UnitDataItemStrc * GetItemDataInline(D2UnitStrc * pUnit) {
     return nullptr;
 }
 
-D2UnitStrc * __stdcall INVENTORY_IsItemOwnedBy(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
+D2UnitStrc * __stdcall IsItemOwnedBy(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
     if (pInventory && GetTypeInline(pUnit) == UNIT_ITEM && GetItemDataInline(pUnit)) {
       D2ItemInventoryNodeStrc* ppTradeCopyInventory;
       ppTradeCopyInventory = &GetItemDataInline(pUnit)->sInvNode;
@@ -4400,7 +4400,7 @@ BOOL __stdcall FreeRecursiveInventorysWithChilds(D2InventoryStrc * pInventory) {
     pInventory->pCursorItem = 0;
     pInventory->dwPrimaryWeaponGUID = -1;
     while (pInventory->pFirstItem) {
-      if (!INVENTORY_RemoveItemFromInventory(pInventory->pFirstItem)) {
+      if (!RemoveItemFromInventory(pInventory->pFirstItem)) {
         return 0;
       }
     }
@@ -4424,9 +4424,9 @@ static BOOL CopyInventory(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
       return 0;
     }
 
-    int32_t eInventoryPage = Units::UNITS_GetInventoryRecordId(pUnit, '\0', 1);
+    int32_t eInventoryPage = Units::GetInventoryRecordId(pUnit, '\0', 1);
     DATATBLS::TokTbls::GetGridDimensions(eInventoryPage, 0, &sGridDims);
-    D2InventoryGridInfoStrc* pDstGridInfo = ReinitializeInventoryGrid(2, (D2InventorySizesStrc*)&sGridDims, pInventory);
+    D2InventoryGridInfoStrc* pDstGridInfo = sReinitializeInventoryGrid(2, (D2InventorySizesStrc*)&sGridDims, pInventory);
     if (!pDstGridInfo) {
       return 0;
     }
@@ -4436,7 +4436,7 @@ static BOOL CopyInventory(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
       return 0;
     }
 
-    D2InventoryGridInfoStrc* pSrcGridInfo = ReinitializeInventoryGrid(2, (D2InventorySizesStrc*)&sGridDims, pInventory_00);
+    D2InventoryGridInfoStrc* pSrcGridInfo = sReinitializeInventoryGrid(2, (D2InventorySizesStrc*)&sGridDims, pInventory_00);
     if (pSrcGridInfo) {
       uint8_t bHeight;
       bWidth = pSrcGridInfo->bWidth;
@@ -4452,9 +4452,9 @@ static BOOL CopyInventory(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
     return 0;
 }
 
-// Marks a rectangular region of the backpack grid (index 2) in pInventory as occupied (0xFFFFFFFF sentinel) for the item pUnit2. Finds the item's current grid position via INVENTORY_FindItemGridPosition, reads its width/height from items-txt, then fills the corresponding cell range in the grid's pGridCells array. Returns 1 on success, 0 if the inventory is invalid, the position cannot be found, or the rectangle extends out of bounds.
+// Marks a rectangular region of the backpack grid (index 2) in pInventory as occupied (0xFFFFFFFF sentinel) for the item pUnit2. Finds the item's current grid position via FindItemGridPosition, reads its width/height from items-txt, then fills the corresponding cell range in the grid's pGridCells array. Returns 1 on success, 0 if the inventory is invalid, the position cannot be found, or the rectangle extends out of bounds.
 // @sourcefile .\INVENTORY\Inventory.cpp
-static BOOL __stdcall INVENTORY_ReserveGridCells(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+static BOOL __stdcall sReserveGridCells(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     D2GridScreenCoordinates gridDims;
     int nX;
     int nY;
@@ -4467,17 +4467,17 @@ static BOOL __stdcall INVENTORY_ReserveGridCells(D2InventoryStrc * pInventory, D
       return 0;
     }
 
-    int32_t nInventoryPage = Units::UNITS_GetInventoryRecordId(pUnit, '\0', 1);
+    int32_t nInventoryPage = Units::GetInventoryRecordId(pUnit, '\0', 1);
     DATATBLS::TokTbls::GetGridDimensions(nInventoryPage, 0, &gridDims);
-    D2InventoryGridInfoStrc* pInvGridInfo = ReinitializeInventoryGrid(2, (D2InventorySizesStrc*)&gridDims, pInventory);
+    D2InventoryGridInfoStrc* pInvGridInfo = sReinitializeInventoryGrid(2, (D2InventorySizesStrc*)&gridDims, pInventory);
     if (!pInvGridInfo) {
       return 0;
     }
-    if (!INVENTORY_FindItemGridPosition(pInventory, pUnit2, nInventoryPage, &nX, &nY, 0)) {
+    if (!FindItemGridPosition(pInventory, pUnit2, nInventoryPage, &nX, &nY, 0)) {
       return 0;
     }
 
-    ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pUnit2, (char*)&nWidth, (char*)&nHeight, ".\\INVENTORY\\Inventory.cpp", 0x16d5);
+    ITEMS::Items::GetItemsTxtWidthAndHeight(pUnit2, (char*)&nWidth, (char*)&nHeight, ".\\INVENTORY\\Inventory.cpp", 0x16d5);
     if (nWidth && nHeight && nX >= 0 && nX + nWidth <= pInvGridInfo->bWidth && nY >= 0 && nY + nHeight <= pInvGridInfo->bHeight) {
       for (int y = nY; y < nY + nHeight; y++) {
         for (int x = nX; x < nX + nWidth; x++) {
@@ -4491,14 +4491,14 @@ static BOOL __stdcall INVENTORY_ReserveGridCells(D2InventoryStrc * pInventory, D
     return 0;
 }
 
-// Checks whether all items on pUnit2's mercenary inventory page (INVPAGE_MERC) can be reserved into pInventory (owned by pUnit). Iterates the merc's item chain; returns 1 if every merc item fits (INVENTORY_ReserveGridCells succeeds for each), 0 if any item fails placement. Used when transferring merc gear between units.
+// Checks whether all items on pUnit2's mercenary inventory page (INVPAGE_MERC) can be reserved into pInventory (owned by pUnit). Iterates the merc's item chain; returns 1 if every merc item fits (sReserveGridCells succeeds for each), 0 if any item fails placement. Used when transferring merc gear between units.
 // 1.14d mac: 0016a3ce
-static BOOL __stdcall INVENTORY_CanTradeItemsFit(D2UnitStrc * pUnit, D2InventoryStrc * pInventory, D2UnitStrc * pUnit2) {
-    D2UnitStrc* pItem = INVENTORY_GetFirstItem(pUnit2->pInventory);
+static BOOL __stdcall sCanTradeItemsFit(D2UnitStrc * pUnit, D2InventoryStrc * pInventory, D2UnitStrc * pUnit2) {
+    D2UnitStrc* pItem = GetFirstItem(pUnit2->pInventory);
     while (pItem) {
       D2UnitStrc* pCarriedItem = GetCarriedItem(pItem);
-      D2UnitStrc* pNextItem = INVENTORY_GetNextItem(pItem);
-      if (ITEMS::Items::ITEM_GetContainingInventoryPage(pCarriedItem) == INVPAGE_TRADEGRID2 && !INVENTORY_ReserveGridCells(pInventory, pUnit, pCarriedItem)) {
+      D2UnitStrc* pNextItem = GetNextItem(pItem);
+      if (ITEMS::Items::GetContainingInventoryPage(pCarriedItem) == INVPAGE_TRADEGRID2 && !sReserveGridCells(pInventory, pUnit, pCarriedItem)) {
         return 0;
       }
 
@@ -4511,16 +4511,16 @@ static BOOL __stdcall INVENTORY_CanTradeItemsFit(D2UnitStrc * pUnit, D2Inventory
 // Determines whether two units can complete a merc-item trade by making temporary inventory copies. Allocates two scratch inventories from pMemory, copies each unit's inventory into them, then calls INVENTORY_CanTransferMercItems in both directions to find which unit is the buyer. Sets *pbMercIsBuyer accordingly (false = pUnit2 buys, true = pUnit buys). Frees both scratch inventories before returning. Returns 1 if a valid transfer direction was found, 0 otherwise.
 // @sourcefile .\INVENTORY\Inventory.cpp
 // 1.14d mac: 0016a22d
-BOOL __stdcall INVENTORY_CanItemsBeTraded(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, BOOL * pnFailedSide) {
+BOOL __stdcall CanItemsBeTraded(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, BOOL * pnFailedSide) {
     BOOL bResult = 0;
-    D2InventoryStrc* pInventory1 = STRUCT_CreatePlayerInventory(pMemory, nullptr);
-    D2InventoryStrc* pInventory2 = STRUCT_CreatePlayerInventory(pMemory, nullptr);
+    D2InventoryStrc* pInventory1 = CreatePlayerInventory(pMemory, nullptr);
+    D2InventoryStrc* pInventory2 = CreatePlayerInventory(pMemory, nullptr);
     if (pInventory1 && pInventory2 && Inventory::CopyInventory(pInventory1, pUnit) && Inventory::CopyInventory(pInventory2, pUnit2)) {
-      if (!INVENTORY_CanTradeItemsFit(pUnit2, pInventory2, pUnit)) {
+      if (!sCanTradeItemsFit(pUnit2, pInventory2, pUnit)) {
         if (pnFailedSide) {
           *pnFailedSide = 0;
         }
-      } else if (!INVENTORY_CanTradeItemsFit(pUnit, pInventory1, pUnit2)) {
+      } else if (!sCanTradeItemsFit(pUnit, pInventory1, pUnit2)) {
         if (pnFailedSide) {
           *pnFailedSide = 1;
         }
@@ -4529,8 +4529,8 @@ BOOL __stdcall INVENTORY_CanItemsBeTraded(D2PoolManagerStrc * pMemory, D2UnitStr
       }
     }
 
-    STRUCT_FreeInventory(pInventory1);
-    STRUCT_FreeInventory(pInventory2);
+    FreeInventory(pInventory1);
+    FreeInventory(pInventory2);
     return bResult;
 }
 
@@ -4540,13 +4540,13 @@ void __stdcall GetCurrentItemOnBodyLocation(D2UnitStrc * pUnit, D2InventoryStrc 
       return;
     }
 
-    int pHandednessOrItem = INVENTORY_GetWeaponHandedness(pUnit, pInventory);
+    int pHandednessOrItem = GetWeaponHandedness(pUnit, pInventory);
     int nTest = pHandednessOrItem == 2;
     if (!(!*ppUnit && bodyLoc <= 0xc)) {
       return;
     }
 
-    D2InventoryGridInfoStrc* pDVar1 = ReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
+    D2InventoryGridInfoStrc* pDVar1 = sReinitializeInventoryGrid(0, &gsInventoryBodyLocGridSize, pInventory);
     if (!pDVar1) {
       return;
     }
@@ -4575,7 +4575,7 @@ void __stdcall SaveCharAppearance(D2UnitStrc * pUnit, char * pArray1, char * pAr
 
     do {
       if (UnitGetType(pItem) == UNIT_ITEM && pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Equipment) {
-        D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pItem));
+        D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassIdInline(pItem));
         if (!pItemsTxt) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1446);
           exit(-1);
@@ -4585,13 +4585,13 @@ void __stdcall SaveCharAppearance(D2UnitStrc * pUnit, char * pArray1, char * pAr
         if (nBodyLoc != BODYLOC_HEAD && nBodyLoc != BODYLOC_R_ARM && nBodyLoc != BODYLOC_L_ARM) {
           if (nBodyLoc == BODYLOC_TORSO) {
             D2ItemComponentsStrc sBodyComponents;
-            ITEM_GetBodyComponents(pItem, &sBodyComponents);
+            sItemGetBodyComponents(pItem, &sBodyComponents);
             for (uint32_t nBodyPart = 0; nBodyPart < 0x10; ++nBodyPart) {
               if (COMPOSIT::Composit::DoesBodyHaveAppearanceColors(nBodyPart)) {
-                D2ArmTypeTxt* pArmTypeTxt = DATATBLS::TokTbls::TxtGetArmTypeLine(COMPOSIT::Composit::COMPOSIT_GetBodyPartTransform(nBodyPart, (uint8_t*)&sBodyComponents));
+                D2ArmTypeTxt* pArmTypeTxt = DATATBLS::TokTbls::TxtGetArmTypeLine(COMPOSIT::Composit::GetBodyPartTransform(nBodyPart, (uint8_t*)&sBodyComponents));
                 if (Units::GetClassId(pItem) > 0) {
                   const int32_t nToken = *(int32_t*)pArmTypeTxt->token;
-                  const uint32_t nAltGfxIdx = INVENTORY_GetAlternateGfxIndex(nToken, nToken);
+                  const uint32_t nAltGfxIdx = sGetAlternateGfxIndex(nToken, nToken);
                   if (nAltGfxIdx) {
                     if (nBodyPart < 0x10) {
                       pArray1[nBodyPart] = (char)nAltGfxIdx;
@@ -4611,27 +4611,27 @@ void __stdcall SaveCharAppearance(D2UnitStrc * pUnit, char * pArray1, char * pAr
               }
             }
           }
-        } else if (!ITEMS::Items::ITEMS_CheckItemTypeEquivalence((int)pItemsTxt->wType, ITEMTYPE_Circlet)) {
-          INVENTORY_SetEquippedItemAppearance(pUnit, pArray1, pArray2, pItem);
+        } else if (!ITEMS::Items::CheckItemTypeEquivalence((int)pItemsTxt->wType, ITEMTYPE_Circlet)) {
+          sSetEquippedItemAppearance(pUnit, pArray1, pArray2, pItem);
         }
       }
-    } while ((pItem = INVENTORY_GetNextItem(pItem)) != nullptr);
+    } while ((pItem = GetNextItem(pItem)) != nullptr);
 }
 
-void __stdcall NullSub_Unref_00643610(D2InventoryStrc * pInventory) {
-
-}
-
-void __stdcall NullSub_Unref_006460c0(D2InventoryStrc * pInventory) {
+void __stdcall Unknown6(D2InventoryStrc * pInventory) {
 
 }
 
-void __stdcall NullSub_Unref_006460e0(D2InventoryStrc * pInventory) {
+void __stdcall Unknown7(D2InventoryStrc * pInventory) {
 
 }
 
-static void * keep_0063af20 = (0 ? (INVENTORY_AppendItemToList(*(D2InventoryStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0063b300 = (0 ? (INVENTORY_CheckItemFitsInGrid(*(D2InventoryGridInfoStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(uint8_t *)0, *(uint8_t *)0), (void *)0) : (void *)0);
-static void * keep_0063db90 = (0 ? (INVENTORY_CalculateSwapActionCode(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+void __stdcall Unknown8(D2InventoryStrc * pInventory) {
+
+}
+
+static void * keep_0063af20 = (0 ? (sAppendItemToList(*(D2InventoryStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0063b300 = (0 ? (sCheckItemFitsInGrid(*(D2InventoryGridInfoStrc * *)0, *(int32_t *)0, *(int32_t *)0, *(uint8_t *)0, *(uint8_t *)0), (void *)0) : (void *)0);
+static void * keep_0063db90 = (0 ? (sCalcSwapActionCode(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::INVENTORY::Inventory

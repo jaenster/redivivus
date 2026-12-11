@@ -17,6 +17,6 @@
 namespace D2Common { namespace Src { namespace LogManager {
 
 // Function declarations
-void __fastcall LOGGING_EnableLogFile(BOOL bEnable);
+void __fastcall LoggingEnableLogFile(BOOL bEnable);
 
 }}} // namespace D2Common::Src::LogManager

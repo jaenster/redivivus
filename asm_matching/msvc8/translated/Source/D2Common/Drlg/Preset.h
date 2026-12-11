@@ -325,7 +325,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2LvlPrestTxt {
     /* 0x018 */ int KillEdge;
     /* 0x01C */ int FillBlanks;
     /* 0x020 */ int Expansion;
-    /* 0x024 */ int nFrameStep; // animated-tile frame step (8.8) passed to DRLGROOMTILE_AllocAnimTiles, 0x50 when zero; TXT_AllocTxt_lvlprest parses no column into it
+    /* 0x024 */ int nFrameStep; // animated-tile frame step (8.8) passed to AllocAnimTiles, 0x50 when zero; AllocTxtLvlprest parses no column into it
     /* 0x028 */ int SizeX;
     /* 0x02C */ int SizeY;
     /* 0x030 */ int AutoMap;
@@ -382,7 +382,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2PresetUnitStrc {
     /* 0x04 */ int nClassId; // Unit class ID - MonStats ID for monsters, Object ID for objects
     /* 0x08 */ int nPosX; // X position in world coordinates (sub-tile units)
     /* 0x0C */ struct D2PresetUnitStrc * pPresetUnitNext; // Next preset unit in linked list
-    /* 0x10 */ struct D2MapAIStrc * pMapAI; // path points: {nSize, D2PathPosStrc[nSize]}; ParsePresetsOfDrlgFile fills it, DRLGPRESET_CopyMapAI deep-copies it
+    /* 0x10 */ struct D2MapAIStrc * pMapAI; // path points: {nSize, D2PathPosStrc[nSize]}; ParsePresetsOfDrlgFile fills it, CopyMapAI deep-copies it
     /* 0x14 */ eD2UnitType eType; // Unit type (UNIT_MONSTER=1, UNIT_OBJECT=2, UNIT_ITEM=4, UNIT_WARP=5)
     /* 0x18 */ int nPosY; // Y position in world coordinates (sub-tile units)
     /* 0x1C */ int nFlags; // Flags bitmask (bit 0 = auto-generated object)
@@ -422,19 +422,19 @@ namespace D2Common { namespace Drlg { namespace Preset {
 // Function declarations
 // @sourcefile .\DRLG\Preset.cpp
 // Deep-copies a preset unit's D2MapAIStrc path (8-byte header + nSize*12-byte D2PathPosStrc).
-struct D2MapAIStrc * __fastcall DRLGPRESET_CopyMapAI(struct D2PoolManagerStrc * pMemory, struct D2MapAIStrc * pSrcMapAI);
+struct D2MapAIStrc * __fastcall CopyMapAI(struct D2PoolManagerStrc * pMemory, struct D2MapAIStrc * pSrcMapAI);
 // DRLGPRESET_TakeFileFromDrlgMap
 // __fastcall move/transfer function. Copies *pSrc to *pDst, then zeroes *pSrc.
 // Used extensively by Object init functions (InitFn50, InitFn52, InitFn66, InitFn68, etc.)
 // to take ownership of a DrlgFile pointer from a DrlgMap.
 // Moves a D2MapAIStrc*: *ppDst = *ppSrc, *ppSrc = NULL. Every caller passes GetMonsterMapAi() (D2MapAIStrc**) on one side.
-struct D2MapAIStrc * __fastcall DRLGPRESET_TransferMapAI(struct D2MapAIStrc * * ppSrcMapAI, struct D2MapAIStrc * * ppDstMapAI);
+struct D2MapAIStrc * __fastcall TransferMapAI(struct D2MapAIStrc * * ppSrcMapAI, struct D2MapAIStrc * * ppDstMapAI);
 // @sourcefile .\DRLG\Preset.cpp
-void __fastcall DRLGPRESET_FreeSpawnPointList(struct D2PoolManagerStrc * pMemory, struct D2MapAIStrc * pMapAI);
+void __fastcall FreeSpawnPointList(struct D2PoolManagerStrc * pMemory, struct D2MapAIStrc * pMapAI);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-void PRESET_EnterCriticalSection_0096d610();
-void PRESET_LeaveCriticalSection_0096d610();
+void PresetEnterCriticalSection();
+void PresetLeaveCriticalSection();
 // Parses DS1/preset file into D2DrlgFileStrc: loads DS1 blob, reads header/version, sets layer pointers, converts tile orientation for old versions, builds preset-unit list (monsters/objects/items), optional subst-groups and paths, and populates substitution group data when present.
 // @sourcefile .\DRLG\Preset.cpp
 void __fastcall ParsePresetsOfDrlgFile(struct D2DrlgFileStrc * pFile, struct D2PoolManagerStrc * pMemory, char * pBuffer);
@@ -442,69 +442,69 @@ void __fastcall ParsePresetsOfDrlgFile(struct D2DrlgFileStrc * pFile, struct D2P
 // @sourcefile .\DRLG\Preset.cpp
 void __fastcall AllocDrlgFile(struct D2DrlgFileStrc * * ppDrlgFile, struct D2PoolManagerStrc * pMemory, char * szFile);
 // @sourcefile .\DRLG\Preset.cpp
-void __fastcall DRLGROOMEX_FreeRoomExDataPresetArea(struct D2RoomExStrc * pRoomEx);
-void __fastcall DRLGPRESET_FreePresetRoomGridsFromRoomEx(struct D2RoomExStrc * pRoomEx);
+void __fastcall FreeRoomExDataPresetArea(struct D2RoomExStrc * pRoomEx);
+void __fastcall FreePresetRoomGridsFromRoomEx(struct D2RoomExStrc * pRoomEx);
 // @sourcefile .\DRLG\Preset.cpp
-void __fastcall DRLGROOMEX_AllocRoomExDataPresetArea(struct D2RoomExStrc * pRoomEx);
-struct D2RoomExStrc * __fastcall DRLGROOMEX_AllocRoomExTypePreset(struct D2DrlgLevelStrc * pLevel, struct D2DrlgMapStrc * pDrlgMap, struct D2DrlgCoordStrc * pCoord, int32_t nDT1Mask, int32_t dwRoomExFlags, int32_t nPickedFile, struct D2DrlgMapStrc * pParentDrlgMap);
-// Populates all DRLG grids (orientation, wall, floor, shadow/cell) for a preset room from its DS1 file layers. Iterates wall and floor layers calling DRLGGRID_InitGridFromTileData and AlterAllGridFlags for each, then calls DRLGPRESET_AddAndSetPresetUnits to spawn the room's static objects.
-void __fastcall DRLGPRESET_InitGridsFromDS1File(struct D2RoomExStrc * pRoom);
+void __fastcall AllocRoomExDataPresetArea(struct D2RoomExStrc * pRoomEx);
+struct D2RoomExStrc * __fastcall AllocRoomExTypePreset(struct D2DrlgLevelStrc * pLevel, struct D2DrlgMapStrc * pDrlgMap, struct D2DrlgCoordStrc * pCoord, int32_t nDT1Mask, int32_t dwRoomExFlags, int32_t nPickedFile, struct D2DrlgMapStrc * pParentDrlgMap);
+// Populates all DRLG grids (orientation, wall, floor, shadow/cell) for a preset room from its DS1 file layers. Iterates wall and floor layers calling InitGridFromTileData and AlterAllGridFlags for each, then calls sAddAndSetPresetUnits to spawn the room's static objects.
+void __fastcall InitGridsFromDS1File(struct D2RoomExStrc * pRoom);
 void __fastcall GetTombStoneTileCoords(struct D2RoomExStrc * pRoomEx, struct D2CoordStrc * * ppTombStoneTiles, int * pnTombStoneTiles);
-// Initializes the tile data for a preset-area (LvlPrest) DRLG room. Allocates the room tile grid, reads Animate/FillBlanks/KillEdge flags from the LvlPrest txt row, and computes KillEdgeX/Y when the room sits on the map border. For Burial-Grounds-style presets (nLevelPrest 1 or 0x6c) builds two scratch grids. Two passes over the floor layers, wall layers and the cell grid: first DRLGROOMTILE_CountTilesFromGrid/CountWallTilesFromGrid (plus anim counts) to size the arrays, then AllocTileDataArrays, then InitRoomTiles to populate them. Allocates anim tiles if Animate set, fixes up the room's max wall/floor/roof tile counts, and builds the room coordinate list (BuildRoomCoordList if Logicals else AllocDrlgCoordList). Special-cases level 0x11 (Burial Grounds world points). Side effects: heavy server-pool allocation, fully populates pRoomEx tile/collision data. Server-side D2Common DRLG preset rooms.
-void __fastcall DRLGROOMEX_InitializePresetRoom(struct D2RoomExStrc * pRoomEx);
-int32_t __fastcall DRLGPRESET_SetPickedFileInDrlgMap(struct D2DrlgMapStrc * pDrlgMap, int32_t nPickedFile);
+// Initializes the tile data for a preset-area (LvlPrest) DRLG room. Allocates the room tile grid, reads Animate/FillBlanks/KillEdge flags from the LvlPrest txt row, and computes KillEdgeX/Y when the room sits on the map border. For Burial-Grounds-style presets (nLevelPrest 1 or 0x6c) builds two scratch grids. Two passes over the floor layers, wall layers and the cell grid: first CountTilesFromGrid/CountWallTilesFromGrid (plus anim counts) to size the arrays, then AllocTileDataArrays, then InitRoomTiles to populate them. Allocates anim tiles if Animate set, fixes up the room's max wall/floor/roof tile counts, and builds the room coordinate list (BuildRoomCoordList if Logicals else AllocDrlgCoordList). Special-cases level 0x11 (Burial Grounds world points). Side effects: heavy server-pool allocation, fully populates pRoomEx tile/collision data. Server-side D2Common DRLG preset rooms.
+void __fastcall InitPresetRoom(struct D2RoomExStrc * pRoomEx);
+int32_t __fastcall SetPickedFileInDrlgMap(struct D2DrlgMapStrc * pDrlgMap, int32_t nPickedFile);
 // Allocates and initializes D2DrlgMapStrc from LvlPrest. Chooses random map file selector (power-of-two fast path), sets size/offset from coord or LvlPrest defaults, links into level map list.
 // @sourcefile .\DRLG\Preset.cpp
-struct D2DrlgMapStrc * __fastcall DRLGPRESET_AllocDrlgMap(struct D2DrlgLevelStrc * pLevel, int32_t nLvlPrestId, struct D2DrlgCoordStrc * pDrlgCoord, struct D2SeedStrc * pSeed);
+struct D2DrlgMapStrc * __fastcall AllocDrlgMap(struct D2DrlgLevelStrc * pLevel, int32_t nLvlPrestId, struct D2DrlgCoordStrc * pDrlgCoord, struct D2SeedStrc * pSeed);
 int32_t __fastcall GetSizeX(int32_t nLvlPrestId);
 int32_t __fastcall GetSizeY(int32_t nLvlPrestId);
-struct D2DrlgGridStrc * __fastcall Unreferenced_00666ff0(struct D2RoomExStrc * pRoomEx);
-eD2GridCellFlags * __fastcall Unreferenced_00667000(struct D2RoomExStrc * pRoomEx);
-// DRLGPRESET_GetPickedFilePathFromRoomEx
+struct D2DrlgGridStrc * __fastcall GetPresetMazeGrid(struct D2RoomExStrc * pRoomEx);
+eD2GridCellFlags * __fastcall GetOrientationGridCellFlags(struct D2RoomExStrc * pRoomEx);
+// GetPickedFilePathFromRoomEx
 // Returns the file path string for the randomly selected preset map file.
 // Accesses pRoomEx->pRoomExDataPreset->pMap->pTxtLevelPrest->File[nRandomMapFileSelector].
 // Called by GetPickedLevelPrestFilePathFromRoomEx.
-char * __fastcall DRLGPRESET_GetPickedFilePathFromRoomEx(struct D2RoomExStrc * pRoomEx);
-// DRLGPRESET_GetDrlgFileSize
+char * __fastcall GetPickedFilePathFromRoomEx(struct D2RoomExStrc * pRoomEx);
+// GetDrlgFileSize
 // Reads the width and height from a DrlgFile structure (at offset 0x20->0x08).
 // Outputs values to optional pWidth and pHeight out parameters.
 // Appears to be an unreferenced/unused accessor function.
-void __fastcall DRLGPRESET_GetDrlgFileSize(struct D2RoomExStrc * pDrlgMap, int32_t * pnWidth, int32_t * pnHeight);
-// DRLG preset-area "POP" (preset-object population) updater. Given a RoomEx and an (nX,nY) world coordinate plus bOtherRoom flag: if the room is a preset (type 2), finds which POP bounds rectangle the point falls inside and notes its matched POP id. Then iterates the room's nearby preset RoomEx neighbors and, comparing POP tick deadlines, calls DRLGPRESET_UpdatePopTiles to refresh/expire POP tiles (a fresh GetTickCount+500 deadline for the matched POP, or the stored deadline otherwise). If any update occurred, does a second pass writing back the new deadlines (0 for non-matching POPs, the new deadline for the matched POP). No return. NOTE: pRoomExData POP sub-structure accessed via raw +0x40/+0x44/+0x4c/+0x50 offsets - shared struct lacks named fields here.
+void __fastcall GetDrlgFileSize(struct D2RoomExStrc * pDrlgMap, int32_t * pnWidth, int32_t * pnHeight);
+// DRLG preset-area "POP" (preset-object population) updater. Given a RoomEx and an (nX,nY) world coordinate plus bOtherRoom flag: if the room is a preset (type 2), finds which POP bounds rectangle the point falls inside and notes its matched POP id. Then iterates the room's nearby preset RoomEx neighbors and, comparing POP tick deadlines, calls sUpdatePopTiles to refresh/expire POP tiles (a fresh GetTickCount+500 deadline for the matched POP, or the stored deadline otherwise). If any update occurred, does a second pass writing back the new deadlines (0 for non-matching POPs, the new deadline for the matched POP). No return. NOTE: pRoomExData POP sub-structure accessed via raw +0x40/+0x44/+0x4c/+0x50 offsets - shared struct lacks named fields here.
 void __fastcall UpdatePops(struct D2RoomExStrc * pRoomEx, int32_t nX, int32_t nY, BOOL bOtherRoom);
-struct D2DrlgVertexStrc * __fastcall Unreferenced_00667420(struct D2DrlgLevelStrc * pLevel);
+struct D2DrlgVertexStrc * __fastcall GetPresetMapVertices(struct D2DrlgLevelStrc * pLevel);
 // @sourcefile .\DRLG\Preset.cpp
-void __fastcall DRLGLEVEL_InitializeWithPresetArea(struct D2DrlgLevelStrc * pLevel);
+void __fastcall InitWithPresetArea(struct D2DrlgLevelStrc * pLevel);
 // @sourcefile .\DRLG\Preset.cpp
-void __fastcall DRLGPRESET_FreePresetLevelData(struct D2DrlgLevelStrc * pLevel, BOOL bKeepData);
+void __fastcall FreePresetLevelData(struct D2DrlgLevelStrc * pLevel, BOOL bKeepData);
 // Allocates and copies a preset unit, applying (nX,nY) offset. If the preset has a path/object list, deep-copies it and offsets each point by (nX,nY).
 // @sourcefile .\DRLG\Preset.cpp
 struct D2PresetUnitStrc * __fastcall CopyPresetUnit(struct D2PoolManagerStrc * pMemory, struct D2PresetUnitStrc * pPresetUnit, int32_t nX, int32_t nY);
 // @sourcefile .\DRLG\Preset.cpp
-void __fastcall DRLGPRESETUNIT_FreeDrlgPresetUnit(struct D2PoolManagerStrc * pMemory, struct D2PresetUnitStrc * pPresetUnit);
+void __fastcall FreeDrlgPresetUnit(struct D2PoolManagerStrc * pMemory, struct D2PresetUnitStrc * pPresetUnit);
 // Copies preset units from the DS1 into the drlg map list, with RNG-gated inclusion for specific monster/object class ids. Converts room offset to world coords before copying and prepends each new unit to pDrlgMap->pPresetUnit.
-void __fastcall DRLGPRESET_AddPresetUnitToDrlgMap(struct D2PoolManagerStrc * pMemory, struct D2DrlgMapStrc * pDrlgMap, struct D2SeedStrc * pSeed);
+void __fastcall AddPresetUnitToDrlgMap(struct D2PoolManagerStrc * pMemory, struct D2DrlgMapStrc * pDrlgMap, struct D2SeedStrc * pSeed);
 // Ensures DS1/preset data is loaded and adds preset units. Then, based on LvlPrest id and room flags, creates monster/object presets and sets eRoomExFlags bit 0x2000000 to mark presets done.
-void __fastcall DRLGPRESET_CreateMonsterPresets(struct D2RoomExStrc * pRoomEx);
-// Builds preset-area RoomEx grid. Creates a temp grid from map size, runs DRLGPRESET_BuildPresetArea, then either:
+void __fastcall CreateMonsterPresets(struct D2RoomExStrc * pRoomEx);
+// Builds preset-area RoomEx grid. Creates a temp grid from map size, runs sBuildPresetArea, then either:
 // - Single-room: allocate one RoomEx covering the whole map with dt1 mask and room data.
 // - Multi-room: iterate in 8x8 chunks, compute grid flags and allocate preset RoomEx tiles.
 // Returns last allocated RoomEx (or NULL).
 struct D2RoomExStrc * __fastcall BuildArea(struct D2DrlgLevelStrc * pLevel, struct D2DrlgMapStrc * pDrlgMap, int32_t nFlags, BOOL bSingleRoom);
 // Preset level initialization: allocate DRLG map from LvlPrest, build area, set random map selector, run automap hooks for town/non-town levels, ensure adjacent levels initialized, and init all RoomEx for automap.
-void __fastcall DRLGPRESET_InitializeRoomEx(struct D2DrlgLevelStrc * pLevel);
+void __fastcall InitRoomEx(struct D2DrlgLevelStrc * pLevel);
 // @sourcefile .\DRLG\Preset.cpp
-void __fastcall DRLGPRESET_FreeDrlgFile(struct D2DrlgFileStrc * pDrlgFile);
-// Decrements the ref-count on the global DS1 file cache entry for *ppDrlgFile under a critical section. If the count drops below 1, unlinks the node from gpDrlgFileCache, frees the DS1 data via DRLGPRESET_FreeDrlgFile, frees the cache node, and nulls *ppDrlgFile. No-op if *ppDrlgFile is already null.
+void __fastcall FreeDrlgFile(struct D2DrlgFileStrc * pDrlgFile);
+// Decrements the ref-count on the global DS1 file cache entry for *ppDrlgFile under a critical section. If the count drops below 1, unlinks the node from gpDrlgFileCache, frees the DS1 data via FreeDrlgFile, frees the cache node, and nulls *ppDrlgFile. No-op if *ppDrlgFile is already null.
 // @sourcefile .\DRLG\Preset.cpp
-void __fastcall DRLGPRESET_ReleaseDrlgFile(struct D2DrlgFileStrc * * ppDrlgFile);
-// Walks the entire D2DrlgMapStrc linked list (pDrlgMap->pNext) and frees every allocation: grid (DRLGGRID_FreeGrid), vertices (DRLGVER_FreeVertices), DS1 file ref (DRLGPRESET_ReleaseDrlgFile), all preset units (including their path coordinate arrays), and the POPS placement arrays (pPopsIndex/SubIndex/Orientation/PosLocation). Finally frees each map node itself.
+void __fastcall ReleaseDrlgFile(struct D2DrlgFileStrc * * ppDrlgFile);
+// Walks the entire D2DrlgMapStrc linked list (pDrlgMap->pNext) and frees every allocation: grid (FreeGrid), vertices (FreeVertices), DS1 file ref (ReleaseDrlgFile), all preset units (including their path coordinate arrays), and the POPS placement arrays (pPopsIndex/SubIndex/Orientation/PosLocation). Finally frees each map node itself.
 // @sourcefile .\DRLG\Preset.cpp
-void __fastcall DRLGPRESET_FreeDrlgMapList(struct D2PoolManagerStrc * pMemory, struct D2DrlgMapStrc * pDrlgMap);
+void __fastcall FreeDrlgMapList(struct D2PoolManagerStrc * pMemory, struct D2DrlgMapStrc * pDrlgMap);
 // Searches for a matching preset type in the static preset type table. Compares the level ID, orientation bits, sub-type byte, and additional parameter against the table entries. Returns the matching index or -1 if not found. From Preset.cpp area.
-int32_t __stdcall DRLGPRESET_FindPresetTypeIndex(int32_t nLevelType, uint32_t nOrientationFlags, uint32_t nSubIndex);
-void StaticInit_CriticalSection_0096d610();
-void StaticFini_CriticalSection_0096d610();
+int32_t __stdcall FindPresetTypeIndex(int32_t nLevelType, uint32_t nOrientationFlags, uint32_t nSubIndex);
+void StaticInitDrlgFileCriticalSection();
+void StaticFiniDrlgFileCriticalSection();
 #endif // D2_MODULE_D2Common
 // 11 internal functions (defined in .cpp)
 

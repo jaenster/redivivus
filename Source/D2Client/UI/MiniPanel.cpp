@@ -436,7 +436,7 @@ void __stdcall INPUT_MiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    pPlayer = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pPlayer->pInventory);
+    pPlayer = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pPlayer->pInventory);
     if (pPlayer) {
       return;
     }
@@ -519,7 +519,7 @@ void __stdcall INPUT_MiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    pPlayer = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pPlayer->pInventory);
+    pPlayer = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pPlayer->pInventory);
     if (pPlayer) {
       return;
     }

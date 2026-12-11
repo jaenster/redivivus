@@ -19,10 +19,10 @@ static inline void ChangeGoldForPlayerInline(D2UnitStrc * pUnit, eD2UnitStat eUn
       return;
     }
 
-    int nCurrentGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, eUnitStat, 0);
+    int nCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, eUnitStat, 0);
     nCurrentGold += nGoldDifference;
     if (nCurrentGold < 0) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, eUnitStat, 0, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, eUnitStat, 0, 0);
       return;
     }
     if (pUnit->eUnitType == UNIT_PLAYER) {
@@ -32,7 +32,7 @@ static inline void ChangeGoldForPlayerInline(D2UnitStrc * pUnit, eD2UnitStat eUn
           {
             nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit);
             if (nCurrentGold > (int)nGoldLimit) {
-              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
+              D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
               return;
             }
 
@@ -42,7 +42,7 @@ static inline void ChangeGoldForPlayerInline(D2UnitStrc * pUnit, eD2UnitStat eUn
           {
             nGoldLimit = D2Common::Units::GetStashGoldLimit(pUnit);
             if (nCurrentGold > (int)nGoldLimit) {
-              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_goldbank, 0, 0);
+              D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_goldbank, 0, 0);
               return;
             }
 
@@ -51,7 +51,7 @@ static inline void ChangeGoldForPlayerInline(D2UnitStrc * pUnit, eD2UnitStat eUn
       }
     }
 
-    D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, eUnitStat, nGoldDifference, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, eUnitStat, nGoldDifference, 0);
 }
 
 }}} // namespace D2Game::UNIT::Party

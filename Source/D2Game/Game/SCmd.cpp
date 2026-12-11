@@ -395,7 +395,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x68_UNITCHANGE_MONSTERIDPATH(D2ClientStrc 
       }
     }
 
-    nVelocityPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+    nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
     nVelocityPct = min(max(nVelocityPct, -0x8000), 0x7fff); // steer-ok: windef.h min/max macros
 
     sPacket.wVelocityPct = (uint16_t)nVelocityPct;
@@ -438,7 +438,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x67_UNITCHANGE_MONSTERXYPATH(D2ClientStrc 
       }
     }
 
-    int nVelocityPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+    int nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
     nVelocityPct = min(max(nVelocityPct, -0x8000), 0x7fff); // steer-ok: windef.h min/max macros
 
     sPacket.wVelocityPct = (uint16_t)nVelocityPct;
@@ -471,7 +471,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x68_UNITCHANGE_MONSTERIDPATH_Ex(D2ClientSt
       sPacket.nPathType = PATHTYPE_KNOCKBACK_CLIENT;
     }
 
-    int nVelocityPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+    int nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
     nVelocityPct = min(max(nVelocityPct, -0x8000), 0x7fff);
 
     sPacket.wVelocityPct = (uint16_t)nVelocityPct;
@@ -515,7 +515,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x67_UNITCHANGE_MONSTERXYPATH_Ex(D2ClientSt
       }
     }
 
-    int nVelocityPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+    int nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
     nVelocityPct = min(max(nVelocityPct, -0x8000), 0x7fff); // steer-ok: windef.h min/max macros
 
     byPacketBuf.wVelocityPct = (uint16_t)nVelocityPct;
@@ -960,7 +960,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(D2ClientStrc * pClient
     packet.nBaseAmount = nNewQuantity;
     D2UnitStrc* pUnit;
     pUnit = UNIT::SUnit::FindUnitFromTable(Clients::CLIENT_GetGame(pClient), (eD2UnitType)eUnitType, nUnitGUID);
-    packet.bBody = pUnit && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody);
+    packet.bBody = pUnit && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_playerbody);
     SCMD_QueuePacketForClient(pClient, &packet.packetId, 0xc);
 }
 
@@ -1143,7 +1143,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x5B_PlayerJoin(D2ClientStrc * pClient, D2U
     }
 
     packet.nCharType = nClassId;
-    packet.nPlayerLevel = (short int)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    packet.nPlayerLevel = (short int)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     packet.nPartyId = UNIT::SUnit::GetPartyId(pUnit);
     packet.nUnused = 0;
     packet.bInParty = 0;
@@ -1353,7 +1353,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo(D2
       tPacket7F.nUnitLife = 0xffff;
     }
 
-    tPacket7F.nAreaID = (short int)D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit));
+    tPacket7F.nAreaID = (short int)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit));
     if (SCMD_DispatchUnitPartyData(Clients::CLIENTS_GetControlUnit(pClient, 0), pUnit, nLifePercentage, (uint16_t)tPacket7F.nAreaID)) {
       SCMD_QueuePacketForClient(pClient, (uint8_t*)&tPacket7F, sizeof(tPacket7F));
     }
@@ -1404,8 +1404,8 @@ void __fastcall NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX(D2ClientStrc * pClient, D2U
 
     sPacket.nOwnerGUID = nOwnerGUID;
 
-    eD2ItemFlag eSavedItemFlag = D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pItem);
-    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, eItemFlag, 1);
+    eD2ItemFlag eSavedItemFlag = D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pItem);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, eItemFlag, 1);
     int32_t nSerializedLen = D2Common::ITEMS::Items::SerializeItem(pItem, sPacket.aBitStream, 0xf4, nullptr, 0, bSerializeFull);
     uint32_t nTotalPacketLen = nSerializedLen + 0xd;
     if (nTotalPacketLen > 0xfc) {
@@ -1413,8 +1413,8 @@ void __fastcall NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX(D2ClientStrc * pClient, D2U
       exit(-1);
     }
 
-    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD, 0);
-    D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, eSavedItemFlag, 1);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD, 0);
+    D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, eSavedItemFlag, 1);
     sPacket.nPacketSize = (uint8_t)nTotalPacketLen;
     SCMD_QueuePacketForClient(pClient, &sPacket.nPacketId, (uint8_t)nTotalPacketLen);
     Send0x9DAllSocketedItems(pClient, pItem, eItemFlag);
@@ -1430,10 +1430,10 @@ void __fastcall Send0x9DRemoveItemFromContainer(D2ClientStrc * pClient, D2UnitSt
       exit(-1);
     }
 
-    eInventoryPage ePage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem);
-    D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, D2Common::ITEMS::Items::ITEM_GetItemData_ePreviousPage(pItem));
+    eInventoryPage ePage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
+    D2Common::ITEMS::Items::SetItemDataPage(pItem, D2Common::ITEMS::Items::GetItemDataPreviousPage(pItem));
     NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX(pClient, pUnit, pItem, 5, eItemFlag, 0);
-    D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, ePage);
+    D2Common::ITEMS::Items::SetItemDataPage(pItem, ePage);
 }
 
 // 1.14d mac: 001b2bc3
@@ -1691,12 +1691,12 @@ void __fastcall NET_D2GS_SERVER_Send_0x4C_UnitCastSkill_Target_0x4D_UnitCastSkil
       return;
     }
 
-    D2RoomStrc* pClientRoom = D2Common::Units::UNITS_GetRoom(Clients::CLIENTS_GetControlUnit(pClient, 0));
+    D2RoomStrc* pClientRoom = D2Common::Units::UnitGetRoom(Clients::CLIENTS_GetControlUnit(pClient, 0));
     if (pClientRoom) {
       D2RoomStrc** pRoomList;
       int nRoomCount;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pClientRoom, &pRoomList, &nRoomCount);
-      D2RoomStrc* pTargetRoom = D2Common::Units::UNITS_GetRoom(pTarget);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pClientRoom, &pRoomList, &nRoomCount);
+      D2RoomStrc* pTargetRoom = D2Common::Units::UnitGetRoom(pTarget);
       for (int i = 0; i < nRoomCount; ++i) {
         if (pTargetRoom == pRoomList[i]) {
           D2GSPacketSrv0x4C packet0x4C;
@@ -1927,7 +1927,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x75_UPDATEROSTER(D2UnitStrc * pUnit, D2Uni
     }
 
     aPacket.dwUnitGUID = nGUID;
-    aPacket.nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTargetUnit, UNITSTAT_level, 0);
+    aPacket.nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTargetUnit, UNITSTAT_level, 0);
     aPacket.nPartyId = UNIT::SUnit::GetPartyId(pTargetUnit);
     aPacket.wFlags = UNIT::PlayerList::PLAYERLIST_GetFlags(pUnit, pTargetUnit);
     aPacket.wIsPartied = UNIT::PlayerList::PLAYERLIST_IsPartied(pUnit, pTargetUnit);
@@ -2518,7 +2518,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x19_STATCHANGE_CONTROL_GOLD_BYTE_DELTA(D2C
 }
 
 // @wasnamed Send0x9DItemInSocket - one name on two different functions.
-// @evidence Loops INVENTORY_GetFirstItem/GetNextItem plus GetCarriedItem, sets
+// @evidence Loops GetFirstItem/GetNextItem plus GetCarriedItem, sets
 // server flag 8 and sends one 0x9D per item. 0053d330 sends exactly one.
 // 1.14d mac: 001b268c
 BOOL __fastcall Send0x9DAllSocketedItems(D2ClientStrc * pClient, D2UnitStrc * pUnit, uint32_t eItemFlags) {
@@ -2527,14 +2527,14 @@ BOOL __fastcall Send0x9DAllSocketedItems(D2ClientStrc * pClient, D2UnitStrc * pU
     bool bIsRemoved;
     D2UnitStrc* pSocketedItem;
     uint32_t nRemovedFlag;
-    _bHasInv = D2Common::ITEMS::Items::ITEM_GetItemsTxt_bHasInv(pUnit);
+    _bHasInv = D2Common::ITEMS::Items::GetItemsTxtHasInv(pUnit);
     if (_bHasInv) {
       D2UnitStrc* pSocketItem;
-      nRemovedFlag = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(eItemFlags, ITEMFLAG_REMOVED);
+      nRemovedFlag = D2Common::ITEMS::Items::CheckFlag(eItemFlags, ITEMFLAG_REMOVED);
       if (!nRemovedFlag && pUnit->pInventory) {
-        for (pSocketItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory); pSocketItem; pSocketItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pSocketItem)) {
+        for (pSocketItem = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); pSocketItem; pSocketItem = D2Common::INVENTORY::Inventory::GetNextItem(pSocketItem)) {
           pSocketedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pSocketItem);
-          D2Common::ITEMS::Items::ITEM_SetServerSideFlag(&eItemFlags, 8, 1);
+          D2Common::ITEMS::Items::SetServerSideFlag(&eItemFlags, 8, 1);
           NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX(pClient, pUnit, pSocketedItem, 0x13, eItemFlags, 0);
         }
 
@@ -2567,8 +2567,8 @@ void __fastcall NET_D2GS_SERVER_Send_0x9C_ITEMEX(D2ClientStrc * pClient, D2UnitS
 
       sPacket.nItemGUID = nItemGUIDValue;
       sPacket.nCategory = D2Common::Units::GetItemComponent(pPlayerUnit_lcl, pUnit);
-      eSavedItemFlags = D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag(pUnit);
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, eItemFlag, 1);
+      eSavedItemFlags = D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pUnit);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, eItemFlag, 1);
       memset(sPacket.aBitStream, 0, sizeof(sPacket.aBitStream));
       nLine = D2Common::ITEMS::Items::SerializeItem(pUnit, (uint8_t*)sPacket.aBitStream, 0xf4, nullptr, 0, bIsCrude);
       const uint32_t nPacketLength = nLine + 8U;
@@ -2578,8 +2578,8 @@ void __fastcall NET_D2GS_SERVER_Send_0x9C_ITEMEX(D2ClientStrc * pClient, D2UnitS
       }
 
       sPacket.nFullPacketSize = (uint8_t)nPacketLength;
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD, 0);
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, eSavedItemFlags, 1);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD, 0);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, eSavedItemFlags, 1);
       SCMD_QueuePacketForClient(pClient, &sPacket.nPacketId, (uint32_t)sPacket.nFullPacketSize);
       Send0x9DAllSocketedItems(pClient, pUnit, eItemFlag);
       return;
@@ -2704,7 +2704,7 @@ void __fastcall Send0x9CItemHandleInShop(D2ClientStrc * pClient, D2UnitStrc * pP
       case '8':
         {
           nUnidentifiedFlag = 0;
-          iVar1 = D2Common::ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pUnit);
+          iVar1 = D2Common::ITEMS::Items::CheckItemDataItemQualityIsMagicOrBetter(pUnit);
           if (iVar1) {
             bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x9c2, ".\\GAME\\SCmd.cpp");
             if (!bIsIdentified) {
@@ -2717,10 +2717,10 @@ void __fastcall Send0x9CItemHandleInShop(D2ClientStrc * pClient, D2UnitStrc * pP
         }
       case '9':
         {
-          eCurrentPage = D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pUnit);
-          D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pUnit, D2Common::ITEMS::Items::ITEM_GetItemData_ePreviousPage(pUnit));
+          eCurrentPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pUnit);
+          D2Common::ITEMS::Items::SetItemDataPage(pUnit, D2Common::ITEMS::Items::GetItemDataPreviousPage(pUnit));
           NET_D2GS_SERVER_Send_0x9C_ITEMEX(pClient, pUnit, '\f', ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD), 0);
-          D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pUnit, eCurrentPage);
+          D2Common::ITEMS::Items::SetItemDataPage(pUnit, eCurrentPage);
           return;
         }
     }

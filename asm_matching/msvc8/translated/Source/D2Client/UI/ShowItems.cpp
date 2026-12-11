@@ -221,7 +221,7 @@ void __stdcall DRAW_AltItems() {
       return;
     }
 
-    D2RoomStrc* pPlayerRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit);
+    D2RoomStrc* pPlayerRoom = D2Common::Units::UnitGetRoom(pPlayerUnit);
     if (!pPlayerRoom) {
       return;
     }
@@ -231,7 +231,7 @@ void __stdcall DRAW_AltItems() {
     const int nMouseY = Cursor::GetMouseY();
     D2RoomStrc** pRoomList;
     uint32_t nRoomCount;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pPlayerRoom, &pRoomList, (int*)&nRoomCount);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pPlayerRoom, &pRoomList, (int*)&nRoomCount);
     const uint8_t bColorKey = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0x40, 0x80);
     gItemDrawFlags = 0;
     BOOL bFoundMatch = FALSE;
@@ -353,14 +353,14 @@ void __stdcall DRAW_AltItems() {
               nColorIdx = 2;
               break;
             default:
-              if ((D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_SOCKETED, 0x106, ".\\UI\\showitems.cpp") && D2Common::ITEMS::Items::ITEM_GetItemsTxt_bHasInv(pItem) && D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pItem) > 0) || D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_ETHEREAL, 0x10c, ".\\UI\\showitems.cpp")) {
+              if ((D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_SOCKETED, 0x106, ".\\UI\\showitems.cpp") && D2Common::ITEMS::Items::GetItemsTxtHasInv(pItem) && D2Common::ITEMS::Items::GetMaxSockCount(pItem) > 0) || D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_ETHEREAL, 0x10c, ".\\UI\\showitems.cpp")) {
                 nColorIdx = 5;
               }
               break;
           }
 
           const int nClassId = UnitGetClass(pItem);
-          D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
+          D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nClassId);
           if (pItemTxt->bQuest && pItemTxt->dwCode != 0x2067656c) {
             nColorIdx = 4;
           }

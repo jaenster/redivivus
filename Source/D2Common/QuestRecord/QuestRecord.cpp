@@ -126,7 +126,7 @@ void __stdcall CopyQuestBitBuffer(D2BitBufferStrc * pBitBuffer, uint8_t * pOutpu
     memcpy(pOutputBuffer, pBitBuffer->pBuffer, 0x60);
 }
 
-D2PropertiesTxt * __fastcall Unreferenced_0065c5a0(int32_t nPropertyIndex) {
+D2PropertiesTxt * __fastcall GetPropertiesTxtLine(int32_t nPropertyIndex) {
     if (nPropertyIndex >= 0 && nPropertyIndex < ITEMS::Items::sgptDataTable->nTxtPropertiesSize) {
       return ITEMS::Items::sgptDataTable->pTxtProperties + nPropertyIndex;
     }

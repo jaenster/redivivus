@@ -367,7 +367,7 @@
         "GetPlayerData",
         "GetQuestState",
         "QUEST_DebugPrint",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "QUEST_SetStateFlag",
         "QUEST_SetStateAndBroadcast",
         "SetQuestState",

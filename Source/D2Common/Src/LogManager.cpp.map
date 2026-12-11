@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Src/LogManager.cpp",
   "functions": [
     {
-      "name": "LOGGING_EnableLogFile",
+      "name": "LoggingEnableLogFile",
       "address": "00624b50",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Common::Src::LogManager",
       "calledFunctions": [
-        "LOGGING_EnableLogFile",
-        "LOGGING_OpenLogFile",
+        "LoggingEnableLogFile",
+        "OpenLogFile",
         "fclose"
       ],
       "dh": "246259a9",

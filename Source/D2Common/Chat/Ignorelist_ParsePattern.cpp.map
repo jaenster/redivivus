@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Chat/Ignorelist_ParsePattern.cpp",
   "functions": [
     {
-      "name": "IGNORELIST_ParsePattern",
+      "name": "ParsePattern",
       "address": "0060dff0",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Common::Chat::Ignorelist",
       "calledFunctions": [
-        "IGNORELIST_ParsePattern",
+        "ParsePattern",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
-        "IGNORELIST_ExtractSuffix",
-        "IGNORELIST_ExtractPrefix",
+        "ExtractSuffix",
+        "ExtractPrefix",
         "SStrCopy",
         "__security_check_cookie"
       ],

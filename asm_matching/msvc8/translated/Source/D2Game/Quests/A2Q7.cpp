@@ -126,7 +126,7 @@ BOOL __fastcall Q14_GetTyraelSpawnCoords(::SGAMEDATA * pGame, POINT * pPoint, D2
       }
 
       GAME::Server::SetSomeRoomFlags(pGame, pSpawnRoom);
-      pSpawnRoom = D2Common::Collision::GetFreeCoordinates_WithIncrementValue(pSpawnRoom, pPoint, 3, 0xbe11, 7);
+      pSpawnRoom = D2Common::Collision::GetFreeCoordinatesWithIncrementValue(pSpawnRoom, pPoint, 3, 0xbe11, 7);
       if (pSpawnRoom) {
         pPoint->x = nSpawnX;
         pPoint->y = nSpawnY;
@@ -224,12 +224,12 @@ RollPostRadament:
 
       D2QuestDataStrc* pRadamentsQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_RadamentsLair);
       if (pRadamentsQuestData && !pRadamentsQuestData->bIsNotIntroduction) {
-        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x179, D2Common::Seed::UNIT_GetModuloFromSeed(&pQuestArgs->pPlayer->sSeed, 3) + 2);
+        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x179, D2Common::Seed::UnitGetModuloFromSeed(&pQuestArgs->pPlayer->sSeed, 3) + 2);
         return;
       }
 
       if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_Act2Guard4Gossip, QUESTSTATE_JustCompleted)) {
-        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x179, D2Common::Seed::UNIT_GetModuloFromSeed(&pQuestArgs->pPlayer->sSeed, 2));
+        AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x179, D2Common::Seed::UnitGetModuloFromSeed(&pQuestArgs->pPlayer->sSeed, 2));
         return;
       }
     }

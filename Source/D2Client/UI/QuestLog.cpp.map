@@ -156,8 +156,8 @@
       "calledFunctions": [
         "QUESTLOG_SetActiveActFromPlayerRoom",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "QUESTLOG_SetActiveAct"
       ],

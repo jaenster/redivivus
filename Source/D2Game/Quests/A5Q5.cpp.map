@@ -17,7 +17,7 @@
         "Q35_ResetAncientsStatues",
         "FindUnitFromTable",
         "ChangeAnimMode",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "SetEvent"
       ],
       "usedTypes": [
@@ -122,13 +122,13 @@
       "calledFunctions": [
         "Q35_KillAndRemoveAncient",
         "FindUnitFromTable",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "SetUninterruptableState",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "MONMODE_InitModeChange",
         "MONSTERAI_ExecuteLifecycleTransition",
         "AllocDrlgDelete",
-        "RemoveCollision_Vector",
+        "RemoveCollisionVector",
         "RemoveUnitFromRoom"
       ],
       "usedTypes": [
@@ -164,10 +164,10 @@
       "calledFunctions": [
         "Q35_PrepareAncientsForBattle",
         "FindUnitFromTable",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "ToggleHasPortalFlagRoom",
         "ChangeAnimMode",
-        "RemoveCollision_Vector",
+        "RemoveCollisionVector",
         "SetEvent"
       ],
       "usedTypes": [
@@ -278,7 +278,7 @@
         "Q35_UpdateQuestStep",
         "GetPlayerData",
         "GetQuestState",
-        "SERVER_GetUnitStat",
+        "GetUnitStat",
         "GetQuestDataByQuestNoInternal",
         "SetQuestState"
       ],
@@ -402,11 +402,11 @@
       "calledFunctions": [
         "RewardExperienceFromAncients",
         "QUEST_SendQuestInfoToUnit",
-        "TXT_Experience_GetMaxLevel",
-        "STATSEX_GetCurrentStat",
-        "TXT_Experience_GetLineLevel",
-        "SERVER_GetUnitStat",
-        "STATLIST_SetUnitStat",
+        "ExperienceGetMaxLevel",
+        "StatsGetCurrentStat",
+        "ExperienceGetLineLevel",
+        "GetUnitStat",
+        "SetUnitStat",
         "PLAYERSTATS_LevelUp"
       ],
       "usedTypes": [
@@ -441,9 +441,9 @@
         "Q35_SetCompleteForPartyMember",
         "GetPlayerData",
         "GetQuestState",
-        "SERVER_GetUnitStat",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "GetUnitStat",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState",
         "RewardExperienceFromAncients"
@@ -555,13 +555,13 @@
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
         "Q35_OnAncientsDefeated",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SERVER_GetUnitStat",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "GetUnitStat",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
@@ -657,12 +657,12 @@
         "NotifyPlayersAboutEvent",
         "GetQuestBitBuffer",
         "GetQuestState",
-        "SERVER_GetUnitStat",
+        "GetUnitStat",
         "SetQuestState",
         "RewardExperienceFromAncients",
         "IteratePlayerOrMonsterUnits",
         "QUEST_SetStateFlag",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "CreateUnit",
@@ -882,8 +882,8 @@
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
         "Q35_OnPlayerDeath",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetQuestDataByQuestNoInternal",
         "Q35_ResetAncientsArena"
       ],
@@ -918,8 +918,8 @@
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
         "QUEST_OnPlayerLeaveArreatSummit",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -1409,8 +1409,8 @@
         "Q35_BootPlayerFromSummit",
         "GetPlayerUniqueId",
         "FindUnitFromTable",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "PLAYER_DestroyPortalPair"
       ],
       "usedTypes": [
@@ -1509,9 +1509,9 @@
         "GetPlayerData",
         "GetQuestState",
         "SetupUpdateEvent_AttachEventSound",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "ChangeAnimMode",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "ToggleHasPortalFlagRoom",
         "SetEvent",
         "TakeStairs"
@@ -1548,8 +1548,8 @@
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
         "Q35_CountLivingPlayersOnSummit",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -1586,8 +1586,8 @@
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
         "Q35_OnPlayerLeavesSummit",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetQuestDataByQuestNoInternal",
         "IteratePlayerOrMonsterUnits",
         "Q35_ResetAncientsArena"

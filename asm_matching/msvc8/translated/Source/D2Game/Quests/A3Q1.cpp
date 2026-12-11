@@ -123,7 +123,7 @@ void __fastcall Objects_InitFn50_HratliEnd(D2ObjectInitFnArg * pInitArg) {
     }
 
     ppMonsterMapAi = Ai::AiGeneral::GetMonsterMapAi(pMonster);
-    D2Common::Drlg::Preset::DRLGPRESET_TransferMapAI(&pA1Q3Data->pDrlgMap, ppMonsterMapAi);
+    D2Common::Drlg::Preset::TransferMapAI(&pA1Q3Data->pDrlgMap, ppMonsterMapAi);
     pA1Q3Data->bDrlgMapTaken = true;
 }
 
@@ -146,7 +146,7 @@ void __fastcall Q17_SetupHratliMapAi(void * pThis, int, D2MapAIStrc * pMapAI) {
     }
 
     D2MapAIStrc** ppDstMapAI = Ai::AiGeneral::GetMonsterMapAi(pMonster);
-    D2Common::Drlg::Preset::DRLGPRESET_TransferMapAI(&pA3Q0Data->pDrlgMap, ppDstMapAI);
+    D2Common::Drlg::Preset::TransferMapAI(&pA3Q0Data->pDrlgMap, ppDstMapAI);
     pA3Q0Data->bDrlgMapTaken = true;
 }
 
@@ -311,7 +311,7 @@ BOOL __fastcall CompleteQuestStates(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
     BOOL bQuestState;
     eD2LevelId eLevel;
     D2BitBufferStrc* pBitBuffer;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       eAct ePlayerAct;
       pPlayerData = D2Common::Units::GetPlayerData(pUnit);
@@ -328,7 +328,7 @@ BOOL __fastcall CompleteQuestStates(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
         return 0;
       }
 
-      eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       ePlayerAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
       if (ePlayerAct == ACT_III) {
         /* SetQuestState(LamEsensTome, state 0xd=JustCompleted) — mark fresh-this-game
@@ -353,7 +353,7 @@ BOOL __fastcall RewardStatPoints(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void *
     D2BitBufferStrc* pBitBuffer = pDVar1->pQuestRecord[pGame->nDifficulty];
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_RewardAwaits);
     if (BVar2 == 1) {
-      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_statpts, 5, 0);
+      D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_statpts, 5, 0);
       SendQuestState(pUnit, 0xf);
       /* UnsetQuestState(LamEsensTome, state 1=RewardAwaits) — consume the reward so
                          +5 stats granted once */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_RewardAwaits);
@@ -765,8 +765,8 @@ bool __fastcall Q18_StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUni
         }
       } else {
         *pbyStatusCode = 12;
-        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-        if (pRoom && D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom)) == ACT_III && pLamEsenData->nPlayersInArea) {
+        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+        if (pRoom && D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom)) == ACT_III && pLamEsenData->nPlayersInArea) {
           *pbyStatusCode = 1;
         }
       }

@@ -51,7 +51,7 @@
       "calledFunctions": [
         "Skills_CltStFunc_SetParam1Zero",
         "GetCurrentSkill",
-        "SKILL_SetParam1"
+        "SetParam1"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -93,12 +93,12 @@
         "GetConfirmedTargetUnit",
         "SKILL_FindClosestTargetWithStats",
         "SKILL_FindClosestTarget",
-        "SKILL_SetParam1",
-        "SKILL_SetParam2",
-        "SKILL_SetParam3",
+        "SetParam1",
+        "SetParam2",
+        "SetParam3",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "PATH_SetDirectionToTarget"
+        "SetDirectionToTarget"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -139,14 +139,14 @@
         "GetMeleeRangePlusFour",
         "GetConfirmedTargetUnit",
         "SKILL_FindClosestTargetWithStats",
-        "SKILL_SetParam1",
+        "SetParam1",
         "SKILL_FindClosestTarget",
         "D2GetSkillCalc",
         "GetYPos",
         "GetXPos",
-        "PATH_SetDirectionToTarget",
-        "SKILL_SetParam2",
-        "SKILL_SetParam3"
+        "SetDirectionToTarget",
+        "SetParam2",
+        "SetParam3"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -189,13 +189,13 @@
         "GetMeleeRangePlusFour",
         "GetConfirmedTargetUnit",
         "SKILL_FindClosestTargetWithStats",
-        "SKILL_SetParam1",
+        "SetParam1",
         "D2GetSkillCalc",
         "GetYPos",
         "GetXPos",
-        "PATH_SetDirectionToTarget",
-        "SKILL_SetParam2",
-        "SKILL_SetParam3"
+        "SetDirectionToTarget",
+        "SetParam2",
+        "SetParam3"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -406,10 +406,10 @@
       "calledFunctions": [
         "Skills_CltDoFunc_Ama_Strafe",
         "GetCurrentSkill",
-        "SKILL_GetParam1",
+        "GetParam1",
         "D2GetSkillCalc",
-        "SKILL_GetParam3",
-        "SKILL_GetParam2",
+        "GetParam3",
+        "GetParam2",
         "UNITS_FindClientSideUnit",
         "SKILL_FindClosestTargetWithStats",
         "SetTargetUnitForDynamicUnit",
@@ -419,10 +419,10 @@
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "MakeMissile",
-        "SKILL_SetParam1",
-        "PATH_SetDirectionToTarget",
-        "SKILL_SetParam2",
-        "SKILL_SetParam3",
+        "SetParam1",
+        "SetDirectionToTarget",
+        "SetParam2",
+        "SetParam3",
         "GetTxtSkillParam5",
         "SKILLS_ApplyDamageReduction"
       ],
@@ -466,19 +466,19 @@
       "calledFunctions": [
         "Skills_CltDoFunc_Ama_Fend",
         "GetCurrentSkill",
-        "SKILL_GetParam3",
-        "SKILL_GetParam2",
+        "GetParam3",
+        "GetParam2",
         "UNITS_FindClientSideUnit",
         "GetMeleeRangePlusFour",
         "IsInMeleeRange",
         "SKILL_FindClosestTargetWithStats",
-        "SKILL_GetParam1",
-        "SKILL_SetParam1",
+        "GetParam1",
+        "SetParam1",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "PATH_SetDirectionToTarget",
-        "SKILL_SetParam2",
-        "SKILL_SetParam3",
+        "SetDirectionToTarget",
+        "SetParam2",
+        "SetParam3",
         "GetSkillId",
         "GetSkilParam1",
         "SKILLS_ApplyDamageReduction",

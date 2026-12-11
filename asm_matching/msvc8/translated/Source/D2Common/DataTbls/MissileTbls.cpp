@@ -22,7 +22,7 @@ typedef int (__fastcall *CalcGetKeyWordToNumber_t)(char * szKey);
 
 namespace D2Common { namespace DATATBLS { namespace MissileTbls {
 
-static inline void MISSILETBLS_PadCodeTo4Chars(char * szText1, char * szText2) {
+static inline void sPadCodeTo4Chars(char * szText1, char * szText2) {
     char cLastChar;
     if (*szText1 == '\0') {
       cLastChar = ' ';
@@ -84,7 +84,7 @@ int32_t __fastcall MapMissilesTxtKeywordToNumber(char * szKey) {
 
 // Validates and resolves a calc-code string (szText) for a missile table column. For nCalcType==1: looks up the code in the skills link table (nLinkType==3) or missiles link table (nLinkType==4); sets *pdwParam=1 on a successful lookup, 0 on fallback via GetClassIdFromName on the misc-calc link. For other nCalcType values: packs the up-to-4-char string into a uint32 and calls GetClassIdFromName on the miss-calc link, always setting *pdwParam=0.
 // 1.14d mac: 00146770
-int __fastcall MISSILETBLS_ValidateCalcCode(char * szText, int * pOutHasResolvedToConstant, int nAST, int nKeywordNumber) {
+int __fastcall CheckCalcCode(char * szText, int * pOutHasResolvedToConstant, int nAST, int nKeywordNumber) {
     char szCode[4];
     if (nAST == 1) {
       if (nKeywordNumber == 3) {
@@ -95,7 +95,7 @@ int __fastcall MISSILETBLS_ValidateCalcCode(char * szText, int * pOutHasResolved
             return nLinkIdx;
           }
 
-          MISSILETBLS_PadCodeTo4Chars(szText, szCode);
+          sPadCodeTo4Chars(szText, szCode);
           int nCalcId = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTable.pTxtSkillCalcLink, *(int*)szCode, 1);
           *pOutHasResolvedToConstant = 0;
           return nCalcId;
@@ -109,14 +109,14 @@ int __fastcall MISSILETBLS_ValidateCalcCode(char * szText, int * pOutHasResolved
           }
         }
 
-        MISSILETBLS_PadCodeTo4Chars(szText, szCode);
+        sPadCodeTo4Chars(szText, szCode);
         int nCalcId = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTable.pTxtMissCalcLink, *(int*)szCode, 1);
         *pOutHasResolvedToConstant = 0;
         return nCalcId;
       }
     }
 
-    MISSILETBLS_PadCodeTo4Chars(szText, szCode);
+    sPadCodeTo4Chars(szText, szCode);
     int nCalcId = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTable.pTxtMissCalcLink, *(int*)szCode, 1);
     *pOutHasResolvedToConstant = 0;
     return nCalcId;
@@ -135,19 +135,19 @@ void __fastcall MissileCalcLinker(char * pSrc, void * pRecord, int32_t nOffset, 
       return;
     }
 
-    nCalcCodeSize = Fog::Skills::ParseCalcExpression(pSrc, byCalcBuf, 0x400, (CalcGetKeyWordToNumber_t)MapMissilesTxtKeywordToNumber, nullptr, MISSILETBLS_ValidateCalcCode);
+    nCalcCodeSize = Fog::Skills::ParseCalcExpression(pSrc, byCalcBuf, 0x400, (CalcGetKeyWordToNumber_t)MapMissilesTxtKeywordToNumber, nullptr, CheckCalcCode);
     if ((int)nCalcCodeSize <= 0) {
       *(uint32_t*)(nOffset + (char*)pRecord) = -1;
       return;
     }
 
-    nParsedLen = DataTbls::DATATBLS_AppendDataToBuffer(&MonsterTbls::sgtDataTable.pMissCode, &MonsterTbls::sgtDataTable.nMissCodeSize, &MonsterTbls::sgtDataTable.nMissCodeCapacity, byCalcBuf, nCalcCodeSize);
+    nParsedLen = DataTbls::AppendDataToBuffer(&MonsterTbls::sgtDataTable.pMissCode, &MonsterTbls::sgtDataTable.nMissCodeSize, &MonsterTbls::sgtDataTable.nMissCodeCapacity, byCalcBuf, nCalcCodeSize);
     *(int32_t*)(nOffset + (char*)pRecord) = nParsedLen;
     return;
 }
 
 // Validates a single field of a D2MissilesTxt row (indexed by nMissileIdx) against [nMinVal, nMaxVal] and clamps it in-place if out of range. Reads the field via eFieldType (0=signed byte, 1=unsigned byte, 2=signed short, 3=unsigned short, 4=uint32) at nFieldOffset into the Missile sub-struct. On violation, walks pFieldDescArray to find the matching descriptor, then writes back the clamped value at the same offset and width.
-static __inline int __stdcall MISSILETBLS_ValidateAndClampField(uint32_t eFieldType, int nMinVal, int nMaxVal, int32_t nFieldOffset, D2BinFieldInputStrc * pFieldDescArray, int32_t nMissileIdx) {
+static __inline int __stdcall sCheckAndClampField(uint32_t eFieldType, int nMinVal, int nMaxVal, int32_t nFieldOffset, D2BinFieldInputStrc * pFieldDescArray, int32_t nMissileIdx) {
     D2MissilesTxt* pMissileTxt = nMissileIdx < 0 || nMissileIdx >= ITEMS::Items::sgptDataTable->nTxtMissilesSize ? 0 : ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileIdx;
     int nValue = 0;
     switch (eFieldType) {
@@ -198,10 +198,10 @@ static __inline int __stdcall MISSILETBLS_ValidateAndClampField(uint32_t eFieldT
 // codegen-chosen: one unused declaration sets VC8's symbol phase for the field table's register constants
 extern int gnMissileTblsSymbolPhase0;
 
-// Builds the 147-column field-descriptor table for Missiles.txt (boolean bit-flags packed at offset 4, client/server Do/Hit/Dmg function-pointer columns, param/calc columns wired through MissileCalcLinker, sub-missile and overlay name links, damage/elemental-damage-by-level rows, velocity/accel, graphics, and collision columns) and compiles it into sgtDataTable.pTxtMissiles via CompileTxt (row stride 0x1a4). Post-compile: clamps each row's CollideType into 0..8. Finally serializes the compiled missile code table to a bin file via TXT_SaveTableToBinFile ("misscode"). __fastcall, pMemory = data-table pool. Called once at data-table load.
+// Builds the 147-column field-descriptor table for Missiles.txt (boolean bit-flags packed at offset 4, client/server Do/Hit/Dmg function-pointer columns, param/calc columns wired through MissileCalcLinker, sub-missile and overlay name links, damage/elemental-damage-by-level rows, velocity/accel, graphics, and collision columns) and compiles it into sgtDataTable.pTxtMissiles via CompileTxt (row stride 0x1a4). Post-compile: clamps each row's CollideType into 0..8. Finally serializes the compiled missile code table to a bin file via SaveTableToBinFile ("misscode"). __fastcall, pMemory = data-table pool. Called once at data-table load.
 // @sourcefile .\DATATBLS\MissileTbls.cpp
 // 1.14d mac: 001469f9
-void __fastcall TXT_AllocTxt_missiles(D2PoolManagerStrc * pMemory) {
+void __fastcall AllocTxtMissiles(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc missiles[147] = {
       {"Missile", FIELDTYPE_NAME_I_WORD, 0, 0, &MonsterTbls::sgtDataTable.pTxtMissilesLink},
       {"LastCollide", FIELDTYPE_BIT, 0, 4, 0},
@@ -354,15 +354,15 @@ void __fastcall TXT_AllocTxt_missiles(D2PoolManagerStrc * pMemory) {
     MonsterTbls::sgtDataTable.pTxtMissilesLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\MissileTbls.cpp", 0x189);
     MonsterTbls::sgtDataTable.pTxtMissiles = (D2MissilesTxt*)DataTbls::CompileTxt(pMemory, "missiles", missiles, &MonsterTbls::sgtDataTable.nTxtMissilesSize, 0x1a4);
     for (int nMissileIdx = 0; nMissileIdx < MonsterTbls::sgtDataTable.nTxtMissilesSize; nMissileIdx++) {
-      MISSILETBLS_ValidateAndClampField(1, 0, 8, 0x183, missiles, nMissileIdx);
+      sCheckAndClampField(1, 0, 8, 0x183, missiles, nMissileIdx);
     }
 
-    DataTbls::TXT_SaveTableToBinFile(pMemory, "misscode", (D2ArchiveStrc**)&MonsterTbls::sgtDataTable.pMissCode, &MonsterTbls::sgtDataTable.nMissCodeSize, &MonsterTbls::sgtDataTable.nMissCodeCapacity);
+    DataTbls::SaveTableToBinFile(pMemory, "misscode", (D2ArchiveStrc**)&MonsterTbls::sgtDataTable.pMissCode, &MonsterTbls::sgtDataTable.nMissCodeSize, &MonsterTbls::sgtDataTable.nMissCodeCapacity);
 }
 
 // @sourcefile .\DATATBLS\MissileTbls.cpp
 // 1.14d mac: 00146b5b
-void __stdcall MISSILETBLS_FreeTxt() {
+void __stdcall FreeTxt() {
     if (MonsterTbls::sgtDataTable.pMissCode) {
       D2_FREE_POOL_AT(nullptr, MonsterTbls::sgtDataTable.pMissCode, ".\\DATATBLS\\MissileTbls.cpp", 0x19e);
       MonsterTbls::sgtDataTable.pMissCode = 0;
@@ -381,7 +381,7 @@ void __stdcall MISSILETBLS_FreeTxt() {
 }
 
 // 1.14d mac: 00146be8
-int32_t __stdcall MISSILETBLS_CalculateVelocity(int32_t nMissileId, int32_t nLevel) {
+int32_t __stdcall CalcVelocity(int32_t nMissileId, int32_t nLevel) {
     D2MissilesTxt* pMissileTxt;
     pMissileTxt = nMissileId >= 0 && nMissileId < MonsterTbls::sgtDataTable.nTxtMissilesSize ? MonsterTbls::sgtDataTable.pTxtMissiles + nMissileId : nullptr;
     if (pMissileTxt) {
@@ -393,6 +393,6 @@ int32_t __stdcall MISSILETBLS_CalculateVelocity(int32_t nMissileId, int32_t nLev
     return 0;
 }
 
-static void * keep_00661a30 = (0 ? (MISSILETBLS_ValidateAndClampField(*(uint32_t *)0, *(int *)0, *(int *)0, *(int32_t *)0, *(D2BinFieldInputStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00661a30 = (0 ? (sCheckAndClampField(*(uint32_t *)0, *(int *)0, *(int *)0, *(int32_t *)0, *(D2BinFieldInputStrc * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::DATATBLS::MissileTbls

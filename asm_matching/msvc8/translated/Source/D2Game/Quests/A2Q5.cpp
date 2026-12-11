@@ -191,7 +191,7 @@ BOOL __fastcall Q13_CheckSummonerKillAndReward(::SGAMEDATA * pGame, D2UnitStrc *
     uint32_t nAdjacentRoomCount;
     int bPlayerNearSummoner;
     D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
-    D2RoomStrc* pDVar3 = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pDVar3 = D2Common::Units::UnitGetRoom(pUnit);
     if (pDVar3) {
       D2QuestDataA2Q5Strc* pDVar1;
       pDVar4 = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSummoner);
@@ -205,13 +205,13 @@ BOOL __fastcall Q13_CheckSummonerKillAndReward(::SGAMEDATA * pGame, D2UnitStrc *
       if (pDVar3 == pDVar1->pSummonerRoom) {
         bPlayerNearSummoner = 1;
       } else {
-        pDVar3 = D2Common::Units::UNITS_GetRoom(pUnit);
+        pDVar3 = D2Common::Units::UnitGetRoom(pUnit);
         if (!pDVar3) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11c);
           exit(-1);
         }
 
-        D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pDVar3, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
+        D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pDVar3, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
         for (iAdjacentRoom = 0; iAdjacentRoom < nAdjacentRoomCount; iAdjacentRoom++) {
           if (ppAdjacentRooms[iAdjacentRoom] == pDVar1->pSummonerRoom) {
             bPlayerNearSummoner = 1;
@@ -250,9 +250,9 @@ BOOL __fastcall Q13_PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSummoner, QUESTSTATE_JustCompleted);
     if (bIsJustCompleted) {
       D2RoomStrc* pRoom;
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
-        eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+        eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         if (eLevelId == LEVEL_ArcaneSanctuary) {
           UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x33, pUnit);
         }
@@ -299,12 +299,12 @@ void __fastcall Q13_SetSummonerRewardOnPartyMember(::SGAMEDATA * pGame, D2UnitSt
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevel == LEVEL_None) {
       return;
     }
@@ -373,7 +373,7 @@ void __fastcall Q13_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
 
       pDVar1->bCompletionSoundPlayed = 0;
       pDVar1->bSummonerKilled = 1;
-      pDVar2 = D2Common::Units::UNITS_GetRoom(pQuestArgs->pTarget);
+      pDVar2 = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
       pDVar1->pSummonerRoom = pDVar2;
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q13_CheckSummonerKillAndReward);
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q13_PropagateRewardToParty);

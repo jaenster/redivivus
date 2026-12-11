@@ -20,7 +20,7 @@ namespace D2Common { namespace DATATBLS { namespace DataTbls {
 
 #ifndef D2_DEFINED_INLINE_00452040
 #define D2_DEFINED_INLINE_00452040
-__declspec(noinline) inline D2StatesTxt * __fastcall TXT_States_GetLine(eD2States eState) {
+__declspec(noinline) inline D2StatesTxt * __fastcall StatesGetLine(eD2States eState) {
     if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       return ITEMS::Items::sgptDataTable->pTxtStates + eState;
     }
@@ -29,7 +29,7 @@ __declspec(noinline) inline D2StatesTxt * __fastcall TXT_States_GetLine(eD2State
 }
 #endif // D2_DEFINED_INLINE_00452040
 
-// TXT_States_GetLine as the game inlines it at its call sites.
+// StatesGetLine as the game inlines it at its call sites.
 static inline D2StatesTxt * TXT_States_GetLineInline(eD2States eState) {
     if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       return ITEMS::Items::sgptDataTable->pTxtStates + eState;
@@ -78,7 +78,7 @@ static D2_FORCEINLINE int32_t D2ApplyPercentInline(int32_t nValue, int32_t nPerc
     return nPercent * nValue / n100Percent;
 }
 
-inline D2CharStatsTxt * __fastcall INV_GetCharStatsTxtLine(int32_t nClassId) {
+inline D2CharStatsTxt * __fastcall InvGetCharStatsTxtLine(int32_t nClassId) {
     if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtCharStatsSize) {
       return ITEMS::Items::sgptDataTable->pTxtCharStats + nClassId;
     }
@@ -86,7 +86,7 @@ inline D2CharStatsTxt * __fastcall INV_GetCharStatsTxtLine(int32_t nClassId) {
     return nullptr;
 }
 
-// INV_GetCharStatsTxtLine as the game inlines it at its call sites.
+// InvGetCharStatsTxtLine as the game inlines it at its call sites.
 static inline D2CharStatsTxt * INV_GetCharStatsTxtLineInline(int32_t nClassId) {
     if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtCharStatsSize) {
       return ITEMS::Items::sgptDataTable->pTxtCharStats + nClassId;

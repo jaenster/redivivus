@@ -25,7 +25,7 @@ namespace D2Common { namespace DATATBLS { namespace TokTbls {
 
 // Builds the D2BinFieldInputStrc schema describing inventory.txt (the equipment/inventory grid layout panel) and compiles it via DataTbls::CompileTxt into the pTxtInventory table. Fields map per body-location screen rectangles (invLeft/Right/Top/Bottom, gridX/Y, gridBox W/H, and per-slot rArm/torso/lArm/head/neck/rHand/lHand/belt/feet/gloves left/right/top/bottom/width/height). Asserts the produced record count is exactly 0x20 (else fatal Fog error). Called once during table init; allocates from the passed D2PoolManagerStrc.
 // 1.14d mac: 0014228b
-void __fastcall TXT_AllocTxt_inventory(D2PoolManagerStrc * pMemory) {
+void __fastcall AllocTxtInventory(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc inventory[73] = {
       {"invLeft", FIELDTYPE_INT, 0, 0, 0},
       {"invRight", FIELDTYPE_INT, 0, 4, 0},
@@ -118,7 +118,7 @@ void __stdcall FreeInventoryTable() {
 // nIndex in EAX: returns &pTxtInventory[nIndex], or NULL when nIndex > nTxtInventorySize (the bound is inclusive in the binary). Halts (InvTbls.cpp line 127, sgptInventoryInitStats) when the table is not loaded.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 001423bb
-static D2InventoryTxt * __stdcall TXT_Inventory_GetLine(uint32_t nIndex) {
+static D2InventoryTxt * __stdcall InventoryGetLine(uint32_t nIndex) {
     if (!pTxtInventory) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
       exit(-1);
@@ -201,6 +201,6 @@ void __stdcall GetBodyDimensions(int32_t neInventoryPage, int32_t nScreenMode, D
     *pOutput = *pDVar1;
 }
 
-static void * keep_0065c140 = (0 ? (TXT_Inventory_GetLine(*(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_0065c140 = (0 ? (InventoryGetLine(*(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::DATATBLS::TokTbls

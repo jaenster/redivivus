@@ -90,9 +90,9 @@ void CloseDataArchives() {
 // (0044d840) and ClientInit_UseTxt (0044d9c0) touch the server's tables.
 void LoadDataForServer(D2IniConfigStrc * pIni) {
     if (pIni->bLOG) {
-        D2Common::Src::LogManager::LOGGING_EnableLogFile(1);
+        D2Common::Src::LogManager::LoggingEnableLogFile(1);
     }
-    D2Common::DATATBLS::DataTbls::sgtDataTableSetupIfUseTxt((int32_t)!pIni->bTXT);
+    D2Common::DATATBLS::DataTbls::SgtDataTableSetupIfUseTxt((int32_t)!pIni->bTXT);
 }
 
 }  // namespace
@@ -118,7 +118,7 @@ bool ServerData_Load(D2IniConfigStrc * pIni) {
     }
     // The last argument is "this process hosts the games". The client passes it only as
     // an open Battle.net host; a dedicated server always is one (d2gs passes 1 as well).
-    D2Common::DATATBLS::DataTbls::TXT_InitTxtFiles(nullptr, 0, 1);
+    D2Common::DATATBLS::DataTbls::InitTxtFiles(nullptr, 0, 1);
     gbTablesLoaded = true;
     LogInfo("data loaded (%s): %d levels, %d monster types", bExpansion ? "expansion" : "classic",
         D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize,

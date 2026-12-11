@@ -119,7 +119,7 @@ static void __stdcall MONREGION_PopulateMonsterTypes(D2SeedStrc * pSeed, BOOL bI
 // @sourcefile .\MONSTER\MonsterRegion.cpp
 // 1.14d mac: 001dfb23
 void __fastcall AllocMonsterRegion(D2PoolManagerStrc * pMemory, D2MonsterRegionStrc * * pMonsterRegionList, D2SeedStrc * pSeed, int32_t nSeedLow, eD2Difficulty nDifficulty, BOOL bExpansion) {
-    D2Common::Seed::InitSeed_Param_666(pSeed, nSeedLow);
+    D2Common::Seed::InitSeedParam666(pSeed, nSeedLow);
     ++pMonsterRegionList;
     if (!D2Common::DATATBLS::DataTbls::GetDifficultyLevels(nDifficulty)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
@@ -129,7 +129,7 @@ void __fastcall AllocMonsterRegion(D2PoolManagerStrc * pMemory, D2MonsterRegionS
     for (int nLevelId = 1; nLevelId < D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize; ++nLevelId) {
       D2MonsterRegionStrc* pMonsterRegion = D2_NEW_POOL_AT(pMemory, D2MonsterRegionStrc, ".\\MONSTER\\MonsterRegion.cpp", 0x87);
       memset(pMonsterRegion, 0, sizeof(*pMonsterRegion));
-      D2LevelsTxt* pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(nLevelId);
+      D2LevelsTxt* pLevelTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(nLevelId);
       pMonsterRegion->nAct = pLevelTxt->Act;
       pMonsterRegion->eLevelId = nLevelId;
       pMonsterRegion->nMonsterDensity = pLevelTxt->MonDen[nDifficulty];
@@ -191,7 +191,7 @@ D2MonsterRegionFieldStrc * __fastcall InitializeSpawnCount(D2MonsterRegionStrc *
         break;
     }
 
-    eD2LevelId nLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId nLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     D2MonsterRegionStrc* pMonsterRegion = ppMonsterRegion[nLevelId];
     if (!pMonsterRegion) {
       return nullptr;
@@ -227,10 +227,10 @@ D2MonsterRegionFieldStrc * __fastcall InitializeSpawnCount(D2MonsterRegionStrc *
 // 1.14d mac: 001e012d
 void __fastcall AllocMonsterRegionForGame(::SGAMEDATA * pGame) {
     D2SeedStrc monSeed;
-    D2Common::Seed::SEED_InitDefault(&monSeed);
+    D2Common::Seed::InitDefault(&monSeed);
     uint32_t seedNext = D2_SeedRoll(&pGame->pGameSeed);
     uint32_t nInitSeed = seedNext;
-    D2Common::Seed::InitSeed_Param_666(&monSeed, nInitSeed);
+    D2Common::Seed::InitSeedParam666(&monSeed, nInitSeed);
     pGame->dwMonSeed = nInitSeed;
     AllocMonsterRegion(pGame->pMemoryPool, pGame->pMonsterRegion, &monSeed, nInitSeed, pGame->nDifficulty, pGame->bExpansion);
 }
@@ -242,7 +242,7 @@ void __fastcall IncreaseMonsterSpawnCount(D2MonsterRegionStrc * * ppMonsterRegio
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     ppMonsterRegion[eLevel]->dwMonSpawnCount++;
 }
 
@@ -286,7 +286,7 @@ void __fastcall IncreaseMonKillCount(D2MonsterRegionStrc * * ppMonsterRegion, D2
 
     eD2LevelId nArea = GetMonsterArea(pUnit);
     D2MonsterRegionStrc* pMonsterRegion = ppMonsterRegion[nArea];
-    int32_t nAlignment = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit);
+    int32_t nAlignment = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
     if (nAlignment) {
       return;
     }
@@ -303,7 +303,7 @@ void __fastcall DecreaseMonKillCount(D2MonsterRegionStrc * * ppMonsterRegion, D2
 
     eD2LevelId nArea = GetMonsterArea(pUnit);
     D2MonsterRegionStrc* pMonsterRegion = ppMonsterRegion[nArea];
-    int32_t nAlignment = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit);
+    int32_t nAlignment = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
     if (nAlignment) {
       return;
     }
@@ -319,7 +319,7 @@ void __fastcall UpdateMonsterRegion(D2MonsterRegionStrc * * ppMonsterRegion, eD2
       if (pNewRegion != pOldRegion) {
         SetLevelId(pUnit, eLevel);
       }
-      if (!nParam && !D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit)) {
+      if (!nParam && !D2Common::Stats::StatsEx::StatsGetAlignment(pUnit)) {
         pNewRegion->dwMonSpawnCount--;
         if (Monsters::CheckMonsterType(pUnit, 1)) {
           pNewRegion->dwUniqueCount--;

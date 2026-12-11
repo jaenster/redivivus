@@ -447,7 +447,7 @@ static void __stdcall Q04_SpawnDeckardCainNpc(::SGAMEDATA * pGame, D2RoomStrc * 
     pA1Q4Specific = pQuestData->pQuestSpecificData.pA1Q4;
     D2RoomStrc* pSpawnRoomOut;
     pSpawnRoomOut = pRoom;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
     int iRetry;
     ptCainSpawnPos.x = nX;
     ptCainSpawnPos.y = nY;
@@ -478,7 +478,7 @@ static void __stdcall Q04_SpawnDeckardCainNpc(::SGAMEDATA * pGame, D2RoomStrc * 
       do {
         ptCainSpawnPos.x++;
         ptCainSpawnPos.y++;
-        pSpawnRoomOut = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pSpawnRoomOut, ptCainSpawnPos.x, ptCainSpawnPos.y);
+        pSpawnRoomOut = D2Common::Collision::DungeonFindRoomGame(pSpawnRoomOut, ptCainSpawnPos.x, ptCainSpawnPos.y);
         if (!pSpawnRoomOut) {
           pSpawnRoomOut = pRoom;
           ptCainSpawnPos.x = nX;
@@ -599,7 +599,7 @@ void __fastcall Q04_Callback09_PlayerDroppedWithQuestItem(D2QuestDataStrc * pQue
     }
 
     D2QuestDataA1Q4Strc* pA1Q1Data = pQuestData->pQuestSpecificData.pA1Q4;
-    uint32_t nItemCode = D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pQuestArgs->pTarget);
+    uint32_t nItemCode = D2Common::ITEMS::Items::GetItemsTxtCode(pQuestArgs->pTarget);
     if (nItemCode == 0x20646b62 || nItemCode == 0x20736b62) {
       pA1Q1Data->sSub.nRewardRetryCount--;
     }
@@ -665,7 +665,7 @@ uint8_t __fastcall Q04_SpawnTristramPortal(::SGAMEDATA * pGame, D2QuestDataStrc 
       eD2LevelId eLevel = LEVEL_Tristram;
       nStonesY += 4;
       nStonesX += 4;
-      bIgnoreSpawnLoc = SKILLS::SkillsServer::SERVER_SpawnPortal(pGame, nullptr, D2Common::Units::UNITS_GetRoom(pUnit), nStonesX, nStonesY, eLevel, ppPortalUnitOut, nClassId, bIgnoreSpawnLoc);
+      bIgnoreSpawnLoc = SKILLS::SkillsServer::SERVER_SpawnPortal(pGame, nullptr, D2Common::Units::UnitGetRoom(pUnit), nStonesX, nStonesY, eLevel, ppPortalUnitOut, nClassId, bIgnoreSpawnLoc);
       if (bIgnoreSpawnLoc) {
         *(uint8_t*)((intptr_t)&pDVar1->sSub.nStoneAttemptCount + 1) = 1;
         *(uint8_t*)&pDVar1->sSub.nStoneAttemptCount = 0;
@@ -839,12 +839,12 @@ void __fastcall Q04_AutoCompleteForActIPlayer(::SGAMEDATA * pGame, D2UnitStrc * 
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevel == LEVEL_None) {
       return;
     }
@@ -875,9 +875,9 @@ BOOL __fastcall Q04_CompleteOnEnterTristram(::SGAMEDATA * pGame, D2UnitStrc * pU
       uint16_t nPartyId;
       BVar2 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
       if (BVar2 != 1) {
-        pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+        pRoom = D2Common::Units::UnitGetRoom(pUnit);
         if (pRoom) {
-          eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+          eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
           if (eLevelId == LEVEL_Tristram) {
             D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
             D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
@@ -919,12 +919,12 @@ BOOL __fastcall Q04_SetQuestCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // Used by MakeTownPortalFromScroolTree to find a witness to anchor the town portal.
 // 1.14d mac: 0021a9e4
 BOOL __fastcall Q04_RegisterTristramVisitor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId != LEVEL_Tristram) {
       return 0;
     }
@@ -969,7 +969,7 @@ void __fastcall MakeTownPortalFromScroolTree(::SGAMEDATA * pGame, D2UnitStrc * p
       D2Common::Units::ChangeAnimMode(pUnit, 3);
       int32_t nSpawnX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + 3;
       int32_t nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + 3;
-      D2RoomStrc* pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      D2RoomStrc* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
       /* DeckardCain */ D2UnitStrc* pCainUnit = Monster::Create::SpawnMonsterAtRoomPos(pGame, pUnitRoom, nSpawnX, nSpawnY, 0x92, eD2MonsterAnimMode_ns::Neutral, -1, 0);
       if (!pCainUnit) {
         POINT ptCainSpawnPos;
@@ -1032,7 +1032,7 @@ BOOL __fastcall OBJOP_A1Q4_OpenCainGibbet(D2ObjectOperateFnArg * pOperation) {
     _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
     if (!_bQuestState && (_bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_Completed) , !_bQuestState)) {
       D2UnitStrc* pUnit;
-      pPlayerData = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pOperation->nObjectClassId);
+      pPlayerData = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       pUnit = pOperation->sArg.pVictim;
       if (!pUnit || pUnit->eAnimMode.ePlayerMode == Death) {
         D2Common::Units::ChangeAnimMode(pUnit, 1);
@@ -1052,7 +1052,7 @@ BOOL __fastcall OBJOP_A1Q4_OpenCainGibbet(D2ObjectOperateFnArg * pOperation) {
         pGame = pOperation->sArg.pGame;
         GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 7, pGame->dwGameFrame + 0x11, 0, 0);
         _bQuestState = 0;
-        D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim), _bQuestState);
+        D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim), _bQuestState);
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
         QUEST_SendQuestInfoToUnit(pOperation->sArg.pGame, pOperation->pAttacker);
@@ -1128,12 +1128,12 @@ void __fastcall Q04_HandleNpcInteraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId == LEVEL_None) {
       return;
     }
@@ -1267,7 +1267,7 @@ BOOL __fastcall OBJOP_A1Q4_ActivateCairnStone(D2ObjectOperateFnArg * pOperation)
     if (!ptStonePos.x) {
       D2RoomStrc** ppRoomList;
       int nNumRooms;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim), &ppRoomList, &nNumRooms);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim), &ppRoomList, &nNumRooms);
       for (uint32_t nRoom = 0; nRoom < (uint32_t)nNumRooms; nRoom++) {
         D2UnitStrc* pRoomUnit = ppRoomList[nRoom]->pUnitList;
         while (pRoomUnit) {
@@ -1288,7 +1288,7 @@ BOOL __fastcall OBJOP_A1Q4_ActivateCairnStone(D2ObjectOperateFnArg * pOperation)
       int32_t nTargetY = ptStonePos.y - 3;
       D2UnitStrc* pMissile = SKILLS::SkillsServer::SKILLS_CreateMissileAtTarget(pOperation->sArg.pGame, pOperation->pAttacker, SKILL_Attack, 1, MISSILE_Cairnstones, nTargetX, nTargetY);
       if (pMissile) {
-        D2RoomStrc* pMissileRoom = D2Common::Units::UNITS_GetRoom(pMissile);
+        D2RoomStrc* pMissileRoom = D2Common::Units::UnitGetRoom(pMissile);
         D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pMissileRoom, 0);
       }
     }
@@ -1453,10 +1453,10 @@ void __fastcall Q04_SetCainRescuedFlag(::SGAMEDATA * pGame) {
 // The Cow Level state piggybacks on the "Search for Cain" quest slot.
 // 1.14d mac: 00220f8d
 BOOL __fastcall Q04_SetSecretCowLevelDiscovered(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       eD2LevelId eLevelId;
-      eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       if (eLevelId == LEVEL_MooMooFarm) {
         /* SetQuestState(Step0x10=10): Secret Cow Level "discovered" flag — Cow Level
                          state is stored in the A1Q4 (Search for Cain) quest record, not its own quest
@@ -1660,9 +1660,9 @@ BOOL __fastcall CUBE_SpecialOutput_CowPortal(::SGAMEDATA * pGame, D2UnitStrc * p
           }
         }
 
-        pRoom = D2Common::Units::UNITS_GetRoom(pPlayer);
+        pRoom = D2Common::Units::UnitGetRoom(pPlayer);
         if (pRoom) {
-          eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+          eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
           if (eLevelId == LEVEL_RogueEncampment) {
             pCowPortalRoom = 0;
             D2Common::Units::GetCoords(pPlayer, &ptPortalPos);
@@ -1725,7 +1725,7 @@ void __fastcall Q04_UpdateCainPortalInTown(D2QuestDataStrc * pQuestData, D2UnitS
       case Walk:
         {
           D2QuestDataA5Q3Strc* pA5Q3Data = pQuestData->pQuestSpecificData.pA5Q3;
-          if (D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit)) == LEVEL_RogueEncampment) {
+          if (D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit)) == LEVEL_RogueEncampment) {
             int* pnPlayerArrivalCount = (int*)&pA5Q3Data->sQuestGUID.nPlayerCount;
             (*pnPlayerArrivalCount)++;
             if (*pnPlayerArrivalCount > 5) {
@@ -1784,7 +1784,7 @@ BOOL __fastcall Q04_SpawnCainCage(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return 1;
     }
 
-    D2RoomStrc* pSpawnRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), pDVar2->ptCainPos.x, pDVar2->ptCainPos.y);
+    D2RoomStrc* pSpawnRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), pDVar2->ptCainPos.x, pDVar2->ptCainPos.y);
     if (!pSpawnRoom) {
       pDVar2->ptCainPos.x += 3;
       pDVar2->ptCainPos.y += 3;
@@ -1866,7 +1866,7 @@ void __fastcall Q04_InitializeTristramObjects(::SGAMEDATA * pGame, D2UnitStrc * 
 
     sInitArgGame.pObject = pFoundUnit;
     sInitArgGame.pGame = pGame;
-    sInitArgGame.pRoom = D2Common::Units::UNITS_GetRoom(pFoundUnit);
+    sInitArgGame.pRoom = D2Common::Units::UnitGetRoom(pFoundUnit);
     sInitArgGame.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pFoundUnit);
     sInitArgGame.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pFoundUnit);
     Objects_InitFn54_CainStartPosition(&sInitArgGame);
@@ -1881,7 +1881,7 @@ void __fastcall Q04_InitializeTristramObjects(::SGAMEDATA * pGame, D2UnitStrc * 
 
     D2Common::Units::GetCoords(pFoundUnit, &sCairnPos);
     LONG nCairnPosY = sCairnPos.y;
-    D2RoomStrc* pCageRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pFoundUnit), sCairnPos.x, nCairnPosY);
+    D2RoomStrc* pCageRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pFoundUnit), sCairnPos.x, nCairnPosY);
     if (!pCageRoom) {
       return;
     }
@@ -2098,7 +2098,7 @@ void __fastcall Q04_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
         pUnit = UNIT::SUnit::FindUnitFromTable(pQuestArgs->pGame, UNIT_OBJECT, pA1Q4SubCast->sSub.nCainSpawnObjectGUID);
         if (pUnit && pA1Q4SubCast->sSub.bPendingCairnActivation == '\x01' && pA1Q4SubCast->sSub.bCairnMonsterSaved == '\0') {
           nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-          Q04_SpawnDeckardCainNpc(pQuestArgs->pGame, D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), nY);
+          Q04_SpawnDeckardCainNpc(pQuestArgs->pGame, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), nY);
           return;
         }
       }

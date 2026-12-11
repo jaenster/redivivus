@@ -24,20 +24,20 @@ namespace D2Common {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-int __fastcall ITEMTBLS_CalcExpr_ParseTokenType(char * szKey);
-int __fastcall ITEMTBLS_CalcExpr_GetConstTwo(int nFunctionIndex);
+int __fastcall ItemTblsCalcExprParseTokenType(char * szKey);
+int __fastcall ItemTblsCalcExprGetConstTwo(int nFunctionIndex);
 // Callback used by missile calc VM evaluator; maps calc opcode/context to GetSpecialParamValue.
-int32_t __fastcall MISSILE_CalcVMCallback_GetSpecialParam(uint32_t nCalcOp, struct D2MissileCalcContextStrc * pCalcCtx);
-// DRLGPRESET_GetObjectTableActCount
+int32_t __fastcall MissileCalcVMCallbackGetSpecialParam(uint32_t nCalcOp, struct D2MissileCalcContextStrc * pCalcCtx);
+// DrlgPresetGetObjectTableActCount
 // Returns the count of valid entries in the object preset table for a given act.
 // Iterates the global object ID table (gpsPresetObjectTable) in strides of 6, returning
 // the index of the first zero entry. Max 150 entries per act (0x96).
-int32_t __stdcall DRLGPRESET_GetObjectTableActCount(uint8_t nActNo);
-// DRLGPRESET_GetObjectIdFromActTable
+int32_t __stdcall DrlgPresetGetObjectTableActCount(uint8_t nActNo);
+// DrlgPresetGetObjectIdFromActTable
 // Looks up an object ID from the global object preset table indexed by act and slot.
 // Accesses gpsPresetObjectTable[(act * 0x96 + index) * 4]. Used during DS1 file parsing
 // to remap object preset IDs to actual object class IDs.
-int32_t __stdcall DRLGPRESET_GetObjectIdFromActTable(uint8_t nActNo, int32_t nIndex);
+int32_t __stdcall DrlgPresetGetObjectIdFromActTable(uint8_t nActNo, int32_t nIndex);
 #endif // D2_MODULE_D2Common
 // 2 internal functions (defined in .cpp)
 

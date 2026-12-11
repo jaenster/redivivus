@@ -23,10 +23,10 @@ namespace D2Common::Drlg::OutRoom {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // @sourcefile .\DRLG\OutRoom.cpp
-void __fastcall DRLGOUTROOM_FreeDrlgOutdoorRoomData(struct D2RoomExStrc * pRoomEx);
-void __fastcall DRLGOUTROOM_FreeOutRoomEx(struct D2RoomExStrc * pRoomEx);
+void __fastcall FreeDrlgOutdoorRoomData(struct D2RoomExStrc * pRoomEx);
+void __fastcall FreeOutRoomEx(struct D2RoomExStrc * pRoomEx);
 // @sourcefile .\DRLG\OutRoom.cpp
-void __fastcall DRLGOUTROOM_AllocOutdoorRoomData(struct D2RoomExStrc * pRoomEx);
+void __fastcall AllocOutdoorRoomData(struct D2RoomExStrc * pRoomEx);
 #endif // D2_MODULE_D2Common
 
 } // namespace D2Common::Drlg::OutRoom

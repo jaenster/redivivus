@@ -20,7 +20,7 @@ namespace D2Common { namespace DATATBLS { namespace MonsterTbls {
 
 #ifndef D2_DEFINED_INLINE_00451f80
 #define D2_DEFINED_INLINE_00451f80
-__declspec(noinline) inline D2MonStatsTxt * __fastcall TXT_MonStats_GetLine(int32_t nMonStatsId) {
+__declspec(noinline) inline D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId) {
     if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       return ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId;
     }
@@ -29,7 +29,7 @@ __declspec(noinline) inline D2MonStatsTxt * __fastcall TXT_MonStats_GetLine(int3
 }
 #endif // D2_DEFINED_INLINE_00451f80
 
-// TXT_MonStats_GetLine as the game inlines it at its call sites.
+// MonStatsGetLine as the game inlines it at its call sites.
 static inline D2MonStatsTxt * TXT_MonStats_GetLineInline(int32_t nMonStatsId) {
     if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       return ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId;
@@ -38,7 +38,7 @@ static inline D2MonStatsTxt * TXT_MonStats_GetLineInline(int32_t nMonStatsId) {
     return nullptr;
 }
 
-__declspec(noinline) inline D2MonStats2Txt * __fastcall TXT_MonStats_GetMonStats2(int32_t nClassId) {
+__declspec(noinline) inline D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId) {
     if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       int nMonStats2Id;
       nMonStats2Id = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
@@ -52,7 +52,7 @@ __declspec(noinline) inline D2MonStats2Txt * __fastcall TXT_MonStats_GetMonStats
 
 #ifndef D2_DEFINED_INLINE_00457490
 #define D2_DEFINED_INLINE_00457490
-inline BOOL __fastcall TXT_MonStats_GetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset) {
+inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset) {
     D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
@@ -72,7 +72,7 @@ inline uint32_t MONSTATS_TestFlagInline(const D2MonStatsTxt * pMonStatsTxt, TxtM
     return (uint32_t)pMonStatsTxt->aFlagBytes[(int)nFlag >> 3] & Fog::BitBuffer::gadwBitMasks[nFlag & 7];
 }
 
-__declspec(noinline) inline int32_t __fastcall TXT_MonStats_GetBaseId(D2UnitStrc * pUnit) {
+__declspec(noinline) inline int32_t __fastcall MonStatsGetBaseId(D2UnitStrc * pUnit) {
     if (!pUnit || pUnit->eUnitType != UNIT_MONSTER) {
       return -1;
     }
@@ -83,7 +83,7 @@ __declspec(noinline) inline int32_t __fastcall TXT_MonStats_GetBaseId(D2UnitStrc
 }
 
 // The parameter arrives in a whole register; typing it from the single byte the body reads made the decompiler splice the indeterminate upper bytes back in as an uninitialised local, which then indexed an array with garbage in its high bits.
-__declspec(noinline) inline BOOL __fastcall TXT_MonStats_MonStats2_GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset) {
+__declspec(noinline) inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset) {
     D2MonStats2Txt* pMonStatsExTxt = nullptr;
     if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       int nMonStats2Id = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId].MonStatsEx;
@@ -98,7 +98,7 @@ __declspec(noinline) inline BOOL __fastcall TXT_MonStats_MonStats2_GetFlagsByBit
 
 #ifndef D2_DEFINED_INLINE_00463900
 #define D2_DEFINED_INLINE_00463900
-__declspec(noinline) inline int32_t __fastcall ValidateClassId(int32_t nClassId) {
+__declspec(noinline) inline int32_t __fastcall CheckClassId(int32_t nClassId) {
     if (!(nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
       return nClassId;
     }

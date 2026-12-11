@@ -53,8 +53,8 @@
       "namespace": "D2Game::Quests::QUESTS::A5Q6",
       "calledFunctions": [
         "CreateObject0x235Tentacle4",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetCoords",
         "FindSpawnableLocation",
         "CreateUnit"
@@ -127,8 +127,8 @@
         "SetStep0x2And0x3",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetQuestDataByQuestNoInternal",
         "SetQuestState"
@@ -247,8 +247,8 @@
         "Q36_SetCompleteForPartyMember",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState",
         "SUNIT_GetClient",
@@ -484,8 +484,8 @@
         "Q36_CheckWorldstoneChamber",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "Q36_CompleteQuestAndSetStatus"
       ],
       "usedTypes": [
@@ -529,7 +529,7 @@
         "Q36_SendCompletionNotification",
         "Q36_Callback_08_CompleteQuest",
         "NotifyPlayersAboutEvent",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "QUEST_SetStateAndBroadcast",
         "GetPlayerData",
         "GetQuestState",
@@ -949,8 +949,8 @@
       "calledFunctions": [
         "OBJOP_A5Q6_WorldstoneLevelTransition",
         "GetQuestDataByQuestNoInternal",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "InitLevel"
       ],
       "usedTypes": [

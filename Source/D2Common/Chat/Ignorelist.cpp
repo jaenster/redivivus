@@ -86,36 +86,36 @@ static ::IgnoreList * gpIgnoreList = 0; D2_STATIC_GUARD(gpIgnoreList, "gpIgnoreL
 
 namespace D2Common::Chat::Ignorelist {
 
-void __stdcall IGNORELIST_Initialize_Unref_005fe0e0() {
+void __stdcall Init() {
 
 }
 
-void __stdcall IGNORELIST_Initialize_Unref_005fe0f0() {
+void __stdcall Init2() {
 
 }
 
-void __stdcall IGNORELIST_Initialize_Unref_005fe110() {
+void __stdcall Init3() {
 
 }
 
-void __stdcall IGNORELIST_Initialize_Unref_005ff390() {
+void __stdcall Init4() {
 
 }
 
-void __stdcall IGNORELIST_Initialize_Unref_00601b50() {
+void __stdcall Init5() {
 
 }
 
-uintptr_t __fastcall Unreferenced_00601b70(StormLinkStrc * pLink) {
+uintptr_t __fastcall RawNext(StormLinkStrc * pLink) {
     return pLink->pNext;
 }
 
-void __stdcall IGNORELIST_Initialize_Unref_0060ac50() {
+void __stdcall Init6() {
 
 }
 
 // 1.14d mac: 00197904
-void __stdcall IGNORELIST_Shutdown() {
+void __stdcall Shutdown() {
     delete gpIgnoreList;
 
     gpIgnoreList = 0;
@@ -133,7 +133,7 @@ void __thiscall CloseAppendFile(::IgnoreList * pThis) {
 
 namespace D2Common::Chat::Ignorelist {
 
-void __thiscall IGNORELIST_ExtractPrefix(::IgnoreList * pThis, char * szText, char * pszDstBuf, int32_t nBufLen) {
+void __thiscall ExtractPrefix(::IgnoreList * pThis, char * szText, char * pszDstBuf, int32_t nBufLen) {
     uint32_t nIdx = 0;
     while (szText[nIdx] != '*' && szText[nIdx] && nIdx <= 16 && nIdx < nBufLen - 1U) {
       pszDstBuf[nIdx] = szText[nIdx];
@@ -142,7 +142,7 @@ void __thiscall IGNORELIST_ExtractPrefix(::IgnoreList * pThis, char * szText, ch
     pszDstBuf[nIdx] = '\0';
 }
 
-void __thiscall IGNORELIST_ExtractSuffix(::IgnoreList * pThis, char * szText, char * nDstBuf, int32_t nBufLen) {
+void __thiscall ExtractSuffix(::IgnoreList * pThis, char * szText, char * nDstBuf, int32_t nBufLen) {
     for (uint32_t nStar = 0; szText[nStar]; nStar++) {
       if (szText[nStar] == '*') {
         uint32_t nIdx = nStar;
@@ -682,7 +682,7 @@ int32_t IgnoreList::RemoveByPattern(char * szPattern) {
       _bIsEnabled = this->GetPersistentSetting();
       if (_bIsEnabled) {
         char szParsed[256] = "";
-        D2Common::Chat::Ignorelist::IGNORELIST_ParsePattern(this, szPattern, szParsed, 0x100);
+        D2Common::Chat::Ignorelist::ParsePattern(this, szPattern, szParsed, 0x100);
         if (szParsed[0] != '\0') {
           pEntry = this->tIgnoredPatterns.Ptr(szParsed);
           if (pEntry) {
@@ -1003,10 +1003,10 @@ int32_t IgnoreList::CheckIgnored(char * szPlayerName) {
       if (_bIsEnabled) {
         char szSuffix[256] = "";
         char szPrefix[256] = "";
-        D2Common::Chat::Ignorelist::IGNORELIST_ExtractPrefix(this, szPlayerName, szPrefix, 0x100);
+        D2Common::Chat::Ignorelist::ExtractPrefix(this, szPlayerName, szPrefix, 0x100);
         this->GetMappedValue(szPrefix, szSuffix, 0x100);
         if (szSuffix[0] == '\0') {
-          D2Common::Chat::Ignorelist::IGNORELIST_ExtractSuffix(this, szPlayerName, szSuffix, 0x100);
+          D2Common::Chat::Ignorelist::ExtractSuffix(this, szPlayerName, szSuffix, 0x100);
           if (szSuffix[0] != '\0') {
             goto check_alternate_name;
           }
@@ -1369,7 +1369,7 @@ int32_t IgnoreList::AddByPattern(char * szPattern) {
       bCanAdd = this->GetPersistentSetting();
       if (bCanAdd) {
         char szParsedPattern[256] = "";
-        D2Common::Chat::Ignorelist::IGNORELIST_ParsePattern(this, szPattern, szParsedPattern, 0x100);
+        D2Common::Chat::Ignorelist::ParsePattern(this, szPattern, szParsedPattern, 0x100);
         if (szParsedPattern[0] != '\0') {
           pExistingEntry = this->tIgnoredPatterns.Ptr(szParsedPattern);
           if (!pExistingEntry) {
@@ -1538,18 +1538,18 @@ namespace D2Common::Chat::Ignorelist {
 
 // @sourcefile .\Chat\Ignorelist.cpp
 // 1.14d mac: 0019784c
-void __stdcall MISC_InitIgnorelist() {
+void __stdcall InitIgnorelist() {
     gpIgnoreList = ::new (Storm::Source::SMem::SMemAlloc(sizeof(::IgnoreList), ".\\Chat\\Ignorelist.cpp", 0x41, 0)) ::IgnoreList;
 }
 
 // Lazy accessor - returns ppIgnoreListVTable, and only when that global is null
 // does it SMemAlloc 0x188 bytes (.\Chat\Ignorelist.cpp line 0x48) and run IGNORELIST_Ctor.
 // Reached from 30 call sites in the chat/whisper/roster paths, all of which want the list.
-// 006114e0 (MISC_InitIgnorelist) is the eager init at line 0x41, which stores the
+// 006114e0 (InitIgnorelist) is the eager init at line 0x41, which stores the
 // allocation into the global and returns nothing.
 // @sourcefile .\Chat\Ignorelist.cpp
 // 1.14d mac: 001978a3
-::IgnoreList * __stdcall MISC_GetIgnorelist() {
+::IgnoreList * __stdcall GetIgnorelist() {
     if (!gpIgnoreList) {
       gpIgnoreList = ::new (Storm::Source::SMem::SMemAlloc(sizeof(::IgnoreList), ".\\Chat\\Ignorelist.cpp", 0x48, 0)) ::IgnoreList;
     }
@@ -1558,15 +1558,15 @@ void __stdcall MISC_InitIgnorelist() {
 }
 
 // Null stub for ignore list initialization - called during client mode init
-void __stdcall IGNORELIST_Initialize() {
+void __stdcall Init7() {
 
 }
 
-void __stdcall IGNORELIST_Initialize_Unref_0063a800() {
+void __stdcall Init8() {
 
 }
 
-void __stdcall IGNORELIST_Initialize_Unref_0063b9c0() {
+void __stdcall Init9() {
 
 }
 

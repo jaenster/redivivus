@@ -5170,8 +5170,8 @@ void __fastcall OOGUtilHandleChatCommands(char * szText) {
 
     // codegen-chosen: one statement per command arm with its own buffers, the original's straight if-chain
     if (!sSomeStrCompare(szText, "/ignorepersist")) {
-      D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->SavePersistentSetting(!D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->GetPersistentSetting());
-      if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->GetPersistentSetting()) {
+      D2Common::Chat::Ignorelist::GetIgnorelist()->SavePersistentSetting(!D2Common::Chat::Ignorelist::GetIgnorelist()->GetPersistentSetting());
+      if (D2Common::Chat::Ignorelist::GetIgnorelist()->GetPersistentSetting()) {
         AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba1), 3);
       } else {
         AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba2), 3);
@@ -5193,7 +5193,7 @@ void __fastcall OOGUtilHandleChatCommands(char * szText) {
       }
 
       D2Lang::toUnicode(wszNameWide, szName, 0x22);
-      if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->AddByPattern(szName)) {
+      if (D2Common::Chat::Ignorelist::GetIgnorelist()->AddByPattern(szName)) {
         D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba3), wszNameWide);
       } else {
         D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba4), wszNameWide);
@@ -5213,7 +5213,7 @@ void __fastcall OOGUtilHandleChatCommands(char * szText) {
       Fog::File::CONTAINER_InitializeBuffer(wszNameWide, 2, 0x22, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       sParseCommandArgument(0x11, szText, szName);
       D2Lang::toUnicode(wszNameWide, szName, 0x22);
-      if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->RemoveByPattern(szName)) {
+      if (D2Common::Chat::Ignorelist::GetIgnorelist()->RemoveByPattern(szName)) {
         D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba5), wszNameWide);
       } else {
         D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba6), wszNameWide);
@@ -5226,7 +5226,7 @@ void __fastcall OOGUtilHandleChatCommands(char * szText) {
     if (!sSomeStrCompare(szText, "/filtermsg ")) {
       char szFilter[0x104];
       sParseCommandArgument(0x104, szText, szFilter);
-      if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->AddByAccountName(szFilter)) {
+      if (D2Common::Chat::Ignorelist::GetIgnorelist()->AddByAccountName(szFilter)) {
         AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba7), 3);
       } else {
         AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba8), 3);
@@ -5237,7 +5237,7 @@ void __fastcall OOGUtilHandleChatCommands(char * szText) {
     if (!sSomeStrCompare(szText, "/unfiltermsg ")) {
       char szFilter[0x104];
       sParseCommandArgument(0x104, szText, szFilter);
-      if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->RemoveByAccountName(szFilter)) {
+      if (D2Common::Chat::Ignorelist::GetIgnorelist()->RemoveByAccountName(szFilter)) {
         AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba9), 3);
       } else {
         AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2baa), 3);

@@ -323,10 +323,10 @@
       "calledFunctions": [
         "Q31_CheckNearShenk",
         "GetPlayerData",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "SetQuestState"
       ],
       "usedTypes": [
@@ -370,8 +370,8 @@
         "Q31_SetCompleteForPartyMember",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState"
       ],
@@ -527,7 +527,7 @@
         "Q31_CheckNearShenk",
         "Q31_SetCannotComplete",
         "Q31_Callback08_MonsterKilled",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "IteratePlayerOrMonsterUnits",
         "QUEST_SetQuestRecordState",
         "NotifyPlayersAboutEvent",
@@ -829,7 +829,7 @@
         "FindSpawnableLocation",
         "SpawnMonsterAtRoomPos",
         "GetMonsterMapAi",
-        "DRLGPRESET_TransferMapAI"
+        "TransferMapAI"
       ],
       "usedTypes": [
         "D2MapAIStrc *",
@@ -894,10 +894,10 @@
       "calledFunctions": [
         "Q31_OnPresetObjectLoad",
         "GetQuestDataByQuestNoInternal",
-        "DRLGPRESET_CopyMapAI",
+        "CopyMapAI",
         "FindUnitFromTable",
         "GetMonsterMapAi",
-        "DRLGPRESET_TransferMapAI"
+        "TransferMapAI"
       ],
       "usedTypes": [
         "D2MapAIStrc",

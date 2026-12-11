@@ -34,7 +34,7 @@ extern "C" unsigned short __cdecl _rotl16(unsigned short value, unsigned char sh
 }
 #endif
 
-// Fog's LogMgrGetTime32 and D2Common's SEED_GetTime32 copy VC8's inline time(),
+// Fog's LogMgrGetTime32 and D2Common's GetTime32 copy VC8's inline time(),
 // which calls _time32. The UCRT exports it; the x86-64 msvcrt.dll import library
 // of older mingw-w64 (the distro packages CI uses) does not, so the import slot
 // is filled here from _time64, which every msvcrt exports.

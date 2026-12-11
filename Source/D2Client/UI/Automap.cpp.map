@@ -626,7 +626,7 @@
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
         "AUTOMAP_RevealTile",
-        "TXT_LevelDefs_GetLevelType",
+        "LevelDefsGetLevelType",
         "GetOrientation",
         "GetIndex",
         "GetSubIndex",
@@ -1070,8 +1070,8 @@
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
         "AUTOMAP_RevealUnitsInRoom",
-        "TXT_Objects_GetLine",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "ObjectsGetLine",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "AUTOMAP_AddCellForUnit"
       ],
@@ -1108,9 +1108,9 @@
       "calledFunctions": [
         "AUTOMAP_RevealRoom",
         "GetRoomExFromRoom",
-        "DRLGROOM_GetFloorTilesFromRoom",
+        "DrlgRoomGetFloorTilesFromRoom",
         "AUTOMAP_RevealTile",
-        "DRLGROOM_GetWallTilesFromRoom",
+        "DrlgRoomGetWallTilesFromRoom",
         "AUTOMAP_RevealUnitsInRoom"
       ],
       "usedTypes": [
@@ -1153,9 +1153,9 @@
         "GetScreenX",
         "GetScreenY",
         "GetCurrentRoom",
-        "DRLGROOM_GetAdjacentRoomsList",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_LevelDefs_GetLine",
+        "DrlgRoomGetAdjacentRoomsList",
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelDefsGetLine",
         "AUTOMAP_AddLayer",
         "AUTOMAP_RevealRoom",
         "GetInstructionPointer",
@@ -1201,8 +1201,8 @@
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
         "AUTOMAP_RevealRoomCallback",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_LevelDefs_GetLine",
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelDefsGetLine",
         "AUTOMAP_AddLayer",
         "AUTOMAP_RevealRoom"
       ],
@@ -1231,7 +1231,7 @@
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
         "AUTOMAP_RevealTownCallback",
-        "TXT_LevelDefs_GetLine",
+        "LevelDefsGetLine",
         "AUTOMAP_AddLayer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1345,15 +1345,15 @@
         "AUTOMAP_GetUnitColor",
         "GetPlayerUnit_UI",
         "GetPlayerUnitPartyId",
-        "INVENTORY_GetOwnerGUID",
-        "TXT_MonStats_GetFlagsByBitOffset",
-        "SKILLS_GetStateTransformGfx",
-        "ITEMSTATS_CheckUnitHasStateFlagIndex",
+        "GetOwnerGUID",
+        "MonStatsGetFlagsByBitOffset",
+        "GetStateTransformGfx",
+        "CheckUnitHasStateFlagIndex",
         "MISSILE_GetOwnerUnit",
         "ROSTER_GetPetOwnershipRelation",
         "CheckFlags",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom"
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1443,7 +1443,7 @@
       "calledFunctions": [
         "AUTOMAP_DrawLevelName",
         "GetCurrentRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "CLIENT_GetLevelNameByLevelId",
         "DrawText0",
         "D2WinFontDrawText"
@@ -1764,7 +1764,7 @@
       "calledFunctions": [
         "AUTOMAP_DrawUnitMarker",
         "IsActive",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "AUTOMAP_GetUnitColor",
         "GetScreenX",
         "GetScreenY",
@@ -1776,10 +1776,10 @@
         "GetLocaleString",
         "DrawText0",
         "D2WinFontDrawText",
-        "TXT_MonStats_GetFlagsByBitOffset",
+        "MonStatsGetFlagsByBitOffset",
         "GetName",
-        "SKILLS_GetStateTransformGfx",
-        "ITEMSTATS_CheckUnitHasStateFlagIndex",
+        "GetStateTransformGfx",
+        "CheckUnitHasStateFlagIndex",
         "MISSILE_GetOwnerUnit",
         "GetPlayerUnitPartyId"
       ],
@@ -1815,8 +1815,8 @@
       "calledFunctions": [
         "AUTOMAP_DrawPartyMember",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetRosterArea",
         "GetActNoFromLevelNumber",
         "GetRosterPosition",
@@ -1855,8 +1855,8 @@
         "AUTOMAP_DrawPlayersAndParty",
         "GetNextRosterPlayer",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "UnitGetRoom",
+        "DrlgRoomGetAdjacentRoomsList",
         "AUTOMAP_DrawUnitMarker",
         "GetRosterPartyId",
         "GetRosterGUID",
@@ -1887,7 +1887,7 @@
       "calledFunctions": [
         "AUTOMAP_Draw",
         "GetPlayerUnit_Net",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "AUTOMAP_SetupPosition",
         "AUTOMAP_DrawMap",
         "AUTOMAP_DrawPlayersAndParty",

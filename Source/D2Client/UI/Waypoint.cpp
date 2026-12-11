@@ -194,7 +194,7 @@ D2_INLINE void __stdcall WAYPOINT_SendClosePacket() {
     }
 
     pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
     if (!pRoom) {
       return;
     }
@@ -290,7 +290,7 @@ void __stdcall WAYPOINT_PopulateList() {
 
     MaximumAmountOfWaypointInSelectedAct = 0;
     NoOtherWaypointAvailableBool = 0;
-    eD2LevelId eCurrentLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(UNIT::Player::GetPlayerUnit_UI()));
+    eD2LevelId eCurrentLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnit_UI()));
     for (int i = 0; i < 9; ++i) {
       gaWaypointListEntries[i].eLevelId = LEVEL_None;
       gaWaypointListEntries[i].bActivated = 0;
@@ -348,9 +348,9 @@ void __stdcall Unreferenced_0049c980() {
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     if (pUnit) {
       eAct eVar1;
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
-        eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+        eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         if (eLevel != LEVEL_None) {
           eVar1 = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
           Waypoint_SetWaypointArea((uint32_t)eVar1);
@@ -452,7 +452,7 @@ void __stdcall DRAW_UI_Waypoint() {
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
     sGfxData.nFrameNumber = 10 + (gbWaypointButtonPressed != 0);
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x111, 0x1a1 - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
-    eD2LevelId eCurrentLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(UNIT::Player::GetPlayerUnit_UI()));
+    eD2LevelId eCurrentLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnit_UI()));
     sGfxData.pDC6 = WaypointWaygateIcons;
     for (int nRow = 0; nRow < MaximumAmountOfWaypointInSelectedAct; ++nRow) {
       int nColor;
@@ -524,7 +524,7 @@ void __stdcall WAYPOINT_SendOpenPacket() {
     }
 
     pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
     if (!pRoom) {
       return;
     }
@@ -548,9 +548,9 @@ void __fastcall WAYPOINT_Init(uint8_t * pPacket) {
     pUnit = UNIT::Player::GetPlayerUnit_UI();
     if (pUnit) {
       eAct neAct;
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+      pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
-        eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+        eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         if (eLevel != LEVEL_None) {
           neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
           Waypoint_SetWaypointArea((uint32_t)neAct);

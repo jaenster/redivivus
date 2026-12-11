@@ -550,7 +550,7 @@
         "GetXPos",
         "GetYPos",
         "GetPathType",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetMaxDistance",
         "SCMD_QueuePacketForClient"
       ],
@@ -614,7 +614,7 @@
         "GetPathType",
         "GetLastPathPointX",
         "GetLastPathPointY",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetMaxDistance",
         "SCMD_QueuePacketForClient"
       ],
@@ -678,7 +678,7 @@
         "GetXPos",
         "GetYPos",
         "GetPathType",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "SCMD_QueuePacketForClient"
       ],
       "usedTypes": [
@@ -749,7 +749,7 @@
         "GetPathType",
         "GetLastPathPointX",
         "GetLastPathPointY",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "SCMD_QueuePacketForClient"
       ],
       "usedTypes": [
@@ -1987,7 +1987,7 @@
         "NET_D2GS_SERVER_Send_0x22_UpdateItemSkill",
         "CLIENT_GetGame",
         "FindUnitFromTable",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "SCMD_QueuePacketForClient"
       ],
       "usedTypes": [
@@ -2364,7 +2364,7 @@
         "NET_D2GS_SERVER_Send_0x5B_PlayerJoin",
         "GetPlayerData",
         "memset",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetPartyId",
         "GetGuildFlags",
         "SStrCopy",
@@ -2802,8 +2802,8 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetCurrentLifePercentage",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "CLIENTS_GetControlUnit",
         "SCMD_DispatchUnitPartyData",
         "SCMD_QueuePacketForClient",
@@ -2845,8 +2845,8 @@
       "calledFunctions": [
         "NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX",
         "GetItemComponent",
-        "ITEM_GetItemData_eD2ItemFlag",
-        "ITEM_EditItemData_eItemFlag",
+        "GetItemDataD2ItemFlag",
+        "EditItemDataItemFlag",
         "SerializeItem",
         "SCMD_QueuePacketForClient",
         "Send0x9DAllSocketedItems",
@@ -2908,9 +2908,9 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ITEM_GetContainingInventoryPage",
-        "ITEM_GetItemData_ePreviousPage",
-        "ITEM_SetItemData_ePage",
+        "GetContainingInventoryPage",
+        "GetItemDataPreviousPage",
+        "SetItemDataPage",
         "NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX"
       ],
       "usedTypes": [
@@ -3698,8 +3698,8 @@
         "FindUnitFromTable",
         "SCMD_QueuePacketForClient",
         "CLIENTS_GetControlUnit",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "UnitGetRoom",
+        "DrlgRoomGetAdjacentRoomsList",
         "GetYSP1",
         "GetXSP1"
       ],
@@ -4470,7 +4470,7 @@
       "calledFunctions": [
         "NET_D2GS_SERVER_Send_0x75_UPDATEROSTER",
         "SUNIT_GetClient",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetPartyId",
         "PLAYERLIST_GetFlags",
         "PLAYERLIST_IsPartied",
@@ -5808,12 +5808,12 @@
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
         "Send0x9DAllSocketedItems",
-        "ITEM_GetItemsTxt_bHasInv",
-        "ITEMFLAG_CheckFlag",
-        "INVENTORY_GetFirstItem",
-        "INVENTORY_GetNextItem",
+        "GetItemsTxtHasInv",
+        "CheckFlag",
+        "GetFirstItem",
+        "GetNextItem",
         "GetCarriedItem",
-        "ITEM_SetServerSideFlag",
+        "SetServerSideFlag",
         "NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX"
       ],
       "usedTypes": [
@@ -5851,8 +5851,8 @@
         "NET_D2GS_SERVER_Send_0x9C_ITEMEX",
         "CLIENTS_GetControlUnit",
         "GetItemComponent",
-        "ITEM_GetItemData_eD2ItemFlag",
-        "ITEM_EditItemData_eItemFlag",
+        "GetItemDataD2ItemFlag",
+        "EditItemDataItemFlag",
         "memset",
         "SerializeItem",
         "SCMD_QueuePacketForClient",
@@ -6364,12 +6364,12 @@
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
         "Send0x9CItemHandleInShop",
-        "ITEM_CheckItemData_ItemQualityIsMagicOrBetter",
+        "CheckItemDataItemQualityIsMagicOrBetter",
         "CheckItemFlag",
         "NET_D2GS_SERVER_Send_0x9C_ITEMEX",
-        "ITEM_GetContainingInventoryPage",
-        "ITEM_GetItemData_ePreviousPage",
-        "ITEM_SetItemData_ePage"
+        "GetContainingInventoryPage",
+        "GetItemDataPreviousPage",
+        "SetItemDataPage"
       ],
       "usedTypes": [
         "D2ClientStrc",

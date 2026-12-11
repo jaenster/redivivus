@@ -63,14 +63,14 @@ void __stdcall UI_UpdateNewStatSkillIcons() {
     pUnit = UNIT::Player::GetPlayerUnit_UI();
     bUIFlag = GetUIFlag(UI_NEWSTATS);
     if (bUIFlag) {
-      nPointsAvailable = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_statpts, 0);
+      nPointsAvailable = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_statpts, 0);
       if (nPointsAvailable) {
         goto update_new_skills_icon;
       }
 
       neD2UIvarsSetType = UI_RESET;
     } else {
-      nPointsAvailable = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_statpts, 0);
+      nPointsAvailable = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_statpts, 0);
       if (!nPointsAvailable || (bUIFlag = GetUIFlag(UI_STATSCREEN) , bUIFlag != 0)) {
         goto update_new_skills_icon;
       }
@@ -82,13 +82,13 @@ void __stdcall UI_UpdateNewStatSkillIcons() {
     update_new_skills_icon:
     bUIFlag = GetUIFlag(UI_NEWSKILLS);
     if (bUIFlag) {
-      nPointsAvailable = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_newskills, 0);
+      nPointsAvailable = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_newskills, 0);
       if (nPointsAvailable <= 0) {
         SetUIFlag(UI_NEWSKILLS, UI_RESET, 0);
         return;
       }
     } else {
-      nPointsAvailable = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_newskills, 0);
+      nPointsAvailable = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_newskills, 0);
       if (nPointsAvailable > 0) {
         bUIFlag = GetUIFlag(UI_SKILLTREE);
         if (!bUIFlag) {

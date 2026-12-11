@@ -35,11 +35,11 @@ const Extent = struct { s: u32, e: u32, roots: []const u32, name: []const u8 };
 const CARVE = [_]Extent{
     // A 16-aligned 0xCC that is an operand byte of the last instruction (call rel32 at
     // 0066a15d) is not a padded start.
-    .{ .s = 0x00669130, .e = 0x0066a19f, .roots = &.{}, .name = "CUBE_LoadCubeMainTable" },
+    .{ .s = 0x00669130, .e = 0x0066a19f, .roots = &.{}, .name = "LoadCubeMainTable" },
     .{ .s = 0x00401f10, .e = 0x004020c2, .roots = &.{}, .name = "GetSymbolNameForAddress" },
     .{ .s = 0x00409dd0, .e = 0x00409fea, .roots = &.{}, .name = "InitializePoolSystem" },
     // A branch past a padded start into its body: the switch table lies beyond.
-    .{ .s = 0x00626200, .e = 0x006266bc, .roots = &.{}, .name = "STATLIST_CalcCombinedStatValue" },
+    .{ .s = 0x00626200, .e = 0x006266bc, .roots = &.{}, .name = "CalcCombinedStatValue" },
     // An SEH prolog starts a function nothing calls (_tsopen_helper); its __finally funclet
     // is its root, not _tsopen_nolock's, and the funclet body the normal path calls is in it.
     .{ .s = 0x0069b08a, .e = 0x0069b7e3, .roots = &.{}, .name = "_tsopen_nolock" },

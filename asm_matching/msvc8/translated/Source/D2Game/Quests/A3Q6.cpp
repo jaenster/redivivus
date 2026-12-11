@@ -52,10 +52,10 @@ uint8_t __fastcall Q23_IsBlackenedTempleNotDone(::SGAMEDATA * pGame) {
 // 1.14d mac: 002326cf
 uint32_t __fastcall Q23_CheckDuranceOfHateLevel2(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheBlackenedTemple);
-    D2RoomStrc* pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pUnitRoom) {
       eD2LevelId eLevelId;
-      eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pUnitRoom);
+      eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pUnitRoom);
       if (eLevelId == LEVEL_DuranceOfHateLevel2) {
         return 0;
       }
@@ -170,13 +170,13 @@ BOOL __fastcall Q23_PlayerCheckDuranceLevel3Complete(::SGAMEDATA * pGame, D2Unit
     bool bQuestState;
     D2QuestDataStrc* pGuardianQuestData;
     D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       eD2LevelId eLevelId;
       /* GetQuestState(Guardian=0x16, Completed=0): skip players who already finished
                           */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGuardian, QUESTSTATE_Completed);
       if (!_bQuestState) {
-        eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+        eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         if (eLevelId == LEVEL_DuranceOfHateLevel3) {
           pGuardianQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheGuardian);
           /* GetQuestState(Guardian=0x16, Step0x11=0x0b): skip if quest already finalized
@@ -499,12 +499,12 @@ void __fastcall Q23_PartyMember_SetCompleted(::SGAMEDATA * pGame, D2UnitStrc * p
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
     if (neAct != ACT_III) {
       return;
@@ -615,7 +615,7 @@ void __fastcall Q23_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
       if (pBridgeObject) {
         D2Common::Units::ChangeAnimMode(pBridgeObject, 1);
         const int32_t nObjectClassId = UnitGetClass(pBridgeObject);
-        D2ObjectsTxt* pBridgeObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjectClassId);
+        D2ObjectsTxt* pBridgeObjectTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nObjectClassId);
         GAME::Event::SetEvent(pQuestData->pGame, pBridgeObject, 1, pQuestData->pGame->dwGameFrame + (pBridgeObjectTxt->FrameCnt[1] >> 8), 0, 0);
       }
     }
@@ -646,7 +646,7 @@ void __fastcall Q23_TimerCallback_MephistoApproach(D2QuestDataStrc * pQuestData,
         return;
       }
 
-      for (D2UnitStrc* pRoomUnit = D2Common::Units::UNITS_GetRoom(pUnit)->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
+      for (D2UnitStrc* pRoomUnit = D2Common::Units::UnitGetRoom(pUnit)->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
         if (D2Common::Units::GetTypeInline(pRoomUnit) != UNIT_PLAYER) {
           continue;
         }
@@ -659,7 +659,7 @@ void __fastcall Q23_TimerCallback_MephistoApproach(D2QuestDataStrc * pQuestData,
           } else if (eAnimMode == eD2MonsterAnimMode_ns::Neutral) {
             pA3Q6Data->nMephistoAnimMode = 2;
             D2Common::Units::ChangeAnimMode(pUnit, Walk);
-            D2Common::Units::RemoveCollision_Vector(pUnit);
+            D2Common::Units::RemoveCollisionVector(pUnit);
           }
 
           GAME::Event::SetEvent(pQuestData->pGame, pUnit, 7, pQuestData->pGame->dwGameFrame + 0x18, 0, 0);
@@ -706,7 +706,7 @@ void __fastcall Objects_InitFn45_MephistoBridge(D2ObjectInitFnArg * pInitArg) {
 // 1.14d mac: 00232a18
 void __fastcall Objects_InitFn44_HellGatePortal(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pDVar2 = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheGuardian);
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pInitArg->pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pInitArg->pRoom);
     if (eLevelId == LEVEL_OuterSteppes) {
       D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
       return;

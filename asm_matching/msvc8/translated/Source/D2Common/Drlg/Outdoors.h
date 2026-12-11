@@ -28,27 +28,27 @@ namespace D2Common { namespace Drlg { namespace Outdoors {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-void __stdcall DRLGOUTDOOR_ApplySubTileToGrid(int nBaseX, int nBaseY, struct D2UnkOutdoorStrc * pOutdoorCtx, struct D2DrlgCoordStrc * pCoords, struct D2LvlSubTxt * pLvlSub, int nOffset);
+void __stdcall ApplySubTileToGrid(int nBaseX, int nBaseY, struct D2UnkOutdoorStrc * pOutdoorCtx, struct D2DrlgCoordStrc * pCoords, struct D2LvlSubTxt * pLvlSub, int nOffset);
 // Shuffles candidate border subtile positions using current level seed, then tries each until `ValidateSubTilePlacement` approves and calls `ApplySubTileToGrid`. Defaults to random variant (pRect[5]) and returns as soon as a placement succeeds when the level flag indicates only one patch per run.
-BOOL __stdcall DRLGOUTDOOR_PlaceRandomBorderSubTiles(struct D2UnkOutdoorStrc * pOutdoorCtx, struct D2LvlSubTxt * pLevelPtr, int * pRect);
+BOOL __stdcall PlaceRandomBorderSubTiles(struct D2UnkOutdoorStrc * pOutdoorCtx, struct D2LvlSubTxt * pLevelPtr, int * pRect);
 // Checks that applying the LvlSub patch doesn’t conflict with existing floor/wall/shadow cells; returns false if any flagged tiles overlap and existing grids already set the same flags.
-BOOL __stdcall DRLGOUTDOOR_CheckSubTileOverlap(int32_t nRoomX, int32_t nRoomY, struct D2DrlgWallLayerGridsStrc * pDrlgUnkn, int * pnGroupEntry, struct D2LvlSubTxt * pLvlSubTxt);
+BOOL __stdcall CheckSubTileOverlap(int32_t nRoomX, int32_t nRoomY, struct D2DrlgWallLayerGridsStrc * pDrlgUnkn, int * pnGroupEntry, struct D2LvlSubTxt * pLvlSubTxt);
 // Finds adjacent level in vis array, returns bitmask (1 shifted by index+4).
-int32_t __fastcall DRLGOUTDOOR_GetAdjacentLevelVisMask(struct D2DrlgLevelStrc * pLevel, struct D2DrlgLevelStrc * pAdjacentLevel);
-// Given a vertex position on the outdoor level grid, determines which edge direction it lies on (N/S/E/W corner), then searches the level's orthogonal link list for a matching neighbor in that direction whose world-coordinate bounds contain the vertex. If found and the link type is 0, returns the adjacent level's visibility mask via DRLGOUTDOOR_GetAdjacentLevelVisMask; otherwise returns 0.
+int32_t __fastcall GetAdjacentLevelVisMask(struct D2DrlgLevelStrc * pLevel, struct D2DrlgLevelStrc * pAdjacentLevel);
+// Given a vertex position on the outdoor level grid, determines which edge direction it lies on (N/S/E/W corner), then searches the level's orthogonal link list for a matching neighbor in that direction whose world-coordinate bounds contain the vertex. If found and the link type is 0, returns the adjacent level's visibility mask via GetAdjacentLevelVisMask; otherwise returns 0.
 int32_t __fastcall GetOutLinkVisFlag(struct D2DrlgLevelStrc * pLevel, struct D2DrlgVertexStrc * pDrlgVertex);
 // Checks grid flags for 0x200 and returns D2DrlgCoordStrc from secondary layer.
-int32_t __fastcall DRLGOUTDOOR_GetPresetCoordFromGrid(struct D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY);
+int32_t __fastcall GetPresetCoordFromGrid(struct D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY);
 void __fastcall AlterAdjacentPresetGridCells(struct D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY);
 void __fastcall SetBlankGridCell(struct D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY);
 // Checks whether a grid cell at (x, y) has no preset placed on it.
 // Reads grid flags from the outdoor grid (offset 0x14+0x2c) and
 // returns TRUE if bit 10 (0x400 = preset flag) is NOT set.
 // Called as a validation callback during Act 5 secondary border placement
-// via DRLGOUTROOM_PlaceAct5SecondaryBorder -> AddSecondaryBorder.
-BOOL __fastcall DRLGOUTDOOR_IsGridCellPresetFree(struct D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY);
+// via sPlaceAct5SecondaryBorder -> AddSecondaryBorder.
+BOOL __fastcall IsGridCellPresetFree(struct D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY);
 // Tests grid flags against 0x1b81, returns 1 if cell is available.
-BOOL __fastcall DRLGOUTDOOR_IsGridCellEmpty(struct D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY);
+BOOL __fastcall IsGridCellEmpty(struct D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY);
 // Tests whether a rectangular area (sized from lvlprest txt SizeX/SizeY, optionally expanded by nOffset in the directions indicated by nFlags bits 0–3) can be placed at grid position (nX, nY) in the outdoor level. Returns 0 immediately if any cell falls outside the grid area or has any of the occupied/blocked grid flags (0x1b81); returns 1 if all cells are free.
 BOOL __fastcall TestOutdoorLevelPreset(struct D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY, int32_t nLevelPrestId, int32_t nOffset, int32_t nFlags);
 // Spawns an outdoor level preset at the given grid coordinates with specified preset ID and file index.
@@ -63,14 +63,14 @@ BOOL __fastcall SpawnRandomOutdoorDS1(struct D2DrlgLevelStrc * pLevel, int32_t n
 void __fastcall SpawnAct12Waypoint(struct D2DrlgLevelStrc * pLevel);
 // DRLG outdoor decorator that scatters up to nShrines special tiles into a wilderness level grid. Builds a list of all interior (x,y) cells, Fisher-Yates shuffles it using the level seed, then walks the shuffled cells placing a shrine/decoration where the collision grid is clear (flags & 0x1b81 == 0): writes a per-style grid value (gnOutdoorsGridWidthByLevel[style]) into one grid and sets flag 0x1000 in the collision grid, cycling the 0..3 style index each placement. Stops once nShrines are placed or cells exhausted. Mutates pLevel grids and seed; no return.
 void __fastcall SpawnAct12Shrines(struct D2DrlgLevelStrc * pLevel, int32_t nShrines);
-struct D2DrlgVertexStrc * __fastcall Unreferenced_00675290(struct D2DrlgLevelStrc * pLevel, int nIndex);
+struct D2DrlgVertexStrc * __fastcall GetAdjacentVertex(struct D2DrlgLevelStrc * pLevel, int nIndex);
 void __fastcall AddAct124SecondaryBorder(struct D2DrlgLevelStrc * pLevel, int32_t nLvlSubId, int32_t nLevelPrestId);
 // @sourcefile .\DRLG\Outdoors.cpp
-void __fastcall DRLGLEVEL_InitializeWithWildernessLevel(struct D2DrlgLevelStrc * pLevel);
-// Top-level outdoor level generator. Converts world-size tile coordinates to 8-tile grid units, initialises four DrlgGrid structures (outdoor, preset, and two auxiliary grids), builds the vertex mesh, simplifies outdoor points, then dispatches to the act-specific initialiser (InitAct1-5OutdoorLevel) before calling DRLGOUTDOOR_CreateOutdoorRoomExGrid. Level 0x86 (Harrogath Exterior) is forced to use the Act 2 (desert) path.
-void __fastcall DRLGOUTDOOR_GenerateLevel(struct D2DrlgLevelStrc * pLevel);
+void __fastcall InitWithWildernessLevel(struct D2DrlgLevelStrc * pLevel);
+// Top-level outdoor level generator. Converts world-size tile coordinates to 8-tile grid units, initialises four DrlgGrid structures (outdoor, preset, and two auxiliary grids), builds the vertex mesh, simplifies outdoor points, then dispatches to the act-specific initialiser (InitAct1-5OutdoorLevel) before calling sCreateOutdoorRoomExGrid. Level 0x86 (Harrogath Exterior) is forced to use the Act 2 (desert) path.
+void __fastcall GenerateLevel(struct D2DrlgLevelStrc * pLevel);
 // @sourcefile .\DRLG\Outdoors.cpp
-void __fastcall DRLGOUTDOOR_FreeOutdoorLevelData(struct D2DrlgLevelStrc * pLevel, BOOL bKeepRoomData);
+void __fastcall FreeOutdoorLevelData(struct D2DrlgLevelStrc * pLevel, BOOL bKeepRoomData);
 void __fastcall InitAct4OutdoorLevel(struct D2DrlgLevelStrc * pLevel);
 #endif // D2_MODULE_D2Common
 // 8 internal functions (defined in .cpp)

@@ -28,8 +28,8 @@ BOOL __stdcall DRAW_ShouldDrawEdges(int32_t nParam) {
     D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
     if (pRoom) {
       eD2LevelId eLevel;
-      eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-      pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel);
+      eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
+      pLevelTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eLevel);
       if (pLevelTxt->DrawEdges != '\0' && !nParam) {
         dwResMode = D2gfx::D2GFX::GetResolutionMode();
         if (dwResMode == 2) {
@@ -106,8 +106,8 @@ static void __stdcall GetIntensityFlagsForTile(int32_t nTileX, int32_t nTileY, i
       uint8_t byRed;
       uint8_t byGreen;
       uint8_t byBlue;
-      uint8_t byIntensity = (uint8_t)D2Common::Environment::DRLGENV_GetIntensityFromAct(Game::sgpDrlgAct);
-      D2Common::Environment::DRLGENV_GetLightColorFromAct(Game::sgpDrlgAct, &byRed, &byGreen, &byBlue);
+      uint8_t byIntensity = (uint8_t)D2Common::Environment::DrlgEnvGetIntensityFromAct(Game::sgpDrlgAct);
+      D2Common::Environment::DrlgEnvGetLightColorFromAct(Game::sgpDrlgAct, &byRed, &byGreen, &byBlue);
       for (nRow = 0; nRow < 8; nRow++) {
         for (nCol = 0; nCol < 8; nCol++) {
           pLightGrid->sLight.nRed = byRed;
@@ -163,10 +163,10 @@ static void __stdcall DRAW_CalcRoofLightGridOrtho(int32_t nScreenX, int32_t nScr
     }
 }
 
-// Populates a 6×6 grid of D2GfxLightExStrc entries for orthographic roof lighting. Reads the act's ambient light intensity and RGB color via DRLGENV_GetIntensityFromAct / DRLGENV_GetLightColorFromAct. Adjusts nScreenX by ±ScreenSizeX/4 for split-screen sides (nSplitSide 1/2). For each grid cell (skipping interior cells when bBorderOnly), sets screen-space X/Y position and either samples dynamic light (outdoor: DRAW_CoordIsInCoord) or fills with the flat ambient color (indoor). Output is written into the pParam array.
+// Populates a 6×6 grid of D2GfxLightExStrc entries for orthographic roof lighting. Reads the act's ambient light intensity and RGB color via DrlgEnvGetIntensityFromAct / DrlgEnvGetLightColorFromAct. Adjusts nScreenX by ±ScreenSizeX/4 for split-screen sides (nSplitSide 1/2). For each grid cell (skipping interior cells when bBorderOnly), sets screen-space X/Y position and either samples dynamic light (outdoor: DRAW_CoordIsInCoord) or fills with the flat ambient color (indoor). Output is written into the pParam array.
 // 1.14d mac: 000601b5
 void __stdcall DRAW_CalcRoofLightOrtho(D2GfxLightExStrc * pLightGrid, int32_t nScreenX, int32_t nScreenY, int32_t nTileX, int32_t nTileY, int32_t nIndoorFlag, int32_t nSplitSide, int32_t bBorderOnly) {
-    const uint8_t nIntensity = D2Common::Environment::DRLGENV_GetIntensityFromAct(Game::sgpDrlgAct);
+    const uint8_t nIntensity = D2Common::Environment::DrlgEnvGetIntensityFromAct(Game::sgpDrlgAct);
     D2GfxLightExStrc* pCurLight = pLightGrid;
     switch (nSplitSide) {
       case 1:
@@ -181,7 +181,7 @@ void __stdcall DRAW_CalcRoofLightOrtho(D2GfxLightExStrc * pLightGrid, int32_t nS
     uint8_t nRed;
     uint8_t nGreen;
     uint8_t nBlue;
-    D2Common::Environment::DRLGENV_GetLightColorFromAct(Game::sgpDrlgAct, &nRed, &nGreen, &nBlue);
+    D2Common::Environment::DrlgEnvGetLightColorFromAct(Game::sgpDrlgAct, &nRed, &nGreen, &nBlue);
     for (int nRow = 0; nRow < 6; ++nRow) {
       for (int nCol = 0; nCol < 6; ++nCol, ++pCurLight) {
         if (!bBorderOnly || !nCol && !nRow || nCol == 5 && !nRow || nCol == 5 && nRow == 5 || !nCol && nRow == 5) {
@@ -230,7 +230,7 @@ static void __stdcall DRAW_CalcRoofLightGridPerspective(int32_t nTileX, int32_t 
 // Fills a 6×6 grid of D2GfxLightExStrc light entries for a roof tile in perspective (3D) mode. Reads ambient intensity and RGB colour from the act DRLG environment, then for each grid point calls AdjustPerspectivePosition (depth != 0) or DRAW_CoordIsInCoord (depth == 0, orthographic fallback) to compute screen-space XY. Applies a horizontal split-screen offset when nSplitSide is 1 (left half) or 2 (right half). bBorderOnly restricts writes to the 4 border rows/columns.
 // 1.14d mac: 0005ff42
 void __stdcall DRAW_CalcRoofLightPerspective(D2GfxLightExStrc * pLightGrid, int32_t nTileX, int32_t nTileY, int32_t nDepth, int32_t nSplitSide, int32_t bBorderOnly) {
-    const uint8_t nIntensity = D2Common::Environment::DRLGENV_GetIntensityFromAct(Game::sgpDrlgAct);
+    const uint8_t nIntensity = D2Common::Environment::DrlgEnvGetIntensityFromAct(Game::sgpDrlgAct);
     D2GfxLightExStrc* pLightEntry = pLightGrid;
     int nScreenHalfAdj = 0;
     switch (nSplitSide) {
@@ -246,7 +246,7 @@ void __stdcall DRAW_CalcRoofLightPerspective(D2GfxLightExStrc * pLightGrid, int3
     uint8_t nRed;
     uint8_t nGreen;
     uint8_t nBlue;
-    D2Common::Environment::DRLGENV_GetLightColorFromAct(Game::sgpDrlgAct, &nRed, &nGreen, &nBlue);
+    D2Common::Environment::DrlgEnvGetLightColorFromAct(Game::sgpDrlgAct, &nRed, &nGreen, &nBlue);
 
     int nRow;
     int nCol;
@@ -394,7 +394,7 @@ void __fastcall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, int, D2Gam
     pDrawFloor->pGameView = pGameView;
 
     D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
-    pDrawFloor->bPerspectiveHasEffectOnSprite = pRoom && D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom))->DrawEdges && !nBorderType && D2gfx::D2GFX::GetResolutionMode() == 2;
+    pDrawFloor->bPerspectiveHasEffectOnSprite = pRoom && D2Common::DATATBLS::LvlTbls::LevelsGetLine(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom))->DrawEdges && !nBorderType && D2gfx::D2GFX::GetResolutionMode() == 2;
 
     pDrawFloor->nMinTileX = 0x7fffffff;
     pDrawFloor->nMaxTileX = -0x80000000;
@@ -427,8 +427,8 @@ void __fastcall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, int, D2Gam
       return;
     }
 
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppRooms, &nRoomCount);
-    D2LevelsTxt* pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRooms, &nRoomCount);
+    D2LevelsTxt* pLevelTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
     if (!pLevelTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x130);
       exit(-1);
@@ -437,10 +437,10 @@ void __fastcall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, int, D2Gam
     BOOL bNoFilter = !pLevelTxt->FloorFilter;
     for (int nRoomIdx = 0; nRoomIdx < nRoomCount; nRoomIdx++) {
       D2DrlgRoomCoordsStrc sRoomCoords;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(ppRooms[nRoomIdx], &sRoomCoords);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(ppRooms[nRoomIdx], &sRoomCoords);
       for (uint32_t nFloorLayer = 1; nFloorLayer < 3; nFloorLayer++) {
         BOOL bFiltered = !bNoFilter && nFloorLayer == 1;
-        D2DrlgTileDataStrc* pTile = D2Common::DUNGEON::Dungeon::DRLGROOM_GetFloorTilesFromRoom(ppRooms[nRoomIdx], &nTileCount);
+        D2DrlgTileDataStrc* pTile = D2Common::DUNGEON::Dungeon::DrlgRoomGetFloorTilesFromRoom(ppRooms[nRoomIdx], &nTileCount);
         while (nTileCount) {
           if (((uint32_t)pTile->nFlags >> 0xe & 7) == nFloorLayer) {
             vc8_thiscall(DrawFloorTile)(pDrawFloor, pTile, (void*)bFiltered, pDrawFloor->nX + pTile->nScreenX, pTile->nScreenY + pDrawFloor->nY, sRoomCoords.dwXStart + pTile->nPosX * 5, sRoomCoords.dwYStart + pTile->nPosY * 5);

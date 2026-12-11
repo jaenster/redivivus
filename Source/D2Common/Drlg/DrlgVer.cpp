@@ -30,7 +30,7 @@ namespace D2Common::Drlg::DrlgVer {
 // Allocates 0x14-byte vertex node.
 // @sourcefile .\DRLG\DrlgVer.cpp
 // 1.14d mac: 001508c0
-D2_INLINE D2DrlgVertexStrc * __fastcall DRLGVER_AllocVertex(D2PoolManagerStrc * pMemory, uint8_t nDirection) {
+D2_INLINE D2DrlgVertexStrc * __fastcall AllocVertex(D2PoolManagerStrc * pMemory, uint8_t nDirection) {
     D2DrlgVertexStrc* pVertex = D2_NEW_POOL_AT(pMemory, D2DrlgVertexStrc, ".\\DRLG\\DrlgVer.cpp", 0x13);
     memset(pVertex, 0, sizeof(*pVertex));
     pVertex->nDirection = nDirection;
@@ -38,7 +38,7 @@ D2_INLINE D2DrlgVertexStrc * __fastcall DRLGVER_AllocVertex(D2PoolManagerStrc * 
 }
 
 // Sets flags on a DRLG vertex. Always sets bit 0 (initialized flag). If nFlag is non-zero, also sets bit 1 (direction flag). From DrlgVer.cpp.
-static inline void __stdcall DRLGVER_SetVertexFlags(D2DrlgVertexStrc * pVertex, int nFlag) {
+static inline void __stdcall sSetVertexFlags(D2DrlgVertexStrc * pVertex, int nFlag) {
     pVertex->dwFlags |= 1;
     if (!nFlag) {
       return;
@@ -49,7 +49,7 @@ static inline void __stdcall DRLGVER_SetVertexFlags(D2DrlgVertexStrc * pVertex, 
 
 // DRLG room outline generation: walks a linked list of room-edge descriptors (pDrlgRoomData) and splits a 4-vertex rectangular boundary (pFirstVertex's linked ring) by inserting new vertices where each edge's coordinate range intersects the room. nDirection (case 0-3) selects which side/axis (Y top, X right, Y bottom, X left) and the sign of comparison; uses pDrlgCoord or an override coord on the descriptor. New vertices are allocated from the server memory pool (AllocServerMemory, 0x14 bytes), tagged with nDirection and dwFlags (bit0 always, bit1 if descriptor field at +8 is set), and spliced into the vertex list. Returns 0 / end-of-list pointer; halts via ErrorManager on an invalid direction case.
 // @sourcefile .\DRLG\DrlgVer.cpp
-void __stdcall DRLGVER_CreateVerticesFromEdges(D2PoolManagerStrc * pMemory, D2DrlgVertexStrc * pFirstVertex, D2DrlgCoordStrc * pDrlgCoord, uint8_t nDirection, D2DrlgOrthStrc * pDrlgRoomData) {
+void __stdcall CreateVerticesFromEdges(D2PoolManagerStrc * pMemory, D2DrlgVertexStrc * pFirstVertex, D2DrlgCoordStrc * pDrlgCoord, uint8_t nDirection, D2DrlgOrthStrc * pDrlgRoomData) {
     int nSign = 0;
     D2DrlgVertexStrc* pSecondVertex = pFirstVertex->pNext;
     D2DrlgVertexStrc* pThirdVertex = pFirstVertex->pNext->pNext;
@@ -129,7 +129,7 @@ void __stdcall DRLGVER_CreateVerticesFromEdges(D2PoolManagerStrc * pMemory, D2Dr
           continue;
         }
 
-        D2DrlgVertexStrc* pNewVertex = DRLGVER_AllocVertex(pMemory, nDirection);
+        D2DrlgVertexStrc* pNewVertex = AllocVertex(pMemory, nDirection);
         if (bAlongY) {
           pNewVertex->nPosX = pVertex->nPosX;
           pNewVertex->nPosY = nFirst;
@@ -142,9 +142,9 @@ void __stdcall DRLGVER_CreateVerticesFromEdges(D2PoolManagerStrc * pMemory, D2Dr
         pVertex = pNewVertex;
       }
 
-      DRLGVER_SetVertexFlags(pVertex, pDrlgRoomData->bIsDrlgTypePresetArea);
+      sSetVertexFlags(pVertex, pDrlgRoomData->bIsDrlgTypePresetArea);
       if (nSecond * nSign < nEnd * nSign) {
-        D2DrlgVertexStrc* pNewVertex = DRLGVER_AllocVertex(pMemory, nDirection);
+        D2DrlgVertexStrc* pNewVertex = AllocVertex(pMemory, nDirection);
         if (bAlongY) {
           pNewVertex->nPosX = pVertex->nPosX;
           pNewVertex->nPosY = nSecond;
@@ -159,7 +159,7 @@ void __stdcall DRLGVER_CreateVerticesFromEdges(D2PoolManagerStrc * pMemory, D2Dr
 }
 
 // Moves every vertex of the ring starting at pFirstVertex into room-relative coordinates.
-// 0067d030 is the out-of-line copy, with no callers; DRLGVER_CreateRoomVertices expands it.
+// 0067d030 is the out-of-line copy, with no callers; CreateRoomVertices expands it.
 static inline void DRLGVER_MakeVerticesRelative(D2DrlgVertexStrc * pFirstVertex, D2DrlgCoordStrc * pDrlgCoord) {
     D2DrlgVertexStrc* pVertex = pFirstVertex;
     do {
@@ -169,10 +169,10 @@ static inline void DRLGVER_MakeVerticesRelative(D2DrlgVertexStrc * pFirstVertex,
     } while (pVertex != pFirstVertex);
 }
 
-// Allocates and chains four D2DrlgVertexStrc corner nodes for the given room coordinate rect (temporarily shrinking width/height by 1, restoring after), then calls DRLGVER_CreateVerticesFromEdges to insert edge-interior vertices. Normalises all vertex positions relative to the room origin. Used during DRLG Vers layout to build the vertex ring describing a room's boundary polygon.
+// Allocates and chains four D2DrlgVertexStrc corner nodes for the given room coordinate rect (temporarily shrinking width/height by 1, restoring after), then calls CreateVerticesFromEdges to insert edge-interior vertices. Normalises all vertex positions relative to the room origin. Used during DRLG Vers layout to build the vertex ring describing a room's boundary polygon.
 // @sourcefile .\DRLG\DrlgVer.cpp
 // 1.14d mac: 0015091a
-void __fastcall DRLGVER_CreateRoomVertices(D2PoolManagerStrc * pMemory, D2DrlgVertexStrc * * ppVertices, D2DrlgCoordStrc * pDrlgCoord, uint8_t nDirection, D2DrlgOrthStrc * pDrlgRoomData) {
+void __fastcall CreateRoomVertices(D2PoolManagerStrc * pMemory, D2DrlgVertexStrc * * ppVertices, D2DrlgCoordStrc * pDrlgCoord, uint8_t nDirection, D2DrlgOrthStrc * pDrlgRoomData) {
     pDrlgCoord->nWidth--;
     pDrlgCoord->nHeight--;
     for (D2DrlgOrthStrc* pRoomData = pDrlgRoomData; pRoomData; pRoomData = pRoomData->pNext) {
@@ -205,7 +205,7 @@ void __fastcall DRLGVER_CreateRoomVertices(D2PoolManagerStrc * pMemory, D2DrlgVe
     pVertexNext->nPosX = pDrlgCoord->nPosX + pDrlgCoord->nWidth;
     pVertexNext->nPosY = pDrlgCoord->nPosY + pDrlgCoord->nHeight;
     pVertexNext->pNext = *ppVertices;
-    DRLGVER_CreateVerticesFromEdges(pMemory, *ppVertices, pDrlgCoord, nDirection, pDrlgRoomData);
+    CreateVerticesFromEdges(pMemory, *ppVertices, pDrlgCoord, nDirection, pDrlgRoomData);
     DRLGVER_MakeVerticesRelative(*ppVertices, pDrlgCoord);
 
     pDrlgCoord->nWidth++;
@@ -218,7 +218,7 @@ void __fastcall DRLGVER_CreateRoomVertices(D2PoolManagerStrc * pMemory, D2DrlgVe
 
 // @sourcefile .\DRLG\DrlgVer.cpp
 // 1.14d mac: 00150d54
-void __fastcall DRLGVER_FreeVertices(D2PoolManagerStrc * pMemory, D2DrlgVertexStrc * * ppVertices) {
+void __fastcall FreeVertices(D2PoolManagerStrc * pMemory, D2DrlgVertexStrc * * ppVertices) {
     if (!*ppVertices) {
       return;
     }
@@ -241,7 +241,7 @@ void __fastcall DRLGVER_FreeVertices(D2PoolManagerStrc * pMemory, D2DrlgVertexSt
     *ppVertices = 0;
 }
 
-void __fastcall Unreferenced_0067d250(D2DrlgVertexStrc * * ppVertices) {
+void __fastcall ReverseVertexList(D2DrlgVertexStrc * * ppVertices) {
     D2DrlgVertexStrc* pDVar2;
     D2DrlgVertexStrc* pDVar1 = *ppVertices;
     D2DrlgVertexStrc* pDVar3 = 0;
@@ -275,6 +275,6 @@ void __fastcall GetCoordDiff(D2DrlgVertexStrc * pDrlgVertex, int * pDiffX, int *
 }
 
 static void * keep_0067d030 = (0 ? (DRLGVER_MakeVerticesRelative(*(D2DrlgVertexStrc * *)0, *(D2DrlgCoordStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0067ce00 = (0 ? (DRLGVER_SetVertexFlags(*(D2DrlgVertexStrc * *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_0067ce00 = (0 ? (sSetVertexFlags(*(D2DrlgVertexStrc * *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::DrlgVer

@@ -57,7 +57,7 @@ uint8_t __fastcall Q35_ResetAncientsStatues(::SGAMEDATA * pGame, D2QuestDataStrc
           if (pAncient) {
             D2Common::Units::ChangeAnimMode(pAncient, 1);
             int t2_c6 = UnitGetClass(pAncient);
-            pObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(t2_c6);
+            pObjectTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(t2_c6);
             GAME::Event::SetEvent(pGame, pAncient, 1, (pObjectTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
             *pAncientAliveFlag = 0;
             *pAncientMode = 2;
@@ -127,19 +127,19 @@ static bool Q35_KillAndRemoveAncient(::SGAMEDATA * pGame, DWORD nUnitGUID) {
       return false;
     }
 
-    eD2States eUnitState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pAncientUnit, STATE_uninterruptable);
+    eD2States eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pAncientUnit, STATE_uninterruptable);
     if (eUnitState != STATE_none) {
       UNIT::SUnit::SetUninterruptableState(pAncientUnit, 0);
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pAncientUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pAncientUnit);
     if (pRoom) {
       D2ModeChangeStrc sMonsterKill;
       Monster::MonsterMode::MONMODE_InitModeChange(pAncientUnit, eD2MonsterAnimMode_ns::Dead, &sMonsterKill);
       Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGame, &sMonsterKill, 1);
       eUnitType = UNIT_MONSTER;
-      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pAncientUnit), eUnitType, nUnitGUID);
-      D2Common::Units::RemoveCollision_Vector(pAncientUnit);
+      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pAncientUnit), eUnitType, nUnitGUID);
+      D2Common::Units::RemoveCollisionVector(pAncientUnit);
       D2Common::Unit::RemoveUnitFromRoom(pAncientUnit);
     }
 
@@ -159,7 +159,7 @@ BOOL __stdcall Q35_PrepareAncientsForBattle(D2QuestDataStrc * pQuestData, D2Ques
         return 0;
       }
 
-      D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UNITS_GetRoom(pStatue), 0);
+      D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pStatue), 0);
       nStatueIdx++;
       pStatueGUID++;
     } while (nStatueIdx < 3);
@@ -169,7 +169,7 @@ BOOL __stdcall Q35_PrepareAncientsForBattle(D2QuestDataStrc * pQuestData, D2Ques
     do {
       pStatue = apStatues[nStatueIdx];
       D2Common::Units::ChangeAnimMode(pStatue, 3);
-      D2Common::Units::RemoveCollision_Vector(pStatue);
+      D2Common::Units::RemoveCollisionVector(pStatue);
       GAME::Event::SetEvent(pQuestData->pGame, pStatue, 7, pQuestData->pGame->dwGameFrame + 0x14, 0, 0);
       *pStatueGUID = 3;
       nStatueIdx++;
@@ -307,7 +307,7 @@ BOOL __fastcall Q35_UpdateQuestStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
       return 0;
     }
 
-    int32_t nPlayerLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
+    int32_t nPlayerLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
     if (nPlayerLevel < (int)((pGame->nDifficulty + 1) * 0x14)) {
       return 0;
     }
@@ -528,14 +528,14 @@ static void __stdcall RewardExperienceFromAncients(::SGAMEDATA * pQuestData, D2U
       ePlayerClassId = UnitGetClass(pUnit);
     }
 
-    int32_t pExpTxt = D2Common::DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(ePlayerClassId);
-    int nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    int32_t pExpTxt = D2Common::DATATBLS::DataTbls::ExperienceGetMaxLevel(ePlayerClassId);
+    int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     if (nLevel >= pExpTxt) {
       return;
     }
 
-    DWORD dwExpCurrentLevel = D2Common::DATATBLS::DataTbls::TXT_Experience_GetLineLevel(ePlayerClassId, nLevel + 1);
-    DWORD dwExpNextLevel = D2Common::DATATBLS::DataTbls::TXT_Experience_GetLineLevel(ePlayerClassId, nLevel);
+    DWORD dwExpCurrentLevel = D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(ePlayerClassId, nLevel + 1);
+    DWORD dwExpNextLevel = D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(ePlayerClassId, nLevel);
     if ((int)nExpRemaining > (int)(dwExpCurrentLevel - dwExpNextLevel)) {
       nExpRemaining = dwExpCurrentLevel - dwExpNextLevel;
     }
@@ -546,18 +546,18 @@ static void __stdcall RewardExperienceFromAncients(::SGAMEDATA * pQuestData, D2U
         return;
       }
 
-      nCurrentExp = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_nextexp, 0);
-      nExpNeeded = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
+      nCurrentExp = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_nextexp, 0);
+      nExpNeeded = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_experience, 0);
       nValue = nCurrentExp - nExpNeeded;
       if (!(nExpRemaining < nValue)) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_experience, nCurrentExp, 0);
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lastexp, nValue, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_experience, nCurrentExp, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_lastexp, nValue, 0);
         UNIT::SUnitMsg::PLAYERSTATS_LevelUp(pQuestData, pUnit);
         nExpRemaining -= nValue;
-        nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+        nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
       } else {
-        nExpRemaining += D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_experience, 0);
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_experience, nExpRemaining, 0);
+        nExpRemaining += D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_experience, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_experience, nExpRemaining, 0);
         nExpRemaining = 0;
       }
     } while (nLevel < pExpTxt);
@@ -573,17 +573,17 @@ void __fastcall Q35_SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * 
       return;
     }
 
-    int32_t nLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
+    int32_t nLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
     if (nLevel < (int)((pGame->nDifficulty + 1) * 0x14)) {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId == LEVEL_None) {
       return;
     }
@@ -634,7 +634,7 @@ BOOL __fastcall Q35_OnAncientsDefeated(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     BOOL bQuestCompleted;
     int32_t nAssertLine;
     D2BitBufferStrc* pBitBuffer;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       uint16_t nPlayerPartyId;
       pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RiteOfPassage);
@@ -643,9 +643,9 @@ BOOL __fastcall Q35_OnAncientsDefeated(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         exit(-1);
       }
 
-      nAssertLine = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
+      nAssertLine = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
       if (nAssertLine >= (int)((pGame->nDifficulty + 1) * 0x14)) {
-        eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+        eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         if (eLevelId == LEVEL_ArreatSummit) {
           pPlayerData = D2Common::Units::GetPlayerData(pUnit);
           pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
@@ -778,7 +778,7 @@ void __fastcall Q35_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
       pBitBuffer = GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer);
       bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_Completed);
       if (!bIsCompleted) {
-        nPosYSpawn2 = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pQuestArgs->pPlayer, UNITSTAT_level, 0);
+        nPosYSpawn2 = D2Common::Stats::StatsEx::GetUnitStat(pQuestArgs->pPlayer, UNITSTAT_level, 0);
         if (nPosYSpawn2 >= (int)((pQuestData->pGame->nDifficulty + 1) * 0x14)) {
           D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_Completed);
           D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_JustCompleted);
@@ -790,7 +790,7 @@ void __fastcall Q35_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q35_OnAncientsDefeated);
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q35_SetCannotComplete);
     QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q5.cpp", 0x34a);
-    UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x231, D2Common::Units::GetXPosFromDynamicPathUnit(pQuestArgs->pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pQuestArgs->pTarget), pQuestArgs->pGame, D2Common::Units::UNITS_GetRoom(pQuestArgs->pTarget), true, 0, 0);
+    UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x231, D2Common::Units::GetXPosFromDynamicPathUnit(pQuestArgs->pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pQuestArgs->pTarget), pQuestArgs->pGame, D2Common::Units::UnitGetRoom(pQuestArgs->pTarget), true, 0, 0);
     D2QuestDataStrc* pNextQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pNextQuestData) {
       /* FARPROC lpfn for IsBadCodePtr */ bIsCompleted = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
@@ -967,8 +967,8 @@ void __fastcall Q35_InitData(D2QuestDataStrc * pQuestData) {
 // [A5Q5 = Rite of Passage] Q35_OnPlayerDeath: if a player dies on the Arreat Summit before the Ancients are beaten, bumps the resurrection counter and resets the arena (Q35_ResetAncientsArena) so the fight restarts. No quest-state writes.
 // 1.14d mac: 0024203a
 void __fastcall Q35_OnPlayerDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId != LEVEL_ArreatSummit) {
       return;
     }
@@ -987,8 +987,8 @@ void __fastcall Q35_OnPlayerDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // [A5Q5 = Rite of Passage] QUEST_OnPlayerLeaveArreatSummit: decrements the on-summit player count when a player leaves; if reward not yet dropped, sets the "reset pending" flag. No quest-state writes.
 // 1.14d mac: 0024208f
 void __fastcall QUEST_OnPlayerLeaveArreatSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId != LEVEL_ArreatSummit) {
       return;
     }
@@ -1197,8 +1197,8 @@ BOOL __fastcall Q35_BootPlayerFromSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     D2UnitStrc* pUnit_00 = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, nUnitGUID);
     if (pUnit_00) {
       D2RoomStrc* pRoom;
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit_00);
-      eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      pRoom = D2Common::Units::UnitGetRoom(pUnit_00);
+      eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       if (eLevelId == LEVEL_ArreatSummit) {
         PLAYER::Player::PLAYER_DestroyPortalPair(pGame, pUnit);
       }
@@ -1280,7 +1280,7 @@ BOOL __fastcall OBJOP_A5Q5_WorldstonePortalActivate(D2ObjectOperateFnArg * pOper
         return 0;
       }
 
-      D2ObjectsTxt* pObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pOperation->nObjectClassId);
+      D2ObjectsTxt* pObjectTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       D2UnitStrc* pUnit = pOperation->sArg.pVictim;
       if (!pUnit) {
         eAnimMode = eD2ObjectAnimMode_ns::Neutral;
@@ -1292,7 +1292,7 @@ BOOL __fastcall OBJOP_A5Q5_WorldstonePortalActivate(D2ObjectOperateFnArg * pOper
         case eD2ObjectAnimMode_ns::Neutral:
           {
             D2Common::Units::ChangeAnimMode(pUnit, 1);
-            D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim), 0);
+            D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim), 0);
             pGame = pOperation->sArg.pGame;
             GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pObjectTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
             break;
@@ -1300,7 +1300,7 @@ BOOL __fastcall OBJOP_A5Q5_WorldstonePortalActivate(D2ObjectOperateFnArg * pOper
         case Opened:
           {
             A2Q6::TakeStairs(pOperation);
-            D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim), 1);
+            D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim), 1);
             return 0;
           }
       }
@@ -1313,10 +1313,10 @@ BOOL __fastcall OBJOP_A5Q5_WorldstonePortalActivate(D2ObjectOperateFnArg * pOper
 // 1.14d mac: 00242819
 BOOL __fastcall Q35_CountLivingPlayersOnSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2QuestDataStrc* pQuestData;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       eD2LevelId eLevel;
-      eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       if (eLevel == LEVEL_ArreatSummit && pUnit && pUnit->eAnimMode.ePlayerMode != Death && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
         pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RiteOfPassage);
         pQuestData->pQuestSpecificData.pA5Q5->nPlayersOnSummit++;
@@ -1329,12 +1329,12 @@ BOOL __fastcall Q35_CountLivingPlayersOnSummit(::SGAMEDATA * pGame, D2UnitStrc *
 // [A5Q5 = Rite of Passage] Q35_OnPlayerLeavesSummit: when a player leaves the summit mid-fight, recounts players present (ResurrectAncients); if none remain, resets the Ancients arena so the fight restarts fresh next entry. No quest-state writes.
 // 1.14d mac: 00242765
 void __fastcall Q35_OnPlayerLeavesSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId != LEVEL_ArreatSummit) {
       return;
     }

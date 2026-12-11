@@ -47,7 +47,7 @@ void __fastcall Q07_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
                          reward (skill point) not yet collected? If none of these 3 set -> Q1 still
                          open -> emit unfinished-Q1 gossip. */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_DenOfEvil, QUESTSTATE_RewardAwaits);
           if (!bQuestState) {
-            nGossipVariantMod2 = D2Common::Seed::UNIT_GetModuloFromSeed(&pQuestArgs->pPlayer->sSeed, 2);
+            nGossipVariantMod2 = D2Common::Seed::UnitGetModuloFromSeed(&pQuestArgs->pPlayer->sSeed, 2);
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x10a, nGossipVariantMod2);
             return;
           }

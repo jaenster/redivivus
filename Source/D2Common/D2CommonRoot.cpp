@@ -16,12 +16,12 @@
 namespace D2Common {
 
 // Sets eRoomExFlags from a lookup table indexed by nDrlgRoomsExNearCount. Appears to set initialization flags based on the number of neighboring RoomEx entries.
-static void __stdcall DRLGROOMEX_SetFlagsFromNearCount(D2RoomExStrc * pRoomEx) {
+static void __stdcall DrlgRoomExSetFlagsFromNearCount(D2RoomExStrc * pRoomEx) {
     pRoomEx->eRoomExFlags = Environment::gnTimeRates[pRoomEx->nDrlgRoomsExNearCount];
 }
 
 // 1.14d mac: 00142504
-int __fastcall ITEMTBLS_CalcExpr_ParseTokenType(char * szKey) {
+int __fastcall ItemTblsCalcExprParseTokenType(char * szKey) {
     int32_t nCmpResult = Storm::Source::SSTR::SStrCmpI(szKey, "min", 0x20);
     if (!nCmpResult) {
       return 0;
@@ -42,13 +42,13 @@ int __fastcall ITEMTBLS_CalcExpr_ParseTokenType(char * szKey) {
 }
 
 // 1.14d mac: 001425ac
-int __fastcall ITEMTBLS_CalcExpr_GetConstTwo(int nFunctionIndex) {
+int __fastcall ItemTblsCalcExprGetConstTwo(int nFunctionIndex) {
     return 2;
 }
 
 // Callback used by missile calc VM evaluator; maps calc opcode/context to GetSpecialParamValue.
 // 1.14d mac: 0018d5f4
-int32_t __fastcall MISSILE_CalcVMCallback_GetSpecialParam(uint32_t nCalcOp, D2MissileCalcContextStrc * pCalcCtx) {
+int32_t __fastcall MissileCalcVMCallbackGetSpecialParam(uint32_t nCalcOp, D2MissileCalcContextStrc * pCalcCtx) {
     if (!pCalcCtx) {
       return 0;
     }
@@ -57,7 +57,7 @@ int32_t __fastcall MISSILE_CalcVMCallback_GetSpecialParam(uint32_t nCalcOp, D2Mi
     return nSpecialParamValue;
 }
 
-static int __stdcall ITEMMOD_RollRandomInRange(int nRangeStart, int nRangeEnd, D2UnitStrc * pUnit) {
+static int __stdcall ItemModRollRandomInRange(int nRangeStart, int nRangeEnd, D2UnitStrc * pUnit) {
     if (nRangeEnd == nRangeStart) {
       return nRangeStart;
     }
@@ -68,15 +68,15 @@ static int __stdcall ITEMMOD_RollRandomInRange(int nRangeStart, int nRangeEnd, D
       nRangeStart = nSwap;
     }
 
-    uint32_t nSpan = ITEMS::Items::ITEM_GetItemData_wItemVersion(pUnit) >= 1 ? (nRangeEnd - nRangeStart + 1) : (nRangeEnd - nRangeStart);
-    return Seed::RANDOM_RandomNumberSelector(ITEMS::Items::GetItemSeed(pUnit), nSpan) + nRangeStart;
+    uint32_t nSpan = ITEMS::Items::GetItemDataItemVersion(pUnit) >= 1 ? (nRangeEnd - nRangeStart + 1) : (nRangeEnd - nRangeStart);
+    return Seed::RandomRandomNumberSelector(ITEMS::Items::GetItemSeed(pUnit), nSpan) + nRangeStart;
 }
 
-// DRLGPRESET_GetObjectTableActCount
+// DrlgPresetGetObjectTableActCount
 // Returns the count of valid entries in the object preset table for a given act.
 // Iterates the global object ID table (gpsPresetObjectTable) in strides of 6, returning
 // the index of the first zero entry. Max 150 entries per act (0x96).
-int32_t __stdcall DRLGPRESET_GetObjectTableActCount(uint8_t nActNo) {
+int32_t __stdcall DrlgPresetGetObjectTableActCount(uint8_t nActNo) {
     int nCount = 0;
     int nStride = 0;
     int* pObjectEntry = gpsPresetObjectTable + (uint32_t)nActNo * 0x96 + 1;
@@ -113,15 +113,15 @@ int32_t __stdcall DRLGPRESET_GetObjectTableActCount(uint8_t nActNo) {
     return nCount + 3;
 }
 
-// DRLGPRESET_GetObjectIdFromActTable
+// DrlgPresetGetObjectIdFromActTable
 // Looks up an object ID from the global object preset table indexed by act and slot.
 // Accesses gpsPresetObjectTable[(act * 0x96 + index) * 4]. Used during DS1 file parsing
 // to remap object preset IDs to actual object class IDs.
-int32_t __stdcall DRLGPRESET_GetObjectIdFromActTable(uint8_t nActNo, int32_t nIndex) {
+int32_t __stdcall DrlgPresetGetObjectIdFromActTable(uint8_t nActNo, int32_t nIndex) {
     return gpsPresetObjectTable[(uint32_t)nActNo * 0x96 + nIndex];
 }
 
-static void * keep_0061bb50 = (0 ? (DRLGROOMEX_SetFlagsFromNearCount(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0065c620 = (0 ? (ITEMMOD_RollRandomInRange(*(int *)0, *(int *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0061bb50 = (0 ? (DrlgRoomExSetFlagsFromNearCount(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0065c620 = (0 ? (ItemModRollRandomInRange(*(int *)0, *(int *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common

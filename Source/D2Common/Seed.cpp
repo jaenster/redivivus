@@ -9,43 +9,43 @@
 
 namespace D2Common::Seed {
 
-uint32_t __fastcall RNG_GetRandomInRange(D2SeedStrc * pSeed, int32_t nMax) {
+uint32_t __fastcall RngGetRandomInRange(D2SeedStrc * pSeed, int32_t nMax) {
     uint32_t lSeedNext = D2_SeedRoll(pSeed);
     return nMax - 1U & lSeedNext;
 }
 
-uint32_t __fastcall GetSeed_nSeedLow_Unref_0060dcf0(D2SeedStrc * pSeed) {
+uint32_t __fastcall GetSeedSeedLow(D2SeedStrc * pSeed) {
     return pSeed->nSeedLow;
 }
 
 // Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
 // Provenance: asm 00650dd0..00650dd9; unreferenced in 1.14d.
-static __time32_t __stdcall SEED_GetTime32(__time32_t * pTime) {
+static __time32_t __stdcall GetTime32(__time32_t * pTime) {
     __time32_t _Var1 = _time32(pTime);
     return _Var1;
 }
 
 // 1.14d mac: 00184e39
-uint32_t __fastcall SEED_GenerateRandomSeed(int32_t nSeedOffset) {
+uint32_t __fastcall GenerateRandomSeed(int32_t nSeedOffset) {
     __time32_t _Var1 = _time32(nullptr);
     DWORD dwTickCount = GetTickCount();
     return (((dwTickCount + _Var1 + nSeedOffset) * 0x19660d + 0x3c6ef35f) * 0x19660d + 0x3c6ef35f) * 0x19660d + 0x3c6ef35f & 0x7fffffff;
 }
 
 // 1.14d mac: 00184e6c
-void __fastcall SEED_InitDefault(D2SeedStrc * pSeed) {
+void __fastcall InitDefault(D2SeedStrc * pSeed) {
     pSeed->nSeedLow = 1;
     pSeed->nSeedHigh = 0x29a;
 }
 
 // 1.14d mac: 00184e81
-void __fastcall InitSeed_Param_666(D2SeedStrc * pSeed, int32_t nInitSeed) {
+void __fastcall InitSeedParam666(D2SeedStrc * pSeed, int32_t nInitSeed) {
     pSeed->nSeedLow = nInitSeed;
     pSeed->nSeedHigh = 666;
 }
 
 // 1.14d mac: 00184e95
-uint32_t __fastcall GetSeed_nSeedLow(D2SeedStrc * pSeed) {
+uint32_t __fastcall GetSeedSeedLow2(D2SeedStrc * pSeed) {
     return pSeed->nSeedLow;
 }
 
@@ -61,6 +61,6 @@ void __fastcall GetSeed(D2SeedStrc * pSeed, uint32_t * nSeedLow, uint32_t * nSee
     *nSeedHigh = pSeed->nSeedHigh;
 }
 
-static void * keep_00650dd0 = (0 ? (SEED_GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
+static void * keep_00650dd0 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Seed

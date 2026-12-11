@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Collisn/Collisn.cpp",
   "functions": [
     {
-      "name": "TileLibrary_AddCollision",
+      "name": "sTileLibraryAddCollision",
       "address": "0064c4c0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "TileLibrary_AddCollision",
+        "sTileLibraryAddCollision",
         "TileGetTileFlags"
       ],
       "usedTypes": [
@@ -45,7 +45,7 @@
       ]
     },
     {
-      "name": "TileLibrary_RemoveCollision",
+      "name": "sTileLibraryRemoveCollision",
       "address": "0064c580",
       "lines": [
         {
@@ -55,7 +55,7 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "TileLibrary_RemoveCollision",
+        "sTileLibraryRemoveCollision",
         "TileGetTileFlags"
       ],
       "usedTypes": [
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "name": "TileLibrary_SetCollision",
+      "name": "sTileLibrarySetCollision",
       "address": "0064c640",
       "lines": [
         {
@@ -96,7 +96,7 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "TileLibrary_SetCollision",
+        "sTileLibrarySetCollision",
         "TileGetTileFlags"
       ],
       "usedTypes": [
@@ -127,7 +127,7 @@
       ]
     },
     {
-      "name": "AddCollisionFlagToCoords",
+      "name": "sAddCollisionFlagToCoords",
       "address": "0064c700",
       "lines": [
         {
@@ -137,7 +137,7 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "AddCollisionFlagToCoords"
+        "sAddCollisionFlagToCoords"
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
@@ -166,7 +166,7 @@
       ]
     },
     {
-      "name": "TileLibrary_SetupCollision",
+      "name": "sTileLibraryInitCollision",
       "address": "0064c790",
       "lines": [
         {
@@ -176,12 +176,12 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "TileLibrary_SetupCollision",
+        "sTileLibraryInitCollision",
         "CoordsRoomToWorld",
         "AreSubtileCoordinatesInsideRoom",
-        "TileLibrary_AddCollision",
-        "TileLibrary_SetCollision",
-        "AddCollisionFlagToCoords"
+        "sTileLibraryAddCollision",
+        "sTileLibrarySetCollision",
+        "sAddCollisionFlagToCoords"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
@@ -215,7 +215,7 @@
       ]
     },
     {
-      "name": "TileLibrary_UpdateCollision",
+      "name": "TileLibraryUpdateCollision",
       "address": "0064c860",
       "lines": [
         {
@@ -225,12 +225,12 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "TileLibrary_UpdateCollision",
-        "DRLGROOM_GetCollisionGridFromRoom",
+        "TileLibraryUpdateCollision",
+        "DrlgRoomGetCollisionGridFromRoom",
         "CoordsRoomToWorld",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "TileLibrary_RemoveCollision",
-        "TileLibrary_AddCollision"
+        "DungeonFindRoomGame",
+        "sTileLibraryRemoveCollision",
+        "sTileLibraryAddCollision"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
@@ -268,16 +268,16 @@
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
         "AllocRoomCollisionGrid",
-        "DRLGROOM_GetRoomCoordinates",
+        "DrlgRoomGetRoomCoordinates",
         "AllocServerMemory",
-        "DRLGROOM_SetCollisionGridInRoom",
+        "DrlgRoomSetCollisionGridInRoom",
         "memset",
-        "DRLGROOM_GetAdjacentRoomsList",
-        "DRLGROOM_GetCollisionGridFromRoom",
-        "DRLGROOM_GetFloorTilesFromRoom",
-        "TileLibrary_SetupCollision",
-        "DRLGROOM_GetWallTilesFromRoom",
-        "DRLGROOM_GetRoofTilesFromRoom"
+        "DrlgRoomGetAdjacentRoomsList",
+        "DrlgRoomGetCollisionGridFromRoom",
+        "DrlgRoomGetFloorTilesFromRoom",
+        "sTileLibraryInitCollision",
+        "DrlgRoomGetWallTilesFromRoom",
+        "DrlgRoomGetRoofTilesFromRoom"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -312,9 +312,9 @@
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
         "FreeRoomCollisionGrid",
-        "DRLGROOM_GetCollisionGridFromRoom",
+        "DrlgRoomGetCollisionGridFromRoom",
         "FreeServerMemory",
-        "DRLGROOM_SetCollisionGridInRoom"
+        "DrlgRoomSetCollisionGridInRoom"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -334,7 +334,7 @@
       ]
     },
     {
-      "name": "COLLISN_CheckCellMask_RegArgs",
+      "name": "sCollisnCheckCellMaskRegArgs",
       "address": "0064ca50",
       "lines": [
         {
@@ -344,9 +344,9 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "COLLISN_CheckCellMask_RegArgs",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom"
+        "sCollisnCheckCellMaskRegArgs",
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom"
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
@@ -375,7 +375,7 @@
       ]
     },
     {
-      "name": "RemoveCollision_Vector1",
+      "name": "sRemoveCollisionVector1",
       "address": "0064caa0",
       "lines": [
         {
@@ -385,9 +385,9 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "RemoveCollision_Vector1",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom"
+        "sRemoveCollisionVector1",
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom"
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
@@ -416,7 +416,7 @@
       ]
     },
     {
-      "name": "AddCollision_Vector1",
+      "name": "sAddCollisionVector1",
       "address": "0064caf0",
       "lines": [
         {
@@ -426,9 +426,9 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "AddCollision_Vector1",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom"
+        "sAddCollisionVector1",
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom"
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
@@ -457,7 +457,7 @@
       ]
     },
     {
-      "name": "CheckCollision_BlockPlayerMissile",
+      "name": "CheckCollisionBlockPlayerMissile",
       "address": "0064cb30",
       "lines": [
         {
@@ -467,9 +467,9 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "CheckCollision_BlockPlayerMissile",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom"
+        "CheckCollisionBlockPlayerMissile",
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom"
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
@@ -509,8 +509,8 @@
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
         "AddCollision",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom"
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom"
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
@@ -550,8 +550,8 @@
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
         "RemoveCollision",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom"
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom"
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
@@ -580,7 +580,7 @@
       ]
     },
     {
-      "name": "CollisionGrid_CheckCollision_BoundingBox",
+      "name": "sCheckCollisionBoundingBox",
       "address": "0064cc30",
       "lines": [
         {
@@ -590,7 +590,7 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "CollisionGrid_CheckCollision_BoundingBox"
+        "sCheckCollisionBoundingBox"
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
@@ -614,7 +614,7 @@
       ]
     },
     {
-      "name": "CollisionGrid_RemoveCollision_BoundingBox",
+      "name": "sRemoveCollisionBoundingBox",
       "address": "0064cce0",
       "lines": [
         {
@@ -624,7 +624,7 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "CollisionGrid_RemoveCollision_BoundingBox"
+        "sRemoveCollisionBoundingBox"
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
@@ -649,7 +649,7 @@
       ]
     },
     {
-      "name": "CollisionGrid_AddCollision_BoundingBox",
+      "name": "sAddCollisionBoundingBox",
       "address": "0064cd70",
       "lines": [
         {
@@ -659,7 +659,7 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "CollisionGrid_AddCollision_BoundingBox"
+        "sAddCollisionBoundingBox"
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
@@ -684,7 +684,7 @@
       ]
     },
     {
-      "name": "BoundnigBox_AdaptBoundingBoxToGrid",
+      "name": "sBoundnigBoxAdaptBoundingBoxToGrid",
       "address": "0064cdf0",
       "lines": [
         {
@@ -694,8 +694,8 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "BoundnigBox_AdaptBoundingBoxToGrid",
-        "DRLGROOM_GetCollisionGridFromRoom"
+        "sBoundnigBoxAdaptBoundingBoxToGrid",
+        "DrlgRoomGetCollisionGridFromRoom"
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
@@ -720,7 +720,7 @@
       ]
     },
     {
-      "name": "CheckCollision_BoundingBox",
+      "name": "CheckCollisionBoundingBox",
       "address": "0064ceb0",
       "lines": [
         {
@@ -730,11 +730,11 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "BoundnigBox_AdaptBoundingBoxToGrid",
-        "CheckCollision_BoundingBox",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom",
-        "CollisionGrid_CheckCollision_BoundingBox"
+        "sBoundnigBoxAdaptBoundingBoxToGrid",
+        "CheckCollisionBoundingBox",
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom",
+        "sCheckCollisionBoundingBox"
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
@@ -761,7 +761,7 @@
       ]
     },
     {
-      "name": "CheckCollision_BlockPlayer_BoundingBox",
+      "name": "CheckCollisionBlockPlayerBoundingBox",
       "address": "0064cf50",
       "lines": [
         {
@@ -771,12 +771,12 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "CheckCollision_BoundingBox",
-        "CheckCollision_BlockPlayer_BoundingBox",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom",
-        "BoundnigBox_AdaptBoundingBoxToGrid",
-        "CollisionGrid_CheckCollision_BoundingBox"
+        "CheckCollisionBoundingBox",
+        "CheckCollisionBlockPlayerBoundingBox",
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom",
+        "sBoundnigBoxAdaptBoundingBoxToGrid",
+        "sCheckCollisionBoundingBox"
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
@@ -801,7 +801,7 @@
       ]
     },
     {
-      "name": "RemoveCollision_BoundingBox",
+      "name": "RemoveCollisionBoundingBox",
       "address": "0064cff0",
       "lines": [
         {
@@ -811,11 +811,11 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "RemoveCollision_BoundingBox",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom",
-        "BoundnigBox_AdaptBoundingBoxToGrid",
-        "CollisionGrid_RemoveCollision_BoundingBox"
+        "RemoveCollisionBoundingBox",
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom",
+        "sBoundnigBoxAdaptBoundingBoxToGrid",
+        "sRemoveCollisionBoundingBox"
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
@@ -840,7 +840,7 @@
       ]
     },
     {
-      "name": "AddCollision_BoundingBox",
+      "name": "AddCollisionBoundingBox",
       "address": "0064d060",
       "lines": [
         {
@@ -850,11 +850,11 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "AddCollision_BoundingBox",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom",
-        "BoundnigBox_AdaptBoundingBoxToGrid",
-        "CollisionGrid_AddCollision_BoundingBox"
+        "AddCollisionBoundingBox",
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom",
+        "sBoundnigBoxAdaptBoundingBoxToGrid",
+        "sAddCollisionBoundingBox"
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
@@ -921,7 +921,7 @@
       ]
     },
     {
-      "name": "CheckCollision_Cross",
+      "name": "sCheckCollisionCross",
       "address": "0064d100",
       "lines": [
         {
@@ -931,10 +931,10 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "CheckCollision_Cross",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom",
-        "COLLISN_CheckCellMask_RegArgs"
+        "sCheckCollisionCross",
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom",
+        "sCollisnCheckCellMaskRegArgs"
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
@@ -964,7 +964,7 @@
       ]
     },
     {
-      "name": "COLLISN_CheckCellMaskOrBlocked",
+      "name": "sCollisnCheckCellMaskOrBlocked",
       "address": "0064d450",
       "lines": [
         {
@@ -974,9 +974,9 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "COLLISN_CheckCellMaskOrBlocked",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom"
+        "sCollisnCheckCellMaskOrBlocked",
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom"
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
@@ -1005,7 +1005,7 @@
       ]
     },
     {
-      "name": "CheckCollision_BoundingBox1",
+      "name": "sCheckCollisionBoundingBox1",
       "address": "0064d4a0",
       "lines": [
         {
@@ -1015,8 +1015,8 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "CheckCollision_BoundingBox1",
-        "CheckCollision_BoundingBox"
+        "sCheckCollisionBoundingBox1",
+        "CheckCollisionBoundingBox"
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
@@ -1045,7 +1045,7 @@
       ]
     },
     {
-      "name": "CheckCollision_BlockPlayer_Cross",
+      "name": "sCheckCollisionBlockPlayerCross",
       "address": "0064d4e0",
       "lines": [
         {
@@ -1055,10 +1055,10 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "CheckCollision_BlockPlayer_Cross",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom",
-        "COLLISN_CheckCellMask_RegArgs"
+        "sCheckCollisionBlockPlayerCross",
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom",
+        "sCollisnCheckCellMaskRegArgs"
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
@@ -1087,7 +1087,7 @@
       ]
     },
     {
-      "name": "CheckCollision_BlockPlayer_BoundingBox1",
+      "name": "sCheckCollisionBlockPlayerBoundingBox1",
       "address": "0064d7c0",
       "lines": [
         {
@@ -1097,8 +1097,8 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "CheckCollision_BlockPlayer_BoundingBox1",
-        "CheckCollision_BlockPlayer_BoundingBox"
+        "sCheckCollisionBlockPlayerBoundingBox1",
+        "CheckCollisionBlockPlayerBoundingBox"
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
@@ -1126,7 +1126,7 @@
       ]
     },
     {
-      "name": "CheckCollision_Vector",
+      "name": "CheckCollisionVector",
       "address": "0064d800",
       "lines": [
         {
@@ -1136,9 +1136,9 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "CheckCollision_Vector",
-        "COLLISN_CheckCellMask_RegArgs",
-        "CheckCollision_BoundingBox"
+        "CheckCollisionVector",
+        "sCollisnCheckCellMaskRegArgs",
+        "CheckCollisionBoundingBox"
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
@@ -1176,7 +1176,7 @@
       ]
     },
     {
-      "name": "CheckCollision_BlockAll_Type",
+      "name": "CheckCollisionBlockAllType",
       "address": "0064d870",
       "lines": [
         {
@@ -1186,10 +1186,10 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "CheckCollision_BlockAll_Type",
-        "COLLISN_CheckCellMaskOrBlocked",
-        "CheckCollision_Cross",
-        "CheckCollision_BoundingBox1"
+        "CheckCollisionBlockAllType",
+        "sCollisnCheckCellMaskOrBlocked",
+        "sCheckCollisionCross",
+        "sCheckCollisionBoundingBox1"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1222,7 +1222,7 @@
       ]
     },
     {
-      "name": "CheckCollision_BlockPlayer_Type",
+      "name": "CheckCollisionBlockPlayerType",
       "address": "0064d910",
       "lines": [
         {
@@ -1232,10 +1232,10 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "CheckCollision_BlockPlayer_Type",
-        "COLLISN_CheckCellMaskOrBlocked",
-        "CheckCollision_BlockPlayer_Cross",
-        "CheckCollision_BlockPlayer_BoundingBox1"
+        "CheckCollisionBlockPlayerType",
+        "sCollisnCheckCellMaskOrBlocked",
+        "sCheckCollisionBlockPlayerCross",
+        "sCheckCollisionBlockPlayerBoundingBox1"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1269,7 +1269,7 @@
       ]
     },
     {
-      "name": "CheckCollision_BlockAll_Width",
+      "name": "CheckCollisionBlockAllWidth",
       "address": "0064d9b0",
       "lines": [
         {
@@ -1279,10 +1279,10 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "CheckCollision_BlockAll_Width",
-        "COLLISN_CheckCellMaskOrBlocked",
-        "CheckCollision_Cross",
-        "CheckCollision_BoundingBox1"
+        "CheckCollisionBlockAllWidth",
+        "sCollisnCheckCellMaskOrBlocked",
+        "sCheckCollisionCross",
+        "sCheckCollisionBoundingBox1"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1315,7 +1315,7 @@
       ]
     },
     {
-      "name": "RemoveCollision_Cross",
+      "name": "sRemoveCollisionCross",
       "address": "0064da40",
       "lines": [
         {
@@ -1325,9 +1325,9 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "RemoveCollision_Cross",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom"
+        "sRemoveCollisionCross",
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom"
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
@@ -1357,7 +1357,7 @@
       ]
     },
     {
-      "name": "COLLISN_ClearCellMask",
+      "name": "sCollisnClearCellMask",
       "address": "0064db70",
       "lines": [
         {
@@ -1367,9 +1367,9 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "COLLISN_ClearCellMask",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom"
+        "sCollisnClearCellMask",
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom"
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
@@ -1398,7 +1398,7 @@
       ]
     },
     {
-      "name": "RemoveCollision_BoundingBox1",
+      "name": "sRemoveCollisionBoundingBox1",
       "address": "0064dbc0",
       "lines": [
         {
@@ -1408,8 +1408,8 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "RemoveCollision_BoundingBox1",
-        "RemoveCollision_BoundingBox"
+        "sRemoveCollisionBoundingBox1",
+        "RemoveCollisionBoundingBox"
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
@@ -1437,7 +1437,7 @@
       ]
     },
     {
-      "name": "RemoveCollision_Vector",
+      "name": "RemoveCollisionVector",
       "address": "0064dc00",
       "lines": [
         {
@@ -1447,9 +1447,9 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "RemoveCollision_Vector",
-        "RemoveCollision_Vector1",
-        "RemoveCollision_BoundingBox"
+        "RemoveCollisionVector",
+        "sRemoveCollisionVector1",
+        "RemoveCollisionBoundingBox"
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
@@ -1486,7 +1486,7 @@
       ]
     },
     {
-      "name": "AddCollision_Cross",
+      "name": "sAddCollisionCross",
       "address": "0064dc80",
       "lines": [
         {
@@ -1496,9 +1496,9 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "AddCollision_Cross",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom"
+        "sAddCollisionCross",
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom"
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
@@ -1527,7 +1527,7 @@
       ]
     },
     {
-      "name": "COLLISN_SetCellMask",
+      "name": "sCollisnSetCellMask",
       "address": "0064ddb0",
       "lines": [
         {
@@ -1537,9 +1537,9 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "COLLISN_SetCellMask",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom"
+        "sCollisnSetCellMask",
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom"
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
@@ -1568,7 +1568,7 @@
       ]
     },
     {
-      "name": "AddCollision_BoundingBox1",
+      "name": "sAddCollisionBoundingBox1",
       "address": "0064ddf0",
       "lines": [
         {
@@ -1578,8 +1578,8 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "AddCollision_BoundingBox1",
-        "AddCollision_BoundingBox"
+        "sAddCollisionBoundingBox1",
+        "AddCollisionBoundingBox"
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
@@ -1607,7 +1607,7 @@
       ]
     },
     {
-      "name": "AddCollision_Vector",
+      "name": "AddCollisionVector",
       "address": "0064de30",
       "lines": [
         {
@@ -1617,9 +1617,9 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "AddCollision_Vector",
-        "AddCollision_Vector1",
-        "AddCollision_BoundingBox"
+        "AddCollisionVector",
+        "sAddCollisionVector1",
+        "AddCollisionBoundingBox"
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
@@ -1671,12 +1671,12 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "FIELDTBLS_AllocPoint",
+        "AllocPoint",
         "SetXY",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "CheckCollision_BlockAll_Width",
-        "FIELDTBLS_TracePathCheckCollision",
-        "FIELDTBLS_FreePoint"
+        "DungeonFindRoomGame",
+        "CheckCollisionBlockAllWidth",
+        "TracePathCheckCollision",
+        "FreePoint"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1736,8 +1736,8 @@
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
         "TestCollision",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom"
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom"
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
@@ -1767,7 +1767,7 @@
       ]
     },
     {
-      "name": "GetFreeCoordinates_WithMaxDistance",
+      "name": "GetFreeCoordinatesWithMaxDistance",
       "address": "0064e780",
       "lines": [
         {
@@ -1777,7 +1777,7 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "GetFreeCoordinates_WithMaxDistance",
+        "GetFreeCoordinatesWithMaxDistance",
         "GetFreeCoordinates"
       ],
       "usedTypes": [
@@ -1814,7 +1814,7 @@
       ]
     },
     {
-      "name": "GetFreeCoordinates_WithNeighboorRooms",
+      "name": "GetFreeCoordinatesWithNeighboorRooms",
       "address": "0064e7b0",
       "lines": [
         {
@@ -1824,7 +1824,7 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "GetFreeCoordinates_WithNeighboorRooms",
+        "GetFreeCoordinatesWithNeighboorRooms",
         "GetFreeCoordinates"
       ],
       "usedTypes": [
@@ -1857,7 +1857,7 @@
       ]
     },
     {
-      "name": "GetFreeCoordinates_WithIncrementValue",
+      "name": "GetFreeCoordinatesWithIncrementValue",
       "address": "0064e7e0",
       "lines": [
         {
@@ -1867,7 +1867,7 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "GetFreeCoordinates_WithIncrementValue",
+        "GetFreeCoordinatesWithIncrementValue",
         "GetFreeCoordinates"
       ],
       "usedTypes": [
@@ -1900,7 +1900,7 @@
       ]
     },
     {
-      "name": "GetFreeCoordinates_WithFieldCoords",
+      "name": "GetFreeCoordinatesWithFieldCoords",
       "address": "0064e810",
       "lines": [
         {
@@ -1910,7 +1910,7 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "GetFreeCoordinates_WithFieldCoords",
+        "GetFreeCoordinatesWithFieldCoords",
         "GetFreeCoordinates"
       ],
       "usedTypes": [
@@ -1951,7 +1951,7 @@
       ]
     },
     {
-      "name": "COLLISION_FindFreeCoordSpiral",
+      "name": "FindFreeCoordSpiral",
       "address": "0064e840",
       "lines": [
         {
@@ -1961,11 +1961,11 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "COLLISION_FindFreeCoordSpiral",
-        "DRLGROOM_GetRoomCoordinates",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_GetCollisionGridFromRoom",
-        "CheckCollision_BoundingBox"
+        "FindFreeCoordSpiral",
+        "DrlgRoomGetRoomCoordinates",
+        "DungeonFindRoomGame",
+        "DrlgRoomGetCollisionGridFromRoom",
+        "CheckCollisionBoundingBox"
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
@@ -2003,7 +2003,7 @@
       ]
     },
     {
-      "name": "AddCollision_Width",
+      "name": "AddCollisionWidth",
       "address": "0064ea00",
       "lines": [
         {
@@ -2013,10 +2013,10 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "AddCollision_Width",
-        "COLLISN_SetCellMask",
-        "AddCollision_Cross",
-        "AddCollision_BoundingBox"
+        "AddCollisionWidth",
+        "sCollisnSetCellMask",
+        "sAddCollisionCross",
+        "AddCollisionBoundingBox"
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
@@ -2049,7 +2049,7 @@
       ]
     },
     {
-      "name": "AddCollision_Type",
+      "name": "AddCollisionType",
       "address": "0064ea90",
       "lines": [
         {
@@ -2059,10 +2059,10 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "AddCollision_Type",
-        "AddCollision_Cross",
-        "COLLISN_SetCellMask",
-        "AddCollision_BoundingBox1"
+        "AddCollisionType",
+        "sAddCollisionCross",
+        "sCollisnSetCellMask",
+        "sAddCollisionBoundingBox1"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2094,7 +2094,7 @@
       ]
     },
     {
-      "name": "RemoveCollision_Width",
+      "name": "RemoveCollisionWidth",
       "address": "0064eba0",
       "lines": [
         {
@@ -2104,10 +2104,10 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "RemoveCollision_Width",
-        "COLLISN_ClearCellMask",
-        "RemoveCollision_Cross",
-        "RemoveCollision_BoundingBox1"
+        "RemoveCollisionWidth",
+        "sCollisnClearCellMask",
+        "sRemoveCollisionCross",
+        "sRemoveCollisionBoundingBox1"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2139,7 +2139,7 @@
       ]
     },
     {
-      "name": "RemoveCollision_Type",
+      "name": "RemoveCollisionType",
       "address": "0064ec10",
       "lines": [
         {
@@ -2149,10 +2149,10 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "RemoveCollision_Type",
-        "RemoveCollision_Cross",
-        "COLLISN_ClearCellMask",
-        "RemoveCollision_BoundingBox1"
+        "RemoveCollisionType",
+        "sRemoveCollisionCross",
+        "sCollisnClearCellMask",
+        "sRemoveCollisionBoundingBox1"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2184,7 +2184,7 @@
       ]
     },
     {
-      "name": "RemoveGetCollision_Width",
+      "name": "RemoveGetCollisionWidth",
       "address": "0064ed20",
       "lines": [
         {
@@ -2194,10 +2194,10 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "RemoveGetCollision_Width",
-        "RemoveCollision_Width",
-        "CheckCollision_BlockAll_Width",
-        "AddCollision_Width"
+        "RemoveGetCollisionWidth",
+        "RemoveCollisionWidth",
+        "CheckCollisionBlockAllWidth",
+        "AddCollisionWidth"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2242,7 +2242,7 @@
       ]
     },
     {
-      "name": "RemoveGetCollision_Type",
+      "name": "RemoveGetCollisionType",
       "address": "0064eda0",
       "lines": [
         {
@@ -2252,10 +2252,10 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "RemoveGetCollision_Type",
-        "RemoveCollision_Type",
-        "CheckCollision_BlockAll_Type",
-        "AddCollision_Type"
+        "RemoveGetCollisionType",
+        "RemoveCollisionType",
+        "CheckCollisionBlockAllType",
+        "AddCollisionType"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2299,7 +2299,7 @@
       ]
     },
     {
-      "name": "UpdateGetCollision_Unused",
+      "name": "UpdateGetCollision",
       "address": "0064ee20",
       "lines": [
         {
@@ -2309,10 +2309,10 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "UpdateGetCollision_Unused",
-        "RemoveCollision_Type",
-        "CheckCollision_BlockPlayer_Type",
-        "AddCollision_Type"
+        "UpdateGetCollision",
+        "RemoveCollisionType",
+        "CheckCollisionBlockPlayerType",
+        "AddCollisionType"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2356,7 +2356,7 @@
       ]
     },
     {
-      "name": "UpdateGetCollision_Width",
+      "name": "UpdateGetCollisionWidth",
       "address": "0064ee70",
       "lines": [
         {
@@ -2366,10 +2366,10 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "UpdateGetCollision_Width",
-        "RemoveCollision_Width",
-        "CheckCollision_BlockAll_Width",
-        "AddCollision_Width"
+        "UpdateGetCollisionWidth",
+        "RemoveCollisionWidth",
+        "CheckCollisionBlockAllWidth",
+        "AddCollisionWidth"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2418,7 +2418,7 @@
       ]
     },
     {
-      "name": "UpdateCollision_Width",
+      "name": "UpdateCollisionWidth",
       "address": "0064eed0",
       "lines": [
         {
@@ -2428,9 +2428,9 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "UpdateCollision_Width",
-        "RemoveCollision_Width",
-        "AddCollision_Width"
+        "UpdateCollisionWidth",
+        "RemoveCollisionWidth",
+        "AddCollisionWidth"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2475,7 +2475,7 @@
       ]
     },
     {
-      "name": "UpdateGetCollision_Type",
+      "name": "UpdateGetCollisionType",
       "address": "0064ef10",
       "lines": [
         {
@@ -2485,10 +2485,10 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "UpdateGetCollision_Type",
-        "RemoveCollision_Type",
-        "CheckCollision_BlockPlayer_Type",
-        "AddCollision_Type"
+        "UpdateGetCollisionType",
+        "RemoveCollisionType",
+        "CheckCollisionBlockPlayerType",
+        "AddCollisionType"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2536,7 +2536,7 @@
       ]
     },
     {
-      "name": "UpdateCollision_Type",
+      "name": "UpdateCollisionType",
       "address": "0064efa0",
       "lines": [
         {
@@ -2546,9 +2546,9 @@
       ],
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
-        "UpdateCollision_Type",
-        "RemoveCollision_Type",
-        "AddCollision_Type"
+        "UpdateCollisionType",
+        "RemoveCollisionType",
+        "AddCollisionType"
       ],
       "usedTypes": [
         "D2RoomStrc",

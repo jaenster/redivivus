@@ -424,8 +424,8 @@ void __stdcall UI_DrawPartyButtons(D2UiPartyStrc * pUiParty) {
 
       if (pUiParty->pPartyButtons[i].nButtonType == 1) {
         BOOL bShowRedBox = 0;
-        D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-        if (!pRoom || !D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+        if (!pRoom || !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
           bShowRedBox = 1;
         }
 
@@ -763,11 +763,11 @@ static void ROSTER_DrawPlayerTooltip(D2RosterStrc * pRoster) {
 void __stdcall UI_HandlePartyButtonTooltips() {
     D2UiPartyStrc* pRow = pUiParty;
     D2RosterStrc* pFirstPlayer = GAME::Roster::GetNextRosterPlayer(nullptr);
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(UNIT::Player::GetPlayerUnit_UI());
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnit_UI());
     BOOL bInTown = 0;
     D2RosterStrc* pRosterPlayer = GAME::Roster::GetNextRosterPlayer(pFirstPlayer);
     cRed = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0, 0);
-    if (pRoom && D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+    if (pRoom && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
       bInTown = 1;
     }
 
@@ -1022,8 +1022,8 @@ void __stdcall INPUT_PartyScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
                 }
 
                 if (pRow->pPartyButtons[i].nButtonType == 1) {
-                  D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-                  if (!pRoom || !D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+                  D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+                  if (!pRoom || !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
                     continue;
                   }
                 }
@@ -1118,8 +1118,8 @@ void __stdcall INPUT_PartyScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
                   }
 
                   if (pButtonField->nButtonType == 1) {
-                    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-                    if (!pRoom || !D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+                    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+                    if (!pRoom || !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
                       continue;
                     }
                   }

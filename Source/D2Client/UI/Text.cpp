@@ -3080,7 +3080,7 @@ void __fastcall TEXT_PrintGameString(uint16_t * wMessage, uint8_t nColor) {
     if (pNewMsg->color == 4 && pNewMsg->nLineCount == 1) {
       char szUtf8[256] = "";
       D2Lang::WideCharToUTF8(szUtf8, (const UnicodeChar*)pNewMsg->apwszLines[0], 0x100);
-      ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+      ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
       pIgnoreList->AddAccountMapping(szUtf8, 0x100);
     }
 
@@ -3466,7 +3466,7 @@ void __fastcall TEXT_HandleEventMessagePacket(D2Packet0x5aEventStructure * pMess
             break;
           case 1:
             if (!pMessageCtx->szName2[0]) {
-              D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pMessageCtx->nArg);
+              D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(pMessageCtx->nArg);
               if (pMonStatsTxt) {
                 nFormatStrId = 0xe3f;
                 pwszKiller = D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr);
@@ -3475,7 +3475,7 @@ void __fastcall TEXT_HandleEventMessagePacket(D2Packet0x5aEventStructure * pMess
             } else {
               uint16_t nSuperUnique = *(uint16_t*)pMessageCtx->szName2;
               nFormatStrId = 0xe40;
-              D2SuperUniquesTxt* pSuperUniqueTxt = D2Common::DATATBLS::MonsterTbls::TXT_SuperUniques_GetLine(nSuperUnique);
+              D2SuperUniquesTxt* pSuperUniqueTxt = D2Common::DATATBLS::MonsterTbls::SuperUniquesGetLine(nSuperUnique);
               if (pSuperUniqueTxt) {
                 pwszKiller = D2Lang::StrTable::strtable::GetLocaleString(pSuperUniqueTxt->Name);
                 bHasKiller = 1;
@@ -3483,7 +3483,7 @@ void __fastcall TEXT_HandleEventMessagePacket(D2Packet0x5aEventStructure * pMess
             }
             break;
           case 2: {
-            D2ObjectsTxt* pObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pMessageCtx->nArg);
+            D2ObjectsTxt* pObjectTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pMessageCtx->nArg);
             if (pObjectTxt) {
               nFormatStrId = 0xe3f;
               if (pMessageCtx->nArg == 11) {
@@ -3529,7 +3529,7 @@ void __fastcall TEXT_HandleEventMessagePacket(D2Packet0x5aEventStructure * pMess
       case 18:
         D2Lang::Unicode::UNISYS::sprintf(0x132, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0x2afd));
         if (GAME::Game::sgpDrlgAct) {
-          D2Common::Environment::DRLGENV_InitializeEnvironment(GAME::Game::sgpDrlgAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
+          D2Common::Environment::DrlgEnvInitEnvironment(GAME::Game::sgpDrlgAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
         }
 
         GAME::View::SetShake(6, 4000, 10000, 4000);
@@ -3544,10 +3544,10 @@ void __fastcall TEXT_HandleEventMessagePacket(D2Packet0x5aEventStructure * pMess
 
 // 1.14d mac: 000f285b
 void __fastcall TEXT_FreeHoverText(D2HoverTextStrc * pHover) {
-    D2TextBoxStrc* pTextBox = (D2TextBoxStrc*)D2Common::Chat::HOVERTEXT_GetTextLineList(pHover);
+    D2TextBoxStrc* pTextBox = (D2TextBoxStrc*)D2Common::Chat::HoverTextGetTextLineList(pHover);
     if (pTextBox) {
       TEXT_FreeTextBox(pTextBox);
-      D2Common::Chat::HOVERTEXT_SetTextLineList(pHover, nullptr);
+      D2Common::Chat::HoverTextSetTextLineList(pHover, nullptr);
     }
 
     D2Common::Chat::Free(nullptr, pHover);
@@ -3595,10 +3595,10 @@ void __fastcall TEXT_ProcessChatMessage(MessageStrc * pMessage) {
         Storm::Source::SSTR::SStrCopy(szNameBuf, pMessage->name, 0x11);
       }
 
-      if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->CheckIgnored(szNameBuf)) {
+      if (D2Common::Chat::Ignorelist::GetIgnorelist()->CheckIgnored(szNameBuf)) {
         return;
       }
-      if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->CheckAccountNameIgnored(pMessage->message)) {
+      if (D2Common::Chat::Ignorelist::GetIgnorelist()->CheckAccountNameIgnored(pMessage->message)) {
         return;
       }
     }
@@ -6330,7 +6330,7 @@ D2TextBoxStrc * __fastcall TEXT_AllocTextBox(uint16_t * wszText, int32_t nWrapMo
 // 1.14d mac: 000ef055
 void __stdcall TEXT_FreeEverything() {
     if (gpOverHeadStrc) {
-      D2Common::Text::STRUCT_FreeTxtMessageForPacket0x27(gpOverHeadStrc);
+      D2Common::Text::FreeTxtMessageForPacket0x27(gpOverHeadStrc);
       gpOverHeadStrc = 0;
     }
 
@@ -6546,7 +6546,7 @@ void __fastcall TEXT_DrawMonsterHoverText(D2UnitStrc * pUnit) {
     }
 
     char szMessage[260];
-    D2Common::Chat::TEXT_CopyHoverMessageString(pHover, szMessage);
+    D2Common::Chat::TextCopyHoverMessageString(pHover, szMessage);
     if (szMessage[0] == -1 && szMessage[1] == -1) {
       const int32_t nStringId = atoi(&szMessage[2]);
       if (nStringId >= 0x42d && nStringId <= 0x50f || nStringId >= 0x5587 && nStringId <= 0x5615 || nStringId == 0x2aa4 || nStringId == 0x5586) {
@@ -6611,7 +6611,7 @@ void __fastcall TEXT_DrawObjectHoverText(D2UnitStrc * pUnit) {
     }
 
     char szMessage[256];
-    D2Common::Chat::TEXT_CopyHoverMessageString(pHoverText, szMessage);
+    D2Common::Chat::TextCopyHoverMessageString(pHoverText, szMessage);
     const int32_t nStringId = atoi(szMessage);
     if (nStringId < 1 || nStringId > 0xfffe) {
       return;
@@ -6915,12 +6915,12 @@ void __fastcall TEXT_HandleOverheadTextPacket(D2GSPacketSrv0x27 * pPacket) {
         return;
       }
       if (gpOverHeadStrc) {
-        D2Common::Text::STRUCT_FreeTxtMessageForPacket0x27(gpOverHeadStrc);
+        D2Common::Text::FreeTxtMessageForPacket0x27(gpOverHeadStrc);
       }
 
-      gpOverHeadStrc = D2Common::Text::STRUCT_AllocTxtMessageForPacket0x27(nullptr);
+      gpOverHeadStrc = D2Common::Text::AllocTxtMessageForPacket0x27(nullptr);
       D2Common::Text::StoreMessages(gpOverHeadStrc, &pPacket->nMessageCount);
-      D2Common::Text::TEXT_SortMessageList(gpOverHeadStrc);
+      D2Common::Text::SortMessageList(gpOverHeadStrc);
       return;
     }
     if (pPacket->eUnitType == 2) {
@@ -6940,7 +6940,7 @@ void __fastcall TEXT_HandleOverheadTextPacket(D2GSPacketSrv0x27 * pPacket) {
       return;
     }
 
-    D2Common::Text::STRUCT_FreeTxtMessageForPacket0x27(gpOverHeadStrc);
+    D2Common::Text::FreeTxtMessageForPacket0x27(gpOverHeadStrc);
     gpOverHeadStrc = 0;
     return;
 }
@@ -6953,7 +6953,7 @@ void __stdcall TEXT_CloseNpcDialog() {
       return;
     }
 
-    D2Common::Text::STRUCT_FreeTxtMessageForPacket0x27(gpOverHeadStrc);
+    D2Common::Text::FreeTxtMessageForPacket0x27(gpOverHeadStrc);
     gpOverHeadStrc = 0;
 }
 

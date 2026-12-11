@@ -3662,7 +3662,7 @@
         "sOOGUtilHandleReplyCommand",
         "sHandleNotifyCommand",
         "sSomeStrCompare",
-        "MISC_GetIgnorelist",
+        "GetIgnorelist",
         "GetLocaleString",
         "AppendTextToTextBox",
         "CONTAINER_InitializeBuffer",

@@ -36,29 +36,29 @@ namespace D2Common { namespace Drlg { namespace OutSiege {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Scans grid edges for 0x400 flag and spawns border connector presets (0x38B-0x38E).
-void __stdcall DRLGOUTROOM_PlaceAct5BorderPresets(struct D2DrlgLevelStrc * pLevel);
+void __stdcall PlaceAct5BorderPresets(struct D2DrlgLevelStrc * pLevel);
 // Returns the base preset ID for Act 5 outer wall tiles. Returns 5 for the Bloody Foothills (level 0x75) or 4 for other Act 5 levels. Called by PlaceAct1245OutdoorBorders. Trivial getter.
-int32_t __fastcall DRLGOUTROOM_GetGridDivisionSize(struct D2DrlgLevelStrc * pLevel);
+int32_t __fastcall GetGridDivisionSize(struct D2DrlgLevelStrc * pLevel);
 // Lays down road presets along the DrlgVertex path chain for Act5 outdoor levels.
-void __stdcall DRLGOUTROOM_PlaceAct5RoadPath(struct D2DrlgLevelStrc * pLevel);
+void __stdcall PlaceAct5RoadPath(struct D2DrlgLevelStrc * pLevel);
 // Walks grid perimeter spawning cliff/wall border presets. Adds corner caps.
-void __stdcall DRLGOUTROOM_PlaceAct5OuterWalls(struct D2DrlgLevelStrc * pLevel);
+void __stdcall PlaceAct5OuterWalls(struct D2DrlgLevelStrc * pLevel);
 // Looks up a secondary border preset ID from the LvlSub table.
 // Searches a data table at 006f2038 for matching Type (0x30 or 0x31) and
 // range-checks the preset ID, then returns the mapped preset based on
 // whether the level is Harrogath (0x75) or not.
 // Halts with an unrecoverable error if no match found.
-int32_t __fastcall DRLGOUTDOOR_GetSecondaryBorderPresetFromLvlSub(struct D2DrlgLevelStrc * pLevel, int32_t nBorderType, int32_t nPresetIndex);
+int32_t __fastcall GetSecondaryBorderPresetFromLvlSub(struct D2DrlgLevelStrc * pLevel, int32_t nBorderType, int32_t nPresetIndex);
 // Validates whether a secondary border preset can be placed at a grid cell.
 // Used as a callback (field9_0x24) in D2UnkOutdoorStrc for AddSecondaryBorder.
 // First resolves the LvlSub preset ID via GetSecondaryBorderPresetFromLvlSub,
 // then checks if the cell is preset-free via IsGridCellPresetFree.
 // Returns 1 if level type is -5 (special), or if preset matches and cell is free.
-BOOL __fastcall DRLGOUTDOOR_ValidateSecondaryBorderCell(struct D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY, int32_t nExpectedPreset, int32_t nUnused, uint32_t nGridFlags);
+BOOL __fastcall CheckSecondaryBorderCell(struct D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY, int32_t nExpectedPreset, int32_t nUnused, uint32_t nGridFlags);
 // Places random scenery presets for Act5 outdoor levels from static table.
-void __stdcall DRLGOUTROOM_PlaceAct5SceneryPresets(struct D2DrlgLevelStrc * pLevel);
+void __stdcall PlaceAct5SceneryPresets(struct D2DrlgLevelStrc * pLevel);
 // Places the bridge/ramp presets spanning the Bloody Foothills. Iterates from the right edge leftward, spawning consecutive LvlPrest IDs (0x361+) at Y=0 to form the bridge structure, up to 15 segments.
-void __stdcall DRLGOUTPLACE_PlaceAct5WallPresets(struct D2DrlgLevelStrc * pLevel);
+void __stdcall PlaceAct5WallPresets(struct D2DrlgLevelStrc * pLevel);
 void __fastcall InitAct5OutdoorLevel(struct D2DrlgLevelStrc * pLevel);
 #endif // D2_MODULE_D2Common
 // 5 internal functions (defined in .cpp)

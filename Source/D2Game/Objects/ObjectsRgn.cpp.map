@@ -19,12 +19,12 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocServerMemory",
-        "SEED_InitDefault",
-        "InitSeed_Param_666",
-        "TXT_Levels_GetLine",
+        "InitDefault",
+        "InitSeedParam666",
+        "LevelsGetLine",
         "memset",
         "GetShrinesSize",
-        "TXT_Shrines_GetLine"
+        "ShrinesGetLine"
       ],
       "usedTypes": [
         "AllocObjectControl_Slotm",
@@ -335,10 +335,10 @@
       "calledFunctions": [
         "Objects_InitFn17_Waypoint",
         "ChangeAnimMode",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "SetEvent",
         "FreeServerMemory",
-        "DRLGROOM_IsRoomInTown"
+        "DrlgRoomIsRoomInTown"
       ],
       "usedTypes": [
         "D2ObjectControlStrc",
@@ -641,8 +641,8 @@
       "namespace": "D2Game::Objects::ObjectsRgn",
       "calledFunctions": [
         "OBJECTRGN_GetTrapMonsterClassId",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "ReturnMonsterRegionEntryForLevel"
       ],

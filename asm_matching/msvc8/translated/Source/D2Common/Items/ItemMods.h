@@ -107,42 +107,42 @@ namespace D2Common { namespace ITEMS { namespace ItemMods {
 
 // Function declarations
 // Searches an item unit's stat lists (flag 0x40) for a charged-skill stat matching nParam1 (skill ID) and nParam2 (charge slot). Recurses into socketed/carried items via inventory. On match, writes current charge count (low byte) to *pnParam and the stat list pointer to *ppStatList. Returns 1 if found, 0 otherwise.
-int __stdcall ITEMMOD_FindChargedSkill(struct D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t * pnCharges, struct D2StatListExStrc * * ppStatList);
-// Sets the current charge count of a charged skill on an item. Searches stat lists (flag 0x40) for UNITSTAT_item_charged_skill keyed by nSkillId+nChargeSlot. Clamps nNewChargeCount to [0, maxCharges], packs as (maxCharges*0x100 | newCharges), and writes back via STATLIST_SetStatValueInBaseArraySafe. Recurses into socketed/carried items if not found on the item directly.
-BOOL __stdcall ITEMMOD_SetChargedSkillCharges(struct D2UnitStrc * pUnit, int32_t nSkillId, uint32_t nChargeSlot, uint32_t nNewChargeCount);
-int32_t __stdcall ITEMMODS_GetByTimeAdjustment(int nPackedByTime, uint32_t nPeriodOfDay, int32_t nTimeOfDay, uint32_t * pnTimePeriod, int * pnMinValue, int * pnMaxValue);
-void __stdcall ITEMMOD_ApplyEtherealBonus(struct D2UnitStrc * pUnit);
+int __stdcall FindChargedSkill(struct D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t * pnCharges, struct D2StatListExStrc * * ppStatList);
+// Sets the current charge count of a charged skill on an item. Searches stat lists (flag 0x40) for UNITSTAT_item_charged_skill keyed by nSkillId+nChargeSlot. Clamps nNewChargeCount to [0, maxCharges], packs as (maxCharges*0x100 | newCharges), and writes back via SetStatValueInBaseArraySafe. Recurses into socketed/carried items if not found on the item directly.
+BOOL __stdcall SetChargedSkillCharges(struct D2UnitStrc * pUnit, int32_t nSkillId, uint32_t nChargeSlot, uint32_t nNewChargeCount);
+int32_t __stdcall GetByTimeAdjustment(int nPackedByTime, uint32_t nPeriodOfDay, int32_t nTimeOfDay, uint32_t * pnTimePeriod, int * pnMinValue, int * pnMaxValue);
+void __stdcall ApplyEtherealBonus(struct D2UnitStrc * pUnit);
 // Returns 1 if the given automod entry (nParam points to an AutomagicTxt record) can be applied to pUnit. Rejects stackable items, throwables, items without inventory slots, and items whose type matches the automod's exclusion list; passes only if the item type matches at least one inclusion entry.
-BOOL __stdcall ITEMMOD_CanApplyAutomod(struct D2UnitStrc * pUnit, struct D2MagicAffixTxt * pMagicAffixTxt);
+BOOL __stdcall CanApplyAutomod(struct D2UnitStrc * pUnit, struct D2MagicAffixTxt * pMagicAffixTxt);
 // Returns 1 if the given affix (nParam points to affix txt record) may be applied to pUnit, 0 if blocked. Checks: classic-only affixes rejected on stackable/throwable items, expansion-only affixes rejected in classic mode, up to 4 exclusion item types (any match = fail), up to 7 inclusion types (must match at least one). Does not check group exclusion despite the name suggesting it.
-BOOL __stdcall ITEMMOD_CanApplyAffix(struct D2UnitStrc * pUnit, struct D2RareAffixTxt * pRareAffixTxt);
+BOOL __stdcall CanApplyAffix(struct D2UnitStrc * pUnit, struct D2RareAffixTxt * pRareAffixTxt);
 // Checks whether an item matches the repair eligibility described by szRepairModes byte flags. Tests melee weapons (excl. staves/bows/crossbows/scepters/wands) against flag [1], body armor (excl. shields/boots/gloves/belts) against flag [0], then falls through a table of 9 specific item types (Shield, Scepter, Wand, Staff, Bow, Crossbow, Boots, Gloves, Belt) each paired with an individual mode flag. Returns 1 on match, 0 otherwise.
-uint32_t __stdcall ITEMMOD_MatchesRepairType(struct D2UnitStrc * pUnit, char * szRepairModes);
-void __stdcall ITEMMOD_RollGemRuneType(struct D2UnitStrc * pUnit);
+uint32_t __stdcall MatchesRepairType(struct D2UnitStrc * pUnit, char * szRepairModes);
+void __stdcall RollGemRuneType(struct D2UnitStrc * pUnit);
 // Already-documented (existing description is accurate and detailed — expansion property pipeline iterating up to 7 func slots from D2PropertiesTxt).
-void __stdcall ITEMMOD_ApplyPropertyToUnitStatsExpansion(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, void * dwParam2, uint32_t dwParam3, uint32_t dwParam4, struct D2SetsTxtFStrc * pSetsTxtF, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
-// Applies socketed-item / affix property modifiers onto a unit's stat list, dispatched by dwParam1 (property source: 0/2/5=3 props, 1=2 props from a magic affix via ITEMMOD_GetPropertyFromAffix; 3=unique item's 12 sEntry props; 4=set item's sEntry props plus the 10 partial-set bonus entries from sEntryEx keyed by item version). For affix cases it loops over the affix's property list, stopping at a negative fcode, calling ITEMMOD_ApplyPropertyToUnitStats for each. pUnit is the item being applied; pUnit2 the affected owner unit. No return value.
+void __stdcall ApplyPropertyToUnitStatsExpansion(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, void * dwParam2, uint32_t dwParam3, uint32_t dwParam4, struct D2SetsTxtFStrc * pSetsTxtF, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+// Applies socketed-item / affix property modifiers onto a unit's stat list, dispatched by dwParam1 (property source: 0/2/5=3 props, 1=2 props from a magic affix via sGetPropertyFromAffix; 3=unique item's 12 sEntry props; 4=set item's sEntry props plus the 10 partial-set bonus entries from sEntryEx keyed by item version). For affix cases it loops over the affix's property list, stopping at a negative fcode, calling sApplyPropertyToUnitStats for each. pUnit is the item being applied; pUnit2 the affected owner unit. No return value.
 void __stdcall ApplyRuneAndGemStats(uint32_t nType, struct D2UnitStrc * pUnit2, struct D2UnitStrc * pUnit, struct D2MagicAffixTxt * pMagicAffixLine, uint32_t nGemModType, uint32_t bClearStat);
 int __stdcall RollRunewordMostlikely(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, uint32_t dwParam);
 // @sourcefile .\ITEMS\ItemMods.cpp
-void __stdcall ITEMMOD_ApplyRunewordProperties(struct D2UnitStrc * pUnit, struct D2SetsTxtFStrc * pProperty, int32_t bExpansion);
+void __stdcall ApplyRunewordProperties(struct D2UnitStrc * pUnit, struct D2SetsTxtFStrc * pProperty, int32_t bExpansion);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-void __stdcall ITEMMODS_UnpackSkillAndLevel(uint32_t nPackedValue, uint32_t * pnSkillId, uint32_t * pnSkillLevel);
-void __stdcall ITEMMODS_UnpackChargedSkill(uint32_t nPackedValue, uint32_t * pnSkillId, uint32_t * pnSkillLevel, uint32_t * pnCharges, uint32_t * pnMaxCharges);
-int32_t __stdcall ITEMMODS_PackSkillAndLevel(int32_t nParam1, int32_t nParam2);
-void __stdcall ITEMMODS_UnpackSkillLevelChance(uint32_t nPackedValue, uint32_t * pnSkillId, uint32_t * pnSkillLevel, uint32_t * pnChance);
-int32_t __stdcall ITEMMODS_PackSkillLevelChance(int32_t nParam1, int32_t nParam2, int32_t nParam3);
-void __stdcall ITEMMODS_UnpackSkillTab(int32_t nPackedValue, uint32_t * pnPlayerClass, uint32_t * pnSkillTab, uint32_t * pnSkillLevels);
-int32_t __stdcall ITEMMODS_GetQualityField3(int32_t nPlayerClass, int32_t nSkillTab, int32_t nSkillLevels);
-// Property-to-stat conversion with additional context parameter for situational stat application. Reads scaled value from pPropData+4, optionally maximizes enhanced-damage stats, gets or creates the stat list (using pUnit as context for ITEMMOD_GetOrCreateStatList), then adds or negates the stat value. Halts on stat list failure.
-int32_t __fastcall PropertyFunc_SimpleStatWithContext(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
-// Property function wrapper - delegates to ITEMMOD_ApplyRandomStatValue (normal mode).
+void __stdcall UnpackSkillAndLevel(uint32_t nPackedValue, uint32_t * pnSkillId, uint32_t * pnSkillLevel);
+void __stdcall UnpackChargedSkill(uint32_t nPackedValue, uint32_t * pnSkillId, uint32_t * pnSkillLevel, uint32_t * pnCharges, uint32_t * pnMaxCharges);
+int32_t __stdcall PackSkillAndLevel(int32_t nParam1, int32_t nParam2);
+void __stdcall UnpackSkillLevelChance(uint32_t nPackedValue, uint32_t * pnSkillId, uint32_t * pnSkillLevel, uint32_t * pnChance);
+int32_t __stdcall PackSkillLevelChance(int32_t nParam1, int32_t nParam2, int32_t nParam3);
+void __stdcall UnpackSkillTab(int32_t nPackedValue, uint32_t * pnPlayerClass, uint32_t * pnSkillTab, uint32_t * pnSkillLevels);
+int32_t __stdcall GetQualityField3(int32_t nPlayerClass, int32_t nSkillTab, int32_t nSkillLevels);
+// Property-to-stat conversion with additional context parameter for situational stat application. Reads scaled value from pPropData+4, optionally maximizes enhanced-damage stats, gets or creates the stat list (using pUnit as context for sGetOrCreateStatList), then adds or negates the stat value. Halts on stat list failure.
+int32_t __fastcall PropertyFuncSimpleStatWithContext(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+// Property function wrapper - delegates to sApplyRandomStatValue (normal mode).
 // Property→Stat Conversion:
 // - Used by 30+ property types in the dispatch table
 // - Target stat: eStatCode (varies by property)
 // - Formula: property.min/max → RNG roll → stat value
-// - Passes 0 as ITEMMOD_ApplyRandomStatValue's sixth argument: normal mode (no maximization)
+// - Passes 0 as sApplyRandomStatValue's sixth argument: normal mode (no maximization)
 // This is the most common property function. It handles:
 // - +Strength, +Dex, +Vit, +Energy
 // - +Life, +Mana, +Stamina
@@ -152,7 +152,7 @@ int32_t __fastcall PropertyFunc_SimpleStatWithContext(int32_t nType, struct D2Un
 // - Crushing Blow, Deadly Strike, Open Wounds, Knockback
 // - Many other single-stat bonuses
 // The actual stat ID is determined by the dispatch table parameter.
-int32_t __fastcall ITEMMODS_PropFunc_ApplyRolledStat(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+int32_t __fastcall PropFuncApplyRolledStat(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
 // Property function for Socket Count (adds sockets to an item).
 // Property→Stat Conversion:
 // - Property code: ? (socket property)
@@ -163,7 +163,7 @@ int32_t __fastcall ITEMMODS_PropFunc_ApplyRolledStat(int32_t nType, struct D2Uni
 // Logic:
 // 1. Validate property pointer is not NULL
 // 2. Set ITEMFLAG_SOCKETED flag on item
-// 3. Call ITEM_SetSocketCount with value from property.param
+// 3. Call SetSocketCount with value from property.param
 // This function does NOT use the stat system - it directly modifies the item's
 // socketed flag and socket count fields.
 // No randomization - the socket count is fixed from the property definition.
@@ -173,7 +173,7 @@ int32_t __fastcall ITEMMODS_PropFunc_ApplyRolledStat(int32_t nType, struct D2Uni
 // - Set items with sockets
 // - Cube recipes that add sockets
 // Error: If pProperty==NULL, calls Fog::ErrorManager::ERROR (line 0x312)
-int32_t __fastcall ITEMMOD_ApplySocketCount(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+int32_t __fastcall ApplySocketCount(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
 // Property function for Indestructible (makes item unbreakable).
 // Property→Stat Conversion:
 // - Property code: ? (indestructible property)
@@ -192,49 +192,49 @@ int32_t __fastcall ITEMMOD_ApplySocketCount(int32_t nType, struct D2UnitStrc * p
 // - Runewords that grant indestructibility (e.g., Breath of the Dying)
 // This overrides the item's normal durability values, making it immune to
 // durability loss from use or being hit.
-int32_t __fastcall ITEMMOD_ApplyIndestructible(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
-// Property function wrapper - delegates to ITEMMOD_ApplyRandomStatValue (enhanced mode).
+int32_t __fastcall ApplyIndestructible(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+// Property function wrapper - delegates to sApplyRandomStatValue (enhanced mode).
 // Property→Stat Conversion:
 // - Used for percentage-based stat properties
 // - Target stat: eStatCode
 // - Formula: property.min/max → RNG roll → stat value
-// - Passes 1 as ITEMMOD_ApplyRandomStatValue's sixth argument: enhanced mode (maximizes base stat before applying %)
+// - Passes 1 as sApplyRandomStatValue's sixth argument: enhanced mode (maximizes base stat before applying %)
 // Used by:
 // - Property 5: % Enhanced Damage (item_maxdamage_percent)
 // - Property 12: % Enhanced Attack Rating (item_tohit_percent)
 // - Property 14: % Enhanced Defense (item_armorpercent)
 // - Property 30: +All Skills? (item_allskills)
-// That flag triggers ITEMMOD_MaximizeStatForEnhanced which sets
+// That flag triggers sMaximizeStatForEnhanced which sets
 // the base damage/defense to its maximum value before applying the percentage
 // modifier, ensuring % bonuses scale from the item's best possible base.
-int32_t __fastcall ITEMMODS_PropFunc_ApplyRolledStatAndMaximize(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+int32_t __fastcall PropFuncApplyRolledStatAndMaximize(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
 // Property function for All Resistances (+resist to fire/light/cold/poison).
 // Property→Stat Conversion:
 // - Property code: ? (need to verify dispatch table index)
 // - Target stats: fireresist, lightresist, coldresist, poisonresist
 // - Formula: Single RNG roll applied to all 4 resistance stats
 // Classic mode:
-// - Calls ITEMMOD_ApplyRandomStatValue 4 times (once per element)
+// - Calls sApplyRandomStatValue 4 times (once per element)
 // - Each call rolls independently from property.min/max
 // Expansion mode:
 // - Single RNG roll from property.min/max (inclusive upper bound)
-// - Applies same value to all 4 resistances via PropertyFunc_SimpleStat
+// - Applies same value to all 4 resistances via sPropertyFuncSimpleStat
 // - More efficient and ensures all 4 resistances get identical values
 // This is why expansion items can show "All Resistances +15" as a single
 // coherent bonus, whereas classic items might show 4 separate resistance
 // lines with different values.
-int32_t __fastcall PropertyFunc_AllResistances(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
-// Property function for All Maximum Resistances (+X% max fire/light/cold/poison resist). Classic items: 4 independent RNG rolls via ITEMMOD_ApplyRandomStatValue. Expansion items: single RNG roll from property min/max applied identically to all four max-resist stats via PropertyFunc_SimpleStat. Halts if property data pointer is null.
-int32_t __fastcall PropertyFunc_AllMaxResistances(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
-// Item-property callback that rolls and applies minimum-damage stats (UNITSTAT_mindamage, UNITSTAT_secondary_mindamage, UNITSTAT_item_throw_mindamage) to a unit. Reads min/max range from pPropData[8/12], rolls a random value in [min,max] via RANDOM_RandomNumberSelector on the item seed (range is exclusive for older item versions). Looks up the item's Items.txt row to decide which damage stats apply: one-hand vs. two-hand min damage are written separately for weapons; throw-min is applied for throwable weapons or non-weapons. Calls PropertyFunc_SimpleStat for each applicable stat. Halts with an internal error if pPropData is null.
-int32_t __fastcall PropertyFunc_MinDamage(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+int32_t __fastcall PropertyFuncAllResistances(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+// Property function for All Maximum Resistances (+X% max fire/light/cold/poison resist). Classic items: 4 independent RNG rolls via sApplyRandomStatValue. Expansion items: single RNG roll from property min/max applied identically to all four max-resist stats via sPropertyFuncSimpleStat. Halts if property data pointer is null.
+int32_t __fastcall PropertyFuncAllMaxResistances(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+// Item-property callback that rolls and applies minimum-damage stats (UNITSTAT_mindamage, UNITSTAT_secondary_mindamage, UNITSTAT_item_throw_mindamage) to a unit. Reads min/max range from pPropData[8/12], rolls a random value in [min,max] via RandomRandomNumberSelector on the item seed (range is exclusive for older item versions). Looks up the item's Items.txt row to decide which damage stats apply: one-hand vs. two-hand min damage are written separately for weapons; throw-min is applied for throwable weapons or non-weapons. Calls sPropertyFuncSimpleStat for each applicable stat. Halts with an internal error if pPropData is null.
+int32_t __fastcall PropertyFuncMinDamage(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
 // Property function for Maximum Damage bonus.
 // Property→Stat Conversion:
 // - Property code: 28
 // - Target stats: maxdamage, secondary_maxdamage, item_throw_maxdamage
 // - Formula: property.min/max → RNG roll → stat value
 // Logic:
-// Identical to PropertyFunc_MinDamage but applies to maximum damage stats.
+// Identical to PropertyFuncMinDamage but applies to maximum damage stats.
 // 1. Roll value from property.min/max range
 // 2. Determine if item is weapon (checks ITEMTYPE_Weapon)
 // 3. Check ItemsTxt fields (nMaxDam, n2HandMaxDam) to determine which stats to apply
@@ -246,7 +246,7 @@ int32_t __fastcall PropertyFunc_MinDamage(int32_t nType, struct D2UnitStrc * pUn
 // - Throwing weapons (javelins, throwing axes, knives)
 // Min/Max damage properties typically appear together on affixes like
 // "Sharp" (+min/max damage) or "Jagged" (+min/max damage).
-int32_t __fastcall PropertyFunc_MaxDamage(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+int32_t __fastcall PropertyFuncMaxDamage(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
 // Property function for % Enhanced Damage.
 // Property→Stat Conversion:
 // - Property code: 29
@@ -269,16 +269,16 @@ int32_t __fastcall PropertyFunc_MaxDamage(int32_t nType, struct D2UnitStrc * pUn
 //   * This is an anti-overflow safeguard
 // The param=0xFFFFFFFF in dispatch table signals "no stat ID" - the function
 // calculates which stats to modify internally based on weapon type.
-int32_t __fastcall PropertyFunc_EnhancedDamage(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+int32_t __fastcall PropertyFuncEnhancedDamage(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
 // Property function for +All Skills bonus.
 // Property→Stat Conversion:
 // - Property code: 30? (need to verify dispatch table index)
 // - Target stat: UNITSTAT_item_allskills (0x61)
 // - Formula: property.min/max → RNG roll → stat value
-// - Classic/Expansion: Both use same path (ITEMMOD_ApplyRandomStatValue)
+// - Classic/Expansion: Both use same path (sApplyRandomStatValue)
 // This is a simple wrapper that applies a randomized value from the property's
 // min/max range to the all-skills stat.
-int32_t __fastcall PropertyFunc_AllSkills(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+int32_t __fastcall PropertyFuncAllSkills(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
 // Property function for Charged Skills (Level X SkillName (Y/Y Charges)).
 // Property→Stat Conversion:
 // - Property code: ? (charged skill property)
@@ -308,9 +308,9 @@ int32_t __fastcall PropertyFunc_AllSkills(int32_t nType, struct D2UnitStrc * pUn
 // - Max charges: 20 (rolled with variance)
 // - Current charges: 20 (starts at max)
 // - Packed value encodes all 3 fields into one stat
-int32_t __fastcall PropertyFunc_Charges(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+int32_t __fastcall PropertyFuncCharges(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
 // Property handler that packs three sub-values from a property entry into a single stat value and adds it to the unit's stat list. Reads three fields at pPropEntry+4/+8/+0xC, applies +0x100 offsets to the second and third, validates ranges (val1 &lt; 4, val2/val3 &lt; 0x400), then computes: stat = val1 + (val3*0x400 + val2)*4 and calls D2AddStatToStatsListEx. Halts on validation failure. Used for multi-field stats such as class/tab skill bonuses.
-int32_t __fastcall PropertyFunc_PackedStat(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+int32_t __fastcall PropertyFuncPackedStat(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
 // Property function for Min/Max damage pairs (elemental damage, poison damage).
 // Property→Stat Conversion:
 // - Property code: ? (elemental damage properties)
@@ -323,7 +323,7 @@ int32_t __fastcall PropertyFunc_PackedStat(int32_t nType, struct D2UnitStrc * pU
 // MODE 1: Physical damage (eStatCode == UNITSTAT_mindamage)
 // - Applies to weapon damage stats (mindamage/maxdamage pairs)
 // - Handles 1H, 2H, and throwing damage separately
-// - Same weapon-type logic as PropertyFunc_MinDamage/MaxDamage
+// - Same weapon-type logic as PropertyFuncMinDamage/MaxDamage
 // - Applies min value to mindamage stat, max value to maxdamage stat
 // MODE 2: Elemental/Poison damage (other stats)
 // - Scales both values (8-bit shift for damage/poison)
@@ -338,59 +338,59 @@ int32_t __fastcall PropertyFunc_PackedStat(int32_t nType, struct D2UnitStrc * pU
 // - Poison Damage: poisonmindam (+57) → poisonmaxdam (+58) + poison_count++
 // This function is why elemental damage properties always have both min and max
 // values - they're applied as a pair to consecutive stats.
-int32_t __fastcall PropertyFunc_MinMaxDamagePair(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+int32_t __fastcall PropertyFuncMinMaxDamagePair(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
 // Applies three consecutive stat values (min, max, length/duration at eUnitStat+0, +1, +2) from a property entry to an item's stat list. Scales each value by stat type, gets or creates the stat list, and optionally negates existing values (remove mode when nParam2!=0). Increments UNITSTAT_poison_count when base stat is poisonmindam.
-int32_t __fastcall ITEMMOD_ApplyTripleStat(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+int32_t __fastcall ApplyTripleStat(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
 // Property function for +X to Skill Y bonus. Reads skill ID from pPropEntry+4 and rolls level value from pPropEntry+8/C range (inclusive upper bound for expansion items). Adds UNITSTAT_item_singleskill with skill ID as layer to the item's stat list. Returns 0 if skill ID out of range or stat list unavailable.
-int32_t __fastcall PropertyFunc_SingleSkillBonus(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+int32_t __fastcall PropertyFuncSingleSkillBonus(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
 // Property function for +X to Elemental Skills bonus (e.g. +2 to Fire Skills). Rolls value from property min/max range (inclusive for expansion items), then adds UNITSTAT_item_elemskill with hardcoded layer 1 to the item's stat list. Returns 0 if rolled value is zero or stat list unavailable.
-int32_t __fastcall PropertyFunc_ElemSkillBonus(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+int32_t __fastcall PropertyFuncElemSkillBonus(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
 // Property function for +X to [Class] Skills bonus (e.g. +2 to Sorceress Skills). Maps property code 0x53-0x57,0xb3-0xb4 to class skill layers 0-6 for UNITSTAT_item_addclassskills. Rolls value from property min/max range.
-int32_t __fastcall PropertyFunc_ClassSkillsBonus(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+int32_t __fastcall PropertyFuncClassSkillsBonus(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
 // No-op property handler: ignores all args and returns 1 (success). Default/placeholder entry in the ItemMods property-function dispatch table for properties with no stat-apply behavior.
-int32_t __fastcall PropertyFunc_ReturnTrue(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
-// Variant of SimpleStatWrapper: rolls a value from property min/max range (with expansion/classic RNG difference) then applies it via PropertyFunc_SimpleStat. Used for properties where the expansion path still needs RNG but not the ITEMMOD_ApplyRandomStatValue pipeline.
-int32_t __fastcall PropertyFunc_SimpleStatWithRoll(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
-void __stdcall Unreferenced_0065e610(int32_t nUnused1, int32_t nUnused2, int32_t nUnused3);
-struct D2ItemsTxt * __fastcall Unreferenced_0065e9b0(struct D2UnitStrc * pUnit, struct D2UnitStrc * pFallback);
+int32_t __fastcall PropertyFuncReturnTrue(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+// Variant of SimpleStatWrapper: rolls a value from property min/max range (with expansion/classic RNG difference) then applies it via sPropertyFuncSimpleStat. Used for properties where the expansion path still needs RNG but not the sApplyRandomStatValue pipeline.
+int32_t __fastcall PropertyFuncSimpleStatWithRoll(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+void __stdcall Unknown1(int32_t nUnused1, int32_t nUnused2, int32_t nUnused3);
+struct D2ItemsTxt * __fastcall GetItemsTxtLineWithFallback(struct D2UnitStrc * pUnit, struct D2UnitStrc * pFallback);
 // Rolls a random integer in [nMin, nParam] using the item's seed (via GetItemSeed for UNIT_ITEM, pUnit->sSeed otherwise). If min==max returns min with no RNG call. Returns the rolled value in EAX.
-int32_t __fastcall ITEMMOD_RollRandomValue(struct D2UnitStrc * pUnit, int32_t nMin, int32_t nMax);
-// Adds a stat to an item's stat list. Validates stat ID against ItemStatCost table, then calls ITEMMOD_GetOrCreateStatList to obtain or create the target stat list. Adds the shifted stat value via STATLIST_AddStatValue or D2AddStatToStatsListEx depending on nParam2. Special-cases poison (stat 0x3A) to also add/check UNITSTAT_poison_count. Returns nParam3 (the stat value) on success, 0 on invalid stat or missing stat list.
-int32_t __fastcall ITEMMOD_AddStatToItem(struct D2UnitStrc * pUnit2, uint32_t dwFlags, struct D2UnitStrc * pUnit, struct D2SetsTxtFStrc * pProperty, int32_t bSet, int16_t nStatId, uint32_t nSubIndex, int32_t nValue, int32_t nState);
-uint32_t __fastcall ITEMPROP_AddStat_EnhancedIfItem(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-uint32_t __fastcall ITEMPROP_AddStat_EnhancedAlways(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-uint32_t __fastcall ITEMPROP_AddStat_PreserveRolledValue_EnhancedIfItem(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-uint32_t __fastcall ITEMPROP_AddStat_PreserveRolledValue(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-// Item property handler that adds minimum damage stats to an item. Rolls nParam12 if zero (via ITEMMOD_RollRandomValue). For weapons with both one-hand and two-hand entries, writes stat 0x15 (MinDamage) and 0x17 (2HandMinDamage) respectively, clamping so base+roll >= 1. For throwable weapons also writes stat 0x9F (MinMissileDamage). Returns the rolled value.
-uint32_t __fastcall ITEMPROP_AddMinDamage(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-// Item property handler that adds maximum damage stats to an item. Mirror of ITEMPROP_AddMinDamage: rolls nParam12 if zero, writes stat 0x16 (MaxDamage) and 0x18 (2HandMaxDamage) for applicable weapon hands, clamping so base+roll >= 0. For throwable weapons also writes stat 0xA0 (MaxMissileDamage). Returns the rolled value.
-uint32_t __fastcall ITEMPROP_AddMaxDamage(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-// Item-property applier for the Enhanced-Damage (% damage) affix. If no pre-rolled value (nParam12) is supplied, rolls one from the property's min/max range. For weapon item units, seeds base min/max (and 2-handed/throwable variants) damage stats from the base ItemsTxt line via ConvertItemCodeToClassIdAndGetItemsTxtLine. Computes the effective max damage and, when D2ApplyPercent of the ED% would overflow to a non-increasing value, delegates to ITEMPROP_AddMaxDamage instead. Otherwise writes the ED% as stat 0x12 and 0x11 on the item via ITEMMOD_AddStatToItem. Returns the applied value (or 0 on bad inputs).
-uint32_t __fastcall ITEMPROP_AddEnhancedDamage(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nPercent, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-uint32_t __fastcall ITEMPROP_AddStat_Simple(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-uint32_t __fastcall ITEMPROP_AddSkillBonus(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-uint32_t __fastcall ITEMPROP_AddStat_WithLayerFromParam4(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-uint32_t __fastcall ITEMPROP_AddSkillTabBonus(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-// Properties func 11 (att-skill/hit-skill/gethit-skill/kill-skill/death-skill/levelup-skill): resolves the skill level (derived from item level vs. skill req level when <= 0, clamped to max), takes the chance (default 5), and adds the stat with param skill<<6 | level via ITEMMOD_AddStatToItem. No RNG draw.
-uint32_t __fastcall ITEMPROP_AddSkillOnEvent(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+int32_t __fastcall RollRandomValue(struct D2UnitStrc * pUnit, int32_t nMin, int32_t nMax);
+// Adds a stat to an item's stat list. Validates stat ID against ItemStatCost table, then calls sGetOrCreateStatList to obtain or create the target stat list. Adds the shifted stat value via AddStatValue or D2AddStatToStatsListEx depending on nParam2. Special-cases poison (stat 0x3A) to also add/check UNITSTAT_poison_count. Returns nParam3 (the stat value) on success, 0 on invalid stat or missing stat list.
+int32_t __fastcall AddStatToItem(struct D2UnitStrc * pUnit2, uint32_t dwFlags, struct D2UnitStrc * pUnit, struct D2SetsTxtFStrc * pProperty, int32_t bSet, int16_t nStatId, uint32_t nSubIndex, int32_t nValue, int32_t nState);
+uint32_t __fastcall AddStatEnhancedIfItem(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+uint32_t __fastcall AddStatEnhancedAlways(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+uint32_t __fastcall AddStatPreserveRolledValueEnhancedIfItem(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+uint32_t __fastcall AddStatPreserveRolledValue(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+// Item property handler that adds minimum damage stats to an item. Rolls nParam12 if zero (via RollRandomValue). For weapons with both one-hand and two-hand entries, writes stat 0x15 (MinDamage) and 0x17 (2HandMinDamage) respectively, clamping so base+roll >= 1. For throwable weapons also writes stat 0x9F (MinMissileDamage). Returns the rolled value.
+uint32_t __fastcall AddMinDamage(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+// Item property handler that adds maximum damage stats to an item. Mirror of AddMinDamage: rolls nParam12 if zero, writes stat 0x16 (MaxDamage) and 0x18 (2HandMaxDamage) for applicable weapon hands, clamping so base+roll >= 0. For throwable weapons also writes stat 0xA0 (MaxMissileDamage). Returns the rolled value.
+uint32_t __fastcall AddMaxDamage(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+// Item-property applier for the Enhanced-Damage (% damage) affix. If no pre-rolled value (nParam12) is supplied, rolls one from the property's min/max range. For weapon item units, seeds base min/max (and 2-handed/throwable variants) damage stats from the base ItemsTxt line via ConvertItemCodeToClassIdAndGetItemsTxtLine. Computes the effective max damage and, when D2ApplyPercent of the ED% would overflow to a non-increasing value, delegates to AddMaxDamage instead. Otherwise writes the ED% as stat 0x12 and 0x11 on the item via AddStatToItem. Returns the applied value (or 0 on bad inputs).
+uint32_t __fastcall AddEnhancedDamage(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nPercent, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+uint32_t __fastcall AddStatSimple(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+uint32_t __fastcall AddSkillBonus(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+uint32_t __fastcall AddStatWithLayerFromParam4(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+uint32_t __fastcall AddSkillTabBonus(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+// Properties func 11 (att-skill/hit-skill/gethit-skill/kill-skill/death-skill/levelup-skill): resolves the skill level (derived from item level vs. skill req level when <= 0, clamped to max), takes the chance (default 5), and adds the stat with param skill<<6 | level via AddStatToItem. No RNG draw.
+uint32_t __fastcall AddSkillOnEvent(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
 // Sets the socket count on an item unit. Computes the socket cap from the item's grid dimensions (width*height, max 6) and the item's own max socket limit, rolls a random socket count if none supplied, clamps to [1, cap], then sets ITEMFLAG_SOCKETED and UNITSTAT_item_numsockets on the item. Returns the final socket count, or 0 if the item is invalid or has zero area.
-uint32_t __fastcall ITEMPROP_SetSockets(uint32_t dwParam1, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatId, uint32_t nVal, int nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-// Item-property applier for "skill charges" / charged-skill modifiers (the prop pointed to by nParam1 holds skill id at +4, charge spec at +8, level spec at +0xc). Validates pUnit2 is an item and the skill id is valid. Resolves the granted skill level: explicit value, or derived from (item level - skill req level)/4 +1 (clamped to 1..skill max level), or a negative spec meaning a per-level scaling. Resolves the max charge count (explicit, default 5, or per-skill-level computed), clamped to 1..0xff. Rolls a random initial current-charge count from the item seed (RANDOM_RandomNumberSelector). Then adds the charges stat onto the item's stat list (ITEMMOD_GetOrCreateStatList + D2AddStatToStatsListEx), packing current/max charges and the skill id+level into the stat value/param using the itemstatcost shift fields. Returns the max charge count (0 on validation failure).
-uint32_t __fastcall ITEMPROP_AddSkillCharges(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+uint32_t __fastcall SetSockets(uint32_t dwParam1, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatId, uint32_t nVal, int nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+// Item-property applier for "skill charges" / charged-skill modifiers (the prop pointed to by nParam1 holds skill id at +4, charge spec at +8, level spec at +0xc). Validates pUnit2 is an item and the skill id is valid. Resolves the granted skill level: explicit value, or derived from (item level - skill req level)/4 +1 (clamped to 1..skill max level), or a negative spec meaning a per-level scaling. Resolves the max charge count (explicit, default 5, or per-skill-level computed), clamped to 1..0xff. Rolls a random initial current-charge count from the item seed (RandomRandomNumberSelector). Then adds the charges stat onto the item's stat list (sGetOrCreateStatList + D2AddStatToStatsListEx), packing current/max charges and the skill id+level into the stat value/param using the itemstatcost shift fields. Returns the max charge count (0 on validation failure).
+uint32_t __fastcall AddSkillCharges(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
 // Adds a timed (duration-encoded) stat to an item's stat list. Validates the stat ID, clamps min/max duration values to [0, 0x3FF], rolls the charge count from the prop entry (clamped to [0,3]), packs duration and count into a combined value, then writes it via D2AddStatToStatsListEx. Used for item properties that carry a duration component (e.g. timed skill charges). Returns the clamped max timer value on success, 0 on failure.
-uint32_t __fastcall ITEMPROP_AddTimedStat(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatCode, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-uint32_t __fastcall ITEMPROP_SetFixedMinDamage(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-uint32_t __fastcall ITEMPROP_SetFixedMaxDamage(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-uint32_t __fastcall ITEMPROP_AddStat_FixedOrRolledMaxDamageAware(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-uint32_t __fastcall ITEMPROP_SetIndestructible(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-uint32_t __fastcall ITEMPROP_AddStat_WithLayerFromParam7(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-uint32_t __fastcall ITEMPROP_AddStat_LayerFromRoll_ValueFromParam7(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-uint32_t __fastcall ITEMPROP_AddStat_LayerFromParam4Lo(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-uint32_t __fastcall ITEMPROP_AddStat_RandLevelAsLayer(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-uint32_t __fastcall ITEMPROP_AddStat_WithMaxDurabilityReset(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * nPropPtr, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t nStatLayer, struct D2UnitStrc * pContextUnit);
-uint32_t __fastcall ITEMPROP_ApplyEthereal(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
-// Applies set-item partial and full set bonus properties to pUnit when equipping set item pUnit2 (nApplyFlags nonzero). Only acts on UNIT_ITEM of quality 5 (set). Resolves the item's SetItems/Sets txt lines, computes how many set pieces are equipped (ITEMS_GetEquippedSetItemsMask -> count via ITEMMOD_CountEquippedSetPieces), then iterates the set's partial-bonus property list up to that piece count and, if the full set is worn, its full-set property block, applying each valid property via ITEMMOD_ApplyPropertyToUnitStats(type 4). No return.
-void __fastcall ITEMMOD_ApplySetBonuses(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, int32_t nApplyFlags);
+uint32_t __fastcall AddTimedStat(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, uint32_t nSet, int32_t nStatCode, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+uint32_t __fastcall SetFixedMinDamage(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+uint32_t __fastcall SetFixedMaxDamage(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+uint32_t __fastcall AddStatFixedOrRolledMaxDamageAware(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+uint32_t __fastcall SetIndestructible(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+uint32_t __fastcall AddStatWithLayerFromParam7(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+uint32_t __fastcall AddStatLayerFromRollValueFromParam7(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+uint32_t __fastcall AddStatLayerFromParam4Lo(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+uint32_t __fastcall AddStatRandLevelAsLayer(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+uint32_t __fastcall AddStatWithMaxDurabilityReset(int32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * nPropPtr, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t nStatLayer, struct D2UnitStrc * pContextUnit);
+uint32_t __fastcall ApplyEthereal(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, int32_t nRolledValue, int32_t nState, uint32_t dwFlags, struct D2UnitStrc * pContextUnit);
+// Applies set-item partial and full set bonus properties to pUnit when equipping set item pUnit2 (nApplyFlags nonzero). Only acts on UNIT_ITEM of quality 5 (set). Resolves the item's SetItems/Sets txt lines, computes how many set pieces are equipped (GetEquippedSetItemsMask -> count via ITEMMOD_CountEquippedSetPieces), then iterates the set's partial-bonus property list up to that piece count and, if the full set is worn, its full-set property block, applying each valid property via sApplyPropertyToUnitStats(type 4). No return.
+void __fastcall ApplySetBonuses(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, int32_t nApplyFlags);
 #endif // D2_MODULE_D2Common
 // 13 internal functions (defined in .cpp)
 

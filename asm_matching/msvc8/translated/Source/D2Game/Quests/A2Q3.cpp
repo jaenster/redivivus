@@ -250,7 +250,7 @@ void __fastcall Q11_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
 
 // A2Q3 - Q11_BeginTaintedSun: begins the Tainted-Sun darkening. Sets quest display state 1 (broadcast via
 // QUEST_SetStateAndBroadcast w/ Q11_NotifyTaintedSunComplete), bumps stateFlag to 1 on first run, then if
-// Act 2 DRLG is loaded calls DRLGENV_TaintedSunBegin() (darkens the act) and iterates players sending
+// Act 2 DRLG is loaded calls DrlgEnvTaintedSunBegin() (darkens the act) and iterates players sending
 // Q11_SendDarknessPacket. Returns nonzero(low byte 1) on success; 0 if act not yet loaded (deferred).
 // 1.14d mac: 00224584
 static uint8_t __stdcall Q11_BeginTaintedSun(D2QuestDataStrc * pQuestData) {
@@ -263,7 +263,7 @@ static uint8_t __stdcall Q11_BeginTaintedSun(D2QuestDataStrc * pQuestData) {
     ::SGAMEDATA* pGame = pQuestData->pGame;
     D2DrlgActStrc* pDrlgAct = pGame->pAct[1];
     if (pDrlgAct) {
-      D2Common::Environment::DRLGENV_TaintedSunBegin(pDrlgAct);
+      D2Common::Environment::DrlgEnvTaintedSunBegin(pDrlgAct);
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q11_SendDarknessPacket);
       return '\x01';
     }
@@ -272,7 +272,7 @@ static uint8_t __stdcall Q11_BeginTaintedSun(D2QuestDataStrc * pQuestData) {
     return '\0';
 }
 
-// A2Q3 - Q11_EndTaintedSun: ends the darkening. Clears the darkened flag, calls DRLGENV_TaintedSunEnd()
+// A2Q3 - Q11_EndTaintedSun: ends the darkening. Clears the darkened flag, calls DrlgEnvTaintedSunEnd()
 // (restores daylight in Act 2) and iterates players sending Q11_SendSunRestoredPacket. No quest-record writes.
 static void __stdcall Q11_EndTaintedSun(D2QuestDataStrc * pQuestData, ::SGAMEDATA * pGame) {
     if (!pGame->pAct[1]) {
@@ -280,7 +280,7 @@ static void __stdcall Q11_EndTaintedSun(D2QuestDataStrc * pQuestData, ::SGAMEDAT
     }
 
     pQuestData->pQuestSpecificData.pA2Q3->bSunDarkened = false;
-    D2Common::Environment::DRLGENV_TaintedSunEnd(pGame->pAct[1]);
+    D2Common::Environment::DrlgEnvTaintedSunEnd(pGame->pAct[1]);
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q11_SendSunRestoredPacket);
 }
 
@@ -456,12 +456,12 @@ BOOL __fastcall Q11_CheckViperAmuletRoomComplete(::SGAMEDATA * pGame, D2UnitStrc
     D2QuestDataA2Q3Strc* pA2Q3SpecificData;
     D2UnitDataPlayerStrc* pQuestData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pQuestData->pQuestRecord[pGame->nDifficulty];
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2QuestDataStrc* pPlayerData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheTaintedSun);
     if (pRoom && pPlayerData) {
       eD2LevelId eRoomLevelId;
       pA2Q3SpecificData = pPlayerData->pQuestSpecificData.pA2Q3;
-      eRoomLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      eRoomLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       if (pA2Q3SpecificData->nAltarLevelId == eRoomLevelId) {
         /* GetQuestState(buf, A2Q3, 0=Completed) - skip if already done */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed);
         if (bQuestState != 1) {
@@ -541,7 +541,7 @@ BOOL __fastcall Q11_CountPlayersNeedingViperAmulet(::SGAMEDATA * pGame, D2UnitSt
     return 0;
 }
 
-// A2Q3 Tainted Sun altar operate fn (OperateFn 24, Claw Viper Temple). If the player already finished or holds the staff/amulet items it only plays a sound. Otherwise it ends the darkening (DRLGENV_TaintedSunEnd and the sun-restored packets), sets state flag 4 and marks the players' records RewardAwaits and JustCompleted.
+// A2Q3 Tainted Sun altar operate fn (OperateFn 24, Claw Viper Temple). If the player already finished or holds the staff/amulet items it only plays a sound. Otherwise it ends the darkening (DrlgEnvTaintedSunEnd and the sun-restored packets), sets state flag 4 and marks the players' records RewardAwaits and JustCompleted.
 // Slot from objects.txt OperateFn 24.
 // 1.14d mac: 00224eb4
 BOOL __fastcall OBJOP_A2Q3_ActivateTaintedSunAltar(D2ObjectOperateFnArg * pOperation) {
@@ -568,14 +568,14 @@ BOOL __fastcall OBJOP_A2Q3_ActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
       pQuestSpecific->nViperAmuletDropCount = 0;
       pQuestSpecific->bTaintedSunStartedFailed = true;
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)Q11_CountPlayersNeedingViperAmulet);
-      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pOperation->sArg.pVictim);
-      int32_t nDropLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim);
+      int32_t nDropLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       pOperation->sArg.pVictim->dwDropItemCode = 0x20706976;
       int nDroppedItemCount = 0;
       for (int i = 0; i < pQuestSpecific->nViperAmuletDropCount; i++) {
         D2UnitStrc* pItem = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, &nDropLevelId, nullptr, -1, 0);
         if (pItem) {
-          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
+          D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
           nDroppedItemCount++;
         }
       }
@@ -594,9 +594,9 @@ BOOL __fastcall OBJOP_A2Q3_ActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pObject);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pObject);
     pQuestSpecific->pAltarRoom = pRoom;
-    pQuestSpecific->nAltarLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    pQuestSpecific->nAltarLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, eD2ObjectAnimMode_ns::Operating);
     pQuestSpecific->nViperAmuletUpdateFlag = 2;
     pQuestSpecific->bViperAmuletInitialized = true;
@@ -606,7 +606,7 @@ BOOL __fastcall OBJOP_A2Q3_ActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
       ::SGAMEDATA* pQuestGame = pQuestData->pGame;
       if (pQuestGame->pAct[1]) {
         pQuestData->pQuestSpecificData.pA2Q3->bSunDarkened = false;
-        D2Common::Environment::DRLGENV_TaintedSunEnd(pQuestGame->pAct[1]);
+        D2Common::Environment::DrlgEnvTaintedSunEnd(pQuestGame->pAct[1]);
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q11_SendSunRestoredPacket);
       }
 
@@ -630,13 +630,13 @@ BOOL __fastcall OBJOP_A2Q3_ActivateTaintedSunAltar(D2ObjectOperateFnArg * pOpera
       QUEST_SetQuestRecordState(pOperation->sArg.pGame, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
     }
 
-    int32_t nLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pQuestSpecific->pAltarRoom);
+    int32_t nLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pQuestSpecific->pAltarRoom);
     pOperation->sArg.pVictim->dwDropItemCode = 0x20706976;
     int nDroppedItemCount = 0;
     for (int i = 0; i < pQuestSpecific->nViperAmuletDropCount; i++) {
       D2UnitStrc* pItem = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, &nLevelId, nullptr, -1, 0);
       if (pItem) {
-        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
+        D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
         nDroppedItemCount++;
       }
     }
@@ -670,7 +670,7 @@ bool __fastcall Q11_IsTaintedSunComplete(::SGAMEDATA * pGame) {
 }
 
 // A2Q3 - Q11_InitTaintedSunForAct: on Act 2 (re)load, if the quest is mid-darkening (pending flag at +3 set),
-// re-applies DRLGENV_TaintedSunBegin() to re-darken the act and flips pending(+3)->0, darkened(+2)->1.
+// re-applies DrlgEnvTaintedSunBegin() to re-darken the act and flips pending(+3)->0, darkened(+2)->1.
 // Restores the visual darkness after a level/act reload. No quest-record access.
 // 1.14d mac: 00225840
 void __fastcall Q11_InitTaintedSunForAct(::SGAMEDATA * pGame, char nActNo) {
@@ -688,7 +688,7 @@ void __fastcall Q11_InitTaintedSunForAct(::SGAMEDATA * pGame, char nActNo) {
       return;
     }
 
-    D2Common::Environment::DRLGENV_TaintedSunBegin(pGame->pAct[1]);
+    D2Common::Environment::DrlgEnvTaintedSunBegin(pGame->pAct[1]);
     pA2Q3Specific->bViperAmuletInitPending = '\0';
     pA2Q3Specific->bSunDarkened = true;
 }

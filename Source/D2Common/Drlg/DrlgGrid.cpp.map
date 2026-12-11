@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Drlg/DrlgGrid.cpp",
   "functions": [
     {
-      "name": "ResetGrid_Unref_0040f570",
+      "name": "ResetGrid2",
       "address": "0040f570",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "ResetGrid_Unref_0040f570"
+        "ResetGrid2"
       ],
       "usedTypes": [
         "D2DrlgGridStrc"
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "ResetGrid_Unref_00416810",
+      "name": "ResetGrid3",
       "address": "00416810",
       "lines": [
         {
@@ -38,7 +38,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "ResetGrid_Unref_00416810"
+        "ResetGrid3"
       ],
       "usedTypes": [
         "D2DrlgGridStrc"
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "name": "ResetGrid_Unref_00416890",
+      "name": "ResetGrid4",
       "address": "00416890",
       "lines": [
         {
@@ -62,7 +62,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "ResetGrid_Unref_00416890"
+        "ResetGrid4"
       ],
       "usedTypes": [
         "D2DrlgGridStrc"
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "name": "ResetGrid_Unref_004168b0",
+      "name": "ResetGrid5",
       "address": "004168b0",
       "lines": [
         {
@@ -86,7 +86,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "ResetGrid_Unref_004168b0"
+        "ResetGrid5"
       ],
       "usedTypes": [
         "D2DrlgGridStrc"
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "name": "ResetGrid_Unref_00416960",
+      "name": "ResetGrid6",
       "address": "00416960",
       "lines": [
         {
@@ -110,7 +110,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "ResetGrid_Unref_00416960"
+        "ResetGrid6"
       ],
       "usedTypes": [
         "D2DrlgGridStrc"
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "name": "ResetGrid_Unref_004169a0",
+      "name": "ResetGrid7",
       "address": "004169a0",
       "lines": [
         {
@@ -134,7 +134,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "ResetGrid_Unref_004169a0"
+        "ResetGrid7"
       ],
       "usedTypes": [
         "D2DrlgGridStrc"
@@ -148,7 +148,7 @@
       ]
     },
     {
-      "name": "ResetGrid_Unref_0041c390",
+      "name": "ResetGrid8",
       "address": "0041c390",
       "lines": [
         {
@@ -158,7 +158,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "ResetGrid_Unref_0041c390"
+        "ResetGrid8"
       ],
       "usedTypes": [
         "D2DrlgGridStrc"
@@ -172,7 +172,7 @@
       ]
     },
     {
-      "name": "ResetGrid_Unref_004203e0",
+      "name": "ResetGrid9",
       "address": "004203e0",
       "lines": [
         {
@@ -182,7 +182,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "ResetGrid_Unref_004203e0"
+        "ResetGrid9"
       ],
       "usedTypes": [
         "D2DrlgGridStrc"
@@ -196,7 +196,7 @@
       ]
     },
     {
-      "name": "ResetGrid_Unref_0044be20",
+      "name": "ResetGrid10",
       "address": "0044be20",
       "lines": [
         {
@@ -206,7 +206,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "ResetGrid_Unref_0044be20"
+        "ResetGrid10"
       ],
       "usedTypes": [
         "D2DrlgGridStrc"
@@ -220,7 +220,7 @@
       ]
     },
     {
-      "name": "ResetGrid_Unref_0044de50",
+      "name": "ResetGrid11",
       "address": "0044de50",
       "lines": [
         {
@@ -230,7 +230,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "ResetGrid_Unref_0044de50"
+        "ResetGrid11"
       ],
       "usedTypes": [
         "D2DrlgGridStrc"
@@ -244,7 +244,7 @@
       ]
     },
     {
-      "name": "ResetGrid_Unref_0044dee0",
+      "name": "ResetGrid12",
       "address": "0044dee0",
       "lines": [
         {
@@ -254,7 +254,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "ResetGrid_Unref_0044dee0"
+        "ResetGrid12"
       ],
       "usedTypes": [
         "D2DrlgGridStrc"
@@ -268,7 +268,7 @@
       ]
     },
     {
-      "name": "ResetGrid_Unref_0045ba70",
+      "name": "ResetGrid13",
       "address": "0045ba70",
       "lines": [
         {
@@ -278,7 +278,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "ResetGrid_Unref_0045ba70"
+        "ResetGrid13"
       ],
       "usedTypes": [
         "D2DrlgGridStrc"
@@ -292,7 +292,7 @@
       ]
     },
     {
-      "name": "ResetGrid_Unref_00601bb0",
+      "name": "ResetGrid14",
       "address": "00601bb0",
       "lines": [
         {
@@ -302,7 +302,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "ResetGrid_Unref_00601bb0"
+        "ResetGrid14"
       ],
       "usedTypes": [
         "D2DrlgGridStrc"
@@ -316,7 +316,7 @@
       ]
     },
     {
-      "name": "ResetGrid_Unref_00601d20",
+      "name": "ResetGrid15",
       "address": "00601d20",
       "lines": [
         {
@@ -326,7 +326,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "ResetGrid_Unref_00601d20"
+        "ResetGrid15"
       ],
       "usedTypes": [
         "D2DrlgGridStrc"
@@ -340,7 +340,7 @@
       ]
     },
     {
-      "name": "ResetGrid_Unref_00601db0",
+      "name": "ResetGrid16",
       "address": "00601db0",
       "lines": [
         {
@@ -350,7 +350,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "ResetGrid_Unref_00601db0"
+        "ResetGrid16"
       ],
       "usedTypes": [
         "D2DrlgGridStrc"
@@ -364,7 +364,7 @@
       ]
     },
     {
-      "name": "ResetGrid_Unref_0060e290",
+      "name": "ResetGrid17",
       "address": "0060e290",
       "lines": [
         {
@@ -374,7 +374,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "ResetGrid_Unref_0060e290"
+        "ResetGrid17"
       ],
       "usedTypes": [
         "D2DrlgGridStrc"
@@ -556,7 +556,7 @@
       ]
     },
     {
-      "name": "DRLGGRID_IsGridValid",
+      "name": "IsGridValid",
       "address": "0067c480",
       "lines": [
         {
@@ -566,7 +566,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "DRLGGRID_IsGridValid"
+        "IsGridValid"
       ],
       "usedTypes": [
         "D2DrlgGridStrc"
@@ -613,7 +613,7 @@
       ]
     },
     {
-      "name": "DRLGGRID_GetCellAddress",
+      "name": "sGetCellAddress",
       "address": "0067c4d0",
       "lines": [
         {
@@ -623,7 +623,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "DRLGGRID_GetCellAddress"
+        "sGetCellAddress"
       ],
       "usedTypes": [
         "D2DrlgGridStrc",
@@ -687,7 +687,7 @@
       ]
     },
     {
-      "name": "DRLGGRID_ApplyFlagOperation",
+      "name": "ApplyFlagOperation",
       "address": "0067c520",
       "lines": [
         {
@@ -697,7 +697,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "DRLGGRID_ApplyFlagOperation"
+        "ApplyFlagOperation"
       ],
       "usedTypes": [
         "D2DrlgCoordStrc",
@@ -859,7 +859,7 @@
       ]
     },
     {
-      "name": "DRLGGRID_ApplyFlagToBorderCells",
+      "name": "ApplyFlagToBorderCells",
       "address": "0067c6d0",
       "lines": [
         {
@@ -869,7 +869,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "DRLGGRID_ApplyFlagToBorderCells"
+        "ApplyFlagToBorderCells"
       ],
       "usedTypes": [
         "D2DrlgGridStrc",
@@ -892,7 +892,7 @@
       ]
     },
     {
-      "name": "DRLGGRID_SetEdgeGridFlags",
+      "name": "SetEdgeGridFlags",
       "address": "0067c760",
       "lines": [
         {
@@ -902,7 +902,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "DRLGGRID_SetEdgeGridFlags"
+        "SetEdgeGridFlags"
       ],
       "usedTypes": [
         "D2DrlgGridStrc",
@@ -933,7 +933,7 @@
       ]
     },
     {
-      "name": "DRLGGRID_SetLineFlagsWithWidth",
+      "name": "SetLineFlagsWithWidth",
       "address": "0067c8e0",
       "lines": [
         {
@@ -943,7 +943,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "DRLGGRID_SetLineFlagsWithWidth",
+        "SetLineFlagsWithWidth",
         "AreXYInsideCoordinates"
       ],
       "usedTypes": [
@@ -980,7 +980,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0067cb60",
+      "name": "CopyGridCellFlags",
       "address": "0067cb60",
       "lines": [
         {
@@ -990,7 +990,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "Unreferenced_0067cb60",
+        "CopyGridCellFlags",
         "memcpy"
       ],
       "usedTypes": [
@@ -1009,7 +1009,7 @@
       ]
     },
     {
-      "name": "DRLGGRID_InitGridCells",
+      "name": "InitGridCells",
       "address": "0067cb80",
       "lines": [
         {
@@ -1019,7 +1019,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "DRLGGRID_InitGridCells",
+        "InitGridCells",
         "AllocServerMemory",
         "memset"
       ],
@@ -1091,7 +1091,7 @@
       ]
     },
     {
-      "name": "DRLGGRID_AllocGrid",
+      "name": "AllocGrid",
       "address": "0067cc60",
       "lines": [
         {
@@ -1101,7 +1101,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "DRLGGRID_AllocGrid",
+        "AllocGrid",
         "AllocServerMemory"
       ],
       "usedTypes": [
@@ -1134,7 +1134,7 @@
       ]
     },
     {
-      "name": "DRLGGRID_InitGridFromTileData",
+      "name": "InitGridFromTileData",
       "address": "0067ccc0",
       "lines": [
         {
@@ -1144,7 +1144,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "DRLGGRID_InitGridFromTileData",
+        "InitGridFromTileData",
         "AllocServerMemory"
       ],
       "usedTypes": [
@@ -1221,7 +1221,7 @@
       ]
     },
     {
-      "name": "DRLGGRID_FreeGrid",
+      "name": "FreeGrid",
       "address": "0067cd90",
       "lines": [
         {
@@ -1231,7 +1231,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "DRLGGRID_FreeGrid",
+        "FreeGrid",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -1275,7 +1275,7 @@
       ]
     },
     {
-      "name": "ResetGrid_Unref_006c4030",
+      "name": "ResetGrid18",
       "address": "006c4030",
       "lines": [
         {
@@ -1285,7 +1285,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "ResetGrid_Unref_006c4030"
+        "ResetGrid18"
       ],
       "usedTypes": [
         "D2DrlgGridStrc"

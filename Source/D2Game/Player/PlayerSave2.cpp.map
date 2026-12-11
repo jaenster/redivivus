@@ -98,9 +98,9 @@
       "namespace": "D2Game::PLAYER::PlayerSave2",
       "calledFunctions": [
         "GetItemIndexInList",
-        "INVENTORY_GetFirstItem",
+        "GetFirstItem",
         "GetCarriedItem",
-        "INVENTORY_GetNextItem",
+        "GetNextItem",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -141,7 +141,7 @@
         "SaveMercData",
         "SERVER_GetUnitPetByTypeId",
         "GetPlayersPetData",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetHirelingText",
         "CheckForModeZeroDeath"
       ],
@@ -189,7 +189,7 @@
         "SStrCopy",
         "GetCharacterStatus",
         "GetPlayerClassId",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetCreateTime",
         "_time32",
         "ReturnFFFFFFFF",
@@ -452,7 +452,7 @@
         "SUNIT_GetClient",
         "GetPlayerClassId",
         "AmountOfSkillsByClassId",
-        "SKILLS_GetClassSkillByIndex",
+        "GetClassSkillByIndex",
         "GetSkillByIdAndOwner",
         "GetSkillLevel"
       ],
@@ -553,17 +553,17 @@
       "namespace": "D2Game::PLAYER::PlayerSave2",
       "calledFunctions": [
         "SaveCorpseItems",
-        "INVENTORY_GetCorpse",
-        "INVENTORY_GetNextCorpse",
-        "ROOMCORPSE_GetGUID",
+        "GetCorpse",
+        "GetNextCorpse",
+        "RoomCorpseGetGUID",
         "FindUnitFromTable",
-        "ITEM_ItemsInItem",
-        "INVENTORY_GetFirstItem",
+        "ItemItemsInItem",
+        "GetFirstItem",
         "GetCarriedItem",
-        "ITEMS_IsA",
+        "ITEMSIsA",
         "GetPlayerData",
-        "CalculateTransactionCost_Thunk",
-        "INVENTORY_GetNextItem",
+        "CalcTransactionCostThunk",
+        "GetNextItem",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "SaveItems"
@@ -672,7 +672,7 @@
         "SaveGolemItems",
         "SERVER_GetUnitPetByTypeId",
         "GetSkillByIdAndOwner",
-        "INVENTORY_GetFirstItem",
+        "GetFirstItem",
         "GetCarriedItem",
         "SAVE_SerializeItemIfValid"
       ],
@@ -917,7 +917,7 @@
         "PLAYER_InitBaseStats",
         "PLAYER_CreateAllStarterItems",
         "GetPlayerData",
-        "SKILLS_GetSkillByEnum",
+        "GetSkillByEnum",
         "Server_SelectSkill",
         "QUEST_OnPlayerJoinGame"
       ],
@@ -1174,7 +1174,7 @@
         "ReadUnsigned",
         "GetNextPositon",
         "ReadSigned",
-        "STATLIST_SetUnitStat"
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -1220,7 +1220,7 @@
         "ReadStats",
         "ReadStatsLong",
         "CalcChecksum2",
-        "STATLIST_SetUnitStat"
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1312,7 +1312,7 @@
         "LoadHardSkills",
         "SUNIT_GetClient",
         "GetPlayerClassId",
-        "SKILLS_GetClassSkillByIndex",
+        "GetClassSkillByIndex",
         "AmountOfSkillsByClassId",
         "SetSkill",
         "NET_D2GS_SERVER_Send_0x94_SETALLSKILLS",
@@ -1430,9 +1430,9 @@
         "SetSeed",
         "SetState",
         "GetGUID",
-        "INVENTORY_SetOwnerGUID",
+        "SetOwnerGUID",
         "PLRSAVE_LoadItemsFromBuffer",
-        "INVENTORY_AddCorpse",
+        "AddCorpse",
         "NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender"
       ],
       "usedTypes": [
@@ -1489,16 +1489,16 @@
         "GetHirelingText",
         "CreateMerc",
         "PETS_UpdatePetData",
-        "STATSEX_GetCurrentStat",
-        "TXT_Experience_GetMaxLevel",
-        "STATLIST_SetUnitStat",
+        "StatsGetCurrentStat",
+        "ExperienceGetMaxLevel",
+        "SetUnitStat",
         "UnitQueuePacket0x9E",
         "GetBaseExperience",
         "MERC_ApplyLevelStats",
         "SERVERUNIT_RemovePetFromUnit",
         "FreeCombatAndChangeAnimMode",
         "MONSTER_RemoveAiAndRegenTimers",
-        "STRUCT_CreatePlayerInventory",
+        "CreatePlayerInventory",
         "FreeServerUnit"
       ],
       "usedTypes": [
@@ -1546,8 +1546,8 @@
         "ITEMS_RecalcAndRefreshInventory",
         "ITEMMODE_ReturnZero3",
         "CheckForModeZeroDeath",
-        "STATLIST_GetMaxLifeFromUnit",
-        "STATLIST_SetUnitStat"
+        "GetMaxLifeFromUnit",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1600,15 +1600,15 @@
       "namespace": "D2Game::PLAYER::PlayerSave2",
       "calledFunctions": [
         "CreateItemIronGolemItem",
-        "ReadInfoFromStreamVersioned",
+        "ITEMSReadInfoFromStreamVersioned",
         "ITEM_CreateFromSaveData",
         "TASK_Nop",
         "FreeServerUnit",
         "ChangeAnimMode",
         "GetGUID",
         "PutItemInItem",
-        "ITEM_GetItemData_eD2ItemFlag",
-        "CalculateRunewordByItem",
+        "GetItemDataD2ItemFlag",
+        "CalcRunewordByItem",
         "ITEM_RemoveItemFromCurrentLocation"
       ],
       "usedTypes": [
@@ -1664,7 +1664,7 @@
       "namespace": "D2Game::PLAYER::PlayerSave2",
       "calledFunctions": [
         "LoadGolem",
-        "SKILLS_GetSkillByEnum",
+        "GetSkillByEnum",
         "SetCurrentSkill",
         "CreateItemIronGolemItem",
         "ChangeAnimMode",
@@ -1716,9 +1716,9 @@
       "namespace": "D2Game::PLAYER::PlayerSave2",
       "calledFunctions": [
         "HOTKEY_GetAssignedItemGUID",
-        "INVENTORY_GetFirstItem",
+        "GetFirstItem",
         "GetCarriedItem",
-        "INVENTORY_GetNextItem"
+        "GetNextItem"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1755,17 +1755,17 @@
         "SetStatsAndHotkeys",
         "SUNIT_GetClient",
         "GetPlayerData",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetInventoryGoldLimit",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "GetStashGoldLimit",
-        "STATLIST_GetMaxStaminaFromUnit",
+        "GetMaxStaminaFromUnit",
         "GetHotKey",
         "HOTKEY_GetAssignedItemGUID",
         "SetGotkeyInfo",
         "Server_SelectSkill",
-        "SERVER_GetUnitStat",
-        "TXT_Experience_GetLineLevel",
+        "GetUnitStat",
+        "ExperienceGetLineLevel",
         "HasWeaponSwapped",
         "NET_D2GS_SERVER_Send_0x97_WeaponSwitch"
       ],
@@ -1814,7 +1814,7 @@
         "ReadWaypoints",
         "LoadPlayerIntro",
         "ReadStats",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "LoadHardSkills",
         "PLRSAVE_LoadItemsFromBuffer",
         "PLRSAVE_LoadCorpseFromBuffer",
@@ -1824,7 +1824,7 @@
         "LoadGolem",
         "SetStatsAndHotkeys",
         "PLAYERSAVE_CreateNewCharacter",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "AllocDrlgDelete",
         "FreeServerUnit",
         "SERVER_LinkServerPlayerUnitToClient"

@@ -181,26 +181,26 @@ void __fastcall PLAYER_InitBaseStats(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
       return;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_strength, (uint32_t)pCharStats->str, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_energy, (uint32_t)pCharStats->_int, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_dexterity, (uint32_t)pCharStats->dex, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_vitality, (uint32_t)pCharStats->vit, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_tohit, 0, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_toblock, 0, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_strength, (uint32_t)pCharStats->str, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_energy, (uint32_t)pCharStats->_int, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_dexterity, (uint32_t)pCharStats->dex, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_vitality, (uint32_t)pCharStats->vit, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_tohit, 0, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_toblock, 0, 0);
     nStatValue = (uint32_t)pCharStats->hpadd + (uint32_t)pCharStats->vit << 8;
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nStatValue, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxhp, nStatValue, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nStatValue, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxhp, nStatValue, 0);
     nStatValue = (uint32_t)pCharStats->_int << 8;
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nStatValue, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxmana, nStatValue, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, nStatValue, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxmana, nStatValue, 0);
     nStatValue = (uint32_t)(uint8_t)pCharStats->stamina << 8;
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_stamina, nStatValue, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxstamina, nStatValue, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_level, 1, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_nextexp, D2Common::DATATBLS::DataTbls::TXT_Experience_GetLineLevel(GetClassIdInline(pUnit), 1), 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_attackrate, 100, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_velocitypercent, 100, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_other_animrate, 100, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, nStatValue, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxstamina, nStatValue, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_level, 1, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_nextexp, D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(GetClassIdInline(pUnit), 1), 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_attackrate, 100, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_velocitypercent, 100, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_other_animrate, 100, 0);
     if (nAct <= 0) {
       return;
     }
@@ -228,30 +228,30 @@ static inline void PLAYER_BroadcastPartyInfo(::SGAMEDATA * pGame, D2UnitStrc * p
 // Server-side level-up handler: recomputes pUnit's level from accumulated experience, updates UNITSTAT_level and UNITSTAT_nextexp, then — if the unit gained one or more levels — scales up max HP/mana/stamina (and restores them to max), awards stat points and skill points, refreshes NPC gamble inventories, broadcasts party info (0x75) to all players, recalculates equipped item stats, and calls the BattleNet UpdateGameInformation callback. Called from the SUnitMsg message-processing layer.
 void __fastcall PLAYERSTATS_LevelUp(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     const int nClassId = D2Common::Units::GetClassIdInline(pUnit);
-    const int32_t nPreviousLevel = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_level, 0);
-    const int nLevel = D2Common::DATATBLS::DataTbls::DATATBLS_GetLevelFromExperience(nClassId, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_experience, 0));
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_level, nLevel, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_nextexp, D2Common::DATATBLS::DataTbls::TXT_Experience_GetLineLevel(nClassId, nLevel), 0);
+    const int32_t nPreviousLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
+    const int nLevel = D2Common::DATATBLS::DataTbls::GetLevelFromExperience(nClassId, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_experience, 0));
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_level, nLevel, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_nextexp, D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(nClassId, nLevel), 0);
     const int nGained = nLevel - nPreviousLevel;
     if (nGained > 0) {
       D2CharStatsTxt* pCharStats = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLineInline(nClassId);
-      const int nMaxHp = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_maxhp, 0) + (pCharStats->LifePerLevel * nGained << 6);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxhp, nMaxHp, 0);
-      const int nMaxLife = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
-      if ((int)D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) > 0) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nMaxLife, 0);
+      const int nMaxHp = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_maxhp, 0) + (pCharStats->LifePerLevel * nGained << 6);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxhp, nMaxHp, 0);
+      const int nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+      if ((int)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) > 0) {
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nMaxLife, 0);
       }
 
-      const int nMaxMana = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_maxmana, 0) + (pCharStats->ManaPerLevel * nGained << 6);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxmana, nMaxMana, 0);
-      const int nMana = D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nMana, 0);
-      const int nMaxStamina = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_maxstamina, 0) + (pCharStats->StaminaPerLevel * nGained << 6);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_maxstamina, nMaxStamina, 0);
-      const int nStamina = D2Common::Stats::StatsEx::STATLIST_GetMaxStaminaFromUnit(pUnit);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_stamina, nStamina, 0);
-      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_statpts, pCharStats->StatPerLevel * nGained, 0);
-      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_newskills, nGained, 0);
+      const int nMaxMana = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_maxmana, 0) + (pCharStats->ManaPerLevel * nGained << 6);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxmana, nMaxMana, 0);
+      const int nMana = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, nMana, 0);
+      const int nMaxStamina = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_maxstamina, 0) + (pCharStats->StaminaPerLevel * nGained << 6);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxstamina, nMaxStamina, 0);
+      const int nStamina = D2Common::Stats::StatsEx::GetMaxStaminaFromUnit(pUnit);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, nStamina, 0);
+      D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_statpts, pCharStats->StatPerLevel * nGained, 0);
+      D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_newskills, nGained, 0);
       sunitproxy::SUNITPROXY_RefreshGambleForAllNpcs(pGame, pUnit, nLevel);
       SUnit::SetupUpdateEvent_AttachEventSound(pUnit, UNITEVENTCALLBACK_AITHINK, pUnit);
       PLAYER_BroadcastPartyInfo(pGame, pUnit);
@@ -267,9 +267,9 @@ void __fastcall PLAYERSTATS_LevelUp(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // 1.14d mac: 001fb18b
 static inline void PLAYER_SpendStatPointsOnStrength(D2UnitStrc * pUnit, int32_t nPoints) {
     if (nPoints) {
-      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_statpts, -nPoints, 0);
-      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_strength, nPoints, 0);
-      D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+      D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_statpts, -nPoints, 0);
+      D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_strength, nPoints, 0);
+      D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
     }
 }
 
@@ -285,29 +285,29 @@ static void PLAYER_AddEnergyStatPoints(D2UnitStrc * pUnit, int32_t nPoints) {
       return;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_statpts, -nPoints, 0);
-    D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_energy, nPoints, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_statpts, -nPoints, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_energy, nPoints, 0);
     if (nPoints > 0) {
-      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_mana, (uint32_t)pCharStats->ManaPerMagic * nPoints * 0x40, 0);
+      D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_mana, (uint32_t)pCharStats->ManaPerMagic * nPoints * 0x40, 0);
     }
 
-    D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_maxmana, (uint32_t)pCharStats->ManaPerMagic * nPoints * 0x40, 0);
-    nCharClassId = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxmana, 0);
-    int nCurMana = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_maxmana, (uint32_t)pCharStats->ManaPerMagic * nPoints * 0x40, 0);
+    nCharClassId = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxmana, 0);
+    int nCurMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
     if (nCurMana <= nCharClassId) {
       return;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_mana, nCharClassId, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, nCharClassId, 0);
 }
 
 // Spends nPoints stat points on dexterity: takes them from statpts, adds them to dexterity and flags the unit for a network update.
 // 1.14d mac: 001fb32c
 static inline void PLAYER_SpendStatPointsOnDexterity(D2UnitStrc * pUnit, int32_t nPoints) {
     if (nPoints) {
-      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_statpts, -nPoints, 0);
-      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_dexterity, nPoints, 0);
-      D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+      D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_statpts, -nPoints, 0);
+      D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_dexterity, nPoints, 0);
+      D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
     }
 }
 
@@ -324,31 +324,31 @@ static void PLAYER_AddVitalityStatPoints(int32_t nPoints, D2UnitStrc * pUnit) {
       return;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_statpts, -nPoints, 0);
-    D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_vitality, nPoints, 0);
-    D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_maxhp, (uint32_t)pCharStats->LifePerVitality * nPoints * 0x40, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_statpts, -nPoints, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_vitality, nPoints, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_maxhp, (uint32_t)pCharStats->LifePerVitality * nPoints * 0x40, 0);
     if (nPoints > 0) {
-      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_hitpoints, (uint32_t)pCharStats->LifePerVitality * nPoints * 0x40, 0);
+      D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_hitpoints, (uint32_t)pCharStats->LifePerVitality * nPoints * 0x40, 0);
     }
 
-    nMaxStat = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxhp, 0);
-    int nCurStat = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    nMaxStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxhp, 0);
+    int nCurStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
     if (nCurStat > nMaxStat) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nMaxStat, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nMaxStat, 0);
     }
 
-    D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_maxstamina, (uint32_t)pCharStats->StaminaPerVitality * nPoints * 0x40, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_maxstamina, (uint32_t)pCharStats->StaminaPerVitality * nPoints * 0x40, 0);
     if (nPoints > 0) {
-      D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pUnit, UNITSTAT_stamina, (uint32_t)pCharStats->StaminaPerVitality * nPoints * 0x40, 0);
+      D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_stamina, (uint32_t)pCharStats->StaminaPerVitality * nPoints * 0x40, 0);
     }
 
-    nMaxStat = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxstamina, 0);
-    nCurStat = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_stamina, 0);
+    nMaxStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxstamina, 0);
+    nCurStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_stamina, 0);
     if (nCurStat <= nMaxStat) {
       return;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_stamina, nMaxStat, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, nMaxStat, 0);
 }
 
 // 1.14d mac: 001fb076
@@ -363,17 +363,17 @@ void __fastcall ClearStats(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    PLAYER_SpendStatPointsOnStrength(pUnit, (uint32_t)pCharStats->str - D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_strength, 0));
+    PLAYER_SpendStatPointsOnStrength(pUnit, (uint32_t)pCharStats->str - D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_strength, 0));
 
-    PLAYER_AddEnergyStatPoints(pUnit, (uint32_t)pCharStats->_int - D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_energy, 0));
-    PLAYER_SpendStatPointsOnDexterity(pUnit, (uint32_t)pCharStats->dex - D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_dexterity, 0));
+    PLAYER_AddEnergyStatPoints(pUnit, (uint32_t)pCharStats->_int - D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_energy, 0));
+    PLAYER_SpendStatPointsOnDexterity(pUnit, (uint32_t)pCharStats->dex - D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_dexterity, 0));
 
-    PLAYER_AddVitalityStatPoints((uint32_t)pCharStats->vit - D2Common::Stats::StatsEx::SERVER_GetUnitStat(pUnit, UNITSTAT_vitality, 0), pUnit);
+    PLAYER_AddVitalityStatPoints((uint32_t)pCharStats->vit - D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_vitality, 0), pUnit);
 }
 
 // 1.14d mac: 001fb585
 BOOL __fastcall PLAYER_AssignStatPoint(D2UnitStrc * pUnit, uint32_t eStatType) {
-    int nStatPoints = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_statpts, 0);
+    int nStatPoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_statpts, 0);
     if (!nStatPoints) {
       return 0;
     }
@@ -411,7 +411,7 @@ void __fastcall PLAYER_SendStateListToClient(D2UnitStrc * pUnit, D2ClientStrc * 
       return;
     }
 
-    int* pStateFlags = D2Common::DATATBLS::ItemStats::thunk_UNIT_GetStateList_StateFlags(pUnit);
+    int* pStateFlags = D2Common::DATATBLS::ItemStats::UnitGetStateListStateFlagsThunk(pUnit);
     const int nFlagWordCount = SUNITMSG_GetStateFlagWordCount();
     memcpy(aStateFlags, pStateFlags, nFlagWordCount * sizeof(aStateFlags[0]));
     D2GSPacketSrv0xAA sPacket;
@@ -486,7 +486,7 @@ void __fastcall PLAYER_SendStateDeltaToClient(D2UnitStrc * pUnit, D2ClientStrc *
     }
 
     uint32_t aStateFlags[8];
-    int* pGfxFlags = D2Common::DATATBLS::ItemStats::STATES_AssertGetGfxFlags(pUnit);
+    int* pGfxFlags = D2Common::DATATBLS::ItemStats::StatesAssertGetGfxFlags(pUnit);
     const int nFlagWordCount = SUNITMSG_GetStateFlagWordCount();
     memcpy(aStateFlags, pGfxFlags, nFlagWordCount * sizeof(aStateFlags[0]));
     const eD2UnitType eUnitType = UnitGetType(pUnit);
@@ -502,7 +502,7 @@ void __fastcall PLAYER_SendStateDeltaToClient(D2UnitStrc * pUnit, D2ClientStrc *
             nBit = Fog::SMem::GetLowestSetBitIndex(aStateFlags[i]);
             continue;
           }
-          if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, eState)) {
+          if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, eState)) {
             D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
             if (pStatList) {
               D2StatStrc aStats[16];
@@ -570,7 +570,7 @@ void __fastcall PLAYER_SendOverlayToClient(D2UnitStrc * pUnit, D2ClientStrc * pC
       return;
     }
 
-    int32_t nOverlayId = D2Common::Stats::StatsEx::STATLIST_GetStatByState(pOverlayStatList, UNITSTAT_unit_dooverlay);
+    int32_t nOverlayId = D2Common::Stats::StatsEx::GetStatByState(pOverlayStatList, UNITSTAT_unit_dooverlay);
     if (!(nOverlayId >= 0 && nOverlayId <= D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize)) {
       return;
     }
@@ -605,7 +605,7 @@ void __fastcall PLAYER_SendHoverTextToClient(D2UnitStrc * pUnit, D2ClientStrc * 
       sPacket.nMessageType = 5;
       sPacket.nLanguage = D2Common::Chat::GetLanguageCode(pHoverText);
       memset(sPacket.szMessage, 0, sizeof(sPacket.szMessage));
-      D2Common::Chat::TEXT_CopyHoverMessageString(pHoverText, sPacket.szMessage);
+      D2Common::Chat::TextCopyHoverMessageString(pHoverText, sPacket.szMessage);
       GAME::SCmd::NET_D2GS_SERVER_Send_0x26_CHATSTART(pClient, &sPacket);
     } else {
       GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(pClient, 0x76, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
@@ -643,7 +643,7 @@ static inline void SUNITMSG_AppendMessage(D2UnitStrc * pUnit, D2SUnitMsgStrc * p
     }
 
     pUnit->pMsgLast = pMsg;
-    D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
 }
 
 // @sourcefile .\UNIT\SUnitMsg.cpp
@@ -679,7 +679,7 @@ void __fastcall UnitQueuePacket0x9A(D2UnitStrc * pUnit, int32_t nSkillId, uint8_
     SUNITMSG_AppendMessage(pUnit, pMsg);
 }
 
-// Allocates a 0x14-byte D2SUnitMsgStrc with packet id 0x9E (stat update) and enqueues it on pUnit's message list. Payload: unit GUID (4B), stat id (1B), new stat value (4B). Asserts eUnitStat <= 0xFE. Calls ROOM_LinkUnitToUpdateList to mark unit dirty.
+// Allocates a 0x14-byte D2SUnitMsgStrc with packet id 0x9E (stat update) and enqueues it on pUnit's message list. Payload: unit GUID (4B), stat id (1B), new stat value (4B). Asserts eUnitStat <= 0xFE. Calls RoomLinkUnitToUpdateList to mark unit dirty.
 // @sourcefile .\UNIT\SUnitMsg.cpp
 // 1.14d mac: 00284e66
 void __fastcall UnitQueuePacket0x9E(D2UnitStrc * pUnit, uint16_t eUnitStat, uint32_t dwStatValue) {
@@ -710,7 +710,7 @@ void __fastcall UnitQueuePacket0x9E(D2UnitStrc * pUnit, uint16_t eUnitStat, uint
     SUNITMSG_AppendMessage(pUnit, pMsg);
 }
 
-// Allocates a 0x18-byte D2SUnitMsgStrc with packet id 0xA1 (stat change notification) and enqueues it on pUnit's message list only if nOldValue != nNewValue. Payload: unit GUID, nParam (1B), old value (4B), new value (4B). Asserts nParam <= 0xFE. Marks unit dirty via ROOM_LinkUnitToUpdateList.
+// Allocates a 0x18-byte D2SUnitMsgStrc with packet id 0xA1 (stat change notification) and enqueues it on pUnit's message list only if nOldValue != nNewValue. Payload: unit GUID, nParam (1B), old value (4B), new value (4B). Asserts nParam <= 0xFE. Marks unit dirty via RoomLinkUnitToUpdateList.
 // @sourcefile .\UNIT\SUnitMsg.cpp
 void __fastcall UnitQueuePacket0xA1(D2UnitStrc * pUnit, uint16_t nStatId, int32_t nOldValue, int32_t nNewValue) {
     D2PoolManagerStrc* pMemory;
@@ -756,7 +756,7 @@ void __fastcall UnitQueuePacket0xAB(D2UnitStrc * pUnit, uint8_t nHpPercent128) {
     SUNITMSG_AppendMessage(pUnit, pMsg);
 }
 
-// Allocates one 0x28-byte D2SUnitMsgStrc from pUnit->pMemory with packet id 0xA3 (unit message) and enqueues it on pUnit's message list (pMsgFirst/pMsgLast, +0xEC/+0xF0). First block carries wArg1/wArg2/byParam and the source unit's type+GUID; second block carries dwParam1/dwParam2 and the target unit (pTarget) type+GUID, or GUID -1 when pTarget is NULL. Marks pUnit dirty via ROOM_LinkUnitToUpdateList.
+// Allocates one 0x28-byte D2SUnitMsgStrc from pUnit->pMemory with packet id 0xA3 (unit message) and enqueues it on pUnit's message list (pMsgFirst/pMsgLast, +0xEC/+0xF0). First block carries wArg1/wArg2/byParam and the source unit's type+GUID; second block carries dwParam1/dwParam2 and the target unit (pTarget) type+GUID, or GUID -1 when pTarget is NULL. Marks pUnit dirty via RoomLinkUnitToUpdateList.
 // @sourcefile .\UNIT\SUnitMsg.cpp
 // 1.14d mac: 00284fa1
 void __fastcall SERVER_SendUnitMessagePacket(D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint16_t wArg1, uint16_t wArg2, uint32_t dwParam1, uint32_t dwParam2, uint8_t byParam) {
@@ -781,7 +781,7 @@ void __fastcall SERVER_SendUnitMessagePacket(D2UnitStrc * pUnit, D2UnitStrc * pT
     SUNITMSG_AppendMessage(pUnit, pMsg);
 }
 
-// Clears STATE_skill_move on pUnit, allocates a D2SUnitMsgStrc (packet 0xA5) from the unit's memory pool, fills in the unit type, GUID, and wParam, appends it to the unit's message queue (pMsgFirst/pMsgLast), then calls ROOM_LinkUnitToUpdateList to schedule the unit for a network update.
+// Clears STATE_skill_move on pUnit, allocates a D2SUnitMsgStrc (packet 0xA5) from the unit's memory pool, fills in the unit type, GUID, and wParam, appends it to the unit's message queue (pMsgFirst/pMsgLast), then calls RoomLinkUnitToUpdateList to schedule the unit for a network update.
 // @sourcefile .\UNIT\SUnitMsg.cpp
 // 1.14d mac: 0028509f
 void __fastcall UnitQueuePacket0xA5(D2UnitStrc * pUnit, int wSkillId) {
@@ -969,14 +969,14 @@ void __fastcall SERVER_SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
         }
         break;
       case UNIT_MONSTER:
-        if (!SUnit::CheckForModeZeroDeath(pUnit) || !D2Common::DATATBLS::ItemStats::STATES_HasHideFlagState(pUnit)) {
+        if (!SUnit::CheckForModeZeroDeath(pUnit) || !D2Common::DATATBLS::ItemStats::StatesHasHideFlagState(pUnit)) {
           GAME::SCmd::NET_D2GS_SERVER_Send_0xAC_AddMonster(pClient, pUnit);
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_pierce_idx, (uint16_t)(ptCoords.x + ptCoords.y), 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, (uint16_t)(ptCoords.x + ptCoords.y), 0);
           if (UnitGetClass(pUnit) == MonsterUnitHut) {
             GAME::SCmd::NET_D2GS_SERVER_Send_0x98_SETSPAWNERMONSTER(pClient, UnitGetId(pUnit), Ai::AiGeneral::MONSTER_GetUnitData_AiGeneral_Offset0x3C(pUnit));
           }
 
-          D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit));
+          D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
           if (pMonStatsTxt) {
             int32_t i = 0;
             short int* pSkillId = pMonStatsTxt->aSkill;
@@ -984,7 +984,7 @@ void __fastcall SERVER_SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
               if (pMonStatsTxt->SendSkills[i >> 3] & Fog::BitBuffer::gadwBitMasks[i & 7]) {
                 const uint16_t nSkillId = *pSkillId;
                 if ((int16_t)nSkillId >= 0 && (int16_t)nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-                  D2SkillStrc* pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, (int16_t)nSkillId);
+                  D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (int16_t)nSkillId);
                   if (pSkill) {
                     GAME::SCmd::NET_D2GS_SERVER_Send_0x21_SETSKILLLEVEL(pClient, pUnit, nSkillId, D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0), 0);
                   }
@@ -1009,8 +1009,8 @@ void __fastcall SERVER_SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
         PLAYER::PlayerMsg::SendInitUpdateAttributes(pUnit, pClient);
-        if (SUnit::CheckForModeZeroDeath(pUnit) && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody)) {
-          D2UnitStrc* pOwner = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, D2Common::INVENTORY::Inventory::INVENTORY_GetOwnerGUID(!pUnit ? nullptr : pUnit->pInventory));
+        if (SUnit::CheckForModeZeroDeath(pUnit) && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_playerbody)) {
+          D2UnitStrc* pOwner = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, D2Common::INVENTORY::Inventory::GetOwnerGUID(!pUnit ? nullptr : pUnit->pInventory));
           if (!pOwner) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb8);
             exit(-1);
@@ -1028,7 +1028,7 @@ void __fastcall SERVER_SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
         break;
       case UNIT_MONSTER:
         D2Game::Monster::MonsterMsg::MONSTER_SendUpdateToClient(pGame, pUnit, pClient);
-        if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_valkyrie) || UnitGetClass(pUnit) == MonsterUnitIronGolem || UnitGetClass(pUnit) == MonsterUnitWarrior || UnitGetClass(pUnit) == MonsterUnitMaster) {
+        if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_valkyrie) || UnitGetClass(pUnit) == MonsterUnitIronGolem || UnitGetClass(pUnit) == MonsterUnitWarrior || UnitGetClass(pUnit) == MonsterUnitMaster) {
           PLAYER::Player::PLAYER_SendAllItemsToClient(pUnit, pClient);
         }
         break;

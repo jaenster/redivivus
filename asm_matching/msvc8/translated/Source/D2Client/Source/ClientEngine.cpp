@@ -207,7 +207,7 @@ void __stdcall CLIENT_QuestEvent_CairnStonesPortal() {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -247,7 +247,7 @@ void __stdcall DenOfEvilSpecific(D2RoomStrc * pRoom) {
     sSkillArg.eSkillNo = SKILL_Attack;
     sSkillArg.nSkillLevel = 1;
     sSkillArg.nMissileTxtNo = MISSILE_Denofevillight;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
     int nMissilesPlaced = 0;
     int nAttempt = 0;
     do {
@@ -260,7 +260,7 @@ void __stdcall DenOfEvilSpecific(D2RoomStrc * pRoom) {
       nRandCoord = D2_SeedRollLimited(&pPlayer->sSeed, sRoomCoords.dwYSize);
       sSkillArg.nX = nSavedX;
       sSkillArg.nY = nRandCoord + sRoomCoords.dwYStart;
-      eCollision = D2Common::Collision::CheckCollision_BlockPlayerMissile(pRoom, sSkillArg.nX, sSkillArg.nY, COLLIDE_WALL | COLLIDE_BLOCK_PLAYER);
+      eCollision = D2Common::Collision::CheckCollisionBlockPlayerMissile(pRoom, sSkillArg.nX, sSkillArg.nY, COLLIDE_WALL | COLLIDE_BLOCK_PLAYER);
       if (eCollision == COLLIDE_NONE) {
         UNIT::Missile::MakeMissile(&sSkillArg);
       } else {
@@ -280,9 +280,9 @@ void __stdcall CLIENT_QuestEvent_DenOfEvilLightReset() {
 // Iterate act rooms and apply DenOfEvil-specific lighting to matching rooms.
 void __stdcall ClientLight_ApplyDenOfEvilLighting() {
     D2RoomStrc* pRoom;
-    for (pRoom = D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomFromAct(GAME::Game::sgpDrlgAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
+    for (pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(GAME::Game::sgpDrlgAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
       eD2LevelId eLevelId;
-      eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       if (eLevelId == LEVEL_DenOfEvil) {
         DenOfEvilSpecific(pRoom);
       }
@@ -296,7 +296,7 @@ void __stdcall CLIENT_QuestEvent_PlaceHoradricStaff() {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pPlayer);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     if (!pRoom) {
       return;
     }
@@ -332,7 +332,7 @@ void __stdcall CLIENT_QuestEvent_RestoreTaintedSun() {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pPlayer);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     D2UnitStrc* pObject = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(pRoom, UNIT_OBJECT, 0x95);
     if (!pObject) {
       return;
@@ -372,12 +372,12 @@ void __stdcall CLIENT_QuestEvent_DiabloSpawnInChaosSanctuary() {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pPlayer);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId != LEVEL_ChaosSanctuary) {
       return;
     }
@@ -395,7 +395,7 @@ void __stdcall CLIENT_QuestEvent_HoradricForge() {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pPlayer);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     if (!pRoom) {
       return;
     }
@@ -466,7 +466,7 @@ void __stdcall CLIENT_QuestEvent_FreeAnyaFromIce() {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pPlayer);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     if (!pRoom) {
       return;
     }
@@ -493,7 +493,7 @@ void __stdcall CLIENT_QuestEvent_NihlathakTransformation() {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pPlayer);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     if (!pRoom) {
       return;
     }
@@ -547,7 +547,7 @@ void __fastcall CLIENT_SpawnAncientDeathMissile(D2UnitStrc * pUnit) {
     }
 
     eD2UnitType eFindType = UNIT_OBJECT;
-    D2UnitStrc* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UNITS_GetRoom(pUnit), eFindType, nTargetClassId);
+    D2UnitStrc* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pUnit), eFindType, nTargetClassId);
     if (!pTarget) {
       return;
     }
@@ -657,7 +657,7 @@ void __fastcall CLIENT_BossDeath_BloodRaven(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0007f2c6
 void __fastcall CLIENT_SpawnTowerMistEffect(D2UnitStrc * pUnit) {
-    D2UnitStrc* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UNITS_GetRoom(pUnit), UNIT_OBJECT, 0x173);
+    D2UnitStrc* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pUnit), UNIT_OBJECT, 0x173);
     uint32_t nX;
     uint32_t nY;
     if (pTarget) {
@@ -686,7 +686,7 @@ void __fastcall CLIENT_SpawnTowerMistEffect(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0007f433
 void __fastcall CLIENT_SpawnOrbMistEffect(D2UnitStrc * pUnit) {
-    D2UnitStrc* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UNITS_GetRoom(pUnit), UNIT_OBJECT, 0x182);
+    D2UnitStrc* pTarget = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pUnit), UNIT_OBJECT, 0x182);
     uint32_t nX;
     uint32_t nY;
     if (pTarget) {
@@ -851,7 +851,7 @@ void __stdcall CLIENT_BossDeath_Baal() {
     D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_Net();
     int32_t nSearchRange = 0x220;
     eD2UnitType eSearchType = UNIT_MONSTER;
-    D2UnitStrc* pBaalUnit = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl), eSearchType, nSearchRange);
+    D2UnitStrc* pBaalUnit = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pPlayerUnit_lcl), eSearchType, nSearchRange);
     if (!pBaalUnit) {
       return;
     }
@@ -917,7 +917,7 @@ int __stdcall CLIENT_GetDenOfEvilLightIntensity(uint8_t * pRed, uint8_t * pGreen
 
 // 1.14d mac: 0007fb61
 int __fastcall ROOM_GetLevelLightColor(D2RoomStrc * pRoom, char * pRed, char * pGreen, char * pBlue) {
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId != LEVEL_DenOfEvil) {
       if (eLevelId >= LEVEL_RiverOfFlame && eLevelId <= LEVEL_RiverOfFlame + 0x1) {
         return CLIENT_GetDiabloSpawnLightIntensity(pRed, pGreen, pBlue);
@@ -941,7 +941,7 @@ void __fastcall DenOfEvilLight(D2RoomStrc * pRoom) {
       exit(-1);
     }
 
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (!(eLevelId == LEVEL_DenOfEvil && ::DenOfEvilLight)) {
       return;
     }
@@ -984,7 +984,7 @@ void __fastcall CLIENT_CheckWorldstoneShake(D2RoomStrc * pRoom) {
       return;
     }
 
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId >= LEVEL_ThroneOfDestruction && eLevelId <= LEVEL_ThroneOfDestruction + 0x1) {
       D2UnitStrc* pPlayerUnit_lcl;
       if (!gbWorldstoneShakeFired && gbWorldstoneShouldShake) {
@@ -1024,7 +1024,7 @@ void __fastcall CLIENT_SetQuestGameEndTimer(int32_t nSeconds) {
 void __fastcall CLIENT_SpawnWorldstoneShakeParticle(D2UnitStrc * pUnit) {
     int32_t nClassId = 0x271;
     eD2UnitType eUnitType = UNIT_MISSILE;
-    D2UnitStrc* pMissileUnit = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UNITS_GetRoom(pUnit), eUnitType, nClassId);
+    D2UnitStrc* pMissileUnit = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pUnit), eUnitType, nClassId);
     if (!pMissileUnit) {
       return;
     }
@@ -1074,7 +1074,7 @@ static void __stdcall ROOM_FindSpawnPositionForMonster(D2RoomStrc * pRoom, int32
     uint32_t nRandOffset;
     D2DrlgRoomCoordsStrc sRoomCoords;
     int nY;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
     int nXStart = sRoomCoords.dwXStart;
     int nYStart = sRoomCoords.dwYStart;
     uint32_t nXRange = sRoomCoords.dwXSize - 1;
@@ -1097,7 +1097,7 @@ static void __stdcall ROOM_FindSpawnPositionForMonster(D2RoomStrc * pRoom, int32
       nSpawnX = nRandOffset + nXStart;
       nRandOffset = D2_SeedRollLimited(pSeed, nYRange);
       nY = nRandOffset + nYStart;
-      eCollision = D2Common::Collision::CheckCollision_BlockAll_Width(pRoom, nSpawnX, nY, nMonsterSizeX, 0x3f11);
+      eCollision = D2Common::Collision::CheckCollisionBlockAllWidth(pRoom, nSpawnX, nY, nMonsterSizeX, 0x3f11);
       if (eCollision == COLLIDE_NONE) {
         break;
       }
@@ -1112,7 +1112,7 @@ static void __stdcall ROOM_FindSpawnPositionForMonster(D2RoomStrc * pRoom, int32
 
 // 1.14d mac: 001162c0
 void __fastcall CLIENT_SpawnMonstersAroundUnit(D2UnitStrc * pUnit, int32_t nMonsterClassId, int32_t nSpawnCount) {
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline(nMonsterClassId);
     if (!pMonStats2) {
       return;
@@ -1130,8 +1130,8 @@ void __fastcall CLIENT_SpawnMonstersAroundUnit(D2UnitStrc * pUnit, int32_t nMons
       pUnit->sSeed.nSeedHigh = (uint32_t)(lSeed >> 32);
       pUnit->sSeed.nSeedLow = (uint32_t)lSeed;
       const int nY = ptCenter.y + (uint32_t)lSeed % 5 - 2;
-      pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
-      if (D2Common::Collision::CheckCollision_BlockAll_Width(pRoom, nX, nY, (eD2CollisionUnitSize)pMonStats2->SizeX, 0x3f11) == COLLIDE_NONE) {
+      pRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
+      if (D2Common::Collision::CheckCollisionBlockAllWidth(pRoom, nX, nY, (eD2CollisionUnitSize)pMonStats2->SizeX, 0x3f11) == COLLIDE_NONE) {
         UNIT::CUnit::CreateMissileOrMonster(nMonsterClassId, nX, nY, UNIT_MONSTER, 0);
         nSpawnCount--;
       }
@@ -1148,12 +1148,12 @@ void __fastcall DRLGROOM_SpawnRandomMonsters(D2RoomStrc * pRoom) {
     uint32_t nGroupSize;
     D2SeedStrc* pSeed;
     D2MonStatsTxt* pMonStats;
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId == LEVEL_None) {
       return;
     }
 
-    D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevelId);
+    D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eLevelId);
     if (pRoom) {
       pSeed = &pRoom->sSeed;
     } else {
@@ -1177,7 +1177,7 @@ void __fastcall DRLGROOM_SpawnRandomMonsters(D2RoomStrc * pRoom) {
           pMonStats = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nSpawnCount;
         }
 
-        nSpawnCount = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, (uint32_t)(uint8_t)pMonStats->MaxGrp - (uint32_t)pMonStats->MinGrp) + pMonStats->MinGrp;
+        nSpawnCount = D2Common::Seed::RandomRandomNumberSelector(pSeed, (uint32_t)(uint8_t)pMonStats->MaxGrp - (uint32_t)pMonStats->MinGrp) + pMonStats->MinGrp;
         if (pMonsterPtr[8]) {
           nSpawnCount *= pMonsterPtr[8];
         }
@@ -1199,12 +1199,12 @@ int32_t __fastcall CLIENT_ForEachUnitInAdjacentRooms(D2UnitStrc * pUnit, D2UnitS
     uint32_t nRoomCount;
     uint32_t nRoomIndex;
     D2UnitStrc* pCurUnit;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
     for (nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
       for (pCurUnit = ppAdjacentRooms[nRoomIndex]->pUnitList; pCurUnit; pCurUnit = pCurUnit->pRoomNext) {
         nCallbackResult = (*pfnCallback)(pUnit, pCurUnit, ppBestUnit, pnBestValue);
@@ -1263,7 +1263,7 @@ eD2UnitType __fastcall CLIENT_FindNearbyCorpseCallback(D2UnitStrc * pSourceUnit,
       pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
       nPlayerDistance = D2Common::Collision::GetCollisionDistance(pCandidate, pPlayerUnit_lcl);
       if (nPlayerDistance > 7) {
-        nRandPick = D2Common::Seed::UNIT_GetModuloFromSeed(&pSourceUnit->sSeed, 2);
+        nRandPick = D2Common::Seed::UnitGetModuloFromSeed(&pSourceUnit->sSeed, 2);
         if (nRandPick) {
           *pnBestDistance = nDistance;
           *ppBestUnit = pCandidate;
@@ -1414,7 +1414,7 @@ static uint32_t __stdcall MONSTER_TryMoveTowardTarget(D2UnitStrc * pUnit, uint8_
     D2DynamicPathStrc* pServerPath = pUnit->pPath.pDynamicPath;
     int32_t eCollisionFlag = D2Common::PATH::DynamicPath::GetCollisionType(pServerPath);
     eD2CollisionUnitSize nWidth = COLLISION_UNIT_SIZE_POINT;
-    eCollisionFlags eCollisionResult = D2Common::Collision::CheckCollision_BlockAll_Width(D2Common::Units::UNITS_GetRoom(pUnit), nStepX + nMonsterY, nStepY + nUnitY, nWidth, eCollisionFlag);
+    eCollisionFlags eCollisionResult = D2Common::Collision::CheckCollisionBlockAllWidth(D2Common::Units::UnitGetRoom(pUnit), nStepX + nMonsterY, nStepY + nUnitY, nWidth, eCollisionFlag);
     if (eCollisionResult != COLLIDE_NONE) {
       return 0;
     }
@@ -1638,10 +1638,10 @@ static void MONSTER_FindAndChaseNearestEnemy(D2UnitStrc * pUnit) {
     }
 
     D2DynamicPathStrc* pServerPath = pUnit->pPath.pDynamicPath;
-    D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pServerPath, 0x3c01);
+    D2Common::PATH::DynamicPath::ChangeCollisionType(pServerPath, 0x3c01);
     if (__frame0.nClosestDist < 4) {
       uint32_t nTargetState;
-      D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pServerPath, 0xc01);
+      D2Common::PATH::DynamicPath::ChangeCollisionType(pServerPath, 0xc01);
       nTargetState = MONSTER_TryMoveTowardTarget(pUnit, 4, 0xc, 0x78, __frame0.pClosestCorpse);
       if (!nTargetState) {
         CLIENT_SendMonsterMoveToRandomNearbyPosMessage(4, 0xc, 0x78, pUnit);
@@ -1819,7 +1819,7 @@ static void __stdcall CLIENT_MonsterAi_CorpseSeekerBehavior(uint32_t nTargetDist
     if (!pCorpse || nTargetDistance <= 7) {
       if (*pnAiData) {
       busy:
-        if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 0x14) {
+        if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < 0x14) {
           *pnAiData = 0;
         }
 
@@ -1831,7 +1831,7 @@ static void __stdcall CLIENT_MonsterAi_CorpseSeekerBehavior(uint32_t nTargetDist
         CLIENT_SendMonsterWanderMessage(pUnit);
         bDone = 1;
       } else {
-        const int nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
+        const int nRoll = D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100);
         if (nRoll < 0x4b) {
           pnAiDelay = UNIT::Monster::GetMonsterAi(pUnit);
           if (pnAiDelay) {
@@ -1876,7 +1876,7 @@ static void __stdcall CLIENT_MonsterAi_BasicChaseBehavior(uint32_t nTargetDistan
       return;
     }
 
-    nRng = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
+    nRng = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100);
     if ((int)nRng < 0x4b) {
       int32_t* pnAiDelay;
       pnAiDelay = UNIT::Monster::GetMonsterAi(pUnit);
@@ -1926,7 +1926,7 @@ static void CLIENT_MonsterSeekCorpse(D2UnitStrc * pUnit) {
     }
 
     eCollisionFlags eCollision = COLLISION_LOS_THREAT | COLLIDE_MISSILE;
-    eCollision = D2Common::Collision::CheckCollision_BlockPlayerMissile(D2Common::Units::UNITS_GetRoom(pUnit), nX, nY, eCollision);
+    eCollision = D2Common::Collision::CheckCollisionBlockPlayerMissile(D2Common::Units::UnitGetRoom(pUnit), nX, nY, eCollision);
     if (eCollision != COLLIDE_NONE) {
       CLIENT_SendMonsterAttackMessage(pUnit);
       return;
@@ -1940,9 +1940,9 @@ static void CLIENT_MonsterSeekCorpse(D2UnitStrc * pUnit) {
     }
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pDynamicPath, 0x3c01);
+    D2Common::PATH::DynamicPath::ChangeCollisionType(pDynamicPath, 0x3c01);
     if (__frame0.nClosestDist < 6) {
-      D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pDynamicPath, 0xc01);
+      D2Common::PATH::DynamicPath::ChangeCollisionType(pDynamicPath, 0xc01);
       nRng = MONSTER_TryMoveTowardTarget(pUnit, 6, 1, 0x78, __frame0.pClosestCorpse);
       if (!nRng) {
         CLIENT_SendMonsterMoveToRandomNearbyPosMessage(6, 1, 0x78, pUnit);
@@ -1950,7 +1950,7 @@ static void CLIENT_MonsterSeekCorpse(D2UnitStrc * pUnit) {
       }
     } else {
       int32_t* pnAiDelay;
-      nRng = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
+      nRng = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100);
       if ((int)nRng < 0x1e) {
         CLIENT_SendMonsterMoveToRandomNearbyPosMessage(2, 1, 0, pUnit);
         return;
@@ -2115,7 +2115,7 @@ void __fastcall CLIENT_DispatchMonsterAiBehavior(D2UnitStrc * pUnit) {
       return;
     }
 
-    if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(UnitGetClass(pUnit), zoo)) {
+    if (D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(UnitGetClass(pUnit), zoo)) {
       MONSTER_ProcessPathCallback(pUnit, pTarget);
       return;
     }
@@ -2193,7 +2193,7 @@ eD2UnitType __fastcall CLIENT_GetEffectiveUnitType(D2UnitStrc * pUnit) {
     eD2UnitType eEffectiveType = UnitGetType(pUnit);
     int nClassId = UnitGetClass(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eEffectiveType, &nClassId, &nAnimMode, "d:\\diablo2\\Diablo2\\Source\\D2Client/Engine.h", 0xf2);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eEffectiveType, &nClassId, &nAnimMode, "d:\\diablo2\\Diablo2\\Source\\D2Client/Engine.h", 0xf2);
     return eEffectiveType;
 }
 
@@ -2208,7 +2208,7 @@ int __fastcall CLIENT_GetEffectiveAnimMode(D2UnitStrc * pUnit) {
     eUnitType = UnitGetType(pUnit);
     nClassId = UnitGetClass(pUnit);
     pnEffectiveAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pnEffectiveAnimMode, "d:\\diablo2\\Diablo2\\Source\\D2Client/Engine.h", 0x104);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pnEffectiveAnimMode, "d:\\diablo2\\Diablo2\\Source\\D2Client/Engine.h", 0x104);
     return pnEffectiveAnimMode;
 }
 
@@ -2224,7 +2224,7 @@ DWORD __fastcall CLIENT_GetEffectiveClassId(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = UnitGetType(pUnit);
     DWORD nEffectiveClassId = UnitGetClass(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, (int*)&nEffectiveClassId, &nAnimMode, "d:\\diablo2\\Diablo2\\Source\\D2Client/Engine.h", 0x116);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, (int*)&nEffectiveClassId, &nAnimMode, "d:\\diablo2\\Diablo2\\Source\\D2Client/Engine.h", 0x116);
     return nEffectiveClassId;
 }
 

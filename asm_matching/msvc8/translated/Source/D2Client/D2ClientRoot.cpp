@@ -118,33 +118,33 @@ void Unreferenced_004c0d00() {
     GAME::Game::D2CLIENT_SetExitVar3ToTrue();
 }
 
-// SelectProc=1 handler: target must be a selectable corpse (type 2). Thunk that pushes pTargetUnit and calls SKILLS_IsSelectableCorpse2. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
+// SelectProc=1 handler: target must be a selectable corpse (type 2). Thunk that pushes pTargetUnit and calls IsSelectableCorpse2. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe88e
 int __fastcall SKILL_SelectProc_IsSelectableCorpse2(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
-    int bIsSelectableCorpse = D2Common::Skills::SKILLS_IsSelectableCorpse2(pTargetUnit);
+    int bIsSelectableCorpse = D2Common::Skills::IsSelectableCorpse2(pTargetUnit);
     return bIsSelectableCorpse;
 }
 
 using ::D2Common::Units::GetTypeInline;
 
-// SelectProc=4 handler: target must be a corpse valid for revive (Necromancer Revive). Thunk forwarding to SKILLS_IsCorpseValidForRevive. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
+// SelectProc=4 handler: target must be a corpse valid for revive (Necromancer Revive). Thunk forwarding to IsCorpseValidForRevive. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe952
 int __fastcall SKILL_SelectProc_IsCorpseValidForRevive(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
-    uint32_t bValid = D2Common::Skills::SKILLS_IsCorpseValidForRevive(pTargetUnit);
+    uint32_t bValid = D2Common::Skills::IsCorpseValidForRevive(pTargetUnit);
     return bValid;
 }
 
-// SelectProc=6 handler: target must be a living monster that can be revived. Thunk forwarding to SKILL_CanReviveMonster. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
+// SelectProc=6 handler: target must be a living monster that can be revived. Thunk forwarding to CanReviveMonster. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe97e
 int __fastcall SKILL_SelectProc_CanReviveMonster(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
-    uint32_t bCanRevive = D2Common::Skills::SKILL_CanReviveMonster(pTargetUnit);
+    uint32_t bCanRevive = D2Common::Skills::CanReviveMonster(pTargetUnit);
     return bCanRevive;
 }
 
-// SelectProc=5 handler: target must be a selectable corpse (primary type). Thunk forwarding to SKILLS_IsSelectableCorpse. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
+// SelectProc=5 handler: target must be a selectable corpse (primary type). Thunk forwarding to IsSelectableCorpse. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which SKILL_CheckActiveSkillSelectProc puts in EDX (00464335) and SKILL_ExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe968
 int __fastcall SKILL_SelectProc_IsSelectableCorpse(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
-    int bSelectable = D2Common::Skills::SKILLS_IsSelectableCorpse(pTargetUnit);
+    int bSelectable = D2Common::Skills::IsSelectableCorpse(pTargetUnit);
     return bSelectable;
 }
 
@@ -152,7 +152,7 @@ BOOL __fastcall ITEM_IsQuestItem(D2UnitStrc * pItem, D2UnitFindArgStrc * pUnitFi
     if (pItem && UnitGetType(pItem) == UNIT_ITEM) {
       uint32_t bIsQuest;
       int nClassId = UnitGetClass(pItem);
-      bIsQuest = D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x02(nClassId);
+      bIsQuest = D2Common::ITEMS::Items::ItemsGetBitFieldAnd0x02(nClassId);
       if (bIsQuest) {
         return 1;
       }
@@ -708,12 +708,12 @@ void __stdcall UI_ToggleBeltRows() {
       return;
     }
 
-    pUnit = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pUnit->pInventory, 8);
+    pUnit = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, 8);
     if (!pUnit) {
       return;
     }
 
-    uint32_t bIsBelt = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Belt);
+    uint32_t bIsBelt = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Belt);
     if (!bIsBelt) {
       return;
     }
@@ -820,7 +820,7 @@ void __stdcall ClientLight_UpdateRoomLightPulse() {
     D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
     eD2LevelId eLevelId = LEVEL_None;
     if (pRoom) {
-      eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     }
     if (gRoomLightPulse.nCurrentTick > gRoomLightPulse.nTotalDuration || eLevelId != gRoomLightPulse.eLevelId) {
       memset(&gRoomLightPulse, 0, sizeof(gRoomLightPulse));
@@ -944,7 +944,7 @@ int __stdcall D2CLIENT_GetTradePlayerGoldAmount() {
 // 1.14d mac: 000f47e8
 void __fastcall TRADE_SendGoldToPartner(uint32_t nGoldAmount) {
     if (UI::Trade::g_nTradeWindowState != 4 && UI::Trade::g_nTradeWindowState != 5 && UI::Trade::g_nTradeWindowState != 6) {
-      uint32_t nPlayerGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
+      uint32_t nPlayerGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
       if (nGoldAmount >= nPlayerGold) {
         gnTradePlayerGoldAmount = nPlayerGold;
         GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT(0x4f, 8, (int16_t)(nPlayerGold >> 0x10), (int16_t)nPlayerGold);
@@ -1057,7 +1057,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x89_QUESTEVENTTRIGGER(char * pBytes) {
 D2UnitStrc * __stdcall Unreferenced_004bf990() {
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     if (pPlayer) {
-      return D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pPlayer->pInventory);
+      return D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pPlayer->pInventory);
     }
 
     return nullptr;

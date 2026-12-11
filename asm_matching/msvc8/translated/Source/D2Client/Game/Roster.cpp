@@ -789,12 +789,12 @@ void __fastcall ROSTER_ToggleMuteAndSend(D2RosterStrc * pRoster) {
 
     bMuteFlag = UNIT::PlayerList::GetFlag(nPlayerGUID, pRoster->nRosterGUID, 4);
     if (bMuteFlag) {
-      pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+      pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
       pIgnoreList->AddByPattern(pRoster->pRosterName);
       return;
     }
 
-    pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
+    pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
     pIgnoreList->RemoveByPattern(pRoster->pRosterName);
 }
 

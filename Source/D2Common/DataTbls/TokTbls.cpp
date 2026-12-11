@@ -41,7 +41,7 @@ namespace D2Common::DATATBLS::TokTbls {
 // Loads and merges plrtype.txt and plrmode.txt token tables into a single contiguous server allocation. Compiles both tables (fields: name/ASCII, token/RAW4) via CompileTxt, concatenates them, frees the intermediate bins, and stores the combined pointer in pTxtPlrTypeMode1/2/3 with total count in nTxtPlrTypeModeSize.
 // @sourcefile .\DATATBLS\TokTbls.cpp
 // 1.14d mac: 0014b27b
-void __fastcall TXT_AllocTxt_plrmode_plrtype(D2PoolManagerStrc * pMemory) {
+void __fastcall AllocTxtPlrmodePlrtype(D2PoolManagerStrc * pMemory) {
     int nTxtPlrModeSize;
     int nTxtPlrTypeSize;
     D2BinFieldInputStrc plr[3] = {
@@ -71,7 +71,7 @@ void __fastcall TXT_AllocTxt_plrmode_plrtype(D2PoolManagerStrc * pMemory) {
 
 // Defines the field schema for the monmode.txt data table and compiles it. Builds a D2BinFieldInputStrc array (name, token, and the per-mode direction-count bytes DT/NU/WL/GH/A1/A2/BL/SC/S1-S4/DD/KB/SQ/RN_Dir) describing each monster animation mode, then calls CompileTxt to load and pack the rows into a struct of stride 0x34. Stores the result and row count into the global pTxtMonMode1/2/3 and nTxtMonModeSize.
 // 1.14d mac: 0014b429
-void __fastcall TXT_AllocTxt_monmode(D2PoolManagerStrc * pMemory) {
+void __fastcall AllocTxtMonmode(D2PoolManagerStrc * pMemory) {
     uint32_t nMonModeSize;
     D2BinFieldInputStrc monmode[19] = {
       {"name", FIELDTYPE_ASCII, 0x1f, 0, 0},
@@ -100,10 +100,10 @@ void __fastcall TXT_AllocTxt_monmode(D2PoolManagerStrc * pMemory) {
     pTxtMonMode3 = pTxtMonMode1;
 }
 
-// Loads and merges objtype.txt and objmode.txt token tables into a single contiguous server allocation. Mirrors TXT_AllocTxt_plrmode_plrtype but for object tokens; stores combined pointer in pTxtObjTypeMode with count in nTxtObjTypeModeSize.
+// Loads and merges objtype.txt and objmode.txt token tables into a single contiguous server allocation. Mirrors AllocTxtPlrmodePlrtype but for object tokens; stores combined pointer in pTxtObjTypeMode with count in nTxtObjTypeModeSize.
 // @sourcefile .\DATATBLS\TokTbls.cpp
 // 1.14d mac: 0014b4c6
-void __fastcall TXT_AllocTxt_objtype_objmode(D2PoolManagerStrc * pMemory) {
+void __fastcall AllocTxtObjtypeObjmode(D2PoolManagerStrc * pMemory) {
     int nObjModeSize;
     int nObjTypeSize;
     D2BinFieldInputStrc obj[3] = {
@@ -132,7 +132,7 @@ void __fastcall TXT_AllocTxt_objtype_objmode(D2PoolManagerStrc * pMemory) {
 }
 
 // 1.14d mac: 0014b674
-void __fastcall TXT_AllocTxt_composit(D2PoolManagerStrc * pMemory) {
+void __fastcall AllocTxtComposit(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc composit[3] = {
       {"name", FIELDTYPE_ASCII, 0x1f, 0, 0},
       {"token", FIELDTYPE_RAW4, 0, 0x20, 0},
@@ -142,7 +142,7 @@ void __fastcall TXT_AllocTxt_composit(D2PoolManagerStrc * pMemory) {
 }
 
 // 1.14d mac: 0014b736
-void __fastcall TXT_AllocTxt_armtype(D2PoolManagerStrc * pMemory) {
+void __fastcall AllocTxtArmtype(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc armtype[3] = {
       {"name", FIELDTYPE_ASCII, 0x1f, 0, 0},
       {"token", FIELDTYPE_RAW4, 0, 0x20, 0},
@@ -187,15 +187,15 @@ void __stdcall FreeTokenTables() {
 // addresses lie between FreeTokenTables and TxtGetPlrTypeModeLine.
 namespace D2Common::DATATBLS::ItemTbls {
 
-void * __stdcall DATATBLS_GetPlrTypeModeDataTables() {
+void * __stdcall GetPlrTypeModeDataTables() {
     return &nTxtPlrTypeModeSize;
 }
 
-void * __stdcall DATATBLS_GetMonModeDataTables() {
+void * __stdcall GetMonModeDataTables() {
     return &TokTbls::nTxtMonModeSize;
 }
 
-void * __stdcall DATATBLS_GetObjTypeModeDataTables() {
+void * __stdcall GetObjTypeModeDataTables() {
     return &nTxtObjTypeModeSize;
 }
 
@@ -321,9 +321,9 @@ D2ArmTypeTxt * __stdcall TxtGetArmTypeLine(int32_t nId) {
     return pTxtArmType + nId;
 }
 
-static int32_t __stdcall TOKTBLS_GetTokenIndex(int32_t nParam1, int32_t nParam2) {
+static int32_t __stdcall sGetTokenIndex(int32_t nParam1, int32_t nParam2) {
     return nParam1 * 0x10 + nParam2;
 }
-static void * keep_0065c300 = (0 ? (TOKTBLS_GetTokenIndex(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0065c300 = (0 ? (sGetTokenIndex(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::DATATBLS::TokTbls

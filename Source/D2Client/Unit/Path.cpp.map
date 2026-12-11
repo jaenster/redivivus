@@ -49,7 +49,7 @@
       "namespace": "D2Client::UNIT::Path",
       "calledFunctions": [
         "thunk_PATH_SnapPositionToTile",
-        "PATH_SnapPositionToTile"
+        "SnapPositionToTile"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -75,7 +75,7 @@
       "calledFunctions": [
         "PATH_SetTargetAndCalculate",
         "SetSP1",
-        "PATH_CalculatePath"
+        "CalcPath"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -127,7 +127,7 @@
       "calledFunctions": [
         "PATH_MoveUnitToPoint",
         "IsActive",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetPlayerUnit_UI",
@@ -137,11 +137,11 @@
         "GetScreenY",
         "CoordsMapToScreen",
         "GFXUTIL_IsUnitSpriteOnScreen",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "DungeonFindRoomGame",
         "FindRoomBySubtileCoordinates",
         "NET_D2GS_CLIENT_Send_SHORT_SHORT",
         "CLIENT_WarpPlayerAndContinueMove",
-        "PATH_MoveUnitToRoomPosition"
+        "MoveUnitToRoomPosition"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -193,7 +193,7 @@
         "PATH_SetTargetUnitAndCalculate",
         "UNITS_FindClientSideUnit",
         "SetTarget",
-        "PATH_CalculatePath"
+        "CalcPath"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -231,11 +231,11 @@
       "calledFunctions": [
         "PATH_StepAndCreateTrailEffects",
         "ConfirmTarget",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "SKILLSSOR_CltCreateBlazeMissile",
         "SKILLSMON_CltCreateSpiderLay",
         "GetStepsOfMissileMovement",
-        "PATH_AdvanceUnitAlongPath"
+        "AdvanceUnitAlongPath"
       ],
       "usedTypes": [
         "D2UnitStrc",

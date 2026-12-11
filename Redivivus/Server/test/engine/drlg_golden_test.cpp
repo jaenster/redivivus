@@ -6,7 +6,7 @@
 // dump set the game's map seed, then per act freed the act, made it again with InitDrlgAct and
 // generated every level of the act in level order (GetLevelAndAlloc, then InitLevel when the
 // level had no rooms yet). Each level was written as one JSON line from a hook on
-// DRLG_ApplyRoomExStateFlags, which InitLevel calls once the level is laid out: the level, and per
+// sApplyRoomExStateFlags, which InitLevel calls once the level is laid out: the level, and per
 // room its coordinates, seed, types, flags, DS1 selection (LvlPrest row and picked file, or the
 // maze sub-theme), the near rooms DefineRoomsNear finds (as indices into the level's room list)
 // and the number of orthogonal links; for a wilderness level also the vertex chain of each road.
@@ -90,13 +90,13 @@ struct Line {
 // DefineRoomsNear's list for pRoomEx: the rooms of its level within 6 tiles, in the order its
 // bubble pass (ReorderNearRoomList) leaves them. The dump called the engine's DefineRoomsNear on
 // every room; in the tree both are file-static in DrlgRoom.cpp, so this follows them with the
-// distance test they use (DRLGCOORDS_IsWithinDistance).
+// distance test they use (IsWithinDistance).
 std::vector<D2RoomExStrc *> NearRooms(D2RoomExStrc * pRoomEx) {
     std::vector<D2RoomExStrc *> aNear;
     for (D2RoomExStrc * p = pRoomEx->pLevel->pRoomExFirst; p; p = p->pRoomExNext) {
         int nX;
         int nY;
-        if (!D2Common::Drlg::DrlgRoom::DRLGCOORDS_IsWithinDistance(&pRoomEx->sCoords, &p->sCoords, 6, &nX, &nY)) {
+        if (!D2Common::Drlg::DrlgRoom::IsWithinDistance(&pRoomEx->sCoords, &p->sCoords, 6, &nX, &nY)) {
             aNear.push_back(p);
         }
     }
@@ -158,7 +158,7 @@ std::string LevelLine(D2DrlgLevelStrc * pLevel) {
         l.Int("nType", (int32_t)((uint32_t)pRoomEx->awRoomsInList[2] | (uint32_t)pRoomEx->awRoomsInList[3] << 16));
         l.Int("nPresetType", pRoomEx->nPresetType);
         l.Int("flags", pRoomEx->eRoomExFlags);
-        // The dump ran before DRLG_ApplyRoomExStateFlags, which sets bit 0 of the rooms the
+        // The dump ran before sApplyRoomExStateFlags, which sets bit 0 of the rooms the
         // level's state flags name; InitLevel has run it here, so take that bit back out.
         int32_t nOtherFlags = pRoomEx->dwOtherFlags;
         if (pLevel->pRoomExStateFlags && pLevel->pRoomExStateFlags[nIndex]) {
@@ -169,7 +169,7 @@ std::string LevelLine(D2DrlgLevelStrc * pLevel) {
         if (pRoomEx->nPresetType == 2 && pRoomEx->pRoomExData.pRoomExDataPreset) {
             const D2DrlgPresetRoomStrc * pData = pRoomEx->pRoomExData.pRoomExDataPreset;
             l.Int("def", pData->nLevelPrest);
-            // The dump read the fourth dword, where DRLGROOMEX_AllocRoomExTypePreset stores the
+            // The dump read the fourth dword, where AllocRoomExTypePreset stores the
             // picked file (the tree names that slot nFlags).
             l.Int("pickedFile", (int32_t)pData->nFlags);
         } else if (pRoomEx->nPresetType == 1 && pRoomEx->pRoomExData.pRoomExDataOutdoorRoom) {

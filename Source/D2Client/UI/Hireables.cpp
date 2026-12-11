@@ -361,7 +361,7 @@ D2UnitStrc * Unreferenced_004934b0() {
       return nullptr;
     }
 
-    pDVar1 = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pDVar1->pInventory);
+    pDVar1 = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pDVar1->pInventory);
     return pDVar1;
 }
 
@@ -378,7 +378,7 @@ int32_t __stdcall UI_CheckItemCanEquipToHireling(int32_t bPlaySound) {
     }
 
     D2UnitStrc* pHandOwner = UNIT::Player::GetPlayerUnit_UI();
-    D2UnitStrc* pItem = pHandOwner ? D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pHandOwner->pInventory) : nullptr;
+    D2UnitStrc* pItem = pHandOwner ? D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pHandOwner->pInventory) : nullptr;
     if (!pItem) {
       return 0;
     }
@@ -396,7 +396,7 @@ int32_t __stdcall UI_CheckItemCanEquipToHireling(int32_t bPlaySound) {
       return 0;
     }
 
-    if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_HealingPotion) || D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_AntidotePotion) || D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_ThawingPotion)) {
+    if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_HealingPotion) || D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_AntidotePotion) || D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_ThawingPotion)) {
       if (bPlaySound) {
         UNIT::UnitSnd::UNITSND_PlaySoundForMercenary(nMercGUID, '\x01', 0x54);
       }
@@ -404,7 +404,7 @@ int32_t __stdcall UI_CheckItemCanEquipToHireling(int32_t bPlaySound) {
       return 1;
     }
 
-    if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Armor) || D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Helm)) {
+    if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Armor) || D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Helm)) {
       bCanEquip = 1;
     }
 
@@ -415,30 +415,30 @@ int32_t __stdcall UI_CheckItemCanEquipToHireling(int32_t bPlaySound) {
 
     switch (GAME::RosterPets::GetRosterClass(nMercGUID)) {
       case 0x10f:
-        if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Bow)) {
+        if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Bow)) {
           bCanEquip = 1;
         }
         break;
       case 0x152:
-        if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Spear) || D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Polearm)) {
+        if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Spear) || D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Polearm)) {
           bCanEquip = 1;
         }
         break;
       case 0x167:
-        if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Shield)) {
+        if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Shield)) {
           bCanEquip = 1;
         }
-        if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Sword) && !D2Common::ITEMS::Items::IsTwoHanded(pItem)) {
+        if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Sword) && !D2Common::ITEMS::Items::IsTwoHanded(pItem)) {
           bCanEquip = 1;
         }
         break;
       case 0x230:
-        if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Axe) && !D2Common::ITEMS::Items::IsTwoHanded(pItem)) {
+        if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Axe) && !D2Common::ITEMS::Items::IsTwoHanded(pItem)) {
           bCanEquip = 1;
         }
         break;
       case 0x231:
-        if (D2Common::ITEMS::Items::ITEMS_IsA(pItem, ITEMTYPE_Sword)) {
+        if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Sword)) {
           bCanEquip = 1;
         }
         break;
@@ -448,7 +448,7 @@ int32_t __stdcall UI_CheckItemCanEquipToHireling(int32_t bPlaySound) {
       if (bPlaySound) {
         UNIT::UnitSnd::UNITSND_PlaySoundForMercenary(nMercGUID, '\x01', 0x55);
       }
-    } else if (!D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pItem, pMerc, 0, nullptr, nullptr, nullptr)) {
+    } else if (!D2Common::ITEMS::Items::CheckEquipRequirements(pItem, pMerc, 0, nullptr, nullptr, nullptr)) {
       bCanEquip = 0;
     }
 
@@ -498,7 +498,7 @@ void __stdcall UI_HandleHirelingTooltipHoverTimer(D2UIMouseMsgStrc * pMsg) {
     }
 
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
-    D2UnitStrc* pCursorItem = pPlayer ? D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pPlayer->pInventory) : nullptr;
+    D2UnitStrc* pCursorItem = pPlayer ? D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pPlayer->pInventory) : nullptr;
     if (!pCursorItem) {
       if (GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0) != -1) {
         gnHireIconHoverY = 1;

@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Monsters/MONSTERS.cpp",
   "functions": [
     {
-      "name": "MONSTER_GetMonsterClassByDifficulty",
+      "name": "GetMonsterClassByDifficulty",
       "address": "0054da60",
       "lines": [
         {
@@ -15,7 +15,7 @@
       "namespace": "D2Common::Monsters::MONSTERS",
       "definedIn": "D2Common/Monsters/MONSTERS.inline.h",
       "calledFunctions": [
-        "MONSTER_GetMonsterClassByDifficulty"
+        "GetMonsterClassByDifficulty"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "name": "MONSTERS_OnInitMonster_NoOp_Unref_0063db80",
+      "name": "OnInitMonsterNoOp",
       "address": "0063db80",
       "lines": [
         {
@@ -44,7 +44,7 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "MONSTERS_OnInitMonster_NoOp_Unref_0063db80"
+        "OnInitMonsterNoOp"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "name": "MONSTERS_OnInitMonster_NoOp_Unref_0063e050",
+      "name": "OnInitMonsterNoOp2",
       "address": "0063e050",
       "lines": [
         {
@@ -72,7 +72,7 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "MONSTERS_OnInitMonster_NoOp_Unref_0063e050"
+        "OnInitMonsterNoOp2"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "name": "MONSTER_GetMissileForAnimEvent",
+      "name": "GetMissileForAnimEvent",
       "address": "0063e6b0",
       "lines": [
         {
@@ -100,7 +100,7 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "MONSTER_GetMissileForAnimEvent",
+        "GetMissileForAnimEvent",
         "GetFrameMetrics",
         "GetEventFrameInfo"
       ],
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "name": "MONSTERS_GetGfxOffsetTable1",
+      "name": "GetGfxOffsetTable1",
       "address": "0063e780",
       "lines": [
         {
@@ -133,7 +133,7 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "MONSTERS_GetGfxOffsetTable1"
+        "GetGfxOffsetTable1"
       ],
       "usedTypes": [
         "uint8_t"
@@ -147,7 +147,7 @@
       ]
     },
     {
-      "name": "MONSTERS_GetGfxOffsetTable2",
+      "name": "GetGfxOffsetTable2",
       "address": "0063e7a0",
       "lines": [
         {
@@ -157,7 +157,7 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "MONSTERS_GetGfxOffsetTable2"
+        "GetGfxOffsetTable2"
       ],
       "usedTypes": [
         "uint8_t"
@@ -171,7 +171,7 @@
       ]
     },
     {
-      "name": "MONSTERS_GetGfxOffsetTable3",
+      "name": "GetGfxOffsetTable3",
       "address": "0063e7c0",
       "lines": [
         {
@@ -181,7 +181,7 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "MONSTERS_GetGfxOffsetTable3"
+        "GetGfxOffsetTable3"
       ],
       "usedTypes": [
         "uint8_t"
@@ -195,7 +195,7 @@
       ]
     },
     {
-      "name": "MONSTERS_GetCompositeDimensions",
+      "name": "GetCompositeDimensions",
       "address": "0063e7e0",
       "lines": [
         {
@@ -205,7 +205,7 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "MONSTERS_GetCompositeDimensions"
+        "GetCompositeDimensions"
       ],
       "usedTypes": [
         "uint8_t"
@@ -260,7 +260,7 @@
       ]
     },
     {
-      "name": "MONSTER_CanBeInTown",
+      "name": "CanBeInTown",
       "address": "0063e860",
       "lines": [
         {
@@ -270,7 +270,7 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "MONSTER_CanBeInTown"
+        "CanBeInTown"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -285,7 +285,7 @@
       ]
     },
     {
-      "name": "MONSTER_IsSandLeaper",
+      "name": "IsSandLeaper",
       "address": "0063e8d0",
       "lines": [
         {
@@ -295,7 +295,7 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "MONSTER_IsSandLeaper"
+        "IsSandLeaper"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -339,7 +339,7 @@
       ]
     },
     {
-      "name": "MONSTER_IsMonsterUndead",
+      "name": "IsMonsterUndead",
       "address": "0063e990",
       "lines": [
         {
@@ -349,7 +349,7 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "MONSTER_IsMonsterUndead"
+        "IsMonsterUndead"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -471,7 +471,7 @@
       ]
     },
     {
-      "name": "MONSTERS_OnInitMonster_NoOp",
+      "name": "OnInitMonsterNoOp3",
       "address": "0063ebc0",
       "lines": [
         {
@@ -481,7 +481,7 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "MONSTERS_OnInitMonster_NoOp"
+        "OnInitMonsterNoOp3"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -499,7 +499,7 @@
       ]
     },
     {
-      "name": "MONSTERS_GetMaxLightRadiusFromEquipment",
+      "name": "GetMaxLightRadiusFromEquipment",
       "address": "0063ebd0",
       "lines": [
         {
@@ -509,8 +509,8 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "MONSTERS_GetMaxLightRadiusFromEquipment",
-        "MONSTER_GetComponentOverlay",
+        "GetMaxLightRadiusFromEquipment",
+        "MonsterGetComponentOverlay",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine"
       ],
       "usedTypes": [
@@ -539,9 +539,9 @@
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
         "GetMonsterBaseId",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_Levels_GetLine",
-        "MONSTERTBLS_GetUpgradeDataByMonStatsId"
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelsGetLine",
+        "GetUpgradeDataByMonStatsId"
       ],
       "usedTypes": [
         "D2LevelsTxt",
@@ -565,7 +565,7 @@
       ]
     },
     {
-      "name": "MONSTERS_CheckMonStatFlag0xc_Bit7",
+      "name": "CheckMonStatFlag0xcBit7",
       "address": "0063edc0",
       "lines": [
         {
@@ -575,7 +575,7 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "MONSTERS_CheckMonStatFlag0xc_Bit7"
+        "CheckMonStatFlag0xcBit7"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -590,7 +590,7 @@
       ]
     },
     {
-      "name": "MONSTERS_GetUpgradeSkillsAndCount",
+      "name": "GetUpgradeSkillsAndCount",
       "address": "0063ee10",
       "lines": [
         {
@@ -600,8 +600,8 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "MONSTERS_GetUpgradeSkillsAndCount",
-        "MONSTERTBLS_GetUpgradeDataByMonStatsId",
+        "GetUpgradeSkillsAndCount",
+        "GetUpgradeDataByMonStatsId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -628,7 +628,7 @@
       ]
     },
     {
-      "name": "MONSTER_GetMercType",
+      "name": "GetMercType",
       "address": "0063ee90",
       "lines": [
         {
@@ -638,7 +638,7 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "MONSTER_GetMercType"
+        "GetMercType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -653,7 +653,7 @@
       ]
     },
     {
-      "name": "MONSTER_ApplyDifficultyScaling",
+      "name": "ApplyDifficultyScaling",
       "address": "0063eef0",
       "lines": [
         {
@@ -663,11 +663,11 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "MONSTER_ApplyDifficultyScaling",
-        "TXT_MonStats_GetLine",
-        "STATSEX_GetCurrentStat",
+        "ApplyDifficultyScaling",
+        "MonStatsGetLine",
+        "StatsGetCurrentStat",
         "D2ApplyPercent",
-        "STATLIST_SetUnitStat"
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -692,7 +692,7 @@
       ]
     },
     {
-      "name": "MONSTER_GetSpawnParameters",
+      "name": "GetSpawnParameters",
       "address": "0063efa0",
       "lines": [
         {
@@ -702,19 +702,19 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "MONSTER_GetSpawnParameters",
-        "MONSTERTBLS_GetUpgradeDataByMonStatsId",
-        "MONSTER_GetMonsterClassByDifficulty",
+        "GetSpawnParameters",
+        "GetUpgradeDataByMonStatsId",
+        "GetMonsterClassByDifficulty",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SetState",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "GetXPos",
         "GetYPos",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetMonsterBaseId",
         "GetXSP1",
         "GetYSP1"

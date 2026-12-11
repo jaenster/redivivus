@@ -15,7 +15,7 @@
       "namespace": "D2Game::MISSILES::MissilesMode::SrvDoFunc",
       "calledFunctions": [
         "fpMissileDoSrvFuncHandler",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "CheckUnitIfOwner",
         "UNITS_CheckIfCanAttackTarget"
       ],
@@ -93,7 +93,7 @@
       "calledFunctions": [
         "fpMissileSrvDoFuncData_PlayerOrAllyMonster",
         "fpMissileDoSrvFuncHandler",
-        "STATSEX_GetAlignment"
+        "StatsGetAlignment"
       ],
       "usedTypes": [
         "D2MissileSrvCollideCtxStrc",

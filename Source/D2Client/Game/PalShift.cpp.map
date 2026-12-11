@@ -138,7 +138,7 @@
       "namespace": "D2Client::GAME::PalShift",
       "calledFunctions": [
         "PALSHIFT_LoadMonsterPalShift",
-        "TXT_MonStats_GetLine",
+        "MonStatsGetLine",
         "PALSHIFT_FindPalShiftByToken",
         "CheckIfFileExists",
         "AllocClientMemory",
@@ -201,7 +201,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GAMEDATA_GetBloodFlag",
-        "TXT_MonStats_GetMonStats2"
+        "MonStatsGetMonStats2"
       ],
       "usedTypes": [
         "D2GamePalShiftRandTransformStrc *",
@@ -230,7 +230,7 @@
       "namespace": "D2Client::GAME::PalShift",
       "calledFunctions": [
         "PALSHIFT_GenerateShiftDuration",
-        "InitSeed_Param_666"
+        "InitSeedParam666"
       ],
       "usedTypes": [
         "D2SeedStrc",

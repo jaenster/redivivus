@@ -358,8 +358,8 @@
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
         "Unreferenced_00537ab0",
-        "DRLGROOM_SwapRoomDataForRoomEx",
-        "DRLGROOM_SwapActiveRoomExBetweenLevels"
+        "DrlgRoomSwapRoomDataForRoomEx",
+        "DrlgRoomSwapActiveRoomExBetweenLevels"
       ],
       "usedTypes": [
         "D2RoomStrc"
@@ -414,7 +414,7 @@
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
         "CLIENT_UpdatePortalFlags",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetPlayerPortalFlags",
         "GetPortalFlagFromLevelId",
         "SetPlayerPortalFlags"
@@ -443,14 +443,14 @@
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
         "GAME_OnClientRoomChange",
-        "DRLGROOM_SwapRoomDataForRoomEx",
-        "DRLGROOM_SwapActiveRoomExBetweenLevels",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomSwapRoomDataForRoomEx",
+        "DrlgRoomSwapActiveRoomExBetweenLevels",
+        "DrlgRoomGetAdjacentRoomsList",
         "CLIENT_RevealRoomAndSendUnits",
         "RoomClearForClientAndHideMap",
         "FindUnitFromTable",
         "PacketUpdateForClient",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetPlayerPortalFlags",
         "GetPortalFlagFromLevelId",
         "SetPlayerPortalFlags"
@@ -577,7 +577,7 @@
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
         "GAME_CollectNearbyUnitPositions",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "CLIENTS_GetControlUnit",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -620,18 +620,18 @@
       "calledFunctions": [
         "UpdateSingleClient",
         "CLIENTS_GetControlUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GAME_SendRemoveObjectsForAdjacentRooms",
         "SendAdjacentRoomUpdates",
-        "STATLIST_IterateChangedStats",
+        "IterateChangedStats",
         "ITEMS_RecalcAndRefreshInventory",
         "ITEMMODE_ReturnZero3",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "QUEST_OnPlayerEnteredArea",
         "IterateNpcIntroUnits",
         "GAME_OnClientRoomChange",
         "ARENA_UpdatePlayerKillState",
-        "ROOM_LinkUnitToUpdateList"
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -943,7 +943,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "SERVER_SendInitUnitPacket"
       ],
       "usedTypes": [
@@ -979,8 +979,8 @@
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
         "RemoveUnitForClient",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "UnitGetRoom",
+        "DrlgRoomGetAdjacentRoomsList",
         "SendRemoveObject",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1482,7 +1482,7 @@
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
         "IsUnitNearClient",
-        "UNITS_GetRoom"
+        "UnitGetRoom"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2960,25 +2960,25 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_GetRoomCoordinates",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetRoomCoordinates",
+        "DrlgRoomGetLevelIdFromRoom",
         "NET_D2GS_SERVER_Send_0x07_MapReveal",
         "CLIENT_SetRoom",
         "UNITS_PlaceUnitInRoom",
         "NET_D2GS_SERVER_Send_0x15_WarpXY",
         "NET_D2GS_SERVER_Send_0x7E_LoadMonsterCof",
-        "INVENTORY_GetCorpse",
-        "ROOMCORPSE_GetGUID",
-        "CORPSE_GetData",
-        "CORPSE_GetMercClassId",
-        "INVENTORY_GetNextCorpse",
-        "INVENTORY_RemoveCorpse",
+        "GetCorpse",
+        "RoomCorpseGetGUID",
+        "CorpseGetData",
+        "CorpseGetMercClassId",
+        "GetNextCorpse",
+        "RemoveCorpse",
         "CreateMerc",
         "FindUnitFromTable",
         "GetTownLevelIdFromActNo",
         "PLAYER_PlaceCorpse",
         "SUNITNPC_UpdateHirelingPosition",
-        "SKILLS_GetSkillByEnum",
+        "GetSkillByEnum",
         "GetSkillLevel",
         "GetXPosFromDynamicPathUnit",
         "SetXForStaticUnit",
@@ -3048,7 +3048,7 @@
         "CLIENT_SendHandshakePacket0x0B",
         "GetPlayerPortalFlags",
         "NET_D2GS_SERVER_Send_0x5F_PortalFlags",
-        "STATLIST_IterateChangedStats",
+        "IterateChangedStats",
         "CheckFlagWithMask",
         "SendUpdatedItemsToClient",
         "NET_D2GS_SERVER_Send_0x7B_SYNCHOTKEYS",
@@ -3184,7 +3184,7 @@
         "CLIENTS_FillCharacterPreviewInfo",
         "WriteEncodedInt14Bit",
         "CLIENTS_GetControlUnit",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "SaveCharAppearance",
         "SMemCopy",
         "SStrLen",
@@ -3231,17 +3231,17 @@
         "SStrCmpI",
         "BroadcastPlayerLeave",
         "CLIENTS_GetControlUnit",
-        "SERVER_GetUnitStat",
+        "GetUnitStat",
         "PARTY_RemoveUnitFromParty",
         "FreePets",
         "SUNITPROXY_OnClientRemoved",
         "QUEST_OnPlayerDisconnect",
         "PLRTRADE_AbortTrade",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "AllocDrlgDelete",
         "FreeServerUnit",
-        "DRLGROOM_SwapRoomDataForRoomEx",
-        "DRLGROOM_SwapActiveRoomExBetweenLevels",
+        "DrlgRoomSwapRoomDataForRoomEx",
+        "DrlgRoomSwapActiveRoomExBetweenLevels",
         "CLIENT_RemoveFromAdjacentRooms",
         "FreeServerMemory",
         "__security_check_cookie"
@@ -3320,7 +3320,7 @@
       "calledFunctions": [
         "UnusedClientJoinGame",
         "CLIENTS_GetControlUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPos",
         "GetYPos",
         "AllocDrlgDelete",
@@ -3366,7 +3366,7 @@
       "calledFunctions": [
         "UnusedClientJoinGame2",
         "CLIENTS_GetControlUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPos",
         "GetYPos",
         "AllocDrlgDelete",
@@ -3447,7 +3447,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "UNITS_SendUnitUpdateToClient"
       ],
       "usedTypes": [
@@ -3482,8 +3482,8 @@
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
         "FreePendingDrlgDeletes",
-        "DRLGROOM_GetRoomFromAct",
-        "DRLGROOM_FreeDrlgDelete"
+        "DrlgRoomGetRoomFromAct",
+        "DrlgRoomFreeDrlgDelete"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -3580,7 +3580,7 @@
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
         "CLIENT_BroadcastMovementToAdjacentRooms",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "MovementUpdateForClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

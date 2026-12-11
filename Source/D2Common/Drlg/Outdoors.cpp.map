@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Drlg/Outdoors.cpp",
   "functions": [
     {
-      "name": "DRLGOUTDOOR_GetPrimaryWallGridFlags",
+      "name": "sGetPrimaryWallGridFlags",
       "address": "0066f380",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "DRLGOUTDOOR_GetPrimaryWallGridFlags",
+        "sGetPrimaryWallGridFlags",
         "GetGridFlags"
       ],
       "usedTypes": [
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_ValidateSubTilePlacement",
+      "name": "sCheckSubTilePlacement",
       "address": "0066f3b0",
       "lines": [
         {
@@ -47,7 +47,7 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "DRLGOUTDOOR_ValidateSubTilePlacement",
+        "sCheckSubTilePlacement",
         "GetGridFlags"
       ],
       "usedTypes": [
@@ -82,7 +82,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_ApplySubTileToGrid",
+      "name": "ApplySubTileToGrid",
       "address": "0066f520",
       "lines": [
         {
@@ -92,7 +92,7 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "DRLGOUTDOOR_ApplySubTileToGrid",
+        "ApplySubTileToGrid",
         "GetGridFlags"
       ],
       "usedTypes": [
@@ -130,7 +130,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_PlaceRandomBorderSubTiles",
+      "name": "PlaceRandomBorderSubTiles",
       "address": "0066f690",
       "lines": [
         {
@@ -140,9 +140,9 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "DRLGOUTDOOR_PlaceRandomBorderSubTiles",
-        "DRLGOUTDOOR_ValidateSubTilePlacement",
-        "DRLGOUTDOOR_ApplySubTileToGrid"
+        "PlaceRandomBorderSubTiles",
+        "sCheckSubTilePlacement",
+        "ApplySubTileToGrid"
       ],
       "usedTypes": [
         "D2LvlSubTxt",
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_CheckSubTileOverlap",
+      "name": "CheckSubTileOverlap",
       "address": "0066fcf0",
       "lines": [
         {
@@ -178,7 +178,7 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "DRLGOUTDOOR_CheckSubTileOverlap",
+        "CheckSubTileOverlap",
         "GetGridFlags"
       ],
       "usedTypes": [
@@ -213,7 +213,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_GetAdjacentLevelVisMask",
+      "name": "GetAdjacentLevelVisMask",
       "address": "00673ff0",
       "lines": [
         {
@@ -223,8 +223,8 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "DRLGOUTDOOR_GetAdjacentLevelVisMask",
-        "DRLGWARP_GetVisArrayFromLevelId"
+        "GetAdjacentLevelVisMask",
+        "GetVisArrayFromLevelId"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -255,7 +255,7 @@
       "calledFunctions": [
         "GetOutLinkVisFlag",
         "AreXYInsideCoordinates",
-        "DRLGOUTDOOR_GetAdjacentLevelVisMask"
+        "GetAdjacentLevelVisMask"
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
@@ -278,7 +278,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_GetPresetCoordFromGrid",
+      "name": "GetPresetCoordFromGrid",
       "address": "00674120",
       "lines": [
         {
@@ -288,7 +288,7 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "DRLGOUTDOOR_GetPresetCoordFromGrid",
+        "GetPresetCoordFromGrid",
         "GetGridFlags"
       ],
       "usedTypes": [
@@ -384,7 +384,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_IsGridCellPresetFree",
+      "name": "IsGridCellPresetFree",
       "address": "006741e0",
       "lines": [
         {
@@ -394,7 +394,7 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "DRLGOUTDOOR_IsGridCellPresetFree",
+        "IsGridCellPresetFree",
         "GetGridFlags"
       ],
       "usedTypes": [
@@ -419,7 +419,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_IsGridCellEmpty",
+      "name": "IsGridCellEmpty",
       "address": "00674200",
       "lines": [
         {
@@ -429,7 +429,7 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "DRLGOUTDOOR_IsGridCellEmpty",
+        "IsGridCellEmpty",
         "GetGridFlags"
       ],
       "usedTypes": [
@@ -465,7 +465,7 @@
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
         "TestOutdoorLevelPreset",
-        "TXT_LvlPrest_GetLine",
+        "LvlPrestGetLine",
         "IsPointInsideGridArea",
         "GetGridFlags"
       ],
@@ -505,7 +505,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_AllocPresetFileTracker",
+      "name": "sAllocPresetFileTracker",
       "address": "00674320",
       "lines": [
         {
@@ -515,10 +515,10 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "DRLGOUTDOOR_AllocPresetFileTracker",
-        "TXT_LvlPrest_GetLine",
+        "sAllocPresetFileTracker",
+        "LvlPrestGetLine",
         "AllocServerMemory",
-        "RANDOM_RandomNumberSelector"
+        "RandomRandomNumberSelector"
       ],
       "usedTypes": [
         "D2DrlgLevelLinkNodeStrc",
@@ -554,7 +554,7 @@
         "SpawnOutdoorLevelPresetEx",
         "GetSizeX",
         "GetSizeY",
-        "DRLGOUTDOOR_AllocPresetFileTracker",
+        "sAllocPresetFileTracker",
         "AlterGridFlag"
       ],
       "usedTypes": [
@@ -699,7 +699,7 @@
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
         "SpawnRandomOutdoorDS1",
-        "TXT_LvlPrest_GetLine",
+        "LvlPrestGetLine",
         "GetGridFlags",
         "TestOutdoorLevelPreset",
         "SpawnOutdoorLevelPresetEx",
@@ -742,7 +742,7 @@
       "calledFunctions": [
         "AlterGridFlag",
         "SpawnAct12Waypoint",
-        "DRLGWARP_GetVisArrayFromLevelId",
+        "GetVisArrayFromLevelId",
         "GetGridFlags"
       ],
       "usedTypes": [
@@ -796,7 +796,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_SimplifyOutdoorPoints",
+      "name": "sSimplifyOutdoorPoints",
       "address": "00675080",
       "lines": [
         {
@@ -806,7 +806,7 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "DRLGOUTDOOR_SimplifyOutdoorPoints",
+        "sSimplifyOutdoorPoints",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -827,7 +827,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_CreateOutdoorRoomExGrid",
+      "name": "sCreateOutdoorRoomExGrid",
       "address": "006750f0",
       "lines": [
         {
@@ -837,11 +837,11 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "DRLGOUTDOOR_CreateOutdoorRoomExGrid",
+        "sCreateOutdoorRoomExGrid",
         "GetGridFlags",
-        "DRLGOUTROOM_CreateOutdoorRoomEx",
-        "DRLGPRESET_AllocDrlgMap",
-        "DRLGPRESET_SetPickedFileInDrlgMap",
+        "CreateOutdoorRoomEx",
+        "AllocDrlgMap",
+        "SetPickedFileInDrlgMap",
         "BuildArea"
       ],
       "usedTypes": [
@@ -861,7 +861,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00675290",
+      "name": "GetAdjacentVertex",
       "address": "00675290",
       "lines": [
         {
@@ -871,7 +871,7 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "Unreferenced_00675290"
+        "GetAdjacentVertex"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -927,7 +927,7 @@
       ]
     },
     {
-      "name": "DRLGLEVEL_InitializeWithWildernessLevel",
+      "name": "InitWithWildernessLevel",
       "address": "00675320",
       "lines": [
         {
@@ -937,7 +937,7 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "DRLGLEVEL_InitializeWithWildernessLevel",
+        "InitWithWildernessLevel",
         "AllocServerMemory",
         "memset"
       ],
@@ -954,7 +954,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_GenerateLevel",
+      "name": "GenerateLevel",
       "address": "00675360",
       "lines": [
         {
@@ -964,13 +964,13 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "DRLGOUTDOOR_GenerateLevel",
-        "DRLGGRID_InitGridCells",
+        "GenerateLevel",
+        "InitGridCells",
         "GetActNoFromLevelNumber",
-        "DRLGVER_CreateRoomVertices",
-        "DRLGOUTDOOR_SimplifyOutdoorPoints",
+        "CreateRoomVertices",
+        "sSimplifyOutdoorPoints",
         "InitAct1OutdoorLevel",
-        "DRLGOUTDOOR_CreateOutdoorRoomExGrid",
+        "sCreateOutdoorRoomExGrid",
         "InitAct2OutdoorLevel",
         "InitAct3OutdoorLevel",
         "InitAct4OutdoorLevel",
@@ -992,7 +992,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_FreeOutdoorLevelData",
+      "name": "FreeOutdoorLevelData",
       "address": "006754c0",
       "lines": [
         {
@@ -1002,9 +1002,9 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "DRLGOUTDOOR_FreeOutdoorLevelData",
-        "DRLGGRID_FreeGrid",
-        "DRLGVER_FreeVertices",
+        "FreeOutdoorLevelData",
+        "FreeGrid",
+        "FreeVertices",
         "memset",
         "FreeRoomData",
         "FreeServerMemory"
@@ -1027,7 +1027,7 @@
       ]
     },
     {
-      "name": "DRLGOUTPLACE_PlaceAct4SpecialPresets",
+      "name": "sPlaceAct4SpecialPresets",
       "address": "0067e660",
       "lines": [
         {
@@ -1037,7 +1037,7 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "DRLGOUTPLACE_PlaceAct4SpecialPresets",
+        "sPlaceAct4SpecialPresets",
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
@@ -1052,7 +1052,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_SpawnAct4OutdoorPresets",
+      "name": "sSpawnAct4OutdoorPresets",
       "address": "0067e6a0",
       "lines": [
         {
@@ -1062,7 +1062,7 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "DRLGOUTDOOR_SpawnAct4OutdoorPresets",
+        "sSpawnAct4OutdoorPresets",
         "SpawnOutdoorLevelPreset"
       ],
       "usedTypes": [
@@ -1077,7 +1077,7 @@
       ]
     },
     {
-      "name": "BuildChaosSanctuary",
+      "name": "sBuildChaosSanctuary",
       "address": "0067e840",
       "lines": [
         {
@@ -1087,7 +1087,7 @@
       ],
       "namespace": "D2Common::Drlg::Outdoors",
       "calledFunctions": [
-        "BuildChaosSanctuary",
+        "sBuildChaosSanctuary",
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
@@ -1116,10 +1116,10 @@
         "InitAct4OutdoorLevel",
         "SetOutGridLinkFlags",
         "PlaceAct1245OutdoorBorders",
-        "DRLGOUTPLACE_PlaceAct4SpecialPresets",
+        "sPlaceAct4SpecialPresets",
         "AddAct124SecondaryBorder",
-        "DRLGOUTDOOR_SpawnAct4OutdoorPresets",
-        "BuildChaosSanctuary"
+        "sSpawnAct4OutdoorPresets",
+        "sBuildChaosSanctuary"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc"

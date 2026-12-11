@@ -772,7 +772,7 @@ static void __stdcall AUTOMAP_RevealTile(D2DrlgTileDataStrc * pTileData, D2RoomE
     }
 
     pTileData->nFlags |= 0x40000;
-    nLevelType = D2Common::Drlg::TXT_LevelDefs_GetLevelType(pRoomEx->pLevel->eD2LevelId);
+    nLevelType = D2Common::Drlg::LevelDefsGetLevelType(pRoomEx->pLevel->eD2LevelId);
     nOrientation = D2CMP::DUNGEON::Dungeon::GetOrientation(pTileData->pTileLibraryEntry);
     nIndex = D2CMP::DUNGEON::Dungeon::GetIndex(pTileData->pTileLibraryEntry);
     nSubIndex = D2CMP::DUNGEON::Dungeon::GetSubIndex(pTileData->pTileLibraryEntry);
@@ -1329,7 +1329,7 @@ void __stdcall AUTOMAP_RevealUnitsInRoom(D2RoomStrc * pRoom, D2AutomapCellStrc *
         case UNIT_OBJECT:
           {
             int nClassId = D2Common::Units::GetClassIdInline(pUnit);
-            D2ObjectsTxt* pObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
+            D2ObjectsTxt* pObjectTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
             int nAutomapCel = pObjectTxt->AutoMap;
             if (!nAutomapCel) {
               break;
@@ -1340,7 +1340,7 @@ void __stdcall AUTOMAP_RevealUnitsInRoom(D2RoomStrc * pRoom, D2AutomapCellStrc *
                 AUTOMAP_AddCellForUnit(nAutomapCel, pAutomapCell, pUnit);
                 break;
               case 0x192:
-                if (D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom) == LEVEL_ArcaneSanctuary) {
+                if (D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) == LEVEL_ArcaneSanctuary) {
                   AUTOMAP_AddCellForUnit(pObjectTxt->AutoMap, pAutomapCell, pUnit);
                 }
                 break;
@@ -1351,7 +1351,7 @@ void __stdcall AUTOMAP_RevealUnitsInRoom(D2RoomStrc * pRoom, D2AutomapCellStrc *
                 break;
               case 0x10b:
                 {
-                  eAct nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
+                  eAct nAct = D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
                   if (nAct == ACT_III || nAct == ACT_IV) {
                     AUTOMAP_AddCellForUnit(pObjectTxt->AutoMap, pAutomapCell, pUnit);
                   }
@@ -1374,7 +1374,7 @@ void __stdcall AUTOMAP_RevealRoom(D2RoomStrc * pRoom, int32_t bForceReveal, D2Au
     int* pnTileFlags;
     uint32_t nTileCount = 0;
     D2RoomExStrc* pRoomEx = D2Common::DUNGEON::Dungeon::GetRoomExFromRoom(pRoom);
-    D2DrlgTileDataStrc* pTiles = D2Common::DUNGEON::Dungeon::DRLGROOM_GetFloorTilesFromRoom(pRoom, (int*)&nTileCount);
+    D2DrlgTileDataStrc* pTiles = D2Common::DUNGEON::Dungeon::DrlgRoomGetFloorTilesFromRoom(pRoom, (int*)&nTileCount);
     uint32_t i = 0;
     if (nTileCount > 0) {
       pnTileFlags = &pTiles->nFlags;
@@ -1392,7 +1392,7 @@ void __stdcall AUTOMAP_RevealRoom(D2RoomStrc * pRoom, int32_t bForceReveal, D2Au
       } while (i < nTileCount);
     }
 
-    pTiles = D2Common::DUNGEON::Dungeon::DRLGROOM_GetWallTilesFromRoom(pRoom, (int*)&nTileCount);
+    pTiles = D2Common::DUNGEON::Dungeon::DrlgRoomGetWallTilesFromRoom(pRoom, (int*)&nTileCount);
     i = 0;
     if (nTileCount > 0) {
       pnTileFlags = &pTiles->nFlags;
@@ -1480,14 +1480,14 @@ void __stdcall AUTOMAP_Update() {
 
       papRooms = 0;
       nRoomCount = 0;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &papRooms, (int*)&nRoomCount);
-      eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-      pLevelDefs = D2Common::DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(eLevelId);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &papRooms, (int*)&nRoomCount);
+      eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
+      pLevelDefs = D2Common::DATATBLS::LvlTbls::LevelDefsGetLine(eLevelId);
       nErrorLine = pLevelDefs->Layer;
       pAutomapLayer = AUTOMAP_AddLayer(nErrorLine);
       for (i = 0; i < nRoomCount; i++) {
-        eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(papRooms[i]);
-        pLevelDefs = D2Common::DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(eLevelId);
+        eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(papRooms[i]);
+        pLevelDefs = D2Common::DATATBLS::LvlTbls::LevelDefsGetLine(eLevelId);
         if (nErrorLine == pLevelDefs->Layer) {
           AUTOMAP_RevealRoom(papRooms[i], 0, pAutomapLayer);
         }
@@ -1505,8 +1505,8 @@ void __stdcall AUTOMAP_SetRefreshDelay() {
 // 1.14d mac: 00098aa2
 void __stdcall AUTOMAP_RevealRoomCallback(D2RoomStrc * pRoom) {
     int nLayer = sgpAutomapLayerEx ? sgpAutomapLayerEx->nLayer : -1;
-    int nLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    D2LevelDefsTxt* pLevelDefs = D2Common::DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(nLevelId);
+    int nLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
+    D2LevelDefsTxt* pLevelDefs = D2Common::DATATBLS::LvlTbls::LevelDefsGetLine(nLevelId);
     D2AutomapLayerStrc* pAutomapLayer = AUTOMAP_AddLayer(pLevelDefs->Layer);
     AUTOMAP_RevealRoom(pRoom, 1, pAutomapLayer);
     if (nLayer == -1) {
@@ -1535,7 +1535,7 @@ void __stdcall AUTOMAP_RevealTownCallback(eD2LevelId eLevel, uint32_t nCellNo, i
 }; D2_STATIC_GUARD(gaLuthGoleinTownCells, "D2Client::UI::Automap::AUTOMAP_RevealTownCallback::gaLuthGoleinTownCells");
 
     const int nPrevLayer = sgpAutomapLayerEx ? sgpAutomapLayerEx->nLayer : -1;
-    D2AutomapLayerStrc* pLayer = AUTOMAP_AddLayer(D2Common::DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(eLevel)->Layer);
+    D2AutomapLayerStrc* pLayer = AUTOMAP_AddLayer(D2Common::DATATBLS::LvlTbls::LevelDefsGetLine(eLevel)->Layer);
     // codegen-chosen: the town layout picked by a switch; the skip list walked with a more flag
     int nStepX;
     int nStepY;
@@ -1974,7 +1974,7 @@ static uint32_t AUTOMAP_GetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
         {
           if (pUnit && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
             D2InventoryStrc* pInventory = pUnit->pInventory;
-            if (!pInventory || D2Common::INVENTORY::Inventory::INVENTORY_GetOwnerGUID(pInventory) != UnitGetId(pUnit)) {
+            if (!pInventory || D2Common::INVENTORY::Inventory::GetOwnerGUID(pInventory) != UnitGetId(pUnit)) {
               return 0;
             }
 
@@ -2006,7 +2006,7 @@ static uint32_t AUTOMAP_GetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
             }
           }
 
-          if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), interact)) {
+          if (D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), interact)) {
             if (pUnit) {
               int nClassId = UnitGetClass(pUnit);
               if (nClassId == 0x219 || nClassId == 0x21a || nClassId == 0x21b) {
@@ -2021,8 +2021,8 @@ static uint32_t AUTOMAP_GetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
           eD2UnitType eTransformType = D2Common::Units::GetTypeInline(pUnit);
           int nTransformClassId = D2Common::Units::GetClassIdInline(pUnit);
           int nTransformMode = D2Common::Units::GetAnimModeInline(pUnit);
-          D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eTransformType, &nTransformClassId, &nTransformMode, ".\\UI\\automap.cpp", 0x92d);
-          if (eTransformType == UNIT_PLAYER && D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) && UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) {
+          D2Common::Skills::GetStateTransformGfx(pUnit, &eTransformType, &nTransformClassId, &nTransformMode, ".\\UI\\automap.cpp", 0x92d);
+          if (eTransformType == UNIT_PLAYER && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) {
             uint16_t nMyPartyId = UNIT::CUnit::GetPlayerUnitPartyId(UNIT::Player::GetPlayerUnit_UI());
             if (nMyPartyId != 0xffff && nMyPartyId == (uint16_t)UNIT::CUnit::GetPlayerUnitPartyId(pUnit)) {
               *pbColorOut = nAutoMapColorMerc;
@@ -2063,7 +2063,7 @@ static uint32_t AUTOMAP_GetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
             return 1;
           case 0x3c:
             {
-              eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit));
+              eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit));
               if (eLevel == LEVEL_Abaddon || eLevel == LEVEL_PitOfAcheron || eLevel == LEVEL_InfernalPit || eLevel == LEVEL_FrigidHighlands || eLevel == LEVEL_ArreatPlateau || eLevel == LEVEL_FrozenTundra) {
                 return 0;
               }
@@ -2153,7 +2153,7 @@ void __stdcall AUTOMAP_DrawLevelName() {
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     uint16_t* wMessage = ui::CLIENT_GetLevelNameByLevelId(eLevel);
     BOOL bMultiLineCenter = 0;
     int32_t dwColor = 4;
@@ -2583,7 +2583,7 @@ static void AUTOMAP_DrawUnitMarker(D2UnitStrc * pUnit) {
     }
 
     uint8_t nColor = 0;
-    if (eUnitType == UNIT_PLAYER && UNIT::CUnit::IsActive(pUnit) && !D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody)) {
+    if (eUnitType == UNIT_PLAYER && UNIT::CUnit::IsActive(pUnit) && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_playerbody)) {
       return;
     }
 
@@ -2622,7 +2622,7 @@ static void AUTOMAP_DrawUnitMarker(D2UnitStrc * pUnit) {
           break;
         }
 
-        if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), interact)) {
+        if (D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), interact)) {
           int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
           uint16_t* wszName = UNIT::CUnit::GetName(pUnit);
           D2Win::Src::D2WinFont::D2WinFontDrawText(wszName, nX - D2Win::Src::D2WinFont::DrawText0(wszName) / 2, nY - 10, 4, 0);
@@ -2633,8 +2633,8 @@ static void AUTOMAP_DrawUnitMarker(D2UnitStrc * pUnit) {
           eD2UnitType eGfxType = D2Common::Units::GetTypeInline(pUnit);
           int nGfxClass = D2Common::Units::GetClassIdInline(pUnit);
           int nGfxMode = D2Common::Units::GetAnimModeInline(pUnit);
-          D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eGfxType, &nGfxClass, &nGfxMode, ".\\UI\\automap.cpp", 0xa15);
-          if (eGfxType || !D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25)) {
+          D2Common::Skills::GetStateTransformGfx(pUnit, &eGfxType, &nGfxClass, &nGfxMode, ".\\UI\\automap.cpp", 0xa15);
+          if (eGfxType || !D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25)) {
             break;
           }
 
@@ -2670,8 +2670,8 @@ static void AUTOMAP_DrawPartyMember(D2RosterStrc * pRoster) {
     int nScreenX = 0;
     int nScreenY = 0;
     D2UnitStrc* pMyPlayer = UNIT::Player::GetPlayerUnit_UI();
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pMyPlayer);
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pMyPlayer);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eD2LevelId eRosterLevel = GAME::Roster::GetRosterArea(pRoster);
     eAct eRosterAct = D2Common::Drlg::GetActNoFromLevelNumber(eRosterLevel);
     eAct eVar1 = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
@@ -2709,7 +2709,7 @@ void __stdcall AUTOMAP_DrawPlayersAndParty() {
     int i = 0;
     D2RoomStrc** pRoomList = 0;
     int nRoomCount = 0;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(D2Common::Units::UNITS_GetRoom(pUnit), &pRoomList, &nRoomCount);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(D2Common::Units::UnitGetRoom(pUnit), &pRoomList, &nRoomCount);
     int nNumRooms = nRoomCount;
     if (nRoomCount > 0) {
       do {
@@ -2757,7 +2757,7 @@ void __stdcall AUTOMAP_Draw() {
     }
 
     pPlayer = UNIT::Player::GetPlayerUnit_Net();
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pPlayer);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     if (!pRoom) {
       return;
     }

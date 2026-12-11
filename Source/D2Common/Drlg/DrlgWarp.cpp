@@ -45,12 +45,12 @@ namespace D2Common::Drlg::DrlgRoom {
 
 // Returns warp-id array for a level. Prefer pDrlg->pWarpsInfo override list; otherwise use LevelDefs.txt Warp[]. Halts if warps list exists but lacks terminator.
 // 1.14d mac: 00151356
-int * __fastcall DRLGACTMISC_GetWarpsIdIfExists(D2DrlgStrc * pDrlg, eD2LevelId eLevel) {
+int * __fastcall GetWarpsIdIfExists(D2DrlgStrc * pDrlg, eD2LevelId eLevel) {
     D2LevelDefsTxt* pLevelDefs;
     D2DrlgActWarpsInfoStrc* pWarpsInfo = pDrlg->pWarpsInfo;
     while (true) {
       if (!pWarpsInfo) {
-        pLevelDefs = DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(eLevel);
+        pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(eLevel);
         return pLevelDefs->Warp;
       }
       if (pWarpsInfo->nLevelId == LEVEL_None) {
@@ -69,7 +69,7 @@ int * __fastcall DRLGACTMISC_GetWarpsIdIfExists(D2DrlgStrc * pDrlg, eD2LevelId e
 
 // The warp-id array of the level.
 inline int * __fastcall DRLGLEVEL_GetWarpsIdInline(D2DrlgLevelStrc * pLevel) {
-    return DRLGACTMISC_GetWarpsIdIfExists(pLevel->pDrlg, pLevel->eD2LevelId);
+    return GetWarpsIdIfExists(pLevel->pDrlg, pLevel->eD2LevelId);
 }
 
 } // namespace D2Common::Drlg::DrlgRoom
@@ -77,7 +77,7 @@ inline int * __fastcall DRLGLEVEL_GetWarpsIdInline(D2DrlgLevelStrc * pLevel) {
 namespace D2Common::Drlg::DrlgWarp {
 
 // Gets the warp destination level ID from the vis/warp array at the given warp index for a level.
-int __fastcall DRLGWARP_GetWarpDestinationFromArray(D2DrlgLevelStrc * pLevel, uint8_t nWarpIndex) {
+int __fastcall GetWarpDestinationFromArray(D2DrlgLevelStrc * pLevel, uint8_t nWarpIndex) {
     int* pWarpIdArray = DrlgRoom::DRLGLEVEL_GetWarpsIdInline(pLevel);
     return pWarpIdArray[nWarpIndex];
 }
@@ -86,16 +86,16 @@ int __fastcall DRLGWARP_GetWarpDestinationFromArray(D2DrlgLevelStrc * pLevel, ui
 
 namespace D2Common::Drlg::DrlgRoom {
 
-// Fetches warp-id array for level and calls TXT_LvlWarp_Setup(warpId, nDirection). Return value appears to be warpId (decompiler shows uninitialized temp).
-D2LvlWarpTxt * __fastcall DRLGLEVEL_GetWarpsIdIfExistsAndSetup(D2DrlgLevelStrc * pLevel, uint8_t nIdIndex, uint8_t nDirection)
+// Fetches warp-id array for level and calls LvlWarpInit(warpId, nDirection). Return value appears to be warpId (decompiler shows uninitialized temp).
+D2LvlWarpTxt * __fastcall GetWarpsIdIfExistsAndInit(D2DrlgLevelStrc * pLevel, uint8_t nIdIndex, uint8_t nDirection)
 {
     int* pWarpIdArray = DRLGLEVEL_GetWarpsIdInline(pLevel);
     int nWarpId = pWarpIdArray[nIdIndex];
-    return DATATBLS::LvlTbls::TXT_LvlWarp_Setup(nWarpId, nDirection);
+    return DATATBLS::LvlTbls::LvlWarpInit(nWarpId, nDirection);
 }
 
 // Returns the D2LvlWarpTxt record of the warp node whose Id matches the warp unit's class id, or NULL if the node is disabled.
-D2LvlWarpTxt * __fastcall DRLGROOM_GetLvlWarpTxtForWarpUnit(D2RoomExStrc * pRoomEx, D2UnitStrc * pUnit) {
+D2LvlWarpTxt * __fastcall GetLvlWarpTxtForWarpUnit(D2RoomExStrc * pRoomEx, D2UnitStrc * pUnit) {
     uint32_t nClassId;
     D2DrlgRoomExRoomTileNodeStrc* pTileGrid = pRoomEx->pRoomTileNodes;
     if (!pUnit) {
@@ -120,8 +120,8 @@ D2LvlWarpTxt * __fastcall DRLGROOM_GetLvlWarpTxtForWarpUnit(D2RoomExStrc * pRoom
 }
 
 // Finds the Nth occurrence of a level ID in the vis array. Used to resolve which vis slot corresponds to a specific warp when multiple warps connect to the same level.
-static D2_INLINE int DRLGWARP_FindNthVisEntryForLevel(D2DrlgStrc * pDrlg, eD2LevelId eLevelIdVis, eD2LevelId eLevelId, int nOccurrenceIndex) {
-    int* pVisArray = DRLGWARP_GetVisArrayFromLevelId(pDrlg, eLevelIdVis);
+static D2_INLINE int sFindNthVisEntryForLevel(D2DrlgStrc * pDrlg, eD2LevelId eLevelIdVis, eD2LevelId eLevelId, int nOccurrenceIndex) {
+    int* pVisArray = GetVisArrayFromLevelId(pDrlg, eLevelIdVis);
     int nMatchCount = 0;
     for (uint8_t nVisIndex = 0; nVisIndex < 8; nVisIndex++) {
       if (pVisArray[nVisIndex] == eLevelId) {
@@ -156,13 +156,13 @@ static inline D2PresetUnitStrc * DRLGROOMEX_FindWarpPresetUnitInline(D2RoomExStr
     return pPresetUnit;
 }
 
-void __fastcall Unreferenced_0066b010(D2RoomExStrc * pRoomEx) {
+void __fastcall FindWarpPresetUnit(D2RoomExStrc * pRoomEx) {
     DRLGROOMEX_FindWarpPresetUnitInline(pRoomEx);
 }
 
 // Ensure both levels are allocated+initialized. For each matching visibility-slot pair between eLevel and eLevelTarget, find a room in each level with the corresponding warp flag bit (slot+4), init both rooms, and locate UNIT_WARP preset units. Repeats up to 8 pairs; returns if no matching vis slots.
-void __fastcall DRLGWARP_InitWarpConnectionsBetweenLevels(D2DrlgStrc * pDrlg, uint8_t nActNo, eD2LevelId eLevel, eD2LevelId eLevelTarget) {
-    OutPlace::DRLGACTMISC_AllocDrlgLevelForAct(pDrlg, nActNo);
+void __fastcall InitWarpConnectionsBetweenLevels(D2DrlgStrc * pDrlg, uint8_t nActNo, eD2LevelId eLevel, eD2LevelId eLevelTarget) {
+    OutPlace::AllocDrlgLevelForAct(pDrlg, nActNo);
     D2DrlgLevelStrc* pSrcLevel = GetLevelAndAlloc(pDrlg, eLevel);
     if (!pSrcLevel->pRoomExFirst) {
       D2Common::Drlg::InitLevel(pSrcLevel);
@@ -174,8 +174,8 @@ void __fastcall DRLGWARP_InitWarpConnectionsBetweenLevels(D2DrlgStrc * pDrlg, ui
     }
 
     for (int nPairIndex = 0; nPairIndex < 8; ++nPairIndex) {
-      int nSrcVisSlot = DRLGWARP_FindNthVisEntryForLevel(pDrlg, eLevel, eLevelTarget, nPairIndex);
-      int nDstVisSlot = DRLGWARP_FindNthVisEntryForLevel(pDrlg, eLevelTarget, eLevel, nPairIndex);
+      int nSrcVisSlot = sFindNthVisEntryForLevel(pDrlg, eLevel, eLevelTarget, nPairIndex);
+      int nDstVisSlot = sFindNthVisEntryForLevel(pDrlg, eLevelTarget, eLevel, nPairIndex);
       if (nSrcVisSlot == -1 || nDstVisSlot == -1) {
         return;
       }
@@ -200,7 +200,7 @@ namespace D2Common::Drlg::DrlgWarp {
 namespace D2Common::Drlg::DrlgRoom {
 
 static void * keep_0066af10 = (0 ? (DRLGLEVEL_GetWarpsIdInline(*(D2DrlgLevelStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0066afb0 = (0 ? (DRLGWARP_FindNthVisEntryForLevel(*(D2DrlgStrc * *)0, *(eD2LevelId *)0, *(eD2LevelId *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_0066afb0 = (0 ? (sFindNthVisEntryForLevel(*(D2DrlgStrc * *)0, *(eD2LevelId *)0, *(eD2LevelId *)0, *(int *)0), (void *)0) : (void *)0);
 static void * keep_0066aff0 = (0 ? (DRLGLEVEL_FindRoomExWithWarpSlotInline(*(D2DrlgLevelStrc * *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::DrlgRoom

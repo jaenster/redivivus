@@ -31,7 +31,7 @@
       "calledFunctions": [
         "GetSndUnitClassId",
         "GetAnimOrSeqMode",
-        "SKILLS_GetStateTransformGfx"
+        "GetStateTransformGfx"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -59,7 +59,7 @@
       "calledFunctions": [
         "GetSndUnitType",
         "GetAnimOrSeqMode",
-        "SKILLS_GetStateTransformGfx"
+        "GetStateTransformGfx"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -87,7 +87,7 @@
       "calledFunctions": [
         "GetSndUnitMode",
         "GetAnimOrSeqMode",
-        "SKILLS_GetStateTransformGfx"
+        "GetStateTransformGfx"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -146,11 +146,11 @@
         "GetSndUnitClassId",
         "IsMonsterSuperUnique",
         "GetBossId",
-        "TXT_SuperUniques_GetLine",
+        "SuperUniquesGetLine",
         "IsMonsterUnique",
         "IsMonsterMinion",
-        "TXT_MonStats_GetLine",
-        "MONSTERTBLS_GetMonSoundsTxtRecord"
+        "MonStatsGetLine",
+        "GetMonSoundsTxtRecord"
       ],
       "usedTypes": [
         "D2MonSoundsTxt",
@@ -250,7 +250,7 @@
         "exit",
         "GetSndUnitType",
         "GetSndUnitClassId",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset"
+        "MonStatsMonStats2GetFlagsByBitOffset"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -916,8 +916,8 @@
       "namespace": "D2Client::UNIT::UnitSnd",
       "calledFunctions": [
         "UNITSND_GetTileDataAtPosition",
-        "DRLGROOM_GetRoomCoordinates",
-        "DRLGROOM_GetFloorTilesFromRoom"
+        "DrlgRoomGetRoomCoordinates",
+        "DrlgRoomGetFloorTilesFromRoom"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -984,9 +984,9 @@
         "GetSoundEnvironLine",
         "GetXPos",
         "GetYPos",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "UNITSND_GetTileDataAtPosition",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "UNITSND_GetGroundMaterialType"
       ],
       "usedTypes": [
@@ -1345,11 +1345,11 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TXT_MonStats_GetBaseId",
+        "MonStatsGetBaseId",
         "TxtGetSoundIdLineFromUnit",
         "GetSfxTicks",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
         "IsUnitDistanceLowerThan700",
         "RollRandomNumerUpToArgument",
         "RollRandomNumber"
@@ -1584,9 +1584,9 @@
         "SOUND_PlaySound",
         "SOUND_SetChannelPriority",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
-        "SKILLS_GetSkillByEnum",
-        "TXT_Skills_GetLine",
+        "GetBaseStatValue",
+        "GetSkillByEnum",
+        "SkillsGetLine",
         "GetSndUnitClassId",
         "GetSndUnitType",
         "TxtGetSoundIdLineFromUnit",
@@ -1690,8 +1690,8 @@
       "calledFunctions": [
         "SOUND_UpdateAmbientMusic",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "QUESTLOG_IsQuestAvailableForInteraction",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1763,7 +1763,7 @@
       "calledFunctions": [
         "UNITSND_PlayModeChangeSound",
         "GetSndUnitType",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "UNITSND_ResolveSoundFromFlags",
         "SOUND_PlaySound",
         "GetPlayerUnit_UI",

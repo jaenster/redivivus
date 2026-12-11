@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Drlg/DrlgLogic.cpp",
   "functions": [
     {
-      "name": "DRLGGRID_FloodFillGridCoords",
+      "name": "FloodFillGridCoords",
       "address": "0066c3d0",
       "lines": [
         {
@@ -14,11 +14,11 @@
       ],
       "namespace": "D2Common::Drlg::DrlgGrid",
       "calledFunctions": [
-        "DRLGGRID_FloodFillGridCoords",
-        "DRLGCOORDS_IsPointInside",
+        "FloodFillGridCoords",
+        "IsPointInside",
         "GetGridFlags",
         "AlterGridFlag",
-        "DRLGGRID_IsGridValid"
+        "IsGridValid"
       ],
       "usedTypes": [
         "D2DrlgCoordIndexCtxStrc",
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "name": "DRLGLOGIC_PopulateGridCoordIndices",
+      "name": "sPopulateGridCoordIndices",
       "address": "0066c580",
       "lines": [
         {
@@ -56,9 +56,9 @@
       ],
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
-        "DRLGLOGIC_PopulateGridCoordIndices",
+        "sPopulateGridCoordIndices",
         "GetGridFlags",
-        "DRLGGRID_FloodFillGridCoords"
+        "FloodFillGridCoords"
       ],
       "usedTypes": [
         "D2DrlgCoordIndexCtxStrc",
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "name": "DRLGLOGIC_GetGridFlagsAtWorldPos",
+      "name": "GetGridFlagsAtWorldPos",
       "address": "0066c620",
       "lines": [
         {
@@ -83,7 +83,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
-        "DRLGLOGIC_GetGridFlagsAtWorldPos",
+        "GetGridFlagsAtWorldPos",
         "GetGridFlags"
       ],
       "usedTypes": [
@@ -112,7 +112,7 @@
       ]
     },
     {
-      "name": "AllocEmptyDrlgCoordList_Unused",
+      "name": "AllocEmptyDrlgCoordList",
       "address": "0066c660",
       "lines": [
         {
@@ -122,7 +122,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
-        "AllocEmptyDrlgCoordList_Unused",
+        "AllocEmptyDrlgCoordList",
         "AllocServerMemory",
         "memset"
       ],
@@ -144,7 +144,7 @@
       ]
     },
     {
-      "name": "AllocEmptyRoomCoordList_Unused",
+      "name": "sAllocEmptyRoomCoordList",
       "address": "0066c6a0",
       "lines": [
         {
@@ -154,7 +154,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
-        "AllocEmptyRoomCoordList_Unused",
+        "sAllocEmptyRoomCoordList",
         "AllocServerMemory",
         "memset"
       ],
@@ -192,7 +192,7 @@
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
         "FreeDrlgCoordList",
-        "DRLGGRID_FreeGrid",
+        "FreeGrid",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -210,7 +210,7 @@
       ]
     },
     {
-      "name": "InitializeDrlgCoordList",
+      "name": "InitDrlgCoordList",
       "address": "0066c770",
       "lines": [
         {
@@ -220,7 +220,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
-        "InitializeDrlgCoordList"
+        "InitDrlgCoordList"
       ],
       "usedTypes": [
         "D2DrlgCoordListStrc",
@@ -248,7 +248,7 @@
       ]
     },
     {
-      "name": "DRLGLOGIC_SetGridDoorFlags",
+      "name": "sSetGridDoorFlags",
       "address": "0066c7f0",
       "lines": [
         {
@@ -258,7 +258,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
-        "DRLGLOGIC_SetGridDoorFlags",
+        "sSetGridDoorFlags",
         "AlterGridFlag"
       ],
       "usedTypes": [
@@ -281,7 +281,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0066c840",
+      "name": "Unknown1",
       "address": "0066c840",
       "lines": [
         {
@@ -291,7 +291,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
-        "Unreferenced_0066c840"
+        "Unknown1"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc"
@@ -305,7 +305,7 @@
       ]
     },
     {
-      "name": "DRLGLOGIC_SetGridWallFlags",
+      "name": "SetGridWallFlags",
       "address": "0066c870",
       "lines": [
         {
@@ -315,9 +315,9 @@
       ],
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
-        "DRLGLOGIC_SetGridWallFlags",
+        "SetGridWallFlags",
         "AlterGridFlag",
-        "DRLGCOORDS_IsPointInside"
+        "IsPointInside"
       ],
       "usedTypes": [
         "D2DrlgGridStrc",
@@ -340,7 +340,7 @@
       ]
     },
     {
-      "name": "DRLGLOGIC_FillTileGridFlags",
+      "name": "FillTileGridFlags",
       "address": "0066c9c0",
       "lines": [
         {
@@ -350,7 +350,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
-        "DRLGLOGIC_FillTileGridFlags",
+        "FillTileGridFlags",
         "GetGridFlags"
       ],
       "usedTypes": [
@@ -369,7 +369,7 @@
       ]
     },
     {
-      "name": "DRLGLOGIC_BuildCoordRegions",
+      "name": "BuildCoordRegions",
       "address": "0066ca50",
       "lines": [
         {
@@ -379,8 +379,8 @@
       ],
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
-        "DRLGLOGIC_BuildCoordRegions",
-        "DRLGGRID_InitGridCells",
+        "BuildCoordRegions",
+        "InitGridCells",
         "GetGridFlags",
         "AllocServerMemory",
         "memset",
@@ -436,7 +436,7 @@
       ]
     },
     {
-      "name": "DRLGLOGIC_GetRoomCoordListAt",
+      "name": "GetRoomCoordListAt",
       "address": "0066cda0",
       "lines": [
         {
@@ -446,7 +446,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
-        "DRLGLOGIC_GetRoomCoordListAt",
+        "GetRoomCoordListAt",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -473,7 +473,7 @@
       ]
     },
     {
-      "name": "DRLGLOGIC_GetRoomCoordIndexAt",
+      "name": "GetRoomCoordIndexAt",
       "address": "0066cde0",
       "lines": [
         {
@@ -483,7 +483,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
-        "DRLGLOGIC_GetRoomCoordIndexAt",
+        "GetRoomCoordIndexAt",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -509,7 +509,7 @@
       ]
     },
     {
-      "name": "DRLG_ROOMEX_GetGridIndex",
+      "name": "GetGridIndex",
       "address": "0066ce30",
       "lines": [
         {
@@ -519,7 +519,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
-        "DRLG_ROOMEX_GetGridIndex",
+        "GetGridIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -548,7 +548,7 @@
       ]
     },
     {
-      "name": "DRLGLOGIC_GetCoordListFromSubtilePos",
+      "name": "GetCoordListFromSubtilePos",
       "address": "0066ceb0",
       "lines": [
         {
@@ -558,7 +558,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
-        "DRLGLOGIC_GetCoordListFromSubtilePos",
+        "GetCoordListFromSubtilePos",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -616,7 +616,7 @@
       ]
     },
     {
-      "name": "DRLGLOGIC_LinkCoordListEntry",
+      "name": "sLinkCoordListEntry",
       "address": "0066cf60",
       "lines": [
         {
@@ -626,10 +626,10 @@
       ],
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
-        "DRLGLOGIC_LinkCoordListEntry",
-        "DRLGCOORDS_IsPointInside",
+        "sLinkCoordListEntry",
+        "IsPointInside",
         "GetGridFlags",
-        "InitializeDrlgCoordList",
+        "InitDrlgCoordList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -662,7 +662,7 @@
       ]
     },
     {
-      "name": "DRLGLOGIC_LinkBorderCoordLists",
+      "name": "sLinkBorderCoordLists",
       "address": "0066d040",
       "lines": [
         {
@@ -672,9 +672,9 @@
       ],
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
-        "DRLGLOGIC_LinkBorderCoordLists",
-        "DRLGROOM_CoordsWithinDistance",
-        "DRLGLOGIC_LinkCoordListEntry"
+        "sLinkBorderCoordLists",
+        "CoordsWithinDistance",
+        "sLinkCoordListEntry"
       ],
       "usedTypes": [
         "D2RoomExStrc"
@@ -688,7 +688,7 @@
       ]
     },
     {
-      "name": "DRLGLOGIC_BuildRoomCoordList",
+      "name": "BuildRoomCoordList",
       "address": "0066d110",
       "lines": [
         {
@@ -698,18 +698,18 @@
       ],
       "namespace": "D2Common::Drlg::DrlgLogic",
       "calledFunctions": [
-        "DRLGLOGIC_BuildRoomCoordList",
+        "BuildRoomCoordList",
         "AllocServerMemory",
         "memset",
-        "DRLGLOGIC_SetGridDoorFlags",
-        "DRLGGRID_InitGridCells",
+        "sSetGridDoorFlags",
+        "InitGridCells",
         "FillGrid",
-        "DRLGLOGIC_SetGridWallFlags",
-        "DRLGLOGIC_PopulateGridCoordIndices",
+        "SetGridWallFlags",
+        "sPopulateGridCoordIndices",
         "ResetGrid",
-        "DRLGLOGIC_BuildCoordRegions",
-        "DRLGLOGIC_FillTileGridFlags",
-        "DRLGLOGIC_LinkBorderCoordLists"
+        "BuildCoordRegions",
+        "FillTileGridFlags",
+        "sLinkBorderCoordLists"
       ],
       "usedTypes": [
         "D2DrlgCoordIndexCtxStrc",

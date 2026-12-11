@@ -4,7 +4,7 @@
   "file": "Source/D2Common/DataTbls/FieldTbls.cpp",
   "functions": [
     {
-      "name": "FIELDTBLS_InitFieldData",
+      "name": "InitFieldData",
       "address": "0066a2b0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::DATATBLS::FieldTbls",
       "calledFunctions": [
-        "FIELDTBLS_InitFieldData",
+        "InitFieldData",
         "AllocServerMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "name": "FIELDTBLS_FreeFieldData",
+      "name": "FreeFieldData",
       "address": "0066a420",
       "lines": [
         {
@@ -51,13 +51,13 @@
       ],
       "namespace": "D2Common::DATATBLS::FieldTbls",
       "calledFunctions": [
-        "FIELDTBLS_FreeFieldData",
+        "FreeFieldData",
         "FreeServerMemory"
       ],
       "dh": "679cefff"
     },
     {
-      "name": "FIELDTBLS_GetFieldCenterOffsets",
+      "name": "GetFieldCenterOffsets",
       "address": "0066a470",
       "lines": [
         {
@@ -67,7 +67,7 @@
       ],
       "namespace": "D2Common::DATATBLS::FieldTbls",
       "calledFunctions": [
-        "FIELDTBLS_GetFieldCenterOffsets"
+        "GetFieldCenterOffsets"
       ],
       "dh": "ac44fd63",
       "paramStorage": [
@@ -82,7 +82,7 @@
       ]
     },
     {
-      "name": "FIELDTBLS_AllocPoint",
+      "name": "AllocPoint",
       "address": "0066a4b0",
       "lines": [
         {
@@ -92,7 +92,7 @@
       ],
       "namespace": "D2Common::DATATBLS::FieldTbls",
       "calledFunctions": [
-        "FIELDTBLS_AllocPoint",
+        "AllocPoint",
         "AllocServerMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -105,7 +105,7 @@
       "dh": "905401f8"
     },
     {
-      "name": "FIELDTBLS_FreePoint",
+      "name": "FreePoint",
       "address": "0066a500",
       "lines": [
         {
@@ -115,7 +115,7 @@
       ],
       "namespace": "D2Common::DATATBLS::FieldTbls",
       "calledFunctions": [
-        "FIELDTBLS_FreePoint",
+        "FreePoint",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -170,7 +170,7 @@
       ]
     },
     {
-      "name": "FIELDTBLS_GetFieldValueAtCoords",
+      "name": "GetFieldValueAtCoords",
       "address": "0066a580",
       "lines": [
         {
@@ -180,7 +180,7 @@
       ],
       "namespace": "D2Common::DATATBLS::FieldTbls",
       "calledFunctions": [
-        "FIELDTBLS_GetFieldValueAtCoords",
+        "GetFieldValueAtCoords",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -206,7 +206,7 @@
       ]
     },
     {
-      "name": "FIELDTBLS_StepFieldTowardsPoint",
+      "name": "StepFieldTowardsPoint",
       "address": "0066a5d0",
       "lines": [
         {
@@ -216,7 +216,7 @@
       ],
       "namespace": "D2Common::DATATBLS::FieldTbls",
       "calledFunctions": [
-        "FIELDTBLS_StepFieldTowardsPoint",
+        "StepFieldTowardsPoint",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -244,7 +244,7 @@
       ]
     },
     {
-      "name": "FIELDTBLS_TracePathCheckCollision",
+      "name": "TracePathCheckCollision",
       "address": "0066a670",
       "lines": [
         {
@@ -255,9 +255,9 @@
       "namespace": "D2Common::DATATBLS::FieldTbls",
       "calledFunctions": [
         "GetFreeCoordinates",
-        "FIELDTBLS_TracePathCheckCollision",
-        "CheckCollision_BlockPlayerMissile",
-        "FIELDTBLS_StepFieldTowardsPoint"
+        "TracePathCheckCollision",
+        "CheckCollisionBlockPlayerMissile",
+        "StepFieldTowardsPoint"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -291,7 +291,7 @@
       ]
     },
     {
-      "name": "FIELDTBLS_LoadExpFieldFile",
+      "name": "LoadExpFieldFile",
       "address": "0066a700",
       "lines": [
         {
@@ -301,9 +301,9 @@
       ],
       "namespace": "D2Common::DATATBLS::FieldTbls",
       "calledFunctions": [
-        "FIELDTBLS_LoadExpFieldFile",
+        "LoadExpFieldFile",
         "D2FILE_AllocAndLoadD2File",
-        "FIELDTBLS_InitFieldData",
+        "InitFieldData",
         "__security_check_cookie"
       ],
       "usedTypes": [

@@ -4,7 +4,7 @@
   "file": "Source/D2Common/DataTbls/AnimTbls.cpp",
   "functions": [
     {
-      "name": "TXT_AllocTxt_AnimTbls",
+      "name": "AllocTxtAnimTbls",
       "address": "0066a770",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::DATATBLS::AnimTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_AnimTbls",
+        "AllocTxtAnimTbls",
         "AllocServerMemory",
         "memset",
         "D2FILE_AllocAndLoadD2File",
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "name": "ANIMDATA_FreeAnimDataRecord",
+      "name": "AnimDataFreeAnimDataRecord",
       "address": "0066a830",
       "lines": [
         {
@@ -46,7 +46,7 @@
       ],
       "namespace": "D2Common::DATATBLS::AnimTbls",
       "calledFunctions": [
-        "ANIMDATA_FreeAnimDataRecord",
+        "AnimDataFreeAnimDataRecord",
         "FreeClientMemory",
         "FreeServerMemory"
       ],
@@ -82,7 +82,7 @@
       ]
     },
     {
-      "name": "ANIMDATA_CompareNames",
+      "name": "AnimDataCompareNames",
       "address": "0066a890",
       "lines": [
         {
@@ -92,7 +92,7 @@
       ],
       "namespace": "D2Common::DATATBLS::AnimTbls",
       "calledFunctions": [
-        "ANIMDATA_CompareNames",
+        "AnimDataCompareNames",
         "SSTR_StringLength",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -114,7 +114,7 @@
       ]
     },
     {
-      "name": "ANIMDATA_GetRecordByNameHash",
+      "name": "sAnimDataGetRecordByNameHash",
       "address": "0066a8f0",
       "lines": [
         {
@@ -124,8 +124,8 @@
       ],
       "namespace": "D2Common::DATATBLS::AnimTbls",
       "calledFunctions": [
-        "ANIMDATA_GetRecordByNameHash",
-        "TXT_AnimTbls_Get",
+        "sAnimDataGetRecordByNameHash",
+        "AnimTblsGet",
         "SSTR_StringLength",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -147,7 +147,7 @@
       ]
     },
     {
-      "name": "ANIMDATA_GetAnimDataForUnit",
+      "name": "AnimDataGetAnimDataForUnit",
       "address": "0066a9b0",
       "lines": [
         {
@@ -157,10 +157,10 @@
       ],
       "namespace": "D2Common::DATATBLS::AnimTbls",
       "calledFunctions": [
-        "ANIMDATA_GetAnimDataForUnit",
-        "COMPOSIT_BuildCofPath",
-        "ANIMDATA_GetRecordByNameHash",
-        "TXT_AnimTbls_Get",
+        "AnimDataGetAnimDataForUnit",
+        "BuildCofPath",
+        "sAnimDataGetRecordByNameHash",
+        "AnimTblsGet",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -195,7 +195,7 @@
       ]
     },
     {
-      "name": "ANIMDATA_SetAnimSpeedForUnit",
+      "name": "AnimDataSetAnimSpeedForUnit",
       "address": "0066aa20",
       "lines": [
         {
@@ -205,9 +205,9 @@
       ],
       "namespace": "D2Common::DATATBLS::AnimTbls",
       "calledFunctions": [
-        "ANIMDATA_SetAnimSpeedForUnit",
-        "COMPOSIT_GetCofPathWithTransform",
-        "ANIMDATA_GetRecordByNameHash",
+        "AnimDataSetAnimSpeedForUnit",
+        "GetCofPathWithTransform",
+        "sAnimDataGetRecordByNameHash",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -229,7 +229,7 @@
       ]
     },
     {
-      "name": "ANIMDATA_GetFramesSpeedAndTrigger",
+      "name": "AnimDataGetFramesSpeedAndTrigger",
       "address": "0066aa80",
       "lines": [
         {
@@ -239,9 +239,9 @@
       ],
       "namespace": "D2Common::DATATBLS::AnimTbls",
       "calledFunctions": [
-        "ANIMDATA_GetFramesSpeedAndTrigger",
-        "ANIMDATA_GetRecordByNameHash",
-        "TXT_AnimTbls_Get"
+        "AnimDataGetFramesSpeedAndTrigger",
+        "sAnimDataGetRecordByNameHash",
+        "AnimTblsGet"
       ],
       "usedTypes": [
         "D2AnimDataRecordStrc",

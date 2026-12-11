@@ -302,7 +302,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0065c5a0",
+      "name": "GetPropertiesTxtLine",
       "address": "0065c5a0",
       "lines": [
         {
@@ -312,7 +312,7 @@
       ],
       "namespace": "D2Common::QuestRecord",
       "calledFunctions": [
-        "Unreferenced_0065c5a0"
+        "GetPropertiesTxtLine"
       ],
       "usedTypes": [
         "D2PropertiesTxt",

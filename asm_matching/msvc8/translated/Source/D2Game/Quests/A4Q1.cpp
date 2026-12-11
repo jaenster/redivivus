@@ -183,7 +183,7 @@ void __fastcall Q26_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
           /* UnsetQuestState(rec=0x19 FallenAngel, RewardAwaits=1) — turn-in: clear the
                          "reward pending" flag now that reward (+2 skills) is granted */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
           D2Common::QuestRecord::UnsetQuestStepStates(pBitBuffer, pQuestData->nQuestIdReal);
-          D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pQuestArgs->pPlayer, UNITSTAT_newskills, 2, 0);
+          D2Common::Stats::StatsEx::AddUnitStat(pQuestArgs->pPlayer, UNITSTAT_newskills, 2, 0);
           SendQuestState(pQuestArgs->pPlayer, 0x16);
           if (!pQuestArgs->pPlayer) {
             nErrorLine = -1;
@@ -311,12 +311,12 @@ void __fastcall Q26_PartyMember_SetCompleted(::SGAMEDATA * pGame, D2UnitStrc * p
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevel == LEVEL_None) {
       return;
     }
@@ -390,7 +390,7 @@ BOOL __fastcall Q26_PlayerCheckNearIzual(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     D2RoomStrc** pAdjacentRooms;
     uint32_t nAdjacentRoomCount;
     int bIsNearIzual;
-    D2RoomStrc* pPlayerRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2QuestDataStrc* pPlayerData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheFallenAngel);
     if (!pPlayerData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c4);
@@ -398,20 +398,20 @@ BOOL __fastcall Q26_PlayerCheckNearIzual(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     }
 
     D2UnitStrc* t2_c0 = pPlayerData->pQuestSpecificData.pA4Q1->pIzualUnit;
-    D2RoomStrc* pQuestData = D2Common::Units::UNITS_GetRoom(t2_c0);
+    D2RoomStrc* pQuestData = D2Common::Units::UnitGetRoom(t2_c0);
     if (pPlayerRoom) {
       D2BitBufferStrc* pBitBuffer;
       bIsNearIzual = 0;
       if (pPlayerRoom == pQuestData) {
         bIsNearIzual = 1;
       } else {
-        pPlayerRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+        pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
         if (!pPlayerRoom) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d9);
           exit(-1);
         }
 
-        D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pPlayerRoom, &pAdjacentRooms, (int*)&nAdjacentRoomCount);
+        D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pPlayerRoom, &pAdjacentRooms, (int*)&nAdjacentRoomCount);
         for (nRoomIdx = 0; nRoomIdx < nAdjacentRoomCount; nRoomIdx++) {
           if (pAdjacentRooms[nRoomIdx] == pQuestData) {
             bIsNearIzual = 1;

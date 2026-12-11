@@ -157,7 +157,7 @@ int32_t __fastcall SOUND_PlayFootstepSound(uint32_t nFrame, uint32_t nFootstepFr
 }
 
 int Unreferenced_004e41e0() {
-    int32_t iVar1 = D2Common::Environment::DRLGENV_GetCycleIndexFromAct(GAME::Game::sgpDrlgAct);
+    int32_t iVar1 = D2Common::Environment::DrlgEnvGetCycleIndexFromAct(GAME::Game::sgpDrlgAct);
     return (uint32_t)(iVar1 < 1 || iVar1 > 3);
 }
 
@@ -228,7 +228,7 @@ void __fastcall SOUND_UpdateEnvironmentAmbience(int32_t nTick) {
     int32_t nEventSoundId = 0;
     int nRainVolume = 0;
     BOOL bNight;
-    switch (D2Common::Environment::DRLGENV_GetCycleIndexFromAct(GAME::Game::sgpDrlgAct)) {
+    switch (D2Common::Environment::DrlgEnvGetCycleIndexFromAct(GAME::Game::sgpDrlgAct)) {
       case 1:
       case 2:
       case 3:

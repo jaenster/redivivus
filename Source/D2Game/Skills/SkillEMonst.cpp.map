@@ -39,8 +39,8 @@
       "namespace": "D2Game::SKILLS::SkillEMonst",
       "calledFunctions": [
         "SKILLEMONST_ApplyReflectedDamage",
-        "STATSEX_GetCurrentStat",
-        "MONSTER_GetMercType",
+        "StatsGetCurrentStat",
+        "GetMercType",
         "memset",
         "D2ApplyPercent",
         "DAMAGE_ApplyDamageToUnit",
@@ -136,8 +136,8 @@
         "SKILLEMONST_SrvStFn59_ImpInferno",
         "GetCurrentSkill",
         "D2GetSkillCalc",
-        "SKILL_SetParam1",
-        "UNIT_GetUnitState",
+        "SetParam1",
+        "StatsGetState",
         "SetState"
       ],
       "usedTypes": [
@@ -220,8 +220,8 @@
         "SetTotalFrames",
         "SetCurrentFrame",
         "SKILLS_SetInfernoFrame",
-        "SKILL_GetParam1",
-        "UNIT_GetUnitState",
+        "GetParam1",
+        "StatsGetState",
         "EVENT_RemoveUnitTimersByType",
         "SetEvent"
       ],
@@ -319,11 +319,11 @@
         "GetTargetEx",
         "DAMAGE_FindCombatEntry",
         "GetOwnerUnit",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_GetMaxLifeFromUnit",
+        "StatsGetCurrentStat",
+        "GetMaxLifeFromUnit",
         "D2GetSkillCalc",
         "D2ApplyPercent",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "DAMAGE_ProcessCombatQueueEntry"
       ],
       "usedTypes": [
@@ -411,7 +411,7 @@
       "namespace": "D2Game::SKILLS::SkillEMonst",
       "calledFunctions": [
         "SKILLEMONST_AttachToHost",
-        "TXT_MonStats_GetBaseId",
+        "MonStatsGetBaseId",
         "SetState",
         "StoreOwner",
         "EVENT_RemoveUnitTimersByType",
@@ -460,7 +460,7 @@
       "namespace": "D2Game::SKILLS::SkillEMonst",
       "calledFunctions": [
         "SKILLEMONST_DetachFromHost",
-        "TXT_MonStats_GetBaseId",
+        "MonStatsGetBaseId",
         "SetState",
         "StoreOwner",
         "GetCurrentLifePercentage",
@@ -520,7 +520,7 @@
         "CheckForModeZeroDeath",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "SKILLEMONST_AttachToHost"
       ],
       "usedTypes": [
@@ -564,7 +564,7 @@
       "calledFunctions": [
         "SKILLEMONST_SrvStFn61_SelfResurrect",
         "SKILLMONST_ResurrectUnit",
-        "PATH_ChangeCollisionType"
+        "ChangeCollisionType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -743,15 +743,15 @@
       "calledFunctions": [
         "SKILLEMONST_TransformMonsterClass",
         "SKILLS_GetSummonMonsterClassId",
-        "MONSTERTBLS_GetUpgradeDataByMonStatsId",
-        "MONSTER_GetMonsterClassByDifficulty",
+        "GetUpgradeDataByMonStatsId",
+        "GetMonsterClassByDifficulty",
         "MONSTER_TransformMonsterClass",
         "AttachCorrectAiFunctionToMonster",
         "MONMODE_InitModeChange",
         "MONSTERAI_ExecuteLifecycleTransition",
         "SetState",
         "AllocStatList",
-        "STATLIST_AttachStatListToUnit",
+        "AttachStatListToUnit",
         "D2AddStatToStatsListEx",
         "InitUmods"
       ],
@@ -803,11 +803,11 @@
         "Skills_SrvDoFunc_131_ConditionalTransformOrBuff",
         "GetTargetEx",
         "CheckForModeZeroDeath",
-        "TXT_MonStats_GetBaseId",
-        "ValidateClassId",
+        "MonStatsGetBaseId",
+        "CheckClassId",
         "D2GetSkillCalc",
-        "UNIT_GetModuloFromSeed",
-        "UNIT_GetUnitState",
+        "UnitGetModuloFromSeed",
+        "StatsGetState",
         "SKILLEMONST_TransformMonsterClass",
         "SKILLEMONST_ApplyAuraBuff"
       ],
@@ -851,7 +851,7 @@
       "namespace": "D2Game::SKILLS::SkillEMonst",
       "calledFunctions": [
         "Skills_SrvDoFunc_132_FireClassUpgradedMissile",
-        "MONSTERTBLS_GetUpgradeDataByMonStatsId",
+        "GetUpgradeDataByMonStatsId",
         "CreatingAMissile"
       ],
       "usedTypes": [
@@ -893,9 +893,9 @@
       "calledFunctions": [
         "SKILLMONST_CanImpregnateTarget",
         "CheckForModeZeroDeath",
-        "TXT_MonStats_GetBaseId",
-        "UNIT_GetUnitState",
-        "STATSEX_GetAlignment"
+        "MonStatsGetBaseId",
+        "StatsGetState",
+        "StatsGetAlignment"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1061,10 +1061,10 @@
         "SKILLEMONST_SrvStFn62_MinionSpawner",
         "GetCurrentSkill",
         "SKILLS_GetSummonMonsterClassId",
-        "SKILL_SetParam1",
-        "SKILL_SetParam2",
-        "SKILL_SetParam3",
-        "SKILL_SetParam4"
+        "SetParam1",
+        "SetParam2",
+        "SetParam3",
+        "SetParam4"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1106,12 +1106,12 @@
       "calledFunctions": [
         "Skills_SrvDoFunc_135_SpawnMinionFromParams",
         "GetCurrentSkill",
-        "SKILL_GetParam1",
-        "SKILL_GetParam2",
-        "SKILL_GetParam3",
-        "SKILL_GetParam4",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "GetParam1",
+        "GetParam2",
+        "GetParam3",
+        "GetParam4",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
         "SpawnMonsterAtRoomPos",
         "StoreOwner",
         "SetOverlay"
@@ -1210,9 +1210,9 @@
       "calledFunctions": [
         "Skills_SrvDoFunc_137_CorpseConsumptionAura",
         "GetTargetEx",
-        "SKILLS_IsCorpseValidForRevive",
+        "IsCorpseValidForRevive",
         "SetState",
-        "ROOM_LinkUnitToUpdateList",
+        "RoomLinkUnitToUpdateList",
         "SKILL_CreateTimedAuraStatList"
       ],
       "usedTypes": [
@@ -1263,7 +1263,7 @@
         "D2GetSkillCalc",
         "memset",
         "CreatingMissile",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "SetSequenceFrame"
       ],
       "usedTypes": [
@@ -1358,9 +1358,9 @@
         "SKILLEMONST_SrvStFn63_CorpseCycler",
         "GetOwnerUnit",
         "GetTargetEx",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "SetState",
-        "ROOM_LinkUnitToUpdateList",
+        "RoomLinkUnitToUpdateList",
         "memset",
         "CreatingMissile",
         "SERVER_SendUnitMessagePacket"
@@ -1406,7 +1406,7 @@
       "calledFunctions": [
         "Skills_SrvDoFunc_147_ReturnToOwner",
         "GetOwnerUnit",
-        "PATH_MoveUnitToUnitPosition"
+        "MoveUnitToUnitPosition"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1447,7 +1447,7 @@
       "calledFunctions": [
         "Unreferenced_005d2b40",
         "GetStatsByState",
-        "STATLIST_RemoveAndRecalc",
+        "RemoveAndRecalc",
         "FreeStatList"
       ],
       "usedTypes": [
@@ -1475,11 +1475,11 @@
         "SKILLEMONST_ProcessBloodMana",
         "GetStatsByState",
         "GetSkillId",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_AddUnitStat",
-        "STATLIST_RemoveAndRecalc",
+        "StatsGetCurrentStat",
+        "AddUnitStat",
+        "RemoveAndRecalc",
         "FreeStatList",
-        "STATLIST_SetUnitStat"
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -1511,12 +1511,12 @@
       "namespace": "D2Game::SKILLS::SkillEMonst",
       "calledFunctions": [
         "Skills_SrvDoFunc_140_BaalTentacle",
-        "MONSTER_GetSpawnParameters",
+        "GetSpawnParameters",
         "GetTargetEx",
         "GetXPos",
         "GetYPos",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
         "SpawnMonsterAtRoomPos",
         "RestartAiThink",
         "StoreOwner"
@@ -1655,12 +1655,12 @@
       "namespace": "D2Game::SKILLS::SkillEMonst",
       "calledFunctions": [
         "SKILLEMONST_FindNearbyCorpse",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPos",
         "GetYPos",
         "memset",
-        "InitializeUnitFindData",
-        "UNITFINDS_FindCullRange",
+        "InitUnitFindData",
+        "UnitFindCullRange",
         "IsCorpseUseable",
         "UNITS_CheckIfCanAttackTarget",
         "FreeUnitFindData"

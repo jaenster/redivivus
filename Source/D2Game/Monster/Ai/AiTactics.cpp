@@ -288,7 +288,7 @@ D2UnitStrc * __fastcall MONSTERAI_TargetCallback_FindNearbyPlayer(::SGAMEDATA * 
 // 1.14d mac: 001a28f5
 D2UnitStrc * __fastcall MONSTERAI_FindNearestUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL * pbIsClose) {
     D2MonsterAiParameterStruct sAiParams;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return nullptr;
     }
@@ -429,9 +429,9 @@ int32_t __fastcall WalkRandomOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
     D2SeedStrc* pSeed = &pUnit->sSeed;
     if (D2_SeedRoll(pSeed) & 1) {
       nOffsetX = nRadius;
-      nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nRadius);
+      nOffsetY = D2Common::Seed::RandomRandomNumberSelector(pSeed, nRadius);
     } else {
-      nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nRadius);
+      nOffsetX = D2Common::Seed::RandomRandomNumberSelector(pSeed, nRadius);
       nOffsetY = nRadius;
     }
 
@@ -485,7 +485,7 @@ void __fastcall SendNpcMessageOrHoverText(::SGAMEDATA * pGame, D2UnitStrc * pNpc
           pNpc->pHoverText = pHover;
         }
 
-        D2Common::Unit::ROOM_LinkUnitToUpdateList(pNpc);
+        D2Common::Unit::RoomLinkUnitToUpdateList(pNpc);
         if (pNpc) {
           pNpc->eUnitFlags |= UNITFLAG_HASTXTMSG;
         }
@@ -652,7 +652,7 @@ D2UnitStrc * __fastcall MONSTERAI_GetTarget_WithWander(::SGAMEDATA * pGame, D2Un
       return nullptr;
     }
 
-    eD2CollisionShapeType nType = D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit);
+    eD2CollisionShapeType nType = D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit);
     int32_t nY;
     eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -673,7 +673,7 @@ D2UnitStrc * __fastcall MONSTERAI_GetTarget_WithWander(::SGAMEDATA * pGame, D2Un
       nX = 0;
     }
 
-    if (D2Common::Collision::CheckCollision_BlockPlayer_Type(D2Common::Units::UNITS_GetRoom(pUnit), nX, nY, nType, 0x40)
+    if (D2Common::Collision::CheckCollisionBlockPlayerType(D2Common::Units::UnitGetRoom(pUnit), nX, nY, nType, 0x40)
         && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(UnitGetClass(pUnit), 2)) {
       WalkRandomOffset(pGame, pUnit, 5);
       return nullptr;
@@ -704,7 +704,7 @@ D2UnitStrc * __fastcall MONSTERAI_GetTarget_Hidden(::SGAMEDATA * pGame, D2UnitSt
       return pFoundTarget;
     }
 
-    eD2CollisionShapeType nUnitWidth = D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit);
+    eD2CollisionShapeType nUnitWidth = D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit);
     eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nY = pUnit->pPath.pStaticPath->nPosY;
@@ -723,7 +723,7 @@ D2UnitStrc * __fastcall MONSTERAI_GetTarget_Hidden(::SGAMEDATA * pGame, D2UnitSt
       nX = 0;
     }
 
-    nY = D2Common::Collision::CheckCollision_BlockPlayer_Type(D2Common::Units::UNITS_GetRoom(pUnit), nX, nY, nUnitWidth, 0x40);
+    nY = D2Common::Collision::CheckCollisionBlockPlayerType(D2Common::Units::UnitGetRoom(pUnit), nX, nY, nUnitWidth, 0x40);
     if (nY) {
       uint32_t bHasWanderFlag;
       bHasWanderFlag = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(GetClassIdInline(pUnit), 2);
@@ -770,7 +770,7 @@ BOOL __fastcall SERVER_UNIT_CastSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, u
 // Initiates a monster walk/run move toward a target unit or explicit (nX,nY) coordinate. Downgrades Run to Walk if the monster is Decrepit. Sets step count, dispatches lifecycle transition. nFlags bit 0: sets AI flag 0x40; bit 1: RNG-based wander-or-plan; bit 2: re-fires AI think timer on fail.
 // 1.14d mac: 001a2d8a
 D2_INLINE int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, eD2MonsterAnimMode nAnimMode, int32_t nX, int32_t nY, uint8_t nSteps, uint16_t nFlags) {
-    if (nAnimMode == eD2MonsterAnimMode_ns::Run && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_decrepify)) {
+    if (nAnimMode == eD2MonsterAnimMode_ns::Run && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_decrepify)) {
       MonsterMode::ResetEngagedCombatAndStats(pUnit);
       nAnimMode = Walk;
     }
@@ -866,7 +866,7 @@ int32_t __fastcall WalkToCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
 int32_t __fastcall MONSTERAI_CommandMoveToCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
     D2ModeChangeStrc sMonsterKill;
     eD2MonsterAnimMode nUnitMode = eD2MonsterAnimMode_ns::Run;
-    eD2States eState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_decrepify);
+    eD2States eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_decrepify);
     if (eState != STATE_none) {
       MonsterMode::ResetEngagedCombatAndStats(pUnit);
       nUnitMode = Walk;
@@ -899,7 +899,7 @@ int32_t __fastcall MONSTERAI_CommandWalkToCoords(::SGAMEDATA * pGame, D2UnitStrc
 int32_t __fastcall MONSTERAI_CommandMoveToCoordsRetry(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
     D2ModeChangeStrc sKillInfo;
     eD2MonsterAnimMode nUnitMode = eD2MonsterAnimMode_ns::Run;
-    eD2States eState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_decrepify);
+    eD2States eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_decrepify);
     if (eState != STATE_none) {
       MonsterMode::ResetEngagedCombatAndStats(pUnit);
       nUnitMode = Walk;
@@ -1099,9 +1099,9 @@ int32_t __fastcall MONSTERAI_CommandWalkRandomOffset(::SGAMEDATA * pGame, D2Unit
     D2SeedStrc* pSeed = &pUnit->sSeed;
     if (D2_SeedRoll(pSeed) & 1) {
       nOffsetX = nRadius;
-      nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nRadius);
+      nOffsetY = D2Common::Seed::RandomRandomNumberSelector(pSeed, nRadius);
     } else {
-      nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nRadius);
+      nOffsetX = D2Common::Seed::RandomRandomNumberSelector(pSeed, nRadius);
       nOffsetY = nRadius;
     }
 
@@ -1132,9 +1132,9 @@ int32_t __fastcall WalkRandomOffsetAroundUnit(::SGAMEDATA * pGame, D2UnitStrc * 
     D2SeedStrc* pSeed = &pUnit->sSeed;
     if (D2_SeedRoll(pSeed) & 1) {
       nOffsetX = nRadius;
-      nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nRadius);
+      nOffsetY = D2Common::Seed::RandomRandomNumberSelector(pSeed, nRadius);
     } else {
-      nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nRadius);
+      nOffsetX = D2Common::Seed::RandomRandomNumberSelector(pSeed, nRadius);
       nOffsetY = nRadius;
     }
 
@@ -1165,9 +1165,9 @@ int32_t __fastcall AI_BloodRaven_MoveRandomNearTarget(::SGAMEDATA * pGame, D2Uni
     D2SeedStrc* pSeed = &pUnit->sSeed;
     if (D2_SeedRoll(pSeed) & 1) {
       nOffsetX = (uint8_t)nRadius;
-      nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, (uint8_t)nRadius);
+      nOffsetY = D2Common::Seed::RandomRandomNumberSelector(pSeed, (uint8_t)nRadius);
     } else {
-      nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, (uint8_t)nRadius);
+      nOffsetX = D2Common::Seed::RandomRandomNumberSelector(pSeed, (uint8_t)nRadius);
       nOffsetY = (uint8_t)nRadius;
     }
 
@@ -1183,7 +1183,7 @@ int32_t __fastcall AI_BloodRaven_MoveRandomNearTarget(::SGAMEDATA * pGame, D2Uni
     nTargetY += nOffsetY;
 
     eD2MonsterAnimMode eMoveMode = eD2MonsterAnimMode_ns::Run;
-    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_decrepify)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_decrepify)) {
       MonsterMode::ResetEngagedCombatAndStats(pUnit);
       eMoveMode = Walk;
     }

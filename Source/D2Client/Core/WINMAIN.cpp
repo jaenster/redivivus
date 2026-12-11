@@ -412,7 +412,7 @@ int32_t __stdcall fAPPMODE_client_ReturnAppMode(HMODULE hModule, D2IniConfigStrc
     }
 
     D2Lang::StrTable::strtable::TablesGetLangAbbreviation((char*)&pIniDataSlot, 0);
-    D2Common::DATATBLS::DataTbls::TXT_InitTxtFiles(D2Win::Src::D2WinArchive::GetMemoryPool(), 0, pIniData->nGAMETYPE == GAMETYPE_OBNET_HOST);
+    D2Common::DATATBLS::DataTbls::InitTxtFiles(D2Win::Src::D2WinArchive::GetMemoryPool(), 0, pIniData->nGAMETYPE == GAMETYPE_OBNET_HOST);
     gdwAppMode = APPMODE_SAVE;
     gbQuitGame = 1;
     do {

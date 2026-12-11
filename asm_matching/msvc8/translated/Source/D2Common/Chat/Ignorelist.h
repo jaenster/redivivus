@@ -21,32 +21,32 @@ struct StormLinkStrc;
 namespace D2Common { namespace Chat { namespace Ignorelist {
 
 // Function declarations
-void __stdcall IGNORELIST_Shutdown();
+void __stdcall Shutdown();
 // @sourcefile .\Chat\Ignorelist.cpp
-void __stdcall MISC_InitIgnorelist();
+void __stdcall InitIgnorelist();
 // Lazy accessor - returns ppIgnoreListVTable, and only when that global is null
 // does it SMemAlloc 0x188 bytes (.\Chat\Ignorelist.cpp line 0x48) and run IGNORELIST_Ctor.
 // Reached from 30 call sites in the chat/whisper/roster paths, all of which want the list.
-// 006114e0 (MISC_InitIgnorelist) is the eager init at line 0x41, which stores the
+// 006114e0 (InitIgnorelist) is the eager init at line 0x41, which stores the
 // allocation into the global and returns nothing.
 // @sourcefile .\Chat\Ignorelist.cpp
-::IgnoreList * __stdcall MISC_GetIgnorelist();
+::IgnoreList * __stdcall GetIgnorelist();
 // Null stub for ignore list initialization - called during client mode init
-void __stdcall IGNORELIST_Initialize();
+void __stdcall Init7();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-void __stdcall IGNORELIST_Initialize_Unref_005fe0e0();
-void __stdcall IGNORELIST_Initialize_Unref_005fe0f0();
-void __stdcall IGNORELIST_Initialize_Unref_005fe110();
-void __stdcall IGNORELIST_Initialize_Unref_005ff390();
-void __stdcall IGNORELIST_Initialize_Unref_00601b50();
-uintptr_t __fastcall Unreferenced_00601b70(struct StormLinkStrc * pLink);
-void __stdcall IGNORELIST_Initialize_Unref_0060ac50();
-void __fastcall IGNORELIST_ExtractPrefix(::IgnoreList * pThis, int, char * szText, char * pszDstBuf, int32_t nBufLen);
-void __fastcall IGNORELIST_ExtractSuffix(::IgnoreList * pThis, int, char * szText, char * nDstBuf, int32_t nBufLen);
-int __fastcall IGNORELIST_ParsePattern(::IgnoreList * pThis, int, char * szText1, char * szText2, int32_t nBufferSize);
-void __stdcall IGNORELIST_Initialize_Unref_0063a800();
-void __stdcall IGNORELIST_Initialize_Unref_0063b9c0();
+void __stdcall Init();
+void __stdcall Init2();
+void __stdcall Init3();
+void __stdcall Init4();
+void __stdcall Init5();
+uintptr_t __fastcall RawNext(struct StormLinkStrc * pLink);
+void __stdcall Init6();
+void __fastcall ExtractPrefix(::IgnoreList * pThis, int, char * szText, char * pszDstBuf, int32_t nBufLen);
+void __fastcall ExtractSuffix(::IgnoreList * pThis, int, char * szText, char * nDstBuf, int32_t nBufLen);
+int __fastcall ParsePattern(::IgnoreList * pThis, int, char * szText1, char * szText2, int32_t nBufferSize);
+void __stdcall Init8();
+void __stdcall Init9();
 #endif // D2_MODULE_D2Common
 
 }}} // namespace D2Common::Chat::Ignorelist

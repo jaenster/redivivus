@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Drlg/RoomTile.cpp",
   "functions": [
     {
-      "name": "DRLGANIM_PropagateAnimationData",
+      "name": "PropagateAnimationData",
       "address": "0066d750",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::Drlg",
       "calledFunctions": [
-        "DRLGANIM_PropagateAnimationData"
+        "PropagateAnimationData"
       ],
       "usedTypes": [
         "D2DrlgTileGridStrc",
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "name": "DRLG_FindHTile",
+      "name": "FindHTile",
       "address": "0066d820",
       "lines": [
         {
@@ -44,7 +44,7 @@
       ],
       "namespace": "D2Common::Drlg",
       "calledFunctions": [
-        "DRLG_FindHTile",
+        "FindHTile",
         "TileProjectFindTilesInAllProjects",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -75,7 +75,7 @@
       ]
     },
     {
-      "name": "CreatesPresets",
+      "name": "sCreatesPresets",
       "address": "0066d9e0",
       "lines": [
         {
@@ -85,11 +85,11 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "CreatesPresets",
-        "DRLGPRESET_FindPresetTypeIndex",
+        "sCreatesPresets",
+        "FindPresetTypeIndex",
         "CoordsRoomToWorld",
         "CheckMonStatId",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "AllocPresetUnit"
       ],
       "usedTypes": [
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_SetWallTileFlags",
+      "name": "sSetWallTileFlags",
       "address": "0066db20",
       "lines": [
         {
@@ -138,8 +138,8 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_SetWallTileFlags",
-        "CreatesPresets",
+        "sSetWallTileFlags",
+        "sCreatesPresets",
         "TileProjectGetTileCount"
       ],
       "usedTypes": [
@@ -200,7 +200,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_WorldToTileScreenPos",
+      "name": "sWorldToTileScreenPos",
       "address": "0066dc10",
       "lines": [
         {
@@ -210,7 +210,7 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_WorldToTileScreenPos",
+        "sWorldToTileScreenPos",
         "CoordsMiniMapToScreen"
       ],
       "usedTypes": [
@@ -237,7 +237,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_CreateWallTileData",
+      "name": "CreateWallTileData",
       "address": "0066dc50",
       "lines": [
         {
@@ -247,10 +247,10 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_CreateWallTileData",
+        "CreateWallTileData",
         "CoordsMiniMapToScreen",
-        "DRLGROOMTILE_SetWallTileFlags",
-        "DRLG_FindHTile",
+        "sSetWallTileFlags",
+        "FindHTile",
         "TileProjectGetTileCount"
       ],
       "usedTypes": [
@@ -294,7 +294,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_FillTileData",
+      "name": "FillTileData",
       "address": "0066dde0",
       "lines": [
         {
@@ -304,7 +304,7 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_FillTileData",
+        "FillTileData",
         "CoordsMiniMapToScreen",
         "TileProjectGetTileCount"
       ],
@@ -343,7 +343,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_CreateFloorTileData",
+      "name": "CreateFloorTileData",
       "address": "0066def0",
       "lines": [
         {
@@ -353,8 +353,8 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_CreateFloorTileData",
-        "DRLGROOMTILE_FillTileData"
+        "CreateFloorTileData",
+        "FillTileData"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
@@ -393,7 +393,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_CreateShadowTileData",
+      "name": "CreateShadowTileData",
       "address": "0066df40",
       "lines": [
         {
@@ -403,7 +403,7 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_CreateShadowTileData",
+        "CreateShadowTileData",
         "CoordsMiniMapToScreen",
         "TileProjectGetTileCount"
       ],
@@ -444,7 +444,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_CreateShadowTileFromGrid",
+      "name": "CreateShadowTileFromGrid",
       "address": "0066e060",
       "lines": [
         {
@@ -454,9 +454,9 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_CreateShadowTileFromGrid",
-        "DRLG_FindHTile",
-        "DRLGROOMTILE_CreateShadowTileData"
+        "CreateShadowTileFromGrid",
+        "FindHTile",
+        "CreateShadowTileData"
       ],
       "usedTypes": [
         "D2RoomExStrc",
@@ -484,7 +484,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_CompactTileDataArray",
+      "name": "CompactTileDataArray",
       "address": "0066e090",
       "lines": [
         {
@@ -494,7 +494,7 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_CompactTileDataArray",
+        "CompactTileDataArray",
         "ReAllocServerMemory",
         "FreeServerMemory"
       ],
@@ -513,7 +513,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_GetWarpDirectionByte",
+      "name": "GetWarpDirectionByte",
       "address": "0066e140",
       "lines": [
         {
@@ -523,7 +523,7 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_GetWarpDirectionByte"
+        "GetWarpDirectionByte"
       ],
       "dh": "daa047a0",
       "paramStorage": [
@@ -534,7 +534,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_SetWarpTileDirection",
+      "name": "sSetWarpTileDirection",
       "address": "0066e160",
       "lines": [
         {
@@ -544,8 +544,8 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_SetWarpTileDirection",
-        "TXT_LvlWarp_Setup",
+        "sSetWarpTileDirection",
+        "LvlWarpInit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -569,7 +569,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_CreateExitWarp",
+      "name": "sCreateExitWarp",
       "address": "0066e1c0",
       "lines": [
         {
@@ -579,8 +579,8 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_CreateExitWarp",
-        "DRLGLEVEL_GetWarpsIdIfExistsAndSetup",
+        "sCreateExitWarp",
+        "GetWarpsIdIfExistsAndInit",
         "CoordsRoomToWorld",
         "AllocPresetUnit"
       ],
@@ -615,7 +615,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_SetupWarpTile",
+      "name": "sInitWarpTile",
       "address": "0066e260",
       "lines": [
         {
@@ -625,15 +625,15 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_SetupWarpTile",
-        "DRLGWARP_GetWarpDestinationFromArray",
+        "sInitWarpTile",
+        "GetWarpDestinationFromArray",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOMTILE_CreateExitWarp",
-        "DRLGROOMTILE_SetWarpTileDirection",
-        "DRLG_FindHTile",
-        "DRLGROOMTILE_CreateWallTileData"
+        "sCreateExitWarp",
+        "sSetWarpTileDirection",
+        "FindHTile",
+        "CreateWallTileData"
       ],
       "usedTypes": [
         "D2DrlgRoomExRoomTileNodeStrc",
@@ -662,7 +662,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_InitWarpCacheTiles",
+      "name": "sInitWarpCacheTiles",
       "address": "0066e360",
       "lines": [
         {
@@ -672,11 +672,11 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_InitWarpCacheTiles",
-        "DRLGWARP_GetWarpDestinationFromArray",
-        "DRLGROOMTILE_SetWarpTileDirection",
-        "DRLG_FindHTile",
-        "DRLGROOMTILE_FillTileData",
+        "sInitWarpCacheTiles",
+        "GetWarpDestinationFromArray",
+        "sSetWarpTileDirection",
+        "FindHTile",
+        "FillTileData",
         "GetIndex",
         "GetSubIndex"
       ],
@@ -714,7 +714,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_FindTileAtPosition",
+      "name": "sFindTileAtPosition",
       "address": "0066e4c0",
       "lines": [
         {
@@ -724,8 +724,8 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_FindTileAtPosition",
-        "DRLGCOORDS_IsPointInside"
+        "sFindTileAtPosition",
+        "IsPointInside"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
@@ -759,7 +759,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_FindTileInNearRooms",
+      "name": "sFindTileInNearRooms",
       "address": "0066e580",
       "lines": [
         {
@@ -769,8 +769,8 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_FindTileInNearRooms",
-        "DRLGROOMTILE_FindTileAtPosition"
+        "sFindTileInNearRooms",
+        "sFindTileAtPosition"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
@@ -807,7 +807,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_AllocTileLink",
+      "name": "sAllocTileLink",
       "address": "0066e5e0",
       "lines": [
         {
@@ -817,7 +817,7 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_AllocTileLink",
+        "sAllocTileLink",
         "AllocServerMemory"
       ],
       "usedTypes": [
@@ -842,7 +842,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_AddTileData",
+      "name": "sAddTileData",
       "address": "0066e620",
       "lines": [
         {
@@ -852,14 +852,14 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_AddTileData",
+        "sAddTileData",
         "AreXYInsideCoordinates",
         "AllocServerMemory",
-        "DRLG_FindHTile",
-        "DRLGROOMTILE_CreateFloorTileData",
-        "DRLGROOMTILE_CreateShadowTileData",
-        "DRLGROOMTILE_CreateWallTileData",
-        "DRLGROOMTILE_SetupWarpTile"
+        "FindHTile",
+        "CreateFloorTileData",
+        "CreateShadowTileData",
+        "CreateWallTileData",
+        "sInitWarpTile"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
@@ -899,7 +899,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_UpdateTileType",
+      "name": "sUpdateTileType",
       "address": "0066e740",
       "lines": [
         {
@@ -909,12 +909,12 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_UpdateTileType",
-        "DRLGROOMTILE_SetWallTileFlags",
-        "TileLibrary_UpdateCollision",
+        "sUpdateTileType",
+        "sSetWallTileFlags",
+        "TileLibraryUpdateCollision",
         "AllocServerMemory",
-        "DRLG_FindHTile",
-        "DRLGROOMTILE_CreateWallTileData",
+        "FindHTile",
+        "CreateWallTileData",
         "GetIndex",
         "GetSubIndex"
       ],
@@ -964,7 +964,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_UpdateOrAddTile",
+      "name": "sUpdateOrAddTile",
       "address": "0066e940",
       "lines": [
         {
@@ -974,10 +974,10 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_UpdateOrAddTile",
-        "DRLGROOMTILE_FindTileInNearRooms",
-        "DRLGROOMTILE_UpdateTileType",
-        "DRLGROOMTILE_AddTileData"
+        "sUpdateOrAddTile",
+        "sFindTileInNearRooms",
+        "sUpdateTileType",
+        "sAddTileData"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
@@ -1015,7 +1015,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_ProcessTile",
+      "name": "sProcessTile",
       "address": "0066e9b0",
       "lines": [
         {
@@ -1025,17 +1025,17 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_ProcessTile",
-        "CreatesPresets",
-        "DRLGROOMTILE_CreateExitWarp",
-        "DRLGROOMTILE_InitWarpCacheTiles",
-        "DRLGROOMTILE_UpdateOrAddTile",
+        "sProcessTile",
+        "sCreatesPresets",
+        "sCreateExitWarp",
+        "sInitWarpCacheTiles",
+        "sUpdateOrAddTile",
         "AreXYInsideCoordinates",
-        "DRLG_FindHTile",
-        "DRLGROOMTILE_FillTileData",
-        "DRLGROOMTILE_CreateWallTileData",
-        "DRLGROOMTILE_SetupWarpTile",
-        "DRLGROOMTILE_CreateShadowTileData"
+        "FindHTile",
+        "FillTileData",
+        "CreateWallTileData",
+        "sInitWarpTile",
+        "CreateShadowTileData"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
@@ -1093,7 +1093,7 @@
       "calledFunctions": [
         "InitRoomTiles",
         "GetGridFlags",
-        "DRLGROOMTILE_ProcessTile"
+        "sProcessTile"
       ],
       "usedTypes": [
         "D2DrlgGridStrc",
@@ -1131,7 +1131,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_CountTilesFromGrid",
+      "name": "CountTilesFromGrid",
       "address": "0066ece0",
       "lines": [
         {
@@ -1141,7 +1141,7 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_CountTilesFromGrid",
+        "CountTilesFromGrid",
         "GetOffset",
         "AreXYInsideCoordinates"
       ],
@@ -1177,7 +1177,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_CountWallTilesFromGrid",
+      "name": "CountWallTilesFromGrid",
       "address": "0066edb0",
       "lines": [
         {
@@ -1187,7 +1187,7 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_CountWallTilesFromGrid",
+        "CountWallTilesFromGrid",
         "GetGridFlags"
       ],
       "usedTypes": [
@@ -1231,9 +1231,9 @@
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
         "InitGridCells",
-        "InitSeed_Param_666",
-        "DRLGROOMEX_AllocAndInitRoomGrids",
-        "DRLGPRESET_InitGridsFromDS1File"
+        "InitSeedParam666",
+        "AllocAndInitRoomGrids",
+        "InitGridsFromDS1File"
       ],
       "usedTypes": [
         "D2RoomExStrc"
@@ -1258,8 +1258,8 @@
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
         "InitializorForDrlgType",
-        "DRLGROOMEX_InitializeOutdoorRoom",
-        "DRLGROOMEX_InitializePresetRoom"
+        "InitOutdoorRoom",
+        "InitPresetRoom"
       ],
       "usedTypes": [
         "D2RoomExStrc"
@@ -1273,7 +1273,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_AllocRoomTileGrid",
+      "name": "AllocRoomTileGrid",
       "address": "0066eea0",
       "lines": [
         {
@@ -1283,7 +1283,7 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_AllocRoomTileGrid",
+        "AllocRoomTileGrid",
         "AllocServerMemory",
         "memset"
       ],
@@ -1300,7 +1300,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_AllocTileDataArrays",
+      "name": "AllocTileDataArrays",
       "address": "0066eee0",
       "lines": [
         {
@@ -1310,7 +1310,7 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_AllocTileDataArrays",
+        "AllocTileDataArrays",
         "AllocServerMemory",
         "memset"
       ],
@@ -1329,7 +1329,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_GrowTileDataArray",
+      "name": "GrowTileDataArray",
       "address": "0066efb0",
       "lines": [
         {
@@ -1339,7 +1339,7 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_GrowTileDataArray",
+        "GrowTileDataArray",
         "ReAllocServerMemory"
       ],
       "usedTypes": [
@@ -1364,7 +1364,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0066f030",
+      "name": "GetRoomShadowCount",
       "address": "0066f030",
       "lines": [
         {
@@ -1374,7 +1374,7 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "Unreferenced_0066f030",
+        "GetRoomShadowCount",
         "GetRoomExFromRoom"
       ],
       "usedTypes": [
@@ -1389,7 +1389,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_FreeTileArrays",
+      "name": "sFreeTileArrays",
       "address": "0066f050",
       "lines": [
         {
@@ -1399,7 +1399,7 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_FreeTileArrays",
+        "sFreeTileArrays",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -1421,7 +1421,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_FreeRoomTilesAll",
+      "name": "FreeRoomTilesAll",
       "address": "0066f0b0",
       "lines": [
         {
@@ -1431,8 +1431,8 @@
       ],
       "namespace": "D2Common::Drlg::RoomTile",
       "calledFunctions": [
-        "DRLGROOMTILE_FreeRoomTilesAll",
-        "DRLGROOMTILE_FreeTileArrays",
+        "FreeRoomTilesAll",
+        "sFreeTileArrays",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -1462,11 +1462,11 @@
       "namespace": "D2Common::Drlg",
       "calledFunctions": [
         "FreeRoomEx",
-        "DRLGROOM_RemoveRoomFromAct",
+        "DrlgRoomRemoveRoomFromAct",
         "FreeDrlgCoordList",
-        "DRLGROOMTILE_FreeRoomTilesAll",
-        "DRLGOUTROOM_FreeOutRoomEx",
-        "DRLGPRESET_FreePresetRoomGridsFromRoomEx"
+        "FreeRoomTilesAll",
+        "FreeOutRoomEx",
+        "FreePresetRoomGridsFromRoomEx"
       ],
       "usedTypes": [
         "D2DrlgRoomExRoomTileNodeStrc",
@@ -1486,7 +1486,7 @@
       ]
     },
     {
-      "name": "DRLGROOMEX_InitTileData",
+      "name": "InitTileData",
       "address": "0066f240",
       "lines": [
         {
@@ -1496,8 +1496,8 @@
       ],
       "namespace": "D2Common::Drlg",
       "calledFunctions": [
-        "DRLGROOMEX_InitTileData",
-        "TXT_LvlTypes_GetLine",
+        "InitTileData",
+        "LvlTypesGetLine",
         "TileProjectAllocSlot",
         "memset",
         "__security_check_cookie"
@@ -1516,7 +1516,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_GetSecondaryFloorGridFlags",
+      "name": "sGetSecondaryFloorGridFlags",
       "address": "0066f350",
       "lines": [
         {
@@ -1526,7 +1526,7 @@
       ],
       "namespace": "D2Common::Drlg",
       "calledFunctions": [
-        "DRLGOUTDOOR_GetSecondaryFloorGridFlags",
+        "sGetSecondaryFloorGridFlags",
         "GetGridFlags"
       ],
       "usedTypes": [
@@ -1549,7 +1549,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_CopyPresetUnitsFromSubTxt",
+      "name": "sCopyPresetUnitsFromSubTxt",
       "address": "0066fa10",
       "lines": [
         {
@@ -1559,7 +1559,7 @@
       ],
       "namespace": "D2Common::Drlg",
       "calledFunctions": [
-        "DRLGOUTDOOR_CopyPresetUnitsFromSubTxt",
+        "sCopyPresetUnitsFromSubTxt",
         "CoordsRoomToWorld",
         "AllocPresetUnit"
       ],
@@ -1599,7 +1599,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_ApplyLvlSubTileData",
+      "name": "ApplyLvlSubTileData",
       "address": "0066fad0",
       "lines": [
         {
@@ -1609,12 +1609,12 @@
       ],
       "namespace": "D2Common::Drlg",
       "calledFunctions": [
-        "DRLGOUTDOOR_ApplyLvlSubTileData",
+        "ApplyLvlSubTileData",
         "GetGridFlags",
-        "DRLGROOMTILE_GrowTileDataArray",
+        "GrowTileDataArray",
         "AlterGridFlag",
-        "DRLGROOMTILE_CreateShadowTileFromGrid",
-        "DRLGOUTDOOR_CopyPresetUnitsFromSubTxt"
+        "CreateShadowTileFromGrid",
+        "sCopyPresetUnitsFromSubTxt"
       ],
       "usedTypes": [
         "D2DrlgGridStrc",
@@ -1659,7 +1659,7 @@
       ]
     },
     {
-      "name": "DRLGOUTDOOR_MatchSubTileTypes",
+      "name": "sMatchSubTileTypes",
       "address": "0066fe00",
       "lines": [
         {
@@ -1669,7 +1669,7 @@
       ],
       "namespace": "D2Common::Drlg",
       "calledFunctions": [
-        "DRLGOUTDOOR_MatchSubTileTypes",
+        "sMatchSubTileTypes",
         "GetGridFlags"
       ],
       "usedTypes": [
@@ -1714,9 +1714,9 @@
       "namespace": "D2Common::Drlg",
       "calledFunctions": [
         "CheckAll",
-        "DRLGOUTDOOR_CheckSubTileOverlap",
-        "DRLGOUTDOOR_ApplyLvlSubTileData",
-        "DRLGOUTDOOR_MatchSubTileTypes"
+        "CheckSubTileOverlap",
+        "ApplyLvlSubTileData",
+        "sMatchSubTileTypes"
       ],
       "usedTypes": [
         "D2DrlgFileStrc",
@@ -1751,8 +1751,8 @@
       "namespace": "D2Common::Drlg",
       "calledFunctions": [
         "DoNotCheckAll",
-        "DRLGOUTDOOR_CheckSubTileOverlap",
-        "DRLGOUTDOOR_ApplyLvlSubTileData"
+        "CheckSubTileOverlap",
+        "ApplyLvlSubTileData"
       ],
       "usedTypes": [
         "D2DrlgFileStrc",

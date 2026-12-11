@@ -1,6 +1,6 @@
 # The 50 functions of the first run. VC8 MATCH controls first, then non-MATCH.
 # One 1.14d address per line; the rest of the line is a note.
-00472210 MATCH  D2Client::Seed::RNG_GetRandomInRange
+00472210 MATCH  D2Client::Seed::RngGetRandomInRange
 00472240 MATCH  D2Client::RNG_GetRandomInRangeWithMin
 004bc500 MATCH  D2Client::SEED_RollRange
 00425730 MATCH  SHA1Round1
@@ -14,8 +14,8 @@
 00526800 MATCH  UNISYS::strlen
 00526f20 MATCH  UNISYS::win2Unicode
 00642240 MATCH  Drlg::GetDirectionFromCoordinates
-00643400 MATCH  Drlg::Transform::DRLG_OrthToIsoCoordsDiv32
-0061db70 MATCH  LvlTbls::TXT_Levels_GetLine
+00643400 MATCH  Drlg::Transform::OrthToIsoCoordsDiv32
+0061db70 MATCH  LvlTbls::LevelsGetLine
 00410b50 other  BitBuffer::UnsetBitAtOffset
 00410b70 other  BitBuffer::XorBitAtOffset
 00410c40 other  BitBuffer::OrBuffers
@@ -29,8 +29,8 @@
 0041e9e0 other  Storm::BitBufferReadBits
 004210a0 other  SBig::TSGrowableArray_Ui_CalcChunkSize
 00426160 other  SEVT::NextPowerOf2
-0045c390 other  Archive::UNIT_GetModuloFromSeed
-0045c3e0 other  Archive::RANDOM_RandomNumberSelector
+0045c390 other  Archive::UnitGetModuloFromSeed
+0045c3e0 other  Archive::RandomRandomNumberSelector
 00472280 other  Seed::RollBetweenMinAndMax
 00474080 other  Weather::WEATHER_ApproximateDistance
 00475aa0 other  View::DRAW_CoordIsInCoord
@@ -46,7 +46,7 @@
 005a0ce0 other  Umod::MONUMOD_RollNameSeed
 00611830 other  DataTbls::TXT_Experience_GetLine
 00619da0 other  Dungeon::FindRoomBySubtileCoordinates
-0061dca0 other  LvlTbls::TXT_Levels_GetMonLvlForDifficulty
-00643340 other  Drlg::Transform::DRLG_OrthToIsoCoordsDiv160
+0061dca0 other  LvlTbls::LevelsGetMonLvlForDifficulty
+00643340 other  Drlg::Transform::OrthToIsoCoordsDiv160
 006c75b0 other  SSTR::Utf8DecodeNextChar
 006c76c0 other  SSTR::SUniSPutUTF8

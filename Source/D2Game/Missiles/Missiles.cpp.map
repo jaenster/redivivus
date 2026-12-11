@@ -154,11 +154,11 @@
       "calledFunctions": [
         "CalculatePierce",
         "GetMissleById",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "SERVER_GetUnitStat",
-        "InitSeed_Param_666",
-        "STATLIST_SetUnitStat"
+        "StatsGetCurrentStat",
+        "UnitGetStatValueUnchecked",
+        "GetUnitStat",
+        "InitSeedParam666",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -193,11 +193,11 @@
         "GetMissleById",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "UNIT_GetUnitState",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
+        "StatsGetState",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "CreateUnit",
         "SetTotalFrames",
         "SetCurrentFrame",
@@ -205,9 +205,9 @@
         "SetVelocities",
         "SetSP1",
         "SetTarget",
-        "PATH_ChangeCollisionType",
-        "PATH_SetMoveTestCollisionMask",
-        "PATH_CalculatePath",
+        "ChangeCollisionType",
+        "SetMoveTestCollisionMask",
+        "CalcPath",
         "SetOwner",
         "SetAcceleration",
         "SetMaxVelocity",
@@ -218,7 +218,7 @@
         "MISSILES_EvalDamageAndSetStats",
         "StoreOwner",
         "CalculatePierce",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "GetFlags",
         "SetFlags",
         "MONSTER_DispatchUModMissile"
@@ -268,7 +268,7 @@
         "GetYSP1",
         "GetCurrentFrame",
         "GetLevel",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "NET_D2GS_SERVER_Send_0x73_MissileData"
       ],
       "usedTypes": [

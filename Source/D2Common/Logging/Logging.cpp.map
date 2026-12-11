@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Logging/Logging.cpp",
   "functions": [
     {
-      "name": "D2COMMON_Set_gpItemTypeTableContext",
+      "name": "SetGpItemTypeTableContext",
       "address": "00624700",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::Logging::Logging",
       "calledFunctions": [
-        "D2COMMON_Set_gpItemTypeTableContext"
+        "SetGpItemTypeTableContext"
       ],
       "dh": "e0b4be4c",
       "paramStorage": [
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "name": "MISC_SafeStrncpy",
+      "name": "SafeStrncpy",
       "address": "00624740",
       "lines": [
         {
@@ -75,7 +75,7 @@
       ],
       "namespace": "D2Common::Logging::Logging",
       "calledFunctions": [
-        "MISC_SafeStrncpy",
+        "SafeStrncpy",
         "SStrPrintf"
       ],
       "usedTypes": [
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "name": "LOGGING_FilePrintf",
+      "name": "FilePrintf",
       "address": "006248b0",
       "lines": [
         {
@@ -168,7 +168,7 @@
       ],
       "namespace": "D2Common::Logging::Logging",
       "calledFunctions": [
-        "LOGGING_FilePrintf",
+        "FilePrintf",
         "StoreLogging"
       ],
       "usedTypes": [
@@ -178,7 +178,7 @@
       "dh": "7a50df2c"
     },
     {
-      "name": "LOGGING_LogLine",
+      "name": "LogLine",
       "address": "006248e0",
       "lines": [
         {
@@ -188,7 +188,7 @@
       ],
       "namespace": "D2Common::Logging::Logging",
       "calledFunctions": [
-        "LOGGING_LogLine",
+        "LogLine",
         "StoreLogging"
       ],
       "usedTypes": [
@@ -220,7 +220,7 @@
       "dh": "6b846a15"
     },
     {
-      "name": "LOGGING_OpenLogFile",
+      "name": "OpenLogFile",
       "address": "00624ac0",
       "lines": [
         {
@@ -230,9 +230,9 @@
       ],
       "namespace": "D2Common::Logging::Logging",
       "calledFunctions": [
-        "LOGGING_OpenLogFile",
+        "OpenLogFile",
         "fopen",
-        "LOGGING_LogLine"
+        "LogLine"
       ],
       "usedTypes": [
         "int32_t"

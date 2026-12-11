@@ -31,13 +31,13 @@ static D2_FORCEINLINE int32_t ITEMMODS_RollPropertyValueInline(D2UnitStrc * pIte
     }
 
     int32_t nRange;
-    if (Items::ITEM_GetItemData_wItemVersion(pItem) < 1) {
+    if (Items::GetItemDataItemVersion(pItem) < 1) {
       nRange = nMax - nMin;
     } else {
       nRange = nMax - nMin + 1;
     }
 
-    return nMin + Seed::RANDOM_RandomNumberSelector(Items::GetItemSeed(pItem), nRange);
+    return nMin + Seed::RandomRandomNumberSelector(Items::GetItemSeed(pItem), nRange);
 }
 
 } // namespace D2Common::ITEMS::ItemMods

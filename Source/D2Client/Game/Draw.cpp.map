@@ -40,11 +40,11 @@
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
         "dInitWallDraw",
-        "DRLGENV_GetLightColorFromAct",
-        "DRLGENV_GetIntensityFromAct",
+        "DrlgEnvGetLightColorFromAct",
+        "DrlgEnvGetIntensityFromAct",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
-        "GetRGB_IntensityFromRoom"
+        "UnitGetRoom",
+        "GetRGBIntensityFromRoom"
       ],
       "usedTypes": [
         "D2ColorInfo",

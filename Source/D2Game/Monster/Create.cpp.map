@@ -112,7 +112,7 @@
       "calledFunctions": [
         "MONSTER_EquipFromClassTable",
         "GetGamePointer",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
         "MONSTER_CreateAndEquipItem"
       ],
@@ -212,7 +212,7 @@
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
         "SpawnMonsterAtUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPos",
         "GetYPos",
         "CreateMonster"
@@ -266,7 +266,7 @@
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
         "SpawnMonsterBase",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetLevelIdFromPopulatedRoom",
         "GetMonsterBaseId",
         "SpawnMonsterAtUnit"
@@ -375,7 +375,7 @@
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
         "SpawnMinions_ByPattern",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPos",
         "GetYPos",
         "CreateMonster",
@@ -437,12 +437,12 @@
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
         "FindDiagonalNonCollisionCoords",
-        "DRLGROOM_GetFloorTilesFromRoom",
-        "RANDOM_RandomNumberSelector",
-        "DRLGROOM_GetRoomCoordinates",
+        "DrlgRoomGetFloorTilesFromRoom",
+        "RandomRandomNumberSelector",
+        "DrlgRoomGetRoomCoordinates",
         "TileProjectGetTileCount",
-        "CheckCollision_BlockPlayerMissile",
-        "CheckCollision_BlockAll_Width"
+        "CheckCollisionBlockPlayerMissile",
+        "CheckCollisionBlockAllWidth"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -481,7 +481,7 @@
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
         "MONSTER_SpawnMinionGroup",
-        "MONSTERTBLS_GetUpgradeDataByMonStatsId",
+        "GetUpgradeDataByMonStatsId",
         "TXT_MonStats_GetBaseId_NoChecks",
         "AssignMinionOwner",
         "SEED_RollRangeInclusive",
@@ -524,16 +524,16 @@
       "calledFunctions": [
         "CreateMonster",
         "CoordsRoomToWorld",
-        "DRLGROOM_GetRoomCoordinates",
+        "DrlgRoomGetRoomCoordinates",
         "FindDiagonalNonCollisionCoords",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "RANDOM_RandomNumberSelector",
+        "DungeonFindRoomGame",
+        "RandomRandomNumberSelector",
         "GetGridIndex",
         "MONSTERAI_CanSpawnMonsterAt",
-        "CheckCollision_BlockAll_Width",
+        "CheckCollisionBlockAllWidth",
         "CreateUnit",
         "IncreaseMonsterSpawnCount",
-        "DRLGROOM_GetCoordListFromSubtilePos",
+        "DrlgRoomGetCoordListFromSubtilePos",
         "MONSTER_SetSpawnCoordList",
         "SetAlignment",
         "MONSTER_ApplySpecialUmods",
@@ -636,7 +636,7 @@
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
         "SpawnMonsterAtCoordList",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPos",
         "GetYPos",
         "CreateMonster"
@@ -942,7 +942,7 @@
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
         "SpawnMinions_AtXY",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "CreateMonster",
         "AssignMinionOwner",
         "AddMinionToList"
@@ -1135,12 +1135,12 @@
       "namespace": "D2Game::Monster::Monster::Create",
       "calledFunctions": [
         "SpawnRandomMonster",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_Levels_GetLine",
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "CreateMonster"
       ],
       "usedTypes": [

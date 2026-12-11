@@ -336,9 +336,9 @@ static void __stdcall QUEST_DispatchBroadcast(bool bFlag1, uint8_t bFlag2, D2Que
     D2QuestDataStrc* pQuestData = pQuestControl->pQuestData;
     if (bFlag2 == '\x01') {
       D2RoomStrc* pPlayerRoom;
-      pPlayerRoom = D2Common::Units::UNITS_GetRoom(pQuestArg->pPlayer);
+      pPlayerRoom = D2Common::Units::UnitGetRoom(pQuestArg->pPlayer);
       if (pPlayerRoom) {
-        eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pPlayerRoom);
+        eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pPlayerRoom);
         ePlayerAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
       }
     }
@@ -466,10 +466,10 @@ void __fastcall QUEST_OnPlayerDisconnect(::SGAMEDATA * pGame, D2UnitStrc * pPlay
     questArg2.pGame = pGame;
     questArg2.nEvent = 9;
     D2UnitStrc* pNextItem;
-    for (D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory); pItem; pItem = pNextItem) {
-      pNextItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pItem);
+    for (D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory); pItem; pItem = pNextItem) {
+      pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pItem);
       D2UnitStrc* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
-      D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(GetClassIdInline(pCarriedItem));
+      D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassIdInline(pCarriedItem));
       if (pItemTxt && pItemTxt->bQuest) {
         D2QuestDataStrc* pMatchedQuestData = GetQuestDataInline(pGame, (eD2QuestsInternal)(pItemTxt->bQuest - 1));
         questArg2.pTarget = pCarriedItem;
@@ -681,7 +681,7 @@ static void __stdcall QUEST_RemoveItemFromInventory(D2InventoryStrc * pInventory
     int32_t dwXPos;
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x534);
     eD2ItemFlag eItemFlags = ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD);
-    D2Common::ITEMS::Items::ITEM_SetServerSideFlag((uint32_t*)&eItemFlags, 0x20, 1);
+    D2Common::ITEMS::Items::SetServerSideFlag((uint32_t*)&eItemFlags, 0x20, 1);
     if (!pItem) {
       eItemMode = Container;
     } else {
@@ -691,21 +691,21 @@ static void __stdcall QUEST_RemoveItemFromInventory(D2InventoryStrc * pInventory
     switch (eItemMode) {
       case Container:
         {
-          D2Common::ITEMS::Items::ITEM_SetItemData_ePreviousPage(pItem, D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem));
+          D2Common::ITEMS::Items::SetItemDataPreviousPage(pItem, D2Common::ITEMS::Items::GetContainingInventoryPage(pItem));
           GAME::SCmd::Send0x9DRemoveItemFromContainer(pClient, pUnit, pItem, eItemFlags);
           ITEMS::ItemMode::ITEMMODE_DeleteItemFromInventory(pGame, pUnit, pItem, 0);
           break;
         }
       case Equipment:
         {
-          dwXPos = D2Common::INVENTORY::Inventory::INVENTORY_GetItemXPosition(pInventory, pItem);
+          dwXPos = D2Common::INVENTORY::Inventory::GetItemXPosition(pInventory, pItem);
           ITEMS::ItemMode::ITEMMODE_TakeItemFromBodyLoc(pGame, pUnit, (eD2BodyLoc)dwXPos, 1, (uint32_t*)&pInventory);
           return;
         }
       case Cursor:
         {
           ITEMS::ItemMode::ITEMMODE_RemoveItemIfOnCursor(pGame, pUnit, pItem);
-          D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, nullptr);
+          D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, nullptr);
           return;
         }
     }
@@ -730,12 +730,12 @@ void __fastcall QUEST_SendQuestUpdateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * 
     }
 
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x57e);
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevel && pQuestData->nAct == D2Common::Drlg::GetActNoFromLevelNumber(eLevel)) {
       D2GSPacketSrv0x5D sPacket;
       memset(&sPacket, 0, sizeof(sPacket));
@@ -1035,7 +1035,7 @@ void __fastcall QUEST_HandleClientQuestMessage(::SGAMEDATA * pGame, D2UnitStrc *
     }
 
     int t2_c0 = UnitGetClass(pItemUnit);
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(t2_c0);
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(t2_c0);
     if (!pItemTxt) {
       return;
     }
@@ -1151,7 +1151,7 @@ void __fastcall QUESTS_DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pOb
     eAct eActNo;
     D2QuestDataStrc* pQuestData;
     int nObjectClassId = !pObject ? -1 : UnitGetClass(pObject);
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pObject);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pObject);
     switch (nObjectClassId) {
       case 0x1a:
         A1Q4::MakeTownPortalFromScroolTree(pGame, pObject);
@@ -1173,7 +1173,7 @@ void __fastcall QUESTS_DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pOb
           if (pObject && pObject->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral) {
             D2Common::Units::ChangeAnimMode(pObject, 2);
           }
-          eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+          eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
           switch (eLevelId) {
             case LEVEL_SpiderForest:
               Monster::Create::SpawnMonsterAtUnit(pGame, pObject, 0x12d, eD2MonsterAnimMode_ns::Neutral, -1, 0);
@@ -1185,7 +1185,7 @@ void __fastcall QUESTS_DispatchObjectEvent(::SGAMEDATA * pGame, D2UnitStrc * pOb
         }
         return;
       case 0xbd:
-        eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+        eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
         if (eActNo == ACT_I) {
           if (pGame->pQuestControl) {
@@ -1326,7 +1326,7 @@ void __fastcall Objects_InitFn23_LamEsenTome(D2ObjectInitFnArg * pInitArg) {
 
 // 1.14d mac: 0021582d
 void __fastcall QUEST_CheckGoldenBirdDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    if (D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit))) != ACT_III) {
+    if (D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit))) != ACT_III) {
       return;
     }
 
@@ -1349,8 +1349,8 @@ void __fastcall QUEST_OnGoldenBirdCouncilKilled(::SGAMEDATA * pGameStrc, D2UnitS
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     eAct eVar1 = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
     if (eVar1 != ACT_III) {
       return;
@@ -1484,7 +1484,7 @@ void __fastcall INTRONPC_FillInPacketWithIntroNpcIdsInAct(::SGAMEDATA * pGame, D
 uint32_t __fastcall Unreferenced_005451b0(D2UnitStrc * pUnit) {
     uint32_t nItemClassId;
     D2ItemsTxt* pDVar2;
-    D2UnitStrc* pUnit_00 = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory);
+    D2UnitStrc* pUnit_00 = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
     while (true) {
       D2UnitStrc* pDVar1;
       if (!pUnit_00) {
@@ -1498,12 +1498,12 @@ uint32_t __fastcall Unreferenced_005451b0(D2UnitStrc * pUnit) {
         nItemClassId = UnitGetClass(pDVar1);
       }
 
-      pDVar2 = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
+      pDVar2 = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
       if (pDVar2->dwBitfield1 & 2) {
         break;
       }
 
-      pUnit_00 = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pUnit_00);
+      pUnit_00 = D2Common::INVENTORY::Inventory::GetNextItem(pUnit_00);
     }
 
     return 1;
@@ -1588,7 +1588,7 @@ void __fastcall QUESTGUID_RemovePlayerFromQuest(D2QuestDataStrc * pQuestData, D2
     QUESTGUID_RemovePlayerFromList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
-// Searches outward from a candidate POINT in expanding rings (up to nSearchIterations passes, stride 2) for a map tile that passes a collision-vector check (eCollisionFlags) within nScanRadius. Steps across nearby rooms via DRLGROOM_FindBetterNearbyRoom when the search position leaves the current room. On success writes the adjusted tile coordinates back into pPoint and the containing room into *pRoomsNear; on failure sets *pRoomsNear to NULL.
+// Searches outward from a candidate POINT in expanding rings (up to nSearchIterations passes, stride 2) for a map tile that passes a collision-vector check (eCollisionFlags) within nScanRadius. Steps across nearby rooms via DungeonFindRoomGame when the search position leaves the current room. On success writes the adjusted tile coordinates back into pPoint and the containing room into *pRoomsNear; on failure sets *pRoomsNear to NULL.
 // 1.14d mac: 00215b48
 void __fastcall FindSpawnableLocation(D2RoomStrc * pRoom, POINT * pPoint, uint32_t nScanRadius, int32_t neCollisionFlags, D2RoomStrc * * pRoomsNear, int32_t nMaxTries, int32_t nSearchIterations) {
     POINT sCenter;
@@ -1599,7 +1599,7 @@ void __fastcall FindSpawnableLocation(D2RoomStrc * pRoom, POINT * pPoint, uint32
     sPos.x = sCenter.x;
 
     D2DrlgRoomCoordsStrc sRoomCoords;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
 
     for (int nRadius = 1; nRadius < nSearchIterations; ++nRadius) {
       int nNegRadius = -nRadius;
@@ -1608,26 +1608,26 @@ void __fastcall FindSpawnableLocation(D2RoomStrc * pRoom, POINT * pPoint, uint32
 
         D2RoomStrc* pRowRoom = pRoom;
         if (sPos.y < sRoomCoords.dwYStart || sPos.y >= sRoomCoords.dwYStart + sRoomCoords.dwYSize) {
-          pRowRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, sPos.x, sPos.y);
+          pRowRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, sPos.x, sPos.y);
         }
 
         if (pRowRoom) {
           for (int nXStep = nNegRadius; nXStep < nRadius; nXStep += 2) {
             D2RoomStrc* pCandidateRoom = pRowRoom;
-            D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pCandidateRoom, &sRoomCoords);
+            D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pCandidateRoom, &sRoomCoords);
 
             sPos.x = nXStep + sCenter.x;
 
             if (sPos.x < sRoomCoords.dwXStart || sPos.y >= sRoomCoords.dwXStart + sRoomCoords.dwXSize) {
-              pCandidateRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRowRoom, sPos.x, sPos.y);
+              pCandidateRoom = D2Common::Collision::DungeonFindRoomGame(pRowRoom, sPos.x, sPos.y);
             }
 
-            if (pCandidateRoom && !D2Common::Collision::CheckCollision_Vector(pCandidateRoom, sPos.x, sPos.y, 2 * nScanRadius + 1, 2 * nScanRadius + 1, neCollisionFlags)
+            if (pCandidateRoom && !D2Common::Collision::CheckCollisionVector(pCandidateRoom, sPos.x, sPos.y, 2 * nScanRadius + 1, 2 * nScanRadius + 1, neCollisionFlags)
                 && (uint32_t)sPos.x >= (uint32_t)sRoomCoords.dwXStart && (uint32_t)sPos.x < (uint32_t)(sRoomCoords.dwXStart + sRoomCoords.dwXSize)
                 && (uint32_t)sPos.y >= (uint32_t)sRoomCoords.dwYStart && (uint32_t)sPos.y < (uint32_t)(sRoomCoords.dwYStart + sRoomCoords.dwYSize)) {
               pPoint->x = (nScanRadius >> 1) + sPos.x;
               pPoint->y = (nScanRadius >> 1) + sPos.y;
-              *pRoomsNear = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, pPoint->x, pPoint->y);
+              *pRoomsNear = D2Common::Collision::DungeonFindRoomGame(pRoom, pPoint->x, pPoint->y);
               return;
             }
           }
@@ -1639,8 +1639,8 @@ void __fastcall FindSpawnableLocation(D2RoomStrc * pRoom, POINT * pPoint, uint32
 }
 
 void __fastcall Unreferenced_005454e0(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
-    D2Common::Units::RemoveCollision_Vector(pUnit);
+    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+    D2Common::Units::RemoveCollisionVector(pUnit);
     D2Common::Unit::RemoveUnitFromRoom(pUnit);
     if (pUnit) {
       pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
@@ -1752,7 +1752,7 @@ void __fastcall NotifyPlayersAboutEvent(::SGAMEDATA * pGame, uint8_t nEventId) {
 void __fastcall QUEST_SendNpcGossipPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     D2GSPacketSrv0x27 sPacket0x27Buf;
     D2QuestArgStrc sQuestArgsBuf;
-    D2GSPacketSrv0x27_TextStrc* pTxtMsg = D2Common::Text::STRUCT_AllocTxtMessageForPacket0x27(pGame->pMemoryPool);
+    D2GSPacketSrv0x27_TextStrc* pTxtMsg = D2Common::Text::AllocTxtMessageForPacket0x27(pGame->pMemoryPool);
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xd22);
     sQuestArgsBuf.pGame = GAME::Clients::CLIENT_GetGame(pClient);
     sQuestArgsBuf.sQuestArgs.sNpcActivate.pTextControl = pTxtMsg;
@@ -1765,7 +1765,7 @@ void __fastcall QUEST_SendNpcGossipPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
     sPacket0x27Buf.eUnitType = (uint8_t)D2Common::Units::GetTypeInline(pTarget);
     D2Common::Text::BuildPacket0x27Messages(pTxtMsg, &sPacket0x27Buf.nMessageCount);
     GAME::SCmd::NET_D2GS_SERVER_Send_0x27_NpcInfo(pClient, &sPacket0x27Buf);
-    D2Common::Text::STRUCT_FreeTxtMessageForPacket0x27(pTxtMsg);
+    D2Common::Text::FreeTxtMessageForPacket0x27(pTxtMsg);
     NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare(pGame, pClient);
 }
 
@@ -1784,7 +1784,7 @@ BOOL __fastcall QUESTS_OpenQuestChest(D2ObjectOperateFnArg * pOperation) {
     if (D2Common::Units::GetAnimModeInline(pOperation->sArg.pVictim) == eD2ObjectAnimMode_ns::Neutral) {
       POINT sCoords;
       D2Common::Units::GetCoords(pOperation->sArg.pVictim, &sCoords);
-      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pOperation->nObjectClassId);
+      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       if (pObjectsTxt->Mode[1]) {
         D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, Operating);
         GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pOperation->sArg.pGame->dwGameFrame, 0, 0);
@@ -1819,10 +1819,10 @@ void __fastcall SendQuestState(D2UnitStrc * pUnit, int32_t nQuestId) {
 // 1.14d mac: 00216bf2
 void __fastcall QUEST_SendQuestStatePacket(D2UnitStrc * pUnit, int bQuestId, uint8_t bReasoned) {
     eD2LevelId eLevel;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       eAct eActNo;
-      eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       if (eLevel == LEVEL_None) {
         return;
       }
@@ -1849,12 +1849,12 @@ void __fastcall QUEST_StubEmpty(D2QuestDataStrc * pQuestData, D2QuestArgStrc * p
 
 }
 
-// Quest helper that spawns a monster (nMonstatClassId) at or near a desired tile (nSpawnX,nSpawnY) in pRoom. First nudges the point inward if it lies outside the room's DRLG bounds (up to 0x15 diagonal steps), then FindSpawnableLocation searches for a collision-free spot (COLLIDE_MONSTER) and SpawnMonsters as Neutral. On failure it retries with a wider search radius, optionally relocating to a better nearby room (DRLGROOM_FindBetterNearbyRoom), up to ~0x14 attempts, finally falling back to the original coords. If bSetResurrectFlag is set, ORs UNITFLAG_ISRESURRECT|UNITFLAG_ISINIT onto the spawned monster. No return; side effect is the created monster unit.
+// Quest helper that spawns a monster (nMonstatClassId) at or near a desired tile (nSpawnX,nSpawnY) in pRoom. First nudges the point inward if it lies outside the room's DRLG bounds (up to 0x15 diagonal steps), then FindSpawnableLocation searches for a collision-free spot (COLLIDE_MONSTER) and SpawnMonsters as Neutral. On failure it retries with a wider search radius, optionally relocating to a better nearby room (DungeonFindRoomGame), up to ~0x14 attempts, finally falling back to the original coords. If bSetResurrectFlag is set, ORs UNITFLAG_ISRESURRECT|UNITFLAG_ISINIT onto the spawned monster. No return; side effect is the created monster unit.
 // 1.14d mac: 00216c8b
 D2UnitStrc * __fastcall QUEST_SpawnMonsterNearCoords(::SGAMEDATA * pGame, int32_t nSpawnX, int32_t nSpawnY, D2RoomStrc * pRoom, int32_t bSetResurrectFlag, uint32_t nMonstatClassId) {
     D2RoomStrc* pBestRoom = pRoom;
     D2DrlgRoomCoordsStrc sRoomCoords;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
     POINT sSpawnPoint;
     sSpawnPoint.x = nSpawnX;
     sSpawnPoint.y = nSpawnY;
@@ -1896,7 +1896,7 @@ D2UnitStrc * __fastcall QUEST_SpawnMonsterNearCoords(::SGAMEDATA * pGame, int32_
         ++nTryY;
         sSpawnPoint.x = nTryX;
         sSpawnPoint.y = nTryY;
-        pBestRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pSpawnRoom, nTryX, nTryY);
+        pBestRoom = D2Common::Collision::DungeonFindRoomGame(pSpawnRoom, nTryX, nTryY);
         if (!pBestRoom) {
           pBestRoom = pRoom;
           sSpawnPoint.x = nSpawnX;
@@ -1931,8 +1931,8 @@ D2UnitStrc * __fastcall QUEST_SpawnMonsterNearCoords(::SGAMEDATA * pGame, int32_
 }
 
 void __fastcall QUEST_OnUniqueMonsterSpawned(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if ((int)eLevelId < 0x6c) {
       A3Q5::Q22_TrackCouncilKill(pGame, pUnit);
       return;
@@ -1970,8 +1970,8 @@ uint32_t __fastcall QUEST_CheckSpecialLevelCondition(::SGAMEDATA * pGame, D2Unit
 
 // 1.14d mac: 00217047
 D2UnitStrc * __fastcall QUEST_SpawnSuperUniqueAtPoint(::SGAMEDATA * pGame, D2UnitStrc * pUnit, POINT * pPoint, int32_t nType, int32_t nSuperUnique) {
-    int32_t nMonstatClassId = D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_MapSuperUniqueId(nType, nSuperUnique);
-    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), pPoint->x, pPoint->y);
+    int32_t nMonstatClassId = D2Common::DATATBLS::MonsterTbls::MapSuperUniqueId(nType, nSuperUnique);
+    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), pPoint->x, pPoint->y);
     if (pRoom) {
       D2UnitStrc* pSpawnedMonster;
       pSpawnedMonster = Monsters::Spawn::SpawnMonster(pGame, pRoom, nMonstatClassId, pPoint->x, pPoint->y, 1);
@@ -2011,12 +2011,12 @@ void __fastcall QUEST_DispatchPresetObjectLoad(::SGAMEDATA * pGame, D2UnitStrc *
 void __fastcall AttachToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2RoomStrc * pRoom, BOOL bExpectedResult) {
     BOOL nAttachResult;
     bool bAttachFailed;
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevel == LEVEL_None) {
       return;
     }
 
-    D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel);
+    D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eLevel);
     uint8_t byQuestId = pLevelsTxt->Quest;
     if (!byQuestId) {
       return;
@@ -2132,10 +2132,10 @@ void __fastcall AllocQuestControl(::SGAMEDATA * pGame) {
     pQuestControl->pQuestData = pQuestData;
     pQuestControl->pTimer = 0;
     pQuestControl->nTickcount = 0;
-    D2Common::Seed::SEED_InitDefault(&pQuestControl->sSeed);
+    D2Common::Seed::InitDefault(&pQuestControl->sSeed);
     uint32_t sSeedNext = D2_SeedRoll(&pGame->pGameSeed);
     int32_t nSeedLow = sSeedNext;
-    D2Common::Seed::InitSeed_Param_666(&pQuestControl->sSeed, nSeedLow);
+    D2Common::Seed::InitSeedParam666(&pQuestControl->sSeed, nSeedLow);
     pQuestControl->bExecuting = 0;
     D2BitBufferStrc* pQuestFlags = D2Common::QuestRecord::CreateBitBuffer(pGame->pMemoryPool);
     pQuestControl->pQuestFlags = pQuestFlags;
@@ -2407,12 +2407,12 @@ D2UnitStrc * __fastcall ITEM_RewardItemInInventory(::SGAMEDATA * pGame, D2UnitSt
         return nullptr;
       }
 
-      int32_t nMaxDurability = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pRewardItem);
+      int32_t nMaxDurability = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pRewardItem);
       if (nMaxDurability > 0) {
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pRewardItem, UNITSTAT_durability, nMaxDurability, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pRewardItem, UNITSTAT_durability, nMaxDurability, 0);
       }
 
-      D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pRewardItem, INVPAGE_INVENTORY);
+      D2Common::ITEMS::Items::SetItemDataPage(pRewardItem, INVPAGE_INVENTORY);
       _bInventoryPlaced = ITEMS::ItemMode::SERVER_ItemToInventory(".\\QUESTS\\QUESTS.CPP", 0x9cf, pGame, pUnit, GetGUIDInline(pRewardItem), 0, 0, 1, 1, nullptr);
       if (_bInventoryPlaced) {
         BOOL bIsIdentified;
@@ -2428,7 +2428,7 @@ D2UnitStrc * __fastcall ITEM_RewardItemInInventory(::SGAMEDATA * pGame, D2UnitSt
         nSearchIterations = 100;
         nFindRadius = 5;
         pRoomsNear = &pRoomNear;
-        FindSpawnableLocation(D2Common::Units::UNITS_GetRoom(pUnit), &sDropCoords, 1, 0x3e01, pRoomsNear, nFindRadius, nSearchIterations);
+        FindSpawnableLocation(D2Common::Units::UnitGetRoom(pUnit), &sDropCoords, 1, 0x3e01, pRoomsNear, nFindRadius, nSearchIterations);
         ITEMS::Items::Drop::DropItem(pGame, nullptr, pRewardItem, pRoomNear, sDropCoords.x, sDropCoords.y);
         return pRewardItem;
       }
@@ -2640,11 +2640,11 @@ BOOL __fastcall Q32_CheckNearbyPrisoners(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       }
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2RoomStrc** ppAdjacentRooms;
     uint32_t nRoomCount;
     if (pRoom) {
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
       for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; ++nRoomIndex) {
         for (D2UnitStrc* pIterUnit = ppAdjacentRooms[nRoomIndex]->pUnitList; pIterUnit; pIterUnit = pIterUnit->pRoomNext) {
           if (GetTypeInline(pIterUnit) == UNIT_MONSTER && GetClassIdInline(pIterUnit) == 0x1b2 && GetAnimModeInline(pIterUnit) == eD2MonsterAnimMode_ns::Dead) {

@@ -591,7 +591,7 @@
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
         "PARTYSCREEN_SetHostileForPlayer",
-        "SERVER_GetUnitStat",
+        "GetUnitStat",
         "PARTYSCREEN_SetHostileRelation",
         "SUNIT_GetClient",
         "SendPlayerEvent"
@@ -636,7 +636,7 @@
         "PARTYSCREEN_SetHostileRelation",
         "SUNIT_GetClient",
         "SendPlayerEvent",
-        "SERVER_GetUnitStat",
+        "GetUnitStat",
         "ExecuteFunctionForEveryPartyMember"
       ],
       "usedTypes": [
@@ -676,12 +676,12 @@
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
         "PARTYSCREEN_ToggleHostile",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
-        "SERVER_GetUnitStat",
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
+        "GetUnitStat",
         "PLAYERLIST_AddPlayerEntry",
         "PLAYERLIST_GetFlagsMasked",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "PARTYSCREEN_ClearHostileRelation",
         "SUNIT_GetClient",
         "SendPlayerEvent",

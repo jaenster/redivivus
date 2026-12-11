@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Environment.cpp",
   "functions": [
     {
-      "name": "DRLGENV_UpdateLightIntensity",
+      "name": "sDrlgEnvUpdateLightIntensity",
       "address": "0061bb80",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_UpdateLightIntensity",
+        "sDrlgEnvUpdateLightIntensity",
         "CRT_CICos",
         "CRT_CISin"
       ],
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "name": "DRLGENV_UpdateLightColor",
+      "name": "sDrlgEnvUpdateLightColor",
       "address": "0061bce0",
       "lines": [
         {
@@ -51,7 +51,7 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_UpdateLightColor"
+        "sDrlgEnvUpdateLightColor"
       ],
       "usedTypes": [
         "D2DrlgActEnvironmentData",
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "DRLGENV_InitEnvironmentCycle",
+      "name": "sDrlgEnvInitEnvironmentCycle",
       "address": "0061bdf0",
       "lines": [
         {
@@ -82,7 +82,7 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_InitEnvironmentCycle"
+        "sDrlgEnvInitEnvironmentCycle"
       ],
       "usedTypes": [
         "D2DrlgEnvironmentStrc"
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "name": "DRLGENV_AllocEnvironment",
+      "name": "DrlgEnvAllocEnvironment",
       "address": "0061be40",
       "lines": [
         {
@@ -106,11 +106,11 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_AllocEnvironment",
+        "DrlgEnvAllocEnvironment",
         "AllocServerMemory",
         "memset",
-        "DRLGENV_UpdateLightIntensity",
-        "DRLGENV_UpdateLightColor",
+        "sDrlgEnvUpdateLightIntensity",
+        "sDrlgEnvUpdateLightColor",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "name": "DRLGENV_FreeEnvironment",
+      "name": "DrlgEnvFreeEnvironment",
       "address": "0061bec0",
       "lines": [
         {
@@ -138,7 +138,7 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_FreeEnvironment",
+        "DrlgEnvFreeEnvironment",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "name": "DRLGENV_UpdateEnvironmentCycle",
+      "name": "sDrlgEnvUpdateEnvironmentCycle",
       "address": "0061bee0",
       "lines": [
         {
@@ -168,7 +168,7 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_UpdateEnvironmentCycle"
+        "sDrlgEnvUpdateEnvironmentCycle"
       ],
       "usedTypes": [
         "D2DrlgActEnvironmentData",
@@ -187,7 +187,7 @@
       ]
     },
     {
-      "name": "DRLGENV_UpdatePeriodOfDay",
+      "name": "DrlgEnvUpdatePeriodOfDay",
       "address": "0061bfc0",
       "lines": [
         {
@@ -197,13 +197,13 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_UpdatePeriodOfDay",
-        "DRLGENV_GetEnvironmentFromAct",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgEnvUpdatePeriodOfDay",
+        "DrlgEnvGetEnvironmentFromAct",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "DRLGENV_UpdateEnvironmentCycle",
-        "DRLGENV_UpdateLightIntensity",
-        "DRLGENV_UpdateLightColor"
+        "sDrlgEnvUpdateEnvironmentCycle",
+        "sDrlgEnvUpdateLightIntensity",
+        "sDrlgEnvUpdateLightColor"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -224,7 +224,7 @@
       ]
     },
     {
-      "name": "DRLGENV_UpdateCycleIndex",
+      "name": "DrlgEnvUpdateCycleIndex",
       "address": "0061c040",
       "lines": [
         {
@@ -234,9 +234,9 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_UpdateCycleIndex",
-        "DRLGENV_GetEnvironmentFromAct",
-        "DRLGENV_UpdateEnvironmentCycle"
+        "DrlgEnvUpdateCycleIndex",
+        "DrlgEnvGetEnvironmentFromAct",
+        "sDrlgEnvUpdateEnvironmentCycle"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -256,7 +256,7 @@
       ]
     },
     {
-      "name": "DRLGENV_GetLightColorFromAct",
+      "name": "DrlgEnvGetLightColorFromAct",
       "address": "0061c0b0",
       "lines": [
         {
@@ -266,8 +266,8 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_GetLightColorFromAct",
-        "DRLGENV_GetEnvironmentFromAct"
+        "DrlgEnvGetLightColorFromAct",
+        "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -295,7 +295,7 @@
       ]
     },
     {
-      "name": "DRLGENV_GetIntensityFromAct",
+      "name": "DrlgEnvGetIntensityFromAct",
       "address": "0061c0e0",
       "lines": [
         {
@@ -305,8 +305,8 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_GetIntensityFromAct",
-        "DRLGENV_GetEnvironmentFromAct"
+        "DrlgEnvGetIntensityFromAct",
+        "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -322,7 +322,7 @@
       ]
     },
     {
-      "name": "DRLGENV_GetPeriodOfDayFromAct",
+      "name": "DrlgEnvGetPeriodOfDayFromAct",
       "address": "0061c100",
       "lines": [
         {
@@ -332,8 +332,8 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_GetPeriodOfDayFromAct",
-        "DRLGENV_GetEnvironmentFromAct"
+        "DrlgEnvGetPeriodOfDayFromAct",
+        "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -353,7 +353,7 @@
       ]
     },
     {
-      "name": "DRLGENV_GetUnusedMember",
+      "name": "DrlgEnvGetUnusedMember",
       "address": "0061c160",
       "lines": [
         {
@@ -363,8 +363,8 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_GetUnusedMember",
-        "DRLGENV_GetEnvironmentFromAct"
+        "DrlgEnvGetUnusedMember",
+        "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -380,7 +380,7 @@
       ]
     },
     {
-      "name": "DRLGENV_NextEnvCycle",
+      "name": "DrlgEnvNextEnvCycle",
       "address": "0061c180",
       "lines": [
         {
@@ -390,12 +390,12 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_NextEnvCycle",
-        "DRLGENV_GetEnvironmentFromAct",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgEnvNextEnvCycle",
+        "DrlgEnvGetEnvironmentFromAct",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "DRLGENV_UpdateLightIntensity",
-        "DRLGENV_UpdateLightColor"
+        "sDrlgEnvUpdateLightIntensity",
+        "sDrlgEnvUpdateLightColor"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -416,7 +416,7 @@
       ]
     },
     {
-      "name": "DRLGENV_GetCycleIndexFromAct",
+      "name": "DrlgEnvGetCycleIndexFromAct",
       "address": "0061c220",
       "lines": [
         {
@@ -426,8 +426,8 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_GetCycleIndexFromAct",
-        "DRLGENV_GetEnvironmentFromAct"
+        "DrlgEnvGetCycleIndexFromAct",
+        "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -443,7 +443,7 @@
       ]
     },
     {
-      "name": "DRLGENV_InitializeEnvironment",
+      "name": "DrlgEnvInitEnvironment",
       "address": "0061c240",
       "lines": [
         {
@@ -453,13 +453,13 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_InitializeEnvironment",
-        "DRLGENV_GetEnvironmentFromAct",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgEnvInitEnvironment",
+        "DrlgEnvGetEnvironmentFromAct",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "DRLGENV_UpdateLightIntensity",
-        "DRLGENV_InitEnvironmentCycle",
-        "DRLGENV_UpdateLightColor",
+        "sDrlgEnvUpdateLightIntensity",
+        "sDrlgEnvInitEnvironmentCycle",
+        "sDrlgEnvUpdateLightColor",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -496,7 +496,7 @@
       ]
     },
     {
-      "name": "DRLGENV_GetCycleIndex_Ticks_EclipseFromAct",
+      "name": "DrlgEnvGetCycleIndexTicksEclipseFromAct",
       "address": "0061c330",
       "lines": [
         {
@@ -506,8 +506,8 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_GetCycleIndex_Ticks_EclipseFromAct",
-        "DRLGENV_GetEnvironmentFromAct"
+        "DrlgEnvGetCycleIndexTicksEclipseFromAct",
+        "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -534,7 +534,7 @@
       ]
     },
     {
-      "name": "DRLGENV_GetStatistics",
+      "name": "DrlgEnvGetStatistics",
       "address": "0061c360",
       "lines": [
         {
@@ -544,8 +544,8 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_GetStatistics",
-        "DRLGENV_GetEnvironmentFromAct"
+        "DrlgEnvGetStatistics",
+        "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -576,7 +576,7 @@
       ]
     },
     {
-      "name": "DRLGENV_GetTimeRateFromAct",
+      "name": "DrlgEnvGetTimeRateFromAct",
       "address": "0061c390",
       "lines": [
         {
@@ -586,8 +586,8 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_GetTimeRateFromAct",
-        "DRLGENV_GetEnvironmentFromAct"
+        "DrlgEnvGetTimeRateFromAct",
+        "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -603,7 +603,7 @@
       ]
     },
     {
-      "name": "DRLGENV_SetNextTimeRate",
+      "name": "DrlgEnvSetNextTimeRate",
       "address": "0061c3b0",
       "lines": [
         {
@@ -613,12 +613,12 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_SetNextTimeRate",
-        "DRLGENV_GetEnvironmentFromAct",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgEnvSetNextTimeRate",
+        "DrlgEnvGetEnvironmentFromAct",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "DRLGENV_UpdateLightIntensity",
-        "DRLGENV_UpdateLightColor"
+        "sDrlgEnvUpdateLightIntensity",
+        "sDrlgEnvUpdateLightColor"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -640,7 +640,7 @@
       ]
     },
     {
-      "name": "DRLGENV_TaintedSunBegin",
+      "name": "DrlgEnvTaintedSunBegin",
       "address": "0061c450",
       "lines": [
         {
@@ -650,12 +650,12 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_TaintedSunBegin",
-        "DRLGENV_GetEnvironmentFromAct",
+        "DrlgEnvTaintedSunBegin",
+        "DrlgEnvGetEnvironmentFromAct",
         "GetActNoFromLevelNumber",
-        "DRLGENV_UpdateLightIntensity",
-        "DRLGENV_InitEnvironmentCycle",
-        "DRLGENV_UpdateLightColor"
+        "sDrlgEnvUpdateLightIntensity",
+        "sDrlgEnvInitEnvironmentCycle",
+        "sDrlgEnvUpdateLightColor"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -671,7 +671,7 @@
       ]
     },
     {
-      "name": "DRLGENV_TaintedSunEnd",
+      "name": "DrlgEnvTaintedSunEnd",
       "address": "0061c4d0",
       "lines": [
         {
@@ -681,10 +681,10 @@
       ],
       "namespace": "D2Common::Environment::Environment",
       "calledFunctions": [
-        "DRLGENV_TaintedSunEnd",
-        "DRLGENV_GetEnvironmentFromAct",
+        "DrlgEnvTaintedSunEnd",
+        "DrlgEnvGetEnvironmentFromAct",
         "GetActNoFromLevelNumber",
-        "DRLGENV_UpdateLightIntensity"
+        "sDrlgEnvUpdateLightIntensity"
       ],
       "usedTypes": [
         "D2DrlgActStrc",

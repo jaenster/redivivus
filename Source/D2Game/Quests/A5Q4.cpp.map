@@ -98,7 +98,7 @@
         "Q34_SpawnNihlathakPortal",
         "GetYPos",
         "GetXPos",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "SERVER_SpawnPortal"
       ],
       "usedTypes": [
@@ -340,10 +340,10 @@
       "calledFunctions": [
         "Q34_CheckNearNihlathak",
         "GetPlayerData",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "SetQuestState"
       ],
       "usedTypes": [
@@ -386,8 +386,8 @@
         "Q34_SetCompleteForPartyMember",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState"
       ],
@@ -571,7 +571,7 @@
         "Q34_CheckNearNihlathak",
         "Q34_SetCannotComplete",
         "Q34_Callback08_MonsterKilled",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "IteratePlayerOrMonsterUnits",
         "QUEST_SetQuestRecordState",
         "NotifyPlayersAboutEvent",
@@ -879,8 +879,8 @@
       "calledFunctions": [
         "Q34_NpcSpawnPortalInAct5",
         "GetQuestDataByQuestNoInternal",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetYPos",
         "GetXPos",

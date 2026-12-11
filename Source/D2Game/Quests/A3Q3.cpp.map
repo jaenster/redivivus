@@ -332,8 +332,8 @@
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState"
       ],
@@ -424,7 +424,7 @@
       "calledFunctions": [
         "Q20_Callback04_ItemPickedUp",
         "QUEST_DebugPrint",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "QUEST_SetStateAndBroadcast",
         "GetPlayerData",
         "GetQuestState",
@@ -519,7 +519,7 @@
       "namespace": "D2Game::Quests::QUESTS::A3Q3",
       "calledFunctions": [
         "Q20_Callback09_PlayerDroppedWithQuestItem",
-        "ITEM_GetItemsTxt_szCode"
+        "GetItemsTxtCode"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -718,7 +718,7 @@
       "calledFunctions": [
         "Q20_QuestUpdate",
         "FindRoomBySubtileCoordinates",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "Q20_SpawnUniqueSerpent"
       ],
       "usedTypes": [
@@ -788,7 +788,7 @@
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "SetEvent",
         "AddQuestTimer",
         "SetupUpdateEvent_AttachEventSound"
@@ -915,7 +915,7 @@
         "GetQuestDataByQuestNoInternal",
         "FindUnitFromTable",
         "ChangeAnimMode",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "SetEvent"
       ],
       "usedTypes": [

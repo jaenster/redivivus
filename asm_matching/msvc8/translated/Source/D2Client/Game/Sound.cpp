@@ -910,7 +910,7 @@ static D2NpcGreetingSoundsStrc gaNpcGreetingSounds[29] = {
     }
 }
 
-// Returns a greeting sound id from pUnit's class-id greeting set, or 0 when the class has none. nMode 2 returns nReturnSoundId directly; otherwise picks nGreetingSoundId, or nInactiveSoundId 1 in 2 when nMode is 0, or the time-of-day id (+0/+1/+2 by DRLGENV_GetCycleIndexFromAct), retrying up to 20 times to avoid repeating nLastSoundId, and records the pick.
+// Returns a greeting sound id from pUnit's class-id greeting set, or 0 when the class has none. nMode 2 returns nReturnSoundId directly; otherwise picks nGreetingSoundId, or nInactiveSoundId 1 in 2 when nMode is 0, or the time-of-day id (+0/+1/+2 by DrlgEnvGetCycleIndexFromAct), retrying up to 20 times to avoid repeating nLastSoundId, and records the pick.
 // Provenance: 1.14d asm 004e0590; callers pass nMode 1 (004b510e greeting, 004cc04d mercenary) or the greeting mode (004b691b).
 // 1.14d mac: 0011e988
 int32_t __fastcall SOUND_SelectNpcGreetingSound(D2UnitStrc * pUnit, int32_t nMode) {
@@ -932,7 +932,7 @@ int32_t __fastcall SOUND_SelectNpcGreetingSound(D2UnitStrc * pUnit, int32_t nMod
 
       if (pGreetingSounds->nTimeOfDaySoundId) {
         if (!nSoundId || !_Utils::RollRandomNumerUpToArgument(3)) {
-          const int nCycleIdx = D2Common::Environment::DRLGENV_GetCycleIndexFromAct(Game::sgpDrlgAct);
+          const int nCycleIdx = D2Common::Environment::DrlgEnvGetCycleIndexFromAct(Game::sgpDrlgAct);
           nSoundId = pGreetingSounds->nTimeOfDaySoundId;
           if (nCycleIdx != 1) {
             if (nCycleIdx >= 2 && nCycleIdx <= 3) {

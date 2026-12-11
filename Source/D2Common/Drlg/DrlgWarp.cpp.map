@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Drlg/DrlgWarp.cpp",
   "functions": [
     {
-      "name": "DRLGACTMISC_GetWarpsIdIfExists",
+      "name": "GetWarpsIdIfExists",
       "address": "0066aec0",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGACTMISC_GetWarpsIdIfExists",
-        "TXT_LevelDefs_GetLine",
+        "GetWarpsIdIfExists",
+        "LevelDefsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "name": "DRLGWARP_GetWarpDestinationFromArray",
+      "name": "GetWarpDestinationFromArray",
       "address": "0066af30",
       "lines": [
         {
@@ -50,8 +50,8 @@
       ],
       "namespace": "D2Common::Drlg::DrlgWarp",
       "calledFunctions": [
-        "DRLGWARP_GetWarpDestinationFromArray",
-        "DRLGACTMISC_GetWarpsIdIfExists"
+        "GetWarpDestinationFromArray",
+        "GetWarpsIdIfExists"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -70,7 +70,7 @@
       ]
     },
     {
-      "name": "DRLGLEVEL_GetWarpsIdIfExistsAndSetup",
+      "name": "GetWarpsIdIfExistsAndInit",
       "address": "0066af50",
       "lines": [
         {
@@ -80,9 +80,9 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "TXT_LvlWarp_Setup",
-        "DRLGLEVEL_GetWarpsIdIfExistsAndSetup",
-        "DRLGACTMISC_GetWarpsIdIfExists"
+        "LvlWarpInit",
+        "GetWarpsIdIfExistsAndInit",
+        "GetWarpsIdIfExists"
       ],
       "usedTypes": [
         "D2DrlgLevelStrc",
@@ -106,7 +106,7 @@
       ]
     },
     {
-      "name": "DRLGROOM_GetLvlWarpTxtForWarpUnit",
+      "name": "GetLvlWarpTxtForWarpUnit",
       "address": "0066af80",
       "lines": [
         {
@@ -116,7 +116,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGROOM_GetLvlWarpTxtForWarpUnit"
+        "GetLvlWarpTxtForWarpUnit"
       ],
       "usedTypes": [
         "D2DrlgRoomExRoomTileNodeStrc",
@@ -138,7 +138,7 @@
       ]
     },
     {
-      "name": "DRLGWARP_FindNthVisEntryForLevel",
+      "name": "sFindNthVisEntryForLevel",
       "address": "0066afb0",
       "lines": [
         {
@@ -148,8 +148,8 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGWARP_FindNthVisEntryForLevel",
-        "DRLGWARP_GetVisArrayFromLevelId"
+        "sFindNthVisEntryForLevel",
+        "GetVisArrayFromLevelId"
       ],
       "usedTypes": [
         "D2DrlgStrc",
@@ -178,7 +178,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0066b010",
+      "name": "FindWarpPresetUnit",
       "address": "0066b010",
       "lines": [
         {
@@ -188,7 +188,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "Unreferenced_0066b010",
+        "FindWarpPresetUnit",
         "GetPresetUnits"
       ],
       "usedTypes": [
@@ -203,7 +203,7 @@
       ]
     },
     {
-      "name": "DRLGWARP_InitWarpConnectionsBetweenLevels",
+      "name": "InitWarpConnectionsBetweenLevels",
       "address": "0066b030",
       "lines": [
         {
@@ -213,12 +213,12 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "DRLGWARP_InitWarpConnectionsBetweenLevels",
-        "DRLGACTMISC_AllocDrlgLevelForAct",
+        "InitWarpConnectionsBetweenLevels",
+        "AllocDrlgLevelForAct",
         "GetLevelAndAlloc",
         "InitLevel",
-        "DRLGWARP_GetVisArrayFromLevelId",
-        "DRLGACTMISC_GetWarpsIdIfExists",
+        "GetVisArrayFromLevelId",
+        "GetWarpsIdIfExists",
         "InitRoomEx",
         "GetPresetUnits"
       ],

@@ -15,8 +15,8 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "CreateSealGlow",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
         "FindSpawnableLocation",
         "CreateUnit",
         "ToggleHasPortalFlagRoom",

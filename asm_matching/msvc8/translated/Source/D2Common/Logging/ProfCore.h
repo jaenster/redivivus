@@ -20,7 +20,7 @@
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ProfilingDumpFrequency {
     /* 0x00 */ char szFunction[104]; // profiled function's display name
     /* 0x68 */ LARGE_INTEGER liTime; // accumulated QueryPerformanceCounter ticks
-    /* 0x70 */ int nCount; // number of PROFCORE_AccumulateTime calls
+    /* 0x70 */ int nCount; // number of AccumulateTime calls
     /* 0x74 */ int nUnused; // never accessed
 }; __pragma(pack(pop)) D2_PACKED_END
 
@@ -33,12 +33,12 @@ void __stdcall CloseProfCore();
 void __stdcall D2ProfileDump();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-void __fastcall PROFCORE_RegisterSlot(uint32_t nSlotId, uint8_t * pSlotData, uint32_t dwFlags);
-int Unreferenced_00611650();
+void __fastcall RegisterSlot(uint32_t nSlotId, uint8_t * pSlotData, uint32_t dwFlags);
+int CallInitCallback();
 // Adds the QueryPerformanceCounter ticks elapsed since liStart to gaProfilingDumpFrequency[nIndex].liTime and counts the call.
 // Provenance: 1.14d asm 00611660-006116a3 (SUB/SBB [EBP+8]/[EBP+0xc], RET 8).
-void __fastcall PROFCORE_AccumulateTime(int nIndex, LARGE_INTEGER liStart);
-void __stdcall TXT_FreeParsedTC_Thunk();
+void __fastcall AccumulateTime(int nIndex, LARGE_INTEGER liStart);
+void __stdcall FreeParsedTCThunk();
 #endif // D2_MODULE_D2Common
 
 }}} // namespace D2Common::Logging::ProfCore

@@ -4,7 +4,7 @@
   "file": "Source/D2Common/D2CommonRoot.cpp",
   "functions": [
     {
-      "name": "DRLGROOMEX_SetFlagsFromNearCount",
+      "name": "DrlgRoomExSetFlagsFromNearCount",
       "address": "0061bb50",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common",
       "calledFunctions": [
-        "DRLGROOMEX_SetFlagsFromNearCount"
+        "DrlgRoomExSetFlagsFromNearCount"
       ],
       "usedTypes": [
         "D2RoomExStrc"
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "ITEMTBLS_CalcExpr_ParseTokenType",
+      "name": "ItemTblsCalcExprParseTokenType",
       "address": "00631430",
       "lines": [
         {
@@ -38,7 +38,7 @@
       ],
       "namespace": "D2Common",
       "calledFunctions": [
-        "ITEMTBLS_CalcExpr_ParseTokenType",
+        "ItemTblsCalcExprParseTokenType",
         "SStrCmpI"
       ],
       "usedTypes": [
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "name": "ITEMTBLS_CalcExpr_GetConstTwo",
+      "name": "ItemTblsCalcExprGetConstTwo",
       "address": "00631490",
       "lines": [
         {
@@ -63,7 +63,7 @@
       ],
       "namespace": "D2Common",
       "calledFunctions": [
-        "ITEMTBLS_CalcExpr_GetConstTwo"
+        "ItemTblsCalcExprGetConstTwo"
       ],
       "dh": "52953bdb",
       "paramStorage": [
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "name": "MISSILE_CalcVMCallback_GetSpecialParam",
+      "name": "MissileCalcVMCallbackGetSpecialParam",
       "address": "0064b6e0",
       "lines": [
         {
@@ -84,7 +84,7 @@
       ],
       "namespace": "D2Common",
       "calledFunctions": [
-        "MISSILE_CalcVMCallback_GetSpecialParam",
+        "MissileCalcVMCallbackGetSpecialParam",
         "GetSpecialParamValue"
       ],
       "usedTypes": [
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_RollRandomInRange",
+      "name": "ItemModRollRandomInRange",
       "address": "0065c620",
       "lines": [
         {
@@ -115,10 +115,10 @@
       ],
       "namespace": "D2Common",
       "calledFunctions": [
-        "ITEMMOD_RollRandomInRange",
-        "ITEM_GetItemData_wItemVersion",
+        "ItemModRollRandomInRange",
+        "GetItemDataItemVersion",
         "GetItemSeed",
-        "RANDOM_RandomNumberSelector"
+        "RandomRandomNumberSelector"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -140,7 +140,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_GetObjectTableActCount",
+      "name": "DrlgPresetGetObjectTableActCount",
       "address": "00665860",
       "lines": [
         {
@@ -150,7 +150,7 @@
       ],
       "namespace": "D2Common",
       "calledFunctions": [
-        "DRLGPRESET_GetObjectTableActCount"
+        "DrlgPresetGetObjectTableActCount"
       ],
       "usedTypes": [
         "int32_t",
@@ -165,7 +165,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_GetObjectIdFromActTable",
+      "name": "DrlgPresetGetObjectIdFromActTable",
       "address": "006658e0",
       "lines": [
         {
@@ -175,7 +175,7 @@
       ],
       "namespace": "D2Common",
       "calledFunctions": [
-        "DRLGPRESET_GetObjectIdFromActTable"
+        "DrlgPresetGetObjectIdFromActTable"
       ],
       "usedTypes": [
         "int32_t",

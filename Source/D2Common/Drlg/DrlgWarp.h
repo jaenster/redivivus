@@ -23,7 +23,7 @@ namespace D2Common::Drlg::DrlgWarp {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Gets the warp destination level ID from the vis/warp array at the given warp index for a level.
-int __fastcall DRLGWARP_GetWarpDestinationFromArray(struct D2DrlgLevelStrc * pLevel, uint8_t nWarpIndex);
+int __fastcall GetWarpDestinationFromArray(struct D2DrlgLevelStrc * pLevel, uint8_t nWarpIndex);
 #endif // D2_MODULE_D2Common
 
 } // namespace D2Common::Drlg::DrlgWarp

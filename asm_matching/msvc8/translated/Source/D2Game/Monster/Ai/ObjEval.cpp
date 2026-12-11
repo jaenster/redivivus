@@ -253,7 +253,7 @@ static uint32_t MONSTERAI_CalculateTrapDamage(D2UnitStrc * pUnit, D2UnitStrc * p
       exit(-1);
     }
 
-    uint32_t nDamage = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nDamageMax - nDamageMin + 0x100) + nDamageMin;
+    uint32_t nDamage = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nDamageMax - nDamageMin + 0x100) + nDamageMin;
     int nClassId;
     if (!pUnit) {
       nClassId = -1;
@@ -261,7 +261,7 @@ static uint32_t MONSTERAI_CalculateTrapDamage(D2UnitStrc * pUnit, D2UnitStrc * p
       nClassId = UnitGetClass(pUnit);
     }
 
-    D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
+    D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
     uint32_t nResult = (uint8_t)pObjTxt->Damage * nDamage / 100;
     if (!pObjTxt->Damage) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b);
@@ -275,9 +275,9 @@ static uint32_t MONSTERAI_CalculateTrapDamage(D2UnitStrc * pUnit, D2UnitStrc * p
 // 1.14d mac: 001ee3f3
 void __fastcall MONSTERAI_CalculateCounterAttackDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pVictim, int32_t nDmgType) {
     D2DamageStrc sDamage;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pVictim);
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    BOOL bResult = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pVictim);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
+    BOOL bResult = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     if (bResult) {
       return;
     }
@@ -293,7 +293,7 @@ void __fastcall MONSTERAI_CalculateCounterAttackDamage(::SGAMEDATA * pGame, D2Un
       exit(-1);
     }
 
-    int nVictimHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_hitpoints, 0);
+    int nVictimHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_hitpoints, 0);
     int nDmgMax = max(nVictimHp >> 5, 1); // steer-ok: windef.h min/max macros
 
     uint32_t nDmgMin = nVictimHp >> 3;
@@ -301,9 +301,9 @@ void __fastcall MONSTERAI_CalculateCounterAttackDamage(::SGAMEDATA * pGame, D2Un
       nDmgMin = nDmgMax + 1;
     }
 
-    nVictimHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_level, 0);
-    uint8_t nBase = (uint8_t)(D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nVictimHp >> 2) + nVictimHp);
-    nVictimHp = (nBase - (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_dexterity, 0) >> 1) * 5 - nVictimHp) * 2 - D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pVictim, UNITSTAT_armorclass, 0) + 0x7d;
+    nVictimHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_level, 0);
+    uint8_t nBase = (uint8_t)(D2Common::Seed::RandomRandomNumberSelector(pSeed, nVictimHp >> 2) + nVictimHp);
+    nVictimHp = (nBase - (D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_dexterity, 0) >> 1) * 5 - nVictimHp) * 2 - D2Common::Stats::StatsEx::StatsGetCurrentStat(pVictim, UNITSTAT_armorclass, 0) + 0x7d;
     uint32_t nTrapDamageRoll;
     if (nVictimHp < 0x41) {
       nVictimHp = 0x41;
@@ -340,7 +340,7 @@ void __fastcall MONSTERAI_CalculateCounterAttackDamage(::SGAMEDATA * pGame, D2Un
     }
 
     sDamage.wResultFlags = 1;
-    bResult = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pVictim, STATE_uninterruptable);
+    bResult = D2Common::DATATBLS::ItemStats::StatsGetState(pVictim, STATE_uninterruptable);
     if (!bResult) {
       sDamage.wResultFlags |= 4;
     }

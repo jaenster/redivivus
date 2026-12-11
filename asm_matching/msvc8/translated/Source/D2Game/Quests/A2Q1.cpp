@@ -273,12 +273,12 @@ void __fastcall Q09_SetRadamentRewardOnPartyMember(::SGAMEDATA * pGame, D2UnitSt
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId == LEVEL_None) {
       return;
     }
@@ -325,7 +325,7 @@ BOOL __fastcall Q09_CheckRadamentKillAndReward(::SGAMEDATA * pGame, D2UnitStrc *
     D2QuestDataA2Q1Strc* pA1Q1Data;
     D2UnitStrc* pPartyUnit;
     D2UnitStrc* pPlayerUnit_lcl = pUnit;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       D2BitBufferStrc* pBitBuffer;
       pRadamentRoom = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RadamentsLair);
@@ -339,13 +339,13 @@ BOOL __fastcall Q09_CheckRadamentKillAndReward(::SGAMEDATA * pGame, D2UnitStrc *
       if (pRoom == pA1Q1Data->pRadamentRoom) {
         bPlayerNearKill = 1;
       } else {
-        pRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl);
+        pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
         if (!pRoom) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x195);
           exit(-1);
         }
 
-        D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &pAdjacentRooms, (int*)&nAdjacentRoomCount);
+        D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &pAdjacentRooms, (int*)&nAdjacentRoomCount);
         for (nAdjacentRoomIdx = 0; nAdjacentRoomIdx < nAdjacentRoomCount; nAdjacentRoomIdx++) {
           if (pAdjacentRooms[nAdjacentRoomIdx] == pA1Q1Data->pRadamentRoom) {
             bPlayerNearKill = 1;
@@ -428,7 +428,7 @@ void __fastcall Q09_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     D2QuestDataA2Q1Strc* pDVar1 = pQuestData->pQuestSpecificData.pA2Q1;
     pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
     pDVar1->bRadamentKilled = true;
-    D2RoomStrc* pKillRoom = D2Common::Units::UNITS_GetRoom(pQuestArgs->pTarget);
+    D2RoomStrc* pKillRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
     pDVar1->pRadamentRoom = pKillRoom;
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q09_CheckRadamentKillAndReward);
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q09_SetCannotComplete);

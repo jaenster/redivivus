@@ -79,7 +79,7 @@ using EngineTest::HostPath;
 void ResetGameRolls(uint32_t nSeed, uint8_t nDifficulty) {
     ::SGAMEDATA * pGame = gEngine.pGame;
     pGame->nDifficulty = nDifficulty;
-    D2Common::Seed::InitSeed_Param_666(&pGame->pGameSeed, (int32_t)nSeed);
+    D2Common::Seed::InitSeedParam666(&pGame->pGameSeed, (int32_t)nSeed);
     memset(pGame->fUniqueSpawn, 0, sizeof(pGame->fUniqueSpawn));
 }
 
@@ -139,7 +139,7 @@ std::string Hex(const uint8_t * p, int n) {
 }
 
 std::string Code(int nClassId) {
-    D2ItemsTxt * pTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine((uint32_t)nClassId);
+    D2ItemsTxt * pTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine((uint32_t)nClassId);
     if (!pTxt) {
         return "????";
     }
@@ -191,16 +191,16 @@ std::vector<ItemProbe> * gpProbe = nullptr;
 void ProbeItem(const std::string & sLine, D2UnitStrc * pItem) {
     ItemProbe t;
     t.sLine = sLine;
-    t.bIndestructibleStat = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_item_indesctructible, 0) > 0;
-    t.nMaxDurability = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pItem);
-    const D2ItemsTxt * pTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
+    t.bIndestructibleStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_item_indesctructible, 0) > 0;
+    t.nMaxDurability = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItem);
+    const D2ItemsTxt * pTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(pItem->nClassId);
     const bool bDurableBase = pTxt && !pTxt->bNoDurability && pTxt->bDurability;
     t.bShowsIndestructible = t.bIndestructibleStat || (bDurableBase && !t.nMaxDurability);
     if (pTxt) {
         // The affix level a magic affix's level is compared with (the magic affix roll in
         // D2Game/Skills/Items.cpp).
         const int nQualityLevel = pTxt->nLevel;
-        int nLevel = std::max<int>(CItems::ITEM_GetItemData_nItemLevel(pItem), nQualityLevel);
+        int nLevel = std::max<int>(CItems::GetItemDataItemLevel(pItem), nQualityLevel);
         if (pTxt->bMagicLvl) {
             nLevel += pTxt->bMagicLvl;
         } else if (nLevel < 99 - nQualityLevel / 2) {
@@ -223,12 +223,12 @@ std::string ItemLine(const std::string & sKey, D2UnitStrc * pItem) {
     char sz[512];
     snprintf(sz, sizeof(sz),
         " code=%s q=%d ilvl=%d file=%d pre=%u,%u,%u suf=%u,%u,%u rare=%u,%u flags=%08x sock=%u seed=%08x,%08x",
-        Code(pItem->nClassId).c_str(), CItems::GetItemQuality(pItem), CItems::ITEM_GetItemData_nItemLevel(pItem),
-        CItems::ITEM_GetItemData_nFileIndex(pItem),
+        Code(pItem->nClassId).c_str(), CItems::GetItemQuality(pItem), CItems::GetItemDataItemLevel(pItem),
+        CItems::GetItemDataFileIndex(pItem),
         CItems::GetMagicPrefix(pItem, 0), CItems::GetMagicPrefix(pItem, 1), CItems::GetMagicPrefix(pItem, 2),
         CItems::GetMagicSuffix(pItem, 0), CItems::GetMagicSuffix(pItem, 1), CItems::GetMagicSuffix(pItem, 2),
         CItems::GetRarePrefix(pItem), CItems::GetRareSuffix(pItem),
-        (unsigned)CItems::ITEM_GetItemData_eD2ItemFlag(pItem), (unsigned)CItems::ITEM_GetSocketsCount(pItem),
+        (unsigned)CItems::GetItemDataD2ItemFlag(pItem), (unsigned)CItems::GetSocketsCount(pItem),
         (unsigned)pItem->nInitSeed, (unsigned)CItems::GetModSeed(pItem));
     const std::string sLine = sKey + sz + " stats=" + StatDigest(pItem) + " bits=" + (nBytes > 0 ? Hex(aBits, nBytes) : std::string("error"));
     if (gpProbe) {
@@ -269,9 +269,9 @@ uint32_t MixSeed(uint32_t a, uint32_t b) {
 // The qualities a server asks for an item of this class: the rest are never asked for, and the
 // original halts on some of them (a rare rune finds no affix and reads affix 0's row).
 bool QualityApplies(int32_t nClassId, int nQuality) {
-    const BOOL bGear = CItems::TXT_ItemTypes_CheckEquivalence((uint32_t)nClassId, ITEMTYPE_Weapon) ||
-        CItems::TXT_ItemTypes_CheckEquivalence((uint32_t)nClassId, ITEMTYPE_AnyArmor);
-    const int32_t nType = (int32_t)CItems::TXT_Items_GetType((uint32_t)nClassId);
+    const BOOL bGear = CItems::ItemTypesCheckEquivalence((uint32_t)nClassId, ITEMTYPE_Weapon) ||
+        CItems::ItemTypesCheckEquivalence((uint32_t)nClassId, ITEMTYPE_AnyArmor);
+    const int32_t nType = (int32_t)CItems::ItemsGetType((uint32_t)nClassId);
     D2ItemTypesTxt * pType = nType >= 0 && nType < CItems::sgptDataTable->nTxtItemTypesSize ?
         CItems::sgptDataTable->pTxtItemTypes + nType : nullptr;
     if (!pType || pType->normal) {
@@ -340,7 +340,7 @@ struct ItemCase {
 int32_t ClassIdOf(const char * szCode) {
     uint32_t nTag = 0x20202020;
     memcpy(&nTag, szCode, strlen(szCode));
-    return D2Common::DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(nTag);
+    return D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(nTag);
 }
 
 void BuildTemplateCases(std::vector<ItemCase> & cases) {
@@ -415,7 +415,7 @@ void BuildTreasureClassCases(std::vector<ItemCase> & cases) {
     const int kMagicFind[] = { 0, 300, 1000 };
     uint32_t nCase = 0;
     for (uint16_t nTC = 1; nTC < 1100; nTC += 13) {
-        if (!D2Common::DATATBLS::MonsterTbls::TC_GetParsedTreasureClassByLevel(nTC, 0)) {
+        if (!D2Common::DATATBLS::MonsterTbls::TcGetParsedTreasureClassByLevel(nTC, 0)) {
             continue;
         }
         for (int nMagicFind : kMagicFind) {
@@ -438,7 +438,7 @@ void BuildTreasureClassCases(std::vector<ItemCase> & cases) {
 }
 
 // Indestructible (item_indesctructible, stat 152) comes only from the Properties.txt code
-// "indestruct" (func 20, ITEMPROP_SetIndestructible). In 1.14d's tables that is: 16 uniques, 5 set
+// "indestruct" (func 20, SetIndestructible). In 1.14d's tables that is: 16 uniques, 5 set
 // items, the magic suffix "of Ages" (alvl 50, weapons and armor except throwing and missile weapons),
 // the runewords Eternity, Oath and Death, and a socketed Zod rune. The cases below roll the ones the
 // item entry points can make, and bases that must never come out indestructible.
@@ -693,7 +693,7 @@ void RunCase(const ItemCase & c, std::vector<std::string> & lines) {
             ResetGameRolls(c.nGameSeed, c.nDifficulty);
             D2Game::GAME::Server::SetStat(gEngine.pVictim, UNITSTAT_level, c.nLevel);
             D2Game::GAME::Server::SetStat(gEngine.pAttacker, UNITSTAT_item_magicbonus, c.nMagicFind);
-            D2Common::Seed::InitSeed_Param_666(&gEngine.pVictim->sSeed, (int32_t)c.nVictimSeed);
+            D2Common::Seed::InitSeedParam666(&gEngine.pVictim->sSeed, (int32_t)c.nVictimSeed);
             D2UnitStrc * aDrops[16] = {};
             int nDrops = 0;
             Drop::SERVER_ITEM_RollItemAndGetTreasureClass(gEngine.pGame, gEngine.pVictim, gEngine.pAttacker, c.nTC,
@@ -774,7 +774,7 @@ std::string FirstDifference(const std::string & a, const std::string & b) {
 
 TEST_CASE("seed: the roll sequence is the 64-bit multiply-with-carry of the original") {
     D2SeedStrc tSeed;
-    D2Common::Seed::InitSeed_Param_666(&tSeed, 0x12345678);
+    D2Common::Seed::InitSeedParam666(&tSeed, 0x12345678);
     uint64_t nRef = ((uint64_t)0x29a << 32) | 0x12345678u;
     CHECK(tSeed.nSeedLow == 0x12345678u);
     CHECK(tSeed.nSeedHigh == 0x29au);
@@ -785,9 +785,9 @@ TEST_CASE("seed: the roll sequence is the 64-bit multiply-with-carry of the orig
         CHECK(tSeed.nSeedHigh == (uint32_t)(nRef >> 32));
     }
     D2SeedStrc tNeg;
-    D2Common::Seed::InitSeed_Param_666(&tNeg, -5);
+    D2Common::Seed::InitSeedParam666(&tNeg, -5);
     CHECK(tNeg.nSeedLow == 0xfffffffbu);
-    CHECK(D2Common::Seed::RANDOM_RandomNumberSelector(&tNeg, 1000) < 1000u);
+    CHECK(D2Common::Seed::RandomRandomNumberSelector(&tNeg, 1000) < 1000u);
 }
 
 TEST_CASE("drop: magic find diminishes past 110 as ITEMDROP_AdjustDrop does") {
@@ -798,7 +798,7 @@ TEST_CASE("drop: magic find diminishes past 110 as ITEMDROP_AdjustDrop does") {
 
 TEST_CASE("item: a magic item from fixed seeds has the same affixes") {
     ITEM_TEST_REQUIRE_GAME();
-    const int32_t nRing = D2Common::DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(0x206e6972);  // "rin "
+    const int32_t nRing = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(0x206e6972);  // "rin "
     REQUIRE(nRing >= 0);
     std::string sFirst;
     for (int nPass = 0; nPass < 2; nPass++) {
@@ -826,14 +826,14 @@ TEST_CASE("item: the save bitstream reads back to the same item") {
         for (int nQuality : { (int)QUALITY_SUPERIOR, (int)QUALITY_MAGIC, (int)QUALITY_RARE, (int)QUALITY_UNIQUE }) {
             uint32_t nTag = 0x20202020;
             memcpy(&nTag, szCode, strlen(szCode));
-            const int32_t nClassId = D2Common::DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(nTag);
+            const int32_t nClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(nTag);
             REQUIRE(nClassId >= 0);
             ResetGameRolls(MixSeed(0x5a, ++nCase), 0);
             D2UnitStrc * pItem = Drop::ITEM_CreateFromTemplate(nullptr, nClassId, gEngine.pGame, 0, (eD2ItemQuality)nQuality,
                 FALSE, FALSE, 70, 1, (int32_t)MixSeed(1, nCase), (int32_t)MixSeed(2, nCase));
             REQUIRE(pItem != nullptr);
             // A loaded item is not new (ITEM_CreateFromSaveData clears the flag): neither is this one.
-            CItems::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_NEW, 0);
+            CItems::EditItemDataItemFlag(pItem, ITEMFLAG_NEW, 0);
             uint8_t aBits[0x400] = {};
             const int32_t nBytes = CItems::SerializeItem(pItem, aBits, sizeof(aBits), (D2StatListExStrc *)1, 1, 0);
             REQUIRE(nBytes > 0);
@@ -1111,7 +1111,7 @@ Libd2Item FromTree(D2UnitStrc * pItem) {
     const bool bGold = t.sCode == "gld";
     t.nKind = bGold ? 1 : 2;
     t.nQuality = bGold ? 0 : CItems::GetItemQuality(pItem);
-    t.nItemLevel = bGold ? 0 : CItems::ITEM_GetItemData_nItemLevel(pItem);
+    t.nItemLevel = bGold ? 0 : CItems::GetItemDataItemLevel(pItem);
     if (!bGold) {
         for (int i = 0; i < 3; i++) {
             t.aPrefix[i] = CItems::GetMagicPrefix(pItem, i);
@@ -1120,11 +1120,11 @@ Libd2Item FromTree(D2UnitStrc * pItem) {
         t.nRarePrefix = CItems::GetRarePrefix(pItem);
         t.nRareSuffix = CItems::GetRareSuffix(pItem);
         const int q = t.nQuality;
-        t.nFileIndex = (q == 7 || q == 5 || q == 3 || q == 1) ? CItems::ITEM_GetItemData_nFileIndex(pItem) : 0;
-        t.nSockets = (int)CItems::ITEM_GetSocketsCount(pItem);
-        t.nEthereal = (CItems::ITEM_GetItemData_eD2ItemFlag(pItem) & ITEMFLAG_ETHEREAL) ? 1 : 0;
+        t.nFileIndex = (q == 7 || q == 5 || q == 3 || q == 1) ? CItems::GetItemDataFileIndex(pItem) : 0;
+        t.nSockets = (int)CItems::GetSocketsCount(pItem);
+        t.nEthereal = (CItems::GetItemDataD2ItemFlag(pItem) & ITEMFLAG_ETHEREAL) ? 1 : 0;
     }
-    t.nQuantity = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pItem, bGold ? UNITSTAT_gold : UNITSTAT_quantity, 0);
+    t.nQuantity = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pItem, bGold ? UNITSTAT_gold : UNITSTAT_quantity, 0);
     return t;
 }
 
@@ -1165,7 +1165,7 @@ TEST_CASE("libd2: the clean-room item port rolls the drops this tree rolls" * do
     // engine to roll as well (RD_ITEMROLL_LIBD2_CASES_OUT=<file>).
     std::vector<ItemCase> treeCases;
     for (const char * szTC : kLibd2TreasureClasses) {
-        D2ParsedTreasureClassStrc * pTC = D2Common::DATATBLS::MonsterTbls::TC_LookupTreasureClassByName(const_cast<char *>(szTC));
+        D2ParsedTreasureClassStrc * pTC = D2Common::DATATBLS::MonsterTbls::TcFindTreasureClassByName(const_cast<char *>(szTC));
         if (!pTC) {
             MESSAGE("no treasure class " << std::string(szTC) << " in the tables");
             continue;
@@ -1195,7 +1195,7 @@ TEST_CASE("libd2: the clean-room item port rolls the drops this tree rolls" * do
                     ResetGameRolls(nSeed ^ 0x5eed, 0);
                     D2Game::GAME::Server::SetStat(gEngine.pVictim, UNITSTAT_level, nLevel);
                     D2Game::GAME::Server::SetStat(gEngine.pAttacker, UNITSTAT_item_magicbonus, nMagicFind);
-                    D2Common::Seed::InitSeed_Param_666(&gEngine.pVictim->sSeed, (int32_t)nSeed);
+                    D2Common::Seed::InitSeedParam666(&gEngine.pVictim->sSeed, (int32_t)nSeed);
                     D2UnitStrc * aDrops[16] = {};
                     int nDrops = 0;
                     Drop::SERVER_ITEM_RollItemAndGetTreasureClass(gEngine.pGame, gEngine.pVictim, gEngine.pAttacker, nTC,

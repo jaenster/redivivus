@@ -313,20 +313,20 @@ void __stdcall dInitWallDraw() {
     char nRoomGreen;
     char nRoomBlue;
     char nRoomIntensity;
-    D2Common::Environment::DRLGENV_GetLightColorFromAct(Game::sgpDrlgAct, &gLightRed, &gLightGreen, &gLightBlue);
-    int32_t nIntensity = D2Common::Environment::DRLGENV_GetIntensityFromAct(Game::sgpDrlgAct);
+    D2Common::Environment::DrlgEnvGetLightColorFromAct(Game::sgpDrlgAct, &gLightRed, &gLightGreen, &gLightBlue);
+    int32_t nIntensity = D2Common::Environment::DrlgEnvGetIntensityFromAct(Game::sgpDrlgAct);
     gLightIntensity = (uint8_t)nIntensity;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     if (!pUnit) {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
-    D2Common::DUNGEON::Dungeon::GetRGB_IntensityFromRoom(pRoom, &nRoomIntensity, &nRoomRed, &nRoomGreen, &nRoomBlue);
+    D2Common::DUNGEON::Dungeon::GetRGBIntensityFromRoom(pRoom, &nRoomIntensity, &nRoomRed, &nRoomGreen, &nRoomBlue);
     if (!(nRoomRed != '\0' || nRoomGreen != '\0' || nRoomBlue != '\0')) {
       return;
     }

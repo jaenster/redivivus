@@ -1,7 +1,7 @@
 #pragma once
 
 // The original's min/max macros: the chosen argument is evaluated a second time, which is why a
-// call inside D2_MIN appears twice in the asm (ITEM_GetMaxSockCount in ITEMPROP_SetSockets).
+// call inside D2_MIN appears twice in the asm (GetMaxSockCount in SetSockets).
 #ifndef D2_MIN
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #endif

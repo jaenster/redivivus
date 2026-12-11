@@ -47,8 +47,8 @@
       "calledFunctions": [
         "SOUND_GetCurrentLevelId",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom"
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -70,9 +70,9 @@
       "calledFunctions": [
         "GetSoundEnv",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_Levels_GetLine"
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelsGetLine"
       ],
       "usedTypes": [
         "D2LevelsTxt",

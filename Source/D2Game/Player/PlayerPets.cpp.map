@@ -154,7 +154,7 @@
         "PETS_FreeOrKillPetList",
         "FindUnitFromTable",
         "IterateAllUnits",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "AllocDrlgDelete",
         "FreeServerUnit",
         "MONMODE_InitModeChange",
@@ -596,16 +596,16 @@
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
         "PETS_TeleportToRoom",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "PATH_GetCollisionMaskAt",
+        "GetCollisionMaskAt",
         "SetCurrentRoomInvalid",
         "UNITS_UpdateRoomClientVisibility",
-        "ROOM_LinkUnitToUpdateList",
+        "RoomLinkUnitToUpdateList",
         "MONSTERAI_RescheduleThink",
         "CheckIfMonsterIsDead",
-        "PATH_ChangeCollisionType"
+        "ChangeCollisionType"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1079,7 +1079,7 @@
       "calledFunctions": [
         "PETS_ManagePetsByType",
         "GetPlayerData",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "PLAYERPETS_FreeAllPetsInList",
         "PETS_RemoveDistantPets",
         "ROOM_SpawnPetsFromSaveData"
@@ -1606,8 +1606,8 @@
       "calledFunctions": [
         "GetCarry1FlagOfitem",
         "GetItemQuality",
-        "ITEM_GetItemData_nFileIndex",
-        "INV_GetUniqueItemsTxtLine"
+        "GetItemDataFileIndex",
+        "InvGetUniqueItemsTxtLine"
       ],
       "usedTypes": [
         "D2UniqueItemsTxt",

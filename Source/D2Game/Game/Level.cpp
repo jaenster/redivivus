@@ -187,11 +187,11 @@ void __fastcall SendAdjacentRoomUpdates(::SGAMEDATA * pGame, D2RoomStrc * pRoom,
     }
 
 #if D2_ARCH_X86
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, (D2RoomStrc***)&pGameSave, (int*)&nClient);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, (D2RoomStrc***)&pGameSave, (int*)&nClient);
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
     // nClient is pointer-sized but the count is written as an int; the slot holds the room list.
     nClient = 0;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, (D2RoomStrc***)&pGameSave, (int*)&nClient);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, (D2RoomStrc***)&pGameSave, (int*)&nClient);
 #endif
     int nRoomIdx = 0;
     if (nClient <= 0) {
@@ -221,7 +221,7 @@ void __fastcall GAME_SendRemoveObjectsForAdjacentRooms(D2RoomStrc * pRoom, D2Cli
       exit(-1);
     } else {
       D2UnitStrc* pPlayerUnit_lcl;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
       pPlayerUnit_lcl = Clients::CLIENTS_GetControlUnit(pClient, 0);
       if (!pPlayerUnit_lcl) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x88);
@@ -295,9 +295,9 @@ void __fastcall CLIENT_RevealRoomAndSendUnits(::SGAMEDATA * pGame, D2RoomStrc * 
     }
 
     {
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
-      SCmd::NET_D2GS_SERVER_Send_0x07_MapReveal(pClient, D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom), (uint16_t)sRoomCoords.sTileRect.left, (uint16_t)sRoomCoords.sTileRect.top);
-      D2Common::DUNGEON::Dungeon::DRLGROOM_AddClientToRoom(pRoom, pClient);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
+      SCmd::NET_D2GS_SERVER_Send_0x07_MapReveal(pClient, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom), (uint16_t)sRoomCoords.sTileRect.left, (uint16_t)sRoomCoords.sTileRect.top);
+      D2Common::DUNGEON::Dungeon::DrlgRoomAddClientToRoom(pRoom, pClient);
       if ((uint32_t)pRoom->nClientsCount <= 1) {
         LEVEL_RescheduleRoomMonsterThink(pGameSave, pRoom);
       }
@@ -329,13 +329,13 @@ void __fastcall RoomClearForClientAndHideMap(::SGAMEDATA * pGame, D2RoomStrc * p
         UNIT::SUnitMsg::SendRemoveObject(pRoomUnit, pClient);
       }
 
-      D2Common::DUNGEON::Dungeon::DRLGROOM_RemoveClientFromRoom(pRoom, pClient);
+      D2Common::DUNGEON::Dungeon::DrlgRoomRemoveClientFromRoom(pRoom, pClient);
       if (!pRoom->nClientsCount) {
         LEVEL_RemoveRoomMonsterTimers(pGameSave, pRoom);
       }
 
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
-      SCmd::NET_D2GS_SERVER_Send_0x08_REMOVEROOM(pClient, D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom), (uint16_t)sRoomCoords.sTileRect.left, (uint16_t)sRoomCoords.sTileRect.top);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
+      SCmd::NET_D2GS_SERVER_Send_0x08_REMOVEROOM(pClient, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom), (uint16_t)sRoomCoords.sTileRect.left, (uint16_t)sRoomCoords.sTileRect.top);
       return;
     }
 }
@@ -350,9 +350,9 @@ void __fastcall CLIENT_RemoveFromAdjacentRooms(D2RoomStrc * pRoom, D2ClientStrc 
       exit(-1);
     }
 
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
     for (nRoomIdx = 0; nRoomIdx < nRoomCount; nRoomIdx++) {
-      D2Common::DUNGEON::Dungeon::DRLGROOM_RemoveClientFromRoom(ppAdjacentRooms[nRoomIdx], nClientId);
+      D2Common::DUNGEON::Dungeon::DrlgRoomRemoveClientFromRoom(ppAdjacentRooms[nRoomIdx], nClientId);
     }
 }
 
@@ -368,7 +368,7 @@ void __fastcall TellClientToLoadAct(::SGAMEDATA * pGame, D2ClientStrc * pClient)
     _byActNoArg = (uint32_t)((uint32_t)((uint32_t)uStack_7 & 0xffffffu) << 8 | (uint32_t)(uint8_t)bActNo);
     eD2LevelId eTownLevelId = D2Common::DUNGEON::Dungeon::GetTownLevelIdFromAct(pGame->pAct[bActNo]);
     SCmd::NET_D2GS_SERVER_Send_0x03_NEWACT(pClient, '\x03', (uint8_t)_byActNoArg, pGame->pInitSeed.nSeedLow, pGame->pInitSeed.nSeedHigh, (uint16_t)eTownLevelId);
-    D2Common::Environment::DRLGENV_GetCycleIndex_Ticks_EclipseFromAct(pGame->pAct[bActNo], &nCycleOut, &nTicksOut, (BOOL*)bEclipseOut);
+    D2Common::Environment::DrlgEnvGetCycleIndexTicksEclipseFromAct(pGame->pAct[bActNo], &nCycleOut, &nTicksOut, (BOOL*)bEclipseOut);
     sPacket.nHeader = 'S';
     sPacket.nCycleIndex = nCycleOut;
     sPacket.nTicks = nTicksOut;
@@ -433,7 +433,7 @@ void __fastcall CLIENT_WarpToAct(::SGAMEDATA * pGame, D2ClientStrc * pClient, eD
         PLAYER::PlayerPets::PETS_FreeAllPetsByType(pGameSave, pUnit);
       }
 
-      D2Common::Skills::STATES_RemoveDisguiseStates(pUnit);
+      D2Common::Skills::StatesRemoveDisguiseStates(pUnit);
       bIsArena = D2Common::Units::GetUnitSizeX(pUnit);
       pSpawnRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(*ppSpawnActOut, eLevel, nSpawnTypeOrMode, &nSpawnX, &nSpawnY, bIsArena);
       if (!pSpawnRoom) {
@@ -444,7 +444,7 @@ void __fastcall CLIENT_WarpToAct(::SGAMEDATA * pGame, D2ClientStrc * pClient, eD
       eCollisionFlag = 0x1c89;
       ptSpawnPos.x = nSpawnX;
       ptSpawnPos.y = nSpawnY;
-      pSpawnRoom = D2Common::Collision::GetFreeCoordinates_WithIncrementValue(pSpawnRoom, &ptSpawnPos, D2Common::Units::GetUnitSizeX(pUnit), eCollisionFlag, nSearchRadius);
+      pSpawnRoom = D2Common::Collision::GetFreeCoordinatesWithIncrementValue(pSpawnRoom, &ptSpawnPos, D2Common::Units::GetUnitSizeX(pUnit), eCollisionFlag, nSearchRadius);
       if (!pSpawnRoom) {
         return;
       }
@@ -452,15 +452,15 @@ void __fastcall CLIENT_WarpToAct(::SGAMEDATA * pGame, D2ClientStrc * pClient, eD
       nSpawnX = ptSpawnPos.x;
       nSpawnY = ptSpawnPos.y;
       pDynamicPath = pUnit->pPath.pDynamicPath;
-      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      bCollisionOk = D2Common::PATH::Path::PATH_GetCollisionMaskAt(pDynamicPath, pUnit, nullptr, 0, 0);
+      pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      bCollisionOk = D2Common::PATH::Path::GetCollisionMaskAt(pDynamicPath, pUnit, nullptr, 0, 0);
       if (!bCollisionOk) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d1);
         exit(-1);
       }
 
       UNIT::SUnit::UNITS_UpdateRoomClientVisibility(pGameSave, pUnit, pRoom);
-      bCollisionOk = D2Common::PATH::Path::PATH_GetCollisionMaskAt(pDynamicPath, pUnit, pSpawnRoom, (uint16_t)nSpawnX, (uint16_t)nSpawnY);
+      bCollisionOk = D2Common::PATH::Path::GetCollisionMaskAt(pDynamicPath, pUnit, pSpawnRoom, (uint16_t)nSpawnX, (uint16_t)nSpawnY);
       if (!bCollisionOk) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d6);
         exit(-1);
@@ -473,10 +473,10 @@ void __fastcall CLIENT_WarpToAct(::SGAMEDATA * pGame, D2ClientStrc * pClient, eD
       pUnit->pDrlgAct = *ppSpawnActOut;
       TellClientToLoadAct(pGameSave, pClient);
       Clients::CLIENT_SetRoom(pClient, pSpawnRoom);
-      D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+      D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
       pUnit->eUnitFlagsEx |= UNITFLAGEX_TELEPORTED;
       UNIT::SUnit::UNITS_UpdateRoomClientVisibility(pGameSave, pUnit, nullptr);
-      D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+      D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
       if (UnitGetType(pUnit) != UNIT_PLAYER) {
         return;
       }
@@ -499,9 +499,9 @@ void __fastcall InitLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2LevelId eL
     }
 
     eD2LevelId eCurLevelId = LEVEL_None;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
-      eCurLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+      eCurLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     }
 
     eAct eClientAct = Clients::GetAct(pClient);
@@ -546,12 +546,12 @@ void __fastcall ProcessUnitUpdateFlags(::SGAMEDATA * pGame) {
       D2DrlgActStrc* pDrlgAct;
       pDrlgAct = *act;
       if (pDrlgAct && pDrlgAct->eLevelIdFirst != LEVEL_None) {
-        for (pRoom = D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomFromAct(pDrlgAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
+        for (pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(pDrlgAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
           for (pUnit = pRoom->pUnitUpdate; pUnit; pUnit = pUnit->pChangeNextUnit) {
             UNIT::SUnit::UNITS_ClearUpdateData(pGame, pUnit);
           }
 
-          D2Common::Unit::ROOM_ClearUnitUpdateList(pRoom);
+          D2Common::Unit::RoomClearUnitUpdateList(pRoom);
         }
 
         (*act)->eLevelIdFirst = LEVEL_None;
@@ -564,7 +564,7 @@ void __fastcall ProcessUnitUpdateFlags(::SGAMEDATA * pGame) {
     Arena::ARENA_ClearUpdateFlag(pGame);
 }
 
-// Counts the rooms of pGame->pAct[nAct] (DRLGROOM_GetRoomFromAct, pDrlgRoomNext chain); halts (line 660) when nAct >= 5.
+// Counts the rooms of pGame->pAct[nAct] (DrlgRoomGetRoomFromAct, pDrlgRoomNext chain); halts (line 660) when nAct >= 5.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall LEVEL_CountRoomsInAct(::SGAMEDATA * pGame, uint8_t nAct) {
     if (nAct >= 5) {
@@ -573,7 +573,7 @@ int __fastcall LEVEL_CountRoomsInAct(::SGAMEDATA * pGame, uint8_t nAct) {
     }
 
     D2DrlgActStrc* pAct = pGame->pAct[nAct];
-    D2RoomStrc* pRoom = D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomFromAct(pAct);
+    D2RoomStrc* pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(pAct);
     int iVar1 = 0;
     for (; pRoom; pRoom = pRoom->pDrlgRoomNext) {
       iVar1++;

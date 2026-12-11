@@ -61,7 +61,7 @@ struct D2DynamicPathStrc {
     /* 0x064 */ uint8_t nDirection; // Current facing direction 0-63
     /* 0x065 */ uint8_t nNewDirection; // New direction being turned toward
     /* 0x066 */ uint8_t nDiffDirection; // Direction diff for smooth turning
-    /* 0x067 */ uint8_t nMissileSubOffset; // Secondary missile offset param (dead code - PATH_SetMissileOffsets has 0 callers)
+    /* 0x067 */ uint8_t nMissileSubOffset; // Secondary missile offset param (dead code - SetMissileOffsets has 0 callers)
     /* 0x068 */ uint8_t nMissileOffset; // Missile angular offset (used in ApplyMissileOffset)
     /* 0x069 */ uint8_t _pad69; // Unused padding
     /* 0x06A */ int nDirectionVectorX; // Direction unit vector X (fixed-point)
@@ -82,7 +82,7 @@ struct D2DynamicPathStrc {
     /* 0x095 */ uint8_t _pad95; // Alignment padding
     /* 0x096 */ uint8_t _pad96; // Alignment padding
     /* 0x097 */ uint8_t _pad97; // Alignment padding
-    /* 0x098 */ int nDirOffset; // Direction offset per path type (set by PATH_SetPathType)
+    /* 0x098 */ int nDirOffset; // Direction offset per path type (set by SetPathType)
     /* 0x09C */ D2PathPointStrc PathPoints[78]; // Path waypoints array (78 entries, index 0=current pos, 1-77=waypoints)
     /* 0x1D4 */ int nSaveCoordsSize; // Number of saved collision coords / init coords size
     /* 0x1D8 */ D2PathPointStrc SaveCoords[10]; // Saved collision test coords / init coords

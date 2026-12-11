@@ -90,7 +90,7 @@ typedef uint8_t (__fastcall *fpLevelDataFn2)(D2DrlgLevelStrc * pDrlgLevel, int n
 namespace D2Common::Drlg {
 
 // Returns whether the room's selected preset is a single-file type.
-BOOL __fastcall DRLGMAZE_IsPresetSingleFile(D2DrlgLevelStrc * pDrlgMap) {
+BOOL __fastcall IsPresetSingleFile(D2DrlgLevelStrc * pDrlgMap) {
     if (!pDrlgMap) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c);
       exit(-1);
@@ -109,7 +109,7 @@ BOOL __fastcall DRLGMAZE_IsPresetSingleFile(D2DrlgLevelStrc * pDrlgMap) {
 namespace D2Common::Drlg::Maze {
 
 // Positions a replacement DRLG room adjacent to an existing room in one of 8 directions (0-7: W, N, E, S, and the four diagonals) by computing the new room's world position from the source room's position and size, then validates the placement: walks the source room's orth (adjacency) list calling FreeRoomEx, and returns the Manhattan-distance-based fitness from ComputeRectanglesManhattanDistance. Returns 0/false (as a float-derived bool) if any adjacency check fails or direction is out of range. Mutates pNewRoom's coords in place. (pRoomExStrc passed in ESI.)
-static int __stdcall DRLGMAZE_PlaceRoomAdjacent(D2RoomExStrc * pRoomExStrc, int nDirection, D2RoomExStrc * pNewRoom) {
+static int __stdcall PlaceRoomAdjacent(D2RoomExStrc * pRoomExStrc, int nDirection, D2RoomExStrc * pNewRoom) {
     D2DrlgCoordsStrc* pCoords = &pNewRoom->sCoords;
     switch (nDirection) {
       case 0:
@@ -147,12 +147,12 @@ static int __stdcall DRLGMAZE_PlaceRoomAdjacent(D2RoomExStrc * pRoomExStrc, int 
     }
 
     for (D2DrlgOrthStrc* pOrth = pRoomExStrc->pOrth; pOrth; pOrth = pOrth->pNext) {
-      if (!DrlgRoom::DRLGROOM_CoordsWithinDistance(pCoords, pOrth->psCoordinatesAndSize, 0)) {
+      if (!DrlgRoom::CoordsWithinDistance(pCoords, pOrth->psCoordinatesAndSize, 0)) {
         return 0;
       }
     }
 
-    return DrlgRoom::DRLGROOM_IsRoomClearOfOthers(pNewRoom->pLevel, pNewRoom, pRoomExStrc, 0);
+    return DrlgRoom::IsRoomClearOfOthers(pNewRoom->pLevel, pNewRoom, pRoomExStrc, 0);
 }
 
 // Gives a maze room the room size of its level's LvlMaze.txt record.
@@ -168,7 +168,7 @@ static inline BOOL DRLGMAZE_IsPresetUnsetInline(D2RoomExStrc * pRoomEx) {
 }
 
 // Directly sets a room's preset ID and variant in pRoomExData. Writes nPresetId and nVariant (stack arg) to the room data, and sets or clears the 'has preset' flag based on bHasPreset (stack arg). Returns the room pointer. No callers found (dead code).
-static D2_INLINE D2RoomExStrc * __stdcall DRLGMAZE_SetRoomPresetDirect(D2RoomExStrc * pRoomEx, int nPresetId, int32_t nVariant, int32_t bHasPreset) {
+static D2_INLINE D2RoomExStrc * __stdcall sSetRoomPresetDirect(D2RoomExStrc * pRoomEx, int nPresetId, int32_t nVariant, int32_t bHasPreset) {
     D2DrlgPresetRoomStrc* pDVar1 = pRoomEx->pRoomExData.pRoomExDataPreset;
     pDVar1->nLevelPrest = nPresetId;
     pDVar1->nPickedFile = nVariant;
@@ -188,7 +188,7 @@ static void DRLGMAZE_SetPickedFile(D2RoomExStrc * pRoomEx, int nPickedFile) {
 
 // Selects the maze/preset .ds1 room file for a DRLG room based on its connectivity and level type. Walks the room's orth (connection) list to build a 4-bit direction bitmask (SE=1,SW=2,NW=4,NE=8), then maps that mask to a global preset index using the room's level-type: most level types add a fixed base offset to the mask, while special types (0xE,0xF,0x17,0x20,0x23) index gaMazePresetLookup/gaMazePresetLookupExt tables, with extra per-eD2LevelId overrides (e.g. specific Worldstone/Throne rooms). Writes the chosen preset index and variant into pRoomEx->pRoomExData[0]/[1] and sets a placement flag in [3]. Returns pRoomEx.
 // 1.14d mac: 00153854
-static D2RoomExStrc * __stdcall DRLGMAZE_PickRoomPreset(D2RoomExStrc * pRoomEx, int dwParam2) {
+static D2RoomExStrc * __stdcall sPickRoomPreset(D2RoomExStrc * pRoomEx, int dwParam2) {
     // Static local variables (originally global data)
     static int gaMazePresetLookupExt[16][2] = {
     {},
@@ -207,7 +207,7 @@ static D2RoomExStrc * __stdcall DRLGMAZE_PickRoomPreset(D2RoomExStrc * pRoomEx, 
     {},
     {},
     {}
-}; D2_STATIC_GUARD(gaMazePresetLookupExt, "D2Common::Drlg::Maze::DRLGMAZE_PickRoomPreset::gaMazePresetLookupExt");
+}; D2_STATIC_GUARD(gaMazePresetLookupExt, "D2Common::Drlg::Maze::sPickRoomPreset::gaMazePresetLookupExt");
     static int gaMazePresetLookup[16][3] = {
     {},
     {},
@@ -225,7 +225,7 @@ static D2RoomExStrc * __stdcall DRLGMAZE_PickRoomPreset(D2RoomExStrc * pRoomEx, 
     {},
     {},
     {}
-}; D2_STATIC_GUARD(gaMazePresetLookup, "D2Common::Drlg::Maze::DRLGMAZE_PickRoomPreset::gaMazePresetLookup");
+}; D2_STATIC_GUARD(gaMazePresetLookup, "D2Common::Drlg::Maze::sPickRoomPreset::gaMazePresetLookup");
 
     uint32_t nPresetIndex = 0;
     int nVariant = -1;
@@ -309,7 +309,7 @@ static D2RoomExStrc * __stdcall DRLGMAZE_PickRoomPreset(D2RoomExStrc * pRoomEx, 
         nPresetIndex += 0x344;
         break;
       case 0x21:
-        if (!DRLGMAZE_IsPresetSingleFile(pLevel)) {
+        if (!IsPresetSingleFile(pLevel)) {
           nPresetIndex += 0x3ea;
         }
         break;
@@ -343,18 +343,18 @@ static D2RoomExStrc * __stdcall DRLGMAZE_PickRoomPreset(D2RoomExStrc * pRoomEx, 
 
 // Searches the room's preset list for a matching preset ID, then replaces it with the new values from the stack args. Returns the matching node or 0.
 // 1.14d mac: 001532ed
-static D2_INLINE D2RoomExStrc * __stdcall DRLGMAZE_FindAndReplacePreset(D2DrlgLevelStrc * pCtx, int nPresetId, int nNewPresetId, int nNewArg1, int nEnableFlag) {
+static D2_INLINE D2RoomExStrc * __stdcall sFindAndReplacePreset(D2DrlgLevelStrc * pCtx, int nPresetId, int nNewPresetId, int nNewArg1, int nEnableFlag) {
     for (D2RoomExStrc* pRoomEx = pCtx->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
       if (DRLGMAZE_IsPresetUnsetInline(pRoomEx) && pRoomEx->pRoomExData.pRoomExDataPreset->nLevelPrest == nPresetId) {
-        return DRLGMAZE_SetRoomPresetDirect(pRoomEx, nNewPresetId, nNewArg1, nEnableFlag);
+        return sSetRoomPresetDirect(pRoomEx, nNewPresetId, nNewArg1, nEnableFlag);
       }
     }
 
     return nullptr;
 }
 
-// Iterates every room in pRoomEx's level and, for eligible non-preset neighbor pairs that are adjacent but not already linked, rolls the neighbor's seed against LvlMazeTxt.Merge to decide whether to merge them. On a hit, allocates orthogonal link nodes between the two rooms and calls DRLGMAZE_PickRoomPreset on the neighbor.
-void __stdcall DRLGMAZE_PickRoomPresets(D2RoomExStrc * pRoomEx) {
+// Iterates every room in pRoomEx's level and, for eligible non-preset neighbor pairs that are adjacent but not already linked, rolls the neighbor's seed against LvlMazeTxt.Merge to decide whether to merge them. On a hit, allocates orthogonal link nodes between the two rooms and calls sPickRoomPreset on the neighbor.
+void __stdcall PickRoomPresets(D2RoomExStrc * pRoomEx) {
     BOOL _bWithinDistance;
     bool bWithinDistance;
     eDrlgDirection nDirection;
@@ -373,7 +373,7 @@ void __stdcall DRLGMAZE_PickRoomPresets(D2RoomExStrc * pRoomEx) {
       if (pNeighbor != pRoomEx && DRLGMAZE_IsPresetUnsetInline(pNeighbor)) {
         nDeltaX = 0;
         nDeltaY = 0;
-        _bWithinDistance = DrlgRoom::DRLGCOORDS_IsWithinDistance(&pRoomEx->sCoords, &pNeighbor->sCoords, 1, &nDeltaX, &nDeltaY);
+        _bWithinDistance = DrlgRoom::IsWithinDistance(&pRoomEx->sCoords, &pNeighbor->sCoords, 1, &nDeltaX, &nDeltaY);
         if (!_bWithinDistance && nDeltaX != nDeltaY) {
           for (pOrth = pRoomEx->pOrth; pOrth; pOrth = pOrth->pNext) {
             if (pOrth->pLink.pRoomEx == pNeighbor) {
@@ -385,8 +385,8 @@ void __stdcall DRLGMAZE_PickRoomPresets(D2RoomExStrc * pRoomEx) {
           if ((int)(sNewSeed % 1000) < pMazeTxt->Merge) {
             nDirection = GetDirectionFromCoordinates(&pNeighbor->sCoords, &pRoomEx->sCoords);
             if (nDirection != DIRECTION_INVALID) {
-              DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pNeighbor, pRoomEx, nDirection);
-              DRLGMAZE_PickRoomPreset(pNeighbor, 1);
+              DrlgRoom::AllocNodesForBothRoomEx(pNeighbor, pRoomEx, nDirection);
+              sPickRoomPreset(pNeighbor, 1);
             }
           }
         }
@@ -399,18 +399,18 @@ void __stdcall DRLGMAZE_PickRoomPresets(D2RoomExStrc * pRoomEx) {
 
 // Allocates a new maze room, sets its size from LvlMaze.txt, attempts to replace the source room at the given direction, and picks presets if successful. EDI is callee-saved, not a parameter: pushed at 00670d79 and overwritten at 00670d84 before any read (1.14d asm).
 // 1.14d mac: 001535f2
-static D2_INLINE D2RoomExStrc * __stdcall AllocateRoomEx(D2RoomExStrc * pSourceRoom, eDrlgDirection eNeighborDir, int bPickPresets) {
-    D2RoomExStrc* pDrlgRoomExAllocated = DrlgRoom::DRLGROOMEX_AllocRoomEx(pSourceRoom->pLevel, 2);
+static D2_INLINE D2RoomExStrc * __stdcall sAllocRoomEx(D2RoomExStrc * pSourceRoom, eDrlgDirection eNeighborDir, int bPickPresets) {
+    D2RoomExStrc* pDrlgRoomExAllocated = DrlgRoom::AllocRoomEx(pSourceRoom->pLevel, 2);
     DRLGMAZE_SetRoomSizeFromMazeTxtInline(pDrlgRoomExAllocated);
-    int bReplaced = DRLGMAZE_PlaceRoomAdjacent(pSourceRoom, eNeighborDir, pDrlgRoomExAllocated);
+    int bReplaced = PlaceRoomAdjacent(pSourceRoom, eNeighborDir, pDrlgRoomExAllocated);
     if (!bReplaced) {
-      DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pDrlgRoomExAllocated);
+      DrlgRoom::FreeDrlgRoomEx2(pDrlgRoomExAllocated);
       return nullptr;
     }
 
-    DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pSourceRoom, pDrlgRoomExAllocated, eNeighborDir);
+    DrlgRoom::AllocNodesForBothRoomEx(pSourceRoom, pDrlgRoomExAllocated, eNeighborDir);
     if (bPickPresets) {
-      DRLGMAZE_PickRoomPresets(pDrlgRoomExAllocated);
+      PickRoomPresets(pDrlgRoomExAllocated);
     }
 
     DrlgRoom::AddRoomExToLevel(pSourceRoom->pLevel, pDrlgRoomExAllocated);
@@ -418,14 +418,14 @@ static D2_INLINE D2RoomExStrc * __stdcall AllocateRoomEx(D2RoomExStrc * pSourceR
 }
 
 // 1.14d mac: 0015337a
-static D2RoomExStrc * __stdcall DRLGMAZE_AllocRoomExAndPickPreset(D2RoomExStrc * pSourceRoom, eDrlgDirection eDir, uint32_t argPresetIndex, uint32_t argVariant, int32_t argPickSource) {
-    D2RoomExStrc* pNewRoom = AllocateRoomEx(pSourceRoom, eDir, FALSE);
+static D2RoomExStrc * __stdcall sAllocRoomExAndPickPreset(D2RoomExStrc * pSourceRoom, eDrlgDirection eDir, uint32_t argPresetIndex, uint32_t argVariant, int32_t argPickSource) {
+    D2RoomExStrc* pNewRoom = sAllocRoomEx(pSourceRoom, eDir, FALSE);
     if (!pNewRoom) {
       return nullptr;
     }
 
     if (argPickSource) {
-      DRLGMAZE_PickRoomPreset(pSourceRoom, 1);
+      sPickRoomPreset(pSourceRoom, 1);
     }
 
     D2DrlgPresetRoomStrc* pPreset = pNewRoom->pRoomExData.pRoomExDataPreset;
@@ -435,7 +435,7 @@ static D2RoomExStrc * __stdcall DRLGMAZE_AllocRoomExAndPickPreset(D2RoomExStrc *
     return pNewRoom;
 }
 
-// DRLGMAZE_AllocRoomAndPickPreset - Maze.cpp
+// sAllocRoomAndPickPreset - Maze.cpp
 // Allocates a new RoomEx adjacent to the given room in the specified
 // direction by calling AllocateRoomEx. If allocation succeeds:
 //   - If bPickPresets (EDI, pushed at 00670e7a as AllocateRoomEx's
@@ -446,14 +446,14 @@ static D2RoomExStrc * __stdcall DRLGMAZE_AllocRoomExAndPickPreset(D2RoomExStrc *
 // No call, jump or stored address reaches 00670e70 in 1.14d (byte scan for
 // the absolute and rel32 forms); only its sibling 00670de0 is called.
 // 1.14d mac: 001535ba
-static D2_INLINE D2RoomExStrc * __stdcall DRLGMAZE_AllocRoomAndPickPreset(D2RoomExStrc * pSourceRoom, int bPickPresets, eDrlgDirection eDirection) {
-    D2RoomExStrc* pNewRoom = AllocateRoomEx(pSourceRoom, eDirection, bPickPresets);
+static D2_INLINE D2RoomExStrc * __stdcall sAllocRoomAndPickPreset(D2RoomExStrc * pSourceRoom, int bPickPresets, eDrlgDirection eDirection) {
+    D2RoomExStrc* pNewRoom = sAllocRoomEx(pSourceRoom, eDirection, bPickPresets);
     if (pNewRoom) {
       if (bPickPresets) {
-        DRLGMAZE_PickRoomPreset(pSourceRoom, 1);
+        sPickRoomPreset(pSourceRoom, 1);
       }
 
-      DRLGMAZE_PickRoomPreset(pNewRoom, 1);
+      sPickRoomPreset(pNewRoom, 1);
     }
 
     return pNewRoom;
@@ -462,17 +462,17 @@ static D2_INLINE D2RoomExStrc * __stdcall DRLGMAZE_AllocRoomAndPickPreset(D2Room
 // Scans the level's room list for the first non-preset room, allocates a new RoomEx at the maze tile size, attempts to place it adjacent in nDirection via ReplaceRoomWithNewRoom, and on success links both rooms, adds the new room to the level, assigns nPresetIndex/nVariant, and marks it as having a preset DS1. Returns the new room pointer or NULL on failure.
 // codegen-chosen: the room setup as an expanded helper, so the search loop leaves by break
 static D2_FORCEINLINE D2RoomExStrc * DRLGMAZE_AllocSpecialPresetRoom(D2RoomExStrc * pRoomEx, int32_t nDirection, int32_t nPresetIndex, int32_t nVariant) {
-    D2RoomExStrc* pNewRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pRoomEx->pLevel, 2);
+    D2RoomExStrc* pNewRoom = DrlgRoom::AllocRoomEx(pRoomEx->pLevel, 2);
     D2LvlMazeTxt* pMazeTxt = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
     pNewRoom->sCoords.WorldSize.x = pMazeTxt->SizeX;
     pNewRoom->sCoords.WorldSize.y = pMazeTxt->SizeY;
-    if (!DRLGMAZE_PlaceRoomAdjacent(pRoomEx, nDirection, pNewRoom)) {
-      DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
+    if (!PlaceRoomAdjacent(pRoomEx, nDirection, pNewRoom)) {
+      DrlgRoom::FreeDrlgRoomEx2(pNewRoom);
       pNewRoom = 0;
     } else {
-      DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pRoomEx, pNewRoom, nDirection);
+      DrlgRoom::AllocNodesForBothRoomEx(pRoomEx, pNewRoom, nDirection);
       DrlgRoom::AddRoomExToLevel(pRoomEx->pLevel, pNewRoom);
-      DRLGMAZE_PickRoomPreset(pRoomEx, 1);
+      sPickRoomPreset(pRoomEx, 1);
       D2DrlgPresetRoomStrc* pPreset = pNewRoom->pRoomExData.pRoomExDataPreset;
       pPreset->nLevelPrest = nPresetIndex;
       pPreset->nPickedFile = nVariant;
@@ -482,7 +482,7 @@ static D2_FORCEINLINE D2RoomExStrc * DRLGMAZE_AllocSpecialPresetRoom(D2RoomExStr
     return pNewRoom;
 }
 
-static D2RoomExStrc * __stdcall DRLGMAZE_AddSpecialPreset(int32_t nDirection, int32_t nPresetIndex, int32_t nVariant, D2DrlgLevelStrc * pLevel) {
+static D2RoomExStrc * __stdcall sAddSpecialPreset(int32_t nDirection, int32_t nPresetIndex, int32_t nVariant, D2DrlgLevelStrc * pLevel) {
     D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst;
     D2RoomExStrc* pNewRoom = 0;
     while (pRoomEx) {
@@ -499,43 +499,43 @@ static D2RoomExStrc * __stdcall DRLGMAZE_AddSpecialPreset(int32_t nDirection, in
     return pNewRoom;
 }
 
-// DRLG maze generator: builds a closed rectangular ring/grid of maze RoomEx blocks starting from pLevel->pRoomExFirst. Allocates rooms (DRLGROOMEX_AllocRoomEx), sizes them from the maze .txt (D2LvlMazeTxt SizeX/SizeY), and links them in the four cardinal directions (dir codes 1/0/3/2) via ReplaceRoomWithNewRoom + DRLGROOMEX_AllocNodesForBothRoomEx, freeing rooms whose placement fails. nGridSize sets the side length (e.g. 2 => 2x2). Finally closes the loop by linking the last room back to the first and picks presets for each room.
+// DRLG maze generator: builds a closed rectangular ring/grid of maze RoomEx blocks starting from pLevel->pRoomExFirst. Allocates rooms (AllocRoomEx), sizes them from the maze .txt (D2LvlMazeTxt SizeX/SizeY), and links them in the four cardinal directions (dir codes 1/0/3/2) via ReplaceRoomWithNewRoom + AllocNodesForBothRoomEx, freeing rooms whose placement fails. nGridSize sets the side length (e.g. 2 => 2x2). Finally closes the loop by linking the last room back to the first and picks presets for each room.
 // 1.14d mac: 0015317b
-static void __stdcall DRLGMAZE_BuildRoomGrid(int32_t nGridSize, D2DrlgLevelStrc * pLevel) {
+static void __stdcall sBuildRoomGrid(int32_t nGridSize, D2DrlgLevelStrc * pLevel) {
     D2RoomExStrc* pFirstRoom = pLevel->pRoomExFirst;
     D2RoomExStrc* pRoomEx = pFirstRoom;
     int nCount1 = nGridSize - 1;
     if (nCount1 > 0) {
       int i = nCount1;
       do {
-        pRoomEx = DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, TRUE, 1);
+        pRoomEx = sAllocRoomAndPickPreset(pRoomEx, TRUE, 1);
       } while (--i);
     }
     int nCount0 = nGridSize - 1;
     if (nCount0 > 0) {
       int i = nCount0;
       do {
-        pRoomEx = DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, TRUE, 0);
+        pRoomEx = sAllocRoomAndPickPreset(pRoomEx, TRUE, 0);
       } while (--i);
     }
     int nCount3 = nGridSize - 1;
     if (nCount3 > 0) {
       int i = nCount3;
       do {
-        pRoomEx = DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, TRUE, 3);
+        pRoomEx = sAllocRoomAndPickPreset(pRoomEx, TRUE, 3);
       } while (--i);
     }
     int nCount2 = nGridSize - 2;
     if (nCount2 > 0) {
       int i = nCount2;
       do {
-        pRoomEx = DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, TRUE, 2);
+        pRoomEx = sAllocRoomAndPickPreset(pRoomEx, TRUE, 2);
       } while (--i);
     }
 
-    DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pRoomEx, pFirstRoom, 2);
-    DRLGMAZE_PickRoomPreset(pRoomEx, 1);
-    DRLGMAZE_PickRoomPreset(pFirstRoom, 1);
+    DrlgRoom::AllocNodesForBothRoomEx(pRoomEx, pFirstRoom, 2);
+    sPickRoomPreset(pRoomEx, 1);
+    sPickRoomPreset(pFirstRoom, 1);
 }
 
 D2RoomExStrc * __fastcall GetRandomRoomExFromLevel(D2DrlgLevelStrc * pLevel) {
@@ -572,19 +572,19 @@ void __stdcall ActualLevelGeneration(D2DrlgLevelStrc * pLevel) {
       nRandDirection = D2_SeedRoll(&pRoomEx->sSeed);
       nRandDirection &= 3;
       if (DRLGMAZE_IsPresetUnsetInline(pRoomEx)) {
-        pRoomExNew = DrlgRoom::DRLGROOMEX_AllocRoomEx(pRoomEx->pLevel, 2);
+        pRoomExNew = DrlgRoom::AllocRoomEx(pRoomEx->pLevel, 2);
         pMazeTxt = pRoomExNew->pLevel->pDrlgLevelData.pTxtLvlMaze;
         pRoomExNew->sCoords.WorldSize.x = pMazeTxt->SizeX;
         pRoomExNew->sCoords.WorldSize.y = pMazeTxt->SizeY;
-        bReplaceResult = DRLGMAZE_PlaceRoomAdjacent(pRoomEx, nRandDirection, pRoomExNew);
+        bReplaceResult = PlaceRoomAdjacent(pRoomEx, nRandDirection, pRoomExNew);
         if (!bReplaceResult) {
-          DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pRoomExNew);
+          DrlgRoom::FreeDrlgRoomEx2(pRoomExNew);
         } else {
-          DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pRoomEx, pRoomExNew, nRandDirection);
-          DRLGMAZE_PickRoomPresets(pRoomExNew);
+          DrlgRoom::AllocNodesForBothRoomEx(pRoomEx, pRoomExNew, nRandDirection);
+          PickRoomPresets(pRoomExNew);
           DrlgRoom::AddRoomExToLevel(pRoomEx->pLevel, pRoomExNew);
-          DRLGMAZE_PickRoomPreset(pRoomEx, 1);
-          DRLGMAZE_PickRoomPreset(pRoomExNew, 1);
+          sPickRoomPreset(pRoomEx, 1);
+          sPickRoomPreset(pRoomExNew, 1);
         }
       }
 
@@ -592,10 +592,10 @@ void __stdcall ActualLevelGeneration(D2DrlgLevelStrc * pLevel) {
     }
 }
 
-// Iterates all rooms in pLevel and attempts to expand each non-skipped room in all 8 directions. For each successful expansion, allocates a new room with pDrlgLevelData dimensions, links it via DRLGROOMEX_AllocNodesForBothRoomEx, and marks its preset data with the 'has preset' flag. Frees the temp room pointer array after processing. Source: .\DRLG\Maze.cpp line 0x288.
+// Iterates all rooms in pLevel and attempts to expand each non-skipped room in all 8 directions. For each successful expansion, allocates a new room with pDrlgLevelData dimensions, links it via AllocNodesForBothRoomEx, and marks its preset data with the 'has preset' flag. Frees the temp room pointer array after processing. Source: .\DRLG\Maze.cpp line 0x288.
 // @sourcefile .\DRLG\Maze.cpp
 // 1.14d mac: 0015348b
-static void __stdcall DRLGMAZE_ExpandRoomsWithPresets(D2DrlgLevelStrc * pLevel, uint32_t argDefaultPresetId, D2RoomExStrc * argSkipRoom) {
+static void __stdcall sExpandRoomsWithPresets(D2DrlgLevelStrc * pLevel, uint32_t argDefaultPresetId, D2RoomExStrc * argSkipRoom) {
     int bReplaced;
     int nDir;
     D2LvlMazeTxt* pLvlMazeTxt;
@@ -614,15 +614,15 @@ static void __stdcall DRLGMAZE_ExpandRoomsWithPresets(D2DrlgLevelStrc * pLevel, 
       if (pRoomPtrArray[i] != argSkipRoom) {
         for (nDir = 0; nDir < 8; nDir++) {
           pRoomIter = pRoomPtrArray[i];
-          pExpandedRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pRoomIter->pLevel, 2);
+          pExpandedRoom = DrlgRoom::AllocRoomEx(pRoomIter->pLevel, 2);
           pLvlMazeTxt = pExpandedRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
           pExpandedRoom->sCoords.WorldSize.x = pLvlMazeTxt->SizeX;
           pExpandedRoom->sCoords.WorldSize.y = pLvlMazeTxt->SizeY;
-          bReplaced = DRLGMAZE_PlaceRoomAdjacent(pRoomIter, nDir, pExpandedRoom);
+          bReplaced = PlaceRoomAdjacent(pRoomIter, nDir, pExpandedRoom);
           if (!bReplaced) {
-            DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pExpandedRoom);
+            DrlgRoom::FreeDrlgRoomEx2(pExpandedRoom);
           } else {
-            DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pRoomIter, pExpandedRoom, nDir);
+            DrlgRoom::AllocNodesForBothRoomEx(pRoomIter, pExpandedRoom, nDir);
             DrlgRoom::AddRoomExToLevel(pRoomIter->pLevel, pExpandedRoom);
             pRoomExData = pExpandedRoom->pRoomExData.pRoomExDataPreset;
             pRoomExData->nFlags |= 2;
@@ -636,8 +636,8 @@ static void __stdcall DRLGMAZE_ExpandRoomsWithPresets(D2DrlgLevelStrc * pLevel, 
     D2_FREE_POOL_AT(pMemPool, pRoomPtrArray, ".\\DRLG\\Maze.cpp", 0x288);
 }
 
-// Initialises the Throne of Destruction (Baal's chamber) level layout. Advances the first room's seed to pick a random direction (0-3), looks up two preset IDs from the gaBaalChamberPresets table for that direction, allocates and assigns them via DRLGMAZE_AllocRoomExAndPickPreset, then expands surrounding rooms with presets.
-static void DRLGMAZE_PlaceAct5LavaPresets(D2DrlgLevelStrc * pLevel) {
+// Initialises the Throne of Destruction (Baal's chamber) level layout. Advances the first room's seed to pick a random direction (0-3), looks up two preset IDs from the gaBaalChamberPresets table for that direction, allocates and assigns them via sAllocRoomExAndPickPreset, then expands surrounding rooms with presets.
+static void sPlaceAct5LavaPresets(D2DrlgLevelStrc * pLevel) {
     static uint32_t gaAct5LavaPresets[24] = {
     0x41e,
     0x1,
@@ -663,7 +663,7 @@ static void DRLGMAZE_PlaceAct5LavaPresets(D2DrlgLevelStrc * pLevel) {
     0x420,
     0x2,
     0x1
-}; D2_STATIC_GUARD(gaAct5LavaPresets, "D2Common::Drlg::Maze::DRLGMAZE_PlaceAct5LavaPresets::gaAct5LavaPresets");
+}; D2_STATIC_GUARD(gaAct5LavaPresets, "D2Common::Drlg::Maze::sPlaceAct5LavaPresets::gaAct5LavaPresets");
     D2RoomExStrc* pSourceRoom = pLevel->pRoomExFirst;
     int32_t nSet = 2 * (D2_SeedRoll(&pSourceRoom->sSeed) & 3);
     if (nSet >= 7) {
@@ -672,21 +672,21 @@ static void DRLGMAZE_PlaceAct5LavaPresets(D2DrlgLevelStrc * pLevel) {
     }
 
     uint32_t* pSet = &gaAct5LavaPresets[nSet * 3];
-    DRLGMAZE_AllocRoomExAndPickPreset(pSourceRoom, (eDrlgDirection)pSet[1], pSet[0], pSet[2], 1);
+    sAllocRoomExAndPickPreset(pSourceRoom, (eDrlgDirection)pSet[1], pSet[0], pSet[2], 1);
     pSet += 3;
-    DRLGMAZE_AllocRoomExAndPickPreset(pSourceRoom, (eDrlgDirection)pSet[1], pSet[0], pSet[2], 1);
-    DRLGMAZE_ExpandRoomsWithPresets(pLevel, 836, nullptr);
+    sAllocRoomExAndPickPreset(pSourceRoom, (eDrlgDirection)pSet[1], pSet[0], pSet[2], 1);
+    sExpandRoomsWithPresets(pLevel, 836, nullptr);
 }
 
 // DRLG maze generator for an Act 1 Catacombs level: subdivides the level's initial room into preset sub-rooms. With the stack flag bIsCatacombsLevel4 set it always carves 4 sub-rooms (final layout tag 0x122); otherwise it advances the level seed and uses its parity to pick a 2-room layout variant (tag 0x121 or 0x120). For each new room it allocates a D2RoomExStrc, copies SizeX/SizeY from pDrlgLevelData, calls ReplaceRoomWithNewRoom, and on success allocates shared nodes, picks room presets, and adds the room to the level (freeing it on failure). Marks the start room's RoomExData with the chosen layout tag and flags. Takes pLevel in ECX.
-void __thiscall DRLGMAZE_ExpandCatacombsLevel(D2DrlgLevelStrc * pLevel, int32_t bIsCatacombsLevel1) {
+void __thiscall ExpandCatacombsLevel(D2DrlgLevelStrc * pLevel, int32_t bIsCatacombsLevel1) {
     D2RoomExStrc* pStartRoom = pLevel->pRoomExFirst;
     D2DrlgPresetRoomStrc* pPreset;
     if (bIsCatacombsLevel1) {
-      DRLGMAZE_AllocRoomAndPickPreset(pStartRoom, TRUE, 1);
-      DRLGMAZE_AllocRoomAndPickPreset(pStartRoom, TRUE, 2);
-      DRLGMAZE_AllocRoomAndPickPreset(pStartRoom, TRUE, 3);
-      DRLGMAZE_AllocRoomAndPickPreset(pStartRoom, TRUE, 0);
+      sAllocRoomAndPickPreset(pStartRoom, TRUE, 1);
+      sAllocRoomAndPickPreset(pStartRoom, TRUE, 2);
+      sAllocRoomAndPickPreset(pStartRoom, TRUE, 3);
+      sAllocRoomAndPickPreset(pStartRoom, TRUE, 0);
       pPreset = pStartRoom->pRoomExData.pRoomExDataPreset;
       pPreset->nLevelPrest = 0x122;
       pPreset->nPickedFile = -1;
@@ -695,8 +695,8 @@ void __thiscall DRLGMAZE_ExpandCatacombsLevel(D2DrlgLevelStrc * pLevel, int32_t 
     }
 
     if (D2_SeedRoll(&pLevel->sSeed) & 1) {
-      DRLGMAZE_AllocRoomAndPickPreset(pStartRoom, TRUE, 0);
-      DRLGMAZE_AllocRoomAndPickPreset(pStartRoom, TRUE, 2);
+      sAllocRoomAndPickPreset(pStartRoom, TRUE, 0);
+      sAllocRoomAndPickPreset(pStartRoom, TRUE, 2);
       pPreset = pStartRoom->pRoomExData.pRoomExDataPreset;
       pPreset->nLevelPrest = 0x120;
       pPreset->nPickedFile = -1;
@@ -704,8 +704,8 @@ void __thiscall DRLGMAZE_ExpandCatacombsLevel(D2DrlgLevelStrc * pLevel, int32_t 
       return;
     }
 
-    DRLGMAZE_AllocRoomAndPickPreset(pStartRoom, TRUE, 1);
-    DRLGMAZE_AllocRoomAndPickPreset(pStartRoom, TRUE, 3);
+    sAllocRoomAndPickPreset(pStartRoom, TRUE, 1);
+    sAllocRoomAndPickPreset(pStartRoom, TRUE, 3);
     pPreset = pStartRoom->pRoomExData.pRoomExDataPreset;
     pPreset->nLevelPrest = 0x121;
     pPreset->nPickedFile = -1;
@@ -726,7 +726,7 @@ void __stdcall GenerateWolrdstoneAndTombs(D2DrlgLevelStrc * pLevel) {
     D2RoomExStrc* pRoomExStrc = pLevel->pRoomExFirst;
     uint32_t nRollValue = D2_SeedRoll(&pLevel->sSeed) & 3;
     for (int nLoopCount = 0; nLoopCount < 3; nLoopCount++) {
-      DRLGMAZE_AllocRoomAndPickPreset(pRoomExStrc, TRUE, nRollValue);
+      sAllocRoomAndPickPreset(pRoomExStrc, TRUE, nRollValue);
       nRollValue = (int)(nRollValue + 1) % 4;
     }
 
@@ -747,7 +747,7 @@ void __stdcall GenerateWolrdstoneAndTombs(D2DrlgLevelStrc * pLevel) {
     }
 }
 
-// DRLG maze generator for the Act 2 Arcane Sanctuary: builds the four-armed cross/spoke layout. Advances the level's LCG seed to pick an initial direction, then for each of 4 arms allocates a chain of 15 RoomEx rooms (DRLGROOMEX_AllocRoomEx), sizing each from its DrlgLevelData and attaching it to the previous room via ReplaceRoomWithNewRoom + AllocNodesForBothRoomEx, picking presets per room; failed placements are freed. Finally writes each placed room's facing direction (pRoomExData+4) wrapped mod 4 from the rolled base direction, and tags the start room with direction 4. Operates in-place on pLevel.
+// DRLG maze generator for the Act 2 Arcane Sanctuary: builds the four-armed cross/spoke layout. Advances the level's LCG seed to pick an initial direction, then for each of 4 arms allocates a chain of 15 RoomEx rooms (AllocRoomEx), sizing each from its DrlgLevelData and attaching it to the previous room via ReplaceRoomWithNewRoom + AllocNodesForBothRoomEx, picking presets per room; failed placements are freed. Finally writes each placed room's facing direction (pRoomExData+4) wrapped mod 4 from the rolled base direction, and tags the start room with direction 4. Operates in-place on pLevel.
 void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
     D2RoomExStrc* pRooms[60];
     D2RoomExStrc* pFirstRoomEx = pLevel->pRoomExFirst;
@@ -757,35 +757,35 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
     memset(pRooms, 0, sizeof(pRooms));
 
     for (int i = 0; i < 4; ++i) {
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pFirstRoomEx, TRUE, i % 4);
+      pRooms[n] = sAllocRoomAndPickPreset(pFirstRoomEx, TRUE, i % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, i % 4);
+      pRooms[n] = sAllocRoomAndPickPreset(pRooms[n - 1], TRUE, i % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, (i + 3) % 4);
+      pRooms[n] = sAllocRoomAndPickPreset(pRooms[n - 1], TRUE, (i + 3) % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, i % 4);
+      pRooms[n] = sAllocRoomAndPickPreset(pRooms[n - 1], TRUE, i % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, i % 4);
+      pRooms[n] = sAllocRoomAndPickPreset(pRooms[n - 1], TRUE, i % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, i % 4);
+      pRooms[n] = sAllocRoomAndPickPreset(pRooms[n - 1], TRUE, i % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, i % 4);
+      pRooms[n] = sAllocRoomAndPickPreset(pRooms[n - 1], TRUE, i % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, (i + 1) % 4);
+      pRooms[n] = sAllocRoomAndPickPreset(pRooms[n - 1], TRUE, (i + 1) % 4);
       ++n;
-      DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, i % 4);
+      sAllocRoomAndPickPreset(pRooms[n - 1], TRUE, i % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 2], TRUE, (i + 1) % 4);
+      pRooms[n] = sAllocRoomAndPickPreset(pRooms[n - 2], TRUE, (i + 1) % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, (i + 2) % 4);
+      pRooms[n] = sAllocRoomAndPickPreset(pRooms[n - 1], TRUE, (i + 2) % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, (i + 2) % 4);
+      pRooms[n] = sAllocRoomAndPickPreset(pRooms[n - 1], TRUE, (i + 2) % 4);
       ++n;
-      DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, (i + 3) % 4);
+      sAllocRoomAndPickPreset(pRooms[n - 1], TRUE, (i + 3) % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 2], TRUE, (i + 2) % 4);
+      pRooms[n] = sAllocRoomAndPickPreset(pRooms[n - 2], TRUE, (i + 2) % 4);
       ++n;
-      pRooms[n] = DRLGMAZE_AllocRoomAndPickPreset(pRooms[n - 1], TRUE, (i + 2) % 4);
+      pRooms[n] = sAllocRoomAndPickPreset(pRooms[n - 1], TRUE, (i + 2) % 4);
       ++n;
     }
 
@@ -800,7 +800,7 @@ void __fastcall RollArcaneTypePath(D2DrlgLevelStrc * pLevel) {
 
 // Tests whether a new maze room can be placed adjacent to pRoomEx in the given direction. Allocates a temporary RoomEx, calls ReplaceRoomWithNewRoom to check placement; on failure frees the temp and returns 0. On success links nodes, registers the room in the level, picks a preset, then immediately frees the room — this is a probe-only check, not a commit. Returns 1 if placement would succeed, 0 otherwise.
 // 1.14d mac: 00153572
-static BOOL DRLGMAZE_CanPlaceRoomInDirection(D2RoomExStrc * pRoomEx, eDrlgDirection eDirection) {
+static BOOL sCanPlaceRoomInDirection(D2RoomExStrc * pRoomEx, eDrlgDirection eDirection) {
     if (!DRLGMAZE_IsPresetUnsetInline(pRoomEx)) {
       return 0;
     }
@@ -811,14 +811,14 @@ static BOOL DRLGMAZE_CanPlaceRoomInDirection(D2RoomExStrc * pRoomEx, eDrlgDirect
       }
     }
 
-    D2RoomExStrc* pTestRoom = AllocateRoomEx(pRoomEx, eDirection, FALSE);
+    D2RoomExStrc* pTestRoom = sAllocRoomEx(pRoomEx, eDirection, FALSE);
     if (pTestRoom) {
-      DRLGMAZE_PickRoomPreset(pTestRoom, 1);
+      sPickRoomPreset(pTestRoom, 1);
     }
 
     BOOL bCanPlace = pTestRoom != nullptr;
     if (pTestRoom) {
-      DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pTestRoom);
+      DrlgRoom::FreeDrlgRoomEx2(pTestRoom);
     }
 
     return bCanPlace;
@@ -826,13 +826,13 @@ static BOOL DRLGMAZE_CanPlaceRoomInDirection(D2RoomExStrc * pRoomEx, eDrlgDirect
 
 // Finds the top-most room in the level by iterating RoomEx list and comparing Y coordinates.
 // 1.14d mac: 001533c1
-static D2RoomExStrc * DRLGMAZE_FindTopMostRoom(D2DrlgLevelStrc * pLevel) {
+static D2RoomExStrc * sFindTopMostRoom(D2DrlgLevelStrc * pLevel) {
     BOOL bCanPlace;
     D2RoomExStrc* pRoomEx;
     D2RoomExStrc* pTopMost = 0;
     for (pRoomEx = pLevel->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
       if (!pTopMost || pRoomEx->sCoords.WorldPosition.y < pTopMost->sCoords.WorldPosition.y) {
-        bCanPlace = DRLGMAZE_CanPlaceRoomInDirection(pRoomEx, DIRECTION_NORTHEAST);
+        bCanPlace = sCanPlaceRoomInDirection(pRoomEx, DIRECTION_NORTHEAST);
         if (bCanPlace) {
           pTopMost = pRoomEx;
         }
@@ -844,13 +844,13 @@ static D2RoomExStrc * DRLGMAZE_FindTopMostRoom(D2DrlgLevelStrc * pLevel) {
 
 // Finds room with smallest X position that can expand NE.
 // 1.14d mac: 00153b83
-D2RoomExStrc * __fastcall DRLGMAZE_FindLeftMostRoom(D2DrlgLevelStrc * pLevel) {
+D2RoomExStrc * __fastcall FindLeftMostRoom(D2DrlgLevelStrc * pLevel) {
     BOOL bCanPlace;
     D2RoomExStrc* pRoomEx;
     D2RoomExStrc* pLeftMost = 0;
     for (pRoomEx = pLevel->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
       if (!pLeftMost || pRoomEx->sCoords.WorldPosition.x < pLeftMost->sCoords.WorldPosition.x) {
-        bCanPlace = DRLGMAZE_CanPlaceRoomInDirection(pRoomEx, DIRECTION_SOUTHEAST);
+        bCanPlace = sCanPlaceRoomInDirection(pRoomEx, DIRECTION_SOUTHEAST);
         if (bCanPlace) {
           pLeftMost = pRoomEx;
         }
@@ -862,13 +862,13 @@ D2RoomExStrc * __fastcall DRLGMAZE_FindLeftMostRoom(D2DrlgLevelStrc * pLevel) {
 
 // Finds room with largest X position that can expand SW.
 // 1.14d mac: 00153b48
-D2RoomExStrc * __fastcall DRLGMAZE_FindRightMostRoom(D2DrlgLevelStrc * pLevel) {
+D2RoomExStrc * __fastcall FindRightMostRoom(D2DrlgLevelStrc * pLevel) {
     BOOL bCanPlace;
     D2RoomExStrc* pRoomEx;
     D2RoomExStrc* pRightMost = 0;
     for (pRoomEx = pLevel->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
       if (!pRightMost || pRoomEx->sCoords.WorldPosition.x > pRightMost->sCoords.WorldPosition.x) {
-        bCanPlace = DRLGMAZE_CanPlaceRoomInDirection(pRoomEx, DIRECTION_SOUTHWEST);
+        bCanPlace = sCanPlaceRoomInDirection(pRoomEx, DIRECTION_SOUTHWEST);
         if (bCanPlace) {
           pRightMost = pRoomEx;
         }
@@ -880,13 +880,13 @@ D2RoomExStrc * __fastcall DRLGMAZE_FindRightMostRoom(D2DrlgLevelStrc * pLevel) {
 
 // Finds the bottom-most room in the level by iterating RoomEx list and comparing Y coordinates.
 // 1.14d mac: 0015333f
-D2RoomExStrc * __fastcall DRLGMAZE_FindBottomMostRoom(D2DrlgLevelStrc * pLevel) {
+D2RoomExStrc * __fastcall FindBottomMostRoom(D2DrlgLevelStrc * pLevel) {
     BOOL bCanPlace;
     D2RoomExStrc* pRoomEx;
     D2RoomExStrc* pBottomMost = 0;
     for (pRoomEx = pLevel->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
       if (!pBottomMost || pRoomEx->sCoords.WorldPosition.y > pBottomMost->sCoords.WorldPosition.y) {
-        bCanPlace = DRLGMAZE_CanPlaceRoomInDirection(pRoomEx, DIRECTION_NORTHWEST);
+        bCanPlace = sCanPlaceRoomInDirection(pRoomEx, DIRECTION_NORTHWEST);
         if (bCanPlace) {
           pBottomMost = pRoomEx;
         }
@@ -898,9 +898,9 @@ D2RoomExStrc * __fastcall DRLGMAZE_FindBottomMostRoom(D2DrlgLevelStrc * pLevel) 
 
 // Finds the room in pLevel whose pRoomExData preset ID matches pDrlgReplaceRoom->nSourceLevelPrestId and replaces it in-place with the destination preset/file IDs from pDrlgReplaceRoom. If no matching room exists, falls back to ReplaceRoomWith to allocate a new adjacent room. Increments *pRoll (wrapping at 4) after any successful replacement.
 // 1.14d mac: 001533f9
-static void __stdcall ReplaceRoom(D2DrlgLevelStrc * pLevel, D2DrlgReplaceRoomStrc * pDrlgReplaceRoom, uint32_t * pRoll) {
-    if (!DRLGMAZE_FindAndReplacePreset(pLevel, pDrlgReplaceRoom->nSourceLevelPrestId, pDrlgReplaceRoom->nDestLevelPrestId, pDrlgReplaceRoom->nDestPickedFile, 0)) {
-      DRLGMAZE_AddSpecialPreset(pDrlgReplaceRoom->nDirection, pDrlgReplaceRoom->nDestLevelPrestId, pDrlgReplaceRoom->nDestPickedFile, pLevel);
+static void __stdcall sReplaceRoom(D2DrlgLevelStrc * pLevel, D2DrlgReplaceRoomStrc * pDrlgReplaceRoom, uint32_t * pRoll) {
+    if (!sFindAndReplacePreset(pLevel, pDrlgReplaceRoom->nSourceLevelPrestId, pDrlgReplaceRoom->nDestLevelPrestId, pDrlgReplaceRoom->nDestPickedFile, 0)) {
+      sAddSpecialPreset(pDrlgReplaceRoom->nDirection, pDrlgReplaceRoom->nDestLevelPrestId, pDrlgReplaceRoom->nDestPickedFile, pLevel);
     }
 
     if (pRoll) {
@@ -909,7 +909,7 @@ static void __stdcall ReplaceRoom(D2DrlgLevelStrc * pLevel, D2DrlgReplaceRoomStr
 }
 
 // DRLG maze room-placement routine for the Act 1 Caves level family. Advances the level RNG seed and derives a 0-3 roll, then applies up to several ReplaceRoom passes from per-level replacement tables: a base pass (gaDrlgCavesReplacements_A) plus a level-specific pass (table B for eD2LevelId 8, else C), and extra passes for level 9 (table D) and level 10 (table E). Mutates pLevel's room layout in place. __fastcall with pLevel in ESI.
-static void Caves(D2DrlgLevelStrc * pLevel) {
+static void sCaves(D2DrlgLevelStrc * pLevel) {
     // Static local variables (originally global data)
     static D2DrlgReplaceRoomStrc gaDrlgCavesReplacements_A[4] = {
     {
@@ -936,7 +936,7 @@ static void Caves(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgCavesReplacements_A, "D2Common::Drlg::Maze::Caves::gaDrlgCavesReplacements_A");
+}; D2_STATIC_GUARD(gaDrlgCavesReplacements_A, "D2Common::Drlg::Maze::sCaves::gaDrlgCavesReplacements_A");
     static D2DrlgReplaceRoomStrc gaDrlgCavesReplacements_B[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x3c,
@@ -962,7 +962,7 @@ static void Caves(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgCavesReplacements_B, "D2Common::Drlg::Maze::Caves::gaDrlgCavesReplacements_B");
+}; D2_STATIC_GUARD(gaDrlgCavesReplacements_B, "D2Common::Drlg::Maze::sCaves::gaDrlgCavesReplacements_B");
     static D2DrlgReplaceRoomStrc gaDrlgCavesReplacements_C[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x3c,
@@ -988,7 +988,7 @@ static void Caves(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgCavesReplacements_C, "D2Common::Drlg::Maze::Caves::gaDrlgCavesReplacements_C");
+}; D2_STATIC_GUARD(gaDrlgCavesReplacements_C, "D2Common::Drlg::Maze::sCaves::gaDrlgCavesReplacements_C");
     static D2DrlgReplaceRoomStrc gaDrlgCavesReplacements_D[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x3c,
@@ -1014,7 +1014,7 @@ static void Caves(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgCavesReplacements_D, "D2Common::Drlg::Maze::Caves::gaDrlgCavesReplacements_D");
+}; D2_STATIC_GUARD(gaDrlgCavesReplacements_D, "D2Common::Drlg::Maze::sCaves::gaDrlgCavesReplacements_D");
     static D2DrlgReplaceRoomStrc gaDrlgCavesReplacements_E[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x3c,
@@ -1040,28 +1040,28 @@ static void Caves(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgCavesReplacements_E, "D2Common::Drlg::Maze::Caves::gaDrlgCavesReplacements_E");
+}; D2_STATIC_GUARD(gaDrlgCavesReplacements_E, "D2Common::Drlg::Maze::sCaves::gaDrlgCavesReplacements_E");
 
     uint32_t sNewSeed = D2_SeedRoll(&pLevel->sSeed);
     uint32_t nRoll = sNewSeed & 3;
-    ReplaceRoom(pLevel, gaDrlgCavesReplacements_A + nRoll, &nRoll);
+    sReplaceRoom(pLevel, gaDrlgCavesReplacements_A + nRoll, &nRoll);
     if (pLevel->eD2LevelId == 8) {
-      ReplaceRoom(pLevel, &gaDrlgCavesReplacements_B[nRoll], &nRoll);
+      sReplaceRoom(pLevel, &gaDrlgCavesReplacements_B[nRoll], &nRoll);
     } else {
-      ReplaceRoom(pLevel, &gaDrlgCavesReplacements_C[nRoll], &nRoll);
+      sReplaceRoom(pLevel, &gaDrlgCavesReplacements_C[nRoll], &nRoll);
     }
     if (pLevel->eD2LevelId == 9) {
-      ReplaceRoom(pLevel, gaDrlgCavesReplacements_D + nRoll, &nRoll);
+      sReplaceRoom(pLevel, gaDrlgCavesReplacements_D + nRoll, &nRoll);
     }
     if (pLevel->eD2LevelId != 10) {
       return;
     }
 
-    ReplaceRoom(pLevel, gaDrlgCavesReplacements_E + nRoll, &nRoll);
+    sReplaceRoom(pLevel, gaDrlgCavesReplacements_E + nRoll, &nRoll);
 }
 
 // DRLG maze layout pass for Act 1 Crypt/Mausoleum tombs. Advances the level's LCG seed once, derives a 2-bit roll (seed &amp; 3), and applies room-replacement templates from the gaDrlgCryptReplacements_A..D tables keyed by that roll. Which extra template set applies depends on eD2LevelId: set B for level 0x12 (Crypt), set C for 0x13/0x85 (Mausoleum/special), set D for the 0x15..0x18 range. Mutates pLevel->sSeed and selects rooms in place.
-static void Crypt(D2DrlgLevelStrc * pLevel) {
+static void sCrypt(D2DrlgLevelStrc * pLevel) {
     // Static local variables (originally global data)
     static D2DrlgReplaceRoomStrc gaDrlgCryptReplacements_A[4] = {
     {
@@ -1088,7 +1088,7 @@ static void Crypt(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgCryptReplacements_A, "D2Common::Drlg::Maze::Crypt::gaDrlgCryptReplacements_A");
+}; D2_STATIC_GUARD(gaDrlgCryptReplacements_A, "D2Common::Drlg::Maze::sCrypt::gaDrlgCryptReplacements_A");
     static D2DrlgReplaceRoomStrc gaDrlgCryptReplacements_B[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x74,
@@ -1114,7 +1114,7 @@ static void Crypt(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgCryptReplacements_B, "D2Common::Drlg::Maze::Crypt::gaDrlgCryptReplacements_B");
+}; D2_STATIC_GUARD(gaDrlgCryptReplacements_B, "D2Common::Drlg::Maze::sCrypt::gaDrlgCryptReplacements_B");
     static D2DrlgReplaceRoomStrc gaDrlgCryptReplacements_C[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x74,
@@ -1140,7 +1140,7 @@ static void Crypt(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgCryptReplacements_C, "D2Common::Drlg::Maze::Crypt::gaDrlgCryptReplacements_C");
+}; D2_STATIC_GUARD(gaDrlgCryptReplacements_C, "D2Common::Drlg::Maze::sCrypt::gaDrlgCryptReplacements_C");
     static D2DrlgReplaceRoomStrc gaDrlgCryptReplacements_D[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x74,
@@ -1166,26 +1166,26 @@ static void Crypt(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgCryptReplacements_D, "D2Common::Drlg::Maze::Crypt::gaDrlgCryptReplacements_D");
+}; D2_STATIC_GUARD(gaDrlgCryptReplacements_D, "D2Common::Drlg::Maze::sCrypt::gaDrlgCryptReplacements_D");
 
     uint32_t DVar1 = D2_SeedRoll(&pLevel->sSeed);
     uint32_t nRoll = DVar1 & 3;
-    ReplaceRoom(pLevel, gaDrlgCryptReplacements_A + nRoll, &nRoll);
+    sReplaceRoom(pLevel, gaDrlgCryptReplacements_A + nRoll, &nRoll);
     if (pLevel->eD2LevelId == 0x12) {
-      ReplaceRoom(pLevel, gaDrlgCryptReplacements_B + nRoll, &nRoll);
+      sReplaceRoom(pLevel, gaDrlgCryptReplacements_B + nRoll, &nRoll);
     }
     if (pLevel->eD2LevelId == 0x13 || pLevel->eD2LevelId == 0x85) {
-      ReplaceRoom(pLevel, gaDrlgCryptReplacements_C + nRoll, &nRoll);
+      sReplaceRoom(pLevel, gaDrlgCryptReplacements_C + nRoll, &nRoll);
     }
     if (!(pLevel->eD2LevelId >= 0x15 && pLevel->eD2LevelId <= 0x18)) {
       return;
     }
 
-    ReplaceRoom(pLevel, gaDrlgCryptReplacements_D + nRoll, &nRoll);
+    sReplaceRoom(pLevel, gaDrlgCryptReplacements_D + nRoll, &nRoll);
 }
 
 // Catacombs (Act1 Jail/Catacombs maze) preset-room roller. Advances the level's RNG seed (LCG: low*0x6AC690C5 + high) and takes nRoll = seedLow &amp; 3 to pick one of 4 variants. Always replaces the 'E' room set, then conditionally replaces an additional set keyed on the level id (0x1d->C, 0x1e->D, 0x1f->A else ->B) by calling ReplaceRoom with the matching gaDrlgCatacombsRollRooms_* table + nRoll. Side effect: mutates pLevel->sSeed and swaps preset rooms in the level. Server-side D2Common DRLG maze generation.
-static void RollRooms(D2DrlgLevelStrc * pLevel) {
+static void sRollRooms(D2DrlgLevelStrc * pLevel) {
     // Static local variables (originally global data)
     static D2DrlgReplaceRoomStrc gaDrlgCatacombsRollRooms_E[4] = {
     {
@@ -1212,7 +1212,7 @@ static void RollRooms(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgCatacombsRollRooms_E, "D2Common::Drlg::Maze::RollRooms::gaDrlgCatacombsRollRooms_E");
+}; D2_STATIC_GUARD(gaDrlgCatacombsRollRooms_E, "D2Common::Drlg::Maze::sRollRooms::gaDrlgCatacombsRollRooms_E");
     static D2DrlgReplaceRoomStrc gaDrlgCatacombsRollRooms_A[4] = {
     {
         /* .nSourceLevelPrestId = */ 0xd5,
@@ -1238,7 +1238,7 @@ static void RollRooms(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgCatacombsRollRooms_A, "D2Common::Drlg::Maze::RollRooms::gaDrlgCatacombsRollRooms_A");
+}; D2_STATIC_GUARD(gaDrlgCatacombsRollRooms_A, "D2Common::Drlg::Maze::sRollRooms::gaDrlgCatacombsRollRooms_A");
     static D2DrlgReplaceRoomStrc gaDrlgCatacombsRollRooms_B[4] = {
     {
         /* .nSourceLevelPrestId = */ 0xd5,
@@ -1264,7 +1264,7 @@ static void RollRooms(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgCatacombsRollRooms_B, "D2Common::Drlg::Maze::RollRooms::gaDrlgCatacombsRollRooms_B");
+}; D2_STATIC_GUARD(gaDrlgCatacombsRollRooms_B, "D2Common::Drlg::Maze::sRollRooms::gaDrlgCatacombsRollRooms_B");
     static D2DrlgReplaceRoomStrc gaDrlgCatacombsRollRooms_C[4] = {
     {
         /* .nSourceLevelPrestId = */ 0xd5,
@@ -1290,7 +1290,7 @@ static void RollRooms(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgCatacombsRollRooms_C, "D2Common::Drlg::Maze::RollRooms::gaDrlgCatacombsRollRooms_C");
+}; D2_STATIC_GUARD(gaDrlgCatacombsRollRooms_C, "D2Common::Drlg::Maze::sRollRooms::gaDrlgCatacombsRollRooms_C");
     static D2DrlgReplaceRoomStrc gaDrlgCatacombsRollRooms_D[4] = {
     {
         /* .nSourceLevelPrestId = */ 0xd5,
@@ -1316,27 +1316,27 @@ static void RollRooms(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgCatacombsRollRooms_D, "D2Common::Drlg::Maze::RollRooms::gaDrlgCatacombsRollRooms_D");
+}; D2_STATIC_GUARD(gaDrlgCatacombsRollRooms_D, "D2Common::Drlg::Maze::sRollRooms::gaDrlgCatacombsRollRooms_D");
 
     uint32_t DVar1 = D2_SeedRoll(&pLevel->sSeed);
     uint32_t nRoll = DVar1 & 3;
-    ReplaceRoom(pLevel, gaDrlgCatacombsRollRooms_E + nRoll, &nRoll);
+    sReplaceRoom(pLevel, gaDrlgCatacombsRollRooms_E + nRoll, &nRoll);
     if (pLevel->eD2LevelId == 0x1d) {
-      ReplaceRoom(pLevel, gaDrlgCatacombsRollRooms_C + nRoll, &nRoll);
+      sReplaceRoom(pLevel, gaDrlgCatacombsRollRooms_C + nRoll, &nRoll);
     }
     if (pLevel->eD2LevelId == 0x1e) {
-      ReplaceRoom(pLevel, gaDrlgCatacombsRollRooms_D + nRoll, &nRoll);
+      sReplaceRoom(pLevel, gaDrlgCatacombsRollRooms_D + nRoll, &nRoll);
     }
     if (pLevel->eD2LevelId == 0x1f) {
-      ReplaceRoom(pLevel, gaDrlgCatacombsRollRooms_A + nRoll, &nRoll);
+      sReplaceRoom(pLevel, gaDrlgCatacombsRollRooms_A + nRoll, &nRoll);
       return;
     }
 
-    ReplaceRoom(pLevel, gaDrlgCatacombsRollRooms_B + nRoll, &nRoll);
+    sReplaceRoom(pLevel, gaDrlgCatacombsRollRooms_B + nRoll, &nRoll);
 }
 
 // Randomly selects and places variant rooms for the Act 1 Catacombs level during maze generation. Advances the level seed (LCG step), picks a variant index (seed & 3) from gaDrlgCatacombsReplacements_A, and calls ReplaceRoom. For level 0x23 (Catacombs 4), also applies a second replacement set (gaDrlgCatacombsReplacements_B) for the special room layout.
-static void DRLGMAZE_ReplaceCatacombsRooms(D2DrlgLevelStrc * pDrlgLevelStrc) {
+static void sReplaceCatacombsRooms(D2DrlgLevelStrc * pDrlgLevelStrc) {
     // Static local variables (originally global data)
     static D2DrlgReplaceRoomStrc gaDrlgCatacombsReplacements_A[4] = {
     {
@@ -1363,7 +1363,7 @@ static void DRLGMAZE_ReplaceCatacombsRooms(D2DrlgLevelStrc * pDrlgLevelStrc) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgCatacombsReplacements_A, "D2Common::Drlg::Maze::DRLGMAZE_ReplaceCatacombsRooms::gaDrlgCatacombsReplacements_A");
+}; D2_STATIC_GUARD(gaDrlgCatacombsReplacements_A, "D2Common::Drlg::Maze::sReplaceCatacombsRooms::gaDrlgCatacombsReplacements_A");
     static D2DrlgReplaceRoomStrc gaDrlgCatacombsReplacements_B[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x109,
@@ -1389,20 +1389,20 @@ static void DRLGMAZE_ReplaceCatacombsRooms(D2DrlgLevelStrc * pDrlgLevelStrc) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgCatacombsReplacements_B, "D2Common::Drlg::Maze::DRLGMAZE_ReplaceCatacombsRooms::gaDrlgCatacombsReplacements_B");
+}; D2_STATIC_GUARD(gaDrlgCatacombsReplacements_B, "D2Common::Drlg::Maze::sReplaceCatacombsRooms::gaDrlgCatacombsReplacements_B");
 
     uint32_t sNewSeed = D2_SeedRoll(&pDrlgLevelStrc->sSeed);
     uint32_t nVariant = sNewSeed & 3;
-    ReplaceRoom(pDrlgLevelStrc, gaDrlgCatacombsReplacements_A + nVariant, &nVariant);
+    sReplaceRoom(pDrlgLevelStrc, gaDrlgCatacombsReplacements_A + nVariant, &nVariant);
     if (pDrlgLevelStrc->eD2LevelId != 0x23) {
       return;
     }
 
-    ReplaceRoom(pDrlgLevelStrc, gaDrlgCatacombsReplacements_B + nVariant, &nVariant);
+    sReplaceRoom(pDrlgLevelStrc, gaDrlgCatacombsReplacements_B + nVariant, &nVariant);
 }
 
 // DRLG maze generator for the Act 2 Sewers level group. Advances the level seed twice to pick a random connection direction and a 0-3 layout variant. Dispatches on eD2LevelId: for the main sewer level (0x2F) it builds the room chain by allocating RoomEx rooms from the top-most and right-most anchor rooms, sizing each from its DrlgLevelData, replacing/linking them (ReplaceRoomWithNewRoom + AllocNodesForBothRoomEx), picking presets, and appending extra rooms in the chosen directions, finishing with a variant-selected ReplaceRoom from gaDrlgSewerReplacements_C. The other levels (0x30/0x31/0x41) just apply variant-indexed ReplaceRoom table entries (area + A/B/C/D replacement tables) to stamp the maze layout. No return value.
-static void DRLGMAZE_GenerateSewerLevel(D2DrlgLevelStrc * pDrlgLevelStrc) {
+static void sGenerateSewerLevel(D2DrlgLevelStrc * pDrlgLevelStrc) {
     // Static local variables (originally global data)
     static D2DrlgReplaceRoomStrc gaDrlgSewerAreaReplacements[4] = {
     {
@@ -1429,7 +1429,7 @@ static void DRLGMAZE_GenerateSewerLevel(D2DrlgLevelStrc * pDrlgLevelStrc) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgSewerAreaReplacements, "D2Common::Drlg::Maze::DRLGMAZE_GenerateSewerLevel::gaDrlgSewerAreaReplacements");
+}; D2_STATIC_GUARD(gaDrlgSewerAreaReplacements, "D2Common::Drlg::Maze::sGenerateSewerLevel::gaDrlgSewerAreaReplacements");
     static D2DrlgReplaceRoomStrc gaDrlgSewerReplacements_C[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x135,
@@ -1455,7 +1455,7 @@ static void DRLGMAZE_GenerateSewerLevel(D2DrlgLevelStrc * pDrlgLevelStrc) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgSewerReplacements_C, "D2Common::Drlg::Maze::DRLGMAZE_GenerateSewerLevel::gaDrlgSewerReplacements_C");
+}; D2_STATIC_GUARD(gaDrlgSewerReplacements_C, "D2Common::Drlg::Maze::sGenerateSewerLevel::gaDrlgSewerReplacements_C");
     static D2DrlgReplaceRoomStrc gaDrlgSewerReplacements_D[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x135,
@@ -1481,7 +1481,7 @@ static void DRLGMAZE_GenerateSewerLevel(D2DrlgLevelStrc * pDrlgLevelStrc) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgSewerReplacements_D, "D2Common::Drlg::Maze::DRLGMAZE_GenerateSewerLevel::gaDrlgSewerReplacements_D");
+}; D2_STATIC_GUARD(gaDrlgSewerReplacements_D, "D2Common::Drlg::Maze::sGenerateSewerLevel::gaDrlgSewerReplacements_D");
     static D2DrlgReplaceRoomStrc gaDrlgSewerReplacements_A[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x135,
@@ -1507,7 +1507,7 @@ static void DRLGMAZE_GenerateSewerLevel(D2DrlgLevelStrc * pDrlgLevelStrc) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgSewerReplacements_A, "D2Common::Drlg::Maze::DRLGMAZE_GenerateSewerLevel::gaDrlgSewerReplacements_A");
+}; D2_STATIC_GUARD(gaDrlgSewerReplacements_A, "D2Common::Drlg::Maze::sGenerateSewerLevel::gaDrlgSewerReplacements_A");
     static D2DrlgReplaceRoomStrc gaDrlgSewerReplacements_B[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x135,
@@ -1533,41 +1533,41 @@ static void DRLGMAZE_GenerateSewerLevel(D2DrlgLevelStrc * pDrlgLevelStrc) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgSewerReplacements_B, "D2Common::Drlg::Maze::DRLGMAZE_GenerateSewerLevel::gaDrlgSewerReplacements_B");
+}; D2_STATIC_GUARD(gaDrlgSewerReplacements_B, "D2Common::Drlg::Maze::sGenerateSewerLevel::gaDrlgSewerReplacements_B");
 
     const eDrlgDirection eDir = (D2_SeedRoll(&pDrlgLevelStrc->sSeed) & 1) * 2 | DIRECTION_NORTHEAST;
     uint32_t nVariant = D2_SeedRoll(&pDrlgLevelStrc->sSeed) & 3;
 
     switch (pDrlgLevelStrc->eD2LevelId) {
       case 0x2f: {
-        D2RoomExStrc* pRoomEx = DRLGMAZE_FindTopMostRoom(pDrlgLevelStrc);
-        pRoomEx = DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, TRUE, 1);
-        pRoomEx = DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, TRUE, 1);
-        DRLGMAZE_AllocRoomExAndPickPreset(pRoomEx, DIRECTION_SOUTHEAST, 0x14d, 0, 1);
+        D2RoomExStrc* pRoomEx = sFindTopMostRoom(pDrlgLevelStrc);
+        pRoomEx = sAllocRoomAndPickPreset(pRoomEx, TRUE, 1);
+        pRoomEx = sAllocRoomAndPickPreset(pRoomEx, TRUE, 1);
+        sAllocRoomExAndPickPreset(pRoomEx, DIRECTION_SOUTHEAST, 0x14d, 0, 1);
 
-        pRoomEx = DRLGMAZE_FindRightMostRoom(pDrlgLevelStrc);
-        pRoomEx = DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, TRUE, 2);
-        pRoomEx = DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, TRUE, 2);
-        pRoomEx = DRLGMAZE_AllocRoomExAndPickPreset(pRoomEx, eDir, 0x150, 0, 1);
-        DRLGMAZE_AllocRoomAndPickPreset(pRoomEx, FALSE, eDir);
+        pRoomEx = FindRightMostRoom(pDrlgLevelStrc);
+        pRoomEx = sAllocRoomAndPickPreset(pRoomEx, TRUE, 2);
+        pRoomEx = sAllocRoomAndPickPreset(pRoomEx, TRUE, 2);
+        pRoomEx = sAllocRoomExAndPickPreset(pRoomEx, eDir, 0x150, 0, 1);
+        sAllocRoomAndPickPreset(pRoomEx, FALSE, eDir);
 
-        ReplaceRoom(pDrlgLevelStrc, gaDrlgSewerReplacements_C + nVariant, &nVariant);
+        sReplaceRoom(pDrlgLevelStrc, gaDrlgSewerReplacements_C + nVariant, &nVariant);
         break;
       }
       case 0x30:
-        ReplaceRoom(pDrlgLevelStrc, gaDrlgSewerAreaReplacements + nVariant, &nVariant);
-        ReplaceRoom(pDrlgLevelStrc, gaDrlgSewerReplacements_D + nVariant, &nVariant);
-        ReplaceRoom(pDrlgLevelStrc, gaDrlgSewerReplacements_C + nVariant, &nVariant);
+        sReplaceRoom(pDrlgLevelStrc, gaDrlgSewerAreaReplacements + nVariant, &nVariant);
+        sReplaceRoom(pDrlgLevelStrc, gaDrlgSewerReplacements_D + nVariant, &nVariant);
+        sReplaceRoom(pDrlgLevelStrc, gaDrlgSewerReplacements_C + nVariant, &nVariant);
         break;
 
       case 0x31:
-        ReplaceRoom(pDrlgLevelStrc, gaDrlgSewerAreaReplacements + nVariant, &nVariant);
-        ReplaceRoom(pDrlgLevelStrc, gaDrlgSewerReplacements_A + nVariant, &nVariant);
+        sReplaceRoom(pDrlgLevelStrc, gaDrlgSewerAreaReplacements + nVariant, &nVariant);
+        sReplaceRoom(pDrlgLevelStrc, gaDrlgSewerReplacements_A + nVariant, &nVariant);
         break;
 
       case 0x41:
-        ReplaceRoom(pDrlgLevelStrc, gaDrlgSewerAreaReplacements + nVariant, &nVariant);
-        ReplaceRoom(pDrlgLevelStrc, gaDrlgSewerReplacements_B + nVariant, &nVariant);
+        sReplaceRoom(pDrlgLevelStrc, gaDrlgSewerAreaReplacements + nVariant, &nVariant);
+        sReplaceRoom(pDrlgLevelStrc, gaDrlgSewerReplacements_B + nVariant, &nVariant);
         break;
 
       default:
@@ -1576,7 +1576,7 @@ static void DRLGMAZE_GenerateSewerLevel(D2DrlgLevelStrc * pDrlgLevelStrc) {
 }
 
 // Act 2 Tombs DRLG post-pass: rotates and swaps in the special area rooms for a generated tomb level. Scans the level's RoomEx list for the orientation marker room (id 0x1bc-0x1bf) and maps it to a rotation index nRoll (0-3). Then, keyed on the level's eD2LevelId, replaces tile rooms by indexing the appropriate gaDrlg*ReplaceAreas_* room tables (offset by nRoll) via ReplaceRoom - handling the false tombs (0x37-0x3a), Tal Rasha's chamber/Canyon variants (0x39/0x3b/0x3c/0x3d), the orifice room in the real Tomb (nAct2_RealTombLevel), and the big-tomb (nAct2_BigTomb) special. Halts via Fog ErrorManager if no valid orientation room is found. Mutates pLevel's rooms in place; no return. pLevel passed in ESI.
-static void ReplaceAreas(D2DrlgLevelStrc * pLevel) {
+static void sReplaceAreas(D2DrlgLevelStrc * pLevel) {
     // Static local variables (originally global data)
     static D2DrlgReplaceRoomStrc gaDrlgReplaceAreas_A[4] = {
     {
@@ -1603,7 +1603,7 @@ static void ReplaceAreas(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgReplaceAreas_A, "D2Common::Drlg::Maze::ReplaceAreas::gaDrlgReplaceAreas_A");
+}; D2_STATIC_GUARD(gaDrlgReplaceAreas_A, "D2Common::Drlg::Maze::sReplaceAreas::gaDrlgReplaceAreas_A");
     static D2DrlgReplaceRoomStrc gaDrlgReplaceAreas_B[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x1a5,
@@ -1629,7 +1629,7 @@ static void ReplaceAreas(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgReplaceAreas_B, "D2Common::Drlg::Maze::ReplaceAreas::gaDrlgReplaceAreas_B");
+}; D2_STATIC_GUARD(gaDrlgReplaceAreas_B, "D2Common::Drlg::Maze::sReplaceAreas::gaDrlgReplaceAreas_B");
     static D2DrlgReplaceRoomStrc gaDrlgAreaReplacementsB[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x1a5,
@@ -1655,7 +1655,7 @@ static void ReplaceAreas(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgAreaReplacementsB, "D2Common::Drlg::Maze::ReplaceAreas::gaDrlgAreaReplacementsB");
+}; D2_STATIC_GUARD(gaDrlgAreaReplacementsB, "D2Common::Drlg::Maze::sReplaceAreas::gaDrlgAreaReplacementsB");
     static D2DrlgReplaceRoomStrc gaDrlgReplaceAreas_C[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x1a5,
@@ -1681,7 +1681,7 @@ static void ReplaceAreas(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgReplaceAreas_C, "D2Common::Drlg::Maze::ReplaceAreas::gaDrlgReplaceAreas_C");
+}; D2_STATIC_GUARD(gaDrlgReplaceAreas_C, "D2Common::Drlg::Maze::sReplaceAreas::gaDrlgReplaceAreas_C");
     static D2DrlgReplaceRoomStrc gaDrlgReplaceAreas_D[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x1a5,
@@ -1707,7 +1707,7 @@ static void ReplaceAreas(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgReplaceAreas_D, "D2Common::Drlg::Maze::ReplaceAreas::gaDrlgReplaceAreas_D");
+}; D2_STATIC_GUARD(gaDrlgReplaceAreas_D, "D2Common::Drlg::Maze::sReplaceAreas::gaDrlgReplaceAreas_D");
     static D2DrlgReplaceRoomStrc gaDrlgReplaceAreas_E[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x1a5,
@@ -1733,7 +1733,7 @@ static void ReplaceAreas(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgReplaceAreas_E, "D2Common::Drlg::Maze::ReplaceAreas::gaDrlgReplaceAreas_E");
+}; D2_STATIC_GUARD(gaDrlgReplaceAreas_E, "D2Common::Drlg::Maze::sReplaceAreas::gaDrlgReplaceAreas_E");
     static D2DrlgReplaceRoomStrc gaDrlgReplaceAreas_F[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x1a5,
@@ -1759,7 +1759,7 @@ static void ReplaceAreas(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgReplaceAreas_F, "D2Common::Drlg::Maze::ReplaceAreas::gaDrlgReplaceAreas_F");
+}; D2_STATIC_GUARD(gaDrlgReplaceAreas_F, "D2Common::Drlg::Maze::sReplaceAreas::gaDrlgReplaceAreas_F");
     static D2DrlgReplaceRoomStrc gaDrlgReplaceAreas_G[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x1a5,
@@ -1785,7 +1785,7 @@ static void ReplaceAreas(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgReplaceAreas_G, "D2Common::Drlg::Maze::ReplaceAreas::gaDrlgReplaceAreas_G");
+}; D2_STATIC_GUARD(gaDrlgReplaceAreas_G, "D2Common::Drlg::Maze::sReplaceAreas::gaDrlgReplaceAreas_G");
 
     uint32_t nRoll;
     D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst;
@@ -1822,39 +1822,39 @@ static void ReplaceAreas(D2DrlgLevelStrc * pLevel) {
     }
 
     if (pLevel->eD2LevelId >= 0x37 && pLevel->eD2LevelId <= 0x3a) {
-      ReplaceRoom(pLevel, gaDrlgReplaceAreas_A + nRoll, &nRoll);
+      sReplaceRoom(pLevel, gaDrlgReplaceAreas_A + nRoll, &nRoll);
     }
     if (pLevel->eD2LevelId == 0x39) {
-      ReplaceRoom(pLevel, gaDrlgReplaceAreas_B + nRoll, &nRoll);
+      sReplaceRoom(pLevel, gaDrlgReplaceAreas_B + nRoll, &nRoll);
     }
     if (pLevel->eD2LevelId == 0x3b || pLevel->eD2LevelId == 0x3d) {
-      ReplaceRoom(pLevel, gaDrlgAreaReplacementsB + nRoll, &nRoll);
+      sReplaceRoom(pLevel, gaDrlgAreaReplacementsB + nRoll, &nRoll);
     }
 
     if ((int)pLevel->eD2LevelId >= 0x42 && (int)pLevel->eD2LevelId <= 0x48 && pLevel->eD2LevelId != pLevel->pDrlg->nStaffTombLevel) {
-      ReplaceRoom(pLevel, gaDrlgAreaReplacementsB + nRoll, &nRoll);
+      sReplaceRoom(pLevel, gaDrlgAreaReplacementsB + nRoll, &nRoll);
     }
     if (pLevel->eD2LevelId == 0x3b) {
-      ReplaceRoom(pLevel, gaDrlgReplaceAreas_C + nRoll, &nRoll);
+      sReplaceRoom(pLevel, gaDrlgReplaceAreas_C + nRoll, &nRoll);
     }
     if (pLevel->eD2LevelId == 0x3c) {
-      ReplaceRoom(pLevel, gaDrlgReplaceAreas_D + nRoll, &nRoll);
+      sReplaceRoom(pLevel, gaDrlgReplaceAreas_D + nRoll, &nRoll);
     }
     if (pLevel->eD2LevelId == 0x3b || pLevel->eD2LevelId == 0x3d) {
-      ReplaceRoom(pLevel, gaDrlgReplaceAreas_E + nRoll, &nRoll);
+      sReplaceRoom(pLevel, gaDrlgReplaceAreas_E + nRoll, &nRoll);
     }
     if (pLevel->eD2LevelId == pLevel->pDrlg->nStaffTombLevel) {
-      /* Put orfice stuff here */ ReplaceRoom(pLevel, gaDrlgReplaceAreas_F + nRoll, &nRoll);
+      /* Put orfice stuff here */ sReplaceRoom(pLevel, gaDrlgReplaceAreas_F + nRoll, &nRoll);
     }
     if (pLevel->eD2LevelId != pLevel->pDrlg->nBossTombLevel) {
       return;
     }
 
-    ReplaceRoom(pLevel, gaDrlgReplaceAreas_G + nRoll, &nRoll);
+    sReplaceRoom(pLevel, gaDrlgReplaceAreas_G + nRoll, &nRoll);
 }
 
 // Act 2 maze generator for Lair-type levels (Arcane Sanctuary). Advances the level seed, then applies ReplaceRoom substitutions from lookup tables. For level 0x40 (Arcane Sanctuary), uses a fixed replacement set that ensures the Staff of Kings room is always placed at the correct staircase location; other levels pick from gaDrlgLairReplacements_A/B using the rolled seed value.
-static void Lair(D2DrlgLevelStrc * pLevel) {
+static void sLair(D2DrlgLevelStrc * pLevel) {
     // Static local variables (originally global data)
     static D2DrlgReplaceRoomStrc gaDrlgLairReplacements_B[4] = {
     {
@@ -1881,7 +1881,7 @@ static void Lair(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgLairReplacements_B, "D2Common::Drlg::Maze::Lair::gaDrlgLairReplacements_B");
+}; D2_STATIC_GUARD(gaDrlgLairReplacements_B, "D2Common::Drlg::Maze::sLair::gaDrlgLairReplacements_B");
     static D2DrlgReplaceRoomStrc gaDrlgLairReplacements_A[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x1e9,
@@ -1907,32 +1907,32 @@ static void Lair(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgLairReplacements_A, "D2Common::Drlg::Maze::Lair::gaDrlgLairReplacements_A");
+}; D2_STATIC_GUARD(gaDrlgLairReplacements_A, "D2Common::Drlg::Maze::sLair::gaDrlgLairReplacements_A");
     static D2DrlgReplaceRoomStrc D2DrlgReplaceRoomStrc_006f00d8 = {
     /* .nSourceLevelPrestId = */ 0x1e2,
     /* .nDestLevelPrestId = */ 0x1f9,
     /* .nDestPickedFile = */ -0x1,
     /* .nDirection = */ 0x2
-}; D2_STATIC_GUARD(D2DrlgReplaceRoomStrc_006f00d8, "D2Common::Drlg::Maze::Lair::D2DrlgReplaceRoomStrc_006f00d8");
+}; D2_STATIC_GUARD(D2DrlgReplaceRoomStrc_006f00d8, "D2Common::Drlg::Maze::sLair::D2DrlgReplaceRoomStrc_006f00d8");
     static D2DrlgReplaceRoomStrc D2DrlgReplaceRoomStrc_006f00e8 = {
     /* .nSourceLevelPrestId = */ 0x1e5,
     /* .nDestLevelPrestId = */ 0x1fd,
     /* .nDestPickedFile = */ -0x1,
     /* .nDirection = */ 0x1
-}; D2_STATIC_GUARD(D2DrlgReplaceRoomStrc_006f00e8, "D2Common::Drlg::Maze::Lair::D2DrlgReplaceRoomStrc_006f00e8");
+}; D2_STATIC_GUARD(D2DrlgReplaceRoomStrc_006f00e8, "D2Common::Drlg::Maze::sLair::D2DrlgReplaceRoomStrc_006f00e8");
 
     uint32_t DVar1 = D2_SeedRoll(&pLevel->sSeed);
     uint32_t nRoll = DVar1 & 3;
     if (pLevel->eD2LevelId == 0x40) {
-      ReplaceRoom(pLevel, &D2DrlgReplaceRoomStrc_006f00e8, &nRoll);
+      sReplaceRoom(pLevel, &D2DrlgReplaceRoomStrc_006f00e8, &nRoll);
       nRoll = 3;
       /* The staff is always located in the "upper" version of the normally stairs
-                         location of lvl 1/2 */ ReplaceRoom(pLevel, &D2DrlgReplaceRoomStrc_006f00d8, &nRoll);
+                         location of lvl 1/2 */ sReplaceRoom(pLevel, &D2DrlgReplaceRoomStrc_006f00d8, &nRoll);
     } else {
-      ReplaceRoom(pLevel, &gaDrlgLairReplacements_A[nRoll], &nRoll);
+      sReplaceRoom(pLevel, &gaDrlgLairReplacements_A[nRoll], &nRoll);
     }
 
-    ReplaceRoom(pLevel, gaDrlgLairReplacements_B + nRoll, &nRoll);
+    sReplaceRoom(pLevel, gaDrlgLairReplacements_B + nRoll, &nRoll);
 }
 
 void __fastcall PickSummonerLocation(D2DrlgLevelStrc * pLevel) {
@@ -1966,11 +1966,11 @@ void __fastcall PickSummonerLocation(D2DrlgLevelStrc * pLevel) {
 
     uint32_t DVar1 = D2_SeedRoll(&pLevel->sSeed);
     uint32_t nRoll = DVar1 & 3;
-    ReplaceRoom(pLevel, AncientPickLocation + nRoll, &nRoll);
+    sReplaceRoom(pLevel, AncientPickLocation + nRoll, &nRoll);
 }
 
 // Rolls the Act 3 dungeon layout for pLevel: advances the level seed via the standard LCG and uses the low 2 bits to select one of 4 preset pairs from DRLG_ACT3_DUNGEON_PRESETS / DRLG_ACT3_DUNGEON_PRESETS2, then calls ReplaceRoom twice to substitute the chosen room templates into the level.
-static void DungeonRoll(D2DrlgLevelStrc * pLevel) {
+static void sDungeonRoll(D2DrlgLevelStrc * pLevel) {
     // Static local variables (originally global data)
     static D2DrlgReplaceRoomStrc DRLG_ACT3_DUNGEON_PRESETS[4] = {
     {
@@ -1997,7 +1997,7 @@ static void DungeonRoll(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(DRLG_ACT3_DUNGEON_PRESETS, "D2Common::Drlg::Maze::DungeonRoll::DRLG_ACT3_DUNGEON_PRESETS");
+}; D2_STATIC_GUARD(DRLG_ACT3_DUNGEON_PRESETS, "D2Common::Drlg::Maze::sDungeonRoll::DRLG_ACT3_DUNGEON_PRESETS");
     static D2DrlgReplaceRoomStrc DRLG_ACT3_DUNGEON_PRESETS2[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x2a0,
@@ -2023,16 +2023,16 @@ static void DungeonRoll(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(DRLG_ACT3_DUNGEON_PRESETS2, "D2Common::Drlg::Maze::DungeonRoll::DRLG_ACT3_DUNGEON_PRESETS2");
+}; D2_STATIC_GUARD(DRLG_ACT3_DUNGEON_PRESETS2, "D2Common::Drlg::Maze::sDungeonRoll::DRLG_ACT3_DUNGEON_PRESETS2");
 
     uint32_t DVar1 = D2_SeedRoll(&pLevel->sSeed);
     uint32_t nRoll = DVar1 & 3;
-    ReplaceRoom(pLevel, DRLG_ACT3_DUNGEON_PRESETS + nRoll, &nRoll);
-    ReplaceRoom(pLevel, DRLG_ACT3_DUNGEON_PRESETS2 + nRoll, &nRoll);
+    sReplaceRoom(pLevel, DRLG_ACT3_DUNGEON_PRESETS + nRoll, &nRoll);
+    sReplaceRoom(pLevel, DRLG_ACT3_DUNGEON_PRESETS2 + nRoll, &nRoll);
 }
 
 // Randomises Act 3 Sewer room templates for pDrlgLevelStrc: advances the level seed via the standard LCG, uses the low 2 bits to pick a variant, then calls ReplaceRoom twice using DRLG_ACT3_SEWERS_REPLACE_ONE and DRLG_ACT3_SEWERS_REPLACE_TWO preset arrays.
-static void DRLGMAZE_ReplaceSewerRooms(D2DrlgLevelStrc * pDrlgLevelStrc) {
+static void sReplaceSewerRooms(D2DrlgLevelStrc * pDrlgLevelStrc) {
     // Static local variables (originally global data)
     static D2DrlgReplaceRoomStrc DRLG_ACT3_SEWERS_REPLACE_ONE[4] = {
     {
@@ -2059,7 +2059,7 @@ static void DRLGMAZE_ReplaceSewerRooms(D2DrlgLevelStrc * pDrlgLevelStrc) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(DRLG_ACT3_SEWERS_REPLACE_ONE, "D2Common::Drlg::Maze::DRLGMAZE_ReplaceSewerRooms::DRLG_ACT3_SEWERS_REPLACE_ONE");
+}; D2_STATIC_GUARD(DRLG_ACT3_SEWERS_REPLACE_ONE, "D2Common::Drlg::Maze::sReplaceSewerRooms::DRLG_ACT3_SEWERS_REPLACE_ONE");
     static D2DrlgReplaceRoomStrc DRLG_ACT3_SEWERS_REPLACE_TWO[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x2c8,
@@ -2085,16 +2085,16 @@ static void DRLGMAZE_ReplaceSewerRooms(D2DrlgLevelStrc * pDrlgLevelStrc) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(DRLG_ACT3_SEWERS_REPLACE_TWO, "D2Common::Drlg::Maze::DRLGMAZE_ReplaceSewerRooms::DRLG_ACT3_SEWERS_REPLACE_TWO");
+}; D2_STATIC_GUARD(DRLG_ACT3_SEWERS_REPLACE_TWO, "D2Common::Drlg::Maze::sReplaceSewerRooms::DRLG_ACT3_SEWERS_REPLACE_TWO");
 
     uint32_t sNewSeed = D2_SeedRoll(&pDrlgLevelStrc->sSeed);
     uint32_t nVariant = sNewSeed & 3;
-    ReplaceRoom(pDrlgLevelStrc, DRLG_ACT3_SEWERS_REPLACE_ONE + nVariant, &nVariant);
-    ReplaceRoom(pDrlgLevelStrc, DRLG_ACT3_SEWERS_REPLACE_TWO + nVariant, &nVariant);
+    sReplaceRoom(pDrlgLevelStrc, DRLG_ACT3_SEWERS_REPLACE_ONE + nVariant, &nVariant);
+    sReplaceRoom(pDrlgLevelStrc, DRLG_ACT3_SEWERS_REPLACE_TWO + nVariant, &nVariant);
 }
 
 // Selects and places the variant room tiles for the Durance of Hate maze (Act 3, levels 0x65/100). Advances the level RNG seed, uses the low 2 bits to pick among 4 entry-tile variants, then calls ReplaceRoom for entry (always), waypoint+exit (level 0x65 only), or exit only (level 100). Controls which pre-set room template is placed in the generated dungeon layout.
-static void DRLGMAZE_ReplaceDuranceRooms(D2DrlgLevelStrc * pLevel) {
+static void sReplaceDuranceRooms(D2DrlgLevelStrc * pLevel) {
     // Static local variables (originally global data)
     static D2DrlgReplaceRoomStrc DRLG_DURA_ENTRY[4] = {
     {
@@ -2121,7 +2121,7 @@ static void DRLGMAZE_ReplaceDuranceRooms(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(DRLG_DURA_ENTRY, "D2Common::Drlg::Maze::DRLGMAZE_ReplaceDuranceRooms::DRLG_DURA_ENTRY");
+}; D2_STATIC_GUARD(DRLG_DURA_ENTRY, "D2Common::Drlg::Maze::sReplaceDuranceRooms::DRLG_DURA_ENTRY");
     static D2DrlgReplaceRoomStrc DRLG_DURA_WAYPOINT[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x2f9,
@@ -2147,7 +2147,7 @@ static void DRLGMAZE_ReplaceDuranceRooms(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(DRLG_DURA_WAYPOINT, "D2Common::Drlg::Maze::DRLGMAZE_ReplaceDuranceRooms::DRLG_DURA_WAYPOINT");
+}; D2_STATIC_GUARD(DRLG_DURA_WAYPOINT, "D2Common::Drlg::Maze::sReplaceDuranceRooms::DRLG_DURA_WAYPOINT");
     static D2DrlgReplaceRoomStrc DRLG_DURA_EXIT[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x2f9,
@@ -2173,24 +2173,24 @@ static void DRLGMAZE_ReplaceDuranceRooms(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(DRLG_DURA_EXIT, "D2Common::Drlg::Maze::DRLGMAZE_ReplaceDuranceRooms::DRLG_DURA_EXIT");
+}; D2_STATIC_GUARD(DRLG_DURA_EXIT, "D2Common::Drlg::Maze::sReplaceDuranceRooms::DRLG_DURA_EXIT");
 
     uint32_t DVar1 = D2_SeedRoll(&pLevel->sSeed);
     uint32_t nRoll = DVar1 & 3;
-    ReplaceRoom(pLevel, DRLG_DURA_ENTRY + nRoll, &nRoll);
+    sReplaceRoom(pLevel, DRLG_DURA_ENTRY + nRoll, &nRoll);
     if (pLevel->eD2LevelId == 0x65) {
-      ReplaceRoom(pLevel, DRLG_DURA_WAYPOINT + nRoll, &nRoll);
-      ReplaceRoom(pLevel, DRLG_DURA_EXIT + nRoll, &nRoll);
+      sReplaceRoom(pLevel, DRLG_DURA_WAYPOINT + nRoll, &nRoll);
+      sReplaceRoom(pLevel, DRLG_DURA_EXIT + nRoll, &nRoll);
     }
     if (pLevel->eD2LevelId != 100) {
       return;
     }
 
-    ReplaceRoom(pLevel, DRLG_DURA_EXIT + nRoll, &nRoll);
+    sReplaceRoom(pLevel, DRLG_DURA_EXIT + nRoll, &nRoll);
 }
 
 // Randomises the stair/Nilathak spawn layout for the Halls of Pain / Halls of Vaught area (Act 5 Temple levels 0x7b-0x7c). Rolls a seed-derived value mod 3 to pick one of three room replacement sets, then calls ReplaceRoom with gaDrlgRoomReplacementsA (non-Vaught) and/or gaDrlgRoomReplacementsB (level 0x7b only). Halts with an internal error if the Vaught level did not have its replacement applied by replacement set A.
-static void ReplaceRooms(D2DrlgLevelStrc * pLevel) {
+static void sReplaceRooms(D2DrlgLevelStrc * pLevel) {
     // Static local variables (originally global data)
     static D2DrlgReplaceRoomStrc gaDrlgRoomReplacementsA[3] = {
     {
@@ -2211,7 +2211,7 @@ static void ReplaceRooms(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x3
     }
-}; D2_STATIC_GUARD(gaDrlgRoomReplacementsA, "D2Common::Drlg::Maze::ReplaceRooms::gaDrlgRoomReplacementsA");
+}; D2_STATIC_GUARD(gaDrlgRoomReplacementsA, "D2Common::Drlg::Maze::sReplaceRooms::gaDrlgRoomReplacementsA");
     static D2DrlgReplaceRoomStrc gaDrlgRoomReplacementsB[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x412,
@@ -2237,14 +2237,14 @@ static void ReplaceRooms(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgRoomReplacementsB, "D2Common::Drlg::Maze::ReplaceRooms::gaDrlgRoomReplacementsB");
+}; D2_STATIC_GUARD(gaDrlgRoomReplacementsB, "D2Common::Drlg::Maze::sReplaceRooms::gaDrlgRoomReplacementsB");
 
     int32_t nRetValAfterA;
     uint32_t DVar1 = D2_SeedRoll(&pLevel->sSeed);
     uint32_t nRoll = DVar1 % 3;
     uint32_t nRollMod3 = nRoll;
     if (pLevel->eD2LevelId != 0x7c) {
-      ReplaceRoom(pLevel, gaDrlgRoomReplacementsA + nRollMod3, &nRoll);
+      sReplaceRoom(pLevel, gaDrlgRoomReplacementsA + nRollMod3, &nRoll);
     }
     if (pLevel->eD2LevelId != 0x7b) {
       return;
@@ -2254,11 +2254,11 @@ static void ReplaceRooms(D2DrlgLevelStrc * pLevel) {
       exit(-1);
     }
 
-    ReplaceRoom(pLevel, gaDrlgRoomReplacementsB + nRoll, &nRoll);
+    sReplaceRoom(pLevel, gaDrlgRoomReplacementsB + nRoll, &nRoll);
 }
 
 // Places the red portal / next-level room presets for Act 5 Worldstone levels during maze generation. Advances the level seed (LCG step), picks a variant (seed & 3) from DRLG_WORLDSTONE_REPLACEMENT, calls ReplaceRoom. For level 0x81 (Worldstone Keep 3), also places waypoint rooms from DRLG_WORLDSTONE_WAYPOINT_ROOMS.
-static void PutRedNextLevelAreasInPlace(D2DrlgLevelStrc * pLevel) {
+static void sPutRedNextLevelAreasInPlace(D2DrlgLevelStrc * pLevel) {
     // Static local variables (originally global data)
     static D2DrlgReplaceRoomStrc DRLG_WORLDSTONE_REPLACEMENT[4] = {
     {
@@ -2285,7 +2285,7 @@ static void PutRedNextLevelAreasInPlace(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(DRLG_WORLDSTONE_REPLACEMENT, "D2Common::Drlg::Maze::PutRedNextLevelAreasInPlace::DRLG_WORLDSTONE_REPLACEMENT");
+}; D2_STATIC_GUARD(DRLG_WORLDSTONE_REPLACEMENT, "D2Common::Drlg::Maze::sPutRedNextLevelAreasInPlace::DRLG_WORLDSTONE_REPLACEMENT");
     static D2DrlgReplaceRoomStrc DRLG_WORLDSTONE_WAYPOINT_ROOMS[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x42a,
@@ -2311,20 +2311,20 @@ static void PutRedNextLevelAreasInPlace(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(DRLG_WORLDSTONE_WAYPOINT_ROOMS, "D2Common::Drlg::Maze::PutRedNextLevelAreasInPlace::DRLG_WORLDSTONE_WAYPOINT_ROOMS");
+}; D2_STATIC_GUARD(DRLG_WORLDSTONE_WAYPOINT_ROOMS, "D2Common::Drlg::Maze::sPutRedNextLevelAreasInPlace::DRLG_WORLDSTONE_WAYPOINT_ROOMS");
 
     uint32_t DVar1 = D2_SeedRoll(&pLevel->sSeed);
     uint32_t nRoll = DVar1 & 3;
-    ReplaceRoom(pLevel, DRLG_WORLDSTONE_REPLACEMENT + nRoll, &nRoll);
+    sReplaceRoom(pLevel, DRLG_WORLDSTONE_REPLACEMENT + nRoll, &nRoll);
     if (pLevel->eD2LevelId != 0x81) {
       return;
     }
 
-    ReplaceRoom(pLevel, DRLG_WORLDSTONE_WAYPOINT_ROOMS + nRoll, &nRoll);
+    sReplaceRoom(pLevel, DRLG_WORLDSTONE_WAYPOINT_ROOMS + nRoll, &nRoll);
 }
 
-// DRLG Act1 maze generator for the Barracks level. Resolves the Outer Cloister (id 0x1b, a preset level) and the map file it picked (0/1/2: the side its gate is on), allocates the connector room in the matching direction (SW/NW/SE) via DRLGMAZE_AllocRoomExAndPickPreset + AllocDrlgOrth, and computes the X/Y offset needed to align the Barracks to that jail exit. Then seed-rolls to pick one of two replacement-room sets (gaDrlgBarracksReplacements_A/_B) and applies both via ReplaceRoom. Translates every room in the level by the computed offset, recomputes the level's bounding box (GetMinAndMaxCoordinatesFromLevel) and stores its world position/size. Mutates pDrlgLevelStrc->sSeed and room coords. Calls an indirect dispatch (gapfnBarracksFindEdgeRoom) to pick the jail exit room.
-static void __stdcall DRLGMAZE_GenerateBarracksLayout(D2DrlgLevelStrc * pDrlgLevelStrc) {
+// DRLG Act1 maze generator for the Barracks level. Resolves the Outer Cloister (id 0x1b, a preset level) and the map file it picked (0/1/2: the side its gate is on), allocates the connector room in the matching direction (SW/NW/SE) via sAllocRoomExAndPickPreset + AllocDrlgOrth, and computes the X/Y offset needed to align the Barracks to that jail exit. Then seed-rolls to pick one of two replacement-room sets (gaDrlgBarracksReplacements_A/_B) and applies both via ReplaceRoom. Translates every room in the level by the computed offset, recomputes the level's bounding box (GetMinAndMaxCoordinatesFromLevel) and stores its world position/size. Mutates pDrlgLevelStrc->sSeed and room coords. Calls an indirect dispatch (gapfnBarracksFindEdgeRoom) to pick the jail exit room.
+static void __stdcall GenerateBarracksLayout(D2DrlgLevelStrc * pDrlgLevelStrc) {
     // Static local variables (originally global data)
     static D2DrlgReplaceRoomStrc gaDrlgBarracksReplacements_A[4] = {
     {
@@ -2351,7 +2351,7 @@ static void __stdcall DRLGMAZE_GenerateBarracksLayout(D2DrlgLevelStrc * pDrlgLev
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgBarracksReplacements_A, "D2Common::Drlg::Maze::DRLGMAZE_GenerateBarracksLayout::gaDrlgBarracksReplacements_A");
+}; D2_STATIC_GUARD(gaDrlgBarracksReplacements_A, "D2Common::Drlg::Maze::GenerateBarracksLayout::gaDrlgBarracksReplacements_A");
     static D2DrlgReplaceRoomStrc gaDrlgBarracksReplacements_B[4] = {
     {
         /* .nSourceLevelPrestId = */ 0xaf,
@@ -2377,8 +2377,8 @@ static void __stdcall DRLGMAZE_GenerateBarracksLayout(D2DrlgLevelStrc * pDrlgLev
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgBarracksReplacements_B, "D2Common::Drlg::Maze::DRLGMAZE_GenerateBarracksLayout::gaDrlgBarracksReplacements_B");
-    static fpDrlgMazeFindEdgeRoom gapfnBarracksFindEdgeRoom[3] = { &D2Common::Drlg::Maze::DRLGMAZE_FindRightMostRoom, &D2Common::Drlg::Maze::DRLGMAZE_FindBottomMostRoom, &D2Common::Drlg::Maze::DRLGMAZE_FindLeftMostRoom }; D2_STATIC_GUARD(gapfnBarracksFindEdgeRoom, "D2Common::Drlg::Maze::DRLGMAZE_GenerateBarracksLayout::gapfnBarracksFindEdgeRoom");
+}; D2_STATIC_GUARD(gaDrlgBarracksReplacements_B, "D2Common::Drlg::Maze::GenerateBarracksLayout::gaDrlgBarracksReplacements_B");
+    static fpDrlgMazeFindEdgeRoom gapfnBarracksFindEdgeRoom[3] = { &D2Common::Drlg::Maze::FindRightMostRoom, &D2Common::Drlg::Maze::FindBottomMostRoom, &D2Common::Drlg::Maze::FindLeftMostRoom }; D2_STATIC_GUARD(gapfnBarracksFindEdgeRoom, "D2Common::Drlg::Maze::GenerateBarracksLayout::gapfnBarracksFindEdgeRoom");
 
     D2DrlgLevelStrc* pJailLevel = GetLevelAndAlloc(pDrlgLevelStrc->pDrlg, 0x1b);
     // The Outer Cloister is a preset level: the file it picked is the side its Barracks gate is on.
@@ -2390,21 +2390,21 @@ static void __stdcall DRLGMAZE_GenerateBarracksLayout(D2DrlgLevelStrc * pDrlgLev
     D2RoomExStrc* pConnectorRoom = nullptr;
     switch (nJailExitVariant) {
       case 0:
-        pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(pJailRoom, DIRECTION_SOUTHWEST, 0xa7, 0, 1);
+        pConnectorRoom = sAllocRoomExAndPickPreset(pJailRoom, DIRECTION_SOUTHWEST, 0xa7, 0, 1);
         DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pJailLevel, DIRECTION_SOUTHWEST, 0);
         nOffsetX -= pConnectorRoom->sCoords.WorldPosition.x + pLvlMazeTxt->SizeX;
         nOffsetY += pJailLevel->sCoordinatesAndSize.WorldSize.y / 2 - pConnectorRoom->sCoords.WorldPosition.y;
         break;
 
       case 1:
-        pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(pJailRoom, DIRECTION_NORTHWEST, 0xa7, 1, 1);
+        pConnectorRoom = sAllocRoomExAndPickPreset(pJailRoom, DIRECTION_NORTHWEST, 0xa7, 1, 1);
         DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pJailLevel, DIRECTION_NORTHWEST, 0);
         nOffsetX += pJailLevel->sCoordinatesAndSize.WorldSize.x / 2 - pConnectorRoom->sCoords.WorldPosition.x - 6;
         nOffsetY -= pConnectorRoom->sCoords.WorldPosition.y + pLvlMazeTxt->SizeY;
         break;
 
       case 2:
-        pConnectorRoom = DRLGMAZE_AllocRoomExAndPickPreset(pJailRoom, DIRECTION_SOUTHEAST, 0xa7, 2, 1);
+        pConnectorRoom = sAllocRoomExAndPickPreset(pJailRoom, DIRECTION_SOUTHEAST, 0xa7, 2, 1);
         DrlgRoom::AllocDrlgOrth(&pConnectorRoom->pOrth, pJailLevel, DIRECTION_SOUTHEAST, 0);
         nOffsetX += pJailLevel->sCoordinatesAndSize.WorldSize.x - pConnectorRoom->sCoords.WorldPosition.x;
         nOffsetY += pJailLevel->sCoordinatesAndSize.WorldSize.y / 2 - pConnectorRoom->sCoords.WorldPosition.y + 1;
@@ -2412,11 +2412,11 @@ static void __stdcall DRLGMAZE_GenerateBarracksLayout(D2DrlgLevelStrc * pDrlgLev
     }
 
     if (D2_SeedRoll(&pDrlgLevelStrc->sSeed) & 1) {
-      ReplaceRoom(pDrlgLevelStrc, &gaDrlgBarracksReplacements_A[nJailExitVariant], &nJailExitVariant);
-      ReplaceRoom(pDrlgLevelStrc, &gaDrlgBarracksReplacements_B[nJailExitVariant], &nJailExitVariant);
+      sReplaceRoom(pDrlgLevelStrc, &gaDrlgBarracksReplacements_A[nJailExitVariant], &nJailExitVariant);
+      sReplaceRoom(pDrlgLevelStrc, &gaDrlgBarracksReplacements_B[nJailExitVariant], &nJailExitVariant);
     } else {
-      ReplaceRoom(pDrlgLevelStrc, &gaDrlgBarracksReplacements_B[nJailExitVariant], &nJailExitVariant);
-      ReplaceRoom(pDrlgLevelStrc, &gaDrlgBarracksReplacements_A[nJailExitVariant], &nJailExitVariant);
+      sReplaceRoom(pDrlgLevelStrc, &gaDrlgBarracksReplacements_B[nJailExitVariant], &nJailExitVariant);
+      sReplaceRoom(pDrlgLevelStrc, &gaDrlgBarracksReplacements_A[nJailExitVariant], &nJailExitVariant);
     }
 
     for (D2RoomExStrc* pRoomEx = pDrlgLevelStrc->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
@@ -2436,7 +2436,7 @@ static void __stdcall DRLGMAZE_GenerateBarracksLayout(D2DrlgLevelStrc * pDrlgLev
 }
 
 // Generates the Act 4 River of Flames level layout. Skips if already in Act 4. Finds the bottom-most and top-most maze rooms, allocates two connector RoomEx entries linked to the adjacent Chaos Sanctuary (level 0x6C), picks one of two predefined replacement room sets (seeded RNG), expands preset rooms, then translates all room world coordinates so the RoF grid aligns with the Chaos Sanctuary. Finally recalculates and writes the level's bounding box from the updated room positions.
-static void DRLGMAZE_GenerateRiverOfFlames(D2DrlgLevelStrc * pDrlgLevelStrc) {
+static void sGenerateRiverOfFlames(D2DrlgLevelStrc * pDrlgLevelStrc) {
     // Static local variables (originally global data)
     static D2DrlgReplaceRoomStrc gaDrlgRiverOfFlamesReplacements[2] = {
     {
@@ -2451,18 +2451,18 @@ static void DRLGMAZE_GenerateRiverOfFlames(D2DrlgLevelStrc * pDrlgLevelStrc) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x0
     }
-}; D2_STATIC_GUARD(gaDrlgRiverOfFlamesReplacements, "D2Common::Drlg::Maze::DRLGMAZE_GenerateRiverOfFlames::gaDrlgRiverOfFlamesReplacements");
+}; D2_STATIC_GUARD(gaDrlgRiverOfFlamesReplacements, "D2Common::Drlg::Maze::sGenerateRiverOfFlames::gaDrlgRiverOfFlamesReplacements");
 
     if (pDrlgLevelStrc->pDrlg->nActNo == 4) {
       return;
     }
 
     D2DrlgLevelStrc* pChaosLevel = GetLevelAndAlloc(pDrlgLevelStrc->pDrlg, 0x6c);
-    D2RoomExStrc* pParentRoom = DRLGMAZE_FindBottomMostRoom(pDrlgLevelStrc);
-    DRLGMAZE_AllocRoomExAndPickPreset(pParentRoom, DIRECTION_NORTHWEST, 0x354, -1, 1);
-    pParentRoom = DRLGMAZE_FindTopMostRoom(pDrlgLevelStrc);
-    D2RoomExStrc* pBridgeRoom1 = DRLGMAZE_AllocRoomExAndPickPreset(pParentRoom, DIRECTION_NORTHEAST, 0x357, -1, 1);
-    D2RoomExStrc* pBridgeRoom2 = AllocateRoomEx(pBridgeRoom1, DIRECTION_NORTHEAST, FALSE);
+    D2RoomExStrc* pParentRoom = FindBottomMostRoom(pDrlgLevelStrc);
+    sAllocRoomExAndPickPreset(pParentRoom, DIRECTION_NORTHWEST, 0x354, -1, 1);
+    pParentRoom = sFindTopMostRoom(pDrlgLevelStrc);
+    D2RoomExStrc* pBridgeRoom1 = sAllocRoomExAndPickPreset(pParentRoom, DIRECTION_NORTHEAST, 0x357, -1, 1);
+    D2RoomExStrc* pBridgeRoom2 = sAllocRoomEx(pBridgeRoom1, DIRECTION_NORTHEAST, FALSE);
     if (pBridgeRoom2) {
       D2DrlgPresetRoomStrc* pPreset = pBridgeRoom2->pRoomExData.pRoomExDataPreset;
       pPreset->nFlags |= 2;
@@ -2470,7 +2470,7 @@ static void DRLGMAZE_GenerateRiverOfFlames(D2DrlgLevelStrc * pDrlgLevelStrc) {
       pPreset->nPickedFile = -1;
     }
 
-    D2RoomExStrc* pBridgeRoom3 = AllocateRoomEx(pBridgeRoom2, DIRECTION_NORTHEAST, FALSE);
+    D2RoomExStrc* pBridgeRoom3 = sAllocRoomEx(pBridgeRoom2, DIRECTION_NORTHEAST, FALSE);
     if (pBridgeRoom3) {
       D2DrlgPresetRoomStrc* pPreset = pBridgeRoom3->pRoomExData.pRoomExDataPreset;
       pPreset->nFlags |= 2;
@@ -2481,8 +2481,8 @@ static void DRLGMAZE_GenerateRiverOfFlames(D2DrlgLevelStrc * pDrlgLevelStrc) {
     DrlgRoom::AllocDrlgOrth(&pBridgeRoom3->pOrth, pChaosLevel, DIRECTION_NORTHEAST, 0);
     int nOffsetX = pChaosLevel->sCoordinatesAndSize.WorldPosition.x + pBridgeRoom3->sCoords.WorldSize.x * 2 - pBridgeRoom3->sCoords.WorldPosition.x;
     int nOffsetY = pChaosLevel->sCoordinatesAndSize.WorldPosition.y + pChaosLevel->sCoordinatesAndSize.WorldSize.y - pBridgeRoom3->sCoords.WorldPosition.y;
-    ReplaceRoom(pDrlgLevelStrc, gaDrlgRiverOfFlamesReplacements + (D2_SeedRoll(&pDrlgLevelStrc->sSeed) & 1), nullptr);
-    DRLGMAZE_ExpandRoomsWithPresets(pDrlgLevelStrc, 0x344, pBridgeRoom3);
+    sReplaceRoom(pDrlgLevelStrc, gaDrlgRiverOfFlamesReplacements + (D2_SeedRoll(&pDrlgLevelStrc->sSeed) & 1), nullptr);
+    sExpandRoomsWithPresets(pDrlgLevelStrc, 0x344, pBridgeRoom3);
     for (D2RoomExStrc* pRoomEx = pDrlgLevelStrc->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
       pRoomEx->sCoords.WorldPosition.x += nOffsetX;
       pRoomEx->sCoords.WorldPosition.y += nOffsetY;
@@ -2500,7 +2500,7 @@ static void DRLGMAZE_GenerateRiverOfFlames(D2DrlgLevelStrc * pDrlgLevelStrc) {
 }
 
 // Act5 Ice Caves preset-room roller. Advances the level RNG seed (LCG: low*0x6AC690C5 + high), nRoll = seedLow &amp; 3, then unconditionally replaces three room sets (ICECAVES_REPLACE_ONE/TWO/THREE + nRoll via ReplaceRoom). Additionally, for level ids 0x71 and 0x76 replaces set FIVE, and for 0x73 replaces set FOUR then FIVE; other levels return after the first three. Side effect: mutates pLevel->sSeed and swaps preset rooms. Server-side D2Common DRLG maze generation.
-static void DRLGMAZE_ReplaceIceCavesRooms(D2DrlgLevelStrc * pLevel) {
+static void sReplaceIceCavesRooms(D2DrlgLevelStrc * pLevel) {
     // Static local variables (originally global data)
     static D2DrlgReplaceRoomStrc DRLG_ICECAVES_REPLACE_ONE[4] = {
     {
@@ -2527,7 +2527,7 @@ static void DRLGMAZE_ReplaceIceCavesRooms(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(DRLG_ICECAVES_REPLACE_ONE, "D2Common::Drlg::Maze::DRLGMAZE_ReplaceIceCavesRooms::DRLG_ICECAVES_REPLACE_ONE");
+}; D2_STATIC_GUARD(DRLG_ICECAVES_REPLACE_ONE, "D2Common::Drlg::Maze::sReplaceIceCavesRooms::DRLG_ICECAVES_REPLACE_ONE");
     static D2DrlgReplaceRoomStrc DRLG_ICECAVES_REPLACE_TWO[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x3f2,
@@ -2553,7 +2553,7 @@ static void DRLGMAZE_ReplaceIceCavesRooms(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(DRLG_ICECAVES_REPLACE_TWO, "D2Common::Drlg::Maze::DRLGMAZE_ReplaceIceCavesRooms::DRLG_ICECAVES_REPLACE_TWO");
+}; D2_STATIC_GUARD(DRLG_ICECAVES_REPLACE_TWO, "D2Common::Drlg::Maze::sReplaceIceCavesRooms::DRLG_ICECAVES_REPLACE_TWO");
     static D2DrlgReplaceRoomStrc DRLG_ICECAVES_REPLACE_THREE[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x3f2,
@@ -2579,7 +2579,7 @@ static void DRLGMAZE_ReplaceIceCavesRooms(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(DRLG_ICECAVES_REPLACE_THREE, "D2Common::Drlg::Maze::DRLGMAZE_ReplaceIceCavesRooms::DRLG_ICECAVES_REPLACE_THREE");
+}; D2_STATIC_GUARD(DRLG_ICECAVES_REPLACE_THREE, "D2Common::Drlg::Maze::sReplaceIceCavesRooms::DRLG_ICECAVES_REPLACE_THREE");
     static D2DrlgReplaceRoomStrc DRLG_ICECAVES_REPLACE_FOUR[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x3f2,
@@ -2605,7 +2605,7 @@ static void DRLGMAZE_ReplaceIceCavesRooms(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(DRLG_ICECAVES_REPLACE_FOUR, "D2Common::Drlg::Maze::DRLGMAZE_ReplaceIceCavesRooms::DRLG_ICECAVES_REPLACE_FOUR");
+}; D2_STATIC_GUARD(DRLG_ICECAVES_REPLACE_FOUR, "D2Common::Drlg::Maze::sReplaceIceCavesRooms::DRLG_ICECAVES_REPLACE_FOUR");
     static D2DrlgReplaceRoomStrc DRLG_ICECAVES_REPLACE_FIVE[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x3f2,
@@ -2631,23 +2631,23 @@ static void DRLGMAZE_ReplaceIceCavesRooms(D2DrlgLevelStrc * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(DRLG_ICECAVES_REPLACE_FIVE, "D2Common::Drlg::Maze::DRLGMAZE_ReplaceIceCavesRooms::DRLG_ICECAVES_REPLACE_FIVE");
+}; D2_STATIC_GUARD(DRLG_ICECAVES_REPLACE_FIVE, "D2Common::Drlg::Maze::sReplaceIceCavesRooms::DRLG_ICECAVES_REPLACE_FIVE");
 
     uint32_t DVar1 = D2_SeedRoll(&pLevel->sSeed);
     uint32_t nRoll = DVar1 & 3;
-    ReplaceRoom(pLevel, DRLG_ICECAVES_REPLACE_ONE + nRoll, &nRoll);
-    ReplaceRoom(pLevel, DRLG_ICECAVES_REPLACE_TWO + nRoll, &nRoll);
-    ReplaceRoom(pLevel, DRLG_ICECAVES_REPLACE_THREE + nRoll, &nRoll);
+    sReplaceRoom(pLevel, DRLG_ICECAVES_REPLACE_ONE + nRoll, &nRoll);
+    sReplaceRoom(pLevel, DRLG_ICECAVES_REPLACE_TWO + nRoll, &nRoll);
+    sReplaceRoom(pLevel, DRLG_ICECAVES_REPLACE_THREE + nRoll, &nRoll);
     int nLevelId = pLevel->eD2LevelId;
     switch (nLevelId) {
       case 0x73:
         {
-          ReplaceRoom(pLevel, DRLG_ICECAVES_REPLACE_FOUR + nRoll, &nRoll);
+          sReplaceRoom(pLevel, DRLG_ICECAVES_REPLACE_FOUR + nRoll, &nRoll);
         }
       case 0x71:
         case 0x76:
           {
-            ReplaceRoom(pLevel, DRLG_ICECAVES_REPLACE_FIVE + nRoll, &nRoll);
+            sReplaceRoom(pLevel, DRLG_ICECAVES_REPLACE_FIVE + nRoll, &nRoll);
             return;
           }
       default:
@@ -2733,7 +2733,7 @@ void __fastcall ForAllButDenOfEvil(D2DrlgLevelStrc * pLevel) {
 
 // Selects a random preset file index for a maze level using the level's seed and LvlPrest table.
 // @sourcefile .\DRLG\Maze.cpp
-static void __stdcall DRLGMAZE_SelectRandomPresetFile(int nPresetFile, D2DrlgLevelStrc * pLevel, D2DrlgMapStrc * pState) {
+static void __stdcall sSelectRandomPresetFile(int nPresetFile, D2DrlgLevelStrc * pLevel, D2DrlgMapStrc * pState) {
     D2DrlgLevelLinkNodeStrc* pNode;
     eLvlTypes nLevelType;
     D2PoolManagerStrc* pMemPool = pLevel->pDrlg->pMemoryPool;
@@ -2816,7 +2816,7 @@ static void __stdcall DRLGMAZE_SelectRandomPresetFile(int nPresetFile, D2DrlgLev
     memset(pNode, 0, sizeof(*pNode));
     pNode->dwData0 = nFirstFile;
     pNode->dwData1 = nFileCount;
-    nFileCount = Seed::RANDOM_RandomNumberSelector(&pLevel->sSeed, nFileCount);
+    nFileCount = Seed::RandomRandomNumberSelector(&pLevel->sSeed, nFileCount);
     pNode->dwData2 = nFileCount;
     pNode->pNext = pLevel->pLevelLinkNodeFirst;
     pLevel->pLevelLinkNodeFirst = pNode;
@@ -2826,19 +2826,19 @@ static void __stdcall DRLGMAZE_SelectRandomPresetFile(int nPresetFile, D2DrlgLev
     pState->nRandomMapFileSelector = nFirstFile;
 }
 
-static void __stdcall InitAllRoomsEx(D2RoomExStrc * pRoomEx, D2DrlgLevelStrc * pLevel) {
+static void __stdcall sInitAllRoomsEx(D2RoomExStrc * pRoomEx, D2DrlgLevelStrc * pLevel) {
     D2DrlgPresetRoomStrc* pPreset = pRoomEx->pRoomExData.pRoomExDataPreset;
     D2DrlgCoordsStrc* pCoords = &pRoomEx->sCoords;
-    D2DrlgMapStrc* pDrlgMap = Preset::DRLGPRESET_AllocDrlgMap(pLevel, pPreset->nLevelPrest, (D2DrlgCoordStrc*)pCoords, &pLevel->sSeed);
-    DRLGMAZE_SelectRandomPresetFile(pPreset->nPickedFile, pLevel, pDrlgMap);
+    D2DrlgMapStrc* pDrlgMap = Preset::AllocDrlgMap(pLevel, pPreset->nLevelPrest, (D2DrlgCoordStrc*)pCoords, &pLevel->sSeed);
+    sSelectRandomPresetFile(pPreset->nPickedFile, pLevel, pDrlgMap);
     D2RoomExStrc* pBuiltRoomEx = Preset::BuildArea(pLevel, pDrlgMap, 0, pCoords->WorldSize.x <= 12 && pCoords->WorldSize.y <= 12);
     for (D2DrlgOrthStrc* pOrth = pRoomEx->pOrth; pOrth; pOrth = pOrth->pNext) {
       if (pOrth->nType == 1) {
-        DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pBuiltRoomEx, pOrth->pLink.pRoomEx, pOrth->neDrlgDirection);
+        DrlgRoom::AllocNodesForBothRoomEx(pBuiltRoomEx, pOrth->pLink.pRoomEx, pOrth->neDrlgDirection);
       }
     }
 
-    DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pRoomEx);
+    DrlgRoom::FreeDrlgRoomEx2(pRoomEx);
 }
 
 // Initializes every room of the maze level.
@@ -2847,14 +2847,14 @@ static inline void DRLGMAZE_InitLevelRoomsInline(D2DrlgLevelStrc * pLevel) {
     while (pNextRoomEx) {
       D2RoomExStrc* pCurrentRoomEx = pNextRoomEx;
       pNextRoomEx = pNextRoomEx->pRoomExNext;
-      InitAllRoomsEx(pCurrentRoomEx, pLevel);
+      sInitAllRoomsEx(pCurrentRoomEx, pLevel);
     }
 }
 
-void __fastcall DRLGMAZE_InitializeLevel(D2DrlgLevelStrc * pLevel) {
-    D2LvlMazeTxt* pLvlMazeTxt = DATATBLS::LvlTbls::TXT_LvlMaze_FindLineByLevelId(pLevel->eD2LevelId);
+void __fastcall InitLevel(D2DrlgLevelStrc * pLevel) {
+    D2LvlMazeTxt* pLvlMazeTxt = DATATBLS::LvlTbls::LvlMazeFindLineByLevelId(pLevel->eD2LevelId);
     pLevel->pDrlgLevelData.pTxtLvlMaze = pLvlMazeTxt;
-    DRLGLEVEL_SetLevelSizeAndAlignVsDependentLevel(pLevel->pDrlg, pLevel);
+    SetLevelSizeAndAlignVsDependentLevel(pLevel->pDrlg, pLevel);
 }
 
 static inline void DRLGMAZE_SetRoomPreset(D2RoomExStrc * pRoomEx, int nLevelPrest, int nPickedFile) {
@@ -2876,10 +2876,10 @@ static D2_FORCEINLINE D2RoomExStrc * DRLGMAZE_ReplaceRoomPreset(D2DrlgLevelStrc 
     return nullptr;
 }
 
-// Top-level DRLG maze-level generator: builds the room layout for a maze-type D2 level. Allocates the level's root RoomEx (size/position from the level's preset DRLG data, centered in the level world rect) and adds it, then dispatches on nLevelType (and sometimes eD2LevelId) to the act/area-specific generator chain - e.g. Act1 Caves/Crypt/Jail/Catacombs, Act2 Sewer/Lair/Arcane/Tombs, Act3 Kurast/Durance/Sewers, Act5 Temple/IceCaves/Worldstone, Baal chamber - typically calling DRLGMAZE_BuildRoomGrid + ActualLevelGeneration then a per-area Replace/Roll pass. Patches fixed special rooms (e.g. Act3 sewer entry rooms 0x2c5..0x2ca to 0x2df.., ice-cave Frozen River/Drifter Cavern/Icy Cellar variants) by id. Applies barracks/river-of-flames/coordinate adjustment, then InitAllRoomsEx over every room. Halts via Fog ErrorManager on missing expected rooms or unknown level type. Returns a BOOL.
+// Top-level DRLG maze-level generator: builds the room layout for a maze-type D2 level. Allocates the level's root RoomEx (size/position from the level's preset DRLG data, centered in the level world rect) and adds it, then dispatches on nLevelType (and sometimes eD2LevelId) to the act/area-specific generator chain - e.g. Act1 Caves/Crypt/Jail/Catacombs, Act2 Sewer/Lair/Arcane/Tombs, Act3 Kurast/Durance/Sewers, Act5 Temple/IceCaves/Worldstone, Baal chamber - typically calling sBuildRoomGrid + ActualLevelGeneration then a per-area Replace/Roll pass. Patches fixed special rooms (e.g. Act3 sewer entry rooms 0x2c5..0x2ca to 0x2df.., ice-cave Frozen River/Drifter Cavern/Icy Cellar variants) by id. Applies barracks/river-of-flames/coordinate adjustment, then InitAllRoomsEx over every room. Halts via Fog ErrorManager on missing expected rooms or unknown level type. Returns a BOOL.
 // 1.14d mac: 00151497
-void __fastcall DRLGMAZE_GenerateLevel(D2DrlgLevelStrc * pLevel) {
-    D2RoomExStrc* pRoomEx = DrlgRoom::DRLGROOMEX_AllocRoomEx(pLevel, 2);
+void __fastcall GenerateLevel(D2DrlgLevelStrc * pLevel) {
+    D2RoomExStrc* pRoomEx = DrlgRoom::AllocRoomEx(pLevel, 2);
     DRLGMAZE_SetRoomSizeFromMazeTxtInline(pRoomEx);
     pRoomEx->sCoords.WorldPosition.x = pLevel->sCoordinatesAndSize.WorldPosition.x + (pLevel->sCoordinatesAndSize.WorldSize.x - pRoomEx->sCoords.WorldSize.x) / 2;
     pRoomEx->sCoords.WorldPosition.y = pLevel->sCoordinatesAndSize.WorldPosition.y + (pLevel->sCoordinatesAndSize.WorldSize.y - pRoomEx->sCoords.WorldSize.y) / 2;
@@ -2887,35 +2887,35 @@ void __fastcall DRLGMAZE_GenerateLevel(D2DrlgLevelStrc * pLevel) {
     switch (pLevel->nLevelType) {
       case 3:
         ActualLevelGeneration(pLevel);
-        Caves(pLevel);
+        sCaves(pLevel);
         break;
       case 4:
         ActualLevelGeneration(pLevel);
-        Crypt(pLevel);
+        sCrypt(pLevel);
         break;
       case 7:
-        DRLGMAZE_BuildRoomGrid(2, pLevel);
+        sBuildRoomGrid(2, pLevel);
         ActualLevelGeneration(pLevel);
         break;
       case 8:
-        DRLGMAZE_BuildRoomGrid(2, pLevel);
+        sBuildRoomGrid(2, pLevel);
         ActualLevelGeneration(pLevel);
-        RollRooms(pLevel);
+        sRollRooms(pLevel);
         break;
       case 10:
-        DRLGMAZE_ExpandCatacombsLevel(pLevel, pLevel->eD2LevelId == LEVEL_CatacombsLevel1);
+        ExpandCatacombsLevel(pLevel, pLevel->eD2LevelId == LEVEL_CatacombsLevel1);
         ActualLevelGeneration(pLevel);
-        DRLGMAZE_ReplaceCatacombsRooms(pLevel);
+        sReplaceCatacombsRooms(pLevel);
         break;
       case 13:
-        DRLGMAZE_BuildRoomGrid(2, pLevel);
+        sBuildRoomGrid(2, pLevel);
         ActualLevelGeneration(pLevel);
-        DRLGMAZE_GenerateSewerLevel(pLevel);
+        sGenerateSewerLevel(pLevel);
         break;
       case 14:
       case 15:
       case 23:
-        DRLGMAZE_BuildRoomGrid(2, pLevel);
+        sBuildRoomGrid(2, pLevel);
         break;
       case 17:
         if (pLevel->eD2LevelId == LEVEL_ClawViperTempleLevel2) {
@@ -2923,31 +2923,31 @@ void __fastcall DRLGMAZE_GenerateLevel(D2DrlgLevelStrc * pLevel) {
         } else {
           GenerateWolrdstoneAndTombs(pLevel);
           ActualLevelGeneration(pLevel);
-          ReplaceAreas(pLevel);
+          sReplaceAreas(pLevel);
         }
         break;
       case 18:
-        DRLGMAZE_BuildRoomGrid(2, pLevel);
+        sBuildRoomGrid(2, pLevel);
         ActualLevelGeneration(pLevel);
-        Lair(pLevel);
+        sLair(pLevel);
         break;
       case 19:
         RollArcaneTypePath(pLevel);
         PickSummonerLocation(pLevel);
         break;
       case 22:
-        DRLGMAZE_BuildRoomGrid(2, pLevel);
+        sBuildRoomGrid(2, pLevel);
         ActualLevelGeneration(pLevel);
-        DRLGMAZE_ReplaceDuranceRooms(pLevel);
+        sReplaceDuranceRooms(pLevel);
         break;
       case 24:
-        DRLGMAZE_BuildRoomGrid(2, pLevel);
+        sBuildRoomGrid(2, pLevel);
         ActualLevelGeneration(pLevel);
-        DungeonRoll(pLevel);
+        sDungeonRoll(pLevel);
         break;
       case 25:
         if (pLevel->eD2LevelId == LEVEL_A3SewersLevel1) {
-          DRLGMAZE_BuildRoomGrid(5, pLevel);
+          sBuildRoomGrid(5, pLevel);
           if (!DRLGMAZE_ReplaceRoomPreset(pLevel, 0x2c5, 0x2df, -1)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x849);
             exit(-1);
@@ -2969,11 +2969,11 @@ void __fastcall DRLGMAZE_GenerateLevel(D2DrlgLevelStrc * pLevel) {
           }
 
           ActualLevelGeneration(pLevel);
-          DRLGMAZE_ReplaceSewerRooms(pLevel);
+          sReplaceSewerRooms(pLevel);
         } else {
-          DRLGMAZE_BuildRoomGrid(2, pLevel);
+          sBuildRoomGrid(2, pLevel);
           ActualLevelGeneration(pLevel);
-          DRLGMAZE_ReplaceSewerRooms(pLevel);
+          sReplaceSewerRooms(pLevel);
         }
         break;
       case 28:
@@ -2987,7 +2987,7 @@ void __fastcall DRLGMAZE_GenerateLevel(D2DrlgLevelStrc * pLevel) {
               exit(-1);
             }
 
-            DRLGMAZE_SetRoomPreset(pLevel->pRoomExFirst, Seed::UNIT_GetModuloFromSeed(&pRoomEx->pLevel->sSeed, 2) ? 0x40e : 0x40f, -1);
+            DRLGMAZE_SetRoomPreset(pLevel->pRoomExFirst, Seed::UnitGetModuloFromSeed(&pRoomEx->pLevel->sSeed, 2) ? 0x40e : 0x40f, -1);
             break;
           case LEVEL_DrifterCavern:
             DRLGMAZE_SetRoomPreset(pLevel->pRoomExFirst, 0x410, -1);
@@ -2996,23 +2996,23 @@ void __fastcall DRLGMAZE_GenerateLevel(D2DrlgLevelStrc * pLevel) {
             DRLGMAZE_SetRoomPreset(pLevel->pRoomExFirst, 0x411, -1);
             break;
           default:
-            DRLGMAZE_BuildRoomGrid(2, pLevel);
+            sBuildRoomGrid(2, pLevel);
             ActualLevelGeneration(pLevel);
-            DRLGMAZE_ReplaceIceCavesRooms(pLevel);
+            sReplaceIceCavesRooms(pLevel);
             break;
         }
         break;
       case 32:
-        DRLGMAZE_BuildRoomGrid(2, pLevel);
-        ReplaceRooms(pLevel);
+        sBuildRoomGrid(2, pLevel);
+        sReplaceRooms(pLevel);
         break;
       case 34:
         GenerateWolrdstoneAndTombs(pLevel);
         ActualLevelGeneration(pLevel);
-        PutRedNextLevelAreasInPlace(pLevel);
+        sPutRedNextLevelAreasInPlace(pLevel);
         break;
       case 35:
-        DRLGMAZE_PlaceAct5LavaPresets(pLevel);
+        sPlaceAct5LavaPresets(pLevel);
         break;
       default:
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x883);
@@ -3021,13 +3021,13 @@ void __fastcall DRLGMAZE_GenerateLevel(D2DrlgLevelStrc * pLevel) {
 
     switch (pLevel->eD2LevelId) {
       case LEVEL_Barracks:
-        DRLGMAZE_GenerateBarracksLayout(pLevel);
+        GenerateBarracksLayout(pLevel);
         break;
       case LEVEL_RiverOfFlame:
-        DRLGMAZE_GenerateRiverOfFlames(pLevel);
+        sGenerateRiverOfFlames(pLevel);
         break;
       default:
-        DRLGLEVEL_AdjustRoomCoordinates(pLevel);
+        AdjustRoomCoordinates(pLevel);
         break;
     }
 
@@ -3035,7 +3035,7 @@ void __fastcall DRLGMAZE_GenerateLevel(D2DrlgLevelStrc * pLevel) {
     DRLGMAZE_InitLevelRoomsInline(pLevel);
 }
 
-void __fastcall DRLGMAZE_ResetMazeRecord(D2DrlgLevelStrc * pLevel, BOOL bKeepRecord) {
+void __fastcall ResetMazeRecord(D2DrlgLevelStrc * pLevel, BOOL bKeepRecord) {
     if (bKeepRecord) {
       return;
     }
@@ -3045,10 +3045,10 @@ void __fastcall DRLGMAZE_ResetMazeRecord(D2DrlgLevelStrc * pLevel, BOOL bKeepRec
 
 static void * keep_00670860 = (0 ? (DRLGMAZE_SetRoomSizeFromMazeTxtInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00670960 = (0 ? (DRLGMAZE_IsPresetUnsetInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00670970 = (0 ? (DRLGMAZE_SetRoomPresetDirect(*(D2RoomExStrc * *)0, *(int *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00670970 = (0 ? (sSetRoomPresetDirect(*(D2RoomExStrc * *)0, *(int *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 static void * keep_006709a0 = (0 ? (DRLGMAZE_SetPickedFile(*(D2RoomExStrc * *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_00670c10 = (0 ? (DRLGMAZE_FindAndReplacePreset(*(D2DrlgLevelStrc * *)0, *(int *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_00670e70 = (0 ? (DRLGMAZE_AllocRoomAndPickPreset(*(D2RoomExStrc * *)0, *(int *)0, *(eDrlgDirection *)0), (void *)0) : (void *)0);
+static void * keep_00670c10 = (0 ? (sFindAndReplacePreset(*(D2DrlgLevelStrc * *)0, *(int *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_00670e70 = (0 ? (sAllocRoomAndPickPreset(*(D2RoomExStrc * *)0, *(int *)0, *(eDrlgDirection *)0), (void *)0) : (void *)0);
 static void * keep_00673af0 = (0 ? (DRLGMAZE_InitLevelRoomsInline(*(D2DrlgLevelStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::Maze

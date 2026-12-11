@@ -56,7 +56,7 @@
       ]
     },
     {
-      "name": "INV_GetUniqueItemsTxtLine",
+      "name": "InvGetUniqueItemsTxtLine",
       "address": "00483470",
       "lines": [
         {
@@ -67,7 +67,7 @@
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "definedIn": "D2Common/DATATBLS/ItemTbls.inline.h",
       "calledFunctions": [
-        "INV_GetUniqueItemsTxtLine"
+        "InvGetUniqueItemsTxtLine"
       ],
       "usedTypes": [
         "D2UniqueItemsTxt",
@@ -82,7 +82,7 @@
       ]
     },
     {
-      "name": "ITEMTBLS_ParseItemStatCostOrBase",
+      "name": "ParseItemStatCostOrBase",
       "address": "006314a0",
       "lines": [
         {
@@ -92,7 +92,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "ITEMTBLS_ParseItemStatCostOrBase",
+        "ParseItemStatCostOrBase",
         "GetLinkNodeIndex",
         "SStrCmpI"
       ],
@@ -120,7 +120,7 @@
       ]
     },
     {
-      "name": "ITEMTBLS_CompileItemCodeExpression",
+      "name": "CompileItemCodeExpression",
       "address": "00631530",
       "lines": [
         {
@@ -130,10 +130,10 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "ITEMTBLS_CompileItemCodeExpression",
+        "CompileItemCodeExpression",
         "__security_check_cookie",
         "ParseCalcExpression",
-        "DATATBLS_AppendDataToBuffer"
+        "AppendDataToBuffer"
       ],
       "usedTypes": [
         "int32_t",
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_items",
+      "name": "AllocTxtItems",
       "address": "006315d0",
       "lines": [
         {
@@ -179,13 +179,13 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_items",
+        "AllocTxtItems",
         "CreateTxtLinkStrc",
         "CompileTxt",
         "AllocServerMemory",
         "memcpy",
         "UnloadBin",
-        "TXT_SaveTableToBinFile",
+        "SaveTableToBinFile",
         "AddTxtLinkRecord",
         "memset"
       ],
@@ -203,7 +203,7 @@
       ]
     },
     {
-      "name": "TXT_FreeTxt_Items",
+      "name": "FreeTxtItems",
       "address": "00633540",
       "lines": [
         {
@@ -213,14 +213,14 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_FreeTxt_Items",
+        "FreeTxtItems",
         "FreeTxtLink",
         "FreeServerMemory"
       ],
       "dh": "dfcf2c6a"
     },
     {
-      "name": "TXT_Items_GetSize",
+      "name": "ItemsGetSize",
       "address": "00633590",
       "lines": [
         {
@@ -230,7 +230,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_Items_GetSize"
+        "ItemsGetSize"
       ],
       "usedTypes": [
         "D2ItemsTableStrc"
@@ -238,7 +238,7 @@
       "dh": "cc15f85d"
     },
     {
-      "name": "DATATBLS_MapOldItemIndexToCurrent",
+      "name": "MapOldItemIndexToCurrent",
       "address": "006335a0",
       "lines": [
         {
@@ -248,7 +248,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "DATATBLS_MapOldItemIndexToCurrent",
+        "MapOldItemIndexToCurrent",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -266,7 +266,7 @@
       ]
     },
     {
-      "name": "TXT_Items_GetLine",
+      "name": "ItemsGetLine",
       "address": "006335f0",
       "lines": [
         {
@@ -276,7 +276,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -326,7 +326,7 @@
       ]
     },
     {
-      "name": "TXT_Items_ConvertItemCodeToItemClassId",
+      "name": "ItemsConvertItemCodeToItemClassId",
       "address": "00633680",
       "lines": [
         {
@@ -336,7 +336,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_Items_ConvertItemCodeToItemClassId",
+        "ItemsConvertItemCodeToItemClassId",
         "GetClassIdFromName"
       ],
       "usedTypes": [
@@ -352,7 +352,7 @@
       ]
     },
     {
-      "name": "ITEMTBLS_ParseSkillMonTypeOrStateId",
+      "name": "ParseSkillMonTypeOrStateId",
       "address": "006336a0",
       "lines": [
         {
@@ -362,7 +362,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "ITEMTBLS_ParseSkillMonTypeOrStateId",
+        "ParseSkillMonTypeOrStateId",
         "GetLinkNodeIndex"
       ],
       "usedTypes": [
@@ -397,7 +397,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_MagicAffixes",
+      "name": "AllocTxtMagicAffixes",
       "address": "00633730",
       "lines": [
         {
@@ -407,7 +407,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_MagicAffixes",
+        "AllocTxtMagicAffixes",
         "CompileTxt",
         "AllocServerMemory",
         "memcpy",
@@ -428,7 +428,7 @@
       ]
     },
     {
-      "name": "ITEMTBLS_FreeMagicAffixes",
+      "name": "FreeMagicAffixes",
       "address": "00633ea0",
       "lines": [
         {
@@ -438,13 +438,13 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "ITEMTBLS_FreeMagicAffixes",
+        "FreeMagicAffixes",
         "FreeServerMemory"
       ],
       "dh": "93e54d58"
     },
     {
-      "name": "TXT_MagicAffixes_GetTableInfo",
+      "name": "MagicAffixesGetTableInfo",
       "address": "00633ed0",
       "lines": [
         {
@@ -454,7 +454,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_MagicAffixes_GetTableInfo"
+        "MagicAffixesGetTableInfo"
       ],
       "usedTypes": [
         "D2MagicAffixTableStrc"
@@ -462,7 +462,7 @@
       "dh": "37931622"
     },
     {
-      "name": "TXT_magicaffixes_GetLine",
+      "name": "MagicaffixesGetLine",
       "address": "00633ee0",
       "lines": [
         {
@@ -472,7 +472,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_magicaffixes_GetLine",
+        "MagicaffixesGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -490,7 +490,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_RareAffixes",
+      "name": "AllocTxtRareAffixes",
       "address": "00633f40",
       "lines": [
         {
@@ -501,7 +501,7 @@
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
         "CompileTxt",
-        "TXT_AllocTxt_RareAffixes",
+        "AllocTxtRareAffixes",
         "AllocServerMemory",
         "memcpy",
         "UnloadBin",
@@ -521,7 +521,7 @@
       ]
     },
     {
-      "name": "ITEMTBLS_FreeRareAffixes",
+      "name": "FreeRareAffixes",
       "address": "00634220",
       "lines": [
         {
@@ -531,13 +531,13 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "ITEMTBLS_FreeRareAffixes",
+        "FreeRareAffixes",
         "FreeServerMemory"
       ],
       "dh": "48cb520a"
     },
     {
-      "name": "TXT_RareAffixes_GetTableInfo",
+      "name": "RareAffixesGetTableInfo",
       "address": "00634250",
       "lines": [
         {
@@ -547,7 +547,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_RareAffixes_GetTableInfo"
+        "RareAffixesGetTableInfo"
       ],
       "usedTypes": [
         "D2RareAffixTableStrc"
@@ -555,7 +555,7 @@
       "dh": "9d73e0f7"
     },
     {
-      "name": "TXT_RareAffixes_GetLine",
+      "name": "RareAffixesGetLine",
       "address": "00634260",
       "lines": [
         {
@@ -565,7 +565,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_RareAffixes_GetLine",
+        "RareAffixesGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -583,7 +583,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_uniqueitems",
+      "name": "AllocTxtUniqueitems",
       "address": "006342b0",
       "lines": [
         {
@@ -593,7 +593,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_uniqueitems",
+        "AllocTxtUniqueitems",
         "CreateTxtLinkStrc",
         "CompileTxt",
         "GetInstructionPointer",
@@ -617,7 +617,7 @@
       ]
     },
     {
-      "name": "ITEMTBLS_FreeUniqueItems",
+      "name": "FreeUniqueItems",
       "address": "00634d90",
       "lines": [
         {
@@ -627,14 +627,14 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "ITEMTBLS_FreeUniqueItems",
+        "FreeUniqueItems",
         "FreeTxtLink",
         "UnloadBin"
       ],
       "dh": "b5088f65"
     },
     {
-      "name": "TXT_AllocTxt_setitems",
+      "name": "AllocTxtSetitems",
       "address": "00634dc0",
       "lines": [
         {
@@ -644,7 +644,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_setitems",
+        "AllocTxtSetitems",
         "CreateTxtLinkStrc",
         "CompileTxt",
         "ParseStringField",
@@ -670,7 +670,7 @@
       ]
     },
     {
-      "name": "ITEMTBLS_FreeSetsAndSetItems",
+      "name": "FreeSetsAndSetItems",
       "address": "00636730",
       "lines": [
         {
@@ -680,14 +680,14 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "ITEMTBLS_FreeSetsAndSetItems",
+        "FreeSetsAndSetItems",
         "FreeTxtLink",
         "UnloadBin"
       ],
       "dh": "a28cff35"
     },
     {
-      "name": "TXT_AllocTxt_qualityitems",
+      "name": "AllocTxtQualityitems",
       "address": "00636770",
       "lines": [
         {
@@ -698,7 +698,7 @@
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
         "CompileTxt",
-        "TXT_AllocTxt_qualityitems",
+        "AllocTxtQualityitems",
         "FindString"
       ],
       "usedTypes": [
@@ -715,7 +715,7 @@
       ]
     },
     {
-      "name": "DATATBLS_UnloadQualityItemsTxt",
+      "name": "UnloadQualityItemsTxt",
       "address": "00636b00",
       "lines": [
         {
@@ -725,13 +725,13 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "DATATBLS_UnloadQualityItemsTxt",
+        "UnloadQualityItemsTxt",
         "UnloadBin"
       ],
       "dh": "80c446e8"
     },
     {
-      "name": "TXT_QualityItems_GetTableInfo",
+      "name": "QualityItemsGetTableInfo",
       "address": "00636b10",
       "lines": [
         {
@@ -741,7 +741,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_QualityItems_GetTableInfo"
+        "QualityItemsGetTableInfo"
       ],
       "usedTypes": [
         "D2QualityItemsTableStrc"
@@ -749,7 +749,7 @@
       "dh": "2c33602b"
     },
     {
-      "name": "TXT_QualityItems_GetLine",
+      "name": "QualityItemsGetLine",
       "address": "00636b20",
       "lines": [
         {
@@ -759,7 +759,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_QualityItems_GetLine",
+        "QualityItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -777,7 +777,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_gems",
+      "name": "AllocTxtGems",
       "address": "00636b70",
       "lines": [
         {
@@ -787,7 +787,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_gems",
+        "AllocTxtGems",
         "CompileTxt",
         "FindString"
       ],
@@ -806,7 +806,7 @@
       ]
     },
     {
-      "name": "DATATBLS_UnloadGemsTxt",
+      "name": "UnloadGemsTxt",
       "address": "006372a0",
       "lines": [
         {
@@ -816,13 +816,13 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "DATATBLS_UnloadGemsTxt",
+        "UnloadGemsTxt",
         "UnloadBin"
       ],
       "dh": "d3f57790"
     },
     {
-      "name": "DATATBLS_GetGemDataTables",
+      "name": "GetGemDataTables",
       "address": "006372b0",
       "lines": [
         {
@@ -832,12 +832,12 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "DATATBLS_GetGemDataTables"
+        "GetGemDataTables"
       ],
       "dh": "6f8bf161"
     },
     {
-      "name": "TXT_Gems_GetLine",
+      "name": "GemsGetLine",
       "address": "006372c0",
       "lines": [
         {
@@ -847,7 +847,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_Gems_GetLine",
+        "GemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -865,7 +865,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_books",
+      "name": "AllocTxtBooks",
       "address": "00637320",
       "lines": [
         {
@@ -875,7 +875,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_books",
+        "AllocTxtBooks",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -891,7 +891,7 @@
       ]
     },
     {
-      "name": "DATATBLS_UnloadBooksTxt",
+      "name": "UnloadBooksTxt",
       "address": "00637490",
       "lines": [
         {
@@ -901,13 +901,13 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "DATATBLS_UnloadBooksTxt",
+        "UnloadBooksTxt",
         "UnloadBin"
       ],
       "dh": "08e78409"
     },
     {
-      "name": "TXT_Books_GetTableInfo",
+      "name": "BooksGetTableInfo",
       "address": "006374a0",
       "lines": [
         {
@@ -917,7 +917,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_Books_GetTableInfo"
+        "BooksGetTableInfo"
       ],
       "usedTypes": [
         "D2BooksTableStrc"
@@ -925,7 +925,7 @@
       "dh": "ca40d220"
     },
     {
-      "name": "TXT_Books_GetLine",
+      "name": "BooksGetLine",
       "address": "006374b0",
       "lines": [
         {
@@ -935,7 +935,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_Books_GetLine",
+        "BooksGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -953,7 +953,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_lowqualityitems",
+      "name": "AllocTxtLowqualityitems",
       "address": "00637500",
       "lines": [
         {
@@ -963,7 +963,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_lowqualityitems",
+        "AllocTxtLowqualityitems",
         "CompileTxt",
         "FindString"
       ],
@@ -981,7 +981,7 @@
       ]
     },
     {
-      "name": "DATATBLS_UnloadLowQualityItemsTxt",
+      "name": "UnloadLowQualityItemsTxt",
       "address": "006375a0",
       "lines": [
         {
@@ -991,13 +991,13 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "DATATBLS_UnloadLowQualityItemsTxt",
+        "UnloadLowQualityItemsTxt",
         "UnloadBin"
       ],
       "dh": "e3373770"
     },
     {
-      "name": "TXT_LowQualityItems_GetTableInfo",
+      "name": "LowQualityItemsGetTableInfo",
       "address": "006375b0",
       "lines": [
         {
@@ -1007,7 +1007,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_LowQualityItems_GetTableInfo"
+        "LowQualityItemsGetTableInfo"
       ],
       "usedTypes": [
         "D2LowQualityItemsTableStrc"
@@ -1015,7 +1015,7 @@
       "dh": "5004a360"
     },
     {
-      "name": "TXT_LowQualityItems_GetLine",
+      "name": "LowQualityItemsGetLine",
       "address": "006375c0",
       "lines": [
         {
@@ -1025,7 +1025,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_LowQualityItems_GetLine",
+        "LowQualityItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1043,7 +1043,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_itemratio",
+      "name": "AllocTxtItemratio",
       "address": "00637620",
       "lines": [
         {
@@ -1053,7 +1053,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_itemratio",
+        "AllocTxtItemratio",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -1069,7 +1069,7 @@
       ]
     },
     {
-      "name": "DATATBLS_UnloadItemRatioTxt",
+      "name": "UnloadItemRatioTxt",
       "address": "006378f0",
       "lines": [
         {
@@ -1079,13 +1079,13 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "DATATBLS_UnloadItemRatioTxt",
+        "UnloadItemRatioTxt",
         "UnloadBin"
       ],
       "dh": "a88cdf13"
     },
     {
-      "name": "DATATBLS_GetItemRatioDataTables",
+      "name": "GetItemRatioDataTables",
       "address": "00637900",
       "lines": [
         {
@@ -1095,12 +1095,12 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "DATATBLS_GetItemRatioDataTables"
+        "GetItemRatioDataTables"
       ],
       "dh": "579ce6d1"
     },
     {
-      "name": "TXT_QualityRatio_GetLine",
+      "name": "QualityRatioGetLine",
       "address": "00637910",
       "lines": [
         {
@@ -1110,9 +1110,9 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_QualityRatio_GetLine",
-        "TXT_Items_CheckIfHasClass",
-        "ITEMS_CheckIfUpgradeable",
+        "QualityRatioGetLine",
+        "ItemsCheckIfHasClass",
+        "CheckIfUpgradeable",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1140,7 +1140,7 @@
       ]
     },
     {
-      "name": "SORT_ItemDescPriority",
+      "name": "SortItemDescPriority",
       "address": "006379d0",
       "lines": [
         {
@@ -1150,7 +1150,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "SORT_ItemDescPriority"
+        "SortItemDescPriority"
       ],
       "dh": "db8dbf8a",
       "paramStorage": [
@@ -1165,7 +1165,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_itemstatcost",
+      "name": "AllocTxtItemstatcost",
       "address": "00637a00",
       "lines": [
         {
@@ -1176,7 +1176,7 @@
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
         "CompileTxt",
-        "TXT_AllocTxt_itemstatcost",
+        "AllocTxtItemstatcost",
         "CreateTxtLinkStrc",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1203,7 +1203,7 @@
       ]
     },
     {
-      "name": "ITEMTBLS_FreeItemStatCost",
+      "name": "FreeItemStatCost",
       "address": "006385d0",
       "lines": [
         {
@@ -1213,7 +1213,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "ITEMTBLS_FreeItemStatCost",
+        "FreeItemStatCost",
         "UnloadBin",
         "FreeTxtLink",
         "FreeServerMemory"
@@ -1221,7 +1221,7 @@
       "dh": "2b31b09e"
     },
     {
-      "name": "TXT_AllocTxt_properties",
+      "name": "AllocTxtProperties",
       "address": "00638630",
       "lines": [
         {
@@ -1231,7 +1231,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_properties",
+        "AllocTxtProperties",
         "CreateTxtLinkStrc",
         "CompileTxt"
       ],
@@ -1248,7 +1248,7 @@
       ]
     },
     {
-      "name": "ITEMTBLS_FreeProperties",
+      "name": "FreeProperties",
       "address": "00638aa0",
       "lines": [
         {
@@ -1258,14 +1258,14 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "ITEMTBLS_FreeProperties",
+        "FreeProperties",
         "UnloadBin",
         "FreeTxtLink"
       ],
       "dh": "977d3f56"
     },
     {
-      "name": "TXT_Gamble_SortFunction",
+      "name": "GambleSortFunc",
       "address": "00638ac0",
       "lines": [
         {
@@ -1275,7 +1275,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_Gamble_SortFunction"
+        "GambleSortFunc"
       ],
       "dh": "1b70fe25",
       "paramStorage": [
@@ -1290,7 +1290,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_gamble",
+      "name": "AllocTxtGamble",
       "address": "00638ae0",
       "lines": [
         {
@@ -1300,7 +1300,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_gamble",
+        "AllocTxtGamble",
         "CompileTxt",
         "AllocServerMemory",
         "GetClassIdFromName",
@@ -1359,7 +1359,7 @@
       "dh": "a1a35f41"
     },
     {
-      "name": "ITEMTBLS_CheckItemTypeRecursive",
+      "name": "CheckItemTypeRecursive",
       "address": "00638cd0",
       "lines": [
         {
@@ -1369,7 +1369,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "ITEMTBLS_CheckItemTypeRecursive"
+        "CheckItemTypeRecursive"
       ],
       "usedTypes": [
         "int32_t"
@@ -1387,7 +1387,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_itemtypes",
+      "name": "AllocTxtItemtypes",
       "address": "00638d80",
       "lines": [
         {
@@ -1397,13 +1397,13 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_itemtypes",
+        "AllocTxtItemtypes",
         "CreateTxtLinkStrc",
         "CompileTxt",
         "AddTxtLinkRecord",
         "AllocServerMemory",
         "memset",
-        "ITEMTBLS_CheckItemTypeRecursive"
+        "CheckItemTypeRecursive"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -1419,7 +1419,7 @@
       ]
     },
     {
-      "name": "ITEMTBLS_FreeItemTypes",
+      "name": "FreeItemTypes",
       "address": "006393e0",
       "lines": [
         {
@@ -1429,7 +1429,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "ITEMTBLS_FreeItemTypes",
+        "FreeItemTypes",
         "FreeServerMemory",
         "UnloadBin",
         "FreeTxtLink"
@@ -1437,7 +1437,7 @@
       "dh": "1dceab26"
     },
     {
-      "name": "ITEMTBLS_CheckIfDataFileExists",
+      "name": "sCheckIfDataFileExists",
       "address": "00639420",
       "lines": [
         {
@@ -1447,7 +1447,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "ITEMTBLS_CheckIfDataFileExists",
+        "sCheckIfDataFileExists",
         "CheckIfFileExists",
         "__security_check_cookie",
         "D2FILE_CloseFile"
@@ -1474,7 +1474,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_runes",
+      "name": "AllocTxtRunes",
       "address": "006394a0",
       "lines": [
         {
@@ -1484,9 +1484,9 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_runes",
+        "AllocTxtRunes",
         "CreateTxtLinkStrc",
-        "ITEMTBLS_CheckIfDataFileExists",
+        "sCheckIfDataFileExists",
         "CompileTxt",
         "FindString",
         "GetInstructionPointer",
@@ -1508,7 +1508,7 @@
       ]
     },
     {
-      "name": "ITEMTBLS_FreeRunes",
+      "name": "FreeRunes",
       "address": "00639c90",
       "lines": [
         {
@@ -1518,14 +1518,14 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "ITEMTBLS_FreeRunes",
+        "FreeRunes",
         "UnloadBin",
         "FreeTxtLink"
       ],
       "dh": "1255a8f4"
     },
     {
-      "name": "TXT_GetRuneTableSize",
+      "name": "GetRuneTableSize",
       "address": "00639cb0",
       "lines": [
         {
@@ -1535,7 +1535,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "TXT_GetRuneTableSize"
+        "GetRuneTableSize"
       ],
       "usedTypes": [
         "D2RunesTxtTableStrc"
@@ -1543,7 +1543,7 @@
       "dh": "eeaba021"
     },
     {
-      "name": "ITEMTBLS_CopyRunewordRecord",
+      "name": "CopyRunewordRecord",
       "address": "00639cc0",
       "lines": [
         {
@@ -1553,7 +1553,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "ITEMTBLS_CopyRunewordRecord",
+        "CopyRunewordRecord",
         "ReAllocServerMemory",
         "memset"
       ],
@@ -1574,7 +1574,7 @@
       ]
     },
     {
-      "name": "ITEMTBLS_GetRunewordTxtRecord",
+      "name": "GetRunewordTxtRecord",
       "address": "00639d60",
       "lines": [
         {
@@ -1584,7 +1584,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "ITEMTBLS_GetRunewordTxtRecord",
+        "GetRunewordTxtRecord",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

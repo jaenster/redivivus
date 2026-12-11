@@ -289,10 +289,10 @@ static uint32_t __stdcall DRAW_WORLD_IsUnitInLineOfSight(D2UnitStrc * pOtherUnit
 
       if (pUnit) {
         D2RoomStrc* pRoom;
-        pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+        pRoom = D2Common::Units::UnitGetRoom(pUnit);
         if (pRoom) {
-          eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-          nLOSDraw = D2Common::Drlg::TXT_LevelDefs_GetLOSDraw(eLevel);
+          eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
+          nLOSDraw = D2Common::Drlg::LevelDefsGetLOSDraw(eLevel);
           if (!nLOSDraw) {
             pOtherUnit->eUnitFlagsEx |= UNITFLAGEX_ISINLOS;
             return 1;
@@ -330,15 +330,15 @@ void __fastcall DRAW_WORLD_Unit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bF
       return;
     }
 
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead && !D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody)) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_playerbody)) {
       return;
     }
 
     if (!bForce && pUnit && (int)UnitGetType(pUnit) > 0 && (int)UnitGetType(pUnit) <= 2) {
-      if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_attached)) {
+      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_attached)) {
         return;
       }
-      if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_invis)) {
+      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis)) {
         return;
       }
     }
@@ -358,7 +358,7 @@ void __fastcall DRAW_WORLD_Unit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bF
     if (bPerspective) {
       BOOL bOrder = 0;
       if (pUnit && UnitGetType(pUnit) == UNIT_OBJECT) {
-        D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(D2Common::Units::GetClassIdInline(pUnit));
+        D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(D2Common::Units::GetClassIdInline(pUnit));
         const int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
         if (pObjectsTxt->OrderFlag[nAnimMode] == 2) {
           bOrder = 1;
@@ -724,7 +724,7 @@ static int32_t __stdcall WALL2_IsTileOccludingPlayer(D2DrlgTileDataStrc * pTileD
     }
 
     D2DrlgRoomCoordsStrc roomCoords;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &roomCoords);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
     int nTileX = roomCoords.dwXStart + pTileData->nPosX * 5;
     int nTileY = roomCoords.dwYStart + pTileData->nPosY * 5;
     int nPlayerX = UNIT_CenterXCoordsDiv5 * 5;
@@ -805,7 +805,7 @@ static void __stdcall WALL2_AddWallTile(D2Wall2DrawListStrc * pDrawList, D2Wall2
 
     {
       D2DrlgRoomCoordsStrc roomCoords;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &roomCoords);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
       pEntry->nX = (roomCoords.dwXStart + pTileData->nPosX * 5) * 8;
       pEntry->nY = (roomCoords.dwYStart + pTileData->nPosY * 5) * 8;
     }
@@ -857,7 +857,7 @@ static void __stdcall WALL2_AddLowerWallTile(D2Wall2DrawListStrc * pDrawList, D2
     pEntry->pNext = 0;
     {
       D2DrlgRoomCoordsStrc roomCoords;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &roomCoords);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
       pEntry->nX = (roomCoords.dwXStart + pTileData->nPosX * 5) * 8;
       pEntry->nY = (roomCoords.dwYStart + pTileData->nPosY * 5) * 8;
     }
@@ -906,7 +906,7 @@ static void __stdcall WALL2_AddRoofTile(D2Wall2DrawListStrc * pDrawList, D2Wall2
     pEntry->pNext = 0;
     {
       D2DrlgRoomCoordsStrc roomCoords;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &roomCoords);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
       pEntry->nX = (roomCoords.dwXStart + pTileData->nPosX * 5) * 8;
       pEntry->nY = (roomCoords.dwYStart + pTileData->nPosY * 5) * 8;
     }
@@ -941,7 +941,7 @@ static void __stdcall WALL2_AddRoofTile(D2Wall2DrawListStrc * pDrawList, D2Wall2
     pCurNode->pNext = pEntry;
 }
 
-// Appends a tile to the cell's pShadowPassList and sets pass-mask bit 3. Called for every tile from DRLGROOM_GetRoofTilesFromRoom and for wall tiles whose flags bits 14..16 are clear.
+// Appends a tile to the cell's pShadowPassList and sets pass-mask bit 3. Called for every tile from DrlgRoomGetRoofTilesFromRoom and for wall tiles whose flags bits 14..16 are clear.
 // 1.14d mac: 0007ec22
 static void __stdcall WALL2_AddShadowPassTile(D2Wall2CellStrc * pWall2Cell, D2RoomStrc * pRoom, D2DrlgTileDataStrc * pTileData, D2Wall2DrawListStrc * pDrawList) {
     D2Wall2DrawEntryStrc* pCurNode;
@@ -957,7 +957,7 @@ static void __stdcall WALL2_AddShadowPassTile(D2Wall2CellStrc * pWall2Cell, D2Ro
     pDVar1->pNext = 0;
     {
       D2DrlgRoomCoordsStrc roomCoords;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &roomCoords);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
       pDVar1->nX = (roomCoords.dwXStart + pTileData->nPosX * 5) * 8;
       pDVar1->nY = (roomCoords.dwYStart + pTileData->nPosY * 5) * 8;
     }
@@ -1086,12 +1086,12 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p)
     return p->eUnitFlagsEx >> 7 & 1;
 }
 
-// Client-side draw-list builder for a single dungeon room within the wall2 (low-perspective wall/roof culling) view. Given pRoom and pnParam (game-view ptr + screen cull rectangle), early-rejects rooms outside the minimap rect, then walks the room's wall tiles and roof tiles: for each on-screen tile it computes iso grid coords (DRLG_OrthToIsoCoordsDiv160), clears the grid cell's dwFlags, and dispatches to WALL2_AddShadowPassTile/AddRoofTile/AddLowerWallTile/AddWallTile by tile type/flags. Then (when pnParam[6]==0) inserts each unit in the room into its grid cell (draw/draw-below/shadow) based on alive state and unit flags. Halts via Fog error if a unit's grid index is out of range. Always returns 1.
+// Client-side draw-list builder for a single dungeon room within the wall2 (low-perspective wall/roof culling) view. Given pRoom and pnParam (game-view ptr + screen cull rectangle), early-rejects rooms outside the minimap rect, then walks the room's wall tiles and roof tiles: for each on-screen tile it computes iso grid coords (OrthToIsoCoordsDiv160), clears the grid cell's dwFlags, and dispatches to WALL2_AddShadowPassTile/AddRoofTile/AddLowerWallTile/AddWallTile by tile type/flags. Then (when pnParam[6]==0) inserts each unit in the room into its grid cell (draw/draw-below/shadow) based on alive state and unit flags. Halts via Fog error if a unit's grid index is out of range. Always returns 1.
 // 1.14d mac: 0007e086
 BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawContextStrc * pDrawContext) {
     D2Wall2DrawListStrc* pWall2 = &pDrawContext->pGameView->sWall2;
     RECT rcRoom;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetMinimapRect(pRoom, (int32_t*)&rcRoom);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetMinimapRect(pRoom, (int32_t*)&rcRoom);
     if (rcRoom.left > pDrawContext->rcCull.right) {
       return 1;
     }
@@ -1107,14 +1107,14 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
 
     uint32_t nTileIdx;
     uint32_t nTileCount;
-    D2DrlgTileDataStrc* pTiles = D2Common::DUNGEON::Dungeon::DRLGROOM_GetWallTilesFromRoom(pRoom, (int*)&nTileCount);
+    D2DrlgTileDataStrc* pTiles = D2Common::DUNGEON::Dungeon::DrlgRoomGetWallTilesFromRoom(pRoom, (int*)&nTileCount);
     for (nTileIdx = 0; nTileIdx < nTileCount; nTileIdx++) {
       D2DrlgTileDataStrc* pTile = &pTiles[nTileIdx];
       D2TileLibraryEntryStrc* pTileLibEntry = pTile->pTileLibraryEntry;
       int nHeight = D2CMP::DUNGEON::Dungeon::TileProjectGetRoofHeightIndex(pTileLibEntry);
       int nIsoY;
       int nIsoX;
-      D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv160(pTile->nScreenX, pTile->nScreenY, &nIsoX, &nIsoY);
+      D2Common::Drlg::Transform::OrthToIsoCoordsDiv160(pTile->nScreenX, pTile->nScreenY, &nIsoX, &nIsoY);
       nIsoY--;
       if (pTile->nScreenX > pDrawContext->rcCull.right) {
         continue;
@@ -1156,13 +1156,13 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
       }
     }
 
-    pTiles = D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoofTilesFromRoom(pRoom, (int*)&nTileCount);
+    pTiles = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoofTilesFromRoom(pRoom, (int*)&nTileCount);
     for (nTileIdx = 0; nTileIdx < nTileCount; nTileIdx++) {
       D2DrlgTileDataStrc* pTile = &pTiles[nTileIdx];
       int nHeight = D2CMP::DUNGEON::Dungeon::TileProjectGetRoofHeightIndex(pTile->pTileLibraryEntry);
       int nIsoY;
       int nIsoX;
-      D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv160(pTile->nScreenX, pTile->nScreenY, &nIsoX, &nIsoY);
+      D2Common::Drlg::Transform::OrthToIsoCoordsDiv160(pTile->nScreenX, pTile->nScreenY, &nIsoX, &nIsoY);
       nIsoY--;
       if (pTile->nScreenX > pDrawContext->rcCull.right) {
         continue;
@@ -1188,10 +1188,10 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
       return 1;
     }
 
-    for (D2UnitStrc* pUnit = D2Common::DUNGEON::Dungeon::DRLGROOM_GetFirstUnitInRoom(pRoom); pUnit; pUnit = pUnit->pRoomNext) {
+    for (D2UnitStrc* pUnit = D2Common::DUNGEON::Dungeon::DrlgRoomGetFirstUnitInRoom(pRoom); pUnit; pUnit = pUnit->pRoomNext) {
       int nIsoX = D2Common::Units::GetScreenX(pUnit);
       int nIsoY = D2Common::Units::GetScreenY(pUnit);
-      D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv160(nIsoX, nIsoY, &nIsoX, &nIsoY);
+      D2Common::Drlg::Transform::OrthToIsoCoordsDiv160(nIsoX, nIsoY, &nIsoX, &nIsoY);
       if (!WALL2_IsInDrawGrid(pWall2, nIsoX, nIsoY)) {
         continue;
       }
@@ -1220,7 +1220,7 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
     return 1;
 }
 
-// Client render-prep: rebuilds the per-frame "wall2" tile/unit draw list for the given game view. Allocates the draw list, computes the visible screen rect (expanding by 0x30 in perspective mode) and caches it in the RECT_* globals, then resets the wall2 entry/alloc counters and zero-fills the grid cell array. Maps the view center to iso grid coords (DRLG_OrthToIsoCoordsDiv160), seeds each grid cell's iso row/col, caches the local player's tile coords (UNIT_CenterX/YCoordsDiv5, gnPlayerTileGridIndex), then walks the current room tree via CallRoomCallback(WALL2_CollectRoomTilesAndUnits) to gather drawable tiles/units. Halts via Fog error if the wall2 buffer or the player unit is missing. Side effects: mutates view draw-list fields and several render globals.
+// Client render-prep: rebuilds the per-frame "wall2" tile/unit draw list for the given game view. Allocates the draw list, computes the visible screen rect (expanding by 0x30 in perspective mode) and caches it in the RECT_* globals, then resets the wall2 entry/alloc counters and zero-fills the grid cell array. Maps the view center to iso grid coords (OrthToIsoCoordsDiv160), seeds each grid cell's iso row/col, caches the local player's tile coords (UNIT_CenterX/YCoordsDiv5, gnPlayerTileGridIndex), then walks the current room tree via CallRoomCallback(WALL2_CollectRoomTilesAndUnits) to gather drawable tiles/units. Halts via Fog error if the wall2 buffer or the player unit is missing. Side effects: mutates view draw-list fields and several render globals.
 // 1.14d mac: 0007dd1c
 void __fastcall WALL2_BuildSceneDrawList(D2GameViewStrc * pGameView, uint32_t nTickCount) {
     // Static local variables (originally global data)
@@ -1244,7 +1244,7 @@ void __fastcall WALL2_BuildSceneDrawList(D2GameViewStrc * pGameView, uint32_t nT
     }
     memset(pGameView->sWall2.pWall2, 0, pGameView->sWall2.nWall2CellCount * sizeof(D2Wall2CellStrc));
     D2CoordStrc sIsoOrigin;
-    D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv160(pGameView->nCenterX, pGameView->nCenterY, &sIsoOrigin.nX, &sIsoOrigin.nY);
+    D2Common::Drlg::Transform::OrthToIsoCoordsDiv160(pGameView->nCenterX, pGameView->nCenterY, &sIsoOrigin.nX, &sIsoOrigin.nY);
     sIsoOrigin.nX -= 3;
     sIsoOrigin.nY -= pGameView->sWall2.nWall2GridWidth;
     pGameView->sWall2.nWall2GridOriginX = sIsoOrigin.nX;
@@ -1267,7 +1267,7 @@ void __fastcall WALL2_BuildSceneDrawList(D2GameViewStrc * pGameView, uint32_t nT
     sContext.pRoom = UNIT::CUnit::GetCurrentRoom();
     UNIT_CenterXCoordsDiv5 = (uint32_t)D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer) / 5;
     UNIT_CenterYCoordsDiv5 = (uint32_t)D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayer) / 5;
-    gnPlayerTileGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UNITS_GetRoom(pPlayer), D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer), D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayer));
+    gnPlayerTileGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UnitGetRoom(pPlayer), D2Common::Units::GetXPosFromDynamicPathUnitInline(pPlayer), D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayer));
     D2Common::DUNGEON::Dungeon::CallRoomCallback(sContext.pRoom, (ROOMCALLBACKFN)WALL2_CollectRoomTilesAndUnits, &sContext);
 }
 

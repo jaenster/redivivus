@@ -305,7 +305,7 @@ void __stdcall PARTICLE_UpdatePosition(D2UnitStrc * pUnit) {
         pParticle->nScreenOffsetZ += PARTICLE_GetScreenZ(pOwner);
         pParticle->nPosX = pParticle->nX;
         pParticle->nPosY = pParticle->nY;
-        D2Common::Drlg::Transform::DRLG_ScreenToWorldShift5(&pParticle->nPosX, &pParticle->nPosY);
+        D2Common::Drlg::Transform::ScreenToWorldShift5(&pParticle->nPosX, &pParticle->nPosY);
         pParticle->nPosZ = -(pParticle->nScreenOffsetZ << 11);
       }
     } else if (!(nFlags & 0x20) && pParticle->nPosX >> 11 <= pParticle->pOffsets[2].nOffsetX && pParticle->nPosY >> 11 <= pParticle->pOffsets[2].nOffsetY && pParticle->nPosZ >> 11 <= pParticle->pOffsets[2].nOffsetZ) {
@@ -323,7 +323,7 @@ void __stdcall PARTICLE_UpdatePosition(D2UnitStrc * pUnit) {
     if (!(pParticle->nFlags & 0x10)) {
       pParticle->nX = pParticle->nPosX >> 11;
       pParticle->nY = pParticle->nPosY >> 11;
-      D2Common::Drlg::Transform::DRLG_MapWorldToScreenCoords(&pParticle->nX, &pParticle->nY);
+      D2Common::Drlg::Transform::MapWorldToScreenCoords(&pParticle->nX, &pParticle->nY);
       pParticle->nScreenOffsetZ = -(pParticle->nPosZ >> 11);
     }
 }

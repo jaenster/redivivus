@@ -488,12 +488,12 @@ static void GFX_SyncStateOverlayPriority(D2GfxUnknown_0xa8 * pOverlay, D2GfxInfo
 // 1.14d mac: 000643c0
 static void __stdcall GFX_RemoveStateOverlayAndReprioritize(D2UnitStrc * pUnit, D2GfxInfoStrc * pGfxInfo, D2GfxUnknown_0xa8 * pOverlay) {
     int nState = pOverlay->nStatePriorityValue;
-    BOOL bHasState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, nState);
+    BOOL bHasState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, nState);
     if (bHasState) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit, nState, 0);
     }
 
-    if (!D2Common::DATATBLS::ItemStats::STATES_HasAuraFlagState(pUnit)) {
+    if (!D2Common::DATATBLS::ItemStats::StatesHasAuraFlagState(pUnit)) {
       pOverlay->nValue0 = 0;
       if (bHasState) {
         D2Common::DATATBLS::ItemStats::SetState(pUnit, nState, 1);
@@ -899,13 +899,13 @@ static uint8_t * __stdcall GFX_LoadCompositCof(uint8_t * * pnOutCofData, uint32_
 
     D2UnitStrc* pOwner;
     D2InventoryStrc* pInventory;
-    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
       pInventory = pOwner->pInventory;
     } else {
       pInventory = pUnit->pInventory;
     }
 
-    D2Common::COMPOSIT::Composit::COMPOSIT_GetCofPathWithTransform(pUnit, szCofPath, &nWeaponParam, 1, 1, pInventory, nAnimMode);
+    D2Common::COMPOSIT::Composit::GetCofPathWithTransform(pUnit, szCofPath, &nWeaponParam, 1, 1, pInventory, nAnimMode);
     if (!szCofPath[0]) {
       return nullptr;
     }
@@ -970,7 +970,7 @@ static uint32_t GFX_LoadMonsterModeCof(D2UnitStrc * pUnit, uint32_t nComponent) 
     eUnitType = GetTypeInline(pUnit);
     nClassId = GetClassIdInline(pUnit);
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0x464);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0x464);
     if (D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClassId, nComponent)) {
       if (GfxUtil::GFXUTIL_GetGfxInfoComponent(pUnit, nComponent)) {
         return 0;
@@ -1000,8 +1000,8 @@ static uint32_t GFX_LoadObjectModeCof(D2UnitStrc * pUnit, uint32_t nComponent) {
     eUnitType = GetTypeInline(pUnit);
     nClassId = GetClassIdInline(pUnit);
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0x4be);
-    D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0x4be);
+    D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
     if (!pObjectsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c2);
       exit(-1);
@@ -1209,7 +1209,7 @@ static uint8_t GFX_GetUnitHealthBarColor(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = GetTypeInline(pUnit);
     int nClassId = GetClassIdInline(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0x991);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0x991);
     if (eUnitType != UNIT_MONSTER) {
       return gbHealthBarColorGreen;
     }
@@ -1219,12 +1219,12 @@ static uint8_t GFX_GetUnitHealthBarColor(D2UnitStrc * pUnit) {
       return gbHealthBarColorBlue;
     }
 
-    const int32_t nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
+    const int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     if (!nMaxHp) {
       return gbHealthBarColorGreen;
     }
 
-    const int nHpPercent = 100 * D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) / nMaxHp;
+    const int nHpPercent = 100 * D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) / nMaxHp;
     if (nHpPercent < 33) {
       return gbHealthBarColorRed;
     }
@@ -1249,9 +1249,9 @@ uint32_t __fastcall DrawItemGfx(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
 
     int32_t nDC6Height = 0;
     int32_t nSavedX = nX;
-    eD2ItemTypes eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit);
+    eD2ItemTypes eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit);
     if (eItemType == ITEMTYPE_Gold) {
-      nGoldAmount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
+      nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
       if (nGoldAmount >= 100) {
         if (nGoldAmount < 500) {
           nDC6Height = 1;
@@ -1340,7 +1340,7 @@ static BOOL GFX_CanUnitShowOverlays(D2UnitStrc * pUnit) {
       return TRUE;
     }
 
-    return !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), noOvly);
+    return !D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), noOvly);
 }
 
 // nPreDraw is never read here; every caller still loads EDX (12 pass 0, GFX_AddOverlayToUnit passes pOverlayTxt->PreDraw).
@@ -1727,7 +1727,7 @@ static void GFX_LoadMonsterModeCofByState(D2UnitStrc * pUnit, uint32_t nAnimMode
     const int nClassValue = !pUnit ? -1 : UnitGetClass(pUnit);
     nClassId = nClassValue;
     nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x498);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x498);
     const uint32_t nSeqModeOrig = nSeqMode;
     if (nAnimMode == 0xe) {
       nAnimMode = nSeqModeOrig;
@@ -1759,7 +1759,7 @@ D2GfxInfoUnkStrc * __fastcall GFX_EnsureUnitCofLoaded(D2UnitStrc * pUnit, int32_
     eUnitType = GetTypeInline(pUnit);
     nClassId = GetClassIdInline(pUnit);
     nModeDefault = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nModeDefault, ".\\ENGINE\\Gfx.cpp", 0x502);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nModeDefault, ".\\ENGINE\\Gfx.cpp", 0x502);
     if (nAnimMode == -1) {
       nAnimMode = nModeDefault;
     }
@@ -1792,14 +1792,14 @@ static int __stdcall GFX_AsyncLoadUnitSprites(int32_t nAsyncBlockId, D2UnitStrc 
     int nResult = 1;
     D2UnitStrc* pOwner;
     D2InventoryStrc* pInventory;
-    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
       pInventory = pOwner->pInventory;
     } else {
       pInventory = pUnit->pInventory;
     }
 
     uint32_t nWeaponClassIndex;
-    const int32_t nWeaponClass = D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventory, &nWeaponClassIndex, nAnimMode, 0);
+    const int32_t nWeaponClass = D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventory, &nWeaponClassIndex, nAnimMode, 0);
     D2GfxInfoUnkStrc* pGfxInfoUnk = GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, nAnimMode);
     if (!pGfxInfoUnk) {
       pGfxInfoUnk = GFX_EnsureUnitCofLoaded(pUnit, nWeaponClass, nAnimMode);
@@ -1830,7 +1830,7 @@ static int __stdcall GFX_AsyncLoadUnitSprites(int32_t nAsyncBlockId, D2UnitStrc 
     eD2UnitType eUnitType = UnitGetType(pUnit);
     int nClassId = UnitGetClass(pUnit);
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x6cd);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x6cd);
     int nFrameCount;
     GfxUtil::GFXUTIL_CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nAnimMode, &nDirection, &nFrame, &nFrameCount, nNumDirs, 0);
     uint8_t* pLayerOrder = GfxUtil::GFXUTIL_GetCofLayerData(pCofData, nFrame, 0);
@@ -1871,7 +1871,7 @@ static void __stdcall GFX_AsyncLoadMonsterSprites(int32_t nAsyncBlockId, int32_t
     eD2UnitType eUnitType = GetTypeInline(pUnit);
     int nClassId = GetClassIdInline(pUnit);
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x70a);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x70a);
     if (nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[nModeIndex]) {
       return;
     }
@@ -1918,7 +1918,7 @@ static void __stdcall GFX_AsyncLoadPlayerSprites(int32_t nAsyncBlockId, int32_t 
     eD2UnitType eUnitType = GetTypeInline(pUnit);
     int nClassId = GetClassIdInline(pUnit);
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x751);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x751);
     if (gaSpriteLoadStatusTable[nClassId].aLoaded[nModeIndex]) {
       return;
     }
@@ -1946,14 +1946,14 @@ static inline void GFX_PrecachePlayerModeSprites(int32_t nAsyncBlockId, D2UnitSt
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 000678dd
 static void Gfx_UpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
-    D2RoomStrc* pPlayerRoom = D2Common::Units::UNITS_GetRoom(UNIT::Player::GetPlayerUnit_UI());
+    D2RoomStrc* pPlayerRoom = D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnit_UI());
     if (!pPlayerRoom) {
       return;
     }
 
     D2RoomStrc** ppAdjacentRooms;
     int nRoomCount;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pPlayerRoom, &ppAdjacentRooms, &nRoomCount);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pPlayerRoom, &ppAdjacentRooms, &nRoomCount);
     int nLoadUiCounter = 0;
     for (uint32_t nRoomIdx = 0; nRoomIdx < nRoomCount; ++nRoomIdx) {
       if (gnGfxThrottleUpdateFrameCountDynamic) {
@@ -1972,7 +1972,7 @@ static void Gfx_UpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
         eD2UnitType eUnitType = GetTypeInline(pUnit);
         int nClassId = GetClassIdInline(pUnit);
         int nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-        D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x7aa);
+        D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x7aa);
         if (eUnitType == UNIT_MONSTER) {
           if (nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && (nSeqMode != 0xc || !g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[0xc])) {
             GFX_PrecacheMonsterModeSprites(bShowLoadingUi, pUnit);
@@ -2084,7 +2084,7 @@ void __fastcall GFX_AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, in
         return;
       }
       if (UnitGetType(pUnit) == UNIT_MONSTER) {
-        bResultFlag = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit), noOvly);
+        bResultFlag = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pUnit), noOvly);
         if (bResultFlag) {
           return;
         }
@@ -2119,7 +2119,7 @@ void __fastcall GFX_AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, in
           }
         case 6:
           {
-            nRandomValue = D2Common::Seed::RANDOM_RandomNumberSelector(&pPlayer->sSeed, nRandomValue);
+            nRandomValue = D2Common::Seed::RandomRandomNumberSelector(&pPlayer->sSeed, nRandomValue);
             pOverlay->nRandomOffset = nRandomValue;
             break;
           }
@@ -2176,13 +2176,13 @@ void __fastcall GFX_AddOverlayToUnit(D2UnitStrc * pUnit, eOverlayId eOverlay, in
         GFX_SyncStateOverlayPriority(pOverlay, pGfxInfo);
       }
       if (nColorScale) {
-        nRandomValue = D2Common::Seed::RANDOM_RandomNumberSelector(&pPlayer->sSeed, nColorScale << 8);
+        nRandomValue = D2Common::Seed::RandomRandomNumberSelector(&pPlayer->sSeed, nColorScale << 8);
         pOverlay->nRandomOffset = nRandomValue;
       }
 
       pOverlay->nAnimRate = pOverlayTxt->AnimRate << 4;
       if (nRandomMod) {
-        nRandomValue = D2Common::Seed::RANDOM_RandomNumberSelector(&pPlayer->sSeed, nRandomMod << 4);
+        nRandomValue = D2Common::Seed::RandomRandomNumberSelector(&pPlayer->sSeed, nRandomMod << 4);
         pOverlay->nAnimRate += nRandomValue;
       }
 
@@ -2201,7 +2201,7 @@ void __fastcall GFX_LoadUnitModeCof(D2UnitStrc * pUnit, int32_t nUnused) {
     eUnitType = GetTypeInline(pUnit);
     nClassId = GetClassIdInline(pUnit);
     nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd17);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd17);
     switch (eUnitType) {
       case UNIT_PLAYER:
         GFX_LoadCompositeModeCof(pUnit, nSeqMode);
@@ -2234,14 +2234,14 @@ void __fastcall GFX_GetUnitSpriteOffset(D2UnitStrc * pUnit, int byComponent, int
     eD2UnitType eUnitType = UnitGetType(pUnit);
     int nClassId = UnitGetClass(pUnit);
     int32_t pSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd4d);
-    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (nFrameShifted = D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) , !nFrameShifted) || (pOwnerUnit = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit) , !pOwnerUnit)) {
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd4d);
+    if (!FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (nFrameShifted = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !nFrameShifted) || (pOwnerUnit = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit) , !pOwnerUnit)) {
       pInventoryUsed = pUnit->pInventory;
     } else {
       pInventoryUsed = pOwnerUnit->pInventory;
     }
 
-    uint32_t nWeaponClass = D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventoryUsed, (uint32_t*)&nTransformGfx, pSeqMode, 0);
+    uint32_t nWeaponClass = D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventoryUsed, (uint32_t*)&nTransformGfx, pSeqMode, 0);
     D2GfxInfoUnkStrc* pGfxInfoUnk = GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1);
     if (!pGfxInfoUnk) {
       pGfxInfoUnk = GFX_EnsureUnitCofLoaded(pUnit, nWeaponClass, -1);
@@ -2280,13 +2280,13 @@ BOOL __fastcall GFX_IsUnitInsideBounds(D2UnitStrc * pUnit, int32_t nOriginX, int
     D2InventoryStrc* pInventoryUsed;
     D2CofHeaderDisk* pCofHeader;
     int32_t nTransformGfx;
-    if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (nCofIdentity = D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) , !nCofIdentity) || (pOwnerUnit = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit) , !pOwnerUnit)) {
+    if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) || (nCofIdentity = D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) , !nCofIdentity) || (pOwnerUnit = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit) , !pOwnerUnit)) {
       pInventoryUsed = pUnit->pInventory;
     } else {
       pInventoryUsed = pOwnerUnit->pInventory;
     }
 
-    uint32_t nWeaponClass = D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventoryUsed, (uint32_t*)&nTransformGfx, -1, 1);
+    uint32_t nWeaponClass = D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventoryUsed, (uint32_t*)&nTransformGfx, -1, 1);
     D2GfxInfoUnkStrc* pGfxInfoUnk = GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1);
     if (!pGfxInfoUnk) {
       GFX_EnsureUnitCofLoaded(pUnit, nWeaponClass, -1);
@@ -2295,7 +2295,7 @@ BOOL __fastcall GFX_IsUnitInsideBounds(D2UnitStrc * pUnit, int32_t nOriginX, int
     eD2UnitType eUnitType = UnitGetType(pUnit);
     int nClassId = UnitGetClass(pUnit);
     int pSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd90);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &pSeqMode, ".\\ENGINE\\Gfx.cpp", 0xd90);
     pData = GFX_GetGfxInfoCofData(pUnit, pSeqMode);
     if (pData) {
       pCofHeader = (D2CofHeaderDisk*)GfxUtil::GFXUTIL_Identity(pData);
@@ -2318,14 +2318,14 @@ BOOL __fastcall GFX_IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t
     D2UnitStrc* pOwner;
     D2InventoryStrc* pInventory;
     // codegen-chosen: no null test on pUnit; it is read unconditionally below
-    if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+    if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
       pInventory = pOwner->pInventory;
     } else {
       pInventory = pUnit->pInventory;
     }
 
     uint32_t nWeaponClassIndex;
-    const int32_t nWeaponClass = D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventory, &nWeaponClassIndex, -1, 1);
+    const int32_t nWeaponClass = D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventory, &nWeaponClassIndex, -1, 1);
     if (!GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1)) {
       GFX_EnsureUnitCofLoaded(pUnit, nWeaponClass, -1);
     }
@@ -2333,7 +2333,7 @@ BOOL __fastcall GFX_IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t
     eD2UnitType eUnitType = UnitGetType(pUnit);
     int nClassId = UnitGetClass(pUnit);
     int nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0xdc2);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0xdc2);
     uint8_t* pCofData = GFX_GetGfxInfoCofData(pUnit, nSeqMode);
     if (!pCofData) {
       return 0;
@@ -2394,14 +2394,14 @@ void __fastcall ANIM_ResetMonsterFrameCache(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = GetTypeInline(pUnit);
     int nClassId = GetClassIdInline(pUnit);
     int nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x1072);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x1072);
     switch (eUnitType) {
       case UNIT_MONSTER:
         if (nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
           g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[nSeqMode] = 0;
           g_pMonsterSpriteCofStatusTable[nClassId].nModePrecacheStatus[nSeqMode] = 0;
           int32_t bShowLoadingUi = 1;
-          if (!D2Common::Units::UNITS_GetRoom(pUnit) || D2gfx::D2GFX::EndCutSceneReturnSceneState() || UI::ui::DRAW_GetLastPanelId()) {
+          if (!D2Common::Units::UnitGetRoom(pUnit) || D2gfx::D2GFX::EndCutSceneReturnSceneState() || UI::ui::DRAW_GetLastPanelId()) {
             bShowLoadingUi = 0;
           }
 
@@ -2459,7 +2459,7 @@ void __fastcall GFX_UpdateOverlayAnimations(D2UnitStrc * pUnit) {
           }
           break;
         case 8:
-          if (!D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, pOverlayCur->nStatePriorityValue)) {
+          if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, pOverlayCur->nStatePriorityValue)) {
             bRemove = TRUE;
           } else if (*(int*)&pOverlayCur->field_0x3c) {
             if ((int)pOverlayCur->nValue0 >= 0x32) {
@@ -2509,7 +2509,7 @@ void __fastcall GFX_UpdateOverlayAnimations(D2UnitStrc * pUnit) {
           eOverlayB = pOverlayCur->nValue1;
           eState = pOverlayCur->nValue2;
           GFX_RemoveOverlayFromUnit(pUnit, pOverlayCur);
-          if (!D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, eState)) {
+          if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, eState)) {
             break;
           }
           if (eOverlayA != ~OVERLAY_null) {
@@ -2562,7 +2562,7 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
     const int nBaseClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     int nClassId = nBaseClassId;
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x52b);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x52b);
     int nDrawX = nWorldX - UI::Path::DRAW_GetWorldOffsetX();
     int nDrawY = nWorldY - UI::Path::DRAW_GetWorldOffsetY();
     uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
@@ -2607,14 +2607,14 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
 
     D2InventoryStrc* pInventory;
     D2UnitStrc* pOwner;
-    if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+    if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
       pInventory = pOwner->pInventory;
     } else {
       pInventory = pUnit->pInventory;
     }
 
     int32_t nTransformGfx;
-    uint32_t nWeaponClass = D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventory, (uint32_t*)&nTransformGfx, nSeqMode, 0);
+    uint32_t nWeaponClass = D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventory, (uint32_t*)&nTransformGfx, nSeqMode, 0);
     if (!GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1) && !GFX_EnsureUnitCofLoaded(pUnit, nWeaponClass, -1)) {
       return 0;
     }
@@ -2641,12 +2641,12 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
     }
 
     int bOrderedDraw = 0;
-    if (eUnitType == UNIT_OBJECT && D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pUnit ? -1 : UnitGetClass(pUnit))->OrderFlag[nSeqMode] == 1) {
+    if (eUnitType == UNIT_OBJECT && D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(!pUnit ? -1 : UnitGetClass(pUnit))->OrderFlag[nSeqMode] == 1) {
       bOrderedDraw = 1;
     }
 
     int bApplyItemColor = 1;
-    if (D2Common::DATATBLS::ItemStats::STATES_HasGreenFlagState(pUnit)) {
+    if (D2Common::DATATBLS::ItemStats::StatesHasGreenFlagState(pUnit)) {
       if (pUnit != UNIT::Player::GetPlayerUnit_UI()) {
         bApplyItemColor = 0;
       } else if (!GAME::Rendering::IsWindowMode()) {
@@ -2660,14 +2660,14 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
       if (nComponent == 0xf) {
         pPalette = nullptr;
         if (eUnitType == UNIT_MONSTER) {
-          D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(D2Common::Units::GetClassId(pUnit));
+          D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(D2Common::Units::GetClassId(pUnit));
           if (pMonStats2 && pMonStats2->byLocalBlood && GAME::Game::GAMEDATA_GetBloodFlag()) {
             pPalette = GAME::PalShift::PALSHIFT_GetGreenBloodTable();
           }
         }
       } else if (nComponent == 0xe) {
         D2UnitStrc* pAttached = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
-        if (pAttached && (UnitGetType(pAttached) == UNIT_MISSILE || D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pAttached, STATE_attached))) {
+        if (pAttached && (UnitGetType(pAttached) == UNIT_MISSILE || D2Common::DATATBLS::ItemStats::StatsGetState(pAttached, STATE_attached))) {
           GAME::Wall2::DRAW_WORLD_Unit(pAttached, nLightColor, 1);
         }
         continue;
@@ -2740,19 +2740,19 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_5(D2UnitStrc * p) {
 // @sourcefile .\ENGINE\Gfx.cpp
 // 1.14d mac: 0006530e
 BOOL __fastcall GFX_DrawUnitShadow(D2UnitStrc * pUnit) {
-    if (FlagBit_D2UnitStrc_eUnitFlags_5(pUnit) || D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_invis)) {
+    if (FlagBit_D2UnitStrc_eUnitFlags_5(pUnit) || D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis)) {
       return 0;
     }
 
     eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
     int nClassId = D2Common::Units::GetClassIdInline(pUnit);
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x86f);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x86f);
     uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     int nOffsetX = 0;
     int nOffsetY = 0;
     if (eUnitType == UNIT_OBJECT) {
-      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
+      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
       if (!pObjectsTxt) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87a);
         exit(-1);
@@ -2803,7 +2803,7 @@ BOOL __fastcall GFX_DrawUnitShadow(D2UnitStrc * pUnit) {
 // Draw shadow sprite layers for a unit. Skips hidden/dead units. Handles perspective view toggling for player unit. Returns 1 if shadow was drawn, 0 if skipped or off-screen.
 // @sourcefile .\ENGINE\Gfx.cpp
 int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
-    if (D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_DRAWSHADOW) || D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_invis)) {
+    if (D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_DRAWSHADOW) || D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis)) {
       return 0;
     }
 
@@ -2873,7 +2873,7 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
     nDrawX = nScreenX - UI::Path::DRAW_GetWorldOffsetX() - 2;
     nDrawY = nScreenY - UI::Path::DRAW_GetWorldOffsetY();
     if (pUnit && UnitGetType(pUnit) == UNIT_OBJECT) {
-      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(D2Common::Units::GetClassIdInline(pUnit));
+      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(D2Common::Units::GetClassIdInline(pUnit));
       nDrawX += pObjectsTxt->Xoffset;
       nDrawY += pObjectsTxt->Yoffset;
     }
@@ -2899,15 +2899,15 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
     eUnitType = D2Common::Units::GetTypeInline(pUnit);
     nClassId = D2Common::Units::GetClassIdInline(pUnit);
     nMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nMode, ".\\ENGINE\\Gfx.cpp", 0x926);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nMode, ".\\ENGINE\\Gfx.cpp", 0x926);
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrame, &nFrameCount);
-    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
       pInventory = pOwner->pInventory;
     } else {
       pInventory = pUnit->pInventory;
     }
 
-    nWeaponClass = D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventory, (uint32_t*)&nWeaponClassId, nMode, 0);
+    nWeaponClass = D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventory, (uint32_t*)&nWeaponClassId, nMode, 0);
     if (!GFX_FindGfxInfoByModeAndWeapon(pUnit, nWeaponClass, -1) && !GFX_EnsureUnitCofLoaded(pUnit, nWeaponClass, -1)) {
       return 0;
     }
@@ -2965,10 +2965,10 @@ BOOL __fastcall GFX_DrawUnitColoredShape(D2UnitStrc * pUnit) {
     eD2UnitType eUnitType = GetTypeInline(pUnit);
     int nClassId = GetClassIdInline(pUnit);
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x9b6);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x9b6);
     const uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
     if (eUnitType == UNIT_OBJECT) {
-      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
+      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
       if (!pObjectsTxt) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9be);
         exit(-1);
@@ -3052,21 +3052,21 @@ BOOL __fastcall GFX_DrawUnitSelectionShape(D2UnitStrc * pUnit) {
       eD2UnitType eUnitType = UnitGetType(pUnit);
       int nClassId = UnitGetClass(pUnit);
       int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-      D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0xa2f);
+      D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0xa2f);
       uint32_t nDirection = D2Common::Units::GetDirection(pUnit);
       int nFrame;
       int nFrameCount;
       D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrame, &nFrameCount);
       D2InventoryStrc* pInventory;
       D2UnitStrc* pOwner;
-      if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+      if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
         pInventory = pOwner->pInventory;
       } else {
         pInventory = pUnit->pInventory;
       }
 
       uint32_t nWeaponClass;
-      int32_t nComponent = D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventory, &nWeaponClass, nSeqMode, 0);
+      int32_t nComponent = D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventory, &nWeaponClass, nSeqMode, 0);
       if (!GFX_FindGfxInfoByModeAndWeapon(pUnit, nComponent, -1) && !GFX_EnsureUnitCofLoaded(pUnit, nComponent, -1)) {
         return 0;
       }
@@ -3125,7 +3125,7 @@ BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t n
     eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
     int nClassId = D2Common::Units::GetClassIdInline(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-    D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0xaf0);
+    D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\Gfx.cpp", 0xaf0);
 
     int nOffsetX = 0;
     int nOffsetY = 0;
@@ -3133,7 +3133,7 @@ BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t n
     nY += Particle::PARTICLE_GetY(pUnit);
     nY += Particle::PARTICLE_GetScreenZ(pUnit);
     if (eUnitType == UNIT_OBJECT) {
-      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
+      D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
       if (!pObjectsTxt) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xafd);
         exit(-1);
@@ -3165,8 +3165,8 @@ BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t n
     }
 
     uint32_t nCelDirection = nDirection;
-    if (eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit) == ITEMTYPE_Gold) {
-      const uint32_t nGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0);
+    if (eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_Gold) {
+      const uint32_t nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
       if (nGold < 100) {
         nCelDirection = 0;
       } else if (nGold < 500) {

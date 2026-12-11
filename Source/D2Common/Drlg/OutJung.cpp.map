@@ -15,8 +15,8 @@
       "namespace": "D2Common::Drlg::OutJung",
       "calledFunctions": [
         "BuildJungle",
-        "TXT_LevelDefs_GetLine",
-        "UNIT_GetModuloFromSeed",
+        "LevelDefsGetLine",
+        "UnitGetModuloFromSeed",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "name": "DRLGOUTJUNG_BuildKurastDocktownBorders",
+      "name": "BuildKurastDocktownBorders",
       "address": "0067ead0",
       "lines": [
         {
@@ -47,7 +47,7 @@
       ],
       "namespace": "D2Common::Drlg",
       "calledFunctions": [
-        "DRLGOUTJUNG_BuildKurastDocktownBorders",
+        "BuildKurastDocktownBorders",
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "name": "DRLGOUTJUNG_BuildKurastUpperBorders",
+      "name": "BuildKurastUpperBorders",
       "address": "0067ec30",
       "lines": [
         {
@@ -72,7 +72,7 @@
       ],
       "namespace": "D2Common::Drlg",
       "calledFunctions": [
-        "DRLGOUTJUNG_BuildKurastUpperBorders",
+        "BuildKurastUpperBorders",
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
@@ -87,7 +87,7 @@
       ]
     },
     {
-      "name": "DRLGOUTJUNG_BuildKurastCausewayBorders",
+      "name": "BuildKurastCausewayBorders",
       "address": "0067ed70",
       "lines": [
         {
@@ -97,7 +97,7 @@
       ],
       "namespace": "D2Common::Drlg",
       "calledFunctions": [
-        "DRLGOUTJUNG_BuildKurastCausewayBorders",
+        "BuildKurastCausewayBorders",
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [

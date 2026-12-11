@@ -486,7 +486,7 @@
         "Q03_AutoCompleteIfHighLevel",
         "GetPlayerData",
         "GetQuestState",
-        "SERVER_GetUnitStat",
+        "GetUnitStat",
         "SetQuestState"
       ],
       "usedTypes": [
@@ -525,8 +525,8 @@
         "Q11_SetTaintedSunRewardOnPartyMember",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState"
       ],

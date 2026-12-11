@@ -41,13 +41,13 @@
       "calledFunctions": [
         "SKILLDESC_FormatItemStatLine",
         "GetLocaleString",
-        "STATLIST_GetItemStatBonusValues",
+        "GetItemStatBonusValues",
         "SKILLDESC_GetStatNameString",
         "SStrPrintf",
         "toUnicode",
         "strcpy",
         "toUnicode",
-        "SKILLS_GetCharClassFromSkillId_Validated"
+        "GetCharClassFromSkillIdValidated"
       ],
       "usedTypes": [
         "D2StatStrc",
@@ -133,8 +133,8 @@
       "calledFunctions": [
         "SKILLDESC_BuildStatListDesc",
         "memset",
-        "STATLIST_GetBaseStatValue",
-        "STATSEX_GetCurrentStat"
+        "GetBaseStatValue",
+        "StatsGetCurrentStat"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -170,8 +170,8 @@
       "calledFunctions": [
         "SKILLDESC_CalcStatGroupValue",
         "GetPlayerUnit_UI",
-        "STATSEX_GetCurrentStat",
-        "ITEMS_IsA"
+        "StatsGetCurrentStat",
+        "ITEMSIsA"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -213,7 +213,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_CalcStatGroupMinMax",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "SKILLDESC_CalcStatGroupValue"
       ],
       "usedTypes": [
@@ -273,14 +273,14 @@
         "strcpy",
         "toUnicode",
         "sprintf",
-        "INV_GetCharStatsTxtLine",
+        "InvGetCharStatsTxtLine",
         "SKILLDESC_GetStatNameString",
-        "DRLGENV_GetPeriodOfDayFromAct",
-        "ITEMMODS_GetByTimeAdjustment",
+        "DrlgEnvGetPeriodOfDayFromAct",
+        "GetByTimeAdjustment",
         "GetMonTypeLine",
-        "TXT_MonStats_GetLine",
-        "SKILLS_GetCharClassFromSkillId_Validated",
-        "TXT_Skills_GetLine",
+        "MonStatsGetLine",
+        "GetCharClassFromSkillIdValidated",
+        "SkillsGetLine",
         "GetPlayerUnit_UI"
       ],
       "usedTypes": [
@@ -404,8 +404,8 @@
       "calledFunctions": [
         "SKILLDESC_BuildChargeSkillDesc",
         "GetLocaleString",
-        "ITEM_GetItemData_nFileIndex",
-        "STATSEX_GetCurrentStat",
+        "GetItemDataFileIndex",
+        "StatsGetCurrentStat",
         "SStrPrintf",
         "toUnicode",
         "GetInstructionPointer",
@@ -451,27 +451,27 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_BuildStatBuffDesc",
-        "ITEM_GetItemData_wType",
+        "GetItemDataType",
         "SKILLDESC_BuildChargeSkillDesc",
         "GetStatList",
         "AllocStatList",
-        "STATLIST_MergeBaseStats",
-        "INVENTORY_GetFirstItem",
+        "MergeBaseStats",
+        "GetFirstItem",
         "GetCarriedItem",
-        "INVENTORY_GetNextItem",
+        "GetNextItem",
         "GetLocaleString",
-        "ITEMS_IsA",
-        "STATLIST_UnitGetStatValueUnchecked",
+        "ITEMSIsA",
+        "UnitGetStatValueUnchecked",
         "DamageToUndeadText",
         "toUnicode",
         "SKILLDESC_BuildStatListDesc",
-        "STATSEX_CopyStatPairsFromStatList",
+        "CopyStatPairsFromStatList",
         "SKILLDESC_BuildStatDescription",
         "ItemStatCost_DescFunc_DGrpFunc",
-        "STATLIST_GetBaseStatValue",
-        "TXT_Items_GetLine",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_GetMaxDurabilityFromUnit",
+        "GetBaseStatValue",
+        "ItemsGetLine",
+        "StatsGetCurrentStat",
+        "GetMaxDurabilityFromUnit",
         "FreeStatList"
       ],
       "usedTypes": [
@@ -588,8 +588,8 @@
         "SKILLDESC_AppendItemBuffText",
         "GetItemQuality",
         "GetSetItemsLine",
-        "ITEMS_GetEquippedSetItemsMask",
-        "ITEM_GetTxtSetItems_setIndex",
+        "GetEquippedSetItemsMask",
+        "GetTxtSetItemsSetIndex",
         "SKILLDESC_BuildStatBuffDesc"
       ],
       "usedTypes": [
@@ -632,9 +632,9 @@
       "calledFunctions": [
         "SKILLDESC_AppendSetBonusTextByStateValue",
         "GetItemQuality",
-        "ITEM_GetItemData_nFileIndex",
+        "GetItemDataFileIndex",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue",
+        "GetBaseStatValue",
         "SKILLDESC_BuildStatBuffDesc"
       ],
       "usedTypes": [
@@ -680,7 +680,7 @@
         "SKILLDESC_AppendStatBuffText",
         "toUnicode",
         "GetStatListByStateOrFlagsIfNotExists",
-        "STATLIST_RemoveAndRecalc",
+        "RemoveAndRecalc",
         "FreeStatList",
         "strlen"
       ],
@@ -735,7 +735,7 @@
         "ApplyRuneAndGemStats",
         "SKILLDESC_AppendStatBuffText",
         "GetStatListByStateOrFlagsIfNotExists",
-        "STATLIST_RemoveAndRecalc",
+        "RemoveAndRecalc",
         "FreeStatList",
         "strlen"
       ],
@@ -787,9 +787,9 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_BuildMagicAffixDesc",
-        "ITEMS_IsA",
-        "TXT_Items_GetLine",
-        "TXT_Gems_GetLine",
+        "ITEMSIsA",
+        "ItemsGetLine",
+        "GemsGetLine",
         "GetLocaleString",
         "toUnicode",
         "SKILLDESC_FormatMagicPrefixDesc",

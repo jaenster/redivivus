@@ -97,7 +97,7 @@ int32_t __fastcall Return1(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     return 1;
 }
 
-// Advances a missile along its computed path and calls a hit callback for each blocked tile that contains a hittable unit. Sets path type 0x10, recalculates the path, iterates each path point: checks tile collision width via CheckCollision_BlockAll_Width, finds a unit at that tile via CallCollisionFunction, validates the callback pointer via IsBadCodePtr (halts on bad ptr), then invokes fpHit(pUnit, pHitUnit). Used by MissileStream to deliver damage along a projectile's trajectory.
+// Advances a missile along its computed path and calls a hit callback for each blocked tile that contains a hittable unit. Sets path type 0x10, recalculates the path, iterates each path point: checks tile collision width via CheckCollisionBlockAllWidth, finds a unit at that tile via CallCollisionFunction, validates the callback pointer via IsBadCodePtr (halts on bad ptr), then invokes fpHit(pUnit, pHitUnit). Used by MissileStream to deliver damage along a projectile's trajectory.
 void __stdcall ExecuteHit(D2UnitStrc * pUnit, int32_t eCollisionFlag, uint32_t nWidth, fpHit nfpHit) {
     D2UnitStrc* pHitUnit;
     BOOL bBadPtr;
@@ -106,17 +106,17 @@ void __stdcall ExecuteHit(D2UnitStrc * pUnit, int32_t eCollisionFlag, uint32_t n
     uint32_t wY;
     uint32_t wX;
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 0x10);
-    PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
+    PATH::DynamicPath::SetPathType(pDynamicPath, 0x10);
+    PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
     int32_t nPathCount = PATH::DynamicPath::GetPathPoint(pDynamicPath, &pPathPoints);
-    D2RoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = UnitGetRoom(pUnit);
     for (nPathIdx = 0; nPathIdx < nPathCount; nPathIdx++) {
       eCollisionFlags eCollision;
       wX = pPathPoints[nPathIdx].nX;
       wY = pPathPoints[nPathIdx].nY;
-      eCollision = Collision::CheckCollision_BlockAll_Width(pRoom, wX, wY, nWidth, eCollisionFlag);
+      eCollision = Collision::CheckCollisionBlockAllWidth(pRoom, wX, wY, nWidth, eCollisionFlag);
       if (eCollision != COLBIT_NONE) {
-        pHitUnit = Collision::CallCollisionFunction(pRoom, wX, wY, (fpMissileSrvDoFuncData)Return1, nullptr, nWidth);
+        pHitUnit = Collision::CallCollisionFunc(pRoom, wX, wY, (fpMissileSrvDoFuncData)Return1, nullptr, nWidth);
         if (pHitUnit) {
           /* FARPROC lpfn for IsBadCodePtr */ bBadPtr = IsBadCodePtr((FARPROC)nfpHit);
           if (bBadPtr) {
@@ -134,8 +134,8 @@ void __stdcall ExecuteHit(D2UnitStrc * pUnit, int32_t eCollisionFlag, uint32_t n
 void __stdcall Update(D2UnitStrc * pUnit, D2UnitStrc * pMissile, int32_t nParam1, int32_t nParam2, fpCreate nfpCreate, fpUnknownMissileStream nfpUnknown) {
     D2PathPointStrc* pPathPoints;
     D2DynamicPathStrc* pDynamicPath = pMissile->pPath.pDynamicPath;
-    PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 0x10);
-    PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pMissile, 0);
+    PATH::DynamicPath::SetPathType(pDynamicPath, 0x10);
+    PATH::DynamicPath::CalcPath(pDynamicPath, pMissile, 0);
     int32_t nPathPoints = PATH::DynamicPath::GetPathPoint(pDynamicPath, &pPathPoints);
     if (nPathPoints == 0 || nPathPoints == 1) {
       return;
@@ -185,7 +185,7 @@ void __stdcall Update(D2UnitStrc * pUnit, D2UnitStrc * pMissile, int32_t nParam1
     while (nPathIdx < nSegments) {
       int nX = pPathPoints[nPathIdx].nX;
       int nY = pPathPoints[nPathIdx].nY;
-      uint8_t nDirection = (uint8_t)PATH::Path::DRLGPATH_GetDirectionFromCoords(pPathPoints[nPathIdx + 1].nX, pPathPoints[nPathIdx + 1].nY, nX, nY);
+      uint8_t nDirection = (uint8_t)PATH::Path::DrlgPathGetDirectionFromCoords(pPathPoints[nPathIdx + 1].nX, pPathPoints[nPathIdx + 1].nY, nX, nY);
       if (nSubSegment >= nSpacing && nParam1) {
         nSubSegment = 1;
         pStream->pStream[nPathIdx] = nfpCreate(pMissile, pStream->pStream[nPathIdx], nX, nY, nCurDamage, 1, nDirection);

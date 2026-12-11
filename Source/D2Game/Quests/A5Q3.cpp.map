@@ -125,8 +125,8 @@
         "Q33_SetCompleteForPartyMember",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState"
       ],
@@ -263,14 +263,14 @@
       "calledFunctions": [
         "Q33_SpawnAnyaAndPortal",
         "FindUnitFromTable",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPos",
         "GetYPos",
         "QUEST_SpawnMonsterNearCoords",
         "GetMonsterMapAi",
-        "DRLGPRESET_TransferMapAI",
+        "TransferMapAI",
         "GetCoords",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "DungeonFindRoomGame",
         "CreateUnit",
         "Q33_SequenceFilter"
       ],
@@ -312,10 +312,10 @@
         "ClearAISub",
         "ZeroPathPointsSize",
         "EVENT_RemoveUnitTimersByType",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "MONMODE_InitModeChange",
         "MONSTERAI_ExecuteLifecycleTransition",
-        "ROOM_LinkUnitToUpdateList"
+        "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
@@ -353,9 +353,9 @@
         "ClearAISub",
         "MONMODE_InitModeChange",
         "MONSTERAI_ExecuteLifecycleTransition",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "AllocDrlgDelete",
-        "RemoveCollision_Vector",
+        "RemoveCollisionVector",
         "RemoveUnitFromRoom",
         "A5Q3_KillMonsterInstantly",
         "SetEvent"
@@ -438,11 +438,11 @@
         "SUNITINACTIVE_RemoveInactiveUnitByTypeAndId",
         "Q33_SpawnAnyaAndPortal",
         "QUEST_SendQuestInfoToUnit",
-        "SERVER_GetUnitStat",
+        "GetUnitStat",
         "GetQuestControlSeed",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "GetLevel",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "Q33_CleanupQuestMonsters"
       ],
       "usedTypes": [
@@ -727,7 +727,7 @@
       "calledFunctions": [
         "AddBonusResistances",
         "AllocStatList",
-        "STATLIST_AttachStatListToUnit",
+        "AttachStatListToUnit",
         "D2AddStatToStatsListEx",
         "SendAttributeUpdate"
       ],
@@ -1025,7 +1025,7 @@
       "calledFunctions": [
         "SpawnFrozenAnya",
         "GetQuestDataByQuestNoInternal",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "CreateUnit",
@@ -1096,7 +1096,7 @@
         "GetQuestDataByQuestNoInternal",
         "QUEST_SpawnMonsterNearCoords",
         "GetMonsterMapAi",
-        "DRLGPRESET_TransferMapAI"
+        "TransferMapAI"
       ],
       "usedTypes": [
         "D2MapAIStrc *",
@@ -1127,7 +1127,7 @@
       "calledFunctions": [
         "Objects_InitFn69_NihlathakStartOutsideTown",
         "GetQuestDataByQuestNoInternal",
-        "MONSTERTBLS_MapSuperUniqueId",
+        "MapSuperUniqueId",
         "SpawnMonster"
       ],
       "usedTypes": [
@@ -1157,8 +1157,8 @@
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
         "Q33_AnyaTimerCallback",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "ChangeAnimMode",
         "SetEvent"
       ],
@@ -1227,8 +1227,8 @@
       "calledFunctions": [
         "Q33_SpawnPortalNearAnya",
         "GetQuestDataByQuestNoInternal",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
         "CreateUnit"
       ],
       "usedTypes": [
@@ -1502,13 +1502,13 @@
         "Q33_TransformFrozenAnya",
         "FindUnitFromTable",
         "ChangeAnimMode",
-        "RemoveCollision_Vector",
-        "UNITS_GetRoom",
+        "RemoveCollisionVector",
+        "UnitGetRoom",
         "QUEST_SpawnMonsterNearCoords",
         "AllocDrlgDelete",
         "RemoveUnitFromRoom",
         "GetMonsterMapAi",
-        "DRLGPRESET_TransferMapAI",
+        "TransferMapAI",
         "Q33_SequenceFilter"
       ],
       "usedTypes": [
@@ -1561,7 +1561,7 @@
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "AddQuestTimer",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "ToggleHasPortalFlagRoom"
       ],
       "usedTypes": [
@@ -1596,10 +1596,10 @@
       "calledFunctions": [
         "Q33_OnPresetObjectLoad1",
         "GetQuestDataByQuestNoInternal",
-        "DRLGPRESET_CopyMapAI",
+        "CopyMapAI",
         "FindUnitFromTable",
         "GetMonsterMapAi",
-        "DRLGPRESET_TransferMapAI"
+        "TransferMapAI"
       ],
       "usedTypes": [
         "D2MapAIStrc",
@@ -1633,10 +1633,10 @@
       "calledFunctions": [
         "Q33_OnPresetObjectLoad2",
         "GetQuestDataByQuestNoInternal",
-        "DRLGPRESET_CopyMapAI",
+        "CopyMapAI",
         "FindUnitFromTable",
         "GetMonsterMapAi",
-        "DRLGPRESET_TransferMapAI"
+        "TransferMapAI"
       ],
       "usedTypes": [
         "D2MapAIStrc",

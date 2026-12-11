@@ -900,7 +900,7 @@ void __fastcall MISC_InitD2IniAndIgnorelist(D2IniConfigStrc * D2IniData, char * 
 #if !D2_MAC_CARBON
     MISC_GetValueFromD2Ini(D2IniData);
 #endif
-    D2Common::Chat::Ignorelist::MISC_InitIgnorelist();
+    D2Common::Chat::Ignorelist::InitIgnorelist();
     vc8_thiscall(MISC_ParseCommandLineAndPutIntoD2IniData)(szCommandLine, D2IniData);
 }
 
@@ -1295,7 +1295,7 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
       pD2IniData->pBNetClientCallbacks->pfnDisconnect();
     }
 
-    D2Common::Chat::Ignorelist::IGNORELIST_Shutdown();
+    D2Common::Chat::Ignorelist::Shutdown();
     Fog::Memory::FreeMemoryPool(nullptr);
     return 0;
 }

@@ -49,7 +49,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2CharTemplateTxt {
     /* 0x00 */ char Name[29];
     /* 0x1D */ uint8_t field_0x1d;
     /* 0x1E */ uint8_t _class; // CharTemplate.txt column 'class' - character class id, linked through pTxtPlayerClassLink (FIELDTYPE_CODE_CHAR). Unsigned: GetClassFromCharTemplateTxt reads it with MOVZX (00665809). Underscore-prefixed: 'class' is a C++ keyword.
-    /* 0x1F */ uint8_t level; // Unsigned: TXT_BuildCharTemplateLevelIndex reads it with MOVZX (00664b36) as an index into sgCharTemplateLevelIndex.
+    /* 0x1F */ uint8_t level; // Unsigned: sBuildCharTemplateLevelIndex reads it with MOVZX (00664b36) as an index into sgCharTemplateLevelIndex.
     /* 0x20 */ char act;
     /* 0x21 */ char str;
     /* 0x22 */ char dex;
@@ -76,14 +76,14 @@ uint32_t __fastcall GetClassFromCharTemplateTxt(int32_t nTemplate, int32_t nLeve
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Defines the binary field layout for arena.txt (Suicide, PlayerKill, PlayerKillPercent, MonsterKill, PlayerDeath, PlayerDeathPercent, MonsterDeath — all INT) and calls CompileTxt to parse and store the result into sgpTxtArena. In: pMemory pool.
-void __fastcall TXT_LoadArenaTxt(struct D2PoolManagerStrc * pMemory);
+void __fastcall LoadArenaTxt(struct D2PoolManagerStrc * pMemory);
 void __stdcall FreeArenaTxt();
-// Arena preset-fighter roster loader (= beta D2Common ARENA_LoadCharTemplatesTxt, DATATBLS\Arena.cpp). LIVE in 1.14d: called by TXT_InitTxtFiles at game init, compiles chartemplate.txt into the level-indexed ArenaCharTemplate[] (0xF8-byte records: Name, class->index, level, str/int/Hitpoints/Mana/ManaRegenBonus/Velocity/AttackRate/OtherRate, RightSkill, Skill1-9+SkillLevel1-9, item1-15 (code/loc/count)). Retail ships no chartemplate.txt so it loads 0 rows. Provide the data file to populate the arena roster for arena mode; spawn via the GetCharTemplateRecord(level,n) accessors. Arena GAMEPLAY (rounds/combat) was the part actually cut.
-void __fastcall TXT_LoadCharTemplateTxt(struct D2PoolManagerStrc * pMemory);
+// Arena preset-fighter roster loader (= beta D2Common ARENA_LoadCharTemplatesTxt, DATATBLS\Arena.cpp). LIVE in 1.14d: called by InitTxtFiles at game init, compiles chartemplate.txt into the level-indexed ArenaCharTemplate[] (0xF8-byte records: Name, class->index, level, str/int/Hitpoints/Mana/ManaRegenBonus/Velocity/AttackRate/OtherRate, RightSkill, Skill1-9+SkillLevel1-9, item1-15 (code/loc/count)). Retail ships no chartemplate.txt so it loads 0 rows. Provide the data file to populate the arena roster for arena mode; spawn via the GetCharTemplateRecord(level,n) accessors. Arena GAMEPLAY (rounds/combat) was the part actually cut.
+void __fastcall LoadCharTemplateTxt(struct D2PoolManagerStrc * pMemory);
 void __stdcall FreeCharTemplateTxt();
 // Returns sgpTxtCharTemplate[sgCharTemplateLevelIndex[nLevelIndex] + nTemplate - 1]; halts (Arena.cpp line 245, nTemplate > 0) when nTemplate < 1 and (line 248) past nTxtCharTemplateSize.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-struct D2CharTemplateTxt * __fastcall TXT_CharTemplate_GetLine(int nTemplate, int nLevelIndex);
+struct D2CharTemplateTxt * __fastcall CharTemplateGetLine(int nTemplate, int nLevelIndex);
 #endif // D2_MODULE_D2Common
 // 1 internal function (defined in .cpp)
 

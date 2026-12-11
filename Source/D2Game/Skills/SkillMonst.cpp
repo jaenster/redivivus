@@ -146,7 +146,7 @@ BOOL __fastcall SKILLMONST_SrvStFn42_FireHit(::SGAMEDATA * pGame, D2UnitStrc * p
     if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER) {
       D2DamageStrc sDamage;
       memset(&sDamage, 0, sizeof(sDamage));
-      sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, D2Common::Skills::SKILLS_CalcToHit(pUnit, eSkill, nSkillLvl), 0);
+      sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl), 0);
       if (sDamage.wResultFlags & 1) {
         sDamage.wResultFlags |= pSkillTxt->ResultFlags;
         sDamage.dwHitFlags |= pSkillTxt->HitFlags;
@@ -183,7 +183,7 @@ BOOL __fastcall SKILLMONST_SrvStFn43_MaggotEgg(::SGAMEDATA * pGame, D2UnitStrc *
       pUnit->eUnitFlags &= ~(UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE);
     }
 
-    D2Common::PATH::DynamicPath::PATH_SetCorpseCollision(pUnit, 1);
+    D2Common::PATH::DynamicPath::SetCorpseCollision(pUnit, 1);
     return 1;
 }
 
@@ -250,7 +250,7 @@ BOOL __fastcall Skills_SrvDoFunc_085_FireUpgradedMissile(::SGAMEDATA * pGame, D2
     }
 
     int32_t nChainId;
-    D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(!pUnit ? -1 : UnitGetClass(pUnit), nullptr, &nChainId);
+    D2Common::DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(!pUnit ? -1 : UnitGetClass(pUnit), nullptr, &nChainId);
     nMissile += nChainId;
     if (nMissile >= 0 && nMissile < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       SkillsServer::CreatingAMissile(pGame, nMissile, pUnit, eSkill, nSkillLvl, 0, 0, 0, 0, 0);
@@ -287,7 +287,7 @@ BOOL __fastcall SKILLMONST_SrvStFn44_MaggotUp(::SGAMEDATA * pGame, D2UnitStrc * 
       nPosX = 0;
     }
 
-    BOOL bRelocated = UNIT::SUnit::SUNIT_RelocateUnit(pGame, pUnit, D2Common::Units::UNITS_GetRoom(pUnit), nPosX, nPosY, 0, 0);
+    BOOL bRelocated = UNIT::SUnit::SUNIT_RelocateUnit(pGame, pUnit, D2Common::Units::UnitGetRoom(pUnit), nPosX, nPosY, 0, 0);
     if (!bRelocated) {
       return 0;
     }
@@ -313,7 +313,7 @@ BOOL __fastcall SKILLMONST_SrvStFn44_MaggotUp(::SGAMEDATA * pGame, D2UnitStrc * 
 
     eCollisionFlag = 0x1000;
     nType = COLLISION_PATTERN_SMALL_UNIT_PRESENCE;
-    D2Common::Collision::AddCollision_Type(D2Common::Units::UNITS_GetRoom(pUnit), nNewPosX, nNewPosY, nType, eCollisionFlag);
+    D2Common::Collision::AddCollisionType(D2Common::Units::UnitGetRoom(pUnit), nNewPosX, nNewPosY, nType, eCollisionFlag);
     return 1;
 }
 
@@ -346,7 +346,7 @@ BOOL __fastcall SKILLMONST_SrvStFn45_MaggotDown(::SGAMEDATA * pGame, D2UnitStrc 
 
     int32_t eCollisionFlag = 0x1000;
     eD2CollisionShapeType nCollisionSize = COLLISION_PATTERN_SMALL_NO_PRESENCE;
-    D2Common::Collision::RemoveCollision_Type(D2Common::Units::UNITS_GetRoom(pUnit), nX, nY, nCollisionSize, eCollisionFlag);
+    D2Common::Collision::RemoveCollisionType(D2Common::Units::UnitGetRoom(pUnit), nX, nY, nCollisionSize, eCollisionFlag);
     return 1;
 }
 
@@ -369,14 +369,14 @@ BOOL __fastcall Skills_SrvDoFunc_086_SelfHeal(::SGAMEDATA * pGame, D2UnitStrc * 
 
     int32_t nHealAmt = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
     if (nHealAmt > 0) {
-      int nHitpoints = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-      int nMaxHitpoints = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
+      int nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+      int nMaxHitpoints = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
       nHitpoints += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nHitpoints, nHealAmt, 100);
       if (nHitpoints >= nMaxHitpoints) {
         nHitpoints = nMaxHitpoints;
       }
 
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nHitpoints, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nHitpoints, 0);
     }
 
     return 1;
@@ -402,13 +402,13 @@ BOOL __fastcall Skills_SrvDoFunc_087_SpawnBehindTarget(::SGAMEDATA * pGame, D2Un
     }
 
     uint8_t nDirection = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit));
-    uint8_t bVar1 = D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2(nDirection);
+    uint8_t bVar1 = D2Common::Monsters::MONSTERS::GetGfxOffsetTable2(nDirection);
     uint32_t nGfxDirMasked = (int)bVar1 % 8; // steer-ok: the original masks before the coordinate loads; folded, 005cb3c0 loses MATCH
-    D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(BYTE_ARRAY_006e3138[(uint8_t)nGfxDirMasked], &nSkillLvl, &nOffsetY);
+    D2Common::Monsters::MONSTERS::GetCompositeDimensions(BYTE_ARRAY_006e3138[(uint8_t)nGfxDirMasked], &nSkillLvl, &nOffsetY);
     int nSpawnX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nSkillLvl;
     int nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nOffsetY;
     pUnit->nActionFrame = 0;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     pTargetUnit = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nSpawnX, nSpawnY, nSummonClassId, eAnimMode, -1, 0);
     if (!pTargetUnit) {
       return 0;
@@ -441,7 +441,7 @@ BOOL __fastcall SKILLMONST_SrvStFn46_AndrialSpray(::SGAMEDATA * pGame, D2UnitStr
       nTargetX = 0;
     }
 
-    D2Common::Skills::SKILL_SetParam1(pSkill, nTargetX);
+    D2Common::Skills::SetParam1(pSkill, nTargetX);
     int32_t nPar2;
     eUnitType = UnitGetType(pTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -452,11 +452,11 @@ BOOL __fastcall SKILLMONST_SrvStFn46_AndrialSpray(::SGAMEDATA * pGame, D2UnitStr
       nPar2 = 0;
     }
 
-    D2Common::Skills::SKILL_SetParam2(pSkill, nPar2);
+    D2Common::Skills::SetParam2(pSkill, nPar2);
     return 1;
 }
 
-// Server-side skill do-func (index 088) that fires a missile from a monster's animated body part. Reads the target direction from the current skill's stored params or cursor position, maps animation frame+direction to a composite body-part offset via MONSTERS_GetCompositeDimensions and a lookup table, then launches the skill's srvmissilea missile from that world position.
+// Server-side skill do-func (index 088) that fires a missile from a monster's animated body part. Reads the target direction from the current skill's stored params or cursor position, maps animation frame+direction to a composite body-part offset via GetCompositeDimensions and a lookup table, then launches the skill's srvmissilea missile from that world position.
 // 1.14d mac: 0025d7dc
 BOOL __fastcall Skills_SrvDoFunc_088_FireMissileFromBodyPart(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     // Static local variables (originally global data)
@@ -478,8 +478,8 @@ BOOL __fastcall Skills_SrvDoFunc_088_FireMissileFromBodyPart(::SGAMEDATA * pGame
       return 0;
     }
 
-    int nX = D2Common::Skills::SKILL_GetParam1(pSkill);
-    int nY = D2Common::Skills::SKILL_GetParam2(pSkill);
+    int nX = D2Common::Skills::GetParam1(pSkill);
+    int nY = D2Common::Skills::GetParam2(pSkill);
     if (!nX || !nY) {
       if (!SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, (uint32_t*)&nX, (uint32_t*)&nY)) {
         return 0;
@@ -487,13 +487,13 @@ BOOL __fastcall Skills_SrvDoFunc_088_FireMissileFromBodyPart(::SGAMEDATA * pGame
     }
 
     const uint8_t nDirection = D2Common::Units::GetDirectionToCoords(pUnit, nX, nY);
-    const uint8_t nIndex = D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2(nDirection) & 7;
+    const uint8_t nIndex = D2Common::Monsters::MONSTERS::GetGfxOffsetTable2(nDirection) & 7;
     nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
 
     int nOffsetX;
     int nOffsetY;
-    D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(gaBodyPartOffsetDir[nIndex], &nOffsetX, &nOffsetY);
+    D2Common::Monsters::MONSTERS::GetCompositeDimensions(gaBodyPartOffsetDir[nIndex], &nOffsetX, &nOffsetY);
     nX += nOffsetX;
     nY += nOffsetY;
 
@@ -506,7 +506,7 @@ BOOL __fastcall Skills_SrvDoFunc_088_FireMissileFromBodyPart(::SGAMEDATA * pGame
 
     const uint8_t nSprayDirection = (BYTE_ARRAY_006e3138 + 8)[9 * nIndex + nFrame];
     if (nSprayDirection != 99) {
-      D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(nSprayDirection, &nOffsetX, &nOffsetY);
+      D2Common::Monsters::MONSTERS::GetCompositeDimensions(nSprayDirection, &nOffsetX, &nOffsetY);
       nX += nOffsetX;
       nY += nOffsetY;
     }
@@ -538,7 +538,7 @@ BOOL __fastcall SKILLMONST_SrvStFn47_Jump(::SGAMEDATA * pGame, D2UnitStrc * pUni
     if (!pUnit->pPath.pDynamicPath) {
       return 0;
     }
-    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_freeze)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze)) {
       return 0;
     }
 
@@ -548,7 +548,7 @@ BOOL __fastcall SKILLMONST_SrvStFn47_Jump(::SGAMEDATA * pGame, D2UnitStrc * pUni
     if (!pTarget) {
       nLeapX = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
       nLeapY = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
-      D2Common::Skills::SKILL_SetParam4(pSkill, -1);
+      D2Common::Skills::SetParam4(pSkill, -1);
     } else {
       const int nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
       const int nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
@@ -556,14 +556,14 @@ BOOL __fastcall SKILLMONST_SrvStFn47_Jump(::SGAMEDATA * pGame, D2UnitStrc * pUni
       nLeapY = 2 * nTargetY - D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     }
 
-    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nLeapX, nLeapY);
+    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nLeapX, nLeapY);
     if (!pRoom) {
       return 0;
     }
     if (pTarget) {
       D2DamageStrc sDamage;
       memset(&sDamage, 0, sizeof(sDamage));
-      sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, D2Common::Skills::SKILLS_CalcToHit(pUnit, eSkill, nSkillLvl), 0);
+      sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl), 0);
       if (sDamage.wResultFlags & 1U) {
         sDamage.wResultFlags |= pSkillsTxt->ResultFlags;
         sDamage.dwHitFlags |= pSkillsTxt->HitFlags;
@@ -576,17 +576,17 @@ BOOL __fastcall SKILLMONST_SrvStFn47_Jump(::SGAMEDATA * pGame, D2UnitStrc * pUni
       }
 
       UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, 0x80);
-      D2Common::Skills::SKILL_SetParam3(pSkill, !pTarget ? UNIT_COUNT : UnitGetType(pTarget));
-      D2Common::Skills::SKILL_SetParam4(pSkill, !pTarget ? -1 : UnitGetId(pTarget));
+      D2Common::Skills::SetParam3(pSkill, !pTarget ? UNIT_COUNT : UnitGetType(pTarget));
+      D2Common::Skills::SetParam4(pSkill, !pTarget ? -1 : UnitGetId(pTarget));
     } else {
-      D2Common::Skills::SKILL_SetParam4(pSkill, -1);
+      D2Common::Skills::SetParam4(pSkill, -1);
     }
 
-    D2Common::Collision::AddCollision_Type(pRoom, nLeapX, nLeapY, D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x100);
+    D2Common::Collision::AddCollisionType(pRoom, nLeapX, nLeapY, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x100);
     UNIT::SUnit::SetUninterruptableState(pUnit, 1);
-    D2Common::Skills::SKILL_SetParam1(pSkill, nLeapX);
-    D2Common::Skills::SKILL_SetParam2(pSkill, nLeapY);
-    D2Common::Skills::SKILL_SetFlags(pSkill, 0x80);
+    D2Common::Skills::SetParam1(pSkill, nLeapX);
+    D2Common::Skills::SetParam2(pSkill, nLeapY);
+    D2Common::Skills::SetFlags(pSkill, 0x80);
     return 1;
 }
 
@@ -606,19 +606,19 @@ BOOL __fastcall Skills_SrvDoFunc_089_ChargeLeapAttack(::SGAMEDATA * pGame, D2Uni
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, 0);
     if (pUnit->nActionFrame == 2) {
       pUnit->nActionFrame = 0;
-      D2UnitStrc* pTargetUnit = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Skills::SKILL_GetParam3(pSkill), D2Common::Skills::SKILL_GetParam4(pSkill));
+      D2UnitStrc* pTargetUnit = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Skills::GetParam3(pSkill), D2Common::Skills::GetParam4(pSkill));
       if (pTargetUnit) {
         UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTargetUnit, 0);
         return 1;
       }
     } else {
-      uint32_t nSkillFlags = D2Common::Skills::SKILL_GetFlags(pSkill);
-      int32_t nParam1 = D2Common::Skills::SKILL_GetParam1(pSkill);
-      int32_t nParam2 = D2Common::Skills::SKILL_GetParam2(pSkill);
+      uint32_t nSkillFlags = D2Common::Skills::GetFlags(pSkill);
+      int32_t nParam1 = D2Common::Skills::GetParam1(pSkill);
+      int32_t nParam2 = D2Common::Skills::GetParam2(pSkill);
       if (nSkillFlags & 0x100) {
         if (D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) != nParam1 || D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) != nParam2) {
           int32_t nFrame = 0;
-          if (D2Common::DATATBLS::MonsterTbls::ValidateClassId(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pUnit)) == 0x4e) {
+          if (D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit)) == 0x4e) {
             nFrame = 8;
           }
 
@@ -627,48 +627,48 @@ BOOL __fastcall Skills_SrvDoFunc_089_ChargeLeapAttack(::SGAMEDATA * pGame, D2Uni
           return 1;
         }
 
-        D2Common::Skills::SKILL_SetFlags(pSkill, 0);
+        D2Common::Skills::SetFlags(pSkill, 0);
         UNIT::SUnit::SetUninterruptableState(pUnit, 0);
-        D2Common::Collision::RemoveCollision_Type(D2Common::Units::UNITS_GetRoom(pUnit), nParam1, nParam2, D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x100);
-        D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pDynamicPath, 0x100);
-        D2Common::PATH::DynamicPath::PATH_SetMoveTestCollisionMask(pDynamicPath, 0x3c01);
-        D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 0x65);
-        if (D2Common::DATATBLS::MonsterTbls::ValidateClassId(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pUnit)) != 0x4e) {
+        D2Common::Collision::RemoveCollisionType(D2Common::Units::UnitGetRoom(pUnit), nParam1, nParam2, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x100);
+        D2Common::PATH::DynamicPath::ChangeCollisionType(pDynamicPath, 0x100);
+        D2Common::PATH::DynamicPath::SetMoveTestCollisionMask(pDynamicPath, 0x3c01);
+        D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 0x65);
+        if (D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit)) != 0x4e) {
           return 1;
         }
 
-        D2UnitStrc* pTargetUnit = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Skills::SKILL_GetParam3(pSkill), D2Common::Skills::SKILL_GetParam4(pSkill));
+        D2UnitStrc* pTargetUnit = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Skills::GetParam3(pSkill), D2Common::Skills::GetParam4(pSkill));
         if (!pTargetUnit) {
           return 1;
         }
 
-        D2Common::Skills::SKILL_SetFlags(pSkill, 1);
+        D2Common::Skills::SetFlags(pSkill, 1);
         D2Common::Units::SetSequenceFrame(pUnit, 0xc);
         pUnit->nFrameCount = (pUnit->nFrameCount & 0xffffff00U) + 0x100;
-        D2Common::PATH::Path::PATH_SnapPositionToTile(pDynamicPath);
+        D2Common::PATH::Path::SnapPositionToTile(pDynamicPath);
         D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, 5);
         D2Common::PATH::DynamicPath::SetStepNum(pDynamicPath, 1);
         D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, nullptr);
         int32_t nDestX = nParam1 * 3 + D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit) * -2;
         int32_t nDestY = nParam2 * 3 + D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit) * -2;
         D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nDestX, nDestY);
-        D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 8);
+        D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 8);
         D2Common::PATH::DynamicPath::SetDistance(pDynamicPath, 5);
-        D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
+        D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
         return 1;
       }
       if (nSkillFlags & 0x80) {
-        D2Common::Skills::SKILL_SetFlags(pSkill, 0x101);
-        D2Common::PATH::DynamicPath::PATH_SetMoveTestCollisionMask(pDynamicPath, 0);
-        D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pDynamicPath, 0);
+        D2Common::Skills::SetFlags(pSkill, 0x101);
+        D2Common::PATH::DynamicPath::SetMoveTestCollisionMask(pDynamicPath, 0);
+        D2Common::PATH::DynamicPath::ChangeCollisionType(pDynamicPath, 0);
         D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nParam1, nParam2);
-        D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 9);
+        D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 9);
         D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, SkillsServer::SKILLS_GetUnitWalkVelocity(pUnit), ".\\SKILLS\\SkillMonst.cpp", 0x282);
-        D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
+        D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
         return 1;
       }
 
-      D2Common::Skills::SKILL_SetFlags(pSkill, 0);
+      D2Common::Skills::SetFlags(pSkill, 0);
     }
 
     return 1;
@@ -692,19 +692,19 @@ BOOL __fastcall SKILLMONST_SrvStFn48_SwarmMove(::SGAMEDATA * pGame, D2UnitStrc *
     }
 
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, 5);
-    D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 2);
-    D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
+    D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 2);
+    D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
     int32_t nPathSize = D2Common::PATH::DynamicPath::GetPathPointsSize(pDynamicPath);
     if (!nPathSize) {
-      D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 1);
-      D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
+      D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 1);
+      D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
       nPathSize = D2Common::PATH::DynamicPath::GetPathPointsSize(pDynamicPath);
       if (!nPathSize) {
         return 0;
       }
     }
 
-    D2Common::Skills::SKILL_SetFlags(pSkill, 1);
+    D2Common::Skills::SetFlags(pSkill, 1);
     return 1;
 }
 
@@ -720,8 +720,8 @@ BOOL __fastcall Skills_SrvDoFunc_090_SetAnimFrameFromCalc(::SGAMEDATA * pGame, D
       return 0;
     }
 
-    if (D2Common::Skills::SKILL_GetFlags(pSkill) & 2) {
-      D2Common::Skills::SKILL_SetFlags(pSkill, 0);
+    if (D2Common::Skills::GetFlags(pSkill) & 2) {
+      D2Common::Skills::SetFlags(pSkill, 0);
       D2Common::Units::SetSequenceFrame(pUnit, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLvl));
     } else {
       D2Common::Units::SetSequenceFrame(pUnit, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl));
@@ -750,12 +750,12 @@ BOOL __fastcall SKILLMONST_SrvStFn49_NestSpawn(::SGAMEDATA * pGame, D2UnitStrc *
       return 0;
     }
 
-    D2Common::Skills::SKILL_SetParam1(pSkill, nMonClassId);
-    D2Common::Skills::SKILL_SetParam2(pSkill, nSpawnX);
-    D2Common::Skills::SKILL_SetParam3(pSkill, nSpawnY);
-    D2Common::Skills::SKILL_SetParam4(pSkill, eAnimMode);
-    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nSpawnX, nSpawnY);
-    D2Common::Collision::AddCollision_Type(pRoom, nSpawnX, nSpawnY, COLLISION_PATTERN_SMALL_UNIT_PRESENCE, 0x100);
+    D2Common::Skills::SetParam1(pSkill, nMonClassId);
+    D2Common::Skills::SetParam2(pSkill, nSpawnX);
+    D2Common::Skills::SetParam3(pSkill, nSpawnY);
+    D2Common::Skills::SetParam4(pSkill, eAnimMode);
+    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nSpawnX, nSpawnY);
+    D2Common::Collision::AddCollisionType(pRoom, nSpawnX, nSpawnY, COLLISION_PATTERN_SMALL_UNIT_PRESENCE, 0x100);
     UNIT::SUnit::SetUninterruptableState(pUnit, 1);
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, 0);
     return 1;
@@ -776,16 +776,16 @@ BOOL __fastcall Skills_SrvDoFunc_091_SpawnMinionAtCoords(::SGAMEDATA * pGame, D2
 
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, 0);
     UNIT::SUnit::SetUninterruptableState(pUnit, 0);
-    uint32_t nClassId = D2Common::Skills::SKILL_GetParam1(pSkill);
-    int32_t nX = D2Common::Skills::SKILL_GetParam2(pSkill);
-    int32_t nY = D2Common::Skills::SKILL_GetParam3(pSkill);
-    eD2MonsterAnimMode eAnimMode = D2Common::Skills::SKILL_GetParam4(pSkill);
-    D2RoomStrc* pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pUnit), nX, nY);
+    uint32_t nClassId = D2Common::Skills::GetParam1(pSkill);
+    int32_t nX = D2Common::Skills::GetParam2(pSkill);
+    int32_t nY = D2Common::Skills::GetParam3(pSkill);
+    eD2MonsterAnimMode eAnimMode = D2Common::Skills::GetParam4(pSkill);
+    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nY);
     if (!(pRoom && nX && nY)) {
       return 0;
     }
 
-    D2Common::Collision::RemoveCollision_Type(pRoom, nX, nY, COLLISION_PATTERN_SMALL_UNIT_PRESENCE, 0x100);
+    D2Common::Collision::RemoveCollisionType(pRoom, nX, nY, COLLISION_PATTERN_SMALL_UNIT_PRESENCE, 0x100);
     D2UnitStrc* pUnit_00 = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nClassId, eAnimMode, 1, 0);
     if (pUnit_00) {
       short int nOverlayId;
@@ -833,7 +833,7 @@ BOOL __fastcall SKILLMONST_SrvDoFunc092_MeleeHitThenMissile(::SGAMEDATA * pGame,
     eMissilesId nSrvMissle = (eMissilesId)pDVar1->srvmissile[1];
     if ((int)nSrvMissle < 0) {
       if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-        nSrvMissle = D2Common::Monsters::MONSTERS::MONSTER_GetMissileForAnimEvent(pUnit, 1);
+        nSrvMissle = D2Common::Monsters::MONSTERS::GetMissileForAnimEvent(pUnit, 1);
       }
       if ((int)nSrvMissle < 0) {
         return 0;
@@ -964,8 +964,8 @@ BOOL __fastcall SKILLMONST_SrvStFn53_MonInferno(::SGAMEDATA * pGame, D2UnitStrc 
       nDuration = 1;
     }
 
-    D2Common::Skills::SKILL_SetParam1(pSkill, pGame->dwGameFrame + nDuration);
-    BOOL eStateCheck = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno);
+    D2Common::Skills::SetParam1(pSkill, pGame->dwGameFrame + nDuration);
+    BOOL eStateCheck = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
     if (!eStateCheck) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 1);
     }
@@ -1094,9 +1094,9 @@ BOOL __fastcall Skills_SrvDoFunc_095_MonInferno(::SGAMEDATA * pGame, D2UnitStrc 
 
     SKILLMONST_UpdateInfernoAnimationParameters(eSkill, pUnit, nSkillLvl, pMissileUnit);
     SKILLS_SetInfernoFrame(pSkillsTxt, pUnit);
-    nNextFireFrame = D2Common::Skills::SKILL_GetParam1(pSkill);
+    nNextFireFrame = D2Common::Skills::GetParam1(pSkill);
     if (pGame->dwGameFrame < nNextFireFrame) {
-      eStateCheck = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno);
+      eStateCheck = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
       if (eStateCheck) {
         nNextFireFrame = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[2], eSkill, nSkillLvl);
         if (nNextFireFrame < 1) {
@@ -1160,9 +1160,9 @@ BOOL __fastcall Skills_SrvDoFunc_152_DiabLight(::SGAMEDATA * pGame, D2UnitStrc *
 
     SKILLMONST_UpdateInfernoAnimationParameters(eSkill, pUnit, nSkillLvl, pMissileUnit);
     SKILLS_SetInfernoFrame(pSkillsTxt, pUnit);
-    nNextFireFrame = D2Common::Skills::SKILL_GetParam1(pSkill);
+    nNextFireFrame = D2Common::Skills::GetParam1(pSkill);
     if (pGame->dwGameFrame < nNextFireFrame) {
-      eStateCheck = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_inferno);
+      eStateCheck = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
       if (eStateCheck) {
         nNextFireFrame = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[2], eSkill, nSkillLvl);
         if (nNextFireFrame < 1) {
@@ -1200,11 +1200,11 @@ BOOL __fastcall Skills_SrvDoFunc_096_HealTarget(::SGAMEDATA * pGame, D2UnitStrc 
     nMaxHealPct = min(max(nMaxHealPct, 0), 100); // steer-ok: windef.h min/max macros
     int nMinHealPct = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
     nMinHealPct = min(max(nMinHealPct, 0), nMaxHealPct); // steer-ok: windef.h min/max macros
-    int nHealPct = D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, nMaxHealPct - nMinHealPct) + nMinHealPct;
-    int nMaxHitpoints = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pTarget);
-    int nHitpoints = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxHitpoints, nHealPct, 100) + D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_hitpoints, 0);
+    int nHealPct = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nMaxHealPct - nMinHealPct) + nMinHealPct;
+    int nMaxHitpoints = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pTarget);
+    int nHitpoints = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxHitpoints, nHealPct, 100) + D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_hitpoints, 0);
     nHitpoints = min(max(nHitpoints, 1), nMaxHitpoints); // steer-ok: windef.h min/max macros
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pTarget, UNITSTAT_hitpoints, nHitpoints, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pTarget, UNITSTAT_hitpoints, nHitpoints, 0);
     return 1;
 }
 
@@ -1213,13 +1213,13 @@ int __fastcall SKILLMONST_ResurrectUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
     int nX;
     int32_t nPosY;
     eD2UnitType eUnitType;
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
-    int nMaxHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxhp, 0);
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nMaxHp, 0);
+    int nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxhp, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nMaxHp, 0);
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
       if (UnitGetType(pUnit) == UNIT_MONSTER) {
@@ -1227,8 +1227,8 @@ int __fastcall SKILLMONST_ResurrectUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
         Monster::MONSTERAI_RescheduleThink(pGame, pUnit);
         Monster::MonsterRegion::DecreaseMonKillCount(pGame->pMonsterRegion, pUnit);
         Quests::QUESTS::AttachToUnit(pGame, pUnit, pRoom, 0);
-        D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pUnit->pPath.pDynamicPath, 0x100);
-        D2Common::PATH::DynamicPath::PATH_UpdateCollisionWidth(pUnit);
+        D2Common::PATH::DynamicPath::ChangeCollisionType(pUnit->pPath.pDynamicPath, 0x100);
+        D2Common::PATH::DynamicPath::UpdateCollisionWidth(pUnit);
         eUnitType = UnitGetType(pUnit);
         if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
           nPosY = pUnit->pPath.pStaticPath->nPosY;
@@ -1247,13 +1247,13 @@ int __fastcall SKILLMONST_ResurrectUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
           nMaxHp = 0;
         }
 
-        D2Common::Collision::AddCollision_Type(pRoom, nMaxHp, nPosY, D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x100);
+        D2Common::Collision::AddCollisionType(pRoom, nMaxHp, nPosY, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x100);
         return 1;
       }
     }
 
-    D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pUnit->pPath.pDynamicPath, 0x80);
-    D2Common::PATH::DynamicPath::PATH_UpdateCollisionWidth(pUnit);
+    D2Common::PATH::DynamicPath::ChangeCollisionType(pUnit->pPath.pDynamicPath, 0x80);
+    D2Common::PATH::DynamicPath::UpdateCollisionWidth(pUnit);
     eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nMaxHp = pUnit->pPath.pStaticPath->nPosY;
@@ -1272,7 +1272,7 @@ int __fastcall SKILLMONST_ResurrectUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
       nX = 0;
     }
 
-    D2Common::Collision::AddCollision_Type(pRoom, nX, nMaxHp, D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x80);
+    D2Common::Collision::AddCollisionType(pRoom, nX, nMaxHp, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x80);
     return 1;
 }
 
@@ -1308,19 +1308,19 @@ BOOL __fastcall Skills_SrvDoFunc_097_ResurrectDeadMonster(::SGAMEDATA * pGame, D
       return 0;
     }
 
-    int bHasImmuneState = D2Common::DATATBLS::ItemStats::STATES_HasHideFlagState(pTarget);
+    int bHasImmuneState = D2Common::DATATBLS::ItemStats::StatesHasHideFlagState(pTarget);
     if (!bHasImmuneState) {
       int32_t nTargetY;
       nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
       nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
       eUnitType = UnitGetType(pTarget);
-      pRoom = D2Common::Units::UNITS_GetRoom(pTarget);
+      pRoom = D2Common::Units::UnitGetRoom(pTarget);
       if (!pRoom) {
         return 0;
       }
 
-      nCollisionWidth = D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pTarget);
-      nCollideFlags = D2Common::Collision::CheckCollision_BlockPlayer_Type(pRoom, nTargetX, nTargetY, nCollisionWidth, eUnitType != UNIT_PLAYER ? 0x3c01 : 0x1c09);
+      nCollisionWidth = D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pTarget);
+      nCollideFlags = D2Common::Collision::CheckCollisionBlockPlayerType(pRoom, nTargetX, nTargetY, nCollisionWidth, eUnitType != UNIT_PLAYER ? 0x3c01 : 0x1c09);
       if (nCollideFlags) {
         return 0;
       }
@@ -1351,13 +1351,13 @@ BOOL __fastcall Skills_SrvDoFunc_097_ResurrectDeadMonster(::SGAMEDATA * pGame, D
 BOOL __fastcall Skills_SrvDoFunc_098_TeleportToStoredPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t nX = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
     uint32_t nY = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    pRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
     if (!pRoom) {
       D2UnitStrc* pUnit_00;
       pUnit_00 = Ai::AiGeneral::GetOwnerUnit(pUnit);
       if (pUnit_00) {
-        pRoom = D2Common::Units::UNITS_GetRoom(pUnit_00);
+        pRoom = D2Common::Units::UnitGetRoom(pUnit_00);
       }
     }
 
@@ -1366,7 +1366,7 @@ BOOL __fastcall Skills_SrvDoFunc_098_TeleportToStoredPosition(::SGAMEDATA * pGam
       return 0;
     }
 
-    D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
     pUnit->eUnitFlagsEx |= UNITFLAGEX_TELEPORTED;
     return 1;
 }
@@ -1495,10 +1495,10 @@ BOOL __fastcall Skills_SrvDoFunc_100_FreezingMeleeAttack(::SGAMEDATA * pGame, D2
         sDamage.dwHitClass = pSkillsTxt->HitClass;
       }
 
-      sDamage.dwFrzLength = D2Common::Skills::SKILLS_GetElementalLength(pUnit, eSkill, nSkillLvl, 1);
+      sDamage.dwFrzLength = D2Common::Skills::GetElementalLength(pUnit, eSkill, nSkillLvl, 1);
       SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkill, nSkillLvl);
       UNIT::SUnitDmg::DAMAGE_ApplyDamageToUnit(pGame, pUnit, pTarget, 1, &sDamage);
-      nTargetHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_hitpoints, 0);
+      nTargetHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_hitpoints, 0);
       if (!nTargetHp) {
         sDamage.wResultFlags |= 2;
       }
@@ -1547,7 +1547,7 @@ BOOL __fastcall Skills_SrvDoFunc_101_FireDirectionalMissile(::SGAMEDATA * pGame,
     sSkillArg.nSubLoopMult = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (pTarget) {
-      D2Common::PATH::DynamicPath::PATH_SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget), 0);
+      D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget), 0);
       sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget) - D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
       sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget) - D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
     } else {
@@ -1574,15 +1574,15 @@ void __fastcall SKILLMONST_RandomizeMissilePath(D2UnitStrc * pUnit, intptr_t nMi
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     D2SeedStrc* pSeed = &pUnit->sSeed;
-    D2Common::Seed::InitSeed_Param_666(pSeed, D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath) + (int32_t)nMissileIdx);
+    D2Common::Seed::InitSeedParam666(pSeed, D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath) + (int32_t)nMissileIdx);
     uint32_t sNewSeed = D2_SeedRoll(pSeed);
     if (!((int32_t)(sNewSeed % 100) >= 0x14)) {
       return;
     }
 
-    D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 10);
+    D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 10);
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, (uint8_t)nTotalFrames);
-    D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
+    D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
 }
 
 // Monster skill server do-func: fires multiple randomly-pathed missiles (srvmissilea). calc[0] determines count. Resolves target/cursor position, then loops spawning missiles with SKILLMONST_RandomizeMissilePath callback (flag 0x21) via CreatingMissile.
@@ -1647,9 +1647,9 @@ BOOL __fastcall SKILLMONST_SrvStFn54_DiabRun(::SGAMEDATA * pGame, D2UnitStrc * p
       return 0;
     }
 
-    D2Common::Skills::SKILL_SetFlags(pSkill, 0);
-    D2Common::Skills::SKILL_SetParam1(pSkill, GetGUIDInline(pTarget));
-    D2Common::Skills::SKILL_SetParam2(pSkill, GetTypeInline(pTarget));
+    D2Common::Skills::SetFlags(pSkill, 0);
+    D2Common::Skills::SetParam1(pSkill, GetGUIDInline(pTarget));
+    D2Common::Skills::SetParam2(pSkill, GetTypeInline(pTarget));
     D2Common::PATH::DynamicPath::SetTarget(pUnit->pPath.pDynamicPath, nullptr);
     eD2UnitType eUnitType = UnitGetType(pTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -1686,8 +1686,8 @@ BOOL __fastcall Skills_SrvDoFunc_103_ChargeAndMeleeStrike(::SGAMEDATA * pGame, D
       return 0;
     }
 
-    if (D2Common::Skills::SKILL_GetFlags(pSkill) & 2) {
-      D2Common::Skills::SKILL_SetFlags(pSkill, 0);
+    if (D2Common::Skills::GetFlags(pSkill) & 2) {
+      D2Common::Skills::SetFlags(pSkill, 0);
       pUnit->nFrameCount = pSkillsTxt->Param[0] << 8;
       D2Common::Units::SetSequenceFrame(pUnit, pSkillsTxt->Param[1]);
       return 1;
@@ -1707,11 +1707,11 @@ BOOL __fastcall Skills_SrvDoFunc_103_ChargeAndMeleeStrike(::SGAMEDATA * pGame, D
         nVelocity = 0x100;
       }
 
-      const int32_t nVelocityPct = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+      const int32_t nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
       D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, D2Common::DATATBLS::DataTbls::D2ApplyPercent(nVelocity, nVelocityPct, 100), ".\\SKILLS\\SkillMonst.cpp", 0x731);
-      D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, PATHTYPE_ASTAR_ALT);
-      D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
-      D2Common::Skills::SKILL_SetFlags(pSkill, 1);
+      D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, PATHTYPE_ASTAR_ALT);
+      D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
+      D2Common::Skills::SetFlags(pSkill, 1);
       return 1;
     }
 
@@ -1722,7 +1722,7 @@ BOOL __fastcall Skills_SrvDoFunc_103_ChargeAndMeleeStrike(::SGAMEDATA * pGame, D
     }
 
     if (pUnit->nActionFrame == 1) {
-      D2UnitStrc* pTarget = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Skills::SKILL_GetParam2(pSkill), D2Common::Skills::SKILL_GetParam1(pSkill));
+      D2UnitStrc* pTarget = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Skills::GetParam2(pSkill), D2Common::Skills::GetParam1(pSkill));
       if (pTarget && D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0)) {
         D2DamageStrc sDamage;
         pUnit->nActionFrame = 0;
@@ -1737,7 +1737,7 @@ BOOL __fastcall Skills_SrvDoFunc_103_ChargeAndMeleeStrike(::SGAMEDATA * pGame, D
           SkillsServer::SKILLS_AddRandomSkillDamage(pUnit, &sDamage.dwHitFlags, eSkill, nSkillLvl);
           SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkill, nSkillLvl);
           UNIT::SUnitDmg::DAMAGE_ApplyDamageToUnit(pGame, pUnit, pTarget, 1, &sDamage);
-          if (!D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_hitpoints, 0)) {
+          if (!D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_hitpoints, 0)) {
             sDamage.wResultFlags |= 2;
           }
 
@@ -1784,13 +1784,13 @@ BOOL __fastcall Skills_SrvDoFunc_104_SpawnPredefinedAtTarget(::SGAMEDATA * pGame
       pUnit_00 = pFallback;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit_00);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit_00);
     if (!pRoom) {
       return 0;
     }
 
-    if (!D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
-      Monster::Create::MONSTER_SpawnPredefinedAtUnit(pGame, D2Common::Units::UNITS_GetRoom(pUnit_00), 0, 0, pUnit_00, nMonClassId, 0);
+    if (!D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
+      Monster::Create::MONSTER_SpawnPredefinedAtUnit(pGame, D2Common::Units::UnitGetRoom(pUnit_00), 0, 0, pUnit_00, nMonClassId, 0);
       return TRUE;
     }
     return FALSE;
@@ -1890,7 +1890,7 @@ BOOL __fastcall Skills_SrvDoFunc_106_FireMissileRingOnTarget(::SGAMEDATA * pGame
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (pTarget) {
       int32_t nVelocity;
-      nVelocity = D2Common::DATATBLS::MissileTbls::MISSILETBLS_CalculateVelocity(eMissileId, nSkillLvl);
+      nVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(eMissileId, nSkillLvl);
       SkillsServer::SKILLS_CreateMissileRing(pGame, pUnit, pUnit, eMissileId, eSkill, nSkillLvl, nVelocity);
       return 1;
     }
@@ -1917,19 +1917,19 @@ BOOL __fastcall SKILLMONST_SrvStFn55_Mosquito(::SGAMEDATA * pGame, D2UnitStrc * 
       return 0;
     }
 
-    D2Common::Seed::SEED_InitDefault(&sSeed);
-    D2Common::Seed::InitSeed_Param_666(&sSeed, (!pUnit ? -1 : UnitGetId(pUnit)) + (!pTarget ? -1 : UnitGetId(pTarget)));
+    D2Common::Seed::InitDefault(&sSeed);
+    D2Common::Seed::InitSeedParam666(&sSeed, (!pUnit ? -1 : UnitGetId(pUnit)) + (!pTarget ? -1 : UnitGetId(pTarget)));
     const int32_t nCalcMin = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
     const int32_t nCalcMax = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLvl);
-    int32_t nValue = D2Common::Seed::RANDOM_RandomNumberSelector(&sSeed, nCalcMax - nCalcMin) + nCalcMin;
+    int32_t nValue = D2Common::Seed::RandomRandomNumberSelector(&sSeed, nCalcMax - nCalcMin) + nCalcMin;
     if (nValue < 1) {
       nValue = 1;
     }
 
-    D2Common::Skills::SKILL_SetParam1(pSkill, nValue);
-    D2Common::Skills::SKILL_SetParam2(pSkill, UnitGetId(pTarget));
+    D2Common::Skills::SetParam1(pSkill, nValue);
+    D2Common::Skills::SetParam2(pSkill, UnitGetId(pTarget));
     const int nType = pTarget ? UnitGetType(pTarget) : UNIT_COUNT;
-    D2Common::Skills::SKILL_SetParam3(pSkill, nType);
+    D2Common::Skills::SetParam3(pSkill, nType);
     return 1;
 }
 
@@ -1947,8 +1947,8 @@ BOOL __fastcall Skills_SrvDoFunc_107_LeechMeleeMultiHit(::SGAMEDATA * pGame, D2U
       return 0;
     }
 
-    uint32_t dwFindGUID = D2Common::Skills::SKILL_GetParam2(pSkill);
-    D2UnitStrc* pTarget = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Skills::SKILL_GetParam3(pSkill), dwFindGUID);
+    uint32_t dwFindGUID = D2Common::Skills::GetParam2(pSkill);
+    D2UnitStrc* pTarget = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Skills::GetParam3(pSkill), dwFindGUID);
     if (!pTarget) {
       return 0;
     }
@@ -1958,37 +1958,37 @@ BOOL __fastcall Skills_SrvDoFunc_107_LeechMeleeMultiHit(::SGAMEDATA * pGame, D2U
       return 0;
     }
 
-    int32_t nHitCount = D2Common::Skills::SKILL_GetParam1(pSkill);
+    int32_t nHitCount = D2Common::Skills::GetParam1(pSkill);
     memset(&sDamage, 0, sizeof(sDamage));
     D2SeedStrc* pSeed = &pUnit->sSeed;
     if (!pSeed) {
       return 0;
     }
 
-    int nNewHp = D2Common::Skills::SKILL_CalcMinDamage(pUnit, eSkill, nSkillLvl, 1) >> 8;
-    int32_t nMaxDmg = D2Common::Skills::SKILL_CalcMaxDamage(pUnit, eSkill, nSkillLvl, 1) >> 8;
+    int nNewHp = D2Common::Skills::CalcMinDamage(pUnit, eSkill, nSkillLvl, 1) >> 8;
+    int32_t nMaxDmg = D2Common::Skills::CalcMaxDamage(pUnit, eSkill, nSkillLvl, 1) >> 8;
     SkillsServer::SKILLS_AddRandomSkillDamage(pUnit, &sDamage.dwHitFlags, eSkill, nSkillLvl);
     SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkill, nSkillLvl);
-    dwFindGUID = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nMaxDmg - nNewHp);
+    dwFindGUID = D2Common::Seed::RandomRandomNumberSelector(pSeed, nMaxDmg - nNewHp);
     sDamage.dwPoisDamage = (dwFindGUID + nNewHp) * 2;
-    sDamage.dwPoisLength = D2Common::Skills::SKILLS_GetElementalLength(pUnit, eSkill, nSkillLvl, 1);
-    dwFindGUID = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nMaxDmg - nNewHp);
+    sDamage.dwPoisLength = D2Common::Skills::GetElementalLength(pUnit, eSkill, nSkillLvl, 1);
+    dwFindGUID = D2Common::Seed::RandomRandomNumberSelector(pSeed, nMaxDmg - nNewHp);
     sDamage.dwManaLeech = dwFindGUID + nNewHp << 8;
-    dwFindGUID = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nMaxDmg - nNewHp);
+    dwFindGUID = D2Common::Seed::RandomRandomNumberSelector(pSeed, nMaxDmg - nNewHp);
     sDamage.dwStamLeech = dwFindGUID + nNewHp << 8;
     sDamage.wResultFlags = 1;
     int32_t nDmgShifted = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxtLeech->calc[2], eSkill, nSkillLvl);
     nDmgShifted = D2Common::DATATBLS::DataTbls::D2ApplyPercent(sDamage.dwPhysDamage, nDmgShifted, 100);
-    int nCurHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    int nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
     nNewHp = nCurHp + nDmgShifted;
-    int32_t nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
+    int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     if (nNewHp >= nMaxHp) {
       nNewHp = nMaxHp;
     }
 
-    D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nNewHp, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nNewHp, 0);
     UNIT::SUnitDmg::DAMAGE_ApplyDamageToUnit(pGame, pUnit, pTarget, 1, &sDamage);
-    nNewHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_hitpoints, 0);
+    nNewHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, UNITSTAT_hitpoints, 0);
     if (!nNewHp) {
       sDamage.wResultFlags |= 2;
     }
@@ -1996,7 +1996,7 @@ BOOL __fastcall Skills_SrvDoFunc_107_LeechMeleeMultiHit(::SGAMEDATA * pGame, D2U
     UNIT::SUnitDmg::SERVER_GetHitCalculation(pGame, pUnit, pTarget, &sDamage);
     nHitCount--;
     if (nHitCount > 0) {
-      D2Common::Skills::SKILL_SetParam1(pSkill, nHitCount);
+      D2Common::Skills::SetParam1(pSkill, nHitCount);
       D2Common::Units::SetSequenceFrame(pUnit, pSkillsTxtLeech->Param[0]);
       pUnit->nFrameCount = (pUnit->nFrameCount & 0xffffff00U) + 0x100;
     }
@@ -2017,18 +2017,18 @@ BOOL __fastcall Skills_SrvDoFunc_108_DevourMinionForHP(::SGAMEDATA * pGame, D2Un
       return 0;
     }
 
-    uint32_t nMercOrPct = D2Common::Monsters::MONSTERS::MONSTER_GetMercType(pTarget);
+    uint32_t nMercOrPct = D2Common::Monsters::MONSTERS::GetMercType(pTarget);
     if (!(!nMercOrPct && pTarget->eAnimMode.ePlayerMode == Kick)) {
       return 0;
     }
 
-    int32_t nTargetMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pTarget);
+    int32_t nTargetMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pTarget);
     int nMaxHp = UnitGetId(pTarget);
     eD2UnitType eUnitType = UNIT_MONSTER;
-    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pTarget), eUnitType, nMaxHp);
+    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pTarget), eUnitType, nMaxHp);
     UNIT::SUnit::FreeServerUnit(pGame, pTarget);
-    int nCurHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-    nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
+    int nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
     if (nTargetMaxHp > 0) {
       int nNewHpClamped;
       nTargetMaxHp = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nTargetMaxHp, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl), 100);
@@ -2045,7 +2045,7 @@ BOOL __fastcall Skills_SrvDoFunc_108_DevourMinionForHP(::SGAMEDATA * pGame, D2Un
         nCurHp = nMaxHp;
       }
 
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hitpoints, nCurHp, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nCurHp, 0);
     }
 
     return 1;
@@ -2061,12 +2061,12 @@ uint32_t __fastcall SKILLMONST_GetMonFrenzySequenceFrame(D2UnitStrc * pUnit) {
     int32_t nEventFrame;
     int32_t nCurFrameShifted;
     uint8_t byEventVal;
-    D2MonSeqTxt* pSeqTxt = D2Common::Merc::MERC_GetSequenceTxt(pUnit);
+    D2MonSeqTxt* pSeqTxt = D2Common::Merc::GetSequenceTxt(pUnit);
     if (pSeqTxt) {
       int32_t nTotalSeqFrames = D2Common::Merc::GetCounter1(pUnit) >> 8;
       nCurFrameShifted = pUnit->nSeqFrame >> 8;
       for (nFrameIdx = nCurFrameShifted + 1; nFrameIdx < nTotalSeqFrames; nFrameIdx++) {
-        D2Common::Merc::ANIM_GetEventFrame(pUnit->pAnimSeq, nCurFrameShifted << 8, &nEventFrame);
+        D2Common::Merc::AnimGetEventFrame(pUnit->pAnimSeq, nCurFrameShifted << 8, &nEventFrame);
         if (nEventFrame) {
           return nEventFrame;
         }
@@ -2108,7 +2108,7 @@ BOOL __fastcall SKILLMONST_SingleTargetSkillAttack(::SGAMEDATA * pGame, D2UnitSt
 
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTarget);
     memset(&sDamage, 0, sizeof(sDamage));
-    sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, D2Common::Skills::SKILLS_CalcToHit(pUnit, eSkill, nSkillLvl), 0);
+    sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl), 0);
     if (sDamage.wResultFlags & 1U) {
       sDamage.wResultFlags |= pSkillsTxt->ResultFlags;
       sDamage.dwHitFlags |= pSkillsTxt->HitFlags;
@@ -2127,11 +2127,11 @@ BOOL __fastcall SKILLMONST_SingleTargetSkillAttack(::SGAMEDATA * pGame, D2UnitSt
       return 1;
     }
     if (sDamage.wResultFlags & 1U) {
-      D2Common::Skills::SKILL_SetParam1(pSkill, 1);
+      D2Common::Skills::SetParam1(pSkill, 1);
       return 1;
     }
 
-    D2Common::Skills::SKILL_SetParam1(pSkill, 0);
+    D2Common::Skills::SetParam1(pSkill, 0);
     return 1;
 }
 
@@ -2164,7 +2164,7 @@ BOOL __fastcall Skills_SrvDoFunc_109_MonsterFrenzyAttack(::SGAMEDATA * pGame, D2
     }
 
     SKILLMONST_SingleTargetSkillAttack(pGame, pUnit, pTarget, eSkill, nSkillLvl);
-    int32_t nHitParam = D2Common::Skills::SKILL_GetParam1(pSkill);
+    int32_t nHitParam = D2Common::Skills::GetParam1(pSkill);
     if (nHitParam) {
       SkillBar::SKILLBAR_ApplyFrenzyStack(pGame, pUnit, eSkill, nSkillLvl);
     }
@@ -2264,7 +2264,7 @@ BOOL __fastcall Skills_SrvDoFunc_149_FireMissileBodyPart11(::SGAMEDATA * pGame, 
     return 0;
 }
 
-// Monster skill server do-func: fires a missile chosen by arrow-modifier skill. Calls SKILL_GetArrowModifierSkill; if the result is a plain Arrow or Bolt, overrides with srvmissilea and uses SKILLS_CreateMissileFromUnit (skill flags bit 1) or CreatingAMissile. Otherwise fires the modifier missile directly.
+// Monster skill server do-func: fires a missile chosen by arrow-modifier skill. Calls GetArrowModifierSkill; if the result is a plain Arrow or Bolt, overrides with srvmissilea and uses SKILLS_CreateMissileFromUnit (skill flags bit 1) or CreatingAMissile. Otherwise fires the modifier missile directly.
 // 1.14d mac: 00261e9b
 BOOL __fastcall Skills_SrvDoFunc_110_FireArrowModMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -2279,7 +2279,7 @@ BOOL __fastcall Skills_SrvDoFunc_110_FireArrowModMissile(::SGAMEDATA * pGame, D2
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    eMissilesId eMissileId = D2Common::Skills::SKILL_GetArrowModifierSkill(pUnit, &nSkillLvl);
+    eMissilesId eMissileId = D2Common::Skills::GetArrowModifierSkill(pUnit, &nSkillLvl);
     if (eMissileId != MISSILE_Arrow && eMissileId != MISSILE_Bolt) {
       if (D2Common::DATATBLS::MissileTbls::GetMissleById(eMissileId)) {
         SkillsServer::CreatingAMissile(pGame, eMissileId, pUnit, eSkill, nSkillLvl, 0, 0, 0, 0, 0);
@@ -2369,7 +2369,7 @@ BOOL __fastcall Skills_SrvDoFunc_112_RandomCurse(::SGAMEDATA * pGame, D2UnitStrc
         sNecroSkillArg.anStatValues[3] = pSkillsTxt->Param[6];
         break;
       default: {
-        const int32_t nResReduction = D2Common::Skills::SKILLS_GetParam45WithDiminishing(nSkillLvl, eCurseSkill);
+        const int32_t nResReduction = D2Common::Skills::GetParam45WithDiminishing(nSkillLvl, eCurseSkill);
         sNecroSkillArg.anStatIds[0] = 0x25;
         sNecroSkillArg.anStatValues[0] = -nResReduction;
         sNecroSkillArg.anStatIds[1] = 0x27;
@@ -2397,16 +2397,16 @@ D2UnitStrc * __fastcall SKILLMONST_SpiderLayTrail(::SGAMEDATA * pGame, D2UnitStr
       int nOffsetY;
       {
         uint8_t abyDirLookup[8] = { 0x0a, 0x08, 0x16, 0x14, 0x12, 0x10, 0x0e, 0x0c };
-        uint8_t byDirection = abyDirLookup[D2Common::Monsters::MONSTERS::MONSTERS_GetGfxOffsetTable2(D2Common::PATH::DynamicPath::UpdateDirection(pDynamicPath))];
-        D2Common::Monsters::MONSTERS::MONSTERS_GetCompositeDimensions(byDirection, &nOffsetX, &nOffsetY);
+        uint8_t byDirection = abyDirLookup[D2Common::Monsters::MONSTERS::GetGfxOffsetTable2(D2Common::PATH::DynamicPath::UpdateDirection(pDynamicPath))];
+        D2Common::Monsters::MONSTERS::GetCompositeDimensions(byDirection, &nOffsetX, &nOffsetY);
       }
-      int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, SKILL_SpiderLay), 1);
+      int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, SKILL_SpiderLay), 1);
       int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
       int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
       int32_t nPosX = nUnitX + nOffsetX;
       int32_t nPosY = nUnitY + nOffsetY;
-      D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nPosX, nPosY);
+      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      D2Common::Collision::DungeonFindRoomGame(pRoom, nPosX, nPosY);
       D2SkillArgStrc sSkillArg;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x21;

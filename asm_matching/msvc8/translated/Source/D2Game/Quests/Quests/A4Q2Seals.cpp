@@ -68,7 +68,7 @@ void __fastcall FindSpawnableLocation(struct D2RoomStrc * pRoom, POINT * pPoint,
 
 // 1.14d mac: 0023756f
 static void CreateSealGlow(D2ObjectOperateFnArg * pOperateArg, POINT * pPoint, int32_t nSealIndex) {
-    D2RoomStrc* pVictimRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(D2Common::Units::UNITS_GetRoom(pOperateArg->sArg.pVictim), pPoint->x, pPoint->y);
+    D2RoomStrc* pVictimRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pOperateArg->sArg.pVictim), pPoint->x, pPoint->y);
     if (!pVictimRoom) {
       return;
     }

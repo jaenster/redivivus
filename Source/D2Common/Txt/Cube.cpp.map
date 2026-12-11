@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Txt/Cube.cpp",
   "functions": [
     {
-      "name": "FIELDTBLS_FreePlayerData_STUB_Unref_006429d0",
+      "name": "FieldTblsFreePlayerData",
       "address": "006429d0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FIELDTBLS_FreePlayerData_STUB_Unref_006429d0"
+        "FieldTblsFreePlayerData"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "FIELDTBLS_FreePlayerData_STUB_Unref_00648370",
+      "name": "FieldTblsFreePlayerData2",
       "address": "00648370",
       "lines": [
         {
@@ -38,7 +38,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FIELDTBLS_FreePlayerData_STUB_Unref_00648370"
+        "FieldTblsFreePlayerData2"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "name": "FIELDTBLS_FreePlayerData_STUB_Unref_00648380",
+      "name": "FieldTblsFreePlayerData3",
       "address": "00648380",
       "lines": [
         {
@@ -62,7 +62,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FIELDTBLS_FreePlayerData_STUB_Unref_00648380"
+        "FieldTblsFreePlayerData3"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "name": "FIELDTBLS_FreePlayerData_STUB_Unref_00648430",
+      "name": "FieldTblsFreePlayerData4",
       "address": "00648430",
       "lines": [
         {
@@ -86,7 +86,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FIELDTBLS_FreePlayerData_STUB_Unref_00648430"
+        "FieldTblsFreePlayerData4"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "name": "FIELDTBLS_FreePlayerData_STUB_Unref_00648440",
+      "name": "FieldTblsFreePlayerData5",
       "address": "00648440",
       "lines": [
         {
@@ -110,7 +110,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FIELDTBLS_FreePlayerData_STUB_Unref_00648440"
+        "FieldTblsFreePlayerData5"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "name": "FIELDTBLS_FreePlayerData_STUB_Unref_00648450",
+      "name": "FieldTblsFreePlayerData6",
       "address": "00648450",
       "lines": [
         {
@@ -134,7 +134,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FIELDTBLS_FreePlayerData_STUB_Unref_00648450"
+        "FieldTblsFreePlayerData6"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -148,7 +148,7 @@
       ]
     },
     {
-      "name": "FIELDTBLS_FreePlayerData_STUB_Unref_00650ea0",
+      "name": "FieldTblsFreePlayerData7",
       "address": "00650ea0",
       "lines": [
         {
@@ -158,7 +158,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FIELDTBLS_FreePlayerData_STUB_Unref_00650ea0"
+        "FieldTblsFreePlayerData7"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -172,7 +172,7 @@
       ]
     },
     {
-      "name": "FIELDTBLS_AllocPlayerData_NoOp_Unref_00663740",
+      "name": "FieldTblsAllocPlayerDataNoOp",
       "address": "00663740",
       "lines": [
         {
@@ -182,7 +182,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FIELDTBLS_AllocPlayerData_NoOp_Unref_00663740"
+        "FieldTblsAllocPlayerDataNoOp"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -196,7 +196,7 @@
       ]
     },
     {
-      "name": "TXT_GetCharTemplateTxtRecordCount",
+      "name": "GetCharTemplateTxtRecordCount",
       "address": "00665760",
       "lines": [
         {
@@ -206,7 +206,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "TXT_GetCharTemplateTxtRecordCount"
+        "GetCharTemplateTxtRecordCount"
       ],
       "usedTypes": [
         "int32_t"
@@ -214,7 +214,7 @@
       "dh": "b0c76275"
     },
     {
-      "name": "CUBE_PadItemCodeString",
+      "name": "sPadItemCodeString",
       "address": "00668510",
       "lines": [
         {
@@ -224,7 +224,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "CUBE_PadItemCodeString"
+        "sPadItemCodeString"
       ],
       "dh": "9584b55c",
       "paramStorage": [
@@ -250,7 +250,7 @@
       "namespace": "D2Common::Txt::Cube"
     },
     {
-      "name": "CUBE_TokenizeAndParseInt",
+      "name": "sTokenizeAndParseInt",
       "address": "006685c0",
       "lines": [
         {
@@ -260,7 +260,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "CUBE_TokenizeAndParseInt",
+        "sTokenizeAndParseInt",
         "strcspn"
       ],
       "usedTypes": [
@@ -280,7 +280,7 @@
       ]
     },
     {
-      "name": "CUBE_ParseInputItem",
+      "name": "sParseInputItem",
       "address": "00668600",
       "lines": [
         {
@@ -290,10 +290,10 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "CUBE_ParseInputItem",
+        "sParseInputItem",
         "strcspn",
         "_stricmp",
-        "CUBE_PadItemCodeString",
+        "sPadItemCodeString",
         "GetClassIdFromName",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
         "GetLinkNodeIndex"
@@ -317,7 +317,7 @@
       ]
     },
     {
-      "name": "CUBE_ParseOutputItem",
+      "name": "sParseOutputItem",
       "address": "00668a90",
       "lines": [
         {
@@ -327,14 +327,14 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "CUBE_ParseOutputItem",
+        "sParseOutputItem",
         "strcspn",
         "_stricmp",
-        "CUBE_PadItemCodeString",
+        "sPadItemCodeString",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
         "GetClassIdFromName",
         "GetLinkNodeIndex",
-        "CUBE_TokenizeAndParseInt"
+        "sTokenizeAndParseInt"
       ],
       "usedTypes": [
         "D2CubeOutputStrc",
@@ -354,7 +354,7 @@
       ]
     },
     {
-      "name": "CUBE_ParseInputItemField",
+      "name": "ParseInputItemField",
       "address": "00669080",
       "lines": [
         {
@@ -364,8 +364,8 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "CUBE_ParseInputItemField",
-        "CUBE_ParseInputItem"
+        "ParseInputItemField",
+        "sParseInputItem"
       ],
       "usedTypes": [
         "D2CubeMainTxt",
@@ -400,7 +400,7 @@
       ]
     },
     {
-      "name": "CUBE_ParseOutputItemField",
+      "name": "ParseOutputItemField",
       "address": "006690b0",
       "lines": [
         {
@@ -410,8 +410,8 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "CUBE_ParseOutputItemField",
-        "CUBE_ParseOutputItem"
+        "ParseOutputItemField",
+        "sParseOutputItem"
       ],
       "usedTypes": [
         "D2CubeMainTxt",
@@ -446,7 +446,7 @@
       ]
     },
     {
-      "name": "DATATBLS_LinkerItemStatCost",
+      "name": "DataTblsLinkerItemStatCost",
       "address": "006690e0",
       "lines": [
         {
@@ -456,7 +456,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "DATATBLS_LinkerItemStatCost",
+        "DataTblsLinkerItemStatCost",
         "GetLinkNodeIndex"
       ],
       "usedTypes": [
@@ -491,7 +491,7 @@
       ]
     },
     {
-      "name": "CUBE_LoadCubeMainTable",
+      "name": "LoadCubeMainTable",
       "address": "00669130",
       "lines": [
         {
@@ -501,7 +501,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "CUBE_LoadCubeMainTable",
+        "LoadCubeMainTable",
         "CheckIfFileExists",
         "CompileTxt",
         "__security_check_cookie",
@@ -524,7 +524,7 @@
       ]
     },
     {
-      "name": "CUBE_FreeCubeMainTable",
+      "name": "FreeCubeMainTable",
       "address": "0066a1a0",
       "lines": [
         {
@@ -534,13 +534,13 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "CUBE_FreeCubeMainTable",
+        "FreeCubeMainTable",
         "UnloadBin"
       ],
       "dh": "7439b270"
     },
     {
-      "name": "CUBE_GetRecipeByIndex",
+      "name": "GetRecipeByIndex",
       "address": "0066a1b0",
       "lines": [
         {
@@ -550,7 +550,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "CUBE_GetRecipeByIndex",
+        "GetRecipeByIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -568,7 +568,7 @@
       ]
     },
     {
-      "name": "CUBE_GetRecipeCount",
+      "name": "GetRecipeCount",
       "address": "0066a200",
       "lines": [
         {
@@ -578,7 +578,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "CUBE_GetRecipeCount"
+        "GetRecipeCount"
       ],
       "usedTypes": [
         "int32_t"
@@ -586,7 +586,7 @@
       "dh": "50117960"
     },
     {
-      "name": "nullsub_Unref_0066a210",
+      "name": "Unknown1",
       "address": "0066a210",
       "lines": [
         {
@@ -596,7 +596,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "nullsub_Unref_0066a210"
+        "Unknown1"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -642,7 +642,7 @@
       ]
     },
     {
-      "name": "FIELDTBLS_AllocPlayerData_NoOp",
+      "name": "FieldTblsAllocPlayerDataNoOp2",
       "address": "0066a250",
       "lines": [
         {
@@ -652,7 +652,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FIELDTBLS_AllocPlayerData_NoOp"
+        "FieldTblsAllocPlayerDataNoOp2"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -666,7 +666,7 @@
       ]
     },
     {
-      "name": "FIELDTBLS_FreePlayerData_STUB",
+      "name": "FieldTblsFreePlayerData8",
       "address": "0066a260",
       "lines": [
         {
@@ -676,7 +676,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FIELDTBLS_FreePlayerData_STUB"
+        "FieldTblsFreePlayerData8"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -690,7 +690,7 @@
       ]
     },
     {
-      "name": "FIELDTBLS_InitTxtFiles_NoOp",
+      "name": "FieldTblsInitTxtFilesNoOp",
       "address": "0066a270",
       "lines": [
         {
@@ -700,7 +700,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FIELDTBLS_InitTxtFiles_NoOp"
+        "FieldTblsInitTxtFilesNoOp"
       ],
       "usedTypes": [
         "D2PoolManagerStrc"
@@ -714,7 +714,7 @@
       ]
     },
     {
-      "name": "FIELDTBLS_FreeTables_NoOp",
+      "name": "FieldTblsFreeTablesNoOp",
       "address": "0066a280",
       "lines": [
         {
@@ -724,12 +724,12 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FIELDTBLS_FreeTables_NoOp"
+        "FieldTblsFreeTablesNoOp"
       ],
       "dh": "3ad8bcd4"
     },
     {
-      "name": "FIELDTBLS_Unused_HaltLine101",
+      "name": "FieldTblsHaltLine101",
       "address": "0066a290",
       "lines": [
         {
@@ -739,7 +739,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FIELDTBLS_Unused_HaltLine101",
+        "FieldTblsHaltLine101",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -747,7 +747,7 @@
       "dh": "e8defc9a"
     },
     {
-      "name": "FIELDTBLS_GetFieldDataTableWidth",
+      "name": "FieldTblsGetFieldDataTableWidth",
       "address": "0066a490",
       "lines": [
         {
@@ -757,7 +757,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FIELDTBLS_GetFieldDataTableWidth"
+        "FieldTblsGetFieldDataTableWidth"
       ],
       "usedTypes": [
         "int32_t"
@@ -765,7 +765,7 @@
       "dh": "07146f29"
     },
     {
-      "name": "FIELDTBLS_GetFieldDataTableHeight",
+      "name": "FieldTblsGetFieldDataTableHeight",
       "address": "0066a4a0",
       "lines": [
         {
@@ -775,7 +775,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FIELDTBLS_GetFieldDataTableHeight"
+        "FieldTblsGetFieldDataTableHeight"
       ],
       "usedTypes": [
         "int32_t"
@@ -783,7 +783,7 @@
       "dh": "a213dd93"
     },
     {
-      "name": "FIELDTBLS_FreeTables_NoOp_Unref_0066b7f0",
+      "name": "FieldTblsFreeTablesNoOp2",
       "address": "0066b7f0",
       "lines": [
         {
@@ -793,12 +793,12 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "FIELDTBLS_FreeTables_NoOp_Unref_0066b7f0"
+        "FieldTblsFreeTablesNoOp2"
       ],
       "dh": "518edfdb"
     },
     {
-      "name": "CUBE_PadItemCodeString_Unref_006bcd50",
+      "name": "PadItemCodeString",
       "address": "006bcd50",
       "lines": [
         {
@@ -808,7 +808,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "CUBE_PadItemCodeString_Unref_006bcd50"
+        "PadItemCodeString"
       ],
       "dh": "0cbea488",
       "paramStorage": [

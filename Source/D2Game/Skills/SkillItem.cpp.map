@@ -15,8 +15,8 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "SEED_RollChampionPack",
-        "TXT_MonStats_GetMonStats2",
-        "UNIT_GetModuloFromSeed",
+        "MonStatsGetMonStats2",
+        "UnitGetModuloFromSeed",
         "__security_check_cookie",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -59,8 +59,8 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "MONREGION_RollRandomMonsterType",
-        "RANDOM_RandomNumberSelector",
-        "TXT_Levels_GetLine"
+        "RandomRandomNumberSelector",
+        "LevelsGetLine"
       ],
       "usedTypes": [
         "D2LevelsTxt",
@@ -173,8 +173,8 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "SKILLITEM_ItemSpellInit_UseStackable",
-        "ITEM_EditItemData_eItemFlag",
-        "ITEM_GetSpellIcon",
+        "EditItemDataItemFlag",
+        "GetSpellIcon",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x3F_SETSPELLICON"
       ],
@@ -228,9 +228,9 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "SKILLITEM_FindItemInInventory",
-        "INVENTORY_GetFirstItem",
+        "GetFirstItem",
         "GetCarriedItem",
-        "INVENTORY_GetNextItem"
+        "GetNextItem"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -260,11 +260,11 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "SKILLITEM_ClearCursorFlagAndNotifyClient",
-        "INVENTORY_GetFirstItem",
-        "INVENTORY_GetNextItem",
+        "GetFirstItem",
+        "GetNextItem",
         "GetCarriedItem",
         "CheckItemFlag",
-        "ITEM_EditItemData_eItemFlag",
+        "EditItemDataItemFlag",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x3F_SETSPELLICON"
       ],
@@ -347,11 +347,11 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "SKILLITEM_TownPortalScrollSpell",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetTownLevelIdFromActNo",
-        "DRLGROOM_IsRoomInTown",
+        "DrlgRoomIsRoomInTown",
         "PLAYER_DestroyPortalPair",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
@@ -420,31 +420,31 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEM_ApplyConsumableEffects",
-        "TXT_Items_GetLine",
-        "ITEMMODS_EvaluateItemFormula",
+        "ItemsGetLine",
+        "EvaluateItemFormula",
         "GetStatsByState",
-        "STATLIST_GetFullListPtr",
-        "ITEMS_GetBonusManaBasedOnClass",
-        "ITEMS_GetBonusLifeBasedOnClass",
-        "STATSEX_GetCurrentStat",
-        "RANDOM_RandomNumberSelector",
-        "UNIT_GetModuloFromSeed",
+        "GetFullListPtr",
+        "GetBonusManaBasedOnClass",
+        "GetBonusLifeBasedOnClass",
+        "StatsGetCurrentStat",
+        "RandomRandomNumberSelector",
+        "UnitGetModuloFromSeed",
         "GetType",
         "BloodGolemLifeLeech",
-        "STATLIST_AddUnitStat",
+        "AddUnitStat",
         "GetGUID",
         "AllocStatList",
         "SetState",
         "EVENT_RemoveUnitTimersByType",
         "SetEvent",
-        "STATLIST_SetExpireFunction",
-        "STATLIST_AttachStatListToUnit",
-        "STATSEX_SetStatListTimeout",
-        "STATLIST_GetBaseStatValue",
+        "SetExpireFunc",
+        "AttachStatListToUnit",
+        "SetStatListTimeout",
+        "GetBaseStatValue",
         "D2AddStatToStatsListEx",
         "PLRMODES_GetHpPercent128",
         "UnitQueuePacket0xAB",
-        "STATLIST_SetUnitStat"
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -503,27 +503,27 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEM_ApplyConsumableEffectsSimple",
-        "TXT_Items_GetLine",
-        "ITEMMODS_EvaluateItemFormula",
+        "ItemsGetLine",
+        "EvaluateItemFormula",
         "GetStatsByState",
-        "STATLIST_GetFullListPtr",
+        "GetFullListPtr",
         "GetType",
         "BloodGolemLifeLeech",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_AddUnitStat",
+        "StatsGetCurrentStat",
+        "AddUnitStat",
         "GetGUID",
         "AllocStatList",
         "SetState",
         "EVENT_RemoveUnitTimersByType",
         "SetEvent",
-        "STATLIST_SetExpireFunction",
-        "STATLIST_AttachStatListToUnit",
-        "STATSEX_SetStatListTimeout",
-        "STATLIST_GetBaseStatValue",
+        "SetExpireFunc",
+        "AttachStatListToUnit",
+        "SetStatListTimeout",
+        "GetBaseStatValue",
         "D2AddStatToStatsListEx",
         "PLRMODES_GetHpPercent128",
         "UnitQueuePacket0xAB",
-        "STATLIST_SetUnitStat"
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -582,28 +582,28 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEM_ApplyPercentRestoration",
-        "TXT_Items_GetLine",
-        "ITEMMODS_EvaluateItemFormula",
+        "ItemsGetLine",
+        "EvaluateItemFormula",
         "GetStatsByState",
-        "STATLIST_GetFullListPtr",
-        "STATSEX_GetCurrentStat",
+        "GetFullListPtr",
+        "StatsGetCurrentStat",
         "D2ApplyPercent",
         "GetType",
         "BloodGolemLifeLeech",
-        "STATLIST_AddUnitStat",
+        "AddUnitStat",
         "GetGUID",
         "AllocStatList",
         "SetState",
         "EVENT_RemoveUnitTimersByType",
         "SetEvent",
-        "STATLIST_SetExpireFunction",
-        "STATLIST_AttachStatListToUnit",
-        "STATSEX_SetStatListTimeout",
-        "STATLIST_GetBaseStatValue",
+        "SetExpireFunc",
+        "AttachStatListToUnit",
+        "SetStatListTimeout",
+        "GetBaseStatValue",
         "D2AddStatToStatsListEx",
         "PLRMODES_GetHpPercent128",
         "UnitQueuePacket0xAB",
-        "STATLIST_SetUnitStat"
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -662,21 +662,21 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEM_ApplyTimedBuffStats",
-        "TXT_Items_GetLine",
-        "ITEMMODS_EvaluateItemFormula",
+        "ItemsGetLine",
+        "EvaluateItemFormula",
         "D2UpdateState",
         "GetStatsByState",
-        "STATLIST_GetFullListPtr",
+        "GetFullListPtr",
         "AllocStatList",
         "SetState",
-        "STATLIST_SetExpireFunction",
-        "STATLIST_AttachStatListToUnit",
-        "STATSEX_SetStatListTimeout",
+        "SetExpireFunc",
+        "AttachStatListToUnit",
+        "SetStatListTimeout",
         "SetEvent",
-        "TXT_ItemStatCost_GetLine",
+        "ItemStatCostGetLine",
         "D2AddStatToStatsListEx",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat"
+        "StatsGetCurrentStat",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -735,11 +735,11 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEM_RefreshBuffStates",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "GetStatsByState",
-        "STATLIST_RemoveAndRecalc",
+        "RemoveAndRecalc",
         "FreeStatList",
-        "UNIT_GetUnitState",
+        "StatsGetState",
         "SetState",
         "ITEM_ApplyTimedBuffStats"
       ],
@@ -796,9 +796,9 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "SKILLITEM_pSpell08_AddItemValueToStat",
-        "ITEM_GetItemData_nFileIndex",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_AddUnitStat"
+        "GetItemDataFileIndex",
+        "StatsGetCurrentStat",
+        "AddUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -909,7 +909,7 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEM_CastFireballOnTarget",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "GetTargetEx",
         "SKILL_CastOnTargetUnit",
         "GetYSP1",
@@ -968,7 +968,7 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "SKILLITEM_CastExplosivePotionSkill",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "MONSTERAI_CastItemEffectSkill"
       ],
       "usedTypes": [
@@ -1022,15 +1022,15 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "SKILLITEM_DispatchItemSpell",
-        "ITEMS_IsA",
+        "ITEMSIsA",
         "GetMagicSuffix",
-        "TXT_Books_GetLine",
-        "TXT_Items_GetLine",
+        "BooksGetLine",
+        "ItemsGetLine",
         "CheckItemFlag",
         "SKILLITEM_ClearCursorFlagAndNotifyClient",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_CMD_BYTE_INT",
-        "ITEM_EditItemData_eItemFlag"
+        "EditItemDataItemFlag"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1080,17 +1080,17 @@
       "calledFunctions": [
         "SERVER_UseItemAtCoords",
         "Skills_SrvDoFunc_113_UseScrollOrBook",
-        "INVENTORY_GetFirstItem",
+        "GetFirstItem",
         "GetCarriedItem",
-        "ITEMS_IsA",
+        "ITEMSIsA",
         "GetMagicSuffix",
-        "TXT_Books_GetLine",
-        "STATSEX_GetCurrentStat",
-        "ITEM_GetItemData_eD2InventoryGridType",
+        "BooksGetLine",
+        "StatsGetCurrentStat",
+        "ItemGetItemDataD2InventoryGridType",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "SpecialItemsBonuses",
-        "INVENTORY_GetNextItem"
+        "GetNextItem"
       ],
       "usedTypes": [
         "D2BooksTxt",
@@ -1183,7 +1183,7 @@
         "SKILL_DeactivateAura",
         "SetState",
         "GetStatsByState",
-        "STATLIST_RemoveAndRecalc",
+        "RemoveAndRecalc",
         "FreeStatList",
         "EVENT_RemoveUnitTimersByType"
       ],
@@ -1227,7 +1227,7 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEMEVENT_PhysDamageOnAttacked",
-        "STATLIST_UnitGetStatValueUnchecked",
+        "UnitGetStatValueUnchecked",
         "memset",
         "DAMAGE_ApplyDamageToUnit",
         "SERVER_GetHitCalculation"
@@ -1283,7 +1283,7 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEMEVENT_LightningDamageOnAttacked",
-        "STATLIST_UnitGetStatValueUnchecked",
+        "UnitGetStatValueUnchecked",
         "memset",
         "DAMAGE_ApplyDamageToUnit",
         "SERVER_GetHitCalculation"
@@ -1339,7 +1339,7 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEMEVENT_FireDamageOnAttacked",
-        "STATLIST_UnitGetStatValueUnchecked",
+        "UnitGetStatValueUnchecked",
         "memset",
         "DAMAGE_ApplyDamageToUnit",
         "SERVER_GetHitCalculation"
@@ -1395,8 +1395,8 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEMEVENT_ColdDamageWithFreezeLength",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "STATSEX_GetCurrentStat",
+        "UnitGetStatValueUnchecked",
+        "StatsGetCurrentStat",
         "memset",
         "DAMAGE_ApplyDamageToUnit",
         "SERVER_GetHitCalculation"
@@ -1452,8 +1452,8 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEMEVENT_Knockback",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "TXT_MonStats_GetMonStats2"
+        "UnitGetStatValueUnchecked",
+        "MonStatsGetMonStats2"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1509,8 +1509,8 @@
       "calledFunctions": [
         "ITEMEVENT_ChanceToFear",
         "CheckMonsterType",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "RNG_GetRandomInRange",
+        "UnitGetStatValueUnchecked",
+        "RngGetRandomInRange",
         "MONSTERAI_ApplyTerrorToMonster"
       ],
       "usedTypes": [
@@ -1564,9 +1564,9 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEMEVENT_ChanceToDimVision",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "STATSEX_GetCurrentStat",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetStatValueUnchecked",
+        "StatsGetCurrentStat",
+        "UnitGetModuloFromSeed",
         "SKILLNEC_ApplyDimVision"
       ],
       "usedTypes": [
@@ -1620,11 +1620,11 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEMEVENT_DamageToMana",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "STATLIST_GetMaxManaFromUnit",
-        "STATSEX_GetCurrentStat",
+        "UnitGetStatValueUnchecked",
+        "GetMaxManaFromUnit",
+        "StatsGetCurrentStat",
         "D2ApplyPercent",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "SetOverlay"
       ],
       "usedTypes": [
@@ -1678,8 +1678,8 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEMEVENT_FreezeTarget",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "STATSEX_GetCurrentStat",
+        "UnitGetStatValueUnchecked",
+        "StatsGetCurrentStat",
         "memset",
         "DAMAGE_ApplyDamageToUnit"
       ],
@@ -1762,8 +1762,8 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEMEVENT_OpenWounds",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "STATSEX_GetCurrentStat",
+        "UnitGetStatValueUnchecked",
+        "StatsGetCurrentStat",
         "SKILLITEM_CalculateOpenWoundsHpRegen",
         "CheckMonsterType",
         "SetStateWithExpiryTime"
@@ -1820,14 +1820,14 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEMEVENT_CrushingBlow",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "MONSTER_GetMercType",
+        "UnitGetStatValueUnchecked",
+        "GetMercType",
         "UnitIsMarkedBoss",
         "CheckMonsterType",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "PlayerMultiplyer",
         "D2ApplyPercent",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "SetOverlay"
       ],
       "usedTypes": [
@@ -1881,10 +1881,10 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEMEVENT_ReplenishManaFlat",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "STATLIST_GetMaxManaFromUnit",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat",
+        "UnitGetStatValueUnchecked",
+        "GetMaxManaFromUnit",
+        "StatsGetCurrentStat",
+        "SetUnitStat",
         "SetOverlay"
       ],
       "usedTypes": [
@@ -1938,10 +1938,10 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEMEVENT_ReplenishLifeFlat",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "STATLIST_GetMaxLifeFromUnit",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat",
+        "UnitGetStatValueUnchecked",
+        "GetMaxLifeFromUnit",
+        "StatsGetCurrentStat",
+        "SetUnitStat",
         "SetOverlay"
       ],
       "usedTypes": [
@@ -1996,10 +1996,10 @@
       "calledFunctions": [
         "ITEMEVENT_LifeDrainDemon",
         "IsDemon",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "STATLIST_GetMaxLifeFromUnit",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat",
+        "UnitGetStatValueUnchecked",
+        "GetMaxLifeFromUnit",
+        "StatsGetCurrentStat",
+        "SetUnitStat",
         "SetOverlay"
       ],
       "usedTypes": [
@@ -2053,12 +2053,12 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEMEVENT_SlowTarget",
-        "STATLIST_UnitGetStatValueUnchecked",
+        "UnitGetStatValueUnchecked",
         "CheckMonsterType",
         "UnitIsMarkedBoss",
-        "MONSTER_GetMercType",
+        "GetMercType",
         "SetStateWithExpiryTime",
-        "STATLIST_SetStatValue",
+        "SetStatValue",
         "UpdateAnimSpeed"
       ],
       "usedTypes": [
@@ -2114,8 +2114,8 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEMEVENT_CastOnAttack",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "TXT_Skills_GetLine",
+        "UnitGetStatValueUnchecked",
+        "SkillsGetLine",
         "SKILL_CastOnTargetUnit",
         "GetYSP1",
         "GetXSP1",
@@ -2174,9 +2174,9 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEMEVENT_SkillOnGetHit",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "RANDOM_RandomNumberSelector",
-        "TXT_Skills_GetLine",
+        "UnitGetStatValueUnchecked",
+        "RandomRandomNumberSelector",
+        "SkillsGetLine",
         "GetYSP1",
         "GetXSP1",
         "MONSTERAI_CastItemEffectSkill",
@@ -2235,7 +2235,7 @@
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
         "ITEMEVENT_CastOnDeath",
-        "STATLIST_UnitGetStatValueUnchecked",
+        "UnitGetStatValueUnchecked",
         "GetYSP1",
         "GetXSP1",
         "MONSTERAI_CastItemEffectSkill",
@@ -2351,11 +2351,11 @@
         "D2CheckIfCorpseIsConsumable",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "TXT_MonStats_GetMonStats2",
-        "PATH_GetUnitCollisionPattern",
-        "RemoveCollision_Type",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
+        "MonStatsGetMonStats2",
+        "GetUnitCollisionPattern",
+        "RemoveCollisionType",
         "SpawnMonsterAtRoomPos",
         "GetAiGeneral",
         "AttachCorrectAiFunctionToMonster",
@@ -2368,7 +2368,7 @@
         "SetState",
         "InitUmods",
         "CreateUnitNode",
-        "PATH_UpdateCollisionWidth",
+        "UpdateCollisionWidth",
         "MONMODE_InitModeChange",
         "GetSkillByIdAndOwner",
         "SetCurrentSkill",
@@ -2432,8 +2432,8 @@
       "calledFunctions": [
         "ITEMEVENT_ReviveMonster",
         "CheckMonsterType",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "RANDOM_RandomNumberSelector",
+        "UnitGetStatValueUnchecked",
+        "RandomRandomNumberSelector",
         "SUNITEVENT_Alloc",
         "GetOwnerUnit"
       ],
@@ -2490,7 +2490,7 @@
         "ITEMEVENT_LaunchMissileOnOwner",
         "GetOwnerUnit",
         "UNITS_CheckIfCanAttackTarget",
-        "TXT_Skills_GetLine",
+        "SkillsGetLine",
         "GetMissleById",
         "memset",
         "GetXPosFromDynamicPathUnit",

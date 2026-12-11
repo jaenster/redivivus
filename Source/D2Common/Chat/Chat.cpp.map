@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "CHAT_GetChatField",
+      "name": "GetChatField",
       "address": "006611c0",
       "lines": [
         {
@@ -82,7 +82,7 @@
       ],
       "namespace": "D2Common::Chat::Chat",
       "calledFunctions": [
-        "CHAT_GetChatField"
+        "GetChatField"
       ],
       "dh": "94f2d8e2",
       "paramStorage": [
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "name": "TEXT_CopyHoverMessageString",
+      "name": "TextCopyHoverMessageString",
       "address": "006611e0",
       "lines": [
         {
@@ -128,7 +128,7 @@
       ],
       "namespace": "D2Common::Chat::Chat",
       "calledFunctions": [
-        "TEXT_CopyHoverMessageString"
+        "TextCopyHoverMessageString"
       ],
       "usedTypes": [
         "D2HoverTextStrc"
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "name": "HOVERTEXT_GetTextLineList",
+      "name": "HoverTextGetTextLineList",
       "address": "00661200",
       "lines": [
         {
@@ -156,7 +156,7 @@
       ],
       "namespace": "D2Common::Chat::Chat",
       "calledFunctions": [
-        "HOVERTEXT_GetTextLineList"
+        "HoverTextGetTextLineList"
       ],
       "usedTypes": [
         "D2HoverTextStrc"
@@ -170,7 +170,7 @@
       ]
     },
     {
-      "name": "HOVERTEXT_SetTextLineList",
+      "name": "HoverTextSetTextLineList",
       "address": "00661210",
       "lines": [
         {
@@ -180,7 +180,7 @@
       ],
       "namespace": "D2Common::Chat::Chat",
       "calledFunctions": [
-        "HOVERTEXT_SetTextLineList"
+        "HoverTextSetTextLineList"
       ],
       "usedTypes": [
         "D2HoverTextStrc"

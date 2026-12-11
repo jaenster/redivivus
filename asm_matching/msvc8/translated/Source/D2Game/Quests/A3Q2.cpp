@@ -168,7 +168,7 @@ void __fastcall Q19_Callback04_ItemPickedUp(D2QuestDataStrc * pQuestData, D2Ques
       return;
     }
 
-    uint32_t nItemCode = D2Common::ITEMS::Items::ITEM_GetItemsTxt_szCode(pQuestArgs->pTarget);
+    uint32_t nItemCode = D2Common::ITEMS::Items::GetItemsTxtCode(pQuestArgs->pTarget);
     bool bNoStep05 = false;
     bool bNoStep07 = false;
     D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Step0x02);
@@ -320,7 +320,7 @@ BOOL __fastcall OBJOP_A3Q2_PullSewerLever(D2ObjectOperateFnArg * pOperation) {
 
         if (UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_OBJECT, pQuestSpecific->nSewerStairsGUID)) {
           D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, Operating);
-          D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pOperation->nObjectClassId);
+          D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
           GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pOperation->sArg.pGame->dwGameFrame, 0, 0);
           pQuestSpecific->nSewerStairsUpdateMode = 2;
           GAME::Event::SetEvent(pOperation->sArg.pGame, pOperation->sArg.pVictim, 7, pOperation->sArg.pGame->dwGameFrame + 0x1e, 0, 0);
@@ -354,7 +354,7 @@ void __fastcall Q19_UpdateSewerStairsObject(D2QuestDataStrc * pQuestData, D2Unit
 
     pA1Q2Data->nSewerStairsUpdateMode = 2;
     int t2_c6 = UnitGetClass(pUnit);
-    D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(t2_c6);
+    D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(t2_c6);
     GAME::Event::SetEvent(pQuestData->pGame, pUnit, 1, (pObjTxt->FrameCnt[1] >> 8) + pQuestData->pGame->dwGameFrame, 0, 0);
 }
 

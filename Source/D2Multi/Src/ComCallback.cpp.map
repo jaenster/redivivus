@@ -841,7 +841,7 @@
       "calledFunctions": [
         "HandleWhisperMessage",
         "FormatChatMessage",
-        "MISC_GetIgnorelist",
+        "GetIgnorelist",
         "sprintf",
         "sAppendChatWithColor"
       ],
@@ -1079,7 +1079,7 @@
       "calledFunctions": [
         "ProcessWhisperCommand",
         "FormatChatMessage",
-        "MISC_GetIgnorelist",
+        "GetIgnorelist",
         "sprintf",
         "CheckWhisperTarget"
       ],
@@ -1158,7 +1158,7 @@
       "calledFunctions": [
         "HandleWhisperReply",
         "FormatChatMessage",
-        "MISC_GetIgnorelist",
+        "GetIgnorelist",
         "sprintf",
         "SStrChr",
         "sFormatWhisperReply"
@@ -1347,7 +1347,7 @@
         "UIMenuDrawTitleOnCenterSmaller",
         "SetTextWide",
         "SStrCmpI",
-        "MISC_GetIgnorelist"
+        "GetIgnorelist"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1382,7 +1382,7 @@
         "GetLocaleString",
         "UIMenuDrawTitleOnCenterSmaller",
         "SetTextWide",
-        "MISC_GetIgnorelist"
+        "GetIgnorelist"
       ],
       "usedTypes": [
         "D2ControlMsg",

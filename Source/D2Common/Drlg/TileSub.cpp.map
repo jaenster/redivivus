@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Drlg/TileSub.cpp",
   "functions": [
     {
-      "name": "DRLGOUTDOOR_ApplySubstitutionGroup",
+      "name": "sApplySubstitutionGroup",
       "address": "0066f990",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "D2Common::Drlg::TileSub",
       "calledFunctions": [
-        "DRLGOUTDOOR_ApplySubstitutionGroup",
-        "RANDOM_RandomNumberSelector",
-        "DRLGOUTDOOR_PlaceRandomBorderSubTiles"
+        "sApplySubstitutionGroup",
+        "RandomRandomNumberSelector",
+        "PlaceRandomBorderSubTiles"
       ],
       "usedTypes": [
         "D2DrlgFileStrc",
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "name": "InitializeDrlgFile",
+      "name": "InitDrlgFile",
       "address": "006704e0",
       "lines": [
         {
@@ -47,12 +47,12 @@
       ],
       "namespace": "D2Common::Drlg::TileSub",
       "calledFunctions": [
-        "InitializeDrlgFile",
+        "InitDrlgFile",
         "AllocDrlgFile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGGRID_InitGridFromTileData",
+        "InitGridFromTileData",
         "AlterAllGridFlags"
       ],
       "usedTypes": [
@@ -87,9 +87,9 @@
       "namespace": "D2Common::Drlg::TileSub",
       "calledFunctions": [
         "AddSecondaryBorder",
-        "TXT_LvlSub_GetLineFromSubType",
-        "InitializeDrlgFile",
-        "DRLGOUTDOOR_ApplySubstitutionGroup"
+        "LvlSubGetLineFromSubType",
+        "InitDrlgFile",
+        "sApplySubstitutionGroup"
       ],
       "usedTypes": [
         "D2LvlSubTxt",

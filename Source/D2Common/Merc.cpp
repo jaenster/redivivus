@@ -16,7 +16,7 @@
 namespace D2Common::Merc {
 
 // Returns the animation index for the weapon currently held by a mercenary unit by walking the global gaMercWeaponAnimMap table (14 entries) and matching nWeaponClass. Returns -1 if no match found.
-static int32_t MERC_GetWeaponAnimIndex(D2UnitStrc * pUnit) {
+static int32_t sGetWeaponAnimIndex(D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
     static D2MercWeaponAnimMapStrc gaMercWeaponAnimMap[14] = {
     {},
@@ -72,10 +72,10 @@ static int32_t MERC_GetWeaponAnimIndex(D2UnitStrc * pUnit) {
         /* .nAnimIndex = */ 0xd,
         /* .nWeaponClass = */ 0xd
     }
-}; D2_STATIC_GUARD(gaMercWeaponAnimMap, "D2Common::Merc::MERC_GetWeaponAnimIndex::gaMercWeaponAnimMap");
+}; D2_STATIC_GUARD(gaMercWeaponAnimMap, "D2Common::Merc::sGetWeaponAnimIndex::gaMercWeaponAnimMap");
 
     int nWeaponClass;
-    COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pUnit->pInventory, (uint32_t*)&nWeaponClass, -1, 1);
+    COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pUnit->pInventory, (uint32_t*)&nWeaponClass, -1, 1);
     int iMapIdx = 0;
     do {
       if (nWeaponClass == gaMercWeaponAnimMap[iMapIdx].nWeaponClass) {
@@ -140,7 +140,7 @@ static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(D2UnitStrc * pUni
     D2MonSeqMonsterTbls* pSeqTable = 0;
     if (eUnitType == UNIT_PLAYER) {
       pFixedSeqTable = apFixedSequenceTable[nSequenceId];
-      nWeaponClass = MERC_GetWeaponAnimIndex(pUnit);
+      nWeaponClass = sGetWeaponAnimIndex(pUnit);
       if (nWeaponClass == -1) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x533);
         exit(-1);
@@ -154,7 +154,7 @@ static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(D2UnitStrc * pUni
         nWeaponClass = UnitGetClass(pUnit);
       }
 
-      pMonStatsTxt = DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nWeaponClass);
+      pMonStatsTxt = DATATBLS::MonsterTbls::MonStatsGetLine(nWeaponClass);
       if (pMonStatsTxt) {
         pSeqTable = DATATBLS::MonsterTbls::GetMonsterSequenceTableByIndex(nSequenceId);
       }
@@ -165,7 +165,7 @@ static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(D2UnitStrc * pUni
 
 // 2022.01.09 - dzik
 // 1.14d mac: 0014b05a
-D2MonSeqTxt * __stdcall MERC_GetSequenceTxt(D2UnitStrc * pUnit) {
+D2MonSeqTxt * __stdcall GetSequenceTxt(D2UnitStrc * pUnit) {
     D2MonSeqMonsterTbls* pSeqTable = GetMonsterSequenceTable(pUnit);
     if (!pSeqTable) {
       return nullptr;
@@ -198,7 +198,7 @@ int32_t __stdcall GetCounter2(D2UnitStrc * pUnit) {
 
 // 2022.01.09 - dzik
 // 1.14d mac: 0014b1ba
-void __stdcall ANIM_GetSequenceFrameInfo(D2MonSeqTxt * pSeqData, int32_t nStartFrame, int32_t nEndFrame, uint32_t * pnMode, uint32_t * pnFrame, uint32_t * pnDirection, uint32_t * pnEvent) {
+void __stdcall AnimGetSequenceFrameInfo(D2MonSeqTxt * pSeqData, int32_t nStartFrame, int32_t nEndFrame, uint32_t * pnMode, uint32_t * pnFrame, uint32_t * pnDirection, uint32_t * pnEvent) {
     if (!pSeqData) {
       *pnMode = 0;
       *pnFrame = 0;
@@ -230,7 +230,7 @@ void __stdcall ANIM_GetSequenceFrameInfo(D2MonSeqTxt * pSeqData, int32_t nStartF
 
 // 2022.01.09 - dzik
 // 1.14d mac: 0014b258
-void __stdcall ANIM_GetEventFrame(D2MonSeqTxt * pSeqData, int32_t nFrameIdx, int32_t * pnEvent) {
+void __stdcall AnimGetEventFrame(D2MonSeqTxt * pSeqData, int32_t nFrameIdx, int32_t * pnEvent) {
     if (!pSeqData) {
       *pnEvent = 0;
       return;
@@ -239,17 +239,17 @@ void __stdcall ANIM_GetEventFrame(D2MonSeqTxt * pSeqData, int32_t nFrameIdx, int
     *pnEvent = pSeqData[nFrameIdx >> 8].event;
 }
 
-// Deterministically rolls a hireling's combat stats from a seed. Inputs: nSeed (per-merc rng seed), pMercStats (in/out; nMercClass 0-3 selects merc type: Rogue/DesertMerc/IronWolf/Barbarian), nDifficulty (0-2). Seeds a D2SeedStrc and runs five RANDOM_RandomNumberSelector rolls indexing the merc data tables (secondary/tertiary/quaternary/quinary) to populate attack rating, defense, damage/armor bonuses, state(s) (nStateA for class<3 else nStateB), and quinary ability/secondary (sets nAbilityActiveFlag for ability ids 9-11). Finally applies the per-difficulty modifier table. Returns 1 on success, 0 if seed/ptr null, difficulty>=3, or merc class>=4.
-uint32_t __fastcall MERC_GenerateStatsFromSeed(int32_t nSeed, D2MercRolledStatsStrc * pMercStats, uint8_t nDifficulty) {
+// Deterministically rolls a hireling's combat stats from a seed. Inputs: nSeed (per-merc rng seed), pMercStats (in/out; nMercClass 0-3 selects merc type: Rogue/DesertMerc/IronWolf/Barbarian), nDifficulty (0-2). Seeds a D2SeedStrc and runs five RandomRandomNumberSelector rolls indexing the merc data tables (secondary/tertiary/quaternary/quinary) to populate attack rating, defense, damage/armor bonuses, state(s) (nStateA for class<3 else nStateB), and quinary ability/secondary (sets nAbilityActiveFlag for ability ids 9-11). Finally applies the per-difficulty modifier table. Returns 1 on success, 0 if seed/ptr null, difficulty>=3, or merc class>=4.
+uint32_t __fastcall GenerateStatsFromSeed(int32_t nSeed, D2MercRolledStatsStrc * pMercStats, uint8_t nDifficulty) {
     // Static local variables (originally global data)
-    static int gnMercAttackRatingBase[4] = { 0x0, 0x2, 0x4, 0x0 }; D2_STATIC_GUARD(gnMercAttackRatingBase, "D2Common::Merc::MERC_GenerateStatsFromSeed::gnMercAttackRatingBase");
-    static uint32_t gnMercDamageVariance[5] = { 0x2, 0x2, 0x2, 0x0, 0x6 }; D2_STATIC_GUARD(gnMercDamageVariance, "D2Common::Merc::MERC_GenerateStatsFromSeed::gnMercDamageVariance");
-    static int gnMercTertiaryDamageBase[4] = { 0x0, 0x2, 0x4, 0x0 }; D2_STATIC_GUARD(gnMercTertiaryDamageBase, "D2Common::Merc::MERC_GenerateStatsFromSeed::gnMercTertiaryDamageBase");
-    static uint32_t gdwMercTertiaryDamageTable[5] = { 0x2, 0x2, 0x2, 0x0, 0x6 }; D2_STATIC_GUARD(gdwMercTertiaryDamageTable, "D2Common::Merc::MERC_GenerateStatsFromSeed::gdwMercTertiaryDamageTable");
-    static int gnMercQuaternaryBase[4] = { 0x0, 0x2, 0x4, 0x0 }; D2_STATIC_GUARD(gnMercQuaternaryBase, "D2Common::Merc::MERC_GenerateStatsFromSeed::gnMercQuaternaryBase");
-    static uint32_t gdwMercQuaternaryTable[5] = { 0x2, 0x2, 0x2, 0x0, 0xc }; D2_STATIC_GUARD(gdwMercQuaternaryTable, "D2Common::Merc::MERC_GenerateStatsFromSeed::gdwMercQuaternaryTable");
-    static int gnMercCountMax[4] = { 0x0, 0x3, 0x6, 0x0 }; D2_STATIC_GUARD(gnMercCountMax, "D2Common::Merc::MERC_GenerateStatsFromSeed::gnMercCountMax");
-    static uint32_t gdwMercQuinaryTable[4] = { 0x3, 0x3, 0x6, 0x0 }; D2_STATIC_GUARD(gdwMercQuinaryTable, "D2Common::Merc::MERC_GenerateStatsFromSeed::gdwMercQuinaryTable");
+    static int gnMercAttackRatingBase[4] = { 0x0, 0x2, 0x4, 0x0 }; D2_STATIC_GUARD(gnMercAttackRatingBase, "D2Common::Merc::GenerateStatsFromSeed::gnMercAttackRatingBase");
+    static uint32_t gnMercDamageVariance[5] = { 0x2, 0x2, 0x2, 0x0, 0x6 }; D2_STATIC_GUARD(gnMercDamageVariance, "D2Common::Merc::GenerateStatsFromSeed::gnMercDamageVariance");
+    static int gnMercTertiaryDamageBase[4] = { 0x0, 0x2, 0x4, 0x0 }; D2_STATIC_GUARD(gnMercTertiaryDamageBase, "D2Common::Merc::GenerateStatsFromSeed::gnMercTertiaryDamageBase");
+    static uint32_t gdwMercTertiaryDamageTable[5] = { 0x2, 0x2, 0x2, 0x0, 0x6 }; D2_STATIC_GUARD(gdwMercTertiaryDamageTable, "D2Common::Merc::GenerateStatsFromSeed::gdwMercTertiaryDamageTable");
+    static int gnMercQuaternaryBase[4] = { 0x0, 0x2, 0x4, 0x0 }; D2_STATIC_GUARD(gnMercQuaternaryBase, "D2Common::Merc::GenerateStatsFromSeed::gnMercQuaternaryBase");
+    static uint32_t gdwMercQuaternaryTable[5] = { 0x2, 0x2, 0x2, 0x0, 0xc }; D2_STATIC_GUARD(gdwMercQuaternaryTable, "D2Common::Merc::GenerateStatsFromSeed::gdwMercQuaternaryTable");
+    static int gnMercCountMax[4] = { 0x0, 0x3, 0x6, 0x0 }; D2_STATIC_GUARD(gnMercCountMax, "D2Common::Merc::GenerateStatsFromSeed::gnMercCountMax");
+    static uint32_t gdwMercQuinaryTable[4] = { 0x3, 0x3, 0x6, 0x0 }; D2_STATIC_GUARD(gdwMercQuinaryTable, "D2Common::Merc::GenerateStatsFromSeed::gdwMercQuinaryTable");
     static D2MercBaseStrc gaMercBaseStats[4] = {
     {
         /* .nBaseAttackRating = */ 0x96,
@@ -264,7 +264,7 @@ uint32_t __fastcall MERC_GenerateStatsFromSeed(int32_t nSeed, D2MercRolledStatsS
         /* .nBaseDefense = */ 0xf
     },
     {}
-}; D2_STATIC_GUARD(gaMercBaseStats, "D2Common::Merc::MERC_GenerateStatsFromSeed::gaMercBaseStats");
+}; D2_STATIC_GUARD(gaMercBaseStats, "D2Common::Merc::GenerateStatsFromSeed::gaMercBaseStats");
     static D2MercSecondaryStrc gaMercSecondaryTable[6] = {
     {
         /* .nDamage = */ 0x0,
@@ -302,7 +302,7 @@ uint32_t __fastcall MERC_GenerateStatsFromSeed(int32_t nSeed, D2MercRolledStatsS
         /* .nDefenseBonus = */ 0xaa,
         /* .nArmorBonus = */ 0x3
     }
-}; D2_STATIC_GUARD(gaMercSecondaryTable, "D2Common::Merc::MERC_GenerateStatsFromSeed::gaMercSecondaryTable");
+}; D2_STATIC_GUARD(gaMercSecondaryTable, "D2Common::Merc::GenerateStatsFromSeed::gaMercSecondaryTable");
     static D2MercTertiaryStrc gaMercTertiaryTable[6] = {
     {
         /* .nArmor = */ 0x0,
@@ -340,7 +340,7 @@ uint32_t __fastcall MERC_GenerateStatsFromSeed(int32_t nSeed, D2MercRolledStatsS
         /* .nDefenseBonus = */ 0x7d,
         /* .nArmorBonus = */ 0x2
     }
-}; D2_STATIC_GUARD(gaMercTertiaryTable, "D2Common::Merc::MERC_GenerateStatsFromSeed::gaMercTertiaryTable");
+}; D2_STATIC_GUARD(gaMercTertiaryTable, "D2Common::Merc::GenerateStatsFromSeed::gaMercTertiaryTable");
     static D2MercQuaternaryStrc gaMercQuaternaryTable[6] = {
     {
         /* .nState = */ 0x0,
@@ -390,7 +390,7 @@ uint32_t __fastcall MERC_GenerateStatsFromSeed(int32_t nSeed, D2MercRolledStatsS
         /* .nHealthBonus = */ 0x0,
         /* .nDefenseBonus = */ 0x0
     }
-}; D2_STATIC_GUARD(gaMercQuaternaryTable, "D2Common::Merc::MERC_GenerateStatsFromSeed::gaMercQuaternaryTable");
+}; D2_STATIC_GUARD(gaMercQuaternaryTable, "D2Common::Merc::GenerateStatsFromSeed::gaMercQuaternaryTable");
     static D2MercQuinaryStrc gaMercQuinaryTable[12] = {
     {},
     {
@@ -470,7 +470,7 @@ uint32_t __fastcall MERC_GenerateStatsFromSeed(int32_t nSeed, D2MercRolledStatsS
         /* .nSecondary = */ 0x3,
         0xd34
     }
-}; D2_STATIC_GUARD(gaMercQuinaryTable, "D2Common::Merc::MERC_GenerateStatsFromSeed::gaMercQuinaryTable");
+}; D2_STATIC_GUARD(gaMercQuinaryTable, "D2Common::Merc::GenerateStatsFromSeed::gaMercQuinaryTable");
     static D2MercDifficultyStrc gaMercDifficultyTable[3] = {
     {
         /* .nExpModifier = */ 0x0,
@@ -499,7 +499,7 @@ uint32_t __fastcall MERC_GenerateStatsFromSeed(int32_t nSeed, D2MercRolledStatsS
         /* .nLifeModifier = */ 0x5,
         /* .nDamageFinalMult = */ 0x3
     }
-}; D2_STATIC_GUARD(gaMercDifficultyTable, "D2Common::Merc::MERC_GenerateStatsFromSeed::gaMercDifficultyTable");
+}; D2_STATIC_GUARD(gaMercDifficultyTable, "D2Common::Merc::GenerateStatsFromSeed::gaMercDifficultyTable");
 
     int nTableIdx;
     uint32_t nRandResult2;
@@ -518,23 +518,23 @@ uint32_t __fastcall MERC_GenerateStatsFromSeed(int32_t nSeed, D2MercRolledStatsS
     if (nMercClass <= 3) {
       uint32_t nRandResult;
       pMercStats->wFlags = 0;
-      Seed::SEED_InitDefault(&rollSeed);
-      Seed::InitSeed_Param_666(&rollSeed, nSeed);
+      Seed::InitDefault(&rollSeed);
+      Seed::InitSeedParam666(&rollSeed, nSeed);
       pMercStats->nAttackRating = gaMercBaseStats[nMercClass].nBaseAttackRating;
       pMercStats->nDefense = gaMercBaseStats[nMercClass].nBaseDefense;
-      nRandResult = Seed::RANDOM_RandomNumberSelector(&rollSeed, gnMercDamageVariance[nMercClass]);
+      nRandResult = Seed::RandomRandomNumberSelector(&rollSeed, gnMercDamageVariance[nMercClass]);
       nTableIdx = nRandResult + gnMercAttackRatingBase[nMercClass];
       pMercStats->nSecDamage = gaMercSecondaryTable[nTableIdx].nDamage;
       pMercStats->nSecArmor = gaMercSecondaryTable[nTableIdx].nArmor;
       pMercStats->nDefense += gaMercSecondaryTable[nTableIdx].nArmorBonus;
       pMercStats->nAttackRating += gaMercSecondaryTable[nTableIdx].nDefenseBonus;
-      nRandResult2 = Seed::RANDOM_RandomNumberSelector(&rollSeed, gdwMercTertiaryDamageTable[nMercClass]);
+      nRandResult2 = Seed::RandomRandomNumberSelector(&rollSeed, gdwMercTertiaryDamageTable[nMercClass]);
       nTableIdx = nRandResult2 + gnMercTertiaryDamageBase[nMercClass];
       pMercStats->nTerArmor = gaMercTertiaryTable[nTableIdx].nArmor;
       pMercStats->nTerDefense = gaMercTertiaryTable[nTableIdx].nDefense;
       pMercStats->nDefense += gaMercTertiaryTable[nTableIdx].nArmorBonus;
       pMercStats->nAttackRating += gaMercTertiaryTable[nTableIdx].nDefenseBonus;
-      nRandResult2 = Seed::RANDOM_RandomNumberSelector(&rollSeed, gdwMercQuaternaryTable[nMercClass]);
+      nRandResult2 = Seed::RandomRandomNumberSelector(&rollSeed, gdwMercQuaternaryTable[nMercClass]);
       nTableIdx = nRandResult2 + gnMercQuaternaryBase[nMercClass];
       if ((int)nMercClass < 3) {
         pMercStats->nStateA = gaMercQuaternaryTable[nTableIdx].nState;
@@ -552,7 +552,7 @@ uint32_t __fastcall MERC_GenerateStatsFromSeed(int32_t nSeed, D2MercRolledStatsS
 
       pMercStats->nDefense += gaMercQuaternaryTable[nTableIdx].nDefenseBonus;
       pMercStats->nAttackRating += gaMercQuaternaryTable[nTableIdx].nHealthBonus;
-      nRandResult2 = Seed::RANDOM_RandomNumberSelector(&rollSeed, gdwMercQuinaryTable[nMercClass]);
+      nRandResult2 = Seed::RandomRandomNumberSelector(&rollSeed, gdwMercQuinaryTable[nMercClass]);
       nTableIdx = nRandResult2 + gnMercCountMax[nMercClass];
       int nAbility = gaMercQuinaryTable[nTableIdx].nAbility;
       pMercStats->nQuinAbility = nAbility;
@@ -636,7 +636,7 @@ int32_t __stdcall GetBaseExperience(int32_t nLevel, int32_t nExpPerLevel) {
 // 2022.01.09 - dzik
 // 1.14d mac: 0017beb6
 uint32_t __stdcall GetReviveCost(D2UnitStrc * pUnit) {
-    int nLevel = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    int nLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     uint32_t nCost = nLevel * nLevel / 2 * 0xf;
     if (nCost <= 50000) {
       return nCost;
@@ -652,8 +652,8 @@ BOOL __fastcall RollMercStats(int32_t nVersion, D2UnitStrc * pUnit, int32_t nMer
     D2HirelingTxt* pHirelingList[16];
     D2SeedStrc tSeed;
 
-    Seed::SEED_InitDefault(&tSeed);
-    Seed::InitSeed_Param_666(&tSeed, nMercSeed);
+    Seed::InitDefault(&tSeed);
+    Seed::InitSeedParam666(&tSeed, nMercSeed);
 
     int32_t nEntries = 0;
     pHirelingList[0] = nullptr;
@@ -666,10 +666,10 @@ BOOL __fastcall RollMercStats(int32_t nVersion, D2UnitStrc * pUnit, int32_t nMer
       return 0;
     }
 
-    D2HirelingTxt* pHirelingTxt = pHirelingList[Seed::RANDOM_RandomNumberSelector(&tSeed, nEntries)];
+    D2HirelingTxt* pHirelingTxt = pHirelingList[Seed::RandomRandomNumberSelector(&tSeed, nEntries)];
     pHireData->nId = pHirelingTxt->id;
 
-    int32_t nBaseLevel = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0) - 5;
+    int32_t nBaseLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0) - 5;
     int32_t nLevel = nBaseLevel + D2_SeedRoll(&tSeed) % 5;
     if (nLevel < 2) {
       nLevel = 2;

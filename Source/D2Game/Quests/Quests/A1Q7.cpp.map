@@ -19,7 +19,7 @@
         "QUEST_GetQuestRecordState",
         "GetPlayerData",
         "GetQuestState",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "AddGossipMessageOnMonster"
       ],
       "usedTypes": [

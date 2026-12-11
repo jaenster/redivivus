@@ -19,7 +19,7 @@
         "GetPlayerUnit_UI",
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "UNITMODE_SetAnimMode",
         "NET_D2GS_CLIENT_Send_CMD"
       ],

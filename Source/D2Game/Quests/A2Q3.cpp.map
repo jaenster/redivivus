@@ -313,7 +313,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "DRLGENV_TaintedSunBegin",
+        "DrlgEnvTaintedSunBegin",
         "Q11_BeginTaintedSun",
         "QUEST_SetStateAndBroadcast",
         "QUEST_SetStateFlag",
@@ -342,7 +342,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "DRLGENV_TaintedSunEnd",
+        "DrlgEnvTaintedSunEnd",
         "Q11_EndTaintedSun",
         "IteratePlayerOrMonsterUnits"
       ],
@@ -543,9 +543,9 @@
       "calledFunctions": [
         "Q11_CheckViperAmuletRoomComplete",
         "GetPlayerData",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetQuestDataByQuestNoInternal",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetQuestState",
         "SetQuestState"
       ],
@@ -697,10 +697,10 @@
         "GetQuestState",
         "HasQuestItem",
         "SetupUpdateEvent_AttachEventSound",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "ChangeAnimMode",
-        "DRLGENV_TaintedSunEnd",
+        "DrlgEnvTaintedSunEnd",
         "IteratePlayerOrMonsterUnits",
         "QUEST_DebugPrint",
         "QUEST_SetStateFlag",
@@ -709,7 +709,7 @@
         "UnsetQuestState",
         "QUEST_SetQuestRecordState",
         "ITEM_RewardItemToDrop",
-        "ITEM_EditItemData_eItemFlag",
+        "EditItemDataItemFlag",
         "RollChestDrops",
         "GetQuestControlSeed",
         "SpawnDrop",
@@ -771,7 +771,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
-        "DRLGENV_TaintedSunBegin",
+        "DrlgEnvTaintedSunBegin",
         "Q11_InitTaintedSunForAct",
         "GetQuestDataByQuestNoInternal"
       ],

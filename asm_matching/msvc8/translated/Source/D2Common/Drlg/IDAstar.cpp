@@ -138,7 +138,7 @@ static int gnDrlgMemoryMax[48] = {
 namespace D2Common { namespace Drlg { namespace Path {
 
 // Computes a simple distance heuristic between two packed coordinates: min(dx,dy) + max(dx,dy)*2. This is equivalent to a simple diagonal distance estimation.
-int32_t __stdcall DRLGPATH_GetSimpleDistancePacked(uint32_t nPackedPosA, uint32_t nPackedPosB) {
+int32_t __stdcall GetSimpleDistancePacked(uint32_t nPackedPosA, uint32_t nPackedPosB) {
     int nDX = (uint16_t)nPackedPosB - (uint16_t)nPackedPosA;
     if (nDX < 0) {
       nDX = -nDX;
@@ -168,12 +168,12 @@ static inline D2DrlgRoomAStarNodeStrc * DRLGPATH_AllocAStarNodeInline(D2DrlgASta
     return pNode;
 }
 
-static uint8_t * __stdcall DRLGPATH_GetDirectionDeltaTable(int32_t nDirFrom, int32_t nDirTo) {
+static uint8_t * __stdcall sGetDirectionDeltaTable(int32_t nDirFrom, int32_t nDirTo) {
     return (uint8_t*)(gnDrlgLevelSeed + (nDirTo - nDirFrom & 7U) * 8);
 }
 
 // Checks if a packed coordinate (X|Y) is within the bounding rectangle of the path search area. Returns 1 if inside bounds, 0 otherwise.
-uint32_t __fastcall DRLGPATH_IsPositionInBounds(D2DrlgAStarContextStrc * pThis, int, uint32_t nPackedPos) {
+uint32_t __fastcall IsPositionInBounds(D2DrlgAStarContextStrc * pThis, int, uint32_t nPackedPos) {
     if ((uint16_t)nPackedPos >= pThis->nMinX && (uint16_t)nPackedPos <= pThis->nMaxX) {
       uint16_t wPosY;
       wPosY = (uint16_t)(nPackedPos >> 0x10);
@@ -186,7 +186,7 @@ uint32_t __fastcall DRLGPATH_IsPositionInBounds(D2DrlgAStarContextStrc * pThis, 
 }
 
 // Advances a path node's direction by stepping through its direction delta table. Optionally applies a random perturbation from the seed. Used during A* node expansion.
-static void DRLGPATH_AdvanceNodeDirection(D2DrlgRoomAStarNodeStrc * pNode, D2DrlgAStarContextStrc * pAStarCtx) {
+static void sAdvanceNodeDirection(D2DrlgRoomAStarNodeStrc * pNode, D2DrlgAStarContextStrc * pAStarCtx) {
     uint32_t lSeedNext;
     if (pAStarCtx->bRandomizeDirection) {
       D2SeedStrc* pDVar1;
@@ -201,10 +201,10 @@ static void DRLGPATH_AdvanceNodeDirection(D2DrlgRoomAStarNodeStrc * pNode, D2Drl
 
 // Advances through a chain of path nodes, incrementing their visit count and updating their direction. When a node reaches visit count 5, moves to its parent. Returns the current node or 0 when the root is reached.
 // 1.14d mac: 0017ef68
-static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AdvancePathNodeChain(D2DrlgAStarContextStrc * pAStarCtx, D2DrlgRoomAStarNodeStrc * pNode) {
+static D2DrlgRoomAStarNodeStrc * __stdcall sAdvancePathNodeChain(D2DrlgAStarContextStrc * pAStarCtx, D2DrlgRoomAStarNodeStrc * pNode) {
     if (pNode->nFlags < 4) {
       pNode->pSeedPtr++;
-      DRLGPATH_AdvanceNodeDirection(pNode, pAStarCtx);
+      sAdvanceNodeDirection(pNode, pAStarCtx);
     }
 
     pNode->nFlags++;
@@ -233,8 +233,8 @@ static D2_FORCEINLINE int DRLGPATH_IsOutsideSearchArea(const D2DrlgAStarContextS
     return tCoord.nX < pAStarCtx->nMinX || tCoord.nX > pAStarCtx->nMaxX || tCoord.nY < pAStarCtx->nMinY || tCoord.nY > pAStarCtx->nMaxY;
 }
 
-// A*/IDA* pathfinding expansion step over the DRLG room path grid. Walks the open chain from the current node toward the target coords; for each node it tests the 8 directional neighbors, skips out-of-bounds and collision-blocked cells (Collision::CheckCollision_BlockPlayer_Type with the unit width and collision pattern), computes G (2 straight / 3 diagonal), Manhattan-style H and F costs, and links/allocates child nodes (capacity 0x384) from the path memory pool, deriving each child's facing direction (DRLGPATH_GetPathDirectionPacked with optional seeded RNG). Returns a pointer to the reached/best node's nFCost field, or NULL if no path (target unreached, cost over nMaxCost, pool exhausted, or >10000 iterations). Uses ppPathMemory (EDI) as both the node arena and the path-state header.
-static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AStarExpandNode(int32_t nMaxCost, D2PathTypeArg * pPathTypeArg, D2DrlgAStarContextStrc * pAStarCtx) {
+// A*/IDA* pathfinding expansion step over the DRLG room path grid. Walks the open chain from the current node toward the target coords; for each node it tests the 8 directional neighbors, skips out-of-bounds and collision-blocked cells (Collision::CheckCollisionBlockPlayerType with the unit width and collision pattern), computes G (2 straight / 3 diagonal), Manhattan-style H and F costs, and links/allocates child nodes (capacity 0x384) from the path memory pool, deriving each child's facing direction (GetPathDirectionPacked with optional seeded RNG). Returns a pointer to the reached/best node's nFCost field, or NULL if no path (target unreached, cost over nMaxCost, pool exhausted, or >10000 iterations). Uses ppPathMemory (EDI) as both the node arena and the path-state header.
+static D2DrlgRoomAStarNodeStrc * __stdcall sAStarExpandNode(int32_t nMaxCost, D2PathTypeArg * pPathTypeArg, D2DrlgAStarContextStrc * pAStarCtx) {
     D2DrlgRoomAStarNodeStrc* pCurNode = pAStarCtx->pOpenListHead;
     int nIterCount;
     const D2PathPointStrc tTarget = pPathTypeArg->tTargetCoord;
@@ -252,7 +252,7 @@ static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AStarExpandNode(int32_t nMax
       tNeighbor.nX = pCurNode->tCoord.nX + gnDrlgMemoryMax[pCurNode->nDirection * 2 + 0x20];
       tNeighbor.nY = pCurNode->tCoord.nY + gnDrlgMemoryMax[pCurNode->nDirection * 2 + 0x21];
       int32_t* pCellCost = &pAStarCtx->aGridCells[tNeighbor.nX + pAStarCtx->nGridOffsetX + pAStarCtx->nGridStride * (tNeighbor.nY + pAStarCtx->nGridOffsetY)];
-      if (!*pCellCost && Collision::CheckCollision_BlockPlayer_Type(pPathTypeArg->pRoom, tNeighbor.nX, tNeighbor.nY, pPathTypeArg->nCollisionPattern, pPathTypeArg->nCollisionMask)) {
+      if (!*pCellCost && Collision::CheckCollisionBlockPlayerType(pPathTypeArg->pRoom, tNeighbor.nX, tNeighbor.nY, pPathTypeArg->nCollisionPattern, pPathTypeArg->nCollisionMask)) {
         *pCellCost = 1;
       } else {
         const short nStepCost = (pCurNode->tCoord.nX == tNeighbor.nX || pCurNode->tCoord.nY == tNeighbor.nY) ? 2 : 3;
@@ -287,7 +287,7 @@ static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AStarExpandNode(int32_t nMax
             pCurNode->nGCost = nGCost;
             pCurNode->nFCost = nFCost;
             pCurNode->nFlags = 0;
-            const int nDirection = DRLGPATH_GetPathDirectionPacked(tNeighbor, tTarget);
+            const int nDirection = GetPathDirectionPacked(tNeighbor, tTarget);
             pCurNode->pSeedPtr = &gnDrlgLevelSeed[((nDirection - pCurNode->pParent->nDirection) & 7) * 8];
             if (pAStarCtx->bRandomizeDirection) {
               const uint32_t nRand = D2_SeedRoll(pAStarCtx->pSeed);
@@ -305,7 +305,7 @@ static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AStarExpandNode(int32_t nMax
         }
       }
 
-      pCurNode = DRLGPATH_AdvancePathNodeChain(pAStarCtx, pCurNode);
+      pCurNode = sAdvancePathNodeChain(pAStarCtx, pCurNode);
       if (!pCurNode) {
         return nullptr;
       }
@@ -315,7 +315,7 @@ static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AStarExpandNode(int32_t nMax
 }
 
 // Extracts a path from an A* search result by walking parent pointers from the destination node back to the source. Stores the packed coordinates as waypoints (up to 77). Returns the number of waypoints.
-static int32_t DRLGPATH_ExtractPathFromResult(D2PathTypeArg * nPathCtx, D2DrlgRoomAStarNodeStrc * nCurNode) {
+static int32_t sExtractPathFromResult(D2PathTypeArg * nPathCtx, D2DrlgRoomAStarNodeStrc * nCurNode) {
     D2PathPointStrc* pPathPoints = nPathCtx->pDynamicPath->PathPoints;
     D2PathPointStrc aPathPoints[78];
     int nPointCount = 0;
@@ -345,7 +345,7 @@ static int32_t DRLGPATH_ExtractPathFromResult(D2PathTypeArg * nPathCtx, D2DrlgRo
 }
 
 // Top-level A* pathfinding function for PathTypeFunc_00. Initializes the search grid, computes initial heuristic, then iteratively expands the search with increasing cost limits. Extracts and returns the found path length (0 if no path found).
-int32_t __fastcall DRLGPATH_FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, int, D2PathTypeArg * pPathTypeArg) {
+int32_t __fastcall FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, int, D2PathTypeArg * pPathTypeArg) {
     if (pRoomCoords->dwXSize * pRoomCoords->dwYSize > 50000) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x171);
       exit(-1);
@@ -389,7 +389,7 @@ int32_t __fastcall DRLGPATH_FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, in
     sStartNode.nFCost = sStartNode.nHCost;
     sStartNode.tCoord = nStartCoord;
     sStartNode.nFlags = -3;
-    sStartNode.nDirection = DRLGPATH_GetPathDirectionPacked(nStartCoord, nTargetCoord) & 7;
+    sStartNode.nDirection = GetPathDirectionPacked(nStartCoord, nTargetCoord) & 7;
     sStartNode.pNext = 0;
     sStartNode.pParent = 0;
     memset(&sAStarCtx.aNodes[0], 0, sizeof(sAStarCtx.aNodes[0]));
@@ -412,7 +412,7 @@ int32_t __fastcall DRLGPATH_FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, in
     D2DrlgRoomAStarNodeStrc* pFoundNode;
     do {
       *sAStarCtx.pOpenListHead = sStartNode;
-      pFoundNode = DRLGPATH_AStarExpandNode(nCostLimit, pPathTypeArg, &sAStarCtx);
+      pFoundNode = sAStarExpandNode(nCostLimit, pPathTypeArg, &sAStarCtx);
       nCostLimit += 5;
       if (!pFoundNode && sAStarCtx.nNodeCount == 900) {
         break;
@@ -426,7 +426,7 @@ int32_t __fastcall DRLGPATH_FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, in
 
     int nPathPoints = 0;
     if (pFoundNode) {
-      nPathPoints = DRLGPATH_ExtractPathFromResult(pPathTypeArg, pFoundNode);
+      nPathPoints = sExtractPathFromResult(pPathTypeArg, pFoundNode);
       if (nPathPoints >= 0x4e) {
         nPathPoints = 0;
       }
@@ -441,6 +441,6 @@ int32_t __fastcall DRLGPATH_FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, in
 namespace D2Common { namespace Drlg { namespace Path {
 
 static void * keep_0067a590 = (0 ? (DRLGPATH_AllocAStarNodeInline(*(D2DrlgAStarContextStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0067a5d0 = (0 ? (DRLGPATH_GetDirectionDeltaTable(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0067a5d0 = (0 ? (sGetDirectionDeltaTable(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Common::Drlg::Path

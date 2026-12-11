@@ -451,11 +451,11 @@ void __fastcall ROOM_GetAmbientLightColor(D2RoomStrc * pRoom, uint32_t * pIntens
       }
     }
 
-    D2Common::DUNGEON::Dungeon::GetRGB_IntensityFromRoom(pRoom, (char*)&nLevelIntensity, &nRed, &nGreen, &nBlue);
+    D2Common::DUNGEON::Dungeon::GetRGBIntensityFromRoom(pRoom, (char*)&nLevelIntensity, &nRed, &nGreen, &nBlue);
     nIntensity = nLevelIntensity;
     if (nRed == '\0' && nGreen == '\0' && nBlue == '\0') {
-      D2Common::Environment::DRLGENV_GetLightColorFromAct(GAME::Game::sgpDrlgAct, (uint8_t*)&nRed, (uint8_t*)&nGreen, (uint8_t*)&nBlue);
-      nIntensity = D2Common::Environment::DRLGENV_GetIntensityFromAct(GAME::Game::sgpDrlgAct);
+      D2Common::Environment::DrlgEnvGetLightColorFromAct(GAME::Game::sgpDrlgAct, (uint8_t*)&nRed, (uint8_t*)&nGreen, (uint8_t*)&nBlue);
+      nIntensity = D2Common::Environment::DrlgEnvGetIntensityFromAct(GAME::Game::sgpDrlgAct);
     }
 
     store_color:
@@ -469,14 +469,14 @@ void __fastcall ROOM_GetAmbientLightColor(D2RoomStrc * pRoom, uint32_t * pIntens
 void __stdcall LIGHTMAP_InitFromPlayerAndRooms(uint32_t bForceBlack) {
     D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnit_UI();
     D2RoomStrc* pRoom;
-    if (!pPlayerUnit || !(pRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit)) || bForceBlack) {
+    if (!pPlayerUnit || !(pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit)) || bForceBlack) {
       LIGHTMAP_FillGridRect(0, 0, 0x2f, 0, 0x2f);
       return;
     }
 
     D2RoomStrc** ppRoomList;
     int nNumRooms;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppRoomList, &nNumRooms);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRoomList, &nNumRooms);
     char nRed = 0;
     char nGreen = 0;
     char nBlue = 0;
@@ -491,7 +491,7 @@ void __stdcall LIGHTMAP_InitFromPlayerAndRooms(uint32_t bForceBlack) {
       ROOM_GetAmbientLightColor(ppRoomList[i], &nIntensity, &nRed, &nGreen, &nBlue, 1);
       uint32_t nColorARGB = nIntensity | ((uint8_t)nRed << 8) | ((uint8_t)nGreen << 0x10) | ((uint8_t)nBlue << 0x18);
       D2DrlgRoomCoordsStrc roomCoords;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(ppRoomList[i], &roomCoords);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(ppRoomList[i], &roomCoords);
       int nXStart = roomCoords.dwXStart - gnLightmapWorldRefreshFlag;
       int nXEnd = nXStart + roomCoords.dwXSize;
       if (nXStart > 0x30 || nXEnd < 0) {
@@ -525,7 +525,7 @@ void __stdcall LIGHTMAP_InitFromPlayerAndRooms(uint32_t bForceBlack) {
 void __stdcall LIGHTMAP_ClearToBlack() {
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     if (pUnit) {
-      D2Common::Units::UNITS_GetRoom(pUnit);
+      D2Common::Units::UnitGetRoom(pUnit);
     }
 
     LIGHTMAP_FillGridRect(0, 0, 0x2f, 0, 0x2f);
@@ -853,7 +853,7 @@ static void LIGHTMAP_ApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x414);
       exit(-1);
@@ -863,7 +863,7 @@ static void LIGHTMAP_ApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
     int nBaseY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) - 0x20;
     for (int nY = 0; nY < 0x40; nY++) {
       for (int nX = 0; nX < 0x40; nX++) {
-        gaLightmapInterpBuffer[nY * 0x40 + nX] = D2Common::Collision::CheckCollision_BlockPlayerMissile(pRoom, nX + nBaseX, nY + nBaseY, COLLIDE_BLANK | COLLIDE_BLOCK_MISSILE) ? 0x10 : 0;
+        gaLightmapInterpBuffer[nY * 0x40 + nX] = D2Common::Collision::CheckCollisionBlockPlayerMissile(pRoom, nX + nBaseX, nY + nBaseY, COLLIDE_BLANK | COLLIDE_BLOCK_MISSILE) ? 0x10 : 0;
       }
     }
 
@@ -1045,18 +1045,18 @@ void __stdcall LIGHTMAP_BuildCollisionFlags() {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
     for (int nCellY = 0; nCellY < 0x30; nCellY++) {
       for (int nCellX = 0; nCellX < 0x30; nCellX++) {
-        pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, gnLightmapWorldRefreshFlag + nCellX, gnLightmapBufferState + nCellY);
+        pRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, gnLightmapWorldRefreshFlag + nCellX, gnLightmapBufferState + nCellY);
         if (!pRoom) {
-          pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+          pRoom = D2Common::Units::UnitGetRoom(pUnit);
         }
-        if (D2Common::Collision::CheckCollision_BlockPlayerMissile(pRoom, gnLightmapWorldRefreshFlag + nCellX, gnLightmapBufferState + nCellY, COLLIDE_BLANK | COLLIDE_BLOCK_MISSILE)) {
+        if (D2Common::Collision::CheckCollisionBlockPlayerMissile(pRoom, gnLightmapWorldRefreshFlag + nCellX, gnLightmapBufferState + nCellY, COLLIDE_BLANK | COLLIDE_BLOCK_MISSILE)) {
           gaLightMapCells[nCellY * 0x30 + nCellX].nCollisionGrid = 1;
         }
       }
@@ -1176,7 +1176,7 @@ void __stdcall LIGHTMAP_FreeAll() {
     gpLightMap = 0;
 }
 
-// Client-side light-map activation callback. Iterates the gpLightMap linked list looking for dynamic (nLightType==2) entries. For each, resolves the owning unit (client- or server-side lookup via bUnknown flag) and checks whether the light radius edge (±nRadiusX>>3 cells in X and Y) touches pRoom via DRLGROOM_FindBetterNearbyRoom. If the light bleeds into pRoom, marks bPixelMapReady=0 so the renderer will rebuild the pixel map for that room on the next frame.
+// Client-side light-map activation callback. Iterates the gpLightMap linked list looking for dynamic (nLightType==2) entries. For each, resolves the owning unit (client- or server-side lookup via bUnknown flag) and checks whether the light radius edge (±nRadiusX>>3 cells in X and Y) touches pRoom via DungeonFindRoomGame. If the light bleeds into pRoom, marks bPixelMapReady=0 so the renderer will rebuild the pixel map for that room on the next frame.
 // 1.14d mac: 00061073
 void __fastcall ACTCALLBACKFN(D2RoomStrc * pRoom) {
     for (D2LightMapStrc* pLightMap = gpLightMap; pLightMap; pLightMap = pLightMap->pPrev) {
@@ -1191,18 +1191,18 @@ void __fastcall ACTCALLBACKFN(D2RoomStrc * pRoom) {
           exit(-1);
         }
 
-        D2RoomStrc* pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+        D2RoomStrc* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
         if (pUnitRoom != pRoom) {
           uint32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
           uint32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
           int nRadiusCells = pLightMap->nRadiusX >> 3;
-          if (D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pUnitRoom, nUnitX + nRadiusCells, nUnitY) == pRoom) {
+          if (D2Common::Collision::DungeonFindRoomGame(pUnitRoom, nUnitX + nRadiusCells, nUnitY) == pRoom) {
             pLightMap->bPixelMapReady = 0;
-          } else if (D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pUnitRoom, nUnitX - nRadiusCells, nUnitY) == pRoom) {
+          } else if (D2Common::Collision::DungeonFindRoomGame(pUnitRoom, nUnitX - nRadiusCells, nUnitY) == pRoom) {
             pLightMap->bPixelMapReady = 0;
-          } else if (D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pUnitRoom, nUnitX, nUnitY + nRadiusCells) == pRoom) {
+          } else if (D2Common::Collision::DungeonFindRoomGame(pUnitRoom, nUnitX, nUnitY + nRadiusCells) == pRoom) {
             pLightMap->bPixelMapReady = 0;
-          } else if (D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pUnitRoom, nUnitX, nUnitY - nRadiusCells) == pRoom) {
+          } else if (D2Common::Collision::DungeonFindRoomGame(pUnitRoom, nUnitX, nUnitY - nRadiusCells) == pRoom) {
             pLightMap->bPixelMapReady = 0;
           }
         }

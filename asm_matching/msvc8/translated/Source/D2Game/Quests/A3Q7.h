@@ -50,7 +50,7 @@ bool __fastcall Q24_ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nT
 BOOL __fastcall Q24_GetDarkWandererSpawnCoords(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CoordStrc * pCoords);
 // Object init function that works on the A3Q7 data of quest slot
 // QUESTINT_UnknownDuplicate1. If bQuestCompleted (+1) is set, it stores (nX+7, nY) in
-// tDarkWandererCoords (+4), picks a room with DRLGROOM_FindBetterNearbyRoom and spawns monster
+// tDarkWandererCoords (+4), picks a room with DungeonFindRoomGame and spawns monster
 // class 0x170 there with SpawnMonsterAtRoomPos. If the spawn succeeds it clears bQuestCompleted.
 // It always sets bHasSpawnCoords (+0) so that Q24_GetDarkWandererSpawnCoords can answer.
 void __fastcall Objects_InitFn43_DarkWanderer(struct D2ObjectInitFnArg * pInitArg);

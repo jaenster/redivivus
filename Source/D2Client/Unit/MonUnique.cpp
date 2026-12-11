@@ -149,7 +149,7 @@ void __fastcall MONSTER_SetUniqueMonsterFlag0x100(D2UnitStrc * pUnit, int32_t bA
     pMonData.pUnitDataMonster->eMonsterType &= 0xfeff;
 }
 
-// Generates and assigns the display name of a unique/champion/super-unique monster. When bApply is set: for hardcoded super-uniques (monster type bit 2) uses the superuniques.txt Name string; for champions builds 'modifier title + base monster name' from the champion-title table (nModifier selects which title); otherwise reseeds the unit RNG and either returns a hardcoded localized name for special monster classIds (big switch on nClassId, e.g. Diablo/Baal bosses), or composes a random prefix/suffix (and ~50% appellation) via MONSTER_GetRandomUniquePrefix/Suffix/Appelation. Final name set via SetSuperUniqueName. No-op when bApply is 0.
+// Generates and assigns the display name of a unique/champion/super-unique monster. When bApply is set: for hardcoded super-uniques (monster type bit 2) uses the superuniques.txt Name string; for champions builds 'modifier title + base monster name' from the champion-title table (nModifier selects which title); otherwise reseeds the unit RNG and either returns a hardcoded localized name for special monster classIds (big switch on nClassId, e.g. Diablo/Baal bosses), or composes a random prefix/suffix (and ~50% appellation) via GetRandomUniquePrefix2/Suffix/Appelation. Final name set via SetSuperUniqueName. No-op when bApply is 0.
 void __fastcall DefineSuperMonster(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
     // Static local variables (originally global data)
     static uint32_t gaChampionModifierTitles[10] = {
@@ -181,7 +181,7 @@ void __fastcall DefineSuperMonster(D2UnitStrc * pUnit, int32_t eModifier, int32_
     const uint16_t nNameSeed = MONUNIQUE_GetNameSeedInline(pUnit);
     D2UnitDataMonsterStrc* pMonData = pUnit && D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
     if (pMonData && (pMonData->eMonsterType & 2)) {
-      D2SuperUniquesTxt* pSuperUniqueTxt = D2Common::DATATBLS::MonsterTbls::TXT_SuperUniques_GetLine(MONUNIQUE_GetBossIdInline(pUnit));
+      D2SuperUniquesTxt* pSuperUniqueTxt = D2Common::DATATBLS::MonsterTbls::SuperUniquesGetLine(MONUNIQUE_GetBossIdInline(pUnit));
       if (!pSuperUniqueTxt) {
         return;
       }
@@ -209,7 +209,7 @@ void __fastcall DefineSuperMonster(D2UnitStrc * pUnit, int32_t eModifier, int32_
       return;
     }
 
-    D2Common::Seed::InitSeed_Param_666(pSeed, nNameSeed);
+    D2Common::Seed::InitSeedParam666(pSeed, nNameSeed);
     if (eModifier == 0xc) {
       D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(0xc27));
       return;
@@ -254,9 +254,9 @@ void __fastcall DefineSuperMonster(D2UnitStrc * pUnit, int32_t eModifier, int32_
         D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(0xbf5));
         return;
       default:
-        UI::Inv::wsprintf(wszName, D2Lang::StrTable::strtable::GetLocaleString(0x6b9), D2Common::DATATBLS::MonsterTbls::MONSTER_GetRandomUniquePrefix(pUnit), D2Common::DATATBLS::MonsterTbls::MONSTER_GetRandomUniqueSuffix(pUnit), nullptr);
-        if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 50) {
-          UI::Inv::wsprintf(wszName, D2Lang::StrTable::strtable::GetLocaleString(0x6ba), D2Common::DATATBLS::MonsterTbls::MONSTER_GetRandomUniquePrefix(pUnit), D2Common::DATATBLS::MonsterTbls::MONSTER_GetRandomUniqueSuffix(pUnit), D2Common::DATATBLS::MonsterTbls::MONSTER_GetRandomUniqueAppelation(pUnit), nullptr);
+        UI::Inv::wsprintf(wszName, D2Lang::StrTable::strtable::GetLocaleString(0x6b9), D2Common::DATATBLS::MonsterTbls::GetRandomUniquePrefix2(pUnit), D2Common::DATATBLS::MonsterTbls::GetRandomUniqueSuffix(pUnit), nullptr);
+        if ((int)D2Common::Seed::UnitGetModuloFromSeed(pSeed, 100) < 50) {
+          UI::Inv::wsprintf(wszName, D2Lang::StrTable::strtable::GetLocaleString(0x6ba), D2Common::DATATBLS::MonsterTbls::GetRandomUniquePrefix2(pUnit), D2Common::DATATBLS::MonsterTbls::GetRandomUniqueSuffix(pUnit), D2Common::DATATBLS::MonsterTbls::GetRandomUniqueAppelation(pUnit), nullptr);
         }
         D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, wszName);
         return;
@@ -290,7 +290,7 @@ void __fastcall MONUNIQUE_ApplyModifierBishbosh(D2UnitStrc * pUnit, int32_t eMod
     }
 
     D2MonStats2Txt* pMonStats2;
-    pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassId);
+    pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nClassId);
     if (!pMonStats2) {
       return;
     }
@@ -328,10 +328,10 @@ void __fastcall MONUNIQUE_ApplyModifierBloodRaven(D2UnitStrc * pUnit, int32_t eM
     }
 
     D2Common::Skills::AddSkill(pUnit, SKILL_MonTeleport, 1, 1, ".\\UNIT\\MonUnique.cpp", 0x157);
-    D2Common::Skills::SetSkillMode(D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, SKILL_MonTeleport), 4);
+    D2Common::Skills::SetSkillMode(D2Common::Skills::GetSkillByEnum(pUnit, SKILL_MonTeleport), 4);
 }
 
-// Applies a unique/champion monster resistance modifier to a unit (eModifier = the monster modifier/affix id). For mod 0x1c (stone skin) also doubles armorclass. Reads the unit's current fire/light/cold/poison/magic/damage resists and counts how many are already >=100 (maxed); if 2+ are maxed it skips additive mods (prevents over-stacking). mod 8 = +40 cold/fire/light (cold-resistant style), mod 0x1b = +20 to those, mods 9/0x12/0x11/0x17 = +75 single elemental resist, 0x19 = +20 magic resist, 0x1c = +50 damage resist. Does nothing unless bApply is non-zero. Mutates unit stats via STATLIST_SetUnitStat and returns nothing. __fastcall: pUnit in ECX, eModifier in EDX, bApply on the stack.
+// Applies a unique/champion monster resistance modifier to a unit (eModifier = the monster modifier/affix id). For mod 0x1c (stone skin) also doubles armorclass. Reads the unit's current fire/light/cold/poison/magic/damage resists and counts how many are already >=100 (maxed); if 2+ are maxed it skips additive mods (prevents over-stacking). mod 8 = +40 cold/fire/light (cold-resistant style), mod 0x1b = +20 to those, mods 9/0x12/0x11/0x17 = +75 single elemental resist, 0x19 = +20 magic resist, 0x1c = +50 damage resist. Does nothing unless bApply is non-zero. Mutates unit stats via SetUnitStat and returns nothing. __fastcall: pUnit in ECX, eModifier in EDX, bApply on the stack.
 // 1.14d mac: 0011cf31
 void __fastcall SetResistances(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply) {
     if (!bApply) {
@@ -339,17 +339,17 @@ void __fastcall SetResistances(D2UnitStrc * pUnit, int32_t eModifier, int32_t bA
     }
 
     if (eModifier == 0x1c) {
-      int nArmorClass = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_armorclass, 0) * 2;
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_armorclass, nArmorClass, 0);
+      int nArmorClass = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_armorclass, 0) * 2;
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_armorclass, nArmorClass, 0);
     }
 
     int nImmunities = 0;
-    int nFireRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_fireresist, 0);
-    int nLightRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_lightresist, 0);
-    int nColdRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_coldresist, 0);
-    int nPoisonRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonresist, 0);
-    int nDamageRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damageresist, 0);
-    int nMagicRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_magicresist, 0);
+    int nFireRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_fireresist, 0);
+    int nLightRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_lightresist, 0);
+    int nColdRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_coldresist, 0);
+    int nPoisonRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonresist, 0);
+    int nDamageRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_damageresist, 0);
+    int nMagicRes = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_magicresist, 0);
     if (nFireRes >= 100) {
       nImmunities++;
     }
@@ -376,7 +376,7 @@ void __fastcall SetResistances(D2UnitStrc * pUnit, int32_t eModifier, int32_t bA
     if (eModifier == 8) {
       if (nColdRes < 100) {
         int nNewColdRes = nColdRes + 40;
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nNewColdRes, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_coldresist, nNewColdRes, 0);
         if (nNewColdRes >= 100) {
           nImmunities++;
         }
@@ -386,7 +386,7 @@ void __fastcall SetResistances(D2UnitStrc * pUnit, int32_t eModifier, int32_t bA
       }
       if (nFireRes < 100) {
         int nNewFireRes = nFireRes + 40;
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nNewFireRes, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_fireresist, nNewFireRes, 0);
         if (nNewFireRes >= 100) {
           nImmunities++;
         }
@@ -396,7 +396,7 @@ void __fastcall SetResistances(D2UnitStrc * pUnit, int32_t eModifier, int32_t bA
       }
       if (nLightRes < 100) {
         int nNewLightRes = nLightRes + 40;
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nNewLightRes, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_lightresist, nNewLightRes, 0);
         if (nNewLightRes >= 100) {
           nImmunities++;
         }
@@ -407,19 +407,19 @@ void __fastcall SetResistances(D2UnitStrc * pUnit, int32_t eModifier, int32_t bA
     }
 
     if (eModifier == 9) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nFireRes + 75, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_fireresist, nFireRes + 75, 0);
     } else if (eModifier == 0x12) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nColdRes + 75, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_coldresist, nColdRes + 75, 0);
     } else if (eModifier == 0x11) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 75, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 75, 0);
     } else if (eModifier == 0x17) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_poisonresist, nPoisonRes + 75, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_poisonresist, nPoisonRes + 75, 0);
     } else if (eModifier == 0x19) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_magicresist, nMagicRes + 20, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_magicresist, nMagicRes + 20, 0);
     } else if (eModifier == 0x1b) {
       if (nColdRes < 75) {
         int nNewColdRes = nColdRes + 20;
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nNewColdRes, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_coldresist, nNewColdRes, 0);
         if (nNewColdRes >= 100) {
           nImmunities++;
         }
@@ -429,7 +429,7 @@ void __fastcall SetResistances(D2UnitStrc * pUnit, int32_t eModifier, int32_t bA
       }
       if (nFireRes < 75) {
         int nNewFireRes = nFireRes + 20;
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nNewFireRes, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_fireresist, nNewFireRes, 0);
         if (nNewFireRes >= 100) {
           nImmunities++;
         }
@@ -439,7 +439,7 @@ void __fastcall SetResistances(D2UnitStrc * pUnit, int32_t eModifier, int32_t bA
       }
       if (nLightRes < 75) {
         int nNewLightRes = nLightRes + 20;
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nNewLightRes, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_lightresist, nNewLightRes, 0);
         if (nNewLightRes >= 100) {
           nImmunities++;
         }
@@ -450,7 +450,7 @@ void __fastcall SetResistances(D2UnitStrc * pUnit, int32_t eModifier, int32_t bA
     }
 
     if (eModifier == 0x1c) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_damageresist, nDamageRes + 50, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_damageresist, nDamageRes + 50, 0);
     }
 }
 
@@ -721,8 +721,8 @@ void __fastcall MONUNIQUE_SpawnDeathMissile(D2UnitStrc * pUnit, int32_t eModifie
       return;
     }
     if (eModifier == 0x2a && (!pUnit || pUnit->eAnimMode.ePlayerMode == Death)) {
-      nVelocity = D2Common::DATATBLS::MissileTbls::MISSILETBLS_CalculateVelocity(0x5a, 0);
-      SKILLS::Skills::SKILL_SpawnMissilesAtTarget(pUnit, pUnit, MISSILE_Nova, ~MISSILE_Arrow, SKILL_Attack, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0), nVelocity);
+      nVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(0x5a, 0);
+      SKILLS::Skills::SKILL_SpawnMissilesAtTarget(pUnit, pUnit, MISSILE_Nova, ~MISSILE_Arrow, SKILL_Attack, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0), nVelocity);
     }
 
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &bApply, &nTotalFrames);
@@ -731,7 +731,7 @@ void __fastcall MONUNIQUE_SpawnDeathMissile(D2UnitStrc * pUnit, int32_t eModifie
     }
     if (eModifier == 10) {
       int nLevel;
-      nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+      nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
       eSkill = SKILL_Attack;
       Missile::MakeMissileAtXY(pUnit, MISSILE_Corpsepoisoncloud, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nLevel);
       return;
@@ -740,8 +740,8 @@ void __fastcall MONUNIQUE_SpawnDeathMissile(D2UnitStrc * pUnit, int32_t eModifie
       return;
     }
 
-    nVelocity = D2Common::DATATBLS::MissileTbls::MISSILETBLS_CalculateVelocity(0x77, 0);
-    SKILLS::Skills::SKILL_SpawnMissilesAtTarget(pUnit, pUnit, MISSILE_Coldunique, ~MISSILE_Arrow, SKILL_Attack, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0), nVelocity);
+    nVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(0x77, 0);
+    SKILLS::Skills::SKILL_SpawnMissilesAtTarget(pUnit, pUnit, MISSILE_Coldunique, ~MISSILE_Arrow, SKILL_Attack, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0), nVelocity);
 }
 
 // 1.14d mac: 0011dc9a
@@ -839,7 +839,7 @@ void __fastcall MONUNIQUE_ApplyModifierGriswold(D2UnitStrc * pUnit, int32_t nUMo
       return;
     }
 
-    int nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0) >> 1;
+    int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0) >> 1;
     MONUNIQUE_SpawnDirectionalMissiles(pUnit, MISSILE_Lightunique, nLevel);
 }
 
@@ -849,7 +849,7 @@ void __fastcall MONUNIQUE_ApplyModifierTheSmith(D2UnitStrc * pUnit, int32_t nUMo
       return;
     }
 
-    int nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0) >> 1;
+    int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0) >> 1;
     MONUNIQUE_SpawnDirectionalMissiles(pUnit, MISSILE_Lightunique, nLevel);
 }
 
@@ -862,7 +862,7 @@ void __fastcall MONUNIQUE_SpawnBugLightning(D2UnitStrc * pUnit, int32_t nUMod, i
       return;
     }
 
-    int nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     MONUNIQUE_SpawnDirectionalMissiles(pUnit, MISSILE_Buglightning, nLevel);
 }
 
@@ -901,8 +901,8 @@ void __fastcall MONUNIQUE_ApplyModifierNihlathak(D2UnitStrc * pUnit, int32_t nUM
       nMissileTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
     }
 
-    D2Common::Seed::SEED_InitDefault(&sSeed);
-    D2Common::Seed::InitSeed_Param_666(&sSeed, 0x53454953);
+    D2Common::Seed::InitDefault(&sSeed);
+    D2Common::Seed::InitSeedParam666(&sSeed, 0x53454953);
     sSeed.nSeedHigh = UnitGetId(pOwnerUnit);
     int32_t nOwnerPos = D2Common::Units::GetXPosFromDynamicPathUnit(pOwnerUnit);
     int nDirY = nOwnerPos - nMissileTargetX;

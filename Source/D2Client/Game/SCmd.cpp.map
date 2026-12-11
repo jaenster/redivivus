@@ -332,7 +332,7 @@
       "calledFunctions": [
         "CLIENT_GetCurrentRoomAct",
         "GetCurrentRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -355,8 +355,8 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "CLIENT_GetUnitAct",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -388,7 +388,7 @@
         "GetActNoFromLevelNumber",
         "NET_D2GS_CLIENT_Incoming0x04_STARTACT",
         "GetCurrentRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GFX_UpdateGfxThrottled",
         "GetPlayerUnit_UI",
         "GetInstructionPointer",
@@ -473,7 +473,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "AddRoomData"
       ],
       "usedTypes": [
@@ -506,7 +506,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "RemoveRoomData"
       ],
       "usedTypes": [
@@ -1007,8 +1007,8 @@
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x6D_UNITCHANGE_MONSTERNEUTRAL",
         "PATH_MoveUnitToPoint",
-        "SERVER_GetUnitStat",
-        "STATLIST_SetUnitStat",
+        "GetUnitStat",
+        "SetUnitStat",
         "HandleMessage"
       ],
       "usedTypes": [
@@ -1274,16 +1274,16 @@
         "CLIENT_TeleportUnitToPosition",
         "NET_D2GS_CLIENT_Incoming0x15_WarpXY",
         "UNITS_FindClientSideUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "PATH_UpdateCollisionWidth",
-        "PATH_SetMoveTestCollisionMask",
+        "UpdateCollisionWidth",
+        "SetMoveTestCollisionMask",
         "CheckIfMonsterIsDead",
-        "PATH_ChangeCollisionType",
+        "ChangeCollisionType",
         "GetPlayerUnit_UI",
         "Return0",
         "GAMEDATA_ExtendTimeout"
@@ -1487,12 +1487,12 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "SCMD_RecalcInventoryItemStats",
-        "INVENTORY_GetFirstItem",
-        "INVENTORY_GetNextItem",
+        "GetFirstItem",
+        "GetNextItem",
         "GetCarriedItem",
-        "SEVER_ITEM_GetOwner",
-        "STATLIST_RemoveFromOwnerAndRecalc",
-        "STATLIST_SetItemStatActive",
+        "SeverItemGetOwner",
+        "RemoveFromOwnerAndRecalc",
+        "SetItemStatActive",
         "SelectSkillLeft",
         "SelectSkillRight"
       ],
@@ -1565,8 +1565,8 @@
         "NET_D2GS_CLIENT_Incoming0x9Eto0xA2",
         "UNITS_FindClientSideUnit",
         "ITEM_CltRecalcEquippedFromUnit",
-        "STATLIST_AddUnitStat",
-        "STATLIST_SetUnitStat"
+        "AddUnitStat",
+        "SetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1681,8 +1681,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_SetUnitStat",
+        "StatsGetCurrentStat",
+        "SetUnitStat",
         "SCMD_HandleStatChangeEffect"
       ],
       "usedTypes": [
@@ -1712,7 +1712,7 @@
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x20",
         "UNITS_FindClientSideUnit",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "SCMD_HandleStatChangeEffect"
       ],
       "usedTypes": [
@@ -1819,7 +1819,7 @@
         "NET_D2GS_CLIENT_Incoming0x18_PLAYERCOMMONSTATCHANGE_BIG",
         "DecodeIncoming0x18",
         "GetPlayerUnit_Net",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "PATH_MoveUnitToPoint",
         "UNITMODE_SetAnimMode",
         "CUNIT_ClearDeadSetAttackable"
@@ -1883,7 +1883,7 @@
         "NET_D2GS_CLIENT_Incoming0x95_PLAYERCOMMONSTATCHANGE_MEDIUM",
         "DecodeIncoming0x95",
         "GetPlayerUnit_Net",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "PATH_MoveUnitToPoint",
         "UNITMODE_SetAnimMode",
         "CUNIT_ClearDeadSetAttackable"
@@ -1947,7 +1947,7 @@
         "NET_D2GS_CLIENT_Incoming0x96_UpdateStaminaAndPosition",
         "DecodeIncoming0x96",
         "GetPlayerUnit_Net",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "PATH_MoveUnitToPoint"
       ],
       "usedTypes": [
@@ -2065,7 +2065,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SKILL_SetQuantity"
+        "SetQuantity"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x22_0x23",
@@ -2597,7 +2597,7 @@
         "NET_D2GS_CLIENT_Incoming0x53",
         "GetPlayerUnit_UI",
         "GetCurrentRoom",
-        "DRLGENV_InitializeEnvironment",
+        "DrlgEnvInitEnvironment",
         "UpdateObjectAutoLightOnPeriodChange",
         "ITEM_CltRecalcAllEquippedItems"
       ],
@@ -3088,14 +3088,14 @@
       ],
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "NET_D2GS_CLIENT_Incoming0x73_CreateMissile",
         "GetPlayerUnit_Net",
         "memset",
         "MakeMissile",
         "StoreOwnerInfo",
         "SetCurrentFrame",
-        "RANDOM_RandomNumberSelector"
+        "RandomRandomNumberSelector"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x73",
@@ -3370,8 +3370,8 @@
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x7E",
         "GetPlayerUnit_UI",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GFX_LoadMonsterCofArchive"
       ],
@@ -3771,7 +3771,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0xA6",
-        "ITEMTBLS_CopyRunewordRecord"
+        "CopyRunewordRecord"
       ],
       "dh": "60e4d1c9",
       "paramStorage": [
@@ -3933,7 +3933,7 @@
         "NET_D2GS_CLIENT_Incoming0xAB",
         "UNITS_FindClientSideUnit",
         "GetPlayerUnit_Net",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "SetRosterPlayerHpPercent"
       ],
       "usedTypes": [
@@ -3966,17 +3966,17 @@
         "PALSHIFT_LoadMonsterPalShift",
         "UNIT_CreateMonster",
         "ANIM_ResetMonsterFrameCache",
-        "MONSTER_GetMercType",
+        "GetMercType",
         "GetPlayerUnit_UI",
         "GetRosterPetGUID",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "StoreOwnerInfo",
         "GetStatList",
         "GetGUID",
         "GetType",
         "AllocStatList",
         "SetState",
-        "STATLIST_AttachStatListToUnit",
+        "AttachStatListToUnit",
         "D2AddStatToStatsListEx"
       ],
       "usedTypes": [

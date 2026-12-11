@@ -15,8 +15,8 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "MONSTERAI_CanSpawnMonsterAt",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "CheckCollision_BlockAll_Width"
+        "DungeonFindRoomGame",
+        "CheckCollisionBlockAllWidth"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -63,14 +63,14 @@
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetUnitSizeX",
-        "UNITS_GetRoom",
-        "GetFreeCoordinates_WithNeighboorRooms",
-        "DRLGROOM_IsRoomInTown",
-        "PATH_GetUnitCollisionPattern",
-        "CheckCollision_BlockPlayer_Type",
-        "SKILLS_HasLineOfSight",
+        "UnitGetRoom",
+        "GetFreeCoordinatesWithNeighboorRooms",
+        "DrlgRoomIsRoomInTown",
+        "GetUnitCollisionPattern",
+        "CheckCollisionBlockPlayerType",
+        "HasLineOfSight",
         "MONSTER_SpawnPredefinedAtUnit",
-        "DRLGROOM_FindBetterNearbyRoom"
+        "DungeonFindRoomGame"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -123,7 +123,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "MONSTERAI_GetResurrectMode",
-        "SKILLS_GetSkillByEnum",
+        "GetSkillByEnum",
         "SetCurrentSkill"
       ],
       "usedTypes": [

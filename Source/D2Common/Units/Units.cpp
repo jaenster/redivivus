@@ -323,7 +323,7 @@ static int gaAnimTableExpansion[80] = {
 
 namespace D2Common::Units {
 
-void __stdcall Return_Unref_005fe100(D2UnitStrc * pUnit, int32_t nParam) {
+void __stdcall Unknown1(D2UnitStrc * pUnit, int32_t nParam) {
 
 }
 
@@ -430,8 +430,8 @@ void __stdcall Free(D2UnitStrc * pUnit) {
       return;
     }
 
-    Stats::StatsEx::STATLIST_FreeStatListMemory(pUnit);
-    Skills::SKILLS_FreeSkillList(pUnit);
+    Stats::StatsEx::FreeStatListMemory(pUnit);
+    Skills::FreeSkillList(pUnit);
     switch (UnitGetType(pUnit)) {
       case UNIT_MONSTER:
         {
@@ -445,7 +445,7 @@ void __stdcall Free(D2UnitStrc * pUnit) {
     D2_FREE_POOL_AT(pUnit->pMemory, pUnit, ".\\UNITS\\Units.cpp", 0x6a4);
 }
 
-void __fastcall UNITS_SetWarpStaticPathCoords(D2UnitStrc * pUnit, int32_t nPosX, int32_t nPosY, int32_t nUnkX, int32_t nUnkY) {
+void __fastcall SetWarpStaticPathCoords(D2UnitStrc * pUnit, int32_t nPosX, int32_t nPosY, int32_t nUnkX, int32_t nUnkY) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6af);
       exit(-1);
@@ -548,7 +548,7 @@ int32_t __stdcall GetUnitSizeX(D2UnitStrc * pUnit) {
       case UNIT_PLAYER:
         return 2;
       case UNIT_MONSTER:
-        pMonStats2Txt = DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
+        pMonStats2Txt = DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
       if (pMonStats2Txt) {
         return (int)pMonStats2Txt->SizeX;
       }
@@ -585,7 +585,7 @@ int32_t __stdcall GetUnitSizeY(D2UnitStrc * pUnit) {
       case UNIT_PLAYER:
         return 2;
       case UNIT_MONSTER:
-        pMonStats2Txt = DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
+        pMonStats2Txt = DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
       if (pMonStats2Txt) {
         return (int)pMonStats2Txt->SizeY;
       }
@@ -831,7 +831,7 @@ int32_t __fastcall GetCollisionType(D2UnitStrc * pUnit) {
     }
 }
 
-// Returns nothing: every exit leaves AddCollision_Vector's or GetUnitSizeY's EAX, and none of the 17 call sites reads it.
+// Returns nothing: every exit leaves AddCollisionVector's or GetUnitSizeY's EAX, and none of the 17 call sites reads it.
 // 1.14d mac: 0018f212
 void __stdcall BlockCollisionPath(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
     int32_t nLine;
@@ -847,11 +847,11 @@ void __stdcall BlockCollisionPath(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_
     }
 
     nLine = D2Common::Units::GetCollisionType(pUnit);
-    Collision::AddCollision_Vector(pRoom, nX, nY, nVectorX, nVectorY, nLine);
+    Collision::AddCollisionVector(pRoom, nX, nY, nVectorX, nVectorY, nLine);
 }
 
 // 1.14d mac: 0018f298
-void __stdcall InitializeStaticPath(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
+void __stdcall InitStaticPath(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x866);
       exit(-1);
@@ -887,7 +887,7 @@ void __stdcall ResetRoom(D2UnitStrc * pUnit) {
 
 // @blizzard UnitGetRoom
 // 1.14d mac: 0018f1ae
-D2RoomStrc * __stdcall UNITS_GetRoom(D2UnitStrc * pUnit) {
+D2RoomStrc * __stdcall UnitGetRoom(D2UnitStrc * pUnit) {
     D2RoomStrc* pRoom;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x896);
@@ -1000,7 +1000,7 @@ void __stdcall SetAnimSpeedForMonster(D2UnitStrc * pUnit) {
             return;
           }
 
-          int nVelocityPct = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+          int nVelocityPct = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
           short int nBaseAnimSpeed;
           if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Skill3) {
             nBaseAnimSpeed = pMonStatsTxt->wRunAnimSpeed;
@@ -1023,7 +1023,7 @@ void __stdcall GetRunAndWalkVelocityForPlayer(D2UnitStrc * nUnused, int32_t ePla
 }
 
 // 1.14d mac: 0018f83c
-static void UNITS_AddRunVelocityBonus(D2UnitStrc * pUnit, int32_t ePlayerClassId) {
+static void sAddRunVelocityBonus(D2UnitStrc * pUnit, int32_t ePlayerClassId) {
     D2StatListExStrc* pStatEx = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(!pUnit ? nullptr : pUnit->pMemory, 4, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     D2CharStatsTxt* pCharStatsTxt = ePlayerClassId >= 0 && ePlayerClassId < ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? ITEMS::Items::sgptDataTable->pTxtCharStats + ePlayerClassId : nullptr;
     int nWalkVelocity = pCharStatsTxt->WalkVelocity;
@@ -1031,8 +1031,8 @@ static void UNITS_AddRunVelocityBonus(D2UnitStrc * pUnit, int32_t ePlayerClassId
       return;
     }
 
-    Stats::StatsEx::STATLIST_SetStatValue(pStatEx, UNITSTAT_velocitypercent, pCharStatsTxt->RunVelocity * 100 / nWalkVelocity - 100, 0);
-    Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatEx, 1);
+    Stats::StatsEx::SetStatValue(pStatEx, UNITSTAT_velocitypercent, pCharStatsTxt->RunVelocity * 100 / nWalkVelocity - 100, 0);
+    Stats::StatsEx::AttachStatListToUnit(pUnit, pStatEx, 1);
 }
 
 // 1.14d mac: 0018f440
@@ -1042,7 +1042,7 @@ void __stdcall SetAnimData(D2UnitStrc * pUnit, int32_t nUnitType, int32_t nClass
       exit(-1);
     }
 
-    D2AnimDataRecordStrc* pAnimData = DATATBLS::AnimTbls::ANIMDATA_GetAnimDataForUnit(pUnit, nClassId, nMode, nUnitType, pUnit->pInventory);
+    D2AnimDataRecordStrc* pAnimData = DATATBLS::AnimTbls::AnimDataGetAnimDataForUnit(pUnit, nClassId, nMode, nUnitType, pUnit->pInventory);
     pUnit->pAnimData = pAnimData;
 }
 
@@ -1086,7 +1086,7 @@ void __stdcall SetCurrentRoomInvalid(D2UnitStrc * pUnit, int32_t bInvalid) {
 // 1.14d mac: 001901ac
 void __stdcall RefreshInventory(D2UnitStrc * pUnit, BOOL bHasInventory) {
     if (bHasInventory) {
-      Unit::ROOM_LinkUnitToUpdateList(pUnit);
+      Unit::RoomLinkUnitToUpdateList(pUnit);
     }
     if (pUnit) {
       if (bHasInventory) {
@@ -1105,7 +1105,7 @@ void __stdcall RefreshInventory(D2UnitStrc * pUnit, BOOL bHasInventory) {
 
 // Returns the eInventoryPage for a given unit and page index. For players, maps nInvPage (1-4) to trade/transmog/bank pages, or performs a class-specific lookup. For monsters, always returns INVPAGE_Monster. For objects, recognises Guild Vault (0x152) and Trophy Case (0x153). Returns INVPAGE_None on mismatch or null input (halts on null). RETURN WIDTH: every exit writes the whole of EAX (MOV EAX,imm32 / LEA EAX,[EAX*4+8] / MOV EAX,[ECX*8+0x744548]) and InitializeiInventoryPages takes it with MOV ESI,EAX - no MOVZX anywhere.
 // 1.14d mac: 001901f8
-int32_t __stdcall UNITS_GetInventoryRecordId(D2UnitStrc * pUnit, uint8_t nInvPage, BOOL bLoD) {
+int32_t __stdcall GetInventoryRecordId(D2UnitStrc * pUnit, uint8_t nInvPage, BOOL bLoD) {
     // Static local variables (originally global data)
     static int aPlayerInventoryPage[14] = {
     0x0,
@@ -1122,8 +1122,8 @@ int32_t __stdcall UNITS_GetInventoryRecordId(D2UnitStrc * pUnit, uint8_t nInvPag
     0xe,
     0x6,
     0xf
-}; D2_STATIC_GUARD(aPlayerInventoryPage, "D2Common::Units::UNITS_GetInventoryRecordId::aPlayerInventoryPage");
-    static unsigned int nPlayerInventoryPageSize = 0x7; D2_STATIC_GUARD(nPlayerInventoryPageSize, "D2Common::Units::UNITS_GetInventoryRecordId::nPlayerInventoryPageSize");
+}; D2_STATIC_GUARD(aPlayerInventoryPage, "D2Common::Units::GetInventoryRecordId::aPlayerInventoryPage");
+    static unsigned int nPlayerInventoryPageSize = 0x7; D2_STATIC_GUARD(nPlayerInventoryPageSize, "D2Common::Units::GetInventoryRecordId::nPlayerInventoryPageSize");
 
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xa2f);
@@ -1217,12 +1217,12 @@ void __stdcall SetAnimOrSeqMode(D2UnitStrc * pUnit, int32_t nAnimMode) {
 }
 
 // 1.14d mac: 0019034f
-static int32_t __stdcall UpdateSequenceMode(D2UnitStrc * pUnit, uint32_t nSeqMode) {
+static int32_t __stdcall sUpdateSequenceMode(D2UnitStrc * pUnit, uint32_t nSeqMode) {
     uint32_t nFrameCount;
     uint8_t byActionFrame[4];
     uint32_t nStartFrame;
     uint32_t nPrevSeqMode = pUnit->nSeqMode;
-    Merc::ANIM_GetSequenceFrameInfo(pUnit->pAnimSeq, pUnit->nSeqFrame, nSeqMode, &nSeqMode, &nStartFrame, &nFrameCount, (uint32_t*)byActionFrame);
+    Merc::AnimGetSequenceFrameInfo(pUnit->pAnimSeq, pUnit->nSeqFrame, nSeqMode, &nSeqMode, &nStartFrame, &nFrameCount, (uint32_t*)byActionFrame);
     pUnit->nGfxCurrentFrame = nStartFrame << 8;
     pUnit->nSeqMode = nSeqMode;
     pUnit->nActionFrame = byActionFrame[0];
@@ -1230,12 +1230,12 @@ static int32_t __stdcall UpdateSequenceMode(D2UnitStrc * pUnit, uint32_t nSeqMod
 }
 
 // 1.14d mac: 0018f903
-void __stdcall InitializeSequence(D2UnitStrc * pUnit) {
+void __stdcall InitSequence(D2UnitStrc * pUnit) {
     if (!pUnit) {
       return;
     }
 
-    D2MonSeqTxt* pSeqTxt = Merc::MERC_GetSequenceTxt(pUnit);
+    D2MonSeqTxt* pSeqTxt = Merc::GetSequenceTxt(pUnit);
     pUnit->pAnimSeq = pSeqTxt;
     if (!pSeqTxt) {
       return;
@@ -1247,7 +1247,7 @@ void __stdcall InitializeSequence(D2UnitStrc * pUnit) {
     pUnit->nSeqAnimSpeed = 0x100;
     int32_t nFrameCount = Merc::GetCounter2(pUnit);
     pUnit->nFrameCount = nFrameCount << 8;
-    UpdateSequenceMode(pUnit, 0);
+    sUpdateSequenceMode(pUnit, 0);
     pUnit->eUnitFlags |= UNITFLAG_SQGFXCHANGE;
 }
 
@@ -1281,7 +1281,7 @@ void __stdcall SetFrameNonRate(D2UnitStrc * pUnit, int32_t nRate, int32_t nFailR
 }
 
 // codegen-chosen: __stdcall, the convention that sets UpdateAnimSpeed's store order around the call
-static int32_t __stdcall UNITS_GetBaseWalkVelocity(eD2UnitType eUnitType, int32_t nClassId) {
+static int32_t __stdcall sGetBaseWalkVelocity(eD2UnitType eUnitType, int32_t nClassId) {
     switch (eUnitType) {
       case UNIT_PLAYER:
         {
@@ -1299,7 +1299,7 @@ static int32_t __stdcall UNITS_GetBaseWalkVelocity(eD2UnitType eUnitType, int32_
 }
 
 // 1.14d mac: 001905c3
-static int32_t UNITS_GetAnimFrameTime(eD2UnitType eUnitType, int32_t nClassId, int32_t nAnimMode) {
+static int32_t sGetAnimFrameTime(eD2UnitType eUnitType, int32_t nClassId, int32_t nAnimMode) {
     D2MonStatsTxt* pMonStatsTxt;
     switch (eUnitType) {
       case UNIT_PLAYER:
@@ -1326,7 +1326,7 @@ static int32_t UNITS_GetAnimFrameTime(eD2UnitType eUnitType, int32_t nClassId, i
     }
 }
 
-static inline uint8_t * __stdcall UNITS_GetAnimTableEntry(int32_t nClassId, int32_t nAnimMode) {
+static inline uint8_t * __stdcall sGetAnimTableEntry(int32_t nClassId, int32_t nAnimMode) {
     if (nClassId < 0x19a) {
       return (uint8_t*)(gaAnimTableClassic + nAnimMode * 5);
     }
@@ -1346,7 +1346,7 @@ static inline BOOL UNITS_IsWalkOrRunMode(int32_t nAnimMode) {
 }
 
 // Returns non-zero if the given animation mode is playable for the unit. For players, looks up the mode in gaPlayerAnimModeCheckTable; for monsters, uses gaAnimTableClassic/Expansion based on class ID. NPCs only allow modes 2 and 15. Also checks whether the current skill has the relevant skill-flag set (flag 0x1 with no 0x1000 override).
-static BOOL __stdcall UNITS_CanAnimModeUseVelocityModifier(eD2UnitType eUnitType, int32_t nAnimMode, D2UnitStrc * pUnit, int32_t nClassId) {
+static BOOL __stdcall sCanAnimModeUseVelocityModifier(eD2UnitType eUnitType, int32_t nAnimMode, D2UnitStrc * pUnit, int32_t nClassId) {
     int* pAnimModeEntry;
     switch (eUnitType) {
       case UNIT_PLAYER:
@@ -1357,7 +1357,7 @@ static BOOL __stdcall UNITS_CanAnimModeUseVelocityModifier(eD2UnitType eUnitType
           return UNITS_IsWalkOrRunMode(nAnimMode);
         }
 
-        pAnimModeEntry = (int*)UNITS_GetAnimTableEntry(nClassId, nAnimMode);
+        pAnimModeEntry = (int*)sGetAnimTableEntry(nClassId, nAnimMode);
         break;
       default:
         if (eUnitType != UNIT_PLAYER && eUnitType != UNIT_MONSTER) {
@@ -1380,7 +1380,7 @@ static BOOL __stdcall UNITS_CanAnimModeUseVelocityModifier(eD2UnitType eUnitType
       return 0;
     }
 
-    uint32_t dwSkillFlags = Skills::SKILL_GetFlags(pSkill);
+    uint32_t dwSkillFlags = Skills::GetFlags(pSkill);
     if (dwSkillFlags & 1 && !(dwSkillFlags & 0x1000)) {
       return 1;
     }
@@ -1390,14 +1390,14 @@ static BOOL __stdcall UNITS_CanAnimModeUseVelocityModifier(eD2UnitType eUnitType
 
 // Returns non-zero if the unit's current animation mode triggers at frame-end. Checks offset [3] of the anim-table entry for unconditional frame-end; if offset [2] is set, also checks the current skill's SkillsTxt nFlags bit 3 (animate-at-end flag). Dispatches per unit type (player vs monster) to the appropriate table (gaPlayerAnimModeCheckTable / gaAnimTableClassic / gaAnimTableExpansion).
 // @sourcefile .\UNITS\Units.cpp
-uint32_t __fastcall UNITS_CanAnimModeUseAttackRate(int32_t nAnimMode, eD2UnitType eUnitType, D2UnitStrc * pUnit, int32_t nClassId) {
+uint32_t __fastcall CanAnimModeUseAttackRate(int32_t nAnimMode, eD2UnitType eUnitType, D2UnitStrc * pUnit, int32_t nClassId) {
     int* pAnimModeEntry;
     switch (eUnitType) {
       case UNIT_PLAYER:
         pAnimModeEntry = gaPlayerAnimModeCheckTable + nAnimMode * 5;
         break;
       case UNIT_MONSTER:
-        pAnimModeEntry = (int*)UNITS_GetAnimTableEntry(nClassId, nAnimMode);
+        pAnimModeEntry = (int*)sGetAnimTableEntry(nClassId, nAnimMode);
         break;
       default:
         if (eUnitType != UNIT_PLAYER && eUnitType != UNIT_MONSTER) {
@@ -1421,11 +1421,11 @@ uint32_t __fastcall UNITS_CanAnimModeUseAttackRate(int32_t nAnimMode, eD2UnitTyp
     }
 
     eD2Skills eSkill = Skills::GetSkillId(pSkill, ".\\UNITS\\Units.cpp", 0xbfa);
-    D2SkillsTxt* pSkillsTxt = Skills::TXT_Skills_GetLine(eSkill);
+    D2SkillsTxt* pSkillsTxt = Skills::SkillsGetLine(eSkill);
     return pSkillsTxt->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[3];
 }
 
-static int __stdcall UNITS_IsAnimModeSpeedFixed(eD2UnitType eUnitType, int32_t nAnimMode, int32_t nClassId) {
+static int __stdcall sIsAnimModeSpeedFixed(eD2UnitType eUnitType, int32_t nAnimMode, int32_t nClassId) {
     switch (eUnitType) {
       case UNIT_PLAYER:
         {
@@ -1449,7 +1449,7 @@ static int __stdcall UNITS_IsAnimModeSpeedFixed(eD2UnitType eUnitType, int32_t n
 }
 
 // @sourcefile .\UNITS\Units.cpp
-static BOOL UNITS_IsAnimSpeedSetByCastRate(eD2UnitType eUnitType, int32_t nAnimMode, D2UnitStrc * pUnit) {
+static BOOL sIsAnimSpeedSetByCastRate(eD2UnitType eUnitType, int32_t nAnimMode, D2UnitStrc * pUnit) {
     switch (eUnitType) {
       case UNIT_PLAYER:
         if (nAnimMode == 10) {
@@ -1458,7 +1458,7 @@ static BOOL UNITS_IsAnimSpeedSetByCastRate(eD2UnitType eUnitType, int32_t nAnimM
         if (nAnimMode == 0x12 && pUnit) {
           D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
           if (pSkill) {
-            D2SkillsTxt* pSkillsTxt = Skills::TXT_Skills_GetLine(Skills::GetSkillId(pSkill, ".\\UNITS\\Units.cpp", 0xc48));
+            D2SkillsTxt* pSkillsTxt = Skills::SkillsGetLine(Skills::GetSkillId(pSkill, ".\\UNITS\\Units.cpp", 0xc48));
             if (pSkillsTxt && pSkillsTxt->seqtrans == '\n') {
               return 1;
             }
@@ -1479,7 +1479,7 @@ static BOOL UNITS_IsAnimSpeedSetByCastRate(eD2UnitType eUnitType, int32_t nAnimM
 
 // Returns the diminished (soft-capped) value of a unit stat indexed by nParam into gaUnitStatDiminished[]. If the entry has nDiminishedFlag==1 and the raw value is non-zero, applies a harmonic-mean formula: (base * value) / (base + value), producing diminishing returns. Otherwise returns the raw shifted stat value unchanged.
 // 1.14d mac: 00190575
-static int32_t GetDiminishedStat(D2UnitStrc * pUnit, int32_t nIndex) {
+static int32_t sGetDiminishedStat(D2UnitStrc * pUnit, int32_t nIndex) {
     // Static local variables (originally global data)
     static D2UnitStatDiminishedEntryStrc gaUnitStatDiminished[5] = {
     {
@@ -1507,9 +1507,9 @@ static int32_t GetDiminishedStat(D2UnitStrc * pUnit, int32_t nIndex) {
         /* .nBaseOffset = */ 0x96,
         /* .eStat = */ UNITSTAT_item_fastermovevelocity
     }
-}; D2_STATIC_GUARD(gaUnitStatDiminished, "D2Common::Units::GetDiminishedStat::gaUnitStatDiminished");
+}; D2_STATIC_GUARD(gaUnitStatDiminished, "D2Common::Units::sGetDiminishedStat::gaUnitStatDiminished");
 
-    int32_t nStatValue = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, gaUnitStatDiminished[nIndex].eStat, 0);
+    int32_t nStatValue = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, gaUnitStatDiminished[nIndex].eStat, 0);
     switch (gaUnitStatDiminished[nIndex].nDiminishedFlag) {
       case 1:
         if (nStatValue) {
@@ -1632,8 +1632,8 @@ int32_t __stdcall GetEventFrameInfo(D2UnitStrc * pUnit, int32_t nFrame) {
     uint32_t nSeqFrame;
     uint32_t nDirection;
     uint32_t nEvent;
-    D2MonSeqTxt* pSeqTxt = Merc::MERC_GetSequenceTxt(pUnit);
-    Merc::ANIM_GetSequenceFrameInfo(pSeqTxt, nFrame << 8, nFrame << 8, &nMode, &nSeqFrame, &nDirection, &nEvent);
+    D2MonSeqTxt* pSeqTxt = Merc::GetSequenceTxt(pUnit);
+    Merc::AnimGetSequenceFrameInfo(pSeqTxt, nFrame << 8, nFrame << 8, &nMode, &nSeqFrame, &nDirection, &nEvent);
     return nEvent;
 }
 
@@ -1751,11 +1751,11 @@ void __stdcall UpdateDirectionAndSpeed(D2UnitStrc * pUnit, int32_t nX, int32_t n
       return;
     }
 
-    PATH::DynamicPath::PATH_SetDirectionToTarget(pUnit->pPath.pDynamicPath, nX, nY, 0);
+    PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, nX, nY, 0);
 }
 
 // 1.14d mac: 00190d10
-static void __stdcall StoreOwnerTypeAndGUID(D2UnitStrc * pUnit, eD2UnitType eUnitType, int32_t nOwnerGUID) {
+static void __stdcall sStoreOwnerTypeAndGUID(D2UnitStrc * pUnit, eD2UnitType eUnitType, int32_t nOwnerGUID) {
     if (!pUnit) {
       return;
     }
@@ -1772,7 +1772,7 @@ static void __stdcall StoreOwnerTypeAndGUID(D2UnitStrc * pUnit, eD2UnitType eUni
         }
 
         Stats::StatsEx::SetState(pStatsEx, STATE_sourceunit);
-        Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatsEx, 1);
+        Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
       }
 
       Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_source_unit_type, eUnitType, 0);
@@ -1784,14 +1784,14 @@ static void __stdcall StoreOwnerTypeAndGUID(D2UnitStrc * pUnit, eD2UnitType eUni
 
 // 1.14d mac: 00190cf4
 void __stdcall StoreOwnerInfo(D2UnitStrc * pUnit, eD2UnitType eUnitType, int32_t nOwnerId) {
-    StoreOwnerTypeAndGUID(pUnit, eUnitType, nOwnerId);
+    sStoreOwnerTypeAndGUID(pUnit, eUnitType, nOwnerId);
 }
 
 
 // 1.14d mac: 00190e08
 void __stdcall StoreOwner(D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
     if (pOwner) {
-      StoreOwnerTypeAndGUID(pUnit, UnitGetType(pOwner), GetGUIDInline(pOwner));
+      sStoreOwnerTypeAndGUID(pUnit, UnitGetType(pOwner), GetGUIDInline(pOwner));
       return;
     }
 
@@ -1806,7 +1806,7 @@ void __stdcall StoreOwner(D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
       DATATBLS::ItemStats::SetState(pUnit, STATE_sourceunit, 0);
       pStatList = Stats::StatsEx::GetStatsByState(pUnit, STATE_sourceunit);
       if (pStatList) {
-        Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStatList);
+        Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
         Stats::StatsEx::FreeStatList(&pStatList->sStatList);
       }
     }
@@ -1857,7 +1857,7 @@ int __stdcall GetDirectionToCoords(D2UnitStrc * pUnit, int32_t nNewX, int32_t nN
       nY = 0;
     }
 
-    nX = PATH::Path::DRLGPATH_GetDirectionFromCoords(nX, nY, nNewX, nNewY);
+    nX = PATH::Path::DrlgPathGetDirectionFromCoords(nX, nY, nNewX, nNewY);
     return nX;
 }
 
@@ -1870,12 +1870,12 @@ void __stdcall SetOverlay(D2UnitStrc * pUnit, uint32_t nOverlay, int32_t nLayer)
     D2StatListExStrc* pStatsEx = Stats::StatsEx::GetStatsByFlags(pUnit, 0x80);
     if (!pStatsEx) {
       pStatsEx = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(!pUnit ? 0 : pUnit->pMemory, 0x80, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
-      Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatsEx, 1);
+      Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
     }
 
-    Stats::StatsEx::STATLIST_SetOverlayPending(pUnit);
-    Stats::StatsEx::STATLIST_SetStatValueSimple(pStatsEx, UNITSTAT_unit_dooverlay, (uint16_t)nOverlay, nLayer);
-    Unit::ROOM_LinkUnitToUpdateList(pUnit);
+    Stats::StatsEx::SetOverlayPending(pUnit);
+    Stats::StatsEx::SetStatValueSimple(pStatsEx, UNITSTAT_unit_dooverlay, (uint16_t)nOverlay, nLayer);
+    Unit::RoomLinkUnitToUpdateList(pUnit);
 }
 
 // 1.14d mac: 00190fde
@@ -1886,7 +1886,7 @@ int32_t __stdcall GetBeltType(D2UnitStrc * pUnit) {
     } else {
       D2ItemsTxt* pItemsTxt;
       int nClassId = UnitGetClass(pUnit);
-      pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
+      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
       if (!pItemsTxt) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf24);
         exit(-1);
@@ -1898,8 +1898,8 @@ int32_t __stdcall GetBeltType(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0019107b
 int32_t __stdcall GetCurrentLifePercentage(D2UnitStrc * pUnit) {
-    int nCurHp = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) >> 8;
-    int32_t nMaxHp = Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit) >> 8;
+    int nCurHp = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) >> 8;
+    int32_t nMaxHp = Stats::StatsEx::GetMaxLifeFromUnit(pUnit) >> 8;
     if (nMaxHp) {
       return nCurHp * 100 / nMaxHp;
     }
@@ -1914,7 +1914,7 @@ BOOL __stdcall IsSoftMonster(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    BOOL bResult = DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(GetClassIdInline(pUnit), TXTMonStats2Field0x04DWORD_ns::soft);
+    BOOL bResult = DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(GetClassIdInline(pUnit), TXTMonStats2Field0x04DWORD_ns::soft);
     return (uint32_t)(bResult != 0);
 }
 
@@ -1951,7 +1951,7 @@ void __stdcall AllocPlayerData(D2UnitStrc * pUnit) {
       nLine = DUNGEON::Dungeon::GetPortalFlagFromLevelId(LEVEL_RogueEncampment);
       pUnit->pUnitData.pUnitDataPlayer->nPortalFlags = nLine;
       pUnit->pUnitData.pUnitDataPlayer->bCutscenePending = 0;
-      Txt::Cube::FIELDTBLS_AllocPlayerData_NoOp(pUnit);
+      Txt::Cube::FieldTblsAllocPlayerDataNoOp2(pUnit);
       return;
     }
 }
@@ -1981,7 +1981,7 @@ void __stdcall FreePlayerData(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit) {
         iActIdx += 4;
       } while (iActIdx < 0x28);
 
-      Txt::Cube::FIELDTBLS_FreePlayerData_STUB(pUnit);
+      Txt::Cube::FieldTblsFreePlayerData8(pUnit);
       D2_FREE_POOL_AT(pMemory, pUnit->pUnitData.pUnitDataPlayer, ".\\UNITS\\Units.cpp", 0xf76);
       pUnit->pUnitData.pUnitDataPlayer = 0;
       return;
@@ -2149,7 +2149,7 @@ int32_t __stdcall GetOverlayHeight(D2UnitStrc * pUnit) {
             nClassId = UnitGetClass(pUnit);
           }
 
-          pMonStats2Txt = DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(nClassId);
+          pMonStats2Txt = DATATBLS::MonsterTbls::MonStatsGetMonStats2(nClassId);
           if (!pMonStats2Txt) {
             break;
           }
@@ -2172,23 +2172,23 @@ int32_t __stdcall GetDefense(D2UnitStrc * pUnit) {
     int32_t nHolyShieldEcx;
     int32_t nHolyShieldEdx;
     D2StatListExStrc* pStatListEx;
-    int nBaseArmor = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_armorclass, 0);
-    int nDexBonus = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
+    int nBaseArmor = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_armorclass, 0);
+    int nDexBonus = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
     nBaseArmor += nDexBonus / 4;
-    nDexBonus = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_skill_armor_percent, 0);
-    nDexBonus += Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_armor_percent, 0);
-    eHolyShieldState = DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_holyshield);
+    nDexBonus = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_skill_armor_percent, 0);
+    nDexBonus += Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_armor_percent, 0);
+    eHolyShieldState = DATATBLS::ItemStats::StatsGetState(pUnit, STATE_holyshield);
     if (eHolyShieldState != STATE_none) {
       eD2Skills eSkill;
       pStatListEx = Stats::StatsEx::GetStatsByState(pUnit, STATE_holyshield);
       if ((D2UnitStrc*)pStatListEx) {
-        eSkill = Stats::StatsEx::STATLIST_GetBaseStatValue(pStatListEx, UNITSTAT_modifierlist_skill, 0);
-        nSkillLvl = Stats::StatsEx::STATLIST_GetBaseStatValue(pStatListEx, UNITSTAT_modifierlist_level, 0);
+        eSkill = Stats::StatsEx::GetBaseStatValue(pStatListEx, UNITSTAT_modifierlist_skill, 0);
+        nSkillLvl = Stats::StatsEx::GetBaseStatValue(pStatListEx, UNITSTAT_modifierlist_level, 0);
         if ((int)eSkill > 0 && nSkillLvl > 0) {
-          pDVar4 = Skills::TXT_Skills_GetLine(eSkill);
+          pDVar4 = Skills::SkillsGetLine(eSkill);
           if (pDVar4) {
             pStatListEx = 0;
-            INVENTORY::Inventory::INVENTORY_GetEquippedShield(pUnit->pInventory, (D2UnitStrc**)&pStatListEx);
+            INVENTORY::Inventory::GetEquippedShield(pUnit->pInventory, (D2UnitStrc**)&pStatListEx);
             if ((D2UnitStrc*)pStatListEx) {
               nDexBonus += Skills::D2GetSkillCalc(pUnit, pDVar4->calc[0], eSkill, nSkillLvl);
             }
@@ -2202,7 +2202,7 @@ int32_t __stdcall GetDefense(D2UnitStrc * pUnit) {
       nBaseArmor += nDexBonus * nBaseArmor / -100;
     }
 
-    int nOverridePct = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_armor_override_percent, 0);
+    int nOverridePct = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_armor_override_percent, 0);
     if (nOverridePct) {
       nBaseArmor += DATATBLS::DataTbls::D2ApplyPercent(nBaseArmor, nOverridePct, 100);
     }
@@ -2232,14 +2232,14 @@ int32_t __stdcall GetAttackRate(D2UnitStrc * pUnit) {
       exit(-1);
     }
 
-    int nToHit = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_tohit, 0);
-    int nDexterity = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
+    int nToHit = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_tohit, 0);
+    int nDexterity = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
     nDexterity -= 7;
     nToHit += 5 * nDexterity;
     return nToHit + GetToHitFactor(pUnit);
 }
 
-// Returns 1 if the monster unit is considered to have a shield for block/defense purposes. Hard-codes TRUE for Diablo, DoomKnight, and DiabloClone; FALSE for Wolf. For other monsters, reads the body component slot 7 code, resolves it via MONSTER_GetComponentOverlay, then looks up the item code: returns 1 if the resolved item's wType is 2 (shield base type). Returns 0 on any lookup failure.
+// Returns 1 if the monster unit is considered to have a shield for block/defense purposes. Hard-codes TRUE for Diablo, DoomKnight, and DiabloClone; FALSE for Wolf. For other monsters, reads the body component slot 7 code, resolves it via MonsterGetComponentOverlay, then looks up the item code: returns 1 if the resolved item's wType is 2 (shield base type). Returns 0 on any lookup failure.
 // 1.14d mac: 00191a17
 BOOL __fastcall HasShield(D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
@@ -2257,7 +2257,7 @@ BOOL __fastcall HasShield(D2UnitStrc * pUnit) {
     }
 
     uint8_t nComponent = pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->Components[7] : 0;
-    uint32_t dwItemCode = DATATBLS::OverlayTbls::MONSTER_GetComponentOverlay(pUnit, 7, nComponent);
+    uint32_t dwItemCode = DATATBLS::OverlayTbls::MonsterGetComponentOverlay(pUnit, 7, nComponent);
     if (!dwItemCode) {
       return 0;
     }
@@ -2292,13 +2292,13 @@ int32_t __stdcall GetBlockRate(D2UnitStrc * pUnit, BOOL bExpansion) {
 
     switch (eUnitType) {
       case UNIT_PLAYER:
-        if (INVENTORY::Inventory::INVENTORY_GetEquippedShield(pUnit->pInventory, nullptr)) {
-          nToBlock = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_toblock, 0);
+        if (INVENTORY::Inventory::GetEquippedShield(pUnit->pInventory, nullptr)) {
+          nToBlock = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_toblock, 0);
           nClassId = UnitGetClass(pUnit);
           nToBlock += (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? ITEMS::Items::sgptDataTable->pTxtCharStats + nClassId : nullptr)->BlockFactor;
           if (bExpansion) {
-            nDexterity = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
-            nLevel = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+            nDexterity = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
+            nLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
             if (nLevel <= 1) {
               nLevel = 1;
             }
@@ -2317,7 +2317,7 @@ int32_t __stdcall GetBlockRate(D2UnitStrc * pUnit, BOOL bExpansion) {
           }
         }
         if (nShieldFlag || HasShield(pUnit)) {
-          nToBlock = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_toblock, 0);
+          nToBlock = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_toblock, 0);
         }
         break;
     }
@@ -2342,7 +2342,7 @@ D2UnitStrc * __stdcall GetEquippedWeapon(D2UnitStrc * pUnit) {
       return nullptr;
     }
 
-    BOOL bHasWeapon = INVENTORY::Inventory::INVENTORY_GetEquippedWeaponInfo(tmp1, &pUnit, &nBodyLoc, &bSwitch);
+    BOOL bHasWeapon = INVENTORY::Inventory::GetEquippedWeaponInfo(tmp1, &pUnit, &nBodyLoc, &bSwitch);
     return bHasWeapon ? (D2UnitStrc*)pUnit : nullptr;
 }
 
@@ -2362,22 +2362,22 @@ int32_t __stdcall GetMeleeRange(D2UnitStrc * pUnit) {
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
         {
-          bEquippedWeapon = INVENTORY::Inventory::INVENTORY_GetEquippedWeaponInfo(pUnit->pInventory, &pUnit, &nBodyLoc, &bWeaponSwitch);
+          bEquippedWeapon = INVENTORY::Inventory::GetEquippedWeaponInfo(pUnit->pInventory, &pUnit, &nBodyLoc, &bWeaponSwitch);
           if (!bEquippedWeapon) {
             break;
           }
 
-          nRangeAdder = ITEMS::Items::ITEM_GetItemsTxt_nRangeAdder(pUnit);
+          nRangeAdder = ITEMS::Items::GetItemsTxtRangeAdder(pUnit);
           return (uint32_t)nRangeAdder;
         }
       case UNIT_MONSTER:
         {
-          pMonStats2 = DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
+          pMonStats2 = DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
           if (pMonStats2) {
             int nMeleeRng = pMonStats2->MeleeRng;
             if (nMeleeRng == 0xff) {
               // The weapon class is written as a uint32_t into the low half of the pUnit slot; compare only that half.
-              COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit_00, pUnit_00->pInventory, (uint32_t*)&pUnit, -1, 1);
+              COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit_00, pUnit_00->pInventory, (uint32_t*)&pUnit, -1, 1);
               return (uint32_t)(uintptr_t)pUnit == 0x6 ? 0x2 : 0;
             }
 
@@ -2460,7 +2460,7 @@ BOOL __stdcall TestCollisionByCoordinates(D2UnitStrc * pUnit, int32_t nX, int32_
       return 0;
     }
 
-    D2RoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -2507,7 +2507,7 @@ BOOL __stdcall TestCollisionWithUnit(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, in
         exit(-1);
       }
 
-      pRoom = UNITS_GetRoom(pUnit);
+      pRoom = UnitGetRoom(pUnit);
       if (!pRoom) {
         return 0;
       }
@@ -2523,14 +2523,14 @@ BOOL __stdcall TestCollisionWithUnit(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, in
     }
 }
 
-// Tests whether two units collide, temporarily suppressing each unit's own collision contribution if its collision type matches the provided eCollisionFlag. Fetches dynamic-path positions for both units, calls PATH_RemoveUnitCollision on each flagged unit, invokes TestCollision with their sizes, then restores collision via PATH_AddUnitCollision. Returns FALSE if either unit is null or has no room.
+// Tests whether two units collide, temporarily suppressing each unit's own collision contribution if its collision type matches the provided eCollisionFlag. Fetches dynamic-path positions for both units, calls RemoveUnitCollision on each flagged unit, invokes TestCollision with their sizes, then restores collision via AddUnitCollision. Returns FALSE if either unit is null or has no room.
 // 1.14d mac: 0019228f
 BOOL __stdcall TestCollisionBetweenInteractingUnits(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t eCollisionFlag) {
     if (!pUnit || !pUnit2) {
       return 0;
     }
 
-    D2RoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -2542,20 +2542,20 @@ BOOL __stdcall TestCollisionBetweenInteractingUnits(D2UnitStrc * pUnit, D2UnitSt
     BOOL bUnitCollisionRemoved = FALSE;
     BOOL bUnit2CollisionRemoved = FALSE;
     if (eCollisionFlag & D2Common::Units::GetCollisionType(pUnit)) {
-      bUnitCollisionRemoved = PATH::DynamicPath::PATH_RemoveUnitCollision(pUnit, 0);
+      bUnitCollisionRemoved = PATH::DynamicPath::RemoveUnitCollision(pUnit, 0);
     }
 
     if (eCollisionFlag & D2Common::Units::GetCollisionType(pUnit2)) {
-      bUnit2CollisionRemoved = PATH::DynamicPath::PATH_RemoveUnitCollision(pUnit2, 0);
+      bUnit2CollisionRemoved = PATH::DynamicPath::RemoveUnitCollision(pUnit2, 0);
     }
 
     BOOL bCollides = D2Common::Units::TestCollision(nX1, nY1, GetUnitSizeX(pUnit), nX2, nY2, GetUnitSizeX(pUnit2), pRoom, eCollisionFlag);
     if (bUnitCollisionRemoved) {
-      PATH::DynamicPath::PATH_AddUnitCollision(pUnit);
+      PATH::DynamicPath::AddUnitCollision(pUnit);
     }
 
     if (bUnit2CollisionRemoved) {
-      PATH::DynamicPath::PATH_AddUnitCollision(pUnit2);
+      PATH::DynamicPath::AddUnitCollision(pUnit2);
     }
 
     return bCollides;
@@ -2568,7 +2568,7 @@ BOOL __stdcall IsInMeleeRange(D2UnitStrc * pUnit, D2UnitStrc * pTarget, int32_t 
       return 0;
     }
     if (GetTypeInline(pTarget) == UNIT_MONSTER) {
-      int nBaseId = DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pTarget);
+      int nBaseId = DATATBLS::MonsterTbls::MonStatsGetBaseId(pTarget);
       if (nBaseId < 0 || nBaseId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
         nBaseId = -1;
       }
@@ -2627,8 +2627,8 @@ BOOL __stdcall IsInMovingMode(D2UnitStrc * pUnit) {
             case eD2PlayerAnimMode_ns::Attack2:
 
             case eD2PlayerAnimMode_ns::Block:
-              nLine = DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pUnit);
-            nLine = DATATBLS::MonsterTbls::ValidateClassId(nLine);
+              nLine = DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
+            nLine = DATATBLS::MonsterTbls::CheckClassId(nLine);
             return (uint32_t)(nLine == 0x6e);
           }
 
@@ -2651,12 +2651,12 @@ BOOL __stdcall IsInMovingModeEx(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00192703
-uint32_t __stdcall UNITS_GetHealingCost(D2UnitStrc * nMpDeficit) {
+uint32_t __stdcall GetHealingCost(D2UnitStrc * nMpDeficit) {
     D2UnitStrc* pUnit = nMpDeficit;
-    uint32_t nMaxHp = Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
-    uint32_t nMaxMp = Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pUnit);
-    uint32_t nHp = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-    uint32_t nMp = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    uint32_t nMaxHp = Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    uint32_t nMaxMp = Stats::StatsEx::GetMaxManaFromUnit(pUnit);
+    uint32_t nHp = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+    uint32_t nMp = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
     uint32_t nHpLack = 0;
     uint32_t nMpLack = 0;
     if (nMaxHp > nHp) {
@@ -2669,13 +2669,13 @@ uint32_t __stdcall UNITS_GetHealingCost(D2UnitStrc * nMpDeficit) {
       return 0;
     }
 
-    int nLevel = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    int nLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     return (uint32_t)(nLevel * (nHpLack + nMpLack)) >> 2;
 }
 
 // 1.14d mac: 001927a7
 int32_t __stdcall GetInventoryGoldLimit(D2UnitStrc * pUnit) {
-    int32_t nLevel = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
+    int32_t nLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     return nLevel * 10000;
 }
 
@@ -3070,7 +3070,7 @@ BOOL __stdcall IsCorpseUseable(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    D2MonStats2Txt* pMonStats2 = DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
+    D2MonStats2Txt* pMonStats2 = DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
     if (!pMonStats2) {
       return 0;
     }
@@ -3081,7 +3081,7 @@ BOOL __stdcall IsCorpseUseable(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    _bHasPassiveState = DATATBLS::ItemStats::STATES_HasUdeadFlagState(pUnit);
+    _bHasPassiveState = DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit);
     return (uint32_t)!_bHasPassiveState;
 }
 
@@ -3133,8 +3133,8 @@ BOOL __stdcall IsObjectInInteractRange(D2UnitStrc * pUnit, D2UnitStrc * pObject)
     return nUnitX >= nLeft - 1 && nUnitX <= nLeft + 1 && nUnitY >= nTop - 1 && nUnitY <= nTop + 1;
 }
 
-// 1.14d mac: 0018f0f4 D2Common::Units::Units::RemoveCollision_Vector
-void __stdcall RemoveCollision_Vector(D2UnitStrc * pUnit) {
+// 1.14d mac: 0018f0f4 D2Common::Units::Units::RemoveCollisionVector
+void __stdcall RemoveCollisionVector(D2UnitStrc * pUnit) {
     int32_t nY;
     int32_t nX;
     eD2UnitType eUnitType = UnitGetType(pUnit);
@@ -3156,12 +3156,12 @@ void __stdcall RemoveCollision_Vector(D2UnitStrc * pUnit) {
     }
 
     int32_t eCollisionFlag = D2Common::Units::GetCollisionType(pUnit);
-    Collision::RemoveCollision_Vector(UNITS_GetRoom(pUnit), nX, nY, GetUnitSizeX(pUnit), GetUnitSizeY(pUnit), eCollisionFlag);
+    Collision::RemoveCollisionVector(UnitGetRoom(pUnit), nX, nY, GetUnitSizeX(pUnit), GetUnitSizeY(pUnit), eCollisionFlag);
 }
 
 // Returns the current facing direction (0–15) for a unit based on its path. For objects/portals uses the static path position; for units with a dynamic path, compares current XY to the next-step waypoint (SP1). If both X and Y match (unit is at its next waypoint), falls back to DynamicPath::UpdateDirection. Otherwise calls GetDirectionToCoords toward the next SP1 position.
 // 1.14d mac: 00190b84
-uint8_t __stdcall PATH_GetCurrentDirection(D2UnitStrc * pUnit) {
+uint8_t __stdcall PathGetCurrentDirection(D2UnitStrc * pUnit) {
     uint32_t nCurPos;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe83);
@@ -3212,7 +3212,7 @@ D2UnitStrc * __stdcall GetWeaponBySkill(D2UnitStrc * pUnit, int32_t nParam) {
       return nullptr;
     }
 
-    INVENTORY::Inventory::INVENTORY_GetEquippedWeaponInfo(pInventory, &pEquippedWeapon, &eEquipBodyLoc, &bIsDualWieldSlot);
+    INVENTORY::Inventory::GetEquippedWeaponInfo(pInventory, &pEquippedWeapon, &eEquipBodyLoc, &bIsDualWieldSlot);
     if (CanDualWield(pUnit)) {
       D2SkillStrc* pSkill = Skills::GetCurrentSkill(pUnit->pSkillsList);
       if (!pSkill) {
@@ -3227,14 +3227,14 @@ D2UnitStrc * __stdcall GetWeaponBySkill(D2UnitStrc * pUnit, int32_t nParam) {
       D2UnitStrc* pSelectedWeapon = nullptr;
       switch (pSkillsTxt->weapsel) {
         case 1:
-          pSelectedWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, 6);
+          pSelectedWeapon = INVENTORY::Inventory::FindWornItemByType(pInventory, 6);
           break;
 
         case 2: {
-          int32_t nSkillFlags = Skills::SKILL_GetFlags(pSkill) & 0x2000;
-          pSelectedWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, 5);
-          D2UnitStrc* pOtherWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, 6);
-          if (!pSelectedWeapon || !ITEMS::Items::ITEMS_IsA(pSelectedWeapon, ITEMTYPE_Weapon) || pOtherWeapon && ITEMS::Items::ITEMS_IsA(pOtherWeapon, ITEMTYPE_Weapon) && nSkillFlags) {
+          int32_t nSkillFlags = Skills::GetFlags(pSkill) & 0x2000;
+          pSelectedWeapon = INVENTORY::Inventory::FindWornItemByType(pInventory, 5);
+          D2UnitStrc* pOtherWeapon = INVENTORY::Inventory::FindWornItemByType(pInventory, 6);
+          if (!pSelectedWeapon || !ITEMS::Items::ITEMSIsA(pSelectedWeapon, ITEMTYPE_Weapon) || pOtherWeapon && ITEMS::Items::ITEMSIsA(pOtherWeapon, ITEMTYPE_Weapon) && nSkillFlags) {
             pSelectedWeapon = pOtherWeapon;
           }
           break;
@@ -3250,9 +3250,9 @@ D2UnitStrc * __stdcall GetWeaponBySkill(D2UnitStrc * pUnit, int32_t nParam) {
           }
 
           if (nFrame && (!nParam || bOtherHand)) {
-            pSelectedWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, 6);
+            pSelectedWeapon = INVENTORY::Inventory::FindWornItemByType(pInventory, 6);
           } else {
-            pSelectedWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, 5);
+            pSelectedWeapon = INVENTORY::Inventory::FindWornItemByType(pInventory, 5);
           }
           break;
         }
@@ -3262,14 +3262,14 @@ D2UnitStrc * __stdcall GetWeaponBySkill(D2UnitStrc * pUnit, int32_t nParam) {
           break;
 
         default:
-          pSelectedWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, 5);
-          if (!pSelectedWeapon || !ITEMS::Items::ITEMS_IsA(pSelectedWeapon, ITEMTYPE_Weapon)) {
-            pSelectedWeapon = INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, 6);
+          pSelectedWeapon = INVENTORY::Inventory::FindWornItemByType(pInventory, 5);
+          if (!pSelectedWeapon || !ITEMS::Items::ITEMSIsA(pSelectedWeapon, ITEMTYPE_Weapon)) {
+            pSelectedWeapon = INVENTORY::Inventory::FindWornItemByType(pInventory, 6);
           }
           break;
       }
 
-      if (ITEMS::Items::ITEMS_IsA(pSelectedWeapon, ITEMTYPE_Weapon) && ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pSelectedWeapon)) {
+      if (ITEMS::Items::ITEMSIsA(pSelectedWeapon, ITEMTYPE_Weapon) && ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pSelectedWeapon)) {
         return pSelectedWeapon;
       }
       return pEquippedWeapon;
@@ -3278,10 +3278,10 @@ D2UnitStrc * __stdcall GetWeaponBySkill(D2UnitStrc * pUnit, int32_t nParam) {
     return pEquippedWeapon;
 }
 
-// Returns the weapon animation-class field used to drive a player unit's attack/cast animation selection. Resolves the unit's effective type/class/anim-mode through SKILLS_GetStateTransformGfx (handling shape-shift transforms). Only meaningful for players in Attack1/Attack2 or (when dual-wield capable) Skill3/Skill4 modes: fetches the relevant weapon via GetWeaponBySkill, reads its weapon anim class (ITEM_GetWeaponAnimClass), and indexes gdwUnitStrucFieldMask by (transformed-class * 7 + animclass) to return the field mask/value. Returns 0 for non-players or other modes. pUnit = the unit being animated.
+// Returns the weapon animation-class field used to drive a player unit's attack/cast animation selection. Resolves the unit's effective type/class/anim-mode through GetStateTransformGfx (handling shape-shift transforms). Only meaningful for players in Attack1/Attack2 or (when dual-wield capable) Skill3/Skill4 modes: fetches the relevant weapon via GetWeaponBySkill, reads its weapon anim class (GetWeaponAnimClass), and indexes gdwUnitStrucFieldMask by (transformed-class * 7 + animclass) to return the field mask/value. Returns 0 for non-players or other modes. pUnit = the unit being animated.
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 0018f770
-uint32_t __stdcall UNITS_GetFrameBonus(D2UnitStrc * pUnit) {
+uint32_t __stdcall GetFrameBonus(D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
     static uint32_t gaClassWeaponFrameBonus[98] = {
     0x1,
@@ -3382,11 +3382,11 @@ uint32_t __stdcall UNITS_GetFrameBonus(D2UnitStrc * pUnit) {
     0x0,
     0x0,
     0x0
-}; D2_STATIC_GUARD(gaClassWeaponFrameBonus, "D2Common::Units::UNITS_GetFrameBonus::gaClassWeaponFrameBonus");
+}; D2_STATIC_GUARD(gaClassWeaponFrameBonus, "D2Common::Units::GetFrameBonus::gaClassWeaponFrameBonus");
     eD2UnitType eUnitType = GetTypeInline(pUnit);
     int nClassId = GetClassIdInline(pUnit);
     int nAnimMode = GetAnimModeInline(pUnit);
-    Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNITS\\Units.cpp", 0x118a);
+    Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNITS\\Units.cpp", 0x118a);
     if (eUnitType != UNIT_PLAYER) {
       return 0;
     }
@@ -3397,7 +3397,7 @@ uint32_t __stdcall UNITS_GetFrameBonus(D2UnitStrc * pUnit) {
         D2UnitStrc* pWeapon = GetWeaponBySkill(pUnit, 1);
         uint16_t wAnimClass = 0;
         if (pWeapon) {
-          wAnimClass = ITEMS::Items::ITEM_GetWeaponAnimClass(pWeapon);
+          wAnimClass = ITEMS::Items::GetWeaponAnimClass(pWeapon);
         }
         return gaClassWeaponFrameBonus[wAnimClass * CLASS_COUNT + nClassId];
       }
@@ -3407,7 +3407,7 @@ uint32_t __stdcall UNITS_GetFrameBonus(D2UnitStrc * pUnit) {
           D2UnitStrc* pWeapon = GetWeaponBySkill(pUnit, 1);
           uint16_t wAnimClass = 0;
           if (pWeapon) {
-            wAnimClass = ITEMS::Items::ITEM_GetWeaponAnimClass(pWeapon);
+            wAnimClass = ITEMS::Items::GetWeaponAnimClass(pWeapon);
           }
           return gaClassWeaponFrameBonus[wAnimClass * CLASS_COUNT + nClassId];
         }
@@ -3426,7 +3426,7 @@ uint32_t __fastcall GetHitClassForPlayerOrMonster(D2UnitStrc * pUnit) {
       uint8_t byHitClass;
       pWeapon = GetWeaponBySkill(pUnit, 0);
       if (pWeapon) {
-        byHitClass = ITEMS::Items::ITEM_GetItemsTxt_bHitClass(pWeapon);
+        byHitClass = ITEMS::Items::GetItemsTxtHitClass(pWeapon);
         return (uint32_t)byHitClass;
       }
 
@@ -3436,7 +3436,7 @@ uint32_t __fastcall GetHitClassForPlayerOrMonster(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    D2MonStats2Txt* pMonStats2 = DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
+    D2MonStats2Txt* pMonStats2 = DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
     if (pMonStats2) {
       return (uint32_t)(uint8_t)pMonStats2->HitClass;
     }
@@ -3449,14 +3449,14 @@ uint32_t __fastcall GetWeaponClass(D2UnitStrc * pUnit) {
     D2UnitStrc* pWeapon = GetWeaponBySkill(pUnit, 1);
     if (pWeapon) {
       uint16_t wWeaponClass;
-      wWeaponClass = ITEMS::Items::ITEM_GetWeaponAnimClass(pWeapon);
+      wWeaponClass = ITEMS::Items::GetWeaponAnimClass(pWeapon);
       return (uint32_t)wWeaponClass;
     }
 
     return 0;
 }
 
-// Activates/deactivates item stat lists for dual-wield players based on the skill currently being cast (nParam). Calls GetWeaponBySkill to determine the active weapon, compares it to the equipped weapon, and calls STATLIST_SetItemStatActive to mark the correct weapon's stat list active (1) and the other inactive (0). No-ops if the unit cannot dual-wield.
+// Activates/deactivates item stat lists for dual-wield players based on the skill currently being cast (nParam). Calls GetWeaponBySkill to determine the active weapon, compares it to the equipped weapon, and calls SetItemStatActive to mark the correct weapon's stat list active (1) and the other inactive (0). No-ops if the unit cannot dual-wield.
 // 1.14d mac: 0019061f
 void __stdcall UpdateDualWieldStats(D2UnitStrc * pUnit, int32_t nParam) {
     D2UnitStrc* pPrimaryWeapon;
@@ -3469,42 +3469,42 @@ void __stdcall UpdateDualWieldStats(D2UnitStrc * pUnit, int32_t nParam) {
     D2UnitStrc* pEquippedWeapon = INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
     if (!pActiveWeapon) {
       if (pEquippedWeapon) {
-        pActiveWeapon = Stats::StatsEx::SEVER_ITEM_GetOwner(pEquippedWeapon, nullptr);
+        pActiveWeapon = Stats::StatsEx::SeverItemGetOwner(pEquippedWeapon, nullptr);
         if (pActiveWeapon) {
-          Stats::StatsEx::STATLIST_SetItemStatActive(pUnit, pEquippedWeapon, 1);
+          Stats::StatsEx::SetItemStatActive(pUnit, pEquippedWeapon, 1);
           return;
         }
       }
     } else if (pActiveWeapon == pEquippedWeapon) {
       pActiveWeapon = INVENTORY::Inventory::GetPrimaryWeapon(pUnit->pInventory);
       if (pEquippedWeapon) {
-        pPrimaryWeapon = Stats::StatsEx::SEVER_ITEM_GetOwner(pEquippedWeapon, nullptr);
+        pPrimaryWeapon = Stats::StatsEx::SeverItemGetOwner(pEquippedWeapon, nullptr);
         if (pPrimaryWeapon) {
-          Stats::StatsEx::STATLIST_SetItemStatActive(pUnit, pEquippedWeapon, 1);
+          Stats::StatsEx::SetItemStatActive(pUnit, pEquippedWeapon, 1);
         }
       }
       if (pActiveWeapon) {
-        pEquippedWeapon = Stats::StatsEx::SEVER_ITEM_GetOwner(pActiveWeapon, nullptr);
+        pEquippedWeapon = Stats::StatsEx::SeverItemGetOwner(pActiveWeapon, nullptr);
         if (pEquippedWeapon) {
-          Stats::StatsEx::STATLIST_SetItemStatActive(pUnit, pActiveWeapon, 0);
+          Stats::StatsEx::SetItemStatActive(pUnit, pActiveWeapon, 0);
           return;
         }
       }
     } else {
-      pPrimaryWeapon = Stats::StatsEx::SEVER_ITEM_GetOwner(pActiveWeapon, nullptr);
+      pPrimaryWeapon = Stats::StatsEx::SeverItemGetOwner(pActiveWeapon, nullptr);
       if (pPrimaryWeapon) {
-        Stats::StatsEx::STATLIST_SetItemStatActive(pUnit, pActiveWeapon, 1);
+        Stats::StatsEx::SetItemStatActive(pUnit, pActiveWeapon, 1);
       }
       if (pEquippedWeapon) {
-        pActiveWeapon = Stats::StatsEx::SEVER_ITEM_GetOwner(pEquippedWeapon, nullptr);
+        pActiveWeapon = Stats::StatsEx::SeverItemGetOwner(pEquippedWeapon, nullptr);
         if (pActiveWeapon) {
-          Stats::StatsEx::STATLIST_SetItemStatActive(pUnit, pEquippedWeapon, 0);
+          Stats::StatsEx::SetItemStatActive(pUnit, pEquippedWeapon, 0);
         }
       }
     }
 }
 
-// Returns the visual component index for an item equipped on a unit. For arm-slot items (L_ARM/R_ARM), checks both arm slots for non-broken items; if both slots are occupied with one-handed weapons and the unit can dual-wield, returns component 6 for the secondary weapon. Falls back to ITEM_GetItemsTxt_bComponent for the default component from ItemsTxt.
+// Returns the visual component index for an item equipped on a unit. For arm-slot items (L_ARM/R_ARM), checks both arm slots for non-broken items; if both slots are occupied with one-handed weapons and the unit can dual-wield, returns component 6 for the secondary weapon. Falls back to GetItemsTxtComponent for the default component from ItemsTxt.
 // 1.14d mac: 001927d3
 uint8_t __stdcall GetItemComponent(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
     D2UnitStrc* pLeftArmItem;
@@ -3514,14 +3514,14 @@ uint8_t __stdcall GetItemComponent(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
     if (eBodyLoc == BODYLOC_L_ARM || eBodyLoc == BODYLOC_R_ARM) {
       D2UnitStrc* pRightArmItem;
       pInventory = pUnit->pInventory;
-      pRightArmItem = INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-      bNotBroken = ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pRightArmItem);
+      pRightArmItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+      bNotBroken = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pRightArmItem);
       if (!bNotBroken) {
         pRightArmItem = 0;
       }
 
-      pLeftArmItem = INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
-      bNotBroken = ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pLeftArmItem);
+      pLeftArmItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+      bNotBroken = ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pLeftArmItem);
       if (!bNotBroken) {
         pLeftArmItem = 0;
       }
@@ -3542,7 +3542,7 @@ uint8_t __stdcall GetItemComponent(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
       }
     }
 
-    uint8_t byComponent = ITEMS::Items::ITEM_GetItemsTxt_bComponent(pItem);
+    uint8_t byComponent = ITEMS::Items::GetItemsTxtComponent(pItem);
     return byComponent;
 }
 
@@ -3562,7 +3562,7 @@ void __stdcall AdvanceAnimFrame(D2UnitStrc * pUnit) {
       }
 
       pUnit->nFrameCount -= pUnit->nSeqAnimSpeed;
-      iVar1 = UpdateSequenceMode(pUnit, nSeqMode);
+      iVar1 = sUpdateSequenceMode(pUnit, nSeqMode);
       if (iVar1) {
         pUnit->eUnitFlags |= UNITFLAG_SQGFXCHANGE;
         return;
@@ -3595,7 +3595,7 @@ void __stdcall AdvanceAnimFrame(D2UnitStrc * pUnit) {
 
         pUnit->nGfxCurrentFrame -= pUnit->nFrameCount;
         nPrevFrame = 0;
-        pUnit->nGfxCurrentFrame += UNITS_GetFrameBonus(pUnit) << 8;
+        pUnit->nGfxCurrentFrame += GetFrameBonus(pUnit) << 8;
       }
 
       int nLastFrame = pUnit->nGfxCurrentFrame >> 8;
@@ -3669,7 +3669,7 @@ static inline BOOL UNITS_IsKnockbackMode(eD2UnitType eUnitType, int32_t nAnimMod
     return FALSE;
 }
 
-// Recomputes a unit's animation speed (nAnimSpeed / nSeqAnimSpeed) and movement velocities for its current anim mode. Resolves the effective composite anim-mode/class via SKILLS_GetStateTransformGfx + SetAnimData, then branches per mode: sequence-transition uses FRW-diminished rate; Block/TownWalk applies FBR (+holy shield bonus); GetHit/Run apply FHR; KnockBack/Skill1 use fixed frame time + 0x1000 velocity; walk modes scale base walk velocity by velocitypercent and set dynamic-path velocities; attack modes combine attackrate, dual-wield averaging of both weapon attackrates, sequence penalty, and SKILL_CalcAttackFrames. All speeds clamped to [.. ,0x7FFF]. Pure recompute on pUnit fields; szFile/nLine are caller source-location for sub-calls. No-op if pUnit null or eUnitType>4 / ==missile.
+// Recomputes a unit's animation speed (nAnimSpeed / nSeqAnimSpeed) and movement velocities for its current anim mode. Resolves the effective composite anim-mode/class via GetStateTransformGfx + SetAnimData, then branches per mode: sequence-transition uses FRW-diminished rate; Block/TownWalk applies FBR (+holy shield bonus); GetHit/Run apply FHR; KnockBack/Skill1 use fixed frame time + 0x1000 velocity; walk modes scale base walk velocity by velocitypercent and set dynamic-path velocities; attack modes combine attackrate, dual-wield averaging of both weapon attackrates, sequence penalty, and CalcAttackFrames. All speeds clamped to [.. ,0x7FFF]. Pure recompute on pUnit fields; szFile/nLine are caller source-location for sub-calls. No-op if pUnit null or eUnitType>4 / ==missile.
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 0018f95b
 void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine) {
@@ -3687,11 +3687,11 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
 
     int32_t nClassId = UnitGetClass(pUnit);
     int32_t nAnimMode = pUnit->eAnimMode.ePlayerMode;
-    Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNITS\\Units.cpp", 0xcb9);
+    Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNITS\\Units.cpp", 0xcb9);
     SetAnimData(pUnit, eUnitType, nClassId, nAnimMode);
     D2AnimDataRecordStrc* pAnimData = pUnit->pAnimData;
-    if (UNITS_IsAnimSpeedSetByCastRate(eUnitType, nAnimMode, pUnit)) {
-      int32_t nRate = GetDiminishedStat(pUnit, 2) + 100;
+    if (sIsAnimSpeedSetByCastRate(eUnitType, nAnimMode, pUnit)) {
+      int32_t nRate = sGetDiminishedStat(pUnit, 2) + 100;
       if (nRate > 0xaf) {
         nRate = 0xaf;
       }
@@ -3702,9 +3702,9 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
     }
 
     if (UNITS_IsBlockMode(eUnitType, nAnimMode)) {
-      int32_t nFasterBlockRate = GetDiminishedStat(pUnit, 3);
+      int32_t nFasterBlockRate = sGetDiminishedStat(pUnit, 3);
       int32_t nBlockRate = 50;
-      if (DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_holyshield)) {
+      if (DATATBLS::ItemStats::StatsGetState(pUnit, STATE_holyshield)) {
         nBlockRate = 100;
       }
 
@@ -3714,50 +3714,50 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
     }
 
     if (UNITS_IsGetHitMode(eUnitType, nAnimMode)) {
-      int32_t nRate = GetDiminishedStat(pUnit, 1) + 50;
+      int32_t nRate = sGetDiminishedStat(pUnit, 1) + 50;
       SetAnimationSpeed(pUnit, nRate * pAnimData->nAnimSpeed / 100);
       return;
     }
 
     if (UNITS_IsKnockbackMode(eUnitType, nAnimMode)) {
-      SetAnimationSpeed(pUnit, UNITS_GetAnimFrameTime(eUnitType, nClassId, nAnimMode));
+      SetAnimationSpeed(pUnit, sGetAnimFrameTime(eUnitType, nClassId, nAnimMode));
       PATH::DynamicPath::SetVelocities(pUnit->pPath.pDynamicPath, 0x1000, ".\\UNITS\\Units.cpp", 0xce9);
       return;
     }
 
-    if (UNITS_CanAnimModeUseVelocityModifier(eUnitType, nAnimMode, pUnit, nClassId)) {
+    if (sCanAnimModeUseVelocityModifier(eUnitType, nAnimMode, pUnit, nClassId)) {
       if (pUnit->pPath.pDynamicPath) {
-        int32_t nFasterMove = GetDiminishedStat(pUnit, 4);
-        int32_t nVelocityPercent = nFasterMove + Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
+        int32_t nFasterMove = sGetDiminishedStat(pUnit, 4);
+        int32_t nVelocityPercent = nFasterMove + Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
         if (nVelocityPercent < 25) {
           nVelocityPercent = 25;
         }
 
-        SetAnimationSpeed(pUnit, nVelocityPercent * UNITS_GetAnimFrameTime(eUnitType, nClassId, nAnimMode) / 100);
-        PATH::DynamicPath::SetVelocities(pUnit->pPath.pDynamicPath, nVelocityPercent * UNITS_GetBaseWalkVelocity(eUnitType, nClassId) / 100, ".\\UNITS\\Units.cpp", 0xd0a);
+        SetAnimationSpeed(pUnit, nVelocityPercent * sGetAnimFrameTime(eUnitType, nClassId, nAnimMode) / 100);
+        PATH::DynamicPath::SetVelocities(pUnit->pPath.pDynamicPath, nVelocityPercent * sGetBaseWalkVelocity(eUnitType, nClassId) / 100, ".\\UNITS\\Units.cpp", 0xd0a);
       }
       return;
     }
 
-    if (UNITS_CanAnimModeUseAttackRate(nAnimMode, eUnitType, pUnit, nClassId)) {
+    if (CanAnimModeUseAttackRate(nAnimMode, eUnitType, pUnit, nClassId)) {
       UpdateDualWieldStats(pUnit, 1);
-      int32_t nFasterAttackRate = GetDiminishedStat(pUnit, 0);
-      int32_t nRate = nFasterAttackRate + Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_attackrate, 0);
+      int32_t nFasterAttackRate = sGetDiminishedStat(pUnit, 0);
+      int32_t nRate = nFasterAttackRate + Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_attackrate, 0);
       if (CanDualWield(pUnit)) {
         D2InventoryStrc* pInventory = pUnit->pInventory;
-        D2UnitStrc* pRightHandItem = INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 4);
-        if (!ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pRightHandItem)) {
+        D2UnitStrc* pRightHandItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+        if (!ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pRightHandItem)) {
           pRightHandItem = nullptr;
         }
 
-        D2UnitStrc* pLeftHandItem = INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, 5);
-        if (!ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pLeftHandItem)) {
+        D2UnitStrc* pLeftHandItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+        if (!ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pLeftHandItem)) {
           pLeftHandItem = nullptr;
         }
 
-        if (ITEMS::Items::ITEMS_IsA(pRightHandItem, ITEMTYPE_Weapon) && ITEMS::Items::ITEMS_IsA(pLeftHandItem, ITEMTYPE_Weapon)) {
-          int32_t nRightAttackRate = Stats::StatsEx::STATSEX_GetCurrentStat(pRightHandItem, UNITSTAT_attackrate, 0);
-          int32_t nLeftAttackRate = Stats::StatsEx::STATSEX_GetCurrentStat(pLeftHandItem, UNITSTAT_attackrate, 0);
+        if (ITEMS::Items::ITEMSIsA(pRightHandItem, ITEMTYPE_Weapon) && ITEMS::Items::ITEMSIsA(pLeftHandItem, ITEMTYPE_Weapon)) {
+          int32_t nRightAttackRate = Stats::StatsEx::StatsGetCurrentStat(pRightHandItem, UNITSTAT_attackrate, 0);
+          int32_t nLeftAttackRate = Stats::StatsEx::StatsGetCurrentStat(pLeftHandItem, UNITSTAT_attackrate, 0);
           nRate += (nRightAttackRate + nLeftAttackRate) / 2 - nRightAttackRate;
         }
       }
@@ -3773,8 +3773,8 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
       }
 
       uint32_t nFrameTime = 0;
-      if (DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x26)) {
-        nFrameTime = Skills::SKILL_CalcAttackFrames(pUnit);
+      if (DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x26)) {
+        nFrameTime = Skills::CalcAttackFrames(pUnit);
       }
       if (!nFrameTime) {
         nFrameTime = pAnimData->nAnimSpeed;
@@ -3785,12 +3785,12 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
       return;
     }
 
-    if (UNITS_IsAnimModeSpeedFixed(eUnitType, nAnimMode, nClassId)) {
+    if (sIsAnimModeSpeedFixed(eUnitType, nAnimMode, nClassId)) {
       SetAnimationSpeed(pUnit, pAnimData->nAnimSpeed);
       return;
     }
 
-    int32_t nOtherAnimRate = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_other_animrate, 0);
+    int32_t nOtherAnimRate = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_other_animrate, 0);
     if (nOtherAnimRate < 15) {
       nOtherAnimRate = 15;
     } else if (nOtherAnimRate > 0xaf) {
@@ -3800,7 +3800,7 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
     SetAnimationSpeed(pUnit, nOtherAnimRate * pAnimData->nAnimSpeed / 100);
 }
 
-// Initializes a unit's animation playback state when its eAnimMode changes. Resets action frame, computes the weapon anim class into the high byte of nGfxCurrentFrame, applies state-transform gfx overrides (SKILLS_GetStateTransformGfx), then branches by eUnitType: PLAYER/MONSTER set up the sequence (InitializeSequence for the special death/sequence mode, else clear pAnimSeq and derive nFrameCount from the anim-data hash table) and recompute anim speed (UpdateAnimSpeed); OBJECT reads FrameCnt/FrameDelta/Start from Objects.txt and randomizes speed unless Sync; MISSILE derives anim speed from Missiles.txt animrate (fixed-point) and frame count from AnimLen; ITEM sets fixed speeds/frame counts for drop/ground modes. Halts via ERROR_UnrecoverableInternalError on null unit or bad object mode. Returns 1 normally.
+// Initializes a unit's animation playback state when its eAnimMode changes. Resets action frame, computes the weapon anim class into the high byte of nGfxCurrentFrame, applies state-transform gfx overrides (GetStateTransformGfx), then branches by eUnitType: PLAYER/MONSTER set up the sequence (InitializeSequence for the special death/sequence mode, else clear pAnimSeq and derive nFrameCount from the anim-data hash table) and recompute anim speed (UpdateAnimSpeed); OBJECT reads FrameCnt/FrameDelta/Start from Objects.txt and randomizes speed unless Sync; MISSILE derives anim speed from Missiles.txt animrate (fixed-point) and frame count from AnimLen; ITEM sets fixed speeds/frame counts for drop/ground modes. Halts via ERROR_UnrecoverableInternalError on null unit or bad object mode. Returns 1 normally.
 // @sourcefile .\UNITS\Units.cpp
 // 1.14d mac: 0018f4a4
 BOOL __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
@@ -3810,18 +3810,18 @@ BOOL __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
     }
 
     pUnitArg->nActionFrame = 0;
-    pUnitArg->nGfxCurrentFrame = UNITS_GetFrameBonus(pUnitArg) << 8;
+    pUnitArg->nGfxCurrentFrame = GetFrameBonus(pUnitArg) << 8;
     eD2UnitType eUnitType = GetTypeInline(pUnitArg);
     int nAnimMode = GetAnimModeInline(pUnitArg);
     int nClassId = GetClassIdInline(pUnitArg);
-    Skills::SKILLS_GetStateTransformGfx(pUnitArg, &eUnitType, &nClassId, &nAnimMode, ".\\UNITS\\Units.cpp", 0x958);
+    Skills::GetStateTransformGfx(pUnitArg, &eUnitType, &nClassId, &nAnimMode, ".\\UNITS\\Units.cpp", 0x958);
     switch (eUnitType) {
       case UNIT_PLAYER:
         if (nAnimMode == 0x3 || nAnimMode == 0x13) {
-          UNITS_AddRunVelocityBonus(pUnitArg, nClassId);
+          sAddRunVelocityBonus(pUnitArg, nClassId);
         }
         if (nAnimMode == 0x12) {
-          InitializeSequence(pUnitArg);
+          InitSequence(pUnitArg);
           UpdateAnimSpeed(pUnitArg, ".\\UNITS\\Units.cpp", 0x967);
           return 1;
         }
@@ -3831,16 +3831,16 @@ BOOL __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
         pUnitArg->nFrameCount = pUnitArg->pAnimData->nFrames << 8;
         return 1;
       case UNIT_MONSTER:
-        if (UnitGetType(pUnitArg) == UNIT_PLAYER && DATATBLS::ItemStats::UNITS_IsShapeshifted(pUnitArg)) {
+        if (UnitGetType(pUnitArg) == UNIT_PLAYER && DATATBLS::ItemStats::UnitsIsShapeshifted(pUnitArg)) {
           switch (nAnimMode) {
             case 0xd:
             case 0xf:
-              UNITS_AddRunVelocityBonus(pUnitArg, UnitGetClass(pUnitArg));
+              sAddRunVelocityBonus(pUnitArg, UnitGetClass(pUnitArg));
               break;
           }
         }
         if (nAnimMode == 0xe) {
-          InitializeSequence(pUnitArg);
+          InitSequence(pUnitArg);
           UpdateAnimSpeed(pUnitArg, ".\\UNITS\\Units.cpp", 0x97e);
           return 1;
         }
@@ -3856,7 +3856,7 @@ BOOL __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
           exit(-1);
         }
 
-        D2ObjectsTxt* pObjTxt = DATATBLS::ObjectTbls::TXT_Objects_GetLine(UnitGetClass(pUnitArg));
+        D2ObjectsTxt* pObjTxt = DATATBLS::ObjectTbls::ObjectsGetLine(UnitGetClass(pUnitArg));
         pUnitArg->nFrameCount = pObjTxt->FrameCnt[nObjectMode];
         short wFrameDelta = pObjTxt->FrameDelta[nObjectMode];
         pUnitArg->nGfxCurrentFrame = (uint32_t)pObjTxt->Start[nObjectMode] << 8;
@@ -3866,7 +3866,7 @@ BOOL __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
         }
 
         int nFrameDelta = wFrameDelta;
-        int nAnimSpeed = nFrameDelta - (wFrameDelta >> 4) + Seed::RANDOM_RandomNumberSelector(&pUnitArg->sSeed, nFrameDelta >> 3);
+        int nAnimSpeed = nFrameDelta - (wFrameDelta >> 4) + Seed::RandomRandomNumberSelector(&pUnitArg->sSeed, nFrameDelta >> 3);
         nAnimSpeed = nAnimSpeed <= 0 ? 0 : nAnimSpeed;
         if (nAnimSpeed >= 0x7fff) {
           nAnimSpeed = 0x7fff;
@@ -3908,15 +3908,15 @@ BOOL __stdcall InitAnimMode(D2UnitStrc * pUnitArg) {
 int32_t __stdcall ChangeAnimMode(D2UnitStrc * pUnit, int32_t nMode) {
     if (pUnit && UnitGetType(pUnit) != UNIT_WARP) {
       if (pUnit->eAnimMode.ePlayerMode != nMode) {
-        Unit::ROOM_LinkUnitToUpdateList(pUnit);
+        Unit::RoomLinkUnitToUpdateList(pUnit);
         pUnit->eUnitFlags |= UNITFLAG_DOUPDATE;
         pUnit->eAnimMode.ePlayerMode = nMode;
-        Stats::StatsEx::STATLIST_MarkUnitStatsChanged(pUnit);
+        Stats::StatsEx::MarkUnitStatsChanged(pUnit);
         InitAnimMode(pUnit);
         return 1;
       }
       if (UnitGetType(pUnit) != UNIT_MONSTER || pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Neutral) {
-        Unit::ROOM_LinkUnitToUpdateList(pUnit);
+        Unit::RoomLinkUnitToUpdateList(pUnit);
         pUnit->eUnitFlags |= UNITFLAG_DOUPDATE;
       }
 

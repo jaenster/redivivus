@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Inventory/Inventory.cpp",
   "functions": [
     {
-      "name": "NullSub_Unref_00611610",
+      "name": "Unknown1",
       "address": "00611610",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "NullSub_Unref_00611610"
+        "Unknown1"
       ],
       "usedTypes": [
         "D2InventoryStrc"
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "NullSub_Unref_00611640",
+      "name": "Unknown2",
       "address": "00611640",
       "lines": [
         {
@@ -38,7 +38,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "NullSub_Unref_00611640"
+        "Unknown2"
       ],
       "usedTypes": [
         "D2InventoryStrc"
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetItemInventoryNode",
+      "name": "sGetItemInventoryNode",
       "address": "0063a7e0",
       "lines": [
         {
@@ -62,7 +62,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetItemInventoryNode"
+        "sGetItemInventoryNode"
       ],
       "usedTypes": [
         "D2ItemInventoryNodeStrc",
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "name": "INVENTORY_UnlinkItemFromList",
+      "name": "sUnlinkItemFromList",
       "address": "0063a810",
       "lines": [
         {
@@ -87,7 +87,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_UnlinkItemFromList"
+        "sUnlinkItemFromList"
       ],
       "usedTypes": [
         "D2UnitDataItemStrc",
@@ -107,7 +107,7 @@
       ]
     },
     {
-      "name": "INVENTORY_IsGridRectEmpty",
+      "name": "sIsGridRectEmpty",
       "address": "0063a8a0",
       "lines": [
         {
@@ -117,7 +117,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_IsGridRectEmpty"
+        "sIsGridRectEmpty"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -150,7 +150,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FillGridRect",
+      "name": "sFillGridRect",
       "address": "0063a910",
       "lines": [
         {
@@ -160,7 +160,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FillGridRect"
+        "sFillGridRect"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -198,7 +198,7 @@
       ]
     },
     {
-      "name": "INVENTORY_RemoveItemFromGrid",
+      "name": "sRemoveItemFromGrid",
       "address": "0063a970",
       "lines": [
         {
@@ -208,10 +208,10 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_RemoveItemFromGrid",
+        "sRemoveItemFromGrid",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "ITEM_GetItemsTxt_nWidthAndHeight"
+        "GetItemsTxtWidthAndHeight"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -238,7 +238,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0063aad0",
+      "name": "IsUnitItem",
       "address": "0063aad0",
       "lines": [
         {
@@ -248,7 +248,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "Unreferenced_0063aad0"
+        "IsUnitItem"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -262,7 +262,7 @@
       ]
     },
     {
-      "name": "INVENTORY_RemoveItemFromInventory",
+      "name": "RemoveItemFromInventory",
       "address": "0063aaf0",
       "lines": [
         {
@@ -272,11 +272,11 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_RemoveItemFromInventory",
-        "INVENTORY_RemoveItemFromGrid",
-        "INVENTORY_UnlinkItemFromList",
-        "ITEM_SetItemData_nPlayerGUID",
-        "STATLIST_RemoveFromOwnerAndRecalc"
+        "RemoveItemFromInventory",
+        "sRemoveItemFromGrid",
+        "sUnlinkItemFromList",
+        "SetItemDataPlayerGUID",
+        "RemoveFromOwnerAndRecalc"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -294,7 +294,7 @@
       ]
     },
     {
-      "name": "STRUCT_CreatePlayerInventory",
+      "name": "CreatePlayerInventory",
       "address": "0063abd0",
       "lines": [
         {
@@ -304,7 +304,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "STRUCT_CreatePlayerInventory",
+        "CreatePlayerInventory",
         "AllocServerMemory",
         "memset"
       ],
@@ -326,7 +326,7 @@
       ]
     },
     {
-      "name": "STRUCT_FreeInventory",
+      "name": "FreeInventory",
       "address": "0063ac40",
       "lines": [
         {
@@ -336,8 +336,8 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "STRUCT_FreeInventory",
-        "INVENTORY_RemoveItemFromInventory",
+        "FreeInventory",
+        "RemoveItemFromInventory",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -356,7 +356,7 @@
       ]
     },
     {
-      "name": "INVENTORY_CheckDoItemBelongToInventory",
+      "name": "CheckDoItemBelongToInventory",
       "address": "0063ad50",
       "lines": [
         {
@@ -366,7 +366,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_CheckDoItemBelongToInventory"
+        "CheckDoItemBelongToInventory"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -386,7 +386,7 @@
       ]
     },
     {
-      "name": "INVENTORY_RemoveItem",
+      "name": "RemoveItem",
       "address": "0063ad90",
       "lines": [
         {
@@ -396,9 +396,9 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_RemoveItem",
-        "INVENTORY_CheckDoItemBelongToInventory",
-        "INVENTORY_RemoveItemFromInventory"
+        "RemoveItem",
+        "CheckDoItemBelongToInventory",
+        "RemoveItemFromInventory"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -417,7 +417,7 @@
       ]
     },
     {
-      "name": "ReinitializeInventoryGrid",
+      "name": "sReinitializeInventoryGrid",
       "address": "0063add0",
       "lines": [
         {
@@ -427,7 +427,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "ReinitializeInventoryGrid",
+        "sReinitializeInventoryGrid",
         "AllocServerMemory",
         "memset",
         "ReAllocServerMemory"
@@ -457,7 +457,7 @@
       ]
     },
     {
-      "name": "INVENTORY_AppendItemToList",
+      "name": "sAppendItemToList",
       "address": "0063af20",
       "lines": [
         {
@@ -467,7 +467,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_AppendItemToList"
+        "sAppendItemToList"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -487,7 +487,7 @@
       ]
     },
     {
-      "name": "INVENTORY_InsertItemInPageList",
+      "name": "sInsertItemInPageList",
       "address": "0063af70",
       "lines": [
         {
@@ -497,7 +497,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_InsertItemInPageList"
+        "sInsertItemInPageList"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -522,7 +522,7 @@
       ]
     },
     {
-      "name": "INVENTORY_PlaceItemInGrid",
+      "name": "sPlaceItemInGrid",
       "address": "0063afd0",
       "lines": [
         {
@@ -532,23 +532,23 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_PlaceItemInGrid",
-        "ITEM_GetItemsTxt_nWidthAndHeight",
+        "sPlaceItemInGrid",
+        "GetItemsTxtWidthAndHeight",
         "GetGridDimensions",
-        "ReinitializeInventoryGrid",
-        "INVENTORY_IsGridRectEmpty",
-        "UNITS_GetRoom",
+        "sReinitializeInventoryGrid",
+        "sIsGridRectEmpty",
+        "UnitGetRoom",
         "CheckFlagWithMask",
         "AllocDrlgDelete",
-        "RemoveCollision_Vector",
+        "RemoveCollisionVector",
         "RemoveUnitFromRoom",
-        "INVENTORY_RemoveItemFromInventory",
-        "INVENTORY_InsertItemInPageList",
-        "INVENTORY_FillGridRect",
+        "RemoveItemFromInventory",
+        "sInsertItemInPageList",
+        "sFillGridRect",
         "SetXForStaticUnit",
         "SetYForStaticUnit",
-        "ITEM_SetItemData_nPlayerGUID",
-        "ITEM_SetItemData_ePage"
+        "SetItemDataPlayerGUID",
+        "SetItemDataPage"
       ],
       "usedTypes": [
         "D2GridScreenCoordinates",
@@ -603,11 +603,11 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "PutItemInInventory",
-        "INVENTORY_GetItemInventoryNode",
-        "INVENTORY_RemoveItemFromInventory",
+        "sGetItemInventoryNode",
+        "RemoveItemFromInventory",
         "SetXForStaticUnit",
         "SetYForStaticUnit",
-        "ITEM_SetItemData_nPlayerGUID"
+        "SetItemDataPlayerGUID"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -631,7 +631,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetFirstItem",
+      "name": "GetFirstItem",
       "address": "0063b2c0",
       "lines": [
         {
@@ -641,7 +641,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetFirstItem"
+        "GetFirstItem"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -656,7 +656,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetLastItem",
+      "name": "GetLastItem",
       "address": "0063b2e0",
       "lines": [
         {
@@ -666,7 +666,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetLastItem"
+        "GetLastItem"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -681,7 +681,7 @@
       ]
     },
     {
-      "name": "INVENTORY_CheckItemFitsInGrid",
+      "name": "sCheckItemFitsInGrid",
       "address": "0063b300",
       "lines": [
         {
@@ -691,8 +691,8 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_CheckItemFitsInGrid",
-        "INVENTORY_IsGridRectEmpty"
+        "sCheckItemFitsInGrid",
+        "sIsGridRectEmpty"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -729,7 +729,7 @@
       ]
     },
     {
-      "name": "INVENTORY_CalcGridPlacementScore",
+      "name": "sCalcGridPlacementScore",
       "address": "0063b340",
       "lines": [
         {
@@ -739,7 +739,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_CalcGridPlacementScore"
+        "sCalcGridPlacementScore"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -773,7 +773,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FindBestPlacementWithScore",
+      "name": "sFindBestPlacementWithScore",
       "address": "0063b490",
       "lines": [
         {
@@ -783,10 +783,10 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FindBestGridPosition",
-        "INVENTORY_FindBestPlacementWithScore",
-        "INVENTORY_IsGridRectEmpty",
-        "INVENTORY_CalcGridPlacementScore"
+        "sFindBestGridPosition",
+        "sFindBestPlacementWithScore",
+        "sIsGridRectEmpty",
+        "sCalcGridPlacementScore"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -819,7 +819,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FindFirstEmptySlot",
+      "name": "sFindFirstEmptySlot",
       "address": "0063b540",
       "lines": [
         {
@@ -829,8 +829,8 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FindFirstEmptySlot",
-        "INVENTORY_IsGridRectEmpty"
+        "sFindFirstEmptySlot",
+        "sIsGridRectEmpty"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -863,7 +863,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FindPlacementSlot",
+      "name": "sFindPlacementSlot",
       "address": "0063b5e0",
       "lines": [
         {
@@ -873,9 +873,9 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FindPlacementSlot",
-        "INVENTORY_FindBestPlacementWithScore",
-        "INVENTORY_FindFirstEmptySlot"
+        "sFindPlacementSlot",
+        "sFindBestPlacementWithScore",
+        "sFindFirstEmptySlot"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -913,7 +913,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FindBestGridPosition",
+      "name": "sFindBestGridPosition",
       "address": "0063b620",
       "lines": [
         {
@@ -923,9 +923,9 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FindBestGridPosition",
-        "INVENTORY_IsGridRectEmpty",
-        "INVENTORY_CalcGridPlacementScore"
+        "sFindBestGridPosition",
+        "sIsGridRectEmpty",
+        "sCalcGridPlacementScore"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -957,7 +957,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FindBestGridPositionNonPlayer",
+      "name": "sFindBestGridPositionNonPlayer",
       "address": "0063b6e0",
       "lines": [
         {
@@ -967,8 +967,8 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FindBestGridPositionNonPlayer",
-        "INVENTORY_IsGridRectEmpty"
+        "sFindBestGridPositionNonPlayer",
+        "sIsGridRectEmpty"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -1001,7 +1001,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FindGridPositionByOwner",
+      "name": "sFindGridPositionByOwner",
       "address": "0063b790",
       "lines": [
         {
@@ -1011,9 +1011,9 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FindGridPositionByOwner",
-        "INVENTORY_FindBestGridPosition",
-        "INVENTORY_FindBestGridPositionNonPlayer"
+        "sFindGridPositionByOwner",
+        "sFindBestGridPosition",
+        "sFindBestGridPositionNonPlayer"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -1051,7 +1051,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FindGridPositionByOwner2",
+      "name": "sFindGridPositionByOwner2",
       "address": "0063b7d0",
       "lines": [
         {
@@ -1061,9 +1061,9 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FindGridPositionByOwner2",
-        "INVENTORY_FindBestGridPosition",
-        "INVENTORY_FindBestGridPositionNonPlayer"
+        "sFindGridPositionByOwner2",
+        "sFindBestGridPosition",
+        "sFindBestGridPositionNonPlayer"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -1101,7 +1101,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FindGridPositionByOwner3",
+      "name": "sFindGridPositionByOwner3",
       "address": "0063b810",
       "lines": [
         {
@@ -1111,9 +1111,9 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FindGridPositionByOwner3",
-        "INVENTORY_FindBestGridPosition",
-        "INVENTORY_FindBestGridPositionNonPlayer"
+        "sFindGridPositionByOwner3",
+        "sFindBestGridPosition",
+        "sFindBestGridPositionNonPlayer"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -1151,7 +1151,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FindItemGridPosition",
+      "name": "FindItemGridPosition",
       "address": "0063b850",
       "lines": [
         {
@@ -1161,14 +1161,14 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FindItemGridPosition",
-        "ITEM_GetItemsTxt_nWidthAndHeight",
+        "FindItemGridPosition",
+        "GetItemsTxtWidthAndHeight",
         "GetGridDimensions",
-        "ReinitializeInventoryGrid",
-        "INVENTORY_FindPlacementSlot",
-        "INVENTORY_FindGridPositionByOwner",
-        "INVENTORY_FindGridPositionByOwner2",
-        "INVENTORY_FindGridPositionByOwner3"
+        "sReinitializeInventoryGrid",
+        "sFindPlacementSlot",
+        "sFindGridPositionByOwner",
+        "sFindGridPositionByOwner2",
+        "sFindGridPositionByOwner3"
       ],
       "usedTypes": [
         "D2GridScreenCoordinates",
@@ -1207,7 +1207,7 @@
       ]
     },
     {
-      "name": "INVENTORY_AutoPlaceItemInGrid",
+      "name": "AutoPlaceItemInGrid",
       "address": "0063b950",
       "lines": [
         {
@@ -1217,9 +1217,9 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_AutoPlaceItemInGrid",
-        "INVENTORY_FindItemGridPosition",
-        "INVENTORY_PlaceItemInGrid"
+        "AutoPlaceItemInGrid",
+        "FindItemGridPosition",
+        "sPlaceItemInGrid"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1260,7 +1260,7 @@
       ]
     },
     {
-      "name": "INVENTORY_CheckGridCollisions",
+      "name": "CheckGridCollisions",
       "address": "0063b9d0",
       "lines": [
         {
@@ -1270,10 +1270,10 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_CheckGridCollisions",
-        "ITEM_GetItemsTxt_nWidthAndHeight",
+        "CheckGridCollisions",
+        "GetItemsTxtWidthAndHeight",
         "GetGridDimensions",
-        "ReinitializeInventoryGrid"
+        "sReinitializeInventoryGrid"
       ],
       "usedTypes": [
         "D2GridScreenCoordinates",
@@ -1321,7 +1321,7 @@
       ]
     },
     {
-      "name": "INVENTORY_CheckGridOccupancy",
+      "name": "CheckGridOccupancy",
       "address": "0063bb20",
       "lines": [
         {
@@ -1331,11 +1331,11 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_CheckGridOccupancy",
-        "ITEM_GetItemsTxt_nWidthAndHeight",
+        "CheckGridOccupancy",
+        "GetItemsTxtWidthAndHeight",
         "GetGridDimensions",
-        "ReinitializeInventoryGrid",
-        "TXT_Items_GetLine"
+        "sReinitializeInventoryGrid",
+        "ItemsGetLine"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -1384,7 +1384,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0063bcb0",
+      "name": "Unknown3",
       "address": "0063bcb0",
       "lines": [
         {
@@ -1394,7 +1394,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "Unreferenced_0063bcb0"
+        "Unknown3"
       ],
       "dh": "d6e5416b",
       "paramStorage": [
@@ -1417,7 +1417,7 @@
       ]
     },
     {
-      "name": "INVENTORY_PlaceItemAtCoords",
+      "name": "PlaceItemAtCoords",
       "address": "0063bcc0",
       "lines": [
         {
@@ -1427,8 +1427,8 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_PlaceItemAtCoords",
-        "INVENTORY_PlaceItemInGrid"
+        "PlaceItemAtCoords",
+        "sPlaceItemInGrid"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1469,7 +1469,7 @@
       ]
     },
     {
-      "name": "UnusedDebug",
+      "name": "Debug",
       "address": "0063bcf0",
       "lines": [
         {
@@ -1479,7 +1479,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "UnusedDebug"
+        "Debug"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1561,7 +1561,7 @@
       "calledFunctions": [
         "GetUnitAndXAndY",
         "GetGridDimensions",
-        "ReinitializeInventoryGrid",
+        "sReinitializeInventoryGrid",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit"
       ],
@@ -1606,7 +1606,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetItemAtBodyLoc",
+      "name": "GetItemAtBodyLoc",
       "address": "0063bdb0",
       "lines": [
         {
@@ -1616,8 +1616,8 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetItemAtBodyLoc",
-        "INVENTORY_PlaceItemInGrid"
+        "GetItemAtBodyLoc",
+        "sPlaceItemInGrid"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1641,7 +1641,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetItemByGridOffset",
+      "name": "GetItemByGridOffset",
       "address": "0063bde0",
       "lines": [
         {
@@ -1651,8 +1651,8 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetItemByGridOffset",
-        "ReinitializeInventoryGrid"
+        "GetItemByGridOffset",
+        "sReinitializeInventoryGrid"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -1674,7 +1674,7 @@
       ]
     },
     {
-      "name": "NullSub_2Arg",
+      "name": "Unknown5",
       "address": "0063be30",
       "lines": [
         {
@@ -1684,7 +1684,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "NullSub_2Arg"
+        "Unknown5"
       ],
       "usedTypes": [
         "D2InventoryStrc"
@@ -1702,7 +1702,7 @@
       ]
     },
     {
-      "name": "INVENTORY_HasEquippedWeaponClass",
+      "name": "HasEquippedWeaponClass",
       "address": "0063be40",
       "lines": [
         {
@@ -1712,9 +1712,9 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_HasEquippedWeaponClass",
-        "ReinitializeInventoryGrid",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled",
+        "HasEquippedWeaponClass",
+        "sReinitializeInventoryGrid",
+        "CheckIfItemIsNotBrokenAndNotDisabled",
         "HasWeaponClass"
       ],
       "usedTypes": [
@@ -1747,8 +1747,8 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "GetEquipedWeapon",
-        "ReinitializeInventoryGrid",
-        "ITEMS_IsA"
+        "sReinitializeInventoryGrid",
+        "ITEMSIsA"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -1776,8 +1776,8 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "GetPrimaryWeapon",
-        "ReinitializeInventoryGrid",
-        "ITEMS_IsA"
+        "sReinitializeInventoryGrid",
+        "ITEMSIsA"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -1794,7 +1794,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FindWornItemByType",
+      "name": "FindWornItemByType",
       "address": "0063c050",
       "lines": [
         {
@@ -1804,11 +1804,11 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FindWornItemByType",
-        "ReinitializeInventoryGrid",
+        "FindWornItemByType",
+        "sReinitializeInventoryGrid",
         "GetEquipedWeapon",
-        "ITEM_GetWeaponAnimClass",
-        "ITEM_GetItemsTxt_bComponent"
+        "GetWeaponAnimClass",
+        "GetItemsTxtComponent"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -1831,7 +1831,7 @@
       ]
     },
     {
-      "name": "INVENTORY_IsItemLocationValid",
+      "name": "IsItemLocationValid",
       "address": "0063c110",
       "lines": [
         {
@@ -1841,7 +1841,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_IsItemLocationValid",
+        "IsItemLocationValid",
         "GetXPosFromDynamicPathUnit"
       ],
       "usedTypes": [
@@ -1862,7 +1862,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetItemXPosition",
+      "name": "GetItemXPosition",
       "address": "0063c150",
       "lines": [
         {
@@ -1872,7 +1872,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetItemXPosition",
+        "GetItemXPosition",
         "GetXPosFromDynamicPathUnit"
       ],
       "usedTypes": [
@@ -1893,7 +1893,7 @@
       ]
     },
     {
-      "name": "INVENTORY_SetCursorItem",
+      "name": "SetCursorItem",
       "address": "0063c180",
       "lines": [
         {
@@ -1903,8 +1903,8 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_SetCursorItem",
-        "INVENTORY_RemoveItemFromInventory"
+        "SetCursorItem",
+        "RemoveItemFromInventory"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1924,7 +1924,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetHandItem",
+      "name": "INVENTORYGetHandItem",
       "address": "0063c1e0",
       "lines": [
         {
@@ -1934,7 +1934,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetHandItem"
+        "INVENTORYGetHandItem"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1949,7 +1949,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FindBackpackItemForStack",
+      "name": "FindBackpackItemForStack",
       "address": "0063c200",
       "lines": [
         {
@@ -1959,13 +1959,13 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FindBackpackItemForStack",
-        "UNITS_GetInventoryRecordId",
+        "FindBackpackItemForStack",
+        "GetInventoryRecordId",
         "GetGridDimensions",
-        "ReinitializeInventoryGrid",
-        "ITEMS_AreStackablesEqual",
-        "STATSEX_GetCurrentStat",
-        "ITEM_GetMaxStack"
+        "sReinitializeInventoryGrid",
+        "AreStackablesEqual",
+        "StatsGetCurrentStat",
+        "GetMaxStack"
       ],
       "usedTypes": [
         "D2GridScreenCoordinates",
@@ -1992,7 +1992,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FindEquippedItemForStack",
+      "name": "FindEquippedItemForStack",
       "address": "0063c2f0",
       "lines": [
         {
@@ -2002,11 +2002,11 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FindEquippedItemForStack",
-        "ReinitializeInventoryGrid",
-        "ITEMS_AreStackablesEqual",
-        "STATSEX_GetCurrentStat",
-        "ITEM_GetMaxStack"
+        "FindEquippedItemForStack",
+        "sReinitializeInventoryGrid",
+        "AreStackablesEqual",
+        "StatsGetCurrentStat",
+        "GetMaxStack"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -2032,7 +2032,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FindMatchingScrollBook",
+      "name": "FindMatchingScrollBook",
       "address": "0063c3b0",
       "lines": [
         {
@@ -2042,14 +2042,14 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FindMatchingScrollBook",
-        "UNITS_GetInventoryRecordId",
+        "FindMatchingScrollBook",
+        "GetInventoryRecordId",
         "GetGridDimensions",
-        "ReinitializeInventoryGrid",
-        "ITEM_GetItemData_wType",
+        "sReinitializeInventoryGrid",
+        "GetItemDataType",
         "GetMagicSuffix",
-        "STATSEX_GetCurrentStat",
-        "ITEM_GetMaxStack"
+        "StatsGetCurrentStat",
+        "GetMaxStack"
       ],
       "usedTypes": [
         "D2GridScreenCoordinates",
@@ -2077,7 +2077,7 @@
       ]
     },
     {
-      "name": "INVENTORY_PlaceItemInBeltSlot",
+      "name": "sPlaceItemInBeltSlot",
       "address": "0063c4c0",
       "lines": [
         {
@@ -2087,8 +2087,8 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_PlaceItemInBeltSlot",
-        "INVENTORY_PlaceItemInGrid"
+        "sPlaceItemInBeltSlot",
+        "sPlaceItemInGrid"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -2111,7 +2111,7 @@
       ]
     },
     {
-      "name": "INVENTORY_CanPlaceItemInBelt",
+      "name": "CanPlaceItemInBelt",
       "address": "0063c4f0",
       "lines": [
         {
@@ -2121,10 +2121,10 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_CanPlaceItemInBelt",
-        "ITEM_GetTxtItemTypes_beltable",
-        "ITEM_GetItemsTxt_nWidthAndHeight",
-        "INVENTORY_PlaceItemInBeltSlot"
+        "CanPlaceItemInBelt",
+        "GetTxtItemTypesBeltable",
+        "GetItemsTxtWidthAndHeight",
+        "sPlaceItemInBeltSlot"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -2148,7 +2148,7 @@
       ]
     },
     {
-      "name": "INVENTORY_OnBeltChanged_NoOp",
+      "name": "OnBeltChangedNoOp",
       "address": "0063c550",
       "lines": [
         {
@@ -2158,7 +2158,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_OnBeltChanged_NoOp"
+        "OnBeltChangedNoOp"
       ],
       "usedTypes": [
         "D2InventoryStrc"
@@ -2176,7 +2176,7 @@
       ]
     },
     {
-      "name": "INVENTORY_CanAutoBeltItem",
+      "name": "CanAutoBeltItem",
       "address": "0063c560",
       "lines": [
         {
@@ -2186,10 +2186,10 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_CanAutoBeltItem",
-        "TXT_Items_GetLine",
-        "ReinitializeInventoryGrid",
-        "ITEM_CheckIfBothItemsAreSameTypeOfPotions"
+        "CanAutoBeltItem",
+        "ItemsGetLine",
+        "sReinitializeInventoryGrid",
+        "CheckIfBothItemsAreSameTypeOfPotions"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -2211,7 +2211,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FindBeltSlotForPotion",
+      "name": "FindBeltSlotForPotion",
       "address": "0063c600",
       "lines": [
         {
@@ -2221,15 +2221,15 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FindBeltSlotForPotion",
-        "ITEM_GetTxtItemTypes_beltable",
-        "ITEM_GetItemsTxt_nWidthAndHeight",
-        "INVENTORY_GetItemByGridOffset",
+        "FindBeltSlotForPotion",
+        "GetTxtItemTypesBeltable",
+        "GetItemsTxtWidthAndHeight",
+        "GetItemByGridOffset",
         "GetBeltType",
         "GetBeltsLine",
-        "ReinitializeInventoryGrid",
-        "ITEM_CheckIfBothItemsAreSameTypeOfPotions",
-        "TXT_Items_GetLine",
+        "sReinitializeInventoryGrid",
+        "CheckIfBothItemsAreSameTypeOfPotions",
+        "ItemsGetLine",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -2259,7 +2259,7 @@
       ]
     },
     {
-      "name": "INVENTORY_PlacePotionInBelt",
+      "name": "PlacePotionInBelt",
       "address": "0063c790",
       "lines": [
         {
@@ -2269,9 +2269,9 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_PlacePotionInBelt",
-        "INVENTORY_FindBeltSlotForPotion",
-        "INVENTORY_PlaceItemInGrid"
+        "PlacePotionInBelt",
+        "FindBeltSlotForPotion",
+        "sPlaceItemInGrid"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -2291,7 +2291,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetItemInBeltSlot",
+      "name": "GetItemInBeltSlot",
       "address": "0063c7f0",
       "lines": [
         {
@@ -2301,8 +2301,8 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetItemInBeltSlot",
-        "ReinitializeInventoryGrid"
+        "GetItemInBeltSlot",
+        "sReinitializeInventoryGrid"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -2323,7 +2323,7 @@
       ]
     },
     {
-      "name": "INVENTORY_CheckBeltSlotAndGetItem",
+      "name": "CheckBeltSlotAndGetItem",
       "address": "0063c830",
       "lines": [
         {
@@ -2333,12 +2333,12 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_CheckBeltSlotAndGetItem",
-        "ReinitializeInventoryGrid",
-        "ITEM_GetTxtItemTypes_beltable",
-        "ITEM_GetItemsTxt_nWidthAndHeight",
-        "TXT_Items_GetLine",
-        "INVENTORY_GetItemInBeltSlot"
+        "CheckBeltSlotAndGetItem",
+        "sReinitializeInventoryGrid",
+        "GetTxtItemTypesBeltable",
+        "GetItemsTxtWidthAndHeight",
+        "ItemsGetLine",
+        "GetItemInBeltSlot"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -2369,7 +2369,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetEquippedShield",
+      "name": "GetEquippedShield",
       "address": "0063c8f0",
       "lines": [
         {
@@ -2379,10 +2379,10 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetEquippedShield",
-        "ReinitializeInventoryGrid",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled",
-        "ITEMS_IsA"
+        "GetEquippedShield",
+        "sReinitializeInventoryGrid",
+        "CheckIfItemIsNotBrokenAndNotDisabled",
+        "ITEMSIsA"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -2403,7 +2403,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetEquippedWeaponInfo",
+      "name": "GetEquippedWeaponInfo",
       "address": "0063c9b0",
       "lines": [
         {
@@ -2413,11 +2413,11 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetEquippedWeaponInfo",
+        "GetEquippedWeaponInfo",
         "GetEquipedWeapon",
-        "ReinitializeInventoryGrid",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled",
-        "ITEMS_IsA"
+        "sReinitializeInventoryGrid",
+        "CheckIfItemIsNotBrokenAndNotDisabled",
+        "ITEMSIsA"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -2448,7 +2448,7 @@
       ]
     },
     {
-      "name": "INVENTORY_CheckHasArmorEquipped",
+      "name": "CheckHasArmorEquipped",
       "address": "0063cab0",
       "lines": [
         {
@@ -2458,9 +2458,9 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_CheckHasArmorEquipped",
-        "ReinitializeInventoryGrid",
-        "ITEMS_IsA"
+        "CheckHasArmorEquipped",
+        "sReinitializeInventoryGrid",
+        "ITEMSIsA"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -2476,7 +2476,7 @@
       ]
     },
     {
-      "name": "INVENTORY_CanMoveEquippedToPage",
+      "name": "CanMoveEquippedToPage",
       "address": "0063cb00",
       "lines": [
         {
@@ -2486,9 +2486,9 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_CanMoveEquippedToPage",
-        "ReinitializeInventoryGrid",
-        "INVENTORY_FindItemGridPosition"
+        "CanMoveEquippedToPage",
+        "sReinitializeInventoryGrid",
+        "FindItemGridPosition"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -2518,7 +2518,7 @@
       ]
     },
     {
-      "name": "INVENTORY_RemoveAllItems",
+      "name": "RemoveAllItems",
       "address": "0063cb70",
       "lines": [
         {
@@ -2528,8 +2528,8 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_RemoveAllItems",
-        "INVENTORY_RemoveItemFromInventory"
+        "RemoveAllItems",
+        "RemoveItemFromInventory"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -2595,7 +2595,7 @@
       ]
     },
     {
-      "name": "SERVER_IsInToBeUpdatedList",
+      "name": "IsInToBeUpdatedList",
       "address": "0063cc30",
       "lines": [
         {
@@ -2605,7 +2605,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "SERVER_IsInToBeUpdatedList"
+        "IsInToBeUpdatedList"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -2636,7 +2636,7 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "UpsertToUpdateList",
-        "SERVER_IsInToBeUpdatedList",
+        "IsInToBeUpdatedList",
         "AllocServerMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2710,7 +2710,7 @@
       ]
     },
     {
-      "name": "ITEM_ItemsInItem",
+      "name": "ItemItemsInItem",
       "address": "0063cd60",
       "lines": [
         {
@@ -2720,7 +2720,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "ITEM_ItemsInItem"
+        "ItemItemsInItem"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -2735,7 +2735,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FindItemByType",
+      "name": "FindItemByType",
       "address": "0063cd80",
       "lines": [
         {
@@ -2745,12 +2745,12 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FindItemByType",
-        "UNITS_GetInventoryRecordId",
+        "FindItemByType",
+        "GetInventoryRecordId",
         "GetGridDimensions",
-        "ReinitializeInventoryGrid",
-        "INVENTORY_GetItemInventoryNode",
-        "ITEMS_IsA"
+        "sReinitializeInventoryGrid",
+        "sGetItemInventoryNode",
+        "ITEMSIsA"
       ],
       "usedTypes": [
         "D2GridScreenCoordinates",
@@ -2779,7 +2779,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetEquippedItemByType",
+      "name": "GetEquippedItemByType",
       "address": "0063ce60",
       "lines": [
         {
@@ -2789,9 +2789,9 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetEquippedItemByType",
-        "ReinitializeInventoryGrid",
-        "ITEMS_IsA",
+        "GetEquippedItemByType",
+        "sReinitializeInventoryGrid",
+        "ITEMSIsA",
         "GetXPos"
       ],
       "usedTypes": [
@@ -2820,7 +2820,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FindItemByCodeInMain",
+      "name": "FindItemByCodeInMain",
       "address": "0063cf30",
       "lines": [
         {
@@ -2830,9 +2830,9 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FindItemByCodeInMain",
+        "FindItemByCodeInMain",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
-        "ReinitializeInventoryGrid",
+        "sReinitializeInventoryGrid",
         "GetXPos"
       ],
       "usedTypes": [
@@ -2860,7 +2860,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FindItemByCodeInStash",
+      "name": "FindItemByCodeInStash",
       "address": "0063d010",
       "lines": [
         {
@@ -2870,9 +2870,9 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FindItemByCodeInStash",
+        "FindItemByCodeInStash",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
-        "ReinitializeInventoryGrid",
+        "sReinitializeInventoryGrid",
         "GetXPos"
       ],
       "usedTypes": [
@@ -2900,7 +2900,7 @@
       ]
     },
     {
-      "name": "INVENTORY_CountEquippedSetItems",
+      "name": "CountEquippedSetItems",
       "address": "0063d0f0",
       "lines": [
         {
@@ -2910,10 +2910,10 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_CountEquippedSetItems",
-        "ReinitializeInventoryGrid",
+        "CountEquippedSetItems",
+        "sReinitializeInventoryGrid",
         "GetItemQuality",
-        "ITEM_GetItemData_nFileIndex",
+        "GetItemDataFileIndex",
         "GetXPos"
       ],
       "usedTypes": [
@@ -2937,7 +2937,7 @@
       ]
     },
     {
-      "name": "INVENTORY_SetOrClearCursorItem",
+      "name": "SetOrClearCursorItem",
       "address": "0063d190",
       "lines": [
         {
@@ -2947,7 +2947,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_SetOrClearCursorItem"
+        "SetOrClearCursorItem"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -2970,7 +2970,7 @@
       ]
     },
     {
-      "name": "INVENTORY_UpdatePrimaryWeapon",
+      "name": "UpdatePrimaryWeapon",
       "address": "0063d1d0",
       "lines": [
         {
@@ -2980,10 +2980,10 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_UpdatePrimaryWeapon",
-        "ITEMS_IsA",
+        "UpdatePrimaryWeapon",
+        "ITEMSIsA",
         "GetBodyLocation",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled",
+        "CheckIfItemIsNotBrokenAndNotDisabled",
         "GetEquipedWeapon"
       ],
       "usedTypes": [
@@ -3005,7 +3005,7 @@
       ]
     },
     {
-      "name": "INVENTORY_SwapPrimaryWeaponOnRemoval",
+      "name": "SwapPrimaryWeaponOnRemoval",
       "address": "0063d2b0",
       "lines": [
         {
@@ -3015,11 +3015,11 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_SwapPrimaryWeaponOnRemoval",
-        "ITEMS_IsA",
+        "SwapPrimaryWeaponOnRemoval",
+        "ITEMSIsA",
         "GetBodyLocation",
-        "INVENTORY_GetItemByGridOffset",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled"
+        "GetItemByGridOffset",
+        "CheckIfItemIsNotBrokenAndNotDisabled"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -3040,7 +3040,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetWeaponHandedness",
+      "name": "GetWeaponHandedness",
       "address": "0063d340",
       "lines": [
         {
@@ -3050,10 +3050,10 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetWeaponHandedness",
-        "ReinitializeInventoryGrid",
+        "GetWeaponHandedness",
+        "sReinitializeInventoryGrid",
         "IsTwoHanded",
-        "BARBARIAN_CheckItemData_b1or2Handed_isTrue"
+        "BarbarianCheckItemDataB1or2HandedIsTrue"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -3073,7 +3073,7 @@
       ]
     },
     {
-      "name": "INVENTORY_SetOwnerGUID",
+      "name": "SetOwnerGUID",
       "address": "0063d430",
       "lines": [
         {
@@ -3083,7 +3083,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_SetOwnerGUID"
+        "SetOwnerGUID"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -3102,7 +3102,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetOwnerGUID",
+      "name": "GetOwnerGUID",
       "address": "0063d450",
       "lines": [
         {
@@ -3112,7 +3112,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetOwnerGUID"
+        "GetOwnerGUID"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -3127,7 +3127,7 @@
       ]
     },
     {
-      "name": "INVENTORY_AddCorpse",
+      "name": "AddCorpse",
       "address": "0063d470",
       "lines": [
         {
@@ -3137,7 +3137,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_AddCorpse",
+        "AddCorpse",
         "AllocServerMemory"
       ],
       "usedTypes": [
@@ -3168,7 +3168,7 @@
       ]
     },
     {
-      "name": "INVENTORY_RemoveCorpse",
+      "name": "RemoveCorpse",
       "address": "0063d4e0",
       "lines": [
         {
@@ -3178,7 +3178,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_RemoveCorpse",
+        "RemoveCorpse",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -3203,7 +3203,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetCorpse",
+      "name": "GetCorpse",
       "address": "0063d570",
       "lines": [
         {
@@ -3213,7 +3213,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetCorpse"
+        "GetCorpse"
       ],
       "usedTypes": [
         "D2CorpseStrc",
@@ -3228,7 +3228,7 @@
       ]
     },
     {
-      "name": "INVENTORY_FreeNotifications",
+      "name": "FreeNotifications",
       "address": "0063d590",
       "lines": [
         {
@@ -3238,7 +3238,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_FreeNotifications",
+        "FreeNotifications",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -3254,7 +3254,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetCorpseCount",
+      "name": "GetCorpseCount",
       "address": "0063d5f0",
       "lines": [
         {
@@ -3264,7 +3264,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetCorpseCount"
+        "GetCorpseCount"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -3279,7 +3279,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetNextCorpse",
+      "name": "GetNextCorpse",
       "address": "0063d610",
       "lines": [
         {
@@ -3289,7 +3289,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetNextCorpse"
+        "GetNextCorpse"
       ],
       "usedTypes": [
         "D2CorpseStrc"
@@ -3303,7 +3303,7 @@
       ]
     },
     {
-      "name": "ROOMCORPSE_GetGUID",
+      "name": "RoomCorpseGetGUID",
       "address": "0063d630",
       "lines": [
         {
@@ -3313,7 +3313,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "ROOMCORPSE_GetGUID"
+        "RoomCorpseGetGUID"
       ],
       "usedTypes": [
         "D2CorpseStrc",
@@ -3328,7 +3328,7 @@
       ]
     },
     {
-      "name": "CORPSE_GetMercClassId",
+      "name": "CorpseGetMercClassId",
       "address": "0063d650",
       "lines": [
         {
@@ -3338,7 +3338,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "CORPSE_GetMercClassId"
+        "CorpseGetMercClassId"
       ],
       "usedTypes": [
         "D2CorpseStrc",
@@ -3353,7 +3353,7 @@
       ]
     },
     {
-      "name": "CORPSE_GetData",
+      "name": "CorpseGetData",
       "address": "0063d670",
       "lines": [
         {
@@ -3363,7 +3363,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "CORPSE_GetData"
+        "CorpseGetData"
       ],
       "usedTypes": [
         "D2CorpseStrc",
@@ -3378,7 +3378,7 @@
       ]
     },
     {
-      "name": "ITEM_GetBodyComponents",
+      "name": "sItemGetBodyComponents",
       "address": "0063d690",
       "lines": [
         {
@@ -3388,8 +3388,8 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "ITEM_GetBodyComponents",
-        "TXT_Items_GetLine",
+        "sItemGetBodyComponents",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3413,7 +3413,7 @@
       ]
     },
     {
-      "name": "INVENTORY_InitializeItemTypeTable",
+      "name": "InitItemTypeTable",
       "address": "0063d710",
       "lines": [
         {
@@ -3423,10 +3423,10 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_InitializeItemTypeTable",
+        "InitItemTypeTable",
         "memset",
-        "TXT_Items_GetSize",
-        "ITEMS_CheckItemTypeEquivalence"
+        "ItemsGetSize",
+        "CheckItemTypeEquivalence"
       ],
       "usedTypes": [
         "D2ItemsTableStrc",
@@ -3435,7 +3435,7 @@
       "dh": "32880d1a"
     },
     {
-      "name": "INVENTORY_GetAlternateGfxIndex",
+      "name": "sGetAlternateGfxIndex",
       "address": "0063d900",
       "lines": [
         {
@@ -3445,8 +3445,8 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetAlternateGfxIndex",
-        "INVENTORY_InitializeItemTypeTable"
+        "sGetAlternateGfxIndex",
+        "InitItemTypeTable"
       ],
       "usedTypes": [
         "int32_t",
@@ -3465,7 +3465,7 @@
       ]
     },
     {
-      "name": "INVENTORY_UpdateCompositeWeaponGfx",
+      "name": "sUpdateCompositeWeaponGfx",
       "address": "0063d930",
       "lines": [
         {
@@ -3475,16 +3475,16 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_UpdateCompositeWeaponGfx",
+        "sUpdateCompositeWeaponGfx",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetBodyLocation",
-        "COMPOSIT_GetWeaponClassWithTransform",
-        "ITEM_GetItemsTxt_bComponent",
-        "INVENTORY_FindWornItemByType",
-        "TXT_Items_GetLine",
-        "INVENTORY_GetAlternateGfxIndex",
+        "GetWeaponClassWithTransform",
+        "GetItemsTxtComponent",
+        "FindWornItemByType",
+        "ItemsGetLine",
+        "sGetAlternateGfxIndex",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine"
       ],
       "usedTypes": [
@@ -3516,7 +3516,7 @@
       ]
     },
     {
-      "name": "INVENTORY_SetEquippedItemAppearance",
+      "name": "sSetEquippedItemAppearance",
       "address": "0063da70",
       "lines": [
         {
@@ -3526,15 +3526,15 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_SetEquippedItemAppearance",
-        "INVENTORY_FindWornItemByType",
-        "TXT_Items_GetLine",
+        "sSetEquippedItemAppearance",
+        "FindWornItemByType",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ITEM_GetItemsTxt_bComponent",
-        "INVENTORY_GetAlternateGfxIndex",
-        "INVENTORY_UpdateCompositeWeaponGfx",
+        "GetItemsTxtComponent",
+        "sGetAlternateGfxIndex",
+        "sUpdateCompositeWeaponGfx",
         "GetItemColor"
       ],
       "usedTypes": [
@@ -3566,7 +3566,7 @@
       ]
     },
     {
-      "name": "INVENTORY_CalculateSwapActionCode",
+      "name": "sCalcSwapActionCode",
       "address": "0063db90",
       "lines": [
         {
@@ -3576,7 +3576,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_CalculateSwapActionCode"
+        "sCalcSwapActionCode"
       ],
       "usedTypes": [
         "int32_t"
@@ -3594,7 +3594,7 @@
       ]
     },
     {
-      "name": "INVENTORY_CanDualWieldItems",
+      "name": "sCanDualWieldItems",
       "address": "0063dbc0",
       "lines": [
         {
@@ -3604,13 +3604,13 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_CanDualWieldItems",
-        "ITEM_GetTxtItemTypes_shoots",
-        "ITEMS_IsA",
-        "ITEM_GetTxtItemTypes_quiver",
+        "sCanDualWieldItems",
+        "GetTxtItemTypesShoots",
+        "ITEMSIsA",
+        "GetTxtItemTypesQuiver",
         "IsTwoHanded",
-        "BARBARIAN_CheckItemData_b1or2Handed_isTrue",
-        "ValidateClassId"
+        "BarbarianCheckItemDataB1or2HandedIsTrue",
+        "CheckClassId"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3635,7 +3635,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetEquipSwapAction",
+      "name": "sGetEquipSwapAction",
       "address": "0063dd90",
       "lines": [
         {
@@ -3645,12 +3645,12 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetEquipSwapAction",
+        "sGetEquipSwapAction",
         "IsTwoHanded",
-        "INVENTORY_CanDualWieldItems",
-        "ITEMS_AreStackablesEqual",
-        "UNITS_GetInventoryRecordId",
-        "INVENTORY_CanMoveEquippedToPage"
+        "sCanDualWieldItems",
+        "AreStackablesEqual",
+        "GetInventoryRecordId",
+        "CanMoveEquippedToPage"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -3683,7 +3683,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetEquipActionForBodySlot",
+      "name": "GetEquipActionForBodySlot",
       "address": "0063de60",
       "lines": [
         {
@@ -3693,11 +3693,11 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetEquipActionForBodySlot",
-        "ITEMS_CheckBodyLocationFit",
-        "ITEM_CheckEquipRequirements",
-        "INVENTORY_GetItemByGridOffset",
-        "INVENTORY_GetEquipSwapAction"
+        "GetEquipActionForBodySlot",
+        "CheckBodyLocationFit",
+        "CheckEquipRequirements",
+        "GetItemByGridOffset",
+        "sGetEquipSwapAction"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -3728,7 +3728,7 @@
       ]
     },
     {
-      "name": "INVENTORY_GetNextItem",
+      "name": "GetNextItem",
       "address": "0063dfa0",
       "lines": [
         {
@@ -3738,7 +3738,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_GetNextItem"
+        "GetNextItem"
       ],
       "usedTypes": [
         "D2UnitDataItemStrc",
@@ -3777,7 +3777,7 @@
       ]
     },
     {
-      "name": "ITEM_GetGUID",
+      "name": "ItemGetGUID",
       "address": "0063e000",
       "lines": [
         {
@@ -3787,7 +3787,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "ITEM_GetGUID"
+        "ItemGetGUID"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3802,7 +3802,7 @@
       ]
     },
     {
-      "name": "ITEM_GetItemData_eD2InventoryGridType",
+      "name": "ItemGetItemDataD2InventoryGridType",
       "address": "0063e020",
       "lines": [
         {
@@ -3812,7 +3812,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "ITEM_GetItemData_eD2InventoryGridType"
+        "ItemGetItemDataD2InventoryGridType"
       ],
       "usedTypes": [
         "D2UnitDataItemStrc",
@@ -3828,7 +3828,7 @@
       ]
     },
     {
-      "name": "INVENTORY_IsItemOwnedBy",
+      "name": "IsItemOwnedBy",
       "address": "0063e070",
       "lines": [
         {
@@ -3838,7 +3838,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_IsItemOwnedBy"
+        "IsItemOwnedBy"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -3869,7 +3869,7 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "FreeRecursiveInventorysWithChilds",
-        "INVENTORY_RemoveItemFromInventory"
+        "RemoveItemFromInventory"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -3895,9 +3895,9 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "CopyInventory",
-        "UNITS_GetInventoryRecordId",
+        "GetInventoryRecordId",
         "GetGridDimensions",
-        "ReinitializeInventoryGrid",
+        "sReinitializeInventoryGrid",
         "memcpy"
       ],
       "usedTypes": [
@@ -3920,7 +3920,7 @@
       ]
     },
     {
-      "name": "INVENTORY_ReserveGridCells",
+      "name": "sReserveGridCells",
       "address": "0063e1c0",
       "lines": [
         {
@@ -3930,12 +3930,12 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_ReserveGridCells",
-        "UNITS_GetInventoryRecordId",
+        "sReserveGridCells",
+        "GetInventoryRecordId",
         "GetGridDimensions",
-        "ReinitializeInventoryGrid",
-        "INVENTORY_FindItemGridPosition",
-        "ITEM_GetItemsTxt_nWidthAndHeight"
+        "sReinitializeInventoryGrid",
+        "FindItemGridPosition",
+        "GetItemsTxtWidthAndHeight"
       ],
       "usedTypes": [
         "D2GridScreenCoordinates",
@@ -3962,7 +3962,7 @@
       ]
     },
     {
-      "name": "INVENTORY_CanTradeItemsFit",
+      "name": "sCanTradeItemsFit",
       "address": "0063e2e0",
       "lines": [
         {
@@ -3972,9 +3972,9 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_CanTradeItemsFit",
-        "ITEM_GetContainingInventoryPage",
-        "INVENTORY_ReserveGridCells"
+        "sCanTradeItemsFit",
+        "GetContainingInventoryPage",
+        "sReserveGridCells"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -4000,7 +4000,7 @@
       ]
     },
     {
-      "name": "INVENTORY_CanItemsBeTraded",
+      "name": "CanItemsBeTraded",
       "address": "0063e370",
       "lines": [
         {
@@ -4010,12 +4010,12 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "INVENTORY_CanItemsBeTraded",
+        "CanItemsBeTraded",
         "AllocServerMemory",
         "memset",
         "CopyInventory",
-        "INVENTORY_CanTradeItemsFit",
-        "STRUCT_FreeInventory"
+        "sCanTradeItemsFit",
+        "FreeInventory"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -4054,8 +4054,8 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "GetCurrentItemOnBodyLocation",
-        "INVENTORY_GetWeaponHandedness",
-        "ReinitializeInventoryGrid"
+        "GetWeaponHandedness",
+        "sReinitializeInventoryGrid"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -4095,19 +4095,19 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "SaveCharAppearance",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetBodyLocation",
-        "ITEMS_CheckItemTypeEquivalence",
-        "INVENTORY_SetEquippedItemAppearance",
-        "ITEM_GetBodyComponents",
+        "CheckItemTypeEquivalence",
+        "sSetEquippedItemAppearance",
+        "sItemGetBodyComponents",
         "DoesBodyHaveAppearanceColors",
-        "COMPOSIT_GetBodyPartTransform",
+        "GetBodyPartTransform",
         "TxtGetArmTypeLine",
         "GetClassId",
-        "INVENTORY_GetAlternateGfxIndex",
+        "sGetAlternateGfxIndex",
         "GetItemColor"
       ],
       "usedTypes": [
@@ -4138,7 +4138,7 @@
       ]
     },
     {
-      "name": "NullSub_Unref_00643610",
+      "name": "Unknown6",
       "address": "00643610",
       "lines": [
         {
@@ -4148,7 +4148,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "NullSub_Unref_00643610"
+        "Unknown6"
       ],
       "usedTypes": [
         "D2InventoryStrc"
@@ -4162,7 +4162,7 @@
       ]
     },
     {
-      "name": "NullSub_Unref_006460c0",
+      "name": "Unknown7",
       "address": "006460c0",
       "lines": [
         {
@@ -4172,7 +4172,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "NullSub_Unref_006460c0"
+        "Unknown7"
       ],
       "usedTypes": [
         "D2InventoryStrc"
@@ -4186,7 +4186,7 @@
       ]
     },
     {
-      "name": "NullSub_Unref_006460e0",
+      "name": "Unknown8",
       "address": "006460e0",
       "lines": [
         {
@@ -4196,7 +4196,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "NullSub_Unref_006460e0"
+        "Unknown8"
       ],
       "usedTypes": [
         "D2InventoryStrc"

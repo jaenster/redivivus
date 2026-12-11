@@ -401,7 +401,7 @@
       "calledFunctions": [
         "Unreferenced_004934b0",
         "GetPlayerUnit_UI",
-        "INVENTORY_GetHandItem"
+        "INVENTORYGetHandItem"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -422,15 +422,15 @@
         "UI_CheckItemCanEquipToHireling",
         "CLIENT_CheckExpansion",
         "GetPlayerUnit_UI",
-        "INVENTORY_GetHandItem",
+        "INVENTORYGetHandItem",
         "GetRosterPetGUID",
         "CheckItemFlag",
         "UNITSND_PlaySoundForMercenary",
-        "ITEMS_IsA",
+        "ITEMSIsA",
         "UNITS_FindClientSideUnit",
         "GetRosterClass",
         "IsTwoHanded",
-        "ITEM_CheckEquipRequirements"
+        "CheckEquipRequirements"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -492,7 +492,7 @@
         "CLIENT_CheckExpansion",
         "GetTickCount",
         "GetPlayerUnit_UI",
-        "INVENTORY_GetHandItem",
+        "INVENTORYGetHandItem",
         "GetRosterPetGUID",
         "UI_CheckItemCanEquipToHireling"
       ],

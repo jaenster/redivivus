@@ -36,7 +36,7 @@ void __stdcall CopyWaypoint(struct D2WaypointStrc * pWaypoint, struct D2Waypoint
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // TRUE when the waypoint history already carries signature 0x102. Otherwise it requires 0 or 0x101 (halt, Waypoint.cpp line 275, pHistory[0] == 0 OR pHistory[0] == 0x101), then stores 0x102 and returns FALSE.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-BOOL __fastcall WAYPOINT_UpgradeSignature(struct D2WaypointStrc * pWaypoint);
+BOOL __fastcall UpgradeSignature(struct D2WaypointStrc * pWaypoint);
 #endif // D2_MODULE_D2Common
 
 } // namespace D2Common::Waypoints

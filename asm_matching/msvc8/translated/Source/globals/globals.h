@@ -1006,7 +1006,7 @@ struct D2TombCanyonPresetStrc {
 #define D2_DEFINED_D2TombCanyonPresetRegionStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2TombCanyonPresetRegionStrc {
     /* 0x00 */ D2TombCanyonPresetStrc aTombEntries[9]; // PlaceTombEntriesInCanyon walks exactly 9 of these
-    /* 0x90 */ int aPresetVariants[24]; // 12 rows of 2; DRLGOUTROOM_GetPresetVariantFromGridCell folds the base to 0x6f2680
+    /* 0x90 */ int aPresetVariants[24]; // 12 rows of 2; sGetPresetVariantFromGridCell folds the base to 0x6f2680
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2TombCanyonPresetRegionStrc
 

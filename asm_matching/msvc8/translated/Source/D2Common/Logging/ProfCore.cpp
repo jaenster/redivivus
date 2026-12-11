@@ -2604,9 +2604,9 @@ void __stdcall CloseProfCore() {
     ::D2Common::Logging::CloseLogging();
 }
 
-void __fastcall PROFCORE_RegisterSlot(uint32_t nSlotId, uint8_t * pSlotData, uint32_t dwFlags) {
+void __fastcall RegisterSlot(uint32_t nSlotId, uint8_t * pSlotData, uint32_t dwFlags) {
     // Static local variables (originally global data)
-    static fpProfCoreRegisterSlotCb gpfnProfCoreRegisterCallback; D2_STATIC_GUARD_BSS(gpfnProfCoreRegisterCallback, "D2Common::Logging::ProfCore::PROFCORE_RegisterSlot::gpfnProfCoreRegisterCallback");
+    static fpProfCoreRegisterSlotCb gpfnProfCoreRegisterCallback; D2_STATIC_GUARD_BSS(gpfnProfCoreRegisterCallback, "D2Common::Logging::ProfCore::RegisterSlot::gpfnProfCoreRegisterCallback");
 
     fpProfCoreRegisterSlotCb pfnCallback = gpfnProfCoreRegisterCallback;
     bool bHasCallback = gpfnProfCoreRegisterCallback != 0;
@@ -2618,9 +2618,9 @@ void __fastcall PROFCORE_RegisterSlot(uint32_t nSlotId, uint8_t * pSlotData, uin
     (*pfnCallback)(nSlotId, pSlotData, dwFlags);
 }
 
-int Unreferenced_00611650() {
+int CallInitCallback() {
     // Static local variables (originally global data)
-    static fpProfCoreInitCb gpfnProfCoreInitCallback; D2_STATIC_GUARD_BSS(gpfnProfCoreInitCallback, "D2Common::Logging::ProfCore::Unreferenced_00611650::gpfnProfCoreInitCallback");
+    static fpProfCoreInitCb gpfnProfCoreInitCallback; D2_STATIC_GUARD_BSS(gpfnProfCoreInitCallback, "D2Common::Logging::ProfCore::CallInitCallback::gpfnProfCoreInitCallback");
 
     if (gpfnProfCoreInitCallback) {
       int32_t iVar1;
@@ -2633,7 +2633,7 @@ int Unreferenced_00611650() {
 
 // Adds the QueryPerformanceCounter ticks elapsed since liStart to gaProfilingDumpFrequency[nIndex].liTime and counts the call.
 // Provenance: 1.14d asm 00611660-006116a3 (SUB/SBB [EBP+8]/[EBP+0xc], RET 8).
-void __fastcall PROFCORE_AccumulateTime(int nIndex, LARGE_INTEGER liStart) {
+void __fastcall AccumulateTime(int nIndex, LARGE_INTEGER liStart) {
     LARGE_INTEGER liPerfCountHigh;
     /* LARGE_INTEGER * lpPerformanceCount for QueryPerformanceCounter */ QueryPerformanceCounter(&liPerfCountHigh);
     gaProfilingDumpFrequency[nIndex].liTime.QuadPart += liPerfCountHigh.QuadPart - liStart.QuadPart;
@@ -2645,9 +2645,9 @@ void __fastcall PROFCORE_AccumulateTime(int nIndex, LARGE_INTEGER liStart) {
 void __stdcall D2ProfileDump() {
     LARGE_INTEGER liFrequencyHigh;
     /* LARGE_INTEGER * lpFrequency for QueryPerformanceFrequency */ QueryPerformanceFrequency(&liFrequencyHigh);
-    LOGGING_LogLine(1, 2, 1, 0x80000, ".\\Logging\\ProfCore.cpp", 0x4e, "PROFILING DUMP FREQUENCY %d:\n", liFrequencyHigh.u.LowPart, liFrequencyHigh.u.HighPart);
+    LogLine(1, 2, 1, 0x80000, ".\\Logging\\ProfCore.cpp", 0x4e, "PROFILING DUMP FREQUENCY %d:\n", liFrequencyHigh.u.LowPart, liFrequencyHigh.u.HighPart);
     for (int i = 0; i < (int)_countof(gaProfilingDumpFrequency); i++) {
-      LOGGING_LogLine(1, 2, 1, 0x80000, ".\\Logging\\ProfCore.cpp", 0x54, "FUNCTION: %30s, TIME %12d, COUNT %5d", gaProfilingDumpFrequency[i].szFunction, gaProfilingDumpFrequency[i].liTime.u.LowPart, gaProfilingDumpFrequency[i].nCount);
+      LogLine(1, 2, 1, 0x80000, ".\\Logging\\ProfCore.cpp", 0x54, "FUNCTION: %30s, TIME %12d, COUNT %5d", gaProfilingDumpFrequency[i].szFunction, gaProfilingDumpFrequency[i].liTime.u.LowPart, gaProfilingDumpFrequency[i].nCount);
     }
 }
 
@@ -2660,7 +2660,7 @@ void __stdcall Unreferenced_00611730() {
     }
 }
 
-void __stdcall TXT_FreeParsedTC_Thunk() {
+void __stdcall FreeParsedTCThunk() {
     DATATBLS::MonsterTbls::FreeParsedTC();
 }
 

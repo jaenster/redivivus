@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Skills/Skills.cpp",
   "functions": [
     {
-      "name": "TXT_Skills_GetLine",
+      "name": "SkillsGetLine",
       "address": "0045c4b0",
       "lines": [
         {
@@ -15,7 +15,7 @@
       "namespace": "D2Common::Skills::Skills",
       "definedIn": "D2Common/Txt/Skills.inline.h",
       "calledFunctions": [
-        "TXT_Skills_GetLine"
+        "SkillsGetLine"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "name": "SKILL_GetMaxLevelForSkill",
+      "name": "GetMaxLevelForSkill",
       "address": "004aa8b0",
       "lines": [
         {
@@ -107,7 +107,7 @@
       "namespace": "D2Common::Skills::Skills",
       "definedIn": "D2Common/Txt/Skills.inline.h",
       "calledFunctions": [
-        "SKILL_GetMaxLevelForSkill"
+        "GetMaxLevelForSkill"
       ],
       "usedTypes": [
         "int32_t"
@@ -121,7 +121,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetManaCostMultiplier",
+      "name": "GetManaCostMultiplier",
       "address": "004c9460",
       "lines": [
         {
@@ -132,7 +132,7 @@
       "namespace": "D2Common::Skills::Skills",
       "definedIn": "D2Common/Txt/Skills.inline.h",
       "calledFunctions": [
-        "SKILLS_GetManaCostMultiplier"
+        "GetManaCostMultiplier"
       ],
       "usedTypes": [
         "int32_t"
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "name": "MISSILE_GetBoltSpeed",
+      "name": "MissileGetBoltSpeed",
       "address": "004cc7c0",
       "lines": [
         {
@@ -157,7 +157,7 @@
       "namespace": "D2Common::Skills::Skills",
       "definedIn": "D2Common/Txt/Skills.inline.h",
       "calledFunctions": [
-        "MISSILE_GetBoltSpeed"
+        "MissileGetBoltSpeed"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -176,7 +176,7 @@
       ]
     },
     {
-      "name": "TXT_Skills_GetSkillRange",
+      "name": "SkillsGetSkillRange",
       "address": "004e6ca0",
       "lines": [
         {
@@ -187,7 +187,7 @@
       "namespace": "D2Common::Skills::Skills",
       "definedIn": "D2Common/Txt/Skills.inline.h",
       "calledFunctions": [
-        "TXT_Skills_GetSkillRange"
+        "SkillsGetSkillRange"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -340,7 +340,7 @@
       ]
     },
     {
-      "name": "SKILLS_CalcSkillParam",
+      "name": "CalcSkillParam",
       "address": "00643580",
       "lines": [
         {
@@ -350,7 +350,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_CalcSkillParam"
+        "CalcSkillParam"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -370,7 +370,7 @@
       ]
     },
     {
-      "name": "Unreferenced_006435c0",
+      "name": "GetPassiveSkillsCount",
       "address": "006435c0",
       "lines": [
         {
@@ -380,12 +380,12 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "Unreferenced_006435c0"
+        "GetPassiveSkillsCount"
       ],
       "dh": "66f8bfce"
     },
     {
-      "name": "Unreferenced_006435d0",
+      "name": "GetPassiveSkillId",
       "address": "006435d0",
       "lines": [
         {
@@ -395,7 +395,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "Unreferenced_006435d0"
+        "GetPassiveSkillId"
       ],
       "dh": "00500174",
       "paramStorage": [
@@ -406,7 +406,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetOrAllocStateStatList",
+      "name": "sGetOrAllocStateStatList",
       "address": "00643620",
       "lines": [
         {
@@ -416,12 +416,12 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetOrAllocStateStatList",
+        "sGetOrAllocStateStatList",
         "GetStatsByState",
         "AllocStatList",
         "SetState",
-        "STATLIST_AttachStatListToUnit",
-        "STATLIST_RemoveAndRecalc",
+        "AttachStatListToUnit",
+        "RemoveAndRecalc",
         "FreeStatList"
       ],
       "usedTypes": [
@@ -448,7 +448,7 @@
       ]
     },
     {
-      "name": "TXT_Skills_GetPassiveState",
+      "name": "SkillsGetPassiveState",
       "address": "00643690",
       "lines": [
         {
@@ -458,7 +458,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "TXT_Skills_GetPassiveState"
+        "SkillsGetPassiveState"
       ],
       "dh": "c1965fa3",
       "paramStorage": [
@@ -469,7 +469,7 @@
       ]
     },
     {
-      "name": "SKILLS_Min",
+      "name": "Min",
       "address": "006436e0",
       "lines": [
         {
@@ -479,7 +479,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_Min"
+        "Min"
       ],
       "usedTypes": [
         "uint32_t"
@@ -505,7 +505,7 @@
       ]
     },
     {
-      "name": "SKILLS_Max",
+      "name": "Max",
       "address": "006436f0",
       "lines": [
         {
@@ -515,7 +515,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_Max"
+        "Max"
       ],
       "usedTypes": [
         "uint32_t"
@@ -541,7 +541,7 @@
       ]
     },
     {
-      "name": "SKILLS_RandomRange",
+      "name": "RandomRange",
       "address": "00643700",
       "lines": [
         {
@@ -551,8 +551,8 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_RandomRange",
-        "RANDOM_RandomNumberSelector"
+        "RandomRange",
+        "RandomRandomNumberSelector"
       ],
       "usedTypes": [
         "D2SkillCalcContextStrc",
@@ -580,7 +580,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetMissileSpecialParam",
+      "name": "GetMissileSpecialParam",
       "address": "00643740",
       "lines": [
         {
@@ -590,7 +590,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetMissileSpecialParam",
+        "GetMissileSpecialParam",
         "GetSpecialParamValue"
       ],
       "usedTypes": [
@@ -620,7 +620,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetUnitStatValue",
+      "name": "GetUnitStatValue",
       "address": "00643770",
       "lines": [
         {
@@ -630,11 +630,11 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetUnitStatValue",
+        "GetUnitStatValue",
         "GetAttackRate",
-        "STATSEX_GetCurrentStat",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "SERVER_GetUnitStat"
+        "StatsGetCurrentStat",
+        "UnitGetStatValueUnchecked",
+        "GetUnitStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -664,7 +664,7 @@
       ]
     },
     {
-      "name": "GetSkill",
+      "name": "sGetSkill",
       "address": "00643810",
       "lines": [
         {
@@ -674,7 +674,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "GetSkill"
+        "sGetSkill"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -723,7 +723,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetSkillsTxtField0x14",
+      "name": "GetSkillsTxtField0x14",
       "address": "00643890",
       "lines": [
         {
@@ -733,7 +733,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetSkillsTxtField0x14"
+        "GetSkillsTxtField0x14"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -748,7 +748,7 @@
       ]
     },
     {
-      "name": "STRUCT_CreateSkillsList",
+      "name": "CreateSkillsList",
       "address": "006438b0",
       "lines": [
         {
@@ -758,7 +758,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "STRUCT_CreateSkillsList",
+        "CreateSkillsList",
         "AllocServerMemory"
       ],
       "usedTypes": [
@@ -970,7 +970,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetSkillByEnum",
+      "name": "GetSkillByEnum",
       "address": "006439f0",
       "lines": [
         {
@@ -980,8 +980,8 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetSkillByEnum",
-        "GetSkill"
+        "GetSkillByEnum",
+        "sGetSkill"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1031,7 +1031,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetUnitField0xa8_0x14",
+      "name": "GetUnitField0xa8And0x14",
       "address": "00643a30",
       "lines": [
         {
@@ -1041,7 +1041,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetUnitField0xa8_0x14"
+        "GetUnitField0xa8And0x14"
       ],
       "usedTypes": [
         "D2LightMapStrc",
@@ -1056,7 +1056,7 @@
       ]
     },
     {
-      "name": "SKILLS_FreeSkillList",
+      "name": "FreeSkillList",
       "address": "00643a60",
       "lines": [
         {
@@ -1066,7 +1066,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_FreeSkillList",
+        "FreeSkillList",
         "GetMemPool",
         "FreeServerMemory"
       ],
@@ -1114,7 +1114,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetSkillData",
+      "name": "GetSkillData",
       "address": "00643b00",
       "lines": [
         {
@@ -1124,7 +1124,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetSkillData",
+        "GetSkillData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1159,7 +1159,7 @@
       ]
     },
     {
-      "name": "SKILLS_SetCharges",
+      "name": "SetCharges",
       "address": "00643b70",
       "lines": [
         {
@@ -1169,7 +1169,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_SetCharges",
+        "SetCharges",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1315,7 +1315,7 @@
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
         "GetSequenceId",
-        "TXT_MonStats_GetLine"
+        "MonStatsGetLine"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -1336,7 +1336,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetWeaponByHand",
+      "name": "sGetWeaponByHand",
       "address": "00643d60",
       "lines": [
         {
@@ -1346,8 +1346,8 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetWeaponByHand",
-        "INVENTORY_GetItemByGridOffset"
+        "sGetWeaponByHand",
+        "GetItemByGridOffset"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1367,7 +1367,7 @@
       ]
     },
     {
-      "name": "SKILLS_CheckItemTypeRequirement",
+      "name": "sCheckItemTypeRequirement",
       "address": "00643d90",
       "lines": [
         {
@@ -1377,13 +1377,13 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_CheckItemTypeRequirement",
-        "ITEMS_IsA",
+        "sCheckItemTypeRequirement",
+        "ITEMSIsA",
         "CheckItemFlag",
-        "ITEM_GetTxtItemTypes_shoots",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "ITEM_GetMaxStack",
-        "STATSEX_GetCurrentStat"
+        "GetTxtItemTypesShoots",
+        "UnitGetStatValueUnchecked",
+        "GetMaxStack",
+        "StatsGetCurrentStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1412,7 +1412,7 @@
       ]
     },
     {
-      "name": "SKILLS_CheckWeaponRequirements",
+      "name": "sCheckWeaponRequirements",
       "address": "00643f80",
       "lines": [
         {
@@ -1422,10 +1422,10 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_CheckWeaponRequirements",
-        "INVENTORY_GetItemByGridOffset",
+        "sCheckWeaponRequirements",
+        "GetItemByGridOffset",
         "GetEquipedWeapon",
-        "SKILLS_CheckItemTypeRequirement"
+        "sCheckItemTypeRequirement"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1445,7 +1445,7 @@
       ]
     },
     {
-      "name": "SKILLS_CheckRestriction",
+      "name": "sCheckRestriction",
       "address": "00644060",
       "lines": [
         {
@@ -1455,9 +1455,9 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_CheckRestriction",
-        "STATES_HasRestrictFlagState",
-        "UNIT_GetUnitState"
+        "sCheckRestriction",
+        "StatesHasRestrictFlagState",
+        "StatsGetState"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1478,7 +1478,7 @@
       ]
     },
     {
-      "name": "SKILLS_CheckStartMana",
+      "name": "sCheckStartMana",
       "address": "006440f0",
       "lines": [
         {
@@ -1488,9 +1488,9 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_CheckStartMana",
-        "STATSEX_GetCurrentStat",
-        "UNIT_GetUnitState"
+        "sCheckStartMana",
+        "StatsGetCurrentStat",
+        "StatsGetState"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1546,7 +1546,7 @@
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
         "GetShrineBonus",
-        "UNIT_GetUnitState"
+        "StatsGetState"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1561,7 +1561,7 @@
       ]
     },
     {
-      "name": "SKILL_GetLevelBonus",
+      "name": "sGetLevelBonus",
       "address": "00644180",
       "lines": [
         {
@@ -1571,9 +1571,9 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_GetLevelBonus",
+        "sGetLevelBonus",
         "GetShrineBonus",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetSkillDescription"
       ],
       "usedTypes": [
@@ -1609,8 +1609,8 @@
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
         "GetSkillLevel",
-        "SKILL_GetLevelBonus",
-        "TXT_Experience_GetMaxLevel"
+        "sGetLevelBonus",
+        "ExperienceGetMaxLevel"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1647,7 +1647,7 @@
       "calledFunctions": [
         "GetSkillBonus",
         "GetSkillByIdAndOwner",
-        "SKILL_GetLevelBonus"
+        "sGetLevelBonus"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1697,7 +1697,7 @@
       ]
     },
     {
-      "name": "SKILL_GetMode",
+      "name": "GetMode",
       "address": "00644360",
       "lines": [
         {
@@ -1707,7 +1707,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_GetMode"
+        "GetMode"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1722,7 +1722,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetField0x10",
+      "name": "GetField0x10",
       "address": "00644380",
       "lines": [
         {
@@ -1732,7 +1732,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetField0x10",
+        "GetField0x10",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1750,7 +1750,7 @@
       ]
     },
     {
-      "name": "SKILLS_SetField0x10",
+      "name": "SetField0x10",
       "address": "006443b0",
       "lines": [
         {
@@ -1760,7 +1760,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_SetField0x10",
+        "SetField0x10",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1782,7 +1782,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetField0x14",
+      "name": "GetField0x14",
       "address": "006443f0",
       "lines": [
         {
@@ -1792,7 +1792,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetField0x14",
+        "GetField0x14",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1810,7 +1810,7 @@
       ]
     },
     {
-      "name": "SKILLS_SetField0x14",
+      "name": "SetField0x14",
       "address": "00644420",
       "lines": [
         {
@@ -1820,7 +1820,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_SetField0x14",
+        "SetField0x14",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1842,7 +1842,7 @@
       ]
     },
     {
-      "name": "SKILLS_ClearFields0x10_0x14",
+      "name": "ClearFields0x10And0x14",
       "address": "00644460",
       "lines": [
         {
@@ -1852,7 +1852,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_ClearFields0x10_0x14",
+        "ClearFields0x10And0x14",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1870,7 +1870,7 @@
       ]
     },
     {
-      "name": "SKILL_GetParam1",
+      "name": "GetParam1",
       "address": "006444a0",
       "lines": [
         {
@@ -1880,7 +1880,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_GetParam1",
+        "GetParam1",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1898,7 +1898,7 @@
       ]
     },
     {
-      "name": "SKILL_GetParam2",
+      "name": "GetParam2",
       "address": "006444d0",
       "lines": [
         {
@@ -1908,7 +1908,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_GetParam2",
+        "GetParam2",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1926,7 +1926,7 @@
       ]
     },
     {
-      "name": "SKILL_GetParam3",
+      "name": "GetParam3",
       "address": "00644500",
       "lines": [
         {
@@ -1936,7 +1936,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_GetParam3",
+        "GetParam3",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1954,7 +1954,7 @@
       ]
     },
     {
-      "name": "SKILL_GetParam4",
+      "name": "GetParam4",
       "address": "00644530",
       "lines": [
         {
@@ -1964,7 +1964,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_GetParam4",
+        "GetParam4",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1982,7 +1982,7 @@
       ]
     },
     {
-      "name": "SKILL_SetParam1",
+      "name": "SetParam1",
       "address": "00644560",
       "lines": [
         {
@@ -1992,7 +1992,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_SetParam1",
+        "SetParam1",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2014,7 +2014,7 @@
       ]
     },
     {
-      "name": "SKILL_SetParam2",
+      "name": "SetParam2",
       "address": "006445a0",
       "lines": [
         {
@@ -2024,7 +2024,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_SetParam2",
+        "SetParam2",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2046,7 +2046,7 @@
       ]
     },
     {
-      "name": "SKILL_SetParam3",
+      "name": "SetParam3",
       "address": "006445e0",
       "lines": [
         {
@@ -2056,7 +2056,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_SetParam3",
+        "SetParam3",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2078,7 +2078,7 @@
       ]
     },
     {
-      "name": "SKILL_SetParam4",
+      "name": "SetParam4",
       "address": "00644620",
       "lines": [
         {
@@ -2088,7 +2088,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_SetParam4",
+        "SetParam4",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2110,7 +2110,7 @@
       ]
     },
     {
-      "name": "SKILL_SetFlags",
+      "name": "SetFlags",
       "address": "00644660",
       "lines": [
         {
@@ -2120,7 +2120,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_SetFlags",
+        "SetFlags",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2142,7 +2142,7 @@
       ]
     },
     {
-      "name": "SKILL_GetFlags",
+      "name": "GetFlags",
       "address": "006446a0",
       "lines": [
         {
@@ -2152,7 +2152,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_GetFlags"
+        "GetFlags"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2167,7 +2167,7 @@
       ]
     },
     {
-      "name": "UNIT_GetSkillBySkillId",
+      "name": "sUnitGetSkillBySkillId",
       "address": "006446c0",
       "lines": [
         {
@@ -2177,7 +2177,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "UNIT_GetSkillBySkillId",
+        "sUnitGetSkillBySkillId",
         "GetFirstSkill",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2202,7 +2202,7 @@
       ]
     },
     {
-      "name": "TXT_Skills_GetReqLevel",
+      "name": "SkillsGetReqLevel",
       "address": "00644710",
       "lines": [
         {
@@ -2212,7 +2212,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "TXT_Skills_GetReqLevel"
+        "SkillsGetReqLevel"
       ],
       "usedTypes": [
         "eD2Skills",
@@ -2227,7 +2227,7 @@
       ]
     },
     {
-      "name": "SKILL_GetRequiredLevel",
+      "name": "GetRequiredLevel",
       "address": "00644750",
       "lines": [
         {
@@ -2237,7 +2237,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_GetRequiredLevel",
+        "GetRequiredLevel",
         "GetSkillByIdAndOwner"
       ],
       "usedTypes": [
@@ -2291,7 +2291,7 @@
       ]
     },
     {
-      "name": "SkillCalculateIfWeCanSkillThisSkill",
+      "name": "SkillCalcIfWeCanSkillThisSkill",
       "address": "006447d0",
       "lines": [
         {
@@ -2301,12 +2301,12 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SkillCalculateIfWeCanSkillThisSkill",
-        "STATSEX_GetCurrentStat",
-        "SKILL_GetRequiredLevel",
-        "UNIT_GetSkillBySkillId",
+        "SkillCalcIfWeCanSkillThisSkill",
+        "StatsGetCurrentStat",
+        "GetRequiredLevel",
+        "sUnitGetSkillBySkillId",
         "GetSkillByIdAndOwner",
-        "TXT_Skills_GetLine",
+        "SkillsGetLine",
         "GetSkillLevelById"
       ],
       "usedTypes": [
@@ -2329,7 +2329,7 @@
       ]
     },
     {
-      "name": "SKILLS_CheckRequiredAttributes",
+      "name": "CheckRequiredAttributes",
       "address": "00644920",
       "lines": [
         {
@@ -2339,9 +2339,9 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_CheckRequiredAttributes",
-        "STATSEX_GetCurrentStat",
-        "SKILL_GetRequiredLevel"
+        "CheckRequiredAttributes",
+        "StatsGetCurrentStat",
+        "GetRequiredLevel"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -2363,7 +2363,7 @@
       ]
     },
     {
-      "name": "SKILLS_CalcToHit",
+      "name": "CalcToHit",
       "address": "006449f0",
       "lines": [
         {
@@ -2373,7 +2373,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_CalcToHit",
+        "CalcToHit",
         "EvaluateCalcExpression"
       ],
       "usedTypes": [
@@ -2401,7 +2401,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetTotalSkillLevel",
+      "name": "GetTotalSkillLevel",
       "address": "00644aa0",
       "lines": [
         {
@@ -2411,10 +2411,10 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetTotalSkillLevel",
-        "GetSkill",
-        "SKILL_GetLevelBonus",
-        "TXT_Experience_GetMaxLevel"
+        "GetTotalSkillLevel",
+        "sGetSkill",
+        "sGetLevelBonus",
+        "ExperienceGetMaxLevel"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2436,7 +2436,7 @@
       ]
     },
     {
-      "name": "SKILLS_CalculateManaCost",
+      "name": "CalcManaCost",
       "address": "00644b10",
       "lines": [
         {
@@ -2446,7 +2446,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_CalculateManaCost"
+        "CalcManaCost"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -2466,7 +2466,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetValueByLevelBreakpoints",
+      "name": "GetValueByLevelBreakpoints",
       "address": "00644b70",
       "lines": [
         {
@@ -2476,7 +2476,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetValueByLevelBreakpoints"
+        "GetValueByLevelBreakpoints"
       ],
       "usedTypes": [
         "int32_t"
@@ -2494,7 +2494,7 @@
       ]
     },
     {
-      "name": "SKILLS_CalculateBaseDamageFromStats",
+      "name": "sCalcBaseDamageFromStats",
       "address": "00644c20",
       "lines": [
         {
@@ -2504,8 +2504,8 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_CalculateBaseDamageFromStats",
-        "STATSEX_GetCurrentStat"
+        "sCalcBaseDamageFromStats",
+        "StatsGetCurrentStat"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2524,7 +2524,7 @@
       ]
     },
     {
-      "name": "SKILLS_ApplyElementalMasteryBonus",
+      "name": "sApplyElementalMasteryBonus",
       "address": "00644c90",
       "lines": [
         {
@@ -2534,8 +2534,8 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_ApplyElementalMasteryBonus",
-        "STATSEX_GetCurrentStat",
+        "sApplyElementalMasteryBonus",
+        "StatsGetCurrentStat",
         "D2ApplyPercent"
       ],
       "usedTypes": [
@@ -2560,7 +2560,7 @@
       ]
     },
     {
-      "name": "SERVER_MinDamage",
+      "name": "MinDamage",
       "address": "00644d50",
       "lines": [
         {
@@ -2570,11 +2570,11 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SERVER_MinDamage",
-        "SKILLS_GetValueByLevelBreakpoints",
+        "MinDamage",
+        "GetValueByLevelBreakpoints",
         "EvaluateCalcExpression",
         "D2ApplyPercent",
-        "SKILLS_ApplyElementalMasteryBonus"
+        "sApplyElementalMasteryBonus"
       ],
       "usedTypes": [
         "D2DataTableTxtStrc",
@@ -2605,7 +2605,7 @@
       ]
     },
     {
-      "name": "SERVER_MaxDamage",
+      "name": "MaxDamage",
       "address": "00644e40",
       "lines": [
         {
@@ -2615,11 +2615,11 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SERVER_MaxDamage",
-        "SKILLS_GetValueByLevelBreakpoints",
+        "MaxDamage",
+        "GetValueByLevelBreakpoints",
         "EvaluateCalcExpression",
         "D2ApplyPercent",
-        "SKILLS_ApplyElementalMasteryBonus"
+        "sApplyElementalMasteryBonus"
       ],
       "usedTypes": [
         "D2DataTableTxtStrc",
@@ -2650,7 +2650,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetElementalLength",
+      "name": "GetElementalLength",
       "address": "00644f20",
       "lines": [
         {
@@ -2660,7 +2660,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetElementalLength",
+        "GetElementalLength",
         "EvaluateCalcExpression",
         "D2ApplyPercent"
       ],
@@ -2692,7 +2692,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetCharClassFromSkillId",
+      "name": "GetCharClassFromSkillId",
       "address": "00645040",
       "lines": [
         {
@@ -2702,7 +2702,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetCharClassFromSkillId"
+        "GetCharClassFromSkillId"
       ],
       "usedTypes": [
         "int32_t"
@@ -2716,7 +2716,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetCharClassFromSkillId_Validated",
+      "name": "GetCharClassFromSkillIdValidated",
       "address": "00645080",
       "lines": [
         {
@@ -2726,7 +2726,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetCharClassFromSkillId_Validated",
+        "GetCharClassFromSkillIdValidated",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2748,7 +2748,7 @@
       ]
     },
     {
-      "name": "SKILL_GetQuantity",
+      "name": "GetQuantity",
       "address": "006450f0",
       "lines": [
         {
@@ -2758,7 +2758,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_GetQuantity",
+        "GetQuantity",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2776,7 +2776,7 @@
       ]
     },
     {
-      "name": "SKILL_SetQuantity",
+      "name": "SetQuantity",
       "address": "00645120",
       "lines": [
         {
@@ -2786,7 +2786,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_SetQuantity",
+        "SetQuantity",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2808,7 +2808,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetAnimModeIndex",
+      "name": "sGetAnimModeIndex",
       "address": "00645160",
       "lines": [
         {
@@ -2818,7 +2818,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetAnimModeIndex"
+        "sGetAnimModeIndex"
       ],
       "usedTypes": [
         "int32_t"
@@ -2836,7 +2836,7 @@
       ]
     },
     {
-      "name": "SKILLS_ValidateAnimModeForMonster",
+      "name": "CheckAnimModeForMonster",
       "address": "00645190",
       "lines": [
         {
@@ -2846,7 +2846,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_ValidateAnimModeForMonster"
+        "CheckAnimModeForMonster"
       ],
       "usedTypes": [
         "int32_t",
@@ -2865,7 +2865,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetStateTransformGfx",
+      "name": "GetStateTransformGfx",
       "address": "00645270",
       "lines": [
         {
@@ -2875,9 +2875,9 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetStateTransformGfx",
-        "UNIT_GetUnitState",
-        "SKILLS_ValidateAnimModeForMonster"
+        "GetStateTransformGfx",
+        "StatsGetState",
+        "CheckAnimModeForMonster"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2914,7 +2914,7 @@
       ]
     },
     {
-      "name": "SKILLS_InitSkillSequence",
+      "name": "InitSkillSequence",
       "address": "00645390",
       "lines": [
         {
@@ -2924,13 +2924,13 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_InitSkillSequence",
+        "InitSkillSequence",
         "GetXSP1",
         "GetYSP1",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "InitSeed_Param_666"
+        "InitSeedParam666"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2955,7 +2955,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetSkillWeaponClass",
+      "name": "GetSkillWeaponClass",
       "address": "00645460",
       "lines": [
         {
@@ -2965,9 +2965,9 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetSkillWeaponClass",
-        "COMPOSIT_HasWeaponDrawn",
-        "ITEMSTATS_CheckUnitHasStateFlagIndex"
+        "GetSkillWeaponClass",
+        "HasWeaponDrawn",
+        "CheckUnitHasStateFlagIndex"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2987,7 +2987,7 @@
       ]
     },
     {
-      "name": "SKILLS_CheckMonsterCorpseSelectable",
+      "name": "sCheckMonsterCorpseSelectable",
       "address": "006454c0",
       "lines": [
         {
@@ -2997,9 +2997,9 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_CheckMonsterCorpseSelectable",
-        "STATES_HasUdeadFlagState",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset"
+        "sCheckMonsterCorpseSelectable",
+        "StatesHasUdeadFlagState",
+        "MonStatsMonStats2GetFlagsByBitOffset"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3030,8 +3030,8 @@
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
         "D2CheckIfCorpseIsConsumable",
-        "STATES_HasUdeadFlagState",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset"
+        "StatesHasUdeadFlagState",
+        "MonStatsMonStats2GetFlagsByBitOffset"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3051,7 +3051,7 @@
       ]
     },
     {
-      "name": "SKILLS_IsCorpseValidForRevive",
+      "name": "IsCorpseValidForRevive",
       "address": "00645590",
       "lines": [
         {
@@ -3061,9 +3061,9 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_IsCorpseValidForRevive",
-        "STATES_HasUdeadFlagState",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset",
+        "IsCorpseValidForRevive",
+        "StatesHasUdeadFlagState",
+        "MonStatsMonStats2GetFlagsByBitOffset",
         "IsSoftMonster"
       ],
       "usedTypes": [
@@ -3079,7 +3079,7 @@
       ]
     },
     {
-      "name": "SKILLS_IsSelectableCorpse",
+      "name": "IsSelectableCorpse",
       "address": "006455e0",
       "lines": [
         {
@@ -3089,9 +3089,9 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_IsSelectableCorpse",
-        "STATES_HasUdeadFlagState",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset"
+        "IsSelectableCorpse",
+        "StatesHasUdeadFlagState",
+        "MonStatsMonStats2GetFlagsByBitOffset"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -3105,7 +3105,7 @@
       ]
     },
     {
-      "name": "SKILL_CanReviveMonster",
+      "name": "CanReviveMonster",
       "address": "00645630",
       "lines": [
         {
@@ -3115,9 +3115,9 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_CanReviveMonster",
-        "STATES_HasUdeadFlagState",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset",
+        "CanReviveMonster",
+        "StatesHasUdeadFlagState",
+        "MonStatsMonStats2GetFlagsByBitOffset",
         "IsSoftMonster"
       ],
       "usedTypes": [
@@ -3133,7 +3133,7 @@
       ]
     },
     {
-      "name": "SKILLS_IsSelectableCorpse2",
+      "name": "IsSelectableCorpse2",
       "address": "00645680",
       "lines": [
         {
@@ -3143,9 +3143,9 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_IsSelectableCorpse2",
-        "STATES_HasUdeadFlagState",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset"
+        "IsSelectableCorpse2",
+        "StatesHasUdeadFlagState",
+        "MonStatsMonStats2GetFlagsByBitOffset"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -3159,7 +3159,7 @@
       ]
     },
     {
-      "name": "SKILLS_IsSelectableCorpse3",
+      "name": "IsSelectableCorpse3",
       "address": "006456d0",
       "lines": [
         {
@@ -3169,9 +3169,9 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_IsSelectableCorpse3",
-        "STATES_HasUdeadFlagState",
-        "TXT_MonStats_MonStats2_GetFlagsByBitOffset"
+        "IsSelectableCorpse3",
+        "StatesHasUdeadFlagState",
+        "MonStatsMonStats2GetFlagsByBitOffset"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -3185,7 +3185,7 @@
       ]
     },
     {
-      "name": "SKILL_GetThrownWeaponBonus",
+      "name": "GetThrownWeaponBonus",
       "address": "00645720",
       "lines": [
         {
@@ -3195,12 +3195,12 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_GetThrownWeaponBonus",
+        "GetThrownWeaponBonus",
         "GetCurrentSkill",
-        "ITEM_GetTxtItemTypes_throwable",
-        "ITEMS_CheckItemTypeEquivalence",
-        "STATLIST_GetItemStatBonusValues",
-        "ITEMS_IsA"
+        "GetTxtItemTypesThrowable",
+        "CheckItemTypeEquivalence",
+        "GetItemStatBonusValues",
+        "ITEMSIsA"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -3235,7 +3235,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetItemBonusDamage",
+      "name": "GetItemBonusDamage",
       "address": "00645830",
       "lines": [
         {
@@ -3245,11 +3245,11 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetItemBonusDamage",
+        "GetItemBonusDamage",
         "GetCurrentSkill",
-        "SKILL_GetThrownWeaponBonus",
-        "STATLIST_GetItemStatBonusValues",
-        "ITEMS_IsA"
+        "GetThrownWeaponBonus",
+        "GetItemStatBonusValues",
+        "ITEMSIsA"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -3279,7 +3279,7 @@
       ]
     },
     {
-      "name": "SKILLS_HasLineOfSight",
+      "name": "HasLineOfSight",
       "address": "00645910",
       "lines": [
         {
@@ -3289,7 +3289,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_HasLineOfSight",
+        "HasLineOfSight",
         "TestCollision"
       ],
       "usedTypes": [
@@ -3327,7 +3327,7 @@
       ]
     },
     {
-      "name": "SKILLS_HasLineOfSightToUnit",
+      "name": "HasLineOfSightToUnit",
       "address": "00645950",
       "lines": [
         {
@@ -3337,10 +3337,10 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_HasLineOfSightToUnit",
+        "HasLineOfSightToUnit",
         "GetYPos",
         "GetXPos",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "TestCollision"
       ],
       "usedTypes": [
@@ -3372,7 +3372,7 @@
       ]
     },
     {
-      "name": "SKILLS_CalculateManaCostShifted",
+      "name": "CalcManaCostShifted",
       "address": "006459f0",
       "lines": [
         {
@@ -3382,7 +3382,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_CalculateManaCostShifted",
+        "CalcManaCostShifted",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3404,7 +3404,7 @@
       ]
     },
     {
-      "name": "SKILLS_CalculateDamageReduction",
+      "name": "CalcDamageReduction",
       "address": "00645a70",
       "lines": [
         {
@@ -3414,7 +3414,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_CalculateDamageReduction"
+        "CalcDamageReduction"
       ],
       "usedTypes": [
         "int32_t"
@@ -3428,7 +3428,7 @@
       ]
     },
     {
-      "name": "SKILLS_CalculateSynergyValue_Recursive",
+      "name": "CalcSynergyValueRecursive",
       "address": "00645a90",
       "lines": [
         {
@@ -3438,7 +3438,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_CalculateSynergyValue_Recursive"
+        "CalcSynergyValueRecursive"
       ],
       "usedTypes": [
         "int32_t"
@@ -3460,7 +3460,7 @@
       ]
     },
     {
-      "name": "SKILLS_CalcDiminishingReturns",
+      "name": "CalcDiminishingReturns",
       "address": "00645b20",
       "lines": [
         {
@@ -3470,7 +3470,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_CalcDiminishingReturns"
+        "CalcDiminishingReturns"
       ],
       "usedTypes": [
         "int32_t"
@@ -3492,7 +3492,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetParam01WithDiminishing",
+      "name": "GetParam01WithDiminishing",
       "address": "00645b70",
       "lines": [
         {
@@ -3502,8 +3502,8 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetParam01WithDiminishing",
-        "SKILLS_CalcDiminishingReturns"
+        "GetParam01WithDiminishing",
+        "CalcDiminishingReturns"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -3522,7 +3522,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetParam23WithDiminishing",
+      "name": "GetParam23WithDiminishing",
       "address": "00645bc0",
       "lines": [
         {
@@ -3532,8 +3532,8 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetParam23WithDiminishing",
-        "SKILLS_CalcDiminishingReturns"
+        "GetParam23WithDiminishing",
+        "CalcDiminishingReturns"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -3552,7 +3552,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetParam45WithDiminishing",
+      "name": "GetParam45WithDiminishing",
       "address": "00645c10",
       "lines": [
         {
@@ -3562,8 +3562,8 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetParam45WithDiminishing",
-        "SKILLS_CalcDiminishingReturns"
+        "GetParam45WithDiminishing",
+        "CalcDiminishingReturns"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -3582,7 +3582,7 @@
       ]
     },
     {
-      "name": "SKILLS_IsCoordInTown",
+      "name": "sIsCoordInTown",
       "address": "00645c60",
       "lines": [
         {
@@ -3592,10 +3592,10 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_IsCoordInTown",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "DRLGROOM_IsRoomInTown"
+        "sIsCoordInTown",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
+        "DrlgRoomIsRoomInTown"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -3619,7 +3619,7 @@
       ]
     },
     {
-      "name": "SKILL_FindTeleportPosition",
+      "name": "FindTeleportPosition",
       "address": "00645ca0",
       "lines": [
         {
@@ -3629,23 +3629,23 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_FindTeleportPosition",
+        "FindTeleportPosition",
         "IsInMeleeRange",
         "GetXPos",
         "GetYPos",
         "GetXSP1",
         "GetYSP1",
         "GetDistanceToXY",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "PATH_GetUnitCollisionPattern",
-        "CheckCollision_BlockPlayer_Type",
+        "GetUnitCollisionPattern",
+        "CheckCollisionBlockPlayerType",
         "GetUnitSizeX",
-        "GetFreeCoordinates_WithNeighboorRooms",
-        "SKILLS_HasLineOfSight",
-        "SKILLS_IsCoordInTown"
+        "GetFreeCoordinatesWithNeighboorRooms",
+        "HasLineOfSight",
+        "sIsCoordInTown"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3675,7 +3675,7 @@
       ]
     },
     {
-      "name": "SKILL_GetArrowModifierSkill",
+      "name": "GetArrowModifierSkill",
       "address": "00645f00",
       "lines": [
         {
@@ -3685,9 +3685,9 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_GetArrowModifierSkill",
+        "GetArrowModifierSkill",
         "GetWeaponClass",
-        "STATLIST_UnitGetStatValueUnchecked"
+        "UnitGetStatValueUnchecked"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3707,7 +3707,7 @@
       ]
     },
     {
-      "name": "SKILLS_CheckSkillFlagBit1",
+      "name": "CheckSkillFlagBit1",
       "address": "00645fb0",
       "lines": [
         {
@@ -3717,7 +3717,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_CheckSkillFlagBit1"
+        "CheckSkillFlagBit1"
       ],
       "usedTypes": [
         "int32_t",
@@ -3732,7 +3732,7 @@
       ]
     },
     {
-      "name": "STATES_RemoveDisguiseStates",
+      "name": "StatesRemoveDisguiseStates",
       "address": "00646020",
       "lines": [
         {
@@ -3742,11 +3742,11 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "STATES_RemoveDisguiseStates",
-        "UNITS_IsShapeshifted",
-        "UNIT_GetUnitState",
+        "StatesRemoveDisguiseStates",
+        "UnitsIsShapeshifted",
+        "StatsGetState",
         "GetStatsByState",
-        "STATLIST_RemoveAndRecalc",
+        "RemoveAndRecalc",
         "FreeStatList",
         "SetState"
       ],
@@ -3766,7 +3766,7 @@
       ]
     },
     {
-      "name": "Unreferenced_006460b0",
+      "name": "Unknown1",
       "address": "006460b0",
       "lines": [
         {
@@ -3776,12 +3776,12 @@
       ],
       "namespace": "D2Common::Skills",
       "calledFunctions": [
-        "Unreferenced_006460b0"
+        "Unknown1"
       ],
       "dh": "910457c1"
     },
     {
-      "name": "SKILLS_GetClassSkillByIndex",
+      "name": "GetClassSkillByIndex",
       "address": "006460f0",
       "lines": [
         {
@@ -3791,7 +3791,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_GetClassSkillByIndex"
+        "GetClassSkillByIndex"
       ],
       "usedTypes": [
         "eD2Skills",
@@ -3836,7 +3836,7 @@
       ]
     },
     {
-      "name": "SKILL_CalcAttackFrames",
+      "name": "CalcAttackFrames",
       "address": "00646170",
       "lines": [
         {
@@ -3846,10 +3846,10 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_CalcAttackFrames",
-        "UNITS_IsShapeshifted",
+        "CalcAttackFrames",
+        "UnitsIsShapeshifted",
         "GetWeaponBySkill",
-        "ITEM_CalcWeaponAttackSpeed"
+        "CalcWeaponAttackSpeed"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3864,7 +3864,7 @@
       ]
     },
     {
-      "name": "SKILL_GetConcentrationDamageBonus",
+      "name": "GetConcentrationDamageBonus",
       "address": "006461d0",
       "lines": [
         {
@@ -3874,10 +3874,10 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_GetConcentrationDamageBonus",
-        "UNIT_GetUnitState",
+        "GetConcentrationDamageBonus",
+        "StatsGetState",
         "GetStatsByState",
-        "STATLIST_GetBaseStatValue"
+        "GetBaseStatValue"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -3897,7 +3897,7 @@
       ]
     },
     {
-      "name": "SKILL_CalcKickDamage",
+      "name": "CalcKickDamage",
       "address": "00646280",
       "lines": [
         {
@@ -3907,20 +3907,20 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_CalcKickDamage",
-        "STATLIST_UnitGetStatValueUnchecked",
+        "CalcKickDamage",
+        "UnitGetStatValueUnchecked",
         "GetEquipedWeapon",
         "GetBodyLocation",
-        "INVENTORY_GetItemByGridOffset",
-        "ITEMS_IsA",
-        "ITEM_CheckIfItemIsNotBrokenAndNotDisabled",
-        "SEVER_ITEM_GetOwner",
-        "STATLIST_SetItemStatActive",
-        "TXT_Items_GetLine",
-        "ITEM_GetItemsTxt_wStrBonus",
-        "STATSEX_GetCurrentStat",
+        "GetItemByGridOffset",
+        "ITEMSIsA",
+        "CheckIfItemIsNotBrokenAndNotDisabled",
+        "SeverItemGetOwner",
+        "SetItemStatActive",
+        "ItemsGetLine",
+        "GetItemsTxtStrBonus",
+        "StatsGetCurrentStat",
         "D2ApplyPercent",
-        "ITEM_GetItemsTxt_wDexBonus"
+        "GetItemsTxtDexBonus"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -3952,7 +3952,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_EvalDescCalcValue",
+      "name": "EvalDescCalcValue",
       "address": "00646460",
       "lines": [
         {
@@ -3962,32 +3962,32 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLDESC_EvalDescCalcValue",
-        "TXT_Skills_GetSkillRange",
-        "SKILLS_GetParam01WithDiminishing",
-        "MISSILE_GetBoltSpeed",
-        "SKILLS_GetParam23WithDiminishing",
+        "EvalDescCalcValue",
+        "SkillsGetSkillRange",
+        "GetParam01WithDiminishing",
+        "MissileGetBoltSpeed",
+        "GetParam23WithDiminishing",
         "GetSkillParam4",
-        "SKILLS_GetParam45WithDiminishing",
-        "SKILLS_CalcSkillParam",
-        "SKILLS_CalcDiminishingReturns",
-        "SKILLS_GetManaCostMultiplier",
+        "GetParam45WithDiminishing",
+        "CalcSkillParam",
+        "CalcDiminishingReturns",
+        "GetManaCostMultiplier",
         "GetSkilParam1",
         "GetSkilParam2",
         "GetSkilParam3",
         "GetTxtSkillParam5",
-        "SERVER_MinDamage",
-        "SKILLS_GetElementalLength",
-        "SKILLS_CalcToHit",
-        "SKILL_GetPassiveElementCalc",
+        "MinDamage",
+        "GetElementalLength",
+        "CalcToHit",
+        "GetPassiveElementCalc",
         "GetSkillDescription",
         "GetMissleById",
         "GetMinElemDamage",
         "GetMaxElemDamage",
         "GetElementalLength",
-        "SERVER_MaxDamage",
-        "STATSEX_GetCurrentStat",
-        "GetSkill",
+        "MaxDamage",
+        "StatsGetCurrentStat",
+        "sGetSkill",
         "GetSkillLevel",
         "EvaluateCalcExpression"
       ],
@@ -4024,7 +4024,7 @@
       ]
     },
     {
-      "name": "SKILLS_DescCalcCallback_Eval",
+      "name": "DescCalcCallbackEval",
       "address": "00646be0",
       "lines": [
         {
@@ -4034,8 +4034,8 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_DescCalcCallback_Eval",
-        "SKILLDESC_EvalDescCalcValue"
+        "DescCalcCallbackEval",
+        "EvalDescCalcValue"
       ],
       "usedTypes": [
         "D2SkillCalcContextStrc",
@@ -4055,7 +4055,7 @@
       ]
     },
     {
-      "name": "SKILLS_EvalSkillDescCalc_CurrentLevel",
+      "name": "EvalSkillDescCalcCurrentLevel",
       "address": "00646c00",
       "lines": [
         {
@@ -4065,10 +4065,10 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_EvalSkillDescCalc_CurrentLevel",
-        "GetSkill",
+        "EvalSkillDescCalcCurrentLevel",
+        "sGetSkill",
         "GetSkillLevel",
-        "SKILLDESC_EvalDescCalcValue"
+        "EvalDescCalcValue"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -4099,7 +4099,7 @@
       ]
     },
     {
-      "name": "SKILLS_EvalSkillDescCalc_Chained",
+      "name": "EvalSkillDescCalcChained",
       "address": "00646c60",
       "lines": [
         {
@@ -4109,8 +4109,8 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_EvalSkillDescCalc_Chained",
-        "SKILLDESC_EvalDescCalcValue"
+        "EvalSkillDescCalcChained",
+        "EvalDescCalcValue"
       ],
       "usedTypes": [
         "D2SkillCalcContextStrc",
@@ -4180,7 +4180,7 @@
       ]
     },
     {
-      "name": "SKILLS_EvalDescCalcBytecode",
+      "name": "EvalDescCalcBytecode",
       "address": "00646d00",
       "lines": [
         {
@@ -4190,7 +4190,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_EvalDescCalcBytecode",
+        "EvalDescCalcBytecode",
         "EvaluateCalcExpression"
       ],
       "usedTypes": [
@@ -4221,7 +4221,7 @@
       ]
     },
     {
-      "name": "SKILLS_UpdatePassiveSkillStats",
+      "name": "UpdatePassiveSkillStats",
       "address": "00646d60",
       "lines": [
         {
@@ -4231,17 +4231,17 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_UpdatePassiveSkillStats",
-        "GetSkill",
-        "UNIT_GetUnitState",
+        "UpdatePassiveSkillStats",
+        "sGetSkill",
+        "StatsGetState",
         "GetSkillLevel",
-        "SKILLS_GetOrAllocStateStatList",
-        "STATLIST_GetBaseStatValue",
+        "sGetOrAllocStateStatList",
+        "GetBaseStatValue",
         "D2GetSkillCalc",
         "D2AddStatToStatsListEx",
         "D2StatesTogglegfx",
         "GetStatsByState",
-        "STATLIST_RemoveAndRecalc",
+        "RemoveAndRecalc",
         "FreeStatList"
       ],
       "usedTypes": [
@@ -4267,7 +4267,7 @@
       ]
     },
     {
-      "name": "SKILLS_UpdateAllPassiveSkills",
+      "name": "UpdateAllPassiveSkills",
       "address": "00646f20",
       "lines": [
         {
@@ -4277,10 +4277,10 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_UpdateAllPassiveSkills",
-        "GetSkill",
-        "UNIT_GetUnitState",
-        "SKILLS_UpdatePassiveSkillStats"
+        "UpdateAllPassiveSkills",
+        "sGetSkill",
+        "StatsGetState",
+        "UpdatePassiveSkillStats"
       ],
       "usedTypes": [
         "D2DataTableTxtStrc",
@@ -4298,7 +4298,7 @@
       ]
     },
     {
-      "name": "SKILLS_RemoveSkill",
+      "name": "sRemoveSkill",
       "address": "00646fd0",
       "lines": [
         {
@@ -4308,12 +4308,12 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_RemoveSkill",
-        "TXT_Skills_GetPassiveState",
+        "sRemoveSkill",
+        "SkillsGetPassiveState",
         "SetState",
         "SelectSkillLeft",
         "SelectSkillRight",
-        "SKILLS_UpdatePassiveSkillStats",
+        "UpdatePassiveSkillStats",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -4340,7 +4340,7 @@
       ]
     },
     {
-      "name": "SKILL_RemoveSkillCallback",
+      "name": "RemoveSkillCallback",
       "address": "006470f0",
       "lines": [
         {
@@ -4350,8 +4350,8 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_RemoveSkillCallback",
-        "SKILLS_RemoveSkill"
+        "RemoveSkillCallback",
+        "sRemoveSkill"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4390,11 +4390,11 @@
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
         "AllocSkill",
-        "TXT_Skills_GetPassiveState",
+        "SkillsGetPassiveState",
         "SetState",
         "GetFirstSkill",
-        "SKILL_GetMaxLevelForSkill",
-        "SKILLS_UpdatePassiveSkillStats",
+        "GetMaxLevelForSkill",
+        "UpdatePassiveSkillStats",
         "AllocServerMemory",
         "memset"
       ],
@@ -4433,8 +4433,8 @@
         "AddSkill",
         "GetSkillByIdAndOwner",
         "AllocSkill",
-        "SKILLS_UpdatePassiveSkillStats",
-        "SKILLS_RemoveSkill"
+        "UpdatePassiveSkillStats",
+        "sRemoveSkill"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -4471,7 +4471,7 @@
       ]
     },
     {
-      "name": "SKILLS_AddOrRemoveItemSkill",
+      "name": "AddOrRemoveItemSkill",
       "address": "00647320",
       "lines": [
         {
@@ -4481,7 +4481,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_AddOrRemoveItemSkill",
+        "AddOrRemoveItemSkill",
         "SelectSkillLeft",
         "SelectSkillRight",
         "FreeServerMemory",
@@ -4525,7 +4525,7 @@
       ]
     },
     {
-      "name": "thunk_SKILLS_AddOrRemoveItemSkill",
+      "name": "AddOrRemoveItemSkillThunk",
       "address": "00647530",
       "lines": [
         {
@@ -4535,8 +4535,8 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "thunk_SKILLS_AddOrRemoveItemSkill",
-        "SKILLS_AddOrRemoveItemSkill"
+        "AddOrRemoveItemSkillThunk",
+        "AddOrRemoveItemSkill"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4571,7 +4571,7 @@
       ]
     },
     {
-      "name": "SKILLS_HasEnoughManaForSkill",
+      "name": "sHasEnoughManaForSkill",
       "address": "00647540",
       "lines": [
         {
@@ -4581,12 +4581,12 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_HasEnoughManaForSkill",
-        "SKILL_GetLevelBonus",
-        "TXT_Experience_GetMaxLevel",
-        "UNIT_GetUnitState",
-        "UNITS_IsShapeshifted",
-        "STATSEX_GetCurrentStat",
+        "sHasEnoughManaForSkill",
+        "sGetLevelBonus",
+        "ExperienceGetMaxLevel",
+        "StatsGetState",
+        "UnitsIsShapeshifted",
+        "StatsGetCurrentStat",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -4613,7 +4613,7 @@
       ]
     },
     {
-      "name": "SKILLS_HasRequiredWeaponOrQuantity",
+      "name": "HasRequiredWeaponOrQuantity",
       "address": "00647640",
       "lines": [
         {
@@ -4623,13 +4623,13 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_HasRequiredWeaponOrQuantity",
+        "HasRequiredWeaponOrQuantity",
         "CanDualWield",
-        "INVENTORY_GetEquippedWeaponInfo",
-        "ITEM_GetTxtItemTypes_throwable",
-        "STATLIST_UnitGetStatValueUnchecked",
-        "SKILLS_GetWeaponByHand",
-        "ITEMS_IsA"
+        "GetEquippedWeaponInfo",
+        "GetTxtItemTypesThrowable",
+        "UnitGetStatValueUnchecked",
+        "sGetWeaponByHand",
+        "ITEMSIsA"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -4651,7 +4651,7 @@
       ]
     },
     {
-      "name": "SKILLS_CheckItemChargesRemaining",
+      "name": "sCheckItemChargesRemaining",
       "address": "00647840",
       "lines": [
         {
@@ -4661,12 +4661,12 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_CheckItemChargesRemaining",
+        "sCheckItemChargesRemaining",
         "GetSkillLevel",
-        "INVENTORY_GetFirstItem",
+        "GetFirstItem",
         "GetCarriedItem",
-        "INVENTORY_GetNextItem",
-        "STATSEX_GetCurrentStat"
+        "GetNextItem",
+        "StatsGetCurrentStat"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -4687,7 +4687,7 @@
       ]
     },
     {
-      "name": "SKILL_IsDelayExpired",
+      "name": "sIsDelayExpired",
       "address": "006478f0",
       "lines": [
         {
@@ -4697,8 +4697,8 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_IsDelayExpired",
-        "UNIT_GetUnitState",
+        "sIsDelayExpired",
+        "StatsGetState",
         "GetSkillLevel",
         "D2GetSkillCalc"
       ],
@@ -4722,7 +4722,7 @@
       ]
     },
     {
-      "name": "SKILLS_CanUseSkill",
+      "name": "CanUseSkill",
       "address": "00647960",
       "lines": [
         {
@@ -4732,18 +4732,18 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_CanUseSkill",
+        "CanUseSkill",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetSkillLevel",
-        "SKILLS_HasRequiredWeaponOrQuantity",
-        "SKILLS_CheckWeaponRequirements",
-        "SKILLS_HasEnoughManaForSkill",
-        "SKILLS_CheckRestriction",
-        "SKILLS_CheckStartMana",
-        "SKILLS_CheckItemChargesRemaining",
-        "SKILL_IsDelayExpired"
+        "HasRequiredWeaponOrQuantity",
+        "sCheckWeaponRequirements",
+        "sHasEnoughManaForSkill",
+        "sCheckRestriction",
+        "sCheckStartMana",
+        "sCheckItemChargesRemaining",
+        "sIsDelayExpired"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -4764,7 +4764,7 @@
       ]
     },
     {
-      "name": "SKILLS_SetSkillLevelBonus",
+      "name": "SetSkillLevelBonus",
       "address": "00647aa0",
       "lines": [
         {
@@ -4774,10 +4774,10 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILLS_SetSkillLevelBonus",
+        "SetSkillLevelBonus",
         "GetSkillByIdAndOwner",
         "AllocSkill",
-        "SKILLS_UpdatePassiveSkillStats"
+        "UpdatePassiveSkillStats"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -4802,7 +4802,7 @@
       ]
     },
     {
-      "name": "SKILL_AdjustSkillLevelBonus",
+      "name": "AdjustSkillLevelBonus",
       "address": "00647b20",
       "lines": [
         {
@@ -4812,10 +4812,10 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_AdjustSkillLevelBonus",
+        "AdjustSkillLevelBonus",
         "AllocSkill",
         "GetSkillByIdAndOwner",
-        "SKILLS_UpdatePassiveSkillStats"
+        "UpdatePassiveSkillStats"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -4840,7 +4840,7 @@
       ]
     },
     {
-      "name": "SKILL_CalcMinDamage",
+      "name": "CalcMinDamage",
       "address": "00647bc0",
       "lines": [
         {
@@ -4850,12 +4850,12 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_CalcMinDamage",
-        "STATSEX_GetCurrentStat",
+        "CalcMinDamage",
+        "StatsGetCurrentStat",
         "GetWeaponBySkill",
-        "INVENTORY_GetWeaponHandedness",
-        "STATLIST_GetMinDamageFromUnit",
-        "SKILLS_GetValueByLevelBreakpoints",
+        "GetWeaponHandedness",
+        "GetMinDamageFromUnit",
+        "GetValueByLevelBreakpoints",
         "D2GetSkillCalc",
         "D2ApplyPercent"
       ],
@@ -4885,7 +4885,7 @@
       ]
     },
     {
-      "name": "SKILL_CalcMaxDamage",
+      "name": "CalcMaxDamage",
       "address": "00647d00",
       "lines": [
         {
@@ -4895,13 +4895,13 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_CalcMaxDamage",
-        "SKILLS_CalculateBaseDamageFromStats",
+        "CalcMaxDamage",
+        "sCalcBaseDamageFromStats",
         "GetWeaponBySkill",
-        "STATSEX_GetCurrentStat",
-        "INVENTORY_GetWeaponHandedness",
-        "STATLIST_GetMaxDamageFromUnit",
-        "SKILLS_GetValueByLevelBreakpoints",
+        "StatsGetCurrentStat",
+        "GetWeaponHandedness",
+        "GetMaxDamageFromUnit",
+        "GetValueByLevelBreakpoints",
         "D2GetSkillCalc",
         "D2ApplyPercent"
       ],
@@ -4931,7 +4931,7 @@
       ]
     },
     {
-      "name": "SKILL_GetPassiveElementCalc",
+      "name": "GetPassiveElementCalc",
       "address": "00647e00",
       "lines": [
         {
@@ -4941,7 +4941,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "SKILL_GetPassiveElementCalc",
+        "GetPassiveElementCalc",
         "D2GetSkillCalc"
       ],
       "usedTypes": [
@@ -4972,7 +4972,7 @@
       ]
     },
     {
-      "name": "STRUCT_FillSkillsList",
+      "name": "FillSkillsList",
       "address": "00647ee0",
       "lines": [
         {
@@ -4982,7 +4982,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "STRUCT_FillSkillsList",
+        "FillSkillsList",
         "AllocSkill",
         "GetLeftSkill",
         "SelectSkillLeft",

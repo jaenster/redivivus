@@ -212,12 +212,12 @@
       "calledFunctions": [
         "Q13_CheckSummonerKillAndReward",
         "GetPlayerData",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "GetQuestState",
         "SetQuestState"
       ],
@@ -281,8 +281,8 @@
         "Q13_PlayCompletionSound",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "SetupUpdateEvent_AttachEventSound"
       ],
       "usedTypes": [
@@ -357,8 +357,8 @@
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState"
       ],
@@ -477,7 +477,7 @@
         "QUEST_DebugPrint",
         "QUEST_SetStateFlag",
         "AddQuestTimer",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "IteratePlayerOrMonsterUnits",
         "NotifyPlayersAboutEvent"
       ],

@@ -347,10 +347,10 @@
       "calledFunctions": [
         "Q04_SpawnDeckardCainNpc",
         "GetQuestDataByQuestNoInternal",
-        "DRLGROOM_GetRoomCoordinates",
+        "DrlgRoomGetRoomCoordinates",
         "FindSpawnableLocation",
         "SpawnMonsterAtRoomPos",
-        "DRLGROOM_FindBetterNearbyRoom"
+        "DungeonFindRoomGame"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -494,7 +494,7 @@
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
         "Q04_Callback09_PlayerDroppedWithQuestItem",
-        "ITEM_GetItemsTxt_szCode",
+        "GetItemsTxtCode",
         "QUEST_SetStateFlag",
         "Q04_DeactivateCairnStones"
       ],
@@ -562,7 +562,7 @@
         "FindUnitFromTable",
         "GetYPos",
         "GetXPos",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "SERVER_SpawnPortal"
       ],
       "usedTypes": [
@@ -775,8 +775,8 @@
         "Q04_AutoCompleteForActIPlayer",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState",
         "QUEST_SendQuestInfoToUnit"
@@ -816,8 +816,8 @@
         "Q04_CompleteOnEnterTristram",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "SetQuestState",
         "QUEST_SendQuestInfoToUnit",
         "GetPartyId",
@@ -894,8 +894,8 @@
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
         "Q04_RegisterTristramVisitor",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -968,7 +968,7 @@
         "ChangeAnimMode",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "SpawnMonsterAtRoomPos",
         "FindSpawnableLocation",
         "QUEST_DebugPrint",
@@ -1017,10 +1017,10 @@
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "ChangeAnimMode",
         "SetEvent",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "ToggleHasPortalFlagRoom",
         "SetQuestState",
         "QUEST_SendQuestInfoToUnit",
@@ -1092,8 +1092,8 @@
         "Q04_HandleNpcInteraction",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState"
       ],
@@ -1147,8 +1147,8 @@
         "ChangeAnimMode",
         "QUEST_RemoveQuestItemFromPlayer",
         "GetCoords",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "UnitGetRoom",
+        "DrlgRoomGetAdjacentRoomsList",
         "SKILLS_CreateMissileAtTarget",
         "ToggleHasPortalFlagRoom",
         "QUEST_SetStateAndBroadcast",
@@ -1329,8 +1329,8 @@
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
         "Q04_SetSecretCowLevelDiscovered",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetPlayerData",
         "SetQuestState"
       ],
@@ -1608,8 +1608,8 @@
         "QUEST_GetQuestRecordState",
         "GetPlayerData",
         "GetQuestState",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetCoords",
         "FindSpawnableLocation",
         "SERVER_SpawnPortal",
@@ -1732,8 +1732,8 @@
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
         "Q04_UpdateCainPortalInTown",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "ChangeAnimMode",
         "SetEvent"
       ],
@@ -1804,8 +1804,8 @@
       "calledFunctions": [
         "Q04_SpawnCainCage",
         "GetQuestDataByQuestNoInternal",
-        "UNITS_GetRoom",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "UnitGetRoom",
+        "DungeonFindRoomGame",
         "CreateUnit"
       ],
       "usedTypes": [
@@ -1912,12 +1912,12 @@
         "Q04_InitializeTristramObjects",
         "GetQuestDataByQuestNoInternal",
         "FindUnitFromTable",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "Objects_InitFn54_CainStartPosition",
         "GetCoords",
-        "DRLGROOM_FindBetterNearbyRoom",
+        "DungeonFindRoomGame",
         "CreateUnit"
       ],
       "usedTypes": [
@@ -2157,7 +2157,7 @@
         "FindUnitFromTable",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "Q04_SpawnDeckardCainNpc",
         "QuestStartDebugNotify",
         "Q04_ActivateCairnStonesAndTree",

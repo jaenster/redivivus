@@ -15,8 +15,8 @@
       "namespace": "D2Common::Units::UnitFinds",
       "calledFunctions": [
         "AreUnitsInNeighboredRooms",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "UnitGetRoom",
+        "DrlgRoomGetAdjacentRoomsList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -53,7 +53,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_GetAdjacentRoomsList"
+        "DrlgRoomGetAdjacentRoomsList"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "name": "CheckRoomIfNotInRange",
+      "name": "sCheckRoomIfNotInRange",
       "address": "0065a6b0",
       "lines": [
         {
@@ -89,8 +89,8 @@
       ],
       "namespace": "D2Common::Units::UnitFinds",
       "calledFunctions": [
-        "CheckRoomIfNotInRange",
-        "DRLGROOM_GetRoomCoordinates"
+        "sCheckRoomIfNotInRange",
+        "DrlgRoomGetRoomCoordinates"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "name": "CheckRoomIfInRange",
+      "name": "sCheckRoomIfInRange",
       "address": "0065a710",
       "lines": [
         {
@@ -128,8 +128,8 @@
       ],
       "namespace": "D2Common::Units::UnitFinds",
       "calledFunctions": [
-        "CheckRoomIfInRange",
-        "DRLGROOM_GetRoomCoordinates"
+        "sCheckRoomIfInRange",
+        "DrlgRoomGetRoomCoordinates"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -212,9 +212,9 @@
       "namespace": "D2Common::Units::UnitFinds",
       "calledFunctions": [
         "GetNearestTestedUnit",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetAdjacentRoomsList",
-        "CheckRoomIfInRange",
+        "UnitGetRoom",
+        "DrlgRoomGetAdjacentRoomsList",
+        "sCheckRoomIfInRange",
         "GetDistanceToXY",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -252,7 +252,7 @@
       ]
     },
     {
-      "name": "ExpandUnitFinds",
+      "name": "sExpandUnitFinds",
       "address": "0065a900",
       "lines": [
         {
@@ -262,7 +262,7 @@
       ],
       "namespace": "D2Common::Units::UnitFinds",
       "calledFunctions": [
-        "ExpandUnitFinds",
+        "sExpandUnitFinds",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -287,7 +287,7 @@
       ]
     },
     {
-      "name": "InitializeUnitFindData",
+      "name": "InitUnitFindData",
       "address": "0065a950",
       "lines": [
         {
@@ -297,7 +297,7 @@
       ],
       "namespace": "D2Common::Units::UnitFinds",
       "calledFunctions": [
-        "InitializeUnitFindData",
+        "InitUnitFindData",
         "AllocServerMemory",
         "memset",
         "GetInstructionPointer",
@@ -388,13 +388,13 @@
         "TestUnit",
         "GetXPos",
         "GetYPos",
-        "MONSTER_IsMonsterUndead",
+        "IsMonsterUndead",
         "GetMissleById",
         "CheckFlags",
-        "UNITS_GetRoom",
-        "DRLGROOM_IsRoomInTown",
-        "FIELDTBLS_StepFieldTowardsPoint",
-        "CheckCollision_BlockPlayerMissile"
+        "UnitGetRoom",
+        "DrlgRoomIsRoomInTown",
+        "StepFieldTowardsPoint",
+        "CheckCollisionBlockPlayerMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -420,7 +420,7 @@
       ]
     },
     {
-      "name": "UNITFINDS_FindCullRange",
+      "name": "UnitFindCullRange",
       "address": "0065ac70",
       "lines": [
         {
@@ -430,16 +430,16 @@
       ],
       "namespace": "D2Common::Units::UnitFinds",
       "calledFunctions": [
-        "UNITFINDS_FindCullRange",
+        "UnitFindCullRange",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "CheckRoomIfNotInRange",
-        "DRLGROOM_GetAdjacentRoomsList",
-        "DRLGROOM_IsRoomInTown",
-        "CheckRoomIfInRange",
+        "sCheckRoomIfNotInRange",
+        "DrlgRoomGetAdjacentRoomsList",
+        "DrlgRoomIsRoomInTown",
+        "sCheckRoomIfInRange",
         "TestUnit",
-        "ExpandUnitFinds"
+        "sExpandUnitFinds"
       ],
       "usedTypes": [
         "D2RoomStrc *",

@@ -105,7 +105,7 @@ void __stdcall Free() {
 
 void __stdcall LoadCustomSettingsPerAreaAct5() {
     D2RoomStrc* pCurrentRoom = UNIT::CUnit::GetCurrentRoom();
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pCurrentRoom);
+    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pCurrentRoom);
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_Net();
     D2SeedStrc* pSeed = &pPlayer->sSeed;
     switch (eLevelId) {
@@ -227,7 +227,7 @@ static int __stdcall WEATHER_UpdateStateAct5(int bForceDisable) {
       return 0;
     }
 
-    const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pCurrentRoom);
+    const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pCurrentRoom);
     if (D2Common::Drlg::GetActNoFromLevelNumber(eLevelId) != ACT_V) {
       WEATHER_SetEnabledState(0, 0);
       WEATHER_InitializeRngParams();
@@ -559,8 +559,8 @@ static void __stdcall WEATHER_GetLightingTint(int nIntensity, uint8_t * pOutTint
       bUseSoftwareRenderer = 0;
     }
 
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(UNIT::CUnit::GetCurrentRoom());
-    uint32_t nPeriodOfDay = D2Common::Environment::DRLGENV_GetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, nullptr);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(UNIT::CUnit::GetCurrentRoom());
+    uint32_t nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, nullptr);
     if (nPeriodOfDay <= 3) {
       if (pOutTint) {
         *pOutTint = gaWeatherLightTintData[nPeriodOfDay * 2];
@@ -628,7 +628,7 @@ static void WEATHER_SpawnParticle(D2SeedStrc * pSeed) {
     }
 
     const uint32_t nColorIndex = D2_SeedRoll(pSeed) % 12;
-    switch (D2Common::Environment::DRLGENV_GetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, nullptr)) {
+    switch (D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, nullptr)) {
       case 2:
         pParticle->nColor = gWeatherPaletteMudDuskColors[nColorIndex];
         pParticle->nAlpha = 0xff;
@@ -847,10 +847,10 @@ static inline void WEATHER_GetLevelWeatherFlags(BOOL * pbCanRain, BOOL * pbCanMu
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    *pbCanRain = D2Common::DATATBLS::LvlTbls::LEVEL_CanHaveRain(eLevel) != 0;
-    *pbCanMud = D2Common::DATATBLS::LvlTbls::LEVEL_CanHaveMud(eLevel) != 0;
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
+    *pbCanRain = D2Common::DATATBLS::LvlTbls::LevelCanHaveRain(eLevel) != 0;
+    *pbCanMud = D2Common::DATATBLS::LvlTbls::LevelCanHaveMud(eLevel) != 0;
 }
 
 static void Unreferenced_00473720(BOOL * pbCanRain, BOOL * pbCanMud) {

@@ -2516,7 +2516,7 @@ static DWORD GetSndUnitClassId(D2UnitStrc * pUnit) {
     nClassId = nClassValue;
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     if (!eUnitType) {
-      D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNIT\\UnitSnd.cpp", 0xb01);
+      D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNIT\\UnitSnd.cpp", 0xb01);
     }
     return nClassId;
 }
@@ -2535,7 +2535,7 @@ static eD2UnitType GetSndUnitType(D2UnitStrc * pUnit) {
     nClassId = nClassValue;
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     if (!eUnitType) {
-      D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNIT\\UnitSnd.cpp", 0xb0d);
+      D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNIT\\UnitSnd.cpp", 0xb0d);
     }
     return eUnitType;
 }
@@ -2546,7 +2546,7 @@ static int32_t GetSndUnitMode(D2UnitStrc * pUnit) {
     int nClassId = D2Common::Units::GetClassIdInline(pUnit);
     int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     if (eUnitType == UNIT_PLAYER) {
-      D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNIT\\UnitSnd.cpp", 0xb19);
+      D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNIT\\UnitSnd.cpp", 0xb19);
     }
 
     return nAnimMode;
@@ -2586,7 +2586,7 @@ static D2MonSoundsTxt * TxtGetSoundIdLineFromUnit(D2UnitStrc * pUnit) {
         BVar1 = Monster::IsMonsterSuperUnique(pUnit);
         if (BVar1) {
           nBossId = MonUnique::GetBossId(pUnit);
-          pSuperUniquesTxt = D2Common::DATATBLS::MonsterTbls::TXT_SuperUniques_GetLine(nBossId);
+          pSuperUniquesTxt = D2Common::DATATBLS::MonsterTbls::SuperUniquesGetLine(nBossId);
           if (pSuperUniquesTxt && pSuperUniquesTxt->MonSound > 0) {
             pMonSoundsResult = D2Common::DATATBLS::MonsterTbls::TxtGetMonSoundsLine(pSuperUniquesTxt->MonSound);
             return pMonSoundsResult;
@@ -2597,12 +2597,12 @@ static D2MonSoundsTxt * TxtGetSoundIdLineFromUnit(D2UnitStrc * pUnit) {
         if (!BVar1) {
           iVar2 = Monster::IsMonsterMinion(pUnit);
           if (!iVar2) {
-            pMonSoundsResult = D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_GetMonSoundsTxtRecord(nMonStatsId);
+            pMonSoundsResult = D2Common::DATATBLS::MonsterTbls::GetMonSoundsTxtRecord(nMonStatsId);
             return pMonSoundsResult;
           }
         }
 
-        pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nMonStatsId);
+        pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonStatsId);
         if (!pMonStatsTxt) {
           pMonSoundsResult = D2Common::DATATBLS::MonsterTbls::TxtGetMonSoundsLine(0);
           return pMonSoundsResult;
@@ -2613,7 +2613,7 @@ static D2MonSoundsTxt * TxtGetSoundIdLineFromUnit(D2UnitStrc * pUnit) {
         }
       }
 
-      pMonSoundsResult = D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_GetMonSoundsTxtRecord(nMonStatsId);
+      pMonSoundsResult = D2Common::DATATBLS::MonsterTbls::GetMonSoundsTxtRecord(nMonStatsId);
       return pMonSoundsResult;
     }
 }
@@ -2671,7 +2671,7 @@ void __fastcall UNITSND_ResolveSoundFromFlags(D2UnitStrc * pUnit, uint32_t nAnim
     *pnSecondarySoundIdOut = 0;
     if (eUnitType == UNIT_MONSTER) {
       nMonStatsId = GetSndUnitClassId(pUnit);
-      bIsCritter = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nMonStatsId, TXTMonStats2Field0x04DWORD_ns::critter);
+      bIsCritter = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nMonStatsId, TXTMonStats2Field0x04DWORD_ns::critter);
       if (bIsCritter) {
         return;
       }
@@ -3034,10 +3034,10 @@ static void __stdcall SetHasActiveSound(D2UnitStrc * pUnit, BOOL bHasActiveSound
 static D2DrlgTileDataStrc * UNITSND_GetTileDataAtPosition(D2RoomStrc * pRoom, int32_t nPosX, int32_t nPosY) {
     D2DrlgRoomCoordsStrc sRoomCoords;
     uint32_t nTileCount;
-    D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
     int nTileX = (nPosX - sRoomCoords.dwXStart) / 5;
     int nTileY = (nPosY - sRoomCoords.dwYStart) / 5;
-    D2DrlgTileDataStrc* pTileData = D2Common::DUNGEON::Dungeon::DRLGROOM_GetFloorTilesFromRoom(pRoom, (int*)&nTileCount);
+    D2DrlgTileDataStrc* pTileData = D2Common::DUNGEON::Dungeon::DrlgRoomGetFloorTilesFromRoom(pRoom, (int*)&nTileCount);
     uint32_t nTileIdx = 0;
     if (nTileCount <= 0) {
       return nullptr;
@@ -3095,7 +3095,7 @@ int32_t __fastcall UNITSND_GetGroundMaterial(D2UnitStrc * pUnit) {
 
     int nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     int nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -3104,7 +3104,7 @@ int32_t __fastcall UNITSND_GetGroundMaterial(D2UnitStrc * pUnit) {
     if (!pTileData) {
       D2RoomStrc** ppAdjacentRooms;
       int nAdjacentRoomCount;
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppAdjacentRooms, &nAdjacentRoomCount);
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, &nAdjacentRoomCount);
       for (int i = 0; i < nAdjacentRoomCount; i++) {
         pTileData = UNITSND_GetTileDataAtPosition(ppAdjacentRooms[i], nPosX, nPosY);
         if (pTileData) {
@@ -3522,7 +3522,7 @@ void __fastcall UpdateUnitSfxOnModeChange(D2UnitStrc * pUnit) {
     }
 
     int nBaseId;
-    nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pUnit);
+    nBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
     if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       nBaseId = -1;
     }
@@ -3579,8 +3579,8 @@ void __fastcall UpdateUnitSfxOnModeChange(D2UnitStrc * pUnit) {
       return;
     }
 
-    D2RoomStrc* pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (!(!pUnitRoom || (bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pUnitRoom) , !bIsInTown))) {
+    D2RoomStrc* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
+    if (!(!pUnitRoom || (bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pUnitRoom) , !bIsInTown))) {
       return;
     }
 
@@ -3983,12 +3983,12 @@ void __fastcall UNITSND_PlaySoundForMercenary(int32_t nUnitGUID, uint8_t eUnitTy
           return;
         }
 
-        eD2Skills eSkill = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-        if (!D2Common::Skills::SKILLS_GetSkillByEnum(pMercUnit, eSkill)) {
+        eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
+        if (!D2Common::Skills::GetSkillByEnum(pMercUnit, eSkill)) {
           return;
         }
 
-        D2SkillsTxt* pSkillsTxtLine = D2Common::Skills::TXT_Skills_GetLine(eSkill);
+        D2SkillsTxt* pSkillsTxtLine = D2Common::Skills::SkillsGetLine(eSkill);
         if (!pSkillsTxtLine || pSkillsTxtLine->stsound <= 0) {
           return;
         }
@@ -4161,13 +4161,13 @@ void __stdcall SOUND_UpdateAmbientMusic() {
     D2UnitStrc* pUnit;
     pUnit = Player::GetPlayerUnit_UI();
     D2RoomStrc* pRoom;
-    pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
     eD2LevelId eCurrentLevelId;
-    eCurrentLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
+    eCurrentLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if ((int)eCurrentLevelId >= UNITSND_GetLevelsTxtCount()) {
       return;
     }
@@ -4282,7 +4282,7 @@ static void __stdcall UNITSND_PlayModeChangeSound(int32_t nMode, D2UnitStrc * pU
     uint32_t nHitClass;
     nHitClass = pUnit->dwLastHitClass;
     if (eUnitType == UNIT_MONSTER) {
-      eUnitState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_invis);
+      eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis);
       if (eUnitState) {
         return;
       }
@@ -4304,7 +4304,7 @@ static void __stdcall UNITSND_PlayModeChangeSound(int32_t nMode, D2UnitStrc * pU
       MuteOrUnmuteUnitSounds(pUnit, -1);
     }
 
-    eUnitState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_freeze);
+    eUnitState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_freeze);
     if (eUnitState) {
       return;
     }

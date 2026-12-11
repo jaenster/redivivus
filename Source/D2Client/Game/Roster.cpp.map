@@ -1114,7 +1114,7 @@
         "GetPlayerUnit_UI",
         "GetFlag",
         "NET_D2GS_CLIENT_Send_0x5D",
-        "MISC_GetIgnorelist"
+        "GetIgnorelist"
       ],
       "usedTypes": [
         "D2RosterStrc",

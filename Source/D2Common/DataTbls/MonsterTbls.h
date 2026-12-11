@@ -212,122 +212,122 @@ struct D2UniqueNameTablesStrc {
 namespace D2Common::DATATBLS::MonsterTbls {
 
 // Function declarations
-__attribute__((noinline)) inline struct D2MonStatsTxt * __fastcall TXT_MonStats_GetLine(int32_t nMonStatsId);
-__attribute__((noinline)) inline struct D2MonStats2Txt * __fastcall TXT_MonStats_GetMonStats2(int32_t nClassId);
-inline BOOL __fastcall TXT_MonStats_GetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset);
-__attribute__((noinline)) inline int32_t __fastcall TXT_MonStats_GetBaseId(struct D2UnitStrc * pUnit);
+__attribute__((noinline)) inline struct D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId);
+__attribute__((noinline)) inline struct D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId);
+inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset);
+__attribute__((noinline)) inline int32_t __fastcall MonStatsGetBaseId(struct D2UnitStrc * pUnit);
 // The parameter arrives in a whole register; typing it from the single byte the body reads made the decompiler splice the indeterminate upper bytes back in as an uninitialised local, which then indexed an array with garbage in its high bits.
-__attribute__((noinline)) inline BOOL __fastcall TXT_MonStats_MonStats2_GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset);
-__attribute__((noinline)) inline int32_t __fastcall ValidateClassId(int32_t nClassId);
+__attribute__((noinline)) inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset);
+__attribute__((noinline)) inline int32_t __fastcall CheckClassId(int32_t nClassId);
 inline uint32_t __fastcall GetSomeMonsterStatFlag(int32_t nMonsterClassId, uint32_t nStatBitIndex);
 inline int32_t __fastcall CheckMonStatId(int32_t nMonStatsId);
-int32_t __stdcall MONSTERTBLS_GetUpgradeDataByMonStatsId(int32_t nMonStatsId, uint32_t * pnMaxChainId, int32_t * pnChainId);
+int32_t __stdcall GetUpgradeDataByMonStatsId(int32_t nMonStatsId, uint32_t * pnMaxChainId, int32_t * pnChainId);
 // Computes level/difficulty-scaled monster combat stats from monstats.txt + monlvl.txt into the caller-supplied pnOutStats[] array. Inputs: nMonStatsId (monstats row), bIsChampion (selects champion HP/AC/XP/TH/DM column triplet), nDifficultyIdx (0-2, clamped), nMonLevel (clamped to monlvl table), nStatFlags (bitmask 0x1..0x100 selecting which stat groups to fill: HP, AC, XP, to-hit/damage, elemental). Per the monstat noRatio flag, values are either taken raw from the monstats row or scaled against the monlvl base via D2ApplyPercent(base, percent, 100). Returns 1 on success, 0 if the monstats/monlvl row is out of range or null. Pure stat computation; no unit mutation.
-BOOL __stdcall MONSTER_CalculateLevelScaledStats(int32_t nMonStatsId, int32_t bIsChampion, uint32_t nDifficultyIdx, int32_t nMonLevel, uint32_t nStatFlags, struct D2MonStatsInitStrc * pOutStats);
-uint16_t * __fastcall MONSTER_GetRandomUniquePrefix(struct D2UnitStrc * pUnit);
-uint16_t * __fastcall MONSTER_GetRandomUniqueSuffix(struct D2UnitStrc * pUnit);
-uint16_t * __fastcall MONSTER_GetRandomUniqueAppelation(struct D2UnitStrc * pUnit);
+BOOL __stdcall CalcLevelScaledStats(int32_t nMonStatsId, int32_t bIsChampion, uint32_t nDifficultyIdx, int32_t nMonLevel, uint32_t nStatFlags, struct D2MonStatsInitStrc * pOutStats);
+uint16_t * __fastcall GetRandomUniquePrefix2(struct D2UnitStrc * pUnit);
+uint16_t * __fastcall GetRandomUniqueSuffix(struct D2UnitStrc * pUnit);
+uint16_t * __fastcall GetRandomUniqueAppelation(struct D2UnitStrc * pUnit);
 // TC level-variant selector. TCs with same nGroup form a chain, select best match where TC.nLevel <= nLevel. Linear scan through variants, returns highest applicable TC or base TC if no variants.
-struct D2ParsedTreasureClassStrc * __stdcall TC_GetParsedTreasureClassByLevel(uint16_t nTreasureClassId, int32_t nLevel);
-struct D2ParsedTreasureClassStrc * __stdcall DATATBLS_GetChestTreasureClass(int32_t nDifficulty, int32_t nAct, int32_t nTier);
-struct D2SuperUniquesTxt * __stdcall TXT_SuperUniques_GetLine(int32_t nSuperUnique);
-int32_t __stdcall MONSTERTBLS_GetSuperUniquesTxtCount();
+struct D2ParsedTreasureClassStrc * __stdcall TcGetParsedTreasureClassByLevel(uint16_t nTreasureClassId, int32_t nLevel);
+struct D2ParsedTreasureClassStrc * __stdcall GetChestTreasureClass(int32_t nDifficulty, int32_t nAct, int32_t nTier);
+struct D2SuperUniquesTxt * __stdcall SuperUniquesGetLine(int32_t nSuperUnique);
+int32_t __stdcall GetSuperUniquesTxtCount();
 struct D2HirelingTxt * __stdcall GetHirelingText(int32_t bIsExpansion, int32_t nHirelingId, int32_t nLevel);
 struct D2HirelingTxt * __stdcall GetHirelingEntry(int32_t bIsExpansion, int32_t nNpcClassId, int32_t nDifficulty, struct D2HirelingTxt * pPrevEntry);
 struct D2HirelingTxt * __stdcall GetHirelingDataTable(int32_t nVersion, int32_t nAct, int32_t nDifficulty, struct D2HirelingTxt * pHirelingTxt);
 struct D2MonSoundsTxt * __stdcall TxtGetMonSoundsLine(int32_t nSoundId);
-struct D2MonSoundsTxt * __stdcall MONSTERTBLS_GetMonSoundsTxtRecord(int32_t nMonStatsId);
-int32_t __stdcall MONSTERTBLS_MapSuperUniqueId(int32_t nType, int32_t nSuperUniqueId);
+struct D2MonSoundsTxt * __stdcall GetMonSoundsTxtRecord(int32_t nMonStatsId);
+int32_t __stdcall MapSuperUniqueId(int32_t nType, int32_t nSuperUniqueId);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Post-processes all MonStats entries after TXT load: for each monster resolves its base MonStats ID (fixing out-of-range back-references), then queries AnimData to compute and store the scaled walk-anim frame count (offset +0x26) and run-anim frame count (offset +0x28), clamped to 0x7FFF, accounting for Velocity/Run speed overrides from the base monster.
-void __stdcall MONSTERTBLS_AllocateTransformArrays(int32_t nMonStatsSize);
-void __stdcall MONSTERTBLS_FreeTransformArrays();
+void __stdcall AllocTransformArrays(int32_t nMonStatsSize);
+void __stdcall FreeTransformArrays();
 // TXT field linker for a MonStats skill slot (index nSkillIdx, max 7): zeroes the skill mode byte and sequence ID, then resolves szText as a monster mode name (via FilterNameString + monmode link) or falls back to a monster sequence ID (via monseq link). Writes mode byte to pMonStats+0x180+idx and seq short to +0x188+idx*2.
-void __fastcall MONSTERTBLS_ParseMonStatsField(char * szText, char * pRecord, uint32_t nSkillIdx, int32_t nMonStatsOffset, int32_t nReserved1, int32_t nReserved2);
-// Loads and compiles monstats.txt into the engine's runtime MonStats table. Builds the column schema as a stack D2BinFieldInputStrc array (Id/BaseId/NextInClass/NameStr/DescStr/Code/TransLvl/... with per-field type/offset/linker), wiring the field linkers to sgtDataTable.pTxtMonStatsLink (most fields), pTxtMonSoundsLink (sound fields), and DATATBLS_LookupStringId for the string-key name/desc columns, then hands the schema + pMemory to the standard DATATBLS bin-compile/alloc routine to populate the MonStats table. pMemory passed in ECX (thiscall/fastcall-style); large alloca'd stack frame.
-void __fastcall TXT_AllocTxt_monstats(struct D2PoolManagerStrc * pMemory);
-void Unreferenced_00653d30();
-void __stdcall MONSTER_SetVelocityByIndex(int32_t nMonStatsId, int16_t nVelocity);
-void __fastcall DATATBLS_CompileUniqueTitleTxt(struct D2PoolManagerStrc * pMemory, char * szText, uint32_t nTitleIdx);
-void __stdcall TXT_UnloadUniqueMonsterNameTables();
-uint16_t * __fastcall Unreferenced_00653e50(struct D2UnitStrc * pUnit, int nTableIndex);
-uint16_t * __fastcall MONSTER_GetRandomUniquePrefix_Unref_00653e90(struct D2UnitStrc * pUnit);
-struct D2ParsedTreasureClassStrc * __fastcall TC_ExtendTreasureClassSize(char * szText);
+void __fastcall ParseMonStatsField(char * szText, char * pRecord, uint32_t nSkillIdx, int32_t nMonStatsOffset, int32_t nReserved1, int32_t nReserved2);
+// Loads and compiles monstats.txt into the engine's runtime MonStats table. Builds the column schema as a stack D2BinFieldInputStrc array (Id/BaseId/NextInClass/NameStr/DescStr/Code/TransLvl/... with per-field type/offset/linker), wiring the field linkers to sgtDataTable.pTxtMonStatsLink (most fields), pTxtMonSoundsLink (sound fields), and FindStringId for the string-key name/desc columns, then hands the schema + pMemory to the standard DATATBLS bin-compile/alloc routine to populate the MonStats table. pMemory passed in ECX (thiscall/fastcall-style); large alloca'd stack frame.
+void __fastcall AllocTxtMonstats(struct D2PoolManagerStrc * pMemory);
+void UnloadMonStatsTxt();
+void __stdcall SetVelocityByIndex(int32_t nMonStatsId, int16_t nVelocity);
+void __fastcall CompileUniqueTitleTxt(struct D2PoolManagerStrc * pMemory, char * szText, uint32_t nTitleIdx);
+void __stdcall UnloadUniqueMonsterNameTables();
+uint16_t * __fastcall GetRandomUniqueName(struct D2UnitStrc * pUnit, int nTableIndex);
+uint16_t * __fastcall GetRandomUniquePrefix(struct D2UnitStrc * pUnit);
+struct D2ParsedTreasureClassStrc * __fastcall TcExtendTreasureClassSize(char * szText);
 void __fastcall ResizeParsedTCEntries(struct D2ParsedTreasureClassStrc * pParsedTC, int32_t nCount);
 struct D2ParsedTreasureClassEntriesStrc * __fastcall AddOneParsedTCEntry(struct D2ParsedTreasureClassStrc * pParsedTC);
 // Fixes up the cumulative weight arrays in a parsed TreasureClass after a single entry's rarity changes. Updates the expansion cumulative weights for all subsequent entries and the total, and (when bIsNotVersion100==0) does the same for classic cumulative weights. In: pParsedTC, pParsedTCEntry, new nRarity value, bIsNotVersion100 flag.
 void __fastcall AdjustRarities(struct D2ParsedTreasureClassStrc * pParsedTC, struct D2ParsedTreasureClassEntriesStrc * pParsedTCEntry, int32_t nRarity, BOOL bIsNotVersion100);
-// One-time initialization that auto-generates level-banded treasure classes for each spawnable item type. For every ItemTypes.txt record that has auto-TC enabled (szCode[0x1d] != 0), creates TC entries named "&lt;typeCode&gt;&lt;level&gt;" (level 3..96 step 3) via TC_ExtendTreasureClassSize, then populates each TC with items whose nLevel falls within the band, excluding missile potions and marking LoD-only items with TC_Expansion. Calls AdjustRarities to finalize drop weights.
-void __stdcall TC_GenerateAutoItemTypeTreasureClasses();
-// Loads and compiles TreasureClassEx.txt (drop tables). Builds the D2BinFieldInputStrc descriptor array (treasure class name, group, level, picks, unique/set/rare/magic chances, nodrop, and item1..item10 with prob1..prob10), compiles into D2TreasureClassExTxt records, then post-processes each line: allocates a parsed-TC record via TC_ExtendTreasureClassSize, fills group(+base offset)/level/prob(min 1)/nodrop/magic/rare/set/unique, and parses up to 10 item entries via TC_ParseTreasureClassEntry. Frees the raw bin afterward (UnloadBin). One-time table init; allocates from pMemory. Note: many fields accessed via raw pointer arithmetic over D2PoolManagerStrc casts (decompiler smell), not real pool fields.
-void __stdcall TXT_AllocTxt_TreasureClassEx(struct D2PoolManagerStrc * pMemory);
+// One-time initialization that auto-generates level-banded treasure classes for each spawnable item type. For every ItemTypes.txt record that has auto-TC enabled (szCode[0x1d] != 0), creates TC entries named "&lt;typeCode&gt;&lt;level&gt;" (level 3..96 step 3) via TcExtendTreasureClassSize, then populates each TC with items whose nLevel falls within the band, excluding missile potions and marking LoD-only items with TC_Expansion. Calls AdjustRarities to finalize drop weights.
+void __stdcall TcGenerateAutoItemTypeTreasureClasses();
+// Loads and compiles TreasureClassEx.txt (drop tables). Builds the D2BinFieldInputStrc descriptor array (treasure class name, group, level, picks, unique/set/rare/magic chances, nodrop, and item1..item10 with prob1..prob10), compiles into D2TreasureClassExTxt records, then post-processes each line: allocates a parsed-TC record via TcExtendTreasureClassSize, fills group(+base offset)/level/prob(min 1)/nodrop/magic/rare/set/unique, and parses up to 10 item entries via sTcParseTreasureClassEntry. Frees the raw bin afterward (UnloadBin). One-time table init; allocates from pMemory. Note: many fields accessed via raw pointer arithmetic over D2PoolManagerStrc casts (decompiler smell), not real pool fields.
+void __stdcall AllocTxtTreasureClassEx(struct D2PoolManagerStrc * pMemory);
 void __stdcall FreeParsedTC();
-struct D2ParsedTreasureClassStrc * __stdcall TC_LookupTreasureClassByName(char * szText);
+struct D2ParsedTreasureClassStrc * __stdcall TcFindTreasureClassByName(char * szText);
 // Body is only the halt at line 1710.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __stdcall MONSTERTBLS_Unused_HaltLine1710();
+void __stdcall HaltLine1710();
 // Compile body locations txt - monster hit location armor percentages
-void __fastcall DATATBLS_LoadMonItemPercentTxt(struct D2PoolManagerStrc * pMemory);
-void __stdcall DATATBLS_UnloadMonItemPercentTxt();
-struct D2MonItemPercentTxt * __stdcall DATATBLS_GetMonItemPercentTxtRecord(int32_t nRecordId);
+void __fastcall LoadMonItemPercentTxt(struct D2PoolManagerStrc * pMemory);
+void __stdcall UnloadMonItemPercentTxt();
+struct D2MonItemPercentTxt * __stdcall GetMonItemPercentTxtRecord(int32_t nRecordId);
 // Defines and compiles the MonUMod.txt field schema into the global data table. Sets up 16 D2BinFieldInputStrc entries (uniquemod, version, enabled, xfer, champion, fpick, exclude1/2, cpick/upick per difficulty, constants), calls CompileTxt to parse the file, allocates the MonUMod link table, and caps nTxtMonUmodSize at 256.
-void __fastcall TXT_AllocTxt_monumod(struct D2PoolManagerStrc * pMemory);
-void Unreferenced_006552a0();
+void __fastcall AllocTxtMonumod(struct D2PoolManagerStrc * pMemory);
+void UnloadMonUModTxt();
 // Loads and compiles superuniques.txt into sgtDataTable. Declares the column schema (Superunique key, Name string-id, Class->MonStats link, hcIdx, MonSound link, Mod1-3, Min/MaxGrp, AutoPos, EClass, Stacks, Replaceable, Utrans/(N)/(H), TC/(N)/(H)->MonsterTbls links) and a TxtLink, then compiles via CompileTxt into pTxtSuperUniques (cap 0x200 rows). Builds the aTxtSuperUniquesHardcoded[] reverse-lookup array (init -1) mapping each row's hcIdx (<66) to its first row index, then asserts every hardcoded slot was filled (unrecoverable-halt at line 0x782 if any is still -1). Side effect: populates global superunique data table and hardcoded index map. Server-side D2Common DataTbls (MonsterTbls).
-void __fastcall TXT_AllocTxt_superuniques(struct D2PoolManagerStrc * pMemory);
-void Unreferenced_006556a0();
+void __fastcall AllocTxtSuperuniques(struct D2PoolManagerStrc * pMemory);
+void UnloadSuperUniquesTxt();
 // Loads and compiles hireling.txt into sgtDataTable.pTxtHireling (record stride 0x118). Builds the column-binding descriptor (version/id/class/act/difficulty/seller/gold/level, namefirst/namelast, per-level stat-growth columns, 6 skill/mode/chance/level groups linked to the Skills table, hiredesc linked to the HireDesc table, equipment slots) and calls CompileTxt. Afterward initializes the nTxtHirelingIdLines lookup table to -1, resolves namefirst/namelast string-table ids, validates them on expansion games (error-halts on missing/ordering/range violations), and fills the (class,act-difficulty) -> row-index map. __fastcall(pMemory). Side effect: populates global hireling data table.
-void __fastcall TXT_AllocTxt_hireling(struct D2PoolManagerStrc * pMemory);
-void __stdcall MONSTERTBLS_FreeHirelingTxt();
+void __fastcall AllocTxtHireling(struct D2PoolManagerStrc * pMemory);
+void __stdcall FreeHirelingTxt();
 struct D2HirelingTxt * __stdcall GetHirelingEntryByNameId(BOOL bIsExpansion, uint16_t nMercNameId, struct D2HirelingTxt * pPrevEntry);
 struct D2HirelingTxt * __stdcall GetHirelingEntryByClassId(BOOL bIsExpansion, int32_t nClassId, struct D2HirelingTxt * pPrevEntry);
 // Loads and compiles the npc.txt data table (vendor pricing). Builds a D2BinFieldInputStrc field-definition array (npc name linked to MonStats, sell/buy/rep mult, questflag A/B/C, per-quest sell/buy/rep multipliers, and max buy gold per difficulty) and passes it to DataTbls::CompileTxt with row size 0x4C, storing the result into sgtDataTable.pTxtNpc and the row count into sgtDataTable.nTxtNpcSize. Allocates from the supplied D2PoolManagerStrc. Called once during data-table init.
-void __fastcall TXT_AllocTxt_npc(struct D2PoolManagerStrc * pMemory);
-void __stdcall DATATBLS_UnloadNpcTxt();
-struct D2NpcTxt * __stdcall TXT_npc_GetLine(int32_t nNpc);
+void __fastcall AllocTxtNpc(struct D2PoolManagerStrc * pMemory);
+void __stdcall UnloadNpcTxt();
+struct D2NpcTxt * __stdcall NpcGetLine(int32_t nNpc);
 // Table loader for monsounds.txt. Builds a stack array of D2BinFieldInputStrc column descriptors (Id, Attack1/2 + delay/prob, Weapon1/2 + delay/vol, HitSound, DeathSound, footsteps, Neutral, Init, Taunt, Flee, CvtMo/CvtSk/CvtTgt 1-3, etc., each with field type/offset into a 0x94-byte record), creates the linker strc, then calls CompileTxt to parse the txt into sgtDataTable.pTxtMonSounds and store the row count in sgtDataTable.nTxtMonSoundsSize. pMemory = pool for the compiled table. Pure data-table init; no game-state side effects.
-void __fastcall TXT_AllocTxt_monsounds(struct D2PoolManagerStrc * pMemory);
-void __stdcall DATATBLS_UnloadMonSoundsTxt();
+void __fastcall AllocTxtMonsounds(struct D2PoolManagerStrc * pMemory);
+void __stdcall UnloadMonSoundsTxt();
 // Parses one comma-separated component-code field of a MonSeq/monster txt row into the row's compiled code table. For sequence slot nSeqSlot (<0x10) it clears the slot's count byte and three code entries, strips surrounding quotes, then tokenizes the input string on commas; each <=4-char token is packed into a 4-char code (space-padded), resolved to a class id via Excel GetClassIdFromName against pTxtCompCodeLink, and stored as a byte. Writes the resolved code count back to offset 0x15+nSeqSlot (max 12 codes). On the final slot (0xf) it sums frame counts across the parsed component groups and stores the clamped (<=0xfe) total at offset 0x25. Pure table-build side effects; no return.
-void __fastcall MONSTERTBLS_ParseMonStats2ComponentVariants(char * szText, char * pRecord, uint32_t nComponent, int32_t nLinkerCtx1, int32_t nLinkerCtx2, int32_t nLinkerCtx3);
+void __fastcall ParseMonStats2ComponentVariants(char * szText, char * pRecord, uint32_t nComponent, int32_t nLinkerCtx1, int32_t nLinkerCtx2, int32_t nLinkerCtx3);
 // Builds the field-descriptor table for monstats2.txt and compiles it into the in-memory MonStatsEx binary table. Fills a 126-entry D2BinFieldInputStrc array mapping every monstats2 column (Height, sizes, gfx component vectors mode-link bits HD/TR/.../S8 with MONSTERTBLS_ParseMonSeqField linkers, selection/collision flags, light/transform, Heart/BodyPart, Inferno, ResurrectMode/Skill), creates the txt link strc, then calls DataTbls::CompileTxt to allocate sgtDataTable.pTxtMonStatsEx (record size 0x134) and store its row count. __fastcall, pMemory(ECX)=pool allocator; no return.
-void __fastcall TXT_AllocTxt_monstats2(struct D2PoolManagerStrc * pMemory);
-void Unreferenced_00658440();
-// Breadth-first traversal of the monstypes.txt equiv1/equiv2/equiv3 parent-type hierarchy to test whether monster type nMonTypeId belongs to type nCheckTypeId. Returns 1 if found, 0 if not found, out-of-range, or stack depth exceeds 124. Despite its name, behaves as a monster-type membership test (analogous to ITEMTBLS_CheckItemTypeRecursive but for MonType with three equiv slots).
-BOOL __fastcall MONSTERTBLS_CheckNestedMonsterTypes(int32_t nMonTypeId, int32_t nCheckTypeId);
+void __fastcall AllocTxtMonstats2(struct D2PoolManagerStrc * pMemory);
+void UnloadMonStats2Txt();
+// Breadth-first traversal of the monstypes.txt equiv1/equiv2/equiv3 parent-type hierarchy to test whether monster type nMonTypeId belongs to type nCheckTypeId. Returns 1 if found, 0 if not found, out-of-range, or stack depth exceeds 124. Despite its name, behaves as a monster-type membership test (analogous to CheckItemTypeRecursive but for MonType with three equiv slots).
+BOOL __fastcall CheckNestedMonsterTypes(int32_t nMonTypeId, int32_t nCheckTypeId);
 // Loads and compiles the montype.txt data table into sgtDataTable.pTxtMonType. Defines 7 field descriptors (type, equiv1-3, strsing, strplur, end), calls CompileTxt, then allocates and populates a bitfield matrix (nTxtMonTypeSize x ceil(nTxtMonTypeSize/32) words) encoding the transitive type-membership graph by calling MONSTERTBLS_GetMonSeqFrameCount for every (row, col) type pair.
-void __fastcall TXT_AllocTxt_montype(struct D2PoolManagerStrc * pMemory);
-void __stdcall DATATBLS_UnloadMonTypeTxt();
+void __fastcall AllocTxtMontype(struct D2PoolManagerStrc * pMemory);
+void __stdcall UnloadMonTypeTxt();
 // Builds the field-descriptor table for monprop.txt and compiles it into sgtDataTable.pTxtMonProp (record stride 0x138). Declares an Id link field plus 6 property groups (prop/par/chance/min/max) for each of Normal, Nightmare (N), and Hell (H) difficulties, each prop field linked via the property linker (0x96bcd8) and an Id link strc created by CreateTxtLinkStrc. Allocates from gTxtCompilationMemPool; sets sgtDataTable.pTxtMonPropLink and nTxtMonPropSize as side effects.
-void __fastcall TXT_AllocTxt_monprop(struct D2PoolManagerStrc * pMemory);
-void Unreferenced_006594d0();
+void __fastcall AllocTxtMonprop(struct D2PoolManagerStrc * pMemory);
+void UnloadMonPropTxt();
 // Builds the monlvl.txt field-binding table (AC/TH/HP/DM/XP normal+nightmare+hell columns and their per-level L- variants, each an INT field with a target struct offset) on the stack, then calls DataTbls::CompileTxt to parse data/global/excel/monlvl.txt into the sgtDataTable.pTxtMonLvl array (count in nTxtMonLvlSize). Holds per-area-level monster scaling stats used to compute monster AC/to-hit/HP/damage/experience by level. Uses the gTxtCompilationMemPool; takes the game memory pool via ECX.
-void __fastcall TXT_AllocTxt_monlvl(struct D2PoolManagerStrc * pMemory);
-void Unreferenced_00659970();
-void __fastcall DATATBLS_LinkerMonsterPreset(char * pName, char * pRecord, int32_t nOffset, int32_t nSize, int32_t nTxtRow, int32_t nTxtColumn);
+void __fastcall AllocTxtMonlvl(struct D2PoolManagerStrc * pMemory);
+void UnloadMonLvlTxt();
+void __fastcall LinkerMonsterPreset(char * pName, char * pRecord, int32_t nOffset, int32_t nSize, int32_t nTxtRow, int32_t nTxtColumn);
 // Parses monpreset.txt (Act/CHAR + Place/LINKER_BIT) via CompileTxt, then builds the per-act index arrays sgtDataTable.pTxtMonPresetPerAct[] and pTxtMonPresetPerActId[] so presets can be looked up by act number. Side-effects: sgtDataTable.pTxtMonPresetPlace, pTxtMonPresetPerAct, pTxtMonPresetPerActId.
-void __fastcall TXT_AllocTxt_monpreset(struct D2PoolManagerStrc * pMemory);
-void __stdcall MONSTERTBLS_FreeMonPresetTxt();
-struct D2MonPresetTxt * __stdcall MONSTERTBLS_GetMonPresetRecord(uint32_t nAct, int * pnRecordCount);
-void __fastcall TXT_AllocTxt_sounds(struct D2PoolManagerStrc * pMemory);
-void __stdcall TXT_FreeTxt_sounds();
+void __fastcall AllocTxtMonpreset(struct D2PoolManagerStrc * pMemory);
+void __stdcall FreeMonPresetTxt();
+struct D2MonPresetTxt * __stdcall GetMonPresetRecord(uint32_t nAct, int * pnRecordCount);
+void __fastcall AllocTxtSounds(struct D2PoolManagerStrc * pMemory);
+void __stdcall FreeTxtSounds();
 // Loads and compiles the MonSeq.txt data table into sgtDataTable. Defines the six binary field descriptors (sequence, mode, frame, dir, event, end), compiles the TXT via CompileTxt, then builds the pMonSeqMonsterTbls lookup array indexed by sequence ID, setting each entry's pMonSeqTxt pointer and counting rows per sequence. Called once at startup during data-table initialization.
-void __fastcall TXT_AllocTxt_monseq(struct D2PoolManagerStrc * pMemory);
-void __stdcall DATATBLS_UnloadMonSeqTxt();
+void __fastcall AllocTxtMonseq(struct D2PoolManagerStrc * pMemory);
+void __stdcall UnloadMonSeqTxt();
 // 2022.01.09 - dzik
 struct D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTableByIndex(int32_t nIndex);
 // Loads and compiles the MonEquip.txt data table at startup. Declares the column schema (monster link, level, oninit, three item/loc/mod triplets with BodyLocs/Items excel linkers) and calls CompileTxt to allocate sgtDataTable.pTxtMonEquip (record size 0x1c). Halts with fatal error 0xd1c if the row count overflows 0x7fff. Post-processes: back-links each MonStats row to its first MonEquip row (nMonEquipId) and validates each equipment slot's loc and item code (blanks slots whose item name isn't a valid excel class id). Side effects only; no return.
-void __fastcall TXT_AllocTxt_MonEquip(struct D2PoolManagerStrc * pMemory);
-void Unreferenced_0065a170();
-// Frees all monster-related data tables from sgtDataTable. Unloads MonEquip, Npc, MonLvl, MonPreset, SuperUniques (+ txt link), MonUmod (+ txt link), MonStats (+ txt link), MonStats2 (+ txt link), MonProp (+ txt link), MonSounds (+ txt link), then delegates to MONSTERTBLS_FreeMonPropTxt, FreeParsedTC, and TXT_UnloadUniqueMonsterNameTables. Called during game shutdown or data table reload.
-void __stdcall MONSTERTBLS_UnloadMonsterTxts();
+void __fastcall AllocTxtMonEquip(struct D2PoolManagerStrc * pMemory);
+void UnloadMonEquipTxt();
+// Frees all monster-related data tables from sgtDataTable. Unloads MonEquip, Npc, MonLvl, MonPreset, SuperUniques (+ txt link), MonUmod (+ txt link), MonStats (+ txt link), MonStats2 (+ txt link), MonProp (+ txt link), MonSounds (+ txt link), then delegates to MONSTERTBLS_FreeMonPropTxt, FreeParsedTC, and UnloadUniqueMonsterNameTables. Called during game shutdown or data table reload.
+void __stdcall UnloadMonsterTxts();
 // Populates sgtDataTable.pParsedTreasureClassDiffActChestABC by looking up each "Act N&lt;diff&gt; Chest &lt;A|B|C&gt;" TreasureClass name (formatted via sprintf) in the treasure-class link table for all 3 difficulties × 5 acts × 3 chest types (A/B/C). Stores a pointer to the resolved D2ParsedTreasureClassStrc or NULL for each slot.
-void __stdcall TXT_AllocParsedTreasureClassDiffActChestABC();
-void __stdcall TXT_AllocItemDropData(struct D2PoolManagerStrc * pMemory);
-void __fastcall TXT_AllocItemDropData_Thunk(struct D2PoolManagerStrc * bPartial);
-// Allocates and compiles all monster-related TXT data tables into the given memory pool. Loads uniquetitle/uniqueprefix/uniquesuffix/uniqueappellation (each keyed on the 'Name' column via DATATBLS_LookupStringId), then delegates to per-table alloc helpers for monlvl, monstats/monstats2, monprop, monsounds, monseq, monumod, superuniques, monpreset, hireling, npc, and MonEquip. Called once at startup during data-table initialization.
-void __fastcall TXT_AllocMonsterTables(struct D2PoolManagerStrc * pMemory);
+void __stdcall AllocParsedTreasureClassDiffActChestABC();
+void __stdcall AllocItemDropData(struct D2PoolManagerStrc * pMemory);
+void __fastcall AllocItemDropDataThunk(struct D2PoolManagerStrc * bPartial);
+// Allocates and compiles all monster-related TXT data tables into the given memory pool. Loads uniquetitle/uniqueprefix/uniquesuffix/uniqueappellation (each keyed on the 'Name' column via FindStringId), then delegates to per-table alloc helpers for monlvl, monstats/monstats2, monprop, monsounds, monseq, monumod, superuniques, monpreset, hireling, npc, and MonEquip. Called once at startup during data-table initialization.
+void __fastcall AllocMonsterTables(struct D2PoolManagerStrc * pMemory);
 #endif // D2_MODULE_D2Common
 // 4 internal functions (defined in .cpp)
 

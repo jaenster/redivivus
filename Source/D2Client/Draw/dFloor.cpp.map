@@ -16,8 +16,8 @@
       "calledFunctions": [
         "DRAW_ShouldDrawEdges",
         "GetCurrentRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_Levels_GetLine",
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelsGetLine",
         "GetResolutionMode"
       ],
       "usedTypes": [
@@ -133,8 +133,8 @@
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
         "GetIntensityFlagsForTile",
-        "DRLGENV_GetIntensityFromAct",
-        "DRLGENV_GetLightColorFromAct",
+        "DrlgEnvGetIntensityFromAct",
+        "DrlgEnvGetLightColorFromAct",
         "DRAW_CoordIsInCoord"
       ],
       "usedTypes": [
@@ -214,8 +214,8 @@
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
         "DRAW_CalcRoofLightOrtho",
-        "DRLGENV_GetIntensityFromAct",
-        "DRLGENV_GetLightColorFromAct",
+        "DrlgEnvGetIntensityFromAct",
+        "DrlgEnvGetLightColorFromAct",
         "DRAW_CoordIsInCoord"
       ],
       "usedTypes": [
@@ -318,8 +318,8 @@
         "AdjustPerspectivePosition",
         "DRAW_CoordIsInCoord",
         "DRAW_CalcRoofLightPerspective",
-        "DRLGENV_GetIntensityFromAct",
-        "DRLGENV_GetLightColorFromAct"
+        "DrlgEnvGetIntensityFromAct",
+        "DrlgEnvGetLightColorFromAct"
       ],
       "usedTypes": [
         "D2GfxLightExStrc",
@@ -521,17 +521,17 @@
         "WEATHER_FloatPassthrough",
         "DRAW_GetTypeOfBorder",
         "GetCurrentRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_Levels_GetLine",
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelsGetLine",
         "GetResolutionMode",
         "WEATHER_GetCurrentLevelWeatherFlags",
         "GetPlayerUnit_UI",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_GetAdjacentRoomsList",
-        "DRLGROOM_GetRoomCoordinates",
-        "DRLGROOM_GetFloorTilesFromRoom",
+        "DrlgRoomGetAdjacentRoomsList",
+        "DrlgRoomGetRoomCoordinates",
+        "DrlgRoomGetFloorTilesFromRoom",
         "DrawFloorTile",
         "GetPlayerUnit_Net",
         "GetXPos",

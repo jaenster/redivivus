@@ -1220,9 +1220,9 @@
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
         "RollSeed",
-        "SEED_InitDefault",
-        "SEED_GenerateRandomSeed",
-        "InitSeed_Param_666"
+        "InitDefault",
+        "GenerateRandomSeed",
+        "InitSeedParam666"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -1371,9 +1371,9 @@
         "BroadcastPlayerJoin",
         "CLIENTS_GetControlUnit",
         "NET_D2GS_SERVER_Send_0x5B_PlayerJoin",
-        "INVENTORY_GetCorpse",
-        "INVENTORY_GetNextCorpse",
-        "ROOMCORPSE_GetGUID",
+        "GetCorpse",
+        "GetNextCorpse",
+        "RoomCorpseGetGUID",
         "GetGUID",
         "NET_D2GS_SERVER_Send_0x8E_CorpseAssign",
         "ARENA_BroadcastScoreOnJoin",
@@ -1720,7 +1720,7 @@
         "SaveGameAllGameTypes",
         "GetGuildInfo",
         "GetCharacterStatus",
-        "SERVER_GetUnitStat"
+        "GetUnitStat"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1760,7 +1760,7 @@
         "SaveGameAllGameTypes",
         "GetGuildInfo",
         "GetCharacterStatus",
-        "SERVER_GetUnitStat"
+        "GetUnitStat"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2021,8 +2021,8 @@
         "SUNITINACTIVE_RoomInit",
         "OBJECT_PopulateRoomObjects",
         "MONSTER_SpawnRoomMonsters",
-        "DRLGROOM_SetUnitInactiveProcessed",
-        "DRLGROOM_IsUnitInactiveProcessed"
+        "DrlgRoomSetUnitInactiveProcessed",
+        "DrlgRoomIsUnitInactiveProcessed"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2056,14 +2056,14 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_GetRoomFromAct",
+        "DrlgRoomGetRoomFromAct",
         "MONSTER_TrySpawnWanderingMonster",
         "SUNIT_SpawnPresetUnitsForRoom",
         "SUNITINACTIVE_RoomInit",
         "OBJECT_PopulateRoomObjects",
         "MONSTER_SpawnRoomMonsters",
-        "DRLGROOM_SetUnitInactiveProcessed",
-        "DRLGROOM_IsUnitInactiveProcessed"
+        "DrlgRoomSetUnitInactiveProcessed",
+        "DrlgRoomIsUnitInactiveProcessed"
       ],
       "usedTypes": [
         "D2DrlgActStrc",
@@ -2092,11 +2092,11 @@
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
         "CleanupIdleRooms",
-        "DRLGROOM_GetRoomFromAct",
-        "DRLGROOM_GetIdleTicks",
-        "DRLGROOM_TestRoomCanUntile",
+        "DrlgRoomGetRoomFromAct",
+        "DrlgRoomGetIdleTicks",
+        "DrlgRoomTestRoomCanUntile",
         "SUNITINACTIVE_SaveOrFreeUnit",
-        "DRLGROOM_RemoveRoomFromAct"
+        "DrlgRoomRemoveRoomFromAct"
       ],
       "usedTypes": [
         "D2DrlgActStrc *",
@@ -2213,7 +2213,7 @@
         "CheckClientTimeouts",
         "SaveAllPlayers",
         "UpdateSingleClient",
-        "DRLGROOM_AreAllNearRoomsActive",
+        "DrlgRoomAreAllNearRoomsActive",
         "CLIENTS_GetControlUnit",
         "SRVLog",
         "NET_D2GS_SERVER_SendStateCommand",
@@ -2221,7 +2221,7 @@
         "ITEMS_RecalcAndRefreshInventory",
         "BroadcastPlayerJoin",
         "PARTY_BroadcastPlayerToAllUnits",
-        "STATSEX_GetCurrentStat",
+        "StatsGetCurrentStat",
         "GetAccountName",
         "SStrCopy",
         "BroadcastEventMessage",
@@ -2286,8 +2286,8 @@
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
         "UpdateActEnvironments",
-        "DRLGENV_UpdateCycleIndex",
-        "DRLGENV_GetCycleIndex_Ticks_EclipseFromAct",
+        "DrlgEnvUpdateCycleIndex",
+        "DrlgEnvGetCycleIndexTicksEclipseFromAct",
         "CLIENTS_GetControlUnit",
         "UpdatePlayerItemState",
         "NET_D2GS_SERVER_Send_0x53_ACTTIMEOFDAY"
@@ -2760,7 +2760,7 @@
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
         "ObjectIdToName",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "sprintf"
       ],
       "usedTypes": [
@@ -2790,7 +2790,7 @@
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
         "ItemIdToName",
-        "TXT_Items_GetLine",
+        "ItemsGetLine",
         "GetLocaleString",
         "WideToMultiByte",
         "sprintf"
@@ -2956,11 +2956,11 @@
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
         "RemoveObject",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRLGROOM_GetAdjacentRoomsList",
+        "DrlgRoomGetAdjacentRoomsList",
         "NET_D2GS_SERVER_Send_0x0A_REMOVEUNIT"
       ],
       "usedTypes": [
@@ -4960,7 +4960,7 @@
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
         "SetStat",
-        "STATLIST_SetUnitStat",
+        "SetUnitStat",
         "GetInventoryGoldLimit",
         "GetStashGoldLimit"
       ],

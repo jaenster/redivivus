@@ -30,7 +30,7 @@
       ]
     },
     {
-      "name": "MISSILETBLS_PadCodeTo4Chars",
+      "name": "sPadCodeTo4Chars",
       "address": "006617b0",
       "lines": [
         {
@@ -40,7 +40,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MissileTbls",
       "calledFunctions": [
-        "MISSILETBLS_PadCodeTo4Chars"
+        "sPadCodeTo4Chars"
       ],
       "dh": "beb5a0fa",
       "paramStorage": [
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "name": "MISSILETBLS_ValidateCalcCode",
+      "name": "CheckCalcCode",
       "address": "00661880",
       "lines": [
         {
@@ -90,9 +90,9 @@
       ],
       "namespace": "D2Common::DATATBLS::MissileTbls",
       "calledFunctions": [
-        "MISSILETBLS_ValidateCalcCode",
+        "CheckCalcCode",
         "GetLinkNodeIndex",
-        "MISSILETBLS_PadCodeTo4Chars",
+        "sPadCodeTo4Chars",
         "GetClassIdFromName"
       ],
       "usedTypes": [
@@ -132,7 +132,7 @@
         "MissileCalcLinker",
         "__security_check_cookie",
         "ParseCalcExpression",
-        "DATATBLS_AppendDataToBuffer"
+        "AppendDataToBuffer"
       ],
       "usedTypes": [
         "int32_t",
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "name": "MISSILETBLS_ValidateAndClampField",
+      "name": "sCheckAndClampField",
       "address": "00661a30",
       "lines": [
         {
@@ -178,7 +178,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MissileTbls",
       "calledFunctions": [
-        "MISSILETBLS_ValidateAndClampField"
+        "sCheckAndClampField"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -216,7 +216,7 @@
       ]
     },
     {
-      "name": "TXT_AllocTxt_missiles",
+      "name": "AllocTxtMissiles",
       "address": "00661b20",
       "lines": [
         {
@@ -227,8 +227,8 @@
       "namespace": "D2Common::DATATBLS::MissileTbls",
       "calledFunctions": [
         "CompileTxt",
-        "TXT_SaveTableToBinFile",
-        "TXT_AllocTxt_missiles",
+        "SaveTableToBinFile",
+        "AllocTxtMissiles",
         "CreateTxtLinkStrc"
       ],
       "usedTypes": [
@@ -247,7 +247,7 @@
       ]
     },
     {
-      "name": "MISSILETBLS_FreeTxt",
+      "name": "FreeTxt",
       "address": "00663210",
       "lines": [
         {
@@ -257,7 +257,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MissileTbls",
       "calledFunctions": [
-        "MISSILETBLS_FreeTxt",
+        "FreeTxt",
         "FreeServerMemory",
         "UnloadBin",
         "FreeTxtLink"
@@ -265,7 +265,7 @@
       "dh": "0e48437e"
     },
     {
-      "name": "MISSILETBLS_CalculateVelocity",
+      "name": "CalcVelocity",
       "address": "00663270",
       "lines": [
         {
@@ -275,7 +275,7 @@
       ],
       "namespace": "D2Common::DATATBLS::MissileTbls",
       "calledFunctions": [
-        "MISSILETBLS_CalculateVelocity"
+        "CalcVelocity"
       ],
       "usedTypes": [
         "D2MissilesTxt",

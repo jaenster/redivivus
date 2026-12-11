@@ -82,7 +82,7 @@
       ]
     },
     {
-      "name": "IGNORELIST_Initialize_Unref_005fe0e0",
+      "name": "Init",
       "address": "005fe0e0",
       "lines": [
         {
@@ -92,12 +92,12 @@
       ],
       "namespace": "D2Common::Chat::Ignorelist",
       "calledFunctions": [
-        "IGNORELIST_Initialize_Unref_005fe0e0"
+        "Init"
       ],
       "dh": "259e63ba"
     },
     {
-      "name": "IGNORELIST_Initialize_Unref_005fe0f0",
+      "name": "Init2",
       "address": "005fe0f0",
       "lines": [
         {
@@ -107,12 +107,12 @@
       ],
       "namespace": "D2Common::Chat::Ignorelist",
       "calledFunctions": [
-        "IGNORELIST_Initialize_Unref_005fe0f0"
+        "Init2"
       ],
       "dh": "409a6a93"
     },
     {
-      "name": "IGNORELIST_Initialize_Unref_005fe110",
+      "name": "Init3",
       "address": "005fe110",
       "lines": [
         {
@@ -122,12 +122,12 @@
       ],
       "namespace": "D2Common::Chat::Ignorelist",
       "calledFunctions": [
-        "IGNORELIST_Initialize_Unref_005fe110"
+        "Init3"
       ],
       "dh": "ae9dbfb5"
     },
     {
-      "name": "IGNORELIST_Initialize_Unref_005ff390",
+      "name": "Init4",
       "address": "005ff390",
       "lines": [
         {
@@ -137,12 +137,12 @@
       ],
       "namespace": "D2Common::Chat::Ignorelist",
       "calledFunctions": [
-        "IGNORELIST_Initialize_Unref_005ff390"
+        "Init4"
       ],
       "dh": "38ac06bd"
     },
     {
-      "name": "IGNORELIST_Initialize_Unref_00601b50",
+      "name": "Init5",
       "address": "00601b50",
       "lines": [
         {
@@ -152,12 +152,12 @@
       ],
       "namespace": "D2Common::Chat::Ignorelist",
       "calledFunctions": [
-        "IGNORELIST_Initialize_Unref_00601b50"
+        "Init5"
       ],
       "dh": "74617603"
     },
     {
-      "name": "Unreferenced_00601b70",
+      "name": "RawNext",
       "address": "00601b70",
       "lines": [
         {
@@ -167,7 +167,7 @@
       ],
       "namespace": "D2Common::Chat::Ignorelist",
       "calledFunctions": [
-        "Unreferenced_00601b70"
+        "RawNext"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -182,7 +182,7 @@
       ]
     },
     {
-      "name": "IGNORELIST_Initialize_Unref_0060ac50",
+      "name": "Init6",
       "address": "0060ac50",
       "lines": [
         {
@@ -192,12 +192,12 @@
       ],
       "namespace": "D2Common::Chat::Ignorelist",
       "calledFunctions": [
-        "IGNORELIST_Initialize_Unref_0060ac50"
+        "Init6"
       ],
       "dh": "710160fb"
     },
     {
-      "name": "IGNORELIST_Shutdown",
+      "name": "Shutdown",
       "address": "0060ddb0",
       "lines": [
         {
@@ -207,7 +207,7 @@
       ],
       "namespace": "D2Common::Chat::Ignorelist",
       "calledFunctions": [
-        "IGNORELIST_Shutdown"
+        "Shutdown"
       ],
       "dh": "1e859ae5"
     },
@@ -238,7 +238,7 @@
       ]
     },
     {
-      "name": "IGNORELIST_ExtractPrefix",
+      "name": "ExtractPrefix",
       "address": "0060de30",
       "lines": [
         {
@@ -248,7 +248,7 @@
       ],
       "namespace": "D2Common::Chat::Ignorelist",
       "calledFunctions": [
-        "IGNORELIST_ExtractPrefix"
+        "ExtractPrefix"
       ],
       "usedTypes": [
         "IgnoreList",
@@ -276,7 +276,7 @@
       ]
     },
     {
-      "name": "IGNORELIST_ExtractSuffix",
+      "name": "ExtractSuffix",
       "address": "0060dea0",
       "lines": [
         {
@@ -286,7 +286,7 @@
       ],
       "namespace": "D2Common::Chat::Ignorelist",
       "calledFunctions": [
-        "IGNORELIST_ExtractSuffix"
+        "ExtractSuffix"
       ],
       "usedTypes": [
         "IgnoreList",
@@ -1209,7 +1209,7 @@
       "calledFunctions": [
         "RemoveByPattern",
         "memset",
-        "IGNORELIST_ParsePattern",
+        "ParsePattern",
         "Ptr",
         "Unlink",
         "SaveToFile",
@@ -1709,8 +1709,8 @@
       "calledFunctions": [
         "CheckIgnored",
         "memset",
-        "IGNORELIST_ExtractPrefix",
-        "IGNORELIST_ExtractSuffix",
+        "ExtractPrefix",
+        "ExtractSuffix",
         "CheckCharNameIgnored",
         "__security_check_cookie"
       ],
@@ -2322,7 +2322,7 @@
       "calledFunctions": [
         "AddByPattern",
         "memset",
-        "IGNORELIST_ParsePattern",
+        "ParsePattern",
         "Ptr",
         "New",
         "AppendLineToFile",
@@ -2533,7 +2533,7 @@
       ]
     },
     {
-      "name": "MISC_InitIgnorelist",
+      "name": "InitIgnorelist",
       "address": "006114e0",
       "lines": [
         {
@@ -2543,7 +2543,7 @@
       ],
       "namespace": "D2Common::Chat::Ignorelist",
       "calledFunctions": [
-        "MISC_InitIgnorelist",
+        "InitIgnorelist",
         "SMemAlloc",
         "Constructor"
       ],
@@ -2554,7 +2554,7 @@
       "dh": "005142ef"
     },
     {
-      "name": "MISC_GetIgnorelist",
+      "name": "GetIgnorelist",
       "address": "00611560",
       "lines": [
         {
@@ -2564,7 +2564,7 @@
       ],
       "namespace": "D2Common::Chat::Ignorelist",
       "calledFunctions": [
-        "MISC_GetIgnorelist",
+        "GetIgnorelist",
         "SMemAlloc",
         "Constructor"
       ],
@@ -2575,7 +2575,7 @@
       "dh": "f2f5c57d"
     },
     {
-      "name": "IGNORELIST_Initialize",
+      "name": "Init7",
       "address": "006115f0",
       "lines": [
         {
@@ -2585,12 +2585,12 @@
       ],
       "namespace": "D2Common::Chat::Ignorelist",
       "calledFunctions": [
-        "IGNORELIST_Initialize"
+        "Init7"
       ],
       "dh": "a8b31beb"
     },
     {
-      "name": "IGNORELIST_Initialize_Unref_0063a800",
+      "name": "Init8",
       "address": "0063a800",
       "lines": [
         {
@@ -2600,12 +2600,12 @@
       ],
       "namespace": "D2Common::Chat::Ignorelist",
       "calledFunctions": [
-        "IGNORELIST_Initialize_Unref_0063a800"
+        "Init8"
       ],
       "dh": "b012a92f"
     },
     {
-      "name": "IGNORELIST_Initialize_Unref_0063b9c0",
+      "name": "Init9",
       "address": "0063b9c0",
       "lines": [
         {
@@ -2615,7 +2615,7 @@
       ],
       "namespace": "D2Common::Chat::Ignorelist",
       "calledFunctions": [
-        "IGNORELIST_Initialize_Unref_0063b9c0"
+        "Init9"
       ],
       "dh": "a12b40ca"
     },
@@ -2800,7 +2800,7 @@
       ]
     },
     {
-      "name": "_unwindfunclet$?MISC_InitIgnorelist@Ignorelist@Chat@D2Common@@YGXXZ$0",
+      "name": "_unwindfunclet$?InitIgnorelist@Ignorelist@Chat@D2Common@@YGXXZ$0",
       "address": "006ca4a0",
       "lines": [
         {
@@ -2811,7 +2811,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?MISC_InitIgnorelist@Ignorelist@Chat@D2Common@@YGXXZ",
+      "name": "_ehhandler$?InitIgnorelist@Ignorelist@Chat@D2Common@@YGXXZ",
       "address": "006ca4b1",
       "lines": [
         {
@@ -2821,7 +2821,7 @@
       ],
       "namespace": "",
       "calledFunctions": [
-        "_ehhandler$?MISC_InitIgnorelist@Ignorelist@Chat@D2Common@@YGXXZ",
+        "_ehhandler$?InitIgnorelist@Ignorelist@Chat@D2Common@@YGXXZ",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -2851,7 +2851,7 @@
       ]
     },
     {
-      "name": "_unwindfunclet$?MISC_GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAVIgnoreList@@XZ$0",
+      "name": "_unwindfunclet$?GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAVIgnoreList@@XZ$0",
       "address": "006ca4d0",
       "lines": [
         {
@@ -2862,7 +2862,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?MISC_GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAVIgnoreList@@XZ",
+      "name": "_ehhandler$?GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAVIgnoreList@@XZ",
       "address": "006ca4e1",
       "lines": [
         {
@@ -2872,7 +2872,7 @@
       ],
       "namespace": "",
       "calledFunctions": [
-        "_ehhandler$?MISC_GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAVIgnoreList@@XZ",
+        "_ehhandler$?GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAVIgnoreList@@XZ",
         "__security_check_cookie"
       ],
       "usedTypes": [

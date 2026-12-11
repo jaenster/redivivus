@@ -19,8 +19,8 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "CreateUnit",
-        "RANDOM_RandomNumberSelector",
-        "TXT_Shrines_GetLine",
+        "RandomRandomNumberSelector",
+        "ShrinesGetLine",
         "SetShrineTxtRecordInObjectData"
       ],
       "usedTypes": [
@@ -71,7 +71,7 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "MakeRandomChest",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetObjectControlSeed",
         "GetInstructionPointer",
@@ -130,7 +130,7 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "MakeRandomSparklyChest",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "MakeRandomChest",
         "GetObjectControlSeed",
         "SetSparklyChestFlag",
@@ -347,7 +347,7 @@
         "SetSparklyChestFlag",
         "EVENT_ClearTimerList",
         "GetObjectControlSeed",
-        "UNIT_GetModuloFromSeed",
+        "UnitGetModuloFromSeed",
         "ChangeAnimMode",
         "AllocTimer",
         "SetTimerArg",
@@ -411,7 +411,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetObjectControlSeed",
-        "TXT_Shrines_GetLine"
+        "ShrinesGetLine"
       ],
       "usedTypes": [
         "D2ObjectRngShrines",
@@ -455,7 +455,7 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "Objects_InitFn10",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "SetEvent",
         "ChangeAnimMode"
       ],
@@ -484,8 +484,8 @@
       "calledFunctions": [
         "Objects_InitFn28_GoldPlaceholder",
         "ChangeAnimMode",
-        "DRLGROOM_FindBetterNearbyRoom",
-        "CheckCollision_Vector",
+        "DungeonFindRoomGame",
+        "CheckCollisionVector",
         "DROP_SpawnGoldInRoom"
       ],
       "usedTypes": [
@@ -516,9 +516,9 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "Objects_InitFn01_Shrine",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetShrinesSize",
-        "TXT_Shrines_GetLine",
+        "ShrinesGetLine",
         "OBJECT_SelectRandomShrineType",
         "SetShrineTxtRecordInObjectData"
       ],
@@ -626,8 +626,8 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "Objects_InitFn02_Urn",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_Levels_GetLine",
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelsGetLine",
         "SEED_RollRange"
       ],
       "usedTypes": [
@@ -683,9 +683,9 @@
       "calledFunctions": [
         "Objects_InitFn03_Chest",
         "Objects_InitFn02_Urn",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_Levels_GetLine",
-        "InitSeed_Param_666"
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelsGetLine",
+        "InitSeedParam666"
       ],
       "usedTypes": [
         "D2LevelsTxt",
@@ -794,7 +794,7 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "Objects_InitFn12_PermanentPortal",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "ChangeAnimMode",
         "BlockCollisionPath",
         "SetEvent",
@@ -953,7 +953,7 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "Objects_InitFn11_TownPortal",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetTownLevelIdFromActNo",
         "GetInstructionPointer",
@@ -1014,7 +1014,7 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "ROOM_CheckSpawnCollision",
-        "CheckCollision_Vector"
+        "CheckCollisionVector"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1057,7 +1057,7 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "ROOM_CheckSpawnCollisionSimple",
-        "CheckCollision_Vector"
+        "CheckCollisionVector"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1100,9 +1100,9 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "OBJECT_PlaceAtRandomPosition",
-        "DRLGROOM_GetRoomCoordinates",
+        "DrlgRoomGetRoomCoordinates",
         "GetObjectControlSeed",
-        "CheckCollision_Vector",
+        "CheckCollisionVector",
         "CreateUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1154,12 +1154,12 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "OBJECT_PlaceWithCallback",
-        "DRLGROOM_GetRoomCoordinates",
-        "RANDOM_RandomNumberSelector",
+        "DrlgRoomGetRoomCoordinates",
+        "RandomRandomNumberSelector",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "CheckCollision_Vector",
+        "CheckCollisionVector",
         "CreateUnit"
       ],
       "usedTypes": [
@@ -1218,7 +1218,7 @@
       "calledFunctions": [
         "SpawnMonster",
         "Objects_InitFn46",
-        "DRLGROOM_GetRoomCoordinates",
+        "DrlgRoomGetRoomCoordinates",
         "GetObjectControlSeed",
         "ROOM_CheckSpawnCollision",
         "SpawnMonsterAtRoomPos",
@@ -1254,13 +1254,13 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "OBJECT_PlaceAtBiasedPosition",
-        "DRLGROOM_GetRoomCoordinates",
-        "RANDOM_RandomNumberSelector",
+        "DrlgRoomGetRoomCoordinates",
+        "RandomRandomNumberSelector",
         "SEED_RollRange",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "CheckCollision_Vector",
+        "CheckCollisionVector",
         "CreateUnit"
       ],
       "usedTypes": [
@@ -1323,8 +1323,8 @@
       "calledFunctions": [
         "CreateUnit",
         "Objects_PopulateFn1",
-        "TXT_Objects_GetLine",
-        "DRLGROOM_GetRoomCoordinates",
+        "ObjectsGetLine",
+        "DrlgRoomGetRoomCoordinates",
         "GetObjectControlSeed",
         "ROOM_CheckSpawnCollision",
         "GetInstructionPointer",
@@ -1381,7 +1381,7 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "OBJECTS_SpawnFliesOnCorpse",
-        "UNITS_GetRoom",
+        "UnitGetRoom",
         "GetObjectControlSeed",
         "GetCoords",
         "GetInstructionPointer",
@@ -1422,9 +1422,9 @@
       "calledFunctions": [
         "Objects_PopulateFn7_CorpseOnStick",
         "GetObjectControlSeed",
-        "RANDOM_RandomNumberSelector",
-        "TXT_Objects_GetLine",
-        "DRLGROOM_GetRoomCoordinates",
+        "RandomRandomNumberSelector",
+        "ObjectsGetLine",
+        "DrlgRoomGetRoomCoordinates",
         "ROOM_CheckSpawnCollision",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1484,8 +1484,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TXT_Objects_GetLine",
-        "DRLGROOM_GetRoomCoordinates",
+        "ObjectsGetLine",
+        "DrlgRoomGetRoomCoordinates",
         "GetObjectControlSeed",
         "OBJECT_PlaceAtRandomPosition"
       ],
@@ -1539,8 +1539,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TXT_Objects_GetLine",
-        "DRLGROOM_GetRoomCoordinates",
+        "ObjectsGetLine",
+        "DrlgRoomGetRoomCoordinates",
         "OBJECT_PlaceAtRandomPosition"
       ],
       "usedTypes": [
@@ -1642,8 +1642,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TXT_Objects_GetLine",
-        "DRLGROOM_GetRoomCoordinates",
+        "ObjectsGetLine",
+        "DrlgRoomGetRoomCoordinates",
         "OBJECT_PlaceWithCallback",
         "GetYPos",
         "GetXPos",
@@ -1700,12 +1700,12 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "Objects_PopulateFn4",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetObjectControlSeed",
-        "DRLGROOM_GetRoomCoordinates",
+        "DrlgRoomGetRoomCoordinates",
         "ROOM_CheckSpawnCollisionSimple",
         "CreateUnit"
       ],
@@ -1759,14 +1759,14 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "Objects_PopulateFn5_Crate",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetObjectControlSeed",
-        "DRLGROOM_GetRoomCoordinates",
+        "DrlgRoomGetRoomCoordinates",
         "ROOM_CheckSpawnCollisionSimple",
-        "RANDOM_RandomNumberSelector",
+        "RandomRandomNumberSelector",
         "CreateUnit"
       ],
       "usedTypes": [
@@ -1854,7 +1854,7 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "OBJECT_PopulateGridObjects",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "GetObjectControlSeed",
         "ROOM_CheckSpawnCollisionSimple",
         "GetInstructionPointer",
@@ -1939,7 +1939,7 @@
       "calledFunctions": [
         "OBJECTS_SpawnArmorStandOrWeaponRack",
         "GetObjectControlSeed",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "ROOM_CheckSpawnCollision",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2060,7 +2060,7 @@
       "calledFunctions": [
         "OBJECT_RollAndDispatchPopulateFn",
         "GetObjectControlSeed",
-        "DRLGROOM_GetRoomCoordinates"
+        "DrlgRoomGetRoomCoordinates"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -2106,8 +2106,8 @@
         "HasWaypoint",
         "GetLevelIdFromPopulatedRoom",
         "GetObjectLevelRng",
-        "DRLGROOM_HasOutdoorBorder",
-        "DRLGROOM_IsRoomInTown",
+        "DrlgRoomHasOutdoorBorder",
+        "DrlgRoomIsRoomInTown",
         "GetNumberOfPopulatedRoomsInLevel",
         "OBJECT_RollAndDispatchPopulateFn"
       ],
@@ -2147,16 +2147,16 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "OBJECT_PopulateRoomObjects",
-        "DRLGROOM_GetLevelIdFromRoom",
-        "TXT_Levels_GetLine",
+        "DrlgRoomGetLevelIdFromRoom",
+        "LevelsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "OBJECT_PopulateRoomSpecialObjects",
         "GetLevelIdFromPopulatedRoom",
         "GetObjectLevelRng",
-        "TXT_Objects_GetLine",
-        "DATATBLS_GetObjGroupTxtRecord"
+        "ObjectsGetLine",
+        "GetObjGroupTxtRecord"
       ],
       "usedTypes": [
         "D2LevelsTxt",
@@ -2195,7 +2195,7 @@
       "calledFunctions": [
         "OBJECT_CallPopulateFn",
         "GetLevelIdFromPopulatedRoom",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2236,9 +2236,9 @@
       "calledFunctions": [
         "OBJECT_PopulateFromObjGroup",
         "GetLevelIdFromPopulatedRoom",
-        "DATATBLS_GetObjGroupTxtRecord",
+        "GetObjGroupTxtRecord",
         "GetObjectControlSeed",
-        "TXT_Objects_GetLine",
+        "ObjectsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2386,7 +2386,7 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "OBJECT_RemapClassIdFromParm",
-        "TXT_Objects_GetLine"
+        "ObjectsGetLine"
       ],
       "usedTypes": [
         "D2ObjectsTxt",
@@ -2495,15 +2495,15 @@
       "namespace": "D2Game::Objects::Objects",
       "calledFunctions": [
         "Objects_PopulateFn2_WaypointShrine",
-        "TXT_Objects_GetLine",
-        "DRLGROOM_GetRoomCoordinates",
+        "ObjectsGetLine",
+        "DrlgRoomGetRoomCoordinates",
         "GetLevelIdFromPopulatedRoom",
         "OBJECTRGN_CheckDensityThreshold",
         "OBJECTRGN_CheckPointsCapacity",
         "OBJECT_PlaceAtBiasedPosition",
         "OBJECT_RemapClassIdFromParm",
         "OBJECT_SelectRandomShrineType",
-        "TXT_Shrines_GetLine",
+        "ShrinesGetLine",
         "SetShrineTxtRecordInObjectData",
         "OBJECT_IncrementLevelSpawnCount",
         "GetYPos",

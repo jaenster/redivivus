@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Drlg/DrlgAnim.cpp",
   "functions": [
     {
-      "name": "DRLGROOMTILE_CountAnimTilesFromGrid",
+      "name": "CountAnimTilesFromGrid",
       "address": "0066d290",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgAnim",
       "calledFunctions": [
-        "DRLGROOMTILE_CountAnimTilesFromGrid",
+        "CountAnimTilesFromGrid",
         "GetGridFlags",
         "TileProjectFindTilesInAllProjects",
         "TileProjectGetTileCount"
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "name": "AnimateTile",
+      "name": "sAnimateTile",
       "address": "0066d3b0",
       "lines": [
         {
@@ -67,7 +67,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgAnim",
       "calledFunctions": [
-        "AnimateTile"
+        "sAnimateTile"
       ],
       "usedTypes": [
         "D2DrlgAnimTileGridStrc",
@@ -93,7 +93,7 @@
       "namespace": "D2Common::Drlg::DrlgAnim",
       "calledFunctions": [
         "AnimateTiles",
-        "AnimateTile"
+        "sAnimateTile"
       ],
       "usedTypes": [
         "D2RoomExStrc"
@@ -107,7 +107,7 @@
       ]
     },
     {
-      "name": "DRLGANIM_AllocAnimatedTiles",
+      "name": "AllocAnimatedTiles",
       "address": "0066d440",
       "lines": [
         {
@@ -117,7 +117,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgAnim",
       "calledFunctions": [
-        "DRLGANIM_AllocAnimatedTiles",
+        "AllocAnimatedTiles",
         "TileProjectGetTileCount",
         "GetGridFlags",
         "TileProjectFindTilesInAllProjects",
@@ -127,9 +127,9 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "TileProjectGetAnimatedTileDataPtr",
-        "DRLGROOMTILE_CreateFloorTileData",
-        "DRLGROOMTILE_CreateShadowTileData",
-        "DRLGROOMTILE_CreateWallTileData",
+        "CreateFloorTileData",
+        "CreateShadowTileData",
+        "CreateWallTileData",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -170,7 +170,7 @@
       ]
     },
     {
-      "name": "DRLGROOMTILE_AllocAnimTiles",
+      "name": "AllocAnimTiles",
       "address": "0066d700",
       "lines": [
         {
@@ -180,8 +180,8 @@
       ],
       "namespace": "D2Common::Drlg::DrlgAnim",
       "calledFunctions": [
-        "DRLGROOMTILE_AllocAnimTiles",
-        "DRLGANIM_AllocAnimatedTiles"
+        "AllocAnimTiles",
+        "AllocAnimatedTiles"
       ],
       "usedTypes": [
         "D2DrlgGridStrc",
@@ -221,7 +221,7 @@
       ]
     },
     {
-      "name": "DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0",
+      "name": "GetOrientationFromIndex",
       "address": "0066d7e0",
       "lines": [
         {
@@ -231,7 +231,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgAnim",
       "calledFunctions": [
-        "DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0"
+        "GetOrientationFromIndex"
       ],
       "dh": "4c532fc4",
       "paramStorage": [
@@ -242,7 +242,7 @@
       ]
     },
     {
-      "name": "DRLGPRESET_MapTileType",
+      "name": "MapTileType",
       "address": "0066d7f0",
       "lines": [
         {
@@ -252,7 +252,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgAnim",
       "calledFunctions": [
-        "DRLGPRESET_MapTileType"
+        "MapTileType"
       ],
       "dh": "841883c8",
       "paramStorage": [

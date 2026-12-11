@@ -4,7 +4,7 @@
   "file": "Source/D2Common/DataTbls/InvTbls.cpp",
   "functions": [
     {
-      "name": "TXT_AllocTxt_inventory",
+      "name": "AllocTxtInventory",
       "address": "0065b660",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::DATATBLS::TokTbls",
       "calledFunctions": [
-        "TXT_AllocTxt_inventory",
+        "AllocTxtInventory",
         "CompileTxt",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -50,7 +50,7 @@
       "dh": "12a3ab5e"
     },
     {
-      "name": "TXT_Inventory_GetLine",
+      "name": "InventoryGetLine",
       "address": "0065c140",
       "lines": [
         {
@@ -60,7 +60,7 @@
       ],
       "namespace": "D2Common::DATATBLS::TokTbls",
       "calledFunctions": [
-        "TXT_Inventory_GetLine",
+        "InventoryGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

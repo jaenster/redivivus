@@ -515,7 +515,7 @@
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
         "VIEW_ConvertViewCoordsToIsometric",
-        "DRLG_OrthToIsoCoordsDiv32",
+        "OrthToIsoCoordsDiv32",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -595,7 +595,7 @@
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
         "VIEW_GenerateRandomViewParams",
-        "UNIT_GetModuloFromSeed"
+        "UnitGetModuloFromSeed"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -626,9 +626,9 @@
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
         "DRAW_Overlay_ArcaneStars",
-        "SEED_InitDefault",
-        "SEED_GenerateRandomSeed",
-        "InitSeed_Param_666",
+        "InitDefault",
+        "GenerateRandomSeed",
+        "InitSeedParam666",
         "GetColorFromCurrentPallete",
         "VIEW_GenerateRandomViewParams",
         "DrawLine",
@@ -657,11 +657,11 @@
         "memset",
         "DrawImage",
         "GetResolutionMode",
-        "SEED_InitDefault",
+        "InitDefault",
         "GetTickCount",
-        "SEED_GenerateRandomSeed",
-        "InitSeed_Param_666",
-        "UNIT_GetModuloFromSeed"
+        "GenerateRandomSeed",
+        "InitSeedParam666",
+        "UnitGetModuloFromSeed"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -845,13 +845,13 @@
         "GetPlayerUnit_UI",
         "GetPrecisionX",
         "GetPrecisionY",
-        "DRLG_ScreenToWorldShift5",
+        "ScreenToWorldShift5",
         "SetPerspectiveScale",
         "gnRecordingIndex",
         "dLightMapUpdate",
         "dInitWallDraw",
-        "UNITS_GetRoom",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "UnitGetRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "DRAW_Overlay_ArcaneStars",
         "DRAW_Background_Ancients",
         "DC6_FreeAndDelete",

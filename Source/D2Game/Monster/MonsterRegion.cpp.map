@@ -60,11 +60,11 @@
       "namespace": "D2Game::Monster::MonsterRegion",
       "calledFunctions": [
         "AllocMonsterRegion",
-        "InitSeed_Param_666",
+        "InitSeedParam666",
         "GetDifficultyLevels",
         "AllocServerMemory",
         "memset",
-        "TXT_Levels_GetLine",
+        "LevelsGetLine",
         "MONREGION_PopulateMonsterTypes",
         "SEED_RollChampionPack",
         "GetInstructionPointer",
@@ -182,7 +182,7 @@
       "namespace": "D2Game::Monster::MonsterRegion",
       "calledFunctions": [
         "InitializeSpawnCount",
-        "DRLGROOM_GetLevelIdFromRoom",
+        "DrlgRoomGetLevelIdFromRoom",
         "SEED_RollChampionPack"
       ],
       "usedTypes": [
@@ -222,8 +222,8 @@
       "namespace": "D2Game::Monster::MonsterRegion",
       "calledFunctions": [
         "AllocMonsterRegionForGame",
-        "SEED_InitDefault",
-        "InitSeed_Param_666",
+        "InitDefault",
+        "InitSeedParam666",
         "AllocMonsterRegion"
       ],
       "usedTypes": [
@@ -251,7 +251,7 @@
       "calledFunctions": [
         "IncreaseMonsterSpawnCount",
         "SetUnsetSummonerFlags",
-        "DRLGROOM_GetLevelIdFromRoom"
+        "DrlgRoomGetLevelIdFromRoom"
       ],
       "usedTypes": [
         "D2MonsterRegionStrc *",
@@ -338,7 +338,7 @@
         "IncreaseMonKillCount",
         "GetMonsterFlags",
         "GetMonsterArea",
-        "STATSEX_GetAlignment"
+        "StatsGetAlignment"
       ],
       "usedTypes": [
         "D2MonsterRegionStrc",
@@ -374,7 +374,7 @@
         "DecreaseMonKillCount",
         "GetMonsterFlags",
         "GetMonsterArea",
-        "STATSEX_GetAlignment"
+        "StatsGetAlignment"
       ],
       "usedTypes": [
         "D2MonsterRegionStrc",
@@ -409,7 +409,7 @@
       "calledFunctions": [
         "UpdateMonsterRegion",
         "SetLevelId",
-        "STATSEX_GetAlignment",
+        "StatsGetAlignment",
         "CheckMonsterType"
       ],
       "usedTypes": [

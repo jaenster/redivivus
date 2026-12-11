@@ -35,21 +35,21 @@ namespace D2Common::Drlg {
 
 // Initializes the DRLG collision/tile grids for a room during level generation. Allocates three D2DrlgGridStrc grids (tile-type, wall, floor) sized to the room's world dimensions from the room's memory pool, seeds the floor grid's border cells, and runs Act-1 outdoor room grid setup for ACT_I. Decodes the room's waypoint and shrine sub-counts from eRoomExFlags and lays out their sub-tiles via SubTypeWpShrine using the level's SubWaypoint/SubShrine ids. Applies a level-type-specific grid flag (special areas) to empty floor cells, then finalizes the wall and floor grids. __fastcall, no return value.
 // 1.14d mac: 0015bd24
-void __fastcall DRLGROOMEX_AllocAndInitRoomGrids(D2RoomExStrc * pRoomEx) {
+void __fastcall AllocAndInitRoomGrids(D2RoomExStrc * pRoomEx) {
     D2DrlgLevelStrc* pLevel = pRoomEx->pLevel;
     D2PoolManagerStrc* pMemory = pLevel->pDrlg->pMemoryPool;
     eD2LevelId eLevel = pLevel->eD2LevelId;
     eAct nAct = GetActNoFromLevelNumber(eLevel);
     D2DrlgOutdoorRoomStrc* pOutdoorRoom = pRoomEx->pRoomExData.pRoomExDataOutdoorRoom;
-    D2LevelDefsTxt* pLevelDef = DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(eLevel);
+    D2LevelDefsTxt* pLevelDef = DATATBLS::LvlTbls::LevelDefsGetLine(eLevel);
     int nWidth = pRoomEx->sCoords.WorldSize.x + 1;
     int nHeight = pRoomEx->sCoords.WorldSize.y + 1;
     uint32_t nWaypointBits = (uint32_t)pRoomEx->eRoomExFlags >> 0x10 & 3;
     uint32_t nShrineBits = (uint32_t)pRoomEx->eRoomExFlags >> 0xc & 0xf;
     uint32_t nGridFlag = 0;
-    DrlgGrid::DRLGGRID_InitGridCells(pMemory, &pOutdoorRoom->pOrientationGrid, nWidth, nHeight);
-    DrlgGrid::DRLGGRID_InitGridCells(pMemory, &pOutdoorRoom->pWallGrid, nWidth, nHeight);
-    DrlgGrid::DRLGGRID_InitGridCells(pMemory, &pOutdoorRoom->pFloorGrid, nWidth, nHeight);
+    DrlgGrid::InitGridCells(pMemory, &pOutdoorRoom->pOrientationGrid, nWidth, nHeight);
+    DrlgGrid::InitGridCells(pMemory, &pOutdoorRoom->pWallGrid, nWidth, nHeight);
+    DrlgGrid::InitGridCells(pMemory, &pOutdoorRoom->pFloorGrid, nWidth, nHeight);
     for (int nY = 0; nY < 8; nY++) {
       for (int nX = 0; nX < 8; nX++) {
         DrlgGrid::AlterGridFlag(&pOutdoorRoom->pFloorGrid, nX, nY, 0x40002, 3);
@@ -57,10 +57,10 @@ void __fastcall DRLGROOMEX_AllocAndInitRoomGrids(D2RoomExStrc * pRoomEx) {
     }
 
     if (nAct == ACT_I) {
-      DRLGOUTROOM_InitAct1RoomGridCells(pLevel, pRoomEx);
+      InitAct1RoomGridCells(pLevel, pRoomEx);
     }
 
-    RoomTile::DRLGROOMTILE_AllocRoomTileGrid(pRoomEx);
+    RoomTile::AllocRoomTileGrid(pRoomEx);
     D2DrlgWallLayerGridsStrc sLayers;
     memset(&sLayers, 0, sizeof(sLayers));
     sLayers.pRoomEx = pRoomEx;
@@ -125,19 +125,19 @@ void __fastcall DRLGROOMEX_AllocAndInitRoomGrids(D2RoomExStrc * pRoomEx) {
 namespace D2Common::Drlg::OutRoom {
 
 // Frees an outdoor room's four grids and its vertex list. 0067d5d0 is the out-of-line copy, with no
-// callers; DRLGOUTROOM_FreeDrlgOutdoorRoomData and DRLGOUTROOM_FreeOutRoomEx expand it, and the Mac
+// callers; FreeDrlgOutdoorRoomData and FreeOutRoomEx expand it, and the Mac
 // calls it.
 static inline void DRLGOUTROOM_FreeOutdoorGridsAndVertices(D2PoolManagerStrc * pMemory, D2DrlgOutdoorRoomStrc * pGrid) {
-    DrlgGrid::DRLGGRID_FreeGrid(pMemory, &pGrid->pOrientationGrid);
-    DrlgGrid::DRLGGRID_FreeGrid(pMemory, &pGrid->pWallGrid);
-    DrlgGrid::DRLGGRID_FreeGrid(pMemory, &pGrid->pFloorGrid);
-    DrlgGrid::DRLGGRID_FreeGrid(pMemory, &pGrid->pCellGrid);
-    DrlgVer::DRLGVER_FreeVertices(pMemory, (D2DrlgVertexStrc**)&pGrid->pVertex);
+    DrlgGrid::FreeGrid(pMemory, &pGrid->pOrientationGrid);
+    DrlgGrid::FreeGrid(pMemory, &pGrid->pWallGrid);
+    DrlgGrid::FreeGrid(pMemory, &pGrid->pFloorGrid);
+    DrlgGrid::FreeGrid(pMemory, &pGrid->pCellGrid);
+    DrlgVer::FreeVertices(pMemory, (D2DrlgVertexStrc**)&pGrid->pVertex);
 }
 
 // @sourcefile .\DRLG\OutRoom.cpp
 // 1.14d mac: 0015c09e
-void __fastcall DRLGOUTROOM_FreeDrlgOutdoorRoomData(D2RoomExStrc * pRoomEx) {
+void __fastcall FreeDrlgOutdoorRoomData(D2RoomExStrc * pRoomEx) {
     D2DrlgOutdoorRoomStrc* pGrid = pRoomEx->pRoomExData.pRoomExDataOutdoorRoom;
     D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
     if (!pGrid) {
@@ -150,7 +150,7 @@ void __fastcall DRLGOUTROOM_FreeDrlgOutdoorRoomData(D2RoomExStrc * pRoomEx) {
 }
 
 // 1.14d mac: 0015c165
-void __fastcall DRLGOUTROOM_FreeOutRoomEx(D2RoomExStrc * pRoomEx) {
+void __fastcall FreeOutRoomEx(D2RoomExStrc * pRoomEx) {
     D2DrlgOutdoorRoomStrc* pGrid = pRoomEx->pRoomExData.pRoomExDataOutdoorRoom;
     if (!pGrid) {
       return;
@@ -162,7 +162,7 @@ void __fastcall DRLGOUTROOM_FreeOutRoomEx(D2RoomExStrc * pRoomEx) {
 
 // @sourcefile .\DRLG\OutRoom.cpp
 // 1.14d mac: 0015c189
-void __fastcall DRLGOUTROOM_AllocOutdoorRoomData(D2RoomExStrc * pRoomEx) {
+void __fastcall AllocOutdoorRoomData(D2RoomExStrc * pRoomEx) {
     D2DrlgOutdoorRoomStrc* pRoomExDataOutRoom = D2_NEW_POOL_AT(pRoomEx->pLevel->pDrlg->pMemoryPool, D2DrlgOutdoorRoomStrc, ".\\DRLG\\OutRoom.cpp", 0xc5);
     memset(pRoomExDataOutRoom, 0, sizeof(D2DrlgOutdoorRoomStrc));
     pRoomEx->pRoomExData.pRoomExDataOutdoorRoom = pRoomExDataOutRoom;
