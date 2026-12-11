@@ -607,9 +607,9 @@ void __stdcall LogFileStoreGameStartupInfo() {
     char szAppPath[4096];
     char szOsName[4096];
     char szComputerName[64];
-    Src::LogManager::LOGFILE_WriteStringToFile("------------------------------------------------------");
+    Src::LogManager::LogFileWriteStringToFile("------------------------------------------------------");
     /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ GetLocalTime(&systemTime);
-    Src::LogManager::LOGFILE_WriteStringToFile("%04d-%02d-%02d %02d:%02d:%02d", (uint32_t)systemTime.wYear, (uint32_t)systemTime.wMonth, (uint32_t)systemTime.wDay, (uint32_t)systemTime.wHour, (uint32_t)systemTime.wMinute, (uint32_t)systemTime.wSecond);
+    Src::LogManager::LogFileWriteStringToFile("%04d-%02d-%02d %02d:%02d:%02d", (uint32_t)systemTime.wYear, (uint32_t)systemTime.wMonth, (uint32_t)systemTime.wDay, (uint32_t)systemTime.wHour, (uint32_t)systemTime.wMinute, (uint32_t)systemTime.wSecond);
     switch (gSystemInfo.eOSType) {
       case 1:
         strcpy(szOsName, "Windows NT");
@@ -637,23 +637,23 @@ void __stdcall LogFileStoreGameStartupInfo() {
 #if !defined(_WIN32) && D2_OS_LINUX
     // The POSIX error manager fills the Mac's record (type 9); on Linux the line names the
     // system and the kernel's release instead.
-    Src::LogManager::LOGFILE_WriteStringToFile("%s running under %s (Kernel %s)", "Diablo II", "Linux", POSIX_GetSystemRelease());
+    Src::LogManager::LogFileWriteStringToFile("%s running under %s (Kernel %s)", "Diablo II", "Linux", POSIX_GetSystemRelease());
 #else
-    Src::LogManager::LOGFILE_WriteStringToFile("%s running under %s (Version %.3f)", "Diablo II", szOsName, (double)gSystemInfo.fOSVersion);
+    Src::LogManager::LogFileWriteStringToFile("%s running under %s (Version %.3f)", "Diablo II", szOsName, (double)gSystemInfo.fOSVersion);
 #endif
 #if defined(_WIN32)
     Src::LogManager::LogCpuInfo();
 #endif
-    Src::LogManager::LOGFILE_WriteStringToFile("Total Physical Memory: %.2fMB", (float)gSystemInfo.dwTotalPhysicalMemory * 9.5367431640625e-7);
+    Src::LogManager::LogFileWriteStringToFile("Total Physical Memory: %.2fMB", (float)gSystemInfo.dwTotalPhysicalMemory * 9.5367431640625e-7);
 #if !D2_OS_MAC
     BOOL bGotName = Debug::FileToolsGetExecutableFolderPath(szAppPath, 0x1000);
     if (bGotName) {
-      Src::LogManager::LOGFILE_WriteStringToFile("Application Path: %s", szAppPath);
+      Src::LogManager::LogFileWriteStringToFile("Application Path: %s", szAppPath);
     }
 #endif
 
     char* pszArg = Src::Safesock::GetLocalIp();
-    Src::LogManager::LOGFILE_WriteStringToFile("Local IP: %s", pszArg);
+    Src::LogManager::LogFileWriteStringToFile("Local IP: %s", pszArg);
     DWORD nNameSize = 0x40;
 #if D2_OS_MAC
     BOOL
@@ -663,9 +663,9 @@ void __stdcall LogFileStoreGameStartupInfo() {
       szComputerName[0] = '\0';
     }
 
-    Src::LogManager::LOGFILE_WriteStringToFile("Computer name: %s", szComputerName);
-    Src::LogManager::LOGFILE_WriteStringToFile("------------------------------------------------------");
-    Src::LogManager::LOGFILE_WriteStringToFile("");
+    Src::LogManager::LogFileWriteStringToFile("Computer name: %s", szComputerName);
+    Src::LogManager::LogFileWriteStringToFile("------------------------------------------------------");
+    Src::LogManager::LogFileWriteStringToFile("");
 }
 
 // JMP thunk

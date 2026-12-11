@@ -376,7 +376,7 @@ SpinnerImplementationClass::SpinnerImplementationClass(int nPosX, int nPosY, BOO
     sGfxData.pDC6 = pImage;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    DC6Block* pDC6Block = D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockFromGfxData(&sGfxData);
+    DC6Block* pDC6Block = D2CMP::SRC::CelCmp::CelCmpGetDC6BlockFromGfxData(&sGfxData);
     nButtonHeight = D2CMP::SRC::CelCmp::GetDC6Height(pDC6Block);
     nButtonWidth = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block);
     nUpButtonY = nPosY;

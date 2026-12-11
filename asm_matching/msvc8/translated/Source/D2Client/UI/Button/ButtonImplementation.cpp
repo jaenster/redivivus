@@ -157,7 +157,7 @@ ButtonImplementationClass::ButtonImplementationClass(int nPosX, int nPosY, int n
     aGfxParams.pDC6 = D2Client::UI::ui::GetBuySellBtnDC6();
     aGfxParams.nDirection = 0;
     aGfxParams.nFrameNumber = (int)nFrameBase;
-    DC6Block* pDC6Block = D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockFromGfxData(&aGfxParams);
+    DC6Block* pDC6Block = D2CMP::SRC::CelCmp::CelCmpGetDC6BlockFromGfxData(&aGfxParams);
     this->nPosX = nPosX;
     this->nPosY = nPosY;
     bAcceptEnterKey = 0;

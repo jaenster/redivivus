@@ -106,7 +106,7 @@
       "dh": "8b29fd89"
     },
     {
-      "name": "ComputeSlot",
+      "name": "CalcSlot",
       "address": "0060e1f0",
       "lines": [
         {
@@ -116,7 +116,7 @@
       ],
       "namespace": "TSHashTable<StringEntryNode, HASHKEY_STRI>",
       "calledFunctions": [
-        "ComputeSlot"
+        "CalcSlot"
       ],
       "usedTypes": [
         "TSHashTable<StringEntryNode, HASHKEY_STRI>",

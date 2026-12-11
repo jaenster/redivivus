@@ -162,7 +162,7 @@ BOOL OGL_RestoreDisplayMode() {
       CGDisplaySetDisplayMode(CGDirectDisplayID_00552b2c, CGDisplayModeRef_00552b28, (CFDictionaryRef)0x0);
       nWidth = CGDisplayModeGetWidth(CGDisplayModeRef_00552b28);
       nHeight = CGDisplayModeGetHeight(CGDisplayModeRef_00552b28);
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("OpenGLMacCreateSurface: *** CGDisplaySwitchToMode (%dx%d)", nWidth, nHeight);
+      Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLMacCreateSurface: *** CGDisplaySwitchToMode (%dx%d)", nWidth, nHeight);
       CGDisplayModeRelease(CGDisplayModeRef_00552b28);
       CGDisplayModeRef_00552b28 = (CGDisplayModeRef)0x0;
     }
@@ -183,7 +183,7 @@ BOOL OGL_MacCreateSurface(int nResolution) {
     HideMenuBar();
     CGDisplayModeRef_00552b28 = CGDisplayCopyDisplayMode(CGDirectDisplayID_00552b2c);
     if (!CGDisplayModeRef_00552b28) {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("OpenGLMacCreateSurface: *** CGDisplayCopyDisplayMode failed.");
+      Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLMacCreateSurface: *** CGDisplayCopyDisplayMode failed.");
       return 0;
     }
 
@@ -192,7 +192,7 @@ BOOL OGL_MacCreateSurface(int nResolution) {
     CGDisplayModeRef hBestMode = (CGDisplayModeRef)MACDISPLAY_FindBestDisplayMode(CGDirectDisplayID_00552b2c, dwModeBits >> 1 & 0x7fff, dwModeBits >> 0x10, DAT_003ce7ec, nRefreshHz, (uint8_t)dwModeBits & 1, '\x01');
     if (!hBestMode) {
       dwModeBits = D2OGLDisplayModeStrc_ARRAY_00552b50[nResolution].dwSizeFlags;
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("OpenGLMacCreateSurface: *** Couldn't find mode for %dx%dx%d %fHz%s.", dwModeBits >> 1 & 0x7fff, dwModeBits >> 0x10, DAT_003ce7ec, (double)(float)D2OGLDisplayModeStrc_ARRAY_00552b50[nResolution].dwRefreshFixed * (1.0 / 65536.0), (dwModeBits & 1) ? " (stretched)" : "");
+      Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLMacCreateSurface: *** Couldn't find mode for %dx%dx%d %fHz%s.", dwModeBits >> 1 & 0x7fff, dwModeBits >> 0x10, DAT_003ce7ec, (double)(float)D2OGLDisplayModeStrc_ARRAY_00552b50[nResolution].dwRefreshFixed * (1.0 / 65536.0), (dwModeBits & 1) ? " (stretched)" : "");
       return 0;
     }
 
@@ -207,13 +207,13 @@ BOOL OGL_MacCreateSurface(int nResolution) {
     int nError = CGDisplaySetDisplayMode(CGDirectDisplayID_00552b2c, hBestMode, (CFDictionaryRef)0x0);
     size_t nWidth = CGDisplayModeGetWidth(hBestMode);
     size_t nHeight = CGDisplayModeGetHeight(hBestMode);
-    Fog::Src::LogManager::LOGFILE_WriteStringToFile("OpenGLMacCreateSurface: *** CGDisplaySwitchToMode (%dx%d)", nWidth, nHeight);
+    Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLMacCreateSurface: *** CGDisplaySwitchToMode (%dx%d)", nWidth, nHeight);
     CFRelease(hBestMode);
     if (!nError) {
       return 1;
     }
 
-    Fog::Src::LogManager::LOGFILE_WriteStringToFile("OpenGLMacCreateSurface: *** CGDisplaySwitchToMode failed (%d)", nError);
+    Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLMacCreateSurface: *** CGDisplaySwitchToMode failed (%d)", nError);
     return 0;
 }
 
@@ -244,7 +244,7 @@ short OGL_MacSwapContext(int nResolution, int nColorBits, int nUnused) {
         szStretched = " (stretched)";
       }
 
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("OpenGLMacSwapContext: *** Couldn\'t find resolution %dx%dx%d %fHz%s.", uVar1 >> 1 & 0x7fff, uVar1 >> 0x10, nColorBits, (double)(float)((double)(uint32_t)D2OGLDisplayModeStrc_ARRAY_00552b50[nResolution].dwRefreshFixed) * 1.52587890625e-05, szStretched);
+      Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLMacSwapContext: *** Couldn\'t find resolution %dx%dx%d %fHz%s.", uVar1 >> 1 & 0x7fff, uVar1 >> 0x10, nColorBits, (double)(float)((double)(uint32_t)D2OGLDisplayModeStrc_ARRAY_00552b50[nResolution].dwRefreshFixed) * 1.52587890625e-05, szStretched);
       nResult = -0x32;
     } else {
       Boolean bSameMode;
@@ -255,14 +255,14 @@ short OGL_MacSwapContext(int nResolution, int nColorBits, int nUnused) {
         nError = CGDisplaySetDisplayMode(CGDirectDisplayID_00552b2c, hBestMode, (CFDictionaryRef)0x0);
         nWidth = CGDisplayModeGetWidth(hBestMode);
         nMinHeight = CGDisplayModeGetHeight(hBestMode);
-        Fog::Src::LogManager::LOGFILE_WriteStringToFile("OpenGLMacCreateSurface: *** CGDisplaySwitchToMode (%dx%d)", nWidth, nMinHeight);
+        Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLMacCreateSurface: *** CGDisplaySwitchToMode (%dx%d)", nWidth, nMinHeight);
       }
 
       CGDisplayModeRelease(hCurrentMode);
       CGDisplayModeRelease(hBestMode);
       nResult = 0;
       if (nError) {
-        Fog::Src::LogManager::LOGFILE_WriteStringToFile("OpenGLMacSwapContext: *** CGDisplaySwitchToMode failed (%d)", nError, nMinHeight);
+        Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLMacSwapContext: *** CGDisplaySwitchToMode failed (%d)", nError, nMinHeight);
         nResult = (short int)nError;
       }
     }
@@ -360,7 +360,7 @@ BOOL OGL_MacOpenWindow(int nResolution) {
       }
 
       DAT_003ce7f0 = -1;
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("OpenGLMacOpenWindow: *** Requested engine not found. Will try any available engine.");
+      Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLMacOpenWindow: *** Requested engine not found. Will try any available engine.");
     }
 
     if (!pix) {
@@ -434,7 +434,7 @@ BOOL OGL_MacOpenWindow(int nResolution) {
     }
 
     LAB_002e156c:
-    Fog::Src::LogManager::LOGFILE_WriteStringToFile(szError, pOVar8);
+    Fog::Src::LogManager::LogFileWriteStringToFile(szError, pOVar8);
     if (pix) {
       aglDestroyPixelFormat(pix);
     }
@@ -466,13 +466,13 @@ BOOL OGL_MacSetRenderer(uint32_t nDisplayId, AGLPixelFormat hPixelFormat) {
     glGetString(0x1f01);
     glGetString(0x1f02);
     if (!aglDescribePixelFormat(hPixelFormat, 0x46, &__frame0.nFormatRendererID)) {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("OpenGLMacSetRenderer: *** aglDescribePixelFormat failed.");
+      Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLMacSetRenderer: *** aglDescribePixelFormat failed.");
       return 0;
     }
 
     AGLRendererInfo hRendererInfo = aglQueryRendererInfoForCGDirectDisplayIDs(&__frame0.local_14, 1);
     if (!hRendererInfo) {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("OpenGLMacSetRenderer: *** aglQueryRendererInfo failed.");
+      Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLMacSetRenderer: *** aglQueryRendererInfo failed.");
       return 0;
     }
 
@@ -509,11 +509,11 @@ BOOL OGL_MacSetRenderer(uint32_t nDisplayId, AGLPixelFormat hPixelFormat) {
       hRenderer = aglNextRendererInfo(hRenderer);
     } while (hRenderer);
 
-    Fog::Src::LogManager::LOGFILE_WriteStringToFile("OpenGLMacSetRenderer: *** No usable OpenGL engine found.");
+    Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLMacSetRenderer: *** No usable OpenGL engine found.");
     return 0;
 
 describeFailed:
-    Fog::Src::LogManager::LOGFILE_WriteStringToFile("OpenGLMacSetRenderer: *** aglDescribeRenderer failed.");
+    Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLMacSetRenderer: *** aglDescribeRenderer failed.");
     return 0;
 
 found:
@@ -729,7 +729,7 @@ BOOL OGL_MacStartCutscene(BYTE * * ppBuffer, int * pnPitch, void * pUnused) {
       nWidth = 800;
     }
     if (!DAT_00552b40) {
-      DAT_00552b40 = (uint8_t*)Game::Main::MISC_OperatorNewShim(0x12c000);
+      DAT_00552b40 = (uint8_t*)Game::Main::OperatorNewShim(0x12c000);
     }
 
     OGL_CutsceneBeginGL(nWidth, nHeight, 0x280, 0x1e0);

@@ -1211,7 +1211,7 @@ int __stdcall SFileGetFileMD5(D2MPQFileStrc * hFile, uint32_t * pMD5Out) {
 // @wasnamed SFILE_GetArchiveInfo
 // Copies an open file's record name (+8) into the caller's buffer, bounded by size.
 // @renamed-from SFILE_CopyFileRecordName (2026-08-28, Storm PowerPC oracle pass 4)
-// @oracle Mac PPC 1.10b Storm -- PPC export vector SFileGetFileName -> 1001bd80, 140B: NullAppFatal, SErrSetLastError, EnterCriticalSection, SStrCopy, LeaveCriticalSection. D2's own PPC binary imports SFileGetFileName by name, so D2 source calls this API; in 1.14d the only file-name getter D2 code calls is this one (D2FILE_GetFileSize, D2FILE_SeekFile, D2FILE_ReadFile). The rival 004162a0 has zero callers and stays descriptively named as the internal alias-aware variant.
+// @oracle Mac PPC 1.10b Storm -- PPC export vector SFileGetFileName -> 1001bd80, 140B: NullAppFatal, SErrSetLastError, EnterCriticalSection, SStrCopy, LeaveCriticalSection. D2's own PPC binary imports SFileGetFileName by name, so D2 source calls this API; in 1.14d the only file-name getter D2 code calls is this one (D2FileGetFileSize, D2FileSeekFile, D2FileReadFile). The rival 004162a0 has zero callers and stays descriptively named as the internal alias-aware variant.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
 // 1.14d mac: 00013adb
 int __stdcall SFileGetFileName(D2MPQFileStrc * pFile, char * szText, int32_t nBufferSize) {
@@ -1239,7 +1239,7 @@ int __stdcall SFileGetFileName(D2MPQFileStrc * pFile, char * szText, int32_t nBu
 // and the bodies do not separate them.
 // @wasnamed SFILE_GetArchiveListFile
 // Copies an open file's name into the caller's buffer, preferring the alternate name at +0x10c.
-// @oracle-note 2026-08-28 pass 4. NOT SFileGetFileName - that is 00416230, settled because D2's PowerPC binary imports SFileGetFileName by name and 00416230 is the only file-name getter 1.14d D2 code calls (D2FILE_GetFileSize / SeekFile / ReadFile). This one has zero callers and returns the +0x10c alias when set, falling back to +8; it is the internal variant. Storm's 337-name export table has exactly one file-name getter, so this is not an export. Left descriptively named.
+// @oracle-note 2026-08-28 pass 4. NOT SFileGetFileName - that is 00416230, settled because D2's PowerPC binary imports SFileGetFileName by name and 00416230 is the only file-name getter 1.14d D2 code calls (D2FileGetFileSize / SeekFile / ReadFile). This one has zero callers and returns the +0x10c alias when set, falling back to +8; it is the internal variant. Storm's 337-name export table has exactly one file-name getter, so this is not an export. Left descriptively named.
 int __stdcall CopyFileRecordNameOrAlias(D2MPQFileStrc * pArchive, char * szOutName, int32_t nBufferOutputLength) {
     char* szBufferInput;
     char* szOutNameSlot;

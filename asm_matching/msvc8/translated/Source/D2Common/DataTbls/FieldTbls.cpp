@@ -230,7 +230,7 @@ void __fastcall LoadExpFieldFile(D2PoolManagerStrc * pMemory) {
     uint32_t nFileSize;
     char szFilePath[260];
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFilePath, "%s\\expfield.d2", "DATA\\GLOBAL");
-    uint8_t* pExpField = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(pMemory, szFilePath, &nFileSize, ".\\DATATBLS\\FieldTbls.cpp", 0x28);
+    uint8_t* pExpField = (uint8_t*)D2Hell::D2FileAllocAndLoadD2File(pMemory, szFilePath, &nFileSize, ".\\DATATBLS\\FieldTbls.cpp", 0x28);
     InitFieldData(pExpField, nFileSize);
 }
 

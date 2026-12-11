@@ -59,7 +59,7 @@ namespace D2OpenGL::oglMac {
 
 namespace {
 
-using Fog::Src::LogManager::LOGFILE_WriteStringToFile;
+using Fog::Src::LogManager::LogFileWriteStringToFile;
 
 // ChangeDisplaySettingsA's flag and the DEVMODEA fields set (winuser.h, wingdi.h).
 enum : DWORD {
@@ -166,7 +166,7 @@ bool sSdlGlSizeTarget(SdlGlTarget & t, int nWidth, int nHeight) {
     GLenum nStatus = f.pfnCheckFramebufferStatus(kGlFramebuffer);
     f.pfnBindFramebuffer(kGlFramebuffer, 0);
     if (nStatus != kGlFramebufferComplete) {
-        LOGFILE_WriteStringToFile((char *)"OpenGLSDL: *** a %dx%d framebuffer is incomplete (%04x).", nWidth, nHeight,
+        LogFileWriteStringToFile((char *)"OpenGLSDL: *** a %dx%d framebuffer is incomplete (%04x).", nWidth, nHeight,
                                   (unsigned)nStatus);
         sSdlGlFreeTarget(t);
         return false;
@@ -248,7 +248,7 @@ void sSdlGlSaveShot(const char * szShot, int nX, int nY, int nWidth, int nHeight
                     : SDL_ScaleSurface(pFrame, nShotWidth, nShotHeight, SDL_SCALEMODE_NEAREST);
     }
     if (!pShot || !SDL_SaveBMP(pShot, szShot)) {
-        LOGFILE_WriteStringToFile((char *)"OpenGLSDLSwapBuffers: *** screenshot %s failed. (%s)", szShot, SDL_GetError());
+        LogFileWriteStringToFile((char *)"OpenGLSDLSwapBuffers: *** screenshot %s failed. (%s)", szShot, SDL_GetError());
     }
     if (pShot && pShot != pFrame) {
         SDL_DestroySurface(pShot);
@@ -459,7 +459,7 @@ GLuint sSdlGlCompile(GLenum eType, const char * const * aszSource, GLsizei nSour
     if (!bOk) {
         char szLog[512] = "";
         s.pfnGetShaderInfoLog(hShader, sizeof(szLog), nullptr, szLog);
-        LOGFILE_WriteStringToFile((char *)"OpenGLSDL: *** a fixed-function stand-in shader did not compile. (%s)", szLog);
+        LogFileWriteStringToFile((char *)"OpenGLSDL: *** a fixed-function stand-in shader did not compile. (%s)", szLog);
         s.pfnDeleteShader(hShader);
         return 0;
     }
@@ -495,7 +495,7 @@ bool sSdlGlMakeProgram(int nProgram) {
     if (!bOk) {
         char szLog[512] = "";
         s.pfnGetProgramInfoLog(hProgram, sizeof(szLog), nullptr, szLog);
-        LOGFILE_WriteStringToFile((char *)"OpenGLSDL: *** a fixed-function stand-in program did not link. (%s)", szLog);
+        LogFileWriteStringToFile((char *)"OpenGLSDL: *** a fixed-function stand-in program did not link. (%s)", szLog);
         s.pfnDeleteProgram(hProgram);
         return false;
     }
@@ -562,13 +562,13 @@ void sSdlGlStartShader() {
         return;
     }
     if (!sSdlGlLoadShader()) {
-        LOGFILE_WriteStringToFile((char *)"OpenGLSDL: *** no GLSL: textures are drawn fixed-function.");
+        LogFileWriteStringToFile((char *)"OpenGLSDL: *** no GLSL: textures are drawn fixed-function.");
         memset(&gtSdlGlShader, 0, sizeof(gtSdlGlShader));
         return;
     }
     gtSdlGlShader.bActive = true;
     sSdlGlSyncShader();
-    LOGFILE_WriteStringToFile((char *)"OpenGLSDL: textures are drawn with a shader in place of the fixed-function pipeline (%s).",
+    LogFileWriteStringToFile((char *)"OpenGLSDL: textures are drawn with a shader in place of the fixed-function pipeline (%s).",
                               szRenderer ? szRenderer : "?");
 }
 
@@ -616,7 +616,7 @@ BOOL sSdlGlSetFullscreenMode(int nResolution) {
     tMode.dmPelsHeight = nResolution == 0 ? 480 : 600;
     LONG nResult = ChangeDisplaySettingsA(&tMode, kCdsFullscreen);
     if (nResult) {
-        LOGFILE_WriteStringToFile((char *)"OpenGLSDLSetMode: *** ChangeDisplaySettings (%dx%d) failed. (%d)",
+        LogFileWriteStringToFile((char *)"OpenGLSDLSetMode: *** ChangeDisplaySettings (%dx%d) failed. (%d)",
                                   (int)tMode.dmPelsWidth, (int)tMode.dmPelsHeight, (int)nResult);
         return 0;
     }
@@ -655,11 +655,11 @@ short OGL_MacSwapContext(int nResolution, int nColorBits, int nUnused) {
 BOOL OGL_MacOpenWindow(int nResolution) {
     SDL_Window * pWindow = Win32Posix_GetSdlWindow(D2gfx::D2GFX::GetHwnd());
     if (!pWindow) {
-        LOGFILE_WriteStringToFile((char *)"OpenGLSDLOpenWindow: *** The game window has no SDL window.");
+        LogFileWriteStringToFile((char *)"OpenGLSDLOpenWindow: *** The game window has no SDL window.");
         return 0;
     }
     if (!(SDL_GetWindowFlags(pWindow) & SDL_WINDOW_OPENGL)) {
-        LOGFILE_WriteStringToFile((char *)"OpenGLSDLOpenWindow: *** The game window was not made for OpenGL.");
+        LogFileWriteStringToFile((char *)"OpenGLSDLOpenWindow: *** The game window was not made for OpenGL.");
         return 0;
     }
     OGL_MacCloseWindow();
@@ -677,11 +677,11 @@ BOOL OGL_MacOpenWindow(int nResolution) {
     SDL_GL_SetAttribute(SDL_GL_ACCELERATED_VISUAL, 1);
     SDL_GLContext hContext = SDL_GL_CreateContext(pWindow);
     if (!hContext) {
-        LOGFILE_WriteStringToFile((char *)"OpenGLSDLOpenWindow: *** SDL_GL_CreateContext failed. (%s)", SDL_GetError());
+        LogFileWriteStringToFile((char *)"OpenGLSDLOpenWindow: *** SDL_GL_CreateContext failed. (%s)", SDL_GetError());
         return 0;
     }
     if (!SDL_GL_MakeCurrent(pWindow, hContext)) {
-        LOGFILE_WriteStringToFile((char *)"OpenGLSDLOpenWindow: *** SDL_GL_MakeCurrent failed. (%s)", SDL_GetError());
+        LogFileWriteStringToFile((char *)"OpenGLSDLOpenWindow: *** SDL_GL_MakeCurrent failed. (%s)", SDL_GetError());
         SDL_GL_DestroyContext(hContext);
         return 0;
     }
@@ -689,7 +689,7 @@ BOOL OGL_MacOpenWindow(int nResolution) {
     ghSdlGlContext = hContext;
     sSdlGlStartShader();
     if (!sSdlGlLoadFbo()) {
-        LOGFILE_WriteStringToFile((char *)"OpenGLSDLOpenWindow: no framebuffer objects, drawing into the window.");
+        LogFileWriteStringToFile((char *)"OpenGLSDLOpenWindow: no framebuffer objects, drawing into the window.");
     }
 
     // Win32Posix delivers the mouse in client coordinates: the client's origin is 0, 0.
@@ -700,7 +700,7 @@ BOOL OGL_MacOpenWindow(int nResolution) {
     SDL_GetWindowSizeInPixels(pWindow, &nDrawableWidth, &nDrawableHeight);
     static const char * const kaszScale[] = {"sharp", "integer", "smooth"};
     int nScale = Win32Posix_GetScaleMode();
-    LOGFILE_WriteStringToFile((char *)"OpenGLSDLOpenWindow: %dx%d %s, viewport %dx%d at %d,%d of %dx%d, %s%s.",
+    LogFileWriteStringToFile((char *)"OpenGLSDLOpenWindow: %dx%d %s, viewport %dx%d at %d,%d of %dx%d, %s%s.",
                               INT_005e9e24, INT_005e9e28,
                               (SDL_GetWindowFlags(pWindow) & SDL_WINDOW_FULLSCREEN) ? "full screen" : "windowed",
                               gaSdlGlViewport[2], gaSdlGlViewport[3], gaSdlGlViewport[0], gaSdlGlViewport[1],
@@ -815,17 +815,17 @@ BOOL OGL_SdlPreferOpenGL(BOOL bAsked) {
         return 1;
     }
     if (sSdlGlHasArg("-nogl")) {
-        LOGFILE_WriteStringToFile((char *)"OpenGLSDL: -nogl: rendering with D2Uni.");
+        LogFileWriteStringToFile((char *)"OpenGLSDL: -nogl: rendering with D2Uni.");
         return 0;
     }
     char szWhy[512] = "";
     char szWhat[256] = "";
     if (!sSdlGlProbe(szWhy, sizeof(szWhy), szWhat, sizeof(szWhat))) {
-        LOGFILE_WriteStringToFile((char *)"OpenGLSDL: *** %s: rendering with D2Uni instead.", szWhy);
+        LogFileWriteStringToFile((char *)"OpenGLSDL: *** %s: rendering with D2Uni instead.", szWhy);
         fprintf(stderr, "Diablo II: %s: rendering with D2Uni (software) instead.\n", szWhy);
         return 0;
     }
-    LOGFILE_WriteStringToFile((char *)"OpenGLSDL: %s: rendering with D2OpenGL (-nogl for D2Uni).", szWhat);
+    LogFileWriteStringToFile((char *)"OpenGLSDL: %s: rendering with D2OpenGL (-nogl for D2Uni).", szWhat);
     return 1;
 }
 

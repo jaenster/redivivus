@@ -80,7 +80,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetDirectSoundErrorString",
-        "LOGFILE_WriteStringToFile",
+        "LogFileWriteStringToFile",
         "ShutdownDirectSound",
         "GetHwnd",
         "InitWaveFormat",
@@ -115,7 +115,7 @@
         "Init",
         "D2SoundUntilGetFileVersionInfo",
         "InitDirectSound",
-        "LOGFILE_WriteStringToFile"
+        "LogFileWriteStringToFile"
       ],
       "usedTypes": [
         "uint32_t"

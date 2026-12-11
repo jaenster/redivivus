@@ -27,7 +27,7 @@ struct _CONTEXT;
 #ifndef D2_DEFINED_D2FogArchiveStrc
 #define D2_DEFINED_D2FogArchiveStrc
 struct D2FogArchiveStrc {
-    /* 0x00 */ struct D2ArchiveStrc * hArchive; // Storm archive opened by FindMpqFromDiskOrCd; ARCHIVE_FreeMpqFile passes it to SFileCloseArchive
+    /* 0x00 */ struct D2ArchiveStrc * hArchive; // Storm archive opened by FindMpqFromDiskOrCd; ArchiveFreeMpqFile passes it to SFileCloseArchive
     /* 0x04 */ char szArchivePath[260]; // full path FindMpqFromDiskOrCd resolved (written at +4)
 };
 

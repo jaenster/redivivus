@@ -68,7 +68,7 @@
       "calledFunctions": [
         "sLoadAndCheckCOFFile",
         "GetMemoryPool",
-        "D2FILE_AllocAndLoadD2File",
+        "D2FileAllocAndLoadD2File",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -486,7 +486,7 @@
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
         "sCheckComponentType",
-        "D2MEM_FindLowestSetBit",
+        "D2MemFindLowestSetBit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1038,7 +1038,7 @@
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
         "LoadExcelTxtFile",
-        "D2FILE_AllocAndLoadD2File"
+        "D2FileAllocAndLoadD2File"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -1078,7 +1078,7 @@
         "LoadTxt",
         "_stricmp",
         "LoadExcelTxtFile",
-        "D2FILE_AllocAndLoadD2File",
+        "D2FileAllocAndLoadD2File",
         "CreateBinFieldExcelAndFillData",
         "GetLinesCountFromBinFieldExcel",
         "AllocServerMemory",
@@ -1739,8 +1739,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2FILE_ReadFile",
-        "D2FILE_CloseFile"
+        "D2FileReadFile",
+        "D2FileCloseFile"
       ],
       "usedTypes": [
         "D2MPQFileStrc",

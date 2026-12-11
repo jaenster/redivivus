@@ -515,8 +515,8 @@
       "exceptions": [
         {
           "to": "Game",
-          "symbol": "MISC_OperatorNewShim",
-          "reason": "D2FILE_VerifySignatureWinTrust (00517ad6) and D2FILE_GetSignerOrganization (00517c30) are 1.14-only WinTrust code (no WINTRUST import in any 1.13d binary) and allocate through the program's global operator new (00405410, Game::Main)"
+          "symbol": "OperatorNewShim",
+          "reason": "D2FileVerifySignatureWinTrust (00517ad6) and D2FileGetSignerOrganization (00517c30) are 1.14-only WinTrust code (no WINTRUST import in any 1.13d binary) and allocate through the program's global operator new (00405410, Game::Main)"
         }
       ],
       "strict": false,

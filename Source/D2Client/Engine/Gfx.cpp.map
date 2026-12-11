@@ -141,7 +141,7 @@
         "FindTextureInCache",
         "AllocClientMemory",
         "GetMemoryPool",
-        "D2FILE_AllocAndLoadD2File",
+        "D2FileAllocAndLoadD2File",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -180,7 +180,7 @@
       "calledFunctions": [
         "sLoadAndHashCofArchive",
         "GetMemoryPool",
-        "D2FILE_AllocAndLoadD2File",
+        "D2FileAllocAndLoadD2File",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",

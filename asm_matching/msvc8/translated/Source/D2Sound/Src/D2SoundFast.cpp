@@ -553,7 +553,7 @@ void __fastcall LoadWavFile(char * szText) {
       return;
     }
 
-    int* pArchive = (int*)D2Hell::D2FILE_AllocAndLoadD2File(nullptr, szText, &nAllocSize, ".\\Src\\D2SoundFast.cpp", 0x77);
+    int* pArchive = (int*)D2Hell::D2FileAllocAndLoadD2File(nullptr, szText, &nAllocSize, ".\\Src\\D2SoundFast.cpp", 0x77);
     if (!pArchive) {
       return;
     }

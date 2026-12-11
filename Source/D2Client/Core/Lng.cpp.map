@@ -55,9 +55,9 @@
         "LoadLNG",
         "SRegSaveString",
         "SRegLoadString",
-        "FAULT_ShowErrorMessageBox",
+        "FaultShowErrorMessageBox",
         "SErrRegisterMessageSource",
-        "FAULT_RegisterErrorHandler"
+        "FaultRegisterErrorHandler"
       ],
       "usedTypes": [
         "int32_t"

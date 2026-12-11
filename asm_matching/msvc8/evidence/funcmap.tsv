@@ -109,31 +109,31 @@ start	end	name	tu	symbol	method	detail
 00405060	0040524d	Fog::Engine::Application::DEBUG_UnwindStackFrames	3rdparty/crashy/crashyRoot	?DEBUG_UnwindStackFrames@Application@Engine@Fog@@YGHPAU_CONTEXT@@KPAUD2CrashFrameStrc@@I@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00405250	004053e2	Fog::Engine::Application::DEBUG_FormatAddressInfo	3rdparty/crashy/crashyRoot_StackTrace	?DEBUG_FormatAddressInfo@Application@Engine@Fog@@YG_NIPAUD2FogAddressInfoStrc@@@Z	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
 004053f0	0040540b	Storm::Source::SMem::OperatorDeleteShim	Source/Storm/Source/SEVT	?OperatorDeleteShim@SMem@Source@Storm@@YAXPAX@Z	sourcemap	sourcemap SMem.cpp.map (the copy the link keeps, Source/Storm/Source/SEVT)
-00405410	00405427	Game::Main::MISC_OperatorNewShim	Source/Game/Main	?MISC_OperatorNewShim@Main@Game@@YAPAXI@Z	sourcemap	sourcemap Main.cpp.map
+00405410	00405427	Game::Main::OperatorNewShim	Source/Game/Main	?OperatorNewShim@Main@Game@@YAPAXI@Z	sourcemap	sourcemap Main.cpp.map
 00405430	0040544d	Game::Main::MISC_GetD2IniPath	Source/Game/Main	?MISC_GetD2IniPath@Main@Game@@YAXPAD@Z	sourcemap	sourcemap Main.cpp.map
-00405450	00405550	Game::Main::MISC_GetValueFromD2Ini	Source/Game/Main	?MISC_GetValueFromD2Ini@Main@Game@@YGXPAUD2IniConfigStrc@@@Z	sourcemap	sourcemap Main.cpp.map
-00405550	0040556c	Game::Main::Unreferenced_00405550	Source/Game/Main	?Unreferenced_00405550@Main@Game@@YIXPAD@Z	sourcemap	sourcemap Main.cpp.map
-00405570	004055c9	Game::Main::INI_FindConfigValueIndex	Source/Game/Main	?INI_FindConfigValueIndex@Main@Game@@YGHPAE@Z	sourcemap	sourcemap Main.cpp.map
-004055d0	00405603	Game::Main::INI_IsDelimiterChar	Source/Game/Main	?INI_IsDelimiterChar@Main@Game@@YIID@Z	sourcemap	sourcemap Main.cpp.map
-00405610	00405702	Game::Main::INI_StripDelimiters	Source/Game/Main	?INI_StripDelimiters@Main@Game@@YAXPAD@Z	sourcemap	sourcemap Main.cpp.map
-00405710	00405893	Game::Main::INI_ParseCommandLineArg	Source/Game/Main	?INI_ParseCommandLineArg@Main@Game@@YIHPAEPAD1@Z	sourcemap	sourcemap Main.cpp.map
-004058a0	00405992	Game::Main::MISC_ParseCommandLineAndPutIntoD2IniData	Source/Game/Main	?MISC_ParseCommandLineAndPutIntoD2IniData@Main@Game@@YIXPADHPAUD2IniConfigStrc@@@Z	sourcemap	sourcemap Main.cpp.map
-004059a0	004059cc	Game::Main::MISC_InitD2IniAndIgnorelist	Source/Game/Main	?MISC_InitD2IniAndIgnorelist@Main@Game@@YIXPAUD2IniConfigStrc@@PAD@Z	sourcemap	sourcemap Main.cpp.map
+00405450	00405550	Game::Main::GetValueFromD2Ini	Source/Game/Main	?GetValueFromD2Ini@Main@Game@@YGXPAUD2IniConfigStrc@@@Z	sourcemap	sourcemap Main.cpp.map
+00405550	0040556c	Game::Main::ConvertToLowercase	Source/Game/Main	?ConvertToLowercase@Main@Game@@YIXPAD@Z	sourcemap	sourcemap Main.cpp.map
+00405570	004055c9	Game::Main::IniFindConfigValueIndex	Source/Game/Main	?IniFindConfigValueIndex@Main@Game@@YGHPAE@Z	sourcemap	sourcemap Main.cpp.map
+004055d0	00405603	Game::Main::IniIsDelimiterChar	Source/Game/Main	?IniIsDelimiterChar@Main@Game@@YIID@Z	sourcemap	sourcemap Main.cpp.map
+00405610	00405702	Game::Main::sIniStripDelimiters	Source/Game/Main	?sIniStripDelimiters@Main@Game@@YAXPAD@Z	sourcemap	sourcemap Main.cpp.map
+00405710	00405893	Game::Main::IniParseCommandLineArg	Source/Game/Main	?IniParseCommandLineArg@Main@Game@@YIHPAEPAD1@Z	sourcemap	sourcemap Main.cpp.map
+004058a0	00405992	Game::Main::ParseCommandLineAndPutIntoD2IniData	Source/Game/Main	?ParseCommandLineAndPutIntoD2IniData@Main@Game@@YIXPADHPAUD2IniConfigStrc@@@Z	sourcemap	sourcemap Main.cpp.map
+004059a0	004059cc	Game::Main::InitD2IniAndIgnorelist	Source/Game/Main	?InitD2IniAndIgnorelist@Main@Game@@YIXPAUD2IniConfigStrc@@PAD@Z	sourcemap	sourcemap Main.cpp.map
 004059d0	00405a4e	Game::Main::ApplicationRunCurrentMode	Source/Game/Main	?ApplicationRunCurrentMode@Main@Game@@YGHPAUD2IniConfigStrc@@@Z	sourcemap	sourcemap Main.cpp.map
 00405a50	00405a51	Fog::Src::ErrorManager::Unknown3	Source/Fog/Src/ErrorManager	?Unknown3@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00405a60	00405a61	Fog::Src::ErrorManager::Unknown4	Source/Fog/Src/ErrorManager	?Unknown4@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00405a70	00405c25	Game::Main::SystemSurvey_WriteProductLanugageToLocaleFile	Source/Game/Main	?SystemSurvey_WriteProductLanugageToLocaleFile@Main@Game@@YGXXZ	sourcemap	sourcemap Main.cpp.map
+00405a70	00405c25	Game::Main::SystemSurveyWriteProductLanugageToLocaleFile	Source/Game/Main	?SystemSurveyWriteProductLanugageToLocaleFile@Main@Game@@YGXXZ	sourcemap	sourcemap Main.cpp.map
 00405c30	00405eea	Game::Main::ApplicationMain	Source/Game/Main	?ApplicationMain@Main@Game@@YIHPAUHINSTANCE__@@PAUD2IniConfigStrc@@H@Z	sourcemap	sourcemap Main.cpp.map
-00405ef0	00405ef6	Game::Main::ReturnTrue	Source/Game/Main	?ReturnTrue@Main@Game@@YGHXZ	sourcemap	sourcemap Main.cpp.map
-00405f00	00406031	Game::Main::D2INIT_CheckCommandLineOrLoadItFromRegistry	Source/Game/Main	?D2INIT_CheckCommandLineOrLoadItFromRegistry@Main@Game@@YIXPAPAD@Z	sourcemap	sourcemap Main.cpp.map
+00405ef0	00405ef6	Game::Main::AllowExpansionCallback	Source/Game/Main	?AllowExpansionCallback@Main@Game@@YGHXZ	sourcemap	sourcemap Main.cpp.map
+00405f00	00406031	Game::Main::D2InitCheckCommandLineOrLoadItFromRegistry	Source/Game/Main	?D2InitCheckCommandLineOrLoadItFromRegistry@Main@Game@@YIXPAPAD@Z	sourcemap	sourcemap Main.cpp.map
 00406040	00406187	Game::Main::CreateRegedit	Source/Game/Main	?CreateRegedit@Main@Game@@YGXXZ	sourcemap	sourcemap Main.cpp.map
-00406190	004061b1	Game::Main::ERRORMANAGER_TryGetProcAddress	Source/Game/Main	?ERRORMANAGER_TryGetProcAddress@Main@Game@@YGIPAUHINSTANCE__@@PAP6GHXZPBD@Z	sourcemap	sourcemap Main.cpp.map
-004061c0	00406338	Game::Main::LIB_LoadAdvapi32	Source/Game/Main	?LIB_LoadAdvapi32@Main@Game@@YGHXZ	sourcemap	sourcemap Main.cpp.map
-00406340	00406405	Game::Main::CLIENT_CheckIfApplicationModeIsInCommandLineAndSetItToArgument	Source/Game/Main	?CLIENT_CheckIfApplicationModeIsInCommandLineAndSetItToArgument@Main@Game@@YGHPAIPAD@Z	sourcemap	sourcemap Main.cpp.map
-00406410	00406464	Game::Main::ERRORMANAGER_ServiceControlHandler	Source/Game/Main	?ERRORMANAGER_ServiceControlHandler@Main@Game@@YGXH@Z	sourcemap	sourcemap Main.cpp.map
-00406470	004064b7	Game::Main::Unreferenced_00406470	Source/Game/Main	?Unreferenced_00406470@Main@Game@@YAHPAPAUSC_HANDLE__@@0@Z	sourcemap	sourcemap Main.cpp.map
+00406190	004061b1	Game::Main::sErrorManagerTryGetProcAddress	Source/Game/Main	?sErrorManagerTryGetProcAddress@Main@Game@@YGIPAUHINSTANCE__@@PAP6GHXZPBD@Z	sourcemap	sourcemap Main.cpp.map
+004061c0	00406338	Game::Main::LibLoadAdvapi32	Source/Game/Main	?LibLoadAdvapi32@Main@Game@@YGHXZ	sourcemap	sourcemap Main.cpp.map
+00406340	00406405	Game::Main::sCheckIfApplicationModeIsInCommandLineAndSetItToArgument	Source/Game/Main	?sCheckIfApplicationModeIsInCommandLineAndSetItToArgument@Main@Game@@YGHPAIPAD@Z	sourcemap	sourcemap Main.cpp.map
+00406410	00406464	Game::Main::ErrorManagerServiceControlHandler	Source/Game/Main	?ErrorManagerServiceControlHandler@Main@Game@@YGXH@Z	sourcemap	sourcemap Main.cpp.map
+00406470	004064b7	Game::Main::OpenDiablo2Service	Source/Game/Main	?OpenDiablo2Service@Main@Game@@YAHPAPAUSC_HANDLE__@@0@Z	sourcemap	sourcemap Main.cpp.map
 004064c0	004065d5	Game::Main::PreInitApplication	Source/Game/Main	?PreInitApplication@Main@Game@@YIXHPAPAD@Z	sourcemap	sourcemap Main.cpp.map
-004065e0	00406642	Game::Main::main	Source/Game/Main	?main@Main@Game@@YGXKPAPAD@Z	sourcemap	sourcemap Main.cpp.map
+004065e0	00406642	#0Game::Main	Source/Game/Main	?Main@0Game@@YGXKPAPAD@Z	sourcemap	sourcemap Main.cpp.map (bare name)
 00406650	004066d3	Game::Main::StartDiablo2ServerAsService	Source/Game/Main	?StartDiablo2ServerAsService@Main@Game@@YAHXZ	sourcemap	sourcemap Main.cpp.map
 004066e0	00406727	Game::Main::WinMain	Source/Game/Main	?WinMain@Main@Game@@YGHPAUHINSTANCE__@@0PADH@Z	sourcemap	sourcemap Main.cpp.map
 004067c0	004067cb	Fog::Engine::Application::SetBasePathToCurrentDir	Source/Fog/Engine/Application	?SetBasePathToCurrentDir@Application@Engine@Fog@@YAHXZ	sourcemap	sourcemap Application.cpp.map
@@ -386,8 +386,8 @@ start	end	name	tu	symbol	method	detail
 004101c0	0041033a	Fog::Src::LogManager::LogWriterThreadProc	Source/Fog/Src/LogManager	?LogWriterThreadProc@LogManager@Src@Fog@@YGKPAX@Z	sourcemap	sourcemap LogManager.cpp.map
 00410340	0041053c	Fog::Src::LogManager::EnqueueFormattedLogMessage	Source/Fog/Src/LogManager	?EnqueueFormattedLogMessage@LogManager@Src@Fog@@YIXPADHH00@Z	sourcemap	sourcemap LogManager.cpp.map
 00410540	00410604	Fog::Src::LogManager::StartLogWriterThread	Source/Fog/Src/LogManager	?StartLogWriterThread@LogManager@Src@Fog@@YGXXZ	sourcemap	sourcemap LogManager.cpp.map
-00410610	00410651	LOGFILE_WriteStringToFile	Source/Fog/Src/LogManager	_LOGFILE_WriteStringToFile	sourcemap	sourcemap LogManager.cpp.map
-00410660	004106a8	LOGMANAGER_TraceToModuleLog	Source/Fog/Src/LogManager	_LOGMANAGER_TraceToModuleLog	sourcemap	sourcemap LogManager.cpp.map
+00410610	00410651	LogFileWriteStringToFile	Source/Fog/Src/LogManager	_LogFileWriteStringToFile	sourcemap	sourcemap LogManager.cpp.map
+00410660	004106a8	LogManagerTraceToModuleLog	Source/Fog/Src/LogManager	_LogManagerTraceToModuleLog	sourcemap	sourcemap LogManager.cpp.map
 004106b0	004106f8	Fog::Src::LogManager::LogWithCategory	Source/Fog/Src/LogManager	?LogWithCategory@LogManager@Src@Fog@@YAXPAD0ZZ	sourcemap	sourcemap LogManager.cpp.map
 00410700	0041073e	Fog::Src::LogManager::LogSimple	Source/Fog/Src/LogManager	?LogSimple@LogManager@Src@Fog@@YAXPADZZ	sourcemap	sourcemap LogManager.cpp.map
 00410740	00410785	Fog::Src::LogManager::LogWithCategoryVarArgs	Source/Fog/Src/LogManager	?LogWithCategoryVarArgs@LogManager@Src@Fog@@YAXPAD0ZZ	sourcemap	sourcemap LogManager.cpp.map
@@ -3641,7 +3641,7 @@ start	end	name	tu	symbol	method	detail
 00480000	00480012	WardenClient::SendPacket	Source/D2Client/Warden/WardenClient	?SendPacket@WardenClient@@UAEXPAXI@Z	sourcemap	sourcemap WardenClient.cpp.map
 00480020	0048003a	WardenClient::CheckModule	Source/D2Client/Warden/WardenClient	?CheckModule@WardenClient@@UAE_NPAEPAX@Z	sourcemap	sourcemap WardenClient.cpp.map
 00480040	004800ba	WardenClient::LoadModule	Source/D2Client/Warden/WardenClient	?LoadModule@WardenClient@@UAEXPAEPAXI@Z	sourcemap	sourcemap WardenClient.cpp.map
-004800c0	004800dc	WardenClient::AllocateMemory	Source/D2Client/Warden/WardenClient	?AllocateMemory@WardenClient@@UAEPAXI@Z	sourcemap	sourcemap WardenClient.cpp.map
+004800c0	004800dc	WardenClient::AllocMemory	Source/D2Client/Warden/WardenClient	?AllocMemory@WardenClient@@UAEPAXI@Z	sourcemap	sourcemap WardenClient.cpp.map
 004800e0	004800fc	WardenClient::FreeMemory	Source/D2Client/Warden/WardenClient	?FreeMemory@WardenClient@@UAEXPAX@Z	sourcemap	sourcemap WardenClient.cpp.map
 00480100	0048014f	WardenClient::SetRC4Data	Source/D2Client/Warden/WardenClient	?SetRC4Data@WardenClient@@UAEXPAXI@Z	sourcemap	sourcemap WardenClient.cpp.map
 00480150	004801b6	WardenClient::GetRC4Data	Source/D2Client/Warden/WardenClient	?GetRC4Data@WardenClient@@UAE_NPAXPAI@Z	sourcemap	sourcemap WardenClient.cpp.map
@@ -6680,39 +6680,39 @@ start	end	name	tu	symbol	method	detail
 00516c40	00516c79	D2Sound::D2SoundUntil::GetVersionResourceSize	Source/D2Sound/D2SoundUntil	?GetVersionResourceSize@D2SoundUntil@D2Sound@@YIIPBD@Z	sourcemap	sourcemap D2SoundUntil.cpp.map
 00516c80	00516c99	D2Sound::D2SoundUntil::ReadVersionResourceToBuffer	Source/D2Sound/D2SoundUntil	?ReadVersionResourceToBuffer@D2SoundUntil@D2Sound@@YIHPBDIPAX@Z	sourcemap	sourcemap D2SoundUntil.cpp.map
 00516ca0	00516d8b	D2Sound::D2SoundUntil::D2SoundUntilGetFileVersionInfo	Source/D2Sound/D2SoundUntil	?D2SoundUntilGetFileVersionInfo@D2SoundUntil@D2Sound@@YIHPBDPAI11@Z	sourcemap	sourcemap D2SoundUntil.cpp.map
-00516d8b	00516de1	D2Hell::D2FILE_CreateProcess	Source/D2Hell/D2HellRoot	?D2FILE_CreateProcess@D2Hell@@YI_NPBD@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-00516de1	00516e46	D2Hell::D2FILE_VerifyFileSignature	Source/D2Hell/D2HellRoot	?D2FILE_VerifyFileSignature@D2Hell@@YIDPBD@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+00516d8b	00516de1	D2Hell::D2FileCreateProcess	Source/D2Hell/D2HellRoot	?D2FileCreateProcess@D2Hell@@YI_NPBD@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+00516de1	00516e46	D2Hell::D2FileVerifyFileSignature	Source/D2Hell/D2HellRoot	?D2FileVerifyFileSignature@D2Hell@@YIDPBD@Z	sourcemap	sourcemap D2HellRoot.cpp.map
 00516e46	00516e84	D2Hell::CheckIfFileExists	Source/D2Hell/D2HellRoot	?CheckIfFileExists@D2Hell@@YIHPAUD2PoolManagerStrc@@PADPAPAUD2MPQFileStrc@@H@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-00516e84	00516eab	D2Hell::D2FILE_CloseFile	Source/D2Hell/D2HellRoot	?D2FILE_CloseFile@D2Hell@@YIXPAUD2PoolManagerStrc@@PAUD2MPQFileStrc@@@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-00516eab	00516f14	D2Hell::D2FILE_GetFileSize	Source/D2Hell/D2HellRoot	?D2FILE_GetFileSize@D2Hell@@YIKPAUD2PoolManagerStrc@@PAUD2MPQFileStrc@@PAK@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-00516f14	00516f85	D2Hell::D2FILE_SeekFile	Source/D2Hell/D2HellRoot	?D2FILE_SeekFile@D2Hell@@YIKPAUD2PoolManagerStrc@@PAUD2MPQFileStrc@@HPAHK@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-00516f85	00517015	D2Hell::D2FILE_ReadFile	Source/D2Hell/D2HellRoot	?D2FILE_ReadFile@D2Hell@@YIXPAUD2PoolManagerStrc@@PAUD2MPQFileStrc@@PAXI@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-00517079	005170e7	D2Hell::D2FILE_AllocAndLoadD2File	Source/D2Hell/D2HellRoot	?D2FILE_AllocAndLoadD2File@D2Hell@@YIPAXPAUD2PoolManagerStrc@@PADPAI1H@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-00517128	00517299	D2Hell::FindMPQOnCd	Source/D2Hell/D2HellRoot	?FindMPQOnCd@D2Hell@@YGHPADIPAPAUD2ArchiveStrc@@0@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-00517299	00517332	D2Hell::FindMpqFromDiskOrCd	Source/D2Hell/D2HellRoot	?FindMpqFromDiskOrCd@D2Hell@@YGPAUD2ArchiveStrc@@PADIPAU2@0@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-00517332	005173ac	D2Hell::ARCHIVE_LoadMPQ	Source/D2Hell/D2HellRoot	?ARCHIVE_LoadMPQ@D2Hell@@YIPAUD2FogArchiveStrc@@PADHP6AHXZH@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-005173ac	005173d3	D2Hell::ARCHIVE_FreeMpqFile	Source/D2Hell/D2HellRoot	?ARCHIVE_FreeMpqFile@D2Hell@@YIXPAUD2FogArchiveStrc@@@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-005173d3	005173df	D2Hell::RegisterExitFunction	Source/D2Hell/D2HellRoot	?RegisterExitFunction@D2Hell@@YIP6GXPBDH0@ZP6GX0H0@Z@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-0051740b	00517423	D2Hell::FAULT_ShowErrorMessageBox	Source/D2Hell/D2HellRoot	?FAULT_ShowErrorMessageBox@D2Hell@@YIHPBD@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-005174c0	005174e2	D2Hell::LINKEDLIST_GetNodePointer	Source/D2Hell/D2HellRoot	?LINKEDLIST_GetNodePointer@D2Hell@@YIPAUStormLinkStrc@@PAU2@HH@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-005174e2	00517507	D2Hell::TSLink_TMESSAGESOURCE_Unlink	Source/D2Hell/D2HellRoot	?TSLink_TMESSAGESOURCE_Unlink@D2Hell@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-0051752f	00517546	D2Hell::LINKEDLIST_GetOffset	Source/D2Hell/D2HellRoot	?LINKEDLIST_GetOffset@D2Hell@@YIPAUStormLinkStrc@@PAUStormLinkedListStrc@@HPAX@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-0051755c	005175cb	D2Hell::LINKEDLIST_InsertNode	Source/D2Hell/D2HellRoot	?LINKEDLIST_InsertNode@D2Hell@@YIXPAUStormLinkedListStrc@@HPAXH1@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-005175f1	00517607	D2Hell::LINKEDLIST_RemoveNode	Source/D2Hell/D2HellRoot	?LINKEDLIST_RemoveNode@D2Hell@@YIXPAHHPAUStormFaultHandlerNodeStrc@@@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-0051763c	00517658	D2Hell::TSList_TMESSAGESOURCE_UnlinkAll	Source/D2Hell/D2HellRoot	?TSList_TMESSAGESOURCE_UnlinkAll@D2Hell@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-00517669	005176b4	D2Hell::LINKEDLIST_AllocAndInsertNode	Source/D2Hell/D2HellRoot	?LINKEDLIST_AllocAndInsertNode@D2Hell@@YIPAXPAUStormLinkedListStrc@@HHHI@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-005176b4	005176d3	D2Hell::LINKEDLIST_DetachNode	Source/D2Hell/D2HellRoot	?LINKEDLIST_DetachNode@D2Hell@@YIPAU_iobuf@@PAU2@HE@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-005176f8	0051772a	D2Hell::TSList_TMESSAGESOURCE_Clear	Source/D2Hell/D2HellRoot	?TSList_TMESSAGESOURCE_Clear@D2Hell@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-0051775a	00517788	D2Hell::AtexitCleanup_FreeLinkedListAndCritSec	Source/D2Hell/D2HellRoot	?AtexitCleanup_FreeLinkedListAndCritSec@D2Hell@@YAXXZ	sourcemap	sourcemap D2HellRoot.cpp.map
-005177b2	00517804	D2Hell::FAULT_RegisterErrorHandler	Source/D2Hell/D2HellRoot	?FAULT_RegisterErrorHandler@D2Hell@@YIXP6GHKPADK@Z@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-00517804	00517874	D2Hell::FAULT_LookupErrorString	Source/D2Hell/D2HellRoot	?FAULT_LookupErrorString@D2Hell@@YIXIPADH@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-0051793e	00517993	D2Hell::FAULT_ShowFormattedErrorWithArgs	Source/D2Hell/D2HellRoot	?FAULT_ShowFormattedErrorWithArgs@D2Hell@@YAXIZZ	sourcemap	sourcemap D2HellRoot.cpp.map
-00517993	005179a4	D2Hell::D2MEM_VirtualAlloc	Source/D2Hell/D2HellRoot	?D2MEM_VirtualAlloc@D2Hell@@YIPAXK@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-005179a4	005179b3	D2Hell::D2MEM_VirtualFree	Source/D2Hell/D2HellRoot	?D2MEM_VirtualFree@D2Hell@@YIXPAX@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-005179b3	00517a36	D2Hell::D2MEM_CopyRows	Source/D2Hell/D2HellRoot	?D2MEM_CopyRows@D2Hell@@YIXPADPAEHHHI@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-00517abb	00517ad6	D2Hell::D2MEM_FindLowestSetBit	Source/D2Hell/D2HellRoot	?D2MEM_FindLowestSetBit@D2Hell@@YAHI@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-00517ad6	00517c30	D2Hell::D2FILE_VerifySignatureWinTrust	Source/D2Hell/D2HellRoot	?D2FILE_VerifySignatureWinTrust@D2Hell@@YIHPBD@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-00517c30	00517e39	D2Hell::D2FILE_GetSignerOrganization	Source/D2Hell/D2HellRoot	?D2FILE_GetSignerOrganization@D2Hell@@YI_NPBDPADH@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+00516e84	00516eab	D2Hell::D2FileCloseFile	Source/D2Hell/D2HellRoot	?D2FileCloseFile@D2Hell@@YIXPAUD2PoolManagerStrc@@PAUD2MPQFileStrc@@@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+00516eab	00516f14	D2Hell::D2FileGetFileSize	Source/D2Hell/D2HellRoot	?D2FileGetFileSize@D2Hell@@YIKPAUD2PoolManagerStrc@@PAUD2MPQFileStrc@@PAK@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+00516f14	00516f85	D2Hell::D2FileSeekFile	Source/D2Hell/D2HellRoot	?D2FileSeekFile@D2Hell@@YIKPAUD2PoolManagerStrc@@PAUD2MPQFileStrc@@HPAHK@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+00516f85	00517015	D2Hell::D2FileReadFile	Source/D2Hell/D2HellRoot	?D2FileReadFile@D2Hell@@YIXPAUD2PoolManagerStrc@@PAUD2MPQFileStrc@@PAXI@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+00517079	005170e7	D2Hell::D2FileAllocAndLoadD2File	Source/D2Hell/D2HellRoot	?D2FileAllocAndLoadD2File@D2Hell@@YIPAXPAUD2PoolManagerStrc@@PADPAI1H@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+00517128	00517299	D2Hell::sFindMPQOnCd	Source/D2Hell/D2HellRoot	?sFindMPQOnCd@D2Hell@@YGHPADIPAPAUD2ArchiveStrc@@0@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+00517299	00517332	D2Hell::sFindMpqFromDiskOrCd	Source/D2Hell/D2HellRoot	?sFindMpqFromDiskOrCd@D2Hell@@YGPAUD2ArchiveStrc@@PADIPAU2@0@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+00517332	005173ac	D2Hell::ArchiveLoadMPQ	Source/D2Hell/D2HellRoot	?ArchiveLoadMPQ@D2Hell@@YIPAUD2FogArchiveStrc@@PADHP6AHXZH@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+005173ac	005173d3	D2Hell::ArchiveFreeMpqFile	Source/D2Hell/D2HellRoot	?ArchiveFreeMpqFile@D2Hell@@YIXPAUD2FogArchiveStrc@@@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+005173d3	005173df	D2Hell::RegisterExitFunc	Source/D2Hell/D2HellRoot	?RegisterExitFunc@D2Hell@@YIP6GXPBDH0@ZP6GX0H0@Z@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+0051740b	00517423	D2Hell::FaultShowErrorMessageBox	Source/D2Hell/D2HellRoot	?FaultShowErrorMessageBox@D2Hell@@YIHPBD@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+005174c0	005174e2	D2Hell::LinkedListGetNodePointer	Source/D2Hell/D2HellRoot	?LinkedListGetNodePointer@D2Hell@@YIPAUStormLinkStrc@@PAU2@HH@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+005174e2	00517507	D2Hell::TSLinkTMessageSourceUnlink	Source/D2Hell/D2HellRoot	?TSLinkTMessageSourceUnlink@D2Hell@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+0051752f	00517546	D2Hell::LinkedListGetOffset	Source/D2Hell/D2HellRoot	?LinkedListGetOffset@D2Hell@@YIPAUStormLinkStrc@@PAUStormLinkedListStrc@@HPAX@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+0051755c	005175cb	D2Hell::LinkedListInsertNode	Source/D2Hell/D2HellRoot	?LinkedListInsertNode@D2Hell@@YIXPAUStormLinkedListStrc@@HPAXH1@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+005175f1	00517607	D2Hell::LinkedListRemoveNode	Source/D2Hell/D2HellRoot	?LinkedListRemoveNode@D2Hell@@YIXPAHHPAUStormFaultHandlerNodeStrc@@@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+0051763c	00517658	D2Hell::TSListTMessageSourceUnlinkAll	Source/D2Hell/D2HellRoot	?TSListTMessageSourceUnlinkAll@D2Hell@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+00517669	005176b4	D2Hell::LinkedListAllocAndInsertNode	Source/D2Hell/D2HellRoot	?LinkedListAllocAndInsertNode@D2Hell@@YIPAXPAUStormLinkedListStrc@@HHHI@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+005176b4	005176d3	D2Hell::LinkedListDetachNode	Source/D2Hell/D2HellRoot	?LinkedListDetachNode@D2Hell@@YIPAU_iobuf@@PAU2@HE@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+005176f8	0051772a	D2Hell::TSListTMessageSourceClear	Source/D2Hell/D2HellRoot	?TSListTMessageSourceClear@D2Hell@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+0051775a	00517788	D2Hell::AtexitCleanupFreeLinkedListAndCritSec	Source/D2Hell/D2HellRoot	?AtexitCleanupFreeLinkedListAndCritSec@D2Hell@@YAXXZ	sourcemap	sourcemap D2HellRoot.cpp.map
+005177b2	00517804	D2Hell::FaultRegisterErrorHandler	Source/D2Hell/D2HellRoot	?FaultRegisterErrorHandler@D2Hell@@YIXP6GHKPADK@Z@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+00517804	00517874	D2Hell::FaultFindErrorString	Source/D2Hell/D2HellRoot	?FaultFindErrorString@D2Hell@@YIXIPADH@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+0051793e	00517993	D2Hell::FaultShowFormattedErrorWithArgs	Source/D2Hell/D2HellRoot	?FaultShowFormattedErrorWithArgs@D2Hell@@YAXIZZ	sourcemap	sourcemap D2HellRoot.cpp.map
+00517993	005179a4	D2Hell::D2MemVirtualAlloc	Source/D2Hell/D2HellRoot	?D2MemVirtualAlloc@D2Hell@@YIPAXK@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+005179a4	005179b3	D2Hell::D2MemVirtualFree	Source/D2Hell/D2HellRoot	?D2MemVirtualFree@D2Hell@@YIXPAX@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+005179b3	00517a36	D2Hell::D2MemCopyRows	Source/D2Hell/D2HellRoot	?D2MemCopyRows@D2Hell@@YIXPADPAEHHHI@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+00517abb	00517ad6	D2Hell::D2MemFindLowestSetBit	Source/D2Hell/D2HellRoot	?D2MemFindLowestSetBit@D2Hell@@YAHI@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+00517ad6	00517c30	D2Hell::D2FileVerifySignatureWinTrust	Source/D2Hell/D2HellRoot	?D2FileVerifySignatureWinTrust@D2Hell@@YIHPBD@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+00517c30	00517e39	D2Hell::D2FileGetSignerOrganization	Source/D2Hell/D2HellRoot	?D2FileGetSignerOrganization@D2Hell@@YI_NPBDPADH@Z	sourcemap	sourcemap D2HellRoot.cpp.map
 00517e40	00517e59	D2Client::BNGatewayAccess::operator_	Source/D2Client/BNGatewayAccess	?operator_@BNGatewayAccess@D2Client@@YIPAUD2BNetGatewayAccessStr@@PAU3@H0@Z	exact	identical code, 13 insns
 00517e60	00517ecc	Bnclient::BNGatewayAccess::GetSystemTimeZone	Source/Bnclient/BNetGW	?GetSystemTimeZone@BNGatewayAccess@Bnclient@@YIHPAUD2BNetGatewayAccessStr@@H@Z	sourcemap	sourcemap BNetGW.cpp.map
 00517ed0	00517fce	Bnclient::BNGatewayAccess::SaveAndUnload	Source/Bnclient/BNetGW	?SaveAndUnload@BNGatewayAccess@Bnclient@@YGXPAUD2BNetGatewayAccessStr@@@Z	sourcemap	sourcemap BNetGW.cpp.map
@@ -7180,7 +7180,7 @@ start	end	name	tu	symbol	method	detail
 0052ae00	0052ae46	D2Net::SRC::Client::sSendPacketToD2GSOnline	Source/D2Net/Src/Client	?sSendPacketToD2GSOnline@Client@SRC@D2Net@@YAHPADI@Z	sourcemap	sourcemap Client.cpp.map
 0052ae50	0052aeaf	D2Net::SRC::Client::SendPacketAfterChecks	Source/D2Net/Src/Client	?SendPacketAfterChecks@Client@SRC@D2Net@@YGIIHPAD@Z	sourcemap	sourcemap Client.cpp.map
 0052aeb0	0052afdf	D2Net::SRC::Client::HandleIncomingBufferAndCreatePacket	Source/D2Net/Src/Client	?HandleIncomingBufferAndCreatePacket@Client@SRC@D2Net@@YIXPADI@Z	sourcemap	sourcemap Client.cpp.map
-0052afe0	0052b043	YGXPAD::#1::SRC::D2Net::NET_GetLocalIPAddressString	Source/D2Net/Src/D2Net	?NET_GetLocalIPAddressString@D2Net@SRC@1@YGXPAD@Z	sourcemap	sourcemap D2Net.cpp.map (bare name)
+0052afe0	0052b043	YGXPAD::#1::SRC::D2Net::GetLocalIPAddressString	Source/D2Net/Src/D2Net	?GetLocalIPAddressString@D2Net@SRC@1@YGXPAD@Z	sourcemap	sourcemap D2Net.cpp.map (bare name)
 0052b050	0052b0d2	D2Net::Game::Server::CreateThreadClientSocketOrSingleplayer	Source/D2Net/Src/Server	?CreateThreadClientSocketOrSingleplayer@Server@Game@D2Net@@YGHXZ	sourcemap	sourcemap Server.cpp.map
 0052b0e0	0052b0f6	D2Net::Game::Server::HandleIncomingPacketBuffer	Source/D2Net/Src/Server	?HandleIncomingPacketBuffer@Server@Game@D2Net@@YIHPAUD2QServerStrc@@PADI@Z	sourcemap	sourcemap Server.cpp.map
 0052b100	0052b1eb	D2Net::Game::Server::CheckIfPacketSizeIsCorrect	Source/D2Net/Src/Server	?CheckIfPacketSizeIsCorrect@Server@Game@D2Net@@YIHPAEIPAIPAH22III@Z	sourcemap	sourcemap Server.cpp.map
@@ -7219,8 +7219,8 @@ start	end	name	tu	symbol	method	detail
 0052b7e0	0052b7f6	D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer	Source/D2Net/Src/Server	?CheckIfConnectionTypeIsSinglePlayer@Server@Game@D2Net@@YGHXZ	sourcemap	sourcemap Server.cpp.map
 0052b800	0052b80d	D2Net::Game::Server::IsSinglePlayerUncapped	Source/D2Net/Src/Server	?IsSinglePlayerUncapped@Server@Game@D2Net@@YAHXZ	sourcemap	sourcemap Server.cpp.map
 0052b810	0052b817	D2Net::Game::Server::SetD2GSConnectionType	Source/D2Net/Src/Server	?SetD2GSConnectionType@Server@Game@D2Net@@YIXI@Z	sourcemap	sourcemap Server.cpp.map
-0052b820	0052b8aa	YIIPAPAU_RTL_CRITICAL_SECTION::#1::SRC::D2Net::NET_D2GS_CLIENT_ExtractPacketSize	Source/D2Net/Src/D2Net	?NET_D2GS_CLIENT_ExtractPacketSize@D2Net@SRC@1@YIIPAPAU_RTL_CRITICAL_SECTION@@PAPAUD2OnePacketClientStrc@@PADI@Z	sourcemap	sourcemap D2Net.cpp.map (bare name)
-0052b8b0	0052b8ee	YIHPAU_RTL_CRITICAL_SECTION::#1::SRC::D2Net::NET_D2GS_CLIENT_FreeAllClientD2Packets	Source/D2Net/Src/D2Net	?NET_D2GS_CLIENT_FreeAllClientD2Packets@D2Net@SRC@1@YIHPAU_RTL_CRITICAL_SECTION@@PAPAUD2OnePacketClientStrc@@@Z	sourcemap	sourcemap D2Net.cpp.map (bare name)
+0052b820	0052b8aa	YIIPAPAU_RTL_CRITICAL_SECTION::#1::SRC::D2Net::ExtractPacketSize	Source/D2Net/Src/D2Net	?ExtractPacketSize@D2Net@SRC@1@YIIPAPAU_RTL_CRITICAL_SECTION@@PAPAUD2OnePacketClientStrc@@PADI@Z	sourcemap	sourcemap D2Net.cpp.map (bare name)
+0052b8b0	0052b8ee	YIHPAU_RTL_CRITICAL_SECTION::#1::SRC::D2Net::FreeAllClientD2Packets	Source/D2Net/Src/D2Net	?FreeAllClientD2Packets@D2Net@SRC@1@YIHPAU_RTL_CRITICAL_SECTION@@PAPAUD2OnePacketClientStrc@@@Z	sourcemap	sourcemap D2Net.cpp.map (bare name)
 0052b8f0	0052b8f1	D2Game::GAME::Server::Unknown2	Source/D2Game/Game/Server	?Unknown2@Server@GAME@D2Game@@YGXXZ	sourcemap	sourcemap Server.cpp.map
 0052b900	0052b901	D2Game::GAME::Server::Unknown3	Source/D2Game/Game/Server	?Unknown3@Server@GAME@D2Game@@YGXXZ	sourcemap	sourcemap Server.cpp.map
 0052b910	0052b915	D2Net::Game::Server::WSAGetLastError	Source/D2Net/Src/Server	?WSAGetLastError@Server@Game@D2Net@@YGHXZ	sourcemap	sourcemap Server.cpp.map
@@ -11417,7 +11417,7 @@ start	end	name	tu	symbol	method	detail
 00601650	00601730	D2CMP::SRC::CelCmp::DrawCelFrameFromGfxData	Source/D2CMP/Src/CelCmp	?DrawCelFrameFromGfxData@CelCmp@SRC@D2CMP@@YGXPAUD2GfxDataStrc@@HHHHPAEHI11HH1@Z	sourcemap	sourcemap CelCmp.cpp.map
 00601730	00601805	D2CMP::SRC::CelCmp::DrawCelFrameCentered	Source/D2CMP/Src/CelCmp	?DrawCelFrameCentered@CelCmp@SRC@D2CMP@@YGXPAUD2GfxDataStrc@@HHHHPAEHH1E@Z	sourcemap	sourcemap CelCmp.cpp.map
 00601810	0060183c	D2CMP::SRC::CelCmp::CheckGfxDataIndexInRange	Source/D2CMP/Src/CelCmp	?CheckGfxDataIndexInRange@CelCmp@SRC@D2CMP@@YGIPAUD2GfxDataStrc@@@Z	sourcemap	sourcemap CelCmp.cpp.map
-00601840	006018b9	CELCMP_GetDC6BlockFromGfxData	Source/D2CMP/Src/CelCmp	_CELCMP_GetDC6BlockFromGfxData@4	sourcemap	sourcemap CelCmp.cpp.map
+00601840	006018b9	CelCmpGetDC6BlockFromGfxData	Source/D2CMP/Src/CelCmp	_CelCmpGetDC6BlockFromGfxData@4	sourcemap	sourcemap CelCmp.cpp.map
 006018c0	006018f0	GetDC6Width	Source/D2CMP/Src/CelCmp	_GetDC6Width@4	sourcemap	sourcemap CelCmp.cpp.map
 006018f0	00601920	GetDC6Height	Source/D2CMP/Src/CelCmp	_GetDC6Height@4	sourcemap	sourcemap CelCmp.cpp.map
 00601920	00601950	D2CMP::SRC::CelCmp::GetDC6OffsetX	Source/D2CMP/Src/CelCmp	?GetDC6OffsetX@CelCmp@SRC@D2CMP@@YGHPAUDC6Block@@@Z	sourcemap	sourcemap CelCmp.cpp.map
@@ -11444,7 +11444,7 @@ start	end	name	tu	symbol	method	detail
 00601cc0	00601cd3	UCELLIST::TSGrowableArray<>::OperatorIndex	Source/D2CMP/Src/stpl_CELLIST	?OperatorIndex@?$TSGrowableArray@V?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@@@QAEPAV?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@I@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
 00601ce0	00601cf0	Unreferenced_00601ce0	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00601ce0@@YIPAUCELLIST@@PAV?$TSLink@UCELLIST@@@@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
 00601cf0	00601cf3	UCELLIST::TSGrowableArray<>::Unreferenced_00601cf0	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00601cf0@?$TSGrowableArray@V?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@@@QAEPAV1@XZ	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
-00601d00	00601d0d	TSHashTable<>::ComputeSlot	Source/D2CMP/Src/stpl_CELLIST	?ComputeSlot@?$TSHashTable@UCELLIST@@VHASHKEY_NONE@@@@QAEII@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
+00601d00	00601d0d	TSHashTable<>::CalcSlot	Source/D2CMP/Src/stpl_CELLIST	?CalcSlot@?$TSHashTable@UCELLIST@@VHASHKEY_NONE@@@@QAEII@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
 00601d10	00601d16	Unreferenced_00601d10	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00601d10@@YAHXZ	sourcemap	sourcemap stpl_CELLIST.cpp.map
 00601d20	00601d2e	D2Common::Drlg::DrlgGrid::ResetGrid15	Source/D2Common/Drlg/DrlgGrid	?ResetGrid15@DrlgGrid@Drlg@D2Common@@YIXPAUD2DrlgGridStrc@@@Z	sourcemap	sourcemap DrlgGrid.cpp.map
 00601d30	00601d54	NextLink_Unreferenced2	Source/D2CMP/Src/stpl_CELLIST	?NextLink_Unreferenced2@@YIPAV?$TSLink@UCELLIST@@@@PAV1@HH@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
@@ -11804,9 +11804,9 @@ start	end	name	tu	symbol	method	detail
 0060e1a0	0060e1b0	Unreferenced_0060e1a0	Source/D2Common/Chat/stpl_StringEntryNode	?Unreferenced_0060e1a0@@YIPAUStringEntryNode@@PAV?$TSLink@UStringEntryNode@@@@@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map
 0060e1b0	0060e1be	TSLink<>::Constructor	Source/D2Common/Chat/Ignorelist	?Constructor@?$TSLink@UStringEntryNode@@@@QAEXXZ	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (the copy the link keeps, Source/D2Common/Chat/Ignorelist)
 0060e1c0	0060e1e4	TSLink<>::NextLink	Source/D2Common/Chat/stpl_MappingEntryNode	?NextLink@?$TSLink@UMappingEntryNode@@@@QAEPAV1@H@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
-0060e1f0	0060e1fd	TSHashTable<>::ComputeSlot	Source/D2Common/Chat/stpl_StringEntryNode	?ComputeSlot@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEII@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (bare name)
+0060e1f0	0060e1fd	TSHashTable<>::CalcSlot	Source/D2Common/Chat/stpl_StringEntryNode	?CalcSlot@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEII@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (bare name)
 0060e200	0060e20d	Storm::Source::SBig::TSBaseArrayUcAltConstructor8	Source/Storm/Source/SBig	?TSBaseArrayUcAltConstructor8@SBig@Source@Storm@@YIPAUBigBuffer@@PAU4@@Z	sourcemap	sourcemap SBig.cpp.map
-0060e210	0060e21d	TSHashTable<>::ComputeSlot	Source/D2Common/Chat/stpl_MappingEntryNode	?ComputeSlot@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEII@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
+0060e210	0060e21d	TSHashTable<>::CalcSlot	Source/D2Common/Chat/stpl_MappingEntryNode	?CalcSlot@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEII@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
 0060e220	0060e22d	Storm::Source::SBig::TSBaseArrayUcAltConstructor9	Source/Storm/Source/SBig	?TSBaseArrayUcAltConstructor9@SBig@Source@Storm@@YIPAUBigBuffer@@PAU4@@Z	sourcemap	sourcemap SBig.cpp.map
 0060e230	0060e234	D2Game::GAME::Server::QServerGetTaskQueuePointer8	Source/D2Game/Game/Server	?QServerGetTaskQueuePointer8@Server@GAME@D2Game@@YIPAXPAE@Z	sourcemap	sourcemap Server.cpp.map
 0060e240	0060e250	Unreferenced_0060e240	Source/D2Common/Chat/stpl_StringEntryNode	?Unreferenced_0060e240@@YIPAUStringEntryNode@@PAV?$TSLink@UStringEntryNode@@@@@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map
@@ -14806,8 +14806,8 @@ start	end	name	tu	symbol	method	detail
 006c9690	006c9701	D2Gdi::Renderer::Windowed::BlitSmackerFrame	Source/D2Gdi/Renderer/Windowed	?BlitSmackerFrame@Windowed@Renderer@D2Gdi@@YGXHPAUD2SmackerContextStrc@@H@Z	sourcemap	sourcemap Windowed.cpp.map
 006c9710	006c98ff	D2Gdi::Renderer::Windowed::DecodeSmacker	Source/D2Gdi/Renderer/Windowed	?DecodeSmacker@Windowed@Renderer@D2Gdi@@YIXPADPAUD2SmackerContextStrc@@H@Z	sourcemap	sourcemap Windowed.cpp.map
 006c9900	006c99f6	D2Gdi::Renderer::Windowed::PlayerSmacker	Source/D2Gdi/Renderer/Windowed	?PlayerSmacker@Windowed@Renderer@D2Gdi@@YIXPAUD2SmackerContextStrc@@@Z	sourcemap	sourcemap Windowed.cpp.map
-006c99f6	006c9a38	D2Hell::CRC32_Calculate	Source/D2Hell/D2HellRoot	?CRC32_Calculate@D2Hell@@YIIPAEH@Z	sourcemap	sourcemap D2HellRoot.cpp.map
-006c9a38	006c9a46	D2Hell::SSTR_StringLength	Source/D2Hell/D2HellRoot	?SSTR_StringLength@D2Hell@@YIHPAD@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+006c99f6	006c9a38	D2Hell::CRC32Calc	Source/D2Hell/D2HellRoot	?CRC32Calc@D2Hell@@YIIPAEH@Z	sourcemap	sourcemap D2HellRoot.cpp.map
+006c9a38	006c9a46	D2Hell::StringLength	Source/D2Hell/D2HellRoot	?StringLength@D2Hell@@YIHPAD@Z	sourcemap	sourcemap D2HellRoot.cpp.map
 006c9bf0	006c9bfb	_unwindfunclet$?DumpLog@ErrorManager@Src@Fog@@YIHPAUD2CrashReportStrc@@PAX@Z$0	Source/Fog/Src/ErrorManager	__unwindfunclet$?DumpLog@ErrorManager@Src@Fog@@YIHPAUD2CrashReportStrc@@PAX@Z$0	exact	identical code between 004095d0 and 006c9bfb
 006c9bfb	006c9c23	_ehhandler$?DumpLog@ErrorManager@Src@Fog@@YIHPAUD2CrashReportStrc@@PAX@Z	Source/Fog/Src/ErrorManager	__ehhandler$?DumpLog@ErrorManager@Src@Fog@@YIHPAUD2CrashReportStrc@@PAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
 006c9c30	006c9c3b	_unwindfunclet$?CrashFillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z$0	Source/Fog/Src/ErrorManager	__unwindfunclet$?CrashFillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z$0	exact	identical code between 006c9bfb and 006c9c3b
@@ -14998,7 +14998,7 @@ start	end	name	tu	symbol	method	detail
 006cae20	006cae31	D2Win::Src::D2WinFont::StaticInitDisplayedTooltip	Source/D2Win/Src/D2WinFont	?StaticInitDisplayedTooltip@D2WinFont@Src@D2Win@@YAXXZ	sourcemap	sourcemap D2WinFont.cpp.map
 006cae40	006cae4f	D2Win::Src::D2WinFont::StaticInitGwFontHeightDefault	Source/D2Win/Src/D2WinFont	?StaticInitGwFontHeightDefault@D2WinFont@Src@D2Win@@YAXXZ	sourcemap	sourcemap D2WinFont.cpp.map
 006cae50	006cae5f	D2Win::Src::D2WinFont::StaticInitGnFontTableCharWidthCache	Source/D2Win/Src/D2WinFont	?StaticInitGnFontTableCharWidthCache@D2WinFont@Src@D2Win@@YAXXZ	sourcemap	sourcemap D2WinFont.cpp.map
-006cae5f	006cae77	D2Hell::StaticInit_gFaultHandlerList	Source/D2Hell/D2HellRoot	?StaticInit_gFaultHandlerList@D2Hell@@YAXXZ	sourcemap	sourcemap D2HellRoot.cpp.map
+006cae5f	006cae77	D2Hell::StaticInitGFaultHandlerList	Source/D2Hell/D2HellRoot	?StaticInitGFaultHandlerList@D2Hell@@YAXXZ	sourcemap	sourcemap D2HellRoot.cpp.map
 006cae80	006cae97	Bnclient::Bnet::StaticInitBnetLogCriticalSection	Source/Bnclient/Bnet	?StaticInitBnetLogCriticalSection@Bnet@Bnclient@@YAXXZ	sourcemap	sourcemap Bnet.cpp.map
 006caea0	006caeb7	Bnclient::Cache::StaticInitCacheCriticalSection	Source/Bnclient/Cache	?StaticInitCacheCriticalSection@Cache@Bnclient@@YAXXZ	sourcemap	sourcemap Cache.cpp.map
 006caec0	006caecc	Bnclient::BnSend::StaticInitGpBNetNewsCache	Source/Bnclient/BnSend	?StaticInitGpBNetNewsCache@BnSend@Bnclient@@YAXXZ	sourcemap	sourcemap BnSend.cpp.map
@@ -15030,7 +15030,7 @@ start	end	name	tu	symbol	method	detail
 006cb380	006cb3d1	Storm::Source::SEVT::StaticFiniGSevtBreakCmdList	Source/Storm/Source/SEVT	?StaticFiniGSevtBreakCmdList@SEVT@Source@Storm@@YAXXZ	sourcemap	sourcemap SEVT.cpp.map
 006cb3e0	006cb3f5	`dynamic atexit destructor for 'gQServerGameState'`	Source/D2Client/ClientModeInGame	??__FgQServerGameState@@YAXXZ	sourcemap	sourcemap ClientModeInGame.cpp.map
 006cb400	006cb401	D2Client::UI::ShowItems::StaticFiniUnknown1	Source/D2Client/UI/ShowItems	?StaticFiniUnknown1@ShowItems@UI@D2Client@@YAXXZ	sourcemap	sourcemap ShowItems.cpp.map
-006cb401	006cb415	D2Hell::StaticFini_gFaultHandlerList	Source/D2Hell/D2HellRoot	?StaticFini_gFaultHandlerList@D2Hell@@YAXXZ	sourcemap	sourcemap D2HellRoot.cpp.map
+006cb401	006cb415	D2Hell::StaticFiniGFaultHandlerList	Source/D2Hell/D2HellRoot	?StaticFiniGFaultHandlerList@D2Hell@@YAXXZ	sourcemap	sourcemap D2HellRoot.cpp.map
 006cb420	006cb42c	Bnclient::Bnet::StaticFiniBnetLogCriticalSection	Source/Bnclient/Bnet	?StaticFiniBnetLogCriticalSection@Bnet@Bnclient@@YAXXZ	sourcemap	sourcemap Bnet.cpp.map
 006cb430	006cb43c	Bnclient::Bnet::StaticFiniGnBnetLogFileHandle	Source/Bnclient/Bnet	?StaticFiniGnBnetLogFileHandle@Bnet@Bnclient@@YAXXZ	sourcemap	sourcemap Bnet.cpp.map
 006cb440	006cb44c	Bnclient::Cache::StaticFiniCacheCriticalSection	Source/Bnclient/Cache	?StaticFiniCacheCriticalSection@Cache@Bnclient@@YAXXZ	sourcemap	sourcemap Cache.cpp.map

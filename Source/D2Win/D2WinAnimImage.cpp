@@ -102,7 +102,7 @@ BOOL __fastcall HitTest(::D2WinAnimImage * pAnimImage) {
     sGfxData.pDC6 = pDC6;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    DC6Block* pDC6Block = D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockFromGfxData(&sGfxData);
+    DC6Block* pDC6Block = D2CMP::SRC::CelCmp::CelCmpGetDC6BlockFromGfxData(&sGfxData);
     nPosX = pAnimImage->sControl.dwPosX;
     nPosY = pAnimImage->sControl.dwPosY;
     const int nDC6Width = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block);
@@ -231,7 +231,7 @@ BOOL __fastcall Draw(::D2WinAnimImage * pAnimImage) {
       sGfxData.pDC6 = pDC6;
       sGfxData.nDirection = 0;
       sGfxData.nFrameNumber = 0;
-      pFirstDC6Block = D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockFromGfxData(&sGfxData);
+      pFirstDC6Block = D2CMP::SRC::CelCmp::CelCmpGetDC6BlockFromGfxData(&sGfxData);
       nLine = D2CMP::SRC::CelCmp::GetDC6OffsetY(pFirstDC6Block);
       nPosY -= nLine;
       nLine = D2CMP::SRC::CelCmp::GetDC6OffsetX(pFirstDC6Block);

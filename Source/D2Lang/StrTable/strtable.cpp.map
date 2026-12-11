@@ -18,8 +18,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ARCHIVE_LoadMPQ",
-        "ARCHIVE_FreeMpqFile"
+        "ArchiveLoadMPQ",
+        "ArchiveFreeMpqFile"
       ],
       "usedTypes": [
         "int32_t"
@@ -38,7 +38,7 @@
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
         "FreeMpqFiles",
-        "ARCHIVE_FreeMpqFile"
+        "ArchiveFreeMpqFile"
       ],
       "dh": "8367817f"
     },
@@ -503,7 +503,7 @@
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
         "GetLanguageCode",
-        "D2FILE_AllocAndLoadD2File",
+        "D2FileAllocAndLoadD2File",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -740,7 +740,7 @@
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
         "LoadStringTableFile",
-        "D2FILE_AllocAndLoadD2File",
+        "D2FileAllocAndLoadD2File",
         "CalcCRC",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

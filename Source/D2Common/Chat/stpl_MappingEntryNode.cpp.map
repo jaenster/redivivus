@@ -55,7 +55,7 @@
       ]
     },
     {
-      "name": "ComputeSlot",
+      "name": "CalcSlot",
       "address": "0060e210",
       "lines": [
         {
@@ -65,7 +65,7 @@
       ],
       "namespace": "TSHashTable<MappingEntryNode, HASHKEY_STRI>",
       "calledFunctions": [
-        "ComputeSlot"
+        "CalcSlot"
       ],
       "usedTypes": [
         "TSHashTable<MappingEntryNode, HASHKEY_STRI>",

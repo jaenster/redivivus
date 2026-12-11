@@ -261,7 +261,7 @@
       "namespace": "D2Client::GAME::Record",
       "calledFunctions": [
         "SetCleanupFunc",
-        "RegisterExitFunction"
+        "RegisterExitFunc"
       ],
       "dh": "38d208f3"
     },

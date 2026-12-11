@@ -3,7 +3,7 @@
 // organisation), and the fault-handler list's static initialiser that precedes it.
 //
 // 1.14d Intel Mac (DiabloII_macho) 002b70ca..002b78f1. The binary's file-map puts this in
-// D2Hell/SRC/Archive.cpp's tail (the run after ARCHIVE_LoadMPQ); the Windows build compiles that
+// D2Hell/SRC/Archive.cpp's tail (the run after ArchiveLoadMPQ); the Windows build compiles that
 // file, so the Mac bodies sit in a file of their own.
 //
 // Mac-only: the guard is spelled `#if !defined(_WIN32) && D2_OS_MAC`.

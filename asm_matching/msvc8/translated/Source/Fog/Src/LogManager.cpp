@@ -677,10 +677,10 @@ void __stdcall LogCpuInfo() {
     char szModelName[256];
     switch (gSystemInfo.sWinSystemInfo.wProcessorLevel) {
       case 3:
-        LOGFILE_WriteStringToFile("Intel 386");
+        LogFileWriteStringToFile("Intel 386");
         break;
       case 4:
-        LOGFILE_WriteStringToFile("Intel 486");
+        LogFileWriteStringToFile("Intel 486");
         break;
       default:
         {
@@ -691,9 +691,9 @@ void __stdcall LogCpuInfo() {
           uint32_t nModel = nVersionInfo >> 4 & 0xf;
           uint32_t nBrandId = GetCpuBrandId() & 0xff;
           sDecodeCpuModelName(nModel, nBrandId, szModelName, nVendorIndex, nFamily, nType);
-          LOGFILE_WriteStringToFile("Vendor:  %s", gaCpuVendorNames[nVendorIndex]);
-          LOGFILE_WriteStringToFile("Version: %s (Type %X, Family %X, Model %X, Stepping %X, Brand %X)", szModelName, nType, nFamily, nModel, nVersionInfo & 0xf, nBrandId);
-          LOGFILE_WriteStringToFile("Speed: Approx. %d MHz", BenchmarkCpuSpeed());
+          LogFileWriteStringToFile("Vendor:  %s", gaCpuVendorNames[nVendorIndex]);
+          LogFileWriteStringToFile("Version: %s (Type %X, Family %X, Model %X, Stepping %X, Brand %X)", szModelName, nType, nFamily, nModel, nVersionInfo & 0xf, nBrandId);
+          LogFileWriteStringToFile("Speed: Approx. %d MHz", BenchmarkCpuSpeed());
           break;
         }
     }
@@ -1566,7 +1566,7 @@ void __stdcall StartLogWriterThread() {
     } while (nByteOffset < 20);
 }
 
-void LOGFILE_WriteStringToFile(char * Format, ...) {
+void LogFileWriteStringToFile(char * Format, ...) {
     va_list __va;
     va_start(__va, Format);
     if (!Format) {
@@ -1578,7 +1578,7 @@ void LOGFILE_WriteStringToFile(char * Format, ...) {
 }
 
 // 1.14d mac: 002f01c3
-void LOGMANAGER_TraceToModuleLog(char * szModule, char * szFormatString, ...) {
+void LogManagerTraceToModuleLog(char * szModule, char * szFormatString, ...) {
     va_list __va;
     va_start(__va, szFormatString);
     if (!szFormatString) {

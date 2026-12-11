@@ -49,7 +49,7 @@ void __stdcall DrawCelFrameFromGfxData(struct D2GfxDataStrc * pGfxData, int32_t 
 void __stdcall DrawCelFrameCentered(struct D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nDrawY, int32_t nClipLeft, int32_t nClipRight, BYTE * pDstBits, int32_t nDstHeight, int32_t nDstPitch, BYTE * pBlendTable, uint8_t byBlendColor);
 // D2CMP exports with C linkage: under /EHsc VC8 then knows they cannot throw, so the spinner
 // constructor (004bc340) gives its spilled DC6 pointer the EH this slot, as 1.14d does.
-extern "C" struct DC6Block * __stdcall CELCMP_GetDC6BlockFromGfxData(struct D2GfxDataStrc * pGfxData);
+extern "C" struct DC6Block * __stdcall CelCmpGetDC6BlockFromGfxData(struct D2GfxDataStrc * pGfxData);
 extern "C" int32_t __stdcall GetDC6Width(struct DC6Block * pDC6Block);
 extern "C" int32_t __stdcall GetDC6Height(struct DC6Block * pDC6Block);
 int32_t __stdcall GetDC6OffsetX(struct DC6Block * pDC6Block);

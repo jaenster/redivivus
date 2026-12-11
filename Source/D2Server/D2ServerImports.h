@@ -126,13 +126,13 @@ struct FogSystemInfo {
 } // namespace D2Server::Imports
 
 // The 1.00 form of D2Hell's Archive.cpp. The tree already carries D2Hell's archive code
-// in its 1.14d form (Source/D2Hell/D2HellRoot.cpp: D2FILE_GetFileSize, D2FILE_SeekFile,
-// D2FILE_ReadFile, D2FILE_AllocAndLoadD2File, ARCHIVE_LoadMPQ, FindMpqFromDiskOrCd,
-// FindMPQOnCd, ARCHIVE_FreeMpqFile), whose signatures changed after 1.00 (a pool
+// in its 1.14d form (Source/D2Hell/D2HellRoot.cpp: D2FileGetFileSize, D2FileSeekFile,
+// D2FileReadFile, D2FileAllocAndLoadD2File, ArchiveLoadMPQ, FindMpqFromDiskOrCd,
+// FindMPQOnCd, ArchiveFreeMpqFile), whose signatures changed after 1.00 (a pool
 // argument, a different loader). D2Server is not given a second copy: these are
 // declarations only, bound to the 1.14d functions in the linking step.
 namespace D2Hell::Src::Archive {
 struct D2ArchiveHandleStrc;
-D2ArchiveHandleStrc * __fastcall LoadMPQFile(char * szModuleName, char * szFileName, char * szLabel, int nPriority, void * pfShowMessage); // 1.00 D2Server: 1000bdfe (1.14d: D2Hell::ARCHIVE_LoadMPQ)
-void __fastcall UnloadMPQFile(D2ArchiveHandleStrc * pMPQHandle); // 1.00 D2Server: 1000bf9d (1.14d: D2Hell::ARCHIVE_FreeMpqFile)
+D2ArchiveHandleStrc * __fastcall LoadMPQFile(char * szModuleName, char * szFileName, char * szLabel, int nPriority, void * pfShowMessage); // 1.00 D2Server: 1000bdfe (1.14d: D2Hell::ArchiveLoadMPQ)
+void __fastcall UnloadMPQFile(D2ArchiveHandleStrc * pMPQHandle); // 1.00 D2Server: 1000bf9d (1.14d: D2Hell::ArchiveFreeMpqFile)
 }

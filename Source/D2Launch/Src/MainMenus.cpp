@@ -8651,7 +8651,7 @@ void __stdcall MCPHandleCharCreation() {
             if (nJoinResult != 0x14) {
               Fog::File::CONTAINER_InitializeBuffer(wszCharNameW, 2, 100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
               nJoinResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
-              Fog::Src::LogManager::LOGFILE_WriteStringToFile("Error from MCP trying to create \'%s\' (err=%d)", D2IniData_launcher->szNAME, nJoinResult);
+              Fog::Src::LogManager::LogFileWriteStringToFile("Error from MCP trying to create \'%s\' (err=%d)", D2IniData_launcher->szNAME, nJoinResult);
               D2MCPClient::McpConnect::FreeMCP();
               Fog::File::CONTAINER_InitializeBuffer(wszErrorMsg, 2, 0xff, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
               wszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x145e);

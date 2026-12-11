@@ -239,7 +239,7 @@ public:
     void GrowListArray();
     int32_t MonitorFullness(uint32_t nSlot);
     T* New(uint32_t dwHashVal, TKey* pKey, uint32_t nExtraBytes, uint32_t dwFlags);
-    uint32_t ComputeSlot(uint32_t dwHashVal);
+    uint32_t CalcSlot(uint32_t dwHashVal);
     void Clear_Unref_00604070();
     T* Next(T* pNode);
     T* DeleteNode(T* pNode);
@@ -724,7 +724,7 @@ template<> __attribute__((noinline)) inline void TSHashObject<SGAMEDATA, HASHKEY
 template<> void TSHashObject<StringEntryNode, HASHKEY_STRI>::Destructor();
 
 // TSHashTable<CELLIST, HASHKEY_NONE>
-template<> uint32_t TSHashTable<CELLIST, HASHKEY_NONE>::ComputeSlot(uint32_t dwHashVal);
+template<> uint32_t TSHashTable<CELLIST, HASHKEY_NONE>::CalcSlot(uint32_t dwHashVal);
 template<> __attribute__((noinline)) inline void TSHashTable<CELLIST, HASHKEY_NONE>::Unlink(::CELLIST * pNode);
 template<> void TSHashTable<CELLIST, HASHKEY_NONE>::Delete(::CELLIST * pNode);
 template<> void TSHashTable<CELLIST, HASHKEY_NONE>::InternalClear(int32_t bUnlinkOnly);
@@ -747,7 +747,7 @@ template<> __attribute__((noinline)) inline ::CELLIST * TSHashTable<CELLIST, HAS
 // TSHashTable<MappingEntryNode, HASHKEY_STRI>
 template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Clear_Unref_00604070();
 // Test a flag bit in nBucketMask field of the hash table (variant 2)
-template<> uint32_t TSHashTable<MappingEntryNode, HASHKEY_STRI>::ComputeSlot(uint32_t dwHashVal);
+template<> uint32_t TSHashTable<MappingEntryNode, HASHKEY_STRI>::CalcSlot(uint32_t dwHashVal);
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Next(::MappingEntryNode * pNode);
 template<> __attribute__((noinline)) inline void TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalClear(int32_t bUnlinkOnly);
 template<> void TSHashTable<MappingEntryNode, HASHKEY_STRI>::Clear();
@@ -792,7 +792,7 @@ template<> __attribute__((noinline)) inline ::SGAMEDATA * TSHashTable<SGAMEDATA,
 
 // TSHashTable<StringEntryNode, HASHKEY_STRI>
 // Test a flag bit in nBucketMask field of the hash table
-template<> uint32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::ComputeSlot(uint32_t dwHashVal);
+template<> uint32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::CalcSlot(uint32_t dwHashVal);
 template<> __attribute__((noinline)) inline void TSHashTable<StringEntryNode, HASHKEY_STRI>::Unlink(::StringEntryNode * pNode);
 template<> void TSHashTable<StringEntryNode, HASHKEY_STRI>::Delete(::StringEntryNode * pNode);
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Next(::StringEntryNode * pNode);

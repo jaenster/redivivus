@@ -4934,7 +4934,7 @@ int __fastcall RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
 
       pNetworkUnknown->pfnEnterChatAndJoinChannel(pD2IniConfig->szNAME, szRealmAndName, (char*)0x25, pD2IniConfig->szChannel, dwFlags);
     } else {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("[D2MULTI]  Could not restore MCP connection.");
+      Fog::Src::LogManager::LogFileWriteStringToFile("[D2MULTI]  Could not restore MCP connection.");
       pNetworkUnknown->pfnDisconnect();
     }
 

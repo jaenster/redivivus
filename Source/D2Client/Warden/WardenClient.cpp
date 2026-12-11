@@ -840,7 +840,7 @@ void WardenClient::LoadModule(uint8_t * pModuleHash, void * pData, uint32_t nSiz
 #endif
 
 // @sourcefile .\WARDEN\WardenClient.cpp
-void * WardenClient::AllocateMemory(uint32_t nSize) {
+void * WardenClient::AllocMemory(uint32_t nSize) {
     void* pMemory = Storm::Source::SMem::SMemAlloc(nSize, ".\\WARDEN\\WardenClient.cpp", 0x274, 0);
     return pMemory;
 }

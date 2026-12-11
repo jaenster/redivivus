@@ -27,7 +27,7 @@ DC6 * __fastcall ImageLoadDC6(char * szFilename, BOOL bUseDccExtension) {
     strcpy(szFullPath, szFilename);
     strcat(szFullPath, D2CMP::SRC::SpriteCache::ImageReturnImageExtension(bUseDccExtension));
     DC6* pOutDC6;
-    DC6* pRawArchiveData = (DC6*)D2Hell::D2FILE_AllocAndLoadD2File(nullptr, szFullPath, nullptr, ".\\Src\\D2WinArchive.cpp", 0x41);
+    DC6* pRawArchiveData = (DC6*)D2Hell::D2FileAllocAndLoadD2File(nullptr, szFullPath, nullptr, ".\\Src\\D2WinArchive.cpp", 0x41);
     D2CMP::SRC::CelCmp::FixupPointersAndPrepare(pRawArchiveData, &pOutDC6, ".\\Src\\D2WinArchive.cpp", 0x42, -1, nullptr);
     return pOutDC6;
 }
@@ -38,7 +38,7 @@ int * __fastcall LoadImageFromArchive(char * szText, uint32_t * pnSize, BOOL bUs
     strcpy(szFilePath, szText);
     strcat(szFilePath, D2CMP::SRC::SpriteCache::ImageReturnImageExtension(bUseDccExtension));
     DC6* pDC6Result;
-    DC6* pRawArchiveData = (DC6*)D2Hell::D2FILE_AllocAndLoadD2File(nullptr, szFilePath, pnSize, ".\\Src\\D2WinArchive.cpp", 0x52);
+    DC6* pRawArchiveData = (DC6*)D2Hell::D2FileAllocAndLoadD2File(nullptr, szFilePath, pnSize, ".\\Src\\D2WinArchive.cpp", 0x52);
     D2CMP::SRC::CelCmp::FixupPointersAndPrepare(pRawArchiveData, &pDC6Result, ".\\Src\\D2WinArchive.cpp", 0x53, -1, nullptr);
     return &pDC6Result->nVersion;
 }
@@ -80,13 +80,13 @@ int MessageBoxAInsertCinematicsDisc() {
 
 // 1.14d mac: 00042831
 BOOL __stdcall MPQLoadAllDataMpqFiles() {
-    D2WinArchive::MPQ_d2data = D2Hell::ARCHIVE_LoadMPQ("d2data.mpq", 0, nullptr, 1000);
-    MPQ_d2sfx = D2Hell::ARCHIVE_LoadMPQ("d2sfx.mpq", 0, nullptr, 1000);
-    MPQ_d2speech = D2Hell::ARCHIVE_LoadMPQ("d2speech.mpq", 0, nullptr, 1000);
-    MPQ_d2delta = D2Hell::ARCHIVE_LoadMPQ("d2delta.mpq", 0, nullptr, 1000);
-    MPQ_d2kfixup = D2Hell::ARCHIVE_LoadMPQ("d2kfixup.mpq", 0, nullptr, 1000);
-    D2WinArchive::MPQ_patch_d2 = D2Hell::ARCHIVE_LoadMPQ("patch_d2.mpq", 0, nullptr, 5000);
-    D2WinArchive::MPQ_d2exp = D2Hell::ARCHIVE_LoadMPQ("d2exp.mpq", 0, nullptr, 3000);
+    D2WinArchive::MPQ_d2data = D2Hell::ArchiveLoadMPQ("d2data.mpq", 0, nullptr, 1000);
+    MPQ_d2sfx = D2Hell::ArchiveLoadMPQ("d2sfx.mpq", 0, nullptr, 1000);
+    MPQ_d2speech = D2Hell::ArchiveLoadMPQ("d2speech.mpq", 0, nullptr, 1000);
+    MPQ_d2delta = D2Hell::ArchiveLoadMPQ("d2delta.mpq", 0, nullptr, 1000);
+    MPQ_d2kfixup = D2Hell::ArchiveLoadMPQ("d2kfixup.mpq", 0, nullptr, 1000);
+    D2WinArchive::MPQ_patch_d2 = D2Hell::ArchiveLoadMPQ("patch_d2.mpq", 0, nullptr, 5000);
+    D2WinArchive::MPQ_d2exp = D2Hell::ArchiveLoadMPQ("d2exp.mpq", 0, nullptr, 3000);
     BOOL bDirectMode = Fog::Source::SFile::GetUseDirectCommand();
     if (!bDirectMode) {
       if (D2WinArchive::MPQ_d2data && MPQ_d2sfx && MPQ_d2speech) {
@@ -137,12 +137,12 @@ BOOL __fastcall MPQLoadVideoMpqFiles(::fpRequiredUserAction nfpRequiredUserActio
       nfpRequiredUserAction = 0;
     }
     if (bExpansion) {
-      MPQ_d2Xvideo = D2Hell::ARCHIVE_LoadMPQ("d2Xvideo.mpq", nZero, nfpRequiredUserAction, 1000);
+      MPQ_d2Xvideo = D2Hell::ArchiveLoadMPQ("d2Xvideo.mpq", nZero, nfpRequiredUserAction, 1000);
       if (!MPQ_d2Xvideo) {
         return 0;
       }
     } else {
-      MPQ_d2video = D2Hell::ARCHIVE_LoadMPQ("d2video.mpq", nZero, nfpRequiredUserAction, 1000);
+      MPQ_d2video = D2Hell::ArchiveLoadMPQ("d2video.mpq", nZero, nfpRequiredUserAction, 1000);
       if (!MPQ_d2video) {
         return 0;
       }
@@ -153,65 +153,65 @@ BOOL __fastcall MPQLoadVideoMpqFiles(::fpRequiredUserAction nfpRequiredUserActio
 
 void __stdcall MPQUnloadAllMediaMpqFiles() {
     if (MPQ_d2music) {
-      D2Hell::ARCHIVE_FreeMpqFile(MPQ_d2music);
+      D2Hell::ArchiveFreeMpqFile(MPQ_d2music);
       MPQ_d2music = 0;
     }
     if (MPQ_d2char) {
-      D2Hell::ARCHIVE_FreeMpqFile(MPQ_d2char);
+      D2Hell::ArchiveFreeMpqFile(MPQ_d2char);
       MPQ_d2char = 0;
     }
     if (MPQ_d2video) {
-      D2Hell::ARCHIVE_FreeMpqFile(MPQ_d2video);
+      D2Hell::ArchiveFreeMpqFile(MPQ_d2video);
       MPQ_d2video = 0;
     }
     if (MPQ_d2Xmusic) {
-      D2Hell::ARCHIVE_FreeMpqFile(MPQ_d2Xmusic);
+      D2Hell::ArchiveFreeMpqFile(MPQ_d2Xmusic);
       MPQ_d2Xmusic = 0;
     }
     if (MPQ_d2Xtalk) {
-      D2Hell::ARCHIVE_FreeMpqFile(MPQ_d2Xtalk);
+      D2Hell::ArchiveFreeMpqFile(MPQ_d2Xtalk);
       MPQ_d2Xtalk = 0;
     }
     if (!MPQ_d2Xvideo) {
       return;
     }
 
-    D2Hell::ARCHIVE_FreeMpqFile(MPQ_d2Xvideo);
+    D2Hell::ArchiveFreeMpqFile(MPQ_d2Xvideo);
     MPQ_d2Xvideo = 0;
 }
 
 // 1.14d mac: 000429bf
 void __stdcall MPQUnloadAllDataMpqFiles() {
     if (D2WinArchive::MPQ_d2data) {
-      D2Hell::ARCHIVE_FreeMpqFile(D2WinArchive::MPQ_d2data);
+      D2Hell::ArchiveFreeMpqFile(D2WinArchive::MPQ_d2data);
       D2WinArchive::MPQ_d2data = 0;
     }
     if (MPQ_d2speech) {
-      D2Hell::ARCHIVE_FreeMpqFile(MPQ_d2speech);
+      D2Hell::ArchiveFreeMpqFile(MPQ_d2speech);
       MPQ_d2speech = 0;
     }
     if (MPQ_d2sfx) {
-      D2Hell::ARCHIVE_FreeMpqFile(MPQ_d2sfx);
+      D2Hell::ArchiveFreeMpqFile(MPQ_d2sfx);
       MPQ_d2sfx = 0;
     }
     if (MPQ_d2delta) {
-      D2Hell::ARCHIVE_FreeMpqFile(MPQ_d2delta);
+      D2Hell::ArchiveFreeMpqFile(MPQ_d2delta);
       MPQ_d2delta = 0;
     }
     if (MPQ_d2kfixup) {
-      D2Hell::ARCHIVE_FreeMpqFile(MPQ_d2kfixup);
+      D2Hell::ArchiveFreeMpqFile(MPQ_d2kfixup);
       MPQ_d2kfixup = 0;
     }
     if (D2WinArchive::MPQ_d2exp) {
-      D2Hell::ARCHIVE_FreeMpqFile(D2WinArchive::MPQ_d2exp);
+      D2Hell::ArchiveFreeMpqFile(D2WinArchive::MPQ_d2exp);
       D2WinArchive::MPQ_d2exp = 0;
     }
     if (MPQ_d2Xmusic) {
-      D2Hell::ARCHIVE_FreeMpqFile(MPQ_d2Xmusic);
+      D2Hell::ArchiveFreeMpqFile(MPQ_d2Xmusic);
       MPQ_d2Xmusic = 0;
     }
     if (D2WinArchive::MPQ_patch_d2) {
-      D2Hell::ARCHIVE_FreeMpqFile(D2WinArchive::MPQ_patch_d2);
+      D2Hell::ArchiveFreeMpqFile(D2WinArchive::MPQ_patch_d2);
       D2WinArchive::MPQ_patch_d2 = 0;
     }
 
@@ -227,17 +227,17 @@ BOOL __fastcall MPQLoadAllMediaMpqFiles(::fpRequiredUserAction fpInsertPlayCd, :
     MPQ_d2Xvideo = 0;
     BOOL bLoaded;
     if (!Fog::D2CheckExpansionGame() || D2IniData && !D2IniData->pTrueFunction()) {
-      MPQ_d2char = D2Hell::ARCHIVE_LoadMPQ("d2char.mpq", nZero, fpInsertPlayCd, 1000);
-      MPQ_d2music = D2Hell::ARCHIVE_LoadMPQ("d2music.mpq", nZero, fpInsertPlayCd, 1000);
+      MPQ_d2char = D2Hell::ArchiveLoadMPQ("d2char.mpq", nZero, fpInsertPlayCd, 1000);
+      MPQ_d2music = D2Hell::ArchiveLoadMPQ("d2music.mpq", nZero, fpInsertPlayCd, 1000);
       MPQ_d2Xmusic = 0;
       MPQ_d2Xtalk = 0;
       bLoaded = MPQ_d2char && MPQ_d2music;
     } else {
-      MPQ_d2char = D2Hell::ARCHIVE_LoadMPQ("d2char.mpq", 0, fpInsertPlayCd, 1000);
-      MPQ_d2music = D2Hell::ARCHIVE_LoadMPQ("d2music.mpq", 0, fpInsertPlayCd, 1000);
-      MPQ_d2Xmusic = D2Hell::ARCHIVE_LoadMPQ("d2Xmusic.mpq", nZero, fpInsertExpansionCd, 3000);
-      MPQ_d2Xtalk = D2Hell::ARCHIVE_LoadMPQ("d2Xtalk.mpq", nZero, fpInsertExpansionCd, 3000);
-      MPQ_d2Xvideo = D2Hell::ARCHIVE_LoadMPQ("d2Xvideo.mpq", nZero, fpInsertExpansionCd, 3000);
+      MPQ_d2char = D2Hell::ArchiveLoadMPQ("d2char.mpq", 0, fpInsertPlayCd, 1000);
+      MPQ_d2music = D2Hell::ArchiveLoadMPQ("d2music.mpq", 0, fpInsertPlayCd, 1000);
+      MPQ_d2Xmusic = D2Hell::ArchiveLoadMPQ("d2Xmusic.mpq", nZero, fpInsertExpansionCd, 3000);
+      MPQ_d2Xtalk = D2Hell::ArchiveLoadMPQ("d2Xtalk.mpq", nZero, fpInsertExpansionCd, 3000);
+      MPQ_d2Xvideo = D2Hell::ArchiveLoadMPQ("d2Xvideo.mpq", nZero, fpInsertExpansionCd, 3000);
       bLoaded = MPQ_d2char && MPQ_d2music && MPQ_d2Xmusic && MPQ_d2Xtalk && MPQ_d2Xvideo;
     }
 

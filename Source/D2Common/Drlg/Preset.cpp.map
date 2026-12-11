@@ -69,8 +69,8 @@
       "namespace": "D2Common::Drlg::Preset",
       "calledFunctions": [
         "ParsePresetsOfDrlgFile",
-        "D2FILE_AllocAndLoadD2File",
-        "SSTR_StringLength",
+        "D2FileAllocAndLoadD2File",
+        "StringLength",
         "MapTileType",
         "GetMonPresetRecord",
         "GetSuperUniquesTxtCount",

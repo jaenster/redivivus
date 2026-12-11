@@ -32,7 +32,7 @@ void RavePlayBinkFile(const char * szFile, int nMode, uint8_t * pDest, int nPitc
         BinkSetSoundSystem(BinkOpenSoundManager, 0);
         SFileOpenFileEx(nullptr, szFile, GetUseDirectCommand() ? 5 : 4, &hFile);
         if (hFile == nullptr) {
-            LOGFILE_WriteStringToFile("RavePlayBinkFile: *** Couldn't load Bink movie \"%s\".", szFile);
+            LogFileWriteStringToFile("RavePlayBinkFile: *** Couldn't load Bink movie \"%s\".", szFile);
         } else {
             FileRefFromHANDLE(hFile, nRefNum);
             uint32_t dwFlags = 0x800000;
@@ -47,9 +47,9 @@ void RavePlayBinkFile(const char * szFile, int nMode, uint8_t * pDest, int nPitc
             }
             shRaveBink = BinkOpen(nRefNum[0], dwFlags);
             if (shRaveBink == nullptr) {
-                LOGFILE_WriteStringToFile("RavePlayBinkFile: *** Bink can't load \"%s\".", szFile);
+                LogFileWriteStringToFile("RavePlayBinkFile: *** Bink can't load \"%s\".", szFile);
             } else {
-                LOGFILE_WriteStringToFile("RavePlayBinkFile: Playing Bink movie \"%s\".", szFile);
+                LogFileWriteStringToFile("RavePlayBinkFile: Playing Bink movie \"%s\".", szFile);
                 snRaveBinkX = (uint32_t)(gnRaveScreenWidth - shRaveBink->Width) >> 1;
                 if (snRaveBinkX & 3) {
                     snRaveBinkX = (snRaveBinkX | 3) + 1;

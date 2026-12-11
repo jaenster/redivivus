@@ -186,7 +186,7 @@ BOOL OGL_CreateWindow(void * hWindow, int nResolutionMode) {
     OGL_GammaBlack();
     OGL_MacCreateSurface(nResolutionMode);
     if (!OGL_OpenOpenGLWindow(nResolutionMode)) {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("OpenGLCreateSurface: *** sOpenOpenGLWindow failed.");
+      Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLCreateSurface: *** sOpenOpenGLWindow failed.");
       OGL_MacApplyGamma();
       return 0;
     }
@@ -338,7 +338,7 @@ void OGL_PlayCutScene(char * szFile, int nResolutionMode, D2OGLFrameCallbackFn p
     OGL_GammaBlack();
     BOOL BVar1 = OGL_MacStartCutscene(&__frame0.local_14, &__frame0.local_18, local_1c);
     if (!BVar1) {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("OpenGLPlayCutscene: *** OpenGLMacStartCutscene failed");
+      Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLPlayCutscene: *** OpenGLMacStartCutscene failed");
     } else {
       OGL_GammaIdentity();
       DAT_0055259c = 1;
@@ -487,7 +487,7 @@ BOOL OGL_ResizeWindow(void * hWindow, int nResolutionMode) {
     OGL_CloseOpenGLWindow();
     short int sVar1 = OGL_MacSwapContext(nResolutionMode, 0, 0);
     if (sVar1) {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("OpenGLSwapContext: *** OpenGLMacSwapContext failed. (%d)", (int)sVar1);
+      Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLSwapContext: *** OpenGLMacSwapContext failed. (%d)", (int)sVar1);
       OGL_MacApplyGamma();
       return 0;
     }

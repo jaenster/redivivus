@@ -125,7 +125,7 @@ static RECT gWindowRect = {0}; D2_STATIC_GUARD(gWindowRect, "D2Win::D2GFX::SetVi
     D2CMP::SRC::SpriteCache::Shutdown(1);
     BOOL bResult = D2gfx::D2GFX::ResizeWindow(nResolutionMode, 0);
     if (!bResult) {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("Failed to resize window... this is fatal!");
+      Fog::Src::LogManager::LogFileWriteStringToFile("Failed to resize window... this is fatal!");
       exit(-1);
     }
 

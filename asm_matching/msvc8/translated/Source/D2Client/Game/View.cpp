@@ -121,7 +121,7 @@ void __stdcall Init() {
 
 // 1.14d mac: 0007c521
 uint8_t * __stdcall AllocByteTable(uint32_t nDim, int32_t nSteps) {
-    uint8_t* pTable = (uint8_t*)D2Hell::D2MEM_VirtualAlloc(nDim * nDim * nSteps + 3);
+    uint8_t* pTable = (uint8_t*)D2Hell::D2MemVirtualAlloc(nDim * nDim * nSteps + 3);
     uint8_t* pWrite = pTable;
     for (uint32_t nX = 0; nX < nDim; nX++) {
       for (uint32_t nY = 0; nY < nDim; nY++) {
@@ -143,12 +143,12 @@ void __fastcall FreeByteTable(LPVOID pMemory) {
       return;
     }
 
-    D2Hell::D2MEM_VirtualFree(pMemory);
+    D2Hell::D2MemVirtualFree(pMemory);
 }
 
-// Allocates a (nDim × nDim × (nSteps+1)) pointer table via D2MEM_VirtualAlloc and fills it with pointers into gPaletteTransitionTable for each interpolated palette entry. Used to build lighting/palette blend lookup tables for the game view renderer. Returns the base pointer of the allocated table.
+// Allocates a (nDim × nDim × (nSteps+1)) pointer table via D2MemVirtualAlloc and fills it with pointers into gPaletteTransitionTable for each interpolated palette entry. Used to build lighting/palette blend lookup tables for the game view renderer. Returns the base pointer of the allocated table.
 uint8_t * * __stdcall AllocPalettePointerTable(uint32_t nDim, uint32_t nSteps) {
-    uint8_t** pTable = (uint8_t**)D2Hell::D2MEM_VirtualAlloc((nSteps + 1) * nDim * nDim * sizeof(uint8_t*));
+    uint8_t** pTable = (uint8_t**)D2Hell::D2MemVirtualAlloc((nSteps + 1) * nDim * nDim * sizeof(uint8_t*));
     uint8_t** pWrite = pTable;
     uint8_t nPaletteIdx;
     for (int nFrom = 0; nFrom < nDim; ++nFrom) {
@@ -173,11 +173,11 @@ void __fastcall FreePalettePointerTable(LPVOID pMemory) {
       return;
     }
 
-    D2Hell::D2MEM_VirtualFree(pMemory);
+    D2Hell::D2MemVirtualFree(pMemory);
 }
 
 uint8_t * * __stdcall AllocPalettePointerTable2(uint32_t nDim, int32_t nSteps) {
-    uint8_t** pTable = (uint8_t**)D2Hell::D2MEM_VirtualAlloc(nDim * nDim * nSteps * sizeof(uint8_t*));
+    uint8_t** pTable = (uint8_t**)D2Hell::D2MemVirtualAlloc(nDim * nDim * nSteps * sizeof(uint8_t*));
     uint8_t** pWrite = pTable;
     for (uint32_t nX = 0; nX < nDim; nX++) {
       for (uint32_t nY = 0; nY < nDim; nY++) {
@@ -199,7 +199,7 @@ void __fastcall FreePalettePointerTable2(LPVOID pMemory) {
       return;
     }
 
-    D2Hell::D2MEM_VirtualFree(pMemory);
+    D2Hell::D2MemVirtualFree(pMemory);
 }
 
 // 1.14d mac: 0007c2b1
@@ -247,7 +247,7 @@ void __stdcall FreeDC6Images() {
     gpCloudBackgroundDC6 = 0;
 }
 
-// Frees all five global palette lookup tables (gpViewPalPointerTable32x8, gpViewPalByteTable32x16, gpViewPalByteTable16x32, gpViewPalPointerTable32x32, gpViewPalByteTable32x40) via D2MEM_VirtualFree, NULLs them, resets gnSoundShakeVolume to 0, and calls FreeDC6Images. Halts with an internal error if any table is NULL while an earlier one is not.
+// Frees all five global palette lookup tables (gpViewPalPointerTable32x8, gpViewPalByteTable32x16, gpViewPalByteTable16x32, gpViewPalPointerTable32x32, gpViewPalByteTable32x40) via D2MemVirtualFree, NULLs them, resets gnSoundShakeVolume to 0, and calls FreeDC6Images. Halts with an internal error if any table is NULL while an earlier one is not.
 // 1.14d mac: 0007c5c3
 void __stdcall FreeLookupTables() {
     if (!gpViewPalPointerTable32x8) {
@@ -268,18 +268,18 @@ void __stdcall FreeLookupTables() {
         exit(-1);
       }
 
-      D2Hell::D2MEM_VirtualFree(gpViewPalPointerTable32x8);
+      D2Hell::D2MemVirtualFree(gpViewPalPointerTable32x8);
       if (gpViewPalByteTable32x16) {
-        D2Hell::D2MEM_VirtualFree(gpViewPalByteTable32x16);
+        D2Hell::D2MemVirtualFree(gpViewPalByteTable32x16);
       }
       if (gpViewPalByteTable16x32) {
-        D2Hell::D2MEM_VirtualFree(gpViewPalByteTable16x32);
+        D2Hell::D2MemVirtualFree(gpViewPalByteTable16x32);
       }
       if (gpViewPalPointerTable32x32) {
-        D2Hell::D2MEM_VirtualFree(gpViewPalPointerTable32x32);
+        D2Hell::D2MemVirtualFree(gpViewPalPointerTable32x32);
       }
       if (gpViewPalByteTable32x40) {
-        D2Hell::D2MEM_VirtualFree(gpViewPalByteTable32x40);
+        D2Hell::D2MemVirtualFree(gpViewPalByteTable32x40);
       }
 
       gpViewPalPointerTable32x8 = 0;

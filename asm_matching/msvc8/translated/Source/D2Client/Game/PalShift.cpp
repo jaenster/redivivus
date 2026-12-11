@@ -57,8 +57,8 @@ void __stdcall AllocPalShiftGreenBlood() {
     D2GamePalShiftGreenBloodStrc* pGreenBlood = D2_NEW_AT(D2GamePalShiftGreenBloodStrc, ".\\GAME\\PalShift.cpp", 0x52);
     PalShift_GreenBlood = pGreenBlood;
     memset(pGreenBlood, 0, sizeof(*pGreenBlood));
-    D2Hell::D2FILE_ReadFile(nullptr, pFileHandle, pGreenBlood, sizeof(*pGreenBlood));
-    D2Hell::D2FILE_CloseFile(nullptr, pFileHandle);
+    D2Hell::D2FileReadFile(nullptr, pFileHandle, pGreenBlood, sizeof(*pGreenBlood));
+    D2Hell::D2FileCloseFile(nullptr, pFileHandle);
 }
 
 // @sourcefile .\GAME\PalShift.cpp
@@ -79,8 +79,8 @@ void __stdcall InitPal() {
     gpPalShiftEntryListHead = 0;
     BOOL bFileExists = D2Hell::CheckIfFileExists(nullptr, "Data\\Global\\Monsters\\RandTransforms.dat", &pRandTransformFile, 1);
     if (bFileExists) {
-      D2Hell::D2FILE_ReadFile(nullptr, pRandTransformFile, PalShift_RandTransform, 0x1e00);
-      D2Hell::D2FILE_CloseFile(nullptr, pRandTransformFile);
+      D2Hell::D2FileReadFile(nullptr, pRandTransformFile, PalShift_RandTransform, 0x1e00);
+      D2Hell::D2FileCloseFile(nullptr, pRandTransformFile);
       gbPalShiftRandTransformLoaded = 1;
     }
 
@@ -92,8 +92,8 @@ void __stdcall InitPal() {
     D2GamePalShiftGreenBloodStrc* pGreenBlood = D2_NEW_AT(D2GamePalShiftGreenBloodStrc, ".\\GAME\\PalShift.cpp", 0x52);
     PalShift_GreenBlood = pGreenBlood;
     memset(pGreenBlood, 0, sizeof(*pGreenBlood));
-    D2Hell::D2FILE_ReadFile(nullptr, pGreenBloodFile, pGreenBlood, sizeof(*pGreenBlood));
-    D2Hell::D2FILE_CloseFile(nullptr, pGreenBloodFile);
+    D2Hell::D2FileReadFile(nullptr, pGreenBloodFile, pGreenBlood, sizeof(*pGreenBlood));
+    D2Hell::D2FileCloseFile(nullptr, pGreenBloodFile);
 }
 
 // @sourcefile .\GAME\PalShift.cpp
@@ -192,8 +192,8 @@ void __fastcall LoadMonsterPalShift(int32_t nMonsterId) {
     }
     pPalShiftEntry = D2_NEW_AT(D2PalShiftEntryStrc, ".\\GAME\\PalShift.cpp", 0xf4);
     memset(pPalShiftEntry, 0, sizeof(*pPalShiftEntry));
-    D2Hell::D2FILE_ReadFile(nullptr, pFileHandle, pPalShiftEntry->aPalShifts, 0x800);
-    D2Hell::D2FILE_CloseFile(nullptr, pFileHandle);
+    D2Hell::D2FileReadFile(nullptr, pFileHandle, pPalShiftEntry->aPalShifts, 0x800);
+    D2Hell::D2FileCloseFile(nullptr, pFileHandle);
     sApplyGreenBloodPalette(nMonsterId, (uint8_t*)pPalShiftEntry);
     pPalShiftEntry->nMonsterId = nMonsterId;
     pPalShiftEntry->pNext = gpPalShiftEntryListHead;

@@ -15,5 +15,5 @@
 
 // Functions
 namespace Game::Main {
-void * MISC_OperatorNewShim(uint32_t nSize);
+void * OperatorNewShim(uint32_t nSize);
 } // namespace Game::Main

@@ -302,7 +302,7 @@
       "namespace": "D2Common::DATATBLS::FieldTbls",
       "calledFunctions": [
         "LoadExpFieldFile",
-        "D2FILE_AllocAndLoadD2File",
+        "D2FileAllocAndLoadD2File",
         "InitFieldData",
         "__security_check_cookie"
       ],

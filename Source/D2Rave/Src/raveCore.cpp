@@ -108,11 +108,11 @@ inline bool sCloseRaveDrawSprocket() {
     if (ghRaveDSpContext == nullptr) {
         bClosed = true;
     } else if (OSStatus nError = DSpContext_SetState(ghRaveDSpContext, kDSpContextState_Inactive)) {
-        LOGFILE_WriteStringToFile("sCloseRaveDrawSprocket: *** DSpContext_SetState failed.");
+        LogFileWriteStringToFile("sCloseRaveDrawSprocket: *** DSpContext_SetState failed.");
         (void)nError;
         bClosed = false;
     } else if ((nError = DSpContext_Release(ghRaveDSpContext)) != 0) {
-        LOGFILE_WriteStringToFile("sCloseRaveDrawSprocket: *** DSpContext_Release failed. (%d)", nError);
+        LogFileWriteStringToFile("sCloseRaveDrawSprocket: *** DSpContext_Release failed. (%d)", nError);
         bClosed = false;
     } else {
         gnRaveDisplayDepth = 0;
@@ -120,9 +120,9 @@ inline bool sCloseRaveDrawSprocket() {
         bClosed = true;
     }
     if (bClosed) {
-        LOGFILE_WriteStringToFile("RaveCloseSurface: Closed RAVE context.");
+        LogFileWriteStringToFile("RaveCloseSurface: Closed RAVE context.");
     } else {
-        LOGFILE_WriteStringToFile("RaveCloseSurface: *** Closing DrawSprocket failed.");
+        LogFileWriteStringToFile("RaveCloseSurface: *** Closing DrawSprocket failed.");
     }
     return bClosed;
 }
@@ -179,7 +179,7 @@ int RaveSetOption(unsigned int nOption, intptr_t nValue) {
 // mac ppc classic/1.09d: 102b1e40 (1.00: 10077ad4)
 int RaveSetFullScreen(int bFullScreen) {
     if (bFullScreen == 0) {
-        LOGFILE_WriteStringToFile("RaveSetFullScreen: *** Attempted to set RAVE to windowed mode.");
+        LogFileWriteStringToFile("RaveSetFullScreen: *** Attempted to set RAVE to windowed mode.");
     }
     return bFullScreen != 0;
 }
@@ -304,14 +304,14 @@ int RaveChangeRes(int nUnused, int nMode) {
     (void)nUnused;
     RaveFrameBuffer buffer;
     sCloseRaveContext();
-    LOGFILE_WriteStringToFile("RaveChangeRes: Switching to %s.", nMode ? "800x600" : "640x480");
+    LogFileWriteStringToFile("RaveChangeRes: Switching to %s.", nMode ? "800x600" : "640x480");
     int nDepth = gnRaveRequestedDepth;
     sRaveDescribeDevice(&buffer);
     sRaveFillDisplay(&buffer, 0, 0, 0, 0);
     DSpContext_FadeGamma(nullptr, 0, nullptr);
     int16_t nError = (int16_t)iRaveSwapContext(nMode, nDepth);
     if (nError != 0) {
-        LOGFILE_WriteStringToFile("RaveSwapContext: *** iRaveSwapContext failed. (%d)", (int)nError);
+        LogFileWriteStringToFile("RaveSwapContext: *** iRaveSwapContext failed. (%d)", (int)nError);
     }
     sRaveDescribeDevice(&buffer);
     sRaveFillDisplay(&buffer, 0, 0, 0, 0);
@@ -457,7 +457,7 @@ void RaveUpdateScaleFactor(int nScaleFactor) {
 // mac ppc classic/1.09d: 102b2c80 (1.00: 100785f0)
 int RaveEndDraw() {
     if (gbRaveInDraw == 0) {
-        LOGFILE_WriteStringToFile("RaveEndDraw: *** Overlapping calls to EndDraw.");
+        LogFileWriteStringToFile("RaveEndDraw: *** Overlapping calls to EndDraw.");
     } else {
         gbRaveInDraw = 0;
         RaveCheckError(gpRaveDrawContext->renderEnd(gpRaveDrawContext, nullptr));
@@ -476,7 +476,7 @@ int RaveStartDraw() {
         RaveSetGlobalLight(0xff, 0xff, 0xff);
         gbRaveInDraw = 1;
     } else {
-        LOGFILE_WriteStringToFile("RaveStartDraw: *** Overlapping calls to StartDraw.");
+        LogFileWriteStringToFile("RaveStartDraw: *** Overlapping calls to StartDraw.");
     }
     return 1;
 }
@@ -526,13 +526,13 @@ int RaveCutsceneCreateWindow() {
         DSpContext_FadeGamma(nullptr, 0, nullptr);
         int16_t nError = (int16_t)iRaveSwapContext(0, 32);
         if (nError != 0) {
-            LOGFILE_WriteStringToFile("RaveSwapContext: *** iRaveSwapContext failed. (%d)", (int)nError);
+            LogFileWriteStringToFile("RaveSwapContext: *** iRaveSwapContext failed. (%d)", (int)nError);
         }
         sRaveDescribeDevice(&buffer);
         sRaveFillDisplay(&buffer, 0, 0, 0, 0);
         DSpContext_FadeGamma(nullptr, 100, nullptr);
         if (nError != 0) {
-            LOGFILE_WriteStringToFile("RaveCutsceneCreateWindow: *** RaveSwapContext failed.");
+            LogFileWriteStringToFile("RaveCutsceneCreateWindow: *** RaveSwapContext failed.");
         }
         sInitRaveContext(0);
     }
@@ -545,12 +545,12 @@ int iRaveSwapContext(int nMode, int nDepth) {
     DSpContextAttributes attributes = sgRaveDSpAttributesSwap;
     int nError = (int16_t)DSpContext_SetState(ghRaveDSpContext, kDSpContextState_Inactive);
     if (nError != 0) {
-        LOGFILE_WriteStringToFile("iRaveSwapContext: *** DSpContext_SetState failed.");
+        LogFileWriteStringToFile("iRaveSwapContext: *** DSpContext_SetState failed.");
         return nError;
     }
     nError = (int16_t)DSpContext_Release(ghRaveDSpContext);
     if (nError != 0) {
-        LOGFILE_WriteStringToFile("iRaveSwapContext: *** DSpContext_Release failed.");
+        LogFileWriteStringToFile("iRaveSwapContext: *** DSpContext_Release failed.");
         return nError;
     }
     ghRaveDSpContext = nullptr;
@@ -558,12 +558,12 @@ int iRaveSwapContext(int nMode, int nDepth) {
     nError = (int16_t)DSpFindContextEx(ghRaveDevice, mode.nWidth, mode.nHeight, mode.nRefresh, nDepth,
                                        &ghRaveDSpContext, &attributes);
     if (nError != 0) {
-        LOGFILE_WriteStringToFile("iRaveSwapContext: *** DSpFindContextEx failed.");
+        LogFileWriteStringToFile("iRaveSwapContext: *** DSpFindContextEx failed.");
         return nError;
     }
     nError = (int16_t)DSpContext_Reserve(ghRaveDSpContext, &attributes);
     if (nError != 0) {
-        LOGFILE_WriteStringToFile("iRaveSwapContext: *** DSpContext_Reserve failed.");
+        LogFileWriteStringToFile("iRaveSwapContext: *** DSpContext_Reserve failed.");
         return nError;
     }
     nError = (int16_t)DSpContext_SetState(ghRaveDSpContext, kDSpContextState_Active);
@@ -571,7 +571,7 @@ int iRaveSwapContext(int nMode, int nDepth) {
         gnRaveDisplayDepth = nDepth;
         nError = 0;
     } else {
-        LOGFILE_WriteStringToFile("iRaveSwapContext: *** DSpContext_SetState failed.");
+        LogFileWriteStringToFile("iRaveSwapContext: *** DSpContext_SetState failed.");
     }
     return nError;
 }
@@ -586,19 +586,19 @@ void RavePauseSurface(void * hWindow, int nMode, int bPause) {
     }
     if (bPause == 0) {
         if (!sInitRaveDrawSprocket(nMode)) {
-            LOGFILE_WriteStringToFile("RaveCreateSurface: *** Initializing DrawSprocket failed.");
+            LogFileWriteStringToFile("RaveCreateSurface: *** Initializing DrawSprocket failed.");
         } else if (!sInitRaveContext(nMode)) {
-            LOGFILE_WriteStringToFile("RaveCreateSurface: *** Initializing %dx%dx%d RAVE context failed.",
+            LogFileWriteStringToFile("RaveCreateSurface: *** Initializing %dx%dx%d RAVE context failed.",
                                       gnRaveScreenWidth, gnRaveScreenHeight, gnRaveRequestedDepth);
         } else {
-            LOGFILE_WriteStringToFile("RaveCreateSurface: Created RAVE context at %dx%dx%d.", gnRaveScreenWidth,
+            LogFileWriteStringToFile("RaveCreateSurface: Created RAVE context at %dx%dx%d.", gnRaveScreenWidth,
                                       gnRaveScreenHeight, gnRaveRequestedDepth);
         }
         gbRavePaused = 0;
         return;
     }
     if (!sCloseRaveContext()) {
-        LOGFILE_WriteStringToFile("RaveCloseSurface: *** Closing RAVE context failed.");
+        LogFileWriteStringToFile("RaveCloseSurface: *** Closing RAVE context failed.");
     } else {
         SetMouseInputVideoMode(1);
         sCloseRaveDrawSprocket();
@@ -619,7 +619,7 @@ void RaveClearCaches() {
 // mac ppc classic/1.09d: 102b3408 (1.00: 10078d78)
 int RaveCloseSurface() {
     if (!sCloseRaveContext()) {
-        LOGFILE_WriteStringToFile("RaveCloseSurface: *** Closing RAVE context failed.");
+        LogFileWriteStringToFile("RaveCloseSurface: *** Closing RAVE context failed.");
         return 0;
     }
     SetMouseInputVideoMode(1);
@@ -631,15 +631,15 @@ int RaveCloseSurface() {
 int RaveCreateSurface(void * hWindow, int nMode) {
     (void)hWindow;
     if (!sInitRaveDrawSprocket(nMode)) {
-        LOGFILE_WriteStringToFile("RaveCreateSurface: *** Initializing DrawSprocket failed.");
+        LogFileWriteStringToFile("RaveCreateSurface: *** Initializing DrawSprocket failed.");
         return 0;
     }
     if (!sInitRaveContext(nMode)) {
-        LOGFILE_WriteStringToFile("RaveCreateSurface: *** Initializing %dx%dx%d RAVE context failed.",
+        LogFileWriteStringToFile("RaveCreateSurface: *** Initializing %dx%dx%d RAVE context failed.",
                                   gnRaveScreenWidth, gnRaveScreenHeight, gnRaveRequestedDepth);
         return 0;
     }
-    LOGFILE_WriteStringToFile("RaveCreateSurface: Created RAVE context at %dx%dx%d.", gnRaveScreenWidth,
+    LogFileWriteStringToFile("RaveCreateSurface: Created RAVE context at %dx%dx%d.", gnRaveScreenWidth,
                               gnRaveScreenHeight, gnRaveRequestedDepth);
     return 1;
 }
@@ -648,7 +648,7 @@ int RaveCreateSurface(void * hWindow, int nMode) {
 // mac ppc classic/1.09d: 102b35ac (1.00: 10078f10)
 int RaveRelease() {
     if (!sCloseRaveContext()) {
-        LOGFILE_WriteStringToFile("RaveCloseSurface: *** Closing RAVE context failed.");
+        LogFileWriteStringToFile("RaveCloseSurface: *** Closing RAVE context failed.");
     } else {
         SetMouseInputVideoMode(1);
         sCloseRaveDrawSprocket();
@@ -670,7 +670,7 @@ void sRaveCloseAll() {
         return;
     }
     if (!sCloseRaveContext()) {
-        LOGFILE_WriteStringToFile("RaveCloseSurface: *** Closing RAVE context failed.");
+        LogFileWriteStringToFile("RaveCloseSurface: *** Closing RAVE context failed.");
     } else {
         SetMouseInputVideoMode(1);
         sCloseRaveDrawSprocket();
@@ -686,7 +686,7 @@ void sRaveCloseAll() {
 int RaveInit(D2GfxSettingsStrc * pSettings, void * pHelpers) {
     gpRaveSettings = pSettings;
     gpRaveHelpers = pHelpers;
-    LOGFILE_WriteStringToFile("RaveInit: Initializing for RAVE.");
+    LogFileWriteStringToFile("RaveInit: Initializing for RAVE.");
     sRaveBlocksInit();
     sRavePerspectiveAlloc();
     sRaveVertexAlloc();
@@ -752,12 +752,12 @@ int sInitRaveContext(int nMode) {
             break;
         }
         gnRaveRequestedEngineID = -1;
-        LOGFILE_WriteStringToFile("sInitRaveContext: *** Requested engine not found. Will try any available engine.");
+        LogFileWriteStringToFile("sInitRaveContext: *** Requested engine not found. Will try any available engine.");
     }
 
     gbRaveContextOpen = (Boolean)sRaveEngineReport(gpRaveEngine, 1);
     if (!gbRaveContextOpen) {
-        LOGFILE_WriteStringToFile("sInitRaveContext: *** No usable RAVE engine found.");
+        LogFileWriteStringToFile("sInitRaveContext: *** No usable RAVE engine found.");
         sCloseRaveContext();
         return 0;
     }
@@ -850,18 +850,18 @@ int sInitRaveDrawSprocket(int nMode) {
     OSStatus nError = (int16_t)DSpFindContextEx(ghRaveDevice, mode.nWidth, mode.nHeight, mode.nRefresh,
                                                 gnRaveRequestedDepth, &ghRaveDSpContext, &attributes);
     if (nError != 0) {
-        LOGFILE_WriteStringToFile("sInitRaveDrawSprocket: *** DSpFindContextEx (%s) failed. (%d)",
+        LogFileWriteStringToFile("sInitRaveDrawSprocket: *** DSpFindContextEx (%s) failed. (%d)",
                                   nMode ? "800x600" : "640x480", nError);
         return 0;
     }
     nError = (int16_t)DSpContext_Reserve(ghRaveDSpContext, &attributes);
     if (nError != 0) {
-        LOGFILE_WriteStringToFile("sInitRaveDrawSprocket: *** DSpContext_Reserve failed. (%d)", nError);
+        LogFileWriteStringToFile("sInitRaveDrawSprocket: *** DSpContext_Reserve failed. (%d)", nError);
         return 0;
     }
     nError = (int16_t)DSpContext_SetState(ghRaveDSpContext, kDSpContextState_Active);
     if (nError != 0 && nError != kRaveSetStateAccepted) {
-        LOGFILE_WriteStringToFile("sInitRaveDrawSprocket: *** DSpContext_SetState failed. (%d)", nError);
+        LogFileWriteStringToFile("sInitRaveDrawSprocket: *** DSpContext_SetState failed. (%d)", nError);
         return 0;
     }
     gnRaveDisplayDepth = gnRaveRequestedDepth;
@@ -886,33 +886,33 @@ int sRaveEngineReport(TQAEngine * pEngine, int bReport) {
     QAEngineGestalt(pEngine, kQAGestalt_VendorID, &nResponse);
     if (bReport) {
         if (nResponse < sizeof(sgszRaveVendorNames) / sizeof(sgszRaveVendorNames[0])) {
-            LOGFILE_WriteStringToFile(sgszRaveVendorNames[nResponse]);
+            LogFileWriteStringToFile(sgszRaveVendorNames[nResponse]);
         } else {
-            LOGFILE_WriteStringToFile("\tVendor: Unknown (%d)", nResponse);
+            LogFileWriteStringToFile("\tVendor: Unknown (%d)", nResponse);
         }
     }
     QAEngineGestalt(pEngine, kQAGestalt_EngineID, &nResponse);
     if (bReport) {
-        LOGFILE_WriteStringToFile("\tEngine ID: %d", nResponse);
+        LogFileWriteStringToFile("\tEngine ID: %d", nResponse);
     }
     QAEngineGestalt(pEngine, kQAGestalt_Revision, &nResponse);
     if (bReport) {
-        LOGFILE_WriteStringToFile("\tRevision: %d", nResponse);
+        LogFileWriteStringToFile("\tRevision: %d", nResponse);
     }
     QAEngineGestalt(pEngine, kQAGestalt_ASCIINameLength, &nResponse);
     char * szName = (char *)SMemAlloc(nResponse + 1, sgszRaveCoreFile, 547, 0);
     QAEngineGestalt(pEngine, kQAGestalt_ASCIIName, szName);
     if (bReport) {
-        LOGFILE_WriteStringToFile("\tName: %s", szName);
+        LogFileWriteStringToFile("\tName: %s", szName);
     }
     SMemFree(szName, sgszRaveCoreFile, 550, 0);
     QAEngineGestalt(pEngine, kQAGestalt_TextureMemory, &nResponse);
     if (bReport) {
-        LOGFILE_WriteStringToFile("\tTexture memory: %d", nResponse);
+        LogFileWriteStringToFile("\tTexture memory: %d", nResponse);
     }
     QAEngineGestalt(pEngine, kQAGestalt_FastTextureMemory, &nResponse);
     if (bReport) {
-        LOGFILE_WriteStringToFile("\tTexture memory (fast): %d", nResponse);
+        LogFileWriteStringToFile("\tTexture memory (fast): %d", nResponse);
     }
     if ((int32_t)nResponse < 0x400000) {
         return 0;
@@ -931,13 +931,13 @@ int sRaveEngineReport(TQAEngine * pEngine, int bReport) {
 // Windows slot 0 (Initialize; D2MOO's pfDetect): both weak libraries must have loaded.
 // mac ppc classic/1.09d: 102b43b4 (1.00: 1007a520)
 int RaveDetect() {
-    LOGFILE_WriteStringToFile("RaveDetect: Detecting RAVE configuration...");
+    LogFileWriteStringToFile("RaveDetect: Detecting RAVE configuration...");
     if (&DSpGetVersion == nullptr) {
-        LOGFILE_WriteStringToFile("RaveDetect: *** DrawSprocket library did not load.");
+        LogFileWriteStringToFile("RaveDetect: *** DrawSprocket library did not load.");
         return 0;
     }
     if (&QADeviceGetFirstEngine == nullptr) {
-        LOGFILE_WriteStringToFile("RaveDetect: *** RAVE library did not load.");
+        LogFileWriteStringToFile("RaveDetect: *** RAVE library did not load.");
         return 0;
     }
     return 1;
@@ -951,9 +951,9 @@ void RaveCheckError(TQAError nError) {
     }
     const char * szName = (uint32_t)nError < 9 ? sgszRaveErrorNames[nError] : "<<unknown>>";
     char szCrawl[2000];
-    LOGFILE_WriteStringToFile("RaveCheckError: *** RAVE returned a %s error. Stack crawl:", szName);
+    LogFileWriteStringToFile("RaveCheckError: *** RAVE returned a %s error. Stack crawl:", szName);
     StackCrawl(szCrawl, sizeof(szCrawl), "", "\n", 2, 0x28);
-    LOGFILE_WriteStringToFile(szCrawl);
+    LogFileWriteStringToFile(szCrawl);
     fp_fatal("RAVE Error: %s", szName);
 }
 

@@ -1450,7 +1450,7 @@
         "ImageLoadDC6Ex",
         "GetCursorIconIndex",
         "ImageGetFramesCount",
-        "CELCMP_GetDC6BlockFromGfxData",
+        "CelCmpGetDC6BlockFromGfxData",
         "GetDC6Width"
       ],
       "usedTypes": [

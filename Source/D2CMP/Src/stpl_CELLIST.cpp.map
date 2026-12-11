@@ -202,7 +202,7 @@
       "dh": "bf0ad071"
     },
     {
-      "name": "ComputeSlot",
+      "name": "CalcSlot",
       "address": "00601d00",
       "lines": [
         {
@@ -212,7 +212,7 @@
       ],
       "namespace": "TSHashTable<CELLIST, HASHKEY_NONE>",
       "calledFunctions": [
-        "ComputeSlot"
+        "CalcSlot"
       ],
       "usedTypes": [
         "TSHashTable<CELLIST, HASHKEY_NONE>",

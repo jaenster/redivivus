@@ -101,7 +101,7 @@ int D2GFX_SwitchModule(int eMode, int bFullScreen, int nStep) {
             RENDERER_CurrentRenderedFunctions = 0;
             MacRendererFunctions* pRenderer = g_apMacRenderers[eMode];
             if (pRenderer == 0) {
-                LOGFILE_WriteStringToFile((char*)"Unsupported video mode - %d", eMode);
+                LogFileWriteStringToFile((char*)"Unsupported video mode - %d", eMode);
                 szFormat = "D2GfxSwitchModule: *** sLoadGfxDLLFromType failed.";
             } else {
                 RENDERER_CurrentRenderedFunctions = pRenderer;
@@ -128,7 +128,7 @@ int D2GFX_SwitchModule(int eMode, int bFullScreen, int nStep) {
         fp_fatal("D2GfxSwitchModule was given an unknown step!");
         return 0;
     }
-    LOGFILE_WriteStringToFile((char*)szFormat);
+    LogFileWriteStringToFile((char*)szFormat);
     return 0;
 }
 

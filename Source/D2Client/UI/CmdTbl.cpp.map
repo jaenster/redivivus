@@ -476,7 +476,7 @@
         "AllocServerMemory",
         "sprintf",
         "GetMemoryPool",
-        "D2FILE_AllocAndLoadD2File",
+        "D2FileAllocAndLoadD2File",
         "FreeClientMemory"
       ],
       "usedTypes": [

@@ -159,7 +159,7 @@
         "GetScreenSize",
         "Shutdown",
         "ResizeWindow",
-        "LOGFILE_WriteStringToFile",
+        "LogFileWriteStringToFile",
         "exit",
         "SetPaletteIndex",
         "GfxInitCelDataCache"

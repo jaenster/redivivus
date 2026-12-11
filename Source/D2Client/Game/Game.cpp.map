@@ -3196,8 +3196,8 @@
       "calledFunctions": [
         "CheckColorTxtOverride",
         "CheckIfFileExists",
-        "D2FILE_ReadFile",
-        "D2FILE_CloseFile"
+        "D2FileReadFile",
+        "D2FileCloseFile"
       ],
       "usedTypes": [
         "D2MPQFileStrc"
@@ -3594,7 +3594,7 @@
         "LoadingsScreen",
         "UILoadGame",
         "SendSaveFile",
-        "RegisterExitFunction",
+        "RegisterExitFunc",
         "InitPal",
         "PaletteInitItemPalettes",
         "AdjustMemoryBudget",

@@ -235,7 +235,7 @@ void __stdcall D2MemVirtualFreeThunk(LPVOID pMemory) {
       return;
     }
 
-    D2Hell::D2MEM_VirtualFree(pMemory);
+    D2Hell::D2MemVirtualFree(pMemory);
 }
 
 // 1.14d mac: 00131ff7
@@ -799,7 +799,7 @@ LPPALETTEENTRY __stdcall BuildAllPaletteTables(tagPALETTEENTRY * pPaletteEntry) 
       exit(-1);
     }
 
-    LPPALETTEENTRY pPaletteData = (LPPALETTEENTRY)D2Hell::D2MEM_VirtualAlloc(0x6c327);
+    LPPALETTEENTRY pPaletteData = (LPPALETTEENTRY)D2Hell::D2MemVirtualAlloc(0x6c327);
     memcpy(pPaletteData, pPaletteEntry, 256 * sizeof(tagPALETTEENTRY));
     DRAW_ConvertPaletteRGBtoHSLLocal(&pPaletteData->peRed, ahslColors);
     BuildAlphaBlendTables(pPaletteData);

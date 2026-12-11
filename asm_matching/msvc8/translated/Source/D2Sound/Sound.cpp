@@ -159,7 +159,7 @@ void __stdcall InitDirectSound() {
     int hResultCall = DirectSoundCreate(0, &gpDirectSound, 0);
     if (hResultCall < 0) {
       szErrorMsg = GetDirectSoundErrorString(hResultCall);
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("DirectSound error: %s returned on DirectSoundCreate", szErrorMsg);
+      Fog::Src::LogManager::LogFileWriteStringToFile("DirectSound error: %s returned on DirectSoundCreate", szErrorMsg);
       ShutdownDirectSound();
       return;
     }
@@ -168,7 +168,7 @@ void __stdcall InitDirectSound() {
     HRESULT hResultDSCall = gpDirectSound->SetCooperativeLevel(hWnd, 2);
     if (hResultDSCall < 0) {
       szErrorMsg = GetDirectSoundErrorString(hResultDSCall);
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("DirectSound error: %s returned on SetCooperativeLevel", szErrorMsg);
+      Fog::Src::LogManager::LogFileWriteStringToFile("DirectSound error: %s returned on SetCooperativeLevel", szErrorMsg);
       ShutdownDirectSound();
       return;
     }
@@ -182,7 +182,7 @@ void __stdcall InitDirectSound() {
     hResultDSCall = gpDirectSound->CreateSoundBuffer(&tPrimaryBufferDesc, (void**)&gpDSoundPrimaryBuffer, nullptr);
     if (hResultDSCall < 0) {
       szErrorMsg = GetDirectSoundErrorString(hResultDSCall);
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("........DirectSound progress: %s returned on failed CreateSoundBuffer", szErrorMsg);
+      Fog::Src::LogManager::LogFileWriteStringToFile("........DirectSound progress: %s returned on failed CreateSoundBuffer", szErrorMsg);
       ShutdownDirectSound();
       return;
     }
@@ -191,7 +191,7 @@ void __stdcall InitDirectSound() {
     hResultDSCall = gpDirectSound->GetCaps(&gDSoundCapsBuffer);
     if (hResultDSCall < 0) {
       szErrorMsg = GetDirectSoundErrorString(hResultDSCall);
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("........DirectSound progress: %s returned on failed GetCaps", szErrorMsg);
+      Fog::Src::LogManager::LogFileWriteStringToFile("........DirectSound progress: %s returned on failed GetCaps", szErrorMsg);
       ShutdownDirectSound();
       return;
     }
@@ -207,7 +207,7 @@ void __stdcall InitDirectSound() {
     hResultDSCall = gpDSoundPrimaryBuffer->SetFormat(&tPrimaryFormat);
     if (hResultDSCall < 0) {
       szErrorMsg = GetDirectSoundErrorString(hResultDSCall);
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("........DirectSound progress: %s returned on failed SetFormat", szErrorMsg);
+      Fog::Src::LogManager::LogFileWriteStringToFile("........DirectSound progress: %s returned on failed SetFormat", szErrorMsg);
       gpDSoundPrimaryBuffer->Release();
       ShutdownDirectSound();
       return;
@@ -264,7 +264,7 @@ void __stdcall InitDirectSound() {
     int hResultCall = DirectSoundCreate(0, &gpDirectSound, 0);
     if (hResultCall < 0) {
       szErrorMsg = GetDirectSoundErrorString(hResultCall);
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("DirectSound error: %s returned on DirectSoundCreate", szErrorMsg);
+      Fog::Src::LogManager::LogFileWriteStringToFile("DirectSound error: %s returned on DirectSoundCreate", szErrorMsg);
       ShutdownDirectSound();
       return;
     }
@@ -272,7 +272,7 @@ void __stdcall InitDirectSound() {
     HRESULT hResultDSCall = gpDirectSound->SetCooperativeLevel(D2gfx::D2GFX::GetHwnd(), 2);
     if (hResultDSCall < 0) {
       szErrorMsg = GetDirectSoundErrorString(hResultDSCall);
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("DirectSound error: %s returned on SetCooperativeLevel", szErrorMsg);
+      Fog::Src::LogManager::LogFileWriteStringToFile("DirectSound error: %s returned on SetCooperativeLevel", szErrorMsg);
       ShutdownDirectSound();
       return;
     }
@@ -290,7 +290,7 @@ void __stdcall InitDirectSound() {
     hResultDSCall = gpDirectSound->CreateSoundBuffer(&tPrimaryBufferDesc, (void**)&gpDSoundPrimaryBuffer, nullptr);
     if (hResultDSCall < 0) {
       szErrorMsg = GetDirectSoundErrorString(hResultDSCall);
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("........DirectSound progress: %s returned on failed CreateSoundBuffer", szErrorMsg);
+      Fog::Src::LogManager::LogFileWriteStringToFile("........DirectSound progress: %s returned on failed CreateSoundBuffer", szErrorMsg);
       D2TraceFmt("SOUND: primary CreateSoundBuffer failed hr=%08X (%s)", (unsigned)hResultDSCall, szErrorMsg);
       ShutdownDirectSound();
       return;
@@ -300,12 +300,12 @@ void __stdcall InitDirectSound() {
     hResultDSCall = gpDirectSound->GetCaps(&gDSoundCapsBuffer);
     if (hResultDSCall < 0) {
       szErrorMsg = GetDirectSoundErrorString(hResultDSCall);
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("........DirectSound progress: %s returned on failed GetCaps", szErrorMsg);
+      Fog::Src::LogManager::LogFileWriteStringToFile("........DirectSound progress: %s returned on failed GetCaps", szErrorMsg);
       ShutdownDirectSound();
       return;
     }
     if (gbDSoundPrimaryBufferMode && gDSoundCapsBuffer.dwMaxHw3DAllBuffers < 0x10) {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("........DirectSound progress: %d buffers available is less than min needed %d buffers for 3d sound", gDSoundCapsBuffer.dwMaxHw3DAllBuffers, 0x10);
+      Fog::Src::LogManager::LogFileWriteStringToFile("........DirectSound progress: %d buffers available is less than min needed %d buffers for 3d sound", gDSoundCapsBuffer.dwMaxHw3DAllBuffers, 0x10);
       ShutdownDirectSound();
       return;
     }
@@ -321,7 +321,7 @@ void __stdcall InitDirectSound() {
     hResultDSCall = gpDSoundPrimaryBuffer->SetFormat(&tPrimaryFormat);
     if (hResultDSCall < 0) {
       szErrorMsg = GetDirectSoundErrorString(hResultDSCall);
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("........DirectSound progress: %s returned on failed SetFormat", szErrorMsg);
+      Fog::Src::LogManager::LogFileWriteStringToFile("........DirectSound progress: %s returned on failed SetFormat", szErrorMsg);
       gpDSoundPrimaryBuffer->Release();
       ShutdownDirectSound();
       return;
@@ -363,7 +363,7 @@ void __stdcall InitDirectSound() {
         }
       }
       if (!gnSoundQualityMode) {
-        Fog::Src::LogManager::LOGFILE_WriteStringToFile("........DirectSound progress: Unsupported EAX or EAX emulation");
+        Fog::Src::LogManager::LogFileWriteStringToFile("........DirectSound progress: Unsupported EAX or EAX emulation");
         ShutdownDirectSound();
         return;
       }
@@ -395,7 +395,7 @@ void __fastcall Init(uint32_t dwLanguageCode, BOOL bSoundInBackground) {
         gbSound3DEnabled = 0;
         InitDirectSound();
         if (!gnDirectSoundInitialized) {
-          Fog::Src::LogManager::LOGFILE_WriteStringToFile("\tCouldn\'t initialize DirectSound");
+          Fog::Src::LogManager::LogFileWriteStringToFile("\tCouldn\'t initialize DirectSound");
         }
       }
     }
@@ -471,7 +471,7 @@ void __fastcall Init(uint32_t dwLanguageCode, BOOL bSoundInBackground) {
       return;
     }
 
-    Fog::Src::LogManager::LOGFILE_WriteStringToFile("\tCouldn\'t initialize DirectSound");
+    Fog::Src::LogManager::LogFileWriteStringToFile("\tCouldn\'t initialize DirectSound");
     D2TraceFmt("SOUND: couldn't initialize DirectSound, the game runs silent");
 }
 #endif

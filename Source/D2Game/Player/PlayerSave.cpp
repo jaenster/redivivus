@@ -806,7 +806,7 @@ uint32_t __fastcall CalcChecksum(D2SaveFileHeaderStrc * pSaveHeader, int32_t nSi
       pSaveHeader->nInitSeed = 0;
     }
 
-    uint32_t dwCrc = D2Hell::CRC32_Calculate((uint8_t*)pSaveHeader, nSize);
+    uint32_t dwCrc = D2Hell::CRC32Calc((uint8_t*)pSaveHeader, nSize);
     if (nFieldCount > 0x5b) {
       pSaveHeader->nTime32 = savedCltHitSubs;
       pSaveHeader->dwChecksum = savedFuncIds;
@@ -963,7 +963,7 @@ static void __fastcall SaveToFile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int n
           return;
         }
 
-        Fog::Src::LogManager::LOGFILE_WriteStringToFile("Unable to open player save file %s", szFilePath);
+        Fog::Src::LogManager::LogFileWriteStringToFile("Unable to open player save file %s", szFilePath);
       }
     }
 }
@@ -1977,7 +1977,7 @@ static int32_t __stdcall sOldSaveGameLoadingPart8(D2UnitStrc * pUnit, uint8_t * 
       *pnBytesConsumed = 8;
     } else {
       if (nBytesRemaining < 1) {
-        Fog::Src::LogManager::LOGFILE_WriteStringToFile("Premature end of save data.");
+        Fog::Src::LogManager::LogFileWriteStringToFile("Premature end of save data.");
         return 0xe;
       }
 
@@ -1987,7 +1987,7 @@ static int32_t __stdcall sOldSaveGameLoadingPart8(D2UnitStrc * pUnit, uint8_t * 
         uint8_t* pStart = pdwReadPos;
         *pnBytesConsumed = 0;
         if (nBytesRemaining < sizeof(D2OldMercSaveStrc)) {
-          Fog::Src::LogManager::LOGFILE_WriteStringToFile("Premature end of save data.");
+          Fog::Src::LogManager::LogFileWriteStringToFile("Premature end of save data.");
           return 0xe;
         }
 
@@ -1996,7 +1996,7 @@ static int32_t __stdcall sOldSaveGameLoadingPart8(D2UnitStrc * pUnit, uint8_t * 
         const uint32_t bDead = pMercSave->dwFlags & 0x10000;
         D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, pMercSave->wHirelingId, 1);
         if (!pHirelingTxt) {
-          Fog::Src::LogManager::LOGFILE_WriteStringToFile("Unable to load merc.");
+          Fog::Src::LogManager::LogFileWriteStringToFile("Unable to load merc.");
           return 0xe;
         }
 

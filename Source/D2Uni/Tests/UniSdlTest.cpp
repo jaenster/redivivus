@@ -38,7 +38,7 @@ int __stdcall GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bCheckOnly, int3
     if (!pGfxData || !pGfxData->pDC6) {
         return 0;
     }
-    pGfxData->pDC6Block = D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockFromGfxData(pGfxData);
+    pGfxData->pDC6Block = D2CMP::SRC::CelCmp::CelCmpGetDC6BlockFromGfxData(pGfxData);
     return 1;
 }
 BOOL __stdcall AllocEntry(D2TileLibraryEntryStrc * pTile, uint32_t dwFlags, uint32_t dwReserved) {
@@ -50,7 +50,7 @@ BOOL __stdcall AllocEntry(D2TileLibraryEntryStrc * pTile, uint32_t dwFlags, uint
 } // namespace D2CMP::SRC::SpriteCache
 
 namespace D2Hell {
-int32_t D2MEM_FindLowestSetBit(uint32_t dwMask) {
+int32_t D2MemFindLowestSetBit(uint32_t dwMask) {
     return dwMask ? __builtin_ctz(dwMask) : -1;
 }
 } // namespace D2Hell

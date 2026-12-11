@@ -519,7 +519,7 @@
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
         "DirectDrawErrorHandler",
-        "LOGFILE_WriteStringToFile"
+        "LogFileWriteStringToFile"
       ],
       "usedTypes": [
         "int32_t"
@@ -551,7 +551,7 @@
         "RendererSetHorizontalBounds",
         "DirectDrawErrorHandler",
         "memset",
-        "LOGFILE_WriteStringToFile",
+        "LogFileWriteStringToFile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -586,7 +586,7 @@
         "exit",
         "memset",
         "DirectDrawErrorHandler",
-        "LOGFILE_WriteStringToFile"
+        "LogFileWriteStringToFile"
       ],
       "usedTypes": [
         "DDSURFACEDESC",

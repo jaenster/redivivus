@@ -181,7 +181,7 @@ static SOCKET __stdcall sQSNTAccept(D2QServerStrc * pQServer, sockaddr * pSockAd
       ++pQServer->aWorkerTelemetry[nWorkerIndex].nAcceptPolicyRejects;
       LeaveCriticalSection(pCsTelemetry);
       const char* szReason = nRejectReason == 1 ? "user on hack list" : (nRejectReason == 2 ? "user logged on twice" : "user spamming with reconnects");
-      LogManager::LOGMANAGER_TraceToModuleLog("HACK", "[sQSNTAccept]               *** Deleted socket %d (%s) - %s ***", hSocket, inet_ntoa(*pClientIp), szReason);
+      LogManager::LogManagerTraceToModuleLog("HACK", "[sQSNTAccept]               *** Deleted socket %d (%s) - %s ***", hSocket, inet_ntoa(*pClientIp), szReason);
       Safesock::CloseSocket(hSocket);
       return INVALID_SOCKET;
     }
@@ -576,7 +576,7 @@ SOCKET __fastcall QSNTInit(D2QServerStrc * pQServer, uint32_t nPort) {
     SOCKET hListenSocket = socket(2, 1, 0);
     if (hListenSocket == -1) {
       nResult = WSAGetLastError();
-      LogManager::LOGFILE_WriteStringToFile("[SERVER]  QSNTInit failed on socket() - err=%d", nResult);
+      LogManager::LogFileWriteStringToFile("[SERVER]  QSNTInit failed on socket() - err=%d", nResult);
       return 0;
     }
 
@@ -594,12 +594,12 @@ SOCKET __fastcall QSNTInit(D2QServerStrc * pQServer, uint32_t nPort) {
     u_short uPortNetOrder = ntohs((u_short)nPortLocal);
     /* int namelen for bind */ /* sockaddr * addr for bind */ /* SOCKET s for bind */ *(u_short*)bindAddr.sa_data = uPortNetOrder;
     if (_Wrappers::bind(hListenSocket, &bindAddr, 0x10) == -1) {
-      LogManager::LOGFILE_WriteStringToFile("[SERVER]  QSNTInit failed on bind() - err=%d", WSAGetLastError());
+      LogManager::LogFileWriteStringToFile("[SERVER]  QSNTInit failed on bind() - err=%d", WSAGetLastError());
       Safesock::CloseSocket(hListenSocket);
       return 0;
     }
     if (_Wrappers::listen(hListenSocket, 0xfa) == -1) {
-      LogManager::LOGFILE_WriteStringToFile("[SERVER]  QSNTInit failed on listen() - err=%d", WSAGetLastError());
+      LogManager::LogFileWriteStringToFile("[SERVER]  QSNTInit failed on listen() - err=%d", WSAGetLastError());
       Safesock::CloseSocket(hListenSocket);
       return 0;
     }

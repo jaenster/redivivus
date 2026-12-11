@@ -40,7 +40,7 @@ BOOL __stdcall LoadLNG() {
       /* DWORD dwFlags for LoadLibraryExA */ /* HANDLE hFile for LoadLibraryExA */ /* LPCSTR lpLibFileName for LoadLibraryExA */ if (!ghLngLibrary) {
         ghLngLibrary = LoadLibraryExA("D2.LNG", (HANDLE)0x0, 2);
         if (!ghLngLibrary) {
-          D2Hell::FAULT_ShowErrorMessageBox("Unable to start LNG manager.");
+          D2Hell::FaultShowErrorMessageBox("Unable to start LNG manager.");
           return 0;
         }
       }
@@ -48,7 +48,7 @@ BOOL __stdcall LoadLNG() {
 
     /* LPCSTR lpTableName for LoadAcceleratorsA */ /* HINSTANCE hInstance for LoadAcceleratorsA */ GAME::Game::ghAccelTable = LoadAcceleratorsA(ghLngLibrary, MAKEINTRESOURCEA(0x64));
     Storm::Source::SErr::SErrRegisterMessageSource(0xfff, ghLngLibrary, 0);
-    D2Hell::FAULT_RegisterErrorHandler(FormatErrorMessageWithFallback);
+    D2Hell::FaultRegisterErrorHandler(FormatErrorMessageWithFallback);
     return 1;
 }
 

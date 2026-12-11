@@ -1788,7 +1788,7 @@ void __stdcall DrawQuestLogButton() {
     sGfxData.nFrameNumber = 0;
     nDrawPos = sGetDrawPosition(nDrawPos);
     DC6Block* pDC6Block;
-    pDC6Block = D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockFromGfxData(&sGfxData);
+    pDC6Block = D2CMP::SRC::CelCmp::CelCmpGetDC6BlockFromGfxData(&sGfxData);
     int32_t nImageWidth;
     nImageWidth = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block);
     uint16_t* pText;

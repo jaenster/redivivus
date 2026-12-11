@@ -4,7 +4,7 @@
   "file": "Source/D2Net/Src/D2Net.cpp",
   "functions": [
     {
-      "name": "NET_GetLocalIPAddressString",
+      "name": "GetLocalIPAddressString",
       "address": "0052afe0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Net::SRC::D2Net",
       "calledFunctions": [
-        "NET_GetLocalIPAddressString",
+        "GetLocalIPAddressString",
         "SStrCopy",
         "__security_check_cookie"
       ],
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_ExtractPacketSize",
+      "name": "ExtractPacketSize",
       "address": "0052b820",
       "lines": [
         {
@@ -40,7 +40,7 @@
       ],
       "namespace": "D2Net::SRC::D2Net",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_ExtractPacketSize",
+        "ExtractPacketSize",
         "GetTickCount",
         "memcpy",
         "FreeClientMemory"
@@ -71,7 +71,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_FreeAllClientD2Packets",
+      "name": "FreeAllClientD2Packets",
       "address": "0052b8b0",
       "lines": [
         {
@@ -81,7 +81,7 @@
       ],
       "namespace": "D2Net::SRC::D2Net",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_FreeAllClientD2Packets",
+        "FreeAllClientD2Packets",
         "FreeClientMemory"
       ],
       "usedTypes": [

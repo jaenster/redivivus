@@ -95,7 +95,7 @@
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
         "AllocByteTable",
-        "D2MEM_VirtualAlloc"
+        "D2MemVirtualAlloc"
       ],
       "usedTypes": [
         "int32_t",
@@ -126,7 +126,7 @@
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
         "FreeByteTable",
-        "D2MEM_VirtualFree"
+        "D2MemVirtualFree"
       ],
       "dh": "f3ba134d",
       "paramStorage": [
@@ -148,7 +148,7 @@
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
         "AllocPalettePointerTable",
-        "D2MEM_VirtualAlloc"
+        "D2MemVirtualAlloc"
       ],
       "usedTypes": [
         "uint32_t",
@@ -178,7 +178,7 @@
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
         "FreePalettePointerTable",
-        "D2MEM_VirtualFree"
+        "D2MemVirtualFree"
       ],
       "dh": "7b5afa42",
       "paramStorage": [
@@ -200,7 +200,7 @@
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
         "AllocPalettePointerTable2",
-        "D2MEM_VirtualAlloc"
+        "D2MemVirtualAlloc"
       ],
       "usedTypes": [
         "int32_t",
@@ -231,7 +231,7 @@
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
         "FreePalettePointerTable2",
-        "D2MEM_VirtualFree"
+        "D2MemVirtualFree"
       ],
       "dh": "ebd0005b",
       "paramStorage": [
@@ -294,7 +294,7 @@
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
         "FreeLookupTables",
-        "D2MEM_VirtualFree",
+        "D2MemVirtualFree",
         "FreeDC6Images",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

@@ -600,7 +600,7 @@ BOOL __fastcall EncodeRLE(D2CodecFrameComponentStrc * pSrcImage, DC6Block * pFra
     }
 
     if (pDst != (uint8_t*)pFrameHeader->data + pFrameHeader->nLength) {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("Sprite Decompression Error");
+      Fog::Src::LogManager::LogFileWriteStringToFile("Sprite Decompression Error");
       return 0;
     }
 
@@ -880,7 +880,7 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
                 pBlock->nNextBlock = 0;
                 if (!EncodeRLE(pDoneComp, pBlock, (uint8_t*)(pBlock + 1))) {
                   char szErrorMsg[0x200];
-                  Fog::Src::LogManager::LOGFILE_WriteStringToFile("Sprite Decompression Error -- File:%s", szFileName);
+                  Fog::Src::LogManager::LogFileWriteStringToFile("Sprite Decompression Error -- File:%s", szFileName);
                   sprintf(szErrorMsg, "Error decompressing sprite - Possible corruption in data file: %s", szFileName);
                   Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x660);
                   exit(-1);

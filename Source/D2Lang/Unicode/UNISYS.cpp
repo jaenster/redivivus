@@ -851,7 +851,7 @@ BOOL __fastcall loadSysMap(D2PoolManagerStrc * pMemory, char * szFilename) {
     static uint8_t szUnicodeKamapVersion[40] = {}; D2_STATIC_GUARD(szUnicodeKamapVersion, "D2Lang::Unicode::UNISYS::loadSysMap::szUnicodeKamapVersion");
 
     char szVersionBuf[40];
-    uint8_t* pFileData = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(pMemory, szFilename, nullptr, ".\\Unicode\\UNISYS.CPP", 0x61);
+    uint8_t* pFileData = (uint8_t*)D2Hell::D2FileAllocAndLoadD2File(pMemory, szFilename, nullptr, ".\\Unicode\\UNISYS.CPP", 0x61);
     if (strncmp((char*)pFileData, "KAMAP\n", 5)) {
       D2_FREE_AT(pFileData, ".\\Unicode\\UNISYS.CPP", 0x65);
       return 0;

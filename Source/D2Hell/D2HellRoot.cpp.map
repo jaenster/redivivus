@@ -4,7 +4,7 @@
   "file": "Source/D2Hell/D2HellRoot.cpp",
   "functions": [
     {
-      "name": "D2FILE_CreateProcess",
+      "name": "D2FileCreateProcess",
       "address": "00516d8b",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "D2FILE_CreateProcess",
+        "D2FileCreateProcess",
         "memset"
       ],
       "usedTypes": [
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "name": "D2FILE_VerifyFileSignature",
+      "name": "D2FileVerifyFileSignature",
       "address": "00516de1",
       "lines": [
         {
@@ -40,9 +40,9 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "D2FILE_VerifyFileSignature",
-        "D2FILE_VerifySignatureWinTrust",
-        "D2FILE_GetSignerOrganization",
+        "D2FileVerifyFileSignature",
+        "D2FileVerifySignatureWinTrust",
+        "D2FileGetSignerOrganization",
         "_strnicmp",
         "__security_check_cookie"
       ],
@@ -71,7 +71,7 @@
       "calledFunctions": [
         "CheckIfFileExists",
         "ArchiveOpenD2FileWrap",
-        "LOGFILE_WriteStringToFile"
+        "LogFileWriteStringToFile"
       ],
       "usedTypes": [
         "D2MPQFileStrc *",
@@ -99,7 +99,7 @@
       ]
     },
     {
-      "name": "D2FILE_CloseFile",
+      "name": "D2FileCloseFile",
       "address": "00516e84",
       "lines": [
         {
@@ -109,7 +109,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "D2FILE_CloseFile",
+        "D2FileCloseFile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "name": "D2FILE_GetFileSize",
+      "name": "D2FileGetFileSize",
       "address": "00516eab",
       "lines": [
         {
@@ -143,7 +143,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "D2FILE_GetFileSize",
+        "D2FileGetFileSize",
         "ErrorManagerFGetFileSize",
         "__security_check_cookie",
         "SFileGetFileName",
@@ -175,7 +175,7 @@
       ]
     },
     {
-      "name": "D2FILE_SeekFile",
+      "name": "D2FileSeekFile",
       "address": "00516f14",
       "lines": [
         {
@@ -185,7 +185,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "D2FILE_SeekFile",
+        "D2FileSeekFile",
         "SetFilePointerThunk",
         "__security_check_cookie",
         "SFileGetFileName",
@@ -224,7 +224,7 @@
       ]
     },
     {
-      "name": "D2FILE_ReadFile",
+      "name": "D2FileReadFile",
       "address": "00516f85",
       "lines": [
         {
@@ -234,7 +234,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "D2FILE_ReadFile",
+        "D2FileReadFile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -305,12 +305,12 @@
       "calledFunctions": [
         "D2FILE_OpenAndReadFile",
         "CheckIfFileExists",
-        "D2FILE_GetFileSize",
+        "D2FileGetFileSize",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2FILE_ReadFile",
-        "D2FILE_CloseFile"
+        "D2FileReadFile",
+        "D2FileCloseFile"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -339,7 +339,7 @@
       ]
     },
     {
-      "name": "D2FILE_AllocAndLoadD2File",
+      "name": "D2FileAllocAndLoadD2File",
       "address": "00517079",
       "lines": [
         {
@@ -349,12 +349,12 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "D2FILE_AllocAndLoadD2File",
+        "D2FileAllocAndLoadD2File",
         "CheckIfFileExists",
-        "D2FILE_GetFileSize",
+        "D2FileGetFileSize",
         "AllocClientMemory",
-        "D2FILE_ReadFile",
-        "D2FILE_CloseFile"
+        "D2FileReadFile",
+        "D2FileCloseFile"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -387,7 +387,7 @@
       ]
     },
     {
-      "name": "FindMPQOnCd",
+      "name": "sFindMPQOnCd",
       "address": "00517128",
       "lines": [
         {
@@ -397,7 +397,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "FindMPQOnCd",
+        "sFindMPQOnCd",
         "SStrChr",
         "SStrPack",
         "SFileOpenArchive",
@@ -429,7 +429,7 @@
       ]
     },
     {
-      "name": "FindMpqFromDiskOrCd",
+      "name": "sFindMpqFromDiskOrCd",
       "address": "00517299",
       "lines": [
         {
@@ -439,12 +439,12 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "FindMpqFromDiskOrCd",
+        "sFindMpqFromDiskOrCd",
         "SStrCopy",
         "SFileOpenArchive",
         "strrchr",
         "SStrPack",
-        "FindMPQOnCd"
+        "sFindMPQOnCd"
       ],
       "usedTypes": [
         "uint32_t"
@@ -470,7 +470,7 @@
       ]
     },
     {
-      "name": "ARCHIVE_LoadMPQ",
+      "name": "ArchiveLoadMPQ",
       "address": "00517332",
       "lines": [
         {
@@ -480,9 +480,9 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "ARCHIVE_LoadMPQ",
+        "ArchiveLoadMPQ",
         "AllocClientMemory",
-        "FindMpqFromDiskOrCd",
+        "sFindMpqFromDiskOrCd",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -512,7 +512,7 @@
       ]
     },
     {
-      "name": "ARCHIVE_FreeMpqFile",
+      "name": "ArchiveFreeMpqFile",
       "address": "005173ac",
       "lines": [
         {
@@ -522,7 +522,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "ARCHIVE_FreeMpqFile",
+        "ArchiveFreeMpqFile",
         "SFileCloseArchive",
         "FreeClientMemory"
       ],
@@ -538,7 +538,7 @@
       ]
     },
     {
-      "name": "RegisterExitFunction",
+      "name": "RegisterExitFunc",
       "address": "005173d3",
       "lines": [
         {
@@ -548,7 +548,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "RegisterExitFunction"
+        "RegisterExitFunc"
       ],
       "usedTypes": [
         "pfnFaultError"
@@ -599,7 +599,7 @@
       ]
     },
     {
-      "name": "FAULT_ShowErrorMessageBox",
+      "name": "FaultShowErrorMessageBox",
       "address": "0051740b",
       "lines": [
         {
@@ -609,7 +609,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "FAULT_ShowErrorMessageBox"
+        "FaultShowErrorMessageBox"
       ],
       "dh": "d1d887c3",
       "paramStorage": [
@@ -654,7 +654,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_GetNodePointer",
+      "name": "LinkedListGetNodePointer",
       "address": "005174c0",
       "lines": [
         {
@@ -664,7 +664,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "LINKEDLIST_GetNodePointer"
+        "LinkedListGetNodePointer"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -684,7 +684,7 @@
       ]
     },
     {
-      "name": "TSLink_TMESSAGESOURCE_Unlink",
+      "name": "TSLinkTMessageSourceUnlink",
       "address": "005174e2",
       "lines": [
         {
@@ -694,8 +694,8 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "TSLink_TMESSAGESOURCE_Unlink",
-        "LINKEDLIST_GetNodePointer"
+        "TSLinkTMessageSourceUnlink",
+        "LinkedListGetNodePointer"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -709,7 +709,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_GetOffset",
+      "name": "LinkedListGetOffset",
       "address": "0051752f",
       "lines": [
         {
@@ -719,7 +719,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "LINKEDLIST_GetOffset"
+        "LinkedListGetOffset"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -767,7 +767,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_InsertNode",
+      "name": "LinkedListInsertNode",
       "address": "0051755c",
       "lines": [
         {
@@ -777,10 +777,10 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "LINKEDLIST_InsertNode",
-        "LINKEDLIST_GetOffset",
-        "TSLink_TMESSAGESOURCE_Unlink",
-        "LINKEDLIST_GetNodePointer"
+        "LinkedListInsertNode",
+        "LinkedListGetOffset",
+        "TSLinkTMessageSourceUnlink",
+        "LinkedListGetNodePointer"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -819,7 +819,7 @@
       "namespace": "D2Hell",
       "calledFunctions": [
         "LINKEDLIST_GetNodeAt",
-        "LINKEDLIST_GetOffset"
+        "LinkedListGetOffset"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -838,7 +838,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_RemoveNode",
+      "name": "LinkedListRemoveNode",
       "address": "005175f1",
       "lines": [
         {
@@ -848,9 +848,9 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "LINKEDLIST_RemoveNode",
-        "LINKEDLIST_GetOffset",
-        "TSLink_TMESSAGESOURCE_Unlink"
+        "LinkedListRemoveNode",
+        "LinkedListGetOffset",
+        "TSLinkTMessageSourceUnlink"
       ],
       "usedTypes": [
         "StormFaultHandlerNodeStrc",
@@ -879,7 +879,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "LINKEDLIST_GetOffset",
+        "LinkedListGetOffset",
         "LINKEDLIST_GetNodeLinkAtOffset"
       ],
       "usedTypes": [
@@ -899,7 +899,7 @@
       ]
     },
     {
-      "name": "TSList_TMESSAGESOURCE_UnlinkAll",
+      "name": "TSListTMessageSourceUnlinkAll",
       "address": "0051763c",
       "lines": [
         {
@@ -909,8 +909,8 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "TSList_TMESSAGESOURCE_UnlinkAll",
-        "LINKEDLIST_RemoveNode"
+        "TSListTMessageSourceUnlinkAll",
+        "LinkedListRemoveNode"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -935,8 +935,8 @@
       "namespace": "D2Hell",
       "calledFunctions": [
         "TSList_TMESSAGESOURCE_Destructor",
-        "TSList_TMESSAGESOURCE_UnlinkAll",
-        "TSLink_TMESSAGESOURCE_Unlink"
+        "TSListTMessageSourceUnlinkAll",
+        "TSLinkTMessageSourceUnlink"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -950,7 +950,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_AllocAndInsertNode",
+      "name": "LinkedListAllocAndInsertNode",
       "address": "00517669",
       "lines": [
         {
@@ -960,9 +960,9 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "LINKEDLIST_AllocAndInsertNode",
+        "LinkedListAllocAndInsertNode",
         "SMemAlloc",
-        "LINKEDLIST_InsertNode"
+        "LinkedListInsertNode"
       ],
       "usedTypes": [
         "StormLinkedListStrc",
@@ -990,7 +990,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_DetachNode",
+      "name": "LinkedListDetachNode",
       "address": "005176b4",
       "lines": [
         {
@@ -1000,8 +1000,8 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "LINKEDLIST_DetachNode",
-        "TSLink_TMESSAGESOURCE_Unlink",
+        "LinkedListDetachNode",
+        "TSLinkTMessageSourceUnlink",
         "OperatorDeleteShim"
       ],
       "usedTypes": [
@@ -1032,8 +1032,8 @@
       "namespace": "D2Hell",
       "calledFunctions": [
         "TSList_TMESSAGESOURCE_Destructor_5176d3",
-        "TSList_TMESSAGESOURCE_UnlinkAll",
-        "TSLink_TMESSAGESOURCE_Unlink"
+        "TSListTMessageSourceUnlinkAll",
+        "TSLinkTMessageSourceUnlink"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -1047,7 +1047,7 @@
       ]
     },
     {
-      "name": "TSList_TMESSAGESOURCE_Clear",
+      "name": "TSListTMessageSourceClear",
       "address": "005176f8",
       "lines": [
         {
@@ -1057,8 +1057,8 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "TSList_TMESSAGESOURCE_Clear",
-        "LINKEDLIST_DetachNode",
+        "TSListTMessageSourceClear",
+        "LinkedListDetachNode",
         "SMemFree"
       ],
       "usedTypes": [
@@ -1086,7 +1086,7 @@
       "calledFunctions": [
         "LINKEDLIST_FindNode",
         "LINKEDLIST_GetNodeAt",
-        "LINKEDLIST_DetachNode",
+        "LinkedListDetachNode",
         "SMemFree"
       ],
       "usedTypes": [
@@ -1105,7 +1105,7 @@
       ]
     },
     {
-      "name": "AtexitCleanup_FreeLinkedListAndCritSec",
+      "name": "AtexitCleanupFreeLinkedListAndCritSec",
       "address": "0051775a",
       "lines": [
         {
@@ -1115,13 +1115,13 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "AtexitCleanup_FreeLinkedListAndCritSec",
-        "TSList_TMESSAGESOURCE_Clear"
+        "AtexitCleanupFreeLinkedListAndCritSec",
+        "TSListTMessageSourceClear"
       ],
       "dh": "051bbc58"
     },
     {
-      "name": "FAULT_RegisterErrorHandler",
+      "name": "FaultRegisterErrorHandler",
       "address": "005177b2",
       "lines": [
         {
@@ -1131,9 +1131,9 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "FAULT_RegisterErrorHandler",
+        "FaultRegisterErrorHandler",
         "atexit",
-        "LINKEDLIST_AllocAndInsertNode"
+        "LinkedListAllocAndInsertNode"
       ],
       "usedTypes": [
         "StormFaultHandlerNodeStrc",
@@ -1148,7 +1148,7 @@
       ]
     },
     {
-      "name": "FAULT_LookupErrorString",
+      "name": "FaultFindErrorString",
       "address": "00517804",
       "lines": [
         {
@@ -1158,7 +1158,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "FAULT_LookupErrorString",
+        "FaultFindErrorString",
         "SStrCopy"
       ],
       "usedTypes": [
@@ -1194,7 +1194,7 @@
       "namespace": "D2Hell",
       "calledFunctions": [
         "FAULT_ShowFormattedError",
-        "FAULT_LookupErrorString",
+        "FaultFindErrorString",
         "FAULT_TerminateCurrentProcess",
         "__security_check_cookie"
       ],
@@ -1215,7 +1215,7 @@
       "namespace": "D2Hell",
       "calledFunctions": [
         "FAULT_ShowFormattedErrorAndTerminate",
-        "FAULT_LookupErrorString",
+        "FaultFindErrorString",
         "FAULT_ShowErrorAndTerminate",
         "__security_check_cookie"
       ],
@@ -1225,7 +1225,7 @@
       "dh": "9bc19c90"
     },
     {
-      "name": "FAULT_ShowFormattedErrorWithArgs",
+      "name": "FaultShowFormattedErrorWithArgs",
       "address": "0051793e",
       "lines": [
         {
@@ -1235,9 +1235,9 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "FAULT_ShowFormattedErrorWithArgs",
-        "FAULT_LookupErrorString",
-        "FAULT_ShowErrorMessageBox",
+        "FaultShowFormattedErrorWithArgs",
+        "FaultFindErrorString",
+        "FaultShowErrorMessageBox",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1246,7 +1246,7 @@
       "dh": "ce27551f"
     },
     {
-      "name": "D2MEM_VirtualAlloc",
+      "name": "D2MemVirtualAlloc",
       "address": "00517993",
       "lines": [
         {
@@ -1256,7 +1256,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "D2MEM_VirtualAlloc"
+        "D2MemVirtualAlloc"
       ],
       "dh": "4e82f224",
       "paramStorage": [
@@ -1267,7 +1267,7 @@
       ]
     },
     {
-      "name": "D2MEM_VirtualFree",
+      "name": "D2MemVirtualFree",
       "address": "005179a4",
       "lines": [
         {
@@ -1277,7 +1277,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "D2MEM_VirtualFree"
+        "D2MemVirtualFree"
       ],
       "dh": "e8282d60",
       "paramStorage": [
@@ -1288,7 +1288,7 @@
       ]
     },
     {
-      "name": "D2MEM_CopyRows",
+      "name": "D2MemCopyRows",
       "address": "005179b3",
       "lines": [
         {
@@ -1298,7 +1298,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "D2MEM_CopyRows"
+        "D2MemCopyRows"
       ],
       "usedTypes": [
         "int32_t",
@@ -1367,7 +1367,7 @@
       ]
     },
     {
-      "name": "D2MEM_FindLowestSetBit",
+      "name": "D2MemFindLowestSetBit",
       "address": "00517abb",
       "lines": [
         {
@@ -1377,7 +1377,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "D2MEM_FindLowestSetBit"
+        "D2MemFindLowestSetBit"
       ],
       "usedTypes": [
         "int32_t",
@@ -1392,7 +1392,7 @@
       ]
     },
     {
-      "name": "D2FILE_VerifySignatureWinTrust",
+      "name": "D2FileVerifySignatureWinTrust",
       "address": "00517ad6",
       "lines": [
         {
@@ -1402,8 +1402,8 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "D2FILE_VerifySignatureWinTrust",
-        "MISC_OperatorNewShim",
+        "D2FileVerifySignatureWinTrust",
+        "OperatorNewShim",
         "memset",
         "OperatorDeleteShim",
         "__security_check_cookie"
@@ -1424,7 +1424,7 @@
       ]
     },
     {
-      "name": "D2FILE_GetSignerOrganization",
+      "name": "D2FileGetSignerOrganization",
       "address": "00517c30",
       "lines": [
         {
@@ -1434,8 +1434,8 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "D2FILE_GetSignerOrganization",
-        "MISC_OperatorNewShim",
+        "D2FileGetSignerOrganization",
+        "OperatorNewShim",
         "OperatorDeleteShim",
         "D2FILE_CleanupCryptHandles"
       ],
@@ -1467,7 +1467,7 @@
       ]
     },
     {
-      "name": "CRC32_Calculate",
+      "name": "CRC32Calc",
       "address": "006c99f6",
       "lines": [
         {
@@ -1477,7 +1477,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "CRC32_Calculate",
+        "CRC32Calc",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1499,7 +1499,7 @@
       ]
     },
     {
-      "name": "SSTR_StringLength",
+      "name": "StringLength",
       "address": "006c9a38",
       "lines": [
         {
@@ -1509,7 +1509,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "SSTR_StringLength"
+        "StringLength"
       ],
       "dh": "6cf92495",
       "paramStorage": [
@@ -1577,7 +1577,7 @@
       ]
     },
     {
-      "name": "StaticInit_gFaultHandlerList",
+      "name": "StaticInitGFaultHandlerList",
       "address": "006cae5f",
       "lines": [
         {
@@ -1587,13 +1587,13 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "StaticInit_gFaultHandlerList",
+        "StaticInitGFaultHandlerList",
         "atexit"
       ],
       "dh": "f5c903b1"
     },
     {
-      "name": "StaticFini_gFaultHandlerList",
+      "name": "StaticFiniGFaultHandlerList",
       "address": "006cb401",
       "lines": [
         {
@@ -1603,9 +1603,9 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "StaticFini_gFaultHandlerList",
-        "TSList_TMESSAGESOURCE_UnlinkAll",
-        "TSLink_TMESSAGESOURCE_Unlink"
+        "StaticFiniGFaultHandlerList",
+        "TSListTMessageSourceUnlinkAll",
+        "TSLinkTMessageSourceUnlink"
       ],
       "dh": "40916600"
     }

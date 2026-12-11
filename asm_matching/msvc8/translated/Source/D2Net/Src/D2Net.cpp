@@ -16,7 +16,7 @@
 namespace D2Net { namespace SRC { namespace D2Net {
 
 // Gets local IP address as string. Calls getsockname on CLIENT_SocketToServer, converts sockaddr to string via inet_ntoa, copies to output buffer.
-void __stdcall NET_GetLocalIPAddressString(char * szIpAddressOut) {
+void __stdcall GetLocalIPAddressString(char * szIpAddressOut) {
     sockaddr_in sSockAddr;
     memset(&sSockAddr, 0, sizeof(sSockAddr));
     int nAddrLen = 0x10;
@@ -27,7 +27,7 @@ void __stdcall NET_GetLocalIPAddressString(char * szIpAddressOut) {
 
 // @sourcefile .\SRC\D2Net.cpp
 // 1.14d mac: 002dd7d1
-uint32_t __fastcall NET_D2GS_CLIENT_ExtractPacketSize(LPCRITICAL_SECTION * lpCriticalSection, D2OnePacketClientStrc * * pD2OnePacketClient, char * pBytes, uint32_t nSize) {
+uint32_t __fastcall ExtractPacketSize(LPCRITICAL_SECTION * lpCriticalSection, D2OnePacketClientStrc * * pD2OnePacketClient, char * pBytes, uint32_t nSize) {
     DWORD dwTick;
     uint32_t nPacketSize;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection((LPCRITICAL_SECTION)lpCriticalSection);
@@ -51,7 +51,7 @@ uint32_t __fastcall NET_D2GS_CLIENT_ExtractPacketSize(LPCRITICAL_SECTION * lpCri
 
 // @sourcefile .\SRC\D2Net.cpp
 // 1.14d mac: 002dd882
-BOOL __fastcall NET_D2GS_CLIENT_FreeAllClientD2Packets(LPCRITICAL_SECTION lpCriticalSection, D2OnePacketClientStrc * * pD2PacketClient) {
+BOOL __fastcall FreeAllClientD2Packets(LPCRITICAL_SECTION lpCriticalSection, D2OnePacketClientStrc * * pD2PacketClient) {
     EnterCriticalSection(lpCriticalSection);
     while (*pD2PacketClient) {
       D2OnePacketClientStrc* pPacket = *pD2PacketClient;

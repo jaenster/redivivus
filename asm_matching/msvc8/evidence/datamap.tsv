@@ -28,7 +28,7 @@ symbol	address	uses	other_addresses
 ?BigBankPageScreenCoordinates@Inv@UI@D2Client@@3UD2InventoryScreenCoordinates@@A	007bcaf4	4	
 ?CLIENT_QuestEventHandlers@?1??DispatchQuestEvent@ClientEngine@Source@D2Client@@YIXH@Z@4PAP6GXXZA	007129d8	1	
 ?CLIENT_SocketToServer@Client@SRC@D2Net@@3IA	00730ae0	12	
-?CRC32_LookupTable@?1??CRC32_Calculate@D2Hell@@YIIPAEH@Z@4PAIA	006fd3e8	1	
+?CRC32_LookupTable@?1??CRC32Calc@D2Hell@@YIIPAEH@Z@4PAIA	006fd3e8	1	
 ?CUBESPECIALOUTPUT@?1??CubeGenerateOutput@PlayerTrade@PLAYER@D2Game@@YIPAUD2UnitStrc@@PAUSGAMEDATA@@PAU5@PAUD2CubeMainTxt@@PAUD2CubeSetupStrc@@I@Z@4PAP6IH01@ZA	006e11c8	1	
 ?CharListPacket@McpConnect@D2MCPClient@@3PAEA	007992f4	6	
 ?CharacterLookupTable@UNISYS@Unicode@D2Lang@@3PAGA	00730578	10	
@@ -303,7 +303,7 @@ symbol	address	uses	other_addresses
 ?Q28_aForgeRuneCodesAct3@?1??TimerCallbackDropForgeRunes@A4Q3@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2UnitStrc@@@Z@4PAIA	0073e5a4	1	
 ?QServerClientBucketById@@3PAPAUD2ClientStrc@@A	008842a8	9	
 ?QuestInitDataSimple@?1??AllocQuestControl@QUESTS@Quests@D2Game@@YIXPAUSGAMEDATA@@@Z@4PAUD2QuestInitDataSimple@@A	0073188c	3	
-?REGISTRY_CmdLine@?1??D2INIT_CheckCommandLineOrLoadItFromRegistry@Main@Game@@YIXPAPAD@Z@4PADA	0074c728	4	
+?REGISTRY_CmdLine@?1??D2InitCheckCommandLineOrLoadItFromRegistry@Main@Game@@YIXPAPAD@Z@4PADA	0074c728	4	
 ?RENDERER_CurrentRenderedFunctions@@3PAUD2RendererFunctionsStrc@@A	007c8cc0	62	
 ?RENDERER_SelectedRendererCore@@3PAUD2RendererCoreStrc@@A	007c9134	42	
 ?RENDERER_WINDOWED_hPalette@@3PAUHPALETTE__@@A	0098a160	4	
@@ -460,7 +460,7 @@ symbol	address	uses	other_addresses
 ?fpSSystemShutdownCallback@?1??Shutdown@SSystem@Source@Storm@@YGHI@Z@4P6GXI@ZA	007790b8	1	
 ?fps@Rendering@GAME@D2Client@@3IA	007bb390	3	
 ?gAmbientSoundTable@D2SoundFast@Src@D2Sound@@3PAUD2AmbientSoundEntryStrc@123@A	0072f878	2	
-?gApplicationModeCommandLineArgumentArray@?1??CLIENT_CheckIfApplicationModeIsInCommandLineAndSetItToArgument@Main@Game@@YGHPAIPAD@Z@4PAPADA	007065c4	1	
+?gApplicationModeCommandLineArgumentArray@?1??sCheckIfApplicationModeIsInCommandLineAndSetItToArgument@Main@Game@@YGHPAIPAD@Z@4PAPADA	007065c4	1	
 ?gBetaScreenEntries@?1??DrawBetaScreen@Game@GAME@D2Client@@YGII@Z@4PAUBetaScreenEntry@@A	0070f238	8	
 ?gBetaScreenIndex@@3EA	007a060d	9	
 ?gCelCmpCacheHandler@CelCmp@SRC@D2CMP@@3V?$TSExportTableSync@UCELLIST@@PAUHCELLIST__@@PAUHLOCKEDCELLIST__@@VCCritSect@@$0A@@@A	008e8cc0	23	
@@ -952,7 +952,7 @@ symbol	address	uses	other_addresses
 ?gbAncientsCloudInitialized@?1??sDrawBackgroundAncients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4EA	007b9560	2	
 ?gbAncientsScrollBaseXSet@?1??sDrawBackgroundAncients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4EA	007b956c	2	
 ?gbAncientsScrollInitialized@?1??sDrawBackgroundAncients@View@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z@4IA	007b9574	2	
-?gbApplicationModeCommandLineArgumentFound@?1??ERRORMANAGER_ServiceControlHandler@Main@Game@@YGXH@Z@4HA	007065c0	1	
+?gbApplicationModeCommandLineArgumentFound@?1??ErrorManagerServiceControlHandler@Main@Game@@YGXH@Z@4HA	007065c0	1	
 ?gbArcaneStarsInitialized@?1??DrawOverlayArcaneStars@View@GAME@D2Client@@YGXXZ@4IA	007b955c	2	
 ?gbAreaNameOverlayInitialized@?1??DrawOverlayEnteringAreaX@ui@UI@D2Client@@YGXXZ@4IA	007a314c	2	
 ?gbBetaRealmNamesInitialized@?1??sIsBetaRealm@CharSel@D2Launch@@YAIPAG@Z@4EA	00779da8	2	
@@ -1249,7 +1249,7 @@ symbol	address	uses	other_addresses
 ?gnFPSFrameCounterAccum@?1??DrawUIFPSStats@Rendering@GAME@D2Client@@YGXXZ@4HA	007bb39c	2	
 ?gnFieldDataTableHeight@@3IA	0096d65c	3	
 ?gnFieldDataTableWidth@@3IA	0096d658	3	
-?gnFileSignatureResult@?1??D2FILE_VerifyFileSignature@D2Hell@@YIDPBD@Z@4PBDB	0072f9f0	1	
+?gnFileSignatureResult@?1??D2FileVerifyFileSignature@D2Hell@@YIDPBD@Z@4PBDB	0072f9f0	1	
 ?gnFillYBufferCookie@?1??FillYBufferTable@D2gfx@@YIXPAXHHH@Z@4IA	007d5454	1	
 ?gnFilteredGameListCount@OOGUtilities@D2Multi@@3HA	00798cc8	4	
 ?gnFormControlCount@D2WinButton@Src@D2Win@@3HA	007d55c4	28	

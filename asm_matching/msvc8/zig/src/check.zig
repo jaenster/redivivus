@@ -62,7 +62,7 @@ const CARVE = [_]Extent{
     // The same for SEH3 (/GS-, _except_handler3: the records from the table's start).
     .{ .s = 0x004e0730, .e = 0x004e09b0, .roots = &.{ 0x004e0977, 0x004e097d }, .name = "WardenDecryptModule __except" },
     // A __finally block the normal path calls two bytes past its entry (`xor ebx, ebx` first).
-    .{ .s = 0x00517c30, .e = 0x00517e39, .roots = &.{0x00517df3}, .name = "D2FILE_GetSignerOrganization __finally" },
+    .{ .s = 0x00517c30, .e = 0x00517e39, .roots = &.{0x00517df3}, .name = "D2FileGetSignerOrganization __finally" },
     // `call $+5; pop` reads EIP: the next instruction is no function start.
     .{ .s = 0x0040d7d0, .e = 0x0040d872, .roots = &.{}, .name = "TriggerManualStackDump call $+5" },
     // A handler that is a function of its own, called from afar, stays a start.

@@ -1049,7 +1049,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GfxDataStrc {
     /* 0x34 */ struct DC6 * pDC6; // DC6 sprite file pointer
     /* 0x38 */ int bLoaded; // Sprite loaded/valid flag
     /* 0x3C */ struct DC6Block * pDC6Block; // DC6 frame block (specific frame data, loaded by sprite cache)
-    /* 0x40 */ int nDirection; // direction in 1/64 turns (0..0x3f): scaled nDirection*nDirections>>6 to a sprite direction (GetOrLoadSprite/PrecacheSpriteSync), bounded < 0x40 in CELCMP_GetDC6BlockFromGfxData; used directly as the frame for UNIT_ITEM in LoadCelFileAndCache
+    /* 0x40 */ int nDirection; // direction in 1/64 turns (0..0x3f): scaled nDirection*nDirections>>6 to a sprite direction (GetOrLoadSprite/PrecacheSpriteSync), bounded < 0x40 in CelCmpGetDC6BlockFromGfxData; used directly as the frame for UNIT_ITEM in LoadCelFileAndCache
     /* 0x44 */ uint32_t dwRenderFlags; // Rendering flags: bit1=apply palette color transform
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2GfxDataStrc
@@ -3937,7 +3937,7 @@ void __fastcall SendPacket(::WardenClient * pThis, int, void * pData, uint32_t n
 bool __fastcall CheckModule(::WardenClient * pThis, int, uint8_t * pModuleHash, void * pRc4Key);
 void __fastcall LoadModule(::WardenClient * pThis, int, uint8_t * pModuleHash, void * pData, uint32_t nSize);
 // @sourcefile .\WARDEN\WardenClient.cpp
-void * __fastcall AllocateMemory(::WardenClient * pThis, int, uint32_t nSize);
+void * __fastcall AllocMemory(::WardenClient * pThis, int, uint32_t nSize);
 // @sourcefile .\WARDEN\WardenClient.cpp
 void __fastcall FreeMemory(::WardenClient * pThis, int, void * pMem);
 // @sourcefile .\WARDEN\WardenClient.cpp

@@ -362,7 +362,7 @@ void __stdcall AllocTxtSoundsSoundenviron() {
       nLine = 0x101;
       pD2File = ".\\Sound\\SoundHdr.cpp";
       pFileSize = &nFileSize;
-      pD2File = (char*)D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, pFileSize, pD2File, nLine);
+      pD2File = (char*)D2Hell::D2FileAllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, pFileSize, pD2File, nLine);
       pBinExcel = Fog::Src::Excel::CreateBinFieldExcelAndFillData(pD2File, nFileSize);
       nTxtSoundsSize = Fog::Src::Excel::GetLinesCountFromBinFieldExcel(pBinExcel);
       pSounds = (D2SoundsTxt*)D2_ALLOC_AT(nTxtSoundsSize * sizeof(D2SoundsTxt), ".\\Sound\\SoundHdr.cpp", 0x106);
@@ -374,7 +374,7 @@ void __stdcall AllocTxtSoundsSoundenviron() {
       nLine = 0x10d;
       pD2File = ".\\Sound\\SoundHdr.cpp";
       pFileSize = &nFileSize;
-      pD2File = (char*)D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, pFileSize, pD2File, nLine);
+      pD2File = (char*)D2Hell::D2FileAllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, pFileSize, pD2File, nLine);
       pBinExcel = Fog::Src::Excel::CreateBinFieldExcelAndFillData(pD2File, nFileSize);
       nTxtSoundEnvironSize = Fog::Src::Excel::GetLinesCountFromBinFieldExcel(pBinExcel);
       pSoundEnviron = (D2SoundEnvironTxt*)D2_ALLOC_AT(nTxtSoundEnvironSize * sizeof(D2SoundEnvironTxt), ".\\Sound\\SoundHdr.cpp", 0x112);
@@ -789,7 +789,7 @@ void __fastcall LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int32_t bRes
     }
 
     if (bForceSync) {
-      pSound->pSoundDataBuffer = D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, (uint32_t*)&pSound->nSoundDataBytes, ".\\Sound\\SoundHdr.cpp", 0x301);
+      pSound->pSoundDataBuffer = D2Hell::D2FileAllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, (uint32_t*)&pSound->nSoundDataBytes, ".\\Sound\\SoundHdr.cpp", 0x301);
       if (!pSound->pSoundDataBuffer || !pSound->nSoundDataBytes) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x302);
         exit(-1);

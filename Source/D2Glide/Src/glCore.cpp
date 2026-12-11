@@ -515,7 +515,7 @@ BOOL __stdcall InitTextureMemory() {
     }
 
     if ((float)nTotalTexMem < 3.5 * 1024 * 1024) {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoesn\'t have enough video memory (3.5 MB) to adequately run Diablo II!\n");
+      Fog::Src::LogManager::LogFileWriteStringToFile("\t\tDoesn\'t have enough video memory (3.5 MB) to adequately run Diablo II!\n");
       return 0;
     }
 
@@ -751,7 +751,7 @@ static BOOL sInitWindow(int32_t nParam, HWND hWnd) {
         nResult = 1;
       }
     } else {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("Opening Glide window failed!");
+      Fog::Src::LogManager::LogFileWriteStringToFile("Opening Glide window failed!");
     }
 
     return nResult;

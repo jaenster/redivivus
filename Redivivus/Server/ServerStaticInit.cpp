@@ -78,7 +78,7 @@ extern "C" __attribute__((constructor(200))) void D2RunServerStaticInitializers(
     D2Trace("server staticinit[15] 006ca920");
     Storm::Source::SEVT::StaticInitSEvtCriticalSection();
     D2Trace("server staticinit[50] 006cae5f");
-    D2Hell::StaticInit_gFaultHandlerList();
+    D2Hell::StaticInitGFaultHandlerList();
     D2Trace("server staticinit[56] 006caf10");
     D2Game::GAME::Server::StaticInitFramesTimeBetweenFrames();
     D2Trace("server staticinit[57] 006caf30");

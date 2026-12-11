@@ -135,7 +135,7 @@ void __fastcall CopyPalette(void * pDest) {
 // 1.14d mac: 0004be0d
 BOOL __stdcall LoadPaletteFiles(char * szText1, char * szText2) {
     PALETTEENTRY aPalette[256];
-    uint8_t* pDatFile = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(D2WinArchive::GetMemoryPool(), szText1, 0, ".\\Src\\D2WinPalette.cpp", 99);
+    uint8_t* pDatFile = (uint8_t*)D2Hell::D2FileAllocAndLoadD2File(D2WinArchive::GetMemoryPool(), szText1, 0, ".\\Src\\D2WinPalette.cpp", 99);
     uint8_t* pColor = pDatFile;
     for (uint32_t i = 0; i < 256; ++i) {
       aPalette[i].peRed = *pColor++;
@@ -144,7 +144,7 @@ BOOL __stdcall LoadPaletteFiles(char * szText1, char * szText2) {
       aPalette[i].peFlags = 0;
     }
 
-    uint8_t* pTables = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(D2WinArchive::GetMemoryPool(), szText2, 0, ".\\Src\\D2WinPalette.cpp", 0x72);
+    uint8_t* pTables = (uint8_t*)D2Hell::D2FileAllocAndLoadD2File(D2WinArchive::GetMemoryPool(), szText2, 0, ".\\Src\\D2WinPalette.cpp", 0x72);
     memcpy(MostLikelyCurrentPalletePtr, pTables, sizeof(MostLikelyCurrentPalletePtr));
     memcpy(gPaletteAct1, pTables + 0x3500, sizeof(gPaletteAct1));
     memcpy(gPaletteDataBase, pTables + 0x400, sizeof(gPaletteDataBase));

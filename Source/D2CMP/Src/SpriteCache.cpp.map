@@ -43,9 +43,9 @@
         "GetOrAlloc",
         "memset",
         "CheckIfFileExists",
-        "D2FILE_SeekFile",
-        "D2FILE_ReadFile",
-        "D2FILE_CloseFile",
+        "D2FileSeekFile",
+        "D2FileReadFile",
+        "D2FileCloseFile",
         "RelocateSubTilePixelData"
       ],
       "usedTypes": [
@@ -109,8 +109,8 @@
         "LoadFromFile",
         "CheckIfFileExists",
         "__security_check_cookie",
-        "D2FILE_ReadFile",
-        "D2FILE_CloseFile"
+        "D2FileReadFile",
+        "D2FileCloseFile"
       ],
       "usedTypes": [
         "D2MPQFileStrc"
@@ -1656,7 +1656,7 @@
       "calledFunctions": [
         "GetOrLoadSprite",
         "__security_check_cookie",
-        "CELCMP_GetDC6BlockFromGfxData",
+        "CelCmpGetDC6BlockFromGfxData",
         "sLoadDCC",
         "FindEntryByGfxData",
         "IsComplete",
@@ -1706,7 +1706,7 @@
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
         "PrecacheSpriteSync",
-        "CELCMP_GetDC6BlockFromGfxData",
+        "CelCmpGetDC6BlockFromGfxData",
         "__security_check_cookie",
         "sLoadDCC",
         "FindEntryByGfxData",

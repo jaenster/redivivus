@@ -175,7 +175,7 @@ extern "C" __attribute__((constructor(200))) void D2RunCppStaticInitializers() {
     // Renamed in Ghidra once the 12-byte list head at 0072fa14 was identified as the
     // fault-handler list (server v892). This file is hand-written, so the new name has
     // to be carried across by hand.
-    D2Hell::StaticInit_gFaultHandlerList();
+    D2Hell::StaticInitGFaultHandlerList();
     D2Trace("staticinit[51] 006cae80");
     Bnclient::Bnet::StaticInitBnetLogCriticalSection();
     D2Trace("staticinit[52] 006caea0");

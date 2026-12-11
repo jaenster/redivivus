@@ -71,20 +71,20 @@ static CRITICAL_SECTION gcsErrorHandlerList = {0}; D2_STATIC_GUARD(gcsErrorHandl
 static uint32_t gbFaultHandlerListInitialized = 0; D2_STATIC_GUARD(gbFaultHandlerListInitialized, "gbFaultHandlerListInitialized");
 static pfnFaultError g_pfnFaultErrorCallback = (pfnFaultError)0; D2_STATIC_GUARD(g_pfnFaultErrorCallback, "g_pfnFaultErrorCallback");
 
-// Game.exe's global operator new is Game::Main::MISC_OperatorNewShim (00405410). An array new
+// Game.exe's global operator new is Game::Main::OperatorNewShim (00405410). An array new
 // written `new (D2HELL_NEW_ARRAY) T[n]` goes through it, and VC8 emits its checked count multiply
 // (mul/seto/or) the way the original's `new WCHAR[n]` does.
 namespace {
 enum D2HellNewArray { D2HELL_NEW_ARRAY };
 }
 inline void * operator new[](size_t nSize, D2HellNewArray) {
-    return Game::Main::MISC_OperatorNewShim((uint32_t)nSize);
+    return Game::Main::OperatorNewShim((uint32_t)nSize);
 }
 
 namespace D2Hell {
 
 #if defined(_WIN32)
-bool __fastcall D2FILE_CreateProcess(LPCSTR szText) {
+bool __fastcall D2FileCreateProcess(LPCSTR szText) {
     _STARTUPINFOA processInfo = { sizeof(processInfo) };
     _PROCESS_INFORMATION startupInfo;
     BOOL bCreated = CreateProcessA(szText, (LPSTR)0x0, (LPSECURITY_ATTRIBUTES)0x0, (LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPVOID)0x0, (LPCSTR)0x0, &processInfo, &startupInfo);
@@ -100,16 +100,16 @@ bool __fastcall D2FILE_CreateProcess(LPCSTR szText) {
 
 #if defined(_WIN32)
 // NOTE: Return type changed void→char (1 callers, MEDIUM confidence)
-char __fastcall D2FILE_VerifyFileSignature(LPCSTR szText) {
+char __fastcall D2FileVerifyFileSignature(LPCSTR szText) {
     // Static local variables (originally global data)
-    static LPCSTR gnFileSignatureResult = (LPCSTR)(char*)"Blizzard Entertainment, Inc."; D2_STATIC_GUARD(gnFileSignatureResult, "D2Hell::D2FILE_VerifyFileSignature::gnFileSignatureResult");
+    static LPCSTR gnFileSignatureResult = (LPCSTR)(char*)"Blizzard Entertainment, Inc."; D2_STATIC_GUARD(gnFileSignatureResult, "D2Hell::D2FileVerifyFileSignature::gnFileSignatureResult");
 
     char szSignerOrg[512];
-    if (D2FILE_VerifySignatureWinTrust(szText)) {
+    if (D2FileVerifySignatureWinTrust(szText)) {
       return 0;
     }
 
-    bool bIsSigned = D2FILE_GetSignerOrganization(szText, szSignerOrg, 0x200);
+    bool bIsSigned = D2FileGetSignerOrganization(szText, szSignerOrg, 0x200);
     if (bIsSigned) {
       bIsSigned = _strnicmp(szSignerOrg, gnFileSignatureResult, 0x200) == 0;
     }
@@ -121,7 +121,7 @@ char __fastcall D2FILE_VerifyFileSignature(LPCSTR szText) {
 #if !defined(_WIN32) && D2_BACKEND_POSIX
 // POSIX: the executable is started through the shell call, which does not wait for it, as
 // CreateProcessA's caller above does not.
-bool __fastcall D2FILE_CreateProcess(LPCSTR szText) {
+bool __fastcall D2FileCreateProcess(LPCSTR szText) {
     return (intptr_t)ShellExecuteA((HWND)0x0, "open", szText, (LPCSTR)0x0, (LPCSTR)0x0, 1) > 0x20;
 }
 
@@ -130,7 +130,7 @@ bool __fastcall D2FILE_CreateProcess(LPCSTR szText) {
 // Authenticode, which a POSIX host can neither check nor run; the Mac build checks its own Mac
 // binaries with Security.framework (MACSEC.cpp) instead. So nothing verifies, and the callers
 // take their path for an unsigned file: no System Survey, no downloaded executable launched.
-char __fastcall D2FILE_VerifyFileSignature(LPCSTR szText) {
+char __fastcall D2FileVerifyFileSignature(LPCSTR szText) {
     (void)szText;
     return 0;
 }
@@ -146,7 +146,7 @@ BOOL __fastcall CheckIfFileExists(D2PoolManagerStrc * pMemory, char * szFilename
       DWORD dwOpenResult;
       dwOpenResult = GetLastError();
       if (!bDontLogError || dwOpenResult != 2) {
-        Fog::Src::LogManager::LOGFILE_WriteStringToFile("Error opening file: %s", szFilename);
+        Fog::Src::LogManager::LogFileWriteStringToFile("Error opening file: %s", szFilename);
       }
 
       bFileExists = 0;
@@ -158,7 +158,7 @@ BOOL __fastcall CheckIfFileExists(D2PoolManagerStrc * pMemory, char * szFilename
 // Closes an open Storm file (ErrorManagerFCloseFile) and halts on line 0x49 if pFile is null. ECX pMemory is unused; callers pass their pool or 0.
 // Provenance: 1.14d asm 00516e84..00516ea6.
 // 1.14d mac: 002b65dc
-void __fastcall D2FILE_CloseFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile) {
+void __fastcall D2FileCloseFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile) {
     if (!pFile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49);
       exit(-1);
@@ -167,9 +167,9 @@ void __fastcall D2FILE_CloseFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pF
     Fog::Source::SFile::ErrorManagerFCloseFile(pFile);
 }
 
-// Gets a file size from a Storm handle. Returns the size in EAX via its GuardStack tail; D2FILE_AllocAndLoadD2File reads it with MOV ESI,EAX at 005170a0 and uses it as the allocation size. Typed void, that caller allocated from an unassigned register and malloc failed.
+// Gets a file size from a Storm handle. Returns the size in EAX via its GuardStack tail; D2FileAllocAndLoadD2File reads it with MOV ESI,EAX at 005170a0 and uses it as the allocation size. Typed void, that caller allocated from an unassigned register and malloc failed.
 // 1.14d mac: 002b661f
-DWORD __fastcall D2FILE_GetFileSize(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile, LPDWORD pFileSizeOut) {
+DWORD __fastcall D2FileGetFileSize(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile, LPDWORD pFileSizeOut) {
     DWORD dwFileSizeResult;
     char szArchivePath[260];
     if (!pFile) {
@@ -188,7 +188,7 @@ DWORD __fastcall D2FILE_GetFileSize(D2PoolManagerStrc * pMemory, D2MPQFileStrc *
 }
 
 // 1.14d mac: 002b66d5
-DWORD __fastcall D2FILE_SeekFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile, int32_t nDistanceToMove, int * pnNewPos, DWORD dwMoveMethod) {
+DWORD __fastcall D2FileSeekFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile, int32_t nDistanceToMove, int * pnNewPos, DWORD dwMoveMethod) {
     char szArchivePath[260];
     if (!pFile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70);
@@ -207,7 +207,7 @@ DWORD __fastcall D2FILE_SeekFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pF
 
 // Reads nBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared tail D2FILE_ReadFile_HaltTail at 00516faa.
 // 1.14d mac: 002b678f
-void __fastcall D2FILE_ReadFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile, void * pBuffer, uint32_t nBytesToRead) {
+void __fastcall D2FileReadFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile, void * pBuffer, uint32_t nBytesToRead) {
     uint32_t nBytesRead;
     char szArchivePath[260];
     if (!pFile) {
@@ -235,34 +235,34 @@ void __stdcall D2FILE_ReadFile_HaltTail(int nLine) {
 uint32_t __fastcall D2FILE_OpenAndReadFile(D2PoolManagerStrc * pMemory, char * szText, void * pBuffer, uint32_t nBufSize) {
     D2MPQFileStrc* pFile;
     CheckIfFileExists(pMemory, szText, &pFile, 0);
-    DWORD dwFileSize = D2FILE_GetFileSize(pMemory, pFile, (LPDWORD)0x0);
+    DWORD dwFileSize = D2FileGetFileSize(pMemory, pFile, (LPDWORD)0x0);
     if (nBufSize < dwFileSize) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
       exit(-1);
     }
 
-    D2FILE_ReadFile(pMemory, pFile, pBuffer, nBufSize);
-    D2FILE_CloseFile(pMemory, pFile);
+    D2FileReadFile(pMemory, pFile, pBuffer, nBufSize);
+    D2FileCloseFile(pMemory, pFile);
     return nBufSize;
 }
 
 // @sourcefile .\SRC\Archive.cpp
 // 1.14d mac: 002b6888
-void * __fastcall D2FILE_AllocAndLoadD2File(D2PoolManagerStrc * pMemory, char * szFilename, uint32_t * pSize, char * szFile, int32_t nLine) {
+void * __fastcall D2FileAllocAndLoadD2File(D2PoolManagerStrc * pMemory, char * szFilename, uint32_t * pSize, char * szFile, int32_t nLine) {
     D2MPQFileStrc* pFile;
     DWORD dwFileSizeHigh;
     if (!CheckIfFileExists(pMemory, szFilename, &pFile, 0)) {
       return nullptr;
     }
 
-    DWORD dwFileSize = D2FILE_GetFileSize(pMemory, pFile, &dwFileSizeHigh);
+    DWORD dwFileSize = D2FileGetFileSize(pMemory, pFile, &dwFileSizeHigh);
     void* pBuffer = D2_ALLOC_AT(dwFileSize + 800, ".\\SRC\\Archive.cpp", 0xcf);
     if (!pBuffer) {
       return nullptr;
     }
 
-    D2FILE_ReadFile(pMemory, pFile, pBuffer, dwFileSize);
-    D2FILE_CloseFile(pMemory, pFile);
+    D2FileReadFile(pMemory, pFile, pBuffer, dwFileSize);
+    D2FileCloseFile(pMemory, pFile);
     if (pSize) {
       *pSize = dwFileSize;
     }
@@ -271,7 +271,7 @@ void * __fastcall D2FILE_AllocAndLoadD2File(D2PoolManagerStrc * pMemory, char * 
 }
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-static int __stdcall FindMPQOnCd(char * pszMpqName, uint32_t nPriority, D2ArchiveStrc * * ppArchive, LPSTR szText) {
+static int __stdcall sFindMPQOnCd(char * pszMpqName, uint32_t nPriority, D2ArchiveStrc * * ppArchive, LPSTR szText) {
     // First the directory the game was started from.
     GetModuleFileNameA(nullptr, szText, MAX_PATH);
     szText[MAX_PATH - 1] = '\0';
@@ -318,7 +318,7 @@ static int __stdcall FindMPQOnCd(char * pszMpqName, uint32_t nPriority, D2Archiv
 #endif
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-static D2ArchiveStrc * __stdcall FindMpqFromDiskOrCd(char * pszMpqName, uint32_t nPriority, D2ArchiveStrc * pArchive, LPSTR szText) {
+static D2ArchiveStrc * __stdcall sFindMpqFromDiskOrCd(char * pszMpqName, uint32_t nPriority, D2ArchiveStrc * pArchive, LPSTR szText) {
     uint32_t nFlags = 2;
     if (pArchive) { // on entry the slot is the "also search the CD" flag
       nFlags = 3;
@@ -347,7 +347,7 @@ static D2ArchiveStrc * __stdcall FindMpqFromDiskOrCd(char * pszMpqName, uint32_t
     }
 
     {
-      bOpenedFromCd = FindMPQOnCd(pszMpqName, nPriority, &pArchive, szText);
+      bOpenedFromCd = sFindMPQOnCd(pszMpqName, nPriority, &pArchive, szText);
       pArchive = bOpenedFromCd ? pArchive : nullptr;
     }
     return pArchive;
@@ -356,13 +356,13 @@ static D2ArchiveStrc * __stdcall FindMpqFromDiskOrCd(char * pszMpqName, uint32_t
 
 #if defined(_WIN32) || !D2_MAC_CARBON
 // @sourcefile .\SRC\Archive.cpp
-D2FogArchiveStrc * __fastcall ARCHIVE_LoadMPQ(char * szMpqFileName, int32_t nZero, ::fpRequiredUserAction nfpRequiredUserAction, int32_t nTimeTBC) {
+D2FogArchiveStrc * __fastcall ArchiveLoadMPQ(char * szMpqFileName, int32_t nZero, ::fpRequiredUserAction nfpRequiredUserAction, int32_t nTimeTBC) {
     BOOL BVar1;
     D2FogArchiveStrc* pFogArchive = D2_NEW_AT(D2FogArchiveStrc, ".\\SRC\\Archive.cpp", 0x20a);
     pFogArchive->hArchive = 0;
     while (true) {
       D2ArchiveStrc* pArchive;
-      pArchive = FindMpqFromDiskOrCd(szMpqFileName, nTimeTBC, (D2ArchiveStrc*)(intptr_t)nZero, pFogArchive->szArchivePath);
+      pArchive = sFindMpqFromDiskOrCd(szMpqFileName, nTimeTBC, (D2ArchiveStrc*)(intptr_t)nZero, pFogArchive->szArchivePath);
       pFogArchive->hArchive = pArchive;
       if (pArchive) {
         return pFogArchive;
@@ -391,7 +391,7 @@ D2FogArchiveStrc * __fastcall ARCHIVE_LoadMPQ(char * szMpqFileName, int32_t nZer
 
 // @sourcefile .\SRC\Archive.cpp
 // 1.14d mac: 002b6e68
-void __fastcall ARCHIVE_FreeMpqFile(D2FogArchiveStrc * pFogArchive) {
+void __fastcall ArchiveFreeMpqFile(D2FogArchiveStrc * pFogArchive) {
     if (pFogArchive->hArchive) {
       Storm::Source::SFile::SFileCloseArchive(pFogArchive->hArchive);
     }
@@ -401,7 +401,7 @@ void __fastcall ARCHIVE_FreeMpqFile(D2FogArchiveStrc * pFogArchive) {
 }
 
 // 1.14d mac: 002b6f3c
-pfnFaultError __fastcall RegisterExitFunction(pfnFaultError pfnNewCallback) {
+pfnFaultError __fastcall RegisterExitFunc(pfnFaultError pfnNewCallback) {
     pfnFaultError pfnPrevCallback = g_pfnFaultErrorCallback;
     g_pfnFaultErrorCallback = pfnNewCallback;
     return pfnPrevCallback;
@@ -423,7 +423,7 @@ void __fastcall FAULT_ShowErrorAndTerminate(LPCSTR szText) {
 #endif
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-int __fastcall FAULT_ShowErrorMessageBox(LPCSTR szText) {
+int __fastcall FaultShowErrorMessageBox(LPCSTR szText) {
     MessageBoxA((HWND)0x0, szText, lpCaption_006cc848, 0x2010);
     return 1;
 }
@@ -444,7 +444,7 @@ void __fastcall FAULT_FormatAndShowError(LPCSTR szFile, int nLine, LPCSTR szExpr
 }
 #endif
 
-StormLinkStrc * __fastcall LINKEDLIST_GetNodePointer(StormLinkStrc * pLink, int, intptr_t nLinkOffset) {
+StormLinkStrc * __fastcall LinkedListGetNodePointer(StormLinkStrc * pLink, int, intptr_t nLinkOffset) {
     StormLinkStrc* pResult;
     intptr_t pNextItem = pLink->pNext;
     if (pNextItem < 0) {
@@ -462,20 +462,20 @@ StormLinkStrc * __fastcall LINKEDLIST_GetNodePointer(StormLinkStrc * pLink, int,
 
 // TSLink<TMESSAGESOURCE>::Unlink: removes one link from its list and clears it.
 // Named per redivivus issue #35; a TSLink member used by every TSList<TMESSAGESOURCE> operation.
-void __fastcall TSLink_TMESSAGESOURCE_Unlink(StormLinkStrc * pLink) {
+void __fastcall TSLinkTMessageSourceUnlink(StormLinkStrc * pLink) {
     StormLinkStrc* pPrevLink = pLink->pPrevLink;
     if (!pPrevLink) {
       return;
     }
 
-    StormLinkStrc* pNextLink = vc8_thiscall(LINKEDLIST_GetNodePointer)(pLink, -1);
+    StormLinkStrc* pNextLink = vc8_thiscall(LinkedListGetNodePointer)(pLink, -1);
     pNextLink->pPrevLink = pPrevLink;
     pLink->pPrevLink->pNext = pLink->pNext;
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
 }
 
-D2_INLINE StormLinkStrc * __fastcall LINKEDLIST_GetOffset(StormLinkedListStrc * pList, int, void * pItem) {
+D2_INLINE StormLinkStrc * __fastcall LinkedListGetOffset(StormLinkedListStrc * pList, int, void * pItem) {
     return pItem ? (StormLinkStrc*)(pList->nLinkOffset + (char*)pItem) : &pList->head;
 }
 
@@ -486,15 +486,15 @@ void __fastcall LINKEDLIST_SetNodeValue(StormLinkedListStrc * pNode, int, int32_
     pNode->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-void __fastcall LINKEDLIST_InsertNode(StormLinkedListStrc * pList, int, void * pNewItem, int32_t nInsertMode, void * pRefItem) {
+void __fastcall LinkedListInsertNode(StormLinkedListStrc * pList, int, void * pNewItem, int32_t nInsertMode, void * pRefItem) {
     StormLinkStrc* pAnchorLink;
     StormLinkStrc* pPrevLinkField;
-    StormLinkStrc* pNodeLink = vc8_thiscall(LINKEDLIST_GetOffset)(pList, pNewItem);
+    StormLinkStrc* pNodeLink = vc8_thiscall(LinkedListGetOffset)(pList, pNewItem);
     if (pNodeLink->pPrevLink) {
-      TSLink_TMESSAGESOURCE_Unlink(pNodeLink);
+      TSLinkTMessageSourceUnlink(pNodeLink);
     }
     if (pRefItem) {
-      pAnchorLink = vc8_thiscall(LINKEDLIST_GetOffset)(pList, pRefItem);
+      pAnchorLink = vc8_thiscall(LinkedListGetOffset)(pList, pRefItem);
     } else {
       pAnchorLink = &pList->head;
     }
@@ -504,7 +504,7 @@ void __fastcall LINKEDLIST_InsertNode(StormLinkedListStrc * pList, int, void * p
         {
           pNodeLink->pPrevLink = pAnchorLink;
           pNodeLink->pNext = pAnchorLink->pNext;
-          pPrevLinkField = vc8_thiscall(LINKEDLIST_GetNodePointer)(pAnchorLink, pList->nLinkOffset);
+          pPrevLinkField = vc8_thiscall(LinkedListGetNodePointer)(pAnchorLink, pList->nLinkOffset);
           pPrevLinkField->pPrevLink = pNodeLink;
           pAnchorLink->pNext = (intptr_t)pNewItem;
           break;
@@ -521,7 +521,7 @@ void __fastcall LINKEDLIST_InsertNode(StormLinkedListStrc * pList, int, void * p
 }
 
 intptr_t __fastcall LINKEDLIST_GetNodeAt(int * pList, int, void * nOffset) {
-    StormLinkStrc* pListNode = vc8_thiscall(LINKEDLIST_GetOffset)((StormLinkedListStrc*)pList, nOffset);
+    StormLinkStrc* pListNode = vc8_thiscall(LinkedListGetOffset)((StormLinkedListStrc*)pList, nOffset);
     intptr_t nNodeValue = pListNode->pNext;
     if (nNodeValue > 0) {
       return nNodeValue;
@@ -531,23 +531,23 @@ intptr_t __fastcall LINKEDLIST_GetNodeAt(int * pList, int, void * nOffset) {
     return nNodeValue;
 }
 
-void __fastcall LINKEDLIST_RemoveNode(int * pList, int, StormFaultHandlerNodeStrc * pItem) {
-    StormLinkStrc* pNodeLink = vc8_thiscall(LINKEDLIST_GetOffset)((StormLinkedListStrc*)pList, pItem);
-    TSLink_TMESSAGESOURCE_Unlink(pNodeLink);
+void __fastcall LinkedListRemoveNode(int * pList, int, StormFaultHandlerNodeStrc * pItem) {
+    StormLinkStrc* pNodeLink = vc8_thiscall(LinkedListGetOffset)((StormLinkedListStrc*)pList, pItem);
+    TSLinkTMessageSourceUnlink(pNodeLink);
 }
 
 // @wasnamed LinkedListGetCount6 - one name on two different functions.
-// @evidence Calls LINKEDLIST_GetOffset(nOffset,p) then returns node[+4].
+// @evidence Calls LinkedListGetOffset(nOffset,p) then returns node[+4].
 // It counts nothing. 00426a60 is the real count (returns max(pList[+8],0)).
 // @caveat no xrefs - an inlined Storm TS-list template instance. Name is body-derived, not recovered.
 intptr_t __fastcall LINKEDLIST_GetNodeLinkAtOffset(int * pList, int, void * nOffset) {
-    StormLinkStrc* pListNode = vc8_thiscall(LINKEDLIST_GetOffset)((StormLinkedListStrc*)pList, nOffset);
+    StormLinkStrc* pListNode = vc8_thiscall(LinkedListGetOffset)((StormLinkedListStrc*)pList, nOffset);
     return pListNode->pNext;
 }
 
 // TSList<TMESSAGESOURCE>::UnlinkAll: unlinks every node without freeing it.
 // Named per redivivus issue #35; T from gFaultHandlerList, whose nodes are allocated with .?AUTMESSAGESOURCE@@ (0072f9fc).
-void __fastcall TSList_TMESSAGESOURCE_UnlinkAll(StormLinkedListStrc * pList) {
+void __fastcall TSListTMessageSourceUnlinkAll(StormLinkedListStrc * pList) {
     StormFaultHandlerNodeStrc* pItem;
     while (true) {
       pItem = (StormFaultHandlerNodeStrc*)pList->head.pNext;
@@ -559,18 +559,18 @@ void __fastcall TSList_TMESSAGESOURCE_UnlinkAll(StormLinkedListStrc * pList) {
         break;
       }
 
-      vc8_thiscall(LINKEDLIST_RemoveNode)(&pList->nLinkOffset, pItem);
+      vc8_thiscall(LinkedListRemoveNode)(&pList->nLinkOffset, pItem);
     }
 }
 
 // TSList<TMESSAGESOURCE>::~TSList: UnlinkAll, then unlinks the terminator link. No direct callers; byte-identical to 005176d3.
 // Named per redivivus issue #35; T from the UnlinkAll it calls.
 void __fastcall TSList_TMESSAGESOURCE_Destructor(StormLinkedListStrc * pList) {
-    TSList_TMESSAGESOURCE_UnlinkAll(pList);
-    TSLink_TMESSAGESOURCE_Unlink(&pList->head);
+    TSListTMessageSourceUnlinkAll(pList);
+    TSLinkTMessageSourceUnlink(&pList->head);
 }
 
-void * __fastcall LINKEDLIST_AllocAndInsertNode(StormLinkedListStrc * pList, int, int32_t nInsertMode, int32_t nExtraSize, uint32_t dwFlags) {
+void * __fastcall LinkedListAllocAndInsertNode(StormLinkedListStrc * pList, int, int32_t nInsertMode, int32_t nExtraSize, uint32_t dwFlags) {
     uint32_t* pNewNodeNew = (uint32_t*)Storm::Source::SMem::SMemAlloc(nExtraSize + sizeof(StormFaultHandlerNodeStrc), s___AUTMESSAGESOURCE___0072f9fc, -2, dwFlags | 8);
     uint32_t* pNewNode;
     if (pNewNodeNew) {
@@ -581,14 +581,14 @@ void * __fastcall LINKEDLIST_AllocAndInsertNode(StormLinkedListStrc * pList, int
       pNewNode = 0;
     }
     if (nInsertMode) {
-      vc8_thiscall(LINKEDLIST_InsertNode)(pList, pNewNode, nInsertMode, nullptr);
+      vc8_thiscall(LinkedListInsertNode)(pList, pNewNode, nInsertMode, nullptr);
     }
 
     return pNewNode;
 }
 
-FILE * __fastcall LINKEDLIST_DetachNode(FILE * pFile, int, uint8_t bFree) {
-    TSLink_TMESSAGESOURCE_Unlink((StormLinkStrc*)pFile);
+FILE * __fastcall LinkedListDetachNode(FILE * pFile, int, uint8_t bFree) {
+    TSLinkTMessageSourceUnlink((StormLinkStrc*)pFile);
     if (bFree & 1) {
       Storm::Source::SMem::OperatorDeleteShim(pFile);
     }
@@ -599,54 +599,54 @@ FILE * __fastcall LINKEDLIST_DetachNode(FILE * pFile, int, uint8_t bFree) {
 // Second out-of-line copy of TSList<TMESSAGESOURCE>::~TSList, byte-identical to 00517658. No direct callers; the address suffix keeps the two apart.
 // Named per redivivus issue #35; T from the UnlinkAll it calls.
 void __fastcall TSList_TMESSAGESOURCE_Destructor_5176d3(StormLinkedListStrc * pList) {
-    TSList_TMESSAGESOURCE_UnlinkAll(pList);
-    TSLink_TMESSAGESOURCE_Unlink(&pList->head);
+    TSListTMessageSourceUnlinkAll(pList);
+    TSLinkTMessageSourceUnlink(&pList->head);
 }
 
 // TSList<TMESSAGESOURCE>::Clear: unlinks and SMemFrees every node.
 // Named per redivivus issue #35; T from the delete tag .?AUTMESSAGESOURCE@@ (0072f9fc).
-void __fastcall TSList_TMESSAGESOURCE_Clear(StormLinkedListStrc * pListHead) {
+void __fastcall TSListTMessageSourceClear(StormLinkedListStrc * pListHead) {
     while (true) {
       FILE* pObject = (intptr_t)pListHead->head.pNext > 0 ? (FILE*)pListHead->head.pNext : nullptr;
       if (!pObject) {
         break;
       }
 
-      vc8_thiscall(LINKEDLIST_DetachNode)(pObject, 0);
+      vc8_thiscall(LinkedListDetachNode)(pObject, 0);
       Storm::Source::SMem::SMemFree(pObject, s___AUTMESSAGESOURCE___0072f9fc, -2, 0);
     }
 }
 
 intptr_t __fastcall LINKEDLIST_FindNode(int * pList, int, void * pNode) {
     intptr_t nNodeValue = vc8_thiscall(LINKEDLIST_GetNodeAt)(pList, pNode);
-    vc8_thiscall(LINKEDLIST_DetachNode)((FILE*)pNode, 0);
+    vc8_thiscall(LinkedListDetachNode)((FILE*)pNode, 0);
     Storm::Source::SMem::SMemFree(pNode, s___AUTMESSAGESOURCE___0072f9fc, -2, 0);
     return nNodeValue;
 }
 
-void AtexitCleanup_FreeLinkedListAndCritSec() {
+void AtexitCleanupFreeLinkedListAndCritSec() {
     EnterCriticalSection(&gcsErrorHandlerList);
-    TSList_TMESSAGESOURCE_Clear(&gFaultHandlerList);
+    TSListTMessageSourceClear(&gFaultHandlerList);
     LeaveCriticalSection(&gcsErrorHandlerList);
     DeleteCriticalSection(&gcsErrorHandlerList);
     gbFaultHandlerListInitialized = 0;
 }
 
-void __fastcall FAULT_RegisterErrorHandler(pfnStormErrorHandler pfnHandler) {
+void __fastcall FaultRegisterErrorHandler(pfnStormErrorHandler pfnHandler) {
     if (!gbFaultHandlerListInitialized) {
       /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gcsErrorHandlerList);
-      atexit(AtexitCleanup_FreeLinkedListAndCritSec);
+      atexit(AtexitCleanupFreeLinkedListAndCritSec);
       gbFaultHandlerListInitialized = 1;
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gcsErrorHandlerList);
-    StormFaultHandlerNodeStrc* pHandlerNode = (StormFaultHandlerNodeStrc*)vc8_thiscall(LINKEDLIST_AllocAndInsertNode)(&gFaultHandlerList, 1, 0, 0);
+    StormFaultHandlerNodeStrc* pHandlerNode = (StormFaultHandlerNodeStrc*)vc8_thiscall(LinkedListAllocAndInsertNode)(&gFaultHandlerList, 1, 0, 0);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pHandlerNode->pfnHandler = pfnHandler;
     LeaveCriticalSection(&gcsErrorHandlerList);
 }
 
 // 1.14d mac: 002b6f56
-void __fastcall FAULT_LookupErrorString(uint32_t nErrorCode, char * szText, int32_t nMaxLen) {
+void __fastcall FaultFindErrorString(uint32_t nErrorCode, char * szText, int32_t nMaxLen) {
     if (gbFaultHandlerListInitialized) {
       EnterCriticalSection(&gcsErrorHandlerList);
       for (StormFaultHandlerNode* pErrorHandler = (intptr_t)gFaultHandlerList.head.pNext > 0 ? (StormFaultHandlerNode*)gFaultHandlerList.head.pNext : nullptr; (intptr_t)pErrorHandler > 0; pErrorHandler = (StormFaultHandlerNode*)(pErrorHandler ? (StormLinkStrc*)(gFaultHandlerList.nLinkOffset + (char*)pErrorHandler) : &gFaultHandlerList.head)->pNext) {
@@ -668,7 +668,7 @@ void FAULT_ShowFormattedError(uint32_t nErrorCode, ...) {
     va_start(__va, nErrorCode);
     char szFormattedMsg[512];
     char szErrorMsg[512];
-    FAULT_LookupErrorString(nErrorCode, szErrorMsg, 0x200);
+    FaultFindErrorString(nErrorCode, szErrorMsg, 0x200);
     /* va_list arglist for wvsprintfA */ /* LPCSTR param_2 for wvsprintfA */ /* LPSTR param_1 for wvsprintfA */ wvsprintfA(szFormattedMsg, szErrorMsg, __va);
     int nMsgBoxResult = MessageBoxA((HWND)0x0, szFormattedMsg, "Diablo 2.EXE", 0x2215);
     if (nMsgBoxResult != 4) {
@@ -683,39 +683,39 @@ void FAULT_ShowFormattedErrorAndTerminate(uint32_t nErrorCode, ...) {
     va_start(__va, nErrorCode);
     char szFormattedMsg[512];
     char szErrorMsg[512];
-    FAULT_LookupErrorString(nErrorCode, szErrorMsg, 0x200);
+    FaultFindErrorString(nErrorCode, szErrorMsg, 0x200);
     /* va_list arglist for wvsprintfA */ /* LPCSTR param_2 for wvsprintfA */ /* LPSTR param_1 for wvsprintfA */ wvsprintfA(szFormattedMsg, szErrorMsg, __va);
     FAULT_ShowErrorAndTerminate(szFormattedMsg);
 }
 #endif
 
 // 1.14d mac: 002b7030
-void FAULT_ShowFormattedErrorWithArgs(uint32_t nErrorCode, ...) {
+void FaultShowFormattedErrorWithArgs(uint32_t nErrorCode, ...) {
     va_list __va;
     va_start(__va, nErrorCode);
     char szFormattedMsg[512];
     char szErrorMsg[512];
-    FAULT_LookupErrorString(nErrorCode, szErrorMsg, 0x200);
+    FaultFindErrorString(nErrorCode, szErrorMsg, 0x200);
     #if !defined(_WIN32) && D2_MAC_CARBON
     vsprintf(szFormattedMsg, szErrorMsg, __va);
-    // FAULT_ShowErrorMessageBox, which the Mac build has inlined
+    // FaultShowErrorMessageBox, which the Mac build has inlined
     MessageBoxA((HWND)0x0, szFormattedMsg, lpCaption_006cc848, 0x2010);
 #else
     /* va_list arglist for wvsprintfA */ /* LPCSTR param_2 for wvsprintfA */ /* LPSTR param_1 for wvsprintfA */ wvsprintfA(szFormattedMsg, szErrorMsg, __va);
-    FAULT_ShowErrorMessageBox(szFormattedMsg);
+    FaultShowErrorMessageBox(szFormattedMsg);
 #endif
 }
 
-LPVOID __fastcall D2MEM_VirtualAlloc(SIZE_T nSize) {
+LPVOID __fastcall D2MemVirtualAlloc(SIZE_T nSize) {
     LPVOID pMemory = VirtualAlloc((LPVOID)0x0, nSize, 0x3000, 0x40);
     return pMemory;
 }
 
-void __fastcall D2MEM_VirtualFree(LPVOID pAddress) {
+void __fastcall D2MemVirtualFree(LPVOID pAddress) {
     /* DWORD dwFreeType for VirtualFree */ /* SIZE_T dwSize for VirtualFree */ /* LPVOID lpAddress for VirtualFree */ VirtualFree(pAddress, 0, 0x8000);
 }
 
-void __fastcall D2MEM_CopyRows(char * pCharSelComp, uint8_t * pSrc, int32_t nDstStride, int32_t nSrcStride, int32_t nRows, uint32_t nBytesPerRow) {
+void __fastcall D2MemCopyRows(char * pCharSelComp, uint8_t * pSrc, int32_t nDstStride, int32_t nSrcStride, int32_t nRows, uint32_t nBytesPerRow) {
 #if defined(_MSC_VER) && defined(_M_IX86)
     int32_t nSrcSkip = nSrcStride - nBytesPerRow;
     int32_t nDstSkip = nDstStride - nBytesPerRow;
@@ -873,7 +873,7 @@ BOOL __fastcall D2MEM_CompareBytes(uint8_t * pBuf1, uint8_t * pBuf2, uint32_t nB
 }
 
 // 1.14d mac: 002b6eb6
-int32_t D2MEM_FindLowestSetBit(uint32_t dwMask) {
+int32_t D2MemFindLowestSetBit(uint32_t dwMask) {
     if (!dwMask) {
       return 0;
     }
@@ -895,7 +895,7 @@ int32_t D2MEM_FindLowestSetBit(uint32_t dwMask) {
 }
 
 #if defined(_WIN32)
-int32_t __fastcall D2FILE_VerifySignatureWinTrust(LPCSTR szText) {
+int32_t __fastcall D2FileVerifySignatureWinTrust(LPCSTR szText) {
     uint32_t nVerifyResult;
     LPWSTR pWideStr;
     LONG nTrustResult;
@@ -962,7 +962,7 @@ int32_t __fastcall D2FILE_VerifySignatureWinTrust(LPCSTR szText) {
 
 #if defined(_WIN32)
 // Extracts signer organization from signed file's certificate. Converts file path to wide char, queries certificate store, retrieves X.509 certificate, extracts organization field (OID 2.5.4.10), converts back to ANSI.
-bool __fastcall D2FILE_GetSignerOrganization(LPCSTR szFilePath, LPSTR szOrgOut, int32_t nOrgMaxLen) {
+bool __fastcall D2FileGetSignerOrganization(LPCSTR szFilePath, LPSTR szOrgOut, int32_t nOrgMaxLen) {
     // codegen-chosen: every local declared up front in the original's order, which sets its frame
     bool bGotOrg;
     int nWideLen;
@@ -1039,7 +1039,7 @@ bool __fastcall D2FILE_GetSignerOrganization(LPCSTR szFilePath, LPSTR szOrgOut, 
 }
 #endif
 
-uint32_t __fastcall CRC32_Calculate(uint8_t * pbData, int nLen) {
+uint32_t __fastcall CRC32Calc(uint8_t * pbData, int nLen) {
     // Static local variables (originally global data)
     static uint32_t CRC32_LookupTable[2084] = {
     0x0,
@@ -3126,7 +3126,7 @@ uint32_t __fastcall CRC32_Calculate(uint8_t * pbData, int nLen) {
     0x11cf33ad,
     0x6f81,
     0x6e1520c0
-}; D2_STATIC_GUARD(CRC32_LookupTable, "D2Hell::CRC32_Calculate::CRC32_LookupTable");
+}; D2_STATIC_GUARD(CRC32_LookupTable, "D2Hell::CRC32Calc::CRC32_LookupTable");
 
     if (!nLen) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40);
@@ -3144,7 +3144,7 @@ uint32_t __fastcall CRC32_Calculate(uint8_t * pbData, int nLen) {
 }
 
 // 1.14d mac: 002b7202
-int __fastcall SSTR_StringLength(char * szText) {
+int __fastcall StringLength(char * szText) {
     int nLength = 0;
     char cChar = *szText;
     while (cChar != '\0') {
@@ -3462,23 +3462,23 @@ char * __fastcall FOG_FindCharInString(char * szText, char cSearchChar) {
 // the self-reference. The emitted C++ must read
 //   gFaultHandlerList.head.pNext = (void *)~(uintptr_t)&gFaultHandlerList.head;
 // A rebuilt image that stores the literal 0xff8d05e7 makes
-// LINKEDLIST_GetNodePointer return ~0xff8d05e7 == 0x0072fa18, i.e. a write to
+// LinkedListGetNodePointer return ~0xff8d05e7 == 0x0072fa18, i.e. a write to
 // the ORIGINAL image address. Address-relative, not a constant.
-void StaticInit_gFaultHandlerList() {
+void StaticInitGFaultHandlerList() {
     gFaultHandlerList.head.pNext = ~(uintptr_t)&gFaultHandlerList.head;
-    atexit(StaticFini_gFaultHandlerList);
+    atexit(StaticFiniGFaultHandlerList);
 }
 
-void StaticFini_gFaultHandlerList() {
-    TSList_TMESSAGESOURCE_UnlinkAll(&gFaultHandlerList);
-    TSLink_TMESSAGESOURCE_Unlink(&gFaultHandlerList.head);
+void StaticFiniGFaultHandlerList() {
+    TSListTMessageSourceUnlinkAll(&gFaultHandlerList);
+    TSLinkTMessageSourceUnlink(&gFaultHandlerList.head);
 }
 
 } // namespace D2Hell
 
 // The Mac-only walk over the mounted volumes that the archive code runs before it opens the game
 // archives. The binary's file-map puts it in Bnclient/D2Hell/SRC/Archive.cpp, between
-// D2FILE_AllocAndLoadD2File and ARCHIVE_LoadMPQ.
+// D2FileAllocAndLoadD2File and ArchiveLoadMPQ.
 #if !defined(_WIN32) && D2_MAC_CARBON
 
 #include <Carbon/Carbon.h>
@@ -3527,7 +3527,7 @@ int ARCHIVE_UnmountCdVolumes(void) {
 // (twice, the second time with a forward-slash-stripped copy of the path) and then from every
 // mounted volume the CD check accepts, where Windows walks the logical drives. The Mac
 // allocations carry the Mac build's __FILE__ of SRC/Archive.cpp, which this unit cannot produce.
-D2FogArchiveStrc* D2Hell::ARCHIVE_LoadMPQ(char* szMpqFileName, int32_t nZero, ::fpRequiredUserAction nfpRequiredUserAction, int32_t nTimeTBC) {
+D2FogArchiveStrc* D2Hell::ArchiveLoadMPQ(char* szMpqFileName, int32_t nZero, ::fpRequiredUserAction nfpRequiredUserAction, int32_t nTimeTBC) {
     D2FogArchiveStrc* pFogArchive = D2_NEW_AT(D2FogArchiveStrc, D2HELL_MAC_ARCHIVE_FILE, 0x20a);
     pFogArchive->hArchive = 0;
     uint32_t nFlags = (nZero != 0) | 2;

@@ -55,7 +55,7 @@ bool gbTablesLoaded = false;
 bool OpenDataArchives() {
     const BOOL bDirect = Fog::Source::SFile::GetUseDirectCommand();
     for (ServerArchive & a : gaServerArchives) {
-        a.pArchive = D2Hell::ARCHIVE_LoadMPQ((char *)a.szName, 0, nullptr, a.nPriority);
+        a.pArchive = D2Hell::ArchiveLoadMPQ((char *)a.szName, 0, nullptr, a.nPriority);
         LogInfo("archive %s: %s", a.szName, a.pArchive ? "open" : "not found");
         if (!a.pArchive && a.bRequired && !bDirect) {
             return false;
@@ -79,7 +79,7 @@ void CloseDataArchives() {
     D2Win::Src::D2WinArchive::MPQ_patch_d2 = nullptr;
     for (int i = (int)(sizeof(gaServerArchives) / sizeof(gaServerArchives[0])) - 1; i >= 0; i--) {
         if (gaServerArchives[i].pArchive) {
-            D2Hell::ARCHIVE_FreeMpqFile(gaServerArchives[i].pArchive);
+            D2Hell::ArchiveFreeMpqFile(gaServerArchives[i].pArchive);
             gaServerArchives[i].pArchive = nullptr;
         }
     }

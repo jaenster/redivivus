@@ -329,7 +329,7 @@ static void * __stdcall sLoadCofFile(D2CofCacheStrc * pTextureCache, char * szPa
       memset(pEntry, 0, sizeof(*pEntry));
       pEntry->dwFlags |= 1;
       strcpy(pEntry->szName, szFilename);
-      pEntry->pFileData = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, &pEntry->nFileSize, ".\\ENGINE\\Gfx.cpp", 0xe0);
+      pEntry->pFileData = (uint8_t*)D2Hell::D2FileAllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, &pEntry->nFileSize, ".\\ENGINE\\Gfx.cpp", 0xe0);
       if (!pEntry->pFileData) {
         return nullptr;
       }
@@ -360,7 +360,7 @@ static void __stdcall sLoadAndHashCofArchive(char * szPath, D2CofCacheStrc * pCa
 
     int32_t nSrcLine = 0x10b;
     char* pNameEnd = ".\\ENGINE\\Gfx.cpp";
-    D2CofTextureCacheEntryStrc* pEntry = (D2CofTextureCacheEntryStrc*)D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, (uint32_t*)&pCache->nCacheEntryCount, pNameEnd, nSrcLine);
+    D2CofTextureCacheEntryStrc* pEntry = (D2CofTextureCacheEntryStrc*)D2Hell::D2FileAllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, (uint32_t*)&pCache->nCacheEntryCount, pNameEnd, nSrcLine);
     pCache->pCacheMemory = pEntry;
     if (!pEntry) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10c);

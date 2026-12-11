@@ -129,7 +129,7 @@ static void sInitFontCache(int32_t nFontIndex) {
 
     int32_t nAllocLine = 0xb5;
     char* szAllocFile = ".\\Src\\D2WinFont.cpp";
-    D2FontTableHeaderStrc* pFontTable = (D2FontTableHeaderStrc*)D2Hell::D2FILE_AllocAndLoadD2File(D2WinArchive::GetMemoryPool(), szFontTablePath, 0, szAllocFile, nAllocLine);
+    D2FontTableHeaderStrc* pFontTable = (D2FontTableHeaderStrc*)D2Hell::D2FileAllocAndLoadD2File(D2WinArchive::GetMemoryPool(), szFontTablePath, 0, szAllocFile, nAllocLine);
     gaFontCache[nFontIndex].pFontTable = pFontTable;
     gaFontCache[nFontIndex].pFontTableHeader = pFontTable;
     gaFontCache[nFontIndex].pGlyphs = (D2FontGlyphStrc*)(pFontTable + 1);
@@ -522,7 +522,7 @@ void __fastcall DrawVerticalCroppedText(uint16_t * wszText, int32_t nX, uint32_t
           if (eRendererMode != RENDERER_Direct3D) {
             sGfxData.pDC6 = *gppDC6FontCache;
             sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
-            int32_t nHeight = D2CMP::SRC::CelCmp::GetDC6Height(D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockFromGfxData(&sGfxData));
+            int32_t nHeight = D2CMP::SRC::CelCmp::GetDC6Height(D2CMP::SRC::CelCmp::CelCmpGetDC6BlockFromGfxData(&sGfxData));
             if (nCropStartY + nCropHeight <= nHeight) {
               D2gfx::D2GFX::DrawVerticalCropImage(&sGfxData, nX, nY, nCropStartY, nCropHeight, DRAW_SOLID);
             } else {
@@ -820,7 +820,7 @@ void __fastcall ImageDrawDC6ImageOnScreen(DC6 * pDC6, int32_t nPosX, int32_t nPo
     if (nAlignment == 1 || nAlignment == 2) {
       for (uint32_t nFrame = 0; nFrame < nFrameCount; ++nFrame) {
         sGfxData.nFrameNumber = nFrame;
-        DC6Block* pBlock = D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockFromGfxData(&sGfxData);
+        DC6Block* pBlock = D2CMP::SRC::CelCmp::CelCmpGetDC6BlockFromGfxData(&sGfxData);
         nTotalWidth += D2CMP::SRC::CelCmp::GetDC6Width(pBlock);
       }
 

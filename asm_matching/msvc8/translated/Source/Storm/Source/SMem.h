@@ -128,7 +128,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2FogLargeBlockHdrStrc {
 namespace Storm { namespace Source { namespace SMem {
 
 // Function declarations
-// Global operator delete: frees p through Storm SMemFree with the delete source tag, and ignores null. Counterpart of MISC_OperatorNewShim.
+// Global operator delete: frees p through Storm SMemFree with the delete source tag, and ignores null. Counterpart of OperatorNewShim.
 // The CRT and std scalar deleting destructors call it, so it is the linked global operator delete.
 __declspec(noinline) inline void OperatorDeleteShim(void * p);
 int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_t * * ppOutBlock, int * pnInfo);

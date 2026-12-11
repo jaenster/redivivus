@@ -1997,8 +1997,8 @@ void CheckColorTxtOverride() {
       return;
     }
 
-    D2Hell::D2FILE_ReadFile(nullptr, pFileHandle, &byColorByte, 1);
-    D2Hell::D2FILE_CloseFile(nullptr, pFileHandle);
+    D2Hell::D2FileReadFile(nullptr, pFileHandle, &byColorByte, 1);
+    D2Hell::D2FileCloseFile(nullptr, pFileHandle);
     if (byColorByte != '1') {
       return;
     }
@@ -2190,7 +2190,7 @@ void __stdcall InitClientSide() {
       Msg::SendSaveFile(1);
     }
 
-    D2Hell::RegisterExitFunction((pfnFaultError)ExitFunc);
+    D2Hell::RegisterExitFunc((pfnFaultError)ExitFunc);
     PalShift::InitPal();
     D2CMP::Pallete::PaletteInitItemPalettes();
     UI::Draw::AdjustMemoryBudget(gClientGameData.gpClientPoolManager, 1);

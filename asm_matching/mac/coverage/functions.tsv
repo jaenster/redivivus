@@ -4621,7 +4621,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0012b810	0012b91c	268	D2CMP::SRC::CelCmp::FixupPointersAndPrepare	D2CMP/SRC/CelCmp.cpp	00601340		D2CMP/SRC/CelCmp.cpp
 0012b91c	0012ba21	261	D2CMP::SRC::CelCmp::DeleteCellFile	D2CMP/SRC/CelCmp.cpp	00601a50		D2CMP/SRC/CelCmp.cpp
 0012ba21	0012bbcd	428	D2CMP::CelCmp::DrawCelFrame		006014c0		D2CMP/SRC/CelCmp.cpp
-0012bbcd	0012bc75	168	D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockFromGfxData		00601840		D2CMP/SRC/CelCmp.cpp
+0012bbcd	0012bc75	168	D2CMP::SRC::CelCmp::CelCmpGetDC6BlockFromGfxData		00601840		D2CMP/SRC/CelCmp.cpp
 0012bc75	0012bcb3	62	D2CMP::SRC::CelCmp::GetDC6Width		006018c0		D2CMP/SRC/CelCmp.cpp
 0012bcb3	0012bcf1	62	D2CMP::SRC::CelCmp::GetDC6Height		006018f0		D2CMP/SRC/CelCmp.cpp
 0012bcf1	0012bd2f	62	D2CMP::SRC::CelCmp::GetDC6OffsetX		00601920		D2CMP/SRC/CelCmp.cpp
@@ -10130,25 +10130,25 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002b64d5	002b652b	86	FUN_002b64d5				
 002b652b	002b6584	89	MACGFX_CompareDisplayModes				
 002b6584	002b65dc	88	D2Common::DATATBLS::DataTbls::CheckIfFileExists		00516e46		
-002b65dc	002b661f	67	Bnclient::BNetGW::D2FILE_CloseFile		00516e84		Bnclient/BNetGW.cpp
-002b661f	002b66d5	182	Bnclient::BNetGW::D2FILE_GetFileSize		00516eab		Bnclient/BNetGW.cpp
-002b66d5	002b678f	186	D2FILE_SeekFile		00516f14		
-002b678f	002b6888	249	D2FILE_ReadFile		00516f85		
-002b6888	002b692a	162	Bnclient::D2Hell::Archive::D2FILE_AllocAndLoadD2File	D2Hell/SRC/Archive.cpp	00517079		Bnclient/D2Hell/SRC/Archive.cpp
+002b65dc	002b661f	67	Bnclient::BNetGW::D2FileCloseFile		00516e84		Bnclient/BNetGW.cpp
+002b661f	002b66d5	182	Bnclient::BNetGW::D2FileGetFileSize		00516eab		Bnclient/BNetGW.cpp
+002b66d5	002b678f	186	D2FileSeekFile		00516f14		
+002b678f	002b6888	249	D2FileReadFile		00516f85		
+002b6888	002b692a	162	Bnclient::D2Hell::Archive::D2FileAllocAndLoadD2File	D2Hell/SRC/Archive.cpp	00517079		Bnclient/D2Hell/SRC/Archive.cpp
 002b692a	002b69ff	213	Bnclient::D2Hell::Archive::FUN_002b692a			0	Bnclient/D2Hell/SRC/Archive.cpp
-002b69ff	002b6e68	1129	Fog::Archive::ARCHIVE_LoadMPQ	D2Hell/SRC/Archive.cpp	00517332		Bnclient/D2Hell/SRC/Archive.cpp
-002b6e68	002b6eb6	78	Fog::Archive::ARCHIVE_FreeMpqFile	D2Hell/SRC/Archive.cpp	005173ac		Bnclient/D2Hell/SRC/Archive.cpp
-002b6eb6	002b6edb	37	D2MEM_FindLowestSetBit		00517abb		
-002b6edb	002b6f3c	97	Storm::Source::SFile::CRC32_Calculate		006c99f6		
+002b69ff	002b6e68	1129	Fog::Archive::ArchiveLoadMPQ	D2Hell/SRC/Archive.cpp	00517332		Bnclient/D2Hell/SRC/Archive.cpp
+002b6e68	002b6eb6	78	Fog::Archive::ArchiveFreeMpqFile	D2Hell/SRC/Archive.cpp	005173ac		Bnclient/D2Hell/SRC/Archive.cpp
+002b6eb6	002b6edb	37	D2MemFindLowestSetBit		00517abb		
+002b6edb	002b6f3c	97	Storm::Source::SFile::CRC32Calc		006c99f6		
 002b6f3c	002b6f56	26	RegisterExitFunction		005173d3		
-002b6f56	002b7030	218	FAULT_LookupErrorString		00517804		
-002b7030	002b70c9	153	FAULT_ShowFormattedErrorWithArgs		0051793e		
+002b6f56	002b7030	218	FaultFindErrorString		00517804		
+002b7030	002b70c9	153	FaultShowFormattedErrorWithArgs		0051793e		
 002b70ca	002b70eb	33	TSLIST_Destructor				
 002b70ec	002b712b	63	TSLINK_Unlink				
 002b712c	002b7161	53	TSLINK_NextLink				
 002b7162	002b71ad	75	FUN_002b7162				
 002b71b0	002b7202	82	TSLIST_InitFaultHandlerList				
-002b7202	002b721d	27	Storm::Source::SSTR::SSTR_StringLength		006c9a38		
+002b7202	002b721d	27	Storm::Source::SSTR::StringLength		006c9a38		
 002b721d	002b7733	1302	MACSEC_GetSigningOrganizationName				
 002b7733	002b7854	289	MACSEC_CheckCodeSignature				
 002b7854	002b78f1	157	MACSEC_IsBlizzardSigned			0	
@@ -10760,8 +10760,8 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002dd5e9	002dd79f	438	D2Net::SRC::Client::HandleIncomingBufferAndCreatePacket	D2Net/SRC/Client.cpp	0052aeb0		D2Net/SRC/Client.cpp
 002dd7a0	002dd7ba	26	D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer		0052b7e0		
 002dd7bd	002dd7d1	20	D2Net::Game::Server::SetD2GSConnectionType		0052b810		
-002dd7d1	002dd882	177	D2Net::SRC::D2Net::NET_D2GS_CLIENT_ExtractPacketSize	D2Net/SRC/D2Net.cpp	0052b820		D2Net/SRC/D2Net.cpp
-002dd882	002dd8ea	104	D2Net::SRC::D2Net::NET_D2GS_CLIENT_FreeAllClientD2Packets	D2Net/SRC/D2Net.cpp	0052b8b0		D2Net/SRC/D2Net.cpp
+002dd7d1	002dd882	177	D2Net::SRC::D2Net::ExtractPacketSize	D2Net/SRC/D2Net.cpp	0052b820		D2Net/SRC/D2Net.cpp
+002dd882	002dd8ea	104	D2Net::SRC::D2Net::FreeAllClientD2Packets	D2Net/SRC/D2Net.cpp	0052b8b0		D2Net/SRC/D2Net.cpp
 002dd8ec	002dd8fe	18	D2Net::Game::Server::WSAGetLastError		0052b910		
 002dd8fe	002ddad9	475	D2Net::Game::Server::GetIncomingPacketSizeFromTableAndVariableSize		0052b920		
 002ddb14	002ddc40	300	D2Net::Game::Server::GetOutgoingPacketSizeFromTableAndVariableSize		0052bc20		
@@ -11127,9 +11127,9 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002efde7	002efe39	82	Fog::FOG_GetLogDirectory		0040f000		
 002efe39	002efe7a	65	Fog::Src::LogManager::InitLogFilePathPointers		0040eb90		
 002efe7a	002eff85	267	Fog::Src::LogManager::OpenLogFileWithTimestamp		0040ebd0		
-002eff85	002efff0	107	Fog::Src::LogManager::LOGFILE_WriteStringToFile		00410610		
+002eff85	002efff0	107	Fog::Src::LogManager::LogFileWriteStringToFile		00410610		
 002efff0	002f01c3	467	Fog::Src::LogManager::EnqueueFormattedLogMessage		00410340		
-002f01c3	002f0238	117	Fog::Src::LogManager::LOGMANAGER_TraceToModuleLog		00410660		
+002f01c3	002f0238	117	Fog::Src::LogManager::LogManagerTraceToModuleLog		00410660		
 002f0238	002f02ad	117	Fog::Src::LogManager::LogWithCategoryVarArgs		00410740		
 002f02ad	002f03b1	260	Fog::Src::LogManager::ExitOrCrashCleanup		0040f8a0		
 002f03b1	002f03ba	9	Fog::Src::LogManager::ExitOrCrashCleanUpJmp		0040f960		

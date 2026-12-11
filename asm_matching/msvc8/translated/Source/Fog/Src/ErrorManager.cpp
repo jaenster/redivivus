@@ -412,7 +412,7 @@ void ExitAtExit() {
 
 // A crash-report line sink that writes the line to the module trace log. Nothing in 1.14d calls it.
 void __fastcall ERRORMANAGER_TraceOutputLine(::Report * pReport, char * szLine) {
-    LogManager::LOGMANAGER_TraceToModuleLog("", szLine);
+    LogManager::LogManagerTraceToModuleLog("", szLine);
 }
 
 // Registers: dwThreadId (ECX) and hThread (EDX) are passed by the callers but not read.
@@ -933,7 +933,7 @@ bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * 
         }
 
         crashFile.Close();
-        LogManager::LOGFILE_WriteStringToFile((char*)"[CRASH] report written to %s", crashFile.szFilePath);
+        LogManager::LogFileWriteStringToFile((char*)"[CRASH] report written to %s", crashFile.szFilePath);
         fprintf(stderr, "Diablo II: crash report written to %s\n", crashFile.szFilePath);
         bWritten = true;
       }
@@ -948,7 +948,7 @@ bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * 
 // 1.14d mac: 002ef26d
 BOOL __fastcall CheckErrorDuringError(char * szText, int32_t nLine, char * szReason) {
     if (g_dwErrorState) {
-      LogManager::LOGMANAGER_TraceToModuleLog("", "\n***** ENCOUNTERED ERROR DURING ERROR HANDLING!!!\n%s,%d\n%s\n*****", StripPathPrefixToRelative(szText), nLine, szReason);
+      LogManager::LogManagerTraceToModuleLog("", "\n***** ENCOUNTERED ERROR DURING ERROR HANDLING!!!\n%s,%d\n%s\n*****", StripPathPrefixToRelative(szText), nLine, szReason);
       return 1;
     }
 
@@ -5388,7 +5388,7 @@ void FOG_InitErrorManager(void* pUnused, char* szText, int bStoreStartupInfo) {
 // Windows and Mac crash libraries' and are not here.
 static void ERRORMANAGER_OnPosixCrash(int nSignal, void* pFaultAddress) {
     char szSummary[0x80];
-    LogManager::LOGFILE_WriteStringToFile((char*)"[CRASH] signal %d at %p", nSignal, pFaultAddress);
+    LogManager::LogFileWriteStringToFile((char*)"[CRASH] signal %d at %p", nSignal, pFaultAddress);
     snprintf(szSummary, sizeof(szSummary), "Signal %d at %p", nSignal, pFaultAddress);
     CrashFillupCrashTxt(szSummary, szSummary, nullptr, 0, 0, false);
     LogManager::ExitOrCrashCleanUpJmp();

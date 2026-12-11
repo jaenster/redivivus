@@ -28,14 +28,14 @@ void __stdcall DrawLight();
 void __stdcall Init();
 uint8_t * __stdcall AllocByteTable(uint32_t nDim, int32_t nSteps);
 void __fastcall FreeByteTable(LPVOID pMemory);
-// Allocates a (nDim × nDim × (nSteps+1)) pointer table via D2MEM_VirtualAlloc and fills it with pointers into gPaletteTransitionTable for each interpolated palette entry. Used to build lighting/palette blend lookup tables for the game view renderer. Returns the base pointer of the allocated table.
+// Allocates a (nDim × nDim × (nSteps+1)) pointer table via D2MemVirtualAlloc and fills it with pointers into gPaletteTransitionTable for each interpolated palette entry. Used to build lighting/palette blend lookup tables for the game view renderer. Returns the base pointer of the allocated table.
 uint8_t * * __stdcall AllocPalettePointerTable(uint32_t nDim, uint32_t nSteps);
 void __fastcall FreePalettePointerTable(LPVOID pMemory);
 uint8_t * * __stdcall AllocPalettePointerTable2(uint32_t nDim, int32_t nSteps);
 void __fastcall FreePalettePointerTable2(LPVOID pMemory);
 void __stdcall InitLookupTables();
 void __stdcall FreeDC6Images();
-// Frees all five global palette lookup tables (gpViewPalPointerTable32x8, gpViewPalByteTable32x16, gpViewPalByteTable16x32, gpViewPalPointerTable32x32, gpViewPalByteTable32x40) via D2MEM_VirtualFree, NULLs them, resets gnSoundShakeVolume to 0, and calls FreeDC6Images. Halts with an internal error if any table is NULL while an earlier one is not.
+// Frees all five global palette lookup tables (gpViewPalPointerTable32x8, gpViewPalByteTable32x16, gpViewPalByteTable16x32, gpViewPalPointerTable32x32, gpViewPalByteTable32x40) via D2MemVirtualFree, NULLs them, resets gnSoundShakeVolume to 0, and calls FreeDC6Images. Halts with an internal error if any table is NULL while an earlier one is not.
 void __stdcall FreeLookupTables();
 // @sourcefile .\GAME\View.cpp
 void __fastcall FreeGameView(struct D2GameViewStrc * pGameView);

@@ -76,7 +76,7 @@ void __fastcall AdjustMemoryBudget(D2PoolManagerStrc * pMemory, int32_t bInitSpr
     uVar1 = pStormGlobal->dwTotalPhysicalMemory;
     if (uVar1 < 0x167d000) {
       fPhysMemMB = (float)uVar1;
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("This machine doesn\'t have enough physical memory (> %.2f MB) for minimal performance!", (double)(fPhysMemMB * 9.5367431640625e-7));
+      Fog::Src::LogManager::LogFileWriteStringToFile("This machine doesn\'t have enough physical memory (> %.2f MB) for minimal performance!", (double)(fPhysMemMB * 9.5367431640625e-7));
       exit(-1);
     }
 

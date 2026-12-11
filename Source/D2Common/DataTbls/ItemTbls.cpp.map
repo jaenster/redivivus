@@ -1450,7 +1450,7 @@
         "sCheckIfDataFileExists",
         "CheckIfFileExists",
         "__security_check_cookie",
-        "D2FILE_CloseFile"
+        "D2FileCloseFile"
       ],
       "usedTypes": [
         "D2MPQFileStrc",

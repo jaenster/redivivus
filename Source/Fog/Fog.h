@@ -204,7 +204,7 @@ struct D2DataArrayStrc {
 #ifndef D2_DEFINED_D2FogArchiveStrc
 #define D2_DEFINED_D2FogArchiveStrc
 struct D2FogArchiveStrc {
-    /* 0x00 */ struct D2ArchiveStrc * hArchive; // Storm archive opened by FindMpqFromDiskOrCd; ARCHIVE_FreeMpqFile passes it to SFileCloseArchive
+    /* 0x00 */ struct D2ArchiveStrc * hArchive; // Storm archive opened by FindMpqFromDiskOrCd; ArchiveFreeMpqFile passes it to SFileCloseArchive
     /* 0x04 */ char szArchivePath[260]; // full path FindMpqFromDiskOrCd resolved (written at +4)
 };
 #endif // D2_DEFINED_D2FogArchiveStrc
@@ -894,8 +894,8 @@ BOOL __stdcall GetLoggerStateStub();
 // The element is a CRITICAL_SECTION, but the iterator's callback slots are void (*)(void*),
 // so the parameter is void* - the specific type cannot be carried through the generic helper.
 void * __fastcall InitCriticalSection(void * pElement);
-extern "C" void LOGFILE_WriteStringToFile(char * Format, ...);
-extern "C" void LOGMANAGER_TraceToModuleLog(char * szModule, char * szFormatString, ...);
+extern "C" void LogFileWriteStringToFile(char * Format, ...);
+extern "C" void LogManagerTraceToModuleLog(char * szModule, char * szFormatString, ...);
 // Returns the current wall-clock second count in EAX (base seconds + elapsed ticks/1000). Takes no arguments: the former EBX parameter was a phantom propagated from AtomicExchange64's don't-care comparand.
 uint32_t LogMgrGetHighResolutionTime();
 } // namespace Fog::Src::LogManager

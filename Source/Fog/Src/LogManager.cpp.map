@@ -186,7 +186,7 @@
         "GetCpuVersionInfo",
         "GetCpuBrandId",
         "sDecodeCpuModelName",
-        "LOGFILE_WriteStringToFile",
+        "LogFileWriteStringToFile",
         "BenchmarkCpuSpeed",
         "__security_check_cookie"
       ],
@@ -1492,7 +1492,7 @@
       "dh": "deca685a"
     },
     {
-      "name": "LOGFILE_WriteStringToFile",
+      "name": "LogFileWriteStringToFile",
       "address": "00410610",
       "lines": [
         {
@@ -1502,7 +1502,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "LOGFILE_WriteStringToFile",
+        "LogFileWriteStringToFile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1514,7 +1514,7 @@
       "dh": "ede8962c"
     },
     {
-      "name": "LOGMANAGER_TraceToModuleLog",
+      "name": "LogManagerTraceToModuleLog",
       "address": "00410660",
       "lines": [
         {
@@ -1524,7 +1524,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "LOGMANAGER_TraceToModuleLog",
+        "LogManagerTraceToModuleLog",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",

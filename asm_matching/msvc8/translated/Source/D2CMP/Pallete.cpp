@@ -40,8 +40,8 @@ void __fastcall PaletteLoadFromFile(char * szPaletteName, int32_t nPaletteSet) {
         }
         memset(gaItemPaletteData + nPaletteSet * 0x6900, 0, nPaletteDataSize);
       } else {
-        D2Hell::D2FILE_ReadFile(nullptr, pArchive, gaItemPaletteData + nPaletteSet * 0x6900, nPaletteDataSize);
-        D2Hell::D2FILE_CloseFile(nullptr, pArchive);
+        D2Hell::D2FileReadFile(nullptr, pArchive, gaItemPaletteData + nPaletteSet * 0x6900, nPaletteDataSize);
+        D2Hell::D2FileCloseFile(nullptr, pArchive);
       }
     }
 }
@@ -81,7 +81,7 @@ uint8_t * __stdcall PaletteGetItemPalette(int32_t nPaletteSet, int32_t nRow) {
 }
 
 int __fastcall FindLowestSetBitThunk(int param_1) {
-    int32_t iVar1 = D2Hell::D2MEM_FindLowestSetBit(param_1);
+    int32_t iVar1 = D2Hell::D2MemFindLowestSetBit(param_1);
     return iVar1;
 }
 
@@ -826,7 +826,7 @@ uint32_t __stdcall PaletteGetColorShiftIndex(int32_t nIndex, uint32_t dwMask) {
     0x3f
 }; D2_STATIC_GUARD(gdwPaletteTableSize, "D2CMP::Pallete::PaletteGetColorShiftIndex::gdwPaletteTableSize");
 
-    int32_t nLowestBit = D2Hell::D2MEM_FindLowestSetBit(dwMask);
+    int32_t nLowestBit = D2Hell::D2MemFindLowestSetBit(dwMask);
     return gdwPaletteTableSize[nLowestBit * 0x20 + nIndex];
 }
 

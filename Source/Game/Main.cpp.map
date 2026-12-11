@@ -4,7 +4,7 @@
   "file": "Source/Game/Main.cpp",
   "functions": [
     {
-      "name": "MISC_OperatorNewShim",
+      "name": "OperatorNewShim",
       "address": "00405410",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Game::Main",
       "calledFunctions": [
-        "MISC_OperatorNewShim",
+        "OperatorNewShim",
         "SMemAlloc"
       ],
       "usedTypes": [
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "name": "MISC_GetValueFromD2Ini",
+      "name": "GetValueFromD2Ini",
       "address": "00405450",
       "lines": [
         {
@@ -60,7 +60,7 @@
       ],
       "namespace": "Game::Main",
       "calledFunctions": [
-        "MISC_GetValueFromD2Ini",
+        "GetValueFromD2Ini",
         "GetExecutableDirectory",
         "SStrPack",
         "__security_check_cookie"
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00405550",
+      "name": "ConvertToLowercase",
       "address": "00405550",
       "lines": [
         {
@@ -89,7 +89,7 @@
       ],
       "namespace": "Game::Main",
       "calledFunctions": [
-        "Unreferenced_00405550"
+        "ConvertToLowercase"
       ],
       "dh": "5ff2eedd",
       "paramStorage": [
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "name": "INI_FindConfigValueIndex",
+      "name": "IniFindConfigValueIndex",
       "address": "00405570",
       "lines": [
         {
@@ -110,7 +110,7 @@
       ],
       "namespace": "Game::Main",
       "calledFunctions": [
-        "INI_FindConfigValueIndex"
+        "IniFindConfigValueIndex"
       ],
       "usedTypes": [
         "int32_t",
@@ -126,7 +126,7 @@
       ]
     },
     {
-      "name": "INI_IsDelimiterChar",
+      "name": "IniIsDelimiterChar",
       "address": "004055d0",
       "lines": [
         {
@@ -136,7 +136,7 @@
       ],
       "namespace": "Game::Main",
       "calledFunctions": [
-        "INI_IsDelimiterChar"
+        "IniIsDelimiterChar"
       ],
       "dh": "d24c02d2",
       "paramStorage": [
@@ -147,7 +147,7 @@
       ]
     },
     {
-      "name": "INI_StripDelimiters",
+      "name": "sIniStripDelimiters",
       "address": "00405610",
       "lines": [
         {
@@ -157,7 +157,7 @@
       ],
       "namespace": "Game::Main",
       "calledFunctions": [
-        "INI_StripDelimiters",
+        "sIniStripDelimiters",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -172,7 +172,7 @@
       ]
     },
     {
-      "name": "INI_ParseCommandLineArg",
+      "name": "IniParseCommandLineArg",
       "address": "00405710",
       "lines": [
         {
@@ -182,12 +182,12 @@
       ],
       "namespace": "Game::Main",
       "calledFunctions": [
-        "INI_ParseCommandLineArg",
+        "IniParseCommandLineArg",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "INI_FindConfigValueIndex",
-        "INI_StripDelimiters",
+        "IniFindConfigValueIndex",
+        "sIniStripDelimiters",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -228,7 +228,7 @@
       "dh": "8181f14d"
     },
     {
-      "name": "MISC_ParseCommandLineAndPutIntoD2IniData",
+      "name": "ParseCommandLineAndPutIntoD2IniData",
       "address": "004058a0",
       "lines": [
         {
@@ -238,8 +238,8 @@
       ],
       "namespace": "Game::Main",
       "calledFunctions": [
-        "MISC_ParseCommandLineAndPutIntoD2IniData",
-        "INI_ParseCommandLineArg",
+        "ParseCommandLineAndPutIntoD2IniData",
+        "IniParseCommandLineArg",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -260,7 +260,7 @@
       ]
     },
     {
-      "name": "MISC_InitD2IniAndIgnorelist",
+      "name": "InitD2IniAndIgnorelist",
       "address": "004059a0",
       "lines": [
         {
@@ -270,11 +270,11 @@
       ],
       "namespace": "Game::Main",
       "calledFunctions": [
-        "MISC_InitD2IniAndIgnorelist",
+        "InitD2IniAndIgnorelist",
         "memset",
-        "MISC_GetValueFromD2Ini",
+        "GetValueFromD2Ini",
         "InitIgnorelist",
-        "MISC_ParseCommandLineAndPutIntoD2IniData"
+        "ParseCommandLineAndPutIntoD2IniData"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -320,7 +320,7 @@
       ]
     },
     {
-      "name": "SystemSurvey_WriteProductLanugageToLocaleFile",
+      "name": "SystemSurveyWriteProductLanugageToLocaleFile",
       "address": "00405a70",
       "lines": [
         {
@@ -330,7 +330,7 @@
       ],
       "namespace": "Game::Main",
       "calledFunctions": [
-        "SystemSurvey_WriteProductLanugageToLocaleFile",
+        "SystemSurveyWriteProductLanugageToLocaleFile",
         "TablesGetLangAbbreviation",
         "GetBlizzardAppDataPath",
         "SStrPack",
@@ -342,8 +342,8 @@
         "fclose",
         "D2CheckExpansionGame",
         "GetExecutableDirectory",
-        "D2FILE_VerifyFileSignature",
-        "D2FILE_CreateProcess",
+        "D2FileVerifyFileSignature",
+        "D2FileCreateProcess",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -373,7 +373,7 @@
         "MPQLoadAllMediaMpqFiles",
         "MPQUnloadAllDataMpqFiles",
         "D2CheckExpansionGame",
-        "SystemSurvey_WriteProductLanugageToLocaleFile",
+        "SystemSurveyWriteProductLanugageToLocaleFile",
         "GetLanguageCode",
         "PreSetupBeforeCreatingWindow",
         "SetPerspective",
@@ -419,7 +419,7 @@
       ]
     },
     {
-      "name": "ReturnTrue",
+      "name": "AllowExpansionCallback",
       "address": "00405ef0",
       "lines": [
         {
@@ -429,12 +429,12 @@
       ],
       "namespace": "Game::Main",
       "calledFunctions": [
-        "ReturnTrue"
+        "AllowExpansionCallback"
       ],
       "dh": "0d27003a"
     },
     {
-      "name": "D2INIT_CheckCommandLineOrLoadItFromRegistry",
+      "name": "D2InitCheckCommandLineOrLoadItFromRegistry",
       "address": "00405f00",
       "lines": [
         {
@@ -444,7 +444,7 @@
       ],
       "namespace": "Game::Main",
       "calledFunctions": [
-        "D2INIT_CheckCommandLineOrLoadItFromRegistry",
+        "D2InitCheckCommandLineOrLoadItFromRegistry",
         "SRegLoadValue",
         "SRegLoadString",
         "sprintf",
@@ -487,7 +487,7 @@
       "dh": "9766caff"
     },
     {
-      "name": "ERRORMANAGER_TryGetProcAddress",
+      "name": "sErrorManagerTryGetProcAddress",
       "address": "00406190",
       "lines": [
         {
@@ -497,7 +497,7 @@
       ],
       "namespace": "Game::Main",
       "calledFunctions": [
-        "ERRORMANAGER_TryGetProcAddress"
+        "sErrorManagerTryGetProcAddress"
       ],
       "usedTypes": [
         "FARPROC"
@@ -519,7 +519,7 @@
       ]
     },
     {
-      "name": "LIB_LoadAdvapi32",
+      "name": "LibLoadAdvapi32",
       "address": "004061c0",
       "lines": [
         {
@@ -529,7 +529,7 @@
       ],
       "namespace": "Game::Main",
       "calledFunctions": [
-        "LIB_LoadAdvapi32",
+        "LibLoadAdvapi32",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -544,7 +544,7 @@
       "dh": "37b2b0b4"
     },
     {
-      "name": "CLIENT_CheckIfApplicationModeIsInCommandLineAndSetItToArgument",
+      "name": "sCheckIfApplicationModeIsInCommandLineAndSetItToArgument",
       "address": "00406340",
       "lines": [
         {
@@ -554,7 +554,7 @@
       ],
       "namespace": "Game::Main",
       "calledFunctions": [
-        "CLIENT_CheckIfApplicationModeIsInCommandLineAndSetItToArgument",
+        "sCheckIfApplicationModeIsInCommandLineAndSetItToArgument",
         "AllocClientMemory",
         "SStrCopy",
         "strtok",
@@ -577,7 +577,7 @@
       ]
     },
     {
-      "name": "ERRORMANAGER_ServiceControlHandler",
+      "name": "ErrorManagerServiceControlHandler",
       "address": "00406410",
       "lines": [
         {
@@ -587,7 +587,7 @@
       ],
       "namespace": "Game::Main",
       "calledFunctions": [
-        "ERRORMANAGER_ServiceControlHandler"
+        "ErrorManagerServiceControlHandler"
       ],
       "usedTypes": [
         "int32_t"
@@ -601,7 +601,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00406470",
+      "name": "OpenDiablo2Service",
       "address": "00406470",
       "lines": [
         {
@@ -611,7 +611,7 @@
       ],
       "namespace": "Game::Main",
       "calledFunctions": [
-        "Unreferenced_00406470"
+        "OpenDiablo2Service"
       ],
       "usedTypes": [
         "SC_HANDLE"
@@ -644,10 +644,10 @@
         "FileToolsSetLogFilePathWithoutDateAndExtension2",
         "InitErrorManager",
         "SetEvent",
-        "D2INIT_CheckCommandLineOrLoadItFromRegistry",
+        "D2InitCheckCommandLineOrLoadItFromRegistry",
         "CreateRegedit",
-        "CLIENT_CheckIfApplicationModeIsInCommandLineAndSetItToArgument",
-        "MISC_InitD2IniAndIgnorelist",
+        "sCheckIfApplicationModeIsInCommandLineAndSetItToArgument",
+        "InitD2IniAndIgnorelist",
         "ApplicationMain",
         "__security_check_cookie"
       ],
@@ -671,7 +671,7 @@
       ]
     },
     {
-      "name": "main",
+      "name": "Main",
       "address": "004065e0",
       "lines": [
         {
@@ -682,7 +682,7 @@
       "namespace": "Game::Main",
       "calledFunctions": [
         "PreInitApplication",
-        "main"
+        "Main"
       ],
       "dh": "945acd54",
       "paramStorage": [
@@ -728,7 +728,7 @@
       "calledFunctions": [
         "WinMain",
         "StartDiablo2ServerAsService",
-        "LIB_LoadAdvapi32",
+        "LibLoadAdvapi32",
         "PreInitApplication"
       ],
       "usedTypes": [

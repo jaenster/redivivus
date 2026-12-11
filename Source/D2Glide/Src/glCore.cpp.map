@@ -443,7 +443,7 @@
         "Init",
         "InitSpriteCache",
         "GfxSetSpriteCacheFreeCallback",
-        "LOGFILE_WriteStringToFile"
+        "LogFileWriteStringToFile"
       ],
       "usedTypes": [
         "FxU",
@@ -540,7 +540,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GenerateDebugFont",
-        "LOGFILE_WriteStringToFile",
+        "LogFileWriteStringToFile",
         "InitTextureMemory"
       ],
       "usedTypes": [

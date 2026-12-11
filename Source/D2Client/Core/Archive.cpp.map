@@ -17,7 +17,7 @@
         "ImageLoadDC6Ex",
         "ImageReturnImageExtension",
         "GetMemoryPool",
-        "D2FILE_AllocAndLoadD2File",
+        "D2FileAllocAndLoadD2File",
         "FixupPointersAndPrepare"
       ],
       "usedTypes": [
@@ -52,7 +52,7 @@
         "ImageLoadWeatherDC6ToPointer",
         "ImageReturnImageExtension",
         "GetMemoryPool",
-        "D2FILE_AllocAndLoadD2File",
+        "D2FileAllocAndLoadD2File",
         "FixupPointersAndPrepare"
       ],
       "usedTypes": [

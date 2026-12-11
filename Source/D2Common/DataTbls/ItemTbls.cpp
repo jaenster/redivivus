@@ -1820,7 +1820,7 @@ static BOOL __stdcall sCheckIfDataFileExists(char * szFileName, D2PoolManagerStr
       return 0;
     }
 
-    D2Hell::D2FILE_CloseFile(pPoolManagerStrc, pFile);
+    D2Hell::D2FileCloseFile(pPoolManagerStrc, pFile);
     return 1;
 }
 

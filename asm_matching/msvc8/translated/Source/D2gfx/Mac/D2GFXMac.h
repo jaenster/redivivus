@@ -14,9 +14,9 @@ typedef int BOOL;
 #include "Source/StormMac/H/StormApi.h"
 void fp_fatal(const char* szFormat, ...);
 namespace Fog { namespace Src { namespace LogManager {
-void LOGFILE_WriteStringToFile(char* szFormat, ...);
+void LogFileWriteStringToFile(char* szFormat, ...);
 }}}
-using Fog::Src::LogManager::LOGFILE_WriteStringToFile;
+using Fog::Src::LogManager::LogFileWriteStringToFile;
 
 // The renderer's function table as the Mac build lays it out: only the slots D2gfx calls
 // itself are named.

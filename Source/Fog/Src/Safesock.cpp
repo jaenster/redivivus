@@ -239,7 +239,7 @@ int32_t __fastcall WSASocket2SendOrCloseOnTimeout(D2NetDataStrc * pNetData, char
     int nWSAError = WSAGetLastError();
     if (nBytesSent == -1 && nWSAError == 0x274c) {
       nBytesSent = 0;
-      LogManager::LOGFILE_WriteStringToFile("ERROR: Disconnecting socket due to WSAETIMEDOUT\n");
+      LogManager::LogFileWriteStringToFile("ERROR: Disconnecting socket due to WSAETIMEDOUT\n");
       /* SOCKET s for closesocket */ closesocket(pNetData->hSocket);
     }
 

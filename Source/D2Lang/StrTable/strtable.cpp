@@ -483,23 +483,23 @@ BOOL __stdcall ArchiveLoadMPQFiles() {
       exit(-1);
     }
 
-    MPQ_d2data = D2Hell::ARCHIVE_LoadMPQ("d2data.mpq", 0, nullptr, 1000);
+    MPQ_d2data = D2Hell::ArchiveLoadMPQ("d2data.mpq", 0, nullptr, 1000);
     if (!MPQ_d2data) {
       return 0;
     }
 
-    MPQ_patch_d2 = D2Hell::ARCHIVE_LoadMPQ("patch_d2.mpq", 0, nullptr, 1000);
+    MPQ_patch_d2 = D2Hell::ArchiveLoadMPQ("patch_d2.mpq", 0, nullptr, 1000);
     if (!MPQ_patch_d2) {
-      D2Hell::ARCHIVE_FreeMpqFile(MPQ_d2data);
+      D2Hell::ArchiveFreeMpqFile(MPQ_d2data);
       MPQ_d2data = 0;
       return 0;
     }
 
-    MPQ_d2exp = D2Hell::ARCHIVE_LoadMPQ("d2exp.mpq", 0, nullptr, 1000);
+    MPQ_d2exp = D2Hell::ArchiveLoadMPQ("d2exp.mpq", 0, nullptr, 1000);
     if (!MPQ_d2exp) {
-      D2Hell::ARCHIVE_FreeMpqFile(MPQ_d2data);
+      D2Hell::ArchiveFreeMpqFile(MPQ_d2data);
       MPQ_d2data = 0;
-      D2Hell::ARCHIVE_FreeMpqFile(MPQ_patch_d2);
+      D2Hell::ArchiveFreeMpqFile(MPQ_patch_d2);
       MPQ_patch_d2 = 0;
       return 0;
     }
@@ -509,18 +509,18 @@ BOOL __stdcall ArchiveLoadMPQFiles() {
 
 void __stdcall FreeMpqFiles() {
     if (MPQ_d2data) {
-      D2Hell::ARCHIVE_FreeMpqFile(MPQ_d2data);
+      D2Hell::ArchiveFreeMpqFile(MPQ_d2data);
       MPQ_d2data = 0;
     }
     if (MPQ_patch_d2) {
-      D2Hell::ARCHIVE_FreeMpqFile(MPQ_patch_d2);
+      D2Hell::ArchiveFreeMpqFile(MPQ_patch_d2);
       MPQ_patch_d2 = 0;
     }
     if (!MPQ_d2exp) {
       return;
     }
 
-    D2Hell::ARCHIVE_FreeMpqFile(MPQ_d2exp);
+    D2Hell::ArchiveFreeMpqFile(MPQ_d2exp);
     MPQ_d2exp = 0;
 }
 
@@ -790,7 +790,7 @@ int32_t __stdcall GetLanguageCode() {
 
     if (!gbLanguageCodeCached) {
       gbLanguageCodeCached = '\x01';
-      uint8_t* pMemoryToFree = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File((D2PoolManagerStrc*)MPQ_d2data, "data\\local\\use", nullptr, ".\\StrTable\\strtable.cpp", 1099);
+      uint8_t* pMemoryToFree = (uint8_t*)D2Hell::D2FileAllocAndLoadD2File((D2PoolManagerStrc*)MPQ_d2data, "data\\local\\use", nullptr, ".\\StrTable\\strtable.cpp", 1099);
       if (pMemoryToFree) {
         gnLanguageCode = *pMemoryToFree;
         D2_FREE_AT(pMemoryToFree, ".\\StrTable\\strtable.cpp", 0x450);
@@ -1065,7 +1065,7 @@ static void sLoadAbbreviationSymbols() {
 // 1.14d mac: 002b9055
 static uint16_t * __fastcall LoadStringTableFile(char * szFileName) {
     uint32_t wComputedCRC;
-    D2StringTableTblFileStrc* pArchive = (D2StringTableTblFileStrc*)D2Hell::D2FILE_AllocAndLoadD2File((D2PoolManagerStrc*)MPQ_d2data, szFileName, nullptr, ".\\StrTable\\strtable.cpp", 0xc0);
+    D2StringTableTblFileStrc* pArchive = (D2StringTableTblFileStrc*)D2Hell::D2FileAllocAndLoadD2File((D2PoolManagerStrc*)MPQ_d2data, szFileName, nullptr, ".\\StrTable\\strtable.cpp", 0xc0);
     CalcCRC((uint16_t*)&wComputedCRC, (uint8_t*)pArchive, pArchive->dwDataStartOffset, pArchive->dwFileSize);
     if ((uint16_t)wComputedCRC != pArchive->wCRC) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);

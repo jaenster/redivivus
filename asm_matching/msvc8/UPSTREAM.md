@@ -72,7 +72,7 @@ where it is (`evidence/objects.tsv` lists what is left).
 cases as successive subtractions (`sub eax, 1; je`, `sub eax, 3; je`), an
 if-chain as comparisons; Ghidra hands the switch back as nested or chained
 ifs. Where the original subtracts, the chain was a switch
-(ERRORMANAGER_ServiceControlHandler, 00406410). A switch whose cases all
+(ErrorManagerServiceControlHandler, 00406410). A switch whose cases all
 leave the function also comes back as separate ifs, `if (!v) { ...; return
 a; } if (v == 1) { ...; return b; }` (ReadFileChecked, 004154b0). Only
 clean chains and such runs on one variable are converted here; the nested

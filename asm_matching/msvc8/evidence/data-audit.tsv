@@ -5795,7 +5795,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006fd1c0	512	512	.rdata	Storm	gszUnicodeKorean_1	_gszUnicodeKorean_1	Source/Storm/Source/SSTR	data	name	ushort[256]	MATCH		-1	0	512	
 006fd3c0	18	18	.rdata	D2Gdi	s___Src_gdiCore_cpp_006fd3c0			strlit	use	string	MATCH		-1	0	18	untyped string, 2 code and 0 data uses in the original; 2 of 2 uses agree
 006fd3d4	19	19	.rdata	D2Gdi	s___Src_gdiSmack_cpp_006fd3d4			strlit	use	string	MATCH		-1	0	19	untyped string, 5 code and 0 data uses in the original; 5 of 5 uses agree
-006fd3e8	8336	8336	.rdata	D2Hell	CRC32_LookupTable	?CRC32_LookupTable@?1??CRC32_Calculate@D2Hell@@YIIPAEH@Z@4PAIA	Source/D2Hell/D2HellRoot	data	name	uint[2084]	MATCH		-1	0	8336	
+006fd3e8	8336	8336	.rdata	D2Hell	CRC32_LookupTable	?CRC32_LookupTable@?1??CRC32Calc@D2Hell@@YIIPAEH@Z@4PAIA	Source/D2Hell/D2HellRoot	data	name	uint[2084]	MATCH		-1	0	8336	
 006ff478	16	16	.rdata	D2Direct3D	gIID_IDirect3DSurface	?gIID_IDirect3DSurface@@3U_GUID@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	GUID	MATCH		-1	0	16	
 006ff518	16	16	.rdata	D2Direct3D	IID_IDirect3DHALDevice	?IID_IDirect3DHALDevice@@3U_GUID@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	GUID	MATCH		-1	0	16	
 006ff558	16	16	.rdata	D2Direct3D	D3DGuid	?D3DGuid@@3U_GUID@@A	Source/D2Direct3D/Renderer/Direct3D	data	name	GUID	MATCH		-1	0	16	
@@ -6290,8 +6290,8 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00705000	60	60	.data	Global	gaLanguageNames_00705000	?gaLanguageNames_00705000@@3PAPADA	Source/globals/globals	data	name	char *[15]	MATCH		-1	0	60	
 00705040	5336	5336	.data	Game	D2IniConfigValues	?D2IniConfigValues@Main@Game@@3PAUD2IniConfigValuesStrc@@A	Source/Game/Main	data	name	D2IniConfigValuesStrc[58]	MATCH		-1	0	5336	
 00706554	48	48	.data	Game	sModStateFunc	?sModStateFunc@?1??ApplicationRunCurrentMode@Main@Game@@YGHPAUD2IniConfigStrc@@@Z@4PAUD2AppModeBootstrapStrc@@A	Source/Game/Main	data	name	D2AppModeBootstrapStrc[6]	MATCH		-1	0	48	
-007065c0	4	4	.data	Game	gbApplicationModeCommandLineArgumentFound	?gbApplicationModeCommandLineArgumentFound@?1??ERRORMANAGER_ServiceControlHandler@Main@Game@@YGXH@Z@4HA	Source/Game/Main	data	name	BOOL	MATCH		-1	0	4	
-007065c4	24	24	.data	Game	gApplicationModeCommandLineArgumentArray	?gApplicationModeCommandLineArgumentArray@?1??CLIENT_CheckIfApplicationModeIsInCommandLineAndSetItToArgument@Main@Game@@YGHPAIPAD@Z@4PAPADA	Source/Game/Main	data	name	char *[6]	MATCH		-1	0	24	
+007065c0	4	4	.data	Game	gbApplicationModeCommandLineArgumentFound	?gbApplicationModeCommandLineArgumentFound@?1??ErrorManagerServiceControlHandler@Main@Game@@YGXH@Z@4HA	Source/Game/Main	data	name	BOOL	MATCH		-1	0	4	
+007065c4	24	24	.data	Game	gApplicationModeCommandLineArgumentArray	?gApplicationModeCommandLineArgumentArray@?1??sCheckIfApplicationModeIsInCommandLineAndSetItToArgument@Main@Game@@YGHPAIPAD@Z@4PAPADA	Source/Game/Main	data	name	char *[6]	MATCH		-1	0	24	
 007065dc	12	12	.data	Global	?s_DIABLO2SRV_007065dc@@3PADA	?s_DIABLO2SRV_007065dc@@3PADA	Source/globals/globals	noitem	name-address-noitem		MATCH		-1	0	12	
 007065fc	28	28	.data	Game	lpServiceStatus_007065fc	?lpServiceStatus_007065fc@Main@Game@@3U_SERVICE_STATUS@@A	Source/Game/Main	data	name	_SERVICE_STATUS	MATCH		-1	0	28	
 00706600	24	28	.data	Game	gszCommandLineLocaleCode	_gszCommandLineLocaleCode	Source/Game/Main	interior	name	_SERVICE_STATUS	ZERO	SPLIT,ZERO,VALUE	0	2	0	2 bytes differ; interior label of lpServiceStatus_007065fc +4, emitted as an object of its own; nothing of ours references it
@@ -6998,7 +6998,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0072f8b8	64	64	.data	D2Sound	gaAmbientSoundEntryTable	?gaAmbientSoundEntryTable@D2SoundFast@Src@D2Sound@@3PAUD2AmbientSoundEntryStrc@123@A	Source/D2Sound/Src/D2SoundFast	data	name	int[16]	MATCH		-1	0	64	
 0072f8f8	4	4	.data	D2Sound	gnAmbientSoundCount	?gnAmbientSoundCount@D2SoundFast@Src@D2Sound@@3IA	Source/D2Sound/Src/D2SoundFast	data	name	undefined4	MATCH		-1	0	4	
 0072f9b0	4	4	.data	D2Sound	gnSoundGlobalVolume	_gnSoundGlobalVolume	Source/D2Sound/Src/D2SoundSmp	data	name	undefined4	MATCH		-1	0	4	
-0072f9f0	4	4	.data	D2Hell	gnFileSignatureResult	?gnFileSignatureResult@?1??D2FILE_VerifyFileSignature@D2Hell@@YIDPBD@Z@4PBDB	Source/D2Hell/D2HellRoot	data	name	LPCSTR	MATCH		-1	0	4	
+0072f9f0	4	4	.data	D2Hell	gnFileSignatureResult	?gnFileSignatureResult@?1??D2FileVerifyFileSignature@D2Hell@@YIDPBD@Z@4PBDB	Source/D2Hell/D2HellRoot	data	name	LPCSTR	MATCH		-1	0	4	
 0072f9fc	24	24	.data	D2Hell	s_.?AUTMESSAGESOURCE@@_0072f9fc	_s___AUTMESSAGESOURCE___0072f9fc	Source/D2Hell/D2HellRoot	data	name-address	char[24]	MATCH		-1	0	24	
 0072fa14	12	12	.data	D2Hell	gFaultHandlerList	?gFaultHandlerList@@3UStormLinkedListStrc@@A	Source/D2Hell/D2HellRoot	data	name	StormLinkedListStrc	MATCH		-1	0	12	
 0072fa20	128	128	.data	Global	gaszLanguageNames	?gaszLanguageNames@@3PAPADA	Source/globals/globals	data	name	char *[32]	MATCH		-1	0	128	
@@ -7437,7 +7437,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0074c718	4	4	.data	Game	WinMain_hInstance	?WinMain_hInstance@Main@Game@@3PAUHINSTANCE__@@A	Source/Game/Main	data	name	HINSTANCE	MATCH		-1	0	4	
 0074c71c	4	4	.data	Game	WinMain_nShowCmd	?WinMain_nShowCmd@?1??WinMain@Main@Game@@YGHPAUHINSTANCE__@@0PADH@Z@4HA	Source/Game/Main	data	name	BOOL	MATCH		-1	0	4	
 0074c720	4	4	.data	Game	gnServiceRunning	?gnServiceRunning@Main@Game@@3IA	Source/Game/Main	data	name	undefined4	MATCH		-1	0	4	
-0074c728	260	260	.data	Game	REGISTRY_CmdLine	?REGISTRY_CmdLine@?1??D2INIT_CheckCommandLineOrLoadItFromRegistry@Main@Game@@YIXPAPAD@Z@4PADA	Source/Game/Main	data	name	char[260]	MATCH		-1	0	260	
+0074c728	260	260	.data	Game	REGISTRY_CmdLine	?REGISTRY_CmdLine@?1??D2InitCheckCommandLineOrLoadItFromRegistry@Main@Game@@YIXPAPAD@Z@4PADA	Source/Game/Main	data	name	char[260]	MATCH		-1	0	260	
 0074c82c	4	4	.data	Fog	D2Ini_bUseDirect	_D2Ini_bUseDirect	Source/Fog/Source/SFile	data	name	BOOL	MATCH		-1	0	4	
 0074c830	24	24	.data	Fog	lpCriticalSection_0074c830	_lpCriticalSection_0074c830	Source/Fog/Src/ErrorManager	data	name	_RTL_CRITICAL_SECTION	MATCH		-1	0	24	
 0074c848	4096	4096	.data	Fog	gszFogCrashReportCustomMessage	?gszFogCrashReportCustomMessage@?1??InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z@4PADA	Source/Fog/Src/ErrorManager	data	name	char[4096]	MATCH		-1	0	4096	

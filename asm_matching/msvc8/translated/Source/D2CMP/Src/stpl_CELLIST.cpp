@@ -82,7 +82,7 @@ template<> TSGrowableArray<TSExplicitList<CELLIST, -572662307>> * TSGrowableArra
     return this;
 }
 
-template<> uint32_t TSHashTable<CELLIST, HASHKEY_NONE>::ComputeSlot(uint32_t dwHashVal) {
+template<> uint32_t TSHashTable<CELLIST, HASHKEY_NONE>::CalcSlot(uint32_t dwHashVal) {
     return this->nSlotMask & dwHashVal;
 }
 

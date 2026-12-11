@@ -18,8 +18,8 @@
         "CheckIfFileExists",
         "AllocClientMemory",
         "memset",
-        "D2FILE_ReadFile",
-        "D2FILE_CloseFile"
+        "D2FileReadFile",
+        "D2FileCloseFile"
       ],
       "usedTypes": [
         "D2GamePalShiftGreenBloodStrc",
@@ -42,8 +42,8 @@
         "AllocClientMemory",
         "memset",
         "CheckIfFileExists",
-        "D2FILE_ReadFile",
-        "D2FILE_CloseFile"
+        "D2FileReadFile",
+        "D2FileCloseFile"
       ],
       "usedTypes": [
         "D2GamePalShiftGreenBloodStrc",
@@ -143,8 +143,8 @@
         "CheckIfFileExists",
         "AllocClientMemory",
         "memset",
-        "D2FILE_ReadFile",
-        "D2FILE_CloseFile",
+        "D2FileReadFile",
+        "D2FileCloseFile",
         "sApplyGreenBloodPalette",
         "GetTxtMonStatsSize"
       ],

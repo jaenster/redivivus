@@ -513,7 +513,7 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "DirectD3DLogError",
-        "LOGFILE_WriteStringToFile"
+        "LogFileWriteStringToFile"
       ],
       "dh": "31f51c4e",
       "paramStorage": [
@@ -696,7 +696,7 @@
         "exit",
         "memset",
         "DirectD3DLogError",
-        "LOGFILE_WriteStringToFile"
+        "LogFileWriteStringToFile"
       ],
       "usedTypes": [
         "DDSURFACEDESC",
@@ -886,7 +886,7 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "ErrorLog",
-        "LOGFILE_WriteStringToFile",
+        "LogFileWriteStringToFile",
         "DirectD3DLogError"
       ],
       "dh": "e64d6fd8",
@@ -913,7 +913,7 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "EnumDisplayModeCallback",
-        "LOGFILE_WriteStringToFile",
+        "LogFileWriteStringToFile",
         "memset",
         "DirectD3DLogError",
         "ErrorLog"
@@ -952,7 +952,7 @@
         "Direct3DCallBack",
         "memset",
         "GetGlobalPointer",
-        "LOGFILE_WriteStringToFile",
+        "LogFileWriteStringToFile",
         "strncpy",
         "ErrorLog",
         "DirectD3DLogError"
@@ -1030,8 +1030,8 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "BootDirect3d",
-        "LOGFILE_WriteStringToFile",
-        "FAULT_ShowFormattedErrorWithArgs",
+        "LogFileWriteStringToFile",
+        "FaultShowFormattedErrorWithArgs",
         "DirectD3DLogError",
         "SaveDeviceConfigToRegistry"
       ],

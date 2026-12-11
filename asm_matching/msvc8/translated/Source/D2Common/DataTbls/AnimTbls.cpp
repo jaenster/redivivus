@@ -39,7 +39,7 @@ D2AnimDataStrc * __fastcall AllocTxtAnimTbls(D2PoolManagerStrc * pMemory) {
     D2AnimDataStrc* pAnimTbls = D2_NEW_POOL_AT(nullptr, D2AnimDataStrc, ".\\DATATBLS\\AnimTbls.cpp", 0x83);
     memset(pAnimTbls, 0, sizeof(D2AnimDataStrc));
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFilePath, "%s\\AnimData.d2", "DATA\\GLOBAL");
-    D2AnimDataBucketStrc* pArchive = (D2AnimDataBucketStrc*)D2Hell::D2FILE_AllocAndLoadD2File(pMemory, szFilePath, nullptr, ".\\DATATBLS\\AnimTbls.cpp", 0x8a);
+    D2AnimDataBucketStrc* pArchive = (D2AnimDataBucketStrc*)D2Hell::D2FileAllocAndLoadD2File(pMemory, szFilePath, nullptr, ".\\DATATBLS\\AnimTbls.cpp", 0x8a);
     pAnimTbls->pRecords = (D2AnimDataRecordStrc*)pArchive;
     D2AnimDataBucketStrc** pHashEntry = pAnimTbls->pHashTable;
     int nHashBucketCount = 0x100;
@@ -83,13 +83,13 @@ static inline int ANIMDATA_HashName(LPSTR szName) {
 // pdwName1 in EDI, pdwName2 in ESI: TRUE when both 8-byte names match as two dwords. Halts (AnimTbls.cpp lines 217/218, StringLength((LPCTSTR)pdwName2) <= 8) on a name longer than 8.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 static BOOL __stdcall AnimDataCompareNames(uint32_t * pdwName1, uint32_t * pdwName2) {
-    uint32_t nNameLen = D2Hell::SSTR_StringLength((char*)pdwName1);
+    uint32_t nNameLen = D2Hell::StringLength((char*)pdwName1);
     if (!(nNameLen <= 8)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
       exit(-1);
     }
 
-    nNameLen = D2Hell::SSTR_StringLength((char*)pdwName2);
+    nNameLen = D2Hell::StringLength((char*)pdwName2);
     if (!(nNameLen <= 8)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda);
       exit(-1);
@@ -126,12 +126,12 @@ static D2AnimDataRecordStrc * sAnimDataGetRecordByNameHash(LPSTR szCofName) {
         return nullptr;
       }
 
-      nNameLen = D2Hell::SSTR_StringLength(szCofName);
+      nNameLen = D2Hell::StringLength(szCofName);
       if (nNameLen > 8) {
         break;
       }
 
-      nNameLen = D2Hell::SSTR_StringLength(szRecordName->szAnimDataName);
+      nNameLen = D2Hell::StringLength(szRecordName->szAnimDataName);
       if (nNameLen > 8) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda);
         exit(-1);

@@ -101,7 +101,7 @@ static BOOL __stdcall sCopyDllFromArchive(D2ArchiveStrc * pArchive, LPSTR szText
     nStrLen = (int)strlen(pszSrcFileName);
     DWORD dwFileSize = GetTempPathA(0x104 - (int)nStrLen, szText);
     if (!dwFileSize) {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("Failed to create temp file!");
+      Fog::Src::LogManager::LogFileWriteStringToFile("Failed to create temp file!");
     } else {
       int bOpenOk;
       Storm::Source::SSTR::SStrPack(szText, pszSrcFileName, 0x104);
@@ -212,7 +212,7 @@ int32_t __fastcall PerformCheckRevision(uint32_t * pdwVersionOut, uint32_t * pdw
 #if D2_MAC_CARBON
               BNDOWNLOAD_IsCheckRevisionLibraryTrusted(szDllPath)
 #else
-              D2Hell::D2FILE_VerifyFileSignature(szDllPath)
+              D2Hell::D2FileVerifyFileSignature(szDllPath)
 #endif
           ) {
             HMODULE hCheckRevDll = LoadLibraryA(szDllPath);
@@ -274,7 +274,7 @@ static void __fastcall ExtractFileFromArchive(char * szFileName, D2ArchiveStrc *
 #if defined(_WIN32) || !D2_MAC_CARBON
 static BOOL sLaunchVerifiedExecutables(LPCSTR szFileList, LPCSTR szDirectory) {
     while (*szFileList) {
-      if (!D2Hell::D2FILE_VerifyFileSignature(szFileList)) {
+      if (!D2Hell::D2FileVerifyFileSignature(szFileList)) {
         return 0;
       }
       if ((intptr_t)ShellExecuteA((HWND)0x0, (LPCSTR)0x0, szFileList, (LPCSTR)0x0, szDirectory, 1) <= 0x20) {

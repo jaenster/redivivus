@@ -979,7 +979,7 @@
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
         "ArchiveLoadDataTables",
-        "D2FILE_AllocAndLoadD2File",
+        "D2FileAllocAndLoadD2File",
         "__security_check_cookie"
       ],
       "usedTypes": [

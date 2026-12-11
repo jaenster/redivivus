@@ -4,7 +4,7 @@
 // D2VidTst.exe imported Fog and Storm; the 1.13d Fault code it carries is linked in
 // statically, as here. In the tree those libraries are the 1.14d ones, folded into
 // Game.exe, and two things they need came from Game.exe:
-// - Game.exe's global operator new, Game::Main::MISC_OperatorNewShim, which D2Hell's
+// - Game.exe's global operator new, Game::Main::OperatorNewShim, which D2Hell's
 //   operator new[] and WinTrust helpers allocate through. Linking Game's library for
 //   it would bring a second WinMain, so the program supplies the same body.
 // - Game.exe's C++ static initialisers. In 1.13d each DLL's CRT ran its own when it
@@ -23,10 +23,10 @@
 
 namespace Game::Main {
 
-void * MISC_OperatorNewShim(uint32_t nSize);
+void * OperatorNewShim(uint32_t nSize);
 
-// The body of Game::Main::MISC_OperatorNewShim (1.14d Game.exe 00405410).
-void * MISC_OperatorNewShim(uint32_t nSize) {
+// The body of Game::Main::OperatorNewShim (1.14d Game.exe 00405410).
+void * OperatorNewShim(uint32_t nSize) {
     return Storm::Source::SMem::SMemAlloc(nSize, const_cast<char *>("new"), (uint32_t)-1, 0);
 }
 
@@ -63,7 +63,7 @@ void StaticInitGSevtBreakCmdList();
 void StaticInitSEvtCriticalSection();
 }
 namespace D2Hell {
-void StaticInit_gFaultHandlerList();
+void StaticInitGFaultHandlerList();
 }
 namespace Storm::Source {
 void StaticInitGStormCmdListBackslash();
@@ -91,7 +91,7 @@ extern "C" __attribute__((constructor(200))) void D2VideoTestRunStaticInitialize
     Storm::WindowHandle::StaticInitGWndTrackingList();
     Storm::Source::SEVT::StaticInitGSevtBreakCmdList();
     Storm::Source::SEVT::StaticInitSEvtCriticalSection();
-    D2Hell::StaticInit_gFaultHandlerList();
+    D2Hell::StaticInitGFaultHandlerList();
     Storm::Source::StaticInitGStormCmdListBackslash();
     Storm::Source::StaticInitGStormCmdListSlash();
     Fog::_3rdparty::crashy::SetCurrentThreadId();

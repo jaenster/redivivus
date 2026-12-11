@@ -3492,7 +3492,7 @@
         "GetOptionsMusic",
         "SetMusicEnabled",
         "OOGMenuRestoreMCPConnection",
-        "LOGFILE_WriteStringToFile",
+        "LogFileWriteStringToFile",
         "sprintf",
         "SetIsMPCJoinSuccesfull",
         "MessagePump",

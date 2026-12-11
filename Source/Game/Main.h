@@ -34,35 +34,35 @@ typedef struct _SERVICE_TABLE_ENTRYA SERVICE_TABLE_ENTRYA;
 namespace Game::Main {
 
 // Function declarations
-void * MISC_OperatorNewShim(uint32_t nSize);
+void * OperatorNewShim(uint32_t nSize);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Game)
-void __stdcall MISC_GetValueFromD2Ini(struct D2IniConfigStrc * pD2IniData);
-void __fastcall Unreferenced_00405550(char * szString);
-int32_t __stdcall INI_FindConfigValueIndex(uint8_t * pbArgName);
-uint32_t __fastcall INI_IsDelimiterChar(char cChar);
-int __fastcall INI_ParseCommandLineArg(uint8_t * pbArgName, char * szCmdLine, char * pOutValue);
+void __stdcall GetValueFromD2Ini(struct D2IniConfigStrc * pD2IniData);
+void __fastcall ConvertToLowercase(char * szString);
+int32_t __stdcall IniFindConfigValueIndex(uint8_t * pbArgName);
+uint32_t __fastcall IniIsDelimiterChar(char cChar);
+int __fastcall IniParseCommandLineArg(uint8_t * pbArgName, char * szCmdLine, char * pOutValue);
 void __stdcall CloseDiablo();
-void __thiscall MISC_ParseCommandLineAndPutIntoD2IniData(char * szText, struct D2IniConfigStrc * pD2IniData);
-void __fastcall MISC_InitD2IniAndIgnorelist(struct D2IniConfigStrc * D2IniData, char * szCommandLine);
+void __thiscall ParseCommandLineAndPutIntoD2IniData(char * szText, struct D2IniConfigStrc * pD2IniData);
+void __fastcall InitD2IniAndIgnorelist(struct D2IniConfigStrc * D2IniData, char * szCommandLine);
 // Dispatch current app mode via ApplicationBootstrapArray: init -> run -> shutdown for selected mode.
 int32_t __stdcall ApplicationRunCurrentMode(struct D2IniConfigStrc * pD2IniData);
-void __stdcall SystemSurvey_WriteProductLanugageToLocaleFile();
+void __stdcall SystemSurveyWriteProductLanugageToLocaleFile();
 // Main app init. Client path loads MPQ data/media, sets renderer/window, optional keyhook, sound/gamma/vsync, then loops ApplicationRunCurrentMode until exit. On exit unloads MPQs and cleans up.
 int __fastcall ApplicationMain(HINSTANCE hInstance, struct D2IniConfigStrc * pD2IniData, eD2RendererMode eD2ApplicationModeAndRenderer);
-BOOL __stdcall ReturnTrue();
-void __fastcall D2INIT_CheckCommandLineOrLoadItFromRegistry(char * * ppszText);
+BOOL __stdcall AllowExpansionCallback();
+void __fastcall D2InitCheckCommandLineOrLoadItFromRegistry(char * * ppszText);
 void __stdcall CreateRegedit();
-BOOL __stdcall LIB_LoadAdvapi32();
+BOOL __stdcall LibLoadAdvapi32();
 // lpHandlerProc parameter of RegisterServiceCtrlHandlerA
-void __stdcall ERRORMANAGER_ServiceControlHandler(int32_t nServiceControl);
+void __stdcall ErrorManagerServiceControlHandler(int32_t nServiceControl);
 // Early app bootstrap: set log path, parse cmdline/registry for app mode, init INI, then ApplicationMain.
 void __fastcall PreInitApplication(int32_t argc, char * * argv);
 // ServiceMain for the DIABLO2SRV service. Registers the control handler, reports
 // SERVICE_RUNNING via SetServiceStatus, runs PreInitApplication(argc, argv), then reports stopped.
 // Signature fixed by RET 0x8 and the two [EBP+8]/[EBP+0xc] argument reads; installed as
 // lpServiceProc in StartDiablo2ServerAsService, so it is an LPSERVICE_MAIN_FUNCTIONA.
-void __stdcall main(DWORD dwNumServicesArgs, LPSTR * lpServiceArgVectors);
+void __stdcall Main(DWORD dwNumServicesArgs, LPSTR * lpServiceArgVectors);
 BOOL StartDiablo2ServerAsService();
 // WinMain: decide server/service vs client, load advapi, then PreInitApplication.
 int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int32_t nShowCmd);

@@ -34,7 +34,7 @@
 00472280 other  Seed::RollBetweenMinAndMax
 00474080 other  Weather::ApproximateDistance
 00475aa0 other  View::DrawCoordIsInCoord
-00517abb other  D2MEM_FindLowestSetBit
+00517abb other  D2MemFindLowestSetBit
 0051d2f0 other  BnSend::BNNewsRoundToPowerOfTwo
 005249e0 other  strtable::HashString
 00526540 other  UNISYS::CompareWideStringsN

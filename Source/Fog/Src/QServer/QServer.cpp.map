@@ -448,7 +448,7 @@
       "calledFunctions": [
         "LogHackList",
         "GetTickCount",
-        "LOGMANAGER_TraceToModuleLog"
+        "LogManagerTraceToModuleLog"
       ],
       "dh": "5710743d",
       "paramStorage": [
@@ -471,7 +471,7 @@
       "calledFunctions": [
         "SweepExpiredHackEntries",
         "GetTickCount",
-        "LOGMANAGER_TraceToModuleLog"
+        "LogManagerTraceToModuleLog"
       ],
       "usedTypes": [
         "D2QServerHacklistEntryStrc",
@@ -500,7 +500,7 @@
         "HacklRemoveIpFromHacklist",
         "FreeClientMemory",
         "GetTickCount",
-        "LOGMANAGER_TraceToModuleLog"
+        "LogManagerTraceToModuleLog"
       ],
       "usedTypes": [
         "D2QServerHacklistEntryStrc",
@@ -986,7 +986,7 @@
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
         "QSHackUnlistIP",
-        "LOGMANAGER_TraceToModuleLog",
+        "LogManagerTraceToModuleLog",
         "HacklRemoveIpFromHacklist"
       ],
       "usedTypes": [
@@ -1026,7 +1026,7 @@
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
         "QSHackListSize",
-        "LOGMANAGER_TraceToModuleLog"
+        "LogManagerTraceToModuleLog"
       ],
       "usedTypes": [
         "D2QServerStrc"
@@ -2124,7 +2124,7 @@
         "FindClientByClientId",
         "CloseSocket",
         "WSAGetLastError",
-        "LOGMANAGER_TraceToModuleLog",
+        "LogManagerTraceToModuleLog",
         "RemoveClientAndClearLog"
       ],
       "usedTypes": [
@@ -2164,7 +2164,7 @@
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
         "QSHackList",
-        "LOGMANAGER_TraceToModuleLog",
+        "LogManagerTraceToModuleLog",
         "QSrvCloseRemoteConnection",
         "BanIpAddress"
       ],
@@ -2206,7 +2206,7 @@
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
         "QSHackListIP",
-        "LOGMANAGER_TraceToModuleLog",
+        "LogManagerTraceToModuleLog",
         "QSrvCloseRemoteConnection",
         "BanIpAddress"
       ],
@@ -2284,7 +2284,7 @@
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
         "QSDisconnectIP",
-        "LOGMANAGER_TraceToModuleLog",
+        "LogManagerTraceToModuleLog",
         "QSrvCloseRemoteConnection"
       ],
       "usedTypes": [
@@ -2366,7 +2366,7 @@
       "calledFunctions": [
         "QSBanByAddr",
         "MatchesGameTokenFilter",
-        "LOGMANAGER_TraceToModuleLog",
+        "LogManagerTraceToModuleLog",
         "HacklDisconnectAndBanClient"
       ],
       "usedTypes": [
@@ -2409,7 +2409,7 @@
       "calledFunctions": [
         "QSrvProcessMsg",
         "QSSpamCheck",
-        "LOGMANAGER_TraceToModuleLog",
+        "LogManagerTraceToModuleLog",
         "HacklDisconnectAndBanClient",
         "AllocClientMemory",
         "memcpy",

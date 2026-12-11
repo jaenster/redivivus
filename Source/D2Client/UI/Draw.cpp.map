@@ -19,7 +19,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "LOGFILE_WriteStringToFile",
+        "LogFileWriteStringToFile",
         "SetGlobal4",
         "GfxInitLRUCache",
         "GfxInitCelDataCache",

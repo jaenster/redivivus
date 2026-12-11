@@ -543,7 +543,7 @@ void __fastcall DirectD3DLogError(char * szErrorMessage, DWORD nResult) {
       case (int32_t)0x887602bb: pszName = "DDERR_DEVICEDOESNTOWNSURFACE"; break;
       default: pszName = "< unknown >"; break;
     }
-    Fog::Src::LogManager::LOGFILE_WriteStringToFile("***** DirectDraw error: %s - %s (0x%x)", szErrorMessage, pszName, nResult);
+    Fog::Src::LogManager::LogFileWriteStringToFile("***** DirectDraw error: %s - %s (0x%x)", szErrorMessage, pszName, nResult);
 }
 
 uint32_t __stdcall GetPerspectiveMode() {
@@ -755,7 +755,7 @@ BOOL __stdcall InitCutsceneMode() {
 
     if (nResult) {
       DirectD3DLogError(szErrorMessage, nResult);
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("Opening Direct3D window for cutscenes failed!");
+      Fog::Src::LogManager::LogFileWriteStringToFile("Opening Direct3D window for cutscenes failed!");
       return 0;
     }
 
@@ -1098,7 +1098,7 @@ void __fastcall ErrorLog(char * szText, DWORD dwHResult) {
         pszName = "D3D_OK";
       }
 
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("***** Direct3D error: %s - %s (0x%x)", szText, pszName, dwHResult);
+      Fog::Src::LogManager::LogFileWriteStringToFile("***** Direct3D error: %s - %s (0x%x)", szText, pszName, dwHResult);
       return;
     }
 
@@ -1125,7 +1125,7 @@ HRESULT __stdcall EnumDisplayModeCallback(DDSURFACEDESC2 * pDisplayModeDesc, D2D
         return 0;
       }
       if (pModeList->nModeCount >= 0x20) {
-        Fog::Src::LogManager::LOGFILE_WriteStringToFile("***** Exceeded Maximum Display Mode Count (%d >= %d)", pModeList->nModeCount, 0x20);
+        Fog::Src::LogManager::LogFileWriteStringToFile("***** Exceeded Maximum Display Mode Count (%d >= %d)", pModeList->nModeCount, 0x20);
         if (pTestDevice) {
           pTestDevice->Release();
           pTestDevice = 0;
@@ -1238,7 +1238,7 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
         Fog::Source::SFile::GetGlobalPointer();
         int nDevice = gnDirect3DDeviceCount;
         if (nDevice >= 2) {
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("***** Exceeded Maximum Display Count (%d >= %d)", nDevice, 2);
+            Fog::Src::LogManager::LogFileWriteStringToFile("***** Exceeded Maximum Display Count (%d >= %d)", nDevice, 2);
             return 0;
         }
 
@@ -1276,11 +1276,11 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
         } else {
             strncpy(pDevice->szName, lpDriverName, 0x100);
         }
-        Fog::Src::LogManager::LOGFILE_WriteStringToFile("\tChecking capabilities of %s...", pDevice->szName);
+        Fog::Src::LogManager::LogFileWriteStringToFile("\tChecking capabilities of %s...", pDevice->szName);
         if (!hResult) {
             pDevice->dwVendorId = sDeviceIdentifier.dwVendorId;
             pDevice->dwDeviceId = sDeviceIdentifier.dwDeviceId;
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tVendorID = 0x%08x, DeviceID = 0x%08x", pDevice->dwVendorId, pDevice->dwDeviceId);
+            Fog::Src::LogManager::LogFileWriteStringToFile("\t\tVendorID = 0x%08x, DeviceID = 0x%08x", pDevice->dwVendorId, pDevice->dwDeviceId);
         }
 
         hResult = g_pDirectDraw7->QueryInterface((IID*)&D3DGuid, (LPVOID*)&g_pDirect3D7);
@@ -1299,7 +1299,7 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
             goto Cleanup;
         }
         if (!pDevice->nModeCount) {
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tCouldn\'t find any valid display modes.");
+            Fog::Src::LogManager::LogFileWriteStringToFile("\t\tCouldn\'t find any valid display modes.");
             goto Cleanup;
         }
 
@@ -1323,19 +1323,19 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
             }
         }
         if (bHas32BitMode) {
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tSupports 32 bit cutscenes.");
+            Fog::Src::LogManager::LogFileWriteStringToFile("\t\tSupports 32 bit cutscenes.");
             pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[7];
         }
         if (bHas24BitMode) {
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tSupports 24 bit cutscenes.");
+            Fog::Src::LogManager::LogFileWriteStringToFile("\t\tSupports 24 bit cutscenes.");
             pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[8];
         }
         if (!bHasUIMode) {
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tCouldn\'t find valid display mode for user interface screens.");
+            Fog::Src::LogManager::LogFileWriteStringToFile("\t\tCouldn\'t find valid display mode for user interface screens.");
             bInvalid = TRUE;
         }
         if (!bHasGameMode) {
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tCouldn\'t find valid display mode for game screens.");
+            Fog::Src::LogManager::LogFileWriteStringToFile("\t\tCouldn\'t find valid display mode for game screens.");
             goto Cleanup;
         }
         if (bInvalid) {
@@ -1373,22 +1373,22 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
             goto Cleanup;
         }
         if (!(sDDCaps.dwCaps & 1)) {
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoesn\'t appear to support 3D.");
+            Fog::Src::LogManager::LogFileWriteStringToFile("\t\tDoesn\'t appear to support 3D.");
             goto Cleanup;
         }
         if (sDDCaps.dwCaps2 & 0x20000) {
             pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[4];
         } else {
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoesn\'t support gamma control.");
+            Fog::Src::LogManager::LogFileWriteStringToFile("\t\tDoesn\'t support gamma control.");
         }
         if (sDDCaps.dwCaps2 & 0x100000) {
             pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[5];
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tSupports gamma calibration.");
+            Fog::Src::LogManager::LogFileWriteStringToFile("\t\tSupports gamma calibration.");
         }
 
         g_pDirect3D7->CreateDevice(&IID_IDirect3DHALDevice, pBackBufferSurface, &pEnumDevice, nullptr);
         if (!pEnumDevice) {
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoesn\'t appear to have hardware 3D support");
+            Fog::Src::LogManager::LogFileWriteStringToFile("\t\tDoesn\'t appear to have hardware 3D support");
             goto Cleanup;
         }
 
@@ -1402,30 +1402,30 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
             goto Cleanup;
         }
         if (!(sHalDesc.dwDevCaps & 0x200)) {
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoesn\'t support textures in video memory!");
+            Fog::Src::LogManager::LogFileWriteStringToFile("\t\tDoesn\'t support textures in video memory!");
             goto Cleanup;
         }
         if (sHalDesc.dpcTriCaps.dwTextureCaps & 0x100) {
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tSupports non-power of two textures.");
+            Fog::Src::LogManager::LogFileWriteStringToFile("\t\tSupports non-power of two textures.");
         }
         if (sHalDesc.dwFlags & 0x40) {
             if (!(sHalDesc.dpcTriCaps.dwTextureCaps & 1)) {
-                Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoes not support perspective correct textures!");
+                Fog::Src::LogManager::LogFileWriteStringToFile("\t\tDoes not support perspective correct textures!");
             }
             if (sHalDesc.dpcTriCaps.dwTextureCaps & 0x20) {
-                Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tRequires square textures!");
+                Fog::Src::LogManager::LogFileWriteStringToFile("\t\tRequires square textures!");
                 pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[2];
                 goto Cleanup;
             }
             if (sHalDesc.dpcTriCaps.dwTextureFilterCaps & 0x20) {
                 pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[3];
             } else {
-                Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoesn\'t support mipmapping.");
+                Fog::Src::LogManager::LogFileWriteStringToFile("\t\tDoesn\'t support mipmapping.");
             }
 
             pDevice->nVideoMemTotal = sDDCaps.dwVidMemTotal;
             pDevice->dwVideoMemFree = sDDCaps.dwVidMemFree;
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tVideo Memory Total= %2.3f MB, Free= %2.3f MB", pDevice->nVideoMemTotal / 1048576.0f, pDevice->dwVideoMemFree / 1048576.0f);
+            Fog::Src::LogManager::LogFileWriteStringToFile("\t\tVideo Memory Total= %2.3f MB, Free= %2.3f MB", pDevice->nVideoMemTotal / 1048576.0f, pDevice->dwVideoMemFree / 1048576.0f);
 
             DDSCAPS2 sMemCaps;
             memset(&sMemCaps, 0, sizeof(sMemCaps));
@@ -1435,7 +1435,7 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
                 DirectD3DLogError("Failed to get available texture memory", hResult);
                 goto Cleanup;
             }
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tTexture Memory Total= %2.3f MB, Free= %2.3f MB", pDevice->dwTextureMemTotal / 1048576.0f, pDevice->dwTextureMemFree / 1048576.0f);
+            Fog::Src::LogManager::LogFileWriteStringToFile("\t\tTexture Memory Total= %2.3f MB, Free= %2.3f MB", pDevice->dwTextureMemTotal / 1048576.0f, pDevice->dwTextureMemFree / 1048576.0f);
 
             memset(&sMemCaps, 0, sizeof(sMemCaps));
             sMemCaps.dwCaps = 0x10005000;
@@ -1444,7 +1444,7 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
                 DirectD3DLogError("Failed to get available local texture memory", hResult);
                 goto Cleanup;
             }
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\t\tLocal Total= %2.3f MB, Free= %2.3f MB", pDevice->dwLocalMemTotal / 1048576.0f, pDevice->dwLocalMemFree / 1048576.0f);
+            Fog::Src::LogManager::LogFileWriteStringToFile("\t\t\tLocal Total= %2.3f MB, Free= %2.3f MB", pDevice->dwLocalMemTotal / 1048576.0f, pDevice->dwLocalMemFree / 1048576.0f);
 
             if ((sDDCaps.dwCaps2 & 0x200) && (sHalDesc.dwDevCaps & 0x1000)) {
                 pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[1];
@@ -1454,10 +1454,10 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
                 if (hResult) {
                     DirectD3DLogError("Failed to get available AGP texture memory", hResult);
                 } else {
-                    Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\t\tAGP Total= %2.3f MB, Free= %2.3f MB", pDevice->dwAgpMemTotal / 1048576.0f, pDevice->dwAgpMemFree / 1048576.0f);
+                    Fog::Src::LogManager::LogFileWriteStringToFile("\t\t\tAGP Total= %2.3f MB, Free= %2.3f MB", pDevice->dwAgpMemTotal / 1048576.0f, pDevice->dwAgpMemFree / 1048576.0f);
                 }
             } else {
-                Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\t\tDoes not support texturing from AGP memory.");
+                Fog::Src::LogManager::LogFileWriteStringToFile("\t\t\tDoes not support texturing from AGP memory.");
             }
 
             hResult = pEnumDevice->EnumTextureFormats(D3DEnumTextureFormatsCallback, (DWORD*)&pDevice->dwFlags);
@@ -1468,11 +1468,11 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
 
             BOOL bHasTextureFormat = FALSE;
             if (pDevice->dwFlags & Fog::BitBuffer::gadwBitMasks[9]) {
-                Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tSupports 1555 textures.");
+                Fog::Src::LogManager::LogFileWriteStringToFile("\t\tSupports 1555 textures.");
                 bHasTextureFormat = TRUE;
             }
             if (!bHasTextureFormat) {
-                Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoes not support any of the necessary texture formats!");
+                Fog::Src::LogManager::LogFileWriteStringToFile("\t\tDoes not support any of the necessary texture formats!");
                 goto Cleanup;
             }
 
@@ -1494,12 +1494,12 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
                 gnD3DBytesPerPixelDevice1 = 2;
             }
             gnDirect3DDeviceCount++;
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tPassed requirements for Diablo II.");
+            Fog::Src::LogManager::LogFileWriteStringToFile("\t\tPassed requirements for Diablo II.");
         } else {
-            Fog::Src::LogManager::LOGFILE_WriteStringToFile("\t\tDoes not support triangles!");
+            Fog::Src::LogManager::LogFileWriteStringToFile("\t\tDoes not support triangles!");
         }
     } catch (...) {
-        Fog::Src::LogManager::LOGFILE_WriteStringToFile(" ** Caught a failure in sEnumerateD3DDevices ** ");
+        Fog::Src::LogManager::LogFileWriteStringToFile(" ** Caught a failure in sEnumerateD3DDevices ** ");
         if (!gnDirect3DDeviceCount) {
             gdwD3DDeviceFlags[2].nBytesPerPixel = 0;
         } else if (gnDirect3DDeviceCount == 1) {
@@ -1529,7 +1529,7 @@ Cleanup:
             g_pDirectDraw7 = 0;
         }
     } catch (...) {
-        Fog::Src::LogManager::LOGFILE_WriteStringToFile(" ** Couldn\'t clean up sEnumerateD3DDevices ** ");
+        Fog::Src::LogManager::LogFileWriteStringToFile(" ** Couldn\'t clean up sEnumerateD3DDevices ** ");
     }
     return 1;
 }
@@ -1538,7 +1538,7 @@ Cleanup:
 
 static int __stdcall BootDirect3d(HINSTANCE hInstance) {
     try {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("Detecting boards which support Direct3D...");
+      Fog::Src::LogManager::LogFileWriteStringToFile("Detecting boards which support Direct3D...");
       WNDCLASSA wndclass;
       memset(&wndclass, 0, sizeof(wndclass));
       gnDirect3DDeviceCount = 0;
@@ -1552,14 +1552,14 @@ static int __stdcall BootDirect3d(HINSTANCE hInstance) {
       wndclass.lpszMenuName = 0;
       wndclass.lpszClassName = s_Enumeration_Class_0074c044;
       if (!RegisterClassA(&wndclass)) {
-        D2Hell::FAULT_ShowFormattedErrorWithArgs(GetLastError());
+        D2Hell::FaultShowFormattedErrorWithArgs(GetLastError());
         return 0;
       }
 
       SetLastError(0);
       ghD3DEnumWindowHandle = CreateWindowExA(WS_EX_APPWINDOW, s_Enumeration_Class_0074c044, s_Direct3D_Enumeration_0074c058, WS_POPUP | WS_MINIMIZE, 0, 0, 640, 480, 0, 0, hInstance, 0);
       if (!ghD3DEnumWindowHandle) {
-        Fog::Src::LogManager::LOGFILE_WriteStringToFile("***** Failed to create window for D3D enumeration= %d", GetLastError());
+        Fog::Src::LogManager::LogFileWriteStringToFile("***** Failed to create window for D3D enumeration= %d", GetLastError());
         return 0;
       }
 
@@ -1568,7 +1568,7 @@ static int __stdcall BootDirect3d(HINSTANCE hInstance) {
         DirectD3DLogError("DirectDrawEnumerate", hResult);
       }
     } catch (...) {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile(" ** Caught a failure in Direct3DDetect ** ");
+      Fog::Src::LogManager::LogFileWriteStringToFile(" ** Caught a failure in Direct3DDetect ** ");
     }
 
     // The FuncInfo (007021b8) has four states but one try block: the original sets state 2 around this
@@ -1576,10 +1576,10 @@ static int __stdcall BootDirect3d(HINSTANCE hInstance) {
     try {
       if (ghD3DEnumWindowHandle) {
         DestroyWindow(ghD3DEnumWindowHandle);
-        Fog::Src::LogManager::LOGFILE_WriteStringToFile("Destroyed D3D window.");
+        Fog::Src::LogManager::LogFileWriteStringToFile("Destroyed D3D window.");
       }
       if (!gnDirect3DDeviceCount) {
-        Fog::Src::LogManager::LOGFILE_WriteStringToFile("Found no valid Direct3D devices to use!");
+        Fog::Src::LogManager::LogFileWriteStringToFile("Found no valid Direct3D devices to use!");
         return 0;
       }
     } catch (...) {

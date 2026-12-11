@@ -981,7 +981,7 @@
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
         "LogFileStoreGameStartupInfo",
-        "LOGFILE_WriteStringToFile",
+        "LogFileWriteStringToFile",
         "LogCpuInfo",
         "FileToolsGetExecutableFolderPath",
         "GetLocalIp",

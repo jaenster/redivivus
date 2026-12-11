@@ -5190,7 +5190,7 @@
         "GetLocaleString",
         "sprintf",
         "ShowPopupDialog",
-        "LOGFILE_WriteStringToFile",
+        "LogFileWriteStringToFile",
         "strcpy",
         "sprintf",
         "toUnicode",

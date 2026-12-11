@@ -108,7 +108,7 @@
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
         "D2MemVirtualFreeThunk",
-        "D2MEM_VirtualFree"
+        "D2MemVirtualFree"
       ],
       "dh": "d8a91842",
       "paramStorage": [
@@ -740,7 +740,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2MEM_VirtualAlloc",
+        "D2MemVirtualAlloc",
         "ConvertPaletteRGBtoHSL",
         "BuildAlphaBlendTables",
         "BuildDarkenTable",

@@ -123,10 +123,10 @@ namespace Game::Main {
 int ApplicationMain(void* hInstance, D2IniConfigStrc* pD2IniData, uint32_t eApplicationModeAndRenderer);
 // Clears the configuration, initialises the ignore list and parses the switches.
 // 1.14d mac: 0019e8a1
-void MISC_InitD2IniAndIgnorelist(D2IniConfigStrc* pD2IniData, char* szCommandLine);
+void InitD2IniAndIgnorelist(D2IniConfigStrc* pD2IniData, char* szCommandLine);
 }
 using Game::Main::ApplicationMain;
-using Game::Main::MISC_InitD2IniAndIgnorelist;
+using Game::Main::InitD2IniAndIgnorelist;
 // Options 2 and 3 are the display modes the module reports for the 640x480 and 800x600 targets;
 // the shell keeps the first eight bytes of each (MacDisplayMode in D2gfx/Mac/MACGFX.cpp).
 struct MacDisplayMode {
@@ -448,7 +448,7 @@ int MAC_ParseCommandLineAndRun(int nInstance, int nUnused1, int nUnused2, int nU
             }
         }
     }
-    MISC_InitD2IniAndIgnorelist((D2IniConfigStrc*)&g_tMacDisplayState, szCmdLine);
+    InitD2IniAndIgnorelist((D2IniConfigStrc*)&g_tMacDisplayState, szCmdLine);
     MACGFX_EnumerateDisplayModes(NULL, NULL, NULL, &nOption0, NULL, NULL);
     int nResult = 0;
     if (FUN_0019cc81(nOption0, g_tMacDisplayState.bFullScreen)) {

@@ -1,8 +1,8 @@
 file	line	class	evidence
 Source/Bnclient/BNGatewayAccess.h	21	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): Fallback _TIME_ZONE_INFORMATION for non-Win non-Mac; Mac gets it from Win32Mac.h, the modern build from Win32Posix.h
 Source/Bnclient/BnDownload.cpp	35	CARBON	Mac: CoreServices, Gestalt, MacShell.h, MACSEC_IsBlizzardSigned, c2pstr, PATH_ToPosixPath, SREG_FlushPrefsFiles, MACCURSOR_CallGuardProc
-Source/Bnclient/BnDownload.cpp	240	CARBON	Mac: BNDOWNLOAD_IsCheckRevisionLibraryTrusted (Gestalt/MACSEC); Win: D2FILE_VerifyFileSignature, which Win32Posix takes too (its POSIX body has no WinVerifyTrust, so it trusts no DLL)
-Source/Bnclient/BnDownload.cpp	312	CARBON	Win: ShellExecuteA + D2FILE_VerifyFileSignature (WinVerifyTrust); Mac: none (inlined in Mac ApplyPrepatch). Was NOTWIN, but 441 (CARBON) calls it: ShellExecuteA is Win32PosixShell.h
+Source/Bnclient/BnDownload.cpp	240	CARBON	Mac: BNDOWNLOAD_IsCheckRevisionLibraryTrusted (Gestalt/MACSEC); Win: D2FileVerifyFileSignature, which Win32Posix takes too (its POSIX body has no WinVerifyTrust, so it trusts no DLL)
+Source/Bnclient/BnDownload.cpp	312	CARBON	Win: ShellExecuteA + D2FileVerifyFileSignature (WinVerifyTrust); Mac: none (inlined in Mac ApplyPrepatch). Was NOTWIN, but 441 (CARBON) calls it: ShellExecuteA is Win32PosixShell.h
 Source/Bnclient/BnDownload.cpp	441	CARBON	Win ProcessPrepatchList: DeleteFileA, GetModuleFileNameA, SReg, SFile; Mac has own version (671); calls 312, now CARBON too
 Source/Bnclient/BnDownload.cpp	653	CARBON	Win ApplyPrepatch wraps ProcessPrepatchList; Mac version at 671 is MAC_SpawnProcess/MACSEC
 Source/Bnclient/BnDownload.cpp	671	CARBON	Mac ApplyPrepatch: MAC_SpawnProcess, MACSEC_IsBlizzardSigned, c2pstr, SaveFileFromMemCreateDirs, PATH_ToPosixPath, SREG_FlushPrefsFiles
@@ -154,17 +154,17 @@ Source/D2Headers/d2_platform.h	919	CARBON	Win32 SDK stand-ins where Win32Mac.h i
 Source/D2Headers/d2_platform.h	1022	MAC	Mac: __cxa_pure_virtual (Itanium C++ ABI, clang); Win: MSVC _purecall. Compiler-keyed in truth, kept on D2_OS_MAC: d2_platform.h is read whole by the VC8 translator, which skips only !defined(_WIN32) blocks
 Source/D2Headers/d2_platform.h	1108	CARBON	includes Win32MacKernel.h + Win32MacDirectSound.h (Win32-on-Mac entry points)
 Source/D2Hell/D2HellRoot.cpp	76	NOTWIN	Win: CreateProcessA for SystemSurvey (a Windows tool); Mac twin in Main.cpp is MAC_SpawnProcess (posix_spawn)
-Source/D2Hell/D2HellRoot.cpp	91	NOTWIN	Win: D2FILE_VerifySignatureWinTrust/D2FILE_GetSignerOrganization (WinTrust/Crypt32); Mac twin MACSEC_IsBlizzardSigned
+Source/D2Hell/D2HellRoot.cpp	91	NOTWIN	Win: D2FileVerifySignatureWinTrust/D2FileGetSignerOrganization (WinTrust/Crypt32); Mac twin MACSEC_IsBlizzardSigned
 Source/D2Hell/D2HellRoot.cpp	246	CARBON	Win: GetLogicalDriveStringsA, GetDriveTypeA, GetVolumeInformationA CD walk; Mac twin PBHGetVInfoSync; Win32PosixKernel.h declares the three
-Source/D2Hell/D2HellRoot.cpp	320	CARBON	Win: GetModuleFileNameA + SFileOpenArchive path search; Mac inlines it into its Carbon ARCHIVE_LoadMPQ (3477)
-Source/D2Hell/D2HellRoot.cpp	357	CARBON	Win: ARCHIVE_LoadMPQ, Sleep, FindMpqFromDiskOrCd; Mac twin at 3477 is Carbon (PBHGetVInfoSync)
+Source/D2Hell/D2HellRoot.cpp	320	CARBON	Win: GetModuleFileNameA + SFileOpenArchive path search; Mac inlines it into its Carbon ArchiveLoadMPQ (3477)
+Source/D2Hell/D2HellRoot.cpp	357	CARBON	Win: ArchiveLoadMPQ, Sleep, FindMpqFromDiskOrCd; Mac twin at 3477 is Carbon (PBHGetVInfoSync)
 Source/D2Hell/D2HellRoot.cpp	410	CARBON	Win: TerminateProcess(GetCurrentProcess()); absent from Win32Mac/1.14d Mac
 Source/D2Hell/D2HellRoot.cpp	418	CARBON	Win: MessageBoxA + FAULT_TerminateCurrentProcess; not in 1.14d Mac binary, plain Win32
 Source/D2Hell/D2HellRoot.cpp	425	CARBON	Win: MessageBoxA; Mac inlines it (block 709)
 Source/D2Hell/D2HellRoot.cpp	432	CARBON	Win: wsprintfA, MessageBoxA assert box; not in 1.14d Mac binary, plain Win32
 Source/D2Hell/D2HellRoot.cpp	675	CARBON	Win: wvsprintfA, MessageBoxA; not in 1.14d Mac binary, plain Win32
 Source/D2Hell/D2HellRoot.cpp	690	CARBON	Win: wvsprintfA, FAULT_ShowErrorAndTerminate; not in 1.14d Mac binary
-Source/D2Hell/D2HellRoot.cpp	709	CARBON	Mac: vsprintf + inlined Win32Mac MessageBoxA; Win: wvsprintfA, FAULT_ShowErrorMessageBox
+Source/D2Hell/D2HellRoot.cpp	709	CARBON	Mac: vsprintf + inlined Win32Mac MessageBoxA; Win: wvsprintfA, FaultShowErrorMessageBox
 Source/D2Hell/D2HellRoot.cpp	851	NOTWIN	Win: WinVerifyTrust, MultiByteToWideChar (Authenticode); Mac uses Security.framework (MACSEC.cpp)
 Source/D2Hell/D2HellRoot.cpp	917	NOTWIN	Win: CryptQueryObject, CertFindCertificateInStore, CertGetNameStringW, CryptMsgGetParam (Crypt32)
 Source/D2Hell/D2HellRoot.cpp	3477	CARBON	Mac: PBHGetVInfoSync, EqualString \p names, UnmountVolume, STORM_IsCDVolume, PATH_MakeMacPathToken (StormMac), Carbon.h
@@ -495,12 +495,12 @@ Source/Game/Main.cpp	47	NOTWIN	advapi security typedefs: AllocateAndInitializeSi
 Source/Game/Main.cpp	649	NOTWIN	_SERVICE_STATUS global (Windows service)
 Source/Game/Main.cpp	661	NOTWIN	_SERVICE_STATUS static (Windows service)
 Source/Game/Main.cpp	667	NOTWIN	SERVICE_STATUS_HANDLE ghServiceCtrlHandler (Windows service)
-Source/Game/Main.cpp	681	CARBON	MISC_GetValueFromD2Ini: GetPrivateProfileIntA/StringA (D2.ini); absent from Win32Mac; Win32PosixKernel.h declares them, so the modern build reads D2.ini as Windows does
-Source/Game/Main.cpp	934	CARBON	call MISC_GetValueFromD2Ini (GetPrivateProfile*, not in Win32Mac; Win32PosixKernel.h)
+Source/Game/Main.cpp	681	CARBON	GetValueFromD2Ini: GetPrivateProfileIntA/StringA (D2.ini); absent from Win32Mac; Win32PosixKernel.h declares them, so the modern build reads D2.ini as Windows does
+Source/Game/Main.cpp	934	CARBON	call GetValueFromD2Ini (GetPrivateProfile*, not in Win32Mac; Win32PosixKernel.h)
 Source/Game/Main.cpp	1037	CARBON	Mac: FOG_MacGetBlizzardSupportPath (MacShell.h); Win: GetBlizzardAppDataPath
 Source/Game/Main.cpp	1048	CARBON	Mac: FOpenResolveMacPath (Win32Mac Win32_Paths.cpp); Win: fopen
 Source/Game/Main.cpp	1065	CARBON	Mac: FOpenResolveMacPath (Win32Mac Win32_Paths.cpp); Win: fopen
-Source/Game/Main.cpp	1080	CARBON	Mac: MAC_GetSharedSupportPath, MACSEC_IsBlizzardSigned, MAC_SpawnProcess (MacShell); Win: D2FILE_VerifyFileSignature/CreateProcess
+Source/Game/Main.cpp	1080	CARBON	Mac: MAC_GetSharedSupportPath, MACSEC_IsBlizzardSigned, MAC_SpawnProcess (MacShell); Win: D2FileVerifyFileSignature/CreateProcess
 Source/Game/Main.cpp	1129	CARBON	Mac: GetIndString, ParamText "\p", StopAlert, Str255 (Toolbox); Win: MessageBoxAInsertPlayDisc callbacks
 Source/Game/Main.cpp	1155	MAC	Mac branch: OpenGL-only renderer row (Mac 1.14d 0019ebbe); no layer calls
 Source/Game/Main.cpp	1187	CARBON	MAC_ResetVideoSettingsAndExit (MacShell unknown_display.cpp)

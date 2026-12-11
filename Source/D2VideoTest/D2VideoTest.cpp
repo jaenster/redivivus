@@ -739,7 +739,7 @@ cursor:
         wndClass.lpszMenuName = nullptr;
         wndClass.lpszClassName = gszEnumerationClass;
         if (!RegisterClassA(&wndClass)) {
-            D2Hell::FAULT_ShowFormattedErrorWithArgs(GetLastError());
+            D2Hell::FaultShowFormattedErrorWithArgs(GetLastError());
             return -1;
         }
         D2VT_TRACE("... Done Registering window class");

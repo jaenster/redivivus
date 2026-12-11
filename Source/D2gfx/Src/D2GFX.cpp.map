@@ -464,10 +464,10 @@
       "calledFunctions": [
         "Init",
         "D2CheckExpansionGame",
-        "FAULT_ShowFormattedErrorWithArgs",
+        "FaultShowFormattedErrorWithArgs",
         "InitRenderFuncs",
         "atexit",
-        "LOGFILE_WriteStringToFile",
+        "LogFileWriteStringToFile",
         "ErrorHandler"
       ],
       "usedTypes": [
@@ -622,7 +622,7 @@
         "sprintf",
         "GetWindowSizeByResolutionMode",
         "memset",
-        "FAULT_ShowFormattedErrorWithArgs",
+        "FaultShowFormattedErrorWithArgs",
         "HideOSCursor",
         "ShowOSCursor",
         "InitWindowSize",
@@ -1152,7 +1152,7 @@
         "exit",
         "EndCutScene2",
         "ResizeWindow",
-        "LOGFILE_WriteStringToFile",
+        "LogFileWriteStringToFile",
         "SetPalette"
       ],
       "usedTypes": [

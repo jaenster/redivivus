@@ -663,7 +663,7 @@
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
         "CalcChecksum",
-        "CRC32_Calculate"
+        "CRC32Calc"
       ],
       "usedTypes": [
         "D2SaveFileHeaderStrc",
@@ -771,7 +771,7 @@
         "fwrite",
         "fclose",
         "__security_check_cookie",
-        "LOGFILE_WriteStringToFile"
+        "LogFileWriteStringToFile"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1811,7 +1811,7 @@
         "sOldSaveGameLoadingPart8",
         "CreateMerc",
         "GetHirelingText",
-        "LOGFILE_WriteStringToFile",
+        "LogFileWriteStringToFile",
         "OldSaveGameLoadingPart8Part1",
         "PetsUpdatePetData",
         "StatsGetCurrentStat",

@@ -271,7 +271,7 @@ void __stdcall CallCloseRecordingFunc(LPCSTR szFile, int nLine, LPCSTR szExpress
 // 1.14d mac: 000749b7
 void __stdcall SetCleanupFunc() {
     SettedUp = 1;
-    CleanUpFn = D2Hell::RegisterExitFunction(CallCloseRecordingFunc);
+    CleanUpFn = D2Hell::RegisterExitFunc(CallCloseRecordingFunc);
 }
 
 BOOL __stdcall GetSettedUp() {

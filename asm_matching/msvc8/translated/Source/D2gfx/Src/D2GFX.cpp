@@ -362,7 +362,7 @@ static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullp
 // file-scope table (004f4ff0, no callers). codegen-chosen: forced-inline __fastcall selection step
 static D2_FORCEINLINE BOOL __fastcall D2GFX_SelectRendererInline(eD2RendererMode eMode) {
     if (!RENDERER_RenderedFunctionsSelector[eMode]) {
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("Unsupported video mode - %d", eMode);
+      Fog::Src::LogManager::LogFileWriteStringToFile("Unsupported video mode - %d", eMode);
       return 0;
     }
 
@@ -402,7 +402,7 @@ BOOL __stdcall Init(HINSTANCE hInstance, WNDPROC pfWndProc, eD2RendererMode eRen
     if (!nAtom) {
       DWORD dwLastError;
       dwLastError = GetLastError();
-      D2Hell::FAULT_ShowFormattedErrorWithArgs(dwLastError);
+      D2Hell::FaultShowFormattedErrorWithArgs(dwLastError);
       return 0;
     }
 #else
@@ -421,7 +421,7 @@ BOOL __stdcall Init(HINSTANCE hInstance, WNDPROC pfWndProc, eD2RendererMode eRen
     wndClass.lpszMenuName = nullptr;
     wndClass.lpszClassName = gpszWindowClassName;
     if (!RegisterClassA(&wndClass)) {
-      D2Hell::FAULT_ShowFormattedErrorWithArgs(GetLastError());
+      D2Hell::FaultShowFormattedErrorWithArgs(GetLastError());
       return 0;
     }
 #endif
@@ -601,7 +601,7 @@ BOOL __stdcall D2GfxCreateWindow(BOOL bWindowed, int32_t nResolution) {
     hwndD2GFX_Window = CreateWindowEx(0x40000, "Diablo II", gpszWindowTitle, dwStyle, 0, 0, nWindowWidth, nWindowHeight, (HWND)0x0, 0, (int)(intptr_t)ghD2GFXInstance, 0);
     if (!hwndD2GFX_Window) {
       DWORD nErrorCode = GetLastError();
-      D2Hell::FAULT_ShowFormattedErrorWithArgs(nErrorCode);
+      D2Hell::FaultShowFormattedErrorWithArgs(nErrorCode);
       return 0;
     }
 
@@ -697,7 +697,7 @@ BOOL __stdcall D2GfxCreateWindow(BOOL bWindowed, int32_t nResolution) {
 
     hwndD2GFX_Window = CreateWindowExA(0x40008 /* WS_EX_APPWINDOW | WS_EX_TOPMOST */, szWindowClassName, gpszWindowTitle, dwStyle, nWindowX, nWindowY, nWindowWidth, nWindowHeight, nullptr, nullptr, ghD2GFXInstance, nullptr);
     if (!hwndD2GFX_Window) {
-      D2Hell::FAULT_ShowFormattedErrorWithArgs(GetLastError());
+      D2Hell::FaultShowFormattedErrorWithArgs(GetLastError());
       return 0;
     }
 
@@ -1121,7 +1121,7 @@ void __stdcall EndCutScene(int32_t nResolution) {
     if (!nSceneState) {
       bResizeOk = ResizeWindow(nResolution, 0);
       if (!bResizeOk) {
-        Fog::Src::LogManager::LOGFILE_WriteStringToFile("Failed to resize window after cutscenes... this is fatal!");
+        Fog::Src::LogManager::LogFileWriteStringToFile("Failed to resize window after cutscenes... this is fatal!");
         exit(-1);
       }
     } else {
@@ -1149,7 +1149,7 @@ void __stdcall EndCutScene(int32_t nResolution) {
     } else {
       bResizeOk = ResizeWindow(nResolution, 1);
       if (!bResizeOk) {
-        Fog::Src::LogManager::LOGFILE_WriteStringToFile("Failed to resize window after cutscenes... this is fatal!");
+        Fog::Src::LogManager::LogFileWriteStringToFile("Failed to resize window after cutscenes... this is fatal!");
         exit(-1);
       }
     }

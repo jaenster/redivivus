@@ -140,7 +140,7 @@
       "calledFunctions": [
         "ShutdownConnection",
         "FreeClientMemory",
-        "NET_D2GS_CLIENT_FreeAllClientD2Packets",
+        "FreeAllClientD2Packets",
         "CheckIfConnectionTypeIsSinglePlayer",
         "CloseSocket",
         "WSAGetLastError"
@@ -159,7 +159,7 @@
       "namespace": "D2Net::SRC::Client",
       "calledFunctions": [
         "ExtractPacketSizeTo0xAE",
-        "NET_D2GS_CLIENT_ExtractPacketSize"
+        "ExtractPacketSize"
       ],
       "dh": "3325d8e1",
       "paramStorage": [
@@ -185,7 +185,7 @@
       "namespace": "D2Net::SRC::Client",
       "calledFunctions": [
         "ExtractPacketSizeFrom0xAE",
-        "NET_D2GS_CLIENT_ExtractPacketSize"
+        "ExtractPacketSize"
       ],
       "dh": "67af3ecf",
       "paramStorage": [

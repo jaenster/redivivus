@@ -16,7 +16,7 @@
       "calledFunctions": [
         "ImageLoadDC6",
         "ImageReturnImageExtension",
-        "D2FILE_AllocAndLoadD2File",
+        "D2FileAllocAndLoadD2File",
         "FixupPointersAndPrepare"
       ],
       "usedTypes": [
@@ -48,7 +48,7 @@
       "calledFunctions": [
         "LoadImageFromArchive",
         "ImageReturnImageExtension",
-        "D2FILE_AllocAndLoadD2File",
+        "D2FileAllocAndLoadD2File",
         "FixupPointersAndPrepare"
       ],
       "usedTypes": [
@@ -157,7 +157,7 @@
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
         "MPQLoadAllDataMpqFiles",
-        "ARCHIVE_LoadMPQ",
+        "ArchiveLoadMPQ",
         "GetUseDirectCommand",
         "D2CheckExpansionGame"
       ],
@@ -216,7 +216,7 @@
       "calledFunctions": [
         "MPQLoadVideoMpqFiles",
         "GetUseDirectCommand",
-        "ARCHIVE_LoadMPQ"
+        "ArchiveLoadMPQ"
       ],
       "usedTypes": [
         "fpRequiredUserAction",
@@ -250,7 +250,7 @@
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
         "MPQUnloadAllMediaMpqFiles",
-        "ARCHIVE_FreeMpqFile"
+        "ArchiveFreeMpqFile"
       ],
       "dh": "8c3ccfa1"
     },
@@ -266,7 +266,7 @@
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
         "MPQUnloadAllDataMpqFiles",
-        "ARCHIVE_FreeMpqFile",
+        "ArchiveFreeMpqFile",
         "MPQUnloadAllMediaMpqFiles"
       ],
       "dh": "3b861aa1"
@@ -285,7 +285,7 @@
         "MPQLoadAllMediaMpqFiles",
         "GetUseDirectCommand",
         "D2CheckExpansionGame",
-        "ARCHIVE_LoadMPQ",
+        "ArchiveLoadMPQ",
         "MPQUnloadAllMediaMpqFiles"
       ],
       "usedTypes": [

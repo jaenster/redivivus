@@ -537,7 +537,7 @@
       ]
     },
     {
-      "name": "AllocateMemory",
+      "name": "AllocMemory",
       "address": "004800c0",
       "lines": [
         {
@@ -547,7 +547,7 @@
       ],
       "namespace": "WardenClient",
       "calledFunctions": [
-        "AllocateMemory",
+        "AllocMemory",
         "SMemAlloc"
       ],
       "usedTypes": [

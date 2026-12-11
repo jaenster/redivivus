@@ -108,8 +108,8 @@ int D2Win_SetFont(int nFont);                                                   
 void D2Win_DrawText(const Unicode * wszText, int nX, int nY, int nColor, int bCentered);  // 1030bc60
 
 // Fog. 1031f95c logs a printf-style line to the game log; the Windows counterpart it pairs
-// with by shape is LOGFILE_WriteStringToFile (a candidate pairing, not proven).
-void LOGFILE_WriteStringToFile(const char * szFormat, ...);
+// with by shape is LogFileWriteStringToFile (a candidate pairing, not proven).
+void LogFileWriteStringToFile(const char * szFormat, ...);
 // 103178a0: Fog's -direct switch (the Windows renderers call GetUseDirectCommand at this spot).
 int GetUseDirectCommand();
 // 10340490: registers an exit callback in Fog's 64-entry table; returns -1 when it is full.

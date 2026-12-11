@@ -140,8 +140,8 @@ void __stdcall ShutdownConnection() {
     gbClientConnectionShutdown = 1;
     LeaveCriticalSection(&lpCriticalSection_00882ce8);
     /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ WaitForSingleObject(hClientConnectionThread, 6000);
-    ::D2Net::SRC::D2Net::NET_D2GS_CLIENT_FreeAllClientD2Packets(&lpCriticalSection_00882ce8, &pD2PacketClient_from_0xAF);
-    ::D2Net::SRC::D2Net::NET_D2GS_CLIENT_FreeAllClientD2Packets(&lpCriticalSection_00882ce8, &pD2PacketClient_to_0xAE);
+    ::D2Net::SRC::D2Net::FreeAllClientD2Packets(&lpCriticalSection_00882ce8, &pD2PacketClient_from_0xAF);
+    ::D2Net::SRC::D2Net::FreeAllClientD2Packets(&lpCriticalSection_00882ce8, &pD2PacketClient_to_0xAE);
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&lpCriticalSection_00882ce8);
     BOOL BVar1 = ::D2Net::Game::Server::CheckIfConnectionTypeIsSinglePlayer();
     if (BVar1) {
@@ -158,13 +158,13 @@ void __stdcall ShutdownConnection() {
 }
 
 uint32_t __stdcall ExtractPacketSizeTo0xAE(char * pBytes, uint32_t nSize) {
-    uint32_t nPacketSize = ::D2Net::SRC::D2Net::NET_D2GS_CLIENT_ExtractPacketSize((LPCRITICAL_SECTION*)&lpCriticalSection_00882ce8, &pD2PacketClient_to_0xAE, pBytes, nSize);
+    uint32_t nPacketSize = ::D2Net::SRC::D2Net::ExtractPacketSize((LPCRITICAL_SECTION*)&lpCriticalSection_00882ce8, &pD2PacketClient_to_0xAE, pBytes, nSize);
     return nPacketSize;
 }
 
 // 1.14d mac: 002dd2e9
 uint32_t __stdcall ExtractPacketSizeFrom0xAE(char * pBytes, uint32_t nSize) {
-    uint32_t nPacketSize = ::D2Net::SRC::D2Net::NET_D2GS_CLIENT_ExtractPacketSize((LPCRITICAL_SECTION*)&lpCriticalSection_00882ce8, &pD2PacketClient_from_0xAF, pBytes, nSize);
+    uint32_t nPacketSize = ::D2Net::SRC::D2Net::ExtractPacketSize((LPCRITICAL_SECTION*)&lpCriticalSection_00882ce8, &pD2PacketClient_from_0xAF, pBytes, nSize);
     return nPacketSize;
 }
 

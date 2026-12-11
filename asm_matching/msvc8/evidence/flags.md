@@ -179,7 +179,7 @@ AppModeMultiplayerReturnAppModeCaller (00442150), calls
 RunChatLobbyScreen, which a static promotion had made static; without
 a cookie VC8 gives it a register convention of its own (EAX), where the
 original passes ECX - the promotion is undone, not the flag. The single
-cookie the original has in these modules, D2INIT_CheckCommandLineOrLoadItFromRegistry
+cookie the original has in these modules, D2InitCheckCommandLineOrLoadItFromRegistry
 (00405f00), lies in Fog's address range: Fog code filed under
 D2Launch/Engine/, which keeps `/GS`.
 
@@ -443,7 +443,7 @@ Fog (24 TUs)         13636   net -245, in both Fog bands
 
 * **Game**: LTCG gives Main's functions that only Main calls a convention of its own
   (PreInitApplication 004064c0 takes argc on the stack and argv in ECX;
-  MISC_InitD2IniAndIgnorelist 004059a0 becomes `ret 4`). The original keeps the declared
+  InitD2IniAndIgnorelist 004059a0 becomes `ret 4`). The original keeps the declared
   `__fastcall` (`cmp ecx, 1` on entry). So Main.obj was not `/GL`.
 * **crashy**: one for, one against. ILT_strrchr keeps its frame and tail-jumps in the original;
   LTCG passes its arguments in registers. Net zero at the time; superseded by "/GL for crashy"

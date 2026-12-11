@@ -27,6 +27,6 @@ template<> TSLink<::MappingEntryNode>* TSLink<MappingEntryNode>::NextLink(intptr
 }
 
 // Test a flag bit in nBucketMask field of the hash table (variant 2)
-template<> uint32_t TSHashTable<MappingEntryNode, HASHKEY_STRI>::ComputeSlot(uint32_t dwHashVal) {
+template<> uint32_t TSHashTable<MappingEntryNode, HASHKEY_STRI>::CalcSlot(uint32_t dwHashVal) {
     return this->nSlotMask & dwHashVal;
 }

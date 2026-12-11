@@ -366,7 +366,7 @@
       "calledFunctions": [
         "AllocTxtSoundsSoundenviron",
         "GetMemoryPool",
-        "D2FILE_AllocAndLoadD2File",
+        "D2FileAllocAndLoadD2File",
         "CreateBinFieldExcelAndFillData",
         "GetLinesCountFromBinFieldExcel",
         "AllocClientMemory",
@@ -744,7 +744,7 @@
         "ErrorManagerFCloseFile",
         "EvictLeastRecentlyUsed",
         "GetMemoryPool",
-        "D2FILE_AllocAndLoadD2File",
+        "D2FileAllocAndLoadD2File",
         "UpdateLRUTimestamp",
         "ParseStreamWavHeader",
         "GetInstructionPointer",

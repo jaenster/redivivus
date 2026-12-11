@@ -675,20 +675,20 @@ uint32_t gnServiceRunning = 0x0; D2_GLOBAL_GUARD(gnServiceRunning, "Game::Main::
 
 namespace Game { namespace Main {
 
-void * MISC_OperatorNewShim(uint32_t nSize) {
+void * OperatorNewShim(uint32_t nSize) {
     void* pMemory = Storm::Source::SMem::SMemAlloc(nSize, "new", -1, 0);
     return pMemory;
 }
 
 #if !D2_MAC_CARBON
-// Builds the path of D2.ini beside the executable. Expanded inline by MISC_GetValueFromD2Ini;
+// Builds the path of D2.ini beside the executable. Expanded inline by GetValueFromD2Ini;
 // 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
 static inline void MISC_GetD2IniPath(char * szIniPath) {
     Fog::Source::SFile::GetExecutableDirectory(szIniPath, MAX_PATH);
     Storm::Source::SSTR::SStrPack(szIniPath, "D2.ini", MAX_PATH);
 }
 
-void __stdcall MISC_GetValueFromD2Ini(D2IniConfigStrc * pD2IniData) {
+void __stdcall GetValueFromD2Ini(D2IniConfigStrc * pD2IniData) {
     UINT dwIniValue;
     char* pDestField;
     char szIniPath[260];
@@ -723,7 +723,7 @@ void __stdcall MISC_GetValueFromD2Ini(D2IniConfigStrc * pD2IniData) {
 }
 #endif
 
-// Lower-cases an ASCII string in place. INI_ParseCommandLineArg expands it; the copy below is
+// Lower-cases an ASCII string in place. IniParseCommandLineArg expands it; the copy below is
 // unreferenced in 1.14d.
 static inline void INI_ToLowerInline(char * szString) {
     for (int i = 0; szString[i]; i++) {
@@ -733,11 +733,11 @@ static inline void INI_ToLowerInline(char * szString) {
     }
 }
 
-void __fastcall Unreferenced_00405550(char * szString) {
+void __fastcall ConvertToLowercase(char * szString) {
     INI_ToLowerInline(szString);
 }
 
-int32_t __stdcall INI_FindConfigValueIndex(uint8_t * pbArgName) {
+int32_t __stdcall IniFindConfigValueIndex(uint8_t * pbArgName) {
     for (int nIndex = 0; nIndex < _countof(D2IniConfigValues); nIndex++) {
       if (!strcmp(D2IniConfigValues[nIndex].szCmdLineArg, (char*)pbArgName)) {
         return nIndex;
@@ -747,7 +747,7 @@ int32_t __stdcall INI_FindConfigValueIndex(uint8_t * pbArgName) {
     return -1;
 }
 
-uint32_t __fastcall INI_IsDelimiterChar(char cChar) {
+uint32_t __fastcall IniIsDelimiterChar(char cChar) {
     char szDelimiters[4] = { ' ', '\t', '\n', ':' };
     for (int i = 0; i < (int)sizeof(szDelimiters); i++) {
       if (szDelimiters[i] == cChar) {
@@ -758,7 +758,7 @@ uint32_t __fastcall INI_IsDelimiterChar(char cChar) {
     return 0;
 }
 
-static void INI_StripDelimiters(char * szText) {
+static void sIniStripDelimiters(char * szText) {
     int nWriteIdx;
     int nDelimIdx;
     char szDelims[4];
@@ -814,7 +814,7 @@ static void INI_StripDelimiters(char * szText) {
     szText[nWriteIdx] = '\0';
 }
 
-int __fastcall INI_ParseCommandLineArg(uint8_t * pbArgName, char * szCmdLine, char * pOutValue) {
+int __fastcall IniParseCommandLineArg(uint8_t * pbArgName, char * szCmdLine, char * pOutValue) {
     char szArgName[256];
     const int nCmdLen = strlen(szCmdLine);
     int nConfigIdx = -1;
@@ -835,7 +835,7 @@ int __fastcall INI_ParseCommandLineArg(uint8_t * pbArgName, char * szCmdLine, ch
     INI_ToLowerInline((char*)pbArgName);
     for (; nNameLen != 0 && bSearching; nNameLen--) {
       pbArgName[nNameLen] = '\0';
-      nConfigIdx = INI_FindConfigValueIndex(pbArgName);
+      nConfigIdx = IniFindConfigValueIndex(pbArgName);
       if (nConfigIdx != -1) {
         bSearching = FALSE;
       }
@@ -846,7 +846,7 @@ int __fastcall INI_ParseCommandLineArg(uint8_t * pbArgName, char * szCmdLine, ch
       pOutValue[nValueIdx] = szArgName[nValueOffset + nValueIdx];
     }
     pOutValue[nValueIdx] = '\0';
-    INI_StripDelimiters(pOutValue);
+    sIniStripDelimiters(pOutValue);
     return nConfigIdx;
 }
 
@@ -854,7 +854,7 @@ void __stdcall CloseDiablo() {
     exit(-1);
 }
 
-void __fastcall MISC_ParseCommandLineAndPutIntoD2IniData(char * szText, int, D2IniConfigStrc * pD2IniData) {
+void __fastcall ParseCommandLineAndPutIntoD2IniData(char * szText, int, D2IniConfigStrc * pD2IniData) {
     long int nConfigIdx;
     int nDstOffset;
     int nPos;
@@ -867,7 +867,7 @@ void __fastcall MISC_ParseCommandLineAndPutIntoD2IniData(char * szText, int, D2I
       if (szText[nPos] == '-') {
         nPos++;
         if (nPos < nCmdLineLen) {
-          nDstOffset = INI_ParseCommandLineArg(szArgName, szText + nPos, szArgValue);
+          nDstOffset = IniParseCommandLineArg(szArgName, szText + nPos, szArgValue);
           if (nDstOffset != -1) {
             nArgType = D2IniConfigValues[nDstOffset].nType;
             pCmdEnd = pD2IniData->bD2ExpMpqExistsOrLanugageCode + D2IniConfigValues[nDstOffset].nOffset;
@@ -895,13 +895,13 @@ void __fastcall MISC_ParseCommandLineAndPutIntoD2IniData(char * szText, int, D2I
     }
 }
 
-void __fastcall MISC_InitD2IniAndIgnorelist(D2IniConfigStrc * D2IniData, char * szCommandLine) {
+void __fastcall InitD2IniAndIgnorelist(D2IniConfigStrc * D2IniData, char * szCommandLine) {
     memset(D2IniData, 0, sizeof(*D2IniData));
 #if !D2_MAC_CARBON
-    MISC_GetValueFromD2Ini(D2IniData);
+    GetValueFromD2Ini(D2IniData);
 #endif
     D2Common::Chat::Ignorelist::InitIgnorelist();
-    vc8_thiscall(MISC_ParseCommandLineAndPutIntoD2IniData)(szCommandLine, D2IniData);
+    vc8_thiscall(ParseCommandLineAndPutIntoD2IniData)(szCommandLine, D2IniData);
 }
 
 // Dispatch current app mode via ApplicationBootstrapArray: init -> run -> shutdown for selected mode.
@@ -992,7 +992,7 @@ int32_t __stdcall ApplicationRunCurrentMode(D2IniConfigStrc * pD2IniData) {
     return 0;
 }
 
-void __stdcall SystemSurvey_WriteProductLanugageToLocaleFile() {
+void __stdcall SystemSurveyWriteProductLanugageToLocaleFile() {
     uint32_t langInfo;
     char szExePathBuf[1024];
     char szLocaleFilePath[260];
@@ -1053,9 +1053,9 @@ void __stdcall SystemSurvey_WriteProductLanugageToLocaleFile() {
 #else
     Fog::Source::SFile::GetExecutableDirectory(szExePathBuf, 0x400);
     Storm::Source::SSTR::SStrPack(szExePathBuf, "SystemSurvey.exe", 0x400);
-    char bSignatureValid = D2Hell::D2FILE_VerifyFileSignature(szExePathBuf);
+    char bSignatureValid = D2Hell::D2FileVerifyFileSignature(szExePathBuf);
     if (bSignatureValid != '\0') {
-      D2Hell::D2FILE_CreateProcess(szExePathBuf);
+      D2Hell::D2FileCreateProcess(szExePathBuf);
     }
 #endif
 }
@@ -1101,7 +1101,7 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
 
       bMpqLoaded = Fog::D2CheckExpansionGame();
       *(BOOL*)pD2IniData->bD2ExpMpqExistsOrLanugageCode = bMpqLoaded;
-      SystemSurvey_WriteProductLanugageToLocaleFile();
+      SystemSurveyWriteProductLanugageToLocaleFile();
 #elif D2_TARGET_SERVER
 #else
 #error "Main.cpp: define exactly one of D2_TARGET_CLIENT or D2_TARGET_SERVER"
@@ -1300,11 +1300,11 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
     return 0;
 }
 
-BOOL __stdcall ReturnTrue() {
+BOOL __stdcall AllowExpansionCallback() {
     return 1;
 }
 
-void __fastcall D2INIT_CheckCommandLineOrLoadItFromRegistry(char * * ppszText) {
+void __fastcall D2InitCheckCommandLineOrLoadItFromRegistry(char * * ppszText) {
     // Static local variables (originally global data)
     static char REGISTRY_CmdLine[260] = {
     '\x00',
@@ -1567,7 +1567,7 @@ void __fastcall D2INIT_CheckCommandLineOrLoadItFromRegistry(char * * ppszText) {
     '\x00',
     '\x00',
     '\x00'
-}; D2_STATIC_GUARD(REGISTRY_CmdLine, "Game::Main::D2INIT_CheckCommandLineOrLoadItFromRegistry::REGISTRY_CmdLine");
+}; D2_STATIC_GUARD(REGISTRY_CmdLine, "Game::Main::D2InitCheckCommandLineOrLoadItFromRegistry::REGISTRY_CmdLine");
 
     int32_t bUseCmdLine;
     char szCmdLineBuf[2048];
@@ -1634,7 +1634,7 @@ void __stdcall CreateRegedit() {
     }
 }
 
-static uint32_t __stdcall ERRORMANAGER_TryGetProcAddress(HMODULE hModule, FARPROC * ppfnProc, LPCSTR szText) {
+static uint32_t __stdcall sErrorManagerTryGetProcAddress(HMODULE hModule, FARPROC * ppfnProc, LPCSTR szText) {
     FARPROC pfnProc = GetProcAddress(hModule, szText);
     if (!pfnProc) {
       return 0;
@@ -1644,7 +1644,7 @@ static uint32_t __stdcall ERRORMANAGER_TryGetProcAddress(HMODULE hModule, FARPRO
     return 1;
 }
 
-BOOL __stdcall LIB_LoadAdvapi32() {
+BOOL __stdcall LibLoadAdvapi32() {
     pfnAllocateAndInitializeSid pfnAllocateSid;
     pfnInitializeAcl pInitializeAcl;
     pfnAddAccessDeniedAce pAddAccessDeniedAce;
@@ -1699,9 +1699,9 @@ BOOL __stdcall LIB_LoadAdvapi32() {
 #endif
 #if !D2_MAC_CARBON
 // @sourcefile .\Main.cpp
-static int __stdcall CLIENT_CheckIfApplicationModeIsInCommandLineAndSetItToArgument(eD2ApplicationMode * eAppMode, char * szText) {
+static int __stdcall sCheckIfApplicationModeIsInCommandLineAndSetItToArgument(eD2ApplicationMode * eAppMode, char * szText) {
     // Static local variables (originally global data)
-    static char * gApplicationModeCommandLineArgumentArray[6] = { (char*)"modstate0", (char*)"client", (char*)"server", (char*)"multiplayer", (char*)"launcher", (char*)"expand" }; D2_STATIC_GUARD(gApplicationModeCommandLineArgumentArray, "Game::Main::CLIENT_CheckIfApplicationModeIsInCommandLineAndSetItToArgument::gApplicationModeCommandLineArgumentArray");
+    static char * gApplicationModeCommandLineArgumentArray[6] = { (char*)"modstate0", (char*)"client", (char*)"server", (char*)"multiplayer", (char*)"launcher", (char*)"expand" }; D2_STATIC_GUARD(gApplicationModeCommandLineArgumentArray, "Game::Main::sCheckIfApplicationModeIsInCommandLineAndSetItToArgument::gApplicationModeCommandLineArgumentArray");
 
     int nStrCmp;
     char cChar;
@@ -1736,9 +1736,9 @@ static int __stdcall CLIENT_CheckIfApplicationModeIsInCommandLineAndSetItToArgum
 #endif
 #if defined(_WIN32)
 // lpHandlerProc parameter of RegisterServiceCtrlHandlerA
-void __stdcall ERRORMANAGER_ServiceControlHandler(int32_t nServiceControl) {
+void __stdcall ErrorManagerServiceControlHandler(int32_t nServiceControl) {
     // Static local variables (originally global data)
-    static BOOL gbApplicationModeCommandLineArgumentFound = 0x1; D2_STATIC_GUARD(gbApplicationModeCommandLineArgumentFound, "Game::Main::ERRORMANAGER_ServiceControlHandler::gbApplicationModeCommandLineArgumentFound");
+    static BOOL gbApplicationModeCommandLineArgumentFound = 0x1; D2_STATIC_GUARD(gbApplicationModeCommandLineArgumentFound, "Game::Main::ErrorManagerServiceControlHandler::gbApplicationModeCommandLineArgumentFound");
 
     switch (nServiceControl) {
       case 4:
@@ -1761,7 +1761,7 @@ void __stdcall ERRORMANAGER_ServiceControlHandler(int32_t nServiceControl) {
     }
 }
 
-static BOOL Unreferenced_00406470(SC_HANDLE * phSCManager, SC_HANDLE * phService) {
+static BOOL OpenDiablo2Service(SC_HANDLE * phSCManager, SC_HANDLE * phService) {
     *phService = (SC_HANDLE)0x0;
     *phSCManager = (SC_HANDLE)0x0;
     DWORD DVar1 = GetVersion();
@@ -1803,14 +1803,14 @@ void __fastcall PreInitApplication(int32_t argc, char * * argv) {
 #endif
 
 #if defined(_WIN32)
-    D2INIT_CheckCommandLineOrLoadItFromRegistry(&szRawCommandLine);
+    D2InitCheckCommandLineOrLoadItFromRegistry(&szRawCommandLine);
     CreateRegedit();
 #endif
     char* szCommandLine = szRawCommandLine;
     eD2ApplicationMode eAppMode = APPMODE_launcher;
-    CLIENT_CheckIfApplicationModeIsInCommandLineAndSetItToArgument(&eAppMode, szRawCommandLine);
-    MISC_InitD2IniAndIgnorelist(&pD2IniData, szCommandLine);
-    pD2IniData.pTrueFunction = ReturnTrue;
+    sCheckIfApplicationModeIsInCommandLineAndSetItToArgument(&eAppMode, szRawCommandLine);
+    InitD2IniAndIgnorelist(&pD2IniData, szCommandLine);
+    pD2IniData.pTrueFunction = AllowExpansionCallback;
 #if D2_RENDERER_OPENGL
     // -opengl stays set: ApplicationMain selects the OpenGL row for it.
 #else
@@ -1838,9 +1838,9 @@ void __fastcall PreInitApplication(int32_t argc, char * * argv) {
 // SERVICE_RUNNING via SetServiceStatus, runs PreInitApplication(argc, argv), then reports stopped.
 // Signature fixed by RET 0x8 and the two [EBP+8]/[EBP+0xc] argument reads; installed as
 // lpServiceProc in StartDiablo2ServerAsService, so it is an LPSERVICE_MAIN_FUNCTIONA.
-void __stdcall main(DWORD dwNumServicesArgs, LPSTR * lpServiceArgVectors) {
+void __stdcall Main(DWORD dwNumServicesArgs, LPSTR * lpServiceArgVectors) {
     /* LPHANDLER_FUNCTION lpHandlerProc for RegisterServiceCtrlHandlerA */ /* LPCSTR lpServiceName for RegisterServiceCtrlHandlerA */ gnServiceRunning = 1;
-    ghServiceCtrlHandler = RegisterServiceCtrlHandlerA(s_DIABLO2SRV_007065dc, (LPHANDLER_FUNCTION)ERRORMANAGER_ServiceControlHandler);
+    ghServiceCtrlHandler = RegisterServiceCtrlHandlerA(s_DIABLO2SRV_007065dc, (LPHANDLER_FUNCTION)ErrorManagerServiceControlHandler);
     /* LPSERVICE_STATUS lpServiceStatus for SetServiceStatus */ /* SERVICE_STATUS_HANDLE hServiceStatus for SetServiceStatus */ SetServiceStatus(ghServiceCtrlHandler, &lpServiceStatus_007065fc);
     PreInitApplication(dwNumServicesArgs, lpServiceArgVectors);
     /* LPSERVICE_STATUS lpServiceStatus for SetServiceStatus */ /* SERVICE_STATUS_HANDLE hServiceStatus for SetServiceStatus */ lpServiceStatus_007065fc.dwCurrentState = 1;
@@ -1863,7 +1863,7 @@ BOOL StartDiablo2ServerAsService() {
           aServiceTable[1].lpServiceName = (LPSTR)0x0;
           aServiceTable[1].lpServiceProc = (LPSERVICE_MAIN_FUNCTIONA)0x0;
           aServiceTable[0].lpServiceName = s_DIABLO2SRV_007065dc;
-          aServiceTable[0].lpServiceProc = (LPSERVICE_MAIN_FUNCTIONA)main;
+          aServiceTable[0].lpServiceProc = (LPSERVICE_MAIN_FUNCTIONA)Main;
           return StartServiceCtrlDispatcherA(aServiceTable) != 0;
         }
       }
@@ -1884,7 +1884,7 @@ int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lp
       char* aszArgv[2];
       aszArgv[0] = "d2server";
       aszArgv[1] = lpCmdLine;
-      LIB_LoadAdvapi32();
+      LibLoadAdvapi32();
       PreInitApplication(2, aszArgv);
     }
 
@@ -1892,8 +1892,8 @@ int32_t __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lp
 }
 
 static void * keep_00405430 = (0 ? (MISC_GetD2IniPath(*(char * *)0), (void *)0) : (void *)0);
-static void * keep_00406190 = (0 ? (ERRORMANAGER_TryGetProcAddress(*(HMODULE *)0, *(FARPROC * *)0, *(LPCSTR *)0), (void *)0) : (void *)0);
-static void * keep_00406470 = (0 ? (Unreferenced_00406470(*(SC_HANDLE * *)0, *(SC_HANDLE * *)0), (void *)0) : (void *)0);
+static void * keep_00406190 = (0 ? (sErrorManagerTryGetProcAddress(*(HMODULE *)0, *(FARPROC * *)0, *(LPCSTR *)0), (void *)0) : (void *)0);
+static void * keep_00406470 = (0 ? (OpenDiablo2Service(*(SC_HANDLE * *)0, *(SC_HANDLE * *)0), (void *)0) : (void *)0);
 #endif
 
 }} // namespace Game::Main

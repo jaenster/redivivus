@@ -838,7 +838,7 @@
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
         "loadSysMap",
-        "D2FILE_AllocAndLoadD2File",
+        "D2FileAllocAndLoadD2File",
         "strncmp",
         "FreeClientMemory",
         "__security_check_cookie",

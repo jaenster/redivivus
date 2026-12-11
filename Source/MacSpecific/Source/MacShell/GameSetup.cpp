@@ -42,9 +42,9 @@ void MAC_GetDefaultDisplayMode(int* pnWidth, int* pnHeight, int* pnBitDepth);
 uint32_t GetTempPathFreeSpace(void);
 namespace Fog::Src::LogManager {
 // 1.14d mac: 002eff85
-void LOGFILE_WriteStringToFile(char* szFormat, ...);
+void LogFileWriteStringToFile(char* szFormat, ...);
 }
-using Fog::Src::LogManager::LOGFILE_WriteStringToFile;
+using Fog::Src::LogManager::LogFileWriteStringToFile;
 // 1.14d mac: 00033f9a
 int GetApplicationInformation(void* pName, FSSpec* pFileSpec, uint32_t* pdwSignature, uint64_t* pPSN);
 namespace Fog::Source::SFile {
@@ -132,7 +132,7 @@ Boolean FUN_0019bed3(void) {
                 } else {
                     uint32_t nDSpVersion = DSpGetVersion();
                     if ((nDSpVersion >> 16) < 0x173) {
-                        LOGFILE_WriteStringToFile("CheckSystemRequirements: *** DSpGetVersion returned %.4x.", nDSpVersion >> 16);
+                        LogFileWriteStringToFile("CheckSystemRequirements: *** DSpGetVersion returned %.4x.", nDSpVersion >> 16);
                         bRequirementsMet = false;
                         GetIndString(szError, 200, 6);
                     } else {
@@ -163,7 +163,7 @@ Boolean FUN_0019bed3(void) {
                                 GetIndString(szError, 200, 13);
                             }
                         } else {
-                            LOGFILE_WriteStringToFile("CheckSystemRequirements: *** DSpStartup returned %d.", (int)nErr);
+                            LogFileWriteStringToFile("CheckSystemRequirements: *** DSpStartup returned %d.", (int)nErr);
                             bRequirementsMet = false;
                             GetIndString(szError, 200, 6);
                         }
@@ -200,7 +200,7 @@ Boolean FUN_0019bed3(void) {
     if (!SFileOpenArchive("Diablo II Sounds", 0, 0, &hSounds)) {
         szReason = "missing Diablo II Sounds";
     fail:
-        LOGFILE_WriteStringToFile("CheckCDKey: *** Failed: %s.", szReason);
+        LogFileWriteStringToFile("CheckCDKey: *** Failed: %s.", szReason);
         GetIndString(szError, 200, 13);
         ParamText(szError, "\p", "\p", "\p");
         StopAlert(0x211, NULL);
@@ -262,7 +262,7 @@ Boolean FUN_0019bed3(void) {
                              "Destruction installed, but the patch data is for use with classic Diablo II.";
                 }
             }
-            LOGFILE_WriteStringToFile("PatchMPQMatchesGameType: *** %s.", szText);
+            LogFileWriteStringToFile("PatchMPQMatchesGameType: *** %s.", szText);
             GetIndString(szError, 200, 13);
             char szErrorText[256];
             CopyPascalStringToC(szError, szErrorText);

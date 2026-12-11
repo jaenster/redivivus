@@ -503,7 +503,7 @@ set(D2_MODULE_D2Sound_UNITS
 
 # D2Hell -> Storm (import): 1.13d import table
 # D2Hell -> Fog (import): 1.13d import table
-# D2Hell -> Game exception (MISC_OperatorNewShim): D2FILE_VerifySignatureWinTrust (00517ad6) and D2FILE_GetSignerOrganization (00517c30) are 1.14-only WinTrust code (no WINTRUST import in any 1.13d binary) and allocate through the program's global operator new (00405410, Game::Main)
+# D2Hell -> Game exception (OperatorNewShim): D2FileVerifySignatureWinTrust (00517ad6) and D2FileGetSignerOrganization (00517c30) are 1.14-only WinTrust code (no WINTRUST import in any 1.13d binary) and allocate through the program's global operator new (00405410, Game::Main)
 set(D2_MODULE_D2Hell_DIR "Source/D2Hell")
 set(D2_MODULE_D2Hell_KIND "dll-module")
 set(D2_MODULE_D2Hell_DEPENDS Storm Fog)

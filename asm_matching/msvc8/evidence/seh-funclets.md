@@ -14,7 +14,7 @@ inside the function that holds the `__try`. The SEH scope table names them by ad
   methods (DebugThread, DEBUG_EnumerateModulesViaPEB, DEBUG_UnwindStackFrames,
   EnqueueFormattedLogMessage, WardenDecryptModule);
 - the normal path calls the `__finally` block (`mov [ebp-4], -2; call $finally`), and the call
-  rule took the target as a start (D2FILE_GetSignerOrganization 00517df5, two bytes past the
+  rule took the target as a start (D2FileGetSignerOrganization 00517df5, two bytes past the
   handler 00517df3, whose `xor ebx, ebx` re-materialises the zero the block compares with;
   ReadVersionResource 00516c01);
 - the SEH3 tables were not read at all, so 00516bfc came in through the data rule.
@@ -57,7 +57,7 @@ EnqueueFormattedLogMessage MATCH: our source already had the original's `__try/_
 The others are now compared honestly: DEBUG_EnumerateModulesViaPEB OUR-1,
 DEBUG_UnwindStackFrames INSN_COUNT_MATCH, TriggerManualStackDump INSN_COUNT_MATCH,
 WardenDecryptModule OUR+18, ReadVersionResource OUR-2,
-D2FILE_GetSignerOrganization OUR+4. The total grows by 10 bytes that no carved function
-held before (the tail of D2FILE_GetSignerOrganization's funclet run, 00517e2f..00517e39,
+D2FileGetSignerOrganization OUR+4. The total grows by 10 bytes that no carved function
+held before (the tail of D2FileGetSignerOrganization's funclet run, 00517e2f..00517e39,
 which only the funclet's own decode reached). In the runtime run (left out of the headline)
 119 funclet starts merge the same way.

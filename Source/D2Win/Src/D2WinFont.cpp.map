@@ -88,7 +88,7 @@
         "sGetFontTablePath",
         "FreeClientMemory",
         "GetMemoryPool",
-        "D2FILE_AllocAndLoadD2File"
+        "D2FileAllocAndLoadD2File"
       ],
       "usedTypes": [
         "D2FontTableHeaderStrc",
@@ -545,7 +545,7 @@
         "memset",
         "CompareWideStringsN",
         "DrawImage",
-        "CELCMP_GetDC6BlockFromGfxData",
+        "CelCmpGetDC6BlockFromGfxData",
         "GetDC6Height",
         "DrawVerticalCropImage"
       ],
@@ -1132,7 +1132,7 @@
         "ImageDrawDC6ImageOnScreen",
         "ImageGetFramesCount",
         "memset",
-        "CELCMP_GetDC6BlockFromGfxData",
+        "CelCmpGetDC6BlockFromGfxData",
         "GetDC6Width",
         "DrawImage",
         "DrawShiftedImage"

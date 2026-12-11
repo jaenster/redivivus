@@ -15,7 +15,7 @@ struct Library {
     virtual void SendPacket(void * pData, uint32_t nLen) = 0;
     virtual bool CheckModule(uint8_t * pModuleHash, void * pRc4Key) = 0;
     virtual void LoadModule(uint8_t * pModuleHash, void * pData, uint32_t nSize) = 0;
-    virtual void * AllocateMemory(uint32_t nSize) = 0;
+    virtual void * AllocMemory(uint32_t nSize) = 0;
     virtual void FreeMemory(void * pMem) = 0;
     virtual void SetRC4Data(void * pData, uint32_t nSize) = 0;
     virtual bool GetRC4Data(void * pDest, uint32_t * pnSize) = 0;
@@ -29,7 +29,7 @@ struct WardenClient : Library {
     virtual void SendPacket(void * pData, uint32_t nLen);
     virtual bool CheckModule(uint8_t * pModuleHash, void * pRc4Key);
     virtual void LoadModule(uint8_t * pModuleHash, void * pData, uint32_t nSize);
-    virtual void * AllocateMemory(uint32_t nSize);
+    virtual void * AllocMemory(uint32_t nSize);
     virtual void FreeMemory(void * pMem);
     virtual void SetRC4Data(void * pData, uint32_t nSize);
     virtual bool GetRC4Data(void * pDest, uint32_t * pnSize);

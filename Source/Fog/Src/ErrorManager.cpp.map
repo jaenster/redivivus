@@ -1014,7 +1014,7 @@
       "calledFunctions": [
         "CheckErrorDuringError",
         "StripPathPrefixToRelative",
-        "LOGMANAGER_TraceToModuleLog"
+        "LogManagerTraceToModuleLog"
       ],
       "usedTypes": [
         "int32_t"

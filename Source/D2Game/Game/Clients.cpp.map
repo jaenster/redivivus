@@ -3042,7 +3042,7 @@
       "calledFunctions": [
         "LoadCharacterAndSendGameData",
         "GetCharName",
-        "LOGMANAGER_TraceToModuleLog",
+        "LogManagerTraceToModuleLog",
         "LoadOrCreatePlayerUnit",
         "GetFlags",
         "sSendHandshakePacket0x0B",

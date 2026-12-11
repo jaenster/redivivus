@@ -15,7 +15,7 @@
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
         "GetDirectionFrameTableIndex",
-        "D2MEM_FindLowestSetBit"
+        "D2MemFindLowestSetBit"
       ],
       "usedTypes": [
         "int32_t",
@@ -113,7 +113,7 @@
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
         "GetFrameDecodeHandlerForward",
-        "D2MEM_FindLowestSetBit",
+        "D2MemFindLowestSetBit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -146,7 +146,7 @@
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
         "GetFrameDecodeHandlerReverse",
-        "D2MEM_FindLowestSetBit",
+        "D2MemFindLowestSetBit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -751,7 +751,7 @@
       ]
     },
     {
-      "name": "CELCMP_GetDC6BlockFromGfxData",
+      "name": "CelCmpGetDC6BlockFromGfxData",
       "address": "00601840",
       "lines": [
         {
@@ -761,8 +761,8 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_GetDC6BlockFromGfxData",
-        "D2MEM_FindLowestSetBit",
+        "CelCmpGetDC6BlockFromGfxData",
+        "D2MemFindLowestSetBit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1164,7 +1164,7 @@
         "Ptr",
         "SMemAlloc",
         "AllocClientMemory",
-        "D2MEM_CopyRows",
+        "D2MemCopyRows",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

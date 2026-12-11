@@ -410,7 +410,7 @@
       "calledFunctions": [
         "EncodeRLE",
         "memcpy",
-        "LOGFILE_WriteStringToFile"
+        "LogFileWriteStringToFile"
       ],
       "usedTypes": [
         "D2CodecFrameComponentStrc",
@@ -491,7 +491,7 @@
         "sAdvanceFrameIterator",
         "sDecodeFramePixels",
         "EncodeRLE",
-        "LOGFILE_WriteStringToFile",
+        "LogFileWriteStringToFile",
         "sprintf",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

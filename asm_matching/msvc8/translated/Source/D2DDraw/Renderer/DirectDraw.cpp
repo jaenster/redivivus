@@ -361,7 +361,7 @@ void __fastcall DirectDrawErrorHandler(char * szContext, int32_t nErrorCode) {
       case (int32_t)-0x7789fd45: pszName = "DDERR_DEVICEDOESNTOWNSURFACE"; break;
       default: pszName = "< unknown >"; break;
     }
-    Fog::Src::LogManager::LOGFILE_WriteStringToFile("***** DirectDraw error: %s - %s (0x%x)", szContext, pszName, nErrorCode);
+    Fog::Src::LogManager::LogFileWriteStringToFile("***** DirectDraw error: %s - %s (0x%x)", szContext, pszName, nErrorCode);
 }
 
 static BOOL sInternalOpenWindow(int32_t nResolutionMode) {
@@ -469,7 +469,7 @@ static BOOL sInternalOpenWindow(int32_t nResolutionMode) {
 
       report_ddraw_failure:
       DirectDrawErrorHandler(szErrorMsg, nLine);
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("Opening DirectDraw window failed!");
+      Fog::Src::LogManager::LogFileWriteStringToFile("Opening DirectDraw window failed!");
       return 0;
     }
 }
@@ -512,7 +512,7 @@ BOOL __stdcall InternalCutsceneWindow() {
       szErrorMsg = "Failed to create primary surface for cutscenes";
 fail:
       DirectDrawErrorHandler(szErrorMsg, nLine);
-      Fog::Src::LogManager::LOGFILE_WriteStringToFile("Opening DirectDraw window for cutscenes failed!");
+      Fog::Src::LogManager::LogFileWriteStringToFile("Opening DirectDraw window for cutscenes failed!");
       return 0;
     }
 

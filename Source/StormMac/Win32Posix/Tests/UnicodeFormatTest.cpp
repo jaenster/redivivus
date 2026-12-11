@@ -74,7 +74,7 @@ namespace Storm::Source::SSTR {
 int Utf8ToUTF16(uint16_t *, int, uint8_t *, int, int *, int *) { Unreached("Utf8ToUTF16"); }
 }  // namespace Storm::Source::SSTR
 namespace D2Hell {
-void * __fastcall D2FILE_AllocAndLoadD2File(D2PoolManagerStrc *, char *, uint32_t *, char *, int32_t) { Unreached("D2FILE_AllocAndLoadD2File"); }
+void * __fastcall D2FileAllocAndLoadD2File(D2PoolManagerStrc *, char *, uint32_t *, char *, int32_t) { Unreached("D2FileAllocAndLoadD2File"); }
 }  // namespace D2Hell
 
 using D2Lang::Unicode::UNISYS::sprintf;

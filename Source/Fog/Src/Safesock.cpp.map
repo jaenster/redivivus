@@ -220,7 +220,7 @@
       "calledFunctions": [
         "WSASocket2SendOrCloseOnTimeout",
         "WSAGetLastError",
-        "LOGFILE_WriteStringToFile"
+        "LogFileWriteStringToFile"
       ],
       "usedTypes": [
         "D2NetDataStrc",

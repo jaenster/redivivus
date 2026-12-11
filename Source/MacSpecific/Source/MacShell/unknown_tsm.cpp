@@ -5,7 +5,7 @@
 // 1.14d Intel Mac (DiabloII_macho) 0019dd07..0019e8a1. No binary records this unit's name.
 // It owns 003b8d84..8c and 00536ca8..00536cf0; MAC_HandleSuspendResumeEvent (unknown_main.cpp)
 // calls its 35-byte activate/deactivate functions out of line; Game/Main.cpp
-// (MISC_InitD2IniAndIgnorelist, 0019e8a1) follows. See Source/MacSpecific/README.md.
+// (InitD2IniAndIgnorelist, 0019e8a1) follows. See Source/MacSpecific/README.md.
 //
 // Mac-only: the guard is spelled `#if !defined(_WIN32) && D2_MAC_CARBON` (see
 // Source/MacSpecific/README.md).

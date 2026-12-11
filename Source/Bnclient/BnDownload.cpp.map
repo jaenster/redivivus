@@ -54,7 +54,7 @@
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
         "sCopyDllFromArchive",
-        "LOGFILE_WriteStringToFile",
+        "LogFileWriteStringToFile",
         "SStrPack",
         "strrchr",
         "SFileOpenFileEx",
@@ -203,7 +203,7 @@
         "__security_check_cookie",
         "SFileAuthenticateArchive",
         "sCopyDllFromArchive",
-        "D2FILE_VerifyFileSignature",
+        "D2FileVerifyFileSignature",
         "SFileCloseArchive"
       ],
       "usedTypes": [
@@ -283,7 +283,7 @@
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
         "sLaunchVerifiedExecutables",
-        "D2FILE_VerifyFileSignature",
+        "D2FileVerifyFileSignature",
         "SStrLen"
       ],
       "usedTypes": [

@@ -1666,7 +1666,7 @@ static void * sAssertNotNull(void * pValue) {
 static uint8_t * __stdcall sLoadAndCheckCOFFile(char * szCOFFilePath, uint32_t * pnSize) {
     int32_t nLineNum = 0x3eb;
     char* pszSourceFile = ".\\Src\\D2Comp.cpp";
-    uint8_t* pArchive = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(D2WinArchive::GetMemoryPool(), szCOFFilePath, pnSize, pszSourceFile, nLineNum);
+    uint8_t* pArchive = (uint8_t*)D2Hell::D2FileAllocAndLoadD2File(D2WinArchive::GetMemoryPool(), szCOFFilePath, pnSize, pszSourceFile, nLineNum);
     if (!pArchive) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (uint8_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ec);
       exit(-1);
@@ -2463,7 +2463,7 @@ static uint8_t __stdcall sCheckComponentType(uint32_t dwComponentMask, uint8_t b
       exit(-1);
     }
 
-    nLine = D2Hell::D2MEM_FindLowestSetBit(dwComponentMask);
+    nLine = D2Hell::D2MemFindLowestSetBit(dwComponentMask);
     if (!(gaComponentValidationData[(uint32_t)bComponentType + nLine * 0x40] <= 0x40)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x578);
       exit(-1);
@@ -2944,7 +2944,7 @@ void __stdcall FreeServerMemory(void * pMemory) {
 void * __stdcall LoadExcelTxtFile(D2PoolManagerStrc * pMemory, char * szFileBaseName, char * szFileExt, uint32_t * pnSize) {
     char szFilePath[260];
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFilePath, "%s\\%s%s", "DATA\\GLOBAL\\EXCEL", szFileBaseName, szFileExt);
-    void* pFileData = D2Hell::D2FILE_AllocAndLoadD2File(pMemory, szFilePath, pnSize, ".\\Src\\D2Comp.cpp", 0x958);
+    void* pFileData = D2Hell::D2FileAllocAndLoadD2File(pMemory, szFilePath, pnSize, ".\\Src\\D2Comp.cpp", 0x958);
     return pFileData;
 }
 
@@ -2961,7 +2961,7 @@ void * __stdcall LoadTxt(D2PoolManagerStrc * pMemory, char * szTxtName, D2BinFie
     uint32_t nFileSize = 0;
     if (gbLoadBinFiles) {
       /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFilePath, "%s\\%s%s", "DATA\\GLOBAL\\EXCEL", szTxtName, ".bin");
-      pArchive = (uint32_t*)D2Hell::D2FILE_AllocAndLoadD2File(pMemory, szFilePath, &nFileSize, ".\\Src\\D2Comp.cpp", 0x958);
+      pArchive = (uint32_t*)D2Hell::D2FileAllocAndLoadD2File(pMemory, szFilePath, &nFileSize, ".\\Src\\D2Comp.cpp", 0x958);
     } else {
       if (!_stricmp(szTxtName, "leveldefs")) {
         pArchive = (uint32_t*)LoadExcelTxtFile(pMemory, "levels", ".txt", &nFileSize);
@@ -3586,8 +3586,8 @@ static void sLoadItemPaletteFile(char * szPaletteFilename, int32_t nPaletteSlot)
       exit(-1);
     }
 
-    D2Hell::D2FILE_ReadFile(nullptr, pFile, gaItemPaletteTransformData + nPaletteSlot * 0x6900, 0x1500);
-    D2Hell::D2FILE_CloseFile(nullptr, pFile);
+    D2Hell::D2FileReadFile(nullptr, pFile, gaItemPaletteTransformData + nPaletteSlot * 0x6900, 0x1500);
+    D2Hell::D2FileCloseFile(nullptr, pFile);
 }
 
 void __stdcall LoadAllItemPalettes() {
