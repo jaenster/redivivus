@@ -12,8 +12,8 @@
 // D2UNI_TEST_DC6=<file.dc6> draws that sprite in place of the built-in one; D2UNI_TEST_PAL=<pal.dat>
 // (256 B, G, R triplets, as the game's act palettes) is the live run's palette.
 //
-// The test links D2Uni, D2CMP's CelCmp and FastCmp (the sprite blitter the slots call) and the
-// Win32Posix layer; the few game calls those reach on the tested paths are supplied here, and
+// The test links D2Uni, D2CMP's CelCmp and FastCmp (the sprite blitter the slots call), the CELLIST
+// table's template members and D2CMP's globals, and the Win32Posix layer; the few game calls those reach on the tested paths are supplied here, and
 // every other symbol they reference is a stub that halts if it is ever reached.
 #if !defined(_WIN32) && D2_BACKEND_POSIX
 
@@ -27,6 +27,9 @@
 #include "Source/D2CMP/Src/SpriteCache.h"
 #include "Source/D2Win/DC6.h"
 #include "Source/D2Win/DC6Block.h"
+#include "Source/Storm/Source/SErr.h"
+#include "Source/Storm/Source/SReg.h"
+#include "Source/Storm/Source/SSTR.h"
 
 // ---- the game calls the tested paths reach ----
 
@@ -65,10 +68,60 @@ void UnrecoverableInternalErrorHalt(char * szMessage, void * nAddress, int32_t n
 }
 } // namespace Fog::Src::ErrorManager
 
+// SMem's Storm neighbours, reduced to what it asks of them (as d2_smem_test supplies them). CelCmp's
+// CELLIST table allocates through SMem while it is constructed, before main, so SMem is live from
+// the start. No registry in the test: every value is absent, as on a fresh install.
+namespace Storm::Source::SErr {
+void __stdcall SErrSetLastError(DWORD dwErrCode) {
+    (void)dwErrCode;
+}
+int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t nTraceFlags, char * pCustomMsg,
+                               int32_t nMessageFlags, UINT nExitCode) {
+    (void)pCustomMsg;
+    (void)nExitCode;
+    fprintf(stderr, "SErrDisplayError 0x%08x %s:%d\n", nErrorCode, pStackTrace ? pStackTrace : "", nTraceFlags);
+    if (!nMessageFlags) {
+        abort();
+    }
+    return 0;
+}
+void __stdcall SErrReportResourceLeak(char * szMessage) {
+    fprintf(stderr, "leak %s\n", szMessage);
+}
+} // namespace Storm::Source::SErr
+
+namespace Storm::Source::SReg {
+BOOL __stdcall SRegLoadValue(char * pTree, char * pKey, uint8_t byFlags, int32_t * pnOut) {
+    (void)pTree;
+    (void)pKey;
+    (void)byFlags;
+    (void)pnOut;
+    return 0;
+}
+} // namespace Storm::Source::SReg
+
+namespace Storm::Source::SSTR {
+uint32_t __stdcall SStrLen(char * szText) {
+    return (uint32_t)strlen(szText);
+}
+uint32_t __stdcall SStrCopy(char * szBufferOutput, char * szBufferInput, int32_t nBufferOutputLength) {
+    snprintf(szBufferOutput, (size_t)nBufferOutputLength, "%s", szBufferInput);
+    return (uint32_t)strlen(szBufferOutput);
+}
+uint32_t __stdcall SStrHash(char * pszText, uint8_t bCaseSensitive, uint32_t nSeed) {
+    (void)bCaseSensitive;
+    uint32_t nHash = 2166136261u ^ nSeed;
+    for (; *pszText; pszText++) {
+        nHash = (nHash ^ (uint8_t)*pszText) * 16777619u;
+    }
+    return nHash;
+}
+} // namespace Storm::Source::SSTR
+
 // ---- the rest of what CelCmp, FastCmp, D2Uni and SMem reference: never reached by the tested paths ----
 // Named by their linker symbols, so the test links whole (a symbol left to dynamic lookup that is
 // taken by address fails at load). The data symbols are zeroed storage. Storm's heap itself is linked
-// (SMem.cpp, for uniSmack's SMemFree); only SMem's Storm neighbours are listed here.
+// (SMem.cpp, for uniSmack's SMemFree and the CELLIST table); its Storm neighbours are supplied above.
 
 [[noreturn]] static void Unreached(const char * szSymbol) {
     fprintf(stderr, "unreached: %s\n", szSymbol);
@@ -118,17 +171,7 @@ UNI_TEST_UNREACHED(UniTestUnreached31, "_SmackNextFrame")
 UNI_TEST_UNREACHED(UniTestUnreached32, "_SmackOpen")
 UNI_TEST_UNREACHED(UniTestUnreached33, "_SmackToBuffer")
 UNI_TEST_UNREACHED(UniTestUnreached34, "_SmackWait")
-UNI_TEST_UNREACHED(UniTestUnreached35, "__ZN5Storm6Source4SErr16SErrDisplayErrorEjPciS2_ij")
-UNI_TEST_UNREACHED(UniTestUnreached36, "__ZN5Storm6Source4SErr16SErrSetLastErrorEj")
-UNI_TEST_UNREACHED(UniTestUnreached37, "__ZN5Storm6Source4SErr22SErrReportResourceLeakEPc")
-UNI_TEST_UNREACHED(UniTestUnreached38, "__ZN5Storm6Source4SReg13SRegLoadValueEPcS2_hPi")
-UNI_TEST_UNREACHED(UniTestUnreached39, "__ZN5Storm6Source4SSTR7SStrLenEPc")
-UNI_TEST_UNREACHED(UniTestUnreached40, "__ZN5Storm6Source4SSTR8SStrCopyEPcS2_i")
-UNI_TEST_UNREACHED(UniTestUnreached41, "__ZN5Storm6Source4SSTR8SStrHashEPchj")
 UNI_TEST_DATA(gUniTestData0, "__ZN17TSExportTableSyncI7CELLISTP10HCELLIST__P16HLOCKEDCELLIST__9CCritSectLi0EE7vftableE")
-UNI_TEST_DATA(gUniTestData1, "__ZN5D2CMP3SRC6CelCmp19gCelCmpCacheHandlerE")
-UNI_TEST_DATA(gUniTestData2, "__ZN5D2CMP3SRC6CelCmp26lpCriticalSection_008f03ccE")
-UNI_TEST_DATA(gUniTestData3, "__ZN5D2CMP3SRC6CelCmp26s___AUTCELENTRY___00741f14E")
 UNI_TEST_DATA(gUniTestData4, "_gnSSystemOption3")
 
 // ---- the checks ----

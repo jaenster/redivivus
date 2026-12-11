@@ -329,6 +329,9 @@ if(SDL3_FOUND)
         "${CMAKE_SOURCE_DIR}/Source/D2Uni/Tests/UniSdlTest.cpp"
         "${CMAKE_SOURCE_DIR}/Source/D2CMP/Src/CelCmp.cpp"
         "${CMAKE_SOURCE_DIR}/Source/D2CMP/Src/FastCmp.cpp"
+        "${CMAKE_SOURCE_DIR}/Source/D2CMP/Src/stpl_CELLIST.cpp"
+        "${CMAKE_SOURCE_DIR}/Source/D2CMP/Src/CelCmp/stpl_CELLIST.cpp"
+        "${CMAKE_SOURCE_DIR}/Source/globals/D2CMP.cpp"
         "${CMAKE_SOURCE_DIR}/Source/Storm/Source/SMem.cpp"
         "${CMAKE_SOURCE_DIR}/Source/Storm/Source/SMemOps.cpp"
         $<TARGET_OBJECTS:d2_uni_objs> $<TARGET_OBJECTS:d2_win32posix_kernel> ${_posix_rest_objs})
