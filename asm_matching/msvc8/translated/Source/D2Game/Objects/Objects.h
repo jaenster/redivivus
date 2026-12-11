@@ -58,7 +58,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ObjectsTxt {
     /* 0x000 */ char Name[64];
     /* 0x040 */ uint16_t NameWideString[64];
     /* 0x0C0 */ char Token[2];
-    /* 0x0C2 */ uint8_t field_0xc2;
+    /* 0x0C2 */ char TokenNul; // the NUL CompileTxt writes after column Token
     /* 0x0C3 */ char SpawnMax;
     /* 0x0C4 */ bool Selectable[8];
     /* 0x0CC */ char TrapProb;
@@ -150,6 +150,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ObjectsTxt {
     /* 0x1BB */ uint8_t field_0x1bb;
     /* 0x1BC */ int AutoMap;
 }; __pragma(pack(pop)) D2_PACKED_END
+static_assert(sizeof(void*) != 4 || sizeof(D2ObjectsTxt) == 0x1C0, "D2ObjectsTxt is 0x1C0 bytes");
 
 #endif // D2_DEFINED_D2ObjectsTxt
 #ifndef D2_DEFINED_D2ObjGroupTxt
