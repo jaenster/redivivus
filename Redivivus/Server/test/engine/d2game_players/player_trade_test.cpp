@@ -20,6 +20,8 @@
 
 #include <string.h>
 
+#include <algorithm>
+
 using namespace D2GamePlayersTest;
 
 namespace {
