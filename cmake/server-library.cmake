@@ -161,7 +161,8 @@ if(D2_SERVER_LIB_SETUP)
     endif()
 
     # ---- the engine tests: doctest cases on the engine's own tables (test/engine) ----
-    file(GLOB _engine_test_sources CONFIGURE_DEPENDS LIST_DIRECTORIES false "${D2_SERVER_LIB_DIR}/test/engine/*.cpp")
+    # The cases sit in test/engine and, filed by the module they test, its subdirectories.
+    file(GLOB_RECURSE _engine_test_sources CONFIGURE_DEPENDS LIST_DIRECTORIES false "${D2_SERVER_LIB_DIR}/test/engine/*.cpp")
     add_executable(redivivus_engine_test EXCLUDE_FROM_ALL ${_engine_test_sources})
     cmake_language(CALL ${D2_SERVER_LIB_SETUP} redivivus_engine_test)
     target_include_directories(redivivus_engine_test PRIVATE "${CMAKE_SOURCE_DIR}" "${D2_SERVER_LIB_DIR}/include")

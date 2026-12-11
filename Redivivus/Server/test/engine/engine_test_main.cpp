@@ -154,6 +154,11 @@ std::string HostPath(const char * szPath) {
     return pGame;
 }
 
+::SGAMEDATA * SharedGame() {
+    static ::SGAMEDATA * pGame = CreateGame("shared", 0, true, 1);
+    return pGame;
+}
+
 }  // namespace EngineTest
 
 int main(int argc, char ** argv) {

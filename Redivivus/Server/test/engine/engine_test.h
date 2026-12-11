@@ -36,6 +36,11 @@ std::string HostPath(const char * szPath);
 // nInitSeed before any act is loaded. Null, with the reason printed, when the engine refused.
 ::SGAMEDATA * CreateGame(const char * szName, uint32_t nDifficulty, bool bExpansion, int32_t nInitSeed);
 
+// One process holds at most RD_ENGINE_MAX_GAMES (7) games and a test game is never closed, so
+// cases that only need some game share this one: normal, expansion, init seed 1, created on first
+// use. A case that changes it (units it spawned, quest state, seeds) undoes that before it ends.
+::SGAMEDATA * SharedGame();
+
 }  // namespace EngineTest
 
 #define ENGINE_TEST_REQUIRE_DATA()                  \

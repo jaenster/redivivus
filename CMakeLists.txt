@@ -27,6 +27,18 @@ if(NOT MSVC)
     enable_language(ASM)
 endif()
 
+option(REDIVIVUS_COVERAGE
+    "Instrument every unit for source coverage (clang: -fprofile-instr-generate -fcoverage-mapping; gcc: --coverage). Redivivus/tools/coverage.sh runs the tests and reports per module. Not for release." OFF)
+if(REDIVIVUS_COVERAGE)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+        add_compile_options(-fprofile-instr-generate -fcoverage-mapping)
+        add_link_options(-fprofile-instr-generate)
+    else()
+        add_compile_options(--coverage)
+        add_link_options(--coverage)
+    endif()
+endif()
+
 # Mac OS X: the Mac-only code (Storm's Mac layer), compile only. See cmake/mac.cmake.
 # The modern macOS build (toolchain cmake/mac-appleclang.cmake) is cmake/mac-modern.cmake.
 if(APPLE)
