@@ -692,8 +692,8 @@ void __fastcall SCMD_Rcv0x72_UnitIgnore(struct D2UnitStrc * pUnit, char * pBytes
 // Blizzard packet name SCMD_UNIT_DOOVERLAY. The body reads a ushort at pBytes+6,
 // bounds-checks it against sgptDataTable->nTxtOverlaySize (the Overlay.txt row count), and passes it
 // as the eOverlayId argument of UnitDoOverlay(pUnit, eOverlay, nDuration) @00464e50 - a typed
-// overlay id plus a duration. The matching sender NET_D2GS_SERVER_Send_0x11_UnitDoOverlay has exactly
-// two callers, both PLAYER_SendOverlayToClient.
+// overlay id plus a duration. The matching sender SendUnitDoOverlay has exactly
+// two callers, both PlayerSendOverlayToClient.
 void __fastcall NET_D2GS_CLIENT_Incoming0x11_UnitDoOverlay(struct D2GSPacketSrv0x11 * pBytes);
 void __fastcall SCMD_Rcv0x12_Ignore(char * pBytes);
 void __fastcall SCMD_Rcv0x13_Ignore(char * pBytes);

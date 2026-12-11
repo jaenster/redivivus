@@ -19,8 +19,8 @@
 namespace D2Game {
 
 // 1.14d mac: 001ada89
-void __fastcall CLIENT_GetSaveCompleteClient(D2ClientStrc * pClient, D2ClientStrc * * ppClientOut) {
-    uint32_t dwSaveComplete = GAME::Clients::CLIENT_GetSaveCompleteFlag(pClient);
+void __fastcall GetSaveCompleteClient(D2ClientStrc * pClient, D2ClientStrc * * ppClientOut) {
+    uint32_t dwSaveComplete = GAME::Clients::GetSaveCompleteFlag(pClient);
     if (!dwSaveComplete) {
       return;
     }
@@ -30,7 +30,7 @@ void __fastcall CLIENT_GetSaveCompleteClient(D2ClientStrc * pClient, D2ClientStr
 
 // Callback for iterating active clients: if *pnParam is 0 (not yet assigned), writes nParam into *pnParam. Used as a visitor to capture the first active client slot index.
 // 1.14d mac: 001adaa8
-void __fastcall CLIENT_GetFirstActiveClient(D2ClientStrc * pClient, D2ClientStrc * * ppActiveClient) {
+void __fastcall GetFirstActiveClient(D2ClientStrc * pClient, D2ClientStrc * * ppActiveClient) {
     if (*ppActiveClient) {
       return;
     }
@@ -39,19 +39,19 @@ void __fastcall CLIENT_GetFirstActiveClient(D2ClientStrc * pClient, D2ClientStrc
 }
 
 // JMP thunk
-int __stdcall thunk_QSERVER_CountClientsWithStatusFlag0x20() {
-    return ::D2Game::QSERVER_CountClientsWithStatusFlag0x20();
+int __stdcall QServerCountClientsWithStatusFlag0x20Thunk() {
+    return ::D2Game::QServerCountClientsWithStatusFlag0x20();
 }
 
 // Sets the global DontNoSafeGameBool flag. When true, suppresses game-save on exit; used to mark games that should not persist (e.g. aborted/error states).
 // 1.14d mac: 00206a7c
-void __fastcall PLAYERSAVE_EnableSaveFileWriting(BOOL bEnable) {
+void __fastcall PlayerSaveEnableSaveFileWriting(BOOL bEnable) {
     PLAYER::PlayerSave::gbSaveFileWritingEnabled = bEnable;
 }
 
 // 1.14d mac: 001a6f1d
-D2UnitStrc * __stdcall QSERVER_FindUnitInFirstActiveGame(eD2UnitType eUnitType, DWORD dwUnitId) {
-    ::SGAMEDATA* pFirstGame = GAME::Server::QSERVER_GetFirstActiveGame();
+D2UnitStrc * __stdcall QServerFindUnitInFirstActiveGame(eD2UnitType eUnitType, DWORD dwUnitId) {
+    ::SGAMEDATA* pFirstGame = GAME::Server::QServerGetFirstActiveGame();
     if (!pFirstGame) {
       return nullptr;
     }
@@ -61,8 +61,8 @@ D2UnitStrc * __stdcall QSERVER_FindUnitInFirstActiveGame(eD2UnitType eUnitType, 
     return pFoundUnit;
 }
 
-D2DrlgActStrc * __stdcall QSERVER_GetActFromFirstActiveGame(int32_t nActIndex) {
-    ::SGAMEDATA* pFirstGame = GAME::Server::QSERVER_GetFirstActiveGame();
+D2DrlgActStrc * __stdcall QServerGetActFromFirstActiveGame(int32_t nActIndex) {
+    ::SGAMEDATA* pFirstGame = GAME::Server::QServerGetFirstActiveGame();
     if (!pFirstGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x69);
       exit(-1);
@@ -75,9 +75,9 @@ D2DrlgActStrc * __stdcall QSERVER_GetActFromFirstActiveGame(int32_t nActIndex) {
 
 // Counts the units in pUnitList[UNIT_MONSTER] (128 hash chains, GetNextUnit) of the first active game, then LeaveCriticalSectionLastGameServer; halts (line 123) when there is no game.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __stdcall QSERVER_CountMonstersInFirstActiveGame() {
+int __stdcall QServerCountMonstersInFirstActiveGame() {
     D2UnitStrc* pUnit;
-    ::SGAMEDATA* pGame = GAME::Server::QSERVER_GetFirstActiveGame();
+    ::SGAMEDATA* pGame = GAME::Server::QServerGetFirstActiveGame();
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b);
       exit(-1);
@@ -99,8 +99,8 @@ int __stdcall QSERVER_CountMonstersInFirstActiveGame() {
     return nMonsterCount;
 }
 
-D2RoomStrc * __stdcall QSERVER_FindRoomInFirstActiveGame(uint8_t byActIndex, int32_t nSubtileX, int32_t nSubtileY) {
-    ::SGAMEDATA* pFirstGame = GAME::Server::QSERVER_GetFirstActiveGame();
+D2RoomStrc * __stdcall QServerFindRoomInFirstActiveGame(uint8_t byActIndex, int32_t nSubtileX, int32_t nSubtileY) {
+    ::SGAMEDATA* pFirstGame = GAME::Server::QServerGetFirstActiveGame();
     if (byActIndex >= 5) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8d);
       exit(-1);
@@ -111,8 +111,8 @@ D2RoomStrc * __stdcall QSERVER_FindRoomInFirstActiveGame(uint8_t byActIndex, int
     return pFoundRoom;
 }
 
-void __stdcall GAME_ClearGlobalFlag_Thunk() {
-    GAME_ClearGlobalFlag();
+void __stdcall ClearGlobalFlagThunk() {
+    ClearGlobalFlag();
 }
 
 // Empties the string at szText and returns it; the first register argument is not read.
@@ -122,7 +122,7 @@ char * __fastcall Unreferenced_005347a0(void * pUnused, char * szText) {
     return szText;
 }
 
-void __fastcall nullsub(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pDefender, int32_t nChance, int32_t nRoll) {
+void __fastcall DebugTraceHitRoll(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pDefender, int32_t nChance, int32_t nRoll) {
 
 }
 
@@ -130,23 +130,23 @@ void __fastcall nullsub(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc 
 // @evidence RET 0x10 (c2 10 00) - four dword arguments.
 // Registers: pGame (ECX) and pUnit (EDX) are passed by the callers but not read.
 // 1.14d mac: 001a6f5b
-void __fastcall SUNITDMG_DebugTraceAvoidRoll(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * dwParam1, uint32_t dwParam2, uint32_t dwParam3, char * dwParam4) {
+void __fastcall SunitDmgDebugTraceAvoidRoll(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * dwParam1, uint32_t dwParam2, uint32_t dwParam3, char * dwParam4) {
 
 }
 
 // @wasnamed nullsub - one name on two different functions.
 // @evidence RET 0x1C (c2 1c 00) - seven dword arguments; its one caller also loads ECX (pGame) and EDX (pAttacker).
-void __fastcall nullsub_7Arg(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, uint32_t dwParam2, uint32_t dwParam3, uint32_t dwParam4, uint32_t dwParam5, char * dwParam6, uint32_t dwParam7) {
+void __fastcall DebugTraceElementalResist(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, uint32_t dwParam2, uint32_t dwParam3, uint32_t dwParam4, uint32_t dwParam5, char * dwParam6, uint32_t dwParam7) {
 
 }
 
 // One of four empty stubs at 005347b0/c0/d0/e0. 005347b0 and this one are both RET 0xC
 // (bytes c2 0c 00). The two 0xC stubs are byte-identical empty hooks with no recoverable semantics -
-// 005347b0 is called from D2Common::Unit::SUnitDmg::DAMAGE_RollAttackHit, this one from
-// D2Common::Unit::SUnitDmg::DAMAGE_ApplyElementalDamageWithResist, both __fastcall shaped
+// 005347b0 is called from D2Common::Unit::SUnitDmg::DamageRollAttackHit, this one from
+// D2Common::Unit::SUnitDmg::sDamageApplyElementalDamageWithResist, both __fastcall shaped
 // (ECX and EDX loaded, three dwords pushed). The _B suffix is a disambiguator, not a claim
 // about behaviour.
-void __fastcall nullsub_B(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, uint32_t dwParam2, char * dwParam3) {
+void __fastcall DebugTraceElementalAbsorb(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, uint32_t dwParam2, char * dwParam3) {
 
 }
 
@@ -156,7 +156,7 @@ void __fastcall Unreferenced_005347f0(uint8_t * pObject, uint32_t dwValue) {
     }
 }
 
-int __stdcall QSERVER_CountClientsWithStatusFlag0x20() {
+int __stdcall QServerCountClientsWithStatusFlag0x20() {
     D2ClientStrc* pClient;
     int nMatchCount = 0;
     if (!GAME::Clients::gQServerClientTablesInitialized) {
@@ -179,21 +179,21 @@ int __stdcall QSERVER_CountClientsWithStatusFlag0x20() {
     return nMatchCount;
 }
 
-void __fastcall QUESTS_SetDebugPrint(BOOL bResult) {
+void __fastcall QuestsSetDebugPrint(BOOL bResult) {
     Quests::QUESTS::DEBUGPRINT = bResult;
 }
 
 // Clears the global gbQuestReconnectMode flag (sets to 0), disabling quest-reconnect mode. Called during game teardown or after reconnect handling is complete.
-void __stdcall GAME_ClearGlobalFlag() {
+void __stdcall ClearGlobalFlag() {
     gbQuestReconnectMode = 0;
 }
 
-void __stdcall TASK_InitializeClock() {
+void __stdcall TaskInitClock() {
     /* LARGE_INTEGER * lpFrequency for QueryPerformanceFrequency */ gbPerformanceCounterAvailable = QueryPerformanceFrequency(&gnPerformanceFrequency);
 }
 
 // 1.14d mac: 00218f12
-void __fastcall Q03_AutoCompleteIfHighLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall AutoCompleteIfHighLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
@@ -215,11 +215,11 @@ void __fastcall Q03_AutoCompleteIfHighLevel(::SGAMEDATA * pGame, D2UnitStrc * pU
     D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits);
 }
 
-// A2Q3 - per-party-member cb (Q11_SetTaintedSunRewardOnPartyMember; invoked by PropagateRewardToParty).
+// A2Q3 - per-party-member cb (SetTaintedSunRewardOnPartyMember; invoked by PropagateRewardToParty).
 // For each in-game party member not already Completed/RewardAwaits, mark their record JustCompleted + RewardAwaits
 // so partymates near the destroyed altar also get the Tainted-Sun reward credit.
 // 1.14d mac: 0022436f
-void __fastcall Q11_SetTaintedSunRewardOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall SetTaintedSunRewardOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed);
@@ -254,7 +254,7 @@ void __fastcall Q11_SetTaintedSunRewardOnPartyMember(::SGAMEDATA * pGame, D2Unit
 }
 
 // 1.14d mac: 001e7c44
-void __fastcall MONSTER_ScheduleEventOnGetHitOrDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwParam1, int32_t nParam2) {
+void __fastcall MonsterScheduleEventOnGetHitOrDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwParam1, int32_t nParam2) {
     if (!(!pUnit || pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run || pUnit->eAnimMode.ePlayerMode == Death)) {
       return;
     }
@@ -263,7 +263,7 @@ void __fastcall MONSTER_ScheduleEventOnGetHitOrDeath(::SGAMEDATA * pGame, D2Unit
 }
 
 // 1.14d mac: 0026f2a6
-void __fastcall SKILLSSOR_StatExpireCallback_ClearStateSetFlag(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
+void __fastcall SkillsSorStatExpireCallbackClearStateSetFlag(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
     if (!pUnit) {
       return;
@@ -272,7 +272,7 @@ void __fastcall SKILLSSOR_StatExpireCallback_ClearStateSetFlag(D2UnitStrc * pUni
     pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
 }
 
-void __fastcall SKILLSASS_StatExpireCallback_ClearState2(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
+void __fastcall SkillsAssStatExpireCallbackClearState2(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
 }
 

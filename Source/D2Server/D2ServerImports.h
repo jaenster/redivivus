@@ -64,7 +64,7 @@ void __stdcall GAME_ProcessNetworkMessages();                       // D2Game 10
 void __fastcall TASK_ProcessGame(void * pTask);                     // D2Game 10045
 uint16_t __stdcall D2GAME_10051();                                  // D2Game 10051: player count reported in the MCP heartbeat
 void __stdcall GAME_CloseAllGames();                                // D2Game 10006
-void __stdcall TASK_InitializeClock();                              // D2Game 10039
+void __stdcall TaskInitClock();                              // D2Game 10039
 void __stdcall D2GAME_10021(uint32_t dwUnused1, uint32_t dwUnused2, const char * szMessage); // D2Game 10021: message to every game
 void __stdcall D2GAME_10022(uint16_t wGameId, const char * szMessage); // D2Game 10022: message to one game
 int __stdcall D2GAME_10017(uint16_t wGameId, D2PlayerListEntry * pOut, int nMax); // D2Game 10017: fills the player list of a game

@@ -213,7 +213,7 @@
         "SetEvent",
         "SetStateAndBroadcast",
         "RemoveQuestItemFromPlayer",
-        "SetupUpdateEvent_AttachEventSound",
+        "InitUpdateEventAttachEventSound",
         "SetStateFlag",
         "GetEquipedWeapon",
         "ItemsGetLine",
@@ -221,7 +221,7 @@
         "SetQuestState",
         "UnsetQuestStepStates",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember",
+        "ExecuteFuncForEveryPartyMember",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -660,7 +660,7 @@
       "namespace": "D2Game::Quests::QUESTS::A4Q3",
       "calledFunctions": [
         "MonsterKilledCallback",
-        "ITEM_RewardItemToDrop"
+        "RewardItemToDrop"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -722,7 +722,7 @@
         "TimerCallbackDropForgeRunes",
         "ChangeAnimMode",
         "GetQuestControlSeed",
-        "ITEM_RewardItemToDrop",
+        "RewardItemToDrop",
         "UnitGetModuloFromSeed",
         "SetEvent"
       ],

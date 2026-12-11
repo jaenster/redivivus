@@ -102,7 +102,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_AddItemToNpcProxy",
+      "name": "AddItemToNpcProxy",
       "address": "00535f30",
       "lines": [
         {
@@ -112,10 +112,10 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_AddItemToNpcProxy",
+        "AddItemToNpcProxy",
         "AllocServerMemory",
         "GetGameNpcbyClassId",
-        "ITEM_DeleteItemAndFreeUnit"
+        "DeleteItemAndFreeUnit"
       ],
       "usedTypes": [
         "D2GameNpcStrc",
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_InitNpcTradeItems",
+      "name": "sInitNpcTradeItems",
       "address": "00535fb0",
       "lines": [
         {
@@ -155,7 +155,7 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_InitNpcTradeItems",
+        "sInitNpcTradeItems",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -185,7 +185,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_AllocNpcControl",
+      "name": "AllocNpcControl",
       "address": "00536070",
       "lines": [
         {
@@ -195,7 +195,7 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_AllocNpcControl",
+        "AllocNpcControl",
         "AllocServerMemory",
         "memset",
         "InitDefault",
@@ -206,7 +206,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SUNITPROXY_InitNpcTradeItems"
+        "sInitNpcTradeItems"
       ],
       "usedTypes": [
         "D2DataTableTxtStrc",
@@ -228,7 +228,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_FreeInventoryItems",
+      "name": "sFreeInventoryItems",
       "address": "00536510",
       "lines": [
         {
@@ -238,7 +238,7 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_FreeInventoryItems",
+        "sFreeInventoryItems",
         "GetFirstItem",
         "GetCarriedItem",
         "GetNextItem",
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_FreeNpcProxyData",
+      "name": "sFreeNpcProxyData",
       "address": "00536580",
       "lines": [
         {
@@ -277,11 +277,11 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_FreeNpcProxyData",
-        "SUNITPROXY_FreeInventoryItems",
+        "sFreeNpcProxyData",
+        "sFreeInventoryItems",
         "FreeInventory",
         "FreeServerMemory",
-        "ITEM_DeleteItemAndFreeUnit"
+        "DeleteItemAndFreeUnit"
       ],
       "usedTypes": [
         "D2GameNpcStrc",
@@ -314,7 +314,7 @@
       "calledFunctions": [
         "FreeNpcControl",
         "FreeServerMemory",
-        "SUNITPROXY_FreeNpcProxyData"
+        "sFreeNpcProxyData"
       ],
       "usedTypes": [
         "D2GameNpcControlStrc",
@@ -331,7 +331,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_AddTradeQueueEntry",
+      "name": "sAddTradeQueueEntry",
       "address": "00536760",
       "lines": [
         {
@@ -341,7 +341,7 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_AddTradeQueueEntry",
+        "sAddTradeQueueEntry",
         "AllocServerMemory"
       ],
       "usedTypes": [
@@ -377,7 +377,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_QueueTradeAction",
+      "name": "QueueTradeAction",
       "address": "005367b0",
       "lines": [
         {
@@ -387,10 +387,10 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_QueueTradeAction",
+        "QueueTradeAction",
         "GetTickCount",
         "GetGameNpcbyClassId",
-        "SUNITPROXY_AddTradeQueueEntry"
+        "sAddTradeQueueEntry"
       ],
       "usedTypes": [
         "D2GameNpcStrc",
@@ -423,7 +423,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_CountPlayerInLevel",
+      "name": "CountPlayerInLevel",
       "address": "00536820",
       "lines": [
         {
@@ -433,7 +433,7 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_CountPlayerInLevel",
+        "CountPlayerInLevel",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom"
       ],
@@ -461,7 +461,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_RefreshGambleForAllNpcs",
+      "name": "RefreshGambleForAllNpcs",
       "address": "00536850",
       "lines": [
         {
@@ -471,7 +471,7 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_RefreshGambleForAllNpcs",
+        "RefreshGambleForAllNpcs",
         "GetTickCount",
         "AllocServerMemory"
       ],
@@ -494,7 +494,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_ProcessNpcItemQueue",
+      "name": "ProcessNpcItemQueue",
       "address": "005368f0",
       "lines": [
         {
@@ -504,18 +504,18 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITNPC_DiscardTradeListRolls",
-        "SUNITPROXY_ProcessNpcItemQueue",
+        "DiscardTradeListRolls",
+        "ProcessNpcItemQueue",
         "GetGameNpcbyClassId",
         "GetFirstItem",
         "GetCarriedItem",
         "GetNextItem",
         "GetItemQuality",
-        "SUNITNPC_RemoveStoreItem",
-        "SERVER_ItemToInventory",
+        "RemoveStoreItem",
+        "ItemToInventory",
         "GetContainingInventoryPage",
         "SetItemDataPage",
-        "SUNITNPC_SetItemForNpc",
+        "SetItemForNpc",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -539,7 +539,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_GetNpcInventory",
+      "name": "GetNpcInventory",
       "address": "00536b20",
       "lines": [
         {
@@ -549,7 +549,7 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_GetNpcInventory",
+        "GetNpcInventory",
         "GetGameNpcbyClassId"
       ],
       "usedTypes": [
@@ -571,7 +571,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_GetNpcControl",
+      "name": "GetNpcControl",
       "address": "00536b40",
       "lines": [
         {
@@ -581,7 +581,7 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_GetNpcControl"
+        "GetNpcControl"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -596,7 +596,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_RemovePlayerFromNpc",
+      "name": "RemovePlayerFromNpc",
       "address": "00536b50",
       "lines": [
         {
@@ -606,9 +606,9 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_RemovePlayerFromNpc",
+        "RemovePlayerFromNpc",
         "GetGameNpcbyClassId",
-        "SUNITPROXY_FreeInventoryItems",
+        "sFreeInventoryItems",
         "FreeInventory",
         "FreeServerMemory"
       ],
@@ -638,7 +638,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_GetPlayerProxyInventory",
+      "name": "GetPlayerProxyInventory",
       "address": "00536c50",
       "lines": [
         {
@@ -648,7 +648,7 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_GetPlayerProxyInventory",
+        "GetPlayerProxyInventory",
         "GetGameNpcbyClassId"
       ],
       "usedTypes": [
@@ -676,7 +676,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_AddPlayerInteraction",
+      "name": "AddPlayerInteraction",
       "address": "00536cb0",
       "lines": [
         {
@@ -686,7 +686,7 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_AddPlayerInteraction",
+        "AddPlayerInteraction",
         "AllocServerMemory"
       ],
       "usedTypes": [
@@ -712,7 +712,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_ResetNpcProxy",
+      "name": "ResetNpcProxy",
       "address": "00536d10",
       "lines": [
         {
@@ -722,8 +722,8 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_ResetNpcProxy",
-        "SUNITPROXY_FreeNpcProxyData",
+        "ResetNpcProxy",
+        "sFreeNpcProxyData",
         "CreatePlayerInventory"
       ],
       "usedTypes": [
@@ -749,7 +749,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_BuildNpcItemTables",
+      "name": "BuildNpcItemTables",
       "address": "00536d50",
       "lines": [
         {
@@ -759,7 +759,7 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_BuildNpcItemTables",
+        "BuildNpcItemTables",
         "ItemsGetSize",
         "AllocServerMemory",
         "memset"
@@ -778,7 +778,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_InitAllNpcItemTables",
+      "name": "InitAllNpcItemTables",
       "address": "00536f80",
       "lines": [
         {
@@ -788,8 +788,8 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_InitAllNpcItemTables",
-        "SUNITPROXY_BuildNpcItemTables"
+        "InitAllNpcItemTables",
+        "BuildNpcItemTables"
       ],
       "usedTypes": [
         "eD2MonsterClassId",
@@ -798,7 +798,7 @@
       "dh": "35e1f07a"
     },
     {
-      "name": "SUNITPROXY_FreeAllNpcItemTables",
+      "name": "FreeAllNpcItemTables",
       "address": "00537120",
       "lines": [
         {
@@ -808,7 +808,7 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_FreeAllNpcItemTables",
+        "FreeAllNpcItemTables",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -818,7 +818,7 @@
       "dh": "49e94b38"
     },
     {
-      "name": "SUNITPROXY_RemovePlayerProxyInventory",
+      "name": "RemovePlayerProxyInventory",
       "address": "00537190",
       "lines": [
         {
@@ -828,9 +828,9 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_RemovePlayerProxyInventory",
+        "RemovePlayerProxyInventory",
         "GetGameNpcbyClassId",
-        "SUNITPROXY_FreeInventoryItems",
+        "sFreeInventoryItems",
         "FreeInventory",
         "FreeServerMemory"
       ],
@@ -858,7 +858,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_UpdateNpcProxiesForAct",
+      "name": "UpdateNpcProxiesForAct",
       "address": "00537230",
       "lines": [
         {
@@ -868,14 +868,14 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_UpdateNpcProxiesForAct",
+        "UpdateNpcProxiesForAct",
         "GetTickCount",
         "FindUnitFromTable",
-        "SUNITPROXY_FreeNpcProxyData",
+        "sFreeNpcProxyData",
         "CreatePlayerInventory",
         "GetMonsterAI",
         "CountMonstersByAi",
-        "SUNITPROXY_ResetNpcProxy"
+        "ResetNpcProxy"
       ],
       "usedTypes": [
         "D2GameNpcArrayStrc",
@@ -916,7 +916,7 @@
       "calledFunctions": [
         "IterateNpcIntroUnits",
         "IterateAllUnits",
-        "SUNITPROXY_UpdateNpcProxiesForAct",
+        "UpdateNpcProxiesForAct",
         "IntroNPCFillInPacketWithIntroNpcIdsInAct",
         "ForceStartQuest"
       ],
@@ -947,7 +947,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_OnClientRemoved",
+      "name": "OnClientRemoved",
       "address": "00537580",
       "lines": [
         {
@@ -957,11 +957,11 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_OnClientRemoved",
+        "OnClientRemoved",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "IterateAllUnits",
-        "SUNITPROXY_UpdateNpcProxiesForAct"
+        "UpdateNpcProxiesForAct"
       ],
       "usedTypes": [
         "D2LevelPlayerCountArgStrc",
@@ -982,7 +982,7 @@
       ]
     },
     {
-      "name": "SUNITPROXY_SendProxyItemsToClient",
+      "name": "SendProxyItemsToClient",
       "address": "00537680",
       "lines": [
         {
@@ -992,9 +992,9 @@
       ],
       "namespace": "D2Game::UNIT::sunitproxy",
       "calledFunctions": [
-        "SUNITPROXY_SendProxyItemsToClient",
+        "SendProxyItemsToClient",
         "SendUpdatedItemsToClient",
-        "SUNITPROXY_GetPlayerProxyInventory"
+        "GetPlayerProxyInventory"
       ],
       "usedTypes": [
         "D2ClientStrc",

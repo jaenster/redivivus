@@ -4,7 +4,7 @@
   "file": "Source/D2Game/D2GameRoot.cpp",
   "functions": [
     {
-      "name": "CLIENT_GetSaveCompleteClient",
+      "name": "GetSaveCompleteClient",
       "address": "0052cbb0",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "CLIENT_GetSaveCompleteClient",
-        "CLIENT_GetSaveCompleteFlag"
+        "GetSaveCompleteClient",
+        "GetSaveCompleteFlag"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "name": "CLIENT_GetFirstActiveClient",
+      "name": "GetFirstActiveClient",
       "address": "0052cbd0",
       "lines": [
         {
@@ -45,7 +45,7 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "CLIENT_GetFirstActiveClient"
+        "GetFirstActiveClient"
       ],
       "dh": "96e90e52",
       "paramStorage": [
@@ -60,16 +60,16 @@
       ]
     },
     {
-      "name": "thunk_QSERVER_CountClientsWithStatusFlag0x20",
+      "name": "QServerCountClientsWithStatusFlag0x20Thunk",
       "address": "0052db80",
       "lines": [],
       "namespace": "D2Game",
       "calledFunctions": [
-        "QSERVER_CountClientsWithStatusFlag0x20"
+        "QServerCountClientsWithStatusFlag0x20"
       ]
     },
     {
-      "name": "PLAYERSAVE_EnableSaveFileWriting",
+      "name": "PlayerSaveEnableSaveFileWriting",
       "address": "00530f30",
       "lines": [
         {
@@ -79,7 +79,7 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "PLAYERSAVE_EnableSaveFileWriting"
+        "PlayerSaveEnableSaveFileWriting"
       ],
       "dh": "955096a2",
       "paramStorage": [
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "name": "QSERVER_FindUnitInFirstActiveGame",
+      "name": "QServerFindUnitInFirstActiveGame",
       "address": "00534650",
       "lines": [
         {
@@ -100,8 +100,8 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "QSERVER_FindUnitInFirstActiveGame",
-        "QSERVER_GetFirstActiveGame",
+        "QServerFindUnitInFirstActiveGame",
+        "QServerGetFirstActiveGame",
         "FindUnitFromTable",
         "LeaveCriticalSectionLastGameServer"
       ],
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "name": "QSERVER_GetActFromFirstActiveGame",
+      "name": "QServerGetActFromFirstActiveGame",
       "address": "00534680",
       "lines": [
         {
@@ -133,8 +133,8 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "QSERVER_GetActFromFirstActiveGame",
-        "QSERVER_GetFirstActiveGame",
+        "QServerGetActFromFirstActiveGame",
+        "QServerGetFirstActiveGame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -154,7 +154,7 @@
       ]
     },
     {
-      "name": "QSERVER_CountMonstersInFirstActiveGame",
+      "name": "QServerCountMonstersInFirstActiveGame",
       "address": "005346c0",
       "lines": [
         {
@@ -164,8 +164,8 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "QSERVER_CountMonstersInFirstActiveGame",
-        "QSERVER_GetFirstActiveGame",
+        "QServerCountMonstersInFirstActiveGame",
+        "QServerGetFirstActiveGame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -178,7 +178,7 @@
       "dh": "fe949185"
     },
     {
-      "name": "QSERVER_FindRoomInFirstActiveGame",
+      "name": "QServerFindRoomInFirstActiveGame",
       "address": "00534730",
       "lines": [
         {
@@ -188,8 +188,8 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "QSERVER_FindRoomInFirstActiveGame",
-        "QSERVER_GetFirstActiveGame",
+        "QServerFindRoomInFirstActiveGame",
+        "QServerGetFirstActiveGame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -219,7 +219,7 @@
       ]
     },
     {
-      "name": "GAME_ClearGlobalFlag_Thunk",
+      "name": "ClearGlobalFlagThunk",
       "address": "00534790",
       "lines": [
         {
@@ -229,8 +229,8 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "GAME_ClearGlobalFlag_Thunk",
-        "GAME_ClearGlobalFlag"
+        "ClearGlobalFlagThunk",
+        "ClearGlobalFlag"
       ],
       "dh": "a830af27"
     },
@@ -246,7 +246,7 @@
       "namespace": "D2Game"
     },
     {
-      "name": "nullsub",
+      "name": "DebugTraceHitRoll",
       "address": "005347b0",
       "lines": [
         {
@@ -256,7 +256,7 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "nullsub"
+        "DebugTraceHitRoll"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -278,7 +278,7 @@
       ]
     },
     {
-      "name": "SUNITDMG_DebugTraceAvoidRoll",
+      "name": "SunitDmgDebugTraceAvoidRoll",
       "address": "005347c0",
       "lines": [
         {
@@ -288,7 +288,7 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "SUNITDMG_DebugTraceAvoidRoll"
+        "SunitDmgDebugTraceAvoidRoll"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -323,7 +323,7 @@
       ]
     },
     {
-      "name": "nullsub_7Arg",
+      "name": "DebugTraceElementalResist",
       "address": "005347d0",
       "lines": [
         {
@@ -333,7 +333,7 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "nullsub_7Arg"
+        "DebugTraceElementalResist"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -371,7 +371,7 @@
       ]
     },
     {
-      "name": "nullsub_B",
+      "name": "DebugTraceElementalAbsorb",
       "address": "005347e0",
       "lines": [
         {
@@ -381,7 +381,7 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "nullsub_B"
+        "DebugTraceElementalAbsorb"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -403,7 +403,7 @@
       ]
     },
     {
-      "name": "QSERVER_CountClientsWithStatusFlag0x20",
+      "name": "QServerCountClientsWithStatusFlag0x20",
       "address": "005377b0",
       "lines": [
         {
@@ -413,7 +413,7 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "QSERVER_CountClientsWithStatusFlag0x20"
+        "QServerCountClientsWithStatusFlag0x20"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -422,7 +422,7 @@
       "dh": "729da989"
     },
     {
-      "name": "QUESTS_SetDebugPrint",
+      "name": "QuestsSetDebugPrint",
       "address": "00544090",
       "lines": [
         {
@@ -432,7 +432,7 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "QUESTS_SetDebugPrint"
+        "QuestsSetDebugPrint"
       ],
       "dh": "a260251b",
       "paramStorage": [
@@ -443,7 +443,7 @@
       ]
     },
     {
-      "name": "GAME_ClearGlobalFlag",
+      "name": "ClearGlobalFlag",
       "address": "005449d0",
       "lines": [
         {
@@ -453,12 +453,12 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "GAME_ClearGlobalFlag"
+        "ClearGlobalFlag"
       ],
       "dh": "7be94b1e"
     },
     {
-      "name": "TASK_InitializeClock",
+      "name": "TaskInitClock",
       "address": "00564320",
       "lines": [
         {
@@ -468,12 +468,12 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "TASK_InitializeClock"
+        "TaskInitClock"
       ],
       "dh": "12dc3843"
     },
     {
-      "name": "Q03_AutoCompleteIfHighLevel",
+      "name": "AutoCompleteIfHighLevel",
       "address": "00591430",
       "lines": [
         {
@@ -483,7 +483,7 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "Q03_AutoCompleteIfHighLevel",
+        "AutoCompleteIfHighLevel",
         "GetPlayerData",
         "GetQuestState",
         "GetUnitStat",
@@ -512,7 +512,7 @@
       ]
     },
     {
-      "name": "Q11_SetTaintedSunRewardOnPartyMember",
+      "name": "SetTaintedSunRewardOnPartyMember",
       "address": "0059a040",
       "lines": [
         {
@@ -522,7 +522,7 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "Q11_SetTaintedSunRewardOnPartyMember",
+        "SetTaintedSunRewardOnPartyMember",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
@@ -553,7 +553,7 @@
       ]
     },
     {
-      "name": "MONSTER_ScheduleEventOnGetHitOrDeath",
+      "name": "MonsterScheduleEventOnGetHitOrDeath",
       "address": "005a2eb0",
       "lines": [
         {
@@ -563,7 +563,7 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "MONSTER_ScheduleEventOnGetHitOrDeath",
+        "MonsterScheduleEventOnGetHitOrDeath",
         "SetEvent"
       ],
       "usedTypes": [
@@ -593,7 +593,7 @@
       ]
     },
     {
-      "name": "SKILLSSOR_StatExpireCallback_ClearStateSetFlag",
+      "name": "SkillsSorStatExpireCallbackClearStateSetFlag",
       "address": "005c8bf0",
       "lines": [
         {
@@ -603,7 +603,7 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "SKILLSSOR_StatExpireCallback_ClearStateSetFlag",
+        "SkillsSorStatExpireCallbackClearStateSetFlag",
         "SetState"
       ],
       "usedTypes": [
@@ -628,7 +628,7 @@
       ]
     },
     {
-      "name": "SKILLSASS_StatExpireCallback_ClearState2",
+      "name": "SkillsAssStatExpireCallbackClearState2",
       "address": "005d3310",
       "lines": [
         {
@@ -638,7 +638,7 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "SKILLSASS_StatExpireCallback_ClearState2",
+        "SkillsAssStatExpireCallbackClearState2",
         "SetState"
       ],
       "usedTypes": [

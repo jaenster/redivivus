@@ -55,7 +55,7 @@ void __fastcall FreeSpecificAiForUnit(::SGAMEDATA * pGame, struct D2UnitStrc * p
 void __fastcall NpcStateMoveState0To1(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit, struct D2MonsterAiStrc * pMonsterAi);
 void __fastcall NpcStateMoveState1To2(struct D2UnitStrc * pNpc, struct D2UnitStrc * pUnit);
 uint32_t __fastcall NpcStateIs2(struct D2UnitStrc * pNpc, struct D2UnitStrc * pPlayer);
-// Removes a specific unit (pUnit) from a monster's AI sub-list (pMonsterAi->pAiSub), frees the D2MonsterAiSubStrc from the game memory pool, and clears any interact-info on pUnit if it was targeting a monster. If the sub-list becomes empty after removal, also strips the player's proxy inventory via SUNITPROXY_RemovePlayerProxyInventory. Fires OnNpcDeactivate on entry. Handles both active (nState > 0) and pending (nState == 0) sub-AI records.
+// Removes a specific unit (pUnit) from a monster's AI sub-list (pMonsterAi->pAiSub), frees the D2MonsterAiSubStrc from the game memory pool, and clears any interact-info on pUnit if it was targeting a monster. If the sub-list becomes empty after removal, also strips the player's proxy inventory via RemovePlayerProxyInventory. Fires OnNpcDeactivate on entry. Handles both active (nState > 0) and pending (nState == 0) sub-AI records.
 // @sourcefile .\MONSTER\MonsterAI.cpp
 void __fastcall FreeAndResetAiSub(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pMonster, struct D2MonsterAiStrc * pMonsterAi);
 void __fastcall NPCBeginInteractionFromUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pMonster, struct D2MonsterAiStrc * pMonsterAi, uint8_t nQuestActionType);

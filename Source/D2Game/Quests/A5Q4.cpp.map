@@ -99,7 +99,7 @@
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
-        "SERVER_SpawnPortal"
+        "SpawnPortal"
       ],
       "usedTypes": [
         "D2QuestDataA5Q4Strc",
@@ -428,7 +428,7 @@
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -502,7 +502,7 @@
         "PlayCompletionSound",
         "GetPlayerData",
         "GetQuestState",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -884,7 +884,7 @@
         "GetActNoFromLevelNumber",
         "GetYPos",
         "GetXPos",
-        "SERVER_SpawnPortal"
+        "SpawnPortal"
       ],
       "usedTypes": [
         "D2QuestDataA5Q4Strc",

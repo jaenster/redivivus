@@ -139,7 +139,7 @@ std::string HostPath(const char * szPath) {
     }
     char szToken[RD_GAME_NAME_MAX];
     snprintf(szToken, sizeof(szToken), "%s", szName);
-    ::SGAMEDATA * pGame = D2Game::GAME::Server::QSERVER_FindAndLockGame(D2Game::GAME::Server::QSERVER_FindGameTokenByName(szToken));
+    ::SGAMEDATA * pGame = D2Game::GAME::Server::QServerFindAndLockGame(D2Game::GAME::Server::QServerFindGameTokenByName(szToken));
     if (!pGame) {
         fprintf(stderr, "engine test: game %s is not in the game table\n", szName);
         return nullptr;

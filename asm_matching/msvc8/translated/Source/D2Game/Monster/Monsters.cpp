@@ -392,7 +392,7 @@ static D2MonsterUModHandlerRowStrc g_MonsterUModHandlerTable[43] = {
     },
     {
         /* .pfnModeStart = */ nullptr,
-        /* .pfnModeChange = */ &D2Game::MONSTER_ScheduleEventOnGetHitOrDeath,
+        /* .pfnModeChange = */ &D2Game::MonsterScheduleEventOnGetHitOrDeath,
         /* .pfnEvent = */ &D2Game::Monsters::BugLightningDeathBolts,
         /* .pfnAttackHit = */ nullptr,
         /* .pfnDamaged = */ nullptr,
@@ -1725,7 +1725,7 @@ void __fastcall AuraEnchanted(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown)
     }
     if (UnitGetClass(pUnit) == 0x2c0) {
       SKILLS::SkillsServer::SetSkill(pUnit, SKILL_Conviction, 0x14, 1);
-      SKILLS::SkillsServer::Server_SelectSkill(pUnit, 0, SKILL_Conviction, -1);
+      SKILLS::SkillsServer::SelectSkill(pUnit, 0, SKILL_Conviction, -1);
       return;
     }
 
@@ -1733,7 +1733,7 @@ void __fastcall AuraEnchanted(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown)
     nSkillLevel = min(max(nSkillLevel, 1), 0x63); // steer-ok: windef.h min/max macros
 
     SKILLS::SkillsServer::SetSkill(pUnit, gaAuraEnchantedTable[nAuraRoll].eSkill, nSkillLevel, 1);
-    SKILLS::SkillsServer::Server_SelectSkill(pUnit, 0, gaAuraEnchantedTable[nAuraRoll].eSkill, -1);
+    SKILLS::SkillsServer::SelectSkill(pUnit, 0, gaAuraEnchantedTable[nAuraRoll].eSkill, -1);
 }
 
 // Applies the ExtraStrong unique-mod stat bonuses to a monster unit. Reads champion/unique damage-percent and to-hit-percent constants from MonUMod.txt rows 0xC/0xD (normal) or 0xD/0xE (bUnknown=true), scales them by the current difficulty's ChampionDamageBonus, halves damage for Viper class (nClassId==0x76), then calls AddUnitStat for UNITSTAT_damagepercent and UNITSTAT_item_tohit_percent.
@@ -2111,7 +2111,7 @@ static void __stdcall sSetElementalDamageFromLevel(D2UnitStrc * pUnit, eD2UnitSt
 // Applies the Amplify Damage curse (skill 0x42) from pUnit onto pAttacker. Validates attack eligibility and skill table bounds, then builds a D2StateExArgStrc with duration and stat values derived from skills.txt aura columns, calls SetStateWithExpiryTime to attach the state, and iterates remaining aura stats to add them to the resulting stat list.
 // 1.14d mac: 001e9610
 void __fastcall ApplyAmplifyDamageCurse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, int32_t nSkillLevel) {
-    if (!UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pTarget)) {
+    if (!UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pTarget)) {
       return;
     }
 
@@ -2170,7 +2170,7 @@ void __fastcall CastAmplifyDamageOnHit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     int32_t nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurarangecalc, SKILL_AmplifyDamage, nAmplifySkillLvl);
     nAuraRange = (nAuraRange > 1 ? nAuraRange : 1) < 0x28 ? (nAuraRange > 1 ? nAuraRange : 1) : 0x28;
 
-    SKILLS::SkillsServer::SKILLS_ForEachUnitInRangeCallback(pGame, 3, pUnit, nAmplifySkillLvl, nAuraRange, (fnSkillUnitProc)ApplyAmplifyDamageCurse);
+    SKILLS::SkillsServer::ForEachUnitInRangeCallback(pGame, 3, pUnit, nAmplifySkillLvl, nAuraRange, (fnSkillUnitProc)ApplyAmplifyDamageCurse);
 }
 
 // 1.14d mac: 001e6e47
@@ -2182,7 +2182,7 @@ void __fastcall OnDeathScheduleDelayed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     GAME::Event::SetEvent(pGame, pUnit, 7, pGame->dwGameFrame + 4, 0, 0);
 }
 
-// Server-side handler for a monster corpse explosion (Necromancer Corpse Explosion skill or similar). Spawns a MISSILE_Monstercorpseexplode at the corpse's position, scales damage from MonStats using difficulty-dependent CEDamagePercent (Normal -25%, Nightmare -33%, Hell -87.5% reduction), then applies AoE physical damage around the origin via DAMAGE_ApplyAreaOfEffectDamage.
+// Server-side handler for a monster corpse explosion (Necromancer Corpse Explosion skill or similar). Spawns a MISSILE_Monstercorpseexplode at the corpse's position, scales damage from MonStats using difficulty-dependent CEDamagePercent (Normal -25%, Nightmare -33%, Hell -87.5% reduction), then applies AoE physical damage around the origin via DamageApplyAreaOfEffectDamage.
 // 1.14d mac: 001e6e99
 void __fastcall CorpseExplode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUnused1, int32_t nUnused2) {
     int64_t nDivResult;
@@ -2252,7 +2252,7 @@ void __fastcall CorpseExplode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t 
     memset(&sDamage, 0, sizeof(sDamage));
     sDamage.dwPhysDamage = nDamageRoll << 6;
     sDamage.dwFireDmg = nDamageRoll << 6;
-    UNIT::SUnitDmg::DAMAGE_ApplyAreaOfEffectDamage(pGame, pCorpseMissile, nPosX, nPosY, pGame->nDifficulty + 4, &sDamage, 0, 0, nullptr, 0x581);
+    UNIT::SUnitDmg::DamageApplyAreaOfEffectDamage(pGame, pCorpseMissile, nPosX, nPosY, pGame->nDifficulty + 4, &sDamage, 0, 0, nullptr, 0x581);
 }
 
 // 1.14d mac: 001e8935
@@ -2286,7 +2286,7 @@ void __fastcall CorpseExplodeFixed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint
     memset(&sDamage, 0, sizeof(sDamage));
     sDamage.dwPhysDamage = 0x6400;
     sDamage.dwFireDmg = 0x6400;
-    UNIT::SUnitDmg::DAMAGE_ApplyAreaOfEffectDamage(pGame, pMissile, nPosX, nPosY, 6, &sDamage, 0, 0, nullptr, 0x583);
+    UNIT::SUnitDmg::DamageApplyAreaOfEffectDamage(pGame, pMissile, nPosX, nPosY, 6, &sDamage, 0, 0, nullptr, 0x583);
 }
 
 // Fires a Death Nova missile ring from a Shadow Warrior/Master minion when bShouldTrigger != 0. Selects the missile skill based on the owner's ShadowWarrior skill level (clamped to SKILL_Kick..SKILL_PoisonJavelin), then overrides to SKILL_Kick if the unit's life percentage exceeds 10%. Calls SKILLS_CreateMissileRing with missile id 0x5A at the calculated velocity.
@@ -2313,7 +2313,7 @@ void __fastcall ShadowDeathNova(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_
     SKILLS::SkillsServer::SKILLS_CreateMissileRing(pGame, pUnit, pUnit, MISSILE_Nova, SKILL_Attack, nSkillLevel, D2Common::DATATBLS::MissileTbls::CalcVelocity(0x5a, 0));
 }
 
-// Server-side: emits the radial lightning-bolt nova fired by a lightning-enchanted unique monster when it is hit (row 17 column 2, run by timer event 7 that LightningEnchantedModeChange schedules on GetHit; also called directly by CastLightningUniqueBoltsIfNotGetHit). When bShouldTrigger is set and at least 10 game frames have passed since the last burst (stored in the monster's data field), sets the monster's lightning-enchant flag bit, records the current game frame, computes skill level = unit level/2 (min 1), then builds a D2SkillArgStrc at the unit's position and spawns MISSILE_Lightunique charged bolts using SKILL_InitChargedBoltPath. Offsets are taken from the gnElementalDamageScale_LightningUnique / gnEnchantmentApplyScale_Lightning tables (4 directions x 2 bolts each). If <10 frames elapsed it instead clears the enchant flag bit and returns. No return value.
+// Server-side: emits the radial lightning-bolt nova fired by a lightning-enchanted unique monster when it is hit (row 17 column 2, run by timer event 7 that LightningEnchantedModeChange schedules on GetHit; also called directly by CastLightningUniqueBoltsIfNotGetHit). When bShouldTrigger is set and at least 10 game frames have passed since the last burst (stored in the monster's data field), sets the monster's lightning-enchant flag bit, records the current game frame, computes skill level = unit level/2 (min 1), then builds a D2SkillArgStrc at the unit's position and spawns MISSILE_Lightunique charged bolts using InitChargedBoltPath. Offsets are taken from the gnElementalDamageScale_LightningUnique / gnEnchantmentApplyScale_Lightning tables (4 directions x 2 bolts each). If <10 frames elapsed it instead clears the enchant flag bit and returns. No return value.
 // 1.14d mac: 001e777a
 void __fastcall CastLightningUniqueBolts(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
     // Static local variables (originally global data)
@@ -2391,7 +2391,7 @@ void __fastcall CastLightningUniqueBolts(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       eUnitType = UnitGetType(pUnit);
       sSkillArg.nSkillLevel = nSkillLevel;
       sSkillArg.nMissileTxtNo = MISSILE_Lightunique;
-      sSkillArg.fpFunction = SKILLS::SkillSor::SKILL_InitChargedBoltPath;
+      sSkillArg.fpFunction = SKILLS::SkillSor::InitChargedBoltPath;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         bShouldTrigger = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -2574,7 +2574,7 @@ void __fastcall ScaleMissileDamageByOwner(::SGAMEDATA * pGame, D2UnitStrc * pUni
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdamage, nMaxDmg, 0);
 }
 
-// Spawns the Burning Dead Archer / Afflicted bug-lightning death-bolt salvo on unit death. Fires 4 directional pairs (8 total) of MISSILE_Buglightning using offsets from gaMissileOffsets_BugLightningX/Y, with SKILL_InitChargedBoltPath as the init callback. Level is taken from UNITSTAT_level; dwUnused1/dwUnused2 are ignored (death-event signature padding).
+// Spawns the Burning Dead Archer / Afflicted bug-lightning death-bolt salvo on unit death. Fires 4 directional pairs (8 total) of MISSILE_Buglightning using offsets from gaMissileOffsets_BugLightningX/Y, with InitChargedBoltPath as the init callback. Level is taken from UNITSTAT_level; dwUnused1/dwUnused2 are ignored (death-event signature padding).
 // 1.14d mac: 001e7c96
 void __fastcall BugLightningDeathBolts(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
     // Static local variables (originally global data)
@@ -2613,7 +2613,7 @@ void __fastcall BugLightningDeathBolts(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     sSkillArg.nY = nYValue;
     sSkillArg.nSkillLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     sSkillArg.nMissileTxtNo = MISSILE_Buglightning;
-    sSkillArg.fpFunction = SKILLS::SkillSor::SKILL_InitChargedBoltPath;
+    sSkillArg.fpFunction = SKILLS::SkillSor::InitChargedBoltPath;
     int nDirLoopIdx = 0;
     do {
       int nMissileSpawnIdx;
@@ -2719,7 +2719,7 @@ void __fastcall StealPotionFromBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
           return;
         }
 
-        D2UnitStrc* pClonedItem = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pBeltItem, pTargetPlayer, 1);
+        D2UnitStrc* pClonedItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pBeltItem, pTargetPlayer, 1);
         POINT ptOwnerPos;
         D2Common::Units::GetCoords(pTargetPlayer, &ptOwnerPos);
         POINT ptDropPos;
@@ -2732,8 +2732,8 @@ void __fastcall StealPotionFromBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
         D2Common::ITEMS::Items::EditItemDataItemFlag(pClonedItem, ITEMFLAG_NEW, 1);
         ITEMS::Items::Drop::DropItem(pGame, pTargetPlayer, pClonedItem, pDropRoom, ptDropPos.x, ptDropPos.y);
         int nBeltColumn = D2Common::Units::GetXPosFromDynamicPathUnit(pBeltItem);
-        ITEMS::ItemMode::ITEMMODE_ConsumeItemAndRemove(pGame, pTargetPlayer, pBeltItem);
-        ITEMS::ItemMode::ITEMMODE_SortBeltColumn(pGame, pTargetPlayer, nBeltColumn);
+        ITEMS::ItemMode::ConsumeItemAndRemove(pGame, pTargetPlayer, pBeltItem);
+        ITEMS::ItemMode::SortBeltColumn(pGame, pTargetPlayer, nBeltColumn);
         return;
       }
     }
@@ -2791,7 +2791,7 @@ void __fastcall DispatchSpecialDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
     }
 }
 
-// Death handler for the Andariel Queen Bee / Spider Queen: spawns MISSILE_Queenpoisoncloud in four cardinal directions (±X, ±Y) from the unit's position. Each direction fires 2 missiles via CreatingMissile with SKILL_InitChargedBoltPath as the path function and the unit's level as the toHit value. Called as a fastcall death callback with pGame and pUnit.
+// Death handler for the Andariel Queen Bee / Spider Queen: spawns MISSILE_Queenpoisoncloud in four cardinal directions (±X, ±Y) from the unit's position. Each direction fires 2 missiles via CreatingMissile with InitChargedBoltPath as the path function and the unit's level as the toHit value. Called as a fastcall death callback with pGame and pUnit.
 // 1.14d mac: 001e7fed
 void __fastcall QueenPoisonCloudDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
     D2SkillArgStrc sSkillArg;
@@ -2802,7 +2802,7 @@ void __fastcall QueenPoisonCloudDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, u
     sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     sSkillArg.nSkillLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     sSkillArg.nMissileTxtNo = MISSILE_Queenpoisoncloud;
-    sSkillArg.fpFunction = SKILLS::SkillSor::SKILL_InitChargedBoltPath;
+    sSkillArg.fpFunction = SKILLS::SkillSor::InitChargedBoltPath;
     int anDirX[4] = {0, 1, 0, -1};
     int anDirY[4] = {-1, 0, 1, 0};
     for (int nDir = 0; nDir < (int)(sizeof(anDirX) / sizeof(anDirX[0])); nDir++) {
@@ -2930,7 +2930,7 @@ void __fastcall OnDeathTryScheduleRevive(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassIdTmp;
     }
 
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_MONUMOD, 0);
+    GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_MONUMOD, 0);
     uint32_t sSeedNext = D2_SeedRoll(&pUnit->sSeed);
     if ((int)(sSeedNext % 100) >= (int)pMonStatsTxt->aip[7][pGame->nDifficulty]) {
       return;
@@ -2946,7 +2946,7 @@ void __fastcall SelfResurrect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t 
     bool bIsDead;
     int nClassId;
     D2MonStatsTxt* pMonStatsTxt = !pUnit || (nClassId = UnitGetClass(pUnit) , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? 0 : D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+    GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     _bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
     if (!_bIsDead) {
       return;
@@ -2991,7 +2991,7 @@ void __fastcall SelfResurrect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t 
     nClassId = Ai::AiGeneral::GetAiArgument(pUnit, 1);
     nClassId += 1;
     Ai::AiGeneral::SetAiArgument(pUnit, 1, nClassId);
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+    GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + 0x33, 0, 0);
 }
 
@@ -3088,7 +3088,7 @@ void __fastcall UmodSetLevelAndAttackRating(::SGAMEDATA * pGame, D2UnitStrc * pU
     }
 }
 
-// Server-side monster skill handler that deals physical AoE damage centered on the casting monster. Reads El1MinD/El1MaxD from MonStatsTxt for the damage range, rolls a random value using the unit's RNG seed, scales by unit level and a difficulty-dependent multiplier from MonStatsTxt, then calls DAMAGE_ApplyAreaOfEffectDamage with zero magic damage flags. dwUnused1/dwUnused2 are not consumed.
+// Server-side monster skill handler that deals physical AoE damage centered on the casting monster. Reads El1MinD/El1MaxD from MonStatsTxt for the damage range, rolls a random value using the unit's RNG seed, scales by unit level and a difficulty-dependent multiplier from MonStatsTxt, then calls DamageApplyAreaOfEffectDamage with zero magic damage flags. dwUnused1/dwUnused2 are not consumed.
 // 1.14d mac: 001e8a64
 void __fastcall AoEPhysicalDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
     int32_t nPosY;
@@ -3127,7 +3127,7 @@ void __fastcall AoEPhysicalDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint3
       nPosY = 0;
     }
 
-    UNIT::SUnitDmg::DAMAGE_ApplyAreaOfEffectDamage(pGame, pUnit, nClassId, nPosY, nRadius, &sDamage, 0, 0, nullptr, 0);
+    UNIT::SUnitDmg::DamageApplyAreaOfEffectDamage(pGame, pUnit, nClassId, nPosY, nRadius, &sDamage, 0, 0, nullptr, 0);
 }
 
 // 1.14d mac: 001e8bfd
@@ -3199,7 +3199,7 @@ void __fastcall SuicideExplosion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32
       return;
     }
 
-    UNIT::SUnitDmg::DAMAGE_ApplyAreaOfEffectDamage(pGame, pMissile, nX, nY, (int)pMonStatsTxt->aip[3][pGame->nDifficulty], &sDamage, 0, 0, nullptr, 0x581);
+    UNIT::SUnitDmg::DamageApplyAreaOfEffectDamage(pGame, pMissile, nX, nY, (int)pMonStatsTxt->aip[3][pGame->nDifficulty], &sDamage, 0, 0, nullptr, 0x581);
 }
 
 // MonUMod handler, only reached through g_MonsterUModHandlerTable row 40. On death (or no unit) spawns monster 0x227 and sets STATE_corpse_nodraw.
@@ -3733,7 +3733,7 @@ void __fastcall AwardKillExperience(D2UnitStrc * pUnit, D2UnitStrc * pVictim, ::
       return;
     }
 
-    UNIT::SUnitDmg::SERVER_KillExperience(pGame, pUnit, pVictim);
+    UNIT::SUnitDmg::KillExperience(pGame, pUnit, pVictim);
 }
 
 int32_t __fastcall CalcCorpseBombDamage(::SGAMEDATA * pGame, int32_t nPlayerCount) {
@@ -3777,7 +3777,7 @@ void __fastcall RecalculateCombatStats(D2UnitStrc * pUnit, int32_t eMode) {
 
     int anPetDamage[3];
     memset(anPetDamage, 0, sizeof(anPetDamage));
-    vc8_thiscall(SKILLS::SkillsServer::SKILLS_CalcPetSkillDamage)(pUnit, anPetDamage);
+    vc8_thiscall(SKILLS::SkillsServer::CalcPetSkillDamage)(pUnit, anPetDamage);
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 1);
     if (!pStatList) {
       return;
@@ -3925,7 +3925,7 @@ void __fastcall RecalculateCombatStats(D2UnitStrc * pUnit, int32_t eMode) {
 }
 
 void __fastcall CalcHitCheck(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nToHitBonusExtra, uint32_t dwUnused) {
-    UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pUnit2, nToHitBonusExtra, 0);
+    UNIT::SUnitDmg::DamageCalcHitCheck(pGame, pUnit, pUnit2, nToHitBonusExtra, 0);
 }
 
 // 1.14d mac: 001da506
@@ -3937,9 +3937,9 @@ void __fastcall AttackTarget(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
     }
 
     memset(&sDamage, 0, sizeof(sDamage));
-    uint32_t nHitCheckFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, 0, 0);
+    uint32_t nHitCheckFlags = UNIT::SUnitDmg::DamageCalcHitCheck(pGame, pUnit, pTarget, 0, 0);
     sDamage.wResultFlags = (uint16_t)nHitCheckFlags;
-    UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, 0x80);
+    UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGame, pUnit, pTarget, &sDamage, 0x80);
 }
 
 // 1.14d mac: 001da58e

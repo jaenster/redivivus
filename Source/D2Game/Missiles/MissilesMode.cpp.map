@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Missiles/MissilesMode.cpp",
   "functions": [
     {
-      "name": "MISSILE_RollAttackHit",
+      "name": "RollAttackHit",
       "address": "005a88e0",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILE_RollAttackHit",
+        "RollAttackHit",
         "StatsGetCurrentStat",
-        "DAMAGE_RollAttackHit"
+        "DamageRollAttackHit"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "name": "MISSILE_RollElementalDamage",
+      "name": "sRollElementalDamage",
       "address": "005a8910",
       "lines": [
         {
@@ -50,7 +50,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILE_RollElementalDamage",
+        "sRollElementalDamage",
         "StatsGetCurrentStat",
         "D2ApplyPercent",
         "RandomRandomNumberSelector"
@@ -82,7 +82,7 @@
       ]
     },
     {
-      "name": "MISSILE_SetDamage",
+      "name": "SetDamage",
       "address": "005a89a0",
       "lines": [
         {
@@ -92,15 +92,15 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILE_SetDamage",
+        "SetDamage",
         "memset",
         "StatsGetCurrentStat",
         "RandomRandomNumberSelector",
-        "MISSILE_RollElementalDamage",
+        "sRollElementalDamage",
         "IsDemon",
         "IsMonsterUndead",
         "GetItemStatBonusValues",
-        "DAMAGE_CheckMonsterTypeVsMonsterType"
+        "DamageCheckMonsterTypeVsMonsterType"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -136,7 +136,7 @@
       ]
     },
     {
-      "name": "MISSILES_CalculateElementalDamage",
+      "name": "CalcElementalDamage",
       "address": "005a8c70",
       "lines": [
         {
@@ -146,9 +146,9 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILES_CalculateElementalDamage",
+        "CalcElementalDamage",
         "GetElemTypeFromMissileId",
-        "MISSILE_RollElementalDamage",
+        "sRollElementalDamage",
         "StatsGetCurrentStat",
         "IsDemon",
         "IsMonsterUndead"
@@ -182,7 +182,7 @@
       ]
     },
     {
-      "name": "MISSILES_SetDamageByElementType",
+      "name": "SetDamageByElementType",
       "address": "005a8f20",
       "lines": [
         {
@@ -192,7 +192,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILES_SetDamageByElementType",
+        "SetDamageByElementType",
         "GetElemTypeFromMissileId"
       ],
       "usedTypes": [
@@ -226,7 +226,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SetElementalDamageField",
+      "name": "SetElementalDamageField",
       "address": "005a8fb0",
       "lines": [
         {
@@ -236,7 +236,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SetElementalDamageField",
+        "SetElementalDamageField",
         "GetElemTypeFromMissileId"
       ],
       "usedTypes": [
@@ -270,7 +270,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_GetElementalDamageField",
+      "name": "GetElementalDamageField",
       "address": "005a90e0",
       "lines": [
         {
@@ -280,7 +280,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_GetElementalDamageField",
+        "GetElementalDamageField",
         "GetElemTypeFromMissileId"
       ],
       "usedTypes": [
@@ -314,7 +314,7 @@
       ]
     },
     {
-      "name": "MISSILES_ClearDamageStruct",
+      "name": "ClearDamageStruct",
       "address": "005a91c0",
       "lines": [
         {
@@ -324,7 +324,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILES_ClearDamageStruct",
+        "ClearDamageStruct",
         "GetElemTypeFromMissileId"
       ],
       "usedTypes": [
@@ -350,7 +350,7 @@
       ]
     },
     {
-      "name": "MISSILES_AddElementalDamageBonus",
+      "name": "AddElementalDamageBonus",
       "address": "005a9270",
       "lines": [
         {
@@ -360,7 +360,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILES_AddElementalDamageBonus",
+        "AddElementalDamageBonus",
         "GetElemTypeFromMissileId"
       ],
       "usedTypes": [
@@ -395,7 +395,7 @@
       ]
     },
     {
-      "name": "MISSILES_SpawnRadialPattern",
+      "name": "SpawnRadialPattern",
       "address": "005a9370",
       "lines": [
         {
@@ -405,7 +405,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILES_SpawnRadialPattern",
+        "SpawnRadialPattern",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -461,7 +461,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_CheckCollisionAtOffset",
+      "name": "sCheckCollisionAtOffset",
       "address": "005a94c0",
       "lines": [
         {
@@ -471,7 +471,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_CheckCollisionAtOffset",
+        "sCheckCollisionAtOffset",
         "TestCollision"
       ],
       "usedTypes": [
@@ -508,7 +508,7 @@
       ]
     },
     {
-      "name": "MISSILES_SpawnAreaPattern",
+      "name": "SpawnAreaPattern",
       "address": "005a9530",
       "lines": [
         {
@@ -519,7 +519,7 @@
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
         "TestCollision",
-        "MISSILES_SpawnAreaPattern",
+        "SpawnAreaPattern",
         "UnitGetRoom",
         "memset",
         "GetOwnerUnit",
@@ -567,7 +567,7 @@
       ]
     },
     {
-      "name": "MISSILES_SpawnSubMissileAlongPath",
+      "name": "SpawnSubMissileAlongPath",
       "address": "005a9720",
       "lines": [
         {
@@ -577,7 +577,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILES_SpawnSubMissileAlongPath",
+        "SpawnSubMissileAlongPath",
         "Get8FlagsFromDynamicPath",
         "memset",
         "GetOwnerUnit",
@@ -621,7 +621,7 @@
       ]
     },
     {
-      "name": "MISSILES_SpawnPeriodicRandom",
+      "name": "sSpawnPeriodicRandom",
       "address": "005a9820",
       "lines": [
         {
@@ -631,7 +631,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILES_SpawnPeriodicRandom",
+        "sSpawnPeriodicRandom",
         "GetRemainingFrames",
         "GetOwnerUnit",
         "UnitGetRoom",
@@ -701,7 +701,7 @@
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
-        "SERVER_SpawnPortal",
+        "SpawnPortal",
         "ToggleHasPortalFlagRoom"
       ],
       "usedTypes": [
@@ -730,7 +730,7 @@
       ]
     },
     {
-      "name": "MISSILES_UpdatePathToOwner",
+      "name": "sUpdatePathToOwner",
       "address": "005a99e0",
       "lines": [
         {
@@ -740,7 +740,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILES_UpdatePathToOwner",
+        "sUpdatePathToOwner",
         "GetOwnerUnit",
         "GetYPos",
         "GetXPos",
@@ -769,7 +769,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_AreaElementalDamageExplosion",
+      "name": "SrvHitFuncAreaElementalDamageExplosion",
       "address": "005a9a70",
       "lines": [
         {
@@ -779,7 +779,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_AreaElementalDamageExplosion",
+        "SrvHitFuncAreaElementalDamageExplosion",
         "GetOwnerUnit",
         "GetSkillId",
         "GetLevel",
@@ -787,8 +787,8 @@
         "GetXPos",
         "GetYPos",
         "memset",
-        "MISSILES_CalculateElementalDamage",
-        "SKILLS_ApplyAreaDamage"
+        "CalcElementalDamage",
+        "ApplyAreaDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -816,7 +816,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_AreaPhysicalDamageExplosion",
+      "name": "SrvHitFuncAreaPhysicalDamageExplosion",
       "address": "005a9bf0",
       "lines": [
         {
@@ -826,8 +826,8 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILE_SetDamage",
-        "Missiles_SrvHitFunc_AreaPhysicalDamageExplosion",
+        "SetDamage",
+        "SrvHitFuncAreaPhysicalDamageExplosion",
         "GetOwnerUnit",
         "GetSkillId",
         "GetLevel",
@@ -835,7 +835,7 @@
         "GetXPos",
         "GetYPos",
         "memset",
-        "SKILLS_ApplyAreaDamage"
+        "ApplyAreaDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -863,7 +863,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnRadialSubMissiles",
+      "name": "SrvHitFuncSpawnRadialSubMissiles",
       "address": "005a9d80",
       "lines": [
         {
@@ -873,11 +873,11 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnRadialSubMissiles",
+        "SrvHitFuncSpawnRadialSubMissiles",
         "GetLevel",
         "GetSkillId",
         "GetOwnerUnit",
-        "MISSILES_SpawnRadialPattern"
+        "SpawnRadialPattern"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -904,7 +904,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_AreaSplashDamage",
+      "name": "SrvHitFuncAreaSplashDamage",
       "address": "005a9e10",
       "lines": [
         {
@@ -914,7 +914,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_AreaSplashDamage",
+        "SrvHitFuncAreaSplashDamage",
         "GetOwnerUnit",
         "GetSkillId",
         "GetLevel",
@@ -922,8 +922,8 @@
         "GetXPos",
         "GetYPos",
         "memset",
-        "MISSILE_SetDamage",
-        "SKILLS_ApplyAreaDamage"
+        "SetDamage",
+        "ApplyAreaDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -951,7 +951,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_WallHitDelegateToAreaDamage",
+      "name": "SrvHitFuncWallHitDelegateToAreaDamage",
       "address": "005a9f90",
       "lines": [
         {
@@ -961,8 +961,8 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_WallHitDelegateToAreaDamage",
-        "Missiles_SrvHitFunc_AreaSplashDamage"
+        "SrvHitFuncWallHitDelegateToAreaDamage",
+        "SrvHitFuncAreaSplashDamage"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -985,7 +985,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_HealTarget",
+      "name": "SrvHitFuncHealTarget",
       "address": "005a9fb0",
       "lines": [
         {
@@ -995,16 +995,16 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_HealTarget",
+        "SrvHitFuncHealTarget",
         "GetSkillId",
         "GetLevel",
         "GetOwnerUnit",
-        "UNITS_CheckSkillTargetAlignment",
-        "UNITS_CanUseSkillOnTarget",
+        "CheckSkillTargetAlignment",
+        "CanUseSkillOnTarget",
         "SkillsGetLine",
         "D2GetSkillCalc",
         "RandomRandomNumberSelector",
-        "MISSILE_RollElementalDamage",
+        "sRollElementalDamage",
         "StatsGetCurrentStat",
         "GetMaxLifeFromUnit",
         "SetUnitStat",
@@ -1038,7 +1038,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_BlockSelfHitByState",
+      "name": "SrvHitFuncBlockSelfHitByState",
       "address": "005aa180",
       "lines": [
         {
@@ -1048,7 +1048,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_BlockSelfHitByState",
+        "SrvHitFuncBlockSelfHitByState",
         "GetOwnerUnit",
         "StatsGetState"
       ],
@@ -1073,7 +1073,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnMonsterAtHit",
+      "name": "SrvHitFuncSpawnMonsterAtHit",
       "address": "005aa1c0",
       "lines": [
         {
@@ -1083,7 +1083,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnMonsterAtHit",
+        "SrvHitFuncSpawnMonsterAtHit",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "UnitGetRoom",
@@ -1113,7 +1113,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_AreaDamageWithSpawnPattern",
+      "name": "SrvHitFuncAreaDamageWithSpawnPattern",
       "address": "005aa250",
       "lines": [
         {
@@ -1123,19 +1123,19 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_AreaDamageWithSpawnPattern",
+        "SrvHitFuncAreaDamageWithSpawnPattern",
         "GetSkillId",
         "GetLevel",
         "GetOwnerUnit",
         "SetUnitStat",
         "D2GetSkillCalc",
         "EvalMissileCalc",
-        "MISSILES_SpawnAreaPattern",
+        "SpawnAreaPattern",
         "memset",
-        "MISSILES_CalculateElementalDamage",
+        "CalcElementalDamage",
         "GetYPos",
         "GetXPos",
-        "SKILLS_ApplyAreaDamage"
+        "ApplyAreaDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1165,7 +1165,7 @@
       ]
     },
     {
-      "name": "MISSILE_SetupTargetAndRange",
+      "name": "sInitTargetAndRange",
       "address": "005aa460",
       "lines": [
         {
@@ -1176,7 +1176,7 @@
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
         "GetDistanceToXY",
-        "MISSILE_SetupTargetAndRange",
+        "sInitTargetAndRange",
         "CheckForModeZeroDeath",
         "GetLevel",
         "SetTotalFrames",
@@ -1210,7 +1210,7 @@
       ]
     },
     {
-      "name": "MISSILES_ApplyAreaHitEffect",
+      "name": "sApplyAreaHitEffect",
       "address": "005aa5b0",
       "lines": [
         {
@@ -1220,13 +1220,13 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILES_ApplyAreaHitEffect",
+        "sApplyAreaHitEffect",
         "GetTargetX",
         "GetOwnerUnit",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "SKILLS_FindNextUnitInAreaByGUID",
-        "MISSILE_SetupTargetAndRange"
+        "FindNextUnitInAreaByGUID",
+        "sInitTargetAndRange"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1247,7 +1247,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_PierceOrExplodeOnWall",
+      "name": "SrvHitFuncPierceOrExplodeOnWall",
       "address": "005aa650",
       "lines": [
         {
@@ -1257,13 +1257,13 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_PierceOrExplodeOnWall",
+        "SrvHitFuncPierceOrExplodeOnWall",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "GetTargetX",
         "CheckAndGetCollisionFlag",
         "GetCurrentFrame",
-        "MISSILES_ApplyAreaHitEffect",
+        "sApplyAreaHitEffect",
         "GetTargetEx"
       ],
       "usedTypes": [
@@ -1291,7 +1291,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_ChainPierceWithBounce",
+      "name": "SrvHitFuncChainPierceWithBounce",
       "address": "005aa730",
       "lines": [
         {
@@ -1301,8 +1301,8 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "SKILLS_FindNextUnitInAreaByGUID",
-        "Missiles_SrvHitFunc_ChainPierceWithBounce",
+        "FindNextUnitInAreaByGUID",
+        "SrvHitFuncChainPierceWithBounce",
         "GetOwnerUnit",
         "GetTargetX",
         "GetXPosFromDynamicPathUnit",
@@ -1341,7 +1341,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_AreaDamageWithDurationMod",
+      "name": "SrvHitFuncAreaDamageWithDurationMod",
       "address": "005aa8b0",
       "lines": [
         {
@@ -1351,7 +1351,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_AreaDamageWithDurationMod",
+        "SrvHitFuncAreaDamageWithDurationMod",
         "GetSkillId",
         "GetLevel",
         "GetOwnerUnit",
@@ -1359,9 +1359,9 @@
         "GetXPos",
         "GetYPos",
         "memset",
-        "MISSILES_CalculateElementalDamage",
-        "MISSILES_SetDamageByElementType",
-        "SKILLS_ApplyAreaDamage"
+        "CalcElementalDamage",
+        "SetDamageByElementType",
+        "ApplyAreaDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1390,7 +1390,7 @@
       ]
     },
     {
-      "name": "MISSILES_SpawnRadialPattern18",
+      "name": "sSpawnRadialPattern18",
       "address": "005aaa90",
       "lines": [
         {
@@ -1400,7 +1400,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILES_SpawnRadialPattern18",
+        "sSpawnRadialPattern18",
         "GetXPos",
         "GetYPos",
         "GetOwnerUnit",
@@ -1443,7 +1443,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_AreaDamageAndRadialBurst",
+      "name": "SrvHitFuncAreaDamageAndRadialBurst",
       "address": "005aabb0",
       "lines": [
         {
@@ -1453,7 +1453,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_AreaDamageAndRadialBurst",
+        "SrvHitFuncAreaDamageAndRadialBurst",
         "GetSkillId",
         "GetLevel",
         "GetOwnerUnit",
@@ -1461,10 +1461,10 @@
         "GetYPosFromDynamicPathUnit",
         "D2GetSkillCalc",
         "memset",
-        "MISSILE_SetDamage",
-        "SKILLS_ApplyAreaDamage",
+        "SetDamage",
+        "ApplyAreaDamage",
         "MissileGetBoltSpeed",
-        "MISSILES_SpawnRadialPattern18"
+        "sSpawnRadialPattern18"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1492,7 +1492,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnStationarySubMissile",
+      "name": "SrvHitFuncSpawnStationarySubMissile",
       "address": "005aad40",
       "lines": [
         {
@@ -1502,7 +1502,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnStationarySubMissile",
+        "SrvHitFuncSpawnStationarySubMissile",
         "GetOwnerUnit",
         "memset",
         "GetXPosFromDynamicPathUnit",
@@ -1534,7 +1534,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_ApplyAuraStateToTarget",
+      "name": "SrvHitFuncApplyAuraStateToTarget",
       "address": "005aae10",
       "lines": [
         {
@@ -1544,7 +1544,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_ApplyAuraStateToTarget",
+        "SrvHitFuncApplyAuraStateToTarget",
         "GetSkillId",
         "GetLevel",
         "GetOwnerUnit",
@@ -1584,7 +1584,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_ApplyTerrorToMonster",
+      "name": "SrvHitFuncApplyTerrorToMonster",
       "address": "005aafb0",
       "lines": [
         {
@@ -1594,7 +1594,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_ApplyTerrorToMonster",
+        "SrvHitFuncApplyTerrorToMonster",
         "GetSkillId",
         "GetLevel",
         "GetOwnerUnit",
@@ -1630,7 +1630,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_ApplyWarCryBuff",
+      "name": "SrvHitFuncApplyWarCryBuff",
       "address": "005ab0b0",
       "lines": [
         {
@@ -1640,12 +1640,12 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_ApplyWarCryBuff",
+        "SrvHitFuncApplyWarCryBuff",
         "GetOwnerUnit",
-        "SKILL_CanUnitTargetAlly",
+        "SkillCanUnitTargetAlly",
         "GetLevel",
         "GetSkillId",
-        "SKILLBAR_ApplyWarCryBuff"
+        "ApplyWarCryBuff"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1670,7 +1670,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_ApplyTimedAuraState",
+      "name": "SrvHitFuncApplyTimedAuraState",
       "address": "005ab110",
       "lines": [
         {
@@ -1680,7 +1680,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_ApplyTimedAuraState",
+        "SrvHitFuncApplyTimedAuraState",
         "GetSkillId",
         "GetLevel",
         "GetOwnerUnit",
@@ -1721,7 +1721,7 @@
       ]
     },
     {
-      "name": "MISSMODE_CreateSubMissileAtFrame",
+      "name": "MissModeCreateSubMissileAtFrame",
       "address": "005ab2a0",
       "lines": [
         {
@@ -1731,7 +1731,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_CreateSubMissileAtFrame",
+        "MissModeCreateSubMissileAtFrame",
         "memset",
         "GetXPos",
         "GetYPos",
@@ -1758,7 +1758,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnSubMissileAtFrameInArea",
+      "name": "SrvHitFuncSpawnSubMissileAtFrameInArea",
       "address": "005ab370",
       "lines": [
         {
@@ -1768,14 +1768,14 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnSubMissileAtFrameInArea",
+        "SrvHitFuncSpawnSubMissileAtFrameInArea",
         "GetSkillId",
         "GetLevel",
         "GetOwnerUnit",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "D2GetSkillCalc",
-        "SKILLS_ApplyAreaEffect"
+        "ApplyAreaEffect"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -1804,7 +1804,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_ApplyTimedAuraStateFiltered",
+      "name": "SrvHitFuncApplyTimedAuraStateFiltered",
       "address": "005ab500",
       "lines": [
         {
@@ -1814,11 +1814,11 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_ApplyTimedAuraStateFiltered",
+        "SrvHitFuncApplyTimedAuraStateFiltered",
         "GetOwnerUnit",
         "GetSkillId",
         "GetLevel",
-        "SKILLS_CheckTargetFlags",
+        "CheckTargetFlags",
         "D2GetSkillCalc",
         "SetStateWithExpiryTime",
         "D2SetAurastatsFromSkills"
@@ -1850,7 +1850,7 @@
       ]
     },
     {
-      "name": "MISSMODE_CreateSubMissileInvertFrame",
+      "name": "MissModeCreateSubMissileInvertFrame",
       "address": "005ab630",
       "lines": [
         {
@@ -1860,7 +1860,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_CreateSubMissileInvertFrame",
+        "MissModeCreateSubMissileInvertFrame",
         "memset",
         "GetXPos",
         "GetYPos",
@@ -1887,7 +1887,7 @@
       ]
     },
     {
-      "name": "MISSMODE_CreateDirectionalMissiles",
+      "name": "MissModeCreateDirectionalMissiles",
       "address": "005ab700",
       "lines": [
         {
@@ -1897,7 +1897,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_CreateDirectionalMissiles",
+        "MissModeCreateDirectionalMissiles",
         "memset",
         "GetXPos",
         "GetYPos",
@@ -1946,7 +1946,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnDirectionalSubMissiles",
+      "name": "SrvHitFuncSpawnDirectionalSubMissiles",
       "address": "005ab820",
       "lines": [
         {
@@ -1956,11 +1956,11 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnDirectionalSubMissiles",
+        "SrvHitFuncSpawnDirectionalSubMissiles",
         "GetOwnerUnit",
         "GetLevel",
         "GetSkillId",
-        "MISSMODE_CreateDirectionalMissiles"
+        "MissModeCreateDirectionalMissiles"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -1986,7 +1986,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnStationarySubMissileAtPos",
+      "name": "SrvHitFuncSpawnStationarySubMissileAtPos",
       "address": "005ab8d0",
       "lines": [
         {
@@ -1996,7 +1996,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnStationarySubMissileAtPos",
+        "SrvHitFuncSpawnStationarySubMissileAtPos",
         "GetOwnerUnit",
         "GetSkillId",
         "GetLevel",
@@ -2030,7 +2030,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_NoOp",
+      "name": "SrvHitFuncNoOp",
       "address": "005aba00",
       "lines": [
         {
@@ -2040,7 +2040,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_NoOp"
+        "SrvHitFuncNoOp"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2063,7 +2063,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_ApplyTerrorNearMinion",
+      "name": "SrvHitFuncApplyTerrorNearMinion",
       "address": "005aba10",
       "lines": [
         {
@@ -2073,7 +2073,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_ApplyTerrorNearMinion",
+        "SrvHitFuncApplyTerrorNearMinion",
         "GetSkillId",
         "GetLevel",
         "GetOwnerUnit",
@@ -2111,7 +2111,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnSpreadSubMissilesOnFirstFrame",
+      "name": "SrvHitFuncSpawnSpreadSubMissilesOnFirstFrame",
       "address": "005abb00",
       "lines": [
         {
@@ -2121,7 +2121,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnSpreadSubMissilesOnFirstFrame",
+        "SrvHitFuncSpawnSpreadSubMissilesOnFirstFrame",
         "GetCurrentFrame",
         "GetOwnerUnit",
         "memset",
@@ -2155,7 +2155,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnSpreadSubMissiles",
+      "name": "SrvHitFuncSpawnSpreadSubMissiles",
       "address": "005abc40",
       "lines": [
         {
@@ -2165,7 +2165,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnSpreadSubMissiles",
+        "SrvHitFuncSpawnSpreadSubMissiles",
         "GetOwnerUnit",
         "memset",
         "GetSkillId",
@@ -2197,7 +2197,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_LeechHpToOwner",
+      "name": "SrvHitFuncLeechHpToOwner",
       "address": "005abd70",
       "lines": [
         {
@@ -2207,10 +2207,10 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_LeechHpToOwner",
+        "SrvHitFuncLeechHpToOwner",
         "GetOwnerUnit",
         "memset",
-        "MISSILES_CalculateElementalDamage",
+        "CalcElementalDamage",
         "GetMaxLifeFromUnit",
         "StatsGetCurrentStat",
         "SetUnitStat"
@@ -2239,7 +2239,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnPortalOnWallHit",
+      "name": "SrvHitFuncSpawnPortalOnWallHit",
       "address": "005abe50",
       "lines": [
         {
@@ -2249,7 +2249,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnPortalOnWallHit",
+        "SrvHitFuncSpawnPortalOnWallHit",
         "GetTargetX",
         "SpawnPortal"
       ],
@@ -2276,7 +2276,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SetRoomPortalFlag",
+      "name": "SrvHitFuncSetRoomPortalFlag",
       "address": "005abeb0",
       "lines": [
         {
@@ -2286,7 +2286,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SetRoomPortalFlag",
+        "SrvHitFuncSetRoomPortalFlag",
         "UnitGetRoom",
         "ToggleHasPortalFlagRoom"
       ],
@@ -2312,7 +2312,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_ActivateObjectOnWallHit",
+      "name": "SrvHitFuncActivateObjectOnWallHit",
       "address": "005abee0",
       "lines": [
         {
@@ -2322,7 +2322,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_ActivateObjectOnWallHit",
+        "SrvHitFuncActivateObjectOnWallHit",
         "GetTargetX",
         "FindUnitFromTable",
         "UnitGetRoom",
@@ -2355,7 +2355,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnSubMissileAtWallHit",
+      "name": "SrvHitFuncSpawnSubMissileAtWallHit",
       "address": "005abf70",
       "lines": [
         {
@@ -2365,13 +2365,13 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnSubMissileAtWallHit",
+        "SrvHitFuncSpawnSubMissileAtWallHit",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "GetLevel",
         "GetSkillId",
         "GetOwnerUnit",
-        "SKILLS_CreateMissileAtTarget",
+        "CreateMissileAtTarget",
         "GetTargetX",
         "SetTargetX"
       ],
@@ -2401,7 +2401,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_AlwaysPierce",
+      "name": "SrvHitFuncAlwaysPierce",
       "address": "005ac020",
       "lines": [
         {
@@ -2411,7 +2411,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_AlwaysPierce"
+        "SrvHitFuncAlwaysPierce"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2435,7 +2435,7 @@
       ]
     },
     {
-      "name": "MISSILES_SetPathFromTotalFramesCallback",
+      "name": "SetPathFromTotalFramesCallback",
       "address": "005ac040",
       "lines": [
         {
@@ -2445,7 +2445,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILES_SetPathFromTotalFramesCallback",
+        "SetPathFromTotalFramesCallback",
         "GetTotalFrames",
         "GetXSP1",
         "InitSeedParam666",
@@ -2472,7 +2472,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnMissileStarPattern",
+      "name": "SrvHitFuncSpawnMissileStarPattern",
       "address": "005ac0a0",
       "lines": [
         {
@@ -2482,7 +2482,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnMissileStarPattern",
+        "SrvHitFuncSpawnMissileStarPattern",
         "GetOwnerUnit",
         "memset",
         "GetXPosFromDynamicPathUnit",
@@ -2491,7 +2491,7 @@
         "GetLevel",
         "SkillsGetLine",
         "D2GetSkillCalc",
-        "SKILLS_CreateMissileStar"
+        "CreateMissileStar"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2519,7 +2519,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnRandomMonsterAtHit",
+      "name": "SrvHitFuncSpawnRandomMonsterAtHit",
       "address": "005ac1d0",
       "lines": [
         {
@@ -2529,7 +2529,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnRandomMonsterAtHit",
+        "SrvHitFuncSpawnRandomMonsterAtHit",
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
@@ -2559,7 +2559,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_CastScatterMissiles",
+      "name": "SrvHitFuncCastScatterMissiles",
       "address": "005ac250",
       "lines": [
         {
@@ -2569,13 +2569,13 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_CastScatterMissiles",
+        "SrvHitFuncCastScatterMissiles",
         "GetOwnerUnit",
         "GetLevel",
         "GetSkillId",
         "SkillsGetLine",
         "D2GetSkillCalc",
-        "SKILLASS_CastScatterMissiles"
+        "CastScatterMissiles"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2603,7 +2603,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_HealTargetRandom",
+      "name": "SrvHitFuncHealTargetRandom",
       "address": "005ac350",
       "lines": [
         {
@@ -2613,7 +2613,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_HealTargetRandom",
+        "SrvHitFuncHealTargetRandom",
         "GetSkillId",
         "GetLevel",
         "GetOwnerUnit",
@@ -2650,7 +2650,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnFixedMissileStar",
+      "name": "SrvHitFuncSpawnFixedMissileStar",
       "address": "005ac480",
       "lines": [
         {
@@ -2660,14 +2660,14 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnFixedMissileStar",
+        "SrvHitFuncSpawnFixedMissileStar",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetSkillId",
         "GetOwnerUnit",
         "GetLevel",
-        "SKILLS_CreateMissileStar"
+        "CreateMissileStar"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -2692,7 +2692,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_AreaDamageLargeMonstersAndRadialBurst",
+      "name": "SrvHitFuncAreaDamageLargeMonstersAndRadialBurst",
       "address": "005ac550",
       "lines": [
         {
@@ -2702,19 +2702,19 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_AreaDamageLargeMonstersAndRadialBurst",
+        "SrvHitFuncAreaDamageLargeMonstersAndRadialBurst",
         "GetOwnerUnit",
         "MonStatsMonStats2GetFlagsByBitOffset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "memset",
-        "MISSILE_SetDamage",
+        "SetDamage",
         "GetSkillId",
         "GetLevel",
         "SkillsGetLine",
         "D2GetSkillCalc",
-        "SKILLS_ApplyAreaDamage",
-        "MISSILES_SpawnRadialPattern18"
+        "ApplyAreaDamage",
+        "sSpawnRadialPattern18"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -2741,7 +2741,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnSubMissileAtDirectionPoint",
+      "name": "SrvHitFuncSpawnSubMissileAtDirectionPoint",
       "address": "005ac6d0",
       "lines": [
         {
@@ -2751,7 +2751,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnSubMissileAtDirectionPoint",
+        "SrvHitFuncSpawnSubMissileAtDirectionPoint",
         "GetXPos",
         "GetYPos",
         "memset",
@@ -2787,7 +2787,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_BlockHitUntilFrame",
+      "name": "SrvHitFuncBlockHitUntilFrame",
       "address": "005ac800",
       "lines": [
         {
@@ -2797,7 +2797,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_BlockHitUntilFrame",
+        "SrvHitFuncBlockHitUntilFrame",
         "GetRemainingFrames",
         "GetTotalFrames"
       ],
@@ -2824,7 +2824,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnUpToThreeSubMissiles",
+      "name": "SrvHitFuncSpawnUpToThreeSubMissiles",
       "address": "005ac870",
       "lines": [
         {
@@ -2834,7 +2834,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnUpToThreeSubMissiles",
+        "SrvHitFuncSpawnUpToThreeSubMissiles",
         "memset",
         "GetOwnerUnit",
         "GetSkillId",
@@ -2864,7 +2864,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnEightDirectionSubMissiles",
+      "name": "SrvHitFuncSpawnEightDirectionSubMissiles",
       "address": "005ac940",
       "lines": [
         {
@@ -2874,7 +2874,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnEightDirectionSubMissiles",
+        "SrvHitFuncSpawnEightDirectionSubMissiles",
         "GetOwnerUnit",
         "memset",
         "GetSkillId",
@@ -2906,7 +2906,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_ApplyDruidAuraWithMissile",
+      "name": "SrvHitFuncApplyDruidAuraWithMissile",
       "address": "005aca50",
       "lines": [
         {
@@ -2916,13 +2916,13 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_ApplyDruidAuraWithMissile",
+        "SrvHitFuncApplyDruidAuraWithMissile",
         "GetOwnerUnit",
         "GetSkillId",
         "GetLevel",
         "GetTargetX",
         "GetElementalLength",
-        "SKILLDRUID_ApplyAuraWithMissile"
+        "ApplyAuraWithMissile"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2947,7 +2947,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnMonsterFromSkillParam",
+      "name": "SrvHitFuncSpawnMonsterFromSkillParam",
       "address": "005acaf0",
       "lines": [
         {
@@ -2957,7 +2957,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnMonsterFromSkillParam",
+        "SrvHitFuncSpawnMonsterFromSkillParam",
         "GetOwnerUnit",
         "GetSkillId",
         "GetSkillByEnum",
@@ -2992,7 +2992,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_DrainTargetManaPercent",
+      "name": "SrvHitFuncDrainTargetManaPercent",
       "address": "005acb60",
       "lines": [
         {
@@ -3003,7 +3003,7 @@
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
         "SetUnitStat",
-        "Missiles_SrvHitFunc_DrainTargetManaPercent",
+        "SrvHitFuncDrainTargetManaPercent",
         "StatsGetCurrentStat",
         "D2ApplyPercent"
       ],
@@ -3030,7 +3030,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_AreaDamageAndSpawnSubMissile",
+      "name": "SrvHitFuncAreaDamageAndSpawnSubMissile",
       "address": "005acc50",
       "lines": [
         {
@@ -3040,16 +3040,16 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_AreaDamageAndSpawnSubMissile",
+        "SrvHitFuncAreaDamageAndSpawnSubMissile",
         "GetOwnerUnit",
         "GetSkillId",
         "GetLevel",
         "GetXPos",
         "GetYPos",
-        "MISSILE_SetDamage",
+        "SetDamage",
         "D2GetSkillCalc",
-        "SKILLS_ApplyAreaDamage",
-        "SKILLS_CreateMissileAtTarget"
+        "ApplyAreaDamage",
+        "CreateMissileAtTarget"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -3077,7 +3077,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnRandomOffsetSubMissile",
+      "name": "SrvHitFuncSpawnRandomOffsetSubMissile",
       "address": "005acdf0",
       "lines": [
         {
@@ -3087,7 +3087,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnRandomOffsetSubMissile",
+        "SrvHitFuncSpawnRandomOffsetSubMissile",
         "GetOwnerUnit",
         "GetXPosFromDynamicPathUnit",
         "InitSeedParam666",
@@ -3123,7 +3123,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnDualRadialSubMissiles",
+      "name": "SrvHitFuncSpawnDualRadialSubMissiles",
       "address": "005acf20",
       "lines": [
         {
@@ -3133,11 +3133,11 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnDualRadialSubMissiles",
+        "SrvHitFuncSpawnDualRadialSubMissiles",
         "GetOwnerUnit",
         "GetLevel",
         "GetSkillId",
-        "MISSILES_SpawnRadialPattern"
+        "SpawnRadialPattern"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -3163,7 +3163,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_DispatchSrvDoFunc",
+      "name": "SrvHitFuncDispatchSrvDoFunc",
       "address": "005acfc0",
       "lines": [
         {
@@ -3173,12 +3173,12 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_DispatchSrvDoFunc",
+        "SrvHitFuncDispatchSrvDoFunc",
         "GetSkillId",
         "GetLevel",
         "GetOwnerUnit",
         "SetTargetUnitForDynamicUnit",
-        "SKILLS_DispatchSrvDoFunc"
+        "DispatchSrvDoFunc"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -3204,7 +3204,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvDmgFunc_PhysToElementalByCalc1",
+      "name": "SrvDmgFuncPhysToElementalByCalc1",
       "address": "005ad050",
       "lines": [
         {
@@ -3214,11 +3214,11 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvDmgFunc_PhysToElementalByCalc1",
+        "SrvDmgFuncPhysToElementalByCalc1",
         "GetOwnerUnit",
         "EvalMissileCalc",
         "D2ApplyPercent",
-        "MISSILES_AddElementalDamageBonus"
+        "AddElementalDamageBonus"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -3248,7 +3248,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvDmgFunc_RecalcElementalWithClear",
+      "name": "SrvDmgFuncRecalcElementalWithClear",
       "address": "005ad0f0",
       "lines": [
         {
@@ -3258,13 +3258,13 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvDmgFunc_RecalcElementalWithClear",
+        "SrvDmgFuncRecalcElementalWithClear",
         "GetOwnerUnit",
         "EvalMissileCalc",
         "D2ApplyPercent",
-        "MISSILES_CalculateElementalDamage",
-        "MISSILES_ClearDamageStruct",
-        "MISSILES_AddElementalDamageBonus"
+        "CalcElementalDamage",
+        "ClearDamageStruct",
+        "AddElementalDamageBonus"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -3294,7 +3294,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvDmgFunc_FreezeLengthFromColdLengthPct",
+      "name": "SrvDmgFuncFreezeLengthFromColdLengthPct",
       "address": "005ad1b0",
       "lines": [
         {
@@ -3304,7 +3304,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvDmgFunc_FreezeLengthFromColdLengthPct",
+        "SrvDmgFuncFreezeLengthFromColdLengthPct",
         "StatsGetCurrentStat",
         "D2ApplyPercent"
       ],
@@ -3337,7 +3337,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvDmgFunc_RollChanceFlagBlessedAim",
+      "name": "SrvDmgFuncRollChanceFlagBlessedAim",
       "address": "005ad220",
       "lines": [
         {
@@ -3347,7 +3347,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvDmgFunc_RollChanceFlagBlessedAim"
+        "SrvDmgFuncRollChanceFlagBlessedAim"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -3377,7 +3377,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvDmgFunc_ConvertColdLengthToFreezeLength",
+      "name": "SrvDmgFuncConvertColdLengthToFreezeLength",
       "address": "005ad290",
       "lines": [
         {
@@ -3387,7 +3387,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvDmgFunc_ConvertColdLengthToFreezeLength"
+        "SrvDmgFuncConvertColdLengthToFreezeLength"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -3415,7 +3415,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvDmgFunc_CopyColdLengthToFreezeLength",
+      "name": "SrvDmgFuncCopyColdLengthToFreezeLength",
       "address": "005ad2b0",
       "lines": [
         {
@@ -3425,7 +3425,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvDmgFunc_CopyColdLengthToFreezeLength"
+        "SrvDmgFuncCopyColdLengthToFreezeLength"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -3453,7 +3453,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvDmgFunc_ElementalBonusVsUndeadDemon",
+      "name": "SrvDmgFuncElementalBonusVsUndeadDemon",
       "address": "005ad2f0",
       "lines": [
         {
@@ -3463,11 +3463,11 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvDmgFunc_ElementalBonusVsUndeadDemon",
-        "MISSILES_CalculateElementalDamage",
+        "SrvDmgFuncElementalBonusVsUndeadDemon",
+        "CalcElementalDamage",
         "IsMonsterUndead",
         "D2ApplyPercent",
-        "MISSILES_AddElementalDamageBonus",
+        "AddElementalDamageBonus",
         "IsDemon"
       ],
       "usedTypes": [
@@ -3498,7 +3498,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvDmgFunc_SetTargetNotControlled",
+      "name": "SrvDmgFuncSetTargetNotControlled",
       "address": "005ad3a0",
       "lines": [
         {
@@ -3508,7 +3508,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvDmgFunc_SetTargetNotControlled",
+        "SrvDmgFuncSetTargetNotControlled",
         "GetOwnerUnit"
       ],
       "usedTypes": [
@@ -3537,7 +3537,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvDmgFunc_SetStunLengthFromParam1",
+      "name": "SrvDmgFuncSetStunLengthFromParam1",
       "address": "005ad3e0",
       "lines": [
         {
@@ -3548,7 +3548,7 @@
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
         "SkillsGetSkillRange",
-        "Missiles_SrvDmgFunc_SetStunLengthFromParam1",
+        "SrvDmgFuncSetStunLengthFromParam1",
         "GetSkillId",
         "GetLevel"
       ],
@@ -3581,7 +3581,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvDmgFunc_ApplyProgOverlayToTarget",
+      "name": "SrvDmgFuncApplyProgOverlayToTarget",
       "address": "005ad450",
       "lines": [
         {
@@ -3591,7 +3591,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvDmgFunc_ApplyProgOverlayToTarget",
+        "SrvDmgFuncApplyProgOverlayToTarget",
         "SetOverlay"
       ],
       "usedTypes": [
@@ -3620,7 +3620,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvDmgFunc_SetStunLengthFromSkillParam",
+      "name": "SrvDmgFuncSetStunLengthFromSkillParam",
       "address": "005ad4a0",
       "lines": [
         {
@@ -3630,7 +3630,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvDmgFunc_SetStunLengthFromSkillParam",
+        "SrvDmgFuncSetStunLengthFromSkillParam",
         "GetSkillId"
       ],
       "usedTypes": [
@@ -3661,7 +3661,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvDmgFunc_SynergyCappedPoisonLength",
+      "name": "SrvDmgFuncSynergyCappedPoisonLength",
       "address": "005ad530",
       "lines": [
         {
@@ -3671,7 +3671,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvDmgFunc_SynergyCappedPoisonLength",
+        "SrvDmgFuncSynergyCappedPoisonLength",
         "GetOwnerUnit",
         "GetSkillId",
         "GetLevel",
@@ -3706,7 +3706,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvDmgFunc_ScaleByDamagePctThenElemBonus",
+      "name": "SrvDmgFuncScaleByDamagePctThenElemBonus",
       "address": "005ad5c0",
       "lines": [
         {
@@ -3716,10 +3716,10 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvDmgFunc_ScaleByDamagePctThenElemBonus",
+        "SrvDmgFuncScaleByDamagePctThenElemBonus",
         "GetOwnerUnit",
         "StatsGetCurrentStat",
-        "Missiles_SrvDmgFunc_ElementalBonusVsUndeadDemon"
+        "SrvDmgFuncElementalBonusVsUndeadDemon"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -3747,7 +3747,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvDmgFunc_RollMonsterSizeKnockbackChance",
+      "name": "SrvDmgFuncRollMonsterSizeKnockbackChance",
       "address": "005ad630",
       "lines": [
         {
@@ -3757,7 +3757,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvDmgFunc_RollMonsterSizeKnockbackChance",
+        "SrvDmgFuncRollMonsterSizeKnockbackChance",
         "MonStatsMonStats2GetFlagsByBitOffset",
         "UnitGetModuloFromSeed"
       ],
@@ -3790,7 +3790,7 @@
       ]
     },
     {
-      "name": "MISSMODE_ApplyMissileHitDamage",
+      "name": "MissModeApplyMissileHitDamage",
       "address": "005ad730",
       "lines": [
         {
@@ -3800,17 +3800,17 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_ApplyMissileHitDamage",
+        "MissModeApplyMissileHitDamage",
         "GetOwnerUnit",
         "StatsGetState",
         "UnitGetModuloFromSeed",
-        "DAMAGE_CheckBlockAndEvasion",
+        "DamageCheckBlockAndEvasion",
         "GetHitClass",
         "ApplyDamageCritical",
         "GetFlags",
         "StatsGetCurrentStat",
-        "DAMAGE_ApplyDamageToUnit",
-        "SERVER_GetHitCalculation"
+        "DamageApplyDamageToUnit",
+        "GetHitCalculation"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -3840,7 +3840,7 @@
       ]
     },
     {
-      "name": "MISSMODE_RedemptionHitNoMana",
+      "name": "MissModeRedemptionHitNoMana",
       "address": "005ad8f0",
       "lines": [
         {
@@ -3850,8 +3850,8 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_RedemptionHitNoMana",
-        "SKILLPAL_ApplyRedemptionEffect"
+        "MissModeRedemptionHitNoMana",
+        "ApplyRedemptionEffect"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3883,7 +3883,7 @@
       ]
     },
     {
-      "name": "MISSMODE_RedemptionHitWithMana",
+      "name": "MissModeRedemptionHitWithMana",
       "address": "005ad910",
       "lines": [
         {
@@ -3893,8 +3893,8 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_RedemptionHitWithMana",
-        "SKILLPAL_ApplyRedemptionEffect"
+        "MissModeRedemptionHitWithMana",
+        "ApplyRedemptionEffect"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3926,7 +3926,7 @@
       ]
     },
     {
-      "name": "MISSMODE_PortalArrival",
+      "name": "MissModePortalArrival",
       "address": "005ad930",
       "lines": [
         {
@@ -3936,7 +3936,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_PortalArrival",
+        "MissModePortalArrival",
         "SetTargetX",
         "UnitGetRoom",
         "CheckIntroductionFlagByInternalQuestId",
@@ -3961,7 +3961,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnTyraelAndOpenPortal",
+      "name": "SrvHitFuncSpawnTyraelAndOpenPortal",
       "address": "005ad970",
       "lines": [
         {
@@ -3971,7 +3971,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnTyraelAndOpenPortal",
+        "SrvHitFuncSpawnTyraelAndOpenPortal",
         "GetTargetX",
         "SetTargetX",
         "UnitGetRoom",
@@ -4002,7 +4002,7 @@
       ]
     },
     {
-      "name": "MISSMODE_ExpireAndFree",
+      "name": "MissModeExpireAndFree",
       "address": "005ad9d0",
       "lines": [
         {
@@ -4012,7 +4012,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_ExpireAndFree",
+        "MissModeExpireAndFree",
         "FreeServerUnit"
       ],
       "usedTypes": [
@@ -4038,7 +4038,7 @@
       ]
     },
     {
-      "name": "MISSMODE_CheckCollisionMode",
+      "name": "sMissModeCheckCollisionMode",
       "address": "005ada40",
       "lines": [
         {
@@ -4048,7 +4048,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_CheckCollisionMode"
+        "sMissModeCheckCollisionMode"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4067,7 +4067,7 @@
       ]
     },
     {
-      "name": "getDamageTarget",
+      "name": "sGetDamageTarget",
       "address": "005ada80",
       "lines": [
         {
@@ -4077,7 +4077,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "getDamageTarget",
+        "sGetDamageTarget",
         "StatsGetCurrentStat",
         "SetUnitStat"
       ],
@@ -4094,7 +4094,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_StatExpireCallback_ClearState",
+      "name": "StatExpireCallbackClearState",
       "address": "005adaf0",
       "lines": [
         {
@@ -4104,7 +4104,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_StatExpireCallback_ClearState",
+        "StatExpireCallbackClearState",
         "SetState"
       ],
       "usedTypes": [
@@ -4129,7 +4129,7 @@
       ]
     },
     {
-      "name": "MISSMODE_ApplyNextHitState",
+      "name": "sMissModeApplyNextHitState",
       "address": "005adb00",
       "lines": [
         {
@@ -4139,7 +4139,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_ApplyNextHitState",
+        "sMissModeApplyNextHitState",
         "GetGamePointer",
         "AllocStatList",
         "SetEvent",
@@ -4167,7 +4167,7 @@
       ]
     },
     {
-      "name": "MissileSrvDo",
+      "name": "sMissileSrvDo",
       "address": "005adbb0",
       "lines": [
         {
@@ -4177,7 +4177,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MissileSrvDo",
+        "sMissileSrvDo",
         "UnitGetRoom",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
@@ -4206,7 +4206,7 @@
       ]
     },
     {
-      "name": "MISSILEEVENT_DefaultCallback",
+      "name": "DefaultCallback",
       "address": "005adcc0",
       "lines": [
         {
@@ -4216,8 +4216,8 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILEEVENT_DefaultCallback",
-        "MissileSrvDo"
+        "DefaultCallback",
+        "sMissileSrvDo"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4241,7 +4241,7 @@
       ]
     },
     {
-      "name": "MISSMODE_HitWithArmorReduction",
+      "name": "sMissModeHitWithArmorReduction",
       "address": "005adcd0",
       "lines": [
         {
@@ -4251,8 +4251,8 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_HitWithArmorReduction",
-        "MISSMODE_ApplyMissileHitDamage",
+        "sMissModeHitWithArmorReduction",
+        "MissModeApplyMissileHitDamage",
         "GetMercType",
         "StatsGetCurrentStat",
         "SetUnitStat"
@@ -4284,7 +4284,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnSubMissileInvertFrameInArea",
+      "name": "SrvHitFuncSpawnSubMissileInvertFrameInArea",
       "address": "005add20",
       "lines": [
         {
@@ -4294,7 +4294,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_SpawnSubMissileInvertFrameInArea",
+        "SrvHitFuncSpawnSubMissileInvertFrameInArea",
         "GetOwnerUnit",
         "GetSkillId",
         "GetLevel",
@@ -4304,9 +4304,9 @@
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "D2GetSkillCalc",
-        "MISSILE_SetDamage",
-        "MISSMODE_HitWithArmorReduction",
-        "SKILLS_ApplyAreaEffect"
+        "SetDamage",
+        "sMissModeHitWithArmorReduction",
+        "ApplyAreaEffect"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -4351,17 +4351,17 @@
         "GetOwnerUnit",
         "StatsGetCurrentStat",
         "UnitGetStatValueUnchecked",
-        "getDamageTarget",
+        "sGetDamageTarget",
         "StatsGetState",
         "CheckUnitIfOwner",
         "SetOwner",
-        "MISSMODE_CheckCollisionMode",
-        "UNITS_CheckIfCanAttackTarget",
-        "DAMAGE_RollAttackHit",
-        "MISSMODE_ApplyNextHitState",
-        "UNITEVENT_DispatchEventsByType",
-        "MISSILE_SetDamage",
-        "MISSMODE_HitWithArmorReduction",
+        "sMissModeCheckCollisionMode",
+        "CheckIfCanAttackTarget",
+        "DamageRollAttackHit",
+        "sMissModeApplyNextHitState",
+        "DispatchEventsByType",
+        "SetDamage",
+        "sMissModeHitWithArmorReduction",
         "UnitGetRoom",
         "GetUnitSizeX",
         "GetYPosFromDynamicPathUnit",
@@ -4398,7 +4398,7 @@
       ]
     },
     {
-      "name": "MISSMODE_SrvDoFn01_BasicMissile",
+      "name": "SrvDoFuncBasicMissile",
       "address": "005ae1f0",
       "lines": [
         {
@@ -4409,9 +4409,9 @@
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
         "Hits",
-        "MISSMODE_SrvDoFn01_BasicMissile",
+        "SrvDoFuncBasicMissile",
         "GetVelocity",
-        "UNITS_ProcessUnitMovement",
+        "ProcessUnitMovement",
         "GetCurrentFrame",
         "SetCurrentFrame",
         "UnitGetRoom",
@@ -4449,7 +4449,7 @@
       ]
     },
     {
-      "name": "MISSMODE_SrvDoFn02_PoisonTrail",
+      "name": "SrvDoFuncPoisonTrail",
       "address": "005ae400",
       "lines": [
         {
@@ -4459,12 +4459,12 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_SrvDoFn02_PoisonTrail",
+        "SrvDoFuncPoisonTrail",
         "GetLevel",
         "GetOwnerUnit",
         "EvalMissileCalc",
-        "MISSILES_SpawnSubMissileAlongPath",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "SpawnSubMissileAlongPath",
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4486,7 +4486,7 @@
       ]
     },
     {
-      "name": "MISSMODE_SrvDoFn03_StationaryCloud",
+      "name": "SrvDoFuncStationaryCloud",
       "address": "005ae480",
       "lines": [
         {
@@ -4496,9 +4496,9 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_SrvDoFn03_StationaryCloud",
+        "SrvDoFuncStationaryCloud",
         "GetVelocity",
-        "MISSMODE_SrvDoFn01_BasicMissile",
+        "SrvDoFuncBasicMissile",
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
@@ -4525,7 +4525,7 @@
       ]
     },
     {
-      "name": "MISSMODE_SrvDoFn05_FireWall",
+      "name": "SrvDoFuncFireWall",
       "address": "005ae520",
       "lines": [
         {
@@ -4535,8 +4535,8 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_SrvDoFn05_FireWall",
-        "MISSMODE_SrvDoFn01_BasicMissile",
+        "SrvDoFuncFireWall",
+        "SrvDoFuncBasicMissile",
         "GetYPos",
         "GetXPos",
         "GetUnitSizeX",
@@ -4568,7 +4568,7 @@
       ]
     },
     {
-      "name": "MISSMODE_SrvDoFn06_FireWallMaker",
+      "name": "SrvDoFuncFireWallMaker",
       "address": "005ae680",
       "lines": [
         {
@@ -4578,7 +4578,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_SrvDoFn06_FireWallMaker",
+        "SrvDoFuncFireWallMaker",
         "GetOwnerUnit",
         "Get8FlagsFromDynamicPath",
         "GetXPosFromDynamicPathUnit",
@@ -4587,7 +4587,7 @@
         "GetSkillId",
         "GetLevel",
         "CreatingMissile",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4610,7 +4610,7 @@
       ]
     },
     {
-      "name": "MISSMODE_SrvDoFn07_GuidedMissile",
+      "name": "SrvDoFuncGuidedMissile",
       "address": "005ae780",
       "lines": [
         {
@@ -4620,7 +4620,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_SrvDoFn07_GuidedMissile",
+        "SrvDoFuncGuidedMissile",
         "GetOwnerUnit",
         "CheckForModeZeroDeath",
         "UnitGetRoom",
@@ -4628,11 +4628,11 @@
         "GetTargetX",
         "GetTarget",
         "GetTargetEx",
-        "UNITS_CheckIfCanAttackTarget",
+        "CheckIfCanAttackTarget",
         "GetCurrentFrame",
         "GetCollisionDistance",
         "CalcPath",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -4656,7 +4656,7 @@
       ]
     },
     {
-      "name": "MISSMODE_SrvDoFn08_MonBlizzCenter",
+      "name": "SrvDoFuncMonBlizzCenter",
       "address": "005ae8a0",
       "lines": [
         {
@@ -4666,10 +4666,10 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_SrvDoFn08_MonBlizzCenter",
+        "SrvDoFuncMonBlizzCenter",
         "GetLevel",
-        "MISSILES_SpawnPeriodicRandom",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "sSpawnPeriodicRandom",
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4690,7 +4690,7 @@
       ]
     },
     {
-      "name": "MISSMODE_SrvDoFn09_BatLightningBolt",
+      "name": "SrvDoFuncBatLightningBolt",
       "address": "005ae940",
       "lines": [
         {
@@ -4700,7 +4700,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_SrvDoFn09_BatLightningBolt",
+        "SrvDoFuncBatLightningBolt",
         "GetXPos",
         "GetYPos",
         "Get8FlagsFromDynamicPath",
@@ -4709,7 +4709,7 @@
         "GetSkillId",
         "GetLevel",
         "CreatingMissile",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4733,7 +4733,7 @@
       ]
     },
     {
-      "name": "MISSMODE_SrvDoFn10_BlizzardCenter",
+      "name": "SrvDoFuncBlizzardCenter",
       "address": "005aea60",
       "lines": [
         {
@@ -4743,13 +4743,13 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_SrvDoFn10_BlizzardCenter",
+        "SrvDoFuncBlizzardCenter",
         "GetSkillId",
         "GetLevel",
         "GetOwnerUnit",
         "D2GetSkillCalc",
-        "MISSILES_SpawnPeriodicRandom",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "sSpawnPeriodicRandom",
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4772,7 +4772,7 @@
       ]
     },
     {
-      "name": "MISSMODE_SrvDoFn11_FingerMageSpider",
+      "name": "SrvDoFuncFingerMageSpider",
       "address": "005aeb60",
       "lines": [
         {
@@ -4782,7 +4782,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_SrvDoFn11_FingerMageSpider",
+        "SrvDoFuncFingerMageSpider",
         "GetTargetEx",
         "GetOwnerUnit",
         "GetCurrentFrame",
@@ -4791,7 +4791,7 @@
         "GetYPosFromDynamicPathUnit",
         "SetSP1",
         "CalcPath",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4812,7 +4812,7 @@
       ]
     },
     {
-      "name": "MISSMODE_SrvDoFn12_DiabWallMaker",
+      "name": "SrvDoFuncDiabWallMaker",
       "address": "005aeca0",
       "lines": [
         {
@@ -4822,7 +4822,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_SrvDoFn12_DiabWallMaker",
+        "SrvDoFuncDiabWallMaker",
         "GetOwnerUnit",
         "Get8FlagsFromDynamicPath",
         "GetXPosFromDynamicPathUnit",
@@ -4831,7 +4831,7 @@
         "GetSkillId",
         "GetLevel",
         "CreatingMissile",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4854,7 +4854,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn13_BoneWallMaker",
+      "name": "SrvDoFuncBoneWallMaker",
       "address": "005aeda0",
       "lines": [
         {
@@ -4864,24 +4864,24 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn13_BoneWallMaker",
+        "SrvDoFuncBoneWallMaker",
         "GetOwnerUnit",
         "GetTargetY",
         "Get8FlagsFromDynamicPath",
-        "MISSMODE_SrvDoFn01_BasicMissile",
+        "SrvDoFuncBasicMissile",
         "GetSkillId",
         "GetLevel",
         "SkillsGetLine",
-        "SKILLS_GetSummonMonsterClassId",
+        "GetSummonMonsterClassId",
         "GetTargetX",
         "FindUnitFromTable",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "SKILL_CreateSummon",
+        "CreateSummon",
         "AssignMinionOwner",
         "AddMinionToList",
         "InitUmods",
-        "SKILLNEC_ApplySummonBuffs",
+        "ApplySummonBuffs",
         "StoreOwner",
         "AddNodeToTable",
         "SetTargetY"
@@ -4909,7 +4909,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn14_GrimWard",
+      "name": "SrvDoFuncGrimWard",
       "address": "005aef70",
       "lines": [
         {
@@ -4919,12 +4919,12 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn14_GrimWard",
+        "SrvDoFuncGrimWard",
         "GetRemainingFrames",
-        "MISSMODE_SrvDoFn01_BasicMissile",
+        "SrvDoFuncBasicMissile",
         "GetSkillId",
         "GetLevel",
-        "SKILLS_DispatchSrvDoFunc"
+        "DispatchSrvDoFunc"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -4946,7 +4946,7 @@
       ]
     },
     {
-      "name": "MISSMODE_SrvDoFn15_FrozenOrb",
+      "name": "SrvDoFuncFrozenOrb",
       "address": "005af030",
       "lines": [
         {
@@ -4956,10 +4956,10 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_SrvDoFn15_FrozenOrb",
+        "SrvDoFuncFrozenOrb",
         "GetOwnerUnit",
         "GetRemainingFrames",
-        "MISSMODE_SrvDoFn01_BasicMissile",
+        "SrvDoFuncBasicMissile",
         "memset",
         "GetSkillId",
         "GetLevel",
@@ -4988,7 +4988,7 @@
       ]
     },
     {
-      "name": "MISSMODE_SrvDoFn16_FrozenOrbNova",
+      "name": "SrvDoFuncFrozenOrbNova",
       "address": "005af170",
       "lines": [
         {
@@ -4998,7 +4998,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_SrvDoFn16_FrozenOrbNova",
+        "SrvDoFuncFrozenOrbNova",
         "GetRemainingFrames",
         "GetTargetX",
         "GetTargetY",
@@ -5008,7 +5008,7 @@
         "CalcPath",
         "SetTargetX",
         "SetTargetY",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5029,7 +5029,7 @@
       ]
     },
     {
-      "name": "MISSMODE_SrvDoFn17_CairnStones",
+      "name": "SrvDoFuncCairnStones",
       "address": "005af240",
       "lines": [
         {
@@ -5039,12 +5039,12 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_SrvDoFn17_CairnStones",
+        "SrvDoFuncCairnStones",
         "GetCurrentFrame",
-        "MISSILES_SpawnPeriodicRandom",
+        "sSpawnPeriodicRandom",
         "GetTargetX",
         "SpawnPortal",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5065,7 +5065,7 @@
       ]
     },
     {
-      "name": "MISSMODE_SrvDoFn18_TowerChestSpawner",
+      "name": "SrvDoFuncTowerChestSpawner",
       "address": "005af300",
       "lines": [
         {
@@ -5075,12 +5075,12 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_SrvDoFn18_TowerChestSpawner",
+        "SrvDoFuncTowerChestSpawner",
         "GetCurrentFrame",
         "GetTargetX",
         "FindUnitFromTable",
-        "SetupUpdateEvent_AttachEventSound",
-        "SERVER_MissleKilled",
+        "InitUpdateEventAttachEventSound",
+        "MissleKilled",
         "SetTargetY",
         "GetTargetY",
         "GetCoords",
@@ -5091,8 +5091,8 @@
         "LevelsGetMonLvlForDifficulty",
         "memset",
         "ItemsConvertItemCodeToItemClassId",
-        "ITEM_CreateItemInstance",
-        "MISSMODE_SrvDoFn01_BasicMissile",
+        "CreateItemInstance",
+        "SrvDoFuncBasicMissile",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -5121,7 +5121,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn20_BladeCreeper",
+      "name": "SrvDoFuncBladeCreeper",
       "address": "005af540",
       "lines": [
         {
@@ -5131,12 +5131,12 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn20_BladeCreeper",
+        "SrvDoFuncBladeCreeper",
         "GetOwnerUnit",
         "CheckForModeZeroDeath",
-        "MISSILES_UpdatePathToOwner",
+        "sUpdatePathToOwner",
         "SetCurrentFrame",
-        "MISSMODE_SrvDoFn01_BasicMissile",
+        "SrvDoFuncBasicMissile",
         "Hits"
       ],
       "usedTypes": [
@@ -5156,7 +5156,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn21_Distraction",
+      "name": "SrvDoFuncDistraction",
       "address": "005af590",
       "lines": [
         {
@@ -5166,15 +5166,15 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn21_Distraction",
+        "SrvDoFuncDistraction",
         "Get8FlagsFromDynamicPath",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "GetLevel",
         "GetSkillId",
         "GetOwnerUnit",
-        "SKILLS_CreateMissileAtTarget",
-        "MISSILESMODE_SrvDoFn20_BladeCreeper"
+        "CreateMissileAtTarget",
+        "SrvDoFuncBladeCreeper"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5198,7 +5198,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn22_LightningTrailingJavelin",
+      "name": "SrvDoFuncLightningTrailingJavelin",
       "address": "005af620",
       "lines": [
         {
@@ -5208,7 +5208,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn22_LightningTrailingJavelin",
+        "SrvDoFuncLightningTrailingJavelin",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetRemainingFrames",
@@ -5224,7 +5224,7 @@
         "GetTargetX",
         "GetTargetY",
         "CreatingMissile",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -5248,7 +5248,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn23_SubMissileTrail",
+      "name": "SrvDoFuncSubMissileTrail",
       "address": "005af790",
       "lines": [
         {
@@ -5258,7 +5258,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn23_SubMissileTrail",
+        "SrvDoFuncSubMissileTrail",
         "Get8FlagsFromDynamicPath",
         "memset",
         "GetOwnerUnit",
@@ -5267,7 +5267,7 @@
         "GetSkillId",
         "GetLevel",
         "CreatingMissile",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5289,7 +5289,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn25_EruptionCenter",
+      "name": "SrvDoFuncEruptionCenter",
       "address": "005af880",
       "lines": [
         {
@@ -5299,13 +5299,13 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn25_EruptionCenter",
+        "SrvDoFuncEruptionCenter",
         "GetSkillId",
         "GetLevel",
         "GetOwnerUnit",
         "D2GetSkillCalc",
-        "MISSILES_SpawnPeriodicRandom",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "sSpawnPeriodicRandom",
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5328,7 +5328,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn26_Vines",
+      "name": "SrvDoFuncVines",
       "address": "005af980",
       "lines": [
         {
@@ -5338,15 +5338,15 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn26_Vines",
+        "SrvDoFuncVines",
         "GetRemainingFrames",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "GetLevel",
         "GetSkillId",
         "GetOwnerUnit",
-        "SKILLS_CreateMissileAtTarget",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "CreateMissileAtTarget",
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5370,7 +5370,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn27_Tornado",
+      "name": "SrvDoFuncTornado",
       "address": "005afa30",
       "lines": [
         {
@@ -5380,15 +5380,15 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn27_Tornado",
+        "SrvDoFuncTornado",
         "GetSkillId",
         "GetOwnerUnit",
         "GetLevel",
         "GetRemainingFrames",
         "D2GetSkillCalc",
-        "MISSILE_SetDamage",
-        "SKILLS_ApplyAreaDamage",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "SetDamage",
+        "ApplyAreaDamage",
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -5412,7 +5412,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn28_Volcano",
+      "name": "SrvDoFuncVolcano",
       "address": "005afb80",
       "lines": [
         {
@@ -5422,7 +5422,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn28_Volcano",
+        "SrvDoFuncVolcano",
         "GetSkillId",
         "GetLevel",
         "GetOwnerUnit",
@@ -5437,7 +5437,7 @@
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "CreatingMissile",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5463,7 +5463,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn29_RecyclerDelay",
+      "name": "SrvDoFuncRecyclerDelay",
       "address": "005afd70",
       "lines": [
         {
@@ -5473,7 +5473,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn29_RecyclerDelay",
+        "SrvDoFuncRecyclerDelay",
         "GetSkillId",
         "GetOwnerUnit",
         "CheckForModeZeroDeath",
@@ -5485,7 +5485,7 @@
         "D2ApplyPercent",
         "SetUnitStat",
         "SetOverlay",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5508,7 +5508,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn33_VineRecyclerDelay",
+      "name": "SrvDoFuncVineRecyclerDelay",
       "address": "005afec0",
       "lines": [
         {
@@ -5518,7 +5518,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn33_VineRecyclerDelay",
+        "SrvDoFuncVineRecyclerDelay",
         "GetSkillId",
         "GetOwnerUnit",
         "CheckForModeZeroDeath",
@@ -5530,7 +5530,7 @@
         "D2ApplyPercent",
         "SetUnitStat",
         "SetOverlay",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5553,7 +5553,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn30_RabiesPlague",
+      "name": "SrvDoFuncRabiesPlague",
       "address": "005b0010",
       "lines": [
         {
@@ -5563,7 +5563,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn30_RabiesPlague",
+        "SrvDoFuncRabiesPlague",
         "GetSkillId",
         "GetTargetY",
         "GetTargetX",
@@ -5571,7 +5571,7 @@
         "GetOwnerUnit",
         "CheckForModeZeroDeath",
         "GetCurrentFrame",
-        "MISSILES_UpdatePathToOwner",
+        "sUpdatePathToOwner",
         "GetRemainingFrames",
         "memset",
         "GetLevel",
@@ -5580,7 +5580,7 @@
         "GetStatsByState",
         "GetFullListPtr",
         "SetTargetX",
-        "MISSMODE_SrvDoFn01_BasicMissile",
+        "SrvDoFuncBasicMissile",
         "Hits"
       ],
       "usedTypes": [
@@ -5608,7 +5608,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn31_TwinWaveMaker",
+      "name": "SrvDoFuncTwinWaveMaker",
       "address": "005b01f0",
       "lines": [
         {
@@ -5618,7 +5618,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn31_TwinWaveMaker",
+        "SrvDoFuncTwinWaveMaker",
         "GetOwnerUnit",
         "Get8FlagsFromDynamicPath",
         "GetTargetX",
@@ -5627,9 +5627,9 @@
         "GetSkillId",
         "GetLevel",
         "CreatingMissile",
-        "MISSMODE_SrvDoFn01_BasicMissile",
-        "MISSMODE_ApplyNextHitState",
-        "UNITEVENT_DispatchEventsByType",
+        "SrvDoFuncBasicMissile",
+        "sMissModeApplyNextHitState",
+        "DispatchEventsByType",
         "UnitGetRoom",
         "GetUnitSizeX",
         "GetYPosFromDynamicPathUnit",
@@ -5659,7 +5659,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn32_TigerFury",
+      "name": "SrvDoFuncTigerFury",
       "address": "005b03e0",
       "lines": [
         {
@@ -5669,14 +5669,14 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn32_TigerFury",
+        "SrvDoFuncTigerFury",
         "Get8FlagsFromDynamicPath",
         "memset",
         "GetOwnerUnit",
         "GetSkillId",
         "GetLevel",
         "CreatingMissile",
-        "MISSMODE_SrvDoFn07_GuidedMissile"
+        "SrvDoFuncGuidedMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5698,7 +5698,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn34_BaalTauntControl",
+      "name": "SrvDoFuncBaalTauntControl",
       "address": "005b04a0",
       "lines": [
         {
@@ -5708,7 +5708,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn34_BaalTauntControl",
+        "SrvDoFuncBaalTauntControl",
         "GetRemainingFrames",
         "GetXPos",
         "InitSeedParam666",
@@ -5718,7 +5718,7 @@
         "GetLevel",
         "CreatingMissile",
         "Hits",
-        "MISSMODE_SrvDoFn03_StationaryCloud"
+        "SrvDoFuncStationaryCloud"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5744,7 +5744,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn35_RoyalStrikeChaosIce",
+      "name": "SrvDoFuncRoyalStrikeChaosIce",
       "address": "005b0640",
       "lines": [
         {
@@ -5754,9 +5754,9 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn35_RoyalStrikeChaosIce",
+        "SrvDoFuncRoyalStrikeChaosIce",
         "GetRemainingFrames",
-        "MISSMODE_SrvDoFn01_BasicMissile",
+        "SrvDoFuncBasicMissile",
         "GetTargetX",
         "InitSeedParam666",
         "GetTargetY",
@@ -5788,7 +5788,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnHitSubMissilesAndHit",
+      "name": "SrvHitFuncSpawnHitSubMissilesAndHit",
       "address": "005b07a0",
       "lines": [
         {
@@ -5799,7 +5799,7 @@
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
         "Hits",
-        "Missiles_SrvHitFunc_SpawnHitSubMissilesAndHit",
+        "SrvHitFuncSpawnHitSubMissilesAndHit",
         "memset",
         "GetOwnerUnit",
         "GetSkillId",
@@ -5829,7 +5829,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_SpawnHitSubMissiles",
+      "name": "SrvHitFuncSpawnHitSubMissiles",
       "address": "005b0870",
       "lines": [
         {
@@ -5840,7 +5840,7 @@
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
         "Hits",
-        "Missiles_SrvHitFunc_SpawnHitSubMissiles",
+        "SrvHitFuncSpawnHitSubMissiles",
         "memset",
         "GetOwnerUnit",
         "GetSkillId",
@@ -5870,7 +5870,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn19_RadamentDeath",
+      "name": "SrvDoFuncRadamentDeath",
       "address": "005b0940",
       "lines": [
         {
@@ -5880,12 +5880,12 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "SKILLS_SetupBaalWaveParams",
-        "MISSILESMODE_SrvDoFn19_RadamentDeath",
+        "InitBaalWaveParams",
+        "SrvDoFuncRadamentDeath",
         "GetCurrentFrame",
         "GetYPos",
         "GetXPos",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -5907,7 +5907,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn36_BaalFxControl",
+      "name": "SrvDoFuncBaalFxControl",
       "address": "005b0a40",
       "lines": [
         {
@@ -5917,7 +5917,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn36_BaalFxControl",
+        "SrvDoFuncBaalFxControl",
         "GetCurrentFrame",
         "GetTargetX",
         "SetTargetX",
@@ -5925,7 +5925,7 @@
         "CheckIntroductionFlagByInternalQuestId",
         "SpawnTyrael",
         "ToggleHasPortalFlagRoom",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -5947,7 +5947,7 @@
       ]
     },
     {
-      "name": "MISSILESMODE_SrvDoFn37_Unused",
+      "name": "SrvDoFuncTimedSubMissiles",
       "address": "005b0aa0",
       "lines": [
         {
@@ -5957,15 +5957,15 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSILESMODE_SrvDoFn37_Unused",
+        "SrvDoFuncTimedSubMissiles",
         "GetRemainingFrames",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "GetLevel",
         "GetSkillId",
         "GetOwnerUnit",
-        "SKILLS_CreateMissileAtTarget",
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "CreateMissileAtTarget",
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -5989,12 +5989,12 @@
       ]
     },
     {
-      "name": "thunk_MISSILESMODE_SrvDoFn01_BasicMissile",
+      "name": "SrvDoFuncBasicMissileThunk",
       "address": "005b0bc0",
       "lines": [],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "MISSMODE_SrvDoFn01_BasicMissile"
+        "SrvDoFuncBasicMissile"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -6012,7 +6012,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_NoOp_Unref_00643880",
+      "name": "SrvHitFuncNoOp2",
       "address": "00643880",
       "lines": [
         {
@@ -6022,7 +6022,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_NoOp_Unref_00643880"
+        "SrvHitFuncNoOp2"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -6045,7 +6045,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_NoOp_Unref_00646260",
+      "name": "SrvHitFuncNoOp3",
       "address": "00646260",
       "lines": [
         {
@@ -6055,7 +6055,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_NoOp_Unref_00646260"
+        "SrvHitFuncNoOp3"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -6078,7 +6078,7 @@
       ]
     },
     {
-      "name": "Missiles_SrvHitFunc_NoOp_Unref_00646270",
+      "name": "SrvHitFuncNoOp4",
       "address": "00646270",
       "lines": [
         {
@@ -6088,7 +6088,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode",
       "calledFunctions": [
-        "Missiles_SrvHitFunc_NoOp_Unref_00646270"
+        "SrvHitFuncNoOp4"
       ],
       "usedTypes": [
         "D2UnitStrc",

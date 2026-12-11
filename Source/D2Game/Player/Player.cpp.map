@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Player/Player.cpp",
   "functions": [
     {
-      "name": "PLAYER_AllocPlayerInteractedArray",
+      "name": "AllocPlayerInteractedArray",
       "address": "00534800",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_AllocPlayerInteractedArray",
+        "AllocPlayerInteractedArray",
         "GetPlayerData",
-        "STRUCT_AllocPlayerInteractedNPC"
+        "AllocPlayerInteractedNPC"
       ],
       "usedTypes": [
         "D2UnitDataPlayerInteractedNPCStrc",
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "name": "FreePartyData",
+      "name": "sFreePartyData",
       "address": "00534840",
       "lines": [
         {
@@ -48,7 +48,7 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "FreePartyData",
+        "sFreePartyData",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -69,7 +69,7 @@
       ]
     },
     {
-      "name": "PLAYERDATA_FreeInteractions",
+      "name": "FreeInteractions",
       "address": "00534880",
       "lines": [
         {
@@ -79,10 +79,10 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYERDATA_FreeInteractions",
+        "FreeInteractions",
         "GetPlayerData",
-        "FreePartyData",
-        "PLAYERDATA_FreeInteractedNPCs"
+        "sFreePartyData",
+        "FreeInteractedNPCs"
       ],
       "usedTypes": [
         "D2UnitDataPlayerInteractedNPCStrc *",
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "name": "STRUCT_FillPlayerUnit",
+      "name": "FillPlayerUnit",
       "address": "005348c0",
       "lines": [
         {
@@ -113,7 +113,7 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "STRUCT_FillPlayerUnit",
+        "FillPlayerUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -122,9 +122,9 @@
         "FillSkillsList",
         "AllocStatListEx",
         "AllocPlayerData",
-        "PLAYER_AllocPlayerInteractedArray",
+        "AllocPlayerInteractedArray",
         "SetClient",
-        "EVENT_ClearTimerList",
+        "ClearTimerList",
         "AllocPlayerArena",
         "AllocPets",
         "SetAlignment"
@@ -152,7 +152,7 @@
       ]
     },
     {
-      "name": "PLAYER_FreeAllCorpseUnits",
+      "name": "sFreeAllCorpseUnits",
       "address": "00534970",
       "lines": [
         {
@@ -162,7 +162,7 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_FreeAllCorpseUnits",
+        "sFreeAllCorpseUnits",
         "GetCorpse",
         "GetNextCorpse",
         "RoomCorpseGetGUID",
@@ -191,7 +191,7 @@
       ]
     },
     {
-      "name": "PLAYER_FreeAllResources",
+      "name": "FreeAllResources",
       "address": "005349d0",
       "lines": [
         {
@@ -201,19 +201,19 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_FreeAllResources",
+        "FreeAllResources",
         "FreePets",
-        "PARTY_RemoveUnitFromParty",
-        "PLAYERDATA_FreePlayerList",
+        "RemoveUnitFromParty",
+        "PlayerDataFreePlayerList",
         "FreeCombat",
-        "PLAYER_FreeAllCorpseUnits",
-        "UNITS_FreeInventoryItems",
+        "sFreeAllCorpseUnits",
+        "FreeInventoryItems",
         "FreeInventory",
         "FreePlayerArena",
-        "PLAYERDATA_FreeInteractions",
+        "FreeInteractions",
         "FreePlayerData",
         "Free",
-        "EVENT_FreeAllTimersForUnit"
+        "FreeAllTimersForUnit"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -260,7 +260,7 @@
       ]
     },
     {
-      "name": "PLAYER_ClearTargetIfMatch",
+      "name": "ClearTargetIfMatch",
       "address": "00534ab0",
       "lines": [
         {
@@ -270,7 +270,7 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_ClearTargetIfMatch",
+        "ClearTargetIfMatch",
         "GetTargetEx",
         "SetTargetUnitForDynamicUnit"
       ],
@@ -295,7 +295,7 @@
       ]
     },
     {
-      "name": "PLAYER_MoveToLocationWithTimeout",
+      "name": "MoveToLocationWithTimeout",
       "address": "00534ad0",
       "lines": [
         {
@@ -305,8 +305,8 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_MoveToLocationWithTimeout",
-        "PLRMODES_MoveToLocation",
+        "MoveToLocationWithTimeout",
+        "PlrModesMoveToLocation",
         "SetEvent"
       ],
       "usedTypes": [
@@ -335,7 +335,7 @@
       ]
     },
     {
-      "name": "PLAYER_PlaceItemInInventory",
+      "name": "sPlaceItemInInventory",
       "address": "00534b30",
       "lines": [
         {
@@ -345,11 +345,11 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_PlaceItemInInventory",
+        "sPlaceItemInInventory",
         "SetItemDataPage",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "SERVER_ItemToInventory",
+        "ItemToInventory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -382,7 +382,7 @@
       ]
     },
     {
-      "name": "PLAYER_EquipItemToBodyLoc",
+      "name": "sEquipItemToBodyLoc",
       "address": "00534bb0",
       "lines": [
         {
@@ -392,9 +392,9 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_EquipItemToBodyLoc",
+        "sEquipItemToBodyLoc",
         "GetBodyLocation",
-        "SERVER_EquipItemToBodyLoc",
+        "EquipItemToBodyLoc",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -423,7 +423,7 @@
       ]
     },
     {
-      "name": "PLAYER_PlaceItemInBelt",
+      "name": "sPlaceItemInBelt",
       "address": "00534c10",
       "lines": [
         {
@@ -433,9 +433,9 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_PlaceItemInBelt",
+        "sPlaceItemInBelt",
         "GetXPosFromDynamicPathUnit",
-        "ITEM_TryPlaceInBelt",
+        "TryPlaceInBelt",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -467,7 +467,7 @@
       ]
     },
     {
-      "name": "PLAYER_CreateStartItemUnit",
+      "name": "sCreateStartItemUnit",
       "address": "00534c70",
       "lines": [
         {
@@ -477,9 +477,9 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_CreateStartItemUnit",
+        "sCreateStartItemUnit",
         "GetLevel",
-        "ITEM_CreateFromTemplate",
+        "CreateFromTemplate",
         "GetStatList",
         "RemoveAndRecalc",
         "FreeStatList",
@@ -522,7 +522,7 @@
       ]
     },
     {
-      "name": "PLAYER_CreateStarterItems",
+      "name": "CreateStarterItems",
       "address": "00534d60",
       "lines": [
         {
@@ -532,22 +532,22 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_CreateStarterItems",
+        "CreateStarterItems",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
-        "PLAYER_CreateStartItemUnit",
+        "sCreateStartItemUnit",
         "EditItemDataItemFlag",
         "SetBodyLoc",
         "GetTxtItemTypesBeltable",
-        "PLAYER_PlaceItemInInventory",
+        "sPlaceItemInInventory",
         "ITEMSIsA",
         "GetMaxDurabilityFromUnit",
         "SetUnitStat",
-        "PLAYER_EquipItemToBodyLoc",
+        "sEquipItemToBodyLoc",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetXPos",
-        "ITEM_TryPlaceInBelt"
+        "TryPlaceInBelt"
       ],
       "usedTypes": [
         "D2CharItemStrc",
@@ -586,7 +586,7 @@
       ]
     },
     {
-      "name": "PLAYER_CreateAllStarterItems",
+      "name": "CreateAllStarterItems",
       "address": "00534f10",
       "lines": [
         {
@@ -596,8 +596,8 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_CreateAllStarterItems",
-        "PLAYER_CreateStarterItems"
+        "CreateAllStarterItems",
+        "CreateStarterItems"
       ],
       "usedTypes": [
         "D2CharItemStrc",
@@ -623,7 +623,7 @@
       ]
     },
     {
-      "name": "PLAYER_SendAllItemsToClient",
+      "name": "SendAllItemsToClient",
       "address": "00534f80",
       "lines": [
         {
@@ -633,7 +633,7 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_SendAllItemsToClient",
+        "SendAllItemsToClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -641,10 +641,10 @@
         "GetNextItem",
         "GetCarriedItem",
         "ItemGetItemDataD2InventoryGridType",
-        "Send0x9DItemEquip",
-        "CLIENTS_GetControlUnit",
-        "Send0x9CItemPutInContainer",
-        "Send0x9CItemPutInBelt"
+        "SendItemEquip",
+        "ClientGetControlUnit",
+        "SendItemPutInContainer",
+        "SendItemPutInBelt"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -695,7 +695,7 @@
       ]
     },
     {
-      "name": "PLAYER_ClearCutsceneFlag",
+      "name": "ClearCutsceneFlag",
       "address": "005350b0",
       "lines": [
         {
@@ -705,7 +705,7 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_ClearCutsceneFlag",
+        "ClearCutsceneFlag",
         "GetPlayerData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -725,7 +725,7 @@
       ]
     },
     {
-      "name": "PLAYER_EndInteraction",
+      "name": "EndInteraction",
       "address": "005350f0",
       "lines": [
         {
@@ -735,15 +735,15 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_EndInteraction",
+        "EndInteraction",
         "GetInteractInfo",
         "FindUnitFromTable",
-        "thunk_PLRTRADE_AbortTrade",
+        "PlrTradeAbortTradeThunk",
         "OnPlayerLeavesSummit",
-        "SUNITNPC_CloseNpcInteraction",
-        "OBJMODE_HandleObjectDeactivation",
+        "CloseNpcInteraction",
+        "ObjmodeHandleObjectDeactivation",
         "ItemsGetLine",
-        "CUBE_OnCubeInteractionEnd"
+        "CubeOnCubeInteractionEnd"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -765,7 +765,7 @@
       ]
     },
     {
-      "name": "PLAYER_CancelInteraction",
+      "name": "CancelInteraction",
       "address": "005351c0",
       "lines": [
         {
@@ -775,16 +775,16 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_CancelInteraction",
+        "CancelInteraction",
         "GetInteractInfo",
         "FindUnitFromTable",
         "ClickButton",
-        "SUNITNPC_CloseNpcInteraction",
-        "OBJMODE_HandleObjectDeactivation",
+        "CloseNpcInteraction",
+        "ObjmodeHandleObjectDeactivation",
         "ItemsGetLine",
-        "CUBE_OnCubeInteractionEnd",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x62_INTERACTION_STOP"
+        "CubeOnCubeInteractionEnd",
+        "UnitGetClient",
+        "SendInteractionStop"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -808,7 +808,7 @@
       ]
     },
     {
-      "name": "PLAYER_PlaceCorpse",
+      "name": "PlaceCorpse",
       "address": "005352c0",
       "lines": [
         {
@@ -818,7 +818,7 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_PlaceCorpse",
+        "PlaceCorpse",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -827,9 +827,9 @@
         "GetCollisionTypeAt",
         "ChangeAnimMode",
         "SetState",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "GetOwnerGUID",
-        "NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender"
+        "SendCorpseAssignSender"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -859,7 +859,7 @@
       ]
     },
     {
-      "name": "PLAYER_SetUniqueId",
+      "name": "SetUniqueId",
       "address": "005353b0",
       "lines": [
         {
@@ -869,7 +869,7 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_SetUniqueId",
+        "SetUniqueId",
         "GetPlayerData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -925,7 +925,7 @@
       ]
     },
     {
-      "name": "PLAYER_DestroyPortalPair",
+      "name": "DestroyPortalPair",
       "address": "00535430",
       "lines": [
         {
@@ -935,11 +935,11 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_DestroyPortalPair",
+        "DestroyPortalPair",
         "GetPlayerData",
         "FindUnitFromTable",
         "OnPlayerLeaveArreatSummit",
-        "UNITS_FindPortalOwnerUnit",
+        "FindPortalOwnerUnit",
         "UnitGetRoom",
         "AllocDrlgDelete",
         "FreeServerUnit",
@@ -968,7 +968,7 @@
       ]
     },
     {
-      "name": "GOLD_DropGoldFromInventory",
+      "name": "GoldDropGoldFromInventory",
       "address": "00535510",
       "lines": [
         {
@@ -978,12 +978,12 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "GOLD_DropGoldFromInventory",
+        "GoldDropGoldFromInventory",
         "FindUnitFromTable",
         "StatsGetCurrentStat",
         "GetInventoryGoldLimit",
         "GetCoords",
-        "DROP_SpawnGoldPiles",
+        "SpawnGoldPiles",
         "GetType",
         "StoreOwner",
         "SetStat"
@@ -1030,7 +1030,7 @@
         "GetInteractInfo",
         "GetPlayerData",
         "FindUnitFromTable",
-        "PLRTRADE_ValidateAndInitiateTrade",
+        "PlrTradeCheckAndInitiateTrade",
         "NpcStateIsntZero",
         "ClearInteractInfo"
       ],
@@ -1069,7 +1069,7 @@
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
         "SetHotkey",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "SetGotkeyInfo"
       ],
       "usedTypes": [
@@ -1109,7 +1109,7 @@
       ]
     },
     {
-      "name": "PLAYER_CountLivingPlayerInLevelCallback",
+      "name": "CountLivingPlayerInLevelCallback",
       "address": "005356f0",
       "lines": [
         {
@@ -1119,7 +1119,7 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_CountLivingPlayerInLevelCallback",
+        "CountLivingPlayerInLevelCallback",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom"
       ],
@@ -1147,7 +1147,7 @@
       ]
     },
     {
-      "name": "PLAYER_CountLivingPlayersInLevel",
+      "name": "CountLivingPlayersInLevel",
       "address": "00535730",
       "lines": [
         {
@@ -1157,7 +1157,7 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_CountLivingPlayersInLevel",
+        "CountLivingPlayersInLevel",
         "IterateAllUnits"
       ],
       "usedTypes": [
@@ -1179,7 +1179,7 @@
       ]
     },
     {
-      "name": "PLAYER_CountLivingPlayersCallback",
+      "name": "CountLivingPlayersCallback",
       "address": "00535760",
       "lines": [
         {
@@ -1189,7 +1189,7 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_CountLivingPlayersCallback",
+        "CountLivingPlayersCallback",
         "CheckForModeZeroDeath"
       ],
       "usedTypes": [
@@ -1213,7 +1213,7 @@
       ]
     },
     {
-      "name": "COMMAND_playersX",
+      "name": "CommandPlayersX",
       "address": "00535780",
       "lines": [
         {
@@ -1223,7 +1223,7 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "COMMAND_playersX"
+        "CommandPlayersX"
       ],
       "dh": "24d1587e",
       "paramStorage": [
@@ -1234,7 +1234,7 @@
       ]
     },
     {
-      "name": "SERVER_GAME_CountPlayers",
+      "name": "CountPlayers",
       "address": "00535790",
       "lines": [
         {
@@ -1244,7 +1244,7 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "SERVER_GAME_CountPlayers",
+        "CountPlayers",
         "IterateAllUnits"
       ],
       "usedTypes": [
@@ -1260,7 +1260,7 @@
       ]
     },
     {
-      "name": "PLAYER_ApplyGoldPenaltyOnDeath",
+      "name": "sApplyGoldPenaltyOnDeath",
       "address": "005357d0",
       "lines": [
         {
@@ -1270,12 +1270,12 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_ApplyGoldPenaltyOnDeath",
+        "sApplyGoldPenaltyOnDeath",
         "StatsGetCurrentStat",
         "GetOwnerUnit",
         "GetStashGoldLimit",
         "SetUnitStat",
-        "GOLD_DropGoldFromInventory",
+        "GoldDropGoldFromInventory",
         "GetInventoryGoldLimit"
       ],
       "usedTypes": [
@@ -1300,7 +1300,7 @@
       ]
     },
     {
-      "name": "EXP_ApplyDeathExpPenalty",
+      "name": "ExpApplyDeathExpPenalty",
       "address": "005359f0",
       "lines": [
         {
@@ -1310,11 +1310,11 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "EXP_ApplyDeathExpPenalty",
+        "ExpApplyDeathExpPenalty",
         "GetDifficultyLevels",
         "StatsGetCurrentStat",
         "ExperienceGetLineLevel",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "SetExperienceLoss",
         "SetUnitStat"
       ],
@@ -1338,7 +1338,7 @@
       ]
     },
     {
-      "name": "PLAYER_HandleDeathPenalties",
+      "name": "HandleDeathPenalties",
       "address": "00535ab0",
       "lines": [
         {
@@ -1348,10 +1348,10 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_HandleDeathPenalties",
-        "PLAYER_ApplyGoldPenaltyOnDeath",
+        "HandleDeathPenalties",
+        "sApplyGoldPenaltyOnDeath",
         "GetOwnerUnit",
-        "EXP_ApplyDeathExpPenalty"
+        "ExpApplyDeathExpPenalty"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1374,7 +1374,7 @@
       ]
     },
     {
-      "name": "PLAYER_CheckIsHostileToPlayer",
+      "name": "CheckIsHostileToPlayer",
       "address": "00535af0",
       "lines": [
         {
@@ -1384,8 +1384,8 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_CheckIsHostileToPlayer",
-        "PLAYERLIST_GetFlagsMasked"
+        "CheckIsHostileToPlayer",
+        "GetFlagsMasked"
       ],
       "usedTypes": [
         "D2PlayerHostileCheckArgStrc",
@@ -1410,7 +1410,7 @@
       ]
     },
     {
-      "name": "PLAYER_HasHostilePlayer",
+      "name": "HasHostilePlayer",
       "address": "00535b10",
       "lines": [
         {
@@ -1420,7 +1420,7 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_HasHostilePlayer",
+        "HasHostilePlayer",
         "IterateAllUnits"
       ],
       "usedTypes": [
@@ -1441,7 +1441,7 @@
       ]
     },
     {
-      "name": "PLAYER_CheckPlayerIsHostileToThis",
+      "name": "CheckPlayerIsHostileToThis",
       "address": "00535b50",
       "lines": [
         {
@@ -1451,8 +1451,8 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_CheckPlayerIsHostileToThis",
-        "PLAYERLIST_GetFlagsMasked"
+        "CheckPlayerIsHostileToThis",
+        "GetFlagsMasked"
       ],
       "usedTypes": [
         "D2PlayerHostileCheckArgStrc",
@@ -1477,7 +1477,7 @@
       ]
     },
     {
-      "name": "PLAYER_CountPlayersWithFilter2",
+      "name": "CountPlayersWithFilter2",
       "address": "00535b80",
       "lines": [
         {
@@ -1487,7 +1487,7 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_CountPlayersWithFilter2",
+        "CountPlayersWithFilter2",
         "IterateAllUnits"
       ],
       "usedTypes": [
@@ -1508,7 +1508,7 @@
       ]
     },
     {
-      "name": "PLAYER_GetActiveWeaponForSkill",
+      "name": "GetActiveWeaponForSkill",
       "address": "00535bc0",
       "lines": [
         {
@@ -1518,7 +1518,7 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "PLAYER_GetActiveWeaponForSkill",
+        "GetActiveWeaponForSkill",
         "GetEquippedWeaponInfo",
         "CanDualWield",
         "GetCurrentSkill",
@@ -1545,7 +1545,7 @@
       ]
     },
     {
-      "name": "EQUIPMENT_RecalcDualWieldWeaponStats",
+      "name": "EquipmentRecalcDualWieldWeaponStats",
       "address": "00535d10",
       "lines": [
         {
@@ -1556,12 +1556,12 @@
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
         "SetItemStatActive",
-        "EQUIPMENT_RecalcDualWieldWeaponStats",
+        "EquipmentRecalcDualWieldWeaponStats",
         "GetEquipedWeapon",
         "SeverItemGetOwner",
         "GetPrimaryWeapon",
         "CanDualWield",
-        "PLAYER_GetActiveWeaponForSkill"
+        "GetActiveWeaponForSkill"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1580,7 +1580,7 @@
       ]
     },
     {
-      "name": "WEAPON_ApplyEquippedWeaponStats",
+      "name": "WeaponApplyEquippedWeaponStats",
       "address": "00535e20",
       "lines": [
         {
@@ -1590,7 +1590,7 @@
       ],
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
-        "WEAPON_ApplyEquippedWeaponStats",
+        "WeaponApplyEquippedWeaponStats",
         "GetEquipedWeapon",
         "SeverItemGetOwner",
         "SetItemStatActive",

@@ -200,7 +200,7 @@
       "calledFunctions": [
         "SetupRecording",
         "LoadGameRecordFromFile",
-        "GAME_SetForcedGameSeed"
+        "SetForcedGameSeed"
       ],
       "dh": "0d902553"
     },

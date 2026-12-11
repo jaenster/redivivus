@@ -534,7 +534,7 @@ int __stdcall GetSpellIcon(struct D2UnitStrc * pUnit);
 int32_t __stdcall GetTxtItemTypesStaffmods(struct D2UnitStrc * pUnit);
 uint8_t __stdcall GetMaxSockCount(struct D2UnitStrc * pUnit);
 // Determines and assigns the socket count for an item unit during socketing. Computes the maximum allowed sockets from the item's grid area (width*height, capped at 6), then clamps further by item quality (magic=4, rare=2, crafted/tampered=3, set/unique use existing stat or force 1). Calls GetMaxSockCount for a hard cap, rolls the final count, sets ITEMFLAG_SOCKETED, and writes UNITSTAT_item_numsockets via SetUnitStat.
-void __stdcall ITEM_RollSocketCount(struct D2UnitStrc * pUnit, int nMaxSocksRandom);
+void __stdcall RollSocketCount(struct D2UnitStrc * pUnit, int nMaxSocksRandom);
 uint32_t __stdcall IsSocketable(struct D2UnitStrc * pUnit);
 // Determines which runeword (if any) an item currently forms from its socketed runes. Collects the class-ids of the items socketed into pItem, then scans the runes.txt rune table for a completed row whose rune sequence exactly matches the socketed runes (in order, count == socket count) and whose itype/etype constraints the base item satisfies (must be of an allowed itype and not of any excluded etype) via IsOfType. Returns the matching D2RuneTableStrc row, or NULL if none / the item is ineligible (not a normal-quality non-quest socketed item, or has no inventory). Read-only lookup, no state change.
 struct D2RuneTableStrc * __stdcall CalcRunewordByItem(struct D2UnitStrc * pItem);

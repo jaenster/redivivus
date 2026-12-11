@@ -4561,7 +4561,7 @@
       ]
     },
     {
-      "name": "ITEM_RollSocketCount",
+      "name": "RollSocketCount",
       "address": "0062bcb0",
       "lines": [
         {
@@ -4571,7 +4571,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ITEM_RollSocketCount",
+        "RollSocketCount",
         "ItemsGetLine",
         "StatsGetCurrentStat",
         "GetMaxSockCount",

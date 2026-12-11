@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Skills/SkillBar.cpp",
   "functions": [
     {
-      "name": "SKILLBAR_SrvStFn32_StrikeWithAuraState",
+      "name": "SrvStFuncStrikeWithAuraState",
       "address": "005d7ea0",
       "lines": [
         {
@@ -14,18 +14,18 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLBAR_SrvStFn32_StrikeWithAuraState",
+        "SrvStFuncStrikeWithAuraState",
         "GetTargetEx",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "D2GetSkillCalc",
-        "SKILLS_ApplyAttackRateBuff",
+        "ApplyAttackRateBuff",
         "memset",
         "CalcToHit",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "SetDamageOnEvent",
-        "DAMAGE_CalculateAndApplyDamage",
-        "DAMAGE_FindCombatEntry",
+        "DamageCalcAndApplyDamage",
+        "DamageFindCombatEntry",
         "GetStatsByState",
         "AllocStatList",
         "SetState",
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_SrvStFn33_TargetRevivableCorpse",
+      "name": "SrvStFuncTargetRevivableCorpse",
       "address": "005d80c0",
       "lines": [
         {
@@ -77,7 +77,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLBAR_SrvStFn33_TargetRevivableCorpse",
+        "SrvStFuncTargetRevivableCorpse",
         "GetTargetEx",
         "IsCorpseValidForRevive",
         "StatsGetState"
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "name": "SKILLAMZ_CreateLightningFuryBolts",
+      "name": "sCreateLightningFuryBolts",
       "address": "005d8100",
       "lines": [
         {
@@ -120,7 +120,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLAMZ_CreateLightningFuryBolts",
+        "sCreateLightningFuryBolts",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
@@ -154,7 +154,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_069_FindPotion",
+      "name": "SrvDoFuncFindPotion",
       "address": "005d81c0",
       "lines": [
         {
@@ -164,7 +164,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "Skills_SrvDoFunc_069_FindPotion",
+        "SrvDoFuncFindPotion",
         "GetTargetEx",
         "IsCorpseValidForRevive",
         "StatsGetState",
@@ -172,8 +172,8 @@
         "RoomLinkUnitToUpdateList",
         "D2GetSkillCalc",
         "UnitGetModuloFromSeed",
-        "SKILLAMZ_CreateLightningFuryBolts",
-        "SKILLS_DropItemByCode"
+        "sCreateLightningFuryBolts",
+        "DropItemByCode"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -204,7 +204,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_ApplyWarCryBuff",
+      "name": "ApplyWarCryBuff",
       "address": "005d8290",
       "lines": [
         {
@@ -214,7 +214,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLBAR_ApplyWarCryBuff",
+        "ApplyWarCryBuff",
         "D2GetSkillCalc",
         "GetStatsByState",
         "AllocStatList",
@@ -225,7 +225,7 @@
         "SetStatListTimeout",
         "SetEvent",
         "D2SetAurastatsFromSkills",
-        "SKILLS_UpdatePassivesAndPets"
+        "UpdatePassivesAndPets"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -261,7 +261,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_068_WarCry",
+      "name": "SrvDoFuncWarCry",
       "address": "005d83e0",
       "lines": [
         {
@@ -271,10 +271,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "Skills_SrvDoFunc_068_WarCry",
-        "SKILLASS_GetChargeUpMissile",
+        "SrvDoFuncWarCry",
+        "GetChargeUpMissile",
         "SKILLS_CreateMissileRing",
-        "SKILLBAR_ApplyWarCryBuff"
+        "ApplyWarCryBuff"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -304,7 +304,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_070_DoubleSwing",
+      "name": "SrvDoFuncDoubleSwing",
       "address": "005d8470",
       "lines": [
         {
@@ -314,13 +314,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "Skills_SrvDoFunc_070_DoubleSwing",
+        "SrvDoFuncDoubleSwing",
         "GetTargetEx",
         "GetMeleeRangePlusFour",
-        "SKILLS_FindNextUnitInAreaByGUID",
+        "FindNextUnitInAreaByGUID",
         "SetTargetUnitForDynamicUnit",
-        "SKILLBAR_SrvStFn32_StrikeWithAuraState",
-        "DAMAGE_ProcessCombatQueueEntry"
+        "SrvStFuncStrikeWithAuraState",
+        "DamageProcessCombatQueueEntry"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -350,7 +350,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_Callback_FindTargetForTaunt",
+      "name": "CallbackFindTargetForTaunt",
       "address": "005d8510",
       "lines": [
         {
@@ -360,8 +360,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLBAR_Callback_FindTargetForTaunt",
-        "SKILLS_CanSwitchAi",
+        "CallbackFindTargetForTaunt",
+        "CanSwitchAi",
         "CheckForModeZeroDeath",
         "GetOwnerData"
       ],
@@ -383,7 +383,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_071_Taunt",
+      "name": "SrvDoFuncTaunt",
       "address": "005d8570",
       "lines": [
         {
@@ -393,18 +393,18 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "Skills_SrvDoFunc_071_Taunt",
+        "SrvDoFuncTaunt",
         "GetTargetEx",
-        "SKILLBAR_Callback_FindTargetForTaunt",
-        "UNITS_CheckIfCanAttackTarget",
-        "SKILLS_ApplyAreaHitAtUnit",
+        "CallbackFindTargetForTaunt",
+        "CheckIfCanAttackTarget",
+        "ApplyAreaHitAtUnit",
         "D2GetSkillCalc",
         "memset",
         "ItemStatCostGetLine",
-        "SKILLNEC_ApplyCurseToUnit",
+        "ApplyCurseToUnit",
         "SetArgsIfNotNeg0x29a",
         "SetOwnerGUIDAndType",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent",
         "SetTargetUnitForDynamicUnit"
       ],
@@ -438,7 +438,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_SrvStFn34_FindItem",
+      "name": "SrvStFuncFindItem",
       "address": "005d8760",
       "lines": [
         {
@@ -448,7 +448,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLBAR_SrvStFn34_FindItem",
+        "SrvStFuncFindItem",
         "GetTargetEx",
         "IsSelectableCorpse"
       ],
@@ -479,7 +479,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_072_FindItem",
+      "name": "SrvDoFuncFindItem",
       "address": "005d8780",
       "lines": [
         {
@@ -489,7 +489,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "Skills_SrvDoFunc_072_FindItem",
+        "SrvDoFuncFindItem",
         "GetTargetEx",
         "IsSelectableCorpse",
         "StatsGetState",
@@ -528,7 +528,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_074_DoubleThrow",
+      "name": "SrvDoFuncDoubleThrow",
       "address": "005d88b0",
       "lines": [
         {
@@ -539,11 +539,11 @@
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
         "CreatingAMissile",
-        "Skills_SrvDoFunc_074_DoubleThrow",
-        "PLAYER_GetActiveWeaponForSkill",
+        "SrvDoFuncDoubleThrow",
+        "GetActiveWeaponForSkill",
         "GetItemsTxtMissileType",
         "ITEMSIsA",
-        "SKILLS_CreateMissileFromUnit",
+        "CreateMissileFromUnit",
         "CalcToHit",
         "AddUnitStat",
         "D2GetSkillCalc"
@@ -579,7 +579,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_075_GrimWard",
+      "name": "SrvDoFuncGrimWard",
       "address": "005d89b0",
       "lines": [
         {
@@ -589,7 +589,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "Skills_SrvDoFunc_075_GrimWard",
+        "SrvDoFuncGrimWard",
         "GetTargetEx",
         "IsCorpseValidForRevive",
         "GetXPosFromDynamicPathUnit",
@@ -637,7 +637,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_SkillMeleeAttack",
+      "name": "SkillMeleeAttack",
       "address": "005d8b10",
       "lines": [
         {
@@ -647,15 +647,15 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLBAR_SkillMeleeAttack",
+        "SkillMeleeAttack",
         "SetTargetUnitForDynamicUnit",
         "memset",
         "CalcToHit",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "D2GetSkillCalc",
         "SetDamageOnEvent",
-        "DAMAGE_CalculateAndApplyDamage",
-        "DAMAGE_ProcessCombatQueueEntry",
+        "DamageCalcAndApplyDamage",
+        "DamageProcessCombatQueueEntry",
         "GetCurrentSkill",
         "SetParam1"
       ],
@@ -694,7 +694,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_ApplyFrenzyStack",
+      "name": "ApplyFrenzyStack",
       "address": "005d8c70",
       "lines": [
         {
@@ -704,7 +704,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLBAR_ApplyFrenzyStack",
+        "ApplyFrenzyStack",
         "GetCurrentSkill",
         "GetParam1",
         "D2GetSkillCalc",
@@ -751,7 +751,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_009_FrenzyMeleeHit",
+      "name": "SrvDoFuncFrenzyMeleeHit",
       "address": "005d8e00",
       "lines": [
         {
@@ -761,16 +761,16 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "Skills_SrvDoFunc_009_FrenzyMeleeHit",
+        "SrvDoFuncFrenzyMeleeHit",
         "GetTargetEx",
-        "DAMAGE_ProcessCombatQueueEntry",
-        "DAMAGE_RemoveDamageListEntry",
-        "PLRMODES_CheckWeaponQuantityAndDurability",
-        "PLRMODES_BreakZeroDurabilityWeapons",
-        "SKILLBAR_ApplyFrenzyStack",
-        "SKILLBAR_SkillMeleeAttack",
+        "DamageProcessCombatQueueEntry",
+        "DamageRemoveDamageListEntry",
+        "PlrModesCheckWeaponQuantityAndDurability",
+        "PlrModesBreakZeroDurabilityWeapons",
+        "ApplyFrenzyStack",
+        "SkillMeleeAttack",
         "GetMeleeRangePlusFour",
-        "SKILLS_FindNextUnitInAreaByGUID"
+        "FindNextUnitInAreaByGUID"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -800,7 +800,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_StateCallback_Whirlwind",
+      "name": "StateCallbackWhirlwind",
       "address": "005d8ef0",
       "lines": [
         {
@@ -810,14 +810,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLBAR_StateCallback_Whirlwind",
+        "StateCallbackWhirlwind",
         "GetGamePointer",
-        "SUNITEVENT_RemoveEventsByQueueAndOwner",
+        "RemoveEventsByQueueAndOwner",
         "CheckForModeZeroDeath",
         "StatesDoesStateStayOnDeath",
         "SetState",
         "UpdateAnimSpeed",
-        "SKILLS_UpdatePassivesAndPets"
+        "UpdatePassivesAndPets"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -844,7 +844,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_SrvStFn38_Whirlwind",
+      "name": "SrvStFuncWhirlwind",
       "address": "005d8f50",
       "lines": [
         {
@@ -855,18 +855,18 @@
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
         "SetStateWithExpiryTime",
-        "SKILLBAR_SrvStFn38_Whirlwind",
+        "SrvStFuncWhirlwind",
         "GetSkillByEnum",
-        "SKILLS_GetTargetOrCursorPos",
-        "UnitQueuePacket0xA5",
+        "GetTargetOrCursorPos",
+        "QueueEndSkillMove",
         "StatsGetState",
         "GetTargetEx",
         "IsInMeleeRange",
-        "SKILLS_ForceAttackTarget",
+        "ForceAttackTarget",
         "SetMoveTestCollisionMask",
         "SetPathType",
         "CalcPath",
-        "SKILLS_GetUnitWalkVelocity",
+        "GetUnitWalkVelocity",
         "SetVelocities",
         "GetPathPoint",
         "GetUnitCollisionPattern",
@@ -884,7 +884,7 @@
         "D2SetAurastatsFromSkills",
         "D2SetPassiveStatsFromSkills",
         "D2AddStatToStatsListEx",
-        "SUNITEVENT_RemoveEventsByQueueAndOwner",
+        "RemoveEventsByQueueAndOwner",
         "D2SetAuraEvent",
         "D2StatesTogglegfx"
       ],
@@ -926,7 +926,7 @@
       ]
     },
     {
-      "name": "SKILLAMZ_GetPlagueJavelinCloudCount",
+      "name": "sGetPlagueJavelinCloudCount",
       "address": "005d92d0",
       "lines": [
         {
@@ -936,7 +936,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLAMZ_GetPlagueJavelinCloudCount",
+        "sGetPlagueJavelinCloudCount",
         "FindWornItemByType",
         "ITEMSIsA"
       ],
@@ -954,7 +954,7 @@
       ]
     },
     {
-      "name": "SKILLAMZ_CreatePlagueJavelinClouds",
+      "name": "sCreatePlagueJavelinClouds",
       "address": "005d9320",
       "lines": [
         {
@@ -964,12 +964,12 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLAMZ_CreatePlagueJavelinClouds",
+        "sCreatePlagueJavelinClouds",
         "GetParam4",
         "SetParam4",
-        "PLAYER_GetActiveWeaponForSkill",
+        "GetActiveWeaponForSkill",
         "CalcWeaponAttackSpeed",
-        "SKILLAMZ_GetPlagueJavelinCloudCount"
+        "sGetPlagueJavelinCloudCount"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -995,7 +995,7 @@
       ]
     },
     {
-      "name": "SKILL_DeactivateAndRestoreCollision",
+      "name": "DeactivateAndRestoreCollision",
       "address": "005d9460",
       "lines": [
         {
@@ -1005,10 +1005,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILL_DeactivateAndRestoreCollision",
+        "DeactivateAndRestoreCollision",
         "SetFlags",
         "SetUninterruptableState",
-        "UnitQueuePacket0xA5",
+        "QueueEndSkillMove",
         "GetUnitCollisionPattern",
         "UnitGetRoom",
         "RemoveCollisionType",
@@ -1060,7 +1060,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_076_Whirlwind",
+      "name": "SrvDoFuncWhirlwind",
       "address": "005d9580",
       "lines": [
         {
@@ -1070,26 +1070,26 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "Skills_SrvDoFunc_076_Whirlwind",
+        "SrvDoFuncWhirlwind",
         "GetSkillByEnum",
         "GetParam1",
         "GetParam2",
-        "SKILL_DeactivateAndRestoreCollision",
+        "DeactivateAndRestoreCollision",
         "GetFlags",
         "CheckForModeZeroDeath",
         "SetSequenceFrame",
-        "UNITS_SetupAnimTimerEventsFromFrame",
-        "SKILLAMZ_CreatePlagueJavelinClouds",
+        "InitAnimTimerEventsFromFrame",
+        "sCreatePlagueJavelinClouds",
         "GetParam3",
-        "SKILLS_FindNextUnitInAreaByGUID",
+        "FindNextUnitInAreaByGUID",
         "SetParam3",
         "memset",
         "CalcToHit",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "D2GetSkillCalc",
         "SetDamageOnEvent",
-        "DAMAGE_CalculateAndApplyDamage",
-        "DAMAGE_ProcessCombatQueueEntry",
+        "DamageCalcAndApplyDamage",
+        "DamageProcessCombatQueueEntry",
         "SetFlags"
       ],
       "usedTypes": [
@@ -1124,7 +1124,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_SrvStFn39_Berserk",
+      "name": "SrvStFuncBerserk",
       "address": "005d97f0",
       "lines": [
         {
@@ -1134,14 +1134,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLBAR_SrvStFn39_Berserk",
+        "SrvStFuncBerserk",
         "GetTargetEx",
         "memset",
         "CalcToHit",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "D2GetSkillCalc",
         "SetDamageOnEvent",
-        "DAMAGE_CalculateAndApplyDamage",
+        "DamageCalcAndApplyDamage",
         "GetStatsByState",
         "AllocStatList",
         "SetState",
@@ -1183,7 +1183,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_FindValidLeapTarget",
+      "name": "sFindValidLeapTarget",
       "address": "005d9a10",
       "lines": [
         {
@@ -1193,7 +1193,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLBAR_FindValidLeapTarget",
+        "sFindValidLeapTarget",
         "GetXPos",
         "GetYPos",
         "D2GetSkillCalc",
@@ -1242,7 +1242,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_InitChargeTarget",
+      "name": "sInitChargeTarget",
       "address": "005d9c80",
       "lines": [
         {
@@ -1252,10 +1252,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLBAR_InitChargeTarget",
+        "sInitChargeTarget",
         "RecalculateCombatStats",
         "AttackTarget",
-        "DAMAGE_ProcessCombatQueueEntry",
+        "DamageProcessCombatQueueEntry",
         "SetParam3",
         "SetParam4"
       ],
@@ -1285,7 +1285,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_CanTargetPosition",
+      "name": "sCanTargetPosition",
       "address": "005d9ce0",
       "lines": [
         {
@@ -1295,7 +1295,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLBAR_CanTargetPosition",
+        "sCanTargetPosition",
         "UnitGetRoom",
         "DungeonFindRoomGame",
         "DrlgRoomIsRoomInTown"
@@ -1327,7 +1327,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_SrvStFn40_Leap",
+      "name": "SrvStFuncLeap",
       "address": "005d9d50",
       "lines": [
         {
@@ -1337,14 +1337,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLBAR_SrvStFn40_Leap",
+        "SrvStFuncLeap",
         "GetCurrentSkill",
-        "SKILLS_GetTargetOrCursorPos",
-        "SKILLBAR_CanTargetPosition",
-        "SKILLBAR_FindValidLeapTarget",
+        "GetTargetOrCursorPos",
+        "sCanTargetPosition",
+        "sFindValidLeapTarget",
         "GetTargetEx",
         "SetParam4",
-        "SKILLBAR_InitChargeTarget",
+        "sInitChargeTarget",
         "CheckForModeZeroDeath",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -1394,7 +1394,7 @@
       ]
     },
     {
-      "name": "SKILL_InitTransportPath",
+      "name": "sInitTransportPath",
       "address": "005d9f70",
       "lines": [
         {
@@ -1404,7 +1404,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILL_InitTransportPath",
+        "sInitTransportPath",
         "SetFlags",
         "SetMoveTestCollisionMask",
         "ChangeCollisionType",
@@ -1439,7 +1439,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_CalculateChargePath",
+      "name": "sCalcChargePath",
       "address": "005da020",
       "lines": [
         {
@@ -1449,7 +1449,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLBAR_CalculateChargePath",
+        "sCalcChargePath",
         "GetParam4",
         "GetParam3",
         "FindUnitFromTable",
@@ -1504,7 +1504,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_UpdateLeap",
+      "name": "sUpdateLeap",
       "address": "005da120",
       "lines": [
         {
@@ -1514,7 +1514,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLBAR_UpdateLeap",
+        "sUpdateLeap",
         "UnitGetRoom",
         "GetParam1",
         "GetParam2",
@@ -1527,13 +1527,13 @@
         "SetMoveTestCollisionMask",
         "SetPathType",
         "SetFlags",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent",
-        "SKILLBAR_CalculateChargePath",
+        "sCalcChargePath",
         "SetUninterruptableState",
         "GetSkillId",
-        "UnitQueuePacket0xA5",
-        "UNITS_SetupAnimTimerEventsFromFrame",
+        "QueueEndSkillMove",
+        "InitAnimTimerEventsFromFrame",
         "GetDistanceToXY",
         "SetSequenceFrame"
       ],
@@ -1565,7 +1565,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_077_Leap",
+      "name": "SrvDoFuncLeap",
       "address": "005da370",
       "lines": [
         {
@@ -1575,16 +1575,16 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "Skills_SrvDoFunc_077_Leap",
+        "SrvDoFuncLeap",
         "GetSkillByEnum",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "GetFlags",
-        "SKILL_InitTransportPath",
+        "sInitTransportPath",
         "SetFlags",
-        "SKILLBAR_UpdateLeap",
+        "sUpdateLeap",
         "memset",
         "D2GetSkillCalc",
-        "SKILLS_ApplyAreaDamage"
+        "ApplyAreaDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1617,7 +1617,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_AcquireNextTarget",
+      "name": "sAcquireNextTarget",
       "address": "005da490",
       "lines": [
         {
@@ -1627,14 +1627,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLBAR_AcquireNextTarget",
+        "sAcquireNextTarget",
         "GetTargetEx",
         "IsInMeleeRange",
         "GetParam3",
         "GetParam4",
         "FindUnitFromTable",
         "GetMeleeRangePlusFour",
-        "SKILLS_FindNextUnitInAreaByGUID",
+        "FindNextUnitInAreaByGUID",
         "SetParam3",
         "SetParam4"
       ],
@@ -1663,7 +1663,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_SrvStFn41_LeapAttack",
+      "name": "SrvStFuncLeapAttack",
       "address": "005da540",
       "lines": [
         {
@@ -1673,12 +1673,12 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLBAR_SrvStFn41_LeapAttack",
+        "SrvStFuncLeapAttack",
         "GetSkillByEnum",
         "GetTargetEx",
         "FindTeleportPosition",
         "IsInMeleeRange",
-        "SKILLS_ForceAttackTarget",
+        "ForceAttackTarget",
         "UnitGetRoom",
         "GetUnitCollisionPattern",
         "AddCollisionType",
@@ -1690,7 +1690,7 @@
         "SetFlags",
         "SetState",
         "StatsGetState",
-        "SKILL_ApplyStunState"
+        "ApplyStunState"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1723,7 +1723,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_WhirlwindHitCycle",
+      "name": "sWhirlwindHitCycle",
       "address": "005da660",
       "lines": [
         {
@@ -1733,17 +1733,17 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "SKILLBAR_WhirlwindHitCycle",
+        "sWhirlwindHitCycle",
         "GetSkillByEnum",
-        "SKILLBAR_AcquireNextTarget",
+        "sAcquireNextTarget",
         "memset",
         "CalcToHit",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "GetHitClassForPlayerOrMonster",
         "D2GetSkillCalc",
         "SetDamageOnEvent",
-        "DAMAGE_CalculateAndApplyDamage",
-        "DAMAGE_ProcessCombatQueueEntry",
+        "DamageCalcAndApplyDamage",
+        "DamageProcessCombatQueueEntry",
         "SetOverlay",
         "GetStatsByState",
         "RemoveAndRecalc",
@@ -1781,7 +1781,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_078_LeapAttack",
+      "name": "SrvDoFuncLeapAttack",
       "address": "005da7e0",
       "lines": [
         {
@@ -1791,17 +1791,17 @@
       ],
       "namespace": "D2Game::SKILLS::SkillBar",
       "calledFunctions": [
-        "Skills_SrvDoFunc_078_LeapAttack",
+        "SrvDoFuncLeapAttack",
         "GetSkillByEnum",
         "GetFlags",
-        "SKILL_InitTransportPath",
-        "SKILLBAR_WhirlwindHitCycle",
+        "sInitTransportPath",
+        "sWhirlwindHitCycle",
         "SetFlags",
-        "SKILLBAR_UpdateLeap",
-        "SKILLBAR_AcquireNextTarget",
-        "EVENT_RemoveUnitTimersByType",
+        "sUpdateLeap",
+        "sAcquireNextTarget",
+        "RemoveUnitTimersByType",
         "SetEvent",
-        "UNITS_SetupAnimTimerEventsFromFrame"
+        "InitAnimTimerEventsFromFrame"
       ],
       "usedTypes": [
         "D2SkillStrc",

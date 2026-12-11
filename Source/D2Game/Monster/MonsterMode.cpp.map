@@ -415,7 +415,7 @@
         "Free",
         "RoomLinkUnitToUpdateList",
         "RemoveMinionsFromAiIfFlag1Set2Not",
-        "MONSTER_FreeUnitNodes",
+        "MonsterFreeUnitNodes",
         "RecalcAfterRemove",
         "UnitIsMarkedBoss",
         "StatesFilterStatesByContext",
@@ -476,7 +476,7 @@
         "FindUnitFromTable",
         "GetQuestBitBuffer",
         "GetQuestState",
-        "SERVER_ITEM_RollItemAndGetTreasureClass",
+        "RollItemAndGetTreasureClass",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -612,20 +612,20 @@
         "GetUnitStat",
         "StatsGetState",
         "SetEvent",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "GetMaxLifeFromUnit",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "SetUnitStat",
         "GetHpPercent128",
-        "UnitQueuePacket0xAB",
+        "QueueUnitLifePercent",
         "GetStatsByState",
         "GetOwnerGUID",
         "GetOwnerType",
         "FindUnitFromTable",
         "SetState",
-        "SERVER_KillMonster",
-        "UNITEVENT_DispatchEventsByType"
+        "KillMonster",
+        "DispatchEventsByType"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -793,7 +793,7 @@
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
         "MonmodeRemoveModeChangeTimer",
-        "EVENT_RemoveUnitTimersByType"
+        "RemoveUnitTimersByType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -830,9 +830,9 @@
         "memset",
         "StatsGetCurrentStat",
         "StatsGetState",
-        "DAMAGE_ApplyDefensiveReduction",
-        "DAMAGE_ApplyDamageToUnit",
-        "SERVER_GetHitCalculation"
+        "DamageApplyDefensiveReduction",
+        "DamageApplyDamageToUnit",
+        "GetHitCalculation"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -873,8 +873,8 @@
         "GetFreeCoordinatesWithNeighboorRooms",
         "StatsGetAlignment",
         "UnitCastSkill",
-        "EVENT_RemoveUnitTimersByType",
-        "SERVER_KillMonster"
+        "RemoveUnitTimersByType",
+        "KillMonster"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -927,7 +927,7 @@
         "_allmul",
         "_alldiv",
         "RandomRandomNumberSelector",
-        "DAMAGE_ApplyAreaOfEffectDamage",
+        "DamageApplyAreaOfEffectDamage",
         "MonmodeOwnerCastOrDie",
         "sApplyDeathAreaDamage"
       ],
@@ -970,11 +970,11 @@
       "calledFunctions": [
         "MonmodeHandleSpecialEndDeath",
         "FreeCombatAndChangeAnimMode",
-        "UNITEVENT_DispatchEventsByType",
+        "DispatchEventsByType",
         "TransformMonsterClass",
         "RescheduleThink",
         "GetOwnerUnit",
-        "SERVER_KillMonster"
+        "KillMonster"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -1006,7 +1006,7 @@
       "calledFunctions": [
         "MonmodeUpdateDeath",
         "IsSandLeaper",
-        "UNITS_ProcessUnitMovement",
+        "ProcessUnitMovement",
         "AdvanceAnimFrame",
         "IsAtEndOfFrameCycle",
         "FreeCombatAndChangeAnimMode"
@@ -1042,7 +1042,7 @@
         "MonmodeStartDead",
         "sOnDeath",
         "FreeCombatAndChangeAnimMode",
-        "EVENT_RemoveUnitTimersByType"
+        "RemoveUnitTimersByType"
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
@@ -1073,7 +1073,7 @@
       "calledFunctions": [
         "MonmodeStartNeutral",
         "FreeCombatAndChangeAnimMode",
-        "EVENT_GetTimerFrame",
+        "GetTimerFrame",
         "StatsGetState",
         "SetEvent"
       ],
@@ -1139,7 +1139,7 @@
       "namespace": "D2Game::Monster::MonsterMode",
       "calledFunctions": [
         "MonmodeUpdateSkill3",
-        "UNITS_ProcessUnitMovement",
+        "ProcessUnitMovement",
         "AdvanceAnimFrame",
         "IsAtEndOfFrameCycle",
         "FreeCombatAndChangeAnimMode"
@@ -1335,7 +1335,7 @@
         "CalcPath",
         "FreeCombatAndChangeAnimMode",
         "GetCurrentSkill",
-        "SKILLS_StartCurrentSkill"
+        "StartCurrentSkill"
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
@@ -1370,17 +1370,17 @@
         "MonmodeProcessSkillCast",
         "GetCurrentSkill",
         "sHasAnimModeSequence",
-        "UNITS_ProcessUnitMovement",
+        "ProcessUnitMovement",
         "AdvanceAnimFrame",
         "IsAtEndOfFrameCycle",
         "FireSpecialMissile",
         "AttackTarget",
         "GetTargetEx",
-        "DAMAGE_ProcessCombatQueueEntry",
+        "DamageProcessCombatQueueEntry",
         "GetFlags",
         "GetTarget",
         "SetFlags",
-        "SKILLS_PeriodicSkillSpawnAndTimer"
+        "PeriodicSkillSpawnAndTimer"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1481,7 +1481,7 @@
       "calledFunctions": [
         "MonmodeStartSequence",
         "FreeCombatAndChangeAnimMode",
-        "SKILLS_StartCurrentSkill"
+        "StartCurrentSkill"
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
@@ -1684,10 +1684,10 @@
         "InitAnimFrame",
         "sSetVelocityPercent",
         "DispatchUModModeChange",
-        "UNITS_ClearAnimTimerEvents",
+        "ClearAnimTimerEvents",
         "sHasAnimModeSequence",
-        "UNITS_SetupAnimTimerEvents",
-        "UNITS_ClearAnimAndTriggerEndAnim",
+        "InitAnimTimerEvents",
+        "ClearAnimAndTriggerEndAnim",
         "SetPathType",
         "OverwriteDistanceAndMaxDistance",
         "sMonmodeRequestNeutral"

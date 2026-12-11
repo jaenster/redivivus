@@ -32,7 +32,7 @@ void __fastcall WriteValueBySize(D2BitBufferStrc * pBitBuffer, uint32_t nValue) 
     Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, nValue, 0x20);
 }
 
-void __fastcall Unreferenced_0053b140(D2BitBufferStrc * pBitBuffer, uint16_t nValue) {
+void __fastcall WriteByteOrWordValue(D2BitBufferStrc * pBitBuffer, uint16_t nValue) {
     if (nValue < 0x100) {
       Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, 0, 1);
       Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, (uint32_t)nValue, 8);
@@ -43,7 +43,7 @@ void __fastcall Unreferenced_0053b140(D2BitBufferStrc * pBitBuffer, uint16_t nVa
     Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, (uint32_t)nValue, 0x10);
 }
 
-int * __fastcall Unreferenced_0053b180(D2UnitStrc * pUnit) {
+int * __fastcall GetMonsterOwnerGuidPtr(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       return &pUnit->pUnitData.pUnitDataMonster->nOwnerGUID;
     }
@@ -59,7 +59,7 @@ static void thunk_NET_D2GS_SERVER_SendPacketToClient(int32_t nClientId, char * s
 static void * keep_0053b1a0 = (0 ? (thunk_NET_D2GS_SERVER_SendPacketToClient(*(int32_t *)0, *(char * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 // 1.14d mac: 001b033e
-int __fastcall SERVERCMD_SendBufferToClient(int32_t nClientId, uint16_t wGuildFlags, uint16_t wUniqueCode, char * szPlayerName) {
+int __fastcall SendBufferToClient(int32_t nClientId, uint16_t wGuildFlags, uint16_t wUniqueCode, char * szPlayerName) {
     D2GSPacketSrv0xB2 sPacket;
     sPacket.nGuildFlags = wGuildFlags;
     sPacket.nPacketId = 0xb2;
@@ -70,19 +70,19 @@ int __fastcall SERVERCMD_SendBufferToClient(int32_t nClientId, uint16_t wGuildFl
 }
 
 // 1.14d mac: 001b03b8
-void __fastcall NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated(int32_t nClientId) {
+void __fastcall SendConnectionTerminated(int32_t nClientId) {
     uint8_t nPacketId = 0xb0;
     D2Net::Game::Server::SendPacketToClient('\0', nClientId, (char*)&nPacketId, 1);
 }
 
 // 1.14d mac: 001b03e9
-void __fastcall SERVERCMD_SendSingleBytePacket(int32_t nClientId) {
+void __fastcall SendSingleBytePacket(int32_t nClientId) {
     uint8_t nPacketId = 6;
     D2Net::Game::Server::SendPacketToClient('\x01', nClientId, (char*)&nPacketId, 1);
 }
 
 // 1.14d mac: 001b041a
-void __fastcall NET_D2GS_SERVER_Send_0xB4_ConnectionRefused(int32_t nClientId, int32_t nReason) {
+void __fastcall SendConnectionRefused(int32_t nClientId, int32_t nReason) {
     D2GSPacketSrv0xB4 sPacket;
     sPacket.nPacketId = 0xb4;
     sPacket.nReason = nReason;

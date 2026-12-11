@@ -187,15 +187,15 @@ extern "C" __attribute__((constructor(200))) void D2RunCppStaticInitializers() {
     D2Trace("staticinit[55] 006caef0");
     Bnclient::SRP::GlobalInit();
     D2Trace("staticinit[56] 006caf10");
-    D2Game::GAME::Server::StaticInit_Frames_TimeBetweenFrames();
+    D2Game::GAME::Server::StaticInitFramesTimeBetweenFrames();
     D2Trace("staticinit[57] 006caf30");
-    D2Game::Objects::StaticInit_gaObjectSpawnOffsetTables();
+    D2Game::Objects::StaticInitGaObjectSpawnOffsetTables();
     D2Trace("staticinit[58] 006caf60");
-    D2Game::UNIT::SUnit::StaticInit_gnSeedCounter();
+    D2Game::UNIT::SUnit::StaticInitGnSeedCounter();
     D2Trace("staticinit[59] 006caf70");
-    D2Game::GAME::Task::StaticInit_CriticalSection_0088caa8();
+    D2Game::GAME::Task::StaticInitGameTaskCriticalSection();
     D2Trace("staticinit[60] 006caf90");
-    D2Game::GAME::Task::StaticInit_aTaskQueueCriticalSections();
+    D2Game::GAME::Task::StaticInitTaskQueueCriticalSections();
     // [61] 006cafc0 is the compiler's dynamic initializer of the cel-list cache gCelCmpCacheHandler
     // (D2CMP/Src/CelCmp.cpp): the object's own constructor, run with that TU's initializers.
     D2Trace("staticinit[62] 006cb010");

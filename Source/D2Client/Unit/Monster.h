@@ -304,8 +304,8 @@ struct D2MonsterUModHandlerRowStrc {
     /* 0x00 */ void (__fastcall *pfnModeStart)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // Mode start: run before a monster mode change other than GetHit (DispatchUModModeStart, index 0)
     /* 0x04 */ void (__fastcall *pfnModeChange)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // Mode change: run after the mode's start handler (DispatchUModModeChange, index 1)
     /* 0x08 */ void (__fastcall *pfnEvent)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // Scheduled monster timer event 7 (DispatchUModEvent, index 2)
-    /* 0x0C */ void (__fastcall *pfnAttackHit)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster's own attack landed (DispatchUModOnAttack from DAMAGE_ApplyDamageToUnit, index 3)
-    /* 0x10 */ void (__fastcall *pfnDamaged)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster was hit (DispatchUModDamaged from SERVER_GetHitCalculation, index 4)
+    /* 0x0C */ void (__fastcall *pfnAttackHit)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster's own attack landed (DispatchUModOnAttack from DamageApplyDamageToUnit, index 3)
+    /* 0x10 */ void (__fastcall *pfnDamaged)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster was hit (DispatchUModDamaged from GetHitCalculation, index 4)
     /* 0x14 */ void (__fastcall *pfnMissile)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster created a missile (DispatchUModMissile, index 5, read at [id*24+0x0073c0cc])
 };
 

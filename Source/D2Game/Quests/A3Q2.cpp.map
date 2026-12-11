@@ -207,8 +207,8 @@
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
         "SendQuestStatePacket",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x5D_QuestState"
+        "UnitGetClient",
+        "SendQuestState"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -671,7 +671,7 @@
         "SpawnDrop",
         "GetQuestDataByQuestNoInternal",
         "IteratePlayerOrMonsterUnits",
-        "ITEM_RewardItemToDrop",
+        "RewardItemToDrop",
         "RollChestDrops"
       ],
       "usedTypes": [
@@ -705,7 +705,7 @@
         "SpawnDrop",
         "GetQuestDataByQuestNoInternal",
         "IteratePlayerOrMonsterUnits",
-        "ITEM_RewardItemToDrop",
+        "RewardItemToDrop",
         "RollChestDrops"
       ],
       "usedTypes": [
@@ -739,7 +739,7 @@
         "SpawnDrop",
         "GetQuestDataByQuestNoInternal",
         "IteratePlayerOrMonsterUnits",
-        "ITEM_RewardItemToDrop",
+        "RewardItemToDrop",
         "RollChestDrops"
       ],
       "usedTypes": [

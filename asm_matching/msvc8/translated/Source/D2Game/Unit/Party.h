@@ -48,29 +48,29 @@ void __fastcall AllocPartyControl(::SGAMEDATA * pGame);
 // @sourcefile .\UNIT\Party.cpp
 void __fastcall FreePartyControl(::SGAMEDATA * pGame);
 // @sourcefile .\UNIT\Party.cpp
-int16_t __fastcall PARTY_CreateParty(::SGAMEDATA * pGame);
-// Removes a party sub-record matching nPartyId from the game's party control linked list and frees its members. Walks the pSub chain, unlinks the matching entry by patching the predecessor's pPrev pointer (or updating pPartyControl->pSub for the head), then calls PARTY_FreePartyMembers. Halts with an internal error if pPartyControl is null.
-void __fastcall PARTY_DisbandParty(::SGAMEDATA * pGame, int16_t nPartyId);
+int16_t __fastcall CreateParty(::SGAMEDATA * pGame);
+// Removes a party sub-record matching nPartyId from the game's party control linked list and frees its members. Walks the pSub chain, unlinks the matching entry by patching the predecessor's pPrev pointer (or updating pPartyControl->pSub for the head), then calls sFreePartyMembers. Halts with an internal error if pPartyControl is null.
+void __fastcall DisbandParty(::SGAMEDATA * pGame, int16_t nPartyId);
 // Adds a player unit to an existing party slot identified by nPartyId. Searches pGame->pPartyControl->pSub for the matching party, allocates a new D2UnitPartyControlSubSub node with the unit's GUID, prepends it to the party's member list, broadcasts 0x8D (AssignPlayerToParty), and clears hostile relations between the newcomer and all existing members. Returns 1 on success. Halts with an internal error if the party control, party slot, or unit is invalid.
 // @sourcefile .\UNIT\Party.cpp
-int __fastcall PARTY_AddUnitToParty(::SGAMEDATA * pGame, int16_t nPartyId, struct D2UnitStrc * pUnit);
+int __fastcall AddUnitToParty(::SGAMEDATA * pGame, int16_t nPartyId, struct D2UnitStrc * pUnit);
 int32_t __fastcall CountPartyControlSubSize(::SGAMEDATA * pGame, int16_t nPartyId);
 BOOL __fastcall CountAliveUnitsLevelSum(int32_t nContext, struct D2UnitStrc * pUnit, int * pLevelSum);
-void __fastcall PARTY_CountLivingUnitsCallback(int32_t * pContext, struct D2UnitStrc * pUnit, int * pCount);
-void __fastcall ExecuteFunctionForEveryPartyMember(::SGAMEDATA * pGame, uint16_t nPartyId, ::fpExecuteOnUnitFunction fpFunction, void * pArgs);
+void __fastcall CountLivingUnitsCallback(int32_t * pContext, struct D2UnitStrc * pUnit, int * pCount);
+void __fastcall ExecuteFuncForEveryPartyMember(::SGAMEDATA * pGame, uint16_t nPartyId, ::fpExecuteOnUnitFunction fpFunction, void * pArgs);
 // Calls fpFilter(pGame, pMember, pDataForFunction) once for each party member of pUnit that is in the same level. Looks up pUnit's room and level ID, resolves its party ID, then iterates the party's sub-sub list; for each member found in the unit table whose room maps to the same level ID, invokes the filter callback. Also calls the callback (once, with pUnit itself) if pUnit has no room or no party, acting as a fallback. The callback is __fastcall(pGame@ECX, pUnit@EDX, pUserData@stack) - all three known implementations end in RET 0x4 - and its return value is discarded.
-void __fastcall PARTY_IteratePartyMembersInSameLevel(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, pfnPartyMemberFilter pfnCallback, void * pArgs);
+void __fastcall IteratePartyMembersInSameLevel(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, pfnPartyMemberFilter pfnCallback, void * pArgs);
 // @sourcefile .\UNIT\Party.cpp
 void __fastcall BroadcastAutomapAllyPartyInfo(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Returns the party ID for a player unit by searching the game's party control table. Resolves the search GUID from the unit (or its cursor item if pInventory is set), then walks all party sub-records and their member lists looking for a GUID match. Returns the matching nPartyId, or -1 if the unit is a player with no party. Halts if pUnit is null or not a player type.
 int16_t __fastcall GetPartyIdFromUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-// Removes a player unit from its current party. Looks up the unit's party ID, finds the D2UnitPartyControlSub, then walks the linked list of D2UnitPartyControlSubSub entries to find and unlink the matching GUID node. Broadcasts updated party info to all players via SendAllPlayersPartyInfo and sends packet 0x8D (AssignPlayerToParty) to notify the client. Frees the node from the server memory pool. If the party drops below 2 members, calls PARTY_DisbandParty. Halts on null-unit or missing party sub (error lines 0x130/0x138).
+// Removes a player unit from its current party. Looks up the unit's party ID, finds the D2UnitPartyControlSub, then walks the linked list of D2UnitPartyControlSubSub entries to find and unlink the matching GUID node. Broadcasts updated party info to all players via SendAllPlayersPartyInfo and sends packet 0x8D (AssignPlayerToParty) to notify the client. Frees the node from the server memory pool. If the party drops below 2 members, calls DisbandParty. Halts on null-unit or missing party sub (error lines 0x130/0x138).
 // @sourcefile .\UNIT\Party.cpp
-void __fastcall PARTY_RemoveUnitFromParty(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall RemoveUnitFromParty(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 uint32_t __fastcall GetPartiedUnitsLevelSum(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-uint32_t __fastcall PARTY_GetLivingPartyMemberCountInSameLevel(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+uint32_t __fastcall GetLivingPartyMemberCountInSameLevel(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Distributes a gold amount among party members in the same level, respecting each member's carry limit. If fewer than 2 alive party members are present, all gold goes to the source player. Otherwise, divides nAmount evenly among alive same-level members (via GoldCalculations/ChangeGoldForPlayer), then grants the remainder to the source player. Returns the amount that could not be deposited due to carry limits.
-DWORD __fastcall PARTY_SplitGoldToPartyMembers(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nAmount);
+DWORD __fastcall SplitGoldToPartyMembers(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nAmount);
 #endif // D2_MODULE_D2Game
 // 5 internal functions (defined in .cpp)
 

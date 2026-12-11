@@ -1525,7 +1525,7 @@
       ]
     },
     {
-      "name": "NullSub",
+      "name": "GetResurrectLevelOverride",
       "address": "0063bd00",
       "lines": [
         {
@@ -1535,7 +1535,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "NullSub"
+        "GetResurrectLevelOverride"
       ],
       "usedTypes": [
         "D2InventoryStrc"

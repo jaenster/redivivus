@@ -132,7 +132,7 @@
         "SendQuestInfoToUnit",
         "RemoveQuestItemFromPlayer",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember",
+        "ExecuteFuncForEveryPartyMember",
         "SetStateFlag",
         "SetQuestRecordState",
         "SendNpcGossipPacket",
@@ -322,7 +322,7 @@
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "SetupUpdateEvent_AttachEventSound",
+        "InitUpdateEventAttachEventSound",
         "SetStateAndBroadcast"
       ],
       "usedTypes": [
@@ -480,11 +480,11 @@
         "ObjOpUseMalus",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode",
-        "SetupUpdateEvent_AttachEventSound",
+        "InitUpdateEventAttachEventSound",
         "GetPlayerData",
         "GetQuestState",
         "GetUnitStat",
-        "ITEM_RewardItemToDrop",
+        "RewardItemToDrop",
         "SetStateFlag",
         "IteratePlayerOrMonsterUnits",
         "SetStateAndBroadcast"
@@ -603,7 +603,7 @@
         "GetGamePointer",
         "HasQuestItem",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2QuestDataA1Q3Strc",

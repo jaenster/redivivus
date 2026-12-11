@@ -110,7 +110,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
 }
 
 // 1.14d mac: 001d6df5
-static BOOL __stdcall fpMissileDoSrvFuncHandler(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit1, D2MissilesTxt * pMissileTxt, D2UnitStrc * pUnit2) {
+static BOOL __stdcall sMissileDoSrvFuncHandler(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit1, D2MissilesTxt * pMissileTxt, D2UnitStrc * pUnit2) {
     bool bIsOwner;
     BOOL eState;
     if (!FlagBit_D2UnitStrc_eUnitFlags_3(pUnit2)) {
@@ -134,7 +134,7 @@ static BOOL __stdcall fpMissileDoSrvFuncHandler(::SGAMEDATA * pGame, D2UnitStrc 
       return 1;
     }
 
-    uint32_t bCannotAttack = UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit1, pUnit2);
+    uint32_t bCannotAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit1, pUnit2);
     if (!(!bCannotAttack && pMissileTxt->CollideFriend == '\0')) {
       return 1;
     }
@@ -143,10 +143,10 @@ static BOOL __stdcall fpMissileDoSrvFuncHandler(::SGAMEDATA * pGame, D2UnitStrc 
 }
 
 // 1.14d mac: 001cc4b4
-int32_t __fastcall fpMissileSrvDoFuncData_MonsterOnly(D2UnitStrc * pUnit, D2MissileSrvCollideCtxStrc * pCtx) {
+int32_t __fastcall MissileSrvDoFuncDataMonsterOnly(D2UnitStrc * pUnit, D2MissileSrvCollideCtxStrc * pCtx) {
     if (pCtx && pCtx->pMissileTxt && pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       BOOL nResult;
-      nResult = fpMissileDoSrvFuncHandler(pCtx->pGame, pCtx->pMissile, pCtx->pOwner, pCtx->pMissileTxt, pUnit);
+      nResult = sMissileDoSrvFuncHandler(pCtx->pGame, pCtx->pMissile, pCtx->pOwner, pCtx->pMissileTxt, pUnit);
       return (uint32_t)(nResult != 0);
     }
 
@@ -154,7 +154,7 @@ int32_t __fastcall fpMissileSrvDoFuncData_MonsterOnly(D2UnitStrc * pUnit, D2Miss
 }
 
 // 1.14d mac: 001cc44f
-int32_t __fastcall fpMissileSrvDoFuncData_PlayerOrAllyMonster(D2UnitStrc * pUnit, D2MissileSrvCollideCtxStrc * pCtx) {
+int32_t __fastcall MissileSrvDoFuncDataPlayerOrAllyMonster(D2UnitStrc * pUnit, D2MissileSrvCollideCtxStrc * pCtx) {
     if (!(pCtx && pCtx->pMissileTxt)) {
       return 0;
     }
@@ -176,14 +176,14 @@ int32_t __fastcall fpMissileSrvDoFuncData_PlayerOrAllyMonster(D2UnitStrc * pUnit
         return 0;
     }
 
-    return fpMissileDoSrvFuncHandler(pCtx->pGame, pCtx->pMissile, pCtx->pOwner, pCtx->pMissileTxt, pUnit) != 0;
+    return sMissileDoSrvFuncHandler(pCtx->pGame, pCtx->pMissile, pCtx->pOwner, pCtx->pMissileTxt, pUnit) != 0;
 }
 
 // 1.14d mac: 001cc501
-int32_t __fastcall fpMissileSrvDoFuncData_PlayerOrMonster(D2UnitStrc * pUnit, D2MissileSrvCollideCtxStrc * pCtx) {
+int32_t __fastcall MissileSrvDoFuncDataPlayerOrMonster(D2UnitStrc * pUnit, D2MissileSrvCollideCtxStrc * pCtx) {
     if (pCtx && pCtx->pMissileTxt && pUnit && (int)UnitGetType(pUnit) >= 0 && (int)UnitGetType(pUnit) <= 1) {
       BOOL nHitResult;
-      nHitResult = fpMissileDoSrvFuncHandler(pCtx->pGame, pCtx->pMissile, pCtx->pOwner, pCtx->pMissileTxt, pUnit);
+      nHitResult = sMissileDoSrvFuncHandler(pCtx->pGame, pCtx->pMissile, pCtx->pOwner, pCtx->pMissileTxt, pUnit);
       return (uint32_t)(nHitResult != 0);
     }
 
@@ -191,7 +191,7 @@ int32_t __fastcall fpMissileSrvDoFuncData_PlayerOrMonster(D2UnitStrc * pUnit, D2
 }
 
 // 1.14d mac: 001cc54e
-int32_t __fastcall fpMissileSrvDoFuncData_MissileFlagCheck(D2UnitStrc * pUnit, D2MissileSrvCollideCtxStrc * pCtx) {
+int32_t __fastcall MissileSrvDoFuncDataMissileFlagCheck(D2UnitStrc * pUnit, D2MissileSrvCollideCtxStrc * pCtx) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE) {
       int nClassId;
       nClassId = UnitGetClass(pUnit);

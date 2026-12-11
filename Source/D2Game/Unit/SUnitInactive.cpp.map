@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Unit/SUnitInactive.cpp",
   "functions": [
     {
-      "name": "SUNITINACTIVE_FreeInactiveMonster",
+      "name": "sFreeInactiveMonster",
       "address": "00541890",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_FreeInactiveMonster",
+        "sFreeInactiveMonster",
         "FreeSpawnPointList",
         "FreeServerMemory"
       ],
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_FindAndRemoveInactiveUnitsByRoom",
+      "name": "sFindAndRemoveInactiveUnitsByRoom",
       "address": "005418c0",
       "lines": [
         {
@@ -45,7 +45,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_FindAndRemoveInactiveUnitsByRoom",
+        "sFindAndRemoveInactiveUnitsByRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "DrlgRoomGetRoomCoordinates",
@@ -82,7 +82,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_RestoreInactiveItem",
+      "name": "sRestoreInactiveItem",
       "address": "00541990",
       "lines": [
         {
@@ -92,15 +92,15 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_RestoreInactiveItem",
+        "sRestoreInactiveItem",
         "ExtractItemDetails",
-        "ITEM_CreateFromSaveData",
+        "ITEMSCreateEx",
         "CreatePlayerInventory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "PutItemInInventory",
-        "ITEMMODE_ApplyItemStats"
+        "ApplyItemStats"
       ],
       "usedTypes": [
         "D2InactiveItemRecordStrc",
@@ -130,7 +130,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_RestoreInactiveItemList",
+      "name": "sRestoreInactiveItemList",
       "address": "00541ac0",
       "lines": [
         {
@@ -140,8 +140,8 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_RestoreInactiveItemList",
-        "SUNITINACTIVE_RestoreInactiveItem",
+        "sRestoreInactiveItemList",
+        "sRestoreInactiveItem",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -166,7 +166,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_SerializeAndDeactivateItem",
+      "name": "sSerializeAndDeactivateItem",
       "address": "00541b10",
       "lines": [
         {
@@ -176,10 +176,10 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_SerializeAndDeactivateItem",
+        "sSerializeAndDeactivateItem",
         "GetItemDataPlayerGUID",
         "SerializeItem",
-        "ITEM_CalculateDespawnTimer",
+        "CalcDespawnTimer",
         "AllocServerMemory",
         "memcpy",
         "GetItemsTxtHasInv",
@@ -222,7 +222,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_RemoveInactiveMonsterByClassId",
+      "name": "sRemoveInactiveMonsterByClassId",
       "address": "00541c50",
       "lines": [
         {
@@ -232,7 +232,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_RemoveInactiveMonsterByClassId",
+        "sRemoveInactiveMonsterByClassId",
         "ClearMinionList",
         "FreeSpawnPointList",
         "FreeServerMemory"
@@ -262,7 +262,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_FreeInactiveMonsterList",
+      "name": "sFreeInactiveMonsterList",
       "address": "00541cd0",
       "lines": [
         {
@@ -272,7 +272,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_FreeInactiveMonsterList",
+        "sFreeInactiveMonsterList",
         "ClearMinionList",
         "FreeSpawnPointList",
         "FreeServerMemory"
@@ -295,7 +295,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_AllocOrFindInactiveList",
+      "name": "sAllocOrFindInactiveList",
       "address": "00541d20",
       "lines": [
         {
@@ -305,7 +305,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_AllocOrFindInactiveList",
+        "sAllocOrFindInactiveList",
         "AllocServerMemory"
       ],
       "usedTypes": [
@@ -338,7 +338,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_AllocInactiveListForRoom",
+      "name": "sAllocInactiveListForRoom",
       "address": "00541de0",
       "lines": [
         {
@@ -348,11 +348,11 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_AllocInactiveListForRoom",
+        "sAllocInactiveListForRoom",
         "DrlgRoomGetRoomCoordinates",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "SUNITINACTIVE_AllocOrFindInactiveList"
+        "sAllocOrFindInactiveList"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
@@ -379,7 +379,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_RestoreMonsterStateFromInactive",
+      "name": "sRestoreMonsterStateFromInactive",
       "address": "00541e20",
       "lines": [
         {
@@ -389,7 +389,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_RestoreMonsterStateFromInactive",
+        "sRestoreMonsterStateFromInactive",
         "CreateCmdIfNotExists",
         "GetMonsterMapAi",
         "TransferMapAI",
@@ -422,7 +422,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_SaveMonsterStateToInactive",
+      "name": "sSaveMonsterStateToInactive",
       "address": "00541fe0",
       "lines": [
         {
@@ -432,7 +432,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_SaveMonsterStateToInactive",
+        "sSaveMonsterStateToInactive",
         "CreateCmdIfNotExists",
         "GetMonsterMapAi",
         "TransferMapAI",
@@ -464,7 +464,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_DeactivateMonster",
+      "name": "sDeactivateMonster",
       "address": "005421a0",
       "lines": [
         {
@@ -474,20 +474,20 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_DeactivateMonster",
+        "sDeactivateMonster",
         "UnitGetRoom",
         "StatsGetState",
         "GetStatsByState",
         "RemoveAndRecalc",
         "FreeStatList",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "AllocServerMemory",
         "memset",
         "GetXPos",
         "GetYPos",
         "ReturnFirstArgument",
         "GetNameSeed",
-        "SUNITINACTIVE_SaveMonsterStateToInactive",
+        "sSaveMonsterStateToInactive",
         "CheckMonsterType",
         "GetBossNo",
         "OnGoldenBirdCouncilKilled",
@@ -504,7 +504,7 @@
         "DrlgRoomGetRoomCoordinates",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "SUNITINACTIVE_AllocOrFindInactiveList"
+        "sAllocOrFindInactiveList"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -538,7 +538,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_RoomInitMonsters",
+      "name": "sRoomInitMonsters",
       "address": "005424f0",
       "lines": [
         {
@@ -548,11 +548,11 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_RoomInitMonsters",
+        "sRoomInitMonsters",
         "DrlgRoomGetRoomCoordinates",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "SUNITINACTIVE_AllocOrFindInactiveList",
+        "sAllocOrFindInactiveList",
         "GetAllSealsActivated",
         "SpawnMonsterAtRoomPosGuid",
         "FindRandomPositionForMonster",
@@ -563,7 +563,7 @@
         "ReplaceMinionList",
         "SetUnitStat",
         "AttachCorrectAiFuncToMonster",
-        "SUNITINACTIVE_RestoreMonsterStateFromInactive",
+        "sRestoreMonsterStateFromInactive",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -573,7 +573,7 @@
         "SetAlignment",
         "UpdateMonsterRegion",
         "FindUnitFromTable",
-        "UNITS_RelocateUnitToRoom",
+        "RelocateUnitToRoom",
         "FreeSpawnPointList",
         "FreeServerMemory"
       ],
@@ -608,7 +608,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_CheckDeadMonsterAtCoords",
+      "name": "CheckDeadMonsterAtCoords",
       "address": "005429b0",
       "lines": [
         {
@@ -618,13 +618,13 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_CheckDeadMonsterAtCoords",
+        "CheckDeadMonsterAtCoords",
         "DungeonFindRoomGame",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "FindRoomBySubtileCoordinates",
         "CheckForModeZeroDeath",
-        "SUNITINACTIVE_AllocOrFindInactiveList",
+        "sAllocOrFindInactiveList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -665,7 +665,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_FreeUnusedItems",
+      "name": "FreeUnusedItems",
       "address": "00542ac0",
       "lines": [
         {
@@ -675,7 +675,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_FreeUnusedItems",
+        "FreeUnusedItems",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -697,7 +697,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_RoomInit",
+      "name": "RoomInit",
       "address": "00542b40",
       "lines": [
         {
@@ -707,23 +707,23 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_RoomInit",
-        "SUNITINACTIVE_RoomInitMonsters",
-        "SUNITINACTIVE_FindAndRemoveInactiveUnitsByRoom",
-        "SUNITINACTIVE_RestoreInactiveItemList",
+        "RoomInit",
+        "sRoomInitMonsters",
+        "sFindAndRemoveInactiveUnitsByRoom",
+        "sRestoreInactiveItemList",
         "SpawnUnitByType",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "ObjectsGetLine",
         "IsShrine",
-        "OBJECT_GetDoubledTxtSize",
-        "OBJECT_GetDefaultSize",
+        "GetDoubledTxtSize",
+        "GetDefaultSize",
         "SetEvent",
         "ShrinesGetLine",
         "SetShrineTxtRecordInObjectData",
         "FindUnitFromTable",
-        "UNITS_RelocateUnitToRoom",
+        "RelocateUnitToRoom",
         "ChangeAnimMode",
         "FreeServerMemory"
       ],
@@ -752,7 +752,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_SaveInactiveUnit",
+      "name": "sSaveInactiveUnit",
       "address": "00542e10",
       "lines": [
         {
@@ -762,20 +762,20 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_SaveInactiveUnit",
-        "SUNITINACTIVE_DeactivateMonster",
+        "sSaveInactiveUnit",
+        "sDeactivateMonster",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "DrlgRoomGetRoomCoordinates",
         "AllocServerMemory",
-        "SUNITINACTIVE_SerializeAndDeactivateItem",
+        "sSerializeAndDeactivateItem",
         "memset",
         "GetXPos",
         "GetYPos",
         "ObjectsGetLine",
         "IsShrine",
-        "EVENT_GetTimerFrame"
+        "GetTimerFrame"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -795,7 +795,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_FreeAllInactiveLists",
+      "name": "FreeAllInactiveLists",
       "address": "00543080",
       "lines": [
         {
@@ -805,9 +805,9 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_FreeAllInactiveLists",
+        "FreeAllInactiveLists",
         "FreeServerMemory",
-        "SUNITINACTIVE_FreeInactiveMonsterList"
+        "sFreeInactiveMonsterList"
       ],
       "usedTypes": [
         "D2InactiveItemRecordStrc",
@@ -825,7 +825,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_RemoveInactiveUnitByTypeAndId",
+      "name": "RemoveInactiveUnitByTypeAndId",
       "address": "00543140",
       "lines": [
         {
@@ -835,8 +835,8 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_RemoveInactiveUnitByTypeAndId",
-        "SUNITINACTIVE_RemoveInactiveMonsterByClassId",
+        "RemoveInactiveUnitByTypeAndId",
+        "sRemoveInactiveMonsterByClassId",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -867,7 +867,7 @@
       ]
     },
     {
-      "name": "UNITS_ProcessDeadOrInactiveMonster",
+      "name": "sProcessDeadOrInactiveMonster",
       "address": "005431f0",
       "lines": [
         {
@@ -877,7 +877,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "UNITS_ProcessDeadOrInactiveMonster",
+        "sProcessDeadOrInactiveMonster",
         "UnitGetRoom",
         "CheckForModeZeroDeath",
         "DrlgRoomGetLevelIdFromRoom",
@@ -885,11 +885,11 @@
         "StatesHasUdeadFlagState",
         "StatsGetAlignment",
         "SetAlignment",
-        "MONSTER_FreeUnitNodes",
+        "MonsterFreeUnitNodes",
         "CheckMonsterType",
         "GetOwnerUnit",
-        "PETS_HandleDeadPet",
-        "SUNITINACTIVE_SaveInactiveUnit",
+        "PetsHandleDeadPet",
+        "sSaveInactiveUnit",
         "DrlgRoomClearUnitRoomLink",
         "FreeServerUnit"
       ],
@@ -917,7 +917,7 @@
       ]
     },
     {
-      "name": "SUNITINACTIVE_SaveOrFreeUnit",
+      "name": "SaveOrFreeUnit",
       "address": "005433f0",
       "lines": [
         {
@@ -927,14 +927,14 @@
       ],
       "namespace": "D2Game::UNIT::SUnitInactive",
       "calledFunctions": [
-        "SUNITINACTIVE_SaveOrFreeUnit",
+        "SaveOrFreeUnit",
         "UnitGetRoom",
-        "UNITS_ProcessDeadOrInactiveMonster",
+        "sProcessDeadOrInactiveMonster",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelDefsGetSaveMonsters",
         "StatsGetState",
-        "EVENT_RemoveUnitTimersByType",
-        "SUNITINACTIVE_SaveInactiveUnit",
+        "RemoveUnitTimersByType",
+        "sSaveInactiveUnit",
         "DrlgRoomClearUnitRoomLink",
         "ObjectsGetLine",
         "GetSparklyChestFlag",

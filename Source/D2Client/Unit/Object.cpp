@@ -1040,14 +1040,14 @@ bool __fastcall OBJECT_ClientFn_PeriodicOperateWithSound(D2UnitStrc * pUnit) {
     return true;
 }
 
-// ClientFn 0x4 handler, slot 4 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Every 7..12 s (SEED_RollRange) plays mode S1 from Start[5]; back to NU once the frame reaches FrameCnt[3]-0x100; then UpdateUnitSfxOnModeChange. Returns FALSE.
+// ClientFn 0x4 handler, slot 4 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Every 7..12 s (RollRange) plays mode S1 from Start[5]; back to NU once the frame reaches FrameCnt[3]-0x100; then UpdateUnitSfxOnModeChange. Returns FALSE.
 // Provenance: 1.14d asm 004bd860.
 // 1.14d mac: 001200f2
 bool __fastcall OBJECT_ClientFn_TimedSpecial1_7to12s(D2UnitStrc * pUnit) {
     int32_t nDelayMs;
     DWORD DVar2 = GetTickCount();
     if (pUnit->dwTickCount < DVar2) {
-      nDelayMs = D2Game::Seed::SEED_RollRange(&pUnit->sSeed, 7000, 12000);
+      nDelayMs = D2Game::Seed::RollRange(&pUnit->sSeed, 7000, 12000);
       pUnit->dwTickCount = nDelayMs + DVar2;
       pUnit->nGfxCurrentFrame = (uint32_t)pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[5];
       D2Common::Units::ChangeAnimMode(pUnit, 3);
@@ -1078,7 +1078,7 @@ bool __fastcall OBJECT_ClientFn_TimedSpecial1Or2_23to33s(D2UnitStrc * pUnit) {
     if (pUnit->dwTickCount < DVar3) {
       D2SeedStrc* pSeed;
       pSeed = &pUnit->sSeed;
-      iVar4 = D2Game::Seed::SEED_RollRange(pSeed, 23000, 33000);
+      iVar4 = D2Game::Seed::RollRange(pSeed, 23000, 33000);
       pUnit->dwTickCount = iVar4 + DVar3;
       pUnit->nGfxCurrentFrame = (uint32_t)pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[5];
       DVar2 = D2_SeedRoll(pSeed);
@@ -1114,7 +1114,7 @@ bool __fastcall OBJECT_ClientFn_TimedSpecial1_20to30s(D2UnitStrc * pUnit) {
     int32_t nDelayMs;
     DWORD DVar2 = GetTickCount();
     if (pUnit->dwTickCount < DVar2) {
-      nDelayMs = D2Game::Seed::SEED_RollRange(&pUnit->sSeed, 20000, 30000);
+      nDelayMs = D2Game::Seed::RollRange(&pUnit->sSeed, 20000, 30000);
       pUnit->dwTickCount = nDelayMs + DVar2;
       pUnit->nGfxCurrentFrame = (uint32_t)pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[5];
       D2Common::Units::ChangeAnimMode(pUnit, 3);
@@ -1134,7 +1134,7 @@ bool __fastcall OBJECT_ClientFn_TimedSpecial1_20to30s(D2UnitStrc * pUnit) {
     return false;
 }
 
-// ClientFn 0x7 handler, slot 7 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). From NU: enters OP for 10 s; from OP/ON: back to NU after 4.5..7.5 s (SEED_RollRange).
+// ClientFn 0x7 handler, slot 7 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). From NU: enters OP for 10 s; from OP/ON: back to NU after 4.5..7.5 s (RollRange).
 // Provenance: 1.14d asm 004bda60.
 // 1.14d mac: 001203b2
 bool __fastcall OBJECT_ClientFn_OperateCycle_10s(D2UnitStrc * pUnit) {
@@ -1149,7 +1149,7 @@ bool __fastcall OBJECT_ClientFn_OperateCycle_10s(D2UnitStrc * pUnit) {
         return true;
       }
     } else if (pUnit->eAnimMode.eObjectMode >= eD2ObjectAnimMode_ns::Operating && pUnit->dwTickCount < DVar1) {
-      nDelayMs = D2Game::Seed::SEED_RollRange(&pUnit->sSeed, 0x1194, 0x1d4c);
+      nDelayMs = D2Game::Seed::RollRange(&pUnit->sSeed, 0x1194, 0x1d4c);
       pUnit->dwTickCount = nDelayMs + DVar1;
       D2Common::Units::ChangeAnimMode(pUnit, 0);
       Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
@@ -1165,7 +1165,7 @@ bool __fastcall OBJECT_ClientFn_Nop_0B(D2UnitStrc * pUnit) {
     return true;
 }
 
-// ClientFn 0xa handler, slot 10 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). From NU: enters OP for 3 s; from OP/ON: back to NU after 2.5..7.5 s (SEED_RollRange).
+// ClientFn 0xa handler, slot 10 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). From NU: enters OP for 3 s; from OP/ON: back to NU after 2.5..7.5 s (RollRange).
 // Provenance: 1.14d asm 004bdb00.
 // 1.14d mac: 001204fc
 bool __fastcall OBJECT_ClientFn_OperateCycle_3s(D2UnitStrc * pUnit) {
@@ -1180,7 +1180,7 @@ bool __fastcall OBJECT_ClientFn_OperateCycle_3s(D2UnitStrc * pUnit) {
         return true;
       }
     } else if (pUnit->eAnimMode.eObjectMode >= eD2ObjectAnimMode_ns::Operating && pUnit->dwTickCount < DVar1) {
-      nDelayMs = D2Game::Seed::SEED_RollRange(&pUnit->sSeed, 0x9c4, 0x1d4c);
+      nDelayMs = D2Game::Seed::RollRange(&pUnit->sSeed, 0x9c4, 0x1d4c);
       pUnit->dwTickCount = nDelayMs + DVar1;
       D2Common::Units::ChangeAnimMode(pUnit, 0);
       Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);

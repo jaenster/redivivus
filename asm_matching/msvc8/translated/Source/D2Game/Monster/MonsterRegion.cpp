@@ -150,7 +150,7 @@ void __fastcall AllocMonsterRegion(D2PoolManagerStrc * pMemory, D2MonsterRegionS
       sMonRegionPopulateMonsterTypes(pSeed, nDifficulty > DIFFICULTY_NORMAL, pLevelTxt, pMonsterRegion);
       D2MonsterRegionFieldStrc* pMonField = pMonsterRegion->pMonData;
       for (int i = 0; i < pMonsterRegion->nCounter; ++i) {
-        SKILLS::SkillItem::SEED_RollChampionPack(pSeed, pMonField, 3);
+        SKILLS::SkillItem::SeedRollChampionPack(pSeed, pMonField, 3);
         ++pMonField;
       }
 
@@ -176,7 +176,7 @@ D2MonsterRegionStrc * __fastcall ReturnMonsterRegionEntryForLevel(D2MonsterRegio
     return ppMonsterRegion[eLevel];
 }
 
-// Looks up a monster's entry in the region spawn table by class ID, or registers a new entry if the monster qualifies as a multi-piece champion (TxtMonStatsEx.TotalPieces > 2). Returns a pointer to the matching D2MonsterRegionFieldStrc, or NULL if the monster is a special-cased superunique (IDs 0xC3, 0xC4, 0x126, 0x128) or the table is full. Rolls champion-pack seed via SEED_RollChampionPack on insertion.
+// Looks up a monster's entry in the region spawn table by class ID, or registers a new entry if the monster qualifies as a multi-piece champion (TxtMonStatsEx.TotalPieces > 2). Returns a pointer to the matching D2MonsterRegionFieldStrc, or NULL if the monster is a special-cased superunique (IDs 0xC3, 0xC4, 0x126, 0x128) or the table is full. Rolls champion-pack seed via SeedRollChampionPack on insertion.
 // 1.14d mac: 001dffe7
 D2MonsterRegionFieldStrc * __fastcall InitSpawnCount(D2MonsterRegionStrc * * ppMonsterRegion, D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
     int32_t nClassId = D2Common::Units::GetClassIdInline(pUnit);
@@ -214,7 +214,7 @@ D2MonsterRegionFieldStrc * __fastcall InitSpawnCount(D2MonsterRegionStrc * * ppM
       if (pMonStatsExTxt && (uint8_t)pMonStatsExTxt->TotalPieces > 2) {
         pMonData->nClassId = (int16_t)nClassId;
         pMonsterRegion->nSpawnCount++;
-        SKILLS::SkillItem::SEED_RollChampionPack(&pUnit->sSeed, pMonData, 3);
+        SKILLS::SkillItem::SeedRollChampionPack(&pUnit->sSeed, pMonData, 3);
       }
     }
 

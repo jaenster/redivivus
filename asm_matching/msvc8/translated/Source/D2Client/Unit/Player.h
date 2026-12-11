@@ -58,8 +58,8 @@ struct D2PlayerModeAttribsStrc {
 #ifndef D2_DEFINED_D2PlayerModeFnPairStrc
 #define D2_DEFINED_D2PlayerModeFnPairStrc
 struct D2PlayerModeFnPairStrc {
-    /* 0x00 */ void (__fastcall *pfnMoveToLocation)(::SGAMEDATA *, struct D2UnitStrc *, DWORD, int32_t, int32_t); // Called by PLRMODES_MoveToLocation as gaPlayerModeMoveFuncs[n*2]: RET 0xc, three stack arguments
-    /* 0x04 */ void (__fastcall *pfnStartMode)(::SGAMEDATA *, struct D2UnitStrc *, DWORD, struct D2UnitStrc *); // Called by PLRMODES_StartModeID as gaPlayerModeMoveFuncs[n*2+1]: RET 8, two stack arguments
+    /* 0x00 */ void (__fastcall *pfnMoveToLocation)(::SGAMEDATA *, struct D2UnitStrc *, DWORD, int32_t, int32_t); // Called by PlrModesMoveToLocation as gaPlayerModeMoveFuncs[n*2]: RET 0xc, three stack arguments
+    /* 0x04 */ void (__fastcall *pfnStartMode)(::SGAMEDATA *, struct D2UnitStrc *, DWORD, struct D2UnitStrc *); // Called by StartModeID as gaPlayerModeMoveFuncs[n*2+1]: RET 8, two stack arguments
 };
 
 #endif // D2_DEFINED_D2PlayerModeFnPairStrc

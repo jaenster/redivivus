@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Game/CCmd.cpp",
   "functions": [
     {
-      "name": "IsTokenFirstGame",
+      "name": "sIsTokenFirstGame",
       "address": "0053eff0",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "D2Game::GAME::CCmd",
       "calledFunctions": [
-        "IsTokenFirstGame",
-        "SERVER_IsTokenValid",
-        "QSERVER_FindAndLockGame",
+        "sIsTokenFirstGame",
+        "IsTokenValid",
+        "QServerFindAndLockGame",
         "Unlock",
         "GetFirstClientOfGame",
         "GetCharName",
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_ProcessClientMessage_GameSetup",
+      "name": "ProcessClientMessageGameSetup",
       "address": "0053f100",
       "lines": [
         {
@@ -56,32 +56,32 @@
       ],
       "namespace": "D2Game::GAME::CCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_ProcessClientMessage_GameSetup",
-        "SetupGameChecks",
-        "GAME_CreateSingleplayerGame",
+        "ProcessClientMessageGameSetup",
+        "InitGameChecks",
+        "CreateSingleplayerGame",
         "__security_check_cookie",
-        "SRVLog",
-        "IsTokenFirstGame",
-        "NET_D2GS_SERVER_Send_0xB4_ConnectionRefused",
+        "SrvLog",
+        "sIsTokenFirstGame",
+        "SendConnectionRefused",
         "AddClientToHackList",
-        "NET_D2GS_SERVER_IsValidChecks",
-        "NET_D2GS_SERVER_SrvJoinGame",
-        "NET_IsClientAllowedToLeave",
-        "NET_D2GS_SERVER_LeaveServer",
-        "SERVER_IsHostedGamesRequestAllowed",
-        "NET_RequestHostedGames",
-        "NET_IsClientAllowedToJoin",
-        "NET_D2GS_SERVER_SrvJoinAct",
+        "IsValidChecks",
+        "SrvJoinGame",
+        "IsClientAllowedToLeave",
+        "LeaveServer2",
+        "IsHostedGamesRequestAllowed",
+        "RequestHostedGames2",
+        "IsClientAllowedToJoin",
+        "SrvJoinAct",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "Return1_GameSetup_1",
-        "CLIENT_ReceiveUploadedSave",
-        "NET_SendPong",
-        "FindMe_6E_Handler",
-        "QServer_AlternativeDisconnect",
+        "Return1GameSetup1",
+        "ReceiveUploadedSave",
+        "SendPong",
+        "FindMe6EHandler",
+        "QServerAlternativeDisconnect",
         "GetClientByToken",
-        "LeaveCriticalSection_ClientById"
+        "LeaveCriticalSectionClientById"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -102,7 +102,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_ProcessClientMessage_InGame",
+      "name": "ProcessClientMessage",
       "address": "0053f3d0",
       "lines": [
         {
@@ -112,16 +112,16 @@
       ],
       "namespace": "D2Game::GAME::CCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_ProcessClientMessage_InGame",
-        "NET_SERVER_FindGameByClientId",
-        "SRVLog",
-        "SERVER_GetClientFromGmeByClientId",
+        "ProcessClientMessage",
+        "FindGameByClientId",
+        "SrvLog",
+        "GetClientFromGmeByClientId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTickCount",
-        "CLIENTS_GetControlUnit",
-        "NET_D2GS_SERVER_HandleIncomingPacketAfterClientCheck",
+        "ClientGetControlUnit",
+        "HandleIncomingPacketAfterClientCheck",
         "Unlock"
       ],
       "usedTypes": [

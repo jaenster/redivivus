@@ -189,7 +189,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         sPacket.nPacketId = ']';
         sPacket.nQuestId = ' ';
         sPacket.nAlertFlags = '\x02';
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x5D_QuestState(UNIT::SUnit::SUNIT_GetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x14e), &sPacket);
+        GAME::SCmd::SendQuestState(UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x14e), &sPacket);
       }
     }
 
@@ -759,7 +759,7 @@ BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
-        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetCompleteForPartyMember, nullptr);
+        UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetCompleteForPartyMember, nullptr);
       }
     }
 
@@ -768,13 +768,13 @@ BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
 // PlayCompletionSound (A5Q2 Rescue on Mount Arreat) -- iterated over players.
 // If the player's QuestRecord shows JustCompleted(0xd), plays the quest-completion sound/event (event sound 0x51,
-// SetupUpdateEvent_AttachEventSound) on that player. nParam = player unit (byte[0x6d]=nDifficulty for pQuestRecordPool index).
+// InitUpdateEventAttachEventSound) on that player. nParam = player unit (byte[0x6d]=nDifficulty for pQuestRecordPool index).
 // 1.14d mac: 0023c981
 BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_RescueOnMountArreat, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
-      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x51, pUnit);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x51, pUnit);
     }
 
     return 0;

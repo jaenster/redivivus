@@ -25,27 +25,27 @@ namespace D2Game { namespace GAME { namespace Event { namespace Dispatch { names
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 void __fastcall RemoveStatListFromUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
-void __fastcall MONMODE_UpdateHoverTextExpiry(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
-void __fastcall AI_ClearSwitchAiTargetParamsCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
+void __fastcall MonmodeUpdateHoverTextExpiry(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
+void __fastcall AiClearSwitchAiTargetParamsCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
 // Server-side monster timer-event dispatcher. Routes a fired timer event (eTimerType) to the appropriate handler in pTimerMethods.fpFunctionExByType[]. For freeze-sensitive event types (STATREGEN, TRAP, ACTIVESTATE, PERIODICSKILLS, REMOVESTATE), dispatches unconditionally. For all other types, first checks that the monster is not frozen (STATE_freeze) or is in mode-zero-death before dispatching. Events beyond UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN are silently ignored.
-void __fastcall MONSTEREVENT_DefaultCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nArg1, int32_t nArg2);
+void __fastcall DefaultCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nArg1, int32_t nArg2);
 void __fastcall BarbFindItemSkill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pAttacker, uint32_t dwParam);
 // END-OF-FRAME AI DISPATCHER:
 // Called from movement mode processors (walk/run/skill cast)
 // Special cases for bosses: Baal(0x76,0xe6,0xe7), Diablo(0x6e), Duriel(0xf7), Mephisto(0x88), Baal2(0x193)
 // Executes AI at specific animation frames (SplEndGeneric flag)
 // Clears uninterruptable state and resets to neutral on completion
-void __fastcall MONSTER_EndOfFrameAiDispatch(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall EndOfFrameAiDispatch(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Kills a monster via a system-generated (non-player) kill. Clears the monster's current skill, builds a D2MonsterKillStrc (attacker from GetTargetEx, death anim mode 'e' for ghosts/non-solid else 'd'), and calls ExecuteLifecycleTransition. If the unit is frozen but not in mode-zero-death, returns early; otherwise triggers ExecuteAiFunc to process death AI.
-void __fastcall MONMODE_EndTrappedSoulAttack(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall MonmodeEndTrappedSoulAttack(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Handles a monster's death triggered by its attacker. Clears current skill, builds a D2MonsterKillStrc with victim/attacker (via GetTargetEx), selects death animation mode ('d' normal or 'e' for undead via MvFlags1), then calls ExecuteLifecycleTransition. If the monster is frozen and not in mode-0 death it returns early; otherwise drives the monster AI death function.
-void __fastcall MONMODE_EndTrappedSoulSkill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-BOOL __fastcall MONMODE_ProcessWalkWithTrails(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-BOOL __fastcall MONMODE_ProcessRunMovement(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall MonmodeEndTrappedSoulSkill(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+BOOL __fastcall MonmodeProcessWalkWithTrails(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+BOOL __fastcall MonmodeProcessRunMovement(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Processes the get-hit recovery event for a monster. Restores path velocity, checks monster's GetHit stat flag; if absent, schedules a delayed re-event instead. Special-cases monster base ID 0x4E (Diablo) with longer stun-dependent recovery delays. Otherwise clears current skill and transitions the monster to GetHit mode via ExecuteLifecycleTransition.
-void __fastcall MONMODE_EndKnockback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-BOOL __fastcall MONMODE_UpdateKnockback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-BOOL __fastcall MONSTER_UpdateSkillCastAnimation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall MonmodeEndKnockback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+BOOL __fastcall MonmodeUpdateKnockback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+BOOL __fastcall UpdateSkillCastAnimation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 #endif // D2_MODULE_D2Game
 
 }}}}} // namespace D2Game::GAME::Event::Dispatch::Monster

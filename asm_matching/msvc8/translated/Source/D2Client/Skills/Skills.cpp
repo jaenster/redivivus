@@ -750,7 +750,7 @@ static int PLAYER_ChooseAttackAnimation(D2UnitStrc * pUnit) {
 // MISSILE SPAWN: Creates D2UnitStrc (UNIT_MISSILE).
 // Fills D2SkillArgStrc with owner, skill, level, position, target
 // → Calls UNIT_CreateMissile
-// → Missile enters timer dispatch (EVENT_DispatchMissileTimers)
+// → Missile enters timer dispatch (sDispatchMissileTimers)
 // → 53 mode functions drive physics/collision
 // → 71 hit handlers apply damage/effects
 // This connects skills → simulation loop.

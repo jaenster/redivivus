@@ -195,7 +195,7 @@ static void __stdcall sResetAncientsArena(::SGAMEDATA * pGame, D2QuestDataStrc *
           pA5Q5Data->nSpawnedAncientCount--;
           pA5Q5Data->nAncientsAlive--;
         } else {
-          UNIT::SUnitInactive::SUNITINACTIVE_RemoveInactiveUnitByTypeAndId(pGame, 1, (short int)nAncientIdx + 0x21c, 4);
+          UNIT::SUnitInactive::RemoveInactiveUnitByTypeAndId(pGame, 1, (short int)nAncientIdx + 0x21c, 4);
         }
 
         pA5Q5Data->abAncientSpawned[nAncientIdx] = 0;
@@ -552,7 +552,7 @@ static void __stdcall RewardExperienceFromAncients(::SGAMEDATA * pQuestData, D2U
       if (!(nExpRemaining < nValue)) {
         D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_experience, nCurrentExp, 0);
         D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_lastexp, nValue, 0);
-        UNIT::SUnitMsg::PLAYERSTATS_LevelUp(pQuestData, pUnit);
+        UNIT::SUnitMsg::PlayerStatsLevelUp(pQuestData, pUnit);
         nExpRemaining -= nValue;
         nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
       } else {
@@ -660,7 +660,7 @@ BOOL __fastcall OnAncientsDefeated(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void
             RewardExperienceFromAncients(pGame, pUnit);
             nPlayerPartyId = UNIT::SUnit::GetPartyId(pUnit);
             if (nPlayerPartyId != 0xffff) {
-              UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPlayerPartyId, (::fpExecuteOnUnitFunction)SetCompleteForPartyMember, nullptr);
+              UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPlayerPartyId, (::fpExecuteOnUnitFunction)SetCompleteForPartyMember, nullptr);
             }
           }
         }
@@ -1132,7 +1132,7 @@ void __fastcall InitFuncAncientStatue1(D2ObjectInitFnArg * pInitArg) {
 
 // Plays the "locked" sound (update event 0x13) for the player operating an Arreat Summit object.
 static inline void Q35_PlayLockedSound(D2ObjectOperateFnArg * pOperation) {
-    UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+    UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
 }
 
 // [A5Q5 = Rite of Passage] ObjOpAncientsTriggerSound1: object-operate stub that plays the "locked" sound (event 0x13) on the altar. No quest-state writes.
@@ -1200,7 +1200,7 @@ BOOL __fastcall BootPlayerFromSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, vo
       pRoom = D2Common::Units::UnitGetRoom(pUnit_00);
       eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       if (eLevelId == LEVEL_ArreatSummit) {
-        PLAYER::Player::PLAYER_DestroyPortalPair(pGame, pUnit);
+        PLAYER::Player::DestroyPortalPair(pGame, pUnit);
       }
     }
 

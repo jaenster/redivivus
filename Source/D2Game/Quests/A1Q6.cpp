@@ -367,7 +367,7 @@ BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
     if (bQuestState) {
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted);
       if (bQuestState) {
-        UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x21, pUnit);
+        UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x21, pUnit);
       }
     }
 
@@ -398,7 +398,7 @@ static void __stdcall SetQuestCompletedAndReward(D2BitBufferStrc * pBitBuffer, :
                          (drives completion sound + UI) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted);
     /* SetQuestState(RewardAwaits): flag reward pending so Warriv offers Act2
                          travel; SetClientStatus then unlocks act progress */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_SistersToTheSlaughter, QUESTSTATE_RewardAwaits);
-    GAME::Clients::SetClientStatus(UNIT::SUnit::SUNIT_GetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0x1c3), 1, (uint32_t)pQuestControl->nDifficulty);
+    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0x1c3), 1, (uint32_t)pQuestControl->nDifficulty);
 }
 
 // A1Q6 per-player callback: if player record not Completed/FinishedInPreviousGame and player is in Catacombs Level 4, register them on all three NPC GUID lists (Cain/Akara/Kashya) and call SetQuestCompletedAndReward. Credits players present in the boss room when Andariel dies.
@@ -506,14 +506,14 @@ BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
-        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)RegisterActIPlayerForCompletion, nullptr);
+        UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)RegisterActIPlayerForCompletion, nullptr);
       }
     }
 
     return 0;
 }
 
-// A1Q6 per-player callback: if player is in Catacombs Level 4, spawns a return Town Portal (SERVER_SpawnPortal -> Rogue Encampment) at their coords. Fired from the death timer at tick 10. No quest-state access.
+// A1Q6 per-player callback: if player is in Catacombs Level 4, spawns a return Town Portal (SpawnPortal -> Rogue Encampment) at their coords. Fired from the death timer at tick 10. No quest-state access.
 // 1.14d mac: 00220a7c
 BOOL __fastcall SpawnReturnPortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
@@ -525,7 +525,7 @@ BOOL __fastcall SpawnReturnPortal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void 
     if (eLevelId == LEVEL_CatacombsLevel4) {
       POINT ptPlayerCoords;
       D2Common::Units::GetCoords(pUnit, &ptPlayerCoords);
-      SKILLS::SkillsServer::SERVER_SpawnPortal(pGame, pUnit, pRoom, ptPlayerCoords.x, ptPlayerCoords.y, LEVEL_RogueEncampment, nullptr, 0x3b, 0);
+      SKILLS::SkillsServer::SpawnPortal(pGame, pUnit, pRoom, ptPlayerCoords.x, ptPlayerCoords.y, LEVEL_RogueEncampment, nullptr, 0x3b, 0);
       return 1;
     }
 
@@ -601,7 +601,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
               pQuestSeed = GetQuestControlSeed(pQuestData->pGame);
               sNextSeed = D2_SeedRoll(pQuestSeed);
               pQuestArgs->pTarget->dwDropItemCode = gaNpcGossipData_Q37[sNextSeed % 7];
-              ITEMS::Items::Drop::ITEM_RewardItemToDrop(pQuestData->pGame, pQuestArgs->pTarget, QUALITY_NORMAL, &nDropItemGUID2, nullptr, -1, 0);
+              ITEMS::Items::Drop::RewardItemToDrop(pQuestData->pGame, pQuestArgs->pTarget, QUALITY_NORMAL, &nDropItemGUID2, nullptr, -1, 0);
               iQ37DropCount--;
             } while (iQ37DropCount);
 
@@ -609,7 +609,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
             iQ37DropCount = 0;
             sNextSeed = D2_SeedRoll(pQuestSeed);
             pQuestArgs->pTarget->dwDropItemCode = gaNpcGossipData_Q06[sNextSeed % 7];
-            ITEMS::Items::Drop::ITEM_RewardItemToDrop(pQuestData->pGame, pQuestArgs->pTarget, QUALITY_NORMAL, &nDropItemGUID2, nullptr, -1, 0);
+            ITEMS::Items::Drop::RewardItemToDrop(pQuestData->pGame, pQuestArgs->pTarget, QUALITY_NORMAL, &nDropItemGUID2, nullptr, -1, 0);
             pQuestArgs->pTarget->dwDropItemCode = 0;
           }
         }

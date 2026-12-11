@@ -58,42 +58,42 @@ namespace D2Game { namespace Monster { namespace MonsterAI {
 // Queues 0x9E stat-update packets for a player's hireable mercenary covering: level, strength, dexterity, maxhp, hitpoints, armorclass, experience, nextexp, min/max damage (primary+secondary combined), and all four resistances. No-ops if the player has no hireable pet.
 // 1.14d mac: 001d8a87
 void __fastcall SendMercPackets(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32_t nUnused) {
-    D2UnitStrc* pMerc = PLAYER::PlayerPets::SERVER_GetUnitPetByTypeId(pGame, pPlayer, PETTYPE_hireable, 0);
+    D2UnitStrc* pMerc = PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pPlayer, PETTYPE_hireable, 0);
     if (!pMerc) {
       return;
     }
 
     uint32_t nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pMerc, UNITSTAT_level, 0);
-    UNIT::SUnitMsg::UnitQueuePacket0x9E(pMerc, 0xc, nStatVal);
+    UNIT::SUnitMsg::QueueUnitStat(pMerc, 0xc, nStatVal);
     nStatVal = D2Common::Stats::StatsEx::GetUnitStat(pMerc, UNITSTAT_strength, 0);
-    UNIT::SUnitMsg::UnitQueuePacket0x9E(pMerc, 0, nStatVal);
+    UNIT::SUnitMsg::QueueUnitStat(pMerc, 0, nStatVal);
     nStatVal = D2Common::Stats::StatsEx::GetUnitStat(pMerc, UNITSTAT_dexterity, 0);
-    UNIT::SUnitMsg::UnitQueuePacket0x9E(pMerc, 2, nStatVal);
+    UNIT::SUnitMsg::QueueUnitStat(pMerc, 2, nStatVal);
     nStatVal = D2Common::Stats::StatsEx::GetUnitStat(pMerc, UNITSTAT_maxhp, 0);
-    UNIT::SUnitMsg::UnitQueuePacket0x9E(pMerc, 7, nStatVal);
+    UNIT::SUnitMsg::QueueUnitStat(pMerc, 7, nStatVal);
     nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pMerc, UNITSTAT_hitpoints, 0);
-    UNIT::SUnitMsg::UnitQueuePacket0x9E(pMerc, 6, nStatVal);
+    UNIT::SUnitMsg::QueueUnitStat(pMerc, 6, nStatVal);
     nStatVal = D2Common::Stats::StatsEx::GetUnitStat(pMerc, UNITSTAT_armorclass, 0);
-    UNIT::SUnitMsg::UnitQueuePacket0x9E(pMerc, 0x1f, nStatVal);
+    UNIT::SUnitMsg::QueueUnitStat(pMerc, 0x1f, nStatVal);
     nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pMerc, UNITSTAT_experience, 0);
-    UNIT::SUnitMsg::UnitQueuePacket0x9E(pMerc, 0xd, nStatVal);
+    UNIT::SUnitMsg::QueueUnitStat(pMerc, 0xd, nStatVal);
     nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pMerc, UNITSTAT_nextexp, 0);
-    UNIT::SUnitMsg::UnitQueuePacket0x9E(pMerc, 0x1e, nStatVal);
+    UNIT::SUnitMsg::QueueUnitStat(pMerc, 0x1e, nStatVal);
     int32_t nStatTmp = D2Common::Stats::StatsEx::GetUnitStat(pMerc, UNITSTAT_secondary_mindamage, 0);
     int32_t nSecondaryStatVal;
     nStatTmp += (int32_t)D2Common::Stats::StatsEx::GetUnitStat(pMerc, UNITSTAT_mindamage, 0);
-    UNIT::SUnitMsg::UnitQueuePacket0x9E(pMerc, 0x15, nStatTmp);
+    UNIT::SUnitMsg::QueueUnitStat(pMerc, 0x15, nStatTmp);
     nStatTmp = D2Common::Stats::StatsEx::GetUnitStat(pMerc, UNITSTAT_secondary_maxdamage, 0);
     nStatTmp += (int32_t)D2Common::Stats::StatsEx::GetUnitStat(pMerc, UNITSTAT_maxdamage, 0);
-    UNIT::SUnitMsg::UnitQueuePacket0x9E(pMerc, 0x16, nStatTmp);
+    UNIT::SUnitMsg::QueueUnitStat(pMerc, 0x16, nStatTmp);
     nStatVal = D2Common::Stats::StatsEx::GetUnitStat(pMerc, UNITSTAT_fireresist, 0);
-    UNIT::SUnitMsg::UnitQueuePacket0x9E(pMerc, 0x27, nStatVal);
+    UNIT::SUnitMsg::QueueUnitStat(pMerc, 0x27, nStatVal);
     nStatVal = D2Common::Stats::StatsEx::GetUnitStat(pMerc, UNITSTAT_lightresist, 0);
-    UNIT::SUnitMsg::UnitQueuePacket0x9E(pMerc, 0x29, nStatVal);
+    UNIT::SUnitMsg::QueueUnitStat(pMerc, 0x29, nStatVal);
     nStatVal = D2Common::Stats::StatsEx::GetUnitStat(pMerc, UNITSTAT_coldresist, 0);
-    UNIT::SUnitMsg::UnitQueuePacket0x9E(pMerc, 0x2b, nStatVal);
+    UNIT::SUnitMsg::QueueUnitStat(pMerc, 0x2b, nStatVal);
     nStatVal = D2Common::Stats::StatsEx::GetUnitStat(pMerc, UNITSTAT_poisonresist, 0);
-    UNIT::SUnitMsg::UnitQueuePacket0x9E(pMerc, 0x2d, nStatVal);
+    UNIT::SUnitMsg::QueueUnitStat(pMerc, 0x2d, nStatVal);
 }
 
 // Recomputes a hireling/mercenary's stats for a target level. Resolves the player's merc pet (PETTYPE_hireable) if pMerc is null; if nLevel==0 uses merc level+1. Sets UNITSTAT_level, looks up the hireling.txt row for the merc type/level, and derives nextexp/experience, str/dex (min 10), maxhp/hitpoints (min 0x2800), armorclass, secondary min/max damage, tohit, the four resistances, and hpregen by interpolating the txt base + per-level columns over (level - row.level). Finally grants up to 6 innate skills (clamped 1..0x20) gated by reqlevel/skill mode. Asserts pGame/pPlayer non-null and pPlayer is UNIT_PLAYER (halts otherwise).
@@ -113,7 +113,7 @@ void __fastcall MercApplyLevelStats(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D
     }
 
     if (!pMerc) {
-      pMerc = PLAYER::PlayerPets::SERVER_GetUnitPetByTypeId(pGame, pPlayer, PETTYPE_hireable, 0);
+      pMerc = PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pPlayer, PETTYPE_hireable, 0);
       if (!pMerc) {
         return;
       }
@@ -252,7 +252,7 @@ static uint32_t __stdcall sNPCBeginInteraction(::SGAMEDATA * pGame, D2MonsterAiS
       }
     }
 
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pPlayer, ".\\MONSTER\\MonsterAI.cpp", 0x1c4);
+    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pPlayer, ".\\MONSTER\\MonsterAI.cpp", 0x1c4);
     D2MonsterAiSubStrc* pNewAiSub = D2_NEW_POOL_AT(pGame->pMemoryPool, D2MonsterAiSubStrc, ".\\MONSTER\\MonsterAI.cpp", 0x1c7);
     pNewAiSub->pUnit = pPlayer;
     D2MonsterAiSubStrc* pExistingAiSub = pAi->pAiSub;
@@ -266,7 +266,7 @@ static uint32_t __stdcall sNPCBeginInteraction(::SGAMEDATA * pGame, D2MonsterAiS
     }
 
     pAi->pAiSub = pNewAiSub;
-    UNIT::SUNITNPC::SendMercForHireList(GAME::Clients::CLIENT_GetGame(pClient), pClient, pNpcUnit, bFirstInteraction);
+    UNIT::SUNITNPC::SendMercForHireList(GAME::Clients::GetGame(pClient), pClient, pNpcUnit, bFirstInteraction);
     // codegen-chosen: the NPC id through its null-guarded read
     UNIT::SUnit::SetInteractInfo(pPlayer, UNIT_MONSTER, !pNpcUnit ? (uint32_t)-1 : UnitGetId(pNpcUnit));
     pNewAiSub->nState = 0;
@@ -276,11 +276,11 @@ static uint32_t __stdcall sNPCBeginInteraction(::SGAMEDATA * pGame, D2MonsterAiS
     npcInfoPkt.nId = 0x27;
     npcInfoPkt.eUnitType = (uint8_t)D2Common::Units::GetTypeInline(pNpcUnit);
     D2Common::Text::BuildPacket0x27Messages(pTxtMsg, &npcInfoPkt.nMessageCount);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x27_NpcInfo(pClient, &npcInfoPkt);
+    GAME::SCmd::SendNpcInfo(pClient, &npcInfoPkt);
     D2Common::Text::FreeTxtMessageForPacket0x27(pTxtMsg);
     Quests::QUESTS::SendGameQuestRecordPrepare(pGame, pClient);
     dwTmp = UnitGetId(pNpcUnit);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo(pClient, 0x28, '\x01', dwTmp, Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer), questActionType);
+    GAME::SCmd::SendPlayerQuestInfo(pClient, 0x28, '\x01', dwTmp, Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer), questActionType);
     return 0;
 }
 
@@ -375,7 +375,7 @@ void __fastcall NpcStateMoveState0To1(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     }
 
     pSubAi->nState = 1;
-    UNIT::SUNITNPC::SUNITNPC_OnInteractHeal(pGame, pUnit, pTargetUnit);
+    UNIT::SUNITNPC::OnInteractHeal(pGame, pUnit, pTargetUnit);
 }
 
 // 1.14d mac: 001d8f33
@@ -418,7 +418,7 @@ uint32_t __fastcall NpcStateIs2(D2UnitStrc * pNpc, D2UnitStrc * pPlayer) {
     return (uint32_t)(pAiSub->nState == 2);
 }
 
-// Removes a specific unit (pUnit) from a monster's AI sub-list (pMonsterAi->pAiSub), frees the D2MonsterAiSubStrc from the game memory pool, and clears any interact-info on pUnit if it was targeting a monster. If the sub-list becomes empty after removal, also strips the player's proxy inventory via SUNITPROXY_RemovePlayerProxyInventory. Fires OnNpcDeactivate on entry. Handles both active (nState > 0) and pending (nState == 0) sub-AI records.
+// Removes a specific unit (pUnit) from a monster's AI sub-list (pMonsterAi->pAiSub), frees the D2MonsterAiSubStrc from the game memory pool, and clears any interact-info on pUnit if it was targeting a monster. If the sub-list becomes empty after removal, also strips the player's proxy inventory via RemovePlayerProxyInventory. Fires OnNpcDeactivate on entry. Handles both active (nState > 0) and pending (nState == 0) sub-AI records.
 // @sourcefile .\MONSTER\MonsterAI.cpp
 // 1.14d mac: 001d8f88
 void __fastcall FreeAndResetAiSub(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pMonster, D2MonsterAiStrc * pMonsterAi) {
@@ -453,7 +453,7 @@ void __fastcall FreeAndResetAiSub(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
             return;
           }
 
-          UNIT::sunitproxy::SUNITPROXY_RemovePlayerProxyInventory(pGame, pMonster, pUnit);
+          UNIT::sunitproxy::RemovePlayerProxyInventory(pGame, pMonster, pUnit);
           return;
         }
         if (!pSubAi->nState) {
@@ -616,7 +616,7 @@ void __fastcall ClearAISub(::SGAMEDATA * pGame, D2UnitStrc * pUnit, fpAiClear fp
     while (pAiSub) {
       BOOL bHasInteractInfo;
       pNext = pAiSub->pNext;
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x62_INTERACTION_STOP(UNIT::SUnit::SUNIT_GetClient(pAiSub->pUnit, ".\\MONSTER\\MonsterAI.cpp", 0x35c), 'b', '\x01', D2Common::Units::GetGUID(pUnit), 0);
+      GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClient(pAiSub->pUnit, ".\\MONSTER\\MonsterAI.cpp", 0x35c), 'b', '\x01', D2Common::Units::GetGUID(pUnit), 0);
       if (!bClientSide || (bHasInteractInfo = UNIT::SUnit::GetInteractInfo(pAiSub->pUnit, &eUnitType, &nUnitGUID) , bHasInteractInfo && eUnitType == UNIT_MONSTER) && (nMonsterGUID2 = D2Common::Units::GetGUID(pUnit) , nUnitGUID == nMonsterGUID2)) {
         UNIT::SUnit::ClearInteractInfo(pAiSub->pUnit);
       }
@@ -655,9 +655,9 @@ void __fastcall MercHireAndReplaceMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       GAME::Targets::CreateUnitNode(pGame, pMinion, nullptr, pUnit->nNodeTableIndex);
     }
 
-    D2UnitStrc* pExistingMerc = PLAYER::PlayerPets::SERVER_GetUnitPetByTypeId(pGame, pUnit, PETTYPE_hireable, 1);
+    D2UnitStrc* pExistingMerc = PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pUnit, PETTYPE_hireable, 1);
     if (pExistingMerc) {
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x9B_MercReviveCost(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\MONSTER\\MonsterAI.cpp", 0x52), 0xffff, 0);
+      GAME::SCmd::SendMercReviveCost(UNIT::SUnit::UnitGetClient(pUnit, ".\\MONSTER\\MonsterAI.cpp", 0x52), 0xffff, 0);
       Ai::AiGeneral::AssignMinionOwner(pGame, pExistingMerc, -1, UNIT_MONSTER, 0, 0);
       // codegen-chosen: the GUID reads keep the original accessor's null guard.
       PLAYER::PlayerPets::RemovePetByGuidAndNotify(pGame, pUnit, !pExistingMerc ? -1 : UnitGetId(pExistingMerc), 0);

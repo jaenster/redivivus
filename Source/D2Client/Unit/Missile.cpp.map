@@ -2143,7 +2143,7 @@
         "GetLevel",
         "GetSkillId",
         "MakeMissileAtXY",
-        "SEED_RollRangeInclusive",
+        "RollRangeInclusive",
         "SetDeadFlag"
       ],
       "usedTypes": [

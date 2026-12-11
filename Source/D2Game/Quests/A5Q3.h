@@ -89,7 +89,7 @@ void __fastcall KillAnyaMonsterTimer(::SGAMEDATA * pGame, struct D2UnitStrc * pO
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q3.cpp
 void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // PropagateCompleteToParty (PrisonOfIce): iterator cb. If this player has JustCompleted set, propagate completion
-// to every party member via Q33_SetCompleteForPartyMember. Spreads the "Anya rescued" credit across the party.
+// to every party member via SetCompleteForPartyMember. Spreads the "Anya rescued" credit across the party.
 BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // SetCannotComplete (PrisonOfIce): iterator cb. For players who have NOT made progress (not Completed, not
 // RewardAwaits, not JustCompleted) it sets CannotCompleteQuestInGame and pushes a 0x21 quest-state packet — locks

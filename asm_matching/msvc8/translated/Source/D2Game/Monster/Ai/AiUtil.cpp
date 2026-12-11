@@ -247,7 +247,7 @@ using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimModeInline;
 
-// The spawn room's coord list MONSTER_SetSpawnCoordList stored on a monster, or null.
+// The spawn room's coord list MonsterSetSpawnCoordList stored on a monster, or null.
 // 005dc360 is the out-of-line copy, with no callers; FindBestTarget expands it.
 D2_INLINE D2RoomCoordListStrc * __fastcall MONSTER_GetSpawnCoordList(D2UnitStrc * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
@@ -494,7 +494,7 @@ D2UnitStrc * __fastcall FindNearestAllyCallback(::SGAMEDATA * pGame, D2UnitStrc 
 
     int32_t pDistAsUnit = AI::GetDistance(pUnit, pOther);
     if (pDistAsUnit < pScan->nMaxScanRadius) {
-      _bCanAttack = UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pOther);
+      _bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pOther);
       if (_bCanAttack) {
         return 0;
       }
@@ -550,7 +550,7 @@ uint32_t __fastcall GetThreatLevel(D2UnitStrc * pUnit) {
     return 0;
 }
 
-// Validates that a monster (pUnit) may legally target pTarget. Checks: both are monsters/players, neither is dead, target's room is not a town room, target has UNITFLAG_CANBEATTACKED, and if target is invisible: player invis targets succeed only on melee range or a 50% seed roll; monster invis targets are blocked unless in melee range. Falls through to UNITS_CheckIfCanAttackTarget.
+// Validates that a monster (pUnit) may legally target pTarget. Checks: both are monsters/players, neither is dead, target's room is not a town room, target has UNITFLAG_CANBEATTACKED, and if target is invisible: player invis targets succeed only on melee range or a 50% seed roll; monster invis targets are blocked unless in melee range. Falls through to CheckIfCanAttackTarget.
 // 1.14d mac: 001a6d32
 static uint32_t __stdcall sCanTargetUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     uint32_t _bAttackable;
@@ -606,7 +606,7 @@ static uint32_t __stdcall sCanTargetUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       }
     }
 
-    _bAttackable = UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pTarget);
+    _bAttackable = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pTarget);
     return _bAttackable;
 }
 
@@ -619,7 +619,7 @@ static uint32_t __stdcall sIsValidTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
     BOOL bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit2);
     if (!bIsDead && FlagBit_D2UnitStrc_eUnitFlags_2(pUnit2)) {
-      _bCanAttack = UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pUnit2);
+      _bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pUnit2);
       return _bCanAttack;
     }
 
@@ -638,7 +638,7 @@ D2UnitStrc * __fastcall ScanTargetsByThreatCallback(::SGAMEDATA * pGame, D2UnitS
     if (!pOther) {
       return 0;
     }
-    if ((int)UnitGetType(pOther) < 0 || (int)UnitGetType(pOther) > 1 || (_bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pOther) , _bIsDead != 0) || !FlagBit_D2UnitStrc_eUnitFlags_2(pOther) || (_bCanAttack = UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pOther) , !_bCanAttack)) {
+    if ((int)UnitGetType(pOther) < 0 || (int)UnitGetType(pOther) > 1 || (_bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pOther) , _bIsDead != 0) || !FlagBit_D2UnitStrc_eUnitFlags_2(pOther) || (_bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pOther) , !_bCanAttack)) {
       int32_t nOtherY;
       if (UnitGetType(pOther) == UNIT_MONSTER && (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER)) {
         nOtherY = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
@@ -766,7 +766,7 @@ D2UnitStrc * __fastcall AltHittableTargetCallback(::SGAMEDATA * pGame, D2UnitStr
       BOOL bIsDead;
       bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pOther);
       if (!bIsDead && FlagBit_D2UnitStrc_eUnitFlags_2(pOther)) {
-        nThreatLevel = UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pOther);
+        nThreatLevel = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pOther);
         if (nThreatLevel) {
           nDist = AI::GetDistance(pOther, pUnit);
           if (nDist <= 0x30) {
@@ -895,7 +895,7 @@ D2UnitStrc * __stdcall ForEachCallType1(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       nClientsCount = ppDStack_10[nRoomIdx]->nClientsCount;
       ppDVar1 = ppDStack_10[nRoomIdx]->pClients;
       for (nClientIdx = 0; nClientIdx < nClientsCount; nClientIdx++) {
-        pOther = GAME::Clients::CLIENTS_GetControlUnit(ppDVar1[nClientIdx], 0);
+        pOther = GAME::Clients::ClientGetControlUnit(ppDVar1[nClientIdx], 0);
         if (pOther) {
           dwResult = (*pfnAiForEach)(pGame, pUnit, pOther, pAiParam);
           if (dwResult) {
@@ -1744,7 +1744,7 @@ void __fastcall ApplyTerrorToMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     }
 
     AttachCorrectAiFuncToMonster(pGame, pTargetMonster, pMonsterAiGeneral, 0xb);
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pTargetMonster, UNITEVENTCALLBACK_AITHINK, 0);
+    GAME::Event::RemoveUnitTimersByType(pGame, pTargetMonster, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pTargetMonster, 2, pGame->dwGameFrame + 1, 0, 0);
 }
 

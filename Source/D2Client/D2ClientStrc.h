@@ -118,8 +118,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x1A0 */ int unk0x1A0;
     /* 0x1A4 */ int unk0x1A4;
     /* 0x1A8 */ struct SGAMEDATA * pGame;
-    /* 0x1AC */ uint8_t nAct; // every access is a byte (GetAct, CLIENT_SetAct, CLIENT_WarpToAct, SrvJoinGame)
-    /* 0x1AD */ uint8_t unk0x1AD; // read/written only by CLIENT_GetUnk0x1AD/CLIENT_SetUnk0x1AD
+    /* 0x1AC */ uint8_t nAct; // every access is a byte (GetAct, SetAct, WarpToAct, SrvJoinGame)
+    /* 0x1AD */ uint8_t unk0x1AD; // read/written only by GetUnk0x1AD/SetUnk0x1AD
     /* 0x1AE */ uint8_t nPad1AE[2];
     /* 0x1B0 */ int dwRoomTicker; // Incremented each game loop
     /* 0x1B4 */ struct D2RoomStrc * pRoom; // Current room of player

@@ -15,9 +15,9 @@
       "namespace": "D2Game::Monster::MonsterAI",
       "calledFunctions": [
         "SendMercPackets",
-        "SERVER_GetUnitPetByTypeId",
+        "GetUnitPetByTypeId",
         "StatsGetCurrentStat",
-        "UnitQueuePacket0x9E",
+        "QueueUnitStat",
         "GetUnitStat"
       ],
       "usedTypes": [
@@ -54,7 +54,7 @@
       "namespace": "D2Game::Monster::MonsterAI",
       "calledFunctions": [
         "MercApplyLevelStats",
-        "SERVER_GetUnitPetByTypeId",
+        "GetUnitPetByTypeId",
         "StatsGetCurrentStat",
         "SendNpcMessageOrHoverText",
         "SetUnitStat",
@@ -172,19 +172,19 @@
         "GetPlayerTradeTickOrBusy",
         "MonStatsGetFlagsByBitOffset",
         "IsTristramActive",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "AllocServerMemory",
-        "CLIENT_GetGame",
+        "GetGame",
         "SendMercForHireList",
         "SetInteractInfo",
         "AllocTxtMessageForPacket0x27",
         "OnNpcInteraction",
         "BuildPacket0x27Messages",
-        "NET_D2GS_SERVER_Send_0x27_NpcInfo",
+        "SendNpcInfo",
         "FreeTxtMessageForPacket0x27",
         "SendGameQuestRecordPrepare",
         "GetQuestBitBuffer",
-        "NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo"
+        "SendPlayerQuestInfo"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -352,7 +352,7 @@
       "namespace": "D2Game::Monster::MonsterAI",
       "calledFunctions": [
         "NpcStateMoveState0To1",
-        "SUNITNPC_OnInteractHeal"
+        "OnInteractHeal"
       ],
       "usedTypes": [
         "D2MonsterAiStrc",
@@ -457,7 +457,7 @@
         "GetInteractInfo",
         "ClearInteractInfo",
         "FreeServerMemory",
-        "SUNITPROXY_RemovePlayerProxyInventory"
+        "RemovePlayerProxyInventory"
       ],
       "usedTypes": [
         "D2MonsterAiStrc",
@@ -712,8 +712,8 @@
       "calledFunctions": [
         "ClearAISub",
         "GetGUID",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x62_INTERACTION_STOP",
+        "UnitGetClient",
+        "SendInteractionStop",
         "GetInteractInfo",
         "ClearInteractInfo",
         "FreeServerMemory"
@@ -763,9 +763,9 @@
         "MercHireAndReplaceMerc",
         "SetAlignment",
         "CreateUnitNode",
-        "SERVER_GetUnitPetByTypeId",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x9B_MercReviveCost",
+        "GetUnitPetByTypeId",
+        "UnitGetClient",
+        "SendMercReviveCost",
         "AssignMinionOwner",
         "RemovePetByGuidAndNotify",
         "UnitGetRoom",

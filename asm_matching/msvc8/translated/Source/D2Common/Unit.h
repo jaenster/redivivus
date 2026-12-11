@@ -198,7 +198,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2UnitDataMonsterStrc {
     /* 0x44 */ int unk0x44;
     /* 0x48 */ int unk0x48;
     /* 0x4C */ int unk0x4C;
-    /* 0x50 */ uint8_t * pVision; // Vision/sight related pointer; CreateMonster stores the spawn room's struct D2RoomCoordListStrc* here (MONSTER_SetSpawnCoordList, 00552d70)
+    /* 0x50 */ uint8_t * pVision; // Vision/sight related pointer; CreateMonster stores the spawn room's struct D2RoomCoordListStrc* here (MonsterSetSpawnCoordList, 00552d70)
     /* 0x54 */ int nAiState; // Current AI state
     /* 0x58 */ eD2LevelId eLevelId; // Level where this monster was spawned
     /* 0x5C */ uint16_t nSummonerFlags; // Summoner-related flags, set/cleared in SetUnsetSummonerFlags
@@ -215,7 +215,7 @@ struct D2UnitDataObjectStrc {
     /* 0x06 */ uint8_t pad0x06; // Alignment padding before pTxtShrinesLine pointer
     /* 0x07 */ uint8_t pad0x07; // Alignment padding before pTxtShrinesLine pointer
     /* 0x08 */ struct D2ShrinesTxt * pTxtShrinesLine; // Pointer to Shrines.txt record
-    /* 0x0C */ int32_t nActivatingPlayerGUID; // Player GUID+1 who activated shrine (0=inactive). Set by OBJOP_ActivateShrine, cleared by OBJMODE_DeactivateShrine. Sent via 0x4D UnitCastSkill packet.
+    /* 0x0C */ int32_t nActivatingPlayerGUID; // Player GUID+1 who activated shrine (0=inactive). Set by ObjOpActivateShrine, cleared by ObjmodeDeactivateShrine. Sent via 0x4D UnitCastSkill packet.
     /* 0x10 */ int32_t unk0x10;
     /* 0x14 */ int32_t unk0x14;
     /* 0x18 */ int32_t nX; // Object X subtile coordinate, used in FindRoomBySubtileCoordinates
@@ -249,7 +249,7 @@ struct D2UnitDataPlayerStrc {
     /* 0x040 */ uint32_t nNecroPet;
     /* 0x044 */ struct D2UnitDataPlayerPetsStrc * pPets; // struct D2UnitDataPlayerPetsStrc*
     /* 0x048 */ uint32_t dwUniqueId; // Unique player id
-    /* 0x04C */ int32_t bCutscenePending; // Cutscene-pending flag: set to 1 before S2C 0x61 (and on Q27 game entry), cleared by C2S 0x48 via PLAYER_ClearCutsceneFlag; 0 in AllocPlayerData
+    /* 0x04C */ int32_t bCutscenePending; // Cutscene-pending flag: set to 1 before S2C 0x61 (and on Q27 game entry), cleared by C2S 0x48 via ClearCutsceneFlag; 0 in AllocPlayerData
     /* 0x050 */ int dwTradeState; // Trade state/action flags
     /* 0x054 */ uint32_t nAiState;
     /* 0x058 */ uint32_t nAcceptTradeTick; // Trade-accept timestamp/tick
@@ -268,12 +268,12 @@ struct D2UnitDataPlayerStrc {
     /* 0x094 */ eD2Skills eUnknownSkill; // Secondary/aux skill slot
     /* 0x098 */ struct D2PartyDataStrc * pPartyData; // struct D2PartyDataStrc*
     /* 0x09C */ struct D2ClientStrc * pClient; // struct D2ClientStrc*
-    /* 0x0A0 */ uint8_t nPosHistoryIndex; // ring index into aPosHistory (0..19); PLRMODES_ModeCallback_WalkRunBlock increments it as a byte. Was nHostileDelay (that field lives in D2UnitPlayerListStrc)
+    /* 0x0A0 */ uint8_t nPosHistoryIndex; // ring index into aPosHistory (0..19); PlrModesModeCallbackWalkRunBlock increments it as a byte. Was nHostileDelay (that field lives in D2UnitPlayerListStrc)
     /* 0x0A1 */ uint8_t pad_0xA1[3];
     /* 0x0A4 */ uint32_t dwPosHistoryTick; // tick of the last aPosHistory write; WalkRunBlock samples every 0x19 ticks
-    /* 0x0A8 */ D2CoordStrc aPosHistory[20]; // last 20 sampled positions (ring indexed by nPosHistoryIndex); hireling/pet AI follows them, SUNIT_RelocateUnit resets them
-    /* 0x148 */ int nRevealingMapRelated; // Map-reveal state; zeroed by PLAYER_CancelMapReveal
-    /* 0x14C */ int nRevealingMapRelated2; // Map-reveal state 2; zeroed by PLAYER_CancelMapReveal
+    /* 0x0A8 */ D2CoordStrc aPosHistory[20]; // last 20 sampled positions (ring indexed by nPosHistoryIndex); hireling/pet AI follows them, RelocateUnit resets them
+    /* 0x148 */ int nRevealingMapRelated; // Map-reveal state; zeroed by PlayerCancelMapReveal
+    /* 0x14C */ int nRevealingMapRelated2; // Map-reveal state 2; zeroed by PlayerCancelMapReveal
     /* 0x150 */ uint32_t bHasPendingInteract;
     /* 0x154 */ uint32_t eQueuedSkillId;
     /* 0x158 */ uint32_t eTargetUnitType;
@@ -291,7 +291,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2UnitDataServerSide {
     /* 0x04 */ eD2UnitType dwInteractType; // eD2UnitType of the interacted unit (6 = none)
     /* 0x08 */ uint8_t bInteracting; // 1 if currently interacting with an NPC/object
     /* 0x09 */ uint8_t field_0x9;
-    /* 0x0A */ int16_t nEventSound; // event sound (timer update type) set by SetupUpdateEvent_AttachEventSound, sent by UNITMSG_SendSoundPacketToClient
+    /* 0x0A */ int16_t nEventSound; // event sound (timer update type) set by InitUpdateEventAttachEventSound, sent by SendSoundPacketToClient
     /* 0x0C */ struct D2UnitStrc * pUpdateUnit; // Pointer to the unit being updated
     /* 0x10 */ struct D2UnitQuestDataListStrc * pQuestEventList; // Linked list of quest event data attached to this unit
     /* 0x14 */ uint8_t bSparkChest; // True if this is a sparkly chest

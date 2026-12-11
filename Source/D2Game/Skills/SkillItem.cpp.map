@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Skills/SkillItem.cpp",
   "functions": [
     {
-      "name": "SEED_RollChampionPack",
+      "name": "SeedRollChampionPack",
       "address": "005bdb20",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "SEED_RollChampionPack",
+        "SeedRollChampionPack",
         "MonStatsGetMonStats2",
         "UnitGetModuloFromSeed",
         "__security_check_cookie",
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "name": "MONREGION_RollRandomMonsterType",
+      "name": "MonRegionRollRandomMonsterType",
       "address": "005bde80",
       "lines": [
         {
@@ -58,7 +58,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "MONREGION_RollRandomMonsterType",
+        "MonRegionRollRandomMonsterType",
         "RandomRandomNumberSelector",
         "LevelsGetLine"
       ],
@@ -130,7 +130,7 @@
       ]
     },
     {
-      "name": "MONSTERREGION_CheckSpawnDensity",
+      "name": "MonsterRegionCheckSpawnDensity",
       "address": "005be020",
       "lines": [
         {
@@ -140,7 +140,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "MONSTERREGION_CheckSpawnDensity"
+        "MonsterRegionCheckSpawnDensity"
       ],
       "usedTypes": [
         "D2MonsterRegionStrc",
@@ -162,7 +162,7 @@
       ]
     },
     {
-      "name": "SKILLITEM_ItemSpellInit_UseStackable",
+      "name": "ItemSpellInitUseStackable",
       "address": "005be130",
       "lines": [
         {
@@ -172,11 +172,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "SKILLITEM_ItemSpellInit_UseStackable",
+        "ItemSpellInitUseStackable",
         "EditItemDataItemFlag",
         "GetSpellIcon",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x3F_SETSPELLICON"
+        "UnitGetClient",
+        "SendSetSpellIcon"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -217,7 +217,7 @@
       ]
     },
     {
-      "name": "SKILLITEM_FindItemInInventory",
+      "name": "sFindItemInInventory",
       "address": "005be180",
       "lines": [
         {
@@ -227,7 +227,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "SKILLITEM_FindItemInInventory",
+        "sFindItemInInventory",
         "GetFirstItem",
         "GetCarriedItem",
         "GetNextItem"
@@ -249,7 +249,7 @@
       ]
     },
     {
-      "name": "SKILLITEM_ClearCursorFlagAndNotifyClient",
+      "name": "sClearCursorFlagAndNotifyClient",
       "address": "005be1c0",
       "lines": [
         {
@@ -259,14 +259,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "SKILLITEM_ClearCursorFlagAndNotifyClient",
+        "sClearCursorFlagAndNotifyClient",
         "GetFirstItem",
         "GetNextItem",
         "GetCarriedItem",
         "CheckItemFlag",
         "EditItemDataItemFlag",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x3F_SETSPELLICON"
+        "UnitGetClient",
+        "SendSetSpellIcon"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -281,7 +281,7 @@
       ]
     },
     {
-      "name": "SKILLITEM_IdentifyScrollSpell",
+      "name": "IdentifyScrollSpell",
       "address": "005be230",
       "lines": [
         {
@@ -291,11 +291,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "SKILLITEM_IdentifyScrollSpell",
+        "IdentifyScrollSpell",
         "IsInteractingWithPlayer",
         "CheckItemFlag",
-        "SKILLITEM_FindItemInInventory",
-        "ITEMMODE_IdentifyItem"
+        "sFindItemInInventory",
+        "IdentifyItem"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -336,7 +336,7 @@
       ]
     },
     {
-      "name": "SKILLITEM_TownPortalScrollSpell",
+      "name": "TownPortalScrollSpell",
       "address": "005be290",
       "lines": [
         {
@@ -346,23 +346,23 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "SKILLITEM_TownPortalScrollSpell",
+        "TownPortalScrollSpell",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetTownLevelIdFromActNo",
         "DrlgRoomIsRoomInTown",
-        "PLAYER_DestroyPortalPair",
+        "DestroyPortalPair",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "SERVER_SpawnPortal",
-        "SetupUpdateEvent_AttachEventSound",
-        "PLAYER_SetUniqueId",
-        "OBJECTS_SetUnitIdInTimerArg",
-        "UNITS_FindPortalOwnerUnit",
+        "SpawnPortal",
+        "InitUpdateEventAttachEventSound",
+        "SetUniqueId",
+        "SetUnitIdInTimerArg",
+        "FindPortalOwnerUnit",
         "OnPlayerDeath",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_CMD_BYTE_INT"
+        "UnitGetClient",
+        "SendCmdByteInt"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -409,7 +409,7 @@
       ]
     },
     {
-      "name": "ITEM_ApplyConsumableEffects",
+      "name": "ItemApplyConsumableEffects",
       "address": "005be3f0",
       "lines": [
         {
@@ -419,7 +419,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEM_ApplyConsumableEffects",
+        "ItemApplyConsumableEffects",
         "ItemsGetLine",
         "EvaluateItemFormula",
         "GetStatsByState",
@@ -435,15 +435,15 @@
         "GetGUID",
         "AllocStatList",
         "SetState",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent",
         "SetExpireFunc",
         "AttachStatListToUnit",
         "SetStatListTimeout",
         "GetBaseStatValue",
         "D2AddStatToStatsListEx",
-        "PLRMODES_GetHpPercent128",
-        "UnitQueuePacket0xAB",
+        "PlrModesGetHpPercent128",
+        "QueueUnitLifePercent",
         "SetUnitStat"
       ],
       "usedTypes": [
@@ -492,7 +492,7 @@
       ]
     },
     {
-      "name": "ITEM_ApplyConsumableEffectsSimple",
+      "name": "ItemApplyConsumableEffectsSimple",
       "address": "005be7b0",
       "lines": [
         {
@@ -502,7 +502,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEM_ApplyConsumableEffectsSimple",
+        "ItemApplyConsumableEffectsSimple",
         "ItemsGetLine",
         "EvaluateItemFormula",
         "GetStatsByState",
@@ -514,15 +514,15 @@
         "GetGUID",
         "AllocStatList",
         "SetState",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent",
         "SetExpireFunc",
         "AttachStatListToUnit",
         "SetStatListTimeout",
         "GetBaseStatValue",
         "D2AddStatToStatsListEx",
-        "PLRMODES_GetHpPercent128",
-        "UnitQueuePacket0xAB",
+        "PlrModesGetHpPercent128",
+        "QueueUnitLifePercent",
         "SetUnitStat"
       ],
       "usedTypes": [
@@ -571,7 +571,7 @@
       ]
     },
     {
-      "name": "ITEM_ApplyPercentRestoration",
+      "name": "ItemApplyPercentRestoration",
       "address": "005beac0",
       "lines": [
         {
@@ -581,7 +581,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEM_ApplyPercentRestoration",
+        "ItemApplyPercentRestoration",
         "ItemsGetLine",
         "EvaluateItemFormula",
         "GetStatsByState",
@@ -594,15 +594,15 @@
         "GetGUID",
         "AllocStatList",
         "SetState",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent",
         "SetExpireFunc",
         "AttachStatListToUnit",
         "SetStatListTimeout",
         "GetBaseStatValue",
         "D2AddStatToStatsListEx",
-        "PLRMODES_GetHpPercent128",
-        "UnitQueuePacket0xAB",
+        "PlrModesGetHpPercent128",
+        "QueueUnitLifePercent",
         "SetUnitStat"
       ],
       "usedTypes": [
@@ -651,7 +651,7 @@
       ]
     },
     {
-      "name": "ITEM_ApplyTimedBuffStats",
+      "name": "ItemApplyTimedBuffStats",
       "address": "005beda0",
       "lines": [
         {
@@ -661,7 +661,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEM_ApplyTimedBuffStats",
+        "ItemApplyTimedBuffStats",
         "ItemsGetLine",
         "EvaluateItemFormula",
         "D2UpdateState",
@@ -724,7 +724,7 @@
       ]
     },
     {
-      "name": "ITEM_RefreshBuffStates",
+      "name": "ItemRefreshBuffStates",
       "address": "005bef90",
       "lines": [
         {
@@ -734,14 +734,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEM_RefreshBuffStates",
+        "ItemRefreshBuffStates",
         "ItemsGetLine",
         "GetStatsByState",
         "RemoveAndRecalc",
         "FreeStatList",
         "StatsGetState",
         "SetState",
-        "ITEM_ApplyTimedBuffStats"
+        "ItemApplyTimedBuffStats"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -785,7 +785,7 @@
       ]
     },
     {
-      "name": "SKILLITEM_pSpell08_AddItemValueToStat",
+      "name": "PSpell08AddItemValueToStat",
       "address": "005bf060",
       "lines": [
         {
@@ -795,7 +795,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "SKILLITEM_pSpell08_AddItemValueToStat",
+        "PSpell08AddItemValueToStat",
         "GetItemDataFileIndex",
         "StatsGetCurrentStat",
         "AddUnitStat"
@@ -839,7 +839,7 @@
       ]
     },
     {
-      "name": "SKILLITEM_pSpell07_OpenCube",
+      "name": "PSpell07OpenCube",
       "address": "005bf0c0",
       "lines": [
         {
@@ -849,13 +849,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "SKILLITEM_pSpell07_OpenCube",
+        "PSpell07OpenCube",
         "GetPlayerTradeTickOrBusy",
         "GetInteractedNpc",
         "ClearInteractInfo",
-        "ITEMMODE_RebuildBookScrollSkillQuantities",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x77_TRADEREQUEST",
+        "RebuildBookScrollSkillQuantities",
+        "UnitGetClient",
+        "SendTradeRequest",
         "SetInteractInfo"
       ],
       "usedTypes": [
@@ -898,7 +898,7 @@
       ]
     },
     {
-      "name": "ITEM_CastFireballOnTarget",
+      "name": "ItemCastFireballOnTarget",
       "address": "005bf170",
       "lines": [
         {
@@ -908,7 +908,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEM_CastFireballOnTarget",
+        "ItemCastFireballOnTarget",
         "ItemsGetLine",
         "GetTargetEx",
         "SkillCastOnTargetUnit",
@@ -957,7 +957,7 @@
       ]
     },
     {
-      "name": "SKILLITEM_CastExplosivePotionSkill",
+      "name": "CastExplosivePotionSkill",
       "address": "005bf1f0",
       "lines": [
         {
@@ -967,7 +967,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "SKILLITEM_CastExplosivePotionSkill",
+        "CastExplosivePotionSkill",
         "ItemsGetLine",
         "CastItemEffectSkill"
       ],
@@ -1011,7 +1011,7 @@
       ]
     },
     {
-      "name": "SKILLITEM_DispatchItemSpell",
+      "name": "DispatchItemSpell",
       "address": "005bf240",
       "lines": [
         {
@@ -1021,15 +1021,15 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "SKILLITEM_DispatchItemSpell",
+        "DispatchItemSpell",
         "ITEMSIsA",
         "GetMagicSuffix",
         "BooksGetLine",
         "ItemsGetLine",
         "CheckItemFlag",
-        "SKILLITEM_ClearCursorFlagAndNotifyClient",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_CMD_BYTE_INT",
+        "sClearCursorFlagAndNotifyClient",
+        "UnitGetClient",
+        "SendCmdByteInt",
         "EditItemDataItemFlag"
       ],
       "usedTypes": [
@@ -1068,7 +1068,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_113_UseScrollOrBook",
+      "name": "SrvDoFuncUseScrollOrBook",
       "address": "005bf3d0",
       "lines": [
         {
@@ -1078,8 +1078,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "SERVER_UseItemAtCoords",
-        "Skills_SrvDoFunc_113_UseScrollOrBook",
+        "UseItemAtCoords",
+        "SrvDoFuncUseScrollOrBook",
         "GetFirstItem",
         "GetCarriedItem",
         "ITEMSIsA",
@@ -1122,7 +1122,7 @@
       ]
     },
     {
-      "name": "SKILL_ProcessPeriodicAuraTick",
+      "name": "ProcessPeriodicAuraTick",
       "address": "005bf510",
       "lines": [
         {
@@ -1132,11 +1132,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "SKILL_ProcessPeriodicAuraTick",
-        "EVENT_RemoveUnitTimersByType",
-        "SKILLS_CalcPerDelayInterval",
+        "ProcessPeriodicAuraTick",
+        "RemoveUnitTimersByType",
+        "CalcPerDelayInterval",
         "SetEvent",
-        "SKILL_SpawnMissileFunction"
+        "SpawnMissileFunc"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -1170,7 +1170,7 @@
       ]
     },
     {
-      "name": "SKILL_DeactivateAura",
+      "name": "DeactivateAura",
       "address": "005bf5d0",
       "lines": [
         {
@@ -1180,12 +1180,12 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "SKILL_DeactivateAura",
+        "DeactivateAura",
         "SetState",
         "GetStatsByState",
         "RemoveAndRecalc",
         "FreeStatList",
-        "EVENT_RemoveUnitTimersByType"
+        "RemoveUnitTimersByType"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -1216,7 +1216,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_PhysDamageOnAttacked",
+      "name": "ItemEventPhysDamageOnAttacked",
       "address": "005bf670",
       "lines": [
         {
@@ -1226,11 +1226,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_PhysDamageOnAttacked",
+        "ItemEventPhysDamageOnAttacked",
         "UnitGetStatValueUnchecked",
         "memset",
-        "DAMAGE_ApplyDamageToUnit",
-        "SERVER_GetHitCalculation"
+        "DamageApplyDamageToUnit",
+        "GetHitCalculation"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1272,7 +1272,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_LightningDamageOnAttacked",
+      "name": "ItemEventLightningDamageOnAttacked",
       "address": "005bf720",
       "lines": [
         {
@@ -1282,11 +1282,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_LightningDamageOnAttacked",
+        "ItemEventLightningDamageOnAttacked",
         "UnitGetStatValueUnchecked",
         "memset",
-        "DAMAGE_ApplyDamageToUnit",
-        "SERVER_GetHitCalculation"
+        "DamageApplyDamageToUnit",
+        "GetHitCalculation"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1328,7 +1328,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_FireDamageOnAttacked",
+      "name": "ItemEventFireDamageOnAttacked",
       "address": "005bf7d0",
       "lines": [
         {
@@ -1338,11 +1338,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_FireDamageOnAttacked",
+        "ItemEventFireDamageOnAttacked",
         "UnitGetStatValueUnchecked",
         "memset",
-        "DAMAGE_ApplyDamageToUnit",
-        "SERVER_GetHitCalculation"
+        "DamageApplyDamageToUnit",
+        "GetHitCalculation"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1384,7 +1384,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_ColdDamageWithFreezeLength",
+      "name": "ItemEventColdDamageWithFreezeLength",
       "address": "005bf880",
       "lines": [
         {
@@ -1394,12 +1394,12 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_ColdDamageWithFreezeLength",
+        "ItemEventColdDamageWithFreezeLength",
         "UnitGetStatValueUnchecked",
         "StatsGetCurrentStat",
         "memset",
-        "DAMAGE_ApplyDamageToUnit",
-        "SERVER_GetHitCalculation"
+        "DamageApplyDamageToUnit",
+        "GetHitCalculation"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1441,7 +1441,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_Knockback",
+      "name": "ItemEventKnockback",
       "address": "005bf960",
       "lines": [
         {
@@ -1451,7 +1451,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_Knockback",
+        "ItemEventKnockback",
         "UnitGetStatValueUnchecked",
         "MonStatsGetMonStats2"
       ],
@@ -1497,7 +1497,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_ChanceToFear",
+      "name": "ItemEventChanceToFear",
       "address": "005bfa10",
       "lines": [
         {
@@ -1507,7 +1507,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_ChanceToFear",
+        "ItemEventChanceToFear",
         "CheckMonsterType",
         "UnitGetStatValueUnchecked",
         "RngGetRandomInRange",
@@ -1553,7 +1553,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_ChanceToDimVision",
+      "name": "ItemEventChanceToDimVision",
       "address": "005bfaa0",
       "lines": [
         {
@@ -1563,11 +1563,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_ChanceToDimVision",
+        "ItemEventChanceToDimVision",
         "UnitGetStatValueUnchecked",
         "StatsGetCurrentStat",
         "UnitGetModuloFromSeed",
-        "SKILLNEC_ApplyDimVision"
+        "ApplyDimVision"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1609,7 +1609,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_DamageToMana",
+      "name": "ItemEventDamageToMana",
       "address": "005bfbb0",
       "lines": [
         {
@@ -1619,7 +1619,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_DamageToMana",
+        "ItemEventDamageToMana",
         "UnitGetStatValueUnchecked",
         "GetMaxManaFromUnit",
         "StatsGetCurrentStat",
@@ -1667,7 +1667,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_FreezeTarget",
+      "name": "ItemEventFreezeTarget",
       "address": "005bfc60",
       "lines": [
         {
@@ -1677,11 +1677,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_FreezeTarget",
+        "ItemEventFreezeTarget",
         "UnitGetStatValueUnchecked",
         "StatsGetCurrentStat",
         "memset",
-        "DAMAGE_ApplyDamageToUnit"
+        "DamageApplyDamageToUnit"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1723,7 +1723,7 @@
       ]
     },
     {
-      "name": "SKILLITEM_CalculateOpenWoundsHpRegen",
+      "name": "CalcOpenWoundsHpRegen",
       "address": "005bfda0",
       "lines": [
         {
@@ -1733,7 +1733,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "SKILLITEM_CalculateOpenWoundsHpRegen"
+        "CalcOpenWoundsHpRegen"
       ],
       "usedTypes": [
         "int32_t"
@@ -1751,7 +1751,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_OpenWounds",
+      "name": "ItemEventOpenWounds",
       "address": "005bfe60",
       "lines": [
         {
@@ -1761,10 +1761,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_OpenWounds",
+        "ItemEventOpenWounds",
         "UnitGetStatValueUnchecked",
         "StatsGetCurrentStat",
-        "SKILLITEM_CalculateOpenWoundsHpRegen",
+        "CalcOpenWoundsHpRegen",
         "CheckMonsterType",
         "SetStateWithExpiryTime"
       ],
@@ -1809,7 +1809,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_CrushingBlow",
+      "name": "ItemEventCrushingBlow",
       "address": "005bffc0",
       "lines": [
         {
@@ -1819,7 +1819,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_CrushingBlow",
+        "ItemEventCrushingBlow",
         "UnitGetStatValueUnchecked",
         "GetMercType",
         "UnitIsMarkedBoss",
@@ -1870,7 +1870,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_ReplenishManaFlat",
+      "name": "ItemEventReplenishManaFlat",
       "address": "005c0130",
       "lines": [
         {
@@ -1880,7 +1880,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_ReplenishManaFlat",
+        "ItemEventReplenishManaFlat",
         "UnitGetStatValueUnchecked",
         "GetMaxManaFromUnit",
         "StatsGetCurrentStat",
@@ -1927,7 +1927,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_ReplenishLifeFlat",
+      "name": "ItemEventReplenishLifeFlat",
       "address": "005c01d0",
       "lines": [
         {
@@ -1937,7 +1937,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_ReplenishLifeFlat",
+        "ItemEventReplenishLifeFlat",
         "UnitGetStatValueUnchecked",
         "GetMaxLifeFromUnit",
         "StatsGetCurrentStat",
@@ -1984,7 +1984,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_LifeDrainDemon",
+      "name": "ItemEventLifeDrainDemon",
       "address": "005c0260",
       "lines": [
         {
@@ -1994,7 +1994,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_LifeDrainDemon",
+        "ItemEventLifeDrainDemon",
         "IsDemon",
         "UnitGetStatValueUnchecked",
         "GetMaxLifeFromUnit",
@@ -2042,7 +2042,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_SlowTarget",
+      "name": "ItemEventSlowTarget",
       "address": "005c0310",
       "lines": [
         {
@@ -2052,7 +2052,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_SlowTarget",
+        "ItemEventSlowTarget",
         "UnitGetStatValueUnchecked",
         "CheckMonsterType",
         "UnitIsMarkedBoss",
@@ -2103,7 +2103,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_CastOnAttack",
+      "name": "ItemEventCastOnAttack",
       "address": "005c0470",
       "lines": [
         {
@@ -2113,7 +2113,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_CastOnAttack",
+        "ItemEventCastOnAttack",
         "UnitGetStatValueUnchecked",
         "SkillsGetLine",
         "SkillCastOnTargetUnit",
@@ -2163,7 +2163,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_SkillOnGetHit",
+      "name": "ItemEventSkillOnGetHit",
       "address": "005c05a0",
       "lines": [
         {
@@ -2173,7 +2173,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_SkillOnGetHit",
+        "ItemEventSkillOnGetHit",
         "UnitGetStatValueUnchecked",
         "RandomRandomNumberSelector",
         "SkillsGetLine",
@@ -2224,7 +2224,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_CastOnDeath",
+      "name": "ItemEventCastOnDeath",
       "address": "005c0670",
       "lines": [
         {
@@ -2234,7 +2234,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_CastOnDeath",
+        "ItemEventCastOnDeath",
         "UnitGetStatValueUnchecked",
         "GetYSP1",
         "GetXSP1",
@@ -2282,7 +2282,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_SetRestInPeace",
+      "name": "ItemEventSetRestInPeace",
       "address": "005c0770",
       "lines": [
         {
@@ -2292,7 +2292,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_SetRestInPeace",
+        "ItemEventSetRestInPeace",
         "SetState"
       ],
       "usedTypes": [
@@ -2336,7 +2336,7 @@
       ]
     },
     {
-      "name": "SKILLITEM_ReanimateMonsterCallback",
+      "name": "ReanimateMonsterCallback",
       "address": "005c07a0",
       "lines": [
         {
@@ -2346,7 +2346,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "SKILLITEM_ReanimateMonsterCallback",
+        "ReanimateMonsterCallback",
         "FindUnitFromTable",
         "D2CheckIfCorpseIsConsumable",
         "GetXPosFromDynamicPathUnit",
@@ -2362,7 +2362,7 @@
         "RescheduleThink",
         "AssignMinionOwner",
         "SetOwnerGUIDAndType",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent",
         "SetAlignment",
         "SetState",
@@ -2420,7 +2420,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_ReviveMonster",
+      "name": "ItemEventReviveMonster",
       "address": "005c09e0",
       "lines": [
         {
@@ -2430,11 +2430,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_ReviveMonster",
+        "ItemEventReviveMonster",
         "CheckMonsterType",
         "UnitGetStatValueUnchecked",
         "RandomRandomNumberSelector",
-        "SUNITEVENT_Alloc",
+        "Alloc",
         "GetOwnerUnit"
       ],
       "usedTypes": [
@@ -2477,7 +2477,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_LaunchMissileOnOwner",
+      "name": "ItemEventLaunchMissileOnOwner",
       "address": "005cab40",
       "lines": [
         {
@@ -2487,9 +2487,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_LaunchMissileOnOwner",
+        "ItemEventLaunchMissileOnOwner",
         "GetOwnerUnit",
-        "UNITS_CheckIfCanAttackTarget",
+        "CheckIfCanAttackTarget",
         "SkillsGetLine",
         "GetMissleById",
         "memset",
@@ -2542,7 +2542,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_ApplyFreezeDamage",
+      "name": "ItemEventApplyFreezeDamage",
       "address": "005cac50",
       "lines": [
         {
@@ -2552,10 +2552,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_ApplyFreezeDamage",
+        "ItemEventApplyFreezeDamage",
         "memset",
         "D2GetSkillCalc",
-        "DAMAGE_ApplyDamageToUnit",
+        "DamageApplyDamageToUnit",
         "SetOverlay"
       ],
       "usedTypes": [
@@ -2600,7 +2600,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_ApplyHitDamage",
+      "name": "ItemEventApplyHitDamage",
       "address": "005cad40",
       "lines": [
         {
@@ -2610,11 +2610,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillItem",
       "calledFunctions": [
-        "ITEMEVENT_ApplyHitDamage",
+        "ItemEventApplyHitDamage",
         "memset",
         "SetDamageOnEvent",
-        "DAMAGE_ApplyDamageToUnit",
-        "SERVER_GetHitCalculation",
+        "DamageApplyDamageToUnit",
+        "GetHitCalculation",
         "SetOverlay"
       ],
       "usedTypes": [

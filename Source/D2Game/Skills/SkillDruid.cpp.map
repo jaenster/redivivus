@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Skills/SkillDruid.cpp",
   "functions": [
     {
-      "name": "Skills_SrvDoFunc_114_SummonRaven",
+      "name": "SrvDoFuncSummonRaven",
       "address": "005c6910",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "Skills_SrvDoFunc_114_SummonRaven",
-        "SKILLS_GetSummonMonsterClassId",
+        "SrvDoFuncSummonRaven",
+        "GetSummonMonsterClassId",
         "D2GetSkillCalc",
-        "SKILL_CreateSummon",
+        "CreateSummon",
         "SetUnitStat",
-        "SKILLS_SetSummonBaseStats",
-        "SKILLNEC_ApplySummonBuffs"
+        "SetSummonBaseStats",
+        "ApplySummonBuffs"
       ],
       "usedTypes": [
         "D2MonsterCastPetStrc",
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_115_SummonPoisonCreeper",
+      "name": "SrvDoFuncSummonPoisonCreeper",
       "address": "005c6a80",
       "lines": [
         {
@@ -62,14 +62,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "Skills_SrvDoFunc_115_SummonPoisonCreeper",
-        "SKILLS_GetSummonMonsterClassId",
+        "SrvDoFuncSummonPoisonCreeper",
+        "GetSummonMonsterClassId",
         "D2GetSkillCalc",
-        "SKILL_CreateSummon",
+        "CreateSummon",
         "CreateUnitNode",
         "SetState",
         "SetUnitStat",
-        "SKILLNEC_ApplySummonBuffs"
+        "ApplySummonBuffs"
       ],
       "usedTypes": [
         "D2MonsterCastPetStrc",
@@ -101,7 +101,7 @@
       ]
     },
     {
-      "name": "SKILLDRUID_GetTransformGfx",
+      "name": "GetTransformGfx",
       "address": "005c6bf0",
       "lines": [
         {
@@ -111,7 +111,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "SKILLDRUID_GetTransformGfx",
+        "GetTransformGfx",
         "GetStateTransformGfx"
       ],
       "usedTypes": [
@@ -132,7 +132,7 @@
       ]
     },
     {
-      "name": "SKILLDRUID_OnShapeshiftExpire",
+      "name": "OnShapeshiftExpire",
       "address": "005c6c50",
       "lines": [
         {
@@ -142,11 +142,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "SKILLDRUID_OnShapeshiftExpire",
+        "OnShapeshiftExpire",
         "D2UpdateState",
         "GetBaseStatValue",
         "GetSkillByEnum",
-        "SKILLDRUID_GetTransformGfx",
+        "GetTransformGfx",
         "SetSkillMode",
         "SetState"
       ],
@@ -275,7 +275,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_116_Werewolf",
+      "name": "SrvDoFuncWerewolf",
       "address": "005c6ec0",
       "lines": [
         {
@@ -285,7 +285,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "Skills_SrvDoFunc_116_Werewolf",
+        "SrvDoFuncWerewolf",
         "D2UpdateState",
         "D2GetSkillCalc",
         "GetStatsByState",
@@ -298,7 +298,7 @@
         "D2AddStatToStatsListEx",
         "GetSkillByEnum",
         "SetSkillMode",
-        "SKILLS_ApplySkillDelay"
+        "ApplySkillDelay"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -331,7 +331,7 @@
       ]
     },
     {
-      "name": "SKILLDRUID_CastMultiMissile",
+      "name": "CastMultiMissile",
       "address": "005c7040",
       "lines": [
         {
@@ -341,12 +341,12 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "SKILLDRUID_CastMultiMissile",
+        "CastMultiMissile",
         "CreatingAMissile",
         "memset",
         "GetXPos",
         "GetYPos",
-        "SKILLS_GetTargetOrCursorPos",
+        "GetTargetOrCursorPos",
         "CreatingMissile"
       ],
       "usedTypes": [
@@ -391,7 +391,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_117_Firestorm",
+      "name": "SrvDoFuncFirestorm",
       "address": "005c7160",
       "lines": [
         {
@@ -401,14 +401,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "Skills_SrvDoFunc_117_Firestorm",
-        "SKILLASS_GetChargeUpMissile",
+        "SrvDoFuncFirestorm",
+        "GetChargeUpMissile",
         "D2GetSkillCalc",
         "CreatingAMissile",
         "memset",
         "GetXPos",
         "GetYPos",
-        "SKILLS_GetTargetOrCursorPos",
+        "GetTargetOrCursorPos",
         "CreatingMissile"
       ],
       "usedTypes": [
@@ -441,7 +441,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_118_Twister",
+      "name": "SrvDoFuncTwister",
       "address": "005c72f0",
       "lines": [
         {
@@ -451,10 +451,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "Skills_SrvDoFunc_118_Twister",
-        "SKILLASS_GetChargeUpMissile",
+        "SrvDoFuncTwister",
+        "GetChargeUpMissile",
         "D2GetSkillCalc",
-        "SKILLDRUID_CastMultiMissile"
+        "CastMultiMissile"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -485,7 +485,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_119_SummonDireWolf",
+      "name": "SrvDoFuncSummonDireWolf",
       "address": "005c7390",
       "lines": [
         {
@@ -495,14 +495,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "Skills_SrvDoFunc_119_SummonDireWolf",
-        "SKILLS_GetSummonMonsterClassId",
-        "SKILLS_GetTargetOrCursorPos",
+        "SrvDoFuncSummonDireWolf",
+        "GetSummonMonsterClassId",
+        "GetTargetOrCursorPos",
         "D2GetSkillCalc",
-        "SKILL_CreateSummon",
+        "CreateSummon",
         "CreateUnitNode",
-        "SKILLS_SetSummonBaseStats",
-        "SKILLNEC_ApplySummonBuffs"
+        "SetSummonBaseStats",
+        "ApplySummonBuffs"
       ],
       "usedTypes": [
         "D2MonsterCastPetStrc",
@@ -534,7 +534,7 @@
       ]
     },
     {
-      "name": "SKILLDRUID_CreateSummon",
+      "name": "CreateSummon",
       "address": "005c7520",
       "lines": [
         {
@@ -544,13 +544,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "SKILLDRUID_CreateSummon",
-        "SKILLS_GetSummonMonsterClassId",
+        "CreateSummon",
+        "GetSummonMonsterClassId",
         "D2GetSkillCalc",
-        "SKILL_CreateSummon",
+        "CreateSummon",
         "CreateUnitNode",
-        "SKILLS_SetSummonBaseStats",
-        "SKILLNEC_ApplySummonBuffs"
+        "SetSummonBaseStats",
+        "ApplySummonBuffs"
       ],
       "usedTypes": [
         "D2MonsterCastPetStrc",
@@ -582,7 +582,7 @@
       ]
     },
     {
-      "name": "SKILLDRUID_SrvStFn56_FeralRageMaul",
+      "name": "SrvStFuncFeralRageMaul",
       "address": "005c7690",
       "lines": [
         {
@@ -592,14 +592,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "SKILLDRUID_SrvStFn56_FeralRageMaul",
+        "SrvStFuncFeralRageMaul",
         "GetCurrentSkill",
         "GetTargetEx",
         "memset",
         "CalcToHit",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "D2GetSkillCalc",
-        "DAMAGE_CalculateAndApplyDamage",
+        "DamageCalcAndApplyDamage",
         "SetParam1"
       ],
       "usedTypes": [
@@ -632,7 +632,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_120_FeralRage",
+      "name": "SrvDoFuncFeralRage",
       "address": "005c77c0",
       "lines": [
         {
@@ -642,11 +642,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "Skills_SrvDoFunc_120_FeralRage",
+        "SrvDoFuncFeralRage",
         "GetCurrentSkill",
         "GetSkillId",
         "GetTargetEx",
-        "DAMAGE_ProcessCombatQueueEntry",
+        "DamageProcessCombatQueueEntry",
         "GetParam1",
         "D2GetSkillCalc",
         "GetStatsByState",
@@ -692,7 +692,7 @@
       ]
     },
     {
-      "name": "SKILLDRUID_SrvStFn57_Rabies",
+      "name": "SrvStFuncRabies",
       "address": "005c79e0",
       "lines": [
         {
@@ -702,14 +702,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "SKILLDRUID_SrvStFn57_Rabies",
+        "SrvStFuncRabies",
         "GetCurrentSkill",
         "GetSkillId",
         "GetTargetEx",
         "StatsGetState",
         "SetParam1",
         "CalcToHit",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "D2GetSkillCalc"
       ],
       "usedTypes": [
@@ -743,7 +743,7 @@
       ]
     },
     {
-      "name": "SKILLDRUID_ApplyTimedAuraBuff",
+      "name": "ApplyTimedAuraBuff",
       "address": "005c7b10",
       "lines": [
         {
@@ -753,7 +753,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "SKILLDRUID_ApplyTimedAuraBuff",
+        "ApplyTimedAuraBuff",
         "GetStatsByState",
         "AllocStatList",
         "SetState",
@@ -802,7 +802,7 @@
       ]
     },
     {
-      "name": "SKILLDRUID_GetSummonDamageBonus",
+      "name": "sGetSummonDamageBonus",
       "address": "005c7c20",
       "lines": [
         {
@@ -812,14 +812,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "SKILLDRUID_GetSummonDamageBonus",
+        "sGetSummonDamageBonus",
         "memset",
-        "SKILLS_CalcToHitAndApply",
+        "CalcToHitAndApply",
         "D2GetSkillCalc",
         "SetDamageOnEvent",
-        "SKILLS_SetSkillDataByEType",
-        "DAMAGE_CalculateAndApplyDamage",
-        "DAMAGE_ProcessCombatQueueEntry"
+        "SetSkillDataByEType",
+        "DamageCalcAndApplyDamage",
+        "DamageProcessCombatQueueEntry"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -862,7 +862,7 @@
       ]
     },
     {
-      "name": "SKILLDRUID_CreateAuraMissile",
+      "name": "sCreateAuraMissile",
       "address": "005c7ce0",
       "lines": [
         {
@@ -872,8 +872,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "SKILLDRUID_CreateAuraMissile",
-        "SKILLASS_GetChargeUpMissile",
+        "sCreateAuraMissile",
+        "GetChargeUpMissile",
         "memset",
         "CreatingMissile",
         "SetTargetX",
@@ -917,7 +917,7 @@
       ]
     },
     {
-      "name": "SKILLDRUID_ApplyAuraWithMissile",
+      "name": "ApplyAuraWithMissile",
       "address": "005c7db0",
       "lines": [
         {
@@ -927,9 +927,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "SKILLDRUID_ApplyAuraWithMissile",
-        "SKILLDRUID_ApplyTimedAuraBuff",
-        "SKILLDRUID_CreateAuraMissile"
+        "ApplyAuraWithMissile",
+        "ApplyTimedAuraBuff",
+        "sCreateAuraMissile"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -966,7 +966,7 @@
       ]
     },
     {
-      "name": "SKILLDRUID_SrvStFn58_FireClaws",
+      "name": "SrvStFuncFireClaws",
       "address": "005c7e00",
       "lines": [
         {
@@ -976,14 +976,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "SKILLDRUID_SrvStFn58_FireClaws",
+        "SrvStFuncFireClaws",
         "GetTargetEx",
         "memset",
-        "SKILLS_CalcToHitAndApply",
+        "CalcToHitAndApply",
         "D2GetSkillCalc",
-        "DAMAGE_CalculateOffensiveDamage",
+        "DamageCalcOffensiveDamage",
         "SetDamageOnEvent",
-        "DAMAGE_CalculateAndApplyDamage"
+        "DamageCalcAndApplyDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1014,7 +1014,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_122_Hunger",
+      "name": "SrvDoFuncHunger",
       "address": "005c7f10",
       "lines": [
         {
@@ -1024,16 +1024,16 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "Skills_SrvDoFunc_122_Hunger",
+        "SrvDoFuncHunger",
         "GetTargetEx",
         "memset",
-        "SKILLS_CalcToHitAndApply",
-        "DAMAGE_CalculateOffensiveDamage",
+        "CalcToHitAndApply",
+        "DamageCalcOffensiveDamage",
         "SetDamageOnEvent",
         "D2GetSkillCalc",
         "D2ApplyPercent",
-        "DAMAGE_CalculateAndApplyDamage",
-        "DAMAGE_ProcessCombatQueueEntry"
+        "DamageCalcAndApplyDamage",
+        "DamageProcessCombatQueueEntry"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1064,7 +1064,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_123_Volcano",
+      "name": "SrvDoFuncVolcano",
       "address": "005c8080",
       "lines": [
         {
@@ -1074,15 +1074,15 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "Skills_SrvDoFunc_123_Volcano",
-        "SKILLASS_GetChargeUpMissile",
-        "SKILLS_GetTargetOrCursorPos",
-        "SKILLS_CheckMissileCollision",
+        "SrvDoFuncVolcano",
+        "GetChargeUpMissile",
+        "GetTargetOrCursorPos",
+        "CheckMissileCollision",
         "UnitGetModuloFromSeed",
         "memset",
         "CreatingMissile",
         "SetTargetX",
-        "SERVER_SendUnitMessagePacket"
+        "SendUnitMessagePacket"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -1113,7 +1113,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_124_Armageddon",
+      "name": "SrvDoFuncArmageddon",
       "address": "005c8190",
       "lines": [
         {
@@ -1123,7 +1123,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "Skills_SrvDoFunc_124_Armageddon",
+        "SrvDoFuncArmageddon",
         "GetCurrentSkill",
         "GetSkillId",
         "UnitGetModuloFromSeed",
@@ -1138,7 +1138,7 @@
         "D2SetAurastatsFromSkills",
         "D2AddStatToStatsListEx",
         "GetSkilParam3",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetParam1"
       ],
       "usedTypes": [
@@ -1173,7 +1173,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_145_Hurricane",
+      "name": "SrvDoFuncHurricane",
       "address": "005c8380",
       "lines": [
         {
@@ -1183,7 +1183,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "Skills_SrvDoFunc_145_Hurricane",
+        "SrvDoFuncHurricane",
         "StatsGetState",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
@@ -1193,12 +1193,12 @@
         "SetState",
         "D2GetSkillCalc",
         "GetSkilParam3",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent",
         "memset",
-        "SKILLS_AddRandomSkillDamage",
+        "AddRandomSkillDamage",
         "SetDamageOnEvent",
-        "SKILLS_ApplyAreaDamage"
+        "ApplyAreaDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1231,7 +1231,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_146_ArmageddonTick",
+      "name": "SrvDoFuncArmageddonTick",
       "address": "005c8520",
       "lines": [
         {
@@ -1241,7 +1241,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "Skills_SrvDoFunc_146_ArmageddonTick",
+        "SrvDoFuncArmageddonTick",
         "StatsGetState",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
@@ -1249,11 +1249,11 @@
         "RemoveAndRecalc",
         "FreeStatList",
         "SetState",
-        "SKILLASS_GetChargeUpMissile",
+        "GetChargeUpMissile",
         "GetSkillByEnum",
         "D2GetSkillCalc",
         "GetSkilParam3",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent",
         "GetParam1",
         "InitSeedParam666",
@@ -1264,8 +1264,8 @@
         "HasLineOfSightToUnit",
         "DungeonFindRoomGame",
         "CheckCollisionBlockPlayerMissile",
-        "SKILLS_CreateMissileAtTarget",
-        "SERVER_SendUnitMessagePacket"
+        "CreateMissileAtTarget",
+        "SendUnitMessagePacket"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1301,7 +1301,7 @@
       ]
     },
     {
-      "name": "SKILLDRUID_GetSummonHealthBonus",
+      "name": "sGetSummonHealthBonus",
       "address": "005c8780",
       "lines": [
         {
@@ -1311,7 +1311,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "SKILLDRUID_GetSummonHealthBonus"
+        "sGetSummonHealthBonus"
       ],
       "usedTypes": [
         "int32_t"
@@ -1329,7 +1329,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_CycloneArmorAbsorb",
+      "name": "ItemEventCycloneArmorAbsorb",
       "address": "005c87a0",
       "lines": [
         {
@@ -1339,10 +1339,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "ITEMEVENT_CycloneArmorAbsorb",
+        "ItemEventCycloneArmorAbsorb",
         "GetStatsByState",
         "GetBaseStatValue",
-        "SKILLDRUID_GetSummonHealthBonus",
+        "sGetSummonHealthBonus",
         "D2AddStatToStatsListEx",
         "D2ApplyPercent",
         "D2StatesTogglegfx",
@@ -1394,7 +1394,7 @@
       ]
     },
     {
-      "name": "SKILLDRUID_ApplyAccumulatedStateDamage",
+      "name": "ApplyAccumulatedStateDamage",
       "address": "005c8980",
       "lines": [
         {
@@ -1404,7 +1404,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "SKILLDRUID_ApplyAccumulatedStateDamage",
+        "ApplyAccumulatedStateDamage",
         "GetTargetEx",
         "StatsGetState",
         "GetStatsByState",
@@ -1412,8 +1412,8 @@
         "CalcToHit",
         "SkillsGetLine",
         "memset",
-        "DAMAGE_CalculateHitCheck",
-        "DAMAGE_CalculateAndApplyDamage"
+        "DamageCalcHitCheck",
+        "DamageCalcAndApplyDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1444,7 +1444,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_121_Rabies",
+      "name": "SrvDoFuncRabies",
       "address": "005c8ad0",
       "lines": [
         {
@@ -1454,17 +1454,17 @@
       ],
       "namespace": "D2Game::SKILLS::SkillDruid",
       "calledFunctions": [
-        "Skills_SrvDoFunc_121_Rabies",
+        "SrvDoFuncRabies",
         "GetTargetEx",
         "GetCurrentSkill",
         "GetSkillId",
         "GetParam1",
         "SetParam1",
-        "SKILLDRUID_ApplyAccumulatedStateDamage",
-        "DAMAGE_ProcessCombatQueueEntry",
+        "ApplyAccumulatedStateDamage",
+        "DamageProcessCombatQueueEntry",
         "GetElementalLength",
-        "SKILLDRUID_ApplyAuraWithMissile",
-        "SKILLDRUID_GetSummonDamageBonus"
+        "ApplyAuraWithMissile",
+        "sGetSummonDamageBonus"
       ],
       "usedTypes": [
         "D2SkillStrc",

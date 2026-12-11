@@ -877,7 +877,7 @@
         "ResetStats",
         "_strnicmp",
         "CLIENT_GetD2GSGameType",
-        "COMMAND_playersX",
+        "CommandPlayersX",
         "sprintf",
         "SoundChaosDebug",
         "CHAT_IsWideStringASCII",

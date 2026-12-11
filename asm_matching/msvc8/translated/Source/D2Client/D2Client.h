@@ -655,8 +655,8 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ClientStrc {
     /* 0x1A0 */ int unk0x1A0;
     /* 0x1A4 */ int unk0x1A4;
     /* 0x1A8 */ struct SGAMEDATA * pGame;
-    /* 0x1AC */ uint8_t nAct; // every access is a byte (GetAct, CLIENT_SetAct, CLIENT_WarpToAct, SrvJoinGame)
-    /* 0x1AD */ uint8_t unk0x1AD; // read/written only by CLIENT_GetUnk0x1AD/CLIENT_SetUnk0x1AD
+    /* 0x1AC */ uint8_t nAct; // every access is a byte (GetAct, SetAct, WarpToAct, SrvJoinGame)
+    /* 0x1AD */ uint8_t unk0x1AD; // read/written only by GetUnk0x1AD/SetUnk0x1AD
     /* 0x1AE */ uint8_t nPad1AE[2];
     /* 0x1B0 */ int dwRoomTicker; // Incremented each game loop
     /* 0x1B4 */ struct D2RoomStrc * pRoom; // Current room of player
@@ -2534,8 +2534,8 @@ struct D2MonsterUModHandlerRowStrc {
     /* 0x00 */ void (__fastcall *pfnModeStart)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // Mode start: run before a monster mode change other than GetHit (DispatchUModModeStart, index 0)
     /* 0x04 */ void (__fastcall *pfnModeChange)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // Mode change: run after the mode's start handler (DispatchUModModeChange, index 1)
     /* 0x08 */ void (__fastcall *pfnEvent)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // Scheduled monster timer event 7 (DispatchUModEvent, index 2)
-    /* 0x0C */ void (__fastcall *pfnAttackHit)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster's own attack landed (DispatchUModOnAttack from DAMAGE_ApplyDamageToUnit, index 3)
-    /* 0x10 */ void (__fastcall *pfnDamaged)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster was hit (DispatchUModDamaged from SERVER_GetHitCalculation, index 4)
+    /* 0x0C */ void (__fastcall *pfnAttackHit)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster's own attack landed (DispatchUModOnAttack from DamageApplyDamageToUnit, index 3)
+    /* 0x10 */ void (__fastcall *pfnDamaged)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster was hit (DispatchUModDamaged from GetHitCalculation, index 4)
     /* 0x14 */ void (__fastcall *pfnMissile)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster created a missile (DispatchUModMissile, index 5, read at [id*24+0x0073c0cc])
 };
 #endif // D2_DEFINED_D2MonsterUModHandlerRowStrc
@@ -2643,7 +2643,7 @@ struct D2ObjectControlStrc {
 #ifndef D2_DEFINED_D2ObjectPopulateEntryStrc
 #define D2_DEFINED_D2ObjectPopulateEntryStrc
 struct D2ObjectPopulateEntryStrc {
-    /* 0x00 */ int32_t nEnabled; // Non-zero = this populate type is available; OBJECT_RollAndDispatchPopulateFn tests it before calling pfnPopulate
+    /* 0x00 */ int32_t nEnabled; // Non-zero = this populate type is available; sRollAndDispatchPopulateFunc tests it before calling pfnPopulate
     /* 0x04 */ int32_t (__fastcall *pfnPopulate)(::SGAMEDATA *, struct D2RoomStrc *, struct D2DrlgRoomCoordsStrc *); // Room-populate handler, called with &sRoomCoords
 };
 #endif // D2_DEFINED_D2ObjectPopulateEntryStrc
@@ -2729,8 +2729,8 @@ struct D2PlayerModeAttribsStrc {
 #ifndef D2_DEFINED_D2PlayerModeFnPairStrc
 #define D2_DEFINED_D2PlayerModeFnPairStrc
 struct D2PlayerModeFnPairStrc {
-    /* 0x00 */ void (__fastcall *pfnMoveToLocation)(::SGAMEDATA *, struct D2UnitStrc *, DWORD, int32_t, int32_t); // Called by PLRMODES_MoveToLocation as gaPlayerModeMoveFuncs[n*2]: RET 0xc, three stack arguments
-    /* 0x04 */ void (__fastcall *pfnStartMode)(::SGAMEDATA *, struct D2UnitStrc *, DWORD, struct D2UnitStrc *); // Called by PLRMODES_StartModeID as gaPlayerModeMoveFuncs[n*2+1]: RET 8, two stack arguments
+    /* 0x00 */ void (__fastcall *pfnMoveToLocation)(::SGAMEDATA *, struct D2UnitStrc *, DWORD, int32_t, int32_t); // Called by PlrModesMoveToLocation as gaPlayerModeMoveFuncs[n*2]: RET 0xc, three stack arguments
+    /* 0x04 */ void (__fastcall *pfnStartMode)(::SGAMEDATA *, struct D2UnitStrc *, DWORD, struct D2UnitStrc *); // Called by StartModeID as gaPlayerModeMoveFuncs[n*2+1]: RET 8, two stack arguments
 };
 #endif // D2_DEFINED_D2PlayerModeFnPairStrc
 #ifndef D2_DEFINED_D2PlayerModeNetMsgStrc
@@ -3202,7 +3202,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2TimerQueueStrc {
     /* 0x004 */ struct D2TimerStrc * pActiveTimersByType[5][64]; // 5 rows (unit type) of 64 frame buckets; type stride 0x100
     /* 0x504 */ struct D2TimerStrc * pDispatchedTimersByType[5][64]; // 5 rows (unit type) of 64 frame buckets; type stride 0x100
     /* 0xA04 */ struct D2TimerStrc * pTimerListByType[5]; // Array of Events for each unit Type
-    /* 0xA18 */ struct D2TimerStrc * pTimerTemp; // next timer saved across the callback by the EVENT_Dispatch*Timers loops; compared against a timer in EVENT_RemoveAndRecycleTimer
+    /* 0xA18 */ struct D2TimerStrc * pTimerTemp; // next timer saved across the callback by the EVENT_Dispatch*Timers loops; compared against a timer in sRemoveAndRecycleTimer
     /* 0xA1C */ struct D2TimerListStrc * pTimerList;
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2TimerQueueStrc

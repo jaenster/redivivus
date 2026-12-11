@@ -192,7 +192,7 @@
       ]
     },
     {
-      "name": "Send_0x26_Chat",
+      "name": "SendChat",
       "address": "00546fe0",
       "lines": [
         {
@@ -202,8 +202,8 @@
       ],
       "namespace": "D2Game::Objects::ObjectsRgn",
       "calledFunctions": [
-        "Send_0x26_Chat",
-        "NET_D2GS_SERVER_Send_0x26_CHATSTART"
+        "SendChat",
+        "SendChatStart"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -323,7 +323,7 @@
       ]
     },
     {
-      "name": "Objects_InitFn17_Waypoint",
+      "name": "InitFuncWaypoint",
       "address": "00547210",
       "lines": [
         {
@@ -333,7 +333,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsRgn",
       "calledFunctions": [
-        "Objects_InitFn17_Waypoint",
+        "InitFuncWaypoint",
         "ChangeAnimMode",
         "ObjectsGetLine",
         "SetEvent",
@@ -358,7 +358,7 @@
       ]
     },
     {
-      "name": "OBJECTRGN_CheckPoints2Capacity",
+      "name": "CheckPoints2Capacity",
       "address": "00547300",
       "lines": [
         {
@@ -368,7 +368,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsRgn",
       "calledFunctions": [
-        "OBJECTRGN_CheckPoints2Capacity"
+        "CheckPoints2Capacity"
       ],
       "usedTypes": [
         "SGAMEDATA",
@@ -387,7 +387,7 @@
       ]
     },
     {
-      "name": "OBJECTRGN_CheckDensityThreshold",
+      "name": "CheckDensityThreshold",
       "address": "00547330",
       "lines": [
         {
@@ -397,7 +397,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsRgn",
       "calledFunctions": [
-        "OBJECTRGN_CheckDensityThreshold"
+        "CheckDensityThreshold"
       ],
       "usedTypes": [
         "D2ObjectRngStrc",
@@ -418,7 +418,7 @@
       ]
     },
     {
-      "name": "OBJECTRGN_CheckPointsCapacity",
+      "name": "CheckPointsCapacity",
       "address": "00547360",
       "lines": [
         {
@@ -428,7 +428,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsRgn",
       "calledFunctions": [
-        "OBJECTRGN_CheckPointsCapacity"
+        "CheckPointsCapacity"
       ],
       "usedTypes": [
         "SGAMEDATA",
@@ -447,7 +447,7 @@
       ]
     },
     {
-      "name": "OBJECT_IncrementLevelSpawnCount",
+      "name": "IncrementLevelSpawnCount",
       "address": "00547390",
       "lines": [
         {
@@ -457,7 +457,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsRgn",
       "calledFunctions": [
-        "OBJECT_IncrementLevelSpawnCount"
+        "IncrementLevelSpawnCount"
       ],
       "usedTypes": [
         "SGAMEDATA",
@@ -476,7 +476,7 @@
       ]
     },
     {
-      "name": "OBJECTRGN_IsPositionClearOfPoints2",
+      "name": "IsPositionClearOfPoints2",
       "address": "005473a0",
       "lines": [
         {
@@ -486,7 +486,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsRgn",
       "calledFunctions": [
-        "OBJECTRGN_IsPositionClearOfPoints2"
+        "IsPositionClearOfPoints2"
       ],
       "usedTypes": [
         "SGAMEDATA",
@@ -553,7 +553,7 @@
       ]
     },
     {
-      "name": "OBJECTRGN_IsPositionClearOfPoints1",
+      "name": "IsPositionClearOfPoints1",
       "address": "00547430",
       "lines": [
         {
@@ -563,7 +563,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsRgn",
       "calledFunctions": [
-        "OBJECTRGN_IsPositionClearOfPoints1"
+        "IsPositionClearOfPoints1"
       ],
       "usedTypes": [
         "SGAMEDATA",
@@ -630,7 +630,7 @@
       ]
     },
     {
-      "name": "OBJECTRGN_GetTrapMonsterClassId",
+      "name": "GetTrapMonsterClassId",
       "address": "005474c0",
       "lines": [
         {
@@ -640,7 +640,7 @@
       ],
       "namespace": "D2Game::Objects::ObjectsRgn",
       "calledFunctions": [
-        "OBJECTRGN_GetTrapMonsterClassId",
+        "GetTrapMonsterClassId",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",

@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Skills/Items.cpp",
   "functions": [
     {
-      "name": "SKILLITEMS_SetDispatchTableEntry",
+      "name": "sSetDispatchTableEntry",
       "address": "005c0d00",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "SKILLITEMS_SetDispatchTableEntry"
+        "sSetDispatchTableEntry"
       ],
       "usedTypes": [
         "D2MagicAffixCandidateStrc",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "name": "SKILLITEMS_GetDispatchTableRange",
+      "name": "sGetDispatchTableRange",
       "address": "005c0d20",
       "lines": [
         {
@@ -52,7 +52,7 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "SKILLITEMS_GetDispatchTableRange"
+        "sGetDispatchTableRange"
       ],
       "usedTypes": [
         "int32_t"
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "name": "SKILLITEMS_ApplyPercentWithMinimum",
+      "name": "ApplyPercentWithMinimum",
       "address": "005c0d40",
       "lines": [
         {
@@ -84,7 +84,7 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "SKILLITEMS_ApplyPercentWithMinimum"
+        "ApplyPercentWithMinimum"
       ],
       "usedTypes": [
         "int32_t"
@@ -106,7 +106,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_RollStaffModSkills",
+      "name": "RollStaffModSkills",
       "address": "005c0d70",
       "lines": [
         {
@@ -117,7 +117,7 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "AddStatValue",
-        "ITEMMOD_RollStaffModSkills",
+        "RollStaffModSkills",
         "GetItemSeed",
         "GetStatList",
         "GetGUID",
@@ -153,7 +153,7 @@
       ]
     },
     {
-      "name": "STAFFMOD_RollStaffModSkills",
+      "name": "StaffModRollStaffModSkills",
       "address": "005c0f90",
       "lines": [
         {
@@ -163,7 +163,7 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "STAFFMOD_RollStaffModSkills",
+        "StaffModRollStaffModSkills",
         "GetItemSeed",
         "GetItemDataItemVersion",
         "GetItemQuality",
@@ -221,8 +221,8 @@
         "AmountOfSkillsByClassId",
         "GetClassSkillByIndex",
         "GetItemDataItemVersion",
-        "ITEMMOD_RollStaffModSkills",
-        "STAFFMOD_RollStaffModSkills"
+        "RollStaffModSkills",
+        "StaffModRollStaffModSkills"
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
@@ -244,7 +244,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_RollMagicAffixLegacy",
+      "name": "RollMagicAffixLegacy",
       "address": "005c12f0",
       "lines": [
         {
@@ -254,7 +254,7 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "ITEMMOD_RollMagicAffixLegacy",
+        "RollMagicAffixLegacy",
         "MagicAffixesGetTableInfo",
         "GetItemSeed",
         "GetItemDataItemVersion",
@@ -301,7 +301,7 @@
       ]
     },
     {
-      "name": "HasSufixOrPrefix",
+      "name": "sHasSufixOrPrefix",
       "address": "005c1500",
       "lines": [
         {
@@ -311,7 +311,7 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "HasSufixOrPrefix",
+        "sHasSufixOrPrefix",
         "GetMagicPrefix",
         "MagicaffixesGetLine",
         "GetMagicSuffix"
@@ -335,7 +335,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_RollMagicAffix",
+      "name": "RollMagicAffix",
       "address": "005c1560",
       "lines": [
         {
@@ -345,7 +345,7 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "ITEMMOD_RollMagicAffix",
+        "RollMagicAffix",
         "MagicAffixesGetTableInfo",
         "GetItemSeed",
         "GetItemDataItemVersion",
@@ -355,8 +355,8 @@
         "GetItemQuality",
         "CanApplyAutomod",
         "ItemTypesGetClass",
-        "HasSufixOrPrefix",
-        "SKILLITEMS_SetDispatchTableEntry",
+        "sHasSufixOrPrefix",
+        "sSetDispatchTableEntry",
         "RollBetweenMinAndMax",
         "ApplyRuneAndGemStats"
       ],
@@ -405,7 +405,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_RollMagicAffixVersioned",
+      "name": "RollMagicAffixVersioned",
       "address": "005c18e0",
       "lines": [
         {
@@ -415,9 +415,9 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "ITEMMOD_RollMagicAffixLegacy",
-        "ITEMMOD_RollMagicAffix",
-        "ITEMMOD_RollMagicAffixVersioned",
+        "RollMagicAffixLegacy",
+        "RollMagicAffix",
+        "RollMagicAffixVersioned",
         "GetItemDataItemVersion"
       ],
       "usedTypes": [
@@ -455,7 +455,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_RollMagicAffixVersionedEx",
+      "name": "RollMagicAffixVersionedEx",
       "address": "005c1940",
       "lines": [
         {
@@ -465,9 +465,9 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "ITEMMOD_RollMagicAffix",
-        "ITEMMOD_RollMagicAffixLegacy",
-        "ITEMMOD_RollMagicAffixVersionedEx",
+        "RollMagicAffix",
+        "RollMagicAffixLegacy",
+        "RollMagicAffixVersionedEx",
         "GetItemDataItemVersion"
       ],
       "usedTypes": [
@@ -508,7 +508,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_GetMaxAffixGroupClassic",
+      "name": "GetMaxAffixGroupClassic",
       "address": "005c19a0",
       "lines": [
         {
@@ -518,7 +518,7 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "ITEMMOD_GetMaxAffixGroupClassic",
+        "GetMaxAffixGroupClassic",
         "RareAffixesGetTableInfo",
         "CanApplyAffix",
         "GetItemSeed",
@@ -586,7 +586,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_SelectMagicAffixVersioned",
+      "name": "SelectMagicAffixVersioned",
       "address": "005c1bc0",
       "lines": [
         {
@@ -596,10 +596,10 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "ITEMMOD_SelectMagicAffixVersioned",
+        "SelectMagicAffixVersioned",
         "GetItemDataItemVersion",
         "GetMaxToRoll",
-        "ITEMMOD_GetMaxAffixGroupClassic"
+        "GetMaxAffixGroupClassic"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -619,7 +619,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_GenerateRareAffixes",
+      "name": "sGenerateRareAffixes",
       "address": "005c1bf0",
       "lines": [
         {
@@ -629,9 +629,9 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "ITEMMOD_GenerateRareAffixes",
+        "sGenerateRareAffixes",
         "GetItemDataItemVersion",
-        "ITEMMOD_GetMaxAffixGroupClassic",
+        "GetMaxAffixGroupClassic",
         "GetMaxToRoll",
         "SetRarePrefix",
         "SetRareSuffix",
@@ -641,7 +641,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ITEMMOD_RollMagicAffix",
+        "RollMagicAffix",
         "SetMagicSuffix",
         "SetMagixPrefix",
         "EditItemDataItemFlag",
@@ -673,7 +673,7 @@
       ]
     },
     {
-      "name": "RollPrefixes",
+      "name": "sRollPrefixes",
       "address": "005c1e80",
       "lines": [
         {
@@ -683,17 +683,17 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "RollPrefixes",
+        "sRollPrefixes",
         "GetItemDataItemVersion",
-        "ITEMMOD_GetMaxAffixGroupClassic",
+        "GetMaxAffixGroupClassic",
         "GetMaxToRoll",
         "SetRarePrefix",
         "SetRareSuffix",
         "GetItemSeed",
         "GetItemDataType",
         "RollBetweenMinAndMax",
-        "ITEMMOD_RollMagicAffixLegacy",
-        "ITEMMOD_RollMagicAffix",
+        "RollMagicAffixLegacy",
+        "RollMagicAffix",
         "GetMagicSuffix",
         "MagicaffixesGetLine",
         "SetMagicSuffix",
@@ -738,8 +738,8 @@
         "RollingItem",
         "GetTxtItemTypesRare",
         "GetItemDataItemVersion",
-        "ITEMMOD_GenerateRareAffixes",
-        "RollPrefixes"
+        "sGenerateRareAffixes",
+        "sRollPrefixes"
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
@@ -760,7 +760,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_RollRareAffixes",
+      "name": "RollRareAffixes",
       "address": "005c21d0",
       "lines": [
         {
@@ -770,9 +770,9 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "ITEMMOD_RollRareAffixes",
+        "RollRareAffixes",
         "GetItemDataItemVersion",
-        "ITEMMOD_GetMaxAffixGroupClassic",
+        "GetMaxAffixGroupClassic",
         "GetMaxToRoll",
         "SetRarePrefix",
         "SetRareSuffix",
@@ -783,8 +783,8 @@
         "ApplyRuneAndGemStats",
         "GetMagicSuffix",
         "StaffMod",
-        "ITEMMOD_RollMagicAffixLegacy",
-        "ITEMMOD_RollMagicAffix",
+        "RollMagicAffixLegacy",
+        "RollMagicAffix",
         "SetMagicSuffix",
         "SetMagixPrefix"
       ],
@@ -810,7 +810,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_GetScrollBookIndex",
+      "name": "GetScrollBookIndex",
       "address": "005c2540",
       "lines": [
         {
@@ -820,7 +820,7 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "ITEMMOD_GetScrollBookIndex",
+        "GetScrollBookIndex",
         "BooksGetTableInfo",
         "ItemsGetLine"
       ],
@@ -844,7 +844,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_GenerateSetItem",
+      "name": "sGenerateSetItem",
       "address": "005c25c0",
       "lines": [
         {
@@ -855,7 +855,7 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "ApplyRuneAndGemStats",
-        "ITEMMOD_GenerateSetItem",
+        "sGenerateSetItem",
         "ItemsGetLine",
         "GetItemDataItemVersion",
         "GetItemDataItemLevel",
@@ -886,7 +886,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_GenerateLegacySetItem",
+      "name": "GenerateLegacySetItem",
       "address": "005c2740",
       "lines": [
         {
@@ -896,7 +896,7 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "ITEMMOD_GenerateLegacySetItem",
+        "GenerateLegacySetItem",
         "ItemsGetLine",
         "GetItemSeed",
         "GetSeedSeedLow2",
@@ -925,7 +925,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_GenerateSetOrUniqueVersioned",
+      "name": "GenerateSetOrUniqueVersioned",
       "address": "005c2940",
       "lines": [
         {
@@ -935,10 +935,10 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "ITEMMOD_GenerateSetOrUniqueVersioned",
+        "GenerateSetOrUniqueVersioned",
         "GetItemDataItemVersion",
-        "ITEMMOD_GenerateSetItem",
-        "ITEMMOD_GenerateLegacySetItem"
+        "sGenerateSetItem",
+        "GenerateLegacySetItem"
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
@@ -958,7 +958,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_GenerateQualityItem",
+      "name": "GenerateQualityItem",
       "address": "005c2970",
       "lines": [
         {
@@ -969,7 +969,7 @@
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
         "StaffMod",
-        "ITEMMOD_GenerateQualityItem",
+        "GenerateQualityItem",
         "QualityItemsGetTableInfo",
         "ItemsGetLine",
         "GetTxtItemTypesThrowable",
@@ -1002,7 +1002,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_RollSuperiorQualityMods",
+      "name": "RollSuperiorQualityMods",
       "address": "005c2ad0",
       "lines": [
         {
@@ -1012,8 +1012,8 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "ITEMMOD_GenerateQualityItem",
-        "ITEMMOD_RollSuperiorQualityMods",
+        "GenerateQualityItem",
+        "RollSuperiorQualityMods",
         "GetItemDataItemVersion"
       ],
       "usedTypes": [
@@ -1033,7 +1033,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_ApplyCrudeQuality",
+      "name": "ApplyCrudeQuality",
       "address": "005c2af0",
       "lines": [
         {
@@ -1043,7 +1043,7 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "ITEMMOD_ApplyCrudeQuality",
+        "ApplyCrudeQuality",
         "LowQualityItemsGetTableInfo",
         "ItemsGetLine",
         "GetItemSeed",
@@ -1056,7 +1056,7 @@
         "GetUnitStat",
         "GetTxtItemTypesThrowable",
         "UnitGetStatValueUnchecked",
-        "SKILLITEMS_ApplyPercentWithMinimum"
+        "ApplyPercentWithMinimum"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -1076,7 +1076,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_ApplyCrudeQualityClassic",
+      "name": "ApplyCrudeQualityClassic",
       "address": "005c2d40",
       "lines": [
         {
@@ -1086,7 +1086,7 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "ITEMMOD_ApplyCrudeQualityClassic",
+        "ApplyCrudeQualityClassic",
         "LowQualityItemsGetTableInfo",
         "ItemsGetLine",
         "GetItemSeed",
@@ -1099,7 +1099,7 @@
         "GetUnitStat",
         "GetTxtItemTypesThrowable",
         "UnitGetStatValueUnchecked",
-        "SKILLITEMS_ApplyPercentWithMinimum",
+        "ApplyPercentWithMinimum",
         "StaffMod"
       ],
       "usedTypes": [
@@ -1125,7 +1125,7 @@
       ]
     },
     {
-      "name": "ITEMMOD_ApplyCrudeQualityVersioned",
+      "name": "ApplyCrudeQualityVersioned",
       "address": "005c2fb0",
       "lines": [
         {
@@ -1135,10 +1135,10 @@
       ],
       "namespace": "D2Game::SKILLS::Items",
       "calledFunctions": [
-        "ITEMMOD_ApplyCrudeQualityVersioned",
+        "ApplyCrudeQualityVersioned",
         "GetItemDataItemVersion",
-        "ITEMMOD_ApplyCrudeQualityClassic",
-        "ITEMMOD_ApplyCrudeQuality"
+        "ApplyCrudeQualityClassic",
+        "ApplyCrudeQuality"
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",

@@ -1908,7 +1908,7 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "ClientInit_NoSaveFlag",
-        "PLAYERSAVE_EnableSaveFileWriting"
+        "PlayerSaveEnableSaveFileWriting"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -1933,7 +1933,7 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "ClientInit_StartingAct",
-        "SetupStartingAct",
+        "InitStartingAct",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2501,7 +2501,7 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "ClientInit_CustomSeed",
-        "GAME_SetForcedGameSeed"
+        "SetForcedGameSeed"
       ],
       "usedTypes": [
         "D2IniConfigStrc"
@@ -3906,9 +3906,9 @@
         "WARDEN_Tick",
         "UpdateFrameStats",
         "UNITMODE_ExecuteDeferredAction",
-        "NET_D2GS_SERVER_HandleAnyIncomingPacket",
+        "HandleAnyIncomingPacket",
         "SrvProcessAllGames",
-        "QSERVER_DispatchAndCleanup",
+        "QServerDispatchAndCleanup",
         "NET_D2GS_CLIENT_HandleAllNonVariableSizePackets",
         "CHAT_ProcessBattleNetMessage",
         "ReadAndParsePacket",
@@ -3924,7 +3924,7 @@
         "WARDEN_Cleanup",
         "LoadActPalette",
         "UI_CloseActivePanels",
-        "QSERVER_ShutdownAllGames"
+        "QServerShutdownAllGames"
       ],
       "usedTypes": [
         "D2RoomStrc",

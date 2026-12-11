@@ -246,7 +246,7 @@
         "FindNearestAllyCallback",
         "CheckForModeZeroDeath",
         "GetDistance",
-        "UNITS_CheckIfCanAttackTarget"
+        "CheckIfCanAttackTarget"
       ],
       "usedTypes": [
         "D2AiNearbyAllyScanStrc",
@@ -359,7 +359,7 @@
         "StatsGetState",
         "UnitGetModuloFromSeed",
         "IsInMeleeRange",
-        "UNITS_CheckIfCanAttackTarget"
+        "CheckIfCanAttackTarget"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -396,7 +396,7 @@
       "calledFunctions": [
         "sIsValidTarget",
         "CheckForModeZeroDeath",
-        "UNITS_CheckIfCanAttackTarget"
+        "CheckIfCanAttackTarget"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -432,7 +432,7 @@
       "calledFunctions": [
         "ScanTargetsByThreatCallback",
         "CheckForModeZeroDeath",
-        "UNITS_CheckIfCanAttackTarget",
+        "CheckIfCanAttackTarget",
         "StatsGetAlignment",
         "CheckIfMonsterIsDead",
         "GetAiGeneral",
@@ -573,7 +573,7 @@
       "calledFunctions": [
         "AltHittableTargetCallback",
         "CheckForModeZeroDeath",
-        "UNITS_CheckIfCanAttackTarget",
+        "CheckIfCanAttackTarget",
         "GetDistance",
         "GetThreatLevel",
         "TestIfMonsterCanHitTarget"
@@ -789,7 +789,7 @@
         "ForEachCallType1",
         "UnitGetRoom",
         "DrlgRoomGetAdjacentRoomsList",
-        "CLIENTS_GetControlUnit"
+        "ClientGetControlUnit"
       ],
       "usedTypes": [
         "D2MonsterAiParameterStruct",
@@ -1608,7 +1608,7 @@
         "CanSwitchAi",
         "SetTargetUnitForDynamicUnit",
         "AttachCorrectAiFuncToMonster",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent"
       ],
       "usedTypes": [

@@ -283,7 +283,7 @@
         "PlanNextAiMove",
         "MonmodeInitModeChange",
         "ExecuteLifecycleTransition",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent"
       ],
       "usedTypes": [
@@ -320,7 +320,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "RestartAiThink",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent"
       ],
       "usedTypes": [
@@ -356,8 +356,8 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "ScheduleAiThink",
-        "EVENT_GetTimerFrame",
-        "EVENT_RemoveUnitTimersByType",
+        "GetTimerFrame",
+        "RemoveUnitTimersByType",
         "SetEvent"
       ],
       "usedTypes": [
@@ -477,8 +477,8 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "SendNpcMessageOrHoverText",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x27_NpcInfo",
+        "UnitGetClient",
+        "SendNpcInfo",
         "__security_check_cookie",
         "sprintf",
         "Free",
@@ -772,7 +772,7 @@
       "calledFunctions": [
         "GetAliveKillerUnit",
         "GetKillerUnit",
-        "UNITS_CheckIfCanAttackTarget"
+        "CheckIfCanAttackTarget"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -867,7 +867,7 @@
         "CheckCollisionBlockPlayerType",
         "GetSomeMonsterStatFlag",
         "WalkRandomOffset",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent"
       ],
       "usedTypes": [
@@ -982,7 +982,7 @@
         "SetStepNum",
         "MonmodeInitModeChange",
         "ExecuteLifecycleTransition",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetUnsetAiFlag",
         "WalkRandomOffset",
         "PlanNextAiMove"
@@ -1329,7 +1329,7 @@
         "SetStepNum",
         "MonmodeInitModeChange",
         "ExecuteLifecycleTransition",
-        "EVENT_RemoveUnitTimersByType"
+        "RemoveUnitTimersByType"
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
@@ -1374,7 +1374,7 @@
         "SetStepNum",
         "MonmodeInitModeChange",
         "ExecuteLifecycleTransition",
-        "EVENT_RemoveUnitTimersByType"
+        "RemoveUnitTimersByType"
       ],
       "usedTypes": [
         "D2ModeChangeStrc",

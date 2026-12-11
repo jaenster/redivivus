@@ -477,7 +477,7 @@ BOOL __fastcall MarkCompleteForPlayersInTower(::SGAMEDATA * pGame, D2UnitStrc * 
                           */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_Completed);
       /* UnsetQuestState(ForgottenTower, RewardAwaits=1) — clear pending flag;
                          reward granted now */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_ForgottenTower, QUESTSTATE_RewardAwaits);
-      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x25, pUnit);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x25, pUnit);
       pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_ForgottenTower);
       if (pQuestData) {
         pQuestSpecific = pQuestData->pQuestSpecificData.pA1Q5;
@@ -691,7 +691,7 @@ BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
-        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetPartyMemberRewardStates, nullptr);
+        UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetPartyMemberRewardStates, nullptr);
       }
     }
 
@@ -719,7 +719,7 @@ void __fastcall SetCompletionForTrackedPlayers(::SGAMEDATA * pGame, D2QuestGUIDS
           D2Common::QuestRecord::SetQuestState(pBitBuffer, eQuest, QUESTSTATE_JustCompleted);
           D2Common::QuestRecord::SetQuestState(pBitBuffer, eQuest, QUESTSTATE_Completed);
           if (nSoundId) {
-            UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, nSoundId, pUnit);
+            UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, nSoundId, pUnit);
           }
         }
       }
@@ -811,7 +811,7 @@ void __stdcall SpawnCountessDeathEffect(D2QuestDataStrc * pQuestData, D2QuestDat
           nPosX = 0;
         }
 
-        pChestUnit = SKILLS::SkillsServer::SKILLS_CreateMissileAtTarget(pQuestData->pGame, pCountessDeathActor, SKILL_Attack, 1, MISSILE_Towerchestspawner, nPosX, nPosY);
+        pChestUnit = SKILLS::SkillsServer::CreateMissileAtTarget(pQuestData->pGame, pCountessDeathActor, SKILL_Attack, 1, MISSILE_Towerchestspawner, nPosX, nPosY);
         if (pChestUnit) {
           D2Common::Units::Missile::SetTargetX(pChestUnit, *pnChestGUIDList);
           D2Common::Units::Missile::SetTargetY(pChestUnit, 0);

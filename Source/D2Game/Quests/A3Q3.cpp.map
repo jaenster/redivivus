@@ -378,7 +378,7 @@
         "RemoveQuestItemFromPlayer",
         "SetQuestState",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember",
+        "ExecuteFuncForEveryPartyMember",
         "IteratePlayerOrMonsterUnits",
         "SetQuestRecordState",
         "SetStateAndBroadcast",
@@ -429,7 +429,7 @@
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "SetupUpdateEvent_AttachEventSound",
+        "InitUpdateEventAttachEventSound",
         "SetStateFlag",
         "IteratePlayerOrMonsterUnits"
       ],
@@ -683,7 +683,7 @@
         "DebugPrint",
         "CheckMonsterType",
         "UnitIsMarkedBoss",
-        "ITEM_RewardItemToDrop",
+        "RewardItemToDrop",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [
@@ -791,7 +791,7 @@
         "ObjectsGetLine",
         "SetEvent",
         "AddQuestTimer",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",

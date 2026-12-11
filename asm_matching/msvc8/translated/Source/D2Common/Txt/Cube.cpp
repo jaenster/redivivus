@@ -690,8 +690,8 @@ void __stdcall Unknown1(D2UnitStrc * pUnit, uint32_t dwParam2) {
 
 }
 
-// 1.14d mac: 0017bef2 D2Common::Txt::Cube::nullsub
-void __stdcall nullsub(D2UnitStrc * pUnit, uint32_t dwParam2) {
+// 1.14d mac: 0017bef2 D2Common::Txt::Cube::DebugTraceHitRoll
+void __stdcall DebugTraceHitRoll(D2UnitStrc * pUnit, uint32_t dwParam2) {
 
 }
 

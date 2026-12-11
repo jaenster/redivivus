@@ -328,7 +328,7 @@
         "PlayCompletionSound",
         "GetPlayerData",
         "GetQuestState",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -406,7 +406,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A1Q1",
       "calledFunctions": [
-        "ExecuteFunctionForEveryPartyMember",
+        "ExecuteFuncForEveryPartyMember",
         "PropagateRewardToParty",
         "GetPlayerData",
         "GetQuestState",

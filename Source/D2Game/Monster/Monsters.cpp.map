@@ -1323,7 +1323,7 @@
         "InitSeedParam666",
         "UnitGetModuloFromSeed",
         "SetSkill",
-        "Server_SelectSkill"
+        "SelectSkill"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -1771,7 +1771,7 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "ApplyAmplifyDamageCurse",
-        "UNITS_CheckIfCanAttackTarget",
+        "CheckIfCanAttackTarget",
         "D2GetSkillCalc",
         "SetStateWithExpiryTime",
         "D2AddStatToStatsListEx"
@@ -1819,7 +1819,7 @@
         "CastAmplifyDamageOnHit",
         "StatsGetCurrentStat",
         "D2GetSkillCalc",
-        "SKILLS_ForEachUnitInRangeCallback"
+        "ForEachUnitInRangeCallback"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -1911,7 +1911,7 @@
         "_allmul",
         "_alldiv",
         "RandomRandomNumberSelector",
-        "DAMAGE_ApplyAreaOfEffectDamage"
+        "DamageApplyAreaOfEffectDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1961,7 +1961,7 @@
         "GetYPos",
         "CreatingAMissile",
         "memset",
-        "DAMAGE_ApplyAreaOfEffectDamage"
+        "DamageApplyAreaOfEffectDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -2520,7 +2520,7 @@
         "GetTargetEx",
         "GetItemInBeltSlot",
         "INVENTORYGetHandItem",
-        "ITEM_CloneFromSerializedData",
+        "DuplicateFromSerializedData",
         "GetCoords",
         "UnitGetRoom",
         "FindBestSpotToSpawnItem",
@@ -2530,8 +2530,8 @@
         "EditItemDataItemFlag",
         "DropItem",
         "GetXPosFromDynamicPathUnit",
-        "ITEMMODE_ConsumeItemAndRemove",
-        "ITEMMODE_SortBeltColumn"
+        "ConsumeItemAndRemove",
+        "SortBeltColumn"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -2805,7 +2805,7 @@
       "calledFunctions": [
         "OnDeathTryScheduleRevive",
         "StatsGetAlignment",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent"
       ],
       "usedTypes": [
@@ -2848,7 +2848,7 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "SelfResurrect",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "CheckForModeZeroDeath",
         "StatesHasUdeadFlagState",
         "StatsGetAlignment",
@@ -3045,7 +3045,7 @@
         "memset",
         "GetXPos",
         "GetYPos",
-        "DAMAGE_ApplyAreaOfEffectDamage"
+        "DamageApplyAreaOfEffectDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -3139,7 +3139,7 @@
         "GetYPos",
         "GetXPos",
         "CreatingAMissile",
-        "DAMAGE_ApplyAreaOfEffectDamage"
+        "DamageApplyAreaOfEffectDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -3902,7 +3902,7 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "AwardKillExperience",
-        "SERVER_KillExperience"
+        "KillExperience"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3965,7 +3965,7 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "RecalculateCombatStats",
-        "SKILLS_CalcPetSkillDamage",
+        "CalcPetSkillDamage",
         "GetStatsByFlags",
         "RemoveAllStats",
         "GetGamePointer",
@@ -4015,7 +4015,7 @@
       "namespace": "D2Game::Monsters::Monsters",
       "calledFunctions": [
         "CalcHitCheck",
-        "DAMAGE_CalculateHitCheck"
+        "DamageCalcHitCheck"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4061,8 +4061,8 @@
         "AttackTarget",
         "GetTargetEx",
         "memset",
-        "DAMAGE_CalculateHitCheck",
-        "DAMAGE_CalculateAndApplyDamage"
+        "DamageCalcHitCheck",
+        "DamageCalcAndApplyDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",

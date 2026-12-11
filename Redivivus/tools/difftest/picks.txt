@@ -2,7 +2,7 @@
 # One 1.14d address per line; the rest of the line is a note.
 00472210 MATCH  D2Client::Seed::RngGetRandomInRange
 00472240 MATCH  D2Client::RNG_GetRandomInRangeWithMin
-004bc500 MATCH  D2Client::SEED_RollRange
+004bc500 MATCH  D2Client::RollRange
 00425730 MATCH  SHA1Round1
 004257b0 MATCH  SHA1Round3
 00410b10 MATCH  BitBuffer::SetBitAtOffset

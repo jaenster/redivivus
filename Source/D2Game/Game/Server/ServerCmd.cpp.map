@@ -34,7 +34,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0053b140",
+      "name": "WriteByteOrWordValue",
       "address": "0053b140",
       "lines": [
         {
@@ -44,7 +44,7 @@
       ],
       "namespace": "D2Game::GAME::Server::ServerCmd",
       "calledFunctions": [
-        "Unreferenced_0053b140",
+        "WriteByteOrWordValue",
         "WriteValueToBitBuffer"
       ],
       "usedTypes": [
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0053b180",
+      "name": "GetMonsterOwnerGuidPtr",
       "address": "0053b180",
       "lines": [
         {
@@ -74,7 +74,7 @@
       ],
       "namespace": "D2Game::GAME::Server::ServerCmd",
       "calledFunctions": [
-        "Unreferenced_0053b180"
+        "GetMonsterOwnerGuidPtr"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -117,7 +117,7 @@
       ]
     },
     {
-      "name": "SERVERCMD_SendBufferToClient",
+      "name": "SendBufferToClient",
       "address": "0053b1b0",
       "lines": [
         {
@@ -127,7 +127,7 @@
       ],
       "namespace": "D2Game::GAME::Server::ServerCmd",
       "calledFunctions": [
-        "SERVERCMD_SendBufferToClient",
+        "SendBufferToClient",
         "SStrCopy",
         "SendPacketToClient",
         "__security_check_cookie"
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated",
+      "name": "SendConnectionTerminated",
       "address": "0053b220",
       "lines": [
         {
@@ -168,7 +168,7 @@
       ],
       "namespace": "D2Game::GAME::Server::ServerCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated",
+        "SendConnectionTerminated",
         "SendPacketToClient"
       ],
       "usedTypes": [
@@ -184,7 +184,7 @@
       ]
     },
     {
-      "name": "SERVERCMD_SendSingleBytePacket",
+      "name": "SendSingleBytePacket",
       "address": "0053b240",
       "lines": [
         {
@@ -194,7 +194,7 @@
       ],
       "namespace": "D2Game::GAME::Server::ServerCmd",
       "calledFunctions": [
-        "SERVERCMD_SendSingleBytePacket",
+        "SendSingleBytePacket",
         "SendPacketToClient"
       ],
       "usedTypes": [
@@ -210,7 +210,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0xB4_ConnectionRefused",
+      "name": "SendConnectionRefused",
       "address": "0053b260",
       "lines": [
         {
@@ -220,7 +220,7 @@
       ],
       "namespace": "D2Game::GAME::Server::ServerCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0xB4_ConnectionRefused",
+        "SendConnectionRefused",
         "SendPacketToClient"
       ],
       "usedTypes": [

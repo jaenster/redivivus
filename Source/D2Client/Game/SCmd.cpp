@@ -1201,7 +1201,7 @@ void __stdcall SaveCharacter() {
     }
 
     // The magic and version are read through an 8-byte local copy of the header (as
-    // SERVER_LoadPlayerFromSaveFile does): VC8 keeps the copy in two registers, so both dwords are
+    // LoadPlayerFromSaveFile does): VC8 keeps the copy in two registers, so both dwords are
     // loaded before the magic test, as in the original.
     struct {
       uint32_t dwMagic;
@@ -1782,8 +1782,8 @@ void __fastcall SCMD_Rcv0x72_UnitIgnore(D2UnitStrc * pUnit, char * pBytes) {
 // Blizzard packet name SCMD_UNIT_DOOVERLAY. The body reads a ushort at pBytes+6,
 // bounds-checks it against sgptDataTable->nTxtOverlaySize (the Overlay.txt row count), and passes it
 // as the eOverlayId argument of UnitDoOverlay(pUnit, eOverlay, nDuration) @00464e50 - a typed
-// overlay id plus a duration. The matching sender NET_D2GS_SERVER_Send_0x11_UnitDoOverlay has exactly
-// two callers, both PLAYER_SendOverlayToClient.
+// overlay id plus a duration. The matching sender SendUnitDoOverlay has exactly
+// two callers, both PlayerSendOverlayToClient.
 // 1.14d mac: 00077ce4
 void __fastcall NET_D2GS_CLIENT_Incoming0x11_UnitDoOverlay(D2GSPacketSrv0x11 * pBytes) {
     uint16_t nOverlayId = pBytes->wParam;

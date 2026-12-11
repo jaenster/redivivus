@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Player/PlayerSave.cpp",
   "functions": [
     {
-      "name": "PLRSAVE_CreateItemFromSaveData",
+      "name": "sPlrSaveCreateItemFromSaveData",
       "address": "00530f40",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "PLRSAVE_CreateItemFromSaveData",
+        "sPlrSaveCreateItemFromSaveData",
         "memset",
-        "ITEM_CreateItemInstance",
+        "CreateItemInstance",
         "__security_check_cookie",
         "SetItemDataFileIndex",
         "SetItemDataPage"
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "name": "PLRSAVE_RestoreItemFromSaveData",
+      "name": "PlrSaveRestoreItemFromSaveData",
       "address": "00531040",
       "lines": [
         {
@@ -50,19 +50,19 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "PLRSAVE_RestoreItemFromSaveData",
-        "PLRSAVE_CreateItemFromSaveData",
+        "PlrSaveRestoreItemFromSaveData",
+        "sPlrSaveCreateItemFromSaveData",
         "ChangeAnimMode",
         "GetItemsTxtWidthAndHeight",
         "SetXForStaticUnit",
         "SetYForStaticUnit",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "SERVER_ItemToInventory",
-        "SERVER_EquipItemToBodyLoc",
-        "ITEM_TryPlaceInBelt",
+        "ItemToInventory",
+        "EquipItemToBodyLoc",
+        "TryPlaceInBelt",
         "SetCursorItem",
-        "ITEMMODE_PutItemOnCursor",
+        "PutItemOnCursor",
         "PutItemInItem"
       ],
       "usedTypes": [
@@ -99,7 +99,7 @@
       ]
     },
     {
-      "name": "PLRSAVE_RestoreItemToUnit",
+      "name": "PlrSaveRestoreItemToUnit",
       "address": "00531210",
       "lines": [
         {
@@ -109,16 +109,16 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "PLRSAVE_RestoreItemToUnit",
+        "PlrSaveRestoreItemToUnit",
         "ChangeAnimMode",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "SERVER_ItemToInventory",
+        "ItemToInventory",
         "GetBodyLocation",
-        "SERVER_EquipItemToBodyLoc",
-        "ITEM_TryPlaceInBelt",
+        "EquipItemToBodyLoc",
+        "TryPlaceInBelt",
         "SetCursorItem",
-        "ITEMMODE_PutItemOnCursor",
+        "PutItemOnCursor",
         "PutItemInItem"
       ],
       "usedTypes": [
@@ -151,7 +151,7 @@
       ]
     },
     {
-      "name": "PLRSAVE_RestoreEquippedItem",
+      "name": "sPlrSaveRestoreEquippedItem",
       "address": "00531390",
       "lines": [
         {
@@ -161,14 +161,14 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "PLRSAVE_RestoreEquippedItem",
-        "PLRSAVE_CreateItemFromSaveData",
+        "sPlrSaveRestoreEquippedItem",
+        "sPlrSaveCreateItemFromSaveData",
         "ChangeAnimMode",
         "SetXForStaticUnit",
         "SetYForStaticUnit",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "SERVER_ItemToInventory",
+        "ItemToInventory",
         "GetBodyLocation",
         "GetItemAtBodyLoc",
         "PutItemInInventory",
@@ -216,7 +216,7 @@
       ]
     },
     {
-      "name": "PLRSAVE_RestoreItemToBodyLoc",
+      "name": "sPlrSaveRestoreItemToBodyLoc",
       "address": "00531520",
       "lines": [
         {
@@ -226,11 +226,11 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "PLRSAVE_RestoreItemToBodyLoc",
+        "sPlrSaveRestoreItemToBodyLoc",
         "ChangeAnimMode",
         "GetYPos",
         "GetXPos",
-        "SERVER_ItemToInventory",
+        "ItemToInventory",
         "GetBodyLocation",
         "GetItemAtBodyLoc",
         "PutItemInInventory",
@@ -273,7 +273,7 @@
       ]
     },
     {
-      "name": "SAVE_SerializeItemIfValid",
+      "name": "SaveSerializeItemIfValid",
       "address": "005316d0",
       "lines": [
         {
@@ -283,8 +283,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "SAVE_SerializeItemIfValid",
-        "TASK_ReturnTrue",
+        "SaveSerializeItemIfValid",
+        "CanSaveItem",
         "SerializeItem",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -332,7 +332,7 @@
       ]
     },
     {
-      "name": "GetCarriedItemsCount",
+      "name": "sGetCarriedItemsCount",
       "address": "00531750",
       "lines": [
         {
@@ -342,7 +342,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "GetCarriedItemsCount",
+        "sGetCarriedItemsCount",
         "INVENTORYGetHandItem",
         "GetFirstItem",
         "GetCarriedItem",
@@ -362,7 +362,7 @@
       ]
     },
     {
-      "name": "SAVE_SerializeInventoryItems",
+      "name": "SaveSerializeInventoryItems",
       "address": "005317b0",
       "lines": [
         {
@@ -372,9 +372,9 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "SAVE_SerializeInventoryItems",
+        "SaveSerializeInventoryItems",
         "__security_check_cookie",
-        "GetCarriedItemsCount",
+        "sGetCarriedItemsCount",
         "GetEquipedWeapon",
         "GetItemByGridOffset",
         "INVENTORYGetHandItem",
@@ -384,7 +384,7 @@
         "GetCarriedItem",
         "GetBodyLocation",
         "ItemGetItemDataD2InventoryGridType",
-        "SAVE_SerializeItemIfValid"
+        "SaveSerializeItemIfValid"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -445,7 +445,7 @@
       "calledFunctions": [
         "GetCopyInventory",
         "CopyInventory",
-        "SAVE_SerializeInventoryItems"
+        "SaveSerializeInventoryItems"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -485,7 +485,7 @@
       ]
     },
     {
-      "name": "PLRSAVE_SerializeCorpseData",
+      "name": "PlrSaveSerializeCorpseData",
       "address": "00531c10",
       "lines": [
         {
@@ -495,13 +495,13 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "PLRSAVE_SerializeCorpseData",
+        "PlrSaveSerializeCorpseData",
         "GetCorpse",
         "RoomCorpseGetGUID",
         "FindUnitFromTable",
         "GetXPos",
         "GetYPos",
-        "SAVE_SerializeInventoryItems",
+        "SaveSerializeInventoryItems",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -540,7 +540,7 @@
       ]
     },
     {
-      "name": "PLRSAVE_MakeSaveFileReturnBuffer",
+      "name": "sPlrSaveCreateSaveFileReturnBuffer",
       "address": "00531d30",
       "lines": [
         {
@@ -550,8 +550,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "PLRSAVE_MakeSaveFileReturnBuffer",
-        "MakeSaveFile"
+        "sPlrSaveCreateSaveFileReturnBuffer",
+        "CreateSaveFile"
       ],
       "usedTypes": [
         "D2SaveFileHeaderStrc",
@@ -588,7 +588,7 @@
       ]
     },
     {
-      "name": "PLAYERSAVE_ByteToHexChar",
+      "name": "ByteToHexChar",
       "address": "00531d60",
       "lines": [
         {
@@ -598,7 +598,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "PLAYERSAVE_ByteToHexChar",
+        "ByteToHexChar",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -618,7 +618,7 @@
       ]
     },
     {
-      "name": "PLAYERSAVE_ByteArrayToHexString",
+      "name": "ByteArrayToHexString",
       "address": "00531de0",
       "lines": [
         {
@@ -628,8 +628,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "PLAYERSAVE_ByteArrayToHexString",
-        "PLAYERSAVE_ByteToHexChar"
+        "ByteArrayToHexString",
+        "ByteToHexChar"
       ],
       "usedTypes": [
         "int32_t",
@@ -652,7 +652,7 @@
       ]
     },
     {
-      "name": "PLAYERSAVE_CalculateChecksum",
+      "name": "CalcChecksum",
       "address": "00531e30",
       "lines": [
         {
@@ -662,7 +662,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "PLAYERSAVE_CalculateChecksum",
+        "CalcChecksum",
         "CRC32_Calculate"
       ],
       "usedTypes": [
@@ -695,10 +695,10 @@
       "calledFunctions": [
         "SaveToFileBnet",
         "__security_check_cookie",
-        "MakeSaveFile",
-        "SUNIT_GetClient",
+        "CreateSaveFile",
+        "UnitGetClient",
         "GetSaveChecksum",
-        "PLAYERSAVE_CalculateChecksum",
+        "CalcChecksum",
         "GetSaveGame",
         "GetSaveGameSize",
         "SetRealm",
@@ -766,7 +766,7 @@
         "SaveToFile",
         "GetAndCreateSavePath",
         "sprintf",
-        "MakeSaveFile",
+        "CreateSaveFile",
         "fopen",
         "fwrite",
         "fclose",
@@ -805,7 +805,7 @@
       ]
     },
     {
-      "name": "SaveToBuffer",
+      "name": "sSaveToBuffer",
       "address": "00532340",
       "lines": [
         {
@@ -815,16 +815,16 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "SaveToBuffer",
+        "sSaveToBuffer",
         "GetSaveGame",
         "DeleteCurrentSave",
-        "MakeSaveFile",
+        "CreateSaveFile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetClientNo",
-        "CLIENT_AccumulateSaveData",
-        "CLIENTS_ResetSaveTransferState",
+        "AccumulateSaveData",
+        "ResetSaveTransferState",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -867,13 +867,13 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "SaveToBuffer",
+        "sSaveToBuffer",
         "SaveToFile",
         "SaveToFileBnet",
         "SaveGameAllGameTypes",
         "__security_check_cookie",
         "GetInteractInfo",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "GetAccountName",
         "GetClientContainer",
         "GetRealm"
@@ -906,7 +906,7 @@
       ]
     },
     {
-      "name": "SERVER_InitPlayer",
+      "name": "sInitPlayer",
       "address": "00532520",
       "lines": [
         {
@@ -916,8 +916,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "SERVER_InitPlayer",
-        "SERVER_LinkServerPlayerUnitToClient",
+        "sInitPlayer",
+        "LinkServerPlayerUnitToClient",
         "SetClient",
         "GetCharName",
         "SetNameInPlayerData",
@@ -948,7 +948,7 @@
       ]
     },
     {
-      "name": "SERVER_CreatePlayerUnit",
+      "name": "sCreatePlayerUnit",
       "address": "00532590",
       "lines": [
         {
@@ -958,18 +958,18 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "SERVER_CreatePlayerUnit",
+        "sCreatePlayerUnit",
         "SetCientFlag0x01",
         "GetPlayerClassId",
         "CreateUnit",
-        "SERVER_InitPlayer",
-        "SERVER_SendInitUnitPacket",
+        "sInitPlayer",
+        "SendInitUnitPacket",
         "GetAct",
-        "PLAYER_InitBaseStats",
-        "PLAYER_CreateAllStarterItems",
+        "PlayerInitBaseStats",
+        "CreateAllStarterItems",
         "GetPlayerData",
         "GetSkillByEnum",
-        "Server_SelectSkill",
+        "SelectSkill",
         "OnPlayerJoinGame"
       ],
       "usedTypes": [
@@ -1000,7 +1000,7 @@
       ]
     },
     {
-      "name": "_oldSaveGameLoadingPart",
+      "name": "OldSaveGameLoadingPart",
       "address": "00532690",
       "lines": [
         {
@@ -1010,23 +1010,23 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "_oldSaveGameLoadingPart",
+        "OldSaveGameLoadingPart",
         "SetFileFlags",
         "__security_check_cookie",
         "GetCharName",
         "_stricmp",
-        "ARENA_GetFlags",
+        "GetFlags",
         "SetGuildFlags",
         "SetGuildTag",
         "SetGuildName",
         "SetGuildInfo",
         "SetWeaponSwap",
         "SetClassOfClient",
-        "CLIENT_SetAct",
+        "SetAct",
         "CreateUnit",
-        "SERVER_InitPlayer",
-        "CLIENT_GetGame",
-        "SERVER_SendInitUnitPacket",
+        "sInitPlayer",
+        "GetGame",
+        "SendInitUnitPacket",
         "SetGotkeyInfo"
       ],
       "usedTypes": [
@@ -1089,7 +1089,7 @@
       ]
     },
     {
-      "name": "_oldSaveGameLoadingPart2",
+      "name": "OldSaveGameLoadingPart2",
       "address": "00532be0",
       "lines": [
         {
@@ -1099,7 +1099,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "_oldSaveGameLoadingPart2",
+        "OldSaveGameLoadingPart2",
         "GetPlayerData",
         "ReadQuestRecordFromBuffer"
       ],
@@ -1131,7 +1131,7 @@
       ]
     },
     {
-      "name": "_oldSaveGameLoadingPart3",
+      "name": "OldSaveGameLoadingPart3",
       "address": "00532c70",
       "lines": [
         {
@@ -1141,7 +1141,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "_oldSaveGameLoadingPart3",
+        "OldSaveGameLoadingPart3",
         "GetPlayerData",
         "CopyWaypointBits"
       ],
@@ -1175,7 +1175,7 @@
       ]
     },
     {
-      "name": "_oldSaveGameLoadingPart4",
+      "name": "OldSaveGameLoadingPart4",
       "address": "00532d00",
       "lines": [
         {
@@ -1185,10 +1185,10 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "_oldSaveGameLoadingPart4",
+        "OldSaveGameLoadingPart4",
         "GetPlayerData",
-        "PLAYERINTRO_CopyIntroData8Bytes",
-        "PLAYERINTRO_CopyIntroDataIndirect"
+        "CopyIntroData8Bytes",
+        "CopyIntroDataIndirect"
       ],
       "usedTypes": [
         "D2SaveFileNpcStrc",
@@ -1229,7 +1229,7 @@
       "namespace": "D2Game::PLAYER::PlayerSave"
     },
     {
-      "name": "_oldSaveGameLoadingPart5",
+      "name": "OldSaveGameLoadingPart5",
       "address": "00532da0",
       "lines": [
         {
@@ -1239,9 +1239,9 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "_oldSaveGameLoadingPart5",
+        "OldSaveGameLoadingPart5",
         "SetUnitStat",
-        "ARENA_IsArenaLevel",
+        "IsArenaLevel",
         "GetMaxLifeFromUnit",
         "GetMaxManaFromUnit",
         "GetMaxStaminaFromUnit"
@@ -1283,7 +1283,7 @@
       ]
     },
     {
-      "name": "PLAYERSAVE_RestoreSkillLevel",
+      "name": "RestoreSkillLevel",
       "address": "00532e70",
       "lines": [
         {
@@ -1293,7 +1293,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "PLAYERSAVE_RestoreSkillLevel",
+        "RestoreSkillLevel",
         "SetSkill"
       ],
       "usedTypes": [
@@ -1318,7 +1318,7 @@
       ]
     },
     {
-      "name": "_oldSaveGameLoadingPart6",
+      "name": "OldSaveGameLoadingPart6",
       "address": "00532e90",
       "lines": [
         {
@@ -1328,13 +1328,13 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "_oldSaveGameLoadingPart6",
+        "OldSaveGameLoadingPart6",
         "GetPlayerClassId",
         "AmountOfSkillsByClassId",
         "GetClassSkillByIndex",
         "SetSkill",
-        "NET_D2GS_SERVER_Send_0x94_SETALLSKILLS",
-        "SKILLS_UpdatePassivesAndPets"
+        "SendSetAllSkills",
+        "UpdatePassivesAndPets"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1377,7 +1377,7 @@
       ]
     },
     {
-      "name": "PLAYERSAVE_ParseItemFromBuffer",
+      "name": "ParseItemFromBuffer",
       "address": "00532f30",
       "lines": [
         {
@@ -1387,7 +1387,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "PLAYERSAVE_ParseItemFromBuffer",
+        "ParseItemFromBuffer",
         "memset",
         "InitBitBuffer",
         "ReadUnsigned",
@@ -1418,7 +1418,7 @@
       ]
     },
     {
-      "name": "PLRSAVE_RestoreItemsFromStream",
+      "name": "PlrSaveRestoreItemsFromStream",
       "address": "00533350",
       "lines": [
         {
@@ -1428,12 +1428,12 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "PLRSAVE_RestoreItemFromSaveData",
-        "PLRSAVE_RestoreEquippedItem",
-        "PLRSAVE_RestoreItemsFromStream",
+        "PlrSaveRestoreItemFromSaveData",
+        "sPlrSaveRestoreEquippedItem",
+        "PlrSaveRestoreItemsFromStream",
         "__security_check_cookie",
         "memset",
-        "PLAYERSAVE_ParseItemFromBuffer"
+        "ParseItemFromBuffer"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -1478,7 +1478,7 @@
       ]
     },
     {
-      "name": "PLRSAVE_LoadItemListFromStream",
+      "name": "PlrSaveLoadItemListFromStream",
       "address": "005335e0",
       "lines": [
         {
@@ -1488,16 +1488,16 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "ITEM_CreateFromSaveData",
-        "PLRSAVE_LoadItemListFromStream",
+        "ITEMSCreateEx",
+        "PlrSaveLoadItemListFromStream",
         "ITEMSReadInfoFromStreamVersioned",
-        "TASK_Nop",
-        "PLRSAVE_RestoreItemToUnit",
-        "PLRSAVE_RestoreItemToBodyLoc",
+        "Unknown3",
+        "PlrSaveRestoreItemToUnit",
+        "sPlrSaveRestoreItemToBodyLoc",
         "FreeServerUnit",
         "GetItemDataD2ItemFlag",
         "CalcRunewordByItem",
-        "ITEM_RemoveItemFromCurrentLocation"
+        "RemoveItemFromCurrentLocation"
       ],
       "usedTypes": [
         "D2RuneTableStrc",
@@ -1542,7 +1542,7 @@
       ]
     },
     {
-      "name": "PLRSAVE_DispatchItemLoadByFormat",
+      "name": "PlrSaveDispatchItemLoadByFormat",
       "address": "005337f0",
       "lines": [
         {
@@ -1552,9 +1552,9 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "PLRSAVE_DispatchItemLoadByFormat",
-        "PLRSAVE_RestoreItemsFromStream",
-        "PLRSAVE_LoadItemListFromStream"
+        "PlrSaveDispatchItemLoadByFormat",
+        "PlrSaveRestoreItemsFromStream",
+        "PlrSaveLoadItemListFromStream"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1595,7 +1595,7 @@
       ]
     },
     {
-      "name": "_oldSaveGameLoadingPart7_part1",
+      "name": "sOldSaveGameLoadingPart7Part1",
       "address": "00533850",
       "lines": [
         {
@@ -1605,19 +1605,19 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "_oldSaveGameLoadingPart7_part1",
+        "sOldSaveGameLoadingPart7Part1",
         "CreateUnit",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "SetClient",
         "GetCharName",
         "SetNameInPlayerData",
         "SetSeed",
         "SetState",
         "SetOwnerGUID",
-        "PLRSAVE_RestoreItemsFromStream",
-        "PLRSAVE_LoadItemListFromStream",
+        "PlrSaveRestoreItemsFromStream",
+        "PlrSaveLoadItemListFromStream",
         "AddCorpse",
-        "NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender"
+        "SendCorpseAssignSender"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1656,7 +1656,7 @@
       ]
     },
     {
-      "name": "_oldSaveGameLoadingPart7",
+      "name": "OldSaveGameLoadingPart7",
       "address": "005339a0",
       "lines": [
         {
@@ -1666,8 +1666,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "_oldSaveGameLoadingPart7",
-        "_oldSaveGameLoadingPart7_part1"
+        "OldSaveGameLoadingPart7",
+        "sOldSaveGameLoadingPart7Part1"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1706,7 +1706,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00533a60",
+      "name": "Unknown2",
       "address": "00533a60",
       "lines": [
         {
@@ -1716,7 +1716,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "Unreferenced_00533a60"
+        "Unknown2"
       ],
       "dh": "0ba28d33",
       "paramStorage": [
@@ -1731,7 +1731,7 @@
       ]
     },
     {
-      "name": "_oldSaveGameLoadingPart8_part1_part1",
+      "name": "OldSaveGameLoadingPart8Part1Part1",
       "address": "00533a70",
       "lines": [
         {
@@ -1741,7 +1741,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "_oldSaveGameLoadingPart8_part1_part1"
+        "OldSaveGameLoadingPart8Part1Part1"
       ],
       "usedTypes": [
         "int32_t"
@@ -1759,7 +1759,7 @@
       ]
     },
     {
-      "name": "_oldSaveGameLoadingPart8_part1",
+      "name": "OldSaveGameLoadingPart8Part1",
       "address": "00533bf0",
       "lines": [
         {
@@ -1769,8 +1769,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "_oldSaveGameLoadingPart8_part1",
-        "_oldSaveGameLoadingPart8_part1_part1",
+        "OldSaveGameLoadingPart8Part1",
+        "OldSaveGameLoadingPart8Part1Part1",
         "GetHirelingText",
         "GetBaseExperience"
       ],
@@ -1798,7 +1798,7 @@
       ]
     },
     {
-      "name": "_oldSaveGameLoadingPart8",
+      "name": "sOldSaveGameLoadingPart8",
       "address": "00533c70",
       "lines": [
         {
@@ -1808,28 +1808,28 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "_oldSaveGameLoadingPart8",
+        "sOldSaveGameLoadingPart8",
         "CreateMerc",
         "GetHirelingText",
         "LOGFILE_WriteStringToFile",
-        "_oldSaveGameLoadingPart8_part1",
-        "PETS_UpdatePetData",
+        "OldSaveGameLoadingPart8Part1",
+        "PetsUpdatePetData",
         "StatsGetCurrentStat",
         "ExperienceGetMaxLevel",
         "SetUnitStat",
-        "UnitQueuePacket0x9E",
+        "QueueUnitStat",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetBaseExperience",
         "MercApplyLevelStats",
         "CreatePlayerInventory",
-        "SERVERUNIT_RemovePetFromUnit",
+        "ServerUnitRemovePetFromUnit",
         "FreeCombatAndChangeAnimMode",
         "RemoveAiAndRegenTimers",
-        "PLRSAVE_DispatchItemLoadByFormat",
-        "ITEMS_RecalcAndRefreshInventory",
-        "ITEMMODE_ReturnZero3",
+        "PlrSaveDispatchItemLoadByFormat",
+        "RecalcAndRefreshInventory",
+        "ReturnZero3",
         "GetMaxLifeFromUnit",
         "SendMercPackets"
       ],
@@ -1872,7 +1872,7 @@
       ]
     },
     {
-      "name": "_oldSaveGameLoadingPart9",
+      "name": "OldSaveGameLoadingPart9",
       "address": "00533f70",
       "lines": [
         {
@@ -1882,8 +1882,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "_oldSaveGameLoadingPart9",
-        "SUNIT_GetClient",
+        "OldSaveGameLoadingPart9",
+        "UnitGetClient",
         "SetGotkeyInfo",
         "SetShiftLeftSkillData",
         "SetShiftRightSkillData"
@@ -1916,7 +1916,7 @@
       ]
     },
     {
-      "name": "SEVER_loadFrom_Old_Savegame",
+      "name": "SeverLoadFromOldSavegame",
       "address": "00534020",
       "lines": [
         {
@@ -1926,29 +1926,29 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "_oldSaveGameLoadingPart",
-        "SEVER_loadFrom_Old_Savegame",
-        "SERVER_CreatePlayerUnit",
-        "_oldSaveGameLoadingPart2",
-        "_oldSaveGameLoadingPart3",
-        "_oldSaveGameLoadingPart4",
-        "_oldSaveGameLoadingPart5",
+        "OldSaveGameLoadingPart",
+        "SeverLoadFromOldSavegame",
+        "sCreatePlayerUnit",
+        "OldSaveGameLoadingPart2",
+        "OldSaveGameLoadingPart3",
+        "OldSaveGameLoadingPart4",
+        "OldSaveGameLoadingPart5",
         "StatsGetCurrentStat",
         "GetInventoryGoldLimit",
         "SetUnitStat",
         "GetStashGoldLimit",
-        "_oldSaveGameLoadingPart6",
-        "PLAYERSAVE2_LoadOldSavegame_ReturnZero",
-        "Server_SelectSkill",
+        "OldSaveGameLoadingPart6",
+        "LoadOldSavegameReturnZero",
+        "SelectSkill",
         "GetPlayerData",
-        "PLRSAVE_DispatchItemLoadByFormat",
-        "_oldSaveGameLoadingPart7",
-        "_oldSaveGameLoadingPart8",
-        "_oldSaveGameLoadingPart9",
+        "PlrSaveDispatchItemLoadByFormat",
+        "OldSaveGameLoadingPart7",
+        "sOldSaveGameLoadingPart8",
+        "OldSaveGameLoadingPart9",
         "GetUnitStat",
         "ExperienceGetLineLevel",
         "HasWeaponSwapped",
-        "NET_D2GS_SERVER_Send_0x97_WeaponSwitch"
+        "SendWeaponSwitch"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2000,7 +2000,7 @@
       ]
     },
     {
-      "name": "SERVER_LoadPlayerFromSaveFile",
+      "name": "LoadPlayerFromSaveFile",
       "address": "00534330",
       "lines": [
         {
@@ -2010,9 +2010,9 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "SERVER_LoadPlayerFromSaveFile",
-        "SEVER_loadFrom_Old_Savegame",
-        "PLAYERSAVE_LoadModernFormat"
+        "LoadPlayerFromSaveFile",
+        "SeverLoadFromOldSavegame",
+        "LoadModernFormat"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2060,7 +2060,7 @@
       ]
     },
     {
-      "name": "CLIENT_ReadAndLoadSaveFile",
+      "name": "sReadAndLoadSaveFile",
       "address": "005343a0",
       "lines": [
         {
@@ -2070,13 +2070,13 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "CLIENT_ReadAndLoadSaveFile",
+        "sReadAndLoadSaveFile",
         "GetAndCreateSavePath",
         "sprintf",
         "fopen",
         "fread",
         "fclose",
-        "SERVER_LoadPlayerFromSaveFile",
+        "LoadPlayerFromSaveFile",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -2123,7 +2123,7 @@
       ]
     },
     {
-      "name": "CLIENT_LoadPlayerFromDisk",
+      "name": "LoadPlayerFromDisk",
       "address": "005344b0",
       "lines": [
         {
@@ -2133,8 +2133,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "CLIENT_LoadPlayerFromDisk",
-        "CLIENT_ReadAndLoadSaveFile",
+        "LoadPlayerFromDisk",
+        "sReadAndLoadSaveFile",
         "OnPlayerJoinGame"
       ],
       "usedTypes": [
@@ -2183,7 +2183,7 @@
       ]
     },
     {
-      "name": "CLIENT_LoadPlayerFromNetworkSave",
+      "name": "LoadPlayerFromNetworkSave",
       "address": "00534520",
       "lines": [
         {
@@ -2193,10 +2193,10 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "CLIENT_LoadPlayerFromNetworkSave",
+        "LoadPlayerFromNetworkSave",
         "GetSaveGame",
         "GetSaveGameSize",
-        "SERVER_LoadPlayerFromSaveFile",
+        "LoadPlayerFromSaveFile",
         "DeleteCurrentSave",
         "OnPlayerJoinGame"
       ],
@@ -2237,7 +2237,7 @@
       ]
     },
     {
-      "name": "CLIENT_LoadOrCreatePlayerUnit",
+      "name": "LoadOrCreatePlayerUnit",
       "address": "005345a0",
       "lines": [
         {
@@ -2247,11 +2247,11 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
-        "CLIENT_LoadOrCreatePlayerUnit",
-        "CLIENT_LoadPlayerFromNetworkSave",
-        "CLIENT_LoadPlayerFromDisk",
-        "SERVER_CreatePlayerUnit",
-        "SKILLS_UpdatePassivesAndPets"
+        "LoadOrCreatePlayerUnit",
+        "LoadPlayerFromNetworkSave",
+        "LoadPlayerFromDisk",
+        "sCreatePlayerUnit",
+        "UpdatePassivesAndPets"
       ],
       "usedTypes": [
         "D2ClientStrc",

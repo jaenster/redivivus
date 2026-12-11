@@ -1536,7 +1536,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         D2UnitStrc** ppTable = D2Client::UNIT::CUnit::ServerSideUnitHashTables[UNIT_PLAYER];
         for (int nBucket = 0; nBucket < 128 && !pSrv; nBucket++)
             for (D2UnitStrc* pU = ppTable[nBucket]; pU; pU = pU->pListNext) { pSrv = pU; break; }
-        ::SGAMEDATA* pGame = D2Game::GAME::Server::QSERVER_GetFirstActiveGame();
+        ::SGAMEDATA* pGame = D2Game::GAME::Server::QServerGetFirstActiveGame();
         if (!pSrv || !pGame) { lstrcpynA(reply, "{\"err\":\"no server unit or game\"}", replyMax); return; }
         D2SkillStrc* pR = D2Common::Units::GetRightSkill(pSrv);
         int nMode = pR ? (int)D2Common::Skills::GetSkillMode(pSrv, pR) : -1;
@@ -1545,7 +1545,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             "{\"game\":\"%p\",\"unit\":\"%p\",\"skillmode\":%d,\"caninterrupt\":%d,"
             "\"cancel\":%d,\"cast\":%d,\"before\":[%d,%d]}",
             (void*)pGame, (void*)pSrv, nMode, nCanInt,
-            (int)D2Game::PLAYER::PlayerModes::PLRMODES_TryCancelModeAndMoveToLocation(pGame, pSrv, nMode, 1, pR),
+            (int)D2Game::PLAYER::PlayerModes::PlrModesTryCancelModeAndMoveToLocation(pGame, pSrv, nMode, 1, pR),
             pR ? (int)D2Game::PLAYER::PlayerMsg::CastSkillOnLocation_Extern(pSrv, pGame, wx, wy, pR) : -1,
             (int)(pSrv->pPath.pDynamicPath ? pSrv->pPath.pDynamicPath->Coords.tSubtile.nPosX : -1),
             (int)(pSrv->pPath.pDynamicPath ? pSrv->pPath.pDynamicPath->Coords.tSubtile.nPosY : -1));

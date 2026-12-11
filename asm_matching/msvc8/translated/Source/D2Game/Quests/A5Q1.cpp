@@ -357,7 +357,7 @@ BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
-        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetCompleteForPartyMember, nullptr);
+        UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetCompleteForPartyMember, nullptr);
       }
     }
 
@@ -390,7 +390,7 @@ BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_SiegeOnHaggorath, QUESTSTATE_JustCompleted);
     if (bQuestState) {
-      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x50, pUnit);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x50, pUnit);
     }
 
     return 0;
@@ -549,7 +549,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
       return;
     }
 
-    bQuestState = PLAYER::PlayerIntro::PLAYER_CheckIfSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, 0x201);
+    bQuestState = PLAYER::PlayerIntro::CheckIfSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, 0x201);
     if (!bQuestState) {
       return;
     }

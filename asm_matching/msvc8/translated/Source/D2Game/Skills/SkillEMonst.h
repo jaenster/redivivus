@@ -26,60 +26,60 @@ typedef uint32_t eMissilesId;
 namespace D2Game { namespace SKILLS { namespace SkillEMonst {
 
 // Function declarations
-BOOL __fastcall fpBaalWaveFunction(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, int32_t nSkillLvl, uint32_t dwParam);
+BOOL __fastcall BaalWaveFunc(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, int32_t nSkillLvl, uint32_t dwParam);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-void __fastcall SKILLEMONST_ApplyReflectedDamage(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pAttacker, struct D2DamageStrc * pCombatEntry);
+void __fastcall ApplyReflectedDamage(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pAttacker, struct D2DamageStrc * pCombatEntry);
 // Server do-function for skill 125 (Catapult Fire Bomb, Act 5 siege engine). Resolves the charge-up missile, gets the target/cursor position, computes the delta vector from the unit's current position to the target, spawns the firebomb missile with flags=2 (lobbed), then sets the missile's TargetX/Y to the rotated delta vector (perpendicular). Returns 1 on success, 0 on invalid skill or out-of-range missile ID.
-BOOL __fastcall Skills_SrvDoFunc_125_CatapultFireBomb(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall SKILLEMONST_SrvStFn59_ImpInferno(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall SrvDoFuncCatapultFireBomb(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall SrvStFuncImpInferno(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // Server do-function for Baal's Tentacle Grab (skill 126). Locks the caster's dynamic path onto the current target, fills a D2SkillArgStrc with the srvmissilea missile (velocity scaled by VelLev * nSkillLvl), spawns the tentacle missile via CreatingMissile, sets its distance/frame counts from calc[1]+Param2, and schedules an ENDANIM or MODECHANGE timer event depending on whether the inferno state is still active.
-BOOL __fastcall Skills_SrvDoFunc_126_ImpInferno(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// Server do-strike-function for monster skill slot 60 (life/mana-leeching melee strike). Performs a to-hit check via SKILLS_CalcToHitAndApply; on hit, calculates physical damage, adds a % bonus from calc[0], appends life-leech from calc[1] and mana-leech from calc[2] to the damage struct, then applies via DAMAGE_CalculateAndApplyDamage with flag 0x80. Returns 1 if a target was found, 0 otherwise.
-BOOL __fastcall SKILLEMONST_SrvStFn60_SuckBlood(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall SrvDoFuncImpInferno(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+// Server do-strike-function for monster skill slot 60 (life/mana-leeching melee strike). Performs a to-hit check via CalcToHitAndApply; on hit, calculates physical damage, adds a % bonus from calc[0], appends life-leech from calc[1] and mana-leech from calc[2] to the damage struct, then applies via DamageCalcAndApplyDamage with flag 0x80. Returns 1 if a target was found, 0 otherwise.
+BOOL __fastcall SrvStFuncSuckBlood(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // Server skill handler for Nihlathak's Corpse Explosion (skill 127). Finds the target unit via GetTargetEx, sets UNITFLAG_SKSRVDOFUNC, then checks for an existing combat entry. If the kill flag (bit 0 of entry+4) is set, heals the owner (or Nihlathak himself if no owner) by calc[0]% of the damage dealt, clamped to [1, max-hp]. Then processes the combat queue entry to apply the actual explosion damage. Returns TRUE if the combat entry existed.
-BOOL __fastcall Skills_SrvDoFunc_127_SuckBlood(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall SrvDoFuncSuckBlood(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // SrvDoFunc 128: monster-side summon skill. Gets the skill's target unit, calculates a game-frame deadline via calc[0], issues CreateMinion AI command, and optionally applies srvoverlay to the target. Returns FALSE if no valid target or caster is not a monster.
-BOOL __fastcall Skills_SrvDoFunc_128_MonsterCreateMinion(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall SrvDoFuncMonsterCreateMinion(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // Attaches a parasite monster (MonStats base id 0x1EC) to a host whose base id is
 // 0x1B3 or 0x1B9: sets STATE_attached, links each unit as the other's owner, clears the
 // targetable flags, replaces any ACTIVESTATE timer and fires one immediately with
 // (eSkill, nSkillLevel) as the timer args, then re-attaches the AI.
 // eSkill/nSkillLevel: the only caller, Skills_SrvDoFunc_129, passes its eSkill and nSkillLvl.
-void __fastcall SKILLEMONST_AttachToHost(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pHostUnit, eD2Skills eSkill, int32_t nSkillLevel);
+void __fastcall AttachToHost(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pHostUnit, eD2Skills eSkill, int32_t nSkillLevel);
 // Detaches a parasite monster (MonStats id 0x1EC) from its host (ids 0x1B3 or 0x1B9): clears STATE_attached, nulls owner links on both units, and either kills the parasite if below 10% HP or re-enables its targetable flags, fires ACTIVESTATE timer, and reattaches its AI function.
-void __fastcall SKILLEMONST_DetachFromHost(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pHostUnit, int32_t nEventParam, int32_t nSkillLvl);
-// SrvDoFunc 129: parasite attach/detach dispatch. If unit already has an owner, relocates it to target coords and calls SKILLEMONST_DetachFromHost. If no target exists, falls back to SrvDoFunc_098 teleport. Otherwise relocates unit onto the target and calls SKILLEMONST_AttachToHost.
-BOOL __fastcall Skills_SrvDoFunc_129_AttachOrDetachFromHost(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall SKILLEMONST_SrvStFn61_SelfResurrect(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall Skills_SrvDoFunc_130_SpawnSubMissiles(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// SrvDoFunc 131: on a living monster target with base id 0x1C5, rolls a random percent against calc[0] and, if the target lacks auratargetstate, calls SKILLEMONST_TransformMonsterClass; otherwise falls through to SKILLEMONST_ApplyAuraBuff. Returns FALSE if target is dead or skill record invalid.
-BOOL __fastcall Skills_SrvDoFunc_131_ConditionalTransformOrBuff(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall Skills_SrvDoFunc_132_FireClassUpgradedMissile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall SKILLMONST_CanImpregnateTarget(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
-void __fastcall SKILLEMONST_OnDeathSpawnExpire(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * nStatListParam);
-BOOL __fastcall Skills_SrvDoFunc_133_SetDeathSpawnState(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall Skills_SrvDoFunc_134_AreaExplosionAttack(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall SKILLEMONST_SrvStFn62_MinionSpawner(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+void __fastcall DetachFromHost(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pHostUnit, int32_t nEventParam, int32_t nSkillLvl);
+// SrvDoFunc 129: parasite attach/detach dispatch. If unit already has an owner, relocates it to target coords and calls DetachFromHost. If no target exists, falls back to SrvDoFunc_098 teleport. Otherwise relocates unit onto the target and calls AttachToHost.
+BOOL __fastcall SrvDoFuncAttachOrDetachFromHost(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall SrvStFuncSelfResurrect(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall SrvDoFuncSpawnSubMissiles(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+// SrvDoFunc 131: on a living monster target with base id 0x1C5, rolls a random percent against calc[0] and, if the target lacks auratargetstate, calls sTransformMonsterClass; otherwise falls through to sApplyAuraBuff. Returns FALSE if target is dead or skill record invalid.
+BOOL __fastcall SrvDoFuncConditionalTransformOrBuff(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall SrvDoFuncFireClassUpgradedMissile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CanImpregnateTarget(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
+void __fastcall OnDeathSpawnExpire(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * nStatListParam);
+BOOL __fastcall SrvDoFuncSetDeathSpawnState(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall SrvDoFuncAreaExplosionAttack(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall SrvStFuncMinionSpawner(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // SrvDoFunc 135: spawns a monster using coordinates and class id stored in the active skill's params 1-4. Finds the nearest valid room, calls SpawnMonster twice (first with radius -1, then 4 on failure), marks the spawn with NOXP|NOTC flags, sets it as owned by caster, and applies sumoverlay.
-BOOL __fastcall Skills_SrvDoFunc_135_SpawnMinionFromParams(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// Server DoFunc for skill 136 (monster fire-speed-scaled missile). Reads srvmissilea from the skill txt record, resolves the target or cursor position, spawns a missile via SKILLS_CreateMissileAtTarget, then scales the missile's total-frame lifetime proportionally to the distance to the cursor (closer targets get fewer frames so the missile appears to travel at a consistent visual speed). Returns 1 on success, 0 if skill/missile record is invalid or no target found.
-BOOL __fastcall Skills_SrvDoFunc_136_FireSpeedScaledMissile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall Skills_SrvDoFunc_137_CorpseConsumptionAura(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall SrvDoFuncSpawnMinionFromParams(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+// Server DoFunc for skill 136 (monster fire-speed-scaled missile). Reads srvmissilea from the skill txt record, resolves the target or cursor position, spawns a missile via CreateMissileAtTarget, then scales the missile's total-frame lifetime proportionally to the distance to the cursor (closer targets get fewer frames so the missile appears to travel at a consistent visual speed). Returns 1 on success, 0 if skill/missile record is invalid or no target found.
+BOOL __fastcall SrvDoFuncFireSpeedScaledMissile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall SrvDoFuncCorpseConsumptionAura(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // Server SrvDoFunc for skill 138: fires a line of missiles perpendicular to the aim direction. Computes the perpendicular unit vector from caster to cursor, then spawns calc[0] missiles evenly spread along that perpendicular axis, each using the calc[1] total-frames value. Also checks the inferno state and advances the unit's sequence frame if active.
-BOOL __fastcall Skills_SrvDoFunc_138_FirePerpendicularMissileLine(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall Skills_SrvDoFunc_139_FireOrthogonalMissile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall SrvDoFuncFirePerpendicularMissileLine(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall SrvDoFuncFireOrthogonalMissile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // SrvStFunc 63: monster-only skill that fires a missile at the target corpse. Checks the target lacks STATE_corpse_noselect, marks it with that state, creates a missile from srvmissilea using the owner as attacker and the corpse as the missile target, then sends a unit message packet to the caster.
-BOOL __fastcall SKILLEMONST_SrvStFn63_CorpseCycler(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall Skills_SrvDoFunc_147_ReturnToOwner(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall SrvStFuncCorpseCycler(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall SrvDoFuncReturnToOwner(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // Applies a Blood Mana HP cost of nParam to pUnit. If HP is sufficient, deducts it and removes the STATE_blood_mana stat list when remaining HP falls below the skill's Param[4] threshold (in fixed-point). If HP is insufficient, forces HP to 0x100 (minimum alive) and removes the stat list.
-int __fastcall SKILLEMONST_ProcessBloodMana(struct D2UnitStrc * pUnit, int32_t nHpCost);
+int __fastcall ProcessBloodMana(struct D2UnitStrc * pUnit, int32_t nHpCost);
 // Server-side skill DoFunc 140: scatters a difficulty-scaled number of minion monsters around the caster. Advances the caster unit's RNG seed; the spawn count is (2 + difficulty + seedLow mod 3). Determines the base spawn position from the caster's (or its current target's) static/dynamic path X/Y, then loops spawning monsters at randomized +-9 tile offsets via SpawnMonster, snapping each to a valid nearby room (DungeonFindRoomGame). Each spawned minion is flagged NOXP|NOTC, given AI think mode 0xF (RestartAiThink), and has its owner stored as the caster. Returns 0 if pUnit is null, else 1.
-BOOL __fastcall Skills_SrvDoFunc_140_BaalTentacle(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// SrvDoFunc 141: initiates Baal's corpse explosion wave. Builds a D2BaalWaveParamStrc from the caster's position, sets skill to SKILL_BaalCorpseExplode, computes wave distance from Param[4]+Param[5]*(lvl-1), assigns fpBaalWaveFunction callback, then calls SKILLS_ForEachUnitBaalWave to propagate the wave.
-BOOL __fastcall Skills_SrvDoFunc_141_BaalCorpseExplosionWave(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// Searches for a useable, attackable corpse within nSearchRadius of pUnit. Iterates UnitFind results from neighboring rooms, checks IsCorpseUseable and UNITS_CheckIfCanAttackTarget for each candidate, and returns the first match (or NULL). Excludes pExcludeUnit via find flags.
-struct D2UnitStrc * __fastcall SKILLEMONST_FindNearbyCorpse(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pExcludeUnit, int32_t nSearchRadius);
+BOOL __fastcall SrvDoFuncBaalTentacle(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+// SrvDoFunc 141: initiates Baal's corpse explosion wave. Builds a D2BaalWaveParamStrc from the caster's position, sets skill to SKILL_BaalCorpseExplode, computes wave distance from Param[4]+Param[5]*(lvl-1), assigns fpBaalWaveFunction callback, then calls ForEachUnitBaalWave to propagate the wave.
+BOOL __fastcall SrvDoFuncBaalCorpseExplosionWave(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+// Searches for a useable, attackable corpse within nSearchRadius of pUnit. Iterates UnitFind results from neighboring rooms, checks IsCorpseUseable and CheckIfCanAttackTarget for each candidate, and returns the first match (or NULL). Excludes pExcludeUnit via find flags.
+struct D2UnitStrc * __fastcall FindNearbyCorpse(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pExcludeUnit, int32_t nSearchRadius);
 #endif // D2_MODULE_D2Game
 // 4 internal functions (defined in .cpp)
 

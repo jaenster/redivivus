@@ -640,7 +640,7 @@
         "OpenQuestChest",
         "GetQuestDataByQuestNoInternal",
         "IteratePlayerOrMonsterUnits",
-        "ITEM_RewardItemToDrop",
+        "RewardItemToDrop",
         "RollChestDrops",
         "GetQuestControlSeed",
         "SpawnDrop"
@@ -674,7 +674,7 @@
         "OpenQuestChest",
         "GetQuestDataByQuestNoInternal",
         "IteratePlayerOrMonsterUnits",
-        "ITEM_RewardItemToDrop",
+        "RewardItemToDrop",
         "EditItemDataItemFlag",
         "RollChestDrops",
         "GetQuestControlSeed",
@@ -710,7 +710,7 @@
         "OpenQuestChest",
         "GetQuestDataByQuestNoInternal",
         "IteratePlayerOrMonsterUnits",
-        "ITEM_RewardItemToDrop",
+        "RewardItemToDrop",
         "RollChestDrops",
         "GetQuestControlSeed",
         "SpawnDrop"

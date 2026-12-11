@@ -361,18 +361,18 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GambleTxt {
 #ifndef D2_DEFINED_D2NpcTradeStateStrc
 #define D2_DEFINED_D2NpcTradeStateStrc
 struct D2NpcTradeStateStrc {
-    /* 0x00 */ uint8_t bStoreFilled; // set to 1 after SUNITNPC_FillNpcStore runs; callers skip the refill while it is set
-    /* 0x01 */ uint8_t bHirelingsInitialized; // SUNITNPC_ProcessNpcAction sets it to 1 the first time it runs
-    /* 0x02 */ uint8_t nAct; // NPC act; SUNITNPC_GetActCappedLevel indexes the Normal level caps with it
-    /* 0x03 */ uint8_t bHasStore; // must be set before SUNITNPC_ProcessNpcAction / SUNITNPC_HandleResurrect refill the store
+    /* 0x00 */ uint8_t bStoreFilled; // set to 1 after FillNpcStore runs; callers skip the refill while it is set
+    /* 0x01 */ uint8_t bHirelingsInitialized; // ProcessNpcAction sets it to 1 the first time it runs
+    /* 0x02 */ uint8_t nAct; // NPC act; GetActCappedLevel indexes the Normal level caps with it
+    /* 0x03 */ uint8_t bHasStore; // must be set before ProcessNpcAction / HandleResurrect refill the store
     /* 0x04 */ uint8_t unk0x04;
     /* 0x05 */ uint8_t unk0x05;
     /* 0x06 */ uint8_t unk0x06;
-    /* 0x07 */ uint8_t bRefillStorePending; // SUNITNPC_HandleTradeAction clears it, resets the proxy and refills the store
-    /* 0x08 */ uint32_t dwLastTradeTick; // GetTickCount() stored by SUNITPROXY_QueueTradeAction and SUNITNPC_FillNpcStore
-    /* 0x0C */ struct D2NpcTradeItemStrc * pTradeList1; // 0xc-byte rows read by SUNITNPC_FillNpcStore
+    /* 0x07 */ uint8_t bRefillStorePending; // HandleTradeAction clears it, resets the proxy and refills the store
+    /* 0x08 */ uint32_t dwLastTradeTick; // GetTickCount() stored by QueueTradeAction and FillNpcStore
+    /* 0x0C */ struct D2NpcTradeItemStrc * pTradeList1; // 0xc-byte rows read by FillNpcStore
     /* 0x10 */ int nTradeList1;
-    /* 0x14 */ uint32_t * pTradeList2; // dword item codes read by SUNITNPC_FillNpcStore
+    /* 0x14 */ uint32_t * pTradeList2; // dword item codes read by FillNpcStore
     /* 0x18 */ int nTradeList2;
 };
 #endif // D2_DEFINED_D2NpcTradeStateStrc
@@ -384,7 +384,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GameNpcStrc {
     /* 0x08 */ struct D2NpcProxyInventoryStrc * pProxyInventories; // head of D2NpcProxyInventoryStrc nodes (GetPlayerProxyInventory walks it, RemovePlayerProxyInventory unlinks)
     /* 0x0C */ int flags0x0C;
     /* 0x10 */ struct D2MercForHire * pHirelingSlots;
-    /* 0x14 */ struct D2SUnitProxyStrc_Line0x85 * pProxyQueue; // head of D2SUnitProxyStrc_Line0x85 entries: pushed by SUNITPROXY_AddItemToNpcProxy/AddTradeQueueEntry, drained by ProcessNpcItemQueue, freed by FreeNpcProxyData
+    /* 0x14 */ struct D2SUnitProxyStrc_Line0x85 * pProxyQueue; // head of D2SUnitProxyStrc_Line0x85 entries: pushed by AddItemToNpcProxy/AddTradeQueueEntry, drained by ProcessNpcItemQueue, freed by FreeNpcProxyData
     /* 0x18 */ struct D2NpcPlayerInteractionStrc * pPlayerInteractions; // head of D2NpcPlayerInteractionStrc nodes (AddPlayerInteraction pushes, RemovePlayerFromNpc unlinks)
     /* 0x1C */ int bTrading;
     /* 0x20 */ D2NpcTradeStateStrc sTrade; // trade/shop state block; callers pass its address as one object
@@ -655,7 +655,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ItemGenContextStrc {
     /* 0x24 */ struct D2RoomStrc * pDrlgRoom;
     /* 0x28 */ uint16_t usually_one;
     /* 0x2A */ short wItemFormat;
-    /* 0x2C */ int bFromCustomData; // Nonzero => item built from custom/preset data (save load, transmute, named/ear item) rather than a fresh random drop; gates seed/flag/durability copy in ITEM_CreateItemInstance (read as *(int*)&somethingCustom)
+    /* 0x2C */ int bFromCustomData; // Nonzero => item built from custom/preset data (save load, transmute, named/ear item) rather than a fresh random drop; gates seed/flag/durability copy in CreateItemInstance (read as *(int*)&somethingCustom)
     /* 0x30 */ eD2ItemQuality eQuality;
     /* 0x34 */ int nQuantity;
     /* 0x38 */ uint32_t durability;
@@ -668,10 +668,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ItemGenContextStrc {
     /* 0x51 */ uint8_t field_0x51;
     /* 0x52 */ uint8_t field_0x52;
     /* 0x53 */ uint8_t field_0x53;
-    /* 0x54 */ int nPresetQuantity; // Preset item quantity/stack count; overrides computed amount (gold/quiver count) in ITEM_InitItemBaseStats when > 0
+    /* 0x54 */ int nPresetQuantity; // Preset item quantity/stack count; overrides computed amount (gold/quiver count) in InitItemBaseStats when > 0
     /* 0x58 */ char szCustomName[16];
-    /* 0x68 */ int nForcePrefix[3]; // Forced magic prefix ids (>0 forces, <0 disables prefix); ITEM_RollMagicPrefixSuffix, the rare rolls and the cube outputs
-    /* 0x74 */ int nForceSuffix[3]; // Forced magic suffix ids (>0 forces); ITEM_RollMagicPrefixSuffix, the rare rolls and the cube outputs
+    /* 0x68 */ int nForcePrefix[3]; // Forced magic prefix ids (>0 forces, <0 disables prefix); sRollMagicPrefixSuffix, the rare rolls and the cube outputs
+    /* 0x74 */ int nForceSuffix[3]; // Forced magic suffix ids (>0 forces); sRollMagicPrefixSuffix, the rare rolls and the cube outputs
     /* 0x80 */ eD2ItemFlag nFlags;
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2ItemGenContextStrc
@@ -881,7 +881,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2MonsterRegionFieldStrc {
     /* 0x00 */ int16_t nClassId; // Monster class ID from MonStats.txt
     /* 0x02 */ uint8_t nRarity; // Rarity from MonStats.txt
     /* 0x03 */ uint8_t pad;
-    /* 0x04 */ D2MonsterRegionFieldSubStrc aArray[3]; // Shuffled by SEED_RollChampionPack
+    /* 0x04 */ D2MonsterRegionFieldSubStrc aArray[3]; // Shuffled by SeedRollChampionPack
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2MonsterRegionFieldStrc
 #ifndef D2_DEFINED_D2NodeUnkownStrc
@@ -919,7 +919,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2NPCMessageTableStrc {
 #ifndef D2_DEFINED_D2NpcPlayerInteractionStrc
 #define D2_DEFINED_D2NpcPlayerInteractionStrc
 struct D2NpcPlayerInteractionStrc {
-    /* 0x00 */ int nPlayerGUID; // player GUID; SUNITPROXY_AddPlayerInteraction stores it
+    /* 0x00 */ int nPlayerGUID; // player GUID; AddPlayerInteraction stores it
     /* 0x04 */ uint32_t bGambling;
     /* 0x08 */ struct D2NpcPlayerInteractionStrc * pNext; // next entry
 };
@@ -927,7 +927,7 @@ struct D2NpcPlayerInteractionStrc {
 #ifndef D2_DEFINED_D2NpcProxyInventoryStrc
 #define D2_DEFINED_D2NpcProxyInventoryStrc
 struct D2NpcProxyInventoryStrc {
-    /* 0x00 */ struct D2InventoryStrc * pInventory; // per-player proxy inventory returned by SUNITPROXY_GetPlayerProxyInventory
+    /* 0x00 */ struct D2InventoryStrc * pInventory; // per-player proxy inventory returned by GetPlayerProxyInventory
     /* 0x04 */ int nPlayerGUID; // matched against the player's GUID
     /* 0x08 */ struct D2NpcProxyInventoryStrc * pNext; // next entry
 };
@@ -1131,7 +1131,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2Packet0x5aEventStructure {
 #define D2_DEFINED_D2PacketListStrc
 struct D2PacketListStrc {
     /* 0x000 */ int nSize;
-    /* 0x004 */ char pBytes[512]; // packet bytes; SCMD_QueuePacketForClient starts a new list when nSize+n > 0x200
+    /* 0x004 */ char pBytes[512]; // packet bytes; sQueuePacketForClient starts a new list when nSize+n > 0x200
     /* 0x204 */ struct D2PacketListStrc * pNext; // next list in the client's send / free chain (+0x204)
 };
 #endif // D2_DEFINED_D2PacketListStrc
@@ -2281,9 +2281,9 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ResistTableEntry {
 #ifndef D2_DEFINED_D2SkillCallbackContextStrc
 #define D2_DEFINED_D2SkillCallbackContextStrc
 struct D2SkillCallbackContextStrc {
-    /* 0x00 */ struct SGAMEDATA * pGame; // ECX of SKILLS_ApplyAreaEffect / SKILLS_InvokeCallbackNoTarget
+    /* 0x00 */ struct SGAMEDATA * pGame; // ECX of ApplyAreaEffect / InvokeCallbackNoTarget
     /* 0x04 */ struct D2UnitStrc * pUnit; // the caster / area owner (EDX of the builder)
-    /* 0x08 */ int nHitCount; // SKILLS_ApplyAreaEffect: callbacks that returned nonzero so far; 0 in SKILLS_InvokeCallbackNoTarget
+    /* 0x08 */ int nHitCount; // ApplyAreaEffect: callbacks that returned nonzero so far; 0 in InvokeCallbackNoTarget
     /* 0x0C */ void * pCallbackArg; // the builder's caller-supplied argument (damage block, event data, ...)
 };
 #endif // D2_DEFINED_D2SkillCallbackContextStrc
@@ -2304,7 +2304,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2StateExArgStrc {
 #ifndef D2_DEFINED_D2SUnitEventStrc
 #define D2_DEFINED_D2SUnitEventStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SUnitEventStrc {
-    /* 0x00 */ uint8_t nUnitEvent; // events.txt id dispatched by UNITEVENT_DispatchEventsByType (MOVZX byte [ESI])
+    /* 0x00 */ uint8_t nUnitEvent; // events.txt id dispatched by DispatchEventsByType (MOVZX byte [ESI])
     /* 0x01 */ uint8_t field_0x1;
     /* 0x02 */ uint16_t nFlags; // bit0 = callback running, bit1 = free pending (OR/AND word [ESI+2] in 005c0c30)
     /* 0x04 */ int32_t nQueueNo; // 0 = one-shot, freed after dispatch; match key nCallbackId in 005c0b50/005c0be0
@@ -2312,7 +2312,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SUnitEventStrc {
     /* 0x0C */ eD2Skills eSkill; // callback arg 6: skill id, or packed stat id (layer<<16|stat) for item-stat events
     /* 0x10 */ int32_t nSkillLevel; // callback arg 7
     /* 0x14 */ BOOL (__fastcall *fpItemEventFunc)(::SGAMEDATA *, uint32_t, struct D2UnitStrc *, struct D2UnitStrc *, struct D2DamageStrc *, eD2Skills, int);
-    /* 0x18 */ struct D2SUnitEventStrc * pPrev; // back link toward the list head (SUNITEVENT_Alloc stores new into old_head+0x18)
+    /* 0x18 */ struct D2SUnitEventStrc * pPrev; // back link toward the list head (Alloc stores new into old_head+0x18)
     /* 0x1C */ struct D2SUnitEventStrc * pNext; // forward link; every walker follows +0x1c
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2SUnitEventStrc
@@ -2435,7 +2435,7 @@ union D2SUnitMsgArgsUnion {
 #define D2_DEFINED_D2SUnitMsgStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SUnitMsgStrc {
     /* 0x00 */ struct D2SUnitMsgStrc * pNext;
-    /* 0x04 */ uint8_t nOpcode; // S->C opcode the drain (SERVER_UnitQueuePacketSend) switches on; written as a byte
+    /* 0x04 */ uint8_t nOpcode; // S->C opcode the drain (UnitQueuePacketSend) switches on; written as a byte
     /* 0x05 */ uint8_t pad_0x5[3]; // header padding before uArgs (zeroed by the dword store at +4)
     /* 0x08 */ D2SUnitMsgArgsUnion uArgs; // per-opcode payload; each writer allocates only 8 + its member size (0xC..0x28)
 }; __pragma(pack(pop)) D2_PACKED_END
@@ -2453,10 +2453,10 @@ static_assert(sizeof(void*) != 4 || sizeof(D2SUnitMsgABStrc) == 0xc, "UnitQueueP
 #define D2_DEFINED_D2SUnitProxyStrc_Line0x85
 struct D2SUnitProxyStrc_Line0x85 {
     /* 0x00 */ struct D2UnitStrc * pUnit;
-    /* 0x04 */ int nAction; // trade action (SUNITPROXY_AddTradeQueueEntry p2); SUNITPROXY_ProcessNpcItemQueue counts entries with 4
+    /* 0x04 */ int nAction; // trade action (sAddTradeQueueEntry p2); ProcessNpcItemQueue counts entries with 4
     /* 0x08 */ uint32_t dwTradeParam; // trade parameter (AddTradeQueueEntry p1; 0 from AddItemToNpcProxy's only caller); ProcessNpcItemQueue tests it nonzero and clears it
     /* 0x0C */ int nEntryType; // 1 = item held for the NPC (AddItemToNpcProxy), 0 = queued trade action (AddTradeQueueEntry)
-    /* 0x10 */ struct D2SUnitProxyStrc_Line0x85 * pNext; // Next node in the NPC proxy singly-linked list; push-front in SUNITPROXY_AddItemToNpcProxy (0x535f30) and SUNITPROXY_AddTradeQueueEntry (0x536760), walked by SUNITPROXY_ProcessNpcItemQueue and SUNITPROXY_FreeNpcProxyData
+    /* 0x10 */ struct D2SUnitProxyStrc_Line0x85 * pNext; // Next node in the NPC proxy singly-linked list; push-front in AddItemToNpcProxy (0x535f30) and sAddTradeQueueEntry (0x536760), walked by ProcessNpcItemQueue and sFreeNpcProxyData
 };
 #endif // D2_DEFINED_D2SUnitProxyStrc_Line0x85
 #ifndef D2_DEFINED_D2TaskQueueSlotStrc
@@ -2481,9 +2481,9 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2TimerStrc {
     /* 0x14 */ int32_t nArg1; // passed to the timer callback as arg 4; mostly 0, sometimes an item GUID (was typed fnTimerCallback* as nUnitGid)
     /* 0x18 */ int32_t nArg2; // Second timer argument, passed to the callback as nArg2 (asm: Dispatch* PUSH [timer+0x18])
     /* 0x1C */ struct D2TimerStrc * pNextTimerList; // next timer in the type/frame bucket list; also the free-list link inside a pool
-    /* 0x20 */ struct D2TimerStrc * pPrevTimerList; // previous timer in the type/frame bucket list (EVENT_RemoveAndRecycleTimer, SetEventInternal)
+    /* 0x20 */ struct D2TimerStrc * pPrevTimerList; // previous timer in the type/frame bucket list (sRemoveAndRecycleTimer, SetEventInternal)
     /* 0x24 */ struct D2TimerStrc * pNextTimerOnUnit; // the next timer assigned to this unit
-    /* 0x28 */ struct D2TimerStrc * pPrevTimerOnUnit; // previous timer on the same unit: EVENT_AllocTimerToUnit stores the new head into the old head's +0x28
+    /* 0x28 */ struct D2TimerStrc * pPrevTimerOnUnit; // previous timer on the same unit: sAllocTimerToUnit stores the new head into the old head's +0x28
     /* 0x2C */ BOOL (__fastcall *nfpTimerFunction)(::SGAMEDATA *, struct D2UnitStrc *, eD2TimerTypeDWORD, int32_t, int32_t); // function called when the timer ends
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2TimerStrc
@@ -2500,7 +2500,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2TimerListStrc {
 struct D2TradeItemUidPairStrc {
     /* 0x00 */ int nUID; // CreateStructure0xc stores its nUID argument
     /* 0x04 */ uint32_t nUIDOther;
-    /* 0x08 */ struct D2TradeItemUidPairStrc * pNext; // next node; SetUidOther and PLRTRADE_FreeTradeCopyInventory walk it
+    /* 0x08 */ struct D2TradeItemUidPairStrc * pNext; // next node; SetUidOther and PlrTradeFreeTradeCopyInventory walk it
 };
 #endif // D2_DEFINED_D2TradeItemUidPairStrc
 #ifndef D2_DEFINED_D2TradeRecordStrc
@@ -2520,7 +2520,7 @@ struct D2UnitDataPlayerArenaStrc {
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
 
     /* 0x00 */ int nScore; // Arena score accumulator - modified by kills/deaths/suicides via D2ArenaTxt. Sent to clients as int16.
-    /* 0x04 */ int bScoreDirty; // Set to 1 when score changes, triggers broadcast via ARENA_UpdatePlayerKillState
+    /* 0x04 */ int bScoreDirty; // Set to 1 when score changes, triggers broadcast via UpdatePlayerKillState
 };
 #endif // D2_DEFINED_D2UnitDataPlayerArenaStrc
 #ifndef D2_DEFINED_D2UnitDataPlayerInteractedNPCStrc
@@ -2623,7 +2623,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2UnknownItemRelatedStruct {
     /* 0x2C */ uint32_t nModSeed;
     /* 0x30 */ char pageMaybe;
     /* 0x31 */ char bGrade;
-    /* 0x32 */ char szCustomName[16]; // inline strcpy at PLRSAVE_CreateItemFromSaveData copies this NUL-terminated field into D2ItemGenContextStrc.szCustomName (char[16] @0x58); extent 0x32..0x41 also runs exactly to wItemFormat @0x42
+    /* 0x32 */ char szCustomName[16]; // inline strcpy at sPlrSaveCreateItemFromSaveData copies this NUL-terminated field into D2ItemGenContextStrc.szCustomName (char[16] @0x58); extent 0x32..0x41 also runs exactly to wItemFormat @0x42
     /* 0x42 */ uint16_t wItemFormat;
     /* 0x44 */ char szCode[4];
 }; __pragma(pack(pop)) D2_PACKED_END
@@ -2641,18 +2641,18 @@ struct D2WarpChanceStrc {
 // Functions
 namespace D2Game {
 // Sets the global DontNoSafeGameBool flag. When true, suppresses game-save on exit; used to mark games that should not persist (e.g. aborted/error states).
-void __fastcall PLAYERSAVE_EnableSaveFileWriting(BOOL bEnable);
-struct D2UnitStrc * __stdcall QSERVER_FindUnitInFirstActiveGame(eD2UnitType eUnitType, DWORD dwUnitId);
+void __fastcall PlayerSaveEnableSaveFileWriting(BOOL bEnable);
+struct D2UnitStrc * __stdcall QServerFindUnitInFirstActiveGame(eD2UnitType eUnitType, DWORD dwUnitId);
 } // namespace D2Game
 namespace D2Game { namespace GAME { namespace Event {
 // Public API for scheduling a delayed timer. Calculates absolute frame number (dwGameFrame + nDelay), calls SetEventInternal with NULL fpFunction (use type's default callback). Most heavily used timer entry point (265+ call sites). Used for skill durations, regen ticks, mode transitions, etc.
 void __fastcall SetEvent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int eTimerType, int nDelay, int32_t nArg1, int32_t nArg2);
 }}} // namespace D2Game::GAME::Event
 namespace D2Game { namespace GAME { namespace Server {
-void __stdcall ServerInit_nullsub();
-void __stdcall ServerClose_nullsub();
+void __stdcall InitServer();
+void __stdcall ShutdownServer();
 int __stdcall FreeServer();
-void __stdcall GAME_SetForcedGameSeed(uint32_t dwForcedSeed);
+void __stdcall SetForcedGameSeed(uint32_t dwForcedSeed);
 // PACKET RECEIVE ENTRY: Server processes incoming client packets.
 // Called from game loop (SP) or QServer thread (MP).
 // Dispatches to 3 modes:
@@ -2662,16 +2662,16 @@ void __stdcall GAME_SetForcedGameSeed(uint32_t dwForcedSeed);
 // Single-player: Runs synchronously in CLIENT_GameLoopFrame
 // Multiplayer: Async via QServer packet queue
 // Connects client input → server validation → game state changes.
-void NET_D2GS_SERVER_HandleAnyIncomingPacket();
+void HandleAnyIncomingPacket();
 void __fastcall Unlock(::SGAMEDATA * pGame);
-void __stdcall SetupStartingAct(int nAct);
-// Server shutdown routine: iterates the global 1024-slot game-token table and destroys every active game. For each game, saves every connected player (SaveGameAllGameTypes), sends save-file data for open-BNet/LAN hosts (0xB3 packets until CLIENT_HasSaveData is false), sends a disconnect byte, cleans up the client, then calls QSERVER_DestroyGameByToken. Also frees all task slots via TASK_FreeAllSlots before iterating.
-void __stdcall QSERVER_ShutdownAllGames();
+void __stdcall InitStartingAct(int nAct);
+// Server shutdown routine: iterates the global 1024-slot game-token table and destroys every active game. For each game, saves every connected player (SaveGameAllGameTypes), sends save-file data for open-BNet/LAN hosts (0xB3 packets until HasSaveData is false), sends a disconnect byte, cleans up the client, then calls QServerDestroyGameByToken. Also frees all task slots via FreeAllSlots before iterating.
+void __stdcall QServerShutdownAllGames();
 int32_t __stdcall GetUnitCountByServerId(uint16_t nServerId);
 // Iterates the 1024-slot game-token array; skips both sentinels 0 and 0xffffffff; resolves each
 // surviving token through the find-and-lock helper; runs the per-game server loop on each; and returns
 // non-zero only if at least one game was ticked, behind a frame gate that advances by the 25 FPS frame
-// period read from Frames_TimeBetweenFrames. QSERVER_DispatchAndCleanup is the only other array
+// period read from Frames_TimeBetweenFrames. QServerDispatchAndCleanup is the only other array
 // walker and takes an explicit cursor rather than scanning all slots. It samples timeGetTime itself,
 // takes bLimitFrameSkip, and returns a QueryPerformanceCounter delta.
 // @wasnamed QSERVER_TickAllGames
@@ -2681,8 +2681,8 @@ int32_t __stdcall GetUnitCountByServerId(uint16_t nServerId);
 // Ticks all active games at 25 FPS (40ms target frame time). Calculates elapsed time since LastUpdateTick, skips frame if insufficient time passed. Iterates DATA_LastGameToken array (1024 slots), locks each game, calculates dwStatsTick based on frame delta (clamped 10-2048), calls ServerGameLoop, unlocks. Returns QueryPerformanceCounter delta if any game ticked, zero otherwise.
 int32_t __stdcall SrvProcessAllGames(int32_t bLimitFrameSkip);
 // Server main-loop dispatcher: iterates the global game-token table, locks each active game, flushes all client packets via FlushClientPackets, and destroys games that have been empty for &gt;300 seconds or whose frame counter falls in the 0x5dc–0x1d4c cleanup window. Throttled to run at most every 40 ms unless pTokenCursor or bForceDispatch overrides. Returns elapsed QPC ticks if any game was dispatched, else 0.
-int32_t __stdcall QSERVER_DispatchAndCleanup(uint32_t * pTokenCursor, int32_t bForceDispatch);
-int __stdcall QSERVER_InitializeServerState();
+int32_t __stdcall QServerDispatchAndCleanup(uint32_t * pTokenCursor, int32_t bForceDispatch);
+int __stdcall QServerInitServerState();
 }}} // namespace D2Game::GAME::Server
 namespace D2Game { namespace Monster {
 int32_t __fastcall PlayerMultiplyer(int32_t nPlayers);
@@ -2691,18 +2691,18 @@ namespace D2Game { namespace Objects { namespace ObjectsRgn {
 void __fastcall Debug(::SGAMEDATA * pGame);
 }}} // namespace D2Game::Objects::ObjectsRgn
 namespace D2Game { namespace PLAYER { namespace Player {
-void __fastcall COMMAND_playersX(DWORD count);
+void __fastcall CommandPlayersX(DWORD count);
 }}} // namespace D2Game::PLAYER::Player
 namespace D2Game { namespace Quests { namespace QUESTS { namespace A1Q2 {
 void __fastcall ExecuteOnUnitFunc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 }}}} // namespace D2Game::Quests::QUESTS::A1Q2
 namespace D2Game { namespace Seed {
 __declspec(noinline) inline int32_t __fastcall RollBetweenMinAndMax(struct D2SeedStrc * pSeed, int32_t nMin, uint32_t nMax);
-inline int32_t __fastcall SEED_RollRange(struct D2SeedStrc * pSeed, int32_t nMin, int32_t nMax);
-__declspec(noinline) inline int32_t __fastcall SEED_RollRangeInclusive(struct D2SeedStrc * pSeed, int32_t nMinValue, int32_t nMaxValue);
+inline int32_t __fastcall RollRange(struct D2SeedStrc * pSeed, int32_t nMin, int32_t nMax);
+__declspec(noinline) inline int32_t __fastcall RollRangeInclusive(struct D2SeedStrc * pSeed, int32_t nMinValue, int32_t nMaxValue);
 }} // namespace D2Game::Seed
 namespace D2Game { namespace SKILLS { namespace SkillEMonst {
-BOOL __fastcall fpBaalWaveFunction(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, int32_t nSkillLvl, uint32_t dwParam);
+BOOL __fastcall BaalWaveFunc(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, int32_t nSkillLvl, uint32_t dwParam);
 }}} // namespace D2Game::SKILLS::SkillEMonst
 
 // Inline functions: the module compiled these into each caller
@@ -2715,7 +2715,7 @@ __declspec(noinline) inline int32_t __fastcall RollBetweenMinAndMax(D2SeedStrc *
 #endif // D2_DEFINED_INLINE_00472280
 #ifndef D2_DEFINED_INLINE_004bc500
 #define D2_DEFINED_INLINE_004bc500
-inline int32_t __fastcall SEED_RollRange(D2SeedStrc * pSeed, int32_t nMin, int32_t nMax) {
+inline int32_t __fastcall RollRange(D2SeedStrc * pSeed, int32_t nMin, int32_t nMax) {
     uint32_t dSeedResult;
     if (nMax <= nMin) {
       return nMin;
@@ -2733,7 +2733,7 @@ inline int32_t __fastcall SEED_RollRange(D2SeedStrc * pSeed, int32_t nMin, int32
 #endif // D2_DEFINED_INLINE_004bc500
 #ifndef D2_DEFINED_INLINE_004cc790
 #define D2_DEFINED_INLINE_004cc790
-__declspec(noinline) inline int32_t __fastcall SEED_RollRangeInclusive(D2SeedStrc * pSeed, int32_t nMinValue, int32_t nMaxValue) {
+__declspec(noinline) inline int32_t __fastcall RollRangeInclusive(D2SeedStrc * pSeed, int32_t nMinValue, int32_t nMaxValue) {
     if (nMinValue >= nMaxValue) {
       return nMinValue;
     }

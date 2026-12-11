@@ -563,7 +563,7 @@ static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitStrc * p
       }
 
       Ai::AiGeneral::AssignMinionOwner(pGameInst, pUnit, nMinionClassId, UNIT_MONSTER, 1, pMonStats->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[5]);
-      nMinionClassId = Seed::SEED_RollRangeInclusive(&pUnit->sSeed, (uint32_t)pMonStats->PartyMin, (uint32_t)pMonStats->PartyMax);
+      nMinionClassId = Seed::RollRangeInclusive(&pUnit->sSeed, (uint32_t)pMonStats->PartyMin, (uint32_t)pMonStats->PartyMax);
       SpawnMinionsByPattern(pGameInst, pUnit, (int)pMonStats->minion1, eD2MonsterAnimMode_ns::Neutral, nMinionClassId, ~(uint32_t)(wMinionType >> 2) & 1, 0x40);
       return;
     }
@@ -583,7 +583,7 @@ static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitStrc * p
       bHasSecondMinionType = 1;
     }
 
-    nPartySize = Seed::SEED_RollRangeInclusive(&pUnit->sSeed, (uint32_t)pMonStats->PartyMin, (uint32_t)pMonStats->PartyMax);
+    nPartySize = Seed::RollRangeInclusive(&pUnit->sSeed, (uint32_t)pMonStats->PartyMin, (uint32_t)pMonStats->PartyMax);
     for (int32_t i = 0; i < nPartySize; i++) {
       D2UnitStrc* pSpawnedMinion;
       pSpawnedMinion = SpawnMonsterAtUnit(pGameInst, pUnit, (int)*(short int*)(pMonStats->Code + (nMinionTypeSlot * 2 + 0x16)), eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
@@ -825,7 +825,7 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
       if (!pCoordList) {
         pCoordList = D2Common::DUNGEON::Dungeon::DrlgRoomGetCoordListFromSubtilePos(pRoom, nSpawnX, nSpawnY);
       }
-      Objects::MONSTER_SetSpawnCoordList(pUnit, pCoordList);
+      Objects::MonsterSetSpawnCoordList(pUnit, pCoordList);
       switch (pMonStatsTxt->Align) {
         default:
           UNIT::SUnit::SetAlignment(pUnit, '\0', 1);

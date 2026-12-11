@@ -144,7 +144,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           pA1Q3Data->nQuestItemCount--;
           nPartyId = UNIT::SUnit::GetPartyId(pQuestArgs->pPlayer);
           if (nPartyId != 0xFFFF) {
-            UNIT::Party::ExecuteFunctionForEveryPartyMember(pQuestArgs->pGame, nPartyId, (::fpExecuteOnUnitFunction)Q03_AutoCompleteIfHighLevel, nullptr);
+            UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestArgs->pGame, nPartyId, (::fpExecuteOnUnitFunction)AutoCompleteIfHighLevel, nullptr);
           }
           if (pQuestData->bIsNotIntroduction != '\0') {
             if (pQuestData->nStateFlag == 4) {
@@ -337,7 +337,7 @@ void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Step0x06);
     if (!BVar1) {
       /* SetQuestState(Step0x06=6) — mark Malus-pickup sound fired (one-shot) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Step0x06);
-      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pQuestArgs->pPlayer, 0x24, pQuestArgs->pPlayer);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pQuestArgs->pPlayer, 0x24, pQuestArgs->pPlayer);
     }
 
     pQuestData->nQuestPacketFlags = '\0';
@@ -429,7 +429,7 @@ BOOL __fastcall ObjOpUseMalus(D2ObjectOperateFnArg * pOperation) {
     }
     if (pQuestData->bIsNotIntroduction == '\0') {
       D2Common::Units::ChangeAnimMode(pDVar1, 2);
-      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
       return 0;
     }
     if (ePlayerAnimMode == eD2ObjectAnimMode_ns::Neutral) {
@@ -449,12 +449,12 @@ BOOL __fastcall ObjOpUseMalus(D2ObjectOperateFnArg * pOperation) {
 
       int32_t nPlayerLevel = D2Common::Stats::StatsEx::GetUnitStat(pOperation->pAttacker, UNITSTAT_level, 0);
       if (nPlayerLevel < 8) {
-        UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+        UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
         return 0;
       }
 
       pOperation->sArg.pVictim->dwDropItemCode = 0x206d6468;
-      pDVar1 = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, (int32_t*)&pOperationLocal, nullptr, -1, 0);
+      pDVar1 = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, (int32_t*)&pOperationLocal, nullptr, -1, 0);
       if (pDVar1) {
         int32_t nUnitGUID;
         D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 2);
@@ -545,7 +545,7 @@ static BOOL sCheckPartyHasMalus(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit
     }
 
     pQuestSpecific->bPartyHasMalus = false;
-    UNIT::Party::ExecuteFunctionForEveryPartyMember(pQuestData->pGame, nPartyId, (::fpExecuteOnUnitFunction)CheckPlayerHasMalus, nullptr);
+    UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestData->pGame, nPartyId, (::fpExecuteOnUnitFunction)CheckPlayerHasMalus, nullptr);
     return pQuestSpecific->bPartyHasMalus != 0;
 }
 

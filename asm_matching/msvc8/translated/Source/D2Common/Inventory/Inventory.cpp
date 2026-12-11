@@ -1081,8 +1081,8 @@ void __stdcall Debug(char * szFilename, uint32_t nLine, D2InventoryStrc * pInven
 
 }
 
-// 1.14d mac: 0016831f D2Common::INVENTORY::Inventory::NullSub
-void __stdcall NullSub(D2InventoryStrc * pInventory) {
+// 1.14d mac: 0016831f D2Common::INVENTORY::Inventory::GetResurrectLevelOverride
+void __stdcall GetResurrectLevelOverride(D2InventoryStrc * pInventory) {
 
 }
 

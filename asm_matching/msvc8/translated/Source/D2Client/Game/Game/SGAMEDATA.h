@@ -130,7 +130,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2TimerQueueStrc {
     /* 0x004 */ struct D2TimerStrc * pActiveTimersByType[5][64]; // 5 rows (unit type) of 64 frame buckets; type stride 0x100
     /* 0x504 */ struct D2TimerStrc * pDispatchedTimersByType[5][64]; // 5 rows (unit type) of 64 frame buckets; type stride 0x100
     /* 0xA04 */ struct D2TimerStrc * pTimerListByType[5]; // Array of Events for each unit Type
-    /* 0xA18 */ struct D2TimerStrc * pTimerTemp; // next timer saved across the callback by the EVENT_Dispatch*Timers loops; compared against a timer in EVENT_RemoveAndRecycleTimer
+    /* 0xA18 */ struct D2TimerStrc * pTimerTemp; // next timer saved across the callback by the EVENT_Dispatch*Timers loops; compared against a timer in sRemoveAndRecycleTimer
     /* 0xA1C */ struct D2TimerListStrc * pTimerList;
 }; __pragma(pack(pop)) D2_PACKED_END
 
@@ -192,7 +192,7 @@ struct SGAMEDATA : public TSHashObject<SGAMEDATA, HASHKEY_NONE> {
     /* 0x1DB8 */ int32_t bUpdateStatsTick; // Tick timestamp for stat update timing
     /* 0x1DBC */ int dwStatsTick;
     /* 0x1DC0 */ int dwLastUpdateTick;
-    /* 0x1DC4 */ uint32_t dwLastActivityTime; // LogMgrGetHighResolutionTime seconds of the last accepted client packet (0054d7ce); set at game creation, clamped to >=2 (1 is the force-close sentinel). TASK_GameTickCallback closes the game (0xB0 to every client) when it is 1 or more than 0x708 s old. Was dwThreadPriority.
+    /* 0x1DC4 */ uint32_t dwLastActivityTime; // LogMgrGetHighResolutionTime seconds of the last accepted client packet (0054d7ce); set at game creation, clamped to >=2 (1 is the force-close sentinel). GameTickCallback closes the game (0xB0 to every client) when it is 1 or more than 0x708 s old. Was dwThreadPriority.
     /* 0x1DC8 */ int dwUpdateTick;
     /* 0x1DCC */ int pQServerHashLink; // QServer game token hash chain next pointer (TSHashTable intrusive link)
     /* 0x1DD0 */ int dwUnknown;

@@ -135,8 +135,8 @@ D2TimerTypeMethodsStrc pTimerMethods = {
         nullptr,
         nullptr,
         nullptr,
-        &D2Game::ITEMS::ItemMode::ITEMMODE_ReplenishItem,
-        &D2Game::ITEMS::ItemMode::ITEMMODE_NullSub,
+        &D2Game::ITEMS::ItemMode::ReplenishItem,
+        &D2Game::ITEMS::ItemMode::TrapEventHandler,
         nullptr,
         nullptr,
         nullptr,
@@ -144,7 +144,7 @@ D2TimerTypeMethodsStrc pTimerMethods = {
         nullptr,
         nullptr,
         nullptr,
-        &D2Game::ITEMS::ItemMode::ITEMMODE_RemoveExpiredStatLists,
+        &D2Game::ITEMS::ItemMode::RemoveExpiredStatLists,
         nullptr,
         nullptr
     }
@@ -161,83 +161,83 @@ namespace D2Game::PLAYER::PlayerModes {
 D2PlayerModeFnPairStrc gaPlayerModeMoveFuncs[20] = {
     {
         /* .pfnMoveToLocation = */ nullptr,
-        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PLRMODES_Death
+        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PlrModesDeath
     },
     {
-        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PLRMODES_SetIdleMode,
+        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PlrModesSetIdleMode,
         /* .pfnStartMode = */ nullptr
     },
     {
-        /* .pfnMoveToLocation = */ (PFN_PlayerModeMoveFn)&D2Game::PLAYER::PlayerModes::PLRMODES_SetMoveTargetPosition,
-        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PLRMODES_SetTargetAndStartPath
+        /* .pfnMoveToLocation = */ (PFN_PlayerModeMoveFn)&D2Game::PLAYER::PlayerModes::PlrModesSetMoveTargetPosition,
+        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PlrModesSetTargetAndStartPath
     },
     {
-        /* .pfnMoveToLocation = */ (PFN_PlayerModeMoveFn)&D2Game::PLAYER::PlayerModes::PLRMODES_SetMoveTargetPosition,
-        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PLRMODES_SetTargetAndStartPath
+        /* .pfnMoveToLocation = */ (PFN_PlayerModeMoveFn)&D2Game::PLAYER::PlayerModes::PlrModesSetMoveTargetPosition,
+        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PlrModesSetTargetAndStartPath
     },
     {
-        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PLRMODES_ChangeAnimModeAndResetSkill,
+        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PlrModesChangeAnimModeAndResetSkill,
         /* .pfnStartMode = */ nullptr
     },
     {
-        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PLRMODES_SetIdleMode,
+        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PlrModesSetIdleMode,
         /* .pfnStartMode = */ nullptr
     },
     {
-        /* .pfnMoveToLocation = */ (PFN_PlayerModeMoveFn)&D2Game::PLAYER::PlayerModes::PLRMODES_SetMoveTargetPosition,
-        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PLRMODES_SetTargetAndStartPath
+        /* .pfnMoveToLocation = */ (PFN_PlayerModeMoveFn)&D2Game::PLAYER::PlayerModes::PlrModesSetMoveTargetPosition,
+        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PlrModesSetTargetAndStartPath
     },
     {
-        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtPosition,
-        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtEntity
+        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtPosition,
+        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity
     },
     {
-        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtPosition,
-        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtEntity
+        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtPosition,
+        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity
     },
     {
-        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartModeWithTarget,
+        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PlrModesStartModeWithTarget,
         /* .pfnStartMode = */ nullptr
     },
     {
-        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtPosition,
-        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtEntity
+        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtPosition,
+        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity
     },
     {
-        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtPosition,
-        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtEntity
+        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtPosition,
+        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity
     },
     {
-        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtPosition,
-        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtEntity
+        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtPosition,
+        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity
     },
     {
-        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtPosition,
-        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtEntity
+        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtPosition,
+        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity
     },
     {
-        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtPosition,
-        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtEntity
+        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtPosition,
+        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity
     },
     {
-        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtPosition,
-        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtEntity
+        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtPosition,
+        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity
     },
     {
-        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtPosition,
-        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtEntity
+        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtPosition,
+        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity
     },
     {
-        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PLRMODES_HandlePlayerDeath,
+        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PlrModesHandlePlayerDeath,
         /* .pfnStartMode = */ nullptr
     },
     {
-        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtPosition,
-        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PLRMODES_StartCastAtEntity
+        /* .pfnMoveToLocation = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtPosition,
+        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PlrModesStartCastAtEntity
     },
     {
-        /* .pfnMoveToLocation = */ (PFN_PlayerModeMoveFn)&D2Game::PLAYER::PlayerModes::PLRMODES_SetMoveTargetPosition,
-        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PLRMODES_SetTargetAndStartPath
+        /* .pfnMoveToLocation = */ (PFN_PlayerModeMoveFn)&D2Game::PLAYER::PlayerModes::PlrModesSetMoveTargetPosition,
+        /* .pfnStartMode = */ &D2Game::PLAYER::PlayerModes::PlrModesSetTargetAndStartPath
     }
 }; D2_GLOBAL_GUARD(gaPlayerModeMoveFuncs, "D2Game::PLAYER::PlayerModes::gaPlayerModeMoveFuncs");
 
@@ -251,20 +251,20 @@ namespace D2Game::GAME::Event::Dispatch::Player {
 
 D2TimerTypeMethodsExStrc pTimerMethods = {
     /* .fpFunctionExByType = */ {
-        (fpTimerFunctionEx)&D2Game::PLAYER::PlayerModes::PLRMODES_ProcessPlayerMode,
-        (fpTimerFunctionEx)&D2Game::PLAYER::PlayerModes::PLRMODES_OnModeComplete,
+        (fpTimerFunctionEx)&D2Game::PLAYER::PlayerModes::PlrModesProcessPlayerMode,
+        (fpTimerFunctionEx)&D2Game::PLAYER::PlayerModes::PlrModesOnModeComplete,
         nullptr,
-        (fpTimerFunctionEx)&D2Game::PLAYER::PlayerModes::PLRMODES_PeriodicStatRegen,
+        (fpTimerFunctionEx)&D2Game::PLAYER::PlayerModes::PlrModesPeriodicStatRegen,
         nullptr,
-        (fpTimerFunctionEx)&D2Game::SKILLS::SkillsServer::SKILLS_DispatchStateActiveFunc,
+        (fpTimerFunctionEx)&D2Game::SKILLS::SkillsServer::DispatchStateActiveFunc,
         (fpTimerFunctionEx)&D2Game::PLAYER::PlayerModes::HoverTextEvent,
         nullptr,
-        (fpTimerFunctionEx)&D2Game::SKILLS::SkillsServer::SKILLS_PeriodicSkillsCallback,
-        (fpTimerFunctionEx)&D2Game::SKILLS::SkillsServer::SKILLS_PeriodicStatsCallback,
+        (fpTimerFunctionEx)&D2Game::SKILLS::SkillsServer::PeriodicSkillsCallback,
+        (fpTimerFunctionEx)&D2Game::SKILLS::SkillsServer::PeriodicStatsCallback,
         nullptr,
-        (fpTimerFunctionEx)&D2Game::PLAYER::PlayerModes::PLRMODES_BroadcastAllyAndPartyInfo,
-        (fpTimerFunctionEx)&D2Game::PLAYER::PlayerModes::PLRMODES_RemoveExpiredStatLists,
-        (fpTimerFunctionEx)&D2Game::PLAYER::PlayerTrade::PLRTRADE_ProcessTradeStateTick,
+        (fpTimerFunctionEx)&D2Game::PLAYER::PlayerModes::PlrModesBroadcastAllyAndPartyInfo,
+        (fpTimerFunctionEx)&D2Game::PLAYER::PlayerModes::PlrModesRemoveExpiredStatLists,
+        (fpTimerFunctionEx)&D2Game::PLAYER::PlayerTrade::PlrTradeProcessTradeStateTick,
         nullptr
     }
 }; D2_GLOBAL_GUARD(pTimerMethods, "D2Game::GAME::Event::Dispatch::Player::pTimerMethods");
@@ -284,112 +284,112 @@ D2ShrinesTableEntryStrc OBJECTSHRINEFUNCTION[24] = {
         /* .nState = */ STATE_none
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_RefillFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesRefillFunc,
         /* .eStat = */ (eD2UnitStat)-1,
         /* .nState = */ STATE_none
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_HealthBoostFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesHealthBoostFunc,
         /* .eStat = */ (eD2UnitStat)-1,
         /* .nState = */ STATE_none
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_ManaBoostFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesManaBoostFunc,
         /* .eStat = */ (eD2UnitStat)-1,
         /* .nState = */ STATE_none
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_HealthExchangeFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesHealthExchangeFunc,
         /* .eStat = */ (eD2UnitStat)-1,
         /* .nState = */ STATE_none
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_ManaExchangeFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesManaExchangeFunc,
         /* .eStat = */ (eD2UnitStat)-1,
         /* .nState = */ STATE_none
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_StatBoostFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
         /* .eStat = */ UNITSTAT_skill_armor_percent,
         /* .nState = */ STATE_shrine_armor
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_CombatBoostFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesCombatBoostFunc,
         /* .eStat = */ (eD2UnitStat)-1,
         /* .nState = */ STATE_shrine_combat
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_StatBoostFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
         /* .eStat = */ UNITSTAT_fireresist,
         /* .nState = */ STATE_shrine_resist_fire
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_StatBoostFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
         /* .eStat = */ UNITSTAT_coldresist,
         /* .nState = */ STATE_shrine_resist_cold
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_StatBoostFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
         /* .eStat = */ UNITSTAT_lightresist,
         /* .nState = */ STATE_shrine_resist_lightning
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_StatBoostFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
         /* .eStat = */ UNITSTAT_poisonresist,
         /* .nState = */ STATE_shrine_resist_poison
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_SkillBoostFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesSkillBoostFunc,
         /* .eStat = */ UNITSTAT_maxstamina,
         /* .nState = */ STATE_shrine_skill
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_StatBoostFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
         /* .eStat = */ UNITSTAT_manarecoverybonus,
         /* .nState = */ STATE_shrine_mana_regen
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_StaminaBoostFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStaminaBoostFunc,
         /* .eStat = */ UNITSTAT_skill_staminapercent,
         /* .nState = */ STATE_shrine_stamina
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_StatBoostFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
         /* .eStat = */ UNITSTAT_item_addexperience,
         /* .nState = */ STATE_shrine_experience
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_ShrineOfEnirhsFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesShrineOfEnirhsFunc,
         /* .eStat = */ (eD2UnitStat)-1,
         /* .nState = */ STATE_none
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_PortalShrineFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesPortalShrineFunc,
         /* .eStat = */ (eD2UnitStat)-1,
         /* .nState = */ STATE_none
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_GemShrineFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesGemShrineFunc,
         /* .eStat = */ (eD2UnitStat)-1,
         /* .nState = */ STATE_none
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_StormShrineFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStormShrineFunc,
         /* .eStat = */ (eD2UnitStat)-1,
         /* .nState = */ STATE_none
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_WarpingShrineFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesWarpingShrineFunc,
         /* .eStat = */ (eD2UnitStat)-1,
         /* .nState = */ STATE_none
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_ExplodingShrineFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesExplodingShrineFunc,
         /* .eStat = */ (eD2UnitStat)-1,
         /* .nState = */ STATE_none
     },
     {
-        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::Shrines_PoisonShrineFunction,
+        /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesPoisonShrineFunc,
         /* .eStat = */ (eD2UnitStat)-1,
         /* .nState = */ STATE_none
     },
@@ -410,18 +410,18 @@ namespace D2Game::GAME::Event::Dispatch::Object {
 
 D2TimerTypeMethodsStrc pTimerMethods = {
     /* .fpFunctionByType = */ {
-        &D2Game::Objects::ObjectsMode::OBJMODE_UpdateTrapObject,
-        &D2Game::Objects::ObjectsMode::OBJMODE_OpenObject,
-        &D2Game::Objects::ObjectsMode::OBJMODE_UpdateFillProgress,
-        &D2Game::Objects::ObjectsMode::OBJMODE_UpdateProximityStateMachine,
-        &D2Game::Objects::ObjectsMode::OBJMODE_DispatchChestType,
-        &D2Game::Objects::ObjectsMode::OBJMODE_DeactivateShrine,
-        &D2Game::Objects::ObjectsMode::OBJMODE_UpdateHoverTextExpiry,
-        &D2Game::Objects::ObjectsMode::QUEST_DispatchObjectActivation,
-        &D2Game::Objects::ObjectsMode::OBJMODE_UpdateDayNightState,
+        &D2Game::Objects::ObjectsMode::ObjmodeUpdateTrapObject,
+        &D2Game::Objects::ObjectsMode::ObjmodeOpenObject,
+        &D2Game::Objects::ObjectsMode::ObjmodeUpdateFillProgress,
+        &D2Game::Objects::ObjectsMode::ObjmodeUpdateProximityStateMachine,
+        &D2Game::Objects::ObjectsMode::ObjmodeDispatchChestType,
+        &D2Game::Objects::ObjectsMode::ObjmodeDeactivateShrine,
+        &D2Game::Objects::ObjectsMode::ObjmodeUpdateHoverTextExpiry,
+        &D2Game::Objects::ObjectsMode::QuestDispatchObjectActivation,
+        &D2Game::Objects::ObjectsMode::ObjmodeUpdateDayNightState,
         &D2Game::Objects::ObjectsMode::KillUnit,
-        &D2Game::Objects::ObjectsMode::OBJMODE_RollChestLoot,
-        &D2Game::Objects::ObjectsMode::OBJMODE_CreateRedPortal,
+        &D2Game::Objects::ObjectsMode::ObjmodeRollChestLoot,
+        &D2Game::Objects::ObjectsMode::ObjmodeCreateRedPortal,
         nullptr,
         nullptr,
         nullptr
@@ -443,12 +443,12 @@ D2TimerTypeMethodsExStrc pTimerMethods = {
         (fpTimerFunctionEx)&D2Game::Monster::AI::ExecuteAiFunc,
         (fpTimerFunctionEx)&D2Game::Monster::MonsterMode::RegenAndPsnDecreaser,
         nullptr,
-        (fpTimerFunctionEx)&D2Game::SKILLS::SkillsServer::SKILLS_DispatchStateActiveFunc,
-        (fpTimerFunctionEx)&D2Game::GAME::Event::Dispatch::Monster::MONMODE_UpdateHoverTextExpiry,
+        (fpTimerFunctionEx)&D2Game::SKILLS::SkillsServer::DispatchStateActiveFunc,
+        (fpTimerFunctionEx)&D2Game::GAME::Event::Dispatch::Monster::MonmodeUpdateHoverTextExpiry,
         (fpTimerFunctionEx)&D2Game::Monsters::DispatchUModEvent,
-        (fpTimerFunctionEx)&D2Game::SKILLS::SkillsServer::SKILLS_PeriodicSkillsCallback,
-        (fpTimerFunctionEx)&D2Game::SKILLS::SkillsServer::SKILLS_PeriodicStatsCallback,
-        (fpTimerFunctionEx)&D2Game::GAME::Event::Dispatch::Monster::AI_ClearSwitchAiTargetParamsCallback,
+        (fpTimerFunctionEx)&D2Game::SKILLS::SkillsServer::PeriodicSkillsCallback,
+        (fpTimerFunctionEx)&D2Game::SKILLS::SkillsServer::PeriodicStatsCallback,
+        (fpTimerFunctionEx)&D2Game::GAME::Event::Dispatch::Monster::AiClearSwitchAiTargetParamsCallback,
         nullptr,
         (fpTimerFunctionEx)&D2Game::GAME::Event::Dispatch::Monster::RemoveStatListFromUnit,
         nullptr,

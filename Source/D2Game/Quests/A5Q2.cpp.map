@@ -136,8 +136,8 @@
         "UnsetQuestState",
         "UnsetQuestStepStates",
         "AddPlayerToList",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x5D_QuestState",
+        "UnitGetClient",
+        "SendQuestState",
         "SendNpcGossipPacket"
       ],
       "usedTypes": [
@@ -681,7 +681,7 @@
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -718,7 +718,7 @@
         "PlayCompletionSound",
         "GetPlayerData",
         "GetQuestState",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",

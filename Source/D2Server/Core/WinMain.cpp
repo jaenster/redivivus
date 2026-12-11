@@ -454,7 +454,7 @@ int __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, D2ServerLaun
             }
             GAME_InitGameDataTable(&ToMCP::g_gameDataParam1, &g_gameDataParam2);
             g_dServerStartTime = (uint32_t)time(nullptr);
-            TASK_InitializeClock();
+            TaskInitClock();
             if (g_bCharServerEnabled) {
                 CloseHandle(CreateThread(nullptr, 0, McpServiceThread, nullptr, 0, &dwThreadId));
             }

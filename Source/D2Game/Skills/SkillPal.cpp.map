@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Skills/SkillPal.cpp",
   "functions": [
     {
-      "name": "SKILLPAL_SrvStFn29_Sacrifice",
+      "name": "SrvStFuncSacrifice",
       "address": "005ce790",
       "lines": [
         {
@@ -14,16 +14,16 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "DAMAGE_CalculateAndApplyDamage",
-        "SKILLPAL_SrvStFn29_Sacrifice",
+        "DamageCalcAndApplyDamage",
+        "SrvStFuncSacrifice",
         "GetCurrentSkill",
         "GetTargetEx",
         "IsInMeleeRange",
         "memset",
         "CalcToHit",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "D2GetSkillCalc",
-        "DAMAGE_CalculatePhysicalDamage",
+        "DamageCalcPhysicalDamage",
         "SetDamageOnEvent"
       ],
       "usedTypes": [
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_064_Sacrifice",
+      "name": "SrvDoFuncSacrifice",
       "address": "005ce8e0",
       "lines": [
         {
@@ -67,16 +67,16 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "Skills_SrvDoFunc_064_Sacrifice",
+        "SrvDoFuncSacrifice",
         "GetTargetEx",
-        "DAMAGE_FindCombatEntry",
+        "DamageFindCombatEntry",
         "memset",
         "StatsGetCurrentStat",
         "D2GetSkillCalc",
         "D2ApplyPercent",
-        "DAMAGE_ApplyDamageToUnit",
-        "SERVER_GetHitCalculation",
-        "DAMAGE_ProcessCombatQueueEntry"
+        "DamageApplyDamageToUnit",
+        "GetHitCalculation",
+        "DamageProcessCombatQueueEntry"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -108,7 +108,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_150_Smite",
+      "name": "SrvDoFuncSmite",
       "address": "005ce9f0",
       "lines": [
         {
@@ -118,15 +118,15 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "Skills_SrvDoFunc_150_Smite",
+        "SrvDoFuncSmite",
         "GetTargetEx",
         "IsInMeleeRange",
         "memset",
         "RecalculateCombatStats",
         "D2GetSkillCalc",
-        "DAMAGE_CalculateHitCheck",
-        "DAMAGE_CalculateAndApplyDamage",
-        "DAMAGE_ProcessCombatQueueEntry",
+        "DamageCalcHitCheck",
+        "DamageCalcAndApplyDamage",
+        "DamageProcessCombatQueueEntry",
         "GetEquippedShield",
         "ItemsGetLine",
         "StatsGetState",
@@ -135,7 +135,7 @@
         "GetSkillLevel",
         "CalcMinDamage",
         "CalcMaxDamage",
-        "DAMAGE_CalculatePhysicalDamage",
+        "DamageCalcPhysicalDamage",
         "SetDamageOnEvent"
       ],
       "usedTypes": [
@@ -167,7 +167,7 @@
       ]
     },
     {
-      "name": "SKILLPAL_OnAuraExpire",
+      "name": "OnAuraExpire",
       "address": "005cec50",
       "lines": [
         {
@@ -177,11 +177,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "SKILLPAL_OnAuraExpire",
+        "OnAuraExpire",
         "SetState",
         "StatsGetState",
-        "SKILLS_ApplyAllPassiveStates",
-        "SKILLS_ClampHpManaStamina"
+        "ApplyAllPassiveStates",
+        "ClampHpManaStamina"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -205,7 +205,7 @@
       ]
     },
     {
-      "name": "SKILLPAL_ReducePoisonAndCurseDuration",
+      "name": "ReducePoisonAndCurseDuration",
       "address": "005cec90",
       "lines": [
         {
@@ -215,7 +215,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "SKILLPAL_ReducePoisonAndCurseDuration",
+        "ReducePoisonAndCurseDuration",
         "StatsGetState",
         "GetStatsByState",
         "GetFullListPtr",
@@ -249,7 +249,7 @@
       ]
     },
     {
-      "name": "SKILLPAL_ApplyAuraStateToTarget",
+      "name": "ApplyAuraStateToTarget",
       "address": "005cedc0",
       "lines": [
         {
@@ -260,14 +260,14 @@
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
         "SetStateWithExpiryTime",
-        "SKILLPAL_ApplyAuraStateToTarget",
-        "SKILLPAL_ReducePoisonAndCurseDuration",
-        "SKILLNEC_ClampResistPenalty",
+        "ApplyAuraStateToTarget",
+        "ReducePoisonAndCurseDuration",
+        "ClampResistPenalty",
         "ItemStatCostGetLine",
         "GetBaseStatValue",
         "D2StatesTogglegfx",
         "GetGamePointer",
-        "DAMAGE_GetMonsterColdEffect",
+        "DamageGetMonsterColdEffect",
         "D2AddStatToStatsListEx",
         "StatsGetCurrentStat",
         "SetUnitStat",
@@ -301,7 +301,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_065_Prayer",
+      "name": "SrvDoFuncPrayer",
       "address": "005cf010",
       "lines": [
         {
@@ -311,17 +311,17 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "Skills_SrvDoFunc_065_Prayer",
+        "SrvDoFuncPrayer",
         "CalcManaCost",
         "StatsGetCurrentStat",
         "memset",
-        "SKILLS_CalcPerDelayInterval",
+        "CalcPerDelayInterval",
         "D2GetSkillCalc",
-        "SKILLS_InvokeCallbackNoTarget",
+        "InvokeCallbackNoTarget",
         "D2AddStatToStatsListEx",
-        "SKILLS_ApplyAreaEffect",
+        "ApplyAreaEffect",
         "SetState",
-        "SKILLS_DeductManaCost"
+        "DeductManaCost"
       ],
       "usedTypes": [
         "D2SkillAuraArgStrc",
@@ -371,7 +371,7 @@
       ]
     },
     {
-      "name": "SKILLPAL_AuraCallback_OffensiveAura",
+      "name": "AuraCallbackOffensiveAura",
       "address": "005cf2a0",
       "lines": [
         {
@@ -381,11 +381,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "SKILLPAL_AuraCallback_OffensiveAura",
+        "AuraCallbackOffensiveAura",
         "memset",
-        "SKILLPAL_ApplyAuraStateToTarget",
-        "DAMAGE_ApplyDamageToUnit",
-        "SERVER_GetHitCalculation"
+        "ApplyAuraStateToTarget",
+        "DamageApplyDamageToUnit",
+        "GetHitCalculation"
       ],
       "usedTypes": [
         "D2DamageAuraArgUnion",
@@ -407,7 +407,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_066_Conviction",
+      "name": "SrvDoFuncConviction",
       "address": "005cf3a0",
       "lines": [
         {
@@ -417,20 +417,20 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "Skills_SrvDoFunc_066_Conviction",
+        "SrvDoFuncConviction",
         "CalcManaCost",
         "StatsGetCurrentStat",
-        "SKILLS_CalcPerDelayInterval",
+        "CalcPerDelayInterval",
         "memset",
         "GetType",
         "D2GetSkillCalc",
-        "SKILLS_InvokeCallbackNoTarget",
+        "InvokeCallbackNoTarget",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "SetDamageOnEvent",
-        "SKILLS_ApplyAreaEffect",
+        "ApplyAreaEffect",
         "SetState",
-        "SKILLS_DeductManaCost"
+        "DeductManaCost"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -466,7 +466,7 @@
       ]
     },
     {
-      "name": "SKILPAL_SrvStFn31_Charge",
+      "name": "SrvStFuncCharge",
       "address": "005cf6b0",
       "lines": [
         {
@@ -476,11 +476,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "SKILPAL_SrvStFn31_Charge",
+        "SrvStFuncCharge",
         "GetCurrentSkill",
         "GetTargetEx",
         "IsInMeleeRange",
-        "SKILLS_ForceAttackTarget",
+        "ForceAttackTarget",
         "FreeCombatAndChangeAnimMode",
         "SetCurrentSkill",
         "MonStatsGetBaseId",
@@ -564,7 +564,7 @@
       ]
     },
     {
-      "name": "SKILLPAL_GetAttackFrameIndex",
+      "name": "GetAttackFrameIndex",
       "address": "005cf8c0",
       "lines": [
         {
@@ -574,7 +574,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "SKILLPAL_GetAttackFrameIndex",
+        "GetAttackFrameIndex",
         "GetSequenceTxt",
         "GetCounter2"
       ],
@@ -592,7 +592,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_067_Charge",
+      "name": "SrvDoFuncCharge",
       "address": "005cf900",
       "lines": [
         {
@@ -602,11 +602,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "Skills_SrvDoFunc_067_Charge",
+        "SrvDoFuncCharge",
         "GetCurrentSkill",
         "GetSequenceTxt",
         "GetCounter2",
-        "SKILLPAL_GetAttackFrameIndex",
+        "GetAttackFrameIndex",
         "GetParam1",
         "GetParam2",
         "FindUnitFromTable",
@@ -614,22 +614,22 @@
         "SetFlags",
         "SetParam1",
         "SetParam2",
-        "UnitQueuePacket0xA5",
-        "UNITS_SetupAnimTimerEventsFromFrame",
-        "SKILLS_FindNextUnitInAreaByGUID",
-        "EVENT_RemoveUnitTimersByType",
+        "QueueEndSkillMove",
+        "InitAnimTimerEventsFromFrame",
+        "FindNextUnitInAreaByGUID",
+        "RemoveUnitTimersByType",
         "SetEvent",
         "IsInMeleeRange",
         "CheckForModeZeroDeath",
         "memset",
         "CalcToHit",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "D2GetSkillCalc",
         "SetDamageOnEvent",
         "CheckClassId",
         "RecalculateCombatStats",
-        "DAMAGE_CalculateAndApplyDamage",
-        "DAMAGE_ProcessCombatQueueEntry",
+        "DamageCalcAndApplyDamage",
+        "DamageProcessCombatQueueEntry",
         "SetOverlay",
         "MonStatsGetBaseId"
       ],
@@ -666,7 +666,7 @@
       ]
     },
     {
-      "name": "SKILLPAL_RollRandomDamage",
+      "name": "sRollRandomDamage",
       "address": "005cfd20",
       "lines": [
         {
@@ -676,8 +676,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "SKILLPAL_RollRandomDamage",
-        "PLAYER_GetActiveWeaponForSkill",
+        "sRollRandomDamage",
+        "GetActiveWeaponForSkill",
         "StatsGetCurrentStat",
         "GetWeaponHandedness"
       ],
@@ -697,7 +697,7 @@
       ]
     },
     {
-      "name": "SKILPAL_SrvStFn35_Vengeance",
+      "name": "SrvStFuncVengeance",
       "address": "005cfe10",
       "lines": [
         {
@@ -707,21 +707,21 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "SKILPAL_SrvStFn35_Vengeance",
+        "SrvStFuncVengeance",
         "GetCurrentSkill",
         "GetTargetEx",
         "memset",
         "CalcToHit",
-        "DAMAGE_CalculateHitCheck",
-        "DAMAGE_CalculatePhysicalDamage",
-        "SKILLPAL_RollRandomDamage",
+        "DamageCalcHitCheck",
+        "DamageCalcPhysicalDamage",
+        "sRollRandomDamage",
         "D2GetSkillCalc",
         "StatsGetCurrentStat",
         "D2ApplyPercent",
         "GetElementalLength",
         "GetParam1",
         "SetParam1",
-        "DAMAGE_CalculateAndApplyDamage"
+        "DamageCalcAndApplyDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -754,7 +754,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_073_BlessedHammer",
+      "name": "SrvDoFuncBlessedHammer",
       "address": "005d0040",
       "lines": [
         {
@@ -764,9 +764,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "Skills_SrvDoFunc_073_BlessedHammer",
-        "SKILLASS_GetChargeUpMissile",
-        "SKILLS_GetTargetOrCursorPos",
+        "SrvDoFuncBlessedHammer",
+        "GetChargeUpMissile",
+        "GetTargetOrCursorPos",
         "memset",
         "CreatingMissile",
         "SetPathType",
@@ -806,7 +806,7 @@
       ]
     },
     {
-      "name": "SKILPAL_SrvStFn36_HolyShield",
+      "name": "SrvStFuncHolyShield",
       "address": "005d0180",
       "lines": [
         {
@@ -816,7 +816,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "SKILPAL_SrvStFn36_HolyShield",
+        "SrvStFuncHolyShield",
         "GetEquippedShield"
       ],
       "usedTypes": [
@@ -846,7 +846,7 @@
       ]
     },
     {
-      "name": "SKILLPAL_OnConversionExpire",
+      "name": "OnConversionExpire",
       "address": "005d01a0",
       "lines": [
         {
@@ -856,11 +856,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "SKILLPAL_OnConversionExpire",
+        "OnConversionExpire",
         "SetState",
         "SetAlignment",
         "GetGamePointer",
-        "MONSTER_FreeUnitNodes",
+        "MonsterFreeUnitNodes",
         "GetStatsByState",
         "GetBaseStatValue",
         "GetMaxLifeFromUnit",
@@ -896,7 +896,7 @@
       ]
     },
     {
-      "name": "SKILLPAL_CanConvertTarget",
+      "name": "sCanConvertTarget",
       "address": "005d02b0",
       "lines": [
         {
@@ -906,10 +906,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "SKILLPAL_CanConvertTarget",
+        "sCanConvertTarget",
         "GetMercType",
         "StatsGetAlignment",
-        "SKILLS_CanSwitchAi",
+        "CanSwitchAi",
         "D2GetSkillCalc",
         "UnitGetModuloFromSeed"
       ],
@@ -945,7 +945,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_079_Conversion",
+      "name": "SrvDoFuncConversion",
       "address": "005d0350",
       "lines": [
         {
@@ -956,10 +956,10 @@
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
         "D2GetSkillCalc",
-        "Skills_SrvDoFunc_079_Conversion",
+        "SrvDoFuncConversion",
         "GetTargetEx",
-        "DAMAGE_FindCombatEntry",
-        "SKILLPAL_CanConvertTarget",
+        "DamageFindCombatEntry",
+        "sCanConvertTarget",
         "GetStatsByState",
         "AllocStatList",
         "SetState",
@@ -967,7 +967,7 @@
         "AttachStatListToUnit",
         "SetStatListTimeout",
         "SetEvent",
-        "SKILLS_FreeMonsterMinions",
+        "FreeMonsterMinions",
         "SetAlignment",
         "CreateUnitNode",
         "SetTargetUnitForDynamicUnit",
@@ -979,7 +979,7 @@
         "D2AddStatToStatsListEx",
         "D2ApplyPercent",
         "SetUnitStat",
-        "DAMAGE_ProcessCombatQueueEntry"
+        "DamageProcessCombatQueueEntry"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -1013,7 +1013,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_080_FistOfTheHeavens",
+      "name": "SrvDoFuncFistOfTheHeavens",
       "address": "005d0670",
       "lines": [
         {
@@ -1023,8 +1023,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "Skills_SrvDoFunc_080_FistOfTheHeavens",
-        "SKILLASS_GetChargeUpMissile",
+        "SrvDoFuncFistOfTheHeavens",
+        "GetChargeUpMissile",
         "GetTargetEx",
         "memset",
         "GetXPosFromDynamicPathUnit",
@@ -1064,7 +1064,7 @@
       ]
     },
     {
-      "name": "SKILLPAL_OnFreezeExpire",
+      "name": "OnFreezeExpire",
       "address": "005d0770",
       "lines": [
         {
@@ -1074,7 +1074,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "SKILLPAL_OnFreezeExpire",
+        "OnFreezeExpire",
         "CheckForModeZeroDeath",
         "StatesDoesStateStayOnDeath",
         "SetState",
@@ -1102,7 +1102,7 @@
       ]
     },
     {
-      "name": "SKILL_HitTargetApplyDamageAndShatter",
+      "name": "HitTargetApplyDamageAndShatter",
       "address": "005d07c0",
       "lines": [
         {
@@ -1112,11 +1112,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "SKILL_HitTargetApplyDamageAndShatter",
+        "HitTargetApplyDamageAndShatter",
         "memset",
-        "SKILLPAL_ApplyAuraStateToTarget",
-        "DAMAGE_ApplyDamageToUnit",
-        "SERVER_GetHitCalculation",
+        "ApplyAuraStateToTarget",
+        "DamageApplyDamageToUnit",
+        "GetHitCalculation",
         "SetState"
       ],
       "usedTypes": [
@@ -1142,7 +1142,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_081_HolyFreeze",
+      "name": "SrvDoFuncHolyFreeze",
       "address": "005d0920",
       "lines": [
         {
@@ -1152,20 +1152,20 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "Skills_SrvDoFunc_081_HolyFreeze",
+        "SrvDoFuncHolyFreeze",
         "CalcManaCost",
         "StatsGetCurrentStat",
-        "SKILLS_CalcPerDelayInterval",
+        "CalcPerDelayInterval",
         "memset",
         "GetType",
         "D2GetSkillCalc",
-        "SKILLS_InvokeCallbackNoTarget",
+        "InvokeCallbackNoTarget",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "SetDamageOnEvent",
-        "SKILLS_ApplyAreaEffect",
+        "ApplyAreaEffect",
         "SetState",
-        "SKILLS_DeductManaCost"
+        "DeductManaCost"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1201,7 +1201,7 @@
       ]
     },
     {
-      "name": "SKILLPAL_ApplyRedemptionEffect",
+      "name": "ApplyRedemptionEffect",
       "address": "005d0c40",
       "lines": [
         {
@@ -1211,7 +1211,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "SKILLPAL_ApplyRedemptionEffect",
+        "ApplyRedemptionEffect",
         "IsSelectableCorpse3",
         "D2GetSkillCalc",
         "UnitGetModuloFromSeed",
@@ -1258,7 +1258,7 @@
       ]
     },
     {
-      "name": "SKILLPAL_AuraCallback_Redemption",
+      "name": "AuraCallbackRedemption",
       "address": "005d0d70",
       "lines": [
         {
@@ -1268,8 +1268,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "Skills_SrvDoFunc_082_Redemption",
-        "SKILLPAL_AuraCallback_Redemption",
+        "SrvDoFuncRedemption",
+        "AuraCallbackRedemption",
         "IsSelectableCorpse3",
         "D2GetSkillCalc",
         "UnitGetModuloFromSeed",
@@ -1300,7 +1300,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_082_Redemption",
+      "name": "SrvDoFuncRedemption",
       "address": "005d0e90",
       "lines": [
         {
@@ -1310,19 +1310,19 @@
       ],
       "namespace": "D2Game::SKILLS::SkillPal",
       "calledFunctions": [
-        "Skills_SrvDoFunc_082_Redemption",
+        "SrvDoFuncRedemption",
         "CalcManaCost",
         "StatsGetCurrentStat",
-        "SKILLS_CalcPerDelayInterval",
+        "CalcPerDelayInterval",
         "memset",
         "GetType",
         "D2GetSkillCalc",
-        "SKILLS_InvokeCallbackNoTarget",
+        "InvokeCallbackNoTarget",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
-        "SKILLS_ApplyAreaEffect",
+        "ApplyAreaEffect",
         "SetState",
-        "SKILLS_DeductManaCost"
+        "DeductManaCost"
       ],
       "usedTypes": [
         "D2RoomStrc",

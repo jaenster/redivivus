@@ -14,7 +14,7 @@
 
 namespace D2Game::Quests::QUESTS::Quest39 {
 
-// A3Q1 "Lam Esen's Tome" — NPC-dialog handler slot 0xb. On each NPC dialog event, checks whether the spoken message index matches that NPC's gossip line (two lines for Asheara, Alkor, Ormus and Meshif2; one for Cain3 0x1ca and Natalya 0x1c5). On a match it reaches mark_spoken, which calls PLAYER_SetSpokenWithNPC to record that the player has spoken with that NPC. Drives the "spoken with Act 3 NPCs" progress tracking for Q39.
+// A3Q1 "Lam Esen's Tome" — NPC-dialog handler slot 0xb. On each NPC dialog event, checks whether the spoken message index matches that NPC's gossip line (two lines for Asheara, Alkor, Ormus and Meshif2; one for Cain3 0x1ca and Natalya 0x1c5). On a match it reaches mark_spoken, which calls SetSpokenWithNPC to record that the player has spoken with that NPC. Drives the "spoken with Act 3 NPCs" progress tracking for Q39.
 // 1.14d mac: 0022bbbf
 void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     eD2MonsterClassId nMonStatsId = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
@@ -22,38 +22,38 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     switch (nMonStatsId) {
       case MonsterUnitAlkor:
         if (nMessageIndex == 0x1f6 || nMessageIndex == 0x1f5) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
       case MonsterUnitMeshif2:
         if (nMessageIndex == 0x1df || nMessageIndex == 0x1de) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
       case MonsterUnitAsheara:
         if (nMessageIndex == 0x1eb || nMessageIndex == 0x1ea) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
       case MonsterUnitOrmus:
         if (nMessageIndex == 0x203 || nMessageIndex == 0x202) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
       case MonsterUnitNatalya:
         if (nMessageIndex == 0x1c5) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
       case MonsterUnitDeckardCain3:
         if (nMessageIndex == 0x1ca) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
     }
 }
 
-// A3Q1 "Lam Esen's Tome" — NPC-interact handler slot 0x0 (first-talk trigger). On player interaction with an Act 3 NPC (Asheara, Alkor, Ormus, Meshif2, Cain, Natalya), checks PLAYER_CheckIfSpokenWithNPC; if not yet spoken, calls AddGossipMessageOnMonster to queue a gossip message, using message variant 1 if the player class matches a class-specific Amazon index for that NPC, else variant 0. Records the first-talk gossip delivery for Q39 NPC introductions.
+// A3Q1 "Lam Esen's Tome" — NPC-interact handler slot 0x0 (first-talk trigger). On player interaction with an Act 3 NPC (Asheara, Alkor, Ormus, Meshif2, Cain, Natalya), checks CheckIfSpokenWithNPC; if not yet spoken, calls AddGossipMessageOnMonster to queue a gossip message, using message variant 1 if the player class matches a class-specific Amazon index for that NPC, else variant 0. Records the first-talk gossip delivery for Q39 NPC introductions.
 // 1.14d mac: 0022bd0d
 void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     eD2MonsterClassId nMonStatsId;
@@ -93,7 +93,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       break;
     }
 
-    BOOL bSpokenBefore = PLAYER::PlayerIntro::PLAYER_CheckIfSpokenWithNPC(pUnit, pQuestArgs->pGame, nMonStatsId);
+    BOOL bSpokenBefore = PLAYER::PlayerIntro::CheckIfSpokenWithNPC(pUnit, pQuestArgs->pGame, nMonStatsId);
     if (bSpokenBefore) {
       return;
     }
@@ -115,7 +115,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     if (nTargetClassId == 0xf5) {
       BOOL BVar1;
-      BVar1 = PLAYER::PlayerIntro::PLAYER_CheckIfSpokenWithNPC(pUnit, pQuestData->pGame, 0xf5);
+      BVar1 = PLAYER::PlayerIntro::CheckIfSpokenWithNPC(pUnit, pQuestData->pGame, 0xf5);
       if (!BVar1) {
         return true;
       }

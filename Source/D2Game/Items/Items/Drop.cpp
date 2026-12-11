@@ -55,7 +55,7 @@ static D2UniqueCandidatePoolStrc gUniqueCandidatePool = {}; D2_STATIC_GUARD(gUni
 
 namespace D2Game::ITEMS::Items::Drop {
 
-int Unreferenced_00555cc0() {
+int GetItemsTxtCount() {
     D2ItemsTableStrc* pDVar1 = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     if (!pDVar1) {
       return 0;
@@ -64,7 +64,7 @@ int Unreferenced_00555cc0() {
     return pDVar1->nSize;
 }
 
-void __fastcall ITEMDROP_AddToDropList(int * pnDropCount, uint32_t * pDropListArr, uint32_t dwItemTxtEntry, uint32_t dwWeightOffset) {
+void __fastcall AddToDropList(int * pnDropCount, uint32_t * pDropListArr, uint32_t dwItemTxtEntry, uint32_t dwWeightOffset) {
     int nDropCount = *pnDropCount;
     if (nDropCount >= 0x3ff) {
       return;
@@ -75,7 +75,7 @@ void __fastcall ITEMDROP_AddToDropList(int * pnDropCount, uint32_t * pDropListAr
     (*pnDropCount)++;
 }
 
-static int32_t __stdcall ITEMDROP_GetDropListEntry(int32_t pDropListBase, int32_t nEntryIdx, int32_t nMaxEntries) {
+static int32_t __stdcall sGetDropListEntry(int32_t pDropListBase, int32_t nEntryIdx, int32_t nMaxEntries) {
     if (nEntryIdx > nMaxEntries) {
       return 0;
     }
@@ -84,7 +84,7 @@ static int32_t __stdcall ITEMDROP_GetDropListEntry(int32_t pDropListBase, int32_
 }
 
 // 1.14d mac: 001c17d4
-void __fastcall ITEM_InitializeDroppedItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t dwUnitGUID, D2RoomStrc * dwUnused) {
+void __fastcall InitDroppedItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t dwUnitGUID, D2RoomStrc * dwUnused) {
     uint32_t nItemClassId;
     if (pUnit) {
       pUnit->nUnitGUID = dwUnitGUID;
@@ -104,7 +104,7 @@ void __fastcall ITEM_InitializeDroppedItem(D2UnitStrc * pUnit, ::SGAMEDATA * pGa
       Quests::QUESTS::AttachToUnitByQuestId(pGame, pUnit, pItemsTxt->bQuest - QUESTINT_DenOfEvil);
     }
 
-    GAME::Event::EVENT_ClearTimerList(pGame, pUnit);
+    GAME::Event::ClearTimerList(pGame, pUnit);
 }
 
 // 1.14d mac: 001c18b7
@@ -127,7 +127,7 @@ D2_INLINE D2RoomStrc * __fastcall FindBestSpotToSpawnItem(D2RoomStrc * pRoom, PO
 // Returns 1 when ItemsTxt row pItemsTxt may drop in level eLevel: spawnable, not a quest item, nLevel <= eLevel, wType == nItemTypeFilter (-1 = any) and, unless bSkipRarityRoll, a RandomRandomNumberSelector(pSeed, nRarity - act) roll of 0.
 // Called by ITEMDROP_RollNormal/Exceptional/EliteItemClass; 1.14d asm 00555e00.
 // 1.14d mac: 001c1aed
-static BOOL __stdcall ITEMDROP_IsItemClassEligible(D2SeedStrc * pSeed, int32_t bSkipRarityRoll, int32_t nItemLevel, D2ItemsTxt * pItemsTxt, int32_t nItemTypeFilter) {
+static BOOL __stdcall sIsItemClassEligible(D2SeedStrc * pSeed, int32_t bSkipRarityRoll, int32_t nItemLevel, D2ItemsTxt * pItemsTxt, int32_t nItemTypeFilter) {
     uint32_t nActDelta;
     if (nItemLevel <= 0) {
       nItemLevel = LEVEL_RogueEncampment;
@@ -155,7 +155,7 @@ static BOOL __stdcall ITEMDROP_IsItemClassEligible(D2SeedStrc * pSeed, int32_t b
 
 // Selects a random exceptional-tier item class index for a drop roll. Iterates the exceptional slice of the Items txt table (between the exceptional and elite size offsets), filters candidates via MONSTER_ShouldSpawnSuperUnique against level/TC constraints, respects the expansion flag, then picks one uniformly at random using the D2SeedStrc PRNG (power-of-two fast path or modulo). Returns the Items txt index of the chosen class, or -1 if none qualify.
 // 1.14d mac: 001c19be
-int32_t __fastcall ITEMDROP_RollArmorItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemLevel, int32_t nItemTypeFilter, int32_t bSkipRarityRoll) {
+int32_t __fastcall RollArmorItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemLevel, int32_t nItemTypeFilter, int32_t bSkipRarityRoll) {
     D2ItemClassCandidateStrc aCandidates[1024];
     D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     D2ItemsTxt* pItemTxt = pItemsTable->pArmor;
@@ -167,7 +167,7 @@ int32_t __fastcall ITEMDROP_RollArmorItemClass(::SGAMEDATA * pGame, D2SeedStrc *
     }
 
     for (int i = 0; i < nItemCount; i++) {
-      if (ITEMDROP_IsItemClassEligible(pSeed, bSkipRarityRoll, nItemLevel, &pItemTxt[i], nItemTypeFilter) && (pGame->bExpansion || (uint16_t)pItemTxt[i].wVersion < 100) && nCandidates < 0x3ff) {
+      if (sIsItemClassEligible(pSeed, bSkipRarityRoll, nItemLevel, &pItemTxt[i], nItemTypeFilter) && (pGame->bExpansion || (uint16_t)pItemTxt[i].wVersion < 100) && nCandidates < 0x3ff) {
         aCandidates[nCandidates].pItemsTxt = &pItemTxt[i];
         aCandidates[nCandidates].nItemsTxtIdx = i + nStartIdx;
         nCandidates++;
@@ -194,7 +194,7 @@ int32_t __fastcall ITEMDROP_RollArmorItemClass(::SGAMEDATA * pGame, D2SeedStrc *
 
 // Selects a random normal-tier item class index for a drop roll. Iterates the normal slice of the Items txt table (between the normal-start and exceptional-start size offsets), filters candidates via MONSTER_ShouldSpawnSuperUnique against level/TC constraints, respects the expansion flag, then picks one uniformly at random using the D2SeedStrc PRNG (power-of-two fast path or modulo). Returns the Items txt index of the chosen class, or -1 if none qualify. Structurally identical to ITEMDROP_RollExceptionalItemClass but over the normal tier.
 // 1.14d mac: 001c1b8e
-int32_t __fastcall ITEMDROP_RollWeaponItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemLevel, int32_t nItemTypeFilter, int32_t bSkipRarityRoll) {
+int32_t __fastcall RollWeaponItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemLevel, int32_t nItemTypeFilter, int32_t bSkipRarityRoll) {
     D2ItemClassCandidateStrc aCandidates[1024];
     D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     D2ItemsTxt* pItemTxt = pItemsTable->pWeapons;
@@ -206,7 +206,7 @@ int32_t __fastcall ITEMDROP_RollWeaponItemClass(::SGAMEDATA * pGame, D2SeedStrc 
     }
 
     for (int i = 0; i < nItemCount; i++) {
-      if (ITEMDROP_IsItemClassEligible(pSeed, bSkipRarityRoll, nItemLevel, &pItemTxt[i], nItemTypeFilter) && (pGame->bExpansion || (uint16_t)pItemTxt[i].wVersion < 100) && nCandidates < 0x3ff) {
+      if (sIsItemClassEligible(pSeed, bSkipRarityRoll, nItemLevel, &pItemTxt[i], nItemTypeFilter) && (pGame->bExpansion || (uint16_t)pItemTxt[i].wVersion < 100) && nCandidates < 0x3ff) {
         aCandidates[nCandidates].pItemsTxt = &pItemTxt[i];
         aCandidates[nCandidates].nItemsTxtIdx = i + nStartIdx;
         nCandidates++;
@@ -233,7 +233,7 @@ int32_t __fastcall ITEMDROP_RollWeaponItemClass(::SGAMEDATA * pGame, D2SeedStrc 
 
 // Rolls a random elite item class index for a drop. Iterates all elite-tier ItemsTxt entries (from the elite start offset), filtering candidates via MONSTER_ShouldSpawnSuperUnique using the monster level, area level, and TC filter; also excludes non-expansion items when not in expansion. Picks a random candidate from the eligible list using the RNG seed and returns its ItemsTxt index, or -1 if none qualify.
 // 1.14d mac: 001c1cbd
-int32_t __fastcall ITEMDROP_RollMiscItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemLevel, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, int32_t bIsMonsterDrop) {
+int32_t __fastcall RollMiscItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemLevel, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, int32_t bIsMonsterDrop) {
     D2ItemClassCandidateStrc aiCandidateArr[1024];
     D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     D2ItemsTxt* pItemTxt = pItemsTable->pMisc;
@@ -245,7 +245,7 @@ int32_t __fastcall ITEMDROP_RollMiscItemClass(::SGAMEDATA * pGame, D2SeedStrc * 
     }
 
     for (int nLoopIdx = 0; nLoopIdx < nItemCount; nLoopIdx++) {
-      if ((bIsMonsterDrop || pItemTxt->wType != 0x28) && ITEMDROP_IsItemClassEligible(pSeed, bSkipRarityRoll, nItemLevel, pItemTxt, nItemTypeFilter) && (pGame->bExpansion || (uint16_t)pItemTxt->wVersion < 100) && nCandidateCount < 0x3ff) {
+      if ((bIsMonsterDrop || pItemTxt->wType != 0x28) && sIsItemClassEligible(pSeed, bSkipRarityRoll, nItemLevel, pItemTxt, nItemTypeFilter) && (pGame->bExpansion || (uint16_t)pItemTxt->wVersion < 100) && nCandidateCount < 0x3ff) {
         aiCandidateArr[nCandidateCount].pItemsTxt = pItemTxt;
         aiCandidateArr[nCandidateCount].nItemsTxtIdx = nLoopIdx + nFirstIndex;
         nCandidateCount++;
@@ -266,9 +266,9 @@ int32_t __fastcall ITEMDROP_RollMiscItemClass(::SGAMEDATA * pGame, D2SeedStrc * 
 
 // Rolls the broad item quality tier (gold, exceptional, normal, or elite) for a monster drop at a given area level. Uses a 0-100 RNG roll with level-scaled thresholds: low levels skew toward gold; mid levels can yield normal/exceptional; high levels (≥0x42) halt. Delegates to ITEMDROP_RollExceptionalItemClass, RollNormalItemClass, or RollEliteItemClass based on the roll. One-time initializes the gold item class ID.
 // 1.14d mac: 001c4965
-static int32_t __stdcall ITEMDROP_RollItemClassByLevel(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, int32_t bIsMonsterDrop, uint32_t nItemLevel) {
+static int32_t __stdcall sRollItemClassByLevel(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, int32_t bIsMonsterDrop, uint32_t nItemLevel) {
     // Static local variables (originally global data)
-    static uint32_t gnItemClassIdGold; D2_STATIC_GUARD_BSS(gnItemClassIdGold, "D2Game::ITEMS::Items::Drop::ITEMDROP_RollItemClassByLevel::gnItemClassIdGold");
+    static uint32_t gnItemClassIdGold; D2_STATIC_GUARD_BSS(gnItemClassIdGold, "D2Game::ITEMS::Items::Drop::sRollItemClassByLevel::gnItemClassIdGold");
 
     if (!(gUniqueCandidatePool.nGoldCodeInitFlag & 1)) {
       gUniqueCandidatePool.nGoldCodeInitFlag |= 1;
@@ -304,20 +304,20 @@ static int32_t __stdcall ITEMDROP_RollItemClassByLevel(::SGAMEDATA * pGame, D2Se
       return gnItemClassIdGold;
     }
     if (nRoll < nArmorChance) {
-      return ITEMDROP_RollArmorItemClass(pGame, pSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll);
+      return RollArmorItemClass(pGame, pSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll);
     }
     if (nRoll < nWeaponChance) {
-      return ITEMDROP_RollWeaponItemClass(pGame, pSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll);
+      return RollWeaponItemClass(pGame, pSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll);
     }
     if (nRoll < 100) {
-      return ITEMDROP_RollMiscItemClass(pGame, pSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll, bIsMonsterDrop);
+      return RollMiscItemClass(pGame, pSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll, bIsMonsterDrop);
     }
 
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ba);
     exit(-1);
 }
 
-static void ITEM_RollBaseArmorClass(D2UnitStrc * pUnit) {
+static void sRollBaseArmorClass(D2UnitStrc * pUnit) {
     uint32_t nClassId;
     uint32_t nMaxAc;
     if (!pUnit) {
@@ -345,7 +345,7 @@ static void ITEM_RollBaseArmorClass(D2UnitStrc * pUnit) {
     }
 }
 
-static void ITEM_SetBaseDamageStats(D2UnitStrc * pUnit) {
+static void sSetBaseDamageStats(D2UnitStrc * pUnit) {
     uint32_t nItemClassId;
     if (!pUnit) {
       nItemClassId = -1;
@@ -379,7 +379,7 @@ static void ITEM_SetBaseDamageStats(D2UnitStrc * pUnit) {
 }
 
 // codegen-chosen: the game comes first, which decides this static's register order
-static inline uint32_t ITEM_CheckUniqueBitmask(::SGAMEDATA * pGame, uint32_t nUniqueFileIndex) {
+static inline uint32_t sCheckUniqueBitmask(::SGAMEDATA * pGame, uint32_t nUniqueFileIndex) {
     if (!pGame) {
       return 0;
     }
@@ -391,7 +391,7 @@ static inline uint32_t ITEM_CheckUniqueBitmask(::SGAMEDATA * pGame, uint32_t nUn
 }
 
 // 1.14d mac: 001c1e01
-uint32_t __fastcall ITEM_IsUniqueAlreadyDropped(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+uint32_t __fastcall IsUniqueAlreadyDropped(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     int nItemQuality = D2Common::ITEMS::Items::GetItemQuality(pUnit);
     if (nItemQuality != 7) {
       return 0;
@@ -401,7 +401,7 @@ uint32_t __fastcall ITEM_IsUniqueAlreadyDropped(::SGAMEDATA * pGame, D2UnitStrc 
     return !pGame ? 0 : nFileIndex <= 0x1000 ? pGame->fUniqueSpawn[(int)nFileIndex >> 5] & Fog::BitBuffer::gadwBitMasks[nFileIndex & 0x1f] : 1;
 }
 
-static BOOL __stdcall ITEM_MarkUniqueAsDropped(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static BOOL __stdcall sMarkUniqueAsDropped(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     uint32_t nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nClassId);
     if (!pItemsTxt) {
@@ -415,7 +415,7 @@ static BOOL __stdcall ITEM_MarkUniqueAsDropped(::SGAMEDATA * pGame, D2UnitStrc *
         return 1;
       }
       if (pItemsTxt->bQuest == '\0') {
-        nClassId = ITEM_IsUniqueAlreadyDropped(pGame, pUnit);
+        nClassId = IsUniqueAlreadyDropped(pGame, pUnit);
         if (nClassId) {
           return 0;
         }
@@ -432,7 +432,7 @@ static BOOL __stdcall ITEM_MarkUniqueAsDropped(::SGAMEDATA * pGame, D2UnitStrc *
 }
 
 // 1.14d mac: 001c33fa
-static BOOL __stdcall ITEM_RollMagicPrefixSuffix(D2ItemGenContextStrc * pItemGenCtx, D2UnitStrc * * ppUnit) {
+static BOOL __stdcall sRollMagicPrefixSuffix(D2ItemGenContextStrc * pItemGenCtx, D2UnitStrc * * ppUnit) {
     int nForcePrefix = pItemGenCtx->nForcePrefix[0];
     BOOL bPrefixForced = FALSE;
     int16_t wMagicPrefix = 0;
@@ -445,7 +445,7 @@ static BOOL __stdcall ITEM_RollMagicPrefixSuffix(D2ItemGenContextStrc * pItemGen
         bPrefixForced = TRUE;
       }
 
-      wMagicPrefix = SKILLS::Items::ITEMMOD_RollMagicAffixVersioned(*ppUnit, 1, bPrefixForced, 1, 1, nForcePrefix);
+      wMagicPrefix = SKILLS::Items::RollMagicAffixVersioned(*ppUnit, 1, bPrefixForced, 1, 1, nForcePrefix);
       D2Common::ITEMS::Items::SetMagixPrefix(*ppUnit, wMagicPrefix, 0);
       if (!wMagicPrefix) {
         bExclude = TRUE;
@@ -457,7 +457,7 @@ static BOOL __stdcall ITEM_RollMagicPrefixSuffix(D2ItemGenContextStrc * pItemGen
         bExclude = TRUE;
       }
 
-      wMagicSuffix = SKILLS::Items::ITEMMOD_RollMagicAffixVersioned(*ppUnit, 1, bExclude, 1, 0, pItemGenCtx->nForceSuffix[0]);
+      wMagicSuffix = SKILLS::Items::RollMagicAffixVersioned(*ppUnit, 1, bExclude, 1, 0, pItemGenCtx->nForceSuffix[0]);
       D2Common::ITEMS::Items::SetMagicSuffix(*ppUnit, wMagicSuffix, 0);
     }
 
@@ -470,8 +470,8 @@ static BOOL __stdcall ITEM_RollMagicPrefixSuffix(D2ItemGenContextStrc * pItemGen
     return 1;
 }
 
-// Drop-time roller that promotes an item to a Unique. Looks up the item's itemstxt line; if durability-bearing and version 0, scales current/max durability x5 (capped 255). For modern items, scans uniqueitems.txt building a weighted candidate list (matching item code, enabled flag, qlvl<=ilvl, ladder/version gating), then picks one via seeded RollBetweenMinAndMax over the rarity-weight total (or a forced index from pItemGenCtx+0x40). Records the unique into the player's found-uniques bitmask (ITEM_MarkUniqueAsDropped) unless quest/already-found, sets the item's nFileIndex, clears IDENTIFIED, and applies unique mods via ApplyRuneAndGemStats. Returns 1 if the item became unique, 0 otherwise.
-BOOL __stdcall ITEM_RollUniqueItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
+// Drop-time roller that promotes an item to a Unique. Looks up the item's itemstxt line; if durability-bearing and version 0, scales current/max durability x5 (capped 255). For modern items, scans uniqueitems.txt building a weighted candidate list (matching item code, enabled flag, qlvl<=ilvl, ladder/version gating), then picks one via seeded RollBetweenMinAndMax over the rarity-weight total (or a forced index from pItemGenCtx+0x40). Records the unique into the player's found-uniques bitmask (sMarkUniqueAsDropped) unless quest/already-found, sets the item's nFileIndex, clears IDENTIFIED, and applies unique mods via ApplyRuneAndGemStats. Returns 1 if the item became unique, 0 otherwise.
+BOOL __stdcall RollUniqueItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     // codegen-chosen: the host game type is read through a pointer taken up front, which keeps pGame reloaded in the scans
     const eD2HostGameType* const pnGameType = &pGame->nGameType;
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pUnit ? -1 : UnitGetClass(pUnit));
@@ -512,7 +512,7 @@ BOOL __stdcall ITEM_RollUniqueItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2It
           if (pRecord->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[0]) {
             if (*pnGameType != SGAMETYPE_BNET_HOST || pGame->eGameType != GAMETYPE_SINGLEPLAYER || !(pRecord->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[3])) {
               if (pItemsTxt->dwCode == pRecord->dwItemCode) {
-                if (!ITEM_CheckUniqueBitmask(pGame, nUniqueIdx) || pItemsTxt->bQuest) {
+                if (!sCheckUniqueBitmask(pGame, nUniqueIdx) || pItemsTxt->bQuest) {
                   D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, nUniqueIdx);
                   D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0);
                   D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(3, nullptr, pUnit, nullptr, 0, 0);
@@ -575,14 +575,14 @@ BOOL __stdcall ITEM_RollUniqueItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2It
       nUniqueId = nSelected;
     }
 
-    if (pItemsTxt->bQuest || !ITEM_CheckUniqueBitmask(pGame, nUniqueId)) {
+    if (pItemsTxt->bQuest || !sCheckUniqueBitmask(pGame, nUniqueId)) {
       D2UniqueItemsTxt* pChosenTxt = D2Common::DATATBLS::ItemTbls::InvGetUniqueItemsTxtLine(nUniqueId);
       if (!pChosenTxt || pItemsTxt->dwCode != pChosenTxt->dwItemCode) {
         return 0;
       }
 
       D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, nUniqueId);
-      if (ITEM_MarkUniqueAsDropped(pGame, pUnit)) {
+      if (sMarkUniqueAsDropped(pGame, pUnit)) {
         D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0);
         D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(3, nullptr, pUnit, nullptr, 0, 0);
         return 1;
@@ -593,18 +593,18 @@ BOOL __stdcall ITEM_RollUniqueItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2It
     return 0;
 }
 
-// Rolls and assigns magic prefix and/or suffix for an item during generation. Respects forced prefix/suffix overrides from pItemGenCtx (nForcePrefix/nForceSuffix). If both overrides are absent, rolls randomly via ITEMMOD_RollMagicAffixVersioned. Halts if neither prefix nor suffix could be assigned. Clears ITEMFLAG_IDENTIFIED on success.
+// Rolls and assigns magic prefix and/or suffix for an item during generation. Respects forced prefix/suffix overrides from pItemGenCtx (nForcePrefix/nForceSuffix). If both overrides are absent, rolls randomly via RollMagicAffixVersioned. Halts if neither prefix nor suffix could be assigned. Clears ITEMFLAG_IDENTIFIED on success.
 // 1.14d mac: 001c7b01
-static int __stdcall ITEM_RollForcedMagicAffix(D2ItemGenContextStrc * pItemGenCtx, D2UnitStrc * pUnit) {
+static int __stdcall sRollForcedMagicAffix(D2ItemGenContextStrc * pItemGenCtx, D2UnitStrc * pUnit) {
     int16_t wForcedPrefixOrRandomSuffix = 0;
     int16_t wRandomPrefixOrForcedSuffix = 0;
     int pExcludeFlag = 0;
     if (pItemGenCtx->nForcePrefix[0] > 0) {
-      wForcedPrefixOrRandomSuffix = SKILLS::Items::ITEMMOD_RollMagicAffixVersioned(pUnit, 1, 1, 1, 1, pItemGenCtx->nForcePrefix[0]);
+      wForcedPrefixOrRandomSuffix = SKILLS::Items::RollMagicAffixVersioned(pUnit, 1, 1, 1, 1, pItemGenCtx->nForcePrefix[0]);
       D2Common::ITEMS::Items::SetMagixPrefix(pUnit, wForcedPrefixOrRandomSuffix, 0);
     } else {
       if (pItemGenCtx->nForceSuffix[0] <= 0) {
-        wRandomPrefixOrForcedSuffix = SKILLS::Items::ITEMMOD_RollMagicAffixVersioned(pUnit, 1, 0, 1, 1, pItemGenCtx->nForceSuffix[0]);
+        wRandomPrefixOrForcedSuffix = SKILLS::Items::RollMagicAffixVersioned(pUnit, 1, 0, 1, 1, pItemGenCtx->nForceSuffix[0]);
         D2Common::ITEMS::Items::SetMagixPrefix(pUnit, wRandomPrefixOrForcedSuffix, 0);
         if (!wRandomPrefixOrForcedSuffix) {
           pExcludeFlag = 1;
@@ -612,10 +612,10 @@ static int __stdcall ITEM_RollForcedMagicAffix(D2ItemGenContextStrc * pItemGenCt
       }
     }
     if (pItemGenCtx->nForceSuffix[0] > 0) {
-      wRandomPrefixOrForcedSuffix = SKILLS::Items::ITEMMOD_RollMagicAffixVersioned(pUnit, 1, 1, 1, 0, pItemGenCtx->nForceSuffix[0]);
+      wRandomPrefixOrForcedSuffix = SKILLS::Items::RollMagicAffixVersioned(pUnit, 1, 1, 1, 0, pItemGenCtx->nForceSuffix[0]);
       D2Common::ITEMS::Items::SetMagicSuffix(pUnit, wRandomPrefixOrForcedSuffix, 0);
     } else if (pItemGenCtx->nForcePrefix[0] <= 0) {
-      wForcedPrefixOrRandomSuffix = SKILLS::Items::ITEMMOD_RollMagicAffixVersioned(pUnit, 1, pExcludeFlag, 1, 0, pItemGenCtx->nForcePrefix[0]);
+      wForcedPrefixOrRandomSuffix = SKILLS::Items::RollMagicAffixVersioned(pUnit, 1, pExcludeFlag, 1, 0, pItemGenCtx->nForcePrefix[0]);
       D2Common::ITEMS::Items::SetMagicSuffix(pUnit, wForcedPrefixOrRandomSuffix, 0);
     }
     if (!wForcedPrefixOrRandomSuffix && !wRandomPrefixOrForcedSuffix) {
@@ -633,10 +633,10 @@ static int __stdcall ITEM_RollForcedMagicAffix(D2ItemGenContextStrc * pItemGenCt
 // normal 3, nightmare 4, hell 6. Items with version < 100 that are armor get no sockets. Rolls
 // UnitGetModuloFromSeed(seed,100); the roll is forced to 0 when gen-context flag 0x10 is set and
 // any item with flag 0x8 is skipped. Unless the context forces sockets (0x800), the roll must be
-// below 0x21. On success sets ITEMFLAG_SOCKETED and calls the D2Common ITEM_RollSocketCount with
+// below 0x21. On success sets ITEMFLAG_SOCKETED and calls the D2Common RollSocketCount with
 // modseed % max + 1 (versioned items) or the max capped at 3, 2 for helms (version 0). No return value.
-// 1.14d mac: 001c3512 D2Game::ITEMS::Items::Drop::ITEM_RollSocketCount
-static void __stdcall ITEM_RollSocketCount(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
+// 1.14d mac: 001c3512 D2Game::ITEMS::Items::Drop::RollSocketCount
+static void __stdcall RollSocketCount(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     if (D2Common::ITEMS::Items::GetItemQuality(pUnit) < 2) {
       return;
     }
@@ -701,11 +701,11 @@ static void __stdcall ITEM_RollSocketCount(::SGAMEDATA * pGame, D2UnitStrc * pUn
       nSockets = nMaxSockCount;
     }
 
-    D2Common::ITEMS::Items::ITEM_RollSocketCount(pUnit, nSockets);
+    D2Common::ITEMS::Items::RollSocketCount(pUnit, nSockets);
 }
 
 // Conditionally makes an item ethereal during drop generation. Eligible items are weapons or armor with durability, not unique or set quality, not quest items, and not flagged to suppress ethereal (pItemGenContext bit 1). Triggers on a 5% RNG roll or if the drop context forces ethereal (bit 2 or flag 0x400000). Applies ApplyEtherealBonus and halves max durability (setting current durability to the new max).
-static void ITEM_ApplyEthereal(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
+static void sApplyEthereal(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     if (pItemGenContext->nFlags & 2) {
       return;
     }
@@ -743,7 +743,7 @@ static void ITEM_ApplyEthereal(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemG
 }
 
 // Applies item-type-specific post-generation properties to a newly dropped item. Switch on wType: PlayerBodyPart/BodyPart sets file index from ctx; Charm rolls forced magic affix; Book/Scroll sets magic suffix from scroll-book index. Falls through to StaffMod roll and socket count roll for all other types.
-static void __stdcall ITEM_ApplySpecialTypeProperties(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2ItemGenContextStrc * pItemGenContext) {
+static void __stdcall sApplySpecialTypeProperties(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2ItemGenContextStrc * pItemGenContext) {
     uint32_t dwFileIndex_00;
     uint32_t dwFileIndex;
     int32_t nIndex;
@@ -751,7 +751,7 @@ static void __stdcall ITEM_ApplySpecialTypeProperties(D2UnitStrc * pUnit, ::SGAM
     eD2ItemTypes eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit);
     switch (eItemType) {
       case ITEMTYPE_Charm:
-        ITEM_RollForcedMagicAffix(pItemGenContext, pUnit);
+        sRollForcedMagicAffix(pItemGenContext, pUnit);
       return;
       case ITEMTYPE_BodyPart:
         dwFileIndex_00 = pItemGenContext->dwFileIndex;
@@ -772,24 +772,24 @@ static void __stdcall ITEM_ApplySpecialTypeProperties(D2UnitStrc * pUnit, ::SGAM
       return;
       case ITEMTYPE_Scroll:
         nSuffixParam = 0;
-      D2Common::ITEMS::Items::SetMagicSuffix(pUnit, (int16_t)SKILLS::Items::ITEMMOD_GetScrollBookIndex(pUnit, 1), nSuffixParam);
+      D2Common::ITEMS::Items::SetMagicSuffix(pUnit, (int16_t)SKILLS::Items::GetScrollBookIndex(pUnit, 1), nSuffixParam);
       return;
       case ITEMTYPE_Book:
         nIndex = 0;
-      D2Common::ITEMS::Items::SetMagicSuffix(pUnit, (int16_t)SKILLS::Items::ITEMMOD_GetScrollBookIndex(pUnit, 0), nIndex);
+      D2Common::ITEMS::Items::SetMagicSuffix(pUnit, (int16_t)SKILLS::Items::GetScrollBookIndex(pUnit, 0), nIndex);
       return;
     }
 
     SKILLS::Items::StaffMod(pUnit, pItemGenContext);
-    Drop::ITEM_RollSocketCount(pGame, pUnit, pItemGenContext);
+    Drop::RollSocketCount(pGame, pUnit, pItemGenContext);
 }
 
-// Expansion variant of ITEM_ApplySpecialTypeProperties. Applies all type-specific fixups non-exclusively using IsOfType checks (no switch): Charm gets forced magic affix, BodyPart/PlayerBodyPart get file index from ctx, Scroll/Book get magic suffix from scroll-book index. Does NOT roll sockets; always falls through to StaffMod.
-static void ITEM_ApplySpecialTypePropertiesExp(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
+// Expansion variant of sApplySpecialTypeProperties. Applies all type-specific fixups non-exclusively using IsOfType checks (no switch): Charm gets forced magic affix, BodyPart/PlayerBodyPart get file index from ctx, Scroll/Book get magic suffix from scroll-book index. Does NOT roll sockets; always falls through to StaffMod.
+static void sApplySpecialTypePropertiesExp(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     uint32_t dwFileIndex;
     uint32_t bIsType = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Charm);
     if (bIsType) {
-      ITEM_RollForcedMagicAffix(pItemGenContext, pUnit);
+      sRollForcedMagicAffix(pItemGenContext, pUnit);
     }
 
     uint32_t bTypeCheck = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_BodyPart);
@@ -816,33 +816,33 @@ static void ITEM_ApplySpecialTypePropertiesExp(D2UnitStrc * pUnit, D2ItemGenCont
 
     bTypeCheck = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Scroll);
     if (bTypeCheck) {
-      D2Common::ITEMS::Items::SetMagicSuffix(pUnit, (int16_t)SKILLS::Items::ITEMMOD_GetScrollBookIndex(pUnit, 1), 0);
+      D2Common::ITEMS::Items::SetMagicSuffix(pUnit, (int16_t)SKILLS::Items::GetScrollBookIndex(pUnit, 1), 0);
     }
 
     bTypeCheck = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Book);
     if (bTypeCheck) {
-      D2Common::ITEMS::Items::SetMagicSuffix(pUnit, (int16_t)SKILLS::Items::ITEMMOD_GetScrollBookIndex(pUnit, 0), 0);
+      D2Common::ITEMS::Items::SetMagicSuffix(pUnit, (int16_t)SKILLS::Items::GetScrollBookIndex(pUnit, 0), 0);
     }
 
     SKILLS::Items::StaffMod(pUnit, pItemGenContext);
 }
 
 // 1.14d mac: 001c30c6
-static void __stdcall ITEM_ApplyNormalTypeProperties(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
+static void __stdcall sApplyNormalTypeProperties(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     uint16_t wItemVersion = D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit);
     if (!wItemVersion) {
-      ITEM_ApplySpecialTypeProperties(pUnit, pGame, pItemGenContext);
+      sApplySpecialTypeProperties(pUnit, pGame, pItemGenContext);
       return;
     }
 
-    ITEM_ApplySpecialTypePropertiesExp(pUnit, pItemGenContext);
+    sApplySpecialTypePropertiesExp(pUnit, pItemGenContext);
 }
 
 // Quality cascade (Unique→Set→Rare→Magic→Superior→Normal). Applies MF, TC quality bonuses. Never fails (fallback to Normal). Returns quality level [0-7]. Sets item.dwItemLevel and item.dwFileIndex.
 // 1.14d mac: 001c2cb0
-uint32_t __stdcall ITEM_RollItemQuality(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
+uint32_t __stdcall RollItemQuality(D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
     // Static local variables (originally global data)
-    static int gaItemQualityTierTable[6] = { 0x7, 0x6, 0x5, 0x4, 0x3, 0x2 }; D2_STATIC_GUARD(gaItemQualityTierTable, "D2Game::ITEMS::Items::Drop::ITEM_RollItemQuality::gaItemQualityTierTable");
+    static int gaItemQualityTierTable[6] = { 0x7, 0x6, 0x5, 0x4, 0x3, 0x2 }; D2_STATIC_GUARD(gaItemQualityTierTable, "D2Game::ITEMS::Items::Drop::RollItemQuality::gaItemQualityTierTable");
 
     if (D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit) >= 1 && pItemGenContext->eQuality != QUALITY_INVALID) {
       return pItemGenContext->eQuality;
@@ -961,7 +961,7 @@ uint32_t __stdcall ITEM_RollItemQuality(D2UnitStrc * pUnit, D2ItemGenContextStrc
 }
 
 // 1.14d mac: 001c7a86
-static void ITEM_ClearAllMagicAffixes(D2UnitStrc * * ppUnit) {
+static void sClearAllMagicAffixes(D2UnitStrc * * ppUnit) {
     int i = 0;
     do {
       D2Common::ITEMS::Items::SetMagixPrefix(*ppUnit, 0, i);
@@ -975,65 +975,65 @@ static void ITEM_ClearAllMagicAffixes(D2UnitStrc * * ppUnit) {
 }
 
 // 1.14d mac: 001c3050
-static void __stdcall ITEM_FallbackToNormalQuality(::SGAMEDATA * pGame, D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * * ppUnit, int32_t nModSeedVal) {
-    ITEM_ClearAllMagicAffixes(ppUnit);
+static void __stdcall sFallbackToNormalQuality(::SGAMEDATA * pGame, D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * * ppUnit, int32_t nModSeedVal) {
+    sClearAllMagicAffixes(ppUnit);
     D2Common::ITEMS::Items::SetModSeed(*ppUnit, nModSeedVal);
     D2SeedStrc* pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppUnit);
     D2Common::Seed::InitSeedParam666(pSeed, nModSeedVal);
-    ITEM_RollItemQuality(*ppUnit, pItemGenContext);
+    RollItemQuality(*ppUnit, pItemGenContext);
     D2Common::ITEMS::Items::SetItemQuality(*ppUnit, QUALITY_NORMAL);
     pItemGenContext->eQuality = QUALITY_NORMAL;
     D2UnitStrc* pUnit = *ppUnit;
     int16_t wItemVersion = D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit);
     if (!wItemVersion) {
-      ITEM_ApplySpecialTypeProperties(pUnit, pGame, pItemGenContext);
+      sApplySpecialTypeProperties(pUnit, pGame, pItemGenContext);
       return;
     }
 
-    ITEM_ApplySpecialTypePropertiesExp(pUnit, pItemGenContext);
+    sApplySpecialTypePropertiesExp(pUnit, pItemGenContext);
 }
 
-// Re-generates the item as QUALITY_SUPERIOR: clears its magic affixes, re-seeds mod and item seed from *pnParam (seed high 0x29A), rerolls the quality fields, sets the quality on the item and gen context, writes the new seed low back to *pnParam, and returns the result of ITEMMOD_RollSuperiorQualityMods.
+// Re-generates the item as QUALITY_SUPERIOR: clears its magic affixes, re-seeds mod and item seed from *pnParam (seed high 0x29A), rerolls the quality fields, sets the quality on the item and gen context, writes the new seed low back to *pnParam, and returns the result of RollSuperiorQualityMods.
 // 1.14d mac: 001c336f
-static BOOL ITEM_FallbackToSuperiorQuality(D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * * ppUnit, int * pnSeed) {
-    ITEM_ClearAllMagicAffixes(ppUnit);
+static BOOL sFallbackToSuperiorQuality(D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * * ppUnit, int * pnSeed) {
+    sClearAllMagicAffixes(ppUnit);
     D2Common::ITEMS::Items::SetModSeed(*ppUnit, *pnSeed);
     D2SeedStrc* pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppUnit);
     D2Common::Seed::InitSeedParam666(pSeed, *pnSeed);
-    ITEM_RollItemQuality(*ppUnit, pItemGenContext);
+    RollItemQuality(*ppUnit, pItemGenContext);
     D2Common::ITEMS::Items::SetItemQuality(*ppUnit, QUALITY_SUPERIOR);
     pItemGenContext->eQuality = QUALITY_SUPERIOR;
     pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppUnit);
     int32_t nNewSeedLow = D2Common::Seed::GetSeedSeedLow2(pSeed);
     *pnSeed = nNewSeedLow;
-    BOOL BVar1 = SKILLS::Items::ITEMMOD_RollSuperiorQualityMods(*ppUnit, pItemGenContext);
+    BOOL BVar1 = SKILLS::Items::RollSuperiorQualityMods(*ppUnit, pItemGenContext);
     return BVar1;
 }
 
-// Downgrades the item being generated to QUALITY_MAGIC: clears its magic affixes, re-seeds mod and item seed from *pnParam (seed high 0x29A), rerolls the quality fields, sets the quality on the item and gen context, writes the new seed low back to *pnParam, and returns the result of ITEM_RollMagicPrefixSuffix (tested by ITEM_ApplyQualityAndAffixes at 557647/557783/557915).
+// Downgrades the item being generated to QUALITY_MAGIC: clears its magic affixes, re-seeds mod and item seed from *pnParam (seed high 0x29A), rerolls the quality fields, sets the quality on the item and gen context, writes the new seed low back to *pnParam, and returns the result of sRollMagicPrefixSuffix (tested by ApplyQualityAndAffixes at 557647/557783/557915).
 // 1.14d mac: 001c32ea
-static BOOL __stdcall ITEM_FallbackToMagicQuality(D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * * ppUnit, int * pnSeed) {
-    ITEM_ClearAllMagicAffixes(ppUnit);
+static BOOL __stdcall sFallbackToMagicQuality(D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * * ppUnit, int * pnSeed) {
+    sClearAllMagicAffixes(ppUnit);
     D2Common::ITEMS::Items::SetModSeed(*ppUnit, *pnSeed);
     D2SeedStrc* pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppUnit);
     D2Common::Seed::InitSeedParam666(pSeed, *pnSeed);
-    ITEM_RollItemQuality(*ppUnit, pItemGenContext);
+    RollItemQuality(*ppUnit, pItemGenContext);
     D2Common::ITEMS::Items::SetItemQuality(*ppUnit, QUALITY_MAGIC);
     pItemGenContext->eQuality = QUALITY_MAGIC;
     pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppUnit);
     uint32_t nNewSeedLow = D2Common::Seed::GetSeedSeedLow2(pSeed);
     *pnSeed = nNewSeedLow;
-    BOOL BVar1 = ITEM_RollMagicPrefixSuffix(pItemGenContext, ppUnit);
+    BOOL BVar1 = sRollMagicPrefixSuffix(pItemGenContext, ppUnit);
     return BVar1;
 }
 
 // Re-generates the item as QUALITY_RARE: clears its magic affixes, re-seeds mod and item seed from *pnParam (seed high 0x29A), rerolls the quality fields, sets the quality on the item and gen context, writes the new seed low back to *pnParam, and returns the result of RollingItem.
-static BOOL ITEM_FallbackToRareQuality(D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * * ppUnit, int * pnSeed) {
-    ITEM_ClearAllMagicAffixes(ppUnit);
+static BOOL sFallbackToRareQuality(D2ItemGenContextStrc * pItemGenContext, D2UnitStrc * * ppUnit, int * pnSeed) {
+    sClearAllMagicAffixes(ppUnit);
     D2Common::ITEMS::Items::SetModSeed(*ppUnit, *pnSeed);
     D2SeedStrc* pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppUnit);
     D2Common::Seed::InitSeedParam666(pSeed, *pnSeed);
-    ITEM_RollItemQuality(*ppUnit, pItemGenContext);
+    RollItemQuality(*ppUnit, pItemGenContext);
     D2Common::ITEMS::Items::SetItemQuality(*ppUnit, QUALITY_RARE);
     pItemGenContext->eQuality = QUALITY_RARE;
     pSeed = D2Common::ITEMS::Items::GetItemSeed(*ppUnit);
@@ -1045,7 +1045,7 @@ static BOOL ITEM_FallbackToRareQuality(D2ItemGenContextStrc * pItemGenContext, D
 
 // Apply quality tier to item and generate affixes based on quality type (magic/rare/set/unique/superior)
 // 1.14d mac: 001c1e61
-int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * ppItem, D2ItemGenContextStrc * pItemGenContext) {
+int __fastcall ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * ppItem, D2ItemGenContextStrc * pItemGenContext) {
     D2UnitStrc* pItem = *ppItem;
     if (!pItem || (!pItem ? 6 : (int)UnitGetType(pItem)) != UNIT_ITEM) {
       return 0;
@@ -1064,7 +1064,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
     D2Common::ITEMS::Items::SetRarePrefix(*ppItem, 0);
     D2Common::ITEMS::Items::SetRareSuffix(*ppItem, 0);
 
-    eD2ItemQuality eQuality = ITEM_RollItemQuality(*ppItem, pItemGenContext);
+    eD2ItemQuality eQuality = RollItemQuality(*ppItem, pItemGenContext);
     if (pItemGenContext->eQuality != QUALITY_INVALID) {
       eQuality = pItemGenContext->eQuality;
     }
@@ -1093,19 +1093,19 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
     switch (D2Common::ITEMS::Items::GetItemQuality(*ppItem)) {
       case QUALITY_LOW: {
         int nLowSeed = D2Common::Seed::GetSeedSeedLow2(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
-        if (!SKILLS::Items::ITEMMOD_ApplyCrudeQualityVersioned(*ppItem, pItemGenContext)) {
-          ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nLowSeed);
+        if (!SKILLS::Items::ApplyCrudeQualityVersioned(*ppItem, pItemGenContext)) {
+          sFallbackToNormalQuality(pGame, pItemGenContext, ppItem, nLowSeed);
         }
         break;
       }
       case QUALITY_NORMAL:
-        ITEM_ApplyNormalTypeProperties(pGame, *ppItem, pItemGenContext);
+        sApplyNormalTypeProperties(pGame, *ppItem, pItemGenContext);
         break;
       case QUALITY_SUPERIOR: {
         D2Common::ITEMS::Items::SetItemDataFileIndex(*ppItem, -1);
         int nLowSeed = D2Common::Seed::GetSeedSeedLow2(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
-        if (!SKILLS::Items::ITEMMOD_RollSuperiorQualityMods(*ppItem, pItemGenContext)) {
-          ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nLowSeed);
+        if (!SKILLS::Items::RollSuperiorQualityMods(*ppItem, pItemGenContext)) {
+          sFallbackToNormalQuality(pGame, pItemGenContext, ppItem, nLowSeed);
         }
         break;
       }
@@ -1114,31 +1114,31 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
         D2Common::ITEMS::Items::SetRareSuffix(*ppItem, 0);
         nSeed = D2Common::Seed::GetSeedSeedLow2(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
         if (!SKILLS::Items::RollingItem(*ppItem, pItemGenContext)) {
-          if (!ITEM_FallbackToMagicQuality(pItemGenContext, ppItem, &nSeed) && !ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
-            ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
+          if (!sFallbackToMagicQuality(pItemGenContext, ppItem, &nSeed) && !sFallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
+            sFallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
           }
         }
         break;
       case QUALITY_MAGIC:
         nSeed = D2Common::Seed::GetSeedSeedLow2(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
-        if (!ITEM_RollMagicPrefixSuffix(pItemGenContext, ppItem)) {
-          if (!ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
-            ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
+        if (!sRollMagicPrefixSuffix(pItemGenContext, ppItem)) {
+          if (!sFallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
+            sFallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
           }
         }
         break;
       case QUALITY_UNIQUE:
         D2Common::ITEMS::Items::SetItemDataFileIndex(*ppItem, -1);
         nSeed = D2Common::Seed::GetSeedSeedLow2(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
-        if (!ITEM_RollUniqueItem(pGame, *ppItem, pItemGenContext)) {
+        if (!RollUniqueItem(pGame, *ppItem, pItemGenContext)) {
           if (D2Common::ITEMS::Items::CheckIfItemHasDurability(*ppItem) && D2Common::ITEMS::Items::GetItemDataItemVersion(*ppItem) >= 1) {
             nDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(*ppItem, UNITSTAT_durability, 0);
             nMaxDurability = D2Common::Stats::StatsEx::GetUnitStat(*ppItem, UNITSTAT_maxdurability, 0);
             D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_durability, 3 * nDurability < 0xff ? 3 * nDurability : 0xff, 0);
             D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_maxdurability, 3 * nMaxDurability < 0xff ? 3 * nMaxDurability : 0xff, 0);
           }
-          if (!ITEM_FallbackToRareQuality(pItemGenContext, ppItem, &nSeed) && !ITEM_FallbackToMagicQuality(pItemGenContext, ppItem, &nSeed) && !ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
-            ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
+          if (!sFallbackToRareQuality(pItemGenContext, ppItem, &nSeed) && !sFallbackToMagicQuality(pItemGenContext, ppItem, &nSeed) && !sFallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
+            sFallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
           }
         }
         break;
@@ -1146,8 +1146,8 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
         D2Common::ITEMS::Items::SetRarePrefix(*ppItem, 0);
         D2Common::ITEMS::Items::SetRareSuffix(*ppItem, 0);
         int nLowSeed = D2Common::Seed::GetSeedSeedLow2(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
-        if (!SKILLS::Items::ITEMMOD_RollRareAffixes(*ppItem, pItemGenContext)) {
-          ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nLowSeed);
+        if (!SKILLS::Items::RollRareAffixes(*ppItem, pItemGenContext)) {
+          sFallbackToNormalQuality(pGame, pItemGenContext, ppItem, nLowSeed);
         }
         break;
       }
@@ -1155,28 +1155,28 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
         D2Common::ITEMS::Items::SetRarePrefix(*ppItem, 0);
         D2Common::ITEMS::Items::SetRareSuffix(*ppItem, 0);
         nSeed = D2Common::Seed::GetSeedSeedLow2(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
-        uint16_t wPrefix = SKILLS::Items::ITEMMOD_SelectMagicAffixVersioned(*ppItem, 1);
-        uint16_t wSuffix = SKILLS::Items::ITEMMOD_SelectMagicAffixVersioned(*ppItem, 0);
+        uint16_t wPrefix = SKILLS::Items::SelectMagicAffixVersioned(*ppItem, 1);
+        uint16_t wSuffix = SKILLS::Items::SelectMagicAffixVersioned(*ppItem, 0);
         if (wPrefix && wSuffix) {
           D2Common::ITEMS::Items::SetRarePrefix(*ppItem, wPrefix);
           D2Common::ITEMS::Items::SetRareSuffix(*ppItem, wSuffix);
         } else {
-          ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
+          sFallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
         }
         break;
       }
       case QUALITY_SET:
         D2Common::ITEMS::Items::SetItemDataFileIndex(*ppItem, -1);
         nSeed = D2Common::Seed::GetSeedSeedLow2(D2Common::ITEMS::Items::GetItemSeed(*ppItem));
-        if (!SKILLS::Items::ITEMMOD_GenerateSetOrUniqueVersioned(*ppItem, pItemGenContext)) {
+        if (!SKILLS::Items::GenerateSetOrUniqueVersioned(*ppItem, pItemGenContext)) {
           if (D2Common::ITEMS::Items::CheckIfItemHasDurability(*ppItem) && D2Common::ITEMS::Items::GetItemDataItemVersion(*ppItem) >= 1) {
             nDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(*ppItem, UNITSTAT_durability, 0);
             nMaxDurability = D2Common::Stats::StatsEx::GetUnitStat(*ppItem, UNITSTAT_maxdurability, 0);
             D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_durability, 2 * nDurability < 0xff ? 2 * nDurability : 0xff, 0);
             D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_maxdurability, 2 * nMaxDurability < 0xff ? 2 * nMaxDurability : 0xff, 0);
           }
-          if (!ITEM_FallbackToMagicQuality(pItemGenContext, ppItem, &nSeed) && !ITEM_FallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
-            ITEM_FallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
+          if (!sFallbackToMagicQuality(pItemGenContext, ppItem, &nSeed) && !sFallbackToSuperiorQuality(pItemGenContext, ppItem, &nSeed)) {
+            sFallbackToNormalQuality(pGame, pItemGenContext, ppItem, nSeed);
           }
         }
         break;
@@ -1188,13 +1188,13 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
       return 0;
     }
     if (D2Common::ITEMS::Items::GetItemDataItemVersion(*ppItem) >= 100) {
-      ITEM_ApplyEthereal(*ppItem, pItemGenContext);
+      sApplyEthereal(*ppItem, pItemGenContext);
     }
     switch (D2Common::ITEMS::Items::GetItemQuality(*ppItem)) {
       case QUALITY_LOW:
       case QUALITY_NORMAL:
       case QUALITY_SUPERIOR:
-        Drop::ITEM_RollSocketCount(pGame, *ppItem, pItemGenContext);
+        Drop::RollSocketCount(pGame, *ppItem, pItemGenContext);
         break;
     }
 
@@ -1209,7 +1209,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
         case QUALITY_TAMPERED: {
           int32_t nAutoPrefix = (uint16_t)pItemTxt->wAutoPrefix;
           if (nAutoPrefix) {
-            uint16_t wAutoAffix = SKILLS::Items::ITEMMOD_RollMagicAffixVersionedEx(*ppItem, 0, 1, 0, 1, 0, nAutoPrefix);
+            uint16_t wAutoAffix = SKILLS::Items::RollMagicAffixVersionedEx(*ppItem, 0, 1, 0, 1, 0, nAutoPrefix);
             if (wAutoAffix > 0) {
               D2Common::ITEMS::Items::SetAutoMagic(*ppItem, wAutoAffix);
               D2MagicAffixTxt* pMagicAffixTxt = D2Common::DATATBLS::ItemTbls::MagicaffixesGetLine(wAutoAffix);
@@ -1223,7 +1223,7 @@ int __fastcall ITEM_ApplyQualityAndAffixes(::SGAMEDATA * pGame, D2UnitStrc * * p
     return 1;
 }
 
-static inline void ITEM_RollVariantGraphic(D2UnitStrc * pUnit) {
+static inline void sRollVariantGraphic(D2UnitStrc * pUnit) {
     DWORD dwVariant;
     if (!D2Common::ITEMS::Items::GetTxtItemTypesVarinvgfx(pUnit)) {
       return;
@@ -1233,9 +1233,9 @@ static inline void ITEM_RollVariantGraphic(D2UnitStrc * pUnit) {
     D2Common::ITEMS::Items::SetItemDataVariant(pUnit, (BYTE)dwVariant);
 }
 
-// Initializes the base (pre-affix) stats of a freshly created item unit based on its item type. Gold items get a seeded random gold amount (clamped to inventory limit if owned by a player). Quivers/stackables roll a quantity between min and max stack (seeded), forced to 1 if magic-or-better; weapons/armor roll durability and max-durability (seeded, capped at 255), armor also sets block% and rolls base AC, weapons set attack/velocity rate and base damage. Rolls varinvgfx variant. If bApplyQuality and a generation context is supplied, calls ITEM_ApplyQualityAndAffixes and, for quest items, attaches a stat list storing the quest item difficulty and marks it identified. pGame/pItem=target item, pItemGenCtx=generation parameters (preset quantity etc.). Returns a BOOL in EAX.
+// Initializes the base (pre-affix) stats of a freshly created item unit based on its item type. Gold items get a seeded random gold amount (clamped to inventory limit if owned by a player). Quivers/stackables roll a quantity between min and max stack (seeded), forced to 1 if magic-or-better; weapons/armor roll durability and max-durability (seeded, capped at 255), armor also sets block% and rolls base AC, weapons set attack/velocity rate and base damage. Rolls varinvgfx variant. If bApplyQuality and a generation context is supplied, calls ApplyQualityAndAffixes and, for quest items, attaches a stat list storing the quest item difficulty and marks it identified. pGame/pItem=target item, pItemGenCtx=generation parameters (preset quantity etc.). Returns a BOOL in EAX.
 // Returns a BOOL: the epilogue loads EAX explicitly and two of the three callers branch on it, so every server-side item creation decided whether to keep or immediately free the item from whatever was in EAX. Parameter 2 is a D2UnitStrc** - the body dereferences it immediately and every call site passes the address of a local unit pointer; typed one level short it only worked because eUnitType sits at offset 0 and is 4 bytes wide.
-int __fastcall ITEM_InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem, D2ItemGenContextStrc * pItemGenCtx, int32_t bApplyQuality) {
+int __fastcall InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem, D2ItemGenContextStrc * pItemGenCtx, int32_t bApplyQuality) {
     if (D2Common::ITEMS::Items::GetItemDataType(*ppItem) == ITEMTYPE_Gold) {
       int nQuantity = 1;
       if (pItemGenCtx) {
@@ -1291,7 +1291,7 @@ int __fastcall ITEM_InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem
 
         D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_durability, nDurability, 0);
         D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_maxdurability, nMaxDurability >= 255 ? 255 : nMaxDurability, 0);
-        ITEM_RollBaseArmorClass(*ppItem);
+        sRollBaseArmorClass(*ppItem);
       } else if (D2Common::ITEMS::Items::ITEMSIsA(*ppItem, ITEMTYPE_Weapon)) {
         if (D2Common::ITEMS::Items::IsStackable(*ppItem)) {
           int32_t nMinStack = D2Common::ITEMS::Items::GetItemsTxtMinStack(*ppItem);
@@ -1316,7 +1316,7 @@ int __fastcall ITEM_InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem
         uint32_t nDurability = D2Common::Seed::RandomRandomNumberSelector(&(*ppItem)->sSeed, nMaxDurability >> 1) + (nMaxDurability >> 1);
         D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_durability, nDurability >= 255 ? 255 : nDurability, 0);
         D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_maxdurability, nMaxDurability >= 255 ? 255 : nMaxDurability, 0);
-        ITEM_SetBaseDamageStats(*ppItem);
+        sSetBaseDamageStats(*ppItem);
         D2Common::Stats::StatsEx::SetUnitStat(*ppItem, UNITSTAT_attackrate, -pItemsTxt->dwSpeed, 0);
       } else {
         if (D2Common::ITEMS::Items::IsStackable(*ppItem)) {
@@ -1345,10 +1345,10 @@ int __fastcall ITEM_InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem
       }
     }
 
-    ITEM_RollVariantGraphic(*ppItem);
+    sRollVariantGraphic(*ppItem);
     int nResult = 1;
     if (bApplyQuality && pItemGenCtx) {
-      nResult = ITEM_ApplyQualityAndAffixes(pGame, ppItem, pItemGenCtx);
+      nResult = ApplyQualityAndAffixes(pGame, ppItem, pItemGenCtx);
       D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(!*ppItem ? -1 : (*ppItem)->nClassId);
       if (pItemsTxt && pItemsTxt->bQuest && pItemsTxt->bQuestDiffCheck) {
         D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(*ppItem, STATE_none, 0x40);
@@ -1366,17 +1366,17 @@ int __fastcall ITEM_InitItemBaseStats(::SGAMEDATA * pGame, D2UnitStrc * * ppItem
 }
 
 // 1.14d mac: 001c5481
-void __fastcall ITEM_FreeItemInventoryAndTimers(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall FreeItemInventoryAndTimers(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     int32_t iVar1 = D2Common::ITEMS::Items::GetItemsTxtHasInv(pUnit);
     if (iVar1) {
-      UNIT::SUnit::UNITS_FreeInventoryItems(pGame, pUnit);
+      UNIT::SUnit::FreeInventoryItems(pGame, pUnit);
       D2Common::INVENTORY::Inventory::FreeInventory(pUnit->pInventory);
     }
 
-    GAME::Event::EVENT_FreeAllTimersForUnit(pGame, pUnit);
+    GAME::Event::FreeAllTimersForUnit(pGame, pUnit);
 }
 
-static void INVENTORY_RemoveItemFromOwner(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
+static void sInventoryRemoveItemFromOwner(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
     D2UnitStrc* pCurItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
     while (true) {
       D2UnitStrc* pCarriedItem;
@@ -1405,17 +1405,17 @@ static void INVENTORY_RemoveItemFromOwner(D2InventoryStrc * pInventory, D2UnitSt
 // Matches fpSUnitIterateCallback (ECX=pGame, EDX=pUnit, Stack[0x4]=pArgs); pGame is unused by the
 // body, which is why the register is never read. Confirmed by RET 0x4 and the CALL EBX at 00553914.
 // 1.14d mac: 001c7a18
-void __fastcall ITEM_RemoveFromOwnerInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem) {
-    INVENTORY_RemoveItemFromOwner(pUnit->pInventory, pItem);
+void __fastcall RemoveFromOwnerInventory(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem) {
+    sInventoryRemoveItemFromOwner(pUnit->pInventory, pItem);
 }
 
-static void thunk_IterateAllUnits(::SGAMEDATA * pGame, uint32_t * pArgs) {
-    UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)ITEM_RemoveFromOwnerInventory, pArgs);
+static void sIterateAllUnitsThunk(::SGAMEDATA * pGame, uint32_t * pArgs) {
+    UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)RemoveFromOwnerInventory, pArgs);
 }
 
 // 1.14d mac: 001c5503
-void __fastcall ITEM_DeleteItemAndFreeUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)ITEM_RemoveFromOwnerInventory, pUnit);
+void __fastcall DeleteItemAndFreeUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+    UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)RemoveFromOwnerInventory, pUnit);
     UNIT::SUnit::FreeServerUnit(pGame, pUnit);
 }
 
@@ -1580,7 +1580,7 @@ int32_t __fastcall GetLevel(D2UnitStrc * pUnit, eD2LevelId eLevel) {
 // Populates a D2ItemGenContextStrc from a live item D2UnitStrc: copies version/format, item level (clamped >=1), class id, anim mode, quality, world position (static vs dynamic path), gold/quantity price for gold or stackables, seed/init-seed/mod-seed, file index, item flags, durability/maxdurability. For ear/body-part items (ITEMTYPE_PlayerBodyPart) or items with the PLAYERNAME flag it also copies the owner's player name into szCustomName (and ear level into bGrade). Used to serialize an item's generation parameters for save/transfer/recreation.
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 001c5ad7
-void __fastcall ITEMS_FillItemGenerationData(::SGAMEDATA * pGame, D2ItemGenContextStrc * pItemGenCtx, D2UnitStrc * pUnit) {
+void __fastcall FillItemGenerationData(::SGAMEDATA * pGame, D2ItemGenContextStrc * pItemGenCtx, D2UnitStrc * pUnit) {
     int nClassId;
     uD2UnitMode uAnimMode;
     char* pcSrcName;
@@ -1704,10 +1704,10 @@ void __fastcall ITEMS_FillItemGenerationData(::SGAMEDATA * pGame, D2ItemGenConte
 }
 
 // 1.14d mac: 001c62f0
-int32_t __fastcall UNIT_GetMaxAvailableHPCharCode(D2UnitStrc * pUnit) {
+int32_t __fastcall UnitGetMaxAvailableHPCharCode(D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
-    static uint32_t HPLIST[4] = { 0x20317068, 0x20327068, 0x20337068, 0x20347068 }; D2_STATIC_GUARD(HPLIST, "D2Game::ITEMS::Items::Drop::UNIT_GetMaxAvailableHPCharCode::HPLIST");
-    static int HPLISTSIZE = 0x4; D2_STATIC_GUARD(HPLISTSIZE, "D2Game::ITEMS::Items::Drop::UNIT_GetMaxAvailableHPCharCode::HPLISTSIZE");
+    static uint32_t HPLIST[4] = { 0x20317068, 0x20327068, 0x20337068, 0x20347068 }; D2_STATIC_GUARD(HPLIST, "D2Game::ITEMS::Items::Drop::UnitGetMaxAvailableHPCharCode::HPLIST");
+    static int HPLISTSIZE = 0x4; D2_STATIC_GUARD(HPLISTSIZE, "D2Game::ITEMS::Items::Drop::UnitGetMaxAvailableHPCharCode::HPLISTSIZE");
 
     uint32_t szHpCode;
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
@@ -1731,10 +1731,10 @@ int32_t __fastcall UNIT_GetMaxAvailableHPCharCode(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001c6378
-int32_t __fastcall UNIT_GetMaxAvailableMPCharCode(D2UnitStrc * pUnit) {
+int32_t __fastcall UnitGetMaxAvailableMPCharCode(D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
-    static uint32_t MPLIST[4] = { 0x2031706d, 0x2032706d, 0x2033706d, 0x2034706d }; D2_STATIC_GUARD(MPLIST, "D2Game::ITEMS::Items::Drop::UNIT_GetMaxAvailableMPCharCode::MPLIST");
-    static int MPLISTSIZE = 0x4; D2_STATIC_GUARD(MPLISTSIZE, "D2Game::ITEMS::Items::Drop::UNIT_GetMaxAvailableMPCharCode::MPLISTSIZE");
+    static uint32_t MPLIST[4] = { 0x2031706d, 0x2032706d, 0x2033706d, 0x2034706d }; D2_STATIC_GUARD(MPLIST, "D2Game::ITEMS::Items::Drop::UnitGetMaxAvailableMPCharCode::MPLIST");
+    static int MPLISTSIZE = 0x4; D2_STATIC_GUARD(MPLISTSIZE, "D2Game::ITEMS::Items::Drop::UnitGetMaxAvailableMPCharCode::MPLISTSIZE");
 
     uint32_t szMpCode;
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
@@ -1764,7 +1764,7 @@ void __fastcall RefreshDurability(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    int32_t bTimerExists = GAME::Event::EVENT_GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_STATREGEN);
+    int32_t bTimerExists = GAME::Event::GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_STATREGEN);
     if (bTimerExists) {
       return;
     }
@@ -1779,7 +1779,7 @@ void __fastcall RefreshQuantity(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    int32_t bTimerExists = GAME::Event::EVENT_GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_STATREGEN);
+    int32_t bTimerExists = GAME::Event::GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_STATREGEN);
     if (bTimerExists) {
       return;
     }
@@ -1787,7 +1787,7 @@ void __fastcall RefreshQuantity(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     GAME::Event::SetEvent(pGame, pUnit, 3, (int)(0x9c4 / nReplenishQuantity) + 1 + pGame->dwGameFrame, 0, 0);
 }
 
-static int32_t ITEM_GetTotalMagicFind(D2UnitStrc * pUnit) {
+static int32_t sGetTotalMagicFind(D2UnitStrc * pUnit) {
     D2UnitStrc* pOwner;
     int32_t nOwnerMagicFind;
     if (pUnit && UnitGetType(pUnit) <= UNIT_MONSTER) {
@@ -1805,7 +1805,7 @@ static int32_t ITEM_GetTotalMagicFind(D2UnitStrc * pUnit) {
     return 0;
 }
 
-int32_t __fastcall ITEMDROP_AdjustDrop(int32_t nMagicFind, int32_t nDiminishFactor, int32_t nMFAdjusted) {
+int32_t __fastcall AdjustDrop(int32_t nMagicFind, int32_t nDiminishFactor, int32_t nMFAdjusted) {
     if (nMagicFind <= 110) {
       return nMagicFind;
     }
@@ -1816,8 +1816,8 @@ int32_t __fastcall ITEMDROP_AdjustDrop(int32_t nMagicFind, int32_t nDiminishFact
     return nMFAdjusted / nMagicFind + 100;
 }
 
-// Item quality selector. QualityRatio.txt cascading rolls: Unique(128/idx) -> Set(128/idx) -> Rare(128/idx if allowed) -> Magic(128/idx) -> Superior(128/idx) else Normal. MF applies diminishing returns via ITEMDROP_AdjustDrop. The quality modifiers in pMagicFindUnit ([0]=magic, [1]=rare, [2]=set, [3]=unique, in 1024ths) reduce each roll chance. Returns eD2ItemTypes quality enum.
-static int32_t __stdcall GAME_GetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, uint16_t * pQualityMods, int32_t nVictimLevel, uint32_t nItemClassId) {
+// Item quality selector. QualityRatio.txt cascading rolls: Unique(128/idx) -> Set(128/idx) -> Rare(128/idx if allowed) -> Magic(128/idx) -> Superior(128/idx) else Normal. MF applies diminishing returns via AdjustDrop. The quality modifiers in pMagicFindUnit ([0]=magic, [1]=rare, [2]=set, [3]=unique, in 1024ths) reduce each roll chance. Returns eD2ItemTypes quality enum.
+static int32_t __stdcall sGetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, uint16_t * pQualityMods, int32_t nVictimLevel, uint32_t nItemClassId) {
     BOOL bHasMagicFind = FALSE;
     D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
     if (!pItemTxt) {
@@ -1848,7 +1848,7 @@ static int32_t __stdcall GAME_GetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * p
     }
 
     int32_t nLevelDiff = nVictimLevel - pItemTxt->nLevel;
-    int32_t nMagicFind = ITEM_GetTotalMagicFind(pAttacker);
+    int32_t nMagicFind = sGetTotalMagicFind(pAttacker);
     int32_t nChance;
     if (!nMagicFind || nMagicFind > -100) {
       if (nMagicFind) {
@@ -1859,7 +1859,7 @@ static int32_t __stdcall GAME_GetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * p
 
       nChance = (pQualityRatio->Unique - nLevelDiff / pQualityRatio->UniqueDivisor) * 128;
       if (bHasMagicFind) {
-        int32_t nAdjustedMagicFind = ITEMDROP_AdjustDrop(nMagicFind, 250, 250);
+        int32_t nAdjustedMagicFind = AdjustDrop(nMagicFind, 250, 250);
         if (nAdjustedMagicFind) {
           nChance = nChance * 100 / nAdjustedMagicFind;
         }
@@ -1880,7 +1880,7 @@ static int32_t __stdcall GAME_GetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * p
 
       nChance = (pQualityRatio->Set - nLevelDiff / pQualityRatio->SetDivisor) * 128;
       if (bHasMagicFind) {
-        int32_t nAdjustedMagicFind = ITEMDROP_AdjustDrop(nMagicFind, 500, 500);
+        int32_t nAdjustedMagicFind = AdjustDrop(nMagicFind, 500, 500);
         if (nAdjustedMagicFind) {
           nChance = nChance * 100 / nAdjustedMagicFind;
         }
@@ -1902,7 +1902,7 @@ static int32_t __stdcall GAME_GetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * p
       if (pItemTypeTxt->rare) {
         nChance = (pQualityRatio->Rare - nLevelDiff / pQualityRatio->RareDivisor) * 128;
         if (bHasMagicFind) {
-          int32_t nAdjustedMagicFind = ITEMDROP_AdjustDrop(nMagicFind, 600, 600);
+          int32_t nAdjustedMagicFind = AdjustDrop(nMagicFind, 600, 600);
           if (nAdjustedMagicFind) {
             nChance = nChance * 100 / nAdjustedMagicFind;
           }
@@ -1962,7 +1962,7 @@ static int32_t __stdcall GAME_GetItemQuality(::SGAMEDATA * pGame, D2UnitStrc * p
     return D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nChance) < 128 ? QUALITY_NORMAL : QUALITY_LOW;
 }
 
-static void ITEM_ApplyGoldBonus(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+static void sApplyGoldBonus(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     if (!(pUnit2 && pUnit)) {
       return;
     }
@@ -1986,7 +1986,7 @@ static void ITEM_ApplyGoldBonus(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
 
 // Calculates the game-frame at which a ground item should despawn. Quest items never expire (returns 0). Unique/set quality: +30000 frames. High-tier quality (5–9): +45000. Gold &gt;10000: +45000. Socketable items: +30000. All others: +15000.
 // 1.14d mac: 001c77ec
-int32_t __fastcall ITEM_CalculateDespawnTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+int32_t __fastcall CalcDespawnTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (D2Common::ITEMS::Items::IsQuestItem(pUnit)) {
       return 0;
     }
@@ -2034,7 +2034,7 @@ void __fastcall DropItem(::SGAMEDATA * pGame, D2UnitStrc * pSourceUnit, D2UnitSt
       pUnit->eUnitFlags |= UNITFLAG_ISRESURRECT;
     }
 
-    int32_t nDespawnFrame = ITEM_CalculateDespawnTimer(pGame, pUnit);
+    int32_t nDespawnFrame = CalcDespawnTimer(pGame, pUnit);
     pUnit->pUnitData.pUnitDataObject->nLinkedPortalY = nDespawnFrame;
     if (!pSourceUnit) {
       return;
@@ -2057,7 +2057,7 @@ inline void __fastcall ITEM_FreeGroundItem(::SGAMEDATA * pGame, D2UnitStrc * pIt
     }
 
     pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-    UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)ITEM_RemoveFromOwnerInventory, pItem);
+    UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)RemoveFromOwnerInventory, pItem);
     UNIT::SUnit::FreeServerUnit(pGame, pItem);
 }
 
@@ -2087,7 +2087,7 @@ void __fastcall FreeUnusedItems(::SGAMEDATA * pGame, int32_t nAct) {
 }
 
 // 1.14d mac: 001c798c
-void __fastcall ITEM_RemoveRuneword(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall RemoveRuneword(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return;
     }
@@ -2110,7 +2110,7 @@ void __fastcall ITEM_RemoveRuneword(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // Deserialises a saved item into a live server unit. Validates game pointer and classId bounds, allocates a unit via CreateUnit, loads save-data blob via LoadFromSaveData, sets SERVER/clears NEW flags, refreshes durability and quantity. Returns null on any failure and frees the partially-created unit.
 // 1.14d mac: 001c3f18
-D2UnitStrc * __fastcall ITEM_CreateFromSaveData(::SGAMEDATA * pGame, D2RoomStrc * pRoom, uint8_t * pSaveData, size_t nSaveDataSize, uint32_t bCheckItemHeader, D2UnitDataItemDetailsStrc * pUnitDataItemDetails, int * pnBytesConsumed, uint32_t nVersion) {
+D2UnitStrc * __fastcall ITEMSCreateEx(::SGAMEDATA * pGame, D2RoomStrc * pRoom, uint8_t * pSaveData, size_t nSaveDataSize, uint32_t bCheckItemHeader, D2UnitDataItemDetailsStrc * pUnitDataItemDetails, int * pnBytesConsumed, uint32_t nVersion) {
     int nItemsTableSize;
     D2UnitStrc* pUnit;
     int32_t nBytesConsumed;
@@ -2152,7 +2152,7 @@ D2UnitStrc * __fastcall ITEM_CreateFromSaveData(::SGAMEDATA * pGame, D2RoomStrc 
 // Low-level item instance creator. Allocates D2UnitStrc (type 4), initializes unit fields, sets item data fields (classId, flags, quality, graphic, colors), links to owner inventory. Does NOT apply affixes - just base structure.
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 001c4169
-D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenContextStrc * pItemGenCtx, int32_t bFromCustomData) {
+D2UnitStrc * __fastcall CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenContextStrc * pItemGenCtx, int32_t bFromCustomData) {
     if (!pGame->bExpansion) {
       D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(pItemGenCtx->nItemClassid);
       if (!pItemsTxt) {
@@ -2199,7 +2199,7 @@ D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenCo
     }
 
     D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
-    if (!ITEM_InitItemBaseStats(pGame, &pInitItem, pItemGenCtx, 1)) {
+    if (!InitItemBaseStats(pGame, &pInitItem, pItemGenCtx, 1)) {
       UNIT::SUnit::FreeServerUnit(pGame, pItem);
       return nullptr;
     }
@@ -2209,7 +2209,7 @@ D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenCo
       D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_MONSTER, D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_MONSTER));
       if (!D2Common::ITEMS::Items::GetItemDataItemVersion(pItem) && !D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Armor) && D2Common::ITEMS::Items::CheckFlag(pItemGenCtx->neD2ItemFlag, ITEMFLAG_SOCKETED) && !D2Common::ITEMS::Items::CheckFlag(D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pItem), ITEMFLAG_SOCKETED)) {
         if (D2Common::ITEMS::Items::GetMaxSockCount(pItem)) {
-          D2Common::ITEMS::Items::ITEM_RollSocketCount(pItem, D2Common::ITEMS::Items::GetModSeed(pItem) % D2Common::ITEMS::Items::GetMaxSockCount(pItem) + 1);
+          D2Common::ITEMS::Items::RollSocketCount(pItem, D2Common::ITEMS::Items::GetModSeed(pItem) % D2Common::ITEMS::Items::GetMaxSockCount(pItem) + 1);
         } else {
           D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_SOCKETED, 0);
         }
@@ -2249,9 +2249,9 @@ D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenCo
 
         D2Common::ITEMS::Items::SetPlayerName(pItem, pPlayerData->szCharName);
         D2Common::ITEMS::Items::SetItemDataEarLevel(pItem, D2Common::Stats::StatsEx::StatsGetCurrentStat(pItemGenCtx->pUnit, UNITSTAT_level, 0));
-        D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pItemGenCtx->pUnit, ".\\ITEMS\\Items.cpp", 0x880);
+        D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pItemGenCtx->pUnit, ".\\ITEMS\\Items.cpp", 0x880);
         if (pClient) {
-          D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_HARDCORE, GAME::Clients::CLIENT_TestFileFlags(pClient, 4));
+          D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_HARDCORE, GAME::Clients::TestFileFlags(pClient, 4));
         }
       }
     }
@@ -2275,9 +2275,9 @@ D2UnitStrc * __fastcall ITEM_CreateItemInstance(::SGAMEDATA * pGame, D2ItemGenCo
     return pItem;
 }
 
-// Spawns a single randomly-rolled item at or near pCoords inside pRoom. Derives item level from the room's level entry clamped to [1,64], rolls an item class via ITEMDROP_RollItemClassByLevel, searches for a collision-free spawn tile, then creates the item instance via ITEM_CreateItemInstance. If pItemGenCtxOut is non-null, copies the item-gen context (0x21 dwords) out to it. Returns the created item, or null when no free tile is found. Operates server-side; uses room seed for RNG.
+// Spawns a single randomly-rolled item at or near pCoords inside pRoom. Derives item level from the room's level entry clamped to [1,64], rolls an item class via sRollItemClassByLevel, searches for a collision-free spawn tile, then creates the item instance via CreateItemInstance. If pItemGenCtxOut is non-null, copies the item-gen context (0x21 dwords) out to it. Returns the created item, or null when no free tile is found. Operates server-side; uses room seed for RNG.
 // 1.14d mac: 001c4799
-D2UnitStrc * __fastcall DROP_SpawnRandomItemInRoom(::SGAMEDATA * pGame, D2RoomStrc * pRoom, POINT * pCoords, D2ItemGenContextStrc * pItemGenCtxOut) {
+D2UnitStrc * __fastcall SpawnRandomItemInRoom(::SGAMEDATA * pGame, D2RoomStrc * pRoom, POINT * pCoords, D2ItemGenContextStrc * pItemGenCtxOut) {
     const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     int32_t nItemLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevelId, pGame->nDifficulty, pGame->bExpansion);
     if (nItemLevel > 1) {
@@ -2288,7 +2288,7 @@ D2UnitStrc * __fastcall DROP_SpawnRandomItemInRoom(::SGAMEDATA * pGame, D2RoomSt
     }
 
     D2SeedStrc* pRoomSeed = pRoom ? &pRoom->sSeed : nullptr;
-    const int32_t nRolledClassId = ITEMDROP_RollItemClassByLevel(pGame, pRoomSeed, -1, 0, 0, nItemLevel);
+    const int32_t nRolledClassId = sRollItemClassByLevel(pGame, pRoomSeed, -1, 0, 0, nItemLevel);
     POINT ptSpawnPos;
     POINT ptCandidatePos = *pCoords;
     D2RoomStrc* pSpawnRoom = FindBestSpotToSpawnItem(pRoom, &ptCandidatePos, &ptSpawnPos, 1, 1);
@@ -2307,7 +2307,7 @@ D2UnitStrc * __fastcall DROP_SpawnRandomItemInRoom(::SGAMEDATA * pGame, D2RoomSt
       sItemGenCtx.usually_one = 1;
       sItemGenCtx.eQuality = QUALITY_INVALID;
       sItemGenCtx.nItemLevel = nItemLevel;
-      D2UnitStrc* pItem = ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
+      D2UnitStrc* pItem = CreateItemInstance(pGame, &sItemGenCtx, 0);
       if (pItemGenCtxOut) {
         *pItemGenCtxOut = sItemGenCtx;
       }
@@ -2318,11 +2318,11 @@ D2UnitStrc * __fastcall DROP_SpawnRandomItemInRoom(::SGAMEDATA * pGame, D2RoomSt
     return nullptr;
 }
 
-// Spawns a gold item at or near pCoords in pRoom. Derives monster level from the room's level ID and game difficulty, resolves a nearby open tile via GetFreeCoordinatesWithFieldCoords (SPAWN_ITEM_COLLISION), then calls ITEM_CreateItemInstance with a fully populated D2ItemGenContextStrc (gold class ID, mode=3, quality=INVALID). Clears ITEMFLAG_NEW on the created unit.
+// Spawns a gold item at or near pCoords in pRoom. Derives monster level from the room's level ID and game difficulty, resolves a nearby open tile via GetFreeCoordinatesWithFieldCoords (SPAWN_ITEM_COLLISION), then calls CreateItemInstance with a fully populated D2ItemGenContextStrc (gold class ID, mode=3, quality=INVALID). Clears ITEMFLAG_NEW on the created unit.
 // 1.14d mac: 001c4b16
-D2UnitStrc * __fastcall DROP_SpawnGoldInRoom(::SGAMEDATA * pGame, D2RoomStrc * pRoom, POINT * pCoords) {
+D2UnitStrc * __fastcall SpawnGoldInRoom(::SGAMEDATA * pGame, D2RoomStrc * pRoom, POINT * pCoords) {
     // Static local variables (originally global data)
-    static uint32_t gnGoldItemClassId; D2_STATIC_GUARD_BSS(gnGoldItemClassId, "D2Game::ITEMS::Items::Drop::DROP_SpawnGoldInRoom::gnGoldItemClassId");
+    static uint32_t gnGoldItemClassId; D2_STATIC_GUARD_BSS(gnGoldItemClassId, "D2Game::ITEMS::Items::Drop::SpawnGoldInRoom::gnGoldItemClassId");
 
     POINT ptCandidatePos;
     D2SeedStrc* pRoomSeed;
@@ -2360,7 +2360,7 @@ D2UnitStrc * __fastcall DROP_SpawnGoldInRoom(::SGAMEDATA * pGame, D2RoomStrc * p
       sItemGenCtx.usually_one = 1;
       sItemGenCtx.eQuality = QUALITY_INVALID;
       sItemGenCtx.nItemLevel = nMonsterLevel;
-      pUnit = ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
+      pUnit = CreateItemInstance(pGame, &sItemGenCtx, 0);
       if (pUnit) {
         D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_NEW, 0);
       }
@@ -2371,9 +2371,9 @@ D2UnitStrc * __fastcall DROP_SpawnGoldInRoom(::SGAMEDATA * pGame, D2RoomStrc * p
     return nullptr;
 }
 
-// Spawns an exceptional-tier item drop at the given map coordinates. Derives effective item level from the room's difficulty-adjusted monster level, rolls a class ID via ITEMDROP_RollExceptionalItemClass, finds the best free spawn tile near the coordinates, and calls ITEM_CreateItemInstance with the constructed D2ItemGenContextStrc.
+// Spawns an exceptional-tier item drop at the given map coordinates. Derives effective item level from the room's difficulty-adjusted monster level, rolls a class ID via ITEMDROP_RollExceptionalItemClass, finds the best free spawn tile near the coordinates, and calls CreateItemInstance with the constructed D2ItemGenContextStrc.
 // 1.14d mac: 001c4cc9
-D2UnitStrc * __fastcall DROP_SpawnArmorItem(::SGAMEDATA * pGame, D2RoomStrc * pRoom, POINT * pCoords, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, D2UnitStrc * pUnit) {
+D2UnitStrc * __fastcall SpawnArmorItem(::SGAMEDATA * pGame, D2RoomStrc * pRoom, POINT * pCoords, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, D2UnitStrc * pUnit) {
     POINT ptSpawnPos;
     POINT ptCandidatePos;
     D2SeedStrc* pRoomSeed;
@@ -2391,7 +2391,7 @@ D2UnitStrc * __fastcall DROP_SpawnArmorItem(::SGAMEDATA * pGame, D2RoomStrc * pR
       pRoomSeed = 0;
     }
 
-    int32_t nRolledClassId = ITEMDROP_RollArmorItemClass(pGame, pRoomSeed, nEffectiveItemLevel, nItemTypeFilter, bSkipRarityRoll);
+    int32_t nRolledClassId = RollArmorItemClass(pGame, pRoomSeed, nEffectiveItemLevel, nItemTypeFilter, bSkipRarityRoll);
     if (nRolledClassId >= 0) {
       D2RoomStrc* pSpawnRoom;
       ptCandidatePos = *pCoordsIn;
@@ -2411,16 +2411,16 @@ D2UnitStrc * __fastcall DROP_SpawnArmorItem(::SGAMEDATA * pGame, D2RoomStrc * pR
         sItemGenCtx.usually_one = 1;
         sItemGenCtx.eQuality = QUALITY_INVALID;
         sItemGenCtx.nItemLevel = nEffectiveItemLevel;
-        return ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
+        return CreateItemInstance(pGame, &sItemGenCtx, 0);
       }
     }
 
     return nullptr;
 }
 
-// Spawns a normal-quality item drop in the world. Rolls an item class from the treasure-class system (up to 6 retries) using the room seed and effective monster level, finds a free collision-clear tile near the requested coordinates, populates a D2ItemGenContextStrc, and calls ITEM_CreateItemInstance. Silently returns (no item) if no valid class rolls or no free tile is found.
+// Spawns a normal-quality item drop in the world. Rolls an item class from the treasure-class system (up to 6 retries) using the room seed and effective monster level, finds a free collision-clear tile near the requested coordinates, populates a D2ItemGenContextStrc, and calls CreateItemInstance. Silently returns (no item) if no valid class rolls or no free tile is found.
 // 1.14d mac: 001c4e6a
-D2UnitStrc * __fastcall DROP_SpawnWeaponItem(::SGAMEDATA * pGame, D2RoomStrc * pRoom, POINT * pCoords, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, D2UnitStrc * pUnit) {
+D2UnitStrc * __fastcall SpawnWeaponItem(::SGAMEDATA * pGame, D2RoomStrc * pRoom, POINT * pCoords, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, D2UnitStrc * pUnit) {
     const eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     int32_t nItemLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(eLevel, pGame->nDifficulty, pGame->bExpansion);
     if (nItemLevel > 1) {
@@ -2430,7 +2430,7 @@ D2UnitStrc * __fastcall DROP_SpawnWeaponItem(::SGAMEDATA * pGame, D2RoomStrc * p
     D2SeedStrc* pRoomSeed = pRoom ? &pRoom->sSeed : nullptr;
     int nItemClassId = -1;
     for (int i = 0; i < 6; ++i) {
-      nItemClassId = ITEMDROP_RollWeaponItemClass(pGame, pRoomSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll);
+      nItemClassId = RollWeaponItemClass(pGame, pRoomSeed, nItemLevel, nItemTypeFilter, bSkipRarityRoll);
       if (nItemClassId >= 0 && D2Common::ITEMS::Items::ItemsGetBitFieldAnd0x02(nItemClassId)) {
         break;
       }
@@ -2458,15 +2458,15 @@ D2UnitStrc * __fastcall DROP_SpawnWeaponItem(::SGAMEDATA * pGame, D2RoomStrc * p
         sItemGenCtx.usually_one = 1;
         sItemGenCtx.eQuality = QUALITY_INVALID;
         sItemGenCtx.nItemLevel = nItemLevel;
-        return ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
+        return CreateItemInstance(pGame, &sItemGenCtx, 0);
       }
     }
 
     return nullptr;
 }
 
-// Spawns a single elite/special drop item into the world near pCoords in pRoom. Derives an effective item level from the room's level id (clamped, monster-level-for-difficulty, or 1 in town/no level), then rolls an item class via ITEMDROP_RollEliteItemClass (using the room seed, treasure-class filter nTCFilter, monster level, and whether pUnit is a monster). Finds a nearby better room and a free collision-clear coordinate (GetFreeCoordinatesWithFieldCoords); if a valid spawn spot is found, fills a D2ItemGenContextStrc (mode 3, quality invalid/auto, the rolled class id and item level) and creates the item instance via ITEM_CreateItemInstance. Uses Fog GuardStack as the tail epilogue. No return; side effect is the new world item.
-D2UnitStrc * __fastcall DROP_SpawnMiscItem(::SGAMEDATA * pGame, D2RoomStrc * pRoom, POINT * pCoords, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, D2UnitStrc * pUnit) {
+// Spawns a single elite/special drop item into the world near pCoords in pRoom. Derives an effective item level from the room's level id (clamped, monster-level-for-difficulty, or 1 in town/no level), then rolls an item class via ITEMDROP_RollEliteItemClass (using the room seed, treasure-class filter nTCFilter, monster level, and whether pUnit is a monster). Finds a nearby better room and a free collision-clear coordinate (GetFreeCoordinatesWithFieldCoords); if a valid spawn spot is found, fills a D2ItemGenContextStrc (mode 3, quality invalid/auto, the rolled class id and item level) and creates the item instance via CreateItemInstance. Uses Fog GuardStack as the tail epilogue. No return; side effect is the new world item.
+D2UnitStrc * __fastcall SpawnMiscItem(::SGAMEDATA * pGame, D2RoomStrc * pRoom, POINT * pCoords, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, D2UnitStrc * pUnit) {
     BOOL _bIsTown;
     bool bIsTown;
     int32_t bIsMonsterFlag;
@@ -2502,7 +2502,7 @@ D2UnitStrc * __fastcall DROP_SpawnMiscItem(::SGAMEDATA * pGame, D2RoomStrc * pRo
       bIsMonsterFlag = 1;
     }
 
-    int32_t nRolledClassId = ITEMDROP_RollMiscItemClass(pGame, pRoomSeed, nEffectiveMonLevel, nItemTypeFilter, bSkipRarityRoll, bIsMonsterFlag);
+    int32_t nRolledClassId = RollMiscItemClass(pGame, pRoomSeed, nEffectiveMonLevel, nItemTypeFilter, bSkipRarityRoll, bIsMonsterFlag);
     ptCandidatePos = *pCoords;
     D2RoomStrc* pSpawnRoom = FindBestSpotToSpawnItem(pRoom, &ptCandidatePos, &ptSpawnPos, 1, 1);
     if (pSpawnRoom) {
@@ -2520,7 +2520,7 @@ D2UnitStrc * __fastcall DROP_SpawnMiscItem(::SGAMEDATA * pGame, D2RoomStrc * pRo
       sItemGenCtx.usually_one = 1;
       sItemGenCtx.eQuality = QUALITY_INVALID;
       sItemGenCtx.nItemLevel = nEffectiveMonLevel;
-      return ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
+      return CreateItemInstance(pGame, &sItemGenCtx, 0);
     }
     return nullptr;
 }
@@ -2548,9 +2548,9 @@ static D2_FORCEINLINE int GetLevelInline(D2UnitStrc * pUnit, eD2LevelId eLevel) 
     return nLevel > 1 ? nLevel : 1;
 }
 
-// Server-side: rolls and creates a reward/drop item instance to be dropped near a unit. Determines item level from the source unit (monster level, player level, or level-table mon level by difficulty/expansion; min 2) and writes it to *pnParam. If the unit carries a forced drop code, converts it to a class id; otherwise rolls an item class by level (for gold drops, retries up to 11 times until an Items.txt entry with the gold bitfield is found, then falls back to a normal class roll). Finds the best passable spawn spot in the unit's room, fills a D2ItemGenContextStrc (quality, position, level, class id) and calls ITEM_CreateItemInstance. If ppUnit is non-null, copies the 0x84-byte context out to it. Returns the created item unit (NULL on spawn-spot failure); halts with unrecoverable error on bad game ptr or bad item code.
+// Server-side: rolls and creates a reward/drop item instance to be dropped near a unit. Determines item level from the source unit (monster level, player level, or level-table mon level by difficulty/expansion; min 2) and writes it to *pnParam. If the unit carries a forced drop code, converts it to a class id; otherwise rolls an item class by level (for gold drops, retries up to 11 times until an Items.txt entry with the gold bitfield is found, then falls back to a normal class roll). Finds the best passable spawn spot in the unit's room, fills a D2ItemGenContextStrc (quality, position, level, class id) and calls CreateItemInstance. If ppUnit is non-null, copies the 0x84-byte context out to it. Returns the created item unit (NULL on spawn-spot failure); halts with unrecoverable error on bad game ptr or bad item code.
 // 1.14d mac: 001c5024
-D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2ItemQuality eQuality, int32_t * pnItemLevel, D2ItemGenContextStrc * pItemGenContextOut, int32_t nItemTypeFilter, int32_t bSkipRarityRoll) {
+D2UnitStrc * __fastcall RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2ItemQuality eQuality, int32_t * pnItemLevel, D2ItemGenContextStrc * pItemGenContextOut, int32_t nItemTypeFilter, int32_t bSkipRarityRoll) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9c7);
       exit(-1);
@@ -2565,15 +2565,15 @@ D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * 
     *pnItemLevel = GetLevelInline(pUnit, LEVEL_None);
     int32_t nItemClassId = -1;
     if (!pUnit->dwDropItemCode) {
-      nItemClassId = ITEMDROP_RollItemClassByLevel(pGame, pSeed, nItemTypeFilter, bSkipRarityRoll, bIsMonster, *pnItemLevel);
+      nItemClassId = sRollItemClassByLevel(pGame, pSeed, nItemTypeFilter, bSkipRarityRoll, bIsMonster, *pnItemLevel);
       if (eQuality == QUALITY_MAGIC) {
         int32_t nRollRetry = 0;
         D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
         while (!pItemsTxt || !(pItemsTxt->dwBitfield1 & 1)) {
           if (nRollRetry > 10) {
-            nItemClassId = ITEMDROP_RollWeaponItemClass(pGame, pSeed, *pnItemLevel, nItemTypeFilter, bSkipRarityRoll);
+            nItemClassId = RollWeaponItemClass(pGame, pSeed, *pnItemLevel, nItemTypeFilter, bSkipRarityRoll);
           } else {
-            nItemClassId = ITEMDROP_RollItemClassByLevel(pGame, pSeed, nItemTypeFilter, bSkipRarityRoll, bIsMonster, *pnItemLevel);
+            nItemClassId = sRollItemClassByLevel(pGame, pSeed, nItemTypeFilter, bSkipRarityRoll, bIsMonster, *pnItemLevel);
           }
 
           pItemsTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
@@ -2607,7 +2607,7 @@ D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * 
       sItemGenCtx.nItemClassid = nItemClassId;
       sItemGenCtx.dwMode = 3;
       sItemGenCtx.usually_one = 1;
-      D2UnitStrc* pItem = ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
+      D2UnitStrc* pItem = CreateItemInstance(pGame, &sItemGenCtx, 0);
       if (pItemGenContextOut) {
         *pItemGenContextOut = sItemGenCtx;
       }
@@ -2620,7 +2620,7 @@ D2UnitStrc * __fastcall ITEM_RewardItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * 
 
 // Explicit GuardStack((int)pCreatedItem) tail: return value is the newly-created item unit, or NULL on failure.
 // 1.14d mac: 001c5348
-D2UnitStrc * __fastcall ITEM_CreateFromTemplate(D2UnitStrc * pUnit, int32_t nItemClassId, ::SGAMEDATA * pGame, int32_t dwMode, eD2ItemQuality eQuality, BOOL bIgnoreFlag, BOOL bBoughtFlag, int32_t nItemLevel, int32_t nCreateParam, int32_t nInitSeed, int32_t nModSeed) {
+D2UnitStrc * __fastcall CreateFromTemplate(D2UnitStrc * pUnit, int32_t nItemClassId, ::SGAMEDATA * pGame, int32_t dwMode, eD2ItemQuality eQuality, BOOL bIgnoreFlag, BOOL bBoughtFlag, int32_t nItemLevel, int32_t nCreateParam, int32_t nInitSeed, int32_t nModSeed) {
     if (nItemLevel <= 0) {
       nItemLevel = 1;
     }
@@ -2651,7 +2651,7 @@ D2UnitStrc * __fastcall ITEM_CreateFromTemplate(D2UnitStrc * pUnit, int32_t nIte
       sItemGenCtx.nItemLevel = 1;
     }
 
-    D2UnitStrc* pCreatedItem = ITEM_CreateItemInstance(pGame, &sItemGenCtx, nCreateParam);
+    D2UnitStrc* pCreatedItem = CreateItemInstance(pGame, &sItemGenCtx, nCreateParam);
     if (pCreatedItem) {
       D2Common::ITEMS::Items::EditItemDataItemFlag(pCreatedItem, ITEMFLAG_IDENTIFIED, 1);
     }
@@ -2659,10 +2659,10 @@ D2UnitStrc * __fastcall ITEM_CreateFromTemplate(D2UnitStrc * pUnit, int32_t nIte
     return pCreatedItem;
 }
 
-// Server-side: probabilistically reduces an item's durability on use (attack/take-hit). Only acts on weapons/armor that have durability. Rolls the item-owner's RNG against a threshold (4, or 10 for throwables / expansion) — i.e. a chance-based decrement, not every hit. On a hit it lowers UNITSTAT_durability by 1: if still >0 it sets the new value (clamped to max) and refreshes; if it would drop to 0 it either breaks the item (sets durability 0) or, for stackable/quantity items (e.g. throwing weapons), decrements quantity and resets durability to max, sending the appropriate 0x3E item-stat updates to the client and running PLRMODES_CheckWeaponQuantityAndDurability when a stack is exhausted. pGame/pUnit=owner, pItem=item. Returns nothing; every exit leaves the last call's EAX.
+// Server-side: probabilistically reduces an item's durability on use (attack/take-hit). Only acts on weapons/armor that have durability. Rolls the item-owner's RNG against a threshold (4, or 10 for throwables / expansion) — i.e. a chance-based decrement, not every hit. On a hit it lowers UNITSTAT_durability by 1: if still >0 it sets the new value (clamped to max) and refreshes; if it would drop to 0 it either breaks the item (sets durability 0) or, for stackable/quantity items (e.g. throwing weapons), decrements quantity and resets durability to max, sending the appropriate 0x3E item-stat updates to the client and running PlrModesCheckWeaponQuantityAndDurability when a stack is exhausted. pGame/pUnit=owner, pItem=item. Returns nothing; every exit leaves the last call's EAX.
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 001c56cb
-void __fastcall ITEMS_ReduceDurability(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem) {
+void __fastcall ReduceDurability(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem) {
     int32_t _bIsThrowable;
     BOOL _bDurabilityBelowOne;
     bool bIsThrowable;
@@ -2715,13 +2715,13 @@ void __fastcall ITEMS_ReduceDurability(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       RefreshDurability(pGame, pItemUnit);
       D2Common::Stats::StatsEx::SetUnitStat(pItemUnit, UNITSTAT_durability, bIsArmor, 0);
       wStatLayer = 0;
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\Items.cpp", 0xc5a), pItemUnit, '\x01', 0x48, bIsArmor, wStatLayer);
+      GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\Items.cpp", 0xc5a), pItemUnit, '\x01', 0x48, bIsArmor, wStatLayer);
     } else {
       uint16_t wItemVersion;
       if (!bIsWeapon) {
         _bDurabilityBelowOne = D2Common::ITEMS::Items::CheckItemFlag(pItemUnit, ITEMFLAG_BROKEN, 0xc5f, ".\\ITEMS\\Items.cpp");
         if (!_bDurabilityBelowOne) {
-          ItemMode::ITEMMODE_BreakItem(pGame, pUnit, pItemUnit);
+          ItemMode::BreakItem(pGame, pUnit, pItemUnit);
           return;
         }
       }
@@ -2734,23 +2734,23 @@ void __fastcall ITEMS_ReduceDurability(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
           D2Common::Stats::StatsEx::SetUnitStat(pItemUnit, UNITSTAT_quantity, bIsArmor, 0);
           wStatLayer = 0;
           _bIsThrowable = 0x46;
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\Items.cpp", 0xc70), pItemUnit, true, _bIsThrowable, bIsArmor, wStatLayer);
+          GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\Items.cpp", 0xc70), pItemUnit, true, _bIsThrowable, bIsArmor, wStatLayer);
           bIsArmor = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItemUnit);
           D2Common::Stats::StatsEx::SetUnitStat(pItemUnit, UNITSTAT_durability, bIsArmor, 0);
           wStatLayer = 0;
           _bIsThrowable = 0x48;
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\Items.cpp", 0xc73), pItemUnit, '\x01', _bIsThrowable, bIsArmor, wStatLayer);
+          GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\Items.cpp", 0xc73), pItemUnit, '\x01', _bIsThrowable, bIsArmor, wStatLayer);
         } else {
           D2Common::Stats::StatsEx::SetUnitStat(pItemUnit, UNITSTAT_durability, 0, 0);
           wStatLayer = 0;
           bIsWeapon = 0;
           _bIsThrowable = 0x48;
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\Items.cpp", 0xc78), pItemUnit, '\x01', _bIsThrowable, bIsWeapon, wStatLayer);
+          GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\Items.cpp", 0xc78), pItemUnit, '\x01', _bIsThrowable, bIsWeapon, wStatLayer);
           D2Common::Stats::StatsEx::SetUnitStat(pItemUnit, UNITSTAT_quantity, 0, 0);
           wStatLayer = 0;
           _bIsThrowable = 0x46;
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\Items.cpp", 0xc7b), pItemUnit, '\x01', _bIsThrowable, bIsArmor, wStatLayer);
-          PLAYER::PlayerModes::PLRMODES_CheckWeaponQuantityAndDurability(pGame, pUnit);
+          GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\Items.cpp", 0xc7b), pItemUnit, '\x01', _bIsThrowable, bIsArmor, wStatLayer);
+          PLAYER::PlayerModes::PlrModesCheckWeaponQuantityAndDurability(pGame, pUnit);
         }
 
         nCurDurability = D2Common::ITEMS::Items::GetMaxStack(pItemUnit);
@@ -2765,13 +2765,13 @@ void __fastcall ITEMS_ReduceDurability(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       D2Common::Stats::StatsEx::SetUnitStat(pItemUnit, UNITSTAT_durability, 0, 0);
       bIsArmor = 0;
       wStatLayer = 0;
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\Items.cpp", 0xc87), pItemUnit, '\x01', 0x48, bIsArmor, wStatLayer);
+      GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\Items.cpp", 0xc87), pItemUnit, '\x01', 0x48, bIsArmor, wStatLayer);
     }
 }
 
-// Splits nGoldAmount across up to nMaxPiles gold-item units dropped near pUnit's position. Each iteration creates a gold item via ITEM_CreateFromTemplate, caps the pile amount to the inventory gold limit if the recipient is a player, sets UNITSTAT_gold, and calls DropItem to place it at a collision-free nearby tile. Fills pUnitTable with created item pointers and updates *pnUnitCount. Uses the room collision system to find free coordinates; exits early if no free tile is found or the pile cap is reached.
+// Splits nGoldAmount across up to nMaxPiles gold-item units dropped near pUnit's position. Each iteration creates a gold item via CreateFromTemplate, caps the pile amount to the inventory gold limit if the recipient is a player, sets UNITSTAT_gold, and calls DropItem to place it at a collision-free nearby tile. Fills pUnitTable with created item pointers and updates *pnUnitCount. Uses the room collision system to find free coordinates; exits early if no free tile is found or the pile cap is reached.
 // 1.14d mac: 001c5d78
-void __fastcall DROP_SpawnGoldPiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nGoldAmount, D2UnitStrc * * pUnitTable, int * pnUnitCount, int32_t nMaxPiles) {
+void __fastcall SpawnGoldPiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nGoldAmount, D2UnitStrc * * pUnitTable, int * pnUnitCount, int32_t nMaxPiles) {
     D2UnitStrc* pGoldItem;
     POINT ptUnitCoords;
     POINT ptSpawnPos;
@@ -2810,7 +2810,7 @@ void __fastcall DROP_SpawnGoldPiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
         return;
       }
 
-      pGoldItem = ITEM_CreateFromTemplate(pUnit, nGoldClassId, pGameSaved, 4, QUALITY_NORMAL, 1, 1, 1, 0, 0, 0);
+      pGoldItem = CreateFromTemplate(pUnit, nGoldClassId, pGameSaved, 4, QUALITY_NORMAL, 1, 1, 1, 0, 0, 0);
       if (pGoldItem) {
         if (nPileAmount < 0) {
           D2Common::Stats::StatsEx::SetUnitStat(pGoldItem, UNITSTAT_gold, 0, 0);
@@ -2826,9 +2826,9 @@ void __fastcall DROP_SpawnGoldPiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
     } while ((uint32_t)nGoldAllocated < nGoldRemaining);
 }
 
-// Creates and drops an 'ear' trophy item when a player dies in PvP. Converts "ear " item code, finds spawn spot near corpse, creates item with victim's level (stat 0xC), drops it on the ground. Called from PLRMODES_Death.
+// Creates and drops an 'ear' trophy item when a player dies in PvP. Converts "ear " item code, finds spawn spot near corpse, creates item with victim's level (stat 0xC), drops it on the ground. Called from PlrModesDeath.
 // 1.14d mac: 001c61d5
-void __fastcall ITEM_DropEarOnPvpDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall DropEarOnPvpDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     POINT ptUnitPos;
     POINT ptSpawnPos;
     int32_t nEarClassId;
@@ -2850,7 +2850,7 @@ void __fastcall ITEM_DropEarOnPvpDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
       return;
     }
 
-    D2UnitStrc* pUnit_00 = ITEM_CreateFromTemplate(pUnit, nEarClassId, pGame, 4, QUALITY_NORMAL, 1, 1, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0), 0, 0, 0);
+    D2UnitStrc* pUnit_00 = CreateFromTemplate(pUnit, nEarClassId, pGame, 4, QUALITY_NORMAL, 1, 1, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0), 0, 0, 0);
     if (!pUnit_00) {
       return;
     }
@@ -2862,14 +2862,14 @@ using ::D2Common::Units::GetGUIDInline;
 
 // Two explicit GuardStack tails: GuardStack((int)pClonedItem) on success, GuardStack(0) on failure. Returns the cloned item unit or NULL.
 // 1.14d mac: 001c6400
-D2UnitStrc * __fastcall ITEM_CloneFromSerializedData(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pSourceItem, BOOL bCloneSockets) {
+D2UnitStrc * __fastcall DuplicateFromSerializedData(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pSourceItem, BOOL bCloneSockets) {
     uint8_t aSerializedItemData[1024];
     D2UnitDataItemDetailsStrc stItemDetails;
     int nBytesConsumed;
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     size_t nSerializedSize = D2Common::ITEMS::Items::SerializeItem(pUnit, aSerializedItemData, 0x400, (D2StatListExStrc*)0x1, 1, 0);
     D2Common::ITEMS::Items::ExtractItemDetails(aSerializedItemData, nSerializedSize, 1, &stItemDetails);
-    D2UnitStrc* pClonedItem = ITEM_CreateFromSaveData(pGame, pRoom, aSerializedItemData, nSerializedSize, 1, &stItemDetails, &nBytesConsumed, 0x60);
+    D2UnitStrc* pClonedItem = ITEMSCreateEx(pGame, pRoom, aSerializedItemData, nSerializedSize, 1, &stItemDetails, &nBytesConsumed, 0x60);
     if (!pClonedItem) {
       return nullptr;
     }
@@ -2882,7 +2882,7 @@ D2UnitStrc * __fastcall ITEM_CloneFromSerializedData(::SGAMEDATA * pGame, D2Unit
       int nUsedSocketCount = stItemDetails.usedSockets;
       for (int nSocket = 0; nSocket < nUsedSocketCount; ++nSocket) {
         D2Common::ITEMS::Items::ExtractItemDetails(pSocketDataCursor, nSerializedSize, 1, &stItemDetails);
-        D2UnitStrc* pSocketedGem = ITEM_CreateFromSaveData(pGame, nullptr, pSocketDataCursor, nSerializedSize, 1, &stItemDetails, &nBytesConsumed, 0x60);
+        D2UnitStrc* pSocketedGem = ITEMSCreateEx(pGame, nullptr, pSocketDataCursor, nSerializedSize, 1, &stItemDetails, &nBytesConsumed, 0x60);
         if (!pSocketedGem) {
           return nullptr;
         }
@@ -2904,22 +2904,22 @@ D2UnitStrc * __fastcall ITEM_CloneFromSerializedData(::SGAMEDATA * pGame, D2Unit
 
     D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, ITEMFLAG_MAGICAL, 1);
     int nReplenishDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pClonedItem, UNITSTAT_item_replenish_durability, 0);
-    if (nReplenishDurability && !GAME::Event::EVENT_GetTimerFrame(pGame, pClonedItem, UNITEVENTCALLBACK_STATREGEN)) {
+    if (nReplenishDurability && !GAME::Event::GetTimerFrame(pGame, pClonedItem, UNITEVENTCALLBACK_STATREGEN)) {
       GAME::Event::SetEvent(pGame, pClonedItem, 3, pGame->dwGameFrame + 0x9c4 / nReplenishDurability + 1, 0, 0);
     }
 
     int nReplenishQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pClonedItem, UNITSTAT_item_replenish_quantity, 0);
-    if (nReplenishQuantity && !GAME::Event::EVENT_GetTimerFrame(pGame, pClonedItem, UNITEVENTCALLBACK_STATREGEN)) {
+    if (nReplenishQuantity && !GAME::Event::GetTimerFrame(pGame, pClonedItem, UNITEVENTCALLBACK_STATREGEN)) {
       GAME::Event::SetEvent(pGame, pClonedItem, 3, pGame->dwGameFrame + 0x9c4 / nReplenishQuantity + 1, 0, 0);
     }
 
-    UNIT::ITEM_ClearFlagsAndCommands(pGame, pClonedItem);
+    UNIT::ItemClearFlagsAndCommands(pGame, pClonedItem);
     D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pClonedItem, ITEMCMD_DELETE, 0);
     return pClonedItem;
 }
 
 // Three explicit GuardStack tails: GuardStack(0) on two early-out failure paths, GuardStack((int)pNewItem) on success. Matches its own doc comment: "Returns D2UnitStrc* or NULL on failure."
-static D2UnitStrc * __stdcall ITEMGEN_CreateItemFromClassIdAndQuality(int32_t nItemClassId, D2UnitStrc * pUnit, ::SGAMEDATA * pGame, eD2ItemQuality eQuality, int32_t dwFileIndex, int32_t nFlags) {
+static D2UnitStrc * __stdcall sCreateItemFromClassIdAndQuality(int32_t nItemClassId, D2UnitStrc * pUnit, ::SGAMEDATA * pGame, eD2ItemQuality eQuality, int32_t dwFileIndex, int32_t nFlags) {
     eD2LevelId eLevelId;
     ::SGAMEDATA* pUnitGame;
     D2UnitStrc* pNewItem;
@@ -2983,7 +2983,7 @@ static D2UnitStrc * __stdcall ITEMGEN_CreateItemFromClassIdAndQuality(int32_t nI
     }
 
     sItemGenCtx.nFlags |= nFlags;
-    pNewItem = ITEM_CreateItemInstance(pGame, &sItemGenCtx, 0);
+    pNewItem = CreateItemInstance(pGame, &sItemGenCtx, 0);
     return pNewItem;
 }
 
@@ -2996,9 +2996,9 @@ static D2_FORCEINLINE uint16_t RollItemToDrop_InheritRatio(uint16_t nParent, uin
     return nRatio;
 }
 
-// TC iteration engine. 64-deep stack for nested TCs. NoDrop scales exponentially with party size (ratio^players). Classic: linear weight scan. Expansion: binary search on cumulative weights. Quality modifiers propagate through nesting (max of parent/child). Handles gold (0x01), quiver (0x02), nested TC (0x04) flags. Item generation via ITEMGEN_CreateItemFromClassIdAndQuality.
+// TC iteration engine. 64-deep stack for nested TCs. NoDrop scales exponentially with party size (ratio^players). Classic: linear weight scan. Expansion: binary search on cumulative weights. Quality modifiers propagate through nesting (max of parent/child). Handles gold (0x01), quiver (0x02), nested TC (0x04) flags. Item generation via sCreateItemFromClassIdAndQuality.
 // 1.14d mac: 001c6747
-void __fastcall SERVER_ITEM_RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, D2ParsedTreasureClassStrc * pTreasure, eD2ItemQuality eQuality, int32_t nVictimLevel, int32_t bIsItemFindDrop, D2UnitStrc * * pUnitTable, int * pUnitIndex, int32_t nItemsCountToGenerate) {
+void __fastcall RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, D2ParsedTreasureClassStrc * pTreasure, eD2ItemQuality eQuality, int32_t nVictimLevel, int32_t bIsItemFindDrop, D2UnitStrc * * pUnitTable, int * pUnitIndex, int32_t nItemsCountToGenerate) {
     D2TCStackEntryStrc aTCStack[64];
     int nItemsDropped;
     const int bIsExpansion = pGame->bExpansion;
@@ -3056,7 +3056,7 @@ void __fastcall SERVER_ITEM_RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUn
               if (pAttacker
                   && ((pOwner = UnitGetType(pAttacker) != UNIT_PLAYER ? Ai::AiGeneral::GetOwnerUnit(pAttacker) : pAttacker) != nullptr)
                   && UnitGetType(pOwner) == UNIT_PLAYER) {
-                nPlayerCount = UNIT::Party::PARTY_GetLivingPartyMemberCountInSameLevel(pGame, pOwner);
+                nPlayerCount = UNIT::Party::GetLivingPartyMemberCountInSameLevel(pGame, pOwner);
                 if (nPlayerCount <= 1) {
                   goto single_party;
                 }
@@ -3067,7 +3067,7 @@ void __fastcall SERVER_ITEM_RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUn
               single_party:
                 nPlayerCount = 1;
               }
-              nPlayerCount += (PLAYER::Player::SERVER_GAME_CountPlayers(pGame) - nPlayerCount) / 2;
+              nPlayerCount += (PLAYER::Player::CountPlayers(pGame) - nPlayerCount) / 2;
               if (pUnit && D2Common::Units::GetType(pUnit) == UNIT_MONSTER) {
                 int nMonsterPlayerCount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_monster_playercount, 0);
                 if (nMonsterPlayerCount < 1) {
@@ -3232,7 +3232,7 @@ void __fastcall SERVER_ITEM_RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUn
           } else {
             eItemQuality = eQuality;
             if (eItemQuality == QUALITY_INVALID) {
-              eItemQuality = GAME_GetItemQuality(pGame, pUnit, pAttacker, aTCStack[nTCStackDepth].aQualityRatios, nVictimLevel, nItemClassId);
+              eItemQuality = sGetItemQuality(pGame, pUnit, pAttacker, aTCStack[nTCStackDepth].aQualityRatios, nVictimLevel, nItemClassId);
             }
           }
 
@@ -3254,7 +3254,7 @@ void __fastcall SERVER_ITEM_RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUn
             nItemClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(0x2064736c);
           }
 
-          D2UnitStrc* pItem = ITEMGEN_CreateItemFromClassIdAndQuality(nItemClassId, pUnit, pGame, eItemQuality, nFileIndex, nDropFlags);
+          D2UnitStrc* pItem = sCreateItemFromClassIdAndQuality(nItemClassId, pUnit, pGame, eItemQuality, nFileIndex, nDropFlags);
           if (pItem) {
             if (D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_Gold) && (uint16_t)pTC->pEntries[nIndex].nItemLinkNodeId) {
               GAME::Server::SetStat(pItem, UNITSTAT_gold, D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_gold, 0) * (uint16_t)pTC->pEntries[nIndex].nItemLinkNodeId >> 8);
@@ -3268,7 +3268,7 @@ void __fastcall SERVER_ITEM_RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUn
               return;
             }
 
-            ITEM_ApplyGoldBonus(pItem, pAttacker);
+            sApplyGoldBonus(pItem, pAttacker);
           }
         }
       }
@@ -3276,7 +3276,7 @@ void __fastcall SERVER_ITEM_RollItemToDrop(::SGAMEDATA * pGame, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 001c76f7
-void __fastcall SERVER_ITEM_RollItemAndGetTreasureClass(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, uint16_t nSelectedTC, eD2ItemQuality eQuality, int32_t nVictimLevel, BOOL bIsItemFindDrop, D2UnitStrc * * pUnitTable, int * pUnitIndex, int32_t nItemsCountToGenerate) {
+void __fastcall RollItemAndGetTreasureClass(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, uint16_t nSelectedTC, eD2ItemQuality eQuality, int32_t nVictimLevel, BOOL bIsItemFindDrop, D2UnitStrc * * pUnitTable, int * pUnitIndex, int32_t nItemsCountToGenerate) {
     int pnMonsterLevel = 0;
     if (pGame->bExpansion && pGame->nDifficulty > 0 && pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       D2MonStatsTxt* pMonStatsTxt;
@@ -3291,37 +3291,37 @@ void __fastcall SERVER_ITEM_RollItemAndGetTreasureClass(::SGAMEDATA * pGame, D2U
       return;
     }
 
-    SERVER_ITEM_RollItemToDrop(pGame, pUnit, pAttacker, pTreasure, eQuality, nVictimLevel, bIsItemFindDrop, pUnitTable, pUnitIndex, nItemsCountToGenerate);
+    RollItemToDrop(pGame, pUnit, pAttacker, pTreasure, eQuality, nVictimLevel, bIsItemFindDrop, pUnitTable, pUnitIndex, nItemsCountToGenerate);
 }
 
 // 1.14d mac: 001c5d13
-void __fastcall DROP_SpawnGoldOnGround(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nGoldAmount) {
+void __fastcall SpawnGoldOnGround(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nGoldAmount) {
     D2UnitStrc* apGoldPiles[32];
-    DROP_SpawnGoldPiles(pGame, pUnit, nGoldAmount, apGoldPiles, &nGoldAmount, 0x20);
+    SpawnGoldPiles(pGame, pUnit, nGoldAmount, apGoldPiles, &nGoldAmount, 0x20);
 }
 
 // 1.14d mac: 001c6002
-void __fastcall ITEM_GiveGoldOrDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nGoldAmount) {
+void __fastcall GiveGoldOrDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nGoldAmount) {
     D2UnitStrc* apGoldPileUnits[32];
     ::SGAMEDATA* pGameSaved = pGame;
     uint32_t nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit);
     uint32_t nCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
     if (nCurrentGold == nGoldLimit) {
-      DROP_SpawnGoldPiles(pGameSaved, pUnit, nGoldAmount, apGoldPileUnits, &nGoldAmount, 0x20);
+      SpawnGoldPiles(pGameSaved, pUnit, nGoldAmount, apGoldPileUnits, &nGoldAmount, 0x20);
       return;
     }
     if (nCurrentGold + nGoldAmount > nGoldLimit) {
       UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_gold, nGoldLimit - nCurrentGold);
-      DROP_SpawnGoldPiles(pGameSaved, pUnit, nCurrentGold - nGoldLimit + nGoldAmount, apGoldPileUnits, &nGoldAmount, 0x20);
+      SpawnGoldPiles(pGameSaved, pUnit, nCurrentGold - nGoldLimit + nGoldAmount, apGoldPileUnits, &nGoldAmount, 0x20);
       return;
     }
 
     UNIT::Party::ChangeGoldForPlayer(pUnit, UNITSTAT_gold, nGoldAmount);
 }
 
-static void * keep_00555d00 = (0 ? (ITEMDROP_GetDropListEntry(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_00557a70 = (0 ? (ITEM_RollVariantGraphic(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00557fc0 = (0 ? (thunk_IterateAllUnits(*(::SGAMEDATA * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
+static void * keep_00555d00 = (0 ? (sGetDropListEntry(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00557a70 = (0 ? (sRollVariantGraphic(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00557fc0 = (0 ? (sIterateAllUnitsThunk(*(::SGAMEDATA * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
 static void * keep_00558b40 = (0 ? (ITEM_FreeGroundItem(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::ITEMS::Items::Drop

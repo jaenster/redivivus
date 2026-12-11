@@ -374,7 +374,7 @@ void __fastcall QuestFxRadamentDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       nPosX = 0;
     }
 
-    SKILLS::SkillsServer::SKILLS_CreateMissileAtTarget(pGame, pUnit, SKILL_Attack, 1, MISSILE_Radamentdeath, nPosX, nPosY);
+    SKILLS::SkillsServer::CreateMissileAtTarget(pGame, pUnit, SKILL_Attack, 1, MISSILE_Radamentdeath, nPosX, nPosY);
 }
 
 // Finds object 0x182 (Uber Tristram pentagram) in neighboring rooms and fires a MISSILE_Orbmist at it. Sets the missile's target X to the object's GUID and clears the room's portal flag. If missile creation fails and the object is in Death mode, schedules an object respawn event.
@@ -486,8 +486,8 @@ void __fastcall UberTristramCheckDeathAndDropLoot(::SGAMEDATA * pGame, D2UnitStr
     }
 
     pUnit->dwDropItemCode = 0x20326d63;
-    D2UnitStrc* pDroppedItem = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pGame, pUnit, QUALITY_UNIQUE, (int32_t*)&pGameLocal, nullptr, -1, 0);
-    ITEMS::ItemMode::ITEMMODE_RechargeItem(pGame, nullptr, pDroppedItem);
+    D2UnitStrc* pDroppedItem = ITEMS::Items::Drop::RewardItemToDrop(pGame, pUnit, QUALITY_UNIQUE, (int32_t*)&pGameLocal, nullptr, -1, 0);
+    ITEMS::ItemMode::RechargeItem(pGame, nullptr, pDroppedItem);
     pUnit->dwDropItemCode = 0x20647473;
     nClassId = pGame->nClientsCount;
     if (nClassId <= 0) {
@@ -495,7 +495,7 @@ void __fastcall UberTristramCheckDeathAndDropLoot(::SGAMEDATA * pGame, D2UnitStr
     }
 
     do {
-      ITEMS::Items::Drop::ITEM_RewardItemToDrop(pGame, pUnit, QUALITY_NORMAL, (int32_t*)&pGameLocal, nullptr, -1, 0);
+      ITEMS::Items::Drop::RewardItemToDrop(pGame, pUnit, QUALITY_NORMAL, (int32_t*)&pGameLocal, nullptr, -1, 0);
       nClassId--;
     } while (nClassId);
 }

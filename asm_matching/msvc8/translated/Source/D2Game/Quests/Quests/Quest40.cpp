@@ -29,7 +29,7 @@ uint32_t __fastcall SuperUniquesHardcodedGetSuperUniqueIndex(uint32_t nHardcoded
     return -1;
 }
 
-// Quest 40 (Act V Nihlathak/Anya rescue) gossip handler [0]. Dispatches NPC gossip lines for Drehya, Malah, Nihlathak Town NPC, and Qualkehk based on the NPC's monster class ID. Checks whether the player has already spoken with each NPC via PLAYER_CheckIfSpokenWithNPC and selects the appropriate gossip variant (0=default, 1=alt, 2=idx) via AddGossipMessageOnMonster. Silent for unrecognised NPCs.
+// Quest 40 (Act V Nihlathak/Anya rescue) gossip handler [0]. Dispatches NPC gossip lines for Drehya, Malah, Nihlathak Town NPC, and Qualkehk based on the NPC's monster class ID. Checks whether the player has already spoken with each NPC via CheckIfSpokenWithNPC and selects the appropriate gossip variant (0=default, 1=alt, 2=idx) via AddGossipMessageOnMonster. Silent for unrecognised NPCs.
 // 1.14d mac: 0023a060
 void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     eD2MonsterClassId nMonStatsId;
@@ -70,7 +70,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
         return;
     }
 
-    BOOL bSpokenWithNpc = PLAYER::PlayerIntro::PLAYER_CheckIfSpokenWithNPC(pUnit, pQuestArgs->pGame, nMonStatsId);
+    BOOL bSpokenWithNpc = PLAYER::PlayerIntro::CheckIfSpokenWithNPC(pUnit, pQuestArgs->pGame, nMonStatsId);
     if (bSpokenWithNpc) {
       return;
     }
@@ -96,7 +96,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     if (nTargetClassId == 0x201) {
       BOOL bSpokenWithNpc;
-      bSpokenWithNpc = PLAYER::PlayerIntro::PLAYER_CheckIfSpokenWithNPC(pUnit, pQuestData->pGame, 0x201);
+      bSpokenWithNpc = PLAYER::PlayerIntro::CheckIfSpokenWithNPC(pUnit, pQuestData->pGame, 0x201);
       if (!bSpokenWithNpc) {
         return true;
       }
@@ -105,7 +105,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     return false;
 }
 
-// Quest 40 (Siege on Harrogath) NPC-gossip callback. Dispatches on monster-class ID and dialog message index. For Drehya, Malah, Town (Korlic?), Qualkehk, and Deckard Cain: if the matching message index is spoken, calls PLAYER_SetSpokenWithNPC. Special Malah path also fetches the SiegeOnHaggorath quest data and sets nStateFlag=1 on first introduction (gate: bIsNotIntroduction && nStateFlag==0).
+// Quest 40 (Siege on Harrogath) NPC-gossip callback. Dispatches on monster-class ID and dialog message index. For Drehya, Malah, Town (Korlic?), Qualkehk, and Deckard Cain: if the matching message index is spoken, calls SetSpokenWithNPC. Special Malah path also fetches the SiegeOnHaggorath quest data and sets nStateFlag=1 on first introduction (gate: bIsNotIntroduction && nStateFlag==0).
 // 1.14d mac: 00239f2f
 void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     eD2MonsterClassId nMonStatsId = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
@@ -113,17 +113,17 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     switch (nMonStatsId) {
       case MonsterUnitDeckardCain6:
         if (nMsgIndex == 0x4e23) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
       case MonsterUnitDrehya1:
         if (nMsgIndex == 0x4e2e) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
       case MonsterUnitMalah:
         if (nMsgIndex == 0x4e47 || nMsgIndex == 0x4e46 || nMsgIndex == 0x4e45) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
           D2QuestDataStrc* pSiegeQuestData = GetQuestDataByQuestNoInternal(pQuestArgs->pGame, QUESTINT_SiegeOnHaggorath);
           if (pSiegeQuestData && !pSiegeQuestData->nStateFlag && pSiegeQuestData->bIsNotIntroduction) {
             pSiegeQuestData->nStateFlag = 1;
@@ -132,12 +132,12 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         break;
       case MonsterUnitTown:
         if (nMsgIndex == 0x4e56 || nMsgIndex == 0x4e55 || nMsgIndex == 0x4e57) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
       case MonsterUnitQualkehk:
         if (nMsgIndex == 0x4e63 || nMsgIndex == 0x4e62 || nMsgIndex == 0x4e61) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
     }

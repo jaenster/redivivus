@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Unit/SUnitMsg.cpp",
   "functions": [
     {
-      "name": "PLAYER_SetStartingLevelForAct",
+      "name": "sPlayerSetStartingLevelForAct",
       "address": "005706a0",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "PLAYER_SetStartingLevelForAct",
-        "DAMAGE_SetUnitToLevel"
+        "sPlayerSetStartingLevelForAct",
+        "DamageSetUnitToLevel"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "name": "PLAYER_InitBaseStats",
+      "name": "PlayerInitBaseStats",
       "address": "005706d0",
       "lines": [
         {
@@ -50,10 +50,10 @@
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
         "GetAct",
-        "PLAYER_InitBaseStats",
+        "PlayerInitBaseStats",
         "SetUnitStat",
         "ExperienceGetLineLevel",
-        "DAMAGE_SetUnitToLevel"
+        "DamageSetUnitToLevel"
       ],
       "usedTypes": [
         "D2CharStatsTxt",
@@ -78,7 +78,7 @@
       ]
     },
     {
-      "name": "thunk_NET_D2GS_SERVER_Send_0x75_PlayerPartyInfo",
+      "name": "SendPlayerPartyInfoThunk",
       "address": "00570850",
       "lines": [
         {
@@ -88,8 +88,8 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "thunk_NET_D2GS_SERVER_Send_0x75_PlayerPartyInfo",
-        "NET_D2GS_SERVER_Send_0x75_UPDATEROSTER"
+        "SendPlayerPartyInfoThunk",
+        "SendUpdateRoster"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -136,7 +136,7 @@
       ]
     },
     {
-      "name": "PLAYERSTATS_LevelUp",
+      "name": "PlayerStatsLevelUp",
       "address": "00570880",
       "lines": [
         {
@@ -146,7 +146,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "PLAYERSTATS_LevelUp",
+        "PlayerStatsLevelUp",
         "GetUnitStat",
         "StatsGetCurrentStat",
         "GetLevelFromExperience",
@@ -156,10 +156,10 @@
         "GetMaxManaFromUnit",
         "GetMaxStaminaFromUnit",
         "AddUnitStat",
-        "SUNITPROXY_RefreshGambleForAllNpcs",
-        "SetupUpdateEvent_AttachEventSound",
+        "RefreshGambleForAllNpcs",
+        "InitUpdateEventAttachEventSound",
         "IterateAllUnits",
-        "ITEMMODE_RecalcAllEquippedStats",
+        "RecalcAllEquippedStats",
         "UpdatePlayerItemState",
         "GetPlayerName"
       ],
@@ -209,7 +209,7 @@
       ]
     },
     {
-      "name": "PLAYER_AddEnergyStatPoints",
+      "name": "sPlayerAddEnergyStatPoints",
       "address": "00570a80",
       "lines": [
         {
@@ -219,7 +219,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "PLAYER_AddEnergyStatPoints",
+        "sPlayerAddEnergyStatPoints",
         "AddUnitStat",
         "StatsGetCurrentStat",
         "SetUnitStat"
@@ -266,7 +266,7 @@
       ]
     },
     {
-      "name": "PLAYER_AddVitalityStatPoints",
+      "name": "sPlayerAddVitalityStatPoints",
       "address": "00570b60",
       "lines": [
         {
@@ -276,7 +276,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "PLAYER_AddVitalityStatPoints",
+        "sPlayerAddVitalityStatPoints",
         "AddUnitStat",
         "StatsGetCurrentStat",
         "SetUnitStat"
@@ -313,8 +313,8 @@
         "GetUnitStat",
         "AddUnitStat",
         "RoomLinkUnitToUpdateList",
-        "PLAYER_AddEnergyStatPoints",
-        "PLAYER_AddVitalityStatPoints"
+        "sPlayerAddEnergyStatPoints",
+        "sPlayerAddVitalityStatPoints"
       ],
       "usedTypes": [
         "D2CharStatsTxt",
@@ -335,7 +335,7 @@
       ]
     },
     {
-      "name": "PLAYER_AssignStatPoint",
+      "name": "PlayerAssignStatPoint",
       "address": "00570d60",
       "lines": [
         {
@@ -345,12 +345,12 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "PLAYER_AssignStatPoint",
+        "PlayerAssignStatPoint",
         "StatsGetCurrentStat",
         "AddUnitStat",
         "RoomLinkUnitToUpdateList",
-        "PLAYER_AddEnergyStatPoints",
-        "PLAYER_AddVitalityStatPoints"
+        "sPlayerAddEnergyStatPoints",
+        "sPlayerAddVitalityStatPoints"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -383,7 +383,7 @@
       ]
     },
     {
-      "name": "PLAYER_SendStateListToClient",
+      "name": "PlayerSendStateListToClient",
       "address": "00570e30",
       "lines": [
         {
@@ -393,7 +393,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "PLAYER_SendStateListToClient",
+        "PlayerSendStateListToClient",
         "UnitGetStateListStateFlagsThunk",
         "memcpy",
         "InitBitBuffer",
@@ -402,7 +402,7 @@
         "WriteValueToBitBuffer",
         "GetStatsByState",
         "CopyStatsToBuffer",
-        "NET_D2GS_SERVER_Send_0xAA_AddUnit_0xA8_SetState",
+        "SendAddUnit0xA8SetState",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -432,7 +432,7 @@
       ]
     },
     {
-      "name": "PLAYER_SendStateDeltaToClient",
+      "name": "PlayerSendStateDeltaToClient",
       "address": "005711d0",
       "lines": [
         {
@@ -442,19 +442,19 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "PLAYER_SendStateDeltaToClient",
+        "PlayerSendStateDeltaToClient",
         "StatesAssertGetGfxFlags",
         "memcpy",
         "GetLowestSetBitIndex",
         "StatsGetState",
-        "NET_D2GS_SERVER_Send_0xA9_UNITSTATE_OFF_EX",
+        "SendUnitStateOffEx",
         "GetStatsByState",
-        "NET_D2GS_SERVER_Send_0xA7_UNITSTATE_ON_EX",
+        "SendUnitStateOnEx",
         "CopyStatsToBuffer",
         "InitBitBuffer",
         "WriteValueToBitBuffer",
         "GetNextPositon",
-        "NET_D2GS_SERVER_Send_0xAA_AddUnit_0xA8_SetState",
+        "SendAddUnit0xA8SetState",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -485,7 +485,7 @@
       ]
     },
     {
-      "name": "PLAYER_SendStateUpdate",
+      "name": "PlayerSendStateUpdate",
       "address": "00571580",
       "lines": [
         {
@@ -495,9 +495,9 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "PLAYER_SendStateUpdate",
-        "PLAYER_SendStateListToClient",
-        "PLAYER_SendStateDeltaToClient"
+        "PlayerSendStateUpdate",
+        "PlayerSendStateListToClient",
+        "PlayerSendStateDeltaToClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -521,7 +521,7 @@
       ]
     },
     {
-      "name": "PLAYER_SendOverlayToClient",
+      "name": "PlayerSendOverlayToClient",
       "address": "005715a0",
       "lines": [
         {
@@ -531,10 +531,10 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "PLAYER_SendOverlayToClient",
+        "PlayerSendOverlayToClient",
         "GetStatsByFlags",
         "GetStatByState",
-        "NET_D2GS_SERVER_Send_0x11_UnitDoOverlay"
+        "SendUnitDoOverlay"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -566,7 +566,7 @@
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
         "SendRemoveObject",
-        "NET_D2GS_SERVER_Send_0x0A_REMOVEUNIT"
+        "SendRemoveUnit"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -585,7 +585,7 @@
       ]
     },
     {
-      "name": "PLAYER_SendHoverTextToClient",
+      "name": "PlayerSendHoverTextToClient",
       "address": "00571620",
       "lines": [
         {
@@ -595,16 +595,16 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "PLAYER_SendHoverTextToClient",
-        "CLIENT_GetGame",
-        "CLIENTS_GetControlUnit",
+        "PlayerSendHoverTextToClient",
+        "GetGame",
+        "ClientGetControlUnit",
         "GetLanguageCode",
         "memset",
         "TextCopyHoverMessageString",
-        "NET_D2GS_SERVER_Send_0x26_CHATSTART",
+        "SendChatStart",
         "__security_check_cookie",
-        "PLAYERLIST_GetFlagsMasked",
-        "NET_D2GS_SERVER_Send_CMD_BYTE_INT"
+        "GetFlagsMasked",
+        "SendCmdByteInt"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -628,7 +628,7 @@
       ]
     },
     {
-      "name": "UNITMSG_SendSoundPacketToClient",
+      "name": "SendSoundPacketToClient",
       "address": "00571740",
       "lines": [
         {
@@ -638,9 +638,9 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "UNITMSG_SendSoundPacketToClient",
-        "CLIENTS_GetControlUnit",
-        "NET_D2GS_SERVER_Send_0x2C_PlaySound"
+        "SendSoundPacketToClient",
+        "ClientGetControlUnit",
+        "SendPlaySound"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -684,7 +684,7 @@
       ]
     },
     {
-      "name": "UnitQueuePacket0x99",
+      "name": "QueueUseSkillOnTarget",
       "address": "005717c0",
       "lines": [
         {
@@ -694,7 +694,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "UnitQueuePacket0x99",
+        "QueueUseSkillOnTarget",
         "AllocServerMemory",
         "RoomLinkUnitToUpdateList"
       ],
@@ -736,7 +736,7 @@
       ]
     },
     {
-      "name": "UnitQueuePacket0x9A",
+      "name": "QueueUseSkillOnPoint",
       "address": "00571840",
       "lines": [
         {
@@ -746,7 +746,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "UnitQueuePacket0x9A",
+        "QueueUseSkillOnPoint",
         "AllocServerMemory",
         "RoomLinkUnitToUpdateList"
       ],
@@ -787,7 +787,7 @@
       ]
     },
     {
-      "name": "UnitQueuePacket0x9E",
+      "name": "QueueUnitStat",
       "address": "005718c0",
       "lines": [
         {
@@ -797,7 +797,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "UnitQueuePacket0x9E",
+        "QueueUnitStat",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -829,7 +829,7 @@
       ]
     },
     {
-      "name": "UnitQueuePacket0xA1",
+      "name": "QueueUnitStatChange",
       "address": "00571960",
       "lines": [
         {
@@ -839,7 +839,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "UnitQueuePacket0xA1",
+        "QueueUnitStatChange",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -874,7 +874,7 @@
       ]
     },
     {
-      "name": "UnitQueuePacket0xAB",
+      "name": "QueueUnitLifePercent",
       "address": "00571a10",
       "lines": [
         {
@@ -884,7 +884,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "UnitQueuePacket0xAB",
+        "QueueUnitLifePercent",
         "AllocServerMemory",
         "RoomLinkUnitToUpdateList"
       ],
@@ -908,7 +908,7 @@
       ]
     },
     {
-      "name": "SERVER_SendUnitMessagePacket",
+      "name": "SendUnitMessagePacket",
       "address": "00571aa0",
       "lines": [
         {
@@ -918,7 +918,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "SERVER_SendUnitMessagePacket",
+        "SendUnitMessagePacket",
         "AllocServerMemory",
         "RoomLinkUnitToUpdateList"
       ],
@@ -965,7 +965,7 @@
       ]
     },
     {
-      "name": "UnitQueuePacket0xA5",
+      "name": "QueueEndSkillMove",
       "address": "00571b70",
       "lines": [
         {
@@ -975,7 +975,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "UnitQueuePacket0xA5",
+        "QueueEndSkillMove",
         "SetState",
         "AllocServerMemory",
         "RoomLinkUnitToUpdateList"
@@ -1000,7 +1000,7 @@
       ]
     },
     {
-      "name": "SERVER_UnitQueuePacket0xA4",
+      "name": "QueueBaalWave",
       "address": "00571c00",
       "lines": [
         {
@@ -1010,7 +1010,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "SERVER_UnitQueuePacket0xA4",
+        "QueueBaalWave",
         "AllocServerMemory",
         "RoomLinkUnitToUpdateList"
       ],
@@ -1033,7 +1033,7 @@
       ]
     },
     {
-      "name": "SERVER_SendPacket0x23",
+      "name": "QueueSetSkill",
       "address": "00571c60",
       "lines": [
         {
@@ -1043,7 +1043,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "SERVER_SendPacket0x23",
+        "QueueSetSkill",
         "AllocServerMemory",
         "RoomLinkUnitToUpdateList"
       ],
@@ -1075,7 +1075,7 @@
       ]
     },
     {
-      "name": "SERVER_UnitQueuePacketSend",
+      "name": "UnitQueuePacketSend",
       "address": "00571cd0",
       "lines": [
         {
@@ -1085,22 +1085,22 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "SERVER_UnitQueuePacketSend",
+        "UnitQueuePacketSend",
         "GetGUID",
         "GetType",
-        "NET_D2GS_SERVER_Send_0x23_SetSkill",
-        "NET_D2GS_SERVER_Send_0x4C_UnitCastSkill_Target_0x4D_UnitCastSkill_XY",
-        "NET_D2GS_SERVER_Send_0x4D_SKILL_XY",
-        "NET_D2GS_SERVER_Send_0x9E_0x9F_0xA0_MercAttribute",
-        "NET_D2GS_SERVER_Send_0xA1_0xA2_0xA0_MercExperience",
-        "NET_D2GS_SERVER_Send_0xA3_PROGRESSIVE_SKILL",
-        "NET_D2GS_SERVER_Send_0xA4_PRELOAD_MONSTER",
-        "NET_D2GS_SERVER_Send_0xA5_FORCESTOPSKILL",
+        "SendSetSkill",
+        "SendUnitCastSkillTarget0x4DUnitCastSkillXY",
+        "SendSkillXY",
+        "SendMercAttribute",
+        "SendMercExperience",
+        "SendProgressiveSkill",
+        "SendPreloadMonster",
+        "SendForceStopSkill",
         "CheckFlags",
-        "CLIENTS_GetControlUnit",
+        "ClientGetControlUnit",
         "GetGamePointer",
-        "UNITS_CheckIfCanAttackTarget",
-        "NET_D2GS_SERVER_Send_0xAB_HEALTH_UPDATE"
+        "CheckIfCanAttackTarget",
+        "SendHealthUpdate"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1126,7 +1126,7 @@
       ]
     },
     {
-      "name": "SERVER_UnitQueuePacketFree",
+      "name": "UnitQueuePacketFree",
       "address": "00571f40",
       "lines": [
         {
@@ -1136,7 +1136,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "SERVER_UnitQueuePacketFree",
+        "UnitQueuePacketFree",
         "GetMemPool",
         "FreeServerMemory"
       ],
@@ -1155,7 +1155,7 @@
       ]
     },
     {
-      "name": "SERVER_SendInitUnitPacket",
+      "name": "SendInitUnitPacket",
       "address": "00571f90",
       "lines": [
         {
@@ -1165,44 +1165,44 @@
       ],
       "namespace": "D2Game::UNIT::SUnitMsg",
       "calledFunctions": [
-        "SERVER_SendInitUnitPacket",
+        "SendInitUnitPacket",
         "GetCoords",
-        "CLIENTS_GetControlUnit",
-        "NET_D2GS_SERVER_Send_0x59_AssignPlayer",
+        "ClientGetControlUnit",
+        "SendAssignPlayer",
         "CheckForModeZeroDeath",
         "StatesHasHideFlagState",
-        "NET_D2GS_SERVER_Send_0xAC_AddMonster",
+        "SendAddMonster",
         "SetUnitStat",
         "MonsterGetUnitDataAiGeneralOffset0x3C",
-        "NET_D2GS_SERVER_Send_0x98_SETSPAWNERMONSTER",
+        "SendSetSpawnerMonster",
         "MonStatsGetLine",
         "GetSkillByEnum",
         "GetSkillLevel",
-        "NET_D2GS_SERVER_Send_0x21_SETSKILLLEVEL",
-        "PLAYER_SendStateListToClient",
-        "SERVER_UnitQueuePacketSend",
-        "NET_D2GS_SERVER_Send_0x51_NEWOBJECT",
-        "NET_D2GS_SERVER_Send_0x60_SETWARPDEST",
-        "UNITS_FindPortalOwnerUnit",
-        "NET_D2GS_SERVER_Send_0x82_PortalOwnership",
+        "SendSetSkillLevel",
+        "PlayerSendStateListToClient",
+        "UnitQueuePacketSend",
+        "SendNewObject",
+        "SendSetWarpDest",
+        "FindPortalOwnerUnit",
+        "SendPortalOwnership",
         "GetVelocity",
-        "MISSILES_SendMissilePacket",
+        "SendMissilePacket",
         "CheckFlags",
-        "Send0x9CItemDroppedToGround",
-        "Send0x9CItemAddToGround",
-        "NET_D2GS_SERVER_Send_0x09_NEWUNIT",
+        "SendItemDroppedToGround",
+        "SendItemAddToGround",
+        "SendNewUnit",
         "SendInitUpdateAttributes",
         "StatsGetState",
-        "PLAYER_SendAllItemsToClient",
+        "SendAllItemsToClient",
         "GetOwnerGUID",
         "FindUnitFromTable",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "CheckFlagWithMask",
-        "NET_D2GS_SERVER_Send_0x74_SYNCHDEADBODY",
+        "SendSynchDeadBody",
         "DispatchPlayerModeNetMsg",
-        "PLAYER_SendHoverTextToClient",
+        "PlayerSendHoverTextToClient",
         "SendUpdateToClient",
         "SendDropItemPacket"
       ],

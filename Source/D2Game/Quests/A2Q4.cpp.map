@@ -260,7 +260,7 @@
         "UnitGetRoom",
         "GetCoords",
         "FindSpawnableLocation",
-        "SERVER_SpawnPortal",
+        "SpawnPortal",
         "SetQuestRecordState",
         "SetStateFlag",
         "OnJournalActivate",
@@ -361,7 +361,7 @@
       ]
     },
     {
-      "name": "Q12_SetArcaneCompleteOnPartyMember",
+      "name": "SetArcaneCompleteOnPartyMember",
       "address": "0059b360",
       "lines": [
         {
@@ -371,7 +371,7 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "Q12_SetArcaneCompleteOnPartyMember",
+        "SetArcaneCompleteOnPartyMember",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
@@ -421,7 +421,7 @@
         "SetQuestState",
         "UnsetQuestStepStates",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -1203,7 +1203,7 @@
         "GetCoords",
         "UnitGetRoom",
         "GetFreeCoordinatesWithNeighboorRooms",
-        "SUNIT_RelocateUnit"
+        "RelocateUnit"
       ],
       "usedTypes": [
         "D2QuestDataA2Q4Strc",

@@ -538,7 +538,7 @@ BOOL __fastcall ObjOpOpenHoradricScrollChest(D2ObjectOperateFnArg * pOperation) 
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)CountPlayersNeedingScroll);
         if (pA1Q1Scratch->nItemDropCount > 0) {
           do {
-            ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, (int32_t*)&pOperationLocal, nullptr, -1, 1);
+            ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, (int32_t*)&pOperationLocal, nullptr, -1, 1);
             nDropCount++;
           } while (nDropCount < pA1Q1Scratch->nItemDropCount);
         }
@@ -575,7 +575,7 @@ BOOL __fastcall ObjOpOpenStaffOfKingsChest(D2ObjectOperateFnArg * pOperation) {
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)CountPlayersNeedingStaff);
         for (int i = 0; i < pA2Q2Data->nItemDropCount; i++) {
           int32_t nItemLevel;
-          D2UnitStrc* pDroppedItem = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, &nItemLevel, nullptr, -1, 1);
+          D2UnitStrc* pDroppedItem = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_UNIQUE, &nItemLevel, nullptr, -1, 1);
           if (pDroppedItem) {
             D2Common::ITEMS::Items::EditItemDataItemFlag(pDroppedItem, ITEMFLAG_IDENTIFIED, 1);
             pA2Q2Data->nMsfCount++;
@@ -612,7 +612,7 @@ BOOL __fastcall ObjOpOpenHoradricCubeChest(D2ObjectOperateFnArg * pOperation) {
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)CountPlayersNeedingCube);
         if (pA2Q2Data->nItemDropCount > 0) {
           do {
-            pDroppedItem = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, (int32_t*)&pOperationLocal, nullptr, -1, 1);
+            pDroppedItem = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, (int32_t*)&pOperationLocal, nullptr, -1, 1);
             if (pDroppedItem) {
               pA2Q2Data->nBoxCount++;
               pA2Q2Data->bHasCube = true;

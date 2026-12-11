@@ -39,7 +39,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SkillArgStrc {
     /* 0x24 */ uint32_t nParticleParam;
     /* 0x28 */ int nVelocityOverride;
     /* 0x2C */ eD2Skills eSkillNo;
-    /* 0x30 */ int32_t nSkillLevel; // skill/missile level: CreatingMissile scales VelLev and LevRange by it, calls Missile::SetLevel and MISSILES_EvalDamageAndSetStats with it (0059fa30); NET 0x73 fills it from nSkillLevel
+    /* 0x30 */ int32_t nSkillLevel; // skill/missile level: CreatingMissile scales VelLev and LevRange by it, calls Missile::SetLevel and sEvalDamageAndSetStats with it (0059fa30); NET 0x73 fills it from nSkillLevel
     /* 0x34 */ uint32_t nSubLoopMult;
     /* 0x38 */ uint32_t nLightOverride;
     /* 0x3C */ uint32_t field_0x3c;

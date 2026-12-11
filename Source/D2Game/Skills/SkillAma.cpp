@@ -41,11 +41,11 @@
 namespace D2Game::SKILLS::SkillAma {
 
 // 1.14d mac: 00245d19
-BOOL __fastcall SKILLAMA_SrvStFn04_ArrowAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    BOOL bHasAmmo = SkillsServer::SKILLS_CheckThrowableAmmo(pUnit);
+BOOL __fastcall SrvStFuncArrowAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    BOOL bHasAmmo = SkillsServer::CheckThrowableAmmo(pUnit);
     if (!bHasAmmo) {
-      PLAYER::PlayerModes::PLRMODES_CheckWeaponQuantityAndDurability(pGame, pUnit);
-      PLAYER::PlayerModes::PLRMODES_BreakZeroDurabilityWeapons(pGame, pUnit);
+      PLAYER::PlayerModes::PlrModesCheckWeaponQuantityAndDurability(pGame, pUnit);
+      PLAYER::PlayerModes::PlrModesBreakZeroDurabilityWeapons(pGame, pUnit);
       return 0;
     }
 
@@ -53,7 +53,7 @@ BOOL __fastcall SKILLAMA_SrvStFn04_ArrowAttack(::SGAMEDATA * pGame, D2UnitStrc *
 }
 
 // 1.14d mac: 00245d5b
-BOOL __fastcall SKILLAMA_SrvStFn05_Jab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvStFuncJab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
@@ -63,9 +63,9 @@ BOOL __fastcall SKILLAMA_SrvStFn05_Jab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     return (uint32_t)(pTarget != 0);
 }
 
-// Amazon skill strike-step handler. Gets the current target, performs an auto-hit check (no ToHit roll), then if hit: reads calc[0] for enhanced-damage bonus, optionally sets elemental conversion (calc[3]/EType), calls SetDamageOnEvent, and applies the damage via DAMAGE_CalculateAndApplyDamage with SrcDam flags.
+// Amazon skill strike-step handler. Gets the current target, performs an auto-hit check (no ToHit roll), then if hit: reads calc[0] for enhanced-damage bonus, optionally sets elemental conversion (calc[3]/EType), calls SetDamageOnEvent, and applies the damage via DamageCalcAndApplyDamage with SrcDam flags.
 // 1.14d mac: 00245dad
-BOOL __fastcall SKILLAMA_SrvStFn06_PowerStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvStFuncPowerStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2DamageStrc sDamage;
     D2UnitStrc* pUnit2 = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (!pUnit2) {
@@ -78,7 +78,7 @@ BOOL __fastcall SKILLAMA_SrvStFn06_PowerStrike(::SGAMEDATA * pGame, D2UnitStrc *
     }
 
     memset(&sDamage, 0, sizeof(sDamage));
-    sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pUnit2, 0, 0);
+    sDamage.wResultFlags = UNIT::SUnitDmg::DamageCalcHitCheck(pGame, pUnit, pUnit2, 0, 0);
     if (sDamage.wResultFlags & 1U) {
       sDamage.dwEnDmgPct = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
       if ((uint8_t)pSkillsTxt->EType > ELEMENTAL_NONE) {
@@ -91,12 +91,12 @@ BOOL __fastcall SKILLAMA_SrvStFn06_PowerStrike(::SGAMEDATA * pGame, D2UnitStrc *
       SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkill, nSkillLvl);
     }
 
-    UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pUnit2, &sDamage, pSkillsTxt->SrcDam);
+    UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGame, pUnit, pUnit2, &sDamage, pSkillsTxt->SrcDam);
     return 1;
 }
 
 // Amazon skill helper that probabilistically consumes weapon quantity or durability on use. For stackable weapons: if the RNG roll (based on pUnit's seed vs. nParam1 threshold) triggers, removes one charge via RemoveQuanityOnUse. For non-stackable weapons with durability: on a trigger, decrements durability by nParam2 and sends stat update 0x3E to the client; if durability reaches zero, calls ITEMMODE_SendItemUpdate (item break). Returns non-zero if an action was taken.
-static void __stdcall UseQuanityAndDurability(::SGAMEDATA * pGame, int32_t nChancePct, int32_t nDurabilityLoss, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+static void __stdcall sUseQuanityAndDurability(::SGAMEDATA * pGame, int32_t nChancePct, int32_t nDurabilityLoss, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     int nCurrentDurability;
     uint32_t sNewSeed;
     uint32_t bIsWeapon = D2Common::ITEMS::Items::ITEMSIsA(pUnit2, ITEMTYPE_Weapon);
@@ -123,19 +123,19 @@ static void __stdcall UseQuanityAndDurability(::SGAMEDATA * pGame, int32_t nChan
           bIsWeapon = nCurrentDurability - nDurabilityLoss;
           if ((int)bIsWeapon >= 0 && bIsWeapon) {
             D2Common::Stats::StatsEx::SetUnitStat(pUnit2, UNITSTAT_durability, bIsWeapon, 0);
-            GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\SKILLS\\SkillAma.cpp", 0x9b), pUnit2, true, 0x48, bIsWeapon, 0);
+            GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillAma.cpp", 0x9b), pUnit2, true, 0x48, bIsWeapon, 0);
             return;
           }
 
-          ITEMS::ItemMode::ITEMMODE_BreakItem(pGame, pUnit, pUnit2);
+          ITEMS::ItemMode::BreakItem(pGame, pUnit, pUnit2);
         }
       }
     }
 }
 
-// Amazon skill strike-step handler. Checks attack validity, then rolls a ToHit check (CalcToHit + DAMAGE_CalculateHitCheck). On hit: computes physical damage via calc[0], optional elemental conversion, calls SetDamageOnEvent, drains weapon quantity/durability via calc[1]/calc[2] (UseQuanityAndDurability), then applies damage with SrcDam=0x80.
+// Amazon skill strike-step handler. Checks attack validity, then rolls a ToHit check (CalcToHit + DamageCalcHitCheck). On hit: computes physical damage via calc[0], optional elemental conversion, calls SetDamageOnEvent, drains weapon quantity/durability via calc[1]/calc[2] (UseQuanityAndDurability), then applies damage with SrcDam=0x80.
 // 1.14d mac: 00245f58
-BOOL __fastcall SKILLAMA_SrvStFn07_Impale(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvStFuncImpale(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nDurCost;
     D2DamageStrc sDamage;
     int32_t nCalcVal;
@@ -149,14 +149,14 @@ BOOL __fastcall SKILLAMA_SrvStFn07_Impale(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return 0;
     }
 
-    uint32_t nHitResult = UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pTarget);
+    uint32_t nHitResult = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pTarget);
     if (nHitResult) {
       D2UnitStrc* pWeapon;
       memset(&sDamage, 0, sizeof(sDamage));
-      sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl), 0);
+      sDamage.wResultFlags = UNIT::SUnitDmg::DamageCalcHitCheck(pGame, pUnit, pTarget, D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl), 0);
       if (sDamage.wResultFlags & 1U) {
         nCalcVal = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
-        sDamage.dwPhysDamage = UNIT::SUnitDmg::DAMAGE_CalculatePhysicalDamage(pUnit, 1, nullptr, 0, 0, nCalcVal, 0, pSkillsTxt->SrcDam);
+        sDamage.dwPhysDamage = UNIT::SUnitDmg::DamageCalcPhysicalDamage(pUnit, 1, nullptr, 0, 0, nCalcVal, 0, pSkillsTxt->SrcDam);
         if ((uint8_t)pSkillsTxt->EType > ELEMENTAL_NONE) {
           sDamage.dwConvPct = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[3], eSkill, nSkillLvl);
           if (sDamage.dwConvPct > 0) {
@@ -166,18 +166,18 @@ BOOL __fastcall SKILLAMA_SrvStFn07_Impale(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
         SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkill, nSkillLvl);
         sDamage.dwHitFlags = 1;
-        pWeapon = PLAYER::Player::PLAYER_GetActiveWeaponForSkill(pUnit);
+        pWeapon = PLAYER::Player::GetActiveWeaponForSkill(pUnit);
         if (pWeapon) {
           nHitResult = D2Common::ITEMS::Items::CheckIfItemHasDurability(pWeapon);
           if (nHitResult) {
             nCalcVal = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLvl);
             nDurCost = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[2], eSkill, nSkillLvl);
-            UseQuanityAndDurability(pGame, nCalcVal, nDurCost, pUnit, pWeapon);
+            sUseQuanityAndDurability(pGame, nCalcVal, nDurCost, pUnit, pWeapon);
           }
         }
       }
 
-      UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, 0x80);
+      UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGame, pUnit, pTarget, &sDamage, 0x80);
       return 1;
     }
 
@@ -186,7 +186,7 @@ BOOL __fastcall SKILLAMA_SrvStFn07_Impale(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // Server state-start function for the Amazon Strafe skill (SrvStFunc index 8). Checks throwable ammo availability; if present, computes aura range, finds or area-sweeps for a target, clamps the hit count to calc[0]/calc[2] bounds, stores the result and target identity in skill params 1-3, and consumes one ammo unit. If no ammo, triggers weapon durability/break checks and returns FALSE.
 // 1.14d mac: 00246364
-BOOL __fastcall SKILLAMA_SrvStFn08_Strafe(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvStFuncStrafe(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillsTxt) {
       return 0;
@@ -197,9 +197,9 @@ BOOL __fastcall SKILLAMA_SrvStFn08_Strafe(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return 0;
     }
 
-    if (!SkillsServer::SKILLS_CheckThrowableAmmo(pUnit)) {
-      PLAYER::PlayerModes::PLRMODES_CheckWeaponQuantityAndDurability(pGame, pUnit);
-      PLAYER::PlayerModes::PLRMODES_BreakZeroDurabilityWeapons(pGame, pUnit);
+    if (!SkillsServer::CheckThrowableAmmo(pUnit)) {
+      PLAYER::PlayerModes::PlrModesCheckWeaponQuantityAndDurability(pGame, pUnit);
+      PLAYER::PlayerModes::PlrModesBreakZeroDurabilityWeapons(pGame, pUnit);
       return 0;
     }
 
@@ -207,9 +207,9 @@ BOOL __fastcall SKILLAMA_SrvStFn08_Strafe(::SGAMEDATA * pGame, D2UnitStrc * pUni
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     int32_t nTargetCount = 0;
     if (!pTarget) {
-      pTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nAuraRange, 3, -1, &nTargetCount);
+      pTarget = SkillsServer::FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nAuraRange, 3, -1, &nTargetCount);
     } else {
-      nTargetCount = SkillsServer::SKILLS_ApplyAreaHitAtPos(pGame, pUnit, 0, 0, nAuraRange, 3);
+      nTargetCount = SkillsServer::ApplyAreaHitAtPos(pGame, pUnit, 0, 0, nAuraRange, 3);
     }
 
     int32_t nMinShots = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[2], eSkill, nSkillLvl);
@@ -236,9 +236,9 @@ using ::D2Common::Units::GetTypeInline;
 
 using ::D2Common::Units::GetGUIDInline;
 
-// Amazon melee area-hit strike-step. Computes melee range, tries the explicit target first; if none, sweeps an area for victims via SKILLS_FindNextUnitInAreaByGUID. Stores hit-count in skill param1 and the primary target's type/GUID in param2/param3 for subsequent do-func processing. Returns 1 if skill struct is valid.
+// Amazon melee area-hit strike-step. Computes melee range, tries the explicit target first; if none, sweeps an area for victims via FindNextUnitInAreaByGUID. Stores hit-count in skill param1 and the primary target's type/GUID in param2/param3 for subsequent do-func processing. Returns 1 if skill struct is valid.
 // 1.14d mac: 00246563
-BOOL __fastcall SKILLAMA_SrvStFn09_Fend(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvStFuncFend(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
@@ -253,13 +253,13 @@ BOOL __fastcall SKILLAMA_SrvStFn09_Fend(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     int32_t nHitCount = 0;
     if (!pTarget) {
-      pTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nMeleeRange, 0x20003, -1, &nHitCount);
+      pTarget = SkillsServer::FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nMeleeRange, 0x20003, -1, &nHitCount);
       if (!pTarget) {
         D2Common::Skills::SetParam1(pSkill, 0);
         return 1;
       }
     } else {
-      nHitCount = SkillsServer::SKILLS_ApplyAreaHitAtPos(pGame, pUnit, 0, 0, nMeleeRange, 0x20003);
+      nHitCount = SkillsServer::ApplyAreaHitAtPos(pGame, pUnit, 0, 0, nMeleeRange, 0x20003);
     }
 
     int32_t nMaxHits = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
@@ -273,9 +273,9 @@ BOOL __fastcall SKILLAMA_SrvStFn09_Fend(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     return 1;
 }
 
-// Amazon melee area-sweep strike-step (variant of SrvStFunc_09). Sweeps the melee range for a first victim via SKILLS_FindNextUnitInAreaByGUID; if none found, clears param1 and returns 0. On success: stores calc[0] value in param1 and the target's type/GUID in param2/param3 for the do-func stage.
+// Amazon melee area-sweep strike-step (variant of SrvStFunc_09). Sweeps the melee range for a first victim via FindNextUnitInAreaByGUID; if none found, clears param1 and returns 0. On success: stores calc[0] value in param1 and the target's type/GUID in param2/param3 for the do-func stage.
 // 1.14d mac: 00246701
-BOOL __fastcall SKILLAMA_SrvStFn37_MultiStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvStFuncMultiStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int nStoredGUID;
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
@@ -290,7 +290,7 @@ BOOL __fastcall SKILLAMA_SrvStFn37_MultiStrike(::SGAMEDATA * pGame, D2UnitStrc *
     int32_t nMeleeRangePlusFour = SkillsServer::GetMeleeRangePlusFour(pUnit);
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (!pTarget) {
-      pTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nMeleeRangePlusFour, 0x20003, -1, nullptr);
+      pTarget = SkillsServer::FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nMeleeRangePlusFour, 0x20003, -1, nullptr);
       if (!pTarget) {
         D2Common::Skills::SetParam1(pSkill, 0);
         return 0;
@@ -315,9 +315,9 @@ BOOL __fastcall SKILLAMA_SrvStFn37_MultiStrike(::SGAMEDATA * pGame, D2UnitStrc *
     return 1;
 }
 
-// Amazon lightning-damage strike-step. After a standard auto-hit check, rolls a random lightning damage value between MinDamage and MaxDamage, stores it in sDamage.dwLtngDamage, sets enhanced-damage bonus (calc[0]) and optional elemental conversion (calc[3]/EType), then applies via DAMAGE_CalculateAndApplyDamage. Defaults SrcDam to 0x80 if zero.
+// Amazon lightning-damage strike-step. After a standard auto-hit check, rolls a random lightning damage value between MinDamage and MaxDamage, stores it in sDamage.dwLtngDamage, sets enhanced-damage bonus (calc[0]) and optional elemental conversion (calc[3]/EType), then applies via DamageCalcAndApplyDamage. Defaults SrcDam to 0x80 if zero.
 // 1.14d mac: 00246863
-BOOL __fastcall SKILLAMA_SrvStFn10_LightningStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvStFuncLightningStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nMaxDmg;
     uint32_t nDamageRoll;
     D2DamageStrc sDamage;
@@ -337,7 +337,7 @@ BOOL __fastcall SKILLAMA_SrvStFn10_LightningStrike(::SGAMEDATA * pGame, D2UnitSt
     }
 
     memset(&sDamage, 0, sizeof(sDamage));
-    sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pUnit2, 0, 0);
+    sDamage.wResultFlags = UNIT::SUnitDmg::DamageCalcHitCheck(pGame, pUnit, pUnit2, 0, 0);
     if (sDamage.wResultFlags & 1U) {
       int32_t nMinDmg;
       nMinDmg = D2Common::Skills::MinDamage(pUnit, eSkill, nSkillLvl, 1);
@@ -358,12 +358,12 @@ BOOL __fastcall SKILLAMA_SrvStFn10_LightningStrike(::SGAMEDATA * pGame, D2UnitSt
       *(uint8_t*)(char*)&nSkillLvl = 0x80;
     }
 
-    UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pUnit2, &sDamage, (uint8_t)nSkillLvl);
+    UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGame, pUnit, pUnit2, &sDamage, (uint8_t)nSkillLvl);
     return 1;
 }
 
 // 1.14d mac: 00246bfe
-uint32_t __fastcall SKILLAMZ_AuraCallback_InnerSight_SlowMissiles(D2SkillCallbackContextStrc * pContext, D2UnitStrc * pTargetUnit) {
+uint32_t __fastcall AuraCallbackInnerSightSlowMissiles(D2SkillCallbackContextStrc * pContext, D2UnitStrc * pTargetUnit) {
     eD2Skills* pSkillParamArr = (eD2Skills*)pContext->pCallbackArg;
     D2StateExArgStrc sStateArg;
     memset(&sStateArg, 0, sizeof(sStateArg));
@@ -380,7 +380,7 @@ uint32_t __fastcall SKILLAMZ_AuraCallback_InnerSight_SlowMissiles(D2SkillCallbac
 }
 
 // 1.14d mac: 00246a7d
-BOOL __fastcall Skills_SrvDoFunc_006_InnerSight_SlowMissiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncInnerSightSlowMissiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt;
     D2SkillAuraTargetArgStrc sAuraArgs;
     pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -393,7 +393,7 @@ BOOL __fastcall Skills_SrvDoFunc_006_InnerSight_SlowMissiles(::SGAMEDATA * pGame
       sAuraArgs.nAuraStat = (int32_t)pSkillsTxt->aurastat[0];
       sAuraArgs.nAuraStatValue = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurastatcalc[0], eSkill, nSkillLvl);
       nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurarangecalc, eSkill, nSkillLvl);
-      SkillsServer::SKILLS_ApplyAreaEffect(pGame, pUnit, 0, 0, nAuraRange, pSkillsTxt->aurafilter, SKILLAMZ_AuraCallback_InnerSight_SlowMissiles, &sAuraArgs, 1, ".\\SKILLS\\SkillAma.cpp", 0x20f);
+      SkillsServer::ApplyAreaEffect(pGame, pUnit, 0, 0, nAuraRange, pSkillsTxt->aurafilter, AuraCallbackInnerSightSlowMissiles, &sAuraArgs, 1, ".\\SKILLS\\SkillAma.cpp", 0x20f);
       return 1;
     }
 
@@ -402,7 +402,7 @@ BOOL __fastcall Skills_SrvDoFunc_006_InnerSight_SlowMissiles(::SGAMEDATA * pGame
 
 // Power Strike do-func: performs the melee hit resolution for the skill. Calculates ToHit, recalculates monster combat stats if caster is UNIT_PLAYER (type==1), applies hit check, sets enhanced-damage (calc[0]) and elemental conversion (calc[3]/EType), calls SetDamageOnEvent, applies damage, then processes the combat queue entry to deliver the hit result.
 // 1.14d mac: 00246c64
-BOOL __fastcall Skills_SrvDoFunc_007_Jab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncJab(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2DamageStrc sDamage;
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
@@ -421,7 +421,7 @@ BOOL __fastcall Skills_SrvDoFunc_007_Jab(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       Monsters::RecalculateCombatStats(pUnit, eD2MonsterAnimMode_ns::Skill1);
     }
 
-    sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, nToHitBonusExtra, 0);
+    sDamage.wResultFlags = UNIT::SUnitDmg::DamageCalcHitCheck(pGame, pUnit, pTarget, nToHitBonusExtra, 0);
     if (sDamage.wResultFlags & 1U) {
       sDamage.dwEnDmgPct = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
       if ((uint8_t)pSkillsTxt->EType > ELEMENTAL_NONE) {
@@ -439,14 +439,14 @@ BOOL __fastcall Skills_SrvDoFunc_007_Jab(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       nSrcDam = 0x80;
     }
 
-    UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, nSrcDam);
-    UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
+    UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGame, pUnit, pTarget, &sDamage, nSrcDam);
+    UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
     return 1;
 }
 
 // Server skill srvdofunc #8: fan/spread missile launcher (Amazon Strafe-style multishot). Resolves target/cursor position, computes the firing direction toward it, and uses calc[0] as the total arrow count and calc[2] as the center (straight-ahead) count. Picks srvmissilea, or srvmissileb when not bare-handed and valid. Spawns the spread by stepping a perpendicular offset: (count-center)/2 missiles on each side plus the center group, calling Missiles::CreatingMissile per arrow with the skill's per-arrow activation frame (calc[1]). Sets UNITFLAG_SKSRVDOFUNC on the caster. Returns TRUE if the skill/missile resolved, FALSE on invalid skill/missile or no target.
 // 1.14d mac: 00246e75
-BOOL __fastcall Skills_SrvDoFunc_008_MultipleShot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncMultipleShot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t nWeaponClass;
     int iVar1;
     eD2Skills nSideCount;
@@ -463,7 +463,7 @@ BOOL __fastcall Skills_SrvDoFunc_008_MultipleShot(::SGAMEDATA * pGame, D2UnitStr
 
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillTxt) {
-    BOOL bHasTargetPos = SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nTargetX, &nTargetY);
+    BOOL bHasTargetPos = SkillsServer::GetTargetOrCursorPos(pGame, pUnit, &nTargetX, &nTargetY);
     if (bHasTargetPos) {
       eD2Skills nArrowSpread = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
       eD2UnitType eUnitType = UnitGetType(pUnit);
@@ -486,8 +486,8 @@ BOOL __fastcall Skills_SrvDoFunc_008_MultipleShot(::SGAMEDATA * pGame, D2UnitStr
       }
 
       nDirY = nTargetY - nDirY;
-      SkillsServer::SKILLS_NormalizeDirectionMin(&nDirX, &nDirY);
-      SkillsServer::SKILLS_NormalizeDirectionPerp(&nDirX, &nDirY);
+      SkillsServer::NormalizeDirectionMin(&nDirX, &nDirY);
+      SkillsServer::NormalizeDirectionPerp(&nDirX, &nDirY);
       nTargetX -= (int)(nDirX * nArrowSpread) / 2;
       nTargetY -= (int)(nDirY * nArrowSpread) / 2;
       eMissileId = (eMissilesId)pSkillTxt->srvmissile[1];
@@ -563,7 +563,7 @@ BOOL __fastcall Skills_SrvDoFunc_008_MultipleShot(::SGAMEDATA * pGame, D2UnitStr
 }
 
 // 1.14d mac: 002473f2
-void __fastcall SKILLS_AmazonDamagePercentCallback(D2UnitStrc * pUnit, intptr_t nDamagePercent) {
+void __fastcall AmazonDamagePercentCallback(D2UnitStrc * pUnit, intptr_t nDamagePercent) {
     if (!nDamagePercent) {
       return;
     }
@@ -574,7 +574,7 @@ void __fastcall SKILLS_AmazonDamagePercentCallback(D2UnitStrc * pUnit, intptr_t 
 
 // Server SrvDoFunc for Guided Arrow (skill 010). Sets UNITFLAG_SKSRVDOFUNC on the caster, selects srvmissilea or srvmissileb depending on weapon class, then spawns the Guided Arrow missile. If a damage-percent calc value is present, attaches the AmazonDamagePercentCallback. Encodes the direction delta (cursor minus caster position) into the missile's TargetY field for homing.
 // 1.14d mac: 002471af
-BOOL __fastcall Skills_SrvDoFunc_010_GuidedArrowLaunch(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncGuidedArrowLaunch(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
@@ -587,7 +587,7 @@ BOOL __fastcall Skills_SrvDoFunc_010_GuidedArrowLaunch(::SGAMEDATA * pGame, D2Un
     D2UnitStrc* pInitTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     uint32_t nCursorX;
     uint32_t nCursorY;
-    if (!SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nCursorX, &nCursorY)) {
+    if (!SkillsServer::GetTargetOrCursorPos(pGame, pUnit, &nCursorX, &nCursorY)) {
       return 0;
     }
 
@@ -613,7 +613,7 @@ BOOL __fastcall Skills_SrvDoFunc_010_GuidedArrowLaunch(::SGAMEDATA * pGame, D2Un
     sSkillArg.nUnitY = nCursorY;
     sSkillArg.nMissileTxtNo = eMissileId;
     if (nDamagePercent) {
-      sSkillArg.fpFunction = SKILLS_AmazonDamagePercentCallback;
+      sSkillArg.fpFunction = AmazonDamagePercentCallback;
     }
 
     sSkillArg.nFunctionParam = nDamagePercent;
@@ -637,9 +637,9 @@ BOOL __fastcall Skills_SrvDoFunc_010_GuidedArrowLaunch(::SGAMEDATA * pGame, D2Un
     return 1;
 }
 
-// Server-side do-function for Amazon Charged Strike (skill 11). Sets UNITFLAG_SKSRVDOFUNC on the caster, retrieves the current target, applies melee combat damage via DAMAGE_ProcessCombatQueueEntry, computes the number of charged bolts from skills.txt calc[0], then reads the charged-bolt missile type accumulated from prior Charge Up hits (SKILLASS_GetChargeUpMissile). If valid, spawns that many charged bolt missiles from the target position outward, each initialised with SKILL_InitChargedBoltPath. Returns 1 on success.
+// Server-side do-function for Amazon Charged Strike (skill 11). Sets UNITFLAG_SKSRVDOFUNC on the caster, retrieves the current target, applies melee combat damage via DamageProcessCombatQueueEntry, computes the number of charged bolts from skills.txt calc[0], then reads the charged-bolt missile type accumulated from prior Charge Up hits (GetChargeUpMissile). If valid, spawns that many charged bolt missiles from the target position outward, each initialised with InitChargedBoltPath. Returns 1 on success.
 // 1.14d mac: 00247441
-BOOL __fastcall Skills_SrvDoFunc_011_ChargedStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncChargedStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
@@ -654,13 +654,13 @@ BOOL __fastcall Skills_SrvDoFunc_011_ChargedStrike(::SGAMEDATA * pGame, D2UnitSt
       return 0;
     }
 
-    UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
+    UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
     int32_t nChargedBoltCount = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
     int nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
     int nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
     int nUnitX = nX * 2 - D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     int nUnitY = nY * 2 - D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
-    eMissilesId eMissileId = SkillAss::SKILLASS_GetChargeUpMissile(pUnit, eSkill);
+    eMissilesId eMissileId = SkillAss::GetChargeUpMissile(pUnit, eSkill);
     if ((int)eMissileId < 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
     }
@@ -676,7 +676,7 @@ BOOL __fastcall Skills_SrvDoFunc_011_ChargedStrike(::SGAMEDATA * pGame, D2UnitSt
     sSkillArg.nUnitY = nUnitY;
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
-    sSkillArg.fpFunction = SkillSor::SKILL_InitChargedBoltPath;
+    sSkillArg.fpFunction = SkillSor::InitChargedBoltPath;
     for (int i = 0; i < nChargedBoltCount; i++) {
       sSkillArg.nFunctionParam = i;
       MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
@@ -685,9 +685,9 @@ BOOL __fastcall Skills_SrvDoFunc_011_ChargedStrike(::SGAMEDATA * pGame, D2UnitSt
     return 1;
 }
 
-// Server do-function continuation for the Amazon Strafe skill (func 012). Each invocation fires one strafe arrow missile toward the current or nearest valid target in the strafe radius, decrements the remaining arrow count (param1), and picks the next target via SKILLS_FindNextUnitInAreaByGUID. Applies AmazonDamagePercentCallback for per-arrow damage scaling. Returns 0 when arrows are exhausted or no target is found.
+// Server do-function continuation for the Amazon Strafe skill (func 012). Each invocation fires one strafe arrow missile toward the current or nearest valid target in the strafe radius, decrements the remaining arrow count (param1), and picks the next target via FindNextUnitInAreaByGUID. Applies AmazonDamagePercentCallback for per-arrow damage scaling. Returns 0 when arrows are exhausted or no target is found.
 // 1.14d mac: 0024769d
-BOOL __fastcall Skills_SrvDoFunc_012_StrafeContinue(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncStrafeContinue(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
@@ -707,7 +707,7 @@ BOOL __fastcall Skills_SrvDoFunc_012_StrafeContinue(::SGAMEDATA * pGame, D2UnitS
     const uint32_t nTargetGUID = D2Common::Skills::GetParam3(pSkill);
     D2UnitStrc* pTarget = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Skills::GetParam2(pSkill), nTargetGUID);
     if (!pTarget) {
-      pTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nRange, 3, nTargetGUID, nullptr);
+      pTarget = SkillsServer::FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nRange, 3, nTargetGUID, nullptr);
       if (!pTarget) {
         return 1;
       }
@@ -716,7 +716,7 @@ BOOL __fastcall Skills_SrvDoFunc_012_StrafeContinue(::SGAMEDATA * pGame, D2UnitS
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTarget);
     uint32_t nTargetX = 0;
     uint32_t nTargetY = 0;
-    SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nTargetX, &nTargetY);
+    SkillsServer::GetTargetOrCursorPos(pGame, pUnit, &nTargetX, &nTargetY);
     eMissilesId eMissileId = (eMissilesId)pSkillTxt->srvmissile[1];
     if (D2Common::Units::GetWeaponClass(pUnit) != 1 && pSkillTxt->srvmissile[2] >= 0) {
       eMissileId = (eMissilesId)pSkillTxt->srvmissile[2];
@@ -737,7 +737,7 @@ BOOL __fastcall Skills_SrvDoFunc_012_StrafeContinue(::SGAMEDATA * pGame, D2UnitS
     sSkillArg.nMissileTxtNo = eMissileId;
     sSkillArg.nUnitX = nTargetX;
     sSkillArg.nUnitY = nTargetY;
-    sSkillArg.fpFunction = SKILLS_AmazonDamagePercentCallback;
+    sSkillArg.fpFunction = AmazonDamagePercentCallback;
     sSkillArg.nFunctionParam = nDamagePercent;
     MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
     --nArrowsLeft;
@@ -746,19 +746,19 @@ BOOL __fastcall Skills_SrvDoFunc_012_StrafeContinue(::SGAMEDATA * pGame, D2UnitS
       return 0;
     }
 
-    D2UnitStrc* pNextTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nRange, 3, D2Common::Units::GetGUIDInline(pTarget), nullptr);
+    D2UnitStrc* pNextTarget = SkillsServer::FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nRange, 3, D2Common::Units::GetGUIDInline(pTarget), nullptr);
     if (pNextTarget) {
       D2Common::Skills::SetParam2(pSkill, D2Common::Units::GetTypeInline(pNextTarget));
       D2Common::Skills::SetParam3(pSkill, D2Common::Units::GetGUIDInline(pNextTarget));
-      SkillsServer::SKILLS_SetupAnimTimerPercent(pUnit, D2Common::Skills::GetTxtSkillParam5(eSkill));
+      SkillsServer::InitAnimTimerPercent(pUnit, D2Common::Skills::GetTxtSkillParam5(eSkill));
     }
 
     return 1;
 }
 
-// Server-side hit handler for Amazon Impale/Fend multi-hit sequence. Locates the current target (by stored GUID or by melee-range area search), performs a to-hit/damage calculation with optional elemental conversion, decrements the remaining hit counter (skill param1), then searches for the next target in melee range and updates skill params 2/3 accordingly, scheduling the next swing via SKILLS_SetupAnimTimerPercent. Always returns 0 (result communicated via damage queue).
+// Server-side hit handler for Amazon Impale/Fend multi-hit sequence. Locates the current target (by stored GUID or by melee-range area search), performs a to-hit/damage calculation with optional elemental conversion, decrements the remaining hit counter (skill param1), then searches for the next target in melee range and updates skill params 2/3 accordingly, scheduling the next swing via InitAnimTimerPercent. Always returns 0 (result communicated via damage queue).
 // 1.14d mac: 00247a0b
-BOOL __fastcall Skills_SrvDoFunc_013_MultiHitAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncMultiHitAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     BOOL bInMeleeRange;
     D2DamageStrc sDamage;
     int32_t nHitsLeft;
@@ -775,10 +775,10 @@ BOOL __fastcall Skills_SrvDoFunc_013_MultiHitAttack(::SGAMEDATA * pGame, D2UnitS
     int32_t nMeleeSearchRange = SkillsServer::GetMeleeRangePlusFour(pUnit);
     uint32_t nPrevTargetGUID = D2Common::Skills::GetParam3(pSkill);
     D2UnitStrc* pNextTarget = UNIT::SUnit::FindUnitFromTable(pGame, D2Common::Skills::GetParam2(pSkill), nPrevTargetGUID);
-    if (pNextTarget && (bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pNextTarget, 0) , bInMeleeRange != 0) || (pNextTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nMeleeSearchRange, 0x20003, nPrevTargetGUID, nullptr) , pNextTarget != 0)) {
+    if (pNextTarget && (bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pNextTarget, 0) , bInMeleeRange != 0) || (pNextTarget = SkillsServer::FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nMeleeSearchRange, 0x20003, nPrevTargetGUID, nullptr) , pNextTarget != 0)) {
       uint32_t nHitResult;
       memset(&sDamage, 0, sizeof(sDamage));
-      sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pNextTarget, D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl), 0);
+      sDamage.wResultFlags = UNIT::SUnitDmg::DamageCalcHitCheck(pGame, pUnit, pNextTarget, D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl), 0);
       if (sDamage.wResultFlags & 1U) {
         sDamage.dwEnDmgPct = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
         if ((uint8_t)pSkillTxt->EType > ELEMENTAL_NONE) {
@@ -796,8 +796,8 @@ BOOL __fastcall Skills_SrvDoFunc_013_MultiHitAttack(::SGAMEDATA * pGame, D2UnitS
         *(uint8_t*)(char*)&nSkillLvl = 0x80;
       }
 
-      UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pNextTarget, &sDamage, (uint8_t)nSkillLvl);
-      UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pNextTarget, 4);
+      UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGame, pUnit, pNextTarget, &sDamage, (uint8_t)nSkillLvl);
+      UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pNextTarget, 4);
       nHitsLeft = D2Common::Skills::GetParam1(pSkill) - 1;
       D2Common::Skills::SetParam1(pSkill, nHitsLeft);
       if (nHitsLeft > 0) {
@@ -807,12 +807,12 @@ BOOL __fastcall Skills_SrvDoFunc_013_MultiHitAttack(::SGAMEDATA * pGame, D2UnitS
           nHitResult = UnitGetId(pNextTarget);
         }
 
-        pNextTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nMeleeSearchRange, 0x20003, nHitResult, nullptr);
+        pNextTarget = SkillsServer::FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nMeleeSearchRange, 0x20003, nHitResult, nullptr);
         if (pNextTarget) {
           D2Common::Skills::SetParam2(pSkill, GetTypeInline(pNextTarget));
           D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pNextTarget));
           nMeleeSearchRange = D2Common::Skills::GetSkilParam1(eSkill);
-          SkillsServer::SKILLS_SetupAnimTimerPercent(pUnit, nMeleeSearchRange);
+          SkillsServer::InitAnimTimerPercent(pUnit, nMeleeSearchRange);
         }
       }
     }
@@ -820,10 +820,10 @@ BOOL __fastcall Skills_SrvDoFunc_013_MultiHitAttack(::SGAMEDATA * pGame, D2UnitS
     return 0;
 }
 
-// Server DoFunc 14: applies the combat-queue damage to pUnit's target, searches calc[0] around the target for the next unit (SKILLS_FindNextUnitInAreaByGUID, after the target's GUID), and when one is found creates the missile SKILLASS_GetChargeUpMissile(pUnit, eSkill) at that unit with SetTargetX(calc[1]). Returns 1 once the missile id is valid, else 0.
+// Server DoFunc 14: applies the combat-queue damage to pUnit's target, searches calc[0] around the target for the next unit (FindNextUnitInAreaByGUID, after the target's GUID), and when one is found creates the missile GetChargeUpMissile(pUnit, eSkill) at that unit with SetTargetX(calc[1]). Returns 1 once the missile id is valid, else 0.
 // Provenance: asm 005dbe50..; EBP-0x10 holds pSkillTxt (005dbe7d) then the calc[1] result (005dbf8a).
 // 1.14d mac: 00247d55
-BOOL __fastcall Skills_SrvDoFunc_014_LightningStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncLightningStrike(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int nTargetX;
     D2SkillArgStrc sSkillArg;
     int32_t nTargetY;
@@ -837,7 +837,7 @@ BOOL __fastcall Skills_SrvDoFunc_014_LightningStrike(::SGAMEDATA * pGame, D2Unit
       return 0;
     }
 
-    UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
+    UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
     int32_t nSearchRadius = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
     uint32_t nAfterGUID = UnitGetId(pTarget);
     eD2UnitType eUnitType = UnitGetType(pTarget);
@@ -858,12 +858,12 @@ BOOL __fastcall Skills_SrvDoFunc_014_LightningStrike(::SGAMEDATA * pGame, D2Unit
       nTargetX = 0;
     }
 
-    D2UnitStrc* pAreaHitUnit = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, nTargetX, nTargetY, nSearchRadius, 3, nAfterGUID, nullptr);
+    D2UnitStrc* pAreaHitUnit = SkillsServer::FindNextUnitInAreaByGUID(pGame, pUnit, nTargetX, nTargetY, nSearchRadius, 3, nAfterGUID, nullptr);
     if (!pAreaHitUnit) {
       return 0;
     }
 
-    eMissilesId eMissileId = SkillAss::SKILLASS_GetChargeUpMissile(pUnit, eSkill);
+    eMissilesId eMissileId = SkillAss::GetChargeUpMissile(pUnit, eSkill);
     if ((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       int32_t nMissileTargetX;
       nMissileTargetX = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
@@ -887,16 +887,16 @@ BOOL __fastcall Skills_SrvDoFunc_014_LightningStrike(::SGAMEDATA * pGame, D2Unit
     return 0;
 }
 
-// Server do-function for Amazon skill 0x0F (Decoy). Looks up the monster class to summon via SKILLS_GetSummonMonsterClassId, spawns it with SKILL_CreateSummon, sets its owner, copies a percentage of the caster's max HP as decoy HP (via calc[2]), copies the caster's level, applies revive/buff logic, schedules a despawn event (calc[1] frames), attaches the unit to the target node table, and sets overlay 0xAB. Returns 1 on success.
+// Server do-function for Amazon skill 0x0F (Decoy). Looks up the monster class to summon via GetSummonMonsterClassId, spawns it with CreateSummon, sets its owner, copies a percentage of the caster's max HP as decoy HP (via calc[2]), copies the caster's level, applies revive/buff logic, schedules a despawn event (calc[1] frames), attaches the unit to the target node table, and sets overlay 0xAB. Returns 1 on success.
 // 1.14d mac: 00247fc1
-BOOL __fastcall Skills_SrvDoFunc_015_SummonDecoy(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncSummonDecoy(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
     int nSpawnMode;
-    const int32_t nClassId = SkillsServer::SKILLS_GetSummonMonsterClassId(pUnit, 0, eSkill, nSkillLvl, &nSpawnMode, nullptr, nullptr);
+    const int32_t nClassId = SkillsServer::GetSummonMonsterClassId(pUnit, 0, eSkill, nSkillLvl, &nSpawnMode, nullptr, nullptr);
     if (nClassId < 0) {
       return 0;
     }
@@ -917,7 +917,7 @@ BOOL __fastcall Skills_SrvDoFunc_015_SummonDecoy(::SGAMEDATA * pGame, D2UnitStrc
     sSummonParams.nMode = nSpawnMode;
     sSummonParams.nType = byPetType;
     sSummonParams.nSkillCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->petmax, eSkill, nSkillLvl);
-    D2UnitStrc* pSummon = SkillsServer::SKILL_CreateSummon(pGame, &sSummonParams);
+    D2UnitStrc* pSummon = SkillsServer::CreateSummon(pGame, &sSummonParams);
     if (!pSummon) {
       return 0;
     }
@@ -929,8 +929,8 @@ BOOL __fastcall Skills_SrvDoFunc_015_SummonDecoy(::SGAMEDATA * pGame, D2UnitStrc
     D2Common::Stats::StatsEx::SetUnitStat(pSummon, UNITSTAT_maxhp, nDecoyHp, 0);
     const int nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pSummon, UNITSTAT_level, nLevel, 0);
-    SkillNec::SKILLS_SetSummonBaseStats(pGame, pUnit, pSummon, 0, nSkillLvl);
-    SkillNec::SKILLNEC_ApplySummonBuffs(pGame, pUnit, pSummon, eSkill, nSkillLvl, 0);
+    SkillNec::SetSummonBaseStats(pGame, pUnit, pSummon, 0, nSkillLvl);
+    SkillNec::ApplySummonBuffs(pGame, pUnit, pSummon, eSkill, nSkillLvl, 0);
     const int32_t nDuration = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
     GAME::Event::SetEvent(pGame, pSummon, 7, pGame->dwGameFrame + nDuration, 0, 0);
     Monsters::InitUmods(pGame, pSummon, 0x15, 0);
@@ -939,9 +939,9 @@ BOOL __fastcall Skills_SrvDoFunc_015_SummonDecoy(::SGAMEDATA * pGame, D2UnitStrc
     return 1;
 }
 
-// Summon Valkyrie do-func. Looks up the Valkyrie monster class via SKILLS_GetSummonMonsterClassId, creates the pet unit via SKILL_CreateSummon, then: revives the corpse slot via SKILLNEC_ReviveCorpseAsMinion, applies summon buffs, fires the AI-think timer event, applies the STATE_valkyrie aura state, stores the owner, and adds the unit to the target node table.
+// Summon Valkyrie do-func. Looks up the Valkyrie monster class via GetSummonMonsterClassId, creates the pet unit via CreateSummon, then: revives the corpse slot via SKILLNEC_ReviveCorpseAsMinion, applies summon buffs, fires the AI-think timer event, applies the STATE_valkyrie aura state, stores the owner, and adds the unit to the target node table.
 // 1.14d mac: 00248345
-BOOL __fastcall Skills_SrvDoFunc_016_SummonValkyrie(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncSummonValkyrie(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
@@ -954,7 +954,7 @@ BOOL __fastcall Skills_SrvDoFunc_016_SummonValkyrie(::SGAMEDATA * pGame, D2UnitS
     }
 
     int nSpawnMode;
-    const int32_t nClassId = SkillsServer::SKILLS_GetSummonMonsterClassId(pUnit, 0, eSkill, nSkillLvl, &nSpawnMode, nullptr, nullptr);
+    const int32_t nClassId = SkillsServer::GetSummonMonsterClassId(pUnit, 0, eSkill, nSkillLvl, &nSpawnMode, nullptr, nullptr);
     if (nClassId < 0) {
       return 0;
     }
@@ -973,14 +973,14 @@ BOOL __fastcall Skills_SrvDoFunc_016_SummonValkyrie(::SGAMEDATA * pGame, D2UnitS
     sSummonParams.nMode = nSpawnMode;
     sSummonParams.nType = byPetType;
     sSummonParams.nSkillCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->petmax, eSkill, nSkillLvl);
-    D2UnitStrc* pValkyrie = SkillsServer::SKILL_CreateSummon(pGame, &sSummonParams);
+    D2UnitStrc* pValkyrie = SkillsServer::CreateSummon(pGame, &sSummonParams);
     if (!pValkyrie) {
       return 0;
     }
 
-    SkillNec::SKILLS_SetSummonBaseStats(pGame, pUnit, pValkyrie, 0, nSkillLvl);
-    SkillNec::SKILLNEC_ApplySummonBuffs(pGame, pUnit, pValkyrie, eSkill, nSkillLvl, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl));
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pValkyrie, UNITEVENTCALLBACK_AITHINK, 0);
+    SkillNec::SetSummonBaseStats(pGame, pUnit, pValkyrie, 0, nSkillLvl);
+    SkillNec::ApplySummonBuffs(pGame, pUnit, pValkyrie, eSkill, nSkillLvl, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl));
+    GAME::Event::RemoveUnitTimersByType(pGame, pValkyrie, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pValkyrie, 2, pGame->dwGameFrame + 0x14, 0, 0);
     D2Common::DATATBLS::ItemStats::SetState(pValkyrie, STATE_valkyrie, 1);
     D2Common::Units::StoreOwner(pValkyrie, pUnit);

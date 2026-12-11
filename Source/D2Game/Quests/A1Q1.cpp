@@ -268,7 +268,7 @@ BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
     if (bIsJustCompleted) {
-      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x23, pUnit);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x23, pUnit);
     }
 
     return 0;
@@ -317,7 +317,7 @@ BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
-        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetPartyMemberRewardStates, nullptr);
+        UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetPartyMemberRewardStates, nullptr);
       }
     }
 

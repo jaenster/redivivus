@@ -415,7 +415,7 @@
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -490,7 +490,7 @@
         "PlayCompletionSound",
         "GetPlayerData",
         "GetQuestState",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -699,7 +699,7 @@
         "PlayerStartedGameCallback",
         "GetPlayerData",
         "GetQuestState",
-        "PLAYER_CheckIfSpokenWithNPC"
+        "CheckIfSpokenWithNPC"
       ],
       "usedTypes": [
         "D2BitBufferStrc",

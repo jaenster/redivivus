@@ -628,7 +628,7 @@
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -701,7 +701,7 @@
         "PartyMemberPlayCompleteSound",
         "GetPlayerData",
         "GetQuestState",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -838,11 +838,11 @@
         "SetEvent",
         "NotifyPlayersAboutEvent",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember",
+        "ExecuteFuncForEveryPartyMember",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -936,7 +936,7 @@
         "MonsterKilledCallback",
         "DebugPrint",
         "IteratePlayerOrMonsterUnits",
-        "ITEM_RewardItemToDrop",
+        "RewardItemToDrop",
         "GetQuestDataByQuestNoInternal",
         "SetStateFlag",
         "SetStateAndBroadcast",

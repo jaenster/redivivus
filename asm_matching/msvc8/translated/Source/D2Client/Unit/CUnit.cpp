@@ -1345,7 +1345,7 @@ uint32_t __fastcall SKILL_IsTargetAlliedUnit(D2UnitStrc * pUnit, D2UnitStrc * pT
     return (uint32_t)(bSameParty != 0);
 }
 
-// Single-player only (halts otherwise): copies an incoming server-authoritative dynamic path snapshot onto the corresponding local client unit's path. Resolves the local unit by type/GUID via QSERVER_FindUnitInFirstActiveGame, then bulk-copies coords, screen pos, path points, target/prev/saved targets, velocity/acceleration, distance, direction vectors and the 0x20 path flags from the local path into the server-path buffer (pServerPath), fixing up the room via DungeonFindRoomGame + GetCollisionTypeAt if the tile changed. Then reconciles animation mode (Neutral/Walk/Run/Town* transitions, town-awareness) and skill-cast flags between the two paths and triggers a unit update. Clears the path's 0x2000 flag on exit. Effectively the SP-loopback bridge keeping client and 'server' unit paths in sync.
+// Single-player only (halts otherwise): copies an incoming server-authoritative dynamic path snapshot onto the corresponding local client unit's path. Resolves the local unit by type/GUID via QServerFindUnitInFirstActiveGame, then bulk-copies coords, screen pos, path points, target/prev/saved targets, velocity/acceleration, distance, direction vectors and the 0x20 path flags from the local path into the server-path buffer (pServerPath), fixing up the room via DungeonFindRoomGame + GetCollisionTypeAt if the tile changed. Then reconciles animation mode (Neutral/Walk/Run/Town* transitions, town-awareness) and skill-cast flags between the two paths and triggers a unit update. Clears the path's 0x2000 flag on exit. Effectively the SP-loopback bridge keeping client and 'server' unit paths in sync.
 // 1.14d mac: 000fe176
 void __fastcall CLIENT_SyncPathFromServer(D2UnitStrc * pUnit) {
     if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER) {
@@ -1355,7 +1355,7 @@ void __fastcall CLIENT_SyncPathFromServer(D2UnitStrc * pUnit) {
 
     eD2UnitType eUnitType = !pUnit ? UNIT_COUNT : UnitGetType(pUnit);
     DWORD nUnitGUID = !pUnit ? -1 : UnitGetId(pUnit);
-    D2UnitStrc* pServerUnit = D2Game::QSERVER_FindUnitInFirstActiveGame(eUnitType, nUnitGUID);
+    D2UnitStrc* pServerUnit = D2Game::QServerFindUnitInFirstActiveGame(eUnitType, nUnitGUID);
     if (!pServerUnit) {
       return;
     }

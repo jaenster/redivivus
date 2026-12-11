@@ -22,7 +22,7 @@ static inline uint16_t ITEMMOD_GetMaxAffixGroupVersionedInline(int32_t bPrefix, 
       return vc8_thiscall(GetMaxToRoll)(bPrefix, pItem);
     }
 
-    return vc8_thiscall(ITEMMOD_GetMaxAffixGroupClassic)(bPrefix, pItem);
+    return vc8_thiscall(GetMaxAffixGroupClassic)(bPrefix, pItem);
 }
 
 // True when one of the item's three prefix (or suffix) slots already holds nAffix or an affix of the

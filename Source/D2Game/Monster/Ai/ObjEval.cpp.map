@@ -74,9 +74,9 @@
         "sCalcTrapDamage",
         "memset",
         "StatsGetState",
-        "DAMAGE_ApplyDefensiveReduction",
-        "DAMAGE_ApplyDamageToUnit",
-        "SERVER_GetHitCalculation"
+        "DamageApplyDefensiveReduction",
+        "DamageApplyDamageToUnit",
+        "GetHitCalculation"
       ],
       "usedTypes": [
         "D2DamageStrc",

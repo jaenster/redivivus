@@ -34,7 +34,7 @@
       ]
     },
     {
-      "name": "PLAYERLIST_AddPlayerEntry",
+      "name": "AddPlayerEntry",
       "address": "0055b140",
       "lines": [
         {
@@ -44,7 +44,7 @@
       ],
       "namespace": "D2Game::UNIT::PlayerList",
       "calledFunctions": [
-        "PLAYERLIST_AddPlayerEntry",
+        "AddPlayerEntry",
         "GetPlayerData",
         "StatsGetState",
         "PLAYERLIST_FindEntry",
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "name": "PLAYERLIST_RemoveFromList",
+      "name": "RemoveFromList",
       "address": "0055b1e0",
       "lines": [
         {
@@ -87,7 +87,7 @@
       ],
       "namespace": "D2Game::UNIT::PlayerList",
       "calledFunctions": [
-        "PLAYERLIST_RemoveFromList",
+        "RemoveFromList",
         "GetPlayerData",
         "FreeServerMemory"
       ],
@@ -127,7 +127,7 @@
       "calledFunctions": [
         "SendRelationshipStatus",
         "GetPlayerData",
-        "NET_D2GS_SERVER_Send_0x8C_RelationshipUpdate_Sender"
+        "SendRelationshipUpdateSender"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -162,7 +162,7 @@
       ]
     },
     {
-      "name": "PLAYERLIST_GetFlagsMasked",
+      "name": "GetFlagsMasked",
       "address": "0055b300",
       "lines": [
         {
@@ -172,7 +172,7 @@
       ],
       "namespace": "D2Game::UNIT::PlayerList",
       "calledFunctions": [
-        "PLAYERLIST_GetFlagsMasked",
+        "GetFlagsMasked",
         "GetPlayerData"
       ],
       "usedTypes": [
@@ -198,7 +198,7 @@
       ]
     },
     {
-      "name": "PLAYERLIST_GetFlags",
+      "name": "GetFlags",
       "address": "0055b350",
       "lines": [
         {
@@ -208,7 +208,7 @@
       ],
       "namespace": "D2Game::UNIT::PlayerList",
       "calledFunctions": [
-        "PLAYERLIST_GetFlags",
+        "GetFlags",
         "GetPlayerData"
       ],
       "usedTypes": [
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "name": "PLAYERLIST_IsPartied",
+      "name": "IsPartied",
       "address": "0055b3f0",
       "lines": [
         {
@@ -277,7 +277,7 @@
       ],
       "namespace": "D2Game::UNIT::PlayerList",
       "calledFunctions": [
-        "PLAYERLIST_IsPartied",
+        "IsPartied",
         "GetPlayerData"
       ],
       "usedTypes": [
@@ -299,7 +299,7 @@
       ]
     },
     {
-      "name": "Send0x8bRelationshipStatus",
+      "name": "SendRelationshipStatus2",
       "address": "0055b440",
       "lines": [
         {
@@ -309,10 +309,10 @@
       ],
       "namespace": "D2Game::UNIT::PlayerList",
       "calledFunctions": [
-        "Send0x8bRelationshipStatus",
+        "SendRelationshipStatus2",
         "GetPlayerData",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x8B_PlayerRelationship"
+        "UnitGetClient",
+        "SendPlayerRelationship"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -333,7 +333,7 @@
       ]
     },
     {
-      "name": "PARTY_SendRelationshipForPlayer",
+      "name": "PartySendRelationshipForPlayer",
       "address": "0055b4c0",
       "lines": [
         {
@@ -343,9 +343,9 @@
       ],
       "namespace": "D2Game::UNIT::PlayerList",
       "calledFunctions": [
-        "PARTY_SendRelationshipForPlayer",
+        "PartySendRelationshipForPlayer",
         "GetPlayerData",
-        "NET_D2GS_SERVER_Send_0x8C_RelationshipUpdate_Sender"
+        "SendRelationshipUpdateSender"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -370,7 +370,7 @@
       ]
     },
     {
-      "name": "PLAYERLIST_AddBothWays",
+      "name": "AddBothWays",
       "address": "0055b540",
       "lines": [
         {
@@ -380,14 +380,14 @@
       ],
       "namespace": "D2Game::UNIT::PlayerList",
       "calledFunctions": [
-        "PLAYERLIST_AddBothWays",
-        "PLAYERLIST_AddPlayerEntry",
-        "NET_D2GS_SERVER_Send_0x8D_PLAYERPARTY",
+        "AddBothWays",
+        "AddPlayerEntry",
+        "SendPlayerParty",
         "GetPlayerData",
         "GetPartyId",
         "SetPlayerRelationship",
-        "Send0x8bRelationshipStatus",
-        "NET_D2GS_SERVER_Send_0x8C_PLAYERFLAGS"
+        "SendRelationshipStatus2",
+        "SendPlayerFlags"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -414,7 +414,7 @@
       ]
     },
     {
-      "name": "PARTY_BroadcastPlayerToAllUnits",
+      "name": "PartyBroadcastPlayerToAllUnits",
       "address": "0055b620",
       "lines": [
         {
@@ -424,7 +424,7 @@
       ],
       "namespace": "D2Game::UNIT::PlayerList",
       "calledFunctions": [
-        "PARTY_BroadcastPlayerToAllUnits",
+        "PartyBroadcastPlayerToAllUnits",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -448,7 +448,7 @@
       ]
     },
     {
-      "name": "PARTY_RefreshPlayerListRelationships",
+      "name": "PartyRefreshPlayerListRelationships",
       "address": "0055b650",
       "lines": [
         {
@@ -458,11 +458,11 @@
       ],
       "namespace": "D2Game::UNIT::PlayerList",
       "calledFunctions": [
-        "PARTY_RefreshPlayerListRelationships",
+        "PartyRefreshPlayerListRelationships",
         "GetPlayerData",
         "FindUnitFromTable",
         "GetPartyIdFromUnit",
-        "Send0x8bRelationshipStatus"
+        "SendRelationshipStatus2"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -515,7 +515,7 @@
       ]
     },
     {
-      "name": "PLAYERLIST_SetHostileDelay",
+      "name": "SetHostileDelay",
       "address": "0055b720",
       "lines": [
         {
@@ -525,7 +525,7 @@
       ],
       "namespace": "D2Game::UNIT::PlayerList",
       "calledFunctions": [
-        "PLAYERLIST_SetHostileDelay",
+        "SetHostileDelay",
         "GetPlayerData",
         "GetTickCount"
       ],
@@ -552,7 +552,7 @@
       ]
     },
     {
-      "name": "PLAYERLIST_RemoveFromListCallback",
+      "name": "RemoveFromListCallback",
       "address": "0055b780",
       "lines": [
         {
@@ -562,8 +562,8 @@
       ],
       "namespace": "D2Game::UNIT::PlayerList",
       "calledFunctions": [
-        "PLAYERLIST_RemoveFromListCallback",
-        "PLAYERLIST_RemoveFromList"
+        "RemoveFromListCallback",
+        "RemoveFromList"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -586,7 +586,7 @@
       ]
     },
     {
-      "name": "PLAYERDATA_FreePlayerList",
+      "name": "PlayerDataFreePlayerList",
       "address": "0055b790",
       "lines": [
         {
@@ -596,7 +596,7 @@
       ],
       "namespace": "D2Game::UNIT::PlayerList",
       "calledFunctions": [
-        "PLAYERDATA_FreePlayerList",
+        "PlayerDataFreePlayerList",
         "GetPlayerData",
         "IterateAllUnits",
         "FreeServerMemory"

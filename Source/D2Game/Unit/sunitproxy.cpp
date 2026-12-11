@@ -44,9 +44,9 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2GameNpcControlStrc) == 0x14, "D2_
 #endif
 
 static_assert(sizeof(void*) != 4 || sizeof(::D2NpcPlayerInteractionStrc) == 0xc, "D2_NEW_AT(D2NpcPlayerInteractionStrc): the 32-bit layout must be the 0xc bytes 1.14d allocates");
-static_assert(sizeof(void*) != 4 || sizeof(::D2GameNpcStrc) == 0x44, "SUNITPROXY_AllocNpcControl steps the NPC array 0x44 bytes per entry");
+static_assert(sizeof(void*) != 4 || sizeof(::D2GameNpcStrc) == 0x44, "AllocNpcControl steps the NPC array 0x44 bytes per entry");
 static_assert(sizeof(void*) != 4 || sizeof(::D2NpcTradeItemStrc) == 0xc, "the NPC trade tables hold 0xc-byte rows");
-static_assert(sizeof(void*) != 4 || sizeof(::D2ItemsTxt) == 0x1a8, "SUNITPROXY_BuildNpcItemTables steps items.txt 0x1a8 bytes per row");
+static_assert(sizeof(void*) != 4 || sizeof(::D2ItemsTxt) == 0x1a8, "BuildNpcItemTables steps items.txt 0x1a8 bytes per row");
 
 
 #ifndef RECON_FPTD_fpSUnitIterateCallback
@@ -107,7 +107,7 @@ D2GameNpcStrc * __fastcall GetGameNpcByUnit(::SGAMEDATA * pGame, D2UnitStrc * pU
 
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028b9d7
-void __fastcall SUNITPROXY_AddItemToNpcProxy(D2UnitStrc * pNpcUnit, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwTradeParam) {
+void __fastcall AddItemToNpcProxy(D2UnitStrc * pNpcUnit, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwTradeParam) {
     int nLookupNpcClassId;
     D2UnitStrc* nNpcIndex;
     D2SUnitProxyStrc_Line0x85* pProxyEntry = D2_NEW_POOL_AT(pGame->pMemoryPool, D2SUnitProxyStrc_Line0x85, ".\\UNIT\\sunitproxy.cpp", 0x85);
@@ -127,12 +127,12 @@ void __fastcall SUNITPROXY_AddItemToNpcProxy(D2UnitStrc * pNpcUnit, ::SGAMEDATA 
       return;
     }
 
-    ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pUnit);
+    ITEMS::Items::Drop::DeleteItemAndFreeUnit(pGame, pUnit);
 }
 
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028bf48
-static void SUNITPROXY_InitNpcTradeItems(int32_t nNpcTableIdx, ::SGAMEDATA * pGame, D2NpcItemTablesStrc * pTradeList) {
+static void sInitNpcTradeItems(int32_t nNpcTableIdx, ::SGAMEDATA * pGame, D2NpcItemTablesStrc * pTradeList) {
     void* nNpcTradeIdx;
     if (nNpcTableIdx >= 0x11) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa4);
@@ -149,10 +149,10 @@ static void SUNITPROXY_InitNpcTradeItems(int32_t nNpcTableIdx, ::SGAMEDATA * pGa
     memcpy(nNpcTradeIdx, gaNpcItemTables[nNpcTableIdx].pQuestItems, gaNpcItemTables[nNpcTableIdx].nQuestCount * sizeof(uint32_t));
 }
 
-// Server-side init of the game's NPC control table. Allocates the D2GameNpcControlStrc and its 0x1100-byte NPC array from the game pool, seeds its RNG from the game seed, and iterates every monstats.txt row: for each monster flagged as an NPC (npc bit), allocates a player-style inventory, assigns a control-table slot (max 64, halts via ErrorManager if exceeded), and copies init data (flags/name) from the static gpNpcControlInitTable. For trade-enabled NPCs (flag==1) it dispatches on monster id to SUNITPROXY_InitNpcTradeItems with the per-vendor store index and marks the slot tradeable/repair. Stores the result in pGame->pNpcControl. __fastcall(pGame).
+// Server-side init of the game's NPC control table. Allocates the D2GameNpcControlStrc and its 0x1100-byte NPC array from the game pool, seeds its RNG from the game seed, and iterates every monstats.txt row: for each monster flagged as an NPC (npc bit), allocates a player-style inventory, assigns a control-table slot (max 64, halts via ErrorManager if exceeded), and copies init data (flags/name) from the static gpNpcControlInitTable. For trade-enabled NPCs (flag==1) it dispatches on monster id to sInitNpcTradeItems with the per-vendor store index and marks the slot tradeable/repair. Stores the result in pGame->pNpcControl. __fastcall(pGame).
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028ba6f
-void __fastcall SUNITPROXY_AllocNpcControl(::SGAMEDATA * pGame) {
+void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
     // Static local variables (originally global data)
     static D2NpcControlInitStrc gaNpcControlInitTable[43] = {
     {
@@ -456,7 +456,7 @@ void __fastcall SUNITPROXY_AllocNpcControl(::SGAMEDATA * pGame) {
         /* .nName = */ 0x0,
         /* .nPad = */ 0x0
     }
-}; D2_STATIC_GUARD(gaNpcControlInitTable, "D2Game::UNIT::sunitproxy::SUNITPROXY_AllocNpcControl::gaNpcControlInitTable");
+}; D2_STATIC_GUARD(gaNpcControlInitTable, "D2Game::UNIT::sunitproxy::AllocNpcControl::gaNpcControlInitTable");
 
     D2GameNpcArrayStrc* pNpcArray;
     pNpcArray = D2_NEW_POOL_AT(pGame->pMemoryPool, D2GameNpcArrayStrc, ".\\UNIT\\sunitproxy.cpp", 0xb7);
@@ -534,78 +534,78 @@ void __fastcall SUNITPROXY_AllocNpcControl(::SGAMEDATA * pGame) {
           int32_t nTradeItemIdx;
           switch (pNpc->nMonStatsId) {
             case 0x101:
-              SUNITPROXY_InitNpcTradeItems(0xc, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              sInitNpcTradeItems(0xc, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               pNpc->sTrade.unk0x04 = 1;
               pNpc->sTrade.unk0x05 = 1;
               break;
             case 0xfe:
-              SUNITPROXY_InitNpcTradeItems(7, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              sInitNpcTradeItems(7, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               pNpc->flags0x0C = 1;
               break;
             case 0x9a:
-              SUNITPROXY_InitNpcTradeItems(2, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              sInitNpcTradeItems(2, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               pNpc->sTrade.unk0x04 = 1;
               pNpc->sTrade.unk0x05 = 1;
               break;
             case 0xb2:
-              SUNITPROXY_InitNpcTradeItems(3, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              sInitNpcTradeItems(3, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               pNpc->sTrade.unk0x04 = 1;
               pNpc->sTrade.unk0x05 = 1;
               break;
             case 0xfc:
-              SUNITPROXY_InitNpcTradeItems(10, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              sInitNpcTradeItems(10, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               pNpc->sTrade.unk0x04 = 1;
               pNpc->sTrade.unk0x05 = 1;
               break;
             case 0xfd:
-              SUNITPROXY_InitNpcTradeItems(6, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              sInitNpcTradeItems(6, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               pNpc->sTrade.unk0x04 = 1;
               pNpc->sTrade.unk0x05 = 1;
               break;
             case 0x94:
-              SUNITPROXY_InitNpcTradeItems(0, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              sInitNpcTradeItems(0, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               break;
             case 0xb1:
-              SUNITPROXY_InitNpcTradeItems(5, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              sInitNpcTradeItems(5, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               break;
             case 0xca:
-              SUNITPROXY_InitNpcTradeItems(4, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              sInitNpcTradeItems(4, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               break;
             case 0xff:
-              SUNITPROXY_InitNpcTradeItems(8, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              sInitNpcTradeItems(8, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               break;
             case 0x93:
               nTradeItemIdx = 1;
               goto init_trade_with_all_flags;
             case 199:
-              SUNITPROXY_InitNpcTradeItems(9, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              sInitNpcTradeItems(9, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               pNpc->flags0x0C = 1;
               break;
             case 0x195:
               nTradeItemIdx = 0xd;
 init_trade_with_all_flags:
-              SUNITPROXY_InitNpcTradeItems(nTradeItemIdx, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              sInitNpcTradeItems(nTradeItemIdx, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               pNpc->sTrade.unk0x04 = 1;
               pNpc->sTrade.unk0x05 = 1;
               pNpc->flags0x0C = 1;
               break;
             case 0x1ff:
-              SUNITPROXY_InitNpcTradeItems(0xf, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              sInitNpcTradeItems(0xf, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               pNpc->sTrade.unk0x04 = 1;
               pNpc->sTrade.unk0x05 = 1;
               break;
             case 0x202:
-              SUNITPROXY_InitNpcTradeItems(0xf, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              sInitNpcTradeItems(0xf, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               pNpc->flags0x0C = 1;
               break;
             case 0x200:
-              SUNITPROXY_InitNpcTradeItems(0x10, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              sInitNpcTradeItems(0x10, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               pNpc->sTrade.unk0x04 = 1;
               pNpc->sTrade.unk0x05 = 1;
               pNpc->flags0x0C = 1;
               break;
             case 0x201:
-              SUNITPROXY_InitNpcTradeItems(0xe, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              sInitNpcTradeItems(0xe, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               break;
           }
         } else {
@@ -622,7 +622,7 @@ init_trade_with_all_flags:
 }
 
 // 1.14d mac: 0028c92d
-static void __stdcall SUNITPROXY_FreeInventoryItems(::SGAMEDATA * pGame, D2InventoryStrc * pInventory) {
+static void __stdcall sFreeInventoryItems(::SGAMEDATA * pGame, D2InventoryStrc * pInventory) {
     D2UnitStrc* pNextItem;
     if (!pInventory) {
       return;
@@ -644,10 +644,10 @@ static void __stdcall SUNITPROXY_FreeInventoryItems(::SGAMEDATA * pGame, D2Inven
     }
 }
 
-// Frees all server-side proxy data for a single NPC entry (pNpcEntry) within pGame. Walks and frees the trade inventory linked list (unk0x08), calling SUNITPROXY_FreeInventoryItems + FreeInventory on each node, then frees the NPC's own inventory. Also walks a second linked list (unk0x14) deleting any owned items via ITEM_DeleteItemAndFreeUnit. All nodes freed from pGame->pMemoryPool.
+// Frees all server-side proxy data for a single NPC entry (pNpcEntry) within pGame. Walks and frees the trade inventory linked list (unk0x08), calling sFreeInventoryItems + FreeInventory on each node, then frees the NPC's own inventory. Also walks a second linked list (unk0x14) deleting any owned items via DeleteItemAndFreeUnit. All nodes freed from pGame->pMemoryPool.
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028c250
-static void __stdcall SUNITPROXY_FreeNpcProxyData(::SGAMEDATA * pGame, D2GameNpcStrc * pNpcEntry) {
+static void __stdcall sFreeNpcProxyData(::SGAMEDATA * pGame, D2GameNpcStrc * pNpcEntry) {
     D2NpcProxyInventoryStrc* pMemoryToFree;
     D2NpcProxyInventoryStrc* pNextTradeEntry;
     if (pNpcEntry->flags0x0C) {
@@ -655,7 +655,7 @@ static void __stdcall SUNITPROXY_FreeNpcProxyData(::SGAMEDATA * pGame, D2GameNpc
       while (pMemoryToFree) {
         pNextTradeEntry = pMemoryToFree->pNext;
         if (pMemoryToFree->pInventory) {
-          SUNITPROXY_FreeInventoryItems(pGame, pMemoryToFree->pInventory);
+          sFreeInventoryItems(pGame, pMemoryToFree->pInventory);
           D2Common::INVENTORY::Inventory::FreeInventory(pMemoryToFree->pInventory);
           pMemoryToFree->pInventory = 0;
         }
@@ -667,7 +667,7 @@ static void __stdcall SUNITPROXY_FreeNpcProxyData(::SGAMEDATA * pGame, D2GameNpc
       pNpcEntry->pProxyInventories = 0;
     }
 
-    SUNITPROXY_FreeInventoryItems(pGame, pNpcEntry->pInventory);
+    sFreeInventoryItems(pGame, pNpcEntry->pInventory);
     D2Common::INVENTORY::Inventory::FreeInventory(pNpcEntry->pInventory);
     pNpcEntry->pInventory = 0;
     D2SUnitProxyStrc_Line0x85* pTradeEntry = pNpcEntry->pProxyQueue;
@@ -676,7 +676,7 @@ static void __stdcall SUNITPROXY_FreeNpcProxyData(::SGAMEDATA * pGame, D2GameNpc
       do {
         pDVar1 = pTradeEntry->pNext;
         if (pTradeEntry->nEntryType == 1 && pTradeEntry->pUnit) {
-          ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pTradeEntry->pUnit);
+          ITEMS::Items::Drop::DeleteItemAndFreeUnit(pGame, pTradeEntry->pUnit);
         }
 
         D2_FREE_POOL_AT(pGame->pMemoryPool, pTradeEntry, ".\\UNIT\\sunitproxy.cpp", 0x204);
@@ -690,7 +690,7 @@ static void __stdcall SUNITPROXY_FreeNpcProxyData(::SGAMEDATA * pGame, D2GameNpc
     pNpcEntry->pProxyQueue = 0;
 }
 
-// Tears down pGame->pNpcControl entirely. For each of nNpcCount NPC entries: frees the interaction linked list, calls SUNITPROXY_FreeNpcProxyData, and frees two auxiliary memory blocks. Finally frees the NPC array and the control struct itself from pGame->pMemoryPool, then nulls pGame->pNpcControl.
+// Tears down pGame->pNpcControl entirely. For each of nNpcCount NPC entries: frees the interaction linked list, calls sFreeNpcProxyData, and frees two auxiliary memory blocks. Finally frees the NPC array and the control struct itself from pGame->pMemoryPool, then nulls pGame->pNpcControl.
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028c059
 void __fastcall FreeNpcControl(::SGAMEDATA * pGame) {
@@ -708,7 +708,7 @@ void __fastcall FreeNpcControl(::SGAMEDATA * pGame) {
         pNpcArray->pNpc[i].pPlayerInteractions = 0;
       }
 
-      SUNITPROXY_FreeNpcProxyData(pGame, &pNpcArray->pNpc[i]);
+      sFreeNpcProxyData(pGame, &pNpcArray->pNpc[i]);
       if (pNpcArray->pNpc[i].sTrade.pTradeList1) {
         D2_FREE_POOL_AT(pGame->pMemoryPool, pNpcArray->pNpc[i].sTrade.pTradeList1, ".\\UNIT\\sunitproxy.cpp", 0x227);
         pNpcArray->pNpc[i].sTrade.pTradeList1 = 0;
@@ -731,7 +731,7 @@ void __fastcall FreeNpcControl(::SGAMEDATA * pGame) {
 }
 
 // @sourcefile .\UNIT\sunitproxy.cpp
-static void __stdcall SUNITPROXY_AddTradeQueueEntry(D2UnitStrc * pUnit, uint32_t dwTradeParam, int32_t nAction, ::SGAMEDATA * pGame, D2GameNpcStrc * pNpc) {
+static void __stdcall sAddTradeQueueEntry(D2UnitStrc * pUnit, uint32_t dwTradeParam, int32_t nAction, ::SGAMEDATA * pGame, D2GameNpcStrc * pNpc) {
     D2SUnitProxyStrc_Line0x85* pQueueEntry = D2_NEW_POOL_AT(pGame->pMemoryPool, D2SUnitProxyStrc_Line0x85, ".\\UNIT\\sunitproxy.cpp", 0x263);
     pQueueEntry->pNext = pNpc->pProxyQueue;
     pQueueEntry->pUnit = pUnit;
@@ -741,7 +741,7 @@ static void __stdcall SUNITPROXY_AddTradeQueueEntry(D2UnitStrc * pUnit, uint32_t
     pNpc->pProxyQueue = pQueueEntry;
 }
 
-void __fastcall SUNITPROXY_QueueTradeAction(D2UnitStrc * pNpcUnit, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwTradeParam, uint32_t nTradeAction) {
+void __fastcall QueueTradeAction(D2UnitStrc * pNpcUnit, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwTradeParam, uint32_t nTradeAction) {
     int nNpcIndex;
     D2NpcTradeStateStrc* pTrade;
     DWORD dwTickCount = GetTickCount();
@@ -749,7 +749,7 @@ void __fastcall SUNITPROXY_QueueTradeAction(D2UnitStrc * pNpcUnit, ::SGAMEDATA *
     if (pNpc) {
       pTrade = &pNpc->sTrade;
       if (pTrade && pTrade->bHasStore == 1 && pTrade->bStoreFilled == 1 && pNpc->bTrading == 1) {
-        SUNITPROXY_AddTradeQueueEntry(pUnit, dwTradeParam, nTradeAction, pGame, pNpc);
+        sAddTradeQueueEntry(pUnit, dwTradeParam, nTradeAction, pGame, pNpc);
         pTrade->dwLastTradeTick = dwTickCount;
       }
     }
@@ -760,7 +760,7 @@ void __fastcall SUNITPROXY_QueueTradeAction(D2UnitStrc * pNpcUnit, ::SGAMEDATA *
 // IterateAllUnits only walks pGame->pUnitList[0] (players, skipping state 7), so in practice it counts players.
 // Callers IterateNpcIntroUnits and SERVER_InitClassicTowns pass an {eLevelId, nCount} pair from their stack.
 // 1.14d mac: 0028c521
-void __fastcall SUNITPROXY_CountPlayerInLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2LevelPlayerCountArgStrc * pArgs) {
+void __fastcall CountPlayerInLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2LevelPlayerCountArgStrc * pArgs) {
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
@@ -776,7 +776,7 @@ void __fastcall SUNITPROXY_CountPlayerInLevel(::SGAMEDATA * pGame, D2UnitStrc * 
 
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028c71f
-void __fastcall SUNITPROXY_RefreshGambleForAllNpcs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nPlayerLevel) {
+void __fastcall RefreshGambleForAllNpcs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nPlayerLevel) {
     D2SUnitProxyStrc_Line0x85* pNewQueueEntry;
     int nNpcIdx = 0;
     D2GameNpcControlStrc* pNpcCtrl = pGame->pNpcControl;
@@ -802,9 +802,9 @@ void __fastcall SUNITPROXY_RefreshGambleForAllNpcs(::SGAMEDATA * pGame, D2UnitSt
     } while (nNpcIdx < pNpcCtrl->nNpcCount);
 }
 
-// Server-side: processes the pending item queue for the NPC associated with pUnit (vendor/merc interactions). Finds the D2GameNpcStrc for the unit's class id (GetGameNpcbyClassId). First pass: refills the NPC's gamble inventory — counts queue entries marked needing refill and, for each gambleable (quality==4) item carried by the player's inventory, fills the NPC inventory via SUNITNPC_FillNpcInventory. Second pass: walks the NPC item-transfer queue; for state==1 entries it moves the item into the NPC/merc inventory (SERVER_ItemToInventory), flipping the item's inventory page between CORPSE and MERC on retry, then either confirms placement (SUNITNPC_SetItemForNpc) and unlinks+frees the queue node, or leaves it pending. Non-state-1 entries call SUNITNPC_DiscardTradeListRolls(entry+0, entry+4), which always returns 0, so the free-node branch at 00536aac never runs and the entry stays queued. Operates entirely by side effect on the NPC's queue and inventories; frees nodes from pGame->pMemoryPool.
+// Server-side: processes the pending item queue for the NPC associated with pUnit (vendor/merc interactions). Finds the D2GameNpcStrc for the unit's class id (GetGameNpcbyClassId). First pass: refills the NPC's gamble inventory — counts queue entries marked needing refill and, for each gambleable (quality==4) item carried by the player's inventory, fills the NPC inventory via SUNITNPC_FillNpcInventory. Second pass: walks the NPC item-transfer queue; for state==1 entries it moves the item into the NPC/merc inventory (ItemToInventory), flipping the item's inventory page between CORPSE and MERC on retry, then either confirms placement (SetItemForNpc) and unlinks+frees the queue node, or leaves it pending. Non-state-1 entries call DiscardTradeListRolls(entry+0, entry+4), which always returns 0, so the free-node branch at 00536aac never runs and the entry stays queued. Operates entirely by side effect on the NPC's queue and inventories; frees nodes from pGame->pMemoryPool.
 // @sourcefile .\UNIT\sunitproxy.cpp
-void __fastcall SUNITPROXY_ProcessNpcItemQueue(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall ProcessNpcItemQueue(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2SUnitProxyStrc_Line0x85* pMemoryToFree;
     eInventoryPage eInvPage;
     D2UnitStrc* pCarriedItem;
@@ -851,7 +851,7 @@ void __fastcall SUNITPROXY_ProcessNpcItemQueue(::SGAMEDATA * pGame, D2UnitStrc *
           pInventoryItem = D2Common::INVENTORY::Inventory::GetNextItem(pInventoryItem);
           nGambleRefillCount = D2Common::ITEMS::Items::GetItemQuality(pCarriedItem);
           if (nGambleRefillCount == 4) {
-            SUNITNPC::SUNITNPC_RemoveStoreItem(pNpcUnit, pCarriedItem, pGame, 0);
+            SUNITNPC::RemoveStoreItem(pNpcUnit, pCarriedItem, pGame, 0);
             nNpcIndex--;
           }
         }
@@ -864,21 +864,21 @@ void __fastcall SUNITPROXY_ProcessNpcItemQueue(::SGAMEDATA * pGame, D2UnitStrc *
     while (pQueueIter) {
       pMemoryToFree = pQueueIter;
       if (pMemoryToFree->nEntryType == 1) {
-        BVar1 = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\sunitproxy.cpp", 0x3cb, pGame, pNpcUnit, !pMemoryToFree->pUnit ? -1 : UnitGetId(pMemoryToFree->pUnit), 0, 0, 1, 1, nullptr);
+        BVar1 = ITEMS::ItemMode::ItemToInventory(".\\UNIT\\sunitproxy.cpp", 0x3cb, pGame, pNpcUnit, !pMemoryToFree->pUnit ? -1 : UnitGetId(pMemoryToFree->pUnit), 0, 0, 1, 1, nullptr);
         if (!BVar1) {
           if (D2Common::ITEMS::Items::GetContainingInventoryPage(pMemoryToFree->pUnit) == INVPAGE_TRADEGRID1) {
             D2Common::ITEMS::Items::SetItemDataPage(pMemoryToFree->pUnit, INVPAGE_TRADEGRID2);
-            BVar1 = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\sunitproxy.cpp", 0x3d1, pGame, pNpcUnit, !pMemoryToFree->pUnit ? -1 : UnitGetId(pMemoryToFree->pUnit), 0, 0, 1, 1, nullptr);
+            BVar1 = ITEMS::ItemMode::ItemToInventory(".\\UNIT\\sunitproxy.cpp", 0x3d1, pGame, pNpcUnit, !pMemoryToFree->pUnit ? -1 : UnitGetId(pMemoryToFree->pUnit), 0, 0, 1, 1, nullptr);
           } else if (D2Common::ITEMS::Items::GetContainingInventoryPage(pMemoryToFree->pUnit) == INVPAGE_TRADEGRID2) {
             D2Common::ITEMS::Items::SetItemDataPage(pMemoryToFree->pUnit, INVPAGE_TRADEGRID1);
-            BVar1 = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\sunitproxy.cpp", 0x3d9, pGame, pNpcUnit, !pMemoryToFree->pUnit ? -1 : UnitGetId(pMemoryToFree->pUnit), 0, 0, 1, 1, nullptr);
+            BVar1 = ITEMS::ItemMode::ItemToInventory(".\\UNIT\\sunitproxy.cpp", 0x3d9, pGame, pNpcUnit, !pMemoryToFree->pUnit ? -1 : UnitGetId(pMemoryToFree->pUnit), 0, 0, 1, 1, nullptr);
           }
         }
         if (!BVar1) {
           pPrevQueueEntry = pMemoryToFree;
           pQueueIter = pMemoryToFree->pNext;
         } else {
-          SUNITNPC::SUNITNPC_SetItemForNpc(pNpcUnit, pMemoryToFree->pUnit, pGame, 0, 0);
+          SUNITNPC::SetItemForNpc(pNpcUnit, pMemoryToFree->pUnit, pGame, 0, 0);
           if (pMemoryToFree == pNpc->pProxyQueue) {
             pNpc->pProxyQueue = pMemoryToFree->pNext;
             Fog::Memory::FreeServerMemory(pGame->pMemoryPool, pMemoryToFree, ".\\UNIT\\sunitproxy.cpp", 0x3ea, 0);
@@ -891,7 +891,7 @@ void __fastcall SUNITPROXY_ProcessNpcItemQueue(::SGAMEDATA * pGame, D2UnitStrc *
           }
         }
       } else {
-        BVar1 = SUNITNPC::SUNITNPC_DiscardTradeListRolls(pGame, pNpcUnit, pMemoryToFree->pUnit, pMemoryToFree->nAction);
+        BVar1 = SUNITNPC::DiscardTradeListRolls(pGame, pNpcUnit, pMemoryToFree->pUnit, pMemoryToFree->nAction);
         if (!BVar1) {
           pPrevQueueEntry = pMemoryToFree;
           pQueueIter = pMemoryToFree->pNext;
@@ -911,21 +911,21 @@ void __fastcall SUNITPROXY_ProcessNpcItemQueue(::SGAMEDATA * pGame, D2UnitStrc *
     }
 }
 
-D2InventoryStrc * __fastcall SUNITPROXY_GetNpcInventory(::SGAMEDATA * pGame, int32_t nNpcClassId) {
+D2InventoryStrc * __fastcall GetNpcInventory(::SGAMEDATA * pGame, int32_t nNpcClassId) {
     ::SGAMEDATA* nNpcIndex;
     D2GameNpcStrc* pNpc = GetGameNpcbyClassId(pGame, nNpcClassId, (int*)&nNpcIndex);
     return pNpc->pInventory;
 }
 
 // 1.14d mac: 0028c7f5
-D2SeedStrc * __fastcall SUNITPROXY_GetNpcControl(::SGAMEDATA * pGame) {
+D2SeedStrc * __fastcall GetNpcControl(::SGAMEDATA * pGame) {
     return &pGame->pNpcControl->sSeed;
 }
 
 // Server-side: removes a player (identified by pUnit->nUnitGUID, or -1 if null) from an NPC's proxy list and interaction list. Frees inventory items and the inventory struct if a proxy inventory existed, then frees the proxy and interaction list nodes from the game memory pool.
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028c806
-void __fastcall SUNITPROXY_RemovePlayerFromNpc(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pNpcUnit) {
+void __fastcall RemovePlayerFromNpc(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pNpcUnit) {
     int32_t nPlayerClassId;
     D2NpcProxyInventoryStrc* pNextProxyEntry;
     D2NpcProxyInventoryStrc* pProxyEntry;
@@ -957,7 +957,7 @@ void __fastcall SUNITPROXY_RemovePlayerFromNpc(::SGAMEDATA * pGame, D2UnitStrc *
             pNpc->pProxyInventories = pProxyEntry->pNext;
           }
           if (pProxyEntry->pInventory) {
-            SUNITPROXY_FreeInventoryItems(pGame, pProxyEntry->pInventory);
+            sFreeInventoryItems(pGame, pProxyEntry->pInventory);
             D2Common::INVENTORY::Inventory::FreeInventory(pProxyEntry->pInventory);
             pProxyEntry->pInventory = 0;
           }
@@ -998,7 +998,7 @@ void __fastcall SUNITPROXY_RemovePlayerFromNpc(::SGAMEDATA * pGame, D2UnitStrc *
 }
 
 // 1.14d mac: 0028ca10
-D2InventoryStrc * __fastcall SUNITPROXY_GetPlayerProxyInventory(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pNpcUnit) {
+D2InventoryStrc * __fastcall GetPlayerProxyInventory(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pNpcUnit) {
     int nPlayerGuid;
     int32_t nNpcClassId;
     D2NpcProxyInventoryStrc* pProxyEntry;
@@ -1027,9 +1027,9 @@ D2InventoryStrc * __fastcall SUNITPROXY_GetPlayerProxyInventory(::SGAMEDATA * pG
     return nullptr;
 }
 
-// Finds or creates this player's interaction node on an NPC proxy and RETURNS THE NODE. The node is the 12 bytes allocated at 00536cef with EDX = 0xc: player GUID at +0, a flag the trade path reads at +4, next at +8. On the found path the search loop at 00536cd0 jumps to the epilogue with the node still in EAX; on the allocate path the new node is in EAX and the code falls into the same epilogue, so both exits return it. It had been typed void, which left its caller SUNITNPC_OpenTradeScreen at 00579360 reading a declared-but-never-assigned local, taking the identified-item branch for the merchant's own unidentified stock and returning null - no vendor item ever reached the client.
+// Finds or creates this player's interaction node on an NPC proxy and RETURNS THE NODE. The node is the 12 bytes allocated at 00536cef with EDX = 0xc: player GUID at +0, a flag the trade path reads at +4, next at +8. On the found path the search loop at 00536cd0 jumps to the epilogue with the node still in EAX; on the allocate path the new node is in EAX and the code falls into the same epilogue, so both exits return it. It had been typed void, which left its caller OpenTradeScreen at 00579360 reading a declared-but-never-assigned local, taking the identified-item branch for the merchant's own unidentified stock and returning null - no vendor item ever reached the client.
 // 1.14d mac: 0028ca72
-D2NpcPlayerInteractionStrc * __fastcall SUNITPROXY_AddPlayerInteraction(::SGAMEDATA * pGame, D2GameNpcStrc * pNpcProxy, D2UnitStrc * pPlayerUnit) {
+D2NpcPlayerInteractionStrc * __fastcall AddPlayerInteraction(::SGAMEDATA * pGame, D2GameNpcStrc * pNpcProxy, D2UnitStrc * pPlayerUnit) {
     int nPlayerGuid = !pPlayerUnit ? -1 : UnitGetId(pPlayerUnit);
     D2NpcPlayerInteractionStrc* pInteractionEntry = pNpcProxy->pPlayerInteractions;
     while (true) {
@@ -1051,8 +1051,8 @@ D2NpcPlayerInteractionStrc * __fastcall SUNITPROXY_AddPlayerInteraction(::SGAMED
 }
 
 // 1.14d mac: 0028cae6
-void __fastcall SUNITPROXY_ResetNpcProxy(::SGAMEDATA * pGame, D2GameNpcStrc * pNpcProxy, D2UnitStrc * pUnit) {
-    SUNITPROXY_FreeNpcProxyData(pGame, pNpcProxy);
+void __fastcall ResetNpcProxy(::SGAMEDATA * pGame, D2GameNpcStrc * pNpcProxy, D2UnitStrc * pUnit) {
+    sFreeNpcProxyData(pGame, pNpcProxy);
     pNpcProxy->sTrade.bStoreFilled = 0;
     pNpcProxy->sTrade.dwLastTradeTick = 0;
     D2InventoryStrc* pNewInventory = D2Common::INVENTORY::Inventory::CreatePlayerInventory(pGame->pMemoryPool, nullptr);
@@ -1067,7 +1067,7 @@ void __fastcall SUNITPROXY_ResetNpcProxy(::SGAMEDATA * pGame, D2GameNpcStrc * pN
 // One-time initialisation of the trade and quest item tables for a specific NPC vendor (by nNpcIndex). Guards against re-entry via gbaNpcItemTableBuilt. Scans the Items.txt table twice: first pass counts trade vs quest items for the NPC; allocates gpaNpcTradeItemTable (12 bytes/entry) and gpaNpcQuestItemTable (4 bytes/entry); second pass fills both tables with item class IDs, flags, and level data from the txt rows. Quest items (non-zero npcquest column) go to the quest table; all others to the trade table.
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028cd04
-void __stdcall SUNITPROXY_BuildNpcItemTables(int32_t nNpcIndex) {
+void __stdcall BuildNpcItemTables(int32_t nNpcIndex) {
     D2ItemsTableStrc* pItemTblSize = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     if (gbaNpcItemTableBuilt[nNpcIndex]) {
       return;
@@ -1118,60 +1118,60 @@ void __stdcall SUNITPROXY_BuildNpcItemTables(int32_t nNpcIndex) {
     }
 }
 
-// One-time startup initializer that walks the full monster stats table and calls SUNITPROXY_BuildNpcItemTables for every monster flagged as interactive (interact != 0). Maps well-known NPC monster IDs (Akara, Charsi, Gheed, Drognan, etc. through Act 5 vendors) to their fixed NPC item table indices (0..0x10). NPCs without a recognised ID are silently skipped.
-void __stdcall SUNITPROXY_InitAllNpcItemTables() {
+// One-time startup initializer that walks the full monster stats table and calls BuildNpcItemTables for every monster flagged as interactive (interact != 0). Maps well-known NPC monster IDs (Akara, Charsi, Gheed, Drognan, etc. through Act 5 vendors) to their fixed NPC item table indices (0..0x10). NPCs without a recognised ID are silently skipped.
+void __stdcall InitAllNpcItemTables() {
     const int32_t nMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
     for (int32_t nMonIdx = 0; nMonIdx < nMonStatsCount; ++nMonIdx) {
       if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonIdx), interact)) {
         switch (nMonIdx) {
           case MonsterUnitHalbu:
-            SUNITPROXY_BuildNpcItemTables(12);
+            BuildNpcItemTables(12);
             break;
           case MonsterUnitAlkor:
-            SUNITPROXY_BuildNpcItemTables(7);
+            BuildNpcItemTables(7);
             break;
           case MonsterUnitCharsi:
-            SUNITPROXY_BuildNpcItemTables(2);
+            BuildNpcItemTables(2);
             break;
           case MonsterUnitFara:
-            SUNITPROXY_BuildNpcItemTables(3);
+            BuildNpcItemTables(3);
             break;
           case MonsterUnitAsheara:
-            SUNITPROXY_BuildNpcItemTables(10);
+            BuildNpcItemTables(10);
             break;
           case MonsterUnitHratli:
-            SUNITPROXY_BuildNpcItemTables(6);
+            BuildNpcItemTables(6);
             break;
           case MonsterUnitAkara:
-            SUNITPROXY_BuildNpcItemTables(0);
+            BuildNpcItemTables(0);
             break;
           case MonsterUnitDrognan:
-            SUNITPROXY_BuildNpcItemTables(5);
+            BuildNpcItemTables(5);
             break;
           case MonsterUnitLysander:
-            SUNITPROXY_BuildNpcItemTables(4);
+            BuildNpcItemTables(4);
             break;
           case MonsterUnitOrmus:
-            SUNITPROXY_BuildNpcItemTables(8);
+            BuildNpcItemTables(8);
             break;
           case MonsterUnitGheed:
-            SUNITPROXY_BuildNpcItemTables(1);
+            BuildNpcItemTables(1);
             break;
           case MonsterUnitElzix:
-            SUNITPROXY_BuildNpcItemTables(9);
+            BuildNpcItemTables(9);
             break;
           case MonsterUnitJamella:
-            SUNITPROXY_BuildNpcItemTables(13);
+            BuildNpcItemTables(13);
             break;
           case MonsterUnitDrehya1:
           case MonsterUnitTown:
-            SUNITPROXY_BuildNpcItemTables(16);
+            BuildNpcItemTables(16);
             break;
           case MonsterUnitMalah:
-            SUNITPROXY_BuildNpcItemTables(14);
+            BuildNpcItemTables(14);
             break;
           case MonsterUnitLarzuk:
-            SUNITPROXY_BuildNpcItemTables(15);
+            BuildNpcItemTables(15);
             break;
         }
       }
@@ -1180,7 +1180,7 @@ void __stdcall SUNITPROXY_InitAllNpcItemTables() {
 
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028cf8e
-void __stdcall SUNITPROXY_FreeAllNpcItemTables() {
+void __stdcall FreeAllNpcItemTables() {
     for (int nNpcIdx = 0; nNpcIdx < (int)(sizeof(gaNpcItemTables) / sizeof(gaNpcItemTables[0])); nNpcIdx++) {
       if (gbaNpcItemTableBuilt[nNpcIdx] == 1) {
         uint8_t* pTradeItems = gaNpcItemTables[nNpcIdx].pTradeItems;
@@ -1197,10 +1197,10 @@ void __stdcall SUNITPROXY_FreeAllNpcItemTables() {
     }
 }
 
-// Removes a specific player's proxy trade inventory from an NPC's trade list. Looks up the NPC by pProxyUnit->nClassId, then searches the trade-node linked list (unk0x08) for the node matching pPlayerUnit->nUnitGUID. If found, unlinks the node, frees its inventory via SUNITPROXY_FreeInventoryItems + FreeInventory, and returns the memory to pGame->pMemoryPool.
+// Removes a specific player's proxy trade inventory from an NPC's trade list. Looks up the NPC by pProxyUnit->nClassId, then searches the trade-node linked list (unk0x08) for the node matching pPlayerUnit->nUnitGUID. If found, unlinks the node, frees its inventory via sFreeInventoryItems + FreeInventory, and returns the memory to pGame->pMemoryPool.
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028d036
-void __fastcall SUNITPROXY_RemovePlayerProxyInventory(::SGAMEDATA * pGame, D2UnitStrc * pProxyUnit, D2UnitStrc * pPlayerUnit) {
+void __fastcall RemovePlayerProxyInventory(::SGAMEDATA * pGame, D2UnitStrc * pProxyUnit, D2UnitStrc * pPlayerUnit) {
     int nPlayerUnitId;
     ::SGAMEDATA* pGameTmp;
     if (!pProxyUnit) {
@@ -1228,7 +1228,7 @@ void __fastcall SUNITPROXY_RemovePlayerProxyInventory(::SGAMEDATA * pGame, D2Uni
           pNpc->pProxyInventories = pMemoryToFree->pNext;
         }
         if (pMemoryToFree->pInventory) {
-          SUNITPROXY_FreeInventoryItems(pGame, pMemoryToFree->pInventory);
+          sFreeInventoryItems(pGame, pMemoryToFree->pInventory);
           D2Common::INVENTORY::Inventory::FreeInventory(pMemoryToFree->pInventory);
           pMemoryToFree->pInventory = 0;
         }
@@ -1243,9 +1243,9 @@ void __fastcall SUNITPROXY_RemovePlayerProxyInventory(::SGAMEDATA * pGame, D2Uni
 
 using ::D2Common::Units::GetClassIdInline;
 
-// Refreshes all NPC proxies that belong to act nAct. When bResult==0 and 240 s have elapsed since last update, marks the proxy dirty. When bResult!=0, verifies the backing live monster still exists with the correct class; if not, resets the proxy inventory; if yes and no AI-counted monsters remain, resets via SUNITPROXY_ResetNpcProxy; otherwise marks proxy dirty. Iterates pGame->pNpcControl->pNpc using GetTickCount for time checks.
+// Refreshes all NPC proxies that belong to act nAct. When bResult==0 and 240 s have elapsed since last update, marks the proxy dirty. When bResult!=0, verifies the backing live monster still exists with the correct class; if not, resets the proxy inventory; if yes and no AI-counted monsters remain, resets via ResetNpcProxy; otherwise marks proxy dirty. Iterates pGame->pNpcControl->pNpc using GetTickCount for time checks.
 // 1.14d mac: 0028c553
-void __stdcall SUNITPROXY_UpdateNpcProxiesForAct(::SGAMEDATA * pGame, char nAct, BOOL bResult) {
+void __stdcall UpdateNpcProxiesForAct(::SGAMEDATA * pGame, char nAct, BOOL bResult) {
     D2UnitStrc* pLiveUnit;
     D2MonsterAiStrc* pMonAi;
     int32_t nMonsterCount;
@@ -1264,7 +1264,7 @@ void __stdcall SUNITPROXY_UpdateNpcProxiesForAct(::SGAMEDATA * pGame, char nAct,
         if (bResult) {
           pLiveUnit = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pNpc->nNpcGUID);
           if (!pLiveUnit || GetClassIdInline(pLiveUnit) != pNpc->nMonStatsId) {
-            SUNITPROXY_FreeNpcProxyData(pGame, pNpc);
+            sFreeNpcProxyData(pGame, pNpc);
             pTrade->bStoreFilled = 0;
             pTrade->dwLastTradeTick = 0;
             pNpc->pInventory = D2Common::INVENTORY::Inventory::CreatePlayerInventory(pGame->pMemoryPool, nullptr);
@@ -1272,7 +1272,7 @@ void __stdcall SUNITPROXY_UpdateNpcProxiesForAct(::SGAMEDATA * pGame, char nAct,
             pMonAi = GetMonsterAI(pLiveUnit);
             nMonsterCount = D2Game::Monster::MonsterAI::CountMonstersByAi(pMonAi);
             if (!nMonsterCount) {
-              SUNITPROXY_ResetNpcProxy(pGame, pNpc, pLiveUnit);
+              ResetNpcProxy(pGame, pNpc, pLiveUnit);
             } else {
               pTrade->bRefillStorePending = 1;
             }
@@ -1298,24 +1298,24 @@ void __fastcall IterateNpcIntroUnits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD
     sArgs.nCount = 0;
     switch (eLevel) {
       case LEVEL_RogueEncampment:
-        SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)SUNITPROXY_CountPlayerInLevel, &sArgs);
-        SUNITPROXY_UpdateNpcProxiesForAct(pGame, 0, !sArgs.nCount);
+        SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)CountPlayerInLevel, &sArgs);
+        UpdateNpcProxiesForAct(pGame, 0, !sArgs.nCount);
         break;
       case LEVEL_LutGholein:
-        SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)SUNITPROXY_CountPlayerInLevel, &sArgs);
-        SUNITPROXY_UpdateNpcProxiesForAct(pGame, 1, !sArgs.nCount);
+        SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)CountPlayerInLevel, &sArgs);
+        UpdateNpcProxiesForAct(pGame, 1, !sArgs.nCount);
         break;
       case LEVEL_KurastDocktown:
-        SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)SUNITPROXY_CountPlayerInLevel, &sArgs);
-        SUNITPROXY_UpdateNpcProxiesForAct(pGame, 2, !sArgs.nCount);
+        SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)CountPlayerInLevel, &sArgs);
+        UpdateNpcProxiesForAct(pGame, 2, !sArgs.nCount);
         break;
       case LEVEL_ThePandemoniumFortress:
-        SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)SUNITPROXY_CountPlayerInLevel, &sArgs);
-        SUNITPROXY_UpdateNpcProxiesForAct(pGame, 3, !sArgs.nCount);
+        SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)CountPlayerInLevel, &sArgs);
+        UpdateNpcProxiesForAct(pGame, 3, !sArgs.nCount);
         break;
       case LEVEL_Harrogath:
-        SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)SUNITPROXY_CountPlayerInLevel, &sArgs);
-        SUNITPROXY_UpdateNpcProxiesForAct(pGame, 4, !sArgs.nCount);
+        SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)CountPlayerInLevel, &sArgs);
+        UpdateNpcProxiesForAct(pGame, 4, !sArgs.nCount);
         break;
     }
 
@@ -1336,7 +1336,7 @@ void __fastcall IterateNpcIntroUnits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD
 }
 
 // 1.14d mac: 0028c688
-void __fastcall SUNITPROXY_OnClientRemoved(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
+void __fastcall OnClientRemoved(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
     D2LevelPlayerCountArgStrc sArgs;
     char nActByte;
     if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER) {
@@ -1366,15 +1366,15 @@ void __fastcall SUNITPROXY_OnClientRemoved(::SGAMEDATA * pGame, D2UnitStrc * pPl
         nActByte = '\x03';
     }
 
-    SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)SUNITPROXY_CountPlayerInLevel, &sArgs);
+    SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)CountPlayerInLevel, &sArgs);
     sArgs.nCount--;
-    SUNITPROXY_UpdateNpcProxiesForAct(pGame, nActByte, (uint32_t)!sArgs.nCount);
+    UpdateNpcProxiesForAct(pGame, nActByte, (uint32_t)!sArgs.nCount);
 }
 
 // 1.14d mac: 0028c9b3
-void __fastcall SUNITPROXY_SendProxyItemsToClient(::SGAMEDATA * pGame, D2UnitStrc * pNpc, D2UnitStrc * pPlayer, D2ClientStrc * pClient) {
+void __fastcall SendProxyItemsToClient(::SGAMEDATA * pGame, D2UnitStrc * pNpc, D2UnitStrc * pPlayer, D2ClientStrc * pClient) {
     SendUpdatedItemsToClient(pGame, pNpc, pClient, nullptr);
-    D2InventoryStrc* pInventory = SUNITPROXY_GetPlayerProxyInventory(pGame, pPlayer, pNpc);
+    D2InventoryStrc* pInventory = GetPlayerProxyInventory(pGame, pPlayer, pNpc);
     if (!pInventory) {
       return;
     }

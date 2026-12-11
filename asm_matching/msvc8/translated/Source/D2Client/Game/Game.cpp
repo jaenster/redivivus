@@ -1471,7 +1471,7 @@ void __fastcall ClientInit_NoSaveFlag(D2IniConfigStrc * pIniConfig) {
       return;
     }
 
-    D2Game::PLAYERSAVE_EnableSaveFileWriting(0);
+    D2Game::PlayerSaveEnableSaveFileWriting(0);
 }
 
 // Set starting act from config; validates and halts on invalid values.
@@ -1490,7 +1490,7 @@ void __fastcall ClientInit_StartingAct(D2IniConfigStrc * pIniConfig) {
       exit(-1);
     }
 
-    D2Game::GAME::Server::SetupStartingAct(nAct - 1);
+    D2Game::GAME::Server::InitStartingAct(nAct - 1);
     return;
 }
 
@@ -1704,7 +1704,7 @@ void __fastcall ClientInit_CustomSeed(D2IniConfigStrc * pIniConfig) {
       return;
     }
 
-    D2Game::GAME::Server::GAME_SetForcedGameSeed(pIniConfig->nSEED);
+    D2Game::GAME::Server::SetForcedGameSeed(pIniConfig->nSEED);
 }
 
 // 1.14d mac: 00071c76
@@ -2614,15 +2614,15 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
     // single player is capped hard at 25 frames: the server side has to run at 25 ticks per second.
     int32_t serverTickResult = 0;
     if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER) {
-      D2Game::GAME::Server::NET_D2GS_SERVER_HandleAnyIncomingPacket();
+      D2Game::GAME::Server::HandleAnyIncomingPacket();
       serverTickResult = D2Game::GAME::Server::SrvProcessAllGames(1);
       if (serverTickResult) {
-        D2Game::GAME::Server::QSERVER_DispatchAndCleanup((uint32_t*)0x1, 0);
+        D2Game::GAME::Server::QServerDispatchAndCleanup((uint32_t*)0x1, 0);
       }
     } else if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
-      D2Game::GAME::Server::NET_D2GS_SERVER_HandleAnyIncomingPacket();
+      D2Game::GAME::Server::HandleAnyIncomingPacket();
       serverTickResult = D2Game::GAME::Server::SrvProcessAllGames(1);
-      D2Game::GAME::Server::QSERVER_DispatchAndCleanup(0, 0);
+      D2Game::GAME::Server::QServerDispatchAndCleanup(0, 0);
     }
 
     // Client side packet receiving and processing.
@@ -2699,7 +2699,7 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
     D2Win::Src::D2WinPalette::LoadActPalette(0);
     UI::ui::UI_CloseActivePanels(1, 0);
     if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER || eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
-      D2Game::GAME::Server::QSERVER_ShutdownAllGames();
+      D2Game::GAME::Server::QServerShutdownAllGames();
     }
 
     if (eD2GSGameType_007a0610 == GAMETYPE_OBNET_HOST || eD2GSGameType_007a0610 == GAMETYPE_LAN_HOST) {

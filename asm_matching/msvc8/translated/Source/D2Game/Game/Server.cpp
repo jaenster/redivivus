@@ -91,7 +91,7 @@ static unsigned short QServerNextToken = 0x1; D2_STATIC_GUARD(QServerNextToken, 
 uint32_t GameSeed = -0x1; D2_GLOBAL_GUARD(GameSeed, "GameSeed");
 static uint32_t dwCycleLastSecond = 0x19; D2_STATIC_GUARD(dwCycleLastSecond, "dwCycleLastSecond");
 static int32_t Frames_PerSecond = 0x19; D2_STATIC_GUARD(Frames_PerSecond, "Frames_PerSecond");
-static D2UnitIdToNameFunc PFN_UnitTypeCallbackTable[5] = { &D2Game::GAME::Server::SERVER_GetPlayerClassName, &D2Game::GAME::Server::MonsterIdToName, &D2Game::GAME::Server::ObjectIdToName, &D2Game::GAME::Server::ItemIdToName, &D2Game::GAME::Server::MissileIdToname }; D2_STATIC_GUARD(PFN_UnitTypeCallbackTable, "PFN_UnitTypeCallbackTable");
+static D2UnitIdToNameFunc PFN_UnitTypeCallbackTable[5] = { &D2Game::GAME::Server::GetPlayerClassName, &D2Game::GAME::Server::MonsterIdToName, &D2Game::GAME::Server::ObjectIdToName, &D2Game::GAME::Server::ItemIdToName, &D2Game::GAME::Server::MissileIdToname }; D2_STATIC_GUARD(PFN_UnitTypeCallbackTable, "PFN_UnitTypeCallbackTable");
 // also labelled: lpCritical_GenerateToken, lpCriticalSection_00882d18
 static _RTL_CRITICAL_SECTION gQServerGameListCs = {0}; D2_STATIC_GUARD(gQServerGameListCs, "gQServerGameListCs");
 static ::SGAMEDATA * gpQServerLockedGame = {0}; D2_STATIC_GUARD(gpQServerLockedGame, "gpQServerLockedGame");
@@ -107,19 +107,19 @@ static uint32_t Frames_TimeBetweenFrames = 0; D2_STATIC_GUARD(Frames_TimeBetween
 
 namespace D2Game { namespace GAME { namespace Server {
 
-void * __fastcall QSERVER_GetTaskQueuePointer_Unref_00416880(uint8_t * pObject) {
+void * __fastcall QServerGetTaskQueuePointer(uint8_t * pObject) {
     return *(void**)(pObject + 4);
 }
 
-void * __fastcall QSERVER_GetTaskQueuePointer_Unref_0041e960(uint8_t * pObject) {
+void * __fastcall QServerGetTaskQueuePointer2(uint8_t * pObject) {
     return *(void**)(pObject + 4);
 }
 
-void * __fastcall QSERVER_GetTaskQueuePointer_Unref_00420d90(uint8_t * pObject) {
+void * __fastcall QServerGetTaskQueuePointer3(uint8_t * pObject) {
     return *(void**)(pObject + 4);
 }
 
-void * __fastcall QSERVER_GetTaskQueuePointer_Unref_0044bdd0(uint8_t * pObject) {
+void * __fastcall QServerGetTaskQueuePointer4(uint8_t * pObject) {
     return *(void**)(pObject + 4);
 }
 
@@ -129,160 +129,160 @@ void * __fastcall Unreferenced_0044bde0(uint32_t * pObject) {
     return pObject;
 }
 
-void __stdcall ServerInit_nullsub_Unref_0052b8f0() {
+void __stdcall Unknown2() {
 
 }
 
-void __stdcall ServerInit_nullsub_Unref_0052b900() {
+void __stdcall Unknown3() {
 
 }
 
-void __stdcall ServerInit_nullsub() {
+void __stdcall InitServer() {
 
 }
 
-void __stdcall ServerClose_nullsub() {
+void __stdcall ShutdownServer() {
 
 }
 
-uint32_t __stdcall GAME_GetQServerListenSocket() {
+uint32_t __stdcall GetQServerListenSocket() {
     // Static local variables (originally global data)
-    static uint32_t gnQServerListenSocket; D2_STATIC_GUARD_BSS(gnQServerListenSocket, "D2Game::GAME::Server::GAME_GetQServerListenSocket::gnQServerListenSocket");
+    static uint32_t gnQServerListenSocket; D2_STATIC_GUARD_BSS(gnQServerListenSocket, "D2Game::GAME::Server::GetQServerListenSocket::gnQServerListenSocket");
 
     return gnQServerListenSocket;
 }
 
-bool __stdcall Unreferenced_0052bdd0(int nUnused) {
+bool __stdcall Unknown4(int nUnused) {
     return true;
 }
 
-void __fastcall Unreferenced_0052bde0(LPCRITICAL_SECTION pCriticalSection, int, int nUnused) {
+void __fastcall EnterCriticalSectionThunk(LPCRITICAL_SECTION pCriticalSection, int, int nUnused) {
     EnterCriticalSection(pCriticalSection);
 }
 
-void __fastcall Unreferenced_0052bdf0(LPCRITICAL_SECTION pCriticalSection, int, int nUnused) {
+void __fastcall LeaveCriticalSectionThunk(LPCRITICAL_SECTION pCriticalSection, int, int nUnused) {
     LeaveCriticalSection(pCriticalSection);
 }
 
-int __fastcall Unreferenced_0052be00(int param_1) {
+int __fastcall Unknown5(int param_1) {
     return (uint32_t)param_1 >> 0xc & 7;
 }
 
-int __fastcall Unreferenced_0052be10(int param_1) {
+int __fastcall Unknown6(int param_1) {
     return param_1 + 0xd0;
 }
 
-void SRVLog(int32_t nLogCategory, char * szText, ...) {
+void SrvLog(int32_t nLogCategory, char * szText, ...) {
 
 }
 
-void __stdcall _TableNullSub0(uint32_t dwArg1, uint32_t dwArg2) {
+void __stdcall CloseGameCallback(uint32_t dwArg1, uint32_t dwArg2) {
 
 }
 
-void __stdcall _TableNullSub1(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3, uint32_t dwArg4, uint32_t dwArg5, uint32_t dwArg6, uint32_t dwArg7, uint32_t dwArg8, uint32_t dwArg9, uint32_t dwArg10, uint32_t dwArg11, uint32_t dwArg12, uint32_t dwArg13, uint32_t dwArg14, uint32_t dwArg15, uint32_t dwArg16, uint32_t dwArg17, uint32_t dwArg18) {
+void __stdcall LeaveGameCallback(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3, uint32_t dwArg4, uint32_t dwArg5, uint32_t dwArg6, uint32_t dwArg7, uint32_t dwArg8, uint32_t dwArg9, uint32_t dwArg10, uint32_t dwArg11, uint32_t dwArg12, uint32_t dwArg13, uint32_t dwArg14, uint32_t dwArg15, uint32_t dwArg16, uint32_t dwArg17, uint32_t dwArg18) {
 
 }
 
-void __stdcall _TableNullSub2(uint32_t dwArg1, uint32_t dwArg2) {
+void __stdcall GetDatabaseCharacterCallback(uint32_t dwArg1, uint32_t dwArg2) {
 
 }
 
-void __stdcall _TableNullSub3(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3, uint32_t dwArg4) {
+void __stdcall SaveDatabaseCharacterCallback(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3, uint32_t dwArg4) {
 
 }
 
-void __stdcall _TableNullSub4() {
+void __stdcall ServerLogMessageCallback() {
 
 }
 
-void __stdcall _TableNullSub5(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3) {
+void __stdcall EnterGameCallback(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3) {
 
 }
 
-uint32_t __stdcall _TableNullSub6(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3, uint32_t dwArg4, uint32_t dwArg5, uint32_t dwArg6, uint32_t dwArg7) {
+uint32_t __stdcall FindPlayerTokenCallback(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3, uint32_t dwArg4, uint32_t dwArg5, uint32_t dwArg6, uint32_t dwArg7) {
     return 0;
 }
 
-void __stdcall _TableNullSub7(uint32_t dwArg1) {
+void __stdcall SaveDatabaseGuildCallback(uint32_t dwArg1) {
 
 }
 
-void __stdcall _TableNullSub8(uint32_t dwArg1) {
+void __stdcall UnlockDatabaseCharacterCallback(uint32_t dwArg1) {
 
 }
 
-void __stdcall _TableNullSub9(uint32_t dwArg1, uint32_t dwArg2) {
+void __stdcall Unknown7(uint32_t dwArg1, uint32_t dwArg2) {
 
 }
 
-void __stdcall _TableNullSub10(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3, uint32_t dwArg4, uint32_t dwArg5) {
+void __stdcall UpdateCharacterLadderCallback(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3, uint32_t dwArg4, uint32_t dwArg5) {
 
 }
 
-void __stdcall _TableNullSub11(uint32_t dwArg1, uint32_t dwArg2) {
+void __stdcall UpdateGameInformationCallback(uint32_t dwArg1, uint32_t dwArg2) {
 
 }
 
-void __stdcall _TableNullSub12() {
+void __stdcall SendSystemInfoCallback() {
 
 }
 
-uint32_t __stdcall _TableNullSub13() {
+uint32_t __stdcall SetGameDataCallback() {
     return 0;
 }
 
-void __stdcall _TableNullSub14(uint32_t dwArg1) {
+void __stdcall RelockDatabaseCharacterCallback(uint32_t dwArg1) {
 
 }
 
-uint8_t * __stdcall _TableNullSub15() {
+uint8_t * __stdcall LoadCompleteCallback() {
     return &gaTableNullSub15_Data;
 }
 
-void __stdcall _TableNullSub16(uint32_t dwArg1, uint32_t dwArg2) {
+void __stdcall Unknown8(uint32_t dwArg1, uint32_t dwArg2) {
 
 }
 
-void __stdcall _TableNullSub17(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3, uint32_t dwArg4) {
+void __stdcall Unknown9(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3, uint32_t dwArg4) {
 
 }
 
-uint32_t __stdcall _TableNullSub18() {
+uint32_t __stdcall Unknown10() {
     return 0;
 }
 
-uint32_t __stdcall _TableNullSub19() {
+uint32_t __stdcall Unknown11() {
     return 0;
 }
 
-uint32_t __stdcall _TableNullSub20() {
+uint32_t __stdcall Unknown12() {
     return 0;
 }
 
-void __fastcall _TableNullSub21(void * pParam) {
+void __fastcall GetDatabaseFileTimeCallback(void * pParam) {
     Storm::Source::SMem::SMemZero(pParam, 8);
 }
 
-uint8_t * __stdcall _TableNullSub22() {
+uint8_t * __stdcall Unknown13() {
     // Static local variables (originally global data)
-    static uint8_t gaTableNullSub22_Data = 0x0; D2_STATIC_GUARD(gaTableNullSub22_Data, "D2Game::GAME::Server::_TableNullSub22::gaTableNullSub22_Data");
+    static uint8_t gaTableNullSub22_Data = 0x0; D2_STATIC_GUARD(gaTableNullSub22_Data, "D2Game::GAME::Server::Unknown13::gaTableNullSub22_Data");
 
     return &gaTableNullSub22_Data;
 }
 
-uint8_t * __stdcall _TableNullSub23() {
+uint8_t * __stdcall Unknown14() {
     // Static local variables (originally global data)
-    static uint8_t gaTableNullSub23_Data = 0x0; D2_STATIC_GUARD(gaTableNullSub23_Data, "D2Game::GAME::Server::_TableNullSub23::gaTableNullSub23_Data");
+    static uint8_t gaTableNullSub23_Data = 0x0; D2_STATIC_GUARD(gaTableNullSub23_Data, "D2Game::GAME::Server::Unknown14::gaTableNullSub23_Data");
 
     return &gaTableNullSub23_Data;
 }
 
-void __stdcall _TableNullSub24(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3, uint32_t dwArg4) {
+void __stdcall Unknown15(uint32_t dwArg1, uint32_t dwArg2, uint32_t dwArg3, uint32_t dwArg4) {
 
 }
 
-uint8_t * Unreferenced_0052bfc0() {
+uint8_t * NotifyBattleNetLoadComplete() {
     if (!IsBattleNetServer) {
       return &gaTableNullSub15_Data;
     }
@@ -290,7 +290,7 @@ uint8_t * Unreferenced_0052bfc0() {
     return BattleNetServerService->fpLoadComplete();
 }
 
-int Unreferenced_0052bfe0() {
+int GetActiveGameCount() {
     int nCount = 0;
     for (int nToken = 0; nToken < (int)(sizeof(gaQServerGameTokens) / sizeof(gaQServerGameTokens[0])); nToken++) {
       if (gaQServerGameTokens[nToken] && gaQServerGameTokens[nToken] != 0xffffffff) {
@@ -304,7 +304,7 @@ int Unreferenced_0052bfe0() {
 int __stdcall FreeServer() {
     Clients::DeleteCriticalSections();
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gQServerGameListCs);
-    UNIT::sunitproxy::SUNITPROXY_FreeAllNpcItemTables();
+    UNIT::sunitproxy::FreeAllNpcItemTables();
     gpQServerGameState = 0;
     QServerNextToken = 1;
     StartingAct = 0;
@@ -312,7 +312,7 @@ int __stdcall FreeServer() {
 }
 
 // 1.14d mac: 001abcff
-uint32_t __fastcall SERVER_IsTokenValid(uint16_t nToken) {
+uint32_t __fastcall IsTokenValid(uint16_t nToken) {
     uint32_t nResult = 0;
     EnterCriticalSection(&gQServerGameListCs);
     uint32_t nTokenSlotValue = gaQServerGameTokens[nToken - 1];
@@ -325,7 +325,7 @@ uint32_t __fastcall SERVER_IsTokenValid(uint16_t nToken) {
 }
 
 // 1.14d mac: 001abe46
-void __stdcall QSERVER_SetGlobalInstance(TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pQServerState, void * pInitState) {
+void __stdcall QServerSetGlobalInstance(TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pQServerState, void * pInitState) {
     if (!pQServerState) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
       exit(-1);
@@ -338,7 +338,7 @@ void __stdcall QSERVER_SetGlobalInstance(TSExportTableSync<::SGAMEDATA, HSGAMEDA
     }
 }
 
-void __stdcall SetupAsBnetServer(D2BattleNetEventCallbackTable * pBnetCallbacks) {
+void __stdcall InitAsBnetServer(D2BattleNetEventCallbackTable * pBnetCallbacks) {
     if (pBnetCallbacks) {
       BattleNetServerService = pBnetCallbacks;
       IsBattleNetServer = 1;
@@ -350,7 +350,7 @@ void __stdcall SetupAsBnetServer(D2BattleNetEventCallbackTable * pBnetCallbacks)
 }
 
 // 1.14d mac: 001ac333
-void __stdcall QSERVER_PutNewGameOnTokenList(uint32_t dwGameToken, uint16_t nToken) {
+void __stdcall QServerPutNewGameOnTokenList(uint32_t dwGameToken, uint16_t nToken) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerGameListCs);
     if (gaQServerGameTokens[nToken - 1] == 0xffffffff) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ gaQServerGameTokens[nToken - 1] = dwGameToken;
@@ -364,7 +364,7 @@ void __stdcall QSERVER_PutNewGameOnTokenList(uint32_t dwGameToken, uint16_t nTok
 
 // Allocates a 16-bit server token from the global 1024-slot token array. Locks csTokenHash critical section, increments QServerNextToken_Maybe (wraps at 0x400), scans for first unused slot (value == 0), marks it as allocated (0xffffffff), and returns the token. If all slots occupied, returns without allocating (upper 16 bits zero).
 // 1.14d mac: 001ac1d9
-uint16_t __stdcall QSERVER_GenerateToken() {
+uint16_t __stdcall QServerGenerateToken() {
     EnterCriticalSection(&gQServerGameListCs);
     uint16_t nStartToken = QServerNextToken;
     uint16_t nNextToken = QServerNextToken;
@@ -391,7 +391,7 @@ uint16_t __stdcall QSERVER_GenerateToken() {
 }
 
 // Loads DRLG act and transitions client to state 2 (LoadingAct). Ensures act's dungeon generation is initialized, tells client to load act graphics/data, then advances connection state. Called after character validation during join flow.
-void __fastcall CLIENT_LoadActAndSetState2(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
+void __fastcall LoadActAndSetState2(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c4);
       exit(-1);
@@ -399,14 +399,14 @@ void __fastcall CLIENT_LoadActAndSetState2(::SGAMEDATA * pGame, D2ClientStrc * p
 
     Level::EnsureDrlgActLoaded(pGame, pClient->nAct);
     Level::TellClientToLoadAct(pGame, pClient);
-    Clients::CLIENT_SetConnectionState(pClient, 2);
+    Clients::SetConnectionState(pClient, 2);
 }
 
 // 1.14d mac: 001ac73e
-static void CLIENT_SendGameFlagsAndSetState1(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
-    SCmd::NET_D2GS_SERVER_Send_0x01_NEWGAME(pClient, 1, pGame);
-    SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 0);
-    Clients::CLIENT_SetConnectionState(pClient, 1);
+static void sSendGameFlagsAndSetState1(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
+    SCmd::SendNewGame(pClient, 1, pGame);
+    SCmd::SendStateCommand(pClient, 0);
+    Clients::SetConnectionState(pClient, 1);
 }
 
 // 1.14d mac: 001ac276 D2Game::GAME::Server::RollSeed
@@ -437,12 +437,12 @@ static void __stdcall RollSeed(::SGAMEDATA * pGamee) {
 }
 
 // 1.14d mac: 001abf20
-void __stdcall GAME_SetForcedGameSeed(uint32_t dwForcedSeed) {
+void __stdcall SetForcedGameSeed(uint32_t dwForcedSeed) {
     GameSeed = dwForcedSeed;
 }
 
 // 1.14d mac: 001ac116
-BOOL __fastcall SetupGameChecks(int32_t nClientID2, D2GSMsg67GameLogonSPStrc * pMsg) {
+BOOL __fastcall InitGameChecks(int32_t nClientID2, D2GSMsg67GameLogonSPStrc * pMsg) {
     char* szGameName = pMsg->szGameName;
     const eD2PlayerClassID ePlayerClass = pMsg->ePlayerClass;
     char* szCharName = pMsg->szCharName;
@@ -451,47 +451,47 @@ BOOL __fastcall SetupGameChecks(int32_t nClientID2, D2GSMsg67GameLogonSPStrc * p
     if (BattleNetServerService && pMsg->eHostGameType != SGAMETYPE_BNET_HOST) {
       return 0;
     }
-    if (!SCmd::STRING_CheckIfStringLengthDoNotExceedSize(szCharName, 0x10)) {
+    if (!SCmd::StringCheckIfStringLengthDoNotExceedSize(szCharName, 0x10)) {
       return 0;
     }
     if (pMsg->nLanguageCode > 0xe) {
       return 0;
     }
-    if (!SCmd::STRING_CheckIfStringLengthDoNotExceedSize(szGameName, 0x10)) {
+    if (!SCmd::StringCheckIfStringLengthDoNotExceedSize(szGameName, 0x10)) {
       return 0;
     }
     if (!(eArenaFlags & (ARENAFLAG_ClientUpdate | ARENAFLAG_ArenaLevel))) {
       return 0;
     }
-    if (!Clients::NET_D2GS_SERVER_GetPlayerNameByClientId(nClientID2, szPlayerName)) {
+    if (!Clients::GetPlayerNameByClientId(nClientID2, szPlayerName)) {
       return 0;
     }
-    if (!Clients::CLIENTS_IsCharacterNameFree(szCharName, szPlayerName)) {
+    if (!Clients::IsCharacterNameFree(szCharName, szPlayerName)) {
       return 0;
     }
 
     return ePlayerClass < CLASS_COUNT;
 }
 
-void __stdcall QSERVER_InitializeMemoryCounters(uint32_t nInitialValue) {
+void __stdcall QServerInitMemoryCounters(uint32_t nInitialValue) {
     // Static local variables (originally global data)
-    static int g_nMemoryCounterSecondary; D2_STATIC_GUARD_BSS(g_nMemoryCounterSecondary, "D2Game::GAME::Server::QSERVER_InitializeMemoryCounters::g_nMemoryCounterSecondary");
+    static int g_nMemoryCounterSecondary; D2_STATIC_GUARD_BSS(g_nMemoryCounterSecondary, "D2Game::GAME::Server::QServerInitMemoryCounters::g_nMemoryCounterSecondary");
 
     g_nMemoryCounter = nInitialValue;
     g_nMemoryCounterSecondary = 0;
 }
 
 // 1.14d mac: 001ac3ea
-void __fastcall NET_SendPong(uint32_t nClientID, int32_t nPingTime, int32_t nSeqNum, uint32_t dwPingData) {
+void __fastcall SendPong(uint32_t nClientID, int32_t nPingTime, int32_t nSeqNum, uint32_t dwPingData) {
     Clients::SendPongByClientId(nClientID, nPingTime, nSeqNum, dwPingData);
 }
 
-// Broadcasts a player join event to all clients in the game. For each existing client pair, sends mutual 0x5B player-join packets. Also sends 0x8E corpse-assign packets for any corpses in each existing player's inventory. Finally sends the joining player's own 0x5B self-entry and triggers ARENA_BroadcastScoreOnJoin.
+// Broadcasts a player join event to all clients in the game. For each existing client pair, sends mutual 0x5B player-join packets. Also sends 0x8E corpse-assign packets for any corpses in each existing player's inventory. Finally sends the joining player's own 0x5B self-entry and triggers BroadcastScoreOnJoin.
 void __fastcall BroadcastPlayerJoin(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
     D2CorpseStrc* pRoomCorpse;
     uint32_t dwCorpseGUIDArg;
     D2ClientStrc* pClientOther;
-    D2UnitStrc* pUnitJoining = Clients::CLIENTS_GetControlUnit(pClient, 0);
+    D2UnitStrc* pUnitJoining = Clients::ClientGetControlUnit(pClient, 0);
     if (!pUnitJoining) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a1);
       exit(-1);
@@ -501,15 +501,15 @@ void __fastcall BroadcastPlayerJoin(::SGAMEDATA * pGame, D2ClientStrc * pClient)
       D2UnitStrc* pUnit;
       for (pClientOther = pGame->pClient; pClientOther; pClientOther = pClientOther->pNext) {
         if (pClientOther != pClient) {
-          pUnit = Clients::CLIENTS_GetControlUnit(pClientOther, 0);
+          pUnit = Clients::ClientGetControlUnit(pClientOther, 0);
           if (pUnit) {
-            SCmd::NET_D2GS_SERVER_Send_0x5B_PlayerJoin(pClient, pUnit, pClientOther);
-            SCmd::NET_D2GS_SERVER_Send_0x5B_PlayerJoin(pClientOther, pUnitJoining, pClient);
+            SCmd::SendPlayerJoin(pClient, pUnit, pClientOther);
+            SCmd::SendPlayerJoin(pClientOther, pUnitJoining, pClient);
             if (pUnit->pInventory) {
               for (pRoomCorpse = D2Common::INVENTORY::Inventory::GetCorpse(pUnit->pInventory); pRoomCorpse; pRoomCorpse = D2Common::INVENTORY::Inventory::GetNextCorpse(pRoomCorpse)) {
                 dwCorpseGUIDArg = D2Common::INVENTORY::Inventory::RoomCorpseGetGUID(pRoomCorpse);
                 if (dwCorpseGUIDArg != -1) {
-                  SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign(pClient, D2Common::Units::GetGUID(pUnit), dwCorpseGUIDArg, true);
+                  SCmd::SendCorpseAssign(pClient, D2Common::Units::GetGUID(pUnit), dwCorpseGUIDArg, true);
                 }
               }
             }
@@ -517,8 +517,8 @@ void __fastcall BroadcastPlayerJoin(::SGAMEDATA * pGame, D2ClientStrc * pClient)
         }
       }
 
-      SCmd::NET_D2GS_SERVER_Send_0x5B_PlayerJoin(pClient, pUnitJoining, pClient);
-      Arena::ARENA_BroadcastScoreOnJoin(pGame, pClient);
+      SCmd::SendPlayerJoin(pClient, pUnitJoining, pClient);
+      Arena::BroadcastScoreOnJoin(pGame, pClient);
       return;
     }
 }
@@ -526,7 +526,7 @@ void __fastcall BroadcastPlayerJoin(::SGAMEDATA * pGame, D2ClientStrc * pClient)
 void __fastcall BroadcastPlayerLeave(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
     uint32_t nUnitGUID;
     D2ClientStrc* pClient_00;
-    D2UnitStrc* pUnit = Clients::CLIENTS_GetControlUnit(pClient, 0);
+    D2UnitStrc* pUnit = Clients::ClientGetControlUnit(pClient, 0);
     if (!pUnit) {
       return;
     }
@@ -534,13 +534,13 @@ void __fastcall BroadcastPlayerLeave(::SGAMEDATA * pGame, D2ClientStrc * pClient
     for (pClient_00 = pGame->pClient; pClient_00; pClient_00 = pClient_00->pNext) {
       if (pClient_00->ConnectionState == 4) {
         nUnitGUID = D2Common::Units::GetGUID(pUnit);
-        SCmd::NET_D2GS_SERVER_Send_0x5C_REMOVECLIENT(pClient_00, nUnitGUID);
+        SCmd::SendRemoveClient(pClient_00, nUnitGUID);
       }
     }
 }
 
-uint32_t __fastcall NET_IsClientAllowedToJoin(uint32_t nClientID) {
-    uint32_t bAllowed = Clients::QSERVER_IsClientAllowedToJoin(nClientID, 1);
+uint32_t __fastcall IsClientAllowedToJoin(uint32_t nClientID) {
+    uint32_t bAllowed = Clients::QServerIsClientAllowedToJoin(nClientID, 1);
     return (uint32_t)(bAllowed != 0);
 }
 
@@ -557,7 +557,7 @@ void __fastcall LeaveHackPlayer(::SGAMEDATA * pGame, uint32_t nClientID, char * 
 }
 
 // Validates a character/player name against the legal-name charset (custom regs: EDX=szText, EDI=nMaxLen). Walks up to nMaxLen chars; permits A-Z, a-z and the separators apostrophe/hyphen/underscore. Rejects (returns 0) any other character, an empty name, a separator that is the first char, two consecutive separators, a trailing separator, or a name reaching nMaxLen with no NUL. Returns 1 only when a non-empty all-valid name terminates with NUL. Used server-side to gate player names.
-static uint32_t STRING_CheckIfPlayerNameDoNotContainForbidenChars(char * szText, int32_t nMaxLen) {
+static uint32_t sStringCheckIfPlayerNameDoNotContainForbidenChars(char * szText, int32_t nMaxLen) {
     BOOL bPrevWasSeparator = FALSE;
     for (int nCharCount = 0; nCharCount < nMaxLen; nCharCount++) {
       switch (*szText++) {
@@ -633,27 +633,27 @@ static uint32_t STRING_CheckIfPlayerNameDoNotContainForbidenChars(char * szText,
 
 // Validates an incoming client join request before admitting them to a game. Checks: player name length ≤16 and language < 14, existing client name matches pPlayerName, token is valid, char class < 7, name contains no forbidden chars, then calls BattleNetServerService->fpFindPlayerToken to verify the BNet token. Calls GuardStack(1) on success, GuardStack(0) on any failure — callers treat the stack-cookie result as the admit/reject signal.
 // 1.14d mac: 001aca16
-BOOL __fastcall NET_D2GS_SERVER_IsValidChecks(int32_t nClientID, uint16_t nGameToken, uint8_t charClass, char * pPlayerName, uint32_t gameHash, char * byRef1, uint32_t * byRef2, uint8_t language, uint32_t * byRef3, uint32_t * byRef4, uint32_t * byRef5, uint32_t * byRef6, uint32_t dwParam) {
+BOOL __fastcall IsValidChecks(int32_t nClientID, uint16_t nGameToken, uint8_t charClass, char * pPlayerName, uint32_t gameHash, char * byRef1, uint32_t * byRef2, uint8_t language, uint32_t * byRef3, uint32_t * byRef4, uint32_t * byRef5, uint32_t * byRef6, uint32_t dwParam) {
     char szExistingPlayerName[16];
-    if (!SCmd::STRING_CheckIfStringLengthDoNotExceedSize(pPlayerName, 0x10)) {
+    if (!SCmd::StringCheckIfStringLengthDoNotExceedSize(pPlayerName, 0x10)) {
       return 0;
     }
     if (language >= 0xe) {
       return 0;
     }
-    if (!Clients::NET_D2GS_SERVER_GetPlayerNameByClientId(nClientID, szExistingPlayerName)) {
+    if (!Clients::GetPlayerNameByClientId(nClientID, szExistingPlayerName)) {
       return 0;
     }
-    if (!Clients::CLIENTS_IsCharacterNameFree(pPlayerName, szExistingPlayerName)) {
+    if (!Clients::IsCharacterNameFree(pPlayerName, szExistingPlayerName)) {
       return 0;
     }
-    if (!SERVER_IsTokenValid(nGameToken)) {
+    if (!IsTokenValid(nGameToken)) {
       return 0;
     }
     if (charClass >= 7) {
       return 0;
     }
-    if (!STRING_CheckIfPlayerNameDoNotContainForbidenChars(pPlayerName, 0x10)) {
+    if (!sStringCheckIfPlayerNameDoNotContainForbidenChars(pPlayerName, 0x10)) {
       return 0;
     }
     if (BattleNetServerService) {
@@ -686,7 +686,7 @@ static inline void GAME_ClearGameToken(uint32_t nGameToken) {
 // Tears down game completely. First clears token from global 1024-slot table (0x882d18-0x883d38) under csGameHash lock. Then frees subsystems in order: MonsterRegion, ObjectControl, QuestControl, NpcControl, all clients, all units (5 types), inactive unit lists, timer queue, party, arena. Frees all 5 acts via FreeDungeons. Finally destroys memory pool, leaves and deletes critical section. Called after 5 min idle timeout or when game empties (frames 1500-7500 with zero clients).
 // @sourcefile .\GAME\Game.cpp
 // 1.14d mac: 001acf33
-void __fastcall GAME_DestroyGame(uint32_t nGameToken, ::SGAMEDATA * pGame) {
+void __fastcall DestroyGame(uint32_t nGameToken, ::SGAMEDATA * pGame) {
     GAME_ClearGameToken(nGameToken);
     Monster::MonsterRegion::FreeMonsterRegion(pGame->pMemoryPool, pGame->pMonsterRegion);
     Objects::ObjectsRgn::FreeObjectControl(pGame);
@@ -694,8 +694,8 @@ void __fastcall GAME_DestroyGame(uint32_t nGameToken, ::SGAMEDATA * pGame) {
     UNIT::sunitproxy::FreeNpcControl(pGame);
     Clients::FreeClientList(pGame);
     Level::FreeAllUnits(pGame);
-    UNIT::SUnitInactive::SUNITINACTIVE_FreeAllInactiveLists(pGame);
-    Event::EVENT_FreeTimerQueue(pGame);
+    UNIT::SUnitInactive::FreeAllInactiveLists(pGame);
+    Event::FreeTimerQueue(pGame);
     UNIT::Party::FreePartyControl(pGame);
     Arena::FreeArenaControl(pGame);
     D2DrlgActStrc** ppAct = pGame->pAct;
@@ -722,8 +722,8 @@ void __fastcall GAME_DestroyGame(uint32_t nGameToken, ::SGAMEDATA * pGame) {
 }
 
 // 1.14d mac: 001ad04e
-uint32_t __fastcall NET_IsClientAllowedToLeave(uint32_t nClientId) {
-    uint32_t bIsAllowed = Clients::QSERVER_IsClientAllowedToJoin(nClientId, 4);
+uint32_t __fastcall IsClientAllowedToLeave(uint32_t nClientId) {
+    uint32_t bIsAllowed = Clients::QServerIsClientAllowedToJoin(nClientId, 4);
     return (uint32_t)(bIsAllowed != 0);
 }
 
@@ -740,7 +740,7 @@ void __fastcall SavePlayerOnCleanUp(D2ClientStrc * pClient, ::SGAMEDATA * pGame)
       return;
     }
 
-    D2UnitStrc* pPlayer = Clients::CLIENTS_GetControlUnit(pClient, 0);
+    D2UnitStrc* pPlayer = Clients::ClientGetControlUnit(pClient, 0);
     if (!pPlayer) {
       return;
     }
@@ -754,7 +754,7 @@ void __fastcall SavePlayerOnCleanUp(D2ClientStrc * pClient, ::SGAMEDATA * pGame)
     D2ClientStrc* volatile pClientNext;
     for (pClientLoop = pGame->pClient; pClientLoop; pClientLoop = pClientNext) {
       pClientNext = pClientLoop->pNext;
-      pPlayer = Clients::CLIENTS_GetControlUnit(pClientLoop, 0);
+      pPlayer = Clients::ClientGetControlUnit(pClientLoop, 0);
       if (pPlayer) {
         if (pClientLoop != pClient) {
           PLAYER::PlayerSave::SaveGameAllGameTypes(pGame, pPlayer, Clients::GetCharName(pClientLoop), 0);
@@ -782,7 +782,7 @@ void __fastcall SaveAllPlayers(::SGAMEDATA * pGame) {
     while (pClient = pClientNext) {
       D2UnitStrc* pPlayerUnit_lcl;
       pClientNext = pClient->pNext;
-      pPlayerUnit_lcl = Clients::CLIENTS_GetControlUnit(pClient, 0);
+      pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
       if (pPlayerUnit_lcl) {
         PLAYER::PlayerSave::SaveGameAllGameTypes(pGame, pPlayerUnit_lcl, Clients::GetCharName(pClient), 0);
         if (BattleNetServerService && BattleNetServerService->fpUpdateCharacterLadder && pGame->eGameType != GAMETYPE_SINGLEPLAYER) {
@@ -797,7 +797,7 @@ void __fastcall SaveAllPlayers(::SGAMEDATA * pGame) {
 
 // Gracefully disconnects a single client from a game. Broadcasts a 0x5A leave-game event message with char name and account name, calls CleanUpClient to remove the client from game state, sends 0xB0 ConnectionTerminated packet, then calls QServerKillConnection to close the network connection. nDisconnectReason byte is embedded in the event packet.
 // 1.14d mac: 001ad34e
-void __fastcall SERVER_DisconnectClient(::SGAMEDATA * pGame, D2ClientStrc * pClient, uint8_t nDisconnectReason) {
+void __fastcall DisconnectClient(::SGAMEDATA * pGame, D2ClientStrc * pClient, uint8_t nDisconnectReason) {
     D2Packet0x5aEventStructure packet0x5a;
     int32_t nCleanupFlag;
     if (pClient) {
@@ -814,20 +814,20 @@ void __fastcall SERVER_DisconnectClient(::SGAMEDATA * pGame, D2ClientStrc * pCli
       Storm::Source::SSTR::SStrCopy(packet0x5a.szName1, Clients::GetCharName(pClient), nCleanupFlag);
       PLAYER::PlayerMsg::BroadcastEventMessage(pGame, &packet0x5a);
       Clients::CleanUpClient(pGame, Clients::GetClientNo(pClient), 1);
-      ServerCmd::NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated(nClientId);
+      ServerCmd::SendConnectionTerminated(nClientId);
       D2Net::Game::Server::QServerKillConnection(nClientId);
     }
 }
 
 // 1.14d mac: 001adaba
-BOOL __fastcall FindMe_6E_Handler(int32_t nClientId) {
+BOOL __fastcall FindMe6EHandler(int32_t nClientId) {
     char szPlayerName[16];
-    BOOL bGotName = Clients::NET_D2GS_SERVER_GetPlayerNameByClientId(nClientId, szPlayerName);
+    BOOL bGotName = Clients::GetPlayerNameByClientId(nClientId, szPlayerName);
     return (uint32_t)(bGotName != 0);
 }
 
 void __fastcall KillConnection(int32_t nClientId) {
-    ServerCmd::NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated(nClientId);
+    ServerCmd::SendConnectionTerminated(nClientId);
     D2Net::Game::Server::QServerKillConnection(nClientId);
 }
 
@@ -836,9 +836,9 @@ void __fastcall KillConnection(int32_t nClientId) {
 //   0xFA: IP address query + increment connected count
 //   0xFB: Disconnect + decrement connected count
 //   0xFC: IP address query response
-void __fastcall NET_D2GS_SERVER_ProcessClientMessage_System(uint8_t * pBytes, int32_t iSize) {
+void __fastcall ProcessClientMessageSystem(uint8_t * pBytes, int32_t iSize) {
     // Static local variables (originally global data)
-    static long lpAddend_00883d64; D2_STATIC_GUARD_BSS(lpAddend_00883d64, "D2Game::GAME::Server::NET_D2GS_SERVER_ProcessClientMessage_System::lpAddend_00883d64");
+    static long lpAddend_00883d64; D2_STATIC_GUARD_BSS(lpAddend_00883d64, "D2Game::GAME::Server::ProcessClientMessageSystem::lpAddend_00883d64");
 
     D2PacketD2GS_SC_0xFF01 sPacketFF01;
     D2BNetSystemInfoStrc sSystemInfo;
@@ -940,27 +940,27 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_System(uint8_t * pBytes, in
 // Single-player: Runs synchronously in CLIENT_GameLoopFrame
 // Multiplayer: Async via QServer packet queue
 // Connects client input → server validation → game state changes.
-void NET_D2GS_SERVER_HandleAnyIncomingPacket() {
+void HandleAnyIncomingPacket() {
     char pBytes[512];
     int32_t nSize;
     do {
       nSize = D2Net::Game::Server::DequeueModePacketMode0(pBytes, sizeof(pBytes));
       if (nSize != -1) {
-        CCmd::NET_D2GS_SERVER_ProcessClientMessage_GameSetup((D2GSClientMsgEnvelopeStrc*)pBytes, nSize);
+        CCmd::ProcessClientMessageGameSetup((D2GSClientMsgEnvelopeStrc*)pBytes, nSize);
       }
     } while (nSize != -1);
 
     do {
       nSize = D2Net::Game::Server::DequeueModePacketMode1(pBytes, sizeof(pBytes));
       if (nSize != -1) {
-        CCmd::NET_D2GS_SERVER_ProcessClientMessage_InGame(pBytes, nSize);
+        CCmd::ProcessClientMessage(pBytes, nSize);
       }
     } while (nSize != -1);
 
     do {
       nSize = D2Net::Game::Server::DequeueModePacketMode2(pBytes, sizeof(pBytes));
       if (nSize != -1) {
-        NET_D2GS_SERVER_ProcessClientMessage_System((uint8_t*)pBytes, nSize);
+        ProcessClientMessageSystem((uint8_t*)pBytes, nSize);
       }
     } while (nSize != -1);
 }
@@ -969,21 +969,21 @@ void NET_D2GS_SERVER_HandleAnyIncomingPacket() {
 // Body continues at 0052d0b4, the JZ target of 0052d095 - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named '_NullSub0'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from '_NullSub0':
 // NOTE: Callee-saved register params inferred (medium confidence): pGameStrc (EDI): SGAMEDATA*
-static void __stdcall QSERVER_CleanupUnitChain(D2UnitStrc * * pUnitHead, ::SGAMEDATA * pGame) {
+static void __stdcall QServerCleanupUnitChain(D2UnitStrc * * pUnitHead, ::SGAMEDATA * pGame) {
     D2UnitStrc* pUnit = pUnitHead[0x1d];
     while (pUnit) {
       D2UnitStrc* pDVar1;
       pDVar1 = pUnit->pRoomNext;
-      UNIT::SUnitInactive::SUNITINACTIVE_SaveOrFreeUnit(pGame, pUnit);
+      UNIT::SUnitInactive::SaveOrFreeUnit(pGame, pUnit);
       pUnit = pDVar1;
     }
 }
 
 // NOTE: Callee-saved register params inferred (medium confidence): pRoomStrc (ESI): D2RoomStrc*, pGameStrc (EDI): SGAMEDATA*
-static void __stdcall SERVER_PopulateRoom(::SGAMEDATA * pGameStrc, D2RoomStrc * pRoomStrc) {
-    UNIT::SUnit::SUNIT_SpawnPresetUnitsForRoom(pGameStrc, pRoomStrc);
-    UNIT::SUnitInactive::SUNITINACTIVE_RoomInit(pGameStrc, pRoomStrc);
-    Objects::OBJECT_PopulateRoomObjects(pGameStrc, pRoomStrc);
+static void __stdcall PopulateRoom(::SGAMEDATA * pGameStrc, D2RoomStrc * pRoomStrc) {
+    UNIT::SUnit::SpawnPresetUnitsForRoom(pGameStrc, pRoomStrc);
+    UNIT::SUnitInactive::RoomInit(pGameStrc, pRoomStrc);
+    Objects::PopulateRoomObjects(pGameStrc, pRoomStrc);
     Monsters::Spawn::SpawnRoomMonsters(pGameStrc, pRoomStrc);
 }
 
@@ -991,9 +991,9 @@ static void __stdcall SERVER_PopulateRoom(::SGAMEDATA * pGameStrc, D2RoomStrc * 
 void __fastcall SetSomeRoomFlags(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
     Monsters::Spawn::TrySpawnWanderingMonster(pGame, pRoom);
     if (!(pRoom->eFlags & 1)) {
-      UNIT::SUnit::SUNIT_SpawnPresetUnitsForRoom(pGame, pRoom);
-      UNIT::SUnitInactive::SUNITINACTIVE_RoomInit(pGame, pRoom);
-      Objects::OBJECT_PopulateRoomObjects(pGame, pRoom);
+      UNIT::SUnit::SpawnPresetUnitsForRoom(pGame, pRoom);
+      UNIT::SUnitInactive::RoomInit(pGame, pRoom);
+      Objects::PopulateRoomObjects(pGame, pRoom);
       Monsters::Spawn::SpawnRoomMonsters(pGame, pRoom);
       pRoom->eFlags |= 1;
       D2Common::DUNGEON::Dungeon::DrlgRoomSetUnitInactiveProcessed(pRoom, 1);
@@ -1005,12 +1005,12 @@ void __fastcall SetSomeRoomFlags(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
       return;
     }
 
-    UNIT::SUnitInactive::SUNITINACTIVE_RoomInit(pGame, pRoom);
+    UNIT::SUnitInactive::RoomInit(pGame, pRoom);
     D2Common::DUNGEON::Dungeon::DrlgRoomSetUnitInactiveProcessed(pRoom, 1);
 }
 
 // Initializes newly activated rooms across all 5 acts. For each act with dirty rooms (bRoomDirty flag), iterates all active rooms and populates uninitialized rooms (eFlags & 1 == 0) with wandering monsters, preset units, inactive units, objects, and room monsters. Also reinitializes inactive units for already-initialized rooms if not yet processed. Clears bRoomDirty flag after processing each act. Critical for dynamic content spawning as players explore.
-static void InitNewRooms(::SGAMEDATA * pGame) {
+static void sInitNewRooms(::SGAMEDATA * pGame) {
     D2RoomStrc* pRoomLoop;
     int32_t nErrorLine;
     D2DrlgActStrc* pAct;
@@ -1027,16 +1027,16 @@ static void InitNewRooms(::SGAMEDATA * pGame) {
         for (pRoomLoop = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(pAct); pRoomLoop; pRoomLoop = pRoomLoop->pDrlgRoomNext) {
           Monsters::Spawn::TrySpawnWanderingMonster(pGame, pRoomLoop);
           if (!(pRoomLoop->eFlags & 1)) {
-            UNIT::SUnit::SUNIT_SpawnPresetUnitsForRoom(pGame, pRoomLoop);
-            UNIT::SUnitInactive::SUNITINACTIVE_RoomInit(pGame, pRoomLoop);
-            Objects::OBJECT_PopulateRoomObjects(pGame, pRoomLoop);
+            UNIT::SUnit::SpawnPresetUnitsForRoom(pGame, pRoomLoop);
+            UNIT::SUnitInactive::RoomInit(pGame, pRoomLoop);
+            Objects::PopulateRoomObjects(pGame, pRoomLoop);
             Monsters::Spawn::SpawnRoomMonsters(pGame, pRoomLoop);
             pRoomLoop->eFlags |= 1;
             D2Common::DUNGEON::Dungeon::DrlgRoomSetUnitInactiveProcessed(pRoomLoop, 1);
           } else {
             nErrorLine = D2Common::DUNGEON::Dungeon::DrlgRoomIsUnitInactiveProcessed(pRoomLoop);
             if (!nErrorLine) {
-              UNIT::SUnitInactive::SUNITINACTIVE_RoomInit(pGame, pRoomLoop);
+              UNIT::SUnitInactive::RoomInit(pGame, pRoomLoop);
               D2Common::DUNGEON::Dungeon::DrlgRoomSetUnitInactiveProcessed(pRoomLoop, 1);
             }
           }
@@ -1054,7 +1054,7 @@ static void InitNewRooms(::SGAMEDATA * pGame) {
 }
 
 // Frees idle rooms across all 5 acts to conserve memory. For each act, iterates active rooms and checks idle tick count via DrlgRoomGetIdleTicks. Rooms idle for 10+ frames and passing TestRoomCanUntile (no players nearby) are candidates for cleanup. Moves all units in room to inactive lists via SERVER_GAME_UNIT_method, then removes room from act via RemoveRoomFromAct. Called every 12 frames from GAME_ServerGameLoop. Critical for dynamic memory management in large games.
-void __stdcall CleanupIdleRooms(::SGAMEDATA * pGame) {
+void __stdcall FreeIdleRooms(::SGAMEDATA * pGame) {
     D2RoomStrc* pRoomNext;
     int32_t nIdleTicks;
     BOOL bCanUntile;
@@ -1075,7 +1075,7 @@ void __stdcall CleanupIdleRooms(::SGAMEDATA * pGame) {
               pUnit = pRoom->pUnitList;
               while (pUnit) {
                 pUnitNext = pUnit->pRoomNext;
-                UNIT::SUnitInactive::SUNITINACTIVE_SaveOrFreeUnit(pGame, pUnit);
+                UNIT::SUnitInactive::SaveOrFreeUnit(pGame, pUnit);
                 pUnit = pUnitNext;
               }
 
@@ -1099,8 +1099,8 @@ static D2_FORCEINLINE void GAME_FreeActDungeons(::SGAMEDATA * pGame) {
     }
 }
 
-// Frees unused dropped items every 1500 frames (60 seconds at 25 FPS). When dwGameFrame is exact multiple of 0x5dc (1500), iterates all 5 acts and calls FreeUnusedItems + SUNITINACTIVE_FreeUnusedItems for each. Removes items that have been on ground too long or in inactive state. Prevents memory leaks from abandoned loot in long-running games. Returns frame counter / 1500.
-static void GAME_FreeUnusedItemsPeriodic(::SGAMEDATA * pGamee) {
+// Frees unused dropped items every 1500 frames (60 seconds at 25 FPS). When dwGameFrame is exact multiple of 0x5dc (1500), iterates all 5 acts and calls FreeUnusedItems + FreeUnusedItems for each. Removes items that have been on ground too long or in inactive state. Prevents memory leaks from abandoned loot in long-running games. Returns frame counter / 1500.
+static void sFreeUnusedItemsPeriodic(::SGAMEDATA * pGamee) {
     if (pGamee->dwGameFrame % 0x5dc) {
       return;
     }
@@ -1108,7 +1108,7 @@ static void GAME_FreeUnusedItemsPeriodic(::SGAMEDATA * pGamee) {
     int nActIndex = 0;
     do {
       ITEMS::Items::Drop::FreeUnusedItems(pGamee, nActIndex);
-      UNIT::SUnitInactive::SUNITINACTIVE_FreeUnusedItems(pGamee, nActIndex);
+      UNIT::SUnitInactive::FreeUnusedItems(pGamee, nActIndex);
       nActIndex++;
     } while (nActIndex < 5);
 }
@@ -1130,12 +1130,12 @@ void __stdcall CheckClientTimeouts(::SGAMEDATA * pGame, int * pbAnyDisconnected)
     while (pClient = pClientNext) {
       uint32_t dwFileFlags;
       pClientNext = pClient->pNext;
-      dwFileFlags = Clients::CLIENT_TestFileFlags(pClient, 4);
+      dwFileFlags = Clients::TestFileFlags(pClient, 4);
       dwClientTimeout = pClient->dwTimeOut;
       if (dwCurrentTick > dwClientTimeout && (dwFileFlags && dwCurrentTick - dwClientTimeout > 10000 && pClient->tQServerExt.nHeartbeatSampleCount > 10 || dwCurrentTick - dwClientTimeout > 45000 || pClient->tQServerExt.nForceTimeoutDisconnect) && BattleNetServerService) {
-        PLAYER::PlayerSave::SaveGameAllGameTypes(pGame, Clients::CLIENTS_GetControlUnit(pClient, 0), Clients::GetCharName(pClient), 0);
+        PLAYER::PlayerSave::SaveGameAllGameTypes(pGame, Clients::ClientGetControlUnit(pClient, 0), Clients::GetCharName(pClient), 0);
         *pbAnyDisconnected = 1;
-        SERVER_DisconnectClient(pGame, pClient, '\0');
+        DisconnectClient(pGame, pClient, '\0');
       }
     }
 
@@ -1147,7 +1147,7 @@ void __stdcall CheckClientTimeouts(::SGAMEDATA * pGame, int * pbAnyDisconnected)
 }
 
 // Processes all clients and sends state updates. Checks timeouts, saves all players every 8192 frames. For clients in state 3 (WAITING_ROOMS), waits for all nearby rooms to activate, then transitions to state 4 (FULLY_PLAYING), recalcs inventory, broadcasts 0x5a player join event with char/account names. For state 4, runs GAME_UpdateSingleClient which builds visibility lists and generates compressed update packets (0x6D positions, 0x51 vitals, 0x95 skills, 0xAC spawns). For state 5 (CHANGING_ACT), waits for rooms then transitions back to state 4. Calls BNet EnterGame callback on join completion.
-static void UpdateClients(::SGAMEDATA * pGame) {
+static void sUpdateClients(::SGAMEDATA * pGame) {
     {
       BOOL bSaveFrame = FALSE;
       int bClientTimedOut = 0;
@@ -1155,7 +1155,7 @@ static void UpdateClients(::SGAMEDATA * pGame) {
         bSaveFrame = TRUE;
       }
 
-      if (!Arena::ARENA_GetClientUpdateFlag(pGame)) {
+      if (!Arena::GetClientUpdateFlag(pGame)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd31);
         exit(-1);
       }
@@ -1173,19 +1173,19 @@ static void UpdateClients(::SGAMEDATA * pGame) {
         case 3:
           {
             Clients::UpdateSingleClient(pGame, pClient);
-            if (D2Common::DUNGEON::Dungeon::DrlgRoomAreAllNearRoomsActive(pClient->pRoom) && Clients::CLIENTS_GetControlUnit(pClient, 0)) {
-              SRVLog(6, "[JOIN 6] %d clientid, sUpdateClients: SCMD_STARTACT - Player(%s)", pClient->nClientNo, pClient->szCharName);
-              SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 4);
-              Clients::CLIENT_SetConnectionState(pClient, 4);
-              D2UnitStrc* pPlayer = Clients::CLIENTS_GetControlUnit(pClient, 0);
+            if (D2Common::DUNGEON::Dungeon::DrlgRoomAreAllNearRoomsActive(pClient->pRoom) && Clients::ClientGetControlUnit(pClient, 0)) {
+              SrvLog(6, "[JOIN 6] %d clientid, sUpdateClients: SCMD_STARTACT - Player(%s)", pClient->nClientNo, pClient->szCharName);
+              SCmd::SendStateCommand(pClient, 4);
+              Clients::SetConnectionState(pClient, 4);
+              D2UnitStrc* pPlayer = Clients::ClientGetControlUnit(pClient, 0);
               if (pPlayer) {
-                ITEMS::ItemMode::ITEMS_RecalcAndRefreshInventory(pGame, pPlayer, 0, 1);
+                ITEMS::ItemMode::RecalcAndRefreshInventory(pGame, pPlayer, 0, 1);
               }
 
               BroadcastPlayerJoin(pGame, pClient);
-              UNIT::PlayerList::PARTY_BroadcastPlayerToAllUnits(pGame, Clients::CLIENTS_GetControlUnit(pClient, 1));
+              UNIT::PlayerList::PartyBroadcastPlayerToAllUnits(pGame, Clients::ClientGetControlUnit(pClient, 1));
               if (BattleNetServerService) {
-                pPlayer = Clients::CLIENTS_GetControlUnit(pClient, 0);
+                pPlayer = Clients::ClientGetControlUnit(pClient, 0);
                 if (pPlayer && BattleNetServerService->fpEnterGame) {
                   int nClassId = UnitGetClass(pPlayer);
                   BattleNetServerService->fpEnterGame(pGame->nServerToken, pClient->szCharName, nClassId, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_level, 0), pClient->nCharacterStatus);
@@ -1221,11 +1221,11 @@ static void UpdateClients(::SGAMEDATA * pGame) {
           {
             Clients::UpdateSingleClient(pGame, pClient);
             if (D2Common::DUNGEON::Dungeon::DrlgRoomAreAllNearRoomsActive(pClient->pRoom)) {
-              SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 4);
-              Clients::CLIENT_SetConnectionState(pClient, 4);
-              D2UnitStrc* pPlayer = Clients::CLIENTS_GetControlUnit(pClient, 0);
+              SCmd::SendStateCommand(pClient, 4);
+              Clients::SetConnectionState(pClient, 4);
+              D2UnitStrc* pPlayer = Clients::ClientGetControlUnit(pClient, 0);
               if (pPlayer) {
-                ITEMS::ItemMode::ITEMS_RecalcAndRefreshInventory(pGame, pPlayer, 0, 1);
+                ITEMS::ItemMode::RecalcAndRefreshInventory(pGame, pPlayer, 0, 1);
               }
             }
 
@@ -1238,9 +1238,9 @@ static void UpdateClients(::SGAMEDATA * pGame) {
 }
 
 // Tracks game performance metrics and memory usage. Every 1000+ milliseconds, calculates cycles per second (FPS metric) as (cycle_count * 1000) / elapsed_ticks, resets cycle counter and updates dwTickCount. Samples memory pool usage and updates global peak memory tracker. Resets peak memory tracking every 10 seconds (0x2711 ticks). Increments dwCycleCount every call. Used for server monitoring and diagnostics.
-static void UpdatePerformanceMetrics(::SGAMEDATA * pGame) {
+static void sUpdatePerformanceMetrics(::SGAMEDATA * pGame) {
     // Static local variables (originally global data)
-    static uint32_t maxMemoryUsageTick; D2_STATIC_GUARD_BSS(maxMemoryUsageTick, "D2Game::GAME::Server::UpdatePerformanceMetrics::maxMemoryUsageTick");
+    static uint32_t maxMemoryUsageTick; D2_STATIC_GUARD_BSS(maxMemoryUsageTick, "D2Game::GAME::Server::sUpdatePerformanceMetrics::maxMemoryUsageTick");
 
     const DWORD dwCurrentTick = GetTickCount();
     const uint32_t dwElapsedTicks = dwCurrentTick - pGame->dwTickCount;
@@ -1288,11 +1288,11 @@ void __fastcall UpdateActEnvironments(::SGAMEDATA * pGame) {
           packet0x53.nTicks = nTicksOut;
           packet0x53.bEclipse = (uint8_t)bEclipseOut;
           for (; pClient; pClient = pClient->pNext) {
-            pPlayerUnit_lcl = Clients::CLIENTS_GetControlUnit(pClient, 0);
+            pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
             if (pPlayerUnit_lcl) {
               ITEMS::ItemMode::UpdatePlayerItemState(pGame, pPlayerUnit_lcl, 1);
               if (pClient->ConnectionState == 4 && pClient->nAct == nActIndex) {
-                SCmd::NET_D2GS_SERVER_Send_0x53_ACTTIMEOFDAY(pClient, &packet0x53);
+                SCmd::SendActTimeOfDay(pClient, &packet0x53);
               }
             }
           }
@@ -1304,7 +1304,7 @@ void __fastcall UpdateActEnvironments(::SGAMEDATA * pGame) {
     } while ((int)nActIndex < 5);
 }
 
-// Core 25 FPS server game loop. Updates environment→metrics→rooms→timers(missiles/players/monsters/objects/items)→clients→unit flags. Periodic cleanup: quests every 20 frames, idle rooms every 12 frames, dungeon levels every 11 frames, dropped items every 1500 frames (60 seconds). Debug modes 1-4 trigger crashes/allocs for testing. Called from QSERVER_TickAllGames (cooperative loop) or TASK_GameTickCallback (BNet task scheduler).
+// Core 25 FPS server game loop. Updates environment→metrics→rooms→timers(missiles/players/monsters/objects/items)→clients→unit flags. Periodic cleanup: quests every 20 frames, idle rooms every 12 frames, dungeon levels every 11 frames, dropped items every 1500 frames (60 seconds). Debug modes 1-4 trigger crashes/allocs for testing. Called from QSERVER_TickAllGames (cooperative loop) or GameTickCallback (BNet task scheduler).
 // @sourcefile .\GAME\Game.cpp
 // 1.14d mac: 001ae017
 void __fastcall ServerGameLoop(::SGAMEDATA * pGame) {
@@ -1326,30 +1326,30 @@ void __fastcall ServerGameLoop(::SGAMEDATA * pGame) {
     }
 
     UpdateActEnvironments(pGame);
-    UpdatePerformanceMetrics(pGame);
-    InitNewRooms(pGame);
-    Event::EVENT_DispatchAllTimers(pGame);
-    UpdateClients(pGame);
+    sUpdatePerformanceMetrics(pGame);
+    sInitNewRooms(pGame);
+    Event::DispatchAllTimers(pGame);
+    sUpdateClients(pGame);
     Level::ProcessUnitUpdateFlags(pGame);
     Clients::FreePendingDrlgDeletes(pGame);
     /* Every 20th frame */ if (!(pGame->dwGameFrame % 0x14)) {
       Quests::QUESTS::ProcessQuestTimers(pGame);
     }
     /* Every 12 frames */ if (!(pGame->dwGameFrame % 0xc)) {
-      CleanupIdleRooms(pGame);
+      FreeIdleRooms(pGame);
     }
     /* Every 11 frames */ if (!(pGame->dwGameFrame % 0xb)) {
       GAME_FreeActDungeons(pGame);
     }
 
-    /* Every 1500 frames (60 seconds) */ GAME_FreeUnusedItemsPeriodic(pGame);
+    /* Every 1500 frames (60 seconds) */ sFreeUnusedItemsPeriodic(pGame);
 }
 
 // Sends player vital stats (life/mana/stamina/position). The client arrives in ESI - 0052d982 MOV ECX,ESI reads it on entry. Modelled as a local, the reconstruction read it uninitialised and faulted on the server thread before the packet flush, so no 0x04 SCMD_STARTACT ever reached the client.
-static void __stdcall GAME_SendPlayerVitalStats(D2ClientStrc * pClient) {
-    D2PacketListStrc* pPacketList = Clients::CLIENT_GetDispatchList(pClient);
+static void __stdcall SendPlayerVitalStats(D2ClientStrc * pClient) {
+    D2PacketListStrc* pPacketList = Clients::GetDispatchList(pClient);
     int32_t bForceUpdate = 0;
-    D2UnitStrc* pPlayerUnit_lcl = Clients::CLIENTS_GetControlUnit(pClient, 0);
+    D2UnitStrc* pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
     if (!pPlayerUnit_lcl) {
       return;
     }
@@ -1364,7 +1364,7 @@ static void __stdcall GAME_SendPlayerVitalStats(D2ClientStrc * pClient) {
       exit(-1);
     }
 
-    BOOL bPacketSent = PLAYER::PlayerMsg::NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate(pPlayerUnit_lcl, pPlayerUnit_lcl, bForceUpdate);
+    BOOL bPacketSent = PLAYER::PlayerMsg::SendLifeManaStaminaLocationUpdate(pPlayerUnit_lcl, pPlayerUnit_lcl, bForceUpdate);
     if (!bPacketSent) {
       return;
     }
@@ -1372,15 +1372,15 @@ static void __stdcall GAME_SendPlayerVitalStats(D2ClientStrc * pClient) {
     pClient->dwRoomTicker = 0;
 }
 
-// Sends nearby unit position updates (0x6D packet). The client arrives in EDI - note this differs from GAME_SendPlayerVitalStats, which takes it in ESI. Modelled as a local, the reconstruction read it uninitialised.
-static void GAME_SendNearbyUnitPositions(D2ClientStrc * pClient) {
+// Sends nearby unit position updates (0x6D packet). The client arrives in EDI - note this differs from SendPlayerVitalStats, which takes it in ESI. Modelled as a local, the reconstruction read it uninitialised.
+static void sSendNearbyUnitPositions(D2ClientStrc * pClient) {
     D2ClientStrc* pClientLocalTmp = pClient;
-    D2PacketListStrc* pPacketList = Clients::CLIENT_GetDispatchList(pClient);
+    D2PacketListStrc* pPacketList = Clients::GetDispatchList(pClient);
     if (!pPacketList) {
       return;
     }
 
-    D2UnitStrc* pPlayerUnit_lcl = Clients::CLIENTS_GetControlUnit(pClient, 0);
+    D2UnitStrc* pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
     if (!pPlayerUnit_lcl || pClient->dwRoomTicker < 10) {
       return;
     }
@@ -1400,14 +1400,14 @@ static void GAME_SendNearbyUnitPositions(D2ClientStrc * pClient) {
         exit(-1);
       }
 
-      Clients::GAME_CollectNearbyUnitPositions(pClient, nMaxUnitsToSend);
-      SCmd::GAME_SendNearbyUnitPositionPacket(pClient);
+      Clients::CollectNearbyUnitPositions(pClient, nMaxUnitsToSend);
+      SCmd::SendNearbyUnitPositionPacket(pClient);
       return;
     }
 }
 
-// Unlock as the callers that expand it in place see it; SrvJoinGame, SrvJoinAct, QSERVER_DispatchAndCleanup,
-// NET_SERVER_FindGameByClientId and the disconnect and character-load handlers call Unlock instead.
+// Unlock as the callers that expand it in place see it; SrvJoinGame, SrvJoinAct, QServerDispatchAndCleanup,
+// FindGameByClientId and the disconnect and character-load handlers call Unlock instead.
 static inline void UnlockInline(::SGAMEDATA * pGame) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1063);
@@ -1430,27 +1430,27 @@ void __fastcall Unlock(::SGAMEDATA * pGame) {
 
 // Body is only the halt at line 4453.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __stdcall QSERVER_Unused_HaltLine4453() {
+void __stdcall QServerHaltLine4453() {
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1165);
     exit(-1);
 }
 
-BOOL __fastcall SERVER_IsHostedGamesRequestAllowed(uint32_t nClientId) {
+BOOL __fastcall IsHostedGamesRequestAllowed(uint32_t nClientId) {
     return 1;
 }
 
-BOOL __fastcall Return1_GameSetup_1(uint32_t nClientId) {
+BOOL __fastcall Return1GameSetup1(uint32_t nClientId) {
     return 1;
 }
 
 // 1.14d mac: 001aeb42
-BOOL __fastcall CLIENT_ReceiveUploadedSave(uint32_t nClientId, D2GSMsg6CUploadSaveStrc * pMsg) {
-    int bResult = Clients::CLIENT_AccumulateSaveData(nClientId, pMsg + 1, (uint32_t)pMsg->nChunkSize, pMsg->nTotalSize, 0, 0, 0);
+BOOL __fastcall ReceiveUploadedSave(uint32_t nClientId, D2GSMsg6CUploadSaveStrc * pMsg) {
+    int bResult = Clients::AccumulateSaveData(nClientId, pMsg + 1, (uint32_t)pMsg->nChunkSize, pMsg->nTotalSize, 0, 0, 0);
     return bResult;
 }
 
 // Counts the game token slots that hold a live token (neither free nor reserved). Same body as
-// Unreferenced_0052bfe0; unreferenced in 1.14d.
+// GetActiveGameCount; unreferenced in 1.14d.
 int Unreferenced_0052db30() {
     int nCount = 0;
     for (int nToken = 0; nToken < (int)(sizeof(gaQServerGameTokens) / sizeof(gaQServerGameTokens[0])); nToken++) {
@@ -1462,18 +1462,18 @@ int Unreferenced_0052db30() {
     return nCount;
 }
 
-uint32_t __stdcall GAME_GetCycleLastSecond() {
+uint32_t __stdcall GetCycleLastSecond() {
     return dwCycleLastSecond;
 }
 
-void __stdcall QSERVER_GetMemoryUsage(uint32_t * pOutCurrent, uint32_t * pOutMax) {
+void __stdcall QServerGetMemoryUsage(uint32_t * pOutCurrent, uint32_t * pOutMax) {
     DWORD dwCurrentMemory = Fog::Memory::GetMemory(nullptr);
     *pOutCurrent = dwCurrentMemory;
     *pOutMax = maxMemoryUsage;
 }
 
 // 1.14d mac: 001aec84
-static int32_t GetUnitCount(D2UnitStrc * * ppUnitBuckets) {
+static int32_t sGetUnitCount(D2UnitStrc * * ppUnitBuckets) {
     D2UnitStrc* pCurUnit;
     int nCount = 0;
     int nBucketIdx = 0;
@@ -1499,18 +1499,18 @@ uint32_t __stdcall ReturnArgument(uint32_t dwParam) {
 
 // Returns the dword at 00731008 (initialised to 100, never written). Nothing calls or references this getter and it is the global's only reader; the meaning of the 100 is not proven.
 // Provenance: 1.14d asm 0052dc10 MOV EAX,[0x00731008]; RET, no code or data reference to 0052dc10 (byte scan).
-uint32_t __stdcall GAME_GetUnusedServerConstant() {
+uint32_t __stdcall GetUnusedServerConstant() {
     // Static local variables (originally global data)
-    static uint32_t gnUnusedServerConstant = 0x64; D2_STATIC_GUARD(gnUnusedServerConstant, "D2Game::GAME::Server::GAME_GetUnusedServerConstant::gnUnusedServerConstant");
+    static uint32_t gnUnusedServerConstant = 0x64; D2_STATIC_GUARD(gnUnusedServerConstant, "D2Game::GAME::Server::GetUnusedServerConstant::gnUnusedServerConstant");
 
     /* Unreachable getter: MOV EAX,[0x731008]; RET, INT3-padded. No call, jump,
                          rel32 or stored pointer reaches 0x52dc10 in 1.14d (image scans empty), and
                          nothing writes 0x731008 (initialised 0x64). */ return gnUnusedServerConstant;
 }
 
-// GAME_TrackGameStatistics - Tracks per-game statistics (win/loss counters per game ID). Called periodically from game loop.
+// sTrackGameStatistics - Tracks per-game statistics (win/loss counters per game ID). Called periodically from game loop.
 // @sourcefile .\GAME\Game.cpp
-static void __stdcall GAME_TrackGameStatistics(D2Game_Line0x13af * pStatRoot, int32_t nGameToken, int32_t nNodeValue) {
+static void __stdcall sTrackGameStatistics(D2Game_Line0x13af * pStatRoot, int32_t nGameToken, int32_t nNodeValue) {
     D2Game_Line0x13af* pHead = pStatRoot;
     if (!pStatRoot) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x139e);
@@ -1550,7 +1550,7 @@ static void __stdcall GAME_TrackGameStatistics(D2Game_Line0x13af * pStatRoot, in
 }
 
 // Writes the ASCII class name string for a given player class ID (eD2PlayerClassIDDWORD) into a caller-supplied 16-byte buffer via inline byte stores. Handles all 7 classes (Amazon, Sorceress, Necromancer, Paladin, Barbarian, Druid, Assassin); unknown class writes "Invalid Class". Used to produce human-readable class labels, e.g. for logging or save-file headers.
-void __fastcall SERVER_GetPlayerClassName(char * szText, int32_t nId) {
+void __fastcall GetPlayerClassName(char * szText, int32_t nId) {
     switch (nId) {
       case 0:
         memcpy(szText, "Amazon", sizeof("Amazon"));
@@ -1646,12 +1646,12 @@ void __stdcall LeaveCriticalSectionLastGameServer() {
     UnlockInline(gpQServerLockedGame);
 }
 
-void __stdcall GAME_SetFrameRate(int32_t nFrameRate) {
+void __stdcall SetFrameRate(int32_t nFrameRate) {
     Frames_PerSecond = nFrameRate;
     Frames_TimeBetweenFrames = (int)(1000 / nFrameRate);
 }
 
-void __stdcall SetupStartingAct(int nAct) {
+void __stdcall InitStartingAct(int nAct) {
     StartingAct = nAct;
 }
 
@@ -1679,7 +1679,7 @@ void __fastcall RemoveObject(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
       }
 
       if (pUnitRoom == pRoom) {
-        SCmd::NET_D2GS_SERVER_Send_0x0A_REMOVEUNIT(pClient, 10, GetTypeInline(pUnit), GetGUIDInline(pUnit));
+        SCmd::SendRemoveUnit(pClient, 10, GetTypeInline(pUnit), GetGUIDInline(pUnit));
         return;
       }
     }
@@ -1691,15 +1691,15 @@ void __fastcall RemoveObjects(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
     UNIT::SUnit::FreeServerUnit(pGame, pUnit);
 }
 
-uint32_t __stdcall _TableNullSub20_Unref_0052e070() {
+uint32_t __stdcall Unknown16() {
     return 0;
 }
 
-uint32_t __stdcall _TableNullSub20_Unref_0052e080() {
+uint32_t __stdcall Unknown17() {
     return 0;
 }
 
-void __fastcall SERVER_EnterCriticalSection(TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pThis, int, int * pCriticalSection, int32_t nParam) {
+void __fastcall ServerEnterCriticalSection(TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pThis, int, int * pCriticalSection, int32_t nParam) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pThis->tSync.m_critsect);
     *pCriticalSection = nParam != 0 ? 0x1U : 0xffffffff;
 }
@@ -1708,23 +1708,23 @@ uint32_t __stdcall ParamIsOne(int32_t nParam) {
     return (uint32_t)(nParam == 1);
 }
 
-uint32_t __fastcall QSERVER_TestGameFlags(uint8_t * pObject, int, uint32_t nFlags) {
+uint32_t __fastcall QServerTestGameFlags(uint8_t * pObject, int, uint32_t nFlags) {
     return *(uint32_t*)(pObject + 0x24) & nFlags;
 }
 
-BOOL __fastcall QSERVER_HasActiveTaskQueue(uint8_t * pObject) {
+BOOL __fastcall QServerHasActiveTaskQueue(uint8_t * pObject) {
     return (uint32_t)(*(int*)(pObject + 4) != 0);
 }
 
-void * __fastcall QSERVER_GetTaskQueuePointer(uint8_t * pObject) {
+void * __fastcall QServerGetTaskQueuePointer5(uint8_t * pObject) {
     return *(void**)(pObject + 4);
 }
 
 // GAME_SendSaveFileChunk - Sends save file to client in 255-byte chunks via 0xB3 packet. Iterates save buffer with offset tracking.
 // @sourcefile .\GAME\Game.cpp
 // 1.14d mac: 001aee28
-static void __stdcall NET_D2GS_SERVER_Send_0xB3_SendSaveFile(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
-    BOOL nChunkSize = Clients::CLIENT_HasSaveData(pClient);
+static void __stdcall SendSendSaveFile(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
+    BOOL nChunkSize = Clients::HasSaveData(pClient);
     if (!nChunkSize) {
       return;
     }
@@ -1778,14 +1778,14 @@ static void __stdcall NET_D2GS_SERVER_Send_0xB3_SendSaveFile(::SGAMEDATA * pGame
     }
 
     Clients::DeleteCurrentSave(pClient);
-    SERVER_DisconnectClient(pGame, pClient, '\0');
+    DisconnectClient(pGame, pClient, '\0');
 }
 
 // Sends the client's pending save file chunk by chunk, on the host game types that keep one.
 static inline void GAME_SendPendingSaveFile(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
     if (pGame->nGameType == SGAMETYPE_OBNET_HOST || pGame->nGameType == SGAMETYPE_LAN_HOST) {
-      while (Clients::CLIENT_HasSaveData(pClient)) {
-        NET_D2GS_SERVER_Send_0xB3_SendSaveFile(pGame, pClient);
+      while (Clients::HasSaveData(pClient)) {
+        SendSendSaveFile(pGame, pClient);
       }
     }
 }
@@ -1801,7 +1801,7 @@ void __fastcall SendSaveFileToClient(::SGAMEDATA * pGame) {
     while (pClient = pNextClient) {
       D2UnitStrc* pUnit;
       pNextClient = pClient->pNext;
-      pUnit = Clients::CLIENTS_GetControlUnit(pClient, 0);
+      pUnit = Clients::ClientGetControlUnit(pClient, 0);
       if (pUnit) {
         PLAYER::PlayerSave::SaveGameAllGameTypes(pGame, pUnit, Clients::GetCharName(pClient), 0);
         GAME_SendPendingSaveFile(pGame, pClient);
@@ -1811,7 +1811,7 @@ void __fastcall SendSaveFileToClient(::SGAMEDATA * pGame) {
 
 // Flushes the server-side outbound packet queue for one client. If nParam != 0 and the client is connected (state 4), optionally sends nearby unit positions and player vital stats first. For OBNet/LAN games also sends the save-file packet (0xB3). Then drains the client's dispatch list by calling SendPacketToClient in a loop; on send failure increments a retry counter and requeues the list, disconnecting the client after 3 consecutive failures. Halts with an internal error if pGame or pClient is NULL.
 // 1.14d mac: 001ad6d3
-static void __stdcall FlushClientPackets(::SGAMEDATA * pGame, int32_t bSendStatusUpdates, D2ClientStrc * pClient) {
+static void __stdcall sFlushClientPackets(::SGAMEDATA * pGame, int32_t bSendStatusUpdates, D2ClientStrc * pClient) {
     BOOL bSendFailed;
     int32_t nErrorLine;
     if (!pGame) {
@@ -1825,19 +1825,19 @@ static void __stdcall FlushClientPackets(::SGAMEDATA * pGame, int32_t bSendStatu
       }
       if (bSendStatusUpdates && pClient->ConnectionState == 4) {
         if (gbQServerSendPlayerPos) {
-          GAME_SendNearbyUnitPositions(pClient);
+          sSendNearbyUnitPositions(pClient);
         }
 
-        GAME_SendPlayerVitalStats(pClient);
+        SendPlayerVitalStats(pClient);
       }
       if (pGame->nGameType == SGAMETYPE_OBNET_HOST || pGame->nGameType == SGAMETYPE_LAN_HOST) {
-        NET_D2GS_SERVER_Send_0xB3_SendSaveFile(pGame, pClient);
+        SendSendSaveFile(pGame, pClient);
       }
 
       bSendFailed = 0;
       bSendStatusUpdates = 0;
       do {
-        pPacketList = Clients::CLIENT_ClearDispatchList(pClient);
+        pPacketList = Clients::ClearDispatchList(pClient);
         if (!pPacketList || !pPacketList->nSize) {
           return;
         }
@@ -1853,9 +1853,9 @@ static void __stdcall FlushClientPackets(::SGAMEDATA * pGame, int32_t bSendStatu
           D2Net::Game::Server::WSAGetLastError();
           bSendFailed = 1;
           pClient->dwPacketsInList++;
-          Clients::CLIENT_SetPacketList(pClient, pPacketList);
+          Clients::SetPacketList(pClient, pPacketList);
           if (pClient->dwPacketsInList >= 3) {
-            SERVER_DisconnectClient(pGame, pClient, '\0');
+            DisconnectClient(pGame, pClient, '\0');
             return;
           }
         }
@@ -1874,14 +1874,14 @@ void __fastcall FlushAllClientPackets(::SGAMEDATA * pGame, int32_t nUnused) {
     while (pClient) {
       D2ClientStrc* pNextClient;
       pNextClient = pClient->pNext;
-      FlushClientPackets(pGame, 1, pClient);
+      sFlushClientPackets(pGame, 1, pClient);
       pClient = pNextClient;
     }
 }
 
-// Destroys a game by token using lock escalation. Locks csGameHash, looks up game, optionally notifies BattleNet service (fpCloseGame callback with player count and game time in seconds), acquires per-game lock, calls GAME_DestroyGame to tear down all units/rooms/quests, then frees game from hash-map and releases all locks.
+// Destroys a game by token using lock escalation. Locks csGameHash, looks up game, optionally notifies BattleNet service (fpCloseGame callback with player count and game time in seconds), acquires per-game lock, calls DestroyGame to tear down all units/rooms/quests, then frees game from hash-map and releases all locks.
 // 1.14d mac: 001ae938
-void __fastcall QSERVER_DestroyGameByToken(uint32_t nToken) {
+void __fastcall QServerDestroyGameByToken(uint32_t nToken) {
     if (!gpQServerGameState) {
       return;
     }
@@ -1910,13 +1910,13 @@ void __fastcall QSERVER_DestroyGameByToken(uint32_t nToken) {
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pGame->lpCriticalSection);
-    GAME_DestroyGame(nToken, pGame);
+    DestroyGame(nToken, pGame);
     gpQServerGameState->DeleteUnlock(pGame, -1);
 }
 
 // Locks global csGameHash, looks up game by token in hash-map, acquires per-game critical section, then releases global lock. Returns locked SGAMEDATA pointer or NULL if not found. Lock escalation pattern: global -> per-game -> release global, ensuring deadlock-free access to individual game state.
 // 1.14d mac: 001abd47
-::SGAMEDATA * __fastcall QSERVER_FindAndLockGame(uint32_t nToken) {
+::SGAMEDATA * __fastcall QServerFindAndLockGame(uint32_t nToken) {
     if (!gpQServerGameState) {
       return nullptr;
     }
@@ -1946,39 +1946,39 @@ void __stdcall RequestHostedGames(void * pClientId) {
     for (int i = 0; i < (int)(sizeof(gaQServerGameTokens) / sizeof(gaQServerGameTokens[0])); i++) {
       const uint32_t nToken = gaQServerGameTokens[i];
       if (nToken && nToken != 0xffffffff) {
-        ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
+        ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
         if (pGame) {
           const uint16_t nClientsCount = pGame->nClientsCount;
           const uint16_t wServerToken = pGame->nServerToken;
           char szGameNameCopy[16];
           Storm::Source::SSTR::SStrCopy(szGameNameCopy, pGame->szGameName, 0x7fffffff);
           UnlockInline(pGame);
-          ServerCmd::SERVERCMD_SendBufferToClient(nClientId, wServerToken, nClientsCount, szGameNameCopy);
+          ServerCmd::SendBufferToClient(nClientId, wServerToken, nClientsCount, szGameNameCopy);
         }
       }
     }
 
-    ServerCmd::SERVERCMD_SendBufferToClient(nClientId, 0xffff, 0, "");
+    ServerCmd::SendBufferToClient(nClientId, 0xffff, 0, "");
 }
 
-void __fastcall NET_RequestHostedGames(int32_t nClientId) {
+void __fastcall RequestHostedGames2(int32_t nClientId) {
     RequestHostedGames((void*)(intptr_t)nClientId);
 }
 
-// Server shutdown routine: iterates the global 1024-slot game-token table and destroys every active game. For each game, saves every connected player (SaveGameAllGameTypes), sends save-file data for open-BNet/LAN hosts (0xB3 packets until CLIENT_HasSaveData is false), sends a disconnect byte, cleans up the client, then calls QSERVER_DestroyGameByToken. Also frees all task slots via TASK_FreeAllSlots before iterating.
+// Server shutdown routine: iterates the global 1024-slot game-token table and destroys every active game. For each game, saves every connected player (SaveGameAllGameTypes), sends save-file data for open-BNet/LAN hosts (0xB3 packets until HasSaveData is false), sends a disconnect byte, cleans up the client, then calls QServerDestroyGameByToken. Also frees all task slots via FreeAllSlots before iterating.
 // 1.14d mac: 001aeb89
-void __stdcall QSERVER_ShutdownAllGames() {
+void __stdcall QServerShutdownAllGames() {
     D2ClientStrc* pClient;
     ::SGAMEDATA* pGame;
     D2UnitStrc* pUnit;
     D2ClientStrc* pNextClient;
-    Task::TASK_FreeAllSlots();
+    Task::FreeAllSlots();
     uint32_t* pTokenCursor = gaQServerGameTokens;
     do {
       uint32_t nToken;
       nToken = *pTokenCursor;
       if (nToken && nToken != 0xffffffff) {
-        pGame = QSERVER_FindAndLockGame(nToken);
+        pGame = QServerFindAndLockGame(nToken);
         if (!pGame) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1206);
           exit(-1);
@@ -1987,18 +1987,18 @@ void __stdcall QSERVER_ShutdownAllGames() {
         pClient = pGame->pClient;
         while (pClient) {
           pNextClient = pClient->pNext;
-          ServerCmd::NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated(pClient->nClientNo);
-          pUnit = Clients::CLIENTS_GetControlUnit(pClient, 0);
+          ServerCmd::SendConnectionTerminated(pClient->nClientNo);
+          pUnit = Clients::ClientGetControlUnit(pClient, 0);
           PLAYER::PlayerSave::SaveGameAllGameTypes(pGame, pUnit, Clients::GetCharName(pClient), 1);
           GAME_SendPendingSaveFile(pGame, pClient);
 
-          ServerCmd::SERVERCMD_SendSingleBytePacket(pClient->nClientNo);
+          ServerCmd::SendSingleBytePacket(pClient->nClientNo);
           Clients::CleanUpClient(pGame, pClient->nClientNo, 0);
           pClient = pNextClient;
         }
 
         UnlockInline(pGame);
-        QSERVER_DestroyGameByToken(nToken);
+        QServerDestroyGameByToken(nToken);
       }
 
       pTokenCursor++;
@@ -2008,14 +2008,14 @@ void __stdcall QSERVER_ShutdownAllGames() {
     } while (true);
 }
 
-int32_t __stdcall QSERVER_CountExpansionGames() {
+int32_t __stdcall QServerCountExpansionGames() {
     int32_t nCount = 0;
     uint32_t* pTokenEntry = gaQServerGameTokens;
     do {
       ::SGAMEDATA* pSVar1;
       uint32_t nToken = *pTokenEntry;
       if (nToken && nToken != 0xffffffff) {
-        pSVar1 = QSERVER_FindAndLockGame(nToken);
+        pSVar1 = QServerFindAndLockGame(nToken);
         if (pSVar1) {
           if (pSVar1->bExpansion) {
             nCount++;
@@ -2032,7 +2032,7 @@ int32_t __stdcall QSERVER_CountExpansionGames() {
 }
 
 // Generates histogram of active games by player count. Iterates global game token table (DATA_LastGameToken), locks each game, reads nClientsCount, increments corresponding histogram bucket. Output is array of shorts indexed by player count.
-void __stdcall QSERVER_GetGameListByPlayerCount(short * pHistogramOut, int32_t nMaxPlayers) {
+void __stdcall QServerGetGameListByPlayerCount(short * pHistogramOut, int32_t nMaxPlayers) {
     int nClientsCount;
     memset(pHistogramOut, 0, nMaxPlayers * sizeof(*pHistogramOut) + sizeof(*pHistogramOut));
     uint32_t* pTokenCursor = gaQServerGameTokens;
@@ -2040,7 +2040,7 @@ void __stdcall QSERVER_GetGameListByPlayerCount(short * pHistogramOut, int32_t n
       ::SGAMEDATA* pGame;
       uint32_t nToken = *pTokenCursor;
       if (nToken && nToken != 0xffffffff) {
-        pGame = QSERVER_FindAndLockGame(nToken);
+        pGame = QServerFindAndLockGame(nToken);
         if (pGame) {
           nClientsCount = pGame->nClientsCount;
           UnlockInline(pGame);
@@ -2057,7 +2057,7 @@ void __stdcall QSERVER_GetGameListByPlayerCount(short * pHistogramOut, int32_t n
 }
 
 // Generates histogram of active games by age (in minutes). Iterates global game tokens, locks each game, reads dwGameFrame (frame counter), converts to minutes via division by 0x1d4c (7500 frames = 5 min), increments histogram bucket. Caps at nMaxMinutes-1.
-void __stdcall QSERVER_GetGameListByAge(short * pHistogramOut, int32_t nMaxMinutes) {
+void __stdcall QServerGetGameListByAge(short * pHistogramOut, int32_t nMaxMinutes) {
     int nAgeMinutes;
     memset(pHistogramOut, 0, nMaxMinutes * sizeof(*pHistogramOut));
     uint32_t* pTokenCursor = gaQServerGameTokens;
@@ -2065,7 +2065,7 @@ void __stdcall QSERVER_GetGameListByAge(short * pHistogramOut, int32_t nMaxMinut
       ::SGAMEDATA* pGame;
       uint32_t nToken = *pTokenCursor;
       if (nToken && nToken != 0xffffffff) {
-        pGame = QSERVER_FindAndLockGame(nToken);
+        pGame = QServerFindAndLockGame(nToken);
         if (pGame) {
           nAgeMinutes = pGame->dwGameFrame / 25;
           UnlockInline(pGame);
@@ -2082,7 +2082,7 @@ void __stdcall QSERVER_GetGameListByAge(short * pHistogramOut, int32_t nMaxMinut
     } while ((intptr_t)pTokenCursor < (intptr_t)(gaQServerGameTokens + 1024));
 }
 
-uint32_t __stdcall QSERVER_GetClientCountByServerId(uint16_t nServerId) {
+uint32_t __stdcall QServerGetClientCountByServerId(uint16_t nServerId) {
     uint32_t nToken = 0;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerGameListCs);
     uint32_t nSlotToken = gaQServerGameTokens[nServerId - 1];
@@ -2091,7 +2091,7 @@ uint32_t __stdcall QSERVER_GetClientCountByServerId(uint16_t nServerId) {
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerGameListCs);
-    ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
+    ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12c6);
       exit(-1);
@@ -2104,7 +2104,7 @@ uint32_t __stdcall QSERVER_GetClientCountByServerId(uint16_t nServerId) {
 }
 
 // Fills a caller-supplied output buffer with a snapshot of the game instance identified by nServerId. Locks the server table to resolve the server token, then locks the game to read: token, seed, client/unit counts per type, path-timing histograms (with rolling reset after 200 samples), game name/password/description, arena flags, memory pool pointer, template/ladder flags, uptime, and cycle rate. Returns true on success; halts via UnrecoverableInternalErrorHalt if the game lock is missing.
-BOOL __stdcall QSERVER_ExportGameStats(uint16_t nServerId, D2QServerGameStatsStrc * pStats) {
+BOOL __stdcall QServerExportGameStats(uint16_t nServerId, D2QServerGameStatsStrc * pStats) {
     int32_t nPathSampleCount;
     uint32_t nToken = 0;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerGameListCs);
@@ -2114,7 +2114,7 @@ BOOL __stdcall QSERVER_ExportGameStats(uint16_t nServerId, D2QServerGameStatsStr
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerGameListCs);
-    ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
+    ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
     if (!pGame) {
       return 0;
     }
@@ -2128,15 +2128,15 @@ BOOL __stdcall QSERVER_ExportGameStats(uint16_t nServerId, D2QServerGameStatsStr
     pStats->dwSpawnedMissiles = pGame->anUnitGuidCounters[3];
     pStats->dwSpawnedItems = pGame->anUnitGuidCounters[4];
     pStats->dwSpawnedTiles = pGame->anUnitGuidCounters[5];
-    int32_t nServerEntry = GetUnitCount(pGame->pUnitList[0]);
+    int32_t nServerEntry = sGetUnitCount(pGame->pUnitList[0]);
     pStats->nPlayerCount = nServerEntry;
-    nServerEntry = GetUnitCount(pGame->pUnitList[1]);
+    nServerEntry = sGetUnitCount(pGame->pUnitList[1]);
     pStats->nMonsterCount = nServerEntry;
-    nServerEntry = GetUnitCount(pGame->pUnitList[2]);
+    nServerEntry = sGetUnitCount(pGame->pUnitList[2]);
     pStats->nObjectCount = nServerEntry;
-    nServerEntry = GetUnitCount(pGame->pUnitList[3]);
+    nServerEntry = sGetUnitCount(pGame->pUnitList[3]);
     pStats->nMissileCount = nServerEntry;
-    nServerEntry = GetUnitCount(pGame->pUnitList[4]);
+    nServerEntry = sGetUnitCount(pGame->pUnitList[4]);
     pStats->nItemCount = nServerEntry;
     if (pGame->nPathCountCount) {
       pStats->aPathPct[0] = pGame->nPathCount[2] * 100 / (uint32_t)pGame->nPathCountCount;
@@ -2160,14 +2160,14 @@ BOOL __stdcall QSERVER_ExportGameStats(uint16_t nServerId, D2QServerGameStatsStr
     pStats->nLadder = pGame->nLadder;
     Storm::Source::SSTR::SStrCopy(pStats->szPassword, pGame->szGamePassword, 0x10);
     Storm::Source::SSTR::SStrCopy(pStats->szDescription, pGame->szGameDescription, 0x20);
-    eD2ArenaFlags eArenaFlags = Arena::ARENA_GetFlags(pGame);
+    eD2ArenaFlags eArenaFlags = Arena::GetFlags(pGame);
     pStats->eArenaFlags = eArenaFlags;
     pStats->pMemoryPool = pGame->pMemoryPool;
     UnlockInline(pGame);
     return 1;
 }
 
-int32_t __stdcall QSERVER_FillServerTokenArray(uint16_t * pOutArray, int32_t nMaxCount) {
+int32_t __stdcall QServerFillServerTokenArray(uint16_t * pOutArray, int32_t nMaxCount) {
     int32_t nCount = 0;
     uint32_t* pTokenSlot = gaQServerGameTokens;
     do {
@@ -2178,7 +2178,7 @@ int32_t __stdcall QSERVER_FillServerTokenArray(uint16_t * pOutArray, int32_t nMa
 
       uint32_t nToken = *pTokenSlot;
       if (nToken && nToken != 0xffffffff) {
-        pGame = QSERVER_FindAndLockGame(nToken);
+        pGame = QServerFindAndLockGame(nToken);
         if (pGame) {
           pOutArray[nCount] = pGame->nServerToken;
           nCount++;
@@ -2202,10 +2202,10 @@ int32_t __stdcall GetUnitCountByServerId(uint16_t nServerId) {
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerGameListCs);
-    ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
+    ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
     int32_t nUnitCount = 0;
     if (pGame) {
-      nUnitCount = GetUnitCount(pGame->pUnitList[0]);
+      nUnitCount = sGetUnitCount(pGame->pUnitList[0]);
       UnlockInline(pGame);
     }
 
@@ -2213,7 +2213,7 @@ int32_t __stdcall GetUnitCountByServerId(uint16_t nServerId) {
 }
 
 // Exports up to nMaxCount unit type+mode records into pOutBuffer from the game currently assigned to nServerId. Looks up the game token via DATA_LastGameServer[nServerId] under the global hash lock, locks the game, then iterates all 128 player-unit buckets calling GetTypeAndMode for each unit (output stride 0x34 bytes). Returns the number of units exported. Used by external server-management queries.
-int32_t __stdcall QSERVER_ExportUnitListByServerId(uint32_t nServerId, D2QServerUnitRecordStrc * pOutBuffer, int32_t nMaxCount) {
+int32_t __stdcall QServerExportUnitListByServerId(uint32_t nServerId, D2QServerUnitRecordStrc * pOutBuffer, int32_t nMaxCount) {
     D2QServerUnitRecordStrc* pOutCursor;
     int nBucketIdx;
     int32_t nExported = 0;
@@ -2225,7 +2225,7 @@ int32_t __stdcall QSERVER_ExportUnitListByServerId(uint32_t nServerId, D2QServer
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerGameListCs);
-    ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
+    ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
     if (pGame) {
       D2UnitStrc* pUnit;
       nBucketIdx = 0;
@@ -2258,9 +2258,9 @@ int32_t __stdcall QSERVER_ExportUnitListByServerId(uint32_t nServerId, D2QServer
     return nExported;
 }
 
-// Dead/unused server-side helper that resolves a game token from a global server table, locks the game, selects one of the five unit-type hash-bucket arrays (player/monster/object/missile/item) by nUnitId, iterates all 128 buckets tracking statistics via GAME_TrackGameStatistics, then invokes a per-unit-type callback from PFN_UnitTypeToName_ARRAY. Not reachable in shipping 1.14d; retained for reference.
+// Dead/unused server-side helper that resolves a game token from a global server table, locks the game, selects one of the five unit-type hash-bucket arrays (player/monster/object/missile/item) by nUnitId, iterates all 128 buckets tracking statistics via sTrackGameStatistics, then invokes a per-unit-type callback from PFN_UnitTypeToName_ARRAY. Not reachable in shipping 1.14d; retained for reference.
 // codegen-chosen: external linkage, the body nested under the game test and the list root and type copied to locals
-void __stdcall Unused_GetUnitList(uint16_t nServerId, D2Game_Line0x13af * pStatRoot, uint32_t nUnitId) {
+void __stdcall GetUnitList(uint16_t nServerId, D2Game_Line0x13af * pStatRoot, uint32_t nUnitId) {
     int nToken = 0;
     EnterCriticalSection(&gQServerGameListCs);
     if (gaQServerGameTokens[nServerId - 1] && gaQServerGameTokens[nServerId - 1] != 0xffffffff) {
@@ -2268,7 +2268,7 @@ void __stdcall Unused_GetUnitList(uint16_t nServerId, D2Game_Line0x13af * pStatR
     }
     LeaveCriticalSection(&gQServerGameListCs);
 
-    ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
+    ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
     D2UnitStrc** ppUnitArray = 0;
     if (pGame) {
       switch (nUnitId) {
@@ -2293,7 +2293,7 @@ void __stdcall Unused_GetUnitList(uint16_t nServerId, D2Game_Line0x13af * pStatR
       for (int nBucketIdx = 0; nBucketIdx < 0x80; ++nBucketIdx) {
         for (D2UnitStrc* pUnit = ppUnitArray[nBucketIdx]; pUnit; pUnit = UNIT::SUnit::GetNextUnit(pUnit)) {
           const int nClassId = pUnit ? pUnit->nClassId : -1;
-          GAME_TrackGameStatistics(pList, 1, nClassId);
+          sTrackGameStatistics(pList, 1, nClassId);
         }
       }
 
@@ -2315,8 +2315,8 @@ void __stdcall Unused_GetUnitList(uint16_t nServerId, D2Game_Line0x13af * pStatR
     }
 }
 
-// Searches the game on nServerId for nCount specific units identified by (pClassIds[i], pOutBuffer[i]) pairs and exports their type+mode into pUnitTypes (stride 0xd). Uses FindUnitFromTable for each entry; non-player hits additionally call a PFN_UnitTypeToName_ARRAY dispatch. Returns the count of units found. Counterpart to QSERVER_ExportUnitListByServerId for targeted rather than bulk export.
-int32_t __stdcall QSERVER_FindUnitsAndExportByServerId(uint16_t nServerId, int32_t nCount, D2QServerUnitRecordStrc * pUnitTypes, uint32_t * pClassIds, void * pOutBuffer) {
+// Searches the game on nServerId for nCount specific units identified by (pClassIds[i], pOutBuffer[i]) pairs and exports their type+mode into pUnitTypes (stride 0xd). Uses FindUnitFromTable for each entry; non-player hits additionally call a PFN_UnitTypeToName_ARRAY dispatch. Returns the count of units found. Counterpart to QServerExportUnitListByServerId for targeted rather than bulk export.
+int32_t __stdcall QServerFindUnitsAndExportByServerId(uint16_t nServerId, int32_t nCount, D2QServerUnitRecordStrc * pUnitTypes, uint32_t * pClassIds, void * pOutBuffer) {
     uint32_t nToken = 0;
     EnterCriticalSection(&gQServerGameListCs);
     uint32_t nSlotToken = gaQServerGameTokens[nServerId - 1];
@@ -2325,7 +2325,7 @@ int32_t __stdcall QSERVER_FindUnitsAndExportByServerId(uint16_t nServerId, int32
     }
 
     LeaveCriticalSection(&gQServerGameListCs);
-    ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
+    ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
     int32_t nFound = 0;
     if (!pGame) {
       return 0;
@@ -2353,7 +2353,7 @@ int32_t __stdcall QSERVER_FindUnitsAndExportByServerId(uint16_t nServerId, int32
 }
 
 // Aggregates unit statistics across all active games in the global token table. For each game, iterates all 128 unit buckets and counts: players (bucket-type 0, increments pBucketCountdown[3]) and objects/monsters at bucket offset 0x19 (increments pBucketCountdown[1]). Also increments pBucketCountdown[0] per game found. Used for server-capacity and monitoring queries.
-void __stdcall QSERVER_CountObjectsAndPlayersAllGames(int32_t * pBucketCountdown) {
+void __stdcall QServerCountObjectsAndPlayersAllGames(int32_t * pBucketCountdown) {
     D2UnitStrc* pUnit;
     D2UnitStrc** ppUnitBucketCursor;
     int nBucketCountdown;
@@ -2367,7 +2367,7 @@ void __stdcall QSERVER_CountObjectsAndPlayersAllGames(int32_t * pBucketCountdown
       ::SGAMEDATA* pGame;
       uint32_t nToken = *pTokenCursor;
       if (nToken && nToken != 0xffffffff) {
-        pGame = QSERVER_FindAndLockGame(nToken);
+        pGame = QServerFindAndLockGame(nToken);
         if (pGame) {
           ppUnitBucketCursor = pGame->pUnitList[0];
           nBucketCountdown = 0x80;
@@ -2396,8 +2396,8 @@ void __stdcall QSERVER_CountObjectsAndPlayersAllGames(int32_t * pBucketCountdown
     } while (true);
 }
 
-// Iterates every token slot in the game-server token table and, for each live game, sends a message to all connected clients. nMsgType==1 sends a structured 0x5A event packet (category 4, event 0xF, payload dwEventPayload) via BroadcastEventMessage. Any other type sends the raw pszMessage string via CHAT_BroadcastMessageToAllClients, truncating to 255 bytes if needed. Locks and unlocks each game around the send.
-void __stdcall QSERVER_BroadcastPlayerMessage(int32_t nMsgType, uint32_t dwEventPayload, char * pszMessage) {
+// Iterates every token slot in the game-server token table and, for each live game, sends a message to all connected clients. nMsgType==1 sends a structured 0x5A event packet (category 4, event 0xF, payload dwEventPayload) via BroadcastEventMessage. Any other type sends the raw pszMessage string via ChatBroadcastMessageToAllClients, truncating to 255 bytes if needed. Locks and unlocks each game around the send.
+void __stdcall QServerBroadcastPlayerMessage(int32_t nMsgType, uint32_t dwEventPayload, char * pszMessage) {
     ::SGAMEDATA* pGame;
     D2Packet0x5aEventStructure sEvent;
     uint32_t dwStackCookie;
@@ -2408,7 +2408,7 @@ void __stdcall QSERVER_BroadcastPlayerMessage(int32_t nMsgType, uint32_t dwEvent
       char szMessage[256];
       nToken = *pTokenCursor;
       if (nToken && nToken != 0xffffffff) {
-        pGame = QSERVER_FindAndLockGame(nToken);
+        pGame = QServerFindAndLockGame(nToken);
         if (!pGame) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1063);
           exit(-1);
@@ -2432,9 +2432,9 @@ void __stdcall QSERVER_BroadcastPlayerMessage(int32_t nMsgType, uint32_t dwEvent
               if ((uint32_t)nLen > 0xff) {
                 strncpy(szMessage, pszMessage, 0xff);
                 szMessage[0xff] = '\0';
-                PLAYER::PlayerMsg::CHAT_BroadcastMessageToAllClients(pGame, (uint32_t*)szMessage, 1);
+                PLAYER::PlayerMsg::ChatBroadcastMessageToAllClients(pGame, (uint32_t*)szMessage, 1);
               } else {
-                PLAYER::PlayerMsg::CHAT_BroadcastMessageToAllClients(pGame, (uint32_t*)pszMessage, 1);
+                PLAYER::PlayerMsg::ChatBroadcastMessageToAllClients(pGame, (uint32_t*)pszMessage, 1);
               }
             }
         }
@@ -2449,7 +2449,7 @@ void __stdcall QSERVER_BroadcastPlayerMessage(int32_t nMsgType, uint32_t dwEvent
     } while (true);
 }
 
-void __stdcall QSERVER_BroadcastChatByServerId(uint16_t nServerId, char * pMessageBuffer) {
+void __stdcall QServerBroadcastChatByServerId(uint16_t nServerId, char * pMessageBuffer) {
     uint32_t nToken = 0;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerGameListCs);
     uint32_t nSlotToken = gaQServerGameTokens[nServerId - 1];
@@ -2458,7 +2458,7 @@ void __stdcall QSERVER_BroadcastChatByServerId(uint16_t nServerId, char * pMessa
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerGameListCs);
-    ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
+    ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1564);
       exit(-1);
@@ -2470,14 +2470,14 @@ void __stdcall QSERVER_BroadcastChatByServerId(uint16_t nServerId, char * pMessa
         pGame->dwUpdateTick = (uint8_t)pMessageBuffer[8] & 0xf;
       }
 
-      PLAYER::PlayerMsg::CHAT_BroadcastMessageToAllClients(pGame, (uint32_t*)pMessageBuffer, 1);
+      PLAYER::PlayerMsg::ChatBroadcastMessageToAllClients(pGame, (uint32_t*)pMessageBuffer, 1);
       UnlockInline(pGame);
       return;
     }
 }
 
 // 1.14d mac: 001abf34
-::SGAMEDATA * __stdcall QSERVER_GetFirstActiveGame() {
+::SGAMEDATA * __stdcall QServerGetFirstActiveGame() {
     uint32_t nToken = 0;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerGameListCs);
     if (gaQServerGameTokens[0] && gaQServerGameTokens[0] != 0xffffffff) {
@@ -2485,21 +2485,21 @@ void __stdcall QSERVER_BroadcastChatByServerId(uint16_t nServerId, char * pMessa
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerGameListCs);
-    gpQServerLockedGame = QSERVER_FindAndLockGame(nToken);
+    gpQServerLockedGame = QServerFindAndLockGame(nToken);
     return gpQServerLockedGame;
 }
 
 #if !D2_MAC_CARBON
 // Not in the 1.14d Mac binary (no PlayerMessageThread, no caller of CreateThread for it).
 // lpStartAddress parameter of CreateThread
-DWORD __stdcall QSERVER_PlayerMessageThread(D2PlayerMessageThreadArgsStrc * lpThreadParam) {
-    QSERVER_BroadcastPlayerMessage(lpThreadParam->nGameToken, lpThreadParam->nClientId, lpThreadParam->szMessage);
+DWORD __stdcall QServerPlayerMessageThread(D2PlayerMessageThreadArgsStrc * lpThreadParam) {
+    QServerBroadcastPlayerMessage(lpThreadParam->nGameToken, lpThreadParam->nClientId, lpThreadParam->szMessage);
     return 1;
 }
 
-// GAME_CreatePlayerMessageThread - Spawns worker thread for processing player messages asynchronously.
+// CreatePlayerMessageThread - Spawns worker thread for processing player messages asynchronously.
 // @sourcefile .\GAME\Game.cpp
-void __fastcall GAME_CreatePlayerMessageThread(int32_t nGameToken, int32_t nClientId, char * szMessageBuffer) {
+void __fastcall CreatePlayerMessageThread(int32_t nGameToken, int32_t nClientId, char * szMessageBuffer) {
     DWORD dwThreadId;
     D2PlayerMessageThreadArgsStrc* lpParameter = D2_NEW_POOL_AT(nullptr, D2PlayerMessageThreadArgsStrc, ".\\GAME\\Game.cpp", 0x1621);
     if (!lpParameter) {
@@ -2510,12 +2510,12 @@ void __fastcall GAME_CreatePlayerMessageThread(int32_t nGameToken, int32_t nClie
     lpParameter->nClientId = nClientId;
     strncpy(lpParameter->szMessage, szMessageBuffer, 0xff);
     /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ lpParameter->szMessage[0xff] = '\0';
-    CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)QSERVER_PlayerMessageThread, lpParameter, 0, &dwThreadId);
+    CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)QServerPlayerMessageThread, lpParameter, 0, &dwThreadId);
 }
 #endif
 
 // Scans the global 1024-slot game-token table to find a game whose szGameName matches szGameName (case-insensitive). Locks each candidate game, compares names via STRING_CompareTwoStringNoCaseSensitive, unlocks and returns the matching token on success. Returns 0 if no match found. Used to resolve a game name to its token for join or query operations.
-uint32_t __fastcall QSERVER_FindGameTokenByName(char * szGameName) {
+uint32_t __fastcall QServerFindGameTokenByName(char * szGameName) {
     ::SGAMEDATA* pFoundGame;
     int32_t nCmpResult;
     uint32_t* pTokenCursor = gaQServerGameTokens;
@@ -2523,7 +2523,7 @@ uint32_t __fastcall QSERVER_FindGameTokenByName(char * szGameName) {
       uint32_t nToken;
       nToken = *pTokenCursor;
       if (nToken) {
-        pFoundGame = QSERVER_FindAndLockGame(nToken);
+        pFoundGame = QServerFindAndLockGame(nToken);
         if (pFoundGame) {
           nCmpResult = Storm::Source::SSTR::SStrCmpI(pFoundGame->szGameName, szGameName, 0x7fffffff);
           if (!nCmpResult) {
@@ -2541,9 +2541,9 @@ uint32_t __fastcall QSERVER_FindGameTokenByName(char * szGameName) {
     } while (true);
 }
 
-// Inline QSERVER_GetFirstActiveGame: returns that game's pInitSeed.nSeedLow and leaves its critical section, or 0 with no game; halts (line 4196) when the game has no critical section.
+// Inline QServerGetFirstActiveGame: returns that game's pInitSeed.nSeedLow and leaves its critical section, or 0 with no game; halts (line 4196) when the game has no critical section.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-uint32_t __stdcall QSERVER_GetFirstActiveGameSeed() {
+uint32_t __stdcall QServerGetFirstActiveGameSeed() {
     uint32_t nToken = 0;
     EnterCriticalSection(&gQServerGameListCs);
     if (gaQServerGameTokens[0] && gaQServerGameTokens[0] != 0xffffffff) {
@@ -2551,7 +2551,7 @@ uint32_t __stdcall QSERVER_GetFirstActiveGameSeed() {
     }
 
     LeaveCriticalSection(&gQServerGameListCs);
-    gpQServerLockedGame = QSERVER_FindAndLockGame(nToken);
+    gpQServerLockedGame = QServerFindAndLockGame(nToken);
     if (!gpQServerLockedGame) {
       return 0;
     }
@@ -2563,14 +2563,14 @@ uint32_t __stdcall QSERVER_GetFirstActiveGameSeed() {
 
 // Scans the global game-token table (DATA_LastGameToken array) and checks whether szGameName is already in use by an active game. Returns 1 if the name is available, 0 if a case-insensitive match exists (max 16 chars). Halts fatally if a game entry has no critical section.
 // 1.14d mac: 001abf7e
-BOOL __fastcall GAME_CheckIfGameNameExistsSafely(char * szGameName) {
+BOOL __fastcall CheckIfGameNameExistsSafely(char * szGameName) {
     int32_t nCmpResult;
     uint32_t* pTokenCursor = gaQServerGameTokens;
     do {
       ::SGAMEDATA* pFoundGame;
       uint32_t nToken = *pTokenCursor;
       if (nToken && nToken != 0xffffffff) {
-        pFoundGame = QSERVER_FindAndLockGame(nToken);
+        pFoundGame = QServerFindAndLockGame(nToken);
         if (pFoundGame) {
           nCmpResult = Storm::Source::SSTR::SStrCmpI(szGameName, pFoundGame->szGameName, 0x10);
           if (!nCmpResult) {
@@ -2588,12 +2588,12 @@ BOOL __fastcall GAME_CheckIfGameNameExistsSafely(char * szGameName) {
     } while (true);
 }
 
-// Assigns a unique name to pGame->szGameName. If szGameName is already taken, appends "~&lt;ptr&gt;" then iterates "~1".."~99" until a free name is found; halts fatally if all 99 suffixes are exhausted. Uses GAME_CheckIfGameNameExistsSafely for availability checks.
+// Assigns a unique name to pGame->szGameName. If szGameName is already taken, appends "~&lt;ptr&gt;" then iterates "~1".."~99" until a free name is found; halts fatally if all 99 suffixes are exhausted. Uses CheckIfGameNameExistsSafely for availability checks.
 // 1.14d mac: 001abfdf
 void __fastcall SetGameName(::SGAMEDATA * pGame, char * szGameName, uint32_t dwFlags) {
     char szDedupeName[16];
     char cScanChar;
-    BOOL bNameAvailable = GAME_CheckIfGameNameExistsSafely(szGameName);
+    BOOL bNameAvailable = CheckIfGameNameExistsSafely(szGameName);
     if (bNameAvailable) {
       Storm::Source::SSTR::SStrCopy(pGame->szGameName, szGameName, 0x7fffffff);
       return;
@@ -2607,7 +2607,7 @@ void __fastcall SetGameName(::SGAMEDATA * pGame, char * szGameName, uint32_t dwF
     memcpy(szDedupeName, szGameName, nBaseNameLen);
     sprintf(szDedupeName + nBaseNameLen, "~%d", (int)(intptr_t)szGameName, 0); // 1.14d formats the name pointer here (its low 32 bits), not a counter
     int nDedupeIdx = 1;
-    bNameAvailable = GAME_CheckIfGameNameExistsSafely(szDedupeName);
+    bNameAvailable = CheckIfGameNameExistsSafely(szDedupeName);
     if (!bNameAvailable) {
       do {
         if (nDedupeIdx >= 100) {
@@ -2617,7 +2617,7 @@ void __fastcall SetGameName(::SGAMEDATA * pGame, char * szGameName, uint32_t dwF
 
         sprintf(szDedupeName, "%s~%d", szGameName, nDedupeIdx);
         nDedupeIdx++;
-        bNameAvailable = GAME_CheckIfGameNameExistsSafely(szDedupeName);
+        bNameAvailable = CheckIfGameNameExistsSafely(szDedupeName);
       } while (!bNameAvailable);
 
       if (nDedupeIdx >= 100) {
@@ -2630,7 +2630,7 @@ void __fastcall SetGameName(::SGAMEDATA * pGame, char * szGameName, uint32_t dwF
 }
 
 // Server entry point called by the QServer when a client requests to join a game. Looks up the game token in DATA_LastGameServer under a critical section, locks the target game, creates the client record (CreateClient), and sends the game flags/state-1 packet. If BattleNet callbacks are registered, asynchronously requests the character data from the database (fpGetDatabaseCharacter) and returns; otherwise sends state-command 2 directly. On failure (game not found, client allocation failed) sends 0xB0 connection-terminated and kills the connection.
-void __fastcall NET_D2GS_SERVER_SrvJoinGame(int32_t nClientId, uint16_t nGameToken, uint8_t byCharClass, char * szPlayerName, uint32_t dwCharFlags, char * pAccountName, uint32_t dwRealmData, uint8_t byLanguage, uint32_t dwCharData1, uint32_t dwCharData2, uint32_t dwCharData3, uint32_t dwCharData4, uint32_t dwCharData5) {
+void __fastcall SrvJoinGame(int32_t nClientId, uint16_t nGameToken, uint8_t byCharClass, char * szPlayerName, uint32_t dwCharFlags, char * pAccountName, uint32_t dwRealmData, uint8_t byLanguage, uint32_t dwCharData1, uint32_t dwCharData2, uint32_t dwCharData3, uint32_t dwCharData4, uint32_t dwCharData5) {
     BOOL bBadCodePtr;
     if (!gpQServerGameState) {
       return;
@@ -2649,9 +2649,9 @@ void __fastcall NET_D2GS_SERVER_SrvJoinGame(int32_t nClientId, uint16_t nGameTok
       return;
     }
 
-    ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
+    ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
     if (!pGame) {
-      SRVLog(6, "[JOIN]  SrvJoinGame: ERROR cannot loc game - Game(%d), ClientID(%d), Player(%s)", nGameTokenLocal, nClientId, szPlayerName);
+      SrvLog(6, "[JOIN]  SrvJoinGame: ERROR cannot loc game - Game(%d), ClientID(%d), Player(%s)", nGameTokenLocal, nClientId, szPlayerName);
       return;
     }
 
@@ -2669,17 +2669,17 @@ void __fastcall NET_D2GS_SERVER_SrvJoinGame(int32_t nClientId, uint16_t nGameTok
       }
 
       Server::Unlock(pGame);
-      ServerCmd::NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated(nClientId);
+      ServerCmd::SendConnectionTerminated(nClientId);
       D2Net::Game::Server::QServerKillConnection(nClientId);
-      SRVLog(6, "[JOIN]  SrvJoinGame: ERROR adding Client to game - Game(%d), ClientID(%d), Player(%s)", nGameTokenLocal, nClientId, szPlayerName);
+      SrvLog(6, "[JOIN]  SrvJoinGame: ERROR adding Client to game - Game(%d), ClientID(%d), Player(%s)", nGameTokenLocal, nClientId, szPlayerName);
       return;
     }
 
-    CLIENT_SendGameFlagsAndSetState1(pGame, pClient);
+    sSendGameFlagsAndSetState1(pGame, pClient);
     pClient->nAct = (uint8_t)StartingAct;
     Server::Unlock(pGame);
     if (BattleNetServerService && BattleNetServerService->fpGetDatabaseCharacter) {
-      SRVLog(6, "[JOIN 2] %d clientid, %d game, Requesting char from db", nClientId, nGameTokenLocal);
+      SrvLog(6, "[JOIN 2] %d clientid, %d game, Requesting char from db", nClientId, nGameTokenLocal);
       /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)BattleNetServerService->fpGetDatabaseCharacter);
       if (bBadCodePtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7e7);
@@ -2687,17 +2687,17 @@ void __fastcall NET_D2GS_SERVER_SrvJoinGame(int32_t nClientId, uint16_t nGameTok
       }
 
       BattleNetServerService->fpGetDatabaseCharacter((D2ClientStrc*)&pClient->pRealm, szPlayerName, nClientId, pAccountName);
-      Clients::ClientSetDwSaveTo1(pClient);
+      Clients::ClientSetSaveTo1(pClient);
       return;
     }
 
-    SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 2);
+    SCmd::SendStateCommand(pClient, 2);
 }
 
 // Iterates the 1024-slot game-token array; skips both sentinels 0 and 0xffffffff; resolves each
 // surviving token through the find-and-lock helper; runs the per-game server loop on each; and returns
 // non-zero only if at least one game was ticked, behind a frame gate that advances by the 25 FPS frame
-// period read from Frames_TimeBetweenFrames. QSERVER_DispatchAndCleanup is the only other array
+// period read from Frames_TimeBetweenFrames. QServerDispatchAndCleanup is the only other array
 // walker and takes an explicit cursor rather than scanning all slots. It samples timeGetTime itself,
 // takes bLimitFrameSkip, and returns a QueryPerformanceCounter delta.
 // @wasnamed QSERVER_TickAllGames
@@ -2733,7 +2733,7 @@ int32_t __stdcall SrvProcessAllGames(int32_t bLimitFrameSkip) {
     for (int i = 0; i < 1024; ++i) {
       uint32_t nToken = gaQServerGameTokens[i];
       if (nToken && nToken != 0xffffffff) {
-        ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
+        ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
         if (pGame) {
           bTickedAnyGame = TRUE;
           if (!gbQServerFixedStatsTick) {
@@ -2770,9 +2770,9 @@ int32_t __stdcall SrvProcessAllGames(int32_t bLimitFrameSkip) {
 
 // Server main-loop dispatcher: iterates the global game-token table, locks each active game, flushes all client packets via FlushClientPackets, and destroys games that have been empty for &gt;300 seconds or whose frame counter falls in the 0x5dc–0x1d4c cleanup window. Throttled to run at most every 40 ms unless pTokenCursor or bForceDispatch overrides. Returns elapsed QPC ticks if any game was dispatched, else 0.
 // 1.14d mac: 001ae82b
-int32_t __stdcall QSERVER_DispatchAndCleanup(uint32_t * pTokenCursor, int32_t bForceDispatch) {
+int32_t __stdcall QServerDispatchAndCleanup(uint32_t * pTokenCursor, int32_t bForceDispatch) {
     // Static local variables (originally global data)
-    static int gdwQServerLastDispatchTick; D2_STATIC_GUARD_BSS(gdwQServerLastDispatchTick, "D2Game::GAME::Server::QSERVER_DispatchAndCleanup::gdwQServerLastDispatchTick");
+    static int gdwQServerLastDispatchTick; D2_STATIC_GUARD_BSS(gdwQServerLastDispatchTick, "D2Game::GAME::Server::QServerDispatchAndCleanup::gdwQServerLastDispatchTick");
 
     LARGE_INTEGER qpcStart;
     LARGE_INTEGER qpcEnd;
@@ -2790,13 +2790,13 @@ int32_t __stdcall QSERVER_DispatchAndCleanup(uint32_t * pTokenCursor, int32_t bF
     do {
       uint32_t nToken = *pTokenCursor;
       if (nToken && nToken != 0xffffffff) {
-        ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
+        ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
         if (pGame) {
           bAnyGameDispatched = TRUE;
           D2ClientStrc* pClient = pGame->pClient;
           while (pClient) {
             D2ClientStrc* pClientNext = pClient->pNext;
-            FlushClientPackets(pGame, 1, pClient);
+            sFlushClientPackets(pGame, 1, pClient);
             pClient = pClientNext;
           }
 
@@ -2806,7 +2806,7 @@ int32_t __stdcall QSERVER_DispatchAndCleanup(uint32_t * pTokenCursor, int32_t bF
             }
             if (dwTickCount - pGame->dwLastUpdateTick > 300000 || pGame->dwGameFrame > 0x5dc && pGame->dwGameFrame < 0x1d4c) {
               Server::Unlock(pGame);
-              QSERVER_DestroyGameByToken(nToken);
+              QServerDestroyGameByToken(nToken);
               goto next_game;
             }
           } else {
@@ -2832,9 +2832,9 @@ int32_t __stdcall QSERVER_DispatchAndCleanup(uint32_t * pTokenCursor, int32_t bF
 }
 
 // 1.14d mac: 001ac3a0
-D2_INLINE ::SGAMEDATA * __fastcall NET_SERVER_FindGameByClientId(int32_t nClientId) {
+D2_INLINE ::SGAMEDATA * __fastcall FindGameByClientId(int32_t nClientId) {
     uint32_t nToken = D2Net::Game::Server::QServerGetClientGameToken(nClientId);
-    ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
+    ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
     if (!pGame) {
       return nullptr;
     }
@@ -2849,8 +2849,8 @@ D2_INLINE ::SGAMEDATA * __fastcall NET_SERVER_FindGameByClientId(int32_t nClient
 }
 
 // 1.14d mac: 001abc64
-void __stdcall QSERVER_ClientDisconnectCallback(int32_t nClientId, char * szFile, int32_t nLine) {
-    ::SGAMEDATA* pGame = NET_SERVER_FindGameByClientId(nClientId);
+void __stdcall QServerClientDisconnectCallback(int32_t nClientId, char * szFile, int32_t nLine) {
+    ::SGAMEDATA* pGame = FindGameByClientId(nClientId);
     if (pGame) {
       if (Clients::IsClientInGame(pGame, nClientId)) {
         Clients::CleanUpClient(pGame, nClientId, 1);
@@ -2861,50 +2861,50 @@ void __stdcall QSERVER_ClientDisconnectCallback(int32_t nClientId, char * szFile
     D2Net::Game::Server::AddClientToHackList(nClientId, szFile, nLine);
 }
 
-// Server join handler: finds game by token, verifies client membership, calls CLIENT_LoadCharacterAndSendGameData (state 1), CLIENT_LoadActAndSetState2 (state 2), CLIENT_PlacePlayerInRoom (state 3). On validation failure sends 0xB4 ConnectionRefused and adds to hack list. Final log "[JOIN 5] Added to game".
+// Server join handler: finds game by token, verifies client membership, calls LoadCharacterAndSendGameData (state 1), LoadActAndSetState2 (state 2), PlacePlayerInRoom (state 3). On validation failure sends 0xB4 ConnectionRefused and adds to hack list. Final log "[JOIN 5] Added to game".
 // @sourcefile .\GAME\Game.cpp
 // 1.14d mac: 001ac90e
-void __fastcall NET_D2GS_SERVER_SrvJoinAct(int32_t nClientId) {
+void __fastcall SrvJoinAct(int32_t nClientId) {
     D2ClientStrc* pClient;
     int32_t pDrlgActNull;
     uint32_t nToken = D2Net::Game::Server::QServerGetClientGameToken(nClientId);
-    ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
+    ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
     if (pGame) {
       BOOL bIsInGame;
       bIsInGame = Clients::IsClientInGame(pGame, nClientId);
       if (!bIsInGame) {
         Server::Unlock(pGame);
       } else {
-        pClient = Clients::SERVER_GetClientFromGmeByClientId(pGame, nClientId);
-        pDrlgActNull = Clients::CLIENT_LoadCharacterAndSendGameData(pClient, pGame, 1, nullptr, 0, 0);
+        pClient = Clients::GetClientFromGmeByClientId(pGame, nClientId);
+        pDrlgActNull = Clients::LoadCharacterAndSendGameData(pClient, pGame, 1, nullptr, 0, 0);
         if (pDrlgActNull) {
-          ServerCmd::NET_D2GS_SERVER_Send_0xB4_ConnectionRefused(nClientId, pDrlgActNull);
+          ServerCmd::SendConnectionRefused(nClientId, pDrlgActNull);
           Clients::CleanUpClient(pGame, nClientId, 1);
           D2Net::Game::Server::AddClientToHackList(nClientId, ".\\GAME\\Game.cpp", 0x672);
           Server::Unlock(pGame);
           return;
         }
 
-        CLIENT_LoadActAndSetState2(pGame, pClient);
-        Clients::CLIENT_PlacePlayerInRoom(pClient, Clients::CLIENTS_GetControlUnit(pClient, 1), pGame, 0, 0, 0);
-        Clients::CLIENT_SetConnectionState(pClient, 3);
+        LoadActAndSetState2(pGame, pClient);
+        Clients::PlacePlayerInRoom(pClient, Clients::ClientGetControlUnit(pClient, 1), pGame, 0, 0, 0);
+        Clients::SetConnectionState(pClient, 3);
         Server::Unlock(pGame);
-        SRVLog(6, "[JOIN 5] %d clientid, SrvJoinAct: Added to game.", nClientId);
+        SrvLog(6, "[JOIN 5] %d clientid, SrvJoinAct: Added to game.", nClientId);
         return;
       }
     }
 
-    SRVLog(6, "[JOIN]  SrvJoinAct: No game found for client(%d)", nClientId);
+    SrvLog(6, "[JOIN]  SrvJoinAct: No game found for client(%d)", nClientId);
 }
 
 // 1.14d mac: 001ad435
-void __fastcall QServer_AlternativeDisconnect(uint32_t nClientId, uint32_t nDisconnectReason) {
+void __fastcall QServerAlternativeDisconnect(uint32_t nClientId, uint32_t nDisconnectReason) {
     if (!nClientId) {
       return;
     }
 
     uint32_t nToken = D2Net::Game::Server::QServerGetClientGameToken(nClientId);
-    ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
+    ::SGAMEDATA* pGame = QServerFindAndLockGame(nToken);
     if (!pGame) {
       return;
     }
@@ -2916,24 +2916,24 @@ void __fastcall QServer_AlternativeDisconnect(uint32_t nClientId, uint32_t nDisc
     }
 
     D2ClientStrc* pClient;
-    pClient = Clients::SERVER_GetClientFromGmeByClientId(pGame, nClientId);
-    SERVER_DisconnectClient(pGame, pClient, (uint8_t)nDisconnectReason);
+    pClient = Clients::GetClientFromGmeByClientId(pGame, nClientId);
+    DisconnectClient(pGame, pClient, (uint8_t)nDisconnectReason);
     Server::Unlock(pGame);
     return;
 }
 
-BOOL __stdcall QSERVER_DisconnectClientByName(char * szClientName, uint32_t nReason) {
+BOOL __stdcall QServerDisconnectClientByName(char * szClientName, uint32_t nReason) {
     uint32_t nClientId = Clients::GetClientId(szClientName);
     if (!nClientId) {
       return 0;
     }
 
-    QServer_AlternativeDisconnect(nClientId, nReason);
+    QServerAlternativeDisconnect(nClientId, nReason);
     return 1;
 }
 
 // Handles client disconnect from game. Looks up client's game token, locks game, verifies client is in game, builds 0x5A event packet containing player name (32-byte buffer), broadcasts packet to all clients, calls CleanUpClient to remove player unit and free resources, then unlocks game.
-void __stdcall QSERVER_DisconnectClientFromGame(uint32_t nClientId) {
+void __stdcall QServerDisconnectClientFromGame(uint32_t nClientId) {
     uint32_t nToken;
     ::SGAMEDATA* pGame;
     D2ClientStrc* pClient;
@@ -2941,13 +2941,13 @@ void __stdcall QSERVER_DisconnectClientFromGame(uint32_t nClientId) {
     int32_t nCopyLen;
     if (nClientId) {
       nToken = D2Net::Game::Server::QServerGetClientGameToken(nClientId);
-      pGame = QSERVER_FindAndLockGame(nToken);
+      pGame = QServerFindAndLockGame(nToken);
       if (pGame) {
         if (!Clients::IsClientInGame(pGame, nClientId)) {
           Server::Unlock(pGame);
           return;
         }
-        pClient = Clients::SERVER_GetClientFromGmeByClientId(pGame, nClientId);
+        pClient = Clients::GetClientFromGmeByClientId(pGame, nClientId);
         memset(&byPacketType, 0, sizeof(byPacketType));
         nCopyLen = 0x10;
         byPacketType.nPacketId = 'Z';
@@ -2966,25 +2966,25 @@ void __stdcall QSERVER_DisconnectClientFromGame(uint32_t nClientId) {
 
 // Graceful player disconnect: saves all players (unless BNet with incomplete save), sends state 5 (leaving), sends pending save data (0xB3 for LAN/Open), sends state 6 (terminated), sends 0xB0 ConnectionTerminated, broadcasts 0x5A PlayerLeave event. If all clients gone, loops until empty. Sleeps 100ms for LAN/Open before closing socket.
 // 1.14d mac: 001ad52f
-void __fastcall NET_D2GS_SERVER_LeaveServer(uint32_t nClientId, int32_t bBroadcastLeave) {
+void __fastcall LeaveServer2(uint32_t nClientId, int32_t bBroadcastLeave) {
     D2ClientStrc* pClient;
     D2Packet0x5aEventStructure sEvent;
     int32_t nAddress;
-    ::SGAMEDATA* pGame = NET_SERVER_FindGameByClientId(nClientId);
+    ::SGAMEDATA* pGame = FindGameByClientId(nClientId);
     if (pGame) {
-      pClient = Clients::SERVER_GetClientFromGmeByClientId(pGame, nClientId);
-      uint32_t bSaveComplete = Clients::CLIENT_GetSaveCompleteFlag(pClient);
+      pClient = Clients::GetClientFromGmeByClientId(pGame, nClientId);
+      uint32_t bSaveComplete = Clients::GetSaveCompleteFlag(pClient);
       if (bSaveComplete || pGame->nGameType != SGAMETYPE_BNET_HOST) {
         SaveAllPlayers(pGame);
       }
       if (pClient) {
         while (true) {
-          SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 5);
+          SCmd::SendStateCommand(pClient, 5);
           GAME_SendPendingSaveFile(pGame, pClient);
 
-          SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 6);
-          ServerCmd::NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated(nClientId);
-          FlushClientPackets(pGame, 0, pClient);
+          SCmd::SendStateCommand(pClient, 6);
+          ServerCmd::SendConnectionTerminated(nClientId);
+          sFlushClientPackets(pGame, 0, pClient);
           memset(&sEvent, 0, sizeof(sEvent));
           sEvent.nPacketId = 'Z';
           sEvent.nMessageType = '\x03';
@@ -3024,22 +3024,22 @@ void __fastcall NET_D2GS_SERVER_LeaveServer(uint32_t nClientId, int32_t bBroadca
 void __fastcall LeaveServer(::SGAMEDATA * pQServer, D2ClientStrc * nClientToken) {
     D2ClientStrc* pSaveCompleteClient = 0;
     D2ClientStrc* pActiveClient;
-    ForEachClient(pQServer, (fpForEachClientFn)CLIENT_GetSaveCompleteClient, &pSaveCompleteClient);
+    ForEachClient(pQServer, (fpForEachClientFn)GetSaveCompleteClient, &pSaveCompleteClient);
     if (pSaveCompleteClient) {
-      NET_D2GS_SERVER_LeaveServer(Clients::GetClientNo(pSaveCompleteClient), 0);
+      LeaveServer2(Clients::GetClientNo(pSaveCompleteClient), 0);
     } else if (!nClientToken) {
       pActiveClient = nClientToken;
-      ForEachClient(pQServer, (fpForEachClientFn)CLIENT_GetFirstActiveClient, &pActiveClient);
+      ForEachClient(pQServer, (fpForEachClientFn)GetFirstActiveClient, &pActiveClient);
       if (pActiveClient) {
-        NET_D2GS_SERVER_LeaveServer(Clients::GetClientNo(pActiveClient), 0);
+        LeaveServer2(Clients::GetClientNo(pActiveClient), 0);
       }
     } else {
-      NET_D2GS_SERVER_LeaveServer(Clients::GetClientNo(nClientToken), 0);
+      LeaveServer2(Clients::GetClientNo(nClientToken), 0);
     }
 }
 
 // 1.14d mac: 001abbf2
-int __stdcall QSERVER_InitializeServerState() {
+int __stdcall QServerInitServerState() {
     int nCount;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "PlayerPos", 0, &gbQServerSendPlayerPos);
     uint32_t* ppSVar1 = gaQServerGameTokens;
@@ -3049,51 +3049,51 @@ int __stdcall QSERVER_InitializeServerState() {
 
     InitializeCriticalSection(&gQServerGameListCs);
     Clients::QServerClearAll();
-    D2Net::Game::Server::SetQServerCallbackFunc((void*)QSERVER_ClientDisconnectCallback);
-    UNIT::sunitproxy::SUNITPROXY_InitAllNpcItemTables();
+    D2Net::Game::Server::SetQServerCallbackFunc((void*)QServerClientDisconnectCallback);
+    UNIT::sunitproxy::InitAllNpcItemTables();
     return 1;
 }
 
 // Callback invoked when the character-server (CS) delivers save data for a joining client (JOIN step 3). Accumulates chunked save data; on completion with nCsResult==0 stores file-time fields into pClient and sends state-command 2 to advance the join sequence. On CS error or stale dwPlayerData, triggers disconnect.
 // @sourcefile .\GAME\Game.cpp
-uint32_t __stdcall CLIENT_OnDatabaseCharacterReceived(uint32_t nClientId, void * pSaveData, uint16_t nChunkSize, uint16_t nTotalSize, int32_t nCsResult, uint32_t dwCharFlags, int * pFileTimeData, uint32_t dwPlayerData) {
+uint32_t __stdcall OnDatabaseCharacterReceived(uint32_t nClientId, void * pSaveData, uint16_t nChunkSize, uint16_t nTotalSize, int32_t nCsResult, uint32_t dwCharFlags, int * pFileTimeData, uint32_t dwPlayerData) {
     ::SGAMEDATA* pGame;
     D2ClientStrc* pClient;
-    SRVLog(6, "[JOIN 3] %d clientid, %d csresult - Recv\'ed char from CS", nClientId, nCsResult);
+    SrvLog(6, "[JOIN 3] %d clientid, %d csresult - Recv\'ed char from CS", nClientId, nCsResult);
     if (nTotalSize) {
       int bAccumulated;
-      bAccumulated = Clients::CLIENT_AccumulateSaveData(nClientId, pSaveData, (uint32_t)nChunkSize, (uint32_t)nTotalSize, (uint32_t)!nCsResult, 1, dwCharFlags);
+      bAccumulated = Clients::AccumulateSaveData(nClientId, pSaveData, (uint32_t)nChunkSize, (uint32_t)nTotalSize, (uint32_t)!nCsResult, 1, dwCharFlags);
       if (!bAccumulated) {
-        SRVLog(6, "[JOIN]  SrvRecvDatabaseCharacter: Didn\'t recv full char from db - CSResult(%d), ClientID(%d)", nCsResult, nClientId);
+        SrvLog(6, "[JOIN]  SrvRecvDatabaseCharacter: Didn\'t recv full char from db - CSResult(%d), ClientID(%d)", nCsResult, nClientId);
         return 1;
       }
     }
     if (nCsResult) {
-      SRVLog(6, "[JOIN]  SrvRecvDatabaseCharacter: Did not recv CSDATA_SUCCESS - CSResult(%d), ClientID(%d)", nCsResult, nClientId);
-      QSERVER_ClientDisconnectCallback(nClientId, ".\\GAME\\Game.cpp", 0x407);
+      SrvLog(6, "[JOIN]  SrvRecvDatabaseCharacter: Did not recv CSDATA_SUCCESS - CSResult(%d), ClientID(%d)", nCsResult, nClientId);
+      QServerClientDisconnectCallback(nClientId, ".\\GAME\\Game.cpp", 0x407);
     } else {
       if (!nTotalSize) {
-        QSERVER_ClientDisconnectCallback(nClientId, ".\\GAME\\Game.cpp", 0x414);
+        QServerClientDisconnectCallback(nClientId, ".\\GAME\\Game.cpp", 0x414);
         return 0;
       }
 
-      pGame = NET_SERVER_FindGameByClientId(nClientId);
+      pGame = FindGameByClientId(nClientId);
       if (pGame) {
-        pClient = Clients::SERVER_GetClientFromGmeByClientId(pGame, nClientId);
+        pClient = Clients::GetClientFromGmeByClientId(pGame, nClientId);
         if (!pClient) {
           Server::Unlock(pGame);
           return 0;
         }
         if (pClient->dwPlayerData != dwPlayerData) {
           Server::Unlock(pGame);
-          QSERVER_ClientDisconnectCallback(nClientId, ".\\GAME\\Game.cpp", 0x479);
+          QServerClientDisconnectCallback(nClientId, ".\\GAME\\Game.cpp", 0x479);
           return 0;
         }
 
         pClient->ftFileTime.dwLowDateTime = *pFileTimeData;
         pClient->ftFileTime.dwHighDateTime = pFileTimeData[1];
         Server::Unlock(pGame);
-        SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 2);
+        SCmd::SendStateCommand(pClient, 2);
         return (uint32_t)nTotalSize;
       }
     }
@@ -3101,14 +3101,14 @@ uint32_t __stdcall CLIENT_OnDatabaseCharacterReceived(uint32_t nClientId, void *
     return 0;
 }
 
-// GAME_CreateBattleNetGame - Creates BNet multiplayer game. Same subsystem init as SP but with 0x8000 pool size. Registers token on QSERVER, sets game metadata (name/pass/desc/difficulty/expansion/itemformat/seed).
+// CreateBattleNetGame - Creates BNet multiplayer game. Same subsystem init as SP but with 0x8000 pool size. Registers token on QSERVER, sets game metadata (name/pass/desc/difficulty/expansion/itemformat/seed).
 // @sourcefile .\GAME\Game.cpp
-uint32_t __stdcall GAME_CreateBattleNetGame(char * szGameName, char * szGamePassword, char * szGameDescription, eD2ArenaFlags flags, uint8_t bTemplate, uint8_t bReserved, uint8_t bLadder, uint16_t * pServerTokenOut) {
+uint32_t __stdcall CreateBattleNetGame(char * szGameName, char * szGamePassword, char * szGameDescription, eD2ArenaFlags flags, uint8_t bTemplate, uint8_t bReserved, uint8_t bLadder, uint16_t * pServerTokenOut) {
     if (!gpQServerGameState) {
       return 0;
     }
 
-    uint32_t nQServerToken = QSERVER_GenerateToken();
+    uint32_t nQServerToken = QServerGenerateToken();
     if (!(uint16_t)nQServerToken) {
       return 0;
     }
@@ -3166,16 +3166,16 @@ uint32_t __stdcall GAME_CreateBattleNetGame(char * szGameName, char * szGamePass
     pGame->bUberDiablo = 0;
     pGame->nDifficulty = (uint8_t)(flags >> 0xc) & 7;
     Server::RollSeed(pGame);
-    Event::EVENT_AllocTimerQueue(pGame);
+    Event::AllocTimerQueue(pGame);
     Arena::AllocArenaControl(pGame, 0, flags, '\0');
     Clients::SetGameDataHook(pGame);
     UNIT::Party::AllocPartyControl(pGame);
     Monster::MonsterRegion::AllocMonsterRegionForGame(pGame);
     uint32_t nSeedHigh = Objects::ObjectsRgn::AllocObjectControl(pGame);
     pGame->pInitSeed.nSeedHigh = nSeedHigh;
-    UNIT::sunitproxy::SUNITPROXY_AllocNpcControl(pGame);
+    UNIT::sunitproxy::AllocNpcControl(pGame);
     Quests::QUESTS::AllocQuestControl(pGame);
-    QSERVER_PutNewGameOnTokenList(nHashToken, (uint16_t)nQServerToken);
+    QServerPutNewGameOnTokenList(nHashToken, (uint16_t)nQServerToken);
     uint32_t nHighResTime = Fog::Src::LogManager::LogMgrGetHighResolutionTime();
     pGame->dwLastActivityTime = nHighResTime;
     if (nHighResTime <= 1) {
@@ -3183,7 +3183,7 @@ uint32_t __stdcall GAME_CreateBattleNetGame(char * szGameName, char * szGamePass
     }
 
     D2TaskNodeStrc* pGameTaskData = D2_NEW_AT(D2TaskNodeStrc, ".\\GAME\\Game.cpp", 0x39a);
-    Task::TASK_EnqueueGameTask(pGameTaskData, 0, nHashToken);
+    Task::EnqueueGameTask(pGameTaskData, 0, nHashToken);
     DWORD dwStatsTick = GetTickCount();
     pGame->dwStatsTick = dwStatsTick;
     *pServerTokenOut = pGame->nServerToken;
@@ -3193,7 +3193,7 @@ uint32_t __stdcall GAME_CreateBattleNetGame(char * szGameName, char * szGamePass
 // Already-documented — existing description accurately covers SP/LAN game creation: allocates SGAMEDATA in hash map with generated token, initializes critical section and five unit-type lists, rolls seed, allocates Event/Arena/Party/MonsterRegion/ObjectControl/NpcControl/QuestControl subsystems, creates local D2ClientStrc, sends 0x01 GameFlags and state packets, and enqueues the game-loop task.
 // @sourcefile .\GAME\Game.cpp
 // 1.14d mac: 001ac3f3
-void __fastcall GAME_CreateSingleplayerGame(int32_t nClientId, char * szGameName, eD2HostGameType neD2HostGameType, eD2PlayerClassID ePlayerClass, char * szCharName, int32_t nArena, eD2ArenaFlags eArenaFlags, uint8_t nTemplate, uint8_t Unknown6, uint8_t Unknown7, uint8_t nDifficulty, uint8_t nLanguageCode, uint32_t arg11, uint32_t arg12) {
+void __fastcall CreateSingleplayerGame(int32_t nClientId, char * szGameName, eD2HostGameType neD2HostGameType, eD2PlayerClassID ePlayerClass, char * szCharName, int32_t nArena, eD2ArenaFlags eArenaFlags, uint8_t nTemplate, uint8_t Unknown6, uint8_t Unknown7, uint8_t nDifficulty, uint8_t nLanguageCode, uint32_t arg11, uint32_t arg12) {
     if (!gpQServerGameState) {
       return;
     }
@@ -3217,7 +3217,7 @@ void __fastcall GAME_CreateSingleplayerGame(int32_t nClientId, char * szGameName
     memset(pGame->pUnitList[4], 0, sizeof(pGame->pUnitList[4]));
     memset(pGame->fUniqueSpawn, 0, sizeof(pGame->fUniqueSpawn));
     pGame->bGameIsSetup = 1;
-    pGame->nServerToken = QSERVER_GenerateToken();
+    pGame->nServerToken = QServerGenerateToken();
     SetGameName(pGame, szGameName, nClientId);
     pGame->nGameType = neD2HostGameType;
     pGame->anUnitGuidCounters[0] = 0;
@@ -3237,38 +3237,38 @@ void __fastcall GAME_CreateSingleplayerGame(int32_t nClientId, char * szGameName
     pGame->wItemFormat = pGame->bExpansion ? 0x65 : 0x2;
     pGame->eGameType = (eArenaFlags & ARENAFLAG_Ladder) != 0;
     Server::RollSeed(pGame);
-    Event::EVENT_AllocTimerQueue(pGame);
+    Event::AllocTimerQueue(pGame);
     Arena::AllocArenaControl(pGame, nArena, eArenaFlags, nTemplate);
     Clients::SetGameDataHook(pGame);
     D2ClientStrc* pClient = Clients::CreateClient(pGame, nClientId, ePlayerClass, szCharName, "", 0, nLanguageCode, arg11, arg12);
     D2Net::Game::Server::AssignClientToToken(nClientId, dwGameToken);
     if (pGame->nGameType == SGAMETYPE_OBNET_HOST) {
-      Clients::GAMECLIENT_SetFlags0x20(pClient);
+      Clients::SetFlags0x20(pClient);
     }
 
     UNIT::Party::AllocPartyControl(pGame);
     Monster::MonsterRegion::AllocMonsterRegionForGame(pGame);
     pGame->pInitSeed.nSeedHigh = Objects::ObjectsRgn::AllocObjectControl(pGame);
-    UNIT::sunitproxy::SUNITPROXY_AllocNpcControl(pGame);
+    UNIT::sunitproxy::AllocNpcControl(pGame);
     Quests::QUESTS::AllocQuestControl(pGame);
-    QSERVER_PutNewGameOnTokenList(dwGameToken, pGame->nServerToken);
-    SCmd::NET_D2GS_SERVER_Send_0x01_NEWGAME(pClient, 1, pGame);
-    SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 0);
-    Clients::CLIENT_SetConnectionState(pClient, 1);
-    Clients::CLIENT_SetAct(pClient, StartingAct);
+    QServerPutNewGameOnTokenList(dwGameToken, pGame->nServerToken);
+    SCmd::SendNewGame(pClient, 1, pGame);
+    SCmd::SendStateCommand(pClient, 0);
+    Clients::SetConnectionState(pClient, 1);
+    Clients::SetAct(pClient, StartingAct);
     pGame->dwLastActivityTime = Fog::Src::LogManager::LogMgrGetHighResolutionTime();
     if (pGame->dwLastActivityTime <= 1) {
       pGame->dwLastActivityTime = 2;
     }
 
     D2TaskNodeStrc* pTask = D2_NEW_AT(D2TaskNodeStrc, ".\\GAME\\Game.cpp", 0x55b);
-    Task::TASK_EnqueueGameTask(pTask, 0, dwGameToken);
+    Task::EnqueueGameTask(pTask, 0, dwGameToken);
     if (BattleNetServerService && BattleNetServerService->fpGetDatabaseCharacter) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x562);
       exit(-1);
     }
 
-    SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 2);
+    SCmd::SendStateCommand(pClient, 2);
 }
 
 void __fastcall SetStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nValue) {
@@ -3308,47 +3308,47 @@ void __fastcall SetStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nValu
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, eUnitStat, nValue, 0);
 }
 
-void __stdcall _TableNullSub12_Unref_00532580() {
+void __stdcall Unknown18() {
 
 }
 
-void __stdcall _TableNullSub12_Unref_005385e0() {
+void __stdcall Unknown19() {
 
 }
 
-void * __fastcall QSERVER_GetTaskQueuePointer_Unref_00539090(uint8_t * pObject) {
+void * __fastcall QServerGetTaskQueuePointer6(uint8_t * pObject) {
     return *(void**)(pObject + 4);
 }
 
-void __stdcall _TableNullSub16_Unref_0053bbc0(uint32_t dwArg1, uint32_t dwArg2) {
+void __stdcall Unknown20(uint32_t dwArg1, uint32_t dwArg2) {
 
 }
 
-void __stdcall _TableNullSub16_Unref_0053bbd0(uint32_t dwArg1, uint32_t dwArg2) {
+void __stdcall Unknown21(uint32_t dwArg1, uint32_t dwArg2) {
 
 }
 
-void __stdcall _TableNullSub16_Unref_0053bbe0(uint32_t dwArg1, uint32_t dwArg2) {
+void __stdcall Unknown22(uint32_t dwArg1, uint32_t dwArg2) {
 
 }
 
-void __stdcall _TableNullSub16_Unref_0053bbf0(uint32_t dwArg1, uint32_t dwArg2) {
+void __stdcall Unknown23(uint32_t dwArg1, uint32_t dwArg2) {
 
 }
 
-void __stdcall _TableNullSub16_Unref_0053bc00(uint32_t dwArg1, uint32_t dwArg2) {
+void __stdcall Unknown24(uint32_t dwArg1, uint32_t dwArg2) {
 
 }
 
-void __fastcall GAME_SetObjectInitTableSetup(char nDifficulty) {
+void __fastcall SetObjectInitTableSetup(char nDifficulty) {
     gbObjectInitTableSetup = nDifficulty;
 }
 
-BOOL __fastcall QSERVER_HasActiveTaskQueue_Unref_00601dc0(uint8_t * pObject) {
+BOOL __fastcall QServerHasActiveTaskQueue2(uint8_t * pObject) {
     return (uint32_t)(*(int*)(pObject + 4) != 0);
 }
 
-void * __fastcall QSERVER_GetTaskQueuePointer_Unref_00601dd0(uint8_t * pObject) {
+void * __fastcall QServerGetTaskQueuePointer7(uint8_t * pObject) {
     return *(void**)(pObject + 4);
 }
 
@@ -3356,35 +3356,35 @@ void * __fastcall Unreferenced_0060e0b0(uint8_t * pObject) {
     return *(void**)(pObject + 0x14);
 }
 
-BOOL __fastcall QSERVER_HasActiveTaskQueue_Unref_0060e0c0(uint8_t * pObject) {
+BOOL __fastcall QServerHasActiveTaskQueue3(uint8_t * pObject) {
     return (uint32_t)(*(int*)(pObject + 4) != 0);
 }
 
-void * __fastcall QSERVER_GetTaskQueuePointer_Unref_0060e230(uint8_t * pObject) {
+void * __fastcall QServerGetTaskQueuePointer8(uint8_t * pObject) {
     return *(void**)(pObject + 4);
 }
 
-uint32_t __fastcall Unreferenced_0060e250(void * pLink) {
+uint32_t __fastcall RawNext(void * pLink) {
     return *(uint32_t*)((char*)pLink + 4);
 }
 
-void * __fastcall QSERVER_GetTaskQueuePointer_Unref_00650e90(uint8_t * pObject) {
+void * __fastcall QServerGetTaskQueuePointer9(uint8_t * pObject) {
     return *(void**)(pObject + 4);
 }
 
-void * __fastcall QSERVER_GetTaskQueuePointer_Unref_00666eb0(uint8_t * pObject) {
+void * __fastcall QServerGetTaskQueuePointer10(uint8_t * pObject) {
     return *(void**)(pObject + 4);
 }
 
-void StaticInit_Frames_TimeBetweenFrames() {
+void StaticInitFramesTimeBetweenFrames() {
     Frames_TimeBetweenFrames = (int)(1000 / Frames_PerSecond);
 }
 
 static void * keep_0052c7c0 = (0 ? (GAME_ClearGameToken(*(uint32_t *)0), (void *)0) : (void *)0);
 static void * keep_0052e260 = (0 ? (GAME_SendPendingSaveFile(*(::SGAMEDATA * *)0, *(D2ClientStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0052d2e0 = (0 ? (GAME_FreeActDungeons(*(::SGAMEDATA * *)0), (void *)0) : (void *)0);
-static void * keep_0052d090 = (0 ? (QSERVER_CleanupUnitChain(*(D2UnitStrc * * *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
-static void * keep_0052d0c0 = (0 ? (SERVER_PopulateRoom(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0052f160 = (0 ? (Unused_GetUnitList(*(uint16_t *)0, *(D2Game_Line0x13af * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_0052d090 = (0 ? (QServerCleanupUnitChain(*(D2UnitStrc * * *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
+static void * keep_0052d0c0 = (0 ? (PopulateRoom(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0052f160 = (0 ? (GetUnitList(*(uint16_t *)0, *(D2Game_Line0x13af * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::GAME::Server

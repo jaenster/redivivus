@@ -353,14 +353,14 @@ BOOL __fastcall PlayerCheckCompletionSendState(::SGAMEDATA * pGame, D2UnitStrc *
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
       D2ClientStrc* pClient;
-      pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1a4);
+      pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1a4);
       D2GSPacketSrv0x5D aQuestStatePacket;
       memset(&aQuestStatePacket, 0, sizeof(aQuestStatePacket));
       aQuestStatePacket.nPacketId = ']';
       aQuestStatePacket.nQuestId = '\x17';
       aQuestStatePacket.nAlertFlags = '\x02';
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x5D_QuestState(pClient, &aQuestStatePacket);
-      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x4b, pUnit);
+      GAME::SCmd::SendQuestState(pClient, &aQuestStatePacket);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x4b, pUnit);
     }
 
     return 0;
@@ -370,13 +370,13 @@ BOOL __fastcall PlayerCheckCompletionSendState(::SGAMEDATA * pGame, D2UnitStrc *
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 static void __fastcall InitPandemoniumAndSendState(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     GAME::Level::InitLevel(pGame, pUnit, LEVEL_ThePandemoniumFortress, 0);
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1b8);
+    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1b8);
     D2GSPacketSrv0x5D aQuestStatePacket;
     memset(&aQuestStatePacket, 0, sizeof(aQuestStatePacket));
     aQuestStatePacket.nPacketId = ']';
     aQuestStatePacket.nQuestId = '\x17';
     aQuestStatePacket.nAlertFlags = '\x01';
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x5D_QuestState(pClient, &aQuestStatePacket);
+    GAME::SCmd::SendQuestState(pClient, &aQuestStatePacket);
 }
 
 // [A4Q3 Terror's End] Player-enters-game handler. Cancels interaction, stores pPlayerUnit into the A4Q2 quest-specific struct. If QUEST_TerrorsEnd is JustCompleted -> warp to Pandemonium Fortress + send 0x5D state packet (Diablo already dead this game). Otherwise send 0x50 quest-special packet (quest 0x17). Stack-cookie guarded (DEFAULT_SECURITY_COOKIE).
@@ -385,7 +385,7 @@ static void __fastcall InitPandemoniumAndSendState(::SGAMEDATA * pGame, D2UnitSt
 BOOL __fastcall PlayerEnterGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2ClientStrc* pClient;
     D2GSPacketSrv0x50 sPacket50;
-    PLAYER::Player::PLAYER_CancelInteraction(pGame, pUnit);
+    PLAYER::Player::CancelInteraction(pGame, pUnit);
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     pPlayerData->bCutscenePending = 1;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TerrorsEnd);
@@ -393,18 +393,18 @@ BOOL __fastcall PlayerEnterGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * 
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pUnit), QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
       GAME::Level::InitLevel(pGame, pUnit, LEVEL_ThePandemoniumFortress, 0);
-      pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1b8);
+      pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1b8);
       D2GSPacketSrv0x5D sPacket5D;
       memset(&sPacket5D, 0, sizeof(sPacket5D));
       sPacket5D.nPacketId = ']';
       sPacket5D.nQuestId = '\x17';
       sPacket5D.nAlertFlags = '\x01';
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x5D_QuestState(pClient, &sPacket5D);
+      GAME::SCmd::SendQuestState(pClient, &sPacket5D);
     } else {
       sPacket50.nPacketId = 'P';
       sPacket50.nMessageType = 0x17;
-      pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1da);
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x50_QuestSpecial(pClient, &sPacket50);
+      pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1da);
+      GAME::SCmd::SendQuestSpecial(pClient, &sPacket50);
     }
 
     return 0;
@@ -507,7 +507,7 @@ static void __stdcall SetTerrorsEndCompleted(::SGAMEDATA * pGame, D2UnitStrc * p
       /* SetQuestState(TerrorsEnd, Step0x07) — classic-only: Tyrael-dialog-seen
                          marker */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Step0x07);
       nDifficulty = (uint32_t)pGame->nDifficulty;
-      GAME::Clients::SetClientStatus(UNIT::SUnit::SUNIT_GetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x250), 4, nDifficulty);
+      GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x250), 4, nDifficulty);
     }
 
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TerrorsEnd);
@@ -551,7 +551,7 @@ BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, D2UnitStrc * pUn
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
-        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)PartyMemberSetCompleted, nullptr);
+        UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)PartyMemberSetCompleted, nullptr);
       }
     }
 
@@ -1150,7 +1150,7 @@ BOOL __fastcall ObjOpPandemoniumFortressGate(D2ObjectOperateFnArg * pOperation) 
                          just-killed-Diablo-this-game as unlock; else play locked sound + bail */ if (!bQuestState) {
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
       if (!bQuestState) {
-        UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+        UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
         return 0;
       }
     }
@@ -1173,7 +1173,7 @@ BOOL __fastcall ObjOpPandemoniumFortressGate(D2ObjectOperateFnArg * pOperation) 
       /* SetQuestState(QUEST_AbleGoToAct5=0x1c, Completed=0): permanently grant travel
                          to Act5/Harrogath */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct5, QUESTSTATE_Completed);
       /* SetQuestState(QUEST_AbleGoToAct5=0x1c, JustCompleted=0xd): mark newly-granted self game (drives the 0x5D/0x61 client packets below) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct5, QUESTSTATE_JustCompleted);
-      pPlayerClient = UNIT::SUnit::SUNIT_GetClient(pOperation->pAttacker, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x55a);
+      pPlayerClient = UNIT::SUnit::UnitGetClient(pOperation->pAttacker, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x55a);
       pPlayerData = D2Common::Units::GetPlayerData(pOperation->pAttacker);
       if (pPlayerClient) {
         nTradeTick = PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->pAttacker);
@@ -1185,8 +1185,8 @@ BOOL __fastcall ObjOpPandemoniumFortressGate(D2ObjectOperateFnArg * pOperation) 
           aQuestStatePacket.nPacketId = ']';
           aQuestStatePacket.nQuestId = '\x17';
           aQuestStatePacket.nAlertFlags = '\x02';
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x5D_QuestState(pPlayerClient, &aQuestStatePacket);
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x61_CanGoToAct(pPlayerClient, 5);
+          GAME::SCmd::SendQuestState(pPlayerClient, &aQuestStatePacket);
+          GAME::SCmd::SendCanGoToAct(pPlayerClient, 5);
         }
       }
     }

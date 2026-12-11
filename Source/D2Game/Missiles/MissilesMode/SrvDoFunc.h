@@ -34,10 +34,10 @@ namespace D2Game::MISSILES::MissilesMode::SrvDoFunc {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-int32_t __fastcall fpMissileSrvDoFuncData_MonsterOnly(struct D2UnitStrc * pUnit, struct D2MissileSrvCollideCtxStrc * pCtx);
-int32_t __fastcall fpMissileSrvDoFuncData_PlayerOrAllyMonster(struct D2UnitStrc * pUnit, struct D2MissileSrvCollideCtxStrc * pCtx);
-int32_t __fastcall fpMissileSrvDoFuncData_PlayerOrMonster(struct D2UnitStrc * pUnit, struct D2MissileSrvCollideCtxStrc * pCtx);
-int32_t __fastcall fpMissileSrvDoFuncData_MissileFlagCheck(struct D2UnitStrc * pUnit, struct D2MissileSrvCollideCtxStrc * pCtx);
+int32_t __fastcall MissileSrvDoFuncDataMonsterOnly(struct D2UnitStrc * pUnit, struct D2MissileSrvCollideCtxStrc * pCtx);
+int32_t __fastcall MissileSrvDoFuncDataPlayerOrAllyMonster(struct D2UnitStrc * pUnit, struct D2MissileSrvCollideCtxStrc * pCtx);
+int32_t __fastcall MissileSrvDoFuncDataPlayerOrMonster(struct D2UnitStrc * pUnit, struct D2MissileSrvCollideCtxStrc * pCtx);
+int32_t __fastcall MissileSrvDoFuncDataMissileFlagCheck(struct D2UnitStrc * pUnit, struct D2MissileSrvCollideCtxStrc * pCtx);
 #endif // D2_MODULE_D2Game
 // 1 internal function (defined in .cpp)
 

@@ -379,14 +379,14 @@ BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
 // A1Q2 completion-sound trigger, iterated over players. If the player's record
 // has QUESTSTATE_JustCompleted (id 0xd) set this session, plays the quest-done
-// fanfare via SetupUpdateEvent_AttachEventSound(event 0x22).
+// fanfare via InitUpdateEventAttachEventSound(event 0x22).
 // 1.14d mac: 00221683
 BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     /* GetQuestState(QUESTSTATE_JustCompleted=0xd): play fanfare only for players
                          credited self session */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_SistersBurialGrounds, QUESTSTATE_JustCompleted);
     if (bQuestState == 1) {
-      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x22, pUnit);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x22, pUnit);
     }
 
     return 0;
@@ -405,7 +405,7 @@ BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
-        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)ExecuteOnUnitFunc, nullptr);
+        UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)ExecuteOnUnitFunc, nullptr);
       }
     }
 

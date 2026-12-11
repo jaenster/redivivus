@@ -39,7 +39,7 @@
       ]
     },
     {
-      "name": "SEED_RollRange",
+      "name": "RollRange",
       "address": "004bc500",
       "lines": [
         {
@@ -50,7 +50,7 @@
       "namespace": "D2Game::Seed",
       "definedIn": "D2Game/Seed.inline.h",
       "calledFunctions": [
-        "SEED_RollRange"
+        "RollRange"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "name": "SEED_RollRangeInclusive",
+      "name": "RollRangeInclusive",
       "address": "004cc790",
       "lines": [
         {
@@ -85,7 +85,7 @@
       "namespace": "D2Game::Seed",
       "definedIn": "D2Game/Seed.inline.h",
       "calledFunctions": [
-        "SEED_RollRangeInclusive",
+        "RollRangeInclusive",
         "RandomRandomNumberSelector"
       ],
       "usedTypes": [

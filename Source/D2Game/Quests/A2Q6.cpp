@@ -208,7 +208,7 @@ BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
                          for just-completed */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
     if (BVar2) {
-      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x36, pUnit);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x36, pUnit);
     }
 
     return 0;
@@ -261,7 +261,7 @@ static void __stdcall SetDurielComplete(::SGAMEDATA * pQuestControl, D2UnitStrc 
     /* SetQuestState(TheSevenTombs, 0xd=JustCompleted) — Duriel killed self game
                           */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
     /* SetQuestState(TheSevenTombs, 3=Step0x03) — Duriel-dead progress bit */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x03);
-    GAME::Clients::SetClientStatus(UNIT::SUnit::SUNIT_GetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x182), 2, (uint32_t)pQuestControl->nDifficulty);
+    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x182), 2, (uint32_t)pQuestControl->nDifficulty);
 }
 
 // A2Q6 "The Seven Tombs" — per-player check: if this player is standing in Duriel's Lair and their record has none of JustCompleted/Step0x03/Step0x04 set yet, stamp completion via SetDurielComplete. Iterated after Duriel dies so anyone present in the lair gets credit. Asserts the quest-data pointer is non-null.
@@ -349,7 +349,7 @@ BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       return 0;
     }
 
-    UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetDurielCompleteOnPartyMember, nullptr);
+    UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetDurielCompleteOnPartyMember, nullptr);
     return 0;
 }
 
@@ -445,7 +445,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         ppSpawnedPortal = 0;
         pSpecificData->bPortalSpawnInProgress = 1;
         eLevel = LEVEL_LutGholein;
-        bPortalSpawned = SKILLS::SkillsServer::SERVER_SpawnPortal(pQuestData->pGame, pQuestArgs->pPlayer, D2Common::Units::UnitGetRoom(pQuestArgs->pPlayer), D2Common::Units::GetXPosFromDynamicPathUnit(pQuestArgs->pPlayer), D2Common::Units::GetYPosFromDynamicPathUnit(pQuestArgs->pPlayer), eLevel, ppSpawnedPortal, nPortalClassId, bPortalSpawned);
+        bPortalSpawned = SKILLS::SkillsServer::SpawnPortal(pQuestData->pGame, pQuestArgs->pPlayer, D2Common::Units::UnitGetRoom(pQuestArgs->pPlayer), D2Common::Units::GetXPosFromDynamicPathUnit(pQuestArgs->pPlayer), D2Common::Units::GetYPosFromDynamicPathUnit(pQuestArgs->pPlayer), eLevel, ppSpawnedPortal, nPortalClassId, bPortalSpawned);
         if (bPortalSpawned) {
           SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x241);
           UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)CheckDurielLairAndComplete);
@@ -655,7 +655,7 @@ BOOL __fastcall CheckTombEntryAndPropagate(::SGAMEDATA * pGame, D2UnitStrc * pUn
                          0x49): mark tomb-entered, then propagate to party */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x05);
                 nPartyId = UNIT::SUnit::GetPartyId(pUnit);
                 if (nPartyId != 0xffff) {
-                  UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetTombEntryOnPartyMember, nullptr);
+                  UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetTombEntryOnPartyMember, nullptr);
                 }
               }
             }
@@ -698,7 +698,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
                          mark tomb-entered, then propagate to party */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x05);
                 nPartyId = UNIT::SUnit::GetPartyId(pQuestArgs->pPlayer);
                 if (nPartyId != 0xffff) {
-                  UNIT::Party::ExecuteFunctionForEveryPartyMember(pQuestArgs->pGame, nPartyId, (::fpExecuteOnUnitFunction)SetTombEntryOnPartyMember, nullptr);
+                  UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestArgs->pGame, nPartyId, (::fpExecuteOnUnitFunction)SetTombEntryOnPartyMember, nullptr);
                 }
 
                 StubEmpty(pQuestData, pQuestArgs, 0x3d);
@@ -974,7 +974,7 @@ void __fastcall SendTombLevelInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2QuestDataStrc* pSevenTombsData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     sPacket.nPacketId = 'P';
     sPacket.nMessageType = 0xd;
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x45f);
+    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x45f);
     eD2LevelId eTombLevel = D2Common::DUNGEON::Dungeon::GetHoradricStaffTombLevelId(pGame->pAct[1]);
     if (eTombLevel == LEVEL_None) {
       sPacket.aPayload[0] = 0;
@@ -983,7 +983,7 @@ void __fastcall SendTombLevelInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       pSevenTombsData->pQuestSpecificData.pA2Q6->nHoradricStaffTombLevelId = eTombLevel;
     }
 
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x50_QuestSpecial(pClient, &sPacket);
+    GAME::SCmd::SendQuestSpecial(pClient, &sPacket);
 }
 
 // Q14 helper: returns the next "arcane" object classId to spawn (Tal Rasha sarcophagus/orifice decoy set: 0x133..0x139). On first call lazily fills a 6-entry ring (skipping the index matching the real tomb level), then cycles through it round-robin. Returns 0x133 if no tomb level is set yet. No quest-state transition.
@@ -1266,7 +1266,7 @@ BOOL __fastcall ObjOpUseHoradricOrifice(D2ObjectOperateFnArg * pOperation) {
     }
 
     D2UnitStrc* pVictim = UNIT::SUnit::GetInteractedNpc(pOperation->sArg.pGame, pOperation->pAttacker);
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pOperation->pAttacker, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x635);
+    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pOperation->pAttacker, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x635);
     D2UnitStrc* pInteractedNpc = pOperation->sArg.pVictim;
     if (!pInteractedNpc) {
       eOrificeAnimMode = eD2ObjectAnimMode_ns::Neutral;
@@ -1294,7 +1294,7 @@ BOOL __fastcall ObjOpUseHoradricOrifice(D2ObjectOperateFnArg * pOperation) {
 
     pInteractedNpc = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20747368);
     if (!pInteractedNpc) {
-      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
       return 1;
     }
 
@@ -1318,7 +1318,7 @@ BOOL __fastcall ObjOpUseHoradricOrifice(D2ObjectOperateFnArg * pOperation) {
 
     sPacket.nUnitGUID = nUnitGUIDValue;
     sPacket.nUIType = '\0';
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
+    GAME::SCmd::SendItemAccept(pClient, &sPacket);
     return 0;
 }
 
@@ -1337,7 +1337,7 @@ void __fastcall OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     RemoveQuestItemFromPlayer(pGame, pUnit, 0x2066736d);
     uint16_t nPartyId = UNIT::SUnit::GetPartyId(pUnit);
     if (nPartyId != 0xffff) {
-      UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)CompleteHoradricStaffOnPartyMember, nullptr);
+      UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)CompleteHoradricStaffOnPartyMember, nullptr);
     }
 
     NotifyPlayersAboutEvent(pGame, 3);

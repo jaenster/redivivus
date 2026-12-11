@@ -251,7 +251,7 @@
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "SetQuestState",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "SetClientStatus"
       ],
       "usedTypes": [
@@ -325,7 +325,7 @@
       "calledFunctions": [
         "sCompleteQuestAndSetStatus",
         "SetQuestState",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "SetClientStatus",
         "GetQuestDataByQuestNoInternal"
       ],
@@ -365,7 +365,7 @@
       ],
       "namespace": "D2Game::Quests::QUESTS::A5Q6",
       "calledFunctions": [
-        "ExecuteFunctionForEveryPartyMember",
+        "ExecuteFuncForEveryPartyMember",
         "PropagateCompleteToParty",
         "GetPlayerData",
         "GetQuestState",
@@ -443,9 +443,9 @@
         "SendCompletionNotification",
         "GetPlayerData",
         "GetQuestState",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x5D_QuestState",
-        "SetupUpdateEvent_AttachEventSound"
+        "UnitGetClient",
+        "SendQuestState",
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -536,12 +536,12 @@
         "IteratePlayerOrMonsterUnits",
         "StubEmpty",
         "GetQuestControlSeed",
-        "SEED_RollRange",
-        "DROP_SpawnGoldOnGround",
+        "RollRange",
+        "SpawnGoldOnGround",
         "SendSaveFileToClient",
         "GetYPos",
         "GetXPos",
-        "SKILLS_CreateMissileAtTarget",
+        "CreateMissileAtTarget",
         "ToggleHasPortalFlagRoom"
       ],
       "usedTypes": [
@@ -581,9 +581,9 @@
       "namespace": "D2Game::Quests::QUESTS::A5Q6",
       "calledFunctions": [
         "sSendQuestSpecialPacket",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "GetQuestDataByQuestNoInternal",
-        "NET_D2GS_SERVER_Send_0x50_QuestSpecial",
+        "SendQuestSpecial",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -802,7 +802,7 @@
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "SetClientStatus"
       ],
       "usedTypes": [
@@ -1010,13 +1010,13 @@
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
-        "SetupUpdateEvent_AttachEventSound",
+        "InitUpdateEventAttachEventSound",
         "InitLevel",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "SendSaveFileToClient",
         "GetPlayerTradeTickOrBusy",
         "ClearInteractInfo",
-        "NET_D2GS_SERVER_Send_0x61_CanGoToAct",
+        "SendCanGoToAct",
         "SetQuestState"
       ],
       "usedTypes": [
@@ -1050,7 +1050,7 @@
         "InitFuncZoo",
         "GetQuestDataByQuestNoInternal",
         "GetQuestControlSeed",
-        "SEED_RollRange",
+        "RollRange",
         "IteratePlayerOrMonsterUnits"
       ],
       "usedTypes": [

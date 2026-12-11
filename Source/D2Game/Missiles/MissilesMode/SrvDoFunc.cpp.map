@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Missiles/MissilesMode/SrvDoFunc.cpp",
   "functions": [
     {
-      "name": "fpMissileDoSrvFuncHandler",
+      "name": "sMissileDoSrvFuncHandler",
       "address": "005a8730",
       "lines": [
         {
@@ -14,10 +14,10 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode::SrvDoFunc",
       "calledFunctions": [
-        "fpMissileDoSrvFuncHandler",
+        "sMissileDoSrvFuncHandler",
         "StatsGetState",
         "CheckUnitIfOwner",
-        "UNITS_CheckIfCanAttackTarget"
+        "CheckIfCanAttackTarget"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "name": "fpMissileSrvDoFuncData_MonsterOnly",
+      "name": "MissileSrvDoFuncDataMonsterOnly",
       "address": "005a87b0",
       "lines": [
         {
@@ -60,8 +60,8 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode::SrvDoFunc",
       "calledFunctions": [
-        "fpMissileSrvDoFuncData_MonsterOnly",
-        "fpMissileDoSrvFuncHandler"
+        "MissileSrvDoFuncDataMonsterOnly",
+        "sMissileDoSrvFuncHandler"
       ],
       "usedTypes": [
         "D2MissileSrvCollideCtxStrc",
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "name": "fpMissileSrvDoFuncData_PlayerOrAllyMonster",
+      "name": "MissileSrvDoFuncDataPlayerOrAllyMonster",
       "address": "005a87f0",
       "lines": [
         {
@@ -91,8 +91,8 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode::SrvDoFunc",
       "calledFunctions": [
-        "fpMissileSrvDoFuncData_PlayerOrAllyMonster",
-        "fpMissileDoSrvFuncHandler",
+        "MissileSrvDoFuncDataPlayerOrAllyMonster",
+        "sMissileDoSrvFuncHandler",
         "StatsGetAlignment"
       ],
       "usedTypes": [
@@ -114,7 +114,7 @@
       ]
     },
     {
-      "name": "fpMissileSrvDoFuncData_PlayerOrMonster",
+      "name": "MissileSrvDoFuncDataPlayerOrMonster",
       "address": "005a8850",
       "lines": [
         {
@@ -124,8 +124,8 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode::SrvDoFunc",
       "calledFunctions": [
-        "fpMissileSrvDoFuncData_PlayerOrMonster",
-        "fpMissileDoSrvFuncHandler"
+        "MissileSrvDoFuncDataPlayerOrMonster",
+        "sMissileDoSrvFuncHandler"
       ],
       "usedTypes": [
         "D2MissileSrvCollideCtxStrc",
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "name": "fpMissileSrvDoFuncData_MissileFlagCheck",
+      "name": "MissileSrvDoFuncDataMissileFlagCheck",
       "address": "005a8890",
       "lines": [
         {
@@ -155,7 +155,7 @@
       ],
       "namespace": "D2Game::MISSILES::MissilesMode::SrvDoFunc",
       "calledFunctions": [
-        "fpMissileSrvDoFuncData_MissileFlagCheck"
+        "MissileSrvDoFuncDataMissileFlagCheck"
       ],
       "usedTypes": [
         "D2MissileSrvCollideCtxStrc",

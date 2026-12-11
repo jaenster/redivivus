@@ -62,59 +62,59 @@ struct D2PlayerHostileCheckArgStrc {
 namespace D2Game::PLAYER::Player {
 
 // Function declarations
-void __fastcall COMMAND_playersX(DWORD count);
+void __fastcall CommandPlayersX(DWORD count);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-void __fastcall PLAYER_AllocPlayerInteractedArray(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall PLAYERDATA_FreeInteractions(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall STRUCT_FillPlayerUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t dwUnitGUID);
+void __fastcall AllocPlayerInteractedArray(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall FreeInteractions(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall FillPlayerUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t dwUnitGUID);
 // Tears down all server-side state for a departing player unit: frees pets, removes from party, frees combat/player-list data, destroys all corpse units in the player's inventory, frees inventory items and inventory struct, releases arena slot, frees interaction state, player data, hover-text, and all event timers.
-void __fastcall PLAYER_FreeAllResources(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall FreeAllResources(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 void __fastcall FreePlayers(::SGAMEDATA * pGame);
-void __fastcall PLAYER_ClearTargetIfMatch(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
-void __fastcall PLAYER_MoveToLocationWithTimeout(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nTargetX, int32_t nTargetY);
-// Server-side: grants a class's starting equipment loop from a starter-item template entry (pnParam: item code, body-loc, count byte at +5). For each of count copies it creates the item (PLAYER_CreateRewardItemFromTemplate), flags it ITEMFLAG_BEGINNER and sets its body-loc. Beltable items go to the belt (ITEM_TryPlaceInBelt, fallback to inventory). Non-beltable: if a body-loc is set it equips (PLAYER_EquipItemToBodyLoc, fallback inventory) else places in inventory; then seeds durability (or quantity 250 / charges 100 for bow-quiver ammo). Used during new-character creation. No return value.
-void __fastcall PLAYER_CreateStarterItems(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CharStatsTxt * pCharStatsTxt, int32_t nItemIndex, struct D2CharItemStrc * pCharItem);
-void __fastcall PLAYER_CreateAllStarterItems(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame, uint8_t byAct);
-void __fastcall PLAYER_SendAllItemsToClient(struct D2UnitStrc * pUnit, struct D2ClientStrc * pClient);
+void __fastcall ClearTargetIfMatch(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
+void __fastcall MoveToLocationWithTimeout(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nTargetX, int32_t nTargetY);
+// Server-side: grants a class's starting equipment loop from a starter-item template entry (pnParam: item code, body-loc, count byte at +5). For each of count copies it creates the item (PLAYER_CreateRewardItemFromTemplate), flags it ITEMFLAG_BEGINNER and sets its body-loc. Beltable items go to the belt (TryPlaceInBelt, fallback to inventory). Non-beltable: if a body-loc is set it equips (sEquipItemToBodyLoc, fallback inventory) else places in inventory; then seeds durability (or quantity 250 / charges 100 for bow-quiver ammo). Used during new-character creation. No return value.
+void __fastcall CreateStarterItems(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CharStatsTxt * pCharStatsTxt, int32_t nItemIndex, struct D2CharItemStrc * pCharItem);
+void __fastcall CreateAllStarterItems(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame, uint8_t byAct);
+void __fastcall SendAllItemsToClient(struct D2UnitStrc * pUnit, struct D2ClientStrc * pClient);
 int32_t __fastcall GetPlayerTradeTickOrBusy(struct D2UnitStrc * pPlayer);
-void __fastcall PLAYER_ClearCutsceneFlag(struct D2UnitStrc * pUnit);
-void __fastcall PLAYER_EndInteraction(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall ClearCutsceneFlag(struct D2UnitStrc * pUnit);
+void __fastcall EndInteraction(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Ends the player's active interaction with any unit type (player trade, NPC, object, or Horadric Cube item). Dispatches to the appropriate close handler per unit type, then sends packet 0x62 (MakeUnitTargetable) to notify the client the interaction has ended.
 // @sourcefile .\PLAYER\Player.cpp
-void __fastcall PLAYER_CancelInteraction(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall PLAYER_PlaceCorpse(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, DWORD dwPlayerId, POINT * pPoint);
-void __fastcall PLAYER_SetUniqueId(struct D2UnitStrc * pUnit, uint32_t dwUniqueId);
+void __fastcall CancelInteraction(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall PlaceCorpse(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, DWORD dwPlayerId, POINT * pPoint);
+void __fastcall SetUniqueId(struct D2UnitStrc * pUnit, uint32_t dwUniqueId);
 uint32_t __fastcall GetPlayerUniqueId(struct D2UnitStrc * pUnit);
 // Destroys the town-portal object (classId 0x3b) owned by the player and its paired destination portal. Fires the A5Q5 Arreat Summit leave callback for each portal, removes them from the dungeon via AllocDrlgDelete and FreeServerUnit, and clears the HasPortal room flag on both sides.
-void __fastcall PLAYER_DestroyPortalPair(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-// Validates and executes a gold-drop request: confirms the requester matches the acting player, checks the requested amount against current gold and inventory gold limit, spawns gold pile units via DROP_SpawnGoldPiles, marks them owned by the player, and deducts each pile's value from the player's UNITSTAT_gold.
-BOOL __fastcall GOLD_DropGoldFromInventory(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD dwRequesterId, int32_t nGoldAmount);
+void __fastcall DestroyPortalPair(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+// Validates and executes a gold-drop request: confirms the requester matches the acting player, checks the requested amount against current gold and inventory gold limit, spawns gold pile units via SpawnGoldPiles, marks them owned by the player, and deducts each pile's value from the player's UNITSTAT_gold.
+BOOL __fastcall GoldDropGoldFromInventory(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD dwRequesterId, int32_t nGoldAmount);
 uint32_t __fastcall CheckItemMovePermission(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem);
 // NOTE: Register params: pGame (ECX): SGAMEDATA *, pUnit (EDX): D2UnitStrc *
 // @sourcefile .\PLAYER\Player.cpp
 int32_t __fastcall SetHotkey(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nHotkey, uint16_t wSkillId, int32_t byHand, int32_t nItemGUID);
 // IterateAllUnits callback: increments pArgs->nCount when the player's room is in level
-// pArgs->eLevelId and the player is not in mode Death/Dead. Only user: PLAYER_CountLivingPlayersInLevel.
-void __fastcall PLAYER_CountLivingPlayerInLevelCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2LevelPlayerCountArgStrc * pArgs);
+// pArgs->eLevelId and the player is not in mode Death/Dead. Only user: CountLivingPlayersInLevel.
+void __fastcall CountLivingPlayerInLevelCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2LevelPlayerCountArgStrc * pArgs);
 // Counts the players in level eLevelId that are not in Death/Dead mode (IterateAllUnits walks
 // only pGame->pUnitList[0], the player buckets, skipping STATE_playerbody units): builds a
 // D2LevelPlayerCountArgStrc {eLevelId, 0} on the stack, runs IterateAllUnits with
-// PLAYER_CountLivingPlayerInLevelCallback and returns nCount.
+// CountLivingPlayerInLevelCallback and returns nCount.
 // No references in 1.14d. It counts; it finds no unit.
-int32_t __fastcall PLAYER_CountLivingPlayersInLevel(::SGAMEDATA * pGame, eD2LevelId eLevelId);
-void __fastcall PLAYER_CountLivingPlayersCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD * pnAlivePlayerCount);
-int32_t __fastcall SERVER_GAME_CountPlayers(::SGAMEDATA * pGame);
-void __fastcall PLAYER_HandleDeathPenalties(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pKillerUnit);
-void __fastcall PLAYER_CheckIsHostileToPlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2PlayerHostileCheckArgStrc * pbHostile);
-BOOL __fastcall PLAYER_HasHostilePlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer);
-void __fastcall PLAYER_CheckPlayerIsHostileToThis(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2PlayerHostileCheckArgStrc * pbHostile);
-DWORD __fastcall PLAYER_CountPlayersWithFilter2(::SGAMEDATA * pGame, struct D2UnitStrc * pnFilter);
+int32_t __fastcall CountLivingPlayersInLevel(::SGAMEDATA * pGame, eD2LevelId eLevelId);
+void __fastcall CountLivingPlayersCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD * pnAlivePlayerCount);
+int32_t __fastcall CountPlayers(::SGAMEDATA * pGame);
+void __fastcall HandleDeathPenalties(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pKillerUnit);
+void __fastcall CheckIsHostileToPlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2PlayerHostileCheckArgStrc * pbHostile);
+BOOL __fastcall HasHostilePlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer);
+void __fastcall CheckPlayerIsHostileToThis(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2PlayerHostileCheckArgStrc * pbHostile);
+DWORD __fastcall CountPlayersWithFilter2(::SGAMEDATA * pGame, struct D2UnitStrc * pnFilter);
 // Returns the weapon unit the player should use when casting the current skill, respecting dual-wield and weapon-switch rules. For non-dual-wield classes returns the equipped primary weapon. For dual-wield capable classes dispatches on SkillsTxt.weapsel: 2=off-hand preference with main-hand fallback if no valid off-hand, 3=switch-state dependent (reads nSeqFrame weapon-switch bit), 4=no weapon (returns null), default/1=primary then off-hand fallback. Returns the equipped default if the resolved weapon is broken or disabled.
-struct D2UnitStrc * __fastcall PLAYER_GetActiveWeaponForSkill(struct D2UnitStrc * pUnit);
+struct D2UnitStrc * __fastcall GetActiveWeaponForSkill(struct D2UnitStrc * pUnit);
 // Recalculates active stat-list flags for dual-wield weapon slots on pUnit. If nParam is non-zero, deactivates stat lists for currently equipped and primary weapons (cleanup pass). Then, if the unit can dual-wield, activates the correct weapon's stat list based on the active-weapon-for-skill selection: primary-only, swap-only, or the dual-wield split. Uses SetItemStatActive(1=active, 0=inactive).
-void __fastcall EQUIPMENT_RecalcDualWieldWeaponStats(struct D2UnitStrc * pUnit, int32_t bResetWeaponStats);
-void __fastcall WEAPON_ApplyEquippedWeaponStats(struct D2UnitStrc * pUnit, int32_t bResetWeaponStats);
+void __fastcall EquipmentRecalcDualWieldWeaponStats(struct D2UnitStrc * pUnit, int32_t bResetWeaponStats);
+void __fastcall WeaponApplyEquippedWeaponStats(struct D2UnitStrc * pUnit, int32_t bResetWeaponStats);
 #endif // D2_MODULE_D2Game
 // 8 internal functions (defined in .cpp)
 

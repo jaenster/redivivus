@@ -279,8 +279,8 @@
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
         "SendQuestStatePacket",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x5D_QuestState"
+        "UnitGetClient",
+        "SendQuestState"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x5D",
@@ -563,7 +563,7 @@
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
-        "SERVER_SpawnPortal"
+        "SpawnPortal"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -821,7 +821,7 @@
         "SetQuestState",
         "SendQuestInfoToUnit",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -973,9 +973,9 @@
         "FindSpawnableLocation",
         "DebugPrint",
         "IteratePlayerOrMonsterUnits",
-        "SERVER_SpawnPortal",
+        "SpawnPortal",
         "FindUnitFromTable",
-        "SetupUpdateEvent_AttachEventSound",
+        "InitUpdateEventAttachEventSound",
         "SetStateAndBroadcast",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1025,8 +1025,8 @@
         "SetQuestState",
         "SendQuestInfoToUnit",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember",
-        "SetupUpdateEvent_AttachEventSound"
+        "ExecuteFuncForEveryPartyMember",
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
@@ -1139,7 +1139,7 @@
         "RollStonesOrder",
         "GetPlayerData",
         "GetQuestState",
-        "SetupUpdateEvent_AttachEventSound",
+        "InitUpdateEventAttachEventSound",
         "HasQuestItem",
         "FindUnitFromTable",
         "QuestStartDebugNotify",
@@ -1149,11 +1149,11 @@
         "GetCoords",
         "UnitGetRoom",
         "DrlgRoomGetAdjacentRoomsList",
-        "SKILLS_CreateMissileAtTarget",
+        "CreateMissileAtTarget",
         "ToggleHasPortalFlagRoom",
         "SetStateAndBroadcast",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember",
+        "ExecuteFuncForEveryPartyMember",
         "SetQuestState",
         "NotifyPlayersAboutEvent"
       ],
@@ -1199,10 +1199,10 @@
         "GetPlayerData",
         "GetQuestState",
         "HasQuestItem",
-        "SetupUpdateEvent_AttachEventSound",
+        "InitUpdateEventAttachEventSound",
         "QuestStartDebugNotify",
         "SetStateFlag",
-        "ITEM_RewardItemToDrop",
+        "RewardItemToDrop",
         "SetStateAndBroadcast",
         "ChangeAnimMode"
       ],
@@ -1235,11 +1235,11 @@
         "SendStonesOrderToClient",
         "GetQuestDataByQuestNoInternal",
         "RollStonesOrder",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_D2GS_SERVER_Send_0x50_QuestSpecial",
+        "SendQuestSpecial",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1373,7 +1373,7 @@
         "SetQuestState",
         "IteratePlayerOrMonsterUnits",
         "StubEmpty",
-        "ITEM_RewardItemToDrop"
+        "RewardItemToDrop"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -1612,9 +1612,9 @@
         "DrlgRoomGetLevelIdFromRoom",
         "GetCoords",
         "FindSpawnableLocation",
-        "SERVER_SpawnPortal",
+        "SpawnPortal",
         "SetQuestRecordState",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -2011,8 +2011,8 @@
       "calledFunctions": [
         "DropShieldRewards",
         "GetQuestControlSeed",
-        "SEED_RollRange",
-        "ITEM_RewardItemToDrop",
+        "RollRange",
+        "RewardItemToDrop",
         "SetEvent"
       ],
       "usedTypes": [
@@ -2081,7 +2081,7 @@
         "ChangeAnimMode",
         "IteratePlayerOrMonsterUnits",
         "AddQuestTimer",
-        "SUNITINACTIVE_RemoveInactiveUnitByTypeAndId"
+        "RemoveInactiveUnitByTypeAndId"
       ],
       "usedTypes": [
         "D2QuestDataA1Q4Strc",

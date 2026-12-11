@@ -39,37 +39,37 @@ namespace D2Game::PLAYER::PlayerScreen {
 // Builds and sends a 0x5A event-message packet to a client. Zeroes a D2Packet0x5aEventStructure, fills packet ID 0x5A, message type 0x07, the target unit GID, and maps bParam (event subtype 1-11) to a color code. Dispatches via NET_D2GS_SERVER_Send_0x5A_EventMessages. Used for party/relationship notifications.
 void __thiscall SendPlayerEvent(struct D2ClientStrc * pThis, uint32_t pUnitGid, uint8_t nPartyEventCode);
 // @sourcefile .\PLAYER\PartyScreen.cpp
-void __fastcall PARTYSCREEN_SetCorpseLootPermission(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint32_t bNewState, int * pnError);
-void __fastcall PARTYSCREEN_UpdateMuteRelation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint32_t bNewState, int * pnError);
-void __fastcall PARTYSCREEN_UpdateSquelchRelation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint32_t bNewState, int * pnError);
+void __fastcall PartyScreenSetCorpseLootPermission(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint32_t bNewState, int * pnError);
+void __fastcall PartyScreenUpdateMuteRelation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint32_t bNewState, int * pnError);
+void __fastcall PartyScreenUpdateSquelchRelation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint32_t bNewState, int * pnError);
 // @sourcefile .\PLAYER\PartyScreen.cpp
 void __fastcall AssignPlayerToParty(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2PartyJoinArgsStrc * pPartyJoinArgs);
-// Processes acceptance of a party invite between pUnit (acceptor) and pInvitee (inviter). Allocates bidirectional player-list entries, checks PLAYERLIST_IsPartied result: if not fully partied sends 0x8B relationship packets and returns. Otherwise allocates a new party (if invitee has none) or joins the existing one via PARTY_AddUnitToParty, refreshes all relationship states, sends a join event (bParam=8) to acceptor's client, and iterates all units to assign them to the party.
-void __fastcall PARTYSCREEN_AcceptPartyInvite(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pInvitee, uint32_t dwUnused1, int * pnError);
-// @wasnamed PARTYSCREEN_AcceptPartyInvite - one name on two different functions.
-// @evidence The PLAYERLIST_IsPartied==4 path: calls
+// Processes acceptance of a party invite between pUnit (acceptor) and pInvitee (inviter). Allocates bidirectional player-list entries, checks IsPartied result: if not fully partied sends 0x8B relationship packets and returns. Otherwise allocates a new party (if invitee has none) or joins the existing one via AddUnitToParty, refreshes all relationship states, sends a join event (bParam=8) to acceptor's client, and iterates all units to assign them to the party.
+void __fastcall PartyScreenAcceptPartyInvite(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pInvitee, uint32_t dwUnused1, int * pnError);
+// @wasnamed PartyScreenAcceptPartyInvite - one name on two different functions.
+// @evidence The IsPartied==4 path: calls
 // SetPlayerRelationship in both directions and SendPlayerEvent type 6. It never touches party
 // membership. 005a5a30 (the ==2 path) allocates/joins a party and sends event 8.
 // @caveat neither has xrefs (both are dispatch-table entries), so which one Blizzard called
 // 'AcceptPartyInvite' is inferred from behaviour, not proven. What would settle it: the party-screen
 // packet handler table that references them, or the SendPlayerEvent event-code enum (6 vs 8).
-void __fastcall PARTYSCREEN_CancelPartyInvite(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pInvitee, uint32_t dwUnused1, int * pnError);
+void __fastcall PartyScreenCancelPartyInvite(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pInvitee, uint32_t dwUnused1, int * pnError);
 // @sourcefile .\PLAYER\PartyScreen.cpp
-void __fastcall PARTYSCREEN_SendPartyInvite(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint32_t dwUnused1, int * pnError);
+void __fastcall PartyScreenSendPartyInvite(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint32_t dwUnused1, int * pnError);
 // @sourcefile .\PLAYER\PartyScreen.cpp
-void __fastcall PARTY_SendPlayerLeftEvent(::SGAMEDATA * dwUnused, struct D2UnitStrc * pUnit, struct D2UnitStrc * pOther);
+void __fastcall PartySendPlayerLeftEvent(::SGAMEDATA * dwUnused, struct D2UnitStrc * pUnit, struct D2UnitStrc * pOther);
 void __fastcall SendPlayerPartyInfo(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
-// Passes PARTY_SendPlayerLeftEvent by address.
-void __fastcall PARTYSCREEN_LeaveParty(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint32_t dwArg, int * pnError);
+// Passes PartySendPlayerLeftEvent by address.
+void __fastcall PartyScreenLeaveParty(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint32_t dwArg, int * pnError);
 // @sourcefile .\PLAYER\PartyScreen.cpp
-void __fastcall PARTYSCREEN_SetHostileForPlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
+void __fastcall PartyScreenSetHostileForPlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
 // @sourcefile .\PLAYER\PartyScreen.cpp
-void __fastcall PARTYSCREEN_ToggleHostile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint32_t bWantHostile, int * pnError);
+void __fastcall PartyScreenToggleHostile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint32_t bWantHostile, int * pnError);
 void __fastcall SendAllPlayersPartyInfo(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-eD2ServerIncomingStatus __fastcall PARTYSCREEN_DispatchAction(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int nActionIndex, uint32_t dwTargetUnitId, uint32_t dwArg);
-int __fastcall PARTYSCREEN_ClearHostileRelation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
-void __fastcall PARTYSCREEN_SetHostileRelation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
-uint32_t __fastcall PLAYERSCREEN_CheckUnitsCanSeeEachOther(uint32_t dwUnused, struct D2UnitStrc * pUnit, struct D2UnitStrc * pOtherUnit);
+eD2ServerIncomingStatus __fastcall PartyScreenDispatchAction(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int nActionIndex, uint32_t dwTargetUnitId, uint32_t dwArg);
+int __fastcall PartyScreenClearHostileRelation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
+void __fastcall PartyScreenSetHostileRelation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
+uint32_t __fastcall CheckUnitsCanSeeEachOther(uint32_t dwUnused, struct D2UnitStrc * pUnit, struct D2UnitStrc * pOtherUnit);
 #endif // D2_MODULE_D2Game
 // 3 internal functions (defined in .cpp)
 

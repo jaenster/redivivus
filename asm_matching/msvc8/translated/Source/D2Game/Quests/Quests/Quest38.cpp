@@ -14,7 +14,7 @@
 
 namespace D2Game { namespace Quests { namespace QUESTS { namespace Quest38 {
 
-// Quest 38 (Duriel quest, Act 2) NPC dialogue callback. Checks whether a spoken NPC message index matches a known "first-time spoken" message for each Act 2 NPC (Warriv, Drognan, Fara, Greiz, Elzix, Geglash, Lysander, Meshif). If it does, calls PLAYER_SetSpokenWithNPC to record that the player has heard this NPC's intro, driving quest-info updates and conversation-state tracking.
+// Quest 38 (Duriel quest, Act 2) NPC dialogue callback. Checks whether a spoken NPC message index matches a known "first-time spoken" message for each Act 2 NPC (Warriv, Drognan, Fara, Greiz, Elzix, Geglash, Lysander, Meshif). If it does, calls SetSpokenWithNPC to record that the player has heard this NPC's intro, driving quest-info updates and conversation-state tracking.
 // 1.14d mac: 00221adf
 void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     eD2MonsterClassId nMonStatsId = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
@@ -22,48 +22,48 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     switch (nMonStatsId) {
       case MonsterUnitElzix:
         if (wMessageIndex == 0xcc || wMessageIndex == 0xcb) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
       case MonsterUnitGeglash:
         if (wMessageIndex == 0xe7 || wMessageIndex == 0xe6) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
       case MonsterUnitMeshif:
         if (wMessageIndex == 0xf2 || wMessageIndex == 0xf1) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
       case MonsterUnitFara:
         if (wMessageIndex == 0x108 || wMessageIndex == 0x107) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
       case MonsterUnitDrognan:
         if (wMessageIndex == 0x11e || wMessageIndex == 0x11d) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
       case MonsterUnitGreiz:
         if (wMessageIndex == 0xbe) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
       case MonsterUnitWarrivAct2:
         if (wMessageIndex == 0xd7) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
       case MonsterUnitLysander:
         if (wMessageIndex == 0x112) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
     }
 }
 
-// A2Q5 "Sisters to the Slaughter" (or equivalent Act II quest) gossip callback (index 0): maps Act II NPC class IDs (Warriv, Greiz, Lysander, Drognan, Fara, Elzix, Geglash, Meshif) to expected player classes. If the player has not yet spoken with the NPC (PLAYER_CheckIfSpokenWithNPC), queues a class-matched (flag=1) or generic (flag=0) gossip message via AddGossipMessageOnMonster. Mirrors the Q37 pattern for Act II NPCs.
+// A2Q5 "Sisters to the Slaughter" (or equivalent Act II quest) gossip callback (index 0): maps Act II NPC class IDs (Warriv, Greiz, Lysander, Drognan, Fara, Elzix, Geglash, Meshif) to expected player classes. If the player has not yet spoken with the NPC (CheckIfSpokenWithNPC), queues a class-matched (flag=1) or generic (flag=0) gossip message via AddGossipMessageOnMonster. Mirrors the Q37 pattern for Act II NPCs.
 // 1.14d mac: 00221c94
 void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     eD2MonsterClassId nMonStatsId;
@@ -108,7 +108,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       break;
     }
 
-    BOOL bSpoken = PLAYER::PlayerIntro::PLAYER_CheckIfSpokenWithNPC(pUnit, pQuestArgs->pGame, nMonStatsId);
+    BOOL bSpoken = PLAYER::PlayerIntro::CheckIfSpokenWithNPC(pUnit, pQuestArgs->pGame, nMonStatsId);
     if (bSpoken) {
       return;
     }

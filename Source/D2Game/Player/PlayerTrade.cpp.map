@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "Objects_OperateFn32_OpenStash",
+      "name": "OperateFuncOpenStash",
       "address": "00564cd0",
       "lines": [
         {
@@ -38,13 +38,13 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "Objects_OperateFn32_OpenStash",
+        "OperateFuncOpenStash",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "SetInteractInfo",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x77_TRADEREQUEST",
-        "ITEMMODE_RebuildBookScrollSkillQuantities"
+        "UnitGetClient",
+        "SendTradeRequest",
+        "RebuildBookScrollSkillQuantities"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "name": "GOLD_HandleStashGoldTransaction",
+      "name": "sGoldHandleStashGoldTransaction",
       "address": "00564d50",
       "lines": [
         {
@@ -72,18 +72,18 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "GOLD_HandleStashGoldTransaction",
+        "sGoldHandleStashGoldTransaction",
         "FindUnitFromTable",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "GetInteractInfo",
         "ClearInteractInfo",
-        "ITEMMODE_RebuildBookScrollSkillQuantities",
+        "RebuildBookScrollSkillQuantities",
         "StatsGetCurrentStat",
         "GetInventoryGoldLimit",
-        "ITEM_GiveGoldOrDrop",
+        "GiveGoldOrDrop",
         "ChangeGoldForPlayer",
-        "SetupUpdateEvent_AttachEventSound",
+        "InitUpdateEventAttachEventSound",
         "GetStashGoldLimit"
       ],
       "usedTypes": [
@@ -120,7 +120,7 @@
       ]
     },
     {
-      "name": "PLAYERTRADE_CompareUint32",
+      "name": "CompareUint32",
       "address": "00564f00",
       "lines": [
         {
@@ -130,7 +130,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "PLAYERTRADE_CompareUint32"
+        "CompareUint32"
       ],
       "usedTypes": [
         "uint32_t"
@@ -148,7 +148,7 @@
       ]
     },
     {
-      "name": "CUBE_RemoveAllCubeItems",
+      "name": "sCubeRemoveAllCubeItems",
       "address": "00564f30",
       "lines": [
         {
@@ -158,15 +158,15 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "CUBE_RemoveAllCubeItems",
+        "sCubeRemoveAllCubeItems",
         "GetFirstItem",
         "GetCarriedItem",
         "GetNextItem",
         "GetContainingInventoryPage",
         "SetServerSideFlag",
         "SetItemDataPreviousPage",
-        "Send0x9DRemoveItemFromContainer",
-        "ITEMMODE_DeleteItemFromInventory"
+        "SendRemoveItemFromContainer",
+        "DeleteItemFromInventory"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "name": "CUBE_CountCubeItems",
+      "name": "sCubeCountCubeItems",
       "address": "00564fd0",
       "lines": [
         {
@@ -203,7 +203,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "CUBE_CountCubeItems",
+        "sCubeCountCubeItems",
         "GetFirstItem",
         "GetCarriedItem",
         "GetNextItem",
@@ -224,7 +224,7 @@
       ]
     },
     {
-      "name": "CUBE_MatchInputDescriptorToCubeItems",
+      "name": "CubeMatchInputDescriptorToCubeItems",
       "address": "00565010",
       "lines": [
         {
@@ -234,7 +234,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "CUBE_MatchInputDescriptorToCubeItems",
+        "CubeMatchInputDescriptorToCubeItems",
         "ItemsGetLine",
         "GetFirstItem",
         "GetCarriedItem",
@@ -304,7 +304,7 @@
       ]
     },
     {
-      "name": "CUBE_ValidateRecipeInputs",
+      "name": "sCubeCheckRecipeInputs",
       "address": "005658c0",
       "lines": [
         {
@@ -314,9 +314,9 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "CUBE_ValidateRecipeInputs",
+        "sCubeCheckRecipeInputs",
         "memset",
-        "CUBE_MatchInputDescriptorToCubeItems"
+        "CubeMatchInputDescriptorToCubeItems"
       ],
       "usedTypes": [
         "D2CubeMainTxt",
@@ -345,7 +345,7 @@
       ]
     },
     {
-      "name": "ITEM_SelectRandomItemClassByType",
+      "name": "ItemSelectRandomItemClassByType",
       "address": "00565930",
       "lines": [
         {
@@ -355,7 +355,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "ITEM_SelectRandomItemClassByType",
+        "ItemSelectRandomItemClassByType",
         "ItemsGetSize",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -389,7 +389,7 @@
       ]
     },
     {
-      "name": "CUBE_SpecialOutput_CowPortalRecipe",
+      "name": "CubeSpecialOutputCowPortalRecipe",
       "address": "00565a80",
       "lines": [],
       "namespace": "D2Game::PLAYER::PlayerTrade",
@@ -412,7 +412,7 @@
       ]
     },
     {
-      "name": "CUBE_SpecialOutput_Unused2",
+      "name": "CubeSpecialOutput",
       "address": "00565a90",
       "lines": [],
       "namespace": "D2Game::PLAYER::PlayerTrade",
@@ -435,7 +435,7 @@
       ]
     },
     {
-      "name": "CUBE_SpecialOutput_Unused3",
+      "name": "CubeSpecialOutput2",
       "address": "00565aa0",
       "lines": [],
       "namespace": "D2Game::PLAYER::PlayerTrade",
@@ -458,7 +458,7 @@
       ]
     },
     {
-      "name": "CUBE_GenerateOutput",
+      "name": "CubeGenerateOutput",
       "address": "00565ab0",
       "lines": [
         {
@@ -468,25 +468,25 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "CUBE_GenerateOutput",
+        "CubeGenerateOutput",
         "StatsGetCurrentStat",
         "_alldiv",
         "ExperienceGetMaxLevel",
         "SetItemDataPage",
         "ChangeAnimMode",
-        "ITEM_CloneFromSerializedData",
-        "ITEMMOD_SelectMagicAffixVersioned",
+        "DuplicateFromSerializedData",
+        "SelectMagicAffixVersioned",
         "SetItemQuality",
         "SetRarePrefix",
         "SetRareSuffix",
         "GetItemQuality",
         "GetItemDataFileIndex",
         "GetItemDataItemLevel",
-        "ITEM_SelectRandomItemClassByType",
+        "ItemSelectRandomItemClassByType",
         "memset",
-        "ITEM_CreateItemInstance",
-        "ITEM_InitItemBaseStats",
-        "ITEM_RemoveRuneword",
+        "CreateItemInstance",
+        "InitItemBaseStats",
+        "RemoveRuneword",
         "GetFirstItem",
         "GetNextItem",
         "GetCarriedItem",
@@ -496,17 +496,17 @@
         "SetUnitStat",
         "CheckItemFlag",
         "GetUnitStat",
-        "ITEMMODE_ProcessItemFlags",
-        "ITEMMODE_RechargeItem",
+        "ProcessItemFlags",
+        "RechargeItem",
         "GetItemDataD2ItemFlag",
         "GetMaxSockCount",
         "EditItemDataItemFlag",
-        "ITEM_RollSocketCount",
+        "RollSocketCount",
         "__security_check_cookie",
-        "SUNIT_GetClient",
-        "CUBE_RemoveAllCubeItems",
-        "SetupUpdateEvent_AttachEventSound",
-        "SERVER_ItemToInventory",
+        "UnitGetClient",
+        "sCubeRemoveAllCubeItems",
+        "InitUpdateEventAttachEventSound",
+        "ItemToInventory",
         "FreeServerUnit",
         "ItemsGetLine",
         "OnStaffAssembledViaCube",
@@ -557,7 +557,7 @@
       ]
     },
     {
-      "name": "GetDateUnused",
+      "name": "GetDate",
       "address": "005665b0",
       "lines": [
         {
@@ -567,7 +567,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "GetDateUnused"
+        "GetDate"
       ],
       "usedTypes": [
         "_SYSTEMTIME"
@@ -581,7 +581,7 @@
       ]
     },
     {
-      "name": "CUBE_MatchAndExecuteRecipe",
+      "name": "sCubeMatchAndExecuteRecipe",
       "address": "005665f0",
       "lines": [
         {
@@ -591,17 +591,17 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "CUBE_MatchAndExecuteRecipe",
+        "sCubeMatchAndExecuteRecipe",
         "GetRecipeCount",
-        "CUBE_CountCubeItems",
+        "sCubeCountCubeItems",
         "GetRecipeByIndex",
         "GetClassId",
         "ItemStatCostGetLine",
         "StatsGetCurrentStat",
         "GetUnitStat",
         "GetStatBonusFromLists",
-        "CUBE_ValidateRecipeInputs",
-        "CUBE_GenerateOutput"
+        "sCubeCheckRecipeInputs",
+        "CubeGenerateOutput"
       ],
       "usedTypes": [
         "D2CubeMainTxt",
@@ -628,7 +628,7 @@
       ]
     },
     {
-      "name": "CUBE_HandleTransmuteButtonClick",
+      "name": "sCubeHandleTransmuteButtonClick",
       "address": "00566ae0",
       "lines": [
         {
@@ -638,11 +638,11 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "CUBE_HandleTransmuteButtonClick",
+        "sCubeHandleTransmuteButtonClick",
         "GetInteractInfo",
         "ClearInteractInfo",
-        "ITEMMODE_RebuildBookScrollSkillQuantities",
-        "CUBE_MatchAndExecuteRecipe"
+        "RebuildBookScrollSkillQuantities",
+        "sCubeMatchAndExecuteRecipe"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -668,7 +668,7 @@
       ]
     },
     {
-      "name": "InitCopyInventoryForTrade",
+      "name": "sInitCopyInventoryForTrade",
       "address": "00566b30",
       "lines": [
         {
@@ -678,7 +678,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "InitCopyInventoryForTrade",
+        "sInitCopyInventoryForTrade",
         "GetPlayerData",
         "AllocServerMemory",
         "GetCopyInventory",
@@ -708,7 +708,7 @@
       ]
     },
     {
-      "name": "PLRTRADE_FreeTradeCopyInventory",
+      "name": "PlrTradeFreeTradeCopyInventory",
       "address": "00566bf0",
       "lines": [
         {
@@ -718,7 +718,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "PLRTRADE_FreeTradeCopyInventory",
+        "PlrTradeFreeTradeCopyInventory",
         "GetPlayerData",
         "FreeServerMemory"
       ],
@@ -753,8 +753,8 @@
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
         "SendRemoveItemDisplayPacket0x92",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_CMD_BYTE_INT"
+        "UnitGetClient",
+        "SendCmdByteInt"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -780,7 +780,7 @@
       ]
     },
     {
-      "name": "TRADE_RestoreInventoryFromBackup",
+      "name": "TradeRestoreInventoryFromBackup",
       "address": "00566cc0",
       "lines": [
         {
@@ -790,11 +790,11 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "TRADE_RestoreInventoryFromBackup",
+        "TradeRestoreInventoryFromBackup",
         "GetPlayerData",
         "Unknown5",
-        "EVENT_RemoveUnitTimersByType",
-        "PLRSAVE_DispatchItemLoadByFormat",
+        "RemoveUnitTimersByType",
+        "PlrSaveDispatchItemLoadByFormat",
         "StatsGetCurrentStat",
         "ChangeGoldForPlayer",
         "GetInstructionPointer",
@@ -834,8 +834,8 @@
       "calledFunctions": [
         "SendEventMsg",
         "SStrCopy",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x5A_SYSTEMMSG",
+        "UnitGetClient",
+        "SendSystemMsg",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -861,7 +861,7 @@
       ]
     },
     {
-      "name": "CUBE_HasAnyItemsInCube",
+      "name": "sCubeHasAnyItemsInCube",
       "address": "00566e20",
       "lines": [
         {
@@ -871,7 +871,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "CUBE_HasAnyItemsInCube",
+        "sCubeHasAnyItemsInCube",
         "GetFirstItem",
         "GetNextItem",
         "GetCarriedItem",
@@ -910,8 +910,8 @@
         "DrlgRoomGetLevelIdFromRoom",
         "IsTownLevelId",
         "SetInteractInfo",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x77_TRADEREQUEST",
+        "UnitGetClient",
+        "SendTradeRequest",
         "ClearInteractInfo"
       ],
       "usedTypes": [
@@ -941,7 +941,7 @@
       ]
     },
     {
-      "name": "TRADE_SendTradeCompleteToPlayers",
+      "name": "TradeSendTradeCompleteToPlayers",
       "address": "00567020",
       "lines": [
         {
@@ -951,9 +951,9 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "TRADE_SendTradeCompleteToPlayers",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x77_TRADEREQUEST"
+        "TradeSendTradeCompleteToPlayers",
+        "UnitGetClient",
+        "SendTradeRequest"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -981,7 +981,7 @@
       ]
     },
     {
-      "name": "SetStatsOnEar",
+      "name": "sSetStatsOnEar",
       "address": "00567070",
       "lines": [
         {
@@ -991,7 +991,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "SetStatsOnEar",
+        "sSetStatsOnEar",
         "GetItemDataType",
         "GetItemDataPlayerName",
         "SetPlayerName",
@@ -1022,7 +1022,7 @@
       ]
     },
     {
-      "name": "LoopsOverAllItemsAndPutInInventory",
+      "name": "sLoopsOverAllItemsAndPutInInventory",
       "address": "005670e0",
       "lines": [
         {
@@ -1032,26 +1032,26 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "LoopsOverAllItemsAndPutInInventory",
-        "SUNIT_GetClient",
-        "CLIENT_TestFileFlags",
+        "sLoopsOverAllItemsAndPutInInventory",
+        "UnitGetClient",
+        "TestFileFlags",
         "GetFirstItem",
         "GetCarriedItem",
         "GetNextItem",
         "GetContainingInventoryPage",
-        "ITEM_CloneFromSerializedData",
-        "SetStatsOnEar",
+        "DuplicateFromSerializedData",
+        "sSetStatsOnEar",
         "ChangeAnimMode",
         "SetItemDataPage",
-        "SERVER_ItemToInventory",
-        "ITEMMODE_HasSocketedItems",
-        "ITEMMODE_ProcessCorpsePickup",
-        "NET_D2GS_SERVER_Send_0x77_TRADEREQUEST",
-        "ITEMMODE_ResetBookScrollSkillQuantity",
+        "ItemToInventory",
+        "HasSocketedItems",
+        "ProcessCorpsePickup",
+        "SendTradeRequest",
+        "ResetBookScrollSkillQuantity",
         "SetServerSideFlag",
         "SetItemDataPreviousPage",
-        "Send0x9DRemoveItemFromContainer",
-        "ITEMMODE_DeleteItemFromInventory"
+        "SendRemoveItemFromContainer",
+        "DeleteItemFromInventory"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1078,7 +1078,7 @@
       ]
     },
     {
-      "name": "HasMercItems",
+      "name": "sHasMercItems",
       "address": "005672d0",
       "lines": [
         {
@@ -1088,12 +1088,12 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "HasMercItems",
+        "sHasMercItems",
         "GetFirstItem",
         "GetCarriedItem",
         "GetNextItem",
         "GetContainingInventoryPage",
-        "SERVER_CheckIfPickable"
+        "CheckIfPickable"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1117,7 +1117,7 @@
       ]
     },
     {
-      "name": "CUBE_OnCubeInteractionEnd",
+      "name": "CubeOnCubeInteractionEnd",
       "address": "00567330",
       "lines": [
         {
@@ -1127,9 +1127,9 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "CUBE_OnCubeInteractionEnd",
+        "CubeOnCubeInteractionEnd",
         "ClearInteractInfo",
-        "ITEMMODE_RebuildBookScrollSkillQuantities"
+        "RebuildBookScrollSkillQuantities"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1148,7 +1148,7 @@
       ]
     },
     {
-      "name": "CreateStructure0xc",
+      "name": "sCreateStructure0xc",
       "address": "00567350",
       "lines": [
         {
@@ -1158,7 +1158,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "CreateStructure0xc",
+        "sCreateStructure0xc",
         "GetPlayerData",
         "AllocServerMemory"
       ],
@@ -1211,7 +1211,7 @@
       ]
     },
     {
-      "name": "SetUidOther",
+      "name": "sSetUidOther",
       "address": "005673c0",
       "lines": [
         {
@@ -1221,7 +1221,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "SetUidOther",
+        "sSetUidOther",
         "GetPlayerData"
       ],
       "usedTypes": [
@@ -1246,7 +1246,7 @@
       ]
     },
     {
-      "name": "SERVER_TradeTransferItemToCursor",
+      "name": "TradeTransferItemToCursor",
       "address": "00567400",
       "lines": [
         {
@@ -1256,17 +1256,17 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "SERVER_TradeTransferItemToCursor",
+        "TradeTransferItemToCursor",
         "GetInteractInfo",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x77_TRADEREQUEST",
+        "UnitGetClient",
+        "SendTradeRequest",
         "FindUnitFromTable",
-        "SetUidOther",
-        "SERVER_TakeItemToCursor",
+        "sSetUidOther",
+        "TakeItemToCursor",
         "GetPlayerData",
         "GetTickCount",
-        "NET_D2GS_SERVER_Send_0x79_TRADEGOLD",
-        "TRADE_SendTradeCompleteToPlayers"
+        "SendTradeGold",
+        "TradeSendTradeCompleteToPlayers"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1334,7 +1334,7 @@
       ]
     },
     {
-      "name": "PLRTRADE_ValidateAndInitiateTrade",
+      "name": "PlrTradeCheckAndInitiateTrade",
       "address": "00567620",
       "lines": [
         {
@@ -1344,7 +1344,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "PLRTRADE_ValidateAndInitiateTrade",
+        "PlrTradeCheckAndInitiateTrade",
         "GetPlayerData",
         "GetInteractInfo",
         "FindUnitFromTable",
@@ -1356,12 +1356,12 @@
         "ItemsGetLine",
         "CheckItemFlag",
         "GetItemQuality",
-        "CUBE_HasAnyItemsInCube",
+        "sCubeHasAnyItemsInCube",
         "SendEventMsg",
         "HasQuestItem",
         "SetEvent",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x77_TRADEREQUEST"
+        "UnitGetClient",
+        "SendTradeRequest"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1390,7 +1390,7 @@
       ]
     },
     {
-      "name": "PLAYERTRADE_CheckNoEquippedTradeItems",
+      "name": "CheckNoEquippedTradeItems",
       "address": "00567840",
       "lines": [
         {
@@ -1400,7 +1400,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "PLAYERTRADE_CheckNoEquippedTradeItems",
+        "CheckNoEquippedTradeItems",
         "GetInteractInfo",
         "GetFirstItem",
         "GetNextItem",
@@ -1474,18 +1474,18 @@
       "calledFunctions": [
         "RemoveTradeItemMabye",
         "GetPlayerData",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_CMD_BYTE_INT",
+        "UnitGetClient",
+        "SendCmdByteInt",
         "IterateAllUnits",
         "GetFirstItem",
         "GetCarriedItem",
         "GetNextItem",
-        "ITEMMODE_ResetBookScrollSkillQuantity",
+        "ResetBookScrollSkillQuantity",
         "UpsertToUpdateList",
         "EditItemDataD2ItemCmd",
         "INVENTORYGetHandItem",
-        "ITEMMODE_RemoveEquippedItemsAndStats",
-        "TRADE_RestoreInventoryFromBackup"
+        "RemoveEquippedItemsAndStats",
+        "TradeRestoreInventoryFromBackup"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1512,7 +1512,7 @@
       ]
     },
     {
-      "name": "PLRTRADE_CancelTradeAndCleanup",
+      "name": "PlrTradeCancelTradeAndCleanup",
       "address": "005679e0",
       "lines": [
         {
@@ -1522,15 +1522,15 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "PLRTRADE_CancelTradeAndCleanup",
+        "PlrTradeCancelTradeAndCleanup",
         "RefreshInventory",
         "ClearInteractInfo",
         "RemoveTradeItemMabye",
-        "PLRTRADE_FreeTradeCopyInventory",
-        "ITEMMODE_RebuildBookScrollSkillQuantities",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x77_TRADEREQUEST",
-        "EVENT_RemoveUnitTimersByType",
+        "PlrTradeFreeTradeCopyInventory",
+        "RebuildBookScrollSkillQuantities",
+        "UnitGetClient",
+        "SendTradeRequest",
+        "RemoveUnitTimersByType",
         "SetEvent"
       ],
       "usedTypes": [
@@ -1569,7 +1569,7 @@
       ]
     },
     {
-      "name": "PLRTRADE_ResetTradeState",
+      "name": "sPlrTradeResetTradeState",
       "address": "00567b00",
       "lines": [
         {
@@ -1579,13 +1579,13 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "PLRTRADE_ResetTradeState",
-        "ITEMMODE_RebuildBookScrollSkillQuantities",
+        "sPlrTradeResetTradeState",
+        "RebuildBookScrollSkillQuantities",
         "RefreshInventory",
         "RemoveTradeItemMabye",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x79_TRADEGOLD",
-        "NET_D2GS_SERVER_Send_0x77_TRADEREQUEST",
+        "UnitGetClient",
+        "SendTradeGold",
+        "SendTradeRequest",
         "SetEvent"
       ],
       "usedTypes": [
@@ -1620,7 +1620,7 @@
       ]
     },
     {
-      "name": "PLRTRADE_ExecuteTrade",
+      "name": "sPlrTradeExecuteTrade",
       "address": "00567c70",
       "lines": [
         {
@@ -1630,21 +1630,21 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "PLRTRADE_ExecuteTrade",
+        "sPlrTradeExecuteTrade",
         "StatsGetCurrentStat",
-        "PLRTRADE_ResetTradeState",
+        "sPlrTradeResetTradeState",
         "GetInventoryGoldLimit",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x77_TRADEREQUEST",
+        "UnitGetClient",
+        "SendTradeRequest",
         "CanItemsBeTraded",
-        "HasMercItems",
+        "sHasMercItems",
         "SetEvent",
-        "LoopsOverAllItemsAndPutInInventory",
+        "sLoopsOverAllItemsAndPutInInventory",
         "ChangeGoldForPlayer",
-        "ITEM_GiveGoldOrDrop",
+        "GiveGoldOrDrop",
         "ClearInteractInfo",
-        "PLRTRADE_FreeTradeCopyInventory",
-        "ITEMMODE_RebuildBookScrollSkillQuantities"
+        "PlrTradeFreeTradeCopyInventory",
+        "RebuildBookScrollSkillQuantities"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1693,26 +1693,26 @@
         "ClickButton",
         "__security_check_cookie",
         "GetInteractInfo",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x77_TRADEREQUEST",
-        "GOLD_HandleStashGoldTransaction",
-        "CUBE_HandleTransmuteButtonClick",
+        "UnitGetClient",
+        "SendTradeRequest",
+        "sGoldHandleStashGoldTransaction",
+        "sCubeHandleTransmuteButtonClick",
         "FindUnitFromTable",
-        "ITEM_HasPendingInventoryUpdates",
+        "ItemHasPendingInventoryUpdates",
         "GetPlayerData",
-        "PLRTRADE_CancelTradeAndCleanup",
+        "PlrTradeCancelTradeAndCleanup",
         "GetTickCount",
         "IsClassicGameCompleted",
-        "TRADE_SendTradeCompleteToPlayers",
-        "InitCopyInventoryForTrade",
+        "TradeSendTradeCompleteToPlayers",
+        "sInitCopyInventoryForTrade",
         "GetCharName",
-        "NET_D2GS_SERVER_Send_0x78_TRADENAME",
-        "PLRTRADE_FreeTradeCopyInventory",
+        "SendTradeName",
+        "PlrTradeFreeTradeCopyInventory",
         "INVENTORYGetHandItem",
-        "PLRTRADE_ExecuteTrade",
+        "sPlrTradeExecuteTrade",
         "StatsGetCurrentStat",
         "GetInventoryGoldLimit",
-        "NET_D2GS_SERVER_Send_0x79_TRADEGOLD"
+        "SendTradeGold"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1747,7 +1747,7 @@
       ]
     },
     {
-      "name": "PLRTRADE_AbortTrade",
+      "name": "PlrTradeAbortTrade",
       "address": "00568640",
       "lines": [
         {
@@ -1757,16 +1757,16 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "PLRTRADE_AbortTrade",
+        "PlrTradeAbortTrade",
         "GetInteractInfo",
         "FindUnitFromTable",
         "ClearInteractInfo",
         "GetPlayerData",
         "SetEvent",
         "RemoveTradeItemMabye",
-        "PLRTRADE_FreeTradeCopyInventory",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x77_TRADEREQUEST"
+        "PlrTradeFreeTradeCopyInventory",
+        "UnitGetClient",
+        "SendTradeRequest"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1789,12 +1789,12 @@
       ]
     },
     {
-      "name": "thunk_PLRTRADE_AbortTrade",
+      "name": "PlrTradeAbortTradeThunk",
       "address": "00568760",
       "lines": [],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "PLRTRADE_AbortTrade"
+        "PlrTradeAbortTrade"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1812,7 +1812,7 @@
       ]
     },
     {
-      "name": "PLRTRADE_AddItemToTrade",
+      "name": "PlrTradeAddItemToTrade",
       "address": "00568770",
       "lines": [
         {
@@ -1822,25 +1822,25 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "PLRTRADE_AddItemToTrade",
+        "PlrTradeAddItemToTrade",
         "GetInteractInfo",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x77_TRADEREQUEST",
+        "UnitGetClient",
+        "SendTradeRequest",
         "FindUnitFromTable",
-        "ITEM_CloneFromSerializedData",
+        "DuplicateFromSerializedData",
         "GetXPos",
         "GetYPos",
         "ChangeAnimMode",
         "SetItemDataPage",
-        "SERVER_ItemToInventory",
-        "ITEMMODE_HasSocketedItems",
-        "ITEMMODE_ProcessCorpsePickup",
-        "CreateStructure0xc",
+        "ItemToInventory",
+        "HasSocketedItems",
+        "ProcessCorpsePickup",
+        "sCreateStructure0xc",
         "GetPlayerData",
-        "NET_D2GS_SERVER_Send_0x79_TRADEGOLD",
-        "TRADE_SendTradeCompleteToPlayers",
-        "ITEM_DeleteItemAndFreeUnit",
-        "PLRTRADE_CancelTradeAndCleanup"
+        "SendTradeGold",
+        "TradeSendTradeCompleteToPlayers",
+        "DeleteItemAndFreeUnit",
+        "PlrTradeCancelTradeAndCleanup"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1869,7 +1869,7 @@
       ]
     },
     {
-      "name": "PLRTRADE_ProcessTradeStateTick",
+      "name": "PlrTradeProcessTradeStateTick",
       "address": "005689d0",
       "lines": [
         {
@@ -1879,16 +1879,16 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
-        "PLRTRADE_ProcessTradeStateTick",
+        "PlrTradeProcessTradeStateTick",
         "GetPlayerData",
         "SetEvent",
         "GetInteractInfo",
         "FindUnitFromTable",
-        "ITEM_HasPendingInventoryUpdates",
-        "PLRTRADE_CancelTradeAndCleanup",
+        "ItemHasPendingInventoryUpdates",
+        "PlrTradeCancelTradeAndCleanup",
         "GetTickCount",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x77_TRADEREQUEST"
+        "UnitGetClient",
+        "SendTradeRequest"
       ],
       "usedTypes": [
         "D2ClientStrc",

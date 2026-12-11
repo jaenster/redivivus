@@ -55,7 +55,7 @@
       ]
     },
     {
-      "name": "LINKLIST_InsertBefore",
+      "name": "LinkListInsertBefore",
       "address": "00564210",
       "lines": [
         {
@@ -65,7 +65,7 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "LINKLIST_InsertBefore",
+        "LinkListInsertBefore",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "name": "TASK_LinkTaskToList",
+      "name": "LinkTaskToList",
       "address": "00564250",
       "lines": [
         {
@@ -96,8 +96,8 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "LINKLIST_InsertBefore",
-        "TASK_LinkTaskToList",
+        "LinkListInsertBefore",
+        "LinkTaskToList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "name": "LINKLIST_AppendToList",
+      "name": "LinkListAppendToList",
       "address": "00564290",
       "lines": [
         {
@@ -129,7 +129,7 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "LINKLIST_AppendToList",
+        "LinkListAppendToList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -151,7 +151,7 @@
       ]
     },
     {
-      "name": "TASK_UnlinkTaskFromList",
+      "name": "UnlinkTaskFromList",
       "address": "005642e0",
       "lines": [
         {
@@ -161,7 +161,7 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "TASK_UnlinkTaskFromList",
+        "UnlinkTaskFromList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -179,7 +179,7 @@
       ]
     },
     {
-      "name": "TASK_GetTimestamp",
+      "name": "GetTimestamp",
       "address": "00564340",
       "lines": [
         {
@@ -189,7 +189,7 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "TASK_GetTimestamp",
+        "GetTimestamp",
         "_allmul",
         "_alldiv",
         "GetTickCount"
@@ -202,7 +202,7 @@
       "dh": "9eea579e"
     },
     {
-      "name": "TASK_EnterQueueCriticalSection",
+      "name": "EnterQueueCriticalSection",
       "address": "00564390",
       "lines": [
         {
@@ -212,7 +212,7 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "TASK_EnterQueueCriticalSection"
+        "EnterQueueCriticalSection"
       ],
       "usedTypes": [
         "D2TaskQueueSlotStrc",
@@ -227,7 +227,7 @@
       ]
     },
     {
-      "name": "TASK_LeaveQueueCriticalSection",
+      "name": "LeaveQueueCriticalSection",
       "address": "005643c0",
       "lines": [
         {
@@ -237,8 +237,8 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "TASK_EnterQueueCriticalSection",
-        "TASK_LeaveQueueCriticalSection",
+        "EnterQueueCriticalSection",
+        "LeaveQueueCriticalSection",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -255,7 +255,7 @@
       ]
     },
     {
-      "name": "TASK_InsertTaskAtTimestamp",
+      "name": "sInsertTaskAtTimestamp",
       "address": "00564400",
       "lines": [
         {
@@ -265,7 +265,7 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "TASK_InsertTaskAtTimestamp",
+        "sInsertTaskAtTimestamp",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -293,7 +293,7 @@
       ]
     },
     {
-      "name": "TASK_MoveTasksToSlotAndLinkSlot",
+      "name": "MoveTasksToSlotAndLinkSlot",
       "address": "00564460",
       "lines": [
         {
@@ -303,8 +303,8 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "TASK_AllocateTaskQueue",
-        "TASK_MoveTasksToSlotAndLinkSlot",
+        "AllocTaskQueue",
+        "MoveTasksToSlotAndLinkSlot",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -325,7 +325,7 @@
       ]
     },
     {
-      "name": "TASK_GameTickCallback",
+      "name": "GameTickCallback",
       "address": "005645e0",
       "lines": [
         {
@@ -335,23 +335,23 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "TASK_GameTickCallback",
-        "QSERVER_FindAndLockGame",
+        "GameTickCallback",
+        "QServerFindAndLockGame",
         "ServerGameLoop",
         "FlushAllClientPackets",
         "LogMgrGetHighResolutionTime",
         "GetTickCount",
         "Unlock",
-        "TASK_InsertTaskAtTimestamp",
+        "sInsertTaskAtTimestamp",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated",
-        "SERVERCMD_SendSingleBytePacket",
+        "SendConnectionTerminated",
+        "SendSingleBytePacket",
         "CleanUpClient",
-        "QSERVER_DestroyGameByToken",
-        "TASK_UnlinkTaskFromList",
-        "TASK_LinkTaskToList",
+        "QServerDestroyGameByToken",
+        "UnlinkTaskFromList",
+        "LinkTaskToList",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -377,7 +377,7 @@
       ]
     },
     {
-      "name": "thunk_QueryPerformanceFrequency_B",
+      "name": "QueryPerformanceFrequencyBThunk",
       "address": "00564870",
       "lines": [
         {
@@ -387,12 +387,12 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "thunk_QueryPerformanceFrequency_B"
+        "QueryPerformanceFrequencyBThunk"
       ],
       "dh": "9f743b62"
     },
     {
-      "name": "TASK_FreeAllSlots",
+      "name": "FreeAllSlots",
       "address": "00564890",
       "lines": [
         {
@@ -402,7 +402,7 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "TASK_FreeAllSlots",
+        "FreeAllSlots",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -417,7 +417,7 @@
       "dh": "8d60aab0"
     },
     {
-      "name": "TASK_Nop_Unref_00564940",
+      "name": "Unknown1",
       "address": "00564940",
       "lines": [
         {
@@ -427,7 +427,7 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "TASK_Nop_Unref_00564940"
+        "Unknown1"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -452,7 +452,7 @@
       "namespace": "D2Game::GAME::Task"
     },
     {
-      "name": "TASK_AllocateTaskQueue",
+      "name": "AllocTaskQueue",
       "address": "00564960",
       "lines": [
         {
@@ -462,9 +462,9 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "TASK_AllocateTaskQueue",
+        "AllocTaskQueue",
         "AllocServerMemory",
-        "TASK_MoveTasksToSlotAndLinkSlot"
+        "MoveTasksToSlotAndLinkSlot"
       ],
       "usedTypes": [
         "D2TaskQueueSlotStrc",
@@ -473,7 +473,7 @@
       "dh": "fc6c6ddb"
     },
     {
-      "name": "TASK_EnqueueGameTask",
+      "name": "EnqueueGameTask",
       "address": "00564a00",
       "lines": [
         {
@@ -483,8 +483,8 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "TASK_GetTimestamp",
-        "TASK_EnqueueGameTask",
+        "GetTimestamp",
+        "EnqueueGameTask",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -513,7 +513,7 @@
       ]
     },
     {
-      "name": "TASK_DequeueReadyTask",
+      "name": "DequeueReadyTask",
       "address": "00564b20",
       "lines": [
         {
@@ -523,9 +523,9 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "TASK_DequeueReadyTask",
-        "TASK_GetTimestamp",
-        "TASK_UnlinkTaskFromList",
+        "DequeueReadyTask",
+        "GetTimestamp",
+        "UnlinkTaskFromList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -550,7 +550,7 @@
       ]
     },
     {
-      "name": "TASK_GetTimeUntilNextTask",
+      "name": "GetTimeUntilNextTask",
       "address": "00564be0",
       "lines": [
         {
@@ -560,8 +560,8 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "TASK_GetTimeUntilNextTask",
-        "TASK_GetTimestamp",
+        "GetTimeUntilNextTask",
+        "GetTimestamp",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -580,7 +580,7 @@
       ]
     },
     {
-      "name": "TASK_Dispatch",
+      "name": "Dispatch",
       "address": "00564c70",
       "lines": [
         {
@@ -590,11 +590,11 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "TASK_Dispatch",
+        "Dispatch",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TASK_GameTickCallback"
+        "GameTickCallback"
       ],
       "usedTypes": [
         "D2TaskNodeStrc",
@@ -613,7 +613,7 @@
       ]
     },
     {
-      "name": "TASK_ReturnTrue",
+      "name": "CanSaveItem",
       "address": "00564ca0",
       "lines": [
         {
@@ -623,12 +623,12 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "TASK_ReturnTrue"
+        "CanSaveItem"
       ],
       "dh": "3fcd12a0"
     },
     {
-      "name": "TASK_Nop",
+      "name": "Unknown3",
       "address": "00564cb0",
       "lines": [
         {
@@ -638,7 +638,7 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "TASK_Nop"
+        "Unknown3"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -652,7 +652,7 @@
       ]
     },
     {
-      "name": "StaticInit_CriticalSection_0088caa8",
+      "name": "StaticInitGameTaskCriticalSection",
       "address": "006caf70",
       "lines": [
         {
@@ -662,13 +662,13 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "StaticInit_CriticalSection_0088caa8",
+        "StaticInitGameTaskCriticalSection",
         "atexit"
       ],
       "dh": "c3b2c898"
     },
     {
-      "name": "StaticInit_aTaskQueueCriticalSections",
+      "name": "StaticInitTaskQueueCriticalSections",
       "address": "006caf90",
       "lines": [
         {
@@ -678,13 +678,13 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "StaticInit_aTaskQueueCriticalSections",
+        "StaticInitTaskQueueCriticalSections",
         "atexit"
       ],
       "dh": "0f466690"
     },
     {
-      "name": "StaticFini_CriticalSection_0088caa8",
+      "name": "StaticFiniGameTaskCriticalSection",
       "address": "006cb490",
       "lines": [
         {
@@ -694,12 +694,12 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "StaticFini_CriticalSection_0088caa8"
+        "StaticFiniGameTaskCriticalSection"
       ],
       "dh": "d60e7447"
     },
     {
-      "name": "StaticFini_aTaskQueueCriticalSections",
+      "name": "StaticFiniTaskQueueCriticalSections",
       "address": "006cb4a0",
       "lines": [
         {
@@ -709,7 +709,7 @@
       ],
       "namespace": "D2Game::GAME::Task",
       "calledFunctions": [
-        "StaticFini_aTaskQueueCriticalSections"
+        "StaticFiniTaskQueueCriticalSections"
       ],
       "dh": "de93b413"
     }

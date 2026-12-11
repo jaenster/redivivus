@@ -329,7 +329,7 @@ void __fastcall PlayerSetGoldenBirdQuestState(::SGAMEDATA * pGame, D2UnitStrc * 
 static D2_INLINE int __stdcall PartySetGoldenBirdState(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     const uint16_t nPartyId = UNIT::SUnit::GetPartyId(pUnit);
     if (nPartyId != 0xffff) {
-      UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)PlayerSetGoldenBirdQuestState, nullptr);
+      UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)PlayerSetGoldenBirdQuestState, nullptr);
     }
 
     return 0;
@@ -514,7 +514,7 @@ void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 
     /* SetQuestState Step0x06(6) -- mark Jade-first-pickup handled (one-shot guard)
                           */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_Step0x06);
-    UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pQuestArgs->pPlayer, 0x48, pQuestArgs->pPlayer);
+    UNIT::SUnit::InitUpdateEventAttachEventSound(pQuestArgs->pPlayer, 0x48, pQuestArgs->pPlayer);
 }
 
 // SequenceFilter -- Golden Bird quest-sequence gate. Only proceeds if state flag==5 (completed)
@@ -741,7 +741,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     }
 
     pQuestArgs->pTarget->dwDropItemCode = 0x2034336a;
-    D2UnitStrc* pPlayerData = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pQuestData->pGame, pQuestArgs->pTarget, QUALITY_NORMAL, &nDroppedItemGUID, nullptr, -1, 0);
+    D2UnitStrc* pPlayerData = ITEMS::Items::Drop::RewardItemToDrop(pQuestData->pGame, pQuestArgs->pTarget, QUALITY_NORMAL, &nDroppedItemGUID, nullptr, -1, 0);
     if (pPlayerData) {
       pQuestData->sStateFunctions.fpQuestStateHandler[8] = (QUESTCALLBACKFN)0x0;
       pQuestSpecificDataA3Q5->nBirdItemCount++;

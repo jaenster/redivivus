@@ -74,7 +74,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2StatListExStrc {
     /* 0x48 */ D2StatInfoStrc sFullStats; // Combined/full stat array (base + all child contributions)
     /* 0x50 */ D2ChangedStatArrayStrc sChangedStats; // Array of changed packed stat IDs for network sync (4 bytes each)
     /* 0x58 */ int * pStateFlags; // Dynamic bitfield array: [0..N-1]=active states, [N..2N-1]=changed states
-    /* 0x5C */ void (__fastcall *fpCallback)(::SGAMEDATA *, struct D2UnitStrc *, struct D2UnitStrc *, eD2Skills, int32_t, int32_t); // Stat-change callback installed by AllocStatListEx. The only value ever stored in 1.14d is D2Game::ITEMS::ItemMode::STATSLISTEX_FunctionCallback @0055b800 (__fastcall: ECX=pGame, EDX=pUnit, then pItemOwner/eSkill/fOld/fNew on the stack), written from SERVER_InitPlayer and the monster alloc path. No indirect call through this field exists in 1.14d Game.exe.
+    /* 0x5C */ void (__fastcall *fpCallback)(::SGAMEDATA *, struct D2UnitStrc *, struct D2UnitStrc *, eD2Skills, int32_t, int32_t); // Stat-change callback installed by AllocStatListEx. The only value ever stored in 1.14d is D2Game::ITEMS::ItemMode::StatsListExFuncCallback @0055b800 (__fastcall: ECX=pGame, EDX=pUnit, then pItemOwner/eSkill/fOld/fNew on the stack), written from sInitPlayer and the monster alloc path. No indirect call through this field exists in 1.14d Game.exe.
     /* 0x60 */ struct SGAMEDATA * pGame; // Game context pointer
 }; __pragma(pack(pop)) D2_PACKED_END
 

@@ -32,10 +32,10 @@ DWORD __stdcall QSERVER_CooperativeThreadMain(void * lpThreadParam) {
     LeaveCriticalSection(&Game::gHostGameStateCs);
     while (!bExitingGame) {
       if (bEnteringGame) {
-        D2Game::GAME::Server::NET_D2GS_SERVER_HandleAnyIncomingPacket();
+        D2Game::GAME::Server::HandleAnyIncomingPacket();
         bHasActiveGames = D2Game::GAME::Server::SrvProcessAllGames(1);
         if (bHasActiveGames) {
-          D2Game::GAME::Server::QSERVER_DispatchAndCleanup(nullptr, 0);
+          D2Game::GAME::Server::QServerDispatchAndCleanup(nullptr, 0);
         }
       }
       if (bHasActiveGames) {
@@ -81,8 +81,8 @@ DWORD __stdcall QSERVER_CooperativeThreadMain(void * lpThreadParam) {
       LeaveCriticalSection(&Game::gHostGameStateCs);
     }
 
-    D2Game::GAME::Server::QSERVER_ShutdownAllGames();
-    D2Game::GAME::Server::QSERVER_DispatchAndCleanup(nullptr, 1);
+    D2Game::GAME::Server::QServerShutdownAllGames();
+    D2Game::GAME::Server::QServerDispatchAndCleanup(nullptr, 1);
     DeleteCriticalSection(&Game::gHostGameStateCs);
     OutputDebugStringA("Open server thread shut down\n");
     return 1;

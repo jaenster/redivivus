@@ -52,7 +52,7 @@
       ]
     },
     {
-      "name": "EVENT_GetDispatchBucketForFrame",
+      "name": "sGetDispatchBucketForFrame",
       "address": "00540b70",
       "lines": [
         {
@@ -62,7 +62,7 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_GetDispatchBucketForFrame"
+        "sGetDispatchBucketForFrame"
       ],
       "usedTypes": [
         "D2TimerStrc *",
@@ -87,7 +87,7 @@
       ]
     },
     {
-      "name": "EVENT_AllocTimerPool",
+      "name": "sAllocTimerPool",
       "address": "00540bb0",
       "lines": [
         {
@@ -97,7 +97,7 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_AllocTimerPool",
+        "sAllocTimerPool",
         "AllocServerMemory",
         "memset"
       ],
@@ -139,7 +139,7 @@
       ]
     },
     {
-      "name": "EVENT_GetTimerOrAllocNew",
+      "name": "sGetTimerOrAllocNew",
       "address": "00540c30",
       "lines": [
         {
@@ -149,8 +149,8 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_GetTimerOrAllocNew",
-        "EVENT_AllocTimerPool",
+        "sGetTimerOrAllocNew",
+        "sAllocTimerPool",
         "memset"
       ],
       "usedTypes": [
@@ -196,7 +196,7 @@
       ]
     },
     {
-      "name": "EVENT_RemoveAndRecycleTimer",
+      "name": "sRemoveAndRecycleTimer",
       "address": "00540cd0",
       "lines": [
         {
@@ -206,7 +206,7 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_RemoveAndRecycleTimer",
+        "sRemoveAndRecycleTimer",
         "SetTimerListIfUnitExists"
       ],
       "usedTypes": [
@@ -230,7 +230,7 @@
       ]
     },
     {
-      "name": "EVENT_AllocTimerToUnit",
+      "name": "sAllocTimerToUnit",
       "address": "00540df0",
       "lines": [
         {
@@ -240,8 +240,8 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_AllocTimerToUnit",
-        "EVENT_GetTimerOrAllocNew",
+        "sAllocTimerToUnit",
+        "sGetTimerOrAllocNew",
         "GetTimerList",
         "SetTimerListIfUnitExists"
       ],
@@ -264,7 +264,7 @@
       ]
     },
     {
-      "name": "EVENT_RemoveUnitTimersByType",
+      "name": "RemoveUnitTimersByType",
       "address": "00540e60",
       "lines": [
         {
@@ -274,9 +274,9 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "GetTimerList",
-        "EVENT_RemoveAndRecycleTimer"
+        "sRemoveAndRecycleTimer"
       ],
       "usedTypes": [
         "D2TimerStrc",
@@ -306,7 +306,7 @@
       ]
     },
     {
-      "name": "EVENT_RemoveCustomTimer",
+      "name": "RemoveCustomTimer",
       "address": "00540ea0",
       "lines": [
         {
@@ -316,9 +316,9 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_RemoveCustomTimer",
+        "RemoveCustomTimer",
         "GetTimerList",
-        "EVENT_RemoveAndRecycleTimer"
+        "sRemoveAndRecycleTimer"
       ],
       "usedTypes": [
         "D2TimerStrc",
@@ -348,7 +348,7 @@
       ]
     },
     {
-      "name": "EVENT_FreeAllTimersForUnit",
+      "name": "FreeAllTimersForUnit",
       "address": "00540ee0",
       "lines": [
         {
@@ -358,9 +358,9 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_FreeAllTimersForUnit",
+        "FreeAllTimersForUnit",
         "GetTimerList",
-        "EVENT_RemoveAndRecycleTimer",
+        "sRemoveAndRecycleTimer",
         "SetTimerListIfUnitExists"
       ],
       "usedTypes": [
@@ -381,7 +381,7 @@
       ]
     },
     {
-      "name": "EVENT_ClearTimerList",
+      "name": "ClearTimerList",
       "address": "00540f30",
       "lines": [
         {
@@ -391,9 +391,9 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_ClearTimerList",
+        "ClearTimerList",
         "GetTimerList",
-        "EVENT_FreeAllTimersForUnit",
+        "FreeAllTimersForUnit",
         "SetTimerListIfUnitExists"
       ],
       "usedTypes": [
@@ -414,7 +414,7 @@
       ]
     },
     {
-      "name": "EVENT_DispatchPlayerTimers",
+      "name": "sDispatchPlayerTimers",
       "address": "00540f60",
       "lines": [
         {
@@ -424,9 +424,9 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_DispatchPlayerTimers",
-        "PLAYEREVENT_DefaultCallback",
-        "EVENT_RemoveAndRecycleTimer"
+        "sDispatchPlayerTimers",
+        "DefaultCallback",
+        "sRemoveAndRecycleTimer"
       ],
       "usedTypes": [
         "D2TimerQueueStrc",
@@ -455,7 +455,7 @@
       ]
     },
     {
-      "name": "EVENT_DispatchMonsterTimers",
+      "name": "sDispatchMonsterTimers",
       "address": "00541060",
       "lines": [
         {
@@ -465,9 +465,9 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_DispatchMonsterTimers",
-        "MONSTEREVENT_DefaultCallback",
-        "EVENT_RemoveAndRecycleTimer"
+        "sDispatchMonsterTimers",
+        "DefaultCallback",
+        "sRemoveAndRecycleTimer"
       ],
       "usedTypes": [
         "D2TimerQueueStrc",
@@ -495,7 +495,7 @@
       ]
     },
     {
-      "name": "EVENT_DispatchObjectTimers",
+      "name": "sDispatchObjectTimers",
       "address": "00541160",
       "lines": [
         {
@@ -505,9 +505,9 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_DispatchObjectTimers",
-        "OBJECTEVENT_DefaultCallback",
-        "EVENT_RemoveAndRecycleTimer"
+        "sDispatchObjectTimers",
+        "DefaultCallback",
+        "sRemoveAndRecycleTimer"
       ],
       "usedTypes": [
         "D2TimerQueueStrc",
@@ -535,7 +535,7 @@
       ]
     },
     {
-      "name": "EVENT_DispatchMissileTimers",
+      "name": "sDispatchMissileTimers",
       "address": "00541240",
       "lines": [
         {
@@ -545,9 +545,9 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "MISSILEEVENT_DefaultCallback",
-        "EVENT_DispatchMissileTimers",
-        "EVENT_RemoveAndRecycleTimer"
+        "DefaultCallback",
+        "sDispatchMissileTimers",
+        "sRemoveAndRecycleTimer"
       ],
       "usedTypes": [
         "D2TimerQueueStrc",
@@ -575,7 +575,7 @@
       ]
     },
     {
-      "name": "EVENT_DispatchItemTimers",
+      "name": "sDispatchItemTimers",
       "address": "00541320",
       "lines": [
         {
@@ -585,9 +585,9 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_DispatchItemTimers",
-        "ITEMEVENT_DefaultCallback",
-        "EVENT_RemoveAndRecycleTimer"
+        "sDispatchItemTimers",
+        "DefaultCallback",
+        "sRemoveAndRecycleTimer"
       ],
       "usedTypes": [
         "D2TimerQueueStrc",
@@ -615,7 +615,7 @@
       ]
     },
     {
-      "name": "EVENT_FreeTimerQueue",
+      "name": "FreeTimerQueue",
       "address": "00541400",
       "lines": [
         {
@@ -625,7 +625,7 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_FreeTimerQueue",
+        "FreeTimerQueue",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -642,7 +642,7 @@
       ]
     },
     {
-      "name": "EVENT_AllocTimerQueue",
+      "name": "AllocTimerQueue",
       "address": "00541470",
       "lines": [
         {
@@ -652,11 +652,11 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_AllocTimerQueue",
-        "EVENT_FreeTimerQueue",
+        "AllocTimerQueue",
+        "FreeTimerQueue",
         "AllocServerMemory",
         "memset",
-        "EVENT_AllocTimerPool"
+        "sAllocTimerPool"
       ],
       "usedTypes": [
         "D2TimerListStrc",
@@ -672,7 +672,7 @@
       ]
     },
     {
-      "name": "EVENT_DispatchAllTimers",
+      "name": "DispatchAllTimers",
       "address": "005414d0",
       "lines": [
         {
@@ -682,12 +682,12 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_DispatchAllTimers",
-        "EVENT_DispatchMissileTimers",
-        "EVENT_DispatchPlayerTimers",
-        "EVENT_DispatchMonsterTimers",
-        "EVENT_DispatchObjectTimers",
-        "EVENT_DispatchItemTimers"
+        "DispatchAllTimers",
+        "sDispatchMissileTimers",
+        "sDispatchPlayerTimers",
+        "sDispatchMonsterTimers",
+        "sDispatchObjectTimers",
+        "sDispatchItemTimers"
       ],
       "usedTypes": [
         "D2TimerQueueStrc",
@@ -703,7 +703,7 @@
       ]
     },
     {
-      "name": "EVENT_GetTimerFrame",
+      "name": "GetTimerFrame",
       "address": "005415a0",
       "lines": [
         {
@@ -713,7 +713,7 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_GetTimerFrame",
+        "GetTimerFrame",
         "GetTimerList"
       ],
       "usedTypes": [
@@ -740,7 +740,7 @@
       ]
     },
     {
-      "name": "EVENT_TriggerTimerInternal",
+      "name": "sTriggerTimerInternal",
       "address": "005415e0",
       "lines": [
         {
@@ -750,8 +750,8 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_TriggerTimerInternal",
-        "EVENT_AllocTimerToUnit"
+        "sTriggerTimerInternal",
+        "sAllocTimerToUnit"
       ],
       "usedTypes": [
         "D2TimerStrc",
@@ -791,7 +791,7 @@
       ]
     },
     {
-      "name": "EVENT_TriggerImmediate",
+      "name": "TriggerImmediate",
       "address": "00541650",
       "lines": [
         {
@@ -801,8 +801,8 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_TriggerImmediate",
-        "EVENT_TriggerTimerInternal"
+        "TriggerImmediate",
+        "sTriggerTimerInternal"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -835,7 +835,7 @@
       ]
     },
     {
-      "name": "EVENT_TriggerWithCallback",
+      "name": "TriggerWithCallback",
       "address": "00541680",
       "lines": [
         {
@@ -845,8 +845,8 @@
       ],
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
-        "EVENT_TriggerWithCallback",
-        "EVENT_TriggerTimerInternal"
+        "TriggerWithCallback",
+        "sTriggerTimerInternal"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -884,7 +884,7 @@
       ]
     },
     {
-      "name": "SetEventInternal",
+      "name": "sSetEventInternal",
       "address": "005416b0",
       "lines": [
         {
@@ -895,10 +895,10 @@
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
         "SetUninterruptableState",
-        "SetEventInternal",
-        "EVENT_TriggerTimerInternal",
+        "sSetEventInternal",
+        "sTriggerTimerInternal",
         "StatsGetState",
-        "EVENT_AllocTimerToUnit"
+        "sAllocTimerToUnit"
       ],
       "usedTypes": [
         "D2TimerStrc",
@@ -954,7 +954,7 @@
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
         "SetEvent",
-        "SetEventInternal"
+        "sSetEventInternal"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1001,7 +1001,7 @@
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
         "SetEventMapReveal",
-        "SetEventInternal"
+        "sSetEventInternal"
       ],
       "usedTypes": [
         "D2UnitStrc",

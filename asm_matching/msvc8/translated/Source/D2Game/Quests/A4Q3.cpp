@@ -214,7 +214,7 @@ BOOL __fastcall ObjOpHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
                 return 0;
               }
 
-              UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+              UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
               if (pForgeQuestData->bIsNotIntroduction == '\0') {
                 return 0;
               }
@@ -234,7 +234,7 @@ BOOL __fastcall ObjOpHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
               pQuestItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20686668);
               if (pQuestItem) {
                 if (!pOperation->pAttacker->pInventory) {
-                  UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+                  UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
                   return 0;
                 }
 
@@ -262,7 +262,7 @@ BOOL __fastcall ObjOpHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
                     pA4Q3Data->nItemsToDrop = 1;
                     nAttackerPartyId = UNIT::SUnit::GetPartyId(pOperation->pAttacker);
                     if (nAttackerPartyId != 0xffff) {
-                      UNIT::Party::ExecuteFunctionForEveryPartyMember(pOperation->sArg.pGame, nAttackerPartyId, (::fpExecuteOnUnitFunction)PlayerCompleteForgeInAct4, nullptr);
+                      UNIT::Party::ExecuteFuncForEveryPartyMember(pOperation->sArg.pGame, nAttackerPartyId, (::fpExecuteOnUnitFunction)PlayerCompleteForgeInAct4, nullptr);
                     }
 
                     SetStateFlag(pForgeQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q3.cpp", 0x125);
@@ -283,7 +283,7 @@ BOOL __fastcall ObjOpHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
       }
     }
 
-    UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+    UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
     return 0;
 }
 
@@ -674,7 +674,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     }
 
     /* Hellforge Hammer */ pQuestArgs->pTarget->dwDropItemCode = 0x20686668;
-    D2UnitStrc* pDroppedHammer = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pQuestArgs->pGame, pQuestArgs->pTarget, QUALITY_UNIQUE, &nQuestDataPtr, nullptr, -1, 0);
+    D2UnitStrc* pDroppedHammer = ITEMS::Items::Drop::RewardItemToDrop(pQuestArgs->pGame, pQuestArgs->pTarget, QUALITY_UNIQUE, &nQuestDataPtr, nullptr, -1, 0);
     if (!pDroppedHammer) {
       return;
     }
@@ -783,7 +783,7 @@ void __fastcall TimerCallbackDropForgeRunes(D2QuestDataStrc * pQuestData, D2Unit
           default:
             return;
         }
-        if (ITEMS::Items::Drop::ITEM_RewardItemToDrop(pQuestData->pGame, pUnit, QUALITY_NORMAL, &nItemLevel, nullptr, -1, 0)) {
+        if (ITEMS::Items::Drop::RewardItemToDrop(pQuestData->pGame, pUnit, QUALITY_NORMAL, &nItemLevel, nullptr, -1, 0)) {
           nDropsSucceeded++;
         }
       }
@@ -807,7 +807,7 @@ void __fastcall TimerCallbackDropForgeRunes(D2QuestDataStrc * pQuestData, D2Unit
           }
 
           pUnit->dwDropItemCode = pRuneTable[D2Common::Seed::UnitGetModuloFromSeed(GetQuestControlSeed(pQuestData->pGame), 11)];
-          ITEMS::Items::Drop::ITEM_RewardItemToDrop(pQuestData->pGame, pUnit, QUALITY_NORMAL, &nItemLevel, nullptr, -1, 0);
+          ITEMS::Items::Drop::RewardItemToDrop(pQuestData->pGame, pUnit, QUALITY_NORMAL, &nItemLevel, nullptr, -1, 0);
         }
       } else {
         GAME::Event::SetEvent(pQuestData->pGame, pUnit, 7, pQuestData->pGame->dwGameFrame + 20, 0, 0);

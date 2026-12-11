@@ -368,7 +368,7 @@ BOOL __fastcall CheckRadamentKillAndReward(::SGAMEDATA * pGame, D2UnitStrc * pUn
           SendQuestInfoToUnit(pRadamentRoom->pGame, pPlayerUnit_lcl);
           nPartyId = UNIT::SUnit::GetPartyId(pPartyUnit);
           if (nPartyId != 0xffff) {
-            UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetRadamentRewardOnPartyMember, nullptr);
+            UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetRadamentRewardOnPartyMember, nullptr);
           }
         }
       }
@@ -407,7 +407,7 @@ BOOL __fastcall CheckBookOfSkillAndSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
     BVar3 = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pUnit), QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
     if (BVar3) {
-      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x32, pUnit);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x32, pUnit);
     }
 
     return 0;
@@ -444,7 +444,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
     pQuestArgs->pTarget->dwDropItemCode = 0x20737361;
     for (nBookDropCount = 0; nBookDropCount < pDVar1->nBookOfSkillDropCount; nBookDropCount++) {
-      ITEMS::Items::Drop::ITEM_RewardItemToDrop(pQuestData->pGame, pQuestArgs->pTarget, QUALITY_NORMAL, &nDropItemCode, nullptr, -1, 0);
+      ITEMS::Items::Drop::RewardItemToDrop(pQuestData->pGame, pQuestArgs->pTarget, QUALITY_NORMAL, &nDropItemCode, nullptr, -1, 0);
     }
 }
 

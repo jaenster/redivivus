@@ -667,7 +667,7 @@ static bool __stdcall sBaalSpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAi
       D2Common::Stats::StatsEx::SetUnitStat(pClone, UNITSTAT_hpregen, 0, 0);
       D2Common::Units::StoreOwner(pClone, pUnit);
       D2Common::Units::StoreOwner(pUnit, pClone);
-      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x10, nullptr);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x10, nullptr);
       ++pAiGeneral->nArgs[1];
       return true;
     }
@@ -924,7 +924,7 @@ void __fastcall ThinkUberBaal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
 
 }
 
-// Baal Crab Clone AI tick. Verifies its owner (both AI-general owner and unit owner) is still alive; kills itself via SERVER_KillMonster if owner is dead. If alive, runs the same SelectTargetBaal + anchor + sBaalEvaluateCombatAction loop as the real crab, but suppresses action ids 7/9/14/15 (special Baal-only actions), replacing them with action 2. Walks to idle position if no target found.
+// Baal Crab Clone AI tick. Verifies its owner (both AI-general owner and unit owner) is still alive; kills itself via KillMonster if owner is dead. If alive, runs the same SelectTargetBaal + anchor + sBaalEvaluateCombatAction loop as the real crab, but suppresses action ids 7/9/14/15 (special Baal-only actions), replacing them with action 2. Walks to idle position if no target found.
 // 1.14d mac: 001a0f53
 void __fastcall ThinkBaalCrabClone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     BOOL bIsDead;
@@ -977,7 +977,7 @@ void __fastcall ThinkBaalCrabClone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
     }
 
     kill_self:
-    UNIT::SUnitDmg::SERVER_KillMonster(pGame, pUnit, nullptr, 1);
+    UNIT::SUnitDmg::KillMonster(pGame, pUnit, nullptr, 1);
 }
 
 static void * keep_005fc130 = (0 ? (sSelectWeightedAction(*(int * *)0, *(int32_t *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);

@@ -19,10 +19,10 @@
         "GetSkillId",
         "GetSkillLevel",
         "IsUnitNearClient",
-        "NET_D2GS_SERVER_Send_0x4C_UnitCastSkill_Target_0x4D_UnitCastSkill_XY",
+        "SendUnitCastSkillTarget0x4DUnitCastSkillXY",
         "GetYSP1",
         "GetXSP1",
-        "NET_D2GS_SERVER_Send_0x4D_SKILL_XY"
+        "SendSkillXY"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -78,20 +78,20 @@
         "GetHpPercent128",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "NET_D2GS_SERVER_Send_0x6D_UNITCHANGE_MONSTERNEUTRAL",
+        "SendUnitChangeMonsterNeutral",
         "GetUnitStat",
         "SetUnitStat",
-        "NET_D2GS_SERVER_Send_0x67_UNITCHANGE_MONSTERXYPATH_Ex",
-        "NET_D2GS_SERVER_Send_0x68_UNITCHANGE_MONSTERIDPATH_Ex",
+        "SendUnitChangeMonsterXYPathEx",
+        "SendUnitChangeMonsterIDPathEx",
         "GetDirection",
         "CheckMonsterType",
         "GetDistance",
-        "NET_D2GS_SERVER_Send_0x67_UNITCHANGE_MONSTERXYPATH",
-        "NET_D2GS_SERVER_Send_0x68_UNITCHANGE_MONSTERIDPATH",
-        "NET_D2GS_SERVER_Send_0x69_UNITCHANGE_MONSTERXYNOPATH",
-        "NET_D2GS_SERVER_Send_0x6A_UNITCHANGE_MONSTERIDNOPATH",
-        "NET_D2GS_SERVER_Send_0x6B_UNITCHANGE_MONSTERXYPOSITION",
-        "NET_D2GS_SERVER_Send_0x6C_UNITCHANGE_MONSTERIDPOSITION"
+        "SendUnitChangeMonsterXYPath",
+        "SendUnitChangeMonsterIDPath",
+        "SendUnitChangeMonsterXYNoPath",
+        "SendUnitChangeMonsterIDNoPath",
+        "SendUnitChangeMonsterXYPosition",
+        "SendUnitChangeMonsterIDPosition"
       ],
       "usedTypes": [
         "D2ClientStrc",

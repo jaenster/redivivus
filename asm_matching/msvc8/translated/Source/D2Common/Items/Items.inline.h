@@ -110,7 +110,7 @@ static inline BOOL ITEMS_IsOnGroundInline(D2UnitStrc * pItem) {
     return FALSE;
 }
 
-// GetLine (D2Common::ITEMS::Items) as the game inlines it: GAME_GetItemQuality 00558640.
+// GetLine (D2Common::ITEMS::Items) as the game inlines it: sGetItemQuality 00558640.
 static inline D2ItemTypesTxt * ItemTypes_GetLineInline(int32_t nItemType) {
     if (nItemType >= 0 && nItemType < sgptDataTable->nTxtItemTypesSize) {
       return sgptDataTable->pTxtItemTypes + nItemType;

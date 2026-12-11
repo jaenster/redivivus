@@ -47,8 +47,8 @@ addr	class	win_addr	evidence
 0005ca4a	shared-unpaired	0051d6d0	BNNewsEnsureCapacityWithGrowth: same reserve/round-up logic, RoundToPowerOfTwo+RoundUpToMultiple inlined
 0005caba	shared-unpaired	004216e0	Same SMemReAlloc-with-alloc/copy/free fallback as win TSFixedArrayUiReallocData (004216e0); here element size 0x408
 0005cbb0	compiler		Static initialiser zeroing news array globals and __cxa_atexit registration
-0005d12d	shared-unpaired	0044b400	AppModeClientInit: Init7 + ServerInit_nullsub, stores module, returns app-mode table
-0005d157	shared-unpaired	0044b420	AppModeClientShutdown: ServerClose_nullsub + CloseProfCore (mac calls the D2Game/D2Common shutdown stubs)
+0005d12d	shared-unpaired	0044b400	AppModeClientInit: Init7 + InitServer, stores module, returns app-mode table
+0005d157	shared-unpaired	0044b420	AppModeClientShutdown: ShutdownServer + CloseProfCore (mac calls the D2Game/D2Common shutdown stubs)
 0005d16b	compiler		Empty stub returning 1
 0005d175	compiler		Empty stub returning 1
 0005d17f	compiler		Empty void stub
@@ -540,7 +540,7 @@ addr	class	win_addr	evidence
 0018258c	shared-unpaired	00678f00	NormalizeFixedPointPair: shifts both halves until within +-0x10000, checked against the Windows body
 001837f9	shared-unpaired	00650590	SnapPositionToTile: tile origin plus 0x8000 on both axes, then sDrlgPathSetPathPosition
 0018702b	shared-unpaired	00647320	Win AddOrRemoveItemSkill at 00647320 (Skills.cpp literal, same args, same add/update/remove logic)
-0018849e	shared-unpaired	0056e050	win inlines GetSkillLevel(unit, GetSkillByEnum(unit, id), 1) in SKILLS_CalcPetSkillDamage, its only caller
+0018849e	shared-unpaired	0056e050	win inlines GetSkillLevel(unit, GetSkillByEnum(unit, id), 1) in CalcPetSkillDamage, its only caller
 00188f88	shared-unpaired	006454c0	win sCheckMonsterCorpseSelectable called directly (mac wrapper)
 001890a5	shared-unpaired	006454c0	win sCheckMonsterCorpseSelectable called directly with 0 (mac wrapper)
 001890c2	shared-unpaired	006454c0	win sCheckMonsterCorpseSelectable plus IsSoftMonster inlined at callers (mac wrapper)
@@ -550,7 +550,7 @@ addr	class	win_addr	evidence
 0018b52f	shared-unpaired	0064b860	EvaluateMissileFormula: fills the 0x7c D2MissileDamageDataStrc from the missile row, skill and owner stats; Mac inlines the Add/CalculateFinal/Mastery helpers the Windows build calls
 001904df	shared-unpaired	006218d0	win SetAnimActionFrame: same frame flag 1-4 copy
 0019074b	compiler		Empty void body; a call-target stub kept out of line, not a real function
-00193aa0	shared-unpaired		Skills.inline.h StoreLastSkillHit: sets bHasPendingInteract and the queued skill, target type and GUID; Windows inlines it (callers SERVER_InteractOrPick, PLAYER_ProcessSkillOnEntity)
+00193aa0	shared-unpaired		Skills.inline.h StoreLastSkillHit: sets bHasPendingInteract and the queued skill, target type and GUID; Windows inlines it (callers InteractOrPick, sProcessSkillOnEntity)
 00193d4c	shared-unpaired	00660f80	win UpgradeSignature: same 0x101/0x102 check, halt line 0x113
 001965de	shared-unpaired	00627340	win RemoveAllStats: same loop
 00197ddc	compiler		Destructor wrapper for IgnoreList calling its Destructor body; compiler-generated dtor
@@ -583,9 +583,9 @@ addr	class	win_addr	evidence
 001a6f56	compiler		Empty void body with five arguments; no-op stub kept out of line, not a real function
 001a6f60	compiler		Empty void body; no-op stub kept out of line, not a real function
 001a6f65	compiler		Empty void body; no-op stub kept out of line, not a real function
-001a7678	compiler		Tail-call wrapper of ARENA_TestFlag with flag 4; compiler-generated thunk
+001a7678	compiler		Tail-call wrapper of sTestFlag with flag 4; compiler-generated thunk
 001a9efc	compiler		Empty void body; no-op stub kept out of line, not a real function
-001ad4fc	shared-unpaired	0052e2a0	win SendSaveFileToClient inlines the game-type check plus CLIENT_HasSaveData/Send_0xB3 loop
+001ad4fc	shared-unpaired	0052e2a0	win SendSaveFileToClient inlines the game-type check plus HasSaveData/Send_0xB3 loop
 001aea68	compiler		Constant return 1 with one argument; Return1 stub class like the win Return1_GameSetup helpers
 001aeb38	compiler		Constant return 1 with one argument; Return1 stub class like the win Return1_GameSetup helpers
 001aefdc	shared-unpaired	006048c0	same-name Windows function 006048c0 (NewLock); was: Storm TSExportTableSync NewLock for SGAMEDATA; no win function of this name found
@@ -593,12 +593,12 @@ addr	class	win_addr	evidence
 001af15c	shared-unpaired	00603280	same-name Windows function 00603280 (GenerateUniqueHandle); was: Storm TSExportTableSimple GenerateUniqueHandle for SGAMEDATA; no win function of this name found
 001af1a4	shared-unpaired	00530820	TSHashTable<SGAMEDATA>::New: MonitorFullness, vtable alloc, link into the full list (Mac initialises lazily first)
 001af228	mac-only		Storm TSHashTable Initialize for SGAMEDATA (mask 3, four slot lists); no win function of this name found
-001afc48	shared-unpaired	0053ab80	Win CLIENT_RemoveFromAdjacentRooms at 0053ab80 (same name and args; null-room fatal, remove client from adjacent rooms)
-001b4747	shared-unpaired	0053cdf0	NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo inlines the change detector (its only Mac caller is 001b23f8)
-001b4ea1	shared-unpaired	00564290	LINKLIST_AppendToList: halts 0x77/0x78 then the InsertBefore body (0x6c/0x6d)
-001b4f60	compiler	006cb4a0	StaticFini_aTaskQueueCriticalSections: destroys the 32 task queue critical sections
+001afc48	shared-unpaired	0053ab80	Win RemoveFromAdjacentRooms at 0053ab80 (same name and args; null-room fatal, remove client from adjacent rooms)
+001b4747	shared-unpaired	0053cdf0	SendAllyPartyInfo0x90PartyAutoMapInfo inlines the change detector (its only Mac caller is 001b23f8)
+001b4ea1	shared-unpaired	00564290	LinkListAppendToList: halts 0x77/0x78 then the InsertBefore body (0x6c/0x6d)
+001b4f60	compiler	006cb4a0	StaticFiniTaskQueueCriticalSections: destroys the 32 task queue critical sections
 001b4fb0	compiler		static initialiser: 33 CRITSECT_Init calls plus ___cxa_atexit destructor registrations
-001b9abb	shared-unpaired	0055db80	win Unreferenced_0055db80 same player-or-owner client lookup, same SUNIT_GetClient lines 0xa44/0xa49
+001b9abb	shared-unpaired	0055db80	win GetPlayerOrOwnerClient same player-or-owner client lookup, same UnitGetClient lines 0xa44/0xa49
 001c789c	shared-unpaired	00558b90	win FreeUnusedItems inlines the room delete, collision removal, flag clear and FreeServerUnit
 001c7917	shared-unpaired	00558b90	win FreeUnusedItems: same room walk, nActionStamp expiry test, removal inlined
 001d6e83	shared-unpaired	005734c0	Win 005734c0 SetAiState confirmed (size 20, D2Game::Monster); Mac adds unit-type and monster-data null checks
@@ -606,10 +606,10 @@ addr	class	win_addr	evidence
 001dd468	mac-only		Sets Skill1 then AI-think callback; body identical to FUN_001dd3f3; no win twin found
 001e6d3d	shared-unpaired	005a2100	UmodDispatchInitFunc: calls aUmodInitTable[umod] when set
 001f82b8	mac-only		Stores player-count global when below 9; no win function of this name found
-001fb18b	shared-unpaired	00570d60	PLAYER_AssignStatPoint: Windows has no separate strength function; the statpts to strength move is inline (AddEnergy/AddVitality siblings are separate)
-001fb32c	shared-unpaired	00570d60	PLAYER_AssignStatPoint: same for dexterity
+001fb18b	shared-unpaired	00570d60	PlayerAssignStatPoint: Windows has no separate strength function; the statpts to strength move is inline (AddEnergy/AddVitality siblings are separate)
+001fb32c	shared-unpaired	00570d60	PlayerAssignStatPoint: same for dexterity
 00205604	mac-only		Clears a state via ItemStats SetState; no win function of this name found
-002056d0	shared-unpaired	0054b930	win SCMD_0x2F_NpcInteract/0x30 do the same lookup, AI, act and 10 tile checks through IsOtherAct and CheckIfCoordsAreInRange
+002056d0	shared-unpaired	0054b930	win ReceiveNpcInteract/0x30 do the same lookup, AI, act and 10 tile checks through IsOtherAct and CheckIfCoordsAreInRange
 002151c9	shared-unpaired	005447a0	win DispatchMonsterCreateToA2Q4 bounds the class id by nTxtMonStatsSize and forwards 0xc9 and 0x14b
 002163d0	shared-unpaired	00544fa0	win sSetActNpcIntroFlags switches on the act with the same NPCINTRO lists
 00219349	shared-unpaired	005912e0	Win 005912e0 NpcGossipHandler confirmed: 96 bytes, same A1Q3 namespace and gating logic
@@ -644,13 +644,13 @@ addr	class	win_addr	evidence
 00243b98	shared-unpaired	0058d770	Win 0058d770 SendQuestBitsIfNeeded confirmed: same A5Q6 gating, packet 0x24
 00245256	shared-unpaired	00588880	IncrementWussieKillCount inlines the group lookup, kill counter and done flag at +0x54
 00248873	mac-only		Clears a state via ItemStats SetState; no win function of this name found
-0024eba7	shared-unpaired	005d40f0	Win SKILLASS_SetupMissilePath at 005d40f0 has the same name and args (unit, seed); body not compared line by line
-002584aa	shared-unpaired	005d2b60	SKILLEMONST_ProcessBloodMana removes the blood_mana stat list inline (same GetStatsByState/RemoveAndRecalc/Free sequence)
-00267b1c	shared-unpaired	005c4180	win SKILLNEC_SetSkeletonComponentsByMasteryLvl copies the same 9-byte mastery rows (level capped at 10) into the monster components
-0026ed6e	shared-unpaired	0056f550	Skills_SrvDoFunc_005_LeftHandThrow: Windows inlines the other-hand lookup (grid offset 4 or 5) its Mac callers 0026b180 and 0026b337 call out of line
-00276341	shared-unpaired	005d0d70	Win SKILLPAL_AuraCallback_Redemption at 005d0d70 is the same redemption unit callback (corpse check, counter in callback args)
-002779c2	shared-unpaired	0055b720	Win PLAYERLIST_SetHostileDelay at 0055b720 has the same name and args (unit, unit2, delay) and stamps a tick count
-0027b570	compiler	006caf60	StaticInit_gnSeedCounter: seed counter set from GetTickCount (static initialiser table entry on the Mac)
+0024eba7	shared-unpaired	005d40f0	Win InitMissilePath at 005d40f0 has the same name and args (unit, seed); body not compared line by line
+002584aa	shared-unpaired	005d2b60	ProcessBloodMana removes the blood_mana stat list inline (same GetStatsByState/RemoveAndRecalc/Free sequence)
+00267b1c	shared-unpaired	005c4180	win sSetSkeletonComponentsByMasteryLvl copies the same 9-byte mastery rows (level capped at 10) into the monster components
+0026ed6e	shared-unpaired	0056f550	SrvDoFuncLeftHandThrow: Windows inlines the other-hand lookup (grid offset 4 or 5) its Mac callers 0026b180 and 0026b337 call out of line
+00276341	shared-unpaired	005d0d70	Win AuraCallbackRedemption at 005d0d70 is the same redemption unit callback (corpse check, counter in callback args)
+002779c2	shared-unpaired	0055b720	Win SetHostileDelay at 0055b720 has the same name and args (unit, unit2, delay) and stamps a tick count
+0027b570	compiler	006caf60	StaticInitGnSeedCounter: seed counter set from GetTickCount (static initialiser table entry on the Mac)
 00284da0	shared-unpaired	005718c0	win UnitQueuePacket0x9E inlines the same message list append (pMsgFirst, pMsgLast)
 002b7f94	shared-unpaired	00526d30	Windows calls the CRT isspace inline (UNISYS.cpp CheckLineBreakPosition and D2WinFont); the Mac keeps a wide-char wrapper over __maskrune
 002b8570	shared-unpaired	005262a0	win Utf8GetStringLength: same table driven UTF-8 decoder count

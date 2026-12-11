@@ -41,12 +41,12 @@ namespace D2Game { namespace GAME { namespace Server { namespace ServerCmd {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 void __fastcall WriteValueBySize(struct D2BitBufferStrc * pBitBuffer, uint32_t nValue);
-void __fastcall Unreferenced_0053b140(struct D2BitBufferStrc * pBitBuffer, uint16_t nValue);
-int * __fastcall Unreferenced_0053b180(struct D2UnitStrc * pUnit);
-int __fastcall SERVERCMD_SendBufferToClient(int32_t nClientId, uint16_t wGuildFlags, uint16_t wUniqueCode, char * szPlayerName);
-void __fastcall NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated(int32_t nClientId);
-void __fastcall SERVERCMD_SendSingleBytePacket(int32_t nClientId);
-void __fastcall NET_D2GS_SERVER_Send_0xB4_ConnectionRefused(int32_t nClientId, int32_t nReason);
+void __fastcall WriteByteOrWordValue(struct D2BitBufferStrc * pBitBuffer, uint16_t nValue);
+int * __fastcall GetMonsterOwnerGuidPtr(struct D2UnitStrc * pUnit);
+int __fastcall SendBufferToClient(int32_t nClientId, uint16_t wGuildFlags, uint16_t wUniqueCode, char * szPlayerName);
+void __fastcall SendConnectionTerminated(int32_t nClientId);
+void __fastcall SendSingleBytePacket(int32_t nClientId);
+void __fastcall SendConnectionRefused(int32_t nClientId, int32_t nReason);
 #endif // D2_MODULE_D2Game
 
 }}}} // namespace D2Game::GAME::Server::ServerCmd

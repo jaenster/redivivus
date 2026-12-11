@@ -448,7 +448,7 @@ void __fastcall StateHandlerPlayTomeHandInSound(D2QuestDataStrc * pQuestData, D2
       return;
     }
     if (!pPlayerUnit || UnitGetClass(pPlayerUnit) != 6 && UnitGetClass(pPlayerUnit) != 5) {
-      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pQuestArgs->pPlayer, 0x43, pQuestArgs->pPlayer);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pQuestArgs->pPlayer, 0x43, pQuestArgs->pPlayer);
     }
 
     pA3Q1Data->bTomePickedUp = '\0';
@@ -557,7 +557,7 @@ void __fastcall ItemDroppedCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
 }
 
-// A3Q1 Lam Esen's Tome operate fn (OperateFn 28). When the source unit is dead/absent and the attacker has not completed the quest, drops the tome (item code 0x20626262) via ITEM_RewardItemToDrop, installs the gossip/NPC handlers (Q18_Callback_00/_11), advances the state flag to 3 and broadcasts state 1. If already completed it only plays a sound.
+// A3Q1 Lam Esen's Tome operate fn (OperateFn 28). When the source unit is dead/absent and the attacker has not completed the quest, drops the tome (item code 0x20626262) via RewardItemToDrop, installs the gossip/NPC handlers (Q18_Callback_00/_11), advances the state flag to 3 and broadcasts state 1. If already completed it only plays a sound.
 // Slot from objects.txt OperateFn 28.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
 // 1.14d mac: 0022c369
@@ -576,12 +576,12 @@ BOOL __fastcall ObjOpActivateLamEsensTome(D2ObjectOperateFnArg * pOperation) {
       D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pOperation->pAttacker)->pQuestRecord[pGame->nDifficulty];
       BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_LamEsensTome, QUESTSTATE_Completed);
       if (bQuestCompleted == 1) {
-        UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+        UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
         return 0;
       }
 
       pOperation->sArg.pVictim->dwDropItemCode = 0x20626262;
-      pVictim = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, (int32_t*)&pDropCountOut, nullptr, -1, 0);
+      pVictim = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, (int32_t*)&pDropCountOut, nullptr, -1, 0);
       if (pVictim) {
         int32_t nVictimGUID;
         D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 2);
@@ -749,7 +749,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
     uint16_t nPartyId = UNIT::SUnit::GetPartyId(pUnit);
     if (nPartyId != 0xffff) {
       pLamEsenData->nPlayersWithTome = false;
-      UNIT::Party::ExecuteFunctionForEveryPartyMember(pQuestData->pGame, nPartyId, (::fpExecuteOnUnitFunction)CheckPlayerHasTome, nullptr);
+      UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestData->pGame, nPartyId, (::fpExecuteOnUnitFunction)CheckPlayerHasTome, nullptr);
       if (pLamEsenData->nPlayersWithTome) {
         *pbyStatusCode = 2;
         return true;

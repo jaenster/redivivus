@@ -44,7 +44,7 @@
 namespace D2Game::SKILLS::SkillEMonst {
 
 // The attacker's thorns percent against pUnit, an eighth of it against players and mercenaries.
-// 005d1080 is the out-of-line copy, with no callers; SKILLEMONST_ApplyReflectedDamage expands it (the Mac too).
+// 005d1080 is the out-of-line copy, with no callers; ApplyReflectedDamage expands it (the Mac too).
 static inline int SKILLEMONST_GetThornsPercent(D2UnitStrc * pAttacker, D2UnitStrc * pUnit) {
     const int nThornsPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pAttacker, UNITSTAT_thorns_percent, 0);
     if (nThornsPercent <= 0) {
@@ -57,7 +57,7 @@ static inline int SKILLEMONST_GetThornsPercent(D2UnitStrc * pAttacker, D2UnitStr
 }
 
 // 1.14d mac: 00276383
-void __fastcall SKILLEMONST_ApplyReflectedDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, D2DamageStrc * pCombatEntry) {
+void __fastcall ApplyReflectedDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pAttacker, D2DamageStrc * pCombatEntry) {
     const int nPercent = SKILLEMONST_GetThornsPercent(pAttacker, pUnit);
     if (nPercent <= 0) {
       return;
@@ -68,13 +68,13 @@ void __fastcall SKILLEMONST_ApplyReflectedDamage(::SGAMEDATA * pGame, D2UnitStrc
     sDamage.dwPhysDamage = D2Common::DATATBLS::DataTbls::D2ApplyPercent(pCombatEntry->dwPhysDamage, nPercent, 100);
     sDamage.dwHitClass = 0x8d;
     sDamage.wResultFlags = 0x4021;
-    UNIT::SUnitDmg::DAMAGE_ApplyDamageToUnit(pGame, pAttacker, pUnit, 1, &sDamage);
-    UNIT::SUnitDmg::SERVER_GetHitCalculation(pGame, pAttacker, pUnit, &sDamage);
+    UNIT::SUnitDmg::DamageApplyDamageToUnit(pGame, pAttacker, pUnit, 1, &sDamage);
+    UNIT::SUnitDmg::GetHitCalculation(pGame, pAttacker, pUnit, &sDamage);
 }
 
 // Server do-function for skill 125 (Catapult Fire Bomb, Act 5 siege engine). Resolves the charge-up missile, gets the target/cursor position, computes the delta vector from the unit's current position to the target, spawns the firebomb missile with flags=2 (lobbed), then sets the missile's TargetX/Y to the rotated delta vector (perpendicular). Returns 1 on success, 0 on invalid skill or out-of-range missile ID.
 // 1.14d mac: 00255d0d
-BOOL __fastcall Skills_SrvDoFunc_125_CatapultFireBomb(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncCatapultFireBomb(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
     uint32_t nTargetX;
     uint32_t nTargetY;
@@ -83,12 +83,12 @@ BOOL __fastcall Skills_SrvDoFunc_125_CatapultFireBomb(::SGAMEDATA * pGame, D2Uni
       return 0;
     }
 
-    eMissilesId eMissileId = SkillAss::SKILLASS_GetChargeUpMissile(pUnit, eSkill);
+    eMissilesId eMissileId = SkillAss::GetChargeUpMissile(pUnit, eSkill);
     if (!((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }
 
-    if (!SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nTargetX, &nTargetY)) {
+    if (!SkillsServer::GetTargetOrCursorPos(pGame, pUnit, &nTargetX, &nTargetY)) {
       return 0;
     }
     if (pUnit) {
@@ -115,7 +115,7 @@ BOOL __fastcall Skills_SrvDoFunc_125_CatapultFireBomb(::SGAMEDATA * pGame, D2Uni
 }
 
 // 1.14d mac: 00255e88
-BOOL __fastcall SKILLEMONST_SrvStFn59_ImpInferno(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvStFuncImpInferno(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTable = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTable) {
       return 0;
@@ -142,13 +142,13 @@ BOOL __fastcall SKILLEMONST_SrvStFn59_ImpInferno(::SGAMEDATA * pGame, D2UnitStrc
 
 // Ends an inferno channel: drops the pending mode change and lets the AI think again thirteen frames on.
 static D2_FORCEINLINE void SKILLEMONST_EndInfernoChannel(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_MODECHANGE, 0);
+    GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_MODECHANGE, 0);
     GAME::Event::SetEvent(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, pGame->dwGameFrame + 0xd, 0, 0);
 }
 
 // Server do-function for Baal's Tentacle Grab (skill 126). Locks the caster's dynamic path onto the current target, fills a D2SkillArgStrc with the srvmissilea missile (velocity scaled by VelLev * nSkillLvl), spawns the tentacle missile via CreatingMissile, sets its distance/frame counts from calc[1]+Param2, and schedules an ENDANIM or MODECHANGE timer event depending on whether the inferno state is still active.
 // 1.14d mac: 00255f65
-BOOL __fastcall Skills_SrvDoFunc_126_ImpInferno(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncImpInferno(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillRecord) {
       return 0;
@@ -198,9 +198,9 @@ BOOL __fastcall Skills_SrvDoFunc_126_ImpInferno(::SGAMEDATA * pGame, D2UnitStrc 
       D2Common::Units::Missile::SetCurrentFrame(pMissile, nFrame);
     }
 
-    SkillMonst::SKILLS_SetInfernoFrame(pSkillRecord, pUnit);
+    SkillMonst::SetInfernoFrame(pSkillRecord, pUnit);
     if (pGame->dwGameFrame < D2Common::Skills::GetParam1(pSkill) && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno)) {
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, 0);
+      GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, 0);
       GAME::Event::SetEvent(pGame, pUnit, 0, pGame->dwGameFrame + 3, 0, 0);
     } else {
       SKILLEMONST_EndInfernoChannel(pGame, pUnit);
@@ -209,9 +209,9 @@ BOOL __fastcall Skills_SrvDoFunc_126_ImpInferno(::SGAMEDATA * pGame, D2UnitStrc 
     return 1;
 }
 
-// Server do-strike-function for monster skill slot 60 (life/mana-leeching melee strike). Performs a to-hit check via SKILLS_CalcToHitAndApply; on hit, calculates physical damage, adds a % bonus from calc[0], appends life-leech from calc[1] and mana-leech from calc[2] to the damage struct, then applies via DAMAGE_CalculateAndApplyDamage with flag 0x80. Returns 1 if a target was found, 0 otherwise.
+// Server do-strike-function for monster skill slot 60 (life/mana-leeching melee strike). Performs a to-hit check via CalcToHitAndApply; on hit, calculates physical damage, adds a % bonus from calc[0], appends life-leech from calc[1] and mana-leech from calc[2] to the damage struct, then applies via DamageCalcAndApplyDamage with flag 0x80. Returns 1 if a target was found, 0 otherwise.
 // 1.14d mac: 002562f2
-BOOL __fastcall SKILLEMONST_SrvStFn60_SuckBlood(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvStFuncSuckBlood(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2DamageStrc sDamage;
     int nLifeLeech;
     D2SkillsTxt* pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -226,7 +226,7 @@ BOOL __fastcall SKILLEMONST_SrvStFn60_SuckBlood(::SGAMEDATA * pGame, D2UnitStrc 
     }
 
     memset(&sDamage, 0, sizeof(sDamage));
-    SkillsServer::SKILLS_CalcToHitAndApply(pGameLocal, pUnit, pTargetUnit, pSkillRecord, eSkill, nSkillLvl, &sDamage, 0);
+    SkillsServer::CalcToHitAndApply(pGameLocal, pUnit, pTargetUnit, pSkillRecord, eSkill, nSkillLvl, &sDamage, 0);
     if ((uint8_t)sDamage.wResultFlags & 1) {
       int32_t nCalcResult;
       sDamage.dwHitFlags |= 2;
@@ -235,7 +235,7 @@ BOOL __fastcall SKILLEMONST_SrvStFn60_SuckBlood(::SGAMEDATA * pGame, D2UnitStrc 
         sDamage.dwHitClass = pSkillRecord->HitClass;
       }
 
-      UNIT::SUnitDmg::SKILL_CalculateDamageForEvent(pGameLocal, pUnit, pTargetUnit, eSkill, nSkillLvl, &sDamage);
+      UNIT::SUnitDmg::SkillCalcDamageForEvent(pGameLocal, pUnit, pTargetUnit, eSkill, nSkillLvl, &sDamage);
       nCalcResult = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillRecord->calc[0], eSkill, nSkillLvl);
       nCalcResult = D2Common::DATATBLS::DataTbls::D2ApplyPercent(sDamage.dwPhysDamage, nCalcResult, 100);
       sDamage.dwPhysDamage += nCalcResult;
@@ -243,7 +243,7 @@ BOOL __fastcall SKILLEMONST_SrvStFn60_SuckBlood(::SGAMEDATA * pGame, D2UnitStrc 
       nCalcResult = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillRecord->calc[2], eSkill, nSkillLvl);
       sDamage.dwLifeLeech += nLifeLeech;
       sDamage.dwManaLeech += nCalcResult;
-      UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGameLocal, pUnit, pTargetUnit, &sDamage, 0x80);
+      UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGameLocal, pUnit, pTargetUnit, &sDamage, 0x80);
     }
 
     return 1;
@@ -254,7 +254,7 @@ using ::D2Common::Skills::TXT_Skills_GetLineInline;
 
 // Server skill handler for Nihlathak's Corpse Explosion (skill 127). Finds the target unit via GetTargetEx, sets UNITFLAG_SKSRVDOFUNC, then checks for an existing combat entry. If the kill flag (bit 0 of entry+4) is set, heals the owner (or Nihlathak himself if no owner) by calc[0]% of the damage dealt, clamped to [1, max-hp]. Then processes the combat queue entry to apply the actual explosion damage. Returns TRUE if the combat entry existed.
 // 1.14d mac: 00256595
-BOOL __fastcall Skills_SrvDoFunc_127_SuckBlood(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncSuckBlood(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTable = TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTable) {
       return 0;
@@ -269,7 +269,7 @@ BOOL __fastcall Skills_SrvDoFunc_127_SuckBlood(::SGAMEDATA * pGame, D2UnitStrc *
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    D2DamageStrc* pDamage = UNIT::SUnitDmg::DAMAGE_FindCombatEntry(pUnit, pTargetUnit);
+    D2DamageStrc* pDamage = UNIT::SUnitDmg::DamageFindCombatEntry(pUnit, pTargetUnit);
     if (!pDamage) {
       return 0;
     }
@@ -291,14 +291,14 @@ BOOL __fastcall Skills_SrvDoFunc_127_SuckBlood(::SGAMEDATA * pGame, D2UnitStrc *
       D2Common::Stats::StatsEx::SetUnitStat(pOwner, UNITSTAT_hitpoints, nLife, 0);
     }
 
-    UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTargetUnit, 0);
+    UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pTargetUnit, 0);
     return 1;
 }
 
 using ::D2Common::Units::GetTypeInline;
 // SrvDoFunc 128: monster-side summon skill. Gets the skill's target unit, calculates a game-frame deadline via calc[0], issues CreateMinion AI command, and optionally applies srvoverlay to the target. Returns FALSE if no valid target or caster is not a monster.
 // 1.14d mac: 002567c6
-BOOL __fastcall Skills_SrvDoFunc_128_MonsterCreateMinion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncMonsterCreateMinion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2MonsterAiCmdStrc sAiCmd;
     D2SkillsTxt* pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillRecord) {
@@ -338,7 +338,7 @@ BOOL __fastcall Skills_SrvDoFunc_128_MonsterCreateMinion(::SGAMEDATA * pGame, D2
 // (eSkill, nSkillLevel) as the timer args, then re-attaches the AI.
 // eSkill/nSkillLevel: the only caller, Skills_SrvDoFunc_129, passes its eSkill and nSkillLvl.
 // 1.14d mac: 002568ec
-void __fastcall SKILLEMONST_AttachToHost(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pHostUnit, eD2Skills eSkill, int32_t nSkillLevel) {
+void __fastcall AttachToHost(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pHostUnit, eD2Skills eSkill, int32_t nSkillLevel) {
     if (!(pUnit && pHostUnit)) {
       return;
     }
@@ -365,8 +365,8 @@ void __fastcall SKILLEMONST_AttachToHost(::SGAMEDATA * pGame, D2UnitStrc * pUnit
             D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_attached, 1);
             D2Common::Units::StoreOwner(pUnit, pHostUnit);
             D2Common::Units::StoreOwner(pHostUnit, pUnit);
-            GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
-            GAME::Event::EVENT_TriggerImmediate(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill, nSkillLevel);
+            GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
+            GAME::Event::TriggerImmediate(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill, nSkillLevel);
             pUnit->eUnitFlags &= ~(UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE);
             Monster::AI::AttachCorrectAiFuncToMonster(pGame, pUnit, (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) ? pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral : nullptr, 0x10);
             break;
@@ -376,7 +376,7 @@ void __fastcall SKILLEMONST_AttachToHost(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
 // Detaches a parasite monster (MonStats id 0x1EC) from its host (ids 0x1B3 or 0x1B9): clears STATE_attached, nulls owner links on both units, and either kills the parasite if below 10% HP or re-enables its targetable flags, fires ACTIVESTATE timer, and reattaches its AI function.
 // 1.14d mac: 00256a75
-void __fastcall SKILLEMONST_DetachFromHost(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pHostUnit, int32_t nEventParam, int32_t nSkillLvl) {
+void __fastcall DetachFromHost(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pHostUnit, int32_t nEventParam, int32_t nSkillLvl) {
     if (!(pUnit && pHostUnit)) {
       return;
     }
@@ -405,21 +405,21 @@ void __fastcall SKILLEMONST_DetachFromHost(::SGAMEDATA * pGame, D2UnitStrc * pUn
             D2Common::Units::StoreOwner(pHostUnit, nullptr);
             nParasiteBaseId = D2Common::Units::GetCurrentLifePercentage(pUnit);
             if (nParasiteBaseId < 10) {
-              UNIT::SUnitDmg::SERVER_KillMonster(pGame, pUnit, nullptr, 1);
+              UNIT::SUnitDmg::KillMonster(pGame, pUnit, nullptr, 1);
               return;
             }
 
             pUnit->eUnitFlags |= UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
-            GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, nEventParam);
+            GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, nEventParam);
             Monster::AI::AttachCorrectAiFuncToMonster(pGame, pUnit, UNIT::Monster::GetAiGeneral(pUnit), 0);
             break;
           }
     }
 }
 
-// SrvDoFunc 129: parasite attach/detach dispatch. If unit already has an owner, relocates it to target coords and calls SKILLEMONST_DetachFromHost. If no target exists, falls back to SrvDoFunc_098 teleport. Otherwise relocates unit onto the target and calls SKILLEMONST_AttachToHost.
+// SrvDoFunc 129: parasite attach/detach dispatch. If unit already has an owner, relocates it to target coords and calls DetachFromHost. If no target exists, falls back to SrvDoFunc_098 teleport. Otherwise relocates unit onto the target and calls AttachToHost.
 // 1.14d mac: 00256c12
-BOOL __fastcall Skills_SrvDoFunc_129_AttachOrDetachFromHost(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncAttachOrDetachFromHost(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     bool bRelocated;
     BOOL bIsDead;
     uint32_t nTargetY;
@@ -437,13 +437,13 @@ BOOL __fastcall Skills_SrvDoFunc_129_AttachOrDetachFromHost(::SGAMEDATA * pGame,
     D2UnitStrc* pUnit_00 = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (pOwnerUnit) {
       uint32_t nTargetX;
-      SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nTargetX, &nTargetY);
-      UNIT::SUnit::SUNIT_RelocateUnit(pGame, pUnit, nullptr, nTargetX, nTargetY, 0, 0);
-      SKILLEMONST_DetachFromHost(pGame, pUnit, pOwnerUnit, eSkill, nSkillLvl);
+      SkillsServer::GetTargetOrCursorPos(pGame, pUnit, &nTargetX, &nTargetY);
+      UNIT::SUnit::RelocateUnit(pGame, pUnit, nullptr, nTargetX, nTargetY, 0, 0);
+      DetachFromHost(pGame, pUnit, pOwnerUnit, eSkill, nSkillLvl);
       return 1;
     }
     if (!pUnit_00) {
-      bIsDead = SkillMonst::Skills_SrvDoFunc_098_TeleportToStoredPosition(pGame, pUnit, eSkill, nSkillLvl);
+      bIsDead = SkillMonst::SrvDoFuncTeleportToStoredPosition(pGame, pUnit, eSkill, nSkillLvl);
       return bIsDead;
     }
 
@@ -457,9 +457,9 @@ BOOL __fastcall Skills_SrvDoFunc_129_AttachOrDetachFromHost(::SGAMEDATA * pGame,
       return 0;
     }
 
-    bIsDead = UNIT::SUnit::SUNIT_RelocateUnit(pGame, pUnit, D2Common::Units::UnitGetRoom(pUnit_00), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit_00), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit_00), 1, bIsDead);
+    bIsDead = UNIT::SUnit::RelocateUnit(pGame, pUnit, D2Common::Units::UnitGetRoom(pUnit_00), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit_00), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit_00), 1, bIsDead);
     if (bIsDead) {
-      SKILLEMONST_AttachToHost(pGame, pUnit, pUnit_00, eSkill, nSkillLvl);
+      AttachToHost(pGame, pUnit, pUnit_00, eSkill, nSkillLvl);
       return 1;
     }
 
@@ -467,21 +467,21 @@ BOOL __fastcall Skills_SrvDoFunc_129_AttachOrDetachFromHost(::SGAMEDATA * pGame,
 }
 
 // 1.14d mac: 00256e19
-BOOL __fastcall SKILLEMONST_SrvStFn61_SelfResurrect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvStFuncSelfResurrect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
       return 0;
     }
 
-    SkillMonst::SKILLMONST_ResurrectUnit(pGame, pUnit);
+    SkillMonst::ResurrectUnit(pGame, pUnit);
     pUnit->eUnitFlags &= ~(UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE);
     D2Common::PATH::DynamicPath::ChangeCollisionType(pUnit->pPath.pDynamicPath, 0x100);
     return 1;
 }
 
-static int __stdcall SKILLSOR_GetMeteorSubMissileCount(eMissilesId eMissileId, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nCount, eD2Skills eSkill, int32_t nSkillLvl) {
+static int __stdcall sGetMeteorSubMissileCount(eMissilesId eMissileId, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nCount, eD2Skills eSkill, int32_t nSkillLvl) {
     // Static local variables (originally global data)
-    static int gnSkillOffset_Sorceress_Fireball[4] = { 0x0, 0x0, 0x1, -0x1 }; D2_STATIC_GUARD(gnSkillOffset_Sorceress_Fireball, "D2Game::SKILLS::SkillEMonst::SKILLSOR_GetMeteorSubMissileCount::gnSkillOffset_Sorceress_Fireball");
-    static int gnSkillOffset_Sorceress_Meteor[4] = { 0x1, -0x1, 0x0, 0x0 }; D2_STATIC_GUARD(gnSkillOffset_Sorceress_Meteor, "D2Game::SKILLS::SkillEMonst::SKILLSOR_GetMeteorSubMissileCount::gnSkillOffset_Sorceress_Meteor");
+    static int gnSkillOffset_Sorceress_Fireball[4] = { 0x0, 0x0, 0x1, -0x1 }; D2_STATIC_GUARD(gnSkillOffset_Sorceress_Fireball, "D2Game::SKILLS::SkillEMonst::sGetMeteorSubMissileCount::gnSkillOffset_Sorceress_Fireball");
+    static int gnSkillOffset_Sorceress_Meteor[4] = { 0x1, -0x1, 0x0, 0x0 }; D2_STATIC_GUARD(gnSkillOffset_Sorceress_Meteor, "D2Game::SKILLS::SkillEMonst::sGetMeteorSubMissileCount::gnSkillOffset_Sorceress_Meteor");
 
     BOOL _bGotTargetPos;
     bool bGotTargetPos;
@@ -493,8 +493,8 @@ static int __stdcall SKILLSOR_GetMeteorSubMissileCount(eMissilesId eMissileId, :
     sSkillArg.nFlags = 3;
     sSkillArg.pOwner = pUnit;
     sSkillArg.nMissileTxtNo = eMissileId;
-    sSkillArg.fpFunction = SkillSor::SKILL_InitChargedBoltPath;
-    _bGotTargetPos = SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, (uint32_t*)&sSkillArg.nX, (uint32_t*)&sSkillArg.nY);
+    sSkillArg.fpFunction = SkillSor::InitChargedBoltPath;
+    _bGotTargetPos = SkillsServer::GetTargetOrCursorPos(pGame, pUnit, (uint32_t*)&sSkillArg.nX, (uint32_t*)&sSkillArg.nY);
     if (!_bGotTargetPos) {
       return 0;
     }
@@ -510,7 +510,7 @@ static int __stdcall SKILLSOR_GetMeteorSubMissileCount(eMissilesId eMissileId, :
 }
 
 // 1.14d mac: 00256e62
-BOOL __fastcall Skills_SrvDoFunc_130_SpawnSubMissiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncSpawnSubMissiles(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillRecord) {
       return 0;
@@ -532,11 +532,11 @@ BOOL __fastcall Skills_SrvDoFunc_130_SpawnSubMissiles(::SGAMEDATA * pGame, D2Uni
       return 0;
     }
 
-    SKILLSOR_GetMeteorSubMissileCount(nSrvMissileId, pGame, pUnit, nCalcCount, eSkill, nSkillLvl);
+    sGetMeteorSubMissileCount(nSrvMissileId, pGame, pUnit, nCalcCount, eSkill, nSkillLvl);
     return 1;
 }
 
-static void __stdcall SKILLEMONST_ApplyAuraBuff(D2UnitStrc * pUnit, D2UnitStrc * pTarget, eD2Skills eSkill, int32_t nSkillLvl) {
+static void __stdcall sApplyAuraBuff(D2UnitStrc * pUnit, D2UnitStrc * pTarget, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillRecord) {
       return;
@@ -562,13 +562,13 @@ static void __stdcall SKILLEMONST_ApplyAuraBuff(D2UnitStrc * pUnit, D2UnitStrc *
 using ::D2Common::Units::GetClassIdInline;
 
 // Transforms a target monster into a new class derived from the skill's summon monster class (difficulty-scaled). Calls TransformMonsterClass, reattaches AI, fires lifecycle transition, applies STATE_changeclass, attaches a stat list (UNITSTAT_shortparam1 = new class id), and initialises sumumod umod slots on the target.
-static void __stdcall SKILLEMONST_TransformMonsterClass(D2UnitStrc * pUnit, DWORD dwParam, ::SGAMEDATA * pGame, D2UnitStrc * pUnit2, int32_t nSkillId) {
+static void __stdcall sTransformMonsterClass(D2UnitStrc * pUnit, DWORD dwParam, ::SGAMEDATA * pGame, D2UnitStrc * pUnit2, int32_t nSkillId) {
     D2SkillsTxt* pSkillRecord = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillRecord) {
       return;
     }
 
-    int32_t nNewClassId = SkillsServer::SKILLS_GetSummonMonsterClassId(pUnit, 0, nSkillId, dwParam, (int*)&dwParam, nullptr, nullptr);
+    int32_t nNewClassId = SkillsServer::GetSummonMonsterClassId(pUnit, 0, nSkillId, dwParam, (int*)&dwParam, nullptr, nullptr);
     if (nNewClassId < 0 || GetTypeInline(pUnit2) != UNIT_MONSTER) {
       return;
     }
@@ -603,9 +603,9 @@ static void __stdcall SKILLEMONST_TransformMonsterClass(D2UnitStrc * pUnit, DWOR
     Monsters::InitUmods(pGame, pUnit2, pSkillRecord->sumumod, 0);
 }
 
-// SrvDoFunc 131: on a living monster target with base id 0x1C5, rolls a random percent against calc[0] and, if the target lacks auratargetstate, calls SKILLEMONST_TransformMonsterClass; otherwise falls through to SKILLEMONST_ApplyAuraBuff. Returns FALSE if target is dead or skill record invalid.
+// SrvDoFunc 131: on a living monster target with base id 0x1C5, rolls a random percent against calc[0] and, if the target lacks auratargetstate, calls sTransformMonsterClass; otherwise falls through to sApplyAuraBuff. Returns FALSE if target is dead or skill record invalid.
 // 1.14d mac: 00256fb2
-BOOL __fastcall Skills_SrvDoFunc_131_ConditionalTransformOrBuff(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncConditionalTransformOrBuff(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillRecord) {
       return 0;
@@ -626,15 +626,15 @@ BOOL __fastcall Skills_SrvDoFunc_131_ConditionalTransformOrBuff(::SGAMEDATA * pG
         bSkip = (int)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) < nChance;
       }
       if (bSkip) {
-        SKILLEMONST_ApplyAuraBuff(pUnit, pTarget, eSkill, nSkillLvl);
+        sApplyAuraBuff(pUnit, pTarget, eSkill, nSkillLvl);
         return 1;
       }
       if (D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, (int)pSkillRecord->auratargetstate)) {
-        SKILLEMONST_ApplyAuraBuff(pUnit, pTarget, eSkill, nSkillLvl);
+        sApplyAuraBuff(pUnit, pTarget, eSkill, nSkillLvl);
         return 1;
       }
 
-      SKILLEMONST_TransformMonsterClass(pUnit, nSkillLvl, pGame, pTarget, eSkill);
+      sTransformMonsterClass(pUnit, nSkillLvl, pGame, pTarget, eSkill);
       return 1;
     }
 
@@ -642,7 +642,7 @@ BOOL __fastcall Skills_SrvDoFunc_131_ConditionalTransformOrBuff(::SGAMEDATA * pG
 }
 
 // 1.14d mac: 00257446
-BOOL __fastcall Skills_SrvDoFunc_132_FireClassUpgradedMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncFireClassUpgradedMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
@@ -664,7 +664,7 @@ BOOL __fastcall Skills_SrvDoFunc_132_FireClassUpgradedMissile(::SGAMEDATA * pGam
 }
 
 // 1.14d mac: 00257526
-BOOL __fastcall SKILLMONST_CanImpregnateTarget(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
+BOOL __fastcall CanImpregnateTarget(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     int32_t nAlignment;
     if (!(pTarget && UnitGetType(pTarget) == UNIT_MONSTER)) {
       return 0;
@@ -700,7 +700,7 @@ BOOL __fastcall SKILLMONST_CanImpregnateTarget(D2UnitStrc * pUnit, D2UnitStrc * 
 }
 
 // 1.14d mac: 002576b4
-void __fastcall SKILLEMONST_OnDeathSpawnExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * nStatListParam) {
+void __fastcall OnDeathSpawnExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * nStatListParam) {
     D2SkillsTxt* pSkillRecord;
     short int sSummonId;
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
@@ -730,7 +730,7 @@ void __fastcall SKILLEMONST_OnDeathSpawnExpire(D2UnitStrc * pUnit, eD2States eSt
 }
 
 // 1.14d mac: 002575de
-BOOL __fastcall Skills_SrvDoFunc_133_SetDeathSpawnState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncSetDeathSpawnState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
@@ -743,7 +743,7 @@ BOOL __fastcall Skills_SrvDoFunc_133_SetDeathSpawnState(::SGAMEDATA * pGame, D2U
     if (!pTarget) {
       return 0;
     }
-    if (!SKILLMONST_CanImpregnateTarget(pUnit, pTarget)) {
+    if (!CanImpregnateTarget(pUnit, pTarget)) {
       return 0;
     }
 
@@ -755,13 +755,13 @@ BOOL __fastcall Skills_SrvDoFunc_133_SetDeathSpawnState(::SGAMEDATA * pGame, D2U
     sStateArg.nSkillLvl = nSkillLvl;
     sStateArg.eStat = ~UNITSTAT_strength;
     sStateArg.eAuraState = STATE_pregnant;
-    sStateArg.pFunction = SKILLEMONST_OnDeathSpawnExpire;
+    sStateArg.pFunction = OnDeathSpawnExpire;
     SkillsServer::SetStateWithExpiryTime(&sStateArg);
     return 1;
 }
 
 // 1.14d mac: 00257791
-BOOL __fastcall Skills_SrvDoFunc_134_AreaExplosionAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncAreaExplosionAttack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillRecord;
     D2DamageStrc sDamage;
     pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -780,10 +780,10 @@ BOOL __fastcall Skills_SrvDoFunc_134_AreaExplosionAttack(::SGAMEDATA * pGame, D2
         sDamage.dwHitClass = pSkillRecord->HitClass;
       }
 
-      SkillsServer::SKILLS_AddRandomSkillDamage(pUnit, &sDamage.dwHitFlags, eSkill, nSkillLvl);
+      SkillsServer::AddRandomSkillDamage(pUnit, &sDamage.dwHitFlags, eSkill, nSkillLvl);
       SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkill, nSkillLvl);
       nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillRecord->aurarangecalc, eSkill, nSkillLvl);
-      SkillsServer::SKILLS_ApplyAreaDamage(pGame, pUnit, 0, 0, nAuraRange, &sDamage, 0);
+      SkillsServer::ApplyAreaDamage(pGame, pUnit, 0, 0, nAuraRange, &sDamage, 0);
       return 1;
     }
 
@@ -791,7 +791,7 @@ BOOL __fastcall Skills_SrvDoFunc_134_AreaExplosionAttack(::SGAMEDATA * pGame, D2
 }
 
 // 1.14d mac: 002578ea
-BOOL __fastcall SKILLEMONST_SrvStFn62_MinionSpawner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvStFuncMinionSpawner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t eSpawnAnimMode;
     int32_t nSpawnX;
     int32_t nSpawnY;
@@ -800,7 +800,7 @@ BOOL __fastcall SKILLEMONST_SrvStFn62_MinionSpawner(::SGAMEDATA * pGame, D2UnitS
       return 0;
     }
 
-    int32_t nMonClassId = SkillsServer::SKILLS_GetSummonMonsterClassId(pUnit, 1, eSkill, nSkillLvl, &eSpawnAnimMode, &nSpawnY, &nSpawnX);
+    int32_t nMonClassId = SkillsServer::GetSummonMonsterClassId(pUnit, 1, eSkill, nSkillLvl, &eSpawnAnimMode, &nSpawnY, &nSpawnX);
     D2Common::Skills::SetParam1(pSkill, nMonClassId);
     D2Common::Skills::SetParam2(pSkill, nSpawnY);
     D2Common::Skills::SetParam3(pSkill, nSpawnX);
@@ -810,7 +810,7 @@ BOOL __fastcall SKILLEMONST_SrvStFn62_MinionSpawner(::SGAMEDATA * pGame, D2UnitS
 
 // SrvDoFunc 135: spawns a monster using coordinates and class id stored in the active skill's params 1-4. Finds the nearest valid room, calls SpawnMonster twice (first with radius -1, then 4 on failure), marks the spawn with NOXP|NOTC flags, sets it as owned by caster, and applies sumoverlay.
 // 1.14d mac: 0025797f
-BOOL __fastcall Skills_SrvDoFunc_135_SpawnMinionFromParams(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncSpawnMinionFromParams(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     short int sSumOverlay;
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
@@ -849,9 +849,9 @@ BOOL __fastcall Skills_SrvDoFunc_135_SpawnMinionFromParams(::SGAMEDATA * pGame, 
     return 1;
 }
 
-// Server DoFunc for skill 136 (monster fire-speed-scaled missile). Reads srvmissilea from the skill txt record, resolves the target or cursor position, spawns a missile via SKILLS_CreateMissileAtTarget, then scales the missile's total-frame lifetime proportionally to the distance to the cursor (closer targets get fewer frames so the missile appears to travel at a consistent visual speed). Returns 1 on success, 0 if skill/missile record is invalid or no target found.
+// Server DoFunc for skill 136 (monster fire-speed-scaled missile). Reads srvmissilea from the skill txt record, resolves the target or cursor position, spawns a missile via CreateMissileAtTarget, then scales the missile's total-frame lifetime proportionally to the distance to the cursor (closer targets get fewer frames so the missile appears to travel at a consistent visual speed). Returns 1 on success, 0 if skill/missile record is invalid or no target found.
 // 1.14d mac: 00257ba5
-BOOL __fastcall Skills_SrvDoFunc_136_FireSpeedScaledMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncFireSpeedScaledMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t nCursorX;
     uint32_t nCursorY;
     D2SkillsTxt* pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -864,14 +864,14 @@ BOOL __fastcall Skills_SrvDoFunc_136_FireSpeedScaledMissile(::SGAMEDATA * pGame,
       return 0;
     }
 
-    if (!SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nCursorX, &nCursorY)) {
+    if (!SkillsServer::GetTargetOrCursorPos(pGame, pUnit, &nCursorX, &nCursorY)) {
       return 0;
     }
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    D2UnitStrc* pMissile = SkillsServer::SKILLS_CreateMissileAtTarget(pGame, pUnit, eSkill, nSkillLvl, nMissileTxtNo, 0, 0);
+    D2UnitStrc* pMissile = SkillsServer::CreateMissileAtTarget(pGame, pUnit, eSkill, nSkillLvl, nMissileTxtNo, 0, 0);
     if (!pMissile) {
       return 0;
     }
@@ -899,7 +899,7 @@ set_frames:
 }
 
 // 1.14d mac: 00257d4e
-BOOL __fastcall Skills_SrvDoFunc_137_CorpseConsumptionAura(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncCorpseConsumptionAura(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillRecord) {
       return 0;
@@ -919,13 +919,13 @@ BOOL __fastcall Skills_SrvDoFunc_137_CorpseConsumptionAura(::SGAMEDATA * pGame, 
 
     D2Common::DATATBLS::ItemStats::SetState(pTarget, STATE_corpse_nodraw, 1);
     D2Common::Unit::RoomLinkUnitToUpdateList(pTarget);
-    SkillsServer::SKILL_CreateTimedAuraStatList(pGame, pUnit, pUnit, (int)pSkillRecord->aurastate, eSkill, nSkillLvl);
+    SkillsServer::CreateTimedAuraStatList(pGame, pUnit, pUnit, (int)pSkillRecord->aurastate, eSkill, nSkillLvl);
     return 1;
 }
 
 // Server SrvDoFunc for skill 138: fires a line of missiles perpendicular to the aim direction. Computes the perpendicular unit vector from caster to cursor, then spawns calc[0] missiles evenly spread along that perpendicular axis, each using the calc[1] total-frames value. Also checks the inferno state and advances the unit's sequence frame if active.
 // 1.14d mac: 00257e4b
-BOOL __fastcall Skills_SrvDoFunc_138_FirePerpendicularMissileLine(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncFirePerpendicularMissileLine(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
     int32_t nDirY;
     int32_t nDirX;
@@ -940,14 +940,14 @@ BOOL __fastcall Skills_SrvDoFunc_138_FirePerpendicularMissileLine(::SGAMEDATA * 
     if ((int)eMissileId <= 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
     }
-    if (!SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nCursorX, &nCursorY)) {
+    if (!SkillsServer::GetTargetOrCursorPos(pGame, pUnit, &nCursorX, &nCursorY)) {
       return 1;
     }
 
     nDirX = nCursorX - D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     nDirY = nCursorY - D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    SkillsServer::SKILLS_NormalizeDirectionMin(&nDirX, &nDirY);
-    SkillsServer::SKILLS_NormalizeDirectionPerp(&nDirX, &nDirY);
+    SkillsServer::NormalizeDirectionMin(&nDirX, &nDirY);
+    SkillsServer::NormalizeDirectionPerp(&nDirX, &nDirY);
     int32_t nLineCount = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillRecord->calc[0], eSkill, nSkillLvl);
     nCursorX -= nLineCount * nDirX / 2;
     nCursorY -= nLineCount * nDirY / 2;
@@ -977,7 +977,7 @@ BOOL __fastcall Skills_SrvDoFunc_138_FirePerpendicularMissileLine(::SGAMEDATA * 
 }
 
 // 1.14d mac: 0025808d
-BOOL __fastcall Skills_SrvDoFunc_139_FireOrthogonalMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncFireOrthogonalMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t nCursorX;
     uint32_t nCursorY;
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -996,7 +996,7 @@ BOOL __fastcall Skills_SrvDoFunc_139_FireOrthogonalMissile(::SGAMEDATA * pGame, 
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    BOOL bGotTargetPos = SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nCursorX, &nCursorY);
+    BOOL bGotTargetPos = SkillsServer::GetTargetOrCursorPos(pGame, pUnit, &nCursorX, &nCursorY);
     if (!bGotTargetPos) {
       return 0;
     }
@@ -1015,7 +1015,7 @@ BOOL __fastcall Skills_SrvDoFunc_139_FireOrthogonalMissile(::SGAMEDATA * pGame, 
 
 // SrvStFunc 63: monster-only skill that fires a missile at the target corpse. Checks the target lacks STATE_corpse_noselect, marks it with that state, creates a missile from srvmissilea using the owner as attacker and the corpse as the missile target, then sends a unit message packet to the caster.
 // 1.14d mac: 00258213
-BOOL __fastcall SKILLEMONST_SrvStFn63_CorpseCycler(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvStFuncCorpseCycler(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
       return 0;
     }
@@ -1052,7 +1052,7 @@ BOOL __fastcall SKILLEMONST_SrvStFn63_CorpseCycler(::SGAMEDATA * pGame, D2UnitSt
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nSkillLevel = nSkillLvl;
       MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
-      UNIT::SUnitMsg::SERVER_SendUnitMessagePacket(pUnit, pTarget, (uint16_t)eSkill, 1, 0, 0, 0);
+      UNIT::SUnitMsg::SendUnitMessagePacket(pUnit, pTarget, (uint16_t)eSkill, 1, 0, 0, 0);
       return 1;
     }
 
@@ -1060,7 +1060,7 @@ BOOL __fastcall SKILLEMONST_SrvStFn63_CorpseCycler(::SGAMEDATA * pGame, D2UnitSt
 }
 
 // 1.14d mac: 0025837f
-BOOL __fastcall Skills_SrvDoFunc_147_ReturnToOwner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncReturnToOwner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
     if (pOwner) {
       D2Common::PATH::Path::MoveUnitToUnitPosition(pUnit, pOwner);
@@ -1069,7 +1069,7 @@ BOOL __fastcall Skills_SrvDoFunc_147_ReturnToOwner(::SGAMEDATA * pGame, D2UnitSt
     return 1;
 }
 
-static void __stdcall Unreferenced_005d2b40(D2UnitStrc * pUnit) {
+static void __stdcall RemoveBloodManaStatList(D2UnitStrc * pUnit) {
     D2StatListExStrc* pStatListEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_blood_mana);
     if (!pStatListEx) {
       return;
@@ -1081,7 +1081,7 @@ static void __stdcall Unreferenced_005d2b40(D2UnitStrc * pUnit) {
 
 // Applies a Blood Mana HP cost of nParam to pUnit. If HP is sufficient, deducts it and removes the STATE_blood_mana stat list when remaining HP falls below the skill's Param[4] threshold (in fixed-point). If HP is insufficient, forces HP to 0x100 (minimum alive) and removes the stat list.
 // 1.14d mac: 002583b3
-int __fastcall SKILLEMONST_ProcessBloodMana(D2UnitStrc * pUnit, int32_t nHpCost) {
+int __fastcall ProcessBloodMana(D2UnitStrc * pUnit, int32_t nHpCost) {
     D2SkillsTxt* pSkillRecord;
     D2StatListExStrc* pBloodManaStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_blood_mana);
     int32_t nSkillId = D2Common::Stats::StatsEx::GetSkillId(pBloodManaStatList);
@@ -1119,7 +1119,7 @@ int __fastcall SKILLEMONST_ProcessBloodMana(D2UnitStrc * pUnit, int32_t nHpCost)
 
 // Server-side skill DoFunc 140: scatters a difficulty-scaled number of minion monsters around the caster. Advances the caster unit's RNG seed; the spawn count is (2 + difficulty + seedLow mod 3). Determines the base spawn position from the caster's (or its current target's) static/dynamic path X/Y, then loops spawning monsters at randomized +-9 tile offsets via SpawnMonster, snapping each to a valid nearby room (DungeonFindRoomGame). Each spawned minion is flagged NOXP|NOTC, given AI think mode 0xF (RestartAiThink), and has its owner stored as the caster. Returns 0 if pUnit is null, else 1.
 // 1.14d mac: 002584e5
-BOOL __fastcall Skills_SrvDoFunc_140_BaalTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncBaalTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t nMonStatsId;
     eD2MonsterAnimMode eSpawnAnimMode;
     uint32_t nOffsetY;
@@ -1175,11 +1175,11 @@ BOOL __fastcall Skills_SrvDoFunc_140_BaalTentacle(::SGAMEDATA * pGame, D2UnitStr
 }
 
 // 1.14d mac: 0025890a
-BOOL __fastcall fpBaalWaveFunction(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, int32_t nSkillLvl, uint32_t dwParam) {
+BOOL __fastcall BaalWaveFunc(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, D2UnitStrc * pUnit, int32_t nSkillLvl, uint32_t dwParam) {
     BOOL _bResult;
     bool bResult;
     D2Common::Units::SetTargetUnitForDynamicUnit(pAttacker, pUnit);
-    _bResult = SkillNec::SKILLNEC_CorpseExplosionDispatch(pGame, pAttacker, SKILL_BaalCorpseExplode, nSkillLvl);
+    _bResult = SkillNec::CorpseExplosionDispatch(pGame, pAttacker, SKILL_BaalCorpseExplode, nSkillLvl);
     return _bResult;
 }
 
@@ -1203,9 +1203,9 @@ static inline int GetLinearParam56Inline(eD2Skills eSkill, int32_t nSkillLvl) {
     return (nSkillLvl - 1) * pSkillsTxt->Param[5] + pSkillsTxt->Param[4];
 }
 
-// SrvDoFunc 141: initiates Baal's corpse explosion wave. Builds a D2BaalWaveParamStrc from the caster's position, sets skill to SKILL_BaalCorpseExplode, computes wave distance from Param[4]+Param[5]*(lvl-1), assigns fpBaalWaveFunction callback, then calls SKILLS_ForEachUnitBaalWave to propagate the wave.
+// SrvDoFunc 141: initiates Baal's corpse explosion wave. Builds a D2BaalWaveParamStrc from the caster's position, sets skill to SKILL_BaalCorpseExplode, computes wave distance from Param[4]+Param[5]*(lvl-1), assigns fpBaalWaveFunction callback, then calls ForEachUnitBaalWave to propagate the wave.
 // 1.14d mac: 00258808
-BOOL __fastcall Skills_SrvDoFunc_141_BaalCorpseExplosionWave(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncBaalCorpseExplosionWave(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2BaalWaveParamStrc sBaalWaveParam;
     memset(&sBaalWaveParam, 0, sizeof(sBaalWaveParam));
     sBaalWaveParam.nUnitFindFlags = 0x3002;
@@ -1214,14 +1214,14 @@ BOOL __fastcall Skills_SrvDoFunc_141_BaalCorpseExplosionWave(::SGAMEDATA * pGame
     sBaalWaveParam.pAttacker = pUnit;
     sBaalWaveParam.eSkillId = SKILL_BaalCorpseExplode;
     sBaalWaveParam.nSkillLevel = nSkillLvl;
-    sBaalWaveParam.fpFunction = fpBaalWaveFunction;
+    sBaalWaveParam.fpFunction = BaalWaveFunc;
     sBaalWaveParam.nDistance = GetLinearParam56Inline(eSkill, nSkillLvl);
-    SkillsServer::SKILLS_ForEachUnitBaalWave(pGame, &sBaalWaveParam);
+    SkillsServer::ForEachUnitBaalWave(pGame, &sBaalWaveParam);
     return 1;
 }
 
-// Searches for a useable, attackable corpse within nSearchRadius of pUnit. Iterates UnitFind results from neighboring rooms, checks IsCorpseUseable and UNITS_CheckIfCanAttackTarget for each candidate, and returns the first match (or NULL). Excludes pExcludeUnit via find flags.
-D2UnitStrc * __fastcall SKILLEMONST_FindNearbyCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pExcludeUnit, int32_t nSearchRadius) {
+// Searches for a useable, attackable corpse within nSearchRadius of pUnit. Iterates UnitFind results from neighboring rooms, checks IsCorpseUseable and CheckIfCanAttackTarget for each candidate, and returns the first match (or NULL). Excludes pExcludeUnit via find flags.
+D2UnitStrc * __fastcall FindNearbyCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pExcludeUnit, int32_t nSearchRadius) {
     BOOL _bIsCorpseUseable;
     uint32_t _bCanAttack;
     bool bIsCorpseUseable;
@@ -1264,7 +1264,7 @@ D2UnitStrc * __fastcall SKILLEMONST_FindNearbyCorpse(::SGAMEDATA * pGame, D2Unit
       pCandidate = sUnitFindData.pUnitsArray->aFoundUnitsList[nCandidateIdx];
       _bIsCorpseUseable = D2Common::Units::IsCorpseUseable(pCandidate);
       if (_bIsCorpseUseable) {
-        _bCanAttack = UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGameLocal, pUnit, pCandidate);
+        _bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGameLocal, pUnit, pCandidate);
         if (_bCanAttack) {
           D2Common::Units::UnitFinds::FreeUnitFindData(&sUnitFindData);
           return pCandidate;
@@ -1277,7 +1277,7 @@ D2UnitStrc * __fastcall SKILLEMONST_FindNearbyCorpse(::SGAMEDATA * pGame, D2Unit
 }
 
 static void * keep_005d1320 = (0 ? (SKILLEMONST_EndInfernoChannel(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
-static void * keep_005d2b40 = (0 ? (Unreferenced_005d2b40(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
+static void * keep_005d2b40 = (0 ? (RemoveBloodManaStatList(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 static void * keep_005d1080 = (0 ? (SKILLEMONST_GetThornsPercent(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 

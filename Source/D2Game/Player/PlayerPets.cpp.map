@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "Send0x7aSummonLog",
+      "name": "SendSummonLog",
       "address": "00574410",
       "lines": [
         {
@@ -39,9 +39,9 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "Send0x7aSummonLog",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x7A_UPDATEPET"
+        "SendSummonLog",
+        "UnitGetClient",
+        "SendUpdatePet"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -69,7 +69,7 @@
       ]
     },
     {
-      "name": "KillHandlerPet",
+      "name": "sKillHandlerPet",
       "address": "00574450",
       "lines": [
         {
@@ -79,7 +79,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "KillHandlerPet",
+        "sKillHandlerPet",
         "FindUnitFromTable",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -87,7 +87,7 @@
         "MonmodeInitModeChange",
         "GetOwnerUnit",
         "ExecuteLifecycleTransition",
-        "SERVER_KillMonster",
+        "KillMonster",
         "IterateAllUnits"
       ],
       "usedTypes": [
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "name": "GetPetListFromId",
+      "name": "sGetPetListFromId",
       "address": "00574540",
       "lines": [
         {
@@ -120,7 +120,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "GetPetListFromId"
+        "sGetPetListFromId"
       ],
       "usedTypes": [
         "D2PetListStrc",
@@ -140,7 +140,7 @@
       ]
     },
     {
-      "name": "PETS_FreeOrKillPetList",
+      "name": "sPetsFreeOrKillPetList",
       "address": "00574570",
       "lines": [
         {
@@ -150,8 +150,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "KillHandlerPet",
-        "PETS_FreeOrKillPetList",
+        "sKillHandlerPet",
+        "sPetsFreeOrKillPetList",
         "FindUnitFromTable",
         "IterateAllUnits",
         "UnitGetRoom",
@@ -161,8 +161,8 @@
         "GetOwnerUnit",
         "ExecuteLifecycleTransition",
         "GetReviveCost",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x9B_MercReviveCost",
+        "UnitGetClient",
+        "SendMercReviveCost",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -215,7 +215,7 @@
       "calledFunctions": [
         "FreePets",
         "GetPlayerData",
-        "PETS_FreeOrKillPetList",
+        "sPetsFreeOrKillPetList",
         "FreeServerMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -242,7 +242,7 @@
       ]
     },
     {
-      "name": "GetPetUidByIndex",
+      "name": "sGetPetUidByIndex",
       "address": "005747b0",
       "lines": [
         {
@@ -252,7 +252,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "GetPetUidByIndex",
+        "sGetPetUidByIndex",
         "GetPlayerData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -277,7 +277,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00574810",
+      "name": "GetPetTypeMaxCount",
       "address": "00574810",
       "lines": [
         {
@@ -287,7 +287,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "Unreferenced_00574810",
+        "GetPetTypeMaxCount",
         "GetPlayerData"
       ],
       "usedTypes": [
@@ -306,7 +306,7 @@
       ]
     },
     {
-      "name": "KillingPets",
+      "name": "sKillingPets",
       "address": "00574850",
       "lines": [
         {
@@ -316,10 +316,10 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "KillingPets",
+        "sKillingPets",
         "IterateAllUnits",
         "FindUnitFromTable",
-        "KillHandlerPet",
+        "sKillHandlerPet",
         "FreeServerMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -354,7 +354,7 @@
       ]
     },
     {
-      "name": "PLAYERPETS_SendPetUpdateCallback",
+      "name": "SendPetUpdateCallback",
       "address": "00574930",
       "lines": [
         {
@@ -364,10 +364,10 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "PLAYERPETS_SendPetUpdateCallback",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x7A_UPDATEPET",
-        "NET_D2GS_SERVER_Send_0x81_UPDATEPETPARAMS"
+        "SendPetUpdateCallback",
+        "UnitGetClient",
+        "SendUpdatePet",
+        "SendUpdatePetParams"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -395,7 +395,7 @@
       ]
     },
     {
-      "name": "PETS_UpdatePetData",
+      "name": "PetsUpdatePetData",
       "address": "005749b0",
       "lines": [
         {
@@ -405,7 +405,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "PETS_UpdatePetData",
+        "PetsUpdatePetData",
         "GetPlayerData"
       ],
       "usedTypes": [
@@ -472,7 +472,7 @@
       ]
     },
     {
-      "name": "PETS_ResummonPetByUnit",
+      "name": "PetsResummonPetByUnit",
       "address": "00574ab0",
       "lines": [
         {
@@ -482,7 +482,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "PETS_ResummonPetByUnit",
+        "PetsResummonPetByUnit",
         "GetPlayerData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -553,7 +553,7 @@
       ]
     },
     {
-      "name": "PLAYERPETS_FreeAllPetsInList",
+      "name": "sFreeAllPetsInList",
       "address": "00574c60",
       "lines": [
         {
@@ -563,8 +563,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "PLAYERPETS_FreeAllPetsInList",
-        "KillHandlerPet",
+        "sFreeAllPetsInList",
+        "sKillHandlerPet",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -585,7 +585,7 @@
       ]
     },
     {
-      "name": "PETS_TeleportToRoom",
+      "name": "sPetsTeleportToRoom",
       "address": "00574cc0",
       "lines": [
         {
@@ -595,13 +595,13 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "PETS_TeleportToRoom",
+        "sPetsTeleportToRoom",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetCollisionMaskAt",
         "SetCurrentRoomInvalid",
-        "UNITS_UpdateRoomClientVisibility",
+        "UpdateRoomClientVisibility",
         "RoomLinkUnitToUpdateList",
         "RescheduleThink",
         "CheckIfMonsterIsDead",
@@ -640,7 +640,7 @@
       ]
     },
     {
-      "name": "ROOM_SpawnPetsFromSaveData",
+      "name": "sRoomSpawnPetsFromSaveData",
       "address": "00574d90",
       "lines": [
         {
@@ -650,9 +650,9 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "ROOM_SpawnPetsFromSaveData",
+        "sRoomSpawnPetsFromSaveData",
         "FindUnitFromTable",
-        "PETS_TeleportToRoom"
+        "sPetsTeleportToRoom"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -735,7 +735,7 @@
       ]
     },
     {
-      "name": "SERVER_GetUnitPetByTypeId",
+      "name": "GetUnitPetByTypeId",
       "address": "00574ec0",
       "lines": [
         {
@@ -745,7 +745,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "SERVER_GetUnitPetByTypeId",
+        "GetUnitPetByTypeId",
         "GetPlayerData",
         "FindUnitFromTable"
       ],
@@ -778,7 +778,7 @@
       ]
     },
     {
-      "name": "PETS_GetTotalPetCount",
+      "name": "PetsGetTotalPetCount",
       "address": "00574f40",
       "lines": [
         {
@@ -788,7 +788,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "PETS_GetTotalPetCount",
+        "PetsGetTotalPetCount",
         "GetPlayerData"
       ],
       "usedTypes": [
@@ -805,7 +805,7 @@
       ]
     },
     {
-      "name": "PLAYERPETS_SendPetListToClient",
+      "name": "SendPetListToClient",
       "address": "00574f80",
       "lines": [
         {
@@ -815,12 +815,12 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "PLAYERPETS_SendPetListToClient",
+        "SendPetListToClient",
         "GetPlayerData",
         "GetGamePointer",
         "FindUnitFromTable",
-        "NET_D2GS_SERVER_Send_0x81_UPDATEPETPARAMS",
-        "NET_D2GS_SERVER_Send_0x7A_UPDATEPET"
+        "SendUpdatePetParams",
+        "SendUpdatePet"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -844,7 +844,7 @@
       ]
     },
     {
-      "name": "PETS_HasMercenary",
+      "name": "PetsHasMercenary",
       "address": "00575070",
       "lines": [
         {
@@ -854,9 +854,9 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "PETS_HasMercenary",
+        "PetsHasMercenary",
         "GetPlayerData",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "FindUnitFromTable"
       ],
       "usedTypes": [
@@ -896,8 +896,8 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetOwnersPetType",
-        "KillHandlerPet",
-        "KillingPets",
+        "sKillHandlerPet",
+        "sKillingPets",
         "IterateAllUnits"
       ],
       "usedTypes": [
@@ -928,7 +928,7 @@
       ]
     },
     {
-      "name": "SERVERUNIT_RemovePetFromUnit",
+      "name": "ServerUnitRemovePetFromUnit",
       "address": "005751a0",
       "lines": [
         {
@@ -938,7 +938,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "SERVERUNIT_RemovePetFromUnit",
+        "ServerUnitRemovePetFromUnit",
         "GetPlayerData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -946,8 +946,8 @@
         "GetOwnersPetType",
         "RemovePetByGuidAndNotify",
         "GetReviveCost",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x9B_MercReviveCost",
+        "UnitGetClient",
+        "SendMercReviveCost",
         "IterateAllUnits"
       ],
       "usedTypes": [
@@ -977,7 +977,7 @@
       ]
     },
     {
-      "name": "PETS_HandleDeadPet",
+      "name": "PetsHandleDeadPet",
       "address": "005752b0",
       "lines": [
         {
@@ -988,7 +988,7 @@
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
         "RemovePetByGuidAndNotify",
-        "PETS_HandleDeadPet",
+        "PetsHandleDeadPet",
         "GetPlayerData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1021,7 +1021,7 @@
       ]
     },
     {
-      "name": "PETS_RemoveDistantPets",
+      "name": "sPetsRemoveDistantPets",
       "address": "00575380",
       "lines": [
         {
@@ -1031,7 +1031,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "PETS_RemoveDistantPets",
+        "sPetsRemoveDistantPets",
         "FindUnitFromTable",
         "GetYPos",
         "GetXPos",
@@ -1067,7 +1067,7 @@
       ]
     },
     {
-      "name": "PETS_ManagePetsByType",
+      "name": "PetsManagePetsByType",
       "address": "005754b0",
       "lines": [
         {
@@ -1077,12 +1077,12 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "PETS_ManagePetsByType",
+        "PetsManagePetsByType",
         "GetPlayerData",
         "UnitGetRoom",
-        "PLAYERPETS_FreeAllPetsInList",
-        "PETS_RemoveDistantPets",
-        "ROOM_SpawnPetsFromSaveData"
+        "sFreeAllPetsInList",
+        "sPetsRemoveDistantPets",
+        "sRoomSpawnPetsFromSaveData"
       ],
       "usedTypes": [
         "D2PetListStrc",
@@ -1114,7 +1114,7 @@
       ]
     },
     {
-      "name": "PETS_RemoveDeadPets",
+      "name": "sPetsRemoveDeadPets",
       "address": "00575590",
       "lines": [
         {
@@ -1124,7 +1124,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "PETS_RemoveDeadPets",
+        "sPetsRemoveDeadPets",
         "FindUnitFromTable",
         "CheckForModeZeroDeath",
         "RemovePetByGuidAndNotify"
@@ -1166,10 +1166,10 @@
       "calledFunctions": [
         "SendAllyInfo",
         "GetPlayerData",
-        "PETS_RemoveDeadPets",
-        "SUNIT_GetClient",
+        "sPetsRemoveDeadPets",
+        "UnitGetClient",
         "FindUnitFromTable",
-        "NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo"
+        "SendAllyPartyInfo0x90PartyAutoMapInfo"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1194,7 +1194,7 @@
       ]
     },
     {
-      "name": "PLAYERPETS_RemoveConflictingPetsByGroup",
+      "name": "sRemoveConflictingPetsByGroup",
       "address": "00575720",
       "lines": [
         {
@@ -1204,8 +1204,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "PLAYERPETS_RemoveConflictingPetsByGroup",
-        "SERVER_GetUnitPetByTypeId",
+        "sRemoveConflictingPetsByGroup",
+        "GetUnitPetByTypeId",
         "RemovePetByGuidAndNotify",
         "GetPlayerData",
         "FindUnitFromTable"
@@ -1237,7 +1237,7 @@
       ]
     },
     {
-      "name": "PETS_SetMaxAndTrimExcess",
+      "name": "PetsSetMaxAndTrimExcess",
       "address": "00575850",
       "lines": [
         {
@@ -1247,12 +1247,12 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "PETS_SetMaxAndTrimExcess",
+        "PetsSetMaxAndTrimExcess",
         "GetPlayerData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GetPetUidByIndex",
+        "sGetPetUidByIndex",
         "RemovePetByGuidAndNotify"
       ],
       "usedTypes": [
@@ -1282,7 +1282,7 @@
       ]
     },
     {
-      "name": "PETS_RecalculateAllPetLimits",
+      "name": "PetsRecalculateAllPetLimits",
       "address": "00575900",
       "lines": [
         {
@@ -1292,7 +1292,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "PETS_RecalculateAllPetLimits",
+        "PetsRecalculateAllPetLimits",
         "GetPlayerData",
         "memset",
         "GetFirstSkill",
@@ -1300,7 +1300,7 @@
         "GetSkillId",
         "GetSkillLevel",
         "D2GetSkillCalc",
-        "PETS_SetMaxAndTrimExcess",
+        "PetsSetMaxAndTrimExcess",
         "GetPetTypeTxtById"
       ],
       "usedTypes": [
@@ -1327,7 +1327,7 @@
       ]
     },
     {
-      "name": "PETS_ResetAllPetLimitsToBase",
+      "name": "PetsResetAllPetLimitsToBase",
       "address": "00575a80",
       "lines": [
         {
@@ -1337,8 +1337,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "PETS_ResetAllPetLimitsToBase",
-        "PETS_SetMaxAndTrimExcess"
+        "PetsResetAllPetLimitsToBase",
+        "PetsSetMaxAndTrimExcess"
       ],
       "usedTypes": [
         "D2DataTableTxtStrc",
@@ -1377,7 +1377,7 @@
         "FreePets",
         "AllocServerMemory",
         "memset",
-        "PETS_ResetAllPetLimitsToBase"
+        "PetsResetAllPetLimitsToBase"
       ],
       "usedTypes": [
         "D2PetListStrc",
@@ -1400,7 +1400,7 @@
       ]
     },
     {
-      "name": "PETS_FreeAllPetsByType",
+      "name": "PetsFreeAllPetsByType",
       "address": "00575bc0",
       "lines": [
         {
@@ -1410,10 +1410,10 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "PETS_FreeAllPetsByType",
+        "PetsFreeAllPetsByType",
         "GetPlayerData",
-        "PETS_FreeOrKillPetList",
-        "PETS_RecalculateAllPetLimits",
+        "sPetsFreeOrKillPetList",
+        "PetsRecalculateAllPetLimits",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1439,7 +1439,7 @@
       ]
     },
     {
-      "name": "KillPetOnRecast",
+      "name": "sKillPetOnRecast",
       "address": "00575c70",
       "lines": [
         {
@@ -1449,10 +1449,10 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "KillPetOnRecast",
-        "PETS_RecalculateAllPetLimits",
-        "KillHandlerPet",
-        "KillingPets",
+        "sKillPetOnRecast",
+        "PetsRecalculateAllPetLimits",
+        "sKillHandlerPet",
+        "sKillingPets",
         "AllocServerMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1491,7 +1491,7 @@
       ]
     },
     {
-      "name": "SKILL_ResummonPet",
+      "name": "SkillResummonPet",
       "address": "00575d90",
       "lines": [
         {
@@ -1501,12 +1501,12 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
-        "SKILL_ResummonPet",
-        "PLAYERPETS_RemoveConflictingPetsByGroup",
-        "PETS_SetMaxAndTrimExcess",
+        "SkillResummonPet",
+        "sRemoveConflictingPetsByGroup",
+        "PetsSetMaxAndTrimExcess",
         "GetPlayerData",
-        "GetPetListFromId",
-        "KillPetOnRecast",
+        "sGetPetListFromId",
+        "sKillPetOnRecast",
         "IterateAllUnits"
       ],
       "usedTypes": [
@@ -1555,7 +1555,7 @@
       "calledFunctions": [
         "RecastPetAndAssign",
         "GetPlayerData",
-        "KillPetOnRecast",
+        "sKillPetOnRecast",
         "IterateAllUnits",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

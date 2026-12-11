@@ -19,18 +19,18 @@
 namespace D2Game { namespace GAME { namespace CCmd {
 
 // Checks if the given server token represents the first game in a session. Returns status code (0=success, 6=error).
-static int __stdcall IsTokenFirstGame(int nMode, int nClientVersion, char * szCharName) {
+static int __stdcall sIsTokenFirstGame(int nMode, int nClientVersion, char * szCharName) {
     int nResult = 0;
     if (nMode != 1) {
       return 6;
     }
 
-    uint32_t nToken = Server::SERVER_IsTokenValid(1);
+    uint32_t nToken = Server::IsTokenValid(1);
     if (!nToken) {
       return 6;
     }
 
-    ::SGAMEDATA* pGame = Server::QSERVER_FindAndLockGame(nToken);
+    ::SGAMEDATA* pGame = Server::QServerFindAndLockGame(nToken);
     if (!pGame) {
       return 6;
     }
@@ -67,33 +67,33 @@ static int __stdcall IsTokenFirstGame(int nMode, int nClientVersion, char * szCh
     return nResult;
 }
 
-// D2GS server-side dispatcher for the game-setup / session control packet family (opcodes 0x67..0x70, indexed by pPacket[1]-0x67). Reads the client id from pPacket[0] and routes: 0=GAMELOGON_SP (single-player create via GAME_CreateSingleplayerGame), 1=GAMELOGON_MULTI (token-first-game anti-cheat check, NET_D2GS_SERVER_IsValidChecks then NET_D2GS_SERVER_SrvJoinGame), 2=LEAVEGAME, 3=REQUESTHOSTEDGAMES, 4=JOINGAME (SrvJoinAct), 5=UPLOADSAVE (halts unrecoverably if save size >0x1fff), 6=PING (NET_SendPong), 7=FINDME_6E, 9=force-disconnect (sets QServer nForceTimeoutDisconnect). Most branches gate the action behind a per-command validity/allowed check. Returns via Fog::Debug::GuardStack. pCritSec is the clients-list critical section (released on the force-disconnect path). NOTE: several gate booleans (bSetupCheckResult, bServerValidRequest, bFindMeCheckResult) read as uninitialized in decompile due to lost register-param/inlined-return storage.
+// D2GS server-side dispatcher for the game-setup / session control packet family (opcodes 0x67..0x70, indexed by pPacket[1]-0x67). Reads the client id from pPacket[0] and routes: 0=GAMELOGON_SP (single-player create via CreateSingleplayerGame), 1=GAMELOGON_MULTI (token-first-game anti-cheat check, IsValidChecks then SrvJoinGame), 2=LEAVEGAME, 3=REQUESTHOSTEDGAMES, 4=JOINGAME (SrvJoinAct), 5=UPLOADSAVE (halts unrecoverably if save size >0x1fff), 6=PING (SendPong), 7=FINDME_6E, 9=force-disconnect (sets QServer nForceTimeoutDisconnect). Most branches gate the action behind a per-command validity/allowed check. Returns via Fog::Debug::GuardStack. pCritSec is the clients-list critical section (released on the force-disconnect path). NOTE: several gate booleans (bSetupCheckResult, bServerValidRequest, bFindMeCheckResult) read as uninitialized in decompile due to lost register-param/inlined-return storage.
 // @sourcefile .\GAME\CCmd.cpp
 // Registers: pPacket in ECX; nPacketSize in EDX (the received length) is passed but not read.
 // 1.14d mac: 001a77bd
-void __fastcall NET_D2GS_SERVER_ProcessClientMessage_GameSetup(D2GSClientMsgEnvelopeStrc * pPacket, int32_t nPacketSize) {
+void __fastcall ProcessClientMessageGameSetup(D2GSClientMsgEnvelopeStrc * pPacket, int32_t nPacketSize) {
     const uint32_t nClientId = pPacket->nClientId;
     // codegen-chosen: the parameter itself is advanced past the client id and read as the message, as the original does
     pPacket = (D2GSClientMsgEnvelopeStrc*)((char*)pPacket + 4);
     switch (((D2GSGameSetupMsgUnion*)pPacket)->nOpcode) {
       case 'g':
-        /* D2GS_GAMELOGON_SP */ if (Server::SetupGameChecks(nClientId, &((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP)) {
-          Server::GAME_CreateSingleplayerGame(nClientId, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.szGameName, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.eHostGameType, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.ePlayerClass, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.szCharName, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.nArena, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.eArenaFlags, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.nTemplate, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.field_0x2b, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.field_0x2c, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.nDifficulty, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.nLanguageCode, 0, 0);
+        /* D2GS_GAMELOGON_SP */ if (Server::InitGameChecks(nClientId, &((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP)) {
+          Server::CreateSingleplayerGame(nClientId, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.szGameName, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.eHostGameType, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.ePlayerClass, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.szCharName, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.nArena, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.eArenaFlags, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.nTemplate, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.field_0x2b, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.field_0x2c, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.nDifficulty, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.nLanguageCode, 0, 0);
         }
         break;
 
       case 'm':
-        /* D2GS_PING */ Server::NET_SendPong(nClientId, ((D2GSGameSetupMsgUnion*)pPacket)->sPing.nPingTime, ((D2GSGameSetupMsgUnion*)pPacket)->sPing.nSeqNum, 0);
+        /* D2GS_PING */ Server::SendPong(nClientId, ((D2GSGameSetupMsgUnion*)pPacket)->sPing.nPingTime, ((D2GSGameSetupMsgUnion*)pPacket)->sPing.nSeqNum, 0);
         break;
 
       case 'h': {
         /* D2GS_GAMELOGON_MULTI */ uint32_t dwJoinParam0 = 0;
         uint32_t dwJoinParam1 = 0;
-        Server::SRVLog(6, "[JOIN 1] %d clientid - Begin", nClientId);
+        Server::SrvLog(6, "[JOIN 1] %d clientid - Begin", nClientId);
         if (!BattleNetServerService) {
-          const int nReason = IsTokenFirstGame((uint32_t)((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.nGameToken, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.dwClientVersion, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.szCharName);
+          const int nReason = sIsTokenFirstGame((uint32_t)((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.nGameToken, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.dwClientVersion, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.szCharName);
           if (nReason) {
-            Server::ServerCmd::NET_D2GS_SERVER_Send_0xB4_ConnectionRefused(nClientId, nReason);
+            Server::ServerCmd::SendConnectionRefused(nClientId, nReason);
             D2Net::Game::Server::AddClientToHackList(nClientId, ".\\GAME\\CCmd.cpp", 0x14b);
           }
         }
@@ -103,27 +103,27 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_GameSetup(D2GSClientMsgEnve
         uint32_t dwJoinParam3;
         uint32_t dwJoinParam2;
         szCharName[0] = '\0';
-        if (Server::NET_D2GS_SERVER_IsValidChecks(nClientId, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.nGameToken, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.nCharClass, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.szCharName, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.dwGameHash, szCharName, &nValidCheckResult, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.nLanguage, &dwJoinParam3, &dwJoinParam2, &dwJoinParam0, &dwJoinParam1, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.dwClientVersion)) {
-          Server::NET_D2GS_SERVER_SrvJoinGame(nClientId, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.nGameToken, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.nCharClass, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.szCharName, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.dwGameHash, szCharName, nValidCheckResult, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.nLanguage, dwJoinParam3, dwJoinParam2, dwJoinParam0, dwJoinParam1, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.dwClientVersion);
+        if (Server::IsValidChecks(nClientId, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.nGameToken, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.nCharClass, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.szCharName, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.dwGameHash, szCharName, &nValidCheckResult, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.nLanguage, &dwJoinParam3, &dwJoinParam2, &dwJoinParam0, &dwJoinParam1, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.dwClientVersion)) {
+          Server::SrvJoinGame(nClientId, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.nGameToken, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.nCharClass, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.szCharName, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.dwGameHash, szCharName, nValidCheckResult, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.nLanguage, dwJoinParam3, dwJoinParam2, dwJoinParam0, dwJoinParam1, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonMulti.dwClientVersion);
         }
         break;
       }
 
       case 'i':
-        /* D2GS_LEAVEGAME */ if (Server::NET_IsClientAllowedToLeave(nClientId)) {
-          Server::NET_D2GS_SERVER_LeaveServer(nClientId, 1);
+        /* D2GS_LEAVEGAME */ if (Server::IsClientAllowedToLeave(nClientId)) {
+          Server::LeaveServer2(nClientId, 1);
         }
         break;
 
       case 'j':
-        /* D2GS_REQUESTHOSTEDGAMES */ if (Server::SERVER_IsHostedGamesRequestAllowed(nClientId)) {
-          Server::NET_RequestHostedGames(nClientId);
+        /* D2GS_REQUESTHOSTEDGAMES */ if (Server::IsHostedGamesRequestAllowed(nClientId)) {
+          Server::RequestHostedGames2(nClientId);
         }
         break;
 
       case 'k':
-        /* D2GS_JOINGAME */ if (Server::NET_IsClientAllowedToJoin(nClientId)) {
-          Server::NET_D2GS_SERVER_SrvJoinAct(nClientId);
+        /* D2GS_JOINGAME */ if (Server::IsClientAllowedToJoin(nClientId)) {
+          Server::SrvJoinAct(nClientId);
         }
         break;
 
@@ -132,14 +132,14 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_GameSetup(D2GSClientMsgEnve
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a8);
           exit(-1);
         }
-        if (Server::Return1_GameSetup_1(nClientId)) {
-          Server::CLIENT_ReceiveUploadedSave(nClientId, &((D2GSGameSetupMsgUnion*)pPacket)->sUploadSave);
+        if (Server::Return1GameSetup1(nClientId)) {
+          Server::ReceiveUploadedSave(nClientId, &((D2GSGameSetupMsgUnion*)pPacket)->sUploadSave);
         }
         break;
 
       case 'n':
-        /* D2GS_FINDME_6E */ if (Server::FindMe_6E_Handler(nClientId)) {
-          Server::QServer_AlternativeDisconnect(nClientId, 0);
+        /* D2GS_FINDME_6E */ if (Server::FindMe6EHandler(nClientId)) {
+          Server::QServerAlternativeDisconnect(nClientId, 0);
         }
         break;
 
@@ -147,7 +147,7 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_GameSetup(D2GSClientMsgEnve
         /* D2GS Unknown (might be another disconnect) */ D2ClientStrc* pClient = Clients::GetClientByToken(nClientId);
         if (pClient) {
           pClient->tQServerExt.nForceTimeoutDisconnect = 1;
-          Clients::LeaveCriticalSection_ClientById(nClientId);
+          Clients::LeaveCriticalSectionClientById(nClientId);
         }
         break;
       }
@@ -164,16 +164,16 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_GameSetup(D2GSClientMsgEnve
 // Validates action → executes or queues timer → state change in next tick
 // NO client-side prediction - server is single source of truth.
 // Lag = delayed response, never desync.
-void __fastcall NET_D2GS_SERVER_ProcessClientMessage_InGame(char * pBytes, uint32_t nSize) {
+void __fastcall ProcessClientMessage(char * pBytes, uint32_t nSize) {
     int32_t nClientId = *(int32_t*)pBytes;
     char* pPacket = pBytes + 4;
-    ::SGAMEDATA* pGame = Server::NET_SERVER_FindGameByClientId(nClientId);
+    ::SGAMEDATA* pGame = Server::FindGameByClientId(nClientId);
     if (!pGame) {
-      Server::SRVLog(9, "[ProcessClientMessage] Client %d is not in any game", nClientId);
+      Server::SrvLog(9, "[ProcessClientMessage] Client %d is not in any game", nClientId);
       return;
     }
 
-    D2ClientStrc* pClient = Clients::SERVER_GetClientFromGmeByClientId(pGame, nClientId);
+    D2ClientStrc* pClient = Clients::GetClientFromGmeByClientId(pGame, nClientId);
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f9);
       exit(-1);
@@ -181,9 +181,9 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_InGame(char * pBytes, uint3
 
     DWORD dwTick = GetTickCount();
     pClient->dwTimeOut = dwTick;
-    D2UnitStrc* pUnit = Clients::CLIENTS_GetControlUnit(pClient, 0);
+    D2UnitStrc* pUnit = Clients::ClientGetControlUnit(pClient, 0);
     if (pUnit && (pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_PLAYER) {
-      PLAYER::PlayerMsg::NET_D2GS_SERVER_HandleIncomingPacketAfterClientCheck(pGame, pUnit, pPacket, nSize);
+      PLAYER::PlayerMsg::HandleIncomingPacketAfterClientCheck(pGame, pUnit, pPacket, nSize);
     }
 
     Server::Unlock(pGame);

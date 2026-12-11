@@ -249,7 +249,7 @@ void __fastcall InitFuncDarkWanderer(D2ObjectInitFnArg * pInitArg) {
 namespace D2Game {
 
 // 1.14d mac: 00233ef2
-BOOL __fastcall Q24_PartyMember_SetAbleGoToAct4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PartyMemberSetAbleGoToAct4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2RoomStrc* pRoom;
     eD2LevelId eLevel;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
@@ -315,7 +315,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->pQuestSpecificData.pA3Q7->bQuestCompleted = true;
 }
 
-// A3Q7 secondary slot QUESTINT_UnknownDuplicate1. TimerCallbackSpawnPortals(pGame,pQuestData): quest-timer cb (armed by StartDarkWandererPortalTimer). One-shot (bTomePickedUp gate): grant all party members the AbleGoToAct4 flag (IteratePlayerOrMonsterUnits + Q24_PartyMember_SetAbleGoToAct4), advance the quest control seed, then spawn up to 8 town-portal objects (CreateUnit UNIT_OBJECT type 0x83) around the trigger unit at offsets from the gnA3Q7ArchonState* coord tables, each placement validated via FindSpawnableLocation. This is the red Mephisto->Act4 portal burst. No GetQuestState/SetQuestState calls.
+// A3Q7 secondary slot QUESTINT_UnknownDuplicate1. TimerCallbackSpawnPortals(pGame,pQuestData): quest-timer cb (armed by StartDarkWandererPortalTimer). One-shot (bTomePickedUp gate): grant all party members the AbleGoToAct4 flag (IteratePlayerOrMonsterUnits + PartyMemberSetAbleGoToAct4), advance the quest control seed, then spawn up to 8 town-portal objects (CreateUnit UNIT_OBJECT type 0x83) around the trigger unit at offsets from the gnA3Q7ArchonState* coord tables, each placement validated via FindSpawnableLocation. This is the red Mephisto->Act4 portal burst. No GetQuestState/SetQuestState calls.
 // 1.14d mac: 00233d76
 uint8_t __fastcall TimerCallbackSpawnPortals(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
     // Static local variables (originally global data)
@@ -340,7 +340,7 @@ uint8_t __fastcall TimerCallbackSpawnPortals(::SGAMEDATA * pGame, D2QuestDataStr
 
     D2QuestDataA3Q7Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA3Q7;
     if (!pQuestSpecificData->bPortalsSpawned) {
-      UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)Q24_PartyMember_SetAbleGoToAct4);
+      UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PartyMemberSetAbleGoToAct4);
       pQuestSpecificData->bPortalsSpawned = true;
       pQuestSpecificData->bTimerStarted = false;
       D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pQuestSpecificData->nDarkWandererGUID);

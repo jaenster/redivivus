@@ -561,7 +561,7 @@ D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, in
         {
           D2MonStatsTxt* pMonStatsTxt;
           D2MonsterRegionStrc* pMonsterRegion = Monster::MonsterRegion::ReturnMonsterRegionEntryForLevel(pGame->pMonsterRegion, D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom));
-          int nClassId = SKILLS::SkillItem::MONREGION_RollRandomMonsterType(pGame, pMonsterRegion, pRoom, &pMonStatsTxt, 0, 1);
+          int nClassId = SKILLS::SkillItem::MonRegionRollRandomMonsterType(pGame, pMonsterRegion, pRoom, &pMonStatsTxt, 0, 1);
           if (!pMonStatsTxt) {
             return nullptr;
           }
@@ -573,7 +573,7 @@ D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, in
         {
           D2MonStatsTxt* pMonStatsTxt;
           D2MonsterRegionStrc* pMonsterRegion = Monster::MonsterRegion::ReturnMonsterRegionEntryForLevel(pGame->pMonsterRegion, D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom));
-          nMonCode = SKILLS::SkillItem::MONREGION_RollRandomMonsterType(pGame, pMonsterRegion, pRoom, &pMonStatsTxt, 0, 1);
+          nMonCode = SKILLS::SkillItem::MonRegionRollRandomMonsterType(pGame, pMonsterRegion, pRoom, &pMonStatsTxt, 0, 1);
           if (!pMonStatsTxt) {
             return nullptr;
           }
@@ -733,7 +733,7 @@ BOOL __fastcall CheckIfBaseIsFallenOrScarabAndSet(int32_t nMonstatId) {
     return nBaseId == MonsterUnitFallen || nBaseId == MonsterUnitDungSoldier;
 }
 
-// Server-side: populates a freshly-loaded room with monsters per the level's MonsterRegion density. Clamps the region monster density to 10000, then walks the room's coord-list nodes; for each spawnable rect it computes density slots ((w/3)*(h/3)) and rolls the game seed per slot against density. On a hit it rolls a random monster type (MONREGION_RollRandomMonsterType) and spawns either a unique pack (SpawnUniquePack + boss minions), a formation (sSpawnMonsterFormation), or a normal group with minions (sSpawnMonsterWithMinions, group size from MonStats MinGrp/MaxGrp, gated by sparsePopulate roll). Increments the region's nRoomsWithMonsters if anything spawned. Mutates pGame->pGameSeed.
+// Server-side: populates a freshly-loaded room with monsters per the level's MonsterRegion density. Clamps the region monster density to 10000, then walks the room's coord-list nodes; for each spawnable rect it computes density slots ((w/3)*(h/3)) and rolls the game seed per slot against density. On a hit it rolls a random monster type (MonRegionRollRandomMonsterType) and spawns either a unique pack (SpawnUniquePack + boss minions), a formation (sSpawnMonsterFormation), or a normal group with minions (sSpawnMonsterWithMinions, group size from MonStats MinGrp/MaxGrp, gated by sparsePopulate roll). Increments the region's nRoomsWithMonsters if anything spawned. Mutates pGame->pGameSeed.
 // 1.14d mac: 001df152
 void __fastcall SpawnRoomMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
     if (!sCanSpawnInRoom(pGame, pRoom)) {
@@ -760,12 +760,12 @@ void __fastcall SpawnRoomMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
           for (int nSlots = (sRoomRect.right - sRoomRect.left) / 3 * ((sRoomRect.bottom - sRoomRect.top) / 3); nSlots > 0;) {
             if ((int)(D2_SeedRoll(&pGame->pGameSeed) % 100000) <= pMonsterRegion->nMonsterDensity) {
               D2MonStatsTxt* pMonStatLine;
-              const int nClassId = SKILLS::SkillItem::MONREGION_RollRandomMonsterType(pGame, pMonsterRegion, pRoom, &pMonStatLine, 0x14, 0);
+              const int nClassId = SKILLS::SkillItem::MonRegionRollRandomMonsterType(pGame, pMonsterRegion, pRoom, &pMonStatLine, 0x14, 0);
               if (!pMonStatLine) {
                 return;
               }
 
-              int nSpawnType = SKILLS::SkillItem::MONSTERREGION_CheckSpawnDensity(pMonsterRegion, pRoom);
+              int nSpawnType = SKILLS::SkillItem::MonsterRegionCheckSpawnDensity(pMonsterRegion, pRoom);
               if (nSpawnType == 1) {
                 nSpawnType = 2;
               }
@@ -773,7 +773,7 @@ void __fastcall SpawnRoomMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
               BOOL bSpawned = FALSE;
               switch (nSpawnType) {
                 case 0: {
-                  const int nUniqueClassId = SKILLS::SkillItem::MONREGION_RollRandomMonsterType(pGame, pMonsterRegion, pRoom, &pMonStatLine, 0, 1);
+                  const int nUniqueClassId = SKILLS::SkillItem::MonRegionRollRandomMonsterType(pGame, pMonsterRegion, pRoom, &pMonStatLine, 0, 1);
                   D2UnitStrc* pBoss = SpawnUniquePack(pGame, pRoom, pCoordList, nUniqueClassId, 1, 0, 0, 1);
                   if (pBoss) {
                     sSetMinionsForBoss(pCoordList, nUniqueClassId, pGame, pBoss);

@@ -38,7 +38,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnknownItemRelatedStruct {
     /* 0x2C */ uint32_t nModSeed;
     /* 0x30 */ char pageMaybe;
     /* 0x31 */ char bGrade;
-    /* 0x32 */ char szCustomName[16]; // inline strcpy at PLRSAVE_CreateItemFromSaveData copies this NUL-terminated field into D2ItemGenContextStrc.szCustomName (char[16] @0x58); extent 0x32..0x41 also runs exactly to wItemFormat @0x42
+    /* 0x32 */ char szCustomName[16]; // inline strcpy at sPlrSaveCreateItemFromSaveData copies this NUL-terminated field into D2ItemGenContextStrc.szCustomName (char[16] @0x58); extent 0x32..0x41 also runs exactly to wItemFormat @0x42
     /* 0x42 */ uint16_t wItemFormat;
     /* 0x44 */ char szCode[4];
 }; D2_PACKED_END

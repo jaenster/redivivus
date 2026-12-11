@@ -222,7 +222,7 @@ void __fastcall MERC_ClearHireInventory(D2UnitStrc * pUnit) {
     }
 
     D2Common::INVENTORY::Inventory::RemoveAllItems(pInventory);
-    D2Common::INVENTORY::Inventory::NullSub(pInventory);
+    D2Common::INVENTORY::Inventory::GetResurrectLevelOverride(pInventory);
 }
 
 } // namespace D2Client::UI::npcmenu::Merc

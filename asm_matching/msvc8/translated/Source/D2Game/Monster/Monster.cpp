@@ -191,7 +191,7 @@ void __fastcall FreeAllResources(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     }
     if (!D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(pMonStatsTxt, interact)) {
-      UNIT::SUnit::UNITS_FreeInventoryItems(pGame, pUnit);
+      UNIT::SUnit::FreeInventoryItems(pGame, pUnit);
       D2Common::INVENTORY::Inventory::FreeInventory(pUnit->pInventory);
     }
     if (pUnit->pHoverText) {
@@ -206,7 +206,7 @@ void __fastcall FreeAllResources(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       }
     }
 
-    GAME::Event::EVENT_FreeAllTimersForUnit(pGame, pUnit);
+    GAME::Event::FreeAllTimersForUnit(pGame, pUnit);
 }
 
 void __fastcall ClearTargetIfMatch(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
@@ -229,14 +229,14 @@ static inline int dummy_ClampIndex(int nIndex) {
 
 // 1.14d mac: 001d7c5e
 void __fastcall RescheduleThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+    GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     if (!pUnit) {
       return;
     }
 
     eD2MonsterAnimMode eMonAnimMode = pUnit->eAnimMode.eMonsterMode;
     if (eMonAnimMode == eD2MonsterAnimMode_ns::Neutral) {
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+      GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
       GAME::Event::SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + 2, 0, 0);
     } else {
       if (eMonAnimMode == eD2MonsterAnimMode_ns::Dead) {
@@ -256,15 +256,15 @@ void __fastcall RescheduleThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       case MonsterUnitDesertWing:
 
       case MonsterUnitDweller:
-        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+        GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
       GAME::Event::SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + 2, 0, 0);
     }
 }
 
 // 1.14d mac: 001d7dcb
 void __fastcall RemoveAiAndRegenTimers(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_STATREGEN, 0);
+    GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+    GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_STATREGEN, 0);
 }
 
 int32_t __fastcall PlayerMultiplyer(int32_t nPlayers) {
@@ -283,7 +283,7 @@ int32_t __fastcall PlayerMultiplyer2(int32_t nPlayerCount) {
     return (nPlayerCount * 5 + 0x82) * 2;
 }
 
-// Initialises a D2MonsterLevelDataStrc with player-count and difficulty multipliers for a monster. Queries the current player count (SERVER_GAME_CountPlayers), computes PlayerMultiplyer/2/3, and reads MonsterSkillBonus from the DifficultyLevels txt. Skips scaling for boss/special-aligned monsters (Align != 0) and sets nPlayerMultiplyer3=1 for them instead.
+// Initialises a D2MonsterLevelDataStrc with player-count and difficulty multipliers for a monster. Queries the current player count (CountPlayers), computes PlayerMultiplyer/2/3, and reads MonsterSkillBonus from the DifficultyLevels txt. Skips scaling for boss/special-aligned monsters (Align != 0) and sets nPlayerMultiplyer3=1 for them instead.
 void __fastcall InitLevelDifficultyScaling(::SGAMEDATA * pGame, D2MonsterLevelDataStrc * pMonsterLevelData, D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
     uint32_t nMultiplier;
     if (!pMonsterLevelData) {
@@ -301,7 +301,7 @@ void __fastcall InitLevelDifficultyScaling(::SGAMEDATA * pGame, D2MonsterLevelDa
     }
     if (pMonStatsTxt->Align == '\0') {
       uint32_t nPlayer;
-      nPlayer = PLAYER::Player::SERVER_GAME_CountPlayers(pGame);
+      nPlayer = PLAYER::Player::CountPlayers(pGame);
       if ((int)nPlayer < 1) {
         nPlayer = 1;
       }
@@ -387,7 +387,7 @@ BOOL __fastcall CheckComponents(D2UnitStrc * pUnit) {
     return 0;
 }
 
-// Creates an item from a class-code entry (ppItemId) and equips it to a monster unit at the body location encoded in the entry. Allocates inventory if needed, sets ITEMFLAG_MONSTER, calls SERVER_EquipItemToBodyLoc, and initialises durability to max. Frees the item unit if equipping fails.
+// Creates an item from a class-code entry (ppItemId) and equips it to a monster unit at the body location encoded in the entry. Allocates inventory if needed, sets ITEMFLAG_MONSTER, calls EquipItemToBodyLoc, and initialises durability to max. Frees the item unit if equipping fails.
 // 1.14d mac: 001d80c7
 void __fastcall CreateAndEquipItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2MonEquipEntryStrc * ppItemId, int32_t nItemLevel, eD2ItemQuality eQuality) {
     bool bEquipSuccess;
@@ -406,7 +406,7 @@ void __fastcall CreateAndEquipItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Mo
       return;
     }
 
-    D2UnitStrc* pItemUnit = ITEMS::Items::Drop::ITEM_CreateFromTemplate(pUnit, nItemClassId, pGame, 4, eQuality, 1, 1, nItemLevel, 0, 0, 0);
+    D2UnitStrc* pItemUnit = ITEMS::Items::Drop::CreateFromTemplate(pUnit, nItemClassId, pGame, 4, eQuality, 1, 1, nItemLevel, 0, 0, 0);
     if (!pItemUnit) {
       return;
     }
@@ -419,7 +419,7 @@ void __fastcall CreateAndEquipItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Mo
 
     uint32_t nItemUnitGUID = UnitGetId(pItemUnit);
     D2MonEquipEntryStrc** ppItemCodeEntry = &ppItemId;
-    BOOL bEquipped = ITEMS::ItemMode::SERVER_EquipItemToBodyLoc(pGame, pUnit, nItemUnitGUID, D2Common::ITEMS::Items::GetBodyLocation(pItemUnit), 1, (BOOL*)ppItemCodeEntry);
+    BOOL bEquipped = ITEMS::ItemMode::EquipItemToBodyLoc(pGame, pUnit, nItemUnitGUID, D2Common::ITEMS::Items::GetBodyLocation(pItemUnit), 1, (BOOL*)ppItemCodeEntry);
     if (!bEquipped) {
       UNIT::SUnit::FreeServerUnit(pGame, pItemUnit);
       return;
@@ -550,7 +550,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2Mons
       nMonLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom), (eD2Difficulty)nDifficulty, pGame->bExpansion);
     }
 
-    D2Common::Stats::StatsEx::AllocStatListEx(pUnit, 0, (fpStatListExChangeCb)ITEMS::ItemMode::STATSLISTEX_FunctionCallback, pGame);
+    D2Common::Stats::StatsEx::AllocStatListEx(pUnit, 0, (fpStatListExChangeCb)ITEMS::ItemMode::StatsListExFuncCallback, pGame);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_level, nMonLevel, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_monster_playercount, nPlayerCount, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_damageresist, pMonStatsTxt->aResDm[nDifficulty], 0);
@@ -604,7 +604,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2Mons
     D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
     if (pMonStatsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
       if (pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
-        pUnit->pInventory = UNIT::sunitproxy::SUNITPROXY_GetNpcInventory(pGame, D2Common::DATATBLS::MonsterTbls::CheckClassId(nClassId));
+        pUnit->pInventory = UNIT::sunitproxy::GetNpcInventory(pGame, D2Common::DATATBLS::MonsterTbls::CheckClassId(nClassId));
       } else {
         D2Common::INVENTORY::Inventory::CreatePlayerInventory(nullptr, pUnit);
       }
@@ -645,7 +645,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2Mons
       }
     }
 
-    SKILLS::SkillAss::SKILLASS_EquipSummonItems(pGame, nullptr, pUnit, -1, nMonLevel, nMonLevel, 1);
+    SKILLS::SkillAss::EquipSummonItems(pGame, nullptr, pUnit, -1, nMonLevel, nMonLevel, 1);
 }
 
 // Completes monster unit initialization after allocation. Sets ISVALIDTARGET|TARGETABLE flags and GUID; clears the timer list; allocates and links AiGeneral, AiParam (MonsterNameStrc), and MonsterAI structs into D2UnitDataMonsterStrc; caches the MonStatsTxt pointer; calls InitializeSpawnCount and sInitStats to populate combat stats; attaches the correct AI function; records the room's level ID; and either initializes the animation frame (live monster) or calls FreeCombatAndChangeAnimMode for Death/Kick modes. Also attaches quest hooks via AttachToUnit.
@@ -661,7 +661,7 @@ void __fastcall FillDataMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2UnitS
       pUnit->nUnitGUID = dwUnitGUID;
     }
 
-    GAME::Event::EVENT_ClearTimerList(pGame, pUnit);
+    GAME::Event::ClearTimerList(pGame, pUnit);
     if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
       pUnitDataMonster = 0;
     } else {

@@ -83,7 +83,7 @@ decompiler writes a switch's cases in order of their values. VC8 lays the
 case bodies out in source order, and the jump table names each body's
 address, so the original's table gives the order Blizzard wrote them in:
 sort the case groups by the address their values jump to.
-PLAYER_EndInteraction (005350f0) matches with UNIT_MONSTER, UNIT_OBJECT,
+EndInteraction (005350f0) matches with UNIT_MONSTER, UNIT_OBJECT,
 UNIT_PLAYER, UNIT_ITEM in that order. The generator, which knows the
 table, could emit the cases in the order of their bodies' addresses (a
 group that falls through into the next keeps its neighbour).
@@ -104,7 +104,7 @@ statement adds a second call (NET_D2GS_SERVER_Send_0x95, 0053c320).
 lists independent stores in the order the original's instructions make them,
 which is VC8's schedule, not the source's; compiled again they come out in
 yet another order. Blizzard filled packet structs field by field:
-NET_D2GS_SERVER_Send_0x0C_UNITCHANGE (0053b430) matches once its fields are
+SendUnitChange (0053b430) matches once its fields are
 assigned in member order - header byte first - and VC8 schedules them as
 the original has them. The generator could emit a run of independent stores
 into one local in member order. Member order is not always it: the three
@@ -204,7 +204,7 @@ GFX_LoadUnitModeCof (00470610) is the same: its callers load EDX with 0
 callers set ECX or EDX right before calling a function that does not read
 them, the database is missing a parameter; FreeMem (005193c0),
 LoadStringTableFile (00525920), ITEM_CltRecalcAllEquippedItems
-(004c1bc0) and NET_D2GS_SERVER_Send_0x8F_HEARTBEAT_PING (0053e020) still
+(004c1bc0) and SendHeartbeatPing (0053e020) still
 lack theirs.
 
 **Functions filed apart from their callers** (`evidence/objects.tsv`, kind

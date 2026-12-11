@@ -516,7 +516,7 @@ BOOL __fastcall MonsterIsBossHasCloseByPlayerTarget(::SGAMEDATA * pGame, D2UnitS
     /* 0xfa == 250 == summoner */ if ((pUnit && (nClassId = UnitGetClass(pUnit) , nClassId >= 0) && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nClassId == 0xfa || isBoss) && (uint32_t)pAiParam->nDistanceToTarget < 0x14 && pAiParam->pTarget && UnitGetType(pAiParam->pTarget) == UNIT_PLAYER) {
       bBossCheck = GetFlagBit(pAiParam->pMonsterAiGeneral, 0x10);
       if (!bBossCheck) {
-        UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x10, nullptr);
+        UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x10, nullptr);
         SetUnsetAiFlag(pAiParam->pMonsterAiGeneral, 0x10, 1);
         PlanNextAiMove(pGame, pUnit, 0x14);
         return 1;
@@ -1787,7 +1787,7 @@ uint32_t __fastcall AiDecideTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
 // 2. AiDecideTarget - select target (5 AI types: DEFAULT/BASIC/ADVANCED/MULTILAYER/HIDDEN)
 // 3. DistanceAndCollisionChecks - pathfinding prereqs (melee range, LOS, boss teleport)
 // 4. Execute AI function pointer from MonStatsEx.pAiGeneral->fpFunction
-// Called every frame by MONSTER_EndOfFrameAiDispatch for active monsters
+// Called every frame by EndOfFrameAiDispatch for active monsters
 // 1.14d mac: 001a5023
 void __fastcall ExecuteAiFunc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
     D2AiParamStrc aiParam;

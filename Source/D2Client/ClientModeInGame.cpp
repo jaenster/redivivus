@@ -74,7 +74,7 @@ fnAppModeRun * (__fastcall AppModeClientInit)(HMODULE hModule) {
     static fnAppModeRun gpfnClientAppModeRun = &D2Client::ClientModeInGame::fAPPMODE_client_ReturnAppMode_Caller; D2_STATIC_GUARD(gpfnClientAppModeRun, "D2Client::ClientModeInGame::AppModeClientInit::gpfnClientAppModeRun");
 
     D2Common::Chat::Ignorelist::Init7();
-    D2Game::GAME::Server::ServerInit_nullsub();
+    D2Game::GAME::Server::InitServer();
     *(HMODULE*)((char*)&gMCPGameListBuffer + 28672) = hModule;
     return &gpfnClientAppModeRun;
 }
@@ -82,7 +82,7 @@ fnAppModeRun * (__fastcall AppModeClientInit)(HMODULE hModule) {
 // Client app mode shutdown: close server/profiler logging.
 // 1.14d mac: 0005d157
 void __stdcall AppModeClientShutdown() {
-    D2Game::GAME::Server::ServerClose_nullsub();
+    D2Game::GAME::Server::ShutdownServer();
     D2Common::Logging::ProfCore::CloseProfCore();
 }
 
@@ -163,7 +163,7 @@ uint32_t __stdcall CLIENTMODE_WaitForQServerConnection(uint32_t dwUnused) {
 
 void Unreferenced_0044bb70() {
     gbQServerRunning = 1;
-    D2Game::GAME::Server::QSERVER_InitializeServerState();
+    D2Game::GAME::Server::QServerInitServerState();
 }
 
 // 1.14d mac: 00073a2b
@@ -220,17 +220,17 @@ eD2ClientAppMode __stdcall NET_QServer_StartServer() {
       D2Net::SRC::Client::ConnectToServer(CONNECTIONTYPE_SINGLEPLAYER, nullptr);
       _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFuncInitGame);
       D2Net::Game::Server::SetUseQServerHack(0);
-      D2Game::GAME::Server::QSERVER_SetGlobalInstance(&gQServerGameState, &gInterfaceConfig1);
+      D2Game::GAME::Server::QServerSetGlobalInstance(&gQServerGameState, &gInterfaceConfig1);
       gbQServerRunning = 1;
-      D2Game::GAME::Server::QSERVER_InitializeServerState();
+      D2Game::GAME::Server::QServerInitServerState();
     } else if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
       D2Net::Game::Server::QServerCreateAndInit(CONNECTIONTYPE_SINGLEPLAYERUNCAPPED, GAMETYPE_SINGLEPLAYER_UNCAPPED);
       D2Net::SRC::Client::ConnectToServer(CONNECTIONTYPE_SINGLEPLAYERUNCAPPED, nullptr);
       _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFuncInitGame);
       D2Net::Game::Server::SetUseQServerHack(0);
-      D2Game::GAME::Server::QSERVER_SetGlobalInstance(&gQServerGameState, &gInterfaceConfig1);
+      D2Game::GAME::Server::QServerSetGlobalInstance(&gQServerGameState, &gInterfaceConfig1);
       gbQServerRunning = 1;
-      D2Game::GAME::Server::QSERVER_InitializeServerState();
+      D2Game::GAME::Server::QServerInitServerState();
     } else if (eD2GSGameType_007a0610 == GAMETYPE_BNET_INTERNAL) {
       D2Net::SRC::Client::ConnectToServer(CONNECTIONTYPE_SERVER, string_IpaddressGameserverBattlenet);
       _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFuncInitGame);
@@ -240,9 +240,9 @@ eD2ClientAppMode __stdcall NET_QServer_StartServer() {
       D2Net::Game::Server::SetUseQServerHack(0);
       D2Net::SRC::Client::ConnectToServer(CONNECTIONTYPE_SERVER, string_IpAddressTcpIp);
       _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFuncInitGame);
-      D2Game::GAME::Server::QSERVER_SetGlobalInstance(&gQServerGameState, &gInterfaceConfig1);
+      D2Game::GAME::Server::QServerSetGlobalInstance(&gQServerGameState, &gInterfaceConfig1);
       gbQServerRunning = 1;
-      D2Game::GAME::Server::QSERVER_InitializeServerState();
+      D2Game::GAME::Server::QServerInitServerState();
     } else {
       D2Net::SRC::Client::ConnectToServer(CONNECTIONTYPE_SERVER, string_IpAddressTcpIp);
       _Message::MessageGameLoop((::fpGameLoopFunction)GameLoopFuncInitGame);
@@ -260,7 +260,7 @@ uint32_t __stdcall CLIENTMODE_WaitForServerShutdown(uint32_t dwUnused) {
     uint8_t packetBuffer[512];
     D2gfx::D2GFX::EndCutSceneReturnSceneState();
     if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER || eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
-      D2Game::GAME::Server::NET_D2GS_SERVER_HandleAnyIncomingPacket();
+      D2Game::GAME::Server::HandleAnyIncomingPacket();
     }
 
     uint32_t nSize = D2Net::SRC::Client::ExtractPacketSizeFrom0xAE((char*)packetBuffer, 0x200);

@@ -280,7 +280,7 @@
       "calledFunctions": [
         "PartySetGoldenBirdState",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -316,7 +316,7 @@
         "SetStateFlag",
         "SendNpcGossipPacket",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember",
+        "ExecuteFuncForEveryPartyMember",
         "PartySetGoldenBirdState",
         "HasQuestItem",
         "RemoveQuestItemFromPlayer",
@@ -371,7 +371,7 @@
         "SetStateFlag",
         "SetStateAndBroadcast",
         "SetQuestState",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -588,7 +588,7 @@
         "DebugPrint",
         "GetPlayerData",
         "GetQuestState",
-        "ITEM_RewardItemToDrop",
+        "RewardItemToDrop",
         "SetStateFlag",
         "SetStateAndBroadcast"
       ],

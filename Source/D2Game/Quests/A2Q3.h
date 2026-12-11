@@ -43,7 +43,7 @@ void __fastcall PlayerLeavesGameCallback(struct D2QuestDataStrc * pQuestData, st
 // __fastcall: nParam=pUnit-like ptr carrying difficulty at +0x6d; selects pQuestRecordPool[diff+1].
 BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // A2Q3 - per-unit iterator cb (PropagateRewardToParty): if THIS player's record is JustCompleted,
-// run Q11_SetTaintedSunRewardOnPartyMember across the player's whole party so partymates also get the
+// run SetTaintedSunRewardOnPartyMember across the player's whole party so partymates also get the
 // RewardAwaits credit. Read-only on the quest record; the write happens in the party callback.
 BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // A2Q3 - per-unit iterator cb (SendDarknessPacket): for each player in an act, send 0x53 "darkness"
@@ -87,7 +87,7 @@ void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, s
 // mark it JustCompleted + RewardAwaits. Grants quest credit to everyone in the temple room at completion.
 BOOL __fastcall CheckViperAmuletRoomComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // A2Q3 - per-unit iterator cb (PlayCompletionSound): if this player's record is JustCompleted, fire the
-// quest-complete sound/event (SetupUpdateEvent_AttachEventSound id 0x34). Read-only on the quest record.
+// quest-complete sound/event (InitUpdateEventAttachEventSound id 0x34). Read-only on the quest record.
 BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // A2Q3 - per-unit iterator cb (Q11_OnStaffViperPickup): counts players eligible for a body-part reward drop.
 // For a player NOT holding the 'vip ' or 'hst ' quest item and whose Horadric-Staff quest isn't Completed,

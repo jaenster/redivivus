@@ -37,16 +37,16 @@ static inline int SKILLDRUID_IsValidPetType(int nPetType) {
     return nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
 }
 
-// Server DoFunc for Druid skill 114 (Raven). Resolves the raven monster class ID and pet type, sets UNITFLAG_SKSRVDOFUNC, creates the summon via SKILL_CreateSummon, then clears UNITSTAT_hpregen and UNITFLAG_CANBEATTACKED on the raven. Applies SKILLNEC_ReviveCorpseAsMinion (level from calc[1]) and SKILLNEC_ApplySummonBuffs. Returns TRUE if the raven was created.
+// Server DoFunc for Druid skill 114 (Raven). Resolves the raven monster class ID and pet type, sets UNITFLAG_SKSRVDOFUNC, creates the summon via CreateSummon, then clears UNITSTAT_hpregen and UNITFLAG_CANBEATTACKED on the raven. Applies SKILLNEC_ReviveCorpseAsMinion (level from calc[1]) and ApplySummonBuffs. Returns TRUE if the raven was created.
 // 1.14d mac: 00252c0f
-BOOL __fastcall Skills_SrvDoFunc_114_SummonRaven(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncSummonRaven(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
     int nSpawnMode;
-    const int32_t nClassId = SkillsServer::SKILLS_GetSummonMonsterClassId(pUnit, 0, eSkill, nSkillLvl, &nSpawnMode, nullptr, nullptr);
+    const int32_t nClassId = SkillsServer::GetSummonMonsterClassId(pUnit, 0, eSkill, nSkillLvl, &nSpawnMode, nullptr, nullptr);
     if (nClassId < 0 || !SKILLDRUID_IsValidPetType((char)pSkillTxt->pettype)) {
       return 0;
     }
@@ -68,7 +68,7 @@ BOOL __fastcall Skills_SrvDoFunc_114_SummonRaven(::SGAMEDATA * pGame, D2UnitStrc
     sPetCast.nMode = nSpawnMode;
     sPetCast.nType = byPetType;
     sPetCast.nSkillCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->petmax, eSkill, nSkillLvl);
-    D2UnitStrc* pSummon = SkillsServer::SKILL_CreateSummon(pGame, &sPetCast);
+    D2UnitStrc* pSummon = SkillsServer::CreateSummon(pGame, &sPetCast);
     if (!pSummon) {
       return 0;
     }
@@ -80,21 +80,21 @@ BOOL __fastcall Skills_SrvDoFunc_114_SummonRaven(::SGAMEDATA * pGame, D2UnitStrc
       nSummonLvl = 1;
     }
 
-    SkillNec::SKILLS_SetSummonBaseStats(pGame, pUnit, pSummon, nSummonLvl, nSkillLvl);
-    SkillNec::SKILLNEC_ApplySummonBuffs(pGame, pUnit, pSummon, eSkill, nSkillLvl, 0);
+    SkillNec::SetSummonBaseStats(pGame, pUnit, pSummon, nSummonLvl, nSkillLvl);
+    SkillNec::ApplySummonBuffs(pGame, pUnit, pSummon, eSkill, nSkillLvl, 0);
     return 1;
 }
 
-// Server DoFunc for Druid skill 115 (Poison Creeper). Creates the vine summon via SKILL_CreateSummon, attaches it to the owner's node table, applies STATE_vine_beast, sets its level from calc[1], then calls SKILLNEC_ApplySummonBuffs. Differs from Raven: no UNITFLAG_CANBEATTACKED clear, no HP-regen zero, mode fixed to 8. Returns TRUE on success.
+// Server DoFunc for Druid skill 115 (Poison Creeper). Creates the vine summon via CreateSummon, attaches it to the owner's node table, applies STATE_vine_beast, sets its level from calc[1], then calls ApplySummonBuffs. Differs from Raven: no UNITFLAG_CANBEATTACKED clear, no HP-regen zero, mode fixed to 8. Returns TRUE on success.
 // 1.14d mac: 00252e0d
-BOOL __fastcall Skills_SrvDoFunc_115_SummonPoisonCreeper(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncSummonPoisonCreeper(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
     int nSpawnMode;
-    const int32_t nClassId = SkillsServer::SKILLS_GetSummonMonsterClassId(pUnit, 0, eSkill, nSkillLvl, &nSpawnMode, nullptr, nullptr);
+    const int32_t nClassId = SkillsServer::GetSummonMonsterClassId(pUnit, 0, eSkill, nSkillLvl, &nSpawnMode, nullptr, nullptr);
     if (nClassId < 0 || !SKILLDRUID_IsValidPetType((char)pSkillTxt->pettype)) {
       return 0;
     }
@@ -116,7 +116,7 @@ BOOL __fastcall Skills_SrvDoFunc_115_SummonPoisonCreeper(::SGAMEDATA * pGame, D2
     sPetCast.nMode = 8;
     sPetCast.nType = byPetType;
     sPetCast.nSkillCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->petmax, eSkill, nSkillLvl);
-    D2UnitStrc* pSummon = SkillsServer::SKILL_CreateSummon(pGame, &sPetCast);
+    D2UnitStrc* pSummon = SkillsServer::CreateSummon(pGame, &sPetCast);
     if (!pSummon) {
       return 0;
     }
@@ -129,13 +129,13 @@ BOOL __fastcall Skills_SrvDoFunc_115_SummonPoisonCreeper(::SGAMEDATA * pGame, D2
     }
 
     D2Common::Stats::StatsEx::SetUnitStat(pSummon, UNITSTAT_level, nSummonLvl, 0);
-    SkillNec::SKILLNEC_ApplySummonBuffs(pGame, pUnit, pSummon, eSkill, nSkillLvl, 0);
+    SkillNec::ApplySummonBuffs(pGame, pUnit, pSummon, eSkill, nSkillLvl, 0);
     return 1;
 }
 
 // @sourcefile .\SKILLS\SkillDruid.cpp
 // 1.14d mac: 0025301b
-int32_t __fastcall SKILLDRUID_GetTransformGfx(D2UnitStrc * pUnit, int32_t nDefaultGfx) {
+int32_t __fastcall GetTransformGfx(D2UnitStrc * pUnit, int32_t nDefaultGfx) {
     int nUnitType;
     int nMonClassId;
     int32_t nGfxId = nDefaultGfx;
@@ -157,7 +157,7 @@ int32_t __fastcall SKILLDRUID_GetTransformGfx(D2UnitStrc * pUnit, int32_t nDefau
 }
 
 // 1.14d mac: 0025308a
-void __fastcall SKILLDRUID_OnShapeshiftExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
+void __fastcall OnShapeshiftExpire(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatList) {
     SkillsServer::D2UpdateState(pUnit, eState, 1);
     if (!pStatList) {
       return;
@@ -169,7 +169,7 @@ void __fastcall SKILLDRUID_OnShapeshiftExpire(D2UnitStrc * pUnit, eD2States eSta
       return;
     }
 
-    uint32_t uGfxMode = SKILLDRUID_GetTransformGfx(pUnit, 10);
+    uint32_t uGfxMode = GetTransformGfx(pUnit, 10);
     D2Common::Skills::SetSkillMode(pSkill, uGfxMode);
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
 }
@@ -240,9 +240,9 @@ void __fastcall D2SetPassiveStatsFromSkills(D2UnitStrc * pUnit, D2StatListExStrc
     D2Common::Units::UpdateAnimSpeed(pUnit, ".\\SKILLS\\SkillDruid.cpp", 300);
 }
 
-// Server do-function for Druid shapeshift skill 116 (Werewolf). If the aura state is already active, applies the skill delay and returns 0. Otherwise allocates a new stat list for the shapeshift duration (auralencalc frames), attaches SKILLDRUID_OnShapeshiftExpire, applies aura stats via D2SetAurastatsFromSkills, records the skill/level modifier stats, sets the skill's mode to 10, and schedules a timer event. Returns 1 on successful activation.
+// Server do-function for Druid shapeshift skill 116 (Werewolf). If the aura state is already active, applies the skill delay and returns 0. Otherwise allocates a new stat list for the shapeshift duration (auralencalc frames), attaches OnShapeshiftExpire, applies aura stats via D2SetAurastatsFromSkills, records the skill/level modifier stats, sets the skill's mode to 10, and schedules a timer event. Returns 1 on successful activation.
 // 1.14d mac: 00253385
-BOOL __fastcall Skills_SrvDoFunc_116_Werewolf(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncWerewolf(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     BOOL _bStateActive;
     bool bStateActive;
     D2StatListExStrc* pStatList;
@@ -257,7 +257,7 @@ BOOL __fastcall Skills_SrvDoFunc_116_Werewolf(::SGAMEDATA * pGame, D2UnitStrc * 
 
     _bStateActive = SkillsServer::D2UpdateState(pUnit, (int)pSkillTxt->aurastate, 1);
     if (_bStateActive) {
-      SkillsServer::SKILLS_ApplySkillDelay(pGame, pUnit, eSkill, nSkillLvl);
+      SkillsServer::ApplySkillDelay(pGame, pUnit, eSkill, nSkillLvl);
     } else {
       int32_t nAuraLen;
       nAuraLen = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->auralencalc, eSkill, nSkillLvl);
@@ -266,7 +266,7 @@ BOOL __fastcall Skills_SrvDoFunc_116_Werewolf(::SGAMEDATA * pGame, D2UnitStrc * 
         pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, pGame->dwGameFrame + nAuraLen, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
         if (pStatList) {
           D2Common::Stats::StatsEx::SetState(pStatList, (int)pSkillTxt->aurastate);
-          D2Common::Stats::StatsEx::SetExpireFunc(pStatList, SKILLDRUID_OnShapeshiftExpire);
+          D2Common::Stats::StatsEx::SetExpireFunc(pStatList, OnShapeshiftExpire);
           D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
           D2Common::DATATBLS::ItemStats::SetState(pUnit, (int)pSkillTxt->aurastate, 1);
           GAME::Event::SetEvent(pGame, pUnit, 0xc, pGame->dwGameFrame + nAuraLen, 0, 0);
@@ -286,9 +286,9 @@ BOOL __fastcall Skills_SrvDoFunc_116_Werewolf(::SGAMEDATA * pGame, D2UnitStrc * 
     return 0;
 }
 
-// Server helper that spawns nMissileCount missiles of type pMissileId from the caster toward the target/cursor position. If nParam2 is non-zero, fires one missile via SkillsServer::CreatingAMissile first and decrements the count. Remaining missiles are looped through D2Game::Missiles::CreatingMissile using SKILL_InitChargedBoltPath as the path function. Used by Druid multi-projectile skills (e.g. Twister/Tornado variants).
+// Server helper that spawns nMissileCount missiles of type pMissileId from the caster toward the target/cursor position. If nParam2 is non-zero, fires one missile via SkillsServer::CreatingAMissile first and decrements the count. Remaining missiles are looped through D2Game::Missiles::CreatingMissile using InitChargedBoltPath as the path function. Used by Druid multi-projectile skills (e.g. Twister/Tornado variants).
 // 1.14d mac: 002535e5
-BOOL __fastcall SKILLDRUID_CastMultiMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMissileCount, eMissilesId pMissileId, eD2Skills eSkill, int32_t nSkillLvl, int32_t nParam2) {
+BOOL __fastcall CastMultiMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMissileCount, eMissilesId pMissileId, eD2Skills eSkill, int32_t nSkillLvl, int32_t nParam2) {
     BOOL _bHasTarget;
     bool bHasTarget;
     D2SkillArgStrc sSkillArg;
@@ -328,8 +328,8 @@ BOOL __fastcall SKILLDRUID_CastMultiMissile(::SGAMEDATA * pGame, D2UnitStrc * pU
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nMissileTxtNo = pMissileId;
-    sSkillArg.fpFunction = SkillSor::SKILL_InitChargedBoltPath;
-    _bHasTarget = SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, (uint32_t*)&sSkillArg.nUnitX, (uint32_t*)&sSkillArg.nUnitY);
+    sSkillArg.fpFunction = SkillSor::InitChargedBoltPath;
+    _bHasTarget = SkillsServer::GetTargetOrCursorPos(pGame, pUnit, (uint32_t*)&sSkillArg.nUnitX, (uint32_t*)&sSkillArg.nUnitY);
     if (!_bHasTarget) {
       return 1;
     }
@@ -350,7 +350,7 @@ BOOL __fastcall SKILLDRUID_CastMultiMissile(::SGAMEDATA * pGame, D2UnitStrc * pU
 
 // Server-side druid Firestorm do-func (srvdofunc 117). Fires a primary missile then spawns additional fire-streak missiles along a charged-bolt radiating path toward the target. Used by Druid Firestorm (Skills.txt srvdofunc==117).
 // 1.14d mac: 0025375a
-BOOL __fastcall Skills_SrvDoFunc_117_Firestorm(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncFirestorm(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     BOOL _bHasTarget;
     bool bHasTarget;
     int nRemainingMissiles;
@@ -361,7 +361,7 @@ BOOL __fastcall Skills_SrvDoFunc_117_Firestorm(::SGAMEDATA * pGame, D2UnitStrc *
       return 0;
     }
 
-    eMissilesId nSrvMissle = SkillAss::SKILLASS_GetChargeUpMissile(pUnit, eSkill);
+    eMissilesId nSrvMissle = SkillAss::GetChargeUpMissile(pUnit, eSkill);
     if (!((int)nSrvMissle >= 0 && (int)nSrvMissle < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }
@@ -406,8 +406,8 @@ BOOL __fastcall Skills_SrvDoFunc_117_Firestorm(::SGAMEDATA * pGame, D2UnitStrc *
       sSkillArg.nSkillLevel = nSkillLvl;
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nMissileTxtNo = nSrvMissle;
-      sSkillArg.fpFunction = SkillSor::SKILL_InitChargedBoltPath;
-      _bHasTarget = SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, (uint32_t*)&sSkillArg.nUnitX, (uint32_t*)&sSkillArg.nUnitY);
+      sSkillArg.fpFunction = SkillSor::InitChargedBoltPath;
+      _bHasTarget = SkillsServer::GetTargetOrCursorPos(pGame, pUnit, (uint32_t*)&sSkillArg.nUnitX, (uint32_t*)&sSkillArg.nUnitY);
       if (!_bHasTarget) {
         return 1;
       }
@@ -429,9 +429,9 @@ BOOL __fastcall Skills_SrvDoFunc_117_Firestorm(::SGAMEDATA * pGame, D2UnitStrc *
     return 0;
 }
 
-// Server-side druid Twister/Tornado do-func (srvdofunc 118). Casts multiple missiles via SKILLDRUID_CastMultiMissile using the charge-up missile for the skill. Used by Druid Twister/Tornado family (Skills.txt srvdofunc==118).
+// Server-side druid Twister/Tornado do-func (srvdofunc 118). Casts multiple missiles via CastMultiMissile using the charge-up missile for the skill. Used by Druid Twister/Tornado family (Skills.txt srvdofunc==118).
 // 1.14d mac: 00253837
-BOOL __fastcall Skills_SrvDoFunc_118_Twister(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncTwister(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     BOOL _bResult;
     bool bResult;
     D2SkillsTxt* pSkillTxtBase = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -439,7 +439,7 @@ BOOL __fastcall Skills_SrvDoFunc_118_Twister(::SGAMEDATA * pGame, D2UnitStrc * p
       return 0;
     }
 
-    eMissilesId nSrvMissile = SkillAss::SKILLASS_GetChargeUpMissile(pUnit, eSkill);
+    eMissilesId nSrvMissile = SkillAss::GetChargeUpMissile(pUnit, eSkill);
     if (!((int)nSrvMissile >= 0 && (int)nSrvMissile < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }
@@ -449,23 +449,23 @@ BOOL __fastcall Skills_SrvDoFunc_118_Twister(::SGAMEDATA * pGame, D2UnitStrc * p
 
     int32_t nMissileCount = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxtBase->calc[0], eSkill, nSkillLvl);
     if (nMissileCount > 0) {
-      _bResult = SKILLDRUID_CastMultiMissile(pGame, pUnit, nMissileCount, nSrvMissile, eSkill, nSkillLvl, 0);
+      _bResult = CastMultiMissile(pGame, pUnit, nMissileCount, nSrvMissile, eSkill, nSkillLvl, 0);
       return _bResult;
     }
 
     return 0;
 }
 
-// Server skill-do function for Druid Summon Dire Wolf (skill 119). Looks up the monster class ID and pet mode via SKILLS_GetSummonMonsterClassId, validates the pettype field bounds, gets a target/cursor position, fills a D2MonsterCastPetStrc, and calls SKILL_CreateSummon. On success, registers the summon in the game's unit node table, derives its level from skill calc[1] (min 1), and applies revive-corpse minion buffs plus standard summon buffs. Returns 1 on success, 0 otherwise.
+// Server skill-do function for Druid Summon Dire Wolf (skill 119). Looks up the monster class ID and pet mode via GetSummonMonsterClassId, validates the pettype field bounds, gets a target/cursor position, fills a D2MonsterCastPetStrc, and calls CreateSummon. On success, registers the summon in the game's unit node table, derives its level from skill calc[1] (min 1), and applies revive-corpse minion buffs plus standard summon buffs. Returns 1 on success, 0 otherwise.
 // 1.14d mac: 00253914
-BOOL __fastcall Skills_SrvDoFunc_119_SummonDireWolf(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncSummonDireWolf(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
     int nSpawnMode;
-    const int32_t nClassId = SkillsServer::SKILLS_GetSummonMonsterClassId(pUnit, 0, eSkill, nSkillLvl, &nSpawnMode, nullptr, nullptr);
+    const int32_t nClassId = SkillsServer::GetSummonMonsterClassId(pUnit, 0, eSkill, nSkillLvl, &nSpawnMode, nullptr, nullptr);
     if (nClassId < 0 || !SKILLDRUID_IsValidPetType((char)pSkillTxt->pettype)) {
       return 0;
     }
@@ -480,7 +480,7 @@ BOOL __fastcall Skills_SrvDoFunc_119_SummonDireWolf(::SGAMEDATA * pGame, D2UnitS
 
     int nX;
     int nY;
-    if (!SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, (uint32_t*)&nX, (uint32_t*)&nY)) {
+    if (!SkillsServer::GetTargetOrCursorPos(pGame, pUnit, (uint32_t*)&nX, (uint32_t*)&nY)) {
       return 0;
     }
 
@@ -493,7 +493,7 @@ BOOL __fastcall Skills_SrvDoFunc_119_SummonDireWolf(::SGAMEDATA * pGame, D2UnitS
     sPetCast.nMode = nSpawnMode;
     sPetCast.nType = byPetType;
     sPetCast.nSkillCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->petmax, eSkill, nSkillLvl);
-    D2UnitStrc* pSummon = SkillsServer::SKILL_CreateSummon(pGame, &sPetCast);
+    D2UnitStrc* pSummon = SkillsServer::CreateSummon(pGame, &sPetCast);
     if (!pSummon) {
       return 0;
     }
@@ -504,20 +504,20 @@ BOOL __fastcall Skills_SrvDoFunc_119_SummonDireWolf(::SGAMEDATA * pGame, D2UnitS
       nLevel = 1;
     }
 
-    SkillNec::SKILLS_SetSummonBaseStats(pGame, pUnit, pSummon, nLevel, nSkillLvl);
-    SkillNec::SKILLNEC_ApplySummonBuffs(pGame, pUnit, pSummon, eSkill, nSkillLvl, 0);
+    SkillNec::SetSummonBaseStats(pGame, pUnit, pSummon, nLevel, nSkillLvl);
+    SkillNec::ApplySummonBuffs(pGame, pUnit, pSummon, eSkill, nSkillLvl, 0);
     return 1;
 }
 
 // Server helper: generic Druid summon creation. Resolves monster class ID and pet type from skill txt, creates the summon, registers it in the owner's node table, revives it as a minion at the level from calc[1] via SKILLNEC_ReviveCorpseAsMinion, then applies summon buffs. Structurally identical to SummonRaven but without raven-specific stat clears; reused for shapeshifter animal summons.
-BOOL __fastcall SKILLDRUID_CreateSummon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CreateSummon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
     int nSpawnMode;
-    const int32_t nClassId = SkillsServer::SKILLS_GetSummonMonsterClassId(pUnit, 0, eSkill, nSkillLvl, &nSpawnMode, nullptr, nullptr);
+    const int32_t nClassId = SkillsServer::GetSummonMonsterClassId(pUnit, 0, eSkill, nSkillLvl, &nSpawnMode, nullptr, nullptr);
     if (nClassId < 0 || !SKILLDRUID_IsValidPetType((char)pSkillTxt->pettype)) {
       return 0;
     }
@@ -539,7 +539,7 @@ BOOL __fastcall SKILLDRUID_CreateSummon(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     sPetCast.nMode = nSpawnMode;
     sPetCast.nType = byPetType;
     sPetCast.nSkillCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->petmax, eSkill, nSkillLvl);
-    D2UnitStrc* pSummon = SkillsServer::SKILL_CreateSummon(pGame, &sPetCast);
+    D2UnitStrc* pSummon = SkillsServer::CreateSummon(pGame, &sPetCast);
     if (!pSummon) {
       return 0;
     }
@@ -550,14 +550,14 @@ BOOL __fastcall SKILLDRUID_CreateSummon(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       nLevel = 1;
     }
 
-    SkillNec::SKILLS_SetSummonBaseStats(pGame, pUnit, pSummon, nLevel, nSkillLvl);
-    SkillNec::SKILLNEC_ApplySummonBuffs(pGame, pUnit, pSummon, eSkill, nSkillLvl, 0);
+    SkillNec::SetSummonBaseStats(pGame, pUnit, pSummon, nLevel, nSkillLvl);
+    SkillNec::ApplySummonBuffs(pGame, pUnit, pSummon, eSkill, nSkillLvl, 0);
     return 1;
 }
 
-// Server StFunc for Druid skill index 56: performs a melee to-hit check against the current target and, on hit, evaluates optional elemental conversion damage (EType/calc[3]) and enhanced damage percent (calc[0]). Applies damage via DAMAGE_CalculateAndApplyDamage. Stores 1 in Param1 if the hit landed, 0 otherwise. Likely used for a shapeshifter melee skill (Feral Rage / Rabies setup step).
+// Server StFunc for Druid skill index 56: performs a melee to-hit check against the current target and, on hit, evaluates optional elemental conversion damage (EType/calc[3]) and enhanced damage percent (calc[0]). Applies damage via DamageCalcAndApplyDamage. Stores 1 in Param1 if the hit landed, 0 otherwise. Likely used for a shapeshifter melee skill (Feral Rage / Rabies setup step).
 // 1.14d mac: 00253b31
-BOOL __fastcall SKILLDRUID_SrvStFn56_FeralRageMaul(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvStFuncFeralRageMaul(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2DamageStrc sDamage;
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
@@ -575,7 +575,7 @@ BOOL __fastcall SKILLDRUID_SrvStFn56_FeralRageMaul(::SGAMEDATA * pGame, D2UnitSt
     }
 
     memset(&sDamage, 0, sizeof(sDamage));
-    sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl), 0);
+    sDamage.wResultFlags = UNIT::SUnitDmg::DamageCalcHitCheck(pGame, pUnit, pTarget, D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl), 0);
     if (sDamage.wResultFlags & 1U) {
       if ((uint8_t)pSkillTxt->EType > ELEMENTAL_NONE) {
         sDamage.dwConvPct = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[3], eSkill, nSkillLvl);
@@ -592,7 +592,7 @@ BOOL __fastcall SKILLDRUID_SrvStFn56_FeralRageMaul(::SGAMEDATA * pGame, D2UnitSt
       *(uint8_t*)(char*)&nSkillLvl = 0x80;
     }
 
-    UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, (uint8_t)nSkillLvl);
+    UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGame, pUnit, pTarget, &sDamage, (uint8_t)nSkillLvl);
     if (sDamage.wResultFlags & 1U) {
       D2Common::Skills::SetParam1(pSkill, 1);
     } else {
@@ -605,7 +605,7 @@ BOOL __fastcall SKILLDRUID_SrvStFn56_FeralRageMaul(::SGAMEDATA * pGame, D2UnitSt
 // Server DoFunc for Druid skill Feral Rage (skill 120). Validates the skill is active as the unit's current skill, marks the unit UNITFLAG_SKSRVDOFUNC, and processes any pending combat queue entry against the current target. If a hit occurred (nParam1 != 0): computes or retrieves the aura state stat-list, extends its timeout, increments the frenzy stack counter (UNITSTAT_skill_frenzy) up to the calc[1] cap, writes modifierlist_skill/level stats, and applies aura stats via D2SetAurastatsFromSkills. Refreshes the aura GFX toggle. Returns 1 on success, 0 if preconditions fail.
 // @sourcefile .\SKILLS\SkillDruid.cpp
 // 1.14d mac: 00253d0e
-BOOL __fastcall Skills_SrvDoFunc_120_FeralRage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncFeralRage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt || pSkillTxt->aurastate < 0 || pSkillTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       return 0;
@@ -624,7 +624,7 @@ BOOL __fastcall Skills_SrvDoFunc_120_FeralRage(::SGAMEDATA * pGame, D2UnitStrc *
 
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (pTarget) {
-      UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
+      UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
     }
     if (!D2Common::Skills::GetParam1(pSkill)) {
       return 1;
@@ -640,7 +640,7 @@ BOOL __fastcall Skills_SrvDoFunc_120_FeralRage(::SGAMEDATA * pGame, D2UnitStrc *
       }
 
       D2Common::Stats::StatsEx::SetState(pStatsEx, (int)pSkillTxt->aurastate);
-      D2Common::Stats::StatsEx::SetExpireFunc(pStatsEx, SkillsServer::DefaultExpireFunction);
+      D2Common::Stats::StatsEx::SetExpireFunc(pStatsEx, SkillsServer::DefaultExpireFunc);
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
       D2Common::DATATBLS::ItemStats::SetState(pUnit, (int)pSkillTxt->aurastate, 1);
     }
@@ -660,7 +660,7 @@ BOOL __fastcall Skills_SrvDoFunc_120_FeralRage(::SGAMEDATA * pGame, D2UnitStrc *
 // Server StFunc for Druid skill index 57: validates the active skill matches eSkill and that the skill's auratarget state is active on the caster. Performs a to-hit check; on hit, evaluates damage calcs (calc[0], optional elemental calc[3]) and sets Param1=1. Aborts early (returns 0) if the required aura state is not present. Likely the follow-up hit step for a shapeshifter skill gated on an active buff.
 // @sourcefile .\SKILLS\SkillDruid.cpp
 // 1.14d mac: 0025402e
-BOOL __fastcall SKILLDRUID_SrvStFn57_Rabies(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvStFuncRabies(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
@@ -682,7 +682,7 @@ BOOL __fastcall SKILLDRUID_SrvStFn57_Rabies(::SGAMEDATA * pGame, D2UnitStrc * pU
     D2Common::Skills::SetParam1(pSkill, 0);
     D2DamageStrc sDamage;
     D2DamageStrc* pDamage = &sDamage;
-    pDamage->wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl), 0);
+    pDamage->wResultFlags = UNIT::SUnitDmg::DamageCalcHitCheck(pGame, pUnit, pTarget, D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLvl), 0);
     if (!(pDamage->wResultFlags & 1)) {
       return 0;
     }
@@ -697,7 +697,7 @@ BOOL __fastcall SKILLDRUID_SrvStFn57_Rabies(::SGAMEDATA * pGame, D2UnitStrc * pU
 }
 
 // Applies a timed aura state buff (auratargetstate from skills.txt) to pUnit2 on behalf of pUnit. Allocates a new stat list expiring at game frame + nParam1, sets the state, attaches it with DefaultExpireFunction, schedules a game event for expiry, and fills stats via D2SetAurastatsFromSkills. Skips if the unit already has the state. Used by Druid aura skills (Oak Sage, Heart of Wolverine, Spirit of Barbs).
-BOOL __stdcall SKILLDRUID_ApplyTimedAuraBuff(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nDuration, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __stdcall ApplyTimedAuraBuff(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nDuration, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
@@ -719,7 +719,7 @@ BOOL __stdcall SKILLDRUID_ApplyTimedAuraBuff(::SGAMEDATA * pGame, D2UnitStrc * p
     }
 
     D2Common::Stats::StatsEx::SetState(pStatList, (int)pSkillTxt->auratargetstate);
-    D2Common::Stats::StatsEx::SetExpireFunc(pStatList, SkillsServer::DefaultExpireFunction);
+    D2Common::Stats::StatsEx::SetExpireFunc(pStatList, SkillsServer::DefaultExpireFunc);
     D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit2, pStatList, 1);
     D2Common::DATATBLS::ItemStats::SetState(pUnit2, (int)pSkillTxt->auratargetstate, 1);
     D2Common::Stats::StatsEx::SetStatListTimeout(pStatList, nExpireFrame);
@@ -728,14 +728,14 @@ BOOL __stdcall SKILLDRUID_ApplyTimedAuraBuff(::SGAMEDATA * pGame, D2UnitStrc * p
     return 1;
 }
 
-static void __stdcall SKILLDRUID_GetSummonDamageBonus(D2SkillsTxt * pSkillTxt, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMinToHit, int32_t nSkillLvl, eD2Skills eSkill, D2UnitStrc * pUnit2) {
+static void __stdcall sGetSummonDamageBonus(D2SkillsTxt * pSkillTxt, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMinToHit, int32_t nSkillLvl, eD2Skills eSkill, D2UnitStrc * pUnit2) {
     D2DamageStrc sDamage;
     if (nMinToHit < 10) {
       nMinToHit = 10;
     }
 
     memset(&sDamage, 0, sizeof(sDamage));
-    SkillsServer::SKILLS_CalcToHitAndApply(pGame, pUnit2, pUnit, pSkillTxt, eSkill, nSkillLvl, &sDamage, 0);
+    SkillsServer::CalcToHitAndApply(pGame, pUnit2, pUnit, pSkillTxt, eSkill, nSkillLvl, &sDamage, 0);
     if ((uint8_t)sDamage.wResultFlags & 1) {
       sDamage.dwHitFlags |= pSkillTxt->HitFlags;
       if (pSkillTxt->HitClass) {
@@ -746,19 +746,19 @@ static void __stdcall SKILLDRUID_GetSummonDamageBonus(D2SkillsTxt * pSkillTxt, :
       SkillsServer::SetDamageOnEvent(pUnit2, &sDamage, eSkill, nSkillLvl);
     }
 
-    SkillsServer::SKILLS_SetSkillDataByEType(pUnit2, &sDamage, nMinToHit, eSkill);
-    UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit2, pUnit, &sDamage, 0x80);
-    UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit2, pUnit, 0);
+    SkillsServer::SetSkillDataByEType(pUnit2, &sDamage, nMinToHit, eSkill);
+    UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGame, pUnit2, pUnit, &sDamage, 0x80);
+    UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit2, pUnit, 0);
 }
 
-static void __stdcall SKILLDRUID_CreateAuraMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit, int32_t nDuration, int32_t nSkillLvl, eD2Skills eSkill) {
+static void __stdcall sCreateAuraMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit, int32_t nDuration, int32_t nSkillLvl, eD2Skills eSkill) {
     D2SkillArgStrc sSkillArg;
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return;
     }
 
-    eMissilesId eMissileId = SkillAss::SKILLASS_GetChargeUpMissile(pUnit, eSkill);
+    eMissilesId eMissileId = SkillAss::GetChargeUpMissile(pUnit, eSkill);
     if ((int)eMissileId <= 0) {
       return;
     }
@@ -786,23 +786,23 @@ static void __stdcall SKILLDRUID_CreateAuraMissile(::SGAMEDATA * pGame, D2UnitSt
 }
 
 // 1.14d mac: 00254226
-int __fastcall SKILLDRUID_ApplyAuraWithMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit, int32_t nDuration, eD2Skills eSkill, int32_t nSkillLvl) {
+int __fastcall ApplyAuraWithMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit, int32_t nDuration, eD2Skills eSkill, int32_t nSkillLvl) {
     BOOL _bApplied;
     bool bApplied;
     if (nSkillLvl <= 0) {
       return 0;
     }
 
-    _bApplied = SKILLDRUID_ApplyTimedAuraBuff(pGame, pUnit, pTargetUnit, nDuration, eSkill, nSkillLvl);
+    _bApplied = ApplyTimedAuraBuff(pGame, pUnit, pTargetUnit, nDuration, eSkill, nSkillLvl);
     if (_bApplied) {
-      SKILLDRUID_CreateAuraMissile(pGame, pUnit, pTargetUnit, nDuration, nSkillLvl, eSkill);
+      sCreateAuraMissile(pGame, pUnit, pTargetUnit, nDuration, nSkillLvl, eSkill);
     }
 
     return 1;
 }
 
 // 1.14d mac: 0025491b
-BOOL __fastcall SKILLDRUID_SrvStFn58_FireClaws(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvStFuncFireClaws(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2DamageStrc sDamage;
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
@@ -816,7 +816,7 @@ BOOL __fastcall SKILLDRUID_SrvStFn58_FireClaws(::SGAMEDATA * pGame, D2UnitStrc *
     }
 
     memset(&sDamage, 0, sizeof(sDamage));
-    SkillsServer::SKILLS_CalcToHitAndApply(pGameLocal, pUnit, pTarget, pSkillTxt, eSkill, nSkillLvl, &sDamage, 0);
+    SkillsServer::CalcToHitAndApply(pGameLocal, pUnit, pTarget, pSkillTxt, eSkill, nSkillLvl, &sDamage, 0);
     if ((uint8_t)sDamage.wResultFlags & 1) {
       sDamage.dwHitFlags |= 2;
       sDamage.dwHitFlags |= pSkillTxt->HitFlags;
@@ -825,17 +825,17 @@ BOOL __fastcall SKILLDRUID_SrvStFn58_FireClaws(::SGAMEDATA * pGame, D2UnitStrc *
       }
 
       sDamage.dwEnDmgPct = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
-      UNIT::SUnitDmg::DAMAGE_CalculateOffensiveDamage(pGameLocal, pUnit, pTarget, &sDamage, 0, pSkillTxt->SrcDam);
+      UNIT::SUnitDmg::DamageCalcOffensiveDamage(pGameLocal, pUnit, pTarget, &sDamage, 0, pSkillTxt->SrcDam);
       SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkill, nSkillLvl);
-      UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGameLocal, pUnit, pTarget, &sDamage, 0x80);
+      UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGameLocal, pUnit, pTarget, &sDamage, 0x80);
     }
 
     return 1;
 }
 
-// Server DoFunc for Druid skill 122 (Maul, Werebear). Sets UNITFLAG_SKSRVDOFUNC, performs a standard to-hit/damage check via SKILLS_CalcToHitAndApply. On hit: applies HitFlags, ResultFlags, HitClass from txt, calculates offensive damage, then adds a percent bonus to physical damage (calc[0]), life leech (calc[1]), and mana leech (calc[2]) bonuses before final damage application and combat queue processing.
+// Server DoFunc for Druid skill 122 (Maul, Werebear). Sets UNITFLAG_SKSRVDOFUNC, performs a standard to-hit/damage check via CalcToHitAndApply. On hit: applies HitFlags, ResultFlags, HitClass from txt, calculates offensive damage, then adds a percent bonus to physical damage (calc[0]), life leech (calc[1]), and mana leech (calc[2]) bonuses before final damage application and combat queue processing.
 // 1.14d mac: 00254ad0
-BOOL __fastcall Skills_SrvDoFunc_122_Hunger(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncHunger(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nManaLeechBonus;
     D2DamageStrc sDamage;
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
@@ -852,7 +852,7 @@ BOOL __fastcall Skills_SrvDoFunc_122_Hunger(::SGAMEDATA * pGame, D2UnitStrc * pU
     }
 
     memset(&sDamage, 0, sizeof(sDamage));
-    SkillsServer::SKILLS_CalcToHitAndApply(pGame, pUnit, pTarget, pSkillTxt, eSkill, nSkillLvl, &sDamage, 0);
+    SkillsServer::CalcToHitAndApply(pGame, pUnit, pTarget, pSkillTxt, eSkill, nSkillLvl, &sDamage, 0);
     if (sDamage.wResultFlags & 1U) {
       int32_t nBonusDmg;
       sDamage.dwHitFlags |= 2;
@@ -862,7 +862,7 @@ BOOL __fastcall Skills_SrvDoFunc_122_Hunger(::SGAMEDATA * pGame, D2UnitStrc * pU
         sDamage.dwHitClass = pSkillTxt->HitClass;
       }
 
-      UNIT::SUnitDmg::DAMAGE_CalculateOffensiveDamage(pGame, pUnit, pTarget, &sDamage, 0, pSkillTxt->SrcDam);
+      UNIT::SUnitDmg::DamageCalcOffensiveDamage(pGame, pUnit, pTarget, &sDamage, 0, pSkillTxt->SrcDam);
       SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkill, nSkillLvl);
       nBonusDmg = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
       nBonusDmg = D2Common::DATATBLS::DataTbls::D2ApplyPercent(sDamage.dwPhysDamage, nBonusDmg, 100);
@@ -871,8 +871,8 @@ BOOL __fastcall Skills_SrvDoFunc_122_Hunger(::SGAMEDATA * pGame, D2UnitStrc * pU
       nManaLeechBonus = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[2], eSkill, nSkillLvl);
       sDamage.dwLifeLeech += nBonusDmg;
       sDamage.dwManaLeech += nManaLeechBonus;
-      UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, 0x80);
-      UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
+      UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGame, pUnit, pTarget, &sDamage, 0x80);
+      UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
     }
 
     return 1;
@@ -880,23 +880,23 @@ BOOL __fastcall Skills_SrvDoFunc_122_Hunger(::SGAMEDATA * pGame, D2UnitStrc * pU
 
 // Server DoFunc, srvdofunc slot 123; skills.txt row 244 Volcano. Resolves the charge-up missile ID, gets the target/cursor position, checks missile collision clearance, then creates the skill's missile via CreatingMissile with UNITFLAG_SKSRVDOFUNC set. Seeds the missile's target X from the unit's RNG (mod 256) for random spin direction. Sends a unit message packet to clients with skill, level, target coords, and the random seed byte.
 // 1.14d mac: 00254dcf
-BOOL __fastcall Skills_SrvDoFunc_123_Volcano(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncVolcano(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
 
-    eMissilesId nMissileId = SkillAss::SKILLASS_GetChargeUpMissile(pUnit, eSkill);
+    eMissilesId nMissileId = SkillAss::GetChargeUpMissile(pUnit, eSkill);
     if ((int)nMissileId <= 0) {
       return 0;
     }
 
     uint32_t nTargetX;
     uint32_t nTargetY;
-    if (!SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nTargetX, &nTargetY)) {
+    if (!SkillsServer::GetTargetOrCursorPos(pGame, pUnit, &nTargetX, &nTargetY)) {
       return 0;
     }
-    if (!SkillsServer::SKILLS_CheckMissileCollision(pGame, pUnit, nMissileId)) {
+    if (!SkillsServer::CheckMissileCollision(pGame, pUnit, nMissileId)) {
       return 0;
     }
     if (pUnit) {
@@ -919,14 +919,14 @@ BOOL __fastcall Skills_SrvDoFunc_123_Volcano(::SGAMEDATA * pGame, D2UnitStrc * p
     }
 
     D2Common::Units::Missile::SetTargetX(pMissile, nRandom);
-    UNIT::SUnitMsg::SERVER_SendUnitMessagePacket(pUnit, nullptr, (uint16_t)eSkill, (uint16_t)nSkillLvl, nTargetX, nTargetY, nRandom);
+    UNIT::SUnitMsg::SendUnitMessagePacket(pUnit, nullptr, (uint16_t)eSkill, (uint16_t)nSkillLvl, nTargetX, nTargetY, nRandom);
     return 1;
 }
 
 // Server-side skill handler for Armageddon (Druid, skill 124). Validates skill and aura state, allocates or refreshes a timed stat list on the caster for the aura state, sets aura stats from skill calc, records modifier_skill/level stats, schedules the meteor-drop timer event (type 5), and seeds the Armageddon random sequence via UnitGetModuloFromSeed. Returns 0 if skill/state validation fails.
 // @sourcefile .\SKILLS\SkillDruid.cpp
 // 1.14d mac: 00254f3e
-BOOL __fastcall Skills_SrvDoFunc_124_Armageddon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncArmageddon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt || pSkillTxt->aurastate < 0 || (int)pSkillTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
       return 0;
@@ -960,7 +960,7 @@ BOOL __fastcall Skills_SrvDoFunc_124_Armageddon(::SGAMEDATA * pGame, D2UnitStrc 
       }
 
       D2Common::Stats::StatsEx::SetState(pStatsEx, (int)pSkillTxt->aurastate);
-      D2Common::Stats::StatsEx::SetExpireFunc(pStatsEx, SkillsServer::DefaultExpireFunction);
+      D2Common::Stats::StatsEx::SetExpireFunc(pStatsEx, SkillsServer::DefaultExpireFunc);
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
       D2Common::DATATBLS::ItemStats::SetState(pUnit, (int)pSkillTxt->aurastate, 1);
     }
@@ -971,23 +971,23 @@ BOOL __fastcall Skills_SrvDoFunc_124_Armageddon(::SGAMEDATA * pGame, D2UnitStrc 
     D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_skill, eSkill, 0);
     D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_modifierlist_level, nSkillLvl, 0);
     int nTimerFrame = D2Common::Skills::GetSkilParam3(eSkill) + pGame->dwGameFrame;
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
+    GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
     GAME::Event::SetEvent(pGame, pUnit, 5, nTimerFrame, eSkill, nSkillLvl);
     D2Common::Skills::SetParam1(pSkill, nArmageddonSeed);
     return 1;
 }
 
-// Server Do handler for Hurricane (Druid skill 145). Each tick: if the aura state is active, checks whether the unit entered town (removes the aura statlist and clears the state if so); otherwise computes the aura range calc, spawns the next timer event, applies area damage via SKILLS_ApplyAreaDamage using the skill's ResultFlags/HitFlags, and returns TRUE. Returns FALSE if the skill or aura state is invalid.
+// Server Do handler for Hurricane (Druid skill 145). Each tick: if the aura state is active, checks whether the unit entered town (removes the aura statlist and clears the state if so); otherwise computes the aura range calc, spawns the next timer event, applies area damage via ApplyAreaDamage using the skill's ResultFlags/HitFlags, and returns TRUE. Returns FALSE if the skill or aura state is invalid.
 // 1.14d mac: 00255244
-BOOL __fastcall Skills_SrvDoFunc_145_Hurricane(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncHurricane(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2DamageStrc sDamage;
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt || nSkillLvl <= 0 || pSkillTxt->aurastate < 0 || (int)pSkillTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
+      GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
       return 0;
     }
     if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (int)pSkillTxt->aurastate)) {
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
+      GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
       return 0;
     }
     if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
@@ -1000,19 +1000,19 @@ BOOL __fastcall Skills_SrvDoFunc_145_Hurricane(::SGAMEDATA * pGame, D2UnitStrc *
         }
 
         D2Common::DATATBLS::ItemStats::SetState(pUnit, (int)pSkillTxt->aurastate, 0);
-        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
+        GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
         return 0;
       }
     }
 
     const int32_t nRadius = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
     if (nRadius <= 0) {
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
+      GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
       return 0;
     }
 
     const int nFrame = D2Common::Skills::GetSkilParam3(eSkill) + pGame->dwGameFrame;
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
+    GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
     GAME::Event::SetEvent(pGame, pUnit, 5, nFrame, eSkill, nSkillLvl);
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
@@ -1020,24 +1020,24 @@ BOOL __fastcall Skills_SrvDoFunc_145_Hurricane(::SGAMEDATA * pGame, D2UnitStrc *
     }
 
     memset(&sDamage, 0, sizeof(sDamage));
-    SkillsServer::SKILLS_AddRandomSkillDamage(pUnit, &sDamage.dwHitFlags, eSkill, nSkillLvl);
+    SkillsServer::AddRandomSkillDamage(pUnit, &sDamage.dwHitFlags, eSkill, nSkillLvl);
     SkillsServer::SetDamageOnEvent(pUnit, &sDamage, eSkill, nSkillLvl);
     sDamage.wResultFlags |= pSkillTxt->ResultFlags;
     sDamage.dwHitFlags |= pSkillTxt->HitFlags;
-    SkillsServer::SKILLS_ApplyAreaDamage(pGame, pUnit, 0, 0, nRadius, &sDamage, pSkillTxt->aurafilter);
+    SkillsServer::ApplyAreaDamage(pGame, pUnit, 0, 0, nRadius, &sDamage, pSkillTxt->aurafilter);
     return 1;
 }
 
-// Server-side skill DoFunc 146 (Druid Cyclone Armor, a chargeup/active-state skill). Validates the skill, its aurastate, and that the state is currently active on the unit. If skill flags2 bit0 is clear and the unit is in town, it tears down the active aura (remove stat list, clear state). Otherwise it (re)schedules the active-state timer event (GetSkilParam3 frames), seeds the unit RNG from skill Param1, and — when not in town — repeatedly rolls a random offset within aurarangecalc range, checking line-of-sight and player-missile collision, up to 5 retries, to find a valid spot to spawn the chargeup missile (SKILLS_CreateMissileAtTarget) and broadcast a unit message. Returns TRUE on a successful cast, FALSE otherwise; always fires the ACTIVESTATE timer trigger.
+// Server-side skill DoFunc 146 (Druid Cyclone Armor, a chargeup/active-state skill). Validates the skill, its aurastate, and that the state is currently active on the unit. If skill flags2 bit0 is clear and the unit is in town, it tears down the active aura (remove stat list, clear state). Otherwise it (re)schedules the active-state timer event (GetSkilParam3 frames), seeds the unit RNG from skill Param1, and — when not in town — repeatedly rolls a random offset within aurarangecalc range, checking line-of-sight and player-missile collision, up to 5 retries, to find a valid spot to spawn the chargeup missile (CreateMissileAtTarget) and broadcast a unit message. Returns TRUE on a successful cast, FALSE otherwise; always fires the ACTIVESTATE timer trigger.
 // 1.14d mac: 00255529
-BOOL __fastcall Skills_SrvDoFunc_146_ArmageddonTick(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncArmageddonTick(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt || nSkillLvl <= 0 || pSkillTxt->aurastate < 0 || (int)pSkillTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
+      GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
       return 0;
     }
     if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (int)pSkillTxt->aurastate)) {
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
+      GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
       return 0;
     }
     if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
@@ -1050,32 +1050,32 @@ BOOL __fastcall Skills_SrvDoFunc_146_ArmageddonTick(::SGAMEDATA * pGame, D2UnitS
         }
 
         D2Common::DATATBLS::ItemStats::SetState(pUnit, (int)pSkillTxt->aurastate, 0);
-        GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
+        GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
         return 0;
       }
     }
 
-    const eMissilesId eMissileId = SkillAss::SKILLASS_GetChargeUpMissile(pUnit, eSkill);
+    const eMissilesId eMissileId = SkillAss::GetChargeUpMissile(pUnit, eSkill);
     if ((int)eMissileId <= 0) {
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
+      GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
       return 0;
     }
 
     D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, eSkill);
     D2SeedStrc* pSeed = &pUnit->sSeed;
     if (!pSkill || !pSeed) {
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
+      GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
       return 0;
     }
 
     const int nRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
     if (nRange <= 0) {
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
+      GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
       return 0;
     }
 
     const int nFrame = D2Common::Skills::GetSkilParam3(eSkill) + pGame->dwGameFrame;
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
+    GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
     GAME::Event::SetEvent(pGame, pUnit, 5, nFrame, eSkill, nSkillLvl);
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
@@ -1107,8 +1107,8 @@ BOOL __fastcall Skills_SrvDoFunc_146_ArmageddonTick(::SGAMEDATA * pGame, D2UnitS
       return 0;
     }
 
-    SkillsServer::SKILLS_CreateMissileAtTarget(pGame, pUnit, eSkill, nSkillLvl, eMissileId, nX, nY);
-    UNIT::SUnitMsg::SERVER_SendUnitMessagePacket(pUnit, nullptr, (uint16_t)eSkill, (uint16_t)nSkillLvl, nX, nY, 0);
+    SkillsServer::CreateMissileAtTarget(pGame, pUnit, eSkill, nSkillLvl, eMissileId, nX, nY);
+    UNIT::SUnitMsg::SendUnitMessagePacket(pUnit, nullptr, (uint16_t)eSkill, (uint16_t)nSkillLvl, nX, nY, 0);
     return 1;
 }
 
@@ -1116,7 +1116,7 @@ static inline int SKILLDRUID_Abs(int nValue) {
     return nValue < 0 ? -nValue : nValue;
 }
 
-static int32_t SKILLDRUID_GetSummonHealthBonus(int * pnAbsorb, int32_t nAbsorbDelta) {
+static int32_t sGetSummonHealthBonus(int * pnAbsorb, int32_t nAbsorbDelta) {
     if (nAbsorbDelta <= *pnAbsorb) {
       *pnAbsorb -= nAbsorbDelta;
       return 0;
@@ -1127,9 +1127,9 @@ static int32_t SKILLDRUID_GetSummonHealthBonus(int * pnAbsorb, int32_t nAbsorbDe
     return nAbsorbDelta;
 }
 
-// Item-event / aura-tick callback for the Druid summon HP-sharing aura (Heart of Wolverine / Spirit of Barbs style). Reads the aura's stat list from the caster, sums health contributions from up to three summon slots in pParam via SKILLDRUID_GetSummonHealthBonus, converts the total to a percentage of the reference value (aurastat[1]), and compares against the previous cached percentage (UNITSTAT_unsentparam1). If the change exceeds 4 percentage points it refreshes the aura GFX and updates the cached value. If the computed absorption drops to zero, deactivates the state, removes and frees the stat list entirely. Returns 1 on any handled path, 0 on invalid inputs.
+// Item-event / aura-tick callback for the Druid summon HP-sharing aura (Heart of Wolverine / Spirit of Barbs style). Reads the aura's stat list from the caster, sums health contributions from up to three summon slots in pParam via sGetSummonHealthBonus, converts the total to a percentage of the reference value (aurastat[1]), and compares against the previous cached percentage (UNITSTAT_unsentparam1). If the change exceeds 4 percentage points it refreshes the aura GFX and updates the cached value. If the computed absorption drops to zero, deactivates the state, removes and frees the stat list entirely. Returns 1 on any handled path, 0 on invalid inputs.
 // 1.14d mac: 00255a80
-BOOL __fastcall ITEMEVENT_CycloneArmorAbsorb(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall ItemEventCycloneArmorAbsorb(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2DamageStrc * pDamage, eD2Skills eSkill, int32_t nSkillLvl) {
     if (!pUnit) {
       return 0;
     }
@@ -1165,13 +1165,13 @@ BOOL __fastcall ITEMEVENT_CycloneArmorAbsorb(::SGAMEDATA * pGame, uint32_t nUnit
     int nAbsorb = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eAbsorbStat, 0);
     if (nAbsorb) {
       if (pDamage->dwFireDmg > 0) {
-        nAbsorb = SKILLDRUID_GetSummonHealthBonus(&pDamage->dwFireDmg, nAbsorb);
+        nAbsorb = sGetSummonHealthBonus(&pDamage->dwFireDmg, nAbsorb);
       }
       if (pDamage->dwColdDmg > 0) {
-        nAbsorb = SKILLDRUID_GetSummonHealthBonus(&pDamage->dwColdDmg, nAbsorb);
+        nAbsorb = sGetSummonHealthBonus(&pDamage->dwColdDmg, nAbsorb);
       }
       if (pDamage->dwLtngDamage > 0) {
-        nAbsorb = SKILLDRUID_GetSummonHealthBonus(&pDamage->dwLtngDamage, nAbsorb);
+        nAbsorb = sGetSummonHealthBonus(&pDamage->dwLtngDamage, nAbsorb);
       }
 
       D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, eAbsorbStat, nAbsorb, 0);
@@ -1195,9 +1195,9 @@ BOOL __fastcall ITEMEVENT_CycloneArmorAbsorb(::SGAMEDATA * pGame, uint32_t nUnit
 
 using ::D2Common::DATATBLS::DataTbls::TXT_States_GetLineInline;
 
-// Server-side Druid skill handler that accumulates to-hit from all active shape-shift/elemental states on pUnit (iterating sgptDataTable->pAllStatesDataTblFlag0x10) and applies a single combined physical hit to the target. For each state, retrieves the associated skill, sums CalcToHit values, resolves SrcDam from the skill TXT, then calls DAMAGE_CalculateAndApplyDamage on the target. Returns 1 on hit, 0 if no valid target.
+// Server-side Druid skill handler that accumulates to-hit from all active shape-shift/elemental states on pUnit (iterating sgptDataTable->pAllStatesDataTblFlag0x10) and applies a single combined physical hit to the target. For each state, retrieves the associated skill, sums CalcToHit values, resolves SrcDam from the skill TXT, then calls DamageCalcAndApplyDamage on the target. Returns 1 on hit, 0 if no valid target.
 // 1.14d mac: 00254739
-BOOL __fastcall SKILLDRUID_ApplyAccumulatedStateDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nSkillLvl) {
+BOOL __fastcall ApplyAccumulatedStateDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nSkillLvl) {
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (!pTarget) {
       return 0;
@@ -1224,16 +1224,16 @@ BOOL __fastcall SKILLDRUID_ApplyAccumulatedStateDamage(::SGAMEDATA * pGame, D2Un
 
     D2DamageStrc sDamage;
     memset(&sDamage, 0, sizeof(sDamage));
-    sDamage.wResultFlags = UNIT::SUnitDmg::DAMAGE_CalculateHitCheck(pGame, pUnit, pTarget, nTotalToHit, 0);
+    sDamage.wResultFlags = UNIT::SUnitDmg::DamageCalcHitCheck(pGame, pUnit, pTarget, nTotalToHit, 0);
     sDamage.dwHitClass = 1;
-    UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, nSrcDam);
+    UNIT::SUnitDmg::DamageCalcAndApplyDamage(pGame, pUnit, pTarget, &sDamage, nSrcDam);
     return 1;
 }
 
-// Server DoFunc for Druid Fury (skill 121). Validates eSkill bounds, retrieves current target and skill. If skill param1 is non-zero (hit accumulator), resets it, applies accumulated state damage via SKILLDRUID_ApplyAccumulatedStateDamage, processes the combat queue entry for the target, computes synergy bonus, applies aura+missile, and deals summon damage bonus. Returns 0 if no target or param1 is zero.
+// Server DoFunc for Druid Fury (skill 121). Validates eSkill bounds, retrieves current target and skill. If skill param1 is non-zero (hit accumulator), resets it, applies accumulated state damage via ApplyAccumulatedStateDamage, processes the combat queue entry for the target, computes synergy bonus, applies aura+missile, and deals summon damage bonus. Returns 0 if no target or param1 is zero.
 // @sourcefile .\SKILLS\SkillDruid.cpp
 // 1.14d mac: 002544a5
-BOOL __fastcall Skills_SrvDoFunc_121_Rabies(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall SrvDoFuncRabies(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxtBase = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxtBase) {
       return 0;
@@ -1257,11 +1257,11 @@ BOOL __fastcall Skills_SrvDoFunc_121_Rabies(::SGAMEDATA * pGame, D2UnitStrc * pU
     int32_t nSynergyBonus = D2Common::Skills::GetParam1(pSkill);
     if (nSynergyBonus) {
       D2Common::Skills::SetParam1(pSkill, 0);
-      SKILLDRUID_ApplyAccumulatedStateDamage(pGame, pUnit, nSkillLvl);
-      UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
+      ApplyAccumulatedStateDamage(pGame, pUnit, nSkillLvl);
+      UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
       nSynergyBonus = D2Common::Skills::GetElementalLength(pUnit, eSkill, nSkillLvl, 1);
-      SKILLDRUID_ApplyAuraWithMissile(pGame, pUnit, pTarget, nSynergyBonus, eSkill, nSkillLvl);
-      SKILLDRUID_GetSummonDamageBonus(pSkillTxtBase, pGame, pTarget, nSynergyBonus, nSkillLvl, eSkill, pUnit);
+      ApplyAuraWithMissile(pGame, pUnit, pTarget, nSynergyBonus, eSkill, nSkillLvl);
+      sGetSummonDamageBonus(pSkillTxtBase, pGame, pTarget, nSynergyBonus, nSkillLvl, eSkill, pUnit);
       return 1;
     }
 

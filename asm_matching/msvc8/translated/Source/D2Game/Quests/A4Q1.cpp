@@ -291,7 +291,7 @@ BOOL __fastcall PartyMemberPlayCompleteSound(::SGAMEDATA * pGame, D2UnitStrc * p
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL BVar2 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheFallenAngel, QUESTSTATE_JustCompleted);
     if (BVar2) {
-      UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x4a, pUnit);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x4a, pUnit);
     }
 
     return 0;
@@ -339,7 +339,7 @@ BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, D2UnitStrc * pUn
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
-        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)PartyMemberSetCompleted, nullptr);
+        UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)PartyMemberSetCompleted, nullptr);
       }
     }
 

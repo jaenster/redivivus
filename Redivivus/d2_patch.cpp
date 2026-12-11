@@ -9,7 +9,7 @@
 // trampoline, which needs an instruction-length decoder, and it does not compose:
 // two hooks on the same function silently clobber each other - D2BS has exactly
 // that bug, where CubeOrgans_Intercept and KillMonster_Hook both patch
-// SERVER_KillMonster and only the second survives.
+// KillMonster and only the second survives.
 //
 // Rewriting the four-byte displacement of a `CALL rel32` instead needs no
 // decoder, no trampoline and no copied prologue. Both ends are named symbols the
@@ -106,15 +106,15 @@ volatile long g_bInstalled = 0;
 
 // ---------------------------------------------------------------------------
 // Per-opcode counts of the client messages the server dispatches, for d2ctl's `pkt`
-// (Redivivus/d2_control.cpp). NET_D2GS_SERVER_HandleAnyIncomingPacket (0052cfe0) hands
+// (Redivivus/d2_control.cpp). HandleAnyIncomingPacket (0052cfe0) hands
 // each dequeued message to one of two dispatchers, GameSetup (mode 0) and InGame
 // (mode 1), each once; both messages are a 4-byte client id followed by the client's
 // packet, opcode first. The system queue (mode 2) carries no client packet. The
 // originals are reached through pointers so the redirect cannot rewrite these calls.
 typedef void(__fastcall* PfnClientMessageGameSetup)(D2GSClientMsgEnvelopeStrc*, int32_t);
 typedef void(__fastcall* PfnClientMessageInGame)(char*, uint32_t);
-PfnClientMessageGameSetup g_pfnClientMessageGameSetup = &D2Game::GAME::CCmd::NET_D2GS_SERVER_ProcessClientMessage_GameSetup;
-PfnClientMessageInGame g_pfnClientMessageInGame = &D2Game::GAME::CCmd::NET_D2GS_SERVER_ProcessClientMessage_InGame;
+PfnClientMessageGameSetup g_pfnClientMessageGameSetup = &D2Game::GAME::CCmd::ProcessClientMessageGameSetup;
+PfnClientMessageInGame g_pfnClientMessageInGame = &D2Game::GAME::CCmd::ProcessClientMessage;
 
 void CountServerPacket(const void* pMessage, size_t nSize) {
     if (pMessage && nSize > 4) g_anServerPktCount[((const unsigned char*)pMessage)[4]]++;
@@ -410,10 +410,10 @@ void D2PATCH_InstallAll(void) {
     D2PATCH_RedirectAllCalls((void*)&D2CMP::SRC::LRUCache::MoveToFront,
                              (void*)&D2PATCH_LRUCACHE_MoveToFront, kLRUMoveToFrontCalls);
 
-    // One call each, from NET_D2GS_SERVER_HandleAnyIncomingPacket.
-    D2PATCH_RedirectAllCalls((void*)&D2Game::GAME::CCmd::NET_D2GS_SERVER_ProcessClientMessage_GameSetup,
+    // One call each, from HandleAnyIncomingPacket.
+    D2PATCH_RedirectAllCalls((void*)&D2Game::GAME::CCmd::ProcessClientMessageGameSetup,
                              (void*)&D2PATCH_ClientMessageGameSetup, 1);
-    D2PATCH_RedirectAllCalls((void*)&D2Game::GAME::CCmd::NET_D2GS_SERVER_ProcessClientMessage_InGame,
+    D2PATCH_RedirectAllCalls((void*)&D2Game::GAME::CCmd::ProcessClientMessage,
                              (void*)&D2PATCH_ClientMessageInGame, 1);
 
 #ifdef D2_TARGET_CLIENT

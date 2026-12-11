@@ -12,8 +12,8 @@
 
 namespace D2Game { namespace SKILLS { namespace SkillsServer {
 
-// SKILLS_SetSrvDoFuncAndAttackTarget as Skills_SrvDoFunc_002_GenericMeleeHit expands it (the Mac
-// build calls it). The exported SKILLS_SetSrvDoFuncAndAttackTarget keeps its own body, built on this twin.
+// SetSrvDoFuncAndAttackTarget as SrvDoFuncGenericMeleeHit expands it (the Mac
+// build calls it). The exported SetSrvDoFuncAndAttackTarget keeps its own body, built on this twin.
 static inline BOOL SKILLS_SetSrvDoFuncAndAttackTargetInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
@@ -24,7 +24,7 @@ static inline BOOL SKILLS_SetSrvDoFuncAndAttackTargetInline(::SGAMEDATA * pGame,
       return 0;
     }
 
-    UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
+    UNIT::SUnitDmg::DamageProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
     return 1;
 }
 

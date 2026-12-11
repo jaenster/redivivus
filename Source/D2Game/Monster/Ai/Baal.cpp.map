@@ -547,7 +547,7 @@
         "SetUnitStat",
         "StatsGetCurrentStat",
         "StoreOwner",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -835,7 +835,7 @@
         "BaalExecuteAction",
         "RestartAiThink",
         "PlanNextAiMove",
-        "SERVER_KillMonster"
+        "KillMonster"
       ],
       "usedTypes": [
         "D2AiCmdArgumentsStrc",

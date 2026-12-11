@@ -371,7 +371,7 @@
         "SetQuestState",
         "SendQuestInfoToUnit",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2QuestDataA2Q1Strc",
@@ -448,7 +448,7 @@
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
         "HasQuestItem",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
@@ -494,7 +494,7 @@
         "UnitGetRoom",
         "IteratePlayerOrMonsterUnits",
         "AddQuestTimer",
-        "ITEM_RewardItemToDrop"
+        "RewardItemToDrop"
       ],
       "usedTypes": [
         "D2QuestArgStrc",

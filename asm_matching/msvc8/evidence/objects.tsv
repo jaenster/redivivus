@@ -129,36 +129,36 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 0052ff20	TSHashTable<>::GrowListArray	D2Game/GAME/stpl_SGAMEDATA	convention	ecx			
 00530600	TSHashTable<>::MonitorFullness	D2Game/GAME/stpl_SGAMEDATA	convention	ecx			
 00530820	TSHashTable<>::New	D2Game/GAME/stpl_SGAMEDATA	convention	ecx	D2Game/GAME/Server:2		.\GAME\Game.cpp
-00532e90	D2Game::PLAYER::PlayerSave::_oldSaveGameLoadingPart6	D2Game/PLAYER/PlayerSave	convention	edx			
-005394a0	D2Game::GAME::Clients::CLIENT_PlacePlayerInRoom	D2Game/GAME/Clients	convention	ecx+edx	D2Game/GAME/Server:1		.\GAME\Game.cpp
-0053cb80	D2Game::GAME::SCmd::NET_D2GS_SERVER_Send_0x81_UPDATEPETPARAMS	D2Game/GAME/SCmd	convention	ecx	D2Game/PLAYER/PlayerPets:2		.\PLAYER\PlayerPets.cpp
-0053e2c0	D2Game::GAME::SCmd::SCMD_WriteBooleanToBitBuffer	D2Game/GAME/SCmd	convention	ecx			
-0053ef30	D2Game::GAME::SCmd::Send0x9CItemHandleInShop	D2Game/GAME/SCmd	convention	ecx	D2Game/UNIT/Item:2	.\GAME\SCmd.cpp	.\INVENTORY\InvMode.cpp
+00532e90	D2Game::PLAYER::PlayerSave::OldSaveGameLoadingPart6	D2Game/PLAYER/PlayerSave	convention	edx			
+005394a0	D2Game::GAME::Clients::PlacePlayerInRoom	D2Game/GAME/Clients	convention	ecx+edx	D2Game/GAME/Server:1		.\GAME\Game.cpp
+0053cb80	D2Game::GAME::SCmd::SendUpdatePetParams	D2Game/GAME/SCmd	convention	ecx	D2Game/PLAYER/PlayerPets:2		.\PLAYER\PlayerPets.cpp
+0053e2c0	D2Game::GAME::SCmd::WriteBooleanToBitBuffer	D2Game/GAME/SCmd	convention	ecx			
+0053ef30	D2Game::GAME::SCmd::SendItemHandleInShop	D2Game/GAME/SCmd	convention	ecx	D2Game/UNIT/Item:2	.\GAME\SCmd.cpp	.\INVENTORY\InvMode.cpp
 0053f4b0	D2Game::GAME::Arena::AllocArenaControl	D2Game/GAME/Arena	convention	ecx	D2Game/GAME/Server:2	.\GAME\Arena.cpp	.\GAME\Game.cpp
-0053f720	D2Game::GAME::Arena::SERVER_ARENA_KillHandler	D2Game/GAME/Arena	object	edi	D2Game/PLAYER/PlayerModes:1, D2Game/UNIT/SUnitDmg:1		.\PLAYER\PlrModes.cpp
-00540320	D2Game::UNIT::Party::PARTY_AddUnitToParty	D2Game/UNIT/Party	convention	ecx+edx	D2Game/PLAYER/PlayerScreen:3	.\UNIT\Party.cpp	
+0053f720	D2Game::GAME::Arena::KillHandler	D2Game/GAME/Arena	object	edi	D2Game/PLAYER/PlayerModes:1, D2Game/UNIT/SUnitDmg:1		.\PLAYER\PlrModes.cpp
+00540320	D2Game::UNIT::Party::AddUnitToParty	D2Game/UNIT/Party	convention	ecx+edx	D2Game/PLAYER/PlayerScreen:3	.\UNIT\Party.cpp	
 00545fa0	D2Game::Quests::QUESTS::RemoveQuestTimer	D2Game/Quests/QUESTS	convention	ecx+edx		.\QUESTS\QUESTS.CPP	
-005490e0	D2Game::PLAYER::PlayerMsg::SERVER_IsItemOnCursor	D2Game/PLAYER/PlayerMsg	convention	ecx			
+005490e0	D2Game::PLAYER::PlayerMsg::IsItemOnCursor	D2Game/PLAYER/PlayerMsg	convention	ecx			
 00549150	D2Game::PLAYER::PlayerMsg::IsPlayerTheOwner	D2Game/PLAYER/PlayerMsg	convention	ecx			
 005491b0	D2Game::PLAYER::PlayerMsg::ItemBelongsToUnit	D2Game/PLAYER/PlayerMsg	convention	ecx			
 005492f0	D2Game::PLAYER::PlayerMsg::ItemBelongsToInventoryOf	D2Game/PLAYER/PlayerMsg	convention	ecx			
-0054a420	D2Game::PLAYER::PlayerMsg::CHAT_IsInteractingWithOtherPlayer	D2Game/PLAYER/PlayerMsg	convention	edx			
+0054a420	D2Game::PLAYER::PlayerMsg::sChatIsInteractingWithOtherPlayer	D2Game/PLAYER/PlayerMsg	convention	edx			
 00554630	D2Game::UNIT::SUnit::GetPartyId	D2Game/UNIT/SUnit	object	eax	D2Game/GAME/SCmd:4, D2Game/ITEMS/ItemMode:1, D2Game/Objects/ObjectsMode:3, D2Game/PLAYER/PlayerScreen:10, D2Game/Quests/QUESTS/A1Q1:1, D2Game/Quests/QUESTS/A1Q3:2, D2Game/Quests/QUESTS/A1Q4:3, D2Game/Quests/QUESTS/A1Q6:1, D2Game/Quests/QUESTS/A2Q1:1, D2Game/Quests/QUESTS/A2Q4:1, D2Game/Quests/QUESTS/A2Q5:1, D2Game/Quests/QUESTS/A2Q6:3, D2Game/Quests/QUESTS/A2Q7:1, D2Game/Quests/QUESTS/A3Q1:1, D2Game/Quests/QUESTS/A3Q3:1, D2Game/Quests/QUESTS/A3Q4:2, D2Game/Quests/QUESTS/A3Q5:1, D2Game/Quests/QUESTS/A3Q6:1, D2Game/Quests/QUESTS/A4Q2:1, D2Game/Quests/QUESTS/A4Q3:1, D2Game/Quests/QUESTS/A5Q1:1, D2Game/Quests/QUESTS/A5Q2:1, D2Game/Quests/QUESTS/A5Q3:2, D2Game/Quests/QUESTS/A5Q4:1, D2Game/Quests/QUESTS/A5Q5:1, D2Game/Quests/QUESTS/A5Q6:1, D2Game/UNIT/Party:4, D2Game/UNIT/PlayerList:2, D2Game/UNIT/SUnitDmg:1		.\GAME\SCmd.cpp, .\OBJECTS\ObjMode.cpp, .\PLAYER\PartyScreen.cpp, .\UNIT\Party.cpp, d:\diablo2\Diablo2\Source\D2Game/Quests/a1q3.cpp, d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp, d:\diablo2\Diablo2\Source\D2Game/Quests/a3q3.cpp, d:\diablo2\Diablo2\Source\D2Game/Quests/a3q4.cpp, d:\diablo2\Diablo2\Source\D2Game/Quests/a4q3.cpp
-0055c2c0	D2Game::ITEMS::ItemMode::ITEMMODE_AddStatsList	D2Game/ITEMS/ItemMode	convention	edx		.\ITEMS\ItemMode.cpp	
+0055c2c0	D2Game::ITEMS::ItemMode::sITEMSAddStatsList	D2Game/ITEMS/ItemMode	convention	edx		.\ITEMS\ItemMode.cpp	
 0056ac10	D2Game::PLAYER::PlayerSave2::LoadMerc2	D2Game/PLAYER/PlayerSave2	convention	ecx			
 0056cf40	D2Game::SKILLS::SkillsServer::LinkPortal	D2Game/SKILLS/SkillsServer	convention	ecx	D2Game/Objects/ObjectsMode:2		
-0056e050	D2Game::SKILLS::SkillsServer::SKILLS_CalcPetSkillDamage	D2Game/SKILLS/SkillsServer	convention	ecx	D2Game/Monster/Monsters:1		
-00570420	D2Game::SKILLS::SkillsServer::SKILL_ApplyStunState	D2Game/SKILLS/SkillsServer	convention	ecx	D2Game/SKILLS/SkillBar:1		
-00576900	D2Game::UNIT::SUNITNPC::SUNITNPC_RollStoreItemQuality	D2Game/UNIT/SUNITNPC	convention	ecx			
-0057c3e0	D2Game::UNIT::SUnitDmg::DAMAGE_GetMonsterDrainEffectiveness	D2Game/UNIT/SUnitDmg	convention	ecx			
-0057ec10	D2Game::UNIT::SUnitDmg::DAMAGE_CalculateHitCheck	D2Game/UNIT/SUnitDmg	convention	ecx+edx	D2Game/Monster/Monsters:1, D2Game/SKILLS/SkillAma:4, D2Game/SKILLS/SkillAss:5, D2Game/SKILLS/SkillBar:5, D2Game/SKILLS/SkillDruid:3, D2Game/SKILLS/SkillMonst:2, D2Game/SKILLS/SkillNec:1, D2Game/SKILLS/SkillPal:4, D2Game/SKILLS/SkillsServer:3		.\SKILLS\SkillDruid.cpp
-00585580	D2Game::Objects::ObjectsMode::OBJMODE_FinalizePortalLink	D2Game/Objects/ObjectsMode	convention	ecx+edx			
+0056e050	D2Game::SKILLS::SkillsServer::CalcPetSkillDamage	D2Game/SKILLS/SkillsServer	convention	ecx	D2Game/Monster/Monsters:1		
+00570420	D2Game::SKILLS::SkillsServer::ApplyStunState	D2Game/SKILLS/SkillsServer	convention	ecx	D2Game/SKILLS/SkillBar:1		
+00576900	D2Game::UNIT::SUNITNPC::RollStoreItemQuality	D2Game/UNIT/SUNITNPC	convention	ecx			
+0057c3e0	D2Game::UNIT::SUnitDmg::DamageGetMonsterDrainEffectiveness	D2Game/UNIT/SUnitDmg	convention	ecx			
+0057ec10	D2Game::UNIT::SUnitDmg::DamageCalcHitCheck	D2Game/UNIT/SUnitDmg	convention	ecx+edx	D2Game/Monster/Monsters:1, D2Game/SKILLS/SkillAma:4, D2Game/SKILLS/SkillAss:5, D2Game/SKILLS/SkillBar:5, D2Game/SKILLS/SkillDruid:3, D2Game/SKILLS/SkillMonst:2, D2Game/SKILLS/SkillNec:1, D2Game/SKILLS/SkillPal:4, D2Game/SKILLS/SkillsServer:3		.\SKILLS\SkillDruid.cpp
+00585580	D2Game::Objects::ObjectsMode::ObjmodeFinalizePortalLink	D2Game/Objects/ObjectsMode	convention	ecx+edx			
 0059ef70	D2Game::Quests::QUESTS::sReplaceJerhyn	D2Game/Quests/QUESTS	object	eax+esi	D2Game/Quests/QUESTS/A2Q4:1		
 005a01e0	D2Game::Monsters::GetBossNo	D2Game/Monster/Monsters	object	eax	D2Game/GAME/SCmd:1, D2Game/PLAYER/PlayerMsg:1, D2Game/Quests/QUESTS:1, D2Game/Quests/QUESTS/A5Q1:1, D2Game/UNIT/SUnitInactive:1		.\PLAYER\PlrMsg.cpp, .\UNIT\SUnitInactive.cpp
 005a0760	D2Game::Monsters::RollAndAssignUMods	D2Game/Monster/Monsters	convention	ecx			
-005a88e0	D2Game::MISSILES::MissilesMode::MISSILE_RollAttackHit	D2Game/MISSILES/MissilesMode	convention	ecx			
+005a88e0	D2Game::MISSILES::MissilesMode::RollAttackHit	D2Game/MISSILES/MissilesMode	convention	ecx			
 005b0da0	D2Game::Monster::AI::AI_CanApplyColdState	D2Game/Monster/AI/AI	convention	ecx			
-005c2970	D2Game::SKILLS::Items::ITEMMOD_GenerateQualityItem	D2Game/SKILLS/Items	convention	ecx			
+005c2970	D2Game::SKILLS::Items::GenerateQualityItem	D2Game/SKILLS/Items	convention	ecx			
 00603e70	TSHashTableReuse<>::Constructor	D2CMP/SRC/stpl_CELLIST	convention	ecx	Storm/_unnamespaced:1		
 00609120	D2CMP::SRC::LRUCache::PopOldest	D2CMP/SRC/LRUCache	convention	edx			
 0060de00	D2Common::Chat::Ignorelist::IgnoreList::SavePersistentSetting	D2Common/Chat/Ignorelist/IgnoreList	convention	ecx			

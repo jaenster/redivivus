@@ -11,7 +11,7 @@
 //
 // A player's session: validate_join hands the engine a per-join cookie as the client's
 // player data (FindPlayerToken's second out argument, pClient->dwPlayerData); the engine
-// gives it back on the character delivery (CLIENT_OnDatabaseCharacterReceived checks it),
+// gives it back on the character delivery (OnDatabaseCharacterReceived checks it),
 // on every save and on the leave. The session keeps the account and the game for the
 // notifications whose engine arguments lack them.
 #include <cstddef>
@@ -157,7 +157,7 @@ uint32_t NextDropSeed() {
 // The slots, in table order.
 // ---------------------------------------------------------------------------------------
 
-// 0x00, QSERVER_DestroyGameByToken: (game id, product 'D2XP'/'D2DV', players spawned, seconds).
+// 0x00, QServerDestroyGameByToken: (game id, product 'D2XP'/'D2DV', players spawned, seconds).
 void __fastcall CloseGame(uint32_t nGameId, uint32_t nProduct, uint32_t nSpawnedPlayers, uint32_t nSeconds) {
     ForgetGame(nGameId);
     const rd_realm_callbacks & r = Realm();
@@ -200,7 +200,7 @@ void __fastcall LeaveGame(uint32_t *, int nGameId, int nClass, int nLevel, int n
     }
 }
 
-// 0x08, NET_D2GS_SERVER_SrvJoinGame: the client is in the game and waits for its character.
+// 0x08, SrvJoinGame: the client is in the game and waits for its character.
 // The first argument is &pClient->pRealm. The answer must not come from inside this call:
 // the engine marks the client as waiting (ClientSetDwSaveTo1) only after it returns, so the
 // answer is queued and handed over on the next pass (RunPendingWork).
@@ -299,7 +299,7 @@ void __fastcall EnterGame(uint32_t nGameId, char * szCharName, uint16_t nClass, 
     r.on_player_enter(r.user, &t);
 }
 
-// 0x18, NET_D2GS_SERVER_IsValidChecks: (character name, the logon's game hash, the logon's
+// 0x18, IsValidChecks: (character name, the logon's game hash, the logon's
 // game token = the game id, then six out arguments: the account (a 52-byte buffer), the
 // client's player data, and four the engine passes on but never reads).
 int __fastcall FindPlayerToken(char * szCharName, uint32_t nGameHash, int nGameToken, void * pAccountOut,
@@ -417,7 +417,7 @@ void __fastcall UpdateGameInformation(int nGameId, char * szCharName, int32_t nC
     r.on_player_update(r.user, &t);
 }
 
-// 0x34, GAME_CreateBattleNetGame: the value is stored in pGame->pBnetGameData, which the drop
+// 0x34, CreateBattleNetGame: the value is stored in pGame->pBnetGameData, which the drop
 // code reads as the low half of the item-quality random state. Left null, every game would
 // roll the same qualities, so every game gets its own seed.
 int SetGameData() {
@@ -502,11 +502,11 @@ void DeliverCharacter(rd_request_id nRequestId, const uint8_t * pData, uint32_t 
     int aFileTime[2] = {(int)aNow[0], (int)aNow[1]};
     uint8_t aNoData[2] = {0, 0};
     if (bRefuse) {
-        GS::CLIENT_OnDatabaseCharacterReceived(nClientId, aNoData, 0, 0, 1, 0, aFileTime, nCookie);
+        GS::OnDatabaseCharacterReceived(nClientId, aNoData, 0, 0, 1, 0, aFileTime, nCookie);
         Log(RD_LOG_INFO, "character for client %u refused, the client is dropped", (unsigned)nClientId);
         return;
     }
-    GS::CLIENT_OnDatabaseCharacterReceived(nClientId, (void *)pData, (uint16_t)nSize, (uint16_t)nSize, 0, 0, aFileTime, nCookie);
+    GS::OnDatabaseCharacterReceived(nClientId, (void *)pData, (uint16_t)nSize, (uint16_t)nSize, 0, 0, aFileTime, nCookie);
 }
 
 }  // namespace Redivivus::Server

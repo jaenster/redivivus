@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Skills/SkillSor.cpp",
   "functions": [
     {
-      "name": "SKILLSOR_OnInfernoExpire",
+      "name": "sOnInfernoExpire",
       "address": "005c8c10",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "SKILLSOR_OnInfernoExpire",
+        "sOnInfernoExpire",
         "SetState",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent"
       ],
       "usedTypes": [
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "name": "INFERNO_CastInfernoTick",
+      "name": "InfernoCastInfernoTick",
       "address": "005c8ca0",
       "lines": [
         {
@@ -47,8 +47,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "INFERNO_CastInfernoTick",
-        "SKILLS_GetTargetOrCursorPos",
+        "InfernoCastInfernoTick",
+        "GetTargetOrCursorPos",
         "GetCurrentSkill",
         "GetParam1",
         "D2GetSkillCalc",
@@ -56,10 +56,10 @@
         "CreatingMissile",
         "SetParam1",
         "StatsGetState",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent",
-        "SKILLSOR_OnInfernoExpire",
-        "UNITS_SetupAnimTimerEventsWithDelay"
+        "sOnInfernoExpire",
+        "InitAnimTimerEventsWithDelay"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "name": "INFERNO_BeginOrContinueChannel",
+      "name": "InfernoBeginOrContinueChannel",
       "address": "005c8e30",
       "lines": [
         {
@@ -108,7 +108,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "INFERNO_BeginOrContinueChannel",
+        "InfernoBeginOrContinueChannel",
         "D2GetSkillCalc",
         "GetCurrentSkill",
         "SetParam1",
@@ -118,9 +118,9 @@
         "AttachStatListToUnit",
         "SetExpireFunc",
         "SetState",
-        "UNITS_SetupAnimTimerEventsWithDelay",
+        "InitAnimTimerEventsWithDelay",
         "SetStatListTimeout",
-        "INFERNO_CastInfernoTick"
+        "InfernoCastInfernoTick"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -157,7 +157,7 @@
       ]
     },
     {
-      "name": "SKILLSOR_SrvStFn11_InfernoChannel",
+      "name": "SrvStFuncInfernoChannel",
       "address": "005c8fa0",
       "lines": [
         {
@@ -167,10 +167,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "SKILLSOR_SrvStFn11_InfernoChannel",
+        "SrvStFuncInfernoChannel",
         "StatsGetState",
         "StatsGetCurrentStat",
-        "INFERNO_BeginOrContinueChannel"
+        "InfernoBeginOrContinueChannel"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -201,7 +201,7 @@
       ]
     },
     {
-      "name": "SKILLSOR_SrvStFn12_TargetInAuraRange",
+      "name": "SrvStFuncTargetInAuraRange",
       "address": "005c9030",
       "lines": [
         {
@@ -211,13 +211,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "SKILLSOR_SrvStFn12_TargetInAuraRange",
+        "SrvStFuncTargetInAuraRange",
         "GetTargetEx",
         "D2GetSkillCalc",
         "GetYPos",
         "GetXPos",
         "GetDistanceSquaredXY",
-        "UNITS_CheckIfCanAttackTarget",
+        "CheckIfCanAttackTarget",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown"
       ],
@@ -250,7 +250,7 @@
       ]
     },
     {
-      "name": "SKILLSOR_SrvStFn13_ThunderStorm",
+      "name": "SrvStFuncThunderStorm",
       "address": "005c91c0",
       "lines": [
         {
@@ -260,7 +260,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "SKILLSOR_SrvStFn13_ThunderStorm",
+        "SrvStFuncThunderStorm",
         "GetSkillByEnum",
         "SetParam1",
         "SetParam2"
@@ -292,7 +292,7 @@
       ]
     },
     {
-      "name": "SKILLSOR_SrvStFn14_Hydra",
+      "name": "SrvStFuncHydra",
       "address": "005c9220",
       "lines": [
         {
@@ -302,9 +302,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "SKILLSOR_SrvStFn14_Hydra",
+        "SrvStFuncHydra",
         "UnitGetRoom",
-        "SKILLS_GetTargetOrCursorPos",
+        "GetTargetOrCursorPos",
         "DungeonFindRoomGame",
         "DrlgRoomIsRoomInTown"
       ],
@@ -337,7 +337,7 @@
       ]
     },
     {
-      "name": "SKILL_InitChargedBoltPath",
+      "name": "InitChargedBoltPath",
       "address": "005c9290",
       "lines": [
         {
@@ -347,7 +347,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "SKILL_InitChargedBoltPath",
+        "InitChargedBoltPath",
         "GetTotalFrames",
         "SetTotalFrames",
         "SetCurrentFrame",
@@ -377,7 +377,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_017_ChargedBolt",
+      "name": "SrvDoFuncChargedBolt",
       "address": "005c9300",
       "lines": [
         {
@@ -387,13 +387,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "Skills_SrvDoFunc_017_ChargedBolt",
-        "SKILLASS_GetChargeUpMissile",
+        "SrvDoFuncChargedBolt",
+        "GetChargeUpMissile",
         "D2GetSkillCalc",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "SKILLS_GetTargetOrCursorPos",
+        "GetTargetOrCursorPos",
         "CreatingMissile"
       ],
       "usedTypes": [
@@ -438,12 +438,12 @@
       "calledFunctions": [
         "SetFrozenArmorState",
         "GetGamePointer",
-        "SUNITEVENT_RemoveEventsByQueueAndOwner",
+        "RemoveEventsByQueueAndOwner",
         "CheckForModeZeroDeath",
         "StatesDoesStateStayOnDeath",
         "SetState",
         "UpdateAnimSpeed",
-        "SKILLS_UpdatePassivesAndPets"
+        "UpdatePassivesAndPets"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -470,7 +470,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_018_Armor",
+      "name": "SrvDoFuncArmor",
       "address": "005c9480",
       "lines": [
         {
@@ -480,14 +480,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "Skills_SrvDoFunc_018_Armor",
+        "SrvDoFuncArmor",
         "D2UpdateState",
         "D2GetSkillCalc",
         "SetStateWithExpiryTime",
         "D2SetAurastatsFromSkills",
         "D2SetPassiveStatsFromSkills",
         "D2AddStatToStatsListEx",
-        "SUNITEVENT_RemoveEventsByQueueAndOwner",
+        "RemoveEventsByQueueAndOwner",
         "D2SetAuraEvent",
         "D2StatesTogglegfx"
       ],
@@ -521,7 +521,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_019_Inferno",
+      "name": "SrvDoFuncInferno",
       "address": "005c9640",
       "lines": [
         {
@@ -531,8 +531,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "Skills_SrvDoFunc_019_Inferno",
-        "INFERNO_CastInfernoTick"
+        "SrvDoFuncInferno",
+        "InfernoCastInfernoTick"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -562,7 +562,7 @@
       ]
     },
     {
-      "name": "SKILLSOR_ApplyStaticFieldToUnit",
+      "name": "ApplyStaticFieldToUnit",
       "address": "005c96a0",
       "lines": [
         {
@@ -572,15 +572,15 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "Skills_SrvDoFunc_020_Static",
-        "SKILLSOR_ApplyStaticFieldToUnit",
+        "SrvDoFuncStatic",
+        "ApplyStaticFieldToUnit",
         "StatsGetCurrentStat",
         "GetMaxLifeFromUnit",
         "D2ApplyPercent",
         "memset",
-        "SERVER_AppendDamageToUnitEvent",
-        "DAMAGE_ApplyDamageToUnit",
-        "SERVER_GetHitCalculation"
+        "AppendDamageToUnitEvent",
+        "DamageApplyDamageToUnit",
+        "GetHitCalculation"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -604,7 +604,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_020_Static",
+      "name": "SrvDoFuncStatic",
       "address": "005c9800",
       "lines": [
         {
@@ -614,11 +614,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "Skills_SrvDoFunc_020_Static",
+        "SrvDoFuncStatic",
         "GetDifficultyLevels",
         "D2GetSkillCalc",
         "GetElementalLength",
-        "SKILLS_ApplyAreaEffect"
+        "ApplyAreaEffect"
       ],
       "usedTypes": [
         "D2DifficultyLevelsTxt",
@@ -650,7 +650,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_021_Telekenis",
+      "name": "SrvDoFuncTelekenis",
       "address": "005c98f0",
       "lines": [
         {
@@ -661,22 +661,22 @@
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
         "InteractWithObject",
-        "Skills_SrvDoFunc_021_Telekenis",
+        "SrvDoFuncTelekenis",
         "GetPlayerTradeTickOrBusy",
         "GetTargetEx",
-        "UNITS_CheckIfCanAttackTarget",
+        "CheckIfCanAttackTarget",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "UnitGetModuloFromSeed",
         "GetSkilParam1",
         "memset",
-        "SKILLS_AddRandomSkillDamage",
+        "AddRandomSkillDamage",
         "SetDamageOnEvent",
-        "DAMAGE_ApplyDamageToUnit",
-        "SERVER_GetHitCalculation",
+        "DamageApplyDamageToUnit",
+        "GetHitCalculation",
         "ITEMSIsA",
-        "SetupUpdateEvent_AttachEventSound",
-        "SERVER_PickToInventory"
+        "InitUpdateEventAttachEventSound",
+        "PickToInventory"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -709,7 +709,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_022_Nova_FrostNova",
+      "name": "SrvDoFuncNovaFrostNova",
       "address": "005c9b50",
       "lines": [
         {
@@ -719,8 +719,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "Skills_SrvDoFunc_022_Nova_FrostNova",
-        "SKILLASS_GetChargeUpMissile",
+        "SrvDoFuncNovaFrostNova",
+        "GetChargeUpMissile",
         "CalcVelocity",
         "D2GetSkillCalc",
         "SKILLS_CreateMissileRing"
@@ -754,7 +754,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_023_Blaze_EnergyShield",
+      "name": "SrvDoFuncBlazeEnergyShield",
       "address": "005c9c10",
       "lines": [
         {
@@ -765,11 +765,11 @@
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
         "SetStateWithExpiryTime",
-        "Skills_SrvDoFunc_023_Blaze_EnergyShield",
+        "SrvDoFuncBlazeEnergyShield",
         "D2GetSkillCalc",
         "D2SetPassiveStatsFromSkills",
         "D2AddStatToStatsListEx",
-        "SUNITEVENT_RemoveEventsByQueueAndOwner",
+        "RemoveEventsByQueueAndOwner",
         "D2SetAuraEvent"
       ],
       "usedTypes": [
@@ -850,7 +850,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_024_FireWall",
+      "name": "SrvDoFuncFireWall",
       "address": "005c9ea0",
       "lines": [
         {
@@ -860,8 +860,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "Skills_SrvDoFunc_024_FireWall",
-        "SKILLS_CheckMissileCollision",
+        "SrvDoFuncFireWall",
+        "CheckMissileCollision",
         "GetTargetEx",
         "GetXSP1",
         "GetYSP1",
@@ -905,7 +905,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_025_Enchant",
+      "name": "SrvDoFuncEnchant",
       "address": "005ca030",
       "lines": [
         {
@@ -915,9 +915,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "Skills_SrvDoFunc_025_Enchant",
+        "SrvDoFuncEnchant",
         "GetTargetEx",
-        "SKILL_CanUnitTargetAlly",
+        "SkillCanUnitTargetAlly",
         "D2GetSkillCalc",
         "SetStateWithExpiryTime",
         "D2AddStatToStatsListEx",
@@ -954,7 +954,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_026_ChainLighting",
+      "name": "SrvDoFuncChainLighting",
       "address": "005ca1b0",
       "lines": [
         {
@@ -964,7 +964,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "Skills_SrvDoFunc_026_ChainLighting",
+        "SrvDoFuncChainLighting",
         "D2GetSkillCalc",
         "CreatingAMissile",
         "SetTargetX"
@@ -998,7 +998,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_151_FireDirectionalMissile",
+      "name": "SrvDoFuncFireDirectionalMissile",
       "address": "005ca260",
       "lines": [
         {
@@ -1008,7 +1008,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "Skills_SrvDoFunc_151_FireDirectionalMissile",
+        "SrvDoFuncFireDirectionalMissile",
         "D2GetSkillCalc",
         "GetTargetEx",
         "GetXPosFromDynamicPathUnit",
@@ -1045,7 +1045,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_027_Teleport",
+      "name": "SrvDoFuncTeleport",
       "address": "005ca360",
       "lines": [
         {
@@ -1055,13 +1055,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "Skills_SrvDoFunc_027_Teleport",
-        "SKILLS_GetTargetOrCursorPos",
+        "SrvDoFuncTeleport",
+        "GetTargetOrCursorPos",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelsGetLine",
         "TestCollisionByCoordinates",
-        "SUNIT_RelocateUnit"
+        "RelocateUnit"
       ],
       "usedTypes": [
         "D2LevelsTxt",
@@ -1094,7 +1094,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_028_Meteor_Blizzard",
+      "name": "SrvDoFuncMeteorBlizzard",
       "address": "005ca3e0",
       "lines": [
         {
@@ -1104,9 +1104,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "Skills_SrvDoFunc_028_Meteor_Blizzard",
-        "SKILLS_CheckMissileCollision",
-        "SKILLS_CreateMissileAtTarget"
+        "SrvDoFuncMeteorBlizzard",
+        "CheckMissileCollision",
+        "CreateMissileAtTarget"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1136,7 +1136,7 @@
       ]
     },
     {
-      "name": "SKILLSOR_CreateMissileAtTarget",
+      "name": "sCreateMissileAtTarget",
       "address": "005ca470",
       "lines": [
         {
@@ -1146,12 +1146,12 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "SKILLSOR_CreateMissileAtTarget",
+        "sCreateMissileAtTarget",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "SKILLS_CreateMissileAtTarget"
+        "CreateMissileAtTarget"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1191,7 +1191,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_029_ThunderStorm",
+      "name": "SrvDoFuncThunderStorm",
       "address": "005ca4d0",
       "lines": [
         {
@@ -1201,7 +1201,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "Skills_SrvDoFunc_029_ThunderStorm",
+        "SrvDoFuncThunderStorm",
         "GetSkillByEnum",
         "StatsGetState",
         "GetParam2",
@@ -1210,12 +1210,12 @@
         "D2AddStatToStatsListEx",
         "GetParam1",
         "GetTxtTableParam6",
-        "SKILLS_FindNextUnitInAreaByGUID",
+        "FindNextUnitInAreaByGUID",
         "SetParam1",
-        "SKILLSOR_CreateMissileAtTarget",
+        "sCreateMissileAtTarget",
         "Hits",
         "FreeServerUnit",
-        "SERVER_SendUnitMessagePacket",
+        "SendUnitMessagePacket",
         "SetParam2"
       ],
       "usedTypes": [
@@ -1251,7 +1251,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_SorAuraManaAbsorb",
+      "name": "ItemEventSorAuraManaAbsorb",
       "address": "005ca6c0",
       "lines": [
         {
@@ -1261,7 +1261,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "ITEMEVENT_SorAuraManaAbsorb",
+        "ItemEventSorAuraManaAbsorb",
         "GetStatsByState",
         "D2GetSkillCalc",
         "StatsGetCurrentStat",
@@ -1320,7 +1320,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_144_Hydra",
+      "name": "SrvDoFuncHydra",
       "address": "005ca910",
       "lines": [
         {
@@ -1330,19 +1330,19 @@
       ],
       "namespace": "D2Game::SKILLS::SkillSor",
       "calledFunctions": [
-        "Skills_SrvDoFunc_144_Hydra",
-        "SKILLS_GetSummonMonsterClassId",
+        "SrvDoFuncHydra",
+        "GetSummonMonsterClassId",
         "UnitGetRoom",
-        "SKILLS_GetTargetOrCursorPos",
+        "GetTargetOrCursorPos",
         "DungeonFindRoomGame",
         "DrlgRoomIsRoomInTown",
         "GetMercType",
         "GetOwnerUnit",
         "SkillsGetSkillRange",
         "D2GetSkillCalc",
-        "SKILL_CreateSummon",
+        "CreateSummon",
         "SetSkill",
-        "SKILLNEC_ApplySummonBuffs",
+        "ApplySummonBuffs",
         "GetAiGeneral",
         "SetArgsIfNotNeg0x29a",
         "GetType",

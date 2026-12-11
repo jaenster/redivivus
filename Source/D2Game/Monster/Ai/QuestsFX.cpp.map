@@ -176,7 +176,7 @@
         "sQuestFxKillMonstersAroundBoss",
         "GetYPos",
         "GetXPos",
-        "SKILLS_CreateMissileAtTarget"
+        "CreateMissileAtTarget"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -336,8 +336,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ITEM_RewardItemToDrop",
-        "ITEMMODE_RechargeItem"
+        "RewardItemToDrop",
+        "RechargeItem"
       ],
       "usedTypes": [
         "D2UnitStrc",

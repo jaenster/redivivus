@@ -153,7 +153,7 @@ D2_INLINE int32_t __stdcall ExperienceGetMaxLevel(int32_t ePlayerClass) {
     return MonsterTbls::sgtDataTable.pTxtExperience->Class[ePlayerClass];
 }
 
-// Computes nLevel (EAX) throughout the search loop and falls to bare return; the two known callers (UpdateGameInfo, SERVER_PlayerUpdateExperience) both feed the result straight into an unassigned nNewLevel used to gate a level-up branch.
+// Computes nLevel (EAX) throughout the search loop and falls to bare return; the two known callers (UpdateGameInfo, sPlayerUpdateExperience) both feed the result straight into an unassigned nNewLevel used to gate a level-up branch.
 int __stdcall GetLevelFromExperience(int32_t ePlayerClass, uint32_t nExperience) {
     if (ePlayerClass < 0 || ePlayerClass >= CLASS_COUNT) {
       ePlayerClass = 0;

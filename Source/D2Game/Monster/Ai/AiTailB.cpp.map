@@ -67,7 +67,7 @@
       "calledFunctions": [
         "MonsterFindAndTargetCorpse",
         "GetTargetEx",
-        "SKILLS_FindNearbyCorpse",
+        "FindNearbyCorpse",
         "SetTargetUnitForDynamicUnit"
       ],
       "usedTypes": [
@@ -173,8 +173,8 @@
         "FindRandomWalkPoint",
         "MonsterFindAndTargetCorpse",
         "MonsterAcquireKillerAsTarget",
-        "SKILLS_SrvStartSkill",
-        "SKILL_SpawnMissileFunction"
+        "SrvStartSkill",
+        "SpawnMissileFunc"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -254,7 +254,7 @@
         "GetGamePointer",
         "StatsGetState",
         "MonsterCastItemEffectSkill",
-        "UnitQueuePacket0x99"
+        "QueueUseSkillOnTarget"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -303,7 +303,7 @@
         "GetGamePointer",
         "StatsGetState",
         "MonsterCastItemEffectSkill",
-        "UnitQueuePacket0x9A"
+        "QueueUseSkillOnPoint"
       ],
       "usedTypes": [
         "D2UnitStrc",

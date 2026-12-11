@@ -112,7 +112,7 @@
       ]
     },
     {
-      "name": "Q33_SetCompleteForPartyMember",
+      "name": "SetCompleteForPartyMember",
       "address": "00589000",
       "lines": [
         {
@@ -122,7 +122,7 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "Q33_SetCompleteForPartyMember",
+        "SetCompleteForPartyMember",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",
@@ -164,8 +164,8 @@
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
         "SendQuestStatePacket",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x5D_QuestState"
+        "UnitGetClient",
+        "SendQuestState"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -311,7 +311,7 @@
         "HasAiSub",
         "ClearAISub",
         "ZeroPathPointsSize",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetUnitStat",
         "MonmodeInitModeChange",
         "ExecuteLifecycleTransition",
@@ -348,7 +348,7 @@
       "calledFunctions": [
         "sCleanupQuestMonsters",
         "FindUnitFromTable",
-        "SUNITINACTIVE_RemoveInactiveUnitByTypeAndId",
+        "RemoveInactiveUnitByTypeAndId",
         "HasAiSub",
         "ClearAISub",
         "MonmodeInitModeChange",
@@ -429,13 +429,13 @@
         "SendNpcGossipPacket",
         "HasQuestItem",
         "ItemRewardItemInInventory",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x5D_QuestState",
+        "UnitGetClient",
+        "SendQuestState",
         "GetQuestState",
         "SetQuestState",
         "SetStateAndBroadcast",
         "UnsetQuestState",
-        "SUNITINACTIVE_RemoveInactiveUnitByTypeAndId",
+        "RemoveInactiveUnitByTypeAndId",
         "sSpawnAnyaAndPortal",
         "SendQuestInfoToUnit",
         "GetUnitStat",
@@ -488,7 +488,7 @@
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -917,7 +917,7 @@
         "sCheckPartyHasScrollOfResistance",
         "HasQuestItem",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2QuestDataA5Q3Strc",

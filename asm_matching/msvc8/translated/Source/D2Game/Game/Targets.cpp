@@ -28,7 +28,7 @@ namespace D2Game { namespace GAME { namespace Targets {
 
 // @sourcefile .\GAME\Targets.cpp
 // 1.14d mac: 001b483f
-void __fastcall TARGETS_AddTargetToTrackingList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUnkownStrc * pNodeUnknown) {
+void __fastcall AddTargetToTrackingList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUnkownStrc * pNodeUnknown) {
     if (!(pGame && pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->nNodeTableIndex == 0xb)) {
       return;
     }
@@ -117,7 +117,7 @@ void __fastcall AddNodeToTable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUn
 
 // @sourcefile .\GAME\Targets.cpp
 // 1.14d mac: 001b4a91
-void __fastcall UNIT_FreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall UnitFreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (!(pGame && pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER))) {
       return;
     }
@@ -145,7 +145,7 @@ void __fastcall UNIT_FreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // Unlinks and frees the D2UnitNodeStrc entry for pUnit from the game's pUnitNodes target table. Walks the doubly-linked node list for the unit's current nNodeTableIndex, patches predecessor/successor pointers (and updates the list head for tail-anchored tables, index >= 8), frees the node via FogServerMemory, then sets nNodeTableIndex to 0xB (sentinel = not in table). No-ops if pGame/pUnit is null, the unit type is not PLAYER or MONSTER, or index is already 0xB.
 // @sourcefile .\GAME\Targets.cpp
 // 1.14d mac: 001b4b24
-void __fastcall MONSTER_FreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall MonsterFreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (!pGame || !pUnit || UnitGetType(pUnit) != UNIT_PLAYER && UnitGetType(pUnit) != UNIT_MONSTER) {
       return;
     }
@@ -204,7 +204,7 @@ void __fastcall MONSTER_FreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     pUnit->nNodeTableIndex = 0xb;
 }
 
-void __fastcall TARGETS_FreeAllUnitNodes(::SGAMEDATA * pGame) {
+void __fastcall FreeAllUnitNodes(::SGAMEDATA * pGame) {
     if (!pGame) {
       return;
     }
@@ -213,7 +213,7 @@ void __fastcall TARGETS_FreeAllUnitNodes(::SGAMEDATA * pGame) {
     D2UnitNodeStrc* pNode = *ppNodeSlot;
     for (int i = 0; i < 10; i++) {
       if (pNode && pNode->pUnit) {
-        UNIT_FreeUnitNodes(pGame, pNode->pUnit);
+        UnitFreeUnitNodes(pGame, pNode->pUnit);
       }
 
       ppNodeSlot++;

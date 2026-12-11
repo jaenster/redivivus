@@ -614,7 +614,7 @@
       ]
     },
     {
-      "name": "nullsub",
+      "name": "DebugTraceHitRoll",
       "address": "0066a220",
       "lines": [
         {
@@ -624,7 +624,7 @@
       ],
       "namespace": "D2Common::Txt::Cube",
       "calledFunctions": [
-        "nullsub"
+        "DebugTraceHitRoll"
       ],
       "usedTypes": [
         "D2UnitStrc"

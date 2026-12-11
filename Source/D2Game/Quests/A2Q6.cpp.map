@@ -214,7 +214,7 @@
         "PlayCompletionSound",
         "GetPlayerData",
         "GetQuestState",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -306,7 +306,7 @@
       "calledFunctions": [
         "SetDurielComplete",
         "SetQuestState",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "SetClientStatus"
       ],
       "usedTypes": [
@@ -434,7 +434,7 @@
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -552,7 +552,7 @@
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "UnitGetRoom",
-        "SERVER_SpawnPortal",
+        "SpawnPortal",
         "SetStateFlag",
         "IteratePlayerOrMonsterUnits",
         "GetQuestState",
@@ -685,7 +685,7 @@
         "SetQuestState",
         "Lair",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -728,7 +728,7 @@
         "GetQuestState",
         "SetQuestState",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember",
+        "ExecuteFuncForEveryPartyMember",
         "StubEmpty",
         "UnitGetRoom",
         "NotifyPlayersAboutEvent",
@@ -977,9 +977,9 @@
       "calledFunctions": [
         "SendTombLevelInfo",
         "GetQuestDataByQuestNoInternal",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "GetHoradricStaffTombLevelId",
-        "NET_D2GS_SERVER_Send_0x50_QuestSpecial",
+        "SendQuestSpecial",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1317,13 +1317,13 @@
         "ObjOpUseHoradricOrifice",
         "GetQuestDataByQuestNoInternal",
         "GetInteractedNpc",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "GetPlayerTradeTickOrBusy",
         "HasQuestItem",
         "SetInteractInfo",
         "ChangeAnimMode",
-        "NET_D2GS_SERVER_Send_0x58_ITEMACCEPT",
-        "SetupUpdateEvent_AttachEventSound",
+        "SendItemAccept",
+        "InitUpdateEventAttachEventSound",
         "ClearInteractInfo"
       ],
       "usedTypes": [
@@ -1360,7 +1360,7 @@
         "SetQuestState",
         "RemoveQuestItemFromPlayer",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember",
+        "ExecuteFuncForEveryPartyMember",
         "NotifyPlayersAboutEvent",
         "GetQuestDataByQuestNoInternal",
         "AddQuestTimer",

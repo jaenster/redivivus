@@ -293,7 +293,7 @@
       ]
     },
     {
-      "name": "Q24_PartyMember_SetAbleGoToAct4",
+      "name": "PartyMemberSetAbleGoToAct4",
       "address": "005bd260",
       "lines": [
         {
@@ -303,7 +303,7 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "Q24_PartyMember_SetAbleGoToAct4",
+        "PartyMemberSetAbleGoToAct4",
         "GetPlayerData",
         "GetQuestState",
         "UnitGetRoom",

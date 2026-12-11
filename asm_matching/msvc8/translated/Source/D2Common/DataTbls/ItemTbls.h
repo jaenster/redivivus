@@ -210,14 +210,14 @@ __declspec(noinline) inline struct D2SetsTxt * __fastcall GetSetsLine(int32_t nS
 __declspec(noinline) inline struct D2SetItemsTxt * __fastcall GetSetItemsLine(int32_t nSetItemId);
 inline struct D2UniqueItemsTxt * __fastcall InvGetUniqueItemsTxtLine(int32_t nFileIndex);
 // Returns the items.txt table record - the 32 bytes at 0096ca58 holding {nSize, pItems, pWeapons, nWeaponsSize, pArmor, nArmorSize, pMisc, nMiscSize}, not a lone int.
-// Callers index the whole record off the return: ITEMDROP_RollNormalItemClass at 00555fcc reads [ESI+8], [ESI+4] and [ESI+0x10]; SUNITPROXY_BuildNpcItemTables at 00536d79 reads [EDI] and [EDI+4]. With only nSize named the emitter produced eight independent globals whose relative layout the linker chooses, so every member past the first was garbage - and this record drives which items a vendor's stock is built from.
+// Callers index the whole record off the return: ITEMDROP_RollNormalItemClass at 00555fcc reads [ESI+8], [ESI+4] and [ESI+0x10]; BuildNpcItemTables at 00536d79 reads [EDI] and [EDI+4]. With only nSize named the emitter produced eight independent globals whose relative layout the linker chooses, so every member past the first was garbage - and this record drives which items a vendor's stock is built from.
 struct D2ItemsTableStrc * __stdcall ItemsGetSize();
 uint32_t __stdcall MapOldItemIndexToCurrent(int32_t nOldItemIndex);
 struct D2ItemsTxt * __stdcall ItemsGetLine(uint32_t nItemClassId);
 struct D2ItemsTxt * __stdcall ConvertItemCodeToClassIdAndGetItemsTxtLine(uint32_t dwItemCode, int * pClassId);
 int32_t __stdcall ItemsConvertItemCodeToItemClassId(uint32_t szTag);
 // Returns the magic-affix table record - the 20-byte run at 0096ca7c holding {nSize, pTable, pSuffixStart, pPrefixStart, pAutoMagicStart}, not a lone int.
-// ITEMMOD_RollMagicAffix/Classic picks its candidate range straight out of this record: automagic uses [pAutoMagicStart, pTable + nSize*0x90), prefix uses [pPrefixStart, pAutoMagicStart), suffix uses [pSuffixStart, pPrefixStart). With only the first dword named, the emitter produced five independent globals the linker may lay out in any order, so every one of those ranges was garbage.
+// RollMagicAffix/Classic picks its candidate range straight out of this record: automagic uses [pAutoMagicStart, pTable + nSize*0x90), prefix uses [pPrefixStart, pAutoMagicStart), suffix uses [pSuffixStart, pPrefixStart). With only the first dword named, the emitter produced five independent globals the linker may lay out in any order, so every one of those ranges was garbage.
 struct D2MagicAffixTableStrc * __stdcall MagicAffixesGetTableInfo();
 struct D2MagicAffixTxt * __stdcall MagicaffixesGetLine(int32_t nAffixIndex);
 // Returns the rare-affix table record - the 16-byte run at 0096caa0 holding {nSize, pTable, pSuffixStart, pPrefixStart}, not a lone int.
@@ -232,7 +232,7 @@ struct D2QualityItemsTxt * __stdcall QualityItemsGetLine(int32_t nIndex);
 // Returns gem/rune table line for given index (192 bytes/entry). Used for socketed item property application.
 struct D2GemsTxt * __stdcall GemsGetLine(int32_t nIndex);
 // Returns the books.txt table record - the 8 bytes at 0096cc60 holding {nSize, pTable}, not a lone int.
-// ITEMMOD_GetScrollBookIndex reads both members off the returned pointer: 005c256f MOV EAX,[ESI] is the count it returns when nothing matches, 005c2575 MOV EDX,[ESI+0x4] with a TEST is the null-check on the table base, and 005c2584 ADD EDX,0x1c reaches the first row's code field. With only nSize named the emitter produced two independent globals whose order the linker chooses, so [1] was whatever it placed next.
+// GetScrollBookIndex reads both members off the returned pointer: 005c256f MOV EAX,[ESI] is the count it returns when nothing matches, 005c2575 MOV EDX,[ESI+0x4] with a TEST is the null-check on the table base, and 005c2584 ADD EDX,0x1c reaches the first row's code field. With only nSize named the emitter produced two independent globals whose order the linker chooses, so [1] was whatever it placed next.
 struct D2BooksTableStrc * __stdcall BooksGetTableInfo();
 // Returns book table line for given index (32 bytes/entry). Used for scroll/book skill ID lookup.
 struct D2BooksTxt * __stdcall BooksGetLine(int32_t nIndex);
@@ -240,7 +240,7 @@ struct D2BooksTxt * __stdcall BooksGetLine(int32_t nIndex);
 struct D2LowQualityItemsTableStrc * __stdcall LowQualityItemsGetTableInfo();
 // Returns low quality item table line for given index (34 bytes/entry). Used for crude/damaged quality application.
 struct D2LowQualityItemsTxt * __stdcall LowQualityItemsGetLine(int32_t nIndex);
-// QualityRatio.txt row lookup. Returns quality upgrade chance ratios for treasure class calculations. Used by ITEM_RollItemQuality to apply TC quality bonuses during quality cascade.
+// QualityRatio.txt row lookup. Returns quality upgrade chance ratios for treasure class calculations. Used by RollItemQuality to apply TC quality bonuses during quality cascade.
 struct D2ItemRatioTxt * __stdcall QualityRatioGetLine(uint32_t nItemClassId, uint32_t dwUnused, uint16_t nQualityTier);
 struct D2GambleTableStrc * __stdcall GetGambleTableSize();
 // @sourcefile .\DATATBLS\ItemTbls.cpp

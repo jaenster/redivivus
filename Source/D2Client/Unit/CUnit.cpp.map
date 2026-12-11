@@ -2006,7 +2006,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "QSERVER_FindUnitInFirstActiveGame",
+        "QServerFindUnitInFirstActiveGame",
         "UnitGetRoom",
         "DungeonFindRoomGame",
         "GetCollisionTypeAt",

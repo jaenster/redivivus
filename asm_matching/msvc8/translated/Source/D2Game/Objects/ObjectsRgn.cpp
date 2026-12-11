@@ -159,8 +159,8 @@ void __fastcall IncrementObjectTypeCount(::SGAMEDATA * pGame, uint32_t nObjectTy
     }
 }
 
-void __fastcall Send_0x26_Chat(D2ClientStrc * pClient, char * * ppMessage) {
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x26_CHATSTART(pClient, (D2GSPacketSrv0x26*)*ppMessage);
+void __fastcall SendChat(D2ClientStrc * pClient, char * * ppMessage) {
+    GAME::SCmd::SendChatStart(pClient, (D2GSPacketSrv0x26*)*ppMessage);
 }
 
 void __fastcall SendDebugMessageToEveryone(::SGAMEDATA * pThis, int, char * pMessage) {
@@ -182,7 +182,7 @@ void __fastcall SendDebugMessageToEveryone(::SGAMEDATA * pThis, int, char * pMes
     __frame0.sPacket.nMsgSubType = '\x02';
     __frame0.sPacket.nMessageType = '\x01';
     __frame0.pPacket = &__frame0.sPacket;
-    GAME::Server::ForEachClient(pThis, (fpForEachClientFn)Send_0x26_Chat, &__frame0.pPacket);
+    GAME::Server::ForEachClient(pThis, (fpForEachClientFn)SendChat, &__frame0.pPacket);
 }
 
 void __fastcall Debug(::SGAMEDATA * pGame) {
@@ -235,7 +235,7 @@ void __fastcall AllocObjectControlSub0x1110(::SGAMEDATA * pGame, D2UnitStrc * pU
 // Object initializer for region-based objects (objrgn.cpp). Walks the pSub0x1110 linked list looking for an entry whose room matches pInitArg->pRoom (or whose coords fall inside that room). If found and the object is absent or dead, schedules a game event using the object's FrameCnt animation timing, then frees the entry. If not found and the room is a town room, calls SetupUpdateFlag(obj, 2).
 // @sourcefile .\OBJECTS\objrgn.cpp
 // 1.14d mac: 001f5a51
-void __fastcall Objects_InitFn17_Waypoint(D2ObjectInitFnArg * pInitArg) {
+void __fastcall InitFuncWaypoint(D2ObjectInitFnArg * pInitArg) {
     D2ObjectsTxt* pObjectsTxt;
     int nCoord;
     D2UnitStrc* pUnit;
@@ -276,7 +276,7 @@ void __fastcall Objects_InitFn17_Waypoint(D2ObjectInitFnArg * pInitArg) {
 }
 
 // 1.14d mac: 001f5b85
-bool __fastcall OBJECTRGN_CheckPoints2Capacity(::SGAMEDATA * pGame, eD2LevelId eLevel) {
+bool __fastcall CheckPoints2Capacity(::SGAMEDATA * pGame, eD2LevelId eLevel) {
     D2ObjectRngStrc* pDVar1 = pGame->pObjectControl->aLevelsRng[eLevel];
     int iVar2 = pDVar1->nPointsSize2;
     if (iVar2 != 4) {
@@ -291,7 +291,7 @@ bool __fastcall OBJECTRGN_CheckPoints2Capacity(::SGAMEDATA * pGame, eD2LevelId e
 }
 
 // 1.14d mac: 001f5bc1
-uint8_t __fastcall OBJECTRGN_CheckDensityThreshold(::SGAMEDATA * pGame, eD2LevelId eLevel) {
+uint8_t __fastcall CheckDensityThreshold(::SGAMEDATA * pGame, eD2LevelId eLevel) {
     D2ObjectRngStrc* pLevelRng = pGame->pObjectControl->aLevelsRng[eLevel];
     if (pLevelRng->nLevelRooms > 0 && (pLevelRng->pad_0x4 << 7) / pLevelRng->nLevelRooms > 0x60 && !pLevelRng->pad_0x10) {
       return 1;
@@ -301,7 +301,7 @@ uint8_t __fastcall OBJECTRGN_CheckDensityThreshold(::SGAMEDATA * pGame, eD2Level
 }
 
 // 1.14d mac: 001f5bfa
-bool __fastcall OBJECTRGN_CheckPointsCapacity(::SGAMEDATA * pGame, eD2LevelId eLevel) {
+bool __fastcall CheckPointsCapacity(::SGAMEDATA * pGame, eD2LevelId eLevel) {
     D2ObjectRngStrc* pDVar1 = pGame->pObjectControl->aLevelsRng[eLevel];
     int iVar2 = pDVar1->nPointsSize1;
     if (iVar2 != 10) {
@@ -316,12 +316,12 @@ bool __fastcall OBJECTRGN_CheckPointsCapacity(::SGAMEDATA * pGame, eD2LevelId eL
 }
 
 // 1.14d mac: 001f5c36
-void __fastcall OBJECT_IncrementLevelSpawnCount(::SGAMEDATA * pGame, eD2LevelId eLevel) {
+void __fastcall IncrementLevelSpawnCount(::SGAMEDATA * pGame, eD2LevelId eLevel) {
     pGame->pObjectControl->aLevelsRng[eLevel]->pad_0x10++;
 }
 
 // 1.14d mac: 001f5c4e
-bool __fastcall OBJECTRGN_IsPositionClearOfPoints2(::SGAMEDATA * pGame, eD2LevelId eLevel, int32_t nX, int32_t nY) {
+bool __fastcall IsPositionClearOfPoints2(::SGAMEDATA * pGame, eD2LevelId eLevel, int32_t nX, int32_t nY) {
     D2ObjectRngStrc* pDVar1 = pGame->pObjectControl->aLevelsRng[eLevel];
     int iVar2 = pDVar1->nPointsSize2;
     int i = 0;
@@ -366,7 +366,7 @@ void __fastcall AddPointsToLevelRngPoints2(::SGAMEDATA * pGame, eD2LevelId eLeve
 }
 
 // 1.14d mac: 001f5cd4
-bool __fastcall OBJECTRGN_IsPositionClearOfPoints1(::SGAMEDATA * pGame, eD2LevelId eLevel, int32_t nX, int32_t nY) {
+bool __fastcall IsPositionClearOfPoints1(::SGAMEDATA * pGame, eD2LevelId eLevel, int32_t nX, int32_t nY) {
     D2ObjectRngStrc* pDVar1 = pGame->pObjectControl->aLevelsRng[eLevel];
     int iVar2 = pDVar1->nPointsSize1;
     int i = 0;
@@ -412,7 +412,7 @@ void __fastcall AddPointsToLevelRngPoints1(::SGAMEDATA * pGame, eD2LevelId eLeve
 
 // Resolves the monster class ID to use for object-mode spawns in a given room/level. If the level's cached nMonClassId is invalid, builds an act-specific table of valid skeleton/zombie base IDs, searches the room's monster region entries for a matching class range, caches the result in pLevelRng->nMonClassId, and returns it. Falls back to 0xEA (default skeleton) if no region match is found.
 // 1.14d mac: 001f5d56
-int32_t __fastcall OBJECTRGN_GetTrapMonsterClassId(D2ObjectModeArg * pObjectModeArg) {
+int32_t __fastcall GetTrapMonsterClassId(D2ObjectModeArg * pObjectModeArg) {
     D2ObjectRngStrc* pLevelRng;
     int32_t nDefaultMonId;
     int32_t nAct2MonId;

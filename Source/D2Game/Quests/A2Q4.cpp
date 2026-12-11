@@ -243,7 +243,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         POINT ptPlayerPos;
         D2Common::Units::GetCoords(pQuestArg->pPlayer, &ptPlayerPos);
         FindSpawnableLocation(pA2Q4Data->pPortalSpawnRoom, &ptPlayerPos, 2, 0xbe11, &pPortalRoom, 8, 100);
-        if (pPortalRoom && SKILLS::SkillsServer::SERVER_SpawnPortal(pQuestData->pGame, pQuestArg->pPlayer, pPortalRoom, ptPlayerPos.x, ptPlayerPos.y, LEVEL_CanyonOfTheMagi, nullptr, 0x3c, 0)) {
+        if (pPortalRoom && SKILLS::SkillsServer::SpawnPortal(pQuestData->pGame, pQuestArg->pPlayer, pPortalRoom, ptPlayerPos.x, ptPlayerPos.y, LEVEL_CanyonOfTheMagi, nullptr, 0x3c, 0)) {
           pA2Q4Data->bPortalSpawned = true;
           SetQuestRecordState(pQuestArg->pGame, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
         }
@@ -364,7 +364,7 @@ BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void 
 namespace D2Game {
 
 // 1.14d mac: 002259ac
-void __fastcall Q12_SetArcaneCompleteOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall SetArcaneCompleteOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
@@ -404,7 +404,7 @@ void __fastcall Q12_SetArcaneCompleteOnPartyMember(::SGAMEDATA * pGame, D2UnitSt
 
 namespace D2Game::Quests::QUESTS::A2Q4 {
 
-// A2Q4 - CheckArcaneAndReward. Per-player iterator callback: the actual quest-COMPLETE grant. If not already Completed(0)/RewardAwaits(1) and the player is standing in LEVEL_ArcaneSanctuary, sets the full completion bit set on the record: JustCompleted(0xd), RewardAwaits(1), Completed(0), clears all step bits, then re-sets Step0x08+Step0x07; finally propagates completion to every party member via Q12_SetArcaneCompleteOnPartyMember.
+// A2Q4 - CheckArcaneAndReward. Per-player iterator callback: the actual quest-COMPLETE grant. If not already Completed(0)/RewardAwaits(1) and the player is standing in LEVEL_ArcaneSanctuary, sets the full completion bit set on the record: JustCompleted(0xd), RewardAwaits(1), Completed(0), clears all step bits, then re-sets Step0x08+Step0x07; finally propagates completion to every party member via SetArcaneCompleteOnPartyMember.
 // 1.14d mac: 00227483
 BOOL __fastcall CheckArcaneAndReward(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2RoomStrc* pRoom;
@@ -427,7 +427,7 @@ BOOL __fastcall CheckArcaneAndReward(::SGAMEDATA * pGame, D2UnitStrc * pUnit, vo
             /* SetQuestState Step0x07 - re-set journal sub-state after step clear */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Step0x07);
             nPartyId = UNIT::SUnit::GetPartyId(pUnit);
             if (nPartyId != 0xffff) {
-              UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)Q12_SetArcaneCompleteOnPartyMember, nullptr);
+              UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetArcaneCompleteOnPartyMember, nullptr);
             }
           }
         }
@@ -1050,7 +1050,7 @@ BOOL __fastcall ShouldBlockJerhyn(::SGAMEDATA * pGame) {
     return (uint32_t)(BVar1 == '\x01');
 }
 
-// A2Q7 server AI logic for the Jerhyn NPC, gating his movement to the palace and the Duriel reveal. Out-params *pdwParam1/*pdwParam2 tell the caller the desired idle/move outcome. Bails (idle: 1,0) unless the Arcane Sanctuary quest is in progress and Seven Tombs is appropriately staged. When conditions hold it walks Jerhyn toward the recorded target coords (WalkToCoords), and once close locates the Duriel-tomb portal object, finds free neighbouring-room coordinates and relocates Jerhyn there (SUNIT_RelocateUnit), updating the A2Q4 quest-specific data flag bytes that track his progress.
+// A2Q7 server AI logic for the Jerhyn NPC, gating his movement to the palace and the Duriel reveal. Out-params *pdwParam1/*pdwParam2 tell the caller the desired idle/move outcome. Bails (idle: 1,0) unless the Arcane Sanctuary quest is in progress and Seven Tombs is appropriately staged. When conditions hold it walks Jerhyn toward the recorded target coords (WalkToCoords), and once close locates the Duriel-tomb portal object, finds free neighbouring-room coordinates and relocates Jerhyn there (RelocateUnit), updating the A2Q4 quest-specific data flag bytes that track his progress.
 // 1.14d mac: 00226f57
 void __fastcall JerhynNpcAILogic(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL * pbRunDefaultAi, BOOL * pbDelayNextMove) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
@@ -1126,7 +1126,7 @@ void __fastcall JerhynNpcAILogic(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL *
           return;
         }
 
-        if (!UNIT::SUnit::SUNIT_RelocateUnit(pGame, pUnit, pRoom, tCoords.x, tCoords.y, 0, 0)) {
+        if (!UNIT::SUnit::RelocateUnit(pGame, pUnit, pRoom, tCoords.x, tCoords.y, 0, 0)) {
           *pbRunDefaultAi = 0;
           *pbDelayNextMove = 1;
           return;

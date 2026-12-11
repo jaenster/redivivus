@@ -66,7 +66,7 @@
         "memset",
         "LevelsGetLine",
         "sMonRegionPopulateMonsterTypes",
-        "SEED_RollChampionPack",
+        "SeedRollChampionPack",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -183,7 +183,7 @@
       "calledFunctions": [
         "InitSpawnCount",
         "DrlgRoomGetLevelIdFromRoom",
-        "SEED_RollChampionPack"
+        "SeedRollChampionPack"
       ],
       "usedTypes": [
         "D2MonsterRegionFieldStrc",

@@ -2505,8 +2505,8 @@ int GetItemTypesTxtCount() {
 // fnSkillCalcMethod is __fastcall(int32_t, void *): both arguments ride in ECX/EDX, which is why
 // a stub that purges nothing is correct here and why RET 0 does not discriminate. Had the
 // dispatcher been __stdcall(2) it would have pushed 8 bytes that this RET never removes.
-// 1.14d mac: 0016f660 D2Common::Stats::StatsEx::nullsub
-int __fastcall nullsub(int32_t nCalcCode, void * pContext) {
+// 1.14d mac: 0016f660 D2Common::Stats::StatsEx::DebugTraceHitRoll
+int __fastcall DebugTraceHitRoll(int32_t nCalcCode, void * pContext) {
     return 0;
 }
 

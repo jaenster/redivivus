@@ -107,7 +107,7 @@ namespace D2Common::Txt::Cube {
 struct D2CubeMainTxt * __stdcall GetRecipeByIndex(int32_t nIndex);
 // Returns the total number of cube recipes loaded from CubMain.txt. Returns nTxtCubeMainSize global.
 int32_t __stdcall GetRecipeCount();
-void __stdcall nullsub(struct D2UnitStrc * pUnit, uint32_t dwParam2);
+void __stdcall DebugTraceHitRoll(struct D2UnitStrc * pUnit, uint32_t dwParam2);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 void __fastcall FieldTblsFreePlayerData(struct D2UnitStrc * pUnit);

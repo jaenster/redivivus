@@ -12,7 +12,7 @@
 
 namespace D2Game::Quests::QUESTS::Quest37 {
 
-// Quest 37 (Anya rescue / Prison of Ice) NPC-gossip callback. When a specific NPC (monster stats IDs 0x93, 0x94, 0x96, or 0x9a — Act V town NPCs) delivers one of two expected message indices, marks that NPC as spoken-with via PLAYER_SetSpokenWithNPC to advance the intro-dialogue tracking.
+// Quest 37 (Anya rescue / Prison of Ice) NPC-gossip callback. When a specific NPC (monster stats IDs 0x93, 0x94, 0x96, or 0x9a — Act V town NPCs) delivers one of two expected message indices, marks that NPC as spoken-with via SetSpokenWithNPC to advance the intro-dialogue tracking.
 // 1.14d mac: 00217247
 void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int32_t nMonStatsId = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
@@ -20,28 +20,28 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     switch (nMonStatsId) {
       case 0x94:
         if (nMessageIndex == 0xb || nMessageIndex == 0xc) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
       case 0x93:
         if (nMessageIndex == 0x2d || nMessageIndex == 0x2e) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
       case 0x9a:
         if (nMessageIndex == 0x24 || nMessageIndex == 0x25) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
       case 0x96:
         if (nMessageIndex == 0x18 || nMessageIndex == 0x19) {
-          PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
+          PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
     }
 }
 
-// A5Q4 "Betrayal of Harrogath" gossip callback (index 0): fired when a player interacts with an NPC companion (Qual-Kehk 0x93, Malah 0x94, Larzuk 0x96, Nihlathak 0x9a, or the ghost variants). Maps the target NPC class ID to an expected player class; if the player has not yet spoken with this NPC (PLAYER_CheckIfSpokenWithNPC), queues a class-matched (flag=1) or generic (flag=0) gossip message via AddGossipMessageOnMonster. Returns without action for unrecognized NPCs or already-spoken interactions.
+// A5Q4 "Betrayal of Harrogath" gossip callback (index 0): fired when a player interacts with an NPC companion (Qual-Kehk 0x93, Malah 0x94, Larzuk 0x96, Nihlathak 0x9a, or the ghost variants). Maps the target NPC class ID to an expected player class; if the player has not yet spoken with this NPC (CheckIfSpokenWithNPC), queues a class-matched (flag=1) or generic (flag=0) gossip message via AddGossipMessageOnMonster. Returns without action for unrecognized NPCs or already-spoken interactions.
 // 1.14d mac: 00217324
 void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int nCharClass;
@@ -85,7 +85,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
         return;
     }
 
-    BOOL bSpokenBefore = PLAYER::PlayerIntro::PLAYER_CheckIfSpokenWithNPC(pUnit, pQuestArgs->pGame, nMonStatsId);
+    BOOL bSpokenBefore = PLAYER::PlayerIntro::CheckIfSpokenWithNPC(pUnit, pQuestArgs->pGame, nMonStatsId);
     if (bSpokenBefore) {
       return;
     }
@@ -109,7 +109,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_DenOfEvil, QUESTSTATE_Completed);
     if (bQuestCompleted != 1 && nTargetClassId == 0x94) {
-      bQuestCompleted = PLAYER::PlayerIntro::PLAYER_CheckIfSpokenWithNPC(pUnit, pQuestData->pGame, 0x94);
+      bQuestCompleted = PLAYER::PlayerIntro::CheckIfSpokenWithNPC(pUnit, pQuestData->pGame, 0x94);
       if (!bQuestCompleted) {
         return true;
       }

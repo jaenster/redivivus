@@ -222,7 +222,7 @@ void __fastcall AddQuestTimer(struct D2QuestDataStrc * pQuestData, QUESTUPDATE f
 void __fastcall GetQuestLogDisplayState(struct D2QuestDataStrc * pQuestData, uint8_t * pQuestData2, struct D2BitBufferStrc * pBitBuffer);
 void __fastcall DebugPrint(::SGAMEDATA * pGame, char * szMessage, char * szFile, int32_t nLine);
 void __fastcall RemoveQuestItemFromPlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwItemCode);
-// Sends a 0x5D QuestState packet to the client for a specific quest identified by nInternalQuestNo. Looks up the matching D2QuestDataStrc, verifies the player is in the correct act, assembles the packet (quest flags + optional status-filter callback), appends extra data for Den of Evil (monsters remaining) or Rescue on Mount Arreat (prisoners remaining), then calls NET_D2GS_SERVER_Send_0x5D_QuestState.
+// Sends a 0x5D QuestState packet to the client for a specific quest identified by nInternalQuestNo. Looks up the matching D2QuestDataStrc, verifies the player is in the correct act, assembles the packet (quest flags + optional status-filter callback), appends extra data for Den of Evil (monsters remaining) or Rescue on Mount Arreat (prisoners remaining), then calls SendQuestState.
 // @sourcefile .\QUESTS\QUESTS.CPP
 void __fastcall SendQuestUpdateToPlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nInternalQuestNo);
 void __stdcall QUEST_SendQuestUpdateToPlayer_HaltTail(int nLine);
@@ -333,7 +333,7 @@ void __fastcall PlaceGuardInFrontOfJerhyn(struct D2QuestDataStrc * pQuestData, s
 BYTE __fastcall CheckJerhynShouldBlock(::SGAMEDATA * pGame);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 BOOL __fastcall ShouldBlockJerhyn(::SGAMEDATA * pGame);
-// A2Q7 server AI logic for the Jerhyn NPC, gating his movement to the palace and the Duriel reveal. Out-params *pdwParam1/*pdwParam2 tell the caller the desired idle/move outcome. Bails (idle: 1,0) unless the Arcane Sanctuary quest is in progress and Seven Tombs is appropriately staged. When conditions hold it walks Jerhyn toward the recorded target coords (WalkToCoords), and once close locates the Duriel-tomb portal object, finds free neighbouring-room coordinates and relocates Jerhyn there (SUNIT_RelocateUnit), updating the A2Q4 quest-specific data flag bytes that track his progress.
+// A2Q7 server AI logic for the Jerhyn NPC, gating his movement to the palace and the Duriel reveal. Out-params *pdwParam1/*pdwParam2 tell the caller the desired idle/move outcome. Bails (idle: 1,0) unless the Arcane Sanctuary quest is in progress and Seven Tombs is appropriately staged. When conditions hold it walks Jerhyn toward the recorded target coords (WalkToCoords), and once close locates the Duriel-tomb portal object, finds free neighbouring-room coordinates and relocates Jerhyn there (RelocateUnit), updating the A2Q4 quest-specific data flag bytes that track his progress.
 void __fastcall JerhynNpcAILogic(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, BOOL * pbRunDefaultAi, BOOL * pbDelayNextMove);
 BOOL __fastcall ObjOpA4Q2DiabloSealCreateGlow1(struct D2ObjectOperateFnArg * pOperation);
 BOOL __fastcall ObjOpA4Q2DiabloSealCreateGlow2(struct D2ObjectOperateFnArg * pOperation);

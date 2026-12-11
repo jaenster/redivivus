@@ -68,7 +68,7 @@ D2_INLINE D2LinkNodeStrc * __fastcall LINKLIST_GetFirst(D2LinkNodeStrc * pHead) 
 
 // Links pNode into a circular {next, prev} list in front of pPrev: node.next = pPrev, node.prev = pPrev.prev, then both neighbours point at it. Halts (Linklist.h lines 108/109, ptPrev) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __fastcall LINKLIST_InsertBefore(D2LinkNodeStrc * pPrev, D2LinkNodeStrc * pNode) {
+void __fastcall LinkListInsertBefore(D2LinkNodeStrc * pPrev, D2LinkNodeStrc * pNode) {
     if (!pPrev) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
       exit(-1);
@@ -89,8 +89,8 @@ void __fastcall LINKLIST_InsertBefore(D2LinkNodeStrc * pPrev, D2LinkNodeStrc * p
 }
 
 // Appends pLink to the circular {next, prev} list pList (inserted in front of the head): link.next = pList, link.prev = pList.prev, then both neighbours point at it. Halts (Linklist.h lines 119 ptList / 120 ptLink) on NULL.
-// Provenance: asm 00564278..00564282, same body as LINKLIST_InsertBefore (lines 108/109); docs/data/win-assert-oracle.tsv.
-void __fastcall TASK_LinkTaskToList(D2LinkNodeStrc * pList, D2LinkNodeStrc * pLink) {
+// Provenance: asm 00564278..00564282, same body as LinkListInsertBefore (lines 108/109); docs/data/win-assert-oracle.tsv.
+void __fastcall LinkTaskToList(D2LinkNodeStrc * pList, D2LinkNodeStrc * pLink) {
     if (!pList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
       exit(-1);
@@ -110,10 +110,10 @@ void __fastcall TASK_LinkTaskToList(D2LinkNodeStrc * pList, D2LinkNodeStrc * pLi
     }
 }
 
-// Inserts pNode in front of the head *ppList, which makes it the tail of the circular list (inline LINKLIST_InsertBefore). Halts (Linklist.h lines 127/128) on NULL and (line 108) on an empty list.
+// Inserts pNode in front of the head *ppList, which makes it the tail of the circular list (inline LinkListInsertBefore). Halts (Linklist.h lines 127/128) on NULL and (line 108) on an empty list.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 001b4ea1
-void __fastcall LINKLIST_AppendToList(D2LinkNodeStrc * * ppList, D2LinkNodeStrc * pNode) {
+void __fastcall LinkListAppendToList(D2LinkNodeStrc * * ppList, D2LinkNodeStrc * pNode) {
     D2LinkNodeStrc* pDVar1;
     D2LinkNodeStrc* pDVar2;
     if (!ppList) {
@@ -138,7 +138,7 @@ void __fastcall LINKLIST_AppendToList(D2LinkNodeStrc * * ppList, D2LinkNodeStrc 
     }
 }
 
-D2LinkNodeStrc * __fastcall TASK_UnlinkTaskFromList(D2LinkNodeStrc * pLink) {
+D2LinkNodeStrc * __fastcall UnlinkTaskFromList(D2LinkNodeStrc * pLink) {
     if (!pLink) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87);
       exit(-1);
@@ -150,7 +150,7 @@ D2LinkNodeStrc * __fastcall TASK_UnlinkTaskFromList(D2LinkNodeStrc * pLink) {
 }
 
 // Returns the current millisecond tick used to timestamp tasks. Wraps GetTickCount; the return is 32 bits in EAX only - EDX is never written before RET, and the sole caller stores four bytes.
-uint32_t __stdcall TASK_GetTimestamp() {
+uint32_t __stdcall GetTimestamp() {
     LARGE_INTEGER perfCount;
     if (gbPerformanceCounterAvailable) {
       QueryPerformanceCounter(&perfCount);
@@ -160,9 +160,9 @@ uint32_t __stdcall TASK_GetTimestamp() {
     return GetTickCount();
 }
 
-// nSlotToken in EAX: enters aTaskQueueCriticalSections[nSlotToken & 0x1f] and returns gaTaskQueueHeadArray[nSlotToken & 0x1f]; when that slot is NULL it leaves the section again, so a non-NULL result is returned with the section held (release with TASK_LeaveQueueCriticalSection).
+// nSlotToken in EAX: enters aTaskQueueCriticalSections[nSlotToken & 0x1f] and returns gaTaskQueueHeadArray[nSlotToken & 0x1f]; when that slot is NULL it leaves the section again, so a non-NULL result is returned with the section held (release with LeaveQueueCriticalSection).
 // Provenance: asm 00564390..005643be (RET); unreferenced in 1.14d, aligned entry after INT3 padding.
-static D2_INLINE D2TaskQueueSlotStrc * __stdcall TASK_EnterQueueCriticalSection(uint32_t nSlotToken) {
+static D2_INLINE D2TaskQueueSlotStrc * __stdcall EnterQueueCriticalSection(uint32_t nSlotToken) {
     const int nSlot = nSlotToken & 0x1f;
     EnterCriticalSection(&aTaskQueueCriticalSections[nSlot]);
     D2TaskQueueSlotStrc* pSlot = gaTaskQueueHeadArray[nSlot];
@@ -174,9 +174,9 @@ static D2_INLINE D2TaskQueueSlotStrc * __stdcall TASK_EnterQueueCriticalSection(
 }
 
 // pSlot in EAX: when non-NULL, calls LeaveCriticalSection(&aTaskQueueCriticalSections[pSlot->nSlotIndex]);
-// halts (line 151) when the index is >= 32. Counterpart of TASK_EnterQueueCriticalSection (00564390).
+// halts (line 151) when the index is >= 32. Counterpart of EnterQueueCriticalSection (00564390).
 // Unreferenced in 1.14d (entry: aligned start after padding); lines from docs/data/win-assert-oracle.tsv.
-static D2_INLINE void __stdcall TASK_LeaveQueueCriticalSection(D2TaskQueueSlotStrc * pSlot) {
+static D2_INLINE void __stdcall LeaveQueueCriticalSection(D2TaskQueueSlotStrc * pSlot) {
     if (!pSlot) {
       return;
     }
@@ -190,7 +190,7 @@ static D2_INLINE void __stdcall TASK_LeaveQueueCriticalSection(D2TaskQueueSlotSt
 
 // Inserts pTaskNode into pSlot->sTaskList in timestamp order. Register call: pSlot@ECX, pTaskNode@EDX, nDelay@EAX. Adds nDelay to the node's timestamp (+0), walks sTaskList along its +0 links past entries whose timestamp is later (signed difference > 0), and links the node's list link (pTaskNode+0xc) in before the first entry that is not later. Halts at line 0x6c if the walk ends on NULL, 0x6d if the node link is NULL.
 // Provenance: asm 00564400..00564459.
-static void TASK_InsertTaskAtTimestamp(D2TaskQueueSlotStrc * pSlot, D2TaskNodeStrc * pTaskNode, int32_t nDelay) {
+static void sInsertTaskAtTimestamp(D2TaskQueueSlotStrc * pSlot, D2TaskNodeStrc * pTaskNode, int32_t nDelay) {
     D2LinkNodeStrc* pDVar1;
     D2LinkNodeStrc* pInsertPos;
     pTaskNode->dwTimestamp += nDelay;
@@ -219,9 +219,9 @@ static void TASK_InsertTaskAtTimestamp(D2TaskQueueSlotStrc * pSlot, D2TaskNodeSt
     }
 }
 
-// Moves queued tasks from the existing slots into pSlot, then appends pSlot to the slot ring. avg = gnTaskQueueTailIndex / gnTaskQueueSlotCounter. For each slot on the gsTaskQueueListHead ring (walked along sSlotLink+4), under aTaskQueueCriticalSections[nSlotIndex] it steps along sTaskList a count derived from the slot's nTaskCount, avg and the remainder gnTaskQueueTailIndex % gnTaskQueueSlotCounter, and cuts the list there; outside the lock the cut-off nodes are merged into pSlot->sTaskList by timestamp. Finally links pSlot->sSlotLink into the ring at gsTaskQueueListHead+4; halts at line 0x78 if that link is NULL. Called by TASK_AllocateTaskQueue (005649e2).
+// Moves queued tasks from the existing slots into pSlot, then appends pSlot to the slot ring. avg = gnTaskQueueTailIndex / gnTaskQueueSlotCounter. For each slot on the gsTaskQueueListHead ring (walked along sSlotLink+4), under aTaskQueueCriticalSections[nSlotIndex] it steps along sTaskList a count derived from the slot's nTaskCount, avg and the remainder gnTaskQueueTailIndex % gnTaskQueueSlotCounter, and cuts the list there; outside the lock the cut-off nodes are merged into pSlot->sTaskList by timestamp. Finally links pSlot->sSlotLink into the ring at gsTaskQueueListHead+4; halts at line 0x78 if that link is NULL. Called by AllocTaskQueue (005649e2).
 // Provenance: asm 00564460..005645da.
-void __stdcall TASK_MoveTasksToSlotAndLinkSlot(D2TaskQueueSlotStrc * pSlot) {
+void __stdcall MoveTasksToSlotAndLinkSlot(D2TaskQueueSlotStrc * pSlot) {
     uint32_t nTailCycleCount = gnTaskQueueTailIndex / gnTaskQueueSlotCounter;
     uint32_t nSlotMask = gnTaskQueueSlotCounter - 1;
     if (nSlotMask >= 0x20) {
@@ -315,7 +315,7 @@ static D2_FORCEINLINE BOOL TASK_IsEmptyGameExpired(::SGAMEDATA * pGame) {
 
 // Scheduled-task callback that drives one game's server tick. Looks up+locks the game by token (pTaskNode->dwUserData), runs ServerGameLoop and FlushAllClientPackets, then either reschedules itself in the per-bucket task queue (nParam&0x1f) for the next tick, or — if the game is empty/expired (idle >300s or frame in the shutdown window) — disconnects all clients (0xB0 ConnectionTerminated + cleanup), destroys the game by token, and unlinks/frees its task node. Uses the task-queue critical sections; halts via Fog ErrorManager on queue-invariant violations.
 // @sourcefile .\GAME\Task.cpp
-void __stdcall TASK_GameTickCallback(uint32_t nParam, D2TaskNodeStrc * pTaskNode) {
+void __stdcall GameTickCallback(uint32_t nParam, D2TaskNodeStrc * pTaskNode) {
     D2TaskQueueSlotStrc* pDVar1;
     D2TaskQueueSlotStrc* pFirstSlot;
     PD2TaskNodeLink pFreeNode;
@@ -323,7 +323,7 @@ void __stdcall TASK_GameTickCallback(uint32_t nParam, D2TaskNodeStrc * pTaskNode
     uint32_t nToken;
     nToken = pTaskNode->dwUserData;
     ::SGAMEDATA* pGame;
-    pGame = Server::QSERVER_FindAndLockGame(nToken);
+    pGame = Server::QServerFindAndLockGame(nToken);
     if (!pGame) {
       return;
     }
@@ -342,8 +342,8 @@ void __stdcall TASK_GameTickCallback(uint32_t nParam, D2TaskNodeStrc * pTaskNode
 io_timeout:
       for (D2ClientStrc* pClient = pGame->pClient; pClient; pClient = pNextClient) {
         pNextClient = pClient->pNext;
-        Server::ServerCmd::NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated(pClient->nClientNo);
-        Server::ServerCmd::SERVERCMD_SendSingleBytePacket(pClient->nClientNo);
+        Server::ServerCmd::SendConnectionTerminated(pClient->nClientNo);
+        Server::ServerCmd::SendSingleBytePacket(pClient->nClientNo);
         Clients::CleanUpClient(pGame, pClient->nClientNo, 0);
       }
     } else if (!TASK_IsEmptyGameExpired(pGame)) {
@@ -355,7 +355,7 @@ io_timeout:
         return;
       }
 
-      TASK_InsertTaskAtTimestamp(pDVar1, pTaskNode, 0x28);
+      sInsertTaskAtTimestamp(pDVar1, pTaskNode, 0x28);
       if (!(pDVar1->nSlotIndex < 0x20)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97);
         exit(-1);
@@ -366,7 +366,7 @@ io_timeout:
     }
 
     Server::Unlock(pGame);
-    Server::QSERVER_DestroyGameByToken(nToken);
+    Server::QServerDestroyGameByToken(nToken);
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0088caa8);
     // codegen-chosen: the slot's count is read once, and both arms hand one link to a shared relink, as the original lays it out
     pDVar1 = gaTaskQueueHeadArray[nParam & 0x1f];
@@ -388,21 +388,21 @@ io_timeout:
           exit(-1);
         }
 
-        TASK_UnlinkTaskFromList(pFreeNode);
+        UnlinkTaskFromList(pFreeNode);
         /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + pFirstSlot->nSlotIndex);
         /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(aTaskQueueCriticalSections + pDVar1->nSlotIndex);
-        TASK_InsertTaskAtTimestamp(pDVar1, (D2TaskNodeStrc*)((char*)pFreeNode - offsetof(D2TaskNodeStrc, sLink)), 0);
+        sInsertTaskAtTimestamp(pDVar1, (D2TaskNodeStrc*)((char*)pFreeNode - offsetof(D2TaskNodeStrc, sLink)), 0);
         /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + pDVar1->nSlotIndex);
         --pFirstSlot->nTaskCount;
-        TASK_UnlinkTaskFromList(pTailLink);
+        UnlinkTaskFromList(pTailLink);
         pRelink = pTailLink;
       } else {
         pDVar1->nTaskCount = nSlotCount - 1;
         pRelink = &pDVar1->sSlotLink;
-        TASK_UnlinkTaskFromList(pRelink);
+        UnlinkTaskFromList(pRelink);
       }
 
-      TASK_LinkTaskToList(&gsTaskQueueListHead, pRelink);
+      LinkTaskToList(&gsTaskQueueListHead, pRelink);
       D2_FREE_AT(pTaskNode, ".\\GAME\\Task.cpp", 0x309);
     }
 
@@ -410,13 +410,13 @@ io_timeout:
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0088caa8);
 }
 
-void __stdcall thunk_QueryPerformanceFrequency_B() {
+void __stdcall QueryPerformanceFrequencyBThunk() {
     /* LARGE_INTEGER * lpFrequency for QueryPerformanceFrequency */ gbPerformanceCounterAvailable = QueryPerformanceFrequency(&gnPerformanceFrequency);
 }
 
 // @sourcefile .\GAME\Task.cpp
 // 1.14d mac: 001b4c2b
-void __stdcall TASK_FreeAllSlots() {
+void __stdcall FreeAllSlots() {
     D2LinkNodeStrc* pSlotLink;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0088caa8);
     CRITICAL_SECTION* lpCriticalSection = aTaskQueueCriticalSections;
@@ -448,7 +448,7 @@ void __stdcall TASK_FreeAllSlots() {
     LeaveCriticalSection(&lpCriticalSection_0088caa8);
 }
 
-void __fastcall TASK_Nop_Unref_00564940(D2UnitStrc * pItem) {
+void __fastcall Unknown1(D2UnitStrc * pItem) {
 
 }
 
@@ -458,7 +458,7 @@ void __fastcall Unreferenced_00564950(void * pUnused, uint32_t * pValue) {
 }
 
 // @sourcefile .\GAME\Task.cpp
-uint32_t __stdcall TASK_AllocateTaskQueue() {
+uint32_t __stdcall AllocTaskQueue() {
     D2TaskQueueSlotStrc* pNewSlot;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0088caa8);
     if (!gsTaskQueueListHead.pNext) {
@@ -478,7 +478,7 @@ uint32_t __stdcall TASK_AllocateTaskQueue() {
       pDVar1->pNext = pDVar1;
       pDVar1->pPrev = pDVar1;
       gaTaskQueueHeadArray[nSlotIndex] = pNewSlot;
-      TASK_MoveTasksToSlotAndLinkSlot(pNewSlot);
+      MoveTasksToSlotAndLinkSlot(pNewSlot);
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(aTaskQueueCriticalSections + nSlotIndex);
@@ -486,12 +486,12 @@ uint32_t __stdcall TASK_AllocateTaskQueue() {
     return nSlotIndex;
 }
 
-// Enqueues a game task: stamps pTaskNode->dwTimestamp with TASK_GetTimestamp(), stores dwCallbackId and dwUserData, then, under lpCriticalSection_0088caa8, links pTaskNode->sLink at the tail of the last slot in the gsTaskQueueListHead ring, under that slot's critical section, bumps the slot's nTaskCount and gnTaskQueueTailIndex, and moves the slot link to the ring tail. Returns 1 when queued, 0 when the ring was uninitialised (it only self-links the head) or empty. Halts on NULL links (lines 0x77, 0x78, 0x6c).
+// Enqueues a game task: stamps pTaskNode->dwTimestamp with GetTimestamp(), stores dwCallbackId and dwUserData, then, under lpCriticalSection_0088caa8, links pTaskNode->sLink at the tail of the last slot in the gsTaskQueueListHead ring, under that slot's critical section, bumps the slot's nTaskCount and gnTaskQueueTailIndex, and moves the slot link to the ring tail. Returns 1 when queued, 0 when the ring was uninitialised (it only self-links the head) or empty. Halts on NULL links (lines 0x77, 0x78, 0x6c).
 // Provenance: asm 00564a00..00564b1b, EDI is the result (00564a49, 00564b15); RET 4.
 // 1.14d mac: 001b4d2b
-BOOL __fastcall TASK_EnqueueGameTask(D2TaskNodeStrc * pTaskNode, uint32_t dwCallbackId, uint32_t dwUserData) {
+BOOL __fastcall EnqueueGameTask(D2TaskNodeStrc * pTaskNode, uint32_t dwCallbackId, uint32_t dwUserData) {
     BOOL bSuccess = 0;
-    pTaskNode->dwTimestamp = TASK_GetTimestamp();
+    pTaskNode->dwTimestamp = GetTimestamp();
     pTaskNode->dwCallbackId = dwCallbackId;
     pTaskNode->dwUserData = dwUserData;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0088caa8);
@@ -544,10 +544,10 @@ BOOL __fastcall TASK_EnqueueGameTask(D2TaskNodeStrc * pTaskNode, uint32_t dwCall
 // Body continues at 00564bbe, the JC target of 00564b9d - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'TASK_LeaveCriticalSection'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from 'TASK_LeaveCriticalSection':
 // Tail fragment that leaves the critical section for the specified task slot index.
-int32_t __fastcall TASK_DequeueReadyTask(uint32_t nSlotToken, D2TaskNodeStrc * * ppTaskOut) {
+int32_t __fastcall DequeueReadyTask(uint32_t nSlotToken, D2TaskNodeStrc * * ppTaskOut) {
     int32_t nResult = 100;
     *ppTaskOut = 0;
-    D2TaskQueueSlotStrc* pQueueSlot = TASK_EnterQueueCriticalSection(nSlotToken);
+    D2TaskQueueSlotStrc* pQueueSlot = EnterQueueCriticalSection(nSlotToken);
     if (!pQueueSlot) {
       return nResult;
     }
@@ -557,22 +557,22 @@ int32_t __fastcall TASK_DequeueReadyTask(uint32_t nSlotToken, D2TaskNodeStrc * *
     PD2TaskNodeLink pReadyTask = pListHead->pPrev;
     if (pReadyTask != pListHead && pReadyTask) {
       D2TaskNodeStrc* pTask = (D2TaskNodeStrc*)((char*)pReadyTask - offsetof(D2TaskNodeStrc, sLink));
-      uint32_t nNow = TASK_GetTimestamp();
+      uint32_t nNow = GetTimestamp();
       nResult = pTask->dwTimestamp - nNow;
       if (nResult <= 0) {
-        TASK_UnlinkTaskFromList(pReadyTask);
+        UnlinkTaskFromList(pReadyTask);
         *ppTaskOut = pTask;
       }
     }
 
-    TASK_LeaveQueueCriticalSection(pQueueSlot);
+    LeaveQueueCriticalSection(pQueueSlot);
     return nResult;
 }
 
 // Task queue: calculates time until next scheduled task. Enters critical section for task slot (nParam & 0x1F), reads first task timestamp from priority queue, and returns delta from current timestamp.
-int __fastcall TASK_GetTimeUntilNextTask(uint32_t nQueueSlot) {
+int __fastcall GetTimeUntilNextTask(uint32_t nQueueSlot) {
     int nTimeDelta = 100;
-    D2TaskQueueSlotStrc* pTaskSlot = TASK_EnterQueueCriticalSection(nQueueSlot);
+    D2TaskQueueSlotStrc* pTaskSlot = EnterQueueCriticalSection(nQueueSlot);
     if (!pTaskSlot) {
       return nTimeDelta;
     }
@@ -581,61 +581,61 @@ int __fastcall TASK_GetTimeUntilNextTask(uint32_t nQueueSlot) {
     PD2TaskNodeLink const pListHead = &pTaskSlot->sTaskList;
     PD2TaskNodeLink pFirstTask = pListHead->pPrev;
     if (pFirstTask != pListHead && pFirstTask) {
-      uint32_t nNow = TASK_GetTimestamp();
+      uint32_t nNow = GetTimestamp();
       nTimeDelta = ((D2TaskNodeStrc*)((char*)pFirstTask - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp - nNow;
     }
 
-    TASK_LeaveQueueCriticalSection(pTaskSlot);
+    LeaveQueueCriticalSection(pTaskSlot);
     return nTimeDelta;
 }
 
-void __fastcall TASK_Dispatch(uint32_t nParam, D2TaskNodeStrc * pTaskNode) {
+void __fastcall Dispatch(uint32_t nParam, D2TaskNodeStrc * pTaskNode) {
     if (pTaskNode->dwCallbackId) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x463);
       exit(-1);
     }
 
-    TASK_GameTickCallback(nParam, pTaskNode);
+    GameTickCallback(nParam, pTaskNode);
 }
 
 // 1.14d mac: 00002e3e
-BOOL __fastcall TASK_ReturnTrue(D2UnitStrc * pItem) {
+BOOL __fastcall CanSaveItem(D2UnitStrc * pItem) {
     return 1;
 }
 
 // Registers: pItem (ECX) is passed by the callers but not read.
 // 1.14d mac: 00002e48
-void __fastcall TASK_Nop(D2UnitStrc * pItem) {
+void __fastcall Unknown3(D2UnitStrc * pItem) {
 
 }
 
-void StaticInit_CriticalSection_0088caa8() {
+void StaticInitGameTaskCriticalSection() {
     InitializeCriticalSection(&lpCriticalSection_0088caa8);
-    atexit(StaticFini_CriticalSection_0088caa8);
+    atexit(StaticFiniGameTaskCriticalSection);
 }
 
 #if !D2_MAC_CARBON
 // Constructs the 32 task-queue critical sections in aTaskQueueCriticalSections through the compiler's array iterator, InitCriticalSection per element; ThreadingDeleteCriticalSectionThunk is the matching destructor.
-void StaticInit_aTaskQueueCriticalSections() {
+void StaticInitTaskQueueCriticalSections() {
     _eh_vector_constructor_iterator_(aTaskQueueCriticalSections, sizeof(CRITICAL_SECTION), 0x20, (void (__fastcall *)(void*))Fog::Src::LogManager::InitCriticalSection, Fog::ThreadingDeleteCriticalSectionThunk);
-    atexit(StaticFini_aTaskQueueCriticalSections);
+    atexit(StaticFiniTaskQueueCriticalSections);
 }
 #endif
 
-void StaticFini_CriticalSection_0088caa8() {
+void StaticFiniGameTaskCriticalSection() {
     DeleteCriticalSection(&lpCriticalSection_0088caa8);
 }
 
 #if !D2_MAC_CARBON
-void StaticFini_aTaskQueueCriticalSections() {
+void StaticFiniTaskQueueCriticalSections() {
     _eh_vector_destructor_iterator_(aTaskQueueCriticalSections, sizeof(CRITICAL_SECTION), 0x20, Fog::ThreadingDeleteCriticalSectionThunk);
 }
 #endif
 
 static void * keep_005641f0 = (0 ? (LINKLIST_GetLast(*(D2LinkNodeStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00564200 = (0 ? (LINKLIST_GetFirst(*(D2LinkNodeStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00564390 = (0 ? (TASK_EnterQueueCriticalSection(*(uint32_t *)0), (void *)0) : (void *)0);
-static void * keep_005643c0 = (0 ? (TASK_LeaveQueueCriticalSection(*(D2TaskQueueSlotStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00564390 = (0 ? (EnterQueueCriticalSection(*(uint32_t *)0), (void *)0) : (void *)0);
+static void * keep_005643c0 = (0 ? (LeaveQueueCriticalSection(*(D2TaskQueueSlotStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::GAME::Task
 

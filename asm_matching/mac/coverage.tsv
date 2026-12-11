@@ -1,7 +1,7 @@
 addr	name	bytes	orig_file	file_evidence	redivivus	class	status	body_file	at_path	win_twin	reason	path_note
 00002e00	entry	61	crt1.o (start)	unit	-	third-party	missing		-			
-00002e3e	D2Game::GAME::Task::TASK_ReturnTrue	10	?	unit	-	shared	match	Source/D2Game/Game/Task.cpp	no	00564ca0		
-00002e48	D2Game::GAME::Task::TASK_Nop	5	?	unit	-	shared	match	Source/D2Game/Game/Task.cpp	no	00564cb0		
+00002e3e	D2Game::GAME::Task::CanSaveItem	10	?	unit	-	shared	match	Source/D2Game/Game/Task.cpp	no	00564ca0		
+00002e48	D2Game::GAME::Task::Unknown3	5	?	unit	-	shared	match	Source/D2Game/Game/Task.cpp	no	00564cb0		
 00002e4d	CRASH_InitCrashReporter	5	3rdParty/crashy/?	override	-	third-party	missing		-			
 00002e52	ErrorReportingSetSupportPath	62	3rdParty/crashy/?	override	-	third-party	missing		-			
 00002e90	Fog::System::ErrorReportingLaunch	946	?	unit	-	shared	missing		-	00401790		

@@ -383,7 +383,7 @@
         "DrlgRoomGetLevelIdFromRoom",
         "SetQuestState",
         "UnsetQuestState",
-        "SetupUpdateEvent_AttachEventSound",
+        "InitUpdateEventAttachEventSound",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
@@ -689,7 +689,7 @@
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -728,7 +728,7 @@
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -810,7 +810,7 @@
         "GetCoords",
         "GetYPos",
         "GetXPos",
-        "SKILLS_CreateMissileAtTarget",
+        "CreateMissileAtTarget",
         "SetTargetX",
         "SetTargetY",
         "ToggleHasPortalFlagRoom"

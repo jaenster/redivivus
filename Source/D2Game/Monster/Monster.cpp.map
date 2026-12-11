@@ -289,12 +289,12 @@
       "calledFunctions": [
         "FreeAllResources",
         "FreeCombat",
-        "UNITS_FreeInventoryItems",
+        "FreeInventoryItems",
         "FreeInventory",
         "Free",
         "FreeMonsterAi",
         "FreeMonsterMode",
-        "EVENT_FreeAllTimersForUnit"
+        "FreeAllTimersForUnit"
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
@@ -361,7 +361,7 @@
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
         "RescheduleThink",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent",
         "MonStatsGetBaseId"
       ],
@@ -395,7 +395,7 @@
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
         "RemoveAiAndRegenTimers",
-        "EVENT_RemoveUnitTimersByType"
+        "RemoveUnitTimersByType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -473,7 +473,7 @@
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
         "InitLevelDifficultyScaling",
-        "SERVER_GAME_CountPlayers",
+        "CountPlayers",
         "PlayerMultiplyer",
         "PlayerMultiplyer2",
         "GetDifficultyLevels"
@@ -581,11 +581,11 @@
         "CreateAndEquipItem",
         "CreatePlayerInventory",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
-        "ITEM_CreateFromTemplate",
+        "CreateFromTemplate",
         "EditItemDataItemFlag",
         "SetBodyLoc",
         "GetBodyLocation",
-        "SERVER_EquipItemToBodyLoc",
+        "EquipItemToBodyLoc",
         "FreeServerUnit",
         "GetMaxDurabilityFromUnit",
         "SetUnitStat"
@@ -703,7 +703,7 @@
         "AttachStatListToUnit",
         "CreatePlayerInventory",
         "CheckClassId",
-        "SUNITPROXY_GetNpcInventory",
+        "GetNpcInventory",
         "CreateSkillsList",
         "SetSkill",
         "GetSkillByEnum",
@@ -711,7 +711,7 @@
         "OnInitMonsterNoOp3",
         "GetMonPropTxtRecord",
         "ApplyPropertyToUnitStatsExpansion",
-        "SKILLASS_EquipSummonItems",
+        "EquipSummonItems",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -766,7 +766,7 @@
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
         "FillDataMonster",
-        "EVENT_ClearTimerList",
+        "ClearTimerList",
         "AllocAiGeneral",
         "AllocAiParam",
         "AllocMonsterAI",

@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Unit/Item.cpp",
   "functions": [
     {
-      "name": "Pre0x9DAnd0x9CPacket",
+      "name": "sPre0x9DAnd0x9CPacket",
       "address": "005973f0",
       "lines": [
         {
@@ -14,33 +14,33 @@
       ],
       "namespace": "D2Game::UNIT::Item",
       "calledFunctions": [
-        "Pre0x9DAnd0x9CPacket",
-        "CLIENTS_GetControlUnit",
-        "CLIENT_GetGame",
+        "sPre0x9DAnd0x9CPacket",
+        "ClientGetControlUnit",
+        "GetGame",
         "GetInteractedNpc",
-        "SUNITNPC_OpenTradeScreen",
-        "Send0x9CItemHandleInShop",
+        "OpenTradeScreen",
+        "SendItemHandleInShop",
         "CheckItemDataD2ItemCmd",
-        "Send0x9CItemPickedFromGround",
-        "Send0x9DItemCopyToCursor",
-        "Send0x9CItemPutInContainer",
-        "Send0x9DRemoveItemFromContainer",
-        "Send0x9DItemEquip",
-        "Send0x9DIndirectSwapBodyItem",
-        "Send0x9DItemUnequip",
-        "Send0x9DItemSwapBodyItem",
-        "Send0x9CItemAddQuantity",
-        "Send0x9CItemSwapInContainer",
-        "Send0x9CItemPutInBelt",
-        "Send0x9CItemRemoveFromBelt",
-        "Send0x9CItemSwapInBelt",
-        "Send0x9CItemToCursor",
-        "Send0x9DItemWeaponSwitch",
-        "Send0x9DItemMoveToBodyLoc",
+        "SendItemPickedFromGround",
+        "SendItemCopyToCursor",
+        "SendItemPutInContainer",
+        "SendRemoveItemFromContainer",
+        "SendItemEquip",
+        "SendIndirectSwapBodyItem",
+        "SendItemUnequip",
+        "SendItemSwapBodyItem",
+        "SendItemAddQuantity",
+        "SendItemSwapInContainer",
+        "SendItemPutInBelt",
+        "SendItemRemoveFromBelt",
+        "SendItemSwapInBelt",
+        "SendItemToCursor",
+        "SendItemWeaponSwitch",
+        "SendItemMoveToBodyLoc",
         "CheckItemFlag",
         "SendUpdateItemPacket",
-        "NET_D2GS_SERVER_Send_0x7D_SETITEMBROKEN",
-        "Send0x9DItemAutoUnequip"
+        "SendSetItemBroken",
+        "SendItemAutoUnequip"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -83,11 +83,11 @@
         "GetUpdates",
         "GetUpdatesUUid",
         "FindUnitFromTable",
-        "Pre0x9DAnd0x9CPacket",
+        "sPre0x9DAnd0x9CPacket",
         "GetNextUpdate",
         "GetMercType",
-        "ITEMS_RecalcAndRefreshInventory",
-        "ITEMMODE_ReturnZero3"
+        "RecalcAndRefreshInventory",
+        "ReturnZero3"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "name": "ITEM_ClearFlagsAndCommands",
+      "name": "ItemClearFlagsAndCommands",
       "address": "005979b0",
       "lines": [
         {
@@ -129,7 +129,7 @@
       ],
       "namespace": "D2Game::UNIT::Item",
       "calledFunctions": [
-        "ITEM_ClearFlagsAndCommands",
+        "ItemClearFlagsAndCommands",
         "EditItemDataD2ItemCmd",
         "EditItemDataItemFlag"
       ],
@@ -151,7 +151,7 @@
       ]
     },
     {
-      "name": "ITEM_HasPendingInventoryUpdates",
+      "name": "ItemHasPendingInventoryUpdates",
       "address": "00597a20",
       "lines": [
         {
@@ -161,7 +161,7 @@
       ],
       "namespace": "D2Game::UNIT::Item",
       "calledFunctions": [
-        "ITEM_HasPendingInventoryUpdates",
+        "ItemHasPendingInventoryUpdates",
         "GetUpdates",
         "GetUpdatesUUid",
         "FindUnitFromTable",
@@ -186,7 +186,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00597aa0",
+      "name": "ItemClearBodyLocForPendingCmd",
       "address": "00597aa0",
       "lines": [
         {
@@ -196,7 +196,7 @@
       ],
       "namespace": "D2Game::UNIT::Item",
       "calledFunctions": [
-        "Unreferenced_00597aa0",
+        "ItemClearBodyLocForPendingCmd",
         "CheckItemDataD2ItemCmd",
         "SetBodyLoc",
         "CheckItemFlag"
@@ -213,7 +213,7 @@
       ]
     },
     {
-      "name": "ITEM_ProcessInventoryUpdates",
+      "name": "ItemProcessInventoryUpdates",
       "address": "00597b00",
       "lines": [
         {
@@ -223,7 +223,7 @@
       ],
       "namespace": "D2Game::UNIT::Item",
       "calledFunctions": [
-        "ITEM_ProcessInventoryUpdates",
+        "ItemProcessInventoryUpdates",
         "RefreshInventory",
         "GetUpdates",
         "GetUpdatesUUid",
@@ -231,13 +231,13 @@
         "CheckItemDataD2ItemCmd",
         "SetBodyLoc",
         "CheckItemFlag",
-        "ITEM_ClearFlagsAndCommands",
+        "ItemClearFlagsAndCommands",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetNextUpdate",
         "FreeUpdatesFromInventory",
-        "ITEM_DeleteItemAndFreeUnit"
+        "DeleteItemAndFreeUnit"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -260,7 +260,7 @@
       ]
     },
     {
-      "name": "MONSTER_SendNpcEnchantsToClient",
+      "name": "sMonsterSendNpcEnchantsToClient",
       "address": "00597c70",
       "lines": [
         {
@@ -270,12 +270,12 @@
       ],
       "namespace": "D2Game::UNIT::Item",
       "calledFunctions": [
-        "MONSTER_SendNpcEnchantsToClient",
+        "sMonsterSendNpcEnchantsToClient",
         "GetMonsterFlags",
         "GetMonUModList",
         "GetNameSeed",
         "CheckMonsterType",
-        "NET_D2GS_SERVER_Send_0x57_CHANGEMONSTERUNIT"
+        "SendChangeMonsterUnit"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -296,7 +296,7 @@
       ]
     },
     {
-      "name": "MONSTER_SendNpcHealthUpdate",
+      "name": "sMonsterSendNpcHealthUpdate",
       "address": "00597cf0",
       "lines": [
         {
@@ -306,11 +306,11 @@
       ],
       "namespace": "D2Game::UNIT::Item",
       "calledFunctions": [
-        "MONSTER_SendNpcHealthUpdate",
+        "sMonsterSendNpcHealthUpdate",
         "GetHpPercent128",
         "SetUnitStat",
         "CheckMonsterType",
-        "NET_D2GS_SERVER_Send_0x0C_UNITCHANGE"
+        "SendUnitChange"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -344,24 +344,24 @@
         "PacketUpdateForClient",
         "GetYPos",
         "GetXPos",
-        "NET_D2GS_SERVER_Send_0x15_WarpXY",
-        "UNITS_UpdateRoomClientVisibility",
+        "SendWarpXY",
+        "UpdateRoomClientVisibility",
         "SendUpdateToClient",
-        "SERVER_UnitQueuePacketSend",
-        "PLAYER_SendHoverTextToClient",
-        "CLIENTS_GetControlUnit",
+        "UnitQueuePacketSend",
+        "PlayerSendHoverTextToClient",
+        "ClientGetControlUnit",
         "NpcStateIs2",
-        "SUNITPROXY_SendProxyItemsToClient",
+        "SendProxyItemsToClient",
         "GetMercType",
         "GetOwnerUnit",
         "SendUpdatedItemsToClient",
-        "UNITMSG_SendSoundPacketToClient",
-        "MONSTER_SendNpcHealthUpdate",
+        "SendSoundPacketToClient",
+        "sMonsterSendNpcHealthUpdate",
         "StatesHasAnyGfxFlag",
-        "PLAYER_SendStateUpdate",
+        "PlayerSendStateUpdate",
         "IsOverlayPending",
-        "PLAYER_SendOverlayToClient",
-        "MONSTER_SendNpcEnchantsToClient"
+        "PlayerSendOverlayToClient",
+        "sMonsterSendNpcEnchantsToClient"
       ],
       "usedTypes": [
         "D2ClientStrc",

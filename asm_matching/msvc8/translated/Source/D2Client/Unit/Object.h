@@ -41,7 +41,7 @@ struct D2ObjectControlSub0x1110Strc {
 #ifndef D2_DEFINED_D2ObjectPopulateEntryStrc
 #define D2_DEFINED_D2ObjectPopulateEntryStrc
 struct D2ObjectPopulateEntryStrc {
-    /* 0x00 */ int32_t nEnabled; // Non-zero = this populate type is available; OBJECT_RollAndDispatchPopulateFn tests it before calling pfnPopulate
+    /* 0x00 */ int32_t nEnabled; // Non-zero = this populate type is available; sRollAndDispatchPopulateFunc tests it before calling pfnPopulate
     /* 0x04 */ int32_t (__fastcall *pfnPopulate)(::SGAMEDATA *, struct D2RoomStrc *, struct D2DrlgRoomCoordsStrc *); // Room-populate handler, called with &sRoomCoords
 };
 
@@ -99,7 +99,7 @@ bool __fastcall OBJECT_ClientFn_PeriodicOperate(struct D2UnitStrc * pUnit);
 // ClientFn 0x3 handler, slot 3 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). OBJECT_ClientFn_PeriodicOperate followed by UpdateUnitSfxOnModeChange.
 // Provenance: 1.14d asm 004bd7c0.
 bool __fastcall OBJECT_ClientFn_PeriodicOperateWithSound(struct D2UnitStrc * pUnit);
-// ClientFn 0x4 handler, slot 4 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Every 7..12 s (SEED_RollRange) plays mode S1 from Start[5]; back to NU once the frame reaches FrameCnt[3]-0x100; then UpdateUnitSfxOnModeChange. Returns FALSE.
+// ClientFn 0x4 handler, slot 4 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Every 7..12 s (RollRange) plays mode S1 from Start[5]; back to NU once the frame reaches FrameCnt[3]-0x100; then UpdateUnitSfxOnModeChange. Returns FALSE.
 // Provenance: 1.14d asm 004bd860.
 bool __fastcall OBJECT_ClientFn_TimedSpecial1_7to12s(struct D2UnitStrc * pUnit);
 // ClientFn 0x5 handler, slot 5 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Every 23..33 s plays S1 or S2 (seed parity); back to NU at the end of that mode's frames; then UpdateUnitSfxOnModeChange. Returns FALSE.
@@ -108,13 +108,13 @@ bool __fastcall OBJECT_ClientFn_TimedSpecial1Or2_23to33s(struct D2UnitStrc * pUn
 // ClientFn 0x6 handler, slot 6 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Every 20..30 s plays mode S1; back to NU when the frame equals the end of the current mode (>= S1); then UpdateUnitSfxOnModeChange. Returns FALSE.
 // Provenance: 1.14d asm 004bd9c0.
 bool __fastcall OBJECT_ClientFn_TimedSpecial1_20to30s(struct D2UnitStrc * pUnit);
-// ClientFn 0x7 handler, slot 7 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). From NU: enters OP for 10 s; from OP/ON: back to NU after 4.5..7.5 s (SEED_RollRange).
+// ClientFn 0x7 handler, slot 7 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). From NU: enters OP for 10 s; from OP/ON: back to NU after 4.5..7.5 s (RollRange).
 // Provenance: 1.14d asm 004bda60.
 bool __fastcall OBJECT_ClientFn_OperateCycle_10s(struct D2UnitStrc * pUnit);
 // ClientFn 0xb handler, slot 11 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Does nothing; returns TRUE.
 // Provenance: 1.14d asm 004bdaf0.
 bool __fastcall OBJECT_ClientFn_Nop_0B(struct D2UnitStrc * pUnit);
-// ClientFn 0xa handler, slot 10 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). From NU: enters OP for 3 s; from OP/ON: back to NU after 2.5..7.5 s (SEED_RollRange).
+// ClientFn 0xa handler, slot 10 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). From NU: enters OP for 3 s; from OP/ON: back to NU after 2.5..7.5 s (RollRange).
 // Provenance: 1.14d asm 004bdb00.
 bool __fastcall OBJECT_ClientFn_OperateCycle_3s(struct D2UnitStrc * pUnit);
 // ClientFn 0x1 handler, slot 1 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Does nothing; returns TRUE.

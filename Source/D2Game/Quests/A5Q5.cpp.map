@@ -201,7 +201,7 @@
       "calledFunctions": [
         "sKillAndRemoveAncient",
         "sResetAncientsArena",
-        "SUNITINACTIVE_RemoveInactiveUnitByTypeAndId",
+        "RemoveInactiveUnitByTypeAndId",
         "FindUnitFromTable",
         "ChangeAnimMode"
       ],
@@ -407,7 +407,7 @@
         "ExperienceGetLineLevel",
         "GetUnitStat",
         "SetUnitStat",
-        "PLAYERSTATS_LevelUp"
+        "PlayerStatsLevelUp"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -567,7 +567,7 @@
         "SetQuestState",
         "RewardExperienceFromAncients",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -1278,7 +1278,7 @@
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
         "ObjOpAncientsTriggerSound1",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg"
@@ -1303,7 +1303,7 @@
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
         "ObjOpAncientsTriggerSound2",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg"
@@ -1328,7 +1328,7 @@
       "namespace": "D2Game::Quests::QUESTS::A5Q5",
       "calledFunctions": [
         "ObjOpAncientsTriggerSound3",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg"
@@ -1411,7 +1411,7 @@
         "FindUnitFromTable",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "PLAYER_DestroyPortalPair"
+        "DestroyPortalPair"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1508,7 +1508,7 @@
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
-        "SetupUpdateEvent_AttachEventSound",
+        "InitUpdateEventAttachEventSound",
         "ObjectsGetLine",
         "ChangeAnimMode",
         "UnitGetRoom",
@@ -1682,7 +1682,7 @@
       "calledFunctions": [
         "ObjOpWorldstoneStairPortal",
         "GetQuestDataByQuestNoInternal",
-        "SetupUpdateEvent_AttachEventSound",
+        "InitUpdateEventAttachEventSound",
         "ChangeAnimMode",
         "TakeStairs"
       ],

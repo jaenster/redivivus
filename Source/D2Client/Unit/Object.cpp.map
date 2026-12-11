@@ -832,7 +832,7 @@
       "calledFunctions": [
         "OBJECT_ClientFn_TimedSpecial1_7to12s",
         "GetTickCount",
-        "SEED_RollRange",
+        "RollRange",
         "ChangeAnimMode",
         "GFX_LoadUnitModeCof",
         "UpdateUnitSfxOnModeChange"
@@ -862,7 +862,7 @@
       "calledFunctions": [
         "OBJECT_ClientFn_TimedSpecial1Or2_23to33s",
         "GetTickCount",
-        "SEED_RollRange",
+        "RollRange",
         "ChangeAnimMode",
         "GFX_LoadUnitModeCof",
         "UpdateUnitSfxOnModeChange"
@@ -892,7 +892,7 @@
       "calledFunctions": [
         "OBJECT_ClientFn_TimedSpecial1_20to30s",
         "GetTickCount",
-        "SEED_RollRange",
+        "RollRange",
         "ChangeAnimMode",
         "GFX_LoadUnitModeCof",
         "UpdateUnitSfxOnModeChange"
@@ -924,7 +924,7 @@
         "GetTickCount",
         "ChangeAnimMode",
         "GFX_LoadUnitModeCof",
-        "SEED_RollRange"
+        "RollRange"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -977,7 +977,7 @@
         "GetTickCount",
         "ChangeAnimMode",
         "GFX_LoadUnitModeCof",
-        "SEED_RollRange"
+        "RollRange"
       ],
       "usedTypes": [
         "D2UnitStrc",

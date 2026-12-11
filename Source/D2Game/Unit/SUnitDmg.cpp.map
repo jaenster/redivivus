@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Unit/SUnitDmg.cpp",
   "functions": [
     {
-      "name": "DAMAGE_CheckMonsterTypeVsMonsterType",
+      "name": "DamageCheckMonsterTypeVsMonsterType",
       "address": "0057a830",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_CheckMonsterTypeVsMonsterType"
+        "DamageCheckMonsterTypeVsMonsterType"
       ],
       "usedTypes": [
         "int32_t",
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "name": "DAMAGE_RollPhysicalDamageRange",
+      "name": "sDamageRollPhysicalDamageRange",
       "address": "0057a880",
       "lines": [
         {
@@ -43,7 +43,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_RollPhysicalDamageRange",
+        "sDamageRollPhysicalDamageRange",
         "D2ApplyPercent",
         "RandomRandomNumberSelector"
       ],
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "name": "DAMAGE_RollElementalDamageWithBonus",
+      "name": "sDamageRollElementalDamageWithBonus",
       "address": "0057a8e0",
       "lines": [
         {
@@ -91,9 +91,9 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_RollElementalDamageWithBonus",
+        "sDamageRollElementalDamageWithBonus",
         "StatsGetCurrentStat",
-        "DAMAGE_RollPhysicalDamageRange"
+        "sDamageRollPhysicalDamageRange"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ApplyHealingToUnit",
+      "name": "sDamageApplyHealingToUnit",
       "address": "0057a980",
       "lines": [
         {
@@ -168,7 +168,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ApplyHealingToUnit",
+        "sDamageApplyHealingToUnit",
         "CheckForModeZeroDeath",
         "StatsGetState",
         "GetMaxLifeFromUnit",
@@ -192,7 +192,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ApplyManaToUnit",
+      "name": "sDamageApplyManaToUnit",
       "address": "0057aa00",
       "lines": [
         {
@@ -202,7 +202,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ApplyManaToUnit",
+        "sDamageApplyManaToUnit",
         "GetMaxManaFromUnit",
         "StatsGetCurrentStat",
         "SetUnitStat"
@@ -224,7 +224,7 @@
       ]
     },
     {
-      "name": "DAMAGE_DrainManaFromUnit",
+      "name": "sDamageDrainManaFromUnit",
       "address": "0057aa60",
       "lines": [
         {
@@ -234,7 +234,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_DrainManaFromUnit",
+        "sDamageDrainManaFromUnit",
         "StatsGetCurrentStat",
         "SetUnitStat"
       ],
@@ -255,7 +255,7 @@
       ]
     },
     {
-      "name": "DAMAGE_DrainStaminaFromUnit",
+      "name": "sDamageDrainStaminaFromUnit",
       "address": "0057aaa0",
       "lines": [
         {
@@ -265,7 +265,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_DrainStaminaFromUnit",
+        "sDamageDrainStaminaFromUnit",
         "StatsGetCurrentStat",
         "SetUnitStat"
       ],
@@ -286,7 +286,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ApplyStun",
+      "name": "sDamageApplyStun",
       "address": "0057aae0",
       "lines": [
         {
@@ -296,7 +296,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ApplyStun",
+        "sDamageApplyStun",
         "CheckMonsterType",
         "UnitIsMarkedBoss",
         "MonStatsGetLine",
@@ -337,7 +337,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ApplyPoison",
+      "name": "sDamageApplyPoison",
       "address": "0057ac50",
       "lines": [
         {
@@ -347,10 +347,10 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ApplyPoison",
+        "sDamageApplyPoison",
         "GetStatsByState",
         "GetGamePointer",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent",
         "SetState",
         "AllocStatList",
@@ -389,7 +389,7 @@
       ]
     },
     {
-      "name": "DAMAGE_OnColdExpire",
+      "name": "DamageOnColdExpire",
       "address": "0057ad80",
       "lines": [
         {
@@ -399,7 +399,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_OnColdExpire",
+        "DamageOnColdExpire",
         "CheckForModeZeroDeath",
         "StatesDoesStateStayOnDeath",
         "SetState",
@@ -428,7 +428,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ApplyBurning",
+      "name": "sDamageApplyBurning",
       "address": "0057add0",
       "lines": [
         {
@@ -438,10 +438,10 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ApplyBurning",
+        "sDamageApplyBurning",
         "GetStatsByState",
         "GetGamePointer",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent",
         "SetState",
         "AllocStatList",
@@ -480,7 +480,7 @@
       ]
     },
     {
-      "name": "DAMAGE_GetMonsterColdEffect",
+      "name": "DamageGetMonsterColdEffect",
       "address": "0057af30",
       "lines": [
         {
@@ -490,7 +490,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_GetMonsterColdEffect"
+        "DamageGetMonsterColdEffect"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -510,7 +510,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ApplyCold",
+      "name": "sDamageApplyCold",
       "address": "0057af80",
       "lines": [
         {
@@ -520,7 +520,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ApplyCold",
+        "sDamageApplyCold",
         "GetStatsByState",
         "GetGamePointer",
         "GetDifficultyLevels",
@@ -561,7 +561,7 @@
       ]
     },
     {
-      "name": "SUNITDMG_StatExpireCallback_ResumeAI",
+      "name": "StatExpireCallbackResumeAI",
       "address": "0057b170",
       "lines": [
         {
@@ -571,13 +571,13 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "SUNITDMG_StatExpireCallback_ResumeAI",
+        "StatExpireCallbackResumeAI",
         "CheckForModeZeroDeath",
         "StatesDoesStateStayOnDeath",
         "SetState",
         "GetGamePointer",
         "FreeCombatAndChangeAnimMode",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent"
       ],
       "usedTypes": [
@@ -606,7 +606,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ApplyFreeze",
+      "name": "sDamageApplyFreeze",
       "address": "0057b230",
       "lines": [
         {
@@ -616,9 +616,9 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "SUNITDMG_StatExpireCallback_ResumeAI",
-        "DAMAGE_ApplyFreeze",
-        "DAMAGE_ApplyCold",
+        "StatExpireCallbackResumeAI",
+        "sDamageApplyFreeze",
+        "sDamageApplyCold",
         "StatsGetState",
         "MonStatsGetLine",
         "UnitIsMarkedBoss",
@@ -626,7 +626,7 @@
         "GetMercType",
         "GetStatsByState",
         "GetGamePointer",
-        "DAMAGE_GetMonsterColdEffect",
+        "DamageGetMonsterColdEffect",
         "GetDifficultyLevels",
         "SetState",
         "AllocStatList",
@@ -638,7 +638,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "EVENT_RemoveUnitTimersByType"
+        "RemoveUnitTimersByType"
       ],
       "usedTypes": [
         "D2DifficultyLevelsTxt",
@@ -667,7 +667,7 @@
       ]
     },
     {
-      "name": "DAMAGE_CalculatePhysicalDamage",
+      "name": "DamageCalcPhysicalDamage",
       "address": "0057b420",
       "lines": [
         {
@@ -678,8 +678,8 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "D2ApplyPercent",
-        "DAMAGE_CalculatePhysicalDamage",
-        "PLAYER_GetActiveWeaponForSkill",
+        "DamageCalcPhysicalDamage",
+        "GetActiveWeaponForSkill",
         "StatsGetCurrentStat",
         "GetWeaponHandedness",
         "UnitGetStatValueUnchecked",
@@ -732,7 +732,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ApplyDemonBonus",
+      "name": "sDamageApplyDemonBonus",
       "address": "0057b630",
       "lines": [
         {
@@ -742,7 +742,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ApplyDemonBonus",
+        "sDamageApplyDemonBonus",
         "IsDemon",
         "UnitGetStatValueUnchecked"
       ],
@@ -769,7 +769,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ApplyUndeadBonusDamage",
+      "name": "sDamageApplyUndeadBonusDamage",
       "address": "0057b660",
       "lines": [
         {
@@ -779,9 +779,9 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ApplyUndeadBonusDamage",
+        "sDamageApplyUndeadBonusDamage",
         "IsMonsterUndead",
-        "PLAYER_GetActiveWeaponForSkill",
+        "GetActiveWeaponForSkill",
         "ITEMSIsA",
         "UnitGetStatValueUnchecked"
       ],
@@ -808,7 +808,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ApplyMonsterTypeBonusDamage",
+      "name": "sDamageApplyMonsterTypeBonusDamage",
       "address": "0057b6a0",
       "lines": [
         {
@@ -818,7 +818,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ApplyMonsterTypeBonusDamage",
+        "sDamageApplyMonsterTypeBonusDamage",
         "GetItemStatBonusValues"
       ],
       "usedTypes": [
@@ -870,7 +870,7 @@
       ]
     },
     {
-      "name": "DAMAGE_CalculateOffensiveDamage",
+      "name": "DamageCalcOffensiveDamage",
       "address": "0057b7d0",
       "lines": [
         {
@@ -880,28 +880,28 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_CalculateOffensiveDamage",
-        "EQUIPMENT_RecalcDualWieldWeaponStats",
+        "DamageCalcOffensiveDamage",
+        "EquipmentRecalcDualWieldWeaponStats",
         "StatsGetAlignment",
         "UnitGetStatValueUnchecked",
         "StatsGetCurrentStat",
         "SetUnitStat",
         "IsDemon",
-        "DAMAGE_ApplyUndeadBonusDamage",
-        "DAMAGE_ApplyMonsterTypeBonusDamage",
-        "DAMAGE_CalculatePhysicalDamage",
-        "PLAYER_GetActiveWeaponForSkill",
+        "sDamageApplyUndeadBonusDamage",
+        "sDamageApplyMonsterTypeBonusDamage",
+        "DamageCalcPhysicalDamage",
+        "GetActiveWeaponForSkill",
         "GetItemBonusDamage",
         "RollBetweenMinAndMax",
-        "DAMAGE_RollElementalDamageWithBonus",
+        "sDamageRollElementalDamageWithBonus",
         "GetMercType",
-        "DAMAGE_RollPhysicalDamageRange",
+        "sDamageRollPhysicalDamageRange",
         "RandomRandomNumberSelector",
-        "UNITEVENT_DispatchEventsByType",
+        "DispatchEventsByType",
         "D2ApplyPercent",
         "UnitGetModuloFromSeed",
         "ApplyDamageCritical",
-        "WEAPON_ApplyEquippedWeaponStats"
+        "WeaponApplyEquippedWeaponStats"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -942,7 +942,7 @@
       ]
     },
     {
-      "name": "DAMAGE_CalculateResistance",
+      "name": "sDamageCalcResistance",
       "address": "0057be00",
       "lines": [
         {
@@ -952,7 +952,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_CalculateResistance",
+        "sDamageCalcResistance",
         "StatsGetCurrentStat",
         "StatsGetState",
         "IsMonsterUndead"
@@ -975,7 +975,7 @@
       ]
     },
     {
-      "name": "DAMAGE_AbsorbDamageByPercent",
+      "name": "sDamageAbsorbDamageByPercent",
       "address": "0057bf10",
       "lines": [
         {
@@ -985,7 +985,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_AbsorbDamageByPercent",
+        "sDamageAbsorbDamageByPercent",
         "StatsGetCurrentStat",
         "D2ApplyPercent"
       ],
@@ -1011,7 +1011,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ApplyElementalDamageWithResist",
+      "name": "sDamageApplyElementalDamageWithResist",
       "address": "0057bf80",
       "lines": [
         {
@@ -1021,12 +1021,12 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ApplyElementalDamageWithResist",
-        "DAMAGE_CalculateResistance",
+        "sDamageApplyElementalDamageWithResist",
+        "sDamageCalcResistance",
         "D2ApplyPercent",
-        "nullsub_7Arg",
-        "DAMAGE_AbsorbDamageByPercent",
-        "nullsub_B"
+        "DebugTraceElementalResist",
+        "sDamageAbsorbDamageByPercent",
+        "DebugTraceElementalAbsorb"
       ],
       "usedTypes": [
         "D2DamageContext",
@@ -1050,7 +1050,7 @@
       ]
     },
     {
-      "name": "DAMAGE_CalculateExperienceMultiplier",
+      "name": "sDamageCalcExperienceMultiplier",
       "address": "0057c060",
       "lines": [
         {
@@ -1060,7 +1060,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_CalculateExperienceMultiplier",
+        "sDamageCalcExperienceMultiplier",
         "GetMercType",
         "CheckFlags",
         "UnitIsMarkedBoss",
@@ -1081,7 +1081,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ProcessFreezeAndPoisonImmunity",
+      "name": "sDamageProcessFreezeAndPoisonImmunity",
       "address": "0057c140",
       "lines": [
         {
@@ -1091,7 +1091,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ProcessFreezeAndPoisonImmunity",
+        "sDamageProcessFreezeAndPoisonImmunity",
         "UnitGetStatValueUnchecked",
         "StatsGetState"
       ],
@@ -1108,7 +1108,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ApplyDefensiveReduction",
+      "name": "DamageApplyDefensiveReduction",
       "address": "0057c1e0",
       "lines": [
         {
@@ -1118,17 +1118,17 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ApplyDefensiveReduction",
+        "DamageApplyDefensiveReduction",
         "GetDifficultyLevels",
         "GetMercType",
         "StatsGetCurrentStat",
         "D2ApplyPercent",
-        "DAMAGE_CalculateExperienceMultiplier",
-        "UNITEVENT_DispatchEventsByType",
-        "DAMAGE_ProcessFreezeAndPoisonImmunity",
+        "sDamageCalcExperienceMultiplier",
+        "DispatchEventsByType",
+        "sDamageProcessFreezeAndPoisonImmunity",
         "IsMonsterUndead",
         "IsDemon",
-        "DAMAGE_ApplyElementalDamageWithResist"
+        "sDamageApplyElementalDamageWithResist"
       ],
       "usedTypes": [
         "D2DamageContext",
@@ -1159,7 +1159,7 @@
       ]
     },
     {
-      "name": "DAMAGE_GetMonsterDrainEffectiveness",
+      "name": "DamageGetMonsterDrainEffectiveness",
       "address": "0057c3e0",
       "lines": [
         {
@@ -1169,7 +1169,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_GetMonsterDrainEffectiveness"
+        "DamageGetMonsterDrainEffectiveness"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -1190,7 +1190,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ApplyLifeAndManaLeech",
+      "name": "sDamageApplyLifeAndManaLeech",
       "address": "0057c420",
       "lines": [
         {
@@ -1200,7 +1200,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ApplyLifeAndManaLeech",
+        "sDamageApplyLifeAndManaLeech",
         "GetStateTransformGfx",
         "StatsGetCurrentStat",
         "D2ApplyPercent",
@@ -1209,8 +1209,8 @@
         "GetGamePointer",
         "GetDifficultyLevels",
         "GetMercType",
-        "DAMAGE_ApplyManaToUnit",
-        "DAMAGE_ApplyHealingToUnit",
+        "sDamageApplyManaToUnit",
+        "sDamageApplyHealingToUnit",
         "SetOverlay",
         "UnitGetModuloFromSeed"
       ],
@@ -1246,7 +1246,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ApplyDamageToUnit",
+      "name": "DamageApplyDamageToUnit",
       "address": "0057c6c0",
       "lines": [
         {
@@ -1256,31 +1256,31 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ApplyDamageToUnit",
-        "UNITS_CheckIfCanAttackTarget",
+        "DamageApplyDamageToUnit",
+        "CheckIfCanAttackTarget",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "MonStatsGetLine",
         "MonStatsGetFlagsByBitOffset",
         "CheckForModeZeroDeath",
         "StoreLastAttacker",
-        "DAMAGE_ApplyDefensiveReduction",
-        "UNITEVENT_DispatchEventsByType",
+        "DamageApplyDefensiveReduction",
+        "DispatchEventsByType",
         "StatsGetCurrentStat",
-        "DAMAGE_ApplyLifeAndManaLeech",
+        "sDamageApplyLifeAndManaLeech",
         "DispatchUModOnAttack",
-        "DAMAGE_ApplyHealingToUnit",
+        "sDamageApplyHealingToUnit",
         "SetUnitStat",
-        "DAMAGE_DrainManaFromUnit",
-        "DAMAGE_DrainStaminaFromUnit",
-        "DAMAGE_ApplyStun",
-        "DAMAGE_ApplyCold",
-        "DAMAGE_ApplyFreeze",
-        "DAMAGE_ApplyPoison",
-        "DAMAGE_ApplyBurning",
-        "EVENT_RemoveUnitTimersByType",
+        "sDamageDrainManaFromUnit",
+        "sDamageDrainStaminaFromUnit",
+        "sDamageApplyStun",
+        "sDamageApplyCold",
+        "sDamageApplyFreeze",
+        "sDamageApplyPoison",
+        "sDamageApplyBurning",
+        "RemoveUnitTimersByType",
         "SetEvent",
-        "SKILLASS_ClearAllChargeUpStates"
+        "ClearAllChargeUpStates"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1348,7 +1348,7 @@
       ]
     },
     {
-      "name": "DAMAGE_RemoveDamageListEntry",
+      "name": "DamageRemoveDamageListEntry",
       "address": "0057c9f0",
       "lines": [
         {
@@ -1358,7 +1358,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_RemoveDamageListEntry",
+        "DamageRemoveDamageListEntry",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -1383,7 +1383,7 @@
       ]
     },
     {
-      "name": "DAMAGE_AddDamageListEntry",
+      "name": "sDamageAddDamageListEntry",
       "address": "0057ca80",
       "lines": [
         {
@@ -1393,7 +1393,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_AddDamageListEntry",
+        "sDamageAddDamageListEntry",
         "AllocServerMemory"
       ],
       "usedTypes": [
@@ -1423,7 +1423,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ShouldSkipHitRecovery",
+      "name": "DamageShouldSkipHitRecovery",
       "address": "0057cb00",
       "lines": [
         {
@@ -1433,7 +1433,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ShouldSkipHitRecovery",
+        "DamageShouldSkipHitRecovery",
         "StatsGetState",
         "GetMaxLifeFromUnit",
         "RngGetRandomInRange",
@@ -1462,7 +1462,7 @@
       ]
     },
     {
-      "name": "DAMAGE_RemoveObjectAtSameCoords",
+      "name": "sDamageRemoveObjectAtSameCoords",
       "address": "0057cc30",
       "lines": [
         {
@@ -1472,7 +1472,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_RemoveObjectAtSameCoords",
+        "sDamageRemoveObjectAtSameCoords",
         "UnitGetRoom",
         "GetCoords",
         "ChangeAnimMode",
@@ -1497,7 +1497,7 @@
       ]
     },
     {
-      "name": "SERVER_KillMonster",
+      "name": "KillMonster",
       "address": "0057ccb0",
       "lines": [
         {
@@ -1507,13 +1507,13 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "SERVER_KillMonster",
+        "KillMonster",
         "MonStatsGetFlagsByBitOffset",
         "GetOwnerUnit",
-        "SERVERUNIT_RemovePetFromUnit",
+        "ServerUnitRemovePetFromUnit",
         "AwardKillExperience",
-        "SERVER_ARENA_KillHandler",
-        "nullsub",
+        "KillHandler",
+        "DebugTraceHitRoll",
         "MonmodeInitModeChange",
         "GetDirection",
         "GetYPosFromDynamicPathUnit",
@@ -1522,7 +1522,7 @@
         "ExecuteLifecycleTransition",
         "OnMonsterKilled",
         "MonStatsMonStats2GetFlagsByBitOffset",
-        "DAMAGE_RemoveObjectAtSameCoords"
+        "sDamageRemoveObjectAtSameCoords"
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
@@ -1552,7 +1552,7 @@
       ]
     },
     {
-      "name": "DAMAGE_GetElementalDamageTypeFlags",
+      "name": "sDamageGetElementalDamageTypeFlags",
       "address": "0057ce30",
       "lines": [
         {
@@ -1562,7 +1562,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_GetElementalDamageTypeFlags"
+        "sDamageGetElementalDamageTypeFlags"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1625,7 +1625,7 @@
       ]
     },
     {
-      "name": "SERVER_GetHitCalculation",
+      "name": "GetHitCalculation",
       "address": "0057cee0",
       "lines": [
         {
@@ -1635,28 +1635,28 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "SERVER_GetHitCalculation",
+        "GetHitCalculation",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "MonStatsGetLine",
-        "DAMAGE_GetElementalDamageTypeFlags",
+        "sDamageGetElementalDamageTypeFlags",
         "StatsGetState",
         "StatsGetCurrentStat",
-        "PLRMODES_MoveToLocation",
+        "PlrModesMoveToLocation",
         "SetUnitStat",
-        "PLRMODES_StartModeID",
+        "StartModeID",
         "GetStatsByState",
-        "DAMAGE_ShouldSkipHitRecovery",
+        "DamageShouldSkipHitRecovery",
         "RoomLinkUnitToUpdateList",
         "GetBaseStatValue",
         "GetSkillByEnum",
         "SkillsGetLine",
-        "SetupUpdateEvent_AttachEventSound",
+        "InitUpdateEventAttachEventSound",
         "GetFlags",
         "SetFlags",
         "GetSomeMonsterStatFlag",
         "SetSandLeaperHitResultFlag",
-        "SERVER_KillMonster",
+        "KillMonster",
         "MonmodeInitModeChange",
         "ExecuteLifecycleTransition",
         "GetHpPercent128",
@@ -1702,7 +1702,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ReduceEquipmentDurability",
+      "name": "sDamageReduceEquipmentDurability",
       "address": "0057d3d0",
       "lines": [
         {
@@ -1712,9 +1712,9 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ReduceEquipmentDurability",
-        "PLAYER_GetActiveWeaponForSkill",
-        "ITEMS_ReduceDurability",
+        "sDamageReduceEquipmentDurability",
+        "GetActiveWeaponForSkill",
+        "ReduceDurability",
         "GetItemByGridOffset",
         "ITEMSIsA",
         "RandomRandomNumberSelector"
@@ -1742,7 +1742,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ProcessCombatQueueEntry",
+      "name": "DamageProcessCombatQueueEntry",
       "address": "0057d4f0",
       "lines": [
         {
@@ -1752,18 +1752,18 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ProcessCombatQueueEntry",
+        "DamageProcessCombatQueueEntry",
         "GetType",
         "GetGUID",
         "IsInMeleeRange",
-        "DAMAGE_ApplyDamageToUnit",
+        "DamageApplyDamageToUnit",
         "SetOverlay",
         "GetHitClassForPlayerOrMonster",
-        "DAMAGE_ReduceEquipmentDurability",
-        "UNITEVENT_DispatchEventsByType",
-        "SKILLEMONST_ApplyReflectedDamage",
-        "SERVER_GetHitCalculation",
-        "DAMAGE_RemoveDamageListEntry"
+        "sDamageReduceEquipmentDurability",
+        "DispatchEventsByType",
+        "ApplyReflectedDamage",
+        "GetHitCalculation",
+        "DamageRemoveDamageListEntry"
       ],
       "usedTypes": [
         "D2CombatEntryStrc",
@@ -1795,7 +1795,7 @@
       ]
     },
     {
-      "name": "DAMAGE_FindCombatEntry",
+      "name": "DamageFindCombatEntry",
       "address": "0057d690",
       "lines": [
         {
@@ -1805,7 +1805,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_FindCombatEntry",
+        "DamageFindCombatEntry",
         "GetType",
         "GetGUID"
       ],
@@ -1840,7 +1840,7 @@
       "namespace": "D2Game::UNIT::SUnitDmg"
     },
     {
-      "name": "DAMAGE_RollMinMaxDamageRange",
+      "name": "DamageRollMinMaxDamageRange",
       "address": "0057d760",
       "lines": [
         {
@@ -1850,7 +1850,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_RollMinMaxDamageRange"
+        "DamageRollMinMaxDamageRange"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -1874,7 +1874,7 @@
       ]
     },
     {
-      "name": "DAMAGE_CheckPreventHealAndSetState",
+      "name": "sDamageCheckPreventHealAndSetState",
       "address": "0057d810",
       "lines": [
         {
@@ -1884,7 +1884,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_CheckPreventHealAndSetState",
+        "sDamageCheckPreventHealAndSetState",
         "UnitGetStatValueUnchecked",
         "SetStateWithExpiryTime"
       ],
@@ -1906,7 +1906,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ApplyIgnoreAndFractionalAC",
+      "name": "sDamageApplyIgnoreAndFractionalAC",
       "address": "0057d8a0",
       "lines": [
         {
@@ -1916,7 +1916,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ApplyIgnoreAndFractionalAC",
+        "sDamageApplyIgnoreAndFractionalAC",
         "UnitGetStatValueUnchecked",
         "CheckMonsterType",
         "UnitIsMarkedBoss",
@@ -1951,7 +1951,7 @@
       ]
     },
     {
-      "name": "DAMAGE_RollAttackHit",
+      "name": "DamageRollAttackHit",
       "address": "0057d9b0",
       "lines": [
         {
@@ -1961,21 +1961,21 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_RollAttackHit",
+        "DamageRollAttackHit",
         "StatsGetCurrentStat",
         "GetDefense",
         "GetAttackRate",
-        "DAMAGE_ApplyIgnoreAndFractionalAC",
-        "PLAYER_GetActiveWeaponForSkill",
+        "sDamageApplyIgnoreAndFractionalAC",
+        "GetActiveWeaponForSkill",
         "GetItemBonusDamage",
         "UnitGetStatValueUnchecked",
         "MonStatsGetLine",
         "GetItemStatBonusValues",
-        "DAMAGE_CheckMonsterTypeVsMonsterType",
+        "DamageCheckMonsterTypeVsMonsterType",
         "D2ApplyPercent",
         "GetGamePointer",
-        "nullsub",
-        "DAMAGE_CheckPreventHealAndSetState"
+        "DebugTraceHitRoll",
+        "sDamageCheckPreventHealAndSetState"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -2007,7 +2007,7 @@
       ]
     },
     {
-      "name": "DAMAGE_CalculateAndApplyDamage",
+      "name": "DamageCalcAndApplyDamage",
       "address": "0057dbf0",
       "lines": [
         {
@@ -2017,11 +2017,11 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_CalculateAndApplyDamage",
-        "DAMAGE_CalculateOffensiveDamage",
-        "DAMAGE_ApplyDefensiveReduction",
+        "DamageCalcAndApplyDamage",
+        "DamageCalcOffensiveDamage",
+        "DamageApplyDefensiveReduction",
         "StatsGetCurrentStat",
-        "DAMAGE_AddDamageListEntry"
+        "sDamageAddDamageListEntry"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -2056,7 +2056,7 @@
       ]
     },
     {
-      "name": "DAMAGE_GetPassiveWeaponBlock",
+      "name": "sDamageGetPassiveWeaponBlock",
       "address": "0057dca0",
       "lines": [
         {
@@ -2066,7 +2066,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_GetPassiveWeaponBlock",
+        "sDamageGetPassiveWeaponBlock",
         "GetItemByGridOffset",
         "GetItemStatBonusValues",
         "ITEMSIsA"
@@ -2088,7 +2088,7 @@
       ]
     },
     {
-      "name": "DAMAGE_CheckDefenseEvasion",
+      "name": "sDamageCheckDefenseEvasion",
       "address": "0057dd60",
       "lines": [
         {
@@ -2098,11 +2098,11 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_CheckDefenseEvasion",
+        "sDamageCheckDefenseEvasion",
         "StatsGetCurrentStat",
         "GetGamePointer",
-        "SUNITDMG_DebugTraceAvoidRoll",
-        "DAMAGE_GetPassiveWeaponBlock",
+        "SunitDmgDebugTraceAvoidRoll",
+        "sDamageGetPassiveWeaponBlock",
         "GetWeaponClassWithTransform",
         "UnitGetModuloFromSeed"
       ],
@@ -2129,7 +2129,7 @@
       ]
     },
     {
-      "name": "DAMAGE_CheckBlockAndEvasion",
+      "name": "DamageCheckBlockAndEvasion",
       "address": "0057dfb0",
       "lines": [
         {
@@ -2139,12 +2139,12 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_CheckBlockAndEvasion",
-        "DAMAGE_CheckDefenseEvasion",
+        "DamageCheckBlockAndEvasion",
+        "sDamageCheckDefenseEvasion",
         "GetBlockRate",
         "IsInMovingMode",
         "GetGamePointer",
-        "SUNITDMG_DebugTraceAvoidRoll"
+        "SunitDmgDebugTraceAvoidRoll"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2177,7 +2177,7 @@
       ]
     },
     {
-      "name": "DAMAGE_ApplyAreaOfEffectDamage",
+      "name": "DamageApplyAreaOfEffectDamage",
       "address": "0057e090",
       "lines": [
         {
@@ -2187,7 +2187,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_ApplyAreaOfEffectDamage",
+        "DamageApplyAreaOfEffectDamage",
         "UnitGetRoom",
         "DungeonFindRoomGame",
         "memset",
@@ -2195,12 +2195,12 @@
         "UnitFindCullRange",
         "GetOwnerUnit",
         "FreeUnitFindData",
-        "UNITS_CheckIfCanAttackTarget",
+        "CheckIfCanAttackTarget",
         "HasLineOfSightToUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "MISSMODE_ApplyMissileHitDamage"
+        "MissModeApplyMissileHitDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -2258,7 +2258,7 @@
       ]
     },
     {
-      "name": "DAMAGE_AddSkillBonusDamage",
+      "name": "DamageAddSkillBonusDamage",
       "address": "0057e240",
       "lines": [
         {
@@ -2268,8 +2268,8 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_AddSkillBonusDamage",
-        "SKILLS_AddRandomSkillDamage",
+        "DamageAddSkillBonusDamage",
+        "AddRandomSkillDamage",
         "SetDamageOnEvent"
       ],
       "usedTypes": [
@@ -2299,7 +2299,7 @@
       ]
     },
     {
-      "name": "SKILL_CalculateDamageForEvent",
+      "name": "SkillCalcDamageForEvent",
       "address": "0057e270",
       "lines": [
         {
@@ -2309,10 +2309,10 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "SKILL_CalculateDamageForEvent",
+        "SkillCalcDamageForEvent",
         "CalcMinDamage",
         "CalcMaxDamage",
-        "DAMAGE_CalculatePhysicalDamage",
+        "DamageCalcPhysicalDamage",
         "SetDamageOnEvent"
       ],
       "usedTypes": [
@@ -2352,7 +2352,7 @@
       ]
     },
     {
-      "name": "EXPERIENCE_ApplyLevelDiffPenaulty",
+      "name": "sExperienceApplyLevelDiffPenaulty",
       "address": "0057e2f0",
       "lines": [
         {
@@ -2363,7 +2363,7 @@
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
         "D2ApplyPercent",
-        "EXPERIENCE_ApplyLevelDiffPenaulty"
+        "sExperienceApplyLevelDiffPenaulty"
       ],
       "usedTypes": [
         "int32_t"
@@ -2385,7 +2385,7 @@
       ]
     },
     {
-      "name": "DAMAGE_SafeShiftMultiply",
+      "name": "DamageSafeShiftMultiply",
       "address": "0057e350",
       "lines": [
         {
@@ -2395,7 +2395,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_SafeShiftMultiply"
+        "DamageSafeShiftMultiply"
       ],
       "usedTypes": [
         "int32_t",
@@ -2418,7 +2418,7 @@
       ]
     },
     {
-      "name": "XP_ApplyLevelExpRatio",
+      "name": "sXpApplyLevelExpRatio",
       "address": "0057e390",
       "lines": [
         {
@@ -2428,7 +2428,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "XP_ApplyLevelExpRatio",
+        "sXpApplyLevelExpRatio",
         "ExperienceGetExpRatio"
       ],
       "usedTypes": [
@@ -2448,7 +2448,7 @@
       ]
     },
     {
-      "name": "CALC_Experience",
+      "name": "sCalcExperience",
       "address": "0057e3f0",
       "lines": [
         {
@@ -2458,7 +2458,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "CALC_Experience",
+        "sCalcExperience",
         "GetOwnerUnit",
         "GetPlayersPetData",
         "GetHirelingText",
@@ -2493,7 +2493,7 @@
       ]
     },
     {
-      "name": "SERVER_CalculateExperienceForUnit",
+      "name": "sCalcExperienceForUnit",
       "address": "0057e480",
       "lines": [
         {
@@ -2503,13 +2503,13 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "SERVER_CalculateExperienceForUnit",
+        "sCalcExperienceForUnit",
         "ExperienceGetMaxLevel",
-        "EXPERIENCE_ApplyLevelDiffPenaulty",
-        "XP_ApplyLevelExpRatio",
+        "sExperienceApplyLevelDiffPenaulty",
+        "sXpApplyLevelExpRatio",
         "StatsGetCurrentStat",
         "D2ApplyPercent",
-        "CALC_Experience"
+        "sCalcExperience"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2543,7 +2543,7 @@
       ]
     },
     {
-      "name": "SERVER_PlayerUpdateExperience",
+      "name": "sPlayerUpdateExperience",
       "address": "0057e510",
       "lines": [
         {
@@ -2553,14 +2553,14 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "SERVER_PlayerUpdateExperience",
+        "sPlayerUpdateExperience",
         "GetUnitStat",
         "ExperienceGetMaxLevel",
         "ExperienceGetLineLevel",
         "SetUnitStat",
         "GetLevelFromExperience",
-        "PLAYERSTATS_LevelUp",
-        "UNITEVENT_DispatchEventsByType"
+        "PlayerStatsLevelUp",
+        "DispatchEventsByType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2635,7 +2635,7 @@
       ]
     },
     {
-      "name": "SERVER_PartyShareExperience",
+      "name": "sPartyShareExperience",
       "address": "0057e6c0",
       "lines": [
         {
@@ -2645,11 +2645,11 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "SERVER_PartyShareExperience",
+        "sPartyShareExperience",
         "memset",
-        "PARTY_IteratePartyMembersInSameLevel",
-        "SERVER_CalculateExperienceForUnit",
-        "SERVER_PlayerUpdateExperience"
+        "IteratePartyMembersInSameLevel",
+        "sCalcExperienceForUnit",
+        "sPlayerUpdateExperience"
       ],
       "usedTypes": [
         "D2PartyExperienceStrc",
@@ -2688,7 +2688,7 @@
       ]
     },
     {
-      "name": "SERVER_GetOwnerFromMonsterUnit",
+      "name": "sGetOwnerFromMonsterUnit",
       "address": "0057e7b0",
       "lines": [
         {
@@ -2698,7 +2698,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "SERVER_GetOwnerFromMonsterUnit",
+        "sGetOwnerFromMonsterUnit",
         "GetOwnerUnit",
         "StatesHasExpFlagState",
         "GetStatsByFlags",
@@ -2730,7 +2730,7 @@
       ]
     },
     {
-      "name": "SERVER_SEND_MercExperience",
+      "name": "sSendMercExperience",
       "address": "0057e860",
       "lines": [
         {
@@ -2740,20 +2740,20 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "SERVER_SEND_MercExperience",
+        "sSendMercExperience",
         "GetPlayersPetData",
         "GetHirelingText",
         "StatsGetCurrentStat",
         "GetUnitStat",
         "ExperienceGetMaxLevel",
         "SetUnitStat",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0xA1_0xA2_0xA0_MercExperience",
+        "UnitGetClient",
+        "SendMercExperience",
         "GetBaseExperience",
         "MercApplyLevelStats",
         "SendMercPackets",
-        "SetupUpdateEvent_AttachEventSound",
-        "UNITEVENT_DispatchEventsByType"
+        "InitUpdateEventAttachEventSound",
+        "DispatchEventsByType"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2790,7 +2790,7 @@
       ]
     },
     {
-      "name": "SERVER_KillExperience",
+      "name": "KillExperience",
       "address": "0057e990",
       "lines": [
         {
@@ -2800,15 +2800,15 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "SERVER_KillExperience",
+        "KillExperience",
         "GetUnitStat",
-        "SERVER_GetOwnerFromMonsterUnit",
-        "SERVER_GetUnitPetByTypeId",
-        "SERVER_CalculateExperienceForUnit",
-        "SERVER_SEND_MercExperience",
+        "sGetOwnerFromMonsterUnit",
+        "GetUnitPetByTypeId",
+        "sCalcExperienceForUnit",
+        "sSendMercExperience",
         "GetPartyId",
-        "SERVER_PartyShareExperience",
-        "SERVER_PlayerUpdateExperience"
+        "sPartyShareExperience",
+        "sPlayerUpdateExperience"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2833,7 +2833,7 @@
       ]
     },
     {
-      "name": "DAMAGE_AwardKillExperience",
+      "name": "DamageAwardKillExperience",
       "address": "0057eab0",
       "lines": [
         {
@@ -2843,11 +2843,11 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_AwardKillExperience",
+        "DamageAwardKillExperience",
         "GetUnitStat",
-        "SERVER_PlayerUpdateExperience",
+        "sPlayerUpdateExperience",
         "GetOwnerUnit",
-        "SERVER_SEND_MercExperience"
+        "sSendMercExperience"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2871,7 +2871,7 @@
       ]
     },
     {
-      "name": "DAMAGE_SetUnitToLevel",
+      "name": "DamageSetUnitToLevel",
       "address": "0057eb10",
       "lines": [
         {
@@ -2881,16 +2881,16 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_SetUnitToLevel",
+        "DamageSetUnitToLevel",
         "GetUnitStat",
         "ExperienceGetLineLevel",
-        "SERVER_PlayerUpdateExperience",
+        "sPlayerUpdateExperience",
         "GetOwnerUnit",
         "ExperienceGetMaxLevel",
         "GetPlayersPetData",
         "GetHirelingText",
         "GetBaseExperience",
-        "SERVER_SEND_MercExperience"
+        "sSendMercExperience"
       ],
       "usedTypes": [
         "D2HirelingTxt",
@@ -2917,7 +2917,7 @@
       ]
     },
     {
-      "name": "DAMAGE_CalculateHitCheck",
+      "name": "DamageCalcHitCheck",
       "address": "0057ec10",
       "lines": [
         {
@@ -2927,13 +2927,13 @@
       ],
       "namespace": "D2Game::UNIT::SUnitDmg",
       "calledFunctions": [
-        "DAMAGE_CalculateHitCheck",
-        "UNITS_CheckIfCanAttackTarget",
+        "DamageCalcHitCheck",
+        "CheckIfCanAttackTarget",
         "IsMonsterUnit",
         "GetMeleeRange",
         "IsInMeleeRange",
-        "DAMAGE_RollAttackHit",
-        "DAMAGE_CheckBlockAndEvasion",
+        "DamageRollAttackHit",
+        "DamageCheckBlockAndEvasion",
         "StatsGetState"
       ],
       "usedTypes": [

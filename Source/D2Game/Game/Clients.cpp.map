@@ -62,7 +62,7 @@
       ]
     },
     {
-      "name": "LeaveCriticalSection_ClientById",
+      "name": "LeaveCriticalSectionClientById",
       "address": "005377a0",
       "lines": [
         {
@@ -72,12 +72,12 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "LeaveCriticalSection_ClientById"
+        "LeaveCriticalSectionClientById"
       ],
       "dh": "33fdddc5"
     },
     {
-      "name": "SERVER_GetClientFromGmeByClientId",
+      "name": "GetClientFromGmeByClientId",
       "address": "00537810",
       "lines": [
         {
@@ -87,7 +87,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "SERVER_GetClientFromGmeByClientId",
+        "GetClientFromGmeByClientId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "name": "CLIENTS_GetControlUnit",
+      "name": "ClientGetControlUnit",
       "address": "00537860",
       "lines": [
         {
@@ -120,7 +120,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENTS_GetControlUnit",
+        "ClientGetControlUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -144,7 +144,7 @@
       ]
     },
     {
-      "name": "SERVER_LinkServerPlayerUnitToClient",
+      "name": "LinkServerPlayerUnitToClient",
       "address": "005378e0",
       "lines": [
         {
@@ -154,7 +154,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "SERVER_LinkServerPlayerUnitToClient",
+        "LinkServerPlayerUnitToClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -177,7 +177,7 @@
       ]
     },
     {
-      "name": "CLIENT_SendHandshakePacket0x0B",
+      "name": "sSendHandshakePacket0x0B",
       "address": "00537930",
       "lines": [
         {
@@ -187,8 +187,8 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_SendHandshakePacket0x0B",
-        "NET_D2GS_SERVER_Send_CMD_BYTE_INT"
+        "sSendHandshakePacket0x0B",
+        "SendCmdByteInt"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -347,7 +347,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00537ab0",
+      "name": "SwapRooms",
       "address": "00537ab0",
       "lines": [
         {
@@ -357,7 +357,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "Unreferenced_00537ab0",
+        "SwapRooms",
         "DrlgRoomSwapRoomDataForRoomEx",
         "DrlgRoomSwapActiveRoomExBetweenLevels"
       ],
@@ -403,7 +403,7 @@
       ]
     },
     {
-      "name": "CLIENT_UpdatePortalFlags",
+      "name": "UpdatePortalFlags",
       "address": "00537b00",
       "lines": [
         {
@@ -413,7 +413,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_UpdatePortalFlags",
+        "UpdatePortalFlags",
         "DrlgRoomGetLevelIdFromRoom",
         "GetPlayerPortalFlags",
         "GetPortalFlagFromLevelId",
@@ -432,7 +432,7 @@
       ]
     },
     {
-      "name": "GAME_OnClientRoomChange",
+      "name": "sOnClientRoomChange",
       "address": "00537b50",
       "lines": [
         {
@@ -442,11 +442,11 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "GAME_OnClientRoomChange",
+        "sOnClientRoomChange",
         "DrlgRoomSwapRoomDataForRoomEx",
         "DrlgRoomSwapActiveRoomExBetweenLevels",
         "DrlgRoomGetAdjacentRoomsList",
-        "CLIENT_RevealRoomAndSendUnits",
+        "RevealRoomAndSendUnits",
         "RoomClearForClientAndHideMap",
         "FindUnitFromTable",
         "PacketUpdateForClient",
@@ -476,7 +476,7 @@
       ]
     },
     {
-      "name": "CLIENT_AddUnitToProximitySortedList",
+      "name": "sAddUnitToProximitySortedList",
       "address": "00537d10",
       "lines": [
         {
@@ -486,7 +486,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_AddUnitToProximitySortedList",
+        "sAddUnitToProximitySortedList",
         "GetXPos",
         "GetYPos"
       ],
@@ -531,7 +531,7 @@
       ]
     },
     {
-      "name": "CLIENT_PopulateVisibilityPacketBuffer",
+      "name": "sPopulateVisibilityPacketBuffer",
       "address": "00537ee0",
       "lines": [
         {
@@ -541,7 +541,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_PopulateVisibilityPacketBuffer",
+        "sPopulateVisibilityPacketBuffer",
         "GetXPos",
         "GetYPos"
       ],
@@ -566,7 +566,7 @@
       ]
     },
     {
-      "name": "GAME_CollectNearbyUnitPositions",
+      "name": "CollectNearbyUnitPositions",
       "address": "00537fd0",
       "lines": [
         {
@@ -576,13 +576,13 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "GAME_CollectNearbyUnitPositions",
+        "CollectNearbyUnitPositions",
         "DrlgRoomGetAdjacentRoomsList",
-        "CLIENTS_GetControlUnit",
+        "ClientGetControlUnit",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "CLIENT_AddUnitToProximitySortedList",
-        "CLIENT_PopulateVisibilityPacketBuffer",
+        "sAddUnitToProximitySortedList",
+        "sPopulateVisibilityPacketBuffer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -619,18 +619,18 @@
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
         "UpdateSingleClient",
-        "CLIENTS_GetControlUnit",
+        "ClientGetControlUnit",
         "UnitGetRoom",
-        "GAME_SendRemoveObjectsForAdjacentRooms",
+        "SendRemoveObjectsForAdjacentRooms",
         "SendAdjacentRoomUpdates",
         "IterateChangedStats",
-        "ITEMS_RecalcAndRefreshInventory",
-        "ITEMMODE_ReturnZero3",
+        "RecalcAndRefreshInventory",
+        "ReturnZero3",
         "DrlgRoomGetLevelIdFromRoom",
         "OnPlayerEnteredArea",
         "IterateNpcIntroUnits",
-        "GAME_OnClientRoomChange",
-        "ARENA_UpdatePlayerKillState",
+        "sOnClientRoomChange",
+        "UpdatePlayerKillState",
         "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
@@ -683,7 +683,7 @@
       ]
     },
     {
-      "name": "CLIENT_SetRoom",
+      "name": "SetRoom",
       "address": "005381f0",
       "lines": [
         {
@@ -693,11 +693,11 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_SetRoom",
+        "SetRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GAME_OnClientRoomChange"
+        "sOnClientRoomChange"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -717,7 +717,7 @@
       ]
     },
     {
-      "name": "CLIENT_GetRoom",
+      "name": "GetRoom",
       "address": "00538230",
       "lines": [
         {
@@ -727,7 +727,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_GetRoom",
+        "GetRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -806,7 +806,7 @@
       ]
     },
     {
-      "name": "CLIENT_SetAct",
+      "name": "SetAct",
       "address": "005382e0",
       "lines": [
         {
@@ -816,7 +816,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_SetAct",
+        "SetAct",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -839,7 +839,7 @@
       ]
     },
     {
-      "name": "ClientSetDwSaveTo1",
+      "name": "ClientSetSaveTo1",
       "address": "00538320",
       "lines": [
         {
@@ -849,7 +849,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "ClientSetDwSaveTo1",
+        "ClientSetSaveTo1",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -867,7 +867,7 @@
       ]
     },
     {
-      "name": "CLIENT_GetUnk0x1AD",
+      "name": "GetUnk0x1AD",
       "address": "005383b0",
       "lines": [
         {
@@ -877,7 +877,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_GetUnk0x1AD",
+        "GetUnk0x1AD",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -895,7 +895,7 @@
       ]
     },
     {
-      "name": "CLIENT_SetUnk0x1AD",
+      "name": "SetUnk0x1AD",
       "address": "005383e0",
       "lines": [
         {
@@ -905,7 +905,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_SetUnk0x1AD",
+        "SetUnk0x1AD",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -938,13 +938,13 @@
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
         "InitUnitForClient",
-        "CLIENTS_GetControlUnit",
-        "UNITS_GetTargetRoom",
+        "ClientGetControlUnit",
+        "GetTargetRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "DrlgRoomGetAdjacentRoomsList",
-        "SERVER_SendInitUnitPacket"
+        "SendInitUnitPacket"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1226,7 +1226,7 @@
       ]
     },
     {
-      "name": "CLIENT_TestFileFlags",
+      "name": "TestFileFlags",
       "address": "00538670",
       "lines": [
         {
@@ -1236,7 +1236,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_TestFileFlags"
+        "TestFileFlags"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1290,7 +1290,7 @@
       ]
     },
     {
-      "name": "CLIENT_SetConnectionState",
+      "name": "SetConnectionState",
       "address": "005386d0",
       "lines": [
         {
@@ -1300,7 +1300,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_SetConnectionState",
+        "SetConnectionState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1354,7 +1354,7 @@
       ]
     },
     {
-      "name": "CLIENT_GetGolemGUID",
+      "name": "GetGolemGUID",
       "address": "00538730",
       "lines": [
         {
@@ -1364,7 +1364,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_GetGolemGUID",
+        "GetGolemGUID",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1442,7 +1442,7 @@
       ]
     },
     {
-      "name": "CLIENT_GetGame",
+      "name": "GetGame",
       "address": "005387c0",
       "lines": [
         {
@@ -1452,7 +1452,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_GetGame",
+        "GetGame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1531,7 +1531,7 @@
       ]
     },
     {
-      "name": "ARENA_SetClientDead",
+      "name": "ArenaSetClientDead",
       "address": "00538860",
       "lines": [
         {
@@ -1541,11 +1541,11 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "ARENA_SetClientDead",
+        "ArenaSetClientDead",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ARENA_BroadcastScoreOnJoin"
+        "BroadcastScoreOnJoin"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1564,7 +1564,7 @@
       ]
     },
     {
-      "name": "ARENA_IsClientDead",
+      "name": "ArenaIsClientDead",
       "address": "005388c0",
       "lines": [
         {
@@ -1574,7 +1574,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "ARENA_IsClientDead",
+        "ArenaIsClientDead",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1593,7 +1593,7 @@
       ]
     },
     {
-      "name": "CLIENT_GetCharTemplate",
+      "name": "GetCharTemplate",
       "address": "00538900",
       "lines": [
         {
@@ -1603,7 +1603,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_GetCharTemplate",
+        "GetCharTemplate",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1621,7 +1621,7 @@
       ]
     },
     {
-      "name": "QSERVER_IsClientAllowedToJoin",
+      "name": "QServerIsClientAllowedToJoin",
       "address": "00538930",
       "lines": [
         {
@@ -1631,7 +1631,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "QSERVER_IsClientAllowedToJoin"
+        "QServerIsClientAllowedToJoin"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1661,11 +1661,11 @@
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
         "SendPongByClientId",
-        "NET_SERVER_FindGameByClientId",
+        "FindGameByClientId",
         "GetTickCount",
         "_allmul",
         "_alldiv",
-        "NET_D2GS_SERVER_Send_0x8F_HEARTBEAT_PING",
+        "SendHeartbeatPing",
         "Unlock",
         "_aulldiv"
       ],
@@ -1699,7 +1699,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_GetPlayerNameByClientId",
+      "name": "GetPlayerNameByClientId",
       "address": "00538b70",
       "lines": [
         {
@@ -1709,7 +1709,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "NET_D2GS_SERVER_GetPlayerNameByClientId",
+        "GetPlayerNameByClientId",
         "SStrCopy"
       ],
       "usedTypes": [
@@ -1756,7 +1756,7 @@
       ]
     },
     {
-      "name": "CLIENTS_IsCharacterNameFree",
+      "name": "IsCharacterNameFree",
       "address": "00538c60",
       "lines": [
         {
@@ -1766,7 +1766,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENTS_IsCharacterNameFree",
+        "IsCharacterNameFree",
         "HashForName",
         "SStrCmpI",
         "SStrCopy"
@@ -1788,7 +1788,7 @@
       ]
     },
     {
-      "name": "CLIENT_AccumulateSaveData",
+      "name": "AccumulateSaveData",
       "address": "00538ce0",
       "lines": [
         {
@@ -1798,13 +1798,13 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_AccumulateSaveData",
+        "AccumulateSaveData",
         "AllocServerMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "memcpy",
-        "PLAYERSAVE_CalculateChecksum"
+        "CalcChecksum"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1971,7 +1971,7 @@
       ]
     },
     {
-      "name": "CLIENTS_ResetSaveTransferState",
+      "name": "ResetSaveTransferState",
       "address": "00538f80",
       "lines": [
         {
@@ -1981,7 +1981,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENTS_ResetSaveTransferState",
+        "ResetSaveTransferState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1999,7 +1999,7 @@
       ]
     },
     {
-      "name": "CLIENT_HasSaveData",
+      "name": "HasSaveData",
       "address": "00538fc0",
       "lines": [
         {
@@ -2009,7 +2009,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_HasSaveData",
+        "HasSaveData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2027,7 +2027,7 @@
       ]
     },
     {
-      "name": "GAMECLIENT_SetFlags0x20",
+      "name": "SetFlags0x20",
       "address": "00539000",
       "lines": [
         {
@@ -2037,7 +2037,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "GAMECLIENT_SetFlags0x20",
+        "SetFlags0x20",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2055,7 +2055,7 @@
       ]
     },
     {
-      "name": "CLIENT_GetSaveCompleteFlag",
+      "name": "GetSaveCompleteFlag",
       "address": "00539030",
       "lines": [
         {
@@ -2065,7 +2065,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_GetSaveCompleteFlag",
+        "GetSaveCompleteFlag",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2567,7 +2567,7 @@
       ]
     },
     {
-      "name": "SERVER_PutPacketInQueueList",
+      "name": "PutPacketInQueueList",
       "address": "00539240",
       "lines": [
         {
@@ -2577,7 +2577,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "SERVER_PutPacketInQueueList"
+        "PutPacketInQueueList"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2596,7 +2596,7 @@
       ]
     },
     {
-      "name": "CLIENT_SetPacketList",
+      "name": "SetPacketList",
       "address": "00539270",
       "lines": [
         {
@@ -2606,7 +2606,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_SetPacketList"
+        "SetPacketList"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2625,7 +2625,7 @@
       ]
     },
     {
-      "name": "CLIENT_ClearDispatchList",
+      "name": "ClearDispatchList",
       "address": "005392a0",
       "lines": [
         {
@@ -2635,7 +2635,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_ClearDispatchList"
+        "ClearDispatchList"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2650,7 +2650,7 @@
       ]
     },
     {
-      "name": "CLIENT_GetPacketList",
+      "name": "GetPacketList",
       "address": "005392d0",
       "lines": [
         {
@@ -2660,7 +2660,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_GetPacketList"
+        "GetPacketList"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2675,7 +2675,7 @@
       ]
     },
     {
-      "name": "CLIENT_GetDispatchList",
+      "name": "GetDispatchList",
       "address": "005392e0",
       "lines": [
         {
@@ -2685,7 +2685,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_GetDispatchList"
+        "GetDispatchList"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2816,7 +2816,7 @@
       ]
     },
     {
-      "name": "CLIENT_GetPlayerBasicsData",
+      "name": "GetPlayerBasicsData",
       "address": "00539330",
       "lines": [
         {
@@ -2826,7 +2826,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_GetPlayerBasicsData",
+        "GetPlayerBasicsData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2856,7 +2856,7 @@
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
         "RecordSyncWarpTimestamp",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2891,7 +2891,7 @@
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
         "CheckSyncWarpRateExceeded",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2915,7 +2915,7 @@
       ]
     },
     {
-      "name": "CLIENT_GetLangId",
+      "name": "GetLangId",
       "address": "00539470",
       "lines": [
         {
@@ -2925,7 +2925,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_GetLangId",
+        "GetLangId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2942,7 +2942,7 @@
       ]
     },
     {
-      "name": "CLIENT_PlacePlayerInRoom",
+      "name": "PlacePlayerInRoom",
       "address": "005394a0",
       "lines": [
         {
@@ -2952,7 +2952,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_PlacePlayerInRoom",
+        "PlacePlayerInRoom",
         "GetAct",
         "GetTownLevelIdFromAct",
         "GetUnitSizeX",
@@ -2962,11 +2962,11 @@
         "exit",
         "DrlgRoomGetRoomCoordinates",
         "DrlgRoomGetLevelIdFromRoom",
-        "NET_D2GS_SERVER_Send_0x07_MapReveal",
-        "CLIENT_SetRoom",
-        "UNITS_PlaceUnitInRoom",
-        "NET_D2GS_SERVER_Send_0x15_WarpXY",
-        "NET_D2GS_SERVER_Send_0x7E_LoadMonsterCof",
+        "SendMapReveal",
+        "SetRoom",
+        "PlaceUnitInRoom",
+        "SendWarpXY",
+        "SendLoadMonsterCof",
         "GetCorpse",
         "RoomCorpseGetGUID",
         "CorpseGetData",
@@ -2976,8 +2976,8 @@
         "CreateMerc",
         "FindUnitFromTable",
         "GetTownLevelIdFromActNo",
-        "PLAYER_PlaceCorpse",
-        "SUNITNPC_UpdateHirelingPosition",
+        "PlaceCorpse",
+        "UpdateHirelingPosition",
         "GetSkillByEnum",
         "GetSkillLevel",
         "GetXPosFromDynamicPathUnit",
@@ -2985,7 +2985,7 @@
         "GetYPosFromDynamicPathUnit",
         "SetYForStaticUnit",
         "SetTargetUnitForDynamicUnit",
-        "SKILL_SpawnMissileFunction"
+        "SpawnMissileFunc"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3030,7 +3030,7 @@
       ]
     },
     {
-      "name": "CLIENT_LoadCharacterAndSendGameData",
+      "name": "LoadCharacterAndSendGameData",
       "address": "00539760",
       "lines": [
         {
@@ -3040,22 +3040,22 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_LoadCharacterAndSendGameData",
+        "LoadCharacterAndSendGameData",
         "GetCharName",
         "LOGMANAGER_TraceToModuleLog",
-        "CLIENT_LoadOrCreatePlayerUnit",
-        "ARENA_GetFlags",
-        "CLIENT_SendHandshakePacket0x0B",
+        "LoadOrCreatePlayerUnit",
+        "GetFlags",
+        "sSendHandshakePacket0x0B",
         "GetPlayerPortalFlags",
-        "NET_D2GS_SERVER_Send_0x5F_PortalFlags",
+        "SendPortalFlags",
         "IterateChangedStats",
         "CheckFlagWithMask",
         "SendUpdatedItemsToClient",
-        "NET_D2GS_SERVER_Send_0x7B_SYNCHOTKEYS",
+        "SendSyncHotkeys",
         "GetPlayerData",
-        "NET_D2GS_SERVER_Send_0x23_SetSkill",
-        "NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate",
-        "ITEM_ProcessInventoryUpdates",
+        "SendSetSkill",
+        "SendLifeManaStaminaLocationUpdate",
+        "ItemProcessInventoryUpdates",
         "CalcBonusResistances",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -3117,8 +3117,8 @@
         "AllocServerMemory",
         "memset",
         "GetTickCount",
-        "ARENA_IsArenaMode",
-        "ARENA_GetTemplate",
+        "IsArenaMode",
+        "GetTemplate",
         "GetClassFromCharTemplateTxt",
         "SStrCopy",
         "HashForName"
@@ -3171,7 +3171,7 @@
       ]
     },
     {
-      "name": "CLIENTS_FillCharacterPreviewInfo",
+      "name": "FillCharacterPreviewInfo",
       "address": "00539be0",
       "lines": [
         {
@@ -3181,9 +3181,9 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENTS_FillCharacterPreviewInfo",
+        "FillCharacterPreviewInfo",
         "WriteEncodedInt14Bit",
-        "CLIENTS_GetControlUnit",
+        "ClientGetControlUnit",
         "StatsGetCurrentStat",
         "SaveCharAppearance",
         "SMemCopy",
@@ -3224,25 +3224,25 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SERVER_GetClientFromGmeByClientId",
-        "CLIENTS_FillCharacterPreviewInfo",
+        "GetClientFromGmeByClientId",
+        "FillCharacterPreviewInfo",
         "SavePlayerOnCleanUp",
         "HashForName",
         "SStrCmpI",
         "BroadcastPlayerLeave",
-        "CLIENTS_GetControlUnit",
+        "ClientGetControlUnit",
         "GetUnitStat",
-        "PARTY_RemoveUnitFromParty",
+        "RemoveUnitFromParty",
         "FreePets",
-        "SUNITPROXY_OnClientRemoved",
+        "OnClientRemoved",
         "OnPlayerDisconnect",
-        "PLRTRADE_AbortTrade",
+        "PlrTradeAbortTrade",
         "UnitGetRoom",
         "AllocDrlgDelete",
         "FreeServerUnit",
         "DrlgRoomSwapRoomDataForRoomEx",
         "DrlgRoomSwapActiveRoomExBetweenLevels",
-        "CLIENT_RemoveFromAdjacentRooms",
+        "RemoveFromAdjacentRooms",
         "FreeServerMemory",
         "__security_check_cookie"
       ],
@@ -3273,7 +3273,7 @@
       ]
     },
     {
-      "name": "CLIENT_GetAttachedUnit",
+      "name": "GetAttachedUnit",
       "address": "0053a280",
       "lines": [
         {
@@ -3283,7 +3283,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_GetAttachedUnit",
+        "GetAttachedUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -3308,7 +3308,7 @@
       ]
     },
     {
-      "name": "UnusedClientJoinGame",
+      "name": "ClientJoinGame",
       "address": "0053a2f0",
       "lines": [
         {
@@ -3318,16 +3318,16 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "UnusedClientJoinGame",
-        "CLIENTS_GetControlUnit",
+        "ClientJoinGame",
+        "ClientGetControlUnit",
         "UnitGetRoom",
         "GetXPos",
         "GetYPos",
         "AllocDrlgDelete",
         "FreeServerUnit",
-        "CLIENT_LoadCharacterAndSendGameData",
-        "CLIENT_PlacePlayerInRoom",
-        "GAME_OnClientRoomChange",
+        "LoadCharacterAndSendGameData",
+        "PlacePlayerInRoom",
+        "sOnClientRoomChange",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -3354,7 +3354,7 @@
       ]
     },
     {
-      "name": "UnusedClientJoinGame2",
+      "name": "ClientJoinGame2",
       "address": "0053a420",
       "lines": [
         {
@@ -3364,15 +3364,15 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "UnusedClientJoinGame2",
-        "CLIENTS_GetControlUnit",
+        "ClientJoinGame2",
+        "ClientGetControlUnit",
         "UnitGetRoom",
         "GetXPos",
         "GetYPos",
         "AllocDrlgDelete",
         "FreeServerUnit",
-        "CLIENT_LoadCharacterAndSendGameData",
-        "CLIENT_PlacePlayerInRoom"
+        "LoadCharacterAndSendGameData",
+        "PlacePlayerInRoom"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3400,7 +3400,7 @@
       ]
     },
     {
-      "name": "CLIENT_SendRoomUnitUpdates",
+      "name": "SendRoomUnitUpdates",
       "address": "0053a6a0",
       "lines": [
         {
@@ -3410,11 +3410,11 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_SendRoomUnitUpdates",
+        "SendRoomUnitUpdates",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UNITS_SendUnitUpdateToClient"
+        "SendUnitUpdateToClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3433,7 +3433,7 @@
       ]
     },
     {
-      "name": "UnusedUpdateFunctionForUnits",
+      "name": "UpdateFuncForUnits",
       "address": "0053a6f0",
       "lines": [
         {
@@ -3443,12 +3443,12 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "UnusedUpdateFunctionForUnits",
+        "UpdateFuncForUnits",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "DrlgRoomGetAdjacentRoomsList",
-        "UNITS_SendUnitUpdateToClient"
+        "SendUnitUpdateToClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3542,7 +3542,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "PLAYER_ClearTargetIfMatch",
+        "ClearTargetIfMatch",
         "ClearTargetIfMatch"
       ],
       "usedTypes": [
@@ -3569,7 +3569,7 @@
       ]
     },
     {
-      "name": "CLIENT_BroadcastMovementToAdjacentRooms",
+      "name": "BroadcastMovementToAdjacentRooms",
       "address": "0053ab10",
       "lines": [
         {
@@ -3579,7 +3579,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "CLIENT_BroadcastMovementToAdjacentRooms",
+        "BroadcastMovementToAdjacentRooms",
         "DrlgRoomGetAdjacentRoomsList",
         "MovementUpdateForClient",
         "GetInstructionPointer",
@@ -3611,7 +3611,7 @@
       ]
     },
     {
-      "name": "ReturnVoid_Unref_0053c740",
+      "name": "ReturnVoid2",
       "address": "0053c740",
       "lines": [
         {
@@ -3621,7 +3621,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "ReturnVoid_Unref_0053c740"
+        "ReturnVoid2"
       ],
       "dh": "060c6e89",
       "paramStorage": [

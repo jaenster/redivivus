@@ -24,7 +24,7 @@
       ]
     },
     {
-      "name": "PLAYER_SetSpokenWithNPC",
+      "name": "SetSpokenWithNPC",
       "address": "00572360",
       "lines": [
         {
@@ -34,7 +34,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerIntro",
       "calledFunctions": [
-        "PLAYER_SetSpokenWithNPC",
+        "SetSpokenWithNPC",
         "GetPlayerData",
         "SetBitAtOffset"
       ],
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "name": "PLAYER_CheckIfSpokenWithNPC",
+      "name": "CheckIfSpokenWithNPC",
       "address": "005723c0",
       "lines": [
         {
@@ -71,7 +71,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerIntro",
       "calledFunctions": [
-        "PLAYER_CheckIfSpokenWithNPC",
+        "CheckIfSpokenWithNPC",
         "GetPlayerData",
         "CheckBitAtOffset"
       ],
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "name": "INTRONPC_SetSpokenWithNPC_Intro2",
+      "name": "IntroNPCSetSpokenWithNPCIntro2",
       "address": "00572420",
       "lines": [
         {
@@ -108,7 +108,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerIntro",
       "calledFunctions": [
-        "INTRONPC_SetSpokenWithNPC_Intro2",
+        "IntroNPCSetSpokenWithNPCIntro2",
         "SetBitAtOffset"
       ],
       "usedTypes": [
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "name": "INTRONPC_CheckIfSpokenWithNPC_Intro2",
+      "name": "IntroNPCCheckIfSpokenWithNPCIntro2",
       "address": "00572470",
       "lines": [
         {
@@ -138,7 +138,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerIntro",
       "calledFunctions": [
-        "INTRONPC_CheckIfSpokenWithNPC_Intro2",
+        "IntroNPCCheckIfSpokenWithNPCIntro2",
         "CheckBitAtOffset"
       ],
       "usedTypes": [
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "name": "PLAYER_UnsetSpokenWithNPC_Intro2",
+      "name": "UnsetSpokenWithNPCIntro2",
       "address": "005724c0",
       "lines": [
         {
@@ -168,7 +168,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerIntro",
       "calledFunctions": [
-        "PLAYER_UnsetSpokenWithNPC_Intro2",
+        "UnsetSpokenWithNPCIntro2",
         "GetPlayerData",
         "UnsetBitAtOffset"
       ],
@@ -195,7 +195,7 @@
       ]
     },
     {
-      "name": "PLAYERINTRO_CopyIntroToBuffer",
+      "name": "CopyIntroToBuffer",
       "address": "00572520",
       "lines": [
         {
@@ -205,7 +205,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerIntro",
       "calledFunctions": [
-        "PLAYERINTRO_CopyIntroToBuffer"
+        "CopyIntroToBuffer"
       ],
       "usedTypes": [
         "D2UnitDataPlayerInteractedNPCStrc",
@@ -224,7 +224,7 @@
       ]
     },
     {
-      "name": "PLAYERINTRO_CopyIntro2ToBuffer",
+      "name": "CopyIntro2ToBuffer",
       "address": "00572530",
       "lines": [
         {
@@ -234,7 +234,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerIntro",
       "calledFunctions": [
-        "PLAYERINTRO_CopyIntro2ToBuffer"
+        "CopyIntro2ToBuffer"
       ],
       "usedTypes": [
         "D2UnitDataPlayerInteractedNPCStrc",
@@ -254,7 +254,7 @@
       ]
     },
     {
-      "name": "PLAYERINTRO_CopyIntroData8Bytes",
+      "name": "CopyIntroData8Bytes",
       "address": "00572540",
       "lines": [
         {
@@ -264,7 +264,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerIntro",
       "calledFunctions": [
-        "PLAYERINTRO_CopyIntroData8Bytes"
+        "CopyIntroData8Bytes"
       ],
       "usedTypes": [
         "D2UnitDataPlayerInteractedNPCStrc",
@@ -283,7 +283,7 @@
       ]
     },
     {
-      "name": "PLAYERINTRO_CopyIntroDataIndirect",
+      "name": "CopyIntroDataIndirect",
       "address": "00572550",
       "lines": [
         {
@@ -293,7 +293,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerIntro",
       "calledFunctions": [
-        "PLAYERINTRO_CopyIntroDataIndirect"
+        "CopyIntroDataIndirect"
       ],
       "usedTypes": [
         "D2UnitDataPlayerInteractedNPCStrc",
@@ -312,7 +312,7 @@
       ]
     },
     {
-      "name": "STRUCT_AllocPlayerInteractedNPC",
+      "name": "AllocPlayerInteractedNPC",
       "address": "00572560",
       "lines": [
         {
@@ -322,7 +322,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerIntro",
       "calledFunctions": [
-        "STRUCT_AllocPlayerInteractedNPC",
+        "AllocPlayerInteractedNPC",
         "AllocServerMemory",
         "InitBitBuffer"
       ],
@@ -341,7 +341,7 @@
       ]
     },
     {
-      "name": "PLAYERDATA_FreeInteractedNPCs",
+      "name": "FreeInteractedNPCs",
       "address": "00572620",
       "lines": [
         {
@@ -351,7 +351,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerIntro",
       "calledFunctions": [
-        "PLAYERDATA_FreeInteractedNPCs",
+        "FreeInteractedNPCs",
         "FreeServerMemory"
       ],
       "usedTypes": [

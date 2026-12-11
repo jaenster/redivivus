@@ -1,8 +1,8 @@
 // Redivivus' own code, not recovered from any Blizzard binary.
 //
 // Item rolling on the engine's own tables (cases of redivivus_engine_test, engine_test.h): every item is
-// made by the functions the game server makes them with (ITEM_CreateFromTemplate,
-// ITEM_CreateItemInstance, SERVER_ITEM_RollItemAndGetTreasureClass) from fixed seeds, and
+// made by the functions the game server makes them with (CreateFromTemplate,
+// CreateItemInstance, RollItemAndGetTreasureClass) from fixed seeds, and
 // written out as the save file writes it (SerializeItem) plus a readable digest. The i686
 // build matches the original binary; its output is the golden file
 // (Redivivus/Server/test/engine/itemroll.golden), and every other target must produce it bit for bit.
@@ -380,7 +380,7 @@ void BuildTemplateCases(std::vector<ItemCase> & cases) {
     }
 }
 
-// The drop context the treasure class path fills (ITEMGEN_CreateItemFromClassIdAndQuality),
+// The drop context the treasure class path fills (sCreateItemFromClassIdAndQuality),
 // with the flags it can carry: forced ethereal, sockets asked for, per difficulty.
 void BuildInstanceCases(std::vector<ItemCase> & cases) {
     const char * const kGear[] = { "lsd", "7cr", "lbw", "aar", "uar", "uap", "pa1", "ci0", "6lw", "9gw" };
@@ -662,7 +662,7 @@ void RunCase(const ItemCase & c, std::vector<std::string> & lines) {
     switch (c.eKind) {
         case ItemCase::kTemplate: {
             ResetGameRolls(c.nGameSeed, 0);
-            D2UnitStrc * pItem = Drop::ITEM_CreateFromTemplate(nullptr, c.nClassId, gEngine.pGame, 0,
+            D2UnitStrc * pItem = Drop::CreateFromTemplate(nullptr, c.nClassId, gEngine.pGame, 0,
                 (eD2ItemQuality)c.nQuality, FALSE, FALSE, c.nLevel, 1, (int32_t)c.nInitSeed, (int32_t)c.nModSeed);
             lines.push_back(ItemLine(c.sKey, pItem));
             FreeItem(pItem);
@@ -684,7 +684,7 @@ void RunCase(const ItemCase & c, std::vector<std::string> & lines) {
             tCtx.nItemLevel = c.nLevel;
             tCtx.nFlags = (eD2ItemFlag)c.nCtxFlags;
             tCtx.neD2ItemFlag = (eD2ItemFlag)c.nCtxItemFlags;
-            D2UnitStrc * pItem = Drop::ITEM_CreateItemInstance(gEngine.pGame, &tCtx, 0);
+            D2UnitStrc * pItem = Drop::CreateItemInstance(gEngine.pGame, &tCtx, 0);
             lines.push_back(ItemLine(c.sKey, pItem));
             FreeItem(pItem);
             break;
@@ -696,7 +696,7 @@ void RunCase(const ItemCase & c, std::vector<std::string> & lines) {
             D2Common::Seed::InitSeedParam666(&gEngine.pVictim->sSeed, (int32_t)c.nVictimSeed);
             D2UnitStrc * aDrops[16] = {};
             int nDrops = 0;
-            Drop::SERVER_ITEM_RollItemAndGetTreasureClass(gEngine.pGame, gEngine.pVictim, gEngine.pAttacker, c.nTC,
+            Drop::RollItemAndGetTreasureClass(gEngine.pGame, gEngine.pVictim, gEngine.pAttacker, c.nTC,
                 QUALITY_INVALID, c.nLevel, FALSE, aDrops, &nDrops, 16);
             lines.push_back(c.sKey + " drops=" + std::to_string(nDrops));
             for (int i = 0; i < nDrops && i < 16; i++) {
@@ -790,10 +790,10 @@ TEST_CASE("seed: the roll sequence is the 64-bit multiply-with-carry of the orig
     CHECK(D2Common::Seed::RandomRandomNumberSelector(&tNeg, 1000) < 1000u);
 }
 
-TEST_CASE("drop: magic find diminishes past 110 as ITEMDROP_AdjustDrop does") {
-    CHECK(Drop::ITEMDROP_AdjustDrop(110, 250, 250) == 110);
-    CHECK(Drop::ITEMDROP_AdjustDrop(400, 250, 250) == 300 * 250 / 550 + 100);
-    CHECK(Drop::ITEMDROP_AdjustDrop(1100, 600, 600) == 1000 * 600 / 1600 + 100);
+TEST_CASE("drop: magic find diminishes past 110 as AdjustDrop does") {
+    CHECK(Drop::AdjustDrop(110, 250, 250) == 110);
+    CHECK(Drop::AdjustDrop(400, 250, 250) == 300 * 250 / 550 + 100);
+    CHECK(Drop::AdjustDrop(1100, 600, 600) == 1000 * 600 / 1600 + 100);
 }
 
 TEST_CASE("item: a magic item from fixed seeds has the same affixes") {
@@ -803,7 +803,7 @@ TEST_CASE("item: a magic item from fixed seeds has the same affixes") {
     std::string sFirst;
     for (int nPass = 0; nPass < 2; nPass++) {
         ResetGameRolls(7, 0);
-        D2UnitStrc * pItem = Drop::ITEM_CreateFromTemplate(nullptr, nRing, gEngine.pGame, 0, QUALITY_MAGIC, FALSE, FALSE,
+        D2UnitStrc * pItem = Drop::CreateFromTemplate(nullptr, nRing, gEngine.pGame, 0, QUALITY_MAGIC, FALSE, FALSE,
             60, 1, 0x1234, 0x5678);
         REQUIRE(pItem != nullptr);
         CHECK(CItems::GetItemQuality(pItem) == QUALITY_MAGIC);
@@ -829,20 +829,20 @@ TEST_CASE("item: the save bitstream reads back to the same item") {
             const int32_t nClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(nTag);
             REQUIRE(nClassId >= 0);
             ResetGameRolls(MixSeed(0x5a, ++nCase), 0);
-            D2UnitStrc * pItem = Drop::ITEM_CreateFromTemplate(nullptr, nClassId, gEngine.pGame, 0, (eD2ItemQuality)nQuality,
+            D2UnitStrc * pItem = Drop::CreateFromTemplate(nullptr, nClassId, gEngine.pGame, 0, (eD2ItemQuality)nQuality,
                 FALSE, FALSE, 70, 1, (int32_t)MixSeed(1, nCase), (int32_t)MixSeed(2, nCase));
             REQUIRE(pItem != nullptr);
-            // A loaded item is not new (ITEM_CreateFromSaveData clears the flag): neither is this one.
+            // A loaded item is not new (ITEMSCreateEx clears the flag): neither is this one.
             CItems::EditItemDataItemFlag(pItem, ITEMFLAG_NEW, 0);
             uint8_t aBits[0x400] = {};
             const int32_t nBytes = CItems::SerializeItem(pItem, aBits, sizeof(aBits), (D2StatListExStrc *)1, 1, 0);
             REQUIRE(nBytes > 0);
-            // As ITEM_CloneFromSerializedData reads an item back: its details first, then the item.
+            // As DuplicateFromSerializedData reads an item back: its details first, then the item.
             D2UnitDataItemDetailsStrc tDetails;
             memset(&tDetails, 0, sizeof(tDetails));
             CItems::ExtractItemDetails(aBits, (size_t)nBytes, 1, &tDetails);
             int nConsumed = 0;
-            D2UnitStrc * pCopy = Drop::ITEM_CreateFromSaveData(gEngine.pGame, nullptr, aBits, (size_t)nBytes, 1, &tDetails,
+            D2UnitStrc * pCopy = Drop::ITEMSCreateEx(gEngine.pGame, nullptr, aBits, (size_t)nBytes, 1, &tDetails,
                 &nConsumed, 0x60);
             REQUIRE(pCopy != nullptr);
             CHECK(nConsumed == nBytes);
@@ -1198,7 +1198,7 @@ TEST_CASE("libd2: the clean-room item port rolls the drops this tree rolls" * do
                     D2Common::Seed::InitSeedParam666(&gEngine.pVictim->sSeed, (int32_t)nSeed);
                     D2UnitStrc * aDrops[16] = {};
                     int nDrops = 0;
-                    Drop::SERVER_ITEM_RollItemAndGetTreasureClass(gEngine.pGame, gEngine.pVictim, gEngine.pAttacker, nTC,
+                    Drop::RollItemAndGetTreasureClass(gEngine.pGame, gEngine.pVictim, gEngine.pAttacker, nTC,
                         QUALITY_INVALID, nLevel, FALSE, aDrops, &nDrops, 16);
 
                     std::vector<std::string> tree;

@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Unit/SUnit.cpp",
   "functions": [
     {
-      "name": "UNITS_SetNextUnit",
+      "name": "SetNextUnit",
       "address": "00552d80",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_SetNextUnit",
+        "SetNextUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -159,7 +159,7 @@
       ]
     },
     {
-      "name": "UNITS_IncrementUnitGUIDCounter",
+      "name": "IncrementUnitGUIDCounter",
       "address": "00552ee0",
       "lines": [
         {
@@ -169,7 +169,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_IncrementUnitGUIDCounter",
+        "IncrementUnitGUIDCounter",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00552f20",
+      "name": "Unknown1",
       "address": "00552f20",
       "lines": [
         {
@@ -203,7 +203,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "Unreferenced_00552f20"
+        "Unknown1"
       ],
       "usedTypes": [
         "uint32_t"
@@ -217,7 +217,7 @@
       ]
     },
     {
-      "name": "UNITS_GetHashTableSlot",
+      "name": "sGetHashTableSlot",
       "address": "00552f30",
       "lines": [
         {
@@ -227,7 +227,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_GetHashTableSlot"
+        "sGetHashTableSlot"
       ],
       "usedTypes": [
         "D2UnitStrc *",
@@ -356,7 +356,7 @@
       ]
     },
     {
-      "name": "UNITS_InsertUnitIntoHashTable",
+      "name": "InsertUnitIntoHashTable",
       "address": "00553060",
       "lines": [
         {
@@ -366,7 +366,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_InsertUnitIntoHashTable",
+        "InsertUnitIntoHashTable",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -391,7 +391,7 @@
       ]
     },
     {
-      "name": "UNITS_RemoveUnitFromHashTable",
+      "name": "sRemoveUnitFromHashTable",
       "address": "005530f0",
       "lines": [
         {
@@ -401,7 +401,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_RemoveUnitFromHashTable"
+        "sRemoveUnitFromHashTable"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -422,7 +422,7 @@
       ]
     },
     {
-      "name": "IsRoomOccupied",
+      "name": "sIsRoomOccupied",
       "address": "00553160",
       "lines": [
         {
@@ -432,7 +432,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "IsRoomOccupied",
+        "sIsRoomOccupied",
         "UnitGetRoom"
       ],
       "usedTypes": [
@@ -484,7 +484,7 @@
       ]
     },
     {
-      "name": "SUNIT_GetClient",
+      "name": "UnitGetClient",
       "address": "005531c0",
       "lines": [
         {
@@ -494,7 +494,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "GetPlayerData"
       ],
       "usedTypes": [
@@ -520,7 +520,7 @@
       ]
     },
     {
-      "name": "UNITS_SendUnitUpdateToClient",
+      "name": "SendUnitUpdateToClient",
       "address": "005531e0",
       "lines": [
         {
@@ -530,7 +530,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_SendUnitUpdateToClient",
+        "SendUnitUpdateToClient",
         "NeedsRoomUpdate",
         "InitUnitForClient"
       ],
@@ -551,7 +551,7 @@
       ]
     },
     {
-      "name": "UNITS_ClearUpdateData",
+      "name": "ClearUpdateData",
       "address": "00553220",
       "lines": [
         {
@@ -561,16 +561,16 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_ClearUpdateData",
+        "ClearUpdateData",
         "ClearChangedStatFlags",
-        "SERVER_UnitQueuePacketFree",
+        "UnitQueuePacketFree",
         "SetCurrentRoomInvalid",
         "StatesClearGfxFlags",
-        "ITEM_ProcessInventoryUpdates",
+        "ItemProcessInventoryUpdates",
         "IsOverlayPending",
         "RemoveAllStatsFromOverlay",
         "SetUnitStat",
-        "ARENA_ClearScoreDirty",
+        "ClearScoreDirty",
         "SetUnsetSummonerFlags",
         "EditItemDataItemFlag",
         "GetInstructionPointer",
@@ -596,7 +596,7 @@
       ]
     },
     {
-      "name": "SetupUpdateEvent_AttachEventSound",
+      "name": "InitUpdateEventAttachEventSound",
       "address": "00553380",
       "lines": [
         {
@@ -606,7 +606,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "SetupUpdateEvent_AttachEventSound",
+        "InitUpdateEventAttachEventSound",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -812,7 +812,7 @@
       ]
     },
     {
-      "name": "UNITS_SetStaticPathRoomCoords",
+      "name": "SetStaticPathRoomCoords",
       "address": "005536e0",
       "lines": [
         {
@@ -822,7 +822,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_SetStaticPathRoomCoords",
+        "SetStaticPathRoomCoords",
         "DrlgRoomGetRoomCoordinates"
       ],
       "usedTypes": [
@@ -852,7 +852,7 @@
       ]
     },
     {
-      "name": "UNITS_FindPortalOwnerUnit",
+      "name": "FindPortalOwnerUnit",
       "address": "00553720",
       "lines": [
         {
@@ -862,7 +862,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_FindPortalOwnerUnit",
+        "FindPortalOwnerUnit",
         "GetActNoFromLevelNumber",
         "FindRoomBySubtileCoordinates",
         "DrlgRoomGetRoomFromActAndCoord",
@@ -1030,7 +1030,7 @@
       ]
     },
     {
-      "name": "UNITS_ClearAnimTimerEvents",
+      "name": "ClearAnimTimerEvents",
       "address": "00553990",
       "lines": [
         {
@@ -1040,8 +1040,8 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_ClearAnimTimerEvents",
-        "EVENT_RemoveUnitTimersByType"
+        "ClearAnimTimerEvents",
+        "RemoveUnitTimersByType"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1060,7 +1060,7 @@
       ]
     },
     {
-      "name": "UNITS_SetupAnimTimerEvents",
+      "name": "InitAnimTimerEvents",
       "address": "005539b0",
       "lines": [
         {
@@ -1070,7 +1070,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_SetupAnimTimerEvents",
+        "InitAnimTimerEvents",
         "GetFrameBonus",
         "SetEvent",
         "AnimGetEventFrame"
@@ -1094,7 +1094,7 @@
       ]
     },
     {
-      "name": "UNITS_SetupAnimTimerEventsFromPercent",
+      "name": "InitAnimTimerEventsFromPercent",
       "address": "00553b10",
       "lines": [
         {
@@ -1104,8 +1104,8 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_SetupAnimTimerEventsFromPercent",
-        "EVENT_RemoveUnitTimersByType",
+        "InitAnimTimerEventsFromPercent",
+        "RemoveUnitTimersByType",
         "SetEvent",
         "AnimGetEventFrame"
       ],
@@ -1133,7 +1133,7 @@
       ]
     },
     {
-      "name": "UNITS_SetupAnimTimerEventsWithDelay",
+      "name": "InitAnimTimerEventsWithDelay",
       "address": "00553c70",
       "lines": [
         {
@@ -1143,8 +1143,8 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_SetupAnimTimerEventsWithDelay",
-        "EVENT_RemoveUnitTimersByType",
+        "InitAnimTimerEventsWithDelay",
+        "RemoveUnitTimersByType",
         "SetEvent",
         "AnimGetEventFrame"
       ],
@@ -1172,7 +1172,7 @@
       ]
     },
     {
-      "name": "UNITS_SetupAnimTimerEventsFromFrame",
+      "name": "InitAnimTimerEventsFromFrame",
       "address": "00553dc0",
       "lines": [
         {
@@ -1182,8 +1182,8 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_SetupAnimTimerEventsFromFrame",
-        "EVENT_RemoveUnitTimersByType",
+        "InitAnimTimerEventsFromFrame",
+        "RemoveUnitTimersByType",
         "SetEvent",
         "AnimGetEventFrame"
       ],
@@ -1211,7 +1211,7 @@
       ]
     },
     {
-      "name": "UNITS_ClearAnimAndTriggerEndAnim",
+      "name": "ClearAnimAndTriggerEndAnim",
       "address": "00553f00",
       "lines": [
         {
@@ -1221,9 +1221,9 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_ClearAnimAndTriggerEndAnim",
-        "EVENT_RemoveUnitTimersByType",
-        "EVENT_TriggerImmediate"
+        "ClearAnimAndTriggerEndAnim",
+        "RemoveUnitTimersByType",
+        "TriggerImmediate"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1553,7 +1553,7 @@
       ]
     },
     {
-      "name": "UNITS_CheckIfCanAttackTarget",
+      "name": "CheckIfCanAttackTarget",
       "address": "00554200",
       "lines": [
         {
@@ -1563,10 +1563,10 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_CheckIfCanAttackTarget",
+        "CheckIfCanAttackTarget",
         "GetOwnerUnit",
         "FindUnitFromTable",
-        "PLAYERLIST_GetFlagsMasked",
+        "GetFlagsMasked",
         "IsAllyOf"
       ],
       "usedTypes": [
@@ -1591,7 +1591,7 @@
       ]
     },
     {
-      "name": "UNITS_CheckSkillTargetAlignment",
+      "name": "CheckSkillTargetAlignment",
       "address": "005542c0",
       "lines": [
         {
@@ -1601,7 +1601,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_CheckSkillTargetAlignment",
+        "CheckSkillTargetAlignment",
         "GetOwnerData"
       ],
       "usedTypes": [
@@ -1630,7 +1630,7 @@
       ]
     },
     {
-      "name": "UNITS_OnAlignmentChanged",
+      "name": "sOnAlignmentChanged",
       "address": "00554340",
       "lines": [
         {
@@ -1640,7 +1640,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_OnAlignmentChanged",
+        "sOnAlignmentChanged",
         "DecreaseMonsterSpawnCount",
         "UnitGetRoom",
         "DrlgRoomIncreaseAlliedCount",
@@ -1697,7 +1697,7 @@
         "GetBaseStatValue",
         "D2AddStatToStatsListEx",
         "D2StatesTogglegfx",
-        "UNITS_OnAlignmentChanged"
+        "sOnAlignmentChanged"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1740,10 +1740,10 @@
         "exit",
         "StatsGetState",
         "GetKillerUnit",
-        "SERVER_KillMonster",
+        "KillMonster",
         "memset",
-        "SERVER_GetHitCalculation",
-        "EVENT_RemoveUnitTimersByType"
+        "GetHitCalculation",
+        "RemoveUnitTimersByType"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1765,7 +1765,7 @@
       ]
     },
     {
-      "name": "PLAYER_CancelMapReveal",
+      "name": "PlayerCancelMapReveal",
       "address": "00554570",
       "lines": [
         {
@@ -1775,9 +1775,9 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "PLAYER_CancelMapReveal",
+        "PlayerCancelMapReveal",
         "GetPlayerData",
-        "EVENT_RemoveCustomTimer"
+        "RemoveCustomTimer"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -1811,7 +1811,7 @@
       ]
     },
     {
-      "name": "UNITS_GetTargetRoom",
+      "name": "GetTargetRoom",
       "address": "005545c0",
       "lines": [
         {
@@ -1821,7 +1821,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_GetTargetRoom",
+        "GetTargetRoom",
         "GetNextRoom",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
@@ -1905,7 +1905,7 @@
       ]
     },
     {
-      "name": "UNITS_UpdateRoomClientVisibility",
+      "name": "UpdateRoomClientVisibility",
       "address": "00554670",
       "lines": [
         {
@@ -1915,13 +1915,13 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "SERVER_SendInitUnitPacket",
+        "SendInitUnitPacket",
         "SendRemoveObject",
         "NeedsRoomUpdate",
-        "UNITS_UpdateRoomClientVisibility",
+        "UpdateRoomClientVisibility",
         "UnitGetRoom",
-        "UNITS_GetTargetRoom",
-        "CLIENTS_GetControlUnit",
+        "GetTargetRoom",
+        "ClientGetControlUnit",
         "SetUnset0x02Flag",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1952,7 +1952,7 @@
       ]
     },
     {
-      "name": "UNITS_PlaceUnitInRoom",
+      "name": "PlaceUnitInRoom",
       "address": "00554850",
       "lines": [
         {
@@ -1962,24 +1962,24 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_PlaceUnitInRoom",
+        "PlaceUnitInRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "AllocDynamicPath",
-        "PLAYER_MoveToLocationWithTimeout",
+        "MoveToLocationWithTimeout",
         "SetVelocityAndTransition",
-        "IsRoomOccupied",
-        "UNITS_ClearUpdateData",
+        "sIsRoomOccupied",
+        "ClearUpdateData",
         "RescheduleThink",
         "ObjectsGetLine",
         "InitStaticPath",
         "BlockCollisionPath",
         "DrlgRoomAddUnitToRoomList",
         "DrlgRoomAddUnitToRoom",
-        "UNITS_InsertUnitIntoHashTable",
+        "InsertUnitIntoHashTable",
         "UnitGetRoom",
         "RoomLinkUnitToUpdateList",
         "SetCurrentRoomInvalid"
@@ -2023,7 +2023,7 @@
       ]
     },
     {
-      "name": "UNITS_RelocateUnitToRoom",
+      "name": "RelocateUnitToRoom",
       "address": "00554a30",
       "lines": [
         {
@@ -2034,7 +2034,7 @@
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
         "ChangeAnimMode",
-        "UNITS_RelocateUnitToRoom",
+        "RelocateUnitToRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -2042,20 +2042,20 @@
         "GetActNoFromLevelNumber",
         "FreePath",
         "AllocDynamicPath",
-        "PLAYER_MoveToLocationWithTimeout",
+        "MoveToLocationWithTimeout",
         "RemoveUnitCollision",
         "SetUnitCollisionPattern",
         "ChangeCollisionType",
         "SetVelocityAndTransition",
-        "IsRoomOccupied",
-        "UNITS_ClearUpdateData",
+        "sIsRoomOccupied",
+        "ClearUpdateData",
         "RescheduleThink",
         "CheckIfMonsterIsDead",
         "ObjectsGetLine",
         "InitStaticPath",
         "BlockCollisionPath",
         "DrlgRoomAddUnitToRoom",
-        "ITEM_CalculateDespawnTimer",
+        "CalcDespawnTimer",
         "UnitGetRoom",
         "RoomLinkUnitToUpdateList",
         "SetCurrentRoomInvalid"
@@ -2096,7 +2096,7 @@
       ]
     },
     {
-      "name": "UNITS_ProcessUnitMovement",
+      "name": "ProcessUnitMovement",
       "address": "00554ca0",
       "lines": [
         {
@@ -2106,14 +2106,14 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_ProcessUnitMovement",
+        "ProcessUnitMovement",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTarget",
         "AdvanceUnitAlongPath",
         "NeedsRoomUpdate",
-        "UNITS_UpdateRoomClientVisibility"
+        "UpdateRoomClientVisibility"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2164,7 +2164,7 @@
       ]
     },
     {
-      "name": "UNITS_CanUseSkillOnTarget",
+      "name": "CanUseSkillOnTarget",
       "address": "00554d20",
       "lines": [
         {
@@ -2174,7 +2174,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_CanUseSkillOnTarget",
+        "CanUseSkillOnTarget",
         "SkillsGetLine",
         "GetOwnerData",
         "GetPartyId",
@@ -2210,7 +2210,7 @@
       ]
     },
     {
-      "name": "SKILL_CanUnitTargetAlly",
+      "name": "SkillCanUnitTargetAlly",
       "address": "00554de0",
       "lines": [
         {
@@ -2220,7 +2220,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "SKILL_CanUnitTargetAlly",
+        "SkillCanUnitTargetAlly",
         "GetOwnerUnit",
         "IsAllyOf",
         "GetPartyIdFromUnit"
@@ -2247,7 +2247,7 @@
       ]
     },
     {
-      "name": "SUNIT_RelocateUnit",
+      "name": "RelocateUnit",
       "address": "00554ea0",
       "lines": [
         {
@@ -2257,22 +2257,22 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "SUNIT_RelocateUnit",
+        "RelocateUnit",
         "UnitGetRoom",
         "DungeonFindRoomGame",
         "GetUnitSizeX",
         "GetFreeCoordinatesWithNeighboorRooms",
         "GetCollisionMaskAt",
         "RoomLinkUnitToUpdateList",
-        "UNITS_UpdateRoomClientVisibility",
-        "SUNIT_GetClient",
+        "UpdateRoomClientVisibility",
+        "UnitGetClient",
         "DrlgRoomGetRoomCoordinates",
         "DrlgRoomGetLevelIdFromRoom",
-        "NET_D2GS_SERVER_Send_0x07_MapReveal",
+        "SendMapReveal",
         "GetPlayerData",
         "GetTickCount",
         "SetEventMapReveal",
-        "PETS_ManagePetsByType",
+        "PetsManagePetsByType",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2344,11 +2344,11 @@
         "GetFreeCoordinatesWithNeighboorRooms",
         "DrlgRoomGetLevelIdFromRoom",
         "CheckSpecialLevelCondition",
-        "SUNIT_RelocateUnit",
-        "SUNIT_GetClient",
-        "PLRMODES_MoveToLocation",
+        "RelocateUnit",
+        "UnitGetClient",
+        "PlrModesMoveToLocation",
         "GetCurrentLifePercentage",
-        "NET_D2GS_SERVER_Send_0x0D_UNITCHANGE_XY",
+        "SendUnitChangeXY",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2397,18 +2397,18 @@
         "SetSeed",
         "CreateDataItem",
         "SetItemSeeds",
-        "UNITS_IncrementUnitGUIDCounter",
-        "STRUCT_FillPlayerUnit",
-        "TARGETS_AddTargetToTrackingList",
+        "IncrementUnitGUIDCounter",
+        "FillPlayerUnit",
+        "AddTargetToTrackingList",
         "FillDataMonster",
         "AllocServerMemory",
         "memset",
         "ObjectsGetLine",
         "AllocStaticPath",
-        "OBJECT_InitializeObject",
-        "STRUCT_FillDataMissile",
-        "ITEM_InitializeDroppedItem",
-        "UNITS_PlaceUnitInRoom",
+        "InitObject",
+        "FillDataMissile",
+        "InitDroppedItem",
+        "PlaceUnitInRoom",
         "RemoveUnitCollision",
         "SetUnitCollisionPattern",
         "ChangeCollisionType",
@@ -2468,7 +2468,7 @@
       ]
     },
     {
-      "name": "ClearInteractOnFreePlayer",
+      "name": "sClearInteractOnFreePlayer",
       "address": "00555500",
       "lines": [
         {
@@ -2478,11 +2478,11 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "ClearInteractOnFreePlayer",
+        "sClearInteractOnFreePlayer",
         "FindUnitFromTable",
         "FreeSpecificAiForUnit",
-        "SUNITPROXY_RemovePlayerFromNpc",
-        "OBJMODE_OnWaypointFinish"
+        "RemovePlayerFromNpc",
+        "ObjmodeOnWaypointFinish"
       ],
       "usedTypes": [
         "D2MonsterAiStrc",
@@ -2502,7 +2502,7 @@
       ]
     },
     {
-      "name": "UNITS_UnlinkUnitFromRoom",
+      "name": "UnlinkUnitFromRoom",
       "address": "00555580",
       "lines": [
         {
@@ -2512,11 +2512,11 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_UnlinkUnitFromRoom",
-        "ClearInteractOnFreePlayer",
+        "UnlinkUnitFromRoom",
+        "sClearInteractOnFreePlayer",
         "RemoveCollision",
         "RemoveUnitFromRoom",
-        "UNITS_RemoveUnitFromHashTable",
+        "sRemoveUnitFromHashTable",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2554,23 +2554,23 @@
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
         "FreeServerUnit",
-        "UNITS_UnlinkUnitFromRoom",
+        "UnlinkUnitFromRoom",
         "FreeQuestDataList",
-        "UNIT_FreeUnitNodes",
-        "PLAYER_DestroyPortalPair",
-        "PARTY_RemoveUnitFromParty",
-        "PLAYER_FreeAllResources",
-        "FreePath",
-        "MONSTER_FreeUnitNodes",
+        "UnitFreeUnitNodes",
+        "DestroyPortalPair",
+        "RemoveUnitFromParty",
         "FreeAllResources",
-        "OBJECT_FreeObjectData",
+        "FreePath",
+        "MonsterFreeUnitNodes",
+        "FreeAllResources",
+        "FreeObjectData",
         "FreeStaticPath",
         "FreeServerMemory",
         "ClearMissileUnitData",
-        "ITEM_FreeItemInventoryAndTimers",
+        "FreeItemInventoryAndTimers",
         "Free",
-        "UNITEVENT_FreeAllEvents",
-        "SERVER_UnitQueuePacketFree",
+        "FreeAllEvents",
+        "UnitQueuePacketFree",
         "Free",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2636,11 +2636,11 @@
       "calledFunctions": [
         "SpawnUnitByType",
         "SpawnMonster",
-        "SERVER_InitUnitObject",
+        "InitUnitObject",
         "CreateUnit",
         "memset",
         "DrlgRoomGetLevelIdFromRoom",
-        "ITEM_InitItemBaseStats",
+        "InitItemBaseStats",
         "FreeServerUnit",
         "__security_check_cookie"
       ],
@@ -2690,7 +2690,7 @@
       ]
     },
     {
-      "name": "SUNIT_SpawnPresetUnit",
+      "name": "SpawnPresetUnit",
       "address": "00555910",
       "lines": [
         {
@@ -2700,7 +2700,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "SUNIT_SpawnPresetUnit",
+        "SpawnPresetUnit",
         "DrlgRoomGetRoomCoordinates",
         "SpawnUnitByType",
         "GetMonsterMapAi",
@@ -2732,7 +2732,7 @@
       ]
     },
     {
-      "name": "SUNIT_SpawnPresetUnitsForRoom",
+      "name": "SpawnPresetUnitsForRoom",
       "address": "005559a0",
       "lines": [
         {
@@ -2742,10 +2742,10 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "SUNIT_SpawnPresetUnitsForRoom",
+        "SpawnPresetUnitsForRoom",
         "GetPresetUnitsFromRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "SUNIT_SpawnPresetUnit"
+        "SpawnPresetUnit"
       ],
       "usedTypes": [
         "D2PresetUnitStrc",
@@ -2768,7 +2768,7 @@
       ]
     },
     {
-      "name": "UNITS_FreeInventoryItems",
+      "name": "FreeInventoryItems",
       "address": "00555ae0",
       "lines": [
         {
@@ -2778,14 +2778,14 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UNITS_FreeInventoryItems",
+        "FreeInventoryItems",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetFirstItem",
         "GetNextItem",
         "GetCarriedItem",
-        "ITEMMODE_UnequipItemStats",
+        "UnequipItemStats",
         "ItemGetItemDataD2InventoryGridType",
         "IsItemLocationValid",
         "Unknown5",
@@ -2822,7 +2822,7 @@
       ]
     },
     {
-      "name": "Clear_Unref_005de320",
+      "name": "Clear",
       "address": "005de320",
       "lines": [
         {
@@ -2832,8 +2832,8 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "Clear_Unref_005de320",
-        "SetupUpdateEvent_AttachEventSound"
+        "Clear",
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2852,7 +2852,7 @@
       ]
     },
     {
-      "name": "StaticInit_gnSeedCounter",
+      "name": "StaticInitGnSeedCounter",
       "address": "006caf60",
       "lines": [
         {
@@ -2862,7 +2862,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "StaticInit_gnSeedCounter",
+        "StaticInitGnSeedCounter",
         "GetTickCount"
       ],
       "dh": "81eddafa"

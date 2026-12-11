@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Game/SCmd.cpp",
   "functions": [
     {
-      "name": "SCMD_QueuePacketForClient",
+      "name": "sQueuePacketForClient",
       "address": "0053b280",
       "lines": [
         {
@@ -14,11 +14,11 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "SCMD_QueuePacketForClient",
-        "CLIENT_GetPacketList",
+        "sQueuePacketForClient",
+        "GetPacketList",
         "AllocServerMemory",
         "memset",
-        "SERVER_PutPacketInQueueList",
+        "PutPacketInQueueList",
         "memcpy"
       ],
       "usedTypes": [
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_SendStateCommand",
+      "name": "SendStateCommand",
       "address": "0053b320",
       "lines": [
         {
@@ -53,8 +53,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_SendStateCommand",
-        "SCMD_QueuePacketForClient"
+        "SendStateCommand",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x01_NEWGAME",
+      "name": "SendNewGame",
       "address": "0053b340",
       "lines": [
         {
@@ -83,9 +83,9 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x01_NEWGAME",
-        "ARENA_GetFlags",
-        "SCMD_QueuePacketForClient"
+        "SendNewGame",
+        "GetFlags",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x03_NEWACT",
+      "name": "SendNewAct",
       "address": "0053b390",
       "lines": [
         {
@@ -120,8 +120,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x03_NEWACT",
-        "SCMD_QueuePacketForClient"
+        "SendNewAct",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -159,7 +159,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_CMD_BYTE_INT",
+      "name": "SendCmdByteInt",
       "address": "0053b3d0",
       "lines": [
         {
@@ -169,8 +169,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_CMD_BYTE_INT",
-        "SCMD_QueuePacketForClient"
+        "SendCmdByteInt",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -199,7 +199,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x5F_PortalFlags",
+      "name": "SendPortalFlags",
       "address": "0053b400",
       "lines": [
         {
@@ -209,8 +209,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x5F_PortalFlags",
-        "SCMD_QueuePacketForClient"
+        "SendPortalFlags",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -235,7 +235,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x0C_UNITCHANGE",
+      "name": "SendUnitChange",
       "address": "0053b430",
       "lines": [
         {
@@ -245,8 +245,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x0C_UNITCHANGE",
-        "SCMD_QueuePacketForClient"
+        "SendUnitChange",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -287,7 +287,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x0E_UNITCHANGE_ID",
+      "name": "SendUnitChangeID",
       "address": "0053b470",
       "lines": [
         {
@@ -297,8 +297,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x0E_UNITCHANGE_ID",
-        "SCMD_QueuePacketForClient"
+        "SendUnitChangeID",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -339,7 +339,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x0D_UNITCHANGE_XY",
+      "name": "SendUnitChangeXY",
       "address": "0053b4b0",
       "lines": [
         {
@@ -349,11 +349,11 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x0D_UNITCHANGE_XY",
+        "SendUnitChangeXY",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SCMD_QueuePacketForClient"
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -404,7 +404,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x10_UNITCHANGE_IDPOS",
+      "name": "SendUnitChangeIDPos",
       "address": "0053b520",
       "lines": [
         {
@@ -414,8 +414,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x10_UNITCHANGE_IDPOS",
-        "SCMD_QueuePacketForClient"
+        "SendUnitChangeIDPos",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -465,7 +465,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x0F_UNITCHANGE_XYPOS",
+      "name": "SendUnitChangeXYPos",
       "address": "0053b570",
       "lines": [
         {
@@ -475,11 +475,11 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x0F_UNITCHANGE_XYPOS",
+        "SendUnitChangeXYPos",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SCMD_QueuePacketForClient"
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -534,7 +534,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x68_UNITCHANGE_MONSTERIDPATH",
+      "name": "SendUnitChangeMonsterIDPath",
       "address": "0053b5f0",
       "lines": [
         {
@@ -544,15 +544,15 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x68_UNITCHANGE_MONSTERIDPATH",
-        "CLIENT_GetGame",
+        "SendUnitChangeMonsterIDPath",
+        "GetGame",
         "FindUnitFromTable",
         "GetXPos",
         "GetYPos",
         "GetPathType",
         "StatsGetCurrentStat",
         "GetMaxDistance",
-        "SCMD_QueuePacketForClient"
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -598,7 +598,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x67_UNITCHANGE_MONSTERXYPATH",
+      "name": "SendUnitChangeMonsterXYPath",
       "address": "0053b710",
       "lines": [
         {
@@ -608,15 +608,15 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x67_UNITCHANGE_MONSTERXYPATH",
-        "CLIENT_GetGame",
+        "SendUnitChangeMonsterXYPath",
+        "GetGame",
         "FindUnitFromTable",
         "GetPathType",
         "GetLastPathPointX",
         "GetLastPathPointY",
         "StatsGetCurrentStat",
         "GetMaxDistance",
-        "SCMD_QueuePacketForClient"
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -662,7 +662,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x68_UNITCHANGE_MONSTERIDPATH_Ex",
+      "name": "SendUnitChangeMonsterIDPathEx",
       "address": "0053b7f0",
       "lines": [
         {
@@ -672,14 +672,14 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x68_UNITCHANGE_MONSTERIDPATH_Ex",
-        "CLIENT_GetGame",
+        "SendUnitChangeMonsterIDPathEx",
+        "GetGame",
         "FindUnitFromTable",
         "GetXPos",
         "GetYPos",
         "GetPathType",
         "StatsGetCurrentStat",
-        "SCMD_QueuePacketForClient"
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -733,7 +733,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x67_UNITCHANGE_MONSTERXYPATH_Ex",
+      "name": "SendUnitChangeMonsterXYPathEx",
       "address": "0053b910",
       "lines": [
         {
@@ -743,14 +743,14 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x67_UNITCHANGE_MONSTERXYPATH_Ex",
-        "CLIENT_GetGame",
+        "SendUnitChangeMonsterXYPathEx",
+        "GetGame",
         "FindUnitFromTable",
         "GetPathType",
         "GetLastPathPointX",
         "GetLastPathPointY",
         "StatsGetCurrentStat",
-        "SCMD_QueuePacketForClient"
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -804,7 +804,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x6A_UNITCHANGE_MONSTERIDNOPATH",
+      "name": "SendUnitChangeMonsterIDNoPath",
       "address": "0053b9f0",
       "lines": [
         {
@@ -814,8 +814,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x6A_UNITCHANGE_MONSTERIDNOPATH",
-        "SCMD_QueuePacketForClient"
+        "SendUnitChangeMonsterIDNoPath",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -856,7 +856,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x69_UNITCHANGE_MONSTERXYNOPATH",
+      "name": "SendUnitChangeMonsterXYNoPath",
       "address": "0053ba40",
       "lines": [
         {
@@ -866,8 +866,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x69_UNITCHANGE_MONSTERXYNOPATH",
-        "SCMD_QueuePacketForClient"
+        "SendUnitChangeMonsterXYNoPath",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -913,7 +913,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x6C_UNITCHANGE_MONSTERIDPOSITION",
+      "name": "SendUnitChangeMonsterIDPosition",
       "address": "0053baa0",
       "lines": [
         {
@@ -923,8 +923,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x6C_UNITCHANGE_MONSTERIDPOSITION",
-        "SCMD_QueuePacketForClient"
+        "SendUnitChangeMonsterIDPosition",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -974,7 +974,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x6B_UNITCHANGE_MONSTERXYPOSITION",
+      "name": "SendUnitChangeMonsterXYPosition",
       "address": "0053bb00",
       "lines": [
         {
@@ -984,8 +984,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x6B_UNITCHANGE_MONSTERXYPOSITION",
-        "SCMD_QueuePacketForClient"
+        "SendUnitChangeMonsterXYPosition",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1039,7 +1039,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x6D_UNITCHANGE_MONSTERNEUTRAL",
+      "name": "SendUnitChangeMonsterNeutral",
       "address": "0053bb70",
       "lines": [
         {
@@ -1049,8 +1049,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x6D_UNITCHANGE_MONSTERNEUTRAL",
-        "SCMD_QueuePacketForClient"
+        "SendUnitChangeMonsterNeutral",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1084,7 +1084,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x15_WarpXY",
+      "name": "SendWarpXY",
       "address": "0053bc10",
       "lines": [
         {
@@ -1094,8 +1094,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x15_WarpXY",
-        "SCMD_QueuePacketForClient"
+        "SendWarpXY",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1137,7 +1137,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x07_MapReveal",
+      "name": "SendMapReveal",
       "address": "0053bc50",
       "lines": [
         {
@@ -1147,8 +1147,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x07_MapReveal",
-        "SCMD_QueuePacketForClient"
+        "SendMapReveal",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1176,7 +1176,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x08_REMOVEROOM",
+      "name": "SendRemoveRoom",
       "address": "0053bc90",
       "lines": [
         {
@@ -1186,8 +1186,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x08_REMOVEROOM",
-        "SCMD_QueuePacketForClient"
+        "SendRemoveRoom",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1215,7 +1215,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x09_NEWUNIT",
+      "name": "SendNewUnit",
       "address": "0053bcd0",
       "lines": [
         {
@@ -1225,8 +1225,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x09_NEWUNIT",
-        "SCMD_QueuePacketForClient"
+        "SendNewUnit",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1268,7 +1268,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x51_NEWOBJECT",
+      "name": "SendNewObject",
       "address": "0053bd10",
       "lines": [
         {
@@ -1278,13 +1278,13 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x51_NEWOBJECT",
-        "CLIENT_GetGame",
+        "SendNewObject",
+        "GetGame",
         "FindUnitFromTable",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SCMD_QueuePacketForClient"
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1337,7 +1337,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x0A_REMOVEUNIT",
+      "name": "SendRemoveUnit",
       "address": "0053bda0",
       "lines": [
         {
@@ -1347,8 +1347,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x0A_REMOVEUNIT",
-        "SCMD_QueuePacketForClient"
+        "SendRemoveUnit",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1378,7 +1378,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x1A_0x1B_0x1C_Experience",
+      "name": "SendExperience",
       "address": "0053bdd0",
       "lines": [
         {
@@ -1388,8 +1388,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x1A_0x1B_0x1C_Experience",
-        "SCMD_QueuePacketForClient"
+        "SendExperience",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1413,7 +1413,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x1D_0x1E_0x1F_SetAttribute",
+      "name": "SendSetAttribute",
       "address": "0053be40",
       "lines": [
         {
@@ -1423,11 +1423,11 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x1D_0x1E_0x1F_SetAttribute",
+        "SendSetAttribute",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SCMD_QueuePacketForClient"
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1453,7 +1453,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x9E_0x9F_0xA0_MercAttribute",
+      "name": "SendMercAttribute",
       "address": "0053bee0",
       "lines": [
         {
@@ -1463,11 +1463,11 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x9E_0x9F_0xA0_MercAttribute",
+        "SendMercAttribute",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SCMD_QueuePacketForClient"
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1498,7 +1498,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0xA1_0xA2_0xA0_MercExperience",
+      "name": "SendMercExperience",
       "address": "0053bfd0",
       "lines": [
         {
@@ -1508,11 +1508,11 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0xA1_0xA2_0xA0_MercExperience",
+        "SendMercExperience",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SCMD_QueuePacketForClient"
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1547,7 +1547,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0xA3_PROGRESSIVE_SKILL",
+      "name": "SendProgressiveSkill",
       "address": "0053c0e0",
       "lines": [
         {
@@ -1557,8 +1557,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0xA3_PROGRESSIVE_SKILL",
-        "SCMD_QueuePacketForClient"
+        "SendProgressiveSkill",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1612,7 +1612,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0xAB_HEALTH_UPDATE",
+      "name": "SendHealthUpdate",
       "address": "0053c150",
       "lines": [
         {
@@ -1622,8 +1622,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0xAB_HEALTH_UPDATE",
-        "SCMD_QueuePacketForClient"
+        "SendHealthUpdate",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1652,7 +1652,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0xA5_FORCESTOPSKILL",
+      "name": "SendForceStopSkill",
       "address": "0053c190",
       "lines": [
         {
@@ -1662,8 +1662,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0xA5_FORCESTOPSKILL",
-        "SCMD_QueuePacketForClient"
+        "SendForceStopSkill",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1693,7 +1693,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x20_STATCHANGE_PLAYER",
+      "name": "SendStatChangePlayer",
       "address": "0053c1d0",
       "lines": [
         {
@@ -1703,11 +1703,11 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x20_STATCHANGE_PLAYER",
+        "SendStatChangePlayer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SCMD_QueuePacketForClient"
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1742,7 +1742,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x18_PLAYERCOMMONSTATCHANGE_BIG",
+      "name": "SendPlayerCommonStatChangeBig",
       "address": "0053c230",
       "lines": [
         {
@@ -1752,11 +1752,11 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x18_PLAYERCOMMONSTATCHANGE_BIG",
+        "SendPlayerCommonStatChangeBig",
         "InitBitBuffer",
         "WriteValueToBitBuffer",
         "GetNextPositon",
-        "SCMD_QueuePacketForClient",
+        "sQueuePacketForClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1811,7 +1811,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x95_PLAYERCOMMONSTATCHANGE_MEDIUM",
+      "name": "SendPlayerCommonStatChangeMedium",
       "address": "0053c320",
       "lines": [
         {
@@ -1821,11 +1821,11 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x95_PLAYERCOMMONSTATCHANGE_MEDIUM",
+        "SendPlayerCommonStatChangeMedium",
         "InitBitBuffer",
         "WriteValueToBitBuffer",
         "GetNextPositon",
-        "SCMD_QueuePacketForClient",
+        "sQueuePacketForClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1872,7 +1872,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x96_PLAYERCOMMONSTATCHANGE_SMALL",
+      "name": "SendPlayerCommonStatChangeSmall",
       "address": "0053c3f0",
       "lines": [
         {
@@ -1882,11 +1882,11 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x96_PLAYERCOMMONSTATCHANGE_SMALL",
+        "SendPlayerCommonStatChangeSmall",
         "InitBitBuffer",
         "WriteValueToBitBuffer",
         "GetNextPositon",
-        "SCMD_QueuePacketForClient",
+        "sQueuePacketForClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1925,7 +1925,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x21_SETSKILLLEVEL",
+      "name": "SendSetSkillLevel",
       "address": "0053c4a0",
       "lines": [
         {
@@ -1935,11 +1935,11 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x21_SETSKILLLEVEL",
+        "SendSetSkillLevel",
         "GetOwnerUnit",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "GetSkillBonus",
-        "SCMD_QueuePacketForClient"
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1974,7 +1974,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x22_UpdateItemSkill",
+      "name": "SendUpdateItemSkill",
       "address": "0053c520",
       "lines": [
         {
@@ -1984,11 +1984,11 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x22_UpdateItemSkill",
-        "CLIENT_GetGame",
+        "SendUpdateItemSkill",
+        "GetGame",
         "FindUnitFromTable",
         "StatsGetState",
-        "SCMD_QueuePacketForClient"
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2024,7 +2024,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x23_SetSkill",
+      "name": "SendSetSkill",
       "address": "0053c590",
       "lines": [
         {
@@ -2034,8 +2034,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x23_SetSkill",
-        "SCMD_QueuePacketForClient"
+        "SendSetSkill",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2073,7 +2073,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x94_SETALLSKILLS",
+      "name": "SendSetAllSkills",
       "address": "0053c5d0",
       "lines": [
         {
@@ -2083,14 +2083,14 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x94_SETALLSKILLS",
+        "SendSetAllSkills",
         "GetFirstSkill",
         "GetNext",
-        "CLIENT_GetGame",
+        "GetGame",
         "AllocServerMemory",
         "GetSkillLevel",
         "GetSkillId",
-        "SCMD_QueuePacketForClient",
+        "sQueuePacketForClient",
         "FreeServerMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2119,7 +2119,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_SendSkillTabBonusDelta",
+      "name": "SendSkillTabBonusDelta",
       "address": "0053c6f0",
       "lines": [
         {
@@ -2129,8 +2129,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_SendSkillTabBonusDelta",
-        "SCMD_QueuePacketForClient"
+        "SendSkillTabBonusDelta",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2169,7 +2169,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0053c730",
+      "name": "Unknown1",
       "address": "0053c730",
       "lines": [
         {
@@ -2179,12 +2179,12 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Unreferenced_0053c730"
+        "Unknown1"
       ],
       "dh": "31875f5a"
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x26_CHATSTART",
+      "name": "SendChatStart",
       "address": "0053c750",
       "lines": [
         {
@@ -2194,12 +2194,12 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x26_CHATSTART",
+        "SendChatStart",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SStrCopy",
-        "SCMD_QueuePacketForClient",
+        "sQueuePacketForClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -2222,7 +2222,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x5A_SYSTEMMSG",
+      "name": "SendSystemMsg",
       "address": "0053c850",
       "lines": [
         {
@@ -2232,11 +2232,11 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x5A_SYSTEMMSG",
+        "SendSystemMsg",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SCMD_QueuePacketForClient",
+        "sQueuePacketForClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -2259,7 +2259,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x27_NpcInfo",
+      "name": "SendNpcInfo",
       "address": "0053c8d0",
       "lines": [
         {
@@ -2269,8 +2269,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x27_NpcInfo",
-        "SCMD_QueuePacketForClient"
+        "SendNpcInfo",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2290,7 +2290,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x53_ACTTIMEOFDAY",
+      "name": "SendActTimeOfDay",
       "address": "0053c900",
       "lines": [
         {
@@ -2300,8 +2300,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x53_ACTTIMEOFDAY",
-        "SCMD_QueuePacketForClient"
+        "SendActTimeOfDay",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2321,7 +2321,7 @@
       ]
     },
     {
-      "name": "SCMD_QueueThreeBytePacket",
+      "name": "QueueThreeBytePacket",
       "address": "0053c930",
       "lines": [
         {
@@ -2331,8 +2331,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "SCMD_QueueThreeBytePacket",
-        "SCMD_QueuePacketForClient"
+        "QueueThreeBytePacket",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2351,7 +2351,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x5B_PlayerJoin",
+      "name": "SendPlayerJoin",
       "address": "0053c940",
       "lines": [
         {
@@ -2361,7 +2361,7 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x5B_PlayerJoin",
+        "SendPlayerJoin",
         "GetPlayerData",
         "memset",
         "StatsGetCurrentStat",
@@ -2370,8 +2370,8 @@
         "SStrCopy",
         "GetGuildTag",
         "GetGuildName",
-        "SCMD_QueuePacketForClient",
-        "PLAYERPETS_SendPetListToClient",
+        "sQueuePacketForClient",
+        "SendPetListToClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -2397,7 +2397,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x5C_REMOVECLIENT",
+      "name": "SendRemoveClient",
       "address": "0053ca90",
       "lines": [
         {
@@ -2407,8 +2407,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x5C_REMOVECLIENT",
-        "SCMD_QueuePacketForClient"
+        "SendRemoveClient",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2428,7 +2428,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x77_TRADEREQUEST",
+      "name": "SendTradeRequest",
       "address": "0053cab0",
       "lines": [
         {
@@ -2438,8 +2438,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x77_TRADEREQUEST",
-        "SCMD_QueuePacketForClient"
+        "SendTradeRequest",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2459,7 +2459,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x78_TRADENAME",
+      "name": "SendTradeName",
       "address": "0053cad0",
       "lines": [
         {
@@ -2469,8 +2469,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x78_TRADENAME",
-        "SCMD_QueuePacketForClient",
+        "SendTradeName",
+        "sQueuePacketForClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -2491,7 +2491,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x7A_UPDATEPET",
+      "name": "SendUpdatePet",
       "address": "0053cb30",
       "lines": [
         {
@@ -2501,8 +2501,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x7A_UPDATEPET",
-        "SCMD_QueuePacketForClient"
+        "SendUpdatePet",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2540,7 +2540,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x81_UPDATEPETPARAMS",
+      "name": "SendUpdatePetParams",
       "address": "0053cb80",
       "lines": [
         {
@@ -2550,8 +2550,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x81_UPDATEPETPARAMS",
-        "SCMD_QueuePacketForClient"
+        "SendUpdatePetParams",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2597,7 +2597,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x79_TRADEGOLD",
+      "name": "SendTradeGold",
       "address": "0053cbe0",
       "lines": [
         {
@@ -2607,8 +2607,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x79_TRADEGOLD",
-        "SCMD_QueuePacketForClient"
+        "SendTradeGold",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2633,7 +2633,7 @@
       ]
     },
     {
-      "name": "SCMD_ShouldSendLifeUpdate",
+      "name": "sShouldSendLifeUpdate",
       "address": "0053cc10",
       "lines": [
         {
@@ -2643,7 +2643,7 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "SCMD_ShouldSendLifeUpdate"
+        "sShouldSendLifeUpdate"
       ],
       "usedTypes": [
         "D2PartyDataStrc",
@@ -2662,7 +2662,7 @@
       ]
     },
     {
-      "name": "SCMD_ShouldSendPetLifeUpdate",
+      "name": "sShouldSendPetLifeUpdate",
       "address": "0053cc40",
       "lines": [
         {
@@ -2672,9 +2672,9 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "SCMD_ShouldSendPetLifeUpdate",
+        "sShouldSendPetLifeUpdate",
         "GetOwnerUnit",
-        "SCMD_ShouldSendLifeUpdate"
+        "sShouldSendLifeUpdate"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2697,7 +2697,7 @@
       ]
     },
     {
-      "name": "SCMD_ShouldSendPartyLifeUpdate",
+      "name": "sShouldSendPartyLifeUpdate",
       "address": "0053cc90",
       "lines": [
         {
@@ -2707,12 +2707,12 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "SCMD_ShouldSendPartyLifeUpdate",
+        "sShouldSendPartyLifeUpdate",
         "GetGamePointer",
         "GetPartyIdFromUnit",
         "GetPlayerData",
         "AllocServerMemory",
-        "SCMD_ShouldSendLifeUpdate"
+        "sShouldSendLifeUpdate"
       ],
       "usedTypes": [
         "D2PartyDataStrc",
@@ -2744,7 +2744,7 @@
       ]
     },
     {
-      "name": "SCMD_DispatchUnitPartyData",
+      "name": "sDispatchUnitPartyData",
       "address": "0053cd80",
       "lines": [
         {
@@ -2754,9 +2754,9 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "SCMD_DispatchUnitPartyData",
-        "SCMD_ShouldSendPartyLifeUpdate",
-        "SCMD_ShouldSendPetLifeUpdate",
+        "sDispatchUnitPartyData",
+        "sShouldSendPartyLifeUpdate",
+        "sShouldSendPetLifeUpdate",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2787,7 +2787,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo",
+      "name": "SendAllyPartyInfo0x90PartyAutoMapInfo",
       "address": "0053cdf0",
       "lines": [
         {
@@ -2797,16 +2797,16 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo",
+        "SendAllyPartyInfo0x90PartyAutoMapInfo",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetCurrentLifePercentage",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "CLIENTS_GetControlUnit",
-        "SCMD_DispatchUnitPartyData",
-        "SCMD_QueuePacketForClient",
+        "ClientGetControlUnit",
+        "sDispatchUnitPartyData",
+        "sQueuePacketForClient",
         "GetCollisionDistance",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit"
@@ -2833,7 +2833,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX",
+      "name": "SendItemUnitEx",
       "address": "0053cef0",
       "lines": [
         {
@@ -2843,13 +2843,13 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX",
+        "SendItemUnitEx",
         "GetItemComponent",
         "GetItemDataD2ItemFlag",
         "EditItemDataItemFlag",
         "SerializeItem",
-        "SCMD_QueuePacketForClient",
-        "Send0x9DAllSocketedItems",
+        "sQueuePacketForClient",
+        "SendAllSocketedItems",
         "__security_check_cookie",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2893,7 +2893,7 @@
       ]
     },
     {
-      "name": "Send0x9DRemoveItemFromContainer",
+      "name": "SendRemoveItemFromContainer",
       "address": "0053d010",
       "lines": [
         {
@@ -2903,15 +2903,15 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9DRemoveItemFromContainer",
-        "SUNIT_GetClient",
+        "SendRemoveItemFromContainer",
+        "UnitGetClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetContainingInventoryPage",
         "GetItemDataPreviousPage",
         "SetItemDataPage",
-        "NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX"
+        "SendItemUnitEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2941,7 +2941,7 @@
       ]
     },
     {
-      "name": "Send0x9DItemEquip",
+      "name": "SendItemEquip",
       "address": "0053d090",
       "lines": [
         {
@@ -2951,8 +2951,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9DItemEquip",
-        "NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX"
+        "SendItemEquip",
+        "SendItemUnitEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2980,7 +2980,7 @@
       ]
     },
     {
-      "name": "Send0x9DIndirectSwapBodyItem",
+      "name": "SendIndirectSwapBodyItem",
       "address": "0053d0b0",
       "lines": [
         {
@@ -2990,8 +2990,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9DIndirectSwapBodyItem",
-        "NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX"
+        "SendIndirectSwapBodyItem",
+        "SendItemUnitEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3019,7 +3019,7 @@
       ]
     },
     {
-      "name": "Send0x9DItemUnequip",
+      "name": "SendItemUnequip",
       "address": "0053d0d0",
       "lines": [
         {
@@ -3029,8 +3029,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9DItemUnequip",
-        "NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX"
+        "SendItemUnequip",
+        "SendItemUnitEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3058,7 +3058,7 @@
       ]
     },
     {
-      "name": "Send0x9DItemSwapBodyItem",
+      "name": "SendItemSwapBodyItem",
       "address": "0053d0f0",
       "lines": [
         {
@@ -3068,8 +3068,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9DItemSwapBodyItem",
-        "NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX"
+        "SendItemSwapBodyItem",
+        "SendItemUnitEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3097,7 +3097,7 @@
       ]
     },
     {
-      "name": "Send0x9DItemWeaponSwitch",
+      "name": "SendItemWeaponSwitch",
       "address": "0053d110",
       "lines": [
         {
@@ -3107,8 +3107,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9DItemWeaponSwitch",
-        "NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX"
+        "SendItemWeaponSwitch",
+        "SendItemUnitEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3136,7 +3136,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x3E_UpdateItemStats",
+      "name": "SendUpdateItemStats",
       "address": "0053d130",
       "lines": [
         {
@@ -3146,12 +3146,12 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x3E_UpdateItemStats",
+        "SendUpdateItemStats",
         "InitBitBuffer",
         "WriteValueBySize",
         "WriteValueToBitBuffer",
         "GetNextPositon",
-        "SCMD_QueuePacketForClient",
+        "sQueuePacketForClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -3192,7 +3192,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x3F_SETSPELLICON",
+      "name": "SendSetSpellIcon",
       "address": "0053d220",
       "lines": [
         {
@@ -3202,8 +3202,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x3F_SETSPELLICON",
-        "SCMD_QueuePacketForClient"
+        "SendSetSpellIcon",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3243,7 +3243,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x40_ITEMSETFLAG",
+      "name": "SendItemSetFlag",
       "address": "0053d270",
       "lines": [
         {
@@ -3253,8 +3253,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x40_ITEMSETFLAG",
-        "SCMD_QueuePacketForClient"
+        "SendItemSetFlag",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3283,7 +3283,7 @@
       ]
     },
     {
-      "name": "Send0x9DItemAutoUnequip",
+      "name": "SendItemAutoUnequip",
       "address": "0053d2c0",
       "lines": [
         {
@@ -3293,8 +3293,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9DItemAutoUnequip",
-        "NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX"
+        "SendItemAutoUnequip",
+        "SendItemUnitEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3322,7 +3322,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x42_DESTROYHANDITEM",
+      "name": "SendDestroyHandItem",
       "address": "0053d2e0",
       "lines": [
         {
@@ -3332,8 +3332,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x42_DESTROYHANDITEM",
-        "SCMD_QueuePacketForClient"
+        "SendDestroyHandItem",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3354,7 +3354,7 @@
       ]
     },
     {
-      "name": "Send0x9DItemInSocket",
+      "name": "SendItemInSocket",
       "address": "0053d330",
       "lines": [
         {
@@ -3364,8 +3364,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9DItemInSocket",
-        "NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX"
+        "SendItemInSocket",
+        "SendItemUnitEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3393,7 +3393,7 @@
       ]
     },
     {
-      "name": "Send0x9DItemMoveToBodyLoc",
+      "name": "SendItemMoveToBodyLoc",
       "address": "0053d350",
       "lines": [
         {
@@ -3403,8 +3403,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9DItemMoveToBodyLoc",
-        "NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX"
+        "SendItemMoveToBodyLoc",
+        "SendItemUnitEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3432,7 +3432,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x47_ITEMUPDATEMODIFIERS",
+      "name": "SendItemUpdateModifiers",
       "address": "0053d370",
       "lines": [
         {
@@ -3442,8 +3442,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x47_ITEMUPDATEMODIFIERS",
-        "SCMD_QueuePacketForClient"
+        "SendItemUpdateModifiers",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3463,7 +3463,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x48_ITEMUPDATEREQUIREMENTSMET",
+      "name": "SendItemUpdateRequirementsMet",
       "address": "0053d3c0",
       "lines": [
         {
@@ -3473,8 +3473,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x48_ITEMUPDATEREQUIREMENTSMET",
-        "SCMD_QueuePacketForClient"
+        "SendItemUpdateRequirementsMet",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3510,7 +3510,7 @@
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
         "SendUpdateItemPacket",
-        "NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX"
+        "SendItemUnitEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3538,7 +3538,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x7D_SETITEMBROKEN",
+      "name": "SendSetItemBroken",
       "address": "0053d440",
       "lines": [
         {
@@ -3548,8 +3548,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x7D_SETITEMBROKEN",
-        "SCMD_QueuePacketForClient"
+        "SendSetItemBroken",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3582,7 +3582,7 @@
       ]
     },
     {
-      "name": "Send0x9DItemCopyToCursor",
+      "name": "SendItemCopyToCursor",
       "address": "0053d4b0",
       "lines": [
         {
@@ -3592,8 +3592,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9DItemCopyToCursor",
-        "NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX"
+        "SendItemCopyToCursor",
+        "SendItemUnitEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3621,7 +3621,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x4D_SKILL_XY",
+      "name": "SendSkillXY",
       "address": "0053d4d0",
       "lines": [
         {
@@ -3631,8 +3631,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x4D_SKILL_XY",
-        "SCMD_QueuePacketForClient"
+        "SendSkillXY",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3683,7 +3683,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x4C_UnitCastSkill_Target_0x4D_UnitCastSkill_XY",
+      "name": "SendUnitCastSkillTarget0x4DUnitCastSkillXY",
       "address": "0053d530",
       "lines": [
         {
@@ -3693,11 +3693,11 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x4C_UnitCastSkill_Target_0x4D_UnitCastSkill_XY",
-        "CLIENT_GetGame",
+        "SendUnitCastSkillTarget0x4DUnitCastSkillXY",
+        "GetGame",
         "FindUnitFromTable",
-        "SCMD_QueuePacketForClient",
-        "CLIENTS_GetControlUnit",
+        "sQueuePacketForClient",
+        "ClientGetControlUnit",
         "UnitGetRoom",
         "DrlgRoomGetAdjacentRoomsList",
         "GetYSP1",
@@ -3756,7 +3756,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo",
+      "name": "SendPlayerQuestInfo",
       "address": "0053d670",
       "lines": [
         {
@@ -3766,9 +3766,9 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo",
+        "SendPlayerQuestInfo",
         "CopyQuestBitBuffer",
-        "SCMD_QueuePacketForClient",
+        "sQueuePacketForClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -3807,7 +3807,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x62_INTERACTION_STOP",
+      "name": "SendInteractionStop",
       "address": "0053d6d0",
       "lines": [
         {
@@ -3817,8 +3817,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x62_INTERACTION_STOP",
-        "SCMD_QueuePacketForClient"
+        "SendInteractionStop",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3851,7 +3851,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD",
+      "name": "SendGameQuestRecord",
       "address": "0053d700",
       "lines": [
         {
@@ -3861,8 +3861,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD",
-        "SCMD_QueuePacketForClient"
+        "SendGameQuestRecord",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3881,7 +3881,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x5D_QuestState",
+      "name": "SendQuestState",
       "address": "0053d710",
       "lines": [
         {
@@ -3891,8 +3891,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x5D_QuestState",
-        "SCMD_QueuePacketForClient"
+        "SendQuestState",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3911,7 +3911,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x2A_NpcTransaction",
+      "name": "SendNpcTransaction",
       "address": "0053d740",
       "lines": [
         {
@@ -3921,8 +3921,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x2A_NpcTransaction",
-        "SCMD_QueuePacketForClient"
+        "SendNpcTransaction",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3959,7 +3959,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x2C_PlaySound",
+      "name": "SendPlaySound",
       "address": "0053d780",
       "lines": [
         {
@@ -3969,8 +3969,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x2C_PlaySound",
-        "SCMD_QueuePacketForClient"
+        "SendPlaySound",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3989,7 +3989,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x4E_ADDTOMERCENARYLIST",
+      "name": "SendAddToMercenaryList",
       "address": "0053d7b0",
       "lines": [
         {
@@ -3999,8 +3999,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x4E_ADDTOMERCENARYLIST",
-        "SCMD_QueuePacketForClient"
+        "SendAddToMercenaryList",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4019,7 +4019,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x50_QuestSpecial",
+      "name": "SendQuestSpecial",
       "address": "0053d7e0",
       "lines": [
         {
@@ -4029,8 +4029,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x50_QuestSpecial",
-        "SCMD_QueuePacketForClient",
+        "SendQuestSpecial",
+        "sQueuePacketForClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -4052,7 +4052,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x5E_QUESTPICKS",
+      "name": "SendQuestPickS",
       "address": "0053d830",
       "lines": [
         {
@@ -4062,8 +4062,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x5E_QUESTPICKS",
-        "SCMD_QueuePacketForClient"
+        "SendQuestPickS",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4082,7 +4082,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x52_PlayerQuestLog",
+      "name": "SendPlayerQuestLog",
       "address": "0053d840",
       "lines": [
         {
@@ -4092,8 +4092,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x52_PlayerQuestLog",
-        "SCMD_QueuePacketForClient"
+        "SendPlayerQuestLog",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4112,7 +4112,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x11_UnitDoOverlay",
+      "name": "SendUnitDoOverlay",
       "address": "0053d850",
       "lines": [
         {
@@ -4122,9 +4122,9 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "PLAYER_SendOverlayToClient",
-        "NET_D2GS_SERVER_Send_0x11_UnitDoOverlay",
-        "SCMD_QueuePacketForClient"
+        "PlayerSendOverlayToClient",
+        "SendUnitDoOverlay",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4154,7 +4154,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x57_CHANGEMONSTERUNIT",
+      "name": "SendChangeMonsterUnit",
       "address": "0053d880",
       "lines": [
         {
@@ -4164,8 +4164,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x57_CHANGEMONSTERUNIT",
-        "SCMD_QueuePacketForClient"
+        "SendChangeMonsterUnit",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4207,7 +4207,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x58_ITEMACCEPT",
+      "name": "SendItemAccept",
       "address": "0053d8d0",
       "lines": [
         {
@@ -4217,8 +4217,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x58_ITEMACCEPT",
-        "SCMD_QueuePacketForClient"
+        "SendItemAccept",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4238,7 +4238,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x60_SETWARPDEST",
+      "name": "SendSetWarpDest",
       "address": "0053d900",
       "lines": [
         {
@@ -4248,9 +4248,9 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x60_SETWARPDEST",
+        "SendSetWarpDest",
         "GetObjectPortalFlags",
-        "SCMD_QueuePacketForClient"
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4270,7 +4270,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x61_CanGoToAct",
+      "name": "SendCanGoToAct",
       "address": "0053d940",
       "lines": [
         {
@@ -4280,8 +4280,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x61_CanGoToAct",
-        "SCMD_QueuePacketForClient"
+        "SendCanGoToAct",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4301,7 +4301,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x63_WAYPOINTLIST",
+      "name": "SendWaypointList",
       "address": "0053d960",
       "lines": [
         {
@@ -4311,8 +4311,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x63_WAYPOINTLIST",
-        "SCMD_QueuePacketForClient",
+        "SendWaypointList",
+        "sQueuePacketForClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -4333,7 +4333,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x65_SCORE_UPDATE",
+      "name": "SendScoreUpdate",
       "address": "0053d9c0",
       "lines": [
         {
@@ -4343,8 +4343,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x65_SCORE_UPDATE",
-        "SCMD_QueuePacketForClient"
+        "SendScoreUpdate",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4369,7 +4369,7 @@
       ]
     },
     {
-      "name": "SCMD_Unused_HaltLine2740",
+      "name": "HaltLine2740",
       "address": "0053d9f0",
       "lines": [
         {
@@ -4379,7 +4379,7 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "SCMD_Unused_HaltLine2740",
+        "HaltLine2740",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -4387,7 +4387,7 @@
       "dh": "2b741f78"
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x73_MissileData",
+      "name": "SendMissileData",
       "address": "0053da10",
       "lines": [
         {
@@ -4397,8 +4397,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x73_MissileData",
-        "SCMD_QueuePacketForClient"
+        "SendMissileData",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4418,7 +4418,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x74_SYNCHDEADBODY",
+      "name": "SendSynchDeadBody",
       "address": "0053da40",
       "lines": [
         {
@@ -4428,8 +4428,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x74_SYNCHDEADBODY",
-        "SCMD_QueuePacketForClient"
+        "SendSynchDeadBody",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4458,7 +4458,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x75_UPDATEROSTER",
+      "name": "SendUpdateRoster",
       "address": "0053da90",
       "lines": [
         {
@@ -4468,13 +4468,13 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x75_UPDATEROSTER",
-        "SUNIT_GetClient",
+        "SendUpdateRoster",
+        "UnitGetClient",
         "StatsGetCurrentStat",
         "GetPartyId",
-        "PLAYERLIST_GetFlags",
-        "PLAYERLIST_IsPartied",
-        "SCMD_QueuePacketForClient"
+        "GetFlags",
+        "IsPartied",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4496,7 +4496,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x7B_SYNCHOTKEYS",
+      "name": "SendSyncHotkeys",
       "address": "0053db20",
       "lines": [
         {
@@ -4506,8 +4506,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x7B_SYNCHOTKEYS",
-        "SCMD_QueuePacketForClient"
+        "SendSyncHotkeys",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4541,7 +4541,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x7E_LoadMonsterCof",
+      "name": "SendLoadMonsterCof",
       "address": "0053db70",
       "lines": [
         {
@@ -4551,8 +4551,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x7E_LoadMonsterCof",
-        "SCMD_QueuePacketForClient"
+        "SendLoadMonsterCof",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4572,7 +4572,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x82_PortalOwnership",
+      "name": "SendPortalOwnership",
       "address": "0053db90",
       "lines": [
         {
@@ -4582,12 +4582,12 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x82_PortalOwnership",
+        "SendPortalOwnership",
         "FindUnitFromTable",
         "GetUnitGUIDFromUnitTimerArg",
         "GetPlayerData",
         "SStrCopy",
-        "SCMD_QueuePacketForClient",
+        "sQueuePacketForClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -4620,7 +4620,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x83_Unused",
+      "name": "SendUnknown1",
       "address": "0053dc20",
       "lines": [
         {
@@ -4630,9 +4630,9 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x83_Unused",
+        "SendUnknown1",
         "memcpy",
-        "SCMD_QueuePacketForClient",
+        "sQueuePacketForClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -4669,7 +4669,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x84_Unused",
+      "name": "SendUnknown2",
       "address": "0053dcc0",
       "lines": [
         {
@@ -4679,9 +4679,9 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x84_Unused",
+        "SendUnknown2",
         "memcpy",
-        "SCMD_QueuePacketForClient",
+        "sQueuePacketForClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -4711,7 +4711,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x88_Unused",
+      "name": "SendUnknown3",
       "address": "0053dd20",
       "lines": [
         {
@@ -4721,9 +4721,9 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x88_Unused",
+        "SendUnknown3",
         "memcpy",
-        "SCMD_QueuePacketForClient",
+        "sQueuePacketForClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -4760,7 +4760,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x8B_PlayerRelationship",
+      "name": "SendPlayerRelationship",
       "address": "0053ddc0",
       "lines": [
         {
@@ -4770,8 +4770,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x8B_PlayerRelationship",
-        "SCMD_QueuePacketForClient"
+        "SendPlayerRelationship",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4795,7 +4795,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x8C_PLAYERFLAGS_Argument",
+      "name": "SendPlayerFlagsArgument",
       "address": "0053ddf0",
       "lines": [
         {
@@ -4805,9 +4805,9 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x8C_PLAYERFLAGS_Argument",
-        "SUNIT_GetClient",
-        "SCMD_QueuePacketForClient"
+        "SendPlayerFlagsArgument",
+        "UnitGetClient",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4832,7 +4832,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x8C_RelationshipUpdate_Sender",
+      "name": "SendRelationshipUpdateSender",
       "address": "0053de20",
       "lines": [
         {
@@ -4842,7 +4842,7 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x8C_RelationshipUpdate_Sender",
+        "SendRelationshipUpdateSender",
         "IterateAllUnits"
       ],
       "usedTypes": [
@@ -4872,7 +4872,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x8C_PLAYERFLAGS",
+      "name": "SendPlayerFlags",
       "address": "0053de50",
       "lines": [
         {
@@ -4882,9 +4882,9 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x8C_PLAYERFLAGS",
-        "SUNIT_GetClient",
-        "SCMD_QueuePacketForClient"
+        "SendPlayerFlags",
+        "UnitGetClient",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4914,7 +4914,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x8D_PLAYERPARTY_Argument",
+      "name": "SendPlayerPartyArgument",
       "address": "0053de90",
       "lines": [
         {
@@ -4924,9 +4924,9 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x8D_PLAYERPARTY_Argument",
-        "SUNIT_GetClient",
-        "SCMD_QueuePacketForClient"
+        "SendPlayerPartyArgument",
+        "UnitGetClient",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -4951,7 +4951,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x8D_AssignPlayerToParty_Sender",
+      "name": "SendAssignPlayerToPartySender",
       "address": "0053dec0",
       "lines": [
         {
@@ -4961,7 +4961,7 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x8D_AssignPlayerToParty_Sender",
+        "SendAssignPlayerToPartySender",
         "GetPartyId",
         "IterateAllUnits"
       ],
@@ -4983,7 +4983,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x8D_PLAYERPARTY",
+      "name": "SendPlayerParty",
       "address": "0053df00",
       "lines": [
         {
@@ -4993,10 +4993,10 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x8D_PLAYERPARTY",
+        "SendPlayerParty",
         "GetPartyId",
-        "SUNIT_GetClient",
-        "SCMD_QueuePacketForClient"
+        "UnitGetClient",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -5016,7 +5016,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x8E_LINKDEADBODY_Argument",
+      "name": "SendLinkDeadBodyArgument",
       "address": "0053df50",
       "lines": [
         {
@@ -5026,9 +5026,9 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x8E_LINKDEADBODY_Argument",
-        "SUNIT_GetClient",
-        "SCMD_QueuePacketForClient"
+        "SendLinkDeadBodyArgument",
+        "UnitGetClient",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -5053,7 +5053,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender",
+      "name": "SendCorpseAssignSender",
       "address": "0053df80",
       "lines": [
         {
@@ -5063,7 +5063,7 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender",
+        "SendCorpseAssignSender",
         "IterateAllUnits"
       ],
       "usedTypes": [
@@ -5092,7 +5092,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x8E_CorpseAssign",
+      "name": "SendCorpseAssign",
       "address": "0053dfb0",
       "lines": [
         {
@@ -5102,8 +5102,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x8E_CorpseAssign",
-        "SCMD_QueuePacketForClient"
+        "SendCorpseAssign",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -5131,7 +5131,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x89_QUESTEVENTTRIGGER",
+      "name": "SendQuestEventTrigger",
       "address": "0053dfe0",
       "lines": [
         {
@@ -5141,8 +5141,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x89_QUESTEVENTTRIGGER",
-        "SCMD_QueuePacketForClient"
+        "SendQuestEventTrigger",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -5161,7 +5161,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x8A_NpcWantsInteract",
+      "name": "SendNpcWantsInteract",
       "address": "0053dff0",
       "lines": [
         {
@@ -5171,8 +5171,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x8A_NpcWantsInteract",
-        "SCMD_QueuePacketForClient"
+        "SendNpcWantsInteract",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -5191,7 +5191,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x8F_HEARTBEAT_PING",
+      "name": "SendHeartbeatPing",
       "address": "0053e020",
       "lines": [
         {
@@ -5201,8 +5201,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x8F_HEARTBEAT_PING",
-        "SCMD_QueuePacketForClient"
+        "SendHeartbeatPing",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -5222,7 +5222,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x91_WELCOME_BACK",
+      "name": "SendWelcomeBack",
       "address": "0053e060",
       "lines": [
         {
@@ -5232,8 +5232,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x91_WELCOME_BACK",
-        "SCMD_QueuePacketForClient",
+        "SendWelcomeBack",
+        "sQueuePacketForClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -5256,7 +5256,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x98_SETSPAWNERMONSTER",
+      "name": "SendSetSpawnerMonster",
       "address": "0053e0a0",
       "lines": [
         {
@@ -5266,8 +5266,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x98_SETSPAWNERMONSTER",
-        "SCMD_QueuePacketForClient"
+        "SendSetSpawnerMonster",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -5292,7 +5292,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x9B_MercReviveCost",
+      "name": "SendMercReviveCost",
       "address": "0053e0e0",
       "lines": [
         {
@@ -5302,8 +5302,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x9B_MercReviveCost",
-        "SCMD_QueuePacketForClient"
+        "SendMercReviveCost",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -5328,7 +5328,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x97_WeaponSwitch",
+      "name": "SendWeaponSwitch",
       "address": "0053e110",
       "lines": [
         {
@@ -5338,8 +5338,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x97_WeaponSwitch",
-        "SCMD_QueuePacketForClient"
+        "SendWeaponSwitch",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -5354,7 +5354,7 @@
       ]
     },
     {
-      "name": "GAME_SendNearbyUnitPositionPacket",
+      "name": "SendNearbyUnitPositionPacket",
       "address": "0053e130",
       "lines": [
         {
@@ -5364,8 +5364,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "GAME_SendNearbyUnitPositionPacket",
-        "CLIENT_GetDispatchList"
+        "SendNearbyUnitPositionPacket",
+        "GetDispatchList"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -5383,7 +5383,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0xA4_PRELOAD_MONSTER",
+      "name": "SendPreloadMonster",
       "address": "0053e1a0",
       "lines": [
         {
@@ -5393,8 +5393,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0xA4_PRELOAD_MONSTER",
-        "SCMD_QueuePacketForClient"
+        "SendPreloadMonster",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -5414,7 +5414,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0xA6_DATATABLEUPDATE",
+      "name": "SendDataTableUpdate",
       "address": "0053e1c0",
       "lines": [
         {
@@ -5424,12 +5424,12 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0xA6_DATATABLEUPDATE",
+        "SendDataTableUpdate",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "memcpy",
-        "SCMD_QueuePacketForClient",
+        "sQueuePacketForClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -5462,7 +5462,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0xA7_UNITSTATE_ON_EX",
+      "name": "SendUnitStateOnEx",
       "address": "0053e260",
       "lines": [
         {
@@ -5472,8 +5472,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0xA7_UNITSTATE_ON_EX",
-        "SCMD_QueuePacketForClient"
+        "SendUnitStateOnEx",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -5502,7 +5502,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0xA9_UNITSTATE_OFF_EX",
+      "name": "SendUnitStateOffEx",
       "address": "0053e290",
       "lines": [
         {
@@ -5512,8 +5512,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0xA9_UNITSTATE_OFF_EX",
-        "SCMD_QueuePacketForClient"
+        "SendUnitStateOffEx",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -5542,7 +5542,7 @@
       ]
     },
     {
-      "name": "SCMD_WriteBooleanToBitBuffer",
+      "name": "WriteBooleanToBitBuffer",
       "address": "0053e2c0",
       "lines": [
         {
@@ -5552,7 +5552,7 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "SCMD_WriteBooleanToBitBuffer",
+        "WriteBooleanToBitBuffer",
         "WriteValueToBitBuffer"
       ],
       "usedTypes": [
@@ -5571,7 +5571,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0xAC_AddMonster",
+      "name": "SendAddMonster",
       "address": "0053e2e0",
       "lines": [
         {
@@ -5581,7 +5581,7 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0xAC_AddMonster",
+        "SendAddMonster",
         "GetXPos",
         "GetYPos",
         "GetHpPercent128",
@@ -5599,7 +5599,7 @@
         "GetStatList",
         "CopyStatsToBuffer",
         "GetNextPositon",
-        "SCMD_QueuePacketForClient",
+        "sQueuePacketForClient",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -5631,7 +5631,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0xAE_WARDENDATA",
+      "name": "SendWardenData",
       "address": "0053e840",
       "lines": [
         {
@@ -5641,9 +5641,9 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0xAE_WARDENDATA",
+        "SendWardenData",
         "memcpy",
-        "SCMD_QueuePacketForClient",
+        "sQueuePacketForClient",
         "__security_check_cookie",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -5672,7 +5672,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0xAA_AddUnit_0xA8_SetState",
+      "name": "SendAddUnit0xA8SetState",
       "address": "0053e8d0",
       "lines": [
         {
@@ -5682,8 +5682,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0xAA_AddUnit_0xA8_SetState",
-        "SCMD_QueuePacketForClient"
+        "SendAddUnit0xA8SetState",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -5706,7 +5706,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x59_AssignPlayer",
+      "name": "SendAssignPlayer",
       "address": "0053e8f0",
       "lines": [
         {
@@ -5716,13 +5716,13 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x59_AssignPlayer",
+        "SendAssignPlayer",
         "SStrCopy",
-        "SCMD_QueuePacketForClient",
-        "CLIENTS_GetControlUnit",
-        "CLIENT_GetGame",
+        "sQueuePacketForClient",
+        "ClientGetControlUnit",
+        "GetGame",
         "FindUnitFromTable",
-        "NET_D2GS_SERVER_Send_0x75_UPDATEROSTER",
+        "SendUpdateRoster",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -5762,7 +5762,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x19_STATCHANGE_CONTROL_GOLD_BYTE_DELTA",
+      "name": "SendStatChangeControlGoldByteDelta",
       "address": "0053e9b0",
       "lines": [
         {
@@ -5772,8 +5772,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x19_STATCHANGE_CONTROL_GOLD_BYTE_DELTA",
-        "SCMD_QueuePacketForClient"
+        "SendStatChangeControlGoldByteDelta",
+        "sQueuePacketForClient"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -5797,7 +5797,7 @@
       ]
     },
     {
-      "name": "Send0x9DAllSocketedItems",
+      "name": "SendAllSocketedItems",
       "address": "0053ea50",
       "lines": [
         {
@@ -5807,14 +5807,14 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9DAllSocketedItems",
+        "SendAllSocketedItems",
         "GetItemsTxtHasInv",
         "CheckFlag",
         "GetFirstItem",
         "GetNextItem",
         "GetCarriedItem",
         "SetServerSideFlag",
-        "NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX"
+        "SendItemUnitEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -5838,7 +5838,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_Send_0x9C_ITEMEX",
+      "name": "SendItemEx",
       "address": "0053eae0",
       "lines": [
         {
@@ -5848,15 +5848,15 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x9C_ITEMEX",
-        "CLIENTS_GetControlUnit",
+        "SendItemEx",
+        "ClientGetControlUnit",
         "GetItemComponent",
         "GetItemDataD2ItemFlag",
         "EditItemDataItemFlag",
         "memset",
         "SerializeItem",
-        "SCMD_QueuePacketForClient",
-        "Send0x9DAllSocketedItems",
+        "sQueuePacketForClient",
+        "SendAllSocketedItems",
         "__security_check_cookie",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -5896,7 +5896,7 @@
       ]
     },
     {
-      "name": "Send0x9CItemAddToGround",
+      "name": "SendItemAddToGround",
       "address": "0053ec00",
       "lines": [
         {
@@ -5906,8 +5906,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9CItemAddToGround",
-        "NET_D2GS_SERVER_Send_0x9C_ITEMEX"
+        "SendItemAddToGround",
+        "SendItemEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -5931,7 +5931,7 @@
       ]
     },
     {
-      "name": "Send0x9CItemPickedFromGround",
+      "name": "SendItemPickedFromGround",
       "address": "0053ec20",
       "lines": [
         {
@@ -5941,14 +5941,14 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9CItemPickedFromGround",
-        "SUNIT_GetClient",
+        "SendItemPickedFromGround",
+        "UnitGetClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SetXForStaticUnit",
         "SetYForStaticUnit",
-        "NET_D2GS_SERVER_Send_0x9C_ITEMEX"
+        "SendItemEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -5977,7 +5977,7 @@
       ]
     },
     {
-      "name": "Send0x9CItemDroppedToGround",
+      "name": "SendItemDroppedToGround",
       "address": "0053ec90",
       "lines": [
         {
@@ -5987,12 +5987,12 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9CItemDroppedToGround",
-        "SUNIT_GetClient",
+        "SendItemDroppedToGround",
+        "UnitGetClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_D2GS_SERVER_Send_0x9C_ITEMEX"
+        "SendItemEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -6021,7 +6021,7 @@
       ]
     },
     {
-      "name": "Send0x9CItemOnGround",
+      "name": "SendItemOnGround",
       "address": "0053ecf0",
       "lines": [
         {
@@ -6031,12 +6031,12 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9CItemOnGround",
-        "SUNIT_GetClient",
+        "SendItemOnGround",
+        "UnitGetClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_D2GS_SERVER_Send_0x9C_ITEMEX"
+        "SendItemEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -6065,7 +6065,7 @@
       ]
     },
     {
-      "name": "Send0x9CItemPutInContainer",
+      "name": "SendItemPutInContainer",
       "address": "0053ed50",
       "lines": [
         {
@@ -6075,12 +6075,12 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9CItemPutInContainer",
-        "SUNIT_GetClient",
+        "SendItemPutInContainer",
+        "UnitGetClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_D2GS_SERVER_Send_0x9C_ITEMEX"
+        "SendItemEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -6109,7 +6109,7 @@
       ]
     },
     {
-      "name": "Send0x9CItemAddQuantity",
+      "name": "SendItemAddQuantity",
       "address": "0053edb0",
       "lines": [
         {
@@ -6119,12 +6119,12 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9CItemAddQuantity",
-        "SUNIT_GetClient",
+        "SendItemAddQuantity",
+        "UnitGetClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_D2GS_SERVER_Send_0x9C_ITEMEX"
+        "SendItemEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -6153,7 +6153,7 @@
       ]
     },
     {
-      "name": "Send0x9CItemSwapInContainer",
+      "name": "SendItemSwapInContainer",
       "address": "0053ee10",
       "lines": [
         {
@@ -6163,12 +6163,12 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9CItemSwapInContainer",
-        "SUNIT_GetClient",
+        "SendItemSwapInContainer",
+        "UnitGetClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_D2GS_SERVER_Send_0x9C_ITEMEX"
+        "SendItemEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -6197,7 +6197,7 @@
       ]
     },
     {
-      "name": "Send0x9CItemPutInBelt",
+      "name": "SendItemPutInBelt",
       "address": "0053ee70",
       "lines": [
         {
@@ -6207,12 +6207,12 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9CItemPutInBelt",
-        "SUNIT_GetClient",
+        "SendItemPutInBelt",
+        "UnitGetClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_D2GS_SERVER_Send_0x9C_ITEMEX"
+        "SendItemEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -6241,7 +6241,7 @@
       ]
     },
     {
-      "name": "Send0x9CItemRemoveFromBelt",
+      "name": "SendItemRemoveFromBelt",
       "address": "0053eed0",
       "lines": [
         {
@@ -6251,8 +6251,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9CItemRemoveFromBelt",
-        "NET_D2GS_SERVER_Send_0x9C_ITEMEX"
+        "SendItemRemoveFromBelt",
+        "SendItemEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -6280,7 +6280,7 @@
       ]
     },
     {
-      "name": "Send0x9CItemSwapInBelt",
+      "name": "SendItemSwapInBelt",
       "address": "0053eef0",
       "lines": [
         {
@@ -6290,8 +6290,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9CItemSwapInBelt",
-        "NET_D2GS_SERVER_Send_0x9C_ITEMEX"
+        "SendItemSwapInBelt",
+        "SendItemEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -6319,7 +6319,7 @@
       ]
     },
     {
-      "name": "Send0x9CItemToCursor",
+      "name": "SendItemToCursor",
       "address": "0053ef10",
       "lines": [
         {
@@ -6329,8 +6329,8 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9CItemToCursor",
-        "NET_D2GS_SERVER_Send_0x9C_ITEMEX"
+        "SendItemToCursor",
+        "SendItemEx"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -6353,7 +6353,7 @@
       ]
     },
     {
-      "name": "Send0x9CItemHandleInShop",
+      "name": "SendItemHandleInShop",
       "address": "0053ef30",
       "lines": [
         {
@@ -6363,10 +6363,10 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "Send0x9CItemHandleInShop",
+        "SendItemHandleInShop",
         "CheckItemDataItemQualityIsMagicOrBetter",
         "CheckItemFlag",
-        "NET_D2GS_SERVER_Send_0x9C_ITEMEX",
+        "SendItemEx",
         "GetContainingInventoryPage",
         "GetItemDataPreviousPage",
         "SetItemDataPage"
@@ -6399,7 +6399,7 @@
       ]
     },
     {
-      "name": "STRING_CheckIfStringLengthDoNotExceedSize",
+      "name": "StringCheckIfStringLengthDoNotExceedSize",
       "address": "0053efc0",
       "lines": [
         {
@@ -6409,7 +6409,7 @@
       ],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "STRING_CheckIfStringLengthDoNotExceedSize"
+        "StringCheckIfStringLengthDoNotExceedSize"
       ],
       "usedTypes": [
         "int32_t"
@@ -6427,12 +6427,12 @@
       ]
     },
     {
-      "name": "thunk_NET_D2GS_SERVER_Send_0x5A_EventMessages",
+      "name": "SendEventMessagesThunk",
       "address": "0054aa30",
       "lines": [],
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_SERVER_Send_0x5A_SYSTEMMSG"
+        "SendSystemMsg"
       ],
       "usedTypes": [
         "D2ClientStrc",

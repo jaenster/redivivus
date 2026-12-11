@@ -12,7 +12,7 @@
 
 namespace D2Game { namespace UNIT { namespace Party {
 
-// ChangeGoldForPlayer as PARTY_SplitGoldToPartyMembers expands it for the lone-player share.
+// ChangeGoldForPlayer as SplitGoldToPartyMembers expands it for the lone-player share.
 // The exported ChangeGoldForPlayer keeps its own body: built on this twin, VC8 emits it as a call.
 static inline void ChangeGoldForPlayerInline(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nGoldDifference) {
     if (!pUnit) {

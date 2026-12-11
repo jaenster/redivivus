@@ -2659,9 +2659,9 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2TimerStrc {
     /* 0x14 */ int32_t nArg1; // passed to the timer callback as arg 4; mostly 0, sometimes an item GUID (was typed fnTimerCallback* as nUnitGid)
     /* 0x18 */ int32_t nArg2; // Second timer argument, passed to the callback as nArg2 (asm: Dispatch* PUSH [timer+0x18])
     /* 0x1C */ struct D2TimerStrc * pNextTimerList; // next timer in the type/frame bucket list; also the free-list link inside a pool
-    /* 0x20 */ struct D2TimerStrc * pPrevTimerList; // previous timer in the type/frame bucket list (EVENT_RemoveAndRecycleTimer, SetEventInternal)
+    /* 0x20 */ struct D2TimerStrc * pPrevTimerList; // previous timer in the type/frame bucket list (sRemoveAndRecycleTimer, SetEventInternal)
     /* 0x24 */ struct D2TimerStrc * pNextTimerOnUnit; // the next timer assigned to this unit
-    /* 0x28 */ struct D2TimerStrc * pPrevTimerOnUnit; // previous timer on the same unit: EVENT_AllocTimerToUnit stores the new head into the old head's +0x28
+    /* 0x28 */ struct D2TimerStrc * pPrevTimerOnUnit; // previous timer on the same unit: sAllocTimerToUnit stores the new head into the old head's +0x28
     /* 0x2C */ BOOL (__fastcall *nfpTimerFunction)(::SGAMEDATA *, struct D2UnitStrc *, eD2TimerTypeDWORD, int32_t, int32_t); // function called when the timer ends
 }; __pragma(pack(pop)) D2_PACKED_END
 
@@ -2683,32 +2683,32 @@ void __fastcall SetEvent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int eTi
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // Walks pUnit's timer list (UNIT::SUnit::GetTimerList, then pNextTimerOnUnit) and
-// removes and recycles (EVENT_RemoveAndRecycleTimer) every timer whose nTimerType equals
+// removes and recycles (sRemoveAndRecycleTimer) every timer whose nTimerType equals
 // nTimerType and, when nArg1 != 0, whose nArg1 (D2TimerStrc+0x14) equals nArg1. It fires
-// nothing; callers that want an immediate run call EVENT_TriggerImmediate afterwards.
-// The 00540e73-00540e8c loop only calls EVENT_RemoveAndRecycleTimer.
-void __fastcall EVENT_RemoveUnitTimersByType(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD nTimerType, int32_t nArg1);
-// Removes timers matching both eTimerType and fpTimerFunction from a unit's timer list. Used for custom callback cleanup when a specific timer/callback pair needs cancellation (e.g., map reveal timer removal). Walks pNextTimerOnUnit and calls EVENT_RemoveAndRecycleTimer on matches.
-void __fastcall EVENT_RemoveCustomTimer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, fpTimerFunctionUnit nfpTimerFunction);
-// Removes all timers from a unit's timer list by walking pNextTimerOnUnit chain and calling EVENT_RemoveAndRecycleTimer on each. Clears pUnit reference and resets the unit's timer list head to NULL. Called when a unit dies or is freed.
-void __fastcall EVENT_FreeAllTimersForUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-// Wrapper around EVENT_FreeAllTimersForUnit that checks if the unit has any timers before clearing. Ensures the unit's timer list is set to NULL regardless of whether timers existed. Called during unit initialization to ensure clean state.
-void __fastcall EVENT_ClearTimerList(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-// Frees the entire timer queue infrastructure on game shutdown. Walks pTimerList chain to free all timer pools (each 0x7088 bytes), then frees the D2TimerQueueStrc itself (0xA20 bytes) and sets pGame->pTimerQueue to NULL. Called by GAME_DestroyGame.
+// nothing; callers that want an immediate run call TriggerImmediate afterwards.
+// The 00540e73-00540e8c loop only calls sRemoveAndRecycleTimer.
+void __fastcall RemoveUnitTimersByType(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD nTimerType, int32_t nArg1);
+// Removes timers matching both eTimerType and fpTimerFunction from a unit's timer list. Used for custom callback cleanup when a specific timer/callback pair needs cancellation (e.g., map reveal timer removal). Walks pNextTimerOnUnit and calls sRemoveAndRecycleTimer on matches.
+void __fastcall RemoveCustomTimer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, fpTimerFunctionUnit nfpTimerFunction);
+// Removes all timers from a unit's timer list by walking pNextTimerOnUnit chain and calling sRemoveAndRecycleTimer on each. Clears pUnit reference and resets the unit's timer list head to NULL. Called when a unit dies or is freed.
+void __fastcall FreeAllTimersForUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+// Wrapper around FreeAllTimersForUnit that checks if the unit has any timers before clearing. Ensures the unit's timer list is set to NULL regardless of whether timers existed. Called during unit initialization to ensure clean state.
+void __fastcall ClearTimerList(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+// Frees the entire timer queue infrastructure on game shutdown. Walks pTimerList chain to free all timer pools (each 0x7088 bytes), then frees the D2TimerQueueStrc itself (0xA20 bytes) and sets pGame->pTimerQueue to NULL. Called by DestroyGame.
 // @sourcefile .\GAME\Event.cpp
-void __fastcall EVENT_FreeTimerQueue(::SGAMEDATA * pGame);
-// Initializes the event/timer system for a new game. Frees any existing timer queue, allocates D2TimerQueueStrc (0xA20 = 5 unit types * 64 frame buckets * 4 bytes + metadata), allocates first 600-timer pool, and sets pGame->pTimerQueue. Called by GAME_CreateBattleNetGame and GAME_CreateSingleplayerGame.
+void __fastcall FreeTimerQueue(::SGAMEDATA * pGame);
+// Initializes the event/timer system for a new game. Frees any existing timer queue, allocates D2TimerQueueStrc (0xA20 = 5 unit types * 64 frame buckets * 4 bytes + metadata), allocates first 600-timer pool, and sets pGame->pTimerQueue. Called by CreateBattleNetGame and CreateSingleplayerGame.
 // @sourcefile .\GAME\Event.cpp
-void __fastcall EVENT_AllocTimerQueue(::SGAMEDATA * pGame);
+void __fastcall AllocTimerQueue(::SGAMEDATA * pGame);
 // Main timer dispatch loop called every game frame at 25 FPS. Iterates all 5 unit types (missile→player→monster→object→item) and processes both immediate timers (pTimerListByType) and frame-scheduled timers (pActiveTimersByType bucket hash). Each unit type calls its type-specific dispatcher which invokes default callbacks or custom fpTimerFunction handlers.
-void __fastcall EVENT_DispatchAllTimers(::SGAMEDATA * pGame);
+void __fastcall DispatchAllTimers(::SGAMEDATA * pGame);
 // Checks if a timer of the specified type already exists on a unit. Walks the unit's timer linked list (pNextTimerOnUnit) and returns the earliest scheduled frame number if a matching timer type is found, 0 if not found. Used to prevent duplicate timers on units.
-uint32_t __fastcall EVENT_GetTimerFrame(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType);
-// Triggers a timer for immediate execution without going through the scheduler. Calls EVENT_TriggerTimerInternal with NULL fpFunction (use default callback), nTimerType < 15 enforced. Used when animation ends or mode changes need instant callback invocation.
-void __fastcall EVENT_TriggerImmediate(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD nTimerType, int32_t nArg1, int32_t nArg2);
-// Triggers an immediate timer with a custom callback function. Calls EVENT_TriggerTimerInternal with the supplied fpTimerFunction. Unused in the codebase (0 call sites), but provided as API symmetry with EVENT_TriggerImmediate.
-void __fastcall EVENT_TriggerWithCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD nTimerType, fpTimerFunctionUnit pfnTimer, int32_t nArg1, int32_t nArg2);
-// Specialized variant of SetEvent that accepts a custom fpTimerFunction callback. Used for map reveal timer which needs a specific callback (PLAYER_CancelMapReveal). Calls SetEventInternal with non-NULL fpFunction, overriding the default type dispatcher.
+uint32_t __fastcall GetTimerFrame(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType);
+// Triggers a timer for immediate execution without going through the scheduler. Calls sTriggerTimerInternal with NULL fpFunction (use default callback), nTimerType < 15 enforced. Used when animation ends or mode changes need instant callback invocation.
+void __fastcall TriggerImmediate(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD nTimerType, int32_t nArg1, int32_t nArg2);
+// Triggers an immediate timer with a custom callback function. Calls sTriggerTimerInternal with the supplied fpTimerFunction. Unused in the codebase (0 call sites), but provided as API symmetry with TriggerImmediate.
+void __fastcall TriggerWithCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD nTimerType, fpTimerFunctionUnit pfnTimer, int32_t nArg1, int32_t nArg2);
+// Specialized variant of SetEvent that accepts a custom fpTimerFunction callback. Used for map reveal timer which needs a specific callback (PlayerCancelMapReveal). Calls SetEventInternal with non-NULL fpFunction, overriding the default type dispatcher.
 void __fastcall SetEventMapReveal(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nFrame, fpTimerFunctionUnit fpFunction, int32_t nArg1, int32_t nArg2);
 #endif // D2_MODULE_D2Game
 // 12 internal functions (defined in .cpp)

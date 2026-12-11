@@ -155,8 +155,8 @@ static void __fastcall SendQuestStatePacket(uint8_t bStateByte, D2QuestDataStrc 
     aPacketFrame.nFilterStatus = bStateByte;
     aPacketFrame.nPacketId = ']';
     aPacketFrame.nQuestId = '\x10';
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q2.cpp", 0x238);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x5D_QuestState(pClient, &aPacketFrame);
+    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q2.cpp", 0x238);
+    GAME::SCmd::SendQuestState(pClient, &aPacketFrame);
 }
 
 // Q19_Callback_04 (Khalim's Will). Item-interaction handler fired when player handles a Khalim relic / assembled Khalim's Will. Gates on QUEST_AbleGoToAct3=Completed and quest not already Completed. Inspects which of the 4 relics (Flail 0x20316671, Eye 0x20796571, Brain 0x20726271, Heart 0x20726871) and the combined Khalim's Will (0x20326671) the player holds, plus sub-steps 0x02-0x07, then sends the appropriate SendQuestStatePacket message. Reads quest state only; no SetQuestState here.
@@ -509,7 +509,7 @@ BOOL __fastcall ObjOpKhalimsRelicPortalDrop1(D2ObjectOperateFnArg * pOperation) 
       if (pDVar1->nKhalimsEyeCount > 0) {
         int iHeartDropIdx = 0;
         do {
-          pDroppedUnit = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, &nDropResult, nullptr, -1, 1);
+          pDroppedUnit = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, &nDropResult, nullptr, -1, 1);
           if (pDroppedUnit) {
             pDVar1->nKhalimsBrainCount++;
             pDVar1->bKhalimsBrainDropped = 1;
@@ -554,7 +554,7 @@ BOOL __fastcall ObjOpKhalimsRelicPortalDrop2(D2ObjectOperateFnArg * pOperation) 
       if (pDVar1->nKhalimsEyeCount > 0) {
         int iEyeDropIdx = 0;
         do {
-          pDroppedUnit = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, &nDropResult, nullptr, -1, 1);
+          pDroppedUnit = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, &nDropResult, nullptr, -1, 1);
           if (pDroppedUnit) {
             pDVar1->nKhalimsFlailCount++;
             pDVar1->bKhalimsFlailDropped = 1;
@@ -599,7 +599,7 @@ BOOL __fastcall ObjOpKhalimsRelicPortalDrop3(D2ObjectOperateFnArg * pOperation) 
       if (pDVar1->nKhalimsEyeCount > 0) {
         int iBrainDropIdx = 0;
         do {
-          pDroppedUnit = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, &nDropResult, nullptr, -1, 1);
+          pDroppedUnit = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, &nDropResult, nullptr, -1, 1);
           if (pDroppedUnit) {
             pDVar1->nKhalimsHeartCount++;
             pDVar1->bKhalimsHeartDropped = 1;

@@ -106,7 +106,7 @@
       ]
     },
     {
-      "name": "PARTY_UpdateNextPartyId",
+      "name": "sUpdateNextPartyId",
       "address": "005400b0",
       "lines": [
         {
@@ -116,7 +116,7 @@
       ],
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
-        "PARTY_UpdateNextPartyId"
+        "sUpdateNextPartyId"
       ],
       "usedTypes": [
         "D2UnitPartyControlSub",
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "name": "PARTY_CreateParty",
+      "name": "CreateParty",
       "address": "00540100",
       "lines": [
         {
@@ -143,9 +143,9 @@
       ],
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
-        "PARTY_CreateParty",
+        "CreateParty",
         "AllocServerMemory",
-        "PARTY_UpdateNextPartyId",
+        "sUpdateNextPartyId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -167,7 +167,7 @@
       ]
     },
     {
-      "name": "PARTY_FreePartyMembers",
+      "name": "sFreePartyMembers",
       "address": "00540180",
       "lines": [
         {
@@ -177,11 +177,11 @@
       ],
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
-        "PARTY_FreePartyMembers",
+        "sFreePartyMembers",
         "FreeServerMemory",
         "FindUnitFromTable",
         "SendAllPlayersPartyInfo",
-        "NET_D2GS_SERVER_Send_0x8D_PLAYERPARTY",
+        "SendPlayerParty",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -206,7 +206,7 @@
       ]
     },
     {
-      "name": "PARTY_DisbandParty",
+      "name": "DisbandParty",
       "address": "00540220",
       "lines": [
         {
@@ -216,11 +216,11 @@
       ],
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
-        "PARTY_DisbandParty",
+        "DisbandParty",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "PARTY_FreePartyMembers"
+        "sFreePartyMembers"
       ],
       "usedTypes": [
         "D2UnitPartyControl",
@@ -242,7 +242,7 @@
       ]
     },
     {
-      "name": "FindPartyControlSub",
+      "name": "sFindPartyControlSub",
       "address": "00540290",
       "lines": [
         {
@@ -252,7 +252,7 @@
       ],
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
-        "FindPartyControlSub",
+        "sFindPartyControlSub",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -275,7 +275,7 @@
       ]
     },
     {
-      "name": "CheckUnitGUIDInAllPartyControlSubs",
+      "name": "sCheckUnitGUIDInAllPartyControlSubs",
       "address": "005402d0",
       "lines": [
         {
@@ -285,7 +285,7 @@
       ],
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
-        "CheckUnitGUIDInAllPartyControlSubs",
+        "sCheckUnitGUIDInAllPartyControlSubs",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -308,7 +308,7 @@
       ]
     },
     {
-      "name": "PARTY_AddUnitToParty",
+      "name": "AddUnitToParty",
       "address": "00540320",
       "lines": [
         {
@@ -318,12 +318,12 @@
       ],
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
-        "PARTY_AddUnitToParty",
-        "CheckUnitGUIDInAllPartyControlSubs",
+        "AddUnitToParty",
+        "sCheckUnitGUIDInAllPartyControlSubs",
         "AllocServerMemory",
-        "NET_D2GS_SERVER_Send_0x8D_AssignPlayerToParty_Sender",
+        "SendAssignPlayerToPartySender",
         "FindUnitFromTable",
-        "PARTYSCREEN_ClearHostileRelation",
+        "PartyScreenClearHostileRelation",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -423,7 +423,7 @@
       ]
     },
     {
-      "name": "PARTY_CountLivingUnitsCallback",
+      "name": "CountLivingUnitsCallback",
       "address": "005404f0",
       "lines": [
         {
@@ -433,7 +433,7 @@
       ],
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
-        "PARTY_CountLivingUnitsCallback",
+        "CountLivingUnitsCallback",
         "CheckForModeZeroDeath"
       ],
       "usedTypes": [
@@ -457,7 +457,7 @@
       ]
     },
     {
-      "name": "ExecuteFunctionForEveryPartyMember",
+      "name": "ExecuteFuncForEveryPartyMember",
       "address": "00540510",
       "lines": [
         {
@@ -467,7 +467,7 @@
       ],
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
-        "ExecuteFunctionForEveryPartyMember",
+        "ExecuteFuncForEveryPartyMember",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -503,7 +503,7 @@
       ]
     },
     {
-      "name": "PARTY_IteratePartyMembersInSameLevel",
+      "name": "IteratePartyMembersInSameLevel",
       "address": "005405a0",
       "lines": [
         {
@@ -513,11 +513,11 @@
       ],
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
-        "PARTY_IteratePartyMembersInSameLevel",
+        "IteratePartyMembersInSameLevel",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetPartyId",
-        "FindPartyControlSub",
+        "sFindPartyControlSub",
         "FindUnitFromTable"
       ],
       "usedTypes": [
@@ -551,7 +551,7 @@
       ]
     },
     {
-      "name": "GoldCalculations",
+      "name": "sGoldCalculations",
       "address": "00540650",
       "lines": [
         {
@@ -561,7 +561,7 @@
       ],
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
-        "GoldCalculations",
+        "sGoldCalculations",
         "GetInventoryGoldLimit",
         "StatsGetCurrentStat"
       ],
@@ -602,11 +602,11 @@
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
         "BroadcastAutomapAllyPartyInfo",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "GetPartyId",
-        "FindPartyControlSub",
+        "sFindPartyControlSub",
         "FindUnitFromTable",
-        "NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo"
+        "SendAllyPartyInfo0x90PartyAutoMapInfo"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -667,7 +667,7 @@
       ]
     },
     {
-      "name": "PARTY_RemoveUnitFromParty",
+      "name": "RemoveUnitFromParty",
       "address": "005407a0",
       "lines": [
         {
@@ -677,14 +677,14 @@
       ],
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
-        "PARTY_RemoveUnitFromParty",
+        "RemoveUnitFromParty",
         "GetPartyIdFromUnit",
-        "FindPartyControlSub",
+        "sFindPartyControlSub",
         "SendAllPlayersPartyInfo",
-        "NET_D2GS_SERVER_Send_0x8D_PLAYERPARTY",
+        "SendPlayerParty",
         "FreeServerMemory",
         "CountPartyControlSubSize",
-        "PARTY_DisbandParty",
+        "DisbandParty",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -724,7 +724,7 @@
         "GetPartiedUnitsLevelSum",
         "GetPartyId",
         "StatsGetCurrentStat",
-        "PARTY_IteratePartyMembersInSameLevel"
+        "IteratePartyMembersInSameLevel"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -745,7 +745,7 @@
       ]
     },
     {
-      "name": "PARTY_GetLivingPartyMemberCountInSameLevel",
+      "name": "GetLivingPartyMemberCountInSameLevel",
       "address": "005408e0",
       "lines": [
         {
@@ -755,8 +755,8 @@
       ],
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
-        "PARTY_GetLivingPartyMemberCountInSameLevel",
-        "PARTY_IteratePartyMembersInSameLevel"
+        "GetLivingPartyMemberCountInSameLevel",
+        "IteratePartyMembersInSameLevel"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -776,7 +776,7 @@
       ]
     },
     {
-      "name": "PARTY_SplitGoldToPartyMembers",
+      "name": "SplitGoldToPartyMembers",
       "address": "00540900",
       "lines": [
         {
@@ -786,20 +786,20 @@
       ],
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
-        "PARTY_SplitGoldToPartyMembers",
-        "PARTY_IteratePartyMembersInSameLevel",
+        "SplitGoldToPartyMembers",
+        "IteratePartyMembersInSameLevel",
         "GetInventoryGoldLimit",
         "StatsGetCurrentStat",
         "AddUnitStat",
         "SetUnitStat",
         "GetPartyId",
-        "FindPartyControlSub",
+        "sFindPartyControlSub",
         "ChangeGoldForPlayer",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "FindUnitFromTable",
         "GetAnimMode",
-        "GoldCalculations"
+        "sGoldCalculations"
       ],
       "usedTypes": [
         "D2RoomStrc",

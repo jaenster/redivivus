@@ -519,7 +519,7 @@
       "namespace": "D2Game::Quests::QUESTS::A3Q1",
       "calledFunctions": [
         "StateHandlerPlayTomeHandInSound",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -670,8 +670,8 @@
         "GetQuestDataByQuestNoInternal",
         "GetPlayerData",
         "GetQuestState",
-        "SetupUpdateEvent_AttachEventSound",
-        "ITEM_RewardItemToDrop",
+        "InitUpdateEventAttachEventSound",
+        "RewardItemToDrop",
         "ChangeAnimMode",
         "SetStateFlag",
         "SetStateAndBroadcast"
@@ -878,7 +878,7 @@
         "GetQuestState",
         "HasQuestItem",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember",
+        "ExecuteFuncForEveryPartyMember",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber"

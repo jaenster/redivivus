@@ -451,7 +451,7 @@
       "calledFunctions": [
         "OnMonsterKilled",
         "GetFirstClientOfGame",
-        "CLIENTS_GetControlUnit",
+        "ClientGetControlUnit",
         "GetOwnerData",
         "FindUnitFromTable",
         "CheckMonsterType",
@@ -612,7 +612,7 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "OnNpcInteraction",
-        "CLIENT_GetGame",
+        "GetGame",
         "sDispatchBroadcast"
       ],
       "usedTypes": [
@@ -937,15 +937,15 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "sRemoveItemFromInventory",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "SetServerSideFlag",
         "GetContainingInventoryPage",
         "SetItemDataPreviousPage",
-        "Send0x9DRemoveItemFromContainer",
-        "ITEMMODE_DeleteItemFromInventory",
+        "SendRemoveItemFromContainer",
+        "DeleteItemFromInventory",
         "GetItemXPosition",
-        "ITEMMODE_TakeItemFromBodyLoc",
-        "ITEMMODE_RemoveItemIfOnCursor",
+        "TakeItemFromBodyLoc",
+        "RemoveItemIfOnCursor",
         "SetCursorItem"
       ],
       "usedTypes": [
@@ -1029,7 +1029,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
@@ -1038,7 +1038,7 @@
         "QUEST_SendQuestUpdateToPlayer_HaltTail",
         "GetDenMonstersLeftToKillCount",
         "GetRemainingPrisonersCount",
-        "NET_D2GS_SERVER_Send_0x5D_QuestState"
+        "SendQuestState"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -1337,7 +1337,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "CopyQuestBitBuffer",
-        "NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD",
+        "SendGameQuestRecord",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1370,10 +1370,10 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "NpcWantsInteract",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "GetAct",
         "GetPlayerData",
-        "NET_D2GS_SERVER_Send_0x8A_NpcWantsInteract",
+        "SendNpcWantsInteract",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1906,7 +1906,7 @@
       "calledFunctions": [
         "sMarkNPCsAsIntroduced",
         "GetPlayerData",
-        "INTRONPC_SetSpokenWithNPC_Intro2"
+        "IntroNPCSetSpokenWithNPCIntro2"
       ],
       "usedTypes": [
         "D2UnitDataPlayerInteractedNPCStrc",
@@ -1948,7 +1948,7 @@
       "calledFunctions": [
         "sSetActNpcIntroFlags",
         "GetPlayerData",
-        "INTRONPC_SetSpokenWithNPC_Intro2"
+        "IntroNPCSetSpokenWithNPCIntro2"
       ],
       "usedTypes": [
         "D2UnitDataPlayerInteractedNPCStrc",
@@ -1985,7 +1985,7 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "sIntroNPCFillInPacketWithIntroNpcIds",
-        "INTRONPC_CheckIfSpokenWithNPC_Intro2"
+        "IntroNPCCheckIfSpokenWithNPCIntro2"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x91",
@@ -2027,8 +2027,8 @@
         "IntroNPCFillInPacketWithIntroNpcIdsInAct",
         "GetPlayerData",
         "sIntroNPCFillInPacketWithIntroNpcIds",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x91_WELCOME_BACK",
+        "UnitGetClient",
+        "SendWelcomeBack",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -2351,7 +2351,7 @@
         "AllocDrlgDelete",
         "RemoveCollisionVector",
         "RemoveUnitFromRoom",
-        "ITEM_DeleteItemAndFreeUnit"
+        "DeleteItemAndFreeUnit"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2417,8 +2417,8 @@
       "calledFunctions": [
         "SendQuestInfoToUnit",
         "GetPlayerData",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo"
+        "UnitGetClient",
+        "SendPlayerQuestInfo"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -2457,7 +2457,7 @@
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -2500,8 +2500,8 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "SendNpcInfoPacket",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x27_NpcInfo"
+        "UnitGetClient",
+        "SendNpcInfo"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2537,9 +2537,9 @@
       "calledFunctions": [
         "SendQuestInfoAndEventTrigger",
         "GetPlayerData",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo",
-        "NET_D2GS_SERVER_Send_0x89_QUESTEVENTTRIGGER"
+        "UnitGetClient",
+        "SendPlayerQuestInfo",
+        "SendQuestEventTrigger"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -2609,11 +2609,11 @@
       "calledFunctions": [
         "SendNpcGossipPacket",
         "AllocTxtMessageForPacket0x27",
-        "SUNIT_GetClient",
-        "CLIENT_GetGame",
+        "UnitGetClient",
+        "GetGame",
         "sDispatchBroadcast",
         "BuildPacket0x27Messages",
-        "NET_D2GS_SERVER_Send_0x27_NpcInfo",
+        "SendNpcInfo",
         "FreeTxtMessageForPacket0x27",
         "SendGameQuestRecordPrepare"
       ],
@@ -2725,8 +2725,8 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "SendQuestState",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x5D_QuestState"
+        "UnitGetClient",
+        "SendQuestState"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2761,8 +2761,8 @@
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x5D_QuestState"
+        "UnitGetClient",
+        "SendQuestState"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -3216,8 +3216,8 @@
       "calledFunctions": [
         "RefreshQuestDataForUnit",
         "GetPlayerData",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo",
+        "UnitGetClient",
+        "SendPlayerQuestInfo",
         "memset",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -3227,8 +3227,8 @@
         "GetRemainingPrisonersCount",
         "GetQuestState",
         "GetHoradricStaffTombLevelId",
-        "NET_D2GS_SERVER_Send_0x50_QuestSpecial",
-        "NET_D2GS_SERVER_Send_0x52_PlayerQuestLog",
+        "SendQuestSpecial",
+        "SendPlayerQuestLog",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -3269,14 +3269,14 @@
       "namespace": "D2Game::Quests::QUESTS",
       "calledFunctions": [
         "OnPlayerJoinGame",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x5E_QUESTPICKS",
+        "UnitGetClient",
+        "SendQuestPickS",
         "GetPlayerData",
-        "NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo",
+        "SendPlayerQuestInfo",
         "SendGameQuestRecordPrepare",
         "__security_check_cookie",
         "QuestDataBool",
-        "NET_D2GS_SERVER_Send_0x89_QUESTEVENTTRIGGER",
+        "SendQuestEventTrigger",
         "GetQuestState",
         "sResetQuestDataForReconnect",
         "SetQuestState",
@@ -3331,18 +3331,18 @@
         "ItemRewardItemInInventory",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
         "GetLevel",
-        "ITEM_CreateFromTemplate",
+        "CreateFromTemplate",
         "GetMaxDurabilityFromUnit",
         "SetUnitStat",
         "SetItemDataPage",
-        "SERVER_ItemToInventory",
+        "ItemToInventory",
         "CheckItemFlag",
-        "ITEMMODE_IdentifyItem",
+        "IdentifyItem",
         "GetCoords",
         "UnitGetRoom",
         "FindSpawnableLocation",
         "DropItem",
-        "ITEM_DeleteItemAndFreeUnit"
+        "DeleteItemAndFreeUnit"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -3399,15 +3399,15 @@
         "GetQuestState",
         "SetQuestState",
         "SendQuestInfoToUnit",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x61_CanGoToAct",
+        "UnitGetClient",
+        "SendCanGoToAct",
         "sSetActNpcIntroFlags",
         "ForceStartQuest",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "RemoveQuestItemFromPlayer",
-        "NET_D2GS_SERVER_Send_0x5D_QuestState"
+        "SendQuestState"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -3464,9 +3464,9 @@
         "HasQuestItem",
         "sRemoveItemFromInventory",
         "sSetActNpcIntroFlags",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo",
-        "NET_D2GS_SERVER_Send_0x61_CanGoToAct"
+        "UnitGetClient",
+        "SendPlayerQuestInfo",
+        "SendCanGoToAct"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -3511,7 +3511,7 @@
       "calledFunctions": [
         "CheckNearbyPrisoners",
         "GetFirstClientOfGame",
-        "CLIENTS_GetControlUnit",
+        "ClientGetControlUnit",
         "UnitGetRoom",
         "DrlgRoomGetAdjacentRoomsList"
       ],

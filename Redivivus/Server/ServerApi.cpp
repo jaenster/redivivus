@@ -548,7 +548,7 @@ RD_SERVER_API rd_result RD_CALL rd_game_create(rd_server * pServer, const rd_gam
     CopyField(szDescription, sizeof(szDescription), pParams->description);
     // A taken name is refused here: the engine's own de-duplication (SetGameName) formats
     // the name pointer into a fixed buffer, and a host wants to know anyway.
-    if (!GS::GAME_CheckIfGameNameExistsSafely(szName)) {
+    if (!GS::CheckIfGameNameExistsSafely(szName)) {
         return RD_ERR_NAME_TAKEN;
     }
     // The game's flags: difficulty in bits 12-14, bit 2 (client updates, without which the
@@ -566,13 +566,13 @@ RD_SERVER_API rd_result RD_CALL rd_game_create(rd_server * pServer, const rd_gam
         nFlags |= 0x200000;
     }
     uint16_t nServerToken = 0;
-    const uint32_t bCreated = GS::GAME_CreateBattleNetGame(szName, szPassword, szDescription, (eD2ArenaFlags)nFlags,
+    const uint32_t bCreated = GS::CreateBattleNetGame(szName, szPassword, szDescription, (eD2ArenaFlags)nFlags,
         0, 0, pParams->ladder ? 1 : 0, &nServerToken);
     if (!bCreated || !nServerToken) {
         Log(RD_LOG_WARN, "game %s: the engine did not create it", szName);
         return RD_ERR_ENGINE;
     }
-    const uint32_t nHashToken = GS::QSERVER_FindGameTokenByName(szName);
+    const uint32_t nHashToken = GS::QServerFindGameTokenByName(szName);
     RegisterGame(nServerToken, nHashToken);
     *pOutGameId = nServerToken;
     Log(RD_LOG_INFO, "game %s created: id %u, flags 0x%x", szName, (unsigned)nServerToken, (unsigned)nFlags);
@@ -592,7 +592,7 @@ RD_SERVER_API rd_result RD_CALL rd_game_close(rd_server * pServer, rd_game_id nG
             nHashToken = State().aGames[i].nHashToken;
         }
     }
-    ::SGAMEDATA * pGame = nHashToken ? GS::QSERVER_FindAndLockGame(nHashToken) : nullptr;
+    ::SGAMEDATA * pGame = nHashToken ? GS::QServerFindAndLockGame(nHashToken) : nullptr;
     if (!pGame) {
         return RD_ERR_NOT_FOUND;
     }
@@ -600,17 +600,17 @@ RD_SERVER_API rd_result RD_CALL rd_game_close(rd_server * pServer, rd_game_id nG
         GS::Unlock(pGame);
         return RD_ERR_NOT_FOUND;
     }
-    // Each player leaves as a dropped connection does (SERVER_DisconnectClient: the leave
+    // Each player leaves as a dropped connection does (DisconnectClient: the leave
     // event to the others, the save, the realm's leave, the connection closed); then the
     // empty game goes the way the engine's own idle cleanup sends it.
     D2ClientStrc * pClient = pGame->pClient;
     while (pClient) {
         D2ClientStrc * pNext = pClient->pNext;
-        GS::SERVER_DisconnectClient(pGame, pClient, 0);
+        GS::DisconnectClient(pGame, pClient, 0);
         pClient = pNext;
     }
     GS::Unlock(pGame);
-    GS::QSERVER_DestroyGameByToken(nHashToken);
+    GS::QServerDestroyGameByToken(nHashToken);
     ForgetGame(nGameId);
     return RD_OK;
 }
@@ -620,7 +620,7 @@ RD_SERVER_API uint32_t RD_CALL rd_game_list(rd_server * pServer, rd_game_info * 
         return 0;
     }
     uint16_t aIds[1024];
-    const int32_t nIds = GS::QSERVER_FillServerTokenArray(aIds, 1024);
+    const int32_t nIds = GS::QServerFillServerTokenArray(aIds, 1024);
     if (!pOut) {
         return nIds > 0 ? (uint32_t)nIds : 0;
     }
@@ -628,7 +628,7 @@ RD_SERVER_API uint32_t RD_CALL rd_game_list(rd_server * pServer, rd_game_info * 
     for (int32_t i = 0; i < nIds && nWritten < nCapacity; i++) {
         D2QServerGameStatsStrc tStats;
         memset(&tStats, 0, sizeof(tStats));
-        if (GS::QSERVER_ExportGameStats(aIds[i], &tStats)) {
+        if (GS::QServerExportGameStats(aIds[i], &tStats)) {
             FillGameInfo(tStats, &pOut[nWritten++]);
         }
     }
@@ -642,14 +642,14 @@ RD_SERVER_API rd_result RD_CALL rd_game_get(rd_server * pServer, rd_game_id nGam
     if (!OnServerThread()) {
         return RD_ERR_WRONG_THREAD;
     }
-    // QSERVER_ExportGameStats indexes D2Game's game table (gaQServerGameTokens, 1024 slots)
+    // QServerExportGameStats indexes D2Game's game table (gaQServerGameTokens, 1024 slots)
     // with the id unchecked: an id past it is no game, not a read past the table.
     if (nGameId > kServerGameSlots) {
         return RD_ERR_NOT_FOUND;
     }
     D2QServerGameStatsStrc tStats;
     memset(&tStats, 0, sizeof(tStats));
-    if (!GS::QSERVER_ExportGameStats((uint16_t)nGameId, &tStats) || (uint16_t)tStats.nServerToken != (uint16_t)nGameId) {
+    if (!GS::QServerExportGameStats((uint16_t)nGameId, &tStats) || (uint16_t)tStats.nServerToken != (uint16_t)nGameId) {
         return RD_ERR_NOT_FOUND;
     }
     FillGameInfo(tStats, pOut);
@@ -704,7 +704,7 @@ RD_SERVER_API rd_result RD_CALL rd_player_kick(rd_server * pServer, const char *
     }
     char szName[RD_CHAR_NAME_MAX];
     CopyField(szName, sizeof(szName), szCharName);
-    return GS::QSERVER_DisconnectClientByName(szName, 0) ? RD_OK : RD_ERR_NOT_FOUND;
+    return GS::QServerDisconnectClientByName(szName, 0) ? RD_OK : RD_ERR_NOT_FOUND;
 }
 
 }  // extern "C"

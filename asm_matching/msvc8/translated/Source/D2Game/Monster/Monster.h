@@ -80,13 +80,13 @@ void __fastcall ClearTargetIfMatch(::SGAMEDATA * pGame, struct D2UnitStrc * pUni
 void __fastcall RescheduleThink(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 void __fastcall RemoveAiAndRegenTimers(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 int32_t __fastcall PlayerMultiplyer2(int32_t nPlayerCount);
-// Initialises a D2MonsterLevelDataStrc with player-count and difficulty multipliers for a monster. Queries the current player count (SERVER_GAME_CountPlayers), computes PlayerMultiplyer/2/3, and reads MonsterSkillBonus from the DifficultyLevels txt. Skips scaling for boss/special-aligned monsters (Align != 0) and sets nPlayerMultiplyer3=1 for them instead.
+// Initialises a D2MonsterLevelDataStrc with player-count and difficulty multipliers for a monster. Queries the current player count (CountPlayers), computes PlayerMultiplyer/2/3, and reads MonsterSkillBonus from the DifficultyLevels txt. Skips scaling for boss/special-aligned monsters (Align != 0) and sets nPlayerMultiplyer3=1 for them instead.
 void __fastcall InitLevelDifficultyScaling(::SGAMEDATA * pGame, struct D2MonsterLevelDataStrc * pMonsterLevelData, struct D2RoomStrc * pRoom, struct D2UnitStrc * pUnit);
 // Randomises the 16 visual component slots of a monster unit. Two paths: if pMonRegionField is 0 or its byte[3] is 0, iterates all 16 component indices via GetComponentsData and seeds each slot by RNG (power-of-two fast-path uses bitmask; otherwise modulo). Writes results into pUnitData->szCharName+4. If pMonRegionField has a count in byte[3], uses RandomRandomNumberSelector to pick one appearance entry from the pMonRegionField table and writes it into pUnitData->sSeed/nPlayerGUID/nModSeed fields. No-ops on null unit or non-monster.
 void __fastcall RollComponentAppearance(struct D2MonsterRegionFieldStrc * pMonRegionField, struct D2UnitStrc * pUnit);
 // 2022.01.09 - dzik
 BOOL __fastcall CheckComponents(struct D2UnitStrc * pUnit);
-// Creates an item from a class-code entry (ppItemId) and equips it to a monster unit at the body location encoded in the entry. Allocates inventory if needed, sets ITEMFLAG_MONSTER, calls SERVER_EquipItemToBodyLoc, and initialises durability to max. Frees the item unit if equipping fails.
+// Creates an item from a class-code entry (ppItemId) and equips it to a monster unit at the body location encoded in the entry. Allocates inventory if needed, sets ITEMFLAG_MONSTER, calls EquipItemToBodyLoc, and initialises durability to max. Frees the item unit if equipping fails.
 void __fastcall CreateAndEquipItem(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2MonEquipEntryStrc * ppItemId, int32_t nItemLevel, eD2ItemQuality eQuality);
 // Force-kills all living, non-boss, neutral-alignment monsters of class nAltMonClassId or nAltMonClassId2 in the specified level (or all rooms of the act if eLevel==LEVEL_None). For each match, sets the Death skill and executes the lifecycle transition via ExecuteLifecycleTransition.
 void __fastcall KillAllInLevel(::SGAMEDATA * pGame, int32_t nAltMonClassId, int32_t nAltMonClassId2, eD2LevelId eLevel);

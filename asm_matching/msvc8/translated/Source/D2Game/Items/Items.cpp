@@ -20,7 +20,7 @@ void __fastcall Unreferenced_0059f820(D2Unref0059f820Strc * pObject) {
     memset(pObject->aCleared, 0, sizeof(pObject->aCleared));
 }
 
-void __fastcall MISSILES_RemoveAll(::SGAMEDATA * pGame) {
+void __fastcall MissilesRemoveAll(::SGAMEDATA * pGame) {
     D2UnitStrc** ppUnitSlot = pGame->pUnitList[4];
     for (int nRemainingSlots = 0; nRemainingSlots < 0x80; nRemainingSlots++) {
       D2UnitStrc* pUnit;

@@ -16,7 +16,7 @@
       "calledFunctions": [
         "AppModeClientInit",
         "Init7",
-        "ServerInit_nullsub"
+        "InitServer"
       ],
       "usedTypes": [
         "fnAppModeRun *"
@@ -41,7 +41,7 @@
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
         "AppModeClientShutdown",
-        "ServerClose_nullsub",
+        "ShutdownServer",
         "CloseProfCore"
       ],
       "dh": "94bb8203"
@@ -147,7 +147,7 @@
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
         "Unreferenced_0044bb70",
-        "QSERVER_InitializeServerState"
+        "QServerInitServerState"
       ],
       "dh": "3c00722a"
     },
@@ -253,8 +253,8 @@
         "MessageGameLoop",
         "SetUseQServerHack",
         "SetPlayersCount",
-        "QSERVER_SetGlobalInstance",
-        "QSERVER_InitializeServerState",
+        "QServerSetGlobalInstance",
+        "QServerInitServerState",
         "GetTickCount",
         "CLIENTMODE_GetCurrentAppMode"
       ],
@@ -277,7 +277,7 @@
       "calledFunctions": [
         "CLIENTMODE_WaitForServerShutdown",
         "EndCutSceneReturnSceneState",
-        "NET_D2GS_SERVER_HandleAnyIncomingPacket",
+        "HandleAnyIncomingPacket",
         "ExtractPacketSizeFrom0xAE",
         "NET_D2GS_CLIENT_PacketHandle_from0xAF",
         "GetTickCount"

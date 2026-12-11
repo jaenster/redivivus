@@ -254,7 +254,7 @@ BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
       if (pRoom) {
         eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         if (eLevelId == LEVEL_ArcaneSanctuary) {
-          UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x33, pUnit);
+          UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x33, pUnit);
         }
       }
     }
@@ -329,7 +329,7 @@ BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
-        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetSummonerRewardOnPartyMember, nullptr);
+        UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetSummonerRewardOnPartyMember, nullptr);
       }
     }
 

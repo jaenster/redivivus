@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Game/Arena.cpp",
   "functions": [
     {
-      "name": "ARENA_TestFlag",
+      "name": "sTestFlag",
       "address": "0053f470",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_TestFlag",
+        "sTestFlag",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -205,7 +205,7 @@
       ]
     },
     {
-      "name": "ARENA_GetArenaTxtRecord",
+      "name": "GetArenaTxtRecord",
       "address": "0053f600",
       "lines": [
         {
@@ -215,7 +215,7 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_GetArenaTxtRecord",
+        "GetArenaTxtRecord",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -232,7 +232,7 @@
       ]
     },
     {
-      "name": "ARENA_ApplyScoreModifier",
+      "name": "sApplyScoreModifier",
       "address": "0053f630",
       "lines": [
         {
@@ -242,7 +242,7 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_ApplyScoreModifier",
+        "sApplyScoreModifier",
         "GetPlayerData",
         "GetArenaTxtRecord",
         "RoomLinkUnitToUpdateList",
@@ -284,7 +284,7 @@
       ]
     },
     {
-      "name": "SERVER_ARENA_KillHandler",
+      "name": "KillHandler",
       "address": "0053f720",
       "lines": [
         {
@@ -294,7 +294,7 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "SERVER_ARENA_KillHandler",
+        "KillHandler",
         "GetPlayerData",
         "GetArenaTxtRecord",
         "RoomLinkUnitToUpdateList",
@@ -330,7 +330,7 @@
       ]
     },
     {
-      "name": "ARENA_ClearScoreDirty",
+      "name": "ClearScoreDirty",
       "address": "0053fa90",
       "lines": [
         {
@@ -340,7 +340,7 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_ClearScoreDirty",
+        "ClearScoreDirty",
         "GetPlayerData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -365,7 +365,7 @@
       ]
     },
     {
-      "name": "ARENA_ClearUpdateFlag",
+      "name": "ClearUpdateFlag",
       "address": "0053fae0",
       "lines": [
         {
@@ -375,7 +375,7 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_ClearUpdateFlag"
+        "ClearUpdateFlag"
       ],
       "usedTypes": [
         "SGAMEDATA"
@@ -389,7 +389,7 @@
       ]
     },
     {
-      "name": "ARENA_IsScoreDirty",
+      "name": "sIsScoreDirty",
       "address": "0053fb00",
       "lines": [
         {
@@ -399,7 +399,7 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_IsScoreDirty",
+        "sIsScoreDirty",
         "GetPlayerData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -419,7 +419,7 @@
       ]
     },
     {
-      "name": "UpdatePlayerKillCount",
+      "name": "sUpdatePlayerKillCount",
       "address": "0053fb30",
       "lines": [
         {
@@ -429,12 +429,12 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "UpdatePlayerKillCount",
+        "sUpdatePlayerKillCount",
         "GetPlayerData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_D2GS_SERVER_Send_0x65_SCORE_UPDATE"
+        "SendScoreUpdate"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -456,7 +456,7 @@
       ]
     },
     {
-      "name": "ARENA_BroadcastKillToPlayers",
+      "name": "sBroadcastKillToPlayers",
       "address": "0053fb90",
       "lines": [
         {
@@ -466,13 +466,13 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_BroadcastKillToPlayers",
-        "CLIENTS_GetControlUnit",
+        "sBroadcastKillToPlayers",
+        "ClientGetControlUnit",
         "GetPlayerData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UpdatePlayerKillCount"
+        "sUpdatePlayerKillCount"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -498,7 +498,7 @@
       ]
     },
     {
-      "name": "ARENA_UpdatePlayerKillState",
+      "name": "UpdatePlayerKillState",
       "address": "0053fc20",
       "lines": [
         {
@@ -508,12 +508,12 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_UpdatePlayerKillState",
-        "CLIENTS_GetControlUnit",
-        "ARENA_IsScoreDirty",
-        "UpdatePlayerKillCount",
-        "ARENA_IsClientDead",
-        "ARENA_BroadcastKillToPlayers"
+        "UpdatePlayerKillState",
+        "ClientGetControlUnit",
+        "sIsScoreDirty",
+        "sUpdatePlayerKillCount",
+        "ArenaIsClientDead",
+        "sBroadcastKillToPlayers"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -533,7 +533,7 @@
       ]
     },
     {
-      "name": "ARENA_BroadcastScoreOnJoin",
+      "name": "BroadcastScoreOnJoin",
       "address": "0053fc70",
       "lines": [
         {
@@ -543,10 +543,10 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_BroadcastScoreOnJoin",
-        "ARENA_BroadcastKillToPlayers",
-        "CLIENTS_GetControlUnit",
-        "UpdatePlayerKillCount"
+        "BroadcastScoreOnJoin",
+        "sBroadcastKillToPlayers",
+        "ClientGetControlUnit",
+        "sUpdatePlayerKillCount"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -566,7 +566,7 @@
       ]
     },
     {
-      "name": "ARENA_GetClientUpdateFlag",
+      "name": "GetClientUpdateFlag",
       "address": "0053fca0",
       "lines": [
         {
@@ -576,7 +576,7 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_GetClientUpdateFlag",
+        "GetClientUpdateFlag",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -595,7 +595,7 @@
       ]
     },
     {
-      "name": "ARENA_IsArenaLevel",
+      "name": "IsArenaLevel",
       "address": "0053fce0",
       "lines": [
         {
@@ -605,7 +605,7 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_IsArenaLevel",
+        "IsArenaLevel",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -624,7 +624,7 @@
       ]
     },
     {
-      "name": "ARENA_IsNoCubeRecipes",
+      "name": "IsNoCubeRecipes",
       "address": "0053fd10",
       "lines": [
         {
@@ -634,7 +634,7 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_IsNoCubeRecipes",
+        "IsNoCubeRecipes",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -653,7 +653,7 @@
       ]
     },
     {
-      "name": "ARENA_GetFlags",
+      "name": "GetFlags",
       "address": "0053fd40",
       "lines": [
         {
@@ -663,7 +663,7 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_GetFlags",
+        "GetFlags",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -682,7 +682,7 @@
       ]
     },
     {
-      "name": "ARENA_TestFlags",
+      "name": "TestFlags",
       "address": "0053fd70",
       "lines": [
         {
@@ -692,7 +692,7 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_TestFlags",
+        "TestFlags",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -714,7 +714,7 @@
       ]
     },
     {
-      "name": "ARENA_SetOrClearFlags",
+      "name": "SetOrClearFlags",
       "address": "0053fda0",
       "lines": [
         {
@@ -724,7 +724,7 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_SetOrClearFlags",
+        "SetOrClearFlags",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -752,7 +752,7 @@
       ]
     },
     {
-      "name": "NullSub",
+      "name": "GetResurrectLevelOverride",
       "address": "0053fdf0",
       "lines": [
         {
@@ -762,12 +762,12 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "NullSub"
+        "GetResurrectLevelOverride"
       ],
       "dh": "1ae97e62"
     },
     {
-      "name": "ARENA_IsFlag0x40Set",
+      "name": "IsFlag0x40Set",
       "address": "0053fe00",
       "lines": [
         {
@@ -777,7 +777,7 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_IsFlag0x40Set",
+        "IsFlag0x40Set",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -794,7 +794,7 @@
       ]
     },
     {
-      "name": "ARENA_IsFlag0x80Set",
+      "name": "IsFlag0x80Set",
       "address": "0053fe40",
       "lines": [
         {
@@ -804,7 +804,7 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_IsFlag0x80Set",
+        "IsFlag0x80Set",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -821,7 +821,7 @@
       ]
     },
     {
-      "name": "ARENA_IsArenaMode",
+      "name": "IsArenaMode",
       "address": "0053fe70",
       "lines": [
         {
@@ -831,7 +831,7 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_IsArenaMode",
+        "IsArenaMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -850,7 +850,7 @@
       ]
     },
     {
-      "name": "ARENA_GetTemplate",
+      "name": "GetTemplate",
       "address": "0053fea0",
       "lines": [
         {
@@ -860,7 +860,7 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_GetTemplate",
+        "GetTemplate",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -879,7 +879,7 @@
       ]
     },
     {
-      "name": "ARENA_IsFlag0x200Set",
+      "name": "IsFlag0x200Set",
       "address": "0053fed0",
       "lines": [
         {
@@ -889,7 +889,7 @@
       ],
       "namespace": "D2Game::GAME::Arena",
       "calledFunctions": [
-        "ARENA_IsFlag0x200Set",
+        "IsFlag0x200Set",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

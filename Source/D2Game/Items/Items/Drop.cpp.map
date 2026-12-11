@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Items/Items/Drop.cpp",
   "functions": [
     {
-      "name": "Unreferenced_00555cc0",
+      "name": "GetItemsTxtCount",
       "address": "00555cc0",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "Unreferenced_00555cc0",
+        "GetItemsTxtCount",
         "ItemsGetSize"
       ],
       "dh": "ecbfa3f1"
     },
     {
-      "name": "ITEMDROP_AddToDropList",
+      "name": "AddToDropList",
       "address": "00555cd0",
       "lines": [
         {
@@ -30,7 +30,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEMDROP_AddToDropList"
+        "AddToDropList"
       ],
       "usedTypes": [
         "uint32_t"
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "name": "ITEMDROP_GetDropListEntry",
+      "name": "sGetDropListEntry",
       "address": "00555d00",
       "lines": [
         {
@@ -66,7 +66,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEMDROP_GetDropListEntry"
+        "sGetDropListEntry"
       ],
       "usedTypes": [
         "int32_t"
@@ -88,7 +88,7 @@
       ]
     },
     {
-      "name": "ITEM_InitializeDroppedItem",
+      "name": "InitDroppedItem",
       "address": "00555d20",
       "lines": [
         {
@@ -98,12 +98,12 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_InitializeDroppedItem",
+        "InitDroppedItem",
         "EditItemDataItemFlag",
         "AllocStatListEx",
         "ItemsGetLine",
         "AttachToUnitByQuestId",
-        "EVENT_ClearTimerList"
+        "ClearTimerList"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -179,7 +179,7 @@
       ]
     },
     {
-      "name": "ITEMDROP_IsItemClassEligible",
+      "name": "sIsItemClassEligible",
       "address": "00555e00",
       "lines": [
         {
@@ -190,7 +190,7 @@
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
         "RandomRandomNumberSelector",
-        "ITEMDROP_IsItemClassEligible",
+        "sIsItemClassEligible",
         "GetActNoFromLevelNumber"
       ],
       "usedTypes": [
@@ -225,7 +225,7 @@
       ]
     },
     {
-      "name": "ITEMDROP_RollArmorItemClass",
+      "name": "RollArmorItemClass",
       "address": "00555e70",
       "lines": [
         {
@@ -235,9 +235,9 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEMDROP_RollArmorItemClass",
+        "RollArmorItemClass",
         "ItemsGetSize",
-        "ITEMDROP_IsItemClassEligible"
+        "sIsItemClassEligible"
       ],
       "usedTypes": [
         "D2ItemsTableStrc",
@@ -272,7 +272,7 @@
       ]
     },
     {
-      "name": "ITEMDROP_RollWeaponItemClass",
+      "name": "RollWeaponItemClass",
       "address": "00555fb0",
       "lines": [
         {
@@ -282,9 +282,9 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEMDROP_RollWeaponItemClass",
+        "RollWeaponItemClass",
         "ItemsGetSize",
-        "ITEMDROP_IsItemClassEligible"
+        "sIsItemClassEligible"
       ],
       "usedTypes": [
         "D2ItemsTableStrc",
@@ -319,7 +319,7 @@
       ]
     },
     {
-      "name": "ITEMDROP_RollMiscItemClass",
+      "name": "RollMiscItemClass",
       "address": "005560f0",
       "lines": [
         {
@@ -329,9 +329,9 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEMDROP_RollMiscItemClass",
+        "RollMiscItemClass",
         "ItemsGetSize",
-        "ITEMDROP_IsItemClassEligible"
+        "sIsItemClassEligible"
       ],
       "usedTypes": [
         "D2ItemClassCandidateStrc",
@@ -371,7 +371,7 @@
       ]
     },
     {
-      "name": "ITEMDROP_RollItemClassByLevel",
+      "name": "sRollItemClassByLevel",
       "address": "00556240",
       "lines": [
         {
@@ -381,12 +381,12 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEMDROP_RollItemClassByLevel",
+        "sRollItemClassByLevel",
         "ItemsConvertItemCodeToItemClassId",
         "RollBetweenMinAndMax",
-        "ITEMDROP_RollArmorItemClass",
-        "ITEMDROP_RollWeaponItemClass",
-        "ITEMDROP_RollMiscItemClass",
+        "RollArmorItemClass",
+        "RollWeaponItemClass",
+        "RollMiscItemClass",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -426,7 +426,7 @@
       ]
     },
     {
-      "name": "ITEM_RollBaseArmorClass",
+      "name": "sRollBaseArmorClass",
       "address": "00556360",
       "lines": [
         {
@@ -436,7 +436,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_RollBaseArmorClass",
+        "sRollBaseArmorClass",
         "ItemsGetLine",
         "RollBetweenMinAndMax",
         "SetUnitStat",
@@ -459,7 +459,7 @@
       ]
     },
     {
-      "name": "ITEM_SetBaseDamageStats",
+      "name": "sSetBaseDamageStats",
       "address": "005563d0",
       "lines": [
         {
@@ -469,7 +469,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_SetBaseDamageStats",
+        "sSetBaseDamageStats",
         "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -491,7 +491,7 @@
       ]
     },
     {
-      "name": "ITEM_CheckUniqueBitmask",
+      "name": "sCheckUniqueBitmask",
       "address": "005564a0",
       "lines": [
         {
@@ -501,7 +501,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_CheckUniqueBitmask"
+        "sCheckUniqueBitmask"
       ],
       "usedTypes": [
         "SGAMEDATA",
@@ -520,7 +520,7 @@
       ]
     },
     {
-      "name": "ITEM_IsUniqueAlreadyDropped",
+      "name": "IsUniqueAlreadyDropped",
       "address": "005564d0",
       "lines": [
         {
@@ -530,7 +530,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_IsUniqueAlreadyDropped",
+        "IsUniqueAlreadyDropped",
         "GetItemQuality",
         "GetItemDataFileIndex"
       ],
@@ -552,7 +552,7 @@
       ]
     },
     {
-      "name": "ITEM_MarkUniqueAsDropped",
+      "name": "sMarkUniqueAsDropped",
       "address": "00556530",
       "lines": [
         {
@@ -562,10 +562,10 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_MarkUniqueAsDropped",
+        "sMarkUniqueAsDropped",
         "ItemsGetLine",
         "GetItemDataFileIndex",
-        "ITEM_IsUniqueAlreadyDropped"
+        "IsUniqueAlreadyDropped"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -586,7 +586,7 @@
       ]
     },
     {
-      "name": "ITEM_RollMagicPrefixSuffix",
+      "name": "sRollMagicPrefixSuffix",
       "address": "005565e0",
       "lines": [
         {
@@ -596,8 +596,8 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_RollMagicPrefixSuffix",
-        "ITEMMOD_RollMagicAffixVersioned",
+        "sRollMagicPrefixSuffix",
+        "RollMagicAffixVersioned",
         "SetMagixPrefix",
         "SetMagicSuffix",
         "EditItemDataItemFlag",
@@ -621,7 +621,7 @@
       ]
     },
     {
-      "name": "ITEM_RollUniqueItem",
+      "name": "RollUniqueItem",
       "address": "005566b0",
       "lines": [
         {
@@ -631,7 +631,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_RollUniqueItem",
+        "RollUniqueItem",
         "ItemsGetLine",
         "GetItemDataItemVersion",
         "CheckIfItemHasDurability",
@@ -642,11 +642,11 @@
         "GetItemSeed",
         "RollBetweenMinAndMax",
         "SetItemDataFileIndex",
-        "ITEM_MarkUniqueAsDropped",
+        "sMarkUniqueAsDropped",
         "EditItemDataItemFlag",
         "ApplyRuneAndGemStats",
         "IsUnique",
-        "ITEM_CheckUniqueBitmask"
+        "sCheckUniqueBitmask"
       ],
       "usedTypes": [
         "D2DataTableTxtStrc",
@@ -678,7 +678,7 @@
       ]
     },
     {
-      "name": "ITEM_RollForcedMagicAffix",
+      "name": "sRollForcedMagicAffix",
       "address": "00556a60",
       "lines": [
         {
@@ -688,8 +688,8 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_RollForcedMagicAffix",
-        "ITEMMOD_RollMagicAffixVersioned",
+        "sRollForcedMagicAffix",
+        "RollMagicAffixVersioned",
         "SetMagixPrefix",
         "SetMagicSuffix",
         "GetItemsTxtCode",
@@ -717,7 +717,7 @@
       ]
     },
     {
-      "name": "ITEM_RollSocketCount",
+      "name": "RollSocketCount",
       "address": "00556b60",
       "lines": [
         {
@@ -728,7 +728,7 @@
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
         "UnitGetModuloFromSeed",
-        "ITEM_RollSocketCount",
+        "RollSocketCount",
         "GetItemQuality",
         "GetItemsTxtHasInv",
         "IsStackable",
@@ -767,7 +767,7 @@
       ]
     },
     {
-      "name": "ITEM_ApplyEthereal",
+      "name": "sApplyEthereal",
       "address": "00556ca0",
       "lines": [
         {
@@ -777,7 +777,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_ApplyEthereal",
+        "sApplyEthereal",
         "ITEMSIsA",
         "CheckIfItemHasDurability",
         "GetItemQuality",
@@ -809,7 +809,7 @@
       ]
     },
     {
-      "name": "ITEM_ApplySpecialTypeProperties",
+      "name": "sApplySpecialTypeProperties",
       "address": "00556d80",
       "lines": [
         {
@@ -819,15 +819,15 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_ApplySpecialTypeProperties",
+        "sApplySpecialTypeProperties",
         "GetItemDataType",
         "SetItemDataFileIndex",
         "EditItemDataItemFlag",
-        "ITEM_RollForcedMagicAffix",
-        "ITEMMOD_GetScrollBookIndex",
+        "sRollForcedMagicAffix",
+        "GetScrollBookIndex",
         "SetMagicSuffix",
         "StaffMod",
-        "ITEM_RollSocketCount"
+        "RollSocketCount"
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
@@ -854,7 +854,7 @@
       ]
     },
     {
-      "name": "ITEM_ApplySpecialTypePropertiesExp",
+      "name": "sApplySpecialTypePropertiesExp",
       "address": "00556e80",
       "lines": [
         {
@@ -864,12 +864,12 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_ApplySpecialTypePropertiesExp",
+        "sApplySpecialTypePropertiesExp",
         "ITEMSIsA",
-        "ITEM_RollForcedMagicAffix",
+        "sRollForcedMagicAffix",
         "SetItemDataFileIndex",
         "EditItemDataItemFlag",
-        "ITEMMOD_GetScrollBookIndex",
+        "GetScrollBookIndex",
         "SetMagicSuffix",
         "StaffMod"
       ],
@@ -892,7 +892,7 @@
       ]
     },
     {
-      "name": "ITEM_ApplyNormalTypeProperties",
+      "name": "sApplyNormalTypeProperties",
       "address": "00556f30",
       "lines": [
         {
@@ -902,10 +902,10 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_ApplyNormalTypeProperties",
+        "sApplyNormalTypeProperties",
         "GetItemDataItemVersion",
-        "ITEM_ApplySpecialTypeProperties",
-        "ITEM_ApplySpecialTypePropertiesExp"
+        "sApplySpecialTypeProperties",
+        "sApplySpecialTypePropertiesExp"
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
@@ -930,7 +930,7 @@
       ]
     },
     {
-      "name": "ITEM_RollItemQuality",
+      "name": "RollItemQuality",
       "address": "00556f60",
       "lines": [
         {
@@ -940,7 +940,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_RollItemQuality",
+        "RollItemQuality",
         "GetItemDataItemVersion",
         "GetGamePointer",
         "QualityRatioGetLine",
@@ -977,7 +977,7 @@
       ]
     },
     {
-      "name": "ITEM_ClearAllMagicAffixes",
+      "name": "sClearAllMagicAffixes",
       "address": "00557250",
       "lines": [
         {
@@ -987,7 +987,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_ClearAllMagicAffixes",
+        "sClearAllMagicAffixes",
         "SetMagixPrefix",
         "SetMagicSuffix",
         "SetRarePrefix",
@@ -1006,7 +1006,7 @@
       ]
     },
     {
-      "name": "ITEM_FallbackToNormalQuality",
+      "name": "sFallbackToNormalQuality",
       "address": "005572a0",
       "lines": [
         {
@@ -1016,16 +1016,16 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_FallbackToNormalQuality",
-        "ITEM_ClearAllMagicAffixes",
+        "sFallbackToNormalQuality",
+        "sClearAllMagicAffixes",
         "SetModSeed",
         "GetItemSeed",
         "InitSeedParam666",
-        "ITEM_RollItemQuality",
+        "RollItemQuality",
         "SetItemQuality",
         "GetItemDataItemVersion",
-        "ITEM_ApplySpecialTypeProperties",
-        "ITEM_ApplySpecialTypePropertiesExp"
+        "sApplySpecialTypeProperties",
+        "sApplySpecialTypePropertiesExp"
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
@@ -1057,7 +1057,7 @@
       ]
     },
     {
-      "name": "ITEM_FallbackToSuperiorQuality",
+      "name": "sFallbackToSuperiorQuality",
       "address": "00557320",
       "lines": [
         {
@@ -1067,15 +1067,15 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_FallbackToSuperiorQuality",
-        "ITEM_ClearAllMagicAffixes",
+        "sFallbackToSuperiorQuality",
+        "sClearAllMagicAffixes",
         "SetModSeed",
         "GetItemSeed",
         "InitSeedParam666",
-        "ITEM_RollItemQuality",
+        "RollItemQuality",
         "SetItemQuality",
         "GetSeedSeedLow2",
-        "ITEMMOD_RollSuperiorQualityMods"
+        "RollSuperiorQualityMods"
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
@@ -1100,7 +1100,7 @@
       ]
     },
     {
-      "name": "ITEM_FallbackToMagicQuality",
+      "name": "sFallbackToMagicQuality",
       "address": "00557380",
       "lines": [
         {
@@ -1110,13 +1110,13 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_RollMagicPrefixSuffix",
-        "ITEM_FallbackToMagicQuality",
-        "ITEM_ClearAllMagicAffixes",
+        "sRollMagicPrefixSuffix",
+        "sFallbackToMagicQuality",
+        "sClearAllMagicAffixes",
         "SetModSeed",
         "GetItemSeed",
         "InitSeedParam666",
-        "ITEM_RollItemQuality",
+        "RollItemQuality",
         "SetItemQuality",
         "GetSeedSeedLow2"
       ],
@@ -1143,7 +1143,7 @@
       ]
     },
     {
-      "name": "ITEM_FallbackToRareQuality",
+      "name": "sFallbackToRareQuality",
       "address": "005573f0",
       "lines": [
         {
@@ -1153,12 +1153,12 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_FallbackToRareQuality",
-        "ITEM_ClearAllMagicAffixes",
+        "sFallbackToRareQuality",
+        "sClearAllMagicAffixes",
         "SetModSeed",
         "GetItemSeed",
         "InitSeedParam666",
-        "ITEM_RollItemQuality",
+        "RollItemQuality",
         "SetItemQuality",
         "GetSeedSeedLow2",
         "RollingItem"
@@ -1186,7 +1186,7 @@
       ]
     },
     {
-      "name": "ITEM_ApplyQualityAndAffixes",
+      "name": "ApplyQualityAndAffixes",
       "address": "00557450",
       "lines": [
         {
@@ -1196,14 +1196,14 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_ApplyQualityAndAffixes",
+        "ApplyQualityAndAffixes",
         "ItemsGetLine",
         "SetAutoMagic",
         "SetMagixPrefix",
         "SetMagicSuffix",
         "SetRarePrefix",
         "SetRareSuffix",
-        "ITEM_RollItemQuality",
+        "RollItemQuality",
         "SetItemQuality",
         "GetTxtItemTypesMagic",
         "IsQuestItem",
@@ -1214,28 +1214,28 @@
         "GetTxtItemTypesNormal",
         "GetItemSeed",
         "GetSeedSeedLow2",
-        "ITEMMOD_ApplyCrudeQualityVersioned",
-        "ITEM_FallbackToNormalQuality",
-        "ITEM_ApplyNormalTypeProperties",
+        "ApplyCrudeQualityVersioned",
+        "sFallbackToNormalQuality",
+        "sApplyNormalTypeProperties",
         "SetItemDataFileIndex",
-        "ITEMMOD_RollSuperiorQualityMods",
-        "ITEM_RollMagicPrefixSuffix",
-        "ITEM_FallbackToSuperiorQuality",
-        "ITEMMOD_GenerateSetOrUniqueVersioned",
+        "RollSuperiorQualityMods",
+        "sRollMagicPrefixSuffix",
+        "sFallbackToSuperiorQuality",
+        "GenerateSetOrUniqueVersioned",
         "CheckIfItemHasDurability",
         "GetItemDataItemVersion",
         "StatsGetCurrentStat",
         "GetUnitStat",
         "SetUnitStat",
-        "ITEM_FallbackToMagicQuality",
+        "sFallbackToMagicQuality",
         "RollingItem",
-        "ITEM_RollUniqueItem",
-        "ITEM_FallbackToRareQuality",
-        "ITEMMOD_RollRareAffixes",
-        "ITEMMOD_SelectMagicAffixVersioned",
-        "ITEM_ApplyEthereal",
-        "ITEM_RollSocketCount",
-        "ITEMMOD_RollMagicAffixVersionedEx",
+        "RollUniqueItem",
+        "sFallbackToRareQuality",
+        "RollRareAffixes",
+        "SelectMagicAffixVersioned",
+        "sApplyEthereal",
+        "RollSocketCount",
+        "RollMagicAffixVersionedEx",
         "MagicaffixesGetLine",
         "ApplyRuneAndGemStats"
       ],
@@ -1268,7 +1268,7 @@
       ]
     },
     {
-      "name": "ITEM_RollVariantGraphic",
+      "name": "sRollVariantGraphic",
       "address": "00557a70",
       "lines": [
         {
@@ -1278,7 +1278,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_RollVariantGraphic",
+        "sRollVariantGraphic",
         "GetTxtItemTypesVarinvgfx",
         "RollBetweenMinAndMax",
         "SetItemDataVariant"
@@ -1297,7 +1297,7 @@
       ]
     },
     {
-      "name": "ITEM_InitItemBaseStats",
+      "name": "InitItemBaseStats",
       "address": "00557ab0",
       "lines": [
         {
@@ -1307,7 +1307,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_InitItemBaseStats",
+        "InitItemBaseStats",
         "GetItemDataType",
         "UnitGetModuloFromSeed",
         "SetUnitStat",
@@ -1325,12 +1325,12 @@
         "RandomRandomNumberSelector",
         "CheckItemDataItemQualityIsMagicOrBetter",
         "RollGemRuneType",
-        "ITEM_SetBaseDamageStats",
-        "ITEM_RollBaseArmorClass",
+        "sSetBaseDamageStats",
+        "sRollBaseArmorClass",
         "GetTxtItemTypesVarinvgfx",
         "RollBetweenMinAndMax",
         "SetItemDataVariant",
-        "ITEM_ApplyQualityAndAffixes",
+        "ApplyQualityAndAffixes",
         "GetStatListByStateOrFlagsIfNotExists",
         "AllocStatList",
         "AttachStatListToUnit",
@@ -1371,7 +1371,7 @@
       ]
     },
     {
-      "name": "ITEM_FreeItemInventoryAndTimers",
+      "name": "FreeItemInventoryAndTimers",
       "address": "00557ee0",
       "lines": [
         {
@@ -1381,11 +1381,11 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_FreeItemInventoryAndTimers",
+        "FreeItemInventoryAndTimers",
         "GetItemsTxtHasInv",
-        "UNITS_FreeInventoryItems",
+        "FreeInventoryItems",
         "FreeInventory",
-        "EVENT_FreeAllTimersForUnit"
+        "FreeAllTimersForUnit"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1404,7 +1404,7 @@
       ]
     },
     {
-      "name": "INVENTORY_RemoveItemFromOwner",
+      "name": "sInventoryRemoveItemFromOwner",
       "address": "00557f50",
       "lines": [
         {
@@ -1414,7 +1414,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "INVENTORY_RemoveItemFromOwner",
+        "sInventoryRemoveItemFromOwner",
         "GetFirstItem",
         "INVENTORYGetHandItem",
         "SetCursorItem",
@@ -1439,7 +1439,7 @@
       ]
     },
     {
-      "name": "ITEM_RemoveFromOwnerInventory",
+      "name": "RemoveFromOwnerInventory",
       "address": "00557fa0",
       "lines": [
         {
@@ -1449,8 +1449,8 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_RemoveFromOwnerInventory",
-        "INVENTORY_RemoveItemFromOwner"
+        "RemoveFromOwnerInventory",
+        "sInventoryRemoveItemFromOwner"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1473,7 +1473,7 @@
       ]
     },
     {
-      "name": "thunk_IterateAllUnits",
+      "name": "sIterateAllUnitsThunk",
       "address": "00557fc0",
       "lines": [
         {
@@ -1483,7 +1483,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "thunk_IterateAllUnits",
+        "sIterateAllUnitsThunk",
         "IterateAllUnits"
       ],
       "usedTypes": [
@@ -1503,7 +1503,7 @@
       ]
     },
     {
-      "name": "ITEM_DeleteItemAndFreeUnit",
+      "name": "DeleteItemAndFreeUnit",
       "address": "00557fd0",
       "lines": [
         {
@@ -1513,7 +1513,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_DeleteItemAndFreeUnit",
+        "DeleteItemAndFreeUnit",
         "IterateAllUnits",
         "FreeServerUnit"
       ],
@@ -1682,7 +1682,7 @@
       ]
     },
     {
-      "name": "ITEMS_FillItemGenerationData",
+      "name": "FillItemGenerationData",
       "address": "00558270",
       "lines": [
         {
@@ -1692,7 +1692,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEMS_FillItemGenerationData",
+        "FillItemGenerationData",
         "memset",
         "GetItemDataItemVersion",
         "GetItemDataItemLevel",
@@ -1743,7 +1743,7 @@
       ]
     },
     {
-      "name": "UNIT_GetMaxAvailableHPCharCode",
+      "name": "UnitGetMaxAvailableHPCharCode",
       "address": "00558450",
       "lines": [
         {
@@ -1753,7 +1753,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "UNIT_GetMaxAvailableHPCharCode",
+        "UnitGetMaxAvailableHPCharCode",
         "UnitGetRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1780,7 +1780,7 @@
       ]
     },
     {
-      "name": "UNIT_GetMaxAvailableMPCharCode",
+      "name": "UnitGetMaxAvailableMPCharCode",
       "address": "005584c0",
       "lines": [
         {
@@ -1790,7 +1790,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "UNIT_GetMaxAvailableMPCharCode",
+        "UnitGetMaxAvailableMPCharCode",
         "UnitGetRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1829,7 +1829,7 @@
       "calledFunctions": [
         "RefreshDurability",
         "StatsGetCurrentStat",
-        "EVENT_GetTimerFrame",
+        "GetTimerFrame",
         "SetEvent"
       ],
       "usedTypes": [
@@ -1862,7 +1862,7 @@
       "calledFunctions": [
         "RefreshQuantity",
         "StatsGetCurrentStat",
-        "EVENT_GetTimerFrame",
+        "GetTimerFrame",
         "SetEvent"
       ],
       "usedTypes": [
@@ -1883,7 +1883,7 @@
       ]
     },
     {
-      "name": "ITEM_GetTotalMagicFind",
+      "name": "sGetTotalMagicFind",
       "address": "005585d0",
       "lines": [
         {
@@ -1893,7 +1893,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_GetTotalMagicFind",
+        "sGetTotalMagicFind",
         "UnitGetStatValueUnchecked",
         "GetOwnerUnit"
       ],
@@ -1910,7 +1910,7 @@
       ]
     },
     {
-      "name": "ITEMDROP_AdjustDrop",
+      "name": "AdjustDrop",
       "address": "00558610",
       "lines": [
         {
@@ -1920,7 +1920,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEMDROP_AdjustDrop"
+        "AdjustDrop"
       ],
       "usedTypes": [
         "int32_t"
@@ -1942,7 +1942,7 @@
       ]
     },
     {
-      "name": "GAME_GetItemQuality",
+      "name": "sGetItemQuality",
       "address": "00558640",
       "lines": [
         {
@@ -1952,15 +1952,15 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "GAME_GetItemQuality",
+        "sGetItemQuality",
         "ItemsGetLine",
         "ItemsGetType",
         "QualityRatioGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ITEM_GetTotalMagicFind",
-        "ITEMDROP_AdjustDrop",
+        "sGetTotalMagicFind",
+        "AdjustDrop",
         "RandomRandomNumberSelector"
       ],
       "usedTypes": [
@@ -2003,7 +2003,7 @@
       ]
     },
     {
-      "name": "ITEM_ApplyGoldBonus",
+      "name": "sApplyGoldBonus",
       "address": "005589a0",
       "lines": [
         {
@@ -2013,7 +2013,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_ApplyGoldBonus",
+        "sApplyGoldBonus",
         "GetItemDataType",
         "UnitGetStatValueUnchecked",
         "GetOwnerUnit",
@@ -2038,7 +2038,7 @@
       ]
     },
     {
-      "name": "ITEM_CalculateDespawnTimer",
+      "name": "CalcDespawnTimer",
       "address": "00558a10",
       "lines": [
         {
@@ -2048,7 +2048,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_CalculateDespawnTimer",
+        "CalcDespawnTimer",
         "IsQuestItem",
         "GetItemQuality",
         "GetItemDataType",
@@ -2090,7 +2090,7 @@
         "DrlgRoomAddUnitToRoom",
         "ChangeAnimMode",
         "SetItemDataPage",
-        "ITEM_CalculateDespawnTimer",
+        "CalcDespawnTimer",
         "OnItemDropped"
       ],
       "usedTypes": [
@@ -2190,7 +2190,7 @@
       ]
     },
     {
-      "name": "ITEM_RemoveRuneword",
+      "name": "RemoveRuneword",
       "address": "00558c50",
       "lines": [
         {
@@ -2200,7 +2200,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_RemoveRuneword",
+        "RemoveRuneword",
         "GetItemDataD2ItemFlag",
         "EditItemDataItemFlag",
         "SetMagixPrefix",
@@ -2227,7 +2227,7 @@
       ]
     },
     {
-      "name": "ITEM_CreateFromSaveData",
+      "name": "ITEMSCreateEx",
       "address": "00558cb0",
       "lines": [
         {
@@ -2237,7 +2237,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_CreateFromSaveData",
+        "ITEMSCreateEx",
         "ItemsGetSize",
         "CreateUnit",
         "LoadFromSaveData",
@@ -2293,7 +2293,7 @@
       ]
     },
     {
-      "name": "ITEM_CreateItemInstance",
+      "name": "CreateItemInstance",
       "address": "00558d90",
       "lines": [
         {
@@ -2303,7 +2303,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_CreateItemInstance",
+        "CreateItemInstance",
         "ItemsGetLine",
         "ItemsGetSize",
         "CreateUnit",
@@ -2314,7 +2314,7 @@
         "GetItemSeed",
         "SetItemDataItemLevel",
         "SetItemDataPage",
-        "ITEM_InitItemBaseStats",
+        "InitItemBaseStats",
         "FreeServerUnit",
         "CheckFlag",
         "GetItemDataItemVersion",
@@ -2322,7 +2322,7 @@
         "GetItemDataD2ItemFlag",
         "GetMaxSockCount",
         "GetModSeed",
-        "ITEM_RollSocketCount",
+        "RollSocketCount",
         "GetItemDataType",
         "SetStat",
         "SetUnitStat",
@@ -2330,8 +2330,8 @@
         "SetPlayerName",
         "StatsGetCurrentStat",
         "SetItemDataEarLevel",
-        "SUNIT_GetClient",
-        "CLIENT_TestFileFlags",
+        "UnitGetClient",
+        "TestFileFlags",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -2371,7 +2371,7 @@
       ]
     },
     {
-      "name": "DROP_SpawnRandomItemInRoom",
+      "name": "SpawnRandomItemInRoom",
       "address": "00559130",
       "lines": [
         {
@@ -2381,14 +2381,14 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "DROP_SpawnRandomItemInRoom",
+        "SpawnRandomItemInRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelsGetMonLvlForDifficulty",
-        "ITEMDROP_RollItemClassByLevel",
+        "sRollItemClassByLevel",
         "DungeonFindRoomGame",
         "GetFreeCoordinatesWithFieldCoords",
         "memset",
-        "ITEM_CreateItemInstance",
+        "CreateItemInstance",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -2423,7 +2423,7 @@
       ]
     },
     {
-      "name": "DROP_SpawnGoldInRoom",
+      "name": "SpawnGoldInRoom",
       "address": "00559300",
       "lines": [
         {
@@ -2434,13 +2434,13 @@
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
         "GetFreeCoordinatesWithFieldCoords",
-        "DROP_SpawnGoldInRoom",
+        "SpawnGoldInRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelsGetMonLvlForDifficulty",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
         "DungeonFindRoomGame",
         "memset",
-        "ITEM_CreateItemInstance",
+        "CreateItemInstance",
         "EditItemDataItemFlag",
         "__security_check_cookie"
       ],
@@ -2471,7 +2471,7 @@
       ]
     },
     {
-      "name": "DROP_SpawnArmorItem",
+      "name": "SpawnArmorItem",
       "address": "005594c0",
       "lines": [
         {
@@ -2481,13 +2481,13 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "DROP_SpawnArmorItem",
+        "SpawnArmorItem",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelsGetMonLvlForDifficulty",
-        "ITEMDROP_RollArmorItemClass",
+        "RollArmorItemClass",
         "FindBestSpotToSpawnItem",
         "memset",
-        "ITEM_CreateItemInstance",
+        "CreateItemInstance",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -2529,7 +2529,7 @@
       ]
     },
     {
-      "name": "DROP_SpawnWeaponItem",
+      "name": "SpawnWeaponItem",
       "address": "00559630",
       "lines": [
         {
@@ -2539,15 +2539,15 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "DROP_SpawnWeaponItem",
+        "SpawnWeaponItem",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelsGetMonLvlForDifficulty",
-        "ITEMDROP_RollWeaponItemClass",
+        "RollWeaponItemClass",
         "ItemsGetBitFieldAnd0x02",
         "DungeonFindRoomGame",
         "GetFreeCoordinatesWithFieldCoords",
         "memset",
-        "ITEM_CreateItemInstance",
+        "CreateItemInstance",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -2590,7 +2590,7 @@
       ]
     },
     {
-      "name": "DROP_SpawnMiscItem",
+      "name": "SpawnMiscItem",
       "address": "00559830",
       "lines": [
         {
@@ -2600,15 +2600,15 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "DROP_SpawnMiscItem",
+        "SpawnMiscItem",
         "DrlgRoomGetLevelIdFromRoom",
         "DrlgRoomIsRoomInTown",
         "LevelsGetMonLvlForDifficulty",
-        "ITEMDROP_RollMiscItemClass",
+        "RollMiscItemClass",
         "DungeonFindRoomGame",
         "GetFreeCoordinatesWithFieldCoords",
         "memset",
-        "ITEM_CreateItemInstance",
+        "CreateItemInstance",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -2650,7 +2650,7 @@
       ]
     },
     {
-      "name": "ITEM_RewardItemToDrop",
+      "name": "RewardItemToDrop",
       "address": "00559a30",
       "lines": [
         {
@@ -2660,16 +2660,16 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_RewardItemToDrop",
+        "RewardItemToDrop",
         "StatsGetCurrentStat",
         "GetUnitStat",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetGamePointer",
         "LevelsGetMonLvlForDifficulty",
-        "ITEMDROP_RollItemClassByLevel",
+        "sRollItemClassByLevel",
         "ItemsGetLine",
-        "ITEMDROP_RollWeaponItemClass",
+        "RollWeaponItemClass",
         "ItemsConvertItemCodeToItemClassId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2677,7 +2677,7 @@
         "GetCoords",
         "FindBestSpotToSpawnItem",
         "memset",
-        "ITEM_CreateItemInstance",
+        "CreateItemInstance",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -2726,7 +2726,7 @@
       ]
     },
     {
-      "name": "ITEM_CreateFromTemplate",
+      "name": "CreateFromTemplate",
       "address": "00559ce0",
       "lines": [
         {
@@ -2736,7 +2736,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_CreateFromTemplate",
+        "CreateFromTemplate",
         "memset",
         "StatsGetCurrentStat",
         "GetUnitStat",
@@ -2744,7 +2744,7 @@
         "DrlgRoomGetLevelIdFromRoom",
         "GetGamePointer",
         "LevelsGetMonLvlForDifficulty",
-        "ITEM_CreateItemInstance",
+        "CreateItemInstance",
         "EditItemDataItemFlag",
         "__security_check_cookie"
       ],
@@ -2806,7 +2806,7 @@
       ]
     },
     {
-      "name": "ITEMS_ReduceDurability",
+      "name": "ReduceDurability",
       "address": "00559e30",
       "lines": [
         {
@@ -2816,18 +2816,18 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEMS_ReduceDurability",
+        "ReduceDurability",
         "ITEMSIsA",
         "CheckIfItemHasDurability",
         "GetTxtItemTypesThrowable",
         "StatsGetCurrentStat",
         "CheckItemFlag",
-        "ITEMMODE_BreakItem",
+        "BreakItem",
         "GetItemDataItemVersion",
         "SetUnitStat",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x3E_UpdateItemStats",
-        "PLRMODES_CheckWeaponQuantityAndDurability",
+        "UnitGetClient",
+        "SendUpdateItemStats",
+        "PlrModesCheckWeaponQuantityAndDurability",
         "GetMaxDurabilityFromUnit",
         "GetMaxStack",
         "RefreshDurability"
@@ -2858,7 +2858,7 @@
       ]
     },
     {
-      "name": "DROP_SpawnGoldPiles",
+      "name": "SpawnGoldPiles",
       "address": "0055a090",
       "lines": [
         {
@@ -2868,13 +2868,13 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "DROP_SpawnGoldPiles",
+        "SpawnGoldPiles",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
         "UnitGetRoom",
         "GetCoords",
         "DungeonFindRoomGame",
         "GetFreeCoordinatesWithFieldCoords",
-        "ITEM_CreateFromTemplate",
+        "CreateFromTemplate",
         "GetInventoryGoldLimit",
         "SetUnitStat",
         "DropItem"
@@ -2918,7 +2918,7 @@
       ]
     },
     {
-      "name": "ITEM_DropEarOnPvpDeath",
+      "name": "DropEarOnPvpDeath",
       "address": "0055a200",
       "lines": [
         {
@@ -2928,13 +2928,13 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_DropEarOnPvpDeath",
+        "DropEarOnPvpDeath",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
         "GetCoords",
         "UnitGetRoom",
         "FindBestSpotToSpawnItem",
         "StatsGetCurrentStat",
-        "ITEM_CreateFromTemplate",
+        "CreateFromTemplate",
         "DropItem"
       ],
       "usedTypes": [
@@ -2959,7 +2959,7 @@
       ]
     },
     {
-      "name": "ITEM_CloneFromSerializedData",
+      "name": "DuplicateFromSerializedData",
       "address": "0055a2a0",
       "lines": [
         {
@@ -2969,11 +2969,11 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_CloneFromSerializedData",
+        "DuplicateFromSerializedData",
         "UnitGetRoom",
         "SerializeItem",
         "ExtractItemDetails",
-        "ITEM_CreateFromSaveData",
+        "ITEMSCreateEx",
         "EditItemDataItemFlag",
         "ChangeAnimMode",
         "GetGUID",
@@ -2983,9 +2983,9 @@
         "exit",
         "EditItemDataD2ItemCmd",
         "StatsGetCurrentStat",
-        "EVENT_GetTimerFrame",
+        "GetTimerFrame",
         "SetEvent",
-        "ITEM_ClearFlagsAndCommands",
+        "ItemClearFlagsAndCommands",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -3018,7 +3018,7 @@
       ]
     },
     {
-      "name": "ITEMGEN_CreateItemFromClassIdAndQuality",
+      "name": "sCreateItemFromClassIdAndQuality",
       "address": "0055a550",
       "lines": [
         {
@@ -3028,7 +3028,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEMGEN_CreateItemFromClassIdAndQuality",
+        "sCreateItemFromClassIdAndQuality",
         "__security_check_cookie",
         "GetCoords",
         "UnitGetRoom",
@@ -3039,7 +3039,7 @@
         "DrlgRoomGetLevelIdFromRoom",
         "GetGamePointer",
         "LevelsGetMonLvlForDifficulty",
-        "ITEM_CreateItemInstance"
+        "CreateItemInstance"
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
@@ -3081,7 +3081,7 @@
       ]
     },
     {
-      "name": "SERVER_ITEM_RollItemToDrop",
+      "name": "RollItemToDrop",
       "address": "0055a6d0",
       "lines": [
         {
@@ -3091,24 +3091,24 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "SERVER_ITEM_RollItemToDrop",
+        "RollItemToDrop",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "ItemsGetLine",
-        "GAME_GetItemQuality",
+        "sGetItemQuality",
         "ItemsGetType",
         "ItemTypesCheckIfTypeIsThrowable",
         "ItemsConvertItemCodeToItemClassId",
-        "ITEMGEN_CreateItemFromClassIdAndQuality",
+        "sCreateItemFromClassIdAndQuality",
         "ITEMSIsA",
         "StatsGetCurrentStat",
         "SetStat",
-        "ITEM_ApplyGoldBonus",
+        "sApplyGoldBonus",
         "TcGetParsedTreasureClassByLevel",
         "GetOwnerUnit",
-        "PARTY_GetLivingPartyMemberCountInSameLevel",
-        "SERVER_GAME_CountPlayers",
+        "GetLivingPartyMemberCountInSameLevel",
+        "CountPlayers",
         "GetType",
         "__security_check_cookie"
       ],
@@ -3175,7 +3175,7 @@
       ]
     },
     {
-      "name": "SERVER_ITEM_RollItemAndGetTreasureClass",
+      "name": "RollItemAndGetTreasureClass",
       "address": "0055afa0",
       "lines": [
         {
@@ -3185,11 +3185,11 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "SERVER_ITEM_RollItemAndGetTreasureClass",
+        "RollItemAndGetTreasureClass",
         "MonStatsGetLine",
         "StatsGetCurrentStat",
         "TcGetParsedTreasureClassByLevel",
-        "SERVER_ITEM_RollItemToDrop"
+        "RollItemToDrop"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -3246,7 +3246,7 @@
       ]
     },
     {
-      "name": "DROP_SpawnGoldOnGround",
+      "name": "SpawnGoldOnGround",
       "address": "0055b030",
       "lines": [
         {
@@ -3256,8 +3256,8 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "DROP_SpawnGoldOnGround",
-        "DROP_SpawnGoldPiles"
+        "SpawnGoldOnGround",
+        "SpawnGoldPiles"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3281,7 +3281,7 @@
       ]
     },
     {
-      "name": "ITEM_GiveGoldOrDrop",
+      "name": "GiveGoldOrDrop",
       "address": "0055b060",
       "lines": [
         {
@@ -3291,10 +3291,10 @@
       ],
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
-        "ITEM_GiveGoldOrDrop",
+        "GiveGoldOrDrop",
         "GetInventoryGoldLimit",
         "StatsGetCurrentStat",
-        "DROP_SpawnGoldPiles",
+        "SpawnGoldPiles",
         "ChangeGoldForPlayer"
       ],
       "usedTypes": [

@@ -1278,7 +1278,7 @@ static void __fastcall ChatCommandProcessor(uint16_t * pwInputMessage, int, char
         int nPlayers = atoi(pszInput + 8);
         nPlayers = min(max(nPlayers, 1), 8);
 
-        D2Game::PLAYER::Player::COMMAND_playersX(nPlayers);
+        D2Game::PLAYER::Player::CommandPlayersX(nPlayers);
         sprintf(pszInput, "players set to %d", nPlayers);
       }
     }

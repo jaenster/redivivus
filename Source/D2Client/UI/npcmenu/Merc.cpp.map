@@ -210,7 +210,7 @@
         "GetCarriedItem",
         "RemoveObjectFromServerObjectTable",
         "RemoveAllItems",
-        "NullSub"
+        "GetResurrectLevelOverride"
       ],
       "usedTypes": [
         "D2InventoryStrc",

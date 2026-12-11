@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "PLRMODES_ModeCallback_DeathDead_Unref_0053b210",
+      "name": "PlrModesModeCallbackDeathDead",
       "address": "0053b210",
       "lines": [
         {
@@ -38,7 +38,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_ModeCallback_DeathDead_Unref_0053b210"
+        "PlrModesModeCallbackDeathDead"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "name": "PLRMODES_HasAnimEventLastOrComing5Frames",
+      "name": "PlrModesHasAnimEventLastOrComing5Frames",
       "address": "0057ed70",
       "lines": [
         {
@@ -76,8 +76,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_HasAnimEventLastOrComing5Frames",
-        "EVENT_GetTimerFrame"
+        "PlrModesHasAnimEventLastOrComing5Frames",
+        "GetTimerFrame"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -97,7 +97,7 @@
       ]
     },
     {
-      "name": "PLRMODES_HasEndAnimEventAndSeqInput",
+      "name": "sPlrModesHasEndAnimEventAndSeqInput",
       "address": "0057ed90",
       "lines": [
         {
@@ -107,10 +107,10 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_HasEndAnimEventAndSeqInput",
+        "sPlrModesHasEndAnimEventAndSeqInput",
         "GetCurrentSkill",
         "GetSkillsTxt",
-        "EVENT_GetTimerFrame"
+        "GetTimerFrame"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -132,7 +132,7 @@
       ]
     },
     {
-      "name": "PLRMODES_CanInterruptCurrentMode",
+      "name": "sPlrModesCanInterruptCurrentMode",
       "address": "0057edd0",
       "lines": [
         {
@@ -142,10 +142,10 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_CanInterruptCurrentMode",
+        "sPlrModesCanInterruptCurrentMode",
         "INVENTORYGetHandItem",
-        "PLRMODES_HasAnimEventLastOrComing5Frames",
-        "PLRMODES_HasEndAnimEventAndSeqInput"
+        "PlrModesHasAnimEventLastOrComing5Frames",
+        "sPlrModesHasEndAnimEventAndSeqInput"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "name": "PLRMODES_TryCancelModeAndMoveToLocation",
+      "name": "PlrModesTryCancelModeAndMoveToLocation",
       "address": "0057eec0",
       "lines": [
         {
@@ -179,7 +179,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_TryCancelModeAndMoveToLocation",
+        "PlrModesTryCancelModeAndMoveToLocation",
         "StatsGetState",
         "GetCurrentSkill",
         "GetSkillId",
@@ -187,8 +187,8 @@
         "GetStatsByState",
         "GetBaseStatValue",
         "UnitGetModuloFromSeed",
-        "PLRMODES_MoveToLocation",
-        "PLRMODES_HasAnimEventLastOrComing5Frames"
+        "PlrModesMoveToLocation",
+        "PlrModesHasAnimEventLastOrComing5Frames"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -225,7 +225,7 @@
       ]
     },
     {
-      "name": "PLRMODES_SetIdleMode",
+      "name": "PlrModesSetIdleMode",
       "address": "0057f020",
       "lines": [
         {
@@ -235,10 +235,10 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_SetIdleMode",
+        "PlrModesSetIdleMode",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
-        "UNITS_ClearAnimTimerEvents",
+        "ClearAnimTimerEvents",
         "FreeCombatAndChangeAnimMode",
         "SetCurrentSkill"
       ],
@@ -273,7 +273,7 @@
       ]
     },
     {
-      "name": "PLRMODES_ModeCallback_DeathDead",
+      "name": "PlrModesModeCallbackDeathDead2",
       "address": "0057f070",
       "lines": [
         {
@@ -283,7 +283,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_ModeCallback_DeathDead"
+        "PlrModesModeCallbackDeathDead2"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -311,7 +311,7 @@
       ]
     },
     {
-      "name": "PLRMODES_ModeCallback_Neutral",
+      "name": "PlrModesModeCallbackNeutral",
       "address": "0057f080",
       "lines": [
         {
@@ -321,7 +321,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_ModeCallback_Neutral"
+        "PlrModesModeCallbackNeutral"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -349,7 +349,7 @@
       ]
     },
     {
-      "name": "PLRMODES_StartPathAndChangeMode",
+      "name": "sPlrModesStartPathAndChangeMode",
       "address": "0057f090",
       "lines": [
         {
@@ -359,7 +359,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_StartPathAndChangeMode",
+        "sPlrModesStartPathAndChangeMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -373,9 +373,9 @@
         "SetCurrentSkill",
         "GetPathPointsSize",
         "FreeCombatAndChangeAnimMode",
-        "UNITS_ClearAnimTimerEvents",
-        "UNITS_ClearAnimAndTriggerEndAnim",
-        "PLRMODES_SetIdleMode"
+        "ClearAnimTimerEvents",
+        "ClearAnimAndTriggerEndAnim",
+        "PlrModesSetIdleMode"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -402,7 +402,7 @@
       ]
     },
     {
-      "name": "PLRMODES_SetTargetAndStartPath",
+      "name": "PlrModesSetTargetAndStartPath",
       "address": "0057f190",
       "lines": [
         {
@@ -412,12 +412,12 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_SetTargetAndStartPath",
+        "PlrModesSetTargetAndStartPath",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SetTarget",
-        "PLRMODES_StartPathAndChangeMode"
+        "sPlrModesStartPathAndChangeMode"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -445,7 +445,7 @@
       ]
     },
     {
-      "name": "PLRMODES_SetMoveTargetPosition",
+      "name": "PlrModesSetMoveTargetPosition",
       "address": "0057f1f0",
       "lines": [
         {
@@ -455,12 +455,12 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_SetMoveTargetPosition",
+        "PlrModesSetMoveTargetPosition",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SetSP1",
-        "PLRMODES_StartPathAndChangeMode"
+        "sPlrModesStartPathAndChangeMode"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -493,7 +493,7 @@
       ]
     },
     {
-      "name": "PLRMODES_DrainStamina",
+      "name": "sPlrModesDrainStamina",
       "address": "0057f240",
       "lines": [
         {
@@ -503,7 +503,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_DrainStamina",
+        "sPlrModesDrainStamina",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "GetItemByGridOffset",
@@ -528,7 +528,7 @@
       ]
     },
     {
-      "name": "PLRMODES_ClearModeAndSetDead",
+      "name": "sPlrModesClearModeAndSetDead",
       "address": "0057f330",
       "lines": [
         {
@@ -538,15 +538,15 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_ClearModeAndSetDead",
+        "sPlrModesClearModeAndSetDead",
         "SetUnitStat",
         "RecalcAfterRemove",
         "StatesFilterStatesByContext",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "AttachUnitType",
         "SetCorpseCollision",
-        "EVENT_RemoveUnitTimersByType",
-        "UNITS_ClearAnimTimerEvents"
+        "RemoveUnitTimersByType",
+        "ClearAnimTimerEvents"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -566,7 +566,7 @@
       ]
     },
     {
-      "name": "SERVERUNIT_GoldAmmountForDeadBody",
+      "name": "ServerUnitGoldAmmountForDeadBody",
       "address": "0057f390",
       "lines": [
         {
@@ -576,8 +576,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "SERVERUNIT_GoldAmmountForDeadBody",
-        "DROP_SpawnGoldPiles",
+        "ServerUnitGoldAmmountForDeadBody",
+        "SpawnGoldPiles",
         "GetItemDataType",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -617,7 +617,7 @@
       ]
     },
     {
-      "name": "PLRMODES_UnequipAndPrepareItemForDrop",
+      "name": "sPlrModesUnequipAndPrepareItemForDrop",
       "address": "0057f410",
       "lines": [
         {
@@ -627,18 +627,18 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_UnequipAndPrepareItemForDrop",
+        "sPlrModesUnequipAndPrepareItemForDrop",
         "Unknown1",
         "SwapPrimaryWeaponOnRemoval",
         "RemoveItem",
         "Unknown5",
         "GetItemDataType",
-        "ITEMMODE_RemoveItemFromBelt",
-        "ITEMMODE_UnequipItemStats",
+        "RemoveItemFromBelt",
+        "UnequipItemStats",
         "EditItemDataItemFlag",
         "EditItemDataD2ItemCmd",
         "UpsertToUpdateList",
-        "ITEMMODE_ReturnOne",
+        "Unknown3",
         "ItemProcessSetItemEquip",
         "RefreshInventory",
         "GetInstructionPointer",
@@ -673,7 +673,7 @@
       ]
     },
     {
-      "name": "PLRMODES_ClearCursorAndDeleteItem",
+      "name": "sPlrModesClearCursorAndDeleteItem",
       "address": "0057f4f0",
       "lines": [
         {
@@ -683,9 +683,9 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_ClearCursorAndDeleteItem",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x42_DESTROYHANDITEM",
+        "sPlrModesClearCursorAndDeleteItem",
+        "UnitGetClient",
+        "SendDestroyHandItem",
         "SetCursorItem",
         "EditItemDataD2ItemCmd",
         "UpsertToUpdateList",
@@ -709,7 +709,7 @@
       ]
     },
     {
-      "name": "PLRMODES_DropAllEquipmentAndGold",
+      "name": "sPlrModesDropAllEquipmentAndGold",
       "address": "0057f540",
       "lines": [
         {
@@ -719,11 +719,11 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_DropAllEquipmentAndGold",
+        "sPlrModesDropAllEquipmentAndGold",
         "INVENTORYGetHandItem",
         "GetItemByGridOffset",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x42_DESTROYHANDITEM",
+        "UnitGetClient",
+        "SendDestroyHandItem",
         "SetCursorItem",
         "EditItemDataD2ItemCmd",
         "UpsertToUpdateList",
@@ -731,8 +731,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "PLRMODES_UnequipAndPrepareItemForDrop",
-        "ITEM_CloneFromSerializedData",
+        "sPlrModesUnequipAndPrepareItemForDrop",
+        "DuplicateFromSerializedData",
         "GetCoords",
         "UnitGetRoom",
         "FindBestSpotToSpawnItem",
@@ -740,7 +740,7 @@
         "StatsGetCurrentStat",
         "GetInventoryGoldLimit",
         "SetUnitStat",
-        "GOLD_DropGoldFromInventory"
+        "GoldDropGoldFromInventory"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -766,7 +766,7 @@
       ]
     },
     {
-      "name": "PLRMODES_CleanupInvalidCorpses",
+      "name": "sPlrModesCleanupInvalidCorpses",
       "address": "0057f690",
       "lines": [
         {
@@ -776,7 +776,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_CleanupInvalidCorpses",
+        "sPlrModesCleanupInvalidCorpses",
         "GetCorpse",
         "GetNextCorpse",
         "RoomCorpseGetGUID",
@@ -804,7 +804,7 @@
       ]
     },
     {
-      "name": "PLRMODES_CreateDeadBody",
+      "name": "PlrModesCreateDeadBody",
       "address": "0057f700",
       "lines": [
         {
@@ -814,13 +814,13 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_CreateDeadBody",
-        "PLRMODES_CleanupInvalidCorpses",
+        "PlrModesCreateDeadBody",
+        "sPlrModesCleanupInvalidCorpses",
         "GetCorpseCount",
-        "PLRMODES_DropAllEquipmentAndGold",
+        "sPlrModesDropAllEquipmentAndGold",
         "DungeonFindRoomGame",
         "CreateUnit",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "SetClient",
         "GetCharName",
         "SetNameInPlayerData",
@@ -836,10 +836,10 @@
         "SetOwnerGUID",
         "INVENTORYGetHandItem",
         "GetItemByGridOffset",
-        "PLRMODES_ClearCursorAndDeleteItem",
-        "PLRMODES_UnequipAndPrepareItemForDrop",
+        "sPlrModesClearCursorAndDeleteItem",
+        "sPlrModesUnequipAndPrepareItemForDrop",
         "SetItemDataPage",
-        "ITEM_CloneFromSerializedData",
+        "DuplicateFromSerializedData",
         "GetInventoryRecordId",
         "AutoPlaceItemInGrid",
         "PutItemInInventory",
@@ -855,8 +855,8 @@
         "DropItem",
         "StatsGetCurrentStat",
         "GetInventoryGoldLimit",
-        "SERVERUNIT_GoldAmmountForDeadBody",
-        "NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender",
+        "ServerUnitGoldAmmountForDeadBody",
+        "SendCorpseAssignSender",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -895,7 +895,7 @@
       ]
     },
     {
-      "name": "PLRMODES_IsCorpseOwnedByPlayer",
+      "name": "sPlrModesIsCorpseOwnedByPlayer",
       "address": "0057faf0",
       "lines": [
         {
@@ -905,10 +905,10 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_IsCorpseOwnedByPlayer",
+        "sPlrModesIsCorpseOwnedByPlayer",
         "GetOwnerGUID",
         "FindUnitFromTable",
-        "PLAYERLIST_GetFlagsMasked",
+        "GetFlagsMasked",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -936,7 +936,7 @@
       ]
     },
     {
-      "name": "PLRMODES_PickupCorpse",
+      "name": "PlrModesPickupCorpse",
       "address": "0057fb70",
       "lines": [
         {
@@ -946,21 +946,21 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_PickupCorpse",
+        "PlrModesPickupCorpse",
         "StatsGetState",
-        "PLRMODES_IsCorpseOwnedByPlayer",
+        "sPlrModesIsCorpseOwnedByPlayer",
         "GetOwnerGUID",
         "StatsGetCurrentStat",
         "SetUnitStat",
-        "DAMAGE_AwardKillExperience",
-        "ITEMMODE_EquipCorpseItems",
+        "DamageAwardKillExperience",
+        "EquipCorpseItems",
         "RemoveCorpse",
         "UnitGetRoom",
         "AllocDrlgDelete",
-        "NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender",
+        "SendCorpseAssignSender",
         "RemoveCollisionVector",
         "FreeServerUnit",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1011,7 +1011,7 @@
       ]
     },
     {
-      "name": "PLRMODES_HandlePlayerDeath",
+      "name": "PlrModesHandlePlayerDeath",
       "address": "0057fca0",
       "lines": [
         {
@@ -1021,21 +1021,21 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_HandlePlayerDeath",
+        "PlrModesHandlePlayerDeath",
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
-        "PLRMODES_CreateDeadBody",
-        "PETS_FreeAllPetsByType",
-        "SUNIT_GetClient",
+        "PlrModesCreateDeadBody",
+        "PetsFreeAllPetsByType",
+        "UnitGetClient",
         "SetFlagIf",
-        "CLIENT_TestFileFlags",
+        "TestFileFlags",
         "GetCharName",
         "SaveGameAllGameTypes",
         "FreeCombatAndChangeAnimMode",
         "InitAnimFrame",
-        "PLRMODES_ClearModeAndSetDead",
-        "UNITS_ClearAnimTimerEvents"
+        "sPlrModesClearModeAndSetDead",
+        "ClearAnimTimerEvents"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -1071,7 +1071,7 @@
       ]
     },
     {
-      "name": "PLRMODES_StartModeWithTarget",
+      "name": "PlrModesStartModeWithTarget",
       "address": "0057fdc0",
       "lines": [
         {
@@ -1081,15 +1081,15 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_StartModeWithTarget",
+        "PlrModesStartModeWithTarget",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeCombatAndChangeAnimMode",
         "InitAnimFrame",
         "SetCurrentSkill",
-        "UNITS_ClearAnimTimerEvents",
-        "UNITS_SetupAnimTimerEvents"
+        "ClearAnimTimerEvents",
+        "InitAnimTimerEvents"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1121,7 +1121,7 @@
       ]
     },
     {
-      "name": "PLRMODES_ModeCallback_GetHitCast",
+      "name": "PlrModesModeCallbackGetHitCast",
       "address": "0057fe20",
       "lines": [
         {
@@ -1131,7 +1131,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_ModeCallback_GetHitCast"
+        "PlrModesModeCallbackGetHitCast"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1159,7 +1159,7 @@
       ]
     },
     {
-      "name": "PLRMODES_ChangeAnimModeAndResetSkill",
+      "name": "PlrModesChangeAnimModeAndResetSkill",
       "address": "0057fe30",
       "lines": [
         {
@@ -1169,15 +1169,15 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_ChangeAnimModeAndResetSkill",
+        "PlrModesChangeAnimModeAndResetSkill",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeCombatAndChangeAnimMode",
         "InitAnimFrame",
         "SetCurrentSkill",
-        "UNITS_ClearAnimTimerEvents",
-        "UNITS_SetupAnimTimerEvents"
+        "ClearAnimTimerEvents",
+        "InitAnimTimerEvents"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1209,7 +1209,7 @@
       ]
     },
     {
-      "name": "PLRMODES_StartCastAtPosition",
+      "name": "PlrModesStartCastAtPosition",
       "address": "0057fe90",
       "lines": [
         {
@@ -1219,14 +1219,14 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_StartCastAtPosition",
+        "PlrModesStartCastAtPosition",
         "SetSP1",
         "FreeCombatAndChangeAnimMode",
         "SetTargetUnitForDynamicUnit",
         "InitAnimFrame",
-        "UNITS_ClearAnimTimerEvents",
-        "UNITS_SetupAnimTimerEvents",
-        "SKILLS_StartCurrentSkill"
+        "ClearAnimTimerEvents",
+        "InitAnimTimerEvents",
+        "StartCurrentSkill"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1258,7 +1258,7 @@
       ]
     },
     {
-      "name": "PLRMODES_StartCastAtEntity",
+      "name": "PlrModesStartCastAtEntity",
       "address": "0057fef0",
       "lines": [
         {
@@ -1268,16 +1268,16 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_StartCastAtEntity",
+        "PlrModesStartCastAtEntity",
         "FreeCombatAndChangeAnimMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SetTargetUnitForDynamicUnit",
         "InitAnimFrame",
-        "UNITS_ClearAnimTimerEvents",
-        "UNITS_SetupAnimTimerEvents",
-        "SKILLS_StartCurrentSkill"
+        "ClearAnimTimerEvents",
+        "InitAnimTimerEvents",
+        "StartCurrentSkill"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1305,7 +1305,7 @@
       ]
     },
     {
-      "name": "PLRMODES_ReequipWeaponAfterThrow",
+      "name": "sPlrModesReequipWeaponAfterThrow",
       "address": "0057ff70",
       "lines": [
         {
@@ -1315,17 +1315,17 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_ReequipWeaponAfterThrow",
+        "sPlrModesReequipWeaponAfterThrow",
         "GetWeaponGUID",
         "FindUnitFromTable",
         "GetContainingInventoryPage",
         "CheckDoItemBelongToInventory",
-        "ITEMMODE_FindBestBodyLocForItem",
+        "FindBestBodyLocForItem",
         "GetItemByGridOffset",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ITEMMODE_EquipStoredItem",
+        "EquipStoredItem",
         "SetWeaponGUID"
       ],
       "usedTypes": [
@@ -1354,7 +1354,7 @@
       ]
     },
     {
-      "name": "PLRMODES_HandleDepletedAmmoOrThrowable",
+      "name": "sPlrModesHandleDepletedAmmoOrThrowable",
       "address": "00580030",
       "lines": [
         {
@@ -1364,7 +1364,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_HandleDepletedAmmoOrThrowable",
+        "sPlrModesHandleDepletedAmmoOrThrowable",
         "IsStackable",
         "GetTxtItemTypesThrowable",
         "UnitGetStatValueUnchecked",
@@ -1377,15 +1377,15 @@
         "GetBodyLocation",
         "GetTxtItemTypesReequip",
         "ChangeAnimMode",
-        "ITEMMODE_TakeItemFromBodyLoc",
+        "TakeItemFromBodyLoc",
         "EditItemDataD2ItemCmd",
         "FindItemByType",
         "GetClassId",
         "CheckItemFlag",
         "GetItemByGridOffset",
-        "ITEMMODE_EquipStoredItem",
-        "PLRMODES_ReequipWeaponAfterThrow",
-        "ITEMMODE_BreakItem"
+        "EquipStoredItem",
+        "sPlrModesReequipWeaponAfterThrow",
+        "BreakItem"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1412,7 +1412,7 @@
       ]
     },
     {
-      "name": "PLRMODES_CheckSwapWeaponSkill",
+      "name": "sPlrModesCheckSwapWeaponSkill",
       "address": "005801e0",
       "lines": [
         {
@@ -1422,7 +1422,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_CheckSwapWeaponSkill",
+        "sPlrModesCheckSwapWeaponSkill",
         "GetLeftSkill",
         "GetOwnerGUID",
         "GetSkillId",
@@ -1446,7 +1446,7 @@
       ]
     },
     {
-      "name": "PLRMODES_RestoreSwappedSkill",
+      "name": "sPlrModesRestoreSwappedSkill",
       "address": "00580280",
       "lines": [
         {
@@ -1456,11 +1456,11 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_RestoreSwappedSkill",
+        "sPlrModesRestoreSwappedSkill",
         "GetSkillByIdAndOwner",
         "GetLeftSkill",
         "CanUseSkill",
-        "Server_SelectSkill",
+        "SelectSkill",
         "GetRightSkill"
       ],
       "usedTypes": [
@@ -1482,7 +1482,7 @@
       ]
     },
     {
-      "name": "PLRMODES_CheckWeaponQuantityAndDurability",
+      "name": "PlrModesCheckWeaponQuantityAndDurability",
       "address": "00580310",
       "lines": [
         {
@@ -1492,11 +1492,11 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_CheckWeaponQuantityAndDurability",
-        "PLRMODES_CheckSwapWeaponSkill",
+        "PlrModesCheckWeaponQuantityAndDurability",
+        "sPlrModesCheckSwapWeaponSkill",
         "GetItemByGridOffset",
-        "PLRMODES_HandleDepletedAmmoOrThrowable",
-        "PLRMODES_RestoreSwappedSkill"
+        "sPlrModesHandleDepletedAmmoOrThrowable",
+        "sPlrModesRestoreSwappedSkill"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1516,7 +1516,7 @@
       ]
     },
     {
-      "name": "PLRMODES_BreakZeroDurabilityWeapons",
+      "name": "PlrModesBreakZeroDurabilityWeapons",
       "address": "00580380",
       "lines": [
         {
@@ -1526,7 +1526,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_BreakZeroDurabilityWeapons",
+        "PlrModesBreakZeroDurabilityWeapons",
         "GetFirstItem",
         "ItemGetItemDataD2InventoryGridType",
         "GetNextItem",
@@ -1536,7 +1536,7 @@
         "StatsGetCurrentStat",
         "CheckItemFlag",
         "ChangeAnimMode",
-        "ITEMMODE_BreakItem"
+        "BreakItem"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1556,7 +1556,7 @@
       ]
     },
     {
-      "name": "PLRMODES_ModeCallback_AttackSkill",
+      "name": "PlrModesModeCallbackAttackSkill",
       "address": "00580460",
       "lines": [
         {
@@ -1566,14 +1566,14 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_ModeCallback_AttackSkill",
+        "PlrModesModeCallbackAttackSkill",
         "GetCurrentSkill",
         "SetSequenceFrame",
         "GetFlags",
         "GetTarget",
-        "UNITS_ProcessUnitMovement",
+        "ProcessUnitMovement",
         "SetFlags",
-        "SKILLS_PeriodicSkillSpawnAndTimer",
+        "PeriodicSkillSpawnAndTimer",
         "CheckForModeZeroDeath"
       ],
       "usedTypes": [
@@ -1604,7 +1604,7 @@
       ]
     },
     {
-      "name": "PLRMODES_RecoverStamina",
+      "name": "sPlrModesRecoverStamina",
       "address": "00580500",
       "lines": [
         {
@@ -1614,7 +1614,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_RecoverStamina",
+        "sPlrModesRecoverStamina",
         "StatsGetCurrentStat",
         "GetMaxStaminaFromUnit",
         "SetUnitStat"
@@ -1634,7 +1634,7 @@
       ]
     },
     {
-      "name": "PLRMODES_GetHpPercent128",
+      "name": "PlrModesGetHpPercent128",
       "address": "005805d0",
       "lines": [
         {
@@ -1644,7 +1644,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_GetHpPercent128",
+        "PlrModesGetHpPercent128",
         "StatsGetCurrentStat",
         "GetMaxLifeFromUnit"
       ],
@@ -1662,7 +1662,7 @@
       ]
     },
     {
-      "name": "PLRMODES_RegenHp",
+      "name": "sPlrModesRegenHp",
       "address": "00580610",
       "lines": [
         {
@@ -1672,14 +1672,14 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_RegenHp",
+        "sPlrModesRegenHp",
         "StatsGetCurrentStat",
         "GetMaxLifeFromUnit",
         "GetStatsByState",
         "RemoveAndRecalc",
         "FreeStatList",
         "SetUnitStat",
-        "UnitQueuePacket0xAB"
+        "QueueUnitLifePercent"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1696,7 +1696,7 @@
       ]
     },
     {
-      "name": "PLRMODES_RegenMana",
+      "name": "sPlrModesRegenMana",
       "address": "005806f0",
       "lines": [
         {
@@ -1706,7 +1706,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_RegenMana",
+        "sPlrModesRegenMana",
         "StatsGetCurrentStat",
         "GetMaxManaFromUnit",
         "StatsGetState",
@@ -1730,7 +1730,7 @@
       ]
     },
     {
-      "name": "PLRMODES_RemoveExpiredStatLists",
+      "name": "PlrModesRemoveExpiredStatLists",
       "address": "00580800",
       "lines": [
         {
@@ -1740,7 +1740,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_RemoveExpiredStatLists",
+        "PlrModesRemoveExpiredStatLists",
         "RemoveStatListAfterTimeout"
       ],
       "usedTypes": [
@@ -1769,7 +1769,7 @@
       ]
     },
     {
-      "name": "PLRMODES_PeriodicStatRegen",
+      "name": "PlrModesPeriodicStatRegen",
       "address": "00580810",
       "lines": [
         {
@@ -1779,12 +1779,12 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_PeriodicStatRegen",
+        "PlrModesPeriodicStatRegen",
         "SetEvent",
         "CheckForModeZeroDeath",
-        "PLRMODES_RegenHp",
-        "PLRMODES_RecoverStamina",
-        "PLRMODES_RegenMana"
+        "sPlrModesRegenHp",
+        "sPlrModesRecoverStamina",
+        "sPlrModesRegenMana"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1823,20 +1823,20 @@
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
         "PacketUpdateForClient",
-        "CLIENTS_GetControlUnit",
+        "ClientGetControlUnit",
         "SendReassignPlayer",
         "SendUpdatedItemsToClient",
-        "NET_D2GS_SERVER_Send_0x47_ITEMUPDATEMODIFIERS",
-        "NET_D2GS_SERVER_Send_0x48_ITEMUPDATEREQUIREMENTSMET",
+        "SendItemUpdateModifiers",
+        "SendItemUpdateRequirementsMet",
         "DispatchPlayerModeNetMsg",
-        "SERVER_UnitQueuePacketSend",
-        "UNITMSG_SendSoundPacketToClient",
-        "PLAYER_SendHoverTextToClient",
+        "UnitQueuePacketSend",
+        "SendSoundPacketToClient",
+        "PlayerSendHoverTextToClient",
         "UpgradeLifeAndHitClass",
         "StatesHasAnyGfxFlag",
-        "PLAYER_SendStateUpdate",
+        "PlayerSendStateUpdate",
         "IsOverlayPending",
-        "PLAYER_SendOverlayToClient",
+        "PlayerSendOverlayToClient",
         "DispatchUnchangedStatToCallback"
       ],
       "usedTypes": [
@@ -1867,7 +1867,7 @@
       ]
     },
     {
-      "name": "PLRMODES_MoveToLocation",
+      "name": "PlrModesMoveToLocation",
       "address": "005809d0",
       "lines": [
         {
@@ -1877,12 +1877,12 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_MoveToLocation",
+        "PlrModesMoveToLocation",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "PLRMODES_CanInterruptCurrentMode",
-        "PLRMODES_TryCancelModeAndMoveToLocation",
+        "sPlrModesCanInterruptCurrentMode",
+        "PlrModesTryCancelModeAndMoveToLocation",
         "SetCurrentSkill"
       ],
       "usedTypes": [
@@ -1924,7 +1924,7 @@
       ]
     },
     {
-      "name": "PLRMODES_StartModeID",
+      "name": "StartModeID",
       "address": "00580a70",
       "lines": [
         {
@@ -1934,14 +1934,14 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_StartModeID",
+        "StartModeID",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
         "LogLine",
-        "PLRMODES_CanInterruptCurrentMode",
-        "PLRMODES_TryCancelModeAndMoveToLocation",
+        "sPlrModesCanInterruptCurrentMode",
+        "PlrModesTryCancelModeAndMoveToLocation",
         "SetCurrentSkill"
       ],
       "usedTypes": [
@@ -2028,7 +2028,7 @@
       ]
     },
     {
-      "name": "PLRMODES_BroadcastAllyAndPartyInfo",
+      "name": "PlrModesBroadcastAllyAndPartyInfo",
       "address": "00580be0",
       "lines": [
         {
@@ -2038,7 +2038,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_BroadcastAllyAndPartyInfo",
+        "PlrModesBroadcastAllyAndPartyInfo",
         "BroadcastAutomapAllyPartyInfo",
         "SendAllyInfo",
         "SetEvent"
@@ -2069,7 +2069,7 @@
       ]
     },
     {
-      "name": "PLRMODES_ModeCallback_WalkRunBlock",
+      "name": "PlrModesModeCallbackWalkRunBlock",
       "address": "00580c20",
       "lines": [
         {
@@ -2079,23 +2079,23 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_ModeCallback_WalkRunBlock",
+        "PlrModesModeCallbackWalkRunBlock",
         "GetTarget",
         "StatsGetState",
         "BlazePath",
-        "PLRMODES_DrainStamina",
-        "PLRMODES_StartPathAndChangeMode",
-        "UNITS_ProcessUnitMovement",
+        "sPlrModesDrainStamina",
+        "sPlrModesStartPathAndChangeMode",
+        "ProcessUnitMovement",
         "GetTickCount",
         "GetPlayerData",
         "GetXPos",
         "GetYPos",
         "GetDistanceSquaredXY",
-        "PLRMODES_SetIdleMode",
-        "SERVER_InteractOrPick",
+        "PlrModesSetIdleMode",
+        "InteractOrPick",
         "GetSkillByEnum",
         "GetSkillMode",
-        "PLRMODES_StartModeID"
+        "StartModeID"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2128,7 +2128,7 @@
       ]
     },
     {
-      "name": "PLRMODES_Death",
+      "name": "PlrModesDeath",
       "address": "00580ec0",
       "lines": [
         {
@@ -2138,27 +2138,27 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_Death",
+        "PlrModesDeath",
         "StatesRemoveDisguiseStates",
         "INVENTORYGetHandItem",
-        "PLRMODES_SetIdleMode",
+        "PlrModesSetIdleMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "PLAYER_HandleDeathPenalties",
+        "HandleDeathPenalties",
         "FreeCombatAndChangeAnimMode",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "SetFlagIf",
         "InitAnimFrame",
-        "PLRMODES_ClearModeAndSetDead",
-        "UNITS_ClearAnimTimerEvents",
-        "UNITS_SetupAnimTimerEvents",
+        "sPlrModesClearModeAndSetDead",
+        "ClearAnimTimerEvents",
+        "InitAnimTimerEvents",
         "StatsGetState",
         "GetOwnerUnit",
-        "ITEM_DropEarOnPvpDeath",
-        "PLAYERMSG_BroadcastPlayerSlain",
-        "SERVER_ARENA_KillHandler",
-        "PLAYER_EndInteraction"
+        "DropEarOnPvpDeath",
+        "BroadcastPlayerSlain",
+        "KillHandler",
+        "EndInteraction"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -2187,7 +2187,7 @@
       ]
     },
     {
-      "name": "PLRMODES_OnModeComplete",
+      "name": "PlrModesOnModeComplete",
       "address": "00581020",
       "lines": [
         {
@@ -2197,18 +2197,18 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_OnModeComplete",
+        "PlrModesOnModeComplete",
         "GetCurrentSkill",
         "GetSkillId",
-        "PLRMODES_CheckWeaponQuantityAndDurability",
-        "PLRMODES_BreakZeroDurabilityWeapons",
-        "PLRMODES_HandlePlayerDeath",
-        "PLRMODES_SetIdleMode",
+        "PlrModesCheckWeaponQuantityAndDurability",
+        "PlrModesBreakZeroDurabilityWeapons",
+        "PlrModesHandlePlayerDeath",
+        "PlrModesSetIdleMode",
         "INVENTORYGetHandItem",
-        "PLRMODES_HasAnimEventLastOrComing5Frames",
-        "PLRMODES_HasEndAnimEventAndSeqInput",
-        "PLRMODES_TryCancelModeAndMoveToLocation",
-        "PLRMODES_ChangeAnimModeAndResetSkill",
+        "PlrModesHasAnimEventLastOrComing5Frames",
+        "sPlrModesHasEndAnimEventAndSeqInput",
+        "PlrModesTryCancelModeAndMoveToLocation",
+        "PlrModesChangeAnimModeAndResetSkill",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2242,7 +2242,7 @@
       ]
     },
     {
-      "name": "PLRMODES_ProcessPlayerMode",
+      "name": "PlrModesProcessPlayerMode",
       "address": "005811d0",
       "lines": [
         {
@@ -2252,8 +2252,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLRMODES_ProcessPlayerMode",
-        "PLRMODES_OnModeComplete"
+        "PlrModesProcessPlayerMode",
+        "PlrModesOnModeComplete"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2281,7 +2281,7 @@
       ]
     },
     {
-      "name": "PLAYEREVENT_DefaultCallback",
+      "name": "DefaultCallback",
       "address": "00581220",
       "lines": [
         {
@@ -2291,7 +2291,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
-        "PLAYEREVENT_DefaultCallback"
+        "DefaultCallback"
       ],
       "usedTypes": [
         "D2UnitStrc",

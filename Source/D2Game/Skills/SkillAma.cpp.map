@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Skills/SkillAma.cpp",
   "functions": [
     {
-      "name": "SKILLAMA_SrvStFn04_ArrowAttack",
+      "name": "SrvStFuncArrowAttack",
       "address": "005da8b0",
       "lines": [
         {
@@ -14,10 +14,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "SKILLAMA_SrvStFn04_ArrowAttack",
-        "SKILLS_CheckThrowableAmmo",
-        "PLRMODES_CheckWeaponQuantityAndDurability",
-        "PLRMODES_BreakZeroDurabilityWeapons"
+        "SrvStFuncArrowAttack",
+        "CheckThrowableAmmo",
+        "PlrModesCheckWeaponQuantityAndDurability",
+        "PlrModesBreakZeroDurabilityWeapons"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "name": "SKILLAMA_SrvStFn05_Jab",
+      "name": "SrvStFuncJab",
       "address": "005da8f0",
       "lines": [
         {
@@ -56,7 +56,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "SKILLAMA_SrvStFn05_Jab",
+        "SrvStFuncJab",
         "GetTargetEx"
       ],
       "usedTypes": [
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "name": "SKILLAMA_SrvStFn06_PowerStrike",
+      "name": "SrvStFuncPowerStrike",
       "address": "005da940",
       "lines": [
         {
@@ -96,13 +96,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "SKILLAMA_SrvStFn06_PowerStrike",
+        "SrvStFuncPowerStrike",
         "GetTargetEx",
         "memset",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "D2GetSkillCalc",
         "SetDamageOnEvent",
-        "DAMAGE_CalculateAndApplyDamage"
+        "DamageCalcAndApplyDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "name": "UseQuanityAndDurability",
+      "name": "sUseQuanityAndDurability",
       "address": "005daa40",
       "lines": [
         {
@@ -143,15 +143,15 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "UseQuanityAndDurability",
+        "sUseQuanityAndDurability",
         "ITEMSIsA",
         "IsStackable",
         "CheckIfItemHasDurability",
         "StatsGetCurrentStat",
         "SetUnitStat",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x3E_UpdateItemStats",
-        "ITEMMODE_BreakItem",
+        "UnitGetClient",
+        "SendUpdateItemStats",
+        "BreakItem",
         "RemoveQuanityOnUse"
       ],
       "usedTypes": [
@@ -188,7 +188,7 @@
       ]
     },
     {
-      "name": "SKILLAMA_SrvStFn07_Impale",
+      "name": "SrvStFuncImpale",
       "address": "005dab40",
       "lines": [
         {
@@ -198,19 +198,19 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "SKILLAMA_SrvStFn07_Impale",
+        "SrvStFuncImpale",
         "GetTargetEx",
-        "UNITS_CheckIfCanAttackTarget",
+        "CheckIfCanAttackTarget",
         "memset",
         "CalcToHit",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "D2GetSkillCalc",
-        "DAMAGE_CalculatePhysicalDamage",
+        "DamageCalcPhysicalDamage",
         "SetDamageOnEvent",
-        "PLAYER_GetActiveWeaponForSkill",
+        "GetActiveWeaponForSkill",
         "CheckIfItemHasDurability",
-        "UseQuanityAndDurability",
-        "DAMAGE_CalculateAndApplyDamage"
+        "sUseQuanityAndDurability",
+        "DamageCalcAndApplyDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -242,7 +242,7 @@
       ]
     },
     {
-      "name": "SKILLAMA_SrvStFn08_Strafe",
+      "name": "SrvStFuncStrafe",
       "address": "005dacd0",
       "lines": [
         {
@@ -252,19 +252,19 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "SKILLAMA_SrvStFn08_Strafe",
+        "SrvStFuncStrafe",
         "GetCurrentSkill",
-        "SKILLS_CheckThrowableAmmo",
+        "CheckThrowableAmmo",
         "D2GetSkillCalc",
         "GetTargetEx",
-        "SKILLS_FindNextUnitInAreaByGUID",
-        "SKILLS_ApplyAreaHitAtPos",
+        "FindNextUnitInAreaByGUID",
+        "ApplyAreaHitAtPos",
         "SetParam1",
         "SetParam2",
         "SetParam3",
         "RemoveQuanityOnUse",
-        "PLRMODES_CheckWeaponQuantityAndDurability",
-        "PLRMODES_BreakZeroDurabilityWeapons"
+        "PlrModesCheckWeaponQuantityAndDurability",
+        "PlrModesBreakZeroDurabilityWeapons"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -295,7 +295,7 @@
       ]
     },
     {
-      "name": "SKILLAMA_SrvStFn09_Fend",
+      "name": "SrvStFuncFend",
       "address": "005dae30",
       "lines": [
         {
@@ -305,13 +305,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "SKILLAMA_SrvStFn09_Fend",
+        "SrvStFuncFend",
         "GetCurrentSkill",
         "GetMeleeRangePlusFour",
         "GetTargetEx",
-        "SKILLS_FindNextUnitInAreaByGUID",
+        "FindNextUnitInAreaByGUID",
         "SetParam1",
-        "SKILLS_ApplyAreaHitAtPos",
+        "ApplyAreaHitAtPos",
         "D2GetSkillCalc",
         "SetParam2",
         "SetParam3"
@@ -345,7 +345,7 @@
       ]
     },
     {
-      "name": "SKILLAMA_SrvStFn37_MultiStrike",
+      "name": "SrvStFuncMultiStrike",
       "address": "005daf40",
       "lines": [
         {
@@ -355,11 +355,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "SKILLAMA_SrvStFn37_MultiStrike",
+        "SrvStFuncMultiStrike",
         "GetCurrentSkill",
         "GetMeleeRangePlusFour",
         "GetTargetEx",
-        "SKILLS_FindNextUnitInAreaByGUID",
+        "FindNextUnitInAreaByGUID",
         "SetParam1",
         "D2GetSkillCalc",
         "SetParam2",
@@ -395,7 +395,7 @@
       ]
     },
     {
-      "name": "SKILLAMA_SrvStFn10_LightningStrike",
+      "name": "SrvStFuncLightningStrike",
       "address": "005db020",
       "lines": [
         {
@@ -405,16 +405,16 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "SKILLAMA_SrvStFn10_LightningStrike",
+        "SrvStFuncLightningStrike",
         "GetCurrentSkill",
         "GetTargetEx",
         "memset",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "MinDamage",
         "MaxDamage",
         "RandomRandomNumberSelector",
         "D2GetSkillCalc",
-        "DAMAGE_CalculateAndApplyDamage"
+        "DamageCalcAndApplyDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -447,7 +447,7 @@
       ]
     },
     {
-      "name": "SKILLAMZ_AuraCallback_InnerSight_SlowMissiles",
+      "name": "AuraCallbackInnerSightSlowMissiles",
       "address": "005db150",
       "lines": [
         {
@@ -457,7 +457,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "SKILLAMZ_AuraCallback_InnerSight_SlowMissiles",
+        "AuraCallbackInnerSightSlowMissiles",
         "SetStateWithExpiryTime"
       ],
       "usedTypes": [
@@ -480,7 +480,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_006_InnerSight_SlowMissiles",
+      "name": "SrvDoFuncInnerSightSlowMissiles",
       "address": "005db1c0",
       "lines": [
         {
@@ -490,9 +490,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "Skills_SrvDoFunc_006_InnerSight_SlowMissiles",
+        "SrvDoFuncInnerSightSlowMissiles",
         "D2GetSkillCalc",
-        "SKILLS_ApplyAreaEffect"
+        "ApplyAreaEffect"
       ],
       "usedTypes": [
         "D2SkillAuraTargetArgStrc",
@@ -523,7 +523,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_007_Jab",
+      "name": "SrvDoFuncJab",
       "address": "005db2d0",
       "lines": [
         {
@@ -533,16 +533,16 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "Skills_SrvDoFunc_007_Jab",
+        "SrvDoFuncJab",
         "GetTargetEx",
         "memset",
         "CalcToHit",
         "RecalculateCombatStats",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "D2GetSkillCalc",
         "SetDamageOnEvent",
-        "DAMAGE_CalculateAndApplyDamage",
-        "DAMAGE_ProcessCombatQueueEntry"
+        "DamageCalcAndApplyDamage",
+        "DamageProcessCombatQueueEntry"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -573,7 +573,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_008_MultipleShot",
+      "name": "SrvDoFuncMultipleShot",
       "address": "005db410",
       "lines": [
         {
@@ -583,13 +583,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "Skills_SrvDoFunc_008_MultipleShot",
-        "SKILLS_GetTargetOrCursorPos",
+        "SrvDoFuncMultipleShot",
+        "GetTargetOrCursorPos",
         "D2GetSkillCalc",
         "GetXPos",
         "GetYPos",
-        "SKILLS_NormalizeDirectionMin",
-        "SKILLS_NormalizeDirectionPerp",
+        "NormalizeDirectionMin",
+        "NormalizeDirectionPerp",
         "GetWeaponClass",
         "memset",
         "CreatingMissile"
@@ -626,7 +626,7 @@
       ]
     },
     {
-      "name": "SKILLS_AmazonDamagePercentCallback",
+      "name": "AmazonDamagePercentCallback",
       "address": "005db6a0",
       "lines": [
         {
@@ -636,7 +636,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "SKILLS_AmazonDamagePercentCallback",
+        "AmazonDamagePercentCallback",
         "StatsGetCurrentStat",
         "SetUnitStat"
       ],
@@ -657,7 +657,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_010_GuidedArrowLaunch",
+      "name": "SrvDoFuncGuidedArrowLaunch",
       "address": "005db6d0",
       "lines": [
         {
@@ -667,9 +667,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "Skills_SrvDoFunc_010_GuidedArrowLaunch",
+        "SrvDoFuncGuidedArrowLaunch",
         "GetTargetEx",
-        "SKILLS_GetTargetOrCursorPos",
+        "GetTargetOrCursorPos",
         "D2GetSkillCalc",
         "GetWeaponClass",
         "memset",
@@ -710,7 +710,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_011_ChargedStrike",
+      "name": "SrvDoFuncChargedStrike",
       "address": "005db850",
       "lines": [
         {
@@ -720,13 +720,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "Skills_SrvDoFunc_011_ChargedStrike",
+        "SrvDoFuncChargedStrike",
         "GetTargetEx",
-        "DAMAGE_ProcessCombatQueueEntry",
+        "DamageProcessCombatQueueEntry",
         "D2GetSkillCalc",
         "GetXPos",
         "GetYPos",
-        "SKILLASS_GetChargeUpMissile",
+        "GetChargeUpMissile",
         "memset",
         "CreatingMissile"
       ],
@@ -761,7 +761,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_012_StrafeContinue",
+      "name": "SrvDoFuncStrafeContinue",
       "address": "005dba40",
       "lines": [
         {
@@ -771,16 +771,16 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "Skills_SrvDoFunc_012_StrafeContinue",
+        "SrvDoFuncStrafeContinue",
         "GetCurrentSkill",
         "D2GetSkillCalc",
         "GetParam1",
         "GetParam3",
         "GetParam2",
         "FindUnitFromTable",
-        "SKILLS_FindNextUnitInAreaByGUID",
+        "FindNextUnitInAreaByGUID",
         "SetTargetUnitForDynamicUnit",
-        "SKILLS_GetTargetOrCursorPos",
+        "GetTargetOrCursorPos",
         "GetWeaponClass",
         "memset",
         "GetXPosFromDynamicPathUnit",
@@ -790,7 +790,7 @@
         "SetParam2",
         "SetParam3",
         "GetTxtSkillParam5",
-        "SKILLS_SetupAnimTimerPercent"
+        "InitAnimTimerPercent"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -825,7 +825,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_013_MultiHitAttack",
+      "name": "SrvDoFuncMultiHitAttack",
       "address": "005dbc60",
       "lines": [
         {
@@ -835,27 +835,27 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "Skills_SrvDoFunc_013_MultiHitAttack",
+        "SrvDoFuncMultiHitAttack",
         "GetCurrentSkill",
         "GetMeleeRangePlusFour",
         "GetParam3",
         "GetParam2",
         "FindUnitFromTable",
         "IsInMeleeRange",
-        "SKILLS_FindNextUnitInAreaByGUID",
+        "FindNextUnitInAreaByGUID",
         "memset",
         "CalcToHit",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "D2GetSkillCalc",
         "SetDamageOnEvent",
-        "DAMAGE_CalculateAndApplyDamage",
-        "DAMAGE_ProcessCombatQueueEntry",
+        "DamageCalcAndApplyDamage",
+        "DamageProcessCombatQueueEntry",
         "GetParam1",
         "SetParam1",
         "SetParam2",
         "SetParam3",
         "GetSkilParam1",
-        "SKILLS_SetupAnimTimerPercent"
+        "InitAnimTimerPercent"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -889,7 +889,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_014_LightningStrike",
+      "name": "SrvDoFuncLightningStrike",
       "address": "005dbe50",
       "lines": [
         {
@@ -899,15 +899,15 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "SKILLASS_GetChargeUpMissile",
+        "GetChargeUpMissile",
         "SetTargetX",
-        "Skills_SrvDoFunc_014_LightningStrike",
+        "SrvDoFuncLightningStrike",
         "GetTargetEx",
-        "DAMAGE_ProcessCombatQueueEntry",
+        "DamageProcessCombatQueueEntry",
         "D2GetSkillCalc",
         "GetYPos",
         "GetXPos",
-        "SKILLS_FindNextUnitInAreaByGUID",
+        "FindNextUnitInAreaByGUID",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -945,7 +945,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_015_SummonDecoy",
+      "name": "SrvDoFuncSummonDecoy",
       "address": "005dc000",
       "lines": [
         {
@@ -955,17 +955,17 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "Skills_SrvDoFunc_015_SummonDecoy",
-        "SKILLS_GetSummonMonsterClassId",
+        "SrvDoFuncSummonDecoy",
+        "GetSummonMonsterClassId",
         "D2GetSkillCalc",
-        "SKILL_CreateSummon",
+        "CreateSummon",
         "StoreOwner",
         "GetMaxLifeFromUnit",
         "D2ApplyPercent",
         "SetUnitStat",
         "StatsGetCurrentStat",
-        "SKILLS_SetSummonBaseStats",
-        "SKILLNEC_ApplySummonBuffs",
+        "SetSummonBaseStats",
+        "ApplySummonBuffs",
         "SetEvent",
         "InitUmods",
         "SetOverlay",
@@ -1001,7 +1001,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_016_SummonValkyrie",
+      "name": "SrvDoFuncSummonValkyrie",
       "address": "005dc1e0",
       "lines": [
         {
@@ -1011,13 +1011,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAma",
       "calledFunctions": [
-        "Skills_SrvDoFunc_016_SummonValkyrie",
-        "SKILLS_GetSummonMonsterClassId",
+        "SrvDoFuncSummonValkyrie",
+        "GetSummonMonsterClassId",
         "D2GetSkillCalc",
-        "SKILL_CreateSummon",
-        "SKILLS_SetSummonBaseStats",
-        "SKILLNEC_ApplySummonBuffs",
-        "EVENT_RemoveUnitTimersByType",
+        "CreateSummon",
+        "SetSummonBaseStats",
+        "ApplySummonBuffs",
+        "RemoveUnitTimersByType",
         "SetEvent",
         "SetState",
         "StoreOwner",

@@ -233,7 +233,7 @@
       "calledFunctions": [
         "PlanNextAiMove",
         "ThinkFallen",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "UnitGetRoom",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -243,7 +243,7 @@
         "FreeAi",
         "AiTacticsSetPathOverrides",
         "WalkTowardsUnitOffset",
-        "SetupUpdateEvent_AttachEventSound",
+        "InitUpdateEventAttachEventSound",
         "GetAiCmd",
         "IsMonsterAttacking",
         "CommandWalkToUnit",
@@ -1254,7 +1254,7 @@
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
-        "SUNIT_RelocateUnit",
+        "RelocateUnit",
         "AddCollisionType",
         "SetUnitCollisionPattern",
         "SetMoveTestCollisionMask",
@@ -1601,7 +1601,7 @@
         "PlanNextAiMove",
         "SetCombatStateAndApproachTarget",
         "UnitCastSkill",
-        "EVENT_GetTimerFrame",
+        "GetTimerFrame",
         "RestartAiThink",
         "ChangeModeAndTargetUnit"
       ],
@@ -2139,7 +2139,7 @@
         "UnitCastSkill",
         "RestartAiThink",
         "GetTargetEx",
-        "SERVER_KillMonster",
+        "KillMonster",
         "PlanNextAiMove"
       ],
       "usedTypes": [
@@ -2261,7 +2261,7 @@
         "ThinkDuriel",
         "GetRightSkill",
         "SetSkill",
-        "Server_SelectSkill",
+        "SelectSkill",
         "UnitCastSkill",
         "AiTacticsSetPathOverrides",
         "CommandWalkToUnit",
@@ -2349,7 +2349,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "ThinkElementalBeast",
-        "SERVER_KillMonster",
+        "KillMonster",
         "IsMonsterAttacking",
         "ChangeModeAndTargetUnit",
         "PlanNextAiMove",
@@ -2628,7 +2628,7 @@
       "calledFunctions": [
         "CollectMephistoTargetInfo",
         "CheckForModeZeroDeath",
-        "UNITS_CheckIfCanAttackTarget",
+        "CheckIfCanAttackTarget",
         "GetDistanceBetween",
         "StatsGetCurrentStat"
       ],
@@ -2721,7 +2721,7 @@
         "ChangeModeAndTargetUnit",
         "UnitCastSkill",
         "WalkRandomOffsetAroundUnit",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "CommandWalkToDistance",
         "WalkRandomOffset",
         "DecideMephistoAlternateTarget",
@@ -3126,7 +3126,7 @@
       "calledFunctions": [
         "ThinkTentacle",
         "GetOwnerUnit",
-        "SERVER_KillMonster",
+        "KillMonster",
         "GetTargetEx",
         "UnitCastSkill",
         "RestartAiThink",
@@ -4101,7 +4101,7 @@
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "ReturnMonsterRegionEntryForLevel",
-        "SEED_RollRange"
+        "RollRange"
       ],
       "usedTypes": [
         "D2MonsterRegionStrc",

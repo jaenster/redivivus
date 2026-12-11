@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Skills/SkillNec.cpp",
   "functions": [
     {
-      "name": "SKILLNEC_ApplyBloodCost",
+      "name": "ApplyBloodCost",
       "address": "005c2ff0",
       "lines": [
         {
@@ -14,11 +14,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_ApplyBloodCost",
+        "ApplyBloodCost",
         "GetMaxLifeFromUnit",
         "memset",
-        "DAMAGE_ApplyDamageToUnit",
-        "SERVER_GetHitCalculation"
+        "DamageApplyDamageToUnit",
+        "GetHitCalculation"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "name": "Skills_SrvStFunc_15_IsConsumableCorpseOutsideTown",
+      "name": "SrvStFuncIsConsumableCorpseOutsideTown",
       "address": "005c3070",
       "lines": [
         {
@@ -58,7 +58,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvStFunc_15_IsConsumableCorpseOutsideTown",
+        "SrvStFuncIsConsumableCorpseOutsideTown",
         "GetTargetEx",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "name": "Skills_SrvStFunc_16_ApplyHitAndDamage",
+      "name": "SrvStFuncApplyHitAndDamage",
       "address": "005c30a0",
       "lines": [
         {
@@ -103,16 +103,16 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvStFunc_16_ApplyHitAndDamage",
+        "SrvStFuncApplyHitAndDamage",
         "GetTargetEx",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "memset",
         "CalcToHit",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "D2GetSkillCalc",
         "SetDamageOnEvent",
-        "DAMAGE_CalculateAndApplyDamage"
+        "DamageCalcAndApplyDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "name": "Skills_SrvStFunc_17_IsSelectableCorpseOutsideTown",
+      "name": "SrvStFuncIsSelectableCorpseOutsideTown",
       "address": "005c31c0",
       "lines": [
         {
@@ -155,7 +155,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvStFunc_17_IsSelectableCorpseOutsideTown",
+        "SrvStFuncIsSelectableCorpseOutsideTown",
         "GetTargetEx",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
@@ -189,7 +189,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_ValidateCorpseTarget",
+      "name": "CheckCorpseTarget",
       "address": "005c31f0",
       "lines": [
         {
@@ -199,13 +199,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_ValidateCorpseTarget",
+        "CheckCorpseTarget",
         "StatsGetAlignment",
-        "SKILLS_CanSwitchAi",
+        "CanSwitchAi",
         "CheckForModeZeroDeath",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
-        "UNITS_CheckIfCanAttackTarget"
+        "CheckIfCanAttackTarget"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -231,7 +231,7 @@
       ]
     },
     {
-      "name": "Skills_SrvStFunc_18_AlwaysAllow",
+      "name": "SrvStFuncAlwaysAllow",
       "address": "005c3260",
       "lines": [
         {
@@ -241,7 +241,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvStFunc_18_AlwaysAllow"
+        "SrvStFuncAlwaysAllow"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -269,7 +269,7 @@
       ]
     },
     {
-      "name": "Skills_SrvStFunc_19_IsTargetOutsideTown",
+      "name": "SrvStFuncIsTargetOutsideTown",
       "address": "005c3270",
       "lines": [
         {
@@ -279,7 +279,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvStFunc_19_IsTargetOutsideTown",
+        "SrvStFuncIsTargetOutsideTown",
         "GetTargetEx",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown"
@@ -312,7 +312,7 @@
       ]
     },
     {
-      "name": "Skills_SrvStFunc_20_IsGroundItemForIronGolem",
+      "name": "SrvStFuncIsGroundItemForIronGolem",
       "address": "005c32a0",
       "lines": [
         {
@@ -322,7 +322,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvStFunc_20_IsGroundItemForIronGolem",
+        "SrvStFuncIsGroundItemForIronGolem",
         "GetTargetEx",
         "ItemsGetBitFieldAnd0x02",
         "CheckItemFlag",
@@ -356,7 +356,7 @@
       ]
     },
     {
-      "name": "CorpseConsumedCheck",
+      "name": "sCorpseConsumedCheck",
       "address": "005c3300",
       "lines": [
         {
@@ -366,11 +366,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "CorpseConsumedCheck",
+        "sCorpseConsumedCheck",
         "MonStatsMonStats2GetFlagsByBitOffset",
         "CheckForModeZeroDeath",
         "D2CheckIfCorpseIsConsumable",
-        "SKILLS_CanSwitchAi"
+        "CanSwitchAi"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -385,7 +385,7 @@
       ]
     },
     {
-      "name": "Skills_SrvStFunc_21_IsRevivableCorpse",
+      "name": "SrvStFuncIsRevivableCorpse",
       "address": "005c3350",
       "lines": [
         {
@@ -395,9 +395,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvStFunc_21_IsRevivableCorpse",
+        "SrvStFuncIsRevivableCorpse",
         "GetTargetEx",
-        "CorpseConsumedCheck"
+        "sCorpseConsumedCheck"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -426,7 +426,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_OnCurseExpire",
+      "name": "OnCurseExpire",
       "address": "005c3370",
       "lines": [
         {
@@ -436,11 +436,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_OnCurseExpire",
+        "OnCurseExpire",
         "GetGamePointer",
-        "SUNITEVENT_RemoveEventsByQueueAndOwner",
+        "RemoveEventsByQueueAndOwner",
         "AttachCorrectAiFuncToMonster",
-        "DefaultExpireFunction"
+        "DefaultExpireFunc"
       ],
       "usedTypes": [
         "D2AiGeneralStrc",
@@ -467,7 +467,7 @@
       ]
     },
     {
-      "name": "Unreferenced_005c33d0",
+      "name": "Unknown1",
       "address": "005c33d0",
       "lines": [
         {
@@ -477,7 +477,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Unreferenced_005c33d0"
+        "Unknown1"
       ],
       "dh": "74ef8cb2",
       "paramStorage": [
@@ -488,7 +488,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_IsReviveOrRaiseSkeleton",
+      "name": "IsReviveOrRaiseSkeleton",
       "address": "005c3400",
       "lines": [
         {
@@ -498,7 +498,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_IsReviveOrRaiseSkeleton"
+        "IsReviveOrRaiseSkeleton"
       ],
       "usedTypes": [
         "eD2Skills",
@@ -513,7 +513,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_ValidateAttackableTarget",
+      "name": "CheckAttackableTarget",
       "address": "005c3420",
       "lines": [
         {
@@ -523,11 +523,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_ValidateAttackableTarget",
+        "CheckAttackableTarget",
         "GetSomeMonsterStatFlag",
         "CheckMonsterType",
         "CheckForModeZeroDeath",
-        "UNITS_CheckIfCanAttackTarget"
+        "CheckIfCanAttackTarget"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -552,7 +552,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_AssignCurseAiBehavior",
+      "name": "AssignCurseAiBehavior",
       "address": "005c34b0",
       "lines": [
         {
@@ -562,7 +562,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_AssignCurseAiBehavior",
+        "AssignCurseAiBehavior",
         "AttachCorrectAiFuncToMonster"
       ],
       "usedTypes": [
@@ -592,7 +592,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_ClampResistPenalty",
+      "name": "ClampResistPenalty",
       "address": "005c3540",
       "lines": [
         {
@@ -602,7 +602,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_ClampResistPenalty",
+        "ClampResistPenalty",
         "GetMercType",
         "GetUnitStat"
       ],
@@ -629,7 +629,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_ApplyCurseToUnit",
+      "name": "ApplyCurseToUnit",
       "address": "005c35c0",
       "lines": [
         {
@@ -639,16 +639,16 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_ApplyCurseToUnit",
+        "ApplyCurseToUnit",
         "StatsGetAlignment",
-        "SKILLS_CanSwitchAi",
-        "SKILLNEC_ClampResistPenalty",
-        "SKILLNEC_ValidateAttackableTarget",
+        "CanSwitchAi",
+        "ClampResistPenalty",
+        "CheckAttackableTarget",
         "SetStateWithExpiryTime",
-        "SKILLNEC_AssignCurseAiBehavior",
+        "AssignCurseAiBehavior",
         "D2AddStatToStatsListEx",
         "UpdateAnimSpeed",
-        "SUNITEVENT_RemoveEventsByQueueAndOwner",
+        "RemoveEventsByQueueAndOwner",
         "D2SetAuraEvent"
       ],
       "usedTypes": [
@@ -674,7 +674,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_ApplyCurseDifficultyDivisor",
+      "name": "sApplyCurseDifficultyDivisor",
       "address": "005c37a0",
       "lines": [
         {
@@ -684,7 +684,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_ApplyCurseDifficultyDivisor",
+        "sApplyCurseDifficultyDivisor",
         "GetDifficultyLevels"
       ],
       "usedTypes": [
@@ -705,7 +705,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_030_CastCurseAoE",
+      "name": "SrvDoFuncCastCurseAoE",
       "address": "005c37c0",
       "lines": [
         {
@@ -715,13 +715,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvDoFunc_030_CastCurseAoE",
-        "SKILLNEC_IsReviveOrRaiseSkeleton",
+        "SrvDoFuncCastCurseAoE",
+        "IsReviveOrRaiseSkeleton",
         "D2GetSkillCalc",
-        "SKILLNEC_ApplyCurseDifficultyDivisor",
+        "sApplyCurseDifficultyDivisor",
         "memset",
         "ItemStatCostGetLine",
-        "SKILLS_ApplyEffectToUnitsInRange"
+        "ApplyEffectToUnitsInRange"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -755,7 +755,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_ApplyDimVision",
+      "name": "ApplyDimVision",
       "address": "005c39c0",
       "lines": [
         {
@@ -765,11 +765,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_ApplyDimVision",
+        "ApplyDimVision",
         "D2GetSkillCalc",
         "GetDifficultyLevels",
         "memset",
-        "SKILLNEC_ApplyCurseToUnit"
+        "ApplyCurseToUnit"
       ],
       "usedTypes": [
         "D2DifficultyLevelsTxt",
@@ -801,7 +801,7 @@
       ]
     },
     {
-      "name": "SKILLS_NecroShredAlignmentCallback",
+      "name": "NecroShredAlignmentCallback",
       "address": "005c3b00",
       "lines": [
         {
@@ -811,13 +811,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_OnCurseExpire",
-        "SKILLNEC_OnConvertExpire",
-        "SKILLS_NecroShredAlignmentCallback",
+        "OnCurseExpire",
+        "OnConvertExpire",
+        "NecroShredAlignmentCallback",
         "SetAlignment",
         "SetState",
         "GetGamePointer",
-        "MONSTER_FreeUnitNodes"
+        "MonsterFreeUnitNodes"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -841,7 +841,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_CorpseTarget_ValidateAndScheduleEvent",
+      "name": "CorpseTargetCheckAndScheduleEvent",
       "address": "005c3b30",
       "lines": [
         {
@@ -851,8 +851,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_CorpseTarget_ValidateAndScheduleEvent",
-        "SKILLNEC_ValidateCorpseTarget",
+        "CorpseTargetCheckAndScheduleEvent",
+        "CheckCorpseTarget",
         "AiSetSwitchAiTargetParams",
         "SetEvent"
       ],
@@ -873,7 +873,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_059_CastCorpseSkill",
+      "name": "SrvDoFuncCastCorpseSkill",
       "address": "005c3b90",
       "lines": [
         {
@@ -883,15 +883,15 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvDoFunc_059_CastCorpseSkill",
+        "SrvDoFuncCastCorpseSkill",
         "GetTargetEx",
-        "SKILLNEC_ValidateCorpseTarget",
+        "CheckCorpseTarget",
         "SetAlignment",
         "AddNodeToTable",
-        "SKILLS_FreeMonsterMinions",
+        "FreeMonsterMinions",
         "D2GetSkillCalc",
-        "SKILLNEC_ApplyCurseDifficultyDivisor",
-        "SKILLS_ApplyEffectToUnitsInRange",
+        "sApplyCurseDifficultyDivisor",
+        "ApplyEffectToUnitsInRange",
         "SetStateWithExpiryTime"
       ],
       "usedTypes": [
@@ -925,7 +925,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_ValidateReviveTarget",
+      "name": "CheckReviveTarget",
       "address": "005c3d50",
       "lines": [
         {
@@ -935,11 +935,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_ValidateReviveTarget",
+        "CheckReviveTarget",
         "StatsGetAlignment",
-        "UNITS_CheckIfCanAttackTarget",
+        "CheckIfCanAttackTarget",
         "CheckForModeZeroDeath",
-        "SKILLS_CanSwitchAi"
+        "CanSwitchAi"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -964,7 +964,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_OnConvertExpire",
+      "name": "OnConvertExpire",
       "address": "005c3db0",
       "lines": [
         {
@@ -974,11 +974,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_OnConvertExpire",
+        "OnConvertExpire",
         "SetAlignment",
         "SetState",
         "GetGamePointer",
-        "MONSTER_FreeUnitNodes"
+        "MonsterFreeUnitNodes"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1002,7 +1002,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_ApplyConvertToUnit",
+      "name": "ApplyConvertToUnit",
       "address": "005c3de0",
       "lines": [
         {
@@ -1012,9 +1012,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_ApplyConvertToUnit",
-        "SKILLNEC_ValidateReviveTarget",
-        "SKILLNEC_ClampResistPenalty",
+        "ApplyConvertToUnit",
+        "CheckReviveTarget",
+        "ClampResistPenalty",
         "SetStateWithExpiryTime",
         "D2AddStatToStatsListEx",
         "UpdateAnimSpeed",
@@ -1045,7 +1045,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_061_CastConvertAoE",
+      "name": "SrvDoFuncCastConvertAoE",
       "address": "005c3f20",
       "lines": [
         {
@@ -1055,12 +1055,12 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvDoFunc_061_CastConvertAoE",
+        "SrvDoFuncCastConvertAoE",
         "D2GetSkillCalc",
-        "SKILLNEC_ApplyCurseDifficultyDivisor",
+        "sApplyCurseDifficultyDivisor",
         "memset",
         "ItemStatCostGetLine",
-        "SKILLS_ApplyEffectToUnitsInRange"
+        "ApplyEffectToUnitsInRange"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -1093,7 +1093,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_ApplySummonResistPassive",
+      "name": "ApplySummonResistPassive",
       "address": "005c40d0",
       "lines": [
         {
@@ -1103,7 +1103,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_ApplySummonResistPassive",
+        "ApplySummonResistPassive",
         "StatsGetCurrentStat",
         "AllocStatList",
         "AttachStatListToUnit",
@@ -1128,7 +1128,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_SetSkeletonComponentsByMasteryLvl",
+      "name": "sSetSkeletonComponentsByMasteryLvl",
       "address": "005c4180",
       "lines": [
         {
@@ -1138,7 +1138,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_SetSkeletonComponentsByMasteryLvl",
+        "sSetSkeletonComponentsByMasteryLvl",
         "SetArgsIfNotNeg0x29a"
       ],
       "usedTypes": [
@@ -1172,7 +1172,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_RollSkeletonMastery",
+      "name": "sRollSkeletonMastery",
       "address": "005c4300",
       "lines": [
         {
@@ -1182,11 +1182,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_RollSkeletonMastery",
+        "sRollSkeletonMastery",
         "StatsGetState",
         "GetStatsByState",
         "GetBaseStatValue",
-        "SKILLNEC_SetSkeletonComponentsByMasteryLvl"
+        "sSetSkeletonComponentsByMasteryLvl"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -1216,7 +1216,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_SpawnSkeletonsForRevive",
+      "name": "sSpawnSkeletonsForRevive",
       "address": "005c43d0",
       "lines": [
         {
@@ -1226,11 +1226,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_SpawnSkeletonsForRevive",
+        "sSpawnSkeletonsForRevive",
         "StatsGetState",
         "GetStatsByState",
         "GetBaseStatValue",
-        "SKILLNEC_SetSkeletonComponentsByMasteryLvl"
+        "sSetSkeletonComponentsByMasteryLvl"
       ],
       "usedTypes": [
         "D2StatListExStrc",
@@ -1249,7 +1249,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_DispatchSummonMastery",
+      "name": "DispatchSummonMastery",
       "address": "005c4430",
       "lines": [
         {
@@ -1259,9 +1259,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_DispatchSummonMastery",
-        "SKILLNEC_RollSkeletonMastery",
-        "SKILLNEC_SpawnSkeletonsForRevive"
+        "DispatchSummonMastery",
+        "sRollSkeletonMastery",
+        "sSpawnSkeletonsForRevive"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1288,7 +1288,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_ApplySummonBuffs",
+      "name": "ApplySummonBuffs",
       "address": "005c4470",
       "lines": [
         {
@@ -1298,11 +1298,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_ApplySummonBuffs",
+        "ApplySummonBuffs",
         "D2GetSkillCalc",
         "AddUnitStat",
         "GetGUID",
-        "UNITEVENT_FindByCallbackParams",
+        "FindByCallbackParams",
         "D2SetAuraEvent",
         "GetType",
         "AllocStatList",
@@ -1313,12 +1313,12 @@
         "_alldiv",
         "SetUnitStat",
         "SetSkill",
-        "Server_SelectSkill",
-        "SUNITEVENT_RemoveEventsByQueueAndOwner",
+        "SelectSkill",
+        "RemoveEventsByQueueAndOwner",
         "InitUmods",
         "SetOverlay",
         "StatsGetCurrentStat",
-        "SKILLASS_EquipSummonItems"
+        "EquipSummonItems"
       ],
       "usedTypes": [
         "D2DataTableTxtStrc",
@@ -1363,7 +1363,7 @@
       ]
     },
     {
-      "name": "SKILLS_SetSummonBaseStats",
+      "name": "SetSummonBaseStats",
       "address": "005c49e0",
       "lines": [
         {
@@ -1373,7 +1373,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLS_SetSummonBaseStats",
+        "SetSummonBaseStats",
         "StatsGetCurrentStat",
         "SetUnitStat",
         "AddUnitStat"
@@ -1410,7 +1410,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_031_RaiseSkeletonFromCorpse",
+      "name": "SrvDoFuncRaiseSkeletonFromCorpse",
       "address": "005c4b00",
       "lines": [
         {
@@ -1420,22 +1420,22 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvDoFunc_031_RaiseSkeletonFromCorpse",
+        "SrvDoFuncRaiseSkeletonFromCorpse",
         "GetTargetEx",
         "D2CheckIfCorpseIsConsumable",
-        "SKILLNEC_ApplyBloodCost",
-        "SKILLS_GetSummonMonsterClassId",
+        "ApplyBloodCost",
+        "GetSummonMonsterClassId",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "UnitGetRoom",
         "AllocDrlgDelete",
         "FreeServerUnit",
         "D2GetSkillCalc",
-        "SKILL_CreateSummon",
-        "SKILLS_SetSummonBaseStats",
-        "SKILLNEC_DispatchSummonMastery",
-        "SKILLNEC_ApplySummonBuffs",
-        "SKILLNEC_ApplySummonResistPassive",
+        "CreateSummon",
+        "SetSummonBaseStats",
+        "DispatchSummonMastery",
+        "ApplySummonBuffs",
+        "ApplySummonResistPassive",
         "CreateUnitNode"
       ],
       "usedTypes": [
@@ -1470,7 +1470,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_032_ApplyDirectDamage",
+      "name": "SrvDoFuncApplyDirectDamage",
       "address": "005c4cd0",
       "lines": [
         {
@@ -1480,9 +1480,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvDoFunc_032_ApplyDirectDamage",
+        "SrvDoFuncApplyDirectDamage",
         "GetTargetEx",
-        "DAMAGE_ProcessCombatQueueEntry"
+        "DamageProcessCombatQueueEntry"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1511,7 +1511,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_ApplyCorpseExplosionToUnit",
+      "name": "ApplyCorpseExplosionToUnit",
       "address": "005c4d10",
       "lines": [
         {
@@ -1521,13 +1521,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvDoFunc_055_CorpseExplosion",
-        "SKILLNEC_ApplyCorpseExplosionToUnit",
+        "SrvDoFuncCorpseExplosion",
+        "ApplyCorpseExplosionToUnit",
         "GetYPos",
         "GetXPos",
         "GetDistanceSquaredXY",
-        "DAMAGE_ApplyDamageToUnit",
-        "SERVER_GetHitCalculation"
+        "DamageApplyDamageToUnit",
+        "GetHitCalculation"
       ],
       "usedTypes": [
         "D2CorpseExplosionArgStrc",
@@ -1551,7 +1551,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_055_CorpseExplosion",
+      "name": "SrvDoFuncCorpseExplosion",
       "address": "005c4df0",
       "lines": [
         {
@@ -1561,7 +1561,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvDoFunc_055_CorpseExplosion",
+        "SrvDoFuncCorpseExplosion",
         "GetTargetEx",
         "IsSelectableCorpse2",
         "SetState",
@@ -1576,8 +1576,8 @@
         "D2ApplyPercent",
         "RandomRandomNumberSelector",
         "GetElementalLength",
-        "SERVER_AppendDamageToUnitEvent",
-        "SKILLS_ApplyAreaEffect"
+        "AppendDamageToUnitEvent",
+        "ApplyAreaEffect"
       ],
       "usedTypes": [
         "D2CorpseExplosionArgStrc",
@@ -1611,12 +1611,12 @@
       ]
     },
     {
-      "name": "SKILLNEC_CorpseExplosionDispatch",
+      "name": "CorpseExplosionDispatch",
       "address": "005c50b0",
       "lines": [],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvDoFunc_055_CorpseExplosion"
+        "SrvDoFuncCorpseExplosion"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1644,7 +1644,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_InitializeSummon",
+      "name": "InitSummon",
       "address": "005c50c0",
       "lines": [
         {
@@ -1654,10 +1654,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_InitializeSummon",
-        "SKILLS_SetSummonBaseStats",
-        "SKILLNEC_ApplySummonBuffs",
-        "SKILLNEC_ApplySummonResistPassive"
+        "InitSummon",
+        "SetSummonBaseStats",
+        "ApplySummonBuffs",
+        "ApplySummonResistPassive"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1690,7 +1690,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_056_SummonGolem",
+      "name": "SrvDoFuncSummonGolem",
       "address": "005c5100",
       "lines": [
         {
@@ -1700,12 +1700,12 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvDoFunc_056_SummonGolem",
+        "SrvDoFuncSummonGolem",
         "D2GetSkillCalc",
-        "SKILL_CreateSummon",
-        "SKILLNEC_InitializeSummon",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo",
+        "CreateSummon",
+        "InitSummon",
+        "UnitGetClient",
+        "SendAllyPartyInfo0x90PartyAutoMapInfo",
         "CreateUnitNode"
       ],
       "usedTypes": [
@@ -1739,7 +1739,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_057_IronGolem",
+      "name": "SrvDoFuncIronGolem",
       "address": "005c5250",
       "lines": [
         {
@@ -1749,24 +1749,24 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvDoFunc_057_IronGolem",
-        "Skills_SrvStFunc_20_IsGroundItemForIronGolem",
-        "SKILLS_GetSummonMonsterClassId",
+        "SrvDoFuncIronGolem",
+        "SrvStFuncIsGroundItemForIronGolem",
+        "GetSummonMonsterClassId",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "D2GetSkillCalc",
         "GetTargetEx",
-        "SKILL_CreateSummon",
+        "CreateSummon",
         "UnitGetRoom",
         "AllocDrlgDelete",
         "RemoveCollisionVector",
         "RemoveUnitFromRoom",
         "GetTxtItemTypesBodyLoc1andBodyLoc2",
         "ChangeAnimMode",
-        "SERVER_EquipItemToBodyLoc",
-        "SKILLNEC_InitializeSummon",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo",
+        "EquipItemToBodyLoc",
+        "InitSummon",
+        "UnitGetClient",
+        "SendAllyPartyInfo0x90PartyAutoMapInfo",
         "CreateUnitNode"
       ],
       "usedTypes": [
@@ -1802,7 +1802,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_ReviveCorpse",
+      "name": "sReviveCorpse",
       "address": "005c5430",
       "lines": [
         {
@@ -1812,7 +1812,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_ReviveCorpse",
+        "sReviveCorpse",
         "GetYPos",
         "GetXPos",
         "GetUnitCollisionPattern",
@@ -1823,11 +1823,11 @@
         "RescheduleThink",
         "MonmodeInitModeChange",
         "ExecuteLifecycleTransition",
-        "SKILLS_FreeMonsterMinions",
-        "EVENT_RemoveUnitTimersByType",
+        "FreeMonsterMinions",
+        "RemoveUnitTimersByType",
         "GetRightSkill",
         "SelectSkillRight",
-        "SUNIT_RelocateUnit"
+        "RelocateUnit"
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
@@ -1853,7 +1853,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_ApplyReviveToCorpse",
+      "name": "sApplyReviveToCorpse",
       "address": "005c55c0",
       "lines": [
         {
@@ -1863,10 +1863,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_ApplyReviveToCorpse",
+        "sApplyReviveToCorpse",
         "AssignMinionOwner",
         "SetOwnerGUIDAndType",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent",
         "SetAlignment",
         "AiClearSwitchAiTargetParams",
@@ -1907,7 +1907,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_058_ReviveCorpseCheck",
+      "name": "SrvDoFuncReviveCorpseCheck",
       "address": "005c56c0",
       "lines": [
         {
@@ -1917,21 +1917,21 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvDoFunc_058_ReviveCorpseCheck",
+        "SrvDoFuncReviveCorpseCheck",
         "GetTargetEx",
-        "CorpseConsumedCheck",
-        "SKILLNEC_ApplyBloodCost",
-        "SKILLNEC_ReviveCorpse",
+        "sCorpseConsumedCheck",
+        "ApplyBloodCost",
+        "sReviveCorpse",
         "memset",
         "StatsGetCurrentStat",
         "CalcLevelScaledStats",
         "RandomRandomNumberSelector",
         "SetUnitStat",
         "D2ApplyPercent",
-        "SKILLNEC_ApplySummonBuffs",
-        "SKILLNEC_ApplyReviveToCorpse",
+        "ApplySummonBuffs",
+        "sApplyReviveToCorpse",
         "D2GetSkillCalc",
-        "SKILL_ResummonPet",
+        "SkillResummonPet",
         "CreateUnitNode",
         "UpdateCollisionWidth"
       ],
@@ -1965,7 +1965,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_060_SummonBoneWall",
+      "name": "SrvDoFuncSummonBoneWall",
       "address": "005c58b0",
       "lines": [
         {
@@ -1975,17 +1975,17 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvDoFunc_060_SummonBoneWall",
-        "SKILLS_GetTargetOrCursorPos",
+        "SrvDoFuncSummonBoneWall",
+        "GetTargetOrCursorPos",
         "UnitGetRoom",
         "DungeonFindRoomGame",
         "DrlgRoomIsRoomInTown",
-        "SKILLS_GetSummonMonsterClassId",
+        "GetSummonMonsterClassId",
         "D2GetSkillCalc",
-        "SKILL_CreateSummon",
+        "CreateSummon",
         "AssignMinionOwner",
         "InitUmods",
-        "SKILLNEC_ApplySummonBuffs",
+        "ApplySummonBuffs",
         "AddNodeToTable",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -2028,7 +2028,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_CreateSummonAtPosition",
+      "name": "sCreateSummonAtPosition",
       "address": "005c5bc0",
       "lines": [
         {
@@ -2038,14 +2038,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_CreateSummonAtPosition",
-        "SKILLS_GetSummonMonsterClassId",
+        "sCreateSummonAtPosition",
+        "GetSummonMonsterClassId",
         "UnitGetRoom",
         "DungeonFindRoomGame",
         "DrlgRoomIsRoomInTown",
         "D2GetSkillCalc",
-        "SKILL_CreateSummon",
-        "SKILLNEC_ApplySummonBuffs",
+        "CreateSummon",
+        "ApplySummonBuffs",
         "InitUmods",
         "AddNodeToTable"
       ],
@@ -2088,7 +2088,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_062_BonePrison",
+      "name": "SrvDoFuncBonePrison",
       "address": "005c5d00",
       "lines": [
         {
@@ -2098,9 +2098,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvDoFunc_062_BonePrison",
-        "SKILLS_GetTargetOrCursorPos",
-        "SKILLNEC_CreateSummonAtPosition",
+        "SrvDoFuncBonePrison",
+        "GetTargetOrCursorPos",
+        "sCreateSummonAtPosition",
         "GetType",
         "GetGUID",
         "AssignMinionOwner",
@@ -2140,7 +2140,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_063_PoisonExplosion",
+      "name": "SrvDoFuncPoisonExplosion",
       "address": "005c5e60",
       "lines": [
         {
@@ -2150,12 +2150,12 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "Skills_SrvDoFunc_063_PoisonExplosion",
+        "SrvDoFuncPoisonExplosion",
         "GetTargetEx",
         "IsSelectableCorpse2",
         "SetState",
         "RoomLinkUnitToUpdateList",
-        "MISSILES_SpawnRadialPattern"
+        "SpawnRadialPattern"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -2185,7 +2185,7 @@
       ]
     },
     {
-      "name": "SKILLNEC_AddHitpoints",
+      "name": "sAddHitpoints",
       "address": "005c5f10",
       "lines": [
         {
@@ -2195,7 +2195,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "SKILLNEC_AddHitpoints",
+        "sAddHitpoints",
         "StatsGetCurrentStat",
         "GetMaxLifeFromUnit",
         "SetUnitStat"
@@ -2217,7 +2217,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_AuraThornsWithLifeSteal",
+      "name": "ItemEventAuraThornsWithLifeSteal",
       "address": "005c5f50",
       "lines": [
         {
@@ -2227,7 +2227,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "ITEMEVENT_AuraThornsWithLifeSteal",
+        "ItemEventAuraThornsWithLifeSteal",
         "CheckForModeZeroDeath",
         "SkillsGetLine",
         "StatsGetState",
@@ -2239,12 +2239,12 @@
         "D2GetSkillCalc",
         "memset",
         "D2ApplyPercent",
-        "DAMAGE_ApplyDamageToUnit",
-        "SERVER_GetHitCalculation",
+        "DamageApplyDamageToUnit",
+        "GetHitCalculation",
         "GetMonsterData",
         "StatsGetAlignment",
         "GetOwnerUnit",
-        "SKILLNEC_AddHitpoints",
+        "sAddHitpoints",
         "SetOverlay"
       ],
       "usedTypes": [
@@ -2293,7 +2293,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_AuraHealTarget",
+      "name": "ItemEventAuraHealTarget",
       "address": "005c61e0",
       "lines": [
         {
@@ -2303,7 +2303,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "ITEMEVENT_AuraHealTarget",
+        "ItemEventAuraHealTarget",
         "CheckForModeZeroDeath",
         "SkillsGetLine",
         "StatsGetState",
@@ -2362,7 +2362,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_BoneArmorAbsorb",
+      "name": "ItemEventBoneArmorAbsorb",
       "address": "005c6370",
       "lines": [
         {
@@ -2372,7 +2372,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "ITEMEVENT_BoneArmorAbsorb",
+        "ItemEventBoneArmorAbsorb",
         "GetStatsByState",
         "GetBaseStatValue",
         "D2AddStatToStatsListEx",
@@ -2426,7 +2426,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_BloodGolemLifeSteal",
+      "name": "ItemEventBloodGolemLifeSteal",
       "address": "005c6530",
       "lines": [
         {
@@ -2436,7 +2436,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "ITEMEVENT_BloodGolemLifeSteal",
+        "ItemEventBloodGolemLifeSteal",
         "GetMonsterData",
         "StatsGetAlignment",
         "D2ApplyPercent",
@@ -2445,7 +2445,7 @@
         "CheckForModeZeroDeath",
         "GetParam01WithDiminishing",
         "GetSkilParam2",
-        "SKILLNEC_AddHitpoints",
+        "sAddHitpoints",
         "SetOverlay"
       ],
       "usedTypes": [
@@ -2492,7 +2492,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_BloodGolemShareDamage",
+      "name": "ItemEventBloodGolemShareDamage",
       "address": "005c6690",
       "lines": [
         {
@@ -2502,7 +2502,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
-        "ITEMEVENT_BloodGolemShareDamage",
+        "ItemEventBloodGolemShareDamage",
         "GetOwnerUnit",
         "CheckForModeZeroDeath",
         "StatsGetCurrentStat",
@@ -2553,7 +2553,7 @@
       ]
     },
     {
-      "name": "ITEMEVENT_ItemSlowTarget",
+      "name": "ItemEventItemSlowTarget",
       "address": "005c6760",
       "lines": [
         {
@@ -2564,7 +2564,7 @@
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
         "SetStateWithExpiryTime",
-        "ITEMEVENT_ItemSlowTarget",
+        "ItemEventItemSlowTarget",
         "UnitGetStatValueUnchecked",
         "CheckMonsterType",
         "SetStatValue",
@@ -2624,12 +2624,12 @@
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
         "BloodGolemLifeLeech",
-        "SERVER_GetUnitPetByTypeId",
+        "GetUnitPetByTypeId",
         "GetMaxLifeFromUnit",
         "SetUnitStat",
         "MonStatsGetLine",
         "GetTxtSkillParam5",
-        "SKILLNEC_AddHitpoints"
+        "sAddHitpoints"
       ],
       "usedTypes": [
         "D2MonStatsTxt",

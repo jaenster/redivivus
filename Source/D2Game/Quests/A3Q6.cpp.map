@@ -164,7 +164,7 @@
         "SetClientStatus",
         "SetGuardianQuestComplete",
         "SetQuestState",
-        "SUNIT_GetClient"
+        "UnitGetClient"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -531,7 +531,7 @@
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -606,7 +606,7 @@
         "PartyMemberPlayCompleteSound",
         "GetPlayerData",
         "GetQuestState",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -654,7 +654,7 @@
         "ChangeAnimMode",
         "ObjectsGetLine",
         "SetEvent",
-        "ITEM_RewardItemToDrop",
+        "RewardItemToDrop",
         "Unknown1",
         "NotifyPlayersAboutEvent"
       ],

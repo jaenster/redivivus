@@ -356,7 +356,7 @@ void __fastcall PlanNextAiMove(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t 
       MonsterMode::ExecuteLifecycleTransition(pGame, &killInfo, 1);
     }
 
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+    GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + nFrames, 0, 0);
 }
 
@@ -366,7 +366,7 @@ void __fastcall RestartAiThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t 
       nFrames = 1;
     }
 
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+    GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + nFrames, 0, 0);
 }
 
@@ -376,12 +376,12 @@ void __fastcall ScheduleAiThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t
       nDelayFrames = 1;
     }
 
-    uint32_t dwExistingTimerFrame = GAME::Event::EVENT_GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_AITHINK);
+    uint32_t dwExistingTimerFrame = GAME::Event::GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_AITHINK);
     if (!(!dwExistingTimerFrame || dwExistingTimerFrame == pGame->dwGameFrame || dwExistingTimerFrame >= (uint32_t)(pGame->dwGameFrame + nDelayFrames))) {
       return;
     }
 
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+    GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + nDelayFrames, 0, 0);
 }
 
@@ -456,7 +456,7 @@ void __fastcall SendNpcMessageOrHoverText(::SGAMEDATA * pGame, D2UnitStrc * pNpc
     char szMessageIdStr[12];
     if ((uint16_t)nMessageId > 0 && (uint16_t)nMessageId <= 0xffff) {
       if (bSendPacket) {
-        pClient = UNIT::SUnit::SUNIT_GetClient(pPlayer, ".\\Ai\\AiTatics.cpp", 0x2cb);
+        pClient = UNIT::SUnit::UnitGetClient(pPlayer, ".\\Ai\\AiTatics.cpp", 0x2cb);
         sNpcInfoPacket.nId = 0x27;
         int nUnitGUIDValue;
         if (!pNpc) {
@@ -470,7 +470,7 @@ void __fastcall SendNpcMessageOrHoverText(::SGAMEDATA * pGame, D2UnitStrc * pNpc
         sNpcInfoPacket.nMessageCount = 1;
         sNpcInfoPacket.aMessages[0].bShow = '\x03';
         sNpcInfoPacket.aMessages[0].nMessage = (short int)nMessageId;
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x27_NpcInfo(pClient, &sNpcInfoPacket);
+        GAME::SCmd::SendNpcInfo(pClient, &sNpcInfoPacket);
         return;
       }
 
@@ -628,7 +628,7 @@ D2UnitStrc * __fastcall GetAliveKillerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUn
       case UNIT_MONSTER:
         {
           if (pKillerUnit->eAnimMode.ePlayerMode != Death && pKillerUnit->eAnimMode.ePlayerMode != Kick) {
-            bCanAttack = UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pKillerUnit);
+            bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pKillerUnit);
             return bCanAttack ? (D2UnitStrc*)pKillerUnit : nullptr;
           }
 
@@ -733,7 +733,7 @@ D2UnitStrc * __fastcall GetTargetHidden(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       }
     }
 
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+    GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + 0x14, 0, 0);
     pFoundTarget = 0;
     return pFoundTarget;
@@ -790,7 +790,7 @@ D2_INLINE int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, D2UnitStrc * 
       return nResult;
     }
     if (nFlags & 4) {
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+      GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     }
     if (nFlags & 1 && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       D2AiGeneralStrc* pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
@@ -889,7 +889,7 @@ int32_t __fastcall CommandWalkToCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     sKillInfo.nTargetY = nY;
     int32_t nResult = MonsterMode::ExecuteLifecycleTransition(pGame, &sKillInfo, 1);
     if (!nResult) {
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+      GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     }
 
     return nResult;
@@ -911,7 +911,7 @@ int32_t __fastcall CommandMoveToCoordsRetry(::SGAMEDATA * pGame, D2UnitStrc * pU
     sKillInfo.nTargetY = nY;
     int32_t nResult = MonsterMode::ExecuteLifecycleTransition(pGame, &sKillInfo, 1);
     if (!nResult) {
-      GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+      GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     }
 
     return nResult;

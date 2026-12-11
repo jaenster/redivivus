@@ -144,7 +144,7 @@ uint32_t __stdcall EvaluateItemFormula(D2UnitStrc * pUnit, D2UnitStrc * pItem, u
 
     sCalcContext.pUnit = pUnit;
     sCalcContext.nContext = pItem;
-    uint32_t nFormulaResult = Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)sgptDataTable->pItemsCode + nOffset), sgptDataTable->nItemsCodeSize - nOffset, Stats::StatsEx::nullsub, aItemsEventMethod, nItemsEventMethodSize, &sCalcContext);
+    uint32_t nFormulaResult = Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)sgptDataTable->pItemsCode + nOffset), sgptDataTable->nItemsCodeSize - nOffset, Stats::StatsEx::DebugTraceHitRoll, aItemsEventMethod, nItemsEventMethodSize, &sCalcContext);
     return nFormulaResult;
 }
 
@@ -248,7 +248,7 @@ void __stdcall SetModSeed(D2UnitStrc * pUnit, int32_t nModSeed) {
 // functions. GetEquippedSetItemsMask (0062a413) and CalcTransactionCost call the
 // out-of-line GetItemQuality (00627e70) and keep ECX live across the call, which VC8 does only for a
 // non-inline callee in the same file; the first check in GetEquippedSetItemsMask (0062a381),
-// ITEM_RollSocketCount, GetItemColor, SerializeComplexItem and most of DeserializeFromBitBuffer
+// RollSocketCount, GetItemColor, SerializeComplexItem and most of DeserializeFromBitBuffer
 // expand this body. Neither form has an assert, so nothing tells an inline function from a macro;
 // a function is the default.
 static inline int ITEMS_GetItemQuality(D2UnitStrc * pUnit) {
@@ -3029,8 +3029,8 @@ uint8_t __stdcall GetMaxSockCount(D2UnitStrc * pUnit) {
 }
 
 // Determines and assigns the socket count for an item unit during socketing. Computes the maximum allowed sockets from the item's grid area (width*height, capped at 6), then clamps further by item quality (magic=4, rare=2, crafted/tampered=3, set/unique use existing stat or force 1). Calls GetMaxSockCount for a hard cap, rolls the final count, sets ITEMFLAG_SOCKETED, and writes UNITSTAT_item_numsockets via SetUnitStat.
-// 1.14d mac: 001742ac D2Common::ITEMS::Items::ITEM_RollSocketCount
-void __stdcall ITEM_RollSocketCount(D2UnitStrc * pUnit, int nMaxSocksRandom) {
+// 1.14d mac: 001742ac D2Common::ITEMS::Items::RollSocketCount
+void __stdcall RollSocketCount(D2UnitStrc * pUnit, int nMaxSocksRandom) {
     if (GetTypeInline(pUnit) != UNIT_ITEM) {
       return;
     }

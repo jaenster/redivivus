@@ -83,7 +83,7 @@ BOOL __fastcall SetRewardForNearbyPlayers(::SGAMEDATA * pGame, struct D2UnitStrc
 BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // A1Q2 completion-sound trigger, iterated over players. If the player's record
 // has QUESTSTATE_JustCompleted (id 0xd) set this session, plays the quest-done
-// fanfare via SetupUpdateEvent_AttachEventSound(event 0x22).
+// fanfare via InitUpdateEventAttachEventSound(event 0x22).
 BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // A1Q2 party-reward propagation, iterated over players. If the player has
 // QUESTSTATE_JustCompleted (id 0xd) set, runs fpExecuteOnUnitFunction over every

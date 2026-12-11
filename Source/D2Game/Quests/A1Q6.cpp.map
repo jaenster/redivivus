@@ -275,7 +275,7 @@
         "PlayCompletionSound",
         "GetPlayerData",
         "GetQuestState",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -343,7 +343,7 @@
         "SetClientStatus",
         "SetQuestCompletedAndReward",
         "SetQuestState",
-        "SUNIT_GetClient"
+        "UnitGetClient"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -507,7 +507,7 @@
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
@@ -545,7 +545,7 @@
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetCoords",
-        "SERVER_SpawnPortal"
+        "SpawnPortal"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -650,7 +650,7 @@
         "GetQuestState",
         "SetQuestCompletedAndReward",
         "GetQuestControlSeed",
-        "ITEM_RewardItemToDrop",
+        "RewardItemToDrop",
         "IteratePlayerOrMonsterUnits",
         "AddQuestTimer",
         "SetStateFlag"

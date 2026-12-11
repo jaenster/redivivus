@@ -7261,7 +7261,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SkillArgStrc {
     /* 0x24 */ uint32_t nParticleParam;
     /* 0x28 */ int nVelocityOverride;
     /* 0x2C */ eD2Skills eSkillNo;
-    /* 0x30 */ int32_t nSkillLevel; // skill/missile level: CreatingMissile scales VelLev and LevRange by it, calls Missile::SetLevel and MISSILES_EvalDamageAndSetStats with it (0059fa30); NET 0x73 fills it from nSkillLevel
+    /* 0x30 */ int32_t nSkillLevel; // skill/missile level: CreatingMissile scales VelLev and LevRange by it, calls Missile::SetLevel and sEvalDamageAndSetStats with it (0059fa30); NET 0x73 fills it from nSkillLevel
     /* 0x34 */ uint32_t nSubLoopMult;
     /* 0x38 */ uint32_t nLightOverride;
     /* 0x3C */ uint32_t field_0x3c;
@@ -7751,7 +7751,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2StatListExStrc {
     /* 0x48 */ D2StatInfoStrc sFullStats; // Combined/full stat array (base + all child contributions)
     /* 0x50 */ D2ChangedStatArrayStrc sChangedStats; // Array of changed packed stat IDs for network sync (4 bytes each)
     /* 0x58 */ int * pStateFlags; // Dynamic bitfield array: [0..N-1]=active states, [N..2N-1]=changed states
-    /* 0x5C */ void (__fastcall *fpCallback)(::SGAMEDATA *, struct D2UnitStrc *, struct D2UnitStrc *, eD2Skills, int32_t, int32_t); // Stat-change callback installed by AllocStatListEx. The only value ever stored in 1.14d is D2Game::ITEMS::ItemMode::STATSLISTEX_FunctionCallback @0055b800 (__fastcall: ECX=pGame, EDX=pUnit, then pItemOwner/eSkill/fOld/fNew on the stack), written from SERVER_InitPlayer and the monster alloc path. No indirect call through this field exists in 1.14d Game.exe.
+    /* 0x5C */ void (__fastcall *fpCallback)(::SGAMEDATA *, struct D2UnitStrc *, struct D2UnitStrc *, eD2Skills, int32_t, int32_t); // Stat-change callback installed by AllocStatListEx. The only value ever stored in 1.14d is D2Game::ITEMS::ItemMode::StatsListExFuncCallback @0055b800 (__fastcall: ECX=pGame, EDX=pUnit, then pItemOwner/eSkill/fOld/fNew on the stack), written from sInitPlayer and the monster alloc path. No indirect call through this field exists in 1.14d Game.exe.
     /* 0x60 */ struct SGAMEDATA * pGame; // Game context pointer
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2StatListExStrc
@@ -7876,7 +7876,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataServerSide {
     /* 0x04 */ eD2UnitType dwInteractType; // eD2UnitType of the interacted unit (6 = none)
     /* 0x08 */ uint8_t bInteracting; // 1 if currently interacting with an NPC/object
     /* 0x09 */ uint8_t field_0x9;
-    /* 0x0A */ int16_t nEventSound; // event sound (timer update type) set by SetupUpdateEvent_AttachEventSound, sent by UNITMSG_SendSoundPacketToClient
+    /* 0x0A */ int16_t nEventSound; // event sound (timer update type) set by InitUpdateEventAttachEventSound, sent by SendSoundPacketToClient
     /* 0x0C */ struct D2UnitStrc * pUpdateUnit; // Pointer to the unit being updated
     /* 0x10 */ struct D2UnitQuestDataListStrc * pQuestEventList; // Linked list of quest event data attached to this unit
     /* 0x14 */ uint8_t bSparkChest; // True if this is a sparkly chest
@@ -7929,7 +7929,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UniqueItemsTxt {
     /* 0x2D */ uint8_t field_0x2d;
     /* 0x2E */ uint8_t field_0x2e;
     /* 0x2F */ uint8_t field_0x2f;
-    /* 0x30 */ int rarity; // read as a dword by the unique roll (ITEM_RollUniqueItem)
+    /* 0x30 */ int rarity; // read as a dword by the unique roll (RollUniqueItem)
     /* 0x34 */ short lvl;
     /* 0x36 */ short lvlReq;
     /* 0x38 */ char chrtransform;
@@ -8016,7 +8016,7 @@ struct D2UnitDataObjectStrc {
     /* 0x06 */ uint8_t pad0x06; // Alignment padding before pTxtShrinesLine pointer
     /* 0x07 */ uint8_t pad0x07; // Alignment padding before pTxtShrinesLine pointer
     /* 0x08 */ struct D2ShrinesTxt * pTxtShrinesLine; // Pointer to Shrines.txt record
-    /* 0x0C */ int32_t nActivatingPlayerGUID; // Player GUID+1 who activated shrine (0=inactive). Set by OBJOP_ActivateShrine, cleared by OBJMODE_DeactivateShrine. Sent via 0x4D UnitCastSkill packet.
+    /* 0x0C */ int32_t nActivatingPlayerGUID; // Player GUID+1 who activated shrine (0=inactive). Set by ObjOpActivateShrine, cleared by ObjmodeDeactivateShrine. Sent via 0x4D UnitCastSkill packet.
     /* 0x10 */ int32_t unk0x10;
     /* 0x14 */ int32_t unk0x14;
     /* 0x18 */ int32_t nX; // Object X subtile coordinate, used in FindRoomBySubtileCoordinates
@@ -8194,7 +8194,7 @@ DWORD __stdcall ExperienceGetLineLevel(int32_t ePlayerClass, int32_t nLevel);
 // Returns experience.txt row 0 (the MaxLvl row) Class[ePlayerClass], falling back to Class[0] outside 0..6.
 // Evidence: reads only [pTxtExperience + class*4]; callers clamp levels to it (006442a0, 0062b5b0, 0057eb10).
 int32_t __stdcall ExperienceGetMaxLevel(int32_t ePlayerClass);
-// Computes nLevel (EAX) throughout the search loop and falls to bare return; the two known callers (UpdateGameInfo, SERVER_PlayerUpdateExperience) both feed the result straight into an unassigned nNewLevel used to gate a level-up branch.
+// Computes nLevel (EAX) throughout the search loop and falls to bare return; the two known callers (UpdateGameInfo, sPlayerUpdateExperience) both feed the result straight into an unassigned nNewLevel used to gate a level-up branch.
 int __stdcall GetLevelFromExperience(int32_t ePlayerClass, uint32_t nExperience);
 struct D2DifficultyLevelsTxt * __stdcall GetDifficultyLevels(int32_t nDifficulty);
 void __stdcall SgtDataTableSetupIfUseTxt(int32_t nMode);
@@ -8256,14 +8256,14 @@ __attribute__((noinline)) inline struct D2SetsTxt * __fastcall GetSetsLine(int32
 __attribute__((noinline)) inline struct D2SetItemsTxt * __fastcall GetSetItemsLine(int32_t nSetItemId);
 inline struct D2UniqueItemsTxt * __fastcall InvGetUniqueItemsTxtLine(int32_t nFileIndex);
 // Returns the items.txt table record - the 32 bytes at 0096ca58 holding {nSize, pItems, pWeapons, nWeaponsSize, pArmor, nArmorSize, pMisc, nMiscSize}, not a lone int.
-// Callers index the whole record off the return: ITEMDROP_RollNormalItemClass at 00555fcc reads [ESI+8], [ESI+4] and [ESI+0x10]; SUNITPROXY_BuildNpcItemTables at 00536d79 reads [EDI] and [EDI+4]. With only nSize named the emitter produced eight independent globals whose relative layout the linker chooses, so every member past the first was garbage - and this record drives which items a vendor's stock is built from.
+// Callers index the whole record off the return: ITEMDROP_RollNormalItemClass at 00555fcc reads [ESI+8], [ESI+4] and [ESI+0x10]; BuildNpcItemTables at 00536d79 reads [EDI] and [EDI+4]. With only nSize named the emitter produced eight independent globals whose relative layout the linker chooses, so every member past the first was garbage - and this record drives which items a vendor's stock is built from.
 struct D2ItemsTableStrc * __stdcall ItemsGetSize();
 uint32_t __stdcall MapOldItemIndexToCurrent(int32_t nOldItemIndex);
 struct D2ItemsTxt * __stdcall ItemsGetLine(uint32_t nItemClassId);
 struct D2ItemsTxt * __stdcall ConvertItemCodeToClassIdAndGetItemsTxtLine(uint32_t dwItemCode, int * pClassId);
 int32_t __stdcall ItemsConvertItemCodeToItemClassId(uint32_t szTag);
 // Returns the magic-affix table record - the 20-byte run at 0096ca7c holding {nSize, pTable, pSuffixStart, pPrefixStart, pAutoMagicStart}, not a lone int.
-// ITEMMOD_RollMagicAffix/Classic picks its candidate range straight out of this record: automagic uses [pAutoMagicStart, pTable + nSize*0x90), prefix uses [pPrefixStart, pAutoMagicStart), suffix uses [pSuffixStart, pPrefixStart). With only the first dword named, the emitter produced five independent globals the linker may lay out in any order, so every one of those ranges was garbage.
+// RollMagicAffix/Classic picks its candidate range straight out of this record: automagic uses [pAutoMagicStart, pTable + nSize*0x90), prefix uses [pPrefixStart, pAutoMagicStart), suffix uses [pSuffixStart, pPrefixStart). With only the first dword named, the emitter produced five independent globals the linker may lay out in any order, so every one of those ranges was garbage.
 struct D2MagicAffixTableStrc * __stdcall MagicAffixesGetTableInfo();
 struct D2MagicAffixTxt * __stdcall MagicaffixesGetLine(int32_t nAffixIndex);
 // Returns the rare-affix table record - the 16-byte run at 0096caa0 holding {nSize, pTable, pSuffixStart, pPrefixStart}, not a lone int.
@@ -8278,7 +8278,7 @@ struct D2QualityItemsTxt * __stdcall QualityItemsGetLine(int32_t nIndex);
 // Returns gem/rune table line for given index (192 bytes/entry). Used for socketed item property application.
 struct D2GemsTxt * __stdcall GemsGetLine(int32_t nIndex);
 // Returns the books.txt table record - the 8 bytes at 0096cc60 holding {nSize, pTable}, not a lone int.
-// ITEMMOD_GetScrollBookIndex reads both members off the returned pointer: 005c256f MOV EAX,[ESI] is the count it returns when nothing matches, 005c2575 MOV EDX,[ESI+0x4] with a TEST is the null-check on the table base, and 005c2584 ADD EDX,0x1c reaches the first row's code field. With only nSize named the emitter produced two independent globals whose order the linker chooses, so [1] was whatever it placed next.
+// GetScrollBookIndex reads both members off the returned pointer: 005c256f MOV EAX,[ESI] is the count it returns when nothing matches, 005c2575 MOV EDX,[ESI+0x4] with a TEST is the null-check on the table base, and 005c2584 ADD EDX,0x1c reaches the first row's code field. With only nSize named the emitter produced two independent globals whose order the linker chooses, so [1] was whatever it placed next.
 struct D2BooksTableStrc * __stdcall BooksGetTableInfo();
 // Returns book table line for given index (32 bytes/entry). Used for scroll/book skill ID lookup.
 struct D2BooksTxt * __stdcall BooksGetLine(int32_t nIndex);
@@ -8286,7 +8286,7 @@ struct D2BooksTxt * __stdcall BooksGetLine(int32_t nIndex);
 struct D2LowQualityItemsTableStrc * __stdcall LowQualityItemsGetTableInfo();
 // Returns low quality item table line for given index (34 bytes/entry). Used for crude/damaged quality application.
 struct D2LowQualityItemsTxt * __stdcall LowQualityItemsGetLine(int32_t nIndex);
-// QualityRatio.txt row lookup. Returns quality upgrade chance ratios for treasure class calculations. Used by ITEM_RollItemQuality to apply TC quality bonuses during quality cascade.
+// QualityRatio.txt row lookup. Returns quality upgrade chance ratios for treasure class calculations. Used by RollItemQuality to apply TC quality bonuses during quality cascade.
 struct D2ItemRatioTxt * __stdcall QualityRatioGetLine(uint32_t nItemClassId, uint32_t dwUnused, uint16_t nQualityTier);
 struct D2GambleTableStrc * __stdcall GetGambleTableSize();
 // @sourcefile .\DATATBLS\ItemTbls.cpp
@@ -8534,7 +8534,7 @@ BOOL __stdcall CheckGridCollisions(struct D2InventoryStrc * pInventory, struct D
 BOOL __stdcall CheckGridOccupancy(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, struct D2UnitStrc * * pnOutItem, uint8_t nPageByte, int bCheckBox);
 BOOL __stdcall PlaceItemAtCoords(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, int32_t nUnused, uint8_t bGridIndex);
 void __stdcall Debug(char * szFilename, uint32_t nLine, struct D2InventoryStrc * pInventory, int32_t nX, int32_t nY, eInventoryPage eDebugPage, uint32_t dwParam, uint8_t nInvPage);
-void __stdcall NullSub(struct D2InventoryStrc * pInventory);
+void __stdcall GetResurrectLevelOverride(struct D2InventoryStrc * pInventory);
 struct D2UnitStrc * __stdcall GetUnitAndXAndY(struct D2InventoryStrc * pInventory, int32_t nGridX, int32_t nGridY, int * pnOutX, int * pnOutY, int32_t eInvPage, uint8_t nGridSize);
 BOOL __stdcall GetItemAtBodyLoc(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int32_t eBodyLoc);
 struct D2UnitStrc * __stdcall GetItemByGridOffset(struct D2InventoryStrc * pInventory, int32_t nGridOffset);
@@ -8767,7 +8767,7 @@ int __stdcall GetSpellIcon(struct D2UnitStrc * pUnit);
 int32_t __stdcall GetTxtItemTypesStaffmods(struct D2UnitStrc * pUnit);
 uint8_t __stdcall GetMaxSockCount(struct D2UnitStrc * pUnit);
 // Determines and assigns the socket count for an item unit during socketing. Computes the maximum allowed sockets from the item's grid area (width*height, capped at 6), then clamps further by item quality (magic=4, rare=2, crafted/tampered=3, set/unique use existing stat or force 1). Calls GetMaxSockCount for a hard cap, rolls the final count, sets ITEMFLAG_SOCKETED, and writes UNITSTAT_item_numsockets via SetUnitStat.
-void __stdcall ITEM_RollSocketCount(struct D2UnitStrc * pUnit, int nMaxSocksRandom);
+void __stdcall RollSocketCount(struct D2UnitStrc * pUnit, int nMaxSocksRandom);
 uint32_t __stdcall IsSocketable(struct D2UnitStrc * pUnit);
 // Determines which runeword (if any) an item currently forms from its socketed runes. Collects the class-ids of the items socketed into pItem, then scans the runes.txt rune table for a completed row whose rune sequence exactly matches the socketed runes (in order, count == socket count) and whose itype/etype constraints the base item satisfies (must be of an allowed itype and not of any excluded etype) via IsOfType. Returns the matching D2RuneTableStrc row, or NULL if none / the item is ineligible (not a normal-quality non-quest socketed item, or has no inventory). Read-only lookup, no state change.
 struct D2RuneTableStrc * __stdcall CalcRunewordByItem(struct D2UnitStrc * pItem);
@@ -9223,7 +9223,7 @@ namespace D2Common::Txt::Cube {
 struct D2CubeMainTxt * __stdcall GetRecipeByIndex(int32_t nIndex);
 // Returns the total number of cube recipes loaded from CubMain.txt. Returns nTxtCubeMainSize global.
 int32_t __stdcall GetRecipeCount();
-void __stdcall nullsub(struct D2UnitStrc * pUnit, uint32_t dwParam2);
+void __stdcall DebugTraceHitRoll(struct D2UnitStrc * pUnit, uint32_t dwParam2);
 } // namespace D2Common::Txt::Cube
 namespace D2Common::Unit {
 void __stdcall RoomLinkUnitToUpdateList(struct D2UnitStrc * pUnit);

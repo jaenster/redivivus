@@ -250,7 +250,7 @@ void __stdcall SetupRecording() {
 
     gbIsRecording = 1;
     LoadGameRecordFromFile();
-    D2Game::GAME::Server::GAME_SetForcedGameSeed(lpBuffer_007a2768.dwSeed);
+    D2Game::GAME::Server::SetForcedGameSeed(lpBuffer_007a2768.dwSeed);
 }
 
 // 1.14d mac: 00074981

@@ -15,7 +15,7 @@
       "namespace": "D2Game::Quests::QUESTS::Quest39",
       "calledFunctions": [
         "ScrollMessageCallback",
-        "PLAYER_SetSpokenWithNPC"
+        "SetSpokenWithNPC"
       ],
       "usedTypes": [
         "D2QuestArgStrc",
@@ -47,7 +47,7 @@
       "namespace": "D2Game::Quests::QUESTS::Quest39",
       "calledFunctions": [
         "NpcActivateCallback",
-        "PLAYER_CheckIfSpokenWithNPC",
+        "CheckIfSpokenWithNPC",
         "AddGossipMessageOnMonster"
       ],
       "usedTypes": [
@@ -121,7 +121,7 @@
       "namespace": "D2Game::Quests::QUESTS::Quest39",
       "calledFunctions": [
         "ActiveFilter",
-        "PLAYER_CheckIfSpokenWithNPC"
+        "CheckIfSpokenWithNPC"
       ],
       "usedTypes": [
         "D2BitBufferStrc",

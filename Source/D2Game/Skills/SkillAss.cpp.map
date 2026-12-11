@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Skills/SkillAss.cpp",
   "functions": [
     {
-      "name": "SKILLBAR_GetVelocityAndSpreadForMissile",
+      "name": "GetVelocityAndSpreadForMissile",
       "address": "005d30a0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLBAR_GetVelocityAndSpreadForMissile"
+        "GetVelocityAndSpreadForMissile"
       ],
       "usedTypes": [
         "D2MonEquipTxt",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "SKILLASS_SrvStFn22_PsychicHammer",
+      "name": "SrvStFuncPsychicHammer",
       "address": "005d30f0",
       "lines": [
         {
@@ -39,7 +39,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_SrvStFn22_PsychicHammer",
+        "SrvStFuncPsychicHammer",
         "GetTargetEx",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown"
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_033_PsychicHammer",
+      "name": "SrvDoFuncPsychicHammer",
       "address": "005d3140",
       "lines": [
         {
@@ -82,18 +82,18 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_033_PsychicHammer",
-        "SKILLASS_SrvStFn22_PsychicHammer",
+        "SrvDoFuncPsychicHammer",
+        "SrvStFuncPsychicHammer",
         "GetTargetEx",
         "memset",
-        "DAMAGE_AddSkillBonusDamage",
-        "DAMAGE_ApplyDamageToUnit",
+        "DamageAddSkillBonusDamage",
+        "DamageApplyDamageToUnit",
         "StatsGetCurrentStat",
         "GetMercType",
         "UnitIsMarkedBoss",
         "CheckMonsterType",
         "D2GetSkillCalc",
-        "SERVER_GetHitCalculation"
+        "GetHitCalculation"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -126,7 +126,7 @@
       ]
     },
     {
-      "name": "SKILLASS_SrvStFn23_MartialArtsCharge",
+      "name": "SrvStFuncMartialArtsCharge",
       "address": "005d32f0",
       "lines": [
         {
@@ -136,7 +136,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_SrvStFn23_MartialArtsCharge",
+        "SrvStFuncMartialArtsCharge",
         "GetTargetEx",
         "IsInMeleeRange"
       ],
@@ -167,7 +167,7 @@
       ]
     },
     {
-      "name": "SKILLASS_AddChargeUpStack",
+      "name": "sAddChargeUpStack",
       "address": "005d3320",
       "lines": [
         {
@@ -177,7 +177,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_AddChargeUpStack",
+        "sAddChargeUpStack",
         "D2GetSkillCalc",
         "GetStatsByState",
         "AllocStatList",
@@ -231,7 +231,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_034_ChargeUpStackMelee",
+      "name": "SrvDoFuncChargeUpStackMelee",
       "address": "005d3490",
       "lines": [
         {
@@ -241,15 +241,15 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_034_ChargeUpStackMelee",
+        "SrvDoFuncChargeUpStackMelee",
         "GetTargetEx",
         "memset",
         "CalcToHit",
-        "DAMAGE_CalculateHitCheck",
-        "DAMAGE_CalculateAndApplyDamage",
-        "DAMAGE_FindCombatEntry",
-        "SKILLASS_AddChargeUpStack",
-        "DAMAGE_ProcessCombatQueueEntry"
+        "DamageCalcHitCheck",
+        "DamageCalcAndApplyDamage",
+        "DamageFindCombatEntry",
+        "sAddChargeUpStack",
+        "DamageProcessCombatQueueEntry"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -282,7 +282,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_035_ElementalChargeRelease",
+      "name": "SrvDoFuncElementalChargeRelease",
       "address": "005d35d0",
       "lines": [
         {
@@ -292,11 +292,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_035_ElementalChargeRelease",
+        "SrvDoFuncElementalChargeRelease",
         "GetItemByGridOffset",
         "CheckIfItemIsNotBrokenAndNotDisabled",
         "ITEMSIsA",
-        "Skills_SrvDoFunc_034_ChargeUpStackMelee"
+        "SrvDoFuncChargeUpStackMelee"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -327,7 +327,7 @@
       ]
     },
     {
-      "name": "SKILLBAR_HandleWarCryStun",
+      "name": "sHandleWarCryStun",
       "address": "005d3680",
       "lines": [
         {
@@ -337,7 +337,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLBAR_HandleWarCryStun",
+        "sHandleWarCryStun",
         "GetBaseStatValue",
         "GetSkillByEnum",
         "GetSkillLevel",
@@ -372,7 +372,7 @@
       ]
     },
     {
-      "name": "SKILLASS_AddChargeUpDamageRange",
+      "name": "AddChargeUpDamageRange",
       "address": "005d3790",
       "lines": [
         {
@@ -382,7 +382,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_AddChargeUpDamageRange",
+        "AddChargeUpDamageRange",
         "GetBaseStatValue",
         "GetSkillByEnum",
         "GetSkillLevel",
@@ -414,7 +414,7 @@
       ]
     },
     {
-      "name": "SKILLASS_ApplyChargeUpDamage",
+      "name": "ApplyChargeUpDamage",
       "address": "005d3880",
       "lines": [
         {
@@ -424,7 +424,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_ApplyChargeUpDamage",
+        "ApplyChargeUpDamage",
         "GetBaseStatValue",
         "GetSkillByEnum",
         "GetSkillLevel",
@@ -456,7 +456,7 @@
       ]
     },
     {
-      "name": "SKILLASS_ApplyChargeUpConvertDamage",
+      "name": "sApplyChargeUpConvertDamage",
       "address": "005d3970",
       "lines": [
         {
@@ -466,7 +466,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_ApplyChargeUpConvertDamage",
+        "sApplyChargeUpConvertDamage",
         "GetBaseStatValue",
         "GetSkillByEnum",
         "GetSkillLevel",
@@ -474,7 +474,7 @@
         "GetSkillParam4",
         "D2GetSkillCalc",
         "D2ApplyPercent",
-        "SERVER_AppendDamageToUnitEvent"
+        "AppendDamageToUnitEvent"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -502,7 +502,7 @@
       ]
     },
     {
-      "name": "SKILLASS_ApplyProgressiveDamageToTarget",
+      "name": "ApplyProgressiveDamageToTarget",
       "address": "005d3ac0",
       "lines": [
         {
@@ -512,12 +512,12 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_ApplyProgressiveDamageToTarget",
+        "ApplyProgressiveDamageToTarget",
         "StatsGetState",
         "GetStatsByState",
         "GetBaseStatValue",
         "SkillsGetLine",
-        "SKILLBAR_HandleWarCryStun"
+        "sHandleWarCryStun"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -539,7 +539,7 @@
       ]
     },
     {
-      "name": "SKILLASS_DispatchChargeUpDamage",
+      "name": "DispatchChargeUpDamage",
       "address": "005d3ba0",
       "lines": [
         {
@@ -549,14 +549,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_DispatchChargeUpDamage",
+        "DispatchChargeUpDamage",
         "StatsGetState",
         "GetStatsByState",
         "GetBaseStatValue",
         "SkillsGetLine",
-        "SKILLASS_AddChargeUpDamageRange",
-        "SKILLASS_ApplyChargeUpDamage",
-        "SKILLASS_ApplyChargeUpConvertDamage"
+        "AddChargeUpDamageRange",
+        "ApplyChargeUpDamage",
+        "sApplyChargeUpConvertDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -579,7 +579,7 @@
       ]
     },
     {
-      "name": "SKILLS_AreaCallback_ApplyCopiedDamage",
+      "name": "AreaCallbackApplyCopiedDamage",
       "address": "005d3cb0",
       "lines": [
         {
@@ -589,8 +589,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLS_AreaCallback_ApplyCopiedDamage",
-        "SKILLS_ApplyDamageToTarget"
+        "AreaCallbackApplyCopiedDamage",
+        "ApplyDamageToTarget"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -611,7 +611,7 @@
       ]
     },
     {
-      "name": "SKILLASS_GetChargeUpMissile",
+      "name": "GetChargeUpMissile",
       "address": "005d3cf0",
       "lines": [
         {
@@ -621,7 +621,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_GetChargeUpMissile",
+        "GetChargeUpMissile",
         "GetStatsByState",
         "GetBaseStatValue"
       ],
@@ -644,7 +644,7 @@
       ]
     },
     {
-      "name": "SKILLASS_GetChargeUpCalcValue",
+      "name": "GetChargeUpCalcValue",
       "address": "005d3da0",
       "lines": [
         {
@@ -654,7 +654,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_GetChargeUpCalcValue",
+        "GetChargeUpCalcValue",
         "D2GetSkillCalc",
         "GetStatsByState",
         "GetBaseStatValue"
@@ -684,7 +684,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_038_ChargeRelease_AreaExplosion",
+      "name": "SrvDoFuncChargeReleaseAreaExplosion",
       "address": "005d3e80",
       "lines": [
         {
@@ -694,16 +694,16 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_GetChargeUpCalcValue",
-        "Skills_SrvDoFunc_038_ChargeRelease_AreaExplosion",
+        "GetChargeUpCalcValue",
+        "SrvDoFuncChargeReleaseAreaExplosion",
         "GetTargetEx",
-        "DAMAGE_ProcessCombatQueueEntry",
-        "SKILLS_GetTargetOrCursorPos",
+        "DamageProcessCombatQueueEntry",
+        "GetTargetOrCursorPos",
         "D2GetSkillCalc",
         "memset",
-        "SKILLS_AddRandomSkillDamage",
+        "AddRandomSkillDamage",
         "SetDamageOnEvent",
-        "SKILLS_ApplyAreaEffect"
+        "ApplyAreaEffect"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -735,7 +735,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_039_ChargeRelease_CircleSpawn",
+      "name": "SrvDoFuncChargeReleaseCircleSpawn",
       "address": "005d3f90",
       "lines": [
         {
@@ -745,10 +745,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_039_ChargeRelease_CircleSpawn",
-        "SKILLS_GetTargetOrCursorPos",
-        "SKILLASS_GetChargeUpMissile",
-        "SKILLASS_GetChargeUpCalcValue",
+        "SrvDoFuncChargeReleaseCircleSpawn",
+        "GetTargetOrCursorPos",
+        "GetChargeUpMissile",
+        "GetChargeUpCalcValue",
         "D2GetSkillCalc",
         "memset",
         "InitSeedParam666",
@@ -790,7 +790,7 @@
       ]
     },
     {
-      "name": "SKILLASS_SetupMissilePath",
+      "name": "InitMissilePath",
       "address": "005d40f0",
       "lines": [
         {
@@ -800,7 +800,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_SetupMissilePath",
+        "InitMissilePath",
         "GetTotalFrames",
         "SetTotalFrames",
         "SetCurrentFrame",
@@ -828,7 +828,7 @@
       ]
     },
     {
-      "name": "SKILLASS_SpawnMissileRing",
+      "name": "SpawnMissileRing",
       "address": "005d4150",
       "lines": [
         {
@@ -838,7 +838,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_SpawnMissileRing",
+        "SpawnMissileRing",
         "InitSeedParam666",
         "memset",
         "CreatingMissile",
@@ -900,7 +900,7 @@
       ]
     },
     {
-      "name": "SKILLASS_BuildSpiralMissilePath",
+      "name": "BuildSpiralMissilePath",
       "address": "005d4680",
       "lines": [
         {
@@ -910,7 +910,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_BuildSpiralMissilePath",
+        "BuildSpiralMissilePath",
         "GetTotalFrames",
         "SetTotalFrames",
         "SetCurrentFrame",
@@ -950,7 +950,7 @@
       ]
     },
     {
-      "name": "SKILLASS_SpawnSpiralMissileRing",
+      "name": "SpawnSpiralMissileRing",
       "address": "005d4870",
       "lines": [
         {
@@ -960,7 +960,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_SpawnSpiralMissileRing",
+        "SpawnSpiralMissileRing",
         "InitSeedParam666",
         "memset",
         "CreatingMissile",
@@ -1022,7 +1022,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_036_ChargeRelease_MissileRing",
+      "name": "SrvDoFuncChargeReleaseMissileRing",
       "address": "005d4db0",
       "lines": [
         {
@@ -1032,9 +1032,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_036_ChargeRelease_MissileRing",
+        "SrvDoFuncChargeReleaseMissileRing",
         "GetTargetEx",
-        "SKILLASS_GetChargeUpMissile",
+        "GetChargeUpMissile",
         "CalcVelocity",
         "D2GetSkillCalc",
         "SKILLS_CreateMissileRing"
@@ -1068,7 +1068,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_037_ChargeRelease_MultiElementScatter",
+      "name": "SrvDoFuncChargeReleaseMultiElementScatter",
       "address": "005d4e70",
       "lines": [
         {
@@ -1078,12 +1078,12 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_037_ChargeRelease_MultiElementScatter",
-        "SKILLASS_GetChargeUpMissile",
-        "SKILLS_GetTargetOrCursorPos",
-        "SKILLASS_GetChargeUpCalcValue",
+        "SrvDoFuncChargeReleaseMultiElementScatter",
+        "GetChargeUpMissile",
+        "GetTargetOrCursorPos",
+        "GetChargeUpCalcValue",
         "D2GetSkillCalc",
-        "SKILLASS_SpawnMissileRing"
+        "SpawnMissileRing"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -1114,7 +1114,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_143_ChargeRelease_GroundStrike",
+      "name": "SrvDoFuncChargeReleaseGroundStrike",
       "address": "005d4f40",
       "lines": [
         {
@@ -1124,12 +1124,12 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_143_ChargeRelease_GroundStrike",
-        "SKILLASS_GetChargeUpMissile",
-        "SKILLS_GetTargetOrCursorPos",
-        "SKILLASS_GetChargeUpCalcValue",
+        "SrvDoFuncChargeReleaseGroundStrike",
+        "GetChargeUpMissile",
+        "GetTargetOrCursorPos",
+        "GetChargeUpCalcValue",
         "D2GetSkillCalc",
-        "SKILLASS_SpawnSpiralMissileRing"
+        "SpawnSpiralMissileRing"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -1160,7 +1160,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_040_ChargeRelease_SingleMissile",
+      "name": "SrvDoFuncChargeReleaseSingleMissile",
       "address": "005d5010",
       "lines": [
         {
@@ -1170,10 +1170,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_040_ChargeRelease_SingleMissile",
-        "SKILLS_GetTargetOrCursorPos",
-        "SKILLASS_GetChargeUpMissile",
-        "SKILLS_CreateMissileAtTarget"
+        "SrvDoFuncChargeReleaseSingleMissile",
+        "GetTargetOrCursorPos",
+        "GetChargeUpMissile",
+        "CreateMissileAtTarget"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1204,7 +1204,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_041_ChargeRelease_RandomMissileBurst",
+      "name": "SrvDoFuncChargeReleaseRandomMissileBurst",
       "address": "005d5080",
       "lines": [
         {
@@ -1214,11 +1214,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_041_ChargeRelease_RandomMissileBurst",
+        "SrvDoFuncChargeReleaseRandomMissileBurst",
         "InitSeedParam666",
-        "SKILLS_GetTargetOrCursorPos",
-        "SKILLASS_GetChargeUpMissile",
-        "SKILLASS_GetChargeUpCalcValue",
+        "GetTargetOrCursorPos",
+        "GetChargeUpMissile",
+        "GetChargeUpCalcValue",
         "memset",
         "CreatingMissile",
         "GetSeedSeedLow2",
@@ -1257,7 +1257,7 @@
       ]
     },
     {
-      "name": "SKILLASS_ReleaseChargeUpAttack",
+      "name": "ReleaseChargeUpAttack",
       "address": "005d5220",
       "lines": [
         {
@@ -1267,7 +1267,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_ReleaseChargeUpAttack",
+        "ReleaseChargeUpAttack",
         "GetTargetEx",
         "IsInMovingMode",
         "IsInMeleeRange",
@@ -1281,7 +1281,7 @@
         "RollRandomSeed",
         "SetSeed",
         "D2AddStatToStatsListEx",
-        "SERVER_SendUnitMessagePacket",
+        "SendUnitMessagePacket",
         "RemoveAndRecalc",
         "FreeStatList",
         "StatesMovePgsvToGfx"
@@ -1314,7 +1314,7 @@
       ]
     },
     {
-      "name": "SKILLASS_FillKickDamage",
+      "name": "sFillKickDamage",
       "address": "005d54b0",
       "lines": [
         {
@@ -1324,8 +1324,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_FillKickDamage",
-        "SKILLASS_ApplyProgressiveDamageToTarget",
+        "sFillKickDamage",
+        "ApplyProgressiveDamageToTarget",
         "CalcMinDamage",
         "CalcMaxDamage",
         "_alldiv",
@@ -1338,8 +1338,8 @@
         "CheckIfItemIsNotBrokenAndNotDisabled",
         "SeverItemGetOwner",
         "SetItemStatActive",
-        "DAMAGE_CalculateOffensiveDamage",
-        "SKILLASS_DispatchChargeUpDamage"
+        "DamageCalcOffensiveDamage",
+        "DispatchChargeUpDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1383,7 +1383,7 @@
       ]
     },
     {
-      "name": "D2CalcKickDamage",
+      "name": "sD2CalcKickDamage",
       "address": "005d5880",
       "lines": [
         {
@@ -1393,13 +1393,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "D2CalcKickDamage",
+        "sD2CalcKickDamage",
         "CalcToHit",
         "StatsGetCurrentStat",
         "memset",
-        "DAMAGE_CalculateHitCheck",
-        "SKILLASS_FillKickDamage",
-        "DAMAGE_CalculateAndApplyDamage"
+        "DamageCalcHitCheck",
+        "sFillKickDamage",
+        "DamageCalcAndApplyDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1443,7 +1443,7 @@
       ]
     },
     {
-      "name": "SKILLASS_SrvStFn24_DragonTalon",
+      "name": "SrvStFuncDragonTalon",
       "address": "005d5970",
       "lines": [
         {
@@ -1453,13 +1453,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_SrvStFn24_DragonTalon",
+        "SrvStFuncDragonTalon",
         "GetCurrentSkill",
         "GetTargetEx",
         "SetParam1",
         "IsInMeleeRange",
         "D2GetSkillCalc",
-        "D2CalcKickDamage"
+        "sD2CalcKickDamage"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1490,7 +1490,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_042_DragonTalon",
+      "name": "SrvDoFuncDragonTalon",
       "address": "005d5a30",
       "lines": [
         {
@@ -1500,11 +1500,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_042_DragonTalon",
+        "SrvDoFuncDragonTalon",
         "GetTargetEx",
-        "DAMAGE_FindCombatEntry",
-        "SKILLASS_ReleaseChargeUpAttack",
-        "DAMAGE_ProcessCombatQueueEntry",
+        "DamageFindCombatEntry",
+        "ReleaseChargeUpAttack",
+        "DamageProcessCombatQueueEntry",
         "GetCurrentSkill",
         "GetParam1",
         "SetParam1",
@@ -1514,8 +1514,8 @@
         "UnitIsMarkedBoss",
         "CheckMonsterType",
         "UnitGetModuloFromSeed",
-        "D2CalcKickDamage",
-        "SKILLS_SetupAnimTimerPercent"
+        "sD2CalcKickDamage",
+        "InitAnimTimerPercent"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1548,7 +1548,7 @@
       ]
     },
     {
-      "name": "SKILLASS_CastScatterMissiles",
+      "name": "CastScatterMissiles",
       "address": "005d5bf0",
       "lines": [
         {
@@ -1558,8 +1558,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_CastScatterMissiles",
-        "SKILLS_GetTargetOrCursorPos",
+        "CastScatterMissiles",
+        "GetTargetOrCursorPos",
         "InitSeedParam666",
         "memset",
         "CreatingMissile",
@@ -1615,7 +1615,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_043_ChargeRelease_ScatterMissiles",
+      "name": "SrvDoFuncChargeReleaseScatterMissiles",
       "address": "005d5d70",
       "lines": [
         {
@@ -1625,11 +1625,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_043_ChargeRelease_ScatterMissiles",
-        "SKILLASS_GetChargeUpMissile",
-        "SKILLASS_GetChargeUpCalcValue",
+        "SrvDoFuncChargeReleaseScatterMissiles",
+        "GetChargeUpMissile",
+        "GetChargeUpCalcValue",
         "D2GetSkillCalc",
-        "SKILLASS_CastScatterMissiles"
+        "CastScatterMissiles"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -1661,7 +1661,7 @@
       ]
     },
     {
-      "name": "SKILLASS_CreateSummon",
+      "name": "CreateSummon",
       "address": "005d5e10",
       "lines": [
         {
@@ -1671,18 +1671,18 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_CreateSummon",
-        "SKILLS_GetSummonMonsterClassId",
+        "CreateSummon",
+        "GetSummonMonsterClassId",
         "D2GetSkillCalc",
         "GetXPos",
         "GetYPos",
-        "SKILLS_GetTargetOrCursorPos",
+        "GetTargetOrCursorPos",
         "UnitGetRoom",
         "DungeonFindRoomGame",
         "DrlgRoomIsRoomInTown",
-        "SKILL_CreateSummon",
-        "SKILLS_SetSummonBaseStats",
-        "SKILLNEC_ApplySummonBuffs",
+        "CreateSummon",
+        "SetSummonBaseStats",
+        "ApplySummonBuffs",
         "SetAlignment",
         "MonmodeInitModeChange",
         "ExecuteLifecycleTransition",
@@ -1734,7 +1734,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_044_SummonBladeSentinel",
+      "name": "SrvDoFuncSummonBladeSentinel",
       "address": "005d6020",
       "lines": [
         {
@@ -1744,18 +1744,18 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_044_SummonBladeSentinel",
-        "SKILLS_GetSummonMonsterClassId",
-        "SKILLS_GetTargetOrCursorPos",
-        "SKILLASS_CreateSummon",
+        "SrvDoFuncSummonBladeSentinel",
+        "GetSummonMonsterClassId",
+        "GetTargetOrCursorPos",
+        "CreateSummon",
         "StatsGetCurrentStat",
         "SetUnitStat",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
         "UnitGetRoom",
-        "SUNIT_RelocateUnit",
+        "RelocateUnit",
         "CreateAiCmdAndFill",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent"
       ],
       "usedTypes": [
@@ -1789,7 +1789,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_045_SummonTrapSentry",
+      "name": "SrvDoFuncSummonTrapSentry",
       "address": "005d6170",
       "lines": [
         {
@@ -1799,9 +1799,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_045_SummonTrapSentry",
-        "SKILLS_GetTargetOrCursorPos",
-        "SKILLASS_CreateSummon"
+        "SrvDoFuncSummonTrapSentry",
+        "GetTargetOrCursorPos",
+        "CreateSummon"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -1832,7 +1832,7 @@
       ]
     },
     {
-      "name": "SKILLASS_SkillMeleeAttack",
+      "name": "sSkillMeleeAttack",
       "address": "005d6200",
       "lines": [
         {
@@ -1842,17 +1842,17 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_SkillMeleeAttack",
+        "sSkillMeleeAttack",
         "memset",
         "CalcToHit",
         "StatsGetCurrentStat",
-        "DAMAGE_CalculateHitCheck",
-        "SKILLASS_ApplyProgressiveDamageToTarget",
+        "DamageCalcHitCheck",
+        "ApplyProgressiveDamageToTarget",
         "D2GetSkillCalc",
         "SetDamageOnEvent",
-        "DAMAGE_CalculateOffensiveDamage",
-        "SKILLASS_DispatchChargeUpDamage",
-        "DAMAGE_CalculateAndApplyDamage"
+        "DamageCalcOffensiveDamage",
+        "DispatchChargeUpDamage",
+        "DamageCalcAndApplyDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -1888,7 +1888,7 @@
       ]
     },
     {
-      "name": "SKILLASS_SrvStFn25_DragonClaw",
+      "name": "SrvStFuncDragonClaw",
       "address": "005d6330",
       "lines": [
         {
@@ -1898,7 +1898,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_SrvStFn25_DragonClaw",
+        "SrvStFuncDragonClaw",
         "GetTargetEx"
       ],
       "usedTypes": [
@@ -1928,7 +1928,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_046_DragonClaw",
+      "name": "SrvDoFuncDragonClaw",
       "address": "005d6340",
       "lines": [
         {
@@ -1938,12 +1938,12 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_046_DragonClaw",
+        "SrvDoFuncDragonClaw",
         "GetTargetEx",
-        "SKILLASS_SkillMeleeAttack",
-        "DAMAGE_FindCombatEntry",
-        "SKILLASS_ReleaseChargeUpAttack",
-        "DAMAGE_ProcessCombatQueueEntry"
+        "sSkillMeleeAttack",
+        "DamageFindCombatEntry",
+        "ReleaseChargeUpAttack",
+        "DamageProcessCombatQueueEntry"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1973,7 +1973,7 @@
       ]
     },
     {
-      "name": "SKILLASS_ClearAllChargeUpStates",
+      "name": "ClearAllChargeUpStates",
       "address": "005d6410",
       "lines": [
         {
@@ -1983,7 +1983,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_ClearAllChargeUpStates",
+        "ClearAllChargeUpStates",
         "StatesHasRemHitFlagState",
         "UnitGetStateListStateFlagsThunk",
         "memcpy",
@@ -2008,7 +2008,7 @@
       ]
     },
     {
-      "name": "SKILL_ApplyTimedStateWithCurseExpiry",
+      "name": "ApplyTimedStateWithCurseExpiry",
       "address": "005d6520",
       "lines": [
         {
@@ -2018,11 +2018,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILL_ApplyTimedStateWithCurseExpiry",
+        "ApplyTimedStateWithCurseExpiry",
         "CheckForModeZeroDeath",
         "SetStateWithExpiryTime",
         "D2AddStatToStatsListEx",
-        "SKILLS_CanSwitchAi",
+        "CanSwitchAi",
         "AttachCorrectAiFuncToMonster"
       ],
       "usedTypes": [
@@ -2047,7 +2047,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_047_CloakOfShadows",
+      "name": "SrvDoFuncCloakOfShadows",
       "address": "005d6630",
       "lines": [
         {
@@ -2057,13 +2057,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_047_CloakOfShadows",
+        "SrvDoFuncCloakOfShadows",
         "StatsGetState",
         "D2GetSkillCalc",
         "SetStateWithExpiryTime",
         "D2AddStatToStatsListEx",
         "D2StatesTogglegfx",
-        "SKILLS_ApplyAreaEffect"
+        "ApplyAreaEffect"
       ],
       "usedTypes": [
         "D2SkillCurseArgStrc",
@@ -2097,7 +2097,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_048_BladeFury",
+      "name": "SrvDoFuncBladeFury",
       "address": "005d68a0",
       "lines": [
         {
@@ -2107,17 +2107,17 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_048_BladeFury",
+        "SrvDoFuncBladeFury",
         "GetSkillByEnum",
-        "SKILLASS_GetChargeUpMissile",
-        "SKILLASS_GetChargeUpCalcValue",
-        "SKILLS_GetTargetOrCursorPos",
+        "GetChargeUpMissile",
+        "GetChargeUpCalcValue",
+        "GetTargetOrCursorPos",
         "GetParam1",
         "memset",
         "CreatingMissile",
         "SetParam1",
         "StatsGetState",
-        "UNITS_SetupAnimTimerEventsWithDelay"
+        "InitAnimTimerEventsWithDelay"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
@@ -2150,7 +2150,7 @@
       ]
     },
     {
-      "name": "SKILLSASS_StatExpireCallback_ClearStateSetFlag",
+      "name": "StatExpireCallbackClearStateSetFlag",
       "address": "005d69b0",
       "lines": [
         {
@@ -2160,7 +2160,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLSASS_StatExpireCallback_ClearStateSetFlag",
+        "StatExpireCallbackClearStateSetFlag",
         "SetState"
       ],
       "usedTypes": [
@@ -2185,7 +2185,7 @@
       ]
     },
     {
-      "name": "SKILLASS_SrvStFn26_BladeFury",
+      "name": "SrvStFuncBladeFury",
       "address": "005d69d0",
       "lines": [
         {
@@ -2195,16 +2195,16 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_SrvStFn26_BladeFury",
-        "SKILLASS_GetChargeUpMissile",
+        "SrvStFuncBladeFury",
+        "GetChargeUpMissile",
         "GetSkillByEnum",
         "GetStatsByState",
         "SetStatListTimeout",
         "SetEvent",
         "GetParam1",
-        "Skills_SrvDoFunc_048_BladeFury",
-        "CalculateManaUse",
-        "UNITS_SetupAnimTimerEventsWithDelay",
+        "SrvDoFuncBladeFury",
+        "CalcManaUse",
+        "InitAnimTimerEventsWithDelay",
         "StatsGetCurrentStat",
         "AllocStatList",
         "AttachStatListToUnit",
@@ -2242,7 +2242,7 @@
       ]
     },
     {
-      "name": "SKILLASS_EquipSummonItems",
+      "name": "EquipSummonItems",
       "address": "005d6b60",
       "lines": [
         {
@@ -2252,8 +2252,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_EquipSummonItems",
-        "SKILLBAR_GetVelocityAndSpreadForMissile",
+        "EquipSummonItems",
+        "GetVelocityAndSpreadForMissile",
         "GetItemByGridOffset",
         "GetItemsTxtCode",
         "CreateAndEquipItem"
@@ -2303,7 +2303,7 @@
       ]
     },
     {
-      "name": "SKILLASS_ApplyLevelScaledBuffs",
+      "name": "sApplyLevelScaledBuffs",
       "address": "005d6cf0",
       "lines": [
         {
@@ -2313,7 +2313,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_ApplyLevelScaledBuffs",
+        "sApplyLevelScaledBuffs",
         "GetMaxLifeFromUnit",
         "D2ApplyPercent",
         "SetUnitStat",
@@ -2357,7 +2357,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_049_SummonShadowClone",
+      "name": "SrvDoFuncSummonShadowClone",
       "address": "005d6e70",
       "lines": [
         {
@@ -2367,17 +2367,17 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_049_SummonShadowClone",
-        "SKILLS_GetSummonMonsterClassId",
+        "SrvDoFuncSummonShadowClone",
+        "GetSummonMonsterClassId",
         "D2GetSkillCalc",
-        "SKILL_CreateSummon",
+        "CreateSummon",
         "StatsGetCurrentStat",
         "SetUnitStat",
-        "SKILLASS_ApplyLevelScaledBuffs",
+        "sApplyLevelScaledBuffs",
         "GetSkillParam4",
         "ExperienceGetMaxLevel",
-        "SKILLASS_EquipSummonItems",
-        "EVENT_RemoveUnitTimersByType",
+        "EquipSummonItems",
+        "RemoveUnitTimersByType",
         "SetEvent",
         "SetState",
         "StoreOwner",
@@ -2414,7 +2414,7 @@
       ]
     },
     {
-      "name": "SKILLASS_SrvStFn27_DragonTail",
+      "name": "SrvStFuncDragonTail",
       "address": "005d7090",
       "lines": [
         {
@@ -2424,15 +2424,15 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_SrvStFn27_DragonTail",
-        "SKILLS_ApplyAttackRateBuff",
+        "SrvStFuncDragonTail",
+        "ApplyAttackRateBuff",
         "GetTargetEx",
         "CalcToHit",
         "StatsGetCurrentStat",
         "memset",
-        "DAMAGE_CalculateHitCheck",
-        "SKILLASS_FillKickDamage",
-        "DAMAGE_CalculateAndApplyDamage"
+        "DamageCalcHitCheck",
+        "sFillKickDamage",
+        "DamageCalcAndApplyDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -2463,7 +2463,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_050_DragonTail_FireExplosion",
+      "name": "SrvDoFuncDragonTailFireExplosion",
       "address": "005d7180",
       "lines": [
         {
@@ -2473,11 +2473,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_050_DragonTail_FireExplosion",
+        "SrvDoFuncDragonTailFireExplosion",
         "GetTargetEx",
-        "DAMAGE_FindCombatEntry",
-        "SKILLASS_ReleaseChargeUpAttack",
-        "DAMAGE_ProcessCombatQueueEntry",
+        "DamageFindCombatEntry",
+        "ReleaseChargeUpAttack",
+        "DamageProcessCombatQueueEntry",
         "CheckForModeZeroDeath",
         "memset",
         "D2GetSkillCalc",
@@ -2485,7 +2485,7 @@
         "D2ApplyPercent",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
-        "SKILLS_ApplyAreaDamage"
+        "ApplyAreaDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -2517,7 +2517,7 @@
       ]
     },
     {
-      "name": "SKILLASS_RollMindBlastConversion",
+      "name": "sRollMindBlastConversion",
       "address": "005d72b0",
       "lines": [
         {
@@ -2527,10 +2527,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_RollMindBlastConversion",
+        "sRollMindBlastConversion",
         "GetMercType",
         "StatsGetAlignment",
-        "SKILLS_CanSwitchAi",
+        "CanSwitchAi",
         "UnitGetModuloFromSeed"
       ],
       "usedTypes": [
@@ -2555,7 +2555,7 @@
       ]
     },
     {
-      "name": "SKILLASS_OnConversionExpire",
+      "name": "OnConversionExpire",
       "address": "005d7310",
       "lines": [
         {
@@ -2565,11 +2565,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_OnConversionExpire",
+        "OnConversionExpire",
         "SetAlignment",
         "SetState",
         "GetGamePointer",
-        "MONSTER_FreeUnitNodes",
+        "MonsterFreeUnitNodes",
         "GetStatsByState",
         "GetBaseStatValue",
         "GetMaxLifeFromUnit",
@@ -2604,7 +2604,7 @@
       ]
     },
     {
-      "name": "SKILLASS_ApplyConversionToUnit",
+      "name": "sApplyConversionToUnit",
       "address": "005d7430",
       "lines": [
         {
@@ -2614,8 +2614,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_ApplyConversionToUnit",
-        "SKILLASS_RollMindBlastConversion",
+        "sApplyConversionToUnit",
+        "sRollMindBlastConversion",
         "UnitGetModuloFromSeed",
         "GetStatsByState",
         "AllocStatList",
@@ -2624,7 +2624,7 @@
         "AttachStatListToUnit",
         "SetStatListTimeout",
         "SetEvent",
-        "SKILLS_FreeMonsterMinions",
+        "FreeMonsterMinions",
         "SetAlignment",
         "CreateUnitNode",
         "GetStatsByFlags",
@@ -2667,7 +2667,7 @@
       ]
     },
     {
-      "name": "SKILLASSN_AuraCallback_MindBlast",
+      "name": "AuraCallbackMindBlast",
       "address": "005d7680",
       "lines": [
         {
@@ -2677,10 +2677,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASSN_AuraCallback_MindBlast",
-        "SKILLASS_ApplyConversionToUnit",
-        "DAMAGE_ApplyDamageToUnit",
-        "SERVER_GetHitCalculation"
+        "AuraCallbackMindBlast",
+        "sApplyConversionToUnit",
+        "DamageApplyDamageToUnit",
+        "GetHitCalculation"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -2702,7 +2702,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_051_MindBlast",
+      "name": "SrvDoFuncMindBlast",
       "address": "005d76e0",
       "lines": [
         {
@@ -2712,15 +2712,15 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_GetChargeUpCalcValue",
-        "Skills_SrvDoFunc_051_MindBlast",
-        "SKILLS_GetTargetOrCursorPos",
+        "GetChargeUpCalcValue",
+        "SrvDoFuncMindBlast",
+        "GetTargetOrCursorPos",
         "D2GetSkillCalc",
         "memset",
-        "SKILLS_AddRandomSkillDamage",
+        "AddRandomSkillDamage",
         "SetDamageOnEvent",
         "GetParam45WithDiminishing",
-        "SKILLS_ApplyAreaEffect"
+        "ApplyAreaEffect"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -2753,7 +2753,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_052_DragonFlight",
+      "name": "SrvDoFuncDragonFlight",
       "address": "005d7850",
       "lines": [
         {
@@ -2763,24 +2763,24 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_052_DragonFlight",
+        "SrvDoFuncDragonFlight",
         "GetTargetEx",
         "memset",
         "CalcToHit",
         "StatsGetCurrentStat",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "SkillsGetSkillRange",
-        "SKILLASS_FillKickDamage",
-        "DAMAGE_CalculateAndApplyDamage",
-        "DAMAGE_FindCombatEntry",
-        "SKILLASS_ReleaseChargeUpAttack",
-        "DAMAGE_ProcessCombatQueueEntry",
+        "sFillKickDamage",
+        "DamageCalcAndApplyDamage",
+        "DamageFindCombatEntry",
+        "ReleaseChargeUpAttack",
+        "DamageProcessCombatQueueEntry",
         "UnitGetRoom",
-        "SKILLS_GetTargetOrCursorPos",
+        "GetTargetOrCursorPos",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelsGetLine",
         "TestCollisionByCoordinates",
-        "SUNIT_RelocateUnit"
+        "RelocateUnit"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -2815,7 +2815,7 @@
       ]
     },
     {
-      "name": "SKILLASS_SrvStFn28_BladeShield",
+      "name": "SrvStFuncBladeShield",
       "address": "005d7a00",
       "lines": [
         {
@@ -2825,9 +2825,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_SrvStFn28_BladeShield",
+        "SrvStFuncBladeShield",
         "GetSkillByEnum",
-        "SKILLASS_GetChargeUpMissile",
+        "GetChargeUpMissile",
         "D2GetSkillCalc",
         "D2UpdateState",
         "SetStateWithExpiryTime",
@@ -2864,7 +2864,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_053_Venom_BladeShield_AreaPulse",
+      "name": "SrvDoFuncVenomBladeShieldAreaPulse",
       "address": "005d7b60",
       "lines": [
         {
@@ -2874,13 +2874,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_053_Venom_BladeShield_AreaPulse",
-        "SKILLASS_GetChargeUpCalcValue",
+        "SrvDoFuncVenomBladeShieldAreaPulse",
+        "GetChargeUpCalcValue",
         "D2GetSkillCalc",
         "memset",
-        "SKILLS_AddRandomSkillDamage",
+        "AddRandomSkillDamage",
         "SetDamageOnEvent",
-        "SKILLS_ApplyAreaEffect"
+        "ApplyAreaEffect"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -2911,7 +2911,7 @@
       ]
     },
     {
-      "name": "SKILLASSN_AuraCallback_AreaDamage",
+      "name": "AuraCallbackAreaDamage",
       "address": "005d7c40",
       "lines": [
         {
@@ -2921,11 +2921,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASSN_AuraCallback_AreaDamage",
-        "SKILLS_CalcMissileToHit",
-        "DAMAGE_CalculateOffensiveDamage",
-        "DAMAGE_CalculateAndApplyDamage",
-        "DAMAGE_ProcessCombatQueueEntry"
+        "AuraCallbackAreaDamage",
+        "CalcMissileToHit",
+        "DamageCalcOffensiveDamage",
+        "DamageCalcAndApplyDamage",
+        "DamageProcessCombatQueueEntry"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -2947,7 +2947,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_142_BladeShield_SpinDamage",
+      "name": "SrvDoFuncBladeShieldSpinDamage",
       "address": "005d7ce0",
       "lines": [
         {
@@ -2957,14 +2957,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "SKILLASS_GetChargeUpCalcValue",
-        "Skills_SrvDoFunc_142_BladeShield_SpinDamage",
+        "GetChargeUpCalcValue",
+        "SrvDoFuncBladeShieldSpinDamage",
         "D2GetSkillCalc",
         "memset",
-        "SKILLS_AddRandomSkillDamage",
+        "AddRandomSkillDamage",
         "SetDamageOnEvent",
         "CalcToHit",
-        "SKILLS_ApplyAreaEffect"
+        "ApplyAreaEffect"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -2996,7 +2996,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_054_BladeShield_Activate",
+      "name": "SrvDoFuncBladeShieldActivate",
       "address": "005d7e10",
       "lines": [
         {
@@ -3006,11 +3006,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
-        "Skills_SrvDoFunc_054_BladeShield_Activate",
+        "SrvDoFuncBladeShieldActivate",
         "GetSkillByEnum",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
-        "Skills_SrvDoFunc_142_BladeShield_SpinDamage"
+        "SrvDoFuncBladeShieldSpinDamage"
       ],
       "usedTypes": [
         "D2RoomStrc",

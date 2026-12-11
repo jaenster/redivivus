@@ -345,9 +345,9 @@ void __fastcall CalcCounterAttackDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       sDamage.wResultFlags |= 4;
     }
 
-    UNIT::SUnitDmg::DAMAGE_ApplyDefensiveReduction(pGame, pUnit, pVictim, &sDamage);
-    UNIT::SUnitDmg::DAMAGE_ApplyDamageToUnit(pGame, pUnit, pVictim, 0, &sDamage);
-    UNIT::SUnitDmg::SERVER_GetHitCalculation(pGame, pUnit, pVictim, &sDamage);
+    UNIT::SUnitDmg::DamageApplyDefensiveReduction(pGame, pUnit, pVictim, &sDamage);
+    UNIT::SUnitDmg::DamageApplyDamageToUnit(pGame, pUnit, pVictim, 0, &sDamage);
+    UNIT::SUnitDmg::GetHitCalculation(pGame, pUnit, pVictim, &sDamage);
 }
 
 }}} // namespace D2Game::Monster::AI

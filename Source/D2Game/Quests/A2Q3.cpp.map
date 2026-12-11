@@ -123,7 +123,7 @@
         "GetPlayerData",
         "GetQuestState",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -157,10 +157,10 @@
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
         "SendDarknessPacket",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "GetAct",
-        "NET_D2GS_SERVER_Send_0x53_ACTTIMEOFDAY",
-        "NET_D2GS_SERVER_Send_0x5D_QuestState"
+        "SendActTimeOfDay",
+        "SendQuestState"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x",
@@ -196,9 +196,9 @@
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
         "SendSunRestoredPacket",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "GetAct",
-        "NET_D2GS_SERVER_Send_0x53_ACTTIMEOFDAY"
+        "SendActTimeOfDay"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x",
@@ -474,8 +474,8 @@
       "calledFunctions": [
         "OnPlayerInteract",
         "BeginTaintedSun",
-        "SUNIT_GetClient",
-        "NET_D2GS_SERVER_Send_0x5D_QuestState"
+        "UnitGetClient",
+        "SendQuestState"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x5D",
@@ -574,7 +574,7 @@
       ]
     },
     {
-      "name": "Q11_OnEndCallback",
+      "name": "OnEndCallback",
       "address": "0059a700",
       "lines": [
         {
@@ -584,7 +584,7 @@
       ],
       "namespace": "D2Game",
       "calledFunctions": [
-        "Q11_OnEndCallback",
+        "OnEndCallback",
         "SetStateAndBroadcast"
       ],
       "usedTypes": [
@@ -618,7 +618,7 @@
         "PlayCompletionSound",
         "GetPlayerData",
         "GetQuestState",
-        "SetupUpdateEvent_AttachEventSound"
+        "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -696,7 +696,7 @@
         "GetPlayerData",
         "GetQuestState",
         "HasQuestItem",
-        "SetupUpdateEvent_AttachEventSound",
+        "InitUpdateEventAttachEventSound",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "ChangeAnimMode",
@@ -708,7 +708,7 @@
         "SetQuestState",
         "UnsetQuestState",
         "SetQuestRecordState",
-        "ITEM_RewardItemToDrop",
+        "RewardItemToDrop",
         "EditItemDataItemFlag",
         "RollChestDrops",
         "GetQuestControlSeed",
@@ -909,7 +909,7 @@
       "calledFunctions": [
         "StartDarknessTimer",
         "GetQuestControlSeed",
-        "SEED_RollRange",
+        "RollRange",
         "AddQuestTimer"
       ],
       "usedTypes": [

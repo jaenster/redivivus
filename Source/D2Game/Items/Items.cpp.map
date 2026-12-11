@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Items/Items.cpp",
   "functions": [
     {
-      "name": "MISSILES_RemoveAll",
+      "name": "MissilesRemoveAll",
       "address": "0059f840",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::ITEMS::Items",
       "calledFunctions": [
-        "MISSILES_RemoveAll",
+        "MissilesRemoveAll",
         "GetNextUnit",
         "FreeServerUnit"
       ],

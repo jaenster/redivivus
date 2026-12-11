@@ -125,7 +125,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 namespace D2Game {
 
 // 1.14d mac: 0023cc89
-void __fastcall Q33_SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL BVar1 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Completed);
@@ -171,8 +171,8 @@ void __fastcall SendQuestStatePacket(D2UnitStrc * pUnit) {
     aPacketBuf.nPacketId = ']';
     aPacketBuf.nAlertFlags = ' ';
     aPacketBuf.nQuestId = '!';
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x11e);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x5D_QuestState(pClient, &aPacketBuf);
+    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x11e);
+    GAME::SCmd::SendQuestState(pClient, &aPacketBuf);
 }
 
 using ::D2Common::Units::GetTypeInline;
@@ -304,7 +304,7 @@ static void __fastcall KillMonsterInstantly(D2UnitStrc * pUnitStrc, D2QuestDataS
     }
 
     D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnitStrc->pPath.pDynamicPath);
-    GAME::Event::EVENT_RemoveUnitTimersByType(pQuestData->pGame, pUnitStrc, UNITEVENTCALLBACK_AITHINK, 0);
+    GAME::Event::RemoveUnitTimersByType(pQuestData->pGame, pUnitStrc, UNITEVENTCALLBACK_AITHINK, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnitStrc, UNITSTAT_hitpoints, 0, 0);
     Monster::MonsterMode::MonmodeInitModeChange(pUnitStrc, eD2MonsterAnimMode_ns::Dead, &sKillInfo);
     sKillInfo.nTargetX = 0;
@@ -346,7 +346,7 @@ static void sCleanupQuestMonsters(D2QuestDataStrc * pQuestData) {
         D2Common::Units::RemoveCollisionVector(pAnyaUnit);
         D2Common::Unit::RemoveUnitFromRoom(pAnyaUnit);
       } else {
-        UNIT::SUnitInactive::SUNITINACTIVE_RemoveInactiveUnitByTypeAndId(pQuestData->pGame, 1, 0x200, 4);
+        UNIT::SUnitInactive::RemoveInactiveUnitByTypeAndId(pQuestData->pGame, 1, 0x200, 4);
       }
 
       pSpecificData->bFrozenAnyaSpawned = 0;
@@ -360,7 +360,7 @@ static void sCleanupQuestMonsters(D2QuestDataStrc * pQuestData) {
           GAME::Event::SetEvent(pQuestData->pGame, pAnyaUnit, 7, pQuestData->pGame->dwGameFrame + 1, 0, 0);
         }
       } else {
-        UNIT::SUnitInactive::SUNITINACTIVE_RemoveInactiveUnitByTypeAndId(pQuestData->pGame, 1, 0x202, 4);
+        UNIT::SUnitInactive::RemoveInactiveUnitByTypeAndId(pQuestData->pGame, 1, 0x202, 4);
       }
 
       pSpecificData->bAnyaMonsterAlive = 0;
@@ -541,13 +541,13 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         }
 
         pQuestDataEx->nIceItemCount++;
-        D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x214);
+        D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x214);
         D2GSPacketSrv0x5D sPacket;
         memset(&sPacket, 0, sizeof(sPacket));
         sPacket.nPacketId = 0x5d;
         sPacket.nQuestId = 33;
         sPacket.nAlertFlags = 1;
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x5D_QuestState(pClient, &sPacket);
+        GAME::SCmd::SendQuestState(pClient, &sPacket);
         pQuestDataEx->bIceScrollCollected = 1;
         return;
       }
@@ -560,13 +560,13 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
           // Malah's part (dialog 0x4ea4) is done: the "rt2 " gift was granted.
           D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x08);
-          D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x22b);
+          D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x22b);
           D2GSPacketSrv0x5D sPacket;
           memset(&sPacket, 0, sizeof(sPacket));
           sPacket.nPacketId = 0x5d;
           sPacket.nQuestId = 33;
           sPacket.nAlertFlags = 2;
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x5D_QuestState(pClient, &sPacket);
+          GAME::SCmd::SendQuestState(pClient, &sPacket);
           if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x09)) {
             // Both Malah's and Anya's parts are done: the quest is complete.
             D2Common::QuestRecord::UnsetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_RewardAwaits);
@@ -580,7 +580,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
             pQuestDataEx->bFrozenAnyaDespawned = 0;
             UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 1, nullptr, (::fpExecuteOnUnitFunction)OnFrozenAnyaKilled);
             if (!pQuestDataEx->bFrozenAnyaDespawned) {
-              UNIT::SUnitInactive::SUNITINACTIVE_RemoveInactiveUnitByTypeAndId(pQuestData->pGame, 1, 0x20f, 4);
+              UNIT::SUnitInactive::RemoveInactiveUnitByTypeAndId(pQuestData->pGame, 1, 0x20f, 4);
             }
 
             pQuestDataEx->bAnyaReachable = 1;
@@ -646,7 +646,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         sPacket.nExtra = pItemTxt->wDropSound;
       }
 
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x5D_QuestState(UNIT::SUnit::SUNIT_GetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x375), &sPacket);
+      GAME::SCmd::SendQuestState(UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x375), &sPacket);
       D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x09);
       if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x08)) {
         D2Common::QuestRecord::UnsetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_RewardAwaits);
@@ -671,7 +671,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 }
 
 // PropagateCompleteToParty (PrisonOfIce): iterator cb. If this player has JustCompleted set, propagate completion
-// to every party member via Q33_SetCompleteForPartyMember. Spreads the "Anya rescued" credit across the party.
+// to every party member via SetCompleteForPartyMember. Spreads the "Anya rescued" credit across the party.
 // 1.14d mac: 0023f54c
 BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
@@ -680,7 +680,7 @@ BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
-        UNIT::Party::ExecuteFunctionForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)Q33_SetCompleteForPartyMember, nullptr);
+        UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetCompleteForPartyMember, nullptr);
       }
     }
 
@@ -1117,7 +1117,7 @@ static uint32_t sCheckPartyHasScrollOfResistance(D2QuestDataStrc * pQuestData, D
     }
 
     pnQuestSpecificData->bScrollOfResistanceFound = 0;
-    UNIT::Party::ExecuteFunctionForEveryPartyMember(pQuestData->pGame, nPartyId, (::fpExecuteOnUnitFunction)CheckPlayerHasScrollOfResistance, nullptr);
+    UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestData->pGame, nPartyId, (::fpExecuteOnUnitFunction)CheckPlayerHasScrollOfResistance, nullptr);
     return (uint32_t)(pnQuestSpecificData->bScrollOfResistanceFound != 0);
 }
 

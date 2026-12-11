@@ -29,54 +29,54 @@ namespace D2Game {
 
 // Function declarations
 // Sets the global DontNoSafeGameBool flag. When true, suppresses game-save on exit; used to mark games that should not persist (e.g. aborted/error states).
-void __fastcall PLAYERSAVE_EnableSaveFileWriting(BOOL bEnable);
-struct D2UnitStrc * __stdcall QSERVER_FindUnitInFirstActiveGame(eD2UnitType eUnitType, DWORD dwUnitId);
+void __fastcall PlayerSaveEnableSaveFileWriting(BOOL bEnable);
+struct D2UnitStrc * __stdcall QServerFindUnitInFirstActiveGame(eD2UnitType eUnitType, DWORD dwUnitId);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-void __fastcall CLIENT_GetSaveCompleteClient(struct D2ClientStrc * pClient, struct D2ClientStrc * * ppClientOut);
+void __fastcall GetSaveCompleteClient(struct D2ClientStrc * pClient, struct D2ClientStrc * * ppClientOut);
 // Callback for iterating active clients: if *pnParam is 0 (not yet assigned), writes nParam into *pnParam. Used as a visitor to capture the first active client slot index.
-void __fastcall CLIENT_GetFirstActiveClient(struct D2ClientStrc * pClient, struct D2ClientStrc * * ppActiveClient);
-int __stdcall thunk_QSERVER_CountClientsWithStatusFlag0x20();
-struct D2DrlgActStrc * __stdcall QSERVER_GetActFromFirstActiveGame(int32_t nActIndex);
+void __fastcall GetFirstActiveClient(struct D2ClientStrc * pClient, struct D2ClientStrc * * ppActiveClient);
+int __stdcall QServerCountClientsWithStatusFlag0x20Thunk();
+struct D2DrlgActStrc * __stdcall QServerGetActFromFirstActiveGame(int32_t nActIndex);
 // Counts the units in pUnitList[UNIT_MONSTER] (128 hash chains, GetNextUnit) of the first active game, then LeaveCriticalSectionLastGameServer; halts (line 123) when there is no game.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __stdcall QSERVER_CountMonstersInFirstActiveGame();
-struct D2RoomStrc * __stdcall QSERVER_FindRoomInFirstActiveGame(uint8_t byActIndex, int32_t nSubtileX, int32_t nSubtileY);
-void __stdcall GAME_ClearGlobalFlag_Thunk();
-void __fastcall nullsub(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pDefender, int32_t nChance, int32_t nRoll);
+int __stdcall QServerCountMonstersInFirstActiveGame();
+struct D2RoomStrc * __stdcall QServerFindRoomInFirstActiveGame(uint8_t byActIndex, int32_t nSubtileX, int32_t nSubtileY);
+void __stdcall ClearGlobalFlagThunk();
+void __fastcall DebugTraceHitRoll(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pDefender, int32_t nChance, int32_t nRoll);
 // @wasnamed nullsub - one name on two different functions.
 // @evidence RET 0x10 (c2 10 00) - four dword arguments.
 // Registers: pGame (ECX) and pUnit (EDX) are passed by the callers but not read.
-void __fastcall SUNITDMG_DebugTraceAvoidRoll(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * dwParam1, uint32_t dwParam2, uint32_t dwParam3, char * dwParam4);
+void __fastcall SunitDmgDebugTraceAvoidRoll(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * dwParam1, uint32_t dwParam2, uint32_t dwParam3, char * dwParam4);
 // @wasnamed nullsub - one name on two different functions.
 // @evidence RET 0x1C (c2 1c 00) - seven dword arguments.
-void __fastcall nullsub_7Arg(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, uint32_t dwParam2, uint32_t dwParam3, uint32_t dwParam4, uint32_t dwParam5, char * dwParam6, uint32_t dwParam7);
+void __fastcall DebugTraceElementalResist(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, uint32_t dwParam2, uint32_t dwParam3, uint32_t dwParam4, uint32_t dwParam5, char * dwParam6, uint32_t dwParam7);
 // One of four empty stubs at 005347b0/c0/d0/e0. 005347b0 and this one are both RET 0xC
 // (bytes c2 0c 00). The two 0xC stubs are byte-identical empty hooks with no recoverable semantics -
-// 005347b0 is called from D2Common::Unit::SUnitDmg::DAMAGE_RollAttackHit, this one from
-// D2Common::Unit::SUnitDmg::DAMAGE_ApplyElementalDamageWithResist, both __fastcall shaped
+// 005347b0 is called from D2Common::Unit::SUnitDmg::DamageRollAttackHit, this one from
+// D2Common::Unit::SUnitDmg::sDamageApplyElementalDamageWithResist, both __fastcall shaped
 // (ECX and EDX loaded, three dwords pushed). The _B suffix is a disambiguator, not a claim
 // about behaviour.
-void __fastcall nullsub_B(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, uint32_t dwParam2, char * dwParam3);
-int __stdcall QSERVER_CountClientsWithStatusFlag0x20();
-void __fastcall QUESTS_SetDebugPrint(BOOL bResult);
+void __fastcall DebugTraceElementalAbsorb(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, uint32_t dwParam2, char * dwParam3);
+int __stdcall QServerCountClientsWithStatusFlag0x20();
+void __fastcall QuestsSetDebugPrint(BOOL bResult);
 // Clears the global gbQuestReconnectMode flag (sets to 0), disabling quest-reconnect mode. Called during game teardown or after reconnect handling is complete.
-void __stdcall GAME_ClearGlobalFlag();
-void __stdcall TASK_InitializeClock();
+void __stdcall ClearGlobalFlag();
+void __stdcall TaskInitClock();
 // Task queue: calculates time until next scheduled task. Enters critical section for task slot (nParam & 0x1F), reads first task timestamp from priority queue, and returns delta from current timestamp.
-void __fastcall Q33_SetCompleteForPartyMember(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-void __fastcall Q03_AutoCompleteIfHighLevel(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-// A2Q3 - per-party-member cb (Q11_SetTaintedSunRewardOnPartyMember; invoked by PropagateRewardToParty).
+void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+void __fastcall AutoCompleteIfHighLevel(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+// A2Q3 - per-party-member cb (SetTaintedSunRewardOnPartyMember; invoked by PropagateRewardToParty).
 // For each in-game party member not already Completed/RewardAwaits, mark their record JustCompleted + RewardAwaits
 // so partymates near the destroyed altar also get the Tainted-Sun reward credit.
-void __fastcall Q11_SetTaintedSunRewardOnPartyMember(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-uint8_t __fastcall Q11_OnEndCallback(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQuestData);
-void __fastcall Q12_SetArcaneCompleteOnPartyMember(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-void __fastcall MONSTER_ScheduleEventOnGetHitOrDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwParam1, int32_t nParam2);
-BOOL __fastcall Q24_PartyMember_SetAbleGoToAct4(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-void __fastcall SKILLSSOR_StatExpireCallback_ClearStateSetFlag(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
-void __fastcall SKILLSASS_StatExpireCallback_ClearState2(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
-void __fastcall MONSTERAI_FlagIfDeadOrNull(struct D2UnitStrc * pUnit, uint32_t * pdwDeadFlag, uint32_t dwArg1);
+void __fastcall SetTaintedSunRewardOnPartyMember(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+uint8_t __fastcall OnEndCallback(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQuestData);
+void __fastcall SetArcaneCompleteOnPartyMember(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+void __fastcall MonsterScheduleEventOnGetHitOrDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwParam1, int32_t nParam2);
+BOOL __fastcall PartyMemberSetAbleGoToAct4(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+void __fastcall SkillsSorStatExpireCallbackClearStateSetFlag(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
+void __fastcall SkillsAssStatExpireCallbackClearState2(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
+void __fastcall MonsterAiFlagIfDeadOrNull(struct D2UnitStrc * pUnit, uint32_t * pdwDeadFlag, uint32_t dwArg1);
 #endif // D2_MODULE_D2Game
 
 } // namespace D2Game

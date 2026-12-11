@@ -208,12 +208,12 @@ D2ClientStrc * __fastcall GetClientByToken(uint32_t nToken) {
 }
 
 // 1.14d mac: 001a7e07
-void __fastcall LeaveCriticalSection_ClientById(uint32_t nClientId) {
+void __fastcall LeaveCriticalSectionClientById(uint32_t nClientId) {
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerClientByIdCs);
 }
 
 // 1.14d mac: 001a7e26
-D2ClientStrc * __fastcall SERVER_GetClientFromGmeByClientId(::SGAMEDATA * pGame, int32_t nClientNo) {
+D2ClientStrc * __fastcall GetClientFromGmeByClientId(::SGAMEDATA * pGame, int32_t nClientNo) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe9);
       exit(-1);
@@ -236,7 +236,7 @@ D2ClientStrc * __fastcall SERVER_GetClientFromGmeByClientId(::SGAMEDATA * pGame,
 
 // @blizzard ClientGetControlUnit
 // 1.14d mac: 001a7e82
-D2UnitStrc * __stdcall CLIENTS_GetControlUnit(D2ClientStrc * pClient, int32_t alwaysZero) {
+D2UnitStrc * __stdcall ClientGetControlUnit(D2ClientStrc * pClient, int32_t alwaysZero) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfb);
       exit(-1);
@@ -260,7 +260,7 @@ D2UnitStrc * __stdcall CLIENTS_GetControlUnit(D2ClientStrc * pClient, int32_t al
 }
 
 // 1.14d mac: 001a7f11
-void __fastcall SERVER_LinkServerPlayerUnitToClient(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
+void __fastcall LinkServerPlayerUnitToClient(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x114);
       exit(-1);
@@ -277,8 +277,8 @@ void __fastcall SERVER_LinkServerPlayerUnitToClient(D2ClientStrc * pClient, D2Un
 
 using ::D2Common::Units::GetGUIDInline;
 
-static void __stdcall CLIENT_SendHandshakePacket0x0B(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
-    SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(pClient, 0xb, !pUnit ? 6 : UnitGetType(pUnit), GetGUIDInline(pUnit));
+static void __stdcall sSendHandshakePacket0x0B(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
+    SCmd::SendCmdByteInt(pClient, 0xb, !pUnit ? 6 : UnitGetType(pUnit), GetGUIDInline(pUnit));
 }
 
 // 1.14d mac: 001a8442
@@ -327,7 +327,7 @@ void __fastcall AppearenceItems2(D2ClientStrc * pClient, D2UnitStrc * pUnit, uin
     exit(-1);
 }
 
-static void Unreferenced_00537ab0(D2RoomStrc * pRoom2, D2RoomStrc * pRoom1) {
+static void SwapRooms(D2RoomStrc * pRoom2, D2RoomStrc * pRoom1) {
     D2Common::DUNGEON::Dungeon::DrlgRoomSwapRoomDataForRoomEx(pRoom1, pRoom2);
     D2Common::DUNGEON::Dungeon::DrlgRoomSwapActiveRoomExBetweenLevels(pRoom1, pRoom2);
 }
@@ -344,7 +344,7 @@ void __fastcall FreeClientList(::SGAMEDATA * pGame) {
 }
 
 // Updates the player's portal-visited bitmask: gets the level ID of the player's current room, maps it to the corresponding portal flag, and OR's it into the player's persistent portal flags. No-op if room or player unit is null.
-static void __stdcall CLIENT_UpdatePortalFlags(D2ClientStrc * gameContext) {
+static void __stdcall UpdatePortalFlags(D2ClientStrc * gameContext) {
     if (!(gameContext->pRoom && gameContext->pPlayer)) {
       return;
     }
@@ -355,9 +355,9 @@ static void __stdcall CLIENT_UpdatePortalFlags(D2ClientStrc * gameContext) {
     D2Common::Units::SetPlayerPortalFlags(gameContext->pPlayer, nCurrentPortalFlags);
 }
 
-// Server-side handler invoked when a client's active room changes (pRoom = new room). If different from the client's current room, swaps room data/active-room-ex between the old and new levels, then diffs the adjacency lists: reveals and streams units for newly-adjacent rooms (CLIENT_RevealRoomAndSendUnits) and clears/hides map for rooms no longer adjacent (RoomClearForClientAndHideMap), re-resolving the client's player unit and issuing a movement/position packet update when the client's own room is cleared. Updates pClient->pRoom and OR-merges the new level's portal flag into the player's explored-portal flags. Custom calling convention: pClient in ESI, pRoom on stack.
+// Server-side handler invoked when a client's active room changes (pRoom = new room). If different from the client's current room, swaps room data/active-room-ex between the old and new levels, then diffs the adjacency lists: reveals and streams units for newly-adjacent rooms (RevealRoomAndSendUnits) and clears/hides map for rooms no longer adjacent (RoomClearForClientAndHideMap), re-resolving the client's player unit and issuing a movement/position packet update when the client's own room is cleared. Updates pClient->pRoom and OR-merges the new level's portal flag into the player's explored-portal flags. Custom calling convention: pClient in ESI, pRoom on stack.
 // 1.14d mac: 001a9add
-static void __stdcall GAME_OnClientRoomChange(D2RoomStrc * pRoom, D2ClientStrc * pClient) {
+static void __stdcall sOnClientRoomChange(D2RoomStrc * pRoom, D2ClientStrc * pClient) {
     int nOldRoomIdx;
     if (!(pClient && pClient->pGame)) {
       return;
@@ -403,7 +403,7 @@ static void __stdcall GAME_OnClientRoomChange(D2RoomStrc * pRoom, D2ClientStrc *
           }
         }
 
-        Level::CLIENT_RevealRoomAndSendUnits(pClient->pGame, ppNewAdjacentRooms[nNewRoomIdx], pClient);
+        Level::RevealRoomAndSendUnits(pClient->pGame, ppNewAdjacentRooms[nNewRoomIdx], pClient);
         nNewRoomCount = nNewRoomCountTmp;
         next_new_room:
         nNewRoomIdx++;
@@ -462,7 +462,7 @@ static void __stdcall GAME_OnClientRoomChange(D2RoomStrc * pRoom, D2ClientStrc *
 }
 
 // Inserts a player unit into a client's bounded nearest-units list kept sorted by Manhattan distance. Computes |nX-unitX|+|nY-unitY| using the unit's static (objects) or dynamic path position, then maintains an intrusive singly-linked sorted list of up to nMaxSlots entries (each entry = {pUnit, dist, nextLink}, head link at pSortList[2]; current count at pClient->nPacketBuffer+500). If full and the new unit is nearer than the farthest, evicts the tail; otherwise allocates the next free slot. Splices the entry into distance order and updates *ppnMaxDist (the running worst kept distance). Only acts on UNIT_PLAYER units. Custom calling convention: nX in EAX, pSortList in ESI, rest on stack.
-static void __stdcall CLIENT_AddUnitToProximitySortedList(int32_t nX, D2UnitStrc * pUnit, int32_t nY, int32_t * ppnMaxDist, D2ClientStrc * pClient, uint32_t nMaxSlots, D2UnitProximityNodeStrc * pNodes) {
+static void __stdcall sAddUnitToProximitySortedList(int32_t nX, D2UnitStrc * pUnit, int32_t nY, int32_t * ppnMaxDist, D2ClientStrc * pClient, uint32_t nMaxSlots, D2UnitProximityNodeStrc * pNodes) {
     if (D2Common::Units::GetTypeInline(pUnit) != UNIT_PLAYER) {
       return;
     }
@@ -531,8 +531,8 @@ static void __stdcall CLIENT_AddUnitToProximitySortedList(int32_t nX, D2UnitStrc
     }
 }
 
-// Serialises a proximity-sorted unit list into the client's nPacketBuffer for the visibility update packet. Iterates slots in the sort list writing 9-byte records: unit type (byte), GUID (dword), X position (word), Y position (word). Increments the buffer count per slot and follows the linked sort-list until a null slot is encountered. Called by GAME_CollectNearbyUnitPositions after building the sorted list.
-static void __stdcall CLIENT_PopulateVisibilityPacketBuffer(D2UnitProximityNodeStrc * pNodes, D2ClientStrc * pClient) {
+// Serialises a proximity-sorted unit list into the client's nPacketBuffer for the visibility update packet. Iterates slots in the sort list writing 9-byte records: unit type (byte), GUID (dword), X position (word), Y position (word). Increments the buffer count per slot and follows the linked sort-list until a null slot is encountered. Called by CollectNearbyUnitPositions after building the sorted list.
+static void __stdcall sPopulateVisibilityPacketBuffer(D2UnitProximityNodeStrc * pNodes, D2ClientStrc * pClient) {
     int32_t nPosY;
     uint32_t byUnitType;
     int nCoord;
@@ -582,9 +582,9 @@ static void __stdcall CLIENT_PopulateVisibilityPacketBuffer(D2UnitProximityNodeS
     } while (ppnSlotCursor->nNext);
 }
 
-// Builds a proximity-sorted list of up to nParam units from all adjacent rooms around the client's current room and serialises them into the client's packet buffer. Gets the player unit's world position, iterates every unit in adjacent rooms via CLIENT_AddUnitToProximitySortedList, then calls CLIENT_PopulateVisibilityPacketBuffer. Halts fatally if pClient->pRoom is null or the adjacent-room list is unavailable.
+// Builds a proximity-sorted list of up to nParam units from all adjacent rooms around the client's current room and serialises them into the client's packet buffer. Gets the player unit's world position, iterates every unit in adjacent rooms via sAddUnitToProximitySortedList, then calls sPopulateVisibilityPacketBuffer. Halts fatally if pClient->pRoom is null or the adjacent-room list is unavailable.
 // 1.14d mac: 001a94f5
-void __fastcall GAME_CollectNearbyUnitPositions(D2ClientStrc * pClient, uint32_t nUnitLimit) {
+void __fastcall CollectNearbyUnitPositions(D2ClientStrc * pClient, uint32_t nUnitLimit) {
     D2UnitProximityNodeStrc aProximityNodes[55];
     int32_t pnMaxDist;
     int32_t nX;
@@ -604,7 +604,7 @@ void __fastcall GAME_CollectNearbyUnitPositions(D2ClientStrc * pClient, uint32_t
         exit(-1);
       }
 
-      pPlayerUnit_lcl = CLIENTS_GetControlUnit(pClient, 0);
+      pPlayerUnit_lcl = ClientGetControlUnit(pClient, 0);
       if (!pPlayerUnit_lcl) {
         return;
       }
@@ -617,11 +617,11 @@ void __fastcall GAME_CollectNearbyUnitPositions(D2ClientStrc * pClient, uint32_t
       aProximityNodes[0].nDistance = 0;
       for (nRoomIdx = 0; nRoomIdx < nAdjacentRoomCount; nRoomIdx++) {
         for (pPlayerUnit_lcl = ppAdjacentRooms[nRoomIdx]->pUnitList; pPlayerUnit_lcl; pPlayerUnit_lcl = pPlayerUnit_lcl->pRoomNext) {
-          CLIENT_AddUnitToProximitySortedList(nX, pPlayerUnit_lcl, nY, &pnMaxDist, pClient, nMaxUnits, aProximityNodes);
+          sAddUnitToProximitySortedList(nX, pPlayerUnit_lcl, nY, &pnMaxDist, pClient, nMaxUnits, aProximityNodes);
         }
       }
 
-      CLIENT_PopulateVisibilityPacketBuffer(aProximityNodes, pClient);
+      sPopulateVisibilityPacketBuffer(aProximityNodes, pClient);
       return;
     }
 }
@@ -634,7 +634,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_21(D2UnitStrc * p
     return p->eUnitFlagsEx >> 21 & 1;
 }
 
-// Per-frame update for one connected client. Sends remove-object packets for stale adjacent rooms, sends adjacent-room unit updates, flushes changed stats to the player, recalculates inventory if the refresh flag is set, increments the room ticker, and on a room change fires quest and NPC-intro callbacks and calls GAME_OnClientRoomChange. Finishes by linking the player unit into the update list.
+// Per-frame update for one connected client. Sends remove-object packets for stale adjacent rooms, sends adjacent-room unit updates, flushes changed stats to the player, recalculates inventory if the refresh flag is set, increments the room ticker, and on a room change fires quest and NPC-intro callbacks and calls sOnClientRoomChange. Finishes by linking the player unit into the update list.
 void __fastcall UpdateSingleClient(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
     eD2LevelId eLevelIdTwo;
     if (!(pGame && pClient)) {
@@ -642,18 +642,18 @@ void __fastcall UpdateSingleClient(::SGAMEDATA * pGame, D2ClientStrc * pClient) 
     }
 
     D2RoomStrc* pOldRoom = pClient->pRoom;
-    D2UnitStrc* pUnit = CLIENTS_GetControlUnit(pClient, 0);
+    D2UnitStrc* pUnit = ClientGetControlUnit(pClient, 0);
     if (!pUnit) {
       return;
     }
 
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    Level::GAME_SendRemoveObjectsForAdjacentRooms(pOldRoom, pClient);
+    Level::SendRemoveObjectsForAdjacentRooms(pOldRoom, pClient);
     Level::SendAdjacentRoomUpdates(pGame, pOldRoom, pClient);
     D2Common::Stats::StatsEx::IterateChangedStats(pUnit, pUnit, PLAYER::PlayerMsg::SendAttributeUpdate);
     if (FlagBit_D2UnitStrc_eUnitFlagsEx_21(pUnit)) {
-      ITEMS::ItemMode::ITEMS_RecalcAndRefreshInventory(pGame, pUnit, 1, 1);
-      ITEMS::ItemMode::ITEMMODE_ReturnZero3(pGame, pUnit, 1);
+      ITEMS::ItemMode::RecalcAndRefreshInventory(pGame, pUnit, 1, 1);
+      ITEMS::ItemMode::ReturnZero3(pGame, pUnit, 1);
     }
 
     pClient->dwRoomTicker++;
@@ -666,10 +666,10 @@ void __fastcall UpdateSingleClient(::SGAMEDATA * pGame, D2ClientStrc * pClient) 
         UNIT::sunitproxy::IterateNpcIntroUnits(pGame, pUnit, eLevel, eLevelIdTwo);
       }
 
-      GAME_OnClientRoomChange(pRoom, pClient);
+      sOnClientRoomChange(pRoom, pClient);
     }
 
-    Arena::ARENA_UpdatePlayerKillState(pGame, pClient);
+    Arena::UpdatePlayerKillState(pGame, pClient);
     pOldRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pOldRoom) {
       return;
@@ -696,21 +696,21 @@ BOOL __fastcall IsClientInGame(::SGAMEDATA * pGame, int32_t nClientid) {
 }
 
 // 1.14d mac: 001a83eb
-void __fastcall CLIENT_SetRoom(D2ClientStrc * pClient, D2RoomStrc * pRoom) {
+void __fastcall SetRoom(D2ClientStrc * pClient, D2RoomStrc * pRoom) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79f);
       exit(-1);
     }
     if (pRoom != pClient->pRoom) {
-      GAME_OnClientRoomChange(pRoom, pClient);
+      sOnClientRoomChange(pRoom, pClient);
     }
 
     pClient->pRoom = pRoom;
 }
 
-// Returns pClient->pRoom (the field CLIENT_SetRoom writes); halts (Clients.cpp line 1966, ptClient) on NULL.
+// Returns pClient->pRoom (the field SetRoom writes); halts (Clients.cpp line 1966, ptClient) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-D2RoomStrc * __fastcall CLIENT_GetRoom(D2ClientStrc * pClient) {
+D2RoomStrc * __fastcall GetRoom(D2ClientStrc * pClient) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ae);
       exit(-1);
@@ -748,7 +748,7 @@ uint8_t __fastcall GetAct(D2ClientStrc * pClient) {
 
 // Sets the current act (0-4) for a client connection. Called during game join flow and act transitions. Validates act range (must be 0-4) before updating client structure, halts on invalid act.
 // 1.14d mac: 001a9d7f
-void __fastcall CLIENT_SetAct(D2ClientStrc * pClient, uint8_t nAct) {
+void __fastcall SetAct(D2ClientStrc * pClient, uint8_t nAct) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ea);
       exit(-1);
@@ -764,7 +764,7 @@ void __fastcall CLIENT_SetAct(D2ClientStrc * pClient, uint8_t nAct) {
 }
 
 // 1.14d mac: 001a9de9
-void __fastcall ClientSetDwSaveTo1(D2ClientStrc * pClient) {
+void __fastcall ClientSetSaveTo1(D2ClientStrc * pClient) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f5);
       exit(-1);
@@ -773,9 +773,9 @@ void __fastcall ClientSetDwSaveTo1(D2ClientStrc * pClient) {
     pClient->dwSave = 1;
 }
 
-// Returns the byte at pClient+0x1ad, beside the byte nAct; halts (line 2070) on NULL. Only this function and CLIENT_SetUnk0x1AD touch it.
+// Returns the byte at pClient+0x1ad, beside the byte nAct; halts (line 2070) on NULL. Only this function and SetUnk0x1AD touch it.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-uint8_t __fastcall CLIENT_GetUnk0x1AD(D2ClientStrc * pClient) {
+uint8_t __fastcall GetUnk0x1AD(D2ClientStrc * pClient) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x816);
       exit(-1);
@@ -786,7 +786,7 @@ uint8_t __fastcall CLIENT_GetUnk0x1AD(D2ClientStrc * pClient) {
 
 // Stores nValue (DL) in the byte at pClient+0x1ad; halts (line 2082) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __fastcall CLIENT_SetUnk0x1AD(D2ClientStrc * pClient, uint8_t nValue) {
+void __fastcall SetUnk0x1AD(D2ClientStrc * pClient, uint8_t nValue) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x822);
       exit(-1);
@@ -795,14 +795,14 @@ void __fastcall CLIENT_SetUnk0x1AD(D2ClientStrc * pClient, uint8_t nValue) {
     pClient->unk0x1AD = nValue;
 }
 
-// Sends an init-unit packet to pClient for a non-player unit that has just entered the client's visibility. Verifies pUnit is not the client's own player, resolves the unit's room, then checks whether that room appears in the client's adjacent-room list. If the unit's room is not adjacent the packet is skipped; if it is in the list but the check passes, SERVER_SendInitUnitPacket is called. Halts fatally on a null room or null adjacent-room entry.
+// Sends an init-unit packet to pClient for a non-player unit that has just entered the client's visibility. Verifies pUnit is not the client's own player, resolves the unit's room, then checks whether that room appears in the client's adjacent-room list. If the unit's room is not adjacent the packet is skipped; if it is in the list but the check passes, SendInitUnitPacket is called. Halts fatally on a null room or null adjacent-room entry.
 void __fastcall InitUnitForClient(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     ::SGAMEDATA* pGame = pClient->pGame;
-    if (pUnit == CLIENTS_GetControlUnit(pClient, 0)) {
+    if (pUnit == ClientGetControlUnit(pClient, 0)) {
       return;
     }
 
-    D2RoomStrc* pUnitRoom = UNIT::SUnit::UNITS_GetTargetRoom(pGame, pUnit);
+    D2RoomStrc* pUnitRoom = UNIT::SUnit::GetTargetRoom(pGame, pUnit);
     if (!pUnitRoom) {
       return;
     }
@@ -830,7 +830,7 @@ void __fastcall InitUnitForClient(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     }
 
     if (nRoom >= nAdjacentRooms) {
-      UNIT::SUnitMsg::SERVER_SendInitUnitPacket(pGame, pUnit, pClient);
+      UNIT::SUnitMsg::SendInitUnitPacket(pGame, pUnit, pClient);
     }
 }
 
@@ -936,7 +936,7 @@ void __fastcall SetFlagIf(D2ClientStrc * pClient, uint16_t nFlag, BOOL nSet) {
 }
 
 // 1.14d mac: 001a88e2
-uint32_t __fastcall CLIENT_TestFileFlags(D2ClientStrc * pClient, uint16_t fFileFlag) {
+uint32_t __fastcall TestFileFlags(D2ClientStrc * pClient, uint16_t fFileFlag) {
     return (uint32_t)(pClient->nCharacterStatus & fFileFlag);
 }
 
@@ -960,7 +960,7 @@ void __fastcall SetClientStatus(D2ClientStrc * pClient, int32_t nQuestProgress, 
 
 // Sets client connection state (0=Initial, 1=GameCreated, 2=LoadingAct, 3=WaitingRooms, 4=FullyPlaying, 5/6=ChangingAct teardown). Simple state machine transition with validation. Part of 6-state join flow from Initial through FullyPlaying.
 // 1.14d mac: 001a8b01
-void __fastcall CLIENT_SetConnectionState(D2ClientStrc * pClient, int32_t nConnectionState) {
+void __fastcall SetConnectionState(D2ClientStrc * pClient, int32_t nConnectionState) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x973);
       exit(-1);
@@ -981,7 +981,7 @@ void __fastcall SetGolem(D2ClientStrc * pClient, int32_t nGolemGUID) {
 
 // Returns pClient->dwGolemGUID (the field SetGolem writes); halts (Clients.cpp line 2441, ptClient) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __fastcall CLIENT_GetGolemGUID(D2ClientStrc * pClient) {
+int __fastcall GetGolemGUID(D2ClientStrc * pClient) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x989);
       exit(-1);
@@ -1011,7 +1011,7 @@ int32_t __fastcall GetCreateTime(D2ClientStrc * pClient) {
 }
 
 // 1.14d mac: 001a9f78
-::SGAMEDATA * __fastcall CLIENT_GetGame(D2ClientStrc * pClient) {
+::SGAMEDATA * __fastcall GetGame(D2ClientStrc * pClient) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9aa);
       exit(-1);
@@ -1048,14 +1048,14 @@ char * __fastcall GetCharName(D2ClientStrc * pClient) {
     return pClient->szCharName;
 }
 
-void __fastcall ARENA_SetClientDead(D2ClientStrc * pClient, int32_t isDeadMaybe) {
+void __fastcall ArenaSetClientDead(D2ClientStrc * pClient, int32_t isDeadMaybe) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9f7);
       exit(-1);
     }
     if (isDeadMaybe) {
       if (!(pClient->fClientFlags & 4)) {
-        Arena::ARENA_BroadcastScoreOnJoin(pClient->pGame, pClient);
+        Arena::BroadcastScoreOnJoin(pClient->pGame, pClient);
       }
 
       pClient->fClientFlags |= 4;
@@ -1066,7 +1066,7 @@ void __fastcall ARENA_SetClientDead(D2ClientStrc * pClient, int32_t isDeadMaybe)
 }
 
 // 1.14d mac: 001aa086
-uint32_t __fastcall ARENA_IsClientDead(D2ClientStrc * pClient) {
+uint32_t __fastcall ArenaIsClientDead(D2ClientStrc * pClient) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa05);
       exit(-1);
@@ -1077,7 +1077,7 @@ uint32_t __fastcall ARENA_IsClientDead(D2ClientStrc * pClient) {
 
 // Returns pClient->nCharTemplate; halts (line 2577) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-uint8_t __fastcall CLIENT_GetCharTemplate(D2ClientStrc * pClient) {
+uint8_t __fastcall GetCharTemplate(D2ClientStrc * pClient) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa11);
       exit(-1);
@@ -1086,7 +1086,7 @@ uint8_t __fastcall CLIENT_GetCharTemplate(D2ClientStrc * pClient) {
     return pClient->nCharTemplate;
 }
 
-uint32_t __fastcall QSERVER_IsClientAllowedToJoin(uint32_t nClientId, uint32_t nExpectedState) {
+uint32_t __fastcall QServerIsClientAllowedToJoin(uint32_t nClientId, uint32_t nExpectedState) {
     if (!gQServerClientTablesInitialized) {
       return 0;
     }
@@ -1106,7 +1106,7 @@ uint32_t __fastcall QSERVER_IsClientAllowedToJoin(uint32_t nClientId, uint32_t n
 
 // Handles a heartbeat pong response for a client identified by nClientId. Computes round-trip ping as (now - dwSendTick) - dwClientTick. In-game path: stores the sample in a 16-slot ring buffer and recomputes the rolling average across up to 16 samples. Pre-game (QServer) path: accumulates an average over up to 10 samples using 64-bit arithmetic. In both cases sends the 0x8F Pong packet back to the client and resets its timeout watchdog timestamp.
 void __fastcall SendPongByClientId(uint32_t nClientId, int32_t dwSendTick, int32_t dwClientTick, uint32_t dwUnused) {
-    ::SGAMEDATA* pGame = Server::NET_SERVER_FindGameByClientId(nClientId);
+    ::SGAMEDATA* pGame = Server::FindGameByClientId(nClientId);
     if (pGame) {
       for (D2ClientStrc* pClient = pGame->pClient; pClient; pClient = pClient->pNext) {
         if (pClient->nClientNo == nClientId) {
@@ -1119,7 +1119,7 @@ void __fastcall SendPongByClientId(uint32_t nClientId, int32_t dwSendTick, int32
             qwPingSum += pClient->tQServerExt.dwPingSamples[nSample];
           }
           pClient->tQServerExt.qwAveragePingTicks = qwPingSum / nSamples;
-          SCmd::NET_D2GS_SERVER_Send_0x8F_HEARTBEAT_PING(pClient, dwSendTick);
+          SCmd::SendHeartbeatPing(pClient, dwSendTick);
           pClient->dwTimeOut = dwNowTick;
           break;
         }
@@ -1137,7 +1137,7 @@ void __fastcall SendPongByClientId(uint32_t nClientId, int32_t dwSendTick, int32
             ++pClient->tQServerExt.nHeartbeatSampleCount;
             pClient->tQServerExt.qwAveragePingTicks = (qwWeighted + nDelta) / pClient->tQServerExt.nHeartbeatSampleCount;
           }
-          SCmd::NET_D2GS_SERVER_Send_0x8F_HEARTBEAT_PING(pClient, dwSendTick);
+          SCmd::SendHeartbeatPing(pClient, dwSendTick);
           ++pClient->tQServerExt.nHeartbeatSampleCount;
           pClient->dwTimeOut = dwNowTick;
           break;
@@ -1149,7 +1149,7 @@ void __fastcall SendPongByClientId(uint32_t nClientId, int32_t dwSendTick, int32
 }
 
 // 1.14d mac: 001aa310
-BOOL __fastcall NET_D2GS_SERVER_GetPlayerNameByClientId(int32_t nClientId, char * szPlayerName) {
+BOOL __fastcall GetPlayerNameByClientId(int32_t nClientId, char * szPlayerName) {
     int _bNotFound;
     bool bNotFound;
     if (!gQServerClientTablesInitialized) {
@@ -1195,7 +1195,7 @@ int32_t __fastcall GetClientId(char * szCharName) {
 }
 
 // 1.14d mac: 001aa39a
-BOOL __fastcall CLIENTS_IsCharacterNameFree(char * szCharName, char * szCharNameOut) {
+BOOL __fastcall IsCharacterNameFree(char * szCharName, char * szCharNameOut) {
     int bNotFound = 1;
     int nBucket = (uint16_t)Fog::SMem::HashForName(szCharName) & 0xff;
     EnterCriticalSection(&gQServerClientByNameCs);
@@ -1217,7 +1217,7 @@ BOOL __fastcall CLIENTS_IsCharacterNameFree(char * szCharName, char * szCharName
 // Appends an incoming save-data chunk to the client's in-progress save buffer. Looks up the client by nClientId in the QServer bucket table (under critical section), allocates pSaveGame on the first chunk, memcpys the chunk, advances nSaveOpenSize. When nSaveOpenSize reaches nTotalSize the save is complete: sets fClientFlags bit 3, runs PLAYERSAVE_CRC32MissileTable, and returns 1. Returns 0 if the QServer tables are uninitialised or the client is not found.
 // @sourcefile .\GAME\Clients.cpp
 // 1.14d mac: 001aa430
-int __fastcall CLIENT_AccumulateSaveData(uint32_t nClientId, void * buffer, uint32_t size, uint32_t nTotalSize, uint32_t dwSaveFlags, uint32_t dwParam1, uint32_t dwParam2) {
+int __fastcall AccumulateSaveData(uint32_t nClientId, void * buffer, uint32_t size, uint32_t nTotalSize, uint32_t dwSaveFlags, uint32_t dwParam1, uint32_t dwParam2) {
     D2SaveFileHeaderStrc* pSaveBuffer;
     uint32_t pSavePacketList;
     BOOL bComplete = 0;
@@ -1244,7 +1244,7 @@ int __fastcall CLIENT_AccumulateSaveData(uint32_t nClientId, void * buffer, uint
         pClient->dwSave = dwSaveFlags;
         if (pClient->nSaveOpenSize == nTotalSize) {
           pClient->fClientFlags |= 8;
-          pSavePacketList = PLAYER::PlayerSave::PLAYERSAVE_CalculateChecksum(pClient->pSaveGame, pClient->nSaveOpenSize);
+          pSavePacketList = PLAYER::PlayerSave::CalcChecksum(pClient->pSaveGame, pClient->nSaveOpenSize);
           pClient->nSaveChecksum = pSavePacketList;
           bComplete = 1;
         }
@@ -1317,7 +1317,7 @@ void __fastcall DeleteCurrentSave(D2ClientStrc * pClient) {
 }
 
 // 1.14d mac: 001aa793
-void __fastcall CLIENTS_ResetSaveTransferState(D2ClientStrc * pClient) {
+void __fastcall ResetSaveTransferState(D2ClientStrc * pClient) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb91);
       exit(-1);
@@ -1329,7 +1329,7 @@ void __fastcall CLIENTS_ResetSaveTransferState(D2ClientStrc * pClient) {
 }
 
 // 1.14d mac: 001aa7e9
-BOOL __fastcall CLIENT_HasSaveData(D2ClientStrc * pClient) {
+BOOL __fastcall HasSaveData(D2ClientStrc * pClient) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb9e);
       exit(-1);
@@ -1342,7 +1342,7 @@ BOOL __fastcall CLIENT_HasSaveData(D2ClientStrc * pClient) {
 }
 
 // 1.14d mac: 001aa83d
-void __fastcall GAMECLIENT_SetFlags0x20(D2ClientStrc * pClient) {
+void __fastcall SetFlags0x20(D2ClientStrc * pClient) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbaf);
       exit(-1);
@@ -1352,7 +1352,7 @@ void __fastcall GAMECLIENT_SetFlags0x20(D2ClientStrc * pClient) {
 }
 
 // 1.14d mac: 001aa87f
-uint32_t __fastcall CLIENT_GetSaveCompleteFlag(D2ClientStrc * pClient) {
+uint32_t __fastcall GetSaveCompleteFlag(D2ClientStrc * pClient) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbba);
       exit(-1);
@@ -1462,7 +1462,7 @@ void __fastcall SetWeaponSwap(D2ClientStrc * pClient, uint8_t bWeaponSwapped) {
     pClient->bWeaponSwap = bWeaponSwapped;
 }
 
-void __fastcall SERVER_PutPacketInQueueList(D2ClientStrc * pClient, D2PacketListStrc * pPacketList) {
+void __fastcall PutPacketInQueueList(D2ClientStrc * pClient, D2PacketListStrc * pPacketList) {
     pPacketList->pNext = 0;
     if (!pClient->pPacketList) {
       pClient->pDispatchList = pPacketList;
@@ -1474,7 +1474,7 @@ void __fastcall SERVER_PutPacketInQueueList(D2ClientStrc * pClient, D2PacketList
 }
 
 // 1.14d mac: 001aaa83
-void __fastcall CLIENT_SetPacketList(D2ClientStrc * pClient, D2PacketListStrc * pPacketList) {
+void __fastcall SetPacketList(D2ClientStrc * pClient, D2PacketListStrc * pPacketList) {
     pPacketList->pNext = 0;
     if (!pClient->pDispatchList) {
       pPacketList->pNext = 0;
@@ -1486,7 +1486,7 @@ void __fastcall CLIENT_SetPacketList(D2ClientStrc * pClient, D2PacketListStrc * 
 }
 
 // 1.14d mac: 001aaabf
-D2PacketListStrc * __fastcall CLIENT_ClearDispatchList(D2ClientStrc * pClient) {
+D2PacketListStrc * __fastcall ClearDispatchList(D2ClientStrc * pClient) {
     D2PacketListStrc* pDispatchList = pClient->pDispatchList;
     if (pClient->pPacketList == pDispatchList) {
       pClient->pPacketList = 0;
@@ -1500,12 +1500,12 @@ D2PacketListStrc * __fastcall CLIENT_ClearDispatchList(D2ClientStrc * pClient) {
 }
 
 // 1.14d mac: 001aaaf9
-D2PacketListStrc * __fastcall CLIENT_GetPacketList(D2ClientStrc * pClient) {
+D2PacketListStrc * __fastcall GetPacketList(D2ClientStrc * pClient) {
     return pClient->pPacketList;
 }
 
 // 1.14d mac: 001aab07
-D2PacketListStrc * __fastcall CLIENT_GetDispatchList(D2ClientStrc * pClient) {
+D2PacketListStrc * __fastcall GetDispatchList(D2ClientStrc * pClient) {
     return pClient->pDispatchList;
 }
 
@@ -1530,7 +1530,7 @@ void __fastcall SetRealm(D2ClientStrc * pClient, uint32_t dwRealm) {
 }
 
 // 1.14d mac: 001aab6b
-D2PlayerBasicsData * __fastcall CLIENT_GetPlayerBasicsData(D2ClientStrc * pClient) {
+D2PlayerBasicsData * __fastcall GetPlayerBasicsData(D2ClientStrc * pClient) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd10);
       exit(-1);
@@ -1549,7 +1549,7 @@ void __fastcall RecordSyncWarpTimestamp(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
       exit(-1);
     }
 
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\GAME\\Clients.cpp", 0xd1d);
+    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\Clients.cpp", 0xd1d);
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd1e);
       exit(-1);
@@ -1571,7 +1571,7 @@ BOOL __fastcall CheckSyncWarpRateExceeded(::SGAMEDATA * pGame, D2UnitStrc * pUni
       exit(-1);
     }
 
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\GAME\\Clients.cpp", 0xd2f);
+    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\Clients.cpp", 0xd2f);
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd30);
       exit(-1);
@@ -1588,7 +1588,7 @@ BOOL __fastcall CheckSyncWarpRateExceeded(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // Returns pClient->dwLangId; halts (line 3392) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __fastcall CLIENT_GetLangId(D2ClientStrc * pClient) {
+int __fastcall GetLangId(D2ClientStrc * pClient) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd40);
       exit(-1);
@@ -1598,7 +1598,7 @@ int __fastcall CLIENT_GetLangId(D2ClientStrc * pClient) {
 }
 
 // Places player unit into the game world (state 3→waiting rooms). Spawns unit at town coordinates (or provided room), sends ReassignPlayer packet, loads corpses from inventory (resurrects mercs or places corpse objects), restores iron golem from save if present. Core of server-side join flow after character load.
-void __fastcall CLIENT_PlacePlayerInRoom(D2ClientStrc * pClient, D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nXArg, int32_t nYArg) {
+void __fastcall PlacePlayerInRoom(D2ClientStrc * pClient, D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nXArg, int32_t nYArg) {
     if (!pGame || !pUnit || !pClient) {
       return;
     }
@@ -1616,19 +1616,19 @@ void __fastcall CLIENT_PlacePlayerInRoom(D2ClientStrc * pClient, D2UnitStrc * pU
 
       D2DrlgRoomCoordsStrc sRoomCoords;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-      SCmd::NET_D2GS_SERVER_Send_0x07_MapReveal(pClient, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom), (uint16_t)sRoomCoords.sTileRect.left, (uint16_t)sRoomCoords.sTileRect.top);
+      SCmd::SendMapReveal(pClient, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom), (uint16_t)sRoomCoords.sTileRect.left, (uint16_t)sRoomCoords.sTileRect.top);
     } else {
       nSpawnX = nXArg;
       nSpawnY = nYArg;
     }
 
-    CLIENT_SetRoom(pClient, pRoom);
-    UNIT::SUnit::UNITS_PlaceUnitInRoom(pUnit, nSpawnX, nSpawnY, pGame, pRoom, 0);
+    SetRoom(pClient, pRoom);
+    UNIT::SUnit::PlaceUnitInRoom(pUnit, nSpawnX, nSpawnY, pGame, pRoom, 0);
     pClient->fClientFlags &= -2;
     const uint32_t nUnitGUID = UnitGetId(pUnit);
     const eD2UnitType eUnitType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
-    SCmd::NET_D2GS_SERVER_Send_0x15_WarpXY(pClient, '\x15', eUnitType, nUnitGUID, (uint16_t)nSpawnX, (uint16_t)nSpawnY, '\x01');
-    SCmd::NET_D2GS_SERVER_Send_0x7E_LoadMonsterCof(pClient, pGame->dwMonSeed);
+    SCmd::SendWarpXY(pClient, '\x15', eUnitType, nUnitGUID, (uint16_t)nSpawnX, (uint16_t)nSpawnY, '\x01');
+    SCmd::SendLoadMonsterCof(pClient, pGame->dwMonSeed);
 
     D2CorpseStrc* pCorpse = D2Common::INVENTORY::Inventory::GetCorpse(pUnit->pInventory);
     while (pCorpse) {
@@ -1650,14 +1650,14 @@ void __fastcall CLIENT_PlacePlayerInRoom(D2ClientStrc * pClient, D2UnitStrc * pU
           POINT ptCorpsePos;
           ptCorpsePos.x = nCorpseX;
           ptCorpsePos.y = nCorpseY;
-          PLAYER::Player::PLAYER_PlaceCorpse(pGame, pCorpseRoom, dwCorpseGUID, &ptCorpsePos);
+          PLAYER::Player::PlaceCorpse(pGame, pCorpseRoom, dwCorpseGUID, &ptCorpsePos);
         }
 
         pCorpse = D2Common::INVENTORY::Inventory::GetNextCorpse(pCorpse);
       }
     }
 
-    UNIT::SUNITNPC::SUNITNPC_UpdateHirelingPosition(pGame, pUnit);
+    UNIT::SUNITNPC::UpdateHirelingPosition(pGame, pUnit);
     const uint32_t dwGolemGUID = pClient->dwGolemGUID;
     if (dwGolemGUID && dwGolemGUID != -1) {
       D2UnitStrc* pGolemItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwGolemGUID);
@@ -1668,7 +1668,7 @@ void __fastcall CLIENT_PlacePlayerInRoom(D2ClientStrc * pClient, D2UnitStrc * pU
           D2Common::Units::SetXForStaticUnit(pGolemItem, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit));
           D2Common::Units::SetYForStaticUnit(pGolemItem, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
           D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pGolemItem);
-          SKILLS::SkillsServer::SKILL_SpawnMissileFunction(pGame, pUnit, SKILL_IronGolem, nSkillLevel, 1, 0, 0);
+          SKILLS::SkillsServer::SpawnMissileFunc(pGame, pUnit, SKILL_IronGolem, nSkillLevel, 1, 0, 0);
         }
       }
 
@@ -1678,7 +1678,7 @@ void __fastcall CLIENT_PlacePlayerInRoom(D2ClientStrc * pClient, D2UnitStrc * pU
 
 // Main client join handler: validates expansion/hardcore compatibility, loads or creates player unit, sends handshake packet (0x0B), portal flags (0x5F), stats, items, hotkeys, selected skills (left/right), life/mana/stamina. Computes A5Q3 resist bonuses if expansion. Returns error code on validation failure (kicks client). State 1→loading character data.
 // 1.14d mac: 001a8484
-int32_t __fastcall CLIENT_LoadCharacterAndSendGameData(D2ClientStrc * pClient, ::SGAMEDATA * pGame, int32_t bLoadFromSave, D2RoomStrc * pRoom, uint32_t nX, uint32_t nY) {
+int32_t __fastcall LoadCharacterAndSendGameData(D2ClientStrc * pClient, ::SGAMEDATA * pGame, int32_t bLoadFromSave, D2RoomStrc * pRoom, uint32_t nX, uint32_t nY) {
     eD2ArenaFlags eArenaFlags;
     eD2ArenaFlags eArenaFlagsCheck;
     uint32_t uPortalFlags;
@@ -1710,7 +1710,7 @@ int32_t __fastcall CLIENT_LoadCharacterAndSendGameData(D2ClientStrc * pClient, :
         return 0x18;
       }
 
-      bLoadError = PLAYER::PlayerSave::CLIENT_LoadOrCreatePlayerUnit(pGame, pClient, pClient->szCharName, bLoadFromSave, &pPlayerUnitOut, pRoom, nX, nY);
+      bLoadError = PLAYER::PlayerSave::LoadOrCreatePlayerUnit(pGame, pClient, pClient->szCharName, bLoadFromSave, &pPlayerUnitOut, pRoom, nX, nY);
       if (bLoadError) {
         szErrorName = "nError";
         Fog::Src::LogManager::LOGMANAGER_TraceToModuleLog("", "[PLAYER LOAD]  ClientAddPlayerToGame()  Error Loading:%s  Error:%d=%s", GetCharName(pClient), bLoadError, szErrorName);
@@ -1736,22 +1736,22 @@ int32_t __fastcall CLIENT_LoadCharacterAndSendGameData(D2ClientStrc * pClient, :
           return 0x15;
         }
 
-        eArenaFlags = Arena::ARENA_GetFlags(pGame);
+        eArenaFlags = Arena::GetFlags(pGame);
         if (!(eArenaFlags & ARENAFLAG_Hardcore)) {
           pClient->pPlayer = 0;
           return 0x14;
         }
       } else {
-        eArenaFlagsCheck = Arena::ARENA_GetFlags(pGame);
+        eArenaFlagsCheck = Arena::GetFlags(pGame);
         if (eArenaFlagsCheck & ARENAFLAG_Hardcore) {
           pClient->pPlayer = 0;
           return 0x13;
         }
       }
 
-      CLIENT_SendHandshakePacket0x0B(pClient, pPlayerUnitOut);
+      sSendHandshakePacket0x0B(pClient, pPlayerUnitOut);
       uPortalFlags = D2Common::Units::GetPlayerPortalFlags(pPlayerUnitOut);
-      SCmd::NET_D2GS_SERVER_Send_0x5F_PortalFlags(pClient, '_', uPortalFlags);
+      SCmd::SendPortalFlags(pClient, '_', uPortalFlags);
       D2Common::Stats::StatsEx::IterateChangedStats(pPlayerUnitOut, pPlayerUnitOut, PLAYER::PlayerMsg::SendAttributeUpdate);
       pPlayerUnit_lcl = pPlayerUnitOut;
       uPortalFlags = D2Common::Units::CheckFlagWithMask(pPlayerUnitOut, 1);
@@ -1767,7 +1767,7 @@ int32_t __fastcall CLIENT_LoadCharacterAndSendGameData(D2ClientStrc * pClient, :
       do {
         wSkillId = pHotKey->wSkillId;
         if (wSkillId >= 0 && (int)wSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
-          SCmd::NET_D2GS_SERVER_Send_0x7B_SYNCHOTKEYS(pClient, (uint8_t)nHotkeyIdx, (int)wSkillId, (uint32_t)pHotKey->byHand, pHotKey->nItemGUID);
+          SCmd::SendSyncHotkeys(pClient, (uint8_t)nHotkeyIdx, (int)wSkillId, (uint32_t)pHotKey->byHand, pHotKey->nItemGUID);
         }
 
         nHotkeyIdx++;
@@ -1779,16 +1779,16 @@ int32_t __fastcall CLIENT_LoadCharacterAndSendGameData(D2ClientStrc * pClient, :
         uPortalFlags = !pPlayerUnitOut ? -1 : UnitGetId(pPlayerUnitOut);
         byUnitType = !pPlayerUnitOut ? '\x06' : UnitGetType(pPlayerUnitOut);
 
-        SCmd::NET_D2GS_SERVER_Send_0x23_SetSkill(pClient, byUnitType, uPortalFlags, '\x01', (short int)pPlayerData->eLeftSkillId, pPlayerData->nLeftSkillOwnerGUID);
+        SCmd::SendSetSkill(pClient, byUnitType, uPortalFlags, '\x01', (short int)pPlayerData->eLeftSkillId, pPlayerData->nLeftSkillOwnerGUID);
         uPortalFlags = !pPlayerUnitOut ? -1 : UnitGetId(pPlayerUnitOut);
         byUnitType = !pPlayerUnitOut ? '\x06' : UnitGetType(pPlayerUnitOut);
 
-        SCmd::NET_D2GS_SERVER_Send_0x23_SetSkill(pClient, byUnitType, uPortalFlags, '\0', (short int)pPlayerData->eRightSkillId, pPlayerData->nRightSkillOwnerGUID);
+        SCmd::SendSetSkill(pClient, byUnitType, uPortalFlags, '\0', (short int)pPlayerData->eRightSkillId, pPlayerData->nRightSkillOwnerGUID);
       }
 
       D2Common::Stats::StatsEx::IterateChangedStats(pPlayerUnitOut, pPlayerUnitOut, PLAYER::PlayerMsg::SendAttributeUpdate);
-      PLAYER::PlayerMsg::NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate(pPlayerUnitOut, pPlayerUnitOut, 1);
-      UNIT::ITEM_ProcessInventoryUpdates(pGame, pPlayerUnitOut);
+      PLAYER::PlayerMsg::SendLifeManaStaminaLocationUpdate(pPlayerUnitOut, pPlayerUnitOut, 1);
+      UNIT::ItemProcessInventoryUpdates(pGame, pPlayerUnitOut);
       if (pGame->bExpansion) {
         Quests::QUESTS::A5Q3::CalcBonusResistances(pGame, pPlayerUnitOut);
       }
@@ -1814,10 +1814,10 @@ D2ClientStrc * __fastcall CreateClient(::SGAMEDATA * pGame, uint32_t nClientId, 
       dwTick = GetTickCount();
       pClient->dwTimeOut = dwTick + 180000;
       pClient->pGame = pGame;
-      bIsArenaMode = Arena::ARENA_IsArenaMode(pGame);
+      bIsArenaMode = Arena::IsArenaMode(pGame);
       if (bIsArenaMode) {
         pClient->nCharTemplate = nClass;
-        nArenaClass = Arena::ARENA_GetTemplate(pGame);
+        nArenaClass = Arena::GetTemplate(pGame);
         nArenaClass = D2Common::DATATBLS::ArenaTbls::GetClassFromCharTemplateTxt((uint32_t)nClass, nArenaClass);
         pClient->nClass = (uint8_t)nArenaClass;
       } else {
@@ -1876,10 +1876,10 @@ static_assert(sizeof(D2CharPreviewRecordStrc) == 0x23, "D2CharPreviewRecordStrc 
 
 // Serializes a client's character header/appearance block into the save/wire buffer pbParam (used in the player save & "exit game" cleanup path). Writes a 0x0E length tag, then the player's level, two SaveCharAppearance blobs (head+body, 0xFF-padded), class code (nClassId+1, wrapped), a level byte, char status (sets the death-flag bit 8 when dead and bit 4 set), guild flags, 3 guild-info bytes (0->0xFF), and the 4-byte guild tag. Returns (in the guarded value) the buffer pointer when the record is invalid (bad level/class/status or wrong length), having zeroed the first byte; otherwise null. __fastcall(pClient, pbParam).
 // 1.14d mac: 001a8b8b
-void __fastcall CLIENTS_FillCharacterPreviewInfo(D2ClientStrc * pClient, uint8_t * pPreview) {
+void __fastcall FillCharacterPreviewInfo(D2ClientStrc * pClient, uint8_t * pPreview) {
     Fog::Save::WriteEncodedInt14Bit(pPreview, 0xe);
     D2CharPreviewRecordStrc* pRecord = (D2CharPreviewRecordStrc*)(pPreview + 2);
-    D2UnitStrc* pUnit = CLIENTS_GetControlUnit(pClient, 0);
+    D2UnitStrc* pUnit = ClientGetControlUnit(pClient, 0);
     if (pUnit) {
       char aColors[16];
       char aComponents[16];
@@ -1958,12 +1958,12 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
       exit(-1);
     }
 
-    D2ClientStrc* pClient = SERVER_GetClientFromGmeByClientId(pGame, (int)(intptr_t)hClientId);
+    D2ClientStrc* pClient = GetClientFromGmeByClientId(pGame, (int)(intptr_t)hClientId);
     if (pClient) {
-      CLIENTS_FillCharacterPreviewInfo(pClient, (uint8_t*)&pClient->nStartSkill);
+      FillCharacterPreviewInfo(pClient, (uint8_t*)&pClient->nStartSkill);
     }
     if (bSavePlayer == 1) {
-      Server::SavePlayerOnCleanUp(SERVER_GetClientFromGmeByClientId(pGame, (int)(intptr_t)hClientId), pGame);
+      Server::SavePlayerOnCleanUp(GetClientFromGmeByClientId(pGame, (int)(intptr_t)hClientId), pGame);
     }
 
     char szCharName[16];
@@ -2040,16 +2040,16 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
     }
 
     Server::BroadcastPlayerLeave(pGame, pClient);
-    D2UnitStrc* pUnit = CLIENTS_GetControlUnit(pClient, 0);
+    D2UnitStrc* pUnit = ClientGetControlUnit(pClient, 0);
     if (pUnit) {
       const int64_t nExperience = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_experience, 0);
       const int nClassId = UnitGetClass(pUnit);
       const int nLevel = (uint16_t)D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0);
-      UNIT::Party::PARTY_RemoveUnitFromParty(pGame, pUnit);
+      UNIT::Party::RemoveUnitFromParty(pGame, pUnit);
       PLAYER::PlayerPets::FreePets(pGame, pUnit);
-      UNIT::sunitproxy::SUNITPROXY_OnClientRemoved(pGame, pUnit);
+      UNIT::sunitproxy::OnClientRemoved(pGame, pUnit);
       Quests::QUESTS::OnPlayerDisconnect(pGame, pUnit);
-      PLAYER::PlayerTrade::PLRTRADE_AbortTrade(pGame, pUnit);
+      PLAYER::PlayerTrade::PlrTradeAbortTrade(pGame, pUnit);
       D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
         // codegen-chosen: the unit's type and id through their null-guarded reads
@@ -2085,7 +2085,7 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
     }
 
     if (pClient->pRoom) {
-      Level::CLIENT_RemoveFromAdjacentRooms(pClient->pRoom, pClient);
+      Level::RemoveFromAdjacentRooms(pClient->pRoom, pClient);
     }
     if (pClient->pSaveGame) {
       D2_FREE_POOL_AT(pClient->pGame->pMemoryPool, pClient->pSaveGame, ".\\GAME\\Clients.cpp", 0x5f5);
@@ -2104,7 +2104,7 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
 
 // When fClientFlags bit 1 is set, looks up the unit (nAttachedUnitType, dwAttachedUnitGUID). Returns it if IsUnitNearClient, otherwise clears the bit and returns NULL. Halts (line 1977) on a NULL client.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-D2UnitStrc * __fastcall CLIENT_GetAttachedUnit(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
+D2UnitStrc * __fastcall GetAttachedUnit(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b9);
       exit(-1);
@@ -2126,8 +2126,8 @@ D2UnitStrc * __fastcall CLIENT_GetAttachedUnit(::SGAMEDATA * pGame, D2ClientStrc
     return pUnit;
 }
 
-// Dead code / unused client join path. Sets pClient->nClass to bParam, resolves the player unit and its spawn coords, then deletes the existing unit from the room (AllocDrlgDelete + FreeServerUnit) and reloads it from scratch via CLIENT_LoadCharacterAndSendGameData + CLIENT_PlacePlayerInRoom. Clears the lowest fClientFlags bit and fires GAME_OnClientRoomChange if the room changed. Halts with an internal error if pClient is null. Not referenced by any active join flow.
-void __fastcall UnusedClientJoinGame(D2ClientStrc * pClient, int nClass) {
+// Dead code / unused client join path. Sets pClient->nClass to bParam, resolves the player unit and its spawn coords, then deletes the existing unit from the room (AllocDrlgDelete + FreeServerUnit) and reloads it from scratch via LoadCharacterAndSendGameData + PlacePlayerInRoom. Clears the lowest fClientFlags bit and fires sOnClientRoomChange if the room changed. Halts with an internal error if pClient is null. Not referenced by any active join flow.
+void __fastcall ClientJoinGame(D2ClientStrc * pClient, int nClass) {
     D2RoomStrc* pRoom;
     uint32_t nSpawnX;
     uint32_t nSpawnY;
@@ -2141,7 +2141,7 @@ void __fastcall UnusedClientJoinGame(D2ClientStrc * pClient, int nClass) {
 
     D2UnitStrc* pUnit;
     pClient->nClass = (uint8_t)nClass;
-    pUnit = CLIENTS_GetControlUnit(pClient, 0);
+    pUnit = ClientGetControlUnit(pClient, 0);
     pRoom = D2Common::Units::UnitGetRoom(pUnit);
     pClient->nClass = (uint8_t)nClass;
     eUnitType = UnitGetType(pUnit);
@@ -2167,11 +2167,11 @@ void __fastcall UnusedClientJoinGame(D2ClientStrc * pClient, int nClass) {
     pGame = pClient->pGame;
     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), eUnitType, nOldUnitGUID);
     UNIT::SUnit::FreeServerUnit(pGame, pUnit);
-    CLIENT_LoadCharacterAndSendGameData(pClient, pGame, 0, pRoom, nSpawnX, nSpawnY);
-    CLIENT_PlacePlayerInRoom(pClient, pClient->pPlayer, pGame, pRoom, nSpawnX, nSpawnY);
+    LoadCharacterAndSendGameData(pClient, pGame, 0, pRoom, nSpawnX, nSpawnY);
+    PlacePlayerInRoom(pClient, pClient->pPlayer, pGame, pRoom, nSpawnX, nSpawnY);
     pClient->fClientFlags &= -2;
     if (pRoom != pClient->pRoom) {
-      GAME_OnClientRoomChange(pRoom, pClient);
+      sOnClientRoomChange(pRoom, pClient);
     }
 
     pClient->pRoom = pRoom;
@@ -2179,21 +2179,21 @@ void __fastcall UnusedClientJoinGame(D2ClientStrc * pClient, int nClass) {
 }
 
 using ::D2Common::Units::GetTypeInline;
-void __fastcall UnusedClientJoinGame2(::SGAMEDATA * pGame, D2ClientStrc * pClient, uint8_t bActNo) {
-    D2UnitStrc* pUnit = CLIENTS_GetControlUnit(pClient, 0);
+void __fastcall ClientJoinGame2(::SGAMEDATA * pGame, D2ClientStrc * pClient, uint8_t bActNo) {
+    D2UnitStrc* pUnit = ClientGetControlUnit(pClient, 0);
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     pClient->nClass = bActNo;
     int nSpawnX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     int nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), GetTypeInline(pUnit), GetGUIDInline(pUnit));
     UNIT::SUnit::FreeServerUnit(pGame, pUnit);
-    CLIENT_LoadCharacterAndSendGameData(pClient, pGame, 0, pRoom, nSpawnX, nSpawnY);
-    CLIENT_PlacePlayerInRoom(pClient, pClient->pPlayer, pGame, pRoom, nSpawnX, nSpawnY);
+    LoadCharacterAndSendGameData(pClient, pGame, 0, pRoom, nSpawnX, nSpawnY);
+    PlacePlayerInRoom(pClient, pClient->pPlayer, pGame, pRoom, nSpawnX, nSpawnY);
 }
 
-// pRoom in EAX, pClient in EDI: UNITS_SendUnitUpdateToClient for every unit in pRoom->pUnitList (pRoomNext chain); halts (line 98) on a NULL room.
+// pRoom in EAX, pClient in EDI: SendUnitUpdateToClient for every unit in pRoom->pUnitList (pRoomNext chain); halts (line 98) on a NULL room.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-static void __stdcall CLIENT_SendRoomUnitUpdates(D2RoomStrc * pRoom, D2ClientStrc * pClient) {
+static void __stdcall SendRoomUnitUpdates(D2RoomStrc * pRoom, D2ClientStrc * pClient) {
     D2UnitStrc* pUnit;
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62);
@@ -2201,11 +2201,11 @@ static void __stdcall CLIENT_SendRoomUnitUpdates(D2RoomStrc * pRoom, D2ClientStr
     }
 
     for (pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-      UNIT::SUnit::UNITS_SendUnitUpdateToClient(pUnit, pClient);
+      UNIT::SUnit::SendUnitUpdateToClient(pUnit, pClient);
     }
 }
 
-void __fastcall UnusedUpdateFunctionForUnits(D2RoomStrc * pRoom, D2ClientStrc * pClient) {
+void __fastcall UpdateFuncForUnits(D2RoomStrc * pRoom, D2ClientStrc * pClient) {
     D2RoomStrc** ppAdjacentRooms;
     int nRoomCount;
     if (!pRoom) {
@@ -2222,7 +2222,7 @@ void __fastcall UnusedUpdateFunctionForUnits(D2RoomStrc * pRoom, D2ClientStrc * 
       }
 
       for (D2UnitStrc* pUnit = pAdjacentRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-        UNIT::SUnit::UNITS_SendUnitUpdateToClient(pUnit, pClient);
+        UNIT::SUnit::SendUnitUpdateToClient(pUnit, pClient);
       }
     }
 }
@@ -2254,7 +2254,7 @@ static inline void CLIENTS_ClearTargetIfMatch(::SGAMEDATA * pGame, D2UnitStrc * 
     switch (D2Common::Units::GetTypeInline(pRoomUnit)) {
       case UNIT_PLAYER:
         {
-          PLAYER::Player::PLAYER_ClearTargetIfMatch(pGame, pRoomUnit, pUnit);
+          PLAYER::Player::ClearTargetIfMatch(pGame, pRoomUnit, pUnit);
           break;
         }
       case UNIT_MONSTER:
@@ -2277,7 +2277,7 @@ void __fastcall MovementUpdateForClient(::SGAMEDATA * pGame, D2RoomStrc * * ppRo
     }
 }
 
-void __fastcall CLIENT_BroadcastMovementToAdjacentRooms(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
+void __fastcall BroadcastMovementToAdjacentRooms(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
     D2RoomStrc** ppAdjacentRooms;
     uint32_t nRoomCount;
     if (!pRoom) {
@@ -2296,13 +2296,13 @@ void __fastcall CLIENT_BroadcastMovementToAdjacentRooms(::SGAMEDATA * pGame, D2R
     }
 }
 
-void __stdcall ReturnVoid_Unref_0053c740(uint32_t dwParam) {
+void __stdcall ReturnVoid2(uint32_t dwParam) {
 
 }
 
-static void * keep_00537ab0 = (0 ? (Unreferenced_00537ab0(*(D2RoomStrc * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00537b00 = (0 ? (CLIENT_UpdatePortalFlags(*(D2ClientStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0053a6a0 = (0 ? (CLIENT_SendRoomUnitUpdates(*(D2RoomStrc * *)0, *(D2ClientStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00537ab0 = (0 ? (SwapRooms(*(D2RoomStrc * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00537b00 = (0 ? (UpdatePortalFlags(*(D2ClientStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0053a6a0 = (0 ? (SendRoomUnitUpdates(*(D2RoomStrc * *)0, *(D2ClientStrc * *)0), (void *)0) : (void *)0);
 
 static void * keep_0053aa70 = (0 ? (CLIENTS_ClearTargetIfMatch(*(::SGAMEDATA * *)0, *(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 

@@ -24,19 +24,19 @@ namespace D2Game::PLAYER::PlayerIntro {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-void __fastcall PLAYER_SetSpokenWithNPC(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t nMonStatsId);
-BOOL __fastcall PLAYER_CheckIfSpokenWithNPC(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t nMonStatsId);
-void __fastcall INTRONPC_SetSpokenWithNPC_Intro2(struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNPCs, int32_t nMonStatsId);
-BOOL __fastcall INTRONPC_CheckIfSpokenWithNPC_Intro2(struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNPCs, int32_t nMonStatsId);
-void __fastcall PLAYER_UnsetSpokenWithNPC_Intro2(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nMonStatsId);
-void __fastcall PLAYERINTRO_CopyIntroToBuffer(struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNPC, char * pDest);
-void __fastcall PLAYERINTRO_CopyIntro2ToBuffer(struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNPC, uint8_t * pDest);
-void __fastcall PLAYERINTRO_CopyIntroData8Bytes(struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNpc, uint32_t * pdwSrc);
-void __fastcall PLAYERINTRO_CopyIntroDataIndirect(struct D2UnitDataPlayerInteractedNPCStrc * pSrc, uint32_t * pdwIntroData);
+void __fastcall SetSpokenWithNPC(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t nMonStatsId);
+BOOL __fastcall CheckIfSpokenWithNPC(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t nMonStatsId);
+void __fastcall IntroNPCSetSpokenWithNPCIntro2(struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNPCs, int32_t nMonStatsId);
+BOOL __fastcall IntroNPCCheckIfSpokenWithNPCIntro2(struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNPCs, int32_t nMonStatsId);
+void __fastcall UnsetSpokenWithNPCIntro2(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nMonStatsId);
+void __fastcall CopyIntroToBuffer(struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNPC, char * pDest);
+void __fastcall CopyIntro2ToBuffer(struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNPC, uint8_t * pDest);
+void __fastcall CopyIntroData8Bytes(struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNpc, uint32_t * pdwSrc);
+void __fastcall CopyIntroDataIndirect(struct D2UnitDataPlayerInteractedNPCStrc * pSrc, uint32_t * pdwIntroData);
 // @sourcefile .\PLAYER\PlrIntro.cpp
-struct D2UnitDataPlayerInteractedNPCStrc * __fastcall STRUCT_AllocPlayerInteractedNPC(::SGAMEDATA * pGame);
+struct D2UnitDataPlayerInteractedNPCStrc * __fastcall AllocPlayerInteractedNPC(::SGAMEDATA * pGame);
 // @sourcefile .\PLAYER\PlrIntro.cpp
-void __fastcall PLAYERDATA_FreeInteractedNPCs(::SGAMEDATA * pGame, struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNPCs);
+void __fastcall FreeInteractedNPCs(::SGAMEDATA * pGame, struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNPCs);
 #endif // D2_MODULE_D2Game
 
 } // namespace D2Game::PLAYER::PlayerIntro

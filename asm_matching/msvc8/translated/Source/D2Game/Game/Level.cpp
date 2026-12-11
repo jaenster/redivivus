@@ -121,7 +121,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_4(D2UnitStrc * p) {
 }
 
 // Routes a per-frame unit visibility update to the appropriate type-specific packet handler. If the unit's "new" flag is set and it is not the client's own player, sends an init-unit packet first (skipping missiles). Then dispatches by eUnitType: UNIT_PLAYER to PlayerModes::PacketUpdateForClient, UNIT_MONSTER to Item::PacketUpdateForClient, UNIT_OBJECT to ObjectsMode::PacketUpdateForClient, UNIT_ITEM to ItemMode::PacketUpdateForClient. Halts fatally if pUnit is null.
-static void __stdcall DispatchUnitUpdate(::SGAMEDATA * pGame, D2ClientStrc * pClient, D2UnitStrc * pUnit) {
+static void __stdcall sDispatchUnitUpdate(::SGAMEDATA * pGame, D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     D2UnitStrc* pPlayerUnit_lcl;
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15);
@@ -131,13 +131,13 @@ static void __stdcall DispatchUnitUpdate(::SGAMEDATA * pGame, D2ClientStrc * pCl
     eD2UnitType eUnitType = UnitGetType(pUnit);
     BOOL nIsNew = 0;
     if (FlagBit_D2UnitStrc_eUnitFlags_4(pUnit)) {
-      pPlayerUnit_lcl = Clients::CLIENTS_GetControlUnit(pClient, 0);
+      pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
       if (pPlayerUnit_lcl != pUnit) {
         if (eUnitType == UNIT_MISSILE) {
           return;
         }
 
-        UNIT::SUnitMsg::SERVER_SendInitUnitPacket(pGame, pUnit, pClient);
+        UNIT::SUnitMsg::SendInitUnitPacket(pGame, pUnit, pClient);
         nIsNew = 1;
       }
     }
@@ -157,7 +157,7 @@ static void __stdcall DispatchUnitUpdate(::SGAMEDATA * pGame, D2ClientStrc * pCl
     }
 }
 
-static void __stdcall SendRoomUnitUpdates(::SGAMEDATA * pGame, D2RoomStrc * pRoomNode, D2ClientStrc * pClient) {
+static void __stdcall sSendRoomUnitUpdates(::SGAMEDATA * pGame, D2RoomStrc * pRoomNode, D2ClientStrc * pClient) {
     D2UnitStrc* pNextUnit;
     if (!pRoomNode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x44);
@@ -167,7 +167,7 @@ static void __stdcall SendRoomUnitUpdates(::SGAMEDATA * pGame, D2RoomStrc * pRoo
     D2UnitStrc* pUnit = pRoomNode->pUnitUpdate;
     while (pUnit) {
       pNextUnit = pUnit->pChangeNextUnit;
-      DispatchUnitUpdate(pGame, pClient, pUnit);
+      sDispatchUnitUpdate(pGame, pClient, pUnit);
       pUnit = pNextUnit;
     }
 }
@@ -200,16 +200,16 @@ void __fastcall SendAdjacentRoomUpdates(::SGAMEDATA * pGame, D2RoomStrc * pRoom,
 
     do {
 #if D2_ARCH_X86
-      SendRoomUnitUpdates(pGame, *(D2RoomStrc**)(pGameSave->szGameName + nRoomIdx * 4 - 0x2a), pRoomEnd);
+      sSendRoomUnitUpdates(pGame, *(D2RoomStrc**)(pGameSave->szGameName + nRoomIdx * 4 - 0x2a), pRoomEnd);
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
-      SendRoomUnitUpdates(pGame, ((D2RoomStrc**)pGameSave)[nRoomIdx], pRoomEnd);
+      sSendRoomUnitUpdates(pGame, ((D2RoomStrc**)pGameSave)[nRoomIdx], pRoomEnd);
 #endif
       nRoomIdx++;
     } while (nRoomIdx < nClient);
 }
 
 // Sends SCMD 0x0A (RemoveObject) packets to pClient for every entry in the DrlgDelete list of each adjacent room, skipping the client's own player unit. Iterates all adjacent rooms of pRoom, walks each room's pDrlgDelete linked list, and calls NET_D2GS_SERVER_Send_0x0A_RemoveObject for non-self entries. Halts fatally if pRoom is null or the player unit cannot be resolved.
-void __fastcall GAME_SendRemoveObjectsForAdjacentRooms(D2RoomStrc * pRoom, D2ClientStrc * pClient) {
+void __fastcall SendRemoveObjectsForAdjacentRooms(D2RoomStrc * pRoom, D2ClientStrc * pClient) {
     D2DrlgDeleteStrc* pDrlgDelete;
     uint32_t nRoomIdx;
     D2RoomStrc** ppAdjacentRooms;
@@ -222,7 +222,7 @@ void __fastcall GAME_SendRemoveObjectsForAdjacentRooms(D2RoomStrc * pRoom, D2Cli
     } else {
       D2UnitStrc* pPlayerUnit_lcl;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
-      pPlayerUnit_lcl = Clients::CLIENTS_GetControlUnit(pClient, 0);
+      pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
       if (!pPlayerUnit_lcl) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x88);
         exit(-1);
@@ -233,7 +233,7 @@ void __fastcall GAME_SendRemoveObjectsForAdjacentRooms(D2RoomStrc * pRoom, D2Cli
       for (nRoomIdx = 0; nRoomIdx < nRoomCount; nRoomIdx++) {
         for (pDrlgDelete = D2Common::DUNGEON::Dungeon::GetDrlgDeleteFromRoom(ppAdjacentRooms[nRoomIdx]); pDrlgDelete; pDrlgDelete = pDrlgDelete->pNext) {
           if (pDrlgDelete->eUnitType != ePlayerUnitType || pDrlgDelete->nUnitGUID != nPlayerGUID) {
-            SCmd::NET_D2GS_SERVER_Send_0x0A_REMOVEUNIT(pClient, 10, (eD2UnitType)(uint8_t)(char)pDrlgDelete->eUnitType, pDrlgDelete->nUnitGUID);
+            SCmd::SendRemoveUnit(pClient, 10, (eD2UnitType)(uint8_t)(char)pDrlgDelete->eUnitType, pDrlgDelete->nUnitGUID);
           }
         }
       }
@@ -263,7 +263,7 @@ static inline void LEVEL_RemoveRoomMonsterTimers(::SGAMEDATA * pGame, D2RoomStrc
 }
 
 // Reschedules the AI think of every monster in a room. 0053a880 is the out-of-line copy, with
-// no callers; CLIENT_RevealRoomAndSendUnits expands it.
+// no callers; RevealRoomAndSendUnits expands it.
 static D2_FORCEINLINE void LEVEL_RescheduleRoomMonsterThink(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
     for (D2UnitStrc* pRoomUnit = pRoom->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
       eD2UnitType eUnitType;
@@ -282,9 +282,9 @@ static D2_FORCEINLINE void LEVEL_RescheduleRoomMonsterThink(::SGAMEDATA * pGame,
     }
 }
 
-// Reveals a room to a client and sends init-unit packets for all units in it. Sends SCMD 0x07 (MapReveal) with the room's level ID and tile coordinates, adds the client to the room's client count, and if this is the first or second client in the room triggers MONSTERAI_TriggerMageThink for all monsters. Then iterates the room's unit list and calls SERVER_SendInitUnitPacket for every unit except the client's own player. Halts fatally if pRoom is null.
+// Reveals a room to a client and sends init-unit packets for all units in it. Sends SCMD 0x07 (MapReveal) with the room's level ID and tile coordinates, adds the client to the room's client count, and if this is the first or second client in the room triggers MONSTERAI_TriggerMageThink for all monsters. Then iterates the room's unit list and calls SendInitUnitPacket for every unit except the client's own player. Halts fatally if pRoom is null.
 // 1.14d mac: 001afa95
-void __fastcall CLIENT_RevealRoomAndSendUnits(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2ClientStrc * pClient) {
+void __fastcall RevealRoomAndSendUnits(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2ClientStrc * pClient) {
     D2UnitStrc* pPlayerUnit_lcl;
     D2DrlgRoomCoordsStrc sRoomCoords;
     D2UnitStrc* pRoomUnit;
@@ -296,17 +296,17 @@ void __fastcall CLIENT_RevealRoomAndSendUnits(::SGAMEDATA * pGame, D2RoomStrc * 
 
     {
       D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-      SCmd::NET_D2GS_SERVER_Send_0x07_MapReveal(pClient, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom), (uint16_t)sRoomCoords.sTileRect.left, (uint16_t)sRoomCoords.sTileRect.top);
+      SCmd::SendMapReveal(pClient, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom), (uint16_t)sRoomCoords.sTileRect.left, (uint16_t)sRoomCoords.sTileRect.top);
       D2Common::DUNGEON::Dungeon::DrlgRoomAddClientToRoom(pRoom, pClient);
       if ((uint32_t)pRoom->nClientsCount <= 1) {
         LEVEL_RescheduleRoomMonsterThink(pGameSave, pRoom);
       }
 
       pRoomUnit = pRoom->pUnitList;
-      pPlayerUnit_lcl = Clients::CLIENTS_GetControlUnit(pClient, 0);
+      pPlayerUnit_lcl = Clients::ClientGetControlUnit(pClient, 0);
       for (; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
         if (pPlayerUnit_lcl != pRoomUnit) {
-          UNIT::SUnitMsg::SERVER_SendInitUnitPacket(pGameSave, pRoomUnit, pClient);
+          UNIT::SUnitMsg::SendInitUnitPacket(pGameSave, pRoomUnit, pClient);
         }
       }
 
@@ -335,13 +335,13 @@ void __fastcall RoomClearForClientAndHideMap(::SGAMEDATA * pGame, D2RoomStrc * p
       }
 
       D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-      SCmd::NET_D2GS_SERVER_Send_0x08_REMOVEROOM(pClient, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom), (uint16_t)sRoomCoords.sTileRect.left, (uint16_t)sRoomCoords.sTileRect.top);
+      SCmd::SendRemoveRoom(pClient, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom), (uint16_t)sRoomCoords.sTileRect.left, (uint16_t)sRoomCoords.sTileRect.top);
       return;
     }
 }
 
 // 1.14d mac: 001afc48
-void __fastcall CLIENT_RemoveFromAdjacentRooms(D2RoomStrc * pRoom, D2ClientStrc * nClientId) {
+void __fastcall RemoveFromAdjacentRooms(D2RoomStrc * pRoom, D2ClientStrc * nClientId) {
     uint32_t nRoomIdx;
     D2RoomStrc** ppAdjacentRooms;
     uint32_t nRoomCount;
@@ -367,19 +367,19 @@ void __fastcall TellClientToLoadAct(::SGAMEDATA * pGame, D2ClientStrc * pClient)
     uint8_t bActNo = Clients::GetAct(pClient);
     _byActNoArg = (uint32_t)((uint32_t)((uint32_t)uStack_7 & 0xffffffu) << 8 | (uint32_t)(uint8_t)bActNo);
     eD2LevelId eTownLevelId = D2Common::DUNGEON::Dungeon::GetTownLevelIdFromAct(pGame->pAct[bActNo]);
-    SCmd::NET_D2GS_SERVER_Send_0x03_NEWACT(pClient, '\x03', (uint8_t)_byActNoArg, pGame->pInitSeed.nSeedLow, pGame->pInitSeed.nSeedHigh, (uint16_t)eTownLevelId);
+    SCmd::SendNewAct(pClient, '\x03', (uint8_t)_byActNoArg, pGame->pInitSeed.nSeedLow, pGame->pInitSeed.nSeedHigh, (uint16_t)eTownLevelId);
     D2Common::Environment::DrlgEnvGetCycleIndexTicksEclipseFromAct(pGame->pAct[bActNo], &nCycleOut, &nTicksOut, (BOOL*)bEclipseOut);
     sPacket.nHeader = 'S';
     sPacket.nCycleIndex = nCycleOut;
     sPacket.nTicks = nTicksOut;
     sPacket.bEclipse = bEclipseOut[0];
-    SCmd::NET_D2GS_SERVER_Send_0x53_ACTTIMEOFDAY(pClient, &sPacket);
+    SCmd::SendActTimeOfDay(pClient, &sPacket);
 }
 
 // Initialize DRLG act for game. Select town level (arena override), allocate act+DRLG+environment, and init Tainted Sun quest state for the act.
-static void InitDrlgAct(::SGAMEDATA * pGame, char nActNo) {
+static void sInitDrlgAct(::SGAMEDATA * pGame, char nActNo) {
     eD2LevelId townLevelId;
-    uint32_t arenaModeFlag = Arena::ARENA_IsArenaLevel(pGame);
+    uint32_t arenaModeFlag = Arena::IsArenaLevel(pGame);
     if (arenaModeFlag) {
       townLevelId = Arena::GetTownLevelFromArenaCtrl(pGame);
     } else {
@@ -393,7 +393,7 @@ static void InitDrlgAct(::SGAMEDATA * pGame, char nActNo) {
 
 // Server-side act transition: warps a client's player unit to a destination act/level (e.g. waypoint/portal to another act). No-op in arena levels. Derives the target act from eLevel, lazily initializes the act's DRLG if absent, sets connection state, frees non-expansion pets, clears progressive states, spawns/finds a free room+coords (collision-checked with GetFreeCoordinates), then relinks the unit: clears old room, sends state command, sets client+unit act and pDrlgAct, tells the client to load the act, attaches the spawn room, sets the TELEPORTED flag, updates visibility, and re-manages pets at the new position. Halts via Fog::ErrorManager on failure paths.
 // 1.14d mac: 001afd5f
-void __fastcall CLIENT_WarpToAct(::SGAMEDATA * pGame, D2ClientStrc * pClient, eD2LevelId eLevel, int32_t nSpawnTypeOrMode) {
+void __fastcall WarpToAct(::SGAMEDATA * pGame, D2ClientStrc * pClient, eD2LevelId eLevel, int32_t nSpawnTypeOrMode) {
     D2UnitStrc* pUnit;
     D2RoomStrc* pSpawnRoom;
     D2RoomStrc* pRoom;
@@ -405,7 +405,7 @@ void __fastcall CLIENT_WarpToAct(::SGAMEDATA * pGame, D2ClientStrc * pClient, eD
     int nSpawnY;
     int32_t nSearchRadius;
     ::SGAMEDATA* pGameSave = pGame;
-    uint32_t bIsArena = Arena::ARENA_IsArenaLevel(pGame);
+    uint32_t bIsArena = Arena::IsArenaLevel(pGame);
     if (bIsArena) {
       return;
     }
@@ -420,17 +420,17 @@ void __fastcall CLIENT_WarpToAct(::SGAMEDATA * pGame, D2ClientStrc * pClient, eD
       D2DynamicPathStrc* pDynamicPath;
       ppSpawnActOut = pGame->pAct + eDestAct;
       if (!pGame->pAct[eDestAct]) {
-        InitDrlgAct(pGame, eDestAct);
+        sInitDrlgAct(pGame, eDestAct);
       }
 
-      Clients::CLIENT_SetConnectionState(pClient, 5);
-      pUnit = Clients::CLIENTS_GetControlUnit(pClient, 0);
+      Clients::SetConnectionState(pClient, 5);
+      pUnit = Clients::ClientGetControlUnit(pClient, 0);
       if (!pUnit) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1af);
         exit(-1);
       }
       if (!pGameSave->bExpansion && UnitGetType(pUnit) == UNIT_PLAYER) {
-        PLAYER::PlayerPets::PETS_FreeAllPetsByType(pGameSave, pUnit);
+        PLAYER::PlayerPets::PetsFreeAllPetsByType(pGameSave, pUnit);
       }
 
       D2Common::Skills::StatesRemoveDisguiseStates(pUnit);
@@ -459,29 +459,29 @@ void __fastcall CLIENT_WarpToAct(::SGAMEDATA * pGame, D2ClientStrc * pClient, eD
         exit(-1);
       }
 
-      UNIT::SUnit::UNITS_UpdateRoomClientVisibility(pGameSave, pUnit, pRoom);
+      UNIT::SUnit::UpdateRoomClientVisibility(pGameSave, pUnit, pRoom);
       bCollisionOk = D2Common::PATH::Path::GetCollisionMaskAt(pDynamicPath, pUnit, pSpawnRoom, (uint16_t)nSpawnX, (uint16_t)nSpawnY);
       if (!bCollisionOk) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d6);
         exit(-1);
       }
 
-      Clients::CLIENT_SetRoom(pClient, nullptr);
-      SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 5);
-      Clients::CLIENT_SetAct(pClient, eDestAct);
+      Clients::SetRoom(pClient, nullptr);
+      SCmd::SendStateCommand(pClient, 5);
+      Clients::SetAct(pClient, eDestAct);
       pUnit->nAct = eDestAct;
       pUnit->pDrlgAct = *ppSpawnActOut;
       TellClientToLoadAct(pGameSave, pClient);
-      Clients::CLIENT_SetRoom(pClient, pSpawnRoom);
+      Clients::SetRoom(pClient, pSpawnRoom);
       D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
       pUnit->eUnitFlagsEx |= UNITFLAGEX_TELEPORTED;
-      UNIT::SUnit::UNITS_UpdateRoomClientVisibility(pGameSave, pUnit, nullptr);
+      UNIT::SUnit::UpdateRoomClientVisibility(pGameSave, pUnit, nullptr);
       D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
       if (UnitGetType(pUnit) != UNIT_PLAYER) {
         return;
       }
 
-      PLAYER::PlayerPets::PETS_ManagePetsByType(pGameSave, pUnit, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+      PLAYER::PlayerPets::PetsManagePetsByType(pGameSave, pUnit, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
       return;
     }
 }
@@ -492,7 +492,7 @@ void __fastcall InitLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2LevelId eL
     uint32_t nSpawnX;
     uint32_t nSpawnY;
     eAct eDestAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\GAME\\Level.cpp", 0x1fa);
+    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\Level.cpp", 0x1fa);
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fb);
       exit(-1);
@@ -507,7 +507,7 @@ void __fastcall InitLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2LevelId eL
     eAct eClientAct = Clients::GetAct(pClient);
     if (eDestAct != eClientAct) {
       UNIT::sunitproxy::IterateNpcIntroUnits(pGame, pUnit, eCurLevelId, eLevel);
-      CLIENT_WarpToAct(pGame, pClient, eLevel, nMasks);
+      WarpToAct(pGame, pClient, eLevel, nMasks);
       return;
     }
 
@@ -517,7 +517,7 @@ void __fastcall InitLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2LevelId eL
       return;
     }
 
-    UNIT::SUnit::SUNIT_RelocateUnit(pGame, pUnit, pSpawnRoom, nSpawnX, nSpawnY, 0, 0);
+    UNIT::SUnit::RelocateUnit(pGame, pUnit, pSpawnRoom, nSpawnX, nSpawnY, 0, 0);
 }
 
 void __fastcall EnsureDrlgActLoaded(::SGAMEDATA * pGame, char nActNo) {
@@ -525,15 +525,15 @@ void __fastcall EnsureDrlgActLoaded(::SGAMEDATA * pGame, char nActNo) {
       return;
     }
 
-    InitDrlgAct(pGame, nActNo);
+    sInitDrlgAct(pGame, nActNo);
 }
 
 void __fastcall FreeAllUnits(::SGAMEDATA * pGame) {
     Monster::FreeMonsters(pGame);
     Objects::FreeObjects(pGame);
     PLAYER::Player::FreePlayers(pGame);
-    MISSILES::Missiles::ITEMS_RemoveAll(pGame);
-    ITEMS::Items::MISSILES_RemoveAll(pGame);
+    MISSILES::Missiles::ItemsRemoveAll(pGame);
+    ITEMS::Items::MissilesRemoveAll(pGame);
     UNIT::SUnit::FreeWarpUnits(pGame);
 }
 
@@ -548,7 +548,7 @@ void __fastcall ProcessUnitUpdateFlags(::SGAMEDATA * pGame) {
       if (pDrlgAct && pDrlgAct->eLevelIdFirst != LEVEL_None) {
         for (pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(pDrlgAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
           for (pUnit = pRoom->pUnitUpdate; pUnit; pUnit = pUnit->pChangeNextUnit) {
-            UNIT::SUnit::UNITS_ClearUpdateData(pGame, pUnit);
+            UNIT::SUnit::ClearUpdateData(pGame, pUnit);
           }
 
           D2Common::Unit::RoomClearUnitUpdateList(pRoom);
@@ -561,12 +561,12 @@ void __fastcall ProcessUnitUpdateFlags(::SGAMEDATA * pGame) {
       maxAct--;
     } while (maxAct);
 
-    Arena::ARENA_ClearUpdateFlag(pGame);
+    Arena::ClearUpdateFlag(pGame);
 }
 
 // Counts the rooms of pGame->pAct[nAct] (DrlgRoomGetRoomFromAct, pDrlgRoomNext chain); halts (line 660) when nAct >= 5.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __fastcall LEVEL_CountRoomsInAct(::SGAMEDATA * pGame, uint8_t nAct) {
+int __fastcall CountRoomsInAct(::SGAMEDATA * pGame, uint8_t nAct) {
     if (nAct >= 5) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x294);
       exit(-1);

@@ -103,9 +103,9 @@ Source/D2Common/DataTbls/DataTbls.h	159	MAC	Mac: decl DATATBLS_SwapTableRecords
 Source/D2Common/DataTbls/MonsterTbls.cpp	463	MAC	Mac: monstats DATATBLS_SwapTableRecords fix-up
 Source/D2Common/DataTbls/MonsterTbls.cpp	2422	MAC	Mac: monpreset DATATBLS_SwapTableRecords fix-up
 Source/D2Common/Txt/Cube.cpp	851	MAC	Mac: cubemain DATATBLS_SwapTableRecords fix-up
-Source/D2Game/Game/Server.cpp	2611	CARBON	Win: QSERVER_PlayerMessageThread + CreateThread; absent from Mac binary; CreateThread is Win32PosixKernel.h
-Source/D2Game/Game/Task.cpp	590	CARBON	Win: StaticInit_aTaskQueueCriticalSections (_eh_vector_constructor_iterator_ shimmed in d2_platform.h, InitCriticalSection); modern needs CS init
-Source/D2Game/Game/Task.cpp	602	CARBON	Win: StaticFini_aTaskQueueCriticalSections _eh_vector_destructor_iterator_ + DeleteCriticalSection thunk
+Source/D2Game/Game/Server.cpp	2611	CARBON	Win: QServerPlayerMessageThread + CreateThread; absent from Mac binary; CreateThread is Win32PosixKernel.h
+Source/D2Game/Game/Task.cpp	590	CARBON	Win: StaticInitTaskQueueCriticalSections (_eh_vector_constructor_iterator_ shimmed in d2_platform.h, InitCriticalSection); modern needs CS init
+Source/D2Game/Game/Task.cpp	602	CARBON	Win: StaticFiniTaskQueueCriticalSections _eh_vector_destructor_iterator_ + DeleteCriticalSection thunk
 Source/D2Game/Game/stpl_SGAMEDATA.cpp	381	MAC	Mac: TSHashTableSGAMEDATA_Initialize out-of-line (SetCount, UnlinkAll); no Carbon
 Source/D2Game/Monster/MonsterMode.cpp	1805	MAC	Mac: MONMODE_EnterSkill1AndThink/2 (MonmodeInitModeChange, ExecuteLifecycleTransition)
 Source/D2Game/Player/Player.cpp	1221	MAC	Mac: SERVER_GAME_SetMinimumPlayerCount + gnMinimumPlayerCount

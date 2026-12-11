@@ -55,14 +55,14 @@ namespace D2Game { namespace UNIT { namespace SUnit {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // Stores pNext in pUnit->pListNext, the field GetNextUnit returns; halts (line 211) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __fastcall UNITS_SetNextUnit(struct D2UnitStrc * pUnit, struct D2UnitStrc * pNext);
+void __fastcall SetNextUnit(struct D2UnitStrc * pUnit, struct D2UnitStrc * pNext);
 // 2022.01.09 - dzik
 struct D2UnitStrc * __fastcall GetNextUnit(struct D2UnitStrc * pUnit);
 void __fastcall SetSeed(struct D2UnitStrc * pUnit, struct D2SeedStrc * pSeed);
 void __fastcall SetItemSeeds(struct D2UnitStrc * pUnit, struct D2SeedStrc * pSeed);
 // Increments and returns pGame->anUnitGuidCounters[eUnitType] (+0x90), skipping -1. The incremented value IS the new unit's GUID and is returned in EAX; typing it void made every caller read the GUID out of an unassigned local.
-uint32_t __fastcall UNITS_IncrementUnitGUIDCounter(::SGAMEDATA * pGame, eD2UnitType eUnitType);
-uint32_t __fastcall Unreferenced_00552f20(uint32_t nValue);
+uint32_t __fastcall IncrementUnitGUIDCounter(::SGAMEDATA * pGame, eD2UnitType eUnitType);
+uint32_t __fastcall Unknown1(uint32_t nValue);
 // Finds a unit by type and GUID in the game's unit hash tables. Walks the unit linked list (pNext at offset 0xE4) matching dwUnitId.
 struct D2UnitStrc * __fastcall FindUnitFromTable(::SGAMEDATA * pGame, eD2UnitType eUnitType, uint32_t nUnitGUID);
 // Returns the owner unit (parent) of the given unit. Checks eUnitFlagsEx bit 10 (has owner flag), then looks up eOwnerType/nOwnerGUID via FindUnitFromTable.
@@ -70,15 +70,15 @@ struct D2UnitStrc * __fastcall GetOwnerUnit(::SGAMEDATA * pGame, struct D2UnitSt
 // 2022.01.09 - dzik
 struct D2UnitStrc * __fastcall GetKillerUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Inserts pUnit into the game's per-type unit hash table, keyed on (nUnitGUID & 0x7F). Warp tiles use a dedicated list; other types use ganUnitHashTableBaseOffsets. Maintains sorted order by GUID descending; halts with an unrecoverable error if a duplicate GUID is detected.
-void __fastcall UNITS_InsertUnitIntoHashTable(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame);
+void __fastcall InsertUnitIntoHashTable(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame);
 // 2022.01.09 - dzik
 void __fastcall SetClient(struct D2UnitStrc * pUnit, struct D2ClientStrc * pClient);
 // @blizzard UnitGetClient
-struct D2ClientStrc * __fastcall SUNIT_GetClient(struct D2UnitStrc * pUnit, char * szFile, int32_t nLine);
-void __fastcall UNITS_SendUnitUpdateToClient(struct D2UnitStrc * pUnit, struct D2ClientStrc * pClient);
+struct D2ClientStrc * __fastcall UnitGetClient(struct D2UnitStrc * pUnit, char * szFile, int32_t nLine);
+void __fastcall SendUnitUpdateToClient(struct D2UnitStrc * pUnit, struct D2ClientStrc * pClient);
 // Prepares a unit for reuse/recycling after removal from the game. Clears changed-stat flags, frees queued packets, clears animation mode and selected unit flags, processes pending inventory updates, and frees child stat lists. Per-type cleanup: resets player last-exp and arena dirty; for monsters clears summoner flags and teleport flag; for items clears REMOVED and NEW item flags. Halts if pUnit is null.
-void __fastcall UNITS_ClearUpdateData(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall SetupUpdateEvent_AttachEventSound(struct D2UnitStrc * pUnit, eD2TimerTypeDWORD nUpdateType, struct D2UnitStrc * pUpdateUnit);
+void __fastcall ClearUpdateData(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall InitUpdateEventAttachEventSound(struct D2UnitStrc * pUnit, eD2TimerTypeDWORD nUpdateType, struct D2UnitStrc * pUpdateUnit);
 // @sourcefile .\UNIT\SUnit.cpp
 void __fastcall InitAnimFrame(struct D2UnitStrc * pUnit);
 // Validates and refreshes the target unit cached in pUnit's dynamic path. Re-looks up the target by type+GUID in the hash table; if the fresh pointer differs from the cached one the target is cleared. Also clears the target if it is an item in Walk or Neutral anim mode (i.e. already picked up / gone). Halts if pUnit, pGame, or the dynamic path is null.
@@ -88,24 +88,24 @@ struct D2UnitStrc * __stdcall GetTargetEx(::SGAMEDATA * pGame, struct D2UnitStrc
 void __fastcall FreeCombatAndChangeAnimMode(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, DWORD dwMode);
 // Cross-links the world coordinates of two portal object units so each stores the other's position as its destination. Writes pUnit2's X/Y into pUnit->pUnitDataObject->nLinkedPortalX/Y and vice versa. Also records each portal's room tile-rect top-left corner into the counterpart's nX/nY fields for teleport destination look-up. Halts with an internal error if either unit pointer is null.
 void __fastcall LinkPortalCoords(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
-void __fastcall UNITS_SetStaticPathRoomCoords(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
-struct D2UnitStrc * __fastcall UNITS_FindPortalOwnerUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall SetStaticPathRoomCoords(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
+struct D2UnitStrc * __fastcall FindPortalOwnerUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Walks the game's player (eUnitType=0) or monster (eUnitType=1) hash table (128 slots), skipping dead/body units (STATE_playerbody check), and calls pfnCallback(pCallbackArg) for each live unit. Returns the first unit for which the callback returns 1, or NULL if none found or the unit type is unsupported. Validates pfnCallback with IsBadCodePtr before iterating.
 struct D2UnitStrc * __fastcall IteratePlayerOrMonsterUnits(::SGAMEDATA * pGame, int eUnitType, void * pCallbackArg, ::fpExecuteOnUnitFunction pfnCallback);
 // 2022.01.09 - dzik
 void __fastcall IterateAllUnits(::SGAMEDATA * pGame, fpSUnitIterateCallback fpFunction, void * pArgs);
 void __fastcall SetTimerListIfUnitExists(struct D2UnitStrc * pUnit, struct D2TimerStrc * pTimer);
 struct D2TimerStrc * __fastcall GetTimerList(struct D2UnitStrc * pUnit);
-void __fastcall UNITS_ClearAnimTimerEvents(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall ClearAnimTimerEvents(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Schedules animation-frame timer events for pUnit in pGame. Iterates over animation frames at the unit's current speed (or sequence speed if pAnimSeq is set), reads per-frame event types from the AnimData hash table (or via AnimGetEventFrame for sequences), and calls SetEvent for attack/sound/other (types 1/2/4/3). Sets nGfxCurrentFrame to the current game frame and always schedules a terminal event one frame past the last.
-void __fastcall UNITS_SetupAnimTimerEvents(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall InitAnimTimerEvents(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Resets animation timer events for pUnit starting at nPercent% through the current animation cycle. Fires MODECHANGE and ENDANIM trigger callbacks first, resets nGfxCurrentFrame based on the percentage offset, then schedules per-frame anim events (attack/cast/special hits, type 1-4) into the game event queue for the remaining frames, and finally queues the ENDANIM event. Handles both normal and sequenced (merc) animations.
-void __fastcall UNITS_SetupAnimTimerEventsFromPercent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nPercent);
+void __fastcall InitAnimTimerEventsFromPercent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nPercent);
 // Rebuilds animation timer events for pUnit starting nDelay frames in the past relative to the current game frame. Flushes existing MODECHANGE and ENDANIM triggers, resyncs nGfxCurrentFrame, then iterates the animation hash table (or sequence via AnimGetEventFrame) to re-schedule event types 1-4 at their correct future frames, and sets the end-of-anim event.
-void __fastcall UNITS_SetupAnimTimerEventsWithDelay(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nDelay);
-// Identical to UNITS_SetupAnimTimerEventsFromPercent but takes a raw frame index (nFrame) instead of a percentage. Resets nGfxCurrentFrame to (currentGameFrame - nFrame)*256, then schedules remaining per-frame anim events and the terminal ENDANIM event. Used when the exact starting frame is known rather than a proportional position.
-void __fastcall UNITS_SetupAnimTimerEventsFromFrame(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nFrame);
-void __fastcall UNITS_ClearAnimAndTriggerEndAnim(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall InitAnimTimerEventsWithDelay(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nDelay);
+// Identical to InitAnimTimerEventsFromPercent but takes a raw frame index (nFrame) instead of a percentage. Resets nGfxCurrentFrame to (currentGameFrame - nFrame)*256, then schedules remaining per-frame anim events and the terminal ENDANIM event. Used when the exact starting frame is known rather than a proportional position.
+void __fastcall InitAnimTimerEventsFromFrame(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nFrame);
+void __fastcall ClearAnimAndTriggerEndAnim(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Serialises a unit's identity into a caller-supplied eD2UnitType buffer (treated as a flat struct). Writes: unit type, class ID, GUID, anim mode, X/Y world position (from static or dynamic path), owner type, owner GUID, and — for player units — the character name string at offset +0x24. Halts with an internal error if pUnit or the output buffer is null.
 void __fastcall GetTypeAndMode(struct D2UnitStrc * pUnit, struct D2QServerUnitRecordStrc * pOutRecord);
 ::SGAMEDATA * __fastcall GetGamePointer(struct D2UnitStrc * pUnit);
@@ -126,55 +126,55 @@ void __stdcall SetInteractInfo(struct D2UnitStrc * pUnit, eD2UnitType eInteractU
 // Provenance: asm 00554190..005541a9 (RET 4).
 void __stdcall ClearInteractInfo(struct D2UnitStrc * pUnit);
 BOOL __fastcall CheckForModeZeroDeath(struct D2UnitStrc * pUnit);
-// Determines whether pAttacker may attack pUnit, resolving owner chains for monsters and reflected missiles. If both resolved units are players, delegates to PLAYERLIST_GetFlagsMasked with the hostile flag (bit 3). Otherwise calls Path::IsAllyOf; returns 0 if allied, 1 if hostile. Returns 0 for self-attack.
-uint32_t __fastcall UNITS_CheckIfCanAttackTarget(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
-BOOL __fastcall UNITS_CheckSkillTargetAlignment(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, eD2Skills eSkill);
-// Sets the alignment stat (good/neutral/evil, values 0-2) on a unit via the STATE_alignment stat list. Allocates and attaches the stat list if absent, stores the alignment value, toggles the alignment GFX state (0x69), and calls UNITS_OnAlignmentChanged with old and new values. Skips the change for revived units with alignment 0 (neutral). Certain monster class IDs (0x15F/0x160/0x161) always bypass the revive check. The alignment argument is a single byte: callers set only DL and the prologue does MOVZX EBX, DL, so the upper 24 bits of EDX are dead.
+// Determines whether pAttacker may attack pUnit, resolving owner chains for monsters and reflected missiles. If both resolved units are players, delegates to GetFlagsMasked with the hostile flag (bit 3). Otherwise calls Path::IsAllyOf; returns 0 if allied, 1 if hostile. Returns 0 for self-attack.
+uint32_t __fastcall CheckIfCanAttackTarget(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
+BOOL __fastcall CheckSkillTargetAlignment(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, eD2Skills eSkill);
+// Sets the alignment stat (good/neutral/evil, values 0-2) on a unit via the STATE_alignment stat list. Allocates and attaches the stat list if absent, stores the alignment value, toggles the alignment GFX state (0x69), and calls sOnAlignmentChanged with old and new values. Skips the change for revived units with alignment 0 (neutral). Certain monster class IDs (0x15F/0x160/0x161) always bypass the revive check. The alignment argument is a single byte: callers set only DL and the prologue does MOVZX EBX, DL, so the upper 24 bits of EDX are dead.
 void __fastcall SetAlignment(struct D2UnitStrc * pUnit, uint8_t nAlignment, int32_t nOldAlignment);
-// Applies or removes STATE_uninterruptable on pUnit (nParam=1 to set, 0 to clear). When clearing: if STATE_death_delay is active, it removes that state and immediately kills the unit (via SERVER_KillMonster if no killer, or SERVER_GetHitCalculation with the KILL result flag if a killer exists). Additionally triggers AITHINK for monster units to resume AI after the uninterruptable window closes.
+// Applies or removes STATE_uninterruptable on pUnit (nParam=1 to set, 0 to clear). When clearing: if STATE_death_delay is active, it removes that state and immediately kills the unit (via KillMonster if no killer, or GetHitCalculation with the KILL result flag if a killer exists). Additionally triggers AITHINK for monster units to resume AI after the uninterruptable window closes.
 void __fastcall SetUninterruptableState(struct D2UnitStrc * pUnit, int32_t bSet);
-BOOL __fastcall PLAYER_CancelMapReveal(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t dwUnused2, int32_t dwUnused3);
-struct D2RoomStrc * __fastcall UNITS_GetTargetRoom(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+BOOL __fastcall PlayerCancelMapReveal(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t dwUnused2, int32_t dwUnused3);
+struct D2RoomStrc * __fastcall GetTargetRoom(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // 2022.01.09 - dzik
 uint16_t __fastcall GetPartyId(struct D2UnitStrc * pUnit);
 // 2022.01.09 - dzik
 BOOL __fastcall SetDamageHitClass(struct D2DamageStrc * pEvent, uint32_t dwHitClass);
-// Server-side per-unit visibility reconciliation between two client sets (the unit's current room vs its target/destination room). Merge-walks both sorted client lists: clients only in the target room get SERVER_SendInitUnitPacket (unit becomes visible to them); clients only in the current room get SendRemoveObject (unit removed); the unit's own owning client is skipped. No-ops unless Units::NeedsRoomUpdate(pUnit). On completion clears the dynamic-path 0x02 (needs-update) flag. Halts on null client-list pointers.
-void __fastcall UNITS_UpdateRoomClientVisibility(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom);
+// Server-side per-unit visibility reconciliation between two client sets (the unit's current room vs its target/destination room). Merge-walks both sorted client lists: clients only in the target room get SendInitUnitPacket (unit becomes visible to them); clients only in the current room get SendRemoveObject (unit removed); the unit's own owning client is skipped. No-ops unless Units::NeedsRoomUpdate(pUnit). On completion clears the dynamic-path 0x02 (needs-update) flag. Halts on null client-list pointers.
+void __fastcall UpdateRoomClientVisibility(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom);
 // Places an already-created unit into a room at world coordinates (nX, nY), dispatching on unit type: allocates a dynamic path for players/monsters/missiles, sets velocity and triggers AI think for monsters (or resets if room is unoccupied), initialises static paths and collision for objects/warps/items, inserts the unit into the game hash table, links it to the room update list, and sets anim mode 1 if nInitMode==0. Halts on NULL game or unit.
-void __fastcall UNITS_PlaceUnitInRoom(struct D2UnitStrc * pUnit, int32_t nX, int32_t nY, ::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nInitMode);
+void __fastcall PlaceUnitInRoom(struct D2UnitStrc * pUnit, int32_t nX, int32_t nY, ::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nInitMode);
 // Teleports any unit type (player/monster/object/missile/item/warp) to position (nX,nY) in pRoom, updating nAct, pDrlgAct, and rebuilding path/collision state appropriate to the unit type. Players and monsters get a new dynamic path; dead units are set to COLLIDE_CORPSE width 5; items in Run mode get a despawn timer; objects/warps get a static path with collision block. Finalises by linking the unit to the room update list and calling ChangeAnimMode(1).
-void __fastcall UNITS_RelocateUnitToRoom(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
-int32_t __fastcall UNITS_ProcessUnitMovement(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall RelocateUnitToRoom(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
+int32_t __fastcall ProcessUnitMovement(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 struct D2UnitStrc * __fastcall GetInteractedNpc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Returns 1 if pUnit (must be a player) can use eSkill on the target described by peUnitType. Applies only to skills flagged with bit 2 of flags4 in Skills.txt (party-targeted skills). For monster targets, resolves the owner player. Returns 1 only if caster and target share the same non-(-1) party ID, i.e. are in the same party.
-uint32_t __fastcall UNITS_CanUseSkillOnTarget(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, eD2Skills eSkill);
+uint32_t __fastcall CanUseSkillOnTarget(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, eD2Skills eSkill);
 // Returns 1 if pUnit and pOther are allies (same unit = always ally). For monsters, resolves to owner player first. For two players, checks that both share the same party ID (via GetPartyIdFromUnit) and neither has party ID -1. Falls back to Path::IsAllyOf for non-player pairs. Used to gate friendly-fire vs. ally-targeted skill application.
-BOOL __fastcall SKILL_CanUnitTargetAlly(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit, struct D2UnitStrc * pOther);
-// Server-side teleport/relocate of a unit to (nX,nY) in pRoom. Resolves a destination room (FindBetterNearbyRoom, or GetFreeCoordinatesWithNeighboorRooms when bFindFreeSpace==0), verifies the target tile is walkable via GetCollisionMaskAt, then re-links the unit to the room update list and sets UNITFLAGEX_TELEPORTED (nRelocMode==0) or flag 0x800. For players it also sends 0x07 MapReveal, records the reveal coords in player data (ring buffer of up to 0x14 entries), schedules a PLAYER_CancelMapReveal event (+0x32 frames) and updates pets. Returns 1 on success, 0 if no valid room/tile. Halts via ErrorManager on null pUnit/path.
+BOOL __fastcall SkillCanUnitTargetAlly(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit, struct D2UnitStrc * pOther);
+// Server-side teleport/relocate of a unit to (nX,nY) in pRoom. Resolves a destination room (FindBetterNearbyRoom, or GetFreeCoordinatesWithNeighboorRooms when bFindFreeSpace==0), verifies the target tile is walkable via GetCollisionMaskAt, then re-links the unit to the room update list and sets UNITFLAGEX_TELEPORTED (nRelocMode==0) or flag 0x800. For players it also sends 0x07 MapReveal, records the reveal coords in player data (ring buffer of up to 0x14 entries), schedules a PlayerCancelMapReveal event (+0x32 frames) and updates pets. Returns 1 on success, 0 if no valid room/tile. Halts via ErrorManager on null pUnit/path.
 // @sourcefile .\UNIT\SUnit.cpp
-BOOL __fastcall SUNIT_RelocateUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, uint32_t nX, uint32_t nY, int32_t bFindFreeSpace, int32_t nRelocMode);
-// Server-side handler that teleports a player unit through a staircase object. Looks up the matching destination staircase unit, finds a collision-free landing coordinate near it, checks quest gate conditions for special levels (Duriel, Worldstone, Ancients Way, Durance), then calls SUNIT_RelocateUnit and PLRMODES_MoveToLocation to complete the transition. Broadcasts NET_D2GS_SERVER_Send_0x0D_PlayerStop to clients with the new position.
+BOOL __fastcall RelocateUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, uint32_t nX, uint32_t nY, int32_t bFindFreeSpace, int32_t nRelocMode);
+// Server-side handler that teleports a player unit through a staircase object. Looks up the matching destination staircase unit, finds a collision-free landing coordinate near it, checks quest gate conditions for special levels (Duriel, Worldstone, Ancients Way, Durance), then calls RelocateUnit and PlrModesMoveToLocation to complete the transition. Broadcasts NET_D2GS_SERVER_Send_0x0D_PlayerStop to clients with the new position.
 // @sourcefile .\UNIT\SUnit.cpp
 void __fastcall TakeStairs(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pObject);
-// Server-side unit factory. Position is WORLD SUBTILES; bPlaceInRoom=1 routes through UNITS_PlaceUnitInRoom + AllocObjectData.
+// Server-side unit factory. Position is WORLD SUBTILES; bPlaceInRoom=1 routes through PlaceUnitInRoom + AllocObjectData.
 // Dispatches on eUnitType through the jump table at 005554e8 (label UNIT_FillFunctions) - a switch, not an array of callbacks. Its six branch labels (FillPlayer/FillMonster/FillObject/FillMissile/FillItem/FillWarp) and the shared tail UNITS_RestoreUnitInRoom are case blocks of this function, not callable functions.
 struct D2UnitStrc * __fastcall CreateUnit(eD2UnitType eUnitType, int32_t nClassId, int32_t nPosX, int32_t nPosY, ::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t bPlaceInRoom, int32_t nInitialMode, uint32_t pMonsterData);
-void __fastcall UNITS_UnlinkUnitFromRoom(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t bDisallowNotify);
+void __fastcall UnlinkUnitFromRoom(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t bDisallowNotify);
 // Fully tears down a server-side unit: unlinks it from its room, frees quest-event data, then dispatches per-type cleanup (player: portals, party, resources, path; monster: target nodes, resources, path; object: object data, static path, unit data; missile: path, missile data; item: inventory+timers, item data; warp: static path). Finishes by freeing unit events, queued packets, and the unit itself. Asserts pGame/pUnit non-null and eUnitType < 6.
 // @sourcefile .\UNIT\SUnit.cpp
 void __fastcall FreeServerUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // 2022.01.09 - dzik
 void __fastcall FreeWarpUnits(::SGAMEDATA * pGame);
 struct D2UnitStrc * __fastcall SpawnUnitByType(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, eD2UnitType eUnitType, int nClassId, int32_t nX, int32_t nY, int32_t bInitItem, uint32_t dwParam8);
-void __fastcall SUNIT_SpawnPresetUnit(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, struct D2PresetUnitStrc * pPresetUnit);
-// Iterates all preset units in a room and spawns them via SUNIT_SpawnPresetUnit, with special-case filtering for Uber areas. In LEVEL_UberTristram: skips object class IDs 0x10c, 0x1a, 0x10d (Uber boss triggers). In LEVEL_MatronsDen and LEVEL_FurnaceofPain: skips object 0x18d. In LEVEL_ForgottenSands: skips object 0x192 and uses the game seed to decide which of a random 3-slot uber-object set to spawn. Non-monster presets are processed first; monsters are spawned in a second pass (skipped for UberTristram).
-void __fastcall SUNIT_SpawnPresetUnitsForRoom(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom);
+void __fastcall SpawnPresetUnit(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, struct D2PresetUnitStrc * pPresetUnit);
+// Iterates all preset units in a room and spawns them via SpawnPresetUnit, with special-case filtering for Uber areas. In LEVEL_UberTristram: skips object class IDs 0x10c, 0x1a, 0x10d (Uber boss triggers). In LEVEL_MatronsDen and LEVEL_FurnaceofPain: skips object 0x18d. In LEVEL_ForgottenSands: skips object 0x192 and uses the game seed to decide which of a random 3-slot uber-object set to spawn. Non-monster presets are processed first; monsters are spawned in a second pass (skipped for UberTristram).
+void __fastcall SpawnPresetUnitsForRoom(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom);
 // Server-side teardown of a unit's entire inventory when the unit is being freed. Walks each inventory node: for equipped items (grid type 3) removes equip stats and clears the body location; for active charms unequips stats and emits a debug record of their grid position/page; then detaches the item from the inventory and frees the underlying server unit (any unit type < 6). Finally frees any item held on the cursor. Halts via ErrorManager on null unit or inventory-consistency failures.
 // @sourcefile .\UNIT\SUnit.cpp
-void __fastcall UNITS_FreeInventoryItems(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall Clear_Unref_005de320(struct D2UnitStrc * pUnit, eD2TimerTypeDWORD nUpdateType);
-void StaticInit_gnSeedCounter();
+void __fastcall FreeInventoryItems(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall Clear(struct D2UnitStrc * pUnit, eD2TimerTypeDWORD nUpdateType);
+void StaticInitGnSeedCounter();
 #endif // D2_MODULE_D2Game
 // 5 internal functions (defined in .cpp)
 

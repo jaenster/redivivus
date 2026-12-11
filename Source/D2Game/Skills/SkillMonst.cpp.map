@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Skills/SkillMonst.cpp",
   "functions": [
     {
-      "name": "SKILLMONST_SrvStFn42_FireHit",
+      "name": "SrvStFuncFireHit",
       "address": "005cae40",
       "lines": [
         {
@@ -14,14 +14,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_SrvStFn42_FireHit",
+        "SrvStFuncFireHit",
         "GetTargetEx",
-        "SKILLBAR_SrvStFn32_StrikeWithAuraState",
+        "SrvStFuncStrikeWithAuraState",
         "memset",
         "CalcToHit",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "RecalculateCombatStats",
-        "DAMAGE_CalculateAndApplyDamage"
+        "DamageCalcAndApplyDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_083_MonsterMeleeAttack",
+      "name": "SrvDoFuncMonsterMeleeAttack",
       "address": "005caf30",
       "lines": [
         {
@@ -63,11 +63,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_083_MonsterMeleeAttack",
+        "SrvDoFuncMonsterMeleeAttack",
         "GetTargetEx",
-        "DAMAGE_ProcessCombatQueueEntry",
-        "DAMAGE_RemoveDamageListEntry",
-        "SKILLS_SrvStartSkill"
+        "DamageProcessCombatQueueEntry",
+        "DamageRemoveDamageListEntry",
+        "SrvStartSkill"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_SrvStFn43_MaggotEgg",
+      "name": "SrvStFuncMaggotEgg",
       "address": "005caf80",
       "lines": [
         {
@@ -106,7 +106,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_SrvStFn43_MaggotEgg",
+        "SrvStFuncMaggotEgg",
         "SetCorpseCollision"
       ],
       "usedTypes": [
@@ -136,7 +136,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_084_SpawnMinionsAndSuicide",
+      "name": "SrvDoFuncSpawnMinionsAndSuicide",
       "address": "005cafa0",
       "lines": [
         {
@@ -146,9 +146,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SERVER_KillMonster",
-        "Skills_SrvDoFunc_084_SpawnMinionsAndSuicide",
-        "SKILLS_GetSummonMonsterClassId",
+        "KillMonster",
+        "SrvDoFuncSpawnMinionsAndSuicide",
+        "GetSummonMonsterClassId",
         "GetCurrentSkill",
         "D2GetSkillCalc",
         "SpawnMonsterAtUnit"
@@ -184,7 +184,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_085_FireUpgradedMissile",
+      "name": "SrvDoFuncFireUpgradedMissile",
       "address": "005cb0c0",
       "lines": [
         {
@@ -194,7 +194,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_085_FireUpgradedMissile",
+        "SrvDoFuncFireUpgradedMissile",
         "GetUpgradeDataByMonStatsId",
         "CreatingAMissile"
       ],
@@ -226,7 +226,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_SrvStFn44_MaggotUp",
+      "name": "SrvStFuncMaggotUp",
       "address": "005cb170",
       "lines": [
         {
@@ -236,11 +236,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_SrvStFn44_MaggotUp",
+        "SrvStFuncMaggotUp",
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
-        "SUNIT_RelocateUnit",
+        "RelocateUnit",
         "AddCollisionType"
       ],
       "usedTypes": [
@@ -274,7 +274,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_SrvStFn45_MaggotDown",
+      "name": "SrvStFuncMaggotDown",
       "address": "005cb270",
       "lines": [
         {
@@ -284,7 +284,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_SrvStFn45_MaggotDown",
+        "SrvStFuncMaggotDown",
         "GetYPos",
         "GetXPos",
         "UnitGetRoom",
@@ -321,7 +321,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_086_SelfHeal",
+      "name": "SrvDoFuncSelfHeal",
       "address": "005cb300",
       "lines": [
         {
@@ -331,7 +331,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_086_SelfHeal",
+        "SrvDoFuncSelfHeal",
         "GetShiftedFrameMetrics",
         "D2GetSkillCalc",
         "StatsGetCurrentStat",
@@ -367,7 +367,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_087_SpawnBehindTarget",
+      "name": "SrvDoFuncSpawnBehindTarget",
       "address": "005cb3c0",
       "lines": [
         {
@@ -377,8 +377,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_087_SpawnBehindTarget",
-        "SKILLS_GetSummonMonsterClassId",
+        "SrvDoFuncSpawnBehindTarget",
+        "GetSummonMonsterClassId",
         "GetTargetEx",
         "GetYPosFromDynamicPathUnit",
         "GetXPosFromDynamicPathUnit",
@@ -418,7 +418,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_SrvStFn46_AndrialSpray",
+      "name": "SrvStFuncAndrialSpray",
       "address": "005cb4d0",
       "lines": [
         {
@@ -428,7 +428,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_SrvStFn46_AndrialSpray",
+        "SrvStFuncAndrialSpray",
         "GetTargetEx",
         "GetCurrentSkill",
         "GetXPos",
@@ -465,7 +465,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_088_FireMissileFromBodyPart",
+      "name": "SrvDoFuncFireMissileFromBodyPart",
       "address": "005cb580",
       "lines": [
         {
@@ -475,11 +475,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_088_FireMissileFromBodyPart",
+        "SrvDoFuncFireMissileFromBodyPart",
         "GetCurrentSkill",
         "GetParam1",
         "GetParam2",
-        "SKILLS_GetTargetOrCursorPos",
+        "GetTargetOrCursorPos",
         "GetDirectionToCoords",
         "GetGfxOffsetTable2",
         "GetXPosFromDynamicPathUnit",
@@ -521,7 +521,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_SrvStFn47_Jump",
+      "name": "SrvStFuncJump",
       "address": "005cb730",
       "lines": [
         {
@@ -531,7 +531,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_SrvStFn47_Jump",
+        "SrvStFuncJump",
         "GetCurrentSkill",
         "StatsGetState",
         "GetTargetEx",
@@ -544,10 +544,10 @@
         "DungeonFindRoomGame",
         "memset",
         "CalcToHit",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "D2GetSkillCalc",
         "SetDamageOnEvent",
-        "DAMAGE_CalculateAndApplyDamage",
+        "DamageCalcAndApplyDamage",
         "SetParam3",
         "GetUnitCollisionPattern",
         "AddCollisionType",
@@ -588,7 +588,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_089_ChargeLeapAttack",
+      "name": "SrvDoFuncChargeLeapAttack",
       "address": "005cb940",
       "lines": [
         {
@@ -598,13 +598,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_089_ChargeLeapAttack",
+        "SrvDoFuncChargeLeapAttack",
         "GetCurrentSkill",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "GetParam4",
         "GetParam3",
         "FindUnitFromTable",
-        "DAMAGE_ProcessCombatQueueEntry",
+        "DamageProcessCombatQueueEntry",
         "GetFlags",
         "GetParam1",
         "GetParam2",
@@ -628,7 +628,7 @@
         "SetSP1",
         "SetDistance",
         "CalcPath",
-        "SKILLS_GetUnitWalkVelocity",
+        "GetUnitWalkVelocity",
         "SetVelocities"
       ],
       "usedTypes": [
@@ -664,7 +664,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_SrvStFn48_SwarmMove",
+      "name": "SrvStFuncSwarmMove",
       "address": "005cbbf0",
       "lines": [
         {
@@ -674,7 +674,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_SrvStFn48_SwarmMove",
+        "SrvStFuncSwarmMove",
         "GetTargetEx",
         "GetCurrentSkill",
         "OverwriteDistanceAndMaxDistance",
@@ -712,7 +712,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_090_SetAnimFrameFromCalc",
+      "name": "SrvDoFuncSetAnimFrameFromCalc",
       "address": "005cbc80",
       "lines": [
         {
@@ -722,7 +722,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_090_SetAnimFrameFromCalc",
+        "SrvDoFuncSetAnimFrameFromCalc",
         "GetCurrentSkill",
         "GetFlags",
         "SetFlags",
@@ -759,7 +759,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_SrvStFn49_NestSpawn",
+      "name": "SrvStFuncNestSpawn",
       "address": "005cbd10",
       "lines": [
         {
@@ -769,9 +769,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_SrvStFn49_NestSpawn",
+        "SrvStFuncNestSpawn",
         "GetCurrentSkill",
-        "SKILLS_GetSummonMonsterClassId",
+        "GetSummonMonsterClassId",
         "SetParam1",
         "SetParam2",
         "SetParam3",
@@ -780,7 +780,7 @@
         "DungeonFindRoomGame",
         "AddCollisionType",
         "SetUninterruptableState",
-        "EVENT_RemoveUnitTimersByType"
+        "RemoveUnitTimersByType"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -812,7 +812,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_091_SpawnMinionAtCoords",
+      "name": "SrvDoFuncSpawnMinionAtCoords",
       "address": "005cbe00",
       "lines": [
         {
@@ -822,9 +822,9 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_091_SpawnMinionAtCoords",
+        "SrvDoFuncSpawnMinionAtCoords",
         "GetCurrentSkill",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetUninterruptableState",
         "GetParam1",
         "GetParam2",
@@ -868,7 +868,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_SrvStFn50_QuickStrike",
+      "name": "SrvStFuncQuickStrike",
       "address": "005cbf30",
       "lines": [
         {
@@ -878,10 +878,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_SrvStFn50_QuickStrike",
+        "SrvStFuncQuickStrike",
         "GetTargetEx",
         "memset",
-        "DAMAGE_CalculateAndApplyDamage"
+        "DamageCalcAndApplyDamage"
       ],
       "usedTypes": [
         "D2DamageStrc",
@@ -911,7 +911,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_SrvDoFunc092_MeleeHitThenMissile",
+      "name": "SrvDoFuncMeleeHitThenMissile",
       "address": "005cbf90",
       "lines": [
         {
@@ -921,10 +921,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_SrvDoFunc092_MeleeHitThenMissile",
+        "SrvDoFuncMeleeHitThenMissile",
         "GetTargetEx",
-        "DAMAGE_ProcessCombatQueueEntry",
-        "DAMAGE_RemoveDamageListEntry",
+        "DamageProcessCombatQueueEntry",
+        "DamageRemoveDamageListEntry",
         "GetMissileForAnimEvent",
         "CreatingAMissile"
       ],
@@ -955,7 +955,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_093_FireLeadingMissile",
+      "name": "SrvDoFuncFireLeadingMissile",
       "address": "005cc050",
       "lines": [
         {
@@ -965,7 +965,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_093_FireLeadingMissile",
+        "SrvDoFuncFireLeadingMissile",
         "GetTargetEx",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -1001,7 +1001,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_SrvStFn51_Submerge",
+      "name": "SrvStFuncSubmerge",
       "address": "005cc1d0",
       "lines": [
         {
@@ -1011,7 +1011,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_SrvStFn51_Submerge"
+        "SrvStFuncSubmerge"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1040,7 +1040,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_094_ResetAnimFrame",
+      "name": "SrvDoFuncResetAnimFrame",
       "address": "005cc1f0",
       "lines": [
         {
@@ -1050,7 +1050,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_094_ResetAnimFrame",
+        "SrvDoFuncResetAnimFrame",
         "GetShiftedFrameMetrics"
       ],
       "usedTypes": [
@@ -1080,7 +1080,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_SrvStFn52_Emerge",
+      "name": "SrvStFuncEmerge",
       "address": "005cc220",
       "lines": [
         {
@@ -1090,7 +1090,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_SrvStFn52_Emerge"
+        "SrvStFuncEmerge"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1119,7 +1119,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_SrvStFn53_MonInferno",
+      "name": "SrvStFuncMonInferno",
       "address": "005cc240",
       "lines": [
         {
@@ -1129,7 +1129,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_SrvStFn53_MonInferno",
+        "SrvStFuncMonInferno",
         "GetCurrentSkill",
         "D2GetSkillCalc",
         "SetParam1",
@@ -1165,7 +1165,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_UpdateInfernoAnimationParameters",
+      "name": "sUpdateInfernoAnimationParameters",
       "address": "005cc2e0",
       "lines": [
         {
@@ -1175,7 +1175,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_UpdateInfernoAnimationParameters",
+        "sUpdateInfernoAnimationParameters",
         "D2GetSkillCalc",
         "OverwriteDistanceAndMaxDistance",
         "SetAnimationSpeed",
@@ -1209,7 +1209,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_TriggerModeChange",
+      "name": "sTriggerModeChange",
       "address": "005cc3b0",
       "lines": [
         {
@@ -1219,8 +1219,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_TriggerModeChange",
-        "EVENT_RemoveUnitTimersByType",
+        "sTriggerModeChange",
+        "RemoveUnitTimersByType",
         "SetEvent"
       ],
       "usedTypes": [
@@ -1241,7 +1241,7 @@
       ]
     },
     {
-      "name": "SKILLS_SetInfernoFrame",
+      "name": "SetInfernoFrame",
       "address": "005cc440",
       "lines": [
         {
@@ -1251,7 +1251,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLS_SetInfernoFrame",
+        "SetInfernoFrame",
         "SetSequenceFrame"
       ],
       "usedTypes": [
@@ -1272,7 +1272,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_095_MonInferno",
+      "name": "SrvDoFuncMonInferno",
       "address": "005cc4e0",
       "lines": [
         {
@@ -1282,22 +1282,22 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_095_MonInferno",
+        "SrvDoFuncMonInferno",
         "GetCurrentSkill",
         "GetMissleById",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "SKILLS_GetTargetOrCursorPos",
+        "GetTargetOrCursorPos",
         "CreatingMissile",
-        "SKILLMONST_UpdateInfernoAnimationParameters",
-        "SKILLS_SetInfernoFrame",
+        "sUpdateInfernoAnimationParameters",
+        "SetInfernoFrame",
         "GetParam1",
         "StatsGetState",
         "D2GetSkillCalc",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent",
-        "SKILLMONST_TriggerModeChange"
+        "sTriggerModeChange"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -1329,7 +1329,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_152_DiabLight",
+      "name": "SrvDoFuncDiabLight",
       "address": "005cc690",
       "lines": [
         {
@@ -1339,22 +1339,22 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_152_DiabLight",
+        "SrvDoFuncDiabLight",
         "GetCurrentSkill",
         "GetMissleById",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "SKILLS_GetTargetOrCursorPos",
+        "GetTargetOrCursorPos",
         "CreatingMissile",
-        "SKILLMONST_UpdateInfernoAnimationParameters",
-        "SKILLS_SetInfernoFrame",
+        "sUpdateInfernoAnimationParameters",
+        "SetInfernoFrame",
         "GetParam1",
         "StatsGetState",
         "D2GetSkillCalc",
-        "EVENT_RemoveUnitTimersByType",
+        "RemoveUnitTimersByType",
         "SetEvent",
-        "SKILLMONST_TriggerModeChange"
+        "sTriggerModeChange"
       ],
       "usedTypes": [
         "D2MissilesTxt",
@@ -1386,7 +1386,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_096_HealTarget",
+      "name": "SrvDoFuncHealTarget",
       "address": "005cc840",
       "lines": [
         {
@@ -1396,7 +1396,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_096_HealTarget",
+        "SrvDoFuncHealTarget",
         "GetTargetEx",
         "D2GetSkillCalc",
         "RandomRandomNumberSelector",
@@ -1434,7 +1434,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_ResurrectUnit",
+      "name": "ResurrectUnit",
       "address": "005cc960",
       "lines": [
         {
@@ -1444,7 +1444,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_ResurrectUnit",
+        "ResurrectUnit",
         "UnitGetRoom",
         "StatsGetCurrentStat",
         "SetUnitStat",
@@ -1479,7 +1479,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_097_ResurrectDeadMonster",
+      "name": "SrvDoFuncResurrectDeadMonster",
       "address": "005ccb10",
       "lines": [
         {
@@ -1489,7 +1489,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_097_ResurrectDeadMonster",
+        "SrvDoFuncResurrectDeadMonster",
         "GetTargetEx",
         "CheckIfMonsterIsDead",
         "StatesHasHideFlagState",
@@ -1499,7 +1499,7 @@
         "GetUnitCollisionPattern",
         "CheckCollisionBlockPlayerType",
         "SetTarget",
-        "SKILLMONST_ResurrectUnit",
+        "ResurrectUnit",
         "GetResurrectMode",
         "MonmodeInitModeChange",
         "ExecuteLifecycleTransition",
@@ -1539,7 +1539,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_098_TeleportToStoredPosition",
+      "name": "SrvDoFuncTeleportToStoredPosition",
       "address": "005ccc80",
       "lines": [
         {
@@ -1549,13 +1549,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_098_TeleportToStoredPosition",
+        "SrvDoFuncTeleportToStoredPosition",
         "GetXSP1",
         "GetYSP1",
         "UnitGetRoom",
         "DungeonFindRoomGame",
         "GetOwnerUnit",
-        "SUNIT_RelocateUnit",
+        "RelocateUnit",
         "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
@@ -1587,7 +1587,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_099_FireMissileRing8Dir",
+      "name": "SrvDoFuncFireMissileRing8Dir",
       "address": "005ccd10",
       "lines": [
         {
@@ -1597,7 +1597,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_099_FireMissileRing8Dir",
+        "SrvDoFuncFireMissileRing8Dir",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -1635,7 +1635,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_100_FreezingMeleeAttack",
+      "name": "SrvDoFuncFreezingMeleeAttack",
       "address": "005cce80",
       "lines": [
         {
@@ -1645,14 +1645,14 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_100_FreezingMeleeAttack",
+        "SrvDoFuncFreezingMeleeAttack",
         "GetTargetEx",
         "memset",
         "GetElementalLength",
         "SetDamageOnEvent",
-        "DAMAGE_ApplyDamageToUnit",
+        "DamageApplyDamageToUnit",
         "StatsGetCurrentStat",
-        "SERVER_GetHitCalculation",
+        "GetHitCalculation",
         "SetOverlay"
       ],
       "usedTypes": [
@@ -1684,7 +1684,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_101_FireDirectionalMissile",
+      "name": "SrvDoFuncFireDirectionalMissile",
       "address": "005ccfa0",
       "lines": [
         {
@@ -1694,7 +1694,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_101_FireDirectionalMissile",
+        "SrvDoFuncFireDirectionalMissile",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -1736,7 +1736,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_RandomizeMissilePath",
+      "name": "RandomizeMissilePath",
       "address": "005cd110",
       "lines": [
         {
@@ -1746,7 +1746,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_RandomizeMissilePath",
+        "RandomizeMissilePath",
         "GetTotalFrames",
         "SetTotalFrames",
         "SetCurrentFrame",
@@ -1777,7 +1777,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_102_FireRandomMultiMissile",
+      "name": "SrvDoFuncFireRandomMultiMissile",
       "address": "005cd1c0",
       "lines": [
         {
@@ -1787,12 +1787,12 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_102_FireRandomMultiMissile",
+        "SrvDoFuncFireRandomMultiMissile",
         "D2GetSkillCalc",
         "memset",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
-        "SKILLS_GetTargetOrCursorPos",
+        "GetTargetOrCursorPos",
         "CreatingMissile"
       ],
       "usedTypes": [
@@ -1824,7 +1824,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_SrvStFn54_DiabRun",
+      "name": "SrvStFuncDiabRun",
       "address": "005cd2c0",
       "lines": [
         {
@@ -1834,7 +1834,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_SrvStFn54_DiabRun",
+        "SrvStFuncDiabRun",
         "GetCurrentSkill",
         "GetTargetEx",
         "SetFlags",
@@ -1874,7 +1874,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_103_ChargeAndMeleeStrike",
+      "name": "SrvDoFuncChargeAndMeleeStrike",
       "address": "005cd380",
       "lines": [
         {
@@ -1884,7 +1884,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_103_ChargeAndMeleeStrike",
+        "SrvDoFuncChargeAndMeleeStrike",
         "GetCurrentSkill",
         "GetFlags",
         "SetFlags",
@@ -1895,12 +1895,12 @@
         "FindUnitFromTable",
         "IsInMeleeRange",
         "memset",
-        "SKILLS_CalcToHitAndApply",
-        "SKILLS_AddRandomSkillDamage",
+        "CalcToHitAndApply",
+        "AddRandomSkillDamage",
         "SetDamageOnEvent",
-        "DAMAGE_ApplyDamageToUnit",
+        "DamageApplyDamageToUnit",
         "StatsGetCurrentStat",
-        "SERVER_GetHitCalculation",
+        "GetHitCalculation",
         "D2GetSkillCalc",
         "D2ApplyPercent",
         "SetVelocities",
@@ -1940,7 +1940,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_104_SpawnPredefinedAtTarget",
+      "name": "SrvDoFuncSpawnPredefinedAtTarget",
       "address": "005cd5d0",
       "lines": [
         {
@@ -1950,8 +1950,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_104_SpawnPredefinedAtTarget",
-        "SKILLS_GetSummonMonsterClassId",
+        "SrvDoFuncSpawnPredefinedAtTarget",
+        "GetSummonMonsterClassId",
         "GetTargetEx",
         "GetYSP1",
         "GetXSP1",
@@ -1990,7 +1990,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_105_FireParallelMissileVolley",
+      "name": "SrvDoFuncFireParallelMissileVolley",
       "address": "005cd6a0",
       "lines": [
         {
@@ -2000,8 +2000,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_105_FireParallelMissileVolley",
-        "SKILLS_GetTargetOrCursorPos",
+        "SrvDoFuncFireParallelMissileVolley",
+        "GetTargetOrCursorPos",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "D2GetSkillCalc",
@@ -2039,7 +2039,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_106_FireMissileRingOnTarget",
+      "name": "SrvDoFuncFireMissileRingOnTarget",
       "address": "005cd870",
       "lines": [
         {
@@ -2049,7 +2049,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_106_FireMissileRingOnTarget",
+        "SrvDoFuncFireMissileRingOnTarget",
         "GetTargetEx",
         "CalcVelocity",
         "SKILLS_CreateMissileRing"
@@ -2082,7 +2082,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_SrvStFn55_Mosquito",
+      "name": "SrvStFuncMosquito",
       "address": "005cd910",
       "lines": [
         {
@@ -2092,7 +2092,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_SrvStFn55_Mosquito",
+        "SrvStFuncMosquito",
         "GetCurrentSkill",
         "GetTargetEx",
         "InitDefault",
@@ -2134,7 +2134,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_107_LeechMeleeMultiHit",
+      "name": "SrvDoFuncLeechMeleeMultiHit",
       "address": "005cda00",
       "lines": [
         {
@@ -2144,7 +2144,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_107_LeechMeleeMultiHit",
+        "SrvDoFuncLeechMeleeMultiHit",
         "GetCurrentSkill",
         "GetParam2",
         "GetParam3",
@@ -2154,7 +2154,7 @@
         "memset",
         "CalcMinDamage",
         "CalcMaxDamage",
-        "SKILLS_AddRandomSkillDamage",
+        "AddRandomSkillDamage",
         "SetDamageOnEvent",
         "RandomRandomNumberSelector",
         "GetElementalLength",
@@ -2163,8 +2163,8 @@
         "StatsGetCurrentStat",
         "GetMaxLifeFromUnit",
         "SetUnitStat",
-        "DAMAGE_ApplyDamageToUnit",
-        "SERVER_GetHitCalculation",
+        "DamageApplyDamageToUnit",
+        "GetHitCalculation",
         "SetParam1",
         "SetSequenceFrame"
       ],
@@ -2200,7 +2200,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_108_DevourMinionForHP",
+      "name": "SrvDoFuncDevourMinionForHP",
       "address": "005cdc10",
       "lines": [
         {
@@ -2210,7 +2210,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_108_DevourMinionForHP",
+        "SrvDoFuncDevourMinionForHP",
         "GetTargetEx",
         "GetMercType",
         "GetMaxLifeFromUnit",
@@ -2253,7 +2253,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_GetMonFrenzySequenceFrame",
+      "name": "GetMonFrenzySequenceFrame",
       "address": "005cdd30",
       "lines": [
         {
@@ -2263,8 +2263,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_109_MonsterFrenzyAttack",
-        "SKILLMONST_GetMonFrenzySequenceFrame",
+        "SrvDoFuncMonsterFrenzyAttack",
+        "GetMonFrenzySequenceFrame",
         "GetSequenceTxt",
         "GetCounter1",
         "AnimGetEventFrame"
@@ -2285,7 +2285,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_SingleTargetSkillAttack",
+      "name": "SingleTargetSkillAttack",
       "address": "005cddd0",
       "lines": [
         {
@@ -2295,15 +2295,15 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_SingleTargetSkillAttack",
+        "SingleTargetSkillAttack",
         "SetTargetUnitForDynamicUnit",
         "memset",
         "CalcToHit",
-        "DAMAGE_CalculateHitCheck",
+        "DamageCalcHitCheck",
         "D2GetSkillCalc",
         "SetDamageOnEvent",
-        "DAMAGE_CalculateAndApplyDamage",
-        "DAMAGE_ProcessCombatQueueEntry",
+        "DamageCalcAndApplyDamage",
+        "DamageProcessCombatQueueEntry",
         "GetCurrentSkill",
         "SetParam1"
       ],
@@ -2342,7 +2342,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_SrvStFn64_MonFrenzy",
+      "name": "SrvStFuncMonFrenzy",
       "address": "005cdf00",
       "lines": [
         {
@@ -2352,7 +2352,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_SrvStFn64_MonFrenzy",
+        "SrvStFuncMonFrenzy",
         "GetTargetEx"
       ],
       "usedTypes": [
@@ -2382,7 +2382,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_109_MonsterFrenzyAttack",
+      "name": "SrvDoFuncMonsterFrenzyAttack",
       "address": "005cdf10",
       "lines": [
         {
@@ -2392,15 +2392,15 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_109_MonsterFrenzyAttack",
+        "SrvDoFuncMonsterFrenzyAttack",
         "GetCurrentSkill",
         "GetTargetEx",
-        "DAMAGE_RemoveDamageListEntry",
-        "SKILLMONST_GetMonFrenzySequenceFrame",
-        "SKILLS_SrvStartSkill",
-        "SKILLMONST_SingleTargetSkillAttack",
+        "DamageRemoveDamageListEntry",
+        "GetMonFrenzySequenceFrame",
+        "SrvStartSkill",
+        "SingleTargetSkillAttack",
         "GetParam1",
-        "SKILLBAR_ApplyFrenzyStack"
+        "ApplyFrenzyStack"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2431,7 +2431,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_148_FireMissileBodyPart10",
+      "name": "SrvDoFuncFireMissileBodyPart10",
       "address": "005cdfb0",
       "lines": [
         {
@@ -2441,10 +2441,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_148_FireMissileBodyPart10",
+        "SrvDoFuncFireMissileBodyPart10",
         "GetTargetEx",
         "GetMissleById",
-        "SKILLS_CreateMissileFromUnit",
+        "CreateMissileFromUnit",
         "CreatingAMissile"
       ],
       "usedTypes": [
@@ -2478,7 +2478,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_149_FireMissileBodyPart11",
+      "name": "SrvDoFuncFireMissileBodyPart11",
       "address": "005ce0b0",
       "lines": [
         {
@@ -2488,10 +2488,10 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_149_FireMissileBodyPart11",
+        "SrvDoFuncFireMissileBodyPart11",
         "GetTargetEx",
         "GetMissleById",
-        "SKILLS_CreateMissileFromUnit",
+        "CreateMissileFromUnit",
         "CreatingAMissile"
       ],
       "usedTypes": [
@@ -2525,7 +2525,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_110_FireArrowModMissile",
+      "name": "SrvDoFuncFireArrowModMissile",
       "address": "005ce1b0",
       "lines": [
         {
@@ -2535,8 +2535,8 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLS_CreateMissileFromUnit",
-        "Skills_SrvDoFunc_110_FireArrowModMissile",
+        "CreateMissileFromUnit",
+        "SrvDoFuncFireArrowModMissile",
         "GetTargetEx",
         "GetArrowModifierSkill",
         "GetMissleById",
@@ -2572,7 +2572,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_112_RandomCurse",
+      "name": "SrvDoFuncRandomCurse",
       "address": "005ce2b0",
       "lines": [
         {
@@ -2582,11 +2582,11 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_112_RandomCurse",
+        "SrvDoFuncRandomCurse",
         "D2GetSkillCalc",
         "memset",
         "GetParam45WithDiminishing",
-        "SKILLS_ApplyEffectToUnitsInRange"
+        "ApplyEffectToUnitsInRange"
       ],
       "usedTypes": [
         "D2SeedStrc",
@@ -2619,7 +2619,7 @@
       ]
     },
     {
-      "name": "SKILLMONST_SpiderLayTrail",
+      "name": "SpiderLayTrail",
       "address": "005ce4f0",
       "lines": [
         {
@@ -2629,7 +2629,7 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "SKILLMONST_SpiderLayTrail",
+        "SpiderLayTrail",
         "Get8FlagsFromDynamicPath",
         "UpdateDirection",
         "GetGfxOffsetTable2",
@@ -2668,7 +2668,7 @@
       ]
     },
     {
-      "name": "Skills_SrvDoFunc_111_ApplyFetishAura",
+      "name": "SrvDoFuncApplyFetishAura",
       "address": "005ce670",
       "lines": [
         {
@@ -2678,13 +2678,13 @@
       ],
       "namespace": "D2Game::SKILLS::SkillMonst",
       "calledFunctions": [
-        "Skills_SrvDoFunc_111_ApplyFetishAura",
-        "SKILLS_GetTargetOrCursorPos",
-        "SKILLS_FindUnitsInRange",
-        "UNITS_CheckIfCanAttackTarget",
-        "SKILLNEC_ValidateAttackableTarget",
-        "SKILLS_SetStateWithCurse",
-        "SKILLS_FreeUnitFindData"
+        "SrvDoFuncApplyFetishAura",
+        "GetTargetOrCursorPos",
+        "FindUnitsInRange",
+        "CheckIfCanAttackTarget",
+        "CheckAttackableTarget",
+        "SetStateWithCurse",
+        "FreeUnitFindData"
       ],
       "usedTypes": [
         "D2SkillsTxt",

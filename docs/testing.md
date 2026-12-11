@@ -44,12 +44,12 @@ seeds, and writes each one as one line: the case, a digest (code, quality, item 
 index, affixes, flags, sockets, seeds, the stat list) and the save file's bitstream
 (`SerializeItem`) in hex. Nothing in a line depends on a pointer, the clock or memory layout.
 
-- Templates (`ITEM_CreateFromTemplate`): 53 base items across the kinds (weapons, armor, jewelry,
+- Templates (`CreateFromTemplate`): 53 base items across the kinds (weapons, armor, jewelry,
   charms, jewels, runes, gems, gold, ammunition, potions, scrolls, books, keys), times the
   qualities a server asks for each, times item levels 1, 25, 52, 85 and 99, times two seeds.
-- Generation contexts (`ITEM_CreateItemInstance`): ten gear bases at each difficulty, forced
+- Generation contexts (`CreateItemInstance`): ten gear bases at each difficulty, forced
   ethereal and socketed or not, at four qualities.
-- Treasure classes (`SERVER_ITEM_RollItemAndGetTreasureClass`): every 13th treasure class from a
+- Treasure classes (`RollItemAndGetTreasureClass`): every 13th treasure class from a
   monster, at magic find 0, 300 and 1000, on Normal and Hell, up to 16 drops each.
 - Indestructible (`ind` keys): the bases of the 16 uniques and 5 set items whose rows carry
   `indestruct` (Properties.txt func 20, stat 152), from a template at item levels 75 and 99 and
@@ -139,8 +139,8 @@ that code is the original's machine code byte for byte (`asm_matching/msvc8/evid
   the tables out). This over-approximates.
 
   ```sh
-  D2_GAME_EXE=<1.14d Game.exe> asm_matching/msvc8/oracle closure ITEM_CreateFromTemplate ITEM_CreateItemInstance \
-      SERVER_ITEM_RollItemAndGetTreasureClass SerializeItem ITEM_CreateFromSaveData ExtractItemDetails
+  D2_GAME_EXE=<1.14d Game.exe> asm_matching/msvc8/oracle closure CreateFromTemplate CreateItemInstance \
+      RollItemAndGetTreasureClass SerializeItem ITEMSCreateEx ExtractItemDetails
   ```
 
 Measured on the i686 build:
@@ -157,9 +157,9 @@ could still roll differently from 1.14d, it is in one of these:
 
 |Address|Function|Status|Bytes|
 |-|-|-|-|
-|`005566b0`|D2Game::ITEMS::Items::Drop::ITEM_RollUniqueItem|OUR-3|942|
-|`0055a6d0`|D2Game::ITEMS::Items::Drop::SERVER_ITEM_RollItemToDrop|OUR+11|2253|
-|`005c1560`|D2Game::SKILLS::Items::ITEMMOD_RollMagicAffix|OUR+2|883|
+|`005566b0`|D2Game::ITEMS::Items::Drop::RollUniqueItem|OUR-3|942|
+|`0055a6d0`|D2Game::ITEMS::Items::Drop::RollItemToDrop|OUR+11|2253|
+|`005c1560`|D2Game::SKILLS::Items::RollMagicAffix|OUR+2|883|
 |`0062fff0`|D2Common::ITEMS::Items::SerializeComplexItem|OUR-73|4800|
 |`0065c730`|D2Common::ITEMS::ItemMods::sGetPropertyFromAffix|OUR+8|112|
 |`0065ea50`|D2Common::ITEMS::ItemMods::AddStatToItem|OUR-1|223|
@@ -167,12 +167,12 @@ could still roll differently from 1.14d, it is in one of these:
 |`0065fec0`|D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats|OUR-1|476|
 |`00626200`|D2Common::Stats::StatsEx::CalcCombinedStatValue|OUR+8|1212|
 |`00627340`|D2Common::Stats::StatsEx::RemoveAllStats|INSN_MATCH|195|
-|`00553060`|D2Game::UNIT::SUnit::UNITS_InsertUnitIntoHashTable|OUR-2|137|
-|`005416b0`|D2Game::GAME::Event::SetEventInternal|INSN_COUNT_MATCH|276|
+|`00553060`|D2Game::UNIT::SUnit::InsertUnitIntoHashTable|OUR-2|137|
+|`005416b0`|D2Game::GAME::Event::sSetEventInternal|INSN_COUNT_MATCH|276|
 |`005b2a00`|D2Game::Monster::Create::CreateMonster|OUR+9|1300|
 |`005739d0`|D2Game::Monster::RollComponentAppearance|OUR-4|260|
 |`005475e0`|D2Game::Monster::MonsterRegion::sMonRegionPopulateMonsterTypes|OUR+8|991|
-|`00536070`|D2Game::UNIT::sunitproxy::SUNITPROXY_AllocNpcControl|OUR+1|1176|
+|`00536070`|D2Game::UNIT::sunitproxy::AllocNpcControl|OUR+1|1176|
 |`00623f50`|D2Common::Units::UpdateAnimSpeed|OUR-4|1086|
 |`0061bb80`|D2Common::Environment::sDrlgEnvUpdateLightIntensity|OUR+1|344|
 |`00642da0`|D2Common::Drlg::AllocDrlgActMisc|OUR+3|460|
@@ -209,7 +209,7 @@ sweep catches them again if they come back.
   on arm64 keeps bit 0 only, while gcc on i686 happens to read the whole byte. On arm64, items
   with an even socket maximum got no sockets, and every later roll on the seed moved. The
   fields are `uint8_t` now.
-- **A stride written as a number.** `SERVER_ITEM_RollItemToDrop` indexed its treasure-class
+- **A stride written as a number.** `RollItemToDrop` indexed its treasure-class
   stack as `depth * 0x14`, the entry's size on 32-bit. On 64-bit the entry is 0x18 bytes, so a
   nested class read its parent's quality ratios and drop flags from the wrong entry. It is
   `sizeof` now, with a `static_assert` that the 32-bit size stays 0x14.
@@ -290,7 +290,7 @@ not MATCH:
 |`00681000`|D2Common::Drlg::CalcExitTargetPositions|OUR-1|576|
 |`00681630`|D2Common::Drlg::PathSearchStep|OUR+1|406|
 |`0061bb80`|D2Common::Environment::sDrlgEnvUpdateLightIntensity|OUR+1|344|
-|`00536070`|D2Game::UNIT::sunitproxy::SUNITPROXY_AllocNpcControl|OUR+1|1176|
+|`00536070`|D2Game::UNIT::sunitproxy::AllocNpcControl|OUR+1|1176|
 |`005475e0`|D2Game::Monster::MonsterRegion::sMonRegionPopulateMonsterTypes|OUR+8|991|
 |`004107d0`|Fog::Src::LogManager::Atomic64Load|OUR+5|20|
 |`00413800`|Storm::Source::SSTR::SStrPack|OUR-4|502|

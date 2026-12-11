@@ -493,7 +493,7 @@ void __fastcall ThinkFallen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
       return;
     }
 
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+    GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     D2RoomStrc* pCurRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pCurRoom) {
       return;
@@ -514,7 +514,7 @@ void __fastcall ThinkFallen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
           AiTacticsSetPathOverrides(pUnit, 0, 0x32, '\0');
           if (WalkTowardsUnitOffset(pGame, pUnit, pAiParam->pTarget, '\f', 1)) {
             if ((int)(D2_SeedRoll(&pUnit->sSeed) % 0x14) < 1) {
-              UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, 0x11, nullptr);
+              UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x11, nullptr);
             }
             return;
           }
@@ -1849,7 +1849,7 @@ void __fastcall ClearCollisionAndResetPath(::SGAMEDATA * pGame, D2UnitStrc * pUn
     RestartAiThink(pGame, pUnit, 0xc);
 }
 
-// Reduces a large monster's collision footprint to 1 tile after it finishes an entry/emergence sequence. Sets ISVALIDTARGET|CANBEATTACKED|TARGETABLE flags, then if the current width is already 1 returns early. Otherwise relocates the unit in-place via SUNIT_RelocateUnit with width=0, adds a SMALL_UNIT_PRESENCE collision cell at the new position, sets path unit-width to 1, and restarts AI think in 12 ticks.
+// Reduces a large monster's collision footprint to 1 tile after it finishes an entry/emergence sequence. Sets ISVALIDTARGET|CANBEATTACKED|TARGETABLE flags, then if the current width is already 1 returns early. Otherwise relocates the unit in-place via RelocateUnit with width=0, adds a SMALL_UNIT_PRESENCE collision cell at the new position, sets path unit-width to 1, and restarts AI think in 12 ticks.
 // 1.14d mac: 00291111
 BOOL __fastcall MonsterShrinkCollisionSize(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     uint32_t nPosY;
@@ -1879,7 +1879,7 @@ BOOL __fastcall MonsterShrinkCollisionSize(::SGAMEDATA * pGame, D2UnitStrc * pUn
         nPosX = 0;
       }
 
-      BOOL bRelocated = UNIT::SUnit::SUNIT_RelocateUnit(pGame, pUnit, D2Common::Units::UnitGetRoom(pUnit), nPosX, nPosY, 0, 0);
+      BOOL bRelocated = UNIT::SUnit::RelocateUnit(pGame, pUnit, D2Common::Units::UnitGetRoom(pUnit), nPosX, nPosY, 0, 0);
       if (!bRelocated) {
         return 0;
       }
@@ -2576,7 +2576,7 @@ void __fastcall ThinkThornHulk(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
       int32_t bAnimEndTimer;
       if (pMonsterAiGeneral->nArgs[0] > 0) {
         UnitCastSkill(pGame, pUnit, 5, (int)pMonStats->aSkill[0], pAttacker, 0, 0);
-        bAnimEndTimer = GAME::Event::EVENT_GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM);
+        bAnimEndTimer = GAME::Event::GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM);
         if (bAnimEndTimer > pGame->dwGameFrame) {
           RestartAiThink(pGame, pUnit, (int)pMonStats->aip[4][pGame->nDifficulty] - pGame->dwGameFrame + bAnimEndTimer);
         }
@@ -2593,7 +2593,7 @@ void __fastcall ThinkThornHulk(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
             nRoll = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100);
             if ((int)nRoll < (int)pMonStats->aip[3][pGame->nDifficulty]) {
               UnitCastSkill(pGame, pUnit, 5, (int)pMonStats->aSkill[0], pAttacker, 0, 0);
-              bAnimEndTimer = GAME::Event::EVENT_GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM);
+              bAnimEndTimer = GAME::Event::GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM);
               if (bAnimEndTimer > pGame->dwGameFrame) {
                 RestartAiThink(pGame, pUnit, (int)pMonStats->aip[4][pGame->nDifficulty] - pGame->dwGameFrame + bAnimEndTimer);
               }
@@ -3452,7 +3452,7 @@ void __fastcall ThinkMaggotEgg(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
       goto kill_self_if_cast_done;
     }
 
-    UNIT::SUnitDmg::SERVER_KillMonster(pGame, pUnit, UNIT::SUnit::GetTargetEx(pGame, pUnit), 1);
+    UNIT::SUnitDmg::KillMonster(pGame, pUnit, UNIT::SUnit::GetTargetEx(pGame, pUnit), 1);
     wait_next_think:
     PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[0][pGame->nDifficulty]);
 }
@@ -3516,7 +3516,7 @@ void __fastcall ThinkDuriel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
       pRightSkill = D2Common::Units::GetRightSkill(pUnit);
       /* Set holy freeze */ if (!pRightSkill) {
         SKILLS::SkillsServer::SetSkill(pUnit, (int)pDurielStats->aSkill[3], (int)pDurielStats->aip[0][pGame->nDifficulty], 1);
-        SKILLS::SkillsServer::Server_SelectSkill(pUnit, 0, (int)pDurielStats->aSkill[3], -1);
+        SKILLS::SkillsServer::SelectSkill(pUnit, 0, (int)pDurielStats->aSkill[3], -1);
       }
     }
     if (bEngagedInCombat) {
@@ -3604,7 +3604,7 @@ void __fastcall ThinkElementalBeast(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     D2AiGeneralStrc* pMonsterAiGeneral = pAiParam->pMonsterAiGeneral;
     if (pMonsterAiGeneral->nArgs[0] == 2) {
-      UNIT::SUnitDmg::SERVER_KillMonster(pGame, pUnit, pAttacker, 1);
+      UNIT::SUnitDmg::KillMonster(pGame, pUnit, pAttacker, 1);
       return;
     }
     if (!pMonsterAiGeneral->nArgs[0] && (nDistance < (int)pMonStats->aip[1][pGame->nDifficulty] || (bWasAttacking = IsMonsterAttacking(pUnit) , bWasAttacking != 0))) {
@@ -4001,7 +4001,7 @@ D2UnitStrc * __fastcall CollectMephistoTargetInfo(::SGAMEDATA * pGame, D2UnitStr
       BOOL bIsDead;
       bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pTarget);
       if (!bIsDead && pTarget && FlagBit_D2UnitStrc_eUnitFlags_2(pTarget)) {
-        bCanAttack = UNIT::SUnit::UNITS_CheckIfCanAttackTarget(pGame, pUnit, pTarget);
+        bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pTarget);
         if (bCanAttack) {
           nDistance = GetDistanceBetween(pUnit, pTarget);
           if (nDistance <= 0x400) {
@@ -4185,7 +4185,7 @@ pick_idle_state:
         nState = 0;
         AiTacticsSetPathOverrides(pUnit, 0, 50, 0);
         if (!WalkRandomOffsetAroundUnit(pGame, pUnit, pTarget, 6)) {
-          GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
+          GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
           if (!CommandWalkToDistance(pGame, pUnit, pTarget, 12, 6)) {
             WalkRandomOffset(pGame, pUnit, 12);
           }
@@ -4670,13 +4670,13 @@ void __fastcall ThinkTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (!pOwner) {
-      UNIT::SUnitDmg::SERVER_KillMonster(pGame, pUnit, nullptr, 1);
+      UNIT::SUnitDmg::KillMonster(pGame, pUnit, nullptr, 1);
       return;
     }
 
     eD2PlayerAnimMode eOwnerAnimMode = pOwner->eAnimMode.ePlayerMode;
     if (eOwnerAnimMode == Kick && (int32_t)(D2_SeedRoll(pSeed) % 100) < 0x28) {
-      UNIT::SUnitDmg::SERVER_KillMonster(pGame, pUnit, UNIT::SUnit::GetTargetEx(pGame, pOwner), 1);
+      UNIT::SUnitDmg::KillMonster(pGame, pUnit, UNIT::SUnit::GetTargetEx(pGame, pOwner), 1);
       return;
     }
 
@@ -5883,7 +5883,7 @@ int32_t __fastcall GetMonsterRegionBehaviorType(::SGAMEDATA * pGame, D2UnitStrc 
       if ((int)eLevel < 0x28) {
         pDVar1->nBehaviorType = 0;
       } else {
-        int32_t nBehaviorType = Seed::SEED_RollRange(&pUnit->sSeed, 0, 3);
+        int32_t nBehaviorType = Seed::RollRange(&pUnit->sSeed, 0, 3);
         pDVar1->nBehaviorType = nBehaviorType;
       }
     }

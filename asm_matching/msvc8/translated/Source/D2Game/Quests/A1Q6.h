@@ -54,7 +54,7 @@ void __fastcall RegisterActIPlayerForCompletion(::SGAMEDATA * pGame, struct D2Un
 BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // A1Q6 per-player callback: if this player's record has JustCompleted set and they are in a party, runs RegisterActIPlayerForCompletion over every party member to propagate quest credit/reward across the party. Read-only on quest state (gate); writes happen in the per-member callback.
 BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-// A1Q6 per-player callback: if player is in Catacombs Level 4, spawns a return Town Portal (SERVER_SpawnPortal -> Rogue Encampment) at their coords. Fired from the death timer at tick 10. No quest-state access.
+// A1Q6 per-player callback: if player is in Catacombs Level 4, spawns a return Town Portal (SpawnPortal -> Rogue Encampment) at their coords. Fired from the death timer at tick 10. No quest-state access.
 BOOL __fastcall SpawnReturnPortal(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // A1Q6 post-Andariel-death quest timer. Increments nDeathEventCounter each tick: at 10, spawns return portals for all players in L4 (SpawnReturnPortal); at 12, if stateFlag not already 3/0xd, broadcasts state 3 (final) via SetStateAndBroadcast(NotifyQuestStateToPlayer) and ends the timer. Drives the celebratory portal + completion broadcast.
 uint8_t __fastcall TimerSpawnPortalAndNotify(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQuestData);

@@ -15,11 +15,11 @@
       "namespace": "D2Client::GAME::Server",
       "calledFunctions": [
         "QSERVER_CooperativeThreadMain",
-        "QSERVER_ShutdownAllGames",
-        "QSERVER_DispatchAndCleanup",
+        "QServerShutdownAllGames",
+        "QServerDispatchAndCleanup",
         "CLIENT_GetBNetClientCallbacks",
         "GetUnitCountByServerId",
-        "NET_D2GS_SERVER_HandleAnyIncomingPacket",
+        "HandleAnyIncomingPacket",
         "SrvProcessAllGames"
       ],
       "usedTypes": [

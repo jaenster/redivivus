@@ -15,7 +15,7 @@
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
         "SendPlayerEvent",
-        "NET_D2GS_SERVER_Send_0x5A_SYSTEMMSG",
+        "SendSystemMsg",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "name": "SendPlayerInfo",
+      "name": "sSendPlayerInfo",
       "address": "005a5750",
       "lines": [
         {
@@ -51,11 +51,11 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
-        "SendPlayerInfo",
-        "PLAYERLIST_AddPlayerEntry",
-        "PLAYERLIST_GetFlagsMasked",
+        "sSendPlayerInfo",
+        "AddPlayerEntry",
+        "GetFlagsMasked",
         "SendRelationshipStatus",
-        "NET_D2GS_SERVER_Send_0x75_UPDATEROSTER"
+        "SendUpdateRoster"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -88,7 +88,7 @@
       ]
     },
     {
-      "name": "PARTYSCREEN_SetCorpseLootPermission",
+      "name": "PartyScreenSetCorpseLootPermission",
       "address": "005a57b0",
       "lines": [
         {
@@ -98,10 +98,10 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
-        "PARTYSCREEN_SetCorpseLootPermission",
-        "SUNIT_GetClient",
-        "CLIENT_TestFileFlags",
-        "SendPlayerInfo",
+        "PartyScreenSetCorpseLootPermission",
+        "UnitGetClient",
+        "TestFileFlags",
+        "sSendPlayerInfo",
         "SendPlayerEvent"
       ],
       "usedTypes": [
@@ -136,7 +136,7 @@
       ]
     },
     {
-      "name": "PARTYSCREEN_UpdateMuteRelation",
+      "name": "PartyScreenUpdateMuteRelation",
       "address": "005a5840",
       "lines": [
         {
@@ -146,11 +146,11 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
-        "PARTYSCREEN_UpdateMuteRelation",
-        "PLAYERLIST_AddPlayerEntry",
-        "PLAYERLIST_GetFlagsMasked",
+        "PartyScreenUpdateMuteRelation",
+        "AddPlayerEntry",
+        "GetFlagsMasked",
         "SendRelationshipStatus",
-        "NET_D2GS_SERVER_Send_0x75_UPDATEROSTER"
+        "SendUpdateRoster"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -182,7 +182,7 @@
       ]
     },
     {
-      "name": "PARTYSCREEN_UpdateSquelchRelation",
+      "name": "PartyScreenUpdateSquelchRelation",
       "address": "005a58a0",
       "lines": [
         {
@@ -192,11 +192,11 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
-        "PARTYSCREEN_UpdateSquelchRelation",
-        "PLAYERLIST_AddPlayerEntry",
-        "PLAYERLIST_GetFlagsMasked",
+        "PartyScreenUpdateSquelchRelation",
+        "AddPlayerEntry",
+        "GetFlagsMasked",
         "SendRelationshipStatus",
-        "NET_D2GS_SERVER_Send_0x75_UPDATEROSTER"
+        "SendUpdateRoster"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -228,7 +228,7 @@
       ]
     },
     {
-      "name": "RefreshPlayerStatus",
+      "name": "sRefreshPlayerStatus",
       "address": "005a5900",
       "lines": [
         {
@@ -238,9 +238,9 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
-        "RefreshPlayerStatus",
+        "sRefreshPlayerStatus",
         "GetPartyId",
-        "PLAYERLIST_IsPartied",
+        "IsPartied",
         "SetPlayerRelationship"
       ],
       "usedTypes": [
@@ -272,12 +272,12 @@
       "calledFunctions": [
         "AssignPlayerToParty",
         "GetPartyId",
-        "PLAYERLIST_AddPlayerEntry",
-        "RefreshPlayerStatus",
-        "SUNIT_GetClient",
+        "AddPlayerEntry",
+        "sRefreshPlayerStatus",
+        "UnitGetClient",
         "SendPlayerEvent",
-        "Send0x8bRelationshipStatus",
-        "NET_D2GS_SERVER_Send_0x8D_AssignPlayerToParty_Sender"
+        "SendRelationshipStatus2",
+        "SendAssignPlayerToPartySender"
       ],
       "usedTypes": [
         "D2PartyJoinArgsStrc",
@@ -303,7 +303,7 @@
       ]
     },
     {
-      "name": "PARTYSCREEN_AcceptPartyInvite",
+      "name": "PartyScreenAcceptPartyInvite",
       "address": "005a5a30",
       "lines": [
         {
@@ -313,15 +313,15 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
-        "PARTYSCREEN_AcceptPartyInvite",
+        "PartyScreenAcceptPartyInvite",
         "GetPartyId",
-        "PLAYERLIST_AddPlayerEntry",
-        "PLAYERLIST_IsPartied",
-        "Send0x8bRelationshipStatus",
-        "PARTY_CreateParty",
-        "PARTY_AddUnitToParty",
-        "PARTY_RefreshPlayerListRelationships",
-        "SUNIT_GetClient",
+        "AddPlayerEntry",
+        "IsPartied",
+        "SendRelationshipStatus2",
+        "CreateParty",
+        "AddUnitToParty",
+        "PartyRefreshPlayerListRelationships",
+        "UnitGetClient",
         "SendPlayerEvent",
         "IterateAllUnits"
       ],
@@ -357,7 +357,7 @@
       ]
     },
     {
-      "name": "PARTYSCREEN_CancelPartyInvite",
+      "name": "PartyScreenCancelPartyInvite",
       "address": "005a5b30",
       "lines": [
         {
@@ -367,14 +367,14 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
-        "PARTYSCREEN_CancelPartyInvite",
-        "PLAYERLIST_AddPlayerEntry",
-        "PLAYERLIST_IsPartied",
+        "PartyScreenCancelPartyInvite",
+        "AddPlayerEntry",
+        "IsPartied",
         "GetPartyId",
         "SetPlayerRelationship",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "SendPlayerEvent",
-        "Send0x8bRelationshipStatus"
+        "SendRelationshipStatus2"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -409,7 +409,7 @@
       ]
     },
     {
-      "name": "PARTYSCREEN_SendPartyInvite",
+      "name": "PartyScreenSendPartyInvite",
       "address": "005a5be0",
       "lines": [
         {
@@ -419,13 +419,13 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
-        "PARTYSCREEN_SendPartyInvite",
-        "PLAYERLIST_AddPlayerEntry",
-        "PLAYERLIST_IsPartied",
+        "PartyScreenSendPartyInvite",
+        "AddPlayerEntry",
+        "IsPartied",
         "SetPlayerRelationship",
-        "SUNIT_GetClient",
+        "UnitGetClient",
         "SendPlayerEvent",
-        "Send0x8bRelationshipStatus"
+        "SendRelationshipStatus2"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -459,7 +459,7 @@
       ]
     },
     {
-      "name": "PARTY_SendPlayerLeftEvent",
+      "name": "PartySendPlayerLeftEvent",
       "address": "005a5c70",
       "lines": [
         {
@@ -469,8 +469,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
-        "PARTY_SendPlayerLeftEvent",
-        "SUNIT_GetClient",
+        "PartySendPlayerLeftEvent",
+        "UnitGetClient",
         "SendPlayerEvent"
       ],
       "usedTypes": [
@@ -509,7 +509,7 @@
       "calledFunctions": [
         "SendPlayerPartyInfo",
         "SetPlayerRelationship",
-        "NET_D2GS_SERVER_Send_0x75_UPDATEROSTER",
+        "SendUpdateRoster",
         "GetPartyId"
       ],
       "usedTypes": [
@@ -534,7 +534,7 @@
       ]
     },
     {
-      "name": "PARTYSCREEN_LeaveParty",
+      "name": "PartyScreenLeaveParty",
       "address": "005a5d20",
       "lines": [
         {
@@ -544,10 +544,10 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
-        "PARTYSCREEN_LeaveParty",
+        "PartyScreenLeaveParty",
         "GetPartyId",
-        "ExecuteFunctionForEveryPartyMember",
-        "PARTY_RemoveUnitFromParty"
+        "ExecuteFuncForEveryPartyMember",
+        "RemoveUnitFromParty"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -580,7 +580,7 @@
       ]
     },
     {
-      "name": "PARTYSCREEN_SetHostileForPlayer",
+      "name": "PartyScreenSetHostileForPlayer",
       "address": "005a5d50",
       "lines": [
         {
@@ -590,10 +590,10 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
-        "PARTYSCREEN_SetHostileForPlayer",
+        "PartyScreenSetHostileForPlayer",
         "GetUnitStat",
-        "PARTYSCREEN_SetHostileRelation",
-        "SUNIT_GetClient",
+        "PartyScreenSetHostileRelation",
+        "UnitGetClient",
         "SendPlayerEvent"
       ],
       "usedTypes": [
@@ -621,7 +621,7 @@
       ]
     },
     {
-      "name": "PARTYSCREEN_SetHostileWithParty",
+      "name": "sPartyScreenSetHostileWithParty",
       "address": "005a5dc0",
       "lines": [
         {
@@ -631,13 +631,13 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
-        "PARTYSCREEN_SetHostileWithParty",
+        "sPartyScreenSetHostileWithParty",
         "GetPartyId",
-        "PARTYSCREEN_SetHostileRelation",
-        "SUNIT_GetClient",
+        "PartyScreenSetHostileRelation",
+        "UnitGetClient",
         "SendPlayerEvent",
         "GetUnitStat",
-        "ExecuteFunctionForEveryPartyMember"
+        "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -665,7 +665,7 @@
       ]
     },
     {
-      "name": "PARTYSCREEN_ToggleHostile",
+      "name": "PartyScreenToggleHostile",
       "address": "005a5e50",
       "lines": [
         {
@@ -675,26 +675,26 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
-        "PARTYSCREEN_ToggleHostile",
+        "PartyScreenToggleHostile",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "GetUnitStat",
-        "PLAYERLIST_AddPlayerEntry",
-        "PLAYERLIST_GetFlagsMasked",
+        "AddPlayerEntry",
+        "GetFlagsMasked",
         "StatsGetCurrentStat",
-        "PARTYSCREEN_ClearHostileRelation",
-        "SUNIT_GetClient",
+        "PartyScreenClearHostileRelation",
+        "UnitGetClient",
         "SendPlayerEvent",
         "GetHostileDelay",
         "GetTickCount",
-        "PLAYERLIST_SetHostileDelay",
-        "PARTYSCREEN_SetHostileWithParty",
-        "PLAYER_DestroyPortalPair",
+        "SetHostileDelay",
+        "sPartyScreenSetHostileWithParty",
+        "DestroyPortalPair",
         "GetPartyId",
-        "PARTYSCREEN_LeaveParty",
-        "SetupUpdateEvent_AttachEventSound",
+        "PartyScreenLeaveParty",
+        "InitUpdateEventAttachEventSound",
         "SendEventMsg",
-        "PARTY_SendRelationshipForPlayer"
+        "PartySendRelationshipForPlayer"
       ],
       "usedTypes": [
         "D2ClientStrc",
@@ -761,7 +761,7 @@
       ]
     },
     {
-      "name": "PARTYSCREEN_DispatchAction",
+      "name": "PartyScreenDispatchAction",
       "address": "005a6000",
       "lines": [
         {
@@ -771,7 +771,7 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
-        "PARTYSCREEN_DispatchAction",
+        "PartyScreenDispatchAction",
         "FindUnitFromTable"
       ],
       "usedTypes": [
@@ -805,7 +805,7 @@
       ]
     },
     {
-      "name": "PARTYSCREEN_ClearHostileRelation",
+      "name": "PartyScreenClearHostileRelation",
       "address": "005a6080",
       "lines": [
         {
@@ -815,8 +815,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
-        "PARTYSCREEN_ClearHostileRelation",
-        "PLAYERLIST_AddPlayerEntry",
+        "PartyScreenClearHostileRelation",
+        "AddPlayerEntry",
         "SendRelationshipStatus",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -844,7 +844,7 @@
       ]
     },
     {
-      "name": "PARTYSCREEN_SetHostileRelation",
+      "name": "PartyScreenSetHostileRelation",
       "address": "005a60e0",
       "lines": [
         {
@@ -854,8 +854,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
-        "PARTYSCREEN_SetHostileRelation",
-        "PLAYERLIST_AddPlayerEntry",
+        "PartyScreenSetHostileRelation",
+        "AddPlayerEntry",
         "SendRelationshipStatus",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -883,7 +883,7 @@
       ]
     },
     {
-      "name": "PLAYERSCREEN_CheckUnitsCanSeeEachOther",
+      "name": "CheckUnitsCanSeeEachOther",
       "address": "005a6130",
       "lines": [
         {
@@ -893,8 +893,8 @@
       ],
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
-        "PLAYERSCREEN_CheckUnitsCanSeeEachOther",
-        "PLAYERLIST_GetFlagsMasked",
+        "CheckUnitsCanSeeEachOther",
+        "GetFlagsMasked",
         "IsAllyOf"
       ],
       "usedTypes": [

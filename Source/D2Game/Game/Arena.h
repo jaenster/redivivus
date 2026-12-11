@@ -40,7 +40,7 @@ namespace D2Game::GAME::Arena {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // @sourcefile .\GAME\Arena.cpp
-// EDX nArena: 0 from GAME_CreateBattleNetGame, the arena argument from GAME_CreateSingleplayerGame; not read here.
+// EDX nArena: 0 from CreateBattleNetGame, the arena argument from CreateSingleplayerGame; not read here.
 void __fastcall AllocArenaControl(::SGAMEDATA * pGame, int32_t nArena, eD2ArenaFlags eArenaFlags, uint8_t nTemplate);
 // @sourcefile .\GAME\Arena.cpp
 void __fastcall FreeArenaControl(::SGAMEDATA * pGame);
@@ -50,32 +50,32 @@ void __fastcall AllocPlayerArena(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit)
 void __fastcall FreePlayerArena(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 eD2LevelId __fastcall GetTownLevelFromArenaCtrl(::SGAMEDATA * pGame);
 // Server-side PvP/PK Arena scoring handler invoked when a unit dies. No-op unless the game has an active D2ArenaControlStrc. Reads each combatant's D2UnitDataPlayerArenaStrc and adjusts nScore from the ArenaTxt record for the relevant outcome: suicide (self-kill), player-kill / player-death (with flat dwPlayerKill/dwPlayerDeath plus a percentage of the opponent's score), and monster-kill / monster-death. On each adjustment sets bScoreDirty, OR's ARENAFLAG_ScoresDirty into the control flags, and calls RoomLinkUnitToUpdateList to schedule a score sync. Missing arena data on an expected player triggers UnrecoverableInternalErrorHalt with the source line.
-void __fastcall SERVER_ARENA_KillHandler(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pVictim);
+void __fastcall KillHandler(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pVictim);
 // Clears bScoreDirty flag on player's D2UnitDataPlayerArenaStrc. Halts if unit is null, not player type, or has no arena data.
-void __fastcall ARENA_ClearScoreDirty(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit);
-void __fastcall ARENA_ClearUpdateFlag(::SGAMEDATA * pGame);
-void __fastcall ARENA_UpdatePlayerKillState(::SGAMEDATA * pGame, struct D2ClientStrc * pClient);
-void __fastcall ARENA_BroadcastScoreOnJoin(::SGAMEDATA * pGame, struct D2ClientStrc * pClient);
-uint32_t __fastcall ARENA_GetClientUpdateFlag(::SGAMEDATA * pGame);
-uint32_t __fastcall ARENA_IsArenaLevel(::SGAMEDATA * pGame);
-uint32_t __fastcall ARENA_IsNoCubeRecipes(::SGAMEDATA * pGame);
-eD2ArenaFlags __fastcall ARENA_GetFlags(::SGAMEDATA * pGame);
+void __fastcall ClearScoreDirty(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit);
+void __fastcall ClearUpdateFlag(::SGAMEDATA * pGame);
+void __fastcall UpdatePlayerKillState(::SGAMEDATA * pGame, struct D2ClientStrc * pClient);
+void __fastcall BroadcastScoreOnJoin(::SGAMEDATA * pGame, struct D2ClientStrc * pClient);
+uint32_t __fastcall GetClientUpdateFlag(::SGAMEDATA * pGame);
+uint32_t __fastcall IsArenaLevel(::SGAMEDATA * pGame);
+uint32_t __fastcall IsNoCubeRecipes(::SGAMEDATA * pGame);
+eD2ArenaFlags __fastcall GetFlags(::SGAMEDATA * pGame);
 // Returns pArenaCtrl->eArenaFlags & eMask; halts (Arena.cpp line 323) when there is no arena control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __fastcall ARENA_TestFlags(::SGAMEDATA * pGame, eD2ArenaFlags eMask);
-void __fastcall ARENA_SetOrClearFlags(::SGAMEDATA * pGame, uint32_t value, BOOL isOr);
-BOOL __fastcall NullSub(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+int __fastcall TestFlags(::SGAMEDATA * pGame, eD2ArenaFlags eMask);
+void __fastcall SetOrClearFlags(::SGAMEDATA * pGame, uint32_t value, BOOL isOr);
+BOOL __fastcall GetResurrectLevelOverride(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // Returns bit 0x40 of pArenaCtrl->eArenaFlags (no enum name yet); halts (Arena.cpp line 39, ptArena) when there is no arena control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-BOOL __fastcall ARENA_IsFlag0x40Set(::SGAMEDATA * pGame);
+BOOL __fastcall IsFlag0x40Set(::SGAMEDATA * pGame);
 // Returns bit 0x80 of pArenaCtrl->eArenaFlags (no enum name yet); halts (Arena.cpp line 39, ptArena) when there is no arena control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-BOOL __fastcall ARENA_IsFlag0x80Set(::SGAMEDATA * pGame);
-uint32_t __fastcall ARENA_IsArenaMode(::SGAMEDATA * pGame);
-uint32_t __fastcall ARENA_GetTemplate(::SGAMEDATA * pGame);
+BOOL __fastcall IsFlag0x80Set(::SGAMEDATA * pGame);
+uint32_t __fastcall IsArenaMode(::SGAMEDATA * pGame);
+uint32_t __fastcall GetTemplate(::SGAMEDATA * pGame);
 // Returns bit 0x200 of pArenaCtrl->eArenaFlags (no enum name yet); halts (Arena.cpp line 39, ptArena) when there is no arena control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-BOOL __fastcall ARENA_IsFlag0x200Set(::SGAMEDATA * pGame);
+BOOL __fastcall IsFlag0x200Set(::SGAMEDATA * pGame);
 #endif // D2_MODULE_D2Game
 // 6 internal functions (defined in .cpp)
 

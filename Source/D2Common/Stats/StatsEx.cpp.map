@@ -3741,7 +3741,7 @@
       "dh": "6a153568"
     },
     {
-      "name": "nullsub",
+      "name": "DebugTraceHitRoll",
       "address": "00627b40",
       "lines": [
         {
@@ -3751,7 +3751,7 @@
       ],
       "namespace": "D2Common::Stats::StatsEx",
       "calledFunctions": [
-        "nullsub"
+        "DebugTraceHitRoll"
       ],
       "usedTypes": [
         "int32_t"

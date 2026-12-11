@@ -48,7 +48,7 @@ int32_t __fastcall RunServerHost(D2IniConfigStrc * pIni) {
         return APPMODE_mode0;
     }
 
-    D2Game::GAME::Server::SetupAsBnetServer(BuildRealmTable());
+    D2Game::GAME::Server::InitAsBnetServer(BuildRealmTable());
     // QServerCreateAndInit, on the config's port and stream. The per-address limit is the one
     // the engine's own host sets once the listener is up (SetPlayersCount; Fog's game server
     // starts at 1); it is left alone unless the config asks.
@@ -59,8 +59,8 @@ int32_t __fastcall RunServerHost(D2IniConfigStrc * pIni) {
     }
     D2Net::Game::Server::SetUseQServerHack(0);
     static int sInitState = 1;      // any non-null value; the engine only tests it
-    D2Game::GAME::Server::QSERVER_SetGlobalInstance(&gServerGameTable, &sInitState);
-    D2Game::GAME::Server::QSERVER_InitializeServerState();
+    D2Game::GAME::Server::QServerSetGlobalInstance(&gServerGameTable, &sInitState);
+    D2Game::GAME::Server::QServerInitServerState();
     char szPerAddress[16];
     if (tListener.nConnectionsPerIp < 0) {
         strcpy(szPerAddress, "no limit");
@@ -85,10 +85,10 @@ int32_t __fastcall RunServerHost(D2IniConfigStrc * pIni) {
 #endif
     while (!StopRequested()) {
         RunPendingWork();
-        D2Game::GAME::Server::NET_D2GS_SERVER_HandleAnyIncomingPacket();
+        D2Game::GAME::Server::HandleAnyIncomingPacket();
         const int32_t bHasActiveGames = D2Game::GAME::Server::SrvProcessAllGames(1);
         if (bHasActiveGames) {
-            D2Game::GAME::Server::QSERVER_DispatchAndCleanup(nullptr, 0);
+            D2Game::GAME::Server::QServerDispatchAndCleanup(nullptr, 0);
             nBusyTicks++;
         }
         nTicks++;
@@ -110,10 +110,10 @@ int32_t __fastcall RunServerHost(D2IniConfigStrc * pIni) {
 #endif
     LogInfo("stopping after %lu passes (%lu with games)", nTicks, nBusyTicks);
 
-    D2Game::GAME::Server::QSERVER_ShutdownAllGames();
-    D2Game::GAME::Server::QSERVER_DispatchAndCleanup(nullptr, 1);
+    D2Game::GAME::Server::QServerShutdownAllGames();
+    D2Game::GAME::Server::QServerDispatchAndCleanup(nullptr, 1);
     D2Net::Game::Server::QServerFreeAndSend0xB0ToEveryone();
-    D2Game::GAME::Server::SetupAsBnetServer(nullptr);
+    D2Game::GAME::Server::InitAsBnetServer(nullptr);
     ServerData_Free();
     SetRunResult(RD_OK);
     return APPMODE_mode0;

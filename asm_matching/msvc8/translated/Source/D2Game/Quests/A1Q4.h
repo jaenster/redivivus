@@ -108,7 +108,7 @@ void __fastcall PlayerDroppedWithQuestItemCallback(struct D2QuestDataStrc * pQue
 // Run as the quest wraps up so stale player references are purged.
 void __fastcall PlayerLeavesGameCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // A1Q4 — SpawnTristramPortal: opens the red Tristram portal at the Cairn Stones.
-// Looks up the Cairn Stones unit, reads its tile, and calls SERVER_SpawnPortal to
+// Looks up the Cairn Stones unit, reads its tile, and calls SpawnPortal to
 // LEVEL_Tristram (portal classId 0x3c) offset +4,+4 from the stones. On success sets
 // the "portal opened" flag (0x45) and clears the "spawn-pending" flag (0x44).
 // Scheduled as a quest timer from Objects_InitFn06.

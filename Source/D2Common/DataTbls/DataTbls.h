@@ -70,7 +70,7 @@ DWORD __stdcall ExperienceGetLineLevel(int32_t ePlayerClass, int32_t nLevel);
 // Returns experience.txt row 0 (the MaxLvl row) Class[ePlayerClass], falling back to Class[0] outside 0..6.
 // Evidence: reads only [pTxtExperience + class*4]; callers clamp levels to it (006442a0, 0062b5b0, 0057eb10).
 int32_t __stdcall ExperienceGetMaxLevel(int32_t ePlayerClass);
-// Computes nLevel (EAX) throughout the search loop and falls to bare return; the two known callers (UpdateGameInfo, SERVER_PlayerUpdateExperience) both feed the result straight into an unassigned nNewLevel used to gate a level-up branch.
+// Computes nLevel (EAX) throughout the search loop and falls to bare return; the two known callers (UpdateGameInfo, sPlayerUpdateExperience) both feed the result straight into an unassigned nNewLevel used to gate a level-up branch.
 int __stdcall GetLevelFromExperience(int32_t ePlayerClass, uint32_t nExperience);
 struct D2DifficultyLevelsTxt * __stdcall GetDifficultyLevels(int32_t nDifficulty);
 void __stdcall SgtDataTableSetupIfUseTxt(int32_t nMode);

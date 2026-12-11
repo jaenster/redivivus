@@ -287,7 +287,7 @@ BOOL __fastcall FindRandomWalkPoint(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
 // 1.14d mac: 0025c75e
 BOOL __fastcall MonsterFindAndTargetCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nRange, int32_t nFlags, eD2UnitType * peUnitType, int * pTargetGUID) {
     D2UnitStrc* pCorpse = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    D2UnitStrc* pTargetUnit = SKILLS::SkillsServer::SKILLS_FindNearbyCorpse(pUnit, pCorpse, nRange, nFlags);
+    D2UnitStrc* pTargetUnit = SKILLS::SkillsServer::FindNearbyCorpse(pUnit, pCorpse, nRange, nFlags);
     if (!pTargetUnit) {
       return 0;
     }
@@ -377,11 +377,11 @@ int32_t __fastcall MonsterCastItemEffectSkill(::SGAMEDATA * pGame, D2UnitStrc * 
         break;
     }
 
-    if ((pSkillTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) && !SKILLS::SkillsServer::SKILLS_SrvStartSkill(pGame, pUnit, eSkill, nSubSkill, 1)) {
+    if ((pSkillTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) && !SKILLS::SkillsServer::SrvStartSkill(pGame, pUnit, eSkill, nSubSkill, 1)) {
       goto restore_target;
     }
 
-    nResult = SKILLS::SkillsServer::SKILL_SpawnMissileFunction(pGame, pUnit, eSkill, nSubSkill, 0, 1, nParam);
+    nResult = SKILLS::SkillsServer::SpawnMissileFunc(pGame, pUnit, eSkill, nSubSkill, 0, 1, nParam);
 restore_target:
     if (pOldTarget) {
       D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pOldTarget);
@@ -398,7 +398,7 @@ restore_target:
 }
 
 // Makes a monster cast a skill (eSkill/nSubSkill) on a specific target unit if the caster is not in STATE_uninterruptable. Calls MonsterCastItemEffectSkill; on success queues a 0x99 packet to broadcast the cast to nearby clients, encoding target type/GUID or fallback SP1 coordinates. Returns 1 on success, 0 otherwise.
-// Return: BOOL in EAX (XOR EAX,EAX at 5fdd16 / MOV EAX,1 at 5fdd47); ITEM_CastFireballOnTarget
+// Return: BOOL in EAX (XOR EAX,EAX at 5fdd16 / MOV EAX,1 at 5fdd47); ItemCastFireballOnTarget
 // passes it through as its own result. p4 (pTarget, Stack[0x8]) is reused as the eD2UnitType
 // out-argument of MonsterCastItemEffectSkill once its value is copied to EBX.
 // 1.14d mac: 0025caf0
@@ -441,7 +441,7 @@ BOOL __fastcall SkillCastOnTargetUnit(D2UnitStrc * pUnit, eD2Skills eSkill, int3
         nTargetGUID = nOutGUID;
       }
 
-      UNIT::SUnitMsg::UnitQueuePacket0x99(pUnit, eSavedSkill, (uint8_t)nSubSkill, (uint8_t)nPacketUnitType, nTargetGUID, (uint8_t)nParam);
+      UNIT::SUnitMsg::QueueUseSkillOnTarget(pUnit, eSavedSkill, (uint8_t)nSubSkill, (uint8_t)nPacketUnitType, nTargetGUID, (uint8_t)nParam);
       return 1;
     }
 
@@ -480,7 +480,7 @@ BOOL __fastcall CastItemEffectSkill(D2UnitStrc * pUnit, eD2Skills eSkill, int32_
       nEffectiveY = nOutY;
     }
 
-    UNIT::SUnitMsg::UnitQueuePacket0x9A(pUnit, eSkill, (uint8_t)nSubSkill, (uint16_t)nEffectiveX, (uint16_t)nEffectiveY, (uint8_t)nParam2);
+    UNIT::SUnitMsg::QueueUseSkillOnPoint(pUnit, eSkill, (uint8_t)nSubSkill, (uint16_t)nEffectiveX, (uint16_t)nEffectiveY, (uint8_t)nParam2);
     return 1;
 }
 

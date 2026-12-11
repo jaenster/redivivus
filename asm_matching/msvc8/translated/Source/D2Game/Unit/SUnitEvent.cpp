@@ -32,7 +32,7 @@ namespace D2Game { namespace UNIT { namespace SUnitEvent {
 
 // @sourcefile .\UNIT\SUnitEvent.cpp
 // 1.14d mac: 002b0b11
-void __fastcall UNITEVENT_FreeAllEvents(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall FreeAllEvents(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (!pUnit) {
       return;
     }
@@ -50,7 +50,7 @@ void __fastcall UNITEVENT_FreeAllEvents(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
 
 // @sourcefile .\UNIT\SUnitEvent.cpp
 // 1.14d mac: 002b0b7b
-D2SUnitEventStrc * __fastcall SUNITEVENT_Alloc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t nUnitEvent, eD2Skills eSkill, int32_t nSkillLevel, D2ItemStatCostItemEventFunc fpItemEventFunc, int32_t nQueueNo, int32_t nOwnerKey) {
+D2SUnitEventStrc * __fastcall Alloc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t nUnitEvent, eD2Skills eSkill, int32_t nSkillLevel, D2ItemStatCostItemEventFunc fpItemEventFunc, int32_t nQueueNo, int32_t nOwnerKey) {
     if (!pUnit) {
       return nullptr;
     }
@@ -75,11 +75,11 @@ D2SUnitEventStrc * __fastcall SUNITEVENT_Alloc(::SGAMEDATA * pGame, D2UnitStrc *
 
 // Removes every server-side unit event in pUnit's pSrvUnitEventList (+0x90 of the side data) whose nQueueNo (+4) and
 // nOwnerKey (+8) both match; an event that is executing (nFlags bit 0) is marked for deferred removal (bit 1) instead of being
-// unlinked and freed. Callers cancel aura, curse and buff events (DefaultExpireFunction, SKILLNEC_OnCurseExpire, ...).
+// unlinked and freed. Callers cancel aura, curse and buff events (DefaultExpireFunction, OnCurseExpire, ...).
 // It sets nothing; the loop at 005c0b70 only removes matches.
 // @sourcefile .\UNIT\SUnitEvent.cpp
 // 1.14d mac: 002b0c22
-void __fastcall SUNITEVENT_RemoveEventsByQueueAndOwner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nQueueNo, int32_t nOwnerKey) {
+void __fastcall RemoveEventsByQueueAndOwner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nQueueNo, int32_t nOwnerKey) {
     if (!pUnit) {
       return;
     }
@@ -109,7 +109,7 @@ void __fastcall SUNITEVENT_RemoveEventsByQueueAndOwner(::SGAMEDATA * pGame, D2Un
 }
 
 // 1.14d mac: 002b0cc4
-D2SUnitEventStrc * __fastcall UNITEVENT_FindByCallbackParams(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, int32_t nQueueNo, int32_t nOwnerKey, eD2Skills eSkill) {
+D2SUnitEventStrc * __fastcall FindByCallbackParams(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, int32_t nQueueNo, int32_t nOwnerKey, eD2Skills eSkill) {
     if (!pUnit) {
       return nullptr;
     }
@@ -128,7 +128,7 @@ D2SUnitEventStrc * __fastcall UNITEVENT_FindByCallbackParams(::SGAMEDATA * pGame
 // Iterates pUnit's pSrvUnitEventList and invokes fpItemEventFunc of every entry whose nUnitEvent matches eEventType, passing pGame, eEventType, pUnit, pOtherUnit, pDamage, eSkill and nSkillLevel. Sets the executing flag during the call; after, frees the entry if it was marked for removal or has nQueueNo==0 (one-shot). Returns the last callback's return value, or 0 if pUnit is null.
 // @sourcefile .\UNIT\SUnitEvent.cpp
 // 1.14d mac: 002b0d05
-int32_t __fastcall UNITEVENT_DispatchEventsByType(::SGAMEDATA * pGame, uint32_t eEventType, D2UnitStrc * pUnit, D2UnitStrc * pOtherUnit, D2DamageStrc * pDamage) {
+int32_t __fastcall DispatchEventsByType(::SGAMEDATA * pGame, uint32_t eEventType, D2UnitStrc * pUnit, D2UnitStrc * pOtherUnit, D2DamageStrc * pDamage) {
     D2SUnitEventStrc* pMemoryToFree;
     if (!pUnit) {
       return 0;

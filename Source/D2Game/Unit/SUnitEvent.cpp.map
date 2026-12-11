@@ -4,7 +4,7 @@
   "file": "Source/D2Game/Unit/SUnitEvent.cpp",
   "functions": [
     {
-      "name": "UNITEVENT_FreeAllEvents",
+      "name": "FreeAllEvents",
       "address": "005c0a90",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitEvent",
       "calledFunctions": [
-        "UNITEVENT_FreeAllEvents",
+        "FreeAllEvents",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "name": "SUNITEVENT_Alloc",
+      "name": "Alloc",
       "address": "005c0ad0",
       "lines": [
         {
@@ -45,7 +45,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitEvent",
       "calledFunctions": [
-        "SUNITEVENT_Alloc",
+        "Alloc",
         "AllocServerMemory"
       ],
       "usedTypes": [
@@ -94,7 +94,7 @@
       ]
     },
     {
-      "name": "SUNITEVENT_RemoveEventsByQueueAndOwner",
+      "name": "RemoveEventsByQueueAndOwner",
       "address": "005c0b50",
       "lines": [
         {
@@ -104,7 +104,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitEvent",
       "calledFunctions": [
-        "SUNITEVENT_RemoveEventsByQueueAndOwner",
+        "RemoveEventsByQueueAndOwner",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -134,7 +134,7 @@
       ]
     },
     {
-      "name": "UNITEVENT_FindByCallbackParams",
+      "name": "FindByCallbackParams",
       "address": "005c0be0",
       "lines": [
         {
@@ -144,7 +144,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitEvent",
       "calledFunctions": [
-        "UNITEVENT_FindByCallbackParams"
+        "FindByCallbackParams"
       ],
       "usedTypes": [
         "D2SUnitEventStrc",
@@ -178,7 +178,7 @@
       ]
     },
     {
-      "name": "UNITEVENT_DispatchEventsByType",
+      "name": "DispatchEventsByType",
       "address": "005c0c30",
       "lines": [
         {
@@ -188,7 +188,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnitEvent",
       "calledFunctions": [
-        "UNITEVENT_DispatchEventsByType",
+        "DispatchEventsByType",
         "FreeServerMemory"
       ],
       "usedTypes": [

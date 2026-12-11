@@ -391,7 +391,7 @@ void __fastcall OnMonsterKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitS
     if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER && !pKiller) {
       D2ClientStrc* pFirstClient = GAME::Clients::GetFirstClientOfGame(pGame);
       if (pFirstClient) {
-        pKiller = GAME::Clients::CLIENTS_GetControlUnit(pFirstClient, 0);
+        pKiller = GAME::Clients::ClientGetControlUnit(pFirstClient, 0);
       }
     }
 
@@ -501,7 +501,7 @@ void __fastcall OnUnitInteraction(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2U
 // 1.14d mac: 00213ced
 void __fastcall OnNpcInteraction(D2ClientStrc * pClient, D2UnitStrc * pUnitStrc, D2UnitStrc * pUnit, D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text) {
     D2QuestArgStrc questArg;
-    questArg.pGame = GAME::Clients::CLIENT_GetGame(pClient);
+    questArg.pGame = GAME::Clients::GetGame(pClient);
     questArg.nEvent = 0;
     questArg.pTarget = pUnit;
     questArg.pPlayer = pUnitStrc;
@@ -679,7 +679,7 @@ void __fastcall DebugPrint(::SGAMEDATA * pGame, char * szMessage, char * szFile,
 static void __stdcall sRemoveItemFromInventory(D2InventoryStrc * pInventory, D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2UnitStrc * pItem) {
     eD2ItemAnimMode eItemMode;
     int32_t dwXPos;
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x534);
+    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x534);
     eD2ItemFlag eItemFlags = ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD);
     D2Common::ITEMS::Items::SetServerSideFlag((uint32_t*)&eItemFlags, 0x20, 1);
     if (!pItem) {
@@ -692,19 +692,19 @@ static void __stdcall sRemoveItemFromInventory(D2InventoryStrc * pInventory, D2U
       case Container:
         {
           D2Common::ITEMS::Items::SetItemDataPreviousPage(pItem, D2Common::ITEMS::Items::GetContainingInventoryPage(pItem));
-          GAME::SCmd::Send0x9DRemoveItemFromContainer(pClient, pUnit, pItem, eItemFlags);
-          ITEMS::ItemMode::ITEMMODE_DeleteItemFromInventory(pGame, pUnit, pItem, 0);
+          GAME::SCmd::SendRemoveItemFromContainer(pClient, pUnit, pItem, eItemFlags);
+          ITEMS::ItemMode::DeleteItemFromInventory(pGame, pUnit, pItem, 0);
           break;
         }
       case Equipment:
         {
           dwXPos = D2Common::INVENTORY::Inventory::GetItemXPosition(pInventory, pItem);
-          ITEMS::ItemMode::ITEMMODE_TakeItemFromBodyLoc(pGame, pUnit, (eD2BodyLoc)dwXPos, 1, (uint32_t*)&pInventory);
+          ITEMS::ItemMode::TakeItemFromBodyLoc(pGame, pUnit, (eD2BodyLoc)dwXPos, 1, (uint32_t*)&pInventory);
           return;
         }
       case Cursor:
         {
-          ITEMS::ItemMode::ITEMMODE_RemoveItemIfOnCursor(pGame, pUnit, pItem);
+          ITEMS::ItemMode::RemoveItemIfOnCursor(pGame, pUnit, pItem);
           D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, nullptr);
           return;
         }
@@ -721,7 +721,7 @@ void __fastcall RemoveQuestItemFromPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUni
     sRemoveItemFromInventory(pUnit->pInventory, pUnit, pGame, pItem);
 }
 
-// Sends a 0x5D QuestState packet to the client for a specific quest identified by nInternalQuestNo. Looks up the matching D2QuestDataStrc, verifies the player is in the correct act, assembles the packet (quest flags + optional status-filter callback), appends extra data for Den of Evil (monsters remaining) or Rescue on Mount Arreat (prisoners remaining), then calls NET_D2GS_SERVER_Send_0x5D_QuestState.
+// Sends a 0x5D QuestState packet to the client for a specific quest identified by nInternalQuestNo. Looks up the matching D2QuestDataStrc, verifies the player is in the correct act, assembles the packet (quest flags + optional status-filter callback), appends extra data for Den of Evil (monsters remaining) or Rescue on Mount Arreat (prisoners remaining), then calls SendQuestState.
 // @sourcefile .\QUESTS\QUESTS.CPP
 void __fastcall SendQuestUpdateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nInternalQuestNo) {
     D2QuestDataStrc* pQuestData = GetQuestDataInline(pGame, (eD2QuestsInternal)(uint8_t)nInternalQuestNo);
@@ -729,7 +729,7 @@ void __fastcall SendQuestUpdateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       return;
     }
 
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x57e);
+    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x57e);
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
@@ -764,7 +764,7 @@ void __fastcall SendQuestUpdateToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
         sPacket.nExtra = (uint16_t)A5Q2::GetRemainingPrisonersCount(pQuestData);
       }
 
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x5D_QuestState(pClient, &sPacket);
+      GAME::SCmd::SendQuestState(pClient, &sPacket);
     }
 }
 
@@ -893,7 +893,7 @@ void __fastcall SendGameQuestRecordPrepare(::SGAMEDATA * pGame, D2ClientStrc * p
 
     sPacket0x29.nPacketId = 0x29;
     D2Common::QuestRecord::CopyQuestBitBuffer(pGame->pQuestControl->pQuestFlags, sPacket0x29.szQuestBits, 0x60, 0);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD(pClient, &sPacket0x29.nPacketId);
+    GAME::SCmd::SendGameQuestRecord(pClient, &sPacket0x29.nPacketId);
 }
 
 // Server-side handler that determines whether an NPC wants to initiate a quest interaction with a player unit. Validates that pUnit is a player and that the target NPC's MonStats.interact flag is set. Iterates the game's quest list for the player's current act; for each quest calls fpActiveFilter to check eligibility against the player's quest record. On first match, sends packet 0x8A (NpcWantsInteract) to the client and returns 1. Triggers fatal error if called with bad state (null quest-set, bad function pointer, null player data, null quest record).
@@ -922,7 +922,7 @@ uint32_t __fastcall NpcWantsInteract(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       exit(-1);
     }
 
-    const uint8_t nAct = GAME::Clients::GetAct(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x7f6));
+    const uint8_t nAct = GAME::Clients::GetAct(UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x7f6));
     for (D2QuestDataStrc* pQuestData = pQuestControl->pQuestData; pQuestData; pQuestData = pQuestData->pPrev) {
       if (nAct == pQuestData->nAct) {
         if (pQuestData->fpActiveFilter) {
@@ -947,7 +947,7 @@ uint32_t __fastcall NpcWantsInteract(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
             sPacket.nPacketId = 0x8a;
             sPacket.nUnitType = UNIT_MONSTER;
             sPacket.nUnitGUID = UnitGetId(pNpcUnit);
-            GAME::SCmd::NET_D2GS_SERVER_Send_0x8A_NpcWantsInteract(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x80d), &sPacket);
+            GAME::SCmd::SendNpcWantsInteract(UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x80d), &sPacket);
             return 1;
           }
         } else {
@@ -1370,11 +1370,11 @@ static void __stdcall sMarkNPCsAsIntroduced(::SGAMEDATA * pGame, int32_t * pNpcI
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->nDifficulty];
     for (i = 0; i < nNpcIdCount; i++) {
-      PLAYER::PlayerIntro::INTRONPC_SetSpokenWithNPC_Intro2(pInteractedNPCs, pNpcIdArray[i]);
+      PLAYER::PlayerIntro::IntroNPCSetSpokenWithNPCIntro2(pInteractedNPCs, pNpcIdArray[i]);
     }
 }
 
-// Marks all NPCs in the destination act as already-introduced (spoken-with) for pUnit when an act transition occurs. Switches on eActNo (ACT_I through ACT_V; ACT_IV is a no-op) and iterates the corresponding NPCINTRO_ListActN table, calling INTRONPC_SetSpokenWithNPC_Intro2 for each entry. Ensures the player does not see first-meeting NPC intros upon entering the new act.
+// Marks all NPCs in the destination act as already-introduced (spoken-with) for pUnit when an act transition occurs. Switches on eActNo (ACT_I through ACT_V; ACT_IV is a no-op) and iterates the corresponding NPCINTRO_ListActN table, calling IntroNPCSetSpokenWithNPCIntro2 for each entry. Ensures the player does not see first-meeting NPC intros upon entering the new act.
 // 1.14d mac: 002163d0
 static void sSetActNpcIntroFlags(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eAct eActNo) {
     D2UnitDataPlayerStrc* pPlayerData;
@@ -1386,7 +1386,7 @@ static void sSetActNpcIntroFlags(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eAct e
       pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->nDifficulty];
       pNpcListIter = NPCINTRO_ListAct1;
       do {
-        PLAYER::PlayerIntro::INTRONPC_SetSpokenWithNPC_Intro2(pInteractedNPCs, *pNpcListIter);
+        PLAYER::PlayerIntro::IntroNPCSetSpokenWithNPCIntro2(pInteractedNPCs, *pNpcListIter);
         pNpcListIter++;
       } while ((intptr_t)pNpcListIter < (intptr_t)&NPCINTRO_ListAct1[6]);
 
@@ -1396,7 +1396,7 @@ static void sSetActNpcIntroFlags(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eAct e
       pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->nDifficulty];
       pNpcListIter = NPCINTRO_ListAct2;
       do {
-        PLAYER::PlayerIntro::INTRONPC_SetSpokenWithNPC_Intro2(pInteractedNPCs, *pNpcListIter);
+        PLAYER::PlayerIntro::IntroNPCSetSpokenWithNPCIntro2(pInteractedNPCs, *pNpcListIter);
         pNpcListIter++;
       } while ((intptr_t)pNpcListIter < (intptr_t)&NPCINTRO_ListAct2[11]);
 
@@ -1406,7 +1406,7 @@ static void sSetActNpcIntroFlags(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eAct e
       pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->nDifficulty];
       pNpcListIter = NPCINTRO_ListAct3;
       do {
-        PLAYER::PlayerIntro::INTRONPC_SetSpokenWithNPC_Intro2(pInteractedNPCs, *pNpcListIter);
+        PLAYER::PlayerIntro::IntroNPCSetSpokenWithNPCIntro2(pInteractedNPCs, *pNpcListIter);
         pNpcListIter++;
       } while ((intptr_t)pNpcListIter < (intptr_t)&NPCINTRO_ListAct3[7]);
 
@@ -1418,7 +1418,7 @@ static void sSetActNpcIntroFlags(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eAct e
       pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->nDifficulty];
       pNpcListIter = NPCINTRO_ListAct5;
       do {
-        PLAYER::PlayerIntro::INTRONPC_SetSpokenWithNPC_Intro2(pInteractedNPCs, *pNpcListIter);
+        PLAYER::PlayerIntro::IntroNPCSetSpokenWithNPCIntro2(pInteractedNPCs, *pNpcListIter);
         pNpcListIter++;
       } while ((intptr_t)pNpcListIter < (intptr_t)&NPCINTRO_ListAct5[7]);
 
@@ -1436,7 +1436,7 @@ static BOOL __stdcall sIntroNPCFillInPacketWithIntroNpcIds(D2UnitDataPlayerInter
     if (nListSize > 0) {
       uint16_t* pNpcIdSlot = pD2GSPacketSrv0x91->nNpcID;
       do {
-        if (PLAYER::PlayerIntro::INTRONPC_CheckIfSpokenWithNPC_Intro2(pInteractedNPCs, aNpcList[nIndex])) {
+        if (PLAYER::PlayerIntro::IntroNPCCheckIfSpokenWithNPCIntro2(pInteractedNPCs, aNpcList[nIndex])) {
           *pNpcIdSlot = aNpcList[nIndex];
           pNpcIdSlot++;
           bNeedSend = 1;
@@ -1477,7 +1477,7 @@ void __fastcall IntroNPCFillInPacketWithIntroNpcIdsInAct(::SGAMEDATA * pGame, D2
     if (bNeedToBeSent) {
       pD2GSPacketSrv0x91.nPacketId = 0x91;
       pD2GSPacketSrv0x91.nAct = nActNo;
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x91_WELCOME_BACK(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xab7), &pD2GSPacketSrv0x91);
+      GAME::SCmd::SendWelcomeBack(UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xab7), &pD2GSPacketSrv0x91);
     }
 }
 
@@ -1646,7 +1646,7 @@ void __fastcall RemoveItemFromRoomAndDelete(::SGAMEDATA * pGame, D2UnitStrc * pU
       pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
     }
 
-    ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pUnit);
+    ITEMS::Items::Drop::DeleteItemAndFreeUnit(pGame, pUnit);
 }
 
 // 1.14d mac: 00216744
@@ -1672,7 +1672,7 @@ void __fastcall SetRewardAndFinishFlags(D2QuestDataStrc * pQuestData, D2QuestArg
 // 1.14d mac: 0021439b
 D2_INLINE void __fastcall SendQuestInfoToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xca7), 0x28, 6, 0, pQuestRecord, 0);
+    GAME::SCmd::SendPlayerQuestInfo(UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xca7), 0x28, 6, 0, pQuestRecord, 0);
 }
 
 // 1.14d mac: 002167d6
@@ -1698,7 +1698,7 @@ void __fastcall SetSuccessFinishStates(::SGAMEDATA * pGame, D2QuestGUIDStrc * pQ
             D2Common::QuestRecord::SetQuestState(pBitBuffer, eQuestId, QUESTSTATE_JustCompleted);
             D2Common::QuestRecord::SetQuestState(pBitBuffer, eQuestId, QUESTSTATE_RewardAwaits);
             if (nSoundId) {
-              UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, nSoundId, pUnit);
+              UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, nSoundId, pUnit);
             }
           }
         }
@@ -1712,7 +1712,7 @@ void __fastcall SetSuccessFinishStates(::SGAMEDATA * pGame, D2QuestGUIDStrc * pQ
 // 1.14d mac: 002168d0
 void __fastcall SendNpcInfoPacket(D2UnitStrc * pUnit, D2UnitStrc * pNpcUnit, short wNpcClassId) {
     D2GSPacketSrv0x27 packet;
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xcca);
+    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xcca);
     packet.nId = 0x27;
     int nUnitGUIDValue;
     if (!pNpcUnit) {
@@ -1726,7 +1726,7 @@ void __fastcall SendNpcInfoPacket(D2UnitStrc * pUnit, D2UnitStrc * pNpcUnit, sho
     packet.eUnitType = 2;
     packet.aMessages[0].bShow = '\0';
     packet.nMessageCount = 1;
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x27_NpcInfo(pClient, &packet);
+    GAME::SCmd::SendNpcInfo(pClient, &packet);
 }
 
 // @sourcefile .\QUESTS\QUESTS.CPP
@@ -1736,8 +1736,8 @@ BOOL __fastcall SendQuestInfoAndEventTrigger(::SGAMEDATA * pGame, D2UnitStrc * p
     DStack_8.nPacketId = 0x89;
     DStack_8.nEventType = (uint8_t)pGame->pQuestControl->nEventId;
     SendQuestInfoToUnit(pGame, pUnit);
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xd0e);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x89_QUESTEVENTTRIGGER(pClient, &DStack_8);
+    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xd0e);
+    GAME::SCmd::SendQuestEventTrigger(pClient, &DStack_8);
     return 0;
 }
 
@@ -1753,8 +1753,8 @@ void __fastcall SendNpcGossipPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
     D2GSPacketSrv0x27 sPacket0x27Buf;
     D2QuestArgStrc sQuestArgsBuf;
     D2GSPacketSrv0x27_TextStrc* pTxtMsg = D2Common::Text::AllocTxtMessageForPacket0x27(pGame->pMemoryPool);
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xd22);
-    sQuestArgsBuf.pGame = GAME::Clients::CLIENT_GetGame(pClient);
+    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xd22);
+    sQuestArgsBuf.pGame = GAME::Clients::GetGame(pClient);
     sQuestArgsBuf.sQuestArgs.sNpcActivate.pTextControl = pTxtMsg;
     sQuestArgsBuf.nEvent = 0;
     sQuestArgsBuf.pTarget = pTarget;
@@ -1764,7 +1764,7 @@ void __fastcall SendNpcGossipPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
     sPacket0x27Buf.nUnitGUID = D2Common::Units::GetGUIDInline(pTarget);
     sPacket0x27Buf.eUnitType = (uint8_t)D2Common::Units::GetTypeInline(pTarget);
     D2Common::Text::BuildPacket0x27Messages(pTxtMsg, &sPacket0x27Buf.nMessageCount);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x27_NpcInfo(pClient, &sPacket0x27Buf);
+    GAME::SCmd::SendNpcInfo(pClient, &sPacket0x27Buf);
     D2Common::Text::FreeTxtMessageForPacket0x27(pTxtMsg);
     SendGameQuestRecordPrepare(pGame, pClient);
 }
@@ -1811,8 +1811,8 @@ void __fastcall SendQuestState(D2UnitStrc * pUnit, int32_t nQuestId) {
     sPacket.nQuestId = (uint8_t)nQuestId;
     sPacket.nPacketId = ']';
     sPacket.nAlertFlags = '\x02';
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xd69);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x5D_QuestState(pClient, &sPacket);
+    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xd69);
+    GAME::SCmd::SendQuestState(pClient, &sPacket);
 }
 
 // @sourcefile .\QUESTS\QUESTS.CPP
@@ -1839,8 +1839,8 @@ void __fastcall SendQuestStatePacket(D2UnitStrc * pUnit, int bQuestId, uint8_t b
     aPacketBuf.nAlertFlags = '\0';
     aPacketBuf.nQuestId = (uint8_t)bQuestId;
     aPacketBuf.nFilterStatus = '\f';
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xd82);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x5D_QuestState(pClient, &aPacketBuf);
+    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xd82);
+    GAME::SCmd::SendQuestState(pClient, &aPacketBuf);
 }
 
 // Registers: pQuestData (ECX) and pQuestArgs (EDX) are passed by the quest callbacks but not read.
@@ -2191,7 +2191,7 @@ void __fastcall RefreshQuestDataForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
       uint8_t aQuestStateArray[0x29];
     } sPacket52;
     /* Send player quest states info to client */ SendQuestInfoToUnit(pGame, pUnit);
-    D2ClientStrc* pClientData = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x49a);
+    D2ClientStrc* pClientData = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x49a);
     sPacket52.byMsgId52 = 0x52;
     memset(sPacket52.aQuestStateArray, 0, sizeof(sPacket52.aQuestStateArray));
     D2QuestControlStrc* pQuestControl = pGame->pQuestControl;
@@ -2250,14 +2250,14 @@ void __fastcall RefreshQuestDataForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
       /* If summoner is dead, msg SpecialMsg (0x50) is always sent with the info about Tal Rasha's Tomb symbol */ sPacket50.aPayload[1] = (uint16_t)(D2Common::DUNGEON::Dungeon::GetHoradricStaffTombLevelId(pGame->pAct[1]) - 0x42);
       sPacket50.nPacketId = 0x50;
       sPacket50.nMessageType = 1;
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x50_QuestSpecial(pClientData, &sPacket50);
+      GAME::SCmd::SendQuestSpecial(pClientData, &sPacket50);
     } else if (bNeedSpecialMsg) {
       /* If Act2 not yet reached or summoner is not dead (for quest), only send SpecialMsg (0x50) if it contains data */ sPacket50.nPacketId = 0x50;
       sPacket50.nMessageType = 1;
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x50_QuestSpecial(pClientData, &sPacket50);
+      GAME::SCmd::SendQuestSpecial(pClientData, &sPacket50);
     }
 
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x52_PlayerQuestLog(pClientData, &sPacket52.byMsgId52);
+    GAME::SCmd::SendPlayerQuestLog(pClientData, &sPacket52.byMsgId52);
 }
 
 // Server-side quest initialization run when a player joins/enters the game. On first call (bPickedSet==0) it picks the quest set: for fresh games (nExperienceFrame==0) handles reconnect carry-over of completed quests (gbQuestReconnectMode), fires each quest's join-init handler (state-fn index 0xD), then runs the act-quest sequence filters (Den of Evil, Radament, Golden Bird, Fallen Angel, Siege/Haggorath) via fpSequenceFilter. On subsequent calls fires handler index 0xE. Always sends the client its quest UI state: 0x5E (quest availability per extended quest's bIsNotIntroduction), 0x28 (PlayerQuestInfo from the difficulty's quest record), 0x29 (quest-log prep), and 0x89 (unique events) if Den-of-Evil QuestDataBool is set. Halts via ERROR_UnrecoverableInternalError on bad handler pointers.
@@ -2369,8 +2369,8 @@ void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_
       sPacket0x5E.nAvailableQuest[i] = pQuestData->bIsNotIntroduction;
     }
 
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x681);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x5E_QUESTPICKS(pClient, &sPacket0x5E);
+    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0x681);
+    GAME::SCmd::SendQuestPickS(pClient, &sPacket0x5E);
     SendQuestInfoToUnit(pGame, pUnit);
     SendGameQuestRecordPrepare(pGame, pClient);
     D2QuestDataStrc* pDenOfEvil = GetQuestDataInline(pGame, QUESTINT_DenOfEvil);
@@ -2378,7 +2378,7 @@ void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_
       D2GSPacketClt0x89 sPacket0x89;
       sPacket0x89.nPacketId = 0x89;
       sPacket0x89.nEventType = 0;
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x89_QUESTEVENTTRIGGER(pClient, &sPacket0x89);
+      GAME::SCmd::SendQuestEventTrigger(pClient, &sPacket0x89);
     }
 }
 
@@ -2402,7 +2402,7 @@ D2UnitStrc * __fastcall ItemRewardItemInInventory(::SGAMEDATA * pGame, D2UnitStr
         nItemLvl = nRewardLevel;
       }
 
-      D2UnitStrc* pRewardItem = ITEMS::Items::Drop::ITEM_CreateFromTemplate(pUnit, szRewardCode, pGame, 4, eQuality, 0, 1, nItemLvl, 0, 0, 0);
+      D2UnitStrc* pRewardItem = ITEMS::Items::Drop::CreateFromTemplate(pUnit, szRewardCode, pGame, 4, eQuality, 0, 1, nItemLvl, 0, 0, 0);
       if (!pRewardItem) {
         return nullptr;
       }
@@ -2413,12 +2413,12 @@ D2UnitStrc * __fastcall ItemRewardItemInInventory(::SGAMEDATA * pGame, D2UnitStr
       }
 
       D2Common::ITEMS::Items::SetItemDataPage(pRewardItem, INVPAGE_INVENTORY);
-      _bInventoryPlaced = ITEMS::ItemMode::SERVER_ItemToInventory(".\\QUESTS\\QUESTS.CPP", 0x9cf, pGame, pUnit, GetGUIDInline(pRewardItem), 0, 0, 1, 1, nullptr);
+      _bInventoryPlaced = ITEMS::ItemMode::ItemToInventory(".\\QUESTS\\QUESTS.CPP", 0x9cf, pGame, pUnit, GetGUIDInline(pRewardItem), 0, 0, 1, 1, nullptr);
       if (_bInventoryPlaced) {
         BOOL bIsIdentified;
         bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pRewardItem, ITEMFLAG_IDENTIFIED, 0x9d2, ".\\QUESTS\\QUESTS.CPP");
         if (!bIsIdentified) {
-          ITEMS::ItemMode::ITEMMODE_IdentifyItem(pGame, pUnit, pRewardItem);
+          ITEMS::ItemMode::IdentifyItem(pGame, pUnit, pRewardItem);
         }
 
         return pRewardItem;
@@ -2433,7 +2433,7 @@ D2UnitStrc * __fastcall ItemRewardItemInInventory(::SGAMEDATA * pGame, D2UnitStr
         return pRewardItem;
       }
 
-      ITEMS::Items::Drop::ITEM_DeleteItemAndFreeUnit(pGame, pRewardItem);
+      ITEMS::Items::Drop::DeleteItemAndFreeUnit(pGame, pRewardItem);
     }
 
     return nullptr;
@@ -2464,10 +2464,10 @@ void __fastcall ProcessActTransition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
             D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct2, QUESTSTATE_Completed);
             D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct2, QUESTSTATE_JustCompleted);
             SendQuestInfoToUnit(pGame, pUnit);
-            pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xad3);
+            pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xad3);
             if (pPlayerDataSaved->bCutscenePending != 1) {
               pPlayerDataSaved->bCutscenePending = 1;
-              GAME::SCmd::NET_D2GS_SERVER_Send_0x61_CanGoToAct(pClient, 2);
+              GAME::SCmd::SendCanGoToAct(pClient, 2);
             }
 
             sSetActNpcIntroFlags(pGame, pUnit, ACT_I);
@@ -2529,10 +2529,10 @@ void __fastcall ProcessActTransition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
             D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct3, QUESTSTATE_JustCompleted);
             sSetActNpcIntroFlags(pGame, pUnit, ACT_II);
             SendQuestInfoToUnit(pGame, pUnit);
-            pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xb0f);
+            pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xb0f);
             if (pPlayerDataSaved->bCutscenePending != 1) {
               pPlayerDataSaved->bCutscenePending = 1;
-              GAME::SCmd::NET_D2GS_SERVER_Send_0x61_CanGoToAct(pClient, 3);
+              GAME::SCmd::SendCanGoToAct(pClient, 3);
               return;
             }
           }
@@ -2547,7 +2547,7 @@ void __fastcall ProcessActTransition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
             D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct5, QUESTSTATE_JustCompleted);
             sSetActNpcIntroFlags(pGame, pUnit, ACT_II);
             SendQuestInfoToUnit(pGame, pUnit);
-            pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xb1f);
+            pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xb1f);
             if (pPlayerDataSaved->bCutscenePending != 1) {
               pPlayerDataSaved->bCutscenePending = 1;
               D2GSPacketSrv0x5D packet;
@@ -2555,8 +2555,8 @@ void __fastcall ProcessActTransition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
               packet.nPacketId = 0x5d;
               packet.nQuestId = 0x17;
               packet.nAlertFlags = 2;
-              GAME::SCmd::NET_D2GS_SERVER_Send_0x5D_QuestState(pClient, &packet);
-              GAME::SCmd::NET_D2GS_SERVER_Send_0x61_CanGoToAct(pClient, 5);
+              GAME::SCmd::SendQuestState(pClient, &packet);
+              GAME::SCmd::SendCanGoToAct(pClient, 5);
               return;
             }
           }
@@ -2613,10 +2613,10 @@ void __fastcall HellPortalActChange(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct4, QUESTSTATE_JustCompleted);
         sSetActNpcIntroFlags(pGame, pUnit, ACT_III);
         SendQuestInfoToUnit(pGame, pUnit);
-        pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xb56);
+        pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xb56);
         if (pPlayerData->bCutscenePending != 1) {
           pPlayerData->bCutscenePending = 1;
-          GAME::SCmd::NET_D2GS_SERVER_Send_0x61_CanGoToAct(pClient, 4);
+          GAME::SCmd::SendCanGoToAct(pClient, 4);
           return;
         }
       }
@@ -2631,7 +2631,7 @@ BOOL __fastcall CheckNearbyPrisoners(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER) {
         D2ClientStrc* pClient = GAME::Clients::GetFirstClientOfGame(pGame);
         if (pClient) {
-          pUnit = GAME::Clients::CLIENTS_GetControlUnit(pClient, 0);
+          pUnit = GAME::Clients::ClientGetControlUnit(pClient, 0);
         }
       }
 
