@@ -116,47 +116,6 @@
       ]
     },
     {
-      "name": "HandleLarzukRewardState",
-      "address": "00586d88",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00586d88"
-        }
-      ],
-      "namespace": "D2Game::Quests::QUESTS::A5Q1",
-      "calledFunctions": [
-        "HandleLarzukRewardState",
-        "SetStateAndBroadcast"
-      ],
-      "usedTypes": [
-        "D2QuestDataA5Q1Strc",
-        "D2QuestDataStrc",
-        "D2UnitStrc",
-        "int32_t",
-        "uint8_t"
-      ],
-      "dh": "9b4e7da5",
-      "paramStorage": [
-        [
-          "pQuestData",
-          "ECX:4"
-        ],
-        [
-          "nParam",
-          "EAX:4"
-        ],
-        [
-          "pUnit",
-          "EBX:4"
-        ],
-        [
-          "bFlag",
-          "ZF:1"
-        ]
-      ]
-    },
-    {
       "name": "SyncQuestProgress",
       "address": "00586de0",
       "lines": [

@@ -356,12 +356,12 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcClassId, nGossipLineIdx);
 }
 
-void __fastcall Unknown1(void * pQuestData, void * pArg) {
-    if (*(char*)((char*)pQuestData + 9) != '\0') {
+void __fastcall Unknown1(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pInitArg) {
+    if (pQuestData->bIsNotIntroduction != '\0') {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(*(D2UnitStrc**)((char*)pArg + 4), 3);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 3);
 }
 
 // A1Q5 at 0x594dd0 | "The Forgotten Tower" — reward-award pass (per-player iterator callback).

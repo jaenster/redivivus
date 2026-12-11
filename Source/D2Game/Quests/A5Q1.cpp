@@ -113,28 +113,6 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pA5Q1Data->bRewardAccepted = 0;
 }
 
-// A5Q1: overlapping/mid-instruction entry of the state handler at 0x586d80 (Larzuk class 0x1ff): broadcasts state 1 if bLarzukTalked, state 4 if bRewardAccepted, then clears the flags. Same logic as Q31_Callback_02.
-static void HandleLarzukRewardState(D2QuestDataStrc * pQuestData, intptr_t nParam, D2UnitStrc * pUnit, bool bFlag) {
-    if (!(!bFlag && *(short int*)(nParam + 4) == 0x1ff)) {
-      return;
-    }
-
-    D2QuestDataA5Q1Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q1;
-    uint8_t byUnitLow = (uint8_t)(uintptr_t)pUnit;
-    if (pQuestSpecificData->bLarzukTalked == 1) {
-      pQuestData->nQuestPacketFlags = byUnitLow;
-      SetStateAndBroadcast(pQuestData, (int)((intptr_t)&pUnit->eUnitType + 1), pUnit, (::fpExecuteOnUnitFunction)NpcGossipHandler, 1);
-      pQuestSpecificData->bLarzukTalked = byUnitLow;
-    }
-    if (pQuestSpecificData->bRewardAccepted != 1) {
-      return;
-    }
-
-    pQuestData->nQuestPacketFlags = byUnitLow;
-    SetStateAndBroadcast(pQuestData, 4, pUnit, (::fpExecuteOnUnitFunction)NpcGossipHandler, 1);
-    pQuestSpecificData->bRewardAccepted = byUnitLow;
-}
-
 // A5Q1: persists the volatile in-memory quest progress (nStateFlag/nStateFlagPrev) into the player's saved quest-record Step bits. Skips if already Completed(0) or RewardAwaits(1). Mapping: stateFlag==2 -> Step0x02; stateFlag==3 with prev==2 -> Step0x04; stateFlag==3 otherwise -> Step0x03. Run per-player via IteratePlayerOrMonsterUnits after Larzuk talk / journal-open events. Returns 0.
 BOOL __fastcall SyncQuestProgress(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
@@ -505,12 +483,12 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     return false;
 }
 
-void __fastcall Unknown1(uint8_t * pData) {
-    if (!(pData[0xc] == '\0' && pData[9] != '\0')) {
+void __fastcall Unknown1(D2QuestDataStrc * pQuestData) {
+    if (!(pQuestData->nStateFlag == '\0' && pQuestData->bIsNotIntroduction != '\0')) {
       return;
     }
 
-    pData[0xc] = '\x01';
+    pQuestData->nStateFlag = '\x01';
 }
 
 // A5Q1: on game load, rebuild volatile in-memory state (nStateFlagPrev@+0xb, nStateFlag@+0xc) from the player's persisted quest-record bits. Priority: Completed(0)/FinishedPrev(0xf)/RewardAwaits(1) -> prev=5 (done); Step0x04(4) -> prev2,flag3; Step0x03(3) -> prev1,flag3; Step0x02(2) -> prev1,flag2; else if player has spoken with Larzuk-intro NPC 0x201 and intro shown -> flag=1. Decompiler shows nQuestIdReal via [ESI+0xe0].
@@ -700,6 +678,5 @@ void __fastcall OnPresetObjectLoad(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ma
     ppSrcMapAI->bDrlgMapTaken = 1;
 }
 
-static void * keep_00586d88 = (0 ? (HandleLarzukRewardState(*(D2QuestDataStrc * *)0, *(intptr_t *)0, *(D2UnitStrc * *)0, *(bool *)0), (void *)0) : (void *)0);
 
 } // namespace D2Game::Quests::QUESTS::A5Q1
