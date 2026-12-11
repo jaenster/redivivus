@@ -227,12 +227,22 @@ if(D2_SERVER_LIB_SETUP)
         endif()
     endif()
     include("${CMAKE_SOURCE_DIR}/cmake/tests.cmake")
-    d2_add_test(redivivus_engine_test redivivus_engine_test
+    d2_add_test(redivivus_engine_test redivivus_engine_test DATA
         ENV "RD_ITEMROLL_GOLDEN=${D2_SERVER_LIB_DIR}/test/engine/itemroll.golden"
             "RD_ITEMROLL_CASES=${D2_SERVER_LIB_DIR}/test/engine/itemroll.cases"
             "RD_DRLG_GOLDEN=${D2_SERVER_LIB_DIR}/test/engine/drlg.golden")
-    d2_add_test(redivivus_drlg_test redivivus_drlg_test)
+    d2_add_test(redivivus_drlg_test redivivus_drlg_test DATA
+        SKIP_REGULAR_EXPRESSION "redivivus_drlg_test: skipped")
 endif()
+# The C test against each library. Without the MPQs it checks the API contract only. With them
+# it runs the server and plays joins (POSIX), the character's files kept in a home of its own.
+# The two listen on the same ports (4000, 4123), so they never run at the same time.
+include("${CMAKE_SOURCE_DIR}/cmake/tests.cmake")
+foreach(_t redivivus_server_test redivivus_server_test_shared)
+    d2_add_test(${_t} ${_t} DATA
+        ENV "XDG_DATA_HOME=${CMAKE_CURRENT_BINARY_DIR}/${_t}.home" "D2_INSTALL_DIR=${CMAKE_CURRENT_BINARY_DIR}/${_t}.home")
+    set_tests_properties(${_t} PROPERTIES RESOURCE_LOCK redivivus_server_ports TIMEOUT 600)
+endforeach()
 if(WIN32)
     target_link_libraries(redivivus_server_test PRIVATE ws2_32)
     target_link_libraries(redivivus_server_test_shared PRIVATE ws2_32)

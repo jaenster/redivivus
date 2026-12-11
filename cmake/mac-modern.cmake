@@ -438,6 +438,9 @@ add_executable(d2_win32posix_crt_test EXCLUDE_FROM_ALL
     $<TARGET_OBJECTS:d2_win32posix_kernel>)
 d2_win32posix_setup(d2_win32posix_crt_test)
 
+include("${CMAKE_SOURCE_DIR}/cmake/tests.cmake")
+d2_add_layer_tests()
+
 if(REDIVIVUS_SERVER)
     include("${CMAKE_SOURCE_DIR}/cmake/mac-server.cmake")
 endif()

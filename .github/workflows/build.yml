@@ -143,16 +143,19 @@ jobs:
 
   # The modern macOS build (cmake/mac-appleclang.cmake, cmake/mac-modern.cmake): Apple clang from
   # the runner's Xcode, arm64, SDL3 from Homebrew, D2OpenGL linked in. It builds the game, the
-  # .app bundle and the Win32Posix tests, runs the tests headless, and checks the bundle's
-  # signature and that nothing in it still points into Homebrew. No MPQs, so the game itself
-  # is not started. The 1.14d Mac build (cmake/mac-i386-clang425.cmake) needs Apple clang 4.2.5
-  # for i386, which no hosted runner has, so it is not built here.
+  # .app bundle and every registered test (d2_tests), runs them with ctest headless, and checks
+  # the bundle's signature and that nothing in it still points into Homebrew. The tests that
+  # read the tables get a trimmed 1.14d data set (the MPQs, checked by hash, never committed);
+  # the game itself is not started. The 1.14d Mac build (cmake/mac-i386-clang425.cmake) needs
+  # Apple clang 4.2.5 for i386, which no hosted runner has, so it is not built here.
   macos-arm64:
     runs-on: macos-15
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
       HOMEBREW_NO_INSTALL_CLEANUP: 1
       HOMEBREW_NO_ANALYTICS: 1
+      RD_TEST_DATA_URL: https://files.typeguru.nl/diablo/minimal/114d/windows/d2-1.14d-minimal-windows.tgz
+      RD_TEST_DATA_SHA256: 9fe888ab22c9134161d097e866838c900ac9123152e9b54e6615b1e897f71278
     steps:
       - uses: actions/checkout@v4
 
@@ -175,36 +178,44 @@ jobs:
           key: ccache-macos-arm64-${{ github.sha }}
           restore-keys: ccache-macos-arm64-
 
+      # The trimmed 1.14d data set (the MPQs and Game.exe, 14 MB): fetched once per hash.
+      - name: Restore the test data
+        id: test-data
+        uses: actions/cache@v4
+        with:
+          path: ~/d2-test-data
+          key: d2-test-data-${{ env.RD_TEST_DATA_SHA256 }}
+
+      - name: Fetch the test data (not committed; checked by hash)
+        if: steps.test-data.outputs.cache-hit != 'true'
+        run: |
+          tgz="$RUNNER_TEMP/d2-test-data.tgz"
+          curl -sfL --retry 3 "$RD_TEST_DATA_URL" -o "$tgz"
+          echo "$RD_TEST_DATA_SHA256  $tgz" | shasum -a 256 -c -
+          mkdir -p "$HOME/d2-test-data"
+          tar xzf "$tgz" -C "$HOME/d2-test-data"
+          rm "$tgz"
+
       - name: Configure
         run: |
           xcode="$(xcode-select -p)"
           echo "Xcode: $xcode"; xcrun clang --version | head -1
           cmake -G Ninja -S . -B build-modern \
             -DCMAKE_TOOLCHAIN_FILE=cmake/mac-appleclang.cmake -DD2_XCODE="$xcode" \
+            -DREDIVIVUS_SERVER=ON -DREDIVIVUS_TEST_DATA_DIR="$HOME/d2-test-data" \
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache
 
       - name: Build the game, the bundle and the tests
         run: |
           export CCACHE_DIR=$HOME/.cache/ccache CCACHE_MAXSIZE=2G CCACHE_COMPRESS=true
           ccache -z
-          ninja -C build-modern d2_modern_objs d2_modern d2_modern_app \
-            d2_win32posix_test d2_win32posix_crt_test d2_mpqdir_test d2_smem_test d2_fogmem_test d2_scomp_test \
-            d2_unicode_format_test d2_sockets_test d2_directsound_test d2_uni_test
+          ninja -C build-modern d2_modern_objs d2_modern d2_modern_app d2_tests
           ccache -s
 
-      # Headless: SDL's dummy audio and video drivers, no window and no sound device.
+      # Every registered test (cmake/tests.cmake), headless on SDL's dummy drivers: the layer's
+      # unit tests and, on the data set, the engine, map generation and server library tests.
       - name: Run the tests
-        env:
-          SDL_AUDIO_DRIVER: dummy
-          SDL_VIDEO_DRIVER: dummy
-        run: |
-          set -e
-          for t in d2_win32posix_test d2_win32posix_crt_test d2_mpqdir_test d2_smem_test d2_fogmem_test d2_scomp_test \
-                   d2_unicode_format_test d2_sockets_test d2_directsound_test d2_uni_test; do
-            echo "::group::$t"
-            ./build-modern/$t
-            echo "::endgroup::"
-          done
+        run: ctest --test-dir build-modern --output-on-failure --timeout 900 -j 3
 
       - name: Check the bundle
         run: |

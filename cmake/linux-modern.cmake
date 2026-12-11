@@ -298,6 +298,9 @@ add_executable(d2_win32posix_crt_test EXCLUDE_FROM_ALL
 d2_win32posix_setup(d2_win32posix_crt_test)
 target_link_libraries(d2_win32posix_crt_test PRIVATE Threads::Threads ${CMAKE_DL_LIBS})
 
+include("${CMAKE_SOURCE_DIR}/cmake/tests.cmake")
+d2_add_layer_tests()
+
 if(REDIVIVUS_SERVER)
     include("${CMAKE_SOURCE_DIR}/cmake/linux-server.cmake")
 endif()
