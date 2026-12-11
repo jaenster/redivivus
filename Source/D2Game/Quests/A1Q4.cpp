@@ -1382,6 +1382,9 @@ BOOL __fastcall OperateFuncActivateInifussTree(D2ObjectOperateFnArg * pOperation
 void __fastcall SendStonesOrderToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     int i;
     D2SCmdQuestDataStrc sPacket;
+#if D2_HARDENED
+    memset(&sPacket, 0, sizeof(sPacket));
+#endif
     D2QuestDataA1Q4StonesStrc* pSubData;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSearchForCain);
     if (pQuestData) {

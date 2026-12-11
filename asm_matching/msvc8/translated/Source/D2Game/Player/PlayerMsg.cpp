@@ -2424,6 +2424,9 @@ void __fastcall SendChat(D2ClientStrc * pClient, D2SCmdChatStartStrc * pPacket) 
 eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CCmdChatMessageStrc * pPacket, uint32_t nSize) {
     D2ChatBroadcastCtx replyPacket;
     D2SCmdChatStartStrc sWhisperEchoPacket;
+#if D2_HARDENED
+    memset(&sWhisperEchoPacket, 0, sizeof(sWhisperEchoPacket));
+#endif
     D2SCmdChatStartStrc sPacket;
     D2ChatMessage sChatMsg;
     D2SCmdSystemMsgStrc sEventPacket;
@@ -2522,6 +2525,9 @@ eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, D2Uni
 // 1.14d mac: 001ffede
 void __fastcall PrepareClientMessage(::SGAMEDATA * pGame, char * szMessage, uint8_t nColor) {
     D2SCmdChatStartStrc aPacketBuf;
+#if D2_HARDENED
+    memset(&aPacketBuf, 0, sizeof(aPacketBuf));
+#endif
     aPacketBuf.nPacketId = '&';
     aPacketBuf.nMessageType = '\x01';
     aPacketBuf.nMsgSubType = '\x02';
@@ -2537,6 +2543,9 @@ void __fastcall PrepareClientMessage(::SGAMEDATA * pGame, char * szMessage, uint
 void __fastcall ChatBroadcastMessageToAllClients(::SGAMEDATA * pGame, uint32_t * pdwMessage, uint32_t nColor) {
     int nMsgWordIdx;
     D2SCmdChatStartStrc aPacketBuf;
+#if D2_HARDENED
+    memset(&aPacketBuf, 0, sizeof(aPacketBuf));
+#endif
     aPacketBuf.nMessageColor = (uint8_t)nColor;
     aPacketBuf.nPacketId = '&';
     aPacketBuf.nMessageType = '\x04';

@@ -453,6 +453,9 @@ void __fastcall SendNpcMessageOrHoverText(::SGAMEDATA * pGame, D2UnitStrc * pNpc
     D2ClientStrc* pClient;
     D2HoverTextStrc* pHover;
     D2SCmdPresetTalkStrc sNpcInfoPacket;
+#if D2_HARDENED
+    memset(&sNpcInfoPacket, 0, sizeof(sNpcInfoPacket));
+#endif
     char szMessageIdStr[12];
     if ((uint16_t)nMessageId > 0 && (uint16_t)nMessageId <= 0xffff) {
       if (bSendPacket) {

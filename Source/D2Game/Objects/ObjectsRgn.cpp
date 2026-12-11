@@ -172,6 +172,9 @@ void __thiscall SendDebugMessageToEveryone(::SGAMEDATA * pThis, char * pMessage)
     };
     static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 288, "frame group __frame0_t must reproduce the Ghidra frame layout");
     __frame0_t __frame0;
+#if D2_HARDENED
+    memset(&__frame0.sPacket, 0, sizeof(__frame0.sPacket));
+#endif
     __frame0.sPacket.szName[0] = '\0';
     __frame0.sPacket.nColor = '\0';
     strcpy(__frame0.sPacket.szMessage, pMessage);

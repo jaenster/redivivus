@@ -857,6 +857,15 @@ template <class TSeed> static D2_SEED_ROLL_INLINE uint32_t D2_SeedRollLimited(TS
 #endif
 #endif
 
+// D2_HARDENED: defined in every build but the VC8 byte-match one. It guards fixes the shipped
+// code lacks (zeroing a packet's unwritten bytes before it goes on the wire, bounding a read
+// to the bytes received), so the oracle still compiles the original and every other build
+// gets the fix. Left undefined under VC8, not defined as 0: a new macro VC8 sees shifts
+// symbol numbering (D2Arch.h), and an undefined name is 0 in #if.
+#if !(defined(_MSC_VER) && _MSC_VER < 1800)
+#define D2_HARDENED 1
+#endif
+
 // A member specialization VC8 must know cannot throw, so its callers keep fewer EH states, as
 // the original's do. Other compilers require the template's own exception specification.
 #if defined(_MSC_VER) && _MSC_VER < 1800

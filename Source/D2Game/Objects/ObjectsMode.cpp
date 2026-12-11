@@ -1264,6 +1264,9 @@ BOOL __fastcall OperateFuncUseObelisk(D2ObjectOperateFnArg * pOperation) {
     bool bHasGemInInventory;
     uint32_t nCubeUnitGUID;
     D2SCmdItemAcceptStrc sPacket;
+#if D2_HARDENED
+    memset(&sPacket, 0, sizeof(sPacket));
+#endif
     D2UnitStrc* pNpc = UNIT::SUnit::GetInteractedNpc(pOperation->sArg.pGame, pOperation->pAttacker);
     D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pOperation->pAttacker, ".\\OBJECTS\\ObjMode.cpp", 0x6ec);
     D2UnitStrc* pVictimUnit = pOperation->sArg.pVictim;
@@ -3161,6 +3164,9 @@ static uint32_t __stdcall sObjmodeDispatchOperateFunc(::SGAMEDATA * pGame, uint8
 // @sourcefile .\OBJECTS\ObjMode.cpp
 int __fastcall ReceiveItemToObject(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD dwObjectGUID, DWORD dwItemGUID, uint16_t nParam) {
     D2SCmdItemAcceptStrc sPacket;
+#if D2_HARDENED
+    memset(&sPacket, 0, sizeof(sPacket));
+#endif
     D2UnitStrc* pObject = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, dwObjectGUID);
     D2UnitStrc* pPlayer = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, dwPlayerGUID);
     D2UnitStrc* pItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwItemGUID);

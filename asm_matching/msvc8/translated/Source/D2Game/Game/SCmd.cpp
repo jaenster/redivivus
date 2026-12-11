@@ -919,6 +919,9 @@ using ::D2Common::Units::GetTypeInline;
 void __fastcall SendSetSkillLevel(D2ClientStrc * pClient, D2UnitStrc * pUnit, uint16_t eSkill, uint8_t nBaseAmount, uint8_t bRemove)
 {
     D2SCmdSetSkillItemRefsStrc packet;
+#if D2_HARDENED
+    memset(&packet, 0, sizeof(packet));
+#endif
     if (!pUnit) {
       return;
     }
@@ -953,6 +956,9 @@ void __fastcall SendSetSkillLevel(D2ClientStrc * pClient, D2UnitStrc * pUnit, ui
 // 1.14d mac: 001b1a1a
 void __fastcall SendUpdateItemSkill(D2ClientStrc * pClient, uint8_t eUnitType, int32_t nUnitGUID, eD2Skills eSkill, uint8_t nNewQuantity) {
     D2SCmdSetSkillItemRefsStrc packet;
+#if D2_HARDENED
+    memset(&packet, 0, sizeof(packet));
+#endif
     packet.packetId = 0x22;
     packet.unitType = eUnitType;
     packet.unitId = nUnitGUID;
@@ -1741,6 +1747,9 @@ void __fastcall SendPlayerQuestInfo(D2ClientStrc * pClient, uint8_t nPacketId, u
 // 1.14d mac: 001b3623
 void __fastcall SendInteractionStop(D2ClientStrc * pClient, uint8_t nPacketId, char eUnitType, int32_t nMonsterGUID, uint32_t dwParam5) {
     D2SCmdInteractionStopStrc aPacket;
+#if D2_HARDENED
+    memset(&aPacket, 0, sizeof(aPacket));
+#endif
     aPacket.nUnitType = eUnitType;
     aPacket.nPacketId = nPacketId;
     aPacket.dwUnitGUID = nMonsterGUID;
@@ -1762,6 +1771,9 @@ void __fastcall SendQuestState(D2ClientStrc * pClient, D2SCmdQuestAlertStrc * pP
 // 1.14d mac: 001b36a7
 void __fastcall SendNpcTransaction(D2ClientStrc * pClient, uint8_t nPacketid, uint8_t nResult, int32_t nGold, int32_t nUnitGUID, uint8_t nTradeType) {
     D2SCmdTransactionResultsStrc sPacket;
+#if D2_HARDENED
+    memset(&sPacket, 0, sizeof(sPacket));
+#endif
     sPacket.nResult = nResult;
     sPacket.nPacketId = nPacketid;
     sPacket.nGold = nGold;
@@ -1949,6 +1961,9 @@ void __fastcall SendSyncHotkeys(D2ClientStrc * pClient, uint8_t nHotkeySlot, int
 
 void __fastcall SendLoadMonsterCof(D2ClientStrc * pClient, uint32_t dwMonSeed) {
     D2SCmdLoadMonsterCofsStrc aPacketBuf;
+#if D2_HARDENED
+    memset(&aPacketBuf, 0, sizeof(aPacketBuf));
+#endif
     aPacketBuf.nPacketId = '~';
     sQueuePacketForClient(pClient, &aPacketBuf.nPacketId, 5);
 }
@@ -1956,6 +1971,9 @@ void __fastcall SendLoadMonsterCof(D2ClientStrc * pClient, uint32_t dwMonSeed) {
 // 1.14d mac: 001b3ac0
 void __fastcall SendPortalOwnership(::SGAMEDATA * pGame, D2ClientStrc * pClient, uint32_t dwPortalObjGUID, uint32_t dwPortalGUIDArg) {
     uint8_t aPacket[29];
+#if D2_HARDENED
+    memset(aPacket, 0, sizeof(aPacket));
+#endif
     aPacket[0] = 0x82;
     D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, dwPortalObjGUID);
     aPacket[5] = 0;

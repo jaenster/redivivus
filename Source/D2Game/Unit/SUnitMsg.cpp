@@ -597,6 +597,9 @@ void __fastcall PlayerSendHoverTextToClient(D2UnitStrc * pUnit, D2ClientStrc * p
       }
 
       D2SCmdChatStartStrc sPacket;
+#if D2_HARDENED
+      memset(&sPacket, 0, sizeof(sPacket));
+#endif
       sPacket.nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
       const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
       sPacket.nPacketId = 0x26;

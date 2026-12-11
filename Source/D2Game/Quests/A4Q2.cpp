@@ -385,6 +385,9 @@ static void __fastcall InitPandemoniumAndSendState(::SGAMEDATA * pGame, D2UnitSt
 BOOL __fastcall PlayerEnterGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2ClientStrc* pClient;
     D2SCmdQuestDataStrc sPacket50;
+#if D2_HARDENED
+    memset(&sPacket50, 0, sizeof(sPacket50));
+#endif
     PLAYER::Player::CancelInteraction(pGame, pUnit);
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     pPlayerData->bCutscenePending = 1;

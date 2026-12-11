@@ -1712,6 +1712,9 @@ void __fastcall SetSuccessFinishStates(::SGAMEDATA * pGame, D2QuestGUIDStrc * pQ
 // 1.14d mac: 002168d0
 void __fastcall SendNpcInfoPacket(D2UnitStrc * pUnit, D2UnitStrc * pNpcUnit, short wNpcClassId) {
     D2SCmdPresetTalkStrc packet;
+#if D2_HARDENED
+    memset(&packet, 0, sizeof(packet));
+#endif
     D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xcca);
     packet.nId = 0x27;
     int nUnitGUIDValue;

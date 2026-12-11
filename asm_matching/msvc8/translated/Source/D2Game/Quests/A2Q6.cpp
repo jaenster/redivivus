@@ -971,6 +971,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
 // 1.14d mac: 0022987e
 void __fastcall SendTombLevelInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2SCmdQuestDataStrc sPacket;
+#if D2_HARDENED
+    memset(&sPacket, 0, sizeof(sPacket));
+#endif
     D2QuestDataStrc* pSevenTombsData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     sPacket.nPacketId = 'P';
     sPacket.nMessageType = 0xd;
@@ -1260,6 +1263,9 @@ BOOL __fastcall OperateFuncUseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
     uint32_t nOrificeGUID;
     eD2ObjectAnimMode eOrificeAnimMode;
     D2SCmdItemAcceptStrc sPacket;
+#if D2_HARDENED
+    memset(&sPacket, 0, sizeof(sPacket));
+#endif
     D2QuestDataStrc* pSevenTombsData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheSevenTombs);
     if (!pSevenTombsData) {
       return 0;
