@@ -3816,7 +3816,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004888c0	00488908	D2Client::UI::Inv::CanReturnToShop	Source/D2Client/UI/Inv	sourcemap	26	26	0	1.000	MATCH	1 refs unverified	72	0
 00488910	004889cd	D2Client::UI::Inv::HandleShopEscapeKey	Source/D2Client/UI/Inv	sourcemap	49	49	0	1.000	MATCH	15 refs unverified	189	0
 004889d0	00488afb	D2Client::UI::Inv::HandleShopMouseMove	Source/D2Client/UI/Inv	sourcemap	87	87	0	1.000	MATCH	19 refs unverified	299	0
-00488b00	00488de4	D2Client::UI::Inv::HandleShopLeftClick	Source/D2Client/UI/Inv	sourcemap	206	206	1	0.990	INSN_MATCH	34 refs unverified	736	4
+00488b00	00488de4	D2Client::UI::Inv::HandleShopLeftClick	Source/D2Client/UI/Inv	sourcemap	206	206	0	0.995	MATCH	34 refs unverified	740	0
 00488df0	00488e0e	D2Client::UI::Inv::ConsumeInputEvent	Source/D2Client/UI/Inv	sourcemap	9	9	0	1.000	MATCH		30	0
 00488e10	00488e61	D2Client::UI::Inv::sUpdateNpcButtonHighlightState	Source/D2Client/UI/Inv	sourcemap	21	21	0	1.000	MATCH	8 refs unverified	81	0
 00488e70	00488ebb	D2Client::UI::Inv::HandleShopEnterKey	Source/D2Client/UI/Inv	sourcemap	24	24	0	1.000	MATCH		75	0
@@ -3888,7 +3888,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0048b7c0	0048ba47	D2Client::UI::Inv::HandleMercInvLeftClick	Source/D2Client/UI/Inv	sourcemap	211	211	0	1.000	MATCH	11 refs unverified	647	0
 0048ba50	0048bbd5	D2Client::UI::Inv::HandleMercInvMouseMove	Source/D2Client/UI/Inv	sourcemap	121	121	0	1.000	MATCH	17 refs unverified	389	0
 0048bbe0	0048bc07	D2Client::UI::Inv::CloseScrollOfWhatever	Source/D2Client/UI/Inv	sourcemap	13	13	0	1.000	MATCH	2 refs unverified	39	0
-0048bc10	0048bd79	D2Client::UI::Inv::DrawRecipeScroll	Source/D2Client/UI/Inv	sourcemap	101	101	1	0.990	INSN_MATCH	18 refs unverified	357	4
+0048bc10	0048bd79	D2Client::UI::Inv::DrawRecipeScroll	Source/D2Client/UI/Inv	sourcemap	101	101	0	1.000	MATCH	18 refs unverified	361	0
 0048bd80	0048bde9	D2Client::UI::Inv::HandleRecipeScrollClick	Source/D2Client/UI/Inv	sourcemap	38	38	0	1.000	MATCH	2 refs unverified	105	0
 0048bdf0	0048bdf3	D2Client::UI::Inv::PanelKey2	Source/D2Client/UI/Inv	sourcemap	1	1	0	1.000	MATCH		3	0
 0048be00	0048be77	D2Client::UI::Inv::ExtractTextBetweenBrackets	Source/D2Client/UI/Inv	sourcemap	41	41	0	1.000	MATCH		119	0
@@ -3898,7 +3898,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0048cff0	0048d1cb	D2Client::UI::Inv::ShowBookTooltip	Source/D2Client/UI/Inv	sourcemap	129	129	0	0.992	MATCH	11 refs unverified	475	0
 0048d1d0	0048db71	D2Client::UI::Inv::ItemBuildSetItemTooltip	Source/D2Client/UI/Inv	sourcemap	638	638	0	0.998	MATCH	42 refs unverified	2465	0
 0048db80	0048dd83	D2Client::UI::Inv::ShowTransmogrifyTooltip	Source/D2Client/UI/Inv	sourcemap	136	136	0	0.993	MATCH	9 refs unverified	515	0
-0048dd90	0048edf0	D2Client::UI::Inv::LoadItemDesc	Source/D2Client/UI/Inv	sourcemap	1074	1074	4	0.995	INSN_MATCH	91 refs unverified	4053	16
+0048dd90	0048edf0	D2Client::UI::Inv::LoadItemDesc	Source/D2Client/UI/Inv	sourcemap	1074	1074	1	0.998	INSN_MATCH	91 refs unverified	4065	4
 0048edf0	0048ffd7	D2Client::UI::Inv::DrawInventory	Source/D2Client/UI/Inv	sourcemap	1338	1338	0	1.000	MATCH	244 refs unverified	4583	0
 0048ffe0	00490779	D2Client::UI::Inv::sClickItemLeft	Source/D2Client/UI/Inv	sourcemap	663	663	0	0.998	MATCH	16 refs unverified	1945	0
 00490780	00490b9c	D2Client::UI::Inv::EquipItemRight	Source/D2Client/UI/Inv	sourcemap	342	342	0	1.000	MATCH	10 refs unverified	1020	0

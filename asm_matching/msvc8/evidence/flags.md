@@ -350,6 +350,36 @@ What it does settle:
   its TU's code, a few counts between 0 and 63): if one count brings the
   match back, the source is right and the edit only moved the phase.
 
+Symbol-count sensitive, their TUs untouched: the crashy names and file split
+took seven crashy declarations out of Fog.h and one out of Game.h (they now
+live in crashy's own public headers), which moved the phase of every TU
+including those headers. These functions matched before and differ after,
+each `INSN_MATCH` (same instructions, other registers); none is in crashy:
+
+```
+00439210  D2Launch::CharSel::UpdateSelectedCharDisplay
+0048dd90  D2Client::UI::Inv::LoadItemDesc
+0049c9c0  D2Client::UI::Waypoint::DrawWaypoint
+004bfdd0  D2Client::UI::UseItem::TextDrawCashDisplay
+004e89a0  D2Client::UI::SkillDesc::CalcElemDamageRange
+00504570  D2Win::Src::D2Comp::AllocTxtItems
+0051d370  Bnclient::BnSend::NewsSaveToCache
+0060a9d0  D2CMP::SRC::GfxHash::UnlinkCacheEntry
+0061fcf0  D2Common::DATATBLS::LvlTbls::AllocTxtAutomap
+00633730  D2Common::DATATBLS::ItemTbls::AllocTxtMagicAffixes
+00633f40  D2Common::DATATBLS::ItemTbls::AllocTxtRareAffixes
+006571a0  D2Common::DATATBLS::MonsterTbls::AllocTxtMonstats2
+0065adc0  D2Common::DATATBLS::TokTbls::AllocTxtPlrmodePlrtype
+00661b20  D2Common::DATATBLS::MissileTbls::AllocTxtMissiles
+006b8950  D2Direct3D::Renderer::DrawWallTileWithPerspective
+```
+
+Keeping the seven Fog.h declarations under their new names (same count)
+brought all but 0049c9c0 and 004bfdd0 back, and putting one declaration back
+into Game.h made the Waypoint and UseItem objects identical again: the source
+is right, the phase moved. They are not recovered by padding declarations;
+the next header edit that shifts these TUs' phase may bring them back.
+
 ## Per-TU flag sweep - done, nothing adopted
 
 Each candidate flag appended to the defaults for the whole tree (rows of
