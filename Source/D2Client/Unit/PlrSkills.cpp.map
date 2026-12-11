@@ -258,7 +258,7 @@
         "GetBaseStatValue",
         "D2GetSkillCalc",
         "DrlgRoomGetLevelIdFromRoom",
-        "CMD_InitKeyConfigUI"
+        "InitKeyConfigUI"
       ],
       "usedTypes": [
         "D2RoomStrc",

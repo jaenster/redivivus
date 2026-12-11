@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/CtrlConfig.cpp",
   "functions": [
     {
-      "name": "UI_InitializeStatDescriptionPointers",
+      "name": "InitStatDescriptionPointers",
       "address": "004a43e0",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_InitializeStatDescriptionPointers",
+        "InitStatDescriptionPointers",
         "CLIENT_CheckExpansion"
       ],
       "dh": "fcd9e25a"
     },
     {
-      "name": "UI_GetControlConfigRowCount",
+      "name": "GetControlConfigRowCount",
       "address": "004a44c0",
       "lines": [
         {
@@ -30,7 +30,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GetControlConfigRowCount"
+        "GetControlConfigRowCount"
       ],
       "usedTypes": [
         "int64_t",
@@ -39,7 +39,7 @@
       "dh": "46a7d7f2"
     },
     {
-      "name": "UI_ScrollConfigListVertical",
+      "name": "ScrollConfigListVertical",
       "address": "004a4500",
       "lines": [
         {
@@ -49,8 +49,8 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_ScrollConfigListVertical",
-        "UI_GetControlConfigRowCount"
+        "ScrollConfigListVertical",
+        "GetControlConfigRowCount"
       ],
       "usedTypes": [
         "int32_t",
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "name": "UI_ScrollConfigListHorizontal",
+      "name": "ScrollConfigListHorizontal",
       "address": "004a45c0",
       "lines": [
         {
@@ -75,8 +75,8 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_ScrollConfigListHorizontal",
-        "UI_GetControlConfigRowCount"
+        "ScrollConfigListHorizontal",
+        "GetControlConfigRowCount"
       ],
       "usedTypes": [
         "int32_t",
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "name": "UI_GetControlConfigRowAtY",
+      "name": "sGetControlConfigRowAtY",
       "address": "004a4720",
       "lines": [
         {
@@ -101,7 +101,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GetControlConfigRowAtY"
+        "sGetControlConfigRowAtY"
       ],
       "usedTypes": [
         "int32_t"
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "name": "UI_IsMouseInRightColumn",
+      "name": "IsMouseInRightColumn",
       "address": "004a4780",
       "lines": [
         {
@@ -125,7 +125,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_IsMouseInRightColumn"
+        "IsMouseInRightColumn"
       ],
       "usedTypes": [
         "int32_t",
@@ -140,7 +140,7 @@
       ]
     },
     {
-      "name": "UI_GetControlConfigTabIndex",
+      "name": "sGetControlConfigTabIndex",
       "address": "004a47c0",
       "lines": [
         {
@@ -150,7 +150,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GetControlConfigTabIndex"
+        "sGetControlConfigTabIndex"
       ],
       "usedTypes": [
         "int32_t",
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "name": "UI_IsMouseInControlConfigArea",
+      "name": "sIsMouseInControlConfigArea",
       "address": "004a47f0",
       "lines": [
         {
@@ -179,7 +179,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_IsMouseInControlConfigArea"
+        "sIsMouseInControlConfigArea"
       ],
       "usedTypes": [
         "int32_t"
@@ -197,7 +197,7 @@
       ]
     },
     {
-      "name": "UI_IsMouseOnUpArrow",
+      "name": "sIsMouseOnUpArrow",
       "address": "004a4860",
       "lines": [
         {
@@ -207,7 +207,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_IsMouseOnUpArrow"
+        "sIsMouseOnUpArrow"
       ],
       "usedTypes": [
         "int32_t"
@@ -225,7 +225,7 @@
       ]
     },
     {
-      "name": "UI_IsMouseOnDownArrow",
+      "name": "sIsMouseOnDownArrow",
       "address": "004a48b0",
       "lines": [
         {
@@ -235,7 +235,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_IsMouseOnDownArrow"
+        "sIsMouseOnDownArrow"
       ],
       "usedTypes": [
         "int32_t"
@@ -253,7 +253,7 @@
       ]
     },
     {
-      "name": "UI_IsMouseOnScrollBar",
+      "name": "sIsMouseOnScrollBar",
       "address": "004a4900",
       "lines": [
         {
@@ -263,7 +263,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_IsMouseOnScrollBar"
+        "sIsMouseOnScrollBar"
       ],
       "usedTypes": [
         "int32_t"
@@ -281,7 +281,7 @@
       ]
     },
     {
-      "name": "UI_IsMouseOnScrollThumb",
+      "name": "sIsMouseOnScrollThumb",
       "address": "004a4950",
       "lines": [
         {
@@ -291,7 +291,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_IsMouseOnScrollThumb"
+        "sIsMouseOnScrollThumb"
       ],
       "usedTypes": [
         "int32_t"
@@ -309,7 +309,7 @@
       ]
     },
     {
-      "name": "UI_IsMouseBelowScrollThumb",
+      "name": "sIsMouseBelowScrollThumb",
       "address": "004a49a0",
       "lines": [
         {
@@ -319,7 +319,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_IsMouseBelowScrollThumb"
+        "sIsMouseBelowScrollThumb"
       ],
       "usedTypes": [
         "int32_t"
@@ -337,7 +337,7 @@
       ]
     },
     {
-      "name": "UI_IsMouseOverControlConfigTab",
+      "name": "IsMouseOverControlConfigTab",
       "address": "004a4a00",
       "lines": [
         {
@@ -347,8 +347,8 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GetControlConfigTabIndex",
-        "UI_IsMouseOverControlConfigTab"
+        "sGetControlConfigTabIndex",
+        "IsMouseOverControlConfigTab"
       ],
       "usedTypes": [
         "int32_t"
@@ -366,7 +366,7 @@
       ]
     },
     {
-      "name": "UI_IsControlConfigCellClickable",
+      "name": "sIsControlConfigCellClickable",
       "address": "004a4a10",
       "lines": [
         {
@@ -376,9 +376,9 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_IsControlConfigCellClickable",
-        "UI_IsMouseInControlConfigArea",
-        "UI_GetControlConfigRowAtY"
+        "sIsControlConfigCellClickable",
+        "sIsMouseInControlConfigArea",
+        "sGetControlConfigRowAtY"
       ],
       "usedTypes": [
         "int32_t",
@@ -397,7 +397,7 @@
       ]
     },
     {
-      "name": "UI_IsMouseOverActiveControlConfigButton",
+      "name": "IsMouseOverActiveControlConfigButton",
       "address": "004a4a80",
       "lines": [
         {
@@ -407,8 +407,8 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_IsMouseOverActiveControlConfigButton",
-        "UI_GetControlConfigTabIndex"
+        "IsMouseOverActiveControlConfigButton",
+        "sGetControlConfigTabIndex"
       ],
       "usedTypes": [
         "int32_t"
@@ -426,7 +426,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004a4aa0",
+      "name": "AreOtherControlConfigRegionsIdle",
       "address": "004a4aa0",
       "lines": [
         {
@@ -436,7 +436,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "Unreferenced_004a4aa0"
+        "AreOtherControlConfigRegionsIdle"
       ],
       "usedTypes": [
         "int32_t",
@@ -451,7 +451,7 @@
       ]
     },
     {
-      "name": "UI_UpdateConfigControlsState",
+      "name": "UpdateConfigControlsState",
       "address": "004a4ad0",
       "lines": [
         {
@@ -461,20 +461,20 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_UpdateConfigControlsState",
-        "UI_IsMouseInControlConfigArea",
-        "UI_IsMouseOnUpArrow",
-        "UI_IsMouseOnDownArrow",
-        "UI_IsMouseOnScrollBar",
-        "UI_IsMouseOnScrollThumb",
-        "UI_IsMouseBelowScrollThumb",
-        "UI_GetControlConfigTabIndex",
-        "UI_ScrollConfigListHorizontal",
-        "UI_GetControlConfigRowAtY",
-        "UI_IsMouseInRightColumn",
+        "UpdateConfigControlsState",
+        "sIsMouseInControlConfigArea",
+        "sIsMouseOnUpArrow",
+        "sIsMouseOnDownArrow",
+        "sIsMouseOnScrollBar",
+        "sIsMouseOnScrollThumb",
+        "sIsMouseBelowScrollThumb",
+        "sGetControlConfigTabIndex",
+        "ScrollConfigListHorizontal",
+        "sGetControlConfigRowAtY",
+        "IsMouseInRightColumn",
         "GetTickCount",
-        "UI_GetControlConfigRowCount",
-        "UI_ScrollConfigListVertical"
+        "GetControlConfigRowCount",
+        "ScrollConfigListVertical"
       ],
       "usedTypes": [
         "int32_t",
@@ -494,7 +494,7 @@
       ]
     },
     {
-      "name": "UI_GetConfigControlTextColor",
+      "name": "sGetConfigControlTextColor",
       "address": "004a4fa0",
       "lines": [
         {
@@ -504,8 +504,8 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GetConfigControlTextColor",
-        "CMD_IsCommandBound"
+        "sGetConfigControlTextColor",
+        "IsCommandBound"
       ],
       "usedTypes": [
         "int32_t",
@@ -524,7 +524,7 @@
       ]
     },
     {
-      "name": "UIAction_ResetKeyBindingsToDefaults",
+      "name": "UIActionResetKeyBindingsToDefaults",
       "address": "004a5010",
       "lines": [
         {
@@ -534,13 +534,13 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UIAction_ResetKeyBindingsToDefaults",
-        "CMD_ResetKeyBindingsToDefaults"
+        "UIActionResetKeyBindingsToDefaults",
+        "ResetKeyBindingsToDefaults"
       ],
       "dh": "7c2300e6"
     },
     {
-      "name": "CONTROLCONFIG_SaveAndCancel",
+      "name": "ControlConfigSaveAndCancel",
       "address": "004a5020",
       "lines": [
         {
@@ -550,15 +550,15 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "CONTROLCONFIG_SaveAndCancel",
-        "CMD_SaveKeyBindings",
+        "ControlConfigSaveAndCancel",
+        "SaveKeyBindings",
         "SetUIFlag",
-        "ESCMENU_RestoreUIState"
+        "RestoreUIState"
       ],
       "dh": "8eab89d0"
     },
     {
-      "name": "CONTROLCONFIG_RevertAndClose",
+      "name": "ControlConfigRevertAndClose",
       "address": "004a5040",
       "lines": [
         {
@@ -568,15 +568,15 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "CONTROLCONFIG_RevertAndClose",
-        "CMD_RevertKeyBindings",
+        "ControlConfigRevertAndClose",
+        "RevertKeyBindings",
         "SetUIFlag",
-        "ESCMENU_ShowMenu"
+        "ShowMenu"
       ],
       "dh": "3b8a39f8"
     },
     {
-      "name": "CONTROLCONFIG_CalculateColumnBounds",
+      "name": "ControlConfigCalcColumnBounds",
       "address": "004a5060",
       "lines": [
         {
@@ -586,7 +586,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "CONTROLCONFIG_CalculateColumnBounds",
+        "ControlConfigCalcColumnBounds",
         "SetAndReturnLastFont",
         "GetLocaleString",
         "DrawText0"
@@ -599,7 +599,7 @@
       "dh": "f73204f6"
     },
     {
-      "name": "CONTROLCONFIG_Initialize",
+      "name": "ControlConfigInit",
       "address": "004a5190",
       "lines": [
         {
@@ -609,16 +609,16 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "CONTROLCONFIG_Initialize",
-        "UI_InitializeStatDescriptionPointers",
+        "ControlConfigInit",
+        "InitStatDescriptionPointers",
         "sprintf",
         "IMAGE_LoadDC6Ex",
-        "CONTROLCONFIG_CalculateColumnBounds"
+        "ControlConfigCalcColumnBounds"
       ],
       "dh": "77264182"
     },
     {
-      "name": "CONTROLCONFIG_Cleanup",
+      "name": "ControlConfigShutdown",
       "address": "004a51e0",
       "lines": [
         {
@@ -628,13 +628,13 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "CONTROLCONFIG_Cleanup",
+        "ControlConfigShutdown",
         "DC6_FreeAndDelete"
       ],
       "dh": "0108e6db"
     },
     {
-      "name": "CONTROLCONFIG_OnToggleUI",
+      "name": "ControlConfigOnToggleUI",
       "address": "004a5200",
       "lines": [
         {
@@ -644,13 +644,13 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "CONTROLCONFIG_OnToggleUI",
-        "UI_InitializeStatDescriptionPointers",
-        "CMD_AcceptKeyBindings",
-        "CMD_ToggleKeyConfigMode",
+        "ControlConfigOnToggleUI",
+        "InitStatDescriptionPointers",
+        "AcceptKeyBindings",
+        "ToggleKeyConfigMode",
         "ClearInGameUIFlags",
         "SELECT_UpdateUnitSelection",
-        "CONTROLCONFIG_CalculateColumnBounds",
+        "ControlConfigCalcColumnBounds",
         "GAMEDATA_RegisterEventHandlers",
         "ClearSelectedUnit"
       ],
@@ -666,7 +666,7 @@
       ]
     },
     {
-      "name": "DRAW_ConfigControlsMenu",
+      "name": "DrawConfigControlsMenu",
       "address": "004a5270",
       "lines": [
         {
@@ -676,18 +676,18 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_ConfigControlsMenu",
+        "DrawConfigControlsMenu",
         "GetMouseX",
         "GetMouseY",
-        "UI_InitializeStatDescriptionPointers",
-        "UI_UpdateConfigControlsState",
+        "InitStatDescriptionPointers",
+        "UpdateConfigControlsState",
         "SetAndReturnLastFont",
         "D2GFX_DrawSolidRectExBySize",
-        "DRAW_Direct_RectFrame",
+        "DrawDirectRectFrame",
         "GetLocaleString",
         "D2WinFontDrawText",
-        "UI_GetConfigControlTextColor",
-        "CMD_GetKeyNameForCommand",
+        "sGetConfigControlTextColor",
+        "GetKeyNameForCommand",
         "memset",
         "DrawImage",
         "GetTickCount",
@@ -716,7 +716,7 @@
       "calledFunctions": [
         "InitConfigUiFlags",
         "GAMEDATA_GetExitFlag3",
-        "UI_UpdateConfigControlsState",
+        "UpdateConfigControlsState",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -731,7 +731,7 @@
       ]
     },
     {
-      "name": "INPUT_SkillTreeScroll",
+      "name": "InputSkillTreeScroll",
       "address": "004a59d0",
       "lines": [
         {
@@ -741,9 +741,9 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_SkillTreeScroll",
+        "InputSkillTreeScroll",
         "GAMEDATA_GetExitFlag3",
-        "UI_ScrollConfigListVertical",
+        "ScrollConfigListVertical",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain"
       ],
@@ -759,7 +759,7 @@
       ]
     },
     {
-      "name": "INPUT_SkillTreeNavigateUp",
+      "name": "InputSkillTreeNavigateUp",
       "address": "004a5a40",
       "lines": [
         {
@@ -769,9 +769,9 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_SkillTreeNavigateUp",
+        "InputSkillTreeNavigateUp",
         "GAMEDATA_GetExitFlag3",
-        "UI_ScrollConfigListHorizontal",
+        "ScrollConfigListHorizontal",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain"
       ],
@@ -788,7 +788,7 @@
       ]
     },
     {
-      "name": "INPUT_SkillTreeNavigateDown",
+      "name": "InputSkillTreeNavigateDown",
       "address": "004a5ab0",
       "lines": [
         {
@@ -798,9 +798,9 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_SkillTreeNavigateDown",
+        "InputSkillTreeNavigateDown",
         "GAMEDATA_GetExitFlag3",
-        "UI_ScrollConfigListHorizontal",
+        "ScrollConfigListHorizontal",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain"
       ],
@@ -817,7 +817,7 @@
       ]
     },
     {
-      "name": "INPUT_ConfigToggleLeft",
+      "name": "InputConfigToggleLeft",
       "address": "004a5b30",
       "lines": [
         {
@@ -827,7 +827,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_ConfigToggleLeft",
+        "InputConfigToggleLeft",
         "GAMEDATA_GetExitFlag3",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain"
@@ -844,7 +844,7 @@
       ]
     },
     {
-      "name": "INPUT_ConfigToggleRight",
+      "name": "InputConfigToggleRight",
       "address": "004a5b90",
       "lines": [
         {
@@ -854,7 +854,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_ConfigToggleRight",
+        "InputConfigToggleRight",
         "GAMEDATA_GetExitFlag3",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain"
@@ -871,7 +871,7 @@
       ]
     },
     {
-      "name": "INPUT_ConfigAcceptBinding",
+      "name": "InputConfigAcceptBinding",
       "address": "004a5bf0",
       "lines": [
         {
@@ -881,9 +881,9 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_ConfigAcceptBinding",
+        "InputConfigAcceptBinding",
         "GAMEDATA_GetExitFlag3",
-        "CMD_UnbindCommand",
+        "UnbindCommand",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain"
       ],
@@ -899,7 +899,7 @@
       ]
     },
     {
-      "name": "INPUT_ConfigCancel",
+      "name": "InputConfigCancel",
       "address": "004a5c70",
       "lines": [
         {
@@ -909,11 +909,11 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_ConfigCancel",
+        "InputConfigCancel",
         "GAMEDATA_GetExitFlag3",
-        "CMD_RevertKeyBindings",
+        "RevertKeyBindings",
         "SetUIFlag",
-        "ESCMENU_ShowMenu",
+        "ShowMenu",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain"
       ],
@@ -929,7 +929,7 @@
       ]
     },
     {
-      "name": "UI_ConfigKeyBindModeEnable",
+      "name": "ConfigKeyBindModeEnable",
       "address": "004a5d00",
       "lines": [
         {
@@ -939,8 +939,8 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_ConfigKeyBindModeEnable",
-        "UI_UnregisterHandlersForPanel",
+        "ConfigKeyBindModeEnable",
+        "UnregisterHandlersForPanel",
         "GetHwnd",
         "MESSAGE_RegisterEventHandlerBatch"
       ],
@@ -950,7 +950,7 @@
       "dh": "43572a0b"
     },
     {
-      "name": "UI_ConfigKeyBindModeDisable",
+      "name": "ConfigKeyBindModeDisable",
       "address": "004a5d70",
       "lines": [
         {
@@ -960,10 +960,10 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_ConfigKeyBindModeDisable",
+        "ConfigKeyBindModeDisable",
         "GetHwnd",
         "MESSAGE_UnregisterEventHandlerBatch",
-        "DRAW_RegisterDrawHandlers"
+        "DrawRegisterDrawHandlers"
       ],
       "usedTypes": [
         "int32_t"
@@ -977,7 +977,7 @@
       ]
     },
     {
-      "name": "UI_ConfigKeyBindModeCancelAndRevert",
+      "name": "ConfigKeyBindModeCancelAndRevert",
       "address": "004a5de0",
       "lines": [
         {
@@ -987,11 +987,11 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_ConfigKeyBindModeCancelAndRevert",
+        "ConfigKeyBindModeCancelAndRevert",
         "GetHwnd",
         "MESSAGE_UnregisterEventHandlerBatch",
-        "CMD_RevertKeyBindings",
-        "CMD_ToggleKeyConfigMode",
+        "RevertKeyBindings",
+        "ToggleKeyConfigMode",
         "GAMEDATA_RegisterEventHandlers",
         "ClearSelectedUnit"
       ],
@@ -1001,7 +1001,7 @@
       "dh": "e4ff8385"
     },
     {
-      "name": "UI_ConfigHandleMouseClick",
+      "name": "sConfigHandleMouseClick",
       "address": "004a5e60",
       "lines": [
         {
@@ -1011,11 +1011,11 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_ConfigHandleMouseClick",
-        "UI_IsControlConfigCellClickable",
-        "UI_ConfigKeyBindModeEnable",
+        "sConfigHandleMouseClick",
+        "sIsControlConfigCellClickable",
+        "ConfigKeyBindModeEnable",
         "SOUND_PlaySound",
-        "UI_GetControlConfigTabIndex"
+        "sGetControlConfigTabIndex"
       ],
       "usedTypes": [
         "int32_t",
@@ -1034,7 +1034,7 @@
       ]
     },
     {
-      "name": "INPUT_ConfigMouseDown",
+      "name": "InputConfigMouseDown",
       "address": "004a5f10",
       "lines": [
         {
@@ -1044,10 +1044,10 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_ConfigMouseDown",
+        "InputConfigMouseDown",
         "GAMEDATA_GetExitFlag3",
-        "UI_ConfigHandleMouseClick",
-        "UI_UpdateConfigControlsState",
+        "sConfigHandleMouseClick",
+        "UpdateConfigControlsState",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1063,7 +1063,7 @@
       ]
     },
     {
-      "name": "INPUT_ConfigConfirmEntry",
+      "name": "InputConfigConfirmEntry",
       "address": "004a5f70",
       "lines": [
         {
@@ -1073,9 +1073,9 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_ConfigConfirmEntry",
+        "InputConfigConfirmEntry",
         "GAMEDATA_GetExitFlag3",
-        "UI_ConfigKeyBindModeEnable",
+        "ConfigKeyBindModeEnable",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain"
       ],
@@ -1091,7 +1091,7 @@
       ]
     },
     {
-      "name": "INPUT_ConfigScreenOpen",
+      "name": "InputConfigScreenOpen",
       "address": "004a6000",
       "lines": [
         {
@@ -1101,12 +1101,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_ConfigScreenOpen",
+        "InputConfigScreenOpen",
         "GAMEDATA_GetExitFlag3",
         "GetHwnd",
         "MESSAGE_UnregisterEventHandlerBatch",
-        "DRAW_RegisterDrawHandlers",
-        "UI_UpdateConfigControlsState",
+        "DrawRegisterDrawHandlers",
+        "UpdateConfigControlsState",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1123,7 +1123,7 @@
       ]
     },
     {
-      "name": "INPUT_ConfigKeyBind",
+      "name": "InputConfigKeyBind",
       "address": "004a60b0",
       "lines": [
         {
@@ -1133,11 +1133,11 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_ConfigKeyBind",
+        "InputConfigKeyBind",
         "GAMEDATA_GetExitFlag3",
-        "UI_ConfigKeyBindModeDisable",
+        "ConfigKeyBindModeDisable",
         "SOUND_PlaySound",
-        "CMD_SetKeyBinding",
+        "SetKeyBinding",
         "GetTickCount",
         "SMsgBreakHandlerChain"
       ],
@@ -1153,7 +1153,7 @@
       ]
     },
     {
-      "name": "INPUT_ConfigKeyBindAlternate",
+      "name": "InputConfigKeyBindAlternate",
       "address": "004a61a0",
       "lines": [
         {
@@ -1163,10 +1163,10 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_ConfigKeyBindAlternate",
+        "InputConfigKeyBindAlternate",
         "GAMEDATA_GetExitFlag3",
-        "CMD_SetKeyBinding",
-        "UI_ConfigKeyBindModeDisable",
+        "SetKeyBinding",
+        "ConfigKeyBindModeDisable",
         "SOUND_PlaySound",
         "GetTickCount",
         "SMsgBreakHandlerChain"
@@ -1183,7 +1183,7 @@
       ]
     },
     {
-      "name": "UI_ConfigSetKeyBinding",
+      "name": "ConfigSetKeyBinding",
       "address": "004a6260",
       "lines": [
         {
@@ -1193,11 +1193,11 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_ConfigSetKeyBinding",
-        "CMD_SetKeyBinding",
+        "ConfigSetKeyBinding",
+        "SetKeyBinding",
         "GetHwnd",
         "MESSAGE_UnregisterEventHandlerBatch",
-        "DRAW_RegisterDrawHandlers",
+        "DrawRegisterDrawHandlers",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -1213,7 +1213,7 @@
       ]
     },
     {
-      "name": "INPUT_ConfigMouseClick",
+      "name": "InputConfigMouseClick",
       "address": "004a6310",
       "lines": [
         {
@@ -1223,9 +1223,9 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_ConfigMouseClick",
+        "InputConfigMouseClick",
         "GAMEDATA_GetExitFlag3",
-        "UI_ConfigSetKeyBinding",
+        "ConfigSetKeyBinding",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1240,7 +1240,7 @@
       ]
     },
     {
-      "name": "INPUT_ConfigMouseButtonHandler",
+      "name": "InputConfigMouseButtonHandler",
       "address": "004a6350",
       "lines": [
         {
@@ -1250,9 +1250,9 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_ConfigMouseButtonHandler",
+        "InputConfigMouseButtonHandler",
         "GAMEDATA_GetExitFlag3",
-        "UI_ConfigSetKeyBinding",
+        "ConfigSetKeyBinding",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1268,7 +1268,7 @@
       ]
     },
     {
-      "name": "INPUT_ConfigMouseWheelScroll",
+      "name": "InputConfigMouseWheelScroll",
       "address": "004a63b0",
       "lines": [
         {
@@ -1278,11 +1278,11 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_ConfigMouseWheelScroll",
+        "InputConfigMouseWheelScroll",
         "GAMEDATA_GetExitFlag3",
-        "CMD_SetKeyBinding",
+        "SetKeyBinding",
         "GetTickCount",
-        "UI_ConfigKeyBindModeDisable",
+        "ConfigKeyBindModeDisable",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1297,7 +1297,7 @@
       ]
     },
     {
-      "name": "StaticInit_gnUICtrlConfigScrollPosition",
+      "name": "StaticInitGnUICtrlConfigScrollPosition",
       "address": "006cace0",
       "lines": [
         {
@@ -1307,7 +1307,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "StaticInit_gnUICtrlConfigScrollPosition"
+        "StaticInitGnUICtrlConfigScrollPosition"
       ],
       "dh": "bf08645d"
     }

@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/LevelUp.cpp",
   "functions": [
     {
-      "name": "UI_LoadLevelUpPanelImages",
+      "name": "LoadLevelUpPanelImages",
       "address": "004a6460",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_LoadLevelUpPanelImages",
-        "ARCHIVE_LoadOverlayImageUsedInGame"
+        "LoadLevelUpPanelImages",
+        "ArchiveLoadOverlayImageUsedInGame"
       ],
       "dh": "64c704e2"
     },
     {
-      "name": "UI_FreeLevelUpPanelImages",
+      "name": "FreeLevelUpPanelImages",
       "address": "004a6480",
       "lines": [
         {
@@ -30,13 +30,13 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_FreeLevelUpPanelImages",
+        "FreeLevelUpPanelImages",
         "DC6_FreeAndDelete"
       ],
       "dh": "d1a3be8f"
     },
     {
-      "name": "UI_UpdateNewStatSkillIcons",
+      "name": "UpdateNewStatSkillIcons",
       "address": "004a64c0",
       "lines": [
         {
@@ -46,7 +46,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_UpdateNewStatSkillIcons",
+        "UpdateNewStatSkillIcons",
         "GetUIFlag",
         "GetPlayerUnit_UI",
         "GetUnitStat",
@@ -60,7 +60,7 @@
       "dh": "2a63d39c"
     },
     {
-      "name": "UI_IsMouseOnStatButton",
+      "name": "IsMouseOnStatButton",
       "address": "004a6580",
       "lines": [
         {
@@ -70,7 +70,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_IsMouseOnStatButton"
+        "IsMouseOnStatButton"
       ],
       "usedTypes": [
         "int32_t"
@@ -92,7 +92,7 @@
       ]
     },
     {
-      "name": "UI_GetNewStatPointsCount",
+      "name": "GetNewStatPointsCount",
       "address": "004a65e0",
       "lines": [
         {
@@ -102,14 +102,14 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GetNewStatPointsCount",
+        "GetNewStatPointsCount",
         "GetMouseX",
         "GetMouseY"
       ],
       "dh": "ab1e93aa"
     },
     {
-      "name": "UI_IsMouseOnSkillButton",
+      "name": "IsMouseOnSkillButton",
       "address": "004a6630",
       "lines": [
         {
@@ -119,7 +119,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_IsMouseOnSkillButton"
+        "IsMouseOnSkillButton"
       ],
       "usedTypes": [
         "int32_t"
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "name": "UI_GetNewSkillPointsCount",
+      "name": "GetNewSkillPointsCount",
       "address": "004a6690",
       "lines": [
         {
@@ -151,14 +151,14 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GetNewSkillPointsCount",
+        "GetNewSkillPointsCount",
         "GetMouseX",
         "GetMouseY"
       ],
       "dh": "eb44c7e6"
     },
     {
-      "name": "INPUT_StatScreenButtonDown",
+      "name": "InputStatScreenButtonDown",
       "address": "004a66e0",
       "lines": [
         {
@@ -168,15 +168,15 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_StatScreenButtonDown",
+        "InputStatScreenButtonDown",
         "GetResolutionMode",
         "GetUIFlag",
-        "DRAW_GetTypeOfBorder",
-        "UI_GetNewStatPointsCount",
-        "UI_IsMouseOnStatButton",
+        "DrawGetTypeOfBorder",
+        "GetNewStatPointsCount",
+        "IsMouseOnStatButton",
         "SOUND_PlaySound",
         "UI_HandleCursorMouseMove",
-        "NPCMENU_IsNpcMenuStateActive",
+        "IsNpcMenuStateActive",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "name": "INPUT_SkillTreeButtonDown",
+      "name": "InputSkillTreeButtonDown",
       "address": "004a6790",
       "lines": [
         {
@@ -203,15 +203,15 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_SkillTreeButtonDown",
+        "InputSkillTreeButtonDown",
         "GetResolutionMode",
         "GetUIFlag",
-        "DRAW_GetTypeOfBorder",
-        "UI_GetNewSkillPointsCount",
-        "UI_IsMouseOnSkillButton",
+        "DrawGetTypeOfBorder",
+        "GetNewSkillPointsCount",
+        "IsMouseOnSkillButton",
         "SOUND_PlaySound",
         "UI_HandleCursorMouseMove",
-        "NPCMENU_IsNpcMenuStateActive",
+        "IsNpcMenuStateActive",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -228,7 +228,7 @@
       ]
     },
     {
-      "name": "INPUT_StatScreenButtonUp",
+      "name": "InputStatScreenButtonUp",
       "address": "004a6840",
       "lines": [
         {
@@ -238,15 +238,15 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_StatScreenButtonUp",
+        "InputStatScreenButtonUp",
         "GetResolutionMode",
         "GetUIFlag",
         "UI_HandleCursorMouseUp",
-        "UI_GetNewStatPointsCount",
+        "GetNewStatPointsCount",
         "SetUIFlag",
         "SMsgBreakHandlerChain",
-        "DRAW_GetTypeOfBorder",
-        "UI_IsMouseOnStatButton"
+        "DrawGetTypeOfBorder",
+        "IsMouseOnStatButton"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -261,7 +261,7 @@
       ]
     },
     {
-      "name": "INPUT_SkillTreeButtonUp",
+      "name": "InputSkillTreeButtonUp",
       "address": "004a6920",
       "lines": [
         {
@@ -271,15 +271,15 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_SkillTreeButtonUp",
+        "InputSkillTreeButtonUp",
         "GetResolutionMode",
         "GetUIFlag",
         "UI_HandleCursorMouseUp",
-        "UI_GetNewSkillPointsCount",
+        "GetNewSkillPointsCount",
         "SetUIFlag",
         "SMsgBreakHandlerChain",
-        "DRAW_GetTypeOfBorder",
-        "UI_IsMouseOnSkillButton"
+        "DrawGetTypeOfBorder",
+        "IsMouseOnSkillButton"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -295,7 +295,7 @@
       ]
     },
     {
-      "name": "UI_CanAllocateStatPoint",
+      "name": "CanAllocStatPoint",
       "address": "004a6a00",
       "lines": [
         {
@@ -305,7 +305,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_CanAllocateStatPoint",
+        "CanAllocStatPoint",
         "GetUIFlag"
       ],
       "usedTypes": [
@@ -320,7 +320,7 @@
       ]
     },
     {
-      "name": "UI_DrawLevelUpButtonLeft",
+      "name": "DrawLevelUpButtonLeft",
       "address": "004a6a70",
       "lines": [
         {
@@ -330,10 +330,10 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_DrawLevelUpButtonLeft",
+        "DrawLevelUpButtonLeft",
         "GetResolutionMode",
         "memset",
-        "UI_GetNewStatPointsCount",
+        "GetNewStatPointsCount",
         "GetUIFlag",
         "GetLocaleString",
         "TextTooltipSetAttributes",
@@ -347,7 +347,7 @@
       "dh": "a07cdf94"
     },
     {
-      "name": "DRAW_UI_NewStatPoints_II",
+      "name": "DrawNewStatPointsII",
       "address": "004a6b30",
       "lines": [
         {
@@ -357,10 +357,10 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_UI_NewStatPoints_II",
-        "DRAW_GetTypeOfBorder",
+        "DrawNewStatPointsII",
+        "DrawGetTypeOfBorder",
         "GetResolutionMode",
-        "UI_CanAllocateStatPoint",
+        "CanAllocStatPoint",
         "memset",
         "CELCMP_GetDC6BlockFromGfxData",
         "GetDC6Width",
@@ -368,10 +368,10 @@
         "DrawText0",
         "D2WinFontDrawText",
         "DrawImage",
-        "UI_GetNewStatPointsCount",
+        "GetNewStatPointsCount",
         "GetMouseY",
         "GetMouseX",
-        "UI_IsMouseOnStatButton",
+        "IsMouseOnStatButton",
         "GetUIFlag",
         "TextTooltipSetAttributes"
       ],
@@ -385,7 +385,7 @@
       "dh": "09216daf"
     },
     {
-      "name": "UI_GetNewSkillPointsForClass",
+      "name": "GetNewSkillPointsForClass",
       "address": "004a6d50",
       "lines": [
         {
@@ -395,7 +395,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GetNewSkillPointsForClass",
+        "GetNewSkillPointsForClass",
         "GetUIFlag"
       ],
       "usedTypes": [
@@ -410,7 +410,7 @@
       ]
     },
     {
-      "name": "UI_DrawLevelUpButtonRight",
+      "name": "DrawLevelUpButtonRight",
       "address": "004a6da0",
       "lines": [
         {
@@ -420,10 +420,10 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_DrawLevelUpButtonRight",
+        "DrawLevelUpButtonRight",
         "GetResolutionMode",
         "memset",
-        "UI_GetNewSkillPointsCount",
+        "GetNewSkillPointsCount",
         "GetUIFlag",
         "GetLocaleString",
         "TextTooltipSetAttributes",
@@ -437,7 +437,7 @@
       "dh": "a0434117"
     },
     {
-      "name": "Draw_UI_NewStatPoints",
+      "name": "DrawUINewStatPoints",
       "address": "004a6e60",
       "lines": [
         {
@@ -447,10 +447,10 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "Draw_UI_NewStatPoints",
-        "DRAW_GetTypeOfBorder",
+        "DrawUINewStatPoints",
+        "DrawGetTypeOfBorder",
         "GetResolutionMode",
-        "UI_GetNewSkillPointsForClass",
+        "GetNewSkillPointsForClass",
         "memset",
         "CELCMP_GetDC6BlockFromGfxData",
         "GetDC6Width",
@@ -458,10 +458,10 @@
         "DrawText0",
         "D2WinFontDrawText",
         "DrawImage",
-        "UI_GetNewSkillPointsCount",
+        "GetNewSkillPointsCount",
         "GetMouseY",
         "GetMouseX",
-        "UI_IsMouseOnSkillButton",
+        "IsMouseOnSkillButton",
         "GetUIFlag",
         "TextTooltipSetAttributes"
       ],

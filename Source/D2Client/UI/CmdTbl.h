@@ -28,7 +28,7 @@ typedef int32_t * PD2KeyBindSlot;
 D2_PACKED_BEGIN struct __attribute__((packed)) D2KeyBindStrc {
     /* 0x00 */ int32_t nCmdIndex; // command index (0..0x38); every access is a dword (CMP dword [EAX-6] in the lookup loops, MOV EAX,[ESI*2+0x7a6f90])
     /* 0x04 */ uint16_t wKeyCode; // VK code of bound key; 0xFFFF = unbound
-    /* 0x06 */ int32_t nSlot; // binding slot 0 or 1, unaligned dword (CMP dword [EAX] at +6 in CMD_GetKeyForCommand 00469aad and siblings)
+    /* 0x06 */ int32_t nSlot; // binding slot 0 or 1, unaligned dword (CMP dword [EAX] at +6 in GetKeyForCommand 00469aad and siblings)
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2KeyBindStrc
@@ -61,52 +61,52 @@ namespace D2Client::UI::CmdTbl {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __stdcall CMD_ToggleRunMode();
-void __stdcall CMD_ToggleAlwaysRun();
-void __stdcall CMD_SetClickModifier();
-void __stdcall CMD_ShowEscMenu();
-void __stdcall CMD_CyclePrevSkill();
-void __stdcall CMD_CycleNextSkill();
-void __stdcall CMD_SwapWeaponSet();
-void __stdcall CMD_ToggleMercInventory();
-void __stdcall CMDTBL_InvokeMouseLeftButtonHandler();
-void __stdcall CMD_InvokeCallback_0x1144();
-void __stdcall CMD_InvokeCallback_0x1152();
-void __stdcall CMDTBL_InvokeMouseRightButtonHandler();
-void __stdcall CMD_InvokeCallback_0x1148();
-void __stdcall CMDTBL_InvokeMouseMiddleButtonHandler();
-void __fastcall CMD_InvokeCallbackByParam(int32_t nScrollDirection);
-int32_t SORT_CompareInts(struct D2KeyBindStrc * pA, struct D2KeyBindStrc * pB);
+void __stdcall ToggleRunMode();
+void __stdcall ToggleAlwaysRun();
+void __stdcall SetClickModifier();
+void __stdcall ShowEscMenu();
+void __stdcall CyclePrevSkill();
+void __stdcall CycleNextSkill();
+void __stdcall SwapWeaponSet();
+void __stdcall ToggleMercInventory();
+void __stdcall InvokeMouseLeftButtonHandler();
+void __stdcall InvokeCallback0x1144();
+void __stdcall InvokeCallback0x1152();
+void __stdcall InvokeMouseRightButtonHandler();
+void __stdcall InvokeCallback0x1148();
+void __stdcall InvokeMouseMiddleButtonHandler();
+void __fastcall InvokeCallbackByParam(int32_t nScrollDirection);
+int32_t SortCompareInts(struct D2KeyBindStrc * pA, struct D2KeyBindStrc * pB);
 // Rebuilds derived mouse button bindings (0x100-0x104) from command table. Scans all key bindings and populates gKeyBindingTable slots for left/right/middle/scroll/forward mouse buttons. Invalidates bindings (sets 0xFFFF) if command has no handler or conflicts with mouse-specific restrictions.
-void __stdcall CMD_RebuildDerivedBindings();
+void __stdcall RebuildDerivedBindings();
 // Serializes the global key-bindings table (g_KeyBindingsTable, 0x474 bytes, 0x11d entries) to two files: the user's active key file (via GetKeyFileHandle) and the install-directory "default.key" fallback. Writes a header with signature 0x5357 and version 0x25 before the binding data.
-void __stdcall CMD_WriteKeyFile();
+void __stdcall WriteKeyFile();
 // @sourcefile .\UI\CmdTbl.cpp
-void __stdcall CMD_LoadDefaultKeyBindings(DWORD bUseInstallDir);
-void __fastcall CMD_ResetKeyBindingsToDefaults(DWORD bUseInstallDir);
-uint16_t __fastcall CMD_GetKeyForCommand(int32_t nCmdIndex, int32_t nSlot);
-BOOL __fastcall CMD_IsBindableKey(uint16_t wKeyCode);
-BOOL __fastcall CMD_SetKeyBinding(int32_t nCmdIndex, int32_t nSlot, uint32_t nKeyCode, uint16_t * pErrorCode);
-void __stdcall CMD_AcceptKeyBindings();
-void __stdcall CMD_SaveKeyBindings();
-void __stdcall CMD_RevertKeyBindings();
-void __fastcall CMD_UnbindCommand(int32_t nCmdIndex, int32_t nSlot);
-uint32_t __fastcall CMD_IsCommandBound(int32_t nCmdIndex, int32_t nSlot);
-uint16_t * __fastcall CMD_GetKeyNameForCommand(int32_t nCmdIndex, int32_t nSlot);
-uint16_t * __fastcall CMD_GetKeyDescForCommand(int32_t nCmdIndex, int32_t nSlot);
+void __stdcall LoadDefaultKeyBindings(DWORD bUseInstallDir);
+void __fastcall ResetKeyBindingsToDefaults(DWORD bUseInstallDir);
+uint16_t __fastcall GetKeyForCommand(int32_t nCmdIndex, int32_t nSlot);
+BOOL __fastcall IsBindableKey(uint16_t wKeyCode);
+BOOL __fastcall SetKeyBinding(int32_t nCmdIndex, int32_t nSlot, uint32_t nKeyCode, uint16_t * pErrorCode);
+void __stdcall AcceptKeyBindings();
+void __stdcall SaveKeyBindings();
+void __stdcall RevertKeyBindings();
+void __fastcall UnbindCommand(int32_t nCmdIndex, int32_t nSlot);
+uint32_t __fastcall IsCommandBound(int32_t nCmdIndex, int32_t nSlot);
+uint16_t * __fastcall GetKeyNameForCommand(int32_t nCmdIndex, int32_t nSlot);
+uint16_t * __fastcall GetKeyDescForCommand(int32_t nCmdIndex, int32_t nSlot);
 void __stdcall WindowsKeyPressedEvent(struct D2UIMouseMsgStrc * pMsg);
 // Dispatches key command by scanning g_KeyBindingsTable for matching target and valid command index (0-56). Validates function pointer via IsBadCodePtr, invokes handler from gCmdHandlerTable, then queues the command and clears skill selection. Skips execution if gKeyBindingTable._1156_4_ is 2 and command has no parameter.
-void __stdcall INPUT_DispatchKeyCommand(struct D2UIMouseMsgStrc * pMsg);
-void __fastcall CMD_ToggleKeyConfigMode(int32_t nEnable, int32_t bUpdateUIHandlers);
+void __stdcall InputDispatchKeyCommand(struct D2UIMouseMsgStrc * pMsg);
+void __fastcall ToggleKeyConfigMode(int32_t nEnable, int32_t bUpdateUIHandlers);
 #if !defined(_WIN32) && D2_OS_MAC
 void CMD_DisableKeyConfigMode();
 #endif
-void __stdcall CMD_LoadUserKeyBindings();
-void __stdcall CMD_InitKeyBindings();
-void __stdcall CMD_ExitKeyConfigMode();
-void __fastcall CMD_InitKeyConfigUI(int32_t nFadeInDuration, int32_t nHoldDuration, int32_t nFadeOutDuration, eD2LevelId eLevelId, int32_t bForce);
-void StaticInit_6caab0();
-void StaticInit_gwKeyNameBuffer();
+void __stdcall LoadUserKeyBindings();
+void __stdcall InitKeyBindings();
+void __stdcall ExitKeyConfigMode();
+void __fastcall InitKeyConfigUI(int32_t nFadeInDuration, int32_t nHoldDuration, int32_t nFadeOutDuration, eD2LevelId eLevelId, int32_t bForce);
+void StaticInitUnknown1();
+void StaticInitGwKeyNameBuffer();
 #endif // D2_MODULE_D2Client
 // 2 internal functions (defined in .cpp)
 

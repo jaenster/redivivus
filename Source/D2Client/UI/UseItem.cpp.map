@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/UseItem.cpp",
   "functions": [
     {
-      "name": "ITEM_ToggleHandState",
+      "name": "sItemToggleHandState",
       "address": "004bfa70",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UI::UseItem",
       "calledFunctions": [
-        "ITEM_ToggleHandState",
+        "sItemToggleHandState",
         "ITEM_SetItemOnHand",
         "SOUND_GetIdFromUnit",
         "SOUND_PlaySound"
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "name": "TEXT_HandleMouseMove",
+      "name": "TextHandleMouseMove",
       "address": "004bfaf0",
       "lines": [
         {
@@ -43,10 +43,10 @@
       ],
       "namespace": "D2Client::UI::UseItem",
       "calledFunctions": [
-        "TEXT_HandleMouseMove",
+        "TextHandleMouseMove",
         "SOUND_PlaySound",
         "AllocDialogStrc",
-        "DIALOG_SetHighlightStyle",
+        "SetHighlightStyle",
         "GetLocaleString",
         "AddStringData",
         "GetPlayerUnit_UI",
@@ -63,7 +63,7 @@
       "dh": "a2a98622"
     },
     {
-      "name": "TEXT_HandleItemUse",
+      "name": "TextHandleItemUse",
       "address": "004bfbc0",
       "lines": [
         {
@@ -73,7 +73,7 @@
       ],
       "namespace": "D2Client::UI::UseItem",
       "calledFunctions": [
-        "TEXT_HandleItemUse",
+        "TextHandleItemUse",
         "SOUND_PlaySound"
       ],
       "usedTypes": [
@@ -94,7 +94,7 @@
       ]
     },
     {
-      "name": "INPUT_UseItemClick",
+      "name": "InputUseItemClick",
       "address": "004bfc50",
       "lines": [
         {
@@ -104,12 +104,12 @@
       ],
       "namespace": "D2Client::UI::UseItem",
       "calledFunctions": [
-        "INPUT_UseItemClick",
+        "InputUseItemClick",
         "SMsgBreakHandlerChain",
         "GetTickCount",
-        "INPUT_InventoryMouseMove",
-        "TEXT_HandleItemUse",
-        "INV_HandleInventoryLeftDown",
+        "InputInventoryMouseMove",
+        "TextHandleItemUse",
+        "HandleInventoryLeftDown",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "ItemsGetLine",
@@ -118,7 +118,7 @@
         "IsValidImbumeItem",
         "CheckIfItemCanHaveSockets",
         "CheckIfItemCanBeNamed",
-        "ITEM_ToggleHandState",
+        "sItemToggleHandState",
         "SOUND_PlaySound"
       ],
       "usedTypes": [
@@ -137,7 +137,7 @@
       ]
     },
     {
-      "name": "INPUT_UseItemPassthrough",
+      "name": "InputUseItemPassthrough",
       "address": "004bfdb0",
       "lines": [
         {
@@ -147,7 +147,7 @@
       ],
       "namespace": "D2Client::UI::UseItem",
       "calledFunctions": [
-        "INPUT_UseItemPassthrough",
+        "InputUseItemPassthrough",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -162,7 +162,7 @@
       ]
     },
     {
-      "name": "TEXT_DrawCashDisplay",
+      "name": "TextDrawCashDisplay",
       "address": "004bfdd0",
       "lines": [
         {
@@ -172,7 +172,7 @@
       ],
       "namespace": "D2Client::UI::UseItem",
       "calledFunctions": [
-        "TEXT_DrawCashDisplay",
+        "TextDrawCashDisplay",
         "SetAndReturnLastFont",
         "memset",
         "DrawImage",
@@ -187,7 +187,7 @@
         "D2WinFontDrawText",
         "WordWrapString",
         "FreeClientMemory",
-        "DIALOG_DrawBackground"
+        "DrawBackground"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -201,7 +201,7 @@
       "dh": "d122c225"
     },
     {
-      "name": "CHAR_FreePanelAssets_NoOp_Unref_004c0080",
+      "name": "CharFreePanelAssetsNoOp4",
       "address": "004c0080",
       "lines": [
         {
@@ -211,12 +211,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "CHAR_FreePanelAssets_NoOp_Unref_004c0080"
+        "CharFreePanelAssetsNoOp4"
       ],
       "dh": "04b4dcdc"
     },
     {
-      "name": "UI_CloseHoradricCubeWindow",
+      "name": "CloseHoradricCubeWindow",
       "address": "004c0090",
       "lines": [
         {
@@ -226,10 +226,10 @@
       ],
       "namespace": "D2Client::UI::UseItem",
       "calledFunctions": [
-        "UI_CloseHoradricCubeWindow",
+        "CloseHoradricCubeWindow",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
-        "ITEM_ToggleHandState",
+        "sItemToggleHandState",
         "GetHwnd",
         "MESSAGE_UnregisterEventHandlerBatch",
         "FreeDialogStrc",
@@ -243,7 +243,7 @@
       "dh": "10188c55"
     },
     {
-      "name": "UI_FreeHoradricCubeAssets",
+      "name": "FreeHoradricCubeAssets",
       "address": "004c0100",
       "lines": [
         {
@@ -253,14 +253,14 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_FreeHoradricCubeAssets",
-        "UI_CloseHoradricCubeWindow",
+        "FreeHoradricCubeAssets",
+        "CloseHoradricCubeWindow",
         "DC6_FreeAndDelete"
       ],
       "dh": "07ca4214"
     },
     {
-      "name": "PACKET_SendUnitInteraction0x44",
+      "name": "PacketSendUnitInteraction0x44",
       "address": "004c0150",
       "lines": [
         {
@@ -270,13 +270,13 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "PACKET_SendUnitInteraction0x44",
+        "PacketSendUnitInteraction0x44",
         "SMsgBreakHandlerChain",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "ITEM_SetItemOnHand",
-        "NPCMENU_CloseStashUI",
-        "UI_CloseHoradricCubeWindow",
+        "CloseStashUI",
+        "CloseHoradricCubeWindow",
         "NET_D2GS_CLIENT_Send_INT_INT_INT_INT"
       ],
       "usedTypes": [
@@ -292,7 +292,7 @@
       ]
     },
     {
-      "name": "DRAW_UI_CASH",
+      "name": "DrawCash",
       "address": "004c01e0",
       "lines": [
         {
@@ -302,12 +302,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_UI_CASH",
+        "DrawCash",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "IsPlayerDead",
-        "TEXT_DrawCashDisplay",
+        "TextDrawCashDisplay",
         "UNITS_FindClientSideUnit",
         "memset",
         "DC6_AssignParams",
@@ -315,7 +315,7 @@
         "GFXUTIL_GetOverlayDimensions",
         "ChangeAnimMode",
         "DrawItemGfx",
-        "UI_CloseHoradricCubeWindow"
+        "CloseHoradricCubeWindow"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -326,7 +326,7 @@
       "dh": "ca577788"
     },
     {
-      "name": "NPCSHOP_IsRepairTabActive",
+      "name": "NPCShopIsRepairTabActive",
       "address": "004c02f0",
       "lines": [
         {
@@ -336,14 +336,14 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "NPCSHOP_IsRepairTabActive",
+        "NPCShopIsRepairTabActive",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "ITEM_SetItemOnHand",
         "SOUND_PlaySound",
         "NET_D2GS_CLIENT_Send_INT_INT_INT_INT",
-        "UI_CloseHoradricCubeWindow",
-        "NPCMENU_CloseStashUI"
+        "CloseHoradricCubeWindow",
+        "CloseStashUI"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -351,7 +351,7 @@
       "dh": "11a0c2c0"
     },
     {
-      "name": "UI_ShowHoradricCubeTransmuteDialog",
+      "name": "ShowHoradricCubeTransmuteDialog",
       "address": "004c0380",
       "lines": [
         {
@@ -361,19 +361,19 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_ShowHoradricCubeTransmuteDialog",
-        "UI_CloseActivePanels",
+        "ShowHoradricCubeTransmuteDialog",
+        "CloseActivePanels",
         "GetTickCount",
         "GetHwnd",
         "MESSAGE_RegisterEventHandlerBatch",
-        "INV_SetMercInventoryMode",
+        "SetMercInventoryMode",
         "SetUIFlag",
         "UI_ResetInputState",
         "SELECT_SetExclusionRect",
         "GetPlayerUnit_UI",
         "NET_D2GS_CLIENT_Send_INT_INT_INT_INT",
-        "UI_CloseHoradricCubeWindow",
-        "NPCMENU_CloseStashUI"
+        "CloseHoradricCubeWindow",
+        "CloseStashUI"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -383,16 +383,16 @@
       "dh": "f327c9a6"
     },
     {
-      "name": "thunk_NPCSHOP_IsRepairTabActive",
+      "name": "NPCShopIsRepairTabActiveThunk",
       "address": "004c0440",
       "lines": [],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "NPCSHOP_IsRepairTabActive"
+        "NPCShopIsRepairTabActive"
       ]
     },
     {
-      "name": "NPCSHOP_GetActiveTabIndex",
+      "name": "sNPCShopGetActiveTabIndex",
       "address": "004c0450",
       "lines": [
         {
@@ -402,10 +402,10 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "NPCSHOP_GetActiveTabIndex",
+        "sNPCShopGetActiveTabIndex",
         "SOUND_PlaySound",
-        "TEXT_HandleMouseMove",
-        "NPCSHOP_IsRepairTabActive"
+        "TextHandleMouseMove",
+        "NPCShopIsRepairTabActive"
       ],
       "usedTypes": [
         "int32_t",
@@ -424,7 +424,7 @@
       ]
     },
     {
-      "name": "INPUT_GambleRepairClick",
+      "name": "InputGambleRepairClick",
       "address": "004c04e0",
       "lines": [
         {
@@ -434,12 +434,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_GambleRepairClick",
+        "InputGambleRepairClick",
         "SMsgBreakHandlerChain",
-        "NPCSHOP_GetActiveTabIndex",
-        "INV_HandleInventoryLeftDown",
-        "NPCSHOP_IsRepairTabActive",
-        "INV_HandleInventoryLeftClick"
+        "sNPCShopGetActiveTabIndex",
+        "HandleInventoryLeftDown",
+        "NPCShopIsRepairTabActive",
+        "HandleInventoryLeftClick"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -454,7 +454,7 @@
       ]
     },
     {
-      "name": "UI_HandleHoradricCubePacket",
+      "name": "HandleHoradricCubePacket",
       "address": "004c0550",
       "lines": [
         {
@@ -464,14 +464,14 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_HandleHoradricCubePacket",
-        "UI_ShowHoradricCubeTransmuteDialog",
+        "HandleHoradricCubePacket",
+        "ShowHoradricCubeTransmuteDialog",
         "FreeDialogStrc",
         "GetPlayerUnit_UI",
         "SetCursorItem",
         "SOUND_PlaySound",
-        "UI_CloseHoradricCubeWindow",
-        "NPCMENU_CloseCubeUI",
+        "CloseHoradricCubeWindow",
+        "CloseCubeUI",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -491,7 +491,7 @@
       ]
     },
     {
-      "name": "UI_OpenHoradricCubeWithNpcInteraction",
+      "name": "OpenHoradricCubeWithNpcInteraction",
       "address": "004c0620",
       "lines": [
         {
@@ -501,8 +501,8 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_OpenHoradricCubeWithNpcInteraction",
-        "UI_ShowHoradricCubeTransmuteDialog"
+        "OpenHoradricCubeWithNpcInteraction",
+        "ShowHoradricCubeTransmuteDialog"
       ],
       "dh": "82c6dc05",
       "paramStorage": [

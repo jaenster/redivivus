@@ -496,7 +496,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ChatCommandStrc {
 #define D2_DEFINED_D2ChatPacketBuildStrc
 struct D2ChatPacketBuildStrc {
     /* 0x000 */ uint8_t nCmd; // 0x15 chat, 0x14 overhead
-    /* 0x001 */ uint8_t nMsgType; // 1 normal (CHAT_ParseCommand out), 2 whisper
+    /* 0x001 */ uint8_t nMsgType; // 1 normal (ParseCommand out), 2 whisper
     /* 0x002 */ uint8_t nIMEMode;
     /* 0x003 */ char szMsg[256]; // +0x102 is forced NUL
     /* 0x103 */ char szTarget[17]; // whisper target; Send_Chat copies up to 16 from +0x103
@@ -896,9 +896,9 @@ struct D2EscMenuItemStrc {
     /* 0x008 */ int nYPosition; // Calculated Y position on screen
     /* 0x00C */ char szLocalizedImagePath[260]; // Path to main localized DC6 image
     /* 0x110 */ BOOL (__stdcall *fpVisibilityCheck)(); // Returns whether the row is available on this system; called with no arguments
-    /* 0x114 */ void (__fastcall *fpClickCallback)(struct D2EscMenuItemStrc *, struct D2UIMouseMsgStrc *); // Invoked when the item is activated; ESCMENU_ClickMenuItem loads ECX with the item
-    /* 0x118 */ void (__fastcall *fpInitCallback)(struct D2EscMenuItemStrc *, struct D2UIMouseMsgStrc *); // Invoked once from ESCMENU_LoadLocalizedImages to seed nImageIndex from the live setting
-    /* 0x11C */ void (__fastcall *fpDrawCallback)(struct D2EscMenuItemStrc *, struct D2UIMouseMsgStrc *); // Invoked every frame from DRAW_EscMenu to refresh nImageIndex before the row is drawn
+    /* 0x114 */ void (__fastcall *fpClickCallback)(struct D2EscMenuItemStrc *, struct D2UIMouseMsgStrc *); // Invoked when the item is activated; ClickMenuItem loads ECX with the item
+    /* 0x118 */ void (__fastcall *fpInitCallback)(struct D2EscMenuItemStrc *, struct D2UIMouseMsgStrc *); // Invoked once from LoadLocalizedImages to seed nImageIndex from the live setting
+    /* 0x11C */ void (__fastcall *fpDrawCallback)(struct D2EscMenuItemStrc *, struct D2UIMouseMsgStrc *); // Invoked every frame from DrawEscMenu to refresh nImageIndex before the row is drawn
     /* 0x120 */ uint32_t nSubImageCount; // Number of sub-images (max 4)
     /* 0x124 */ uint32_t nImageIndex; // Current image index or state
     /* 0x128 */ int bSelected; // Boolean: is this item selected
@@ -1266,7 +1266,7 @@ struct D2GroundItemLabelStrc {
     /* 0x008 */ int nRight;
     /* 0x00C */ int nBottom;
     /* 0x010 */ struct D2UnitStrc * pItem;
-    /* 0x014 */ uint16_t wszName[128]; // filled by UI_FormatItemNameWithQuality with cap 0x100 bytes
+    /* 0x014 */ uint16_t wszName[128]; // filled by FormatItemNameWithQuality with cap 0x100 bytes
     /* 0x114 */ int nColorKey;
     /* 0x118 */ int nDrawPosition;
     /* 0x11C */ int nTextColor;
@@ -2163,7 +2163,7 @@ struct D2ItemWeaponClassCodeStrc {
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2KeyBindStrc {
     /* 0x00 */ int32_t nCmdIndex; // command index (0..0x38); every access is a dword (CMP dword [EAX-6] in the lookup loops, MOV EAX,[ESI*2+0x7a6f90])
     /* 0x04 */ uint16_t wKeyCode; // VK code of bound key; 0xFFFF = unbound
-    /* 0x06 */ int32_t nSlot; // binding slot 0 or 1, unaligned dword (CMP dword [EAX] at +6 in CMD_GetKeyForCommand 00469aad and siblings)
+    /* 0x06 */ int32_t nSlot; // binding slot 0 or 1, unaligned dword (CMP dword [EAX] at +6 in GetKeyForCommand 00469aad and siblings)
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2KeyBindStrc
 #ifndef D2_DEFINED_D2LightMapCellStrc
@@ -2770,7 +2770,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestLogEntryStrc {
     /* 0x005 */ uint16_t wTitleStringId;
     /* 0x007 */ uint16_t wszDescription[300];
     /* 0x25F */ uint16_t wDescStringId;
-    /* 0x261 */ uint8_t nQuestTableIndex; // 0x261 - row in the 16-byte quest-info table; QUESTLOG_ShowQuestDescription (004a27d0) scans this field with stride 0x26a
+    /* 0x261 */ uint8_t nQuestTableIndex; // 0x261 - row in the 16-byte quest-info table; sShowQuestDescription (004a27d0) scans this field with stride 0x26a
     /* 0x262 */ uint8_t nQuestIconIndex; // 0x262 - from gnCurrentActQuestIconCount column
     /* 0x263 */ uint8_t bStepAdvanced;
     /* 0x264 */ uint8_t bHasDescription;
@@ -2825,14 +2825,14 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestLogStrc {
     /* 0x0B5 */ struct DC6 * questlast;
     /* 0x0B9 */ struct DC6 * invps;
     /* 0x0BD */ uint8_t aQuestLogStateBuffer; // 0x52 QUESTSTATUS copies the whole 42-byte packet here: this opcode byte plus anQuestStepArray1
-    /* 0x0BE */ uint8_t anQuestStepArray1[41]; // per-quest step index (0..13) from packet 0x52, not a flag; QUESTLOG_PopulateQuestEntry compares it against 0xd
+    /* 0x0BE */ uint8_t anQuestStepArray1[41]; // per-quest step index (0..13) from packet 0x52, not a flag; sPopulateQuestEntry compares it against 0xd
     /* 0x0E7 */ uint8_t byUnused0E7; // no references
-    /* 0x0E8 */ uint8_t anQuestStepArray2[41]; // per-quest last-shown step index; QUESTLOG_PopulateQuestEntry stores 5/6/10/13 here and compares to detect a step change
+    /* 0x0E8 */ uint8_t anQuestStepArray2[41]; // per-quest last-shown step index; sPopulateQuestEntry stores 5/6/10/13 here and compares to detect a step change
     /* 0x111 */ D2QuestLogEntryStrc aQuestLogEntries[6];
     /* 0xF8D */ int aQuestLogIconFrame[6];
     /* 0xFA5 */ int aQuestLogIconLastTick[6];
     /* 0xFBD */ int32_t nQuestLogActiveAct_b;
-    /* 0xFC1 */ uint32_t bQuestLogScreenOpen; // read and written as a dword tick count (QUESTLOG_ToggleQuestScreen compares it against 250 ms)
+    /* 0xFC1 */ uint32_t bQuestLogScreenOpen; // read and written as a dword tick count (ToggleQuestScreen compares it against 250 ms)
     /* 0xFC5 */ uint8_t bQuestLogLevelUpCinematicPlayed;
     /* 0xFC6 */ uint8_t bQuestLogBossCinematicPlayed;
     /* 0xFC7 */ uint8_t bZooSpawnArmed;
@@ -2905,7 +2905,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2RosterStrc {
     /* 0x00 */ char szRosterName[16];
     /* 0x10 */ int nRosterGUID;
     /* 0x14 */ int nHpPercent;
-    /* 0x18 */ int nArenaScore; // Arena PvP score, set via packet 0x65, displayed by UI_DrawArenaKillCount at (600,25)
+    /* 0x18 */ int nArenaScore; // Arena PvP score, set via packet 0x65, displayed by DrawArenaKillCount at (600,25)
     /* 0x1C */ int nCharType;
     /* 0x20 */ uint16_t nUnitLevel;
     /* 0x22 */ uint16_t nPartyId;
@@ -2928,7 +2928,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2RosterStrc {
 #define D2_DEFINED_D2ScreenMessageListStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ScreenMessageListStrc {
     /* 0x00 */ struct ScreenMessage_t * pHead; // singly linked via ScreenMessage_t+0x22
-    /* 0x04 */ uint16_t nCount; // word; TEXT_FreeAllScreenMessages asserts it equals the freed count
+    /* 0x04 */ uint16_t nCount; // word; FreeAllScreenMessages asserts it equals the freed count
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2ScreenMessageListStrc
 #ifndef D2_DEFINED_D2ServerMessageHandleStrc
@@ -3146,10 +3146,10 @@ struct D2SoundWavCacheEntryStrc {
 #ifndef D2_DEFINED_D2SpeechBankStrc
 #define D2_DEFINED_D2SpeechBankStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SpeechBankStrc {
-    /* 0x00 */ uint16_t wStringId; // string id shown by TEXT_ShowNpcDialog (NPCMENU_SendCainIdentifyItems)
+    /* 0x00 */ uint16_t wStringId; // string id shown by ShowNpcDialog (sSendCainIdentifyItems)
     /* 0x02 */ uint8_t bQuestCondition; // 0: always eligible; else eligible when GetQuestState(eQuest, Completed) == nQuestCompleted
     /* 0x03 */ int32_t nQuestCompleted; // required QUESTSTATE_Completed result (0/1), unaligned
-    /* 0x07 */ eD2Quests eQuest; // quest passed to GetQuestState by NPCMENU_SelectRandomDialogOption
+    /* 0x07 */ eD2Quests eQuest; // quest passed to GetQuestState by SelectRandomDialogOption
     /* 0x0B */ int32_t nPlayerClass; // player class this line is for, 7 = any class
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2SpeechBankStrc
@@ -3173,25 +3173,25 @@ struct D2SpriteCache {
 #ifndef D2_DEFINED_D2TextBoxStrc
 #define D2_DEFINED_D2TextBoxStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2TextBoxStrc {
-    /* 0x00 */ struct D2TextLineStrc * pLineList; // head of the 8-byte line nodes {WCHAR *pwszLine; next} from TEXT_ParseMultilineString / WordWrapString; freed by TEXT_FreeTextLineList
-    /* 0x04 */ int nLineCount; // line count written by TEXT_ParseMultilineString / WordWrapString
-    /* 0x08 */ int unk0x08; // zeroed by TEXT_RecalcTextBoxDimensions
-    /* 0x0C */ int nScrollRateCopy; // TEXT_RecalcTextBoxDimensions copies nScrollRate here (+8 is zeroed beside it)
-    /* 0x10 */ uint16_t nWidth; // widest line + 0x14 (TEXT_RecalcTextBoxDimensions), 0x145 before the recalc
-    /* 0x12 */ uint16_t nHeight; // nLineCount*0xf + 6 (TEXT_RecalcTextBoxDimensions), 0x70 before the recalc
-    /* 0x14 */ uint16_t nScrollRate; // first text line parsed as a number by TEXT_ParseMultilineString (8 when it is not numeric)
-    /* 0x16 */ int nState; // 0 scrolling (TEXT_ShowScrollingText/ShowNpcDialog), 1 static popup (TEXT_ShowStaticTextPopup), 2 closing (TEXT_UpdateScrollingText)
-    /* 0x1A */ uint32_t dwUnused1A; // zeroed by TEXT_AllocTextBox (non-wrap path); no reader found in the Text module
-    /* 0x1E */ uint32_t dwUnused1E; // zeroed by TEXT_AllocTextBox (non-wrap path); no reader found in the Text module
-    /* 0x22 */ uint32_t dwUnused22; // zeroed by TEXT_AllocTextBox (non-wrap path); no reader found in the Text module
-    /* 0x26 */ uint32_t dwUnused26; // zeroed by TEXT_AllocTextBox (non-wrap path); no reader found in the Text module
-    /* 0x2A */ uint16_t wUnused2A; // zeroed by TEXT_AllocTextBox (non-wrap path); no reader found in the Text module
+    /* 0x00 */ struct D2TextLineStrc * pLineList; // head of the 8-byte line nodes {WCHAR *pwszLine; next} from ParseMultilineString / WordWrapString; freed by sFreeTextLineList
+    /* 0x04 */ int nLineCount; // line count written by ParseMultilineString / WordWrapString
+    /* 0x08 */ int unk0x08; // zeroed by sRecalcTextBoxDimensions
+    /* 0x0C */ int nScrollRateCopy; // sRecalcTextBoxDimensions copies nScrollRate here (+8 is zeroed beside it)
+    /* 0x10 */ uint16_t nWidth; // widest line + 0x14 (sRecalcTextBoxDimensions), 0x145 before the recalc
+    /* 0x12 */ uint16_t nHeight; // nLineCount*0xf + 6 (sRecalcTextBoxDimensions), 0x70 before the recalc
+    /* 0x14 */ uint16_t nScrollRate; // first text line parsed as a number by ParseMultilineString (8 when it is not numeric)
+    /* 0x16 */ int nState; // 0 scrolling (ShowScrollingText/ShowNpcDialog), 1 static popup (ShowStaticTextPopup), 2 closing (sUpdateScrollingText)
+    /* 0x1A */ uint32_t dwUnused1A; // zeroed by AllocTextBox (non-wrap path); no reader found in the Text module
+    /* 0x1E */ uint32_t dwUnused1E; // zeroed by AllocTextBox (non-wrap path); no reader found in the Text module
+    /* 0x22 */ uint32_t dwUnused22; // zeroed by AllocTextBox (non-wrap path); no reader found in the Text module
+    /* 0x26 */ uint32_t dwUnused26; // zeroed by AllocTextBox (non-wrap path); no reader found in the Text module
+    /* 0x2A */ uint16_t wUnused2A; // zeroed by AllocTextBox (non-wrap path); no reader found in the Text module
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2TextBoxStrc
 #ifndef D2_DEFINED_D2TextLineStrc
 #define D2_DEFINED_D2TextLineStrc
 struct D2TextLineStrc {
-    /* 0x00 */ uint16_t * wszLine; // line text; TEXT_FreeTextLineList frees it before the node
+    /* 0x00 */ uint16_t * wszLine; // line text; sFreeTextLineList frees it before the node
     /* 0x04 */ struct D2TextLineStrc * pNext; // next line
 };
 #endif // D2_DEFINED_D2TextLineStrc
@@ -3619,7 +3619,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct MCPPacketSrv0x04 {
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct ScreenMessage_t {
     /* 0x00 */ uint16_t * apwszLines[6]; // Array of up to 6 wide string pointers (one per display line)
     /* 0x18 */ uint16_t nLineCount; // Number of active lines in apwszLines
-    /* 0x1A */ int color; // text colour passed to D2WinFontDrawText; TEXT_AllocScreenMessage copies the dword at +0x1a
+    /* 0x1A */ int color; // text colour passed to D2WinFontDrawText; AllocScreenMessage copies the dword at +0x1a
     /* 0x1E */ uint32_t dwMessageExpiration; // tick when the message expires; set to GetTickCount()+10000
     /* 0x22 */ struct ScreenMessage_t * pNext; // next message; every list walk reads +0x22
 }; __pragma(pack(pop)) D2_PACKED_END
@@ -3929,8 +3929,8 @@ int __fastcall GetValue(::SpinnerWrapper * pThis, int);
 int __fastcall GetRepeatDelta(::SpinnerWrapper * pThis, int, int nUnused);
 }}}} // namespace D2Client::UI::Spinner::SpinnerWrapper
 namespace D2Client { namespace UI { namespace ui {
-void __stdcall CONTROLCONFIG_CalculateColumnBounds();
-void __stdcall DRAW_ConfigControlsMenu();
+void __stdcall ControlConfigCalcColumnBounds();
+void __stdcall DrawConfigControlsMenu();
 }}} // namespace D2Client::UI::ui
 namespace D2Client { namespace Warden {
 void __fastcall SendPacket(::WardenClient * pThis, int, void * pData, uint32_t nLen);

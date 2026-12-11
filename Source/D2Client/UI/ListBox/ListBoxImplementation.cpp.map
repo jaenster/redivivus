@@ -697,7 +697,7 @@
       "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
       "calledFunctions": [
         "Draw",
-        "DRAW_Direct_RectFrame",
+        "DrawDirectRectFrame",
         "SetAndReturnLastFont",
         "memset",
         "DrawImage",
@@ -923,7 +923,7 @@
       ]
     },
     {
-      "name": "OnRightArrow_Unref_0052e090",
+      "name": "OnRightArrow2",
       "address": "0052e090",
       "lines": [
         {
@@ -933,7 +933,7 @@
       ],
       "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
       "calledFunctions": [
-        "OnRightArrow_Unref_0052e090"
+        "OnRightArrow2"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -952,7 +952,7 @@
       ]
     },
     {
-      "name": "OnRightArrow_Unref_0063c4b0",
+      "name": "OnRightArrow3",
       "address": "0063c4b0",
       "lines": [
         {
@@ -962,7 +962,7 @@
       ],
       "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
       "calledFunctions": [
-        "OnRightArrow_Unref_0063c4b0"
+        "OnRightArrow3"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -981,7 +981,7 @@
       ]
     },
     {
-      "name": "OnRightArrow_Unref_0063e060",
+      "name": "OnRightArrow4",
       "address": "0063e060",
       "lines": [
         {
@@ -991,7 +991,7 @@
       ],
       "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
       "calledFunctions": [
-        "OnRightArrow_Unref_0063e060"
+        "OnRightArrow4"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -1010,7 +1010,7 @@
       ]
     },
     {
-      "name": "OnRightArrow_Unref_00645030",
+      "name": "OnRightArrow5",
       "address": "00645030",
       "lines": [
         {
@@ -1020,7 +1020,7 @@
       ],
       "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
       "calledFunctions": [
-        "OnRightArrow_Unref_00645030"
+        "OnRightArrow5"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -1039,7 +1039,7 @@
       ]
     },
     {
-      "name": "OnRightArrow_Unref_00645ff0",
+      "name": "OnRightArrow6",
       "address": "00645ff0",
       "lines": [
         {
@@ -1049,7 +1049,7 @@
       ],
       "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
       "calledFunctions": [
-        "OnRightArrow_Unref_00645ff0"
+        "OnRightArrow6"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -1068,7 +1068,7 @@
       ]
     },
     {
-      "name": "OnRightArrow_Unref_00646000",
+      "name": "OnRightArrow7",
       "address": "00646000",
       "lines": [
         {
@@ -1078,7 +1078,7 @@
       ],
       "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
       "calledFunctions": [
-        "OnRightArrow_Unref_00646000"
+        "OnRightArrow7"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",

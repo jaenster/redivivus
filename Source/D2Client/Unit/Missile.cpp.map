@@ -4394,9 +4394,9 @@
         "SetDeadFlag",
         "SetVelocities",
         "GetScreenX",
-        "DRAW_GetWorldOffsetX",
+        "DrawGetWorldOffsetX",
         "GetScreenY",
-        "DRAW_GetWorldOffsetY",
+        "DrawGetWorldOffsetY",
         "SetCurrentFrame",
         "MISSILE_CltDoFn01_BasicMissile",
         "MISSILE_ClientHitExplode"

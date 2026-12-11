@@ -58,7 +58,7 @@ void __stdcall UpdateGlobalAlwaysRun() {
 }
 
 // 1.14d mac: 000dae51
-static void MINIPANEL_DrawBackground(int32_t nPanelSection) {
+static void sDrawBackground(int32_t nPanelSection) {
     int nXOffset;
     D2GfxDataStrc sGfxData;
     if (!nPanelSection) {
@@ -98,7 +98,7 @@ static void MINIPANEL_DrawBackground(int32_t nPanelSection) {
     }
 }
 
-void __stdcall MINIPANEL_DrawButton(int32_t nFrameNumber, int32_t nPositionX, int32_t nPositionY) {
+void __stdcall DrawButton(int32_t nFrameNumber, int32_t nPositionX, int32_t nPositionY) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = gpMiniPanelButtonsDC6;
@@ -107,7 +107,7 @@ void __stdcall MINIPANEL_DrawButton(int32_t nFrameNumber, int32_t nPositionX, in
 }
 
 // 1.14d mac: 000daf53
-static void MINIPANEL_CalculateButtonPositions(int32_t bIsExpansion) {
+static void sCalcButtonPositions(int32_t bIsExpansion) {
     int bSinglePlayer = gbMiniPanelSinglePlayer;
     int nButtonCount = 8;
     if (bSinglePlayer) {
@@ -162,7 +162,7 @@ static void MINIPANEL_CalculateButtonPositions(int32_t bIsExpansion) {
 }
 
 // 1.14d mac: 000db05c
-static void __stdcall MINIPANEL_DrawAllButtons(int32_t bVisible) {
+static void __stdcall DrawAllButtons(int32_t bVisible) {
     int nButtonCount = 8;
     if (!bVisible) {
       return;
@@ -302,14 +302,14 @@ BOOL __stdcall IsRightScreenOpen() {
     bFlagSet = ui::GetUIFlag(UI_BELTROWS);
     if (!bFlagSet) {
       uint32_t bBeltHover;
-      bBeltHover = Panel::PANEL_GetBeltSlotHoverFlag();
+      bBeltHover = Panel::GetBeltSlotHoverFlag();
       if (!bBeltHover) {
         goto check_inv_or_skilltree;
       }
     }
 
     int nBeltUseBlocked;
-    nBeltUseBlocked = Panel::PANEL_CheckBeltUseBlocked();
+    nBeltUseBlocked = Panel::CheckBeltUseBlocked();
     if (nBeltUseBlocked > 1) {
       _bIsOpen = 1;
       gnMiniPanelRightScreen = 1;
@@ -325,7 +325,7 @@ BOOL __stdcall IsRightScreenOpen() {
     return _bIsOpen;
 }
 
-int __fastcall Unreferenced_0047ec20(int param_1) {
+int __fastcall Unknown1(int param_1) {
     if (param_1) {
       BOOL BVar1;
       BVar1 = ui::GetUIFlag(UI_MPTRADE);
@@ -338,7 +338,7 @@ int __fastcall Unreferenced_0047ec20(int param_1) {
 }
 
 // 1.14d mac: 000db66a
-static void MINIPANEL_HandleButtonClick(int32_t nButtonId) {
+static void sHandleButtonClick(int32_t nButtonId) {
     BOOL _bFlagActive;
     eD2GSGameType eGameType;
     BOOL bFlagSet;
@@ -409,19 +409,19 @@ static void MINIPANEL_HandleButtonClick(int32_t nButtonId) {
       return;
       case 6:
         /* LPCSTR lpOutputString for OutputDebugStringA */ OutputDebugStringA("Panel quest log toggle\n");
-      QuestLog::QUESTLOG_ToggleQuestScreen(0);
+      QuestLog::ToggleQuestScreen(0);
       return;
       case 7:
-        ui::UI_CloseActivePanels(0, 0);
-      ui::UI_ClearCursorAnimationState();
-      EscMenu::ESCMENU_ShowMenu(1, 0);
-      ui::UI_SetCursorAnimationFlag();
-      ui::UI_UpdateCursorAnimationTimer();
+        ui::CloseActivePanels(0, 0);
+      ui::ClearCursorAnimationState();
+      EscMenu::ShowMenu(1, 0);
+      ui::SetCursorAnimationFlag();
+      ui::UpdateCursorAnimationTimer();
       return;
     }
 }
 
-void __stdcall INPUT_MiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputMiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
     uint32_t bBeltHover;
     int32_t nMouseX;
     int nButtonFrame;
@@ -460,9 +460,9 @@ void __stdcall INPUT_MiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
         gnMiniPanelButtonState[nButtonFrame] = 0;
       }
 
-      bBeltHover = Panel::PANEL_GetBeltSlotHoverFlag();
+      bBeltHover = Panel::GetBeltSlotHoverFlag();
       if (bBeltHover) {
-        nButtonFrame = Panel::PANEL_CheckBeltUseBlocked();
+        nButtonFrame = Panel::CheckBeltUseBlocked();
         if (nButtonFrame > 1) {
           nCenterX = -0x76;
         }
@@ -479,9 +479,9 @@ void __stdcall INPUT_MiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
           if (nMouseX > gnMiniPanelButtonX[nCenterX] && nMouseX < gnMiniPanelButtonX[nCenterX] + 0x14) {
             nButtonId = gnMiniPanelButtonFrame[nCenterX];
             if (nButtonId == 7) {
-              MINIPANEL_HandleButtonClick(nButtonId);
+              sHandleButtonClick(nButtonId);
             } else if (D2Common::Units::GetType(pPlayer) == UNIT_PLAYER && D2Common::Units::GetAnimMode(pPlayer) != eD2PlayerAnimMode_ns::Dead) {
-              MINIPANEL_HandleButtonClick(nButtonId);
+              sHandleButtonClick(nButtonId);
             }
           }
         }
@@ -501,7 +501,7 @@ void __stdcall INPUT_MiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000db8d4
-void __stdcall INPUT_MiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
     BOOL bEscMenuOpen;
     eD2GSGameType eGameType;
     int nButtonCount;
@@ -539,10 +539,10 @@ void __stdcall INPUT_MiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
     int nOffsetX;
     nOffsetX = 0;
     uint32_t bBeltHover;
-    bBeltHover = Panel::PANEL_GetBeltSlotHoverFlag();
+    bBeltHover = Panel::GetBeltSlotHoverFlag();
     if (bBeltHover) {
       int nBeltUseBlocked;
-      nBeltUseBlocked = Panel::PANEL_CheckBeltUseBlocked();
+      nBeltUseBlocked = Panel::CheckBeltUseBlocked();
       if (nBeltUseBlocked > 1) {
         nOffsetX = -0x76;
       }
@@ -608,17 +608,17 @@ void __stdcall INPUT_MiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000dba87
-void __stdcall MINIPANEL_Init() {
+void __stdcall Init() {
     int nButtonCount;
     if (GAME::Game::CLIENT_GetD2GSGameType() != GAMETYPE_SINGLEPLAYER) {
-      gpMiniPanelBackgroundDC6 = ui::ARCHIVE_LoadOverlayImageUsedInGame("Panel\\minipanel");
+      gpMiniPanelBackgroundDC6 = ui::ArchiveLoadOverlayImageUsedInGame("Panel\\minipanel");
       gbMiniPanelSinglePlayer = 0;
     } else {
-      gpMiniPanelBackgroundDC6 = ui::ARCHIVE_LoadOverlayImageUsedInGame("Panel\\minipanel_s");
+      gpMiniPanelBackgroundDC6 = ui::ArchiveLoadOverlayImageUsedInGame("Panel\\minipanel_s");
       gbMiniPanelSinglePlayer = 1;
     }
 
-    gpMiniPanelButtonsDC6 = ui::ARCHIVE_LoadOverlayImageUsedInGame("Panel\\minipanelbtn");
+    gpMiniPanelButtonsDC6 = ui::ArchiveLoadOverlayImageUsedInGame("Panel\\minipanelbtn");
     nButtonCount = 8;
     if (gbMiniPanelSinglePlayer) {
       nButtonCount = 7;
@@ -630,7 +630,7 @@ void __stdcall MINIPANEL_Init() {
 }
 
 // 1.14d mac: 000dbb0b
-void __stdcall MINIPANEL_Shutdown() {
+void __stdcall Shutdown() {
     BOOL bRegValue = FALSE;
     if (!gaEscMenuUIFlags[0x15].nSavedState) {
       bRegValue = TRUE;
@@ -650,7 +650,7 @@ void __stdcall MINIPANEL_Shutdown() {
 }
 
 // 1.14d mac: 000dbb8a
-BOOL __fastcall MINIPANEL_IsMouseInArea(int32_t nMouseX, int32_t nMouseY) {
+BOOL __fastcall IsMouseInArea(int32_t nMouseX, int32_t nMouseY) {
     if (nMouseX > ui::ScreenSizeX / 2 - 0x4a && nMouseX < ui::ScreenSizeX / 2 + 0x47 && nMouseY < Inv::ScreenSizeY - 0x32 && nMouseY > Inv::ScreenSizeY - 0x45) {
       return 1;
     }
@@ -659,7 +659,7 @@ BOOL __fastcall MINIPANEL_IsMouseInArea(int32_t nMouseX, int32_t nMouseY) {
 }
 
 // 1.14d mac: 000dbbd9
-void __stdcall SetupMiniPanel() {
+void __stdcall InitMiniPanel() {
     int32_t nResolution;
     int bReadOk = Storm::Source::SReg::SRegLoadValue("Diablo II", "Resolution", 0, &nResolution);
     if (!bReadOk) {
@@ -674,7 +674,7 @@ void __stdcall SetupMiniPanel() {
     ClientModeInGame::CLIENT_SetScreenResolution(nScreenMode_lcl);
 }
 
-BOOL __stdcall WAYPOINT_IsMouseInMiniPanel() {
+BOOL __stdcall WaypointIsMouseInMiniPanel() {
     int nButtonCount;
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
@@ -703,7 +703,7 @@ BOOL __stdcall WAYPOINT_IsMouseInMiniPanel() {
     return 0;
 }
 
-static void __stdcall MINIPANEL_ShowTooltip(int32_t nX, int32_t nY, int32_t nButtonFrame) {
+static void __stdcall sShowTooltip(int32_t nX, int32_t nY, int32_t nButtonFrame) {
     int i;
     uint16_t nStringIndex;
     uint16_t wszTooltip[200];
@@ -761,18 +761,18 @@ static void __stdcall MINIPANEL_ShowTooltip(int32_t nX, int32_t nY, int32_t nBut
     if (bHasCommand && nCommandId != 0x39) {
       uint16_t wszKeyText[30];
       Fog::File::CONTAINER_InitializeBuffer(wszKeyText, 2, 0x1e, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-      nStringIndex = CmdTbl::CMD_GetKeyForCommand(nCommandId, 1);
+      nStringIndex = CmdTbl::GetKeyForCommand(nCommandId, 1);
       if (nStringIndex != 0xffff) {
         memset(wszKeyText, 0, 0x3c);
-        pLocaleStr = CmdTbl::CMD_GetKeyNameForCommand(nCommandId, 1);
+        pLocaleStr = CmdTbl::GetKeyNameForCommand(nCommandId, 1);
         D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyText, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pLocaleStr);
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyText);
       }
 
-      nStringIndex = CmdTbl::CMD_GetKeyForCommand(nCommandId, 0);
+      nStringIndex = CmdTbl::GetKeyForCommand(nCommandId, 0);
       if (nStringIndex != 0xffff) {
         memset(wszKeyText, 0, 0x3c);
-        pLocaleStr = CmdTbl::CMD_GetKeyNameForCommand(nCommandId, 0);
+        pLocaleStr = CmdTbl::GetKeyNameForCommand(nCommandId, 0);
         D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyText, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pLocaleStr);
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyText);
       }
@@ -782,7 +782,7 @@ static void __stdcall MINIPANEL_ShowTooltip(int32_t nX, int32_t nY, int32_t nBut
 }
 
 // 1.14d mac: 000db141
-static void MINIPANEL_HandleMouseHover(int32_t nLayout) {
+static void sHandleMouseHover(int32_t nLayout) {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     int nOffsetX = 0;
@@ -807,13 +807,13 @@ static void MINIPANEL_HandleMouseHover(int32_t nLayout) {
     for (int nButtonIndex = 0; nButtonIndex < nButtonCount; nButtonIndex++) {
       int nButtonX = gnMiniPanelButtonX[nButtonIndex];
       if (nMouseX > nButtonX && nMouseX < nButtonX + 0x14) {
-        MINIPANEL_ShowTooltip(nButtonX, gnMiniPanelButtonY[nButtonIndex], gnMiniPanelButtonFrame[nButtonIndex]);
+        sShowTooltip(nButtonX, gnMiniPanelButtonY[nButtonIndex], gnMiniPanelButtonFrame[nButtonIndex]);
       }
     }
 }
 
 // 1.14d mac: 000dab1f
-void __stdcall DRAW_UI_MiniPanel() {
+void __stdcall DrawMiniPanel() {
     D2GfxDataStrc sGfxData;
     int nButtonX;
     BOOL bLeftOpen = IsLeftScreenOpen();
@@ -828,9 +828,9 @@ void __stdcall DRAW_UI_MiniPanel() {
       }
 
       D2gfx::D2GFX::DrawImage(&sGfxData, nButtonX - 2, Inv::ScreenSizeY - 0x2f, -1, DRAW_SOLID, nullptr);
-      MINIPANEL_CalculateButtonPositions(3);
-      MINIPANEL_DrawAllButtons(1);
-      MINIPANEL_HandleMouseHover(3);
+      sCalcButtonPositions(3);
+      DrawAllButtons(1);
+      sHandleMouseHover(3);
       gnMiniPanelMouseOverButton = 0;
     } else if (!bLeftOpen && !bRightOpen) {
       memset(&sGfxData, 0, sizeof(sGfxData));
@@ -842,17 +842,17 @@ void __stdcall DRAW_UI_MiniPanel() {
       }
 
       D2gfx::D2GFX::DrawImage(&sGfxData, nButtonX - 3, Inv::ScreenSizeY - 0x2f, -1, DRAW_SOLID, nullptr);
-      MINIPANEL_CalculateButtonPositions(2);
-      MINIPANEL_DrawAllButtons(1);
-      MINIPANEL_HandleMouseHover(2);
+      sCalcButtonPositions(2);
+      DrawAllButtons(1);
+      sHandleMouseHover(2);
       gnMiniPanelMouseOverButton = 0;
     } else if (!bLeftOpen) {
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.pDC6 = gpMiniPanelBackgroundDC6;
       D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 - 0xcd, Inv::ScreenSizeY - 0x2f, -1, DRAW_SOLID, nullptr);
-      MINIPANEL_CalculateButtonPositions(1);
-      MINIPANEL_DrawAllButtons(1);
-      MINIPANEL_HandleMouseHover(1);
+      sCalcButtonPositions(1);
+      DrawAllButtons(1);
+      sHandleMouseHover(1);
       gnMiniPanelMouseOverButton = 0;
     } else {
       Cursor::GetMouseX();
@@ -861,6 +861,6 @@ void __stdcall DRAW_UI_MiniPanel() {
     }
 }
 
-static void * keep_0047e770 = (0 ? (MINIPANEL_DrawBackground(*(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0047e770 = (0 ? (sDrawBackground(*(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::MiniPanel

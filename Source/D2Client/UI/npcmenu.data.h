@@ -62,7 +62,7 @@ extern DC6 * gpNpcMenuShopInventoryDC6;
 
 // The NPC-menu state, 0x007c0c68 .. 0x007c0dc7 (0x160 bytes), one packed object: its members sit
 // at odd addresses (geNpcUiState 007c0c6b, gnNpcMenuRepairCostGold 007c0c77), the Mac build lays
-// it out at the same offsets (0044f17d), NPCMENU_Initialize clears it with one
+// it out at the same offsets (0044f17d), Init clears it with one
 // memset(0x007c0c68, 0, 0x160), and its 16-bit members are read with word loads and
 // incremented in memory (add word ptr [007c0dae], 1), which VC8 emits for a struct member and
 // not for a lone global.

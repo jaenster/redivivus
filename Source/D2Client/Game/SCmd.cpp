@@ -1384,7 +1384,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x01_NEWGAME(D2GSPacketSrv0x01 * pBytes)
     Game::CLIENT_SetExpansion(pBytes->nExpansion);
     Game::CLIENT_SetLadder((uint32_t)pBytes->nLadder);
     CLIENT_SetArenaFlags(eArenaFlags);
-    UI::Draw::InitializeUI();
+    UI::Draw::InitUI();
 }
 
 // 1.14d mac: 000777c4
@@ -1557,7 +1557,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x51_NEWOBJECT(D2GSPacketSrv0x51 * pByte
 // JMP thunk
 // 1.14d mac: 0007895e
 void __fastcall NET_D2GS_CLIENT_Incoming0x52(char * pBytes) {
-    ::D2Client::UI::QuestLog::NET_D2GS_CLIENT_Incoming0x52_QUESTSTATUS(pBytes);
+    ::D2Client::UI::QuestLog::SCmdQuestStatus(pBytes);
 }
 
 // 1.14d mac: 00077a8b
@@ -1922,17 +1922,17 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x16_UPDATE(char * pBytes) {
 
 // 1.14d mac: 000784c2
 void __fastcall NET_D2GS_CLIENT_Incoming0x28_INTERACTION_ENABLE(D2GSPacketSrv0x28 * pBytes) {
-    UI::npcmenu::UI_HandleNpcInteractionPacket(pBytes->nUpdateType, pBytes->nUnitGUID, (char*)pBytes->szQuestBits, pBytes->nActionType);
+    UI::npcmenu::HandleNpcInteractionPacket(pBytes->nUpdateType, pBytes->nUnitGUID, (char*)pBytes->szQuestBits, pBytes->nActionType);
 }
 
 // 1.14d mac: 00078d01
 void __fastcall NET_D2GS_CLIENT_Incoming0x62_INTERACTION_STOP(D2GSPacketSrv0x62 * pBytes) {
-    UI::npcmenu::NPCMENU_HandleQuestItemPacket(pBytes->nUnitType, pBytes->dwUnitGUID);
+    UI::npcmenu::HandleQuestItemPacket(pBytes->nUnitType, pBytes->dwUnitGUID);
 }
 
 // 1.14d mac: 000784f4
 void __fastcall NET_D2GS_CLIENT_Incoming0x29_GAMEQUESTRECORD(D2GSPacketSrv0x29 * pBytes) {
-    UI::npcmenu::NPCMENU_ReadGameQuestRecord(pBytes->szQuestBits);
+    UI::npcmenu::ReadGameQuestRecord(pBytes->szQuestBits);
 }
 
 using ::D2Common::Units::GetTypeInline;
@@ -2374,7 +2374,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x21_SETSKILLLEVEL(char * pBytes) {
     }
 
     D2Common::Skills::AddSkill(pUnit, (eD2Skills)nOSkill, (uint32_t)(uint8_t)pBytes[9], (uint32_t)(uint8_t)pBytes[2], ".\\GAME\\SCmd.cpp", 0xa8c);
-    UI::SpellSel::SPELLSEL_ClearWaitingForSkillFlag();
+    UI::SpellSel::ClearWaitingForSkillFlag2();
 }
 
 // Client handler for S2C packet 0x93 (8 bytes). Reads player GUID, signed bonus delta, element type filter, and skill page filter. Finds the player unit client-side, then calls SKILLS_CltUpdateSkillList to walk all skills and adjust bonuses matching the element/page criteria. Removes skills whose level drops to 0. Dead code in 1.14d — server never sends this packet.
@@ -2529,14 +2529,14 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x26_CHATSTART(D2GSPacketSrv0x26 * pByte
     Storm::Source::SSTR::SStrCopy(sMessage.name, szText, 0x10);
     szText += Storm::Source::SSTR::SStrLen(szText) + 1;
     Storm::Source::SSTR::SStrCopy(sMessage.message, szText, 0x100);
-    UI::Text::TEXT_ProcessChatMessage(&sMessage);
+    UI::Text::ProcessChatMessage(&sMessage);
 }
 
 // 1.14d mac: 0007927b
 void __fastcall NET_D2GS_CLIENT_Incoming0x76(D2GSPacketSrv0x76 * pBytes) {
     D2GSPacketSrv0x76 packet;
     packet = *pBytes;
-    UI::Text::TEXT_ClearUnitHoverText(&packet);
+    UI::Text::ClearUnitHoverText(&packet);
 }
 
 // 1.14d mac: 00078b03
@@ -2545,7 +2545,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x5A(char * pBytes) {
     D2Packet0x5aEventStructure packet;
     D2Packet0x5aEventStructure* pDst = &packet;
     memcpy(pDst, pBytes, sizeof(*pDst));
-    UI::Text::TEXT_HandleEventMessagePacket(&packet);
+    UI::Text::HandleEventMessagePacket(&packet);
 }
 
 // 1.14d mac: 00078493
@@ -2553,13 +2553,13 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x27_PRESETTALK(D2GSPacketSrv0x27 * pByt
     int nWords;
     D2GSPacketSrv0x27* pDst;
     D2GSPacketSrv0x27 packet = *pBytes;
-    UI::Text::TEXT_HandleOverheadTextPacket(&packet);
+    UI::Text::HandleOverheadTextPacket(&packet);
 }
 
 // 1.14d mac: 0007850b
 void __fastcall NET_D2GS_CLIENT_Incoming0x2A_TRANSACTION_RESULTS(D2GSPacketSrv0x2A * pBytes) {
     D2GSPacketSrv0x2A packet = *pBytes;
-    UI::npcmenu::NPCMENU_HandleTradePacket(&packet);
+    UI::npcmenu::HandleTradePacket(&packet);
 }
 
 // 1.14d mac: 0007853a
@@ -2683,7 +2683,7 @@ void __fastcall SCMD_Rcv0x54_Ignore(char * pBytes) {
 // JMP thunk
 // 1.14d mac: 000788c9
 void __fastcall NET_D2GS_CLIENT_Incoming0x4F(char * pBytes) {
-    ::D2Client::UI::npcmenu::Merc::NET_D2GS_CLIENT_Incoming0x4F_INITMERCENARYLIST(pBytes);
+    ::D2Client::UI::npcmenu::Merc::SCmdInitMercenaryList(pBytes);
 }
 
 // 1.14d mac: 0007889a
@@ -2729,7 +2729,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x58(char * pBytes) {
     sPayload.dwData0 = *(uint32_t*)pBytes;
     sPayload.wData4 = *(uint16_t*)(pBytes + 4);
     sPayload.nData6 = pBytes[6];
-    UI::ui::UI_HandleHoradricCubePacket((uint8_t*)&sPayload);
+    UI::ui::HandleHoradricCubePacket((uint8_t*)&sPayload);
 }
 
 // 1.14d mac: 00078ac7
@@ -2753,7 +2753,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x5C(D2GSPacketSrv0x5C * pBytes) {
 // 1.14d mac: 00078bf5
 void __fastcall NET_D2GS_CLIENT_Incoming0x5D(D2GSPacketSrv0x5D * pBytes) {
     D2GSPacketSrv0x5D sPacket = *pBytes;
-    UI::QuestLog::QUESTLOG_HandleQuestStatePacket(1, &sPacket);
+    UI::QuestLog::HandleQuestStatePacket(1, &sPacket);
 }
 
 // JMP thunk
@@ -2769,7 +2769,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x91_WELCOME_BACK(D2GSPacketSrv0x91 * pB
     D2GSPacketSrv0x91* pDst;
     uint8_t cAct;
     D2GSPacketSrv0x91 packet = *pBytes;
-    UI::npcmenu::NPCMENU_MarkNpcSpeechesUpdated(&packet);
+    UI::npcmenu::MarkNpcSpeechesUpdated(&packet);
 }
 
 // 1.14d mac: 00079699
@@ -2813,7 +2813,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x60_SETWARPDEST(char * pBytes) {
 // 1.14d mac: 00078ce7
 void __fastcall NET_D2GS_CLIENT_Incoming0x61(char * pBytes) {
     thunk_ExitGamePlayCutScene((uint8_t*)pBytes);
-    UI::MiniPanel::SetupMiniPanel();
+    UI::MiniPanel::InitMiniPanel();
 }
 
 // 1.14d mac: 00078d22
@@ -2825,7 +2825,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x63(char * pBytes) {
     sPayload.aData[3] = *(uint32_t*)(pBytes + 0xc);
     sPayload.aData[4] = *(uint32_t*)(pBytes + 0x10);
     sPayload.nData14 = pBytes[0x14];
-    UI::Waypoint::WAYPOINT_Init((uint8_t*)&sPayload);
+    UI::Waypoint::Init((uint8_t*)&sPayload);
 }
 
 // 1.14d mac: 00078d51
@@ -2896,7 +2896,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x75_UPDATEROSTER(char * pBytes) {
 // JMP thunk
 // 1.14d mac: 000792aa
 void __fastcall NET_D2GS_CLIENT_Incoming0x77(uint8_t * pBytes) {
-    ::D2Client::UI::Trade::NET_D2GS_CLIENT_Incoming0x77_TRADEREQUEST(pBytes);
+    ::D2Client::UI::Trade::SCmdTradeRequest(pBytes);
 }
 
 // 1.14d mac: 000792b3
@@ -2908,7 +2908,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x78_TRADENAME(char * pBytes) {
     sPayload.aData[3] = *(uint32_t*)(pBytes + 0xc);
     sPayload.aData[4] = *(uint32_t*)(pBytes + 0x10);
     sPayload.nData14 = pBytes[0x14];
-    UI::Trade::TRADE_HandleTradeGoldUpdate((uint8_t*)&sPayload);
+    UI::Trade::HandleTradeGoldUpdate((uint8_t*)&sPayload);
 }
 
 // 1.14d mac: 00079301
@@ -2945,7 +2945,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x7B_SYNCHOTKEYS(D2GSPacketSrv0x7B * pBy
       nSkillId = -1;
     }
 
-    UI::SpellSel::SPELLSEL_SetSkillSlot(pBytes->nHotkeySlot, nSkillId, nRightHandBit != 0, pBytes->dwHotkeyArg);
+    UI::SpellSel::SetSkillSlot(pBytes->nHotkeySlot, nSkillId, nRightHandBit != 0, pBytes->dwHotkeyArg);
 }
 
 // 1.14d mac: 000793bc
@@ -3022,7 +3022,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x8A(char * pBytes) {
     D2SCmdPayload_u32_u16 sPayload;
     sPayload.dwData0 = *(uint32_t*)pBytes;
     sPayload.wData4 = *(uint16_t*)(pBytes + 4);
-    UI::npcmenu::Merc::NPCMENU_HandleMercListPacket((D2GSPacketSrv0x8A*)&sPayload);
+    UI::npcmenu::Merc::HandleMercListPacket((D2GSPacketSrv0x8A*)&sPayload);
 }
 
 // 1.14d mac: 0007959c
@@ -3064,7 +3064,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x9(char * pBytes) {
       exit(-1);
     }
 
-    UI::Inv::INV_ToggleExpansionTab();
+    UI::Inv::ToggleExpansionTab();
 }
 
 // JMP thunk

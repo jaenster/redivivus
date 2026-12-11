@@ -4,43 +4,43 @@
   "file": "Source/D2Client/UI/Panel.cpp",
   "functions": [
     {
-      "name": "thunk_CMD_UseBeltSlot1",
+      "name": "CmdUseBeltSlot1Thunk",
       "address": "00468f40",
       "lines": [],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "CMD_UseBeltSlot1"
+        "CmdUseBeltSlot1"
       ]
     },
     {
-      "name": "thunk_CMD_UseBeltSlot2",
+      "name": "CmdUseBeltSlot2Thunk",
       "address": "00468f50",
       "lines": [],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "CMD_UseBeltSlot2"
+        "CmdUseBeltSlot2"
       ]
     },
     {
-      "name": "thunk_CMD_UseBeltSlot3",
+      "name": "CmdUseBeltSlot3Thunk",
       "address": "00468f60",
       "lines": [],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "CMD_UseBeltSlot3"
+        "CmdUseBeltSlot3"
       ]
     },
     {
-      "name": "thunk_CMD_UseBeltSlot4",
+      "name": "CmdUseBeltSlot4Thunk",
       "address": "00468f70",
       "lines": [],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "CMD_UseBeltSlot4"
+        "CmdUseBeltSlot4"
       ]
     },
     {
-      "name": "PANEL_GetMiniPanelClickedButtonFlag",
+      "name": "GetMiniPanelClickedButtonFlag",
       "address": "0047ec40",
       "lines": [
         {
@@ -50,7 +50,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_GetMiniPanelClickedButtonFlag"
+        "GetMiniPanelClickedButtonFlag"
       ],
       "usedTypes": [
         "uint32_t"
@@ -69,7 +69,7 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "LoadPanelImages",
-        "ARCHIVE_LoadOverlayImageUsedInGame",
+        "ArchiveLoadOverlayImageUsedInGame",
         "GetLanguageCode",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
@@ -101,7 +101,7 @@
       "dh": "70720303"
     },
     {
-      "name": "PANEL_DrawHostileIndicator",
+      "name": "DrawHostileIndicator",
       "address": "00496b10",
       "lines": [
         {
@@ -111,11 +111,11 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_DrawHostileIndicator",
+        "DrawHostileIndicator",
         "memset",
         "ROSTER_CheckAnyPlayerHostileToMe",
         "GetUIFlag",
-        "TRADE_GetTradeStatus",
+        "TradeGetTradeStatus",
         "DrawImage"
       ],
       "usedTypes": [
@@ -124,7 +124,7 @@
       "dh": "a91f81a0"
     },
     {
-      "name": "SPELLSEL_DrawSkillIcon",
+      "name": "DrawSkillIcon",
       "address": "00496be0",
       "lines": [
         {
@@ -134,18 +134,18 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "SPELLSEL_DrawSkillIcon",
+        "DrawSkillIcon",
         "GetSkillsTxt",
-        "ARCHIVE_LoadSpellsClassSkillicon",
-        "SPELLSEL_GetSkillPalette",
+        "ArchiveLoadSpellsClassSkillicon",
+        "GetSkillPalette",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
         "GetSkillData",
         "GetSkillLevel",
         "GetQuantity",
-        "SPELLSEL_DrawSkillIconWithQuantity",
-        "SPELLSEL_DrawSkillRequirementTooltip",
-        "SPELLSEL_DrawSkillTooltip"
+        "DrawSkillIconWithQuantity",
+        "DrawSkillRequirementTooltip",
+        "DrawSkillTooltip"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -181,7 +181,7 @@
       ]
     },
     {
-      "name": "PANEL_DrawSkillIcons",
+      "name": "DrawSkillIcons",
       "address": "00496cf0",
       "lines": [
         {
@@ -191,14 +191,14 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_DrawSkillIcons",
+        "DrawSkillIcons",
         "GetPlayerUnit_UI",
         "GetLeftSkill",
         "GetSkillLevel",
         "GetSkillId",
         "RemoveSkillCallback",
         "SelectSkillLeft",
-        "SPELLSEL_DrawSkillIcon",
+        "DrawSkillIcon",
         "GetRightSkill",
         "SelectSkillRight"
       ],
@@ -211,7 +211,7 @@
       "dh": "9683f78c"
     },
     {
-      "name": "PANEL_GetSmoothedStatValue",
+      "name": "sGetSmoothedStatValue",
       "address": "00496dd0",
       "lines": [
         {
@@ -221,7 +221,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_GetSmoothedStatValue",
+        "sGetSmoothedStatValue",
         "GetPlayerUnit_UI",
         "StatsGetCurrentStat",
         "GetMaxLifeFromUnit",
@@ -244,7 +244,7 @@
       ]
     },
     {
-      "name": "PANEL_DrawHealthOrb",
+      "name": "DrawHealthOrb",
       "address": "00496f80",
       "lines": [
         {
@@ -254,9 +254,9 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_DrawHealthOrb",
+        "DrawHealthOrb",
         "GetPlayerUnit_UI",
-        "PANEL_GetSmoothedStatValue",
+        "sGetSmoothedStatValue",
         "GetMaxLifeFromUnit",
         "memset",
         "StatsGetState",
@@ -277,7 +277,7 @@
       "dh": "27209adf"
     },
     {
-      "name": "PANEL_DrawManaOrb",
+      "name": "DrawManaOrb",
       "address": "00497110",
       "lines": [
         {
@@ -287,9 +287,9 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_DrawManaOrb",
+        "DrawManaOrb",
         "GetPlayerUnit_UI",
-        "PANEL_GetSmoothedStatValue",
+        "sGetSmoothedStatValue",
         "GetMaxManaFromUnit",
         "memset",
         "StatsGetState",
@@ -310,7 +310,7 @@
       "dh": "92fd9839"
     },
     {
-      "name": "PANEL_InitStaminaColorLow",
+      "name": "InitStaminaColorLow",
       "address": "00497250",
       "lines": [
         {
@@ -320,13 +320,13 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_InitStaminaColorLow",
+        "InitStaminaColorLow",
         "GetColorFromCurrentPallete"
       ],
       "dh": "d08c43cf"
     },
     {
-      "name": "PANEL_InitStaminaColorNormal",
+      "name": "InitStaminaColorNormal",
       "address": "00497270",
       "lines": [
         {
@@ -336,13 +336,13 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_InitStaminaColorNormal",
+        "InitStaminaColorNormal",
         "GetColorFromCurrentPallete"
       ],
       "dh": "936b5dad"
     },
     {
-      "name": "PANEL_InitStaminaColorBlue",
+      "name": "InitStaminaColorBlue",
       "address": "00497290",
       "lines": [
         {
@@ -352,13 +352,13 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_InitStaminaColorBlue",
+        "InitStaminaColorBlue",
         "GetColorFromCurrentPallete"
       ],
       "dh": "754c9ad6"
     },
     {
-      "name": "PANEL_InitBeltColors",
+      "name": "InitBeltColors",
       "address": "004972b0",
       "lines": [
         {
@@ -368,13 +368,13 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_InitBeltColors",
+        "InitBeltColors",
         "GetColorFromCurrentPallete"
       ],
       "dh": "f7f01bbc"
     },
     {
-      "name": "PANEL_ShowRunButtonTooltip",
+      "name": "ShowRunButtonTooltip",
       "address": "00497300",
       "lines": [
         {
@@ -384,12 +384,12 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_ShowRunButtonTooltip",
+        "ShowRunButtonTooltip",
         "GetLocaleString",
         "strcpy",
-        "CMD_GetKeyForCommand",
+        "GetKeyForCommand",
         "memset",
-        "CMD_GetKeyDescForCommand",
+        "GetKeyDescForCommand",
         "sprintf",
         "toUnicode",
         "TextTooltipSetAttributes"
@@ -400,7 +400,7 @@
       "dh": "865c9545"
     },
     {
-      "name": "PANEL_IsMouseInRunButton",
+      "name": "sIsMouseInRunButton",
       "address": "00497440",
       "lines": [
         {
@@ -410,7 +410,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_IsMouseInRunButton"
+        "sIsMouseInRunButton"
       ],
       "usedTypes": [
         "int32_t"
@@ -428,7 +428,7 @@
       ]
     },
     {
-      "name": "PANEL_DrawRunButton",
+      "name": "DrawRunButton",
       "address": "00497480",
       "lines": [
         {
@@ -438,13 +438,13 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_DrawRunButton",
+        "DrawRunButton",
         "GetMouseX",
         "GetMouseY",
         "memset",
         "GetGlobalAlwaysRun",
         "DrawImage",
-        "PANEL_ShowRunButtonTooltip"
+        "ShowRunButtonTooltip"
       ],
       "usedTypes": [
         "D2GfxDataStrc"
@@ -452,7 +452,7 @@
       "dh": "8b3c377a"
     },
     {
-      "name": "PANEL_DrawStaminaBar",
+      "name": "DrawStaminaBar",
       "address": "004975b0",
       "lines": [
         {
@@ -462,9 +462,9 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_DrawStaminaBar",
+        "DrawStaminaBar",
         "GetPlayerUnit_UI",
-        "PANEL_GetSmoothedStatValue",
+        "sGetSmoothedStatValue",
         "GetMaxStaminaFromUnit",
         "GetColorFromCurrentPallete",
         "CheckUnitHasStateFlagIndex",
@@ -485,7 +485,7 @@
       "dh": "a7f3a885"
     },
     {
-      "name": "PANEL_IsMouseInMenuButton",
+      "name": "sIsMouseInMenuButton",
       "address": "00497780",
       "lines": [
         {
@@ -495,7 +495,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_IsMouseInMenuButton"
+        "sIsMouseInMenuButton"
       ],
       "usedTypes": [
         "int32_t"
@@ -513,7 +513,7 @@
       ]
     },
     {
-      "name": "PANEL_DrawMenuButton",
+      "name": "DrawMenuButton",
       "address": "004977c0",
       "lines": [
         {
@@ -523,7 +523,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_DrawMenuButton",
+        "DrawMenuButton",
         "memset",
         "GetUIFlag",
         "GetMouseY",
@@ -536,7 +536,7 @@
       "dh": "ce859f17"
     },
     {
-      "name": "PANEL_HighlightBeltSlot",
+      "name": "sHighlightBeltSlot",
       "address": "004978d0",
       "lines": [
         {
@@ -546,8 +546,8 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_HighlightBeltSlot",
-        "PANEL_InitBeltColors",
+        "sHighlightBeltSlot",
+        "InitBeltColors",
         "GetInvRectFromBeltsTxt",
         "D2GFX_DrawSolidRectExBySize"
       ],
@@ -567,7 +567,7 @@
       ]
     },
     {
-      "name": "CLIENT_HandleBeltSlotClick",
+      "name": "sHandleBeltSlotClick",
       "address": "00497920",
       "lines": [
         {
@@ -577,12 +577,12 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "CLIENT_HandleBeltSlotClick",
+        "sHandleBeltSlotClick",
         "INVENTORYGetHandItem",
         "GetBeltsLine",
         "GetItemInBeltSlot",
         "GetTxtItemTypesBeltable",
-        "PANEL_HighlightBeltSlot",
+        "sHighlightBeltSlot",
         "CheckBeltSlotAndGetItem"
       ],
       "usedTypes": [
@@ -599,7 +599,7 @@
       ]
     },
     {
-      "name": "PANEL_GetBeltSlotHoverFlag",
+      "name": "GetBeltSlotHoverFlag",
       "address": "004979e0",
       "lines": [
         {
@@ -609,7 +609,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_GetBeltSlotHoverFlag"
+        "GetBeltSlotHoverFlag"
       ],
       "usedTypes": [
         "uint32_t"
@@ -617,7 +617,7 @@
       "dh": "33574b74"
     },
     {
-      "name": "PANEL_CheckBeltUseBlocked",
+      "name": "CheckBeltUseBlocked",
       "address": "004979f0",
       "lines": [
         {
@@ -627,12 +627,12 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_CheckBeltUseBlocked"
+        "CheckBeltUseBlocked"
       ],
       "dh": "528e2354"
     },
     {
-      "name": "PANEL_DrawExperienceBar",
+      "name": "DrawExperienceBar",
       "address": "00497a40",
       "lines": [
         {
@@ -642,7 +642,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_DrawExperienceBar",
+        "DrawExperienceBar",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "ItemsGetLine",
@@ -651,14 +651,14 @@
         "exit",
         "GetItemName",
         "GetItemQuality",
-        "SKILLDESC_AppendStatBuffText",
+        "AppendStatBuffText",
         "AppendAsWideChar",
         "strcpy",
         "toUnicode",
         "MoveArgumentToEAX",
-        "INV_IsShopBuySellMode",
+        "IsShopBuySellMode",
         "CONTAINER_InitializeBuffer",
-        "NPCMENU_CalculateItemTransactionCost",
+        "CalcItemTransactionCost",
         "GetLocaleString",
         "TextTooltipSetAttributes"
       ],
@@ -673,7 +673,7 @@
       "dh": "e73daab7"
     },
     {
-      "name": "PANEL_DrawBeltSlots",
+      "name": "DrawBeltSlots",
       "address": "00497c50",
       "lines": [
         {
@@ -683,7 +683,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_DrawBeltSlots",
+        "DrawBeltSlots",
         "memset",
         "GetUIFlag",
         "ROSTER_CheckAnyPlayerHostileToMe",
@@ -703,7 +703,7 @@
       ]
     },
     {
-      "name": "Draw_EquipmentNeedToRepairBody_1",
+      "name": "sDrawEquipmentNeedToRepairBody1",
       "address": "00497cf0",
       "lines": [
         {
@@ -713,7 +713,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "Draw_EquipmentNeedToRepairBody_1",
+        "sDrawEquipmentNeedToRepairBody1",
         "memset",
         "GetUIFlag",
         "DrawImage",
@@ -745,7 +745,7 @@
       ]
     },
     {
-      "name": "DRAW_EquipmentNeedArrows",
+      "name": "DrawEquipmentNeedArrows",
       "address": "00497e00",
       "lines": [
         {
@@ -755,12 +755,12 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "DRAW_EquipmentNeedArrows",
+        "DrawEquipmentNeedArrows",
         "GetPlayerUnit_UI",
         "GetItemByGridOffset",
         "GetTxtItemTypesShoots",
         "ITEMSIsA",
-        "PANEL_DrawBeltSlots",
+        "DrawBeltSlots",
         "GetItemsTxtQntWarning",
         "GetClassId",
         "ItemsGetLine",
@@ -783,7 +783,7 @@
       "dh": "f55b5a26"
     },
     {
-      "name": "Draw_EquipmentNeedToRepairBody",
+      "name": "DrawEquipmentNeedToRepairBody",
       "address": "00497fe0",
       "lines": [
         {
@@ -793,7 +793,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "Draw_EquipmentNeedToRepairBody",
+        "DrawEquipmentNeedToRepairBody",
         "GetPlayerUnit_UI",
         "GetItemByGridOffset",
         "CheckIfItemHasDurability",
@@ -802,7 +802,7 @@
         "StatsGetCurrentStat",
         "ITEMSIsA",
         "GetTxtItemTypesQuiver",
-        "Draw_EquipmentNeedToRepairBody_1"
+        "sDrawEquipmentNeedToRepairBody1"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -813,7 +813,7 @@
       "dh": "b23d8450"
     },
     {
-      "name": "PANEL_DrawPanelLayout",
+      "name": "DrawPanelLayout",
       "address": "00498120",
       "lines": [
         {
@@ -823,11 +823,11 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_DrawPanelLayout",
+        "DrawPanelLayout",
         "GetPlayerUnit_UI",
         "GetMouseX",
         "GetMouseY",
-        "PANEL_GetSmoothedStatValue",
+        "sGetSmoothedStatValue",
         "GetMaxLifeFromUnit",
         "GetLocaleString",
         "sprintf",
@@ -844,7 +844,7 @@
       "dh": "c819a4e2"
     },
     {
-      "name": "Unreferenced_00498310",
+      "name": "UpdateCurrentLevel",
       "address": "00498310",
       "lines": [
         {
@@ -854,14 +854,14 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "Unreferenced_00498310",
+        "UpdateCurrentLevel",
         "GetCurrentRoom",
         "DrlgRoomGetLevelIdFromRoom"
       ],
       "dh": "b1516509"
     },
     {
-      "name": "PANEL_DrawLife",
+      "name": "DrawLife",
       "address": "00498340",
       "lines": [
         {
@@ -871,7 +871,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_DrawLife",
+        "DrawLife",
         "GetMouseX",
         "GetMouseY",
         "GetUIFlag",
@@ -886,7 +886,7 @@
       "dh": "9bdf9807"
     },
     {
-      "name": "PANEL_DrawCharacterInfo",
+      "name": "sDrawCharacterInfo",
       "address": "004983d0",
       "lines": [
         {
@@ -896,10 +896,10 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_DrawCharacterInfo",
+        "sDrawCharacterInfo",
         "memset",
         "GetResolutionMode",
-        "ARCHIVE_LoadOverlayImageUsedInGame",
+        "ArchiveLoadOverlayImageUsedInGame",
         "DC6_FreeAndDelete",
         "DrawImage"
       ],
@@ -916,7 +916,7 @@
       ]
     },
     {
-      "name": "DRAW_UI_BorderLeft",
+      "name": "DrawBorderLeft",
       "address": "00498630",
       "lines": [
         {
@@ -926,9 +926,9 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "DRAW_UI_BorderLeft",
+        "DrawBorderLeft",
         "memset",
-        "ARCHIVE_LoadOverlayImageUsedInGame",
+        "ArchiveLoadOverlayImageUsedInGame",
         "DrawImage"
       ],
       "usedTypes": [
@@ -937,7 +937,7 @@
       "dh": "11e9f5a8"
     },
     {
-      "name": "DRAW_UI_BorderRight",
+      "name": "DrawBorderRight",
       "address": "00498700",
       "lines": [
         {
@@ -947,8 +947,8 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "DRAW_UI_BorderRight",
-        "ARCHIVE_LoadOverlayImageUsedInGame",
+        "DrawBorderRight",
+        "ArchiveLoadOverlayImageUsedInGame",
         "memset",
         "DrawImage"
       ],
@@ -958,7 +958,7 @@
       "dh": "95bc3c58"
     },
     {
-      "name": "PANEL_GetBeltBoxAtPoint",
+      "name": "sGetBeltBoxAtPoint",
       "address": "004987e0",
       "lines": [
         {
@@ -968,7 +968,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_GetBeltBoxAtPoint",
+        "sGetBeltBoxAtPoint",
         "GetBeltsLine",
         "GetInvRectFromBeltsTxt"
       ],
@@ -990,7 +990,7 @@
       ]
     },
     {
-      "name": "ClickBelt",
+      "name": "sClickBelt",
       "address": "00498870",
       "lines": [
         {
@@ -1000,8 +1000,8 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "ClickBelt",
-        "PANEL_GetBeltBoxAtPoint",
+        "sClickBelt",
+        "sGetBeltBoxAtPoint",
         "INVENTORYGetHandItem",
         "GetItemInBeltSlot",
         "GetItemType",
@@ -1037,7 +1037,7 @@
       ]
     },
     {
-      "name": "CLIENT_HandleBeltMouseDown",
+      "name": "sHandleBeltMouseDown",
       "address": "00498930",
       "lines": [
         {
@@ -1047,8 +1047,8 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "CLIENT_HandleBeltMouseDown",
-        "PANEL_GetBeltBoxAtPoint",
+        "sHandleBeltMouseDown",
+        "sGetBeltBoxAtPoint",
         "INVENTORYGetHandItem",
         "GetItemType",
         "GetItemInBeltSlot",
@@ -1078,7 +1078,7 @@
       ]
     },
     {
-      "name": "PANEL_CheckEquipmentClickable",
+      "name": "CheckEquipmentClickable",
       "address": "00498a20",
       "lines": [
         {
@@ -1088,11 +1088,11 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_CheckEquipmentClickable",
+        "CheckEquipmentClickable",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TEXT_OpenQuestScroll",
+        "OpenQuestScroll",
         "UNITSND_PlayPlayerSound"
       ],
       "usedTypes": [
@@ -1117,7 +1117,7 @@
       ]
     },
     {
-      "name": "ClickBeltRight",
+      "name": "sClickBeltRight",
       "address": "00498a90",
       "lines": [
         {
@@ -1127,7 +1127,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "ClickBeltRight",
+        "sClickBeltRight",
         "CLIENT_CheckExpansion",
         "INVENTORYGetHandItem",
         "GetUIFlag",
@@ -1138,7 +1138,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "PANEL_CheckEquipmentClickable",
+        "CheckEquipmentClickable",
         "PlayerIsUnInterruptable",
         "NET_D2GS_CLIENT_Send_INT_INT_INT",
         "ITEM_RemoveClientSide",
@@ -1178,7 +1178,7 @@
       ]
     },
     {
-      "name": "CMD_UseBeltSlot1",
+      "name": "CmdUseBeltSlot1",
       "address": "00498c50",
       "lines": [
         {
@@ -1188,8 +1188,8 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "ClickBeltRight",
-        "CMD_UseBeltSlot1",
+        "sClickBeltRight",
+        "CmdUseBeltSlot1",
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "GetPlayerUnit_UI"
@@ -1201,7 +1201,7 @@
       "dh": "4d69b4aa"
     },
     {
-      "name": "CMD_UseBeltSlot2",
+      "name": "CmdUseBeltSlot2",
       "address": "00498c90",
       "lines": [
         {
@@ -1211,8 +1211,8 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "ClickBeltRight",
-        "CMD_UseBeltSlot2",
+        "sClickBeltRight",
+        "CmdUseBeltSlot2",
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "GetPlayerUnit_UI"
@@ -1224,7 +1224,7 @@
       "dh": "83eb4a73"
     },
     {
-      "name": "CMD_UseBeltSlot3",
+      "name": "CmdUseBeltSlot3",
       "address": "00498cd0",
       "lines": [
         {
@@ -1234,8 +1234,8 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "ClickBeltRight",
-        "CMD_UseBeltSlot3",
+        "sClickBeltRight",
+        "CmdUseBeltSlot3",
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "GetPlayerUnit_UI"
@@ -1247,7 +1247,7 @@
       "dh": "1926d537"
     },
     {
-      "name": "CMD_UseBeltSlot4",
+      "name": "CmdUseBeltSlot4",
       "address": "00498d10",
       "lines": [
         {
@@ -1257,8 +1257,8 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "ClickBeltRight",
-        "CMD_UseBeltSlot4",
+        "sClickBeltRight",
+        "CmdUseBeltSlot4",
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "GetPlayerUnit_UI"
@@ -1270,7 +1270,7 @@
       "dh": "abab491c"
     },
     {
-      "name": "PANEL_SetBeltSlotHasItem",
+      "name": "SetBeltSlotHasItem",
       "address": "00498d50",
       "lines": [
         {
@@ -1280,7 +1280,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_SetBeltSlotHasItem"
+        "SetBeltSlotHasItem"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1298,7 +1298,7 @@
       ]
     },
     {
-      "name": "PANEL_ClearBeltSlotHover",
+      "name": "ClearBeltSlotHover",
       "address": "00498d60",
       "lines": [
         {
@@ -1308,12 +1308,12 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_ClearBeltSlotHover"
+        "ClearBeltSlotHover"
       ],
       "dh": "a9b1b0b0"
     },
     {
-      "name": "PANEL_SetBeltPanelState",
+      "name": "SetBeltPanelState",
       "address": "00498d90",
       "lines": [
         {
@@ -1323,7 +1323,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_SetBeltPanelState",
+        "SetBeltPanelState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1337,7 +1337,7 @@
       ]
     },
     {
-      "name": "PANEL_CalculateBeltSlotIndex",
+      "name": "CalcBeltSlotIndex",
       "address": "00498dc0",
       "lines": [
         {
@@ -1347,7 +1347,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_CalculateBeltSlotIndex",
+        "CalcBeltSlotIndex",
         "GetBeltsLine"
       ],
       "usedTypes": [
@@ -1364,7 +1364,7 @@
       ]
     },
     {
-      "name": "PANEL_SetBottomPanelGlobals1",
+      "name": "SetBottomPanelGlobals1",
       "address": "00498e80",
       "lines": [
         {
@@ -1374,12 +1374,12 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_SetBottomPanelGlobals1"
+        "SetBottomPanelGlobals1"
       ],
       "dh": "871d8b38"
     },
     {
-      "name": "PANEL_SetBottomPanelGlobals2",
+      "name": "SetBottomPanelGlobals2",
       "address": "00498e90",
       "lines": [
         {
@@ -1389,12 +1389,12 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_SetBottomPanelGlobals2"
+        "SetBottomPanelGlobals2"
       ],
       "dh": "20d86301"
     },
     {
-      "name": "PANEL_DrawGoldAmount",
+      "name": "DrawGoldAmount",
       "address": "00498ea0",
       "lines": [
         {
@@ -1404,7 +1404,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_DrawGoldAmount",
+        "DrawGoldAmount",
         "GetPlayerUnit_UI",
         "StatsGetCurrentStat",
         "GetUnitStat",
@@ -1426,7 +1426,7 @@
       "dh": "7393e99c"
     },
     {
-      "name": "PANEL_DrawBottomPanel",
+      "name": "DrawBottomPanel",
       "address": "00499040",
       "lines": [
         {
@@ -1436,7 +1436,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_DrawBottomPanel",
+        "DrawBottomPanel",
         "SetAndReturnLastFont",
         "GetPlayerUnit_UI",
         "GetItemByGridOffset",
@@ -1454,18 +1454,18 @@
         "CheckItemFlag",
         "IsUseable",
         "PlayerIsUnInterruptable",
-        "PANEL_InitBeltColors",
+        "InitBeltColors",
         "GetInvRectFromBeltsTxt",
         "GetColorFromCurrentPallete",
         "D2GFX_DrawSolidRectExBySize",
         "DrawItemGfx",
-        "CMD_GetKeyForCommand",
-        "CMD_GetKeyDescForCommand",
+        "GetKeyForCommand",
+        "GetKeyDescForCommand",
         "strcpy",
         "strlen",
         "DrawText0",
         "D2WinFontDrawText",
-        "CLIENT_HandleBeltSlotClick"
+        "sHandleBeltSlotClick"
       ],
       "usedTypes": [
         "D2BeltsTxt",
@@ -1482,7 +1482,7 @@
       "dh": "5b123431"
     },
     {
-      "name": "DRAW_UI_BordersAndOrbsAndFillers",
+      "name": "DrawBordersAndOrbsAndFillers",
       "address": "00499450",
       "lines": [
         {
@@ -1492,25 +1492,25 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "DRAW_UI_BordersAndOrbsAndFillers",
+        "DrawBordersAndOrbsAndFillers",
         "GetRendererMode",
         "GetResolutionMode",
-        "DRAW_GetTypeOfBorder",
-        "DRAW_UI_BorderLeft",
-        "DRAW_UI_BorderRight",
-        "PANEL_DrawCharacterInfo",
-        "PANEL_DrawHealthOrb",
-        "PANEL_DrawManaOrb",
-        "PANEL_DrawGoldAmount",
-        "PANEL_DrawRunButton",
-        "PANEL_DrawStaminaBar",
-        "PANEL_DrawMenuButton",
-        "PANEL_DrawBottomPanel",
-        "PANEL_DrawSkillIcons",
-        "PANEL_DrawExperienceBar",
+        "DrawGetTypeOfBorder",
+        "DrawBorderLeft",
+        "DrawBorderRight",
+        "sDrawCharacterInfo",
+        "DrawHealthOrb",
+        "DrawManaOrb",
+        "DrawGoldAmount",
+        "DrawRunButton",
+        "DrawStaminaBar",
+        "DrawMenuButton",
+        "DrawBottomPanel",
+        "DrawSkillIcons",
+        "DrawExperienceBar",
         "GetCurrentRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "PANEL_DrawLife"
+        "DrawLife"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1521,7 +1521,7 @@
       "dh": "73a905f7"
     },
     {
-      "name": "INPUT_PanelLeftClickDown",
+      "name": "InputPanelLeftClickDown",
       "address": "00499500",
       "lines": [
         {
@@ -1531,13 +1531,13 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "INPUT_PanelLeftClickDown",
+        "InputPanelLeftClickDown",
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
-        "PANEL_CalculateBeltSlotIndex",
+        "CalcBeltSlotIndex",
         "SRegSaveValue",
-        "PANEL_IsMouseInMenuButton",
-        "PANEL_IsMouseInRunButton",
+        "sIsMouseInMenuButton",
+        "sIsMouseInRunButton",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain"
       ],
@@ -1555,7 +1555,7 @@
       ]
     },
     {
-      "name": "INPUT_PanelLeftClickUp",
+      "name": "InputPanelLeftClickUp",
       "address": "004996a0",
       "lines": [
         {
@@ -1565,21 +1565,21 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "INPUT_PanelLeftClickUp",
+        "InputPanelLeftClickUp",
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "GetPlayerUnit_UI",
         "GetUIFlag",
         "SetUIFlag",
         "GetItemType",
-        "UI_DropCursorItemOnGround",
+        "DropCursorItemOnGround",
         "NET_D2GS_CLIENT_Send_INT",
-        "SPELLSEL_SetMouseHandFlag",
+        "SetMouseHandFlag",
         "GetGlobalAlwaysRun",
         "SetGlobalAlwaysRun",
-        "ClickBelt",
+        "sClickBelt",
         "SMsgBreakHandlerChain",
-        "PANEL_CalculateBeltSlotIndex"
+        "CalcBeltSlotIndex"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -1597,7 +1597,7 @@
       ]
     },
     {
-      "name": "PANEL_UpdatePanelFromMode",
+      "name": "UpdatePanelFromMode",
       "address": "00499bb0",
       "lines": [
         {
@@ -1607,14 +1607,14 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "PANEL_UpdatePanelFromMode",
+        "UpdatePanelFromMode",
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "GetPlayerUnit_UI",
         "GAME_HasQueuedPrimaryClick",
-        "UI_GetFlag",
-        "CLIENT_HandleBeltMouseDown",
-        "PANEL_CalculateBeltSlotIndex",
+        "GetFlag",
+        "sHandleBeltMouseDown",
+        "CalcBeltSlotIndex",
         "GetUIFlag"
       ],
       "usedTypes": [
@@ -1632,7 +1632,7 @@
       ]
     },
     {
-      "name": "INPUT_PanelRightClick",
+      "name": "InputPanelRightClick",
       "address": "00499d10",
       "lines": [
         {
@@ -1642,16 +1642,16 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "INPUT_PanelRightClick",
+        "InputPanelRightClick",
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "GetPlayerUnit_UI",
-        "PANEL_CalculateBeltSlotIndex",
+        "CalcBeltSlotIndex",
         "GetItemType",
-        "UI_DropCursorItemOnGround",
+        "DropCursorItemOnGround",
         "NET_D2GS_CLIENT_Send_INT",
-        "PANEL_GetBeltBoxAtPoint",
-        "ClickBeltRight",
+        "sGetBeltBoxAtPoint",
+        "sClickBeltRight",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1669,7 +1669,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00499de0",
+      "name": "FindUiParty",
       "address": "00499de0",
       "lines": [
         {
@@ -1679,7 +1679,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "Unreferenced_00499de0"
+        "FindUiParty"
       ],
       "usedTypes": [
         "D2UiPartyStrc",

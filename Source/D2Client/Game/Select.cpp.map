@@ -45,10 +45,10 @@
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
         "SetSelectedUnit_I",
-        "TEXT_IsScrollingTextActive",
-        "TEXT_GetOverheadSpeakerUnit",
-        "TEXT_SetNpcMenuSelection",
-        "TEXT_ClearNpcMenuSelection",
+        "IsScrollingTextActive",
+        "GetOverheadSpeakerUnit",
+        "SetNpcMenuSelection",
+        "ClearNpcMenuSelection",
         "HitTestScreen",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -185,8 +185,8 @@
       "calledFunctions": [
         "SELECT_ScreenToWorldCoords",
         "IsPerspectiveActive",
-        "DRAW_GetWorldOffsetX",
-        "DRAW_GetWorldOffsetY"
+        "DrawGetWorldOffsetX",
+        "DrawGetWorldOffsetY"
       ],
       "usedTypes": [
         "int32_t",
@@ -216,11 +216,11 @@
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
         "SELECT_HandleMouseInput",
-        "DRAW_GetTypeOfBorder",
-        "TEXT_IsScrollingTextActive",
-        "TEXT_GetOverheadSpeakerUnit",
-        "TEXT_SetNpcMenuSelection",
-        "TEXT_ClearNpcMenuSelection",
+        "DrawGetTypeOfBorder",
+        "IsScrollingTextActive",
+        "GetOverheadSpeakerUnit",
+        "SetNpcMenuSelection",
+        "ClearNpcMenuSelection",
         "UNITS_FindClientSideUnit",
         "UnitGetRoom",
         "UpdateWarpRoomDeselect",

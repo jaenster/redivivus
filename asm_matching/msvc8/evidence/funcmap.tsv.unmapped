@@ -329,7 +329,7 @@ Source/D2Client/UI/editbox	_unwindfunclet$?Destructor@EditBoxWrapper@Editbox@UI@
 Source/D2Client/UI/editbox	_unwindfunclet$?Destructor@EditBoxImplementation@Editbox@UI@D2Client@@YIXPAU1@H@Z$0	2 insns
 Source/D2Client/UI/mods	D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline	10 insns
 Source/D2Client/UI/mods	D2Client::UI::SkillDesc::ChargeDescCharStrc::ChargeDescCharStrc	3 insns
-Source/D2Client/UI/mods	D2Client::UI::SkillDesc::?2??SKILLDESC_BuildChargeSkillDesc::<unnamed-tag>::<unnamed-tag>	12 insns
+Source/D2Client/UI/mods	D2Client::UI::SkillDesc::?2??sBuildChargeSkillDesc::<unnamed-tag>::<unnamed-tag>	12 insns
 Source/D2Client/UI/npcmenu	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
 Source/D2Client/UI/npcmenu	D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline	15 insns
 Source/D2Client/UI/npcmenu	D2Common::Units::GetGUIDInline	6 insns
@@ -337,7 +337,7 @@ Source/D2Client/UI/npcmenu	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Client/UI/npcmenu	UnicodeChar::UnicodeChar	7 insns
 Source/D2Client/UI/npcmenu	D2Client::UI::npcmenu::NPCMENU_GetInteractedNpcInline	7 insns
 Source/D2Client/UI/npcmenu	D2Client::UI::npcmenu::NPCMENU_FindMenuIndexInline	21 insns
-Source/D2Client/UI/npcmenu	_unwindfunclet$?NPCMENU_BuildMercHireMenu@npcmenu@UI@D2Client@@YGHXZ$0	5 insns
+Source/D2Client/UI/npcmenu	_unwindfunclet$?BuildMercHireMenu@npcmenu@UI@D2Client@@YGHXZ$0	5 insns
 Source/D2Client/UI/npcmenu	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/UI/npcmenu	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Client/UI/npcmenu/Merc	D2Common::Units::GetTypeInline	6 insns

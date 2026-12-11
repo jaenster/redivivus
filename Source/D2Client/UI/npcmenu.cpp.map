@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/npcmenu.cpp",
   "functions": [
     {
-      "name": "NPCMENU_EmptyDialogDrawHandler_Unref_00486e00",
+      "name": "EmptyDialogDrawHandler",
       "address": "00486e00",
       "lines": [
         {
@@ -14,12 +14,12 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_EmptyDialogDrawHandler_Unref_00486e00"
+        "EmptyDialogDrawHandler"
       ],
       "dh": "7f46f4d7"
     },
     {
-      "name": "NPCMENU_GetMonsterSpecialType",
+      "name": "GetMonsterSpecialType",
       "address": "004b1020",
       "lines": [
         {
@@ -29,7 +29,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_GetMonsterSpecialType"
+        "GetMonsterSpecialType"
       ],
       "usedTypes": [
         "int32_t"
@@ -71,7 +71,7 @@
       "dh": "547e4519"
     },
     {
-      "name": "SetInteractedUnitInfo",
+      "name": "sSetInteractedUnitInfo",
       "address": "004b1640",
       "lines": [
         {
@@ -81,7 +81,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "SetInteractedUnitInfo"
+        "sSetInteractedUnitInfo"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -113,7 +113,7 @@
       "dh": "9d8f2f2d"
     },
     {
-      "name": "NPCMENU_SelectRandomDialogOption",
+      "name": "SelectRandomDialogOption",
       "address": "004b1680",
       "lines": [
         {
@@ -123,7 +123,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_SelectRandomDialogOption",
+        "SelectRandomDialogOption",
         "GetPlayerUnit_UI",
         "GetQuestState"
       ],
@@ -143,7 +143,7 @@
       ]
     },
     {
-      "name": "NPCMENU_RandomizeAllNpcDialogs",
+      "name": "RandomizeAllNpcDialogs",
       "address": "004b17a0",
       "lines": [
         {
@@ -153,8 +153,8 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_RandomizeAllNpcDialogs",
-        "NPCMENU_SelectRandomDialogOption"
+        "RandomizeAllNpcDialogs",
+        "SelectRandomDialogOption"
       ],
       "usedTypes": [
         "D2NPCSpeechStrc"
@@ -218,7 +218,7 @@
       ]
     },
     {
-      "name": "NPCMENU_FindNextUnhandledMessage",
+      "name": "FindNextUnhandledMessage",
       "address": "004b1830",
       "lines": [
         {
@@ -228,8 +228,8 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_FindNextUnhandledMessage",
-        "TEXT_GetOverheadGlobalPointer",
+        "FindNextUnhandledMessage",
+        "GetOverheadGlobalPointer",
         "OverheadGetMessageType0"
       ],
       "usedTypes": [
@@ -246,7 +246,7 @@
       ]
     },
     {
-      "name": "NPCMENU_ScrollCompleteShowNextMessage",
+      "name": "ScrollCompleteShowNextMessage",
       "address": "004b18c0",
       "lines": [
         {
@@ -256,12 +256,12 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ScrollCompleteShowNextMessage",
-        "NPCMENU_FindNextUnhandledMessage",
+        "ScrollCompleteShowNextMessage",
+        "FindNextUnhandledMessage",
         "UNITS_FindClientSideUnit",
-        "TEXT_ShowNpcDialog",
-        "TEXT_SetScrollCompleteCallback",
-        "NPCMENU_ReopenTalkDialog"
+        "ShowNpcDialog",
+        "SetScrollCompleteCallback",
+        "ReopenTalkDialog"
       ],
       "usedTypes": [
         "uint32_t"
@@ -283,7 +283,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004b1970",
+      "name": "ResetScrollMessageHead",
       "address": "004b1970",
       "lines": [
         {
@@ -293,12 +293,12 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "Unreferenced_004b1970"
+        "ResetScrollMessageHead"
       ],
       "dh": "a95faa49"
     },
     {
-      "name": "NPCMENU_AddHandledMessageId",
+      "name": "AddHandledMessageId",
       "address": "004b1980",
       "lines": [
         {
@@ -308,7 +308,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_AddHandledMessageId"
+        "AddHandledMessageId"
       ],
       "dh": "40f04e83",
       "paramStorage": [
@@ -319,7 +319,7 @@
       ]
     },
     {
-      "name": "NPCMENU_CheckQuestDependentCallbacks",
+      "name": "sCheckQuestDependentCallbacks",
       "address": "004b19a0",
       "lines": [
         {
@@ -330,7 +330,7 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "GetQuestState",
-        "NPCMENU_CheckQuestDependentCallbacks"
+        "sCheckQuestDependentCallbacks"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -358,7 +358,7 @@
       ]
     },
     {
-      "name": "inline_NPC_IsInteractableSideNpc",
+      "name": "sInlineNPCIsInteractableSideNpc",
       "address": "004b1a10",
       "lines": [
         {
@@ -368,7 +368,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "inline_NPC_IsInteractableSideNpc"
+        "sInlineNPCIsInteractableSideNpc"
       ],
       "usedTypes": [
         "int32_t"
@@ -382,7 +382,7 @@
       ]
     },
     {
-      "name": "NPCMENU_ShowSelectedDialogOption",
+      "name": "ShowSelectedDialogOption",
       "address": "004b1a80",
       "lines": [
         {
@@ -392,16 +392,16 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ShowSelectedDialogOption",
-        "DIALOG_GetSelectedIndex",
+        "ShowSelectedDialogOption",
+        "GetSelectedIndex",
         "UNITS_FindClientSideUnit",
-        "TEXT_GetOverheadGlobalPointer",
+        "GetOverheadGlobalPointer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetMessageByIndex",
-        "TEXT_ShowNpcDialog",
-        "TEXT_SetScrollCompleteCallback",
+        "ShowNpcDialog",
+        "SetScrollCompleteCallback",
         "FreeDialogStrc"
       ],
       "usedTypes": [
@@ -412,7 +412,7 @@
       "dh": "79da6a5c"
     },
     {
-      "name": "NPCMENU_ShowGossipDialog",
+      "name": "ShowGossipDialog",
       "address": "004b1b80",
       "lines": [
         {
@@ -422,10 +422,10 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ShowGossipDialog",
+        "ShowGossipDialog",
         "UNITS_FindClientSideUnit",
-        "TEXT_ShowNpcDialog",
-        "TEXT_SetScrollCompleteCallback",
+        "ShowNpcDialog",
+        "SetScrollCompleteCallback",
         "FreeDialogStrc"
       ],
       "usedTypes": [
@@ -434,7 +434,7 @@
       "dh": "ce9e94cc"
     },
     {
-      "name": "NPCMENU_ShowIntroduceDialog",
+      "name": "ShowIntroduceDialog",
       "address": "004b1c00",
       "lines": [
         {
@@ -444,10 +444,10 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ShowIntroduceDialog",
+        "ShowIntroduceDialog",
         "UNITS_FindClientSideUnit",
-        "TEXT_ShowNpcDialog",
-        "TEXT_SetScrollCompleteCallback",
+        "ShowNpcDialog",
+        "SetScrollCompleteCallback",
         "FreeDialogStrc"
       ],
       "usedTypes": [
@@ -456,7 +456,7 @@
       "dh": "be20f811"
     },
     {
-      "name": "NPCMENU_CalculateDialogPosition",
+      "name": "sCalcDialogPosition",
       "address": "004b1c80",
       "lines": [
         {
@@ -466,7 +466,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_CalculateDialogPosition",
+        "sCalcDialogPosition",
         "UNITS_FindClientSideUnit",
         "GetScreenCoords",
         "VIEW_GetViewRect",
@@ -486,7 +486,7 @@
       ]
     },
     {
-      "name": "NPCMENU_EmptyDialogDrawHandler",
+      "name": "EmptyDialogDrawHandler2",
       "address": "004b1dc0",
       "lines": [
         {
@@ -496,12 +496,12 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_EmptyDialogDrawHandler"
+        "EmptyDialogDrawHandler2"
       ],
       "dh": "0743b203"
     },
     {
-      "name": "NPCMENU_RequestMercResurrect",
+      "name": "RequestMercResurrect",
       "address": "004b1dd0",
       "lines": [
         {
@@ -511,13 +511,13 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_RequestMercResurrect",
+        "RequestMercResurrect",
         "FreeDialogStrc",
         "NET_D2GS_CLIENT_Send_INT",
-        "NPCMENU_CalculateDialogPosition",
+        "sCalcDialogPosition",
         "AllocDialogStrc",
         "GetTickCount",
-        "DIALOG_SetHighlightStyle",
+        "SetHighlightStyle",
         "GetLocaleString",
         "AddStringData"
       ],
@@ -531,7 +531,7 @@
       "dh": "f904b2ac"
     },
     {
-      "name": "NPCMENU_HireMerc",
+      "name": "HireMerc",
       "address": "004b1e80",
       "lines": [
         {
@@ -541,13 +541,13 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_HireMerc",
+        "HireMerc",
         "NET_D2GS_CLIENT_Send_INT_INT",
         "FreeDialogStrc",
-        "NPCMENU_CalculateDialogPosition",
+        "sCalcDialogPosition",
         "AllocDialogStrc",
         "GetTickCount",
-        "DIALOG_SetHighlightStyle",
+        "SetHighlightStyle",
         "GetLocaleString",
         "AddStringData"
       ],
@@ -561,7 +561,7 @@
       "dh": "eb8ddcb9"
     },
     {
-      "name": "NPCMENU_IsItemIdentified",
+      "name": "sIsItemIdentified",
       "address": "004b1f60",
       "lines": [
         {
@@ -571,7 +571,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_IsItemIdentified",
+        "sIsItemIdentified",
         "CheckItemFlag"
       ],
       "usedTypes": [
@@ -586,7 +586,7 @@
       ]
     },
     {
-      "name": "NPCMENU_CanItemBeRepaired",
+      "name": "sCanItemBeRepaired",
       "address": "004b1f80",
       "lines": [
         {
@@ -596,7 +596,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_CanItemBeRepaired",
+        "sCanItemBeRepaired",
         "GetItemDataType",
         "CanBeRepaired",
         "CheckIfItemHasDurability",
@@ -621,7 +621,7 @@
       ]
     },
     {
-      "name": "NPCMENU_EmptyDialogDrawHandler_Unref_004b2010",
+      "name": "EmptyDialogDrawHandler3",
       "address": "004b2010",
       "lines": [
         {
@@ -631,12 +631,12 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_EmptyDialogDrawHandler_Unref_004b2010"
+        "EmptyDialogDrawHandler3"
       ],
       "dh": "3e0e3f17"
     },
     {
-      "name": "NPCMENU_CainIdentifyOptionCallback",
+      "name": "CainIdentifyOptionCallback",
       "address": "004b2020",
       "lines": [
         {
@@ -646,15 +646,15 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_CainIdentifyOptionCallback",
+        "CainIdentifyOptionCallback",
         "FreeDialogStrc",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "NPCMENU_CalculateDialogPosition",
+        "sCalcDialogPosition",
         "AllocDialogStrc",
         "GetTickCount",
-        "DIALOG_SetHighlightStyle",
+        "SetHighlightStyle",
         "GetLocaleString",
         "AddStringData",
         "NET_D2GS_CLIENT_Send_INT"
@@ -669,7 +669,7 @@
       "dh": "2b7e3837"
     },
     {
-      "name": "NPCMENU_CloseAllDialogs",
+      "name": "CloseAllDialogs",
       "address": "004b2110",
       "lines": [
         {
@@ -679,13 +679,13 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_CloseAllDialogs",
+        "CloseAllDialogs",
         "FreeDialogStrc"
       ],
       "dh": "7f53928a"
     },
     {
-      "name": "NPCMENU_RemoveRowOptionSlot2",
+      "name": "RemoveRowOptionSlot2",
       "address": "004b21c0",
       "lines": [
         {
@@ -695,7 +695,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_RemoveRowOptionSlot2"
+        "RemoveRowOptionSlot2"
       ],
       "dh": "519adaed",
       "paramStorage": [
@@ -706,7 +706,7 @@
       ]
     },
     {
-      "name": "NPCMENU_RemoveRowOptionSlot3",
+      "name": "RemoveRowOptionSlot3",
       "address": "004b21e0",
       "lines": [
         {
@@ -716,7 +716,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_RemoveRowOptionSlot3"
+        "RemoveRowOptionSlot3"
       ],
       "dh": "662dfe6d",
       "paramStorage": [
@@ -727,7 +727,7 @@
       ]
     },
     {
-      "name": "NPCMENU_RemoveRowOptionSlot4",
+      "name": "RemoveRowOptionSlot4",
       "address": "004b2200",
       "lines": [
         {
@@ -737,7 +737,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_RemoveRowOptionSlot4"
+        "RemoveRowOptionSlot4"
       ],
       "dh": "f8a9e672",
       "paramStorage": [
@@ -748,7 +748,7 @@
       ]
     },
     {
-      "name": "NPCMENU_EnableCainIdentifyOption",
+      "name": "EnableCainIdentifyOption",
       "address": "004b2220",
       "lines": [
         {
@@ -758,7 +758,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_EnableCainIdentifyOption"
+        "EnableCainIdentifyOption"
       ],
       "dh": "51d78f63",
       "paramStorage": [
@@ -769,7 +769,7 @@
       ]
     },
     {
-      "name": "NPCMENU_InitializeMenuOptions",
+      "name": "InitMenuOptions",
       "address": "004b2250",
       "lines": [
         {
@@ -779,7 +779,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_InitializeMenuOptions"
+        "InitMenuOptions"
       ],
       "dh": "8fdd6aec"
     },
@@ -806,7 +806,7 @@
       ]
     },
     {
-      "name": "NPCMENU_ValidateNpcForShop",
+      "name": "CheckNpcForShop",
       "address": "004b2390",
       "lines": [
         {
@@ -816,7 +816,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ValidateNpcForShop",
+        "CheckNpcForShop",
         "GFX_RemoveOverlayById"
       ],
       "usedTypes": [
@@ -831,7 +831,7 @@
       ]
     },
     {
-      "name": "NPCMENU_Initialize",
+      "name": "Init",
       "address": "004b23e0",
       "lines": [
         {
@@ -841,7 +841,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_Initialize",
+        "Init",
         "GetTickCount",
         "memset",
         "CreateBitBuffer",
@@ -851,7 +851,7 @@
       "dh": "d6f7249b"
     },
     {
-      "name": "NPCMENU_Cleanup",
+      "name": "Shutdown",
       "address": "004b24a0",
       "lines": [
         {
@@ -861,7 +861,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_Cleanup",
+        "Shutdown",
         "FreeQuestRecordPool",
         "DC6_FreeAndDelete",
         "FreeDialogStrc"
@@ -869,7 +869,7 @@
       "dh": "28371393"
     },
     {
-      "name": "NPCMENU_SetTransactionMode",
+      "name": "SetTransactionMode",
       "address": "004b25c0",
       "lines": [
         {
@@ -879,7 +879,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_SetTransactionMode",
+        "SetTransactionMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -899,7 +899,7 @@
       ]
     },
     {
-      "name": "NPCMENU_ReadGameQuestRecord",
+      "name": "ReadGameQuestRecord",
       "address": "004b2620",
       "lines": [
         {
@@ -909,7 +909,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ReadGameQuestRecord",
+        "ReadGameQuestRecord",
         "ReadQuestRecordFromBuffer"
       ],
       "usedTypes": [
@@ -924,16 +924,16 @@
       ]
     },
     {
-      "name": "thunk_SetInventoryNeedsRefresh",
+      "name": "SetInventoryNeedsRefreshThunk",
       "address": "004b2640",
       "lines": [],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "INV_SetRefreshFlag"
+        "SetRefreshFlag"
       ]
     },
     {
-      "name": "NPCMENU_ExecuteShopTransaction",
+      "name": "ExecuteShopTransaction",
       "address": "004b2650",
       "lines": [
         {
@@ -943,23 +943,23 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ExecuteShopTransaction",
-        "INV_ReturnToShopFromRepair",
+        "ExecuteShopTransaction",
+        "ReturnToShopFromRepair",
         "SOUND_PlaySound",
-        "INV_GetGambleFlag",
+        "GetGambleFlag",
         "UNITS_FindClientSideUnit",
-        "INV_HandleGambleMessage",
+        "HandleGambleMessage",
         "GetTickCount",
         "INVENTORYGetHandItem",
-        "INV_SetRepairMode",
-        "INV_TrySetRepairMode",
+        "SetRepairMode",
+        "TrySetRepairMode",
         "ItemsGetLine",
         "NET_D2GS_CLIENT_Send_INT_INT_INT_INT",
         "SOUND_GetIdFromUnit",
         "StatsGetCurrentStat",
-        "NPCMENU_CalculateDialogPosition",
+        "sCalcDialogPosition",
         "AllocDialogStrc",
-        "DIALOG_SetHighlightStyle",
+        "SetHighlightStyle",
         "GetLocaleString",
         "AddStringData",
         "GetInstructionPointer",
@@ -990,7 +990,7 @@
       ]
     },
     {
-      "name": "NPCMENU_CancelShopTransaction",
+      "name": "CancelShopTransaction",
       "address": "004b2900",
       "lines": [
         {
@@ -1000,16 +1000,16 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_CancelShopTransaction",
+        "CancelShopTransaction",
         "FreeDialogStrc",
-        "INV_SelectDefaultNpcButton",
-        "INV_HandleShopReturnAction",
+        "SelectDefaultNpcButton",
+        "HandleShopReturnAction",
         "ClearSelectedUnit"
       ],
       "dh": "c58b6a45"
     },
     {
-      "name": "NPCMENU_HandleTransactionComplete",
+      "name": "HandleTransactionComplete",
       "address": "004b2940",
       "lines": [
         {
@@ -1019,12 +1019,12 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_HandleTransactionComplete",
+        "HandleTransactionComplete",
         "GetTickCount",
         "CLIENT_GetD2GSGameType",
         "FreeDialogStrc",
-        "INV_SelectDefaultNpcButton",
-        "INV_HandleShopReturnAction",
+        "SelectDefaultNpcButton",
+        "HandleShopReturnAction",
         "ClearSelectedUnit"
       ],
       "usedTypes": [
@@ -1034,7 +1034,7 @@
       "dh": "cc9312d5"
     },
     {
-      "name": "NPCMENU_OnCursorItemRemoved",
+      "name": "OnCursorItemRemoved",
       "address": "004b29e0",
       "lines": [
         {
@@ -1044,8 +1044,8 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_OnCursorItemRemoved",
-        "NPCMENU_HandleTransactionComplete"
+        "OnCursorItemRemoved",
+        "HandleTransactionComplete"
       ],
       "usedTypes": [
         "int32_t"
@@ -1059,7 +1059,7 @@
       ]
     },
     {
-      "name": "NPCMENU_OnItemRemovedFromContainer",
+      "name": "OnItemRemovedFromContainer",
       "address": "004b2a00",
       "lines": [
         {
@@ -1069,8 +1069,8 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_OnItemRemovedFromContainer",
-        "NPCMENU_HandleTransactionComplete"
+        "OnItemRemovedFromContainer",
+        "HandleTransactionComplete"
       ],
       "usedTypes": [
         "int32_t"
@@ -1084,7 +1084,7 @@
       ]
     },
     {
-      "name": "NPCMENU_OnItemUnequip",
+      "name": "OnItemUnequip",
       "address": "004b2a20",
       "lines": [
         {
@@ -1094,8 +1094,8 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_OnItemUnequip",
-        "NPCMENU_HandleTransactionComplete"
+        "OnItemUnequip",
+        "HandleTransactionComplete"
       ],
       "usedTypes": [
         "int32_t"
@@ -1109,7 +1109,7 @@
       ]
     },
     {
-      "name": "NPCMENU_OnItemPutInContainer",
+      "name": "OnItemPutInContainer",
       "address": "004b2a40",
       "lines": [
         {
@@ -1119,8 +1119,8 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_OnItemPutInContainer",
-        "NPCMENU_HandleTransactionComplete"
+        "OnItemPutInContainer",
+        "HandleTransactionComplete"
       ],
       "usedTypes": [
         "int32_t"
@@ -1134,7 +1134,7 @@
       ]
     },
     {
-      "name": "NPCMENU_OnItemPutInBelt",
+      "name": "OnItemPutInBelt",
       "address": "004b2a60",
       "lines": [
         {
@@ -1144,8 +1144,8 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_OnItemPutInBelt",
-        "NPCMENU_HandleTransactionComplete"
+        "OnItemPutInBelt",
+        "HandleTransactionComplete"
       ],
       "usedTypes": [
         "int32_t"
@@ -1159,7 +1159,7 @@
       ]
     },
     {
-      "name": "NPCMENU_OnItemInShop",
+      "name": "OnItemInShop",
       "address": "004b2a80",
       "lines": [
         {
@@ -1169,11 +1169,11 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_OnItemInShop",
+        "OnItemInShop",
         "GetSelectedUnit",
         "UNITS_FindClientSideUnit",
         "ClearSelectedUnit",
-        "INV_ResetHoverAndContextState"
+        "ResetHoverAndContextState"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1188,7 +1188,7 @@
       ]
     },
     {
-      "name": "NPCMENU_CalculateItemTransactionCost",
+      "name": "CalcItemTransactionCost",
       "address": "004b2ad0",
       "lines": [
         {
@@ -1198,7 +1198,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_CalculateItemTransactionCost",
+        "CalcItemTransactionCost",
         "GetItemDataType",
         "UNITS_FindClientSideUnit",
         "GetDificulity",
@@ -1208,11 +1208,11 @@
         "ItemsGetLine",
         "CheckItemFlag",
         "GetQuestState",
-        "INV_IsRepairMode",
+        "IsRepairMode",
         "GetLocaleString",
         "toUnicode",
         "AppendAsWideChar",
-        "NPCMENU_CanItemBeRepaired",
+        "sCanItemBeRepaired",
         "CheckItemDataD2ItemFlagMonster",
         "strlen",
         "strcpy",
@@ -1253,7 +1253,7 @@
       ]
     },
     {
-      "name": "NPCMENU_IsShopActive",
+      "name": "IsShopActive",
       "address": "004b2e20",
       "lines": [
         {
@@ -1263,7 +1263,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_IsShopActive"
+        "IsShopActive"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1271,7 +1271,7 @@
       "dh": "237fd05d"
     },
     {
-      "name": "NPCMENU_FindMenuIndexByNpcId",
+      "name": "sFindMenuIndexByNpcId",
       "address": "004b2e30",
       "lines": [
         {
@@ -1281,7 +1281,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_FindMenuIndexByNpcId"
+        "sFindMenuIndexByNpcId"
       ],
       "usedTypes": [
         "D2NpcMenuOptions",
@@ -1297,7 +1297,7 @@
       ]
     },
     {
-      "name": "NPCMENU_ConfirmTransactionCallback",
+      "name": "ConfirmTransactionCallback",
       "address": "004b2e70",
       "lines": [
         {
@@ -1307,10 +1307,10 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ConfirmTransactionCallback",
+        "ConfirmTransactionCallback",
         "FreeDialogStrc",
-        "NPCMENU_HireMerc",
-        "NPCMENU_ExecuteShopTransaction",
+        "HireMerc",
+        "ExecuteShopTransaction",
         "ClearSelectedUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1319,7 +1319,7 @@
       "dh": "14059212"
     },
     {
-      "name": "NPCMENU_ConfirmTransactionReturn",
+      "name": "ConfirmTransactionReturn",
       "address": "004b2f00",
       "lines": [
         {
@@ -1329,16 +1329,16 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ConfirmTransactionReturn",
+        "ConfirmTransactionReturn",
         "FreeDialogStrc",
-        "NPCMENU_BuildMercHireMenu",
-        "INV_ReturnToShopFromRepair",
+        "BuildMercHireMenu",
+        "ReturnToShopFromRepair",
         "ClearSelectedUnit"
       ],
       "dh": "879c0527"
     },
     {
-      "name": "NPCMENU_ShowTransactionConfirmDialog",
+      "name": "ShowTransactionConfirmDialog",
       "address": "004b2f50",
       "lines": [
         {
@@ -1348,21 +1348,21 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ShowTransactionConfirmDialog",
+        "ShowTransactionConfirmDialog",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetMouseY",
         "GetMouseX",
         "AllocDialogStrc",
-        "DIALOG_SetHighlightStyle",
+        "SetHighlightStyle",
         "GetLocaleString",
         "AddStringData",
         "UNITS_FindClientSideUnit",
         "CONTAINER_InitializeBuffer",
         "GetItemName",
         "strlen",
-        "NPCMENU_CalculateItemTransactionCost",
+        "CalcItemTransactionCost",
         "win2Unicode",
         "strcpy"
       ],
@@ -1428,8 +1428,8 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "ResetNPCSpeeches",
-        "NPCMENU_Cleanup",
-        "NPCMENU_Initialize"
+        "Shutdown",
+        "Init"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1437,7 +1437,7 @@
       "dh": "d37db8bd"
     },
     {
-      "name": "NPCMENU_IsNpcMenuStateActive",
+      "name": "IsNpcMenuStateActive",
       "address": "004b3470",
       "lines": [
         {
@@ -1447,7 +1447,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_IsNpcMenuStateActive",
+        "IsNpcMenuStateActive",
         "UNITS_FindClientSideUnit"
       ],
       "usedTypes": [
@@ -1456,7 +1456,7 @@
       "dh": "e6ba21c7"
     },
     {
-      "name": "NPCMENU_IsAnyNpcDialogOpen",
+      "name": "IsAnyNpcDialogOpen",
       "address": "004b34a0",
       "lines": [
         {
@@ -1466,12 +1466,12 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_IsAnyNpcDialogOpen"
+        "IsAnyNpcDialogOpen"
       ],
       "dh": "7f75c4c1"
     },
     {
-      "name": "NPCMENU_GetCurrentShopMode",
+      "name": "GetCurrentShopMode",
       "address": "004b3500",
       "lines": [
         {
@@ -1481,12 +1481,12 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_GetCurrentShopMode"
+        "GetCurrentShopMode"
       ],
       "dh": "8007b046"
     },
     {
-      "name": "NPCMENU_MarkNpcSpeechesUpdated",
+      "name": "MarkNpcSpeechesUpdated",
       "address": "004b3510",
       "lines": [
         {
@@ -1496,7 +1496,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_MarkNpcSpeechesUpdated"
+        "MarkNpcSpeechesUpdated"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x91",
@@ -1512,7 +1512,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004b3560",
+      "name": "Unknown1",
       "address": "004b3560",
       "lines": [
         {
@@ -1522,7 +1522,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "Unreferenced_004b3560"
+        "Unknown1"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1536,7 +1536,7 @@
       ]
     },
     {
-      "name": "NPCMENU_ItemServiceOptionCallback",
+      "name": "ItemServiceOptionCallback",
       "address": "004b35b0",
       "lines": [
         {
@@ -1546,17 +1546,17 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "UI_OpenHoradricCubeWithNpcInteraction",
-        "NPCMENU_ItemServiceOptionCallback",
+        "OpenHoradricCubeWithNpcInteraction",
+        "ItemServiceOptionCallback",
         "FreeDialogStrc",
         "SetUIFlag",
-        "UI_UpdateCursorAnimationTimer",
-        "INV_ResetHoverAndContextState"
+        "UpdateCursorAnimationTimer",
+        "ResetHoverAndContextState"
       ],
       "dh": "d6eec033"
     },
     {
-      "name": "NPCMENU_EnableCharsiImbueOption",
+      "name": "EnableCharsiImbueOption",
       "address": "004b3700",
       "lines": [
         {
@@ -1566,12 +1566,12 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_EnableCharsiImbueOption"
+        "EnableCharsiImbueOption"
       ],
       "dh": "a63f71a2"
     },
     {
-      "name": "NPCMENU_EnableLarzukSocketOption",
+      "name": "EnableLarzukSocketOption",
       "address": "004b3730",
       "lines": [
         {
@@ -1581,12 +1581,12 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_EnableLarzukSocketOption"
+        "EnableLarzukSocketOption"
       ],
       "dh": "b03a3c81"
     },
     {
-      "name": "NPCMENU_EnableAnyaPersonalizeOption",
+      "name": "EnableAnyaPersonalizeOption",
       "address": "004b3760",
       "lines": [
         {
@@ -1596,12 +1596,12 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_EnableAnyaPersonalizeOption"
+        "EnableAnyaPersonalizeOption"
       ],
       "dh": "0653a77b"
     },
     {
-      "name": "NPCMENU_ClearHireListAndStopNpcSound",
+      "name": "ClearHireListAndStopNpcSound",
       "address": "004b3830",
       "lines": [
         {
@@ -1611,9 +1611,9 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ClearHireListAndStopNpcSound",
+        "ClearHireListAndStopNpcSound",
         "UNITS_FindClientSideUnit",
-        "MERC_ClearHireInventory",
+        "ClearHireInventory",
         "SOUND_StopById"
       ],
       "usedTypes": [
@@ -1641,23 +1641,23 @@
       "calledFunctions": [
         "ShopAction",
         "UNITS_FindClientSideUnit",
-        "INV_GetGambleFlag",
+        "GetGambleFlag",
         "GetDificulity",
         "CalcRepairAllCost",
         "SELECT_UpdateUnitSelection",
-        "NPCMENU_ExecuteShopTransaction",
+        "ExecuteShopTransaction",
         "GetItemDataType",
         "GetTickCount",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "GetPlayerUnit_Net",
         "CalcTransactionCostThunk",
-        "INV_IsRepairMode",
-        "NPCMENU_CanItemBeRepaired",
+        "IsRepairMode",
+        "sCanItemBeRepaired",
         "CheckItemFlag",
         "CheckItemDataD2ItemFlagMonster",
         "SOUND_PlaySound",
-        "NPCMENU_ShowTransactionConfirmDialog"
+        "ShowTransactionConfirmDialog"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -1704,7 +1704,7 @@
       ]
     },
     {
-      "name": "NPCMENU_OnItemEquip",
+      "name": "OnItemEquip",
       "address": "004b3c00",
       "lines": [
         {
@@ -1714,8 +1714,8 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_OnItemEquip",
-        "NPCMENU_HandleTransactionComplete"
+        "OnItemEquip",
+        "HandleTransactionComplete"
       ],
       "usedTypes": [
         "int32_t"
@@ -1729,7 +1729,7 @@
       ]
     },
     {
-      "name": "NPCMENU_CloseNpcInteraction",
+      "name": "CloseNpcInteraction",
       "address": "004b3c20",
       "lines": [
         {
@@ -1739,13 +1739,13 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_CloseNpcInteraction",
+        "CloseNpcInteraction",
         "GetPlayerUnit_UI",
         "UNITS_FindClientSideUnit",
-        "MERC_ClearHireInventory",
+        "ClearHireInventory",
         "SOUND_StopById",
         "NET_D2GS_CLIENT_Send_INT_INT",
-        "TEXT_CloseNpcDialog",
+        "CloseNpcDialog",
         "SetUIFlag",
         "UNITMODE_SetAnimMode"
       ],
@@ -1763,7 +1763,7 @@
       ]
     },
     {
-      "name": "NPCMENU_CloseScrollAndInteraction",
+      "name": "CloseScrollAndInteraction",
       "address": "004b3d10",
       "lines": [
         {
@@ -1773,8 +1773,8 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_CloseScrollAndInteraction",
-        "NPCMENU_CloseNpcInteraction",
+        "CloseScrollAndInteraction",
+        "CloseNpcInteraction",
         "UNITS_FindClientSideUnit"
       ],
       "usedTypes": [
@@ -1790,7 +1790,7 @@
       ]
     },
     {
-      "name": "NPCMENU_OpenNpcShop",
+      "name": "OpenNpcShop",
       "address": "004b3d40",
       "lines": [
         {
@@ -1800,13 +1800,13 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_OpenNpcShop",
+        "OpenNpcShop",
         "FreeDialogStrc",
         "UNITS_FindClientSideUnit",
         "SetUIFlag",
         "NET_D2GS_CLIENT_Send_INT_INT_INT",
         "GetPlayerUnit_UI",
-        "NPCMENU_CloseNpcInteraction"
+        "CloseNpcInteraction"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1814,7 +1814,7 @@
       "dh": "07eade8a"
     },
     {
-      "name": "NPCMENU_CloseAndResetAll",
+      "name": "CloseAndResetAll",
       "address": "004b3de0",
       "lines": [
         {
@@ -1824,15 +1824,15 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_CloseAndResetAll",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "CloseAndResetAll",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag"
       ],
       "dh": "0666a437"
     },
     {
-      "name": "NPCMENU_HandlePlayerInteractionEnd",
+      "name": "HandlePlayerInteractionEnd",
       "address": "004b3e10",
       "lines": [
         {
@@ -1842,15 +1842,15 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_HandlePlayerInteractionEnd",
+        "HandlePlayerInteractionEnd",
         "GetPlayerUnit_UI",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "NPCMENU_SelectRandomDialogOption",
+        "SelectRandomDialogOption",
         "UNITS_FindClientSideUnit",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag"
       ],
       "usedTypes": [
@@ -1866,7 +1866,7 @@
       ]
     },
     {
-      "name": "NPCMENU_CloseShopUI",
+      "name": "CloseShopUI",
       "address": "004b3ed0",
       "lines": [
         {
@@ -1876,10 +1876,10 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_CloseShopUI",
+        "CloseShopUI",
         "SetUIFlag",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction"
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction"
       ],
       "dh": "48831f20"
     },
@@ -1895,19 +1895,19 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "CloseNPCInteract",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag",
-        "NPCMENU_CloseAllDialogs",
-        "NPCMENU_CloseShopUI",
-        "INV_ResetShopState",
-        "thunk_NPCSHOP_IsRepairTabActive",
-        "NPCMENU_CloseAndResetAll"
+        "CloseAllDialogs",
+        "CloseShopUI",
+        "ResetShopState",
+        "NPCShopIsRepairTabActiveThunk",
+        "CloseAndResetAll"
       ],
       "dh": "0f385007"
     },
     {
-      "name": "NPCMENU_CloseCubeUI",
+      "name": "CloseCubeUI",
       "address": "004b3fb0",
       "lines": [
         {
@@ -1917,15 +1917,15 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_CloseCubeUI",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "CloseCubeUI",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag"
       ],
       "dh": "5f48d3ce"
     },
     {
-      "name": "NPCMENU_CloseStashUI",
+      "name": "CloseStashUI",
       "address": "004b3fe0",
       "lines": [
         {
@@ -1935,15 +1935,15 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_CloseStashUI",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "CloseStashUI",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag"
       ],
       "dh": "3a5e5205"
     },
     {
-      "name": "NPCMENU_CloseGossipDialog",
+      "name": "CloseGossipDialog",
       "address": "004b4010",
       "lines": [
         {
@@ -1953,16 +1953,16 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_CloseGossipDialog",
+        "CloseGossipDialog",
         "FreeDialogStrc",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag"
       ],
       "dh": "4a28db50"
     },
     {
-      "name": "NPCMENU_CloseConfirmDialogAndInteraction",
+      "name": "CloseConfirmDialogAndInteraction",
       "address": "004b4070",
       "lines": [
         {
@@ -1972,16 +1972,16 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_CloseConfirmDialogAndInteraction",
+        "CloseConfirmDialogAndInteraction",
         "FreeDialogStrc",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag"
       ],
       "dh": "2cd98f68"
     },
     {
-      "name": "NPCMENU_SendCainIdentifyItems",
+      "name": "sSendCainIdentifyItems",
       "address": "004b40d0",
       "lines": [
         {
@@ -1991,14 +1991,14 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_SendCainIdentifyItems",
+        "sSendCainIdentifyItems",
         "UNITS_FindClientSideUnit",
-        "TEXT_SetScrollCompleteCallback",
+        "SetScrollCompleteCallback",
         "FreeDialogStrc",
-        "NPCMENU_RandomizeAllNpcDialogs",
-        "TEXT_ShowNpcDialog",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "RandomizeAllNpcDialogs",
+        "ShowNpcDialog",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag"
       ],
       "usedTypes": [
@@ -2018,7 +2018,7 @@
       ]
     },
     {
-      "name": "NPCMENU_ShowCurrentGossipCallback",
+      "name": "ShowCurrentGossipCallback",
       "address": "004b41c0",
       "lines": [
         {
@@ -2028,13 +2028,13 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_SendCainIdentifyItems",
-        "NPCMENU_ShowCurrentGossipCallback"
+        "sSendCainIdentifyItems",
+        "ShowCurrentGossipCallback"
       ],
       "dh": "d213984b"
     },
     {
-      "name": "NPCMENU_CainIdentifyCallback",
+      "name": "CainIdentifyCallback",
       "address": "004b41e0",
       "lines": [
         {
@@ -2044,10 +2044,10 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_CainIdentifyCallback",
+        "CainIdentifyCallback",
         "GetPlayerUnit_UI",
         "UNITS_FindClientSideUnit",
-        "NPCMENU_SendCainIdentifyItems"
+        "sSendCainIdentifyItems"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -2055,7 +2055,7 @@
       "dh": "7dc4bba5"
     },
     {
-      "name": "NPCMENU_ConfirmDialogOkCallback",
+      "name": "ConfirmDialogOkCallback",
       "address": "004b4290",
       "lines": [
         {
@@ -2065,14 +2065,14 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ConfirmDialogOkCallback",
-        "NPCMENU_CloseConfirmDialogAndInteraction",
+        "ConfirmDialogOkCallback",
+        "CloseConfirmDialogAndInteraction",
         "NET_D2GS_CLIENT_Send_INT_INT_INT"
       ],
       "dh": "0657ddcb"
     },
     {
-      "name": "NPCMENU_TradeOptionCallback",
+      "name": "TradeOptionCallback",
       "address": "004b42b0",
       "lines": [
         {
@@ -2082,15 +2082,15 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_TradeOptionCallback",
+        "TradeOptionCallback",
         "SOUND_StopById",
         "FreeDialogStrc",
         "UNITS_FindClientSideUnit",
         "SetUIFlag",
         "NET_D2GS_CLIENT_Send_INT_INT_INT",
         "GetPlayerUnit_UI",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction"
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -2098,7 +2098,7 @@
       "dh": "cf468e60"
     },
     {
-      "name": "DRAW_UI_NPC_INTERACTION",
+      "name": "DrawInteraction",
       "address": "004b4380",
       "lines": [
         {
@@ -2108,25 +2108,25 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "DRAW_UI_NPC_INTERACTION",
+        "DrawInteraction",
         "IsPlayerDead",
         "UNITS_FindClientSideUnit",
-        "NPCMENU_CloseAllDialogs",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "CloseAllDialogs",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag",
-        "DIALOG_DrawBackground",
+        "DrawBackground",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "GetCursorItem",
-        "INV_HandleGambleMessage",
+        "HandleGambleMessage",
         "GetTickCount",
         "FreeDialogStrc",
         "GetInteractedUnit",
         "RandomRandomNumberSelector",
         "SOUND_PlaySound",
         "CLIENT_GetD2GSGameType",
-        "NPCMENU_CancelShopTransaction",
+        "CancelShopTransaction",
         "NET_D2GS_CLIENT_Send_0x69",
         "D2CLIENT_SetExitVar1",
         "D2CLIENT_SetExitVar2",
@@ -2141,7 +2141,7 @@
       "dh": "6af9450a"
     },
     {
-      "name": "NPCMENU_GambleDrawCallback",
+      "name": "GambleDrawCallback",
       "address": "004b45d0",
       "lines": [
         {
@@ -2151,16 +2151,16 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_GambleDrawCallback",
+        "GambleDrawCallback",
         "FreeDialogStrc",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag"
       ],
       "dh": "3e50a124"
     },
     {
-      "name": "NPCMENU_GambleMouseCallback",
+      "name": "GambleMouseCallback",
       "address": "004b4620",
       "lines": [
         {
@@ -2170,16 +2170,16 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_GambleMouseCallback",
+        "GambleMouseCallback",
         "FreeDialogStrc",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag"
       ],
       "dh": "bd0961eb"
     },
     {
-      "name": "NPCMENU_RepairDrawCallback",
+      "name": "RepairDrawCallback",
       "address": "004b4670",
       "lines": [
         {
@@ -2189,17 +2189,17 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_RepairDrawCallback",
+        "RepairDrawCallback",
         "FreeDialogStrc",
         "NET_D2GS_CLIENT_Send_INT_INT",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag"
       ],
       "dh": "c102312a"
     },
     {
-      "name": "NPCMENU_RepairMouseCallback",
+      "name": "RepairMouseCallback",
       "address": "004b46d0",
       "lines": [
         {
@@ -2209,17 +2209,17 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_RepairMouseCallback",
+        "RepairMouseCallback",
         "FreeDialogStrc",
         "NET_D2GS_CLIENT_Send_INT_INT",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag"
       ],
       "dh": "aca8e4a3"
     },
     {
-      "name": "NPCMENU_TradeDrawCallback",
+      "name": "TradeDrawCallback",
       "address": "004b4730",
       "lines": [
         {
@@ -2229,14 +2229,14 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_TradeDrawCallback",
+        "TradeDrawCallback",
         "FreeDialogStrc",
         "UNITS_FindClientSideUnit",
-        "TEXT_ShowNpcDialog",
-        "TEXT_SetScrollCompleteCallback",
+        "ShowNpcDialog",
+        "SetScrollCompleteCallback",
         "NET_D2GS_CLIENT_Send_INT_INT",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag"
       ],
       "usedTypes": [
@@ -2245,7 +2245,7 @@
       "dh": "3a68331e"
     },
     {
-      "name": "NPCMENU_OpenInteractionDialog",
+      "name": "OpenInteractionDialog",
       "address": "004b4830",
       "lines": [
         {
@@ -2255,19 +2255,19 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_OpenInteractionDialog",
+        "OpenInteractionDialog",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "UNITS_FindClientSideUnit",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag",
         "GetPlayerUnit_UI",
         "NET_D2GS_CLIENT_Send_INT_INT_INT",
-        "NPCMENU_CalculateDialogPosition",
+        "sCalcDialogPosition",
         "AllocDialogStrc",
-        "DIALOG_SetHighlightStyle",
+        "SetHighlightStyle",
         "GetName",
         "strcpy",
         "strlen",
@@ -2313,18 +2313,18 @@
         "ClearSelectedUnit",
         "SOUND_PlaySound",
         "FreeDialogStrc",
-        "INV_ExitIdentifyMode",
+        "ExitIdentifyMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "NPCMENU_CloseNpcInteraction",
+        "CloseNpcInteraction",
         "SetUIFlag",
-        "NPCMENU_OpenInteractionDialog"
+        "OpenInteractionDialog"
       ],
       "dh": "dd5a8e3d"
     },
     {
-      "name": "NPCMENU_ShowMainMenuDialog",
+      "name": "ShowMainMenuDialog",
       "address": "004b4db0",
       "lines": [
         {
@@ -2334,23 +2334,23 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ShowMainMenuDialog",
+        "ShowMainMenuDialog",
         "UNITS_FindClientSideUnit",
-        "NPCMENU_CalculateDialogPosition",
+        "sCalcDialogPosition",
         "AllocDialogStrc",
-        "DIALOG_SetHighlightStyle",
+        "SetHighlightStyle",
         "GetName",
         "strcpy",
         "strlen",
         "AddStringData",
         "GetPlayerUnit_UI",
         "GetLocaleString",
-        "DIALOG_SetSelectedLine",
+        "SetSelectedLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag"
       ],
       "usedTypes": [
@@ -2366,7 +2366,7 @@
       "dh": "9f61e0e3"
     },
     {
-      "name": "NPCMENU_OpenInteraction",
+      "name": "OpenInteraction",
       "address": "004b4fd0",
       "lines": [
         {
@@ -2376,21 +2376,21 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_OpenInteraction",
+        "OpenInteraction",
         "UI_ResetInputState",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag",
         "UNITS_FindClientSideUnit",
         "GetPlayerUnit_UI",
         "StatsGetCurrentStat",
-        "UI_CloseActivePanels",
+        "CloseActivePanels",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SetInteractedUnitInfo",
-        "NPCMENU_CloseAndResetAll",
-        "NPCMENU_ShowMainMenuDialog",
+        "sSetInteractedUnitInfo",
+        "CloseAndResetAll",
+        "ShowMainMenuDialog",
         "CheckSpeachVersusInteractedUnit",
         "GetInteractedUnit",
         "SOUND_SelectNpcGreetingSound",
@@ -2413,7 +2413,7 @@
       ]
     },
     {
-      "name": "NPCMENU_WarrivGoEastOptionCallback",
+      "name": "WarrivGoEastOptionCallback",
       "address": "004b5140",
       "lines": [
         {
@@ -2423,17 +2423,17 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_WarrivGoEastOptionCallback",
+        "WarrivGoEastOptionCallback",
         "FreeDialogStrc",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag",
         "NET_D2GS_CLIENT_Send_INT_INT_INT"
       ],
       "dh": "876712ee"
     },
     {
-      "name": "NPCMENU_MeshifSailEastOptionCallback",
+      "name": "MeshifSailEastOptionCallback",
       "address": "004b51a0",
       "lines": [
         {
@@ -2443,17 +2443,17 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_MeshifSailEastOptionCallback",
+        "MeshifSailEastOptionCallback",
         "FreeDialogStrc",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag",
         "NET_D2GS_CLIENT_Send_INT_INT_INT"
       ],
       "dh": "00608d46"
     },
     {
-      "name": "NPCMENU_TyraelTravelToHarrogathOptionCallback",
+      "name": "TyraelTravelToHarrogathOptionCallback",
       "address": "004b5200",
       "lines": [
         {
@@ -2463,17 +2463,17 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_TyraelTravelToHarrogathOptionCallback",
+        "TyraelTravelToHarrogathOptionCallback",
         "FreeDialogStrc",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag",
         "NET_D2GS_CLIENT_Send_INT_INT_INT"
       ],
       "dh": "c171ab6a"
     },
     {
-      "name": "NPCMENU_MeshifSailWestOptionCallback",
+      "name": "MeshifSailWestOptionCallback",
       "address": "004b5260",
       "lines": [
         {
@@ -2483,17 +2483,17 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_MeshifSailWestOptionCallback",
+        "MeshifSailWestOptionCallback",
         "FreeDialogStrc",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag",
         "NET_D2GS_CLIENT_Send_INT_INT_INT"
       ],
       "dh": "cbd6bf87"
     },
     {
-      "name": "NPCMENU_WarrivGoWestOptionCallback",
+      "name": "WarrivGoWestOptionCallback",
       "address": "004b52c0",
       "lines": [
         {
@@ -2503,17 +2503,17 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_WarrivGoWestOptionCallback",
+        "WarrivGoWestOptionCallback",
         "FreeDialogStrc",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag",
         "NET_D2GS_CLIENT_Send_INT_INT_INT"
       ],
       "dh": "425e87a1"
     },
     {
-      "name": "NPCMENU_HandleQuestItemPacket",
+      "name": "HandleQuestItemPacket",
       "address": "004b5320",
       "lines": [
         {
@@ -2523,14 +2523,14 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_HandleQuestItemPacket",
+        "HandleQuestItemPacket",
         "UNITS_FindClientSideUnit",
-        "UI_CloseActivePanels",
-        "NPCMENU_CloseShopUI",
-        "INV_ResetShopState",
-        "NPCMENU_CloseAllDialogs",
-        "thunk_NPCSHOP_IsRepairTabActive",
-        "NPCMENU_CloseAndResetAll"
+        "CloseActivePanels",
+        "CloseShopUI",
+        "ResetShopState",
+        "CloseAllDialogs",
+        "NPCShopIsRepairTabActiveThunk",
+        "CloseAndResetAll"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2550,7 +2550,7 @@
       ]
     },
     {
-      "name": "NPCMENU_HandleTradeAccepted",
+      "name": "HandleTradeAccepted",
       "address": "004b53f0",
       "lines": [
         {
@@ -2560,23 +2560,23 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_HandleTradeAccepted",
+        "HandleTradeAccepted",
         "GetPlayerUnit_UI",
         "SOUND_PlaySound",
         "UNITS_FindClientSideUnit",
-        "UI_InitializeHirelingIconsUI",
+        "InitHirelingIconsUI",
         "FreeDialogStrc",
         "ClearSelectedUnit",
-        "INV_SelectDefaultNpcButton",
-        "INV_HandleShopReturnAction",
-        "INV_SetIdentifyMode",
+        "SelectDefaultNpcButton",
+        "HandleShopReturnAction",
+        "SetIdentifyMode",
         "INVENTORYGetHandItem",
         "GetCursorItem",
         "ITEM_SetItemOnHand",
         "GetMouseY",
         "GetMouseX",
         "AllocDialogStrc",
-        "DIALOG_SetHighlightStyle",
+        "SetHighlightStyle",
         "GetLocaleString",
         "AddStringData",
         "GetInstructionPointer",
@@ -2595,7 +2595,7 @@
       "dh": "b8370a9b"
     },
     {
-      "name": "NPCMENU_HandleTradeRejected",
+      "name": "HandleTradeRejected",
       "address": "004b5640",
       "lines": [
         {
@@ -2605,20 +2605,20 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_HandleTradeRejected",
+        "HandleTradeRejected",
         "FreeDialogStrc",
-        "UI_InitializeHirelingIconsUI",
+        "InitHirelingIconsUI",
         "GetMouseY",
         "GetMouseX",
         "AllocDialogStrc",
-        "DIALOG_SetHighlightStyle",
+        "SetHighlightStyle",
         "GetLocaleString",
         "AddStringData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "UNITS_FindClientSideUnit",
-        "NPCMENU_OpenInteractionDialog"
+        "OpenInteractionDialog"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2631,7 +2631,7 @@
       "dh": "473fff8c"
     },
     {
-      "name": "NPCMENU_MercDrawCallback1",
+      "name": "MercDrawCallback1",
       "address": "004b5810",
       "lines": [
         {
@@ -2641,15 +2641,15 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_MercDrawCallback1",
+        "MercDrawCallback1",
         "FreeDialogStrc",
         "SOUND_PlaySound",
-        "NPCMENU_OpenInteractionDialog"
+        "OpenInteractionDialog"
       ],
       "dh": "413bb81b"
     },
     {
-      "name": "NPCMENU_ConfirmDialogCancelCallback",
+      "name": "ConfirmDialogCancelCallback",
       "address": "004b5850",
       "lines": [
         {
@@ -2659,15 +2659,15 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ConfirmDialogCancelCallback",
+        "ConfirmDialogCancelCallback",
         "FreeDialogStrc",
         "SOUND_PlaySound",
-        "NPCMENU_OpenInteractionDialog"
+        "OpenInteractionDialog"
       ],
       "dh": "416e6222"
     },
     {
-      "name": "NPCMENU_ShowTalkDialog",
+      "name": "ShowTalkDialog",
       "address": "004b5890",
       "lines": [
         {
@@ -2677,19 +2677,19 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ShowTalkDialog",
+        "ShowTalkDialog",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "NPCMENU_CalculateDialogPosition",
+        "sCalcDialogPosition",
         "AllocDialogStrc",
-        "DIALOG_SetHighlightStyle",
+        "SetHighlightStyle",
         "GetLocaleString",
         "AddStringData",
-        "TEXT_GetOverheadGlobalPointer",
+        "GetOverheadGlobalPointer",
         "CountMessagesOfType2",
         "GetMessageByIndex",
-        "TEXT_LookupSoundStringIndex",
+        "FindSoundStringIndex",
         "GetPlayerUnit_UI",
         "GetFirstItem",
         "GetNextItem",
@@ -2719,7 +2719,7 @@
       ]
     },
     {
-      "name": "NPCMENU_ShowNpcActionConfirmDialog",
+      "name": "ShowNpcActionConfirmDialog",
       "address": "004b5ad0",
       "lines": [
         {
@@ -2729,13 +2729,13 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ShowNpcActionConfirmDialog",
+        "ShowNpcActionConfirmDialog",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "NPCMENU_CalculateDialogPosition",
+        "sCalcDialogPosition",
         "AllocDialogStrc",
-        "DIALOG_SetHighlightStyle",
+        "SetHighlightStyle",
         "GetLocaleString",
         "AddStringData"
       ],
@@ -2756,7 +2756,7 @@
       ]
     },
     {
-      "name": "NPCMENU_ReopenTalkDialog",
+      "name": "ReopenTalkDialog",
       "address": "004b5bc0",
       "lines": [
         {
@@ -2766,14 +2766,14 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ReopenTalkDialog",
+        "ReopenTalkDialog",
         "CheckSpeachVersusInteractedUnit",
-        "NPCMENU_ShowTalkDialog"
+        "ShowTalkDialog"
       ],
       "dh": "5cd57e14"
     },
     {
-      "name": "NPCMENU_ShowAkaraRespecConfirm_Unused",
+      "name": "ShowAkaraRespecConfirm",
       "address": "004b5c00",
       "lines": [
         {
@@ -2784,13 +2784,13 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "CheckSpeachVersusInteractedUnit",
-        "NPCMENU_ShowAkaraRespecConfirm_Unused",
-        "NPCMENU_ShowNpcActionConfirmDialog"
+        "ShowAkaraRespecConfirm",
+        "ShowNpcActionConfirmDialog"
       ],
       "dh": "0b2e2296"
     },
     {
-      "name": "NPCMENU_MercListDrawCallback",
+      "name": "MercListDrawCallback",
       "address": "004b5c20",
       "lines": [
         {
@@ -2800,14 +2800,14 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_MercListDrawCallback",
+        "MercListDrawCallback",
         "FreeDialogStrc",
-        "NPCMENU_OpenInteractionDialog"
+        "OpenInteractionDialog"
       ],
       "dh": "54d35e86"
     },
     {
-      "name": "NPCMENU_BuildMercHireMenu",
+      "name": "BuildMercHireMenu",
       "address": "004b5c60",
       "lines": [
         {
@@ -2817,11 +2817,11 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_BuildMercHireMenu",
+        "BuildMercHireMenu",
         "FreeDialogStrc",
-        "NPCMENU_OpenInteractionDialog",
+        "OpenInteractionDialog",
         "AllocDialogStrc",
-        "DIALOG_SetHighlightStyle",
+        "SetHighlightStyle",
         "GetPlayerUnit_UI",
         "StatsGetCurrentStat",
         "GetLocaleString",
@@ -2829,7 +2829,7 @@
         "AddStringData",
         "SMemAlloc",
         "Constructor",
-        "NPCMENU_MercListDrawCallback",
+        "MercListDrawCallback",
         "AllocDialogSub",
         "CLIENT_CheckExpansion",
         "GetMercAct",
@@ -2842,7 +2842,7 @@
         "GetMercTypeString",
         "CONTAINER_InitializeBuffer",
         "wsprintf",
-        "DIALOG_SetSelectedLine"
+        "SetSelectedLine"
       ],
       "usedTypes": [
         "D2HirelingHireData",
@@ -2861,7 +2861,7 @@
       "dh": "27d65fd6"
     },
     {
-      "name": "NPCMENU_HandleTradePacket",
+      "name": "HandleTradePacket",
       "address": "004b6390",
       "lines": [
         {
@@ -2871,11 +2871,11 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_HandleTradePacket",
+        "HandleTradePacket",
         "GetPlayerUnit_UI",
         "StatsGetCurrentStat",
-        "NPCMENU_HandleTradeAccepted",
-        "NPCMENU_HandleTradeRejected",
+        "HandleTradeAccepted",
+        "HandleTradeRejected",
         "SOUND_PlaySound"
       ],
       "usedTypes": [
@@ -2893,7 +2893,7 @@
       ]
     },
     {
-      "name": "NPCMENU_EnableKashyaHireOption",
+      "name": "EnableKashyaHireOption",
       "address": "004b6410",
       "lines": [
         {
@@ -2903,13 +2903,13 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_BuildMercHireMenu",
-        "NPCMENU_EnableKashyaHireOption"
+        "BuildMercHireMenu",
+        "EnableKashyaHireOption"
       ],
       "dh": "ab10c7bc"
     },
     {
-      "name": "NPCMENU_ConfigureMenuOption",
+      "name": "sConfigureMenuOption",
       "address": "004b6440",
       "lines": [
         {
@@ -2919,7 +2919,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ConfigureMenuOption",
+        "sConfigureMenuOption",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion"
       ],
@@ -2940,7 +2940,7 @@
       ]
     },
     {
-      "name": "NPCMENU_EnableWarrivGoEastOption",
+      "name": "EnableWarrivGoEastOption",
       "address": "004b65f0",
       "lines": [
         {
@@ -2950,12 +2950,12 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_EnableWarrivGoEastOption"
+        "EnableWarrivGoEastOption"
       ],
       "dh": "2e74cb62"
     },
     {
-      "name": "NPCMENU_EnableMeshifSailEastOption",
+      "name": "EnableMeshifSailEastOption",
       "address": "004b6620",
       "lines": [
         {
@@ -2965,12 +2965,12 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_EnableMeshifSailEastOption"
+        "EnableMeshifSailEastOption"
       ],
       "dh": "7c2e2b47"
     },
     {
-      "name": "NPCMENU_EnableQualKehkHireOption",
+      "name": "EnableQualKehkHireOption",
       "address": "004b6650",
       "lines": [
         {
@@ -2980,12 +2980,12 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_EnableQualKehkHireOption"
+        "EnableQualKehkHireOption"
       ],
       "dh": "c01ffbbd"
     },
     {
-      "name": "NPCMENU_EnableTyraelTravelToHarrogathOption",
+      "name": "EnableTyraelTravelToHarrogathOption",
       "address": "004b6680",
       "lines": [
         {
@@ -2995,13 +2995,13 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_EnableTyraelTravelToHarrogathOption",
+        "EnableTyraelTravelToHarrogathOption",
         "CLIENT_CheckExpansion"
       ],
       "dh": "c52018e7"
     },
     {
-      "name": "NPCMENU_HandleMenuSelection",
+      "name": "sHandleMenuSelection",
       "address": "004b66b0",
       "lines": [
         {
@@ -3011,23 +3011,23 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_HandleMenuSelection",
+        "sHandleMenuSelection",
         "UI_ResetInputState",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag",
         "GetPlayerUnit_UI",
         "StatsGetCurrentStat",
-        "UI_CloseActivePanels",
+        "CloseActivePanels",
         "UNITS_FindClientSideUnit",
-        "NPCMENU_CloseAndResetAll",
-        "NPCMENU_CheckQuestDependentCallbacks",
+        "CloseAndResetAll",
+        "sCheckQuestDependentCallbacks",
         "SOUND_StopById",
-        "NPCMENU_EnableKashyaHireOption",
-        "NPCMENU_ConfigureMenuOption",
+        "EnableKashyaHireOption",
+        "sConfigureMenuOption",
         "NET_D2GS_CLIENT_Send_INT_INT",
-        "NPCMENU_ClearHireListAndStopNpcSound",
-        "NPCMENU_OpenInteractionDialog",
+        "ClearHireListAndStopNpcSound",
+        "OpenInteractionDialog",
         "SOUND_SelectNpcGreetingSound",
         "UNITSND_StopAllSkillSounds",
         "SOUND_PlaySound",
@@ -3066,7 +3066,7 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "SetPlayersMercInfo",
-        "NPCMENU_ConfigureMenuOption"
+        "sConfigureMenuOption"
       ],
       "usedTypes": [
         "int32_t",
@@ -3085,7 +3085,7 @@
       ]
     },
     {
-      "name": "NPCMENU_RefreshMenuDialog",
+      "name": "RefreshMenuDialog",
       "address": "004b69e0",
       "lines": [
         {
@@ -3095,14 +3095,14 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_RefreshMenuDialog",
+        "RefreshMenuDialog",
         "FreeDialogStrc",
-        "NPCMENU_OpenInteractionDialog"
+        "OpenInteractionDialog"
       ],
       "dh": "b2d87e96"
     },
     {
-      "name": "NPCMENU_OnScrollComplete",
+      "name": "OnScrollComplete",
       "address": "004b6a30",
       "lines": [
         {
@@ -3112,22 +3112,22 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_OnScrollComplete",
-        "NPCMENU_FindNextUnhandledMessage",
+        "OnScrollComplete",
+        "FindNextUnhandledMessage",
         "SOUND_PlaySound",
         "UNITS_FindClientSideUnit",
-        "TEXT_ShowNpcDialog",
-        "TEXT_SetScrollCompleteCallback",
+        "ShowNpcDialog",
+        "SetScrollCompleteCallback",
         "NET_D2GS_CLIENT_Send_INT_INT",
-        "NPCMENU_FindMenuIndexByNpcId",
-        "inline_NPC_IsInteractableSideNpc",
+        "sFindMenuIndexByNpcId",
+        "sInlineNPCIsInteractableSideNpc",
         "GetInteractedUnit",
-        "NPCMENU_HandleMenuSelection",
-        "NPCMENU_CloseAndResetAll",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "sHandleMenuSelection",
+        "CloseAndResetAll",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag",
-        "NPCMENU_ShowMainMenuDialog"
+        "ShowMainMenuDialog"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -3150,7 +3150,7 @@
       ]
     },
     {
-      "name": "NPCMENU_TalkOptionCallback",
+      "name": "TalkOptionCallback",
       "address": "004b6c70",
       "lines": [
         {
@@ -3160,13 +3160,13 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ShowTalkDialog",
-        "NPCMENU_TalkOptionCallback",
+        "ShowTalkDialog",
+        "TalkOptionCallback",
         "UNITS_FindClientSideUnit",
         "FreeDialogStrc",
         "CheckSpeachVersusInteractedUnit",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag"
       ],
       "usedTypes": [
@@ -3175,7 +3175,7 @@
       "dh": "38c04eec"
     },
     {
-      "name": "NPCMENU_AkaraRespecOptionCallback",
+      "name": "AkaraRespecOptionCallback",
       "address": "004b6d10",
       "lines": [
         {
@@ -3185,13 +3185,13 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_ShowNpcActionConfirmDialog",
-        "NPCMENU_AkaraRespecOptionCallback",
+        "ShowNpcActionConfirmDialog",
+        "AkaraRespecOptionCallback",
         "UNITS_FindClientSideUnit",
         "FreeDialogStrc",
         "CheckSpeachVersusInteractedUnit",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_CloseNpcInteraction",
+        "ResetHoverAndContextState",
+        "CloseNpcInteraction",
         "SetUIFlag"
       ],
       "usedTypes": [
@@ -3200,7 +3200,7 @@
       "dh": "a7baa2e7"
     },
     {
-      "name": "NPCMENU_EnableAkaraRespecOption",
+      "name": "EnableAkaraRespecOption",
       "address": "004b6da0",
       "lines": [
         {
@@ -3210,12 +3210,12 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "NPCMENU_EnableAkaraRespecOption"
+        "EnableAkaraRespecOption"
       ],
       "dh": "2bc9b4a3"
     },
     {
-      "name": "UI_HandleNpcInteractionPacket",
+      "name": "HandleNpcInteractionPacket",
       "address": "004b6dd0",
       "lines": [
         {
@@ -3225,17 +3225,17 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "UI_HandleNpcInteractionPacket",
+        "HandleNpcInteractionPacket",
         "ReadQuestRecordFromBuffer",
         "UNITS_FindClientSideUnit",
         "GetPlayerUnit_UI",
         "NET_D2GS_CLIENT_Send_INT_INT",
-        "NPCMENU_ClearHireListAndStopNpcSound",
+        "ClearHireListAndStopNpcSound",
         "CUNIT_IterateMissilesWithCallback",
-        "NPCMENU_InitializeMenuOptions",
+        "InitMenuOptions",
         "UI_ResetInputState",
-        "SetInteractedUnitInfo",
-        "TEXT_GetOverheadGlobalPointer",
+        "sSetInteractedUnitInfo",
+        "GetOverheadGlobalPointer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -3243,20 +3243,20 @@
         "MonStatsGetFlagsByBitOffset",
         "FacePlayer",
         "INVENTORYGetHandItem",
-        "NPCMENU_CloseNpcInteraction",
+        "CloseNpcInteraction",
         "SetUIFlag",
-        "UI_CloseActivePanels",
-        "TEXT_ShowNpcDialog",
-        "NPCMENU_AddHandledMessageId",
-        "NPCMENU_FindNextUnhandledMessage",
-        "TEXT_SetScrollCompleteCallback",
+        "CloseActivePanels",
+        "ShowNpcDialog",
+        "AddHandledMessageId",
+        "FindNextUnhandledMessage",
+        "SetScrollCompleteCallback",
         "OverheadGetMessageType1",
         "CLIENT_TurnPlayerToFaceUnit",
         "ZeroPathPointsSize",
-        "INV_ResetHoverAndContextState",
-        "NPCMENU_OpenInteraction",
-        "inline_NPC_IsInteractableSideNpc",
-        "NPCMENU_HandleMenuSelection"
+        "ResetHoverAndContextState",
+        "OpenInteraction",
+        "sInlineNPCIsInteractableSideNpc",
+        "sHandleMenuSelection"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x27_TextStrc",
@@ -3286,7 +3286,7 @@
       ]
     },
     {
-      "name": "_ehhandler$?NPCMENU_BuildMercHireMenu@npcmenu@UI@D2Client@@YGHXZ",
+      "name": "_ehhandler$?BuildMercHireMenu@npcmenu@UI@D2Client@@YGHXZ",
       "address": "006ca09b",
       "lines": [
         {
@@ -3297,7 +3297,7 @@
       "namespace": ""
     },
     {
-      "name": "StaticInit_gNpcMenuConfirmDialogStrings",
+      "name": "StaticInitGNpcMenuConfirmDialogStrings",
       "address": "006cad10",
       "lines": [
         {
@@ -3307,7 +3307,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "StaticInit_gNpcMenuConfirmDialogStrings"
+        "StaticInitGNpcMenuConfirmDialogStrings"
       ],
       "dh": "afb2c077"
     }

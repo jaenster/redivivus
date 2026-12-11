@@ -41,20 +41,20 @@ namespace D2Client::UI::Waypoint {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void Unreferenced_0049c560();
-void __stdcall DRAW_UI_WaypointGFXLoad();
+void ResetWaypointClickState();
+void __stdcall DrawWaypointGFXLoad();
 void __stdcall FreeUiImages();
-void __stdcall InitializeWaypoints();
-void __stdcall WAYPOINT_SendClosePacket();
-void __stdcall WAYPOINT_Shutdown();
-void __stdcall WAYPOINT_PopulateList();
-void __stdcall Unreferenced_0049c980();
-void __stdcall DRAW_UI_Waypoint();
-void __stdcall INPUT_WaypointTravel(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall WAYPOINT_SendOpenPacket();
-void __fastcall WAYPOINT_Init(uint8_t * pPacket);
-void __stdcall INPUT_WaypointMouseUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_WaypointMouseDown(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InitWaypoints();
+void __stdcall SendClosePacket();
+void __stdcall Shutdown();
+void __stdcall PopulateList();
+void __stdcall SetWaypointAreaToPlayerAct();
+void __stdcall DrawWaypoint();
+void __stdcall InputWaypointTravel(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall SendOpenPacket();
+void __fastcall Init(uint8_t * pPacket);
+void __stdcall InputWaypointMouseUp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputWaypointMouseDown(struct D2UIMouseMsgStrc * pMsg);
 #endif // D2_MODULE_D2Client
 // 3 internal functions (defined in .cpp)
 

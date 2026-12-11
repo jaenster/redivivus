@@ -150,7 +150,7 @@ D2MonTypeTxt * __fastcall GetMonTypeLine(int32_t nMonType) {
     return D2Common::ITEMS::Items::sgptDataTable->pTxtMonType;
 }
 
-void __fastcall SKILLDESC_FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxBufferSize, int32_t nStatListFlags, uint32_t nParam2) {
+void __fastcall FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxBufferSize, int32_t nStatListFlags, uint32_t nParam2) {
     D2StatStrc anStatValues[128];
     uint16_t wString2[128];
     uint16_t wString1[128];
@@ -175,7 +175,7 @@ void __fastcall SKILLDESC_FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszT
       const uint32_t nSkillId = (uint32_t)(uint16_t)anStatValues[i].uKey.sKey.wSubIndex;
       const int nStatValue = anStatValues[i].nStatValue;
 
-      uint16_t* wszStatName = D2Lang::StrTable::strtable::GetLocaleString(SKILLDESC_GetStatNameString(nSkillId, 0));
+      uint16_t* wszStatName = D2Lang::StrTable::strtable::GetLocaleString(GetStatNameString(nSkillId, 0));
       wszStatValueStr[0] = L'\0';
       wszStatValueStr[1] = 0;
       wszStatValueStr[2] = 0;
@@ -266,9 +266,9 @@ void __fastcall DamageToUndeadText(D2UnitStrc * pUnit, short * pwszOutputBuffer,
     D2Lang::Unicode::UNISYS::toUnicode((uint16_t*)pwszOutputBuffer, wszTooltipLine);
 }
 
-static void __stdcall SKILLDESC_BuildStatListDesc(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, int * pnStatValues) {
+static void __stdcall sBuildStatListDesc(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, int * pnStatValues) {
     // Static local variables (originally global data)
-    static int gnSkillStatListDescCount = 0x8f; D2_STATIC_GUARD(gnSkillStatListDescCount, "D2Client::UI::SkillDesc::SKILLDESC_BuildStatListDesc::gnSkillStatListDescCount");
+    static int gnSkillStatListDescCount = 0x8f; D2_STATIC_GUARD(gnSkillStatListDescCount, "D2Client::UI::SkillDesc::sBuildStatListDesc::gnSkillStatListDescCount");
     static eD2UnitStat gnSkillDescLayoutA[572] = {
     (eD2UnitStat)-1,
     UNITSTAT_vitality,
@@ -842,7 +842,7 @@ static void __stdcall SKILLDESC_BuildStatListDesc(D2UnitStrc * pUnit, D2StatList
     UNITSTAT_energy,
     231673295,
     UNITSTAT_energy
-}; D2_STATIC_GUARD(gnSkillDescLayoutA, "D2Client::UI::SkillDesc::SKILLDESC_BuildStatListDesc::gnSkillDescLayoutA");
+}; D2_STATIC_GUARD(gnSkillDescLayoutA, "D2Client::UI::SkillDesc::sBuildStatListDesc::gnSkillDescLayoutA");
 
     int iVar1;
     int i;
@@ -961,7 +961,7 @@ static void __stdcall SKILLDESC_BuildStatListDesc(D2UnitStrc * pUnit, D2StatList
 }
 
 // 1.14d mac: 000c519b
-static int32_t __stdcall SKILLDESC_CalcStatGroupValue(int32_t nStatValue, D2ItemStatCostTxt * pItemStatCostTxt, D2UnitStrc * pUnit, eD2UnitStat eStat) {
+static int32_t __stdcall sCalcStatGroupValue(int32_t nStatValue, D2ItemStatCostTxt * pItemStatCostTxt, D2UnitStrc * pUnit, eD2UnitStat eStat) {
     if (pItemStatCostTxt->op >= 2 && pItemStatCostTxt->op <= 5) {
       eD2UnitStat eBaseStat = (eD2UnitStat)pItemStatCostTxt->opBase;
       D2ItemStatCostTxt* pBaseStatTxt = (int)eBaseStat >= 0 && (int)eBaseStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eBaseStat : nullptr;
@@ -980,7 +980,7 @@ static int32_t __stdcall SKILLDESC_CalcStatGroupValue(int32_t nStatValue, D2Item
     return nStatValue;
 }
 
-BOOL __stdcall SKILLDESC_CalcStatGroupMinMax(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, int32_t nGroupValue, D2ItemStatCostTxt * pItemStatCostTxt, BOOL * pbIsFirstInGroup) {
+BOOL __stdcall CalcStatGroupMinMax(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, int32_t nGroupValue, D2ItemStatCostTxt * pItemStatCostTxt, BOOL * pbIsFirstInGroup) {
     if (!pItemStatCostTxt->dgrp) {
       return 0;
     }
@@ -994,7 +994,7 @@ BOOL __stdcall SKILLDESC_CalcStatGroupMinMax(D2UnitStrc * pUnit, D2StatListExStr
       if (pItemStatCostTxt->dgrp == pStatCostEntry->dgrp) {
         *pbIsFirstInGroup = nStatId == eUnitStat;
         const int32_t nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, nStatId, 0);
-        if (nGroupValue != SKILLDESC_CalcStatGroupValue(nStatValue, pStatCostEntry, pUnit, nStatId)) {
+        if (nGroupValue != sCalcStatGroupValue(nStatValue, pStatCostEntry, pUnit, nStatId)) {
           return 0;
         }
       }
@@ -1003,9 +1003,9 @@ BOOL __stdcall SKILLDESC_CalcStatGroupMinMax(D2UnitStrc * pUnit, D2StatListExStr
     return 1;
 }
 
-static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, int32_t nStatId, int32_t nStatParam, int32_t nStatValue, uint16_t * wszOutputBuffer) {
+static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, int32_t nStatId, int32_t nStatParam, int32_t nStatValue, uint16_t * wszOutputBuffer) {
     // Static local variables (originally global data)
-    static uint16_t gaMonsterBoss_Flags_Lo[4] = { 0x52f3, 0x52f5, 0x52f2, 0x52f4 }; D2_STATIC_GUARD(gaMonsterBoss_Flags_Lo, "D2Client::UI::SkillDesc::ItemStatCost_DescFunc_DGrpFunc::gaMonsterBoss_Flags_Lo");
+    static uint16_t gaMonsterBoss_Flags_Lo[4] = { 0x52f3, 0x52f5, 0x52f2, 0x52f4 }; D2_STATIC_GUARD(gaMonsterBoss_Flags_Lo, "D2Client::UI::SkillDesc::sItemStatCostDescFuncDGrpFunc::gaMonsterBoss_Flags_Lo");
 
     *wszOutputBuffer = L'\0';
     D2ItemStatCostTxt* pStatCostLine = (nStatId >= 0 && nStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) ? &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[nStatId] : nullptr;
@@ -1013,9 +1013,9 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
       return 0;
     }
 
-    int32_t nGroupValue = SKILLDESC_CalcStatGroupValue(nStatValue, pStatCostLine, pUnit, nStatId);
+    int32_t nGroupValue = sCalcStatGroupValue(nStatValue, pStatCostLine, pUnit, nStatId);
     BOOL bIsFirstInGroup = 1;
-    const BOOL bGroupMatch = SKILLDESC_CalcStatGroupMinMax(pUnit, pStatList, nStatId, nGroupValue, pStatCostLine, &bIsFirstInGroup);
+    const BOOL bGroupMatch = CalcStatGroupMinMax(pUnit, pStatList, nStatId, nGroupValue, pStatCostLine, &bIsFirstInGroup);
     if (bGroupMatch && !bIsFirstInGroup) {
       return 0;
     }
@@ -1259,12 +1259,12 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
 
         // The 0 fills the argument slot sprintf consumes for the %% in the descstr: the formatter
         // advances one argument per conversion, %% included. 1.14d pushes seven dwords here (ADD ESP,0x1c).
-        D2Lang::Unicode::UNISYS::sprintf(0x100, wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(pStatCostLine->descstrpos), nGroupValue, 0, nSkillLevel, D2Lang::StrTable::strtable::GetLocaleString(SKILLDESC_GetStatNameString(nSkillId, 0)));
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(pStatCostLine->descstrpos), nGroupValue, 0, nSkillLevel, D2Lang::StrTable::strtable::GetLocaleString(GetStatNameString(nSkillId, 0)));
         break;
       }
       case 16:
       {
-        uint16_t* wszSkillName = D2Lang::StrTable::strtable::GetLocaleString(SKILLDESC_GetStatNameString(nStatParam, 0));
+        uint16_t* wszSkillName = D2Lang::StrTable::strtable::GetLocaleString(GetStatNameString(nStatParam, 0));
         if (!wszSkillName) {
           return 0;
         }
@@ -1386,7 +1386,7 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
       {
         const int nSkillId = nStatParam >> D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits);
         const int nSkillLevel = nStatParam & D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask;
-        uint16_t* wszSkillName = D2Lang::StrTable::strtable::GetLocaleString(SKILLDESC_GetStatNameString(nSkillId, 0));
+        uint16_t* wszSkillName = D2Lang::StrTable::strtable::GetLocaleString(GetStatNameString(nSkillId, 0));
         if (!wszSkillName) {
           break;
         }
@@ -1448,7 +1448,7 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
           break;
         }
 
-        uint16_t* wszSkillName = D2Lang::StrTable::strtable::GetLocaleString(SKILLDESC_GetStatNameString(nStatParam, 0));
+        uint16_t* wszSkillName = D2Lang::StrTable::strtable::GetLocaleString(GetStatNameString(nStatParam, 0));
         if (!wszSkillName) {
           break;
         }
@@ -1507,7 +1507,7 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
           break;
         }
 
-        uint16_t* wszSkillName = D2Lang::StrTable::strtable::GetLocaleString(SKILLDESC_GetStatNameString(nStatParam, 0));
+        uint16_t* wszSkillName = D2Lang::StrTable::strtable::GetLocaleString(GetStatNameString(nStatParam, 0));
         if (!wszSkillName) {
           break;
         }
@@ -1545,7 +1545,7 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
     return 1;
 }
 
-static int32_t __stdcall Unreferenced_004e5a10(int32_t nIndex) {
+static int32_t __stdcall GetBitCount(int32_t nIndex) {
     if ((uint32_t)nIndex >= 0x40) {
       return 0;
     }
@@ -1553,7 +1553,7 @@ static int32_t __stdcall Unreferenced_004e5a10(int32_t nIndex) {
     return gnPopCountBitTable[nIndex];
 }
 
-static int __stdcall SKILLDESC_BuildStatDescription(eD2UnitStat eUnitStat, uint16_t * wszOutputBuffer, int * apnStatValues) {
+static int __stdcall sBuildStatDescription(eD2UnitStat eUnitStat, uint16_t * wszOutputBuffer, int * apnStatValues) {
     uint16_t wszLine[256];
     memset(wszLine, 0, sizeof(wszLine));
     int bAppend = 0;
@@ -1690,9 +1690,9 @@ struct ChargeDescCharStrc {
     D2_FORCEINLINE ChargeDescCharStrc() : wChar(0) {}
 };
 
-static void __stdcall SKILLDESC_BuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, D2SkillChargeDescStrc * pnStatData) {
+static void __stdcall sBuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, D2SkillChargeDescStrc * pnStatData) {
     // Static local variables (originally global data)
-    static uint32_t gnSkillChargeDescCount = 0x6; D2_STATIC_GUARD(gnSkillChargeDescCount, "D2Client::UI::SkillDesc::SKILLDESC_BuildChargeSkillDesc::gnSkillChargeDescCount");
+    static uint32_t gnSkillChargeDescCount = 0x6; D2_STATIC_GUARD(gnSkillChargeDescCount, "D2Client::UI::SkillDesc::sBuildChargeSkillDesc::gnSkillChargeDescCount");
 
     // codegen-chosen: the locals are grouped in structs, which fixes their frame order to the original's
     struct {
@@ -1775,8 +1775,8 @@ static void __stdcall SKILLDESC_BuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_
 }
 
 // 1.14d mac: 000c28e9
-void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bIncludeUndeadDamage, eD2States eState, eD2States eState2, uint32_t eStatListFlags, int32_t bAppendNewline) {
-    // codegen-chosen: both lines are constructor-cleared UTF-16 units, as in SKILLDESC_BuildChargeSkillDesc
+void __fastcall BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bIncludeUndeadDamage, eD2States eState, eD2States eState2, uint32_t eStatListFlags, int32_t bAppendNewline) {
+    // codegen-chosen: both lines are constructor-cleared UTF-16 units, as in sBuildChargeSkillDesc
     ChargeDescCharStrc wszDescLineBuf[128];
     ChargeDescCharStrc wszTempBufferBuf[128];
     uint16_t* const wszDescLine = (uint16_t*)wszDescLineBuf;
@@ -1785,7 +1785,7 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
     int aStatBonusEntries[1022];
 
     if (D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_Elixir) {
-      SKILLDESC_BuildChargeSkillDesc(pUnit, wszOutputBuffer, gaSkillChargeDescTable);
+      sBuildChargeSkillDesc(pUnit, wszOutputBuffer, gaSkillChargeDescTable);
       return;
     }
 
@@ -1827,7 +1827,7 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
       D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszTempBuffer);
     }
 
-    SKILLDESC_BuildStatListDesc(pUnit, pStatListNew, anStatValues);
+    sBuildStatListDesc(pUnit, pStatListNew, anStatValues);
     BOOL bHasLine = FALSE;
     for (int i = 0; i < D2Common::ITEMS::Items::sgptDataTable->nItemStatCostDescPrioritySize; i++) {
       const int32_t nStatId = (int32_t)D2Common::ITEMS::Items::sgptDataTable->pItemStatCostDescPriority[i];
@@ -1843,11 +1843,11 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
           continue;
         }
 
-        if (SKILLDESC_BuildStatDescription((eD2UnitStat)nStatId, wszOutputBuffer, anStatValues)) {
+        if (sBuildStatDescription((eD2UnitStat)nStatId, wszOutputBuffer, anStatValues)) {
           continue;
         }
 
-        if (!ItemStatCost_DescFunc_DGrpFunc(pUnit, pStatListNew, nStatId, nStatLayer, nStatValue, wszDescLine)) {
+        if (!sItemStatCostDescFuncDGrpFunc(pUnit, pStatListNew, nStatId, nStatLayer, nStatValue, wszDescLine)) {
           continue;
         }
 
@@ -1899,14 +1899,14 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
 }
 
 // 1.14d mac: 000c210d
-void __fastcall SKILLDESC_AppendStatBuffText(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bAppendNewline, uint16_t * wszPrefixText) {
+void __fastcall AppendStatBuffText(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bAppendNewline, uint16_t * wszPrefixText) {
     uint16_t wszStatBuffer[1024];
     for (size_t i = 0; i < _countof(wszStatBuffer); ++i) {
       wszStatBuffer[i] = 0;
     }
 
     wszStatBuffer[0] = 0;
-    SKILLDESC_BuildStatBuffDesc(pUnit, wszStatBuffer, _countof(wszStatBuffer), 1, STATE_none, STATE_runeword, 0x40, bAppendNewline);
+    BuildStatBuffDesc(pUnit, wszStatBuffer, _countof(wszStatBuffer), 1, STATE_none, STATE_runeword, 0x40, bAppendNewline);
     if (!wszPrefixText) {
       D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszStatBuffer);
       return;
@@ -1947,7 +1947,7 @@ void __fastcall SKILLDESC_AppendStatBuffText(D2UnitStrc * pUnit, uint16_t * wszO
 }
 
 // 1.14d mac: 000c4f44
-void __fastcall SKILLDESC_AppendItemBuffText(D2UnitStrc * pUnit, D2UnitStrc * pItem, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize) {
+void __fastcall AppendItemBuffText(D2UnitStrc * pUnit, D2UnitStrc * pItem, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize) {
     uint32_t nEquippedSetMask;
     int32_t iVar1;
     int nSetStateIndex;
@@ -1978,7 +1978,7 @@ void __fastcall SKILLDESC_AppendItemBuffText(D2UnitStrc * pUnit, D2UnitStrc * pI
                 nSetStateIndex += -4;
               }
               if (nEquippedSetMask & 1 << D2_SHIFT_COUNT(nItemQuality)) {
-                SKILLDESC_BuildStatBuffDesc(pItem, wszOutputBuffer, nMaxBufferSize, 0, *(eD2States*)((char*)gaeSetBonusStates + nSetStateIndex), STATE_none, 0, 1);
+                BuildStatBuffDesc(pItem, wszOutputBuffer, nMaxBufferSize, 0, *(eD2States*)((char*)gaeSetBonusStates + nSetStateIndex), STATE_none, 0, 1);
               }
             }
 
@@ -1999,7 +1999,7 @@ void __fastcall SKILLDESC_AppendItemBuffText(D2UnitStrc * pUnit, D2UnitStrc * pI
           nSetStateIndex = 0;
           if (nItemQuality - 1 > 0) {
             do {
-              SKILLDESC_BuildStatBuffDesc(pItem, wszOutputBuffer, nMaxBufferSize, 0, gaeSetBonusStates[nSetStateIndex], STATE_none, 0, 1);
+              BuildStatBuffDesc(pItem, wszOutputBuffer, nMaxBufferSize, 0, gaeSetBonusStates[nSetStateIndex], STATE_none, 0, 1);
               nSetStateIndex++;
             } while (nSetStateIndex < nItemQuality - 1);
 
@@ -2012,7 +2012,7 @@ void __fastcall SKILLDESC_AppendItemBuffText(D2UnitStrc * pUnit, D2UnitStrc * pI
 }
 
 // 1.14d mac: 000c50a9
-void __fastcall SKILLDESC_AppendSetBonusTextByStateValue(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize) {
+void __fastcall AppendSetBonusTextByStateValue(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize) {
     int nSetValue;
     int nFileIndex = D2Common::ITEMS::Items::GetItemQuality(pUnit2);
     if (nFileIndex != 5) {
@@ -2042,11 +2042,11 @@ void __fastcall SKILLDESC_AppendSetBonusTextByStateValue(D2UnitStrc * pUnit, D2U
       }
     }
 
-    SKILLDESC_BuildStatBuffDesc(pUnit, wszOutputBuffer, nMaxBufferSize, 0, gaeSetBonusStates[i], STATE_none, 0, 1);
+    BuildStatBuffDesc(pUnit, wszOutputBuffer, nMaxBufferSize, 0, gaeSetBonusStates[i], STATE_none, 0, 1);
 }
 
 // 1.14d mac: 000c2002
-void __fastcall SKILLDESC_FormatMagicPrefixDesc(D2UnitStrc * pUnit, D2GemsTxt * pD2MagicAffixTxt, uint32_t nMagicAffixId, uint16_t * wszText1, int32_t nMaxBufferSize, uint16_t * wszText2) {
+void __fastcall FormatMagicPrefixDesc(D2UnitStrc * pUnit, D2GemsTxt * pD2MagicAffixTxt, uint32_t nMagicAffixId, uint16_t * wszText1, int32_t nMaxBufferSize, uint16_t * wszText2) {
     D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(5, nullptr, pUnit, (D2MagicAffixTxt*)pD2MagicAffixTxt, nMagicAffixId, 0);
     uint16_t wszStatDescBuf[1024];
     uint32_t* pStatDescWords = (uint32_t*)wszStatDescBuf;
@@ -2055,7 +2055,7 @@ void __fastcall SKILLDESC_FormatMagicPrefixDesc(D2UnitStrc * pUnit, D2GemsTxt * 
     }
 
     wszStatDescBuf[0] = L'\0';
-    SKILLDESC_AppendStatBuffText(pUnit, wszStatDescBuf, nMaxBufferSize, 1, wszText2);
+    AppendStatBuffText(pUnit, wszStatDescBuf, nMaxBufferSize, 1, wszText2);
     D2Lang::Unicode::UNISYS::toUnicode(wszText1, wszStatDescBuf);
 
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_none, 0x40);
@@ -2071,9 +2071,9 @@ void __fastcall SKILLDESC_FormatMagicPrefixDesc(D2UnitStrc * pUnit, D2GemsTxt * 
 }
 
 // 1.14d mac: 000c229b
-void __fastcall SKILLDESC_FormatMagicSuffixDesc(D2UnitStrc * pUnit, D2GemsTxt * pD2MagicAffixTxt, uint32_t nMagicAffixId, uint16_t * wszText1, int32_t nMaxBufferSize, uint16_t * wszText2) {
+void __fastcall FormatMagicSuffixDesc(D2UnitStrc * pUnit, D2GemsTxt * pD2MagicAffixTxt, uint32_t nMagicAffixId, uint16_t * wszText1, int32_t nMaxBufferSize, uint16_t * wszText2) {
     D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(2, nullptr, pUnit, (D2MagicAffixTxt*)pD2MagicAffixTxt, nMagicAffixId, 0);
-    SKILLDESC_AppendStatBuffText(pUnit, wszText1, nMaxBufferSize, 0, wszText2);
+    AppendStatBuffText(pUnit, wszText1, nMaxBufferSize, 0, wszText2);
 
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_none, 0x40);
     if (pStatList) {
@@ -2088,7 +2088,7 @@ void __fastcall SKILLDESC_FormatMagicSuffixDesc(D2UnitStrc * pUnit, D2GemsTxt * 
 }
 
 // 1.14d mac: 000c234c
-void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxBufferSize) {
+void __fastcall BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxBufferSize) {
     D2GemsTxt* pGemsTxtLine;
     int nClearCount;
     uint16_t* wszLocalStr;
@@ -2131,7 +2131,7 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
-        SKILLDESC_FormatMagicSuffixDesc(pUnit, pGemsTxtLine, 2, wszText, nMaxBufferSize, wszAffixLine);
+        FormatMagicSuffixDesc(pUnit, pGemsTxtLine, 2, wszText, nMaxBufferSize, wszAffixLine);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
@@ -2139,7 +2139,7 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
-        SKILLDESC_FormatMagicSuffixDesc(pUnit, pGemsTxtLine, 1, wszText, nMaxBufferSize, wszAffixLine);
+        FormatMagicSuffixDesc(pUnit, pGemsTxtLine, 1, wszText, nMaxBufferSize, wszAffixLine);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
@@ -2147,7 +2147,7 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
-        SKILLDESC_FormatMagicSuffixDesc(pUnit, pGemsTxtLine, 1, wszText, nMaxBufferSize, wszAffixLine);
+        FormatMagicSuffixDesc(pUnit, pGemsTxtLine, 1, wszText, nMaxBufferSize, wszAffixLine);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
@@ -2155,7 +2155,7 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
-        SKILLDESC_FormatMagicSuffixDesc(pUnit, pGemsTxtLine, 0, wszText, nMaxBufferSize, wszAffixLine);
+        FormatMagicSuffixDesc(pUnit, pGemsTxtLine, 0, wszText, nMaxBufferSize, wszAffixLine);
       } else {
         bIsSocketFiller = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Rune);
         if (!bIsSocketFiller) {
@@ -2175,7 +2175,7 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
-        SKILLDESC_FormatMagicPrefixDesc(pUnit, pGemsTxtLine, 2, wszText, nMaxBufferSize, wszAffixLine);
+        FormatMagicPrefixDesc(pUnit, pGemsTxtLine, 2, wszText, nMaxBufferSize, wszAffixLine);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
@@ -2183,7 +2183,7 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
-        SKILLDESC_FormatMagicPrefixDesc(pUnit, pGemsTxtLine, 1, wszText, nMaxBufferSize, wszAffixLine);
+        FormatMagicPrefixDesc(pUnit, pGemsTxtLine, 1, wszText, nMaxBufferSize, wszAffixLine);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
@@ -2191,7 +2191,7 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
-        SKILLDESC_FormatMagicPrefixDesc(pUnit, pGemsTxtLine, 1, wszText, nMaxBufferSize, wszAffixLine);
+        FormatMagicPrefixDesc(pUnit, pGemsTxtLine, 1, wszText, nMaxBufferSize, wszAffixLine);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
@@ -2199,7 +2199,7 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
-        SKILLDESC_FormatMagicPrefixDesc(pUnit, pGemsTxtLine, 0, wszText, nMaxBufferSize, wszAffixLine);
+        FormatMagicPrefixDesc(pUnit, pGemsTxtLine, 0, wszText, nMaxBufferSize, wszAffixLine);
       }
 
       wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
@@ -2215,6 +2215,6 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
 
 namespace D2Client::UI::SkillDesc {
 
-static void * keep_004e5a10 = (0 ? (Unreferenced_004e5a10(*(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004e5a10 = (0 ? (GetBitCount(*(int32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::SkillDesc

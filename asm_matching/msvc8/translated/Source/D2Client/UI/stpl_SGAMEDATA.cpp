@@ -8,5 +8,5 @@
 
 
 template<> void TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Destructor_UnwindThunk_Unref_004545a0() {
-    D2Client::UI::ui::UI_CloseCurrentDialog();
+    D2Client::UI::ui::CloseCurrentDialog();
 }

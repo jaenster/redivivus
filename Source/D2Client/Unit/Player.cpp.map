@@ -255,7 +255,7 @@
         "GetNextRoom",
         "InitRoomTileAnimation",
         "DrlgRoomIsRoomInTown",
-        "NPCMENU_HandlePlayerInteractionEnd",
+        "HandlePlayerInteractionEnd",
         "DrlgRoomCheckLOSDraw",
         "WEATHER_SetGlobalFlag",
         "CLIENT_CheckWorldstoneShake"
@@ -538,7 +538,7 @@
         "IsActive",
         "CUNIT_ClearDeadSetAttackable",
         "UNITMODE_SendWalkToPosition",
-        "UI_CloseActivePanels",
+        "CloseActivePanels",
         "GetSelectedUnit",
         "GAME_GetPrimaryClickState",
         "GAME_GetMouseButtonEventState",
@@ -604,7 +604,7 @@
       "calledFunctions": [
         "PLAYER_ExecuteModeBasedAction",
         "GetMouseY",
-        "DRAW_GetBottomPanelY",
+        "DrawGetBottomPanelY",
         "UNITMODE_ExecuteSkillAction"
       ],
       "usedTypes": [
@@ -1027,7 +1027,7 @@
         "SKILL_ValidateTarget",
         "GetItemType",
         "NET_D2GS_CLIENT_Send_INT",
-        "UI_DropCursorItemOnGround"
+        "DropCursorItemOnGround"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1249,7 +1249,7 @@
         "GetLeftSkill",
         "PlayerCanBeInterrupted",
         "GetItemType",
-        "UI_DropCursorItemOnGround",
+        "DropCursorItemOnGround",
         "NET_D2GS_CLIENT_Send_INT",
         "INVENTORYGetHandItem",
         "INPUT_ExecuteSkillCommand"

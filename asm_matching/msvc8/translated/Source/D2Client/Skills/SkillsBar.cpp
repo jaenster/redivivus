@@ -833,8 +833,8 @@ void __fastcall SKILL_DrawUnitAtRotatedAngle(D2UnitStrc * pUnit, uint32_t nGamma
     D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pDynamicPath, nRotatedDir % 64);
     if (D2gfx::D2GFX::IsPerspectiveActive()) {
       D2gfx::D2GFX::PerspecitveScalePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), 0x60, &nScreenX, &nScreenY, 0);
-      nScreenX += UI::Path::DRAW_GetWorldOffsetX();
-      nScreenY += UI::Path::DRAW_GetWorldOffsetY();
+      nScreenX += UI::Path::DrawGetWorldOffsetX();
+      nScreenY += UI::Path::DrawGetWorldOffsetY();
     } else {
       nScreenX = D2Common::Units::GetScreenX(pUnit);
       nScreenY = D2Common::Units::GetScreenY(pUnit);

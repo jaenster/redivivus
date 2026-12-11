@@ -935,7 +935,7 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
     D2Sound::D2SoundUntil::FreeLinkedList(&pFreeList);
 
     BOOL bMenuOpen;
-    if ((GAME::Game::CLIENT_GetD2GSGameType() == GAMETYPE_SINGLEPLAYER || GAME::Game::CLIENT_GetD2GSGameType() == GAMETYPE_SINGLEPLAYER_UNCAPPED) && (UI::ui::UI_GetFlag(UI_ESCMENU) || UI::ui::UI_GetFlag(UI_CONFIG))) {
+    if ((GAME::Game::CLIENT_GetD2GSGameType() == GAMETYPE_SINGLEPLAYER || GAME::Game::CLIENT_GetD2GSGameType() == GAMETYPE_SINGLEPLAYER_UNCAPPED) && (UI::ui::GetFlag(UI_ESCMENU) || UI::ui::GetFlag(UI_CONFIG))) {
       bMenuOpen = 1;
     } else {
       bMenuOpen = 0;

@@ -92,7 +92,7 @@ struct D2ItemsTxt {
     /* 0x09E */ short wStat[3];
     /* 0x0A4 */ int dwCalc[3];
     /* 0x0B0 */ int dwLen;
-    /* 0x0B4 */ uint8_t nSpellDesc; // spelldesc column, TXT field type 4 (byte) at +0xb4 in AllocTxtItems; INV_FormatItemSpellDescText switches on it
+    /* 0x0B4 */ uint8_t nSpellDesc; // spelldesc column, TXT field type 4 (byte) at +0xb4 in AllocTxtItems; sFormatItemSpellDescText switches on it
     /* 0x0B5 */ uint8_t pad_0xB5; // not written by the items.txt parser
     /* 0x0B6 */ short wSpellDescStr;
     /* 0x0B8 */ int dwSpellDescCalc;

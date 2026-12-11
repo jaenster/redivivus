@@ -227,7 +227,7 @@ void __stdcall CLIENT_QuestEvent_CairnStonesPortal() {
     }
 
     int32_t nMissileParam1 = pDVar1->Param1;
-    UI::CmdTbl::CMD_InitKeyConfigUI(nMissileParam1, (int)pDVar1->Range + nMissileParam1 * -2, nMissileParam1, LEVEL_StonyField, 1);
+    UI::CmdTbl::InitKeyConfigUI(nMissileParam1, (int)pDVar1->Range + nMissileParam1 * -2, nMissileParam1, LEVEL_StonyField, 1);
 }
 
 // 1.14d mac: 0007fcd4

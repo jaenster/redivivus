@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/Draw.cpp",
   "functions": [
     {
-      "name": "CLIENT_AdjustMemoryBudget",
+      "name": "AdjustMemoryBudget",
       "address": "00457300",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UI::Draw",
       "calledFunctions": [
-        "CLIENT_AdjustMemoryBudget",
+        "AdjustMemoryBudget",
         "GetGlobalPointer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -44,7 +44,7 @@
       ]
     },
     {
-      "name": "GFX_ShutdownSpriteCacheAndCofSystem",
+      "name": "GfxShutdownSpriteCacheAndCofSystem",
       "address": "00457420",
       "lines": [
         {
@@ -54,7 +54,7 @@
       ],
       "namespace": "D2Client::UI::Draw",
       "calledFunctions": [
-        "GFX_ShutdownSpriteCacheAndCofSystem",
+        "GfxShutdownSpriteCacheAndCofSystem",
         "Init",
         "Shutdown",
         "GFX_ShutdownCofSystem"
@@ -71,7 +71,7 @@
       ]
     },
     {
-      "name": "DRAW_NoOp",
+      "name": "Unknown1",
       "address": "00457440",
       "lines": [
         {
@@ -81,7 +81,7 @@
       ],
       "namespace": "D2Client::UI::Draw",
       "calledFunctions": [
-        "DRAW_NoOp"
+        "Unknown1"
       ],
       "usedTypes": [
         "int32_t"
@@ -95,7 +95,7 @@
       ]
     },
     {
-      "name": "DRAW_PfHandlerCallback_CloseActivePanels",
+      "name": "PfHandlerCallbackCloseActivePanels",
       "address": "00498c00",
       "lines": [
         {
@@ -105,8 +105,8 @@
       ],
       "namespace": "D2Client::UI::Draw",
       "calledFunctions": [
-        "DRAW_PfHandlerCallback_CloseActivePanels",
-        "UI_CloseActivePanels"
+        "PfHandlerCallbackCloseActivePanels",
+        "CloseActivePanels"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"

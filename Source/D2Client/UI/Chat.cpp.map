@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/Chat.cpp",
   "functions": [
     {
-      "name": "CHAT_InitEmpty_Unref_00477970",
+      "name": "InitEmpty",
       "address": "00477970",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_InitEmpty_Unref_00477970"
+        "InitEmpty"
       ],
       "dh": "e021ff0c"
     },
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "name": "CHAT_HandleIMECandidateList",
+      "name": "sHandleIMECandidateList",
       "address": "0047ad60",
       "lines": [
         {
@@ -115,7 +115,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_HandleIMECandidateList",
+        "sHandleIMECandidateList",
         "FreeClientMemory",
         "AllocClientMemory"
       ],
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "name": "INPUT_HandleIMENotify",
+      "name": "InputHandleIMENotify",
       "address": "0047ae00",
       "lines": [
         {
@@ -141,10 +141,10 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "INPUT_HandleIMENotify",
+        "InputHandleIMENotify",
         "SMsgBreakHandlerChain",
         "GetHwnd",
-        "CHAT_HandleIMECandidateList",
+        "sHandleIMECandidateList",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -162,7 +162,7 @@
       ]
     },
     {
-      "name": "CHAT_CheckIMELanguage",
+      "name": "CheckIMELanguage",
       "address": "0047b010",
       "lines": [
         {
@@ -172,7 +172,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_CheckIMELanguage"
+        "CheckIMELanguage"
       ],
       "usedTypes": [
         "HKL",
@@ -182,7 +182,7 @@
       "dh": "78744eb2"
     },
     {
-      "name": "CHAT_ResetIMEState",
+      "name": "ResetIMEState",
       "address": "0047b070",
       "lines": [
         {
@@ -192,7 +192,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_ResetIMEState"
+        "ResetIMEState"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -206,7 +206,7 @@
       ]
     },
     {
-      "name": "CHAT_InitIME",
+      "name": "InitIME",
       "address": "0047b090",
       "lines": [
         {
@@ -216,11 +216,11 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_InitIME",
+        "InitIME",
         "GetHwnd",
         "MESSAGE_RegisterEventHandlerBatch",
         "GetLanguageCode",
-        "CHAT_CheckIMELanguage"
+        "CheckIMELanguage"
       ],
       "usedTypes": [
         "HIMC",
@@ -231,7 +231,7 @@
       "dh": "05421668"
     },
     {
-      "name": "CHAT_ShutdownIME",
+      "name": "ShutdownIME",
       "address": "0047b2e0",
       "lines": [
         {
@@ -241,7 +241,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_ShutdownIME",
+        "ShutdownIME",
         "GetHwnd",
         "MESSAGE_UnregisterEventHandlerBatch",
         "FreeClientMemory"
@@ -253,7 +253,7 @@
       "dh": "bf5ba7c6"
     },
     {
-      "name": "CHAT_CompareCaseInsensitive",
+      "name": "sCompareCaseInsensitive",
       "address": "0047b3b0",
       "lines": [
         {
@@ -263,7 +263,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_CompareCaseInsensitive",
+        "sCompareCaseInsensitive",
         "toupper"
       ],
       "usedTypes": [
@@ -282,7 +282,7 @@
       ]
     },
     {
-      "name": "CHAT_DrawCursor",
+      "name": "sDrawCursor",
       "address": "0047b450",
       "lines": [
         {
@@ -292,7 +292,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_DrawCursor",
+        "sDrawCursor",
         "GetLocaleString",
         "D2WinFontDrawText",
         "GetTickCount"
@@ -318,7 +318,7 @@
       ]
     },
     {
-      "name": "CHAT_InitEmpty",
+      "name": "InitEmpty2",
       "address": "0047b4d0",
       "lines": [
         {
@@ -328,12 +328,12 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_InitEmpty"
+        "InitEmpty2"
       ],
       "dh": "ab02d3f2"
     },
     {
-      "name": "CHAT_ShutdownEmpty",
+      "name": "ShutdownEmpty",
       "address": "0047b4e0",
       "lines": [
         {
@@ -343,12 +343,12 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_ShutdownEmpty"
+        "ShutdownEmpty"
       ],
       "dh": "76e3debd"
     },
     {
-      "name": "CHAT_DrawIMEComposition",
+      "name": "DrawIMEComposition",
       "address": "0047b4f0",
       "lines": [
         {
@@ -358,11 +358,11 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_DrawIMEComposition",
+        "DrawIMEComposition",
         "strlen",
         "DrawText0",
         "D2WinFontDrawText",
-        "CHAT_DrawCursor"
+        "sDrawCursor"
       ],
       "usedTypes": [
         "int32_t"
@@ -380,7 +380,7 @@
       ]
     },
     {
-      "name": "CHAT_DrawIMECandidates",
+      "name": "DrawIMECandidates",
       "address": "0047b5c0",
       "lines": [
         {
@@ -390,7 +390,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_DrawIMECandidates",
+        "DrawIMECandidates",
         "GetCurrentFontHeight",
         "sprintf",
         "win2Unicode",
@@ -404,7 +404,7 @@
       "dh": "2a3a52bf"
     },
     {
-      "name": "DRAW_UI_ChatInput",
+      "name": "DrawChatInput",
       "address": "0047b720",
       "lines": [
         {
@@ -414,21 +414,21 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "DRAW_UI_ChatInput",
+        "DrawChatInput",
         "SetAndReturnLastFont",
         "win2Unicode",
         "D2WinFontDrawText",
-        "CHAT_DrawIMECandidates",
+        "DrawIMECandidates",
         "D2GFX_DrawSolidRectExBySize",
         "GAMEDATA_GetExitFlag3",
         "SetUIFlag",
         "strlen",
-        "CHAT_DrawIMEComposition",
+        "DrawIMEComposition",
         "strncpy",
         "WordWrapString",
         "DrawText0",
         "FreeWordWrapList",
-        "CHAT_DrawCursor"
+        "sDrawCursor"
       ],
       "usedTypes": [
         "D2TextLineStrc",
@@ -438,7 +438,7 @@
       "dh": "dd65f960"
     },
     {
-      "name": "CHAT_RestoreFromHistory",
+      "name": "RestoreFromHistory",
       "address": "0047b9c0",
       "lines": [
         {
@@ -448,7 +448,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_RestoreFromHistory",
+        "RestoreFromHistory",
         "strlen"
       ],
       "usedTypes": [
@@ -458,7 +458,7 @@
       "dh": "ded26bd8"
     },
     {
-      "name": "CHAT_AddToHistory",
+      "name": "AddToHistory",
       "address": "0047ba00",
       "lines": [
         {
@@ -468,7 +468,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_AddToHistory"
+        "AddToHistory"
       ],
       "usedTypes": [
         "WCHAR"
@@ -482,7 +482,7 @@
       ]
     },
     {
-      "name": "CHAT_ScrollHistory",
+      "name": "ScrollHistory",
       "address": "0047ba80",
       "lines": [
         {
@@ -492,7 +492,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_ScrollHistory"
+        "ScrollHistory"
       ],
       "usedTypes": [
         "int32_t"
@@ -506,7 +506,7 @@
       ]
     },
     {
-      "name": "CHAT_ParseCommand",
+      "name": "ParseCommand",
       "address": "0047bad0",
       "lines": [
         {
@@ -516,7 +516,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_ParseCommand",
+        "ParseCommand",
         "strncpy",
         "SStrLen",
         "CLIENT_GetD2GSGameType",
@@ -549,7 +549,7 @@
       ]
     },
     {
-      "name": "CHAT_CheckChatboxBounds",
+      "name": "CheckChatboxBounds",
       "address": "0047bc70",
       "lines": [
         {
@@ -559,7 +559,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_CheckChatboxBounds",
+        "CheckChatboxBounds",
         "SetUIFlag"
       ],
       "usedTypes": [
@@ -574,7 +574,7 @@
       ]
     },
     {
-      "name": "INPUT_HandleChatScroll",
+      "name": "InputHandleChatScroll",
       "address": "0047bca0",
       "lines": [
         {
@@ -584,10 +584,10 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "INPUT_HandleChatScroll",
+        "InputHandleChatScroll",
         "SMsgBreakHandlerChain",
-        "CHAT_RestoreFromHistory",
-        "CHAT_ScrollHistory"
+        "RestoreFromHistory",
+        "ScrollHistory"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -601,7 +601,7 @@
       ]
     },
     {
-      "name": "CHAT_IsWideStringASCII",
+      "name": "IsWideStringASCII",
       "address": "0047bd00",
       "lines": [
         {
@@ -611,7 +611,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_IsWideStringASCII",
+        "IsWideStringASCII",
         "strlen"
       ],
       "usedTypes": [
@@ -627,7 +627,7 @@
       ]
     },
     {
-      "name": "CHAT_InitHistoryIndices",
+      "name": "InitHistoryIndices",
       "address": "0047bd30",
       "lines": [
         {
@@ -637,12 +637,12 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_InitHistoryIndices"
+        "InitHistoryIndices"
       ],
       "dh": "36d9e08e"
     },
     {
-      "name": "CHAT_ExtractWhisperTarget",
+      "name": "sExtractWhisperTarget",
       "address": "0047bd60",
       "lines": [
         {
@@ -652,7 +652,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_ExtractWhisperTarget",
+        "sExtractWhisperTarget",
         "SStrChr"
       ],
       "dh": "bedc4415",
@@ -664,7 +664,7 @@
       ]
     },
     {
-      "name": "CHAT_ExtractWhisperPrefix",
+      "name": "sExtractWhisperPrefix",
       "address": "0047bd80",
       "lines": [
         {
@@ -674,7 +674,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_ExtractWhisperPrefix",
+        "sExtractWhisperPrefix",
         "SStrChr",
         "memcpy",
         "SStrCopy"
@@ -692,7 +692,7 @@
       ]
     },
     {
-      "name": "CHAT_ClearInput",
+      "name": "ClearInput",
       "address": "0047bdc0",
       "lines": [
         {
@@ -702,13 +702,13 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_ClearInput",
+        "ClearInput",
         "memset"
       ],
       "dh": "cbe2e54b"
     },
     {
-      "name": "CHAT_ProcessBattleNetMessage",
+      "name": "ProcessBattleNetMessage",
       "address": "0047bdf0",
       "lines": [
         {
@@ -718,17 +718,17 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_ProcessBattleNetMessage",
+        "ProcessBattleNetMessage",
         "CLIENT_GetBNetClientCallbacks",
         "CONTAINER_InitializeBuffer",
         "GetIgnorelist",
         "StringConvertCharToWchar",
         "strlen",
         "toUnicode",
-        "TEXT_PrintGameString",
-        "CHAT_ExtractWhisperPrefix",
+        "PrintGameString",
+        "sExtractWhisperPrefix",
         "sprintf",
-        "CHAT_ExtractWhisperTarget",
+        "sExtractWhisperTarget",
         "GetLocaleString",
         "sprintf"
       ],
@@ -744,7 +744,7 @@
       "dh": "69cc7cbf"
     },
     {
-      "name": "CHAT_HandleResignCommand",
+      "name": "sHandleResignCommand",
       "address": "0047c100",
       "lines": [
         {
@@ -754,12 +754,12 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_HandleResignCommand",
-        "CHAT_CompareCaseInsensitive",
+        "sHandleResignCommand",
+        "sCompareCaseInsensitive",
         "strtok",
         "CLIENT_GetBNetClientCallbacks",
         "sprintf",
-        "TEXT_ProcessChatMessage"
+        "ProcessChatMessage"
       ],
       "usedTypes": [
         "D2BNetClientCallbacksStrc",
@@ -779,7 +779,7 @@
       ]
     },
     {
-      "name": "CHAT_HandleWhisperCommand",
+      "name": "sHandleWhisperCommand",
       "address": "0047c1f0",
       "lines": [
         {
@@ -789,8 +789,8 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_HandleWhisperCommand",
-        "CHAT_CompareCaseInsensitive",
+        "sHandleWhisperCommand",
+        "sCompareCaseInsensitive",
         "strtok",
         "GetNextRosterPlayer",
         "GetRosterName",
@@ -799,7 +799,7 @@
         "NET_D2GS_CLIENT_Send_Chat",
         "sprintf",
         "CLIENT_GetBNetClientCallbacks",
-        "TEXT_ProcessChatMessage"
+        "ProcessChatMessage"
       ],
       "usedTypes": [
         "D2BNetClientCallbacksStrc",
@@ -825,7 +825,7 @@
       ]
     },
     {
-      "name": "CHAT_ExtractCommandParameter",
+      "name": "sExtractCommandParameter",
       "address": "0047c3f0",
       "lines": [
         {
@@ -835,7 +835,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "CHAT_ExtractCommandParameter",
+        "sExtractCommandParameter",
         "SStrChr",
         "SStrCopy"
       ],
@@ -880,23 +880,23 @@
         "CommandPlayersX",
         "sprintf",
         "SoundChaosDebug",
-        "CHAT_IsWideStringASCII",
-        "CHAT_ParseCommand",
-        "CHAT_CompareCaseInsensitive",
+        "IsWideStringASCII",
+        "ParseCommand",
+        "sCompareCaseInsensitive",
         "GetIgnorelist",
         "CONTAINER_InitializeBuffer",
         "toUnicode",
         "GetLocaleString",
         "toUnicode",
-        "CHAT_ExtractCommandParameter",
+        "sExtractCommandParameter",
         "SStrCmpI",
-        "CHAT_HandleWhisperCommand",
-        "CHAT_HandleResignCommand",
+        "sHandleWhisperCommand",
+        "sHandleResignCommand",
         "CLIENT_GetBNetClientCallbacks",
         "strlen",
         "NET_D2GS_CLIENT_Send_Chat",
         "sprintf",
-        "TEXT_PrintGameString"
+        "PrintGameString"
       ],
       "usedTypes": [
         "ChatCommandProcessor_Slotm",
@@ -926,7 +926,7 @@
       ]
     },
     {
-      "name": "INPUT_HandleChatCharInput",
+      "name": "InputHandleChatCharInput",
       "address": "0047ca70",
       "lines": [
         {
@@ -936,10 +936,10 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "INPUT_HandleChatCharInput",
+        "InputHandleChatCharInput",
         "strlen",
         "isspace",
-        "CHAT_AddToHistory",
+        "AddToHistory",
         "ChatCommandProcessor",
         "IsFontCharacterValid",
         "SetAndReturnLastFont",
@@ -964,7 +964,7 @@
       ]
     },
     {
-      "name": "StaticInit_gwszChatInputText",
+      "name": "StaticInitGwszChatInputText",
       "address": "006caaf0",
       "lines": [
         {
@@ -974,7 +974,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "StaticInit_gwszChatInputText"
+        "StaticInitGwszChatInputText"
       ],
       "usedTypes": [
         "uint16_t"
@@ -982,7 +982,7 @@
       "dh": "e47ea915"
     },
     {
-      "name": "StaticInit_gaChatHistoryBuffer",
+      "name": "StaticInitGaChatHistoryBuffer",
       "address": "006cab10",
       "lines": [
         {
@@ -992,7 +992,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "StaticInit_gaChatHistoryBuffer"
+        "StaticInitGaChatHistoryBuffer"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1000,7 +1000,7 @@
       "dh": "38cc958a"
     },
     {
-      "name": "StaticInit_gwcIMECompositionString",
+      "name": "StaticInitGwcIMECompositionString",
       "address": "006cab30",
       "lines": [
         {
@@ -1010,12 +1010,12 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "StaticInit_gwcIMECompositionString"
+        "StaticInitGwcIMECompositionString"
       ],
       "dh": "758e1d8a"
     },
     {
-      "name": "StaticInit_gwcImeCompositionBuffer",
+      "name": "StaticInitGwcImeCompositionBuffer",
       "address": "006cab90",
       "lines": [
         {
@@ -1025,7 +1025,7 @@
       ],
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
-        "StaticInit_gwcImeCompositionBuffer"
+        "StaticInitGwcImeCompositionBuffer"
       ],
       "dh": "f5122035"
     }

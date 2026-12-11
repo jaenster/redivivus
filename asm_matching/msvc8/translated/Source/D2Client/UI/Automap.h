@@ -55,11 +55,11 @@ struct D2AutomapFileEntryStrc {
     /* 0x00 */ int nLayer;
     /* 0x04 */ int nTileCount;
     /* 0x08 */ int nMapType;
-    /* 0x0C */ uint32_t dwFloorDataSize; // read from the .map file with a 4-byte ReadFile (AUTOMAP_LoadLayerFromFile)
-    /* 0x10 */ uint32_t dwWallDataSize; // read from the .map file with a 4-byte ReadFile (AUTOMAP_LoadLayerFromFile)
-    /* 0x14 */ uint32_t dwObjectDataSize; // read from the .map file with a 4-byte ReadFile (AUTOMAP_LoadLayerFromFile)
-    /* 0x18 */ uint32_t dwExtraDataSize; // read from the .map file with a 4-byte ReadFile (AUTOMAP_LoadLayerFromFile)
-    /* 0x1C */ void * pFloorData; // serialized floor cells (AUTOMAP_SaveCurrentLayer); written after the header by AUTOMAP_SaveLayerToFile, not stored in the file
+    /* 0x0C */ uint32_t dwFloorDataSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
+    /* 0x10 */ uint32_t dwWallDataSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
+    /* 0x14 */ uint32_t dwObjectDataSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
+    /* 0x18 */ uint32_t dwExtraDataSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
+    /* 0x1C */ void * pFloorData; // serialized floor cells (SaveCurrentLayer); written after the header by sSaveLayerToFile, not stored in the file
     /* 0x20 */ void * pWallData; // serialized wall cells; save side only
     /* 0x24 */ void * pObjectData; // serialized object cells; save side only
     /* 0x28 */ void * pExtraData; // serialized extra cells; save side only
@@ -129,115 +129,115 @@ void __stdcall MoveY16Plus(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall MoveY16Minus(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall MoveX16Plus(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall MoveX16Minus(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall AUTOMAP_OnKeyDownEnd_NoOp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall AUTOMAP_SetupPosition();
-void __fastcall AUTOMAP_CenterOnPlayer(int32_t bForceCenter);
-int32_t __stdcall AUTOMAP_GetFade();
-int32_t __fastcall AUTOMAP_SetFade(int32_t nAutomapFade);
-int32_t __stdcall AUTOMAP_GetCenters();
-int32_t __fastcall AUTOMAP_SetCenters(int32_t nAutoMapCenters);
-int32_t __stdcall AUTOMAP_GetLeft();
-int32_t __fastcall AUTOMAP_SetLeft(int32_t nAutoMapLeft);
-BOOL __stdcall AUTOMAP_GetParty();
-int32_t __fastcall AUTOMAP_SetParty(int32_t nAutoMapParty);
-int32_t __stdcall AUTOMAP_GetPartyNames();
-int32_t __fastcall AUTOMAP_SetPartyNames(int32_t nAutoMapPartyNames);
-void __fastcall AUTOMAP_RotateCellRight(uint32_t dwUnused, struct D2AutomapCellStrc * * ppRootNode);
-void __fastcall AUTOMAP_RotateCellLeft(uint32_t dwUnused, struct D2AutomapCellStrc * * ppRootNode);
-void __stdcall AUTOMAP_RebalanceTreeRight(struct D2AutomapCellStrc * * ppRootNode);
+void __stdcall OnKeyDownEndNoOp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InitPosition();
+void __fastcall CenterOnPlayer(int32_t bForceCenter);
+int32_t __stdcall GetFade();
+int32_t __fastcall SetFade(int32_t nAutomapFade);
+int32_t __stdcall GetCenters();
+int32_t __fastcall SetCenters(int32_t nAutoMapCenters);
+int32_t __stdcall GetLeft();
+int32_t __fastcall SetLeft(int32_t nAutoMapLeft);
+BOOL __stdcall GetParty();
+int32_t __fastcall SetParty(int32_t nAutoMapParty);
+int32_t __stdcall GetPartyNames();
+int32_t __fastcall SetPartyNames(int32_t nAutoMapPartyNames);
+void __fastcall RotateCellRight(uint32_t dwUnused, struct D2AutomapCellStrc * * ppRootNode);
+void __fastcall RotateCellLeft(uint32_t dwUnused, struct D2AutomapCellStrc * * ppRootNode);
+void __stdcall RebalanceTreeRight(struct D2AutomapCellStrc * * ppRootNode);
 // AVL tree left rebalance: handles single left rotation (right-right case) and double left-right rotation based on grandchild balance factor. Halts on unexpected balance states.
-void __stdcall AUTOMAP_RebalanceTreeLeft(struct D2AutomapCellStrc * * ppCell);
-int __fastcall Unreferenced_00457ac0(struct D2AutomapCellStrc * pCellA, struct D2AutomapCellStrc * pCellB);
-// AUTOMAP_InsertCellIntoTree - Inserts an automap cell into an AVL tree.
+void __stdcall RebalanceTreeLeft(struct D2AutomapCellStrc * * ppCell);
+int __fastcall CompareCells(struct D2AutomapCellStrc * pCellA, struct D2AutomapCellStrc * pCellB);
+// InsertCellIntoTree - Inserts an automap cell into an AVL tree.
 // Cells are sorted by (yPixel, xPixel, cellNo) with AVL self-balancing
 // using wWeight as the balance factor (-1, 0, +1).
 // Duplicate cells at the same position with equivalent priority are rejected.
 // Source: .\\UI\\automap.cpp
-int32_t __fastcall AUTOMAP_InsertCellIntoTree(struct D2AutomapCellStrc * pAutomapCell1, struct D2AutomapCellStrc * * pAutomapCell2);
+int32_t __fastcall InsertCellIntoTree(struct D2AutomapCellStrc * pAutomapCell1, struct D2AutomapCellStrc * * pAutomapCell2);
 // @sourcefile .\UI\automap.cpp
-struct D2AutomapCellStrc * __stdcall AUTOMAP_AllocCell();
-void __stdcall AUTOMAP_AddCellByCoords(int16_t nCellNo, int16_t nPixelX, int16_t nPixelY, struct D2AutomapCellStrc * * ppTree, BOOL fSaved);
-HANDLE __stdcall AUTOMAP_GetMapFileHandle();
-void __fastcall AUTOMAP_CalcCellTreeSize(struct D2AutomapCellStrc * pAutomapCell, uint32_t * nSize);
-void __fastcall AUTOMAP_SerializeCellTree(struct D2AutomapCellStrc * pAutomapCell);
+struct D2AutomapCellStrc * __stdcall AllocCell();
+void __stdcall AddCellByCoords(int16_t nCellNo, int16_t nPixelX, int16_t nPixelY, struct D2AutomapCellStrc * * ppTree, BOOL fSaved);
+HANDLE __stdcall GetMapFileHandle();
+void __fastcall CalcCellTreeSize(struct D2AutomapCellStrc * pAutomapCell, uint32_t * nSize);
+void __fastcall SerializeCellTree(struct D2AutomapCellStrc * pAutomapCell);
 // @sourcefile .\UI\automap.cpp
-void __stdcall AUTOMAP_SaveCurrentLayer();
+void __stdcall SaveCurrentLayer();
 // @sourcefile .\UI\automap.cpp
-void __stdcall AUTOMAP_FreeCurrentLayerCells();
+void __stdcall FreeCurrentLayerCells();
 // @sourcefile .\UI\automap.cpp
-void __stdcall AUTOMAP_LoadLayerFromFile();
-void __stdcall AUTOMAP_SwitchLayer(struct D2AutomapLayerStrc * pAutomapLayer);
+void __stdcall LoadLayerFromFile();
+void __stdcall SwitchLayer(struct D2AutomapLayerStrc * pAutomapLayer);
 // @sourcefile .\UI\automap.cpp
-void __stdcall AUTOMAP_AllocLayer(int32_t nLayer);
-void __stdcall AUTOMAP_RevealUnitsInRoom(struct D2RoomStrc * pRoom, struct D2AutomapCellStrc * * pAutomapCell);
-// AUTOMAP_RevealRoom - Reveals all tiles and units in a room on the automap.
+void __stdcall AllocLayer(int32_t nLayer);
+void __stdcall RevealUnitsInRoom(struct D2RoomStrc * pRoom, struct D2AutomapCellStrc * * pAutomapCell);
+// RevealRoom - Reveals all tiles and units in a room on the automap.
 // Iterates floor tiles and wall tiles, checking visibility flags (0x20000).
 // Floor tiles go into pFloors tree, wall tiles into pWalls tree.
-// Then calls AUTOMAP_RevealUnitsInRoom to add object/monster markers.
+// Then calls RevealUnitsInRoom to add object/monster markers.
 // Source: .\\UI\\automap.cpp
-void __stdcall AUTOMAP_RevealRoom(struct D2RoomStrc * pRoom, int32_t bForceReveal, struct D2AutomapLayerStrc * pAutomapLayer);
+void __stdcall RevealRoom(struct D2RoomStrc * pRoom, int32_t bForceReveal, struct D2AutomapLayerStrc * pAutomapLayer);
 // AUTOMAP_UpdateCurrentLocation - Periodic automap cell reveal.
 // Called each frame from ClientSideGameLoop.
 // Checks if player has moved >39 world units from last update;
 // if so, gets adjacent rooms and reveals floor/wall tiles for each room
-// in the current automap layer. Uses a countdown delay (set by AUTOMAP_SetRefreshDelay)
+// in the current automap layer. Uses a countdown delay (set by SetRefreshDelay)
 // to avoid updating every single frame.
 // Source: .\\UI\\automap.cpp
 // @blizzard AutoMapUpdate
-void __stdcall AUTOMAP_Update();
-void __stdcall AUTOMAP_SetRefreshDelay();
-void __stdcall AUTOMAP_RevealRoomCallback(struct D2RoomStrc * pRoom);
-void __stdcall AUTOMAP_RevealTownCallback(eD2LevelId eLevel, uint32_t nCellNo, int32_t nX, int32_t nY);
+void __stdcall AutoMapUpdate();
+void __stdcall SetRefreshDelay();
+void __stdcall RevealRoomCallback(struct D2RoomStrc * pRoom);
+void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCellNo, int32_t nX, int32_t nY);
 // Recursively draws automap cell tree using AVL node traversal. Applies fade effects, draws tiles with alpha based on game state. Checks viewport clipping and player proximity for highlight.
-void __fastcall AUTOMAP_DrawCellTree(struct D2AutomapCellStrc * pCell, struct D2AutomapDrawCtxStrc * apDC6Layers);
-// AUTOMAP_DrawMap - Renders all automap cell sprites.
+void __fastcall DrawCellTree(struct D2AutomapCellStrc * pCell, struct D2AutomapDrawCtxStrc * apDC6Layers);
+// DrawMap - Renders all automap cell sprites.
 // Handles both minimap (1/3 screen) and fullscreen (MiniMapType 0 vs 1).
 // Manages the AutoMapLeft side-switching for inventory/hireling panels.
 // Transforms player position to screen coords as the automap center.
 // Draws floors, walls, objects with the base DC6, then draws extras
 // with the act-specific DC6 tileset (Act2=Lut Gholein, Act4=Pandemonium, Exp=Harrogath).
 // Source: .\\UI\\automap.cpp
-void __stdcall AUTOMAP_DrawMap();
-void __stdcall AUTOMAP_DrawGamePassword();
-void __stdcall AUTOMAP_DrawExpansionTag();
-void __stdcall AUTOMAP_DrawLevelName();
-void __stdcall AUTOMAP_DrawVersion();
-void __stdcall AUTOMAP_DrawServerIP();
-void __stdcall AUTOMAP_DrawDifficulty();
-void Unreferenced_0045a280();
-void __stdcall AUTOMAP_LoadDC6Sprites();
-// AUTOMAP_Init - Initializes the automap subsystem.
+void __stdcall DrawMap();
+void __stdcall DrawGamePassword();
+void __stdcall DrawExpansionTag();
+void __stdcall DrawLevelName();
+void __stdcall DrawVersion();
+void __stdcall DrawServerIP();
+void __stdcall DrawDifficulty();
+void FreeDC6Sprites();
+void __stdcall LoadDC6Sprites();
+// Init - Initializes the automap subsystem.
 // Loads DC6 sprite assets for all 4 act map tilesets
 // (MaxiMap, Act2Map, Act4Map, ExTnMap in normal/small variants).
 // Builds the cell-to-frame mapping table from automap.txt data.
 // Reads registry settings: AutoMapFade, Centers, Party, PartyNames, Left.
 // Called once from InitializeUI.
 // Source: .\\UI\\automap.cpp
-void __stdcall AUTOMAP_Init();
-// AUTOMAP_Free - Frees all automap resources.
+void __stdcall Init();
+// Free - Frees all automap resources.
 // Saves current layer to disk, frees all cell allocations,
 // frees DC6 sprite assets, frees all automap layers.
 // Called from FreeDraw during game cleanup.
 // Source: .\\UI\\automap.cpp
 // @sourcefile .\UI\automap.cpp
-void __stdcall AUTOMAP_Free();
-// AUTOMAP_InitPaletteColors - Sets up palette color indices for automap markers.
+void __stdcall Free();
+// InitPaletteColors - Sets up palette color indices for automap markers.
 // Colors: Blue=player, Red=hostile, Magenta=corpse, Green=party,
 // Teal=pet, DarkGreen=ally pet, White=NPC, Gray=unknown, Yellow=waypoint/portal.
 // Called when loading an act (palette changes per act).
 // Source: .\\UI\\automap.cpp
-void __stdcall AUTOMAP_InitPaletteColors();
-int __stdcall AUTOMAP_GetMiniMapType();
-void __fastcall AUTOMAP_SetMiniMapType(int32_t nMiniMapType);
-void __stdcall AUTOMAP_DrawPlayersAndParty();
-// AUTOMAP_Draw - Main automap rendering entry point.
-// Called by DRAW_UI every frame when automap is visible.
+void __stdcall InitPaletteColors();
+int __stdcall GetMiniMapType();
+void __fastcall SetMiniMapType(int32_t nMiniMapType);
+void __stdcall DrawPlayersAndParty();
+// Draw - Main automap rendering entry point.
+// Called by UI every frame when automap is visible.
 // Sets up position, draws the map cells (floors/walls/objects/extras),
 // draws player/party markers, then draws text overlays
 // (game password, level name, version, difficulty, server IP, expansion tag).
 // Source: .\\UI\\automap.cpp
-void __stdcall AUTOMAP_Draw();
-BOOL __stdcall AUTOMAP_GetParty_ForEscMenuItem();
+void __stdcall Draw();
+BOOL __stdcall GetPartyForEscMenuItem();
 #endif // D2_MODULE_D2Client
 // 10 internal functions (defined in .cpp)
 

@@ -245,12 +245,12 @@ void __fastcall WALL2_DrawDebugUnitDiamond(D2UnitStrc * pUnit) {
     int nScreenX = pUnit->uSideData.pClientSide.nLastClickX;
     int nScreenY = pUnit->uSideData.pClientSide.nLastClickY;
     D2Common::Drlg::Transform::CoordsMapToScreen(&nScreenX, &nScreenY);
-    D2gfx::D2GFX::DrawLine(nScreenX - UI::Path::DRAW_GetWorldOffsetX(), nScreenY - UI::Path::DRAW_GetWorldOffsetY(), nScreenX - UI::Path::DRAW_GetWorldOffsetX() + 0x10, nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 8, 0xff, 0xff);
-    D2gfx::D2GFX::DrawLine(nScreenX - UI::Path::DRAW_GetWorldOffsetX(), nScreenY - UI::Path::DRAW_GetWorldOffsetY(), nScreenX - UI::Path::DRAW_GetWorldOffsetX() - 0x10, nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 8, 0xff, 0xff);
-    D2gfx::D2GFX::DrawLine(nScreenX - UI::Path::DRAW_GetWorldOffsetX() - 0x10, nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 8, nScreenX - UI::Path::DRAW_GetWorldOffsetX(), nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 0x10, 0xff, 0xff);
-    D2gfx::D2GFX::DrawLine(nScreenX - UI::Path::DRAW_GetWorldOffsetX() + 0x10, nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 8, nScreenX - UI::Path::DRAW_GetWorldOffsetX(), nScreenY - UI::Path::DRAW_GetWorldOffsetY() + 0x10, 0xff, 0xff);
-    int nBoxX = D2Common::Units::GetScreenX(pUnit) - UI::Path::DRAW_GetWorldOffsetX();
-    int nBoxY = D2Common::Units::GetScreenY(pUnit) - UI::Path::DRAW_GetWorldOffsetY();
+    D2gfx::D2GFX::DrawLine(nScreenX - UI::Path::DrawGetWorldOffsetX(), nScreenY - UI::Path::DrawGetWorldOffsetY(), nScreenX - UI::Path::DrawGetWorldOffsetX() + 0x10, nScreenY - UI::Path::DrawGetWorldOffsetY() + 8, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(nScreenX - UI::Path::DrawGetWorldOffsetX(), nScreenY - UI::Path::DrawGetWorldOffsetY(), nScreenX - UI::Path::DrawGetWorldOffsetX() - 0x10, nScreenY - UI::Path::DrawGetWorldOffsetY() + 8, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(nScreenX - UI::Path::DrawGetWorldOffsetX() - 0x10, nScreenY - UI::Path::DrawGetWorldOffsetY() + 8, nScreenX - UI::Path::DrawGetWorldOffsetX(), nScreenY - UI::Path::DrawGetWorldOffsetY() + 0x10, 0xff, 0xff);
+    D2gfx::D2GFX::DrawLine(nScreenX - UI::Path::DrawGetWorldOffsetX() + 0x10, nScreenY - UI::Path::DrawGetWorldOffsetY() + 8, nScreenX - UI::Path::DrawGetWorldOffsetX(), nScreenY - UI::Path::DrawGetWorldOffsetY() + 0x10, 0xff, 0xff);
+    int nBoxX = D2Common::Units::GetScreenX(pUnit) - UI::Path::DrawGetWorldOffsetX();
+    int nBoxY = D2Common::Units::GetScreenY(pUnit) - UI::Path::DrawGetWorldOffsetY();
     D2gfx::D2GFX::DrawSolidRectEx(nBoxX, nBoxY, nBoxX + 4, nBoxY + 4, 0xff, DRAW_SOLID);
 }
 
@@ -365,8 +365,8 @@ void __fastcall DRAW_WORLD_Unit(D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bF
         }
       }
       D2gfx::D2GFX::PerspecitveScalePosition(nPrecisionX, nPrecisionY, 0x60, &nX, &nScaledY, bOrder);
-      nX += UI::Path::DRAW_GetWorldOffsetX();
-      nScaledY += UI::Path::DRAW_GetWorldOffsetY();
+      nX += UI::Path::DrawGetWorldOffsetX();
+      nScaledY += UI::Path::DrawGetWorldOffsetY();
       nY = nScaledY;
     } else {
       nX = D2Common::Units::GetScreenX(pUnit);

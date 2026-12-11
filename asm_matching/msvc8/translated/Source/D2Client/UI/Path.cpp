@@ -26,16 +26,16 @@ static uint32_t MouseYRelatedB = 0; D2_STATIC_GUARD(MouseYRelatedB, "MouseYRelat
 
 namespace D2Client { namespace UI { namespace Path {
 
-uint32_t __stdcall LOADER_GetScreenResolutionTableIndex() {
+uint32_t __stdcall LoaderGetScreenResolutionTableIndex() {
     return Engine::gaScreenResolutionTableIndexArray;
 }
 
-uint32_t __stdcall LOADER_GetScreenResolutionMode() {
+uint32_t __stdcall LoaderGetScreenResolutionMode() {
     return Engine::gaScreenResolutionModeArray;
 }
 
 // 1.14d mac: 0007abae
-uint32_t __stdcall DRAW_GetTypeOfBorder() {
+uint32_t __stdcall DrawGetTypeOfBorder() {
     return gnBorderType;
 }
 
@@ -84,12 +84,12 @@ int __stdcall GetMouseYOffset() {
 }
 
 // 1.14d mac: 0007adc6
-int32_t __stdcall DRAW_GetWorldOffsetX() {
+int32_t __stdcall DrawGetWorldOffsetX() {
     return MouseXOffset - MouseYRelatedB;
 }
 
 // 1.14d mac: 0007addd
-int32_t __stdcall DRAW_GetWorldOffsetY() {
+int32_t __stdcall DrawGetWorldOffsetY() {
     return MouseYOffset - 8;
 }
 
@@ -111,7 +111,7 @@ void __fastcall ConvertCoordToPerspectiveView(int * pX, int * pY) {
     *pY = nY;
 }
 
-void __fastcall DRAW_DrawRoomUnits(D2RoomStrc * pRoom) {
+void __fastcall DrawDrawRoomUnits(D2RoomStrc * pRoom) {
     D2RoomStrc** ppAdjacentRooms;
     uint32_t nRoomCount;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
@@ -134,7 +134,7 @@ void __fastcall DRAW_DrawRoomUnits(D2RoomStrc * pRoom) {
     }
 }
 
-void __fastcall DEBUG_DrawRoomBoundsRect(int32_t nX, int32_t nY, BYTE bColor) {
+void __fastcall DebugDrawRoomBoundsRect(int32_t nX, int32_t nY, BYTE bColor) {
     RECT rect;
     rect.left = nX - MouseXOffset - 0x10;
     rect.top = nY - MouseYOffset;
@@ -143,7 +143,7 @@ void __fastcall DEBUG_DrawRoomBoundsRect(int32_t nX, int32_t nY, BYTE bColor) {
     D2gfx::D2GFX::DrawRect(&rect, bColor);
 }
 
-void __stdcall DEBUG_DrawUnitShadowBounds(D2UnitStrc * pUnit) {
+void __stdcall DebugDrawUnitShadowBounds(D2UnitStrc * pUnit) {
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2LvlWarpTxt* pLvlWarpTxt = D2Common::DUNGEON::Dungeon::GetLvlWarpTxtForWarpUnit(pRoom, pUnit);
     if (!pLvlWarpTxt) {
@@ -181,7 +181,7 @@ void __stdcall DEBUG_DrawUnitShadowBounds(D2UnitStrc * pUnit) {
     D2gfx::D2GFX::DrawRect(&rect, 0x2d);
 }
 
-void __stdcall DEBUG_DrawWarpUnitBounds() {
+void __stdcall DebugDrawWarpUnitBounds() {
     uint32_t i;
     D2RoomStrc** ppAdjacentRooms;
     uint32_t nRoomCount;
@@ -195,16 +195,16 @@ void __stdcall DEBUG_DrawWarpUnitBounds() {
     for (i = 0; i < nRoomCount; i++) {
       for (pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
         if (UnitGetType(pUnit) == UNIT_WARP) {
-          DEBUG_DrawUnitShadowBounds(pUnit);
+          DebugDrawUnitShadowBounds(pUnit);
         }
       }
     }
 }
 
 // 1.14d mac: 0007aeb1
-void __stdcall DRAW_UpdateMouseWorldOffsets() {
+void __stdcall DrawUpdateMouseWorldOffsets() {
     // Static local variables (originally global data)
-    static int gnMouseWorldXBorder; D2_STATIC_GUARD_BSS(gnMouseWorldXBorder, "D2Client::UI::Path::DRAW_UpdateMouseWorldOffsets::gnMouseWorldXBorder");
+    static int gnMouseWorldXBorder; D2_STATIC_GUARD_BSS(gnMouseWorldXBorder, "D2Client::UI::Path::DrawUpdateMouseWorldOffsets::gnMouseWorldXBorder");
 
     int nShakeY;
     int nShakeX;
@@ -229,7 +229,7 @@ void __stdcall DRAW_UpdateMouseWorldOffsets() {
     MouseYOffset += nShakeY;
 }
 
-void __stdcall DRAW_DrawRoomCollisionGrid(D2RoomStrc * pRoom) {
+void __stdcall DrawDrawRoomCollisionGrid(D2RoomStrc * pRoom) {
     int32_t nGridIndex;
     D2DrlgRoomCoordsStrc roomCoords;
     RECT rect;
@@ -270,7 +270,7 @@ void __stdcall DRAW_DrawRoomCollisionGrid(D2RoomStrc * pRoom) {
     } while (nY < roomCoords.dwYSize + 5 + nYStart);
 }
 
-void __stdcall DRAW_DrawRoomWallTiles(D2RoomStrc * pRoom) {
+void __stdcall DrawDrawRoomWallTiles(D2RoomStrc * pRoom) {
     int nTileCount;
     D2DrlgTileDataStrc* pWallTiles = D2Common::DUNGEON::Dungeon::DrlgRoomGetWallTilesFromRoom(pRoom, &nTileCount);
     if (!pWallTiles && nTileCount) {
@@ -302,9 +302,9 @@ void __stdcall DRAW_DrawRoomWallTiles(D2RoomStrc * pRoom) {
         rect.bottom = nScreenY - MouseYOffset + 0x10;
         D2gfx::D2GFX::DrawRect(&rect, 0x78);
       } else if (pTile->nFlags & 0x800) {
-        DEBUG_DrawRoomBoundsRect(nScreenX + 0x10, nScreenY + 8, 0x78);
+        DebugDrawRoomBoundsRect(nScreenX + 0x10, nScreenY + 8, 0x78);
       } else {
-        DEBUG_DrawRoomBoundsRect(nScreenX, nScreenY, 0xff);
+        DebugDrawRoomBoundsRect(nScreenX, nScreenY, 0xff);
       }
 
       nScreenX -= MouseXOffset + 7;
@@ -342,7 +342,7 @@ void __stdcall DRAW_DrawRoomWallTiles(D2RoomStrc * pRoom) {
 }
 
 // Debug overlay (non-DirectDraw renderers only): draws the player's logical room index as on-screen text ("Logical Room->%d") plus the current room's collision grid and wall-tile overlays. Dev visualization left in the retail binary.
-void __stdcall DEBUG_DrawLogicalRoomOverlay() {
+void __stdcall DebugDrawLogicalRoomOverlay() {
     int nX;
     int nY;
     eD2RendererMode eRendererMode_lcl = D2gfx::D2GFX::GetRendererMode();
@@ -372,8 +372,8 @@ void __stdcall DEBUG_DrawLogicalRoomOverlay() {
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     int32_t nGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(pRoom, nX, nY);
     D2gfx::D2GFX::DrawString(10, 0x37, "Logical Room->%d", nGridIndex);
-    DRAW_DrawRoomCollisionGrid(pRoom);
-    DRAW_DrawRoomWallTiles(pRoom);
+    DrawDrawRoomCollisionGrid(pRoom);
+    DrawDrawRoomWallTiles(pRoom);
 }
 
 }}} // namespace D2Client::UI::Path

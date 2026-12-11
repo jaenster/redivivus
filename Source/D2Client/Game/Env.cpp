@@ -775,7 +775,7 @@ void __stdcall WEATHER_DrawParticles() {
     int nClipLeft = 0;
     int nClipRight = UI::ui::ScreenSizeX;
     int nMaxY = UI::Inv::ScreenSizeY - 0x2f;
-    switch (UI::Path::DRAW_GetTypeOfBorder()) {
+    switch (UI::Path::DrawGetTypeOfBorder()) {
       case 1:
         nClipRight -= UI::ui::ScreenSizeX / 4 * 2;
         break;
@@ -826,7 +826,7 @@ static void WEATHER_DrawBlizzardWhiteout() {
     int nRight = UI::ui::ScreenSizeX;
     int nLeft = 0;
     int nBottom = UI::Inv::ScreenSizeY - 0x2f;
-    switch (UI::Path::DRAW_GetTypeOfBorder()) {
+    switch (UI::Path::DrawGetTypeOfBorder()) {
       case 1:
         nRight += UI::ui::ScreenSizeX / 4 * -2;
         break;
@@ -966,7 +966,7 @@ void __fastcall WEATHER_DrawBubbles(D2DataArrayStrc * pBubbleArray, DC6 * * pDC6
     int nMinX = 0;
     int nMaxX = UI::ui::ScreenSizeX;
     int nMaxY = UI::Inv::ScreenSizeY - 0x2f;
-    switch (UI::Path::DRAW_GetTypeOfBorder()) {
+    switch (UI::Path::DrawGetTypeOfBorder()) {
       case 1: {
         int nQuarterWidth = UI::ui::ScreenSizeX / 4;
         nXOffset = -nQuarterWidth;

@@ -123,13 +123,13 @@ bool __fastcall OBJECT_ClientFn_Nop_01(struct D2UnitStrc * pUnit);
 // ClientFn 0x9 handler, slot 9 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Once a second, removes the object from the client hash table when the player is more than 25 (GetCollisionDistance) away; returns FALSE when removed.
 // Provenance: 1.14d asm 004bdba0.
 bool __fastcall OBJECT_ClientFn_RemoveWhenPlayerFar(struct D2UnitStrc * pUnit);
-// ClientFn 0xc handler, slot 12 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). If the unit is not in mode NU, calls QUESTLOG_PlayActBossCinematic.
+// ClientFn 0xc handler, slot 12 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). If the unit is not in mode NU, calls PlayActBossCinematic.
 // Provenance: 1.14d asm 004bdbf0.
 bool __fastcall OBJECT_ClientFn_PlayActBossCinematic(struct D2UnitStrc * pUnit);
 // ClientFn 0xd handler, slot 13 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Rite of Passage (quest record 0x27): once the quest is started and flag 4 is clear, with the player within 25, stops the player's path and sends UNITMODE_ExecuteSkillAction(0x13, player, 2, guid), then sets mode ON.
 // Provenance: 1.14d asm 004bdc10.
 bool __fastcall OBJECT_ClientFn_RiteOfPassageAncients(struct D2UnitStrc * pUnit);
-// ClientFn 0x8 handler, slot 8 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). If the unit is not in mode NU, calls QUESTLOG_PlayLevelUpCinematic.
+// ClientFn 0x8 handler, slot 8 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). If the unit is not in mode NU, calls PlayLevelUpCinematic.
 // Provenance: 1.14d asm 004bdca0.
 bool __fastcall OBJECT_ClientFn_PlayLevelUpCinematic(struct D2UnitStrc * pUnit);
 // ClientFn 0xe handler, slot 14 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). Every 500 ms calls OBJECT_CheckAutoLight.

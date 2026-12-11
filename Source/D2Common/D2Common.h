@@ -1594,7 +1594,7 @@ struct D2HoverTextStrc {
     /* 0x09 */ uint8_t field_0x9;
     /* 0x0A */ uint8_t field_0xa;
     /* 0x0B */ uint8_t field_0xb;
-    /* 0x0C */ void * pTextLineList; // Pointer to word-wrapped text line list (44 bytes), freed in TEXT_FreeHoverText via TEXT_FreeTextLineList
+    /* 0x0C */ void * pTextLineList; // Pointer to word-wrapped text line list (44 bytes), freed in FreeHoverText via sFreeTextLineList
     /* 0x10 */ char szMessage[256];
 };
 #endif // D2_DEFINED_D2HoverTextStrc
@@ -1806,7 +1806,7 @@ struct D2ItemsTxt {
     /* 0x09E */ short wStat[3];
     /* 0x0A4 */ int dwCalc[3];
     /* 0x0B0 */ int dwLen;
-    /* 0x0B4 */ uint8_t nSpellDesc; // spelldesc column, TXT field type 4 (byte) at +0xb4 in AllocTxtItems; INV_FormatItemSpellDescText switches on it
+    /* 0x0B4 */ uint8_t nSpellDesc; // spelldesc column, TXT field type 4 (byte) at +0xb4 in AllocTxtItems; sFormatItemSpellDescText switches on it
     /* 0x0B5 */ uint8_t pad_0xB5; // not written by the items.txt parser
     /* 0x0B6 */ short wSpellDescStr;
     /* 0x0B8 */ int dwSpellDescCalc;
@@ -8011,7 +8011,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataMissileStrc {
 #define D2_DEFINED_D2UnitDataObjectStrc
 struct D2UnitDataObjectStrc {
     /* 0x00 */ struct D2ObjectsTxt * pTxtObjectsLine; // Pointer to Objects.txt record
-    /* 0x04 */ uint8_t nShrineId; // Shrine ID / interaction type; on a portal object it is the destination level id (DRAW_UnitUnderMouse passes it to CLIENT_GetLevelNameByLevelId)
+    /* 0x04 */ uint8_t nShrineId; // Shrine ID / interaction type; on a portal object it is the destination level id (DrawUnitUnderMouse passes it to GetLevelNameByLevelId)
     /* 0x05 */ uint8_t nPortalFlags; // Portal flags, get/set in GetObjectPortalFlags/SetObjectPortalFlags
     /* 0x06 */ uint8_t pad0x06; // Alignment padding before pTxtShrinesLine pointer
     /* 0x07 */ uint8_t pad0x07; // Alignment padding before pTxtShrinesLine pointer

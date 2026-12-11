@@ -139,7 +139,7 @@ the original's twelve dword stores and a word store. Ghidra gives these back
 as `memset(a, 0, 25 * sizeof(a[0]))`, or, for `rep stosd`, as a pointer loop
 `for (n = K; n; n--) { p[0] = 0; p[1] = 0; p += 2; }`; compiled again, the
 first is a call and the second a loop of word stores
-(SKILLDESC_FormatSignedValue, 004e79e0; AUTOMAP_DrawGamePassword, 00459e90).
+(sFormatSignedValue, 004e79e0; DrawGamePassword, 00459e90).
 `rep movsd` comes back as `for (n = K; n; n--) { *d = *s; s++; d++; }`, where
 memcpy of a constant size or a struct assignment is what VC8 compiles to it.
 The generator can recognise both string instructions and emit the loop and
@@ -178,17 +178,17 @@ database types `void` whose original loads EAX with a constant before it
 returns (`mov eax, 1` ahead of the epilogue:
 SendCreateAccount2, 0051a740) returned that value; where
 it is one constant on every path the fixer restores it. A setter whose EAX holds the
-same argument at every return (AUTOMAP_SetFade) returns that parameter. Functions that return
+same argument at every return (SetFade) returns that parameter. Functions that return
 different values on different paths are left for the database: which `return`
 gets which value is the signature's and the body's to say. The ones an earlier
 version of the fixer retyped with one value were set by hand from EAX at each
 of the original's returns - early exits returning 0 where the end returns 1
 (the SKILLDESC_Format* family, 004e79e0 and on), a callee's result (`return
-SKILLDESC_FormatSignedRangeOrValue(...)`, 004e7f40; InternalRegister,
+sFormatSignedRangeOrValue(...)`, 004e7f40; InternalRegister,
 00420a70), a flag (`return bRechargedAny;`, ITEMMODE_HandleCursorItem,
 0055fe80) or a truth value (`return D2CheckCorpseConsumed(pUnit, 7) != 0;`,
 CorpseConsumedCheck, 005c3300). Two stay `void` for now:
-INV_UpdateItemUnderCursor (00487000), whose EAX at its returns is no value,
+sUpdateItemUnderCursor (00487000), whose EAX at its returns is no value,
 and SKILL_ExecuteItemCastAtCoords (004ca230), which returns what
 SKILL_ExecuteItemCast (004ca060) returns - a value that function computes
 (`mov eax, edi`) and the database types `void`.
@@ -212,7 +212,7 @@ lack theirs.
 compiled in one object with every caller; where the tree files a caller in
 another TU, the two belong in one file - the generator files by Ghidra
 namespace (`fix_refile.py` refiles them, see "Files by object" above).
-UI_ShowMonsterNameBar (00452be0) takes its argument in ESI and is called
+sShowMonsterNameBar (00452be0) takes its argument in ESI and is called
 from Source/D2Client/UI/Draw, whose functions lie inside the range of the
 original's `ui.cpp` object (`oracle tulayout`). What objects.tsv still
 lists are groups no object can hold, or whose functions' names other files
@@ -229,7 +229,7 @@ registers: CheckItemFlag (006280a0), GetSkillId (0064a280),
 GetItemDataD2ItemFlagIsEthereal (0062a8d0), GetMagicSuffix and
 GetItemDataItemLevel end in `ret N` (`__stdcall`); SHA1_Init
 (00529f50), CheckMonsterType, MONSTERTBLS_GetMonSeqFrameCount,
-IsInInventoryScreenRange and INV_IsMouseOverCloseButton take their first
+IsInInventoryScreenRange and IsMouseOverCloseButton take their first
 arguments in ECX and EDX (`__fastcall`). The branch restores them, and
 `fix_fastcall.py` declares `__fastcall` wherever the original takes the
 first arguments in ECX and EDX and pops what `__fastcall` leaves on the

@@ -15,7 +15,7 @@
       "namespace": "TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>",
       "calledFunctions": [
         "Destructor_UnwindThunk_Unref_004545a0",
-        "UI_CloseCurrentDialog"
+        "CloseCurrentDialog"
       ],
       "usedTypes": [
         "TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>"

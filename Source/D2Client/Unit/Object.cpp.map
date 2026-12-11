@@ -1056,7 +1056,7 @@
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
         "OBJECT_ClientFn_PlayActBossCinematic",
-        "QUESTLOG_PlayActBossCinematic"
+        "PlayActBossCinematic"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1117,7 +1117,7 @@
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
         "OBJECT_ClientFn_PlayLevelUpCinematic",
-        "QUESTLOG_PlayLevelUpCinematic"
+        "PlayLevelUpCinematic"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -1247,11 +1247,11 @@
       "namespace": "D2Client::UNIT::Object",
       "calledFunctions": [
         "OBJECT_ClientFn_Zoo",
-        "QUESTLOG_GetZooSpawnFlag",
-        "QUESTLOG_FindZooDummyMonster",
+        "GetZooSpawnFlag",
+        "FindZooDummyMonster",
         "GetYPos",
         "GetXPos",
-        "QUESTLOG_SpawnZooDummyMonsters"
+        "SpawnZooDummyMonsters"
       ],
       "usedTypes": [
         "D2UnitStrc",

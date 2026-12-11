@@ -109,7 +109,7 @@ total                         10177     2414     2430       0      16
 Sixteen functions match only with `/Ob1`, none only without it, and mean
 similarity rises in 17 of 19 modules. The mechanism is visible in each gained
 function: under `/Ob2` VC8 expands a small callee inline where the original
-calls it (e.g. `UI_LoadAllPanelAssets` at 00453d90: two global stores
+calls it (e.g. `LoadAllPanelAssets` at 00453d90: two global stores
 instead of `call 004b8720`).
 
 ## /GS- (no stack cookies) - DONE, adopted for the client-side modules

@@ -58,23 +58,23 @@ namespace D2Client::UI::Hireables {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-uint32_t __stdcall HIREABLE_IsNotInMercPurchaseMode();
+uint32_t __stdcall IsNotInMercPurchaseMode();
 void __stdcall LoadClassIcons();
 void __stdcall FreeHireablesList();
-void __fastcall InitializeHealthBarColors(int32_t nForce);
-void __stdcall UnsetHealthBarInitialize();
-void __stdcall UI_DrawSummonCount(int32_t nSummonCount, int32_t nDrawPositionX);
+void __fastcall InitHealthBarColors(int32_t nForce);
+void __stdcall UnsetHealthBarInit();
+void __stdcall DrawSummonCount(int32_t nSummonCount, int32_t nDrawPositionX);
 struct DC6 * __fastcall GetRosterIcon(struct D2UnitStrc * pUnit, int32_t nSkillId, int32_t * pRosterGUID, uint32_t * pFlagOut);
-void __stdcall DRAW_Overlay_PetsAndPartyMembers();
-void __stdcall INPUT_HireableInteract(struct D2UIMouseMsgStrc * pMsg);
-struct D2UnitStrc * Unreferenced_004934b0();
-int32_t __stdcall UI_CheckItemCanEquipToHireling(int32_t bPlaySound);
-void __stdcall INPUT_HireableHireClick(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall UI_HandleHirelingTooltipHoverTimer(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall UI_ToggleHirelingIconsVisibility();
-void __stdcall INPUT_HireableLongPress(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall UI_InitializeHirelingIconsUI();
-void __stdcall UI_DrawHireableIcons();
+void __stdcall DrawOverlayPetsAndPartyMembers();
+void __stdcall InputHireableInteract(struct D2UIMouseMsgStrc * pMsg);
+struct D2UnitStrc * GetPlayerCursorItem();
+int32_t __stdcall CheckItemCanEquipToHireling(int32_t bPlaySound);
+void __stdcall InputHireableHireClick(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall HandleHirelingTooltipHoverTimer(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall ToggleHirelingIconsVisibility();
+void __stdcall InputHireableLongPress(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InitHirelingIconsUI();
+void __stdcall DrawHireableIcons();
 #endif // D2_MODULE_D2Client
 // 10 internal functions (defined in .cpp)
 

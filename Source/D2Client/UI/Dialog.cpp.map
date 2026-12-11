@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/Dialog.cpp",
   "functions": [
     {
-      "name": "DIALOG_GetActualDialog",
+      "name": "GetActualDialog",
       "address": "004b70f0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "DIALOG_GetActualDialog"
+        "GetActualDialog"
       ],
       "usedTypes": [
         "D2DialogStrc"
@@ -22,7 +22,7 @@
       "dh": "82a856c1"
     },
     {
-      "name": "UI_ScrollNpcMenuList",
+      "name": "sScrollNpcMenuList",
       "address": "004b7100",
       "lines": [
         {
@@ -32,7 +32,7 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "UI_ScrollNpcMenuList",
+        "sScrollNpcMenuList",
         "SOUND_PlaySound"
       ],
       "usedTypes": [
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "name": "DIALOG_HandleMouseUpEvent",
+      "name": "sHandleMouseUpEvent",
       "address": "004b7180",
       "lines": [
         {
@@ -76,7 +76,7 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "DIALOG_HandleMouseUpEvent"
+        "sHandleMouseUpEvent"
       ],
       "usedTypes": [
         "D2DialogStrc",
@@ -97,7 +97,7 @@
       ]
     },
     {
-      "name": "DIALOG_HandleMouseDownEvent",
+      "name": "sHandleMouseDownEvent",
       "address": "004b7200",
       "lines": [
         {
@@ -107,11 +107,11 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "DIALOG_HandleMouseDownEvent",
+        "sHandleMouseDownEvent",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DIALOG_HandleMouseUpEvent",
+        "sHandleMouseUpEvent",
         "SOUND_PlaySound"
       ],
       "usedTypes": [
@@ -132,7 +132,7 @@
       ]
     },
     {
-      "name": "INPUT_DialogClickHandler",
+      "name": "InputDialogClickHandler",
       "address": "004b7270",
       "lines": [
         {
@@ -142,10 +142,10 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "INPUT_DialogClickHandler",
+        "InputDialogClickHandler",
         "GetTickCount",
         "SMsgBreakHandlerChain",
-        "DIALOG_HandleMouseDownEvent"
+        "sHandleMouseDownEvent"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -159,7 +159,7 @@
       ]
     },
     {
-      "name": "INPUT_DialogMouseUp",
+      "name": "InputDialogMouseUp",
       "address": "004b72e0",
       "lines": [
         {
@@ -169,15 +169,15 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "INPUT_DialogMouseUp",
+        "InputDialogMouseUp",
         "GetUIFlag",
-        "MINIPANEL_IsMouseInArea",
+        "IsMouseInArea",
         "SMsgBreakHandlerChain",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTickCount",
-        "DIALOG_HandleMouseUpEvent"
+        "sHandleMouseUpEvent"
       ],
       "usedTypes": [
         "D2DialogStrc",
@@ -196,7 +196,7 @@
       ]
     },
     {
-      "name": "INPUT_DialogMouseDown",
+      "name": "InputDialogMouseDown",
       "address": "004b73e0",
       "lines": [
         {
@@ -206,18 +206,18 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "INPUT_DialogMouseDown",
+        "InputDialogMouseDown",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTickCount",
         "SMsgBreakHandlerChain",
-        "DIALOG_HandleMouseDownEvent",
+        "sHandleMouseDownEvent",
         "GetUIFlag",
-        "MINIPANEL_IsMouseInArea",
-        "DRAW_GetTypeOfBorder",
-        "UI_IsMouseOnStatButton",
-        "UI_IsMouseOnSkillButton"
+        "IsMouseInArea",
+        "DrawGetTypeOfBorder",
+        "IsMouseOnStatButton",
+        "IsMouseOnSkillButton"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -233,7 +233,7 @@
       ]
     },
     {
-      "name": "DIALOG_HandleEscapeKeyEvent",
+      "name": "sHandleEscapeKeyEvent",
       "address": "004b7570",
       "lines": [
         {
@@ -243,12 +243,12 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "DIALOG_HandleEscapeKeyEvent",
+        "sHandleEscapeKeyEvent",
         "SMsgBreakHandlerChain",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UI_UpdateCursorAnimationTimer"
+        "UpdateCursorAnimationTimer"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "name": "INPUT_DialogEscapeKey",
+      "name": "InputDialogEscapeKey",
       "address": "004b75d0",
       "lines": [
         {
@@ -277,9 +277,9 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "INPUT_DialogEscapeKey",
+        "InputDialogEscapeKey",
         "GetUIFlag",
-        "DIALOG_HandleEscapeKeyEvent"
+        "sHandleEscapeKeyEvent"
       ],
       "usedTypes": [
         "D2DialogStrc",
@@ -294,7 +294,7 @@
       ]
     },
     {
-      "name": "INPUT_DialogMouseWheel",
+      "name": "InputDialogMouseWheel",
       "address": "004b7610",
       "lines": [
         {
@@ -304,11 +304,11 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "INPUT_DialogMouseWheel",
+        "InputDialogMouseWheel",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UI_ScrollNpcMenuList",
+        "sScrollNpcMenuList",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -326,7 +326,7 @@
       ]
     },
     {
-      "name": "INPUT_DialogConfirm",
+      "name": "InputDialogConfirm",
       "address": "004b76d0",
       "lines": [
         {
@@ -336,13 +336,13 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "INPUT_DialogConfirm",
+        "InputDialogConfirm",
         "GetTickCount",
         "SMsgBreakHandlerChain",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UI_UpdateCursorAnimationTimer"
+        "UpdateCursorAnimationTimer"
       ],
       "usedTypes": [
         "D2DialogStrc",
@@ -358,7 +358,7 @@
       ]
     },
     {
-      "name": "INPUT_DialogNavigateUp",
+      "name": "InputDialogNavigateUp",
       "address": "004b7770",
       "lines": [
         {
@@ -368,12 +368,12 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "INPUT_DialogNavigateUp",
+        "InputDialogNavigateUp",
         "SMsgBreakHandlerChain",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UI_ScrollNpcMenuList"
+        "sScrollNpcMenuList"
       ],
       "usedTypes": [
         "D2DialogStrc",
@@ -390,7 +390,7 @@
       ]
     },
     {
-      "name": "INPUT_DialogNavigateDown",
+      "name": "InputDialogNavigateDown",
       "address": "004b77f0",
       "lines": [
         {
@@ -400,12 +400,12 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "INPUT_DialogNavigateDown",
+        "InputDialogNavigateDown",
         "SMsgBreakHandlerChain",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UI_ScrollNpcMenuList"
+        "sScrollNpcMenuList"
       ],
       "usedTypes": [
         "D2DialogStrc",
@@ -422,7 +422,7 @@
       ]
     },
     {
-      "name": "INPUT_DialogPageUp",
+      "name": "InputDialogPageUp",
       "address": "004b7870",
       "lines": [
         {
@@ -432,12 +432,12 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "INPUT_DialogPageUp",
+        "InputDialogPageUp",
         "SMsgBreakHandlerChain",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UI_ScrollNpcMenuList"
+        "sScrollNpcMenuList"
       ],
       "usedTypes": [
         "D2DialogStrc",
@@ -454,7 +454,7 @@
       ]
     },
     {
-      "name": "INPUT_DialogPageDown",
+      "name": "InputDialogPageDown",
       "address": "004b78f0",
       "lines": [
         {
@@ -464,12 +464,12 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "INPUT_DialogPageDown",
+        "InputDialogPageDown",
         "SMsgBreakHandlerChain",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UI_ScrollNpcMenuList"
+        "sScrollNpcMenuList"
       ],
       "usedTypes": [
         "D2DialogStrc",
@@ -486,7 +486,7 @@
       ]
     },
     {
-      "name": "DIALOG_HandleEnterKeyEvent",
+      "name": "sHandleEnterKeyEvent",
       "address": "004b7970",
       "lines": [
         {
@@ -496,9 +496,9 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "DIALOG_HandleEnterKeyEvent",
-        "CMD_IsCommandBound",
-        "CMD_GetKeyForCommand"
+        "sHandleEnterKeyEvent",
+        "IsCommandBound",
+        "GetKeyForCommand"
       ],
       "usedTypes": [
         "uint16_t",
@@ -517,7 +517,7 @@
       ]
     },
     {
-      "name": "INPUT_DialogEnterKey",
+      "name": "InputDialogEnterKey",
       "address": "004b79d0",
       "lines": [
         {
@@ -527,13 +527,13 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "INPUT_DialogEnterKey",
+        "InputDialogEnterKey",
         "SMsgBreakHandlerChain",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DIALOG_HandleEnterKeyEvent",
-        "UI_UpdateCursorAnimationTimer"
+        "sHandleEnterKeyEvent",
+        "UpdateCursorAnimationTimer"
       ],
       "usedTypes": [
         "D2DialogStrc",
@@ -550,7 +550,7 @@
       ]
     },
     {
-      "name": "INPUT_DialogKeyHandler",
+      "name": "InputDialogKeyHandler",
       "address": "004b7a90",
       "lines": [
         {
@@ -560,13 +560,13 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "INPUT_DialogKeyHandler",
+        "InputDialogKeyHandler",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DIALOG_HandleEnterKeyEvent",
-        "INPUT_DialogEnterKey",
-        "INPUT_DialogConfirm",
+        "sHandleEnterKeyEvent",
+        "InputDialogEnterKey",
+        "InputDialogConfirm",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -583,7 +583,7 @@
       ]
     },
     {
-      "name": "DIALOG_InitializeSystem",
+      "name": "InitSystem",
       "address": "004b7b40",
       "lines": [
         {
@@ -593,12 +593,12 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "DIALOG_InitializeSystem"
+        "InitSystem"
       ],
       "dh": "8c4144d1"
     },
     {
-      "name": "DIALOG_CleanupSystem",
+      "name": "ShutdownSystem",
       "address": "004b7b50",
       "lines": [
         {
@@ -608,7 +608,7 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "DIALOG_CleanupSystem",
+        "ShutdownSystem",
         "GetHwnd",
         "MESSAGE_UnregisterEventHandlerBatch",
         "FreeClientMemory"
@@ -620,7 +620,7 @@
       "dh": "a0c4af45"
     },
     {
-      "name": "Unreferenced_004b7bc0",
+      "name": "InitDialog",
       "address": "004b7bc0",
       "lines": [
         {
@@ -630,7 +630,7 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "Unreferenced_004b7bc0",
+        "InitDialog",
         "memset"
       ],
       "usedTypes": [
@@ -687,7 +687,7 @@
       ]
     },
     {
-      "name": "DIALOG_RegisterHandler",
+      "name": "RegisterHandler",
       "address": "004b7c60",
       "lines": [
         {
@@ -697,9 +697,9 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "DIALOG_RegisterHandler",
-        "CMD_IsCommandBound",
-        "CMD_GetKeyForCommand"
+        "RegisterHandler",
+        "IsCommandBound",
+        "GetKeyForCommand"
       ],
       "usedTypes": [
         "uint32_t"
@@ -718,8 +718,8 @@
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
         "AllocDialogStrcWithBackground",
-        "UI_RegisterAutoMapEventHandlers",
-        "INV_SetInventoryActive",
+        "RegisterAutoMapEventHandlers",
+        "SetInventoryActive",
         "UI_ResetInputState",
         "AllocClientMemory",
         "memset",
@@ -729,7 +729,7 @@
         "CELCMP_GetDC6BlockFromGfxData",
         "GetDC6Width",
         "GetDC6Height",
-        "DIALOG_RegisterHandler",
+        "RegisterHandler",
         "GetHwnd",
         "MESSAGE_RegisterEventHandlerBatch",
         "GetInstructionPointer",
@@ -784,13 +784,13 @@
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
         "AllocDialogStrc",
-        "UI_RegisterAutoMapEventHandlers",
-        "INV_SetInventoryActive",
+        "RegisterAutoMapEventHandlers",
+        "SetInventoryActive",
         "UI_ResetInputState",
         "AllocClientMemory",
         "memset",
         "GetTickCount",
-        "DIALOG_RegisterHandler",
+        "RegisterHandler",
         "GetHwnd",
         "MESSAGE_RegisterEventHandlerBatch",
         "GetInstructionPointer",
@@ -862,10 +862,10 @@
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
         "FreeDialogStrc",
-        "UI_RegisterAutoMapEventHandlers",
+        "RegisterAutoMapEventHandlers",
         "GetHwnd",
         "MESSAGE_UnregisterEventHandlerBatch",
-        "INV_SetInventoryActive",
+        "SetInventoryActive",
         "SELECT_SetExclusionRect",
         "FreeClientMemory",
         "DC6_FreeAndDelete",
@@ -887,7 +887,7 @@
       ]
     },
     {
-      "name": "DIALOG_DrawBackground",
+      "name": "DrawBackground",
       "address": "004b8100",
       "lines": [
         {
@@ -897,13 +897,13 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "DIALOG_DrawBackground",
+        "DrawBackground",
         "memset",
         "D2GFX_DrawSolidRectExBySize",
-        "DRAW_Direct_RectFrame",
+        "DrawDirectRectFrame",
         "DrawImage",
         "SetAndReturnLastFont",
-        "UI_GetCursorIconDC6",
+        "GetCursorIconDC6",
         "D2WinFontDrawText",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -925,7 +925,7 @@
       ]
     },
     {
-      "name": "DIALOG_SetSelectedLine",
+      "name": "SetSelectedLine",
       "address": "004b82f0",
       "lines": [
         {
@@ -935,7 +935,7 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "DIALOG_SetSelectedLine",
+        "SetSelectedLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -957,7 +957,7 @@
       ]
     },
     {
-      "name": "DIALOG_SetHighlightStyle",
+      "name": "SetHighlightStyle",
       "address": "004b8370",
       "lines": [
         {
@@ -967,7 +967,7 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "DIALOG_SetHighlightStyle",
+        "SetHighlightStyle",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -989,7 +989,7 @@
       ]
     },
     {
-      "name": "DIALOG_CenterStringLine",
+      "name": "sCenterStringLine",
       "address": "004b83a0",
       "lines": [
         {
@@ -999,7 +999,7 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "DIALOG_CenterStringLine",
+        "sCenterStringLine",
         "SetAndReturnLastFont",
         "DrawText0"
       ],
@@ -1020,7 +1020,7 @@
       ]
     },
     {
-      "name": "DIALOG_RecalculateLayout",
+      "name": "RecalculateLayout",
       "address": "004b8410",
       "lines": [
         {
@@ -1030,10 +1030,10 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "DIALOG_RecalculateLayout",
+        "RecalculateLayout",
         "SetAndReturnLastFont",
         "DrawText0",
-        "DIALOG_CenterStringLine",
+        "sCenterStringLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1051,7 +1051,7 @@
       ]
     },
     {
-      "name": "DIALOG_GetSelectedIndex",
+      "name": "GetSelectedIndex",
       "address": "004b8580",
       "lines": [
         {
@@ -1061,7 +1061,7 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "DIALOG_GetSelectedIndex"
+        "GetSelectedIndex"
       ],
       "usedTypes": [
         "D2DialogStrc",
@@ -1076,7 +1076,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004b8590",
+      "name": "GetStringData",
       "address": "004b8590",
       "lines": [
         {
@@ -1086,7 +1086,7 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "Unreferenced_004b8590"
+        "GetStringData"
       ],
       "usedTypes": [
         "D2DialogStrc",
@@ -1105,7 +1105,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004b85b0",
+      "name": "GetDialogRect",
       "address": "004b85b0",
       "lines": [
         {
@@ -1115,7 +1115,7 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "Unreferenced_004b85b0"
+        "GetDialogRect"
       ],
       "usedTypes": [
         "D2DialogStrc",
@@ -1162,10 +1162,10 @@
         "AddStringData",
         "strlen",
         "strncpy",
-        "DIALOG_CenterStringLine",
-        "DIALOG_RecalculateLayout",
+        "sCenterStringLine",
+        "RecalculateLayout",
         "SELECT_SetExclusionRect",
-        "DIALOG_SetSelectedLine",
+        "SetSelectedLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1215,7 +1215,7 @@
       ]
     },
     {
-      "name": "DIALOG_ClearReceivedQuestAvailabilityPacket",
+      "name": "ClearReceivedQuestAvailabilityPacket",
       "address": "004b9200",
       "lines": [
         {
@@ -1225,7 +1225,7 @@
       ],
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
-        "DIALOG_ClearReceivedQuestAvailabilityPacket"
+        "ClearReceivedQuestAvailabilityPacket"
       ],
       "dh": "4b8bc7e6"
     }

@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/EscMenu.cpp",
   "functions": [
     {
-      "name": "UI_SLIDER_GetValueFromPosition",
+      "name": "sSliderGetValueFromPosition",
       "address": "0047cc90",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_GetValueFromPosition"
+        "sSliderGetValueFromPosition"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_GetPositionFromValue",
+      "name": "sSliderGetPositionFromValue",
       "address": "0047cd00",
       "lines": [
         {
@@ -51,7 +51,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_GetPositionFromValue"
+        "sSliderGetPositionFromValue"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -75,7 +75,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_ApplyMasterVolumeFromSlider",
+      "name": "SliderApplyMasterVolumeFromSlider",
       "address": "0047cda0",
       "lines": [
         {
@@ -85,8 +85,8 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_ApplyMasterVolumeFromSlider",
-        "UI_SLIDER_GetPositionFromValue",
+        "SliderApplyMasterVolumeFromSlider",
+        "sSliderGetPositionFromValue",
         "SOUND_SetMasterVolume"
       ],
       "usedTypes": [
@@ -106,7 +106,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_ApplyMasterVolume",
+      "name": "SliderApplyMasterVolume",
       "address": "0047cdc0",
       "lines": [
         {
@@ -116,9 +116,9 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_ApplyMasterVolume",
+        "SliderApplyMasterVolume",
         "GetMasterVolume",
-        "UI_SLIDER_GetValueFromPosition"
+        "sSliderGetValueFromPosition"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -138,7 +138,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_ApplyMusicVolumeFromSlider",
+      "name": "SliderApplyMusicVolumeFromSlider",
       "address": "0047cdf0",
       "lines": [
         {
@@ -148,8 +148,8 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_ApplyMusicVolumeFromSlider",
-        "UI_SLIDER_GetPositionFromValue",
+        "SliderApplyMusicVolumeFromSlider",
+        "sSliderGetPositionFromValue",
         "SetMusicVolume"
       ],
       "usedTypes": [
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_ApplyMusicVolume",
+      "name": "SliderApplyMusicVolume",
       "address": "0047ce10",
       "lines": [
         {
@@ -179,9 +179,9 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_ApplyMusicVolume",
+        "SliderApplyMusicVolume",
         "GetMusicVolume",
-        "UI_SLIDER_GetValueFromPosition"
+        "sSliderGetValueFromPosition"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -201,7 +201,7 @@
       ]
     },
     {
-      "name": "ESCMENU_Init3DSoundItem",
+      "name": "Init3DSoundItem",
       "address": "0047ce50",
       "lines": [
         {
@@ -211,7 +211,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_Init3DSoundItem",
+        "Init3DSoundItem",
         "SOUND_Is3DMixerActive"
       ],
       "usedTypes": [
@@ -231,7 +231,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_ApplyPositionalBiasFromSlider",
+      "name": "SliderApplyPositionalBiasFromSlider",
       "address": "0047ce70",
       "lines": [
         {
@@ -241,8 +241,8 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_ApplyPositionalBiasFromSlider",
-        "UI_SLIDER_GetPositionFromValue",
+        "SliderApplyPositionalBiasFromSlider",
+        "sSliderGetPositionFromValue",
         "SetPositionalBias"
       ],
       "usedTypes": [
@@ -262,7 +262,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_ApplyPositionalBias",
+      "name": "SliderApplyPositionalBias",
       "address": "0047ce90",
       "lines": [
         {
@@ -272,9 +272,9 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_ApplyPositionalBias",
+        "SliderApplyPositionalBias",
         "GetPositionalBias",
-        "UI_SLIDER_GetValueFromPosition"
+        "sSliderGetValueFromPosition"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -294,7 +294,7 @@
       ]
     },
     {
-      "name": "ESCMENU_InitEaxSoundItem",
+      "name": "InitEaxSoundItem",
       "address": "0047ced0",
       "lines": [
         {
@@ -304,7 +304,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_InitEaxSoundItem",
+        "InitEaxSoundItem",
         "SOUND_IsEaxMixerActive"
       ],
       "usedTypes": [
@@ -325,7 +325,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_ApplyNpcSpeech",
+      "name": "SliderApplyNpcSpeech",
       "address": "0047cef0",
       "lines": [
         {
@@ -335,10 +335,10 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_ApplyNpcSpeech",
+        "SliderApplyNpcSpeech",
         "SetNpcSpeech",
         "WARDEN_SetGlobalFlag",
-        "TEXT_SetTextDisplayMode"
+        "SetTextDisplayMode"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -357,7 +357,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_LoadAndApplyNpcSpeech",
+      "name": "SliderLoadAndApplyNpcSpeech",
       "address": "0047cf50",
       "lines": [
         {
@@ -367,10 +367,10 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_LoadAndApplyNpcSpeech",
+        "SliderLoadAndApplyNpcSpeech",
         "GetNpcSpeech",
         "SOUND_IsInitializedDup",
-        "UI_SLIDER_ApplyNpcSpeech"
+        "SliderApplyNpcSpeech"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -389,7 +389,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_ApplyLightQuality",
+      "name": "SliderApplyLightQuality",
       "address": "0047cf80",
       "lines": [
         {
@@ -399,7 +399,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_ApplyLightQuality",
+        "SliderApplyLightQuality",
         "SRegSaveValue",
         "SetLowQuality",
         "LIGHTMAP_SetQualityLevel"
@@ -421,7 +421,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_InitLightQuality",
+      "name": "SliderInitLightQuality",
       "address": "0047cfe0",
       "lines": [
         {
@@ -431,7 +431,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_InitLightQuality",
+        "SliderInitLightQuality",
         "SRegLoadValue",
         "SetLowQuality",
         "LIGHTMAP_SetQualityLevel"
@@ -453,7 +453,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_ApplyBlendedShadows",
+      "name": "SliderApplyBlendedShadows",
       "address": "0047d040",
       "lines": [
         {
@@ -463,7 +463,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_ApplyBlendedShadows",
+        "SliderApplyBlendedShadows",
         "SRegSaveValue",
         "SetBlendedShadows"
       ],
@@ -484,7 +484,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_InitBlendedShadows",
+      "name": "SliderInitBlendedShadows",
       "address": "0047d070",
       "lines": [
         {
@@ -494,7 +494,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_InitBlendedShadows",
+        "SliderInitBlendedShadows",
         "SRegLoadValue",
         "SetBlendedShadows"
       ],
@@ -515,7 +515,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_ApplyResolution",
+      "name": "SliderApplyResolution",
       "address": "0047d0a0",
       "lines": [
         {
@@ -525,7 +525,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_ApplyResolution",
+        "SliderApplyResolution",
         "SRegSaveValue",
         "CLIENT_SetScreenResolution"
       ],
@@ -546,7 +546,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_LoadAndApplyResolution",
+      "name": "SliderLoadAndApplyResolution",
       "address": "0047d0e0",
       "lines": [
         {
@@ -556,7 +556,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_LoadAndApplyResolution",
+        "SliderLoadAndApplyResolution",
         "SRegLoadValue",
         "CLIENT_SetScreenResolution"
       ],
@@ -577,7 +577,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_ApplyPerspective",
+      "name": "SliderApplyPerspective",
       "address": "0047d130",
       "lines": [
         {
@@ -587,7 +587,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_ApplyPerspective",
+        "SliderApplyPerspective",
         "SRegSaveValue",
         "SetPerspective",
         "SetViewRectangleSize"
@@ -609,7 +609,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_LoadAndApplyPerspective",
+      "name": "SliderLoadAndApplyPerspective",
       "address": "0047d180",
       "lines": [
         {
@@ -619,7 +619,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_LoadAndApplyPerspective",
+        "SliderLoadAndApplyPerspective",
         "SRegLoadValue",
         "GetPerspectiveCapable",
         "SRegSaveValue",
@@ -654,7 +654,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "StoreGamma",
-        "UI_SLIDER_GetPositionFromValue",
+        "sSliderGetPositionFromValue",
         "SRegSaveValue",
         "SetupGamma"
       ],
@@ -676,7 +676,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_InitGamma",
+      "name": "SliderInitGamma",
       "address": "0047d230",
       "lines": [
         {
@@ -686,11 +686,11 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_InitGamma",
+        "SliderInitGamma",
         "SRegLoadValue",
-        "UI_SLIDER_GetValueFromPosition",
+        "sSliderGetValueFromPosition",
         "CheckGamma",
-        "UI_SLIDER_GetPositionFromValue",
+        "sSliderGetPositionFromValue",
         "SRegSaveValue",
         "SetupGamma"
       ],
@@ -713,7 +713,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_ApplyContrast",
+      "name": "SliderApplyContrast",
       "address": "0047d2b0",
       "lines": [
         {
@@ -723,8 +723,8 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_ApplyContrast",
-        "UI_SLIDER_GetPositionFromValue",
+        "SliderApplyContrast",
+        "sSliderGetPositionFromValue",
         "SRegSaveValue",
         "SetOption",
         "SetGamma"
@@ -747,7 +747,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_InitContrast",
+      "name": "SliderInitContrast",
       "address": "0047d2f0",
       "lines": [
         {
@@ -757,11 +757,11 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_InitContrast",
+        "SliderInitContrast",
         "GetRendererMode",
         "SRegLoadValue",
-        "UI_SLIDER_GetValueFromPosition",
-        "UI_SLIDER_GetPositionFromValue",
+        "sSliderGetValueFromPosition",
+        "sSliderGetPositionFromValue",
         "SRegSaveValue",
         "SetOption",
         "SetGamma"
@@ -786,7 +786,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_ApplyAutomapMode",
+      "name": "SliderApplyAutomapMode",
       "address": "0047d370",
       "lines": [
         {
@@ -796,8 +796,8 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_ApplyAutomapMode",
-        "AUTOMAP_SetMiniMapType",
+        "SliderApplyAutomapMode",
+        "SetMiniMapType",
         "SRegSaveValue"
       ],
       "usedTypes": [
@@ -817,7 +817,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_InitAutomapMode",
+      "name": "SliderInitAutomapMode",
       "address": "0047d3b0",
       "lines": [
         {
@@ -827,10 +827,10 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_InitAutomapMode",
+        "SliderInitAutomapMode",
         "SRegLoadValue",
-        "AUTOMAP_SetMiniMapType",
-        "AUTOMAP_GetMiniMapType"
+        "SetMiniMapType",
+        "GetMiniMapType"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -850,7 +850,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_ApplyAutomapFade",
+      "name": "SliderApplyAutomapFade",
       "address": "0047d3f0",
       "lines": [
         {
@@ -860,8 +860,8 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_ApplyAutomapFade",
-        "AUTOMAP_SetFade",
+        "SliderApplyAutomapFade",
+        "SetFade",
         "SRegSaveValue"
       ],
       "usedTypes": [
@@ -881,7 +881,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_InitAutomapFade",
+      "name": "SliderInitAutomapFade",
       "address": "0047d430",
       "lines": [
         {
@@ -891,10 +891,10 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_InitAutomapFade",
+        "SliderInitAutomapFade",
         "SRegLoadValue",
-        "AUTOMAP_SetFade",
-        "AUTOMAP_GetFade"
+        "SetFade",
+        "GetFade"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -915,7 +915,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_ApplyAutomapCenters",
+      "name": "SliderApplyAutomapCenters",
       "address": "0047d470",
       "lines": [
         {
@@ -925,8 +925,8 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_ApplyAutomapCenters",
-        "AUTOMAP_SetCenters"
+        "SliderApplyAutomapCenters",
+        "SetCenters"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -945,7 +945,7 @@
       ]
     },
     {
-      "name": "ESCMENU_InitAutomapCenterItem",
+      "name": "InitAutomapCenterItem",
       "address": "0047d480",
       "lines": [
         {
@@ -955,8 +955,8 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_InitAutomapCenterItem",
-        "AUTOMAP_GetCenters"
+        "InitAutomapCenterItem",
+        "GetCenters"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -976,7 +976,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_ApplyAutomapParty",
+      "name": "SliderApplyAutomapParty",
       "address": "0047d490",
       "lines": [
         {
@@ -986,8 +986,8 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_ApplyAutomapParty",
-        "AUTOMAP_SetParty"
+        "SliderApplyAutomapParty",
+        "SetParty"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -1006,7 +1006,7 @@
       ]
     },
     {
-      "name": "ESCMENU_InitAutomapPartyItem",
+      "name": "InitAutomapPartyItem",
       "address": "0047d4a0",
       "lines": [
         {
@@ -1016,8 +1016,8 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_InitAutomapPartyItem",
-        "AUTOMAP_GetParty"
+        "InitAutomapPartyItem",
+        "GetParty"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -1036,7 +1036,7 @@
       ]
     },
     {
-      "name": "UI_SLIDER_InitAutomapParty",
+      "name": "SliderInitAutomapParty",
       "address": "0047d4d0",
       "lines": [
         {
@@ -1046,9 +1046,9 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "UI_SLIDER_InitAutomapParty",
-        "AUTOMAP_GetParty",
-        "AUTOMAP_GetPartyNames"
+        "SliderInitAutomapParty",
+        "GetParty",
+        "GetPartyNames"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -1068,7 +1068,7 @@
       ]
     },
     {
-      "name": "ESCMENU_GetItemIndexFromMouseY",
+      "name": "sGetItemIndexFromMouseY",
       "address": "0047d520",
       "lines": [
         {
@@ -1078,7 +1078,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_GetItemIndexFromMouseY"
+        "sGetItemIndexFromMouseY"
       ],
       "usedTypes": [
         "int32_t",
@@ -1093,7 +1093,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0047d5b0",
+      "name": "SelectItemFromMouseY",
       "address": "0047d5b0",
       "lines": [
         {
@@ -1103,8 +1103,8 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "Unreferenced_0047d5b0",
-        "ESCMENU_GetItemIndexFromMouseY"
+        "SelectItemFromMouseY",
+        "sGetItemIndexFromMouseY"
       ],
       "usedTypes": [
         "int32_t"
@@ -1118,7 +1118,7 @@
       ]
     },
     {
-      "name": "ESCMENU_ClickMenuItem",
+      "name": "ClickMenuItem",
       "address": "0047d5c0",
       "lines": [
         {
@@ -1128,7 +1128,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_ClickMenuItem",
+        "ClickMenuItem",
         "SOUND_PlaySound"
       ],
       "usedTypes": [
@@ -1144,7 +1144,7 @@
       ]
     },
     {
-      "name": "ESCMENU_HandleSliderDrag",
+      "name": "sHandleSliderDrag",
       "address": "0047d670",
       "lines": [
         {
@@ -1154,8 +1154,8 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_HandleSliderDrag",
-        "ESCMENU_GetItemIndexFromMouseY",
+        "sHandleSliderDrag",
+        "sGetItemIndexFromMouseY",
         "SOUND_PlaySound"
       ],
       "usedTypes": [
@@ -1175,7 +1175,7 @@
       ]
     },
     {
-      "name": "INPUT_EscMenuMouseDown",
+      "name": "InputEscMenuMouseDown",
       "address": "0047d7f0",
       "lines": [
         {
@@ -1185,9 +1185,9 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "INPUT_EscMenuMouseDown",
-        "ESCMENU_GetItemIndexFromMouseY",
-        "ESCMENU_HandleSliderDrag",
+        "InputEscMenuMouseDown",
+        "sGetItemIndexFromMouseY",
+        "sHandleSliderDrag",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1204,7 +1204,7 @@
       ]
     },
     {
-      "name": "INPUT_EscMenuMouseUp",
+      "name": "InputEscMenuMouseUp",
       "address": "0047d840",
       "lines": [
         {
@@ -1214,9 +1214,9 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "INPUT_EscMenuMouseUp",
-        "ESCMENU_GetItemIndexFromMouseY",
-        "ESCMENU_ClickMenuItem",
+        "InputEscMenuMouseUp",
+        "sGetItemIndexFromMouseY",
+        "ClickMenuItem",
         "UI_ResetInputState",
         "SMsgBreakHandlerChain"
       ],
@@ -1233,7 +1233,7 @@
       ]
     },
     {
-      "name": "INPUT_EscMenuNavigateNext",
+      "name": "InputEscMenuNavigateNext",
       "address": "0047d8a0",
       "lines": [
         {
@@ -1243,7 +1243,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "INPUT_EscMenuNavigateNext",
+        "InputEscMenuNavigateNext",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain"
       ],
@@ -1260,7 +1260,7 @@
       ]
     },
     {
-      "name": "INPUT_EscMenuNavigatePrev",
+      "name": "InputEscMenuNavigatePrev",
       "address": "0047d920",
       "lines": [
         {
@@ -1270,7 +1270,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "INPUT_EscMenuNavigatePrev",
+        "InputEscMenuNavigatePrev",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain"
       ],
@@ -1287,7 +1287,7 @@
       ]
     },
     {
-      "name": "INPUT_EscMenuOptionDecrease",
+      "name": "InputEscMenuOptionDecrease",
       "address": "0047d9a0",
       "lines": [
         {
@@ -1297,7 +1297,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "INPUT_EscMenuOptionDecrease",
+        "InputEscMenuOptionDecrease",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain"
       ],
@@ -1315,7 +1315,7 @@
       ]
     },
     {
-      "name": "INPUT_EscMenuOptionIncrease",
+      "name": "InputEscMenuOptionIncrease",
       "address": "0047da90",
       "lines": [
         {
@@ -1325,7 +1325,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "INPUT_EscMenuOptionIncrease",
+        "InputEscMenuOptionIncrease",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain"
       ],
@@ -1343,7 +1343,7 @@
       ]
     },
     {
-      "name": "INPUT_EscMenuExecuteSelection",
+      "name": "InputEscMenuExecuteSelection",
       "address": "0047db80",
       "lines": [
         {
@@ -1353,8 +1353,8 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "INPUT_EscMenuExecuteSelection",
-        "ESCMENU_ClickMenuItem",
+        "InputEscMenuExecuteSelection",
+        "ClickMenuItem",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1369,7 +1369,7 @@
       ]
     },
     {
-      "name": "ESCMENU_LoadLocalizedImages",
+      "name": "LoadLocalizedImages",
       "address": "0047dbb0",
       "lines": [
         {
@@ -1379,7 +1379,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_LoadLocalizedImages",
+        "LoadLocalizedImages",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1432,7 +1432,7 @@
       ]
     },
     {
-      "name": "ESCMENU_Initialize",
+      "name": "Init",
       "address": "0047dd70",
       "lines": [
         {
@@ -1442,13 +1442,13 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_Initialize",
-        "ESCMENU_LoadLocalizedImages",
+        "Init",
+        "LoadLocalizedImages",
         "D2CheckExpansionGame",
         "memset",
         "sprintf",
         "IMAGE_LoadDC6Ex",
-        "UI_GetCursorIconIndex",
+        "GetCursorIconIndex",
         "ImageGetFramesCount",
         "CELCMP_GetDC6BlockFromGfxData",
         "GetDC6Width"
@@ -1464,7 +1464,7 @@
       "dh": "bb42145c"
     },
     {
-      "name": "ESCMENU_FreeLoadedImages",
+      "name": "FreeLoadedImages",
       "address": "0047df00",
       "lines": [
         {
@@ -1474,7 +1474,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_FreeLoadedImages",
+        "FreeLoadedImages",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1523,7 +1523,7 @@
       ]
     },
     {
-      "name": "ESCMENU_Shutdown",
+      "name": "Shutdown",
       "address": "0047dfd0",
       "lines": [
         {
@@ -1533,8 +1533,8 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_Shutdown",
-        "ESCMENU_FreeLoadedImages",
+        "Shutdown",
+        "FreeLoadedImages",
         "D2CheckExpansionGame",
         "DC6_FreeAndDelete"
       ],
@@ -1545,7 +1545,7 @@
       "dh": "af622ffd"
     },
     {
-      "name": "ESCMENU_ShowMenu",
+      "name": "ShowMenu",
       "address": "0047e090",
       "lines": [
         {
@@ -1555,7 +1555,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_ShowMenu",
+        "ShowMenu",
         "GetUIFlag",
         "SetUIFlag",
         "D2CheckExpansionGame"
@@ -1578,7 +1578,7 @@
       ]
     },
     {
-      "name": "ESCMENU_RestoreUIState",
+      "name": "RestoreUIState",
       "address": "0047e200",
       "lines": [
         {
@@ -1588,7 +1588,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_RestoreUIState",
+        "RestoreUIState",
         "GetUIFlag",
         "SetUIFlag"
       ],
@@ -1606,7 +1606,7 @@
       ]
     },
     {
-      "name": "ESCMENU_DrawProgressBar",
+      "name": "DrawProgressBar",
       "address": "0047e260",
       "lines": [
         {
@@ -1616,7 +1616,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_DrawProgressBar",
+        "DrawProgressBar",
         "D2GFX_DrawSolidRectExBySize",
         "ImageDrawDC6ImageOnScreen",
         "memset",
@@ -1650,7 +1650,7 @@
       ]
     },
     {
-      "name": "DRAW_EscMenu",
+      "name": "DrawEscMenu",
       "address": "0047e3d0",
       "lines": [
         {
@@ -1660,18 +1660,18 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "DRAW_EscMenu",
+        "DrawEscMenu",
         "GetMouseX",
         "GetMouseY",
-        "ESCMENU_GetItemIndexFromMouseY",
-        "ESCMENU_HandleSliderDrag",
+        "sGetItemIndexFromMouseY",
+        "sHandleSliderDrag",
         "D2CheckExpansionGame",
         "ImageDrawDC6ImageOnScreen",
-        "ESCMENU_DrawProgressBar",
+        "DrawProgressBar",
         "memset",
-        "UI_GetCursorIconIndex",
+        "GetCursorIconIndex",
         "DrawImage",
-        "DRAW_CheckTickRateLimiter",
+        "DrawCheckTickRateLimiter",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1687,7 +1687,7 @@
       "dh": "c0e08792"
     },
     {
-      "name": "ESCMENU_SwitchToMainMenu",
+      "name": "SwitchToMainMenu",
       "address": "0047f2a0",
       "lines": [
         {
@@ -1697,7 +1697,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_SwitchToMainMenu",
+        "SwitchToMainMenu",
         "SetUIFlag"
       ],
       "usedTypes": [
@@ -1717,7 +1717,7 @@
       ]
     },
     {
-      "name": "ESCMENU_CloseWindowAndRestoreUI",
+      "name": "CloseWindowAndRestoreUI",
       "address": "0047f2d0",
       "lines": [
         {
@@ -1727,10 +1727,10 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_CloseWindowAndRestoreUI",
+        "CloseWindowAndRestoreUI",
         "D2CLIENT_SetExitVar1",
         "D2CLIENT_SetExitVar2",
-        "ESCMENU_RestoreUIState"
+        "RestoreUIState"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -1749,7 +1749,7 @@
       ]
     },
     {
-      "name": "ESCMENU_BackToGame",
+      "name": "BackToGame",
       "address": "0047f300",
       "lines": [
         {
@@ -1759,8 +1759,8 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_BackToGame",
-        "ESCMENU_RestoreUIState"
+        "BackToGame",
+        "RestoreUIState"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -1779,7 +1779,7 @@
       ]
     },
     {
-      "name": "ESCMENU_SwitchToSaveExitMenu",
+      "name": "SwitchToSaveExitMenu",
       "address": "0047f310",
       "lines": [
         {
@@ -1789,7 +1789,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_SwitchToSaveExitMenu",
+        "SwitchToSaveExitMenu",
         "SetUIFlag"
       ],
       "usedTypes": [
@@ -1809,7 +1809,7 @@
       ]
     },
     {
-      "name": "ESCMENU_SwitchToDeleteCharMenu",
+      "name": "SwitchToDeleteCharMenu",
       "address": "0047f340",
       "lines": [
         {
@@ -1819,7 +1819,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_SwitchToDeleteCharMenu",
+        "SwitchToDeleteCharMenu",
         "SetUIFlag",
         "D2CheckExpansionGame"
       ],
@@ -1840,7 +1840,7 @@
       ]
     },
     {
-      "name": "ESCMENU_SwitchToExpansionSaveExitMenu",
+      "name": "SwitchToExpansionSaveExitMenu",
       "address": "0047f3a0",
       "lines": [
         {
@@ -1850,7 +1850,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_SwitchToExpansionSaveExitMenu",
+        "SwitchToExpansionSaveExitMenu",
         "SetUIFlag",
         "D2CheckExpansionGame"
       ],
@@ -1871,7 +1871,7 @@
       ]
     },
     {
-      "name": "ESCMENU_ShowControlConfig",
+      "name": "ShowControlConfig",
       "address": "0047f400",
       "lines": [
         {
@@ -1881,7 +1881,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_ShowControlConfig",
+        "ShowControlConfig",
         "GetUIFlag",
         "SetUIFlag"
       ],
@@ -1902,7 +1902,7 @@
       ]
     },
     {
-      "name": "ESCMENU_SwitchToMainMenu_alt",
+      "name": "SwitchToMainMenuAlt",
       "address": "0047f430",
       "lines": [
         {
@@ -1912,7 +1912,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_SwitchToMainMenu_alt",
+        "SwitchToMainMenuAlt",
         "SetUIFlag"
       ],
       "usedTypes": [
@@ -1932,7 +1932,7 @@
       ]
     },
     {
-      "name": "ESCMENU_SwitchToOptionsMenu",
+      "name": "SwitchToOptionsMenu",
       "address": "0047f460",
       "lines": [
         {
@@ -1942,7 +1942,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ESCMENU_SwitchToOptionsMenu",
+        "SwitchToOptionsMenu",
         "SetUIFlag"
       ],
       "usedTypes": [

@@ -33,24 +33,24 @@ namespace D2Client { namespace UI { namespace Path {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-uint32_t __stdcall LOADER_GetScreenResolutionTableIndex();
-uint32_t __stdcall LOADER_GetScreenResolutionMode();
-uint32_t __stdcall DRAW_GetTypeOfBorder();
+uint32_t __stdcall LoaderGetScreenResolutionTableIndex();
+uint32_t __stdcall LoaderGetScreenResolutionMode();
+uint32_t __stdcall DrawGetTypeOfBorder();
 void __fastcall TypeOfUiOverlayOverWorld(uint32_t eBorderType);
 int __stdcall GetMouseXOffset();
 int __stdcall GetMouseYOffset();
-int32_t __stdcall DRAW_GetWorldOffsetX();
-int32_t __stdcall DRAW_GetWorldOffsetY();
+int32_t __stdcall DrawGetWorldOffsetX();
+int32_t __stdcall DrawGetWorldOffsetY();
 void __fastcall ConvertCoordToPerspectiveView(int * pX, int * pY);
-void __fastcall DRAW_DrawRoomUnits(struct D2RoomStrc * pRoom);
-void __fastcall DEBUG_DrawRoomBoundsRect(int32_t nX, int32_t nY, BYTE bColor);
-void __stdcall DEBUG_DrawUnitShadowBounds(struct D2UnitStrc * pUnit);
-void __stdcall DEBUG_DrawWarpUnitBounds();
-void __stdcall DRAW_UpdateMouseWorldOffsets();
-void __stdcall DRAW_DrawRoomCollisionGrid(struct D2RoomStrc * pRoom);
-void __stdcall DRAW_DrawRoomWallTiles(struct D2RoomStrc * pRoom);
+void __fastcall DrawDrawRoomUnits(struct D2RoomStrc * pRoom);
+void __fastcall DebugDrawRoomBoundsRect(int32_t nX, int32_t nY, BYTE bColor);
+void __stdcall DebugDrawUnitShadowBounds(struct D2UnitStrc * pUnit);
+void __stdcall DebugDrawWarpUnitBounds();
+void __stdcall DrawUpdateMouseWorldOffsets();
+void __stdcall DrawDrawRoomCollisionGrid(struct D2RoomStrc * pRoom);
+void __stdcall DrawDrawRoomWallTiles(struct D2RoomStrc * pRoom);
 // Debug overlay (non-DirectDraw renderers only): draws the player's logical room index as on-screen text ("Logical Room->%d") plus the current room's collision grid and wall-tile overlays. Dev visualization left in the retail binary.
-void __stdcall DEBUG_DrawLogicalRoomOverlay();
+void __stdcall DebugDrawLogicalRoomOverlay();
 #endif // D2_MODULE_D2Client
 
 }}} // namespace D2Client::UI::Path

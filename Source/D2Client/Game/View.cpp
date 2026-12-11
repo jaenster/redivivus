@@ -377,7 +377,7 @@ void __fastcall GAMEVIEW_PrepareScene(D2GameViewStrc * pGameView, uint32_t nFlag
       return;
     }
 
-    uint32_t nBorderType = UI::Path::DRAW_GetTypeOfBorder();
+    uint32_t nBorderType = UI::Path::DrawGetTypeOfBorder();
     if (nBorderType != 3) {
       Wall2::WALL2_BuildSceneDrawList(pGameView, nFlags);
     }

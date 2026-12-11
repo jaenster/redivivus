@@ -21,7 +21,7 @@ struct UnicodeChar {
     }
 
     // Unicode::toLower (D2Lang exports ?toLower@Unicode@@QBE?AU1@XZ): the lower-case twin of
-    // toUpper. 004b15f0 is the out-of-line copy, with no callers; NPCMENU_ShowMainMenuDialog
+    // toUpper. 004b15f0 is the out-of-line copy, with no callers; ShowMainMenuDialog
     // expands it.
     UnicodeChar toLower() const {
         return wChar < 0x100 ? gnNpcMenuQuestIdTable[wChar] : wChar;
@@ -38,7 +38,7 @@ struct UnicodeChar {
     }
 
     // Unicode::isASCII: below 0x80. 0049d2e0 is the out-of-line copy, with no callers;
-    // TEXT_ConvertCharToWideWithLanguage expands it.
+    // sConvertCharToWideWithLanguage expands it.
     int isASCII() const {
         return wChar < 0x80;
     }

@@ -69,25 +69,25 @@ Source/D2Client/Source/ClientEngine.cpp	2396	NOTWIN	Win: WARDEN_FreeModuleLibrar
 Source/D2Client/Source/ClientEngine.cpp	2402	NOTWIN	Win: WARDEN_FreeModuleLibraries thunk (Warden)
 Source/D2Client/UI/Button/ButtonWrapper.cpp	267	MAC	Mac: BUTTON_ConstructWrapper out-of-line ctor wrapper; no Carbon
 Source/D2Client/UI/Chat.cpp	27	CARBON	Mac: #include MacShell.h, decl CHAT_OnIMEInputText (TSM callback), MAC_DisposeTSMDocument
-Source/D2Client/UI/Chat.cpp	133	CARBON	Win: CHAT_HandleIMECandidateList ImmGetCandidateListA/CountA; Win32PosixUser.h declares IMM32
-Source/D2Client/UI/Chat.cpp	159	CARBON	Win: INPUT_HandleIMENotify ImmGetContext/ImmGetOpenStatus/ImmIsIME/GetKeyboardLayout; Win32PosixUser.h declares IMM32
-Source/D2Client/UI/Chat.cpp	272	CARBON	Win: CHAT_CheckIMELanguage GetSystemDefaultLangID/ImmIsIME/GetKeyboardLayout; Win32PosixUser.h declares IMM32
-Source/D2Client/UI/Chat.cpp	301	CARBON	Mac: CHAT_InitIME MAC_SetTSMInputCallback, MAC_CreateTSMDocument (MacShell); Win: Imm*
-Source/D2Client/UI/Chat.cpp	401	CARBON	Mac: CHAT_ShutdownIME MAC_DisposeTSMDocument, MAC_SetTSMInputCallback (MacShell); Win: Imm*
-Source/D2Client/UI/Chat.cpp	544	CARBON	Win: CHAT_DrawIMECandidates over LPCANDIDATELIST, MultiByteToWideChar; Win32Posix declares both
+Source/D2Client/UI/Chat.cpp	133	CARBON	Win: sHandleIMECandidateList ImmGetCandidateListA/CountA; Win32PosixUser.h declares IMM32
+Source/D2Client/UI/Chat.cpp	159	CARBON	Win: InputHandleIMENotify ImmGetContext/ImmGetOpenStatus/ImmIsIME/GetKeyboardLayout; Win32PosixUser.h declares IMM32
+Source/D2Client/UI/Chat.cpp	272	CARBON	Win: CheckIMELanguage GetSystemDefaultLangID/ImmIsIME/GetKeyboardLayout; Win32PosixUser.h declares IMM32
+Source/D2Client/UI/Chat.cpp	301	CARBON	Mac: InitIME MAC_SetTSMInputCallback, MAC_CreateTSMDocument (MacShell); Win: Imm*
+Source/D2Client/UI/Chat.cpp	401	CARBON	Mac: ShutdownIME MAC_DisposeTSMDocument, MAC_SetTSMInputCallback (MacShell); Win: Imm*
+Source/D2Client/UI/Chat.cpp	544	CARBON	Win: DrawIMECandidates over LPCANDIDATELIST, MultiByteToWideChar; Win32Posix declares both
 Source/D2Client/UI/Chat.cpp	1485	CARBON	Mac: MAC_ConvertUnicodeToText (MacShell); Win: WideCharToMultiByte
 Source/D2Client/UI/Chat.cpp	1579	CARBON	Mac: CHAT_OnIMEInputText, the TSM input callback (MacShell callback type), marked-text buffer
 Source/D2Client/UI/CmdTbl.cpp	1073	CARBON	Mac: CreateFileAThunk hTemplate passed as 0 (Win32Mac HANDLE is an int32 index) vs nullptr; Win32Posix HANDLE is a pointer
-Source/D2Client/UI/CmdTbl.cpp	2199	MAC	Mac: CMD_DisableKeyConfigMode -> CMD_ToggleKeyConfigMode; no Carbon
+Source/D2Client/UI/CmdTbl.cpp	2199	MAC	Mac: CMD_DisableKeyConfigMode -> ToggleKeyConfigMode; no Carbon
 Source/D2Client/UI/CmdTbl.h	101	MAC	Mac: decl CMD_DisableKeyConfigMode
-Source/D2Client/UI/Draw.cpp	492	MAC	Mac: CMD_DisableKeyConfigMode vs Win CMD_ExitKeyConfigMode; 1.14d Mac behaviour
+Source/D2Client/UI/Draw.cpp	492	MAC	Mac: CMD_DisableKeyConfigMode vs Win ExitKeyConfigMode; 1.14d Mac behaviour
 Source/D2Client/UI/EscMenu.cpp	58630	NOTWIN	Win: Warden::WARDEN_SetGlobalFlag(1)
 Source/D2Client/UI/EscMenu.cpp	58638	NOTWIN	Win: Warden::WARDEN_SetGlobalFlag(0)
 Source/D2Client/UI/EscMenu.cpp	58646	NOTWIN	Win: Warden::WARDEN_SetGlobalFlag(1)
 Source/D2Client/UI/EscMenu.cpp	59800	MIXED	split: MouseSensitivityApply decl and its call CARBON (MacShell MAC_ApplyMouseSensitivity); quit menus + SReg mouse prefs stay MAC. Mac: quit/confirm menus + SReg "Diablo II Mac" mouse prefs (MAC); MouseSensitivityApply = MacShell MAC_ApplyMouseSensitivity (CARBON)
 Source/D2Client/UI/EscMenu.h	166	MAC	Mac: decls ESCMENU_ShowConfirmMenuSave/IsQuitRequested/ShowConfirmMenuQuit
 Source/D2Client/UI/QuestLog.cpp	3063	MAC	Mac: QUESTLOG_ClearOpenState1, plain C
-Source/D2Client/UI/SpellSel.cpp	2371	MAC	Mac: SPELLSEL_ResetAndLayoutGrids memset + Unreferenced_004aa680..710 layouts
+Source/D2Client/UI/SpellSel.cpp	2371	MAC	Mac: SPELLSEL_ResetAndLayoutGrids memset + DrawLeftSkillGrid..710 layouts
 Source/D2Client/UI/Spinner/SpinnerWrapper.cpp	259	MAC	Mac: SPINNER_ConstructWrapper out-of-line ctor wrapper
 Source/D2Client/UI/Text.cpp	44	CARBON	Mac: #include MacShell/MacShell.h
 Source/D2Client/UI/Text.cpp	3073	CARBON	Mac: MAC_ConvertTextToUnicode (MacShell); Win: MultiByteToWideChar

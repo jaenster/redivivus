@@ -32,7 +32,7 @@
       "dh": "f853596f"
     },
     {
-      "name": "InitializeColors",
+      "name": "InitColors",
       "address": "00483960",
       "lines": [
         {
@@ -42,13 +42,13 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "InitializeColors",
+        "InitColors",
         "GetColorFromCurrentPallete"
       ],
       "dh": "608aaf7f"
     },
     {
-      "name": "DrawItemSolidBackground",
+      "name": "sDrawItemSolidBackground",
       "address": "004839d0",
       "lines": [
         {
@@ -58,7 +58,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "DrawItemSolidBackground",
+        "sDrawItemSolidBackground",
         "D2GFX_DrawSolidRectExBySize"
       ],
       "usedTypes": [
@@ -95,7 +95,7 @@
       ]
     },
     {
-      "name": "INV_DrawBodySlotHighlight",
+      "name": "sDrawBodySlotHighlight",
       "address": "00483a70",
       "lines": [
         {
@@ -105,7 +105,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_DrawBodySlotHighlight",
+        "sDrawBodySlotHighlight",
         "D2GFX_DrawSolidRectExBySize"
       ],
       "usedTypes": [
@@ -153,7 +153,7 @@
       ]
     },
     {
-      "name": "IsInTradepage1ScreenRange",
+      "name": "sIsInTradepage1ScreenRange",
       "address": "00483ae0",
       "lines": [
         {
@@ -163,7 +163,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "IsInTradepage1ScreenRange"
+        "sIsInTradepage1ScreenRange"
       ],
       "usedTypes": [
         "int32_t"
@@ -181,7 +181,7 @@
       ]
     },
     {
-      "name": "IsInTradePage2ScreenRange",
+      "name": "sIsInTradePage2ScreenRange",
       "address": "00483b10",
       "lines": [
         {
@@ -191,7 +191,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "IsInTradePage2ScreenRange"
+        "sIsInTradePage2ScreenRange"
       ],
       "usedTypes": [
         "int32_t"
@@ -209,7 +209,7 @@
       ]
     },
     {
-      "name": "IsInBankPageScreenRange",
+      "name": "sIsInBankPageScreenRange",
       "address": "00483b40",
       "lines": [
         {
@@ -219,7 +219,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "IsInBankPageScreenRange",
+        "sIsInBankPageScreenRange",
         "CLIENT_CheckExpansion"
       ],
       "usedTypes": [
@@ -238,7 +238,7 @@
       ]
     },
     {
-      "name": "IsInBankPageScreenRangeOpenTop",
+      "name": "sIsInBankPageScreenRangeOpenTop",
       "address": "00483ba0",
       "lines": [
         {
@@ -248,7 +248,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "IsInBankPageScreenRangeOpenTop",
+        "sIsInBankPageScreenRangeOpenTop",
         "CLIENT_CheckExpansion"
       ],
       "usedTypes": [
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "name": "IsInTransmogrifyScreenRange",
+      "name": "sIsInTransmogrifyScreenRange",
       "address": "00483bf0",
       "lines": [
         {
@@ -277,7 +277,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "IsInTransmogrifyScreenRange"
+        "sIsInTransmogrifyScreenRange"
       ],
       "usedTypes": [
         "int32_t"
@@ -309,7 +309,7 @@
       ]
     },
     {
-      "name": "INV_DrawGridPlacementHighlight",
+      "name": "sDrawGridPlacementHighlight",
       "address": "00483c50",
       "lines": [
         {
@@ -319,12 +319,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_DrawGridPlacementHighlight",
+        "sDrawGridPlacementHighlight",
         "GetItemsTxtWidthAndHeight",
         "GetMouseX",
         "GetMouseY",
         "CheckGridCollisions",
-        "DrawItemSolidBackground",
+        "sDrawItemSolidBackground",
         "CheckGridOccupancy",
         "ItemsGetLine",
         "GetYPosFromDynamicPathUnit",
@@ -364,7 +364,7 @@
       ]
     },
     {
-      "name": "INV_IsPlayerInventoryMode",
+      "name": "IsPlayerInventoryMode",
       "address": "00483e10",
       "lines": [
         {
@@ -374,12 +374,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_IsPlayerInventoryMode"
+        "IsPlayerInventoryMode"
       ],
       "dh": "ddc63b3a"
     },
     {
-      "name": "INV_DrawSocketedItems",
+      "name": "DrawSocketedItems",
       "address": "00483e40",
       "lines": [
         {
@@ -389,7 +389,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_DrawSocketedItems",
+        "DrawSocketedItems",
         "CheckItemFlag",
         "GetFirstItem",
         "GetItemsTxtWidthAndHeight",
@@ -429,7 +429,7 @@
       ]
     },
     {
-      "name": "INV_IsQuestItemConsumable",
+      "name": "sIsQuestItemConsumable",
       "address": "00483f80",
       "lines": [
         {
@@ -439,7 +439,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_IsQuestItemConsumable",
+        "sIsQuestItemConsumable",
         "GetQuestInfo",
         "GetQuestState"
       ],
@@ -458,7 +458,7 @@
       ]
     },
     {
-      "name": "DRAW_UI_InventoryContent",
+      "name": "DrawInventoryContent",
       "address": "00483ff0",
       "lines": [
         {
@@ -468,7 +468,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "DRAW_UI_InventoryContent",
+        "DrawInventoryContent",
         "InitializeiInventoryPages",
         "GetPlayerUnit_UI",
         "CLIENT_CheckExpansion",
@@ -483,25 +483,25 @@
         "GetContainingInventoryPage",
         "GetItemType",
         "CheckItemsTxtTransmogrify",
-        "DrawItemSolidBackground",
+        "sDrawItemSolidBackground",
         "DrawItemGfx",
         "GetItemsTxtHasInv",
         "GetMaxSockCount",
         "CheckItemFlag",
-        "INV_DrawSocketedItems",
+        "DrawSocketedItems",
         "CheckEquipRequirements",
         "PlayerIsUnInterruptable",
         "CheckIfItemIsNotBrokenAndNotDisabled",
         "ItemsGetLine",
-        "INV_IsQuestItemConsumable",
+        "sIsQuestItemConsumable",
         "INVENTORYGetHandItem",
         "GetMouseX",
         "GetMouseY",
-        "IsInTradePage2ScreenRange",
+        "sIsInTradePage2ScreenRange",
         "IsInInventoryScreenRange",
-        "IsInBankPageScreenRange",
-        "IsInTransmogrifyScreenRange",
-        "INV_DrawGridPlacementHighlight"
+        "sIsInBankPageScreenRange",
+        "sIsInTransmogrifyScreenRange",
+        "sDrawGridPlacementHighlight"
       ],
       "usedTypes": [
         "D2GridScreenCoordinates",
@@ -522,7 +522,7 @@
       ]
     },
     {
-      "name": "ITEM_CanTheseBeSocketed",
+      "name": "ItemCanTheseBeSocketed",
       "address": "004843e0",
       "lines": [
         {
@@ -532,7 +532,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "ITEM_CanTheseBeSocketed",
+        "ItemCanTheseBeSocketed",
         "IsSocketable",
         "CheckItemFlag",
         "GetItemsTxtHasInv",
@@ -559,7 +559,7 @@
       ]
     },
     {
-      "name": "INV_DrawBodySlotCursorHighlight",
+      "name": "sDrawBodySlotCursorHighlight",
       "address": "004844a0",
       "lines": [
         {
@@ -569,17 +569,17 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_DrawBodySlotCursorHighlight",
+        "sDrawBodySlotCursorHighlight",
         "GetMouseX",
         "GetMouseY",
         "INVENTORYGetHandItem",
         "GetItemsTxtWidthAndHeight",
         "CheckBodyLocationFit",
         "GetItemByGridOffset",
-        "ITEM_CanTheseBeSocketed",
+        "ItemCanTheseBeSocketed",
         "GetPlayerUnit_UI",
         "CheckEquipRequirements",
-        "INV_DrawBodySlotHighlight"
+        "sDrawBodySlotHighlight"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -621,12 +621,12 @@
         "GetItemsTxtHasInv",
         "GetMaxSockCount",
         "CheckItemFlag",
-        "INV_DrawSocketedItems",
+        "DrawSocketedItems",
         "GetTxtItemTypesShoots",
         "CheckEquipRequirements",
         "PlayerIsUnInterruptable",
         "CheckIfItemIsNotBrokenAndNotDisabled",
-        "INV_DrawBodySlotCursorHighlight"
+        "sDrawBodySlotCursorHighlight"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -637,7 +637,7 @@
       "dh": "7cf29269"
     },
     {
-      "name": "INV_GetInventoryPageName",
+      "name": "sGetInventoryPageName",
       "address": "00484a70",
       "lines": [
         {
@@ -647,7 +647,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_GetInventoryPageName",
+        "sGetInventoryPageName",
         "GetLocaleString",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -667,7 +667,7 @@
       ]
     },
     {
-      "name": "INV_FormatEtherealSocketedText",
+      "name": "sFormatEtherealSocketedText",
       "address": "00484b10",
       "lines": [
         {
@@ -677,7 +677,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FormatEtherealSocketedText",
+        "sFormatEtherealSocketedText",
         "GetLocaleString",
         "win2Unicode",
         "strcpy",
@@ -704,7 +704,7 @@
       ]
     },
     {
-      "name": "INV_FormatPlayerNameOnItem",
+      "name": "sFormatPlayerNameOnItem",
       "address": "00484c90",
       "lines": [
         {
@@ -714,7 +714,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FormatPlayerNameOnItem",
+        "sFormatPlayerNameOnItem",
         "CheckItemFlag",
         "GetItemQuality",
         "GetItemDataPlayerName",
@@ -743,7 +743,7 @@
       ]
     },
     {
-      "name": "INV_FormatPlayerNameWithBase",
+      "name": "sFormatPlayerNameWithBase",
       "address": "00484d30",
       "lines": [
         {
@@ -753,7 +753,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FormatPlayerNameWithBase",
+        "sFormatPlayerNameWithBase",
         "CheckItemFlag",
         "GetItemDataPlayerName",
         "win2Unicode",
@@ -783,7 +783,7 @@
       ]
     },
     {
-      "name": "INV_FormatQuantityText",
+      "name": "sFormatQuantityText",
       "address": "00484db0",
       "lines": [
         {
@@ -793,7 +793,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FormatQuantityText",
+        "sFormatQuantityText",
         "GetLocaleString",
         "StatsGetCurrentStat",
         "strcpy",
@@ -823,7 +823,7 @@
       ]
     },
     {
-      "name": "INV_FormatDurabilityText",
+      "name": "sFormatDurabilityText",
       "address": "00484e90",
       "lines": [
         {
@@ -833,7 +833,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FormatDurabilityText",
+        "sFormatDurabilityText",
         "GetLocaleString",
         "CheckIfItemHasDurability",
         "GetMaxDurabilityFromUnit",
@@ -865,7 +865,7 @@
       ]
     },
     {
-      "name": "INV_FormatStackCountText",
+      "name": "sFormatStackCountText",
       "address": "00484ff0",
       "lines": [
         {
@@ -875,7 +875,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FormatStackCountText",
+        "sFormatStackCountText",
         "GetLocaleString",
         "strcpy",
         "SStrPrintf",
@@ -899,7 +899,7 @@
       ]
     },
     {
-      "name": "INV_FormatReqStrText",
+      "name": "sFormatReqStrText",
       "address": "004850a0",
       "lines": [
         {
@@ -909,7 +909,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FormatReqStrText",
+        "sFormatReqStrText",
         "GetLocaleString",
         "strcpy",
         "SStrPrintf",
@@ -938,7 +938,7 @@
       ]
     },
     {
-      "name": "INV_FormatReqDexText",
+      "name": "sFormatReqDexText",
       "address": "00485170",
       "lines": [
         {
@@ -948,7 +948,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FormatReqDexText",
+        "sFormatReqDexText",
         "GetLocaleString",
         "strcpy",
         "SStrPrintf",
@@ -977,7 +977,7 @@
       ]
     },
     {
-      "name": "INV_CalcWeaponDamageRange",
+      "name": "sCalcWeaponDamageRange",
       "address": "00485240",
       "lines": [
         {
@@ -987,7 +987,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_CalcWeaponDamageRange",
+        "sCalcWeaponDamageRange",
         "SeverItemGetOwner",
         "SetItemStatActive",
         "StatsGetCurrentStat",
@@ -1036,7 +1036,7 @@
       ]
     },
     {
-      "name": "szPrintfBuffer",
+      "name": "PrintfBuffer",
       "address": "00485410",
       "lines": [
         {
@@ -1046,13 +1046,13 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "szPrintfBuffer",
+        "PrintfBuffer",
         "GetLocaleString",
         "GetPlayerUnit_UI",
         "ITEMSIsA",
         "BarbarianCheckItemDataB1or2HandedIsTrue",
         "IsTwoHanded",
-        "INV_CalcWeaponDamageRange",
+        "sCalcWeaponDamageRange",
         "strcpy",
         "SStrPrintf",
         "win2Unicode",
@@ -1090,7 +1090,7 @@
       ]
     },
     {
-      "name": "INV_FormatBlockChanceText",
+      "name": "sFormatBlockChanceText",
       "address": "00485be0",
       "lines": [
         {
@@ -1100,7 +1100,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FormatBlockChanceText",
+        "sFormatBlockChanceText",
         "StatsGetCurrentStat",
         "GetPlayerUnit_UI",
         "GetSkillByEnum",
@@ -1139,7 +1139,7 @@
       ]
     },
     {
-      "name": "INV_FormatDefenseRangeText",
+      "name": "sFormatDefenseRangeText",
       "address": "00485d40",
       "lines": [
         {
@@ -1149,7 +1149,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FormatDefenseRangeText",
+        "sFormatDefenseRangeText",
         "GetLocaleString",
         "ITEMSIsA",
         "GetPlayerUnit_Net",
@@ -1187,7 +1187,7 @@
       ]
     },
     {
-      "name": "INV_FormatArmorClassText",
+      "name": "FormatArmorClassText",
       "address": "00485ee0",
       "lines": [
         {
@@ -1197,7 +1197,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FormatArmorClassText",
+        "FormatArmorClassText",
         "GetLocaleString",
         "SeverItemGetOwner",
         "SetItemStatActive",
@@ -1237,7 +1237,7 @@
       ]
     },
     {
-      "name": "AppendQuanity",
+      "name": "sAppendQuanity",
       "address": "00486100",
       "lines": [
         {
@@ -1247,7 +1247,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "AppendQuanity",
+        "sAppendQuanity",
         "GetLocaleString",
         "StatsGetCurrentStat",
         "GetMaxStack",
@@ -1273,7 +1273,7 @@
       ]
     },
     {
-      "name": "INV_FormatAttackSpeedText",
+      "name": "sFormatAttackSpeedText",
       "address": "004861d0",
       "lines": [
         {
@@ -1283,7 +1283,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FormatAttackSpeedText",
+        "sFormatAttackSpeedText",
         "GetLocaleString",
         "GetPlayerUnit_Net",
         "CalcWeaponAttackSpeed",
@@ -1313,7 +1313,7 @@
       ]
     },
     {
-      "name": "INV_FormatItemSpellDescText",
+      "name": "sFormatItemSpellDescText",
       "address": "00486370",
       "lines": [
         {
@@ -1323,7 +1323,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FormatItemSpellDescText",
+        "sFormatItemSpellDescText",
         "GetPlayerUnit_UI",
         "GetLocaleString",
         "strcpy",
@@ -1359,7 +1359,7 @@
       ]
     },
     {
-      "name": "INV_FormatSocketFillerDesc",
+      "name": "sFormatSocketFillerDesc",
       "address": "004865d0",
       "lines": [
         {
@@ -1369,13 +1369,13 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FormatSocketFillerDesc",
+        "sFormatSocketFillerDesc",
         "GetLocaleString",
         "ITEMSIsA",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SKILLDESC_BuildMagicAffixDesc",
+        "BuildMagicAffixDesc",
         "toUnicode"
       ],
       "usedTypes": [
@@ -1406,7 +1406,7 @@
       ]
     },
     {
-      "name": "INV_FormatRunewordName",
+      "name": "sFormatRunewordName",
       "address": "00486670",
       "lines": [
         {
@@ -1416,7 +1416,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FormatRunewordName",
+        "sFormatRunewordName",
         "GetLocaleString",
         "GetFirstItem",
         "GetCarriedItem",
@@ -1448,7 +1448,7 @@
       ]
     },
     {
-      "name": "GetSetItem",
+      "name": "sGetSetItem",
       "address": "00486770",
       "lines": [
         {
@@ -1458,7 +1458,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "GetSetItem",
+        "sGetSetItem",
         "GetFirstItem",
         "GetCarriedItem",
         "GetItemQuality",
@@ -1489,7 +1489,7 @@
       ]
     },
     {
-      "name": "INV_IsMouseInRect",
+      "name": "sIsMouseInRect",
       "address": "00486820",
       "lines": [
         {
@@ -1499,7 +1499,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_IsMouseInRect",
+        "sIsMouseInRect",
         "GetMouseX",
         "GetMouseY"
       ],
@@ -1527,7 +1527,7 @@
       ]
     },
     {
-      "name": "INV_IsMouseOverWeaponSwapSlot",
+      "name": "sIsMouseOverWeaponSwapSlot",
       "address": "00486860",
       "lines": [
         {
@@ -1537,7 +1537,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_IsMouseOverWeaponSwapSlot"
+        "sIsMouseOverWeaponSwapSlot"
       ],
       "usedTypes": [
         "int32_t"
@@ -1555,7 +1555,7 @@
       ]
     },
     {
-      "name": "INV_LoadBodySlotImages",
+      "name": "LoadBodySlotImages",
       "address": "004868b0",
       "lines": [
         {
@@ -1565,15 +1565,15 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_LoadBodySlotImages",
-        "ARCHIVE_LoadOverlayImageUsedInGame",
+        "LoadBodySlotImages",
+        "ArchiveLoadOverlayImageUsedInGame",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion"
       ],
       "dh": "aeaaeeec"
     },
     {
-      "name": "INV_FreeBodySlotImages",
+      "name": "FreeBodySlotImages",
       "address": "00486980",
       "lines": [
         {
@@ -1583,7 +1583,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FreeBodySlotImages",
+        "FreeBodySlotImages",
         "DC6_FreeAndDelete",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion"
@@ -1591,7 +1591,7 @@
       "dh": "980a4bd8"
     },
     {
-      "name": "Unreferenced_00486ad0",
+      "name": "ToggleImageLoadFlag",
       "address": "00486ad0",
       "lines": [
         {
@@ -1601,7 +1601,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "Unreferenced_00486ad0"
+        "ToggleImageLoadFlag"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1609,7 +1609,7 @@
       "dh": "e8dc1e18"
     },
     {
-      "name": "INV_GetGoldButtonX",
+      "name": "GetGoldButtonX",
       "address": "00486ae0",
       "lines": [
         {
@@ -1619,7 +1619,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_GetGoldButtonX",
+        "GetGoldButtonX",
         "CLIENT_CheckExpansion"
       ],
       "usedTypes": [
@@ -1628,7 +1628,7 @@
       "dh": "73e06ac7"
     },
     {
-      "name": "INV_GetGoldButtonY",
+      "name": "GetGoldButtonY",
       "address": "00486b00",
       "lines": [
         {
@@ -1638,7 +1638,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_GetGoldButtonY",
+        "GetGoldButtonY",
         "CLIENT_CheckExpansion"
       ],
       "usedTypes": [
@@ -1647,7 +1647,7 @@
       "dh": "4228fc7a"
     },
     {
-      "name": "INV_IsInteractiveMode",
+      "name": "IsInteractiveMode",
       "address": "00486b30",
       "lines": [
         {
@@ -1657,12 +1657,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_IsInteractiveMode"
+        "IsInteractiveMode"
       ],
       "dh": "9d028ae9"
     },
     {
-      "name": "INV_IsInteractiveModeEx",
+      "name": "IsInteractiveModeEx",
       "address": "00486b80",
       "lines": [
         {
@@ -1672,12 +1672,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_IsInteractiveModeEx"
+        "IsInteractiveModeEx"
       ],
       "dh": "215c5fd8"
     },
     {
-      "name": "INV_CalcGridCellFromMouse",
+      "name": "sCalcGridCellFromMouse",
       "address": "00486bd0",
       "lines": [
         {
@@ -1687,7 +1687,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_CalcGridCellFromMouse",
+        "sCalcGridCellFromMouse",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1729,7 +1729,7 @@
       ]
     },
     {
-      "name": "INV_CheckActionThrottle",
+      "name": "CheckActionThrottle",
       "address": "00486d10",
       "lines": [
         {
@@ -1739,7 +1739,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_CheckActionThrottle",
+        "CheckActionThrottle",
         "CLIENT_GetD2GSGameType",
         "TRADE_IsTradeThrottled",
         "CancelTrade",
@@ -1751,7 +1751,7 @@
       "dh": "1e5b88de"
     },
     {
-      "name": "Unreferenced_00486d70",
+      "name": "Unknown1",
       "address": "00486d70",
       "lines": [
         {
@@ -1761,12 +1761,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "Unreferenced_00486d70"
+        "Unknown1"
       ],
       "dh": "84cc9883"
     },
     {
-      "name": "INV_IsCurrentInventoryPage1Or2",
+      "name": "InvIsCurrentInventoryPage1Or2",
       "address": "00486d80",
       "lines": [
         {
@@ -1776,12 +1776,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INV_IsCurrentInventoryPage1Or2"
+        "InvIsCurrentInventoryPage1Or2"
       ],
       "dh": "f78ddc7d"
     },
     {
-      "name": "INV_IsMouseOverGoldButton",
+      "name": "sIsMouseOverGoldButton",
       "address": "00486da0",
       "lines": [
         {
@@ -1791,7 +1791,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_IsMouseOverGoldButton",
+        "sIsMouseOverGoldButton",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem"
       ],
@@ -1812,7 +1812,7 @@
       ]
     },
     {
-      "name": "INV_IsMouseOverCloseButton",
+      "name": "IsMouseOverCloseButton",
       "address": "00486e10",
       "lines": [
         {
@@ -1822,7 +1822,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_IsMouseOverCloseButton"
+        "IsMouseOverCloseButton"
       ],
       "usedTypes": [
         "int32_t"
@@ -1840,7 +1840,7 @@
       ]
     },
     {
-      "name": "INV_HandleHighResDropClick",
+      "name": "sHandleHighResDropClick",
       "address": "00486e60",
       "lines": [
         {
@@ -1850,12 +1850,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleHighResDropClick",
+        "sHandleHighResDropClick",
         "GetResolutionMode",
-        "PANEL_CalculateBeltSlotIndex",
-        "DRAW_GetTypeOfBorder",
+        "CalcBeltSlotIndex",
+        "DrawGetTypeOfBorder",
         "GetItemType",
-        "UI_DropCursorItemOnGround",
+        "DropCursorItemOnGround",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1880,7 +1880,7 @@
       ]
     },
     {
-      "name": "INV_HandleInventoryRightClick",
+      "name": "HandleInventoryRightClick",
       "address": "00486ef0",
       "lines": [
         {
@@ -1890,13 +1890,13 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleInventoryRightClick",
+        "HandleInventoryRightClick",
         "GetPlayerUnit_UI",
-        "PANEL_CalculateBeltSlotIndex",
+        "CalcBeltSlotIndex",
         "SetUIFlag",
         "INVENTORYGetHandItem",
-        "INV_IsMouseOverGoldButton",
-        "UI_ShowGoldTransactionDialog",
+        "sIsMouseOverGoldButton",
+        "ShowGoldTransactionDialog",
         "GAMEDATA_ClearQueuedClicks",
         "SMsgBreakHandlerChain"
       ],
@@ -1915,7 +1915,7 @@
       ]
     },
     {
-      "name": "INV_UpdateItemUnderCursor",
+      "name": "sUpdateItemUnderCursor",
       "address": "00487000",
       "lines": [
         {
@@ -1925,7 +1925,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_UpdateItemUnderCursor",
+        "sUpdateItemUnderCursor",
         "CLIENT_CheckExpansion",
         "GetInventoryRecordId",
         "GetUnitAndXAndY",
@@ -1975,7 +1975,7 @@
       ]
     },
     {
-      "name": "INV_UpdateBodySlotUnderCursor",
+      "name": "sUpdateBodySlotUnderCursor",
       "address": "00487230",
       "lines": [
         {
@@ -1985,7 +1985,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_UpdateBodySlotUnderCursor",
+        "sUpdateBodySlotUnderCursor",
         "INVENTORYGetHandItem",
         "GetWeaponHandedness",
         "GetItemByGridOffset",
@@ -2014,7 +2014,7 @@
       ]
     },
     {
-      "name": "INV_HandleMouseMove",
+      "name": "HandleMouseMove",
       "address": "004873a0",
       "lines": [
         {
@@ -2024,22 +2024,22 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleMouseMove",
+        "HandleMouseMove",
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "GetPlayerUnit_UI",
         "InitializeiInventoryPages",
-        "PANEL_CalculateBeltSlotIndex",
+        "CalcBeltSlotIndex",
         "IsInInventoryScreenRange",
         "INVENTORYGetHandItem",
-        "INV_UpdateItemUnderCursor",
-        "INV_UpdateBodySlotUnderCursor",
+        "sUpdateItemUnderCursor",
+        "sUpdateBodySlotUnderCursor",
         "GetUIFlag",
-        "IsInTransmogrifyScreenRange",
-        "IsInBankPageScreenRange",
+        "sIsInTransmogrifyScreenRange",
+        "sIsInBankPageScreenRange",
         "CLIENT_CheckExpansion",
-        "IsInTradepage1ScreenRange",
-        "IsInTradePage2ScreenRange"
+        "sIsInTradepage1ScreenRange",
+        "sIsInTradePage2ScreenRange"
       ],
       "usedTypes": [
         "D2GridScreenCoordinates",
@@ -2058,7 +2058,7 @@
       ]
     },
     {
-      "name": "ClickItemRight",
+      "name": "sClickItemRight",
       "address": "00487740",
       "lines": [
         {
@@ -2068,7 +2068,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "ClickItemRight",
+        "sClickItemRight",
         "CLIENT_CheckExpansion",
         "GetInventoryRecordId",
         "GetUnitAndXAndY",
@@ -2080,10 +2080,10 @@
         "IsUseable",
         "IsUnique",
         "ItemsGetLine",
-        "TEXT_OpenQuestScroll",
+        "OpenQuestScroll",
         "GetXPos",
         "GetYPos",
-        "INV_CheckActionThrottle",
+        "CheckActionThrottle",
         "GetUIFlag",
         "GetItemsTxtCode",
         "NET_D2GS_CLIENT_Send_INT_INT_INT",
@@ -2125,7 +2125,7 @@
       ]
     },
     {
-      "name": "INV_ResetHoverAndContextState",
+      "name": "ResetHoverAndContextState",
       "address": "00487990",
       "lines": [
         {
@@ -2135,12 +2135,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_ResetHoverAndContextState"
+        "ResetHoverAndContextState"
       ],
       "dh": "ca4f49f8"
     },
     {
-      "name": "INV_ClearItemDescription",
+      "name": "ClearItemDescription",
       "address": "004879d0",
       "lines": [
         {
@@ -2150,7 +2150,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_ClearItemDescription"
+        "ClearItemDescription"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -2164,7 +2164,7 @@
       ]
     },
     {
-      "name": "INV_SetShopPageFromNpc",
+      "name": "SetShopPageFromNpc",
       "address": "00487a10",
       "lines": [
         {
@@ -2174,7 +2174,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_SetShopPageFromNpc",
+        "SetShopPageFromNpc",
         "GetInteractedUnitGuid",
         "UNITS_FindClientSideUnit",
         "GetFirstItem",
@@ -2198,7 +2198,7 @@
       ]
     },
     {
-      "name": "INV_ResetInventoryState",
+      "name": "ResetInventoryState",
       "address": "00487b30",
       "lines": [
         {
@@ -2208,13 +2208,13 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_ResetInventoryState",
+        "ResetInventoryState",
         "DC6_FreeAndDelete"
       ],
       "dh": "9746c5cc"
     },
     {
-      "name": "INV_SetRefreshFlag",
+      "name": "SetRefreshFlag",
       "address": "00487b70",
       "lines": [
         {
@@ -2224,12 +2224,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_SetRefreshFlag"
+        "SetRefreshFlag"
       ],
       "dh": "a69597af"
     },
     {
-      "name": "INV_SetMercInventoryMode",
+      "name": "SetMercInventoryMode",
       "address": "00487b80",
       "lines": [
         {
@@ -2239,12 +2239,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_SetMercInventoryMode"
+        "SetMercInventoryMode"
       ],
       "dh": "ff056382"
     },
     {
-      "name": "INV_HandleShopAction",
+      "name": "sHandleShopAction",
       "address": "00487ba0",
       "lines": [
         {
@@ -2254,7 +2254,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleShopAction",
+        "sHandleShopAction",
         "ShopAction",
         "ITEM_SetItemOnHand"
       ],
@@ -2294,7 +2294,7 @@
       ]
     },
     {
-      "name": "INV_EnterShopMode",
+      "name": "EnterShopMode",
       "address": "00487be0",
       "lines": [
         {
@@ -2304,7 +2304,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_EnterShopMode",
+        "EnterShopMode",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "ITEM_SetItemOnHand"
@@ -2315,7 +2315,7 @@
       "dh": "4c11bf5b"
     },
     {
-      "name": "INV_ReturnToShopFromRepair",
+      "name": "ReturnToShopFromRepair",
       "address": "00487c20",
       "lines": [
         {
@@ -2325,7 +2325,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_ReturnToShopFromRepair",
+        "ReturnToShopFromRepair",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "ITEM_SetItemOnHand"
@@ -2336,7 +2336,7 @@
       "dh": "d3cd7b66"
     },
     {
-      "name": "INV_SetRepairMode",
+      "name": "SetRepairMode",
       "address": "00487c60",
       "lines": [
         {
@@ -2346,7 +2346,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_SetRepairMode",
+        "SetRepairMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2357,7 +2357,7 @@
       "dh": "0da415f2"
     },
     {
-      "name": "INV_TrySetRepairMode",
+      "name": "TrySetRepairMode",
       "address": "00487ca0",
       "lines": [
         {
@@ -2367,12 +2367,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_TrySetRepairMode"
+        "TrySetRepairMode"
       ],
       "dh": "a0483840"
     },
     {
-      "name": "INV_SelectDefaultNpcButton",
+      "name": "SelectDefaultNpcButton",
       "address": "00487cc0",
       "lines": [
         {
@@ -2382,7 +2382,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_SelectDefaultNpcButton",
+        "SelectDefaultNpcButton",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "ITEM_SetItemOnHand"
@@ -2394,7 +2394,7 @@
       "dh": "dcc50854"
     },
     {
-      "name": "INV_SetIdentifyMode",
+      "name": "SetIdentifyMode",
       "address": "00487d30",
       "lines": [
         {
@@ -2404,12 +2404,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_SetIdentifyMode"
+        "SetIdentifyMode"
       ],
       "dh": "0a207ae3"
     },
     {
-      "name": "INV_ExitIdentifyMode",
+      "name": "ExitIdentifyMode",
       "address": "00487d40",
       "lines": [
         {
@@ -2419,7 +2419,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_ExitIdentifyMode",
+        "ExitIdentifyMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -2462,7 +2462,7 @@
       ]
     },
     {
-      "name": "INV_SetNpcButtonBuy",
+      "name": "sSetNpcButtonBuy",
       "address": "00487e20",
       "lines": [
         {
@@ -2472,7 +2472,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_SetNpcButtonBuy"
+        "sSetNpcButtonBuy"
       ],
       "usedTypes": [
         "int32_t"
@@ -2486,7 +2486,7 @@
       ]
     },
     {
-      "name": "INV_SetNpcButtonSell",
+      "name": "sSetNpcButtonSell",
       "address": "00487e60",
       "lines": [
         {
@@ -2496,7 +2496,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_SetNpcButtonSell"
+        "sSetNpcButtonSell"
       ],
       "usedTypes": [
         "int32_t"
@@ -2510,7 +2510,7 @@
       ]
     },
     {
-      "name": "INV_ClearNpcButton",
+      "name": "sClearNpcButton",
       "address": "00487ea0",
       "lines": [
         {
@@ -2520,7 +2520,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_ClearNpcButton"
+        "sClearNpcButton"
       ],
       "usedTypes": [
         "int32_t"
@@ -2534,7 +2534,7 @@
       ]
     },
     {
-      "name": "INV_InitNpcButtonsByClass",
+      "name": "InitNpcButtonsByClass",
       "address": "00487ed0",
       "lines": [
         {
@@ -2544,13 +2544,13 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_InitNpcButtonsByClass",
-        "NPCMENU_GetCurrentShopMode",
+        "InitNpcButtonsByClass",
+        "GetCurrentShopMode",
         "GetInteractedUnitGuid",
         "UNITS_FindClientSideUnit",
-        "INV_SetNpcButtonBuy",
-        "INV_SetNpcButtonSell",
-        "INV_ClearNpcButton"
+        "sSetNpcButtonBuy",
+        "sSetNpcButtonSell",
+        "sClearNpcButton"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2559,7 +2559,7 @@
       "dh": "a53e0e45"
     },
     {
-      "name": "PANEL_ClearInvMousePosition",
+      "name": "PanelClearInvMousePosition",
       "address": "004880f0",
       "lines": [
         {
@@ -2569,12 +2569,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "PANEL_ClearInvMousePosition"
+        "PanelClearInvMousePosition"
       ],
       "dh": "a5d20e5a"
     },
     {
-      "name": "DRAW_UI_INVENTORY_Gold",
+      "name": "DrawGold",
       "address": "00488100",
       "lines": [
         {
@@ -2584,13 +2584,13 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "DRAW_UI_INVENTORY_Gold",
+        "DrawGold",
         "SetAndReturnLastFont",
         "memset",
         "GetPlayerUnit_UI",
         "StatsGetCurrentStat",
         "CLIENT_CheckExpansion",
-        "INV_IsMouseInRect",
+        "sIsMouseInRect",
         "GetLocaleString",
         "TextTooltipSetAttributes",
         "DrawText0",
@@ -2618,7 +2618,7 @@
       ]
     },
     {
-      "name": "DRAW_UI_Inventory_DrawShop",
+      "name": "DrawInventoryDrawShop",
       "address": "00488400",
       "lines": [
         {
@@ -2628,7 +2628,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "DRAW_UI_Inventory_DrawShop",
+        "DrawInventoryDrawShop",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "ITEM_SetItemOnHand",
@@ -2636,12 +2636,12 @@
         "DrawImage",
         "GetInteractedUnitGuid",
         "UNITS_FindClientSideUnit",
-        "DRAW_UI_InventoryContent",
+        "DrawInventoryContent",
         "GetBuySellBtnDC6",
         "SetAndReturnLastFont",
         "GetLocaleString",
         "DrawText0",
-        "NPCMENU_GetCurrentShopMode",
+        "GetCurrentShopMode",
         "D2WinFontDrawText"
       ],
       "usedTypes": [
@@ -2654,7 +2654,7 @@
       "dh": "4c3e99ff"
     },
     {
-      "name": "INV_DrawNpcButtonTooltip",
+      "name": "DrawNpcButtonTooltip",
       "address": "004886c0",
       "lines": [
         {
@@ -2664,7 +2664,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_DrawNpcButtonTooltip",
+        "DrawNpcButtonTooltip",
         "CONTAINER_InitializeBuffer",
         "GetPlayerUnit_UI",
         "GetInteractedUnit",
@@ -2686,7 +2686,7 @@
       "dh": "7acba8a0"
     },
     {
-      "name": "Unreferenced_00488890",
+      "name": "IsShopPage",
       "address": "00488890",
       "lines": [
         {
@@ -2696,12 +2696,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "Unreferenced_00488890"
+        "IsShopPage"
       ],
       "dh": "e255c9f6"
     },
     {
-      "name": "INV_CanReturnToShop",
+      "name": "CanReturnToShop",
       "address": "004888c0",
       "lines": [
         {
@@ -2711,7 +2711,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_CanReturnToShop",
+        "CanReturnToShop",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "GetItemType"
@@ -2722,7 +2722,7 @@
       "dh": "426759fb"
     },
     {
-      "name": "INV_HandleShopEscapeKey",
+      "name": "HandleShopEscapeKey",
       "address": "00488910",
       "lines": [
         {
@@ -2732,13 +2732,13 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleShopEscapeKey",
-        "UI_GetFlag",
+        "HandleShopEscapeKey",
+        "GetFlag",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "ITEM_SetItemOnHand",
         "SMsgBreakHandlerChain",
-        "NPCMENU_CloseShopUI"
+        "CloseShopUI"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -2753,7 +2753,7 @@
       ]
     },
     {
-      "name": "INV_HandleShopMouseMove",
+      "name": "HandleShopMouseMove",
       "address": "004889d0",
       "lines": [
         {
@@ -2763,12 +2763,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleShopMouseMove",
+        "HandleShopMouseMove",
         "GetCursorItem",
         "GetInteractedUnitGuid",
         "UNITS_FindClientSideUnit",
-        "INV_UpdateItemUnderCursor",
-        "INV_HandleMouseMove"
+        "sUpdateItemUnderCursor",
+        "HandleMouseMove"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -2785,7 +2785,7 @@
       ]
     },
     {
-      "name": "INV_HandleShopLeftClick",
+      "name": "HandleShopLeftClick",
       "address": "00488b00",
       "lines": [
         {
@@ -2795,22 +2795,22 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleShopLeftClick",
+        "HandleShopLeftClick",
         "GetCursorItem",
-        "INV_CanReturnToShop",
+        "CanReturnToShop",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "ITEM_SetItemOnHand",
         "SMsgBreakHandlerChain",
-        "NPCMENU_CloseShopUI",
+        "CloseShopUI",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "INV_ResetHoverAndContextState",
+        "ResetHoverAndContextState",
         "ShopAction",
         "UI_SetCursorToSpecialIcon",
-        "PANEL_CalculateBeltSlotIndex",
-        "INV_IsMouseOverCloseButton"
+        "CalcBeltSlotIndex",
+        "IsMouseOverCloseButton"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -2829,7 +2829,7 @@
       ]
     },
     {
-      "name": "INV_ConsumeInputEvent",
+      "name": "ConsumeInputEvent",
       "address": "00488df0",
       "lines": [
         {
@@ -2839,7 +2839,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_ConsumeInputEvent",
+        "ConsumeInputEvent",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -2854,7 +2854,7 @@
       ]
     },
     {
-      "name": "INV_UpdateNpcButtonHighlightState",
+      "name": "sUpdateNpcButtonHighlightState",
       "address": "00488e10",
       "lines": [
         {
@@ -2864,7 +2864,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_UpdateNpcButtonHighlightState"
+        "sUpdateNpcButtonHighlightState"
       ],
       "usedTypes": [
         "uint32_t"
@@ -2878,7 +2878,7 @@
       ]
     },
     {
-      "name": "INV_HandleShopEnterKey",
+      "name": "HandleShopEnterKey",
       "address": "00488e70",
       "lines": [
         {
@@ -2888,9 +2888,9 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleShopEnterKey",
-        "UI_GetFlag",
-        "NPCMENU_IsAnyNpcDialogOpen",
+        "HandleShopEnterKey",
+        "GetFlag",
+        "IsAnyNpcDialogOpen",
         "SetUIFlag",
         "SMsgBreakHandlerChain"
       ],
@@ -2906,7 +2906,7 @@
       ]
     },
     {
-      "name": "INV_HandleShopRightClick",
+      "name": "HandleShopRightClick",
       "address": "00488ec0",
       "lines": [
         {
@@ -2916,8 +2916,8 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleShopRightClick",
-        "UI_ToggleBeltRows",
+        "HandleShopRightClick",
+        "ToggleBeltRows",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -2932,7 +2932,7 @@
       ]
     },
     {
-      "name": "INV_HandleShopReturnAction",
+      "name": "HandleShopReturnAction",
       "address": "00488f10",
       "lines": [
         {
@@ -2942,18 +2942,18 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleShopReturnAction",
+        "HandleShopReturnAction",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "GetItemType",
         "ITEM_SetItemOnHand",
-        "INV_UpdateNpcButtonHighlightState",
+        "sUpdateNpcButtonHighlightState",
         "UI_SetCursorToSpecialIcon",
         "GetInteractedUnitGuid",
         "UNITS_FindClientSideUnit",
         "GetMouseX",
         "GetMouseY",
-        "INV_UpdateItemUnderCursor"
+        "sUpdateItemUnderCursor"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2962,7 +2962,7 @@
       "dh": "adb3d05e"
     },
     {
-      "name": "INV_HandleInventoryMouseMove",
+      "name": "HandleInventoryMouseMove",
       "address": "00489060",
       "lines": [
         {
@@ -2972,8 +2972,8 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleInventoryMouseMove",
-        "INV_HandleMouseMove"
+        "HandleInventoryMouseMove",
+        "HandleMouseMove"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -2987,7 +2987,7 @@
       ]
     },
     {
-      "name": "INV_HandleInventoryLeftClick",
+      "name": "HandleInventoryLeftClick",
       "address": "004890b0",
       "lines": [
         {
@@ -2997,9 +2997,9 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleInventoryLeftClick",
+        "HandleInventoryLeftClick",
         "SMsgBreakHandlerChain",
-        "thunk_NPCSHOP_IsRepairTabActive"
+        "NPCShopIsRepairTabActiveThunk"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -3014,7 +3014,7 @@
       ]
     },
     {
-      "name": "INV_HandleInventoryLeftDown",
+      "name": "HandleInventoryLeftDown",
       "address": "00489190",
       "lines": [
         {
@@ -3024,7 +3024,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleInventoryLeftDown",
+        "HandleInventoryLeftDown",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -3041,7 +3041,7 @@
       ]
     },
     {
-      "name": "INV_LoadShopTabImages",
+      "name": "LoadShopTabImages",
       "address": "00489220",
       "lines": [
         {
@@ -3051,7 +3051,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_LoadShopTabImages",
+        "LoadShopTabImages",
         "SStrPrintf",
         "IMAGE_LoadDC6Ex",
         "D2CheckExpansionGame",
@@ -3060,7 +3060,7 @@
       "dh": "4ac1efb6"
     },
     {
-      "name": "INV_FreeShopTabImages",
+      "name": "FreeShopTabImages",
       "address": "004892f0",
       "lines": [
         {
@@ -3070,14 +3070,14 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FreeShopTabImages",
+        "FreeShopTabImages",
         "DC6_FreeAndDelete",
         "CLIENT_CheckExpansion"
       ],
       "dh": "b130d390"
     },
     {
-      "name": "INV_InitTradeMode",
+      "name": "InitTradeMode",
       "address": "00489360",
       "lines": [
         {
@@ -3087,7 +3087,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_InitTradeMode",
+        "InitTradeMode",
         "SOUND_PlaySound",
         "TypeOfUiOverlayOverWorld",
         "SStrPrintf",
@@ -3105,7 +3105,7 @@
       ]
     },
     {
-      "name": "INV_IsMouseOverAcceptTradeBtn",
+      "name": "sIsMouseOverAcceptTradeBtn",
       "address": "00489430",
       "lines": [
         {
@@ -3115,7 +3115,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_IsMouseOverAcceptTradeBtn"
+        "sIsMouseOverAcceptTradeBtn"
       ],
       "usedTypes": [
         "int32_t"
@@ -3133,7 +3133,7 @@
       ]
     },
     {
-      "name": "INV_IsMouseOverCancelTradeBtn",
+      "name": "sIsMouseOverCancelTradeBtn",
       "address": "00489480",
       "lines": [
         {
@@ -3143,7 +3143,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_IsMouseOverCancelTradeBtn"
+        "sIsMouseOverCancelTradeBtn"
       ],
       "usedTypes": [
         "int32_t"
@@ -3161,7 +3161,7 @@
       ]
     },
     {
-      "name": "INV_HandleTradeMouseMove",
+      "name": "HandleTradeMouseMove",
       "address": "004894d0",
       "lines": [
         {
@@ -3171,9 +3171,9 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleTradeMouseMove",
-        "INV_HandleMouseMove",
-        "INV_ResetHoverAndContextState",
+        "HandleTradeMouseMove",
+        "HandleMouseMove",
+        "ResetHoverAndContextState",
         "TextTooltipSetAttributes"
       ],
       "usedTypes": [
@@ -3188,7 +3188,7 @@
       ]
     },
     {
-      "name": "INV_HandleTradeLeftClick",
+      "name": "HandleTradeLeftClick",
       "address": "00489580",
       "lines": [
         {
@@ -3198,18 +3198,18 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleTradeLeftClick",
+        "HandleTradeLeftClick",
         "GetPlayerUnit_UI",
-        "PANEL_CalculateBeltSlotIndex",
+        "CalcBeltSlotIndex",
         "INVENTORYGetHandItem",
-        "INV_IsMouseOverCloseButton",
-        "TRADE_CloseTrade",
+        "IsMouseOverCloseButton",
+        "CloseTrade",
         "SMsgBreakHandlerChain",
         "CancelTrade",
-        "INV_IsMouseOverAcceptTradeBtn",
-        "INV_IsMouseOverCancelTradeBtn",
-        "INV_IsMouseOverGoldButton",
-        "UI_ShowGoldTransactionDialog",
+        "sIsMouseOverAcceptTradeBtn",
+        "sIsMouseOverCancelTradeBtn",
+        "sIsMouseOverGoldButton",
+        "ShowGoldTransactionDialog",
         "AcceptTrade"
       ],
       "usedTypes": [
@@ -3227,7 +3227,7 @@
       ]
     },
     {
-      "name": "INV_HandleTradeRightClick",
+      "name": "HandleTradeRightClick",
       "address": "00489770",
       "lines": [
         {
@@ -3237,7 +3237,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleTradeRightClick",
+        "HandleTradeRightClick",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -3252,7 +3252,7 @@
       ]
     },
     {
-      "name": "INV_HandleTradeEscapeKey",
+      "name": "HandleTradeEscapeKey",
       "address": "004897a0",
       "lines": [
         {
@@ -3262,10 +3262,10 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleTradeEscapeKey",
+        "HandleTradeEscapeKey",
         "SMsgBreakHandlerChain",
-        "UI_GetFlag",
-        "TRADE_CloseTrade"
+        "GetFlag",
+        "CloseTrade"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -3279,7 +3279,7 @@
       ]
     },
     {
-      "name": "INV_PlayTradeStatusSound",
+      "name": "PlayTradeStatusSound",
       "address": "004897e0",
       "lines": [
         {
@@ -3289,7 +3289,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_PlayTradeStatusSound",
+        "PlayTradeStatusSound",
         "SOUND_PlaySound"
       ],
       "usedTypes": [
@@ -3309,7 +3309,7 @@
       ]
     },
     {
-      "name": "INV_IsShopBuySellMode",
+      "name": "IsShopBuySellMode",
       "address": "00489840",
       "lines": [
         {
@@ -3319,12 +3319,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_IsShopBuySellMode"
+        "IsShopBuySellMode"
       ],
       "dh": "3e9e66cb"
     },
     {
-      "name": "INV_IsRepairMode",
+      "name": "IsRepairMode",
       "address": "00489860",
       "lines": [
         {
@@ -3334,7 +3334,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_IsRepairMode"
+        "IsRepairMode"
       ],
       "usedTypes": [
         "uint32_t"
@@ -3342,7 +3342,7 @@
       "dh": "a1aab70e"
     },
     {
-      "name": "INV_GetGambleFlag",
+      "name": "GetGambleFlag",
       "address": "00489870",
       "lines": [
         {
@@ -3352,12 +3352,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_GetGambleFlag"
+        "GetGambleFlag"
       ],
       "dh": "31e2b63b"
     },
     {
-      "name": "INV_StashOpened",
+      "name": "StashOpened",
       "address": "00489880",
       "lines": [
         {
@@ -3367,12 +3367,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_StashOpened"
+        "StashOpened"
       ],
       "dh": "2bc33c78"
     },
     {
-      "name": "INV_StashOpenedWithGold",
+      "name": "StashOpenedWithGold",
       "address": "004898a0",
       "lines": [
         {
@@ -3382,7 +3382,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_StashOpenedWithGold",
+        "StashOpenedWithGold",
         "SetUIFlag"
       ],
       "dh": "c75d71e7",
@@ -3394,7 +3394,7 @@
       ]
     },
     {
-      "name": "INV_SetInventoryActive",
+      "name": "SetInventoryActive",
       "address": "004898d0",
       "lines": [
         {
@@ -3404,7 +3404,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_SetInventoryActive"
+        "SetInventoryActive"
       ],
       "usedTypes": [
         "int32_t"
@@ -3418,7 +3418,7 @@
       ]
     },
     {
-      "name": "INV_IsMouseOverStashCloseBtn",
+      "name": "sIsMouseOverStashCloseBtn",
       "address": "00489920",
       "lines": [
         {
@@ -3428,7 +3428,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_IsMouseOverStashCloseBtn",
+        "sIsMouseOverStashCloseBtn",
         "CLIENT_CheckExpansion"
       ],
       "usedTypes": [
@@ -3447,7 +3447,7 @@
       ]
     },
     {
-      "name": "INV_IsMouseOverStashGoldBtn",
+      "name": "sIsMouseOverStashGoldBtn",
       "address": "00489980",
       "lines": [
         {
@@ -3457,9 +3457,9 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_IsMouseOverStashGoldBtn",
+        "sIsMouseOverStashGoldBtn",
         "CLIENT_CheckExpansion",
-        "INV_GetGoldButtonY"
+        "GetGoldButtonY"
       ],
       "usedTypes": [
         "int32_t"
@@ -3477,7 +3477,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00489a10",
+      "name": "CloseStash3",
       "address": "00489a10",
       "lines": [
         {
@@ -3487,14 +3487,14 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "Unreferenced_00489a10",
+        "CloseStash3",
         "SetUIFlag",
         "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT"
       ],
       "dh": "210bced4"
     },
     {
-      "name": "INV_HandleStashMouseMove",
+      "name": "HandleStashMouseMove",
       "address": "00489a30",
       "lines": [
         {
@@ -3504,10 +3504,10 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleStashMouseMove",
-        "IsInBankPageScreenRange",
+        "HandleStashMouseMove",
+        "sIsInBankPageScreenRange",
         "TextTooltipSetAttributes",
-        "INV_HandleMouseMove"
+        "HandleMouseMove"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -3522,7 +3522,7 @@
       ]
     },
     {
-      "name": "INV_HandleStashLeftClick",
+      "name": "HandleStashLeftClick",
       "address": "00489ac0",
       "lines": [
         {
@@ -3532,19 +3532,19 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleStashLeftClick",
+        "HandleStashLeftClick",
         "GetPlayerUnit_UI",
-        "PANEL_GetBeltSlotHoverFlag",
-        "PANEL_CalculateBeltSlotIndex",
+        "GetBeltSlotHoverFlag",
+        "CalcBeltSlotIndex",
         "INVENTORYGetHandItem",
-        "INV_IsMouseOverCloseButton",
+        "IsMouseOverCloseButton",
         "SetUIFlag",
-        "INV_IsMouseOverStashGoldBtn",
+        "sIsMouseOverStashGoldBtn",
         "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT",
         "SMsgBreakHandlerChain",
-        "INV_IsMouseOverGoldButton",
-        "UI_ShowGoldTransactionDialog",
-        "INV_IsMouseOverStashCloseBtn"
+        "sIsMouseOverGoldButton",
+        "ShowGoldTransactionDialog",
+        "sIsMouseOverStashCloseBtn"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -3561,7 +3561,7 @@
       ]
     },
     {
-      "name": "INV_PanelKeyNoOp_Unref_00489cd0",
+      "name": "PanelKeyNoOp",
       "address": "00489cd0",
       "lines": [
         {
@@ -3571,7 +3571,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_PanelKeyNoOp_Unref_00489cd0"
+        "PanelKeyNoOp"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -3585,7 +3585,7 @@
       ]
     },
     {
-      "name": "INV_HandleStashEscapeKey",
+      "name": "HandleStashEscapeKey",
       "address": "00489ce0",
       "lines": [
         {
@@ -3595,9 +3595,9 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleStashEscapeKey",
+        "HandleStashEscapeKey",
         "SMsgBreakHandlerChain",
-        "UI_GetFlag",
+        "GetFlag",
         "SetUIFlag",
         "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT"
       ],
@@ -3613,7 +3613,7 @@
       ]
     },
     {
-      "name": "INV_HandleStashRightClick",
+      "name": "HandleStashRightClick",
       "address": "00489d70",
       "lines": [
         {
@@ -3623,8 +3623,8 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleStashRightClick",
-        "UI_ToggleBeltRows",
+        "HandleStashRightClick",
+        "ToggleBeltRows",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -3639,7 +3639,7 @@
       ]
     },
     {
-      "name": "INV_SetStashNpcGuid",
+      "name": "SetStashNpcGuid",
       "address": "00489da0",
       "lines": [
         {
@@ -3649,7 +3649,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_SetStashNpcGuid",
+        "SetStashNpcGuid",
         "UnitGetRoom",
         "GetPlayerUnit_UI",
         "DrlgRoomGetLevelIdFromRoom",
@@ -3688,7 +3688,7 @@
       "dh": "1e535870"
     },
     {
-      "name": "INV_LoadStashImages",
+      "name": "LoadStashImages",
       "address": "00489e50",
       "lines": [
         {
@@ -3698,7 +3698,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_LoadStashImages",
+        "LoadStashImages",
         "SStrPrintf",
         "IMAGE_LoadDC6Ex",
         "D2CheckExpansionGame"
@@ -3706,7 +3706,7 @@
       "dh": "0214d8df"
     },
     {
-      "name": "INV_FreeStashImages",
+      "name": "FreeStashImages",
       "address": "00489ee0",
       "lines": [
         {
@@ -3716,7 +3716,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FreeStashImages",
+        "FreeStashImages",
         "SetUIFlag",
         "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT",
         "DC6_FreeAndDelete"
@@ -3741,7 +3741,7 @@
       "dh": "68507f6b"
     },
     {
-      "name": "INV_IsMouseOverTransmuteBtn",
+      "name": "sIsMouseOverTransmuteBtn",
       "address": "00489fb0",
       "lines": [
         {
@@ -3751,7 +3751,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_IsMouseOverTransmuteBtn"
+        "sIsMouseOverTransmuteBtn"
       ],
       "usedTypes": [
         "int32_t"
@@ -3769,7 +3769,7 @@
       ]
     },
     {
-      "name": "CheckSomeCoords",
+      "name": "sCheckSomeCoords",
       "address": "0048a000",
       "lines": [
         {
@@ -3779,7 +3779,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "CheckSomeCoords"
+        "sCheckSomeCoords"
       ],
       "usedTypes": [
         "int32_t"
@@ -3844,7 +3844,7 @@
       ]
     },
     {
-      "name": "INV_HandleCubeMouseMove",
+      "name": "HandleCubeMouseMove",
       "address": "0048a0f0",
       "lines": [
         {
@@ -3854,9 +3854,9 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleCubeMouseMove",
+        "HandleCubeMouseMove",
         "TextTooltipSetAttributes",
-        "INV_HandleMouseMove"
+        "HandleMouseMove"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -3870,7 +3870,7 @@
       ]
     },
     {
-      "name": "INV_HandleCubeLeftClick",
+      "name": "HandleCubeLeftClick",
       "address": "0048a190",
       "lines": [
         {
@@ -3880,18 +3880,18 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleCubeLeftClick",
+        "HandleCubeLeftClick",
         "GetPlayerUnit_UI",
-        "PANEL_GetBeltSlotHoverFlag",
+        "GetBeltSlotHoverFlag",
         "INVENTORYGetHandItem",
-        "INV_IsMouseOverCloseButton",
+        "IsMouseOverCloseButton",
         "SetUIFlag",
         "CloseCube",
-        "CheckSomeCoords",
+        "sCheckSomeCoords",
         "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT",
-        "PANEL_CalculateBeltSlotIndex",
-        "INV_IsMouseOverGoldButton",
-        "UI_ShowGoldTransactionDialog",
+        "CalcBeltSlotIndex",
+        "sIsMouseOverGoldButton",
+        "ShowGoldTransactionDialog",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -3910,7 +3910,7 @@
       ]
     },
     {
-      "name": "INV_HandleCubeRightClick",
+      "name": "HandleCubeRightClick",
       "address": "0048a3b0",
       "lines": [
         {
@@ -3920,7 +3920,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleCubeRightClick",
+        "HandleCubeRightClick",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -3935,7 +3935,7 @@
       ]
     },
     {
-      "name": "INV_HandleCubeEscapeKey",
+      "name": "HandleCubeEscapeKey",
       "address": "0048a3e0",
       "lines": [
         {
@@ -3945,10 +3945,10 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleCubeEscapeKey",
+        "HandleCubeEscapeKey",
         "SMsgBreakHandlerChain",
         "GetUIFlag",
-        "UI_GetFlag",
+        "GetFlag",
         "CloseCube"
       ],
       "usedTypes": [
@@ -3980,7 +3980,7 @@
       "dh": "f5e6b5bb"
     },
     {
-      "name": "INV_LoadCubeImages",
+      "name": "LoadCubeImages",
       "address": "0048a4b0",
       "lines": [
         {
@@ -3990,14 +3990,14 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_LoadCubeImages",
+        "LoadCubeImages",
         "SStrPrintf",
         "IMAGE_LoadDC6Ex"
       ],
       "dh": "40a810ea"
     },
     {
-      "name": "INV_FreeCubeImages",
+      "name": "FreeCubeImages",
       "address": "0048a500",
       "lines": [
         {
@@ -4007,14 +4007,14 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FreeCubeImages",
+        "FreeCubeImages",
         "CloseCube",
         "DC6_FreeAndDelete"
       ],
       "dh": "4ad796c2"
     },
     {
-      "name": "INV_StartCubeTransmuteAnim",
+      "name": "StartCubeTransmuteAnim",
       "address": "0048a540",
       "lines": [
         {
@@ -4024,7 +4024,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_StartCubeTransmuteAnim",
+        "StartCubeTransmuteAnim",
         "GetQuestInfo",
         "GetQuestState",
         "SetQuestState",
@@ -4046,7 +4046,7 @@
       ]
     },
     {
-      "name": "INV_FreeItemGfxCache",
+      "name": "FreeItemGfxCache",
       "address": "0048a600",
       "lines": [
         {
@@ -4056,13 +4056,13 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FreeItemGfxCache",
+        "FreeItemGfxCache",
         "DC6_FreeAndDelete"
       ],
       "dh": "b4a1d032"
     },
     {
-      "name": "INV_HandleGambleMessage",
+      "name": "HandleGambleMessage",
       "address": "0048a630",
       "lines": [
         {
@@ -4072,11 +4072,11 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleGambleMessage",
+        "HandleGambleMessage",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "ITEM_SetItemOnHand",
-        "TEXT_HandleEventMessagePacket"
+        "HandleEventMessagePacket"
       ],
       "usedTypes": [
         "D2Packet0x5aEventStructure",
@@ -4085,7 +4085,7 @@
       "dh": "1eefafcb"
     },
     {
-      "name": "INV_ResetOverlayFlag",
+      "name": "ResetOverlayFlag",
       "address": "0048a680",
       "lines": [
         {
@@ -4095,12 +4095,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_ResetOverlayFlag"
+        "ResetOverlayFlag"
       ],
       "dh": "5942b68a"
     },
     {
-      "name": "INV_HasItemToDescribe",
+      "name": "InvHasItemToDescribe",
       "address": "0048a690",
       "lines": [
         {
@@ -4110,7 +4110,7 @@
       ],
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
-        "INV_HasItemToDescribe"
+        "InvHasItemToDescribe"
       ],
       "usedTypes": [
         "uint32_t"
@@ -4118,7 +4118,7 @@
       "dh": "2736712b"
     },
     {
-      "name": "INV_ResetShopState",
+      "name": "ResetShopState",
       "address": "0048a6a0",
       "lines": [
         {
@@ -4128,7 +4128,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_ResetShopState",
+        "ResetShopState",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "ITEM_SetItemOnHand"
@@ -4139,7 +4139,7 @@
       "dh": "13cdc04a"
     },
     {
-      "name": "INV_SetItemDescPending",
+      "name": "SetItemDescPending",
       "address": "0048a6e0",
       "lines": [
         {
@@ -4149,12 +4149,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_SetItemDescPending"
+        "SetItemDescPending"
       ],
       "dh": "04e47e82"
     },
     {
-      "name": "INV_ClearItemDescPending",
+      "name": "ClearItemDescPending",
       "address": "0048a6f0",
       "lines": [
         {
@@ -4164,12 +4164,12 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_ClearItemDescPending"
+        "ClearItemDescPending"
       ],
       "dh": "888ce209"
     },
     {
-      "name": "INV_ToggleExpansionTab",
+      "name": "ToggleExpansionTab",
       "address": "0048a700",
       "lines": [
         {
@@ -4179,14 +4179,14 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_ToggleExpansionTab",
+        "ToggleExpansionTab",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion"
       ],
       "dh": "68a96cac"
     },
     {
-      "name": "INV_SwapWeaponSet",
+      "name": "SwapWeaponSet",
       "address": "0048a730",
       "lines": [
         {
@@ -4196,7 +4196,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_SwapWeaponSet",
+        "SwapWeaponSet",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
         "SOUND_PlaySound",
@@ -4212,7 +4212,7 @@
       "dh": "a1e84e8c"
     },
     {
-      "name": "INV_IsMouseInRectLTRB",
+      "name": "IsMouseInRectLTRB",
       "address": "0048a790",
       "lines": [
         {
@@ -4222,7 +4222,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_IsMouseInRectLTRB",
+        "IsMouseInRectLTRB",
         "GetMouseX",
         "GetMouseY"
       ],
@@ -4250,7 +4250,7 @@
       ]
     },
     {
-      "name": "INV_DrawHirelingName",
+      "name": "DrawHirelingName",
       "address": "0048a7d0",
       "lines": [
         {
@@ -4260,7 +4260,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_DrawHirelingName",
+        "DrawHirelingName",
         "SetAndReturnLastFont",
         "GetName",
         "strncpy",
@@ -4281,7 +4281,7 @@
       ]
     },
     {
-      "name": "INV_DrawHirelingStatLabels",
+      "name": "DrawHirelingStatLabels",
       "address": "0048a890",
       "lines": [
         {
@@ -4291,13 +4291,13 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_DrawHirelingStatLabels",
+        "DrawHirelingStatLabels",
         "SetAndReturnLastFont",
         "GetLocaleString",
         "strncpy",
-        "UI_AppendColorCodeToString",
+        "AppendColorCodeToString",
         "D2WinFontDrawText",
-        "UI_DrawTextCentered"
+        "DrawTextCentered"
       ],
       "usedTypes": [
         "WCHAR",
@@ -4306,7 +4306,7 @@
       "dh": "2080a5bc"
     },
     {
-      "name": "INV_DrawHirelingStats",
+      "name": "sDrawHirelingStats",
       "address": "0048a990",
       "lines": [
         {
@@ -4316,7 +4316,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_DrawHirelingStats",
+        "sDrawHirelingStats",
         "SetAndReturnLastFont",
         "StatsGetCurrentStat",
         "GetUnitStat",
@@ -4350,7 +4350,7 @@
         "TextCalcTextDimensions",
         "DrawText0",
         "D2WinFontDrawText",
-        "UI_DrawTextCentered"
+        "DrawTextCentered"
       ],
       "usedTypes": [
         "D2DifficultyLevelsTxt",
@@ -4372,7 +4372,7 @@
       ]
     },
     {
-      "name": "INV_DrawHirelingEmptySlots",
+      "name": "DrawHirelingEmptySlots",
       "address": "0048b0a0",
       "lines": [
         {
@@ -4382,7 +4382,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_DrawHirelingEmptySlots",
+        "DrawHirelingEmptySlots",
         "memset",
         "GetItemByGridOffset",
         "DrawImage",
@@ -4402,7 +4402,7 @@
       ]
     },
     {
-      "name": "INV_CanHirelingEquipItem",
+      "name": "sCanHirelingEquipItem",
       "address": "0048b290",
       "lines": [
         {
@@ -4412,7 +4412,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_CanHirelingEquipItem",
+        "sCanHirelingEquipItem",
         "CLIENT_CheckExpansion",
         "CheckItemFlag",
         "ITEMSIsA",
@@ -4443,7 +4443,7 @@
       ]
     },
     {
-      "name": "INV_DrawHirelingCursorHighlight",
+      "name": "DrawHirelingCursorHighlight",
       "address": "0048b3f0",
       "lines": [
         {
@@ -4453,14 +4453,14 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_DrawHirelingCursorHighlight",
+        "DrawHirelingCursorHighlight",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "GetMouseX",
         "GetMouseY",
         "GetItemsTxtWidthAndHeight",
         "CheckBodyLocationFit",
-        "INV_CanHirelingEquipItem",
+        "sCanHirelingEquipItem",
         "CheckEquipRequirements",
         "D2GFX_DrawSolidRectExBySize"
       ],
@@ -4479,7 +4479,7 @@
       ]
     },
     {
-      "name": "INV_DrawHirelingEquippedItems",
+      "name": "sDrawHirelingEquippedItems",
       "address": "0048b540",
       "lines": [
         {
@@ -4489,14 +4489,14 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_DrawHirelingEquippedItems",
+        "sDrawHirelingEquippedItems",
         "GetItemByGridOffset",
         "GetItemsTxtWidthAndHeight",
         "DrawItemGfx",
         "GetItemsTxtHasInv",
         "GetMaxSockCount",
         "CheckItemFlag",
-        "INV_DrawSocketedItems"
+        "DrawSocketedItems"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -4513,7 +4513,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0048b640",
+      "name": "GetMercenaryUnit",
       "address": "0048b640",
       "lines": [
         {
@@ -4523,7 +4523,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "Unreferenced_0048b640",
+        "GetMercenaryUnit",
         "GetPlayerUnit_UI",
         "GetRosterPetGUID",
         "UNITS_FindClientSideUnit",
@@ -4535,7 +4535,7 @@
       "dh": "7003c783"
     },
     {
-      "name": "INV_HandleMercInvLeftDown",
+      "name": "HandleMercInvLeftDown",
       "address": "0048b680",
       "lines": [
         {
@@ -4545,7 +4545,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleMercInvLeftDown",
+        "HandleMercInvLeftDown",
         "GetPlayerUnit_UI",
         "GetRosterPetGUID",
         "UNITS_FindClientSideUnit",
@@ -4569,7 +4569,7 @@
       ]
     },
     {
-      "name": "INV_HandleMercInvLeftClick",
+      "name": "HandleMercInvLeftClick",
       "address": "0048b7c0",
       "lines": [
         {
@@ -4579,7 +4579,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleMercInvLeftClick",
+        "HandleMercInvLeftClick",
         "GetPlayerUnit_UI",
         "GetRosterPetGUID",
         "UNITS_FindClientSideUnit",
@@ -4590,7 +4590,7 @@
         "INVENTORYGetHandItem",
         "CheckBodyLocationFit",
         "CheckEquipRequirements",
-        "INV_CanHirelingEquipItem",
+        "sCanHirelingEquipItem",
         "ITEM_RemoveClientSide",
         "SOUND_GetIdFromUnit",
         "SOUND_PlaySound",
@@ -4616,7 +4616,7 @@
       ]
     },
     {
-      "name": "INV_HandleMercInvMouseMove",
+      "name": "HandleMercInvMouseMove",
       "address": "0048ba50",
       "lines": [
         {
@@ -4626,14 +4626,14 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleMercInvMouseMove",
+        "HandleMercInvMouseMove",
         "GetPlayerUnit_UI",
         "GetRosterPetGUID",
         "UNITS_FindClientSideUnit",
         "GetMouseX",
         "GetMouseY",
-        "INV_IsMouseInRectLTRB",
-        "INV_ResetHoverAndContextState",
+        "IsMouseInRectLTRB",
+        "ResetHoverAndContextState",
         "INVENTORYGetHandItem",
         "GetItemByGridOffset",
         "SetUIFlag"
@@ -4685,7 +4685,7 @@
       ]
     },
     {
-      "name": "INV_DrawRecipeScroll",
+      "name": "DrawRecipeScroll",
       "address": "0048bc10",
       "lines": [
         {
@@ -4695,10 +4695,10 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_DrawRecipeScroll",
+        "DrawRecipeScroll",
         "CLIENT_CheckExpansion",
         "GetUIFlag",
-        "ARCHIVE_LoadOverlayImageUsedInGame",
+        "ArchiveLoadOverlayImageUsedInGame",
         "memset",
         "DrawImage",
         "SetAndReturnLastFont",
@@ -4712,7 +4712,7 @@
       "dh": "b30d311a"
     },
     {
-      "name": "INV_HandleRecipeScrollClick",
+      "name": "HandleRecipeScrollClick",
       "address": "0048bd80",
       "lines": [
         {
@@ -4722,7 +4722,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleRecipeScrollClick",
+        "HandleRecipeScrollClick",
         "GetMouseX",
         "GetMouseY",
         "SetUIFlag",
@@ -4741,7 +4741,7 @@
       ]
     },
     {
-      "name": "INV_PanelKeyNoOp",
+      "name": "PanelKeyNoOp2",
       "address": "0048bdf0",
       "lines": [
         {
@@ -4751,7 +4751,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_PanelKeyNoOp"
+        "PanelKeyNoOp2"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -4765,7 +4765,7 @@
       ]
     },
     {
-      "name": "INV_ExtractTextBetweenBrackets",
+      "name": "ExtractTextBetweenBrackets",
       "address": "0048be00",
       "lines": [
         {
@@ -4775,7 +4775,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_ExtractTextBetweenBrackets",
+        "ExtractTextBetweenBrackets",
         "strstr",
         "strlen",
         "strncpy",
@@ -4812,7 +4812,7 @@
         "wsprintf",
         "strcpy",
         "FindWideChar",
-        "INV_ExtractTextBetweenBrackets",
+        "ExtractTextBetweenBrackets",
         "CONTAINER_InitializeBuffer",
         "strncpy",
         "INV_SubstituteFormatToken"
@@ -4854,7 +4854,7 @@
         "SStrPrintf",
         "win2Unicode",
         "GetItemDataPlayerName",
-        "INV_GetInventoryPageName",
+        "sGetInventoryPageName",
         "GetLanguageCode",
         "Personalize",
         "ItemItemsInItem",
@@ -4864,7 +4864,7 @@
         "toUnicode",
         "strlen",
         "GetSetItemsLine",
-        "INV_FormatPlayerNameWithBase",
+        "sFormatPlayerNameWithBase",
         "GetRarePrefix",
         "RareAffixesGetLine",
         "GetRareSuffix",
@@ -4872,7 +4872,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "INV_FormatPlayerNameOnItem",
+        "sFormatPlayerNameOnItem",
         "MoveArgumentToEAX",
         "StatsGetCurrentStat",
         "GetDificulity"
@@ -4911,7 +4911,7 @@
       ]
     },
     {
-      "name": "INV_FormatItemTooltipWithCost",
+      "name": "sFormatItemTooltipWithCost",
       "address": "0048cea0",
       "lines": [
         {
@@ -4921,13 +4921,13 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_FormatItemTooltipWithCost",
+        "sFormatItemTooltipWithCost",
         "GetLocaleString",
         "strcpy",
         "CheckItemFlag",
         "toUnicode",
         "AppendAsWideChar",
-        "NPCMENU_CalculateItemTransactionCost"
+        "CalcItemTransactionCost"
       ],
       "usedTypes": [
         "WCHAR",
@@ -4947,7 +4947,7 @@
       ]
     },
     {
-      "name": "INV_ShowBookTooltip",
+      "name": "ShowBookTooltip",
       "address": "0048cff0",
       "lines": [
         {
@@ -4957,16 +4957,16 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_ShowBookTooltip",
+        "ShowBookTooltip",
         "GetLocaleString",
         "GetItemDataType",
         "ItemsGetLine",
-        "AppendQuanity",
+        "sAppendQuanity",
         "toUnicode",
         "CONTAINER_InitializeBuffer",
         "GetItemName",
         "MoveArgumentToEAX",
-        "INV_FormatItemTooltipWithCost",
+        "sFormatItemTooltipWithCost",
         "strcpy",
         "TextCalcTextDimensions",
         "TextTooltipSetAttributes",
@@ -4985,7 +4985,7 @@
       "dh": "89f3430b"
     },
     {
-      "name": "ITEM_BuildSetItemTooltip",
+      "name": "ItemBuildSetItemTooltip",
       "address": "0048d1d0",
       "lines": [
         {
@@ -4995,7 +4995,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "ITEM_BuildSetItemTooltip",
+        "ItemBuildSetItemTooltip",
         "GetLocaleString",
         "GetMercType",
         "GetPlayerUnit_UI",
@@ -5010,35 +5010,35 @@
         "strcpy",
         "toUnicode",
         "CheckEquipRequirements",
-        "INV_FormatDurabilityText",
+        "sFormatDurabilityText",
         "GetRequiredLevel",
-        "INV_FormatStackCountText",
+        "sFormatStackCountText",
         "ITEMSIsA",
         "UnitGetStatValueUnchecked",
         "D2ApplyPercent",
         "CheckItemFlag",
-        "INV_FormatReqStrText",
-        "INV_FormatReqDexText",
+        "sFormatReqStrText",
+        "sFormatReqDexText",
         "AppendAsWideChar",
         "ItemTypesGetClass",
-        "INV_FormatAttackSpeedText",
+        "sFormatAttackSpeedText",
         "GetMinDamageFromUnit",
         "GetMaxDamageFromUnit",
-        "szPrintfBuffer",
+        "PrintfBuffer",
         "ItemTypesCheckClass",
-        "INV_FormatDefenseRangeText",
-        "INV_FormatBlockChanceText",
+        "sFormatDefenseRangeText",
+        "sFormatBlockChanceText",
         "GetDefenseFromUnit",
-        "INV_FormatArmorClassText",
+        "FormatArmorClassText",
         "GetItemName",
         "CONTAINER_InitializeBuffer",
-        "INV_FormatEtherealSocketedText",
-        "SKILLDESC_AppendStatBuffText",
-        "SKILLDESC_AppendItemBuffText",
-        "SKILLDESC_AppendSetBonusTextByStateValue",
-        "GetSetItem",
+        "sFormatEtherealSocketedText",
+        "AppendStatBuffText",
+        "AppendItemBuffText",
+        "AppendSetBonusTextByStateValue",
+        "sGetSetItem",
         "wsprintf",
-        "NPCMENU_CalculateItemTransactionCost",
+        "CalcItemTransactionCost",
         "MoveArgumentToEAX",
         "TextCalcTextDimensions",
         "TextTooltipSetAttributes"
@@ -5064,7 +5064,7 @@
       ]
     },
     {
-      "name": "INV_ShowTransmogrifyTooltip",
+      "name": "ShowTransmogrifyTooltip",
       "address": "0048db80",
       "lines": [
         {
@@ -5074,7 +5074,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_ShowTransmogrifyTooltip",
+        "ShowTransmogrifyTooltip",
         "GetLocaleString",
         "CheckItemsTxtTransmogrify",
         "ItemsGetLine",
@@ -5084,7 +5084,7 @@
         "CONTAINER_InitializeBuffer",
         "GetItemName",
         "MoveArgumentToEAX",
-        "INV_FormatItemTooltipWithCost",
+        "sFormatItemTooltipWithCost",
         "TextCalcTextDimensions",
         "TextTooltipSetAttributes",
         "GetInstructionPointer",
@@ -5114,66 +5114,66 @@
         "LoadItemDesc",
         "GetLocaleString",
         "GetPlayerUnit_UI",
-        "PANEL_GetBeltSlotHoverFlag",
+        "GetBeltSlotHoverFlag",
         "GetUIFlag",
         "GetMouseX",
         "GetMouseY",
         "TextTooltipSetAttributes",
-        "NPCMENU_IsAnyNpcDialogOpen",
+        "IsAnyNpcDialogOpen",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
-        "INV_IsMouseOverWeaponSwapSlot",
+        "sIsMouseOverWeaponSwapSlot",
         "CONTAINER_InitializeBuffer",
         "strcpy",
-        "CMD_GetKeyForCommand",
+        "GetKeyForCommand",
         "toUnicode",
-        "CMD_GetKeyDescForCommand",
+        "GetKeyDescForCommand",
         "INVENTORYGetHandItem",
         "CheckDoItemBelongToInventory",
-        "NPCMENU_GetCurrentShopMode",
+        "GetCurrentShopMode",
         "GetItemQuality",
         "GetItemType",
         "CheckItemsTxtTransmogrify",
-        "INV_ShowTransmogrifyTooltip",
+        "ShowTransmogrifyTooltip",
         "CheckItemFlag",
-        "ITEM_BuildSetItemTooltip",
+        "ItemBuildSetItemTooltip",
         "GetItemDataType",
-        "INV_ShowBookTooltip",
+        "ShowBookTooltip",
         "ItemTypesGetClass",
         "ItemsGetLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTxtItemTypesQuiver",
-        "INV_FormatDurabilityText",
-        "INV_FormatQuantityText",
+        "sFormatDurabilityText",
+        "sFormatQuantityText",
         "CheckEquipRequirements",
         "GetRequiredLevel",
-        "INV_FormatStackCountText",
+        "sFormatStackCountText",
         "ITEMSIsA",
-        "INV_FormatSocketFillerDesc",
+        "sFormatSocketFillerDesc",
         "GetItemsTxtHasInv",
-        "INV_FormatRunewordName",
-        "INV_FormatEtherealSocketedText",
+        "sFormatRunewordName",
+        "sFormatEtherealSocketedText",
         "UnitGetStatValueUnchecked",
         "D2ApplyPercent",
-        "INV_FormatReqDexText",
-        "INV_FormatReqStrText",
+        "sFormatReqDexText",
+        "sFormatReqStrText",
         "GetMinDamageFromUnit",
         "GetMaxDamageFromUnit",
-        "szPrintfBuffer",
-        "INV_FormatAttackSpeedText",
-        "INV_FormatDefenseRangeText",
+        "PrintfBuffer",
+        "sFormatAttackSpeedText",
+        "sFormatDefenseRangeText",
         "ItemTypesCheckClass",
-        "INV_FormatBlockChanceText",
+        "sFormatBlockChanceText",
         "GetDefenseFromUnit",
-        "INV_FormatArmorClassText",
-        "AppendQuanity",
-        "SKILLDESC_AppendStatBuffText",
-        "INV_FormatItemSpellDescText",
+        "FormatArmorClassText",
+        "sAppendQuanity",
+        "AppendStatBuffText",
+        "sFormatItemSpellDescText",
         "GetItemName",
         "AppendAsWideChar",
-        "INV_FormatItemTooltipWithCost",
+        "sFormatItemTooltipWithCost",
         "MoveArgumentToEAX",
         "strlen",
         "TextCalcTextDimensions"
@@ -5203,7 +5203,7 @@
       ]
     },
     {
-      "name": "DRAW_UI_Inventory",
+      "name": "DrawInventory",
       "address": "0048edf0",
       "lines": [
         {
@@ -5213,14 +5213,14 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "DRAW_UI_Inventory",
+        "DrawInventory",
         "GetMouseX",
         "GetMouseY",
         "GetTickCount",
         "GetInteractedUnitGuid",
-        "INV_SetShopPageFromNpc",
-        "DRAW_UI_Inventory_DrawShop",
-        "DRAW_UI_INVENTORY_Gold",
+        "SetShopPageFromNpc",
+        "DrawInventoryDrawShop",
+        "DrawGold",
         "memset",
         "CLIENT_CheckExpansion",
         "DrawImage",
@@ -5230,10 +5230,10 @@
         "GetLocaleString",
         "sprintf",
         "D2WinFontDrawText",
-        "DRAW_UI_InventoryContent",
+        "DrawInventoryContent",
         "GetBuySellBtnDC6",
-        "INV_GetGoldButtonY",
-        "INV_GetGoldButtonX",
+        "GetGoldButtonY",
+        "GetGoldButtonX",
         "DrawText0",
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
@@ -5241,8 +5241,8 @@
         "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT",
         "DC6_FreeAndDelete",
         "SetAndReturnLastFont",
-        "INV_IsMouseOverTransmuteBtn",
-        "CheckSomeCoords",
+        "sIsMouseOverTransmuteBtn",
+        "sCheckSomeCoords",
         "TextTooltipSetAttributes",
         "InitializeiInventoryPages",
         "D2CheckExpansionGame",
@@ -5251,14 +5251,14 @@
         "DrawShiftedImage",
         "GetPlayerRosterName",
         "win2Unicode",
-        "TRADE_GetTradeWindowPtr",
+        "GetTradeWindowPtr",
         "strcpy",
         "strlen",
         "D2CLIENT_GetTradeAcceptedFlags",
         "SStrPrintf",
         "D2CLIENT_GetTradePlayerGoldAmount",
         "InitInventory",
-        "INV_DrawNpcButtonTooltip",
+        "DrawNpcButtonTooltip",
         "UNITS_FindClientSideUnit",
         "LoadItemDesc"
       ],
@@ -5277,7 +5277,7 @@
       "dh": "b4bbc5a4"
     },
     {
-      "name": "ClickItemLeft",
+      "name": "sClickItemLeft",
       "address": "0048ffe0",
       "lines": [
         {
@@ -5287,7 +5287,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "ClickItemLeft",
+        "sClickItemLeft",
         "INVENTORYGetHandItem",
         "CLIENT_CheckExpansion",
         "GetInventoryRecordId",
@@ -5296,11 +5296,11 @@
         "GetUnitAndXAndY",
         "PlayerIsUnInterruptable",
         "GetPlayerUnit_UI",
-        "INV_CheckActionThrottle",
+        "CheckActionThrottle",
         "NET_D2GS_CLIENT_Send_INT_INT",
         "ITEM_RemoveClientSide",
         "NET_D2GS_CLIENT_Send_INT",
-        "INV_IsInteractiveMode",
+        "IsInteractiveMode",
         "ShopAction",
         "ITEM_SetItemOnHand",
         "GetInteractedUnitGuid",
@@ -5320,13 +5320,13 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "INV_CalcGridCellFromMouse",
+        "sCalcGridCellFromMouse",
         "AreStackablesEqual",
-        "ITEM_CanTheseBeSocketed",
+        "ItemCanTheseBeSocketed",
         "SOUND_GetIdFromUnit",
         "ITEMSIsA",
         "GetMagicSuffix",
-        "SPELLSEL_ClearChargedSkillBindings",
+        "ClearChargedSkillBindings",
         "CheckGridOccupancy",
         "FindItemGridPosition"
       ],
@@ -5376,7 +5376,7 @@
       ]
     },
     {
-      "name": "EQUIP_ItemRight",
+      "name": "EquipItemRight",
       "address": "00490780",
       "lines": [
         {
@@ -5386,13 +5386,13 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "EQUIP_ItemRight",
+        "EquipItemRight",
         "INVENTORYGetHandItem",
         "GetItemByGridOffset",
         "GetItemType",
         "GetCursorItem",
         "PlayerIsUnInterruptable",
-        "INV_CheckActionThrottle",
+        "CheckActionThrottle",
         "NET_D2GS_CLIENT_Send_INT_INT",
         "ITEM_RemoveClientSide",
         "NET_D2GS_CLIENT_Send_INT",
@@ -5401,7 +5401,7 @@
         "UNITSND_PlayPlayerSound",
         "SOUND_GetIdFromUnit",
         "SOUND_PlaySound",
-        "INV_IsInteractiveModeEx",
+        "IsInteractiveModeEx",
         "NET_D2GS_CLIENT_Send_SHORT",
         "ShopAction",
         "ITEM_SetItemOnHand"
@@ -5431,7 +5431,7 @@
       ]
     },
     {
-      "name": "EQUIP_ItemLeft",
+      "name": "EquipItemLeft",
       "address": "00490ba0",
       "lines": [
         {
@@ -5441,13 +5441,13 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "EQUIP_ItemLeft",
+        "EquipItemLeft",
         "INVENTORYGetHandItem",
         "GetItemByGridOffset",
         "GetItemType",
         "GetCursorItem",
         "PlayerIsUnInterruptable",
-        "INV_CheckActionThrottle",
+        "CheckActionThrottle",
         "NET_D2GS_CLIENT_Send_INT_INT",
         "ITEM_RemoveClientSide",
         "NET_D2GS_CLIENT_Send_INT",
@@ -5456,7 +5456,7 @@
         "UNITSND_PlayPlayerSound",
         "SOUND_GetIdFromUnit",
         "SOUND_PlaySound",
-        "INV_IsInteractiveModeEx",
+        "IsInteractiveModeEx",
         "NET_D2GS_CLIENT_Send_SHORT",
         "ShopAction",
         "ITEM_SetItemOnHand"
@@ -5486,7 +5486,7 @@
       ]
     },
     {
-      "name": "EQUIP_ItemDefault",
+      "name": "EquipItemDefault",
       "address": "00490fc0",
       "lines": [
         {
@@ -5496,13 +5496,13 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "EQUIP_ItemDefault",
+        "EquipItemDefault",
         "INVENTORYGetHandItem",
         "GetItemType",
         "GetCursorItem",
         "GetItemByGridOffset",
         "PlayerIsUnInterruptable",
-        "INV_CheckActionThrottle",
+        "CheckActionThrottle",
         "NET_D2GS_CLIENT_Send_INT_INT",
         "ITEM_RemoveClientSide",
         "NET_D2GS_CLIENT_Send_INT",
@@ -5511,7 +5511,7 @@
         "UNITSND_PlayPlayerSound",
         "SOUND_GetIdFromUnit",
         "SOUND_PlaySound",
-        "INV_IsInteractiveModeEx",
+        "IsInteractiveModeEx",
         "ShopAction",
         "ITEM_SetItemOnHand",
         "NET_D2GS_CLIENT_Send_SHORT"
@@ -5557,29 +5557,29 @@
         "SMsgBreakHandlerChain",
         "GetPlayerUnit_UI",
         "InitializeiInventoryPages",
-        "PANEL_GetBeltSlotHoverFlag",
-        "INV_IsMouseOverGoldButton",
+        "GetBeltSlotHoverFlag",
+        "sIsMouseOverGoldButton",
         "SOUND_PlaySound",
-        "INV_IsMouseOverCloseButton",
-        "PANEL_CalculateBeltSlotIndex",
+        "IsMouseOverCloseButton",
+        "CalcBeltSlotIndex",
         "IsInInventoryScreenRange",
         "SetUIFlag",
         "INVENTORYGetHandItem",
         "GetItemType",
         "GetItemByGridOffset",
-        "ITEM_CanTheseBeSocketed",
+        "ItemCanTheseBeSocketed",
         "PlayerIsUnInterruptable",
-        "INV_CheckActionThrottle",
+        "CheckActionThrottle",
         "NET_D2GS_CLIENT_Send_INT_INT",
         "ITEM_RemoveClientSide",
         "SOUND_GetIdFromUnit",
         "CLIENT_CheckExpansion",
-        "INV_IsMouseOverWeaponSwapSlot",
-        "INV_SwapWeaponSet",
-        "ClickItemLeft",
-        "UI_DropCursorItemOnGround",
+        "sIsMouseOverWeaponSwapSlot",
+        "SwapWeaponSet",
+        "sClickItemLeft",
+        "DropCursorItemOnGround",
         "NET_D2GS_CLIENT_Send_INT",
-        "INV_HandleHighResDropClick",
+        "sHandleHighResDropClick",
         "CancelTrade"
       ],
       "usedTypes": [
@@ -5600,7 +5600,7 @@
       ]
     },
     {
-      "name": "INPUT_InventoryRightClick",
+      "name": "InputInventoryRightClick",
       "address": "004917c0",
       "lines": [
         {
@@ -5610,18 +5610,18 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INPUT_InventoryRightClick",
+        "InputInventoryRightClick",
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "GetPlayerUnit_UI",
         "InitializeiInventoryPages",
-        "PANEL_CalculateBeltSlotIndex",
-        "ClickItemRight",
+        "CalcBeltSlotIndex",
+        "sClickItemRight",
         "GetItemType",
-        "UI_DropCursorItemOnGround",
+        "DropCursorItemOnGround",
         "NET_D2GS_CLIENT_Send_INT",
         "SMsgBreakHandlerChain",
-        "INV_EnterShopMode"
+        "EnterShopMode"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -5650,10 +5650,10 @@
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
         "SelectDefaultTabForNPC",
-        "INV_InitNpcButtonsByClass",
+        "InitNpcButtonsByClass",
         "GetInteractedUnitGuid",
         "UNITS_FindClientSideUnit",
-        "INV_SetShopPageFromNpc",
+        "SetShopPageFromNpc",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -5664,7 +5664,7 @@
       "dh": "ab3e03ea"
     },
     {
-      "name": "INV_HandleRightClick",
+      "name": "HandleRightClick",
       "address": "00491ad0",
       "lines": [
         {
@@ -5674,28 +5674,28 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INV_HandleRightClick",
+        "HandleRightClick",
         "GetPlayerUnit_UI",
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
-        "INPUT_InventoryRightClick",
-        "PANEL_CalculateBeltSlotIndex",
+        "InputInventoryRightClick",
+        "CalcBeltSlotIndex",
         "GetItemType",
-        "UI_DropCursorItemOnGround",
+        "DropCursorItemOnGround",
         "NET_D2GS_CLIENT_Send_INT",
         "INVENTORYGetHandItem",
-        "IsInTransmogrifyScreenRange",
-        "IsInBankPageScreenRange",
+        "sIsInTransmogrifyScreenRange",
+        "sIsInBankPageScreenRange",
         "IsInInventoryScreenRange",
-        "ClickItemRight",
+        "sClickItemRight",
         "UNITSND_PlayPlayerSound",
         "SMsgBreakHandlerChain",
-        "INV_CanReturnToShop",
+        "CanReturnToShop",
         "GetInteractedUnitGuid",
         "UNITS_FindClientSideUnit",
         "ShopAction",
         "ITEM_SetItemOnHand",
-        "INV_EnterShopMode"
+        "EnterShopMode"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -5712,7 +5712,7 @@
       ]
     },
     {
-      "name": "INPUT_InventoryLeftClick",
+      "name": "InputInventoryLeftClick",
       "address": "00491d20",
       "lines": [
         {
@@ -5722,26 +5722,26 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INPUT_InventoryLeftClick",
+        "InputInventoryLeftClick",
         "SMsgBreakHandlerChain",
-        "PANEL_CalculateBeltSlotIndex",
-        "INV_IsMouseOverCloseButton",
-        "INV_IsPlayerInventoryMode",
+        "CalcBeltSlotIndex",
+        "IsMouseOverCloseButton",
+        "IsPlayerInventoryMode",
         "SOUND_PlaySound",
         "GetCursorItem",
         "GetItemType",
         "GetInteractedUnitGuid",
         "UNITS_FindClientSideUnit",
         "CONTAINER_InitializeBuffer",
-        "NPCMENU_CalculateItemTransactionCost",
+        "CalcItemTransactionCost",
         "ShopAction",
         "ITEM_SetItemOnHand",
-        "INV_EnterShopMode",
+        "EnterShopMode",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
-        "ClickItemLeft",
+        "sClickItemLeft",
         "ClickItemHandler",
-        "INV_SetShopPageFromNpc"
+        "SetShopPageFromNpc"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -5760,7 +5760,7 @@
       ]
     },
     {
-      "name": "INPUT_InventoryMouseMove",
+      "name": "InputInventoryMouseMove",
       "address": "004922a0",
       "lines": [
         {
@@ -5770,7 +5770,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INPUT_InventoryMouseMove",
+        "InputInventoryMouseMove",
         "SMsgBreakHandlerChain",
         "ClickItemHandler"
       ],
@@ -5787,7 +5787,7 @@
       ]
     },
     {
-      "name": "INPUT_TradeScreenLeftClick",
+      "name": "InputTradeScreenLeftClick",
       "address": "00492310",
       "lines": [
         {
@@ -5797,18 +5797,18 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INPUT_TradeScreenLeftClick",
-        "PANEL_CalculateBeltSlotIndex",
-        "INV_IsMouseOverCloseButton",
+        "InputTradeScreenLeftClick",
+        "CalcBeltSlotIndex",
+        "IsMouseOverCloseButton",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain",
-        "IsInTradePage2ScreenRange",
+        "sIsInTradePage2ScreenRange",
         "ClickItemHandler",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
-        "INV_IsMouseOverAcceptTradeBtn",
-        "INV_IsMouseOverCancelTradeBtn",
-        "INV_IsMouseOverGoldButton",
+        "sIsMouseOverAcceptTradeBtn",
+        "sIsMouseOverCancelTradeBtn",
+        "sIsMouseOverGoldButton",
         "CancelTrade"
       ],
       "usedTypes": [
@@ -5825,7 +5825,7 @@
       ]
     },
     {
-      "name": "INPUT_StashLeftClick",
+      "name": "InputStashLeftClick",
       "address": "00492510",
       "lines": [
         {
@@ -5835,18 +5835,18 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INPUT_StashLeftClick",
-        "PANEL_GetBeltSlotHoverFlag",
-        "PANEL_CalculateBeltSlotIndex",
-        "INV_IsMouseOverStashCloseBtn",
-        "INV_IsMouseOverStashGoldBtn",
+        "InputStashLeftClick",
+        "GetBeltSlotHoverFlag",
+        "CalcBeltSlotIndex",
+        "sIsMouseOverStashCloseBtn",
+        "sIsMouseOverStashGoldBtn",
         "IsInInventoryScreenRange",
-        "IsInBankPageScreenRange",
-        "INV_IsMouseOverGoldButton",
+        "sIsInBankPageScreenRange",
+        "sIsMouseOverGoldButton",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain",
-        "IsInBankPageScreenRangeOpenTop",
-        "INV_HandleHighResDropClick",
+        "sIsInBankPageScreenRangeOpenTop",
+        "sHandleHighResDropClick",
         "ClickItemHandler"
       ],
       "usedTypes": [
@@ -5863,7 +5863,7 @@
       ]
     },
     {
-      "name": "INPUT_WeaponSwap",
+      "name": "InputWeaponSwap",
       "address": "00492770",
       "lines": [
         {
@@ -5873,10 +5873,10 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INPUT_WeaponSwap",
+        "InputWeaponSwap",
         "CLIENT_CheckExpansion",
-        "UI_GetFlag",
-        "INV_SwapWeaponSet",
+        "GetFlag",
+        "SwapWeaponSet",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -5891,7 +5891,7 @@
       ]
     },
     {
-      "name": "INPUT_CubeLeftClick",
+      "name": "InputCubeLeftClick",
       "address": "004927c0",
       "lines": [
         {
@@ -5901,19 +5901,19 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "INPUT_CubeLeftClick",
-        "PANEL_CalculateBeltSlotIndex",
-        "INV_IsMouseOverCloseButton",
+        "InputCubeLeftClick",
+        "CalcBeltSlotIndex",
+        "IsMouseOverCloseButton",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain",
-        "INV_IsMouseOverTransmuteBtn",
-        "CheckSomeCoords",
+        "sIsMouseOverTransmuteBtn",
+        "sCheckSomeCoords",
         "GetCursorItem",
         "IsInInventoryScreenRange",
-        "IsInTransmogrifyScreenRange",
-        "INV_IsMouseOverGoldButton",
+        "sIsInTransmogrifyScreenRange",
+        "sIsMouseOverGoldButton",
         "ClickItemHandler",
-        "INV_HandleHighResDropClick"
+        "sHandleHighResDropClick"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -5949,12 +5949,12 @@
         "memset",
         "DrawImage",
         "GetBuySellBtnDC6",
-        "INV_DrawHirelingName",
-        "INV_DrawHirelingStatLabels",
-        "INV_DrawHirelingStats",
-        "INV_DrawHirelingEmptySlots",
-        "INV_DrawHirelingEquippedItems",
-        "INV_DrawHirelingCursorHighlight",
+        "DrawHirelingName",
+        "DrawHirelingStatLabels",
+        "sDrawHirelingStats",
+        "DrawHirelingEmptySlots",
+        "sDrawHirelingEquippedItems",
+        "DrawHirelingCursorHighlight",
         "LoadItemDesc"
       ],
       "usedTypes": [
@@ -5965,7 +5965,7 @@
       "dh": "a3491e01"
     },
     {
-      "name": "StaticInit_gpInvRecipeScrollImage",
+      "name": "StaticInitGpInvRecipeScrollImage",
       "address": "006cabf0",
       "lines": [
         {
@@ -5975,7 +5975,7 @@
       ],
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
-        "StaticInit_gpInvRecipeScrollImage"
+        "StaticInitGpInvRecipeScrollImage"
       ],
       "usedTypes": [
         "uint8_t"

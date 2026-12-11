@@ -98,7 +98,7 @@
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
         "WALL2_DrawUnderFloorTiles",
-        "DRAW_GetTypeOfBorder",
+        "DrawGetTypeOfBorder",
         "IsPerspectiveActive",
         "GetTickCount",
         "DRAW_CoordIsInCoord",
@@ -139,7 +139,7 @@
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
         "WALL2_DrawWallTilesWithAlpha",
-        "DRAW_GetTypeOfBorder",
+        "DrawGetTypeOfBorder",
         "IsPerspectiveActive",
         "GetCurrentEngine",
         "GetTickCount",
@@ -188,7 +188,7 @@
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
         "dWallPass",
-        "DRAW_GetTypeOfBorder",
+        "DrawGetTypeOfBorder",
         "IsPerspectiveActive",
         "GetCurrentEngine",
         "GetTickCount",
@@ -270,7 +270,7 @@
       "namespace": "D2Client::GAME::Draw",
       "calledFunctions": [
         "dShadowPass",
-        "DRAW_GetTypeOfBorder",
+        "DrawGetTypeOfBorder",
         "DRAW_CoordIsInCoord",
         "DRAW_WORLD_Unit",
         "IsPerspectiveActive",

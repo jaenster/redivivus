@@ -75,7 +75,7 @@ D2_INLINE BOOL __fastcall HIREABLES_IsMouseOverMercIcon(D2UIMouseMsgStrc * pMsg)
     return gnHireDisplayMode != 2 && HIRELING_IsPointInBox(nMouseX, nMouseY, gnHireIconDrawX, gnHireIconDrawX + 0x2e, 0x18, 0x18 + 0x24);
 }
 
-uint32_t __stdcall HIREABLE_IsNotInMercPurchaseMode() {
+uint32_t __stdcall IsNotInMercPurchaseMode() {
     return (uint32_t)(gnHireDisplayMode != 2);
 }
 
@@ -86,7 +86,7 @@ void __stdcall LoadClassIcons() {
     memset(ClassIcons, 0, sizeof(ClassIcons));
     int nIndex = 0;
     for (int i = 0; i < 5; i++, nIndex++) {
-      ClassIcons[nIndex] = ui::ARCHIVE_LoadOverlayImageUsedInGame(aBaseIconPaths[i]);
+      ClassIcons[nIndex] = ui::ArchiveLoadOverlayImageUsedInGame(aBaseIconPaths[i]);
     }
 
     if (Fog::D2CheckExpansionGame()) {
@@ -95,7 +95,7 @@ void __stdcall LoadClassIcons() {
           break;
         }
 
-        ClassIcons[nIndex] = ui::ARCHIVE_LoadOverlayImageUsedInGame(aExpansionIconPaths[i]);
+        ClassIcons[nIndex] = ui::ArchiveLoadOverlayImageUsedInGame(aExpansionIconPaths[i]);
       }
     }
 
@@ -143,7 +143,7 @@ void __stdcall FreeHireablesList() {
 }
 
 // 1.14d mac: 000a8e67
-void __fastcall InitializeHealthBarColors(int32_t nForce) {
+void __fastcall InitHealthBarColors(int32_t nForce) {
     if (!nForce) {
       if (HealthBarColorsInitialized) {
         return;
@@ -157,12 +157,12 @@ void __fastcall InitializeHealthBarColors(int32_t nForce) {
     HealthBarRed = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xff, 0, 0);
 }
 
-void __stdcall UnsetHealthBarInitialize() {
+void __stdcall UnsetHealthBarInit() {
     HealthBarColorsInitialized = false;
 }
 
 // 1.14d mac: 000aa589
-static void __stdcall DrawHirelingName(int32_t nX, int32_t nY, int32_t nColor, uint16_t * lwMessage) {
+static void __stdcall sDrawHirelingName(int32_t nX, int32_t nY, int32_t nColor, uint16_t * lwMessage) {
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
     uint16_t* pwszTrunc = lwMessage + 0x1f;
     int nTextWidth = D2Win::Src::D2WinFont::DrawText0(lwMessage);
@@ -183,7 +183,7 @@ static void __stdcall DrawHirelingName(int32_t nX, int32_t nY, int32_t nColor, u
 }
 
 // 1.14d mac: 000aa4e2
-static void __stdcall GetAndDrawHirelingName(int32_t nX, int32_t nY, int32_t nPetType) {
+static void __stdcall sGetAndDrawHirelingName(int32_t nX, int32_t nY, int32_t nPetType) {
     uint16_t wszName[32];
     D2PetTypeTxt* pPetTypeTxt = nPetType >= 0 && nPetType < HIREABLES_GetPetTypeTxtCount() ? D2Common::ITEMS::Items::sgptDataTable->pTxtPetType + nPetType : nullptr;
     if (!(pPetTypeTxt && pPetTypeTxt->name > 0 && pPetTypeTxt->name != 0x1506)) {
@@ -193,20 +193,20 @@ static void __stdcall GetAndDrawHirelingName(int32_t nX, int32_t nY, int32_t nPe
     Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x20, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
     uint16_t* pwszName = D2Lang::StrTable::strtable::GetLocaleString(pPetTypeTxt->name);
     D2Lang::Unicode::UNISYS::strcpy(wszName, pwszName);
-    DrawHirelingName(nX, nY, 0, wszName);
+    sDrawHirelingName(nX, nY, 0, wszName);
 }
 
-static void __fastcall UI_DrawHirelingNameFromString(char * szText, int32_t nX, int32_t nY) {
+static void __fastcall DrawHirelingNameFromString(char * szText, int32_t nX, int32_t nY) {
     uint16_t szString[32];
     for (int iFill = 0; iFill < 32; iFill++) {
       szString[iFill] = L'\0';
     }
 
     D2Lang::toUnicode(szString, szText, 0x20);
-    DrawHirelingName(nX, nY, 0, szString);
+    sDrawHirelingName(nX, nY, 0, szString);
 }
 
-void __stdcall UI_DrawSummonCount(int32_t nSummonCount, int32_t nDrawPositionX) {
+void __stdcall DrawSummonCount(int32_t nSummonCount, int32_t nDrawPositionX) {
     char szSummonCountStr[32];
     uint16_t wszConverted[32];
     uint16_t wszSummonCountText[32];
@@ -282,13 +282,13 @@ DC6 * __fastcall GetRosterIcon(D2UnitStrc * pUnit, int32_t nSkillId, int32_t * p
       char szIconPath[256];
       sprintf(szIconPath, "hireables\\%s", pPetType->baseicon + nIconIndex * 0x20);
       ppIcon = &gpHireablesList->pIcon + nSlot;
-      *ppIcon = ui::ARCHIVE_LoadOverlayImageUsedInGame(szIconPath);
+      *ppIcon = ui::ArchiveLoadOverlayImageUsedInGame(szIconPath);
     }
 
     return *ppIcon;
 }
 
-void __stdcall DRAW_Overlay_PetsAndPartyMembers() {
+void __stdcall DrawOverlayPetsAndPartyMembers() {
     int bIsActive;
     if (gnHireDisplayMode == 2) {
       gnHireIconHoverIndex = 0;
@@ -326,7 +326,7 @@ void __stdcall DRAW_Overlay_PetsAndPartyMembers() {
 }
 
 // 1.14d mac: 000a9cd6
-void __stdcall INPUT_HireableInteract(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHireableInteract(D2UIMouseMsgStrc * pMsg) {
     if (gnHireDisplayMode == 2) {
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;
@@ -355,7 +355,7 @@ void __stdcall INPUT_HireableInteract(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000aa1f4
-D2UnitStrc * Unreferenced_004934b0() {
+D2UnitStrc * GetPlayerCursorItem() {
     D2UnitStrc* pDVar1 = UNIT::Player::GetPlayerUnit_UI();
     if (!pDVar1) {
       return nullptr;
@@ -366,7 +366,7 @@ D2UnitStrc * Unreferenced_004934b0() {
 }
 
 // 1.14d mac: 000a9e45
-int32_t __stdcall UI_CheckItemCanEquipToHireling(int32_t bPlaySound) {
+int32_t __stdcall CheckItemCanEquipToHireling(int32_t bPlaySound) {
     if (!GAME::Game::CLIENT_CheckExpansion()) {
       return 0;
     }
@@ -456,7 +456,7 @@ int32_t __stdcall UI_CheckItemCanEquipToHireling(int32_t bPlaySound) {
 }
 
 // 1.14d mac: 000a9d80
-void __stdcall INPUT_HireableHireClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHireableHireClick(D2UIMouseMsgStrc * pMsg) {
     BOOL bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
     if (!bIsExpansion) {
       return;
@@ -468,7 +468,7 @@ void __stdcall INPUT_HireableHireClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    int32_t bCanEquip = UI_CheckItemCanEquipToHireling(1);
+    int32_t bCanEquip = CheckItemCanEquipToHireling(1);
     if (!bCanEquip) {
       return;
     }
@@ -480,7 +480,7 @@ void __stdcall INPUT_HireableHireClick(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000aa133
-void __stdcall UI_HandleHirelingTooltipHoverTimer(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleHirelingTooltipHoverTimer(D2UIMouseMsgStrc * pMsg) {
     BOOL bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
     if (!bIsExpansion) {
       return;
@@ -507,13 +507,13 @@ void __stdcall UI_HandleHirelingTooltipHoverTimer(D2UIMouseMsgStrc * pMsg) {
         }
       }
     }
-    if (UI_CheckItemCanEquipToHireling(0)) {
+    if (CheckItemCanEquipToHireling(0)) {
       gnHireIconHoverX = 1;
     }
 }
 
 // 1.14d mac: 000aa217
-void __stdcall UI_ToggleHirelingIconsVisibility() {
+void __stdcall ToggleHirelingIconsVisibility() {
     eD2GSGameType eGameType;
     switch (gnHireDisplayMode) {
       case 0:
@@ -554,7 +554,7 @@ void __stdcall UI_ToggleHirelingIconsVisibility() {
 }
 
 // 1.14d mac: 000aa2a5
-void __stdcall INPUT_HireableLongPress(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHireableLongPress(D2UIMouseMsgStrc * pMsg) {
     if (!GAME::Game::CLIENT_CheckExpansion()) {
       return;
     }
@@ -590,7 +590,7 @@ void __stdcall INPUT_HireableLongPress(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000aa387
-void __stdcall UI_InitializeHirelingIconsUI() {
+void __stdcall InitHirelingIconsUI() {
     gnHireDisplayMode = 0;
     ui::SetUIFlag(UI_HIREICONS, UI_SET, 0);
     int32_t nRegHideValue = 0;
@@ -603,7 +603,7 @@ void __stdcall UI_InitializeHirelingIconsUI() {
 }
 
 // 1.14d mac: 000aa3fb
-static void __stdcall DrawHealthBar(uint32_t nRosterGUID, uint32_t nPetType, int32_t nX) {
+static void __stdcall sDrawHealthBar(uint32_t nRosterGUID, uint32_t nPetType, int32_t nX) {
     int nHp = nPetType ? GAME::RosterPets::GetRosterPerHPPercent(nRosterGUID) : GAME::Roster::GetRosterHP(nRosterGUID);
     if (!nHp) {
       return;
@@ -632,7 +632,7 @@ static void __stdcall DrawHealthBar(uint32_t nRosterGUID, uint32_t nPetType, int
     D2gfx::D2GFX::DrawSolidRectEx(nBarEndX, 14, nBarRightX, 19, 0, DRAW_SOLID);
 }
 
-static void __stdcall UI_DrawHirelingNameFromUnit(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
+static void __stdcall sDrawHirelingNameFromUnit(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
     uint16_t wszName[32];
     if (!pUnit) {
       return;
@@ -641,10 +641,10 @@ static void __stdcall UI_DrawHirelingNameFromUnit(D2UnitStrc * pUnit, int32_t nX
     memset(wszName, 0, 0x40);
     D2Lang::Unicode::UNISYS::strncpy(wszName, UNIT::CUnit::GetName(pUnit), 0x20);
     wszName[0x1f] = L'\0';
-    DrawHirelingName(nX, nY, 0, wszName);
+    sDrawHirelingName(nX, nY, 0, wszName);
 }
 
-static BOOL __stdcall UI_DrawPartyMembersHirelingIcons(int * pnY, int * pnYOffset, D2UnitStrc * pUnit, int * pnX) {
+static BOOL __stdcall sDrawPartyMembersHirelingIcons(int * pnY, int * pnYOffset, D2UnitStrc * pUnit, int * pnX) {
     BOOL bDrewAny = 0;
     uint16_t nPartyId = UNIT::CUnit::GetPlayerUnitPartyId(pUnit);
     uint32_t nPlayerGUID;
@@ -697,8 +697,8 @@ static BOOL __stdcall UI_DrawPartyMembersHirelingIcons(int * pnY, int * pnYOffse
           continue;
         }
 
-        DrawHealthBar(nRosterGUID, 0, *pnX);
-        UI_DrawHirelingNameFromString(GAME::Roster::GetRosterName(pRoster), *pnX, *pnY);
+        sDrawHealthBar(nRosterGUID, 0, *pnX);
+        DrawHirelingNameFromString(GAME::Roster::GetRosterName(pRoster), *pnX, *pnY);
         HIRELING_ToggleNameRow(pnY, pnYOffset);
 
         D2GfxDataStrc sGfxData;
@@ -717,7 +717,7 @@ static BOOL __stdcall UI_DrawPartyMembersHirelingIcons(int * pnY, int * pnYOffse
     return 0;
 }
 
-static BOOL __stdcall HIRELING_DrawPortraitIcon(D2UnitStrc * pUnit, int * pnYToggle, int * pnX, int * pnY) {
+static BOOL __stdcall sHirelingDrawPortraitIcon(D2UnitStrc * pUnit, int * pnYToggle, int * pnX, int * pnY) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     int32_t nRosterGUID;
@@ -726,8 +726,8 @@ static BOOL __stdcall HIRELING_DrawPortraitIcon(D2UnitStrc * pUnit, int * pnYTog
       return 0;
     }
 
-    DrawHealthBar(nRosterGUID, 7, *pnX);
-    UI_DrawHirelingNameFromUnit(UNIT::CUnit::UNITS_FindClientSideUnit(nRosterGUID, UNIT_MONSTER), *pnX, *pnY);
+    sDrawHealthBar(nRosterGUID, 7, *pnX);
+    sDrawHirelingNameFromUnit(UNIT::CUnit::UNITS_FindClientSideUnit(nRosterGUID, UNIT_MONSTER), *pnX, *pnY);
     HIRELING_ToggleNameRow(pnY, pnYToggle);
 
     gnHireIconDrawX = *pnX;
@@ -746,7 +746,7 @@ static BOOL __stdcall HIRELING_DrawPortraitIcon(D2UnitStrc * pUnit, int * pnYTog
     return 1;
 }
 
-static BOOL __stdcall HIRELING_DrawPetIcon(D2UnitStrc * pUnit, int * nX, int * pnYToggle, uint32_t nPetType, int * nY) {
+static BOOL __stdcall sHirelingDrawPetIcon(D2UnitStrc * pUnit, int * nX, int * pnYToggle, uint32_t nPetType, int * nY) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     int32_t nRosterGUID;
@@ -755,9 +755,9 @@ static BOOL __stdcall HIRELING_DrawPetIcon(D2UnitStrc * pUnit, int * nX, int * p
       return 0;
     }
 
-    DrawHealthBar(nRosterGUID, nPetType, *nX);
+    sDrawHealthBar(nRosterGUID, nPetType, *nX);
     int* pnXCursor = nX;
-    GetAndDrawHirelingName(*nX, *nY, nPetType);
+    sGetAndDrawHirelingName(*nX, *nY, nPetType);
     HIRELING_ToggleNameRow(nY, pnYToggle);
 
     D2gfx::D2GFX::DrawImage(&sGfxData, *pnXCursor, 0x3c, -1, DRAW_TRANSPARENT, nullptr);
@@ -765,7 +765,7 @@ static BOOL __stdcall HIRELING_DrawPetIcon(D2UnitStrc * pUnit, int * nX, int * p
     return 1;
 }
 
-static BOOL __stdcall HIRELING_DrawSummonIcon(D2UnitStrc * pUnit, int32_t * nY, int * pnYToggle, uint32_t nSkillId, int32_t * nX) {
+static BOOL __stdcall sHirelingDrawSummonIcon(D2UnitStrc * pUnit, int32_t * nY, int * pnYToggle, uint32_t nSkillId, int32_t * nX) {
     D2GfxDataStrc sGfxData;
     int32_t nRosterGUIDOut;
     int32_t nRosterCount = GAME::RosterPets::CountRostersForUnitFilterBySkill(pUnit, nSkillId);
@@ -783,12 +783,12 @@ static BOOL __stdcall HIRELING_DrawSummonIcon(D2UnitStrc * pUnit, int32_t * nY, 
     if (nRosterCount == 1 && nSingleFlag) {
       uint32_t nRosterGUID;
       nRosterGUID = GAME::RosterPets::GetRosterPetGUID(pUnit, nSkillId, 0);
-      DrawHealthBar(nRosterGUID, nSkillId, *nX);
+      sDrawHealthBar(nRosterGUID, nSkillId, *nX);
       nRosterCount = nRosterCountSaved;
     }
 
-    UI_DrawSummonCount(nRosterCount, *nX);
-    GetAndDrawHirelingName(*nX, *nY, nSkillId);
+    DrawSummonCount(nRosterCount, *nX);
+    sGetAndDrawHirelingName(*nX, *nY, nSkillId);
     HIRELING_ToggleNameRow(nY, pnYToggle);
 
     D2gfx::D2GFX::DrawImage(&sGfxData, *nX, 0x3c, -1, DRAW_TRANSPARENT, nullptr);
@@ -796,7 +796,7 @@ static BOOL __stdcall HIRELING_DrawSummonIcon(D2UnitStrc * pUnit, int32_t * nY, 
     return 1;
 }
 
-static BOOL __stdcall HIRELING_DrawGenericPetIcon(D2UnitStrc * pUnit, int * pnX, int * pnYToggle, uint32_t nPetType, int * pnY) {
+static BOOL __stdcall sHirelingDrawGenericPetIcon(D2UnitStrc * pUnit, int * pnX, int * pnYToggle, uint32_t nPetType, int * pnY) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     int32_t nRosterGUID;
@@ -805,9 +805,9 @@ static BOOL __stdcall HIRELING_DrawGenericPetIcon(D2UnitStrc * pUnit, int * pnX,
       return 0;
     }
 
-    DrawHealthBar(nRosterGUID, nPetType, *pnX);
+    sDrawHealthBar(nRosterGUID, nPetType, *pnX);
     int* pnXCursor = pnX;
-    GetAndDrawHirelingName(*pnX, *pnY, nPetType);
+    sGetAndDrawHirelingName(*pnX, *pnY, nPetType);
     HIRELING_ToggleNameRow(pnY, pnYToggle);
 
     D2gfx::D2GFX::DrawImage(&sGfxData, *pnXCursor, 0x3c, -1, DRAW_TRANSPARENT, nullptr);
@@ -816,19 +816,19 @@ static BOOL __stdcall HIRELING_DrawGenericPetIcon(D2UnitStrc * pUnit, int * pnX,
 }
 
 // 1.14d mac: 000a9070
-void __stdcall UI_DrawHireableIcons() {
+void __stdcall DrawHireableIcons() {
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     int nY = 0x48;
     int nYToggle = 0;
     int nX = 0xf;
-    uint32_t nBorderType = Path::DRAW_GetTypeOfBorder();
+    uint32_t nBorderType = Path::DrawGetTypeOfBorder();
     if (nBorderType != 3 && nBorderType != 2 && !ui::GetUIFlag(UI_ESCMENU) && !ui::GetUIFlag(UI_CONFIG) && gnHireDisplayMode != 2) {
       if (GAME::Game::CLIENT_CheckExpansion() && !ui::GetUIFlag(UI_HIREICONS) && gnHireDisplayMode != 2 && GAME::RosterPets::GetRosterPetGUID(pPlayer, 7, 0) != -1) {
         ui::SetUIFlag(UI_HIREICONS, UI_SET, 0);
       }
 
-      BOOL bAnyDrawn = UI_DrawPartyMembersHirelingIcons(&nY, &nYToggle, pPlayer, &nX);
-      bAnyDrawn |= HIRELING_DrawPortraitIcon(pPlayer, &nYToggle, &nX, &nY);
+      BOOL bAnyDrawn = sDrawPartyMembersHirelingIcons(&nY, &nYToggle, pPlayer, &nX);
+      bAnyDrawn |= sHirelingDrawPortraitIcon(pPlayer, &nYToggle, &nX, &nY);
       for (int nPetType = 0; nPetType < HIREABLES_GetPetTypeTxtCount(); ++nPetType) {
         D2PetTypeTxt* pPetTypeTxt = nPetType >= 0 && nPetType < HIREABLES_GetPetTypeTxtCount() ? &D2Common::ITEMS::Items::sgptDataTable->pTxtPetType[nPetType] : nullptr;
         if (!pPetTypeTxt) {
@@ -837,13 +837,13 @@ void __stdcall UI_DrawHireableIcons() {
 
         switch (pPetTypeTxt->icontype) {
           case 1:
-            bAnyDrawn |= HIRELING_DrawPetIcon(pPlayer, &nX, &nYToggle, nPetType, &nY);
+            bAnyDrawn |= sHirelingDrawPetIcon(pPlayer, &nX, &nYToggle, nPetType, &nY);
             break;
           case 2:
-            bAnyDrawn |= HIRELING_DrawSummonIcon(pPlayer, &nY, &nYToggle, nPetType, &nX);
+            bAnyDrawn |= sHirelingDrawSummonIcon(pPlayer, &nY, &nYToggle, nPetType, &nX);
             break;
           case 3:
-            bAnyDrawn |= HIRELING_DrawGenericPetIcon(pPlayer, &nX, &nYToggle, nPetType, &nY);
+            bAnyDrawn |= sHirelingDrawGenericPetIcon(pPlayer, &nX, &nYToggle, nPetType, &nY);
             break;
         }
       }
@@ -864,7 +864,7 @@ void __stdcall UI_DrawHireableIcons() {
         uint16_t* pwszSuffix = D2Lang::StrTable::strtable::GetLocaleString(0x58a2);
         uint16_t* pwszFormat = D2Lang::StrTable::strtable::GetLocaleString(0x58a3);
         uint16_t* pwszMiddle = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-        D2Lang::Unicode::UNISYS::sprintf(0x100, wszTooltip, pwszFormat, CmdTbl::CMD_GetKeyDescForCommand(0x36, 1));
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszTooltip, pwszFormat, CmdTbl::GetKeyDescForCommand(0x36, 1));
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pwszMiddle);
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pwszSuffix);
         D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltip, gnHireIconDrawX, gnHireIconDrawY + 0x24, 0, 0);

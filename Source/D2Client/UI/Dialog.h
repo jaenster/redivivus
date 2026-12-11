@@ -119,37 +119,37 @@ namespace D2Client::UI::Dialog {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-struct D2DialogStrc * __stdcall DIALOG_GetActualDialog();
-void __stdcall INPUT_DialogClickHandler(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_DialogMouseUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_DialogMouseDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_DialogEscapeKey(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_DialogMouseWheel(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_DialogConfirm(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_DialogNavigateUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_DialogNavigateDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_DialogPageUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_DialogPageDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_DialogEnterKey(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_DialogKeyHandler(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall DIALOG_InitializeSystem();
-void __stdcall DIALOG_CleanupSystem();
+struct D2DialogStrc * __stdcall GetActualDialog();
+void __stdcall InputDialogClickHandler(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputDialogMouseUp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputDialogMouseDown(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputDialogEscapeKey(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputDialogMouseWheel(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputDialogConfirm(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputDialogNavigateUp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputDialogNavigateDown(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputDialogPageUp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputDialogPageDown(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputDialogEnterKey(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputDialogKeyHandler(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InitSystem();
+void __stdcall ShutdownSystem();
 void __fastcall AllocDialogSub(struct D2DialogStrc * pDialog, void * pVtable, int32_t nParam2, int32_t nParam3);
-void __stdcall DIALOG_RegisterHandler();
+void __stdcall RegisterHandler();
 struct D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, fpDialogFunc nfpDialogFunc, fpDialogFunc fpDialogFunc2, int32_t nBackgroundId, int32_t nExtraParam);
 struct D2DialogStrc * __fastcall AllocDialogStrc(int32_t nX, int32_t nY, fpDialogFunc fpDialogFunc1, fpDialogFunc fpDialogFunc2, int32_t nExtraParam1, int32_t nLayoutMode, int32_t nAutoLayout, int32_t nWidth, int32_t nHeight, int32_t nExtraParam2, int32_t nExtraParam3);
 void __fastcall FreeDialogStrc(struct D2DialogStrc * pDialog);
-void __fastcall DIALOG_DrawBackground(struct D2DialogStrc * pDialog);
-void __fastcall DIALOG_SetSelectedLine(struct D2DialogStrc * pDialog, int32_t nSubIndex);
+void __fastcall DrawBackground(struct D2DialogStrc * pDialog);
+void __fastcall SetSelectedLine(struct D2DialogStrc * pDialog, int32_t nSubIndex);
 // Sets D2DialogStrc::nHighlightStyle (0x5C): 1=text highlight color, 2=animated cursor icons flanking selected line
-void __fastcall DIALOG_SetHighlightStyle(struct D2DialogStrc * pDialog, int32_t nStyle);
-void __fastcall DIALOG_RecalculateLayout(struct D2DialogStrc * pDialog);
-int32_t __fastcall DIALOG_GetSelectedIndex(struct D2DialogStrc * pDialog);
-struct D2DialogStringData * __fastcall Unreferenced_004b8590(struct D2DialogStrc * pDialog, int nIndex);
-void __fastcall Unreferenced_004b85b0(struct D2DialogStrc * pDialog, RECT * pRect);
+void __fastcall SetHighlightStyle(struct D2DialogStrc * pDialog, int32_t nStyle);
+void __fastcall RecalculateLayout(struct D2DialogStrc * pDialog);
+int32_t __fastcall GetSelectedIndex(struct D2DialogStrc * pDialog);
+struct D2DialogStringData * __fastcall GetStringData(struct D2DialogStrc * pDialog, int nIndex);
+void __fastcall GetDialogRect(struct D2DialogStrc * pDialog, RECT * pRect);
 int __stdcall GetDialogCounter();
 void __fastcall AddStringData(struct D2DialogStrc * pDialog, uint16_t * szString, uint32_t nYPos, uint32_t nColor, int32_t nLineType, uint32_t nFont, fpDialogFunc pfnOnClick, int32_t nCallbackParam);
-void __stdcall DIALOG_ClearReceivedQuestAvailabilityPacket();
+void __stdcall ClearReceivedQuestAvailabilityPacket();
 #endif // D2_MODULE_D2Client
 // 7 internal functions (defined in .cpp)
 

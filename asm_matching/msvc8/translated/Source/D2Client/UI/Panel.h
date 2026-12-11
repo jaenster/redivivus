@@ -51,83 +51,83 @@ namespace D2Client { namespace UI { namespace Panel {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-// Thunk to CMD_UseBeltSlot1 (00498c50). This is the address installed in the key-command
+// Thunk to CmdUseBeltSlot1 (00498c50). This is the address installed in the key-command
 // handler table.
-void __stdcall thunk_CMD_UseBeltSlot1();
-// Thunk to CMD_UseBeltSlot2 (00498c90). This is the address installed in the key-command
+void __stdcall CmdUseBeltSlot1Thunk();
+// Thunk to CmdUseBeltSlot2 (00498c90). This is the address installed in the key-command
 // handler table.
-void __stdcall thunk_CMD_UseBeltSlot2();
-// Thunk to CMD_UseBeltSlot3 (00498cd0). This is the address installed in the key-command
+void __stdcall CmdUseBeltSlot2Thunk();
+// Thunk to CmdUseBeltSlot3 (00498cd0). This is the address installed in the key-command
 // handler table.
-void __stdcall thunk_CMD_UseBeltSlot3();
-// Thunk to CMD_UseBeltSlot4 (00498d10). This is the address installed in the key-command
+void __stdcall CmdUseBeltSlot3Thunk();
+// Thunk to CmdUseBeltSlot4 (00498d10). This is the address installed in the key-command
 // handler table.
-void __stdcall thunk_CMD_UseBeltSlot4();
-uint32_t __stdcall PANEL_GetMiniPanelClickedButtonFlag();
-uint32_t __stdcall INV_HasItemToDescribe();
+void __stdcall CmdUseBeltSlot4Thunk();
+uint32_t __stdcall GetMiniPanelClickedButtonFlag();
+uint32_t __stdcall InvHasItemToDescribe();
 void __stdcall LoadPanelImages();
 void __stdcall FreePanelImages();
-void __stdcall PANEL_DrawHostileIndicator();
-void __fastcall SPELLSEL_DrawSkillIcon(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, int32_t nScreenX, int32_t nScreenY, int32_t bIsLeftHand);
-void __stdcall PANEL_DrawSkillIcons();
-void __stdcall PANEL_DrawHealthOrb();
-void __stdcall PANEL_DrawManaOrb();
-void __stdcall PANEL_InitStaminaColorLow();
-void __stdcall PANEL_InitStaminaColorNormal();
-void __stdcall PANEL_InitStaminaColorBlue();
-void __stdcall PANEL_InitBeltColors();
-void __stdcall PANEL_ShowRunButtonTooltip();
-void __stdcall PANEL_DrawRunButton();
-void __stdcall PANEL_DrawStaminaBar();
-void __stdcall PANEL_DrawMenuButton();
-uint32_t __stdcall PANEL_GetBeltSlotHoverFlag();
-int __stdcall PANEL_CheckBeltUseBlocked();
-void __stdcall PANEL_DrawExperienceBar();
-void __stdcall PANEL_DrawBeltSlots(int32_t nFrameNumber);
-void __stdcall DRAW_EquipmentNeedArrows();
-void __stdcall Draw_EquipmentNeedToRepairBody();
-void __stdcall PANEL_DrawPanelLayout();
-void Unreferenced_00498310();
-void __stdcall PANEL_DrawLife();
-void __stdcall DRAW_UI_BorderLeft();
-void __stdcall DRAW_UI_BorderRight();
+void __stdcall DrawHostileIndicator();
+void __fastcall DrawSkillIcon(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, int32_t nScreenX, int32_t nScreenY, int32_t bIsLeftHand);
+void __stdcall DrawSkillIcons();
+void __stdcall DrawHealthOrb();
+void __stdcall DrawManaOrb();
+void __stdcall InitStaminaColorLow();
+void __stdcall InitStaminaColorNormal();
+void __stdcall InitStaminaColorBlue();
+void __stdcall InitBeltColors();
+void __stdcall ShowRunButtonTooltip();
+void __stdcall DrawRunButton();
+void __stdcall DrawStaminaBar();
+void __stdcall DrawMenuButton();
+uint32_t __stdcall GetBeltSlotHoverFlag();
+int __stdcall CheckBeltUseBlocked();
+void __stdcall DrawExperienceBar();
+void __stdcall DrawBeltSlots(int32_t nFrameNumber);
+void __stdcall DrawEquipmentNeedArrows();
+void __stdcall DrawEquipmentNeedToRepairBody();
+void __stdcall DrawPanelLayout();
+void UpdateCurrentLevel();
+void __stdcall DrawLife();
+void __stdcall DrawBorderLeft();
+void __stdcall DrawBorderRight();
 // Key-command handler for belt slot 1. If not exiting and the player is alive and
 // gbPanelStatStrengthColor is set, calls ClickBeltRight(0, pUnit, pUnit->pInventory, SHIFT-held).
 // It reads no colour and returns nothing.
 // The gbPanelStat*Color globals it tests are likewise misnamed belt-slot flags.
-void __stdcall CMD_UseBeltSlot1();
+void __stdcall CmdUseBeltSlot1();
 // Key-command handler for belt slot 2. If not exiting and the player is alive and
 // gbPanelStatDexterityColor is set, calls ClickBeltRight(1, pUnit, pUnit->pInventory, SHIFT-held).
 // It reads no colour and returns nothing.
 // The gbPanelStat*Color globals it tests are likewise misnamed belt-slot flags.
-void __stdcall CMD_UseBeltSlot2();
+void __stdcall CmdUseBeltSlot2();
 // Key-command handler for belt slot 3. If not exiting and the player is alive and
 // gbPanelStatVitalityColor is set, calls ClickBeltRight(2, pUnit, pUnit->pInventory, SHIFT-held).
 // It reads no colour and returns nothing.
 // The gbPanelStat*Color globals it tests are likewise misnamed belt-slot flags.
-void __stdcall CMD_UseBeltSlot3();
+void __stdcall CmdUseBeltSlot3();
 // Key-command handler for belt slot 4. If not exiting and the player is alive and
 // gbPanelStatEnergyColor is set, calls ClickBeltRight(3, pUnit, pUnit->pInventory, SHIFT-held).
 // It reads no colour and returns nothing.
 // The gbPanelStat*Color globals it tests are likewise misnamed belt-slot flags.
-void __stdcall CMD_UseBeltSlot4();
-void __fastcall PANEL_SetBeltSlotHasItem(uint32_t nIndex, int bHasItem);
-void __stdcall PANEL_ClearBeltSlotHover();
+void __stdcall CmdUseBeltSlot4();
+void __fastcall SetBeltSlotHasItem(uint32_t nIndex, int bHasItem);
+void __stdcall ClearBeltSlotHover();
 // Stores nState in gnBeltPanelState; halts (panel.cpp line 2823) when nState is negative.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __fastcall PANEL_SetBeltPanelState(int nState);
-BOOL __fastcall PANEL_CalculateBeltSlotIndex(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall PANEL_SetBottomPanelGlobals1();
-void __stdcall PANEL_SetBottomPanelGlobals2();
-void __stdcall PANEL_DrawGoldAmount();
+void __fastcall SetBeltPanelState(int nState);
+BOOL __fastcall CalcBeltSlotIndex(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall SetBottomPanelGlobals1();
+void __stdcall SetBottomPanelGlobals2();
+void __stdcall DrawGoldAmount();
 // Renders bottom UI panel - belt slots, expanded rows animation, item highlights, hotkey text
-void __stdcall PANEL_DrawBottomPanel();
-void __stdcall DRAW_UI_BordersAndOrbsAndFillers();
-void __stdcall INPUT_PanelLeftClickDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_PanelLeftClickUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall PANEL_UpdatePanelFromMode(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_PanelRightClick(struct D2UIMouseMsgStrc * pMsg);
-struct D2UiPartyStrc * __fastcall Unreferenced_00499de0(int32_t nRosterGUID);
+void __stdcall DrawBottomPanel();
+void __stdcall DrawBordersAndOrbsAndFillers();
+void __stdcall InputPanelLeftClickDown(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputPanelLeftClickUp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall UpdatePanelFromMode(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputPanelRightClick(struct D2UIMouseMsgStrc * pMsg);
+struct D2UiPartyStrc * __fastcall FindUiParty(int32_t nRosterGUID);
 #endif // D2_MODULE_D2Client
 // 12 internal functions (defined in .cpp)
 

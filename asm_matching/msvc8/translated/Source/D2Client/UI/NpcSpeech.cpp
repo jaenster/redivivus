@@ -1,7 +1,7 @@
 // The NPC speech-entry lookup: its own 1.14d object (004b1d70..004b1db3), between the dialog
 // placement and the empty dialog draw handler. It writes nothing, so a caller that sees this body drops
-// a call whose result it discards; NPCMENU_ShowAkaraRespecConfirm_Unused and
-// NPCMENU_AkaraRespecOptionCallback discard the result and the original still calls it, which only a
+// a call whose result it discards; ShowAkaraRespecConfirm and
+// AkaraRespecOptionCallback discard the result and the original still calls it, which only a
 // caller compiled without this body does. It reads npcmenu's speech table and its count
 // (0072554c, inside npcmenu's data). The name is from the content; no __FILE__ names it.
 

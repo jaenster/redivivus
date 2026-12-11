@@ -42,14 +42,14 @@ namespace D2Client::UI::UseItem {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-BOOL __stdcall TEXT_HandleMouseMove();
-void __fastcall TEXT_HandleItemUse(int32_t nMouseX, int32_t nMouseY);
+BOOL __stdcall TextHandleMouseMove();
+void __fastcall TextHandleItemUse(int32_t nMouseX, int32_t nMouseY);
 // @sourcefile .\UI\UseItem.cpp
-void __stdcall INPUT_UseItemClick(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_UseItemPassthrough(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputUseItemClick(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputUseItemPassthrough(struct D2UIMouseMsgStrc * pMsg);
 // @sourcefile .\UI\UseItem.cpp
-void __stdcall TEXT_DrawCashDisplay();
-void __stdcall UI_CloseHoradricCubeWindow();
+void __stdcall TextDrawCashDisplay();
+void __stdcall CloseHoradricCubeWindow();
 #endif // D2_MODULE_D2Client
 // 1 internal function (defined in .cpp)
 

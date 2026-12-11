@@ -947,8 +947,8 @@
         "GetPrecisionY",
         "GetPrecisionX",
         "PerspecitveScalePosition",
-        "DRAW_GetWorldOffsetX",
-        "DRAW_GetWorldOffsetY",
+        "DrawGetWorldOffsetX",
+        "DrawGetWorldOffsetY",
         "DRAW_WORLD_Unit_1"
       ],
       "usedTypes": [

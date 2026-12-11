@@ -156,39 +156,39 @@ addr	class	win_addr	evidence
 00097922	mac-only		subtracts 16 from DAT_0044b134 offset; Mac-only accessor, no verified Win twin
 00097937	mac-only		adds 16 to DAT_0044b134 offset; Mac-only accessor, no verified Win twin
 0009794c	compiler		empty function body, return only: no-op stub
-0009b048	shared-unpaired	0045a280	Unreferenced_0045a280: free+null 4 DC6 ptrs loop; same loop inlined in AUTOMAP_Free 0045a5c0
-0009b79e	shared-unpaired	0045a760	Win AUTOMAP_DrawTextCentered 0045a760: font 6, centre, y-10, colour clamp; same job, args reordered
-0009b88d	shared-unpaired	0045a7f0	Win AUTOMAP_DrawXMarker 0045a7f0: MiniMapType nudge, 12-segment X polyline; same body
-0009b92e	shared-unpaired	00459440	Win AUTOMAP_DrawCellTree 00459440: recursive AVL cell traversal, clip rect, fade modes, DrawSprite6; same job
+0009b048	shared-unpaired	0045a280	FreeDC6Sprites: free+null 4 DC6 ptrs loop; same loop inlined in Free 0045a5c0
+0009b79e	shared-unpaired	0045a760	Win sDrawTextCentered 0045a760: font 6, centre, y-10, colour clamp; same job, args reordered
+0009b88d	shared-unpaired	0045a7f0	Win sDrawXMarker 0045a7f0: MiniMapType nudge, 12-segment X polyline; same body
+0009b92e	shared-unpaired	00459440	Win DrawCellTree 00459440: recursive AVL cell traversal, clip rect, fade modes, DrawSprite6; same job
 0009c4de	compiler		RTTI destructor forwarding to UIWidget::Destructor
 0009c5fe	shared-unpaired	00500c20	Win sIsPointInside 00500c20: rect hit test on button pos/size; same job, different struct offsets
 0009c76a	compiler		ButtonWrapper destructor forwarder
 0009c7a4	mac-only		forwards args to ButtonWrapper::Constructor; no verified Win twin
-0009ca3d	shared-unpaired	004a7d00	DRAW_UI_StatWindow_I (plus its static helpers inlined): statpts btn, 15 stat labels, resist/defense/damage text; fatal lines 0x1d6/0xec/0x15c and string ids 0xfeb/0x2777 all in Win char.cpp; Win size 3136 vs mac 6337 [med confidence]
+0009ca3d	shared-unpaired	004a7d00	DrawStatWindowI (plus its static helpers inlined): statpts btn, 15 stat labels, resist/defense/damage text; fatal lines 0x1d6/0xec/0x15c and string ids 0xfeb/0x2777 all in Win char.cpp; Win size 3136 vs mac 6337 [med confidence]
 0009e977	compiler		empty stub, return only
 0009ea1a	mac-only		IME text insertion with Mac marker chars 4 and 1 into chat buffers; no verified Win twin
 0009ebad	mac-only		MAC_DisposeTSMDocument and MAC_SetTSMInputCallback: Text Services Manager
 0009ec03	compiler		empty stub, return only
-0009effb	shared-unpaired	0047bca0	INPUT_HandleChatScroll: same 0x26/0x28 history keys, RestoreFromHistory inlined
-000a024d	shared-unpaired	0047c3f0	CHAT_ExtractCommandParameter: SStrChr(' ') + SStrCopy or empty
+0009effb	shared-unpaired	0047bca0	InputHandleChatScroll: same 0x26/0x28 history keys, RestoreFromHistory inlined
+000a024d	shared-unpaired	0047c3f0	sExtractCommandParameter: SStrChr(' ') + SStrCopy or empty
 000a0630	compiler		static init zeroing chat buffers and globals
-000a14d8	mac-only		one-line wrapper of CMD_ToggleKeyConfigMode(0,0); no verified Win twin
-000a199c	shared-unpaired	00469ae0	CMD_IsBindableKey: bindable-key predicate used by SetKeyBinding 00469c20
-000a1da8	shared-unpaired	00469c20	Win CMD_SetKeyBinding 00469c20: range check, clear old key, write slot, 0xf8b error; same job (Win adds mouse validation)
-000a2198	shared-unpaired	00469d70	CMD_UnbindCommand: writes 0xFFFF key over g_KeyBindingsTable entries matching cmd/slot; name/xref fit, body not compared [med confidence]
+000a14d8	mac-only		one-line wrapper of ToggleKeyConfigMode(0,0); no verified Win twin
+000a199c	shared-unpaired	00469ae0	IsBindableKey: bindable-key predicate used by SetKeyBinding 00469c20
+000a1da8	shared-unpaired	00469c20	Win SetKeyBinding 00469c20: range check, clear old key, write slot, 0xf8b error; same job (Win adds mouse validation)
+000a2198	shared-unpaired	00469d70	UnbindCommand: writes 0xFFFF key over g_KeyBindingsTable entries matching cmd/slot; name/xref fit, body not compared [med confidence]
 000a2d94	shared-unpaired	0046a840	WindowsKeyPressedEvent: key-down lookup; fatal line 0x7f6, GetKeyState(0x12) alt check, 0x72 table
-000a2e86	shared-unpaired	0046a940	INPUT_DispatchKeyCommand: key-up lookup via alt handler column; fatal line 0x81c
+000a2e86	shared-unpaired	0046a940	InputDispatchKeyCommand: key-up lookup via alt handler column; fatal line 0x81c
 000a3180	shared-unpaired	00468b20	CMD_SelectSkillHotkeySlot: dead/exit check, expansion >8, UI_SKILLSELECT assign vs activate
 000a31d0	compiler		static init zeroing two globals DAT_0044e60c/_DAT_0044e608
-000a410d	shared-unpaired	004b8580	DIALOG_GetSelectedIndex: pDialog ? nSelectedLine : -1
+000a410d	shared-unpaired	004b8580	GetSelectedIndex: pDialog ? nSelectedLine : -1
 000a4e88	compiler		RTTI destructor forwarding to EditBoxImplementation::Destructor
 000a597c	compiler		EditBoxWrapper destructor forwarder
 000a59b6	mac-only		forwards args to EditBoxWrapper::Constructor; no verified Win twin
-000a5d2d	shared-unpaired	004953c0	HELP_CenterTextAndGetX: string lookup, copy to 100-wchar buf, DrawText0/2, return center-width
-000a8680	shared-unpaired	004967aa	HELP_SetUIVarW/HELP_OnEscapeOrSpace (inlined gbMiniPanel reset)
-000a8b3d	shared-unpaired	004952b0	INPUT_HelpScrollButtonDown (rect test inlined, same 0x23/0x24 box)
-000a9df8	shared-unpaired		inlined in INPUT_HireableHireClick 004936e0, UI_HandleHirelingTooltipHoverTimer 00493760, INPUT_HireableLongPress 004938e0: Win source repeats the gnHireIconDrawX..+0x2e, y 0x18..0x3c test inline at those three sites [med confidence]
-000aa1f4	shared-unpaired	004934b0	Unreferenced_004934b0: identical body
+000a5d2d	shared-unpaired	004953c0	CenterTextAndGetX: string lookup, copy to 100-wchar buf, DrawText0/2, return center-width
+000a8680	shared-unpaired	004967aa	HELP_SetUIVarW/OnEscapeOrSpace (inlined gbMiniPanel reset)
+000a8b3d	shared-unpaired	004952b0	InputHelpScrollButtonDown (rect test inlined, same 0x23/0x24 box)
+000a9df8	shared-unpaired		inlined in InputHireableHireClick 004936e0, HandleHirelingTooltipHoverTimer 00493760, InputHireableLongPress 004938e0: Win source repeats the gnHireIconDrawX..+0x2e, y 0x18..0x3c test inline at those three sites [med confidence]
+000aa1f4	shared-unpaired	004934b0	GetPlayerCursorItem: identical body
 000aa3fb	shared-unpaired	00493a00	Win DrawHealthBar 00493a00: HP% clamp, 50/25 colour thresholds, 46px bar at y14..19; same body
 000aa589	shared-unpaired	00492fa0	DrawHirelingName: font 6, truncate from idx 0x1f while width>0x42, centre +0x16
 000aa61b	shared-unpaired	00460500	fpRequiredUserAction (LoadPopupImages inlined)
@@ -198,16 +198,16 @@ addr	class	win_addr	evidence
 000aac00	shared-unpaired	0045fb80	UI_IsMouseInRect (constants 0x60,0x20 inlined)
 000aaffc	shared-unpaired	004606de	ENGINE_RunDrawModeGameLoopAlt: draw mode 2, popup callback, cancel flag
 000ab26f	mac-only		walks volumes with _PBHGetVInfoSync and _EqualString, Storm::STORM_IsCDVolume; classic Mac File Manager
-000b6705	shared-unpaired	00487cc0	INV_SelectDefaultNpcButton: first nonzero 20-byte button entry index (gnInvShopButton) then enter shop mode (inlined in Win)
-000b6744	shared-unpaired	00487d30	INV_SetIdentifyMode: sets inventory page/state = 7
-000b6759	shared-unpaired	00487d40	INV_ExitIdentifyMode: fatal unless state==7 then reset buttons and enter shop mode
-000b7bed	shared-unpaired		inlined in INPUT_GambleRepairClick 004c04e0 and INPUT_UseItemClick 004bfc50: mac callers are exactly those two; Win uses INV_IsMouseOverCloseButton 00486e10 inline there [med confidence]
-000b86e5	shared-unpaired	00489840	INV_IsShopBuySellMode: returns state in {1,2,3}
-000ba2b4	shared-unpaired	0048b640	Unreferenced_0048b640: roster pet type 7 -> client monster else toggle merc-inv UI, return null
+000b6705	shared-unpaired	00487cc0	SelectDefaultNpcButton: first nonzero 20-byte button entry index (gnInvShopButton) then enter shop mode (inlined in Win)
+000b6744	shared-unpaired	00487d30	SetIdentifyMode: sets inventory page/state = 7
+000b6759	shared-unpaired	00487d40	ExitIdentifyMode: fatal unless state==7 then reset buttons and enter shop mode
+000b7bed	shared-unpaired		inlined in InputGambleRepairClick 004c04e0 and InputUseItemClick 004bfc50: mac callers are exactly those two; Win uses IsMouseOverCloseButton 00486e10 inline there [med confidence]
+000b86e5	shared-unpaired	00489840	IsShopBuySellMode: returns state in {1,2,3}
+000ba2b4	shared-unpaired	0048b640	GetMercenaryUnit: roster pet type 7 -> client monster else toggle merc-inv UI, return null
 000bc003	compiler		empty void stub body
-000bc1d9	shared-unpaired	00490fc0	EQUIP_ItemDefault: generic bodyloc equip handler (param bodyLocation); sibling of Left/Right; packets 0x1a/0x1c/0x1d/0x27/0x4c [med confidence]
-000bc548	shared-unpaired	00490780	EQUIP_ItemRight: packets 0x1a/0x1b/0x1d/0x1e/0x21 with body 4, grid offsets 4 and 5, same switch
-000bca58	shared-unpaired	00490ba0	EQUIP_ItemLeft: mirror of RightArm with body 5 (Win Left sends 0x1b/0x1e with 5); mac body not decompiled, same size 1262 [med confidence]
+000bc1d9	shared-unpaired	00490fc0	EquipItemDefault: generic bodyloc equip handler (param bodyLocation); sibling of Left/Right; packets 0x1a/0x1c/0x1d/0x27/0x4c [med confidence]
+000bc548	shared-unpaired	00490780	EquipItemRight: packets 0x1a/0x1b/0x1d/0x1e/0x21 with body 4, grid offsets 4 and 5, same switch
+000bca58	shared-unpaired	00490ba0	EquipItemLeft: mirror of RightArm with body 5 (Win Left sends 0x1b/0x1e with 5); mac body not decompiled, same size 1262 [med confidence]
 000bf380	compiler		Static initialiser: zeroes a 0x2000-byte global array, only referenced from the __mod_init_func table
 000c0538	compiler		operator delete forwarder; deleting-destructor helper
 000c0542	compiler		empty void stub body
@@ -215,145 +215,145 @@ addr	class	win_addr	evidence
 000c14ca	shared-unpaired	004be860	Win ListBoxImplementation::OnMouseWheel 004be860: same delta-sign logic, break handler chain, return 1
 000c1b82	compiler		ListBoxWrapper destructor with RTTI vtable reset and implementation delete
 000c1bae	shared-unpaired	004bf8f0	Win ListBoxWrapper::Constructor 004bf8f0: vftable, SMemAlloc 0x180776, ListBoxImplementation::Constructor; same body
-000c525c	shared-unpaired	00488400	DRAW_UI_Inventory_DrawShop: GetInteractedUnitGuid + FindClientSideUnit inlined
-000c52a4	shared-unpaired	00488400	wrapper of NPCMENU_CloseAndResetAll (004b3de0), Windows calls it directly
+000c525c	shared-unpaired	00488400	DrawInventoryDrawShop: GetInteractedUnitGuid + FindClientSideUnit inlined
+000c52a4	shared-unpaired	00488400	wrapper of CloseAndResetAll (004b3de0), Windows calls it directly
 000c52f9	shared-unpaired	004b3de0	same wrapper
-000c670c	shared-unpaired	004b3de0	UI_SetUIState(NPCSHOP,1,0)+CloseAndResetAll wrapper, Windows inlines in INV_HandleShopEscapeKey
-000c86f2	shared-unpaired	004b2a40	NPCMENU_OnItemPutInContainer (identical-body twin): stub forwards to OnItemPutInContainer; mac caller ITEM_HandleItemEquipToBody; Win HandleItemPutInContainer calls 004b2a40 twice [med confidence]
-000c872d	shared-unpaired	004b2a60	NPCMENU_OnItemPutInBelt: stub forwarding same body; mac caller ITEM_HandleItemPutInBelt <-> Win HandleItemPutInBelt calls 004b2a60
-000c9031	shared-unpaired	004b3500	NPCMENU_GetCurrentShopMode: returns gnNpcMenuShopMode, cleared when trade opened
-000c924e	shared-unpaired	004b69e0	NPCMENU_RefreshMenuDialog: if merc list active then close merc list dialog (and reopen); mac caller DRAW_RefreshNpcDialog also calls it in Win [med confidence]
-000c9ae0	shared-unpaired	004b45d0	NPCMENU_GambleDrawCallback (misnamed): free gpNpcInteractionDialog + close/reset NPC interaction, return 1; byte-identical twin of 004b4620 so order assumed
-000c9b17	shared-unpaired	004b4620	NPCMENU_GambleMouseCallback (misnamed): same as above, second identical callback
-000c9b4e	shared-unpaired	004b6c70	NPCMENU_TalkOptionCallback: if interacting and NPC unit exists free interaction dialog and open talk/gossip dialog (ShowTalkDialog 004b5890) else close; Win name 'Talk' [med confidence]
-000c9d69	shared-unpaired	004b5c60	Win NPCMENU_BuildMercHireMenu 004b5c60: same gold line, 10-merc loop, 0xf9b/0xd28 label strings, GetMercTypeString, ListBox AddItem
-000ca70e	shared-unpaired	004b52c0	NPCMENU_WarrivGoWestOptionCallback: closes npc dialog + sends 0x38,0,guid,level 1 (Rogue Encampment); Windows inlines the dialog close (Mac calls helper 000c9ae0)
-000ca8ea	shared-unpaired	004b5260	NPCMENU_MeshifSailWestOptionCallback: 0x38,0,guid,0x28 same shape; other 0x28 callback (000cbf48) is installed with Warriv east string so this is Meshif west [med confidence]
-000cabce	shared-unpaired	004b5890	NPCMENU_ShowTalkDialog: builds gpNpcGossipDialog; Mac callers (Gossip option cb, scroll-complete) mirror Windows TalkOption/ReopenTalkDialog; Mac refs intro/gossip callbacks cb0a8/cb153 as data [med confidence]
-000cb060	shared-unpaired	004b4010	NPCMENU_CloseGossipDialog: close callback of gossip dialog; returns 0 in talk mode, frees gpNpcGossipDialog; Mac inlines CloseAndResetAll
-000cb0a8	shared-unpaired	004b41e0	NPCMENU_CainIdentifyCallback: first (introduction 0xd47) dialog entry callback in BuildGossipDialog data refs; looks up player+npc then starts talk text; Mac lost class switch in decompile [med confidence]
-000cb17c	shared-unpaired	004b1a80	NPCMENU_ShowSelectedDialogOption: selected line >= first topic line (bNoIntro?2:3), fatal 0x710 on missing overhead log, GetMessageByIndex, scroll-complete callback
-000cb42d	shared-unpaired	004b18c0	NPCMENU_ScrollCompleteShowNextMessage: scroll-complete cb: FindNextUnhandledMessage (000c5302), restart text else reset mode and reopen talk dialog (ReopenTalkDialog inlined)
-000cb509	shared-unpaired	004b40d0	NPCMENU_SendCainIdentifyItems: bUseGossip(DL)+speech idx(ECX): sets mode 1, frees gossip dialog, randomizes dialogs once, TEXT_StartNpcScrollingText pBank[idx%count]
-000cb97b	shared-unpaired	004b6410	NPCMENU_EnableKashyaHireOption: row 11 option slot1 string 0xd45 callback BuildMercHireMenu; table offset matches row 11
-000cb9aa	shared-unpaired	004b65f0	NPCMENU_EnableWarrivGoEastOption: row 13 string 0xd36 callback = Warriv east (0x28)
-000cb9d9	shared-unpaired	004b6620	NPCMENU_EnableMeshifSailEastOption: row 15 string 0xd38 callback = 0x4b
-000cba08	shared-unpaired	004b3700	NPCMENU_EnableCharsiImbueOption: row 3 string 0xfb1 item-service callback (Mac 000cbb74)
-000cba37	shared-unpaired	004b6da0	NPCMENU_EnableAkaraRespecOption: row 0 string 0x2ba0 (respec) callback; Mac names callback IdentifyOptionCallback but string/row match Akara respec
-000cba66	shared-unpaired	004b3730	NPCMENU_EnableLarzukSocketOption: row 39 string 0x58dc item-service callback
-000cba95	shared-unpaired	004b3760	NPCMENU_EnableAnyaPersonalizeOption: row 41 string 0x58dd item-service callback
-000cbac4	shared-unpaired	004b6650	NPCMENU_EnableQualKehkHireOption: row 43 string 0xd45 BuildMercHireMenu
-000cbaf3	shared-unpaired	004b6680	NPCMENU_EnableTyraelTravelToHarrogathOption: expansion check, string 0x58d2 callback 0x38..0x6d
-000cbb31	shared-unpaired	004b5200	NPCMENU_TyraelTravelToHarrogathOptionCallback: 0x38,0,guid,0x6d (level 109)
-000cbe7a	shared-unpaired	004b4070	NPCMENU_CloseConfirmDialogAndInteraction: close cb of action-confirm (Mac calls it repair) dialog, returns 0 in talk mode; CloseAndResetAll inlined
-000cbec2	shared-unpaired	004b4290	NPCMENU_ConfirmDialogOkCallback: closes confirm dialog then 0x38,0,guid,0
-000cbf05	shared-unpaired	004b51a0	NPCMENU_MeshifSailEastOptionCallback: 0x38,0,guid,0x4b (level 75)
-000cbf48	shared-unpaired	004b5140	NPCMENU_WarrivGoEastOptionCallback: 0x38,0,guid,0x28; installed with Warriv east string 0xd36
-000cc282	shared-unpaired	004b4670	NPCMENU_RepairDrawCallback: free main dialog, send 0x31, close
-000cc2dc	shared-unpaired	004b46d0	NPCMENU_RepairMouseCallback: same
+000c670c	shared-unpaired	004b3de0	UI_SetUIState(NPCSHOP,1,0)+CloseAndResetAll wrapper, Windows inlines in HandleShopEscapeKey
+000c86f2	shared-unpaired	004b2a40	OnItemPutInContainer (identical-body twin): stub forwards to OnItemPutInContainer; mac caller ITEM_HandleItemEquipToBody; Win HandleItemPutInContainer calls 004b2a40 twice [med confidence]
+000c872d	shared-unpaired	004b2a60	OnItemPutInBelt: stub forwarding same body; mac caller ITEM_HandleItemPutInBelt <-> Win HandleItemPutInBelt calls 004b2a60
+000c9031	shared-unpaired	004b3500	GetCurrentShopMode: returns gnNpcMenuShopMode, cleared when trade opened
+000c924e	shared-unpaired	004b69e0	RefreshMenuDialog: if merc list active then close merc list dialog (and reopen); mac caller DrawRefreshNpcDialog also calls it in Win [med confidence]
+000c9ae0	shared-unpaired	004b45d0	GambleDrawCallback (misnamed): free gpNpcInteractionDialog + close/reset NPC interaction, return 1; byte-identical twin of 004b4620 so order assumed
+000c9b17	shared-unpaired	004b4620	GambleMouseCallback (misnamed): same as above, second identical callback
+000c9b4e	shared-unpaired	004b6c70	TalkOptionCallback: if interacting and NPC unit exists free interaction dialog and open talk/gossip dialog (ShowTalkDialog 004b5890) else close; Win name 'Talk' [med confidence]
+000c9d69	shared-unpaired	004b5c60	Win BuildMercHireMenu 004b5c60: same gold line, 10-merc loop, 0xf9b/0xd28 label strings, GetMercTypeString, ListBox AddItem
+000ca70e	shared-unpaired	004b52c0	WarrivGoWestOptionCallback: closes npc dialog + sends 0x38,0,guid,level 1 (Rogue Encampment); Windows inlines the dialog close (Mac calls helper 000c9ae0)
+000ca8ea	shared-unpaired	004b5260	MeshifSailWestOptionCallback: 0x38,0,guid,0x28 same shape; other 0x28 callback (000cbf48) is installed with Warriv east string so this is Meshif west [med confidence]
+000cabce	shared-unpaired	004b5890	ShowTalkDialog: builds gpNpcGossipDialog; Mac callers (Gossip option cb, scroll-complete) mirror Windows TalkOption/ReopenTalkDialog; Mac refs intro/gossip callbacks cb0a8/cb153 as data [med confidence]
+000cb060	shared-unpaired	004b4010	CloseGossipDialog: close callback of gossip dialog; returns 0 in talk mode, frees gpNpcGossipDialog; Mac inlines CloseAndResetAll
+000cb0a8	shared-unpaired	004b41e0	CainIdentifyCallback: first (introduction 0xd47) dialog entry callback in BuildGossipDialog data refs; looks up player+npc then starts talk text; Mac lost class switch in decompile [med confidence]
+000cb17c	shared-unpaired	004b1a80	ShowSelectedDialogOption: selected line >= first topic line (bNoIntro?2:3), fatal 0x710 on missing overhead log, GetMessageByIndex, scroll-complete callback
+000cb42d	shared-unpaired	004b18c0	ScrollCompleteShowNextMessage: scroll-complete cb: FindNextUnhandledMessage (000c5302), restart text else reset mode and reopen talk dialog (ReopenTalkDialog inlined)
+000cb509	shared-unpaired	004b40d0	sSendCainIdentifyItems: bUseGossip(DL)+speech idx(ECX): sets mode 1, frees gossip dialog, randomizes dialogs once, TEXT_StartNpcScrollingText pBank[idx%count]
+000cb97b	shared-unpaired	004b6410	EnableKashyaHireOption: row 11 option slot1 string 0xd45 callback BuildMercHireMenu; table offset matches row 11
+000cb9aa	shared-unpaired	004b65f0	EnableWarrivGoEastOption: row 13 string 0xd36 callback = Warriv east (0x28)
+000cb9d9	shared-unpaired	004b6620	EnableMeshifSailEastOption: row 15 string 0xd38 callback = 0x4b
+000cba08	shared-unpaired	004b3700	EnableCharsiImbueOption: row 3 string 0xfb1 item-service callback (Mac 000cbb74)
+000cba37	shared-unpaired	004b6da0	EnableAkaraRespecOption: row 0 string 0x2ba0 (respec) callback; Mac names callback IdentifyOptionCallback but string/row match Akara respec
+000cba66	shared-unpaired	004b3730	EnableLarzukSocketOption: row 39 string 0x58dc item-service callback
+000cba95	shared-unpaired	004b3760	EnableAnyaPersonalizeOption: row 41 string 0x58dd item-service callback
+000cbac4	shared-unpaired	004b6650	EnableQualKehkHireOption: row 43 string 0xd45 BuildMercHireMenu
+000cbaf3	shared-unpaired	004b6680	EnableTyraelTravelToHarrogathOption: expansion check, string 0x58d2 callback 0x38..0x6d
+000cbb31	shared-unpaired	004b5200	TyraelTravelToHarrogathOptionCallback: 0x38,0,guid,0x6d (level 109)
+000cbe7a	shared-unpaired	004b4070	CloseConfirmDialogAndInteraction: close cb of action-confirm (Mac calls it repair) dialog, returns 0 in talk mode; CloseAndResetAll inlined
+000cbec2	shared-unpaired	004b4290	ConfirmDialogOkCallback: closes confirm dialog then 0x38,0,guid,0
+000cbf05	shared-unpaired	004b51a0	MeshifSailEastOptionCallback: 0x38,0,guid,0x4b (level 75)
+000cbf48	shared-unpaired	004b5140	WarrivGoEastOptionCallback: 0x38,0,guid,0x28; installed with Warriv east string 0xd36
+000cc282	shared-unpaired	004b4670	RepairDrawCallback: free main dialog, send 0x31, close
+000cc2dc	shared-unpaired	004b46d0	RepairMouseCallback: same
 000cc460	compiler		zeroes twenty dword globals at init; static-initialiser style
-000ce105	shared-unpaired	004a5bf0	INPUT_ConfigAcceptBinding
-000ce1b5	shared-unpaired	004a5c70	INPUT_ConfigCancel (win inlines CONTROLCONFIG_RevertAndClose logic)
-000ce3b5	shared-unpaired	004a6260	UI_ConfigSetKeyBinding
-000ce54a	shared-unpaired	004a6000	INPUT_ConfigScreenOpen (inlines KeyBindModeDisable(1))
-000ce7ff	shared-unpaired	004a47c0	UI_GetControlConfigTabIndex
+000ce105	shared-unpaired	004a5bf0	InputConfigAcceptBinding
+000ce1b5	shared-unpaired	004a5c70	InputConfigCancel (win inlines ControlConfigRevertAndClose logic)
+000ce3b5	shared-unpaired	004a6260	ConfigSetKeyBinding
+000ce54a	shared-unpaired	004a6000	InputConfigScreenOpen (inlines KeyBindModeDisable(1))
+000ce7ff	shared-unpaired	004a47c0	sGetControlConfigTabIndex
 000ce970	compiler		Static initialiser: only referenced from the __mod_init_func table
-000d2dda	shared-unpaired	00498c00	calls UI_CloseActivePanels(1,0); win 00498c00 DRAW_PfHandlerCallback_CloseActivePanels does the same call
-000d2e04	shared-unpaired	00498c50	CMD_UseBeltSlot1 (also 2-4 at 00498c90/00498cd0/00498d10): Windows has four per-slot copies with identical body; Mac shares one body taking nSlot
-000d2eeb	shared-unpaired	00498d90	stores gnBeltPanelState, halts when negative; win 00498d90 PANEL_SetBeltPanelState identical
-000d2f4b	shared-unpaired	00498e90	PANEL_SetBottomPanelGlobals2
-000d334b	shared-unpaired	0049aaa0	centres localized string width on nCenterX; win 0049aaa0 UI_CalculateCenteredTextXPosition identical
-000d3404	shared-unpaired	0049c3d0	DRAW_UI_PartyWindow: whole party screen draw; Windows split into PartyWindow_II 0049abd0, DrawPartyMembers 0049c270, buttons, tooltips - Mac inlines them; Mac caller UI_DrawInGameUI == Windows DRAW_UI caller
-000d4d2c	shared-unpaired	0049aa50	UI_CheckMouseInRectangle: identical rect test with gnPanelOffsetX/Y; same 4 args
+000d2dda	shared-unpaired	00498c00	calls CloseActivePanels(1,0); win 00498c00 PfHandlerCallbackCloseActivePanels does the same call
+000d2e04	shared-unpaired	00498c50	CmdUseBeltSlot1 (also 2-4 at 00498c90/00498cd0/00498d10): Windows has four per-slot copies with identical body; Mac shares one body taking nSlot
+000d2eeb	shared-unpaired	00498d90	stores gnBeltPanelState, halts when negative; win 00498d90 SetBeltPanelState identical
+000d2f4b	shared-unpaired	00498e90	SetBottomPanelGlobals2
+000d334b	shared-unpaired	0049aaa0	centres localized string width on nCenterX; win 0049aaa0 CalcCenteredTextXPosition identical
+000d3404	shared-unpaired	0049c3d0	DrawPartyWindow: whole party screen draw; Windows split into PartyWindow_II 0049abd0, DrawPartyMembers 0049c270, buttons, tooltips - Mac inlines them; Mac caller UI_DrawInGameUI == Windows UI caller
+000d4d2c	shared-unpaired	0049aa50	CheckMouseInRectangle: identical rect test with gnPanelOffsetX/Y; same 4 args
 000d4f4c	shared-unpaired	0049bdd0	party-screen mouse-up: panel rect gate, party button hits, ClearQueuedClicks, SMsgBreakHandlerChain; win 0049bdd0 same flow
-000d54df	shared-unpaired	0049af60	draws one or two localized tooltip lines; win 0049af60 UI_DrawPartyButtonTextWithTooltip same call pattern
+000d54df	shared-unpaired	0049af60	draws one or two localized tooltip lines; win 0049af60 sDrawPartyButtonTextWithTooltip same call pattern
 000d5605	shared-unpaired	0049aaf0	measures two strings and draws translucent box; win 0049aaf0 ShowToolTipOnPartyButtons same job
-000d8b98	shared-unpaired	004a2c70	clears UNITFLAG_TARGETABLE on missile class 0x92; win 004a2c70 QUESTLOG_ClearMissileFlagCb_Missile146 identical
-000d8bb4	shared-unpaired	004a2c90	clears UNITFLAG_TARGETABLE on missile class 0x20f; win 004a2c90 QUESTLOG_ClearMissileFlagCb_Missile527 identical
+000d8b98	shared-unpaired	004a2c70	clears UNITFLAG_TARGETABLE on missile class 0x92; win 004a2c70 ClearMissileFlagCallbackMissile146 identical
+000d8bb4	shared-unpaired	004a2c90	clears UNITFLAG_TARGETABLE on missile class 0x20f; win 004a2c90 ClearMissileFlagCallbackMissile527 identical
 000d8bd0	mac-only		clears gbQuestLogOpen if set; no verified win twin
-000d8f07	shared-unpaired	004a27b0	QUESTLOG_ScrollCompleteCallback_ClearButton
+000d8f07	shared-unpaired	004a27b0	ScrollCompleteCallbackClearButton
 000d8f40	compiler		Static initialiser: only referenced from the __mod_init_func table
-000d9060	mac-only		Mac wrapper: closes panels then ESCMENU_ShowMenu(1,5) plus cooldown; win ShowMenu is shared but no verified win wrapper
+000d9060	mac-only		Mac wrapper: closes panels then ShowMenu(1,5) plus cooldown; win ShowMenu is shared but no verified win wrapper
 000d9288	mac-only		returns a byte flag global; trivial getter with no verified win twin
-000d929a	mac-only		Mac wrapper: ESCMENU_ShowMenu(1,6); index 6 has no case in win ESCMENU_ShowMenu, so Mac-only menu path
-000da00c	shared-unpaired	0047df00	frees DC6 images per escmenu item; win 0047df00 ESCMENU_FreeLoadedImages does identical loop
-000dab1f	shared-unpaired	0047f710	DRAW_UI_MiniPanel
-000dae51	shared-unpaired	0047e770	MINIPANEL_DrawBackground
-000daf53	shared-unpaired	0047e8b0	MINIPANEL_CalculateButtonPositions
-000db05c	shared-unpaired	0047e9a0	MINIPANEL_DrawAllButtons
-000db141	shared-unpaired	0047f650	MINIPANEL_HandleMouseHover (ShowTooltip 0047f490 inlined)
+000d929a	mac-only		Mac wrapper: ShowMenu(1,6); index 6 has no case in win ShowMenu, so Mac-only menu path
+000da00c	shared-unpaired	0047df00	frees DC6 images per escmenu item; win 0047df00 FreeLoadedImages does identical loop
+000dab1f	shared-unpaired	0047f710	DrawMiniPanel
+000dae51	shared-unpaired	0047e770	sDrawBackground
+000daf53	shared-unpaired	0047e8b0	sCalcButtonPositions
+000db05c	shared-unpaired	0047e9a0	DrawAllButtons
+000db141	shared-unpaired	0047f650	sHandleMouseHover (ShowTooltip 0047f490 inlined)
 000dbcdd	compiler		returns constant 1; no verified win twin
 000dbce7	mac-only		SRegSaveValue key "Diablo II Mac"/"Mouse Sensitivity" is Mac-specific registry path
 000dbd35	mac-only		SRegLoadValue key "Diablo II Mac"/"Mouse Sensitivity" default 0x80; Mac-specific registry path
 000dbd80	shared-unpaired	0047f340	esc menu header switcher, twin ambiguous with 0047f3a0 (win folds the expansion split)
-000dbdd4	shared-unpaired	0047f400	ESCMENU_ShowControlConfig
+000dbdd4	shared-unpaired	0047f400	ShowControlConfig
 000dbe07	shared-unpaired	0047f3a0	esc menu header switcher, twin ambiguous with 0047f340
-000dbe5b	shared-unpaired	0047f2a0	ESCMENU_SwitchToMainMenu
-000dbeaf	shared-unpaired	0047f2d0	ESCMENU_CloseWindowAndRestoreUI
-000dbf03	shared-unpaired	0047f300	ESCMENU_BackToGame
+000dbe5b	shared-unpaired	0047f2a0	SwitchToMainMenu
+000dbeaf	shared-unpaired	0047f2d0	CloseWindowAndRestoreUI
+000dbf03	shared-unpaired	0047f300	BackToGame
 000dbf1a	mac-only		escmenu exit callback via Storm::Win32Mac::SendMessage and exit vars; Mac messaging path
 000dbf7b	mac-only		one-line escmenu callback clearing byte flag then RestoreUIState(1); no verified win twin
-000dcc0f	shared-unpaired	0047f310	ESCMENU_SwitchToSaveExitMenu
+000dcc0f	shared-unpaired	0047f310	SwitchToSaveExitMenu
 000dcc63	shared-unpaired	0047f340	ShowMenu(0,3) body
 000dcc82	shared-unpaired	0047f3a0	ShowMenu(0,4) body
-000dcca1	shared-unpaired	0047f430	ESCMENU_SwitchToMainMenu_alt
+000dcca1	shared-unpaired	0047f430	SwitchToMainMenuAlt
 000dccf5	shared-unpaired	0047f2d0	second copy of CloseWindowAndRestoreUI
 000dcd49	shared-unpaired	0047f300	second copy of BackToGame
 000dd500	compiler		Static initialiser: only referenced from the __mod_init_func table
-000e0721	shared-unpaired	004e79e0	SKILLDESC_FormatSignedValue: label, signed number, newline 0xf9e, returns value!=0
-000e07c5	shared-unpaired	004e7c30	SKILLDESC_FormatValuePercentage: number, suffix label, newline
-000e0e56	shared-unpaired	004e82a0	SKILLDESC_FormatDecimalSigned: x20 /3 scaling, singular 0x10c0 else 0x10b6, newline
-000e0f66	shared-unpaired	004e81c0	SKILLDESC_FormatThreeValues: label, value, 0x10b3 (passed by Windows callers), label, newline
-000e1040	shared-unpaired	004e74a0	SKILLDESC_FormatDamageRange: "%d-%d"/"+%d-%d" with K-suffix forms for >=10000, same format strings
-000e1174	shared-unpaired	004e77a0	SKILLDESC_FormatRangeDivided: 8.8 fixed point %d.%d-%d.%d / %d-%d, optional 0x1506-guarded labels, newline
-000e135a	shared-unpaired	004e80f0	SKILLDESC_FormatDamageMinMax: min==max falls back to label-value line, else label,[0xf9b],range,newline; calls 000e1040 = FormatDamageRange
-000e1749	shared-unpaired	004e7a90	SKILLDESC_FormatDecimalWithStrings: low byte*factor/256 value, 0x1506-guarded prefix/suffix labels, newline, returns 1/0
-000e1852	shared-unpaired	004ec7e0	SKILLDESC_DescLine3F_SignedPctRange: same string sequence (label!=0x1506,f9d,f9b,value,fa1 if pct,f9b,stat,f9e); source fn has no mac tag
-000e5e50	shared-unpaired		004eef00 SKILLDESC_BuildSkillTooltip (and 004ef410 _NoMaxLevelCheck): Win inlines GetSkillLevel(.,1)!=0 && GetSkillLevel(.,0)==0 at SkillDesc.cpp:7060 and :7263; mac callers are the same two fns
-000e5eb4	shared-unpaired		004eef00 SKILLDESC_BuildSkillTooltip (and 004ef410 _NoMaxLevelCheck): mac callers are the two tooltip builders; Win inlines name-string+newline append [med confidence]
-000e7a2e	shared-unpaired	004e75b0	SKILLDESC_FormatDamageRangeWithCalc: min==max ? %d : FormatDamageRange; source fn exists with no mac tag (keep_004e75b0 stub)
-000e929b	shared-unpaired		004e7b90 SKILLDESC_FormatDecimalWithLabel (inlines static SKILLDESC_FormatIntOrDecimal): source helper SKILLDESC_FormatIntOrDecimal (no own addr/map entry) = nothing if both zero else decimal/int; same-job different name [med confidence]
-000ec5d0	shared-unpaired	004a9e60	inlined in SPELLSEL_HandleSkillSelection
+000e0721	shared-unpaired	004e79e0	sFormatSignedValue: label, signed number, newline 0xf9e, returns value!=0
+000e07c5	shared-unpaired	004e7c30	sFormatValuePercentage: number, suffix label, newline
+000e0e56	shared-unpaired	004e82a0	sFormatDecimalSigned: x20 /3 scaling, singular 0x10c0 else 0x10b6, newline
+000e0f66	shared-unpaired	004e81c0	sFormatThreeValues: label, value, 0x10b3 (passed by Windows callers), label, newline
+000e1040	shared-unpaired	004e74a0	sFormatDamageRange: "%d-%d"/"+%d-%d" with K-suffix forms for >=10000, same format strings
+000e1174	shared-unpaired	004e77a0	sFormatRangeDivided: 8.8 fixed point %d.%d-%d.%d / %d-%d, optional 0x1506-guarded labels, newline
+000e135a	shared-unpaired	004e80f0	sFormatDamageMinMax: min==max falls back to label-value line, else label,[0xf9b],range,newline; calls 000e1040 = FormatDamageRange
+000e1749	shared-unpaired	004e7a90	sFormatDecimalWithStrings: low byte*factor/256 value, 0x1506-guarded prefix/suffix labels, newline, returns 1/0
+000e1852	shared-unpaired	004ec7e0	sDescLine3FSignedPctRange: same string sequence (label!=0x1506,f9d,f9b,value,fa1 if pct,f9b,stat,f9e); source fn has no mac tag
+000e5e50	shared-unpaired		004eef00 BuildSkillTooltip (and 004ef410 _NoMaxLevelCheck): Win inlines GetSkillLevel(.,1)!=0 && GetSkillLevel(.,0)==0 at SkillDesc.cpp:7060 and :7263; mac callers are the same two fns
+000e5eb4	shared-unpaired		004eef00 BuildSkillTooltip (and 004ef410 _NoMaxLevelCheck): mac callers are the two tooltip builders; Win inlines name-string+newline append [med confidence]
+000e7a2e	shared-unpaired	004e75b0	sFormatDamageRangeWithCalc: min==max ? %d : FormatDamageRange; source fn exists with no mac tag (keep_004e75b0 stub)
+000e929b	shared-unpaired		004e7b90 sFormatDecimalWithLabel (inlines static SKILLDESC_FormatIntOrDecimal): source helper SKILLDESC_FormatIntOrDecimal (no own addr/map entry) = nothing if both zero else decimal/int; same-job different name [med confidence]
+000ec5d0	shared-unpaired	004a9e60	inlined in HandleSkillSelection
 000ed666	mac-only		resets spell-select grid region and rebuilds both hand grids via Mac-only FUN_000ed6c7/718/773; no win twin
-000ed6c7	shared-unpaired	004aa680	Unreferenced_004aa680
-000ed718	shared-unpaired	004aa6b0	Unreferenced_004aa6b0
-000ed773	shared-unpaired	004aa6e0	Unreferenced_004aa6e0
-000ed7bd	shared-unpaired	004aa710	Unreferenced_004aa710
-000edca2	shared-unpaired	004a9a90	SPELLSEL_FindChargedSkill1: four identical 90-byte skill-list walkers; Win has FindChargedSkill1..4 untagged; ordering assumed [med confidence]
-000edcfc	shared-unpaired	004a9ae0	SPELLSEL_FindChargedSkill2: as above [med confidence]
-000edd56	shared-unpaired	004a9b30	SPELLSEL_FindChargedSkill3: as above [med confidence]
-000eddb0	shared-unpaired	004a9b80	SPELLSEL_FindChargedSkill4: as above [med confidence]
-000ee327	shared-unpaired	004a9e60	inlined in SPELLSEL_HandleSkillSelection
+000ed6c7	shared-unpaired	004aa680	DrawLeftSkillGrid
+000ed718	shared-unpaired	004aa6b0	DrawRightSkillGrid
+000ed773	shared-unpaired	004aa6e0	DrawLeftSkillGridWithTooltips
+000ed7bd	shared-unpaired	004aa710	DrawRightSkillGridWithTooltips
+000edca2	shared-unpaired	004a9a90	FindChargedSkill1: four identical 90-byte skill-list walkers; Win has FindChargedSkill1..4 untagged; ordering assumed [med confidence]
+000edcfc	shared-unpaired	004a9ae0	FindChargedSkill2: as above [med confidence]
+000edd56	shared-unpaired	004a9b30	FindChargedSkill3: as above [med confidence]
+000eddb0	shared-unpaired	004a9b80	FindChargedSkill4: as above [med confidence]
+000ee327	shared-unpaired	004a9e60	inlined in HandleSkillSelection
 000ee63a	compiler		SpinnerImplementation destructor forwarding to Destructor; RTTI/dtor stub
 000ee72e	shared-unpaired	004bc0a0	SpinnerImplementation OnMouseDown inlined hit test
 000ee76a	shared-unpaired	004bc0a0	same, down button
 000ee9d4	compiler		SpinnerWrapper destructor forwarding to Destructor; RTTI/dtor stub
 000eea0e	mac-only		forwarder to SpinnerWrapper::Constructor; no verified win twin
-000ef1d3	shared-unpaired	0049d4d0	TEXT_FreeAllScreenMessages: loop-free-count + halt line 0x6cd + zero head/count identical; Win inlines TEXT_FreeScreenMessage; source fn untagged
-000ef610	shared-unpaired	0049f960	TEXT_CloseScrollingText: free box, stop sound, unregister handlers, send 0x31; source fn untagged
+000ef1d3	shared-unpaired	0049d4d0	FreeAllScreenMessages: loop-free-count + halt line 0x6cd + zero head/count identical; Win inlines sFreeScreenMessage; source fn untagged
+000ef610	shared-unpaired	0049f960	CloseScrollingText: free box, stop sound, unregister handlers, send 0x31; source fn untagged
 000ef691	mac-only		TEXT_SetEventHandlersRegistered: registers/unregisters the text UI event handler batch with a state flag; no Windows twin (the old pair with 0049da50 was wrong, whose twin is 000ef807)
-000ef807	shared-unpaired	0049da50	TEXT_ClearNpcMenuSelection: clears one byte flag; called from SetSelectedUnit_I like Win. The Windows twin carried the tag 000ef691 (TEXT_SetEventHandlersRegistered, now on Unreferenced_0049da60)
-000f185e	shared-unpaired		0049f960 TEXT_CloseScrollingText / 004a1320 TEXT_ShowScrollingText / 004a10e0 TEXT_ShowNpcDialog: Win inlines SOUND_StopSound+StopChannelGracefully(.,0,0,4) in all three (mac has the same 3 callers)
-000f1912	shared-unpaired	004a1320	TEXT_ShowScrollingText: halt line 0x1063, alloc box font 8, bAlignToPanel/bShowImage = param_2/param_3; source fn untagged
-000f1ada	shared-unpaired	004a1510	frees prior static popup, allocates font-13 text box, sets timeout and centres it; win 004a1510 TEXT_ShowStaticTextPopup same job
-000f285b	shared-unpaired	0049f3d0	frees hover text line list then hover struct; win 0049f3d0 TEXT_FreeHoverText same job
-000f2e34	shared-unpaired	0049f910	maps sound id to string key with 100-entry split, default string 0xE8C; win 0049f910 TEXT_LookupSoundStringIndex same job
+000ef807	shared-unpaired	0049da50	ClearNpcMenuSelection: clears one byte flag; called from SetSelectedUnit_I like Win. The Windows twin carried the tag 000ef691 (TEXT_SetEventHandlersRegistered, now on SetTextEventHandlersRegistered)
+000f185e	shared-unpaired		0049f960 CloseScrollingText / 004a1320 ShowScrollingText / 004a10e0 ShowNpcDialog: Win inlines SOUND_StopSound+StopChannelGracefully(.,0,0,4) in all three (mac has the same 3 callers)
+000f1912	shared-unpaired	004a1320	ShowScrollingText: halt line 0x1063, alloc box font 8, bAlignToPanel/bShowImage = param_2/param_3; source fn untagged
+000f1ada	shared-unpaired	004a1510	frees prior static popup, allocates font-13 text box, sets timeout and centres it; win 004a1510 ShowStaticTextPopup same job
+000f285b	shared-unpaired	0049f3d0	frees hover text line list then hover struct; win 0049f3d0 FreeHoverText same job
+000f2e34	shared-unpaired	0049f910	maps sound id to string key with 100-entry split, default string 0xE8C; win 0049f910 FindSoundStringIndex same job
 000f2f52	compiler		empty void body; a stub with no effect
-000f3a86	shared-unpaired	004a0320	TEXT_ParseMultilineString inlined line read
+000f3a86	shared-unpaired	004a0320	ParseMultilineString inlined line read
 000f3ad0	compiler		Static initialiser: only referenced from the __mod_init_func table
 000f4ae0	compiler		Static initialiser: only referenced from the __mod_init_func table
-000f76ce	shared-unpaired	00456ee0	DRAW_UI: same panel-draw sequence (EscMenu, ConfigControls, automap, inv, ... youdiedhardcore, SecondsLeftToGame); source fn untagged; ui.cpp has only sub-pieces
-000f875c	shared-unpaired	00453640	Decompile comment states Win 0x00453640 pair; key-binding setup via UI_SetButtonKeyBinding; no Mac API
+000f76ce	shared-unpaired	00456ee0	UI: same panel-draw sequence (EscMenu, ConfigControls, automap, inv, ... youdiedhardcore, SecondsLeftToGame); source fn untagged; ui.cpp has only sub-pieces
+000f875c	shared-unpaired	00453640	Decompile comment states Win 0x00453640 pair; key-binding setup via sSetButtonKeyBinding; no Mac API
 000f979b	compiler		returns constant 0; no verified win twin
 000fa1c0	compiler		Static initialiser: only referenced from the __mod_init_func table
-000fa535	shared-unpaired	004c0450	NPCSHOP_GetActiveTabIndex: hit test of the two cash tabs (gaNpcCashTabs), cursor-pass sound, tab 0 opens the dialog (TEXT_HandleMouseMove, inlined on the Mac), tab 1 the repair-tab check, then clears both states
+000fa535	shared-unpaired	004c0450	sNPCShopGetActiveTabIndex: hit test of the two cash tabs (gaNpcCashTabs), cursor-pass sound, tab 0 opens the dialog (TextHandleMouseMove, inlined on the Mac), tab 1 the repair-tab check, then clears both states
 000fa9be	shared-unpaired		inlined: GetPlayerUnit_UI + INVENTORYGetHandItem in callers: trivial wrapper; no named Win fn found [med confidence]
 000fb318	compiler		returns constant 0; used as a dialog callback stub
-000fb34a	shared-unpaired	0049c700	WAYPOINT_Shutdown: same close packet, Free(pWaypoint), then FreeUiImages (the three DC6 frees)
-000fb436	shared-unpaired	0049c9c0	DRAW_UI_Waypoint is the panel draw; Mac name WAYPOINT_DrawPanel is only the Ghidra label
+000fb34a	shared-unpaired	0049c700	Shutdown: same close packet, Free(pWaypoint), then FreeUiImages (the three DC6 frees)
+000fb436	shared-unpaired	0049c9c0	DrawWaypoint is the panel draw; Mac name WAYPOINT_DrawPanel is only the Ghidra label
 000fbd00	shared-unpaired	0049cec0	Decompile comment states Win 0x0049cec0 pair; waypoint key handler for 0x104/0x102 messages; no Mac API
-000fbd68	shared-unpaired	0049c6c0	Mac wrapper around WAYPOINT_SendClosePacket; Windows callers call WAYPOINT_SendClosePacket (0049c6c0) directly
-000fc1e0	shared-unpaired	0049d160	INPUT_WaypointMouseDown: panel-outside close, tab select, entry select, close button
+000fbd68	shared-unpaired	0049c6c0	Mac wrapper around SendClosePacket; Windows callers call SendClosePacket (0049c6c0) directly
+000fc1e0	shared-unpaired	0049d160	InputWaypointMouseDown: panel-outside close, tab select, entry select, close button
 000fd004	shared-unpaired	00466200	UNIT_CreatePlayer: AllocUnit(PLAYER)+InitCommonData+SetNameInPlayerData; Win body has InitCommonData inlined; source fn untagged [med confidence]
 000fe88e	shared-unpaired	00464210	Decompile comment states Win 0x00464210 pair (tier T2); forwards to IsSelectableCorpse2
 000fe8a4	shared-unpaired	00464220	Decompile comment states Win 0x00464220 pair (tier T1d); forwards to FUN_00188f88

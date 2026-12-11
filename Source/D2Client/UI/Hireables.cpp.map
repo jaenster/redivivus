@@ -18,7 +18,7 @@
       ]
     },
     {
-      "name": "HIREABLE_IsNotInMercPurchaseMode",
+      "name": "IsNotInMercPurchaseMode",
       "address": "00492c10",
       "lines": [
         {
@@ -28,7 +28,7 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "HIREABLE_IsNotInMercPurchaseMode"
+        "IsNotInMercPurchaseMode"
       ],
       "usedTypes": [
         "uint32_t"
@@ -48,7 +48,7 @@
       "calledFunctions": [
         "LoadClassIcons",
         "memset",
-        "ARCHIVE_LoadOverlayImageUsedInGame",
+        "ArchiveLoadOverlayImageUsedInGame",
         "D2CheckExpansionGame",
         "AllocServerMemory"
       ],
@@ -81,7 +81,7 @@
       "dh": "e4233033"
     },
     {
-      "name": "InitializeHealthBarColors",
+      "name": "InitHealthBarColors",
       "address": "00492f40",
       "lines": [
         {
@@ -91,7 +91,7 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "InitializeHealthBarColors",
+        "InitHealthBarColors",
         "GetColorFromCurrentPallete"
       ],
       "usedTypes": [
@@ -106,7 +106,7 @@
       ]
     },
     {
-      "name": "UnsetHealthBarInitialize",
+      "name": "UnsetHealthBarInit",
       "address": "00492f90",
       "lines": [
         {
@@ -116,12 +116,12 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "UnsetHealthBarInitialize"
+        "UnsetHealthBarInit"
       ],
       "dh": "f42f6917"
     },
     {
-      "name": "DrawHirelingName",
+      "name": "sDrawHirelingName",
       "address": "00492fa0",
       "lines": [
         {
@@ -131,7 +131,7 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "DrawHirelingName",
+        "sDrawHirelingName",
         "SetAndReturnLastFont",
         "DrawText0",
         "D2WinFontDrawText"
@@ -161,7 +161,7 @@
       ]
     },
     {
-      "name": "GetAndDrawHirelingName",
+      "name": "sGetAndDrawHirelingName",
       "address": "00493020",
       "lines": [
         {
@@ -171,11 +171,11 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "GetAndDrawHirelingName",
+        "sGetAndDrawHirelingName",
         "CONTAINER_InitializeBuffer",
         "GetLocaleString",
         "strcpy",
-        "DrawHirelingName"
+        "sDrawHirelingName"
       ],
       "usedTypes": [
         "D2PetTypeTxt",
@@ -199,7 +199,7 @@
       ]
     },
     {
-      "name": "UI_DrawHirelingNameFromString",
+      "name": "DrawHirelingNameFromString",
       "address": "004930a0",
       "lines": [
         {
@@ -209,9 +209,9 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "UI_DrawHirelingNameFromString",
+        "DrawHirelingNameFromString",
         "toUnicode",
-        "DrawHirelingName"
+        "sDrawHirelingName"
       ],
       "usedTypes": [
         "WCHAR",
@@ -234,7 +234,7 @@
       ]
     },
     {
-      "name": "UI_DrawSummonCount",
+      "name": "DrawSummonCount",
       "address": "00493100",
       "lines": [
         {
@@ -244,7 +244,7 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "UI_DrawSummonCount",
+        "DrawSummonCount",
         "sprintf",
         "memset",
         "toUnicode",
@@ -299,7 +299,7 @@
         "GetRosterPetGUID",
         "GetRosterClass",
         "sprintf",
-        "ARCHIVE_LoadOverlayImageUsedInGame"
+        "ArchiveLoadOverlayImageUsedInGame"
       ],
       "usedTypes": [
         "D2PetTypeTxt",
@@ -331,7 +331,7 @@
       ]
     },
     {
-      "name": "DRAW_Overlay_PetsAndPartyMembers",
+      "name": "DrawOverlayPetsAndPartyMembers",
       "address": "00493340",
       "lines": [
         {
@@ -341,7 +341,7 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "DRAW_Overlay_PetsAndPartyMembers",
+        "DrawOverlayPetsAndPartyMembers",
         "GetPlayerUnit_UI",
         "CheckIfUnitHasRosterPet",
         "CheckIfUnitHasPartiedRosters",
@@ -358,7 +358,7 @@
       "dh": "5dde26eb"
     },
     {
-      "name": "INPUT_HireableInteract",
+      "name": "InputHireableInteract",
       "address": "00493430",
       "lines": [
         {
@@ -368,7 +368,7 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "INPUT_HireableInteract",
+        "InputHireableInteract",
         "SMsgBreakHandlerChain",
         "GetPlayerUnit_UI",
         "GetRosterPetGUID",
@@ -389,7 +389,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004934b0",
+      "name": "GetPlayerCursorItem",
       "address": "004934b0",
       "lines": [
         {
@@ -399,7 +399,7 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "Unreferenced_004934b0",
+        "GetPlayerCursorItem",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem"
       ],
@@ -409,7 +409,7 @@
       "dh": "63d2d0f0"
     },
     {
-      "name": "UI_CheckItemCanEquipToHireling",
+      "name": "CheckItemCanEquipToHireling",
       "address": "004934d0",
       "lines": [
         {
@@ -419,7 +419,7 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "UI_CheckItemCanEquipToHireling",
+        "CheckItemCanEquipToHireling",
         "CLIENT_CheckExpansion",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
@@ -447,7 +447,7 @@
       ]
     },
     {
-      "name": "INPUT_HireableHireClick",
+      "name": "InputHireableHireClick",
       "address": "004936e0",
       "lines": [
         {
@@ -457,9 +457,9 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "INPUT_HireableHireClick",
+        "InputHireableHireClick",
         "CLIENT_CheckExpansion",
-        "UI_CheckItemCanEquipToHireling",
+        "CheckItemCanEquipToHireling",
         "NET_D2GS_CLIENT_Send_SHORT",
         "SMsgBreakHandlerChain"
       ],
@@ -478,7 +478,7 @@
       ]
     },
     {
-      "name": "UI_HandleHirelingTooltipHoverTimer",
+      "name": "HandleHirelingTooltipHoverTimer",
       "address": "00493760",
       "lines": [
         {
@@ -488,13 +488,13 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "UI_HandleHirelingTooltipHoverTimer",
+        "HandleHirelingTooltipHoverTimer",
         "CLIENT_CheckExpansion",
         "GetTickCount",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "GetRosterPetGUID",
-        "UI_CheckItemCanEquipToHireling"
+        "CheckItemCanEquipToHireling"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -512,7 +512,7 @@
       ]
     },
     {
-      "name": "UI_ToggleHirelingIconsVisibility",
+      "name": "ToggleHirelingIconsVisibility",
       "address": "00493840",
       "lines": [
         {
@@ -522,7 +522,7 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "UI_ToggleHirelingIconsVisibility",
+        "ToggleHirelingIconsVisibility",
         "CLIENT_GetD2GSGameType",
         "SetUIFlag"
       ],
@@ -532,7 +532,7 @@
       "dh": "a1ec888d"
     },
     {
-      "name": "INPUT_HireableLongPress",
+      "name": "InputHireableLongPress",
       "address": "004938e0",
       "lines": [
         {
@@ -542,7 +542,7 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "INPUT_HireableLongPress",
+        "InputHireableLongPress",
         "CLIENT_CheckExpansion",
         "GetTickCount",
         "SMsgBreakHandlerChain",
@@ -567,7 +567,7 @@
       ]
     },
     {
-      "name": "UI_InitializeHirelingIconsUI",
+      "name": "InitHirelingIconsUI",
       "address": "004939b0",
       "lines": [
         {
@@ -577,7 +577,7 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "UI_InitializeHirelingIconsUI",
+        "InitHirelingIconsUI",
         "SetUIFlag",
         "SRegLoadValue"
       ],
@@ -587,7 +587,7 @@
       "dh": "cf3e1b85"
     },
     {
-      "name": "DrawHealthBar",
+      "name": "sDrawHealthBar",
       "address": "00493a00",
       "lines": [
         {
@@ -597,7 +597,7 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "DrawHealthBar",
+        "sDrawHealthBar",
         "GetRosterHP",
         "GetRosterPerHPPercent",
         "GetColorFromCurrentPallete",
@@ -625,7 +625,7 @@
       ]
     },
     {
-      "name": "UI_DrawHirelingNameFromUnit",
+      "name": "sDrawHirelingNameFromUnit",
       "address": "00493b00",
       "lines": [
         {
@@ -635,11 +635,11 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "UI_DrawHirelingNameFromUnit",
+        "sDrawHirelingNameFromUnit",
         "memset",
         "GetName",
         "strncpy",
-        "DrawHirelingName"
+        "sDrawHirelingName"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -663,7 +663,7 @@
       ]
     },
     {
-      "name": "UI_DrawPartyMembersHirelingIcons",
+      "name": "sDrawPartyMembersHirelingIcons",
       "address": "00493b50",
       "lines": [
         {
@@ -673,15 +673,15 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "UI_DrawPartyMembersHirelingIcons",
+        "sDrawPartyMembersHirelingIcons",
         "GetPlayerUnitPartyId",
         "GetNextRosterPlayer",
         "GetRosterPartyId",
         "GetRosterGUID",
         "GetRosterCharType",
-        "DrawHealthBar",
+        "sDrawHealthBar",
         "GetRosterName",
-        "UI_DrawHirelingNameFromString",
+        "DrawHirelingNameFromString",
         "memset",
         "DrawImage"
       ],
@@ -715,7 +715,7 @@
       ]
     },
     {
-      "name": "HIRELING_DrawPortraitIcon",
+      "name": "sHirelingDrawPortraitIcon",
       "address": "00493ce0",
       "lines": [
         {
@@ -725,12 +725,12 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "HIRELING_DrawPortraitIcon",
+        "sHirelingDrawPortraitIcon",
         "memset",
         "GetRosterIcon",
-        "DrawHealthBar",
+        "sDrawHealthBar",
         "UNITS_FindClientSideUnit",
-        "UI_DrawHirelingNameFromUnit",
+        "sDrawHirelingNameFromUnit",
         "GetTickCount",
         "DrawImage"
       ],
@@ -759,7 +759,7 @@
       ]
     },
     {
-      "name": "HIRELING_DrawPetIcon",
+      "name": "sHirelingDrawPetIcon",
       "address": "00493e10",
       "lines": [
         {
@@ -769,11 +769,11 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "HIRELING_DrawPetIcon",
+        "sHirelingDrawPetIcon",
         "memset",
         "GetRosterIcon",
-        "DrawHealthBar",
-        "GetAndDrawHirelingName",
+        "sDrawHealthBar",
+        "sGetAndDrawHirelingName",
         "DrawImage"
       ],
       "usedTypes": [
@@ -806,7 +806,7 @@
       ]
     },
     {
-      "name": "HIRELING_DrawSummonIcon",
+      "name": "sHirelingDrawSummonIcon",
       "address": "00493eb0",
       "lines": [
         {
@@ -816,14 +816,14 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "HIRELING_DrawSummonIcon",
+        "sHirelingDrawSummonIcon",
         "CountRostersForUnitFilterBySkill",
         "memset",
         "GetRosterIcon",
         "GetRosterPetGUID",
-        "DrawHealthBar",
-        "UI_DrawSummonCount",
-        "GetAndDrawHirelingName",
+        "sDrawHealthBar",
+        "DrawSummonCount",
+        "sGetAndDrawHirelingName",
         "DrawImage"
       ],
       "usedTypes": [
@@ -857,7 +857,7 @@
       ]
     },
     {
-      "name": "HIRELING_DrawGenericPetIcon",
+      "name": "sHirelingDrawGenericPetIcon",
       "address": "00493f80",
       "lines": [
         {
@@ -867,11 +867,11 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "HIRELING_DrawGenericPetIcon",
+        "sHirelingDrawGenericPetIcon",
         "memset",
         "GetRosterIcon",
-        "DrawHealthBar",
-        "GetAndDrawHirelingName",
+        "sDrawHealthBar",
+        "sGetAndDrawHirelingName",
         "DrawImage"
       ],
       "usedTypes": [
@@ -904,7 +904,7 @@
       ]
     },
     {
-      "name": "UI_DrawHireableIcons",
+      "name": "DrawHireableIcons",
       "address": "00494020",
       "lines": [
         {
@@ -914,22 +914,22 @@
       ],
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
-        "UI_DrawHireableIcons",
+        "DrawHireableIcons",
         "GetPlayerUnit_UI",
-        "DRAW_GetTypeOfBorder",
+        "DrawGetTypeOfBorder",
         "GetUIFlag",
         "CLIENT_CheckExpansion",
         "GetRosterPetGUID",
         "SetUIFlag",
-        "UI_DrawPartyMembersHirelingIcons",
-        "HIRELING_DrawPortraitIcon",
-        "HIRELING_DrawPetIcon",
-        "HIRELING_DrawSummonIcon",
-        "HIRELING_DrawGenericPetIcon",
+        "sDrawPartyMembersHirelingIcons",
+        "sHirelingDrawPortraitIcon",
+        "sHirelingDrawPetIcon",
+        "sHirelingDrawSummonIcon",
+        "sHirelingDrawGenericPetIcon",
         "SRegSaveValue",
         "CONTAINER_InitializeBuffer",
         "GetLocaleString",
-        "CMD_GetKeyDescForCommand",
+        "GetKeyDescForCommand",
         "sprintf",
         "toUnicode",
         "TextTooltipSetAttributes"

@@ -692,15 +692,15 @@ void __stdcall DRAW_UNIT_States(D2UnitStrc * pUnit, int32_t nBlendMode, int32_t 
     int nDrawX;
     int nDrawY;
     if (!bPerspective || pUnit && UnitGetType(pUnit) == UNIT_ITEM && D2Common::Units::GetAnimOrSeqMode(pUnit) != 3) {
-      nDrawX = D2Common::Units::GetScreenX(pUnit) - UI::Path::DRAW_GetWorldOffsetX();
-      nDrawY = D2Common::Units::GetScreenY(pUnit) - UI::Path::DRAW_GetWorldOffsetY();
+      nDrawX = D2Common::Units::GetScreenX(pUnit) - UI::Path::DrawGetWorldOffsetX();
+      nDrawY = D2Common::Units::GetScreenY(pUnit) - UI::Path::DrawGetWorldOffsetY();
       if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && nScreenX != -1 && nScreenY != -1) {
         nDrawX = nScreenX;
         nDrawY = nScreenY;
       }
     } else {
       D2gfx::D2GFX::AdjustPerspectivePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), 0, &nScreenX, &nScreenY);
-      switch (UI::Path::DRAW_GetTypeOfBorder()) {
+      switch (UI::Path::DrawGetTypeOfBorder()) {
         case 1:
           nScreenX -= UI::ui::ScreenSizeX / 4;
           break;
@@ -1959,7 +1959,7 @@ static void Gfx_UpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
       if (gnGfxThrottleUpdateFrameCountDynamic) {
         if (!bShowLoadingUi || gnGfxDirectionCountCache) {
           if (nLoadUiCounter++ & 0x1f) {
-            UI::Draw::Draw_UI_LoadGame(1);
+            UI::Draw::UILoadGame(1);
           }
         }
       }
@@ -2401,7 +2401,7 @@ void __fastcall ANIM_ResetMonsterFrameCache(D2UnitStrc * pUnit) {
           g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[nSeqMode] = 0;
           g_pMonsterSpriteCofStatusTable[nClassId].nModePrecacheStatus[nSeqMode] = 0;
           int32_t bShowLoadingUi = 1;
-          if (!D2Common::Units::UnitGetRoom(pUnit) || D2gfx::D2GFX::EndCutSceneReturnSceneState() || UI::ui::DRAW_GetLastPanelId()) {
+          if (!D2Common::Units::UnitGetRoom(pUnit) || D2gfx::D2GFX::EndCutSceneReturnSceneState() || UI::ui::DrawGetLastPanelId()) {
             bShowLoadingUi = 0;
           }
 
@@ -2563,10 +2563,10 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
     int nClassId = nBaseClassId;
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x52b);
-    int nDrawX = nWorldX - UI::Path::DRAW_GetWorldOffsetX();
-    int nDrawY = nWorldY - UI::Path::DRAW_GetWorldOffsetY();
+    int nDrawX = nWorldX - UI::Path::DrawGetWorldOffsetX();
+    int nDrawY = nWorldY - UI::Path::DrawGetWorldOffsetY();
     uint32_t bPerspective = D2gfx::D2GFX::IsPerspectiveActive();
-    uint32_t nBorderType = UI::Path::DRAW_GetTypeOfBorder();
+    uint32_t nBorderType = UI::Path::DrawGetTypeOfBorder();
     if (bPerspective) {
       switch (nBorderType) {
         case 1:
@@ -2766,10 +2766,10 @@ BOOL __fastcall GFX_DrawUnitShadow(D2UnitStrc * pUnit) {
       nOffsetY = pObjectsTxt->Yoffset;
     }
 
-    int nDrawX = nOffsetX - UI::Path::DRAW_GetWorldOffsetX() + D2Common::Units::GetScreenX(pUnit) + Particle::PARTICLE_GetPosXShifted(pUnit);
-    int nDrawY = nOffsetY - UI::Path::DRAW_GetWorldOffsetY() + D2Common::Units::GetScreenY(pUnit) + Particle::PARTICLE_GetPosYShifted(pUnit);
+    int nDrawX = nOffsetX - UI::Path::DrawGetWorldOffsetX() + D2Common::Units::GetScreenX(pUnit) + Particle::PARTICLE_GetPosXShifted(pUnit);
+    int nDrawY = nOffsetY - UI::Path::DrawGetWorldOffsetY() + D2Common::Units::GetScreenY(pUnit) + Particle::PARTICLE_GetPosYShifted(pUnit);
     if (bPerspective) {
-      switch (UI::Path::DRAW_GetTypeOfBorder()) {
+      switch (UI::Path::DrawGetTypeOfBorder()) {
         case 1:
           nDrawX += -(UI::ui::ScreenSizeX / 4);
           break;
@@ -2856,8 +2856,8 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
       }
 
       D2gfx::D2GFX::AdjustPerspectivePosition(nPrecisionX, nPrecisionY, 0, &nScreenX, &nScreenY);
-      nScreenX += UI::Path::DRAW_GetWorldOffsetX();
-      nScreenY += UI::Path::DRAW_GetWorldOffsetY() + 16;
+      nScreenX += UI::Path::DrawGetWorldOffsetX();
+      nScreenY += UI::Path::DrawGetWorldOffsetY() + 16;
     } else {
       int nZHalf = Particle::PARTICLE_GetScreenZ(pUnit) / 2;
       nScreenX = D2Common::Units::GetScreenX(pUnit) + nZHalf;
@@ -2870,8 +2870,8 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
 
     nScreenX += Particle::PARTICLE_GetX(pUnit);
     nScreenY += Particle::PARTICLE_GetY(pUnit);
-    nDrawX = nScreenX - UI::Path::DRAW_GetWorldOffsetX() - 2;
-    nDrawY = nScreenY - UI::Path::DRAW_GetWorldOffsetY();
+    nDrawX = nScreenX - UI::Path::DrawGetWorldOffsetX() - 2;
+    nDrawY = nScreenY - UI::Path::DrawGetWorldOffsetY();
     if (pUnit && UnitGetType(pUnit) == UNIT_OBJECT) {
       D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(D2Common::Units::GetClassIdInline(pUnit));
       nDrawX += pObjectsTxt->Xoffset;
@@ -2879,7 +2879,7 @@ int32_t __fastcall DrawUnitShadows(D2UnitStrc * pUnit) {
     }
 
     if (bPerspective) {
-      switch (UI::Path::DRAW_GetTypeOfBorder()) {
+      switch (UI::Path::DrawGetTypeOfBorder()) {
         case 1:
           nDrawX += -(UI::ui::ScreenSizeX / 4);
           break;
@@ -2982,10 +2982,10 @@ BOOL __fastcall GFX_DrawUnitColoredShape(D2UnitStrc * pUnit) {
       nOffsetX = pObjectsTxt->Xoffset;
     }
 
-    int nDrawX = nOffsetX - UI::Path::DRAW_GetWorldOffsetX() + D2Common::Units::GetScreenX(pUnit);
-    int nDrawY = nOffsetY - UI::Path::DRAW_GetWorldOffsetY() + D2Common::Units::GetScreenY(pUnit);
+    int nDrawX = nOffsetX - UI::Path::DrawGetWorldOffsetX() + D2Common::Units::GetScreenX(pUnit);
+    int nDrawY = nOffsetY - UI::Path::DrawGetWorldOffsetY() + D2Common::Units::GetScreenY(pUnit);
     if (bPerspective) {
-      switch (UI::Path::DRAW_GetTypeOfBorder()) {
+      switch (UI::Path::DrawGetTypeOfBorder()) {
         case 1:
           nDrawX += -(UI::ui::ScreenSizeX / 4);
           break;
@@ -3026,7 +3026,7 @@ BOOL __fastcall GFX_DrawUnitSelectionShape(D2UnitStrc * pUnit) {
       if (bPerspective) {
         int32_t nZ = Particle::PARTICLE_GetScreenZ(pUnit);
         D2gfx::D2GFX::AdjustPerspectivePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), nZ, &nX, &nY);
-        switch (UI::Path::DRAW_GetTypeOfBorder()) {
+        switch (UI::Path::DrawGetTypeOfBorder()) {
           case 1:
             nX += -(UI::ui::ScreenSizeX / 4);
             break;
@@ -3039,8 +3039,8 @@ BOOL __fastcall GFX_DrawUnitSelectionShape(D2UnitStrc * pUnit) {
         nX += Particle::PARTICLE_GetX(pUnit);
         nY += Particle::PARTICLE_GetY(pUnit);
       } else {
-        nX = D2Common::Units::GetScreenX(pUnit) - UI::Path::DRAW_GetWorldOffsetX() + Particle::PARTICLE_GetX(pUnit);
-        nY = D2Common::Units::GetScreenY(pUnit) - UI::Path::DRAW_GetWorldOffsetY() + Particle::PARTICLE_GetY(pUnit);
+        nX = D2Common::Units::GetScreenX(pUnit) - UI::Path::DrawGetWorldOffsetX() + Particle::PARTICLE_GetX(pUnit);
+        nY = D2Common::Units::GetScreenY(pUnit) - UI::Path::DrawGetWorldOffsetY() + Particle::PARTICLE_GetY(pUnit);
         nY += Particle::PARTICLE_GetScreenZ(pUnit);
       }
 
@@ -3187,10 +3187,10 @@ BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t n
       return 0;
     }
 
-    int nDrawX = nOffsetX + nX - UI::Path::DRAW_GetWorldOffsetX();
-    const int nDrawY = nOffsetY + nY - UI::Path::DRAW_GetWorldOffsetY();
+    int nDrawX = nOffsetX + nX - UI::Path::DrawGetWorldOffsetX();
+    const int nDrawY = nOffsetY + nY - UI::Path::DrawGetWorldOffsetY();
     if (bPerspective) {
-      switch (UI::Path::DRAW_GetTypeOfBorder()) {
+      switch (UI::Path::DrawGetTypeOfBorder()) {
         case 1:
           nDrawX -= UI::ui::ScreenSizeX / 4;
           break;

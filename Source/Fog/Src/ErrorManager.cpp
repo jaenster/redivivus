@@ -5439,7 +5439,7 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
 
     // The record the Mac fills from Gestalt 'sysv' and 'ram ': the system version as the
     // decimal it prints, the physical memory as a DWORD (saturated above 4 GB, as the 32-bit
-    // GlobalMemoryStatus does). CLIENT_AdjustMemoryBudget exits on a machine under 23 MB.
+    // GlobalMemoryStatus does). AdjustMemoryBudget exits on a machine under 23 MB.
     gSystemInfo.eOSType = 9;
     gSystemInfo.fOSVersion = POSIX_GetSystemVersion();
     MEMORYSTATUS memoryStatus;

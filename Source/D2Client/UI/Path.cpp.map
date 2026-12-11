@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/Path.cpp",
   "functions": [
     {
-      "name": "LOADER_GetScreenResolutionTableIndex",
+      "name": "LoaderGetScreenResolutionTableIndex",
       "address": "0045ae60",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
-        "LOADER_GetScreenResolutionTableIndex"
+        "LoaderGetScreenResolutionTableIndex"
       ],
       "usedTypes": [
         "uint32_t"
@@ -22,7 +22,7 @@
       "dh": "a0813877"
     },
     {
-      "name": "LOADER_GetScreenResolutionMode",
+      "name": "LoaderGetScreenResolutionMode",
       "address": "0045ae80",
       "lines": [
         {
@@ -32,7 +32,7 @@
       ],
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
-        "LOADER_GetScreenResolutionMode"
+        "LoaderGetScreenResolutionMode"
       ],
       "usedTypes": [
         "uint32_t"
@@ -40,7 +40,7 @@
       "dh": "d5faade3"
     },
     {
-      "name": "DRAW_GetTypeOfBorder",
+      "name": "DrawGetTypeOfBorder",
       "address": "0045ae90",
       "lines": [
         {
@@ -50,7 +50,7 @@
       ],
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
-        "DRAW_GetTypeOfBorder"
+        "DrawGetTypeOfBorder"
       ],
       "usedTypes": [
         "uint32_t"
@@ -115,7 +115,7 @@
       "dh": "241d1bac"
     },
     {
-      "name": "DRAW_GetWorldOffsetX",
+      "name": "DrawGetWorldOffsetX",
       "address": "0045afc0",
       "lines": [
         {
@@ -125,7 +125,7 @@
       ],
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
-        "DRAW_GetWorldOffsetX"
+        "DrawGetWorldOffsetX"
       ],
       "usedTypes": [
         "int32_t"
@@ -133,7 +133,7 @@
       "dh": "0a962148"
     },
     {
-      "name": "DRAW_GetWorldOffsetY",
+      "name": "DrawGetWorldOffsetY",
       "address": "0045afd0",
       "lines": [
         {
@@ -143,7 +143,7 @@
       ],
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
-        "DRAW_GetWorldOffsetY"
+        "DrawGetWorldOffsetY"
       ],
       "usedTypes": [
         "int32_t"
@@ -181,7 +181,7 @@
       ]
     },
     {
-      "name": "DRAW_DrawRoomUnits",
+      "name": "DrawDrawRoomUnits",
       "address": "0045b0b0",
       "lines": [
         {
@@ -191,7 +191,7 @@
       ],
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
-        "DRAW_DrawRoomUnits",
+        "DrawDrawRoomUnits",
         "DrlgRoomGetAdjacentRoomsList",
         "GetScreenX",
         "GetScreenY",
@@ -215,7 +215,7 @@
       ]
     },
     {
-      "name": "DEBUG_DrawRoomBoundsRect",
+      "name": "DebugDrawRoomBoundsRect",
       "address": "0045b1a0",
       "lines": [
         {
@@ -225,7 +225,7 @@
       ],
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
-        "DEBUG_DrawRoomBoundsRect",
+        "DebugDrawRoomBoundsRect",
         "DrawRect"
       ],
       "usedTypes": [
@@ -249,7 +249,7 @@
       ]
     },
     {
-      "name": "DEBUG_DrawUnitShadowBounds",
+      "name": "DebugDrawUnitShadowBounds",
       "address": "0045b1e0",
       "lines": [
         {
@@ -259,7 +259,7 @@
       ],
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
-        "DEBUG_DrawUnitShadowBounds",
+        "DebugDrawUnitShadowBounds",
         "UnitGetRoom",
         "GetLvlWarpTxtForWarpUnit",
         "GetXPos",
@@ -285,7 +285,7 @@
       ]
     },
     {
-      "name": "DEBUG_DrawWarpUnitBounds",
+      "name": "DebugDrawWarpUnitBounds",
       "address": "0045b3e0",
       "lines": [
         {
@@ -295,10 +295,10 @@
       ],
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
-        "DEBUG_DrawWarpUnitBounds",
+        "DebugDrawWarpUnitBounds",
         "GetCurrentRoom",
         "DrlgRoomGetAdjacentRoomsList",
-        "DEBUG_DrawUnitShadowBounds"
+        "DebugDrawUnitShadowBounds"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -309,7 +309,7 @@
       "dh": "e4b414a0"
     },
     {
-      "name": "DRAW_UpdateMouseWorldOffsets",
+      "name": "DrawUpdateMouseWorldOffsets",
       "address": "0045b440",
       "lines": [
         {
@@ -319,7 +319,7 @@
       ],
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
-        "DRAW_UpdateMouseWorldOffsets",
+        "DrawUpdateMouseWorldOffsets",
         "GetPlayerUnit_UI",
         "GetScreenX",
         "GetScreenY",
@@ -332,7 +332,7 @@
       "dh": "d938f679"
     },
     {
-      "name": "DRAW_DrawRoomCollisionGrid",
+      "name": "DrawDrawRoomCollisionGrid",
       "address": "0045b4f0",
       "lines": [
         {
@@ -342,7 +342,7 @@
       ],
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
-        "DRAW_DrawRoomCollisionGrid",
+        "DrawDrawRoomCollisionGrid",
         "DrlgRoomGetRoomCoordinates",
         "GetGridIndex",
         "CoordsMapToScreen",
@@ -364,7 +364,7 @@
       ]
     },
     {
-      "name": "DRAW_DrawRoomWallTiles",
+      "name": "DrawDrawRoomWallTiles",
       "address": "0045b5f0",
       "lines": [
         {
@@ -374,7 +374,7 @@
       ],
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
-        "DRAW_DrawRoomWallTiles",
+        "DrawDrawRoomWallTiles",
         "DrlgRoomGetWallTilesFromRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -382,7 +382,7 @@
         "DrlgRoomGetRoomCoordinates",
         "CoordsMapToScreen",
         "TileProjectGetTileCount",
-        "DEBUG_DrawRoomBoundsRect",
+        "DebugDrawRoomBoundsRect",
         "DrawRect",
         "DrawString",
         "GetCurrentRoom",
@@ -406,7 +406,7 @@
       ]
     },
     {
-      "name": "DEBUG_DrawLogicalRoomOverlay",
+      "name": "DebugDrawLogicalRoomOverlay",
       "address": "0045b8b0",
       "lines": [
         {
@@ -416,7 +416,7 @@
       ],
       "namespace": "D2Client::UI::Path",
       "calledFunctions": [
-        "DEBUG_DrawLogicalRoomOverlay",
+        "DebugDrawLogicalRoomOverlay",
         "GetRendererMode",
         "GetPlayerUnit_Net",
         "GetXPos",
@@ -424,8 +424,8 @@
         "UnitGetRoom",
         "GetGridIndex",
         "DrawString",
-        "DRAW_DrawRoomCollisionGrid",
-        "DRAW_DrawRoomWallTiles"
+        "DrawDrawRoomCollisionGrid",
+        "DrawDrawRoomWallTiles"
       ],
       "usedTypes": [
         "eD2RendererMode",

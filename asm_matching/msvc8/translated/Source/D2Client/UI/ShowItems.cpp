@@ -148,7 +148,7 @@ static D2GroundItemLabelStrc gaGroundItemLabels[32] = {0}; D2_STATIC_GUARD(gaGro
 namespace D2Client { namespace UI { namespace ShowItems {
 
 // 1.14d mac: 000dcd60
-BOOL __fastcall UI_DrawGroundItemTooltip(int * pnX, int * pnY, int * pnRight, int * pnBottom, int32_t nPlacementMode, int32_t nMaxX, int32_t nMinX) {
+BOOL __fastcall DrawGroundItemTooltip(int * pnX, int * pnY, int * pnRight, int * pnBottom, int32_t nPlacementMode, int32_t nMaxX, int32_t nMinX) {
     int nMaxY = Inv::ScreenSizeY - 0x30;
     if (*pnX < nMinX) {
       *pnRight += nMinX - *pnX;
@@ -214,7 +214,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p)
 
 // @sourcefile .\UI\showitems.cpp
 // 1.14d mac: 000dceef
-void __stdcall DRAW_AltItems() {
+void __stdcall DrawAltItems() {
     const uint32_t bPerspectiveActive = D2gfx::D2GFX::IsPerspectiveActive();
     D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnit_UI();
     if (!pPlayerUnit) {
@@ -256,7 +256,7 @@ void __stdcall DRAW_AltItems() {
           int nProjectedX;
           int nProjectedY;
           D2gfx::D2GFX::AdjustPerspectivePosition(nPrecisionX, nPrecisionY, 0, &nProjectedX, &nProjectedY);
-          switch (Path::DRAW_GetTypeOfBorder()) {
+          switch (Path::DrawGetTypeOfBorder()) {
             case 1:
               nProjectedX += -(ui::ScreenSizeX / 4);
               break;
@@ -268,14 +268,14 @@ void __stdcall DRAW_AltItems() {
           nY = nProjectedY;
           nBottom = nY;
         } else {
-          nX = D2Common::Units::GetScreenX(pItem) - Path::DRAW_GetWorldOffsetX();
-          nY = D2Common::Units::GetScreenY(pItem) + (-0x10 - Path::DRAW_GetWorldOffsetY());
+          nX = D2Common::Units::GetScreenX(pItem) - Path::DrawGetWorldOffsetX();
+          nY = D2Common::Units::GetScreenY(pItem) + (-0x10 - Path::DrawGetWorldOffsetY());
           nBottom = nY;
         }
 
         int nMinX = 0;
         int nMaxX = ui::ScreenSizeX;
-        switch (Path::DRAW_GetTypeOfBorder()) {
+        switch (Path::DrawGetTypeOfBorder()) {
           case 1:
             nMaxX = ui::ScreenSizeX / 2 - 0x20;
             break;
@@ -288,7 +288,7 @@ void __stdcall DRAW_AltItems() {
         }
 
         pLabel->wszName[0] = L'\0';
-        ui::UI_FormatItemNameWithQuality(pItem, pLabel->wszName, 0x100);
+        ui::FormatItemNameWithQuality(pItem, pLabel->wszName, 0x100);
         int nWidth;
         int nTop;
         D2Win::Src::D2WinFont::TextCalcTextDimensions(pLabel->wszName, &nWidth, &nTop);
@@ -302,7 +302,7 @@ void __stdcall DRAW_AltItems() {
         int nTry = 0;
         BOOL bPlaced = TRUE;
         for (; nTry < 0xc; nTry++) {
-          if (UI_DrawGroundItemTooltip(&nX, &nTop, &nRight, &nBottom, nTry, nMaxX, nMinX)) {
+          if (DrawGroundItemTooltip(&nX, &nTop, &nRight, &nBottom, nTry, nMaxX, nMinX)) {
             goto placed;
           }
         }
@@ -382,7 +382,7 @@ void __stdcall DRAW_AltItems() {
     }
 }
 
-D2GroundItemLabelStrc * __fastcall Unreferenced_004c0ce0(D2GroundItemLabelStrc * pLabel) {
+D2GroundItemLabelStrc * __fastcall ClearLabelName(D2GroundItemLabelStrc * pLabel) {
     for (int nCharacter = 0; nCharacter < 128; ++nCharacter) {
       pLabel->wszName[nCharacter] = 0;
     }
@@ -390,7 +390,7 @@ D2GroundItemLabelStrc * __fastcall Unreferenced_004c0ce0(D2GroundItemLabelStrc *
     return pLabel;
 }
 
-void StaticInit_gaGroundItemLabels() {
+void StaticInitGaGroundItemLabels() {
     D2GroundItemLabelStrc* pLabel = gaGroundItemLabels;
     int nRemaining = 0x1f;
     do {
@@ -400,11 +400,11 @@ void StaticInit_gaGroundItemLabels() {
     } while (nRemaining >= 0);
 }
 
-void StaticInit_6cade0() {
-    atexit(StaticFini_Empty_6cb400);
+void StaticInitUnknown1() {
+    atexit(StaticFiniUnknown1);
 }
 
-void StaticFini_Empty_6cb400() {
+void StaticFiniUnknown1() {
 
 }
 

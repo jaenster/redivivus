@@ -286,24 +286,24 @@ static D2UIFlagInitStrc gUIFlagDrawConsoleInit[4] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleInventoryRightClick
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleInventoryRightClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x204,
-        /* .pfHandler = */ &D2Client::UI::Inv::INPUT_InventoryRightClick
+        /* .pfHandler = */ &D2Client::UI::Inv::InputInventoryRightClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x200,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleMouseMove
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleMouseMove
     }
 }; D2_STATIC_GUARD(gUIFlagDrawConsoleInit, "gUIFlagDrawConsoleInit");
 static D2UIFlagInitStrc gUIFlagDrawTownInit[2] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::SpellSel::INPUT_SkillTreeLeftClick
+        /* .pfHandler = */ &D2Client::UI::SpellSel::InputSkillTreeLeftClick
     },
     {
         /* .eEventType = */ 0x0,
@@ -314,89 +314,89 @@ static D2UIFlagInitStrc gUIFlagDrawTownInit[2] = {
 static D2UIFlagInitStrc gUIFlagDrawMercInit = {
     /* .eEventType = */ 0x0,
     /* .nMessageOrKeyCode = */ 0x201,
-    /* .pfHandler = */ &D2Client::UI::SpellSel::INPUT_SpellSelectClick
+    /* .pfHandler = */ &D2Client::UI::SpellSel::InputSpellSelectClick
 }; D2_STATIC_GUARD(gUIFlagDrawMercInit, "gUIFlagDrawMercInit");
 static D2UIFlagInitStrc gUIFlagDrawSkillInit[2] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_StatScreenMouseDown
+        /* .pfHandler = */ &D2Client::UI::ui::InputStatScreenMouseDown
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_StatScreenMouseUp
+        /* .pfHandler = */ &D2Client::UI::ui::InputStatScreenMouseUp
     }
 }; D2_STATIC_GUARD(gUIFlagDrawSkillInit, "gUIFlagDrawSkillInit");
 static D2UIFlagInitStrc gUIFlagDrawAreaInit[2] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_StatScreenButtonDown
+        /* .pfHandler = */ &D2Client::UI::ui::InputStatScreenButtonDown
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_StatScreenButtonUp
+        /* .pfHandler = */ &D2Client::UI::ui::InputStatScreenButtonUp
     }
 }; D2_STATIC_GUARD(gUIFlagDrawAreaInit, "gUIFlagDrawAreaInit");
 static D2UIFlagInitStrc gUIFlagDrawExperienceInit = {
     /* .eEventType = */ 0x3,
     /* .nMessageOrKeyCode = */ 0x7a,
-    /* .pfHandler = */ &D2Client::UI::Hireables::INPUT_HireableInteract
+    /* .pfHandler = */ &D2Client::UI::Hireables::InputHireableInteract
 }; D2_STATIC_GUARD(gUIFlagDrawExperienceInit, "gUIFlagDrawExperienceInit");
 static D2UIFlagInitStrc gUIFlagDrawHealthInit[2] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_SkillTreeButtonDown
+        /* .pfHandler = */ &D2Client::UI::ui::InputSkillTreeButtonDown
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_SkillTreeButtonUp
+        /* .pfHandler = */ &D2Client::UI::ui::InputSkillTreeButtonUp
     }
 }; D2_STATIC_GUARD(gUIFlagDrawHealthInit, "gUIFlagDrawHealthInit");
 static D2UIFlagInitStrc gUIFlagDrawPanelInit = {
     /* .eEventType = */ 0x0,
     /* .nMessageOrKeyCode = */ 0x20a,
-    /* .pfHandler = */ &D2Client::UI::ui::INPUT_SkillTreeScroll
+    /* .pfHandler = */ &D2Client::UI::ui::InputSkillTreeScroll
 }; D2_STATIC_GUARD(gUIFlagDrawPanelInit, "gUIFlagDrawPanelInit");
 static D2UIFlagInitStrc gUIFlagDrawManufactureInit[7] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::EscMenu::INPUT_EscMenuMouseDown
+        /* .pfHandler = */ &D2Client::UI::EscMenu::InputEscMenuMouseDown
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::EscMenu::INPUT_EscMenuMouseUp
+        /* .pfHandler = */ &D2Client::UI::EscMenu::InputEscMenuMouseUp
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x28,
-        /* .pfHandler = */ &D2Client::UI::EscMenu::INPUT_EscMenuNavigateNext
+        /* .pfHandler = */ &D2Client::UI::EscMenu::InputEscMenuNavigateNext
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x26,
-        /* .pfHandler = */ &D2Client::UI::EscMenu::INPUT_EscMenuNavigatePrev
+        /* .pfHandler = */ &D2Client::UI::EscMenu::InputEscMenuNavigatePrev
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x25,
-        /* .pfHandler = */ &D2Client::UI::EscMenu::INPUT_EscMenuOptionDecrease
+        /* .pfHandler = */ &D2Client::UI::EscMenu::InputEscMenuOptionDecrease
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x27,
-        /* .pfHandler = */ &D2Client::UI::EscMenu::INPUT_EscMenuOptionIncrease
+        /* .pfHandler = */ &D2Client::UI::EscMenu::InputEscMenuOptionIncrease
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0xd,
-        /* .pfHandler = */ &D2Client::UI::EscMenu::INPUT_EscMenuExecuteSelection
+        /* .pfHandler = */ &D2Client::UI::EscMenu::InputEscMenuExecuteSelection
     }
 }; D2_STATIC_GUARD(gUIFlagDrawManufactureInit, "gUIFlagDrawManufactureInit");
 static D2UIFlagInitStrc gaUIFlagInitTable[22] = {
@@ -423,7 +423,7 @@ static D2UIFlagInitStrc gaUIFlagInitTable[22] = {
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x23,
-        /* .pfHandler = */ &D2Client::UI::Automap::AUTOMAP_OnKeyDownEnd_NoOp
+        /* .pfHandler = */ &D2Client::UI::Automap::OnKeyDownEndNoOp
     },
     {
         /* .eEventType = */ 0x0,
@@ -433,7 +433,7 @@ static D2UIFlagInitStrc gaUIFlagInitTable[22] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_ConfigMouseDown
+        /* .pfHandler = */ &D2Client::UI::ui::InputConfigMouseDown
     },
     {
         /* .eEventType = */ 0x0,
@@ -443,220 +443,220 @@ static D2UIFlagInitStrc gaUIFlagInitTable[22] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x205,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_ConfigMouseDown
+        /* .pfHandler = */ &D2Client::UI::ui::InputConfigMouseDown
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x28,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_SkillTreeNavigateDown
+        /* .pfHandler = */ &D2Client::UI::ui::InputSkillTreeNavigateDown
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x26,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_SkillTreeNavigateUp
+        /* .pfHandler = */ &D2Client::UI::ui::InputSkillTreeNavigateUp
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x25,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_ConfigToggleLeft
+        /* .pfHandler = */ &D2Client::UI::ui::InputConfigToggleLeft
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x27,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_ConfigToggleRight
+        /* .pfHandler = */ &D2Client::UI::ui::InputConfigToggleRight
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0xd,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_ConfigConfirmEntry
+        /* .pfHandler = */ &D2Client::UI::ui::InputConfigConfirmEntry
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x2e,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_ConfigAcceptBinding
+        /* .pfHandler = */ &D2Client::UI::ui::InputConfigAcceptBinding
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x8,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_ConfigAcceptBinding
+        /* .pfHandler = */ &D2Client::UI::ui::InputConfigAcceptBinding
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x1b,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_ConfigCancel
+        /* .pfHandler = */ &D2Client::UI::ui::InputConfigCancel
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x20,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_ConfigCancel
+        /* .pfHandler = */ &D2Client::UI::ui::InputConfigCancel
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x204,
-        /* .pfHandler = */ &D2Client::UI::QuestLog::QUESTLOG_OnQuestLogMouseDown
+        /* .pfHandler = */ &D2Client::UI::QuestLog::OnQuestLogMouseDown
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x205,
-        /* .pfHandler = */ &D2Client::UI::QuestLog::QUESTLOG_OnButtonMouseUp
+        /* .pfHandler = */ &D2Client::UI::QuestLog::OnButtonMouseUp
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::QuestLog::QUESTLOG_OnQuestLogMouseDown
+        /* .pfHandler = */ &D2Client::UI::QuestLog::OnQuestLogMouseDown
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::QuestLog::QUESTLOG_OnButtonMouseUp
+        /* .pfHandler = */ &D2Client::UI::QuestLog::OnButtonMouseUp
     }
 }; D2_STATIC_GUARD(gaUIFlagInitTable, "gaUIFlagInitTable");
 static D2UIFlagInitStrc gaUIFlagInitQuestScrollHandlers[2] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::Text::TEXT_OnClickCloseQuestScroll
+        /* .pfHandler = */ &D2Client::UI::Text::OnClickCloseQuestScroll
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x204,
-        /* .pfHandler = */ &D2Client::UI::Text::TEXT_OnClickCloseQuestScroll
+        /* .pfHandler = */ &D2Client::UI::Text::OnClickCloseQuestScroll
     }
 }; D2_STATIC_GUARD(gaUIFlagInitQuestScrollHandlers, "gaUIFlagInitQuestScrollHandlers");
 static D2UIFlagInitStrc gUIFlagDrawMapInit[5] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::Waypoint::INPUT_WaypointMouseDown
+        /* .pfHandler = */ &D2Client::UI::Waypoint::InputWaypointMouseDown
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::Waypoint::INPUT_WaypointMouseUp
+        /* .pfHandler = */ &D2Client::UI::Waypoint::InputWaypointMouseUp
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x204,
-        /* .pfHandler = */ &D2Client::UI::Waypoint::INPUT_WaypointMouseDown
+        /* .pfHandler = */ &D2Client::UI::Waypoint::InputWaypointMouseDown
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x205,
-        /* .pfHandler = */ &D2Client::UI::Waypoint::INPUT_WaypointMouseUp
+        /* .pfHandler = */ &D2Client::UI::Waypoint::InputWaypointMouseUp
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x102,
-        /* .pfHandler = */ &D2Client::UI::Waypoint::INPUT_WaypointTravel
+        /* .pfHandler = */ &D2Client::UI::Waypoint::InputWaypointTravel
     }
 }; D2_STATIC_GUARD(gUIFlagDrawMapInit, "gUIFlagDrawMapInit");
 D2UIFlagInitStrc g_UIFlagInitDrawUnknown[2] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::MiniPanel::INPUT_MiniPanelMouseDown
+        /* .pfHandler = */ &D2Client::UI::MiniPanel::InputMiniPanelMouseDown
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::MiniPanel::INPUT_MiniPanelMouseUp
+        /* .pfHandler = */ &D2Client::UI::MiniPanel::InputMiniPanelMouseUp
     }
 }; D2_GLOBAL_GUARD(g_UIFlagInitDrawUnknown, "g_UIFlagInitDrawUnknown");
 static D2UIFlagInitStrc gUIFlagDrawLevelInit[2] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::Party::INPUT_PartyScreenLeftClick
+        /* .pfHandler = */ &D2Client::UI::Party::InputPartyScreenLeftClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::Party::INPUT_PartyScreenMouseUp
+        /* .pfHandler = */ &D2Client::UI::Party::InputPartyScreenMouseUp
     }
 }; D2_STATIC_GUARD(gUIFlagDrawLevelInit, "gUIFlagDrawLevelInit");
 D2UIFlagInitStrc gsUIDrawFlagInit0[5] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::Help::INPUT_HelpCloseButtonDown
+        /* .pfHandler = */ &D2Client::UI::Help::InputHelpCloseButtonDown
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::Help::INPUT_HelpCloseButtonUp
+        /* .pfHandler = */ &D2Client::UI::Help::InputHelpCloseButtonUp
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x20,
-        /* .pfHandler = */ &D2Client::UI::Help::HELP_OnEscapeOrSpace
+        /* .pfHandler = */ &D2Client::UI::Help::OnEscapeOrSpace
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x1b,
-        /* .pfHandler = */ &D2Client::UI::Help::HELP_OnEscapeOrSpace
+        /* .pfHandler = */ &D2Client::UI::Help::OnEscapeOrSpace
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x102,
-        /* .pfHandler = */ &D2Client::UI::Help::HELP_MiniPanelKeyNoOp
+        /* .pfHandler = */ &D2Client::UI::Help::MiniPanelKeyNoOp
     }
 }; D2_GLOBAL_GUARD(gsUIDrawFlagInit0, "gsUIDrawFlagInit0");
 D2UIFlagInitStrc gsUIDrawFlagInit1[2] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::Help::INPUT_HelpScrollButtonDown
+        /* .pfHandler = */ &D2Client::UI::Help::InputHelpScrollButtonDown
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::Help::INPUT_HelpScrollButtonUp
+        /* .pfHandler = */ &D2Client::UI::Help::InputHelpScrollButtonUp
     }
 }; D2_GLOBAL_GUARD(gsUIDrawFlagInit1, "gsUIDrawFlagInit1");
 static D2UIFlagInitStrc g_UIFlagInitDrawPanel2[3] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::Hireables::INPUT_HireableHireClick
+        /* .pfHandler = */ &D2Client::UI::Hireables::InputHireableHireClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x200,
-        /* .pfHandler = */ &D2Client::UI::Hireables::UI_HandleHirelingTooltipHoverTimer
+        /* .pfHandler = */ &D2Client::UI::Hireables::HandleHirelingTooltipHoverTimer
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x204,
-        /* .pfHandler = */ &D2Client::UI::Hireables::INPUT_HireableLongPress
+        /* .pfHandler = */ &D2Client::UI::Hireables::InputHireableLongPress
     }
 }; D2_STATIC_GUARD(g_UIFlagInitDrawPanel2, "g_UIFlagInitDrawPanel2");
 static D2UIFlagInitStrc g_UIFlagInitDrawPanel3[3] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleMercInvLeftDown
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleMercInvLeftDown
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleMercInvLeftClick
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleMercInvLeftClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x200,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleMercInvMouseMove
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleMercInvMouseMove
     }
 }; D2_STATIC_GUARD(g_UIFlagInitDrawPanel3, "g_UIFlagInitDrawPanel3");
 static D2UIFlagInitStrc g_UIFlagInitDrawPanel4[2] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleRecipeScrollClick
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleRecipeScrollClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x200,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_PanelKeyNoOp
+        /* .pfHandler = */ &D2Client::UI::Inv::PanelKeyNoOp2
     }
 }; D2_STATIC_GUARD(g_UIFlagInitDrawPanel4, "g_UIFlagInitDrawPanel4");
 static int nHealthBarScreenX = -0x1; D2_STATIC_GUARD(nHealthBarScreenX, "nHealthBarScreenX");
@@ -665,146 +665,146 @@ D2UIFlagInitStrc gaUIFlagInitNpcShopHandlers[8] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x204,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleRightClick
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleRightClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::Inv::INPUT_InventoryLeftClick
+        /* .pfHandler = */ &D2Client::UI::Inv::InputInventoryLeftClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleShopLeftClick
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleShopLeftClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x200,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleShopMouseMove
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleShopMouseMove
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x1b,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleShopEscapeKey
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleShopEscapeKey
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x20,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleShopEscapeKey
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleShopEscapeKey
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0xd,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleShopEnterKey
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleShopEnterKey
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x57,
-        /* .pfHandler = */ &D2Client::UI::Inv::INPUT_WeaponSwap
+        /* .pfHandler = */ &D2Client::UI::Inv::InputWeaponSwap
     }
 }; D2_GLOBAL_GUARD(gaUIFlagInitNpcShopHandlers, "gaUIFlagInitNpcShopHandlers");
 D2UIFlagInitStrc gUIFlagDrawGoldInit[7] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x204,
-        /* .pfHandler = */ &D2Client::UI::QuestLog::QUESTLOG_OnMouseDown
+        /* .pfHandler = */ &D2Client::UI::QuestLog::OnMouseDown
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x205,
-        /* .pfHandler = */ &D2Client::UI::QuestLog::QUESTLOG_OnMouseUp
+        /* .pfHandler = */ &D2Client::UI::QuestLog::OnMouseUp
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::QuestLog::QUESTLOG_OnMouseDown
+        /* .pfHandler = */ &D2Client::UI::QuestLog::OnMouseDown
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::QuestLog::QUESTLOG_OnMouseUp
+        /* .pfHandler = */ &D2Client::UI::QuestLog::OnMouseUp
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x1b,
-        /* .pfHandler = */ &D2Client::UI::QuestLog::QUESTLOG_OnCloseClick
+        /* .pfHandler = */ &D2Client::UI::QuestLog::OnCloseClick
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x1b,
-        /* .pfHandler = */ &D2Client::UI::QuestLog::QUESTLOG_OnCloseClick
+        /* .pfHandler = */ &D2Client::UI::QuestLog::OnCloseClick
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x1b,
-        /* .pfHandler = */ &D2Client::UI::QuestLog::QUESTLOG_OnCloseClick
+        /* .pfHandler = */ &D2Client::UI::QuestLog::OnCloseClick
     }
 }; D2_GLOBAL_GUARD(gUIFlagDrawGoldInit, "gUIFlagDrawGoldInit");
 D2UIFlagInitStrc gUIFlagDrawInventoryInit[13] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x204,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_ConsumeInputEvent
+        /* .pfHandler = */ &D2Client::UI::Inv::ConsumeInputEvent
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x205,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_ConsumeInputEvent
+        /* .pfHandler = */ &D2Client::UI::Inv::ConsumeInputEvent
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::Inv::INPUT_TradeScreenLeftClick
+        /* .pfHandler = */ &D2Client::UI::Inv::InputTradeScreenLeftClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleTradeLeftClick
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleTradeLeftClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x200,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleTradeMouseMove
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleTradeMouseMove
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x1b,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleTradeEscapeKey
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleTradeEscapeKey
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x20,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleTradeEscapeKey
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleTradeEscapeKey
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0xc0,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleStashRightClick
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleStashRightClick
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0xd,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleShopEnterKey
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleShopEnterKey
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x20,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleTradeEscapeKey
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleTradeEscapeKey
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0xc0,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleStashRightClick
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleStashRightClick
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x4e,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_ClearChatMessages
+        /* .pfHandler = */ &D2Client::UI::ui::InputClearChatMessages
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x57,
-        /* .pfHandler = */ &D2Client::UI::Inv::INPUT_WeaponSwap
+        /* .pfHandler = */ &D2Client::UI::Inv::InputWeaponSwap
     }
 }; D2_GLOBAL_GUARD(gUIFlagDrawInventoryInit, "gUIFlagDrawInventoryInit");
 int gnUIFlagCount = 0x26; D2_GLOBAL_GUARD(gnUIFlagCount, "gnUIFlagCount");
@@ -812,91 +812,91 @@ D2UIFlagInitStrc gUIFlagDrawInfoInit[8] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x204,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleRightClick
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleRightClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::Inv::INPUT_StashLeftClick
+        /* .pfHandler = */ &D2Client::UI::Inv::InputStashLeftClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleStashLeftClick
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleStashLeftClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x200,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleStashMouseMove
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleStashMouseMove
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x1b,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleStashEscapeKey
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleStashEscapeKey
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x20,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleStashEscapeKey
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleStashEscapeKey
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0xd,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleShopEnterKey
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleShopEnterKey
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x57,
-        /* .pfHandler = */ &D2Client::UI::Inv::INPUT_WeaponSwap
+        /* .pfHandler = */ &D2Client::UI::Inv::InputWeaponSwap
     }
 }; D2_GLOBAL_GUARD(gUIFlagDrawInfoInit, "gUIFlagDrawInfoInit");
 D2UIFlagInitStrc gaUIFlagInitCubeHandlers[7] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x204,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleRightClick
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleRightClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::Inv::INPUT_CubeLeftClick
+        /* .pfHandler = */ &D2Client::UI::Inv::InputCubeLeftClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleCubeLeftClick
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleCubeLeftClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x200,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleCubeMouseMove
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleCubeMouseMove
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x1b,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleCubeEscapeKey
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleCubeEscapeKey
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x20,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleCubeEscapeKey
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleCubeEscapeKey
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0xd,
-        /* .pfHandler = */ &D2Client::UI::Inv::INV_HandleShopEnterKey
+        /* .pfHandler = */ &D2Client::UI::Inv::HandleShopEnterKey
     }
 }; D2_GLOBAL_GUARD(gaUIFlagInitCubeHandlers, "gaUIFlagInitCubeHandlers");
 D2UIFlagInitStrc g_UIFlagInitDrawPanel1[2] = {
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x20,
-        /* .pfHandler = */ &D2Client::UI::Draw::DRAW_PfHandlerCallback_CloseActivePanels
+        /* .pfHandler = */ &D2Client::UI::Draw::PfHandlerCallbackCloseActivePanels
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x20,
-        /* .pfHandler = */ &D2Client::UI::Draw::DRAW_PfHandlerCallback_CloseActivePanels
+        /* .pfHandler = */ &D2Client::UI::Draw::PfHandlerCallbackCloseActivePanels
     }
 }; D2_GLOBAL_GUARD(g_UIFlagInitDrawPanel1, "g_UIFlagInitDrawPanel1");
 static uint32_t gbCursorAnimationPending = 0x1; D2_STATIC_GUARD(gbCursorAnimationPending, "gbCursorAnimationPending");
@@ -2847,67 +2847,67 @@ DC6 * gpUIStatLevelUpButtonImages = 0; D2_GLOBAL_GUARD(gpUIStatLevelUpButtonImag
 
 namespace D2Client::UI::ui {
 
-void * __fastcall MoveArgumentToEAX_Unref_0040f590(void * pParam) {
+void * __fastcall MoveArgumentToEAX2(void * pParam) {
     return pParam;
 }
 
-void * __fastcall MoveArgumentToEAX_Unref_004168a0(void * pParam) {
+void * __fastcall MoveArgumentToEAX3(void * pParam) {
     return pParam;
 }
 
-void * __fastcall MoveArgumentToEAX_Unref_004169e0(void * pParam) {
+void * __fastcall MoveArgumentToEAX4(void * pParam) {
     return pParam;
 }
 
-void * __fastcall MoveArgumentToEAX_Unref_00416a40(void * pParam) {
+void * __fastcall MoveArgumentToEAX5(void * pParam) {
     return pParam;
 }
 
-void * __fastcall MoveArgumentToEAX_Unref_00416a50(void * pParam) {
+void * __fastcall MoveArgumentToEAX6(void * pParam) {
     return pParam;
 }
 
-void * __fastcall MoveArgumentToEAX_Unref_00416a60(void * pParam) {
+void * __fastcall MoveArgumentToEAX7(void * pParam) {
     return pParam;
 }
 
-void * __fastcall MoveArgumentToEAX_Unref_00416a70(void * pParam) {
+void * __fastcall MoveArgumentToEAX8(void * pParam) {
     return pParam;
 }
 
-void * __fastcall MoveArgumentToEAX_Unref_00416a80(void * pParam) {
+void * __fastcall MoveArgumentToEAX9(void * pParam) {
     return pParam;
 }
 
-void * __fastcall MoveArgumentToEAX_Unref_0041c420(void * pParam) {
+void * __fastcall MoveArgumentToEAX10(void * pParam) {
     return pParam;
 }
 
-void * __fastcall MoveArgumentToEAX_Unref_0041e9c0(void * pParam) {
+void * __fastcall MoveArgumentToEAX11(void * pParam) {
     return pParam;
 }
 
-void * __fastcall MoveArgumentToEAX_Unref_00420420(void * pParam) {
+void * __fastcall MoveArgumentToEAX12(void * pParam) {
     return pParam;
 }
 
-void * __fastcall MoveArgumentToEAX_Unref_00420480(void * pParam) {
+void * __fastcall MoveArgumentToEAX13(void * pParam) {
     return pParam;
 }
 
-void * __fastcall MoveArgumentToEAX_Unref_00420e40(void * pParam) {
+void * __fastcall MoveArgumentToEAX14(void * pParam) {
     return pParam;
 }
 
-void * __fastcall MoveArgumentToEAX_Unref_00420e50(void * pParam) {
+void * __fastcall MoveArgumentToEAX15(void * pParam) {
     return pParam;
 }
 
-void * __fastcall MoveArgumentToEAX_Unref_00421100(void * pParam) {
+void * __fastcall MoveArgumentToEAX16(void * pParam) {
     return pParam;
 }
 
-void * __fastcall MoveArgumentToEAX_Unref_004269b0(void * pParam) {
+void * __fastcall MoveArgumentToEAX17(void * pParam) {
     return pParam;
 }
 
@@ -2919,20 +2919,20 @@ uint32_t * __fastcall Unreferenced_00452070(uint32_t * pObject) {
     return pObject;
 }
 
-int UI_GoldInputCallback_ReturnZero_Unref_00437d10() {
+int GoldInputCallbackReturnZero() {
     return 0;
 }
 
 // 1.14d mac: 000f4b3c
-void __stdcall INPUT_ClearChatMessages(D2UIMouseMsgStrc * pMsg) {
-    Text::TEXT_ClearChatMessages();
+void __stdcall InputClearChatMessages(D2UIMouseMsgStrc * pMsg) {
+    Text::ClearChatMessages();
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000f4b61
-DC6 * __fastcall ARCHIVE_LoadOverlayImageUsedInGame(char * pFilename) {
+DC6 * __fastcall ArchiveLoadOverlayImageUsedInGame(char * pFilename) {
     char szFullPath[260];
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFullPath, "%s\\UI\\", "DATA\\GLOBAL");
     uint32_t pszPrefixEnd = Storm::Source::SSTR::SStrLen(szFullPath);
@@ -2951,15 +2951,15 @@ DC6 * __fastcall ARCHIVE_LoadOverlayImageUsedInGame(char * pFilename) {
 }
 
 // 1.14d mac: 000f5547
-void __stdcall InitializeGlobalsWithColors() {
-    Inv::InitializeColors();
+void __stdcall InitGlobalsWithColors() {
+    Inv::InitColors();
     Party::SetPartyColors();
     Party::SetRedToBlack();
-    SpellSel::thunk_D2GFX_GetColorFromPalette_C();
-    Panel::PANEL_InitStaminaColorLow();
-    Panel::PANEL_InitStaminaColorNormal();
-    Panel::PANEL_InitBeltColors();
-    Panel::PANEL_InitStaminaColorBlue();
+    SpellSel::GetColorFromPaletteCThunk();
+    Panel::InitStaminaColorLow();
+    Panel::InitStaminaColorNormal();
+    Panel::InitBeltColors();
+    Panel::InitStaminaColorBlue();
 }
 
 // 1.14d mac: 000f557a
@@ -2968,7 +2968,7 @@ void * __fastcall MoveArgumentToEAX(void * pParam) {
 }
 
 // 1.14d mac: 000f5582
-void __fastcall UI_TranslateWideCharacterLookup(uint16_t * wszText) {
+void __fastcall TranslateWideCharacterLookup(uint16_t * wszText) {
     int i;
     if (!wszText) {
       return;
@@ -3006,7 +3006,7 @@ uint16_t * __fastcall AppendAsWideChar(uint16_t * wszText, int nColor) {
     return wszText;
 }
 
-uint16_t * __fastcall UI_AppendColorCodeToString(uint16_t * wszText, int nColor) {
+uint16_t * __fastcall AppendColorCodeToString(uint16_t * wszText, int nColor) {
     uint16_t wszDigit[4];
     char szDigit[4];
     int32_t nLength = D2Lang::Unicode::UNISYS::strlen(wszText);
@@ -3027,7 +3027,7 @@ uint16_t * __fastcall UI_AppendColorCodeToString(uint16_t * wszText, int nColor)
 }
 
 // 1.14d mac: 000f56b2
-uint16_t * __fastcall UI_RemoveColorCodesFromString(uint16_t * wszText) {
+uint16_t * __fastcall RemoveColorCodesFromString(uint16_t * wszText) {
     uint16_t* wszMatch;
     int32_t nRemainingLength;
     int32_t nLength = D2Lang::Unicode::UNISYS::strlen(wszText);
@@ -3051,7 +3051,7 @@ uint16_t * __fastcall UI_RemoveColorCodesFromString(uint16_t * wszText) {
     }
 }
 
-uint16_t * __fastcall UI_WrapStringWithColorCodes(uint16_t * wszText, int nStartColor, char cEndColor) {
+uint16_t * __fastcall WrapStringWithColorCodes(uint16_t * wszText, int nStartColor, char cEndColor) {
     uint16_t wszBuffer[512];
     uint16_t* pColorCode;
     uint16_t wszDigit[4];
@@ -3088,7 +3088,7 @@ uint16_t * __fastcall UI_WrapStringWithColorCodes(uint16_t * wszText, int nStart
     return wszText;
 }
 
-void __fastcall UI_StoreGlobalTooltipText(uint16_t * wszText, int32_t nScreenX, int32_t nScreenY, int32_t nHpBarValue) {
+void __fastcall StoreGlobalTooltipText(uint16_t * wszText, int32_t nScreenX, int32_t nScreenY, int32_t nHpBarValue) {
     UNICODE_007a2c80[0] = L'\0';
     if (!wszText) {
       return;
@@ -3100,11 +3100,11 @@ void __fastcall UI_StoreGlobalTooltipText(uint16_t * wszText, int32_t nScreenX, 
     gnTooltipHpBarValue = nHpBarValue;
 }
 
-void __fastcall UI_SetTooltipAttributesWithCustomField(uint16_t * wszText, int32_t nX, int32_t nY, int32_t nColor, int32_t nAlignment, int32_t nBarFill) {
+void __fastcall SetTooltipAttributesWithCustomField(uint16_t * wszText, int32_t nX, int32_t nY, int32_t nColor, int32_t nAlignment, int32_t nBarFill) {
     D2Win::Src::D2WinFont::SetTooltipAttributesWithCustomField(wszText, nX, nY, nColor, nAlignment, nBarFill);
 }
 
-void __fastcall UI_StoreGlobalUIText(uint16_t * wszText, DWORD dwTextColor) {
+void __fastcall StoreGlobalUIText(uint16_t * wszText, DWORD dwTextColor) {
     if (!wszText) {
       gU16ImmunityStringBuffer1[0] = 0;
       return;
@@ -3114,7 +3114,7 @@ void __fastcall UI_StoreGlobalUIText(uint16_t * wszText, DWORD dwTextColor) {
     gnImmunityText1Color = dwTextColor;
 }
 
-void __fastcall UI_StoreGlobalUIText_Unref_00452550(uint16_t * wszText, DWORD dwTextColor) {
+void __fastcall StoreGlobalUIText2(uint16_t * wszText, DWORD dwTextColor) {
     if (!wszText) {
       gU16ImmunityStringBuffer2[0] = 0;
       return;
@@ -3125,9 +3125,9 @@ void __fastcall UI_StoreGlobalUIText_Unref_00452550(uint16_t * wszText, DWORD dw
 }
 
 // 1.14d mac: 000f58b6
-BOOL __fastcall UI_GetUniqueMonsterName(D2UnitStrc * pUnit, uint16_t nNameMode) {
+BOOL __fastcall GetUniqueMonsterName(D2UnitStrc * pUnit, uint16_t nNameMode) {
     D2UnitStrc* pInteractUnit;
-    uint32_t eBorderType = Path::DRAW_GetTypeOfBorder();
+    uint32_t eBorderType = Path::DrawGetTypeOfBorder();
     if (eBorderType == 3) {
       return 0;
     }
@@ -3160,7 +3160,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
 }
 
 // 1.14d mac: 000f5938
-int32_t __fastcall UI_GetMonsterHpBarValue(D2UnitStrc * pUnit) {
+int32_t __fastcall GetMonsterHpBarValue(D2UnitStrc * pUnit) {
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && !UNIT::CUnit::IsActive(pUnit)) {
       BOOL bInteractable;
       if (FlagBit_D2UnitStrc_eUnitFlags_2(pUnit) && UNIT::CUnit::CanInteractWith(UNIT::Player::GetPlayerUnit_UI(), pUnit)) {
@@ -3189,7 +3189,7 @@ int32_t __fastcall UI_GetMonsterHpBarValue(D2UnitStrc * pUnit) {
 }
 
 // @sourcefile .\UI\ui.cpp
-static void UI_BuildUberBossImmunityString(D2UnitStrc * pUnit) {
+static void sBuildUberBossImmunityString(D2UnitStrc * pUnit) {
     // Static local variables (originally global data)
     static D2UberBossImmunityStrc gaUberBossImmunities[6] = {
     {
@@ -3222,7 +3222,7 @@ static void UI_BuildUberBossImmunityString(D2UnitStrc * pUnit) {
         /* .nStringId = */ 0x2764,
         /* .nColor = */ 0x2
     }
-}; D2_STATIC_GUARD(gaUberBossImmunities, "D2Client::UI::ui::UI_BuildUberBossImmunityString::gaUberBossImmunities");
+}; D2_STATIC_GUARD(gaUberBossImmunities, "D2Client::UI::ui::sBuildUberBossImmunityString::gaUberBossImmunities");
 
     int nResist;
     uint16_t* pWszFill;
@@ -3274,7 +3274,7 @@ struct UiWideChar {
 
 // @sourcefile .\UI\ui.cpp
 // 1.14d mac: 000f5a08
-void __fastcall UI_FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxLength) {
+void __fastcall FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxLength) {
     gnMercenaryHealthBarScreenY -= 0x10;
     if (!pUnit) {
       return;
@@ -3366,7 +3366,7 @@ void __fastcall UI_FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszT
 }
 
 // 1.14d mac: 000f6e84
-static void __stdcall UI_FormatPlayerNameAndStatus(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nFormatMode, int * pnHpBarValue, BOOL * pbIsPartied) {
+static void __stdcall sFormatPlayerNameAndStatus(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nFormatMode, int * pnHpBarValue, BOOL * pbIsPartied) {
     uint32_t nLangCode;
     int nUnitGUID;
     int nRoster1GUID;
@@ -3414,14 +3414,14 @@ static void __stdcall UI_FormatPlayerNameAndStatus(D2UnitStrc * pUnit, uint16_t 
 // 1.14d mac: 000f7025
 // codegen-chosen: unit first (the file-local register convention), the guid and the bar value share
 // one two-slot local, the row is read before the column
-static void __stdcall UI_ShowMonsterNameBar(D2UnitStrc * pUnit, int32_t bStoreMode) {
+static void __stdcall sShowMonsterNameBar(D2UnitStrc * pUnit, int32_t bStoreMode) {
     int anGuidAndHpBar[2];
     BOOL bHasInteract = npcmenu::GetInteractedUnitGuid(&anGuidAndHpBar[0]);
     if (bHasInteract) {
       return;
     }
 
-    anGuidAndHpBar[1] = UI_GetMonsterHpBarValue(pUnit);
+    anGuidAndHpBar[1] = GetMonsterHpBarValue(pUnit);
     const int nScreenY = gnMercenaryHealthBarScreenY - 0x48;
     const int nScreenX = nHealthBarScreenX;
     uint16_t* pwszMonsterName = UNIT::CUnit::GetName(pUnit);
@@ -3439,7 +3439,7 @@ static void __stdcall UI_ShowMonsterNameBar(D2UnitStrc * pUnit, int32_t bStoreMo
     }
 }
 
-static uint32_t __stdcall UI_GetRosterPlayerInfoForDisplay(uint16_t * wszText, int * pnHpBarValue, D2UnitStrc * pPetEntry, int32_t * pbIsPartied) {
+static uint32_t __stdcall sGetRosterPlayerInfoForDisplay(uint16_t * wszText, int * pnHpBarValue, D2UnitStrc * pPetEntry, int32_t * pbIsPartied) {
     int nRoster1GUID;
     DWORD nOwnerGUID = !pPetEntry ? -1 : UnitGetId(pPetEntry);
     DWORD nRosterGUID = GAME::RosterPets::GetRosterOwnerGUID(nOwnerGUID);
@@ -3474,8 +3474,8 @@ static uint32_t __stdcall UI_GetRosterPlayerInfoForDisplay(uint16_t * wszText, i
     return 1;
 }
 
-void __stdcall UI_DrawMercenaryHealthBar() {
-    if (Path::DRAW_GetTypeOfBorder() == 3) {
+void __stdcall DrawMercenaryHealthBar() {
+    if (Path::DrawGetTypeOfBorder() == 3) {
       return;
     }
 
@@ -3503,7 +3503,7 @@ void __stdcall UI_DrawMercenaryHealthBar() {
       int nScreenX;
       int nScreenY;
       D2gfx::D2GFX::AdjustPerspectivePosition(nPrecisionX, nPrecisionY, 0, &nScreenX, &nScreenY);
-      switch (Path::DRAW_GetTypeOfBorder()) {
+      switch (Path::DrawGetTypeOfBorder()) {
         case 1:
           nScreenX -= ScreenSizeX / 4;
           break;
@@ -3515,14 +3515,14 @@ void __stdcall UI_DrawMercenaryHealthBar() {
       nHealthBarScreenX = nScreenX;
       gnMercenaryHealthBarScreenY = nScreenY + 0x10;
     } else {
-      nHealthBarScreenX = D2Common::Units::GetScreenX(pMercUnit) - Path::DRAW_GetWorldOffsetX();
-      gnMercenaryHealthBarScreenY = D2Common::Units::GetScreenY(pMercUnit) - Path::DRAW_GetWorldOffsetY();
+      nHealthBarScreenX = D2Common::Units::GetScreenX(pMercUnit) - Path::DrawGetWorldOffsetX();
+      gnMercenaryHealthBarScreenY = D2Common::Units::GetScreenY(pMercUnit) - Path::DrawGetWorldOffsetY();
     }
 
-    UI_ShowMonsterNameBar(pMercUnit, 1);
+    sShowMonsterNameBar(pMercUnit, 1);
 }
 
-void __fastcall DRAW_Direct_RectFrame(RECT * pRect) {
+void __fastcall DrawDirectRectFrame(RECT * pRect) {
     int nWidth = pRect->right - pRect->left;
     int nLeft = pRect->left;
     int nRight = nLeft + nWidth + 1;
@@ -3567,7 +3567,7 @@ void __fastcall DRAW_Direct_RectFrame(RECT * pRect) {
 }
 
 // 1.14d mac: 000f7403
-void __stdcall UI_DrawStoredTooltip() {
+void __stdcall DrawStoredTooltip() {
     const int32_t nTextLength = D2Lang::Unicode::UNISYS::strlen(UNICODE_007a2c80);
     if (!nTextLength) {
       return;
@@ -3596,9 +3596,9 @@ void __stdcall UI_DrawStoredTooltip() {
     memset(UNICODE_007a2c80, 0, 0xa0);
 }
 
-void __stdcall DRAW_UI_DeathMessage() {
+void __stdcall DrawDeathMessage() {
     // Static local variables (originally global data)
-    static BOOL gbDeathMessageActive; D2_STATIC_GUARD_BSS(gbDeathMessageActive, "D2Client::UI::ui::DRAW_UI_DeathMessage::gbDeathMessageActive");
+    static BOOL gbDeathMessageActive; D2_STATIC_GUARD_BSS(gbDeathMessageActive, "D2Client::UI::ui::DrawDeathMessage::gbDeathMessageActive");
 
     uint16_t wszDeathMessage[256];
     char szImagePath[260];
@@ -3662,8 +3662,8 @@ difficulty_message:
 }
 
 // 1.14d mac: 000f9f83
-void __fastcall UI_DrawPlayerNameOverhead(D2UnitStrc * pUnit) {
-    const uint32_t eBorderType = Path::DRAW_GetTypeOfBorder();
+void __fastcall DrawPlayerNameOverhead(D2UnitStrc * pUnit) {
+    const uint32_t eBorderType = Path::DrawGetTypeOfBorder();
     if (eBorderType == 3) {
       return;
     }
@@ -3704,17 +3704,17 @@ void __fastcall UI_DrawPlayerNameOverhead(D2UnitStrc * pUnit) {
     Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x80, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
     BOOL bIsPartied;
     int nHpBarValue;
-    UI_FormatPlayerNameAndStatus(pUnit, wszName, 0x80, &nHpBarValue, &bIsPartied);
+    sFormatPlayerNameAndStatus(pUnit, wszName, 0x80, &nHpBarValue, &bIsPartied);
 }
 
 // 1.14d mac: 000f753e
-void __stdcall UI_DrawPlayerStateOverlays() {
+void __stdcall DrawPlayerStateOverlays() {
     // Static local variables (originally global data)
-    static int gaAutoMapRenderingLayerVisibilityArray3 = 0x40; D2_STATIC_GUARD(gaAutoMapRenderingLayerVisibilityArray3, "D2Client::UI::ui::UI_DrawPlayerStateOverlays::gaAutoMapRenderingLayerVisibilityArray3");
-    static int gaAutoMapRenderingLayerVisibilityArray2 = 0x94; D2_STATIC_GUARD(gaAutoMapRenderingLayerVisibilityArray2, "D2Client::UI::ui::UI_DrawPlayerStateOverlays::gaAutoMapRenderingLayerVisibilityArray2");
-    static unsigned int gaAutoMapRenderingLayerVisibilityArray1 = 0x40; D2_STATIC_GUARD(gaAutoMapRenderingLayerVisibilityArray1, "D2Client::UI::ui::UI_DrawPlayerStateOverlays::gaAutoMapRenderingLayerVisibilityArray1");
-    static uint32_t gnLastPacketTickTimestamp; D2_STATIC_GUARD_BSS(gnLastPacketTickTimestamp, "D2Client::UI::ui::UI_DrawPlayerStateOverlays::gnLastPacketTickTimestamp");
-    static uint32_t gnStateOverlayXSpacing; D2_STATIC_GUARD_BSS(gnStateOverlayXSpacing, "D2Client::UI::ui::UI_DrawPlayerStateOverlays::gnStateOverlayXSpacing");
+    static int gaAutoMapRenderingLayerVisibilityArray3 = 0x40; D2_STATIC_GUARD(gaAutoMapRenderingLayerVisibilityArray3, "D2Client::UI::ui::DrawPlayerStateOverlays::gaAutoMapRenderingLayerVisibilityArray3");
+    static int gaAutoMapRenderingLayerVisibilityArray2 = 0x94; D2_STATIC_GUARD(gaAutoMapRenderingLayerVisibilityArray2, "D2Client::UI::ui::DrawPlayerStateOverlays::gaAutoMapRenderingLayerVisibilityArray2");
+    static unsigned int gaAutoMapRenderingLayerVisibilityArray1 = 0x40; D2_STATIC_GUARD(gaAutoMapRenderingLayerVisibilityArray1, "D2Client::UI::ui::DrawPlayerStateOverlays::gaAutoMapRenderingLayerVisibilityArray1");
+    static uint32_t gnLastPacketTickTimestamp; D2_STATIC_GUARD_BSS(gnLastPacketTickTimestamp, "D2Client::UI::ui::DrawPlayerStateOverlays::gnLastPacketTickTimestamp");
+    static uint32_t gnStateOverlayXSpacing; D2_STATIC_GUARD_BSS(gnStateOverlayXSpacing, "D2Client::UI::ui::DrawPlayerStateOverlays::gnStateOverlayXSpacing");
 
     D2StatListExStrc* pStatList;
     D2StatesTxt* pStateTxt;
@@ -3768,24 +3768,24 @@ void __stdcall UI_DrawPlayerStateOverlays() {
     }
 }
 
-void __stdcall Unreferenced_004535d0() {
+void __stdcall DrawPlayerNames() {
     eD2GSGameType eVar1 = GAME::Game::CLIENT_GetD2GSGameType();
     if (eVar1 == GAMETYPE_SINGLEPLAYER) {
       return;
     }
 
-    UNIT::CUnit::CUNIT_IterateServerUnitsWithCallback((fnUnitIterCallback)UI_DrawPlayerNameOverhead);
+    UNIT::CUnit::CUNIT_IterateServerUnitsWithCallback((fnUnitIterCallback)DrawPlayerNameOverhead);
 }
 
 // 1.14d mac: 000f9f25
-static void __stdcall UI_SetButtonKeyBinding(D2UIKeyBindingSetStrc * pButtonContainer, uint16_t nDefaultKey, int32_t nCmdCategory, int32_t nButtonIndex, int32_t nCommandId) {
+static void __stdcall sSetButtonKeyBinding(D2UIKeyBindingSetStrc * pButtonContainer, uint16_t nDefaultKey, int32_t nCmdCategory, int32_t nButtonIndex, int32_t nCommandId) {
     uint16_t wKey;
     uint32_t nKey;
     if (nButtonIndex == -1) {
       return;
     }
 
-    if (!CmdTbl::CMD_IsCommandBound(nCmdCategory, nCommandId) || (wKey = CmdTbl::CMD_GetKeyForCommand(nCmdCategory, nCommandId)) == 0xffff || wKey > 0xdf) {
+    if (!CmdTbl::IsCommandBound(nCmdCategory, nCommandId) || (wKey = CmdTbl::GetKeyForCommand(nCmdCategory, nCommandId)) == 0xffff || wKey > 0xdf) {
       nKey = nDefaultKey;
     } else {
       nKey = wKey;
@@ -3795,16 +3795,16 @@ static void __stdcall UI_SetButtonKeyBinding(D2UIKeyBindingSetStrc * pButtonCont
 }
 
 // 1.14d mac: 000f875c
-static void UI_SetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndices) {
+static void sSetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndices) {
     uint16_t wKeyCode;
     uint32_t nBoundKey;
     BOOL bExpansion;
     int nHandlerIdx;
     nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd16_Exp;
     if (nHandlerIdx != -1) {
-      nBoundKey = CmdTbl::CMD_IsCommandBound(0x16, 1);
+      nBoundKey = CmdTbl::IsCommandBound(0x16, 1);
       if (nBoundKey) {
-        wKeyCode = CmdTbl::CMD_GetKeyForCommand(0x16, 1);
+        wKeyCode = CmdTbl::GetKeyForCommand(0x16, 1);
         if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
           pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
           goto bind_cmd26_slot1;
@@ -3817,9 +3817,9 @@ static void UI_SetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndi
     bind_cmd26_slot1:
     nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd26_Exp;
     if (nHandlerIdx != -1) {
-      nBoundKey = CmdTbl::CMD_IsCommandBound(0x26, 1);
+      nBoundKey = CmdTbl::IsCommandBound(0x26, 1);
       if (nBoundKey) {
-        wKeyCode = CmdTbl::CMD_GetKeyForCommand(0x26, 1);
+        wKeyCode = CmdTbl::GetKeyForCommand(0x26, 1);
         if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
           pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
           goto bind_cmd29_slot1;
@@ -3832,9 +3832,9 @@ static void UI_SetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndi
     bind_cmd29_slot1:
     nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd29_Exp;
     if (nHandlerIdx != -1) {
-      nBoundKey = CmdTbl::CMD_IsCommandBound(0x29, 1);
+      nBoundKey = CmdTbl::IsCommandBound(0x29, 1);
       if (nBoundKey) {
-        wKeyCode = CmdTbl::CMD_GetKeyForCommand(0x29, 1);
+        wKeyCode = CmdTbl::GetKeyForCommand(0x29, 1);
         if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
           pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
           goto bind_cmd2c_slot1;
@@ -3849,9 +3849,9 @@ static void UI_SetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndi
     if (bExpansion) {
       nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd2C_Exp;
       if (nHandlerIdx != -1) {
-        nBoundKey = CmdTbl::CMD_IsCommandBound(0x2c, 1);
+        nBoundKey = CmdTbl::IsCommandBound(0x2c, 1);
         if (nBoundKey) {
-          wKeyCode = CmdTbl::CMD_GetKeyForCommand(0x2c, 1);
+          wKeyCode = CmdTbl::GetKeyForCommand(0x2c, 1);
           if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
             pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
             goto bind_cmd16_slot0;
@@ -3865,9 +3865,9 @@ static void UI_SetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndi
     bind_cmd16_slot0:
     nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd16_Classic;
     if (nHandlerIdx != -1) {
-      nBoundKey = CmdTbl::CMD_IsCommandBound(0x16, 0);
+      nBoundKey = CmdTbl::IsCommandBound(0x16, 0);
       if (nBoundKey) {
-        wKeyCode = CmdTbl::CMD_GetKeyForCommand(0x16, 0);
+        wKeyCode = CmdTbl::GetKeyForCommand(0x16, 0);
         if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
           pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
           goto bind_cmd26_slot0;
@@ -3880,9 +3880,9 @@ static void UI_SetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndi
     bind_cmd26_slot0:
     nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd26_Classic;
     if (nHandlerIdx != -1) {
-      nBoundKey = CmdTbl::CMD_IsCommandBound(0x26, 0);
+      nBoundKey = CmdTbl::IsCommandBound(0x26, 0);
       if (nBoundKey) {
-        wKeyCode = CmdTbl::CMD_GetKeyForCommand(0x26, 0);
+        wKeyCode = CmdTbl::GetKeyForCommand(0x26, 0);
         if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
           pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
           goto bind_cmd29_slot0;
@@ -3895,9 +3895,9 @@ static void UI_SetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndi
     bind_cmd29_slot0:
     nHandlerIdx = pnButtonIndices->nHandlerIdx_Cmd29_Classic;
     if (nHandlerIdx != -1) {
-      nBoundKey = CmdTbl::CMD_IsCommandBound(0x29, 0);
+      nBoundKey = CmdTbl::IsCommandBound(0x29, 0);
       if (nBoundKey) {
-        wKeyCode = CmdTbl::CMD_GetKeyForCommand(0x29, 0);
+        wKeyCode = CmdTbl::GetKeyForCommand(0x29, 0);
         if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
           pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
           goto bind_cmd2c_slot0;
@@ -3918,9 +3918,9 @@ static void UI_SetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndi
       return;
     }
 
-    nBoundKey = CmdTbl::CMD_IsCommandBound(0x2c, 0);
+    nBoundKey = CmdTbl::IsCommandBound(0x2c, 0);
     if (nBoundKey) {
-      wKeyCode = CmdTbl::CMD_GetKeyForCommand(0x2c, 0);
+      wKeyCode = CmdTbl::GetKeyForCommand(0x2c, 0);
       if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
         pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
         return;
@@ -3940,13 +3940,13 @@ BOOL __fastcall GetUIFlag(eD2UIvars eUI) {
     return (&Draw::GFX_bShowUIFlag.Game)[eUI];
 }
 
-int Unreferenced_00453900() {
+int HasOpenDialog() {
     int iVar1 = Dialog::GetDialogCounter();
     return (uint32_t)(iVar1 != 0);
 }
 
 // Handles key input and dismisses UI panels based on gUIFlagDismissModeTable. Scans all active UI flags and applies dismiss action (0=ignore, 1=close, 2=block, 4=close NPC). Special handling for quest log (index 5) and quest resurrect (index 9) with tick throttle. Returns 0 if action was blocked or consumed, 1 if input should propagate.
-static D2_INLINE uint32_t UI_HandleKeyInputAndDismiss(int32_t nKeyAction, int32_t nUIFlagToCheck) {
+static D2_INLINE uint32_t sHandleKeyInputAndDismiss(int32_t nKeyAction, int32_t nUIFlagToCheck) {
     DWORD dwTickCount;
     D2UnitStrc* pPlayerUnit_lcl;
     uint32_t bTextScrolling;
@@ -3997,7 +3997,7 @@ static D2_INLINE uint32_t UI_HandleKeyInputAndDismiss(int32_t nKeyAction, int32_
       }
     }
 
-    bTextScrolling = Text::TEXT_IsScrollingTextActive();
+    bTextScrolling = Text::IsScrollingTextActive();
     if (bTextScrolling && nUIFlagToCheck != 10 && nUIFlagToCheck != 0x13 && nUIFlagToCheck != 0x11 && nUIFlagToCheck != 6 && nUIFlagToCheck != 7) {
       return 0;
     }
@@ -4026,7 +4026,7 @@ static D2_INLINE uint32_t UI_HandleKeyInputAndDismiss(int32_t nKeyAction, int32_
           case 4:
             bGotInteractGuid = npcmenu::GetInteractedUnitGuid(&nInteractGuid);
           if (bGotInteractGuid) {
-            npcmenu::NPCMENU_CloseNpcInteraction(nInteractGuid);
+            npcmenu::CloseNpcInteraction(nInteractGuid);
           }
 
           break;
@@ -4043,33 +4043,33 @@ static D2_INLINE uint32_t UI_HandleKeyInputAndDismiss(int32_t nKeyAction, int32_
 }
 
 // 1.14d mac: 000f8fa1
-BOOL __fastcall UI_GetFlag(eD2UIvars eUI) {
+BOOL __fastcall GetFlag(eD2UIvars eUI) {
     return (&Draw::GFX_bShowUIFlag.Game)[eUI];
 }
 
 // 1.14d mac: 000f8fb6
-DC6 * __stdcall UI_GetCursorIconIndex() {
+DC6 * __stdcall GetCursorIconIndex() {
     return gpUiCursorFocus16DC6;
 }
 
 // 1.14d mac: 000f8fc7
-DC6 * __stdcall UI_GetCursorIconDC6() {
+DC6 * __stdcall GetCursorIconDC6() {
     return gpDC6CursorIcon;
 }
 
 // 1.14d mac: 000f8fd8
-void __stdcall UI_ClearCursorAnimationState() {
+void __stdcall ClearCursorAnimationState() {
     gbCursorAnimationPending = 0;
     gdwQuestResurrectDismissThrottle = 0;
 }
 
 // 1.14d mac: 000f8ff4
-void __stdcall UI_SetCursorAnimationFlag() {
+void __stdcall SetCursorAnimationFlag() {
     gbCursorAnimationPending = 1;
 }
 
 // 1.14d mac: 000f8e34
-void __stdcall UI_UpdateCursorAnimationTimer() {
+void __stdcall UpdateCursorAnimationTimer() {
     if (!gbCursorAnimationPending) {
       return;
     }
@@ -4079,11 +4079,11 @@ void __stdcall UI_UpdateCursorAnimationTimer() {
 }
 
 // 1.14d mac: 000f9006
-void __stdcall UI_SendMouseMoveMessage() {
+void __stdcall SendMouseMoveMessage() {
     SendMessageA(D2gfx::D2GFX::GetHwnd(), WM_MOUSEMOVE, 0, MAKELPARAM(Cursor::GetMouseX(), Cursor::GetMouseY())); // steer-ok: windows.h WM_MOUSEMOVE and MAKELPARAM
 }
 
-void __stdcall UI_DrawArenaKillCount() {
+void __stdcall DrawArenaKillCount() {
     uint16_t wszScoreText[12];
     char szScoreText[12];
     int32_t nArenaScore = CLIENT_IsArenaLevel();
@@ -4108,9 +4108,9 @@ void __stdcall UI_DrawArenaKillCount() {
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszScoreText, 600, 0x19, 4, 0);
 }
 
-void __stdcall UI_DrawPartyRoster() {
+void __stdcall DrawPartyRoster() {
     // Static local variables (originally global data)
-    static int gnPartyRosterRowHeight = 0x13; D2_STATIC_GUARD(gnPartyRosterRowHeight, "D2Client::UI::ui::UI_DrawPartyRoster::gnPartyRosterRowHeight");
+    static int gnPartyRosterRowHeight = 0x13; D2_STATIC_GUARD(gnPartyRosterRowHeight, "D2Client::UI::ui::DrawPartyRoster::gnPartyRosterRowHeight");
 
     uint16_t* pwszLabel;
     char* pszRosterName;
@@ -4174,31 +4174,31 @@ void __stdcall UI_DrawPartyRoster() {
     }
 }
 
-void __stdcall UI_LoadAllPanelAssets() {
+void __stdcall LoadAllPanelAssets() {
     Party::LoadPartyDC6();
-    UI_PrecomputeStatDescriptionWidths();
-    SpellSel::ARCHIVE_LoadSpellsClassSkilltree();
-    SpellSel::SPELLSEL_Initialize();
-    UI_ResetTradeGlobals();
-    Inv::INV_ResetHoverAndContextState();
-    Panel::PANEL_SetBottomPanelGlobals1();
-    Inv::INV_FreeItemGfxCache();
-    QuestLog::QUESTLOG_ResetQuestSelections();
-    Hireables::UI_InitializeHirelingIconsUI();
-    Automap::AUTOMAP_CenterOnPlayer(1);
+    PrecomputeStatDescriptionWidths();
+    SpellSel::ArchiveLoadSpellsClassSkilltree();
+    SpellSel::Init();
+    ResetTradeGlobals();
+    Inv::ResetHoverAndContextState();
+    Panel::SetBottomPanelGlobals1();
+    Inv::FreeItemGfxCache();
+    QuestLog::ResetQuestSelections2();
+    Hireables::InitHirelingIconsUI();
+    Automap::CenterOnPlayer(1);
     MiniPanel::SetGlobalAlwaysRun();
 }
 
-void __stdcall UI_FreeAllPanelAssets() {
+void __stdcall FreeAllPanelAssets() {
     Party::FreePartyDC6();
-    CHAR_FreePanelAssets_NoOp();
-    SpellSel::SPELLSEL_FreeSkilltreeGraphic();
-    SpellSel::SPELLSEL_Cleanup();
-    QuestLog::QUESTLOG_ResetQuestFilterArrays();
+    CharFreePanelAssetsNoOp();
+    SpellSel::FreeSkilltreeGraphic();
+    SpellSel::Shutdown();
+    QuestLog::ResetQuestFilterArrays();
     npcmenu::ResetNPCSpeeches();
     SHOP_CleanupAssets();
-    Text::TEXT_FreeChatAndLogMessages();
-    Hireables::UnsetHealthBarInitialize();
+    Text::FreeChatAndLogMessages();
+    Hireables::UnsetHealthBarInit();
     if (DC6_EnteredAreaName) {
       Core::Archive::DC6_FreeAndDelete(DC6_EnteredAreaName);
       DC6_EnteredAreaName = 0;
@@ -4217,7 +4217,7 @@ void __stdcall UI_FreeAllPanelAssets() {
 }
 
 // 1.14d mac: 000f70d8
-uint16_t * __fastcall CLIENT_GetLevelNameByLevelId(eD2LevelId eLevel) {
+uint16_t * __fastcall GetLevelNameByLevelId(eD2LevelId eLevel) {
     uint16_t* pwszName;
     D2LevelsTxt* pLevelLine = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eLevel);
     if (pLevelLine) {
@@ -4241,7 +4241,7 @@ uint16_t * __fastcall CLIENT_GetLevelNameByLevelId(eD2LevelId eLevel) {
 }
 
 // 1.14d mac: 000f913c
-void __stdcall UI_DropCursorItemOnGround() {
+void __stdcall DropCursorItemOnGround() {
     D2UnitStrc* pCursorItem_lcl = Cursor::GetCursorItem();
     if (!pCursorItem_lcl) {
       return;
@@ -4250,9 +4250,9 @@ void __stdcall UI_DropCursorItemOnGround() {
     GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x27, UnitGetId(pCursorItem_lcl), UnitGetId(pCursorItem_lcl));
 }
 
-void __stdcall UI_CloseCurrentDialog() {
+void __stdcall CloseCurrentDialog() {
     if (gbKeyConfigModeActiveInDialog) {
-      CmdTbl::CMD_ToggleKeyConfigMode(1, 1);
+      CmdTbl::ToggleKeyConfigMode(1, 1);
       gbKeyConfigModeActiveInDialog = 0;
     }
     if (gpDialogDefaultActionCallback) {
@@ -4283,26 +4283,26 @@ void __stdcall UI_CloseCurrentDialog() {
         if (gnGoldDialogTransactionType > 4) {
           return;
         }
-        Inv::INV_StashOpened();
+        Inv::StashOpened();
       }
       return;
     }
 
-    UI_ClearGoldStashMode();
+    ClearGoldStashMode();
 }
 
 // 1.14d mac: 000f96a0
-int __stdcall UI_DialogCloseCallback() {
-    UI_CloseCurrentDialog();
+int __stdcall DialogCloseCallback() {
+    CloseCurrentDialog();
     return 0;
 }
 
-int UI_GoldInputCallback_ReturnZero() {
+int GoldInputCallbackReturnZero2() {
     return 0;
 }
 
 // 1.14d mac: 000f96b2
-int __stdcall UI_GoldDialogScrollCallback() {
+int __stdcall GoldDialogScrollCallback() {
     uint32_t uMaxGoldAvailable;
     int nScrollDirection = gpCurrentDialog->pVtable->GetValue(gpCurrentDialog);
     uint32_t uScrollDelta = gpCurrentDialog->pVtable->GetRepeatDelta(gpCurrentDialog, 0);
@@ -4340,10 +4340,10 @@ int __stdcall UI_GoldDialogScrollCallback() {
 
 // Activate callback of the gold dialog's confirm button: closes the dialog and sends the gold transaction for the entered amount. No arguments and a plain RET, so it fits the cdecl fpButtonOnActivate slot.
 // 1.14d mac: 000f97a2
-int UI_GoldDialogConfirmCallback() {
+int GoldDialogConfirmCallback() {
     D2UnitStrc* pPlayer;
     int nPlayerGUID;
-    UI_CloseCurrentDialog();
+    CloseCurrentDialog();
     if (!gnGoldDialogTransactionMode) {
       if (gnGoldDialogTransactionType == 2) {
         TRADE_SendGoldToPartner(0);
@@ -4384,14 +4384,14 @@ int UI_GoldDialogConfirmCallback() {
 }
 
 // 1.14d mac: 000f98b4
-int UI_ButtonCallback_CloseDialog() {
-    UI_CloseCurrentDialog();
+int ButtonCallbackCloseDialog() {
+    CloseCurrentDialog();
     return 1;
 }
 
 // @sourcefile .\UI\ui.cpp
 // 1.14d mac: 000f9167
-void __fastcall UI_ShowGoldTransactionDialog(int32_t nTransactionType) {
+void __fastcall ShowGoldTransactionDialog(int32_t nTransactionType) {
     uint16_t* pwszPrompt;
     D2TextLineStrc* pWordWrapLine;
     uint16_t wPromptLocaleId;
@@ -4400,12 +4400,12 @@ void __fastcall UI_ShowGoldTransactionDialog(int32_t nTransactionType) {
     int pnCurrentGold;
     D2TextLineStrc* pNextWordWrapLine;
     if (!UNIT::Player::GetPlayerUnit_UI()) {
-      UI_CloseCurrentDialog();
+      CloseCurrentDialog();
       return;
     }
 
     if (D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(UNIT::Player::GetPlayerUnit_UI()->pInventory)) {
-      UI_CloseCurrentDialog();
+      CloseCurrentDialog();
       return;
     }
 
@@ -4414,45 +4414,45 @@ void __fastcall UI_ShowGoldTransactionDialog(int32_t nTransactionType) {
     }
 
     if (!gbKeyConfigModeActiveInDialog) {
-      CmdTbl::CMD_ToggleKeyConfigMode(0, 1);
+      CmdTbl::ToggleKeyConfigMode(0, 1);
       gbKeyConfigModeActiveInDialog = 1;
     }
 
     gnGoldDialogTransactionMode = 0;
     switch (nTransactionType) {
       case 0:
-        UI_SetGoldStashMode();
+        SetGoldStashMode();
         wPromptLocaleId = 0xfc1;
         pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
         break;
       case 1:
         wPromptLocaleId = 0xfc1;
-        Inv::INV_StashOpenedWithGold(1);
+        Inv::StashOpenedWithGold(1);
         pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
         break;
       case 2:
         wPromptLocaleId = 0xfce;
-        Inv::INV_StashOpenedWithGold(2);
+        Inv::StashOpenedWithGold(2);
         pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
         break;
       case 3:
         wPromptLocaleId = 0xfd1;
-        Inv::INV_StashOpenedWithGold(3);
+        Inv::StashOpenedWithGold(3);
         pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0);
         break;
       case 4:
         wPromptLocaleId = 0xfd2;
-        Inv::INV_StashOpenedWithGold(4);
+        Inv::StashOpenedWithGold(4);
         pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_goldbank, 0);
         break;
       default:
-        UI_CloseCurrentDialog();
+        CloseCurrentDialog();
         return;
     }
 
     gnGoldDialogTransactionType = nTransactionType;
-    Dialog::gpDialog = Dialog::AllocDialogStrcWithBackground(215, 140, UI_DialogCloseCallback, nullptr, 0, 1);
-    Dialog::DIALOG_SetHighlightStyle(Dialog::gpDialog, 1);
+    Dialog::gpDialog = Dialog::AllocDialogStrcWithBackground(215, 140, DialogCloseCallback, nullptr, 0, 1);
+    Dialog::SetHighlightStyle(Dialog::gpDialog, 1);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     Fog::File::CONTAINER_InitializeBuffer(wszPromptText, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
     memset(wszPromptText, 0, 0x200);
@@ -4474,18 +4474,18 @@ void __fastcall UI_ShowGoldTransactionDialog(int32_t nTransactionType) {
         pWordWrapLine = pNextWordWrapLine;
     }
 
-    gpCurrentDialog = (::SpinnerWrapper*)new SpinnerWrapperClass(0xdf, 0xdb, 0, (fpSpinnerRepeatAction)UI_GoldDialogScrollCallback);
+    gpCurrentDialog = (::SpinnerWrapper*)new SpinnerWrapperClass(0xdf, 0xdb, 0, (fpSpinnerRepeatAction)GoldDialogScrollCallback);
     Dialog::AllocDialogSub(Dialog::gpDialog, gpCurrentDialog, 0, 0);
-    gpDialogDefaultActionCallback = (::EditBoxWrapper*)new EditBoxWrapperClass(0x102, 0xe4, 100, 1, pnCurrentGold, 10, UI_GoldInputCallback_ReturnZero, 1);
+    gpDialogDefaultActionCallback = (::EditBoxWrapper*)new EditBoxWrapperClass(0x102, 0xe4, 100, 1, pnCurrentGold, 10, GoldInputCallbackReturnZero2, 1);
     Dialog::AllocDialogSub(Dialog::gpDialog, gpDialogDefaultActionCallback, 0, 0);
     if (gpDialogDefaultActionCallback) {
         gpDialogDefaultActionCallback->pVtable->SetKeyRepeat(gpDialogDefaultActionCallback, 1);
     }
 
-    gpUiGoldTransactionDialog = (::ButtonWrapper*)new ButtonWrapperClass(0xfa, 0x11f, 0, UI_GoldDialogConfirmCallback);
+    gpUiGoldTransactionDialog = (::ButtonWrapper*)new ButtonWrapperClass(0xfa, 0x11f, 0, GoldDialogConfirmCallback);
     Dialog::AllocDialogSub(Dialog::gpDialog, gpUiGoldTransactionDialog, 0, 0);
     gpUiGoldTransactionDialog->pVtable->SetAccelerator(gpUiGoldTransactionDialog, 1);
-    gpUiGoldDialogCancelButton = (::ButtonWrapper*)new ButtonWrapperClass(0x163, 0x11f, 1, UI_ButtonCallback_CloseDialog);
+    gpUiGoldDialogCancelButton = (::ButtonWrapper*)new ButtonWrapperClass(0x163, 0x11f, 1, ButtonCallbackCloseDialog);
     Dialog::AllocDialogSub(Dialog::gpDialog, gpUiGoldDialogCancelButton, 0, 0);
     if (nTransactionType == 2) {
         Trade::CancelTrade();
@@ -4496,7 +4496,7 @@ void __fastcall UI_ShowGoldTransactionDialog(int32_t nTransactionType) {
     }
 }
 
-int Unreferenced_00454570() {
+int ClearDialogState() {
     Dialog::gpDialog = 0;
     gpCurrentDialog = 0;
     gpDialogDefaultActionCallback = 0;
@@ -4506,16 +4506,16 @@ int Unreferenced_00454570() {
     return 0;
 }
 
-void __stdcall UI_DrawDialogBackground() {
+void __stdcall DrawDialogBackground() {
     if (!Dialog::gpDialog) {
       return;
     }
 
-    Dialog::DIALOG_DrawBackground(Dialog::gpDialog);
+    Dialog::DrawBackground(Dialog::gpDialog);
 }
 
 // 1.14d mac: 000f86a4
-void __fastcall UI_RegisterAutoMapEventHandlers(int32_t bRegister) {
+void __fastcall RegisterAutoMapEventHandlers(int32_t bRegister) {
     if (bRegister) {
       if (Draw::GFX_bShowUIFlag.Automap) {
         _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gaUIFlagInitTable, 5);
@@ -4540,7 +4540,7 @@ DC6 * __stdcall GetBuySellBtnDC6() {
 }
 
 // @sourcefile .\UI\ui.cpp
-void * __fastcall UI_LoadFileToMemory(LPCSTR szFilename, DWORD * pSize) {
+void * __fastcall LoadFileToMemory(LPCSTR szFilename, DWORD * pSize) {
     char szNameCopy[260];
     DWORD dwBytesRead;
     strcpy(szNameCopy, szFilename);
@@ -4560,7 +4560,7 @@ void * __fastcall UI_LoadFileToMemory(LPCSTR szFilename, DWORD * pSize) {
 }
 
 // 1.14d mac: 000f9941
-void __stdcall PALETTE_LoadLoadingScreenPalette() {
+void __stdcall PaletteLoadLoadingScreenPalette() {
     char acStack_20c[260];
     char szPalPl2Path[260];
     sprintf(acStack_20c, "%s\\Palette\\Loading\\pal.dat", "DATA\\GLOBAL");
@@ -4573,7 +4573,7 @@ void __fastcall SetActNo(int32_t nActNo) {
     nLoadedActNo = nActNo;
 }
 
-int32_t __stdcall DRAW_GetLoadedActNo() {
+int32_t __stdcall DrawGetLoadedActNo() {
     return nLoadedActNo;
 }
 
@@ -4587,15 +4587,15 @@ void __stdcall CleanupAfterLoadingAct() {
       gpLoadingScreenDC6 = 0;
       D2Win::Src::D2WinPalette::LoadActPalette((uint8_t)nLoadedActNo);
       D2CMP::Pallete::PaletteSetAct(nLoadedActNo);
-      Automap::AUTOMAP_InitPaletteColors();
-      Inv::InitializeColors();
+      Automap::InitPaletteColors();
+      Inv::InitColors();
       Party::SetPartyColors();
       Party::SetRedToBlack();
-      SpellSel::thunk_D2GFX_GetColorFromPalette_C();
-      Panel::PANEL_InitStaminaColorLow();
-      Panel::PANEL_InitStaminaColorNormal();
-      Panel::PANEL_InitBeltColors();
-      Panel::PANEL_InitStaminaColorBlue();
+      SpellSel::GetColorFromPaletteCThunk();
+      Panel::InitStaminaColorLow();
+      Panel::InitStaminaColorNormal();
+      Panel::InitBeltColors();
+      Panel::InitStaminaColorBlue();
       D2Client::Draw::Weather::MISC_PrepareWeatherOverlay(GAME::Game::gnWeatherOverlayActId);
       GAME::Game::GAMEDATA_ExtendTimeout(2000);
     }
@@ -4606,14 +4606,14 @@ void __stdcall CleanupAfterLoadingAct() {
 }
 
 // 1.14d mac: 000f9dea
-int32_t __stdcall DRAW_GetLastPanelId() {
+int32_t __stdcall DrawGetLastPanelId() {
     return gnLastOpenPanelId;
 }
 
 // 1.14d mac: 000f9dfc
-BOOL __stdcall DRAW_CheckTickRateLimiter() {
+BOOL __stdcall DrawCheckTickRateLimiter() {
     // Static local variables (originally global data)
-    static unsigned int gdwLastDrawTickTimestamp; D2_STATIC_GUARD_BSS(gdwLastDrawTickTimestamp, "D2Client::UI::ui::DRAW_CheckTickRateLimiter::gdwLastDrawTickTimestamp");
+    static unsigned int gdwLastDrawTickTimestamp; D2_STATIC_GUARD_BSS(gdwLastDrawTickTimestamp, "D2Client::UI::ui::DrawCheckTickRateLimiter::gdwLastDrawTickTimestamp");
 
     DWORD dwNow = GetTickCount();
     if (dwNow - gdwLastDrawTickTimestamp > 0x32) {
@@ -4626,7 +4626,7 @@ BOOL __stdcall DRAW_CheckTickRateLimiter() {
 
 // Fills a four-int array with the visible viewport bounds as left, top, right, bottom. Callers must model the destination as one 16-byte object (int[4]): splitting it into separate stack locals leaves the right and bottom elements looking unwritten.
 // 1.14d mac: 000f9e2e
-uint32_t __fastcall DRAW_GetVisibleViewportBounds(int * pnBounds) {
+uint32_t __fastcall DrawGetVisibleViewportBounds(int * pnBounds) {
     *pnBounds = 0;
     pnBounds[2] = ScreenSizeX;
     pnBounds[1] = 0;
@@ -4645,27 +4645,27 @@ uint32_t __fastcall DRAW_GetVisibleViewportBounds(int * pnBounds) {
     return 0;
 }
 
-int32_t __stdcall DRAW_GetBottomPanelY() {
+int32_t __stdcall DrawGetBottomPanelY() {
     return Inv::ScreenSizeY - 0x31;
 }
 
 // 1.14d mac: 000f870b
-void __stdcall DRAW_RegisterDrawHandlers() {
+void __stdcall DrawRegisterDrawHandlers() {
     _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gaUIFlagInitTable + 5, 0xd);
     _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gUIFlagDrawPanelInit, 1);
 }
 
 // 1.14d mac: 000f9ef6
-void __fastcall DRAW_RefreshNpcDialog(int32_t nScreenMode) {
-    Text::TEXT_CloseMessageUI();
-    npcmenu::NPCMENU_RefreshMenuDialog();
+void __fastcall DrawRefreshNpcDialog(int32_t nScreenMode) {
+    Text::CloseMessageUI();
+    npcmenu::RefreshMenuDialog();
 }
 
-uint32_t __stdcall DRAW_IsDialogActive() {
+uint32_t __stdcall DrawIsDialogActive() {
     return (uint32_t)(Dialog::gpDialog != 0);
 }
 
-uint32_t * __fastcall Unreferenced_004549d0(uint32_t * pData) {
+uint32_t * __fastcall Unknown2(uint32_t * pData) {
     uint16_t* pChars = (uint16_t*)pData;
     for (int i = 0; i < 0x50; i++) {
       pChars[i] = 0;
@@ -4675,7 +4675,7 @@ uint32_t * __fastcall Unreferenced_004549d0(uint32_t * pData) {
 }
 
 // 1.14d mac: 000f57e1
-static void __stdcall DRAW_CenteredText(int32_t nFontId, int32_t nY, DWORD dwColor, uint16_t * wszText) {
+static void __stdcall sDrawCenteredText(int32_t nFontId, int32_t nY, DWORD dwColor, uint16_t * wszText) {
     int i;
     uint16_t* pwszClear;
     uint16_t wszBuf[256];
@@ -4684,7 +4684,7 @@ static void __stdcall DRAW_CenteredText(int32_t nFontId, int32_t nY, DWORD dwCol
       wszBuf[i] = L'\0';
     }
 
-    uint32_t bHasBounds = DRAW_GetVisibleViewportBounds(anBounds);
+    uint32_t bHasBounds = DrawGetVisibleViewportBounds(anBounds);
     if (!(bHasBounds && wszText)) {
       return;
     }
@@ -4697,7 +4697,7 @@ static void __stdcall DRAW_CenteredText(int32_t nFontId, int32_t nY, DWORD dwCol
 }
 
 // 1.14d mac: 000f5771
-void __stdcall DRAW_MonsterUnderCursorImmunites() {
+void __stdcall DrawMonsterUnderCursorImmunites() {
     D2UnitStrc* pSelected = GAME::Select::GetSelectedUnit();
     if (!(pSelected && UnitGetType(pSelected) == UNIT_MONSTER)) {
       return;
@@ -4705,16 +4705,16 @@ void __stdcall DRAW_MonsterUnderCursorImmunites() {
 
     uint32_t nFontHeight = D2Win::Src::D2WinFont::GetCurrentFontHeight();
     int32_t nY = nFontHeight + 0x27;
-    DRAW_CenteredText(6, nY, gnImmunityText1Color, (uint16_t*)gU16ImmunityStringBuffer1);
+    sDrawCenteredText(6, nY, gnImmunityText1Color, (uint16_t*)gU16ImmunityStringBuffer1);
     if (gU16ImmunityStringBuffer1[0] || gnMonsterHealthBarValue[0]) {
       nFontHeight = D2Win::Src::D2WinFont::GetCurrentFontHeight();
       nY += nFontHeight;
     }
 
-    DRAW_CenteredText(6, nY, gnImmunityText2Color, (uint16_t*)gU16ImmunityStringBuffer2);
+    sDrawCenteredText(6, nY, gnImmunityText2Color, (uint16_t*)gU16ImmunityStringBuffer2);
 }
 
-void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
+void __fastcall DrawMonsterHealthBar(D2UnitStrc * pUnit) {
     const int32_t nFontId = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     const int nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
@@ -4754,7 +4754,7 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
         D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
       }
       D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-      const int32_t nHpBarValue = UI_GetMonsterHpBarValue(pUnit);
+      const int32_t nHpBarValue = GetMonsterHpBarValue(pUnit);
       int nNameColor = 0;
       if (UNIT::Monster::IsMonsterUnique(pUnit)) {
         nNameColor = 4;
@@ -4769,7 +4769,7 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
         nNameColor = 4;
       }
       int anViewportBounds[4];
-      if (DRAW_GetVisibleViewportBounds(anViewportBounds)) {
+      if (DrawGetVisibleViewportBounds(anViewportBounds)) {
         const int nX = ((anViewportBounds[2] + anViewportBounds[0]) >> 1) - (D2Win::Src::D2WinFont::DrawText0(wszNameBuf) >> 1);
         D2Win::Src::D2WinFont::SetTooltipAttributesWithCustomField(wszNameBuf, nX, 0x20, nNameColor, 0, nHpBarValue);
         if (!bDead) {
@@ -4780,7 +4780,7 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
           } else if (D2Common::Monsters::MONSTERS::IsMonsterUndead(pUnit)) {
             wMonTypeStrId = 0x275d;
           }
-          if (!UI_GetUniqueMonsterName(pUnit, wMonTypeStrId)) {
+          if (!GetUniqueMonsterName(pUnit, wMonTypeStrId)) {
             if (wMonTypeStrId) {
               uint16_t wszDescBuf[0x200];
               Fog::File::CONTAINER_InitializeBuffer(wszDescBuf, 2, 0x200, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
@@ -4789,12 +4789,12 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
               if (pMonStatsLine->DescStr != 0x1506) {
                 D2Lang::Unicode::UNISYS::toUnicode(wszDescBuf, D2Lang::StrTable::strtable::GetLocaleString(pMonStatsLine->DescStr));
               }
-              UI_StoreGlobalUIText(wszDescBuf, nNameColor);
+              StoreGlobalUIText(wszDescBuf, nNameColor);
             } else if (pMonStatsLine->DescStr != 0x1506) {
-              UI_StoreGlobalUIText(D2Lang::StrTable::strtable::GetLocaleString(pMonStatsLine->DescStr), nNameColor);
+              StoreGlobalUIText(D2Lang::StrTable::strtable::GetLocaleString(pMonStatsLine->DescStr), nNameColor);
             }
           }
-          UI_BuildUberBossImmunityString(pUnit);
+          sBuildUberBossImmunityString(pUnit);
         } else {
           gnMonsterHealthBarValue[0] = 0;
         }
@@ -4802,7 +4802,7 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
     } else {
       gnMonsterHealthBarValue[0] = 0;
       int nInteractGuid;
-      if (!npcmenu::GetInteractedUnitGuid(&nInteractGuid) && !Text::TEXT_IsScrollingTextActive()) {
+      if (!npcmenu::GetInteractedUnitGuid(&nInteractGuid) && !Text::IsScrollingTextActive()) {
         pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(!pUnit ? -1 : UnitGetClass(pUnit));
         if (pMonStats2) {
           gnMercenaryHealthBarScreenY -= pMonStats2->pixHeight;
@@ -4815,8 +4815,8 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
 
 // Draw UI label showing unit name/life under mouse cursor during gameplay
 // 1.14d mac: 000f5e90
-void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
-    if (Path::DRAW_GetTypeOfBorder() == 3) {
+void __fastcall DrawUnitUnderMouse(D2UnitStrc * pUnit) {
+    if (Path::DrawGetTypeOfBorder() == 3) {
       return;
     }
     if (!pUnit) {
@@ -4837,7 +4837,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
       int nScreenX;
       int nScreenY;
       D2gfx::D2GFX::AdjustPerspectivePosition(nPrecisionX, nPrecisionY, 0, &nScreenX, &nScreenY);
-      switch (Path::DRAW_GetTypeOfBorder()) {
+      switch (Path::DrawGetTypeOfBorder()) {
         case 1:
           nScreenX -= ScreenSizeX / 4;
           break;
@@ -4849,8 +4849,8 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
       nHealthBarScreenX = nScreenX;
       gnMercenaryHealthBarScreenY = nScreenY + 0x10;
     } else {
-      nHealthBarScreenX = D2Common::Units::GetScreenX(pUnit) - Path::DRAW_GetWorldOffsetX();
-      gnMercenaryHealthBarScreenY = D2Common::Units::GetScreenY(pUnit) - Path::DRAW_GetWorldOffsetY();
+      nHealthBarScreenX = D2Common::Units::GetScreenX(pUnit) - Path::DrawGetWorldOffsetX();
+      gnMercenaryHealthBarScreenY = D2Common::Units::GetScreenY(pUnit) - Path::DrawGetWorldOffsetY();
     }
 
     switch (UnitGetType(pUnit)) {
@@ -4859,7 +4859,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
         Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x80, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         int nHpBarValue;
         int bIsPartied;
-        UI_FormatPlayerNameAndStatus(pUnit, wszName, 0x80, &nHpBarValue, &bIsPartied);
+        sFormatPlayerNameAndStatus(pUnit, wszName, 0x80, &nHpBarValue, &bIsPartied);
         D2Win::Src::D2WinFont::SetTooltipAttributesWithCustomField(wszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY - 0x48, bIsPartied, 1, nHpBarValue);
         return;
       }
@@ -4868,7 +4868,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
           return;
         }
 
-        UI_FormatItemNameWithQuality(pUnit, nullptr, 0);
+        FormatItemNameWithQuality(pUnit, nullptr, 0);
         return;
       case UNIT_MONSTER: {
         int nClassId = UnitGetClass(pUnit);
@@ -4879,7 +4879,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
               uint16_t wszName[0x80];
               Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x80, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
               int nHpBarValue = 0;
-              if (UI_GetRosterPlayerInfoForDisplay(wszName, &nHpBarValue, pUnit, &bIsPartied)) {
+              if (sGetRosterPlayerInfoForDisplay(wszName, &nHpBarValue, pUnit, &bIsPartied)) {
                 if (bIsPartied == 3) {
                   return;
                 }
@@ -4889,16 +4889,16 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
               }
             }
 
-            DRAW_MonsterHealthBar(pUnit);
+            DrawMonsterHealthBar(pUnit);
             return;
           }
 
-          UI_ShowMonsterNameBar(pUnit, 0);
+          sShowMonsterNameBar(pUnit, 0);
         } else {
           D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
           if (pMonStats) {
             D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(pMonStats->NameStr));
-            UI_ShowMonsterNameBar(pUnit, 0);
+            sShowMonsterNameBar(pUnit, 0);
           }
         }
 
@@ -4919,7 +4919,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
         if (npcmenu::GetInteractedUnitGuid(&nInteractGuid)) {
           return;
         }
-        if (Text::TEXT_IsScrollingTextActive() == 1) {
+        if (Text::IsScrollingTextActive() == 1) {
           return;
         }
 
@@ -4930,7 +4930,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
         if (nSubClass & 4) {
           uint16_t wszPortalOwner[0x80];
           Fog::File::CONTAINER_InitializeBuffer(wszPortalOwner, 2, 0x80, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-          D2Lang::Unicode::UNISYS::strcpy(wszText, CLIENT_GetLevelNameByLevelId((eD2LevelId)pUnit->pUnitData.pUnitDataObject->nShrineId));
+          D2Lang::Unicode::UNISYS::strcpy(wszText, GetLevelNameByLevelId((eD2LevelId)pUnit->pUnitData.pUnitDataObject->nShrineId));
           if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER && eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
             char szOwner[0x80];
             char* pszOwnerName = GAME::Roster::GetPortalOwnerName(UnitGetId(pUnit));
@@ -5006,7 +5006,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 000f74ce
-void __stdcall DRAW_UnitUModsUnderCursor() {
+void __stdcall DrawUnitUModsUnderCursor() {
     int32_t nNameLen = D2Lang::Unicode::UNISYS::strlen((uint16_t*)gnMonsterHealthBarValue);
     if (!nNameLen) {
       return;
@@ -5030,10 +5030,10 @@ void __stdcall DRAW_UnitUModsUnderCursor() {
 
     uint32_t nFontHeight = D2Win::Src::D2WinFont::GetCurrentFontHeight();
     nFontHeight += 0x27;
-    DRAW_CenteredText(6, nFontHeight, dwColor, (uint16_t*)gnMonsterHealthBarValue);
+    sDrawCenteredText(6, nFontHeight, dwColor, (uint16_t*)gnMonsterHealthBarValue);
 }
 
-void __stdcall DRAW_Overlay_EnteringAreaX() {
+void __stdcall DrawOverlayEnteringAreaX() {
     // Static local variables (originally global data)
     static D2QuestAreaIntroStrc gnQuestAreaIntroLevelId_0[2] = {
     {
@@ -5046,11 +5046,11 @@ void __stdcall DRAW_Overlay_EnteringAreaX() {
         /* .nQuestId = */ 0x5,
         /* .szDC6Name = */ { 'A', '1', 'Q', '5', '\x00' }
     }
-}; D2_STATIC_GUARD(gnQuestAreaIntroLevelId_0, "D2Client::UI::ui::DRAW_Overlay_EnteringAreaX::gnQuestAreaIntroLevelId_0");
-    static int gnQuestAreaIntroCount = 0x2; D2_STATIC_GUARD(gnQuestAreaIntroCount, "D2Client::UI::ui::DRAW_Overlay_EnteringAreaX::gnQuestAreaIntroCount");
-    static uint32_t gnAreaNameCurrentLevelId; D2_STATIC_GUARD_BSS(gnAreaNameCurrentLevelId, "D2Client::UI::ui::DRAW_Overlay_EnteringAreaX::gnAreaNameCurrentLevelId");
-    static D2ClientTimerStrc gnAreaNameOverlay = {}; D2_STATIC_GUARD(gnAreaNameOverlay, "D2Client::UI::ui::DRAW_Overlay_EnteringAreaX::gnAreaNameOverlay");
-    static unsigned int gbAreaNameOverlayInitialized; D2_STATIC_GUARD_BSS(gbAreaNameOverlayInitialized, "D2Client::UI::ui::DRAW_Overlay_EnteringAreaX::gbAreaNameOverlayInitialized");
+}; D2_STATIC_GUARD(gnQuestAreaIntroLevelId_0, "D2Client::UI::ui::DrawOverlayEnteringAreaX::gnQuestAreaIntroLevelId_0");
+    static int gnQuestAreaIntroCount = 0x2; D2_STATIC_GUARD(gnQuestAreaIntroCount, "D2Client::UI::ui::DrawOverlayEnteringAreaX::gnQuestAreaIntroCount");
+    static uint32_t gnAreaNameCurrentLevelId; D2_STATIC_GUARD_BSS(gnAreaNameCurrentLevelId, "D2Client::UI::ui::DrawOverlayEnteringAreaX::gnAreaNameCurrentLevelId");
+    static D2ClientTimerStrc gnAreaNameOverlay = {}; D2_STATIC_GUARD(gnAreaNameOverlay, "D2Client::UI::ui::DrawOverlayEnteringAreaX::gnAreaNameOverlay");
+    static unsigned int gbAreaNameOverlayInitialized; D2_STATIC_GUARD_BSS(gbAreaNameOverlayInitialized, "D2Client::UI::ui::DrawOverlayEnteringAreaX::gbAreaNameOverlayInitialized");
 
     eD2LevelId eRoomLevel;
     uint32_t uResult;
@@ -5077,7 +5077,7 @@ void __stdcall DRAW_Overlay_EnteringAreaX() {
 
       eRoomLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       if (eRoomLevel != gnAreaNameCurrentLevelId) {
-        Hireables::InitializeHealthBarColors(1);
+        Hireables::InitHealthBarColors(1);
         if (DC6_EnteredAreaName) {
           Core::Archive::DC6_FreeAndDelete(DC6_EnteredAreaName);
           DC6_EnteredAreaName = 0;
@@ -5230,17 +5230,17 @@ D2_INLINE void __fastcall SetUiFlagInit(eD2UIvars eUIVar) {
       _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagDrawSkillInit, nHandlerCount);
       return;
       case UI_INVENTORY:
-        Inv::INV_ResetInventoryState();
+        Inv::ResetInventoryState();
       _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagDrawConsoleInit, 4);
       return;
       case UI_CHATBOX:
-        Chat::CHAT_InitIME();
-      CmdTbl::CMD_ToggleKeyConfigMode(0, 1);
+        Chat::InitIME();
+      CmdTbl::ToggleKeyConfigMode(0, 1);
       if (Draw::GFX_bShowUIFlag.Automap) {
         _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gaUIFlagInitTable, 5);
       }
 
-      Chat::CHAT_InitEmpty();
+      Chat::InitEmpty2();
       return;
       case UI_NEWSTATS:
         nHandlerCount = 2;
@@ -5278,17 +5278,17 @@ D2_INLINE void __fastcall SetUiFlagInit(eD2UIvars eUIVar) {
       GAME::Select::SELECT_UpdateUnitSelection(nullptr);
       return;
       case UI_CONFIG:
-        CONTROLCONFIG_OnToggleUI(1);
-      DRAW_RegisterDrawHandlers();
+        ControlConfigOnToggleUI(1);
+      DrawRegisterDrawHandlers();
       return;
       case UI_NPCSHOP:
-        CmdTbl::CMD_ToggleKeyConfigMode(2, 1);
+        CmdTbl::ToggleKeyConfigMode(2, 1);
       Inv::SelectDefaultTabForNPC();
-      UI_SetMultipleButtonKeyBindings(&gnUIFlagShopKeyBindings);
+      sSetMultipleButtonKeyBindings(&gnUIFlagShopKeyBindings);
       _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gaUIFlagInitNpcShopHandlers, 8);
       return;
       case UI_QUESTSCREEN:
-        UI_SetMultipleButtonKeyBindings(&gnUIFlagQuestScreenKeyBindings);
+        sSetMultipleButtonKeyBindings(&gnUIFlagQuestScreenKeyBindings);
       _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagDrawGoldInit, 7);
       return;
       case UI_QUESTLOG:
@@ -5313,29 +5313,29 @@ D2_INLINE void __fastcall SetUiFlagInit(eD2UIvars eUIVar) {
       Party::ResetPartyUi();
       return;
       case UI_MPTRADE:
-        CmdTbl::CMD_ToggleKeyConfigMode(0, 1);
-      UI_InitTradeState();
-      Inv::INV_ResetOverlayFlag();
-      UI_SetMultipleButtonKeyBindings(&gnUIFlagTradeKeyBindings);
+        CmdTbl::ToggleKeyConfigMode(0, 1);
+      InitTradeState();
+      Inv::ResetOverlayFlag();
+      sSetMultipleButtonKeyBindings(&gnUIFlagTradeKeyBindings);
       _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagDrawInventoryInit, 0xd);
       return;
       case UI_STASH:
-        CmdTbl::CMD_ToggleKeyConfigMode(2, 1);
-      Inv::INV_LoadStashImages();
-      UI_SetMultipleButtonKeyBindings(&gnUIFlagStashKeyBindings);
+        CmdTbl::ToggleKeyConfigMode(2, 1);
+      Inv::LoadStashImages();
+      sSetMultipleButtonKeyBindings(&gnUIFlagStashKeyBindings);
       _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagDrawInfoInit, 8);
       return;
       case UI_CUBE:
-        CmdTbl::CMD_ToggleKeyConfigMode(2, 1);
-      Inv::INV_LoadCubeImages();
-      UI_SetMultipleButtonKeyBindings(&gnUIFlagCubeKeyBindings);
+        CmdTbl::ToggleKeyConfigMode(2, 1);
+      Inv::LoadCubeImages();
+      sSetMultipleButtonKeyBindings(&gnUIFlagCubeKeyBindings);
       _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gaUIFlagInitCubeHandlers, 7);
       return;
       case UI_MSGLOG:
-        Text::TEXT_OpenMessageLogDialog();
+        Text::OpenMessageLogDialog();
       return;
       case UI_BELTROWS:
-        UI_SetMultipleButtonKeyBindings(&gnUIFlagBeltKeyBindings);
+        sSetMultipleButtonKeyBindings(&gnUIFlagBeltKeyBindings);
       _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitDrawPanel1, 2);
       return;
       case UI_HELPSCREEN:
@@ -5363,7 +5363,7 @@ D2_INLINE void __fastcall SetUiFlagInit(eD2UIvars eUIVar) {
     }
 }
 
-D2_INLINE void __fastcall UI_UnregisterHandlersForPanel(eD2UIvars ePanel) {
+D2_INLINE void __fastcall UnregisterHandlersForPanel(eD2UIvars ePanel) {
     switch (ePanel) {
       case UI_AUTOMAP:
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gaUIFlagInitTable, 5);
@@ -5377,25 +5377,25 @@ D2_INLINE void __fastcall UI_UnregisterHandlersForPanel(eD2UIvars ePanel) {
       return;
       case UI_SKILLTREE:
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagDrawTownInit, 2);
-      UI_UpdateCursorAnimationTimer();
-      SpellSel::SKILLTREE_FreeResources();
+      UpdateCursorAnimationTimer();
+      SpellSel::SkilltreeFreeResources();
       return;
       case UI_STATSCREEN:
-        UI_CloseCurrentDialog();
+        CloseCurrentDialog();
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagDrawSkillInit, 2);
       case UI_NODRAW:
-        UI_UpdateCursorAnimationTimer();
+        UpdateCursorAnimationTimer();
       return;
       case UI_INVENTORY:
-        UI_CloseCurrentDialog();
+        CloseCurrentDialog();
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagDrawConsoleInit, 4);
-      UI_UpdateCursorAnimationTimer();
+      UpdateCursorAnimationTimer();
       return;
       case UI_CHATBOX:
-        Chat::CHAT_ShutdownIME();
-      Chat::CHAT_ShutdownEmpty();
+        Chat::ShutdownIME();
+      Chat::ShutdownEmpty();
       if (!Draw::GFX_bShowUIFlag.NpcShop && !Draw::GFX_bShowUIFlag.TradePrompt && !Draw::GFX_bShowUIFlag.StashMenu && !Draw::GFX_bShowUIFlag.CubeMenu && !Draw::GFX_bShowUIFlag.SteegStone && !Draw::GFX_bShowUIFlag.GuildVault && !Draw::GFX_bShowUIFlag._x1D && !Draw::GFX_bShowUIFlag._x1E && !Draw::GFX_bShowUIFlag._x20) {
-        CmdTbl::CMD_ToggleKeyConfigMode(1, 1);
+        CmdTbl::ToggleKeyConfigMode(1, 1);
       }
       if (Draw::GFX_bShowUIFlag.Automap) {
         _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gaUIFlagInitTable, 5);
@@ -5415,7 +5415,7 @@ D2_INLINE void __fastcall UI_UnregisterHandlersForPanel(eD2UIvars ePanel) {
       case UI_NPCMENU:
 
       case UI_ANVIL:
-        UI_UpdateCursorAnimationTimer();
+        UpdateCursorAnimationTimer();
       npcmenu::CloseNPCInteract();
       return;
       case UI_ESCMENU:
@@ -5425,31 +5425,31 @@ D2_INLINE void __fastcall UI_UnregisterHandlersForPanel(eD2UIvars ePanel) {
       case UI_CONFIG:
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gUIFlagDrawPanelInit, 1);
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gaUIFlagInitTable + 5, 0xd);
-      CONTROLCONFIG_OnToggleUI(0);
+      ControlConfigOnToggleUI(0);
       return;
       case UI_NPCSHOP:
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gaUIFlagInitNpcShopHandlers, 8);
       npcmenu::CloseNPCInteract();
-      CmdTbl::CMD_ToggleKeyConfigMode(1, 1);
+      CmdTbl::ToggleKeyConfigMode(1, 1);
       return;
       case UI_QUESTSCREEN:
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagDrawGoldInit, 7);
-      QuestLog::QUESTLOG_CloseAndFreeImages();
-      UI_UpdateCursorAnimationTimer();
+      QuestLog::CloseAndFreeImages();
+      UpdateCursorAnimationTimer();
       return;
       case UI_QUESTLOG:
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gaUIFlagInitTable + 0x12, 4);
-      QuestLog::QUESTLOG_ResetNpcDialogState();
+      QuestLog::ResetNpcDialogState();
       return;
       case UI_QUESTSCROLL:
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gaUIFlagInitQuestScrollHandlers, 2);
-      Text::TEXT_OnPanelUnregister_NoOp();
-      UI_UpdateCursorAnimationTimer();
+      Text::OnPanelUnregisterNoOp5();
+      UpdateCursorAnimationTimer();
       return;
       case UI_WAYPOINT:
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagDrawMapInit, 5);
-      Waypoint::WAYPOINT_SendOpenPacket();
-      UI_UpdateCursorAnimationTimer();
+      Waypoint::SendOpenPacket();
+      UpdateCursorAnimationTimer();
       return;
       case UI_MINIPANEL:
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitDrawUnknown, 2);
@@ -5457,43 +5457,43 @@ D2_INLINE void __fastcall UI_UnregisterHandlersForPanel(eD2UIvars ePanel) {
       case UI_PARTYSCREEN:
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagDrawLevelInit, 2);
       Party::FreeAllUiParty();
-      UI_UpdateCursorAnimationTimer();
+      UpdateCursorAnimationTimer();
       return;
       case UI_MPTRADE:
       if (!TRADE_IsTradeThrottled()) {
         Path::TypeOfUiOverlayOverWorld(0);
-        UI_CloseCurrentDialog();
+        CloseCurrentDialog();
         _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagDrawInventoryInit, 0xd);
-        UI_UpdateCursorAnimationTimer();
-        UI_CloseTradeWindow(0);
-        CmdTbl::CMD_ToggleKeyConfigMode(1, 1);
+        UpdateCursorAnimationTimer();
+        CloseTradeWindow(0);
+        CmdTbl::ToggleKeyConfigMode(1, 1);
         return;
       }
 
       break;
       case UI_STASH:
-        UI_CloseCurrentDialog();
+        CloseCurrentDialog();
       Path::TypeOfUiOverlayOverWorld(0);
-      Inv::INV_FreeStashImages();
+      Inv::FreeStashImages();
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagDrawInfoInit, 8);
-      UI_UpdateCursorAnimationTimer();
-      CmdTbl::CMD_ToggleKeyConfigMode(1, 1);
+      UpdateCursorAnimationTimer();
+      CmdTbl::ToggleKeyConfigMode(1, 1);
       return;
       case UI_CUBE:
         Path::TypeOfUiOverlayOverWorld(0);
-      Inv::INV_FreeCubeImages();
+      Inv::FreeCubeImages();
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gaUIFlagInitCubeHandlers, 7);
-      UI_UpdateCursorAnimationTimer();
-      CmdTbl::CMD_ToggleKeyConfigMode(1, 1);
+      UpdateCursorAnimationTimer();
+      CmdTbl::ToggleKeyConfigMode(1, 1);
       return;
       case UI_MSGLOG:
-        Text::TEXT_DestroyMessageLogDialog();
+        Text::FreeMessageLogDialog();
       return;
       case UI_BELTROWS:
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitDrawPanel1, 2);
       return;
       case UI_HELPSCREEN:
-        Help::HELP_HideMiniPanel();
+        Help::HideMiniPanel();
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIDrawFlagInit0, 5);
       return;
       case UI_HELPSCREENBTN:
@@ -5504,7 +5504,7 @@ D2_INLINE void __fastcall UI_UnregisterHandlersForPanel(eD2UIvars ePanel) {
       return;
       case UI_MERCINV:
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitDrawPanel3, 3);
-      Inv::INV_ResetHoverAndContextState();
+      Inv::ResetHoverAndContextState();
       return;
       case UI_RECIPESCROLL:
       _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitDrawPanel4, 2);
@@ -5532,7 +5532,7 @@ D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsS
     }
 
     uint32_t eOverlayMode;
-    eOverlayMode = UI_HandleKeyInputAndDismiss(neD2UIvarsSetType, eUI);
+    eOverlayMode = sHandleKeyInputAndDismiss(neD2UIvarsSetType, eUI);
     if (!eOverlayMode) {
       return 0;
     }
@@ -5574,11 +5574,11 @@ D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsS
       if (iVar1) {
         SetUiFlagInit(eUI);
         if (eUI == UI_CHATBOX) {
-          Chat::CHAT_ClearInput();
+          Chat::ClearInput();
         }
       }
     } else if (!iVar1) {
-      UI_UnregisterHandlersForPanel(eUI);
+      UnregisterHandlersForPanel(eUI);
     }
 
     iVar2 = Cursor::GetMouseX();
@@ -5615,10 +5615,10 @@ D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsS
         if (iVar1) {
           break;
         }
-      UI_ConfigKeyBindModeCancelAndRevert();
+      ConfigKeyBindModeCancelAndRevert();
       break;
       case UI_INVENTORY:
-        Inv::INV_ResetHoverAndContextState();
+        Inv::ResetHoverAndContextState();
       case UI_SKILLTREE:
         if (Draw::GFX_bShowUIFlag.CharStat || Draw::GFX_bShowUIFlag.WaypointMenu || Draw::GFX_bShowUIFlag.Quest || Draw::GFX_bShowUIFlag.PartyPane || Draw::GFX_bShowUIFlag.MercMenu || Draw::GFX_bShowUIFlag.UnusedScroll || Draw::GFX_bShowUIFlag.PartyMenu) {
           if (!iVar1) {
@@ -5702,7 +5702,7 @@ D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsS
 }
 
 // 1.14d mac: 000f8150
-BOOL __fastcall UI_CloseActivePanels(int32_t bForceAutomap, int32_t bAdjustMouse) {
+BOOL __fastcall CloseActivePanels(int32_t bForceAutomap, int32_t bAdjustMouse) {
     // Static local variables (originally global data)
     static uint32_t gnUICloseActivePanelsFlag[38] = {
     0x0,
@@ -5743,7 +5743,7 @@ BOOL __fastcall UI_CloseActivePanels(int32_t bForceAutomap, int32_t bAdjustMouse
     0x0,
     0x1,
     0x1
-}; D2_STATIC_GUARD(gnUICloseActivePanelsFlag, "D2Client::UI::ui::UI_CloseActivePanels::gnUICloseActivePanelsFlag");
+}; D2_STATIC_GUARD(gnUICloseActivePanelsFlag, "D2Client::UI::ui::CloseActivePanels::gnUICloseActivePanelsFlag");
 
     BOOL bClosedAny;
     bClosedAny = 0;
@@ -5752,7 +5752,7 @@ BOOL __fastcall UI_CloseActivePanels(int32_t bForceAutomap, int32_t bAdjustMouse
         SetUIFlag(eUI, UI_RESET, bAdjustMouse);
         bClosedAny = 1;
         if (eUI == UI_STASH || eUI == UI_INVENTORY) {
-          Inv::INV_ResetHoverAndContextState();
+          Inv::ResetHoverAndContextState();
         }
       }
     }
@@ -5771,7 +5771,7 @@ namespace D2Client::UI::Draw {
 void __stdcall LoadingsScreen() {
     char szPath[260];
     ui::CleanupAfterLoadingAct();
-    ui::PALETTE_LoadLoadingScreenPalette();
+    ui::PaletteLoadLoadingScreenPalette();
     uint32_t nLangCode = D2Lang::StrTable::strtable::GetLanguageCode();
     if (nLangCode) {
       sprintf(szPath, "%s\\UI\\LoadingScreen", "DATA\\LOCAL");
@@ -5786,10 +5786,10 @@ void __stdcall LoadingsScreen() {
     gbLoadScreenLevelLoadInProgress = gLevelLoadInProgress;
 }
 
-void __fastcall Draw_UI_LoadGame(int32_t bAdvanceFrame) {
+void __fastcall UILoadGame(int32_t bAdvanceFrame) {
     // Static local variables (originally global data)
-    static uint8_t gbLoadBarColorInitialized; D2_STATIC_GUARD_BSS(gbLoadBarColorInitialized, "D2Client::UI::Draw::Draw_UI_LoadGame::gbLoadBarColorInitialized");
-    static uint8_t gbLoadBarOutlineColor; D2_STATIC_GUARD_BSS(gbLoadBarOutlineColor, "D2Client::UI::Draw::Draw_UI_LoadGame::gbLoadBarOutlineColor");
+    static uint8_t gbLoadBarColorInitialized; D2_STATIC_GUARD_BSS(gbLoadBarColorInitialized, "D2Client::UI::Draw::UILoadGame::gbLoadBarColorInitialized");
+    static uint8_t gbLoadBarOutlineColor; D2_STATIC_GUARD_BSS(gbLoadBarOutlineColor, "D2Client::UI::Draw::UILoadGame::gbLoadBarOutlineColor");
 
     int nSizeX;
     D2GfxDataStrc sLoadGfx;
@@ -5858,7 +5858,7 @@ void __fastcall Draw_UI_LoadGame(int32_t bAdvanceFrame) {
     gnLoadScreenAnimFrame++;
 }
 
-void __stdcall UI_ToggleMiniPanel() {
+void __stdcall ToggleMiniPanel() {
     int _bRegistryRead;
     bool bRegistryRead;
     uint32_t bScrollActive;
@@ -5880,7 +5880,7 @@ void __stdcall UI_ToggleMiniPanel() {
       exit(-1);
     }
     if (!GFX_bShowUIFlag.MiniPanel) {
-      bScrollActive = Text::TEXT_IsScrollingTextActive();
+      bScrollActive = Text::IsScrollingTextActive();
       if (bScrollActive) {
         return;
       }
@@ -5895,7 +5895,7 @@ void __stdcall UI_ToggleMiniPanel() {
               case 4:
                 bIsExpansion = npcmenu::GetInteractedUnitGuid(&nInteractGuid);
               if (bIsExpansion) {
-                npcmenu::NPCMENU_CloseNpcInteraction(nInteractGuid);
+                npcmenu::CloseNpcInteraction(nInteractGuid);
               }
 
               break;
@@ -5938,24 +5938,24 @@ skip_toggle:
 }
 
 // 1.14d mac: 000f4beb
-void __stdcall InitializeUI() {
+void __stdcall InitUI() {
     char szPath[260];
     Panel::LoadPanelImages();
-    MiniPanel::MINIPANEL_Init();
-    Text::TEXT_InitTextDisplaySettings();
-    ui::UI_LoadLevelUpPanelImages();
+    MiniPanel::Init();
+    Text::InitTextDisplaySettings();
+    ui::LoadLevelUpPanelImages();
     Hireables::LoadClassIcons();
-    npcmenu::NPCMENU_Initialize();
-    Automap::AUTOMAP_Init();
-    Waypoint::InitializeWaypoints();
-    ui::UI_ResetTradeGlobals();
+    npcmenu::Init();
+    Automap::Init();
+    Waypoint::InitWaypoints();
+    ui::ResetTradeGlobals();
     Dialog::gpDialog = 0;
     ui::gpCurrentDialog = 0;
     ui::gpDialogDefaultActionCallback = 0;
     ui::gpUiGoldDialogCancelButton = 0;
     ui::gpUiGoldTransactionDialog = 0;
     ui::gbKeyConfigModeActiveInDialog = 0;
-    Inv::INV_LoadBodySlotImages();
+    Inv::LoadBodySlotImages();
     // codegen-chosen: the panel flags are cleared in a loop, which VC8 unrolls into one store per flag from a zeroed register
     for (int i = 0; i < 0x26; i++) {
       (&GFX_bShowUIFlag.Game)[i] = 0;
@@ -5971,7 +5971,7 @@ void __stdcall InitializeUI() {
         exit(-1);
       }
       // codegen-chosen: an open scrolling text or a panel that keeps the game closed skips to the mini panel by jump
-      if (Text::TEXT_IsScrollingTextActive()) {
+      if (Text::IsScrollingTextActive()) {
         goto init_mini_panel;
       }
       for (int eUI = UI_GAME; eUI < gnUIFlagCount; eUI++) {
@@ -5982,7 +5982,7 @@ void __stdcall InitializeUI() {
             case 4: {
               int32_t nInteractGuid;
               if (npcmenu::GetInteractedUnitGuid(&nInteractGuid)) {
-                npcmenu::NPCMENU_CloseNpcInteraction(nInteractGuid);
+                npcmenu::CloseNpcInteraction(nInteractGuid);
               }
               break;
             }
@@ -6016,7 +6016,7 @@ void __stdcall InitializeUI() {
     }
 
 init_mini_panel:
-    UI_ToggleMiniPanel();
+    ToggleMiniPanel();
     {
       const BOOL bWasOn = GFX_bShowUIFlag.HelpScreenRedButton;
       if (Fog::D2CheckExpansionGame()) {
@@ -6026,7 +6026,7 @@ init_mini_panel:
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
         exit(-1);
       }
-      if (Text::TEXT_IsScrollingTextActive()) {
+      if (Text::IsScrollingTextActive()) {
         goto load_ui_resources;
       }
       for (int eUI = UI_GAME; eUI < gnUIFlagCount; eUI++) {
@@ -6038,7 +6038,7 @@ init_mini_panel:
             case 4: {
               int32_t nInteractGuid;
               if (npcmenu::GetInteractedUnitGuid(&nInteractGuid)) {
-                npcmenu::NPCMENU_CloseNpcInteraction(nInteractGuid);
+                npcmenu::CloseNpcInteraction(nInteractGuid);
               }
               break;
             }
@@ -6083,13 +6083,13 @@ load_ui_resources:
     wsprintfA(szPath, "%s\\UI\\menu\\boxpieces", "DATA\\GLOBAL");
     pDC6_Frame = Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
     TEXT_InitializeTextSystem();
-    Dialog::DIALOG_InitializeSystem();
-    Inv::INV_LoadShopTabImages();
+    Dialog::InitSystem();
+    Inv::LoadShopTabImages();
     UNIT::Object::TEXT_InitializeMessageLog();
     QuestLog::GameOverWtf();
-    CmdTbl::CMD_InitKeyBindings();
-    EscMenu::ESCMENU_Initialize();
-    ui::CONTROLCONFIG_Initialize();
+    CmdTbl::InitKeyBindings();
+    EscMenu::Init();
+    ui::ControlConfigInit();
 }
 
 // 1.14d mac: 000f5410
@@ -6115,26 +6115,26 @@ void __stdcall FreeDraw() {
     Panel::FreePanelImages();
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     if (pPlayer) {
-      SpellSel::SPELLSEL_Cleanup();
-      SpellSel::SPELLSEL_FreeSkilltreeGraphic();
+      SpellSel::Shutdown();
+      SpellSel::FreeSkilltreeGraphic();
     }
 
     D2Win::Src::D2WinFont::FreeFontCache();
-    Text::TEXT_FreeEverything();
-    MiniPanel::MINIPANEL_Shutdown();
+    Text::FreeEverything();
+    MiniPanel::Shutdown();
     Help::FreeHelpBorder();
-    ui::UI_FreeLevelUpPanelImages();
+    ui::FreeLevelUpPanelImages();
     Hireables::FreeHireablesList();
-    npcmenu::NPCMENU_Cleanup();
-    Automap::AUTOMAP_Free();
-    Waypoint::WAYPOINT_Shutdown();
+    npcmenu::Shutdown();
+    Automap::Free();
+    Waypoint::Shutdown();
     SHOP_CleanupAssets();
-    ui::UI_CloseCurrentDialog();
-    Inv::INV_FreeBodySlotImages();
-    ui::UI_FreeHoradricCubeAssets();
-    QuestLog::QUESTLOG_FreeQuestImages_Thunk();
-    Inv::INV_FreeShopTabImages();
-    Dialog::DIALOG_CleanupSystem();
+    ui::CloseCurrentDialog();
+    Inv::FreeBodySlotImages();
+    ui::FreeHoradricCubeAssets();
+    QuestLog::FreeQuestImagesThunk();
+    Inv::FreeShopTabImages();
+    Dialog::ShutdownSystem();
     UNIT::Object::TEXT_CleanupMessageLog();
     if (gpUiCursorFocus16DC6) {
       Core::Archive::DC6_FreeAndDelete(gpUiCursorFocus16DC6);
@@ -6160,18 +6160,18 @@ void __stdcall FreeDraw() {
 #if !defined(_WIN32) && D2_OS_MAC
     CmdTbl::CMD_DisableKeyConfigMode();
 #else
-    CmdTbl::CMD_ExitKeyConfigMode();
+    CmdTbl::ExitKeyConfigMode();
 #endif
-    EscMenu::ESCMENU_Shutdown();
-    ui::CONTROLCONFIG_Cleanup();
+    EscMenu::Shutdown();
+    ui::ControlConfigShutdown();
 }
 
 // UI rendering layer. Drawn AFTER world, BEFORE cursor.
 // All 38 UI panels: inventory, stats, skills, menus, tooltips, automap, chat.
 // GFX_bShowUIFlag controls visibility. UI drawn in screen space (not world).
-// EDI is not an argument: never read; the callee DRAW_UI_NPC_INTERACTION does not take it either.
+// EDI is not an argument: never read; the callee DrawInteraction does not take it either.
 // 1.14d mac: 000f76ce
-void __fastcall DRAW_UI(D2GameViewStrc * pGameView) {
+void __fastcall UI(D2GameViewStrc * pGameView) {
     uint32_t eBorderType;
     int bIsActive;
     eD2GSGameType eGameType;
@@ -6196,111 +6196,111 @@ void __fastcall DRAW_UI(D2GameViewStrc * pGameView) {
     /* Render ingame ESC menu */ gU16ImmunityStringBuffer1[0] = 0;
     ui::gU16ImmunityStringBuffer2[0] = 0;
     if (GFX_bShowUIFlag.EscMenu) {
-      EscMenu::DRAW_EscMenu();
+      EscMenu::DrawEscMenu();
     }
     /* Render Key Assigment menu */ if (GFX_bShowUIFlag.ConfigControls) {
-      ui::DRAW_ConfigControlsMenu();
+      ui::DrawConfigControlsMenu();
     }
 
     D2UnitStrc* pUnit;
     pUnit = GAME::Select::GetSelectedUnit();
-    ui::DRAW_UnitUnderMouse(pUnit);
+    ui::DrawUnitUnderMouse(pUnit);
     if (GFX_bShowUIFlag.HireIcons) {
-      ui::UI_DrawMercenaryHealthBar();
+      ui::DrawMercenaryHealthBar();
     }
     if (!GFX_bShowUIFlag.Inventory && !GFX_bShowUIFlag.NpcShop && !GFX_bShowUIFlag.Cash) {
-      Panel::Draw_EquipmentNeedToRepairBody();
-      Panel::DRAW_EquipmentNeedArrows();
+      Panel::DrawEquipmentNeedToRepairBody();
+      Panel::DrawEquipmentNeedArrows();
     }
     if (GFX_bShowUIFlag.Automap) {
-      eBorderType = Path::DRAW_GetTypeOfBorder();
+      eBorderType = Path::DrawGetTypeOfBorder();
       if (eBorderType != 3) {
-        Automap::AUTOMAP_Draw();
+        Automap::Draw();
       }
     }
 
-    ui::DRAW_Overlay_EnteringAreaX();
-    Hireables::DRAW_Overlay_PetsAndPartyMembers();
+    ui::DrawOverlayEnteringAreaX();
+    Hireables::DrawOverlayPetsAndPartyMembers();
     if (GFX_bShowUIFlag.PartyIcons) {
-      Hireables::UI_DrawHireableIcons();
+      Hireables::DrawHireableIcons();
     }
     /* Render left menu frame for 800x600 resolution */ if (GFX_bShowUIFlag.MercMenu) {
       Inv::DrawMercInventory();
     }
     if (GFX_bShowUIFlag.UnusedScroll) {
-      Inv::INV_DrawRecipeScroll();
+      Inv::DrawRecipeScroll();
     }
     if (GFX_bShowUIFlag.Quest) {
-      QuestLog::DRAW_UI_Quest();
+      QuestLog::DrawQuest();
     }
     if (GFX_bShowUIFlag.Inventory || GFX_bShowUIFlag.NpcShop || GFX_bShowUIFlag.Cash || GFX_bShowUIFlag.StashMenu || GFX_bShowUIFlag.CubeMenu || GFX_bShowUIFlag.GuildVault || GFX_bShowUIFlag._x1D) {
-      Inv::DRAW_UI_Inventory();
+      Inv::DrawInventory();
     }
     if (GFX_bShowUIFlag.TradePrompt) {
-      ui::DRAW_UI_TradePrompt();
-      Inv::DRAW_UI_Inventory();
+      ui::DrawTradePrompt();
+      Inv::DrawInventory();
     }
 
-    ui::UI_DrawPlayerStateOverlays();
+    ui::DrawPlayerStateOverlays();
     if (GFX_bShowUIFlag.Skill) {
-      SpellSel::DRAW_UI_SkillWindow();
+      SpellSel::DrawSkillWindow();
     }
     if (GFX_bShowUIFlag.CharStat) {
-      ui::DRAW_UI_StatWindow_I();
+      ui::DrawStatWindowI();
     }
     if (GFX_bShowUIFlag.PartyMenu) {
-      Party::DRAW_UI_PartyWindow();
+      Party::DrawPartyWindow();
     }
     if (Dialog::gpDialog) {
-      Dialog::DIALOG_DrawBackground(Dialog::gpDialog);
+      Dialog::DrawBackground(Dialog::gpDialog);
     }
     if (GFX_bShowUIFlag.PartyPane) {
-      Text::TEXT_DrawQuestScrollUI();
+      Text::DrawQuestScrollUI();
     }
     if (GFX_bShowUIFlag.WaypointMenu) {
-      Waypoint::DRAW_UI_Waypoint();
+      Waypoint::DrawWaypoint();
     }
     if (GFX_bShowUIFlag.HelpMenu) {
       Help::LoadBorder();
-      Help::HELP_DrawDarkOverlay();
+      Help::DrawDarkOverlay();
     }
 
-    Panel::DRAW_UI_BordersAndOrbsAndFillers();
+    Panel::DrawBordersAndOrbsAndFillers();
     if (GFX_bShowUIFlag.QuickSkill) {
-      SpellSel::SPELLSEL_RenderAllSkillGrids();
+      SpellSel::DrawAllSkillGrids();
     }
     if (GFX_bShowUIFlag.FullBelt) {
-      Panel::PANEL_SetBottomPanelGlobals2();
+      Panel::SetBottomPanelGlobals2();
     }
 
-    ui::UI_UpdateNewStatSkillIcons();
+    ui::UpdateNewStatSkillIcons();
     if (GFX_bShowUIFlag.HelpScreenRedButton) {
-      Help::HELP_DrawHelpButton();
+      Help::DrawHelpButton();
     }
     if (GFX_bShowUIFlag.EquipmentPane) {
-      ui::DRAW_UI_NewStatPoints_II();
+      ui::DrawNewStatPointsII();
     } else {
-      ui::UI_DrawLevelUpButtonLeft();
+      ui::DrawLevelUpButtonLeft();
     }
     if (GFX_bShowUIFlag.NewSkill) {
-      ui::Draw_UI_NewStatPoints();
+      ui::DrawUINewStatPoints();
     } else {
-      ui::UI_DrawLevelUpButtonRight();
+      ui::DrawLevelUpButtonRight();
     }
     if (GFX_bShowUIFlag.QuestLogButton) {
-      QuestLog::QUESTLOG_DrawQuestLogButton();
+      QuestLog::DrawQuestLogButton();
     }
 
-    Panel::PANEL_DrawPanelLayout();
+    Panel::DrawPanelLayout();
     if (GFX_bShowUIFlag.MiniPanel) {
-      MiniPanel::DRAW_UI_MiniPanel();
+      MiniPanel::DrawMiniPanel();
     }
     if (GFX_bShowUIFlag.ChatInput) {
-      Chat::DRAW_UI_ChatInput();
+      Chat::DrawChatInput();
     }
     if (GFX_bShowUIFlag.HelpMenu) {
       BOOL bIsExpansion;
-      ui::UI_CloseActivePanels(0, 0);
+      ui::CloseActivePanels(0, 0);
       bWasHelpOpen = GFX_bShowUIFlag.HelpMenu;
       bIsExpansion = Fog::D2CheckExpansionGame();
       if (bIsExpansion) {
@@ -6311,7 +6311,7 @@ void __fastcall DRAW_UI(D2GameViewStrc * pGameView) {
         exit(-1);
       }
       if (!GFX_bShowUIFlag.HelpMenu) {
-        eBorderType = Text::TEXT_IsScrollingTextActive();
+        eBorderType = Text::IsScrollingTextActive();
         if (!eBorderType) {
           eUIIndex = UI_GAME;
           if (gnUIFlagCount > 0) {
@@ -6323,7 +6323,7 @@ void __fastcall DRAW_UI(D2GameViewStrc * pGameView) {
                   case 4:
                     bIsExpansion = npcmenu::GetInteractedUnitGuid(&nInteractGuid);
                   if (bIsExpansion) {
-                    npcmenu::NPCMENU_CloseNpcInteraction(nInteractGuid);
+                    npcmenu::CloseNpcInteraction(nInteractGuid);
                   }
 
                   break;
@@ -6356,7 +6356,7 @@ void __fastcall DRAW_UI(D2GameViewStrc * pGameView) {
             _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIDrawFlagInit0, 5);
           }
         } else if (!GFX_bShowUIFlag.HelpMenu) {
-          Help::HELP_HideMiniPanel();
+          Help::HideMiniPanel();
           _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIDrawFlagInit0, 5);
         }
 
@@ -6368,30 +6368,30 @@ void __fastcall DRAW_UI(D2GameViewStrc * pGameView) {
       Help::DrawBackgroundHelpMenu();
     }
     if (GFX_bShowUIFlag.AltShowItems) {
-      eBorderType = Path::DRAW_GetTypeOfBorder();
+      eBorderType = Path::DrawGetTypeOfBorder();
       if (eBorderType != 3) {
-        ShowItems::DRAW_AltItems();
+        ShowItems::DrawAltItems();
         eGameType = GAME::Game::CLIENT_GetD2GSGameType();
         if (eGameType != GAMETYPE_SINGLEPLAYER) {
-          UNIT::CUnit::CUNIT_IterateServerUnitsWithCallback((fnUnitIterCallback)ui::UI_DrawPlayerNameOverhead);
+          UNIT::CUnit::CUNIT_IterateServerUnitsWithCallback((fnUnitIterCallback)ui::DrawPlayerNameOverhead);
         }
       }
     }
     if (GFX_bShowUIFlag.NpcMenu) {
-      npcmenu::DRAW_UI_NPC_INTERACTION();
+      npcmenu::DrawInteraction();
     }
     if (GFX_bShowUIFlag.Cash) {
-      ui::DRAW_UI_CASH();
+      ui::DrawCash();
     }
 
-    Panel::PANEL_DrawHostileIndicator();
-    Text::TEXT_DrawMessageLogAndOverhead(pGameView);
+    Panel::DrawHostileIndicator();
+    Text::DrawMessageLogAndOverhead(pGameView);
     D2Win::Src::D2WinFont::DrawUnitNameUnderCursor();
-    ui::DRAW_MonsterUnderCursorImmunites();
-    ui::UI_DrawStoredTooltip();
-    ui::DRAW_UnitUModsUnderCursor();
-    ui::UI_DrawArenaKillCount();
-    ui::DRAW_UI_DeathMessage();
+    ui::DrawMonsterUnderCursorImmunites();
+    ui::DrawStoredTooltip();
+    ui::DrawUnitUModsUnderCursor();
+    ui::DrawArenaKillCount();
+    ui::DrawDeathMessage();
     Source::ClientEngine::thunk_DRAW_Overlay_SecondsLeftToGame();
 }
 
@@ -6399,20 +6399,20 @@ void __fastcall DRAW_UI(D2GameViewStrc * pGameView) {
 
 namespace D2Client::UI::ui {
 
-void * __fastcall MoveArgumentToEAX_Unref_0045ba90(void * pParam) {
+void * __fastcall MoveArgumentToEAX18(void * pParam) {
     return pParam;
 }
 
-void __stdcall nullSub_CharonGameDraw_Unref_00463d70() {
+void __stdcall Unknown3() {
 
 }
 
 // 1.14d mac: 00063ac8
-void __fastcall nullSub_CharonGameDraw(int32_t nArg1, int32_t nArg2) {
+void __fastcall Unknown4(int32_t nArg1, int32_t nArg2) {
 
 }
 
-static void __stdcall UI_ReadLineFromShortArray(short * pnDest, int32_t nMaxChars, short * * ppnShort) {
+static void __stdcall sReadLineFromShortArray(short * pnDest, int32_t nMaxChars, short * * ppnShort) {
     int i = 0;
     memset(pnDest, 0, nMaxChars * 2);
     while (i < nMaxChars && **ppnShort != 10) {
@@ -6426,15 +6426,15 @@ static void __stdcall UI_ReadLineFromShortArray(short * pnDest, int32_t nMaxChar
     }
 }
 
-void __stdcall CHAR_FreePanelAssets_NoOp_Unref_004b3330() {
+void __stdcall CharFreePanelAssetsNoOp2() {
 
 }
 
-void __stdcall CHAR_FreePanelAssets_NoOp_Unref_004bf9c0() {
+void __stdcall CharFreePanelAssetsNoOp3() {
 
 }
 
-void StaticInit_6caa10() {
+void StaticInitUnknown1() {
     int nCount;
     uint16_t* pwszBuf;
     for (nCount = 0; nCount < 0x50; nCount++) {
@@ -6442,7 +6442,7 @@ void StaticInit_6caa10() {
     }
 }
 
-void StaticInit_gU16ImmunityStringBuffer1() {
+void StaticInitGU16ImmunityStringBuffer1() {
     int nWordsRemaining;
     uint16_t* pImmunityBuf1;
     for (nWordsRemaining = 0; nWordsRemaining < 0x100; nWordsRemaining++) {
@@ -6450,13 +6450,13 @@ void StaticInit_gU16ImmunityStringBuffer1() {
     }
 }
 
-void StaticInit_gU16ImmunityStringBuffer2() {
+void StaticInitGU16ImmunityStringBuffer2() {
     for (int i = 0; i < 0x100; i++) {
       gU16ImmunityStringBuffer2[i] = 0;
     }
 }
 
-void StaticInit_gnMonsterHealthBarValue() {
+void StaticInitGnMonsterHealthBarValue() {
     int nWordsRemaining;
     uint16_t* pHealthBarBuf;
     for (nWordsRemaining = 0; nWordsRemaining < 0x100; nWordsRemaining++) {
@@ -6464,15 +6464,15 @@ void StaticInit_gnMonsterHealthBarValue() {
     }
 }
 
-void StaticInit_WindowSizeX() {
+void StaticInitWindowSizeX() {
     SpellSel::WindowSizeX = ScreenSizeX;
 }
 
-void StaticInit_WindowSizeY() {
+void StaticInitWindowSizeY() {
     WindowSizeY = Inv::ScreenSizeY - 0x28;
 }
 
-static void * keep_004535f0 = (0 ? (UI_SetButtonKeyBinding(*(D2UIKeyBindingSetStrc * *)0, *(uint16_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_0049d310 = (0 ? (UI_ReadLineFromShortArray(*(short * *)0, *(int32_t *)0, *(short * * *)0), (void *)0) : (void *)0);
+static void * keep_004535f0 = (0 ? (sSetButtonKeyBinding(*(D2UIKeyBindingSetStrc * *)0, *(uint16_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0049d310 = (0 ? (sReadLineFromShortArray(*(short * *)0, *(int32_t *)0, *(short * * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::ui

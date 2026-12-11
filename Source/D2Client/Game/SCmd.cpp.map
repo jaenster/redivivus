@@ -250,7 +250,7 @@
         "CLIENT_SetExpansion",
         "CLIENT_SetLadder",
         "CLIENT_SetArenaFlags",
-        "InitializeUI"
+        "InitUI"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x01",
@@ -581,7 +581,7 @@
       "lines": [],
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Incoming0x52_QUESTSTATUS"
+        "SCmdQuestStatus"
       ],
       "paramStorage": [
         [
@@ -1386,7 +1386,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x28_INTERACTION_ENABLE",
-        "UI_HandleNpcInteractionPacket"
+        "HandleNpcInteractionPacket"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x28"
@@ -1411,7 +1411,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x62_INTERACTION_STOP",
-        "NPCMENU_HandleQuestItemPacket"
+        "HandleQuestItemPacket"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x62"
@@ -1436,7 +1436,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x29_GAMEQUESTRECORD",
-        "NPCMENU_ReadGameQuestRecord"
+        "ReadGameQuestRecord"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x29"
@@ -1977,7 +1977,7 @@
         "NET_D2GS_CLIENT_Incoming0x21_SETSKILLLEVEL",
         "UNITS_FindClientSideUnit",
         "AddSkill",
-        "SPELLSEL_ClearWaitingForSkillFlag"
+        "ClearWaitingForSkillFlag2"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2265,7 +2265,7 @@
         "NET_D2GS_CLIENT_Incoming0x26_CHATSTART",
         "SStrCopy",
         "SStrLen",
-        "TEXT_ProcessChatMessage"
+        "ProcessChatMessage"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x26",
@@ -2291,7 +2291,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x76",
-        "TEXT_ClearUnitHoverText"
+        "ClearUnitHoverText"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x",
@@ -2317,7 +2317,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x5A",
-        "TEXT_HandleEventMessagePacket"
+        "HandleEventMessagePacket"
       ],
       "usedTypes": [
         "D2Packet0x5aEventStructure"
@@ -2342,7 +2342,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x27_PRESETTALK",
-        "TEXT_HandleOverheadTextPacket"
+        "HandleOverheadTextPacket"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x",
@@ -2368,7 +2368,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x2A_TRANSACTION_RESULTS",
-        "NPCMENU_HandleTradePacket"
+        "HandleTradePacket"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x2A"
@@ -2664,7 +2664,7 @@
       "lines": [],
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Incoming0x4F_INITMERCENARYLIST"
+        "SCmdInitMercenaryList"
       ],
       "paramStorage": [
         [
@@ -2742,7 +2742,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x58",
-        "UI_HandleHoradricCubePacket"
+        "HandleHoradricCubePacket"
       ],
       "usedTypes": [
         "D2SCmdPayload_u32_u16_u"
@@ -2839,7 +2839,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x5D",
-        "QUESTLOG_HandleQuestStatePacket"
+        "HandleQuestStatePacket"
       ],
       "usedTypes": [
         "D2GSPacketClt0x5D",
@@ -2880,7 +2880,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x91_WELCOME_BACK",
-        "NPCMENU_MarkNpcSpeechesUpdated"
+        "MarkNpcSpeechesUpdated"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x",
@@ -2996,7 +2996,7 @@
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x61",
         "thunk_ExitGamePlayCutScene",
-        "SetupMiniPanel"
+        "InitMiniPanel"
       ],
       "dh": "7dbe53e3",
       "paramStorage": [
@@ -3018,7 +3018,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x63",
-        "WAYPOINT_Init"
+        "Init"
       ],
       "usedTypes": [
         "D2SCmdPayload_5u32_u"
@@ -3167,7 +3167,7 @@
       "lines": [],
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Incoming0x77_TRADEREQUEST"
+        "SCmdTradeRequest"
       ],
       "usedTypes": [
         "uint8_t"
@@ -3191,7 +3191,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x78_TRADENAME",
-        "TRADE_HandleTradeGoldUpdate"
+        "HandleTradeGoldUpdate"
       ],
       "usedTypes": [
         "D2SCmdPayload_5u32_u"
@@ -3293,7 +3293,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x7B_SYNCHOTKEYS",
-        "SPELLSEL_SetSkillSlot"
+        "SetSkillSlot"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x7B",
@@ -3498,7 +3498,7 @@
       "namespace": "D2Client::GAME::SCmd",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x8A",
-        "NPCMENU_HandleMercListPacket"
+        "HandleMercListPacket"
       ],
       "usedTypes": [
         "D2SCmdPayload_u32_u"
@@ -3652,7 +3652,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "INV_ToggleExpansionTab"
+        "ToggleExpansionTab"
       ],
       "usedTypes": [
         "int32_t"

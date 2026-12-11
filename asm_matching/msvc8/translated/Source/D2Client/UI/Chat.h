@@ -47,13 +47,13 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct ChatCommandProcessor_Slotm990_At2
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct ChatCommandProcessor_Slotm990_At30c {
     /* 0x000 */ BYTE _pad0[780];
-    /* 0x30C */ char szCommandParam[260]; // CHAT_ExtractCommandParameter(0x104)
+    /* 0x30C */ char szCommandParam[260]; // sExtractCommandParameter(0x104)
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_MODULE_D2Client
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 struct D2BNetChatEventStrc {
-    /* 0x00 */ int nEventId; // 0x00 chat event id; CHAT_ProcessBattleNetMessage switches on it (4/6/10 whisper/broadcast/whisper-sent)
+    /* 0x00 */ int nEventId; // 0x00 chat event id; ProcessBattleNetMessage switches on it (4/6/10 whisper/broadcast/whisper-sent)
     /* 0x04 */ uint32_t nUserFlags; // 0x04 unread in Game.exe; SID_CHATEVENT user flags
     /* 0x08 */ uint32_t nPing; // 0x08 unread in Game.exe; SID_CHATEVENT ping
     /* 0x0C */ uint32_t nIpAddress; // 0x0c unread in Game.exe; SID_CHATEVENT IP address (defunct)
@@ -77,7 +77,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ChatCommandStrc {
 #define D2_DEFINED_D2ChatPacketBuildStrc
 struct D2ChatPacketBuildStrc {
     /* 0x000 */ uint8_t nCmd; // 0x15 chat, 0x14 overhead
-    /* 0x001 */ uint8_t nMsgType; // 1 normal (CHAT_ParseCommand out), 2 whisper
+    /* 0x001 */ uint8_t nMsgType; // 1 normal (ParseCommand out), 2 whisper
     /* 0x002 */ uint8_t nIMEMode;
     /* 0x003 */ char szMsg[256]; // +0x102 is forced NUL
     /* 0x103 */ char szTarget[17]; // whisper target; Send_Chat copies up to 16 from +0x103
@@ -113,34 +113,34 @@ namespace D2Client { namespace UI { namespace Chat {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __stdcall CHAT_InitEmpty_Unref_00477970();
+void __stdcall InitEmpty();
 // @sourcefile .\UI\chat.cpp
-void __stdcall INPUT_HandleIMENotify(struct D2UIMouseMsgStrc * pMsg);
-uint8_t __stdcall CHAT_CheckIMELanguage();
-void __stdcall CHAT_ResetIMEState(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall CHAT_InitIME();
+void __stdcall InputHandleIMENotify(struct D2UIMouseMsgStrc * pMsg);
+uint8_t __stdcall CheckIMELanguage();
+void __stdcall ResetIMEState(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InitIME();
 // @sourcefile .\UI\chat.cpp
-void __stdcall CHAT_ShutdownIME();
-void __stdcall CHAT_InitEmpty();
-void __stdcall CHAT_ShutdownEmpty();
-void __stdcall CHAT_DrawIMEComposition(int32_t nPosX, int32_t nPosY);
-void __stdcall CHAT_DrawIMECandidates();
-void __stdcall DRAW_UI_ChatInput();
-void __stdcall CHAT_RestoreFromHistory();
-void __stdcall CHAT_ScrollHistory(int32_t nDirection);
-BOOL __stdcall CHAT_ParseCommand(char * * ppszText, uint8_t * pbCommandType, char * szOutParam);
-void __stdcall CHAT_CheckChatboxBounds(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_HandleChatScroll(struct D2UIMouseMsgStrc * pMsg);
-bool __fastcall CHAT_IsWideStringASCII(uint16_t * wszText);
-void __stdcall CHAT_InitHistoryIndices();
-void __stdcall CHAT_ClearInput();
+void __stdcall ShutdownIME();
+void __stdcall InitEmpty2();
+void __stdcall ShutdownEmpty();
+void __stdcall DrawIMEComposition(int32_t nPosX, int32_t nPosY);
+void __stdcall DrawIMECandidates();
+void __stdcall DrawChatInput();
+void __stdcall RestoreFromHistory();
+void __stdcall ScrollHistory(int32_t nDirection);
+BOOL __stdcall ParseCommand(char * * ppszText, uint8_t * pbCommandType, char * szOutParam);
+void __stdcall CheckChatboxBounds(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandleChatScroll(struct D2UIMouseMsgStrc * pMsg);
+bool __fastcall IsWideStringASCII(uint16_t * wszText);
+void __stdcall InitHistoryIndices();
+void __stdcall ClearInput();
 // Routes incoming BNet chat packet by type - handles whispers, emotes, broadcasts, system messages
-BOOL __stdcall CHAT_ProcessBattleNetMessage();
-void __stdcall INPUT_HandleChatCharInput(struct D2UIMouseMsgStrc * pMsg);
-void StaticInit_gwszChatInputText();
-void StaticInit_gaChatHistoryBuffer();
-void StaticInit_gwcIMECompositionString();
-void StaticInit_gwcImeCompositionBuffer();
+BOOL __stdcall ProcessBattleNetMessage();
+void __stdcall InputHandleChatCharInput(struct D2UIMouseMsgStrc * pMsg);
+void StaticInitGwszChatInputText();
+void StaticInitGaChatHistoryBuffer();
+void StaticInitGwcIMECompositionString();
+void StaticInitGwcImeCompositionBuffer();
 #endif // D2_MODULE_D2Client
 // 10 internal functions (defined in .cpp)
 

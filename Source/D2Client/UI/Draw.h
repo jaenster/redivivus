@@ -45,19 +45,19 @@ namespace D2Client::UI::Draw {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __stdcall LoadingsScreen();
-void __fastcall Draw_UI_LoadGame(int32_t bAdvanceFrame);
-void __stdcall UI_ToggleMiniPanel();
-void __stdcall InitializeUI();
+void __fastcall UILoadGame(int32_t bAdvanceFrame);
+void __stdcall ToggleMiniPanel();
+void __stdcall InitUI();
 void __stdcall FreeDraw();
 // UI rendering layer. Drawn AFTER world, BEFORE cursor.
 // All 38 UI panels: inventory, stats, skills, menus, tooltips, automap, chat.
 // GFX_bShowUIFlag controls visibility. UI drawn in screen space (not world).
-// EDI is not an argument: never read; the callee DRAW_UI_NPC_INTERACTION does not take it either.
-void __fastcall DRAW_UI(struct D2GameViewStrc * pGameView);
-void __fastcall CLIENT_AdjustMemoryBudget(struct D2PoolManagerStrc * pMemory, int32_t bInitSpriteCache);
-void __fastcall GFX_ShutdownSpriteCacheAndCofSystem(int32_t nMemoryPoolHandle);
-void __fastcall DRAW_NoOp(int32_t nScreenMode);
-void __stdcall DRAW_PfHandlerCallback_CloseActivePanels(struct D2UIMouseMsgStrc * pMsg);
+// EDI is not an argument: never read; the callee DrawInteraction does not take it either.
+void __fastcall UI(struct D2GameViewStrc * pGameView);
+void __fastcall AdjustMemoryBudget(struct D2PoolManagerStrc * pMemory, int32_t bInitSpriteCache);
+void __fastcall GfxShutdownSpriteCacheAndCofSystem(int32_t nMemoryPoolHandle);
+void __fastcall Unknown1(int32_t nScreenMode);
+void __stdcall PfHandlerCallbackCloseActivePanels(struct D2UIMouseMsgStrc * pMsg);
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::UI::Draw

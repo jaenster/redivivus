@@ -40,7 +40,7 @@
       "dh": "eee4dfce"
     },
     {
-      "name": "MINIPANEL_DrawBackground",
+      "name": "sDrawBackground",
       "address": "0047e770",
       "lines": [
         {
@@ -50,7 +50,7 @@
       ],
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
-        "MINIPANEL_DrawBackground",
+        "sDrawBackground",
         "memset",
         "DrawImage"
       ],
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "name": "MINIPANEL_DrawButton",
+      "name": "DrawButton",
       "address": "0047e860",
       "lines": [
         {
@@ -77,7 +77,7 @@
       ],
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
-        "MINIPANEL_DrawButton",
+        "DrawButton",
         "memset",
         "DrawImage"
       ],
@@ -102,7 +102,7 @@
       ]
     },
     {
-      "name": "MINIPANEL_CalculateButtonPositions",
+      "name": "sCalcButtonPositions",
       "address": "0047e8b0",
       "lines": [
         {
@@ -112,7 +112,7 @@
       ],
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
-        "MINIPANEL_CalculateButtonPositions"
+        "sCalcButtonPositions"
       ],
       "usedTypes": [
         "int32_t",
@@ -127,7 +127,7 @@
       ]
     },
     {
-      "name": "MINIPANEL_DrawAllButtons",
+      "name": "DrawAllButtons",
       "address": "0047e9a0",
       "lines": [
         {
@@ -137,7 +137,7 @@
       ],
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
-        "MINIPANEL_DrawAllButtons",
+        "DrawAllButtons",
         "memset",
         "DrawImage"
       ],
@@ -182,8 +182,8 @@
       "calledFunctions": [
         "IsRightScreenOpen",
         "GetUIFlag",
-        "PANEL_GetBeltSlotHoverFlag",
-        "PANEL_CheckBeltUseBlocked"
+        "GetBeltSlotHoverFlag",
+        "CheckBeltUseBlocked"
       ],
       "usedTypes": [
         "uint32_t"
@@ -191,7 +191,7 @@
       "dh": "c2dacf0a"
     },
     {
-      "name": "Unreferenced_0047ec20",
+      "name": "Unknown1",
       "address": "0047ec20",
       "lines": [
         {
@@ -201,7 +201,7 @@
       ],
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
-        "Unreferenced_0047ec20",
+        "Unknown1",
         "GetUIFlag"
       ],
       "dh": "ba623fbb",
@@ -213,7 +213,7 @@
       ]
     },
     {
-      "name": "MINIPANEL_HandleButtonClick",
+      "name": "sHandleButtonClick",
       "address": "0047ec50",
       "lines": [
         {
@@ -223,16 +223,16 @@
       ],
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
-        "MINIPANEL_HandleButtonClick",
+        "sHandleButtonClick",
         "GetUIFlag",
         "SetUIFlag",
         "CLIENT_GetD2GSGameType",
-        "QUESTLOG_ToggleQuestScreen",
-        "UI_CloseActivePanels",
-        "UI_ClearCursorAnimationState",
-        "ESCMENU_ShowMenu",
-        "UI_SetCursorAnimationFlag",
-        "UI_UpdateCursorAnimationTimer"
+        "ToggleQuestScreen",
+        "CloseActivePanels",
+        "ClearCursorAnimationState",
+        "ShowMenu",
+        "SetCursorAnimationFlag",
+        "UpdateCursorAnimationTimer"
       ],
       "usedTypes": [
         "eD2GSGameType",
@@ -248,7 +248,7 @@
       ]
     },
     {
-      "name": "INPUT_MiniPanelMouseUp",
+      "name": "InputMiniPanelMouseUp",
       "address": "0047ed90",
       "lines": [
         {
@@ -258,16 +258,16 @@
       ],
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
-        "INPUT_MiniPanelMouseUp",
+        "InputMiniPanelMouseUp",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "GetItemType",
         "ITEM_SetItemOnHand",
-        "PANEL_GetBeltSlotHoverFlag",
-        "PANEL_CheckBeltUseBlocked",
+        "GetBeltSlotHoverFlag",
+        "CheckBeltUseBlocked",
         "GetType",
         "GetAnimMode",
-        "MINIPANEL_HandleButtonClick",
+        "sHandleButtonClick",
         "UI_ResetInputState",
         "GAMEDATA_ClearQueuedClicks",
         "SMsgBreakHandlerChain"
@@ -289,7 +289,7 @@
       ]
     },
     {
-      "name": "INPUT_MiniPanelMouseDown",
+      "name": "InputMiniPanelMouseDown",
       "address": "0047ef30",
       "lines": [
         {
@@ -299,11 +299,11 @@
       ],
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
-        "INPUT_MiniPanelMouseDown",
+        "InputMiniPanelMouseDown",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
-        "PANEL_GetBeltSlotHoverFlag",
-        "PANEL_CheckBeltUseBlocked",
+        "GetBeltSlotHoverFlag",
+        "CheckBeltUseBlocked",
         "GetUIFlag",
         "CLIENT_GetD2GSGameType",
         "SOUND_PlaySound",
@@ -325,7 +325,7 @@
       ]
     },
     {
-      "name": "MINIPANEL_Init",
+      "name": "Init",
       "address": "0047f0c0",
       "lines": [
         {
@@ -335,9 +335,9 @@
       ],
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
-        "MINIPANEL_Init",
+        "Init",
         "CLIENT_GetD2GSGameType",
-        "ARCHIVE_LoadOverlayImageUsedInGame"
+        "ArchiveLoadOverlayImageUsedInGame"
       ],
       "usedTypes": [
         "eD2GSGameType",
@@ -346,7 +346,7 @@
       "dh": "bc0846eb"
     },
     {
-      "name": "MINIPANEL_Shutdown",
+      "name": "Shutdown",
       "address": "0047f130",
       "lines": [
         {
@@ -356,14 +356,14 @@
       ],
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
-        "MINIPANEL_Shutdown",
+        "Shutdown",
         "SRegSaveValue",
         "DC6_FreeAndDelete"
       ],
       "dh": "2e51ee40"
     },
     {
-      "name": "MINIPANEL_IsMouseInArea",
+      "name": "IsMouseInArea",
       "address": "0047f190",
       "lines": [
         {
@@ -373,7 +373,7 @@
       ],
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
-        "MINIPANEL_IsMouseInArea"
+        "IsMouseInArea"
       ],
       "usedTypes": [
         "int32_t"
@@ -391,7 +391,7 @@
       ]
     },
     {
-      "name": "SetupMiniPanel",
+      "name": "InitMiniPanel",
       "address": "0047f1d0",
       "lines": [
         {
@@ -401,7 +401,7 @@
       ],
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
-        "SetupMiniPanel",
+        "InitMiniPanel",
         "SRegLoadValue",
         "CLIENT_SetScreenResolution"
       ],
@@ -411,7 +411,7 @@
       "dh": "bcfd0232"
     },
     {
-      "name": "WAYPOINT_IsMouseInMiniPanel",
+      "name": "WaypointIsMouseInMiniPanel",
       "address": "0047f210",
       "lines": [
         {
@@ -421,7 +421,7 @@
       ],
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
-        "WAYPOINT_IsMouseInMiniPanel",
+        "WaypointIsMouseInMiniPanel",
         "GetMouseX",
         "GetMouseY",
         "GetUIFlag"
@@ -429,7 +429,7 @@
       "dh": "114488b3"
     },
     {
-      "name": "MINIPANEL_ShowTooltip",
+      "name": "sShowTooltip",
       "address": "0047f490",
       "lines": [
         {
@@ -439,13 +439,13 @@
       ],
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
-        "MINIPANEL_ShowTooltip",
+        "sShowTooltip",
         "GetLocaleString",
         "strcpy",
         "CONTAINER_InitializeBuffer",
-        "CMD_GetKeyForCommand",
+        "GetKeyForCommand",
         "memset",
-        "CMD_GetKeyNameForCommand",
+        "GetKeyNameForCommand",
         "sprintf",
         "toUnicode",
         "TextTooltipSetAttributes"
@@ -472,7 +472,7 @@
       ]
     },
     {
-      "name": "MINIPANEL_HandleMouseHover",
+      "name": "sHandleMouseHover",
       "address": "0047f650",
       "lines": [
         {
@@ -482,10 +482,10 @@
       ],
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
-        "MINIPANEL_HandleMouseHover",
+        "sHandleMouseHover",
         "GetMouseX",
         "GetMouseY",
-        "MINIPANEL_ShowTooltip"
+        "sShowTooltip"
       ],
       "usedTypes": [
         "int32_t"
@@ -499,7 +499,7 @@
       ]
     },
     {
-      "name": "DRAW_UI_MiniPanel",
+      "name": "DrawMiniPanel",
       "address": "0047f710",
       "lines": [
         {
@@ -509,14 +509,14 @@
       ],
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
-        "DRAW_UI_MiniPanel",
+        "DrawMiniPanel",
         "IsLeftScreenOpen",
         "IsRightScreenOpen",
         "memset",
         "DrawImage",
-        "MINIPANEL_CalculateButtonPositions",
-        "MINIPANEL_DrawAllButtons",
-        "MINIPANEL_HandleMouseHover",
+        "sCalcButtonPositions",
+        "DrawAllButtons",
+        "sHandleMouseHover",
         "GetMouseX",
         "GetMouseY"
       ],

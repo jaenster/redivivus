@@ -15,7 +15,7 @@
       "namespace": "D2Client::UI::QuestLog"
     },
     {
-      "name": "QUESTLOG_ResetQuestSelections_Unref_004a18f0",
+      "name": "ResetQuestSelections",
       "address": "004a18f0",
       "lines": [
         {
@@ -25,12 +25,12 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_ResetQuestSelections_Unref_004a18f0"
+        "ResetQuestSelections"
       ],
       "dh": "983d8d9e"
     },
     {
-      "name": "QUESTLOG_FindQuestIndexById",
+      "name": "FindQuestIndexById",
       "address": "004a1910",
       "lines": [
         {
@@ -40,7 +40,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_FindQuestIndexById"
+        "FindQuestIndexById"
       ],
       "usedTypes": [
         "int32_t",
@@ -69,7 +69,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_PopulateQuestEntry",
+      "name": "sPopulateQuestEntry",
       "address": "004a1950",
       "lines": [
         {
@@ -80,9 +80,9 @@
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
         "sprintf",
-        "QUESTLOG_PopulateQuestEntry",
+        "sPopulateQuestEntry",
         "GetQuestInfo",
-        "NPCMENU_GetGameQuestRecord",
+        "GetGameQuestRecord",
         "GetQuestState",
         "GetLocaleString",
         "strncpy",
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_SetActiveAct",
+      "name": "sSetActiveAct",
       "address": "004a2220",
       "lines": [
         {
@@ -125,7 +125,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_SetActiveAct",
+        "sSetActiveAct",
         "GetQuestInfo",
         "GetQuestState"
       ],
@@ -144,7 +144,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_SetActiveActFromPlayerRoom",
+      "name": "SetActiveActFromPlayerRoom",
       "address": "004a2300",
       "lines": [
         {
@@ -154,12 +154,12 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_SetActiveActFromPlayerRoom",
+        "SetActiveActFromPlayerRoom",
         "GetPlayerUnit_UI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "QUESTLOG_SetActiveAct"
+        "sSetActiveAct"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -169,7 +169,7 @@
       "dh": "2b33107b"
     },
     {
-      "name": "QUESTLOG_ResetState",
+      "name": "ResetState",
       "address": "004a2390",
       "lines": [
         {
@@ -179,7 +179,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_ResetState"
+        "ResetState"
       ],
       "dh": "cb795958"
     },
@@ -226,7 +226,7 @@
       "dh": "496da8da"
     },
     {
-      "name": "QUESTLOG_FreeQuestImages_Thunk",
+      "name": "FreeQuestImagesThunk",
       "address": "004a2600",
       "lines": [],
       "namespace": "D2Client::UI::QuestLog",
@@ -235,7 +235,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_HitTestCloseButton",
+      "name": "sHitTestCloseButton",
       "address": "004a2610",
       "lines": [
         {
@@ -245,7 +245,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_HitTestCloseButton"
+        "sHitTestCloseButton"
       ],
       "usedTypes": [
         "int32_t"
@@ -263,7 +263,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_HitTestQuestIcon",
+      "name": "sHitTestQuestIcon",
       "address": "004a2630",
       "lines": [
         {
@@ -273,7 +273,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_HitTestQuestIcon",
+        "sHitTestQuestIcon",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -294,7 +294,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_HitTestOpenButton",
+      "name": "sHitTestOpenButton",
       "address": "004a2690",
       "lines": [
         {
@@ -304,7 +304,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_HitTestOpenButton"
+        "sHitTestOpenButton"
       ],
       "usedTypes": [
         "int32_t"
@@ -345,7 +345,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_HitTestActTab",
+      "name": "sHitTestActTab",
       "address": "004a26f0",
       "lines": [
         {
@@ -355,7 +355,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_HitTestActTab",
+        "sHitTestActTab",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion"
       ],
@@ -376,7 +376,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_AcknowledgeNewQuests",
+      "name": "AcknowledgeNewQuests",
       "address": "004a2760",
       "lines": [
         {
@@ -386,7 +386,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_AcknowledgeNewQuests",
+        "AcknowledgeNewQuests",
         "GetQuestInfo",
         "SetQuestState",
         "NET_D2GS_CLIENT_Send_SHORT"
@@ -404,7 +404,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_ScrollCompleteCallback_ClearButton",
+      "name": "ScrollCompleteCallbackClearButton",
       "address": "004a27b0",
       "lines": [
         {
@@ -414,8 +414,8 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_ScrollCompleteCallback_ClearButton",
-        "TEXT_SetScrollCompleteCallback"
+        "ScrollCompleteCallbackClearButton",
+        "SetScrollCompleteCallback"
       ],
       "usedTypes": [
         "uint32_t"
@@ -437,7 +437,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_ShowQuestDescription",
+      "name": "sShowQuestDescription",
       "address": "004a27d0",
       "lines": [
         {
@@ -447,9 +447,9 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_ShowQuestDescription",
-        "TEXT_ShowScrollingText",
-        "TEXT_SetScrollCompleteCallback"
+        "sShowQuestDescription",
+        "ShowScrollingText",
+        "SetScrollCompleteCallback"
       ],
       "usedTypes": [
         "uint16_t",
@@ -465,7 +465,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_OnCloseClick",
+      "name": "OnCloseClick",
       "address": "004a2840",
       "lines": [
         {
@@ -475,7 +475,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_OnCloseClick",
+        "OnCloseClick",
         "SMsgBreakHandlerChain",
         "FreeQuestImages",
         "SetUIFlag",
@@ -493,7 +493,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_HandleSpecialPacket",
+      "name": "HandleSpecialPacket",
       "address": "004a28a0",
       "lines": [
         {
@@ -503,7 +503,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_HandleSpecialPacket"
+        "HandleSpecialPacket"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x50"
@@ -517,7 +517,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_CloseAndFreeImages",
+      "name": "CloseAndFreeImages",
       "address": "004a28d0",
       "lines": [
         {
@@ -527,14 +527,14 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_CloseAndFreeImages",
-        "QUESTLOG_AcknowledgeNewQuests",
+        "CloseAndFreeImages",
+        "AcknowledgeNewQuests",
         "FreeQuestImages"
       ],
       "dh": "cd01767f"
     },
     {
-      "name": "QUESTLOG_GetDrawPosition",
+      "name": "sGetDrawPosition",
       "address": "004a2900",
       "lines": [
         {
@@ -544,7 +544,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_GetDrawPosition",
+        "sGetDrawPosition",
         "GetUIFlag",
         "GetResolutionMode"
       ],
@@ -561,7 +561,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_IsPointInQuestLog",
+      "name": "IsPointInQuestLog",
       "address": "004a2970",
       "lines": [
         {
@@ -571,9 +571,9 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_IsPointInQuestLog",
-        "DRAW_GetTypeOfBorder",
-        "QUESTLOG_GetDrawPosition"
+        "IsPointInQuestLog",
+        "DrawGetTypeOfBorder",
+        "sGetDrawPosition"
       ],
       "usedTypes": [
         "int32_t",
@@ -592,7 +592,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_OnQuestLogMouseDown",
+      "name": "OnQuestLogMouseDown",
       "address": "004a2a20",
       "lines": [
         {
@@ -602,8 +602,8 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_OnQuestLogMouseDown",
-        "QUESTLOG_IsPointInQuestLog",
+        "OnQuestLogMouseDown",
+        "IsPointInQuestLog",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain"
       ],
@@ -619,7 +619,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_DrawQuestLogButton",
+      "name": "DrawQuestLogButton",
       "address": "004a2a80",
       "lines": [
         {
@@ -629,13 +629,13 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_DrawQuestLogButton",
+        "DrawQuestLogButton",
         "IsPlayerDead",
         "SetUIFlag",
-        "DRAW_GetTypeOfBorder",
+        "DrawGetTypeOfBorder",
         "GetUIFlag",
         "memset",
-        "QUESTLOG_GetDrawPosition",
+        "sGetDrawPosition",
         "CELCMP_GetDC6BlockFromGfxData",
         "GetDC6Width",
         "GetLocaleString",
@@ -644,7 +644,7 @@
         "DrawImage",
         "GetMouseY",
         "GetMouseX",
-        "QUESTLOG_IsPointInQuestLog"
+        "IsPointInQuestLog"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -656,7 +656,7 @@
       "dh": "1f65ecd3"
     },
     {
-      "name": "QUESTLOG_SelectQuestByIndex",
+      "name": "SelectQuestByIndex",
       "address": "004a2c30",
       "lines": [
         {
@@ -666,7 +666,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_SelectQuestByIndex"
+        "SelectQuestByIndex"
       ],
       "usedTypes": [
         "int32_t",
@@ -681,7 +681,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_ClearMissileFlagCb_Missile146",
+      "name": "ClearMissileFlagCallbackMissile146",
       "address": "004a2c70",
       "lines": [
         {
@@ -691,7 +691,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_ClearMissileFlagCb_Missile146"
+        "ClearMissileFlagCallbackMissile146"
       ],
       "dh": "7e1129ca",
       "paramStorage": [
@@ -702,7 +702,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_ClearMissileFlagCb_Missile527",
+      "name": "ClearMissileFlagCallbackMissile527",
       "address": "004a2c90",
       "lines": [
         {
@@ -712,7 +712,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_ClearMissileFlagCb_Missile527"
+        "ClearMissileFlagCallbackMissile527"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -726,7 +726,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_HandleQuestStatePacket",
+      "name": "HandleQuestStatePacket",
       "address": "004a2cb0",
       "lines": [
         {
@@ -736,9 +736,9 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_HandleQuestStatePacket",
+        "HandleQuestStatePacket",
         "GetLocaleString",
-        "TEXT_PrintGameString",
+        "PrintGameString",
         "CUNIT_IterateMissilesWithCallback",
         "GAMEDATA_InitializeEclipseEnvironment",
         "GFX_PrecacheMonsterAllModes",
@@ -748,9 +748,9 @@
         "GetQuestInfo",
         "GetQuestState",
         "CLIENT_SetQuestGameEndTimer",
-        "QUESTLOG_FindQuestIndexById",
+        "FindQuestIndexById",
         "SetUIFlag",
-        "QUESTLOG_SelectQuestByIndex",
+        "SelectQuestByIndex",
         "GetUIFlag",
         "CLIENT_CheckExpansion",
         "INV_SetItemDescHighlight",
@@ -778,7 +778,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_ResetNpcDialogState",
+      "name": "ResetNpcDialogState",
       "address": "004a3000",
       "lines": [
         {
@@ -788,12 +788,12 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_ResetNpcDialogState"
+        "ResetNpcDialogState"
       ],
       "dh": "7c41cb6c"
     },
     {
-      "name": "QUESTLOG_ResetQuestFilterArrays",
+      "name": "ResetQuestFilterArrays",
       "address": "004a3020",
       "lines": [
         {
@@ -803,12 +803,12 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_ResetQuestFilterArrays"
+        "ResetQuestFilterArrays"
       ],
       "dh": "c971839c"
     },
     {
-      "name": "QUESTLOG_ResetQuestSelections",
+      "name": "ResetQuestSelections2",
       "address": "004a3050",
       "lines": [
         {
@@ -818,7 +818,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_ResetQuestSelections"
+        "ResetQuestSelections2"
       ],
       "dh": "ad161e99"
     },
@@ -837,7 +837,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_PlayLevelUpCinematic",
+      "name": "PlayLevelUpCinematic",
       "address": "004a30a0",
       "lines": [
         {
@@ -847,13 +847,13 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_PlayLevelUpCinematic",
+        "PlayLevelUpCinematic",
         "GFX_PrecacheMonsterAllModes"
       ],
       "dh": "6beb0c09"
     },
     {
-      "name": "QUESTLOG_PlayActBossCinematic",
+      "name": "PlayActBossCinematic",
       "address": "004a30c0",
       "lines": [
         {
@@ -863,13 +863,13 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_PlayActBossCinematic",
+        "PlayActBossCinematic",
         "GFX_PrecacheMonsterAllModes"
       ],
       "dh": "feec1fd0"
     },
     {
-      "name": "QUESTLOG_SetZooSpawnFlag",
+      "name": "SetZooSpawnFlag",
       "address": "004a3100",
       "lines": [
         {
@@ -879,7 +879,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_SetZooSpawnFlag"
+        "SetZooSpawnFlag"
       ],
       "usedTypes": [
         "uint32_t"
@@ -893,7 +893,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_GetZooSpawnFlag",
+      "name": "GetZooSpawnFlag",
       "address": "004a3110",
       "lines": [
         {
@@ -903,7 +903,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_GetZooSpawnFlag"
+        "GetZooSpawnFlag"
       ],
       "usedTypes": [
         "uint8_t"
@@ -911,7 +911,7 @@
       "dh": "4dac46cf"
     },
     {
-      "name": "QUESTLOG_FindZooDummyMonster",
+      "name": "FindZooDummyMonster",
       "address": "004a3120",
       "lines": [
         {
@@ -921,7 +921,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_FindZooDummyMonster",
+        "FindZooDummyMonster",
         "UNITS_FindServerSideUnit"
       ],
       "usedTypes": [
@@ -930,7 +930,7 @@
       "dh": "23a695f3"
     },
     {
-      "name": "QUESTLOG_SpawnZooDummyMonsters",
+      "name": "SpawnZooDummyMonsters",
       "address": "004a3150",
       "lines": [
         {
@@ -940,7 +940,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_SpawnZooDummyMonsters",
+        "SpawnZooDummyMonsters",
         "GetPlayerUnit_UI",
         "CreateMissileOrMonster"
       ],
@@ -963,7 +963,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004a3200",
+      "name": "Unknown1",
       "address": "004a3200",
       "lines": [
         {
@@ -973,7 +973,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "Unreferenced_004a3200"
+        "Unknown1"
       ],
       "usedTypes": [
         "uint8_t"
@@ -987,7 +987,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_LoadQuestIconsForAct",
+      "name": "LoadQuestIconsForAct",
       "address": "004a3220",
       "lines": [
         {
@@ -997,12 +997,12 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_LoadQuestIconsForAct",
+        "LoadQuestIconsForAct",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
         "sprintf",
         "IMAGE_LoadDC6Ex",
-        "QUESTLOG_PopulateQuestEntry"
+        "sPopulateQuestEntry"
       ],
       "usedTypes": [
         "D2QuestLogEntryStrc",
@@ -1041,7 +1041,7 @@
       "dh": "ff74a55a"
     },
     {
-      "name": "DRAW_UI_Quest",
+      "name": "DrawQuest",
       "address": "004a34f0",
       "lines": [
         {
@@ -1051,7 +1051,7 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "DRAW_UI_Quest",
+        "DrawQuest",
         "memset",
         "IsPlayerDead",
         "FreeQuestImages",
@@ -1060,13 +1060,13 @@
         "INV_GetItemDescDirtyFlag",
         "CloseQuestLogWeird",
         "LoadQuestimages",
-        "QUESTLOG_LoadQuestIconsForAct",
+        "LoadQuestIconsForAct",
         "DrawImage",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
         "GetQuestInfo",
         "GetQuestState",
-        "QUESTLOG_PopulateQuestEntry",
+        "sPopulateQuestEntry",
         "SetQuestState",
         "NET_D2GS_CLIENT_Send_SHORT",
         "GetTickCount",
@@ -1096,7 +1096,7 @@
       "dh": "2fda1a25"
     },
     {
-      "name": "QUESTLOG_OnMouseDown",
+      "name": "OnMouseDown",
       "address": "004a3e40",
       "lines": [
         {
@@ -1106,20 +1106,20 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_OnMouseDown",
+        "OnMouseDown",
         "INV_GetItemDescDirtyFlag",
         "GetResolutionMode",
-        "QUESTLOG_HitTestActTab",
-        "QUESTLOG_HitTestQuestIcon",
-        "QUESTLOG_HitTestOpenButton",
-        "QUESTLOG_HitTestCloseButton",
+        "sHitTestActTab",
+        "sHitTestQuestIcon",
+        "sHitTestOpenButton",
+        "sHitTestCloseButton",
         "SOUND_PlaySound",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
-        "QUESTLOG_AcknowledgeNewQuests",
-        "QUESTLOG_SetActiveAct",
-        "QUESTLOG_LoadQuestIconsForAct",
-        "QUESTLOG_ResetState",
+        "AcknowledgeNewQuests",
+        "sSetActiveAct",
+        "LoadQuestIconsForAct",
+        "ResetState",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1137,7 +1137,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_ToggleQuestScreen",
+      "name": "ToggleQuestScreen",
       "address": "004a3fe0",
       "lines": [
         {
@@ -1147,17 +1147,17 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_ToggleQuestScreen",
+        "ToggleQuestScreen",
         "GetTickCount",
         "IsPlayerDead",
         "INV_GetItemDescDirtyFlag",
         "SetUIFlag",
         "LoadQuestimages",
-        "QUESTLOG_SetActiveActFromPlayerRoom",
-        "QUESTLOG_LoadQuestIconsForAct",
+        "SetActiveActFromPlayerRoom",
+        "LoadQuestIconsForAct",
         "NET_D2GS_CLIENT_Send_CMD",
         "CloseQuestLogWeird",
-        "TEXT_HandleEscapeKey_Thunk"
+        "HandleEscapeKeyThunk"
       ],
       "usedTypes": [
         "uint32_t",
@@ -1172,7 +1172,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_Incoming0x52_QUESTSTATUS",
+      "name": "SCmdQuestStatus",
       "address": "004a40d0",
       "lines": [
         {
@@ -1182,10 +1182,10 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Incoming0x52_QUESTSTATUS",
+        "SCmdQuestStatus",
         "INV_GetItemDescDirtyFlag",
         "LoadQuestimages",
-        "QUESTLOG_LoadQuestIconsForAct"
+        "LoadQuestIconsForAct"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1199,7 +1199,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_OnButtonMouseUp",
+      "name": "OnButtonMouseUp",
       "address": "004a4110",
       "lines": [
         {
@@ -1209,10 +1209,10 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_OnButtonMouseUp",
-        "QUESTLOG_IsPointInQuestLog",
+        "OnButtonMouseUp",
+        "IsPointInQuestLog",
         "SetUIFlag",
-        "QUESTLOG_ToggleQuestScreen",
+        "ToggleQuestScreen",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -1227,7 +1227,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_IsQuestAvailableForInteraction",
+      "name": "IsQuestAvailableForInteraction",
       "address": "004a4180",
       "lines": [
         {
@@ -1237,12 +1237,12 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_IsQuestAvailableForInteraction",
+        "IsQuestAvailableForInteraction",
         "GetQuestAvailabilityByIndex",
-        "NPCMENU_GetGameQuestRecord",
+        "GetGameQuestRecord",
         "GetQuestState",
         "GetQuestInfo",
-        "QUESTLOG_PopulateQuestEntry"
+        "sPopulateQuestEntry"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -1262,7 +1262,7 @@
       ]
     },
     {
-      "name": "QUESTLOG_OnMouseUp",
+      "name": "OnMouseUp",
       "address": "004a42a0",
       "lines": [
         {
@@ -1272,10 +1272,10 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "QUESTLOG_OnMouseUp",
-        "QUESTLOG_ShowQuestDescription",
-        "QUESTLOG_HitTestQuestIcon",
-        "QUESTLOG_ToggleQuestScreen",
+        "OnMouseUp",
+        "sShowQuestDescription",
+        "sHitTestQuestIcon",
+        "ToggleQuestScreen",
         "GetResolutionMode",
         "GAMEDATA_ClearQueuedClicks",
         "SMsgBreakHandlerChain"
@@ -1293,7 +1293,7 @@
       ]
     },
     {
-      "name": "StaticInit_gaQuestLogPanelRects",
+      "name": "StaticInitGaQuestLogPanelRects",
       "address": "006cac30",
       "lines": [
         {
@@ -1303,12 +1303,12 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "StaticInit_gaQuestLogPanelRects"
+        "StaticInitGaQuestLogPanelRects"
       ],
       "dh": "13dc0b8d"
     },
     {
-      "name": "StaticInit_gQuestLog",
+      "name": "StaticInitGQuestLog",
       "address": "006cacd0",
       "lines": [
         {
@@ -1318,8 +1318,8 @@
       ],
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
-        "StaticInit_gQuestLog",
-        "SKILLDESC_InitMissileBuffers"
+        "StaticInitGQuestLog",
+        "InitMissileBuffers"
       ],
       "dh": "55e947e3"
     }

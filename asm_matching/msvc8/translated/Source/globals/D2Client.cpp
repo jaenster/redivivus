@@ -90,22 +90,22 @@ D2UIFlagInitStrc g_UIFlagInitDrawMouseDown[4] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::Panel::INPUT_PanelLeftClickDown
+        /* .pfHandler = */ &D2Client::UI::Panel::InputPanelLeftClickDown
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::Panel::INPUT_PanelLeftClickUp
+        /* .pfHandler = */ &D2Client::UI::Panel::InputPanelLeftClickUp
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x200,
-        /* .pfHandler = */ &D2Client::UI::Panel::PANEL_UpdatePanelFromMode
+        /* .pfHandler = */ &D2Client::UI::Panel::UpdatePanelFromMode
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x204,
-        /* .pfHandler = */ &D2Client::UI::Panel::INPUT_PanelRightClick
+        /* .pfHandler = */ &D2Client::UI::Panel::InputPanelRightClick
     }
 }; D2_GLOBAL_GUARD(g_UIFlagInitDrawMouseDown, "D2Client::UI::Draw::g_UIFlagInitDrawMouseDown");
 
@@ -1141,22 +1141,22 @@ D2UIFlagInitStrc gUIFlagMapInit[8] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x202,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_GambleRepairClick
+        /* .pfHandler = */ &D2Client::UI::ui::InputGambleRepairClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::UseItem::INPUT_UseItemClick
+        /* .pfHandler = */ &D2Client::UI::UseItem::InputUseItemClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x204,
-        /* .pfHandler = */ &D2Client::UI::UseItem::INPUT_UseItemClick
+        /* .pfHandler = */ &D2Client::UI::UseItem::InputUseItemClick
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x205,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_GambleRepairClick
+        /* .pfHandler = */ &D2Client::UI::ui::InputGambleRepairClick
     },
     {
         /* .eEventType = */ 0x0,
@@ -1166,17 +1166,17 @@ D2UIFlagInitStrc gUIFlagMapInit[8] = {
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x1b,
-        /* .pfHandler = */ &D2Client::UI::ui::PACKET_SendUnitInteraction0x44
+        /* .pfHandler = */ &D2Client::UI::ui::PacketSendUnitInteraction0x44
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x20,
-        /* .pfHandler = */ &D2Client::UI::ui::PACKET_SendUnitInteraction0x44
+        /* .pfHandler = */ &D2Client::UI::ui::PacketSendUnitInteraction0x44
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x102,
-        /* .pfHandler = */ &D2Client::UI::UseItem::INPUT_UseItemPassthrough
+        /* .pfHandler = */ &D2Client::UI::UseItem::InputUseItemPassthrough
     }
 }; D2_GLOBAL_GUARD(gUIFlagMapInit, "D2Client::UI::UseItem::gUIFlagMapInit");
 

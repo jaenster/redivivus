@@ -508,7 +508,7 @@ void __thiscall Draw(::ListBoxImplementation * pThis) {
     rcFrame.left = pThis->nPosX;
     rcFrame.right = pThis->nPosX + pThis->nWidth - 1;
     rcFrame.bottom = pThis->nPosY + pThis->nHeight - 1;
-    ui::DRAW_Direct_RectFrame(&rcFrame);
+    ui::DrawDirectRectFrame(&rcFrame);
 
     int32_t nPrevFontId = D2Win::Src::D2WinFont::SetAndReturnLastFont(pThis->nDefaultFont);
 
@@ -804,27 +804,27 @@ namespace D2Client::UI::ListBox::ListBoxImplementation {
     return pThis;
 }
 
-int __thiscall OnRightArrow_Unref_0052e090(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow2(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-int __thiscall OnRightArrow_Unref_0063c4b0(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow3(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-int __thiscall OnRightArrow_Unref_0063e060(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow4(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-int __thiscall OnRightArrow_Unref_00645030(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow5(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-int __thiscall OnRightArrow_Unref_00645ff0(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow6(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-int __thiscall OnRightArrow_Unref_00646000(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow7(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 

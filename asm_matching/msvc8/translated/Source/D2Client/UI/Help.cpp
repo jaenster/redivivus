@@ -76,15 +76,15 @@ void __stdcall LoadBorder() {
 
     pHelpBorder = 0;
     load_help_images:
-    pHelpBorder = ui::ARCHIVE_LoadOverlayImageUsedInGame(pFilename);
+    pHelpBorder = ui::ArchiveLoadOverlayImageUsedInGame(pFilename);
     if (!HelpWhiteBullet) {
-      HelpWhiteBullet = ui::ARCHIVE_LoadOverlayImageUsedInGame("Menu\\helpwhitebullet");
+      HelpWhiteBullet = ui::ArchiveLoadOverlayImageUsedInGame("Menu\\helpwhitebullet");
     }
     if (HelpYellowBullet) {
       return;
     }
 
-    HelpYellowBullet = ui::ARCHIVE_LoadOverlayImageUsedInGame("Menu\\helpyellowbullet");
+    HelpYellowBullet = ui::ArchiveLoadOverlayImageUsedInGame("Menu\\helpyellowbullet");
 }
 
 void __stdcall DrawBorderClassic() {
@@ -131,12 +131,12 @@ void __stdcall DrawBorderXpac() {
     D2gfx::D2GFX::DrawImage(&sGfxData, 0x30c, 0x200, -1, DRAW_SOLID, nullptr);
 }
 
-// Same as HELP_DrawDarkOverlay 00494eb0: the two bodies are byte-identical apart
+// Same as DrawDarkOverlay 00494eb0: the two bodies are byte-identical apart
 // from the two relative CALL displacements, which resolve to the same absolute targets
 // (00499e30 SetRedToBlack, 0046efd0 D2GFX_DrawSolidRectExBySize) - one source function
 // emitted twice, not two behaviours. This copy has zero references of any kind; 00494eb0 is
-// the copy DRAW_UI calls. The _B suffix is a disambiguator, not a claim about behaviour.
-void __stdcall HELP_DrawDarkOverlay_B() {
+// the copy UI calls. The _B suffix is a disambiguator, not a claim about behaviour.
+void __stdcall DrawDarkOverlayB() {
     Party::SetRedToBlack();
     Engine::Gfx::D2GFX_DrawSolidRectExBySize(0, 0, ui::ScreenSizeX, Inv::ScreenSizeY - 0x31, (uint32_t)nColor.rgbBlue, DRAW_TRANSPARENT);
 }
@@ -249,7 +249,7 @@ void __stdcall DrawSellBtn() {
 }
 
 // 1.14d mac: 000a5de6
-void __stdcall HELP_DrawDarkOverlay() {
+void __stdcall DrawDarkOverlay() {
     Party::SetRedToBlack();
     Engine::Gfx::D2GFX_DrawSolidRectExBySize(0, 0, ui::ScreenSizeX, Inv::ScreenSizeY - 0x31, (uint32_t)nColor.rgbBlue, DRAW_TRANSPARENT);
 }
@@ -272,7 +272,7 @@ void __stdcall FreeHelpBorder() {
 }
 
 // 1.14d mac: 000a8545
-void __stdcall INPUT_HelpCloseButtonDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHelpCloseButtonDown(D2UIMouseMsgStrc * pMsg) {
     int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
     int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     if (D2gfx::D2GFX::GetResolutionMode() == 2) {
@@ -298,11 +298,11 @@ void __stdcall INPUT_HelpCloseButtonDown(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a871a
-void __stdcall HELP_MiniPanelKeyNoOp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall MiniPanelKeyNoOp(D2UIMouseMsgStrc * pMsg) {
 
 }
 
-void __stdcall HELP_HideMiniPanel() {
+void __stdcall HideMiniPanel() {
     if (!gbMiniPanel) {
       return;
     }
@@ -311,7 +311,7 @@ void __stdcall HELP_HideMiniPanel() {
     gbMiniPanel = 0;
 }
 
-static BOOL __stdcall MouseIsInRange(int32_t nX, int32_t nY, int32_t nSizeX, int32_t nSizeY) {
+static BOOL __stdcall sMouseIsInRange(int32_t nX, int32_t nY, int32_t nSizeX, int32_t nSizeY) {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX >= nX && nMouseX <= nX + nSizeX && nMouseY >= nY - nSizeY && nMouseY <= nY) {
@@ -321,7 +321,7 @@ static BOOL __stdcall MouseIsInRange(int32_t nX, int32_t nY, int32_t nSizeX, int
     return 0;
 }
 
-void __stdcall HELP_DrawHelpButtonTooltip() {
+void __stdcall DrawHelpButtonTooltip() {
     int i;
     uint16_t wszTooltip[200];
     uint16_t wszKeyLine[30];
@@ -335,18 +335,18 @@ void __stdcall HELP_DrawHelpButtonTooltip() {
 
     uint16_t* pKeyDescPrimary = D2Lang::StrTable::strtable::GetLocaleString(0x1051);
     D2Lang::Unicode::UNISYS::strcpy(wszTooltip, pKeyDescPrimary);
-    uint16_t uVar1 = CmdTbl::CMD_GetKeyForCommand(6, 1);
+    uint16_t uVar1 = CmdTbl::GetKeyForCommand(6, 1);
     if (uVar1 != 0xffff) {
       memset(wszKeyLine, 0, 0x3c);
-      pKeyDescPrimary = CmdTbl::CMD_GetKeyDescForCommand(6, 1);
+      pKeyDescPrimary = CmdTbl::GetKeyDescForCommand(6, 1);
       D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyLine, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pKeyDescPrimary);
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyLine);
     }
 
-    uVar1 = CmdTbl::CMD_GetKeyForCommand(6, 0);
+    uVar1 = CmdTbl::GetKeyForCommand(6, 0);
     if (uVar1 != 0xffff) {
       memset(wszKeyLine, 0, 0x3c);
-      pKeyDescPrimary = CmdTbl::CMD_GetKeyDescForCommand(6, 0);
+      pKeyDescPrimary = CmdTbl::GetKeyDescForCommand(6, 0);
       D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyLine, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pKeyDescPrimary);
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyLine);
     }
@@ -356,7 +356,7 @@ void __stdcall HELP_DrawHelpButtonTooltip() {
 }
 
 // 1.14d mac: 000a871f
-void __stdcall HELP_DrawHelpButton() {
+void __stdcall DrawHelpButton() {
     D2GfxDataStrc sGfxData;
     if (ui::GetUIFlag(UI_SKILLTREE) || ui::GetUIFlag(UI_SKILLSELECT) || ui::GetUIFlag(UI_INVENTORY) || ui::GetUIFlag(UI_NPCSHOP) || ui::GetUIFlag(UI_MPTRADE) || ui::GetUIFlag(UI_STASH)) {
       gpHelpScrollButtonUp = 1;
@@ -366,7 +366,7 @@ void __stdcall HELP_DrawHelpButton() {
     gpHelpScrollButtonUp = 0;
     if (!GetSeenHelpMenuValue()) {
       memset(&sGfxData, 0, sizeof(sGfxData));
-      HELP_DrawHelpButtonTooltip();
+      DrawHelpButtonTooltip();
       sGfxData.pDC6 = gpUIStatLevelUpButtonImages;
       sGfxData.nDirection = 0;
       sGfxData.nFrameNumber = 0;
@@ -381,7 +381,7 @@ void __stdcall HELP_DrawHelpButton() {
 }
 
 // 1.14d mac: 000a8adf
-void __stdcall INPUT_HelpScrollButtonDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHelpScrollButtonDown(D2UIMouseMsgStrc * pMsg) {
     if (gpHelpScrollButtonUp) {
       return;
     }
@@ -401,7 +401,7 @@ void __stdcall INPUT_HelpScrollButtonDown(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a8b7d
-void __stdcall INPUT_HelpScrollButtonUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHelpScrollButtonUp(D2UIMouseMsgStrc * pMsg) {
     if (gpHelpScrollButtonUp) {
       return;
     }
@@ -425,7 +425,7 @@ void __stdcall INPUT_HelpScrollButtonUp(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a5d2d
-int32_t __fastcall HELP_CenterTextAndGetX(uint16_t nStringId, int32_t nCenterX) {
+int32_t __fastcall CenterTextAndGetX(uint16_t nStringId, int32_t nCenterX) {
     int i;
     uint16_t wszText[100];
     for (i = 0; i < 0x64; i++) {
@@ -438,7 +438,7 @@ int32_t __fastcall HELP_CenterTextAndGetX(uint16_t nStringId, int32_t nCenterX) 
     return nCenterX - nTextWidth;
 }
 
-void __stdcall DRAW_UI_HelpXpac() {
+void __stdcall DrawHelpXpac() {
     int i;
     uint16_t wszBuf5[100];
     uint16_t wszBuf4[100];
@@ -467,28 +467,28 @@ void __stdcall DRAW_UI_HelpXpac() {
       wszBuf4[i] = L'\0';
     }
 
-    pStr = CmdTbl::CMD_GetKeyNameForCommand(0x22, 1);
+    pStr = CmdTbl::GetKeyNameForCommand(0x22, 1);
     D2Lang::Unicode::UNISYS::sprintf(100, wszBuf4, D2Lang::StrTable::strtable::GetLocaleString(0x1067), pStr);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf4, 0x75, 0x4e, 0, 0);
     for (i = 0; i < 0x64; i++) {
       wszBuf1[i] = L'\0';
     }
 
-    pStr = CmdTbl::CMD_GetKeyNameForCommand(0x25, 1);
+    pStr = CmdTbl::GetKeyNameForCommand(0x25, 1);
     D2Lang::Unicode::UNISYS::sprintf(100, wszBuf1, D2Lang::StrTable::strtable::GetLocaleString(0x1068), pStr);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf1, 0x75, 0x62, 0, 0);
     for (i = 0; i < 0x64; i++) {
       wszBuf2[i] = L'\0';
     }
 
-    pStr = CmdTbl::CMD_GetKeyNameForCommand(0x24, 1);
+    pStr = CmdTbl::GetKeyNameForCommand(0x24, 1);
     D2Lang::Unicode::UNISYS::sprintf(100, wszBuf2, D2Lang::StrTable::strtable::GetLocaleString(0x1069), pStr);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf2, 0x75, 0x76, 0, 0);
     for (i = 0; i < 0x64; i++) {
       wszBuf3[i] = L'\0';
     }
 
-    pStr = CmdTbl::CMD_GetKeyNameForCommand(7, 1);
+    pStr = CmdTbl::GetKeyNameForCommand(7, 1);
     D2Lang::Unicode::UNISYS::sprintf(100, wszBuf3, D2Lang::StrTable::strtable::GetLocaleString(0x106a), pStr);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf3, 0x75, 0x8a, 0, 0);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x106b), 0x75, 0x9e, 0, 0);
@@ -498,7 +498,7 @@ void __stdcall DRAW_UI_HelpXpac() {
       wszBuf5[i] = L'\0';
     }
 
-    pStr = CmdTbl::CMD_GetKeyNameForCommand(6, 1);
+    pStr = CmdTbl::GetKeyNameForCommand(6, 1);
     D2Lang::Unicode::UNISYS::sprintf(100, wszBuf5, D2Lang::StrTable::strtable::GetLocaleString(0x106e), pStr);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf5, 0x75, 0xda, 0, 0);
     for (i = 0; i < 0x64; i++) {
@@ -664,7 +664,7 @@ void __stdcall DRAW_UI_HelpXpac() {
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
 
-void __stdcall DRAW_UI_HelpClassic() {
+void __stdcall DrawHelpClassic() {
     int i;
     uint16_t wszBuf5[100];
     uint16_t wszBuf4[100];
@@ -693,28 +693,28 @@ void __stdcall DRAW_UI_HelpClassic() {
       wszBuf4[i] = L'\0';
     }
 
-    pDst = CmdTbl::CMD_GetKeyNameForCommand(0x22, 1);
+    pDst = CmdTbl::GetKeyNameForCommand(0x22, 1);
     D2Lang::Unicode::UNISYS::sprintf(100, wszBuf4, D2Lang::StrTable::strtable::GetLocaleString(0x1067), pDst);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf4, 0x75, 0x4e, 0, 0);
     for (i = 0; i < 0x64; i++) {
       wszBuf1[i] = L'\0';
     }
 
-    pDst = CmdTbl::CMD_GetKeyNameForCommand(0x25, 1);
+    pDst = CmdTbl::GetKeyNameForCommand(0x25, 1);
     D2Lang::Unicode::UNISYS::sprintf(100, wszBuf1, D2Lang::StrTable::strtable::GetLocaleString(0x1068), pDst);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf1, 0x75, 0x62, 0, 0);
     for (i = 0; i < 0x64; i++) {
       wszBuf2[i] = L'\0';
     }
 
-    pDst = CmdTbl::CMD_GetKeyNameForCommand(0x24, 1);
+    pDst = CmdTbl::GetKeyNameForCommand(0x24, 1);
     D2Lang::Unicode::UNISYS::sprintf(100, wszBuf2, D2Lang::StrTable::strtable::GetLocaleString(0x1069), pDst);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf2, 0x75, 0x76, 0, 0);
     for (i = 0; i < 0x64; i++) {
       wszBuf3[i] = L'\0';
     }
 
-    pDst = CmdTbl::CMD_GetKeyNameForCommand(7, 1);
+    pDst = CmdTbl::GetKeyNameForCommand(7, 1);
     D2Lang::Unicode::UNISYS::sprintf(100, wszBuf3, D2Lang::StrTable::strtable::GetLocaleString(0x106a), pDst);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf3, 0x75, 0x8a, 0, 0);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x106b), 0x75, 0x9e, 0, 0);
@@ -724,7 +724,7 @@ void __stdcall DRAW_UI_HelpClassic() {
       wszBuf5[i] = L'\0';
     }
 
-    pDst = CmdTbl::CMD_GetKeyNameForCommand(6, 1);
+    pDst = CmdTbl::GetKeyNameForCommand(6, 1);
     D2Lang::Unicode::UNISYS::sprintf(100, wszBuf5, D2Lang::StrTable::strtable::GetLocaleString(0x106e), pDst);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf5, 0x75, 0xda, 0, 0);
     for (i = 0; i < 0x64; i++) {
@@ -888,7 +888,7 @@ void __stdcall DrawBackgroundHelpMenu() {
       DrawSellBtn();
       DrawYellowBullet();
       DrawWhiteBulletXpac();
-      DRAW_UI_HelpXpac();
+      DrawHelpXpac();
       return;
     }
 
@@ -896,18 +896,18 @@ void __stdcall DrawBackgroundHelpMenu() {
     DrawSellBtn();
     DrawYellowBullet();
     DrawWhiteBulletClassic();
-    DRAW_UI_HelpClassic();
+    DrawHelpClassic();
 }
 
 // 1.14d mac: 000a85b6
-void __stdcall INPUT_HelpCloseButtonUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHelpCloseButtonUp(D2UIMouseMsgStrc * pMsg) {
     int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
     int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     if (gpHelpCloseButton) {
       if (D2gfx::D2GFX::GetResolutionMode() == 2) {
         if (nMouseX >= 0x2ad && nMouseX <= 0x2cd && nMouseY >= 0x18 && nMouseY <= 0x38) {
           ui::SetUIFlag(UI_HELPSCREEN, UI_TOGGLE, 0);
-          HELP_HideMiniPanel();
+          HideMiniPanel();
           pMsg->bHandled = 1;
           pMsg->dwResult = 0;
           Storm::SMsgBreakHandlerChain(pMsg);
@@ -915,7 +915,7 @@ void __stdcall INPUT_HelpCloseButtonUp(D2UIMouseMsgStrc * pMsg) {
         }
       } else if (nMouseX >= 0x20d && nMouseX <= 0x22d && nMouseY >= 0x18 && nMouseY <= 0x38) {
         ui::SetUIFlag(UI_HELPSCREEN, UI_TOGGLE, 0);
-        HELP_HideMiniPanel();
+        HideMiniPanel();
         pMsg->bHandled = 1;
         pMsg->dwResult = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
@@ -931,7 +931,7 @@ void __stdcall INPUT_HelpCloseButtonUp(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a86bf
-void __stdcall HELP_OnEscapeOrSpace(D2UIMouseMsgStrc * pMsg) {
+void __stdcall OnEscapeOrSpace(D2UIMouseMsgStrc * pMsg) {
     ui::SetUIFlag(UI_HELPSCREEN, UI_RESET, 0);
     if (!gbMiniPanel) {
       return;
@@ -953,11 +953,11 @@ void __fastcall HELP_SetUIVarW(eD2UIvars eUIVar, eD2UIvarsSetType eUIVarSetType,
     gbMiniPanel = 0;
 }
 
-void __stdcall HELP_MiniPanelKeyNoOp_Unref_004e4040(D2UIMouseMsgStrc * pMsg) {
+void __stdcall MiniPanelKeyNoOp2(D2UIMouseMsgStrc * pMsg) {
 
 }
 
 static void * keep_00494300 = (0 ? (SetSeenHelpMenu(*(BOOL *)0), (void *)0) : (void *)0);
-static void * keep_00494ff0 = (0 ? (MouseIsInRange(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00494ff0 = (0 ? (sMouseIsInRange(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::Help

@@ -54,7 +54,7 @@ const CARVE = [_]Extent{
     .{ .s = 0x005ee040, .e = 0x005ee260, .roots = &.{}, .name = "ThinkCatapultSpotter" },
     .{ .s = 0x005ee260, .e = 0x005ee3b6, .roots = &.{}, .name = "ThinkDeathMauler" },
     .{ .s = 0x0046a840, .e = 0x0046a940, .roots = &.{}, .name = "WindowsKeyPressedEvent" },
-    .{ .s = 0x0046a940, .e = 0x0046aa1b, .roots = &.{}, .name = "INPUT_DispatchKeyCommand" },
+    .{ .s = 0x0046a940, .e = 0x0046aa1b, .roots = &.{}, .name = "InputDispatchKeyCommand" },
     // SEH funclets the scope tables name stay roots, even on the 16-byte grid.
     .{ .s = 0x0069ac98, .e = 0x0069adad, .roots = &.{0x0069ad80}, .name = "SEH function, __finally on the grid" },
     // SEH scope tables: an __except filter and block (SEH4, /GS) are roots, not a vtable pair.

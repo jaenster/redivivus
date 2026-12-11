@@ -1546,7 +1546,7 @@
         "WALL2_ScheduleSoundSequence",
         "SOUND_PlaySound",
         "SOUND_GetSoundIdByChannelHandle",
-        "TEXT_SetUnitOverheadFromSoundTable",
+        "SetUnitOverheadFromSoundTable",
         "gnRecordingIndex"
       ],
       "usedTypes": [
@@ -1594,7 +1594,7 @@
         "GetPlayerUnit_UI",
         "SOUND_SelectNpcGreetingSound",
         "WALL2_UpdateScheduledSound",
-        "TEXT_SetUnitOverheadFromSoundTable",
+        "SetUnitOverheadFromSoundTable",
         "UNITSND_PlayPlayerSound"
       ],
       "usedTypes": [
@@ -1692,7 +1692,7 @@
         "GetPlayerUnit_UI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "QUESTLOG_IsQuestAvailableForInteraction",
+        "IsQuestAvailableForInteraction",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",

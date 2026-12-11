@@ -40,7 +40,7 @@ int __thiscall OnMouseWheel(::ButtonImplementation * pThis, struct D2UIMouseMsgS
 void __thiscall Draw(::ButtonImplementation * pThis);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-int __thiscall OnMouseMove_Unref_00446880(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+int __thiscall OnMouseMove2(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
 BOOL __thiscall IsMouseInBounds(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
 #endif // D2_MODULE_D2Client
 

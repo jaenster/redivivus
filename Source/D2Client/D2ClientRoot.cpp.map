@@ -266,7 +266,7 @@
         "CMD_ToggleQuestLog",
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
-        "QUESTLOG_ToggleQuestScreen"
+        "ToggleQuestScreen"
       ],
       "usedTypes": [
         "uint32_t"
@@ -291,7 +291,7 @@
       "dh": "951a35aa"
     },
     {
-      "name": "UI_ToggleHelpScreen",
+      "name": "ToggleHelpScreen",
       "address": "004689d0",
       "lines": [
         {
@@ -301,7 +301,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_ToggleHelpScreen",
+        "ToggleHelpScreen",
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "SetUIFlag",
@@ -328,7 +328,7 @@
         "CMD_ToggleAutomap",
         "SetUIFlag",
         "GetUIFlag",
-        "AUTOMAP_CenterOnPlayer"
+        "CenterOnPlayer"
       ],
       "dh": "bcf5fa5b"
     },
@@ -344,7 +344,7 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "CMD_AutomapCenterOnPlayer",
-        "AUTOMAP_CenterOnPlayer"
+        "CenterOnPlayer"
       ],
       "dh": "12ff61ba"
     },
@@ -360,8 +360,8 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "CMD_AutomapCycleFade",
-        "AUTOMAP_GetFade",
-        "AUTOMAP_SetFade"
+        "GetFade",
+        "SetFade"
       ],
       "usedTypes": [
         "int32_t"
@@ -380,8 +380,8 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "CMD_AutomapToggleParty",
-        "AUTOMAP_GetParty",
-        "AUTOMAP_SetParty"
+        "GetParty",
+        "SetParty"
       ],
       "dh": "de27ce37"
     },
@@ -397,8 +397,8 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "CMD_AutomapTogglePartyNames",
-        "AUTOMAP_GetPartyNames",
-        "AUTOMAP_SetPartyNames"
+        "GetPartyNames",
+        "SetPartyNames"
       ],
       "usedTypes": [
         "int32_t"
@@ -417,8 +417,8 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "CMD_AutomapToggleLeft",
-        "AUTOMAP_GetLeft",
-        "AUTOMAP_SetLeft"
+        "GetLeft",
+        "SetLeft"
       ],
       "usedTypes": [
         "int32_t"
@@ -454,7 +454,7 @@
       "calledFunctions": [
         "CMD_ToggleSkillSelect",
         "SetUIFlag",
-        "SPELLSEL_SetMouseHandFlag"
+        "SetMouseHandFlag"
       ],
       "dh": "7fea3748"
     },
@@ -477,8 +477,8 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetUIFlag",
-        "SPELLSEL_ActivateSkillSlot",
-        "SPELLSEL_HandleSkillSelection"
+        "ActivateSkillSlot",
+        "HandleSkillSelection"
       ],
       "usedTypes": [
         "uint32_t"
@@ -506,8 +506,8 @@
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "GetUIFlag",
-        "SPELLSEL_HandleSkillSelection",
-        "SPELLSEL_ActivateSkillSlot"
+        "HandleSkillSelection",
+        "ActivateSkillSlot"
       ],
       "usedTypes": [
         "uint32_t"
@@ -529,8 +529,8 @@
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "GetUIFlag",
-        "SPELLSEL_HandleSkillSelection",
-        "SPELLSEL_ActivateSkillSlot"
+        "HandleSkillSelection",
+        "ActivateSkillSlot"
       ],
       "usedTypes": [
         "uint32_t"
@@ -552,8 +552,8 @@
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "GetUIFlag",
-        "SPELLSEL_HandleSkillSelection",
-        "SPELLSEL_ActivateSkillSlot"
+        "HandleSkillSelection",
+        "ActivateSkillSlot"
       ],
       "usedTypes": [
         "uint32_t"
@@ -575,8 +575,8 @@
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "GetUIFlag",
-        "SPELLSEL_HandleSkillSelection",
-        "SPELLSEL_ActivateSkillSlot"
+        "HandleSkillSelection",
+        "ActivateSkillSlot"
       ],
       "usedTypes": [
         "uint32_t"
@@ -598,8 +598,8 @@
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "GetUIFlag",
-        "SPELLSEL_HandleSkillSelection",
-        "SPELLSEL_ActivateSkillSlot"
+        "HandleSkillSelection",
+        "ActivateSkillSlot"
       ],
       "usedTypes": [
         "uint32_t"
@@ -621,8 +621,8 @@
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "GetUIFlag",
-        "SPELLSEL_HandleSkillSelection",
-        "SPELLSEL_ActivateSkillSlot"
+        "HandleSkillSelection",
+        "ActivateSkillSlot"
       ],
       "usedTypes": [
         "uint32_t"
@@ -644,8 +644,8 @@
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "GetUIFlag",
-        "SPELLSEL_HandleSkillSelection",
-        "SPELLSEL_ActivateSkillSlot"
+        "HandleSkillSelection",
+        "ActivateSkillSlot"
       ],
       "usedTypes": [
         "uint32_t"
@@ -667,8 +667,8 @@
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "GetUIFlag",
-        "SPELLSEL_HandleSkillSelection",
-        "SPELLSEL_ActivateSkillSlot"
+        "HandleSkillSelection",
+        "ActivateSkillSlot"
       ],
       "usedTypes": [
         "uint32_t"
@@ -690,8 +690,8 @@
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "GetUIFlag",
-        "SPELLSEL_HandleSkillSelection",
-        "SPELLSEL_ActivateSkillSlot"
+        "HandleSkillSelection",
+        "ActivateSkillSlot"
       ],
       "usedTypes": [
         "uint32_t"
@@ -714,8 +714,8 @@
         "IsPlayerDead",
         "CLIENT_CheckExpansion",
         "GetUIFlag",
-        "SPELLSEL_HandleSkillSelection",
-        "SPELLSEL_ActivateSkillSlot"
+        "HandleSkillSelection",
+        "ActivateSkillSlot"
       ],
       "usedTypes": [
         "uint32_t"
@@ -738,8 +738,8 @@
         "IsPlayerDead",
         "CLIENT_CheckExpansion",
         "GetUIFlag",
-        "SPELLSEL_HandleSkillSelection",
-        "SPELLSEL_ActivateSkillSlot"
+        "HandleSkillSelection",
+        "ActivateSkillSlot"
       ],
       "usedTypes": [
         "uint32_t"
@@ -762,8 +762,8 @@
         "IsPlayerDead",
         "CLIENT_CheckExpansion",
         "GetUIFlag",
-        "SPELLSEL_HandleSkillSelection",
-        "SPELLSEL_ActivateSkillSlot"
+        "HandleSkillSelection",
+        "ActivateSkillSlot"
       ],
       "usedTypes": [
         "uint32_t"
@@ -786,8 +786,8 @@
         "IsPlayerDead",
         "CLIENT_CheckExpansion",
         "GetUIFlag",
-        "SPELLSEL_HandleSkillSelection",
-        "SPELLSEL_ActivateSkillSlot"
+        "HandleSkillSelection",
+        "ActivateSkillSlot"
       ],
       "usedTypes": [
         "uint32_t"
@@ -810,8 +810,8 @@
         "IsPlayerDead",
         "CLIENT_CheckExpansion",
         "GetUIFlag",
-        "SPELLSEL_HandleSkillSelection",
-        "SPELLSEL_ActivateSkillSlot"
+        "HandleSkillSelection",
+        "ActivateSkillSlot"
       ],
       "usedTypes": [
         "uint32_t"
@@ -834,8 +834,8 @@
         "IsPlayerDead",
         "CLIENT_CheckExpansion",
         "GetUIFlag",
-        "SPELLSEL_HandleSkillSelection",
-        "SPELLSEL_ActivateSkillSlot"
+        "HandleSkillSelection",
+        "ActivateSkillSlot"
       ],
       "usedTypes": [
         "uint32_t"
@@ -858,8 +858,8 @@
         "IsPlayerDead",
         "CLIENT_CheckExpansion",
         "GetUIFlag",
-        "SPELLSEL_HandleSkillSelection",
-        "SPELLSEL_ActivateSkillSlot"
+        "HandleSkillSelection",
+        "ActivateSkillSlot"
       ],
       "usedTypes": [
         "uint32_t"
@@ -867,7 +867,7 @@
       "dh": "3ebf5dab"
     },
     {
-      "name": "UI_ToggleBeltRows",
+      "name": "ToggleBeltRows",
       "address": "00468f00",
       "lines": [
         {
@@ -877,7 +877,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_ToggleBeltRows",
+        "ToggleBeltRows",
         "GetPlayerUnit_UI",
         "GetItemByGridOffset",
         "ITEMSIsA",
@@ -1371,7 +1371,7 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "AUTOMAP_UpdatePartyNamesCallback",
-        "AUTOMAP_SetPartyNames"
+        "SetPartyNames"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -1524,8 +1524,8 @@
       "calledFunctions": [
         "TRADE_IsTradeThrottled",
         "GetTickCount",
-        "INV_ResetShopState",
-        "UI_CloseTradeWindow",
+        "ResetShopState",
+        "CloseTradeWindow",
         "NET_D2GS_CLIENT_Send_0x69",
         "D2CLIENT_SetExitVar1",
         "D2CLIENT_SetExitVar2",
@@ -1545,7 +1545,7 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "SHOP_CleanupAssets",
-        "UI_CloseTradeWindow"
+        "CloseTradeWindow"
       ],
       "dh": "cc1fd369"
     },
@@ -1561,15 +1561,15 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Handle0x50_QuestSpecial",
-        "QUESTLOG_HandleSpecialPacket",
-        "NPCMENU_SetSelectedMercIndex",
-        "NPCMENU_SetTransactionMode",
-        "TEXT_HandleScrollLinePacket",
+        "HandleSpecialPacket",
+        "SetSelectedMercIndex",
+        "SetTransactionMode",
+        "HandleScrollLinePacket",
         "NET_D2GS_CLIENT_Send_0x69",
         "D2CLIENT_SetExitVar1",
         "D2CLIENT_SetExitVar2",
         "D2CLIENT_SetExitVar3ToTrue",
-        "QUESTLOG_SetZooSpawnFlag"
+        "SetZooSpawnFlag"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x50"
@@ -1744,7 +1744,7 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "TEXT_InitializeTextSystem",
-        "ARCHIVE_LoadOverlayImageUsedInGame"
+        "ArchiveLoadOverlayImageUsedInGame"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1764,8 +1764,8 @@
       "calledFunctions": [
         "TEXT_SetUnknownFlag",
         "TextTooltipSetAttributes",
-        "PANEL_CalculateBeltSlotIndex",
-        "INV_HandleInventoryMouseMove"
+        "CalcBeltSlotIndex",
+        "HandleInventoryMouseMove"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -1838,7 +1838,7 @@
       "calledFunctions": [
         "dSceneTransitionDraw",
         "GetTickCount",
-        "DRAW_GetTypeOfBorder",
+        "DrawGetTypeOfBorder",
         "DrawSolidRectAlpha"
       ],
       "usedTypes": [

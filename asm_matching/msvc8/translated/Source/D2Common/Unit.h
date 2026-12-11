@@ -210,7 +210,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2UnitDataMonsterStrc {
 #define D2_DEFINED_D2UnitDataObjectStrc
 struct D2UnitDataObjectStrc {
     /* 0x00 */ struct D2ObjectsTxt * pTxtObjectsLine; // Pointer to Objects.txt record
-    /* 0x04 */ uint8_t nShrineId; // Shrine ID / interaction type; on a portal object it is the destination level id (DRAW_UnitUnderMouse passes it to CLIENT_GetLevelNameByLevelId)
+    /* 0x04 */ uint8_t nShrineId; // Shrine ID / interaction type; on a portal object it is the destination level id (DrawUnitUnderMouse passes it to GetLevelNameByLevelId)
     /* 0x05 */ uint8_t nPortalFlags; // Portal flags, get/set in GetObjectPortalFlags/SetObjectPortalFlags
     /* 0x06 */ uint8_t pad0x06; // Alignment padding before pTxtShrinesLine pointer
     /* 0x07 */ uint8_t pad0x07; // Alignment padding before pTxtShrinesLine pointer

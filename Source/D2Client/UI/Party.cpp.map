@@ -36,7 +36,7 @@
       "dh": "d01c528a"
     },
     {
-      "name": "UI_DrawPartyPanelBackground",
+      "name": "DrawPartyPanelBackground",
       "address": "00499e50",
       "lines": [
         {
@@ -46,7 +46,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_DrawPartyPanelBackground",
+        "DrawPartyPanelBackground",
         "memset",
         "DrawImage"
       ],
@@ -56,7 +56,7 @@
       "dh": "afebf0c2"
     },
     {
-      "name": "UI_DrawPartyMemberSeparatorBar",
+      "name": "sDrawPartyMemberSeparatorBar",
       "address": "00499f40",
       "lines": [
         {
@@ -66,7 +66,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_DrawPartyMemberSeparatorBar",
+        "sDrawPartyMemberSeparatorBar",
         "memset",
         "DrawImage"
       ],
@@ -83,7 +83,7 @@
       ]
     },
     {
-      "name": "UI_DrawPartyButtonFrame",
+      "name": "sDrawPartyButtonFrame",
       "address": "00499fc0",
       "lines": [
         {
@@ -93,7 +93,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_DrawPartyButtonFrame",
+        "sDrawPartyButtonFrame",
         "memset",
         "DrawImage"
       ],
@@ -139,7 +139,7 @@
       "dh": "6a95ca60"
     },
     {
-      "name": "UI_InitializePartyButtonStruct",
+      "name": "sInitPartyButtonStruct",
       "address": "0049a060",
       "lines": [
         {
@@ -149,7 +149,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_InitializePartyButtonStruct"
+        "sInitPartyButtonStruct"
       ],
       "usedTypes": [
         "uint32_t"
@@ -191,7 +191,7 @@
       ]
     },
     {
-      "name": "SetupPartyButtons",
+      "name": "sInitPartyButtons",
       "address": "0049a090",
       "lines": [
         {
@@ -201,7 +201,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "SetupPartyButtons",
+        "sInitPartyButtons",
         "GetRosterInPartyBool",
         "ROSTER_GetHostileFlag",
         "ROSTER_GetLootFlag",
@@ -232,7 +232,7 @@
       ]
     },
     {
-      "name": "AllocUiPartyFromRoster",
+      "name": "sAllocUiPartyFromRoster",
       "address": "0049a1d0",
       "lines": [
         {
@@ -242,10 +242,10 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "AllocUiPartyFromRoster",
+        "sAllocUiPartyFromRoster",
         "AllocClientMemory",
         "memset",
-        "SetupPartyButtons",
+        "sInitPartyButtons",
         "GetRosterName",
         "GetRosterCharType",
         "GetRosterLevel",
@@ -271,7 +271,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0049a2a0",
+      "name": "CanDeclareHostility",
       "address": "0049a2a0",
       "lines": [
         {
@@ -281,14 +281,14 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "Unreferenced_0049a2a0",
+        "CanDeclareHostility",
         "GetNextRosterPlayer",
         "GetRosterLevel"
       ],
       "dh": "b3f8395f"
     },
     {
-      "name": "UI_DrawPartyMemberName",
+      "name": "DrawPartyMemberName",
       "address": "0049a2c0",
       "lines": [
         {
@@ -298,7 +298,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_DrawPartyMemberName",
+        "DrawPartyMemberName",
         "toUnicode",
         "DrawText0",
         "toUnicode",
@@ -329,7 +329,7 @@
       ]
     },
     {
-      "name": "UI_DrawPartyMemberClass",
+      "name": "sDrawPartyMemberClass",
       "address": "0049a3d0",
       "lines": [
         {
@@ -339,7 +339,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_DrawPartyMemberClass",
+        "sDrawPartyMemberClass",
         "GetLocaleString",
         "D2WinFontDrawText"
       ],
@@ -365,7 +365,7 @@
       ]
     },
     {
-      "name": "UI_DrawPartyButtonLabelText",
+      "name": "DrawPartyButtonLabelText",
       "address": "0049a460",
       "lines": [
         {
@@ -375,10 +375,10 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_DrawPartyButtonLabelText",
+        "DrawPartyButtonLabelText",
         "SetAndReturnLastFont",
         "GetLocaleString",
-        "UI_DrawTextCentered"
+        "DrawTextCentered"
       ],
       "usedTypes": [
         "WCHAR",
@@ -406,7 +406,7 @@
       ]
     },
     {
-      "name": "UI_DrawPartyLeaveButton",
+      "name": "DrawPartyLeaveButton",
       "address": "0049a510",
       "lines": [
         {
@@ -416,13 +416,13 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_DrawPartyLeaveButton",
+        "DrawPartyLeaveButton",
         "GetNextRosterPlayer",
         "SetAndReturnLastFont",
         "GetRosterPartyId",
-        "UI_DrawPartyButtonFrame",
+        "sDrawPartyButtonFrame",
         "GetLocaleString",
-        "UI_DrawTextCentered"
+        "DrawTextCentered"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -433,7 +433,7 @@
       "dh": "9e5b2f84"
     },
     {
-      "name": "UI_DrawPlayerNameInParty",
+      "name": "DrawPlayerNameInParty",
       "address": "0049a580",
       "lines": [
         {
@@ -443,14 +443,14 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_DrawPlayerNameInParty",
+        "DrawPlayerNameInParty",
         "GetPlayerUnit_UI",
         "GetPlayerRosterName",
         "Utf8GetStringLength",
         "SetAndReturnLastFont",
         "AllocClientMemory",
         "toUnicode",
-        "UI_DrawTextCentered",
+        "DrawTextCentered",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -475,7 +475,7 @@
         "ResetPartyUi",
         "FreeAllUiParty",
         "GetNextRosterPlayer",
-        "AllocUiPartyFromRoster"
+        "sAllocUiPartyFromRoster"
       ],
       "usedTypes": [
         "D2RosterStrc"
@@ -483,7 +483,7 @@
       "dh": "630f6ea6"
     },
     {
-      "name": "UI_DrawPartyButtons",
+      "name": "DrawPartyButtons",
       "address": "0049a690",
       "lines": [
         {
@@ -493,7 +493,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_DrawPartyButtons",
+        "DrawPartyButtons",
         "GetPlayerUnit_UI",
         "memset",
         "CLIENTMODE_IsHardcoreCharacter",
@@ -524,7 +524,7 @@
       ]
     },
     {
-      "name": "UI_DrawPartyMemberLevelName",
+      "name": "sDrawPartyMemberLevelName",
       "address": "0049a830",
       "lines": [
         {
@@ -534,8 +534,8 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_DrawPartyMemberLevelName",
-        "CLIENT_GetLevelNameByLevelId",
+        "sDrawPartyMemberLevelName",
+        "GetLevelNameByLevelId",
         "strcpy",
         "DrawText0",
         "strlen",
@@ -566,7 +566,7 @@
       ]
     },
     {
-      "name": "UI_DrawPartyAcceptButton",
+      "name": "DrawPartyAcceptButton",
       "address": "0049a950",
       "lines": [
         {
@@ -576,7 +576,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_DrawPartyAcceptButton",
+        "DrawPartyAcceptButton",
         "memset",
         "GetBuySellBtnDC6",
         "DrawImage"
@@ -600,7 +600,7 @@
         "SetEachPlayerRosterGlobalPartyId",
         "GetNextRosterPlayer",
         "GetRosterPartyId",
-        "UI_DrawPartyMemberSeparatorBar"
+        "sDrawPartyMemberSeparatorBar"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -609,7 +609,7 @@
       "dh": "dc1f3893"
     },
     {
-      "name": "UI_CheckMouseInRectangle",
+      "name": "CheckMouseInRectangle",
       "address": "0049aa50",
       "lines": [
         {
@@ -619,7 +619,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_CheckMouseInRectangle",
+        "CheckMouseInRectangle",
         "GetMouseX",
         "GetMouseY"
       ],
@@ -647,7 +647,7 @@
       ]
     },
     {
-      "name": "UI_CalculateCenteredTextXPosition",
+      "name": "CalcCenteredTextXPosition",
       "address": "0049aaa0",
       "lines": [
         {
@@ -657,7 +657,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_CalculateCenteredTextXPosition",
+        "CalcCenteredTextXPosition",
         "GetLocaleString",
         "strcpy",
         "DrawText0"
@@ -680,7 +680,7 @@
       ]
     },
     {
-      "name": "ShowToolTipOnPartyButtons",
+      "name": "sShowToolTipOnPartyButtons",
       "address": "0049aaf0",
       "lines": [
         {
@@ -690,7 +690,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "ShowToolTipOnPartyButtons",
+        "sShowToolTipOnPartyButtons",
         "GetLocaleString",
         "strcpy",
         "DrawText0",
@@ -722,7 +722,7 @@
       ]
     },
     {
-      "name": "DRAW_UI_PartyWindow_II",
+      "name": "DrawPartyWindowII",
       "address": "0049abd0",
       "lines": [
         {
@@ -732,14 +732,14 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "DRAW_UI_PartyWindow_II",
+        "DrawPartyWindowII",
         "GetNextRosterPlayer",
         "GetColorFromCurrentPallete",
         "GetRosterPartyId",
         "GetMouseX",
         "GetMouseY",
-        "ShowToolTipOnPartyButtons",
-        "UI_CalculateCenteredTextXPosition",
+        "sShowToolTipOnPartyButtons",
+        "CalcCenteredTextXPosition",
         "GetLocaleString",
         "D2WinFontDrawText",
         "strcpy",
@@ -755,7 +755,7 @@
       "dh": "93795995"
     },
     {
-      "name": "UI_DrawPartyButtonTextWithTooltip",
+      "name": "sDrawPartyButtonTextWithTooltip",
       "address": "0049af60",
       "lines": [
         {
@@ -765,9 +765,9 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_DrawPartyButtonTextWithTooltip",
-        "ShowToolTipOnPartyButtons",
-        "UI_CalculateCenteredTextXPosition",
+        "sDrawPartyButtonTextWithTooltip",
+        "sShowToolTipOnPartyButtons",
+        "CalcCenteredTextXPosition",
         "GetLocaleString",
         "D2WinFontDrawText"
       ],
@@ -810,7 +810,7 @@
       ]
     },
     {
-      "name": "ROSTER_DrawPlayerTooltip",
+      "name": "sRosterDrawPlayerTooltip",
       "address": "0049b030",
       "lines": [
         {
@@ -820,7 +820,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "ROSTER_DrawPlayerTooltip",
+        "sRosterDrawPlayerTooltip",
         "GetRosterName",
         "toUnicode",
         "ROSTER_HasOutgoingHostile",
@@ -852,7 +852,7 @@
       ]
     },
     {
-      "name": "UI_HandlePartyButtonTooltips",
+      "name": "HandlePartyButtonTooltips",
       "address": "0049b330",
       "lines": [
         {
@@ -862,7 +862,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_HandlePartyButtonTooltips",
+        "HandlePartyButtonTooltips",
         "GetNextRosterPlayer",
         "GetPlayerUnit_UI",
         "UnitGetRoom",
@@ -871,19 +871,19 @@
         "GetMouseX",
         "GetMouseY",
         "GetRosterLevel",
-        "ShowToolTipOnPartyButtons",
+        "sShowToolTipOnPartyButtons",
         "GetLocaleString",
         "strcpy",
         "DrawText0",
         "D2WinFontDrawText",
-        "UI_CalculateCenteredTextXPosition",
+        "CalcCenteredTextXPosition",
         "ROSTER_GetHostileFlag",
-        "UI_DrawPartyButtonTextWithTooltip",
+        "sDrawPartyButtonTextWithTooltip",
         "CLIENTMODE_IsHardcoreCharacter",
         "ROSTER_GetLootFlag",
         "ROSTER_GetListenFlag",
         "ROSTER_GetMuteFlag",
-        "ROSTER_DrawPlayerTooltip"
+        "sRosterDrawPlayerTooltip"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -898,7 +898,7 @@
       "dh": "4907216e"
     },
     {
-      "name": "ClickParty_II",
+      "name": "sClickPartyII",
       "address": "0049b990",
       "lines": [
         {
@@ -908,7 +908,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "ClickParty_II",
+        "sClickPartyII",
         "ROSTER_ToggleHostileAndSend",
         "ROSTER_GetHostileFlag",
         "CLIENTMODE_IsHardcoreCharacter",
@@ -940,7 +940,7 @@
       ]
     },
     {
-      "name": "UI_HandlePartyButtonClick",
+      "name": "sHandlePartyButtonClick",
       "address": "0049bad0",
       "lines": [
         {
@@ -950,7 +950,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_HandlePartyButtonClick",
+        "sHandlePartyButtonClick",
         "ClickParty_i",
         "GetRosterInPartyBool",
         "GetInstructionPointer",
@@ -993,7 +993,7 @@
       ]
     },
     {
-      "name": "INPUT_PartyScreenLeftClick",
+      "name": "InputPartyScreenLeftClick",
       "address": "0049bb60",
       "lines": [
         {
@@ -1003,7 +1003,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "INPUT_PartyScreenLeftClick",
+        "InputPartyScreenLeftClick",
         "GetMouseX",
         "GetNextRosterPlayer",
         "GetPlayerUnit_UI",
@@ -1030,7 +1030,7 @@
       ]
     },
     {
-      "name": "INPUT_PartyScreenMouseUp",
+      "name": "InputPartyScreenMouseUp",
       "address": "0049bdd0",
       "lines": [
         {
@@ -1040,18 +1040,18 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "INPUT_PartyScreenMouseUp",
+        "InputPartyScreenMouseUp",
         "GetMouseX",
         "GetNextRosterPlayer",
         "GetPlayerUnit_UI",
         "GetMouseY",
-        "UI_CheckMouseInRectangle",
+        "CheckMouseInRectangle",
         "GetRosterPartyId",
         "GetRosterLevel",
         "UnitGetRoom",
         "DrlgRoomIsRoomInTown",
-        "ClickParty_II",
-        "UI_HandlePartyButtonClick",
+        "sClickPartyII",
+        "sHandlePartyButtonClick",
         "LeaveParty",
         "SetUIFlag",
         "GAMEDATA_ClearQueuedClicks",
@@ -1086,7 +1086,7 @@
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
         "LoadPartyDC6",
-        "ARCHIVE_LoadOverlayImageUsedInGame"
+        "ArchiveLoadOverlayImageUsedInGame"
       ],
       "dh": "fabf78d3"
     },
@@ -1107,7 +1107,7 @@
       "dh": "8c7abcfb"
     },
     {
-      "name": "UI_DrawPartyMemberLevel",
+      "name": "sDrawPartyMemberLevel",
       "address": "0049c170",
       "lines": [
         {
@@ -1117,7 +1117,7 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_DrawPartyMemberLevel",
+        "sDrawPartyMemberLevel",
         "GetLocaleString",
         "strncpy",
         "toUnicode",
@@ -1146,7 +1146,7 @@
       ]
     },
     {
-      "name": "UI_DrawPartyMembers",
+      "name": "DrawPartyMembers",
       "address": "0049c270",
       "lines": [
         {
@@ -1156,17 +1156,17 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "UI_DrawPartyMembers",
+        "DrawPartyMembers",
         "GetNextRosterPlayer",
         "GetRosterPartyId",
         "ROSTER_HasIncomingHostile",
         "SetAndReturnLastFont",
-        "UI_DrawPartyMemberName",
-        "UI_DrawPartyMemberClass",
-        "UI_DrawPartyMemberLevel",
-        "UI_DrawPartyMemberLevelName",
-        "UI_DrawPartyButtons",
-        "UI_DrawPartyButtonLabelText"
+        "DrawPartyMemberName",
+        "sDrawPartyMemberClass",
+        "sDrawPartyMemberLevel",
+        "sDrawPartyMemberLevelName",
+        "DrawPartyButtons",
+        "DrawPartyButtonLabelText"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -1177,7 +1177,7 @@
       "dh": "e3429b6d"
     },
     {
-      "name": "DRAW_UI_PartyWindow",
+      "name": "DrawPartyWindow",
       "address": "0049c3d0",
       "lines": [
         {
@@ -1187,14 +1187,14 @@
       ],
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
-        "DRAW_UI_PartyWindow",
-        "UI_DrawPartyPanelBackground",
-        "UI_DrawPlayerNameInParty",
-        "UI_DrawPartyMembers",
-        "UI_DrawPartyLeaveButton",
-        "UI_DrawPartyAcceptButton",
-        "DRAW_UI_PartyWindow_II",
-        "UI_HandlePartyButtonTooltips",
+        "DrawPartyWindow",
+        "DrawPartyPanelBackground",
+        "DrawPlayerNameInParty",
+        "DrawPartyMembers",
+        "DrawPartyLeaveButton",
+        "DrawPartyAcceptButton",
+        "DrawPartyWindowII",
+        "HandlePartyButtonTooltips",
         "SetEachPlayerRosterGlobalPartyId",
         "GetMouseX",
         "GetMouseY",

@@ -24,18 +24,18 @@ namespace D2Client { namespace UI { namespace MiniPanel {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __stdcall SetGlobalAlwaysRun();
 void __stdcall UpdateGlobalAlwaysRun();
-void __stdcall MINIPANEL_DrawButton(int32_t nFrameNumber, int32_t nPositionX, int32_t nPositionY);
+void __stdcall DrawButton(int32_t nFrameNumber, int32_t nPositionX, int32_t nPositionY);
 BOOL __stdcall IsLeftScreenOpen();
 BOOL __stdcall IsRightScreenOpen();
-int __fastcall Unreferenced_0047ec20(int param_1);
-void __stdcall INPUT_MiniPanelMouseUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_MiniPanelMouseDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall MINIPANEL_Init();
-void __stdcall MINIPANEL_Shutdown();
-BOOL __fastcall MINIPANEL_IsMouseInArea(int32_t nMouseX, int32_t nMouseY);
-void __stdcall SetupMiniPanel();
-BOOL __stdcall WAYPOINT_IsMouseInMiniPanel();
-void __stdcall DRAW_UI_MiniPanel();
+int __fastcall Unknown1(int param_1);
+void __stdcall InputMiniPanelMouseUp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputMiniPanelMouseDown(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall Init();
+void __stdcall Shutdown();
+BOOL __fastcall IsMouseInArea(int32_t nMouseX, int32_t nMouseY);
+void __stdcall InitMiniPanel();
+BOOL __stdcall WaypointIsMouseInMiniPanel();
+void __stdcall DrawMiniPanel();
 #endif // D2_MODULE_D2Client
 // 5 internal functions (defined in .cpp)
 

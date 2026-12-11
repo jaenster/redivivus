@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/CmdTbl.cpp",
   "functions": [
     {
-      "name": "CMD_ToggleRunMode",
+      "name": "ToggleRunMode",
       "address": "00469000",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_ToggleRunMode",
+        "ToggleRunMode",
         "SetRunKeyDown",
         "GetPlayerUnit_UI",
         "GAMEDATA_GetExitFlag3",
@@ -29,7 +29,7 @@
       "dh": "948c93b4"
     },
     {
-      "name": "CMD_ToggleAlwaysRun",
+      "name": "ToggleAlwaysRun",
       "address": "00469060",
       "lines": [
         {
@@ -39,14 +39,14 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_ToggleAlwaysRun",
+        "ToggleAlwaysRun",
         "GetGlobalAlwaysRun",
         "SetGlobalAlwaysRun"
       ],
       "dh": "91b5ddf8"
     },
     {
-      "name": "CMD_SetClickModifier",
+      "name": "SetClickModifier",
       "address": "00469080",
       "lines": [
         {
@@ -56,13 +56,13 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_SetClickModifier",
+        "SetClickModifier",
         "GAMEDATA_SetClickModifier"
       ],
       "dh": "b448ed02"
     },
     {
-      "name": "CMD_ShowEscMenu",
+      "name": "ShowEscMenu",
       "address": "004690b0",
       "lines": [
         {
@@ -72,13 +72,13 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_ShowEscMenu",
-        "NPCMENU_IsAnyNpcDialogOpen",
-        "TEXT_IsScrollingTextActive",
+        "ShowEscMenu",
+        "IsAnyNpcDialogOpen",
+        "IsScrollingTextActive",
         "GetUIFlag",
-        "ESCMENU_RestoreUIState",
-        "UI_CloseActivePanels",
-        "ESCMENU_ShowMenu"
+        "RestoreUIState",
+        "CloseActivePanels",
+        "ShowMenu"
       ],
       "usedTypes": [
         "uint32_t"
@@ -86,7 +86,7 @@
       "dh": "b90afe0e"
     },
     {
-      "name": "CMD_CyclePrevSkill",
+      "name": "CyclePrevSkill",
       "address": "00469100",
       "lines": [
         {
@@ -96,10 +96,10 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_CyclePrevSkill",
+        "CyclePrevSkill",
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
-        "SPELLSEL_CycleRightHandSkills"
+        "CycleRightHandSkills"
       ],
       "usedTypes": [
         "uint32_t"
@@ -107,7 +107,7 @@
       "dh": "a211af79"
     },
     {
-      "name": "CMD_CycleNextSkill",
+      "name": "CycleNextSkill",
       "address": "00469120",
       "lines": [
         {
@@ -117,10 +117,10 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_CycleNextSkill",
+        "CycleNextSkill",
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
-        "SPELLSEL_CycleRightHandSkills"
+        "CycleRightHandSkills"
       ],
       "usedTypes": [
         "uint32_t"
@@ -128,7 +128,7 @@
       "dh": "9257048e"
     },
     {
-      "name": "CMD_SwapWeaponSet",
+      "name": "SwapWeaponSet",
       "address": "00469140",
       "lines": [
         {
@@ -138,14 +138,14 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_SwapWeaponSet",
+        "SwapWeaponSet",
         "GetUIFlag",
-        "INV_SwapWeaponSet"
+        "SwapWeaponSet"
       ],
       "dh": "4ce14854"
     },
     {
-      "name": "CMD_ToggleMercInventory",
+      "name": "ToggleMercInventory",
       "address": "00469170",
       "lines": [
         {
@@ -155,7 +155,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_ToggleMercInventory",
+        "ToggleMercInventory",
         "CLIENT_CheckExpansion",
         "GetPlayerUnit_UI",
         "GetRosterPetGUID",
@@ -168,7 +168,7 @@
       "dh": "961d0c58"
     },
     {
-      "name": "CMDTBL_InvokeMouseLeftButtonHandler",
+      "name": "InvokeMouseLeftButtonHandler",
       "address": "00469230",
       "lines": [
         {
@@ -178,7 +178,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMDTBL_InvokeMouseLeftButtonHandler",
+        "InvokeMouseLeftButtonHandler",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -189,7 +189,7 @@
       "dh": "9317a554"
     },
     {
-      "name": "CMD_InvokeCallback_0x1144",
+      "name": "InvokeCallback0x1144",
       "address": "00469270",
       "lines": [
         {
@@ -199,7 +199,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_InvokeCallback_0x1144",
+        "InvokeCallback0x1144",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -210,7 +210,7 @@
       "dh": "ebbe9c5c"
     },
     {
-      "name": "CMD_InvokeCallback_0x1152",
+      "name": "InvokeCallback0x1152",
       "address": "004692b0",
       "lines": [
         {
@@ -220,7 +220,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_InvokeCallback_0x1152",
+        "InvokeCallback0x1152",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -231,7 +231,7 @@
       "dh": "b22d66e2"
     },
     {
-      "name": "CMDTBL_InvokeMouseRightButtonHandler",
+      "name": "InvokeMouseRightButtonHandler",
       "address": "004692f0",
       "lines": [
         {
@@ -241,7 +241,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMDTBL_InvokeMouseRightButtonHandler",
+        "InvokeMouseRightButtonHandler",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -252,7 +252,7 @@
       "dh": "052dde8c"
     },
     {
-      "name": "CMD_InvokeCallback_0x1148",
+      "name": "InvokeCallback0x1148",
       "address": "00469330",
       "lines": [
         {
@@ -262,7 +262,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_InvokeCallback_0x1148",
+        "InvokeCallback0x1148",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -273,7 +273,7 @@
       "dh": "73be676b"
     },
     {
-      "name": "CMDTBL_InvokeMouseMiddleButtonHandler",
+      "name": "InvokeMouseMiddleButtonHandler",
       "address": "00469370",
       "lines": [
         {
@@ -283,7 +283,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMDTBL_InvokeMouseMiddleButtonHandler",
+        "InvokeMouseMiddleButtonHandler",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -294,7 +294,7 @@
       "dh": "982c5a8c"
     },
     {
-      "name": "CMD_InvokeCallbackByParam",
+      "name": "InvokeCallbackByParam",
       "address": "004693b0",
       "lines": [
         {
@@ -304,7 +304,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_InvokeCallbackByParam",
+        "InvokeCallbackByParam",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -321,7 +321,7 @@
       ]
     },
     {
-      "name": "CMD_ValidateMouseButtonBinding",
+      "name": "sCheckMouseButtonBinding",
       "address": "00469420",
       "lines": [
         {
@@ -331,7 +331,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_ValidateMouseButtonBinding"
+        "sCheckMouseButtonBinding"
       ],
       "usedTypes": [
         "int32_t",
@@ -354,7 +354,7 @@
       ]
     },
     {
-      "name": "SORT_CompareInts",
+      "name": "SortCompareInts",
       "address": "00469450",
       "lines": [
         {
@@ -364,7 +364,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "SORT_CompareInts"
+        "SortCompareInts"
       ],
       "usedTypes": [
         "int32_t"
@@ -382,7 +382,7 @@
       ]
     },
     {
-      "name": "CMD_RebuildDerivedBindings",
+      "name": "RebuildDerivedBindings",
       "address": "004694a0",
       "lines": [
         {
@@ -392,7 +392,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_RebuildDerivedBindings"
+        "RebuildDerivedBindings"
       ],
       "usedTypes": [
         "D2KeyBindStrc",
@@ -401,7 +401,7 @@
       "dh": "7ad4c3d4"
     },
     {
-      "name": "GetKeyFileHandle",
+      "name": "sGetKeyFileHandle",
       "address": "00469650",
       "lines": [
         {
@@ -411,7 +411,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "GetKeyFileHandle",
+        "sGetKeyFileHandle",
         "memset",
         "GetAndCreateSavePath",
         "SStrPrintf",
@@ -431,7 +431,7 @@
       ]
     },
     {
-      "name": "CMD_WriteKeyFile",
+      "name": "WriteKeyFile",
       "address": "00469780",
       "lines": [
         {
@@ -441,8 +441,8 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_WriteKeyFile",
-        "GetKeyFileHandle",
+        "WriteKeyFile",
+        "sGetKeyFileHandle",
         "memset",
         "WriteFileThunk",
         "Win32CloseHandle",
@@ -457,7 +457,7 @@
       "dh": "1aaf6f6c"
     },
     {
-      "name": "CMD_LoadDefaultKeyBindings",
+      "name": "LoadDefaultKeyBindings",
       "address": "004698d0",
       "lines": [
         {
@@ -467,7 +467,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_LoadDefaultKeyBindings",
+        "LoadDefaultKeyBindings",
         "TablesGetLangAbbreviation",
         "GetInstallPath",
         "CreateFileAThunk",
@@ -510,7 +510,7 @@
       ]
     },
     {
-      "name": "CMD_ResetKeyBindingsToDefaults",
+      "name": "ResetKeyBindingsToDefaults",
       "address": "00469a60",
       "lines": [
         {
@@ -520,9 +520,9 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_ResetKeyBindingsToDefaults",
-        "CMD_LoadDefaultKeyBindings",
-        "CMD_RebuildDerivedBindings"
+        "ResetKeyBindingsToDefaults",
+        "LoadDefaultKeyBindings",
+        "RebuildDerivedBindings"
       ],
       "usedTypes": [
         "D2KeyBindStrc",
@@ -537,7 +537,7 @@
       ]
     },
     {
-      "name": "CMD_GetKeyForCommand",
+      "name": "GetKeyForCommand",
       "address": "00469aa0",
       "lines": [
         {
@@ -547,7 +547,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_GetKeyForCommand"
+        "GetKeyForCommand"
       ],
       "usedTypes": [
         "PD2KeyBindSlot",
@@ -567,7 +567,7 @@
       ]
     },
     {
-      "name": "CMD_IsBindableKey",
+      "name": "IsBindableKey",
       "address": "00469ae0",
       "lines": [
         {
@@ -577,7 +577,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_IsBindableKey",
+        "IsBindableKey",
         "isalpha",
         "isdigit"
       ],
@@ -594,7 +594,7 @@
       ]
     },
     {
-      "name": "CMD_SetKeyBinding",
+      "name": "SetKeyBinding",
       "address": "00469c20",
       "lines": [
         {
@@ -604,9 +604,9 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_SetKeyBinding",
-        "CMD_IsBindableKey",
-        "CMD_ValidateMouseButtonBinding"
+        "SetKeyBinding",
+        "IsBindableKey",
+        "sCheckMouseButtonBinding"
       ],
       "usedTypes": [
         "PD2KeyBindSlot",
@@ -635,7 +635,7 @@
       ]
     },
     {
-      "name": "CMD_AcceptKeyBindings",
+      "name": "AcceptKeyBindings",
       "address": "00469d20",
       "lines": [
         {
@@ -645,8 +645,8 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_AcceptKeyBindings",
-        "CMD_RebuildDerivedBindings"
+        "AcceptKeyBindings",
+        "RebuildDerivedBindings"
       ],
       "usedTypes": [
         "D2KeyBindStrc"
@@ -654,7 +654,7 @@
       "dh": "a2391176"
     },
     {
-      "name": "CMD_SaveKeyBindings",
+      "name": "SaveKeyBindings",
       "address": "00469d40",
       "lines": [
         {
@@ -664,14 +664,14 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_SaveKeyBindings",
-        "CMD_WriteKeyFile",
-        "CMD_RebuildDerivedBindings"
+        "SaveKeyBindings",
+        "WriteKeyFile",
+        "RebuildDerivedBindings"
       ],
       "dh": "95304a5b"
     },
     {
-      "name": "CMD_RevertKeyBindings",
+      "name": "RevertKeyBindings",
       "address": "00469d50",
       "lines": [
         {
@@ -681,8 +681,8 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_RevertKeyBindings",
-        "CMD_RebuildDerivedBindings"
+        "RevertKeyBindings",
+        "RebuildDerivedBindings"
       ],
       "usedTypes": [
         "uint32_t"
@@ -690,7 +690,7 @@
       "dh": "8860538b"
     },
     {
-      "name": "CMD_UnbindCommand",
+      "name": "UnbindCommand",
       "address": "00469d70",
       "lines": [
         {
@@ -700,7 +700,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_UnbindCommand"
+        "UnbindCommand"
       ],
       "usedTypes": [
         "PD2KeyBindSlot",
@@ -719,7 +719,7 @@
       ]
     },
     {
-      "name": "CMD_IsCommandBound",
+      "name": "IsCommandBound",
       "address": "00469d90",
       "lines": [
         {
@@ -729,7 +729,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_IsCommandBound"
+        "IsCommandBound"
       ],
       "usedTypes": [
         "PD2KeyBindSlot",
@@ -749,7 +749,7 @@
       ]
     },
     {
-      "name": "CMD_GetKeyNameForCommand",
+      "name": "GetKeyNameForCommand",
       "address": "00469de0",
       "lines": [
         {
@@ -759,7 +759,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_GetKeyNameForCommand",
+        "GetKeyNameForCommand",
         "GetLocaleString"
       ],
       "usedTypes": [
@@ -781,7 +781,7 @@
       ]
     },
     {
-      "name": "CMD_GetKeyDescForCommand",
+      "name": "GetKeyDescForCommand",
       "address": "0046a530",
       "lines": [
         {
@@ -791,9 +791,9 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_GetKeyDescForCommand",
+        "GetKeyDescForCommand",
         "GetLocaleString",
-        "CMD_GetKeyNameForCommand"
+        "GetKeyNameForCommand"
       ],
       "usedTypes": [
         "PD2KeyBindSlot",
@@ -844,7 +844,7 @@
       ]
     },
     {
-      "name": "INPUT_DispatchKeyCommand",
+      "name": "InputDispatchKeyCommand",
       "address": "0046a940",
       "lines": [
         {
@@ -854,7 +854,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "INPUT_DispatchKeyCommand",
+        "InputDispatchKeyCommand",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -874,7 +874,7 @@
       ]
     },
     {
-      "name": "CMD_ToggleKeyConfigMode",
+      "name": "ToggleKeyConfigMode",
       "address": "0046aa20",
       "lines": [
         {
@@ -884,7 +884,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_ToggleKeyConfigMode",
+        "ToggleKeyConfigMode",
         "GetHwnd",
         "MESSAGE_UnregisterEventHandlerBatch",
         "MESSAGE_RegisterEventHandlerBatch"
@@ -905,7 +905,7 @@
       ]
     },
     {
-      "name": "CMD_LoadUserKeyBindings",
+      "name": "LoadUserKeyBindings",
       "address": "0046aae0",
       "lines": [
         {
@@ -915,14 +915,14 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_LoadUserKeyBindings",
-        "GetKeyFileHandle",
+        "LoadUserKeyBindings",
+        "sGetKeyFileHandle",
         "memset",
         "ReadFileThunk",
         "Win32CloseHandle",
-        "CMD_RebuildDerivedBindings",
-        "CMD_LoadDefaultKeyBindings",
-        "CMD_WriteKeyFile"
+        "RebuildDerivedBindings",
+        "LoadDefaultKeyBindings",
+        "WriteKeyFile"
       ],
       "usedTypes": [
         "D2KeyBindStrc",
@@ -932,7 +932,7 @@
       "dh": "a06f1724"
     },
     {
-      "name": "CMD_InitKeyBindings",
+      "name": "InitKeyBindings",
       "address": "0046ac70",
       "lines": [
         {
@@ -942,8 +942,8 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_InitKeyBindings",
-        "CMD_LoadUserKeyBindings",
+        "InitKeyBindings",
+        "LoadUserKeyBindings",
         "GetHwnd",
         "MESSAGE_RegisterEventHandlerBatch"
       ],
@@ -953,7 +953,7 @@
       "dh": "5c8b8a61"
     },
     {
-      "name": "CMD_ExitKeyConfigMode",
+      "name": "ExitKeyConfigMode",
       "address": "0046acb0",
       "lines": [
         {
@@ -963,7 +963,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_ExitKeyConfigMode",
+        "ExitKeyConfigMode",
         "GetHwnd",
         "MESSAGE_UnregisterEventHandlerBatch"
       ],
@@ -973,7 +973,7 @@
       "dh": "f69edeec"
     },
     {
-      "name": "CMD_InitKeyConfigUI",
+      "name": "InitKeyConfigUI",
       "address": "0046ae50",
       "lines": [
         {
@@ -983,7 +983,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "CMD_InitKeyConfigUI",
+        "InitKeyConfigUI",
         "memset",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1018,7 +1018,7 @@
       ]
     },
     {
-      "name": "StaticInit_6caab0",
+      "name": "StaticInitUnknown1",
       "address": "006caab0",
       "lines": [
         {
@@ -1028,12 +1028,12 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "StaticInit_6caab0"
+        "StaticInitUnknown1"
       ],
       "dh": "dcff203b"
     },
     {
-      "name": "StaticInit_gwKeyNameBuffer",
+      "name": "StaticInitGwKeyNameBuffer",
       "address": "006caad0",
       "lines": [
         {
@@ -1043,7 +1043,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "StaticInit_gwKeyNameBuffer"
+        "StaticInitGwKeyNameBuffer"
       ],
       "dh": "ab815003"
     }

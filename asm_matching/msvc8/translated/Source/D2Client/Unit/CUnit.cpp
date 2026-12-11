@@ -1683,7 +1683,7 @@ void __fastcall CLIENT_TeleportUnitToPosition(D2UnitStrc * pUnit, int32_t nX, in
         }
       }
 
-      UI::Automap::AUTOMAP_SetRefreshDelay();
+      UI::Automap::SetRefreshDelay();
       if (pUnit == pPlayer) {
         Draw::Weather::WEATHER_ClearParticleArrays(bWarpFade);
       }
@@ -1774,7 +1774,7 @@ static void FreeAny(D2UnitStrc * pUnit) {
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
         if (pUnit->pHoverText) {
-          UI::Text::TEXT_FreeHoverText(pUnit->pHoverText);
+          UI::Text::FreeHoverText(pUnit->pHoverText);
           pUnit->pHoverText = 0;
         }
       Player::CLIENT_FreePlayerUnit(pUnit);
@@ -1782,7 +1782,7 @@ static void FreeAny(D2UnitStrc * pUnit) {
       break;
       case UNIT_MONSTER:
         if (pUnit->pHoverText) {
-          UI::Text::TEXT_FreeHoverText(pUnit->pHoverText);
+          UI::Text::FreeHoverText(pUnit->pHoverText);
           pUnit->pHoverText = 0;
         }
       Monster::FreeMonster(pUnit);
@@ -1795,7 +1795,7 @@ static void FreeAny(D2UnitStrc * pUnit) {
       break;
       case UNIT_OBJECT:
         if (pUnit->pHoverText) {
-          UI::Text::TEXT_FreeHoverText(pUnit->pHoverText);
+          UI::Text::FreeHoverText(pUnit->pHoverText);
           pUnit->pHoverText = 0;
         }
       Object::FreeObjectData(pUnit);
@@ -1814,7 +1814,7 @@ static void FreeAny(D2UnitStrc * pUnit) {
     GAME::SCmd::FreeServerCmd(pUnit);
     if (pUnit == pPlayerUnit) {
       if (pPlayerUnit) {
-        UI::ui::UI_FreeAllPanelAssets();
+        UI::ui::FreeAllPanelAssets();
       }
 
       pPlayerUnit = 0;
@@ -2088,7 +2088,7 @@ static void RemoveObject(int32_t nUnitGUID, eD2UnitType eUnitType, D2UnitStrc * 
       pPrevUnit->pListNext = pUnit->pListNext;
     }
     if (UnitGetType(pUnit) == UNIT_ITEM) {
-      UI::Inv::INV_ClearItemDescription(pUnit);
+      UI::Inv::ClearItemDescription(pUnit);
     }
 
     FreeAny(pUnit);
@@ -2498,7 +2498,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(D2UnitStrc * p)
 // 1.14d mac: 000fe9d5
 uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t nClickY, D2ObjectsTxt * pObjectsTxt) {
     int nMouseX = Cursor::GetMouseX();
-    switch (UI::Path::DRAW_GetTypeOfBorder()) {
+    switch (UI::Path::DrawGetTypeOfBorder()) {
       case 3:
         return 0;
       case 1:
@@ -2816,13 +2816,13 @@ void __stdcall CUNIT_UpdateClientFramesAndAI(D2UnitStrc * * pUnitHashTable) {
 
 void __fastcall HANDSHAKE_SetClientPlayerUnit(D2UnitStrc * pUnit) {
     if (CUnit::pPlayerUnit) {
-      UI::ui::UI_FreeAllPanelAssets();
+      UI::ui::FreeAllPanelAssets();
     }
     if (pUnit) {
       D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pUnit->pPath.pDynamicPath, 0);
       nD2PlayerClassID = (eD2PlayerClassID)CUnit::GetClassIdInline(pUnit);
       GAME::Game::GAMEDATA_SetClickModifier(0);
-      UI::ui::UI_LoadAllPanelAssets();
+      UI::ui::LoadAllPanelAssets();
     }
 
     CUnit::pPlayerUnit = pUnit;

@@ -499,10 +499,10 @@
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
         "HANDSHAKE_SetClientPlayerUnit",
-        "UI_FreeAllPanelAssets",
+        "FreeAllPanelAssets",
         "SetDirectionAndNewDirection",
         "GAMEDATA_SetClickModifier",
-        "UI_LoadAllPanelAssets"
+        "LoadAllPanelAssets"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -2130,7 +2130,7 @@
         "GetUnitSizeX",
         "GetFreeCoordinatesWithNeighboorRooms",
         "GetCollisionTypeAt",
-        "AUTOMAP_SetRefreshDelay",
+        "SetRefreshDelay",
         "WEATHER_ClearParticleArrays",
         "CLIENT_SendIdlePlayerMessage",
         "GetInstructionPointer",
@@ -2222,7 +2222,7 @@
         "FreeParticle",
         "IterateUnitSfxData",
         "MuteOrUnmuteUnitSounds",
-        "TEXT_FreeHoverText",
+        "FreeHoverText",
         "CLIENT_FreePlayerUnit",
         "FreeMonster",
         "FreeObjectData",
@@ -2233,7 +2233,7 @@
         "RemoveUnitFromRoom",
         "FreeEventList",
         "FreeServerCmd",
-        "UI_FreeAllPanelAssets",
+        "FreeAllPanelAssets",
         "Free"
       ],
       "usedTypes": [
@@ -2381,7 +2381,7 @@
       "namespace": "D2Client::UNIT::CUnit",
       "calledFunctions": [
         "RemoveObject",
-        "INV_ClearItemDescription",
+        "ClearItemDescription",
         "FreeAny"
       ],
       "usedTypes": [
@@ -2963,7 +2963,7 @@
       "calledFunctions": [
         "HitTestScreen",
         "GetMouseX",
-        "DRAW_GetTypeOfBorder",
+        "DrawGetTypeOfBorder",
         "CanInteractWith",
         "SKILL_IsTargetOwnedPet",
         "SKILL_IsTargetAlliedUnit",

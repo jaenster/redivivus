@@ -290,7 +290,7 @@ void __fastcall LOADING_AnimateProgressBar(int32_t nCurrentChunk, int32_t nTotal
         gnLoadingProgressRatio = ((nCurrentChunk + nStep) << 8) / nTotalChunks;
       }
 
-      UI::Draw::Draw_UI_LoadGame(0);
+      UI::Draw::UILoadGame(0);
       /* DWORD dwMilliseconds for Sleep */ Sleep(0xfa);
     }
 }

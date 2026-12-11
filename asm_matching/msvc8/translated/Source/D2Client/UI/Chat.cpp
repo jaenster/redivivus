@@ -58,29 +58,29 @@ static D2UIFlagInitStrc gUIFlagChatInit[4] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x102,
-        /* .pfHandler = */ &D2Client::UI::Chat::INPUT_HandleChatCharInput
+        /* .pfHandler = */ &D2Client::UI::Chat::InputHandleChatCharInput
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x26,
-        /* .pfHandler = */ &D2Client::UI::Chat::INPUT_HandleChatScroll
+        /* .pfHandler = */ &D2Client::UI::Chat::InputHandleChatScroll
     },
     {
         /* .eEventType = */ 0x3,
         /* .nMessageOrKeyCode = */ 0x28,
-        /* .pfHandler = */ &D2Client::UI::Chat::INPUT_HandleChatScroll
+        /* .pfHandler = */ &D2Client::UI::Chat::InputHandleChatScroll
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::Chat::CHAT_CheckChatboxBounds
+        /* .pfHandler = */ &D2Client::UI::Chat::CheckChatboxBounds
     }
 }; D2_STATIC_GUARD(gUIFlagChatInit, "gUIFlagChatInit");
 static D2UIFlagInitStrc g_UIFlagInitChatPanel[7] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x282,
-        /* .pfHandler = */ &D2Client::UI::Chat::INPUT_HandleIMENotify
+        /* .pfHandler = */ &D2Client::UI::Chat::InputHandleIMENotify
     },
     {
         /* .eEventType = */ 0x0,
@@ -100,17 +100,17 @@ static D2UIFlagInitStrc g_UIFlagInitChatPanel[7] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x284,
-        /* .pfHandler = */ &D2Client::UI::Chat::CHAT_ResetIMEState
+        /* .pfHandler = */ &D2Client::UI::Chat::ResetIMEState
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x285,
-        /* .pfHandler = */ &D2Client::UI::Chat::CHAT_ResetIMEState
+        /* .pfHandler = */ &D2Client::UI::Chat::ResetIMEState
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x283,
-        /* .pfHandler = */ &D2Client::UI::Chat::CHAT_ResetIMEState
+        /* .pfHandler = */ &D2Client::UI::Chat::ResetIMEState
     }
 }; D2_STATIC_GUARD(g_UIFlagInitChatPanel, "g_UIFlagInitChatPanel");
 static uint32_t gnChatHistoryScrollIndex = 0; D2_STATIC_GUARD(gnChatHistoryScrollIndex, "gnChatHistoryScrollIndex");
@@ -135,7 +135,7 @@ uint16_t gwcIMECompositionString[32] = {0}; D2_GLOBAL_GUARD(gwcIMECompositionStr
 
 namespace D2Client { namespace UI { namespace Chat {
 
-void __stdcall CHAT_InitEmpty_Unref_00477970() {
+void __stdcall InitEmpty() {
 
 }
 
@@ -258,7 +258,7 @@ namespace D2Client { namespace UI { namespace Chat {
 // Windows-only: the Mac build has no Imm* input method manager (its IME is Text Services Manager, MAC_SetTSMInputCallback).
 #else
 // @sourcefile .\UI\chat.cpp
-static void CHAT_HandleIMECandidateList(HIMC hImc) {
+static void sHandleIMECandidateList(HIMC hImc) {
     DWORD dwListCount;
     DWORD nAllocSize = ImmGetCandidateListCountA(hImc, &dwListCount);
     DWORD dwListSize = ImmGetCandidateListA(hImc, 0, (LPCANDIDATELIST)0x0, 0);
@@ -284,7 +284,7 @@ static void CHAT_HandleIMECandidateList(HIMC hImc) {
 // Windows-only: the Mac build has no Imm* input method manager (its IME is Text Services Manager, MAC_SetTSMInputCallback).
 #else
 // @sourcefile .\UI\chat.cpp
-void __stdcall INPUT_HandleIMENotify(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleIMENotify(D2UIMouseMsgStrc * pMsg) {
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
@@ -343,12 +343,12 @@ void __stdcall INPUT_HandleIMENotify(D2UIMouseMsgStrc * pMsg) {
         }
       case 5:
         if (gnLanguageCode == 9) {
-          CHAT_HandleIMECandidateList(hImc);
+          sHandleIMECandidateList(hImc);
           pMsg->bHandled = 1;
           pMsg->dwResult = 0;
         }
         if (gnLanguageCode == 8) {
-          CHAT_HandleIMECandidateList(hImc);
+          sHandleIMECandidateList(hImc);
           pMsg->bHandled = 1;
           pMsg->dwResult = 0;
         }
@@ -375,7 +375,7 @@ void __stdcall INPUT_HandleIMENotify(D2UIMouseMsgStrc * pMsg) {
         break;
       case 3:
         if (gnLanguageCode == 9) {
-          CHAT_HandleIMECandidateList(hImc);
+          sHandleIMECandidateList(hImc);
           pMsg->bHandled = 1;
           pMsg->dwResult = 0;
         }
@@ -396,7 +396,7 @@ void __stdcall INPUT_HandleIMENotify(D2UIMouseMsgStrc * pMsg) {
 #if !defined(_WIN32) && D2_MAC_CARBON
 // Windows-only: the Mac build has no Imm* input method manager (its IME is Text Services Manager, MAC_SetTSMInputCallback).
 #else
-uint8_t __stdcall CHAT_CheckIMELanguage() {
+uint8_t __stdcall CheckIMELanguage() {
     LANGID nLangId;
     if (gnLanguageCode == 9) {
       nLangId = GetSystemDefaultLangID();
@@ -417,7 +417,7 @@ uint8_t __stdcall CHAT_CheckIMELanguage() {
 }
 #endif
 
-void __stdcall CHAT_ResetIMEState(D2UIMouseMsgStrc * pMsg) {
+void __stdcall ResetIMEState(D2UIMouseMsgStrc * pMsg) {
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
 }
@@ -425,7 +425,7 @@ void __stdcall CHAT_ResetIMEState(D2UIMouseMsgStrc * pMsg) {
 #if !defined(_WIN32) && D2_MAC_CARBON
 // The Mac builds a TSM document for the Asian languages instead of querying the Win32 IME.
 // 1.14d mac: 0009e9bd
-void __stdcall CHAT_InitIME() {
+void __stdcall InitIME() {
     _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagChatInit, 4);
     gnLanguageCode = D2Lang::StrTable::strtable::GetLanguageCode();
     if (gnLanguageCode - 6 < 4) {
@@ -434,7 +434,7 @@ void __stdcall CHAT_InitIME() {
     }
 }
 #else
-void __stdcall CHAT_InitIME() {
+void __stdcall InitIME() {
     _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagChatInit, 4);
     gnLanguageCode = D2Lang::StrTable::strtable::GetLanguageCode();
     if (gnLanguageCode != 6 && gnLanguageCode != 9 && gnLanguageCode != 8 && gnLanguageCode != 7 && gnLanguageCode != 0xc) {
@@ -442,7 +442,7 @@ void __stdcall CHAT_InitIME() {
     }
 
     gbChatInputEnabled = 0;
-    if (!CHAT_CheckIMELanguage()) {
+    if (!CheckIMELanguage()) {
       return;
     }
 
@@ -526,7 +526,7 @@ void __stdcall CHAT_InitIME() {
 // The Mac has no Imm* input method manager: it drops the chat handlers and, for the Asian
 // languages, the Text Services Manager document and its input hook.
 // 1.14d mac: 0009ebad (CHAT_ShutdownInput in the Mac database)
-void __stdcall CHAT_ShutdownIME() {
+void __stdcall ShutdownIME() {
     _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagChatInit, 4);
     if ((unsigned)(gnLanguageCode - 6) < 4) {
       ::MAC_DisposeTSMDocument();
@@ -535,7 +535,7 @@ void __stdcall CHAT_ShutdownIME() {
 }
 #else
 // @sourcefile .\UI\chat.cpp
-void __stdcall CHAT_ShutdownIME() {
+void __stdcall ShutdownIME() {
     DWORD dwSentenceMode;
     _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagChatInit, 4);
     if (!gbChatInputEnabled) {
@@ -568,7 +568,7 @@ void __stdcall CHAT_ShutdownIME() {
 #endif
 
 // 1.14d mac: 000a01d3
-static int32_t __stdcall CHAT_CompareCaseInsensitive(char * szText1, char * szText2) {
+static int32_t __stdcall sCompareCaseInsensitive(char * szText1, char * szText2) {
     int nUpper1;
     int nUpper2;
     char cCur;
@@ -601,11 +601,11 @@ static int32_t __stdcall CHAT_CompareCaseInsensitive(char * szText1, char * szTe
     return (uint32_t)(nComparison > 0) * 2 - 1;
 }
 
-static void CHAT_DrawCursor(int32_t nPosY, int32_t nPosX, int32_t nColor) {
+static void sDrawCursor(int32_t nPosY, int32_t nPosX, int32_t nColor) {
     // Static local variables (originally global data)
-    static uint16_t gnIMECursorBlinkDuration = 0x1f4; D2_STATIC_GUARD(gnIMECursorBlinkDuration, "D2Client::UI::Chat::CHAT_DrawCursor::gnIMECursorBlinkDuration");
-    static uint32_t gnIMECursorVisible = 0x1; D2_STATIC_GUARD(gnIMECursorVisible, "D2Client::UI::Chat::CHAT_DrawCursor::gnIMECursorVisible");
-    static unsigned int gnIMECursorBlinkTime; D2_STATIC_GUARD_BSS(gnIMECursorBlinkTime, "D2Client::UI::Chat::CHAT_DrawCursor::gnIMECursorBlinkTime");
+    static uint16_t gnIMECursorBlinkDuration = 0x1f4; D2_STATIC_GUARD(gnIMECursorBlinkDuration, "D2Client::UI::Chat::sDrawCursor::gnIMECursorBlinkDuration");
+    static uint32_t gnIMECursorVisible = 0x1; D2_STATIC_GUARD(gnIMECursorVisible, "D2Client::UI::Chat::sDrawCursor::gnIMECursorVisible");
+    static unsigned int gnIMECursorBlinkTime; D2_STATIC_GUARD_BSS(gnIMECursorBlinkTime, "D2Client::UI::Chat::sDrawCursor::gnIMECursorBlinkTime");
 
     if (gnIMECursorVisible == 1) {
       D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xd4c), nPosX + 0x83, nPosY, nColor, 0);
@@ -628,15 +628,15 @@ static void CHAT_DrawCursor(int32_t nPosY, int32_t nPosX, int32_t nColor) {
 }
 
 // 1.14d mac: 0009ebfe
-void __stdcall CHAT_InitEmpty() {
+void __stdcall InitEmpty2() {
 
 }
 
-void __stdcall CHAT_ShutdownEmpty() {
+void __stdcall ShutdownEmpty() {
 
 }
 
-void __stdcall CHAT_DrawIMEComposition(int32_t nPosX, int32_t nPosY) {
+void __stdcall DrawIMEComposition(int32_t nPosX, int32_t nPosY) {
     int32_t nWidthComposition = 0;
     int32_t nX = nPosX;
     int32_t nY = nPosY;
@@ -662,13 +662,13 @@ void __stdcall CHAT_DrawIMEComposition(int32_t nPosX, int32_t nPosY) {
       D2Win::Src::D2WinFont::D2WinFontDrawText(gwcIMECompositionString, nX + nWidthComposition, nY, 4, 0);
     }
 
-    CHAT_DrawCursor(nY, nLen + nX - 0x83 + nWidthComposition, 4);
+    sDrawCursor(nY, nLen + nX - 0x83 + nWidthComposition, 4);
 }
 
 #if !defined(_WIN32) && D2_MAC_CARBON
 // Windows-only: the Mac build has no Imm* input method manager (its IME is Text Services Manager, MAC_SetTSMInputCallback).
 #else
-void __stdcall CHAT_DrawIMECandidates() {
+void __stdcall DrawIMECandidates() {
     if (!gpIMECandidateList) {
       return;
     }
@@ -721,7 +721,7 @@ void __stdcall CHAT_DrawIMECandidates() {
 #endif
 
 // 1.14d mac: 0009ec08
-void __stdcall DRAW_UI_ChatInput() {
+void __stdcall DrawChatInput() {
     const int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
     if (gbChatInputEnabled) {
       uint16_t wszModeLabel[20];
@@ -736,7 +736,7 @@ void __stdcall DRAW_UI_ChatInput() {
           wszModeLabel[1] = 0x6f22;
           wszModeLabel[2] = 0;
           D2Win::Src::D2WinFont::D2WinFontDrawText(wszModeLabel, 0x14, Inv::ScreenSizeY - 0x80, 0, 0);
-          CHAT_DrawIMECandidates();
+          DrawIMECandidates();
           break;
         case 1:
           wszModeLabel[0] = 0xd55c;
@@ -783,7 +783,7 @@ void __stdcall DRAW_UI_ChatInput() {
 
         D2TextLineStrc* pWrapNext = pWrapLine->pNext;
         if (!pWrapNext && gbChatInputEnabled && gaChatInputBuffer) {
-          CHAT_DrawIMEComposition(D2Win::Src::D2WinFont::DrawText0(pWrapLine->wszLine) + 0x83, 15 * nLineIdx + Inv::ScreenSizeY - 0x58);
+          DrawIMEComposition(D2Win::Src::D2WinFont::DrawText0(pWrapLine->wszLine) + 0x83, 15 * nLineIdx + Inv::ScreenSizeY - 0x58);
         }
 
         ++nLineIdx;
@@ -795,22 +795,22 @@ void __stdcall DRAW_UI_ChatInput() {
         nCursorLineIdx = nLineIdx - 1 > 2 ? 2 : nLineIdx - 1;
       }
     } else if (gbChatInputEnabled && gaChatInputBuffer) {
-      CHAT_DrawIMEComposition(0x83, Inv::ScreenSizeY - 0x58);
+      DrawIMEComposition(0x83, Inv::ScreenSizeY - 0x58);
     }
 
     if (!gbChatInputEnabled || !gaChatInputBuffer) {
-      CHAT_DrawCursor(15 * nCursorLineIdx + Inv::ScreenSizeY - 0x58, nCursorX, 0);
+      sDrawCursor(15 * nCursorLineIdx + Inv::ScreenSizeY - 0x58, nCursorX, 0);
     }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
 
-void __stdcall CHAT_RestoreFromHistory() {
+void __stdcall RestoreFromHistory() {
     memcpy(gwszChatInputText, gaChatHistoryBuffer[gnChatHistoryScrollIndex], sizeof(gwszChatInputText));
     gnChatInputTextCursorPosition = D2Lang::Unicode::UNISYS::strlen(gaChatHistoryBuffer[gnChatHistoryScrollIndex]);
 }
 
-static void __fastcall CHAT_AddToHistory(uint16_t * pwSrc) {
+static void __fastcall AddToHistory(uint16_t * pwSrc) {
     if (gnChatHistoryFillCount != 8) {
       if (gnChatHistoryFillCount) {
         gnChatHistoryReadIndex--;
@@ -833,7 +833,7 @@ static void __fastcall CHAT_AddToHistory(uint16_t * pwSrc) {
 }
 
 // 1.14d mac: 0009f0f1
-void __stdcall CHAT_ScrollHistory(int32_t nDirection) {
+void __stdcall ScrollHistory(int32_t nDirection) {
     const int nOldIndex = gnChatHistoryScrollIndex;
     gnChatHistoryScrollIndex += nDirection;
     int nNewIndex = gnChatHistoryScrollIndex;
@@ -848,7 +848,7 @@ void __stdcall CHAT_ScrollHistory(int32_t nDirection) {
     }
 }
 
-BOOL __stdcall CHAT_ParseCommand(char * * ppszText, uint8_t * pbCommandType, char * szOutParam) {
+BOOL __stdcall ParseCommand(char * * ppszText, uint8_t * pbCommandType, char * szOutParam) {
     // Static local variables (originally global data)
     static D2ChatCommandStrc gaChatCommandTable[3] = {
     {
@@ -869,7 +869,7 @@ BOOL __stdcall CHAT_ParseCommand(char * * ppszText, uint8_t * pbCommandType, cha
         /* .bTakesParameter = */ 0x1,
         /* .bAllowedInSinglePlayer = */ 0x0
     }
-}; D2_STATIC_GUARD(gaChatCommandTable, "D2Client::UI::Chat::CHAT_ParseCommand::gaChatCommandTable");
+}; D2_STATIC_GUARD(gaChatCommandTable, "D2Client::UI::Chat::ParseCommand::gaChatCommandTable");
 
     char szInputCopy[0x100];
     char szToken[0x104];
@@ -933,7 +933,7 @@ BOOL __stdcall CHAT_ParseCommand(char * * ppszText, uint8_t * pbCommandType, cha
 }
 
 // 1.14d mac: 0009efb8
-void __stdcall CHAT_CheckChatboxBounds(D2UIMouseMsgStrc * pMsg) {
+void __stdcall CheckChatboxBounds(D2UIMouseMsgStrc * pMsg) {
     if (!((int)(uint32_t)pMsg->uLParam.sMousePos.nMouseY > Inv::ScreenSizeY - 0x31)) {
       return;
     }
@@ -942,7 +942,7 @@ void __stdcall CHAT_CheckChatboxBounds(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 0009effb
-void __stdcall INPUT_HandleChatScroll(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleChatScroll(D2UIMouseMsgStrc * pMsg) {
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
@@ -953,20 +953,20 @@ void __stdcall INPUT_HandleChatScroll(D2UIMouseMsgStrc * pMsg) {
     switch (pMsg->nWParam) {
       case 0x26:
         {
-          CHAT_RestoreFromHistory();
-          CHAT_ScrollHistory(1);
+          RestoreFromHistory();
+          ScrollHistory(1);
           break;
         }
       case 0x28:
         {
-          CHAT_ScrollHistory(-1);
-          CHAT_RestoreFromHistory();
+          ScrollHistory(-1);
+          RestoreFromHistory();
           return;
         }
     }
 }
 
-bool __fastcall CHAT_IsWideStringASCII(uint16_t * wszText) {
+bool __fastcall IsWideStringASCII(uint16_t * wszText) {
     int i;
     int32_t nLength = D2Lang::Unicode::UNISYS::strlen(wszText);
     for (i = 0; i < nLength; i++) {
@@ -979,7 +979,7 @@ bool __fastcall CHAT_IsWideStringASCII(uint16_t * wszText) {
 }
 
 // 1.14d mac: 0009fd27
-void __stdcall CHAT_InitHistoryIndices() {
+void __stdcall InitHistoryIndices() {
     gnChatHistoryReadIndex = 7;
     gnChatHistoryWriteIndex = 7;
     gnChatHistoryScrollIndex = 0;
@@ -987,7 +987,7 @@ void __stdcall CHAT_InitHistoryIndices() {
     gnChatInputTextCursorPosition = 0;
 }
 
-static char * CHAT_ExtractWhisperTarget(char * szText) {
+static char * sExtractWhisperTarget(char * szText) {
     char* pszWhisperName;
     char* pszStarPos = Storm::Source::SSTR::SStrChr(szText, '*');
     if (!(!pszStarPos || (pszWhisperName = pszStarPos + 1 , pszStarPos[1] == '\0'))) {
@@ -998,7 +998,7 @@ static char * CHAT_ExtractWhisperTarget(char * szText) {
     return pszWhisperName;
 }
 
-static void CHAT_ExtractWhisperPrefix(char * szInput, char * szOutPrefix) {
+static void sExtractWhisperPrefix(char * szInput, char * szOutPrefix) {
     if (*szInput == '*') {
       Storm::Source::SSTR::SStrCopy(szOutPrefix, szInput, 0x7fffffff);
       return;
@@ -1017,7 +1017,7 @@ static void CHAT_ExtractWhisperPrefix(char * szInput, char * szOutPrefix) {
 }
 
 // 1.14d mac: 0009fd63
-void __stdcall CHAT_ClearInput() {
+void __stdcall ClearInput() {
     memset(gwszChatInputText, 0, 0x202);
     gnChatInputTextCursorPosition = 0;
     gnChatInputTextLength = 0;
@@ -1025,7 +1025,7 @@ void __stdcall CHAT_ClearInput() {
 
 // Routes incoming BNet chat packet by type - handles whispers, emotes, broadcasts, system messages
 // 1.14d mac: 0009fdb6
-BOOL __stdcall CHAT_ProcessBattleNetMessage() {
+BOOL __stdcall ProcessBattleNetMessage() {
     D2BNetClientCallbacksStrc* pCallbacks = ClientModeInGame::CLIENT_GetBNetClientCallbacks();
     if (!pCallbacks) {
       return 0;
@@ -1063,9 +1063,9 @@ BOOL __stdcall CHAT_ProcessBattleNetMessage() {
         case 10: {
           char szWhisperPrefix[340];
           char szSenderLabel[340];
-          CHAT_ExtractWhisperPrefix(szSender, szWhisperPrefix);
-          if (szWhisperPrefix[0] && (szWhisperPrefix[0] != '*' || strcmp(CHAT_ExtractWhisperTarget(szWhisperPrefix), CHAT_ExtractWhisperTarget(szSender)))) {
-            sprintf(szSenderLabel, "%s (*%s)", szWhisperPrefix, CHAT_ExtractWhisperTarget(szSender));
+          sExtractWhisperPrefix(szSender, szWhisperPrefix);
+          if (szWhisperPrefix[0] && (szWhisperPrefix[0] != '*' || strcmp(sExtractWhisperTarget(szWhisperPrefix), sExtractWhisperTarget(szSender)))) {
+            sprintf(szSenderLabel, "%s (*%s)", szWhisperPrefix, sExtractWhisperTarget(szSender));
           } else {
             sprintf(szSenderLabel, "%s", szWhisperPrefix);
           }
@@ -1080,7 +1080,7 @@ BOOL __stdcall CHAT_ProcessBattleNetMessage() {
             D2Lang::Unicode::UNISYS::sprintf(0x153, wszFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x14d4), wszPrefixW, wszMessageW);
           }
           wszFormatted[0x153] = L'\0';
-          Text::TEXT_PrintGameString(wszFormatted, 2);
+          Text::PrintGameString(wszFormatted, 2);
           break;
         }
         case 1:
@@ -1111,7 +1111,7 @@ BOOL __stdcall CHAT_ProcessBattleNetMessage() {
 
           D2Lang::Unicode::UNISYS::toUnicode(wszPrefixW, wszMessageW);
           wszPrefixW[0x153] = L'\0';
-          Text::TEXT_PrintGameString(wszPrefixW, 3);
+          Text::PrintGameString(wszPrefixW, 3);
           break;
         }
       }
@@ -1121,14 +1121,14 @@ BOOL __stdcall CHAT_ProcessBattleNetMessage() {
 }
 
 // 1.14d mac: 000a04f0
-static BOOL CHAT_HandleResignCommand(char * szInput, char * szCommandName) {
+static BOOL sHandleResignCommand(char * szInput, char * szCommandName) {
     char szUsageMessage[256];
     MessageStrc MStack_124;
     char cScanChar;
     char* pScan;
     int nStrLen;
     nStrLen = (int)strlen(szCommandName);
-    int32_t nCompareResult = CHAT_CompareCaseInsensitive(szInput, szCommandName);
+    int32_t nCompareResult = sCompareCaseInsensitive(szInput, szCommandName);
     if (nCompareResult || szInput[(int)nStrLen] != ' ' && szInput[(int)nStrLen] != '\0') {
       return 0;
     }
@@ -1146,7 +1146,7 @@ static BOOL CHAT_HandleResignCommand(char * szInput, char * szCommandName) {
       pScan = szUsageMessage;
       char* pdwMsgDst = MStack_124.message;
       memcpy(pdwMsgDst, pScan, 0x100);
-      Text::TEXT_ProcessChatMessage(&MStack_124);
+      Text::ProcessChatMessage(&MStack_124);
       return 1;
     }
 
@@ -1159,9 +1159,9 @@ static BOOL CHAT_HandleResignCommand(char * szInput, char * szCommandName) {
 }
 
 // 1.14d mac: 000a0289
-static BOOL __stdcall CHAT_HandleWhisperCommand(int32_t bInGame, char * szInput, char * szCommandName) {
+static BOOL __stdcall sHandleWhisperCommand(int32_t bInGame, char * szInput, char * szCommandName) {
     // Static local variables (originally global data)
-    static char gszChatWhisperTargetName[2] = " "; D2_STATIC_GUARD(gszChatWhisperTargetName, "D2Client::UI::Chat::CHAT_HandleWhisperCommand::gszChatWhisperTargetName");
+    static char gszChatWhisperTargetName[2] = " "; D2_STATIC_GUARD(gszChatWhisperTargetName, "D2Client::UI::Chat::sHandleWhisperCommand::gszChatWhisperTargetName");
 
     D2BNetClientCallbacksStrc* pCallbacks;
     char szMessageText[256];
@@ -1173,7 +1173,7 @@ static BOOL __stdcall CHAT_HandleWhisperCommand(int32_t bInGame, char * szInput,
     int nStrLen;
     nStrLen = (int)strlen(szCommandName);
     int32_t nCompareResult;
-    nCompareResult = CHAT_CompareCaseInsensitive(szInput, szCommandName);
+    nCompareResult = sCompareCaseInsensitive(szInput, szCommandName);
     if (nCompareResult || szInput[(int)nStrLen] != ' ' && szInput[(int)nStrLen] != '\0') {
       return 0;
     }
@@ -1209,7 +1209,7 @@ static BOOL __stdcall CHAT_HandleWhisperCommand(int32_t bInGame, char * szInput,
       pScan = sWhisperPacket.szMsg + 0xd;
       char* pdwMsgDst = MStack_334.message;
       memcpy(pdwMsgDst, pScan, 0x100);
-      Text::TEXT_ProcessChatMessage(&MStack_334);
+      Text::ProcessChatMessage(&MStack_334);
       return 1;
     }
 
@@ -1244,7 +1244,7 @@ static BOOL __stdcall CHAT_HandleWhisperCommand(int32_t bInGame, char * szInput,
 }
 
 // 1.14d mac: 000a024d
-static void __stdcall CHAT_ExtractCommandParameter(int32_t nMaxLength, char * szInput, char * szOutParam) {
+static void __stdcall sExtractCommandParameter(int32_t nMaxLength, char * szInput, char * szOutParam) {
     char* pSpace = Storm::Source::SSTR::SStrChr(szInput, ' ');
     if (pSpace) {
       Storm::Source::SSTR::SStrCopy(szOutParam, pSpace + 1, nMaxLength);
@@ -1291,15 +1291,15 @@ static void __fastcall ChatCommandProcessor(uint16_t * pwInputMessage, int, char
       sChatPacket.nMsgType = 1;
       sChatPacket.nCmd = 0x15;
       sChatPacket.nIMEMode = (uint8_t)gnLanguageCode;
-      if (!gbChatInputEnabled || CHAT_IsWideStringASCII(pwInputMessage)) {
-        if (CHAT_ParseCommand(&pszCursor, &sChatPacket.nMsgType, sChatPacket.szTarget) && !sChatPacket.nMsgType) {
+      if (!gbChatInputEnabled || IsWideStringASCII(pwInputMessage)) {
+        if (ParseCommand(&pszCursor, &sChatPacket.nMsgType, sChatPacket.szTarget) && !sChatPacket.nMsgType) {
           sChatPacket.nCmd = 0x14;
         }
 
         pszInput = pszCursor;
       }
 
-      if (!CHAT_CompareCaseInsensitive(pszInput, "/ignorepersist")) {
+      if (!sCompareCaseInsensitive(pszInput, "/ignorepersist")) {
         ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
         D2Common::Chat::Ignorelist::GetIgnorelist()->SavePersistentSetting(!pIgnoreList->GetPersistentSetting());
         uint16_t wszText[0x104];
@@ -1312,8 +1312,8 @@ static void __fastcall ChatCommandProcessor(uint16_t * pwInputMessage, int, char
           D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba2));
         }
 
-        Text::TEXT_PrintGameString(wszText, 3);
-      } else if (!CHAT_CompareCaseInsensitive(pszInput, "/ignore ") || !CHAT_CompareCaseInsensitive(pszInput, "/squelch ")) {
+        Text::PrintGameString(wszText, 3);
+      } else if (!sCompareCaseInsensitive(pszInput, "/ignore ") || !sCompareCaseInsensitive(pszInput, "/squelch ")) {
         uint16_t wszText[0x208];
         Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x208, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         uint16_t wszLine[0x208];
@@ -1321,7 +1321,7 @@ static void __fastcall ChatCommandProcessor(uint16_t * pwInputMessage, int, char
         uint16_t wszName[0x22];
         Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x22, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         char szName[0x11];
-        CHAT_ExtractCommandParameter(sizeof(szName), pszInput, szName);
+        sExtractCommandParameter(sizeof(szName), pszInput, szName);
         if (Storm::Source::SSTR::SStrCmpI(&szName[1], ClientModeInGame::D2IniData_client->szLastBnetAccount, 0x7fffffff)) {
           D2Lang::toUnicode(wszLine, "<BattleNet>: ", 0x208);
           D2Lang::toUnicode(wszName, szName, 0x22);
@@ -1335,8 +1335,8 @@ static void __fastcall ChatCommandProcessor(uint16_t * pwInputMessage, int, char
           D2Lang::Unicode::UNISYS::toUnicode(wszLine, wszText);
         }
 
-        Text::TEXT_PrintGameString(wszLine, 3);
-      } else if (!CHAT_CompareCaseInsensitive(pszInput, "/unignore ") || !CHAT_CompareCaseInsensitive(pszInput, "/unsquelch ")) {
+        Text::PrintGameString(wszLine, 3);
+      } else if (!sCompareCaseInsensitive(pszInput, "/unignore ") || !sCompareCaseInsensitive(pszInput, "/unsquelch ")) {
         uint16_t wszText[0x208];
         Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x208, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         uint16_t wszLine[0x208];
@@ -1344,7 +1344,7 @@ static void __fastcall ChatCommandProcessor(uint16_t * pwInputMessage, int, char
         uint16_t wszName[0x22];
         Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x22, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         char szName[0x11];
-        CHAT_ExtractCommandParameter(sizeof(szName), pszInput, szName);
+        sExtractCommandParameter(sizeof(szName), pszInput, szName);
         D2Lang::toUnicode(wszLine, "<BattleNet>: ", 0x208);
         D2Lang::toUnicode(wszName, szName, 0x22);
         ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
@@ -1355,12 +1355,12 @@ static void __fastcall ChatCommandProcessor(uint16_t * pwInputMessage, int, char
         }
 
         D2Lang::Unicode::UNISYS::toUnicode(wszLine, wszText);
-        Text::TEXT_PrintGameString(wszLine, 3);
-      } else if (!CHAT_CompareCaseInsensitive(pszInput, "/filtermsg ")) {
+        Text::PrintGameString(wszLine, 3);
+      } else if (!sCompareCaseInsensitive(pszInput, "/filtermsg ")) {
         uint16_t wszText[0x208];
         Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x208, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         char szFilter[0x104];
-        CHAT_ExtractCommandParameter(sizeof(szFilter), pszInput, szFilter);
+        sExtractCommandParameter(sizeof(szFilter), pszInput, szFilter);
         D2Lang::toUnicode(wszText, "<BattleNet>: ", 0x208);
         ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
         if (pIgnoreList->AddByAccountName(szFilter)) {
@@ -1369,12 +1369,12 @@ static void __fastcall ChatCommandProcessor(uint16_t * pwInputMessage, int, char
           D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba8));
         }
 
-        Text::TEXT_PrintGameString(wszText, 3);
-      } else if (!CHAT_CompareCaseInsensitive(pszInput, "/unfiltermsg ")) {
+        Text::PrintGameString(wszText, 3);
+      } else if (!sCompareCaseInsensitive(pszInput, "/unfiltermsg ")) {
         uint16_t wszText[0x104];
         Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x104, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         char szFilter[0x104];
-        CHAT_ExtractCommandParameter(sizeof(szFilter), pszInput, szFilter);
+        sExtractCommandParameter(sizeof(szFilter), pszInput, szFilter);
         D2Lang::toUnicode(wszText, "<BattleNet>: ", 0x208);
         ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
         if (pIgnoreList->RemoveByAccountName(szFilter)) {
@@ -1383,14 +1383,14 @@ static void __fastcall ChatCommandProcessor(uint16_t * pwInputMessage, int, char
           D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2baa));
         }
 
-        Text::TEXT_PrintGameString(wszText, 3);
-      } else if (sChatPacket.nMsgType == 3 && (!gbChatInputEnabled || CHAT_IsWideStringASCII(pwInputMessage))) {
-        if (!CHAT_HandleWhisperCommand(1, pszInput, "/msg")
-            && !CHAT_HandleWhisperCommand(1, pszInput, "/m")
-            && !CHAT_HandleWhisperCommand(1, pszInput, "/whisper")
-            && !CHAT_HandleWhisperCommand(1, pszInput, "/w")
-            && !CHAT_HandleResignCommand(pszInput, "/help")
-            && !CHAT_HandleResignCommand(pszInput, "/?")) {
+        Text::PrintGameString(wszText, 3);
+      } else if (sChatPacket.nMsgType == 3 && (!gbChatInputEnabled || IsWideStringASCII(pwInputMessage))) {
+        if (!sHandleWhisperCommand(1, pszInput, "/msg")
+            && !sHandleWhisperCommand(1, pszInput, "/m")
+            && !sHandleWhisperCommand(1, pszInput, "/whisper")
+            && !sHandleWhisperCommand(1, pszInput, "/w")
+            && !sHandleResignCommand(pszInput, "/help")
+            && !sHandleResignCommand(pszInput, "/?")) {
           D2BNetClientCallbacksStrc* pBNetCallbacks = ClientModeInGame::CLIENT_GetBNetClientCallbacks();
           if (pBNetCallbacks) {
             pBNetCallbacks->pfnSendChatCommand((uint8_t*)pszInput);
@@ -1416,7 +1416,7 @@ static inline BOOL UNICODE_IsWhitespace(const uint16_t * pwChar) {
 }
 
 // 1.14d mac: 0009f13d
-void __stdcall INPUT_HandleChatCharInput(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleChatCharInput(D2UIMouseMsgStrc * pMsg) {
     if (gnChatInputTextLength < 1) {
       return;
     }
@@ -1443,7 +1443,7 @@ void __stdcall INPUT_HandleChatCharInput(D2UIMouseMsgStrc * pMsg) {
           break;
         }
 
-        CHAT_AddToHistory(gwszChatInputText + nScanIdx);
+        AddToHistory(gwszChatInputText + nScanIdx);
         char szMultiByteText[260];
 #if !defined(_WIN32) && D2_MAC_CARBON
 #define CHAT_INPUT_TO_MULTIBYTE() MAC_ConvertUnicodeToText((const char*)gwszChatInputText, szMultiByteText, D2Lang::Unicode::UNISYS::strlen(gwszChatInputText), 0x101, -0x80)
@@ -1499,13 +1499,13 @@ void __stdcall INPUT_HandleChatCharInput(D2UIMouseMsgStrc * pMsg) {
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
-void StaticInit_gwszChatInputText() {
+void StaticInitGwszChatInputText() {
     for (size_t i = 0; i < sizeof(gwszChatInputText) / sizeof(gwszChatInputText[0]); ++i) {
       gwszChatInputText[i] = 0;
     }
 }
 
-void StaticInit_gaChatHistoryBuffer() {
+void StaticInitGaChatHistoryBuffer() {
     for (int nEntry = 0; nEntry < 8; nEntry++) {
       for (int nChar = 0; nChar < 0x101; nChar++) {
         gaChatHistoryBuffer[nEntry][nChar] = 0;
@@ -1513,13 +1513,13 @@ void StaticInit_gaChatHistoryBuffer() {
     }
 }
 
-void StaticInit_gwcIMECompositionString() {
+void StaticInitGwcIMECompositionString() {
     for (int iFill = 0; iFill < 32; iFill++) {
       gwcIMECompositionString[iFill] = L'\0';
     }
 }
 
-void StaticInit_gwcImeCompositionBuffer() {
+void StaticInitGwcImeCompositionBuffer() {
     for (int iFill = 0; iFill < 32; iFill++) {
       gwcImeCompositionBuffer[iFill] = L'\0';
     }

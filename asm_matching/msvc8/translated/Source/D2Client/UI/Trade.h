@@ -20,17 +20,17 @@ namespace D2Client { namespace UI { namespace Trade {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 int __stdcall ConfirmExchange();
-int __stdcall TRADE_GetPlayerGoldAmount();
+int __stdcall GetPlayerGoldAmount();
 int __stdcall DrawAgreeToTrade();
-int __stdcall TRADE_GetPartnerGoldAmount();
-void __stdcall TRADE_HandleTradeCancel();
-void __stdcall TRADE_CloseTrade();
-void __fastcall NET_D2GS_CLIENT_Incoming0x77_TRADEREQUEST(uint8_t * pBytes);
-void __fastcall TRADE_HandleTradeGoldUpdate(uint8_t * pPacket);
-uint16_t * __stdcall TRADE_GetTradeWindowPtr();
+int __stdcall GetPartnerGoldAmount();
+void __stdcall HandleTradeCancel();
+void __stdcall CloseTrade();
+void __fastcall SCmdTradeRequest(uint8_t * pBytes);
+void __fastcall HandleTradeGoldUpdate(uint8_t * pPacket);
+uint16_t * __stdcall GetTradeWindowPtr();
 void __fastcall AcceptTrade(int32_t nUnused);
 void __stdcall CancelTrade();
-void StaticInit_gwszTradePartnerName();
+void StaticInitGwszTradePartnerName();
 #endif // D2_MODULE_D2Client
 
 }}} // namespace D2Client::UI::Trade

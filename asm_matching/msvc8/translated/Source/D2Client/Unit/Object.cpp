@@ -1220,12 +1220,12 @@ bool __fastcall OBJECT_ClientFn_RemoveWhenPlayerFar(D2UnitStrc * pUnit) {
     return true;
 }
 
-// ClientFn 0xc handler, slot 12 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). If the unit is not in mode NU, calls QUESTLOG_PlayActBossCinematic.
+// ClientFn 0xc handler, slot 12 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). If the unit is not in mode NU, calls PlayActBossCinematic.
 // Provenance: 1.14d asm 004bdbf0.
 // 1.14d mac: 001205bb
 bool __fastcall OBJECT_ClientFn_PlayActBossCinematic(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eAnimMode.ePlayerMode != Death) {
-      UI::QuestLog::QUESTLOG_PlayActBossCinematic();
+      UI::QuestLog::PlayActBossCinematic();
     }
 
     return true;
@@ -1256,12 +1256,12 @@ bool __fastcall OBJECT_ClientFn_RiteOfPassageAncients(D2UnitStrc * pUnit) {
     return true;
 }
 
-// ClientFn 0x8 handler, slot 8 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). If the unit is not in mode NU, calls QUESTLOG_PlayLevelUpCinematic.
+// ClientFn 0x8 handler, slot 8 of gpObjectClientFunctionDispatchTable (called by OBJECT_ExecuteClientFunction). If the unit is not in mode NU, calls PlayLevelUpCinematic.
 // Provenance: 1.14d asm 004bdca0.
 // 1.14d mac: 00120467
 bool __fastcall OBJECT_ClientFn_PlayLevelUpCinematic(D2UnitStrc * pUnit) {
     if (pUnit && pUnit->eAnimMode.ePlayerMode != Death) {
-      UI::QuestLog::QUESTLOG_PlayLevelUpCinematic();
+      UI::QuestLog::PlayLevelUpCinematic();
     }
 
     return true;
@@ -1337,12 +1337,12 @@ bool __fastcall OBJECT_ClientFn_OperateToOpened(D2UnitStrc * pUnit) {
 // 1.14d mac: 001207ee
 bool __fastcall OBJECT_ClientFn_Zoo(D2UnitStrc * pUnit) {
     int nSpawnY;
-    uint8_t byZooSpawnFlag = UI::QuestLog::QUESTLOG_GetZooSpawnFlag();
+    uint8_t byZooSpawnFlag = UI::QuestLog::GetZooSpawnFlag();
     if (byZooSpawnFlag == '\0') {
       return true;
     }
 
-    bool bFoundZooDummy = UI::QuestLog::QUESTLOG_FindZooDummyMonster();
+    bool bFoundZooDummy = UI::QuestLog::FindZooDummyMonster();
     if (bFoundZooDummy) {
       return true;
     }
@@ -1366,7 +1366,7 @@ bool __fastcall OBJECT_ClientFn_Zoo(D2UnitStrc * pUnit) {
       nSpawnX = 0;
     }
 
-    UI::QuestLog::QUESTLOG_SpawnZooDummyMonsters(nSpawnX, nSpawnY);
+    UI::QuestLog::SpawnZooDummyMonsters(nSpawnX, nSpawnY);
     return true;
 }
 

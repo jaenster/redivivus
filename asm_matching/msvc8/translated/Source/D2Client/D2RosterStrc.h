@@ -33,7 +33,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2RosterStrc {
     /* 0x00 */ char szRosterName[16];
     /* 0x10 */ int nRosterGUID;
     /* 0x14 */ int nHpPercent;
-    /* 0x18 */ int nArenaScore; // Arena PvP score, set via packet 0x65, displayed by UI_DrawArenaKillCount at (600,25)
+    /* 0x18 */ int nArenaScore; // Arena PvP score, set via packet 0x65, displayed by DrawArenaKillCount at (600,25)
     /* 0x1C */ int nCharType;
     /* 0x20 */ uint16_t nUnitLevel;
     /* 0x22 */ uint16_t nPartyId;

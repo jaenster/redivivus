@@ -18,7 +18,7 @@
       ]
     },
     {
-      "name": "WAYPOINT_GetActIndexFromMouse",
+      "name": "sGetActIndexFromMouse",
       "address": "0049c490",
       "lines": [
         {
@@ -28,7 +28,7 @@
       ],
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
-        "WAYPOINT_GetActIndexFromMouse",
+        "sGetActIndexFromMouse",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion"
       ],
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "name": "WAYPOINT_GetWaypointIndexFromMouse",
+      "name": "sGetWaypointIndexFromMouse",
       "address": "0049c510",
       "lines": [
         {
@@ -58,7 +58,7 @@
       ],
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
-        "WAYPOINT_GetWaypointIndexFromMouse"
+        "sGetWaypointIndexFromMouse"
       ],
       "usedTypes": [
         "int32_t",
@@ -78,7 +78,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0049c560",
+      "name": "ResetWaypointClickState",
       "address": "0049c560",
       "lines": [
         {
@@ -88,12 +88,12 @@
       ],
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
-        "Unreferenced_0049c560"
+        "ResetWaypointClickState"
       ],
       "dh": "732dfd6e"
     },
     {
-      "name": "DRAW_UI_WaypointGFXLoad",
+      "name": "DrawWaypointGFXLoad",
       "address": "0049c580",
       "lines": [
         {
@@ -103,7 +103,7 @@
       ],
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
-        "DRAW_UI_WaypointGFXLoad",
+        "DrawWaypointGFXLoad",
         "sprintf",
         "IMAGE_LoadDC6Ex",
         "D2CheckExpansionGame",
@@ -128,7 +128,7 @@
       "dh": "9c1a8198"
     },
     {
-      "name": "InitializeWaypoints",
+      "name": "InitWaypoints",
       "address": "0049c6a0",
       "lines": [
         {
@@ -138,13 +138,13 @@
       ],
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
-        "InitializeWaypoints",
+        "InitWaypoints",
         "Alloc"
       ],
       "dh": "18d32950"
     },
     {
-      "name": "WAYPOINT_SendClosePacket",
+      "name": "SendClosePacket",
       "address": "0049c6c0",
       "lines": [
         {
@@ -154,7 +154,7 @@
       ],
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
-        "WAYPOINT_SendClosePacket",
+        "SendClosePacket",
         "GetPlayerUnit_UI",
         "UnitGetRoom",
         "NET_D2GS_CLIENT_Send_INT_INT"
@@ -166,7 +166,7 @@
       "dh": "4d9dccb1"
     },
     {
-      "name": "WAYPOINT_Shutdown",
+      "name": "Shutdown",
       "address": "0049c700",
       "lines": [
         {
@@ -176,7 +176,7 @@
       ],
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
-        "WAYPOINT_Shutdown",
+        "Shutdown",
         "GetPlayerUnit_UI",
         "UnitGetRoom",
         "NET_D2GS_CLIENT_Send_INT_INT",
@@ -190,7 +190,7 @@
       "dh": "a5e8d2a9"
     },
     {
-      "name": "Waypoint_SetWaypointArea",
+      "name": "sSetWaypointArea",
       "address": "0049c760",
       "lines": [
         {
@@ -200,7 +200,7 @@
       ],
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
-        "Waypoint_SetWaypointArea",
+        "sSetWaypointArea",
         "GetQuestInfo",
         "GetQuestState"
       ],
@@ -219,7 +219,7 @@
       ]
     },
     {
-      "name": "WAYPOINT_PopulateList",
+      "name": "PopulateList",
       "address": "0049c7f0",
       "lines": [
         {
@@ -229,7 +229,7 @@
       ],
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
-        "WAYPOINT_PopulateList",
+        "PopulateList",
         "GetPlayerUnit_UI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
@@ -248,7 +248,7 @@
       "dh": "46e23949"
     },
     {
-      "name": "Unreferenced_0049c980",
+      "name": "SetWaypointAreaToPlayerAct",
       "address": "0049c980",
       "lines": [
         {
@@ -258,18 +258,18 @@
       ],
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
-        "Unreferenced_0049c980",
+        "SetWaypointAreaToPlayerAct",
         "GetPlayerUnit_UI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "Waypoint_SetWaypointArea",
-        "WAYPOINT_PopulateList"
+        "sSetWaypointArea",
+        "PopulateList"
       ],
       "dh": "0977e4eb"
     },
     {
-      "name": "DRAW_UI_Waypoint",
+      "name": "DrawWaypoint",
       "address": "0049c9c0",
       "lines": [
         {
@@ -279,8 +279,8 @@
       ],
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
-        "DRAW_UI_Waypoint",
-        "DRAW_UI_WaypointGFXLoad",
+        "DrawWaypoint",
+        "DrawWaypointGFXLoad",
         "IsPlayerDead",
         "SetUIFlag",
         "GetPlayerUnit_UI",
@@ -297,7 +297,7 @@
         "GetQuestState",
         "GetBuySellBtnDC6",
         "DrlgRoomGetLevelIdFromRoom",
-        "CLIENT_GetLevelNameByLevelId",
+        "GetLevelNameByLevelId",
         "D2WinFontDrawText",
         "GetLocaleString",
         "DrawText0",
@@ -319,7 +319,7 @@
       "dh": "87cbf6dd"
     },
     {
-      "name": "INPUT_WaypointTravel",
+      "name": "InputWaypointTravel",
       "address": "0049cec0",
       "lines": [
         {
@@ -329,7 +329,7 @@
       ],
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
-        "INPUT_WaypointTravel",
+        "InputWaypointTravel",
         "GetPlayerUnit_UI",
         "UnitGetRoom",
         "NET_D2GS_CLIENT_Send_INT_INT",
@@ -350,7 +350,7 @@
       ]
     },
     {
-      "name": "WAYPOINT_SendOpenPacket",
+      "name": "SendOpenPacket",
       "address": "0049cf50",
       "lines": [
         {
@@ -360,7 +360,7 @@
       ],
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
-        "WAYPOINT_SendOpenPacket",
+        "SendOpenPacket",
         "GetPlayerUnit_UI",
         "UnitGetRoom",
         "NET_D2GS_CLIENT_Send_INT_INT"
@@ -372,7 +372,7 @@
       "dh": "f114fe23"
     },
     {
-      "name": "WAYPOINT_Init",
+      "name": "Init",
       "address": "0049cf90",
       "lines": [
         {
@@ -382,15 +382,15 @@
       ],
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
-        "WAYPOINT_Init",
+        "Init",
         "SetUIFlag",
         "UI_ResetInputState",
         "GetPlayerUnit_UI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "Waypoint_SetWaypointArea",
-        "WAYPOINT_PopulateList",
+        "sSetWaypointArea",
+        "PopulateList",
         "CopyWaypointBits"
       ],
       "usedTypes": [
@@ -409,7 +409,7 @@
       ]
     },
     {
-      "name": "INPUT_WaypointMouseUp",
+      "name": "InputWaypointMouseUp",
       "address": "0049d010",
       "lines": [
         {
@@ -419,12 +419,12 @@
       ],
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
-        "INPUT_WaypointMouseUp",
-        "WAYPOINT_IsMouseInMiniPanel",
-        "WAYPOINT_GetWaypointIndexFromMouse",
+        "InputWaypointMouseUp",
+        "WaypointIsMouseInMiniPanel",
+        "sGetWaypointIndexFromMouse",
         "SMsgBreakHandlerChain",
         "NET_D2GS_CLIENT_Send_INT_INT",
-        "WAYPOINT_SendClosePacket",
+        "SendClosePacket",
         "SetUIFlag",
         "SOUND_PlaySound"
       ],
@@ -442,7 +442,7 @@
       ]
     },
     {
-      "name": "INPUT_WaypointMouseDown",
+      "name": "InputWaypointMouseDown",
       "address": "0049d160",
       "lines": [
         {
@@ -452,18 +452,18 @@
       ],
       "namespace": "D2Client::UI::Waypoint",
       "calledFunctions": [
-        "INPUT_WaypointMouseDown",
-        "WAYPOINT_IsMouseInMiniPanel",
+        "InputWaypointMouseDown",
+        "WaypointIsMouseInMiniPanel",
         "GetPlayerUnit_UI",
         "UnitGetRoom",
         "NET_D2GS_CLIENT_Send_INT_INT",
         "SetUIFlag",
-        "WAYPOINT_GetActIndexFromMouse",
+        "sGetActIndexFromMouse",
         "SOUND_PlaySound",
-        "Waypoint_SetWaypointArea",
-        "WAYPOINT_PopulateList",
+        "sSetWaypointArea",
+        "PopulateList",
         "SMsgBreakHandlerChain",
-        "WAYPOINT_GetWaypointIndexFromMouse"
+        "sGetWaypointIndexFromMouse"
       ],
       "usedTypes": [
         "D2RoomStrc",

@@ -365,7 +365,7 @@ D2CmdBindingStrc gaCmdBindings[57] = {
         /* .nHasParam = */ 0x1
     },
     {
-        /* .pfnHandler = */ &D2Client::UI::ui::UI_ToggleHelpScreen,
+        /* .pfnHandler = */ &D2Client::UI::ui::ToggleHelpScreen,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
@@ -445,27 +445,27 @@ D2CmdBindingStrc gaCmdBindings[57] = {
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::UI::ui::UI_ToggleBeltRows,
+        /* .pfnHandler = */ &D2Client::UI::ui::ToggleBeltRows,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
-        /* .pfnHandler = */ &D2Client::UI::Panel::thunk_CMD_UseBeltSlot1,
+        /* .pfnHandler = */ &D2Client::UI::Panel::CmdUseBeltSlot1Thunk,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::UI::Panel::thunk_CMD_UseBeltSlot2,
+        /* .pfnHandler = */ &D2Client::UI::Panel::CmdUseBeltSlot2Thunk,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::UI::Panel::thunk_CMD_UseBeltSlot3,
+        /* .pfnHandler = */ &D2Client::UI::Panel::CmdUseBeltSlot3Thunk,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::UI::Panel::thunk_CMD_UseBeltSlot4,
+        /* .pfnHandler = */ &D2Client::UI::Panel::CmdUseBeltSlot4Thunk,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
@@ -505,17 +505,17 @@ D2CmdBindingStrc gaCmdBindings[57] = {
         /* .nHasParam = */ 0x1
     },
     {
-        /* .pfnHandler = */ &D2Client::UI::CmdTbl::CMD_ToggleRunMode,
+        /* .pfnHandler = */ &D2Client::UI::CmdTbl::ToggleRunMode,
         /* .pfnAltHandler = */ &D2Client::CMD_StopRun,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::UI::CmdTbl::CMD_ToggleAlwaysRun,
+        /* .pfnHandler = */ &D2Client::UI::CmdTbl::ToggleAlwaysRun,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::UI::CmdTbl::CMD_SetClickModifier,
+        /* .pfnHandler = */ &D2Client::UI::CmdTbl::SetClickModifier,
         /* .pfnAltHandler = */ &D2Client::CMD_ClearClickModifier,
         /* .nHasParam = */ 0x0
     },
@@ -530,17 +530,17 @@ D2CmdBindingStrc gaCmdBindings[57] = {
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::UI::CmdTbl::CMD_CyclePrevSkill,
+        /* .pfnHandler = */ &D2Client::UI::CmdTbl::CyclePrevSkill,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::UI::CmdTbl::CMD_CycleNextSkill,
+        /* .pfnHandler = */ &D2Client::UI::CmdTbl::CycleNextSkill,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::UI::Text::thunk_TEXT_ClearChatMessages,
+        /* .pfnHandler = */ &D2Client::UI::Text::ClearChatMessagesThunk,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x1
     },
@@ -550,12 +550,12 @@ D2CmdBindingStrc gaCmdBindings[57] = {
         /* .nHasParam = */ 0x1
     },
     {
-        /* .pfnHandler = */ &D2Client::UI::Hireables::UI_ToggleHirelingIconsVisibility,
+        /* .pfnHandler = */ &D2Client::UI::Hireables::ToggleHirelingIconsVisibility,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::UI::CmdTbl::CMD_SwapWeaponSet,
+        /* .pfnHandler = */ &D2Client::UI::CmdTbl::SwapWeaponSet,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x1
     },
@@ -605,7 +605,7 @@ D2CmdBindingStrc gaCmdBindings[57] = {
         /* .nHasParam = */ 0x0
     },
     {
-        /* .pfnHandler = */ &D2Client::UI::CmdTbl::CMD_ToggleMercInventory,
+        /* .pfnHandler = */ &D2Client::UI::CmdTbl::ToggleMercInventory,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     },
@@ -615,7 +615,7 @@ D2CmdBindingStrc gaCmdBindings[57] = {
         /* .nHasParam = */ 0x1
     },
     {
-        /* .pfnHandler = */ &D2Client::UI::CmdTbl::CMD_ShowEscMenu,
+        /* .pfnHandler = */ &D2Client::UI::CmdTbl::ShowEscMenu,
         /* .pfnAltHandler = */ nullptr,
         /* .nHasParam = */ 0x0
     }
@@ -636,12 +636,12 @@ static D2UIFlagInitStrc gsUICmdTblFlagInit[4] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x101,
-        /* .pfHandler = */ &D2Client::UI::CmdTbl::INPUT_DispatchKeyCommand
+        /* .pfHandler = */ &D2Client::UI::CmdTbl::InputDispatchKeyCommand
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x105,
-        /* .pfHandler = */ &D2Client::UI::CmdTbl::INPUT_DispatchKeyCommand
+        /* .pfHandler = */ &D2Client::UI::CmdTbl::InputDispatchKeyCommand
     }
 }; D2_STATIC_GUARD(gsUICmdTblFlagInit, "gsUICmdTblFlagInit");
 static pfnVoidNoArgCallback gpfnMouseLeftButtonHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnMouseLeftButtonHandler, "gpfnMouseLeftButtonHandler");
@@ -662,7 +662,7 @@ static unsigned int gbKeyConfigModeActive = {0}; D2_STATIC_GUARD(gbKeyConfigMode
 namespace D2Client { namespace UI { namespace CmdTbl {
 
 // 1.14d mac: 000a0c45
-void __stdcall CMD_ToggleRunMode() {
+void __stdcall ToggleRunMode() {
     GAME::Game::SetRunKeyDown(1);
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     if (!pUnit) {
@@ -689,45 +689,45 @@ void __stdcall CMD_ToggleRunMode() {
 }
 
 // 1.14d mac: 000a0d12
-void __stdcall CMD_ToggleAlwaysRun() {
+void __stdcall ToggleAlwaysRun() {
     BOOL BVar1 = GAME::Game::GetGlobalAlwaysRun();
     BOOL bNotBVar1 = !BVar1;
     GAME::Game::SetGlobalAlwaysRun(bNotBVar1);
 }
 
 // 1.14d mac: 000a0d32
-void __stdcall CMD_SetClickModifier() {
+void __stdcall SetClickModifier() {
     GAME::Game::GAMEDATA_SetClickModifier(1);
 }
 
 // 1.14d mac: 000a0f64
-void __stdcall CMD_ShowEscMenu() {
-    int nResult = npcmenu::NPCMENU_IsAnyNpcDialogOpen();
+void __stdcall ShowEscMenu() {
+    int nResult = npcmenu::IsAnyNpcDialogOpen();
     if (nResult) {
       return;
     }
 
-    uint32_t bScrollTextActive = Text::TEXT_IsScrollingTextActive();
+    uint32_t bScrollTextActive = Text::IsScrollingTextActive();
     if (bScrollTextActive) {
       return;
     }
 
     BOOL bEscMenuOpen = ui::GetUIFlag(UI_ESCMENU);
     if (bEscMenuOpen) {
-      EscMenu::ESCMENU_RestoreUIState(1);
+      EscMenu::RestoreUIState(1);
       return;
     }
 
-    bEscMenuOpen = ui::UI_CloseActivePanels(0, 1);
+    bEscMenuOpen = ui::CloseActivePanels(0, 1);
     if (bEscMenuOpen) {
       return;
     }
 
-    EscMenu::ESCMENU_ShowMenu(1, 0);
+    EscMenu::ShowMenu(1, 0);
 }
 
 // 1.14d mac: 000a0dbb
-void __stdcall CMD_CyclePrevSkill() {
+void __stdcall CyclePrevSkill() {
     BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
     if (bExitFlag) {
       return;
@@ -738,11 +738,11 @@ void __stdcall CMD_CyclePrevSkill() {
       return;
     }
 
-    SpellSel::SPELLSEL_CycleRightHandSkills(-1);
+    SpellSel::CycleRightHandSkills(-1);
 }
 
 // 1.14d mac: 000a0de4
-void __stdcall CMD_CycleNextSkill() {
+void __stdcall CycleNextSkill() {
     BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
     if (bExitFlag) {
       return;
@@ -753,11 +753,11 @@ void __stdcall CMD_CycleNextSkill() {
       return;
     }
 
-    SpellSel::SPELLSEL_CycleRightHandSkills(1);
+    SpellSel::CycleRightHandSkills(1);
 }
 
 // 1.14d mac: 000a0e16
-void __stdcall CMD_SwapWeaponSet() {
+void __stdcall SwapWeaponSet() {
     BOOL bUIFlag = ui::GetUIFlag(UI_NPCSHOP);
     if (bUIFlag) {
       return;
@@ -773,11 +773,11 @@ void __stdcall CMD_SwapWeaponSet() {
       return;
     }
 
-    Inv::INV_SwapWeaponSet();
+    Inv::SwapWeaponSet();
 }
 
 // 1.14d mac: 000a0eea
-void __stdcall CMD_ToggleMercInventory() {
+void __stdcall ToggleMercInventory() {
     BOOL bIsExpansion = GAME::Game::CLIENT_CheckExpansion();
     if (!bIsExpansion) {
       return;
@@ -797,7 +797,7 @@ void __stdcall CMD_ToggleMercInventory() {
 }
 
 // 1.14d mac: 000a0fcb
-void __stdcall CMDTBL_InvokeMouseLeftButtonHandler() {
+void __stdcall InvokeMouseLeftButtonHandler() {
     if (!gpfnMouseLeftButtonHandler) {
       return;
     }
@@ -812,7 +812,7 @@ void __stdcall CMDTBL_InvokeMouseLeftButtonHandler() {
 }
 
 // 1.14d mac: 000a1020
-void __stdcall CMD_InvokeCallback_0x1144() {
+void __stdcall InvokeCallback0x1144() {
     if (!gpfnMouseLeftButtonAltHandler) {
       return;
     }
@@ -827,7 +827,7 @@ void __stdcall CMD_InvokeCallback_0x1144() {
 }
 
 // 1.14d mac: 000a1075
-void __stdcall CMD_InvokeCallback_0x1152() {
+void __stdcall InvokeCallback0x1152() {
     if (!gpfnMouseMiddleButtonAltHandler) {
       return;
     }
@@ -842,7 +842,7 @@ void __stdcall CMD_InvokeCallback_0x1152() {
 }
 
 // 1.14d mac: 000a10ca
-void __stdcall CMDTBL_InvokeMouseRightButtonHandler() {
+void __stdcall InvokeMouseRightButtonHandler() {
     if (!gpfnMouseRightButtonHandler) {
       return;
     }
@@ -857,7 +857,7 @@ void __stdcall CMDTBL_InvokeMouseRightButtonHandler() {
 }
 
 // 1.14d mac: 000a111f
-void __stdcall CMD_InvokeCallback_0x1148() {
+void __stdcall InvokeCallback0x1148() {
     if (!gpfnMouseRightButtonAltHandler) {
       return;
     }
@@ -872,7 +872,7 @@ void __stdcall CMD_InvokeCallback_0x1148() {
 }
 
 // 1.14d mac: 000a1174
-void __stdcall CMDTBL_InvokeMouseMiddleButtonHandler() {
+void __stdcall InvokeMouseMiddleButtonHandler() {
     if (!gpfnMouseMiddleButtonHandler) {
       return;
     }
@@ -887,7 +887,7 @@ void __stdcall CMDTBL_InvokeMouseMiddleButtonHandler() {
 }
 
 // 1.14d mac: 000a11c9
-void __fastcall CMD_InvokeCallbackByParam(int32_t nScrollDirection) {
+void __fastcall InvokeCallbackByParam(int32_t nScrollDirection) {
     BOOL bIsBadPtr;
     if (nScrollDirection > 0) {
       if (!gpfnScrollUpButtonHandler) {
@@ -922,7 +922,7 @@ void __fastcall CMD_InvokeCallbackByParam(int32_t nScrollDirection) {
 }
 
 // Validates whether a command can be bound to mouse buttons (0x103-0x104). Returns false if command handler exists and button is left/right click, true otherwise. Used during key binding setup to prevent invalid mouse button assignments.
-static inline BOOL CMD_ValidateMouseButtonBinding(int32_t nCmdIndex, uint16_t nMouseButton, uint16_t * pErrorCode) {
+static inline BOOL sCheckMouseButtonBinding(int32_t nCmdIndex, uint16_t nMouseButton, uint16_t * pErrorCode) {
     switch (nMouseButton) {
       case 0x103:
       case 0x104:
@@ -939,7 +939,7 @@ static inline BOOL CMD_ValidateMouseButtonBinding(int32_t nCmdIndex, uint16_t nM
     return 1;
 }
 
-int32_t SORT_CompareInts(D2KeyBindStrc * pA, D2KeyBindStrc * pB) {
+int32_t SortCompareInts(D2KeyBindStrc * pA, D2KeyBindStrc * pB) {
     if (pA->nCmdIndex < pB->nCmdIndex) {
       return -1;
     }
@@ -955,7 +955,7 @@ int32_t SORT_CompareInts(D2KeyBindStrc * pA, D2KeyBindStrc * pB) {
 
 // Rebuilds derived mouse button bindings (0x100-0x104) from command table. Scans all key bindings and populates gKeyBindingTable slots for left/right/middle/scroll/forward mouse buttons. Invalidates bindings (sets 0xFFFF) if command has no handler or conflicts with mouse-specific restrictions.
 // 1.14d mac: 000a1800
-void __stdcall CMD_RebuildDerivedBindings() {
+void __stdcall RebuildDerivedBindings() {
     gpfnScrollUpButtonHandler = 0;
     gpfnScrollDownButtonHandler = 0;
     gpfnMouseLeftButtonHandler = 0;
@@ -968,7 +968,7 @@ void __stdcall CMD_RebuildDerivedBindings() {
       if (g_KeyBindingsTable[i].wKeyCode > 0xdf && g_KeyBindingsTable[i].nCmdIndex < 0x39) {
         switch (g_KeyBindingsTable[i].wKeyCode) {
           case 0x100:
-            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
+            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
               gpfnMouseLeftButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
               gpfnMouseLeftButtonAltHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
               break;
@@ -976,7 +976,7 @@ void __stdcall CMD_RebuildDerivedBindings() {
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x101:
-            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
+            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
               gpfnMouseMiddleButtonAltHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
               gpfnMouseRightButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
               break;
@@ -984,7 +984,7 @@ void __stdcall CMD_RebuildDerivedBindings() {
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x102:
-            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
+            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
               gpfnMouseRightButtonAltHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
               gpfnMouseMiddleButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
               break;
@@ -992,14 +992,14 @@ void __stdcall CMD_RebuildDerivedBindings() {
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x103:
-            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
+            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
               gpfnScrollUpButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
               break;
             }
             g_KeyBindingsTable[i].wKeyCode = 0xffff;
             break;
           case 0x104:
-            if (CMD_ValidateMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
+            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
               gpfnScrollDownButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
               break;
             }
@@ -1012,7 +1012,7 @@ void __stdcall CMD_RebuildDerivedBindings() {
 
 // Opens (or creates) the per-character .key save file used for realm character locking. If a realm name is set, first tries the realm subdirectory path (&lt;savepath&gt;\&lt;realm&gt;\&lt;char&gt;.key); on failure falls back to the base save path (&lt;savepath&gt;\&lt;char&gt;.key). Calls Storm CreateFileA with caller-supplied dwDesiredAccess and dwCreationDisposition. Returns the file HANDLE, or INVALID_HANDLE_VALUE if both paths fail.
 // 1.14d mac: 000a2f3f
-static HANDLE GetKeyFileHandle(DWORD dwDesiredAccess, DWORD dwCreationDisposition) {
+static HANDLE sGetKeyFileHandle(DWORD dwDesiredAccess, DWORD dwCreationDisposition) {
     HANDLE hFile;
     char szPath[260];
     char szRealmDir[260];
@@ -1041,11 +1041,11 @@ static HANDLE GetKeyFileHandle(DWORD dwDesiredAccess, DWORD dwCreationDispositio
 
 // Serializes the global key-bindings table (g_KeyBindingsTable, 0x474 bytes, 0x11d entries) to two files: the user's active key file (via GetKeyFileHandle) and the install-directory "default.key" fallback. Writes a header with signature 0x5357 and version 0x25 before the binding data.
 // 1.14d mac: 000a1f1e
-void __stdcall CMD_WriteKeyFile() {
+void __stdcall WriteKeyFile() {
     D2KeyFileStrc sKeyFile;
     char szInstallPath[260];
     D2KeyFileHeaderStrc sKeyFileHeader;
-    HANDLE hFile = GetKeyFileHandle(0x40000000, 2);
+    HANDLE hFile = sGetKeyFileHandle(0x40000000, 2);
     if (hFile == (HANDLE)-1) {
       return;
     }
@@ -1080,7 +1080,7 @@ void __stdcall CMD_WriteKeyFile() {
 }
 
 // @sourcefile .\UI\CmdTbl.cpp
-void __stdcall CMD_LoadDefaultKeyBindings(DWORD bUseInstallDir) {
+void __stdcall LoadDefaultKeyBindings(DWORD bUseInstallDir) {
     HANDLE hFile;
     D2CmdTbl_Line0x50f* pKeyData;
     int nCount;
@@ -1127,13 +1127,13 @@ void __stdcall CMD_LoadDefaultKeyBindings(DWORD bUseInstallDir) {
 
 // Loads the default key bindings and nothing else.
 static void CMD_LoadDefaultKeyBindingsOnly(DWORD bUseInstallDir) {
-    CMD_LoadDefaultKeyBindings(bUseInstallDir);
+    LoadDefaultKeyBindings(bUseInstallDir);
 }
 
 // 1.14d mac: 000a14f7
-void __fastcall CMD_ResetKeyBindingsToDefaults(DWORD bUseInstallDir) {
+void __fastcall ResetKeyBindingsToDefaults(DWORD bUseInstallDir) {
     int nCount;
-    CMD_LoadDefaultKeyBindings(bUseInstallDir);
+    LoadDefaultKeyBindings(bUseInstallDir);
     uint16_t* pWKeyCode = &g_KeyBindingsTable[0].wKeyCode;
     do {
       *pWKeyCode = 0xffff;
@@ -1143,11 +1143,11 @@ void __fastcall CMD_ResetKeyBindingsToDefaults(DWORD bUseInstallDir) {
     int* pSrcDefault = gaKeyBindingsDefault;
     D2KeyBindStrc* pDstBinding = g_KeyBindingsTable;
     memcpy(pDstBinding, pSrcDefault, 0x474);
-    CMD_RebuildDerivedBindings();
+    RebuildDerivedBindings();
 }
 
 // 1.14d mac: 000a1960
-uint16_t __fastcall CMD_GetKeyForCommand(int32_t nCmdIndex, int32_t nSlot) {
+uint16_t __fastcall GetKeyForCommand(int32_t nCmdIndex, int32_t nSlot) {
     int nIndex = 0;
     PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
     while (((D2KeyBindStrc*)((char*)pBinding - 0x6))->nCmdIndex != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - 0x6))->nSlot != nSlot) {
@@ -1162,7 +1162,7 @@ uint16_t __fastcall CMD_GetKeyForCommand(int32_t nCmdIndex, int32_t nSlot) {
 }
 
 // 1.14d mac: 000a199c
-BOOL __fastcall CMD_IsBindableKey(uint16_t wKeyCode) {
+BOOL __fastcall IsBindableKey(uint16_t wKeyCode) {
     uint32_t nKeyCode = (uint32_t)wKeyCode;
     {
       switch (wKeyCode) {
@@ -1370,7 +1370,7 @@ BOOL __fastcall CMD_IsBindableKey(uint16_t wKeyCode) {
 }
 
 // 1.14d mac: 000a1da8
-BOOL __fastcall CMD_SetKeyBinding(int32_t nCmdIndex, int32_t nSlot, uint32_t nKeyCode, uint16_t * pErrorCode) {
+BOOL __fastcall SetKeyBinding(int32_t nCmdIndex, int32_t nSlot, uint32_t nKeyCode, uint16_t * pErrorCode) {
     const uint16_t wKeyCode = (uint16_t)nKeyCode;
     if (pErrorCode) {
       *pErrorCode = 0;
@@ -1380,8 +1380,8 @@ BOOL __fastcall CMD_SetKeyBinding(int32_t nCmdIndex, int32_t nSlot, uint32_t nKe
     }
 
     BOOL bError = TRUE;
-    if (CMD_IsBindableKey(wKeyCode)) {
-      if (!CMD_ValidateMouseButtonBinding(nCmdIndex, wKeyCode, pErrorCode)) {
+    if (IsBindableKey(wKeyCode)) {
+      if (!sCheckMouseButtonBinding(nCmdIndex, wKeyCode, pErrorCode)) {
         return 0;
       }
       bError = wKeyCode == 0x2c && gaCmdBindings[nCmdIndex].pfnHandler;
@@ -1414,31 +1414,31 @@ BOOL __fastcall CMD_SetKeyBinding(int32_t nCmdIndex, int32_t nSlot, uint32_t nKe
 }
 
 // 1.14d mac: 000a1ec1
-void __stdcall CMD_AcceptKeyBindings() {
+void __stdcall AcceptKeyBindings() {
     int nCount;
     D2KeyBindStrc* pSrc = g_KeyBindingsTable;
     D2KeyBindStrc* pDst = gaKeyBindingsBackup;
     memcpy(pDst, pSrc, 0x474);
-    CMD_RebuildDerivedBindings();
+    RebuildDerivedBindings();
 }
 
 // 1.14d mac: 000a1f0a
-void __stdcall CMD_SaveKeyBindings() {
-    CMD_WriteKeyFile();
-    CMD_RebuildDerivedBindings();
+void __stdcall SaveKeyBindings() {
+    WriteKeyFile();
+    RebuildDerivedBindings();
 }
 
 // 1.14d mac: 000a214f
-void __stdcall CMD_RevertKeyBindings() {
+void __stdcall RevertKeyBindings() {
     int nCount;
     uint32_t* pSrc = (uint32_t*)gaKeyBindingsBackup;
     uint32_t* pDst = (uint32_t*)g_KeyBindingsTable;
     memcpy(pDst, pSrc, 0x474);
-    CMD_RebuildDerivedBindings();
+    RebuildDerivedBindings();
 }
 
 // 1.14d mac: 000a2198
-void __fastcall CMD_UnbindCommand(int32_t nCmdIndex, int32_t nSlot) {
+void __fastcall UnbindCommand(int32_t nCmdIndex, int32_t nSlot) {
     PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
     do {
       if (nCmdIndex == ((D2KeyBindStrc*)((char*)pBinding - 0x6))->nCmdIndex && nSlot == ((D2KeyBindStrc*)((char*)pBinding - 0x6))->nSlot) {
@@ -1450,7 +1450,7 @@ void __fastcall CMD_UnbindCommand(int32_t nCmdIndex, int32_t nSlot) {
 }
 
 // 1.14d mac: 000a21cb
-uint32_t __fastcall CMD_IsCommandBound(int32_t nCmdIndex, int32_t nSlot) {
+uint32_t __fastcall IsCommandBound(int32_t nCmdIndex, int32_t nSlot) {
     uint16_t wKeyCode;
     int nIndex = 0;
     PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
@@ -1468,7 +1468,7 @@ uint32_t __fastcall CMD_IsCommandBound(int32_t nCmdIndex, int32_t nSlot) {
 }
 
 // 1.14d mac: 000a2209
-uint16_t * __fastcall CMD_GetKeyNameForCommand(int32_t nCmdIndex, int32_t nSlot) {
+uint16_t * __fastcall GetKeyNameForCommand(int32_t nCmdIndex, int32_t nSlot) {
     uint16_t* pName;
     int nIndex = 0;
     PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
@@ -1797,7 +1797,7 @@ uint16_t * __fastcall CMD_GetKeyNameForCommand(int32_t nCmdIndex, int32_t nSlot)
 }
 
 // 1.14d mac: 000a2ad0
-uint16_t * __fastcall CMD_GetKeyDescForCommand(int32_t nCmdIndex, int32_t nSlot) {
+uint16_t * __fastcall GetKeyDescForCommand(int32_t nCmdIndex, int32_t nSlot) {
     uint16_t wKeyCode;
     uint16_t* pWVar1;
     int nIndex;
@@ -1907,7 +1907,7 @@ uint16_t * __fastcall CMD_GetKeyDescForCommand(int32_t nCmdIndex, int32_t nSlot)
             return pWVar1;
           }
         }
-        pWVar1 = CMD_GetKeyNameForCommand(nCmdIndex, nSlot);
+        pWVar1 = GetKeyNameForCommand(nCmdIndex, nSlot);
         return pWVar1;
       }
     }
@@ -1953,7 +1953,7 @@ void __stdcall WindowsKeyPressedEvent(D2UIMouseMsgStrc * pMsg) {
 
 // Dispatches key command by scanning g_KeyBindingsTable for matching target and valid command index (0-56). Validates function pointer via IsBadCodePtr, invokes handler from gCmdHandlerTable, then queues the command and clears skill selection. Skips execution if gKeyBindingTable._1156_4_ is 2 and command has no parameter.
 // 1.14d mac: 000a2e86
-void __stdcall INPUT_DispatchKeyCommand(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDispatchKeyCommand(D2UIMouseMsgStrc * pMsg) {
     int nCmdIndex;
     int nBindingIndex = 0;
     const D2KeyBindStrc* pBinding = g_KeyBindingsTable;
@@ -1983,21 +1983,21 @@ void __stdcall INPUT_DispatchKeyCommand(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a13ea
-void __fastcall CMD_ToggleKeyConfigMode(int32_t nEnable, int32_t bUpdateUIHandlers) {
+void __fastcall ToggleKeyConfigMode(int32_t nEnable, int32_t bUpdateUIHandlers) {
     // Static local variables (originally global data)
     static D2UIFlagInitStrc gUIFlagCmdTableInit[2] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x101,
-        /* .pfHandler = */ &D2Client::UI::CmdTbl::INPUT_DispatchKeyCommand
+        /* .pfHandler = */ &D2Client::UI::CmdTbl::InputDispatchKeyCommand
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x105,
-        /* .pfHandler = */ &D2Client::UI::CmdTbl::INPUT_DispatchKeyCommand
+        /* .pfHandler = */ &D2Client::UI::CmdTbl::InputDispatchKeyCommand
     }
-}; D2_STATIC_GUARD(gUIFlagCmdTableInit, "D2Client::UI::CmdTbl::CMD_ToggleKeyConfigMode::gUIFlagCmdTableInit");
-    static unsigned int gbNormalUIHandlersRegistered; D2_STATIC_GUARD_BSS(gbNormalUIHandlersRegistered, "D2Client::UI::CmdTbl::CMD_ToggleKeyConfigMode::gbNormalUIHandlersRegistered");
+}; D2_STATIC_GUARD(gUIFlagCmdTableInit, "D2Client::UI::CmdTbl::ToggleKeyConfigMode::gUIFlagCmdTableInit");
+    static unsigned int gbNormalUIHandlersRegistered; D2_STATIC_GUARD_BSS(gbNormalUIHandlersRegistered, "D2Client::UI::CmdTbl::ToggleKeyConfigMode::gbNormalUIHandlersRegistered");
 
     gbKeyBindingsEnabled = nEnable;
     if (nEnable) {
@@ -2026,7 +2026,7 @@ void __fastcall CMD_ToggleKeyConfigMode(int32_t nEnable, int32_t bUpdateUIHandle
 }
 
 // 1.14d mac: 000a1267
-void __stdcall CMD_LoadUserKeyBindings() {
+void __stdcall LoadUserKeyBindings() {
     D2KeyBindStrc* pBindingRow;
     uint16_t* pDstTable;
     uint16_t* psInnerKey;
@@ -2036,7 +2036,7 @@ void __stdcall CMD_LoadUserKeyBindings() {
     DWORD dwBytesRead;
     BOOL bFound;
     HANDLE hFile;
-    hFile = GetKeyFileHandle(0x80000000, 3);
+    hFile = sGetKeyFileHandle(0x80000000, 3);
     if (hFile != (HANDLE)-1) {
       int nCmdIndex;
       wFileMagic.wVersion = 0;
@@ -2093,7 +2093,7 @@ void __stdcall CMD_LoadUserKeyBindings() {
                 pBindingRow = wFileMagic.aBindings;
                 pDstCopy = g_KeyBindingsTable;
                 memcpy(pDstCopy, pBindingRow, 0x474);
-                CMD_RebuildDerivedBindings();
+                RebuildDerivedBindings();
                 return;
               }
             } while (true);
@@ -2103,7 +2103,7 @@ void __stdcall CMD_LoadUserKeyBindings() {
     }
 
     use_default_bindings:
-    CMD_LoadDefaultKeyBindings(1);
+    LoadDefaultKeyBindings(1);
     pDstTable = &g_KeyBindingsTable[0].wKeyCode;
     do {
       *pDstTable = 0xffff;
@@ -2112,12 +2112,12 @@ void __stdcall CMD_LoadUserKeyBindings() {
 
     pBindingRow = g_KeyBindingsTable;
     memcpy(pBindingRow, gaKeyBindingsDefault, 0x474);
-    CMD_RebuildDerivedBindings();
-    CMD_WriteKeyFile();
+    RebuildDerivedBindings();
+    WriteKeyFile();
 }
 
-void __stdcall CMD_InitKeyBindings() {
-    CMD_LoadUserKeyBindings();
+void __stdcall InitKeyBindings() {
+    LoadUserKeyBindings();
     gbKeyBindingsEnabled = 1;
     if (gbKeyConfigModeActive) {
       return;
@@ -2128,7 +2128,7 @@ void __stdcall CMD_InitKeyBindings() {
     _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUICmdTblFlagInit, nHandlerCount);
 }
 
-void __stdcall CMD_ExitKeyConfigMode() {
+void __stdcall ExitKeyConfigMode() {
     gbKeyBindingsEnabled = 0;
     if (gbKeyConfigModeActive != 1) {
       return;
@@ -2140,7 +2140,7 @@ void __stdcall CMD_ExitKeyConfigMode() {
 }
 
 // 1.14d mac: 0007ef4b
-void __fastcall CMD_InitKeyConfigUI(int32_t nFadeInDuration, int32_t nHoldDuration, int32_t nFadeOutDuration, eD2LevelId eLevelId, int32_t bForce) {
+void __fastcall InitKeyConfigUI(int32_t nFadeInDuration, int32_t nHoldDuration, int32_t nFadeOutDuration, eD2LevelId eLevelId, int32_t bForce) {
     if (!(!gRoomLightPulse.bApplied || bForce)) {
       return;
     }
@@ -2162,15 +2162,15 @@ void __fastcall CMD_InitKeyConfigUI(int32_t nFadeInDuration, int32_t nHoldDurati
     gRoomLightPulse.eLevelId = eLevelId;
 }
 
-void StaticInit_6caab0() {
+void StaticInitUnknown1() {
     // Static local variables (originally global data)
-    static int gnStaticInitDivisor = 0x1; D2_STATIC_GUARD(gnStaticInitDivisor, "D2Client::UI::CmdTbl::StaticInit_6caab0::gnStaticInitDivisor");
-    static int INT_007a6b0c; D2_STATIC_GUARD_BSS(INT_007a6b0c, "D2Client::UI::CmdTbl::StaticInit_6caab0::INT_007a6b0c");
+    static int gnStaticInitDivisor = 0x1; D2_STATIC_GUARD(gnStaticInitDivisor, "D2Client::UI::CmdTbl::StaticInitUnknown1::gnStaticInitDivisor");
+    static int INT_007a6b0c; D2_STATIC_GUARD_BSS(INT_007a6b0c, "D2Client::UI::CmdTbl::StaticInitUnknown1::INT_007a6b0c");
 
     INT_007a6b0c = (int)(1000 / gnStaticInitDivisor);
 }
 
-void StaticInit_gwKeyNameBuffer() {
+void StaticInitGwKeyNameBuffer() {
     gwKeyNameBuffer[0] = L'\0';
     gwKeyNameBuffer[1] = L'\0';
     gwKeyNameBuffer[2] = L'\0';
@@ -2186,7 +2186,7 @@ namespace D2Client { namespace UI { namespace CmdTbl {
 
 // 1.14d mac: 000a14d8
 void CMD_DisableKeyConfigMode() {
-    CMD_ToggleKeyConfigMode(0, 0);
+    ToggleKeyConfigMode(0, 0);
 }
 
 }}} // namespace D2Client::UI::CmdTbl

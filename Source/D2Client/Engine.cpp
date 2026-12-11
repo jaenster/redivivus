@@ -143,13 +143,13 @@ void __stdcall DrawPopupOk(int32_t bDiscPrompt) {
 
 void __stdcall LOADER_CheckForInsertedDiscs() {
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-    /* Please Insert the Diablo II */ UI::ui::UI_DrawTextCentered(UI::ui::ScreenSizeX / 2 - 132, 190 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 452, D2Lang::StrTable::strtable::GetLocaleString(5168), 0);
+    /* Please Insert the Diablo II */ UI::ui::DrawTextCentered(UI::ui::ScreenSizeX / 2 - 132, 190 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 452, D2Lang::StrTable::strtable::GetLocaleString(5168), 0);
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     int32_t nColor_lcl = 0;
     if (bIsExpansion) {
-      UI::ui::UI_DrawTextCentered(UI::ui::ScreenSizeX / 2 - 132, 205 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 452, D2Lang::StrTable::strtable::GetLocaleString(21880), nColor_lcl);
+      UI::ui::DrawTextCentered(UI::ui::ScreenSizeX / 2 - 132, 205 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 452, D2Lang::StrTable::strtable::GetLocaleString(21880), nColor_lcl);
     } else {
-      UI::ui::UI_DrawTextCentered(UI::ui::ScreenSizeX / 2 - 132, 205 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 452, D2Lang::StrTable::strtable::GetLocaleString(5169), nColor_lcl);
+      UI::ui::DrawTextCentered(UI::ui::ScreenSizeX / 2 - 132, 205 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 452, D2Lang::StrTable::strtable::GetLocaleString(5169), nColor_lcl);
     }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
@@ -166,7 +166,7 @@ void __stdcall DrawOkCancel(int32_t nFrameNumber) {
 
 void __stdcall LOADER_DrawInsertDiscMessage() {
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-    UI::ui::UI_DrawTextCentered(UI::Inv::gnPanelOffsetX + 0x110, 0x136 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x170, D2Lang::StrTable::strtable::GetLocaleString(0x13ee), 0);
+    UI::ui::DrawTextCentered(UI::Inv::gnPanelOffsetX + 0x110, 0x136 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x170, D2Lang::StrTable::strtable::GetLocaleString(0x13ee), 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
 
@@ -252,13 +252,13 @@ void __stdcall INPUT_CharScreenOkCancel(D2UIMouseMsgStrc * pMsg) {
 
 void __stdcall LOADER_DrawConnectionLostMessage() {
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-    UI::ui::UI_DrawTextCentered(UI::ui::ScreenSizeX / 2 - 0x84, 0xbe - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x1c4, D2Lang::StrTable::strtable::GetLocaleString(0x1430), 0);
+    UI::ui::DrawTextCentered(UI::ui::ScreenSizeX / 2 - 0x84, 0xbe - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x1c4, D2Lang::StrTable::strtable::GetLocaleString(0x1430), 0);
     uint16_t wStrTableId = 0x1432;
     if (gbConnectionLost) {
       wStrTableId = 0x5578;
     }
 
-    UI::ui::UI_DrawTextCentered(UI::ui::ScreenSizeX / 2 - 0x84, 0xcd - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x1c4, D2Lang::StrTable::strtable::GetLocaleString(wStrTableId), 0);
+    UI::ui::DrawTextCentered(UI::ui::ScreenSizeX / 2 - 0x84, 0xcd - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x1c4, D2Lang::StrTable::strtable::GetLocaleString(wStrTableId), 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
 
@@ -275,8 +275,8 @@ void __stdcall LOADER_DrawOkCancelButtons(int32_t nOkFrame, int32_t nCancelFrame
 
 void __stdcall DRAW_UI_OkCancel() {
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-    UI::ui::UI_DrawTextCentered(UI::Inv::gnPanelOffsetX + 0xce, 0x136 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x12e, D2Lang::StrTable::strtable::GetLocaleString(0x13ee), 0);
-    UI::ui::UI_DrawTextCentered(UI::Inv::gnPanelOffsetX + 0x152, 0x136 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x1b2, D2Lang::StrTable::strtable::GetLocaleString(0x13ef), 0);
+    UI::ui::DrawTextCentered(UI::Inv::gnPanelOffsetX + 0xce, 0x136 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x12e, D2Lang::StrTable::strtable::GetLocaleString(0x13ee), 0);
+    UI::ui::DrawTextCentered(UI::Inv::gnPanelOffsetX + 0x152, 0x136 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x1b2, D2Lang::StrTable::strtable::GetLocaleString(0x13ef), 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
 
@@ -396,7 +396,7 @@ void __stdcall LOADER_FreePopupImages() {
       IMG_okcancelbtn = 0;
     }
 
-    UI::ui::PALETTE_LoadLoadingScreenPalette();
+    UI::ui::PaletteLoadLoadingScreenPalette();
 }
 
 // 1.14d mac: 000ab25b

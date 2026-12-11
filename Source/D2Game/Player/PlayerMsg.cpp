@@ -4193,7 +4193,7 @@ eD2ServerIncomingStatus __fastcall ReceiveUnknown1(::SGAMEDATA * pGame, D2UnitSt
     return SERVERSTATUS_BAD_PARAMS;
 }
 
-// C->S 0x53 Start Running (1B). Packet: [op:1]. If the player is walking (mode 2) and has stamina (stat 10 != 0), sets mode 3 (Run). Sent by CMD_ToggleRunMode 0x00469000; 0x54 is the opposite.
+// C->S 0x53 Start Running (1B). Packet: [op:1]. If the player is walking (mode 2) and has stamina (stat 10 != 0), sets mode 3 (Run). Sent by ToggleRunMode 0x00469000; 0x54 is the opposite.
 // 1.14d mac: 00203bc2
 eD2ServerIncomingStatus __fastcall ReceiveStartRunning(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2GSPacketClt0x53_StartRunning * pPacket, uint32_t nSize) {
     if (nSize != 1) {

@@ -408,7 +408,7 @@ static uint8_t gbUIStatWindowDrawFlag = 0; D2_STATIC_GUARD(gbUIStatWindowDrawFla
 
 namespace D2Client { namespace UI { namespace ui {
 
-static int32_t UI_GetStatDescriptionStringId(D2UnitStrc * nUnit) {
+static int32_t sGetStatDescriptionStringId(D2UnitStrc * nUnit) {
     if (!nUnit) {
       return 0;
     }
@@ -443,7 +443,7 @@ static int32_t UI_GetStatDescriptionStringId(D2UnitStrc * nUnit) {
     return nBestStringId;
 }
 
-static void __fastcall DRAW_UI_StatWindow_III(int32_t nX, int32_t nY, int32_t nValue) {
+static void __fastcall DrawStatWindowIii(int32_t nX, int32_t nY, int32_t nValue) {
     int iClearIdx;
     uint16_t wszMessage[128];
     int nWeaponClass;
@@ -465,7 +465,7 @@ static void __fastcall DRAW_UI_StatWindow_III(int32_t nX, int32_t nY, int32_t nV
     BOOL bExpansion = GAME::Game::CLIENT_CheckExpansion();
     int32_t nBlockRateOrDescStrId = D2Common::Units::GetBlockRate(pUnit, bExpansion);
     if (nBlockRateOrDescStrId <= 0) {
-      nBlockRateOrDescStrId = UI_GetStatDescriptionStringId(pUnit);
+      nBlockRateOrDescStrId = sGetStatDescriptionStringId(pUnit);
       if (nBlockRateOrDescStrId > 0) {
         D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pUnit->pInventory, (uint32_t*)&nWeaponClass, -1, 1);
         if (nWeaponClass != 0xd) {
@@ -490,7 +490,7 @@ static void __fastcall DRAW_UI_StatWindow_III(int32_t nX, int32_t nY, int32_t nV
     D2Win::Src::D2WinFont::DrawTextWithBackgroundRect(wszMessage, Inv::gnPanelOffsetX + 0x8b, Inv::gnPanelOffsetY - 0x13b + Inv::ScreenSizeY, (uint32_t)gbUIStatWindowDrawFlag, DRAW_LESSTRANSPARENT, 0);
 }
 
-static int32_t __stdcall CHAR_AddClassToHitFactor(D2UnitStrc * pUnit, int32_t nValue) {
+static int32_t __stdcall CharAddClassToHitFactor(D2UnitStrc * pUnit, int32_t nValue) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       int nCharClassId;
       nCharClassId = UnitGetClass(pUnit);
@@ -506,7 +506,7 @@ static int32_t __stdcall CHAR_AddClassToHitFactor(D2UnitStrc * pUnit, int32_t nV
 // Body continues at 004a7354, the JNZ target of 004a734a - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'UI_FormatStatTooltip'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from 'UI_FormatStatTooltip':
 // 1.14d mac: 0009e344
-int32_t __stdcall UI_GetStatValueForDisplay(int32_t nUnit) {
+int32_t __stdcall GetStatValueForDisplay(int32_t nUnit) {
     if (!nUnit) {
       return 0;
     }
@@ -534,7 +534,7 @@ int32_t __stdcall UI_GetStatValueForDisplay(int32_t nUnit) {
       nDefense = nDefense * 10 / 12;
     }
 
-    int nToHit = CHAR_AddClassToHitFactor(pPlayer, nUnit);
+    int nToHit = CharAddClassToHitFactor(pPlayer, nUnit);
     if (nDefense < 0) {
       nToHit -= nDefense;
       nDefense = 0;
@@ -562,7 +562,7 @@ int32_t __stdcall UI_GetStatValueForDisplay(int32_t nUnit) {
     return nChance;
 }
 
-int32_t __stdcall UI_BuildStatWindowDescriptions() {
+int32_t __stdcall BuildStatWindowDescriptions() {
     D2MonStatsInitStrc sMonStats;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     int nChance = 100;
@@ -614,7 +614,7 @@ int32_t __stdcall UI_BuildStatWindowDescriptions() {
 }
 
 // 1.14d mac: 0009c9e9
-int __fastcall UI_AppendColorCodeToString(uint16_t * pWszString, uint16_t * * pNextLineOut) {
+int __fastcall AppendColorCodeToString(uint16_t * pWszString, uint16_t * * pNextLineOut) {
     uint16_t* pCurChar = pWszString;
     *pNextLineOut = 0;
     int32_t nStrLen = D2Lang::Unicode::UNISYS::strlen(pWszString);
@@ -638,18 +638,18 @@ int __fastcall UI_AppendColorCodeToString(uint16_t * pWszString, uint16_t * * pN
 }
 
 // 1.14d mac: 0009e6ff
-static int INPUT_HighResLeftPanelClick(D2UIMouseMsgStrc * pMsg) {
+static int sInputHighResLeftPanelClick(D2UIMouseMsgStrc * pMsg) {
     DWORD dwResMode = D2gfx::D2GFX::GetResolutionMode();
     if (dwResMode != 2) {
       return 0;
     }
 
-    BOOL nBeltSlot = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
+    BOOL nBeltSlot = Panel::CalcBeltSlotIndex(pMsg);
     if (!nBeltSlot && (int)(uint32_t)pMsg->uLParam.sMousePos.nMouseX <= ScreenSizeX / 2 && (int)(uint32_t)pMsg->uLParam.sMousePos.nMouseY < Inv::ScreenSizeY - 0x2f) {
       int nItemType;
       nItemType = Cursor::GetItemType();
       if (nItemType == 6) {
-        UI_DropCursorItemOnGround();
+        DropCursorItemOnGround();
       }
 
       pMsg->bHandled = 1;
@@ -661,7 +661,7 @@ static int INPUT_HighResLeftPanelClick(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 0009e52b
-void __stdcall INPUT_StatScreenMouseDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputStatScreenMouseDown(D2UIMouseMsgStrc * pMsg) {
     int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
     int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     if (nMouseX >= Inv::gnPanelOffsetX + 0x80 && nMouseX <= Inv::gnPanelOffsetX + 0xa0 && nMouseY >= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x5c && nMouseY <= Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3c) {
@@ -693,13 +693,13 @@ void __stdcall INPUT_StatScreenMouseDown(D2UIMouseMsgStrc * pMsg) {
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
-    if (!INPUT_HighResLeftPanelClick(pMsg)) {
+    if (!sInputHighResLeftPanelClick(pMsg)) {
       pMsg->bHandled = 0;
     }
 }
 
 // 1.14d mac: 0009e782
-void __stdcall INPUT_StatScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputStatScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
     int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
     int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     Cursor::UI_HandleCursorMouseUp(pMsg);
@@ -738,20 +738,20 @@ void __stdcall INPUT_StatScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
-    if (!INPUT_HighResLeftPanelClick(pMsg)) {
+    if (!sInputHighResLeftPanelClick(pMsg)) {
       pMsg->bHandled = 0;
     }
 }
 
-void __stdcall UI_ClearGoldStashMode() {
+void __stdcall ClearGoldStashMode() {
     gbUIGoldStashMode = 0;
 }
 
-void __stdcall UI_SetGoldStashMode() {
+void __stdcall SetGoldStashMode() {
     gbUIGoldStashMode = 1;
 }
 
-void __stdcall UI_PrecomputeStatDescriptionWidths() {
+void __stdcall PrecomputeStatDescriptionWidths() {
     int32_t nStrWidth;
     uint32_t nOffset = 0;
     do {
@@ -764,11 +764,11 @@ void __stdcall UI_PrecomputeStatDescriptionWidths() {
 }
 
 // 1.14d mac: 0009e9b8
-void __stdcall CHAR_FreePanelAssets_NoOp() {
+void __stdcall CharFreePanelAssetsNoOp() {
 
 }
 
-static void __stdcall DRAW_UI_StatWindow_II(int32_t bUpperEnabled, int32_t bLowerEnabled, int32_t nMouseX, int32_t nMouseY) {
+static void __stdcall sDrawStatWindowII(int32_t bUpperEnabled, int32_t bLowerEnabled, int32_t nMouseX, int32_t nMouseY) {
     // Static local variables (originally global data)
     static int gaStatWindowRowLayout[12] = {
     0x9a,
@@ -783,7 +783,7 @@ static void __stdcall DRAW_UI_StatWindow_II(int32_t bUpperEnabled, int32_t bLowe
     0x8f,
     0x9f,
     0x9b
-}; D2_STATIC_GUARD(gaStatWindowRowLayout, "D2Client::UI::ui::DRAW_UI_StatWindow_II::gaStatWindowRowLayout");
+}; D2_STATIC_GUARD(gaStatWindowRowLayout, "D2Client::UI::ui::sDrawStatWindowII::gaStatWindowRowLayout");
 
     int nBtnIndex;
     
@@ -854,7 +854,7 @@ static void __stdcall DRAW_UI_StatWindow_II(int32_t bUpperEnabled, int32_t bLowe
 // 1.14d mac: 0009c998
 // Inline: the stat window expands it at every site; the out-of-line copy (004a7080) is what
 // the other objects call, as the Mac's character panel does.
-D2_INLINE void __fastcall UI_DrawTextCentered(int32_t nPositionXStart, int32_t nPositionY, int32_t nPositionXEnd, uint16_t * wszMessage, int32_t dwColor) {
+D2_INLINE void __fastcall DrawTextCentered(int32_t nPositionXStart, int32_t nPositionY, int32_t nPositionXEnd, uint16_t * wszMessage, int32_t dwColor) {
     int nRegionWidth = nPositionXEnd - nPositionXStart + 1;
     int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszMessage);
     if (nTextWidth < nRegionWidth) {
@@ -865,7 +865,7 @@ D2_INLINE void __fastcall UI_DrawTextCentered(int32_t nPositionXStart, int32_t n
 }
 
 // 1.14d mac: 0009ca3d
-void __stdcall DRAW_UI_StatWindow_I() {
+void __stdcall DrawStatWindowI() {
     // Static local variables (originally global data)
     static D2StatPanelRowStrc gaStatPanelRows[18] = {
     {
@@ -976,7 +976,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
         /* .nX2 = */ 0x133,
         /* .nStatId = */ 0x2d
     }
-}; D2_STATIC_GUARD(gaStatPanelRows, "D2Client::UI::ui::DRAW_UI_StatWindow_I::gaStatPanelRows");
+}; D2_STATIC_GUARD(gaStatPanelRows, "D2Client::UI::ui::DrawStatWindowI::gaStatPanelRows");
 
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     int nColor = 0;
@@ -1018,14 +1018,14 @@ void __stdcall DRAW_UI_StatWindow_I() {
       wszStatPoints[8] = L'\0';
       wszStatPoints[9] = L'\0';
       D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
-      UI_DrawTextCentered(Inv::gnPanelOffsetX + 0xb, Inv::gnPanelOffsetY - 0x7d + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x58, D2Lang::StrTable::strtable::GetLocaleString(0xfeb), 1);
-      UI_DrawTextCentered(Inv::gnPanelOffsetX + 0xb, Inv::gnPanelOffsetY - 0x75 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x58, D2Lang::StrTable::strtable::GetLocaleString(0xfec), 1);
+      DrawTextCentered(Inv::gnPanelOffsetX + 0xb, Inv::gnPanelOffsetY - 0x7d + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x58, D2Lang::StrTable::strtable::GetLocaleString(0xfeb), 1);
+      DrawTextCentered(Inv::gnPanelOffsetX + 0xb, Inv::gnPanelOffsetY - 0x75 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x58, D2Lang::StrTable::strtable::GetLocaleString(0xfec), 1);
 
       char szStatPoints[12];
       wsprintfA(szStatPoints, "%i", D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_statpts, 0));
       D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
       D2Lang::Unicode::UNISYS::win2Unicode(wszStatPoints, szStatPoints, 9);
-      UI_DrawTextCentered(Inv::gnPanelOffsetX + 0x5c, Inv::gnPanelOffsetY - 0x78 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x7f, wszStatPoints, 0);
+      DrawTextCentered(Inv::gnPanelOffsetX + 0x5c, Inv::gnPanelOffsetY - 0x78 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x7f, wszStatPoints, 0);
     }
 
     if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, UNITSTAT_statpts, 0)) {
@@ -1062,8 +1062,8 @@ void __stdcall DRAW_UI_StatWindow_I() {
           wszLine[nPos] = L'\0';
           if (nPos < nLength) {
             uint16_t* pwszSecond = pwChar + 1;
-            UI_DrawTextCentered(nLeft, nY - 4, nRight, wszLine, 0);
-            UI_DrawTextCentered(nLeft, nY + 4, nRight, pwszSecond, 0);
+            DrawTextCentered(nLeft, nY - 4, nRight, wszLine, 0);
+            DrawTextCentered(nLeft, nY + 4, nRight, pwszSecond, 0);
             bTwoLines = 1;
           }
           break;
@@ -1074,17 +1074,17 @@ void __stdcall DRAW_UI_StatWindow_I() {
       }
 
       if (!bTwoLines) {
-        UI_DrawTextCentered(nLeft, nY, nRight, wszLine, 0);
+        DrawTextCentered(nLeft, nY, nRight, wszLine, 0);
       }
     }
 
-    SkillDesc::DRAW_UI_STAT_Damage(pPlayer);
+    SkillDesc::DrawStatDamage(pPlayer);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(0);
-    int nLeftChance = UI_GetStatValueForDisplay(SkillDesc::SKILLDESC_GetSkillBonusText(pPlayer, 1));
-    int nRightChance = UI_GetStatValueForDisplay(SkillDesc::SKILLDESC_GetSkillBonusText(pPlayer, 0));
-    int32_t nNextLevelPercent = UI_BuildStatWindowDescriptions();
-    DRAW_UI_StatWindow_II(nLeftChance, nRightChance, nMouseX, nMouseY);
-    DRAW_UI_StatWindow_III(nMouseX, nMouseY, nNextLevelPercent);
+    int nLeftChance = GetStatValueForDisplay(SkillDesc::GetSkillBonusText(pPlayer, 1));
+    int nRightChance = GetStatValueForDisplay(SkillDesc::GetSkillBonusText(pPlayer, 0));
+    int32_t nNextLevelPercent = BuildStatWindowDescriptions();
+    sDrawStatWindowII(nLeftChance, nRightChance, nMouseX, nMouseY);
+    DrawStatWindowIii(nMouseX, nMouseY, nNextLevelPercent);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
 
     sGfxData.pDC6 = GetBuySellBtnDC6();
@@ -1106,7 +1106,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
         pCharStatsTxt = nullptr;
       }
 
-      UI_DrawTextCentered(Inv::gnPanelOffsetX + 0xc1, Inv::gnPanelOffsetY - 0x1c7 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x136, pCharStatsTxt->wszClass, 0);
+      DrawTextCentered(Inv::gnPanelOffsetX + 0xc1, Inv::gnPanelOffsetY - 0x1c7 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x136, pCharStatsTxt->wszClass, 0);
       char* pszName = GAME::Roster::GetPlayerRosterName(pPlayer);
       uint32_t nNameChars = D2Lang::Utf8GetStringLength(pszName, (int)strlen(pszName)) + 1;
       if (nNameChars > 11) {
@@ -1118,7 +1118,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
       }
 
       D2Lang::Unicode::UNISYS::win2Unicode(wszText, pszName, 0x80);
-      UI_DrawTextCentered(Inv::gnPanelOffsetX + 0xd, Inv::gnPanelOffsetY - 0x1c7 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0xa0, wszText, 0);
+      DrawTextCentered(Inv::gnPanelOffsetX + 0xd, Inv::gnPanelOffsetY - 0x1c7 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0xa0, wszText, 0);
       D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     }
 
@@ -1285,13 +1285,13 @@ void __stdcall DRAW_UI_StatWindow_I() {
           }
 
           D2Lang::StrTable::strtable::FormatNumber(wszText, nValue, 0x80);
-          UI_DrawTextCentered(gaStatPanelRows[nRow].nX1 + Inv::gnPanelOffsetX, gaStatPanelRows[nRow].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0, gaStatPanelRows[nRow].nX2 + Inv::gnPanelOffsetX, wszText, 0);
+          DrawTextCentered(gaStatPanelRows[nRow].nX1 + Inv::gnPanelOffsetX, gaStatPanelRows[nRow].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0, gaStatPanelRows[nRow].nX2 + Inv::gnPanelOffsetX, wszText, 0);
           nColor = 0;
           continue;
         }
         case UNITSTAT_experience:
           D2Lang::StrTable::strtable::FormatNumber(wszText, nValue, 0x80);
-          UI_DrawTextCentered(gaStatPanelRows[nRow].nX1 + Inv::gnPanelOffsetX, gaStatPanelRows[nRow].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0, gaStatPanelRows[nRow].nX2 + Inv::gnPanelOffsetX, wszText, 0);
+          DrawTextCentered(gaStatPanelRows[nRow].nX1 + Inv::gnPanelOffsetX, gaStatPanelRows[nRow].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0, gaStatPanelRows[nRow].nX2 + Inv::gnPanelOffsetX, wszText, 0);
           nColor = 0;
           continue;
         default:
@@ -1327,7 +1327,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
       }
 
       draw_value:
-      UI_DrawTextCentered(gaStatPanelRows[nRow].nX1 + Inv::gnPanelOffsetX, gaStatPanelRows[nRow].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0, gaStatPanelRows[nRow].nX2 + Inv::gnPanelOffsetX, wszText, nColor);
+      DrawTextCentered(gaStatPanelRows[nRow].nX1 + Inv::gnPanelOffsetX, gaStatPanelRows[nRow].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0, gaStatPanelRows[nRow].nX2 + Inv::gnPanelOffsetX, wszText, nColor);
       nColor = 0;
       if (nPrevFont != 0xe) {
         D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);

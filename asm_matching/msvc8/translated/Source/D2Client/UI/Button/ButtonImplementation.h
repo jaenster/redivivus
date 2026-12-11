@@ -40,7 +40,7 @@ int __fastcall OnMouseWheel(::ButtonImplementation * pThis, int, struct D2UIMous
 void __fastcall Draw(::ButtonImplementation * pThis, int);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-int __fastcall OnMouseMove_Unref_00446880(::ButtonImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
+int __fastcall OnMouseMove2(::ButtonImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
 BOOL __fastcall IsMouseInBounds(::ButtonImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
 #endif // D2_MODULE_D2Client
 

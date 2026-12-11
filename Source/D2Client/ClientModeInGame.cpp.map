@@ -86,11 +86,11 @@
         "CLIENT_SetScreenResolution",
         "GetResolutionMode",
         "SetVideoMode",
-        "DRAW_GetTypeOfBorder",
+        "DrawGetTypeOfBorder",
         "TypeOfUiOverlayOverWorld",
-        "AUTOMAP_CenterOnPlayer",
-        "DRAW_NoOp",
-        "DRAW_RefreshNpcDialog"
+        "CenterOnPlayer",
+        "Unknown1",
+        "DrawRefreshNpcDialog"
       ],
       "usedTypes": [
         "uint32_t"

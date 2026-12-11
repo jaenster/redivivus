@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/Button/ButtonImplementation.cpp",
   "functions": [
     {
-      "name": "OnMouseMove_Unref_00446880",
+      "name": "OnMouseMove2",
       "address": "00446880",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UI::Button::ButtonImplementation",
       "calledFunctions": [
-        "OnMouseMove_Unref_00446880"
+        "OnMouseMove2"
       ],
       "usedTypes": [
         "ButtonImplementation",

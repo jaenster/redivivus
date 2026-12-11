@@ -60,12 +60,12 @@ void __fastcall EnsureSelectionVisible(::ListBoxImplementation * pThis, int);
 int __fastcall HitTestItem(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
 int __fastcall HandleScrollTrackClick(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
 ::ListBoxImplementation * __fastcall Constructor(::ListBoxImplementation * pThis, int, int nPosX, int nPosY, int nWidth, int nHeight, int nItemSpacing, int nDefaultColor, int nDefaultFont, fpListBoxItemActivated pfnOnItemActivated, bool bTallRows);
-int __fastcall OnRightArrow_Unref_0052e090(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnRightArrow_Unref_0063c4b0(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnRightArrow_Unref_0063e060(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnRightArrow_Unref_00645030(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnRightArrow_Unref_00645ff0(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnRightArrow_Unref_00646000(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
+int __fastcall OnRightArrow2(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
+int __fastcall OnRightArrow3(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
+int __fastcall OnRightArrow4(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
+int __fastcall OnRightArrow5(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
+int __fastcall OnRightArrow6(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
+int __fastcall OnRightArrow7(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
 #endif // D2_MODULE_D2Client
 
 }}}} // namespace D2Client::UI::ListBox::ListBoxImplementation

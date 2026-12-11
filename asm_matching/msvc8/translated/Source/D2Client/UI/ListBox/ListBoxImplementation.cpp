@@ -508,7 +508,7 @@ void __fastcall Draw(::ListBoxImplementation * pThis, int) {
     rcFrame.left = pThis->nPosX;
     rcFrame.right = pThis->nPosX + pThis->nWidth - 1;
     rcFrame.bottom = pThis->nPosY + pThis->nHeight - 1;
-    ui::DRAW_Direct_RectFrame(&rcFrame);
+    ui::DrawDirectRectFrame(&rcFrame);
 
     int32_t nPrevFontId = D2Win::Src::D2WinFont::SetAndReturnLastFont(pThis->nDefaultFont);
 
@@ -804,27 +804,27 @@ namespace D2Client { namespace UI { namespace ListBox { namespace ListBoxImpleme
     return pThis;
 }
 
-int __fastcall OnRightArrow_Unref_0052e090(::ListBoxImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
+int __fastcall OnRightArrow2(::ListBoxImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-int __fastcall OnRightArrow_Unref_0063c4b0(::ListBoxImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
+int __fastcall OnRightArrow3(::ListBoxImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-int __fastcall OnRightArrow_Unref_0063e060(::ListBoxImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
+int __fastcall OnRightArrow4(::ListBoxImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-int __fastcall OnRightArrow_Unref_00645030(::ListBoxImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
+int __fastcall OnRightArrow5(::ListBoxImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-int __fastcall OnRightArrow_Unref_00645ff0(::ListBoxImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
+int __fastcall OnRightArrow6(::ListBoxImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-int __fastcall OnRightArrow_Unref_00646000(::ListBoxImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
+int __fastcall OnRightArrow7(::ListBoxImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 

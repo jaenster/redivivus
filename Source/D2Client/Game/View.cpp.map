@@ -563,7 +563,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DRAW_GetTypeOfBorder",
+        "DrawGetTypeOfBorder",
         "WALL2_BuildSceneDrawList"
       ],
       "usedTypes": [

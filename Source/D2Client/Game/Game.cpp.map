@@ -674,7 +674,7 @@
         "GetMouseClickFlags",
         "INPUT_HandleRightClick",
         "SetCanBeSelectedToFalse",
-        "DRAW_GetTypeOfBorder",
+        "DrawGetTypeOfBorder",
         "GetPlayerUnit_UI",
         "ClickMap",
         "SMsgBreakHandlerChain"
@@ -772,7 +772,7 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "INPUT_HandleMouseWheel",
-        "CMD_InvokeCallbackByParam",
+        "InvokeCallbackByParam",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -798,7 +798,7 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "INPUT_HandleScrollDown",
-        "CMD_InvokeCallback_0x1144",
+        "InvokeCallback0x1144",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -824,7 +824,7 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "INPUT_HandleScrollUp",
-        "CMDTBL_InvokeMouseLeftButtonHandler",
+        "InvokeMouseLeftButtonHandler",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -850,8 +850,8 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "INPUT_HandlePageUpDown",
-        "CMD_InvokeCallback_0x1152",
-        "CMD_InvokeCallback_0x1148",
+        "InvokeCallback0x1152",
+        "InvokeCallback0x1148",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -877,8 +877,8 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "INPUT_HandleScrollToEnd",
-        "CMDTBL_InvokeMouseRightButtonHandler",
-        "CMDTBL_InvokeMouseMiddleButtonHandler",
+        "InvokeMouseRightButtonHandler",
+        "InvokeMouseMiddleButtonHandler",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -960,8 +960,8 @@
         "SetUIFlag",
         "ClearSelectedUnit",
         "SetPaletteIndex",
-        "CMD_IsCommandBound",
-        "CMD_GetKeyForCommand",
+        "IsCommandBound",
+        "GetKeyForCommand",
         "ProcessPrimaryClickImmediate",
         "SetCanBeSelectedToFalse"
       ],
@@ -1014,8 +1014,8 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "GAMEDATA_CheckAutomapCenterOnLoad",
-        "UI_CloseActivePanels",
-        "AUTOMAP_CenterOnPlayer"
+        "CloseActivePanels",
+        "CenterOnPlayer"
       ],
       "dh": "f494a8a4"
     },
@@ -1087,7 +1087,7 @@
         "UpdateObjectAutoLightOnPeriodChange",
         "GetDrlgFromAct",
         "DrlgRoomExUpdateClientRoomExActivation",
-        "AUTOMAP_Update"
+        "AutoMapUpdate"
       ],
       "usedTypes": [
         "D2DrlgStrc",
@@ -1210,7 +1210,7 @@
         "FreeAct",
         "CancelPendingLoads",
         "Unlock",
-        "GFX_ShutdownSpriteCacheAndCofSystem",
+        "GfxShutdownSpriteCacheAndCofSystem",
         "FreeGameView",
         "FreeDraw",
         "ENV_FreeClientSide_NoOp",
@@ -1299,12 +1299,12 @@
         "exit",
         "BeginScene",
         "DrawSetOrReloadPalleteMain",
-        "DRAW_UpdateMouseWorldOffsets",
-        "DRAW_GetTypeOfBorder",
+        "DrawUpdateMouseWorldOffsets",
+        "DrawGetTypeOfBorder",
         "ViewDraw2",
-        "DRAW_UI",
+        "UI",
         "RendererDrawOutOfGameScene",
-        "nullSub_CharonGameDraw",
+        "Unknown4",
         "DrawCursor",
         "DRAW_UI_FPSStats",
         "ClearScreen",
@@ -1564,8 +1564,8 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "UpdateMouseModifierKeyState",
-        "CMD_IsCommandBound",
-        "CMD_GetKeyForCommand"
+        "IsCommandBound",
+        "GetKeyForCommand"
       ],
       "usedTypes": [
         "uint16_t",
@@ -3506,7 +3506,7 @@
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
         "SendExitGameRequest",
-        "UI_FreeAllPanelAssets",
+        "FreeAllPanelAssets",
         "SELECT_InitConstants",
         "NET_D2GS_CLIENT_Send_0x69"
       ],
@@ -3539,10 +3539,10 @@
         "GetCurrentRoom",
         "DrlgEnvInitEnvironment",
         "SetActNo",
-        "Draw_UI_LoadGame",
-        "AUTOMAP_InitPaletteColors",
+        "UILoadGame",
+        "InitPaletteColors",
         "VIEW_Init",
-        "InitializeGlobalsWithColors",
+        "InitGlobalsWithColors",
         "GFX_FreeMonsterCofCache",
         "GFX_LoadMonsterCofArchive",
         "GetTickCount"
@@ -3590,14 +3590,14 @@
         "HANDSHAKE_SetClientPlayerUnit",
         "GAMEDATA_CheckColorTxtOverride",
         "AllocGameView",
-        "SetupMiniPanel",
+        "InitMiniPanel",
         "LoadingsScreen",
-        "Draw_UI_LoadGame",
+        "UILoadGame",
         "NET_D2GS_CLIENT_Send_0x6C",
         "RegisterExitFunction",
         "InitPal",
         "PaletteInitItemPalettes",
-        "CLIENT_AdjustMemoryBudget",
+        "AdjustMemoryBudget",
         "CLIENTMODE_InitializeCallback",
         "GetTickCount",
         "SetCenterXY",
@@ -3609,7 +3609,7 @@
         "CLIENT_ClearServerAndClientUnitLists",
         "LIGHTMAP_ClearToBlack",
         "WEATHER_Init",
-        "CHAT_InitHistoryIndices"
+        "InitHistoryIndices"
       ],
       "dh": "d985adf5"
     },
@@ -3626,7 +3626,7 @@
       "calledFunctions": [
         "CLIENT_ConnectionRefused",
         "Timer_IsActiveAndUpdate",
-        "UI_CloseActivePanels",
+        "CloseActivePanels",
         "GetTickCount",
         "D2CLIENT_SetExitVar1"
       ],
@@ -3895,7 +3895,7 @@
         "GetPlayerUnit_UI",
         "EndCutSceneReturnSceneState",
         "GetTickCount",
-        "UI_GetFlag",
+        "GetFlag",
         "GetCurrentRoom",
         "DRAW_AfterDraw",
         "RecordCurrentStep",
@@ -3910,7 +3910,7 @@
         "SrvProcessAllGames",
         "QServerDispatchAndCleanup",
         "NET_D2GS_CLIENT_HandleAllNonVariableSizePackets",
-        "CHAT_ProcessBattleNetMessage",
+        "ProcessBattleNetMessage",
         "ReadAndParsePacket",
         "Client_CheckConnectionTimeouts",
         "ClientSideGameLoop",
@@ -3923,7 +3923,7 @@
         "SetGlobalVolume",
         "WARDEN_Cleanup",
         "LoadActPalette",
-        "UI_CloseActivePanels",
+        "CloseActivePanels",
         "QServerShutdownAllGames"
       ],
       "usedTypes": [

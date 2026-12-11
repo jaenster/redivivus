@@ -138,7 +138,7 @@ extern D2WaypointStrc * pWaypoint;
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 namespace D2Client {
 extern char s___AV__TSExplicitList_USGAMEDATA__0070f584[48];
-// D2ClientLightPulseStrc (44 bytes, 0x007a742c..0x007a7457). CMD_InitKeyConfigUI (0046ae50) opens with memset(&gRoomLightPulse, 0, 0x2c) then writes bRoomLightPulseActive / nFadeInDuration / nFadeOutDuration / nHoldDuration / nTotalDuration / eLevelId - so the 44-byte clear and the field writes are one object.
+// D2ClientLightPulseStrc (44 bytes, 0x007a742c..0x007a7457). InitKeyConfigUI (0046ae50) opens with memset(&gRoomLightPulse, 0, 0x2c) then writes bRoomLightPulseActive / nFadeInDuration / nFadeOutDuration / nHoldDuration / nTotalDuration / eLevelId - so the 44-byte clear and the field writes are one object.
 extern D2ClientLightPulseStrc gRoomLightPulse;
 extern uint32_t gnTradePlayerGoldAmount;
 extern uint32_t gnTradeAcceptedFlags;
@@ -247,7 +247,7 @@ namespace D2Client { namespace UI { namespace Button { namespace ButtonWrapper {
 extern void * vftable[13];
 }}}} // namespace D2Client::UI::Button::ButtonWrapper
 namespace D2Client { namespace UI { namespace Chat {
-// wchar16[257] - the chat input line. Was typed LPCWSTR (4 bytes). Size proven three ways: CHAT_ClearInput (0047bdc0) does memset(this, 0, 0x202) = 514 bytes = 257 wide chars; CHAT_* callers pass it to strncpy with a 0x100 char limit and to WideCharToMultiByte with cbMultiByte 0x100 (256 chars + terminator); INPUT_HandleChatCharInput indexes it as *(uint16_t*)(base + i*2). Next symbol gaChatHistoryBuffer is 520 bytes away, so 514 fits. Declared as 4 bytes, every keystroke in the chat box wrote past the symbol.
+// wchar16[257] - the chat input line. Was typed LPCWSTR (4 bytes). Size proven three ways: ClearInput (0047bdc0) does memset(this, 0, 0x202) = 514 bytes = 257 wide chars; CHAT_* callers pass it to strncpy with a 0x100 char limit and to WideCharToMultiByte with cbMultiByte 0x100 (256 chars + terminator); InputHandleChatCharInput indexes it as *(uint16_t*)(base + i*2). Next symbol gaChatHistoryBuffer is 520 bytes away, so 514 fits. Declared as 4 bytes, every keystroke in the chat box wrote past the symbol.
 extern uint16_t gwszChatInputText[257];
 }}} // namespace D2Client::UI::Chat
 namespace D2Client { namespace UI { namespace Dialog {

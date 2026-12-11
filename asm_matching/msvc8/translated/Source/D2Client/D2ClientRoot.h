@@ -132,7 +132,7 @@ int __fastcall Unreferenced_0047aa40(uint16_t * pChar);
 void __stdcall INPUT_HandleIMEComposition(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall INPUT_HandleIMEStartComposition(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall INPUT_HandleIMEEndComposition(struct D2UIMouseMsgStrc * pMsg);
-// Small callback/thunk that reads a party names field from ECX+0x124 and forwards it to AUTOMAP_SetPartyNames.
+// Small callback/thunk that reads a party names field from ECX+0x124 and forwards it to SetPartyNames.
 void __fastcall AUTOMAP_UpdatePartyNamesCallback(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
 // The ECX slot that carries a function pointer was one variable holding three callees with two
 // different conventions - fpRequiredUserAction (BOOL __cdecl(void)), UI_ShowPopupDialog and

@@ -5009,9 +5009,9 @@ void __fastcall MISSILE_CltDoFn02_GroundSplat(D2UnitStrc * pUnit) {
       D2Common::PATH::DynamicPath::SetVelocities(pUnit->pPath.pDynamicPath, 0, ".\\UNIT\\Missile.cpp", 0x7f);
     }
 
-    int nScreenX = D2Common::Units::GetScreenX(pUnit) - UI::Path::DRAW_GetWorldOffsetX();
+    int nScreenX = D2Common::Units::GetScreenX(pUnit) - UI::Path::DrawGetWorldOffsetX();
     if (nScreenX >= 0 && nScreenX <= UI::SpellSel::WindowSizeX) {
-      int nScreenY = D2Common::Units::GetScreenY(pUnit) - UI::Path::DRAW_GetWorldOffsetY();
+      int nScreenY = D2Common::Units::GetScreenY(pUnit) - UI::Path::DrawGetWorldOffsetY();
       if (nScreenY >= 0 && nScreenY <= UI::ui::WindowSizeY + 0x40) {
         D2Common::Units::Missile::SetCurrentFrame(pUnit, 0x80);
         MISSILE_CltDoFn01_BasicMissile(pUnit);

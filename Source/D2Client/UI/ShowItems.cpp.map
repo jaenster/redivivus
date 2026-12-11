@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/ShowItems.cpp",
   "functions": [
     {
-      "name": "UI_DrawGroundItemTooltip",
+      "name": "DrawGroundItemTooltip",
       "address": "004c0640",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UI::ShowItems",
       "calledFunctions": [
-        "UI_DrawGroundItemTooltip",
+        "DrawGroundItemTooltip",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "name": "DRAW_AltItems",
+      "name": "DrawAltItems",
       "address": "004c0810",
       "lines": [
         {
@@ -66,7 +66,7 @@
       ],
       "namespace": "D2Client::UI::ShowItems",
       "calledFunctions": [
-        "DRAW_AltItems",
+        "DrawAltItems",
         "IsPerspectiveActive",
         "GetPlayerUnit_UI",
         "UnitGetRoom",
@@ -76,17 +76,17 @@
         "DrlgRoomGetAdjacentRoomsList",
         "GetColorFromCurrentPallete",
         "GetScreenX",
-        "DRAW_GetWorldOffsetX",
-        "DRAW_GetWorldOffsetY",
+        "DrawGetWorldOffsetX",
+        "DrawGetWorldOffsetY",
         "GetScreenY",
         "GetPrecisionX",
         "GetPrecisionY",
         "IsInPerspectiveBounds",
         "AdjustPerspectivePosition",
-        "DRAW_GetTypeOfBorder",
-        "UI_FormatItemNameWithQuality",
+        "DrawGetTypeOfBorder",
+        "FormatItemNameWithQuality",
         "TextCalcTextDimensions",
-        "UI_DrawGroundItemTooltip",
+        "DrawGroundItemTooltip",
         "TextTooltipSetAttributes",
         "ClearSelectedUnit",
         "SELECT_UpdateUnitSelection",
@@ -109,7 +109,7 @@
       "dh": "722bf46e"
     },
     {
-      "name": "Unreferenced_004c0ce0",
+      "name": "ClearLabelName",
       "address": "004c0ce0",
       "lines": [
         {
@@ -119,7 +119,7 @@
       ],
       "namespace": "D2Client::UI::ShowItems",
       "calledFunctions": [
-        "Unreferenced_004c0ce0"
+        "ClearLabelName"
       ],
       "usedTypes": [
         "D2GroundItemLabelStrc"
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "name": "StaticInit_gaGroundItemLabels",
+      "name": "StaticInitGaGroundItemLabels",
       "address": "006cadb0",
       "lines": [
         {
@@ -143,13 +143,13 @@
       ],
       "namespace": "D2Client::UI::ShowItems",
       "calledFunctions": [
-        "StaticInit_gaGroundItemLabels",
+        "StaticInitGaGroundItemLabels",
         "CONTAINER_InitializeBuffer"
       ],
       "dh": "5401d446"
     },
     {
-      "name": "StaticInit_6cade0",
+      "name": "StaticInitUnknown1",
       "address": "006cade0",
       "lines": [
         {
@@ -159,13 +159,13 @@
       ],
       "namespace": "D2Client::UI::ShowItems",
       "calledFunctions": [
-        "StaticInit_6cade0",
+        "StaticInitUnknown1",
         "atexit"
       ],
       "dh": "5d62de71"
     },
     {
-      "name": "StaticFini_Empty_6cb400",
+      "name": "StaticFiniUnknown1",
       "address": "006cb400",
       "lines": [
         {
@@ -175,7 +175,7 @@
       ],
       "namespace": "D2Client::UI::ShowItems",
       "calledFunctions": [
-        "StaticFini_Empty_6cb400"
+        "StaticFiniUnknown1"
       ],
       "dh": "c36c751f"
     }

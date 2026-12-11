@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/SkillDesc.cpp",
   "functions": [
     {
-      "name": "SKILLDESC_InitMissileBuffers",
+      "name": "InitMissileBuffers",
       "address": "004a4260",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_InitMissileBuffers",
+        "InitMissileBuffers",
         "CONTAINER_InitializeBuffer"
       ],
       "usedTypes": [
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_GetStatNameString",
+      "name": "GetStatNameString",
       "address": "004e6ce0",
       "lines": [
         {
@@ -39,7 +39,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_GetStatNameString"
+        "GetStatNameString"
       ],
       "usedTypes": [
         "int32_t",
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "name": "GetSkillLongDescription",
+      "name": "sGetSkillLongDescription",
       "address": "004e6de0",
       "lines": [
         {
@@ -96,7 +96,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "GetSkillLongDescription"
+        "sGetSkillLongDescription"
       ],
       "usedTypes": [
         "eD2Skills",
@@ -111,7 +111,7 @@
       ]
     },
     {
-      "name": "GetAltSkillDescription",
+      "name": "sGetAltSkillDescription",
       "address": "004e6e30",
       "lines": [
         {
@@ -121,7 +121,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "GetAltSkillDescription"
+        "sGetAltSkillDescription"
       ],
       "usedTypes": [
         "eD2Skills",
@@ -150,7 +150,7 @@
       ]
     },
     {
-      "name": "ApplyPassiveFireMasteryDamage",
+      "name": "sApplyPassiveFireMasteryDamage",
       "address": "004e6ea0",
       "lines": [
         {
@@ -160,7 +160,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "ApplyPassiveFireMasteryDamage",
+        "sApplyPassiveFireMasteryDamage",
         "GetPlayerUnit_UI",
         "StatsGetCurrentStat",
         "D2ApplyPercent"
@@ -187,7 +187,7 @@
       ]
     },
     {
-      "name": "ApplyPassiveLightningMasteryDamage",
+      "name": "sApplyPassiveLightningMasteryDamage",
       "address": "004e6f00",
       "lines": [
         {
@@ -197,7 +197,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "ApplyPassiveLightningMasteryDamage",
+        "sApplyPassiveLightningMasteryDamage",
         "GetPlayerUnit_UI",
         "StatsGetCurrentStat",
         "D2ApplyPercent"
@@ -224,7 +224,7 @@
       ]
     },
     {
-      "name": "GetDamageTypeLocale",
+      "name": "sGetDamageTypeLocale",
       "address": "004e6f60",
       "lines": [
         {
@@ -234,7 +234,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "GetDamageTypeLocale"
+        "sGetDamageTypeLocale"
       ],
       "usedTypes": [
         "int32_t",
@@ -249,7 +249,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_ElemTypeToColorIndex",
+      "name": "sElemTypeToColorIndex",
       "address": "004e6fb0",
       "lines": [
         {
@@ -259,7 +259,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_ElemTypeToColorIndex"
+        "sElemTypeToColorIndex"
       ],
       "usedTypes": [
         "eD2ElementalDamageTypeDWORD",
@@ -274,7 +274,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_GetAuraBonusDamage",
+      "name": "GetAuraBonusDamage",
       "address": "004e6ff0",
       "lines": [
         {
@@ -284,7 +284,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_GetAuraBonusDamage",
+        "GetAuraBonusDamage",
         "GetPlayerUnit_UI",
         "StatsGetState",
         "GetStatsByState",
@@ -302,7 +302,7 @@
       "dh": "dd08e911"
     },
     {
-      "name": "SKILLDESC_AccumulateAuraBonusDmg",
+      "name": "AccumulateAuraBonusDmg",
       "address": "004e7120",
       "lines": [
         {
@@ -312,7 +312,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_AccumulateAuraBonusDmg",
+        "AccumulateAuraBonusDmg",
         "StatsGetState",
         "GetStatsByState",
         "GetBaseStatValue",
@@ -320,7 +320,7 @@
         "MinDamage",
         "MaxDamage",
         "EvalDescCalcBytecode",
-        "SKILLDESC_ElemTypeToColorIndex"
+        "sElemTypeToColorIndex"
       ],
       "usedTypes": [
         "D2SkillDescTxt",
@@ -353,7 +353,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_CalcSkillElemDamage",
+      "name": "sCalcSkillElemDamage",
       "address": "004e72d0",
       "lines": [
         {
@@ -363,7 +363,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_CalcSkillElemDamage",
+        "sCalcSkillElemDamage",
         "GetElementalLength",
         "MinDamage",
         "MaxDamage"
@@ -402,7 +402,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatIntValue",
+      "name": "sFormatIntValue",
       "address": "004e73e0",
       "lines": [
         {
@@ -412,7 +412,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatIntValue",
+        "sFormatIntValue",
         "toUnicode"
       ],
       "usedTypes": [
@@ -436,7 +436,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatDecimalValue",
+      "name": "sFormatDecimalValue",
       "address": "004e7430",
       "lines": [
         {
@@ -446,7 +446,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatDecimalValue",
+        "sFormatDecimalValue",
         "toUnicode"
       ],
       "usedTypes": [
@@ -474,7 +474,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatDamageRange",
+      "name": "sFormatDamageRange",
       "address": "004e74a0",
       "lines": [
         {
@@ -484,7 +484,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatDamageRange",
+        "sFormatDamageRange",
         "toUnicode"
       ],
       "usedTypes": [
@@ -516,7 +516,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatDamageRangeWithCalc",
+      "name": "sFormatDamageRangeWithCalc",
       "address": "004e75b0",
       "lines": [
         {
@@ -526,9 +526,9 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatDamageRangeWithCalc",
+        "sFormatDamageRangeWithCalc",
         "toUnicode",
-        "SKILLDESC_FormatDamageRange"
+        "sFormatDamageRange"
       ],
       "usedTypes": [
         "WCHAR",
@@ -555,7 +555,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatDecimalRange",
+      "name": "FormatDecimalRange",
       "address": "004e7610",
       "lines": [
         {
@@ -565,7 +565,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatDecimalRange",
+        "FormatDecimalRange",
         "toUnicode"
       ],
       "usedTypes": [
@@ -585,7 +585,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatRangeWithStrings",
+      "name": "sFormatRangeWithStrings",
       "address": "004e7650",
       "lines": [
         {
@@ -595,7 +595,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatRangeWithStrings",
+        "sFormatRangeWithStrings",
         "toUnicode",
         "GetLocaleString",
         "toUnicode"
@@ -626,7 +626,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatRangeDivided",
+      "name": "sFormatRangeDivided",
       "address": "004e77a0",
       "lines": [
         {
@@ -636,7 +636,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatRangeDivided",
+        "sFormatRangeDivided",
         "toUnicode",
         "GetLocaleString",
         "toUnicode"
@@ -690,7 +690,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatStringWithCalc",
+      "name": "sFormatStringWithCalc",
       "address": "004e7930",
       "lines": [
         {
@@ -700,7 +700,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatStringWithCalc",
+        "sFormatStringWithCalc",
         "GetLocaleString",
         "toUnicode",
         "sprintf"
@@ -731,7 +731,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatSignedValue",
+      "name": "sFormatSignedValue",
       "address": "004e79e0",
       "lines": [
         {
@@ -741,7 +741,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatSignedValue",
+        "sFormatSignedValue",
         "toUnicode",
         "GetLocaleString",
         "toUnicode"
@@ -772,7 +772,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatDecimalWithStrings",
+      "name": "sFormatDecimalWithStrings",
       "address": "004e7a90",
       "lines": [
         {
@@ -782,9 +782,9 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatDecimalWithStrings",
-        "SKILLDESC_FormatDecimalValue",
-        "SKILLDESC_FormatIntValue",
+        "sFormatDecimalWithStrings",
+        "sFormatDecimalValue",
+        "sFormatIntValue",
         "GetLocaleString",
         "toUnicode"
       ],
@@ -823,7 +823,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatDecimalWithLabel",
+      "name": "sFormatDecimalWithLabel",
       "address": "004e7b90",
       "lines": [
         {
@@ -833,9 +833,9 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatDecimalWithLabel",
-        "SKILLDESC_FormatIntValue",
-        "SKILLDESC_FormatDecimalValue",
+        "sFormatDecimalWithLabel",
+        "sFormatIntValue",
+        "sFormatDecimalValue",
         "GetLocaleString",
         "toUnicode"
       ],
@@ -869,7 +869,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatValuePercentage",
+      "name": "sFormatValuePercentage",
       "address": "004e7c30",
       "lines": [
         {
@@ -879,7 +879,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatValuePercentage",
+        "sFormatValuePercentage",
         "toUnicode",
         "toUnicode",
         "GetLocaleString"
@@ -910,7 +910,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatValueTwoStrings",
+      "name": "sFormatValueTwoStrings",
       "address": "004e7ce0",
       "lines": [
         {
@@ -920,7 +920,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatValueTwoStrings",
+        "sFormatValueTwoStrings",
         "toUnicode",
         "toUnicode",
         "GetLocaleString"
@@ -955,7 +955,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatTwoValuesSigned",
+      "name": "sFormatTwoValuesSigned",
       "address": "004e7db0",
       "lines": [
         {
@@ -965,7 +965,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatTwoValuesSigned",
+        "sFormatTwoValuesSigned",
         "toUnicode",
         "toUnicode",
         "GetLocaleString"
@@ -1000,7 +1000,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatSignedRangeOrValue",
+      "name": "sFormatSignedRangeOrValue",
       "address": "004e7e70",
       "lines": [
         {
@@ -1010,7 +1010,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatSignedRangeOrValue",
+        "sFormatSignedRangeOrValue",
         "toUnicode",
         "GetLocaleString",
         "toUnicode"
@@ -1045,7 +1045,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatMinMaxRange",
+      "name": "sFormatMinMaxRange",
       "address": "004e7f40",
       "lines": [
         {
@@ -1055,8 +1055,8 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatMinMaxRange",
-        "SKILLDESC_FormatSignedRangeOrValue",
+        "sFormatMinMaxRange",
+        "sFormatSignedRangeOrValue",
         "toUnicode",
         "GetLocaleString",
         "toUnicode"
@@ -1095,7 +1095,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatMinMaxRangeLabelsFirst",
+      "name": "sFormatMinMaxRangeLabelsFirst",
       "address": "004e8020",
       "lines": [
         {
@@ -1105,8 +1105,8 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatMinMaxRangeLabelsFirst",
-        "SKILLDESC_FormatSignedRangeOrValue",
+        "sFormatMinMaxRangeLabelsFirst",
+        "sFormatSignedRangeOrValue",
         "toUnicode",
         "GetLocaleString",
         "toUnicode"
@@ -1145,7 +1145,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatDamageMinMax",
+      "name": "sFormatDamageMinMax",
       "address": "004e80f0",
       "lines": [
         {
@@ -1155,8 +1155,8 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatDamageMinMax",
-        "SKILLDESC_FormatSignedValue",
+        "sFormatDamageMinMax",
+        "sFormatSignedValue",
         "toUnicode",
         "GetLocaleString",
         "toUnicode"
@@ -1195,7 +1195,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatThreeValues",
+      "name": "sFormatThreeValues",
       "address": "004e81c0",
       "lines": [
         {
@@ -1205,7 +1205,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatThreeValues",
+        "sFormatThreeValues",
         "toUnicode",
         "GetLocaleString",
         "toUnicode"
@@ -1244,7 +1244,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatDecimalSigned",
+      "name": "sFormatDecimalSigned",
       "address": "004e82a0",
       "lines": [
         {
@@ -1254,7 +1254,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatDecimalSigned",
+        "sFormatDecimalSigned",
         "toUnicode",
         "GetLocaleString",
         "toUnicode"
@@ -1295,7 +1295,7 @@
       ]
     },
     {
-      "name": "DistanceToYardsText",
+      "name": "sDistanceToYardsText",
       "address": "004e83e0",
       "lines": [
         {
@@ -1305,7 +1305,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "DistanceToYardsText",
+        "sDistanceToYardsText",
         "toUnicode",
         "GetLocaleString",
         "toUnicode"
@@ -1332,7 +1332,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatSkillCalcValue",
+      "name": "sFormatSkillCalcValue",
       "address": "004e84f0",
       "lines": [
         {
@@ -1342,7 +1342,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatSkillCalcValue",
+        "sFormatSkillCalcValue",
         "GetLocaleString",
         "toUnicode",
         "toUnicode"
@@ -1364,7 +1364,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine1_SkillParams",
+      "name": "sDescLineSkillParams",
       "address": "004e85c0",
       "lines": [
         {
@@ -1374,12 +1374,12 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine1_SkillParams",
-        "SKILLDESC_FormatSkillCalcValue",
+        "sDescLineSkillParams",
+        "sFormatSkillCalcValue",
         "GetSkillDescription",
-        "SKILLDESC_FormatDecimalWithLabel",
-        "SKILLDESC_FormatDecimalWithStrings",
-        "SKILLDESC_FormatSignedValue"
+        "sFormatDecimalWithLabel",
+        "sFormatDecimalWithStrings",
+        "sFormatSignedValue"
       ],
       "usedTypes": [
         "D2SkillDescTxt",
@@ -1419,7 +1419,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_CalcWeaponDamageRange",
+      "name": "sCalcWeaponDamageRange",
       "address": "004e86f0",
       "lines": [
         {
@@ -1429,7 +1429,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_CalcWeaponDamageRange",
+        "sCalcWeaponDamageRange",
         "GetSkillsTxt",
         "GetEquipedWeapon",
         "StatsGetCurrentStat",
@@ -1437,7 +1437,7 @@
         "GetWeaponHandedness",
         "GetStatForDamageCalc",
         "GetItemBonusDamage",
-        "SKILLDESC_GetAuraBonusDamage",
+        "GetAuraBonusDamage",
         "GetItemsTxtStrBonus",
         "GetItemsTxtDexBonus",
         "UnitGetStatValueUnchecked",
@@ -1498,7 +1498,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_CalcElemDamageRange",
+      "name": "CalcElemDamageRange",
       "address": "004e89a0",
       "lines": [
         {
@@ -1508,11 +1508,11 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_CalcElemDamageRange",
+        "CalcElemDamageRange",
         "StatsGetCurrentStat",
         "_alldiv",
         "GetSkillsTxt",
-        "SKILLDESC_AccumulateAuraBonusDmg",
+        "AccumulateAuraBonusDmg",
         "StatesHasDamBlueFlagState",
         "StatesHasDamRedFlagState"
       ],
@@ -1548,7 +1548,7 @@
       ]
     },
     {
-      "name": "AdjustDamageByType",
+      "name": "sAdjustDamageByType",
       "address": "004e8d90",
       "lines": [
         {
@@ -1558,7 +1558,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "AdjustDamageByType",
+        "sAdjustDamageByType",
         "StatsGetCurrentStat"
       ],
       "usedTypes": [
@@ -1587,7 +1587,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_CalcAttackRateBonus",
+      "name": "sCalcAttackRateBonus",
       "address": "004e8ec0",
       "lines": [
         {
@@ -1597,7 +1597,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_CalcAttackRateBonus",
+        "sCalcAttackRateBonus",
         "GetSkillsTxt",
         "GetAttackRate",
         "GetEquipedWeapon",
@@ -1646,7 +1646,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_CalcAttackRateForWeapon",
+      "name": "CalcAttackRateForWeapon",
       "address": "004e8fe0",
       "lines": [
         {
@@ -1656,8 +1656,8 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_CalcAttackRateForWeapon",
-        "SKILLDESC_CalcAttackRateBonus"
+        "CalcAttackRateForWeapon",
+        "sCalcAttackRateBonus"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1705,7 +1705,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_CalcEquippedAttackRate",
+      "name": "CalcEquippedAttackRate",
       "address": "004e9000",
       "lines": [
         {
@@ -1715,9 +1715,9 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_CalcEquippedAttackRate",
+        "CalcEquippedAttackRate",
         "GetEquipedWeapon",
-        "SKILLDESC_CalcAttackRateBonus"
+        "sCalcAttackRateBonus"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1762,7 +1762,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_CalcCompareAttackRate",
+      "name": "CalcCompareAttackRate",
       "address": "004e9040",
       "lines": [
         {
@@ -1772,7 +1772,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_CalcCompareAttackRate",
+        "CalcCompareAttackRate",
         "GetEquipedWeapon",
         "GetAttackRate",
         "SeverItemGetOwner",
@@ -1828,7 +1828,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_CalcAttackRateWithState",
+      "name": "sCalcAttackRateWithState",
       "address": "004e9160",
       "lines": [
         {
@@ -1838,7 +1838,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_CalcAttackRateWithState",
+        "sCalcAttackRateWithState",
         "GetSkillsTxt",
         "GetAttackRate",
         "GetEquipedWeapon",
@@ -1887,7 +1887,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_GetPrimaryWeapon",
+      "name": "sGetPrimaryWeapon",
       "address": "004e9260",
       "lines": [
         {
@@ -1897,7 +1897,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_GetPrimaryWeapon",
+        "sGetPrimaryWeapon",
         "CanDualWield",
         "GetEquipedWeapon",
         "GetBodyLocation",
@@ -1922,7 +1922,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_GetSecondaryWeapon",
+      "name": "sGetSecondaryWeapon",
       "address": "004e9300",
       "lines": [
         {
@@ -1932,7 +1932,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_GetSecondaryWeapon",
+        "sGetSecondaryWeapon",
         "CanDualWield",
         "GetEquipedWeapon",
         "GetBodyLocation",
@@ -1956,7 +1956,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_CalcDualWieldDamage",
+      "name": "sCalcDualWieldDamage",
       "address": "004e93a0",
       "lines": [
         {
@@ -1966,15 +1966,15 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_CalcDualWieldDamage",
+        "sCalcDualWieldDamage",
         "CanDualWield",
         "GetItemByGridOffset",
         "CheckIfItemIsNotBrokenAndNotDisabled",
         "ITEMSIsA",
         "GetEquipedWeapon",
         "SetItemStatActive",
-        "SKILLDESC_GetPrimaryWeapon",
-        "SKILLDESC_GetSecondaryWeapon"
+        "sGetPrimaryWeapon",
+        "sGetSecondaryWeapon"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -2033,7 +2033,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_CalcDualWieldDmg",
+      "name": "sCalcDualWieldDmg",
       "address": "004e94e0",
       "lines": [
         {
@@ -2043,8 +2043,8 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_CalcDualWieldDmg",
-        "SKILLDESC_CalcDualWieldDamage"
+        "sCalcDualWieldDmg",
+        "sCalcDualWieldDamage"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2084,7 +2084,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_CalcDualWieldWithAR",
+      "name": "CalcDualWieldWithAR",
       "address": "004e9510",
       "lines": [
         {
@@ -2094,11 +2094,11 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_CalcDualWieldWithAR",
+        "CalcDualWieldWithAR",
         "CanDualWield",
-        "SKILLDESC_CalcDualWieldDamage",
+        "sCalcDualWieldDamage",
         "GetEquipedWeapon",
-        "SKILLDESC_CalcAttackRateBonus"
+        "sCalcAttackRateBonus"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2143,7 +2143,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_CalcDualWieldWithARState",
+      "name": "CalcDualWieldWithARState",
       "address": "004e9590",
       "lines": [
         {
@@ -2153,8 +2153,8 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_CalcDualWieldWithARState",
-        "SKILLDESC_CalcAttackRateWithState"
+        "CalcDualWieldWithARState",
+        "sCalcAttackRateWithState"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2199,7 +2199,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_CalcDualWieldSimple",
+      "name": "CalcDualWieldSimple",
       "address": "004e95c0",
       "lines": [
         {
@@ -2209,8 +2209,8 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_CalcDualWieldSimple",
-        "SKILLDESC_CalcDualWieldDamage"
+        "CalcDualWieldSimple",
+        "sCalcDualWieldDamage"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2255,7 +2255,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawDamageWithRange",
+      "name": "DrawDamageWithRange",
       "address": "004e9610",
       "lines": [
         {
@@ -2265,9 +2265,9 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawDamageWithRange",
-        "SKILLDESC_CalcWeaponDamageRange",
-        "SKILLDESC_CalcElemDamageRange"
+        "DrawDamageWithRange",
+        "sCalcWeaponDamageRange",
+        "CalcElemDamageRange"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2316,7 +2316,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawElemDamageWithRange",
+      "name": "sDrawElemDamageWithRange",
       "address": "004e9660",
       "lines": [
         {
@@ -2326,9 +2326,9 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawElemDamageWithRange",
-        "SKILLDESC_CalcWeaponDamageRange",
-        "SKILLDESC_CalcElemDamageRange"
+        "sDrawElemDamageWithRange",
+        "sCalcWeaponDamageRange",
+        "CalcElemDamageRange"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2368,7 +2368,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawDamageNumbers",
+      "name": "sDrawDamageNumbers",
       "address": "004e96e0",
       "lines": [
         {
@@ -2378,11 +2378,11 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawDamageNumbers",
+        "sDrawDamageNumbers",
         "toUnicode",
         "TextCalcTextDimensions",
         "SetAndReturnLastFont",
-        "UI_DrawTextCentered"
+        "DrawTextCentered"
       ],
       "usedTypes": [
         "WCHAR",
@@ -2417,7 +2417,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawTwoLineText",
+      "name": "DrawTwoLineText",
       "address": "004e9870",
       "lines": [
         {
@@ -2427,10 +2427,10 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawTwoLineText",
+        "DrawTwoLineText",
         "SetAndReturnLastFont",
         "GetLanguageCode",
-        "UI_DrawTextCentered"
+        "DrawTextCentered"
       ],
       "usedTypes": [
         "WCHAR",
@@ -2470,7 +2470,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSingleNumber",
+      "name": "sDrawSingleNumber",
       "address": "004e9940",
       "lines": [
         {
@@ -2480,10 +2480,10 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSingleNumber",
+        "sDrawSingleNumber",
         "toUnicode",
         "SetAndReturnLastFont",
-        "UI_DrawTextCentered"
+        "DrawTextCentered"
       ],
       "usedTypes": [
         "WCHAR",
@@ -2514,7 +2514,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgPhysical",
+      "name": "sDrawSkillDmgPhysical",
       "address": "004e99f0",
       "lines": [
         {
@@ -2524,13 +2524,13 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgPhysical",
-        "SKILLDESC_CalcSkillElemDamage",
-        "SKILLDESC_CalcDualWieldDamage",
-        "SKILLDESC_DrawDamageNumbers",
+        "sDrawSkillDmgPhysical",
+        "sCalcSkillElemDamage",
+        "sCalcDualWieldDamage",
+        "sDrawDamageNumbers",
         "CONTAINER_InitializeBuffer",
         "toUnicode",
-        "SKILLDESC_DrawTwoLineText"
+        "DrawTwoLineText"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2590,7 +2590,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgElemental",
+      "name": "DrawSkillDmgElemental",
       "address": "004e9d20",
       "lines": [
         {
@@ -2600,18 +2600,18 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgElemental",
-        "SKILLDESC_DrawElemDamageWithRange",
-        "SKILLDESC_ElemTypeToColorIndex",
+        "DrawSkillDmgElemental",
+        "sDrawElemDamageWithRange",
+        "sElemTypeToColorIndex",
         "CalcMinDamage",
         "CalcMaxDamage",
         "MinDamage",
         "MaxDamage",
-        "AdjustDamageByType",
-        "SKILLDESC_DrawDamageNumbers",
+        "sAdjustDamageByType",
+        "sDrawDamageNumbers",
         "CONTAINER_InitializeBuffer",
         "toUnicode",
-        "SKILLDESC_DrawTwoLineText"
+        "DrawTwoLineText"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2654,7 +2654,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgWithElem",
+      "name": "DrawSkillDmgWithElem",
       "address": "004ea010",
       "lines": [
         {
@@ -2664,18 +2664,18 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgWithElem",
+        "DrawSkillDmgWithElem",
         "GetSkillDescription",
         "GetSkillId",
         "EvalDescCalcBytecode",
-        "SKILLDESC_CalcWeaponDamageRange",
-        "SKILLDESC_CalcElemDamageRange",
+        "sCalcWeaponDamageRange",
+        "CalcElemDamageRange",
         "D2ApplyPercent",
         "CalcMinDamage",
         "CalcMaxDamage",
         "MinDamage",
         "MaxDamage",
-        "SKILLDESC_DrawDamageNumbers"
+        "sDrawDamageNumbers"
       ],
       "usedTypes": [
         "D2SkillDescTxt",
@@ -2720,7 +2720,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgType1",
+      "name": "DrawSkillDmgType1",
       "address": "004ea170",
       "lines": [
         {
@@ -2730,13 +2730,13 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgType1",
+        "DrawSkillDmgType1",
         "GetSkillDescription",
         "CanDualWield",
         "GetSkillId",
         "EvalDescCalcBytecode",
-        "SKILLDESC_DrawSkillDmgPhysical",
-        "SKILLDESC_DrawSkillDmgWithElem"
+        "sDrawSkillDmgPhysical",
+        "DrawSkillDmgWithElem"
       ],
       "usedTypes": [
         "D2SkillDescTxt",
@@ -2780,7 +2780,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgType2",
+      "name": "DrawSkillDmgType2",
       "address": "004ea240",
       "lines": [
         {
@@ -2790,13 +2790,13 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgType2",
+        "DrawSkillDmgType2",
         "GetSkillDescription",
         "CanDualWield",
         "GetSkillId",
         "EvalDescCalcBytecode",
-        "SKILLDESC_DrawSkillDmgPhysical",
-        "SKILLDESC_DrawSkillDmgWithElem"
+        "sDrawSkillDmgPhysical",
+        "DrawSkillDmgWithElem"
       ],
       "usedTypes": [
         "D2SkillDescTxt",
@@ -2840,7 +2840,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgType3",
+      "name": "DrawSkillDmgType3",
       "address": "004ea310",
       "lines": [
         {
@@ -2850,14 +2850,14 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgType3",
+        "DrawSkillDmgType3",
         "GetSkillDescription",
         "CanDualWield",
         "GetSkillId",
         "EvalDescCalcBytecode",
-        "SKILLDESC_DrawSkillDmgPhysical",
-        "SKILLDESC_DrawDamageWithRange",
-        "SKILLDESC_DrawDamageNumbers"
+        "sDrawSkillDmgPhysical",
+        "DrawDamageWithRange",
+        "sDrawDamageNumbers"
       ],
       "usedTypes": [
         "D2SkillDescTxt",
@@ -2901,7 +2901,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgBasic",
+      "name": "DrawSkillDmgBasic",
       "address": "004ea450",
       "lines": [
         {
@@ -2911,9 +2911,9 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgBasic",
+        "DrawSkillDmgBasic",
         "UnitGetStatValueUnchecked",
-        "SKILLDESC_DrawDamageNumbers"
+        "sDrawDamageNumbers"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -2954,7 +2954,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_CalcAuraDamageRange",
+      "name": "CalcAuraDamageRange",
       "address": "004ea4a0",
       "lines": [
         {
@@ -2964,7 +2964,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_CalcAuraDamageRange",
+        "CalcAuraDamageRange",
         "GetEquipedWeapon",
         "GetTxtItemTypesThrowable",
         "ITEMSIsA",
@@ -2974,7 +2974,7 @@
         "StatsGetState",
         "GetItemBonusDamage",
         "D2ApplyPercent",
-        "SKILLDESC_CalcElemDamageRange",
+        "CalcElemDamageRange",
         "GetItemsTxtMissileType",
         "GetMinDamage",
         "GetMinElemDamage",
@@ -3032,7 +3032,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgAura",
+      "name": "DrawSkillDmgAura",
       "address": "004ea790",
       "lines": [
         {
@@ -3042,7 +3042,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgAura",
+        "DrawSkillDmgAura",
         "GetEquipedWeapon",
         "GetTxtItemTypesThrowable",
         "GetItemsTxtStrBonus",
@@ -3051,9 +3051,9 @@
         "StatsGetState",
         "GetItemBonusDamage",
         "D2ApplyPercent",
-        "AdjustDamageByType",
-        "SKILLDESC_CalcSkillElemDamage",
-        "SKILLDESC_DrawDamageNumbers"
+        "sAdjustDamageByType",
+        "sCalcSkillElemDamage",
+        "sDrawDamageNumbers"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -3096,7 +3096,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgAuraElem",
+      "name": "DrawSkillDmgAuraElem",
       "address": "004ea990",
       "lines": [
         {
@@ -3106,10 +3106,10 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgAuraElem",
-        "SKILLDESC_CalcAuraDamageRange",
-        "SKILLDESC_CalcSkillElemDamage",
-        "SKILLDESC_DrawDamageNumbers"
+        "DrawSkillDmgAuraElem",
+        "CalcAuraDamageRange",
+        "sCalcSkillElemDamage",
+        "sDrawDamageNumbers"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -3151,7 +3151,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgDualWield",
+      "name": "DrawSkillDmgDualWield",
       "address": "004eaa30",
       "lines": [
         {
@@ -3161,11 +3161,11 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgDualWield",
-        "SKILLDESC_GetPrimaryWeapon",
-        "SKILLDESC_CalcAuraDamageRange",
-        "SKILLDESC_GetSecondaryWeapon",
-        "SKILLDESC_DrawDamageNumbers"
+        "DrawSkillDmgDualWield",
+        "sGetPrimaryWeapon",
+        "CalcAuraDamageRange",
+        "sGetSecondaryWeapon",
+        "sDrawDamageNumbers"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -3206,7 +3206,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgComplex",
+      "name": "DrawSkillDmgComplex",
       "address": "004eaaa0",
       "lines": [
         {
@@ -3216,14 +3216,14 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgComplex",
-        "SKILLDESC_CalcAuraDamageRange",
+        "DrawSkillDmgComplex",
+        "CalcAuraDamageRange",
         "D2ApplyPercent",
-        "SKILLDESC_CalcSkillElemDamage",
-        "SKILLDESC_DrawDamageNumbers",
+        "sCalcSkillElemDamage",
+        "sDrawDamageNumbers",
         "CONTAINER_InitializeBuffer",
         "toUnicode",
-        "SKILLDESC_DrawTwoLineText"
+        "DrawTwoLineText"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -3266,7 +3266,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgElem2H",
+      "name": "DrawSkillDmgElem2H",
       "address": "004ead60",
       "lines": [
         {
@@ -3276,15 +3276,15 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgElem2H",
-        "SKILLDESC_ElemTypeToColorIndex",
-        "SKILLDESC_DrawElemDamageWithRange",
+        "DrawSkillDmgElem2H",
+        "sElemTypeToColorIndex",
+        "sDrawElemDamageWithRange",
         "CalcMinDamage",
         "CalcMaxDamage",
         "GetElementalLength",
         "MinDamage",
         "MaxDamage",
-        "SKILLDESC_DrawDamageNumbers"
+        "sDrawDamageNumbers"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -3326,7 +3326,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgElem2HAlt",
+      "name": "DrawSkillDmgElem2HAlt",
       "address": "004eae70",
       "lines": [
         {
@@ -3336,15 +3336,15 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgElem2HAlt",
-        "SKILLDESC_ElemTypeToColorIndex",
+        "DrawSkillDmgElem2HAlt",
+        "sElemTypeToColorIndex",
         "CalcMinDamage",
         "CalcMaxDamage",
-        "SKILLDESC_DrawElemDamageWithRange",
+        "sDrawElemDamageWithRange",
         "GetElementalLength",
         "MinDamage",
         "MaxDamage",
-        "SKILLDESC_DrawDamageNumbers"
+        "sDrawDamageNumbers"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -3387,7 +3387,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgRanged",
+      "name": "DrawSkillDmgRanged",
       "address": "004eaf90",
       "lines": [
         {
@@ -3397,14 +3397,14 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgRanged",
-        "SKILLDESC_CalcWeaponDamageRange",
-        "SKILLDESC_CalcElemDamageRange",
-        "SKILLDESC_CalcSkillElemDamage",
-        "SKILLDESC_DrawDamageNumbers",
+        "DrawSkillDmgRanged",
+        "sCalcWeaponDamageRange",
+        "CalcElemDamageRange",
+        "sCalcSkillElemDamage",
+        "sDrawDamageNumbers",
         "CONTAINER_InitializeBuffer",
         "toUnicode",
-        "SKILLDESC_DrawTwoLineText"
+        "DrawTwoLineText"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -3446,7 +3446,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgSimple",
+      "name": "DrawSkillDmgSimple",
       "address": "004eb240",
       "lines": [
         {
@@ -3456,9 +3456,9 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgSimple",
+        "DrawSkillDmgSimple",
         "D2GetSkillCalc",
-        "SKILLDESC_DrawSkillDmgPhysical"
+        "sDrawSkillDmgPhysical"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -3499,7 +3499,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgPoisonRange",
+      "name": "DrawSkillDmgPoisonRange",
       "address": "004eb290",
       "lines": [
         {
@@ -3509,14 +3509,14 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgPoisonRange",
+        "DrawSkillDmgPoisonRange",
         "GetSkillDescription",
         "MinDamage",
         "MaxDamage",
-        "SKILLDESC_ElemTypeToColorIndex",
+        "sElemTypeToColorIndex",
         "GetSkillId",
         "EvalDescCalcBytecode",
-        "SKILLDESC_DrawDamageNumbers"
+        "sDrawDamageNumbers"
       ],
       "usedTypes": [
         "D2SkillDescTxt",
@@ -3560,7 +3560,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgBow",
+      "name": "DrawSkillDmgBow",
       "address": "004eb390",
       "lines": [
         {
@@ -3570,12 +3570,12 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgBow",
+        "DrawSkillDmgBow",
         "MinDamage",
         "MaxDamage",
-        "SKILLDESC_ElemTypeToColorIndex",
-        "SKILLDESC_DrawElemDamageWithRange",
-        "SKILLDESC_DrawDamageNumbers"
+        "sElemTypeToColorIndex",
+        "sDrawElemDamageWithRange",
+        "sDrawDamageNumbers"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -3617,7 +3617,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgThrow",
+      "name": "DrawSkillDmgThrow",
       "address": "004eb460",
       "lines": [
         {
@@ -3627,7 +3627,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgThrow",
+        "DrawSkillDmgThrow",
         "GetEquippedShield",
         "ItemsGetLine",
         "GetSkillByIdAndOwner",
@@ -3641,7 +3641,7 @@
         "GetItemsTxtDexBonus",
         "StatesHasDamBlueFlagState",
         "StatesHasDamRedFlagState",
-        "SKILLDESC_DrawDamageNumbers"
+        "sDrawDamageNumbers"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -3685,7 +3685,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgKick",
+      "name": "DrawSkillDmgKick",
       "address": "004eb640",
       "lines": [
         {
@@ -3695,15 +3695,15 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgKick",
-        "SKILLDESC_ElemTypeToColorIndex",
-        "SKILLDESC_DrawElemDamageWithRange",
+        "DrawSkillDmgKick",
+        "sElemTypeToColorIndex",
+        "sDrawElemDamageWithRange",
         "GetWeaponBySkill",
         "GetWeaponHandedness",
         "StatsGetCurrentStat",
         "D2GetSkillCalc",
         "D2ApplyPercent",
-        "SKILLDESC_DrawDamageNumbers"
+        "sDrawDamageNumbers"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -3746,7 +3746,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgFist",
+      "name": "DrawSkillDmgFist",
       "address": "004eb830",
       "lines": [
         {
@@ -3756,12 +3756,12 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgFist",
+        "DrawSkillDmgFist",
         "CLIENT_CheckExpansion",
-        "SKILLDESC_CalcSkillElemDamage",
+        "sCalcSkillElemDamage",
         "StatsGetCurrentStat",
         "GetConcentrationDamageBonus",
-        "SKILLDESC_DrawDamageNumbers"
+        "sDrawDamageNumbers"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -3802,7 +3802,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgTrap",
+      "name": "DrawSkillDmgTrap",
       "address": "004eb940",
       "lines": [
         {
@@ -3812,11 +3812,11 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgTrap",
-        "SKILLDESC_CalcWeaponDamageRange",
+        "DrawSkillDmgTrap",
+        "sCalcWeaponDamageRange",
         "GetSkillId",
-        "SKILLDESC_CalcElemDamageRange",
-        "SKILLDESC_DrawDamageNumbers"
+        "CalcElemDamageRange",
+        "sDrawDamageNumbers"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -3858,7 +3858,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgConversion",
+      "name": "DrawSkillDmgConversion",
       "address": "004eba30",
       "lines": [
         {
@@ -3868,15 +3868,15 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgConversion",
+        "DrawSkillDmgConversion",
         "CalcMinDamage",
         "CalcMaxDamage",
-        "SKILLDESC_GetAuraBonusDamage",
+        "GetAuraBonusDamage",
         "SkillsGetSkillRange",
         "CalcKickDamage",
         "D2ApplyPercent",
-        "SKILLDESC_AccumulateAuraBonusDmg",
-        "SKILLDESC_DrawDamageNumbers"
+        "AccumulateAuraBonusDmg",
+        "sDrawDamageNumbers"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -3918,7 +3918,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgSummon",
+      "name": "DrawSkillDmgSummon",
       "address": "004ebb50",
       "lines": [
         {
@@ -3928,11 +3928,11 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgSummon",
-        "SKILLDESC_ElemTypeToColorIndex",
+        "DrawSkillDmgSummon",
+        "sElemTypeToColorIndex",
         "CalcMinDamage",
         "CalcMaxDamage",
-        "SKILLDESC_GetAuraBonusDamage",
+        "GetAuraBonusDamage",
         "CalcKickDamage",
         "D2ApplyPercent",
         "D2GetSkillCalc",
@@ -3943,8 +3943,8 @@
         "CheckIfItemIsNotBrokenAndNotDisabled",
         "SeverItemGetOwner",
         "SetItemStatActive",
-        "SKILLDESC_CalcElemDamageRange",
-        "SKILLDESC_DrawDamageNumbers"
+        "CalcElemDamageRange",
+        "sDrawDamageNumbers"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -3989,7 +3989,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgProgressive",
+      "name": "DrawSkillDmgProgressive",
       "address": "004ebd50",
       "lines": [
         {
@@ -3999,16 +3999,16 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgProgressive",
+        "DrawSkillDmgProgressive",
         "GetSkillDescription",
         "EvalDescCalcBytecode",
-        "SKILLDESC_CalcWeaponDamageRange",
-        "SKILLDESC_CalcElemDamageRange",
-        "SKILLDESC_CalcSkillElemDamage",
-        "SKILLDESC_DrawDamageNumbers",
+        "sCalcWeaponDamageRange",
+        "CalcElemDamageRange",
+        "sCalcSkillElemDamage",
+        "sDrawDamageNumbers",
         "CONTAINER_InitializeBuffer",
         "toUnicode",
-        "SKILLDESC_DrawTwoLineText"
+        "DrawTwoLineText"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -4053,7 +4053,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillDmgProgElem",
+      "name": "DrawSkillDmgProgElem",
       "address": "004ec040",
       "lines": [
         {
@@ -4063,9 +4063,9 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillDmgProgElem",
+        "DrawSkillDmgProgElem",
         "GetSkillDescription",
-        "SKILLDESC_DrawSkillDmgWithElem"
+        "DrawSkillDmgWithElem"
       ],
       "usedTypes": [
         "D2SkillDescTxt",
@@ -4107,7 +4107,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLineD_AppendDuration",
+      "name": "sDescLineDAppendDuration",
       "address": "004ec090",
       "lines": [
         {
@@ -4117,12 +4117,12 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLineD_AppendDuration",
+        "sDescLineDAppendDuration",
         "GetDificulity",
         "memset",
         "GAMEDATA_GetLadderOrGameType",
         "CalcLevelScaledStats",
-        "SKILLDESC_FormatSignedValue"
+        "sFormatSignedValue"
       ],
       "usedTypes": [
         "D2MonStatsInitStrc",
@@ -4152,7 +4152,7 @@
       ]
     },
     {
-      "name": "DamgeTypeToText",
+      "name": "sDamgeTypeToText",
       "address": "004ec140",
       "lines": [
         {
@@ -4162,8 +4162,8 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "DamgeTypeToText",
-        "GetDamageTypeLocale",
+        "sDamgeTypeToText",
+        "sGetDamageTypeLocale",
         "toUnicode",
         "GetLocaleString",
         "toUnicode"
@@ -4198,7 +4198,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLineA_AppendDamageType",
+      "name": "sDescLineAAppendDamageType",
       "address": "004ec220",
       "lines": [
         {
@@ -4208,10 +4208,10 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLineA_AppendDamageType",
+        "sDescLineAAppendDamageType",
         "MinDamage",
         "MaxDamage",
-        "DamgeTypeToText"
+        "sDamgeTypeToText"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -4249,7 +4249,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine32_MissileDamage",
+      "name": "sDescLineMissileDamage",
       "address": "004ec280",
       "lines": [
         {
@@ -4259,11 +4259,11 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine32_MissileDamage",
+        "sDescLineMissileDamage",
         "GetMinElemDamage",
         "GetMaxElemDamage",
         "GetElemTypeFromMissileId",
-        "DamgeTypeToText"
+        "sDamgeTypeToText"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4297,7 +4297,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine9_ElemDamage",
+      "name": "sDescLineElemDamage",
       "address": "004ec2e0",
       "lines": [
         {
@@ -4307,7 +4307,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine9_ElemDamage",
+        "sDescLineElemDamage",
         "CalcMinDamage",
         "CalcMaxDamage",
         "_alldiv",
@@ -4351,7 +4351,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine8_AppendToHit",
+      "name": "sDescLineAppendToHit",
       "address": "004ec510",
       "lines": [
         {
@@ -4361,9 +4361,9 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine8_AppendToHit",
+        "sDescLineAppendToHit",
         "CalcToHit",
-        "SKILLDESC_FormatSignedRangeOrValue"
+        "sFormatSignedRangeOrValue"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4392,7 +4392,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatMissileDamage",
+      "name": "sFormatMissileDamage",
       "address": "004ec540",
       "lines": [
         {
@@ -4402,7 +4402,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatMissileDamage",
+        "sFormatMissileDamage",
         "toUnicode",
         "GetLocaleString",
         "toUnicode"
@@ -4433,7 +4433,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine16_MissileDamage",
+      "name": "sDescLineMissileDamage2",
       "address": "004ec620",
       "lines": [
         {
@@ -4443,13 +4443,13 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine16_MissileDamage",
+        "sDescLineMissileDamage2",
         "GetMinElemDamage",
         "GetMaxElemDamage",
-        "ApplyPassiveFireMasteryDamage",
-        "ApplyPassiveLightningMasteryDamage",
+        "sApplyPassiveFireMasteryDamage",
+        "sApplyPassiveLightningMasteryDamage",
         "GetElemTypeFromMissileId",
-        "SKILLDESC_FormatMissileDamage"
+        "sFormatMissileDamage"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -4484,7 +4484,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine1B_AppendDamage",
+      "name": "sDescLine1BAppendDamage",
       "address": "004ec6f0",
       "lines": [
         {
@@ -4494,10 +4494,10 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine1B_AppendDamage",
+        "sDescLine1BAppendDamage",
         "MinDamage",
         "MaxDamage",
-        "SKILLDESC_FormatMissileDamage"
+        "sFormatMissileDamage"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4525,7 +4525,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine1A_SkillDamage",
+      "name": "sDescLine1ASkillDamage",
       "address": "004ec740",
       "lines": [
         {
@@ -4535,10 +4535,10 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine1A_SkillDamage",
+        "sDescLine1ASkillDamage",
         "MinDamage",
         "MaxDamage",
-        "SKILLDESC_FormatMissileDamage"
+        "sFormatMissileDamage"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -4572,7 +4572,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine3F_SignedPctRange",
+      "name": "sDescLine3FSignedPctRange",
       "address": "004ec7e0",
       "lines": [
         {
@@ -4582,7 +4582,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine3F_SignedPctRange",
+        "sDescLine3FSignedPctRange",
         "toUnicode",
         "GetLocaleString",
         "toUnicode"
@@ -4621,7 +4621,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine2A_DecimalRange",
+      "name": "sDescLine2ADecimalRange",
       "address": "004ec900",
       "lines": [
         {
@@ -4631,8 +4631,8 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine2A_DecimalRange",
-        "SKILLDESC_FormatDecimalValue",
+        "sDescLine2ADecimalRange",
+        "sFormatDecimalValue",
         "GetLocaleString",
         "toUnicode"
       ],
@@ -4674,7 +4674,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine40_DecimalLabel",
+      "name": "sDescLineDecimalLabel",
       "address": "004eca00",
       "lines": [
         {
@@ -4684,11 +4684,11 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine40_DecimalLabel",
+        "sDescLineDecimalLabel",
         "CONTAINER_InitializeBuffer",
         "GetLocaleString",
         "toUnicode",
-        "SKILLDESC_FormatIntValue",
+        "sFormatIntValue",
         "toUnicode"
       ],
       "usedTypes": [
@@ -4725,7 +4725,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine41_AppendStrings",
+      "name": "sDescLineAppendStrings",
       "address": "004ecb10",
       "lines": [
         {
@@ -4735,7 +4735,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine41_AppendStrings",
+        "sDescLineAppendStrings",
         "GetLocaleString",
         "toUnicode"
       ],
@@ -4760,7 +4760,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine45_DecimalLabel",
+      "name": "sDescLineDecimalLabel2",
       "address": "004ecb80",
       "lines": [
         {
@@ -4770,8 +4770,8 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine45_DecimalLabel",
-        "SKILLDESC_FormatIntValue",
+        "sDescLineDecimalLabel2",
+        "sFormatIntValue",
         "GetLocaleString",
         "toUnicode"
       ],
@@ -4809,7 +4809,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine42_CalcByIndex",
+      "name": "sDescLineCalcByIndex",
       "address": "004ecc80",
       "lines": [
         {
@@ -4819,7 +4819,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine42_CalcByIndex",
+        "sDescLineCalcByIndex",
         "GetLocaleString",
         "sprintf",
         "toUnicode"
@@ -4850,7 +4850,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine27_SkillElemCalc",
+      "name": "sDescLineSkillElemCalc",
       "address": "004eccf0",
       "lines": [
         {
@@ -4860,14 +4860,14 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine27_SkillElemCalc",
+        "sDescLineSkillElemCalc",
         "memset",
         "GetDificulity",
         "GAMEDATA_GetLadderOrGameType",
         "CalcLevelScaledStats",
         "D2GetSkillCalc",
         "_alldiv",
-        "DamgeTypeToText"
+        "sDamgeTypeToText"
       ],
       "usedTypes": [
         "D2MonStatsInitStrc",
@@ -4905,7 +4905,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine29_FormatMonster",
+      "name": "DescLineFormatMonster",
       "address": "004ecf50",
       "lines": [
         {
@@ -4915,12 +4915,12 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine29_FormatMonster",
+        "DescLineFormatMonster",
         "GetDificulity",
         "memset",
         "GAMEDATA_GetLadderOrGameType",
         "CalcLevelScaledStats",
-        "GetDamageTypeLocale",
+        "sGetDamageTypeLocale",
         "toUnicode",
         "GetLocaleString",
         "toUnicode"
@@ -4954,7 +4954,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine2D_SkillPassive",
+      "name": "sDescLine2DSkillPassive",
       "address": "004ed0d0",
       "lines": [
         {
@@ -4964,8 +4964,8 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine2D_SkillPassive",
-        "SKILLDESC_FormatValuePercentage",
+        "sDescLine2DSkillPassive",
+        "sFormatValuePercentage",
         "GetLocaleString",
         "toUnicode"
       ],
@@ -4991,7 +4991,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine22_SkillSynergies",
+      "name": "DescLineSkillSynergies",
       "address": "004ed150",
       "lines": [
         {
@@ -5001,14 +5001,14 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine22_SkillSynergies",
+        "DescLineSkillSynergies",
         "memset",
         "GetDificulity",
         "GAMEDATA_GetLadderOrGameType",
         "CalcLevelScaledStats",
         "D2GetSkillCalc",
         "_alldiv",
-        "DamgeTypeToText"
+        "sDamgeTypeToText"
       ],
       "usedTypes": [
         "D2MonStatsInitStrc",
@@ -5045,7 +5045,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine35_BonusList",
+      "name": "DescLineBonusList",
       "address": "004ed3f0",
       "lines": [
         {
@@ -5055,7 +5055,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine35_BonusList",
+        "DescLineBonusList",
         "GetLocaleString",
         "sprintf",
         "toUnicode",
@@ -5078,7 +5078,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_HasAnyClassSkill",
+      "name": "HasAnyClassSkill",
       "address": "004ed480",
       "lines": [
         {
@@ -5088,7 +5088,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_HasAnyClassSkill",
+        "HasAnyClassSkill",
         "GetClassId",
         "GetSkillByIdAndOwner",
         "GetSkillLevel"
@@ -5124,7 +5124,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DrawSkillInfo",
+      "name": "DrawSkillInfo",
       "address": "004ed570",
       "lines": [
         {
@@ -5134,24 +5134,24 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DrawSkillInfo",
+        "DrawSkillInfo",
         "GetSkillsTxt",
         "GetSkillLevel",
         "GetSkillId",
         "GetSkillDescription",
         "SetAndReturnLastFont",
-        "GetAltSkillDescription",
+        "sGetAltSkillDescription",
         "GetLocaleString",
         "strcpy",
-        "UI_TranslateWideCharacterLookup",
-        "UI_DrawTextCentered",
+        "TranslateWideCharacterLookup",
+        "DrawTextCentered",
         "PLRSKILLS_CanUseSkillCheck",
         "CONTAINER_InitializeBuffer",
         "sprintf",
-        "UI_AppendColorCodeToString",
+        "AppendColorCodeToString",
         "toUnicode",
-        "SKILLDESC_DrawTwoLineText",
-        "SKILLDESC_DrawSingleNumber"
+        "DrawTwoLineText",
+        "sDrawSingleNumber"
       ],
       "usedTypes": [
         "D2SkillDescTxt",
@@ -5180,7 +5180,7 @@
       ]
     },
     {
-      "name": "DRAW_UI_STAT_Damage",
+      "name": "DrawStatDamage",
       "address": "004eda20",
       "lines": [
         {
@@ -5190,10 +5190,10 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "DRAW_UI_STAT_Damage",
+        "DrawStatDamage",
         "GetLanguageCode",
         "GetLeftSkill",
-        "SKILLDESC_DrawSkillInfo",
+        "DrawSkillInfo",
         "GetRightSkill"
       ],
       "usedTypes": [
@@ -5210,7 +5210,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_GetSkillBonusText",
+      "name": "GetSkillBonusText",
       "address": "004eda80",
       "lines": [
         {
@@ -5220,7 +5220,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_GetSkillBonusText",
+        "GetSkillBonusText",
         "GetRightSkill",
         "GetLeftSkill",
         "GetSkillsTxt",
@@ -5247,7 +5247,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatValueWithSign",
+      "name": "sFormatValueWithSign",
       "address": "004edb30",
       "lines": [
         {
@@ -5257,9 +5257,9 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatValueWithSign",
-        "SKILLDESC_FormatIntValue",
-        "SKILLDESC_FormatDecimalValue",
+        "sFormatValueWithSign",
+        "sFormatIntValue",
+        "sFormatDecimalValue",
         "GetLocaleString",
         "toUnicode"
       ],
@@ -5303,7 +5303,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLineB_SignedFormat",
+      "name": "sDescLineBSignedFormat",
       "address": "004edc40",
       "lines": [
         {
@@ -5313,9 +5313,9 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLineB_SignedFormat",
+        "sDescLineBSignedFormat",
         "GetElementalLength",
-        "SKILLDESC_FormatValueWithSign"
+        "sFormatValueWithSign"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -5348,7 +5348,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLineE_PerLevelBonus",
+      "name": "sDescLineEPerLevelBonus",
       "address": "004edca0",
       "lines": [
         {
@@ -5358,12 +5358,12 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLineE_PerLevelBonus",
+        "sDescLineEPerLevelBonus",
         "GetElementalLength",
         "MinDamage",
         "MaxDamage",
-        "SKILLDESC_FormatValueWithSign",
-        "GetDamageTypeLocale",
+        "sFormatValueWithSign",
+        "sGetDamageTypeLocale",
         "toUnicode",
         "GetLocaleString",
         "toUnicode"
@@ -5399,7 +5399,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_DescLine30_DamageMinMax",
+      "name": "sDescLineDamageMinMax",
       "address": "004eddd0",
       "lines": [
         {
@@ -5409,15 +5409,15 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_DescLine30_DamageMinMax",
+        "sDescLineDamageMinMax",
         "CLIENT_CheckExpansion",
-        "SKILLDESC_CalcSkillElemDamage",
-        "SKILLDESC_FormatDamageMinMax",
-        "SKILLDESC_DescLineB_SignedFormat",
-        "SKILLDESC_DescLineA_AppendDamageType",
-        "SKILLDESC_DescLine9_ElemDamage",
+        "sCalcSkillElemDamage",
+        "sFormatDamageMinMax",
+        "sDescLineBSignedFormat",
+        "sDescLineAAppendDamageType",
+        "sDescLineElemDamage",
         "CalcToHit",
-        "SKILLDESC_FormatSignedRangeOrValue"
+        "sFormatSignedRangeOrValue"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -5451,7 +5451,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_ProcessDescLine",
+      "name": "ProcessDescLine",
       "address": "004edea0",
       "lines": [
         {
@@ -5461,66 +5461,66 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_ProcessDescLine",
+        "ProcessDescLine",
         "GetSkillDescription",
         "EvalDescCalcBytecode",
-        "SKILLDESC_DescLine1_SkillParams",
-        "SKILLDESC_FormatSignedRangeOrValue",
-        "SKILLDESC_FormatSignedValue",
-        "SKILLDESC_FormatValuePercentage",
+        "sDescLineSkillParams",
+        "sFormatSignedRangeOrValue",
+        "sFormatSignedValue",
+        "sFormatValuePercentage",
         "GetLocaleString",
         "toUnicode",
-        "SKILLDESC_DescLine8_AppendToHit",
-        "SKILLDESC_DescLine9_ElemDamage",
-        "SKILLDESC_DescLineA_AppendDamageType",
-        "SKILLDESC_DescLineB_SignedFormat",
-        "SKILLDESC_FormatValueWithSign",
-        "SKILLDESC_DescLineD_AppendDuration",
-        "SKILLDESC_DescLineE_PerLevelBonus",
-        "SKILLDESC_FormatRangeWithStrings",
-        "SKILLDESC_FormatMinMaxRange",
+        "sDescLineAppendToHit",
+        "sDescLineElemDamage",
+        "sDescLineAAppendDamageType",
+        "sDescLineBSignedFormat",
+        "sFormatValueWithSign",
+        "sDescLineDAppendDuration",
+        "sDescLineEPerLevelBonus",
+        "sFormatRangeWithStrings",
+        "sFormatMinMaxRange",
         "CONTAINER_InitializeBuffer",
         "strcpy",
-        "SKILLDESC_FormatDecimalSigned",
-        "SKILLDESC_FormatThreeValues",
-        "SKILLDESC_DescLine16_MissileDamage",
+        "sFormatDecimalSigned",
+        "sFormatThreeValues",
+        "sDescLineMissileDamage2",
         "AppendAsWideChar",
-        "SKILLDESC_DescLine1A_SkillDamage",
-        "SKILLDESC_DescLine1B_AppendDamage",
+        "sDescLine1ASkillDamage",
+        "sDescLine1BAppendDamage",
         "GetMissleById",
         "GetDificulity",
         "GetDifficultyLevels",
-        "SKILLDESC_DescLine22_SkillSynergies",
+        "DescLineSkillSynergies",
         "toUnicode",
-        "SKILLDESC_FormatTwoValuesSigned",
-        "DistanceToYardsText",
-        "SKILLDESC_DescLine27_SkillElemCalc",
-        "SKILLDESC_DescLine29_FormatMonster",
-        "SKILLDESC_DescLine2A_DecimalRange",
-        "SKILLDESC_FormatRangeDivided",
-        "SKILLDESC_DescLine2D_SkillPassive",
+        "sFormatTwoValuesSigned",
+        "sDistanceToYardsText",
+        "sDescLineSkillElemCalc",
+        "DescLineFormatMonster",
+        "sDescLine2ADecimalRange",
+        "sFormatRangeDivided",
+        "sDescLine2DSkillPassive",
         "sprintf",
-        "SKILLDESC_FormatDamageMinMax",
-        "SKILLDESC_DescLine30_DamageMinMax",
+        "sFormatDamageMinMax",
+        "sDescLineDamageMinMax",
         "CalcMinDamage",
         "CalcMaxDamage",
-        "SKILLDESC_DescLine32_MissileDamage",
-        "SKILLDESC_FormatStringWithCalc",
-        "SPELLSEL_FindChargedSkill1",
-        "SKILLDESC_DescLine35_BonusList",
-        "SPELLSEL_FindChargedSkill2",
-        "SPELLSEL_FindChargedSkill3",
-        "SPELLSEL_FindChargedSkill4",
-        "SKILLDESC_FormatMinMaxRangeLabelsFirst",
-        "DamgeTypeToText",
-        "SKILLDESC_FormatDecimalWithStrings",
-        "SKILLDESC_DescLine3F_SignedPctRange",
-        "SKILLDESC_DescLine40_DecimalLabel",
-        "SKILLDESC_DescLine41_AppendStrings",
-        "SKILLDESC_DescLine42_CalcByIndex",
-        "SKILLDESC_FormatValueTwoStrings",
-        "SKILLDESC_DescLine45_DecimalLabel",
-        "SKILLDESC_FormatIntValue"
+        "sDescLineMissileDamage",
+        "sFormatStringWithCalc",
+        "FindChargedSkill1",
+        "DescLineBonusList",
+        "FindChargedSkill2",
+        "FindChargedSkill3",
+        "FindChargedSkill4",
+        "sFormatMinMaxRangeLabelsFirst",
+        "sDamgeTypeToText",
+        "sFormatDecimalWithStrings",
+        "sDescLine3FSignedPctRange",
+        "sDescLineDecimalLabel",
+        "sDescLineAppendStrings",
+        "sDescLineCalcByIndex",
+        "sFormatValueTwoStrings",
+        "sDescLineDecimalLabel2",
+        "sFormatIntValue"
       ],
       "usedTypes": [
         "D2DifficultyLevelsTxt",
@@ -5570,7 +5570,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_BuildSkillTooltip",
+      "name": "BuildSkillTooltip",
       "address": "004eef00",
       "lines": [
         {
@@ -5580,17 +5580,17 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_BuildSkillTooltip",
+        "BuildSkillTooltip",
         "GetSkillByIdAndOwner",
         "GetSkillLevel",
         "GetLocaleString",
         "strcpy",
         "GetMaxLevelForSkill",
-        "SKILLDESC_ProcessDescLine",
+        "ProcessDescLine",
         "toUnicode",
         "toUnicode",
         "AppendAsWideChar",
-        "SKILLDESC_HasAnyClassSkill",
+        "HasAnyClassSkill",
         "TextCalcTextDimensions",
         "TextTooltipSetAttributes"
       ],
@@ -5632,7 +5632,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_BuildSkillTooltip_NoMaxLevelCheck",
+      "name": "BuildSkillTooltipNoMaxLevelCheck",
       "address": "004ef410",
       "lines": [
         {
@@ -5642,16 +5642,16 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_BuildSkillTooltip_NoMaxLevelCheck",
+        "BuildSkillTooltipNoMaxLevelCheck",
         "GetSkillByIdAndOwner",
         "GetSkillLevel",
         "GetLocaleString",
         "strcpy",
-        "SKILLDESC_ProcessDescLine",
+        "ProcessDescLine",
         "toUnicode",
         "toUnicode",
         "AppendAsWideChar",
-        "SKILLDESC_HasAnyClassSkill",
+        "HasAnyClassSkill",
         "TextCalcTextDimensions",
         "TextTooltipSetAttributes"
       ],
@@ -5693,7 +5693,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_BuildSkillShortTooltip",
+      "name": "BuildSkillShortTooltip",
       "address": "004ef990",
       "lines": [
         {
@@ -5703,10 +5703,10 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_BuildSkillShortTooltip",
+        "BuildSkillShortTooltip",
         "GetLocaleString",
         "strcpy",
-        "SKILLDESC_ProcessDescLine",
+        "ProcessDescLine",
         "toUnicode",
         "toUnicode",
         "TextCalcTextDimensions",

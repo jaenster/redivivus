@@ -124,7 +124,7 @@
         "LOADER_CheckForInsertedDiscs",
         "SetAndReturnLastFont",
         "GetLocaleString",
-        "UI_DrawTextCentered",
+        "DrawTextCentered",
         "D2CheckExpansionGame"
       ],
       "usedTypes": [
@@ -174,7 +174,7 @@
         "LOADER_DrawInsertDiscMessage",
         "SetAndReturnLastFont",
         "GetLocaleString",
-        "UI_DrawTextCentered"
+        "DrawTextCentered"
       ],
       "usedTypes": [
         "WCHAR",
@@ -355,7 +355,7 @@
         "LOADER_DrawConnectionLostMessage",
         "SetAndReturnLastFont",
         "GetLocaleString",
-        "UI_DrawTextCentered"
+        "DrawTextCentered"
       ],
       "usedTypes": [
         "WCHAR",
@@ -409,7 +409,7 @@
         "DRAW_UI_OkCancel",
         "SetAndReturnLastFont",
         "GetLocaleString",
-        "UI_DrawTextCentered"
+        "DrawTextCentered"
       ],
       "usedTypes": [
         "WCHAR",
@@ -586,7 +586,7 @@
       "calledFunctions": [
         "LOADER_FreePopupImages",
         "DC6_FreeAndDelete",
-        "PALETTE_LoadLoadingScreenPalette"
+        "PaletteLoadLoadingScreenPalette"
       ],
       "dh": "30c3b5a7"
     },

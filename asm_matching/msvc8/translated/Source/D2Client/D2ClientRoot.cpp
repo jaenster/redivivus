@@ -199,7 +199,7 @@ void __stdcall CMD_ToggleQuestLog() {
       return;
     }
 
-    UI::QuestLog::QUESTLOG_ToggleQuestScreen(1);
+    UI::QuestLog::ToggleQuestScreen(1);
 }
 
 // 1.14d mac: 000a08f1
@@ -215,7 +215,7 @@ void __stdcall CMD_ToggleChatBox() {
 namespace UI { namespace ui {
 
 // 1.14d mac: 000a0921
-void __stdcall UI_ToggleHelpScreen() {
+void __stdcall ToggleHelpScreen() {
     int32_t nHelpMenuValue;
     BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
     if (bExitFlag) {
@@ -247,40 +247,40 @@ void __stdcall CMD_ToggleAutomap() {
       return;
     }
 
-    UI::Automap::AUTOMAP_CenterOnPlayer(0);
+    UI::Automap::CenterOnPlayer(0);
 }
 
 // 1.14d mac: 000a09fc
 void __stdcall CMD_AutomapCenterOnPlayer() {
-    UI::Automap::AUTOMAP_CenterOnPlayer(1);
+    UI::Automap::CenterOnPlayer(1);
 }
 
 // 1.14d mac: 000a0a13
 void __stdcall CMD_AutomapCycleFade() {
-    int32_t nCurrentFade = UI::Automap::AUTOMAP_GetFade();
+    int32_t nCurrentFade = UI::Automap::GetFade();
     uint32_t nAutomapFade = (int)(nCurrentFade + 1U) % 4;
-    UI::Automap::AUTOMAP_SetFade(nAutomapFade);
+    UI::Automap::SetFade(nAutomapFade);
 }
 
 // 1.14d mac: 000a0a41
 void __stdcall CMD_AutomapToggleParty() {
-    BOOL BVar1 = UI::Automap::AUTOMAP_GetParty();
+    BOOL BVar1 = UI::Automap::GetParty();
     BOOL bNotBVar1 = !BVar1;
-    UI::Automap::AUTOMAP_SetParty(bNotBVar1);
+    UI::Automap::SetParty(bNotBVar1);
 }
 
 // 1.14d mac: 000a0a61
 void __stdcall CMD_AutomapTogglePartyNames() {
-    int32_t bPartyNames = UI::Automap::AUTOMAP_GetPartyNames();
+    int32_t bPartyNames = UI::Automap::GetPartyNames();
     BOOL bNotPartyNames = !bPartyNames;
-    UI::Automap::AUTOMAP_SetPartyNames(bNotPartyNames);
+    UI::Automap::SetPartyNames(bNotPartyNames);
 }
 
 // 1.14d mac: 000a0e5a
 void __stdcall CMD_AutomapToggleLeft() {
-    int32_t bLeft = UI::Automap::AUTOMAP_GetLeft();
+    int32_t bLeft = UI::Automap::GetLeft();
     BOOL bNotLeft = !bLeft;
-    UI::Automap::AUTOMAP_SetLeft(bNotLeft);
+    UI::Automap::SetLeft(bNotLeft);
 }
 
 // 1.14d mac: 000a0a81
@@ -291,10 +291,10 @@ void __stdcall CMD_ToggleSkillTree() {
 // 1.14d mac: 000a0aa8
 void __stdcall CMD_ToggleSkillSelect() {
     UI::ui::SetUIFlag(UI_SKILLSELECT, UI_TOGGLE, 0);
-    UI::SpellSel::SPELLSEL_SetMouseHandFlag(0);
+    UI::SpellSel::SetMouseHandFlag(0);
 }
 
-// Skill hotkey slot nSlot (ESI): ignored while exiting or dead, and slots above 8 need the expansion. With the skill-select UI open it calls SPELLSEL_HandleSkillSelection, otherwise SPELLSEL_ActivateSkillSlot. The range assert (View.cpp line 252) tests nSlot < 0 && nSlot > 15 and can never fire.
+// Skill hotkey slot nSlot (ESI): ignored while exiting or dead, and slots above 8 need the expansion. With the skill-select UI open it calls HandleSkillSelection, otherwise ActivateSkillSlot. The range assert (View.cpp line 252) tests nSlot < 0 && nSlot > 15 and can never fire.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 000a3180
 static void __stdcall CMD_SelectSkillHotkeySlot(int nSlot) {
@@ -320,11 +320,11 @@ static void __stdcall CMD_SelectSkillHotkeySlot(int nSlot) {
 
     BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
     if (BVar1) {
-      UI::SpellSel::SPELLSEL_HandleSkillSelection(nSlot);
+      UI::SpellSel::HandleSkillSelection(nSlot);
       return;
     }
 
-    UI::SpellSel::SPELLSEL_ActivateSkillSlot(nSlot);
+    UI::SpellSel::ActivateSkillSlot(nSlot);
     return;
 }
 
@@ -342,11 +342,11 @@ void __stdcall CMD_ActivateSkillSlot_F1() {
 
     BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
     if (BVar1) {
-      UI::SpellSel::SPELLSEL_HandleSkillSelection(0);
+      UI::SpellSel::HandleSkillSelection(0);
       return;
     }
 
-    UI::SpellSel::SPELLSEL_ActivateSkillSlot(0);
+    UI::SpellSel::ActivateSkillSlot(0);
 }
 
 // 1.14d mac: 000a0ae6
@@ -363,11 +363,11 @@ void __stdcall CMD_ActivateSkillSlot_F2() {
 
     BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
     if (BVar1) {
-      UI::SpellSel::SPELLSEL_HandleSkillSelection(1);
+      UI::SpellSel::HandleSkillSelection(1);
       return;
     }
 
-    UI::SpellSel::SPELLSEL_ActivateSkillSlot(1);
+    UI::SpellSel::ActivateSkillSlot(1);
 }
 
 // 1.14d mac: 000a0af4
@@ -384,11 +384,11 @@ void __stdcall CMD_ActivateSkillSlot_F3() {
 
     BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
     if (BVar1) {
-      UI::SpellSel::SPELLSEL_HandleSkillSelection(2);
+      UI::SpellSel::HandleSkillSelection(2);
       return;
     }
 
-    UI::SpellSel::SPELLSEL_ActivateSkillSlot(2);
+    UI::SpellSel::ActivateSkillSlot(2);
 }
 
 // 1.14d mac: 000a0b02
@@ -405,11 +405,11 @@ void __stdcall CMD_ActivateSkillSlot_F4() {
 
     BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
     if (BVar1) {
-      UI::SpellSel::SPELLSEL_HandleSkillSelection(3);
+      UI::SpellSel::HandleSkillSelection(3);
       return;
     }
 
-    UI::SpellSel::SPELLSEL_ActivateSkillSlot(3);
+    UI::SpellSel::ActivateSkillSlot(3);
 }
 
 // 1.14d mac: 000a0b10
@@ -426,11 +426,11 @@ void __stdcall CMD_ActivateSkillSlot_F5() {
 
     BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
     if (BVar1) {
-      UI::SpellSel::SPELLSEL_HandleSkillSelection(4);
+      UI::SpellSel::HandleSkillSelection(4);
       return;
     }
 
-    UI::SpellSel::SPELLSEL_ActivateSkillSlot(4);
+    UI::SpellSel::ActivateSkillSlot(4);
 }
 
 // 1.14d mac: 000a0b1e
@@ -447,11 +447,11 @@ void __stdcall CMD_ActivateSkillSlot_F6() {
 
     BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
     if (BVar1) {
-      UI::SpellSel::SPELLSEL_HandleSkillSelection(5);
+      UI::SpellSel::HandleSkillSelection(5);
       return;
     }
 
-    UI::SpellSel::SPELLSEL_ActivateSkillSlot(5);
+    UI::SpellSel::ActivateSkillSlot(5);
 }
 
 // 1.14d mac: 000a0b2c
@@ -468,11 +468,11 @@ void __stdcall CMD_ActivateSkillSlot_F7() {
 
     BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
     if (BVar1) {
-      UI::SpellSel::SPELLSEL_HandleSkillSelection(6);
+      UI::SpellSel::HandleSkillSelection(6);
       return;
     }
 
-    UI::SpellSel::SPELLSEL_ActivateSkillSlot(6);
+    UI::SpellSel::ActivateSkillSlot(6);
 }
 
 // 1.14d mac: 000a0b3a
@@ -489,11 +489,11 @@ void __stdcall CMD_ActivateSkillSlot_F8() {
 
     BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
     if (BVar1) {
-      UI::SpellSel::SPELLSEL_HandleSkillSelection(7);
+      UI::SpellSel::HandleSkillSelection(7);
       return;
     }
 
-    UI::SpellSel::SPELLSEL_ActivateSkillSlot(7);
+    UI::SpellSel::ActivateSkillSlot(7);
 }
 
 // 1.14d mac: 000a0e7a
@@ -510,11 +510,11 @@ void __stdcall CMD_ActivateSkillSlot_F9() {
 
     BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
     if (BVar1) {
-      UI::SpellSel::SPELLSEL_HandleSkillSelection(8);
+      UI::SpellSel::HandleSkillSelection(8);
       return;
     }
 
-    UI::SpellSel::SPELLSEL_ActivateSkillSlot(8);
+    UI::SpellSel::ActivateSkillSlot(8);
 }
 
 // 1.14d mac: 000a0e88
@@ -536,11 +536,11 @@ void __stdcall CMD_ActivateSkillSlot_F10() {
 
     BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
     if (BVar1) {
-      UI::SpellSel::SPELLSEL_HandleSkillSelection(9);
+      UI::SpellSel::HandleSkillSelection(9);
       return;
     }
 
-    UI::SpellSel::SPELLSEL_ActivateSkillSlot(9);
+    UI::SpellSel::ActivateSkillSlot(9);
 }
 
 // 1.14d mac: 000a0e96
@@ -562,11 +562,11 @@ void __stdcall CMD_ActivateSkillSlot_F11() {
 
     BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
     if (BVar1) {
-      UI::SpellSel::SPELLSEL_HandleSkillSelection(10);
+      UI::SpellSel::HandleSkillSelection(10);
       return;
     }
 
-    UI::SpellSel::SPELLSEL_ActivateSkillSlot(10);
+    UI::SpellSel::ActivateSkillSlot(10);
 }
 
 // 1.14d mac: 000a0ea4
@@ -588,11 +588,11 @@ void __stdcall CMD_ActivateSkillSlot_F12() {
 
     BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
     if (BVar1) {
-      UI::SpellSel::SPELLSEL_HandleSkillSelection(0xb);
+      UI::SpellSel::HandleSkillSelection(0xb);
       return;
     }
 
-    UI::SpellSel::SPELLSEL_ActivateSkillSlot(0xb);
+    UI::SpellSel::ActivateSkillSlot(0xb);
 }
 
 // 1.14d mac: 000a0eb2
@@ -614,11 +614,11 @@ void __stdcall CMD_ActivateSkillSlot_F13() {
 
     BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
     if (BVar1) {
-      UI::SpellSel::SPELLSEL_HandleSkillSelection(0xc);
+      UI::SpellSel::HandleSkillSelection(0xc);
       return;
     }
 
-    UI::SpellSel::SPELLSEL_ActivateSkillSlot(0xc);
+    UI::SpellSel::ActivateSkillSlot(0xc);
 }
 
 // 1.14d mac: 000a0ec0
@@ -640,11 +640,11 @@ void __stdcall CMD_ActivateSkillSlot_F14() {
 
     BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
     if (BVar1) {
-      UI::SpellSel::SPELLSEL_HandleSkillSelection(0xd);
+      UI::SpellSel::HandleSkillSelection(0xd);
       return;
     }
 
-    UI::SpellSel::SPELLSEL_ActivateSkillSlot(0xd);
+    UI::SpellSel::ActivateSkillSlot(0xd);
 }
 
 // 1.14d mac: 000a0ece
@@ -666,11 +666,11 @@ void __stdcall CMD_ActivateSkillSlot_F15() {
 
     BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
     if (BVar1) {
-      UI::SpellSel::SPELLSEL_HandleSkillSelection(0xe);
+      UI::SpellSel::HandleSkillSelection(0xe);
       return;
     }
 
-    UI::SpellSel::SPELLSEL_ActivateSkillSlot(0xe);
+    UI::SpellSel::ActivateSkillSlot(0xe);
 }
 
 // 1.14d mac: 000a0edc
@@ -692,17 +692,17 @@ void __stdcall CMD_ActivateSkillSlot_F16() {
 
     BVar1 = UI::ui::GetUIFlag(UI_SKILLSELECT);
     if (BVar1) {
-      UI::SpellSel::SPELLSEL_HandleSkillSelection(0xf);
+      UI::SpellSel::HandleSkillSelection(0xf);
       return;
     }
 
-    UI::SpellSel::SPELLSEL_ActivateSkillSlot(0xf);
+    UI::SpellSel::ActivateSkillSlot(0xf);
 }
 
 namespace UI { namespace ui {
 
 // 1.14d mac: 000a07c8
-void __stdcall UI_ToggleBeltRows() {
+void __stdcall ToggleBeltRows() {
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     if (!pUnit) {
       return;
@@ -910,10 +910,10 @@ int __fastcall Unreferenced_0047aa40(uint16_t * pChar) {
     return 0;
 }
 
-// Small callback/thunk that reads a party names field from ECX+0x124 and forwards it to AUTOMAP_SetPartyNames.
+// Small callback/thunk that reads a party names field from ECX+0x124 and forwards it to SetPartyNames.
 // 1.14d mac: 000dc0d4
 void __fastcall AUTOMAP_UpdatePartyNamesCallback(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
-    UI::Automap::AUTOMAP_SetPartyNames(pItem->nImageIndex);
+    UI::Automap::SetPartyNames(pItem->nImageIndex);
 }
 
 // 1.14d mac: 0011e7c0
@@ -967,9 +967,9 @@ int __stdcall TRADE_IsTradeThrottled() {
       if (UI::Trade::gdwTradeThrottleTimestamp != -1) {
         dwTickCount = GetTickCount();
         if (dwTickCount > UI::Trade::gdwTradeThrottleTimestamp + 30000U) {
-          UI::Inv::INV_ResetShopState();
+          UI::Inv::ResetShopState();
           UI::Trade::g_nTradeWindowState = 0;
-          UI::ui::UI_CloseTradeWindow(0);
+          UI::ui::CloseTradeWindow(0);
           GAME::Msg::NET_D2GS_CLIENT_Send_0x69();
           ClientModeInGame::D2CLIENT_SetExitVar1(0);
           GAME::Game::D2CLIENT_SetExitVar2(1);
@@ -985,29 +985,29 @@ int __stdcall TRADE_IsTradeThrottled() {
 
 // 1.14d mac: 000f3b11
 void __stdcall SHOP_CleanupAssets() {
-    UI::ui::UI_CloseTradeWindow(0);
+    UI::ui::CloseTradeWindow(0);
 }
 
 void __fastcall NET_D2GS_CLIENT_Handle0x50_QuestSpecial(D2GSPacketSrv0x50 * pPacket) {
     switch (pPacket->nMessageType) {
       case 0x24:
-        UI::QuestLog::QUESTLOG_SetZooSpawnFlag((uint32_t)pPacket->aPayload[0]);
+        UI::QuestLog::SetZooSpawnFlag((uint32_t)pPacket->aPayload[0]);
       return;
       case 2:
-        UI::npcmenu::Merc::NPCMENU_SetSelectedMercIndex(pPacket->aPayload[0]);
+        UI::npcmenu::Merc::SetSelectedMercIndex(pPacket->aPayload[0]);
       return;
       case 1:
-        UI::QuestLog::QUESTLOG_HandleSpecialPacket(pPacket);
+        UI::QuestLog::HandleSpecialPacket(pPacket);
       return;
       case 3:
 
       case 6:
-        UI::npcmenu::NPCMENU_SetTransactionMode(pPacket);
+        UI::npcmenu::SetTransactionMode(pPacket);
       return;
       case 4:
 
       case 0xd:
-        UI::Text::TEXT_HandleScrollLinePacket(pPacket);
+        UI::Text::HandleScrollLinePacket(pPacket);
       return;
       case 0x17:
         GAME::Msg::NET_D2GS_CLIENT_Send_0x69();
@@ -1073,8 +1073,8 @@ void __stdcall TEXT_InitializeTextSystem() {
     UI::ui::gnNpcShopActiveTab = 0;
     gnNpcShopSecondActiveTab = 0;
     UI::UseItem::gnTextSystemInitFlag = 0;
-    UI::ui::gpUpgradeMenuDC6 = UI::ui::ARCHIVE_LoadOverlayImageUsedInGame("menu\\upgrade");
-    UI::ui::gpHoradricBackgroundDC6 = UI::ui::ARCHIVE_LoadOverlayImageUsedInGame("menu\\horadricback");
+    UI::ui::gpUpgradeMenuDC6 = UI::ui::ArchiveLoadOverlayImageUsedInGame("menu\\upgrade");
+    UI::ui::gpHoradricBackgroundDC6 = UI::ui::ArchiveLoadOverlayImageUsedInGame("menu\\horadricback");
     if (UI::UseItem::nCashDisplayItemCount <= 0) {
       return;
     }
@@ -1091,12 +1091,12 @@ void __stdcall TEXT_InitializeTextSystem() {
 
 void __stdcall TEXT_SetUnknownFlag(D2UIMouseMsgStrc * pMsg) {
     D2Win::Src::D2WinFont::TextTooltipSetAttributes(nullptr, -1, -1, 0, 0);
-    UI::Panel::PANEL_CalculateBeltSlotIndex(pMsg);
+    UI::Panel::CalcBeltSlotIndex(pMsg);
     if (UI::ui::gnPlayerCashDisplay != 1) {
       return;
     }
 
-    UI::Inv::INV_HandleInventoryMouseMove(pMsg);
+    UI::Inv::HandleInventoryMouseMove(pMsg);
 }
 
 int __stdcall TEXT_EmptyCallback_Unref_004c2530() {
@@ -1143,7 +1143,7 @@ void __stdcall dSceneTransitionDraw() {
     int nYEnd = UI::Inv::ScreenSizeY - 0x2f; // steer-ok: the asm stores ScreenSizeY-0x2f to the frame before the border-type call
     int32_t nXStart = 0;
     int nXEnd = UI::ui::ScreenSizeX;
-    switch (UI::Path::DRAW_GetTypeOfBorder()) {
+    switch (UI::Path::DrawGetTypeOfBorder()) {
       case 1:
         nXEnd -= UI::ui::ScreenSizeX / 2;
         break;

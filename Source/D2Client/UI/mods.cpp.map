@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatItemStatLine",
+      "name": "FormatItemStatLine",
       "address": "004e4670",
       "lines": [
         {
@@ -39,10 +39,10 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatItemStatLine",
+        "FormatItemStatLine",
         "GetLocaleString",
         "GetItemStatBonusValues",
-        "SKILLDESC_GetStatNameString",
+        "GetStatNameString",
         "SStrPrintf",
         "toUnicode",
         "strcpy",
@@ -121,7 +121,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_BuildStatListDesc",
+      "name": "sBuildStatListDesc",
       "address": "004e49c0",
       "lines": [
         {
@@ -131,7 +131,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_BuildStatListDesc",
+        "sBuildStatListDesc",
         "memset",
         "GetBaseStatValue",
         "StatsGetCurrentStat"
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_CalcStatGroupValue",
+      "name": "sCalcStatGroupValue",
       "address": "004e4c50",
       "lines": [
         {
@@ -168,7 +168,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_CalcStatGroupValue",
+        "sCalcStatGroupValue",
         "GetPlayerUnit_UI",
         "StatsGetCurrentStat",
         "ITEMSIsA"
@@ -202,7 +202,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_CalcStatGroupMinMax",
+      "name": "CalcStatGroupMinMax",
       "address": "004e4ce0",
       "lines": [
         {
@@ -212,9 +212,9 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_CalcStatGroupMinMax",
+        "CalcStatGroupMinMax",
         "GetBaseStatValue",
-        "SKILLDESC_CalcStatGroupValue"
+        "sCalcStatGroupValue"
       ],
       "usedTypes": [
         "D2DataTableTxtStrc",
@@ -253,7 +253,7 @@
       ]
     },
     {
-      "name": "ItemStatCost_DescFunc_DGrpFunc",
+      "name": "sItemStatCostDescFuncDGrpFunc",
       "address": "004e4d80",
       "lines": [
         {
@@ -263,9 +263,9 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "ItemStatCost_DescFunc_DGrpFunc",
-        "SKILLDESC_CalcStatGroupValue",
-        "SKILLDESC_CalcStatGroupMinMax",
+        "sItemStatCostDescFuncDGrpFunc",
+        "sCalcStatGroupValue",
+        "CalcStatGroupMinMax",
         "GetLocaleString",
         "SStrPrintf",
         "toUnicode",
@@ -274,7 +274,7 @@
         "toUnicode",
         "sprintf",
         "InvGetCharStatsTxtLine",
-        "SKILLDESC_GetStatNameString",
+        "GetStatNameString",
         "DrlgEnvGetPeriodOfDayFromAct",
         "GetByTimeAdjustment",
         "GetMonTypeLine",
@@ -326,7 +326,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004e5a10",
+      "name": "GetBitCount",
       "address": "004e5a10",
       "lines": [
         {
@@ -336,7 +336,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "Unreferenced_004e5a10"
+        "GetBitCount"
       ],
       "usedTypes": [
         "int32_t"
@@ -350,7 +350,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_BuildStatDescription",
+      "name": "sBuildStatDescription",
       "address": "004e5a20",
       "lines": [
         {
@@ -360,7 +360,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_BuildStatDescription",
+        "sBuildStatDescription",
         "memset",
         "GetLocaleString",
         "CONTAINER_InitializeBuffer",
@@ -392,7 +392,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_BuildChargeSkillDesc",
+      "name": "sBuildChargeSkillDesc",
       "address": "004e5e90",
       "lines": [
         {
@@ -402,7 +402,7 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_BuildChargeSkillDesc",
+        "sBuildChargeSkillDesc",
         "GetLocaleString",
         "GetItemDataFileIndex",
         "StatsGetCurrentStat",
@@ -440,7 +440,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_BuildStatBuffDesc",
+      "name": "BuildStatBuffDesc",
       "address": "004e60a0",
       "lines": [
         {
@@ -450,9 +450,9 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_BuildStatBuffDesc",
+        "BuildStatBuffDesc",
         "GetItemDataType",
-        "SKILLDESC_BuildChargeSkillDesc",
+        "sBuildChargeSkillDesc",
         "GetStatList",
         "AllocStatList",
         "MergeBaseStats",
@@ -464,10 +464,10 @@
         "UnitGetStatValueUnchecked",
         "DamageToUndeadText",
         "toUnicode",
-        "SKILLDESC_BuildStatListDesc",
+        "sBuildStatListDesc",
         "CopyStatPairsFromStatList",
-        "SKILLDESC_BuildStatDescription",
-        "ItemStatCost_DescFunc_DGrpFunc",
+        "sBuildStatDescription",
+        "sItemStatCostDescFuncDGrpFunc",
         "GetBaseStatValue",
         "ItemsGetLine",
         "StatsGetCurrentStat",
@@ -528,7 +528,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_AppendStatBuffText",
+      "name": "AppendStatBuffText",
       "address": "004e6410",
       "lines": [
         {
@@ -538,8 +538,8 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_AppendStatBuffText",
-        "SKILLDESC_BuildStatBuffDesc",
+        "AppendStatBuffText",
+        "BuildStatBuffDesc",
         "strlen",
         "toUnicode",
         "GetLocaleString"
@@ -575,7 +575,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_AppendItemBuffText",
+      "name": "AppendItemBuffText",
       "address": "004e6560",
       "lines": [
         {
@@ -585,12 +585,12 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_AppendItemBuffText",
+        "AppendItemBuffText",
         "GetItemQuality",
         "GetSetItemsLine",
         "GetEquippedSetItemsMask",
         "GetTxtSetItemsSetIndex",
-        "SKILLDESC_BuildStatBuffDesc"
+        "BuildStatBuffDesc"
       ],
       "usedTypes": [
         "D2SetItemsTxt",
@@ -620,7 +620,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_AppendSetBonusTextByStateValue",
+      "name": "AppendSetBonusTextByStateValue",
       "address": "004e6680",
       "lines": [
         {
@@ -630,12 +630,12 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_AppendSetBonusTextByStateValue",
+        "AppendSetBonusTextByStateValue",
         "GetItemQuality",
         "GetItemDataFileIndex",
         "GetStatsByState",
         "GetBaseStatValue",
-        "SKILLDESC_BuildStatBuffDesc"
+        "BuildStatBuffDesc"
       ],
       "usedTypes": [
         "D2SetItemsTxt",
@@ -665,7 +665,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatMagicPrefixDesc",
+      "name": "FormatMagicPrefixDesc",
       "address": "004e6720",
       "lines": [
         {
@@ -675,9 +675,9 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatMagicPrefixDesc",
+        "FormatMagicPrefixDesc",
         "ApplyRuneAndGemStats",
-        "SKILLDESC_AppendStatBuffText",
+        "AppendStatBuffText",
         "toUnicode",
         "GetStatListByStateOrFlagsIfNotExists",
         "RemoveAndRecalc",
@@ -721,7 +721,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_FormatMagicSuffixDesc",
+      "name": "FormatMagicSuffixDesc",
       "address": "004e67d0",
       "lines": [
         {
@@ -731,9 +731,9 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_FormatMagicSuffixDesc",
+        "FormatMagicSuffixDesc",
         "ApplyRuneAndGemStats",
-        "SKILLDESC_AppendStatBuffText",
+        "AppendStatBuffText",
         "GetStatListByStateOrFlagsIfNotExists",
         "RemoveAndRecalc",
         "FreeStatList",
@@ -776,7 +776,7 @@
       ]
     },
     {
-      "name": "SKILLDESC_BuildMagicAffixDesc",
+      "name": "BuildMagicAffixDesc",
       "address": "004e6850",
       "lines": [
         {
@@ -786,14 +786,14 @@
       ],
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
-        "SKILLDESC_BuildMagicAffixDesc",
+        "BuildMagicAffixDesc",
         "ITEMSIsA",
         "ItemsGetLine",
         "GemsGetLine",
         "GetLocaleString",
         "toUnicode",
-        "SKILLDESC_FormatMagicPrefixDesc",
-        "SKILLDESC_FormatMagicSuffixDesc",
+        "FormatMagicPrefixDesc",
+        "FormatMagicSuffixDesc",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

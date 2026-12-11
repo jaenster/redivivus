@@ -58,7 +58,7 @@
         "LoadBorder",
         "GetResolutionMode",
         "DC6_FreeAndDelete",
-        "ARCHIVE_LoadOverlayImageUsedInGame"
+        "ArchiveLoadOverlayImageUsedInGame"
       ],
       "dh": "82c90ed7"
     },
@@ -103,7 +103,7 @@
       "dh": "f24843c5"
     },
     {
-      "name": "HELP_DrawDarkOverlay_B",
+      "name": "DrawDarkOverlayB",
       "address": "004945f0",
       "lines": [
         {
@@ -113,7 +113,7 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "HELP_DrawDarkOverlay_B",
+        "DrawDarkOverlayB",
         "SetRedToBlack",
         "D2GFX_DrawSolidRectExBySize"
       ],
@@ -204,7 +204,7 @@
       "dh": "ffde0b4a"
     },
     {
-      "name": "HELP_DrawDarkOverlay",
+      "name": "DrawDarkOverlay",
       "address": "00494eb0",
       "lines": [
         {
@@ -214,7 +214,7 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "HELP_DrawDarkOverlay",
+        "DrawDarkOverlay",
         "SetRedToBlack",
         "D2GFX_DrawSolidRectExBySize"
       ],
@@ -237,7 +237,7 @@
       "dh": "1f499ed6"
     },
     {
-      "name": "INPUT_HelpCloseButtonDown",
+      "name": "InputHelpCloseButtonDown",
       "address": "00494f30",
       "lines": [
         {
@@ -247,7 +247,7 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "INPUT_HelpCloseButtonDown",
+        "InputHelpCloseButtonDown",
         "GetResolutionMode",
         "SMsgBreakHandlerChain",
         "GAMEDATA_ClearQueuedClicks"
@@ -266,7 +266,7 @@
       ]
     },
     {
-      "name": "HELP_MiniPanelKeyNoOp",
+      "name": "MiniPanelKeyNoOp",
       "address": "00494fb0",
       "lines": [
         {
@@ -276,7 +276,7 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "HELP_MiniPanelKeyNoOp"
+        "MiniPanelKeyNoOp"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -290,7 +290,7 @@
       ]
     },
     {
-      "name": "HELP_HideMiniPanel",
+      "name": "HideMiniPanel",
       "address": "00494fc0",
       "lines": [
         {
@@ -300,13 +300,13 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "HELP_HideMiniPanel",
+        "HideMiniPanel",
         "SetUIFlag"
       ],
       "dh": "60f95bd6"
     },
     {
-      "name": "MouseIsInRange",
+      "name": "sMouseIsInRange",
       "address": "00494ff0",
       "lines": [
         {
@@ -316,7 +316,7 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "MouseIsInRange",
+        "sMouseIsInRange",
         "GetMouseX",
         "GetMouseY"
       ],
@@ -344,7 +344,7 @@
       ]
     },
     {
-      "name": "HELP_DrawHelpButtonTooltip",
+      "name": "DrawHelpButtonTooltip",
       "address": "00495030",
       "lines": [
         {
@@ -354,12 +354,12 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "HELP_DrawHelpButtonTooltip",
+        "DrawHelpButtonTooltip",
         "GetLocaleString",
         "strcpy",
-        "CMD_GetKeyForCommand",
+        "GetKeyForCommand",
         "memset",
-        "CMD_GetKeyDescForCommand",
+        "GetKeyDescForCommand",
         "sprintf",
         "toUnicode",
         "DrawText0",
@@ -372,7 +372,7 @@
       "dh": "e210b7c6"
     },
     {
-      "name": "HELP_DrawHelpButton",
+      "name": "DrawHelpButton",
       "address": "00495180",
       "lines": [
         {
@@ -382,11 +382,11 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "HELP_DrawHelpButton",
+        "DrawHelpButton",
         "GetUIFlag",
         "GetSeenHelpMenuValue",
         "memset",
-        "HELP_DrawHelpButtonTooltip",
+        "DrawHelpButtonTooltip",
         "DrawImage",
         "SetUIFlag"
       ],
@@ -397,7 +397,7 @@
       "dh": "68d16816"
     },
     {
-      "name": "INPUT_HelpScrollButtonDown",
+      "name": "InputHelpScrollButtonDown",
       "address": "004952b0",
       "lines": [
         {
@@ -407,7 +407,7 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "INPUT_HelpScrollButtonDown",
+        "InputHelpScrollButtonDown",
         "GetMouseX",
         "GetMouseY",
         "SMsgBreakHandlerChain"
@@ -424,7 +424,7 @@
       ]
     },
     {
-      "name": "INPUT_HelpScrollButtonUp",
+      "name": "InputHelpScrollButtonUp",
       "address": "00495320",
       "lines": [
         {
@@ -434,7 +434,7 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "INPUT_HelpScrollButtonUp",
+        "InputHelpScrollButtonUp",
         "GetMouseX",
         "GetMouseY",
         "SetUIFlag",
@@ -453,7 +453,7 @@
       ]
     },
     {
-      "name": "HELP_CenterTextAndGetX",
+      "name": "CenterTextAndGetX",
       "address": "004953c0",
       "lines": [
         {
@@ -463,7 +463,7 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "HELP_CenterTextAndGetX",
+        "CenterTextAndGetX",
         "GetLocaleString",
         "strcpy",
         "DrawText0"
@@ -486,7 +486,7 @@
       ]
     },
     {
-      "name": "DRAW_UI_HelpXpac",
+      "name": "DrawHelpXpac",
       "address": "00495410",
       "lines": [
         {
@@ -496,13 +496,13 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "DRAW_UI_HelpXpac",
+        "DrawHelpXpac",
         "GetLocaleString",
         "strcpy",
         "DrawText0",
         "D2WinFontDrawText",
         "SetAndReturnLastFont",
-        "CMD_GetKeyNameForCommand",
+        "GetKeyNameForCommand",
         "sprintf"
       ],
       "usedTypes": [
@@ -512,7 +512,7 @@
       "dh": "a4a8ad6d"
     },
     {
-      "name": "DRAW_UI_HelpClassic",
+      "name": "DrawHelpClassic",
       "address": "00495dc0",
       "lines": [
         {
@@ -522,13 +522,13 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "DRAW_UI_HelpClassic",
+        "DrawHelpClassic",
         "GetLocaleString",
         "strcpy",
         "DrawText0",
         "D2WinFontDrawText",
         "SetAndReturnLastFont",
-        "CMD_GetKeyNameForCommand",
+        "GetKeyNameForCommand",
         "sprintf"
       ],
       "usedTypes": [
@@ -556,15 +556,15 @@
         "DrawSellBtn",
         "DrawYellowBullet",
         "DrawWhiteBulletXpac",
-        "DRAW_UI_HelpXpac",
+        "DrawHelpXpac",
         "DrawBorderClassic",
         "DrawWhiteBulletClassic",
-        "DRAW_UI_HelpClassic"
+        "DrawHelpClassic"
       ],
       "dh": "ff7163af"
     },
     {
-      "name": "INPUT_HelpCloseButtonUp",
+      "name": "InputHelpCloseButtonUp",
       "address": "00496720",
       "lines": [
         {
@@ -574,10 +574,10 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "INPUT_HelpCloseButtonUp",
+        "InputHelpCloseButtonUp",
         "GetResolutionMode",
         "SetUIFlag",
-        "HELP_HideMiniPanel",
+        "HideMiniPanel",
         "GAMEDATA_ClearQueuedClicks",
         "SMsgBreakHandlerChain"
       ],
@@ -595,7 +595,7 @@
       ]
     },
     {
-      "name": "HELP_OnEscapeOrSpace",
+      "name": "OnEscapeOrSpace",
       "address": "004967a0",
       "lines": [
         {
@@ -605,7 +605,7 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "HELP_OnEscapeOrSpace",
+        "OnEscapeOrSpace",
         "SetUIFlag"
       ],
       "usedTypes": [
@@ -654,7 +654,7 @@
       ]
     },
     {
-      "name": "HELP_MiniPanelKeyNoOp_Unref_004e4040",
+      "name": "MiniPanelKeyNoOp2",
       "address": "004e4040",
       "lines": [
         {
@@ -664,7 +664,7 @@
       ],
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
-        "HELP_MiniPanelKeyNoOp_Unref_004e4040"
+        "MiniPanelKeyNoOp2"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"

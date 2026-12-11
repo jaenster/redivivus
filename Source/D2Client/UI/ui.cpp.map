@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/ui.cpp",
   "functions": [
     {
-      "name": "MoveArgumentToEAX_Unref_0040f590",
+      "name": "MoveArgumentToEAX2",
       "address": "0040f590",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "MoveArgumentToEAX_Unref_0040f590"
+        "MoveArgumentToEAX2"
       ],
       "dh": "2b551727",
       "paramStorage": [
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "name": "MoveArgumentToEAX_Unref_004168a0",
+      "name": "MoveArgumentToEAX3",
       "address": "004168a0",
       "lines": [
         {
@@ -35,7 +35,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "MoveArgumentToEAX_Unref_004168a0"
+        "MoveArgumentToEAX3"
       ],
       "dh": "b535054d",
       "paramStorage": [
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "name": "MoveArgumentToEAX_Unref_004169e0",
+      "name": "MoveArgumentToEAX4",
       "address": "004169e0",
       "lines": [
         {
@@ -56,7 +56,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "MoveArgumentToEAX_Unref_004169e0"
+        "MoveArgumentToEAX4"
       ],
       "dh": "412bec17",
       "paramStorage": [
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "name": "MoveArgumentToEAX_Unref_00416a40",
+      "name": "MoveArgumentToEAX5",
       "address": "00416a40",
       "lines": [
         {
@@ -77,7 +77,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "MoveArgumentToEAX_Unref_00416a40"
+        "MoveArgumentToEAX5"
       ],
       "dh": "62e274a3",
       "paramStorage": [
@@ -88,7 +88,7 @@
       ]
     },
     {
-      "name": "MoveArgumentToEAX_Unref_00416a50",
+      "name": "MoveArgumentToEAX6",
       "address": "00416a50",
       "lines": [
         {
@@ -98,7 +98,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "MoveArgumentToEAX_Unref_00416a50"
+        "MoveArgumentToEAX6"
       ],
       "dh": "c4b1b8e6",
       "paramStorage": [
@@ -109,7 +109,7 @@
       ]
     },
     {
-      "name": "MoveArgumentToEAX_Unref_00416a60",
+      "name": "MoveArgumentToEAX7",
       "address": "00416a60",
       "lines": [
         {
@@ -119,7 +119,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "MoveArgumentToEAX_Unref_00416a60"
+        "MoveArgumentToEAX7"
       ],
       "dh": "236aede2",
       "paramStorage": [
@@ -130,7 +130,7 @@
       ]
     },
     {
-      "name": "MoveArgumentToEAX_Unref_00416a70",
+      "name": "MoveArgumentToEAX8",
       "address": "00416a70",
       "lines": [
         {
@@ -140,7 +140,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "MoveArgumentToEAX_Unref_00416a70"
+        "MoveArgumentToEAX8"
       ],
       "dh": "09e0d3b8",
       "paramStorage": [
@@ -151,7 +151,7 @@
       ]
     },
     {
-      "name": "MoveArgumentToEAX_Unref_00416a80",
+      "name": "MoveArgumentToEAX9",
       "address": "00416a80",
       "lines": [
         {
@@ -161,7 +161,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "MoveArgumentToEAX_Unref_00416a80"
+        "MoveArgumentToEAX9"
       ],
       "dh": "aa95334c",
       "paramStorage": [
@@ -172,7 +172,7 @@
       ]
     },
     {
-      "name": "MoveArgumentToEAX_Unref_0041c420",
+      "name": "MoveArgumentToEAX10",
       "address": "0041c420",
       "lines": [
         {
@@ -182,7 +182,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "MoveArgumentToEAX_Unref_0041c420"
+        "MoveArgumentToEAX10"
       ],
       "dh": "d1ae2702",
       "paramStorage": [
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "name": "MoveArgumentToEAX_Unref_0041e9c0",
+      "name": "MoveArgumentToEAX11",
       "address": "0041e9c0",
       "lines": [
         {
@@ -203,7 +203,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "MoveArgumentToEAX_Unref_0041e9c0"
+        "MoveArgumentToEAX11"
       ],
       "dh": "879adead",
       "paramStorage": [
@@ -214,7 +214,7 @@
       ]
     },
     {
-      "name": "MoveArgumentToEAX_Unref_00420420",
+      "name": "MoveArgumentToEAX12",
       "address": "00420420",
       "lines": [
         {
@@ -224,7 +224,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "MoveArgumentToEAX_Unref_00420420"
+        "MoveArgumentToEAX12"
       ],
       "dh": "c2814529",
       "paramStorage": [
@@ -235,7 +235,7 @@
       ]
     },
     {
-      "name": "MoveArgumentToEAX_Unref_00420480",
+      "name": "MoveArgumentToEAX13",
       "address": "00420480",
       "lines": [
         {
@@ -245,7 +245,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "MoveArgumentToEAX_Unref_00420480"
+        "MoveArgumentToEAX13"
       ],
       "dh": "d1bed94e",
       "paramStorage": [
@@ -256,7 +256,7 @@
       ]
     },
     {
-      "name": "MoveArgumentToEAX_Unref_00420e40",
+      "name": "MoveArgumentToEAX14",
       "address": "00420e40",
       "lines": [
         {
@@ -266,7 +266,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "MoveArgumentToEAX_Unref_00420e40"
+        "MoveArgumentToEAX14"
       ],
       "dh": "68a21d35",
       "paramStorage": [
@@ -277,7 +277,7 @@
       ]
     },
     {
-      "name": "MoveArgumentToEAX_Unref_00420e50",
+      "name": "MoveArgumentToEAX15",
       "address": "00420e50",
       "lines": [
         {
@@ -287,7 +287,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "MoveArgumentToEAX_Unref_00420e50"
+        "MoveArgumentToEAX15"
       ],
       "dh": "cd7b439c",
       "paramStorage": [
@@ -298,7 +298,7 @@
       ]
     },
     {
-      "name": "MoveArgumentToEAX_Unref_00421100",
+      "name": "MoveArgumentToEAX16",
       "address": "00421100",
       "lines": [
         {
@@ -308,7 +308,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "MoveArgumentToEAX_Unref_00421100"
+        "MoveArgumentToEAX16"
       ],
       "dh": "719af550",
       "paramStorage": [
@@ -319,7 +319,7 @@
       ]
     },
     {
-      "name": "MoveArgumentToEAX_Unref_004269b0",
+      "name": "MoveArgumentToEAX17",
       "address": "004269b0",
       "lines": [
         {
@@ -329,7 +329,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "MoveArgumentToEAX_Unref_004269b0"
+        "MoveArgumentToEAX17"
       ],
       "dh": "5d782ce6",
       "paramStorage": [
@@ -340,7 +340,7 @@
       ]
     },
     {
-      "name": "UI_GoldInputCallback_ReturnZero_Unref_00437d10",
+      "name": "GoldInputCallbackReturnZero",
       "address": "00437d10",
       "lines": [
         {
@@ -350,12 +350,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GoldInputCallback_ReturnZero_Unref_00437d10"
+        "GoldInputCallbackReturnZero"
       ],
       "dh": "8db8909c"
     },
     {
-      "name": "INPUT_ClearChatMessages",
+      "name": "InputClearChatMessages",
       "address": "00452090",
       "lines": [
         {
@@ -365,8 +365,8 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_ClearChatMessages",
-        "TEXT_ClearChatMessages",
+        "InputClearChatMessages",
+        "ClearChatMessages",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -381,7 +381,7 @@
       ]
     },
     {
-      "name": "ARCHIVE_LoadOverlayImageUsedInGame",
+      "name": "ArchiveLoadOverlayImageUsedInGame",
       "address": "004520c0",
       "lines": [
         {
@@ -391,7 +391,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "ARCHIVE_LoadOverlayImageUsedInGame",
+        "ArchiveLoadOverlayImageUsedInGame",
         "SStrLen",
         "IMAGE_LoadDC6Ex"
       ],
@@ -408,7 +408,7 @@
       ]
     },
     {
-      "name": "InitializeGlobalsWithColors",
+      "name": "InitGlobalsWithColors",
       "address": "00452130",
       "lines": [
         {
@@ -418,15 +418,15 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "InitializeGlobalsWithColors",
-        "InitializeColors",
+        "InitGlobalsWithColors",
+        "InitColors",
         "SetPartyColors",
         "SetRedToBlack",
-        "thunk_D2GFX_GetColorFromPalette_C",
-        "PANEL_InitStaminaColorLow",
-        "PANEL_InitStaminaColorNormal",
-        "PANEL_InitBeltColors",
-        "PANEL_InitStaminaColorBlue"
+        "GetColorFromPaletteCThunk",
+        "InitStaminaColorLow",
+        "InitStaminaColorNormal",
+        "InitBeltColors",
+        "InitStaminaColorBlue"
       ],
       "dh": "650ce2db"
     },
@@ -452,7 +452,7 @@
       ]
     },
     {
-      "name": "UI_TranslateWideCharacterLookup",
+      "name": "TranslateWideCharacterLookup",
       "address": "00452180",
       "lines": [
         {
@@ -462,7 +462,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_TranslateWideCharacterLookup",
+        "TranslateWideCharacterLookup",
         "strlen"
       ],
       "usedTypes": [
@@ -510,7 +510,7 @@
       ]
     },
     {
-      "name": "UI_AppendColorCodeToString",
+      "name": "AppendColorCodeToString",
       "address": "00452270",
       "lines": [
         {
@@ -520,7 +520,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_AppendColorCodeToString",
+        "AppendColorCodeToString",
         "strlen",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -546,7 +546,7 @@
       ]
     },
     {
-      "name": "UI_RemoveColorCodesFromString",
+      "name": "RemoveColorCodesFromString",
       "address": "00452300",
       "lines": [
         {
@@ -556,7 +556,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_RemoveColorCodesFromString",
+        "RemoveColorCodesFromString",
         "strlen",
         "GetLocaleString",
         "strstr",
@@ -578,7 +578,7 @@
       ]
     },
     {
-      "name": "UI_WrapStringWithColorCodes",
+      "name": "WrapStringWithColorCodes",
       "address": "004523a0",
       "lines": [
         {
@@ -588,7 +588,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_WrapStringWithColorCodes",
+        "WrapStringWithColorCodes",
         "strlen",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -619,7 +619,7 @@
       ]
     },
     {
-      "name": "UI_StoreGlobalTooltipText",
+      "name": "StoreGlobalTooltipText",
       "address": "004524d0",
       "lines": [
         {
@@ -629,7 +629,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_StoreGlobalTooltipText",
+        "StoreGlobalTooltipText",
         "strcpy"
       ],
       "usedTypes": [
@@ -657,7 +657,7 @@
       ]
     },
     {
-      "name": "UI_SetTooltipAttributesWithCustomField",
+      "name": "SetTooltipAttributesWithCustomField",
       "address": "00452510",
       "lines": [
         {
@@ -667,7 +667,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_SetTooltipAttributesWithCustomField",
+        "SetTooltipAttributesWithCustomField",
         "SetTooltipAttributesWithCustomField"
       ],
       "usedTypes": [
@@ -703,7 +703,7 @@
       ]
     },
     {
-      "name": "UI_StoreGlobalUIText",
+      "name": "StoreGlobalUIText",
       "address": "00452520",
       "lines": [
         {
@@ -713,7 +713,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_StoreGlobalUIText",
+        "StoreGlobalUIText",
         "strcpy"
       ],
       "usedTypes": [
@@ -732,7 +732,7 @@
       ]
     },
     {
-      "name": "UI_StoreGlobalUIText_Unref_00452550",
+      "name": "StoreGlobalUIText2",
       "address": "00452550",
       "lines": [
         {
@@ -742,7 +742,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_StoreGlobalUIText_Unref_00452550",
+        "StoreGlobalUIText2",
         "strcpy"
       ],
       "usedTypes": [
@@ -761,7 +761,7 @@
       ]
     },
     {
-      "name": "UI_GetUniqueMonsterName",
+      "name": "GetUniqueMonsterName",
       "address": "00452580",
       "lines": [
         {
@@ -771,8 +771,8 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GetUniqueMonsterName",
-        "DRAW_GetTypeOfBorder",
+        "GetUniqueMonsterName",
+        "DrawGetTypeOfBorder",
         "GetInteractedUnitGuid",
         "IsMonsterUnique",
         "IsMonsterMinion",
@@ -796,7 +796,7 @@
       ]
     },
     {
-      "name": "UI_GetMonsterHpBarValue",
+      "name": "GetMonsterHpBarValue",
       "address": "004525f0",
       "lines": [
         {
@@ -806,7 +806,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GetMonsterHpBarValue",
+        "GetMonsterHpBarValue",
         "IsActive",
         "GetPlayerUnit_UI",
         "CanInteractWith",
@@ -828,7 +828,7 @@
       ]
     },
     {
-      "name": "UI_BuildUberBossImmunityString",
+      "name": "sBuildUberBossImmunityString",
       "address": "004526c0",
       "lines": [
         {
@@ -838,7 +838,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_BuildUberBossImmunityString",
+        "sBuildUberBossImmunityString",
         "GetLocaleString",
         "StatsGetCurrentStat",
         "toUnicode",
@@ -859,7 +859,7 @@
       ]
     },
     {
-      "name": "UI_FormatItemNameWithQuality",
+      "name": "FormatItemNameWithQuality",
       "address": "004527d0",
       "lines": [
         {
@@ -869,7 +869,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_FormatItemNameWithQuality",
+        "FormatItemNameWithQuality",
         "GetName",
         "GetItemQuality",
         "CheckItemFlag",
@@ -916,7 +916,7 @@
       ]
     },
     {
-      "name": "UI_FormatPlayerNameAndStatus",
+      "name": "sFormatPlayerNameAndStatus",
       "address": "00452af0",
       "lines": [
         {
@@ -926,7 +926,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_FormatPlayerNameAndStatus",
+        "sFormatPlayerNameAndStatus",
         "GetPlayerRosterName",
         "win2Unicode",
         "GetLanguageCode",
@@ -967,7 +967,7 @@
       ]
     },
     {
-      "name": "UI_ShowMonsterNameBar",
+      "name": "sShowMonsterNameBar",
       "address": "00452be0",
       "lines": [
         {
@@ -977,9 +977,9 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_ShowMonsterNameBar",
+        "sShowMonsterNameBar",
         "GetInteractedUnitGuid",
-        "UI_GetMonsterHpBarValue",
+        "GetMonsterHpBarValue",
         "GetName",
         "SetTooltipAttributesWithCustomField",
         "strcpy"
@@ -1002,7 +1002,7 @@
       ]
     },
     {
-      "name": "UI_GetRosterPlayerInfoForDisplay",
+      "name": "sGetRosterPlayerInfoForDisplay",
       "address": "00452c70",
       "lines": [
         {
@@ -1012,7 +1012,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GetRosterPlayerInfoForDisplay",
+        "sGetRosterPlayerInfoForDisplay",
         "GetRosterOwnerGUID",
         "GetRosterNameByGUID",
         "toUnicode",
@@ -1047,7 +1047,7 @@
       ]
     },
     {
-      "name": "UI_DrawMercenaryHealthBar",
+      "name": "DrawMercenaryHealthBar",
       "address": "00452d20",
       "lines": [
         {
@@ -1057,18 +1057,18 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_DrawMercenaryHealthBar",
-        "DRAW_GetTypeOfBorder",
+        "DrawMercenaryHealthBar",
+        "DrawGetTypeOfBorder",
         "GetPlayerUnit_UI",
         "GetRosterPetGUID",
         "GetSeed",
         "UNITS_FindClientSideUnit",
         "IsPerspectiveActive",
         "GetScreenX",
-        "DRAW_GetWorldOffsetX",
+        "DrawGetWorldOffsetX",
         "GetScreenY",
-        "DRAW_GetWorldOffsetY",
-        "UI_ShowMonsterNameBar",
+        "DrawGetWorldOffsetY",
+        "sShowMonsterNameBar",
         "GetPrecisionX",
         "GetPrecisionY",
         "IsInPerspectiveBounds",
@@ -1083,7 +1083,7 @@
       "dh": "f55ea3f6"
     },
     {
-      "name": "DRAW_Direct_RectFrame",
+      "name": "DrawDirectRectFrame",
       "address": "00452e50",
       "lines": [
         {
@@ -1093,7 +1093,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_Direct_RectFrame",
+        "DrawDirectRectFrame",
         "memset",
         "DrawImage"
       ],
@@ -1110,7 +1110,7 @@
       ]
     },
     {
-      "name": "UI_DrawStoredTooltip",
+      "name": "DrawStoredTooltip",
       "address": "00453060",
       "lines": [
         {
@@ -1120,7 +1120,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_DrawStoredTooltip",
+        "DrawStoredTooltip",
         "strlen",
         "DrawText0",
         "GetCurrentFontHeight",
@@ -1134,7 +1134,7 @@
       "dh": "d7ce448f"
     },
     {
-      "name": "DRAW_UI_DeathMessage",
+      "name": "DrawDeathMessage",
       "address": "00453100",
       "lines": [
         {
@@ -1144,7 +1144,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_UI_DeathMessage",
+        "DrawDeathMessage",
         "GetPlayerUnit_UI",
         "IsActive",
         "TablesGetLangAbbreviation",
@@ -1171,7 +1171,7 @@
       "dh": "2afc3c38"
     },
     {
-      "name": "UI_DrawPlayerNameOverhead",
+      "name": "DrawPlayerNameOverhead",
       "address": "00453330",
       "lines": [
         {
@@ -1181,14 +1181,14 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_DrawPlayerNameOverhead",
-        "DRAW_GetTypeOfBorder",
+        "DrawPlayerNameOverhead",
+        "DrawGetTypeOfBorder",
         "GetPlayerUnit_UI",
         "VIEW_GetViewRect",
         "GetCenterXY",
         "GetScreenCoords",
         "CONTAINER_InitializeBuffer",
-        "UI_FormatPlayerNameAndStatus"
+        "sFormatPlayerNameAndStatus"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1206,7 +1206,7 @@
       ]
     },
     {
-      "name": "UI_DrawPlayerStateOverlays",
+      "name": "DrawPlayerStateOverlays",
       "address": "00453470",
       "lines": [
         {
@@ -1216,7 +1216,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_DrawPlayerStateOverlays",
+        "DrawPlayerStateOverlays",
         "GetPlayerUnit_Net",
         "UnitGetRoom",
         "GetResolutionMode",
@@ -1237,7 +1237,7 @@
       "dh": "0d5ffccb"
     },
     {
-      "name": "Unreferenced_004535d0",
+      "name": "DrawPlayerNames",
       "address": "004535d0",
       "lines": [
         {
@@ -1247,14 +1247,14 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "Unreferenced_004535d0",
+        "DrawPlayerNames",
         "CLIENT_GetD2GSGameType",
         "CUNIT_IterateServerUnitsWithCallback"
       ],
       "dh": "2acbaf58"
     },
     {
-      "name": "UI_SetButtonKeyBinding",
+      "name": "sSetButtonKeyBinding",
       "address": "004535f0",
       "lines": [
         {
@@ -1264,9 +1264,9 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_SetButtonKeyBinding",
-        "CMD_IsCommandBound",
-        "CMD_GetKeyForCommand"
+        "sSetButtonKeyBinding",
+        "IsCommandBound",
+        "GetKeyForCommand"
       ],
       "usedTypes": [
         "D2UIKeyBindingSetStrc",
@@ -1299,7 +1299,7 @@
       ]
     },
     {
-      "name": "UI_SetMultipleButtonKeyBindings",
+      "name": "sSetMultipleButtonKeyBindings",
       "address": "00453640",
       "lines": [
         {
@@ -1309,9 +1309,9 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_SetMultipleButtonKeyBindings",
-        "CMD_IsCommandBound",
-        "CMD_GetKeyForCommand",
+        "sSetMultipleButtonKeyBindings",
+        "IsCommandBound",
+        "GetKeyForCommand",
         "D2CheckExpansionGame"
       ],
       "usedTypes": [
@@ -1356,7 +1356,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00453900",
+      "name": "HasOpenDialog",
       "address": "00453900",
       "lines": [
         {
@@ -1366,13 +1366,13 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "Unreferenced_00453900",
+        "HasOpenDialog",
         "GetDialogCounter"
       ],
       "dh": "8e947a0d"
     },
     {
-      "name": "UI_HandleKeyInputAndDismiss",
+      "name": "sHandleKeyInputAndDismiss",
       "address": "00453910",
       "lines": [
         {
@@ -1382,7 +1382,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_HandleKeyInputAndDismiss",
+        "sHandleKeyInputAndDismiss",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1396,10 +1396,10 @@
         "CLIENTMODE_SetCharacterDied",
         "D2CLIENT_SetExitVar1",
         "D2CLIENT_SetExitVar3ToTrue",
-        "TEXT_IsScrollingTextActive",
+        "IsScrollingTextActive",
         "SetUIFlag",
         "GetInteractedUnitGuid",
-        "NPCMENU_CloseNpcInteraction"
+        "CloseNpcInteraction"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1420,7 +1420,7 @@
       ]
     },
     {
-      "name": "UI_GetFlag",
+      "name": "GetFlag",
       "address": "00453a90",
       "lines": [
         {
@@ -1430,7 +1430,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GetFlag"
+        "GetFlag"
       ],
       "usedTypes": [
         "eD2UIvars"
@@ -1444,7 +1444,7 @@
       ]
     },
     {
-      "name": "UI_GetCursorIconIndex",
+      "name": "GetCursorIconIndex",
       "address": "00453aa0",
       "lines": [
         {
@@ -1454,7 +1454,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GetCursorIconIndex"
+        "GetCursorIconIndex"
       ],
       "usedTypes": [
         "DC6"
@@ -1462,7 +1462,7 @@
       "dh": "9e235d0e"
     },
     {
-      "name": "UI_GetCursorIconDC6",
+      "name": "GetCursorIconDC6",
       "address": "00453ab0",
       "lines": [
         {
@@ -1472,7 +1472,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GetCursorIconDC6"
+        "GetCursorIconDC6"
       ],
       "usedTypes": [
         "DC6"
@@ -1480,7 +1480,7 @@
       "dh": "37d03b4a"
     },
     {
-      "name": "UI_ClearCursorAnimationState",
+      "name": "ClearCursorAnimationState",
       "address": "00453ac0",
       "lines": [
         {
@@ -1490,12 +1490,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_ClearCursorAnimationState"
+        "ClearCursorAnimationState"
       ],
       "dh": "6332574e"
     },
     {
-      "name": "UI_SetCursorAnimationFlag",
+      "name": "SetCursorAnimationFlag",
       "address": "00453ad0",
       "lines": [
         {
@@ -1505,12 +1505,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_SetCursorAnimationFlag"
+        "SetCursorAnimationFlag"
       ],
       "dh": "f4ead113"
     },
     {
-      "name": "UI_UpdateCursorAnimationTimer",
+      "name": "UpdateCursorAnimationTimer",
       "address": "00453ae0",
       "lines": [
         {
@@ -1520,13 +1520,13 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_UpdateCursorAnimationTimer",
+        "UpdateCursorAnimationTimer",
         "GetTickCount"
       ],
       "dh": "fc67fa69"
     },
     {
-      "name": "UI_SendMouseMoveMessage",
+      "name": "SendMouseMoveMessage",
       "address": "00453b00",
       "lines": [
         {
@@ -1536,7 +1536,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_SendMouseMoveMessage",
+        "SendMouseMoveMessage",
         "GetMouseY",
         "GetMouseX",
         "GetHwnd"
@@ -1547,7 +1547,7 @@
       "dh": "d821288d"
     },
     {
-      "name": "UI_DrawArenaKillCount",
+      "name": "DrawArenaKillCount",
       "address": "00453b30",
       "lines": [
         {
@@ -1557,7 +1557,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_DrawArenaKillCount",
+        "DrawArenaKillCount",
         "CLIENT_IsArenaLevel",
         "GetPlayerUnit_Net",
         "GetRosterByGUID",
@@ -1575,7 +1575,7 @@
       "dh": "b3583744"
     },
     {
-      "name": "UI_DrawPartyRoster",
+      "name": "DrawPartyRoster",
       "address": "00453bb0",
       "lines": [
         {
@@ -1585,7 +1585,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_DrawPartyRoster",
+        "DrawPartyRoster",
         "D2GFX_DrawSolidRectExBySize",
         "GetNextRosterPlayer",
         "GetLocaleString",
@@ -1608,7 +1608,7 @@
       "dh": "c72e6631"
     },
     {
-      "name": "UI_LoadAllPanelAssets",
+      "name": "LoadAllPanelAssets",
       "address": "00453d90",
       "lines": [
         {
@@ -1618,24 +1618,24 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_LoadAllPanelAssets",
+        "LoadAllPanelAssets",
         "LoadPartyDC6",
-        "UI_PrecomputeStatDescriptionWidths",
-        "ARCHIVE_LoadSpellsClassSkilltree",
-        "SPELLSEL_Initialize",
-        "UI_ResetTradeGlobals",
-        "INV_ResetHoverAndContextState",
-        "PANEL_SetBottomPanelGlobals1",
-        "INV_FreeItemGfxCache",
-        "QUESTLOG_ResetQuestSelections",
-        "UI_InitializeHirelingIconsUI",
-        "AUTOMAP_CenterOnPlayer",
+        "PrecomputeStatDescriptionWidths",
+        "ArchiveLoadSpellsClassSkilltree",
+        "Init",
+        "ResetTradeGlobals",
+        "ResetHoverAndContextState",
+        "SetBottomPanelGlobals1",
+        "FreeItemGfxCache",
+        "ResetQuestSelections2",
+        "InitHirelingIconsUI",
+        "CenterOnPlayer",
         "SetGlobalAlwaysRun"
       ],
       "dh": "ddb28e19"
     },
     {
-      "name": "UI_FreeAllPanelAssets",
+      "name": "FreeAllPanelAssets",
       "address": "00453de0",
       "lines": [
         {
@@ -1645,16 +1645,16 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_FreeAllPanelAssets",
+        "FreeAllPanelAssets",
         "FreePartyDC6",
-        "CHAR_FreePanelAssets_NoOp",
-        "SPELLSEL_FreeSkilltreeGraphic",
-        "SPELLSEL_Cleanup",
-        "QUESTLOG_ResetQuestFilterArrays",
+        "CharFreePanelAssetsNoOp",
+        "FreeSkilltreeGraphic",
+        "Shutdown",
+        "ResetQuestFilterArrays",
         "ResetNPCSpeeches",
         "SHOP_CleanupAssets",
-        "TEXT_FreeChatAndLogMessages",
-        "UnsetHealthBarInitialize",
+        "FreeChatAndLogMessages",
+        "UnsetHealthBarInit",
         "DC6_FreeAndDelete",
         "UpdateGlobalAlwaysRun",
         "ITEM_SetItemOnHand"
@@ -1662,7 +1662,7 @@
       "dh": "e66e234c"
     },
     {
-      "name": "CLIENT_GetLevelNameByLevelId",
+      "name": "GetLevelNameByLevelId",
       "address": "00453e70",
       "lines": [
         {
@@ -1672,7 +1672,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "CLIENT_GetLevelNameByLevelId",
+        "GetLevelNameByLevelId",
         "LevelsGetLine",
         "GetLocaleString",
         "GetQuestAvailabilityByIndex"
@@ -1692,7 +1692,7 @@
       ]
     },
     {
-      "name": "UI_DropCursorItemOnGround",
+      "name": "DropCursorItemOnGround",
       "address": "00453ec0",
       "lines": [
         {
@@ -1702,7 +1702,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_DropCursorItemOnGround",
+        "DropCursorItemOnGround",
         "GetCursorItem",
         "NET_D2GS_CLIENT_Send_INT_INT"
       ],
@@ -1712,7 +1712,7 @@
       "dh": "c2342b4a"
     },
     {
-      "name": "UI_CloseCurrentDialog",
+      "name": "CloseCurrentDialog",
       "address": "00453ee0",
       "lines": [
         {
@@ -1722,16 +1722,16 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_CloseCurrentDialog",
-        "CMD_ToggleKeyConfigMode",
+        "CloseCurrentDialog",
+        "ToggleKeyConfigMode",
         "FreeDialogStrc",
-        "INV_StashOpened",
-        "UI_ClearGoldStashMode"
+        "StashOpened",
+        "ClearGoldStashMode"
       ],
       "dh": "ebf090a1"
     },
     {
-      "name": "UI_DialogCloseCallback",
+      "name": "DialogCloseCallback",
       "address": "00453fc0",
       "lines": [
         {
@@ -1741,13 +1741,13 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_DialogCloseCallback",
-        "UI_CloseCurrentDialog"
+        "DialogCloseCallback",
+        "CloseCurrentDialog"
       ],
       "dh": "1210761a"
     },
     {
-      "name": "UI_GoldInputCallback_ReturnZero",
+      "name": "GoldInputCallbackReturnZero2",
       "address": "00453fd0",
       "lines": [
         {
@@ -1757,12 +1757,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GoldInputCallback_ReturnZero"
+        "GoldInputCallbackReturnZero2"
       ],
       "dh": "0fe6e601"
     },
     {
-      "name": "UI_GoldDialogScrollCallback",
+      "name": "GoldDialogScrollCallback",
       "address": "00453fe0",
       "lines": [
         {
@@ -1772,7 +1772,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GoldDialogScrollCallback",
+        "GoldDialogScrollCallback",
         "GetPlayerUnit_UI",
         "StatsGetCurrentStat"
       ],
@@ -1782,7 +1782,7 @@
       "dh": "49ba931b"
     },
     {
-      "name": "UI_GoldDialogConfirmCallback",
+      "name": "GoldDialogConfirmCallback",
       "address": "00454080",
       "lines": [
         {
@@ -1792,8 +1792,8 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GoldDialogConfirmCallback",
-        "UI_CloseCurrentDialog",
+        "GoldDialogConfirmCallback",
+        "CloseCurrentDialog",
         "TRADE_SendGoldToPartner",
         "GetPlayerUnit_UI",
         "NET_D2GS_CLIENT_Send_INT_INT",
@@ -1807,7 +1807,7 @@
       "dh": "e5ae07ca"
     },
     {
-      "name": "UI_ButtonCallback_CloseDialog",
+      "name": "ButtonCallbackCloseDialog",
       "address": "00454140",
       "lines": [
         {
@@ -1817,13 +1817,13 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_ButtonCallback_CloseDialog",
-        "UI_CloseCurrentDialog"
+        "ButtonCallbackCloseDialog",
+        "CloseCurrentDialog"
       ],
       "dh": "9c05a011"
     },
     {
-      "name": "UI_ShowGoldTransactionDialog",
+      "name": "ShowGoldTransactionDialog",
       "address": "00454150",
       "lines": [
         {
@@ -1833,16 +1833,16 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_ShowGoldTransactionDialog",
+        "ShowGoldTransactionDialog",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
-        "CMD_ToggleKeyConfigMode",
-        "UI_SetGoldStashMode",
-        "INV_StashOpenedWithGold",
-        "UI_CloseCurrentDialog",
+        "ToggleKeyConfigMode",
+        "SetGoldStashMode",
+        "StashOpenedWithGold",
+        "CloseCurrentDialog",
         "StatsGetCurrentStat",
         "AllocDialogStrcWithBackground",
-        "DIALOG_SetHighlightStyle",
+        "SetHighlightStyle",
         "SetAndReturnLastFont",
         "CONTAINER_InitializeBuffer",
         "memset",
@@ -1876,7 +1876,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00454570",
+      "name": "ClearDialogState",
       "address": "00454570",
       "lines": [
         {
@@ -1886,12 +1886,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "Unreferenced_00454570"
+        "ClearDialogState"
       ],
       "dh": "ec819b0f"
     },
     {
-      "name": "UI_DrawDialogBackground",
+      "name": "DrawDialogBackground",
       "address": "004545b0",
       "lines": [
         {
@@ -1901,13 +1901,13 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_DrawDialogBackground",
-        "DIALOG_DrawBackground"
+        "DrawDialogBackground",
+        "DrawBackground"
       ],
       "dh": "79f1bcd0"
     },
     {
-      "name": "UI_RegisterAutoMapEventHandlers",
+      "name": "RegisterAutoMapEventHandlers",
       "address": "004545c0",
       "lines": [
         {
@@ -1917,7 +1917,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_RegisterAutoMapEventHandlers",
+        "RegisterAutoMapEventHandlers",
         "GetHwnd",
         "MESSAGE_UnregisterEventHandlerBatch",
         "MESSAGE_RegisterEventHandlerBatch"
@@ -1953,7 +1953,7 @@
       "dh": "487b7a2b"
     },
     {
-      "name": "UI_LoadFileToMemory",
+      "name": "LoadFileToMemory",
       "address": "00454650",
       "lines": [
         {
@@ -1963,7 +1963,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_LoadFileToMemory",
+        "LoadFileToMemory",
         "ImageReturnImageExtension",
         "AllocClientMemory",
         "memset"
@@ -1984,7 +1984,7 @@
       ]
     },
     {
-      "name": "PALETTE_LoadLoadingScreenPalette",
+      "name": "PaletteLoadLoadingScreenPalette",
       "address": "00454740",
       "lines": [
         {
@@ -1994,7 +1994,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "PALETTE_LoadLoadingScreenPalette",
+        "PaletteLoadLoadingScreenPalette",
         "sprintf",
         "LoadPalette"
       ],
@@ -2025,7 +2025,7 @@
       ]
     },
     {
-      "name": "DRAW_GetLoadedActNo",
+      "name": "DrawGetLoadedActNo",
       "address": "004547a0",
       "lines": [
         {
@@ -2035,7 +2035,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_GetLoadedActNo"
+        "DrawGetLoadedActNo"
       ],
       "usedTypes": [
         "int32_t"
@@ -2057,22 +2057,22 @@
         "DC6_FreeAndDelete",
         "LoadActPalette",
         "PaletteSetAct",
-        "AUTOMAP_InitPaletteColors",
-        "InitializeColors",
+        "InitPaletteColors",
+        "InitColors",
         "SetPartyColors",
         "SetRedToBlack",
-        "thunk_D2GFX_GetColorFromPalette_C",
-        "PANEL_InitStaminaColorLow",
-        "PANEL_InitStaminaColorNormal",
-        "PANEL_InitBeltColors",
-        "PANEL_InitStaminaColorBlue",
+        "GetColorFromPaletteCThunk",
+        "InitStaminaColorLow",
+        "InitStaminaColorNormal",
+        "InitBeltColors",
+        "InitStaminaColorBlue",
         "MISC_PrepareWeatherOverlay",
         "GAMEDATA_ExtendTimeout"
       ],
       "dh": "0a714263"
     },
     {
-      "name": "DRAW_GetLastPanelId",
+      "name": "DrawGetLastPanelId",
       "address": "00454840",
       "lines": [
         {
@@ -2082,7 +2082,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_GetLastPanelId"
+        "DrawGetLastPanelId"
       ],
       "usedTypes": [
         "int32_t"
@@ -2090,7 +2090,7 @@
       "dh": "68c89710"
     },
     {
-      "name": "DRAW_CheckTickRateLimiter",
+      "name": "DrawCheckTickRateLimiter",
       "address": "00454850",
       "lines": [
         {
@@ -2100,13 +2100,13 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_CheckTickRateLimiter",
+        "DrawCheckTickRateLimiter",
         "GetTickCount"
       ],
       "dh": "cfc74b4d"
     },
     {
-      "name": "DRAW_GetVisibleViewportBounds",
+      "name": "DrawGetVisibleViewportBounds",
       "address": "00454880",
       "lines": [
         {
@@ -2116,7 +2116,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_GetVisibleViewportBounds"
+        "DrawGetVisibleViewportBounds"
       ],
       "usedTypes": [
         "uint32_t"
@@ -2130,7 +2130,7 @@
       ]
     },
     {
-      "name": "DRAW_GetBottomPanelY",
+      "name": "DrawGetBottomPanelY",
       "address": "00454970",
       "lines": [
         {
@@ -2140,7 +2140,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_GetBottomPanelY"
+        "DrawGetBottomPanelY"
       ],
       "usedTypes": [
         "int32_t"
@@ -2148,7 +2148,7 @@
       "dh": "60a8b8c3"
     },
     {
-      "name": "DRAW_RegisterDrawHandlers",
+      "name": "DrawRegisterDrawHandlers",
       "address": "00454980",
       "lines": [
         {
@@ -2158,7 +2158,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_RegisterDrawHandlers",
+        "DrawRegisterDrawHandlers",
         "GetHwnd",
         "MESSAGE_RegisterEventHandlerBatch"
       ],
@@ -2168,7 +2168,7 @@
       "dh": "87ff7344"
     },
     {
-      "name": "DRAW_RefreshNpcDialog",
+      "name": "DrawRefreshNpcDialog",
       "address": "004549b0",
       "lines": [
         {
@@ -2178,9 +2178,9 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_RefreshNpcDialog",
-        "TEXT_CloseMessageUI",
-        "NPCMENU_RefreshMenuDialog"
+        "DrawRefreshNpcDialog",
+        "CloseMessageUI",
+        "RefreshMenuDialog"
       ],
       "usedTypes": [
         "int32_t"
@@ -2194,7 +2194,7 @@
       ]
     },
     {
-      "name": "DRAW_IsDialogActive",
+      "name": "DrawIsDialogActive",
       "address": "004549c0",
       "lines": [
         {
@@ -2204,7 +2204,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_IsDialogActive"
+        "DrawIsDialogActive"
       ],
       "usedTypes": [
         "uint32_t"
@@ -2212,7 +2212,7 @@
       "dh": "fc5e11dc"
     },
     {
-      "name": "Unreferenced_004549d0",
+      "name": "Unknown2",
       "address": "004549d0",
       "lines": [
         {
@@ -2222,7 +2222,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "Unreferenced_004549d0"
+        "Unknown2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -2236,7 +2236,7 @@
       ]
     },
     {
-      "name": "DRAW_CenteredText",
+      "name": "sDrawCenteredText",
       "address": "004549f0",
       "lines": [
         {
@@ -2246,8 +2246,8 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_CenteredText",
-        "DRAW_GetVisibleViewportBounds",
+        "sDrawCenteredText",
+        "DrawGetVisibleViewportBounds",
         "SetAndReturnLastFont",
         "strcpy",
         "DrawText0",
@@ -2279,7 +2279,7 @@
       ]
     },
     {
-      "name": "DRAW_MonsterUnderCursorImmunites",
+      "name": "DrawMonsterUnderCursorImmunites",
       "address": "00454a70",
       "lines": [
         {
@@ -2289,10 +2289,10 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_MonsterUnderCursorImmunites",
+        "DrawMonsterUnderCursorImmunites",
         "GetSelectedUnit",
         "GetCurrentFontHeight",
-        "DRAW_CenteredText"
+        "sDrawCenteredText"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2302,7 +2302,7 @@
       "dh": "712b5fee"
     },
     {
-      "name": "DRAW_MonsterHealthBar",
+      "name": "DrawMonsterHealthBar",
       "address": "00454ad0",
       "lines": [
         {
@@ -2312,7 +2312,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_MonsterHealthBar",
+        "DrawMonsterHealthBar",
         "SetAndReturnLastFont",
         "MonStatsGetMonStats2",
         "GetLocaleString",
@@ -2324,20 +2324,20 @@
         "GetLanguageCode",
         "CONTAINER_InitializeBuffer",
         "win2Unicode",
-        "UI_GetMonsterHpBarValue",
+        "GetMonsterHpBarValue",
         "IsMonsterUnique",
         "IsMonsterChampion",
-        "DRAW_GetVisibleViewportBounds",
+        "DrawGetVisibleViewportBounds",
         "DrawText0",
         "SetTooltipAttributesWithCustomField",
         "MonStatsGetLine",
         "IsDemon",
         "IsMonsterUndead",
-        "UI_GetUniqueMonsterName",
-        "UI_StoreGlobalUIText",
-        "UI_BuildUberBossImmunityString",
+        "GetUniqueMonsterName",
+        "StoreGlobalUIText",
+        "sBuildUberBossImmunityString",
         "GetInteractedUnitGuid",
-        "TEXT_IsScrollingTextActive",
+        "IsScrollingTextActive",
         "TextTooltipSetAttributes"
       ],
       "usedTypes": [
@@ -2359,7 +2359,7 @@
       ]
     },
     {
-      "name": "DRAW_UnitUnderMouse",
+      "name": "DrawUnitUnderMouse",
       "address": "00454f30",
       "lines": [
         {
@@ -2369,35 +2369,35 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_UnitUnderMouse",
-        "DRAW_GetTypeOfBorder",
+        "DrawUnitUnderMouse",
+        "DrawGetTypeOfBorder",
         "GetPlayerUnit_UI",
         "GetCollisionDistance",
         "IsPerspectiveActive",
         "GetScreenX",
-        "DRAW_GetWorldOffsetX",
+        "DrawGetWorldOffsetX",
         "GetScreenY",
-        "DRAW_GetWorldOffsetY",
+        "DrawGetWorldOffsetY",
         "GetPrecisionX",
         "GetPrecisionY",
         "IsInPerspectiveBounds",
         "AdjustPerspectivePosition",
         "CONTAINER_InitializeBuffer",
-        "UI_FormatPlayerNameAndStatus",
+        "sFormatPlayerNameAndStatus",
         "SetTooltipAttributesWithCustomField",
         "MonStatsGetLine",
         "GetLocaleString",
         "SetSuperUniqueName",
         "CheckFlags",
-        "UI_GetRosterPlayerInfoForDisplay",
-        "DRAW_MonsterHealthBar",
-        "UI_ShowMonsterNameBar",
+        "sGetRosterPlayerInfoForDisplay",
+        "DrawMonsterHealthBar",
+        "sShowMonsterNameBar",
         "GetInteractedUnitGuid",
-        "TEXT_IsScrollingTextActive",
+        "IsScrollingTextActive",
         "GetName",
         "GetNameOffsetFromObject",
         "ObjectsGetLine",
-        "CLIENT_GetLevelNameByLevelId",
+        "GetLevelNameByLevelId",
         "strcpy",
         "GetPortalOwnerName",
         "OBJECT_GetOwnerName",
@@ -2409,7 +2409,7 @@
         "DrlgRoomGetLevelIdFromRoom",
         "LevelsGetLine",
         "GetStringByKey",
-        "UI_FormatItemNameWithQuality",
+        "FormatItemNameWithQuality",
         "GetWarpDestinationLevel",
         "GetLvlWarpTxtForWarpUnit",
         "GetQuestAvailabilityByIndex",
@@ -2438,7 +2438,7 @@
       ]
     },
     {
-      "name": "DRAW_UnitUModsUnderCursor",
+      "name": "DrawUnitUModsUnderCursor",
       "address": "004554b0",
       "lines": [
         {
@@ -2448,13 +2448,13 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_UnitUModsUnderCursor",
+        "DrawUnitUModsUnderCursor",
         "strlen",
         "GetSelectedUnit",
         "IsMonsterUnique",
         "IsMonsterChampion",
         "GetCurrentFontHeight",
-        "DRAW_CenteredText"
+        "sDrawCenteredText"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2464,7 +2464,7 @@
       "dh": "0cb1e7ba"
     },
     {
-      "name": "DRAW_Overlay_EnteringAreaX",
+      "name": "DrawOverlayEnteringAreaX",
       "address": "00455510",
       "lines": [
         {
@@ -2474,11 +2474,11 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_Overlay_EnteringAreaX",
+        "DrawOverlayEnteringAreaX",
         "GetCurrentRoom",
         "DC6_FreeAndDelete",
         "DrlgRoomGetLevelIdFromRoom",
-        "InitializeHealthBarColors",
+        "InitHealthBarColors",
         "GetTickCount",
         "GAMEDATA_CheckTimerExpired",
         "LevelsGetLine",
@@ -2512,22 +2512,22 @@
         "SetUiFlagInit",
         "GetHwnd",
         "MESSAGE_RegisterEventHandlerBatch",
-        "INV_ResetInventoryState",
-        "CHAT_InitIME",
-        "CMD_ToggleKeyConfigMode",
+        "ResetInventoryState",
+        "InitIME",
+        "ToggleKeyConfigMode",
         "MESSAGE_UnregisterEventHandlerBatch",
-        "CHAT_InitEmpty",
+        "InitEmpty2",
         "SELECT_UpdateUnitSelection",
-        "CONTROLCONFIG_OnToggleUI",
-        "DRAW_RegisterDrawHandlers",
+        "ControlConfigOnToggleUI",
+        "DrawRegisterDrawHandlers",
         "SelectDefaultTabForNPC",
-        "UI_SetMultipleButtonKeyBindings",
+        "sSetMultipleButtonKeyBindings",
         "ResetPartyUi",
-        "UI_InitTradeState",
-        "INV_ResetOverlayFlag",
-        "TEXT_OpenMessageLogDialog",
-        "INV_LoadStashImages",
-        "INV_LoadCubeImages"
+        "InitTradeState",
+        "ResetOverlayFlag",
+        "OpenMessageLogDialog",
+        "LoadStashImages",
+        "LoadCubeImages"
       ],
       "usedTypes": [
         "eD2UIvars",
@@ -2542,7 +2542,7 @@
       ]
     },
     {
-      "name": "UI_UnregisterHandlersForPanel",
+      "name": "UnregisterHandlersForPanel",
       "address": "00455ae0",
       "lines": [
         {
@@ -2552,32 +2552,32 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_UnregisterHandlersForPanel",
+        "UnregisterHandlersForPanel",
         "GetHwnd",
         "MESSAGE_UnregisterEventHandlerBatch",
-        "UI_CloseCurrentDialog",
-        "UI_UpdateCursorAnimationTimer",
-        "SKILLTREE_FreeResources",
-        "CHAT_ShutdownIME",
-        "CHAT_ShutdownEmpty",
-        "CMD_ToggleKeyConfigMode",
+        "CloseCurrentDialog",
+        "UpdateCursorAnimationTimer",
+        "SkilltreeFreeResources",
+        "ShutdownIME",
+        "ShutdownEmpty",
+        "ToggleKeyConfigMode",
         "MESSAGE_RegisterEventHandlerBatch",
         "CloseNPCInteract",
         "ClearSelectedUnit",
-        "CONTROLCONFIG_OnToggleUI",
-        "QUESTLOG_CloseAndFreeImages",
-        "TEXT_OnPanelUnregister_NoOp",
-        "QUESTLOG_ResetNpcDialogState",
-        "WAYPOINT_SendOpenPacket",
+        "ControlConfigOnToggleUI",
+        "CloseAndFreeImages",
+        "OnPanelUnregisterNoOp5",
+        "ResetNpcDialogState",
+        "SendOpenPacket",
         "FreeAllUiParty",
         "TRADE_IsTradeThrottled",
         "TypeOfUiOverlayOverWorld",
-        "UI_CloseTradeWindow",
-        "TEXT_DestroyMessageLogDialog",
-        "INV_FreeStashImages",
-        "INV_FreeCubeImages",
-        "HELP_HideMiniPanel",
-        "INV_ResetHoverAndContextState"
+        "CloseTradeWindow",
+        "FreeMessageLogDialog",
+        "FreeStashImages",
+        "FreeCubeImages",
+        "HideMiniPanel",
+        "ResetHoverAndContextState"
       ],
       "usedTypes": [
         "D2UIFlagInitStrc",
@@ -2609,18 +2609,18 @@
         "exit",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
-        "UI_HandleKeyInputAndDismiss",
+        "sHandleKeyInputAndDismiss",
         "GetPlayerUnit_UI",
         "IsActive",
         "SetUiFlagInit",
-        "CHAT_ClearInput",
-        "UI_UnregisterHandlersForPanel",
+        "ClearInput",
+        "UnregisterHandlersForPanel",
         "GetMouseX",
         "GetMouseY",
-        "INV_ResetHoverAndContextState",
+        "ResetHoverAndContextState",
         "TypeOfUiOverlayOverWorld",
         "SetMouseXY",
-        "UI_ConfigKeyBindModeCancelAndRevert"
+        "ConfigKeyBindModeCancelAndRevert"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2646,7 +2646,7 @@
       ]
     },
     {
-      "name": "UI_CloseActivePanels",
+      "name": "CloseActivePanels",
       "address": "00456300",
       "lines": [
         {
@@ -2656,21 +2656,21 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_CloseActivePanels",
+        "CloseActivePanels",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
-        "UI_HandleKeyInputAndDismiss",
+        "sHandleKeyInputAndDismiss",
         "GetPlayerUnit_UI",
-        "UI_UnregisterHandlersForPanel",
+        "UnregisterHandlersForPanel",
         "GetMouseX",
         "GetMouseY",
-        "INV_ResetHoverAndContextState",
+        "ResetHoverAndContextState",
         "TypeOfUiOverlayOverWorld",
         "SetMouseXY",
-        "UI_ConfigKeyBindModeCancelAndRevert"
+        "ConfigKeyBindModeCancelAndRevert"
       ],
       "usedTypes": [
         "eD2UIvars",
@@ -2702,7 +2702,7 @@
       "calledFunctions": [
         "LoadingsScreen",
         "CleanupAfterLoadingAct",
-        "PALETTE_LoadLoadingScreenPalette",
+        "PaletteLoadLoadingScreenPalette",
         "GetLanguageCode",
         "sprintf",
         "IMAGE_LoadDC6Ex",
@@ -2714,7 +2714,7 @@
       "dh": "d5734db8"
     },
     {
-      "name": "Draw_UI_LoadGame",
+      "name": "UILoadGame",
       "address": "004565e0",
       "lines": [
         {
@@ -2724,7 +2724,7 @@
       ],
       "namespace": "D2Client::UI::Draw",
       "calledFunctions": [
-        "Draw_UI_LoadGame",
+        "UILoadGame",
         "EndCutSceneReturnSceneState",
         "ClearScreen",
         "CLIENT_GetD2GSGameType",
@@ -2759,7 +2759,7 @@
       ]
     },
     {
-      "name": "UI_ToggleMiniPanel",
+      "name": "ToggleMiniPanel",
       "address": "004567f0",
       "lines": [
         {
@@ -2769,17 +2769,17 @@
       ],
       "namespace": "D2Client::UI::Draw",
       "calledFunctions": [
-        "UI_ToggleMiniPanel",
+        "ToggleMiniPanel",
         "SRegLoadValue",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TEXT_IsScrollingTextActive",
+        "IsScrollingTextActive",
         "SetUIFlag",
         "GetInteractedUnitGuid",
-        "NPCMENU_CloseNpcInteraction",
+        "CloseNpcInteraction",
         "GetPlayerUnit_UI",
         "IsActive",
         "GetHwnd",
@@ -2797,7 +2797,7 @@
       "dh": "9f3b0ee3"
     },
     {
-      "name": "InitializeUI",
+      "name": "InitUI",
       "address": "00456970",
       "lines": [
         {
@@ -2807,23 +2807,23 @@
       ],
       "namespace": "D2Client::UI::Draw",
       "calledFunctions": [
-        "InitializeUI",
+        "InitUI",
         "LoadPanelImages",
-        "MINIPANEL_Init",
-        "TEXT_InitTextDisplaySettings",
-        "UI_LoadLevelUpPanelImages",
+        "Init",
+        "InitTextDisplaySettings",
+        "LoadLevelUpPanelImages",
         "LoadClassIcons",
-        "NPCMENU_Initialize",
-        "AUTOMAP_Init",
-        "InitializeWaypoints",
-        "UI_ResetTradeGlobals",
-        "INV_LoadBodySlotImages",
+        "Init",
+        "Init",
+        "InitWaypoints",
+        "ResetTradeGlobals",
+        "LoadBodySlotImages",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
-        "TEXT_IsScrollingTextActive",
+        "IsScrollingTextActive",
         "SetUIFlag",
         "GetInteractedUnitGuid",
-        "NPCMENU_CloseNpcInteraction",
+        "CloseNpcInteraction",
         "GetPlayerUnit_UI",
         "IsActive",
         "GetHwnd",
@@ -2831,16 +2831,16 @@
         "MESSAGE_RegisterEventHandlerBatch",
         "GetMouseX",
         "GetMouseY",
-        "UI_ToggleMiniPanel",
+        "ToggleMiniPanel",
         "IMAGE_LoadDC6Ex",
         "TEXT_InitializeTextSystem",
-        "DIALOG_InitializeSystem",
-        "INV_LoadShopTabImages",
+        "InitSystem",
+        "LoadShopTabImages",
         "TEXT_InitializeMessageLog",
         "GameOverWtf",
-        "CMD_InitKeyBindings",
-        "ESCMENU_Initialize",
-        "CONTROLCONFIG_Initialize",
+        "InitKeyBindings",
+        "Init",
+        "ControlConfigInit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2876,29 +2876,29 @@
         "GetMouseX",
         "GetMouseY",
         "FreePanelImages",
-        "SPELLSEL_Cleanup",
-        "SPELLSEL_FreeSkilltreeGraphic",
+        "Shutdown",
+        "FreeSkilltreeGraphic",
         "FreeFontCache",
-        "TEXT_FreeEverything",
-        "MINIPANEL_Shutdown",
+        "FreeEverything",
+        "Shutdown",
         "FreeHelpBorder",
-        "UI_FreeLevelUpPanelImages",
+        "FreeLevelUpPanelImages",
         "FreeHireablesList",
-        "NPCMENU_Cleanup",
-        "AUTOMAP_Free",
-        "WAYPOINT_Shutdown",
+        "Shutdown",
+        "Free",
+        "Shutdown",
         "SHOP_CleanupAssets",
-        "UI_CloseCurrentDialog",
-        "INV_FreeBodySlotImages",
-        "UI_FreeHoradricCubeAssets",
-        "QUESTLOG_FreeQuestImages_Thunk",
-        "INV_FreeShopTabImages",
-        "DIALOG_CleanupSystem",
+        "CloseCurrentDialog",
+        "FreeBodySlotImages",
+        "FreeHoradricCubeAssets",
+        "FreeQuestImagesThunk",
+        "FreeShopTabImages",
+        "ShutdownSystem",
         "TEXT_CleanupMessageLog",
         "DC6_FreeAndDelete",
-        "CMD_ExitKeyConfigMode",
-        "ESCMENU_Shutdown",
-        "CONTROLCONFIG_Cleanup"
+        "ExitKeyConfigMode",
+        "Shutdown",
+        "ControlConfigShutdown"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2907,7 +2907,7 @@
       "dh": "196ee8f1"
     },
     {
-      "name": "DRAW_UI",
+      "name": "UI",
       "address": "00456ee0",
       "lines": [
         {
@@ -2917,80 +2917,80 @@
       ],
       "namespace": "D2Client::UI::Draw",
       "calledFunctions": [
-        "DRAW_UI",
+        "UI",
         "GetResolutionMode",
         "TextTooltipSetAttributes",
-        "DRAW_EscMenu",
-        "DRAW_ConfigControlsMenu",
+        "DrawEscMenu",
+        "DrawConfigControlsMenu",
         "GetSelectedUnit",
-        "DRAW_UnitUnderMouse",
-        "UI_DrawMercenaryHealthBar",
-        "Draw_EquipmentNeedToRepairBody",
-        "DRAW_EquipmentNeedArrows",
-        "DRAW_GetTypeOfBorder",
-        "AUTOMAP_Draw",
-        "DRAW_Overlay_EnteringAreaX",
-        "DRAW_Overlay_PetsAndPartyMembers",
-        "UI_DrawHireableIcons",
+        "DrawUnitUnderMouse",
+        "DrawMercenaryHealthBar",
+        "DrawEquipmentNeedToRepairBody",
+        "DrawEquipmentNeedArrows",
+        "DrawGetTypeOfBorder",
+        "Draw",
+        "DrawOverlayEnteringAreaX",
+        "DrawOverlayPetsAndPartyMembers",
+        "DrawHireableIcons",
         "DrawMercInventory",
-        "INV_DrawRecipeScroll",
-        "DRAW_UI_Quest",
-        "DRAW_UI_Inventory",
-        "DRAW_UI_TradePrompt",
-        "UI_DrawPlayerStateOverlays",
-        "DRAW_UI_SkillWindow",
-        "DRAW_UI_StatWindow_I",
-        "DRAW_UI_PartyWindow",
-        "DIALOG_DrawBackground",
-        "TEXT_DrawQuestScrollUI",
-        "DRAW_UI_Waypoint",
+        "DrawRecipeScroll",
+        "DrawQuest",
+        "DrawInventory",
+        "DrawTradePrompt",
+        "DrawPlayerStateOverlays",
+        "DrawSkillWindow",
+        "DrawStatWindowI",
+        "DrawPartyWindow",
+        "DrawBackground",
+        "DrawQuestScrollUI",
+        "DrawWaypoint",
         "LoadBorder",
-        "HELP_DrawDarkOverlay",
-        "DRAW_UI_BordersAndOrbsAndFillers",
-        "SPELLSEL_RenderAllSkillGrids",
-        "PANEL_SetBottomPanelGlobals2",
-        "UI_UpdateNewStatSkillIcons",
-        "HELP_DrawHelpButton",
-        "UI_DrawLevelUpButtonLeft",
-        "DRAW_UI_NewStatPoints_II",
-        "UI_DrawLevelUpButtonRight",
-        "Draw_UI_NewStatPoints",
-        "QUESTLOG_DrawQuestLogButton",
-        "PANEL_DrawPanelLayout",
-        "DRAW_UI_MiniPanel",
-        "DRAW_UI_ChatInput",
-        "UI_CloseActivePanels",
+        "DrawDarkOverlay",
+        "DrawBordersAndOrbsAndFillers",
+        "DrawAllSkillGrids",
+        "SetBottomPanelGlobals2",
+        "UpdateNewStatSkillIcons",
+        "DrawHelpButton",
+        "DrawLevelUpButtonLeft",
+        "DrawNewStatPointsII",
+        "DrawLevelUpButtonRight",
+        "DrawUINewStatPoints",
+        "DrawQuestLogButton",
+        "DrawPanelLayout",
+        "DrawMiniPanel",
+        "DrawChatInput",
+        "CloseActivePanels",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TEXT_IsScrollingTextActive",
+        "IsScrollingTextActive",
         "SetUIFlag",
         "GetInteractedUnitGuid",
-        "NPCMENU_CloseNpcInteraction",
+        "CloseNpcInteraction",
         "GetPlayerUnit_UI",
         "IsActive",
         "GetHwnd",
         "MESSAGE_RegisterEventHandlerBatch",
-        "HELP_HideMiniPanel",
+        "HideMiniPanel",
         "MESSAGE_UnregisterEventHandlerBatch",
         "GetMouseX",
         "GetMouseY",
         "DrawBackgroundHelpMenu",
-        "DRAW_AltItems",
+        "DrawAltItems",
         "CLIENT_GetD2GSGameType",
         "CUNIT_IterateServerUnitsWithCallback",
-        "DRAW_UI_NPC_INTERACTION",
-        "DRAW_UI_CASH",
-        "PANEL_DrawHostileIndicator",
-        "TEXT_DrawMessageLogAndOverhead",
+        "DrawInteraction",
+        "DrawCash",
+        "DrawHostileIndicator",
+        "DrawMessageLogAndOverhead",
         "DrawUnitNameUnderCursor",
-        "DRAW_MonsterUnderCursorImmunites",
-        "UI_DrawStoredTooltip",
-        "DRAW_UnitUModsUnderCursor",
-        "UI_DrawArenaKillCount",
-        "DRAW_UI_DeathMessage",
+        "DrawMonsterUnderCursorImmunites",
+        "DrawStoredTooltip",
+        "DrawUnitUModsUnderCursor",
+        "DrawArenaKillCount",
+        "DrawDeathMessage",
         "thunk_DRAW_Overlay_SecondsLeftToGame"
       ],
       "usedTypes": [
@@ -3010,7 +3010,7 @@
       ]
     },
     {
-      "name": "MoveArgumentToEAX_Unref_0045ba90",
+      "name": "MoveArgumentToEAX18",
       "address": "0045ba90",
       "lines": [
         {
@@ -3020,7 +3020,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "MoveArgumentToEAX_Unref_0045ba90"
+        "MoveArgumentToEAX18"
       ],
       "dh": "0755d1b6",
       "paramStorage": [
@@ -3031,7 +3031,7 @@
       ]
     },
     {
-      "name": "nullSub_CharonGameDraw_Unref_00463d70",
+      "name": "Unknown3",
       "address": "00463d70",
       "lines": [
         {
@@ -3041,12 +3041,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "nullSub_CharonGameDraw_Unref_00463d70"
+        "Unknown3"
       ],
       "dh": "e1dc1c9a"
     },
     {
-      "name": "nullSub_CharonGameDraw",
+      "name": "Unknown4",
       "address": "00468820",
       "lines": [
         {
@@ -3056,12 +3056,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "nullSub_CharonGameDraw"
+        "Unknown4"
       ],
       "dh": "e5618773"
     },
     {
-      "name": "UI_ReadLineFromShortArray",
+      "name": "sReadLineFromShortArray",
       "address": "0049d310",
       "lines": [
         {
@@ -3071,7 +3071,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_ReadLineFromShortArray",
+        "sReadLineFromShortArray",
         "memset"
       ],
       "usedTypes": [
@@ -3095,7 +3095,7 @@
       ]
     },
     {
-      "name": "CHAR_FreePanelAssets_NoOp_Unref_004b3330",
+      "name": "CharFreePanelAssetsNoOp2",
       "address": "004b3330",
       "lines": [
         {
@@ -3105,12 +3105,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "CHAR_FreePanelAssets_NoOp_Unref_004b3330"
+        "CharFreePanelAssetsNoOp2"
       ],
       "dh": "8bf2e2b1"
     },
     {
-      "name": "CHAR_FreePanelAssets_NoOp_Unref_004bf9c0",
+      "name": "CharFreePanelAssetsNoOp3",
       "address": "004bf9c0",
       "lines": [
         {
@@ -3120,12 +3120,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "CHAR_FreePanelAssets_NoOp_Unref_004bf9c0"
+        "CharFreePanelAssetsNoOp3"
       ],
       "dh": "ab7456ec"
     },
     {
-      "name": "StaticInit_6caa10",
+      "name": "StaticInitUnknown1",
       "address": "006caa10",
       "lines": [
         {
@@ -3135,7 +3135,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "StaticInit_6caa10"
+        "StaticInitUnknown1"
       ],
       "usedTypes": [
         "WCHAR"
@@ -3143,7 +3143,7 @@
       "dh": "cfb71c19"
     },
     {
-      "name": "StaticInit_gU16ImmunityStringBuffer1",
+      "name": "StaticInitGU16ImmunityStringBuffer1",
       "address": "006caa30",
       "lines": [
         {
@@ -3153,7 +3153,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "StaticInit_gU16ImmunityStringBuffer1"
+        "StaticInitGU16ImmunityStringBuffer1"
       ],
       "usedTypes": [
         "uint16_t"
@@ -3161,7 +3161,7 @@
       "dh": "93200966"
     },
     {
-      "name": "StaticInit_gU16ImmunityStringBuffer2",
+      "name": "StaticInitGU16ImmunityStringBuffer2",
       "address": "006caa50",
       "lines": [
         {
@@ -3171,7 +3171,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "StaticInit_gU16ImmunityStringBuffer2"
+        "StaticInitGU16ImmunityStringBuffer2"
       ],
       "usedTypes": [
         "uint16_t"
@@ -3179,7 +3179,7 @@
       "dh": "e3ed9d30"
     },
     {
-      "name": "StaticInit_gnMonsterHealthBarValue",
+      "name": "StaticInitGnMonsterHealthBarValue",
       "address": "006caa70",
       "lines": [
         {
@@ -3189,7 +3189,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "StaticInit_gnMonsterHealthBarValue"
+        "StaticInitGnMonsterHealthBarValue"
       ],
       "usedTypes": [
         "uint16_t"
@@ -3197,7 +3197,7 @@
       "dh": "f33e0b0e"
     },
     {
-      "name": "StaticInit_WindowSizeX",
+      "name": "StaticInitWindowSizeX",
       "address": "006caa90",
       "lines": [
         {
@@ -3207,12 +3207,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "StaticInit_WindowSizeX"
+        "StaticInitWindowSizeX"
       ],
       "dh": "e330e9fa"
     },
     {
-      "name": "StaticInit_WindowSizeY",
+      "name": "StaticInitWindowSizeY",
       "address": "006caaa0",
       "lines": [
         {
@@ -3222,12 +3222,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "StaticInit_WindowSizeY"
+        "StaticInitWindowSizeY"
       ],
       "dh": "514bc3f4"
     },
     {
-      "name": "_ehhandler$?UI_ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z",
+      "name": "_ehhandler$?ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z",
       "address": "006ca05c",
       "lines": [
         {
@@ -3238,7 +3238,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$?UI_ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z$0",
+      "name": "_unwindfunclet$?ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z$0",
       "address": "006ca030",
       "lines": [
         {
@@ -3249,7 +3249,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$?UI_ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z$1",
+      "name": "_unwindfunclet$?ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z$1",
       "address": "006ca03b",
       "lines": [
         {
@@ -3260,7 +3260,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$?UI_ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z$2",
+      "name": "_unwindfunclet$?ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z$2",
       "address": "006ca046",
       "lines": [
         {
@@ -3271,7 +3271,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$?UI_ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z$3",
+      "name": "_unwindfunclet$?ShowGoldTransactionDialog@ui@UI@D2Client@@YIXH@Z$3",
       "address": "006ca051",
       "lines": [
         {

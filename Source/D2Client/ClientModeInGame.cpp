@@ -123,11 +123,11 @@ void __fastcall CLIENT_SetScreenResolution(DWORD RequestedScreenModeMaybe) {
     UI::ui::WindowSizeY = UI::Inv::ScreenSizeY - 0x28;
     gbScreenResolutionChangeInitInProgress = UI::ui::ScreenSizeX;
     D2Win::D2GFX::SetVideoMode(RequestedScreenModeMaybe);
-    uint32_t nBorderType = UI::Path::DRAW_GetTypeOfBorder();
+    uint32_t nBorderType = UI::Path::DrawGetTypeOfBorder();
     UI::Path::TypeOfUiOverlayOverWorld(nBorderType);
-    UI::Automap::AUTOMAP_CenterOnPlayer(1);
-    UI::Draw::DRAW_NoOp(RequestedScreenModeMaybe);
-    UI::ui::DRAW_RefreshNpcDialog(RequestedScreenModeMaybe);
+    UI::Automap::CenterOnPlayer(1);
+    UI::Draw::Unknown1(RequestedScreenModeMaybe);
+    UI::ui::DrawRefreshNpcDialog(RequestedScreenModeMaybe);
 }
 
 // 1.14d mac: 00073968

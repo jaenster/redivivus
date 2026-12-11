@@ -229,12 +229,12 @@ static void SetSelectedUnit_I(D2UnitStrc * pUnit) {
       return;
     }
 
-    if (UI::Text::TEXT_IsScrollingTextActive() && UI::Text::TEXT_GetOverheadSpeakerUnit() == pUnit) {
-      UI::Text::TEXT_SetNpcMenuSelection(pUnit);
+    if (UI::Text::IsScrollingTextActive() && UI::Text::GetOverheadSpeakerUnit() == pUnit) {
+      UI::Text::SetNpcMenuSelection(pUnit);
       return;
     }
 
-    UI::Text::TEXT_ClearNpcMenuSelection();
+    UI::Text::ClearNpcMenuSelection();
     BOOL bSameUnitAsLast = 0;
     eD2UnitType eUnitType;
     int nUnitGUID;
@@ -368,21 +368,21 @@ static void __stdcall SELECT_ScreenToWorldCoords(int * pnX, int * pnY) {
       *pnX += (0x28 - *pnY / 4) * (*pnX - nHalfWidth) / nHalfWidth;
     }
 
-    *pnX += UI::Path::DRAW_GetWorldOffsetX();
-    *pnY += UI::Path::DRAW_GetWorldOffsetY();
+    *pnX += UI::Path::DrawGetWorldOffsetX();
+    *pnY += UI::Path::DrawGetWorldOffsetY();
 }
 
 // Client-side mouse-input gate for the selection system. If the UI border type is 3 (full-screen/npc-scroll), handles NPC menu deselection and warp deselection, then returns 1 (input consumed). Otherwise reads raw mouse X/Y, clamps to the playable area excluding the HUD exclusion rect and split-screen half, projects through SELECT_ScreenToWorldCoords, and returns 0 (pass through). Clears the selected unit when the cursor is over UI chrome.
 static BOOL SELECT_HandleMouseInput(int * pnMouseX, int * pnMouseY) {
-    uint32_t nBorderType = UI::Path::DRAW_GetTypeOfBorder();
+    uint32_t nBorderType = UI::Path::DrawGetTypeOfBorder();
     if (nBorderType == 3) {
       if (!_Selection::bCanSelectUnit) {
-        if (UI::Text::TEXT_IsScrollingTextActive() && !UI::Text::TEXT_GetOverheadSpeakerUnit()) {
-          UI::Text::TEXT_SetNpcMenuSelection(nullptr);
+        if (UI::Text::IsScrollingTextActive() && !UI::Text::GetOverheadSpeakerUnit()) {
+          UI::Text::SetNpcMenuSelection(nullptr);
           return 1;
         }
 
-        UI::Text::TEXT_ClearNpcMenuSelection();
+        UI::Text::ClearNpcMenuSelection();
         if (_Selection::bHasSelectedUnit && _Selection::eSelectedUnitType == UNIT_WARP) {
           D2UnitStrc* pWarp = UNIT::CUnit::UNITS_FindClientSideUnit(_Selection::nSelectedUnitGUID, UNIT_WARP);
           if (pWarp) {

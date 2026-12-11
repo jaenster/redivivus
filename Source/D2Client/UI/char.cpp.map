@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/char.cpp",
   "functions": [
     {
-      "name": "UI_DrawTextCentered",
+      "name": "DrawTextCentered",
       "address": "004a7080",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_DrawTextCentered",
+        "DrawTextCentered",
         "DrawText0",
         "D2WinFontDrawText"
       ],
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "name": "UI_GetStatDescriptionStringId",
+      "name": "sGetStatDescriptionStringId",
       "address": "004a70c0",
       "lines": [
         {
@@ -57,7 +57,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GetStatDescriptionStringId",
+        "sGetStatDescriptionStringId",
         "GetItemByGridOffset",
         "GetItemStatBonusValues",
         "ITEMSIsA"
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "name": "DRAW_UI_StatWindow_III",
+      "name": "DrawStatWindowIii",
       "address": "004a7180",
       "lines": [
         {
@@ -89,11 +89,11 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_UI_StatWindow_III",
+        "DrawStatWindowIii",
         "GetPlayerUnit_Net",
         "CLIENT_CheckExpansion",
         "GetBlockRate",
-        "UI_GetStatDescriptionStringId",
+        "sGetStatDescriptionStringId",
         "GetWeaponClassWithTransform",
         "SELECT_GetConstant13_Y",
         "MonStatsGetLine",
@@ -127,7 +127,7 @@
       ]
     },
     {
-      "name": "CHAR_AddClassToHitFactor",
+      "name": "CharAddClassToHitFactor",
       "address": "004a7300",
       "lines": [
         {
@@ -137,7 +137,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "CHAR_AddClassToHitFactor"
+        "CharAddClassToHitFactor"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -156,7 +156,7 @@
       ]
     },
     {
-      "name": "UI_GetStatValueForDisplay",
+      "name": "GetStatValueForDisplay",
       "address": "004a7340",
       "lines": [
         {
@@ -166,7 +166,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_GetStatValueForDisplay",
+        "GetStatValueForDisplay",
         "GetPlayerUnit_UI",
         "GetDificulity",
         "GetInstructionPointer",
@@ -177,7 +177,7 @@
         "GAMEDATA_GetLadderOrGameType",
         "CalcLevelScaledStats",
         "CLIENT_CheckExpansion",
-        "CHAR_AddClassToHitFactor",
+        "CharAddClassToHitFactor",
         "StatsGetCurrentStat"
       ],
       "usedTypes": [
@@ -197,7 +197,7 @@
       ]
     },
     {
-      "name": "UI_BuildStatWindowDescriptions",
+      "name": "BuildStatWindowDescriptions",
       "address": "004a74a0",
       "lines": [
         {
@@ -207,7 +207,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_BuildStatWindowDescriptions",
+        "BuildStatWindowDescriptions",
         "GetPlayerUnit_UI",
         "GetDefense",
         "StatsGetCurrentStat",
@@ -232,7 +232,7 @@
       "dh": "857b51c6"
     },
     {
-      "name": "UI_AppendColorCodeToString",
+      "name": "AppendColorCodeToString",
       "address": "004a7660",
       "lines": [
         {
@@ -242,7 +242,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_AppendColorCodeToString",
+        "AppendColorCodeToString",
         "strlen"
       ],
       "usedTypes": [
@@ -263,7 +263,7 @@
       ]
     },
     {
-      "name": "INPUT_HighResLeftPanelClick",
+      "name": "sInputHighResLeftPanelClick",
       "address": "004a76c0",
       "lines": [
         {
@@ -273,11 +273,11 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_HighResLeftPanelClick",
+        "sInputHighResLeftPanelClick",
         "GetResolutionMode",
-        "PANEL_CalculateBeltSlotIndex",
+        "CalcBeltSlotIndex",
         "GetItemType",
-        "UI_DropCursorItemOnGround",
+        "DropCursorItemOnGround",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -292,7 +292,7 @@
       ]
     },
     {
-      "name": "INPUT_StatScreenMouseDown",
+      "name": "InputStatScreenMouseDown",
       "address": "004a7720",
       "lines": [
         {
@@ -302,13 +302,13 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_StatScreenMouseDown",
+        "InputStatScreenMouseDown",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain",
         "GetPlayerUnit_UI",
         "GetUnitStat",
         "UI_HandleCursorMouseMove",
-        "INPUT_HighResLeftPanelClick"
+        "sInputHighResLeftPanelClick"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -325,7 +325,7 @@
       ]
     },
     {
-      "name": "INPUT_StatScreenMouseUp",
+      "name": "InputStatScreenMouseUp",
       "address": "004a78c0",
       "lines": [
         {
@@ -335,10 +335,10 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "INPUT_StatScreenMouseUp",
+        "InputStatScreenMouseUp",
         "UI_HandleCursorMouseUp",
         "SetUIFlag",
-        "INPUT_HighResLeftPanelClick",
+        "sInputHighResLeftPanelClick",
         "GetPlayerUnit_UI",
         "GetUnitStat",
         "StatsGetCurrentStat",
@@ -361,7 +361,7 @@
       ]
     },
     {
-      "name": "UI_ClearGoldStashMode",
+      "name": "ClearGoldStashMode",
       "address": "004a7a80",
       "lines": [
         {
@@ -371,12 +371,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_ClearGoldStashMode"
+        "ClearGoldStashMode"
       ],
       "dh": "23712610"
     },
     {
-      "name": "UI_SetGoldStashMode",
+      "name": "SetGoldStashMode",
       "address": "004a7a90",
       "lines": [
         {
@@ -386,12 +386,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_SetGoldStashMode"
+        "SetGoldStashMode"
       ],
       "dh": "e1afe105"
     },
     {
-      "name": "UI_PrecomputeStatDescriptionWidths",
+      "name": "PrecomputeStatDescriptionWidths",
       "address": "004a7aa0",
       "lines": [
         {
@@ -401,7 +401,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_PrecomputeStatDescriptionWidths",
+        "PrecomputeStatDescriptionWidths",
         "GetLocaleString",
         "strlen"
       ],
@@ -413,7 +413,7 @@
       "dh": "1abe5cbe"
     },
     {
-      "name": "CHAR_FreePanelAssets_NoOp",
+      "name": "CharFreePanelAssetsNoOp",
       "address": "004a7ad0",
       "lines": [
         {
@@ -423,12 +423,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "CHAR_FreePanelAssets_NoOp"
+        "CharFreePanelAssetsNoOp"
       ],
       "dh": "937e2d4a"
     },
     {
-      "name": "DRAW_UI_StatWindow_II",
+      "name": "sDrawStatWindowII",
       "address": "004a7ae0",
       "lines": [
         {
@@ -438,7 +438,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_UI_StatWindow_II",
+        "sDrawStatWindowII",
         "SetRedToBlack",
         "D2GFX_DrawSolidRectExBySize",
         "GetLocaleString",
@@ -474,7 +474,7 @@
       ]
     },
     {
-      "name": "DRAW_UI_StatWindow_I",
+      "name": "DrawStatWindowI",
       "address": "004a7d00",
       "lines": [
         {
@@ -484,7 +484,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_UI_StatWindow_I",
+        "DrawStatWindowI",
         "GetPlayerUnit_UI",
         "memset",
         "DrawImage",
@@ -499,12 +499,12 @@
         "win2Unicode",
         "strncpy",
         "strlen",
-        "DRAW_UI_STAT_Damage",
-        "SKILLDESC_GetSkillBonusText",
-        "UI_GetStatValueForDisplay",
-        "UI_BuildStatWindowDescriptions",
-        "DRAW_UI_StatWindow_II",
-        "DRAW_UI_StatWindow_III",
+        "DrawStatDamage",
+        "GetSkillBonusText",
+        "GetStatValueForDisplay",
+        "BuildStatWindowDescriptions",
+        "sDrawStatWindowII",
+        "DrawStatWindowIii",
         "GetBuySellBtnDC6",
         "GetPlayerRosterName",
         "Utf8GetStringLength",

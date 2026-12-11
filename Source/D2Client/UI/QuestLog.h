@@ -30,7 +30,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestLogEntryStrc {
     /* 0x005 */ uint16_t wTitleStringId;
     /* 0x007 */ uint16_t wszDescription[300];
     /* 0x25F */ uint16_t wDescStringId;
-    /* 0x261 */ uint8_t nQuestTableIndex; // 0x261 - row in the 16-byte quest-info table; QUESTLOG_ShowQuestDescription (004a27d0) scans this field with stride 0x26a
+    /* 0x261 */ uint8_t nQuestTableIndex; // 0x261 - row in the 16-byte quest-info table; sShowQuestDescription (004a27d0) scans this field with stride 0x26a
     /* 0x262 */ uint8_t nQuestIconIndex; // 0x262 - from gnCurrentActQuestIconCount column
     /* 0x263 */ uint8_t bStepAdvanced;
     /* 0x264 */ uint8_t bHasDescription;
@@ -88,14 +88,14 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestLogStrc {
     /* 0x0B5 */ struct DC6 * questlast;
     /* 0x0B9 */ struct DC6 * invps;
     /* 0x0BD */ uint8_t aQuestLogStateBuffer; // 0x52 QUESTSTATUS copies the whole 42-byte packet here: this opcode byte plus anQuestStepArray1
-    /* 0x0BE */ uint8_t anQuestStepArray1[41]; // per-quest step index (0..13) from packet 0x52, not a flag; QUESTLOG_PopulateQuestEntry compares it against 0xd
+    /* 0x0BE */ uint8_t anQuestStepArray1[41]; // per-quest step index (0..13) from packet 0x52, not a flag; sPopulateQuestEntry compares it against 0xd
     /* 0x0E7 */ uint8_t byUnused0E7; // no references
-    /* 0x0E8 */ uint8_t anQuestStepArray2[41]; // per-quest last-shown step index; QUESTLOG_PopulateQuestEntry stores 5/6/10/13 here and compares to detect a step change
+    /* 0x0E8 */ uint8_t anQuestStepArray2[41]; // per-quest last-shown step index; sPopulateQuestEntry stores 5/6/10/13 here and compares to detect a step change
     /* 0x111 */ D2QuestLogEntryStrc aQuestLogEntries[6];
     /* 0xF8D */ int aQuestLogIconFrame[6];
     /* 0xFA5 */ int aQuestLogIconLastTick[6];
     /* 0xFBD */ int32_t nQuestLogActiveAct_b;
-    /* 0xFC1 */ uint32_t bQuestLogScreenOpen; // read and written as a dword tick count (QUESTLOG_ToggleQuestScreen compares it against 250 ms)
+    /* 0xFC1 */ uint32_t bQuestLogScreenOpen; // read and written as a dword tick count (ToggleQuestScreen compares it against 250 ms)
     /* 0xFC5 */ uint8_t bQuestLogLevelUpCinematicPlayed;
     /* 0xFC6 */ uint8_t bQuestLogBossCinematicPlayed;
     /* 0xFC7 */ uint8_t bZooSpawnArmed;
@@ -110,53 +110,53 @@ namespace D2Client::UI::QuestLog {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __stdcall QUESTLOG_ResetQuestSelections_Unref_004a18f0();
-void __stdcall QUESTLOG_SetActiveActFromPlayerRoom();
-void __stdcall QUESTLOG_ResetState();
+void __stdcall ResetQuestSelections();
+void __stdcall SetActiveActFromPlayerRoom();
+void __stdcall ResetState();
 // Lazy-loads all quest log DC6 image assets on first call. Checks INV_GetItemDescDirtyFlag to avoid redundant loads, then conditionally loads 6 DC6 files via IMAGE_LoadDC6Ex: questbackground, questtabs (classic vs expansion variant), questsockets, questdone, invps, and questlast. All file paths are sprintf-formatted into a 260-byte buffer using format strings from gTxtCompilationMemPool.pOverflow with "DATA\\GLOBAL" directory prefix.
 void __stdcall LoadQuestimages();
 void __stdcall FreeQuestImages();
-void __stdcall QUESTLOG_FreeQuestImages_Thunk();
+void __stdcall FreeQuestImagesThunk();
 int __stdcall CloseQuestLogWeird(DWORD bAdjustMouse);
-void __fastcall QUESTLOG_AcknowledgeNewQuests(int32_t nAct);
-int __fastcall QUESTLOG_ScrollCompleteCallback_ClearButton(void * pUserParam, uint32_t nReason, int bDismissed);
-void __stdcall QUESTLOG_OnCloseClick(struct D2UIMouseMsgStrc * pMsg);
-void __fastcall QUESTLOG_HandleSpecialPacket(struct D2GSPacketSrv0x50 * pPacket);
-void __stdcall QUESTLOG_CloseAndFreeImages();
-bool __stdcall QUESTLOG_IsPointInQuestLog(int32_t nX, int32_t nY);
-void __stdcall QUESTLOG_OnQuestLogMouseDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall QUESTLOG_DrawQuestLogButton();
-void __fastcall QUESTLOG_SelectQuestByIndex(int32_t nQuestId);
-void __fastcall QUESTLOG_ClearMissileFlagCb_Missile146(struct D2UnitStrc * pUnit);
-void __fastcall QUESTLOG_ClearMissileFlagCb_Missile527(struct D2UnitStrc * pUnit);
+void __fastcall AcknowledgeNewQuests(int32_t nAct);
+int __fastcall ScrollCompleteCallbackClearButton(void * pUserParam, uint32_t nReason, int bDismissed);
+void __stdcall OnCloseClick(struct D2UIMouseMsgStrc * pMsg);
+void __fastcall HandleSpecialPacket(struct D2GSPacketSrv0x50 * pPacket);
+void __stdcall CloseAndFreeImages();
+bool __stdcall IsPointInQuestLog(int32_t nX, int32_t nY);
+void __stdcall OnQuestLogMouseDown(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall DrawQuestLogButton();
+void __fastcall SelectQuestByIndex(int32_t nQuestId);
+void __fastcall ClearMissileFlagCallbackMissile146(struct D2UnitStrc * pUnit);
+void __fastcall ClearMissileFlagCallbackMissile527(struct D2UnitStrc * pUnit);
 // QuestLog.cpp - Client handler for 0x5D quest state packets, plays sounds and updates UI
-void __fastcall QUESTLOG_HandleQuestStatePacket(uint32_t dwUnused, struct D2GSPacketSrv0x5D * pPacket);
-void __stdcall QUESTLOG_ResetNpcDialogState();
-void __stdcall QUESTLOG_ResetQuestFilterArrays();
-void __stdcall QUESTLOG_ResetQuestSelections();
-void __stdcall QUESTLOG_PlayLevelUpCinematic();
-void __stdcall QUESTLOG_PlayActBossCinematic();
-void __fastcall QUESTLOG_SetZooSpawnFlag(uint32_t nZooSpawnCounter);
-uint8_t __stdcall QUESTLOG_GetZooSpawnFlag();
-bool QUESTLOG_FindZooDummyMonster();
-void __fastcall QUESTLOG_SpawnZooDummyMonsters(int32_t nSpawnX, int32_t nSpawnY);
-uint8_t * __fastcall Unreferenced_004a3200(uint8_t * pData);
+void __fastcall HandleQuestStatePacket(uint32_t dwUnused, struct D2GSPacketSrv0x5D * pPacket);
+void __stdcall ResetNpcDialogState();
+void __stdcall ResetQuestFilterArrays();
+void __stdcall ResetQuestSelections2();
+void __stdcall PlayLevelUpCinematic();
+void __stdcall PlayActBossCinematic();
+void __fastcall SetZooSpawnFlag(uint32_t nZooSpawnCounter);
+uint8_t __stdcall GetZooSpawnFlag();
+bool FindZooDummyMonster();
+void __fastcall SpawnZooDummyMonsters(int32_t nSpawnX, int32_t nSpawnY);
+uint8_t * __fastcall Unknown1(uint8_t * pData);
 // Loads quest icons for an act from gQuestIconsPerActTable. Reads act index, iterates quest icon range per act, loads DC6 files to global quest icon array. Handles expansion/classic quest sets.
-void __stdcall QUESTLOG_LoadQuestIconsForAct(int nActIndex, int32_t bResetSelection);
+void __stdcall LoadQuestIconsForAct(int nActIndex, int32_t bResetSelection);
 void __stdcall GameOverWtf();
 // Draws quest log UI. Uses gQuestIconsPerActTable to map act to quest icon ranges, draws quest list with completion status, highlights selected quest. Main rendering loop for quest UI panel.
-void __stdcall DRAW_UI_Quest();
+void __stdcall DrawQuest();
 // QuestLog.cpp - Main mouse down handler for quest screen: act tabs, quest icons, buttons
-// QUESTLOG_HitTestCloseButton returns a bool; only AL is tested after the call (004a3f9d).
-void __stdcall QUESTLOG_OnMouseDown(struct D2UIMouseMsgStrc * pMsg);
-void __fastcall QUESTLOG_ToggleQuestScreen(DWORD bAdjustMouse);
-void __fastcall NET_D2GS_CLIENT_Incoming0x52_QUESTSTATUS(char * pBytes);
-void __stdcall QUESTLOG_OnButtonMouseUp(struct D2UIMouseMsgStrc * pMsg);
+// sHitTestCloseButton returns a bool; only AL is tested after the call (004a3f9d).
+void __stdcall OnMouseDown(struct D2UIMouseMsgStrc * pMsg);
+void __fastcall ToggleQuestScreen(DWORD bAdjustMouse);
+void __fastcall SCmdQuestStatus(char * pBytes);
+void __stdcall OnButtonMouseUp(struct D2UIMouseMsgStrc * pMsg);
 // Checks quest availability by index. Scans gQuestIconsPerActTable to map index to quest ID, validates quest state (not just completed, reward awaits, can complete). Returns 1 if quest is available for interaction.
-BOOL __fastcall QUESTLOG_IsQuestAvailableForInteraction(int32_t nQuestIconIndex);
-void __stdcall QUESTLOG_OnMouseUp(struct D2UIMouseMsgStrc * pMsg);
-void StaticInit_gaQuestLogPanelRects();
-void StaticInit_gQuestLog();
+BOOL __fastcall IsQuestAvailableForInteraction(int32_t nQuestIconIndex);
+void __stdcall OnMouseUp(struct D2UIMouseMsgStrc * pMsg);
+void StaticInitGaQuestLogPanelRects();
+void StaticInitGQuestLog();
 #endif // D2_MODULE_D2Client
 // 9 internal functions (defined in .cpp)
 

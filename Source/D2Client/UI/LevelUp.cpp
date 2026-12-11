@@ -1,7 +1,7 @@
 // The level-up buttons beside the belt (new stat and skill points): their own 1.14d object
 // (004a6460..004a7080), between the control-configuration screen and the character screen, far
 // outside ui.cpp's run (00452000..00457440). The object never expanded SetUIFlag, which ui.cpp
-// marks inline: UI_UpdateNewStatSkillIcons, INPUT_StatScreenButtonUp and INPUT_SkillTreeButtonUp
+// marks inline: UpdateNewStatSkillIcons, InputStatScreenButtonUp and InputSkillTreeButtonUp
 // call 00455f20. The name is from the content; no __FILE__ names it.
 
 #include "Source/D2Client/UI/ui.h"
@@ -31,12 +31,12 @@ static BOOL gbUISkillButtonHovered = 0; D2_STATIC_GUARD(gbUISkillButtonHovered, 
 
 
 // 1.14d mac: 000bf3a7
-void __stdcall UI_LoadLevelUpPanelImages() {
-    gpUIStatLevelUpPanelImages = ARCHIVE_LoadOverlayImageUsedInGame("Panel\\Level");
-    gpUIStatLevelUpButtonImages = ARCHIVE_LoadOverlayImageUsedInGame("Panel\\Levelsocket");
+void __stdcall LoadLevelUpPanelImages() {
+    gpUIStatLevelUpPanelImages = ArchiveLoadOverlayImageUsedInGame("Panel\\Level");
+    gpUIStatLevelUpButtonImages = ArchiveLoadOverlayImageUsedInGame("Panel\\Levelsocket");
 }
 
-void __stdcall UI_FreeLevelUpPanelImages() {
+void __stdcall FreeLevelUpPanelImages() {
     if (gpUIStatLevelUpPanelImages) {
       Core::Archive::DC6_FreeAndDelete(gpUIStatLevelUpPanelImages);
       gpUIStatLevelUpPanelImages = 0;
@@ -50,7 +50,7 @@ void __stdcall UI_FreeLevelUpPanelImages() {
 }
 
 // 1.14d mac: 000bf429
-void __stdcall UI_UpdateNewStatSkillIcons() {
+void __stdcall UpdateNewStatSkillIcons() {
     int32_t nPointsAvailable;
     eD2UIvarsSetType neD2UIvarsSetType;
     BOOL bUIFlag;
@@ -99,7 +99,7 @@ void __stdcall UI_UpdateNewStatSkillIcons() {
 }
 
 // 1.14d mac: 000bf533
-BOOL __fastcall UI_IsMouseOnStatButton(int32_t nPanelMode, int32_t nMouseX, int32_t nMouseY) {
+BOOL __fastcall IsMouseOnStatButton(int32_t nPanelMode, int32_t nMouseX, int32_t nMouseY) {
     if (nPanelMode == 2) {
       if (nMouseX <= ScreenSizeX / 2 + 0x28) {
         return 0;
@@ -118,7 +118,7 @@ BOOL __fastcall UI_IsMouseOnStatButton(int32_t nPanelMode, int32_t nMouseX, int3
 }
 
 // 1.14d mac: 000bf59a
-int __stdcall UI_GetNewStatPointsCount() {
+int __stdcall GetNewStatPointsCount() {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX > ScreenSizeX / 2 - 0xc2 && nMouseX < ScreenSizeX / 2 - 0xa0 && nMouseY > Inv::ScreenSizeY - 0x2a && nMouseY < Inv::ScreenSizeY - 8) {
@@ -129,7 +129,7 @@ int __stdcall UI_GetNewStatPointsCount() {
 }
 
 // 1.14d mac: 000bf5f9
-BOOL __fastcall UI_IsMouseOnSkillButton(int32_t nPanelMode, int32_t nMouseX, int32_t nMouseY) {
+BOOL __fastcall IsMouseOnSkillButton(int32_t nPanelMode, int32_t nMouseX, int32_t nMouseY) {
     switch (nPanelMode) {
       case 1:
         if (nMouseX > (ScreenSizeX - ScreenSizeX / 2) - 0x49 && nMouseX < (ScreenSizeX - ScreenSizeX / 2) - 0x28 && nMouseY > Inv::ScreenSizeY - 0x8a && nMouseY < Inv::ScreenSizeY - 0x66) {
@@ -145,7 +145,7 @@ BOOL __fastcall UI_IsMouseOnSkillButton(int32_t nPanelMode, int32_t nMouseX, int
 }
 
 // 1.14d mac: 000bf662
-int __stdcall UI_GetNewSkillPointsCount() {
+int __stdcall GetNewSkillPointsCount() {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX > ScreenSizeX / 2 + 0xa3 && nMouseX < ScreenSizeX / 2 + 0xc5 && nMouseY > Inv::ScreenSizeY - 0x2a && nMouseY < Inv::ScreenSizeY - 8) {
@@ -156,7 +156,7 @@ int __stdcall UI_GetNewSkillPointsCount() {
 }
 
 // 1.14d mac: 000bf6c1
-void __stdcall INPUT_StatScreenButtonDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputStatScreenButtonDown(D2UIMouseMsgStrc * pMsg) {
     int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
     int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     DWORD eResMode = D2gfx::D2GFX::GetResolutionMode();
@@ -164,13 +164,13 @@ void __stdcall INPUT_StatScreenButtonDown(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    uint32_t eBorderType = Path::DRAW_GetTypeOfBorder();
+    uint32_t eBorderType = Path::DrawGetTypeOfBorder();
     if (D2gfx::D2GFX::GetResolutionMode() != 2) {
-      if (UI_IsMouseOnStatButton(eBorderType, nMouseX, nMouseY)) {
+      if (IsMouseOnStatButton(eBorderType, nMouseX, nMouseY)) {
         gbUIStatButtonHovered = 1;
         Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         Cursor::UI_HandleCursorMouseMove(pMsg);
-        if (eBorderType == 2 && npcmenu::NPCMENU_IsNpcMenuStateActive()) {
+        if (eBorderType == 2 && npcmenu::IsNpcMenuStateActive()) {
           return;
         }
         pMsg->bHandled = 1;
@@ -179,11 +179,11 @@ void __stdcall INPUT_StatScreenButtonDown(D2UIMouseMsgStrc * pMsg) {
         return;
       }
     } else {
-      if (UI_GetNewStatPointsCount()) {
+      if (GetNewStatPointsCount()) {
         gbUIStatButtonHovered = 1;
         Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         Cursor::UI_HandleCursorMouseMove(pMsg);
-        if (eBorderType == 2 && npcmenu::NPCMENU_IsNpcMenuStateActive()) {
+        if (eBorderType == 2 && npcmenu::IsNpcMenuStateActive()) {
           return;
         }
         pMsg->bHandled = 1;
@@ -196,7 +196,7 @@ void __stdcall INPUT_StatScreenButtonDown(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000bf7a0
-void __stdcall INPUT_SkillTreeButtonDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputSkillTreeButtonDown(D2UIMouseMsgStrc * pMsg) {
     int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
     int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
     DWORD eResMode = D2gfx::D2GFX::GetResolutionMode();
@@ -204,13 +204,13 @@ void __stdcall INPUT_SkillTreeButtonDown(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    uint32_t eBorderType = Path::DRAW_GetTypeOfBorder();
+    uint32_t eBorderType = Path::DrawGetTypeOfBorder();
     if (D2gfx::D2GFX::GetResolutionMode() != 2) {
-      if (UI_IsMouseOnSkillButton(eBorderType, nMouseX, nMouseY)) {
+      if (IsMouseOnSkillButton(eBorderType, nMouseX, nMouseY)) {
         gbUISkillButtonHovered = 1;
         Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         Cursor::UI_HandleCursorMouseMove(pMsg);
-        if (eBorderType == 1 && npcmenu::NPCMENU_IsNpcMenuStateActive()) {
+        if (eBorderType == 1 && npcmenu::IsNpcMenuStateActive()) {
           return;
         }
         pMsg->bHandled = 1;
@@ -219,11 +219,11 @@ void __stdcall INPUT_SkillTreeButtonDown(D2UIMouseMsgStrc * pMsg) {
         return;
       }
     } else {
-      if (UI_GetNewSkillPointsCount()) {
+      if (GetNewSkillPointsCount()) {
         gbUISkillButtonHovered = 1;
         Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         Cursor::UI_HandleCursorMouseMove(pMsg);
-        if (eBorderType == 1 && npcmenu::NPCMENU_IsNpcMenuStateActive()) {
+        if (eBorderType == 1 && npcmenu::IsNpcMenuStateActive()) {
           return;
         }
         pMsg->bHandled = 1;
@@ -236,7 +236,7 @@ void __stdcall INPUT_SkillTreeButtonDown(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000bf87f
-void __stdcall INPUT_StatScreenButtonUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputStatScreenButtonUp(D2UIMouseMsgStrc * pMsg) {
     BOOL bEscMenuOpen;
     uint32_t eBorderType;
     uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
@@ -253,8 +253,8 @@ void __stdcall INPUT_StatScreenButtonUp(D2UIMouseMsgStrc * pMsg) {
     eResMode = D2gfx::D2GFX::GetResolutionMode();
     if (eResMode != 2) {
       if (gbUIStatButtonHovered) {
-        eBorderType = Path::DRAW_GetTypeOfBorder();
-        bEscMenuOpen = UI_IsMouseOnStatButton(eBorderType, nMouseX, nMouseY);
+        eBorderType = Path::DrawGetTypeOfBorder();
+        bEscMenuOpen = IsMouseOnStatButton(eBorderType, nMouseX, nMouseY);
         if (bEscMenuOpen) {
           gbUIStatButtonHovered = 0;
           SetUIFlag(UI_NEWSTATS, UI_RESET, 0);
@@ -268,7 +268,7 @@ void __stdcall INPUT_StatScreenButtonUp(D2UIMouseMsgStrc * pMsg) {
     } else {
       int nNewStatPoints;
       if (gbUIStatButtonHovered) {
-        nNewStatPoints = UI_GetNewStatPointsCount();
+        nNewStatPoints = GetNewStatPointsCount();
         if (nNewStatPoints) {
           gbUIStatButtonHovered = 0;
           SetUIFlag(UI_STATSCREEN, UI_SET, 0);
@@ -285,7 +285,7 @@ void __stdcall INPUT_StatScreenButtonUp(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000bf98c
-void __stdcall INPUT_SkillTreeButtonUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputSkillTreeButtonUp(D2UIMouseMsgStrc * pMsg) {
     BOOL bEscMenuOpen;
     uint32_t eBorderType;
     int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
@@ -302,8 +302,8 @@ void __stdcall INPUT_SkillTreeButtonUp(D2UIMouseMsgStrc * pMsg) {
     eResMode = D2gfx::D2GFX::GetResolutionMode();
     if (eResMode != 2) {
       if (gbUISkillButtonHovered) {
-        eBorderType = Path::DRAW_GetTypeOfBorder();
-        bEscMenuOpen = UI_IsMouseOnSkillButton(eBorderType, (uint32_t)nMouseX, (uint32_t)nMouseY);
+        eBorderType = Path::DrawGetTypeOfBorder();
+        bEscMenuOpen = IsMouseOnSkillButton(eBorderType, (uint32_t)nMouseX, (uint32_t)nMouseY);
         if (bEscMenuOpen) {
           gbUISkillButtonHovered = 0;
           SetUIFlag(UI_NEWSKILLS, UI_RESET, 0);
@@ -317,7 +317,7 @@ void __stdcall INPUT_SkillTreeButtonUp(D2UIMouseMsgStrc * pMsg) {
     } else {
       int nNewSkillPoints;
       if (gbUISkillButtonHovered) {
-        nNewSkillPoints = UI_GetNewSkillPointsCount();
+        nNewSkillPoints = GetNewSkillPointsCount();
         if (nNewSkillPoints) {
           gbUISkillButtonHovered = 0;
           SetUIFlag(UI_SKILLTREE, UI_SET, 0);
@@ -333,7 +333,7 @@ void __stdcall INPUT_SkillTreeButtonUp(D2UIMouseMsgStrc * pMsg) {
     pMsg->bHandled = 0;
 }
 
-bool __stdcall UI_CanAllocateStatPoint(int32_t nBorderType) {
+bool __stdcall CanAllocStatPoint(int32_t nBorderType) {
     if (nBorderType == 3) {
       return true;
     }
@@ -364,7 +364,7 @@ bool __stdcall UI_CanAllocateStatPoint(int32_t nBorderType) {
 }
 
 // 1.14d mac: 000bfa99
-void __stdcall UI_DrawLevelUpButtonLeft() {
+void __stdcall DrawLevelUpButtonLeft() {
     D2GfxDataStrc sGfxData;
     DWORD eResMode = D2gfx::D2GFX::GetResolutionMode();
     if (eResMode != 2) {
@@ -375,7 +375,7 @@ void __stdcall UI_DrawLevelUpButtonLeft() {
     sGfxData.nDirection = 0;
     sGfxData.pDC6 = gpUIStatLevelUpPanelImages;
     sGfxData.nFrameNumber = 2;
-    int bHasPoints = UI_GetNewStatPointsCount();
+    int bHasPoints = GetNewStatPointsCount();
     if (bHasPoints) {
       BOOL bEscMenuOpen;
       bEscMenuOpen = GetUIFlag(UI_ESCMENU);
@@ -388,9 +388,9 @@ void __stdcall UI_DrawLevelUpButtonLeft() {
 }
 
 // 1.14d mac: 000bfb96
-void __stdcall DRAW_UI_NewStatPoints_II() {
-    uint32_t eBorderType = Path::DRAW_GetTypeOfBorder();
-    if (D2gfx::D2GFX::GetResolutionMode() != 2 && UI_CanAllocateStatPoint(eBorderType)) {
+void __stdcall DrawNewStatPointsII() {
+    uint32_t eBorderType = Path::DrawGetTypeOfBorder();
+    if (D2gfx::D2GFX::GetResolutionMode() != 2 && CanAllocStatPoint(eBorderType)) {
       gbUIStatButtonHovered = 0;
       return;
     }
@@ -418,13 +418,13 @@ void __stdcall DRAW_UI_NewStatPoints_II() {
     sGfxData.nDirection = 0;
     sGfxData.pDC6 = gpUIStatLevelUpPanelImages;
     if (D2gfx::D2GFX::GetResolutionMode() != 2) {
-      if (gbUIStatButtonHovered && UI_IsMouseOnStatButton(eBorderType, Cursor::GetMouseX(), Cursor::GetMouseY())) {
+      if (gbUIStatButtonHovered && IsMouseOnStatButton(eBorderType, Cursor::GetMouseX(), Cursor::GetMouseY())) {
         sGfxData.nFrameNumber = 1;
       } else {
         sGfxData.nFrameNumber = 0;
       }
     } else {
-      if (gbUIStatButtonHovered && UI_GetNewStatPointsCount()) {
+      if (gbUIStatButtonHovered && GetNewStatPointsCount()) {
         sGfxData.nFrameNumber = 1;
       } else {
         sGfxData.nFrameNumber = 0;
@@ -437,14 +437,14 @@ void __stdcall DRAW_UI_NewStatPoints_II() {
       return;
     }
 
-    if (UI_GetNewStatPointsCount() && !GetUIFlag(UI_ESCMENU)) {
+    if (GetNewStatPointsCount() && !GetUIFlag(UI_ESCMENU)) {
       D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0xf92), ScreenSizeX / 2 - 0xb3, Inv::ScreenSizeY - 0x32, 0, 1);
     }
     D2gfx::D2GFX::DrawImage(&sGfxData, ScreenSizeX / 2 - 0xc2, Inv::ScreenSizeY - 8, -1, DRAW_SOLID, nullptr);
 }
 
 // Returns a byte in AL (callers test AL); EAX is not an argument.
-bool __stdcall UI_GetNewSkillPointsForClass(int32_t nCharClass) {
+bool __stdcall GetNewSkillPointsForClass(int32_t nCharClass) {
     if (nCharClass == 3) {
       return true;
     }
@@ -465,7 +465,7 @@ bool __stdcall UI_GetNewSkillPointsForClass(int32_t nCharClass) {
 }
 
 // 1.14d mac: 000bfeb5
-void __stdcall UI_DrawLevelUpButtonRight() {
+void __stdcall DrawLevelUpButtonRight() {
     D2GfxDataStrc sGfxData;
     DWORD eResMode = D2gfx::D2GFX::GetResolutionMode();
     if (eResMode != 2) {
@@ -476,7 +476,7 @@ void __stdcall UI_DrawLevelUpButtonRight() {
     sGfxData.nDirection = 0;
     sGfxData.pDC6 = gpUIStatLevelUpPanelImages;
     sGfxData.nFrameNumber = 2;
-    int bHasPoints = UI_GetNewSkillPointsCount();
+    int bHasPoints = GetNewSkillPointsCount();
     if (bHasPoints) {
       BOOL bEscMenuOpen;
       bEscMenuOpen = GetUIFlag(UI_ESCMENU);
@@ -489,9 +489,9 @@ void __stdcall UI_DrawLevelUpButtonRight() {
 }
 
 // 1.14d mac: 000bffb2
-void __stdcall Draw_UI_NewStatPoints() {
-    uint32_t eBorderType = Path::DRAW_GetTypeOfBorder();
-    if (D2gfx::D2GFX::GetResolutionMode() != 2 && UI_GetNewSkillPointsForClass(eBorderType)) {
+void __stdcall DrawUINewStatPoints() {
+    uint32_t eBorderType = Path::DrawGetTypeOfBorder();
+    if (D2gfx::D2GFX::GetResolutionMode() != 2 && GetNewSkillPointsForClass(eBorderType)) {
       gbUISkillButtonHovered = 0;
       return;
     }
@@ -519,13 +519,13 @@ void __stdcall Draw_UI_NewStatPoints() {
     sGfxData.nDirection = 0;
     sGfxData.pDC6 = gpUIStatLevelUpPanelImages;
     if (D2gfx::D2GFX::GetResolutionMode() != 2) {
-      if (gbUISkillButtonHovered && UI_IsMouseOnSkillButton(eBorderType, Cursor::GetMouseX(), Cursor::GetMouseY())) {
+      if (gbUISkillButtonHovered && IsMouseOnSkillButton(eBorderType, Cursor::GetMouseX(), Cursor::GetMouseY())) {
         sGfxData.nFrameNumber = 1;
       } else {
         sGfxData.nFrameNumber = 0;
       }
     } else {
-      if (gbUISkillButtonHovered && UI_GetNewSkillPointsCount()) {
+      if (gbUISkillButtonHovered && GetNewSkillPointsCount()) {
         sGfxData.nFrameNumber = 1;
       } else {
         sGfxData.nFrameNumber = 0;
@@ -538,7 +538,7 @@ void __stdcall Draw_UI_NewStatPoints() {
       return;
     }
 
-    if (UI_GetNewSkillPointsCount() && !GetUIFlag(UI_ESCMENU)) {
+    if (GetNewSkillPointsCount() && !GetUIFlag(UI_ESCMENU)) {
       D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0xf93), ScreenSizeX / 2 + 0xb2, Inv::ScreenSizeY - 0x32, 0, 1);
     }
     D2gfx::D2GFX::DrawImage(&sGfxData, ScreenSizeX / 2 + 0xa3, Inv::ScreenSizeY - 8, -1, DRAW_SOLID, nullptr);

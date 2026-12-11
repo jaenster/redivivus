@@ -55,7 +55,7 @@ struct D2HoverTextStrc {
     /* 0x09 */ uint8_t field_0x9;
     /* 0x0A */ uint8_t field_0xa;
     /* 0x0B */ uint8_t field_0xb;
-    /* 0x0C */ void * pTextLineList; // Pointer to word-wrapped text line list (44 bytes), freed in TEXT_FreeHoverText via TEXT_FreeTextLineList
+    /* 0x0C */ void * pTextLineList; // Pointer to word-wrapped text line list (44 bytes), freed in FreeHoverText via sFreeTextLineList
     /* 0x10 */ char szMessage[256];
 };
 

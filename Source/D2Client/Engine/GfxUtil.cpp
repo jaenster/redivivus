@@ -1139,7 +1139,7 @@ uint32_t __fastcall GFXUTIL_GetUnitCofDirectionOnScreen(D2UnitStrc * pUnit, uint
       pYAdjust = &nScreenY;
       pXAdjust = &nScreenX;
       D2gfx::D2GFX::AdjustPerspectivePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), 0, pXAdjust, pYAdjust);
-      nResult = UI::Path::DRAW_GetTypeOfBorder();
+      nResult = UI::Path::DrawGetTypeOfBorder();
       switch (nResult) {
         case 1:
           {
@@ -1155,10 +1155,10 @@ uint32_t __fastcall GFXUTIL_GetUnitCofDirectionOnScreen(D2UnitStrc * pUnit, uint
     } else {
       int32_t nWorldOffset;
       nBais = D2Common::Units::GetScreenX(pUnit);
-      nBais -= UI::Path::DRAW_GetWorldOffsetX();
+      nBais -= UI::Path::DrawGetWorldOffsetX();
       nScreenX = nBais;
       nBais = D2Common::Units::GetScreenY(pUnit);
-      nBais -= UI::Path::DRAW_GetWorldOffsetY();
+      nBais -= UI::Path::DrawGetWorldOffsetY();
       nScreenY = nBais;
     }
 
@@ -1478,7 +1478,7 @@ int32_t __fastcall GFXUTIL_CalcMaxSpriteHeight(D2UnitStrc * pUnit, uint8_t * pby
           nSpriteLoaded = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1);
           if (nSpriteLoaded && sGfxData.pDC6Block) {
             nOffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(sGfxData.pDC6Block);
-            nOffsetY -= UI::Path::DRAW_GetWorldOffsetY();
+            nOffsetY -= UI::Path::DrawGetWorldOffsetY();
             nSpriteY = D2Common::Units::GetScreenY(pUnit) + nOffsetY;
             if (nSpriteY > *pOutMaxY) {
               *pOutMaxY = nSpriteY;
@@ -1537,8 +1537,8 @@ void __fastcall GFXUTIL_GetOverlayDimensions(D2UnitStrc * pUnit, int nPaletteShi
 uint32_t __fastcall GFXUTIL_IsUnitSpriteOnScreen(D2UnitStrc * pUnit, int32_t nWorldX, int32_t nWorldY) {
     int nFrameNumber;
     int nFrameCount;
-    int nScreenX = nWorldX - UI::Path::DRAW_GetWorldOffsetX();
-    int nScreenY = nWorldY - UI::Path::DRAW_GetWorldOffsetY();
+    int nScreenX = nWorldX - UI::Path::DrawGetWorldOffsetX();
+    int nScreenY = nWorldY - UI::Path::DrawGetWorldOffsetY();
     if (Gfx::GFX_IsUnitOnScreen(pUnit, nScreenX, nScreenY, 0, 0)) {
       D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrameNumber, &nFrameCount);
       D2GfxDataStrc sGfxData;

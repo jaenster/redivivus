@@ -27,26 +27,26 @@ namespace D2Client { namespace UI { namespace Party {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __stdcall SetPartyColors();
 void __stdcall SetRedToBlack();
-void __stdcall UI_DrawPartyPanelBackground();
+void __stdcall DrawPartyPanelBackground();
 void __stdcall FreeAllUiParty();
-int Unreferenced_0049a2a0();
-void __fastcall UI_DrawPartyButtonLabelText(int32_t eButtonType, int, int32_t nBaseY, int32_t bHostileMode, uint16_t nPartyId);
-void __stdcall UI_DrawPartyLeaveButton();
-void __stdcall UI_DrawPlayerNameInParty();
+int CanDeclareHostility();
+void __fastcall DrawPartyButtonLabelText(int32_t eButtonType, int, int32_t nBaseY, int32_t bHostileMode, uint16_t nPartyId);
+void __stdcall DrawPartyLeaveButton();
+void __stdcall DrawPlayerNameInParty();
 void __stdcall ResetPartyUi();
-void __stdcall UI_DrawPartyButtons(struct D2UiPartyStrc * pUiParty);
-void __stdcall UI_DrawPartyAcceptButton();
+void __stdcall DrawPartyButtons(struct D2UiPartyStrc * pUiParty);
+void __stdcall DrawPartyAcceptButton();
 void __stdcall SetEachPlayerRosterGlobalPartyId();
-BOOL __stdcall UI_CheckMouseInRectangle(int32_t nX, int32_t nY, int32_t nWidth, int32_t nHeight);
-int32_t __fastcall UI_CalculateCenteredTextXPosition(uint16_t nLocaleId, int32_t nCenterX);
-void __stdcall DRAW_UI_PartyWindow_II();
-void __stdcall UI_HandlePartyButtonTooltips();
-void __stdcall INPUT_PartyScreenLeftClick(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_PartyScreenMouseUp(struct D2UIMouseMsgStrc * pMsg);
+BOOL __stdcall CheckMouseInRectangle(int32_t nX, int32_t nY, int32_t nWidth, int32_t nHeight);
+int32_t __fastcall CalcCenteredTextXPosition(uint16_t nLocaleId, int32_t nCenterX);
+void __stdcall DrawPartyWindowII();
+void __stdcall HandlePartyButtonTooltips();
+void __stdcall InputPartyScreenLeftClick(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputPartyScreenMouseUp(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall LoadPartyDC6();
 void __stdcall FreePartyDC6();
-void __stdcall UI_DrawPartyMembers();
-void __stdcall DRAW_UI_PartyWindow();
+void __stdcall DrawPartyMembers();
+void __stdcall DrawPartyWindow();
 #endif // D2_MODULE_D2Client
 // 13 internal functions (defined in .cpp)
 

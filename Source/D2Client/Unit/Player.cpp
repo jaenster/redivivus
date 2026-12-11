@@ -406,7 +406,7 @@ static void CLIENT_OnPlayerEnterRoom(D2UnitStrc * pUnit) {
     BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     uint32_t bInTownUint = (uint32_t)(bIsInTown != 0);
     if (BOOL_007a5260 != bInTownUint && !bInTownUint) {
-      UI::npcmenu::NPCMENU_HandlePlayerInteractionEnd(pUnit);
+      UI::npcmenu::HandlePlayerInteractionEnd(pUnit);
     }
 
     BOOL_007a5260 = bInTownUint;
@@ -741,7 +741,7 @@ D2_INLINE BOOL __fastcall PlayerMessage(int32_t nMessageType, D2UnitStrc * pUnit
         return 1;
       case 8:
         if (GetPlayerUnit_UI() == pUnit) {
-          UI::ui::UI_CloseActivePanels(1, 0);
+          UI::ui::CloseActivePanels(1, 0);
         }
         pUnit->dwLastHitClass = pMessage->nTargetUnitType;
         if (GAME::Select::GetSelectedUnit() == pUnit) {
@@ -786,7 +786,7 @@ D2_INLINE BOOL __fastcall PlayerMessage(int32_t nMessageType, D2UnitStrc * pUnit
 
 // Dispatches a buffered skill command (pSkillCmd) to the appropriate UNITMODE_ExecuteSkillAction overload based on click type and modifier flags. Ignores input if the mouse is below the bottom UI panel. For unit-targeted commands (nActionContext==1) resolves target GUID and unit type from pSkillCmd[2], then picks left/right x normal/shift/run variants (UNITMODEACTION_LEFTSKILL_UNIT 1-4, RIGHTSKILL_UNIT 1-4). For ground-targeted commands uses LEFTSKILL_COORD/RIGHTSKILL_COORD variants with pSkillCmd[3]/[4] as X/Y.
 static void __stdcall PLAYER_ExecuteModeBasedAction(int32_t nActionContext, D2UnderMouseStrc * pUnderMouse) {
-    if (Cursor::GetMouseY() > UI::ui::DRAW_GetBottomPanelY()) {
+    if (Cursor::GetMouseY() > UI::ui::DrawGetBottomPanelY()) {
       return;
     }
 
@@ -1296,7 +1296,7 @@ static uint32_t INPUT_ValidateSkillAction(D2UnderMouseStrc * pUnderMouse) {
     pUnderMouse->pTarget = GAME::Select::SKILL_ValidateTarget(pUnderMouse->pSkill, pUnderMouse->pTarget, (int32_t*)&pUnderMouse->nX, (int32_t*)&pUnderMouse->nY, (uint8_t)dwMouseFlags, _bNeedsTarget);
     nQueuedSkill = Cursor::GetItemType();
     if (nQueuedSkill == 6) {
-      UI::ui::UI_DropCursorItemOnGround();
+      UI::ui::DropCursorItemOnGround();
     } else {
       nQueuedSkill = Cursor::GetItemType();
       if (nQueuedSkill == 8) {
@@ -1656,7 +1656,7 @@ static BOOL INPUT_HandleLeftClickRepeat(D2UnderMouseStrc * pUnderMouse) {
       int nCursorItemType;
       nCursorItemType = Cursor::GetItemType();
       if (nCursorItemType == 6) {
-        UI::ui::UI_DropCursorItemOnGround();
+        UI::ui::DropCursorItemOnGround();
       } else {
         nCursorItemType = Cursor::GetItemType();
         if (nCursorItemType == 8) {

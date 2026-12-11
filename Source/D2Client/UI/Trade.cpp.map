@@ -4,7 +4,7 @@
   "file": "Source/D2Client/UI/Trade.cpp",
   "functions": [
     {
-      "name": "UI_ResetTradeGlobals",
+      "name": "ResetTradeGlobals",
       "address": "004b8720",
       "lines": [
         {
@@ -14,12 +14,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_ResetTradeGlobals"
+        "ResetTradeGlobals"
       ],
       "dh": "5ca8522a"
     },
     {
-      "name": "DRAW_UI_TradePrompt",
+      "name": "DrawTradePrompt",
       "address": "004b8730",
       "lines": [
         {
@@ -29,10 +29,10 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "DRAW_UI_TradePrompt",
+        "DrawTradePrompt",
         "GetMouseX",
         "GetMouseY",
-        "DRAW_IsDialogActive",
+        "DrawIsDialogActive",
         "GetLocaleString",
         "TextTooltipSetAttributes",
         "GetPlayerUnit_UI",
@@ -41,11 +41,11 @@
         "GetUIFlag",
         "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT",
         "SetUIFlag",
-        "INV_ClearItemDescPending",
-        "INV_ResetInventoryState",
+        "ClearItemDescPending",
+        "ResetInventoryState",
         "DrlgRoomGetLevelIdFromRoom",
         "IsTownLevelId",
-        "DIALOG_DrawBackground"
+        "DrawBackground"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -58,7 +58,7 @@
       "dh": "fc83e070"
     },
     {
-      "name": "UI_InitTradeState",
+      "name": "InitTradeState",
       "address": "004b8920",
       "lines": [
         {
@@ -68,12 +68,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_InitTradeState"
+        "InitTradeState"
       ],
       "dh": "0b1453e5"
     },
     {
-      "name": "UI_CloseTradeWindow",
+      "name": "CloseTradeWindow",
       "address": "004b8940",
       "lines": [
         {
@@ -83,12 +83,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "UI_CloseTradeWindow",
+        "CloseTradeWindow",
         "FreeDialogStrc",
         "GetUIFlag",
         "SetUIFlag",
-        "INV_ClearItemDescPending",
-        "INV_ResetInventoryState",
+        "ClearItemDescPending",
+        "ResetInventoryState",
         "IsPlayerDead",
         "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT"
       ],
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004b8a00",
+      "name": "IsTradeWindowClosed",
       "address": "004b8a00",
       "lines": [
         {
@@ -115,12 +115,12 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "Unreferenced_004b8a00"
+        "IsTradeWindowClosed"
       ],
       "dh": "6d8b8ddd"
     },
     {
-      "name": "TRADE_GetTradeStatus",
+      "name": "TradeGetTradeStatus",
       "address": "004b8a10",
       "lines": [
         {
@@ -130,7 +130,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "TRADE_GetTradeStatus"
+        "TradeGetTradeStatus"
       ],
       "dh": "b2988807"
     },
@@ -153,7 +153,7 @@
       "dh": "f190c0dc"
     },
     {
-      "name": "TRADE_GetPlayerGoldAmount",
+      "name": "GetPlayerGoldAmount",
       "address": "004b8a80",
       "lines": [
         {
@@ -163,7 +163,7 @@
       ],
       "namespace": "D2Client::UI::Trade",
       "calledFunctions": [
-        "TRADE_GetPlayerGoldAmount",
+        "GetPlayerGoldAmount",
         "SOUND_PlaySound",
         "FreeDialogStrc",
         "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT",
@@ -184,10 +184,10 @@
       "calledFunctions": [
         "DrawAgreeToTrade",
         "AllocDialogStrc",
-        "DIALOG_SetHighlightStyle",
+        "SetHighlightStyle",
         "GetLocaleString",
         "AddStringData",
-        "DIALOG_SetSelectedLine"
+        "SetSelectedLine"
       ],
       "usedTypes": [
         "WCHAR",
@@ -198,7 +198,7 @@
       "dh": "ef39f28b"
     },
     {
-      "name": "TRADE_GetPartnerGoldAmount",
+      "name": "GetPartnerGoldAmount",
       "address": "004b8ba0",
       "lines": [
         {
@@ -208,7 +208,7 @@
       ],
       "namespace": "D2Client::UI::Trade",
       "calledFunctions": [
-        "TRADE_GetPartnerGoldAmount",
+        "GetPartnerGoldAmount",
         "SOUND_PlaySound",
         "FreeDialogStrc",
         "GetTickCount",
@@ -217,7 +217,7 @@
       "dh": "830eacb6"
     },
     {
-      "name": "TRADE_HandleTradeCancel",
+      "name": "HandleTradeCancel",
       "address": "004b8bf0",
       "lines": [
         {
@@ -227,15 +227,15 @@
       ],
       "namespace": "D2Client::UI::Trade",
       "calledFunctions": [
-        "TRADE_HandleTradeCancel",
+        "HandleTradeCancel",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocDialogStrc",
-        "DIALOG_SetHighlightStyle",
+        "SetHighlightStyle",
         "GetLocaleString",
         "AddStringData",
-        "DIALOG_SetSelectedLine"
+        "SetSelectedLine"
       ],
       "usedTypes": [
         "WCHAR",
@@ -246,7 +246,7 @@
       "dh": "8e5dbed0"
     },
     {
-      "name": "TRADE_CloseTrade",
+      "name": "CloseTrade",
       "address": "004b8cb0",
       "lines": [
         {
@@ -256,14 +256,14 @@
       ],
       "namespace": "D2Client::UI::Trade",
       "calledFunctions": [
-        "TRADE_CloseTrade",
+        "CloseTrade",
         "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT",
         "GetTickCount"
       ],
       "dh": "fd8f9591"
     },
     {
-      "name": "NET_D2GS_CLIENT_Incoming0x77_TRADEREQUEST",
+      "name": "SCmdTradeRequest",
       "address": "004b8cf0",
       "lines": [
         {
@@ -273,25 +273,25 @@
       ],
       "namespace": "D2Client::UI::Trade",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_Incoming0x77_TRADEREQUEST",
+        "SCmdTradeRequest",
         "GetUIFlag",
         "SetUIFlag",
-        "INV_ClearItemDescPending",
-        "TRADE_HandleTradeCancel",
-        "INV_InitTradeMode",
+        "ClearItemDescPending",
+        "HandleTradeCancel",
+        "InitTradeMode",
         "GetPlayerUnit_UI",
         "INVENTORYGetHandItem",
         "GetDialogCounter",
         "DrawAgreeToTrade",
-        "TRADE_CloseTrade",
+        "CloseTrade",
         "NET_D2GS_CLIENT_Send_SHORT_SHORT_SHORT",
-        "INV_PlayTradeStatusSound",
-        "UI_CloseTradeWindow",
-        "UI_GetFlag",
+        "PlayTradeStatusSound",
+        "CloseTradeWindow",
+        "GetFlag",
         "FreeDialogStrc",
         "UNITSND_PlayPlayerSound",
         "UNITS_FindClientSideUnit",
-        "INV_SetItemDescPending",
+        "SetItemDescPending",
         "CloseStash2",
         "CloseStash",
         "OpenCube"
@@ -309,7 +309,7 @@
       ]
     },
     {
-      "name": "TRADE_HandleTradeGoldUpdate",
+      "name": "HandleTradeGoldUpdate",
       "address": "004b9010",
       "lines": [
         {
@@ -319,7 +319,7 @@
       ],
       "namespace": "D2Client::UI::Trade",
       "calledFunctions": [
-        "TRADE_HandleTradeGoldUpdate",
+        "HandleTradeGoldUpdate",
         "win2Unicode"
       ],
       "usedTypes": [
@@ -334,7 +334,7 @@
       ]
     },
     {
-      "name": "TRADE_GetTradeWindowPtr",
+      "name": "GetTradeWindowPtr",
       "address": "004b9060",
       "lines": [
         {
@@ -344,7 +344,7 @@
       ],
       "namespace": "D2Client::UI::Trade",
       "calledFunctions": [
-        "TRADE_GetTradeWindowPtr"
+        "GetTradeWindowPtr"
       ],
       "usedTypes": [
         "uint16_t"
@@ -384,7 +384,7 @@
       "dh": "73075d63"
     },
     {
-      "name": "StaticInit_gwszTradePartnerName",
+      "name": "StaticInitGwszTradePartnerName",
       "address": "006cad80",
       "lines": [
         {
@@ -394,7 +394,7 @@
       ],
       "namespace": "D2Client::UI::Trade",
       "calledFunctions": [
-        "StaticInit_gwszTradePartnerName"
+        "StaticInitGwszTradePartnerName"
       ],
       "dh": "8e872322"
     }

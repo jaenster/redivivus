@@ -1016,7 +1016,7 @@
         "SOUND_ReleaseChannel",
         "FreeLinkedList",
         "CLIENT_GetD2GSGameType",
-        "UI_GetFlag",
+        "GetFlag",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

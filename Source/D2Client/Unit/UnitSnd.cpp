@@ -3870,7 +3870,7 @@ void __fastcall UNITSND_PlayPlayerSound(D2UnitStrc * pUnit, uint16_t nAnimModePa
           break;
       }
 
-      UI::Text::TEXT_SetUnitOverheadFromSoundTable(pUnit, Sound::SOUND_GetSoundIdByChannelHandle(Sound::SOUND_PlaySound(eHintSound, pUnit, nPlayFlags, 0, 0)));
+      UI::Text::SetUnitOverheadFromSoundTable(pUnit, Sound::SOUND_GetSoundIdByChannelHandle(Sound::SOUND_PlaySound(eHintSound, pUnit, nPlayFlags, 0, 0)));
       return;
     }
 
@@ -3954,7 +3954,7 @@ void __fastcall UNITSND_PlayPlayerSound(D2UnitStrc * pUnit, uint16_t nAnimModePa
       geSoundLastPlayerAnimMode = eSoundId;
     }
 
-    UI::Text::TEXT_SetUnitOverheadFromSoundTable(pUnit, Sound::SOUND_GetSoundIdByChannelHandle(Sound::SOUND_PlaySound(eSoundId, pSoundTarget, 0, 0, 0)));
+    UI::Text::SetUnitOverheadFromSoundTable(pUnit, Sound::SOUND_GetSoundIdByChannelHandle(Sound::SOUND_PlaySound(eSoundId, pSoundTarget, 0, 0, 0)));
 }
 
 // Client-side dispatcher that plays a contextual voice/ambience sound for a unit (mercenary/NPC/player) identified by GUID+type. Switches on a sound command (low 16 bits): quest-instruction lines, skill cast sound (from the unit's modifier-skill state via STATE_evade statlist), find-item/guardian/jade barks, taunt (from MonSounds.txt), flee sound, NPC greeting (cmd 0x12, SOUND_SelectNpcGreetingSound), durability-break cursor sound, and class-specific (Necromancer/other 0x10f) action grunts whose sound id is then surfaced as overhead text. Falls through to UNITSND_PlayPlayerSound for player units. No-op if the unit can't be resolved.
@@ -3999,37 +3999,37 @@ void __fastcall UNITSND_PlaySoundForMercenary(int32_t nUnitGUID, uint8_t eUnitTy
       case 0x54:
         if (GetSndUnitClassId(pMercUnit) == 0x10f) {
           Sound::SOUND_PlaySound(0x1207, pMercUnit, 0, 0, 0);
-          UI::Text::TEXT_SetUnitOverheadFromSoundTable(pMercUnit, 0x1207);
+          UI::Text::SetUnitOverheadFromSoundTable(pMercUnit, 0x1207);
         } else {
           Sound::SOUND_PlaySound(0x1211, pMercUnit, 0, 0, 0);
-          UI::Text::TEXT_SetUnitOverheadFromSoundTable(pMercUnit, 0x1211);
+          UI::Text::SetUnitOverheadFromSoundTable(pMercUnit, 0x1211);
         }
         break;
       case 0x55:
         if (GetSndUnitClassId(pMercUnit) == 0x10f) {
           Sound::SOUND_PlaySound(0x1204, pMercUnit, 0, 0, 0);
-          UI::Text::TEXT_SetUnitOverheadFromSoundTable(pMercUnit, 0x1204);
+          UI::Text::SetUnitOverheadFromSoundTable(pMercUnit, 0x1204);
         } else {
           Sound::SOUND_PlaySound(0x1208, pMercUnit, 0, 0, 0);
-          UI::Text::TEXT_SetUnitOverheadFromSoundTable(pMercUnit, 0x1208);
+          UI::Text::SetUnitOverheadFromSoundTable(pMercUnit, 0x1208);
         }
         break;
       case 0x56:
         if (GetSndUnitClassId(pMercUnit) == 0x10f) {
           Sound::SOUND_PlaySound(0x1205, pMercUnit, 0, 0, 0);
-          UI::Text::TEXT_SetUnitOverheadFromSoundTable(pMercUnit, 0x1205);
+          UI::Text::SetUnitOverheadFromSoundTable(pMercUnit, 0x1205);
         } else {
           Sound::SOUND_PlaySound(0x120b, pMercUnit, 0, 0, 0);
-          UI::Text::TEXT_SetUnitOverheadFromSoundTable(pMercUnit, 0x120b);
+          UI::Text::SetUnitOverheadFromSoundTable(pMercUnit, 0x120b);
         }
         break;
       case 0x57:
         if (GetSndUnitClassId(pMercUnit) == 0x10f) {
           Sound::SOUND_PlaySound(0x1206, pMercUnit, 0, 0, 0);
-          UI::Text::TEXT_SetUnitOverheadFromSoundTable(pMercUnit, 0x1206);
+          UI::Text::SetUnitOverheadFromSoundTable(pMercUnit, 0x1206);
         } else {
           Sound::SOUND_PlaySound(0x120e, pMercUnit, 0, 0, 0);
-          UI::Text::TEXT_SetUnitOverheadFromSoundTable(pMercUnit, 0x120e);
+          UI::Text::SetUnitOverheadFromSoundTable(pMercUnit, 0x120e);
         }
         break;
       case 0xf:
@@ -4206,7 +4206,7 @@ mark_set_played:
       gaLevelAmbientMusicPlayedFlags[nMusicTableEntryPtr[nTableIdx]] = 1;
     }
 
-    if (!(!nMusicTableEntryPtr[10] || (BVar1 = UI::QuestLog::QUESTLOG_IsQuestAvailableForInteraction(nMusicTableEntryPtr[10]) , BVar1 != 0))) {
+    if (!(!nMusicTableEntryPtr[10] || (BVar1 = UI::QuestLog::IsQuestAvailableForInteraction(nMusicTableEntryPtr[10]) , BVar1 != 0))) {
       return;
     }
     if (!pUnit) {

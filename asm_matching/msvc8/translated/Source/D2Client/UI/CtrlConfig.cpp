@@ -1,8 +1,8 @@
 // The control-configuration screen: its own 1.14d object (004a43e0..004a6460), between the quest
 // log and the level-up buttons, far outside ui.cpp's run (00452000..00457440). Its static
 // initializer sits apart from ui.cpp's too (006cace0, after other objects' initializers). The
-// object never expanded SetUIFlag, which ui.cpp marks inline: CONTROLCONFIG_SaveAndCancel,
-// CONTROLCONFIG_RevertAndClose and INPUT_ConfigCancel call 00455f20. The name is from the content;
+// object never expanded SetUIFlag, which ui.cpp marks inline: ControlConfigSaveAndCancel,
+// ControlConfigRevertAndClose and InputConfigCancel call 00455f20. The name is from the content;
 // no __FILE__ names it.
 
 #include "Source/D2Client/UI/ui.h"
@@ -31,19 +31,19 @@ static int nConfigControlSelected = 0x1; D2_STATIC_GUARD(nConfigControlSelected,
 static D2UIConfigTabEntryStrc g_UIConfigTabTable[3] = {
     {
         /* .nLabelStringId = */ 0xf86,
-        /* .pfnAction = */ &D2Client::UI::ui::CONTROLCONFIG_RevertAndClose,
+        /* .pfnAction = */ &D2Client::UI::ui::ControlConfigRevertAndClose,
         /* .nTabId = */ 0x1,
         /* .aBounds = */ { 0, 0, 0, 0 }
     },
     {
         /* .nLabelStringId = */ 0xf84,
-        /* .pfnAction = */ (pfnUIConfigTabAction)&D2Client::UI::ui::UIAction_ResetKeyBindingsToDefaults,
+        /* .pfnAction = */ (pfnUIConfigTabAction)&D2Client::UI::ui::UIActionResetKeyBindingsToDefaults,
         /* .nTabId = */ 0x3,
         /* .aBounds = */ { 0, 0, 0, 0 }
     },
     {
         /* .nLabelStringId = */ 0xf85,
-        /* .pfnAction = */ &D2Client::UI::ui::CONTROLCONFIG_SaveAndCancel,
+        /* .pfnAction = */ &D2Client::UI::ui::ControlConfigSaveAndCancel,
         /* .nTabId = */ 0x2,
         /* .aBounds = */ { 0, 0, 0, 0 }
     }
@@ -52,49 +52,49 @@ static uint32_t gnConfigBindingFirstClick = 0x1; D2_STATIC_GUARD(gnConfigBinding
 static D2UIFlagInitStrc gsUIFlagInit1 = {
     /* .eEventType = */ 0x0,
     /* .nMessageOrKeyCode = */ 0x207,
-    /* .pfHandler = */ &D2Client::UI::ui::INPUT_ConfigMouseClick
+    /* .pfHandler = */ &D2Client::UI::ui::InputConfigMouseClick
 }; D2_STATIC_GUARD(gsUIFlagInit1, "gsUIFlagInit1");
 static D2UIFlagInitStrc gsUIFlagInit0[6] = {
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x201,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_ConfigScreenOpen
+        /* .pfHandler = */ &D2Client::UI::ui::InputConfigScreenOpen
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x204,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_ConfigScreenOpen
+        /* .pfHandler = */ &D2Client::UI::ui::InputConfigScreenOpen
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x100,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_ConfigKeyBind
+        /* .pfHandler = */ &D2Client::UI::ui::InputConfigKeyBind
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x104,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_ConfigKeyBind
+        /* .pfHandler = */ &D2Client::UI::ui::InputConfigKeyBind
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x101,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_ConfigKeyBindAlternate
+        /* .pfHandler = */ &D2Client::UI::ui::InputConfigKeyBindAlternate
     },
     {
         /* .eEventType = */ 0x0,
         /* .nMessageOrKeyCode = */ 0x105,
-        /* .pfHandler = */ &D2Client::UI::ui::INPUT_ConfigKeyBindAlternate
+        /* .pfHandler = */ &D2Client::UI::ui::InputConfigKeyBindAlternate
     }
 }; D2_STATIC_GUARD(gsUIFlagInit0, "gsUIFlagInit0");
 static D2UIFlagInitStrc gsUIFlagInit2 = {
     /* .eEventType = */ 0x0,
     /* .nMessageOrKeyCode = */ 0x20b,
-    /* .pfHandler = */ &D2Client::UI::ui::INPUT_ConfigMouseButtonHandler
+    /* .pfHandler = */ &D2Client::UI::ui::InputConfigMouseButtonHandler
 }; D2_STATIC_GUARD(gsUIFlagInit2, "gsUIFlagInit2");
 static D2UIFlagInitStrc gsUIFlagInit3 = {
     /* .eEventType = */ 0x0,
     /* .nMessageOrKeyCode = */ 0x20a,
-    /* .pfHandler = */ &D2Client::UI::ui::INPUT_ConfigMouseWheelScroll
+    /* .pfHandler = */ &D2Client::UI::ui::InputConfigMouseWheelScroll
 }; D2_STATIC_GUARD(gsUIFlagInit3, "gsUIFlagInit3");
 static int gnUICtrlConfigTotalRows = 0; D2_STATIC_GUARD(gnUICtrlConfigTotalRows, "gnUICtrlConfigTotalRows");
 static int gnUICtrlConfigScrollMaxLines = 0; D2_STATIC_GUARD(gnUICtrlConfigScrollMaxLines, "gnUICtrlConfigScrollMaxLines");
@@ -130,7 +130,7 @@ static inline int UI_GetConfigTrackCels() {
     return (UI_GetConfigListRows() * 0x12 - 0x4e) / 0xc + 1;
 }
 
-void __stdcall UI_InitializeStatDescriptionPointers() {
+void __stdcall InitStatDescriptionPointers() {
     // Static local variables (originally global data)
     static D2ConfigControlDescStrc gaConfigControlBindingsExpansion[62] = {
     {
@@ -443,7 +443,7 @@ void __stdcall UI_InitializeStatDescriptionPointers() {
         /* .wStrId = */ 0xf8d,
         /* ._pad = */ { '\x00', '\x00', '\x00', '\x00' }
     }
-}; D2_STATIC_GUARD(gaConfigControlBindingsExpansion, "D2Client::UI::ui::UI_InitializeStatDescriptionPointers::gaConfigControlBindingsExpansion");
+}; D2_STATIC_GUARD(gaConfigControlBindingsExpansion, "D2Client::UI::ui::InitStatDescriptionPointers::gaConfigControlBindingsExpansion");
 
     if (GAME::Game::CLIENT_CheckExpansion()) {
       gpStatDescriptorTable = gaConfigControlBindingsExpansion;
@@ -466,7 +466,7 @@ void __stdcall UI_InitializeStatDescriptionPointers() {
 #define UI_CTRLCFG_TRACK_SPAN() (UI_CTRLCFG_TRACK_BOTTOM() - UI_CTRLCFG_TRACK_TOP() - UI_CTRLCFG_THUMB_HEIGHT())
 #define UI_CTRLCFG_VISIBLE_LINES() (((UI_CTRLCFG_LIST_TOP() + 0x136) - (UI_CTRLCFG_LIST_TOP() + 0x28)) / 0x12)
 
-inline int __stdcall UI_GetControlConfigRowCount() {
+inline int __stdcall GetControlConfigRowCount() {
     int nRows = gnUICtrlConfigTotalRows;
     for (int i = 0; i < UI_CTRLCFG_VISIBLE_LINES(); i++) {
       if (--nRows <= 0) {
@@ -478,23 +478,23 @@ inline int __stdcall UI_GetControlConfigRowCount() {
 }
 
 // 1.14d mac: 000cdbd0
-D2_INLINE void __fastcall UI_ScrollConfigListVertical(int32_t nSteps) {
+D2_INLINE void __fastcall ScrollConfigListVertical(int32_t nSteps) {
     if (nSteps < -1) {
       for (int32_t i = nSteps; i < 0; i++) {
-        UI_ScrollConfigListVertical(-1);
+        ScrollConfigListVertical(-1);
       }
 
       return;
     }
     if (nSteps > 1) {
       for (int32_t i = 0; i < nSteps; i++) {
-        UI_ScrollConfigListVertical(1);
+        ScrollConfigListVertical(1);
       }
 
       return;
     }
 
-    const int nMaxOffset = UI_GetControlConfigRowCount();
+    const int nMaxOffset = GetControlConfigRowCount();
     if (nSteps < 0) {
       const int nNewOffset = gnUICtrlConfigScrollOffset <= 0 ? gnUICtrlConfigScrollOffset : gnUICtrlConfigScrollOffset - 1;
       if (nNewOffset >= 0) {
@@ -511,20 +511,20 @@ D2_INLINE void __fastcall UI_ScrollConfigListVertical(int32_t nSteps) {
 }
 
 // 1.14d mac: 000cdd36
-void __fastcall UI_ScrollConfigListHorizontal(int32_t nSteps) {
+void __fastcall ScrollConfigListHorizontal(int32_t nSteps) {
     if (!nSteps) {
       return;
     }
     if (nSteps < -1) {
       for (int32_t i = nSteps; i < 0; i++) {
-        UI_ScrollConfigListHorizontal(-1);
+        ScrollConfigListHorizontal(-1);
       }
 
       return;
     }
     if (nSteps > 1) {
       for (int32_t i = 0; i < nSteps; i++) {
-        UI_ScrollConfigListHorizontal(1);
+        ScrollConfigListHorizontal(1);
       }
 
       return;
@@ -547,7 +547,7 @@ void __fastcall UI_ScrollConfigListHorizontal(int32_t nSteps) {
     int nScrollOffset = gnUICtrlConfigScrollOffset;
     if (nSelectedRow < nScrollOffset) {
       gnUICtrlConfigScrollOffset = nSelectedRow;
-      gnUICtrlConfigScrollPosition = UI_CTRLCFG_TRACK_SPAN() * nSelectedRow / UI_GetControlConfigRowCount() + UI_CTRLCFG_TRACK_TOP();
+      gnUICtrlConfigScrollPosition = UI_CTRLCFG_TRACK_SPAN() * nSelectedRow / GetControlConfigRowCount() + UI_CTRLCFG_TRACK_TOP();
       return;
     }
 
@@ -561,7 +561,7 @@ void __fastcall UI_ScrollConfigListHorizontal(int32_t nSteps) {
         break;
       }
 
-      const int nMaxOffset = UI_GetControlConfigRowCount();
+      const int nMaxOffset = GetControlConfigRowCount();
       const int nNewOffset = nScrollOffset >= nMaxOffset ? nScrollOffset : nScrollOffset + 1;
       if (nNewOffset <= nMaxOffset) {
         nScrollOffset = nNewOffset;
@@ -574,7 +574,7 @@ void __fastcall UI_ScrollConfigListHorizontal(int32_t nSteps) {
 }
 
 // 1.14d mac: 000ce8ba
-static int32_t UI_GetControlConfigRowAtY(int32_t nMouseY) {
+static int32_t sGetControlConfigRowAtY(int32_t nMouseY) {
     int nCurRow = gnUICtrlConfigScrollOffset;
     const int nRowCount = gnUICtrlConfigTotalRows;
     int nLine = 0;
@@ -601,7 +601,7 @@ static int32_t UI_GetControlConfigRowAtY(int32_t nMouseY) {
     return nRowCount < 0 ? nRowCount : nRowCount - 1;
 }
 
-uint32_t __stdcall UI_IsMouseInRightColumn(int32_t nMouseX) {
+uint32_t __stdcall IsMouseInRightColumn(int32_t nMouseX) {
     int nScreenLeftMargin = (ScreenSizeX - 0x26c) / 2;
     return (uint32_t)(nMouseX < nScreenLeftMargin + 0x12 + (ScreenSizeX + nScreenLeftMargin * -2 - 0x31) / 3 * 2);
 }
@@ -611,7 +611,7 @@ uint32_t __stdcall UI_IsMouseInRightColumn(int32_t nMouseX) {
 // at 004a47c2, not a parameter; ESI is compared with the x bounds and EDX
 // with the y bounds (1.14d asm 004a47c4-004a47dc).
 // 1.14d mac: 000ce7ff
-static int32_t UI_GetControlConfigTabIndex(int32_t nMouseX, int32_t nMouseY) {
+static int32_t sGetControlConfigTabIndex(int32_t nMouseX, int32_t nMouseY) {
     int nMatchedTabIndex = 0;
     uint32_t nTabByteOffset = 0;
     while (nMouseX < *(int*)((char*)g_UIConfigTabTable[0].aBounds + nTabByteOffset) || nMouseX > *(int*)((char*)g_UIConfigTabTable[0].aBounds + nTabByteOffset + 4) || nMouseY < *(int*)((char*)g_UIConfigTabTable[0].aBounds + nTabByteOffset + 8) || nMouseY > *(int*)((char*)g_UIConfigTabTable[0].aBounds + nTabByteOffset + 0xc)) {
@@ -626,7 +626,7 @@ static int32_t UI_GetControlConfigTabIndex(int32_t nMouseX, int32_t nMouseY) {
 }
 
 // 1.14d mac: 000ce830
-static int UI_IsMouseInControlConfigArea(int32_t nMouseX, int32_t nMouseY) {
+static int sIsMouseInControlConfigArea(int32_t nMouseX, int32_t nMouseY) {
     int nScreenLeftMargin = (ScreenSizeX - 0x26c) / 2;
     if (nMouseX >= nScreenLeftMargin + 0x12 && nMouseX <= nScreenLeftMargin + ((ScreenSizeX + nScreenLeftMargin * -2 - 0x31) / 3 + 6) * 3) {
       nScreenLeftMargin = (WindowSizeY - 0x1a4) / 2;
@@ -648,7 +648,7 @@ static inline int UI_GetConfigPanelRight() {
 }
 
 // 1.14d mac: 000cd820
-static inline int UI_IsMouseOnUpArrow(int32_t nMouseX, int32_t nMouseY) {
+static inline int sIsMouseOnUpArrow(int32_t nMouseX, int32_t nMouseY) {
     if (nMouseX >= UI_GetConfigPanelRight() - 0x1f && nMouseX <= UI_GetConfigPanelRight() - 0x12) {
       const int nTop = UI_GetConfigListTop();
       if (nMouseY >= nTop + 0x23 && nMouseY <= nTop + 0x2f) {
@@ -660,7 +660,7 @@ static inline int UI_IsMouseOnUpArrow(int32_t nMouseX, int32_t nMouseY) {
 }
 
 // 1.14d mac: 000cd89c
-static inline int UI_IsMouseOnDownArrow(int32_t nMouseX, int32_t nMouseY) {
+static inline int sIsMouseOnDownArrow(int32_t nMouseX, int32_t nMouseY) {
     if (nMouseX >= UI_GetConfigPanelRight() - 0x1f && nMouseX <= UI_GetConfigPanelRight() - 0x12) {
       const int nTop = UI_GetConfigListTop();
       if (nMouseY >= nTop + 0x125 && nMouseY <= nTop + 0x131) {
@@ -671,7 +671,7 @@ static inline int UI_IsMouseOnDownArrow(int32_t nMouseX, int32_t nMouseY) {
     return 0;
 }
 
-static int UI_IsMouseOnScrollBar(int32_t nMouseX, int32_t nMouseY) {
+static int sIsMouseOnScrollBar(int32_t nMouseX, int32_t nMouseY) {
     if (nMouseX >= UI_GetConfigPanelRight() - 0x1f && nMouseX <= UI_GetConfigPanelRight() - 0x12) {
       if (nMouseY > UI_GetConfigListTop() + 0x2f && nMouseY < gnUICtrlConfigScrollPosition) {
         return 1;
@@ -681,7 +681,7 @@ static int UI_IsMouseOnScrollBar(int32_t nMouseX, int32_t nMouseY) {
     return 0;
 }
 
-static int UI_IsMouseOnScrollThumb(int32_t nMouseX, int32_t nMouseY) {
+static int sIsMouseOnScrollThumb(int32_t nMouseX, int32_t nMouseY) {
     if (nMouseX >= UI_GetConfigPanelRight() - 0x1f && nMouseX <= UI_GetConfigPanelRight() - 0x12) {
       if (nMouseY >= gnUICtrlConfigScrollPosition && nMouseY <= gnUICtrlConfigScrollPosition + gnUICtrlConfigScrollMaxLines * 0xc) {
         return 1;
@@ -691,7 +691,7 @@ static int UI_IsMouseOnScrollThumb(int32_t nMouseX, int32_t nMouseY) {
     return 0;
 }
 
-static int UI_IsMouseBelowScrollThumb(int32_t nMouseX, int32_t nMouseY) {
+static int sIsMouseBelowScrollThumb(int32_t nMouseX, int32_t nMouseY) {
     if (nMouseX >= UI_GetConfigPanelRight() - 0x1f && nMouseX <= UI_GetConfigPanelRight() - 0x12) {
       if (nMouseY < UI_GetConfigListTop() + 0x125 && nMouseY > gnUICtrlConfigScrollPosition + gnUICtrlConfigScrollMaxLines * 0xc) {
         return 1;
@@ -701,18 +701,18 @@ static int UI_IsMouseBelowScrollThumb(int32_t nMouseX, int32_t nMouseY) {
     return 0;
 }
 
-// Returns TRUE when (nMouseX, nMouseY) is over one of the control-config tabs: UI_GetControlConfigTabIndex(nMouseX@ESI, nMouseY@EDX) != 3 (SETNZ at 004a4a0a).
+// Returns TRUE when (nMouseX, nMouseY) is over one of the control-config tabs: sGetControlConfigTabIndex(nMouseX@ESI, nMouseY@EDX) != 3 (SETNZ at 004a4a0a).
 // Was code outside any function; no direct reference reaches it in 1.14d.
-static BOOL UI_IsMouseOverControlConfigTab(int32_t nMouseX, int32_t nMouseY) {
-    int32_t nTabIndex = UI_GetControlConfigTabIndex(nMouseX, nMouseY);
+static BOOL IsMouseOverControlConfigTab(int32_t nMouseX, int32_t nMouseY) {
+    int32_t nTabIndex = sGetControlConfigTabIndex(nMouseX, nMouseY);
     return (uint32_t)(nTabIndex != 3);
 }
 
-static uint32_t UI_IsControlConfigCellClickable(int32_t nMousePosX, int32_t nMousePosY) {
-    int bInArea = UI_IsMouseInControlConfigArea(nMousePosX, nMousePosY);
+static uint32_t sIsControlConfigCellClickable(int32_t nMousePosX, int32_t nMousePosY) {
+    int bInArea = sIsMouseInControlConfigArea(nMousePosX, nMousePosY);
     if (bInArea) {
       int32_t nRowIndex;
-      nRowIndex = UI_GetControlConfigRowAtY(nMousePosY);
+      nRowIndex = sGetControlConfigRowAtY(nMousePosY);
       if (nRowIndex == g_ControlConfigUIState) {
         bInArea = (ScreenSizeX - 0x26c) / 2;
         if ((uint32_t)(nMousePosX < bInArea + 0x12 + (ScreenSizeX + bInArea * -2 - 0x31) / 3 * 2) == nConfigControlSelected) {
@@ -724,13 +724,13 @@ static uint32_t UI_IsControlConfigCellClickable(int32_t nMousePosX, int32_t nMou
     return 0;
 }
 
-// Returns TRUE when gnUICtrlConfigActiveButton is not 3 (none) and the tab under (nMouseX@ESI, nMouseY@EDX) is that button (004a4a87, 004a4a91); the same test UI_ConfigHandleMouseClick makes inline at 004a5ead.
+// Returns TRUE when gnUICtrlConfigActiveButton is not 3 (none) and the tab under (nMouseX@ESI, nMouseY@EDX) is that button (004a4a87, 004a4a91); the same test sConfigHandleMouseClick makes inline at 004a5ead.
 // Was code outside any function; no direct reference reaches it in 1.14d.
-static BOOL UI_IsMouseOverActiveControlConfigButton(int32_t nMouseX, int32_t nMouseY) {
+static BOOL IsMouseOverActiveControlConfigButton(int32_t nMouseX, int32_t nMouseY) {
     int nActiveButton = gnUICtrlConfigActiveButton;
     if (gnUICtrlConfigActiveButton != 3) {
       int32_t nTabIndex;
-      nTabIndex = UI_GetControlConfigTabIndex(nMouseX, nMouseY);
+      nTabIndex = sGetControlConfigTabIndex(nMouseX, nMouseY);
       if (nTabIndex == nActiveButton) {
         return 1;
       }
@@ -739,7 +739,7 @@ static BOOL UI_IsMouseOverActiveControlConfigButton(int32_t nMouseX, int32_t nMo
     return 0;
 }
 
-D2_INLINE uint32_t __fastcall Unreferenced_004a4aa0(int32_t nIgnoredRegion) {
+D2_INLINE uint32_t __fastcall AreOtherControlConfigRegionsIdle(int32_t nIgnoredRegion) {
     int iVar1 = 0;
     while (!gaControlConfigRegionMouseState[iVar1] || iVar1 == nIgnoredRegion) {
       iVar1++;
@@ -753,45 +753,45 @@ D2_INLINE uint32_t __fastcall Unreferenced_004a4aa0(int32_t nIgnoredRegion) {
 
 // Control config mouse handler. Tracks g_nControlConfigMouseButtonState array for each UI region (scroll up/down, list drag, buttons). Dispatches scroll/selection based on mouse state. Main mouse logic for config UI.
 // 1.14d mac: 000cd19f
-void __stdcall UI_UpdateConfigControlsState(int32_t nMouseXStack, int32_t nMouseYStack) {
+void __stdcall UpdateConfigControlsState(int32_t nMouseXStack, int32_t nMouseYStack) {
     // Static local variables (originally global data)
-    static int32_t gnUICtrlConfigHoveredControl; D2_STATIC_GUARD_BSS(gnUICtrlConfigHoveredControl, "D2Client::UI::ui::UI_UpdateConfigControlsState::gnUICtrlConfigHoveredControl");
-    static int gbUICtrlConfigNeedRefresh; D2_STATIC_GUARD_BSS(gbUICtrlConfigNeedRefresh, "D2Client::UI::ui::UI_UpdateConfigControlsState::gbUICtrlConfigNeedRefresh");
-    static int gbUICtrlConfigPendingKey; D2_STATIC_GUARD_BSS(gbUICtrlConfigPendingKey, "D2Client::UI::ui::UI_UpdateConfigControlsState::gbUICtrlConfigPendingKey");
+    static int32_t gnUICtrlConfigHoveredControl; D2_STATIC_GUARD_BSS(gnUICtrlConfigHoveredControl, "D2Client::UI::ui::UpdateConfigControlsState::gnUICtrlConfigHoveredControl");
+    static int gbUICtrlConfigNeedRefresh; D2_STATIC_GUARD_BSS(gbUICtrlConfigNeedRefresh, "D2Client::UI::ui::UpdateConfigControlsState::gbUICtrlConfigNeedRefresh");
+    static int gbUICtrlConfigPendingKey; D2_STATIC_GUARD_BSS(gbUICtrlConfigPendingKey, "D2Client::UI::ui::UpdateConfigControlsState::gbUICtrlConfigPendingKey");
 
     gnUICtrlConfigActiveButton = 3;
     if (gnUICtrlConfigButton3State) {
       return;
     }
 
-    int bInList = UI_IsMouseInControlConfigArea(nMouseXStack, nMouseYStack);
-    int bOnUpArrow = UI_IsMouseOnUpArrow(nMouseXStack, nMouseYStack);
-    int bOnDownArrow = UI_IsMouseOnDownArrow(nMouseXStack, nMouseYStack);
-    int bAboveThumb = UI_IsMouseOnScrollBar(nMouseXStack, nMouseYStack);
-    int bOnThumb = UI_IsMouseOnScrollThumb(nMouseXStack, nMouseYStack);
-    int bBelowThumb = UI_IsMouseBelowScrollThumb(nMouseXStack, nMouseYStack);
-    int bOnButton = UI_GetControlConfigTabIndex(nMouseXStack, nMouseYStack) != 3;
-    if (Unreferenced_004a4aa0(7) && !bInList && !bOnUpArrow && !bOnDownArrow && !bAboveThumb && !bOnThumb && !bBelowThumb && !bOnButton) {
+    int bInList = sIsMouseInControlConfigArea(nMouseXStack, nMouseYStack);
+    int bOnUpArrow = sIsMouseOnUpArrow(nMouseXStack, nMouseYStack);
+    int bOnDownArrow = sIsMouseOnDownArrow(nMouseXStack, nMouseYStack);
+    int bAboveThumb = sIsMouseOnScrollBar(nMouseXStack, nMouseYStack);
+    int bOnThumb = sIsMouseOnScrollThumb(nMouseXStack, nMouseYStack);
+    int bBelowThumb = sIsMouseBelowScrollThumb(nMouseXStack, nMouseYStack);
+    int bOnButton = sGetControlConfigTabIndex(nMouseXStack, nMouseYStack) != 3;
+    if (AreOtherControlConfigRegionsIdle(7) && !bInList && !bOnUpArrow && !bOnDownArrow && !bAboveThumb && !bOnThumb && !bBelowThumb && !bOnButton) {
       gnUICtrlConfigButton3State = gnUICtrlConfigMouseButtonState;
       return;
     }
 
-    if (Unreferenced_004a4aa0(0) && (bInList || gaControlConfigRegionMouseState[0])) {
+    if (AreOtherControlConfigRegionsIdle(0) && (bInList || gaControlConfigRegionMouseState[0])) {
       gaControlConfigRegionMouseState[0] = gnUICtrlConfigMouseButtonState;
       if (gnUICtrlConfigMouseButtonState) {
         int nListTop = UI_CTRLCFG_LIST_TOP();
         if (nMouseYStack < nListTop + 0x28) {
-          UI_ScrollConfigListHorizontal(-1);
+          ScrollConfigListHorizontal(-1);
         }
         if (nMouseYStack > nListTop + 0x136) {
-          UI_ScrollConfigListHorizontal(1);
+          ScrollConfigListHorizontal(1);
         }
 
         int nPrevColumn = nConfigControlSelected;
         int nPrevRow = g_ControlConfigUIState;
-        int nRow = UI_GetControlConfigRowAtY(nMouseYStack);
+        int nRow = sGetControlConfigRowAtY(nMouseYStack);
         g_ControlConfigUIState = nRow;
-        nConfigControlSelected = UI_IsMouseInRightColumn(nMouseXStack);
+        nConfigControlSelected = IsMouseInRightColumn(nMouseXStack);
         if (gpStatDescriptorTable[nRow].nCmdIndex == 0x39) {
           nConfigControlSelected = nPrevColumn;
           g_ControlConfigUIState = nPrevRow;
@@ -799,31 +799,31 @@ void __stdcall UI_UpdateConfigControlsState(int32_t nMouseXStack, int32_t nMouse
       }
     }
 
-    if (Unreferenced_004a4aa0(1) && bOnUpArrow) {
+    if (AreOtherControlConfigRegionsIdle(1) && bOnUpArrow) {
       gaControlConfigRegionMouseState[1] = gnUICtrlConfigMouseButtonState;
       if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
         gbUICtrlConfigPendingKey = GetTickCount();
-        UI_ScrollConfigListVertical(-1);
+        ScrollConfigListVertical(-1);
       }
     }
 
-    if (Unreferenced_004a4aa0(2) && bOnDownArrow) {
+    if (AreOtherControlConfigRegionsIdle(2) && bOnDownArrow) {
       gaControlConfigRegionMouseState[2] = gnUICtrlConfigMouseButtonState;
       if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
         gbUICtrlConfigPendingKey = GetTickCount();
-        UI_ScrollConfigListVertical(1);
+        ScrollConfigListVertical(1);
       }
     }
 
-    if (Unreferenced_004a4aa0(3) && bAboveThumb) {
+    if (AreOtherControlConfigRegionsIdle(3) && bAboveThumb) {
       gaControlConfigRegionMouseState[3] = gnUICtrlConfigMouseButtonState;
       if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
         gbUICtrlConfigPendingKey = GetTickCount();
-        UI_ScrollConfigListVertical(1 - UI_CTRLCFG_VISIBLE_LINES());
+        ScrollConfigListVertical(1 - UI_CTRLCFG_VISIBLE_LINES());
       }
     }
 
-    if (Unreferenced_004a4aa0(4) && (bOnThumb || gaControlConfigRegionMouseState[4])) {
+    if (AreOtherControlConfigRegionsIdle(4) && (bOnThumb || gaControlConfigRegionMouseState[4])) {
       if (bOnThumb && !gaControlConfigRegionMouseState[4] && gnUICtrlConfigMouseButtonState) {
         gnUICtrlConfigHoveredControl = gnUICtrlConfigScrollPosition;
         gbUICtrlConfigNeedRefresh = nMouseYStack;
@@ -831,63 +831,63 @@ void __stdcall UI_UpdateConfigControlsState(int32_t nMouseXStack, int32_t nMouse
 
       gaControlConfigRegionMouseState[4] = gnUICtrlConfigMouseButtonState;
       if (gnUICtrlConfigMouseButtonState) {
-        UI_ScrollConfigListVertical((gnUICtrlConfigHoveredControl - UI_CTRLCFG_LIST_TOP() - gbUICtrlConfigNeedRefresh + nMouseYStack - 0x2f) * (gnUICtrlConfigColumnWidth + 1) / UI_CTRLCFG_TRACK_SPAN() - gnUICtrlConfigScrollOffset);
+        ScrollConfigListVertical((gnUICtrlConfigHoveredControl - UI_CTRLCFG_LIST_TOP() - gbUICtrlConfigNeedRefresh + nMouseYStack - 0x2f) * (gnUICtrlConfigColumnWidth + 1) / UI_CTRLCFG_TRACK_SPAN() - gnUICtrlConfigScrollOffset);
       }
     }
 
-    if (Unreferenced_004a4aa0(5) && bBelowThumb) {
+    if (AreOtherControlConfigRegionsIdle(5) && bBelowThumb) {
       gaControlConfigRegionMouseState[5] = gnUICtrlConfigMouseButtonState;
       if (gnUICtrlConfigMouseButtonState && GetTickCount() > gbUICtrlConfigPendingKey + 0x32U) {
         gbUICtrlConfigPendingKey = GetTickCount();
-        UI_ScrollConfigListVertical(UI_CTRLCFG_VISIBLE_LINES() - 1);
+        ScrollConfigListVertical(UI_CTRLCFG_VISIBLE_LINES() - 1);
       }
     }
 
-    if (Unreferenced_004a4aa0(6) && bOnButton) {
+    if (AreOtherControlConfigRegionsIdle(6) && bOnButton) {
       gaControlConfigRegionMouseState[6] = gnUICtrlConfigMouseButtonState;
-      gnUICtrlConfigActiveButton = UI_GetControlConfigTabIndex(nMouseXStack, nMouseYStack);
+      gnUICtrlConfigActiveButton = sGetControlConfigTabIndex(nMouseXStack, nMouseYStack);
     }
 }
 
-// UI controls config: returns text color index for a control entry based on binding state. Returns 3 (highlighted) if selected and not in bind mode, 5 (bound) or 4 (unbound) based on whether keys are assigned via CMD_IsCommandBound.
-static int32_t UI_GetConfigControlTextColor(int32_t nRow, int32_t nColumn) {
+// UI controls config: returns text color index for a control entry based on binding state. Returns 3 (highlighted) if selected and not in bind mode, 5 (bound) or 4 (unbound) based on whether keys are assigned via IsCommandBound.
+static int32_t sGetConfigControlTextColor(int32_t nRow, int32_t nColumn) {
     if (nRow == g_ControlConfigUIState && (gbUICtrlConfigKeyBindMode || nColumn == nConfigControlSelected)) {
       return 3;
     }
 
-    uint32_t bIsBound = CmdTbl::CMD_IsCommandBound(gpStatDescriptorTable[nRow].nCmdIndex, 1);
+    uint32_t bIsBound = CmdTbl::IsCommandBound(gpStatDescriptorTable[nRow].nCmdIndex, 1);
     if (!bIsBound) {
-      bIsBound = CmdTbl::CMD_IsCommandBound(gpStatDescriptorTable[nRow].nCmdIndex, 0);
+      bIsBound = CmdTbl::IsCommandBound(gpStatDescriptorTable[nRow].nCmdIndex, 0);
       if (!bIsBound) {
         return 1;
       }
     }
 
-    bIsBound = CmdTbl::CMD_IsCommandBound(gpStatDescriptorTable[nRow].nCmdIndex, nColumn);
+    bIsBound = CmdTbl::IsCommandBound(gpStatDescriptorTable[nRow].nCmdIndex, nColumn);
     return bIsBound != 0 ? 0x4U : 0x5U;
 }
 
 // 1.14d mac: 000ce919
-void __fastcall UIAction_ResetKeyBindingsToDefaults() {
-    CmdTbl::CMD_ResetKeyBindingsToDefaults(0);
+void __fastcall UIActionResetKeyBindingsToDefaults() {
+    CmdTbl::ResetKeyBindingsToDefaults(0);
 }
 
 // 1.14d mac: 000ce930
-void CONTROLCONFIG_SaveAndCancel() {
-    CmdTbl::CMD_SaveKeyBindings();
+void ControlConfigSaveAndCancel() {
+    CmdTbl::SaveKeyBindings();
     SetUIFlag(UI_CONFIG, UI_RESET, 0);
-    EscMenu::ESCMENU_RestoreUIState(1);
+    EscMenu::RestoreUIState(1);
 }
 
 // 1.14d mac: 000ce245
-void CONTROLCONFIG_RevertAndClose() {
-    CmdTbl::CMD_RevertKeyBindings();
+void ControlConfigRevertAndClose() {
+    CmdTbl::RevertKeyBindings();
     SetUIFlag(UI_CONFIG, UI_RESET, 0);
-    EscMenu::ESCMENU_ShowMenu(0, 1);
+    EscMenu::ShowMenu(0, 1);
 }
 
 // 1.14d mac: 000cc609
-// codegen-chosen: a forced-inline twin of UI_GetControlConfigRowCount, which the original expands here
+// codegen-chosen: a forced-inline twin of GetControlConfigRowCount, which the original expands here
 static __forceinline int UI_GetControlConfigRowCountInline() {
     int nRows = gnUICtrlConfigTotalRows;
     for (int i = 0; i < UI_GetConfigVisibleLines(); i++) {
@@ -899,7 +899,7 @@ static __forceinline int UI_GetControlConfigRowCountInline() {
     return nRows;
 }
 
-void __stdcall CONTROLCONFIG_CalculateColumnBounds() {
+void __stdcall ControlConfigCalcColumnBounds() {
     const int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
     // codegen-chosen: the panel geometry recomputed per column; the column count divides unsigned
     for (uint32_t i = 0; i < 3; i++) {
@@ -916,18 +916,18 @@ void __stdcall CONTROLCONFIG_CalculateColumnBounds() {
 }
 
 // 1.14d mac: 000cc533
-void __stdcall CONTROLCONFIG_Initialize() {
+void __stdcall ControlConfigInit() {
     char szDc6Path[260];
-    UI_InitializeStatDescriptionPointers();
+    InitStatDescriptionPointers();
     sprintf(szDc6Path, "%s\\UI\\Menu\\TextSlid", "DATA\\GLOBAL");
     gpUICtrlConfigScrollbarDC6 = Core::Archive::IMAGE_LoadDC6Ex(szDc6Path, 0);
-    CONTROLCONFIG_CalculateColumnBounds();
+    ControlConfigCalcColumnBounds();
     gnUICtrlConfigScrollOffset = 0;
     g_ControlConfigUIState = 0;
 }
 
 // 1.14d mac: 000cc6fc
-void __stdcall CONTROLCONFIG_Cleanup() {
+void __stdcall ControlConfigShutdown() {
     if (!gpUICtrlConfigScrollbarDC6) {
       return;
     }
@@ -937,12 +937,12 @@ void __stdcall CONTROLCONFIG_Cleanup() {
 }
 
 // 1.14d mac: 000cc729
-void __fastcall CONTROLCONFIG_OnToggleUI(int32_t bClose) {
-    UI_InitializeStatDescriptionPointers();
+void __fastcall ControlConfigOnToggleUI(int32_t bClose) {
+    InitStatDescriptionPointers();
     if (bClose) {
       if (!gbUICtrlConfigKeyBindMode) {
-        CmdTbl::CMD_AcceptKeyBindings();
-        CmdTbl::CMD_ToggleKeyConfigMode(0, 0);
+        CmdTbl::AcceptKeyBindings();
+        CmdTbl::ToggleKeyConfigMode(0, 0);
         GAME::Game::ClearInGameUIFlags();
         GAME::Select::SELECT_UpdateUnitSelection(nullptr);
       }
@@ -951,13 +951,13 @@ void __fastcall CONTROLCONFIG_OnToggleUI(int32_t bClose) {
       g_ControlConfigUIState = 0;
     } else {
       if (!gbUICtrlConfigKeyBindMode) {
-        CmdTbl::CMD_ToggleKeyConfigMode(1, 0);
+        CmdTbl::ToggleKeyConfigMode(1, 0);
         GAME::Game::GAMEDATA_RegisterEventHandlers();
         GAME::Select::ClearSelectedUnit();
       }
     }
 
-    CONTROLCONFIG_CalculateColumnBounds();
+    ControlConfigCalcColumnBounds();
 }
 
 // The control-config panel geometry.
@@ -968,19 +968,19 @@ void __fastcall CONTROLCONFIG_OnToggleUI(int32_t bClose) {
 #define UI_CONFIG_PANEL_HEIGHT (UI_CONFIG_PANEL_BOTTOM - UI_CONFIG_PANEL_TOP)
 
 // 1.14d mac: 000cc803
-void __stdcall DRAW_ConfigControlsMenu() {
+void __stdcall DrawConfigControlsMenu() {
     // Static local variables (originally global data)
-    static uint32_t gnUICtrlConfigAnimationFrame; D2_STATIC_GUARD_BSS(gnUICtrlConfigAnimationFrame, "D2Client::UI::ui::DRAW_ConfigControlsMenu::gnUICtrlConfigAnimationFrame");
-    static int gnUICtrlConfigLastMouseY; D2_STATIC_GUARD_BSS(gnUICtrlConfigLastMouseY, "D2Client::UI::ui::DRAW_ConfigControlsMenu::gnUICtrlConfigLastMouseY");
-    static int gnUICtrlConfigLastMouseX; D2_STATIC_GUARD_BSS(gnUICtrlConfigLastMouseX, "D2Client::UI::ui::DRAW_ConfigControlsMenu::gnUICtrlConfigLastMouseX");
+    static uint32_t gnUICtrlConfigAnimationFrame; D2_STATIC_GUARD_BSS(gnUICtrlConfigAnimationFrame, "D2Client::UI::ui::DrawConfigControlsMenu::gnUICtrlConfigAnimationFrame");
+    static int gnUICtrlConfigLastMouseY; D2_STATIC_GUARD_BSS(gnUICtrlConfigLastMouseY, "D2Client::UI::ui::DrawConfigControlsMenu::gnUICtrlConfigLastMouseY");
+    static int gnUICtrlConfigLastMouseX; D2_STATIC_GUARD_BSS(gnUICtrlConfigLastMouseX, "D2Client::UI::ui::DrawConfigControlsMenu::gnUICtrlConfigLastMouseX");
 
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
-    UI_InitializeStatDescriptionPointers();
+    InitStatDescriptionPointers();
     if (gnUICtrlConfigLastMouseX != nMouseX || gnUICtrlConfigLastMouseY != nMouseY || gnUICtrlConfigMouseButtonState) {
       gnUICtrlConfigLastMouseX = nMouseX;
       gnUICtrlConfigLastMouseY = nMouseY;
-      UI_UpdateConfigControlsState(nMouseX, nMouseY);
+      UpdateConfigControlsState(nMouseX, nMouseY);
     }
 
     int nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
@@ -991,9 +991,9 @@ void __stdcall DRAW_ConfigControlsMenu() {
     rcFrame.top = UI_CONFIG_PANEL_TOP + 3;
     rcFrame.right = ScreenSizeX - UI_CONFIG_PANEL_LEFT - 3;
     rcFrame.bottom = UI_CONFIG_PANEL_TOP + 0x170;
-    DRAW_Direct_RectFrame(&rcFrame);
+    DrawDirectRectFrame(&rcFrame);
     rcFrame.top = UI_CONFIG_PANEL_TOP + 0x143;
-    DRAW_Direct_RectFrame(&rcFrame);
+    DrawDirectRectFrame(&rcFrame);
 
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xf51), UI_CONFIG_PANEL_LEFT + 0x12, UI_CONFIG_PANEL_TOP + 0x1e, 4, 0);
     D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xf52), UI_CONFIG_PANEL_LEFT + 0x12 + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3, UI_CONFIG_PANEL_TOP + 0x1e, 4, 0);
@@ -1023,10 +1023,10 @@ void __stdcall DRAW_ConfigControlsMenu() {
       }
 
       if (bShowKeyBind || !nConfigControlSelected) {
-        D2Win::Src::D2WinFont::D2WinFontDrawText(CmdTbl::CMD_GetKeyNameForCommand(gpStatDescriptorTable[nIndex].nCmdIndex, 1), UI_CONFIG_PANEL_LEFT + 0x1e + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3, nRowY + 0x12, UI_GetConfigControlTextColor(nIndex, 1), 0);
+        D2Win::Src::D2WinFont::D2WinFontDrawText(CmdTbl::GetKeyNameForCommand(gpStatDescriptorTable[nIndex].nCmdIndex, 1), UI_CONFIG_PANEL_LEFT + 0x1e + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3, nRowY + 0x12, sGetConfigControlTextColor(nIndex, 1), 0);
       }
       if (bShowKeyBind || nConfigControlSelected) {
-        D2Win::Src::D2WinFont::D2WinFontDrawText(CmdTbl::CMD_GetKeyNameForCommand(gpStatDescriptorTable[nIndex].nCmdIndex, 0), UI_CONFIG_PANEL_LEFT + 0x1e + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3 * 2, nRowY + 0x12, UI_GetConfigControlTextColor(nIndex, 0), 0);
+        D2Win::Src::D2WinFont::D2WinFontDrawText(CmdTbl::GetKeyNameForCommand(gpStatDescriptorTable[nIndex].nCmdIndex, 0), UI_CONFIG_PANEL_LEFT + 0x1e + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3 * 2, nRowY + 0x12, sGetConfigControlTextColor(nIndex, 0), 0);
       }
     }
 
@@ -1043,14 +1043,14 @@ void __stdcall DRAW_ConfigControlsMenu() {
       D2gfx::D2GFX::DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x20, gnUICtrlConfigScrollPosition + 0xc + i * 0xc, -1, DRAW_SOLID, nullptr);
     }
 
-    if (gaControlConfigRegionMouseState[1] && UI_IsMouseOnUpArrow(nMouseX, nMouseY)) {
+    if (gaControlConfigRegionMouseState[1] && sIsMouseOnUpArrow(nMouseX, nMouseY)) {
       sGfxData.nFrameNumber = 9;
     } else {
       sGfxData.nFrameNumber = 0xb;
     }
     D2gfx::D2GFX::DrawImage(&sGfxData, UI_CONFIG_PANEL_RIGHT - 0x1f, UI_CONFIG_PANEL_TOP + 0x2f, -1, DRAW_SOLID, nullptr);
 
-    if (gaControlConfigRegionMouseState[2] && UI_IsMouseOnDownArrow(nMouseX, nMouseY)) {
+    if (gaControlConfigRegionMouseState[2] && sIsMouseOnDownArrow(nMouseX, nMouseY)) {
       sGfxData.nFrameNumber = 8;
     } else {
       sGfxData.nFrameNumber = 10;
@@ -1088,14 +1088,14 @@ void __stdcall InitConfigUiFlags(D2UIMouseMsgStrc * pMsg) {
     }
 
     gnUICtrlConfigMouseButtonState = 1;
-    UI_UpdateConfigControlsState((uint32_t)pMsg->uLParam.sMousePos.nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY);
+    UpdateConfigControlsState((uint32_t)pMsg->uLParam.sMousePos.nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY);
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000cdb3d
-void __stdcall INPUT_SkillTreeScroll(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputSkillTreeScroll(D2UIMouseMsgStrc * pMsg) {
     BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
     if (bExitFlag) {
       pMsg->bHandled = 0;
@@ -1104,7 +1104,7 @@ void __stdcall INPUT_SkillTreeScroll(D2UIMouseMsgStrc * pMsg) {
 
     int nScrollDelta = (int)*(short int*)((intptr_t)&pMsg->nWParam + 2) / 0x78;
     if (nScrollDelta) {
-      UI_ScrollConfigListVertical(nScrollDelta * -2);
+      ScrollConfigListVertical(nScrollDelta * -2);
       Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     }
 
@@ -1114,7 +1114,7 @@ void __stdcall INPUT_SkillTreeScroll(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000cdc9d
-void __stdcall INPUT_SkillTreeNavigateUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputSkillTreeNavigateUp(D2UIMouseMsgStrc * pMsg) {
     BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
     D2ConfigControlDescStrc* pStatTable = gpStatDescriptorTable;
     if (bExitFlag) {
@@ -1124,7 +1124,7 @@ void __stdcall INPUT_SkillTreeNavigateUp(D2UIMouseMsgStrc * pMsg) {
 
     int nPrevRow = g_ControlConfigUIState;
     do {
-      UI_ScrollConfigListHorizontal(-1);
+      ScrollConfigListHorizontal(-1);
     } while (pStatTable[g_ControlConfigUIState].nCmdIndex == 0x39);
 
     if (nPrevRow != g_ControlConfigUIState) {
@@ -1138,7 +1138,7 @@ void __stdcall INPUT_SkillTreeNavigateUp(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000cde14
-void __stdcall INPUT_SkillTreeNavigateDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputSkillTreeNavigateDown(D2UIMouseMsgStrc * pMsg) {
     BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
     D2ConfigControlDescStrc* pStatTable = gpStatDescriptorTable;
     if (bExitFlag) {
@@ -1148,7 +1148,7 @@ void __stdcall INPUT_SkillTreeNavigateDown(D2UIMouseMsgStrc * pMsg) {
 
     int nPrevRow = g_ControlConfigUIState;
     do {
-      UI_ScrollConfigListHorizontal(1);
+      ScrollConfigListHorizontal(1);
     } while (pStatTable[g_ControlConfigUIState].nCmdIndex == 0x39);
 
     if (nPrevRow != g_ControlConfigUIState) {
@@ -1162,7 +1162,7 @@ void __stdcall INPUT_SkillTreeNavigateDown(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000cdead
-void __stdcall INPUT_ConfigToggleLeft(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigToggleLeft(D2UIMouseMsgStrc * pMsg) {
     BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
     if (bExitFlag) {
       pMsg->bHandled = 0;
@@ -1179,7 +1179,7 @@ void __stdcall INPUT_ConfigToggleLeft(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000cdf30
-void __stdcall INPUT_ConfigToggleRight(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigToggleRight(D2UIMouseMsgStrc * pMsg) {
     BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
     if (bExitFlag) {
       pMsg->bHandled = 0;
@@ -1196,7 +1196,7 @@ void __stdcall INPUT_ConfigToggleRight(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000ce105
-void __stdcall INPUT_ConfigAcceptBinding(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigAcceptBinding(D2UIMouseMsgStrc * pMsg) {
     BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
     if (bExitFlag) {
       pMsg->bHandled = 0;
@@ -1204,7 +1204,7 @@ void __stdcall INPUT_ConfigAcceptBinding(D2UIMouseMsgStrc * pMsg) {
     }
     if (gnConfigBindingFirstClick) {
       if (!(pMsg->uLParam.nLParam & 0x40000000U)) {
-        CmdTbl::CMD_UnbindCommand(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected);
+        CmdTbl::UnbindCommand(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected);
         Sound::SOUND_PlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
       }
     } else {
@@ -1217,7 +1217,7 @@ void __stdcall INPUT_ConfigAcceptBinding(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000ce1b5
-void __stdcall INPUT_ConfigCancel(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigCancel(D2UIMouseMsgStrc * pMsg) {
     BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
     if (bExitFlag) {
       pMsg->bHandled = 0;
@@ -1225,9 +1225,9 @@ void __stdcall INPUT_ConfigCancel(D2UIMouseMsgStrc * pMsg) {
     }
     if (gnConfigBindingFirstClick) {
       if (!(pMsg->uLParam.nLParam & 0x40000000U)) {
-        CmdTbl::CMD_RevertKeyBindings();
+        CmdTbl::RevertKeyBindings();
         SetUIFlag(UI_CONFIG, UI_RESET, 0);
-        EscMenu::ESCMENU_ShowMenu(0, 1);
+        EscMenu::ShowMenu(0, 1);
         Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
       }
     } else {
@@ -1240,9 +1240,9 @@ void __stdcall INPUT_ConfigCancel(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000ce063
-void __stdcall UI_ConfigKeyBindModeEnable() {
+void __stdcall ConfigKeyBindModeEnable() {
     gbUICtrlConfigKeyBindMode = 1;
-    UI_UnregisterHandlersForPanel(UI_CONFIG);
+    UnregisterHandlersForPanel(UI_CONFIG);
     _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIFlagInit0, 6);
     _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gsUIFlagInit1, 1);
     _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gsUIFlagInit2, 1);
@@ -1250,7 +1250,7 @@ void __stdcall UI_ConfigKeyBindModeEnable() {
 }
 
 // 1.14d mac: 000ce2d2
-inline void __stdcall UI_ConfigKeyBindModeDisable(int32_t bRestoreDrawHandlers) {
+inline void __stdcall ConfigKeyBindModeDisable(int32_t bRestoreDrawHandlers) {
     _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gsUIFlagInit0, 6);
     _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gsUIFlagInit3, 1);
     _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gsUIFlagInit2, 1);
@@ -1259,12 +1259,12 @@ inline void __stdcall UI_ConfigKeyBindModeDisable(int32_t bRestoreDrawHandlers) 
       return;
     }
 
-    DRAW_RegisterDrawHandlers();
+    DrawRegisterDrawHandlers();
     gbUICtrlConfigKeyBindMode = 0;
 }
 
 // 1.14d mac: 000ce285
-void __stdcall UI_ConfigKeyBindModeCancelAndRevert() {
+void __stdcall ConfigKeyBindModeCancelAndRevert() {
     if (!gbUICtrlConfigKeyBindMode) {
       return;
     }
@@ -1273,8 +1273,8 @@ void __stdcall UI_ConfigKeyBindModeCancelAndRevert() {
     _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gsUIFlagInit3, 1);
     _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gsUIFlagInit2, 1);
     _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gsUIFlagInit1, 1);
-    CmdTbl::CMD_RevertKeyBindings();
-    CmdTbl::CMD_ToggleKeyConfigMode(1, 0);
+    CmdTbl::RevertKeyBindings();
+    CmdTbl::ToggleKeyConfigMode(1, 0);
     GAME::Game::GAMEDATA_RegisterEventHandlers();
     GAME::Select::ClearSelectedUnit();
     gbUICtrlConfigKeyBindMode = 0;
@@ -1282,20 +1282,20 @@ void __stdcall UI_ConfigKeyBindModeCancelAndRevert() {
 
 // Control config click handler. Reads mouse button from params, updates g_nControlConfigMouseButtonState[0] to track primary button state. Entry point for config UI mouse interaction.
 // ECX is not an argument: first written at 004a5e6e (MOV ECX,EBX) before any read.
-static void UI_ConfigHandleMouseClick(int32_t nMouseX, int32_t nMouseY) {
+static void sConfigHandleMouseClick(int32_t nMouseX, int32_t nMouseY) {
     int32_t nTabIndex;
     if (gaControlConfigRegionMouseState[0]) {
       uint32_t bCellClickable;
-      bCellClickable = UI_IsControlConfigCellClickable(nMouseX, nMouseY);
+      bCellClickable = sIsControlConfigCellClickable(nMouseX, nMouseY);
       if (bCellClickable && gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex != 0x39) {
-        UI_ConfigKeyBindModeEnable();
+        ConfigKeyBindModeEnable();
         Sound::SOUND_PlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
       }
     }
 
     int nActiveButton = gnUICtrlConfigActiveButton;
     if (gaControlConfigRegionMouseState[6] && gnUICtrlConfigActiveButton != 3) {
-      nTabIndex = UI_GetControlConfigTabIndex(nMouseX, nMouseY);
+      nTabIndex = sGetControlConfigTabIndex(nMouseX, nMouseY);
       if (nTabIndex == nActiveButton) {
         g_UIConfigTabTable[nActiveButton].pfnAction();
         Sound::SOUND_PlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
@@ -1313,7 +1313,7 @@ static void UI_ConfigHandleMouseClick(int32_t nMouseX, int32_t nMouseY) {
 }
 
 // 1.14d mac: 000cd96d
-void __stdcall INPUT_ConfigMouseDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigMouseDown(D2UIMouseMsgStrc * pMsg) {
     BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
     if (bExitFlag) {
       pMsg->bHandled = 0;
@@ -1322,16 +1322,16 @@ void __stdcall INPUT_ConfigMouseDown(D2UIMouseMsgStrc * pMsg) {
 
     uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
     uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
-    UI_ConfigHandleMouseClick(nMouseX, nMouseY);
+    sConfigHandleMouseClick(nMouseX, nMouseY);
     gnUICtrlConfigMouseButtonState = 0;
-    UI_UpdateConfigControlsState(nMouseX, nMouseY);
+    UpdateConfigControlsState(nMouseX, nMouseY);
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000cdfb3
-void __stdcall INPUT_ConfigConfirmEntry(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigConfirmEntry(D2UIMouseMsgStrc * pMsg) {
     BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
     if (bExitFlag) {
       pMsg->bHandled = 0;
@@ -1339,7 +1339,7 @@ void __stdcall INPUT_ConfigConfirmEntry(D2UIMouseMsgStrc * pMsg) {
     }
     if (gnConfigBindingFirstClick) {
       if (!(pMsg->uLParam.nLParam & 0x40000000U) && gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex != 0x39) {
-        UI_ConfigKeyBindModeEnable();
+        ConfigKeyBindModeEnable();
         Sound::SOUND_PlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
         gnConfigBindingFirstClick = 0;
       }
@@ -1353,7 +1353,7 @@ void __stdcall INPUT_ConfigConfirmEntry(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000ce54a
-void __stdcall INPUT_ConfigScreenOpen(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigScreenOpen(D2UIMouseMsgStrc * pMsg) {
     BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
     if (bExitFlag) {
       pMsg->bHandled = 0;
@@ -1366,17 +1366,17 @@ void __stdcall INPUT_ConfigScreenOpen(D2UIMouseMsgStrc * pMsg) {
     _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gsUIFlagInit3, 1);
     _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gsUIFlagInit2, 1);
     _Message::MESSAGE_UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &gsUIFlagInit1, 1);
-    DRAW_RegisterDrawHandlers();
+    DrawRegisterDrawHandlers();
     gbUICtrlConfigKeyBindMode = 0;
     gnUICtrlConfigMouseButtonState = 1;
-    UI_UpdateConfigControlsState(nMouseX, nMouseY);
+    UpdateConfigControlsState(nMouseX, nMouseY);
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000ce5af
-void __stdcall INPUT_ConfigKeyBind(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigKeyBind(D2UIMouseMsgStrc * pMsg) {
     BOOL bExitFlag;
     bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
     if (bExitFlag) {
@@ -1389,13 +1389,13 @@ void __stdcall INPUT_ConfigKeyBind(D2UIMouseMsgStrc * pMsg) {
     if (!(pMsg->uLParam.nLParam & 0x40000000U)) {
       WPARAM pTargetKey;
       if (pMsg->nWParam == 0x1b) {
-        UI_ConfigKeyBindModeDisable(1);
+        ConfigKeyBindModeDisable(1);
         Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
         gnConfigBindingFirstClick = 0;
       } else {
-        bExitFlag = CmdTbl::CMD_SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, (uint32_t)(uint16_t)pMsg->nWParam, (uint16_t*)&nPendingKeyStrId);
+        bExitFlag = CmdTbl::SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, (uint32_t)(uint16_t)pMsg->nWParam, (uint16_t*)&nPendingKeyStrId);
         if (bExitFlag) {
-          UI_ConfigKeyBindModeDisable(1);
+          ConfigKeyBindModeDisable(1);
           Sound::SOUND_PlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
           pTargetKey = pMsg->nWParam;
           if (pTargetKey == 0xd || pTargetKey == 0x2e || pTargetKey == 8 || pTargetKey == 0x20) {
@@ -1420,15 +1420,15 @@ void __stdcall INPUT_ConfigKeyBind(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000ce713
-void __stdcall INPUT_ConfigKeyBindAlternate(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigKeyBindAlternate(D2UIMouseMsgStrc * pMsg) {
     if (GAME::Game::GAMEDATA_GetExitFlag3()) {
       pMsg->bHandled = 0;
       return;
     }
     int nPendingKeyStrId = 0;
     if (gnConfigBindingFirstClick) {
-      if (CmdTbl::CMD_SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, (uint32_t)(uint16_t)pMsg->nWParam, (uint16_t*)&nPendingKeyStrId)) {
-        UI_ConfigKeyBindModeDisable(1);
+      if (CmdTbl::SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, (uint32_t)(uint16_t)pMsg->nWParam, (uint16_t*)&nPendingKeyStrId)) {
+        ConfigKeyBindModeDisable(1);
         Sound::SOUND_PlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
       }
     } else {
@@ -1446,10 +1446,10 @@ void __stdcall INPUT_ConfigKeyBindAlternate(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000ce3b5
-static void __fastcall UI_ConfigSetKeyBinding(uint32_t nKeyCode) {
+static void __fastcall ConfigSetKeyBinding(uint32_t nKeyCode) {
     int nPendingKeyStrId = 0;
-    if (CmdTbl::CMD_SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, nKeyCode, (uint16_t*)&nPendingKeyStrId)) {
-      UI_ConfigKeyBindModeDisable(1);
+    if (CmdTbl::SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, nKeyCode, (uint16_t*)&nPendingKeyStrId)) {
+      ConfigKeyBindModeDisable(1);
     } else if ((short int)nPendingKeyStrId) {
       *(uint16_t*)(char*)&gnUICtrlConfigPendingKeyStrId = (short int)nPendingKeyStrId;
       gdwUICtrlConfigKeyBindTimestamp = GetTickCount();
@@ -1457,21 +1457,21 @@ static void __fastcall UI_ConfigSetKeyBinding(uint32_t nKeyCode) {
 }
 
 // 1.14d mac: 000ce375
-void __stdcall INPUT_ConfigMouseClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigMouseClick(D2UIMouseMsgStrc * pMsg) {
     BOOL bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
     if (bExitFlag) {
       pMsg->bHandled = 0;
       return;
     }
 
-    UI_ConfigSetKeyBinding(0x100);
+    ConfigSetKeyBinding(0x100);
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000ce42b
-void __stdcall INPUT_ConfigMouseButtonHandler(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigMouseButtonHandler(D2UIMouseMsgStrc * pMsg) {
     uint32_t nKeyCode;
     BOOL bExitFlag;
     bExitFlag = GAME::Game::GAMEDATA_GetExitFlag3();
@@ -1499,7 +1499,7 @@ void __stdcall INPUT_ConfigMouseButtonHandler(D2UIMouseMsgStrc * pMsg) {
         }
     }
 
-    UI_ConfigSetKeyBinding(nKeyCode);
+    ConfigSetKeyBinding(nKeyCode);
     consume_click:
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
@@ -1507,7 +1507,7 @@ void __stdcall INPUT_ConfigMouseButtonHandler(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000ce482
-void __stdcall INPUT_ConfigMouseWheelScroll(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputConfigMouseWheelScroll(D2UIMouseMsgStrc * pMsg) {
     if (GAME::Game::GAMEDATA_GetExitFlag3()) {
       pMsg->bHandled = 0;
       return;
@@ -1516,8 +1516,8 @@ void __stdcall INPUT_ConfigMouseWheelScroll(D2UIMouseMsgStrc * pMsg) {
     int nScrollTicks = GET_WHEEL_DELTA_WPARAM(pMsg->nWParam) / WHEEL_DELTA;
     if (nScrollTicks) {
       int nPendingKeyStrId = 0;
-      if (CmdTbl::CMD_SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, nScrollTicks < 0 ? 0x104 : 0x103, (uint16_t*)&nPendingKeyStrId)) {
-        UI_ConfigKeyBindModeDisable(1);
+      if (CmdTbl::SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, nScrollTicks < 0 ? 0x104 : 0x103, (uint16_t*)&nPendingKeyStrId)) {
+        ConfigKeyBindModeDisable(1);
       } else if ((uint16_t)nPendingKeyStrId) {
         *(uint16_t*)(char*)&gnUICtrlConfigPendingKeyStrId = (uint16_t)nPendingKeyStrId;
         gdwUICtrlConfigKeyBindTimestamp = GetTickCount();
@@ -1529,12 +1529,12 @@ void __stdcall INPUT_ConfigMouseWheelScroll(D2UIMouseMsgStrc * pMsg) {
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
-void StaticInit_gnUICtrlConfigScrollPosition() {
+void StaticInitGnUICtrlConfigScrollPosition() {
     gnUICtrlConfigScrollPosition = (WindowSizeY - 0x1a4) / 2 + 0x2f;
 }
 
-static void * keep_004a4a00 = (0 ? (UI_IsMouseOverControlConfigTab(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_004a4a80 = (0 ? (UI_IsMouseOverActiveControlConfigButton(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_004a4aa0 = (0 ? (Unreferenced_004a4aa0(*(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004a4a00 = (0 ? (IsMouseOverControlConfigTab(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004a4a80 = (0 ? (IsMouseOverActiveControlConfigButton(*(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004a4aa0 = (0 ? (AreOtherControlConfigRegionsIdle(*(int32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::UI::ui

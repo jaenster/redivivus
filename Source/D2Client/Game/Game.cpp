@@ -458,7 +458,7 @@ void __stdcall INPUT_HandlePrimaryClickUp(D2UIMouseMsgStrc * pMsg) {
 // The point lies on the open left panel (the border type says one is open), above the control panel.
 static inline BOOL INPUT_IsPointInLeftPanel(int32_t nX, int32_t nY) {
     BOOL bInPanel = FALSE;
-    if (UI::Path::DRAW_GetTypeOfBorder() == 2 && nX > 0 && nX < UI::ui::ScreenSizeX / 2 && nY > 0 && nY < UI::Inv::ScreenSizeY - 0x2f) {
+    if (UI::Path::DrawGetTypeOfBorder() == 2 && nX > 0 && nX < UI::ui::ScreenSizeX / 2 && nY > 0 && nY < UI::Inv::ScreenSizeY - 0x2f) {
       bInPanel = TRUE;
     }
 
@@ -468,7 +468,7 @@ static inline BOOL INPUT_IsPointInLeftPanel(int32_t nX, int32_t nY) {
 // The point lies on the open right panel.
 static inline BOOL INPUT_IsPointInRightPanel(int32_t nX, int32_t nY) {
     BOOL bInPanel = FALSE;
-    if (UI::Path::DRAW_GetTypeOfBorder() == 1 && nX > UI::ui::ScreenSizeX / 2 && nX < UI::ui::ScreenSizeX && nY > 0 && nY < UI::ui::WindowSizeY) {
+    if (UI::Path::DrawGetTypeOfBorder() == 1 && nX > UI::ui::ScreenSizeX / 2 && nX < UI::ui::ScreenSizeX && nY > 0 && nY < UI::ui::WindowSizeY) {
       bInPanel = TRUE;
     }
 
@@ -480,7 +480,7 @@ void __stdcall INPUT_HandleRightClick(D2UIMouseMsgStrc * pMsg) {
     gnMouseButtonEventState = 4;
     gbMouseButtonEventPending = 0;
     Select::SetCanBeSelectedToFalse();
-    if (!ServerLoadingComplete || UI::Path::DRAW_GetTypeOfBorder() == 3) {
+    if (!ServerLoadingComplete || UI::Path::DrawGetTypeOfBorder() == 3) {
       return;
     }
 
@@ -574,7 +574,7 @@ void __stdcall INPUT_HandleMouseWheel(D2UIMouseMsgStrc * pMsg) {
     short int nWheelDelta = GET_WHEEL_DELTA_WPARAM(pMsg->nWParam); // steer-ok: winuser.h macro
     gnMouseWheelScrollAccumulator += nWheelDelta;
     if (abs(gnMouseWheelScrollAccumulator) >= 0x78) {
-      UI::CmdTbl::CMD_InvokeCallbackByParam(gnMouseWheelScrollAccumulator / 0x78);
+      UI::CmdTbl::InvokeCallbackByParam(gnMouseWheelScrollAccumulator / 0x78);
       gnMouseWheelScrollAccumulator = 0;
     }
 
@@ -589,7 +589,7 @@ void __stdcall INPUT_HandleScrollDown(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    UI::CmdTbl::CMD_InvokeCallback_0x1144();
+    UI::CmdTbl::InvokeCallback0x1144();
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
@@ -601,7 +601,7 @@ void __stdcall INPUT_HandleScrollUp(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    UI::CmdTbl::CMDTBL_InvokeMouseLeftButtonHandler();
+    UI::CmdTbl::InvokeMouseLeftButtonHandler();
     pMsg->bHandled = 1;
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
@@ -615,9 +615,9 @@ void __stdcall INPUT_HandlePageUpDown(D2UIMouseMsgStrc * pMsg) {
 
     short int nScrollDir = GET_WHEEL_DELTA_WPARAM(pMsg->nWParam); // steer-ok: winuser.h macro
     if (nScrollDir == 1) {
-      UI::CmdTbl::CMD_InvokeCallback_0x1152();
+      UI::CmdTbl::InvokeCallback0x1152();
     } else if (nScrollDir == 2) {
-      UI::CmdTbl::CMD_InvokeCallback_0x1148();
+      UI::CmdTbl::InvokeCallback0x1148();
     }
 
     pMsg->bHandled = 1;
@@ -633,9 +633,9 @@ void __stdcall INPUT_HandleScrollToEnd(D2UIMouseMsgStrc * pMsg) {
 
     short int nScrollDir = GET_WHEEL_DELTA_WPARAM(pMsg->nWParam); // steer-ok: winuser.h macro
     if (nScrollDir == 1) {
-      UI::CmdTbl::CMDTBL_InvokeMouseRightButtonHandler();
+      UI::CmdTbl::InvokeMouseRightButtonHandler();
     } else if (nScrollDir == 2) {
-      UI::CmdTbl::CMDTBL_InvokeMouseMiddleButtonHandler();
+      UI::CmdTbl::InvokeMouseMiddleButtonHandler();
     }
 
     pMsg->bHandled = 1;
@@ -681,9 +681,9 @@ void __stdcall HandleMouseButtonEvent(D2UIMouseMsgStrc * pMouseEvent) {
       Select::ClearSelectedUnit();
       D2Win::Src::D2WinPalette::SetPaletteIndex(0);
     } else {
-      uint32_t vKey = UI::CmdTbl::CMD_IsCommandBound(0x22, 1);
+      uint32_t vKey = UI::CmdTbl::IsCommandBound(0x22, 1);
       if (vKey) {
-        /* int vKey for GetAsyncKeyState */ keyState = GetAsyncKeyState((uint32_t)UI::CmdTbl::CMD_GetKeyForCommand(0x22, 1));
+        /* int vKey for GetAsyncKeyState */ keyState = GetAsyncKeyState((uint32_t)UI::CmdTbl::GetKeyForCommand(0x22, 1));
         if (!(keyState & 0x8000)) {
           gRunKeyDown = 0;
         }
@@ -713,13 +713,13 @@ void __stdcall GAMEDATA_CheckAutomapCenterOnLoad() {
       return;
     }
 
-    BOOL BVar1 = UI::ui::UI_CloseActivePanels(0, 1);
+    BOOL BVar1 = UI::ui::CloseActivePanels(0, 1);
     if (BVar1) {
       return;
     }
 
-    UI::Automap::AUTOMAP_CenterOnPlayer(0);
-    UI::ui::UI_CloseActivePanels(1, 0);
+    UI::Automap::CenterOnPlayer(0);
+    UI::ui::CloseActivePanels(1, 0);
 }
 
 void __stdcall NET_D2GS_CLIENT_HandleAllNonVariableSizePackets() {
@@ -771,7 +771,7 @@ void __stdcall ClientSideGameLoop() {
 
     D2DrlgStrc* pDrlgAct = D2Common::DUNGEON::Dungeon::GetDrlgFromAct(sgpDrlgAct);
     D2Common::DUNGEON::Dungeon::DrlgRoomExUpdateClientRoomExActivation(pDrlgAct);
-    UI::Automap::AUTOMAP_Update();
+    UI::Automap::AutoMapUpdate();
     gClientGameData.gnRecordEntryIndex++;
     if (gClientGameData.gnRecordEntryIndex % 0xd != 0) {
       return;
@@ -826,7 +826,7 @@ void __stdcall GAME_FreeClientSideStructures() {
     sgpDrlgAct = 0;
     D2CMP::SRC::SpriteCache::CancelPendingLoads();
     D2CMP::SRC::SpriteCache::Unlock();
-    UI::Draw::GFX_ShutdownSpriteCacheAndCofSystem(0);
+    UI::Draw::GfxShutdownSpriteCacheAndCofSystem(0);
     View::FreeGameView(D2GameView);
     D2GameView = 0;
     UI::Draw::FreeDraw();
@@ -927,15 +927,15 @@ void __fastcall InGameDraw(int32_t bSkipCursor) {
     }
 
     D2Win::Src::D2WinPalette::DrawSetOrReloadPalleteMain();
-    UI::Path::DRAW_UpdateMouseWorldOffsets();
-    uint32_t eBorderType = UI::Path::DRAW_GetTypeOfBorder();
+    UI::Path::DrawUpdateMouseWorldOffsets();
+    uint32_t eBorderType = UI::Path::DrawGetTypeOfBorder();
     if (eBorderType != 3) {
       View::ViewDraw2(D2GameView);
     }
 
-    UI::Draw::DRAW_UI(D2GameView);
+    UI::Draw::UI(D2GameView);
     D2Win::Src::D2WinMain::RendererDrawOutOfGameScene();
-    UI::ui::nullSub_CharonGameDraw(10, 10);
+    UI::ui::Unknown4(10, 10);
     if (!bSkipCursor) {
       Cursor::DrawCursor();
     }
@@ -1153,9 +1153,9 @@ char * GAME_GetWardenResponseTickPart4Ptr() {
 void __stdcall UpdateMouseModifierKeyState() {
     uint16_t wVirtualKey;
     SHORT nKeyState;
-    uint32_t keyCode = UI::CmdTbl::CMD_IsCommandBound(0x24, 1);
+    uint32_t keyCode = UI::CmdTbl::IsCommandBound(0x24, 1);
     /* int vKey for GetAsyncKeyState */ if (keyCode) {
-      wVirtualKey = UI::CmdTbl::CMD_GetKeyForCommand(0x24, 1);
+      wVirtualKey = UI::CmdTbl::GetKeyForCommand(0x24, 1);
       if (wVirtualKey != 0xffff) {
         nKeyState = GetAsyncKeyState((uint32_t)wVirtualKey);
         if (nKeyState & 0x8000) {
@@ -1165,9 +1165,9 @@ void __stdcall UpdateMouseModifierKeyState() {
       }
     }
 
-    keyCode = UI::CmdTbl::CMD_IsCommandBound(0x24, 0);
+    keyCode = UI::CmdTbl::IsCommandBound(0x24, 0);
     /* int vKey for GetAsyncKeyState */ if (keyCode) {
-      wVirtualKey = UI::CmdTbl::CMD_GetKeyForCommand(0x24, 0);
+      wVirtualKey = UI::CmdTbl::GetKeyForCommand(0x24, 0);
       if (wVirtualKey != 0xffff) {
         nKeyState = GetAsyncKeyState((uint32_t)wVirtualKey);
         if (nKeyState & 0x8000) {
@@ -2119,7 +2119,7 @@ uint32_t __fastcall Timer_IsActiveAndUpdate(D2ClientTimerStrc * pTimer) {
 void __stdcall SendExitGameRequest(D2UIMouseMsgStrc * pMsg) {
     gRunKeyDown = 0;
     if (D2CLIENT_ExitVar3) {
-      UI::ui::UI_FreeAllPanelAssets();
+      UI::ui::FreeAllPanelAssets();
       Select::SELECT_InitConstants();
       pMsg->bHandled = 0;
       return;
@@ -2138,20 +2138,20 @@ void __fastcall CLIENT_AllocAct(uint8_t nActNo, int32_t nMapSeed, int32_t nAutom
       D2Common::DUNGEON::Dungeon::FreeAct(sgpDrlgAct);
     }
 
-    sgpDrlgAct = D2Common::DUNGEON::Dungeon::AllocAct(nActNo, nMapSeed, 1, nullptr, CLIENT_nDifficulty, nullptr, eLevel, UI::Automap::AUTOMAP_RevealRoomCallback, (fTownAutoMap)UI::Automap::AUTOMAP_RevealTownCallback);
+    sgpDrlgAct = D2Common::DUNGEON::Dungeon::AllocAct(nActNo, nMapSeed, 1, nullptr, CLIENT_nDifficulty, nullptr, eLevel, UI::Automap::RevealRoomCallback, (fTownAutoMap)UI::Automap::AutoMapAddTown);
     if (gbActInitExpansionFlag != '\0' && nActNo == 1 && sgpDrlgAct) {
       D2Common::Environment::DrlgEnvInitEnvironment(sgpDrlgAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
     }
 
     gbActInitExpansionFlag = 0;
     UI::ui::SetActNo((uint32_t)nActNo);
-    UI::Draw::Draw_UI_LoadGame(1);
+    UI::Draw::UILoadGame(1);
     *D2GameGame0x546 = D2Game_Line0x546();
     D2GameGame0x546->nInitSeed = nMapSeed;
     D2GameGame0x546->nAutomap = nAutomap;
-    UI::Automap::AUTOMAP_InitPaletteColors();
+    UI::Automap::InitPaletteColors();
     View::VIEW_Init();
-    UI::ui::InitializeGlobalsWithColors();
+    UI::ui::InitGlobalsWithColors();
     gnWeatherOverlayActId = eLevel;
     Engine::Gfx::GFX_FreeMonsterCofCache();
     Engine::Gfx::GFX_LoadMonsterCofArchive(nActNo);
@@ -2183,9 +2183,9 @@ void __stdcall GAME_InitClientSide() {
       D2GameView = View::AllocGameView();
     }
 
-    UI::MiniPanel::SetupMiniPanel();
+    UI::MiniPanel::InitMiniPanel();
     UI::Draw::LoadingsScreen();
-    UI::Draw::Draw_UI_LoadGame(1);
+    UI::Draw::UILoadGame(1);
     if (eD2GSGameType_007a0610 == GAMETYPE_OBNET_JOIN || eD2GSGameType_007a0610 == GAMETYPE_LAN_JOIN || eD2GSGameType_007a0610 == GAMETYPE_OBNET_HOST || eD2GSGameType_007a0610 == GAMETYPE_LAN_HOST) {
       Msg::NET_D2GS_CLIENT_Send_0x6C(1);
     }
@@ -2193,7 +2193,7 @@ void __stdcall GAME_InitClientSide() {
     D2Hell::RegisterExitFunction((pfnFaultError)ExitFunction);
     PalShift::InitPal();
     D2CMP::Pallete::PaletteInitItemPalettes();
-    UI::Draw::CLIENT_AdjustMemoryBudget(gClientGameData.gpClientPoolManager, 1);
+    UI::Draw::AdjustMemoryBudget(gClientGameData.gpClientPoolManager, 1);
     int initOk = ClientModeInGame::CLIENTMODE_InitializeCallback();
     D2CLIENT_ExitVar3 = (BOOL)(initOk != 0);
     gConnectLongTimeoutStartTick = GetTickCount();
@@ -2211,7 +2211,7 @@ void __stdcall GAME_InitClientSide() {
     UNIT::Player::CLIENT_ClearServerAndClientUnitLists();
     D2Client::Draw::LightMap::LIGHTMAP_ClearToBlack();
     D2Client::Draw::Weather::WEATHER_Init();
-    UI::Chat::CHAT_InitHistoryIndices();
+    UI::Chat::InitHistoryIndices();
     D2CLIENT_ExitVar2 = 0;
     ServerLoadingComplete = 0;
 }
@@ -2228,7 +2228,7 @@ void __fastcall CLIENT_ConnectionRefused(int32_t nReason) {
       gnConnectionRefusedReason = 9;
     }
 
-    UI::ui::UI_CloseActivePanels(1, 0);
+    UI::ui::CloseActivePanels(1, 0);
     gLoadTimerDurationMs.dwStartTick = GetTickCount();
     gLoadTimerDurationMs.dwDurationMs = 0x9c4;
     D2CLIENT_ExitVar3 = 1;
@@ -2547,7 +2547,7 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
       }
 
       // This is what pauses the game in single player: the (single player) server runs further down.
-      if ((UI::ui::UI_GetFlag(UI_ESCMENU) || UI::ui::UI_GetFlag(UI_CONFIG)) && pPlayer && UNIT::CUnit::GetCurrentRoom()) {
+      if ((UI::ui::GetFlag(UI_ESCMENU) || UI::ui::GetFlag(UI_CONFIG)) && pPlayer && UNIT::CUnit::GetCurrentRoom()) {
         gClientGameData.uGlobalElapsed = GetTickCount();
         gClientGameData.CurrentDrawFunction(0);
         D2Client::Sound::SoundHdr::DRAW_AfterDraw();
@@ -2627,7 +2627,7 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
 
     // Client side packet receiving and processing.
     NET_D2GS_CLIENT_HandleAllNonVariableSizePackets();
-    UI::Chat::CHAT_ProcessBattleNetMessage();
+    UI::Chat::ProcessBattleNetMessage();
     D2MCPClient::McpConnect::ReadAndParsePacket();
     Client_CheckConnectionTimeouts();
     if (ServerLoadingComplete) {
@@ -2697,7 +2697,7 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
 
     Warden::WARDEN_Cleanup();
     D2Win::Src::D2WinPalette::LoadActPalette(0);
-    UI::ui::UI_CloseActivePanels(1, 0);
+    UI::ui::CloseActivePanels(1, 0);
     if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER || eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
       D2Game::GAME::Server::QServerShutdownAllGames();
     }

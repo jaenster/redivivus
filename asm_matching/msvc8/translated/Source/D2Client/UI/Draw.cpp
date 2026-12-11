@@ -63,7 +63,7 @@ typedef void (__fastcall *fnUnitIterCallback)(void * pUnit);
 
 namespace D2Client { namespace UI { namespace Draw {
 
-void __fastcall CLIENT_AdjustMemoryBudget(D2PoolManagerStrc * pMemory, int32_t bInitSpriteCache) {
+void __fastcall AdjustMemoryBudget(D2PoolManagerStrc * pMemory, int32_t bInitSpriteCache) {
     float fPhysMemMB;
     D2SystemInfoStrc* pStormGlobal;
     pStormGlobal = Fog::Source::SFile::GetGlobalPointer();
@@ -101,14 +101,14 @@ void __fastcall CLIENT_AdjustMemoryBudget(D2PoolManagerStrc * pMemory, int32_t b
 }
 
 // 1.14d mac: 0005d2d3
-void __fastcall GFX_ShutdownSpriteCacheAndCofSystem(int32_t nMemoryPoolHandle) {
+void __fastcall GfxShutdownSpriteCacheAndCofSystem(int32_t nMemoryPoolHandle) {
     D2CMP::SRC::SpriteCache::Init(nMemoryPoolHandle);
     D2CMP::SRC::SpriteCache::Shutdown(nMemoryPoolHandle);
     Engine::Gfx::GFX_ShutdownCofSystem();
 }
 
 // 1.14d mac: 0005d2fa
-void __fastcall DRAW_NoOp(int32_t nScreenMode) {
+void __fastcall Unknown1(int32_t nScreenMode) {
 
 }
 
@@ -121,8 +121,8 @@ int __fastcall Unreferenced_00457450(int nValue) {
 }
 
 // 1.14d mac: 000d2dda
-void __stdcall DRAW_PfHandlerCallback_CloseActivePanels(D2UIMouseMsgStrc * pMsg) {
-    ui::UI_CloseActivePanels(1, 0);
+void __stdcall PfHandlerCallbackCloseActivePanels(D2UIMouseMsgStrc * pMsg) {
+    ui::CloseActivePanels(1, 0);
 }
 
 }}} // namespace D2Client::UI::Draw

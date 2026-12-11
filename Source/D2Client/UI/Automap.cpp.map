@@ -100,7 +100,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_OnKeyDownEnd_NoOp",
+      "name": "OnKeyDownEndNoOp",
       "address": "00457510",
       "lines": [
         {
@@ -110,7 +110,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_OnKeyDownEnd_NoOp"
+        "OnKeyDownEndNoOp"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_SetupPosition",
+      "name": "InitPosition",
       "address": "00457520",
       "lines": [
         {
@@ -134,9 +134,9 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_SetupPosition",
-        "HIREABLE_IsNotInMercPurchaseMode",
-        "AUTOMAP_CenterOnPlayer"
+        "InitPosition",
+        "IsNotInMercPurchaseMode",
+        "CenterOnPlayer"
       ],
       "usedTypes": [
         "uint32_t"
@@ -144,7 +144,7 @@
       "dh": "b47a1c3c"
     },
     {
-      "name": "AUTOMAP_CenterOnPlayer",
+      "name": "CenterOnPlayer",
       "address": "00457640",
       "lines": [
         {
@@ -154,8 +154,8 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_CenterOnPlayer",
-        "AUTOMAP_SetupPosition"
+        "CenterOnPlayer",
+        "InitPosition"
       ],
       "usedTypes": [
         "int32_t"
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_GetFade",
+      "name": "GetFade",
       "address": "004576c0",
       "lines": [
         {
@@ -179,7 +179,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_GetFade"
+        "GetFade"
       ],
       "usedTypes": [
         "int32_t"
@@ -187,7 +187,7 @@
       "dh": "25761c7d"
     },
     {
-      "name": "AUTOMAP_SetFade",
+      "name": "SetFade",
       "address": "004576f0",
       "lines": [
         {
@@ -197,7 +197,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_SetFade",
+        "SetFade",
         "SRegSaveValue"
       ],
       "usedTypes": [
@@ -212,7 +212,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_GetCenters",
+      "name": "GetCenters",
       "address": "00457740",
       "lines": [
         {
@@ -222,7 +222,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_GetCenters"
+        "GetCenters"
       ],
       "usedTypes": [
         "int32_t"
@@ -230,7 +230,7 @@
       "dh": "45dc19e5"
     },
     {
-      "name": "AUTOMAP_SetCenters",
+      "name": "SetCenters",
       "address": "00457750",
       "lines": [
         {
@@ -240,7 +240,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_SetCenters",
+        "SetCenters",
         "SRegSaveValue"
       ],
       "usedTypes": [
@@ -255,7 +255,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_GetLeft",
+      "name": "GetLeft",
       "address": "00457770",
       "lines": [
         {
@@ -265,7 +265,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_GetLeft"
+        "GetLeft"
       ],
       "usedTypes": [
         "int32_t"
@@ -273,7 +273,7 @@
       "dh": "2d21daa1"
     },
     {
-      "name": "AUTOMAP_SetLeft",
+      "name": "SetLeft",
       "address": "00457780",
       "lines": [
         {
@@ -283,7 +283,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_SetLeft",
+        "SetLeft",
         "SRegSaveValue"
       ],
       "usedTypes": [
@@ -298,7 +298,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_GetParty",
+      "name": "GetParty",
       "address": "004577b0",
       "lines": [
         {
@@ -308,12 +308,12 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_GetParty"
+        "GetParty"
       ],
       "dh": "3b9b7aac"
     },
     {
-      "name": "AUTOMAP_SetParty",
+      "name": "SetParty",
       "address": "004577c0",
       "lines": [
         {
@@ -323,7 +323,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_SetParty",
+        "SetParty",
         "SRegSaveValue"
       ],
       "usedTypes": [
@@ -338,7 +338,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_GetPartyNames",
+      "name": "GetPartyNames",
       "address": "004577e0",
       "lines": [
         {
@@ -348,7 +348,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_GetPartyNames"
+        "GetPartyNames"
       ],
       "usedTypes": [
         "int32_t"
@@ -356,7 +356,7 @@
       "dh": "f2212b78"
     },
     {
-      "name": "AUTOMAP_SetPartyNames",
+      "name": "SetPartyNames",
       "address": "004577f0",
       "lines": [
         {
@@ -366,7 +366,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_SetPartyNames",
+        "SetPartyNames",
         "SRegSaveValue"
       ],
       "usedTypes": [
@@ -406,7 +406,7 @@
       "namespace": "D2Client::UI::Automap"
     },
     {
-      "name": "AUTOMAP_RotateCellRight",
+      "name": "RotateCellRight",
       "address": "00457860",
       "lines": [
         {
@@ -416,7 +416,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_RotateCellRight",
+        "RotateCellRight",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -439,7 +439,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_RotateCellLeft",
+      "name": "RotateCellLeft",
       "address": "004578b0",
       "lines": [
         {
@@ -449,7 +449,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_RotateCellLeft",
+        "RotateCellLeft",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -472,7 +472,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_RebalanceTreeRight",
+      "name": "RebalanceTreeRight",
       "address": "00457900",
       "lines": [
         {
@@ -482,8 +482,8 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_RebalanceTreeRight",
-        "AUTOMAP_RotateCellRight",
+        "RebalanceTreeRight",
+        "RotateCellRight",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -502,7 +502,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_RebalanceTreeLeft",
+      "name": "RebalanceTreeLeft",
       "address": "004579e0",
       "lines": [
         {
@@ -512,8 +512,8 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_RebalanceTreeLeft",
-        "AUTOMAP_RotateCellLeft",
+        "RebalanceTreeLeft",
+        "RotateCellLeft",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -532,7 +532,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00457ac0",
+      "name": "CompareCells",
       "address": "00457ac0",
       "lines": [
         {
@@ -542,7 +542,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "Unreferenced_00457ac0"
+        "CompareCells"
       ],
       "usedTypes": [
         "D2AutomapCellStrc"
@@ -560,7 +560,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_InsertCellIntoTree",
+      "name": "InsertCellIntoTree",
       "address": "00457b00",
       "lines": [
         {
@@ -570,9 +570,9 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_InsertCellIntoTree",
-        "AUTOMAP_RebalanceTreeRight",
-        "AUTOMAP_RebalanceTreeLeft"
+        "InsertCellIntoTree",
+        "RebalanceTreeRight",
+        "RebalanceTreeLeft"
       ],
       "usedTypes": [
         "D2AutomapCellStrc",
@@ -592,7 +592,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_AllocCell",
+      "name": "AllocCell",
       "address": "00457c30",
       "lines": [
         {
@@ -602,7 +602,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_AllocCell",
+        "AllocCell",
         "AllocClientMemory",
         "memset"
       ],
@@ -615,7 +615,7 @@
       "dh": "27243c08"
     },
     {
-      "name": "AUTOMAP_RevealTile",
+      "name": "sRevealTile",
       "address": "00457cf0",
       "lines": [
         {
@@ -625,15 +625,15 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_RevealTile",
+        "sRevealTile",
         "LevelDefsGetLevelType",
         "GetOrientation",
         "GetIndex",
         "GetSubIndex",
         "GetRandomCellNo",
-        "AUTOMAP_AllocCell",
+        "AllocCell",
         "CoordsMiniMapToScreen",
-        "AUTOMAP_InsertCellIntoTree",
+        "InsertCellIntoTree",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -662,7 +662,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_AddCellByCoords",
+      "name": "AddCellByCoords",
       "address": "00457e40",
       "lines": [
         {
@@ -672,9 +672,9 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_AddCellByCoords",
-        "AUTOMAP_AllocCell",
-        "AUTOMAP_InsertCellIntoTree"
+        "AddCellByCoords",
+        "AllocCell",
+        "InsertCellIntoTree"
       ],
       "usedTypes": [
         "D2AutomapCellStrc",
@@ -706,7 +706,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_AddCellForUnit",
+      "name": "sAddCellForUnit",
       "address": "00457e80",
       "lines": [
         {
@@ -716,11 +716,11 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_AddCellForUnit",
-        "AUTOMAP_AllocCell",
+        "sAddCellForUnit",
+        "AllocCell",
         "GetScreenX",
         "GetScreenY",
-        "AUTOMAP_InsertCellIntoTree",
+        "InsertCellIntoTree",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -749,7 +749,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_GetMapFileHandle",
+      "name": "GetMapFileHandle",
       "address": "00457f40",
       "lines": [
         {
@@ -759,7 +759,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_GetMapFileHandle",
+        "GetMapFileHandle",
         "memset",
         "GetAndCreateSavePath",
         "sprintf",
@@ -780,7 +780,7 @@
       "dh": "9021aa76"
     },
     {
-      "name": "AUTOMAP_SaveLayerToFile",
+      "name": "sSaveLayerToFile",
       "address": "00458200",
       "lines": [
         {
@@ -790,8 +790,8 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_SaveLayerToFile",
-        "AUTOMAP_GetMapFileHandle",
+        "sSaveLayerToFile",
+        "GetMapFileHandle",
         "memset",
         "ReadFileThunk",
         "Win32SetFilePointer",
@@ -810,7 +810,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_CalcCellTreeSize",
+      "name": "CalcCellTreeSize",
       "address": "00458440",
       "lines": [
         {
@@ -820,7 +820,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_CalcCellTreeSize"
+        "CalcCellTreeSize"
       ],
       "usedTypes": [
         "D2AutomapCellStrc",
@@ -839,7 +839,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_SerializeCellTree",
+      "name": "SerializeCellTree",
       "address": "00458470",
       "lines": [
         {
@@ -849,7 +849,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_SerializeCellTree"
+        "SerializeCellTree"
       ],
       "usedTypes": [
         "D2AutomapCellStrc"
@@ -863,7 +863,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_SaveCurrentLayer",
+      "name": "SaveCurrentLayer",
       "address": "004584c0",
       "lines": [
         {
@@ -873,11 +873,11 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_SaveCurrentLayer",
-        "AUTOMAP_CalcCellTreeSize",
+        "SaveCurrentLayer",
+        "CalcCellTreeSize",
         "AllocClientMemory",
-        "AUTOMAP_SerializeCellTree",
-        "AUTOMAP_SaveLayerToFile",
+        "SerializeCellTree",
+        "sSaveLayerToFile",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -887,7 +887,7 @@
       "dh": "a30a7dc2"
     },
     {
-      "name": "AUTOMAP_FreeCurrentLayerCells",
+      "name": "FreeCurrentLayerCells",
       "address": "00458680",
       "lines": [
         {
@@ -897,7 +897,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_FreeCurrentLayerCells",
+        "FreeCurrentLayerCells",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -907,7 +907,7 @@
       "dh": "9d5c2d93"
     },
     {
-      "name": "AUTOMAP_InvalidateLayerEntry",
+      "name": "sInvalidateLayerEntry",
       "address": "004586e0",
       "lines": [
         {
@@ -917,7 +917,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_InvalidateLayerEntry",
+        "sInvalidateLayerEntry",
         "Win32SetFilePointer",
         "WriteFileThunk"
       ],
@@ -942,7 +942,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_LoadLayerFromFile",
+      "name": "LoadLayerFromFile",
       "address": "00458750",
       "lines": [
         {
@@ -952,16 +952,16 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_LoadLayerFromFile",
-        "AUTOMAP_GetMapFileHandle",
+        "LoadLayerFromFile",
+        "GetMapFileHandle",
         "memset",
         "ReadFileThunk",
         "Win32SetFilePointer",
-        "AUTOMAP_InvalidateLayerEntry",
+        "sInvalidateLayerEntry",
         "Win32CloseHandle",
         "AllocClientMemory",
-        "AUTOMAP_AllocCell",
-        "AUTOMAP_InsertCellIntoTree",
+        "AllocCell",
+        "InsertCellIntoTree",
         "FreeClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -977,7 +977,7 @@
       "dh": "77a6693f"
     },
     {
-      "name": "AUTOMAP_SwitchLayer",
+      "name": "SwitchLayer",
       "address": "00458cd0",
       "lines": [
         {
@@ -987,10 +987,10 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_SwitchLayer",
-        "AUTOMAP_SaveCurrentLayer",
-        "AUTOMAP_FreeCurrentLayerCells",
-        "AUTOMAP_LoadLayerFromFile"
+        "SwitchLayer",
+        "SaveCurrentLayer",
+        "FreeCurrentLayerCells",
+        "LoadLayerFromFile"
       ],
       "usedTypes": [
         "D2AutomapLayerStrc"
@@ -1004,7 +1004,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_AllocLayer",
+      "name": "AllocLayer",
       "address": "00458cf0",
       "lines": [
         {
@@ -1014,7 +1014,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_AllocLayer",
+        "AllocLayer",
         "AllocClientMemory"
       ],
       "usedTypes": [
@@ -1030,7 +1030,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_AddLayer",
+      "name": "sAddLayer",
       "address": "00458d40",
       "lines": [
         {
@@ -1040,11 +1040,11 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_AddLayer",
+        "sAddLayer",
         "AllocClientMemory",
-        "AUTOMAP_SaveCurrentLayer",
-        "AUTOMAP_FreeCurrentLayerCells",
-        "AUTOMAP_LoadLayerFromFile"
+        "SaveCurrentLayer",
+        "FreeCurrentLayerCells",
+        "LoadLayerFromFile"
       ],
       "usedTypes": [
         "D2AutomapLayerStrc",
@@ -1059,7 +1059,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_RevealUnitsInRoom",
+      "name": "RevealUnitsInRoom",
       "address": "00458dc0",
       "lines": [
         {
@@ -1069,11 +1069,11 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_RevealUnitsInRoom",
+        "RevealUnitsInRoom",
         "ObjectsGetLine",
         "DrlgRoomGetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
-        "AUTOMAP_AddCellForUnit"
+        "sAddCellForUnit"
       ],
       "usedTypes": [
         "D2AutomapCellStrc *",
@@ -1096,7 +1096,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_RevealRoom",
+      "name": "RevealRoom",
       "address": "00458f40",
       "lines": [
         {
@@ -1106,12 +1106,12 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_RevealRoom",
+        "RevealRoom",
         "GetRoomExFromRoom",
         "DrlgRoomGetFloorTilesFromRoom",
-        "AUTOMAP_RevealTile",
+        "sRevealTile",
         "DrlgRoomGetWallTilesFromRoom",
-        "AUTOMAP_RevealUnitsInRoom"
+        "RevealUnitsInRoom"
       ],
       "usedTypes": [
         "D2AutomapLayerStrc",
@@ -1138,7 +1138,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_Update",
+      "name": "AutoMapUpdate",
       "address": "00459020",
       "lines": [
         {
@@ -1148,7 +1148,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_Update",
+        "AutoMapUpdate",
         "GetPlayerUnit_UI",
         "GetScreenX",
         "GetScreenY",
@@ -1156,8 +1156,8 @@
         "DrlgRoomGetAdjacentRoomsList",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelDefsGetLine",
-        "AUTOMAP_AddLayer",
-        "AUTOMAP_RevealRoom",
+        "sAddLayer",
+        "RevealRoom",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1175,7 +1175,7 @@
       "dh": "662ca19c"
     },
     {
-      "name": "AUTOMAP_SetRefreshDelay",
+      "name": "SetRefreshDelay",
       "address": "00459140",
       "lines": [
         {
@@ -1185,12 +1185,12 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_SetRefreshDelay"
+        "SetRefreshDelay"
       ],
       "dh": "6951a4fc"
     },
     {
-      "name": "AUTOMAP_RevealRoomCallback",
+      "name": "RevealRoomCallback",
       "address": "00459150",
       "lines": [
         {
@@ -1200,11 +1200,11 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_RevealRoomCallback",
+        "RevealRoomCallback",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelDefsGetLine",
-        "AUTOMAP_AddLayer",
-        "AUTOMAP_RevealRoom"
+        "sAddLayer",
+        "RevealRoom"
       ],
       "usedTypes": [
         "D2AutomapLayerStrc",
@@ -1220,7 +1220,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_RevealTownCallback",
+      "name": "AutoMapAddTown",
       "address": "004591a0",
       "lines": [
         {
@@ -1230,15 +1230,15 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_RevealTownCallback",
+        "AutoMapAddTown",
         "LevelDefsGetLine",
-        "AUTOMAP_AddLayer",
+        "sAddLayer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "CoordsMiniMapToScreen",
-        "AUTOMAP_AllocCell",
-        "AUTOMAP_InsertCellIntoTree"
+        "AllocCell",
+        "InsertCellIntoTree"
       ],
       "usedTypes": [
         "D2AutomapCellStrc",
@@ -1269,7 +1269,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_DrawCellTree",
+      "name": "DrawCellTree",
       "address": "00459440",
       "lines": [
         {
@@ -1279,12 +1279,12 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_DrawCellTree",
-        "DRAW_GetTypeOfBorder",
+        "DrawCellTree",
+        "DrawGetTypeOfBorder",
         "memset",
-        "AUTOMAP_GetFade",
+        "GetFade",
         "GetPlayerUnit_UI",
-        "HIREABLE_IsNotInMercPurchaseMode",
+        "IsNotInMercPurchaseMode",
         "DrawSprite6"
       ],
       "usedTypes": [
@@ -1309,7 +1309,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_DrawMap",
+      "name": "DrawMap",
       "address": "00459700",
       "lines": [
         {
@@ -1319,11 +1319,11 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_DrawMap",
-        "DRAW_GetTypeOfBorder",
+        "DrawMap",
+        "DrawGetTypeOfBorder",
         "GetMouseXOffset",
         "GetMouseYOffset",
-        "AUTOMAP_DrawCellTree"
+        "DrawCellTree"
       ],
       "usedTypes": [
         "D2AutomapDrawCtxStrc",
@@ -1332,7 +1332,7 @@
       "dh": "42f58f04"
     },
     {
-      "name": "AUTOMAP_GetUnitColor",
+      "name": "sGetUnitColor",
       "address": "00459bc0",
       "lines": [
         {
@@ -1342,7 +1342,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_GetUnitColor",
+        "sGetUnitColor",
         "GetPlayerUnit_UI",
         "GetPlayerUnitPartyId",
         "GetOwnerGUID",
@@ -1379,7 +1379,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_DrawGamePassword",
+      "name": "DrawGamePassword",
       "address": "00459e90",
       "lines": [
         {
@@ -1389,7 +1389,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_DrawGamePassword",
+        "DrawGamePassword",
         "CLIENTMODE_GetGamePasswordPart1",
         "CLIENTMODE_GetGamePasswordPart3",
         "sprintf",
@@ -1408,7 +1408,7 @@
       "dh": "80210da5"
     },
     {
-      "name": "AUTOMAP_DrawExpansionTag",
+      "name": "DrawExpansionTag",
       "address": "00459ff0",
       "lines": [
         {
@@ -1418,7 +1418,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_DrawExpansionTag",
+        "DrawExpansionTag",
         "GetLocaleString",
         "strcpy",
         "DrawText0",
@@ -1431,7 +1431,7 @@
       "dh": "a47d757f"
     },
     {
-      "name": "AUTOMAP_DrawLevelName",
+      "name": "DrawLevelName",
       "address": "0045a050",
       "lines": [
         {
@@ -1441,10 +1441,10 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_DrawLevelName",
+        "DrawLevelName",
         "GetCurrentRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "CLIENT_GetLevelNameByLevelId",
+        "GetLevelNameByLevelId",
         "DrawText0",
         "D2WinFontDrawText"
       ],
@@ -1457,7 +1457,7 @@
       "dh": "71d288fb"
     },
     {
-      "name": "AUTOMAP_DrawVersion",
+      "name": "DrawVersion",
       "address": "0045a0a0",
       "lines": [
         {
@@ -1467,7 +1467,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_DrawVersion",
+        "DrawVersion",
         "SStrPrintf",
         "toUnicode",
         "DrawText0",
@@ -1480,7 +1480,7 @@
       "dh": "45d9c29d"
     },
     {
-      "name": "AUTOMAP_DrawServerIP",
+      "name": "DrawServerIP",
       "address": "0045a120",
       "lines": [
         {
@@ -1490,7 +1490,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_DrawServerIP",
+        "DrawServerIP",
         "GetLocalIp",
         "toUnicode",
         "DrawText0",
@@ -1503,7 +1503,7 @@
       "dh": "bc34aef3"
     },
     {
-      "name": "AUTOMAP_DrawDifficulty",
+      "name": "DrawDifficulty",
       "address": "0045a190",
       "lines": [
         {
@@ -1513,7 +1513,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_DrawDifficulty",
+        "DrawDifficulty",
         "GetDificulity",
         "GetLocaleString",
         "strlen",
@@ -1533,7 +1533,7 @@
       "dh": "fdb146ce"
     },
     {
-      "name": "Unreferenced_0045a280",
+      "name": "FreeDC6Sprites",
       "address": "0045a280",
       "lines": [
         {
@@ -1543,13 +1543,13 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "Unreferenced_0045a280",
+        "FreeDC6Sprites",
         "DC6_FreeAndDelete"
       ],
       "dh": "86e841d8"
     },
     {
-      "name": "AUTOMAP_LoadDC6Sprites",
+      "name": "LoadDC6Sprites",
       "address": "0045a2b0",
       "lines": [
         {
@@ -1559,7 +1559,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_LoadDC6Sprites",
+        "LoadDC6Sprites",
         "memset",
         "DC6_FreeAndDelete",
         "sprintf",
@@ -1573,7 +1573,7 @@
       "dh": "c5669670"
     },
     {
-      "name": "AUTOMAP_Init",
+      "name": "Init",
       "address": "0045a4c0",
       "lines": [
         {
@@ -1583,8 +1583,8 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_Init",
-        "AUTOMAP_LoadDC6Sprites",
+        "Init",
+        "LoadDC6Sprites",
         "SRegLoadValue"
       ],
       "usedTypes": [
@@ -1594,7 +1594,7 @@
       "dh": "a4670d17"
     },
     {
-      "name": "AUTOMAP_Free",
+      "name": "Free",
       "address": "0045a5c0",
       "lines": [
         {
@@ -1604,9 +1604,9 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_Free",
-        "AUTOMAP_SaveCurrentLayer",
-        "AUTOMAP_FreeCurrentLayerCells",
+        "Free",
+        "SaveCurrentLayer",
+        "FreeCurrentLayerCells",
         "DC6_FreeAndDelete",
         "FreeClientMemory"
       ],
@@ -1617,7 +1617,7 @@
       "dh": "6d902c61"
     },
     {
-      "name": "AUTOMAP_InitPaletteColors",
+      "name": "InitPaletteColors",
       "address": "0045a620",
       "lines": [
         {
@@ -1627,13 +1627,13 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_InitPaletteColors",
+        "InitPaletteColors",
         "GetColorFromCurrentPallete"
       ],
       "dh": "90687968"
     },
     {
-      "name": "AUTOMAP_GetMiniMapType",
+      "name": "GetMiniMapType",
       "address": "0045a710",
       "lines": [
         {
@@ -1643,12 +1643,12 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_GetMiniMapType"
+        "GetMiniMapType"
       ],
       "dh": "9c367993"
     },
     {
-      "name": "AUTOMAP_SetMiniMapType",
+      "name": "SetMiniMapType",
       "address": "0045a720",
       "lines": [
         {
@@ -1658,9 +1658,9 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_SetMiniMapType",
-        "AUTOMAP_LoadDC6Sprites",
-        "AUTOMAP_CenterOnPlayer"
+        "SetMiniMapType",
+        "LoadDC6Sprites",
+        "CenterOnPlayer"
       ],
       "usedTypes": [
         "int32_t"
@@ -1674,7 +1674,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_DrawTextCentered",
+      "name": "sDrawTextCentered",
       "address": "0045a760",
       "lines": [
         {
@@ -1684,7 +1684,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_DrawTextCentered",
+        "sDrawTextCentered",
         "SetAndReturnLastFont",
         "memset",
         "toUnicode",
@@ -1718,7 +1718,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_DrawXMarker",
+      "name": "sDrawXMarker",
       "address": "0045a7f0",
       "lines": [
         {
@@ -1728,7 +1728,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_DrawXMarker",
+        "sDrawXMarker",
         "DrawLine"
       ],
       "usedTypes": [
@@ -1752,7 +1752,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_DrawUnitMarker",
+      "name": "sDrawUnitMarker",
       "address": "0045a860",
       "lines": [
         {
@@ -1762,16 +1762,16 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_DrawUnitMarker",
+        "sDrawUnitMarker",
         "IsActive",
         "StatsGetState",
-        "AUTOMAP_GetUnitColor",
+        "sGetUnitColor",
         "GetScreenX",
         "GetScreenY",
-        "AUTOMAP_DrawXMarker",
+        "sDrawXMarker",
         "GetPlayerUnit_UI",
         "GetPlayerData",
-        "AUTOMAP_DrawTextCentered",
+        "sDrawTextCentered",
         "SetAndReturnLastFont",
         "GetLocaleString",
         "DrawText0",
@@ -1803,7 +1803,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_DrawPartyMember",
+      "name": "sDrawPartyMember",
       "address": "0045ab60",
       "lines": [
         {
@@ -1813,7 +1813,7 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_DrawPartyMember",
+        "sDrawPartyMember",
         "GetPlayerUnit_UI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
@@ -1823,7 +1823,7 @@
         "CoordsMapToScreen",
         "DrawLine",
         "GetRosterName",
-        "AUTOMAP_DrawTextCentered"
+        "sDrawTextCentered"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1842,7 +1842,7 @@
       ]
     },
     {
-      "name": "AUTOMAP_DrawPlayersAndParty",
+      "name": "DrawPlayersAndParty",
       "address": "0045ac90",
       "lines": [
         {
@@ -1852,16 +1852,16 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_DrawPlayersAndParty",
+        "DrawPlayersAndParty",
         "GetNextRosterPlayer",
         "GetPlayerUnit_UI",
         "UnitGetRoom",
         "DrlgRoomGetAdjacentRoomsList",
-        "AUTOMAP_DrawUnitMarker",
+        "sDrawUnitMarker",
         "GetRosterPartyId",
         "GetRosterGUID",
         "UNITS_FindClientSideUnit",
-        "AUTOMAP_DrawPartyMember"
+        "sDrawPartyMember"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1875,7 +1875,7 @@
       "dh": "c5d7e3ad"
     },
     {
-      "name": "AUTOMAP_Draw",
+      "name": "Draw",
       "address": "0045ad60",
       "lines": [
         {
@@ -1885,21 +1885,21 @@
       ],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_Draw",
+        "Draw",
         "GetPlayerUnit_Net",
         "UnitGetRoom",
-        "AUTOMAP_SetupPosition",
-        "AUTOMAP_DrawMap",
-        "AUTOMAP_DrawPlayersAndParty",
+        "InitPosition",
+        "DrawMap",
+        "DrawPlayersAndParty",
         "CLIENT_GetD2GSGameType",
         "SetAndReturnLastFont",
-        "AUTOMAP_DrawGamePassword",
-        "AUTOMAP_DrawLevelName",
-        "AUTOMAP_DrawVersion",
-        "AUTOMAP_DrawDifficulty",
-        "AUTOMAP_DrawServerIP",
+        "DrawGamePassword",
+        "DrawLevelName",
+        "DrawVersion",
+        "DrawDifficulty",
+        "DrawServerIP",
         "CLIENT_CheckExpansion",
-        "AUTOMAP_DrawExpansionTag"
+        "DrawExpansionTag"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1910,12 +1910,12 @@
       "dh": "66e4d455"
     },
     {
-      "name": "AUTOMAP_GetParty_ForEscMenuItem",
+      "name": "GetPartyForEscMenuItem",
       "address": "0047d4b0",
       "lines": [],
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
-        "AUTOMAP_GetParty"
+        "GetParty"
       ]
     }
   ]

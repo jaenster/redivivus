@@ -437,7 +437,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     // freeslot <itemguid>: take an inventory item to the cursor (C->S 0x19) and drop it to the
     // ground (C->S 0x17). Both are [op:1][itemGUID:u32], the same packets the panel would send.
     // The shop refuses a purchase with "not enough free space" when the grid is full, and the
-    // panel's own input layer is dead (INV_HandleShopLeftClick has zero xrefs), so this is the
+    // panel's own input layer is dead (HandleShopLeftClick has zero xrefs), so this is the
     // only way to open a slot without hand-editing inventory state.
     if (!strncmp(line, "freeslot ", 9)) {
         int nGuid = 0;
@@ -560,7 +560,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             "\"head\":\"0x%p\",\"cur\":\"0x%p\",\"fade\":%d,\"zoom\":%d,\"scrollx\":%d,\"scrolly\":%d}",
             nLayers, nFloors, nWalls, nObjects, nExtras, nMaxDepth,
             (void*)D2Client::UI::Automap::sgpAutomapLayer, (void*)D2Client::UI::Automap::AUTOMAP_GetCurrentLayerForDebug(),
-            (int)D2Client::UI::Automap::AUTOMAP_GetFade(), (int)D2Client::UI::Automap::nAutoMapZoomDivisor,
+            (int)D2Client::UI::Automap::GetFade(), (int)D2Client::UI::Automap::nAutoMapZoomDivisor,
             (int)D2Client::UI::Automap::nAutoMapScrollX, D2Client::UI::Automap::AUTOMAP_GetScrollY());
         lstrcpynA(reply, amOut, replyMax);
         return;
@@ -1013,8 +1013,8 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         int aType[24] = { 0 }, aNeg[24] = { 0 }, aOn[24] = { 0 }, aNoLayer[24] = { 0 }, nRooms = 0, nTiles = 0, nOther = 0;
         // nScreenX/Y on a tile are ABSOLUTE iso coords; subtract the camera origin to get
         // viewport coords, the same offsets the click path uses.
-        int nOffX = D2Client::UI::Path::DRAW_GetWorldOffsetX();
-        int nOffY = D2Client::UI::Path::DRAW_GetWorldOffsetY();
+        int nOffX = D2Client::UI::Path::DrawGetWorldOffsetX();
+        int nOffY = D2Client::UI::Path::DrawGetWorldOffsetY();
         int aMinX[24], aMaxX[24], aMinY[24], aMaxY[24], aMinH[24], aMaxH[24];
         int aRejX[24] = { 0 }, aRejY[24] = { 0 }, aRejG[24] = { 0 }, aPass[24] = { 0 };
         int aMinR[24], aMaxR[24];
@@ -1421,7 +1421,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             bUsableL, nCodeL,
             pLeft ? (int)D2Client::UNIT::PlrSkills::PLRSKILLS_CanUseSkillCheck(pPl, pLeft) : -1,
             (int)D2Client::Cursor::GetMouseX(), (int)D2Client::Cursor::GetMouseY(),
-            (int)D2Client::UI::ui::DRAW_GetBottomPanelY());
+            (int)D2Client::UI::ui::DrawGetBottomPanelY());
         lstrcpynA(reply, whyOut, replyMax);
         return;
     }
@@ -2401,8 +2401,8 @@ static void DumpAllThreads(void) {
 // windowed test configuration, and `persp` in the reply says so rather than silently
 // reporting coordinates that are 40 pixels out.
 static int UnitsReply(char* out, int outMax, int nWantType) {
-    const int nOffX = D2Client::UI::Path::DRAW_GetWorldOffsetX();
-    const int nOffY = D2Client::UI::Path::DRAW_GetWorldOffsetY();
+    const int nOffX = D2Client::UI::Path::DrawGetWorldOffsetX();
+    const int nOffY = D2Client::UI::Path::DrawGetWorldOffsetY();
     const int bPersp = (int)D2gfx::D2GFX::IsPerspectiveActive();
 
     // Both tables are walked and tagged. `UNITS_FindClientSideUnit` reads
@@ -2662,8 +2662,8 @@ extern "C" void D2CONTROL_Pump(void) {
                 // centre of the 800x600 client. Running CoordsMapToScreen on top of that
                 // (as d2bs does against the real D2COMMON export) double-converts and lands
                 // the click at -1292608,560644.
-                int32_t cx = D2Common::Units::GetScreenX(pTarget) - D2Client::UI::Path::DRAW_GetWorldOffsetX();
-                int32_t cy = D2Common::Units::GetScreenY(pTarget) - D2Client::UI::Path::DRAW_GetWorldOffsetY();
+                int32_t cx = D2Common::Units::GetScreenX(pTarget) - D2Client::UI::Path::DrawGetWorldOffsetX();
+                int32_t cy = D2Common::Units::GetScreenY(pTarget) - D2Client::UI::Path::DrawGetWorldOffsetY();
                 // SetSelectedUnit_I is file-static in Select.cpp (the original passes pUnit in
                 // EAX), so select through its public caller and put the hover lock back.
                 BOOL bCanSelect = D2Client::_Selection::bCanSelectUnit;
@@ -2683,7 +2683,7 @@ extern "C" void D2CONTROL_Pump(void) {
             D2Client::UNIT::Player::ClickMap((int32_t)a.wp, a.x, a.y, 0);
             D2TraceFmt("CLICKMAP-CMD type=%d at %d,%d mouse=%d,%d panelY=%d", (int)a.wp, a.x, a.y,
                        (int)D2Client::Cursor::GetMouseX(), (int)D2Client::Cursor::GetMouseY(),
-                       (int)D2Client::UI::ui::DRAW_GetBottomPanelY());
+                       (int)D2Client::UI::ui::DrawGetBottomPanelY());
         } else if (a.kind == 6) {
             D2Client::UNIT::UnitMode::UNITMODE_ExecuteSkillAction(
                 (eD2UnitModeAction)(int)a.wp, D2Client::UNIT::Player::GetPlayerUnit_UI(), a.x, a.y, 0);
@@ -2766,7 +2766,7 @@ extern "C" void D2CONTROL_Pump(void) {
         D2Client::UI::npcmenu::gNpcMenuState.nTransactionType = (uint32_t)g_reqTxType;   // 1 buy, 2 sell, 3 gamble
         D2Client::UI::npcmenu::gnNpcMenuTransactionItemGUID = (uint32_t)nBuy;
         D2Client::UI::npcmenu::gbNpcMenuTransactionPending = 1;
-        D2Client::UI::npcmenu::NPCMENU_ExecuteShopTransaction(0, 0);
+        D2Client::UI::npcmenu::ExecuteShopTransaction(0, 0);
     }
 }
 #endif // REDIVIVUS_DEV

@@ -280,8 +280,8 @@ void __fastcall SKILL_DrawChargeTrail(D2UnitStrc * pUnit, uint32_t nGamma, int32
       pUnit->nGfxCurrentFrame = nFrame << 8;
       if (bPerspective) {
         D2gfx::D2GFX::PerspecitveScalePosition(D2Common::Units::GetPrecisionX(pUnit), D2Common::Units::GetPrecisionY(pUnit), 0x60, &nDrawX, &nDrawY, 0);
-        nDrawX += UI::Path::DRAW_GetWorldOffsetX();
-        nDrawY += UI::Path::DRAW_GetWorldOffsetY();
+        nDrawX += UI::Path::DrawGetWorldOffsetX();
+        nDrawY += UI::Path::DrawGetWorldOffsetY();
       } else {
         nDrawX = nScreenX;
         nDrawY = nScreenY;

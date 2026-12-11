@@ -52,7 +52,7 @@ void __fastcall AddMercForHireToGlobalList(D2GSPacketSrv0x4E * pPacket) {
 }
 
 // 1.14d mac: 000c5ea3
-void __fastcall NET_D2GS_CLIENT_Incoming0x4F_INITMERCENARYLIST(char * pBytes) {
+void __fastcall SCmdInitMercenaryList(char * pBytes) {
     gNpcMenuState.aMercForHire[0].bActive = 0;
     gNpcMenuState.aMercForHire[1].bActive = 0;
     gNpcMenuState.aMercForHire[2].bActive = 0;
@@ -66,12 +66,12 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x4F_INITMERCENARYLIST(char * pBytes) {
 }
 
 // 1.14d mac: 000c8d0e
-D2BitBufferStrc * __stdcall NPCMENU_GetGameQuestRecord() {
+D2BitBufferStrc * __stdcall GetGameQuestRecord() {
     return gNpcMenuState.pGameQuestRecord;
 }
 
 // 1.14d mac: 000c8d62
-void __fastcall NPCMENU_SetSelectedMercIndex(uint16_t wMercNameId) {
+void __fastcall SetSelectedMercIndex(uint16_t wMercNameId) {
     D2MercForHire* pMercEntry = gNpcMenuState.aMercForHire;
     do {
       if (pMercEntry->nNameStringId == wMercNameId) {
@@ -81,11 +81,11 @@ void __fastcall NPCMENU_SetSelectedMercIndex(uint16_t wMercNameId) {
       pMercEntry++;
     } while ((intptr_t)pMercEntry < (intptr_t)((char*)&gNpcMenuState.aMercForHire + sizeof(gNpcMenuState.aMercForHire)));
 
-    Hireables::UI_InitializeHirelingIconsUI();
+    Hireables::InitHirelingIconsUI();
 }
 
 // 1.14d mac: 000c8d6b
-void __fastcall NPCMENU_MercItemFoundCb(D2UnitStrc * pUnit) {
+void __fastcall MercItemFoundCallback(D2UnitStrc * pUnit) {
     if (!(pUnit && UnitGetClass(pUnit) == 0x13e && pUnit->eAnimMode.ePlayerMode == Walk)) {
       return;
     }
@@ -93,7 +93,7 @@ void __fastcall NPCMENU_MercItemFoundCb(D2UnitStrc * pUnit) {
     gnNpcMenuMercListCount = 1;
 }
 
-void __fastcall NPCMENU_HandleMercListPacket(D2GSPacketSrv0x8A * pPacket) {
+void __fastcall HandleMercListPacket(D2GSPacketSrv0x8A * pPacket) {
     D2UnitStrc* pInteractedNpc;
     D2UnitStrc* pUnit = UNIT::CUnit::UNITS_FindClientSideUnit(pPacket->nUnitGUID, (eD2UnitType)pPacket->nUnitType);
     if (!pUnit) {
@@ -140,7 +140,7 @@ void __fastcall NPCMENU_HandleMercListPacket(D2GSPacketSrv0x8A * pPacket) {
     }
 
     gnNpcMenuMercListCount = '\0';
-    UNIT::CUnit::CUNIT_IterateItemsWithCallback((fnUnitIterCallback)NPCMENU_MercItemFoundCb);
+    UNIT::CUnit::CUNIT_IterateItemsWithCallback((fnUnitIterCallback)MercItemFoundCallback);
     if (gnNpcMenuMercListCount != '\0') {
       return;
     }
@@ -148,7 +148,7 @@ void __fastcall NPCMENU_HandleMercListPacket(D2GSPacketSrv0x8A * pPacket) {
     Sound::SOUND_PlaySound(SOUND_MUSIC_QUEST_MEPHISTO | SOUND_EXPLOSION_LARGE_3, pUnit, 0, 0, 0);
 }
 
-void __stdcall NPCMENU_ResurrectMerc() {
+void __stdcall ResurrectMerc() {
     if (gNpcMenuState.pMercListDialog) {
       Dialog::FreeDialogStrc(gNpcMenuState.pMercListDialog);
       if (gNpcMenuState.pMercListBox) {
@@ -160,11 +160,11 @@ void __stdcall NPCMENU_ResurrectMerc() {
     }
 
     gNpcMenuState.nTransactionType = 5;
-    NPCMENU_ShowTransactionConfirmDialog();
+    ShowTransactionConfirmDialog();
 }
 
 // 1.14d mac: 000ca934
-int __stdcall NPCMENU_ShowMercResurrectDialog() {
+int __stdcall ShowMercResurrectDialog() {
     Sound::SOUND_PlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
     gnNpcMenuMercHireCost1 = vc8_thiscall(gNpcMenuState.pMercListBox->pVtable->GetValue)(gNpcMenuState.pMercListBox);
     gnNpcMenuMercHireCost2 = gNpcMenuState.nCurrentInteractedNpcGUID;
@@ -178,17 +178,17 @@ int __stdcall NPCMENU_ShowMercResurrectDialog() {
     }
 
     if (GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnit_UI(), 7, 0) == -1 && (!GAME::Game::CLIENT_CheckExpansion() || !GAME::RosterPets::CountRostersForUnitFilterBySkill(UNIT::Player::GetPlayerUnit_UI(), 7) && (uint16_t)nMercNameId == 0xffff)) {
-      NPCMENU_HireMerc();
+      HireMerc();
       return 0;
     }
 
-    NPCMENU_ResurrectMerc();
+    ResurrectMerc();
     return 0;
 }
 
 using ::D2Common::Units::GetTypeInline;
 using ::D2Common::Units::GetGUIDInline;
-void __fastcall MERC_ClearHireInventory(D2UnitStrc * pUnit) {
+void __fastcall ClearHireInventory(D2UnitStrc * pUnit) {
     D2UnitStrc* pCarried;
     gNpcMenuState.aMercForHire[0].bActive = 0;
     gNpcMenuState.aMercForHire[1].bActive = 0;

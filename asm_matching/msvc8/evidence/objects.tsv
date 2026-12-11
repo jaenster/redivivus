@@ -50,9 +50,9 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 004510b0	TSHashTableReuse<>::Destroy	D2Client/GAME/stpl_SGAMEDATA	convention	ecx			
 004510d0	TSHashTableReuse<>::ScalarDeletingDestructor	D2Client/GAME/stpl_SGAMEDATA	convention	ecx			
 00451100	TSHashTableReuse<>::Constructor	D2Client/GAME/stpl_SGAMEDATA	convention	ecx	Storm/_unnamespaced:1		
-004526c0	D2Client::UI::ui::UI_BuildUberBossImmunityString	D2Client/UI/ui	object	ebx	D2Client/UI/Draw:2	.\UI\ui.cpp	
-00453640	D2Client::UI::ui::UI_SetMultipleButtonKeyBindings	D2Client/UI/ui	object	esi	D2Client/UI/Draw:6		
-00456ee0	D2Client::UI::Draw::DRAW_UI	D2Client/UI/Draw	convention	ecx	D2Client/GAME/Game/Game:1		
+004526c0	D2Client::UI::ui::sBuildUberBossImmunityString	D2Client/UI/ui	object	ebx	D2Client/UI/Draw:2	.\UI\ui.cpp	
+00453640	D2Client::UI::ui::sSetMultipleButtonKeyBindings	D2Client/UI/ui	object	esi	D2Client/UI/Draw:6		
+00456ee0	D2Client::UI::Draw::UI	D2Client/UI/Draw	convention	ecx	D2Client/GAME/Game/Game:1		
 00463940	D2Client::UNIT::Player::FindUnit	D2Client/UNIT/Player	object	eax+ecx+edx	D2Client/UNIT/CUnit:3		
 00463a50	D2Client::UNIT::Player::InsertIntoHashTable	D2Client/UNIT/Player	object	esi	D2Client/UNIT/CUnit:2		
 00465400	D2Client::UNIT::CUnit::GetPlayerUnitPartyId	D2Client/UNIT/CUnit	object	eax	D2Client/GAME/Roster:2, D2Client/UI/Automap:6, D2Client/UI/Hireables:1		.\UI\automap.cpp
@@ -66,16 +66,16 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 00479bc0	D2Client::GAME::Roster::GetRosterPartyId	D2Client/GAME/Roster	object	eax	D2Client/GAME/RosterPets:2, D2Client/UI/Automap:2, D2Client/UI/Hireables:1, D2Client/UI/Party:7, D2Client/UI/ui:2		
 00479c00	D2Client::GAME::Roster::GetUnitPartyId	D2Client/GAME/Roster	object	eax	D2Client/UNIT/CUnit:1		
 0047c420	D2Client::UI::Chat::ChatCommandProcessor	D2Client/UI/Chat	convention	ecx			
-0047cc90	D2Client::UI::Chat::UI_SLIDER_GetValueFromPosition	D2Client/UI/Chat	object	eax+ecx+edx	D2Client/UI/EscMenu:2		
+0047cc90	D2Client::UI::Chat::sSliderGetValueFromPosition	D2Client/UI/Chat	object	eax+ecx+edx	D2Client/UI/EscMenu:2		
 004801c0	D2Client::Warden::Constructor	D2Client/Warden/WardenClient	convention	ecx			
 0048bbe0	D2Client::UI::Inv::CloseScrollOfWhatever	D2Client/UI/Inv	convention	ecx	D2Client/UI/Text:1		
-004a0050	D2Client::UI::Text::TEXT_OpenMessageLogDialog	D2Client/UI/Text	convention	ecx	D2Client/UI/Draw:1		
-004a4fa0	D2Client::UI::ui::UI_IsMouseOverActiveControlConfigButton	D2Client/UI/ui	object	eax+edi	D2Client/UI/ControlConfig:2		
-004aaaa0	D2Client::UI::SpellSel::SPELLSEL_DrawTabHeader	D2Client/UI/SpellSel	convention	ecx			
+004a0050	D2Client::UI::Text::OpenMessageLogDialog	D2Client/UI/Text	convention	ecx	D2Client/UI/Draw:1		
+004a4fa0	D2Client::UI::ui::IsMouseOverActiveControlConfigButton	D2Client/UI/ui	object	eax+edi	D2Client/UI/ControlConfig:2		
+004aaaa0	D2Client::UI::SpellSel::DrawTabHeader	D2Client/UI/SpellSel	convention	ecx			
 004ac7e0	D2Client::UNIT::MonUnique::CheckMonTypeForMonster	D2Client/UNIT/MonUnique	convention	ecx+edx	D2Client/UNIT/CUnit:2, D2Client/UNIT/Monster:7		
-004b1640	D2Client::UI::npcmenu::SetInteractedUnitInfo	D2Client/UI/npcmenu	object	eax	D2Client/UI/ui:2		
-004b1a10	D2Client::UI::npcmenu::inline_NPC_IsInteractableSideNpc	D2Client/UI/npcmenu	object	eax	D2Client/UI/ui:1		
-004b66b0	D2Client::UI::npcmenu::NPCMENU_HandleMenuSelection	D2Client/UI/npcmenu	object	esi	D2Client/UI/ui:1		
+004b1640	D2Client::UI::npcmenu::sSetInteractedUnitInfo	D2Client/UI/npcmenu	object	eax	D2Client/UI/ui:2		
+004b1a10	D2Client::UI::npcmenu::sInlineNPCIsInteractableSideNpc	D2Client/UI/npcmenu	object	eax	D2Client/UI/ui:1		
+004b66b0	D2Client::UI::npcmenu::sHandleMenuSelection	D2Client/UI/npcmenu	object	esi	D2Client/UI/ui:1		
 004ba020	D2Client::Sound::SOUND_UpdateAllChannels	D2Client/Sound/Sound	object	ebx	D2Client/Sound/SoundHdr:1		
 004baf20	D2Client::UI::Button::ButtonImplementation::Constructor	D2Client/UI/Button/ButtonImplementation	convention	ecx	D2Client/UI/Button/ButtonWrapper:1		
 004bb0f0	D2Client::UI::Button::ButtonWrapper::Constructor	D2Client/UI/Button/ButtonWrapper	convention	ecx	D2Client/UI/ui:2		.\UI\ui.cpp
@@ -100,8 +100,8 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 004bf530	D2Client::UI::ListBox::ListBoxImplementation::OnMouseUp	D2Client/UI/ListBox/ListBoxImplementation	convention	ecx			
 004bf650	D2Client::UI::ListBox::ListBoxImplementation::Constructor	D2Client/UI/ListBox/ListBoxImplementation	convention	ecx	D2Client/UI/ListBox/ListBoxWrapper:1		
 004bf8f0	D2Client::UI::ListBox::ListBoxWrapper::Constructor	D2Client/UI/ListBox/ListBoxWrapper	convention	ecx	D2Client/UI/Text:1, D2Client/UI/npcmenu:1		
-004bfa70	D2Client::ITEM_ToggleHandState	D2Client/D2Client	object	esi	D2Client/UI/UseItem:1, D2Client/UI/ui:1		.\UI\UseItem.cpp
-004c0550	D2Client::UI::ui::UI_HandleHoradricCubePacket	D2Client/UI/ui	object	ebx	D2Client/GAME/SCmd:1		
+004bfa70	D2Client::sItemToggleHandState	D2Client/D2Client	object	esi	D2Client/UI/UseItem:1, D2Client/UI/ui:1		.\UI\UseItem.cpp
+004c0550	D2Client::UI::ui::HandleHoradricCubePacket	D2Client/UI/ui	object	ebx	D2Client/GAME/SCmd:1		
 004db7b0	D2Client::Engine::GfxUtil::GFXUTIL_BuildCofParams	D2Client/Engine/GfxUtil	object	eax+ecx+edx	D2Client/D2Client:5	.\ENGINE\GfxUtil.cpp	
 004f5570	D2gfx::D2GFX::GetWindowSizeByResolutionMode	D2gfx/D2GFX	object	ebx+edi	D2Win/Src/D2WinMain:2		
 00515950	D2Sound::Src::D2SoundSmp::Set3DPosition	D2Sound/Src/D2SoundSmp	convention	ecx	D2Client/GAME/Sound:1		

@@ -1738,9 +1738,9 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0005d16b	0005d175	10	D2Client::FUN_0005d16b			6	
 0005d175	0005d17f	10	D2Client::FUN_0005d175			6	
 0005d17f	0005d184	5	D2Client::FUN_0005d17f			6	
-0005d184	0005d2d3	335	D2Client::UI::Draw::CLIENT_AdjustMemoryBudget		00457300		
-0005d2d3	0005d2fa	39	D2Client::UI::Draw::GFX_ShutdownSpriteCacheAndCofSystem		00457420		
-0005d2fa	0005d2ff	5	D2Client::UI::Draw::DRAW_NoOp		00457440		
+0005d184	0005d2d3	335	D2Client::UI::Draw::AdjustMemoryBudget		00457300		
+0005d2d3	0005d2fa	39	D2Client::UI::Draw::GfxShutdownSpriteCacheAndCofSystem		00457420		
+0005d2fa	0005d2ff	5	D2Client::UI::Draw::Unknown1		00457440		
 0005d300	0005d50f	527	D2Client::Sound::SoundHdr::SOUNDHDR_UpdateRegistryVersion		00482ca0		
 0005d528	0005d961	1081	D2Client::ExitGamePlayCutScene		00482ef0		
 0005d961	0005da07	166	D2Client::Sound::SOUND_LocalizeSoundPath		00482e30		
@@ -1848,7 +1848,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000639d6	000639f5	31	D2Client::UI::ui::GetMouseX		00468730		
 000639f5	00063a1d	40	D2Client::UI::ui::GetMouseY		00468740		
 00063a1d	00063ac8	171	D2Client::Engine::Cursor::CURSOR_SetPosition		00468770		
-00063ac8	00063acd	5	D2Client::UI::ui::nullSub_CharonGameDraw		00468820		
+00063ac8	00063acd	5	D2Client::UI::ui::Unknown4		00468820		
 00063acd	00063ade	17	D2Client::UI::ui::GetItemType		00468830		
 00063ade	00063c13	309	D2Client::UI::ui::UI_HandleMousePositionUpdate		00468840		
 00063c13	00063c51	62	D2Client::UI::ui::UI_HandleCursorMouseDown		00467ef0		
@@ -2425,14 +2425,14 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0007aacc	0007ab03	55	D2Client::GAME::SCmd::NET_D2GS_CLIENT_Incoming0xAE_WARDENDATA		0045f5f0		D2Client/GAME/SCmd.cpp
 0007ab03	0007ab34	49	D2Client::GAME::SCmd::ITEM_CltRecalcEquippedFromUnit		0045d3b0		D2Client/GAME/SCmd.cpp
 0007ab34	0007abab	119	D2Client::GAME::SCmd::SCMD_HandleStatChangeEffect		0045d4b0		D2Client/GAME/SCmd.cpp
-0007abae	0007abbf	17	D2Client::UI::Path::DRAW_GetTypeOfBorder		0045ae90		
+0007abae	0007abbf	17	D2Client::UI::Path::DrawGetTypeOfBorder		0045ae90		
 0007abbf	0007ad91	466	D2Client::UI::Path::TypeOfUiOverlayOverWorld		0045aea0		
 0007ada4	0007adb5	17	D2Client::CLIENT_GetMouseXOffset		0045afa0		
 0007adb5	0007adc6	17	D2Client::CLIENT_GetMouseYOffset		0045afb0		
-0007adc6	0007addd	23	D2Client::UI::Path::DRAW_GetWorldOffsetX		0045afc0		
-0007addd	0007adf1	20	D2Client::UI::Path::DRAW_GetWorldOffsetY		0045afd0		
+0007adc6	0007addd	23	D2Client::UI::Path::DrawGetWorldOffsetX		0045afc0		
+0007addd	0007adf1	20	D2Client::UI::Path::DrawGetWorldOffsetY		0045afd0		
 0007adf2	0007aeb0	190	D2Client::UI::Path::ConvertCoordToPerspectiveView		0045aff0		
-0007aeb1	0007af3f	142	D2Client::UI::Path::DRAW_UpdateMouseWorldOffsets		0045b440		
+0007aeb1	0007af3f	142	D2Client::UI::Path::DrawUpdateMouseWorldOffsets		0045b440		
 0007af3f	0007afb2	115	D2Client::GAME::Select::GetSelectedUnit		00467a10		
 0007afb2	0007afcb	25	D2Client::GAME::Select::ClearSelectedUnit		00466fe0		D2Client/UNIT/CUnit.cpp
 0007afcb	0007afdc	17	D2Client::GAME::Select::SELECT_GetConstant13_X		00466dc0		D2Client/UNIT/CUnit.cpp
@@ -2477,7 +2477,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0007eea6	0007ef17	113	D2Client::GetQuestAvailabilityByIndex		004b92e0		
 0007ef17	0007ef31	26	FUN_0007ef17		004b9320		
 0007ef31	0007ef4b	26	D2Client::NET_D2GS_CLIENT_Incoming0x89_QUESTEVENTTRIGGER		004b9330		
-0007ef4b	0007eff0	165	D2Client::UI::CmdTbl::CMD_InitKeyConfigUI		0046ae50		
+0007ef4b	0007eff0	165	D2Client::UI::CmdTbl::InitKeyConfigUI		0046ae50		
 0007eff0	0007f09c	172	D2Client::Source::ClientEngine::CLIENT_SpawnOverseerControlMissile		0046b3c0		
 0007f09c	0007f1ae	274	D2Client::Source::ClientEngine::CLIENT_SpawnAncientDeathMissile		0046b530		
 0007f1ae	0007f236	136	D2Client::Source::ClientEngine::HandleIncoming0x89		0046b630		
@@ -2842,45 +2842,45 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 00097922	00097937	21	D2Client::Sound::SOUND_DecreaseOffsetB				
 00097937	0009794c	21	D2Client::Sound::SOUND_IncreaseOffsetB				
 0009794c	00097951	5	D2Client::FUN_0009794c				
-00097951	000979d8	135	D2Client::UI::Automap::AUTOMAP_CenterOnPlayer		00457640		
-000979d8	00097b18	320	D2Client::UI::Automap::AUTOMAP_SetupPosition		00457520		
-00097b18	00097b63	75	D2Client::UI::Automap::AUTOMAP_GetFade		004576c0		
-00097b63	00097bda	119	D2Client::UI::Automap::AUTOMAP_SetFade		004576f0		
+00097951	000979d8	135	D2Client::UI::Automap::CenterOnPlayer		00457640		
+000979d8	00097b18	320	D2Client::UI::Automap::InitPosition		00457520		
+00097b18	00097b63	75	D2Client::UI::Automap::GetFade		004576c0		
+00097b63	00097bda	119	D2Client::UI::Automap::SetFade		004576f0		
 00097bda	00097beb	17	D2Client::AUTOMAP_GetAutoMapCenters		00457740		
-00097beb	00097c2f	68	D2Client::UI::Automap::AUTOMAP_SetCenters		00457750		
-00097c2f	00097c40	17	D2Client::UI::Automap::AUTOMAP_GetLeft		00457770		
-00097c40	00097c90	80	D2Client::UI::Automap::AUTOMAP_SetLeft		00457780		
-00097c90	00097ca1	17	D2Client::UI::Automap::AUTOMAP_GetParty		004577b0		
-00097ca1	00097ce5	68	D2Client::UI::Automap::AUTOMAP_SetParty		004577c0		
-00097ce5	00097cf6	17	D2Client::UI::Automap::AUTOMAP_GetPartyNames		004577e0		
-00097cf6	00097d3a	68	D2Client::UI::Automap::AUTOMAP_SetPartyNames		004577f0		
-00097d3a	00097e26	236	D2Client::UI::Automap::AUTOMAP_AllocCell	D2Client/UI/automap.cpp	00457c30		D2Client/UI/automap.cpp
-00097e26	00097f65	319	D2Client::UI::Automap::AUTOMAP_Update		00459020		D2Client/UI/automap.cpp
-00097f65	00098881	2332	D2Client::UI::Automap::AUTOMAP_AddLayer	D2Client/UI/automap.cpp	00458d40		D2Client/UI/automap.cpp
-00098881	00098a8d	524	D2Client::UI::Automap::AUTOMAP_RevealRoom		00458f40		D2Client/UI/automap.cpp
-00098a8d	00098aa2	21	D2Client::UI::Automap::AUTOMAP_SetRefreshDelay		00459140		D2Client/UI/automap.cpp
-00098aa2	00098b04	98	D2Client::UI::Automap::AUTOMAP_RevealRoomCallback		00459150		D2Client/UI/automap.cpp
-00098b04	00098dcc	712	D2Client::UI::Automap::AUTOMAP_RevealTownCallback		004591a0		D2Client/UI/automap.cpp
-00098dcc	0009a4e4	5912	D2Client::UI::Automap::AUTOMAP_Draw	D2Client/UI/automap.cpp	0045ad60		D2Client/UI/automap.cpp
-0009a4f4	0009a64d	345	D2Client::UI::Automap::AUTOMAP_Init		0045a4c0		D2Client/UI/automap.cpp
-0009a64d	0009a888	571	D2Client::UI::Automap::AUTOMAP_LoadDC6Sprites		0045a2b0		D2Client/UI/automap.cpp
-0009a888	0009a8f7	111	D2Client::UI::Automap::AUTOMAP_Free	D2Client/UI/automap.cpp	0045a5c0		D2Client/UI/automap.cpp
-0009a8f7	0009afa3	1708	D2Client::UI::Automap::AUTOMAP_SaveCurrentLayer	D2Client/UI/automap.cpp	004584c0		D2Client/UI/automap.cpp
-0009afa3	0009b048	165	D2Client::UI::Automap::AUTOMAP_FreeCurrentLayerCells	D2Client/UI/automap.cpp	00458680		D2Client/UI/automap.cpp
+00097beb	00097c2f	68	D2Client::UI::Automap::SetCenters		00457750		
+00097c2f	00097c40	17	D2Client::UI::Automap::GetLeft		00457770		
+00097c40	00097c90	80	D2Client::UI::Automap::SetLeft		00457780		
+00097c90	00097ca1	17	D2Client::UI::Automap::GetParty		004577b0		
+00097ca1	00097ce5	68	D2Client::UI::Automap::SetParty		004577c0		
+00097ce5	00097cf6	17	D2Client::UI::Automap::GetPartyNames		004577e0		
+00097cf6	00097d3a	68	D2Client::UI::Automap::SetPartyNames		004577f0		
+00097d3a	00097e26	236	D2Client::UI::Automap::AllocCell	D2Client/UI/automap.cpp	00457c30		D2Client/UI/automap.cpp
+00097e26	00097f65	319	D2Client::UI::Automap::AutoMapUpdate		00459020		D2Client/UI/automap.cpp
+00097f65	00098881	2332	D2Client::UI::Automap::sAddLayer	D2Client/UI/automap.cpp	00458d40		D2Client/UI/automap.cpp
+00098881	00098a8d	524	D2Client::UI::Automap::RevealRoom		00458f40		D2Client/UI/automap.cpp
+00098a8d	00098aa2	21	D2Client::UI::Automap::SetRefreshDelay		00459140		D2Client/UI/automap.cpp
+00098aa2	00098b04	98	D2Client::UI::Automap::RevealRoomCallback		00459150		D2Client/UI/automap.cpp
+00098b04	00098dcc	712	D2Client::UI::Automap::AutoMapAddTown		004591a0		D2Client/UI/automap.cpp
+00098dcc	0009a4e4	5912	D2Client::UI::Automap::Draw	D2Client/UI/automap.cpp	0045ad60		D2Client/UI/automap.cpp
+0009a4f4	0009a64d	345	D2Client::UI::Automap::Init		0045a4c0		D2Client/UI/automap.cpp
+0009a64d	0009a888	571	D2Client::UI::Automap::LoadDC6Sprites		0045a2b0		D2Client/UI/automap.cpp
+0009a888	0009a8f7	111	D2Client::UI::Automap::Free	D2Client/UI/automap.cpp	0045a5c0		D2Client/UI/automap.cpp
+0009a8f7	0009afa3	1708	D2Client::UI::Automap::SaveCurrentLayer	D2Client/UI/automap.cpp	004584c0		D2Client/UI/automap.cpp
+0009afa3	0009b048	165	D2Client::UI::Automap::FreeCurrentLayerCells	D2Client/UI/automap.cpp	00458680		D2Client/UI/automap.cpp
 0009b048	0009b082	58	D2Client::UI::Automap::AUTOMAP_FreeDC6Sprites		0045a280		D2Client/UI/automap.cpp
-0009b082	0009b1f9	375	D2Client::UI::Automap::AUTOMAP_InitPaletteColors		0045a620		D2Client/UI/automap.cpp
-0009b1f9	0009b20a	17	D2Client::UI::Automap::AUTOMAP_GetMiniMapType		0045a710		D2Client/UI/automap.cpp
-0009b20a	0009b247	61	D2Client::UI::Automap::AUTOMAP_SetMiniMapType		0045a720		D2Client/UI/automap.cpp
-0009b247	0009b271	42	D2Client::UI::Automap::AUTOMAP_CalcCellTreeSize		00458440		D2Client/UI/automap.cpp
-0009b271	0009b2c0	79	D2Client::UI::Automap::AUTOMAP_SerializeCellTree		00458470		D2Client/UI/automap.cpp
-0009b2c0	0009b79e	1206	D2Client::UI::Automap::AUTOMAP_GetMapFileHandle		00457f40		D2Client/UI/automap.cpp
-0009b79e	0009b88d	239	D2Client::UI::Automap::AUTOMAP_DrawTextCentered		0045a760		D2Client/UI/automap.cpp
-0009b88d	0009b92e	161	D2Client::UI::Automap::AUTOMAP_DrawXMarker		0045a7f0		D2Client/UI/automap.cpp
+0009b082	0009b1f9	375	D2Client::UI::Automap::InitPaletteColors		0045a620		D2Client/UI/automap.cpp
+0009b1f9	0009b20a	17	D2Client::UI::Automap::GetMiniMapType		0045a710		D2Client/UI/automap.cpp
+0009b20a	0009b247	61	D2Client::UI::Automap::SetMiniMapType		0045a720		D2Client/UI/automap.cpp
+0009b247	0009b271	42	D2Client::UI::Automap::CalcCellTreeSize		00458440		D2Client/UI/automap.cpp
+0009b271	0009b2c0	79	D2Client::UI::Automap::SerializeCellTree		00458470		D2Client/UI/automap.cpp
+0009b2c0	0009b79e	1206	D2Client::UI::Automap::GetMapFileHandle		00457f40		D2Client/UI/automap.cpp
+0009b79e	0009b88d	239	D2Client::UI::Automap::sDrawTextCentered		0045a760		D2Client/UI/automap.cpp
+0009b88d	0009b92e	161	D2Client::UI::Automap::sDrawXMarker		0045a7f0		D2Client/UI/automap.cpp
 0009b92e	0009bc97	873	D2Client::UI::Automap::AUTOMAP_DrawCells		00459440		D2Client/UI/automap.cpp
-0009bc97	0009c08a	1011	D2Client::UI::Automap::AUTOMAP_InsertCellIntoTree		00457b00		D2Client/UI/automap.cpp
-0009c08a	0009c234	426	D2Client::UI::Automap::AUTOMAP_RevealTile		00457cf0		D2Client/UI/automap.cpp
-0009c234	0009c34d	281	D2Client::UI::Automap::AUTOMAP_AddCellForUnit		00457e80		D2Client/UI/automap.cpp
-0009c34d	0009c40f	194	D2Client::UI::Automap::AUTOMAP_InvalidateLayerEntry		004586e0		
+0009bc97	0009c08a	1011	D2Client::UI::Automap::InsertCellIntoTree		00457b00		D2Client/UI/automap.cpp
+0009c08a	0009c234	426	D2Client::UI::Automap::sRevealTile		00457cf0		D2Client/UI/automap.cpp
+0009c234	0009c34d	281	D2Client::UI::Automap::sAddCellForUnit		00457e80		D2Client/UI/automap.cpp
+0009c34d	0009c40f	194	D2Client::UI::Automap::sInvalidateLayerEntry		004586e0		
 0009c410	0009c4b2	162	ButtonImplementation::Constructor		004baf20		
 0009c4c4	0009c4de	26	ButtonImplementation::ScalarDeletingDestructor		004bafd0		
 0009c4de	0009c4e7	9	ButtonImplementation::~ButtonImplementation			15	
@@ -2914,43 +2914,43 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0009c93e	0009c95e	32	ButtonWrapper::OnLeftArrow		004baef0		
 0009c95e	0009c977	25	ButtonWrapper::GetValue		004baf00		
 0009c978	0009c998	32	ButtonWrapper::SetAccelerator		004baf10		
-0009c998	0009c9e9	81	D2Client::UI::ui::UI_DrawTextCentered		004a7080		
-0009c9e9	0009ca3d	84	D2Client::UI::ui::UI_AppendColorCodeToString		004a7660		
+0009c998	0009c9e9	81	D2Client::UI::ui::DrawTextCentered		004a7080		
+0009c9e9	0009ca3d	84	D2Client::UI::ui::AppendColorCodeToString		004a7660		
 0009ca3d	0009e2fe	6337	D2Client::UI::char::CHAR_DrawPanel		004a7d00		D2Client/UI/char.cpp
-0009e344	0009e52b	487	D2Client::UI::ui::UI_GetStatValueForDisplay		004a7340		
-0009e52b	0009e6ff	468	D2Client::UI::ui::INPUT_StatScreenMouseDown		004a7720		
-0009e6ff	0009e782	131	D2Client::UI::ui::INPUT_HighResLeftPanelClick		004a76c0		
-0009e782	0009e972	496	D2Client::UI::ui::INPUT_StatScreenMouseUp		004a78c0		
-0009e972	0009e977	5	D2Client::UI::ui::UI_ClearGoldStashMode		004a7a80		
+0009e344	0009e52b	487	D2Client::UI::ui::GetStatValueForDisplay		004a7340		
+0009e52b	0009e6ff	468	D2Client::UI::ui::InputStatScreenMouseDown		004a7720		
+0009e6ff	0009e782	131	D2Client::UI::ui::sInputHighResLeftPanelClick		004a76c0		
+0009e782	0009e972	496	D2Client::UI::ui::InputStatScreenMouseUp		004a78c0		
+0009e972	0009e977	5	D2Client::UI::ui::ClearGoldStashMode		004a7a80		
 0009e977	0009e97c	5	D2Client::UI::char::FUN_0009e977			6	D2Client/UI/char.cpp
-0009e97c	0009e9b8	60	D2Client::UI::ui::UI_PrecomputeStatDescriptionWidths		004a7aa0		
-0009e9b8	0009e9bd	5	D2Client::UI::ui::CHAR_FreePanelAssets_NoOp		004a7ad0		
-0009e9bd	0009ea1a	93	D2Client::UI::Chat::CHAT_InitIME		0047b090		
+0009e97c	0009e9b8	60	D2Client::UI::ui::PrecomputeStatDescriptionWidths		004a7aa0		
+0009e9b8	0009e9bd	5	D2Client::UI::ui::CharFreePanelAssetsNoOp		004a7ad0		
+0009e9bd	0009ea1a	93	D2Client::UI::Chat::InitIME		0047b090		
 0009ea1a	0009ebad	403	D2Client::CHAT_OnIMEInputText			0	
 0009ebad	0009ebfe	81	D2Client::CHAT_ShutdownInput			1	
-0009ebfe	0009ec03	5	D2Client::UI::Chat::CHAT_InitEmpty		0047b4d0		
+0009ebfe	0009ec03	5	D2Client::UI::Chat::InitEmpty2		0047b4d0		
 0009ec03	0009ec08	5	D2Client::FUN_0009ec03			6	
-0009ec08	0009efb8	944	D2Client::UI::Chat::DRAW_UI_ChatInput		0047b720		
-0009efb8	0009effb	67	D2Client::UI::Chat::CHAT_CheckChatboxBounds		0047bc70		
+0009ec08	0009efb8	944	D2Client::UI::Chat::DrawChatInput		0047b720		
+0009efb8	0009effb	67	D2Client::UI::Chat::CheckChatboxBounds		0047bc70		
 0009effb	0009f0f1	246	D2Client::CHAT_HandleHistoryKey		0047bca0		
 0009f0f1	0009f13d	76	D2Client::CHAT_StepHistoryIndex		0047ba80		
-0009f13d	0009fd27	3050	D2Client::UI::Chat::INPUT_HandleChatCharInput		0047ca70		
-0009fd27	0009fd63	60	D2Client::UI::Chat::CHAT_InitHistoryIndices		0047bd30		
-0009fd63	0009fdb6	83	D2Client::CHAT_ClearInput		0047bdc0		
-0009fdb6	000a01d3	1053	D2Client::UI::Chat::CHAT_ProcessBattleNetMessage		0047bdf0		
-000a01d3	000a024d	122	D2Client::UI::Chat::CHAT_CompareCaseInsensitive		0047b3b0		
+0009f13d	0009fd27	3050	D2Client::UI::Chat::InputHandleChatCharInput		0047ca70		
+0009fd27	0009fd63	60	D2Client::UI::Chat::InitHistoryIndices		0047bd30		
+0009fd63	0009fdb6	83	D2Client::ClearInput		0047bdc0		
+0009fdb6	000a01d3	1053	D2Client::UI::Chat::ProcessBattleNetMessage		0047bdf0		
+000a01d3	000a024d	122	D2Client::UI::Chat::sCompareCaseInsensitive		0047b3b0		
 000a024d	000a0289	60	D2Client::CHAT_GetTextAfterFirstSpace		0047c3f0		
-000a0289	000a04f0	615	D2Client::UI::Chat::CHAT_HandleWhisperCommand		0047c1f0		
-000a04f0	000a062c	316	D2Client::UI::Chat::CHAT_HandleResignCommand		0047c100		
+000a0289	000a04f0	615	D2Client::UI::Chat::sHandleWhisperCommand		0047c1f0		
+000a04f0	000a062c	316	D2Client::UI::Chat::sHandleResignCommand		0047c100		
 000a0630	000a07c5	405	D2Client::CHAT_StaticInitGlobals				
-000a07c8	000a0823	91	D2Client::UI::ui::UI_ToggleBeltRows		00468f00		
+000a07c8	000a0823	91	D2Client::UI::ui::ToggleBeltRows		00468f00		
 000a0823	000a084a	39	D2Client::CMD_ToggleCharScreen		00468940		
 000a084a	000a0871	39	D2Client::CMD_ToggleInventory		00468950		
 000a0871	000a08a1	48	D2Client::CMD_TogglePartyScreen		00468960		
 000a08a1	000a08c8	39	D2Client::CMD_ToggleMsgLog		00468980		
 000a08c8	000a08f1	41	D2Client::CMD_ToggleQuestLog		00468990		
 000a08f1	000a0921	48	D2Client::CMD_ToggleChatBox		004689b0		
-000a0921	000a09b9	152	D2Client::UI::ui::UI_ToggleHelpScreen		004689d0		
+000a0921	000a09b9	152	D2Client::UI::ui::ToggleHelpScreen		004689d0		
 000a09b9	000a09fc	67	D2Client::CMD_ToggleAutomap		00468a30		
 000a09fc	000a0a13	23	D2Client::CMD_AutomapCenterOnPlayer		00468a60		
 000a0a13	000a0a41	46	D2Client::CMD_AutomapCycleFade		00468a70		
@@ -2966,10 +2966,10 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000a0b1e	000a0b2c	14	D2Client::CMD_ActivateSkillSlot_F6		00468c80		
 000a0b2c	000a0b3a	14	D2Client::CMD_ActivateSkillSlot_F7		00468cb0		
 000a0b3a	000a0b48	14	D2Client::CMD_ActivateSkillSlot_F8		00468ce0		
-000a0b48	000a0b51	9	D2Client::thunk_CMD_UseBeltSlot1		00468f40		
-000a0b51	000a0b5a	9	D2Client::thunk_CMD_UseBeltSlot2		00468f50		
-000a0b5a	000a0b63	9	D2Client::thunk_CMD_UseBeltSlot3		00468f60		
-000a0b63	000a0b6c	9	D2Client::thunk_CMD_UseBeltSlot4		00468f70		
+000a0b48	000a0b51	9	D2Client::CmdUseBeltSlot1Thunk		00468f40		
+000a0b51	000a0b5a	9	D2Client::CmdUseBeltSlot2Thunk		00468f50		
+000a0b5a	000a0b63	9	D2Client::CmdUseBeltSlot3Thunk		00468f60		
+000a0b63	000a0b6c	9	D2Client::CmdUseBeltSlot4Thunk		00468f70		
 000a0b6c	000a0b8b	31	D2Client::thunk_NET_D2GS_CLIENT_Send_SHORT_Walk		00468f80		
 000a0b8b	000a0baa	31	D2Client::GAME::Msg::NET_SendPacket0x3f_0x1a		00468f90		
 000a0baa	000a0bc9	31	D2Client::thunk_NET_D2GS_CLIENT_Send_SHORT_WalkToEntity		00468fa0		
@@ -2977,18 +2977,18 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000a0be8	000a0c07	31	D2Client::thunk_NET_D2GS_CLIENT_Send_SHORT_RunToEntity		00468fc0		
 000a0c07	000a0c26	31	D2Client::thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLoc		00468fd0		
 000a0c26	000a0c45	31	D2Client::thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnEntity		00468fe0		
-000a0c45	000a0cbe	121	D2Client::UI::CmdTbl::CMD_ToggleRunMode		00469000		
+000a0c45	000a0cbe	121	D2Client::UI::CmdTbl::ToggleRunMode		00469000		
 000a0cbe	000a0d12	84	D2Client::CMD_StopRun		004691c0		
-000a0d12	000a0d32	32	D2Client::UI::CmdTbl::CMD_ToggleAlwaysRun		00469060		
-000a0d32	000a0d49	23	D2Client::UI::CmdTbl::CMD_SetClickModifier		00469080		
+000a0d12	000a0d32	32	D2Client::UI::CmdTbl::ToggleAlwaysRun		00469060		
+000a0d32	000a0d49	23	D2Client::UI::CmdTbl::SetClickModifier		00469080		
 000a0d49	000a0d60	23	D2Client::CMD_ClearClickModifier		00469200		
 000a0d60	000a0d87	39	D2Client::CMD_SetHoldAlt		00469090		
 000a0d87	000a0db2	43	D2Client::CMD_ReleaseHoldAltAndClearSelection		00469210		
 000a0db2	000a0dbb	9	D2Client::GAME::Game::thunk_GAMEDATA_CheckAutomapCenterOnLoad		004690a0		
-000a0dbb	000a0de4	41	D2Client::UI::CmdTbl::CMD_CyclePrevSkill		00469100		
-000a0de4	000a0e0d	41	D2Client::UI::CmdTbl::CMD_CycleNextSkill		00469120		
-000a0e0d	000a0e16	9	D2Client::UI::Text::thunk_TEXT_ClearChatMessages		004691b0		
-000a0e16	000a0e5a	68	D2Client::UI::CmdTbl::CMD_SwapWeaponSet		00469140		
+000a0dbb	000a0de4	41	D2Client::UI::CmdTbl::CyclePrevSkill		00469100		
+000a0de4	000a0e0d	41	D2Client::UI::CmdTbl::CycleNextSkill		00469120		
+000a0e0d	000a0e16	9	D2Client::UI::Text::ClearChatMessagesThunk		004691b0		
+000a0e16	000a0e5a	68	D2Client::UI::CmdTbl::SwapWeaponSet		00469140		
 000a0e5a	000a0e7a	32	D2Client::CMD_AutomapToggleLeft		00468ad0		
 000a0e7a	000a0e88	14	D2Client::CMD_ActivateSkillSlot_F9		00468d10		
 000a0e88	000a0e96	14	D2Client::CMD_ActivateSkillSlot_F10		00468d40		
@@ -2998,69 +2998,69 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000a0ec0	000a0ece	14	D2Client::CMD_ActivateSkillSlot_F14		00468e40		
 000a0ece	000a0edc	14	D2Client::CMD_ActivateSkillSlot_F15		00468e80		
 000a0edc	000a0eea	14	D2Client::CMD_ActivateSkillSlot_F16		00468ec0		
-000a0eea	000a0f45	91	D2Client::UI::CmdTbl::CMD_ToggleMercInventory		00469170		
+000a0eea	000a0f45	91	D2Client::UI::CmdTbl::ToggleMercInventory		00469170		
 000a0f45	000a0f64	31	D2Client::thunk_NET_D2GS_CLIENT_Send_SHORT_LeftSkillOnLocEx		00468ff0		
-000a0f64	000a0fcb	103	D2Client::UI::CmdTbl::CMD_ShowEscMenu		004690b0		
+000a0f64	000a0fcb	103	D2Client::UI::CmdTbl::ShowEscMenu		004690b0		
 000a0fcb	000a1020	85	D2Client::CMD_RunMiddleButtonDownBinding		00469230		
 000a1020	000a1075	85	D2Client::CMD_RunMiddleButtonUpBinding		00469270		
-000a1075	000a10ca	85	D2Client::CMD_InvokeCallback_0x1152		004692b0		
+000a1075	000a10ca	85	D2Client::InvokeCallback0x1152		004692b0		
 000a10ca	000a111f	85	D2Client::CMD_RunXButton1UpBinding		004692f0		
 000a111f	000a1174	85	D2Client::CMD_RunXButton2DownBinding		00469330		
 000a1174	000a11c9	85	D2Client::CMD_RunXButton2UpBinding		00469370		
 000a11c9	000a1264	155	D2Client::CMD_RunMouseWheelBinding		004693b0		
-000a1267	000a13ea	387	D2Client::UI::CmdTbl::CMD_LoadUserKeyBindings		0046aae0		
-000a13ea	000a14d8	238	D2Client::UI::CmdTbl::CMD_ToggleKeyConfigMode		0046aa20		D2Client/UI/CmdTbl.cpp
+000a1267	000a13ea	387	D2Client::UI::CmdTbl::LoadUserKeyBindings		0046aae0		
+000a13ea	000a14d8	238	D2Client::UI::CmdTbl::ToggleKeyConfigMode		0046aa20		D2Client/UI/CmdTbl.cpp
 000a14d8	000a14f7	31	D2Client::UI::CmdTbl::CMD_DisableKeyConfigMode			0	D2Client/UI/CmdTbl.cpp
-000a14f7	000a1800	747	D2Client::UI::CmdTbl::CMD_ResetKeyBindingsToDefaults	D2Client/UI/CmdTbl.cpp	00469a60		D2Client/UI/CmdTbl.cpp
-000a1800	000a194c	332	D2Client::CMD_RebuildDerivedBindings		004694a0		D2Client/UI/CmdTbl.cpp
-000a1960	000a199c	60	D2Client::UI::CmdTbl::CMD_GetKeyForCommand		00469aa0		
+000a14f7	000a1800	747	D2Client::UI::CmdTbl::ResetKeyBindingsToDefaults	D2Client/UI/CmdTbl.cpp	00469a60		D2Client/UI/CmdTbl.cpp
+000a1800	000a194c	332	D2Client::RebuildDerivedBindings		004694a0		D2Client/UI/CmdTbl.cpp
+000a1960	000a199c	60	D2Client::UI::CmdTbl::GetKeyForCommand		00469aa0		
 000a199c	000a1a30	148	D2Client::UI::CmdTbl::CMDTBL_IsBindableKey		00469ae0		D2Client/UI/CmdTbl.cpp
 000a1da8	000a1ec1	281	D2Client::UI::CmdTbl::CMDTBL_SetKeyBinding		00469c20		D2Client/UI/CmdTbl.cpp
-000a1ec1	000a1f0a	73	D2Client::UI::CmdTbl::CMD_AcceptKeyBindings		00469d20		D2Client/UI/CmdTbl.cpp
-000a1f0a	000a1f1e	20	D2Client::UI::CmdTbl::CMD_SaveKeyBindings		00469d40		D2Client/UI/CmdTbl.cpp
-000a1f1e	000a214f	537	D2Client::Save::CMD_WriteKeyFile		00469780		D2Client/UI/CmdTbl.cpp
-000a214f	000a2198	73	D2Client::UI::CmdTbl::CMD_RevertKeyBindings		00469d50		D2Client/UI/CmdTbl.cpp
+000a1ec1	000a1f0a	73	D2Client::UI::CmdTbl::AcceptKeyBindings		00469d20		D2Client/UI/CmdTbl.cpp
+000a1f0a	000a1f1e	20	D2Client::UI::CmdTbl::SaveKeyBindings		00469d40		D2Client/UI/CmdTbl.cpp
+000a1f1e	000a214f	537	D2Client::Save::WriteKeyFile		00469780		D2Client/UI/CmdTbl.cpp
+000a214f	000a2198	73	D2Client::UI::CmdTbl::RevertKeyBindings		00469d50		D2Client/UI/CmdTbl.cpp
 000a2198	000a21cb	51	D2Client::UI::CmdTbl::CMDTBL_ClearKeyBinding		00469d70		D2Client/UI/CmdTbl.cpp
-000a21cb	000a2209	62	D2Client::UI::CmdTbl::CMD_IsCommandBound		00469d90		D2Client/UI/CmdTbl.cpp
-000a2209	000a273d	1332	D2Client::UI::CmdTbl::CMD_GetKeyNameForCommand		00469de0		D2Client/UI/CmdTbl.cpp
-000a2ad0	000a2d3e	622	D2Client::UI::CmdTbl::CMD_GetKeyDescForCommand		0046a530		D2Client/UI/CmdTbl.cpp
+000a21cb	000a2209	62	D2Client::UI::CmdTbl::IsCommandBound		00469d90		D2Client/UI/CmdTbl.cpp
+000a2209	000a273d	1332	D2Client::UI::CmdTbl::GetKeyNameForCommand		00469de0		D2Client/UI/CmdTbl.cpp
+000a2ad0	000a2d3e	622	D2Client::UI::CmdTbl::GetKeyDescForCommand		0046a530		D2Client/UI/CmdTbl.cpp
 000a2d94	000a2e86	242	D2Client::UI::CmdTbl::CMDTBL_HandleKeyDown		0046a840		D2Client/UI/CmdTbl.cpp
 000a2e86	000a2f3f	185	D2Client::UI::CmdTbl::CMDTBL_HandleKeyUp		0046a940		D2Client/UI/CmdTbl.cpp
 000a2f3f	000a3180	545	D2Client::Save::GetKeyFileHandle		00469650		
 000a3180	000a31cf	79	D2Client::CMD_HandleSkillSlotKey		00468b20		
 000a31d0	000a31ef	31	D2Client::CMD_StaticInitGlobals				
-000a31ef	000a3201	18	D2Client::UI::Dialog::DIALOG_InitializeSystem		004b7b40		
-000a3201	000a32a7	166	D2Client::UI::Dialog::DIALOG_CleanupSystem	D2Client/UI/dialog.cpp	004b7b50		D2Client/UI/dialog.cpp
+000a31ef	000a3201	18	D2Client::UI::Dialog::InitSystem		004b7b40		
+000a3201	000a32a7	166	D2Client::UI::Dialog::ShutdownSystem	D2Client/UI/dialog.cpp	004b7b50		D2Client/UI/dialog.cpp
 000a32a7	000a3326	127	D2Client::UI::Dialog::AllocDialogSub	D2Client/UI/dialog.cpp	004b7c00		D2Client/UI/dialog.cpp
 000a3326	000a35c4	670	D2Client::UI::Dialog::AllocDialogStrcWithBackground	D2Client/UI/dialog.cpp	004b7cd0		D2Client/UI/dialog.cpp
-000a35c4	000a364d	137	D2Client::UI::Dialog::DIALOG_RegisterHandler		004b7c60		D2Client/UI/dialog.cpp
+000a35c4	000a364d	137	D2Client::UI::Dialog::RegisterHandler		004b7c60		D2Client/UI/dialog.cpp
 000a364d	000a3807	442	D2Client::UI::Dialog::AllocDialogStrc	D2Client/UI/dialog.cpp	004b7eb0		D2Client/UI/dialog.cpp
 000a3807	000a393a	307	D2Client::UI::Dialog::FreeDialogStrc	D2Client/UI/dialog.cpp	004b8020		D2Client/UI/dialog.cpp
-000a393a	000a3be3	681	D2Client::UI::Dialog::DIALOG_DrawBackground		004b8100		D2Client/UI/dialog.cpp
-000a3be3	000a3ce0	253	D2Client::UI::Dialog::DIALOG_SetSelectedLine		004b82f0		D2Client/UI/dialog.cpp
-000a3ce0	000a3d21	65	D2Client::UI::Dialog::DIALOG_SetHighlightStyle		004b8370		
+000a393a	000a3be3	681	D2Client::UI::Dialog::DrawBackground		004b8100		D2Client/UI/dialog.cpp
+000a3be3	000a3ce0	253	D2Client::UI::Dialog::SetSelectedLine		004b82f0		D2Client/UI/dialog.cpp
+000a3ce0	000a3d21	65	D2Client::UI::Dialog::SetHighlightStyle		004b8370		
 000a3d21	000a3e86	357	D2Client::UI::Dialog::AddStringData		004b85f0		
-000a3e86	000a408a	516	D2Client::UI::Dialog::DIALOG_RecalculateLayout		004b8410		D2Client/UI/dialog.cpp
-000a408a	000a410d	131	D2Client::UI::Dialog::DIALOG_CenterStringLine		004b83a0		D2Client/UI/dialog.cpp
+000a3e86	000a408a	516	D2Client::UI::Dialog::RecalculateLayout		004b8410		D2Client/UI/dialog.cpp
+000a408a	000a410d	131	D2Client::UI::Dialog::sCenterStringLine		004b83a0		D2Client/UI/dialog.cpp
 000a410d	000a4121	20	D2Client::DIALOG_GetSelectedLine		004b8580		
 000a4121	000a4132	17	D2Client::DIALOG_GetDialogCounterB		004b85e0		
-000a4132	000a41f4	194	D2Client::UI::Dialog::INPUT_DialogMouseWheel		004b7610		
-000a41f4	000a4266	114	D2Client::UI::ui::UI_ScrollNpcMenuList		004b7100		
-000a4266	000a42aa	68	D2Client::UI::Dialog::INPUT_DialogEscapeKey		004b75d0		
-000a42aa	000a43c1	279	D2Client::UI::Dialog::INPUT_DialogMouseUp		004b72e0		
-000a43c1	000a4582	449	D2Client::UI::Dialog::INPUT_DialogMouseDown		004b73e0		
-000a4582	000a4616	148	D2Client::UI::Dialog::INPUT_DialogPageUp		004b7870		
-000a4616	000a46aa	148	D2Client::UI::Dialog::INPUT_DialogPageDown		004b78f0		
-000a46aa	000a473e	148	D2Client::UI::Dialog::INPUT_DialogNavigateUp		004b7770		
-000a473e	000a47d2	148	D2Client::UI::Dialog::INPUT_DialogNavigateDown		004b77f0		
-000a47d2	000a4890	190	D2Client::UI::Dialog::INPUT_DialogEnterKey		004b79d0		
-000a4890	000a48db	75	D2Client::UI::Dialog::INPUT_DialogConfirm		004b76d0		
-000a48db	000a4998	189	D2Client::UI::Dialog::INPUT_DialogKeyHandler		004b7a90		
-000a4998	000a4a16	126	D2Client::UI::Dialog::INPUT_DialogClickHandler		004b7270		
-000a4a16	000a4aa2	140	D2Client::UI::ui::DIALOG_HandleMouseDownEvent		004b7200		
-000a4aa2	000a4b41	159	D2Client::UI::ui::DIALOG_HandleMouseUpEvent		004b7180		
-000a4b41	000a4bc8	135	D2Client::UI::Dialog::DIALOG_HandleEnterKeyEvent		004b7970		
-000a4bc8	000a4c3c	116	D2Client::UI::Dialog::DIALOG_HandleEscapeKeyEvent		004b7570		
+000a4132	000a41f4	194	D2Client::UI::Dialog::InputDialogMouseWheel		004b7610		
+000a41f4	000a4266	114	D2Client::UI::ui::sScrollNpcMenuList		004b7100		
+000a4266	000a42aa	68	D2Client::UI::Dialog::InputDialogEscapeKey		004b75d0		
+000a42aa	000a43c1	279	D2Client::UI::Dialog::InputDialogMouseUp		004b72e0		
+000a43c1	000a4582	449	D2Client::UI::Dialog::InputDialogMouseDown		004b73e0		
+000a4582	000a4616	148	D2Client::UI::Dialog::InputDialogPageUp		004b7870		
+000a4616	000a46aa	148	D2Client::UI::Dialog::InputDialogPageDown		004b78f0		
+000a46aa	000a473e	148	D2Client::UI::Dialog::InputDialogNavigateUp		004b7770		
+000a473e	000a47d2	148	D2Client::UI::Dialog::InputDialogNavigateDown		004b77f0		
+000a47d2	000a4890	190	D2Client::UI::Dialog::InputDialogEnterKey		004b79d0		
+000a4890	000a48db	75	D2Client::UI::Dialog::InputDialogConfirm		004b76d0		
+000a48db	000a4998	189	D2Client::UI::Dialog::InputDialogKeyHandler		004b7a90		
+000a4998	000a4a16	126	D2Client::UI::Dialog::InputDialogClickHandler		004b7270		
+000a4a16	000a4aa2	140	D2Client::UI::ui::sHandleMouseDownEvent		004b7200		
+000a4aa2	000a4b41	159	D2Client::UI::ui::sHandleMouseUpEvent		004b7180		
+000a4b41	000a4bc8	135	D2Client::UI::Dialog::sHandleEnterKeyEvent		004b7970		
+000a4bc8	000a4c3c	116	D2Client::UI::Dialog::sHandleEscapeKeyEvent		004b7570		
 000a4c3c	000a4e6d	543	EditBoxImplementation::Constructor	D2Client/UI/editbox.cpp	004bbbb0		D2Client/UI/editbox.cpp
 000a4e6e	000a4e88	26	EditBoxImplementation::ScalarDeletingDestructor		004bbd50		D2Client/UI/editbox.cpp
 000a4e88	000a4e91	9	EditBoxImplementation::~EditBoxImplementation			0	D2Client/UI/editbox.cpp
@@ -3108,37 +3108,37 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000a5c64	000a5c84	32	EditBoxWrapper::SetNumericOnly		004bbba0		D2Client/UI/editbox.cpp
 000a5c84	000a5d2d	169	D2Client::UI::Help::LoadBorder		00494320		
 000a5d2d	000a5de6	185	D2Client::HELP_GetCenteredStringX		004953c0		D2Client/UI/panel.cpp
-000a5de6	000a5e3d	87	D2Client::UI::Help::HELP_DrawDarkOverlay		00494eb0		D2Client/UI/panel.cpp
+000a5de6	000a5e3d	87	D2Client::UI::Help::DrawDarkOverlay		00494eb0		D2Client/UI/panel.cpp
 000a5e3d	000a83ba	9597	D2Client::UI::Help::DrawBackgroundHelpMenu		004966c0		D2Client/UI/panel.cpp
 000a83ba	000a8465	171	D2Client::UI::Help::DrawSellBtn		00494e40		D2Client/UI/panel.cpp
 000a8465	000a84e0	123	D2Client::UI::Help::DrawYellowBullet		00494620		
 000a84e0	000a8545	101	D2Client::UI::Help::FreeHelpBorder		00494ee0		
-000a8545	000a85b6	113	D2Client::UI::Help::INPUT_HelpCloseButtonDown		00494f30		
-000a85b6	000a8680	202	D2Client::UI::Help::INPUT_HelpCloseButtonUp		00496720		
+000a8545	000a85b6	113	D2Client::UI::Help::InputHelpCloseButtonDown		00494f30		
+000a85b6	000a8680	202	D2Client::UI::Help::InputHelpCloseButtonUp		00496720		
 000a8680	000a86bf	63	D2Client::HELP_RestoreMiniPanelOnClose		004967aa		
-000a86bf	000a871a	91	HELP_OnEscapeOrSpace		004967a0		
-000a871a	000a871f	5	HELP_MiniPanelKeyNoOp		00494fb0		
-000a871f	000a8adf	960	D2Client::UI::Help::HELP_DrawHelpButton		00495180		
-000a8adf	000a8b3d	94	D2Client::UI::Help::INPUT_HelpScrollButtonDown		004952b0		
+000a86bf	000a871a	91	OnEscapeOrSpace		004967a0		
+000a871a	000a871f	5	MiniPanelKeyNoOp		00494fb0		
+000a871f	000a8adf	960	D2Client::UI::Help::DrawHelpButton		00495180		
+000a8adf	000a8b3d	94	D2Client::UI::Help::InputHelpScrollButtonDown		004952b0		
 000a8b3d	000a8b7d	64	D2Client::HELP_IsMouseOverScrollButton			0	
-000a8b7d	000a8c52	213	D2Client::UI::Help::INPUT_HelpScrollButtonUp		00495320		
-000a8c54	000a8c6f	27	D2Client::UI::Hireables::HIREABLE_IsNotInMercPurchaseMode		00492c10		
+000a8b7d	000a8c52	213	D2Client::UI::Help::InputHelpScrollButtonUp		00495320		
+000a8c54	000a8c6f	27	D2Client::UI::Hireables::IsNotInMercPurchaseMode		00492c10		
 000a8c6f	000a8dbc	333	D2Client::UI::Hireables::LoadClassIcons	D2Client/UI/Hireables.cpp	00492c20		D2Client/UI/Hireables.cpp
 000a8dbc	000a8e67	171	D2Client::UI::Hireables::FreeHireablesList	D2Client/UI/Hireables.cpp	00492ec0		D2Client/UI/Hireables.cpp
 000a8e67	000a8ef7	144	D2Client::UI::Hireables::HIREABLES_InitHealthBarColors		00492f40		D2Client/UI/Hireables.cpp
-000a8ef7	000a8f09	18	D2Client::UI::Hireables::UnsetHealthBarInitialize		00492f90		D2Client/UI/Hireables.cpp
+000a8ef7	000a8f09	18	D2Client::UI::Hireables::UnsetHealthBarInit		00492f90		D2Client/UI/Hireables.cpp
 000a8f09	000a9070	359	D2Client::UI::Hireables::GetRosterIcon		00493240		D2Client/UI/Hireables.cpp
-000a9070	000a9b87	2839	D2Client::UI::Hireables::UI_DrawHireableIcons		00494020		D2Client/UI/Hireables.cpp
-000a9ba4	000a9cd6	306	D2Client::UI::Hireables::DRAW_Overlay_PetsAndPartyMembers		00493340		D2Client/UI/Hireables.cpp
-000a9cd6	000a9d80	170	D2Client::UI::Hireables::INPUT_HireableInteract		00493430		D2Client/UI/Hireables.cpp
-000a9d80	000a9df8	120	D2Client::UI::Hireables::INPUT_HireableHireClick		004936e0		D2Client/UI/Hireables.cpp
+000a9070	000a9b87	2839	D2Client::UI::Hireables::DrawHireableIcons		00494020		D2Client/UI/Hireables.cpp
+000a9ba4	000a9cd6	306	D2Client::UI::Hireables::DrawOverlayPetsAndPartyMembers		00493340		D2Client/UI/Hireables.cpp
+000a9cd6	000a9d80	170	D2Client::UI::Hireables::InputHireableInteract		00493430		D2Client/UI/Hireables.cpp
+000a9d80	000a9df8	120	D2Client::UI::Hireables::InputHireableHireClick		004936e0		D2Client/UI/Hireables.cpp
 000a9df8	000a9e45	77	D2Client::UI::Hireables::HIREABLES_IsMouseOverMercIcon			0	D2Client/UI/Hireables.cpp
-000a9e45	000aa133	750	D2Client::UI::Hireables::UI_CheckItemCanEquipToHireling	D2Client/UI/Hireables.cpp	004934d0		D2Client/UI/Hireables.cpp
-000aa133	000aa1f4	193	D2Client::UI::Hireables::UI_HandleHirelingTooltipHoverTimer		00493760		
+000a9e45	000aa133	750	D2Client::UI::Hireables::CheckItemCanEquipToHireling	D2Client/UI/Hireables.cpp	004934d0		D2Client/UI/Hireables.cpp
+000aa133	000aa1f4	193	D2Client::UI::Hireables::HandleHirelingTooltipHoverTimer		00493760		
 000aa1f4	000aa217	35	D2Client::UI::Hireables::HIREABLES_GetPlayerCursorItem		004934b0		
-000aa217	000aa2a5	142	D2Client::UI::Hireables::UI_ToggleHirelingIconsVisibility		00493840		
-000aa2a5	000aa387	226	D2Client::UI::Hireables::INPUT_HireableLongPress		004938e0		
-000aa387	000aa3fb	116	D2Client::UI::Hireables::UI_InitializeHirelingIconsUI		004939b0		
+000aa217	000aa2a5	142	D2Client::UI::Hireables::ToggleHirelingIconsVisibility		00493840		
+000aa2a5	000aa387	226	D2Client::UI::Hireables::InputHireableLongPress		004938e0		
+000aa387	000aa3fb	116	D2Client::UI::Hireables::InitHirelingIconsUI		004939b0		
 000aa3fb	000aa4e2	231	D2Client::UI::Hireables::HIREABLES_DrawHealthBar		00493a00		
 000aa4e2	000aa589	167	HIREABLES_DrawIconStringLabel		00493020		
 000aa589	000aa61b	146	HIREABLES_DrawTruncatedIconLabel		00492fa0		
@@ -3163,158 +3163,158 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000ab249	000ab25b	18	D2Client::Engine::INPUT_CharScreenDualButtonCancel		00460420		
 000ab25b	000ab26f	20	D2Client::Engine::LOADER_SetConnectionLostFlag		00460480		
 000ab26f	000ab37d	270	D2Client::LOADER_IsNamedVolumeMounted			0	
-000ab380	000ab474	244	D2Client::UI::Inv::INV_ExtractTextBetweenBrackets		0048be00		D2Client/UI/inv.cpp
+000ab380	000ab474	244	D2Client::UI::Inv::ExtractTextBetweenBrackets		0048be00		D2Client/UI/inv.cpp
 000ab474	000ab4ba	70	D2Client::_SkillHelpers::INV_SkipColorCodeSuffix		004834a0		D2Client/UI/inv.cpp
 000ab4ba	000ab59e	228	D2Client::_SkillHelpers::INV_SubstituteFormatToken		004834e0		D2Client/UI/inv.cpp
 000ab59e	000ab875	727	D2Client::UI::Inv::wsprintf		0048be80		D2Client/UI/inv.cpp
 000ab875	000ab932	189	D2Client::UI::Inv::INV_InitPaletteColors		00483960		D2Client/UI/inv.cpp
 000ab935	000acb1f	4586	D2Client::UI::Inv::GetItemName	D2Client/UI/inv.cpp	0048c060		D2Client/UI/inv.cpp
-000acb60	000acc27	199	D2Client::UI::Inv::INV_FormatPlayerNameWithBase	D2Client/UI/inv.cpp	00484d30		D2Client/UI/inv.cpp
-000acc27	000acd34	269	D2Client::UI::Inv::INV_LoadBodySlotImages		004868b0		D2Client/UI/inv.cpp
-000acd34	000acef7	451	D2Client::UI::Inv::INV_FreeBodySlotImages		00486980		D2Client/UI/inv.cpp
-000acef9	000af71b	10274	D2Client::UI::Inv::DRAW_UI_Inventory	D2Client/UI/inv.cpp|D2Common/CmnItems.h	0048edf0		D2Client/UI/inv.cpp
-000af740	000af88b	331	D2Client::UI::Inv::INV_SetShopPageFromNpc		00487a10		D2Client/UI/inv.cpp
-000af88b	000afd3b	1200	D2Client::UI::Inv::DRAW_UI_INVENTORY_Gold		00488100		D2Client/UI/inv.cpp
-000afd3b	000b0614	2265	D2Client::UI::Inv::DRAW_UI_InventoryContent	D2Client/UI/inv.cpp|D2Common/CmnItems.h	00483ff0		D2Client/UI/inv.cpp
-000b0624	000b0660	60	D2Client::UI::Inv::INV_GetGoldButtonY		00486b00		D2Client/UI/inv.cpp
-000b0660	000b06b2	82	D2Client::UI::Inv::INV_IsMouseOverTransmuteBtn		00489fb0		D2Client/UI/inv.cpp
-000b06b2	000b070a	88	D2Client::UI::Inv::CheckSomeCoords		0048a000		D2Client/UI/inv.cpp
+000acb60	000acc27	199	D2Client::UI::Inv::sFormatPlayerNameWithBase	D2Client/UI/inv.cpp	00484d30		D2Client/UI/inv.cpp
+000acc27	000acd34	269	D2Client::UI::Inv::LoadBodySlotImages		004868b0		D2Client/UI/inv.cpp
+000acd34	000acef7	451	D2Client::UI::Inv::FreeBodySlotImages		00486980		D2Client/UI/inv.cpp
+000acef9	000af71b	10274	D2Client::UI::Inv::DrawInventory	D2Client/UI/inv.cpp|D2Common/CmnItems.h	0048edf0		D2Client/UI/inv.cpp
+000af740	000af88b	331	D2Client::UI::Inv::SetShopPageFromNpc		00487a10		D2Client/UI/inv.cpp
+000af88b	000afd3b	1200	D2Client::UI::Inv::DrawGold		00488100		D2Client/UI/inv.cpp
+000afd3b	000b0614	2265	D2Client::UI::Inv::DrawInventoryContent	D2Client/UI/inv.cpp|D2Common/CmnItems.h	00483ff0		D2Client/UI/inv.cpp
+000b0624	000b0660	60	D2Client::UI::Inv::GetGoldButtonY		00486b00		D2Client/UI/inv.cpp
+000b0660	000b06b2	82	D2Client::UI::Inv::sIsMouseOverTransmuteBtn		00489fb0		D2Client/UI/inv.cpp
+000b06b2	000b070a	88	D2Client::UI::Inv::sCheckSomeCoords		0048a000		D2Client/UI/inv.cpp
 000b070a	000b0cac	1442	D2Client::UI::Inv::InitializeiInventoryPages		004835b0		
 000b0cac	000b3bf9	12109	D2Client::UI::Inv::LoadItemDesc	D2Client/UI/inv.cpp	0048dd90		D2Client/UI/inv.cpp
-000b3c98	000b3cf5	93	D2Client::UI::Inv::INV_CheckActionThrottle		00486d10		D2Client/UI/inv.cpp
+000b3c98	000b3cf5	93	D2Client::UI::Inv::CheckActionThrottle		00486d10		D2Client/UI/inv.cpp
 000b3cf8	000b43b7	1727	D2Client::UI::Inv::ClickItemHandler		004912a0		D2Client/UI/inv.cpp
-000b43b7	000b442d	118	D2Client::UI::Inv::INV_IsMouseOverGoldButton		00486da0		D2Client/UI/inv.cpp
-000b442d	000b4483	86	D2Client::UI::Inv::INV_IsMouseOverCloseButton		00486e10		D2Client/UI/inv.cpp
+000b43b7	000b442d	118	D2Client::UI::Inv::sIsMouseOverGoldButton		00486da0		D2Client/UI/inv.cpp
+000b442d	000b4483	86	D2Client::UI::Inv::IsMouseOverCloseButton		00486e10		D2Client/UI/inv.cpp
 000b4483	000b4f8a	2823	D2Client::UI::Inv::INV_HandleGridClick	D2Common/CmnItems.h	0048ffe0		D2Client/UI/inv.cpp
-000b4f8a	000b507a	240	D2Client::UI::Inv::ITEM_CanTheseBeSocketed	D2Client/UI/inv.cpp	004843e0		D2Client/UI/inv.cpp
-000b507a	000b50d7	93	D2Client::UI::Inv::INV_IsMouseOverWeaponSwapSlot		00486860		D2Client/UI/inv.cpp
-000b50d7	000b5172	155	D2Client::UI::Inv::INV_SwapWeaponSet		0048a730		D2Client/UI/inv.cpp
-000b5172	000b5231	191	D2Client::UI::Inv::INV_HandleHighResDropClick		00486e60		D2Client/UI/inv.cpp
-000b5231	000b5338	263	D2Client::UI::Inv::INV_HandleInventoryRightClick		00486ef0		D2Client/UI/inv.cpp
-000b5338	000b592a	1522	D2Client::UI::Inv::INV_HandleMouseMove		004873a0		D2Client/UI/inv.cpp
-000b592a	000b5bf7	717	D2Client::UI::Inv::INV_UpdateItemUnderCursor	D2Common/CmnItems.h	00487000		D2Client/UI/inv.cpp
-000b5bf7	000b5c72	123	D2Client::UI::Inv::IsInBankPageScreenRange		00483b40		D2Client/UI/inv.cpp
-000b5c72	000b5ded	379	D2Client::UI::Inv::INPUT_InventoryRightClick		004917c0		D2Client/UI/inv.cpp
-000b5ded	000b60ae	705	D2Client::UI::Inv::ClickItemRight		00487740		D2Client/UI/inv.cpp
-000b60ae	000b60f8	74	D2Client::UI::Inv::INV_EnterShopMode		00487be0		D2Client/UI/inv.cpp
-000b60f8	000b6161	105	D2Client::UI::Inv::INV_ResetHoverAndContextState		00487990		D2Client/UI/inv.cpp
-000b6161	000b61d5	116	D2Client::UI::Inv::INV_ClearItemDescription		004879d0		D2Client/UI/inv.cpp
-000b61d5	000b6238	99	D2Client::UI::Inv::INV_ResetInventoryState		00487b30		D2Client/UI/inv.cpp
+000b4f8a	000b507a	240	D2Client::UI::Inv::ItemCanTheseBeSocketed	D2Client/UI/inv.cpp	004843e0		D2Client/UI/inv.cpp
+000b507a	000b50d7	93	D2Client::UI::Inv::sIsMouseOverWeaponSwapSlot		00486860		D2Client/UI/inv.cpp
+000b50d7	000b5172	155	D2Client::UI::Inv::SwapWeaponSet		0048a730		D2Client/UI/inv.cpp
+000b5172	000b5231	191	D2Client::UI::Inv::sHandleHighResDropClick		00486e60		D2Client/UI/inv.cpp
+000b5231	000b5338	263	D2Client::UI::Inv::HandleInventoryRightClick		00486ef0		D2Client/UI/inv.cpp
+000b5338	000b592a	1522	D2Client::UI::Inv::HandleMouseMove		004873a0		D2Client/UI/inv.cpp
+000b592a	000b5bf7	717	D2Client::UI::Inv::sUpdateItemUnderCursor	D2Common/CmnItems.h	00487000		D2Client/UI/inv.cpp
+000b5bf7	000b5c72	123	D2Client::UI::Inv::sIsInBankPageScreenRange		00483b40		D2Client/UI/inv.cpp
+000b5c72	000b5ded	379	D2Client::UI::Inv::InputInventoryRightClick		004917c0		D2Client/UI/inv.cpp
+000b5ded	000b60ae	705	D2Client::UI::Inv::sClickItemRight		00487740		D2Client/UI/inv.cpp
+000b60ae	000b60f8	74	D2Client::UI::Inv::EnterShopMode		00487be0		D2Client/UI/inv.cpp
+000b60f8	000b6161	105	D2Client::UI::Inv::ResetHoverAndContextState		00487990		D2Client/UI/inv.cpp
+000b6161	000b61d5	116	D2Client::UI::Inv::ClearItemDescription		004879d0		D2Client/UI/inv.cpp
+000b61d5	000b6238	99	D2Client::UI::Inv::ResetInventoryState		00487b30		D2Client/UI/inv.cpp
 000b6238	000b6648	1040	D2Client::UI::Inv::SelectDefaultTabForNPC		00491940		D2Client/UI/inv.cpp
-000b6648	000b665a	18	D2Client::UI::Inv::INV_SetRefreshFlag		00487b70		D2Client/UI/inv.cpp
-000b665a	000b6676	28	D2Client::UI::Inv::INV_SetMercInventoryMode		00487b80		D2Client/UI/inv.cpp
-000b6676	000b6693	29	D2Client::UI::Inv::INV_ReturnToShopFromRepair		00487c20		D2Client/UI/inv.cpp
-000b6693	000b66db	72	D2Client::UI::Inv::INV_SetRepairMode		00487c60		D2Client/UI/inv.cpp
-000b66db	000b6705	42	D2Client::UI::Inv::INV_TrySetRepairMode		00487ca0		D2Client/UI/inv.cpp
-000b6705	000b6744	63	D2Client::UI::Inv::INV_SelectDefaultNpcButton		00487cc0		D2Client/UI/inv.cpp
-000b6744	000b6759	21	D2Client::UI::Inv::INV_SetIdentifyMode		00487d30		D2Client/UI/inv.cpp
-000b6759	000b679b	66	D2Client::UI::Inv::INV_ExitIdentifyMode		00487d40		D2Client/UI/inv.cpp
-000b679b	000b67e1	70	D2Client::UI::Inv::INV_IsMouseInRect		00486820		D2Client/UI/inv.cpp
-000b67e1	000b6a8c	683	D2Client::UI::Inv::INV_HandleRightClick		00491ad0		D2Client/UI/inv.cpp
-000b6a8c	000b6afc	112	D2Client::UI::Inv::INV_HandleShopAction		00487ba0		D2Client/UI/inv.cpp
-000b6afc	000b6b5a	94	D2Client::UI::Inv::INV_CanReturnToShop		004888c0		D2Client/UI/inv.cpp
-000b6b5a	000b6c50	246	D2Client::UI::Inv::INV_HandleShopEscapeKey		00488910		D2Client/UI/inv.cpp
-000b6c50	000b6d92	322	D2Client::UI::Inv::INV_HandleShopMouseMove		004889d0		D2Client/UI/inv.cpp
-000b6d92	000b7515	1923	D2Client::UI::Inv::INPUT_InventoryLeftClick		00491d20		D2Client/UI/inv.cpp
-000b7515	000b78ca	949	D2Client::UI::Inv::INV_HandleShopLeftClick		00488b00		D2Client/UI/inv.cpp
-000b78ca	000b78e4	26	D2Client::UI::Inv::INV_ConsumeInputEvent		00488df0		D2Client/UI/inv.cpp
-000b78e4	000b7947	99	D2Client::UI::Inv::INV_HandleShopEnterKey		00488e70		D2Client/UI/inv.cpp
+000b6648	000b665a	18	D2Client::UI::Inv::SetRefreshFlag		00487b70		D2Client/UI/inv.cpp
+000b665a	000b6676	28	D2Client::UI::Inv::SetMercInventoryMode		00487b80		D2Client/UI/inv.cpp
+000b6676	000b6693	29	D2Client::UI::Inv::ReturnToShopFromRepair		00487c20		D2Client/UI/inv.cpp
+000b6693	000b66db	72	D2Client::UI::Inv::SetRepairMode		00487c60		D2Client/UI/inv.cpp
+000b66db	000b6705	42	D2Client::UI::Inv::TrySetRepairMode		00487ca0		D2Client/UI/inv.cpp
+000b6705	000b6744	63	D2Client::UI::Inv::SelectDefaultNpcButton		00487cc0		D2Client/UI/inv.cpp
+000b6744	000b6759	21	D2Client::UI::Inv::SetIdentifyMode		00487d30		D2Client/UI/inv.cpp
+000b6759	000b679b	66	D2Client::UI::Inv::ExitIdentifyMode		00487d40		D2Client/UI/inv.cpp
+000b679b	000b67e1	70	D2Client::UI::Inv::sIsMouseInRect		00486820		D2Client/UI/inv.cpp
+000b67e1	000b6a8c	683	D2Client::UI::Inv::HandleRightClick		00491ad0		D2Client/UI/inv.cpp
+000b6a8c	000b6afc	112	D2Client::UI::Inv::sHandleShopAction		00487ba0		D2Client/UI/inv.cpp
+000b6afc	000b6b5a	94	D2Client::UI::Inv::CanReturnToShop		004888c0		D2Client/UI/inv.cpp
+000b6b5a	000b6c50	246	D2Client::UI::Inv::HandleShopEscapeKey		00488910		D2Client/UI/inv.cpp
+000b6c50	000b6d92	322	D2Client::UI::Inv::HandleShopMouseMove		004889d0		D2Client/UI/inv.cpp
+000b6d92	000b7515	1923	D2Client::UI::Inv::InputInventoryLeftClick		00491d20		D2Client/UI/inv.cpp
+000b7515	000b78ca	949	D2Client::UI::Inv::HandleShopLeftClick		00488b00		D2Client/UI/inv.cpp
+000b78ca	000b78e4	26	D2Client::UI::Inv::ConsumeInputEvent		00488df0		D2Client/UI/inv.cpp
+000b78e4	000b7947	99	D2Client::UI::Inv::HandleShopEnterKey		00488e70		D2Client/UI/inv.cpp
 000b7947	000b7a69	290	D2Client::UI::Inv::INV_ReturnToShop		00488f10		D2Client/UI/inv.cpp
-000b7a69	000b7ac5	92	D2Client::UI::Inv::INV_HandleInventoryMouseMove		00489060		D2Client/UI/inv.cpp
-000b7ac5	000b7b3c	119	D2Client::UI::Inv::INPUT_InventoryMouseMove		004922a0		D2Client/UI/inv.cpp
-000b7b3c	000b7bed	177	D2Client::UI::Inv::INV_HandleInventoryLeftClick		004890b0		D2Client/UI/inv.cpp
+000b7a69	000b7ac5	92	D2Client::UI::Inv::HandleInventoryMouseMove		00489060		D2Client/UI/inv.cpp
+000b7ac5	000b7b3c	119	D2Client::UI::Inv::InputInventoryMouseMove		004922a0		D2Client/UI/inv.cpp
+000b7b3c	000b7bed	177	D2Client::UI::Inv::HandleInventoryLeftClick		004890b0		D2Client/UI/inv.cpp
 000b7bed	000b7c57	106	D2Client::UI::Inv::INV_HandleCloseButtonClick			0	D2Client/UI/inv.cpp
-000b7c57	000b7d81	298	D2Client::UI::Inv::INV_LoadShopTabImages		00489220		D2Client/UI/inv.cpp
-000b7d81	000b7e0b	138	D2Client::UI::Inv::INV_FreeShopTabImages		004892f0		D2Client/UI/inv.cpp
-000b7e0b	000b7f42	311	D2Client::UI::Inv::INV_InitTradeMode		00489360		D2Client/UI/inv.cpp
-000b7f42	000b807a	312	D2Client::UI::Inv::INV_HandleTradeMouseMove		004894d0		D2Client/UI/inv.cpp
-000b807a	000b8315	667	D2Client::UI::Inv::INPUT_TradeScreenLeftClick		00492310		D2Client/UI/inv.cpp
-000b8315	000b8367	82	D2Client::UI::Inv::INV_IsMouseOverAcceptTradeBtn		00489430		D2Client/UI/inv.cpp
-000b8367	000b83b9	82	D2Client::UI::Inv::INV_IsMouseOverCancelTradeBtn		00489480		D2Client/UI/inv.cpp
-000b83b9	000b85ec	563	D2Client::UI::Inv::INV_HandleTradeLeftClick		00489580		D2Client/UI/inv.cpp
-000b85ee	000b863d	79	D2Client::UI::Inv::INV_HandleTradeEscapeKey		004897a0		D2Client/UI/inv.cpp
-000b863d	000b86e5	168	D2Client::UI::Inv::INV_PlayTradeStatusSound		004897e0		D2Client/UI/inv.cpp
-000b86e5	000b86ff	26	D2Client::UI::Inv::INV_IsShopBuySellMode		00489840		D2Client/UI/inv.cpp
-000b86ff	000b871a	27	D2Client::UI::Inv::INV_IsRepairMode		00489860		D2Client/UI/inv.cpp
-000b871a	000b872c	18	D2Client::UI::Inv::INV_GetGambleFlag		00489870		D2Client/UI/inv.cpp
-000b872c	000b8754	40	D2Client::UI::Inv::INV_StashOpened		00489880		D2Client/UI/inv.cpp
+000b7c57	000b7d81	298	D2Client::UI::Inv::LoadShopTabImages		00489220		D2Client/UI/inv.cpp
+000b7d81	000b7e0b	138	D2Client::UI::Inv::FreeShopTabImages		004892f0		D2Client/UI/inv.cpp
+000b7e0b	000b7f42	311	D2Client::UI::Inv::InitTradeMode		00489360		D2Client/UI/inv.cpp
+000b7f42	000b807a	312	D2Client::UI::Inv::HandleTradeMouseMove		004894d0		D2Client/UI/inv.cpp
+000b807a	000b8315	667	D2Client::UI::Inv::InputTradeScreenLeftClick		00492310		D2Client/UI/inv.cpp
+000b8315	000b8367	82	D2Client::UI::Inv::sIsMouseOverAcceptTradeBtn		00489430		D2Client/UI/inv.cpp
+000b8367	000b83b9	82	D2Client::UI::Inv::sIsMouseOverCancelTradeBtn		00489480		D2Client/UI/inv.cpp
+000b83b9	000b85ec	563	D2Client::UI::Inv::HandleTradeLeftClick		00489580		D2Client/UI/inv.cpp
+000b85ee	000b863d	79	D2Client::UI::Inv::HandleTradeEscapeKey		004897a0		D2Client/UI/inv.cpp
+000b863d	000b86e5	168	D2Client::UI::Inv::PlayTradeStatusSound		004897e0		D2Client/UI/inv.cpp
+000b86e5	000b86ff	26	D2Client::UI::Inv::IsShopBuySellMode		00489840		D2Client/UI/inv.cpp
+000b86ff	000b871a	27	D2Client::UI::Inv::IsRepairMode		00489860		D2Client/UI/inv.cpp
+000b871a	000b872c	18	D2Client::UI::Inv::GetGambleFlag		00489870		D2Client/UI/inv.cpp
+000b872c	000b8754	40	D2Client::UI::Inv::StashOpened		00489880		D2Client/UI/inv.cpp
 000b8754	000b879e	74	D2Client::UI::Inv::INV_OnGoldDialogOpened		004898a0		D2Client/UI/inv.cpp
-000b879e	000b8814	118	D2Client::UI::Inv::INV_SetInventoryActive		004898d0		D2Client/UI/inv.cpp
-000b8814	000b88d2	190	D2Client::UI::Inv::INV_HandleStashMouseMove		00489a30		D2Client/UI/inv.cpp
-000b88d2	000b8bcc	762	D2Client::UI::Inv::INPUT_StashLeftClick		00492510		D2Client/UI/inv.cpp
-000b8bcc	000b8c52	134	D2Client::UI::Inv::INV_IsMouseOverStashCloseBtn		00489920		D2Client/UI/inv.cpp
-000b8c52	000b8cce	124	D2Client::UI::Inv::INV_IsMouseOverStashGoldBtn		00489980		D2Client/UI/inv.cpp
-000b8cce	000b8f23	597	D2Client::UI::Inv::INV_HandleStashLeftClick		00489ac0		D2Client/UI/inv.cpp
-000b8f24	000b9012	238	D2Client::UI::Inv::INV_HandleStashEscapeKey		00489ce0		D2Client/UI/inv.cpp
-000b9012	000b903d	43	D2Client::UI::Inv::INV_HandleStashRightClick		00489d70		D2Client/UI/inv.cpp
-000b903d	000b9087	74	D2Client::UI::Inv::INPUT_WeaponSwap		00492770		D2Client/UI/inv.cpp
+000b879e	000b8814	118	D2Client::UI::Inv::SetInventoryActive		004898d0		D2Client/UI/inv.cpp
+000b8814	000b88d2	190	D2Client::UI::Inv::HandleStashMouseMove		00489a30		D2Client/UI/inv.cpp
+000b88d2	000b8bcc	762	D2Client::UI::Inv::InputStashLeftClick		00492510		D2Client/UI/inv.cpp
+000b8bcc	000b8c52	134	D2Client::UI::Inv::sIsMouseOverStashCloseBtn		00489920		D2Client/UI/inv.cpp
+000b8c52	000b8cce	124	D2Client::UI::Inv::sIsMouseOverStashGoldBtn		00489980		D2Client/UI/inv.cpp
+000b8cce	000b8f23	597	D2Client::UI::Inv::HandleStashLeftClick		00489ac0		D2Client/UI/inv.cpp
+000b8f24	000b9012	238	D2Client::UI::Inv::HandleStashEscapeKey		00489ce0		D2Client/UI/inv.cpp
+000b9012	000b903d	43	D2Client::UI::Inv::HandleStashRightClick		00489d70		D2Client/UI/inv.cpp
+000b903d	000b9087	74	D2Client::UI::Inv::InputWeaponSwap		00492770		D2Client/UI/inv.cpp
 000b9087	000b90fa	115	D2Client::UI::Inv::CloseStash2		00489e00		D2Client/UI/inv.cpp
-000b90fa	000b9175	123	D2Client::UI::Inv::INV_SetStashNpcGuid		00489da0		D2Client/UI/inv.cpp
-000b9175	000b923e	201	D2Client::UI::Inv::INV_LoadStashImages		00489e50		D2Client/UI/inv.cpp
-000b923e	000b92e1	163	D2Client::UI::Inv::INV_FreeStashImages		00489ee0		D2Client/UI/inv.cpp
+000b90fa	000b9175	123	D2Client::UI::Inv::SetStashNpcGuid		00489da0		D2Client/UI/inv.cpp
+000b9175	000b923e	201	D2Client::UI::Inv::LoadStashImages		00489e50		D2Client/UI/inv.cpp
+000b923e	000b92e1	163	D2Client::UI::Inv::FreeStashImages		00489ee0		D2Client/UI/inv.cpp
 000b92e1	000b9360	127	D2Client::UI::Inv::CloseStash		00489f50		D2Client/UI/inv.cpp
-000b9360	000b9430	208	D2Client::UI::Inv::INV_HandleCubeMouseMove		0048a0f0		D2Client/UI/inv.cpp
-000b9430	000b974f	799	D2Client::UI::Inv::INPUT_CubeLeftClick		004927c0		D2Client/UI/inv.cpp
-000b974f	000b99a0	593	D2Client::UI::Inv::INV_HandleCubeLeftClick		0048a190		D2Client/UI/inv.cpp
+000b9360	000b9430	208	D2Client::UI::Inv::HandleCubeMouseMove		0048a0f0		D2Client/UI/inv.cpp
+000b9430	000b974f	799	D2Client::UI::Inv::InputCubeLeftClick		004927c0		D2Client/UI/inv.cpp
+000b974f	000b99a0	593	D2Client::UI::Inv::HandleCubeLeftClick		0048a190		D2Client/UI/inv.cpp
 000b99a0	000b9a4b	171	D2Client::UI::Inv::CloseCube		0048a050		D2Client/UI/inv.cpp
-000b9a4d	000b9b0f	194	D2Client::UI::Inv::INV_HandleCubeEscapeKey		0048a3e0		D2Client/UI/inv.cpp
+000b9a4d	000b9b0f	194	D2Client::UI::Inv::HandleCubeEscapeKey		0048a3e0		D2Client/UI/inv.cpp
 000b9b0f	000b9b7b	108	D2Client::UI::Inv::OpenCube		0048a460		D2Client/UI/inv.cpp
-000b9b7b	000b9bfb	128	D2Client::UI::Inv::INV_LoadCubeImages		0048a4b0		D2Client/UI/inv.cpp
-000b9bfb	000b9c43	72	D2Client::UI::Inv::INV_FreeCubeImages		0048a500		D2Client/UI/inv.cpp
-000b9c43	000b9d74	305	D2Client::UI::Inv::INV_StartCubeTransmuteAnim		0048a540		D2Client/UI/inv.cpp
-000b9d74	000b9dbc	72	D2Client::UI::Inv::INV_FreeItemGfxCache		0048a600		D2Client/UI/inv.cpp
-000b9dbc	000b9e26	106	D2Client::UI::Inv::INV_HandleGambleMessage		0048a630		D2Client/UI/inv.cpp
-000b9e26	000b9e2b	5	D2Client::UI::Inv::INV_ResetOverlayFlag		0048a680		D2Client/UI/inv.cpp
-000b9e2e	000b9e88	90	D2Client::UI::Inv::INV_ResetShopState		0048a6a0		D2Client/UI/inv.cpp
+000b9b7b	000b9bfb	128	D2Client::UI::Inv::LoadCubeImages		0048a4b0		D2Client/UI/inv.cpp
+000b9bfb	000b9c43	72	D2Client::UI::Inv::FreeCubeImages		0048a500		D2Client/UI/inv.cpp
+000b9c43	000b9d74	305	D2Client::UI::Inv::StartCubeTransmuteAnim		0048a540		D2Client/UI/inv.cpp
+000b9d74	000b9dbc	72	D2Client::UI::Inv::FreeItemGfxCache		0048a600		D2Client/UI/inv.cpp
+000b9dbc	000b9e26	106	D2Client::UI::Inv::HandleGambleMessage		0048a630		D2Client/UI/inv.cpp
+000b9e26	000b9e2b	5	D2Client::UI::Inv::ResetOverlayFlag		0048a680		D2Client/UI/inv.cpp
+000b9e2e	000b9e88	90	D2Client::UI::Inv::ResetShopState		0048a6a0		D2Client/UI/inv.cpp
 000b9e88	000b9e9a	18	D2Client::UI::Inv::FUN_000b9e88		0048a6e0		D2Client/UI/inv.cpp
-000b9e9a	000b9eac	18	D2Client::UI::Inv::INV_ClearItemDescPending		0048a6f0		D2Client/UI/inv.cpp
-000b9eac	000b9ee5	57	D2Client::UI::Inv::INV_ToggleExpansionTab		0048a700		D2Client/UI/inv.cpp
-000b9ee5	000ba02f	330	D2Client::UI::Inv::INV_DrawHirelingCursorHighlight	D2Common/CmnItems.h	0048b3f0		D2Client/UI/inv.cpp
-000ba02f	000ba247	536	D2Client::UI::Inv::INV_CanHirelingEquipItem	D2Client/UI/inv.cpp	0048b290		D2Client/UI/inv.cpp
-000ba247	000ba2b4	109	D2Client::UI::Inv::INV_DrawBodySlotHighlight		00483a70		D2Client/UI/inv.cpp
-000ba2b4	000ba313	95	D2Client::UI::Inv::Unreferenced_0048b640		0048b640		D2Client/UI/inv.cpp
+000b9e9a	000b9eac	18	D2Client::UI::Inv::ClearItemDescPending		0048a6f0		D2Client/UI/inv.cpp
+000b9eac	000b9ee5	57	D2Client::UI::Inv::ToggleExpansionTab		0048a700		D2Client/UI/inv.cpp
+000b9ee5	000ba02f	330	D2Client::UI::Inv::DrawHirelingCursorHighlight	D2Common/CmnItems.h	0048b3f0		D2Client/UI/inv.cpp
+000ba02f	000ba247	536	D2Client::UI::Inv::sCanHirelingEquipItem	D2Client/UI/inv.cpp	0048b290		D2Client/UI/inv.cpp
+000ba247	000ba2b4	109	D2Client::UI::Inv::sDrawBodySlotHighlight		00483a70		D2Client/UI/inv.cpp
+000ba2b4	000ba313	95	D2Client::UI::Inv::GetMercenaryUnit		0048b640		D2Client/UI/inv.cpp
 000ba313	000bb685	4978	D2Client::UI::Inv::DrawMercInventory	D2Client/UI/inv.cpp|D2Common/CmnItems.h	004929f0		D2Client/UI/inv.cpp
-000bb6a4	000bb7c9	293	D2Client::UI::Inv::INV_HandleMercInvLeftDown		0048b680		D2Client/UI/inv.cpp
-000bb7c9	000bbafe	821	D2Client::UI::Inv::INV_HandleMercInvLeftClick		0048b7c0		D2Client/UI/inv.cpp
-000bbafe	000bbd2e	560	D2Client::UI::Inv::INV_HandleMercInvMouseMove		0048ba50		D2Client/UI/inv.cpp
+000bb6a4	000bb7c9	293	D2Client::UI::Inv::HandleMercInvLeftDown		0048b680		D2Client/UI/inv.cpp
+000bb7c9	000bbafe	821	D2Client::UI::Inv::HandleMercInvLeftClick		0048b7c0		D2Client/UI/inv.cpp
+000bbafe	000bbd2e	560	D2Client::UI::Inv::HandleMercInvMouseMove		0048ba50		D2Client/UI/inv.cpp
 000bbd2e	000bbd7b	77	D2Client::UI::Inv::CloseScrollOfWhatever		0048bbe0		D2Client/UI/inv.cpp
-000bbd7b	000bbf76	507	D2Client::UI::Inv::INV_DrawRecipeScroll		0048bc10		D2Client/UI/inv.cpp
-000bbf76	000bc003	141	D2Client::UI::Inv::INV_HandleRecipeScrollClick		0048bd80		D2Client/UI/inv.cpp
+000bbd7b	000bbf76	507	D2Client::UI::Inv::DrawRecipeScroll		0048bc10		D2Client/UI/inv.cpp
+000bbf76	000bc003	141	D2Client::UI::Inv::HandleRecipeScrollClick		0048bd80		D2Client/UI/inv.cpp
 000bc003	000bc008	5	D2Client::UI::Inv::FUN_000bc003				D2Client/UI/inv.cpp
-000bc008	000bc1d9	465	D2Client::UI::Inv::INV_DrawSocketedItems	D2Client/UI/inv.cpp|D2Common/CmnItems.h	00483e40		D2Client/UI/inv.cpp
+000bc008	000bc1d9	465	D2Client::UI::Inv::DrawSocketedItems	D2Client/UI/inv.cpp|D2Common/CmnItems.h	00483e40		D2Client/UI/inv.cpp
 000bc1d9	000bc52e	853	D2Client::UI::Inv::INV_HandleBodyLocClick		00490fc0		D2Client/UI/inv.cpp
 000bc548	000bca36	1262	D2Client::UI::Inv::INV_HandleRightArmClick		00490780		D2Client/UI/inv.cpp
 000bca58	000bcf46	1262	D2Client::UI::Inv::INV_HandleLeftArmClick		00490ba0		D2Client/UI/inv.cpp
-000bcf68	000bd1ea	642	D2Client::UI::Inv::INV_FormatItemTooltipWithCost	D2Client/UI/inv.cpp	0048cea0		D2Client/UI/inv.cpp
-000bd1ea	000bd3c4	474	D2Client::UI::Inv::INV_FormatDurabilityText		00484e90		D2Client/UI/inv.cpp
-000bd3c4	000bd4a2	222	D2Client::UI::Inv::INV_FormatStackCountText		00484ff0		D2Client/UI/inv.cpp
-000bd4a2	000bd695	499	D2Client::UI::Inv::INV_FormatEtherealSocketedText	D2Client/UI/inv.cpp	00484b10		D2Client/UI/inv.cpp
-000bd695	000bd788	243	D2Client::UI::Inv::INV_FormatReqDexText		00485170		D2Client/UI/inv.cpp
-000bd788	000bd87b	243	D2Client::UI::Inv::INV_FormatReqStrText		004850a0		D2Client/UI/inv.cpp
-000bd87b	000be49b	3104	D2Client::UI::Inv::szPrintfBuffer		00485410		D2Client/UI/inv.cpp
-000be4b0	000be6de	558	D2Client::UI::Inv::INV_FormatAttackSpeedText		004861d0		D2Client/UI/inv.cpp
-000be6de	000be922	580	D2Client::UI::Inv::INV_FormatDefenseRangeText		00485d40		D2Client/UI/inv.cpp
-000be922	000beae1	447	D2Client::UI::Inv::INV_FormatBlockChanceText		00485be0		D2Client/UI/inv.cpp
-000beae1	000bee6e	909	D2Client::UI::Inv::INV_FormatArmorClassText		00485ee0		D2Client/UI/inv.cpp
-000bee6e	000bef90	290	D2Client::UI::Inv::AppendQuanity		00486100		D2Client/UI/inv.cpp
-000bef90	000bf2a5	789	D2Client::UI::Inv::INV_CalcWeaponDamageRange		00485240		
-000bf2a5	000bf375	208	D2Client::UI::Inv::DrawItemSolidBackground		004839d0		
+000bcf68	000bd1ea	642	D2Client::UI::Inv::sFormatItemTooltipWithCost	D2Client/UI/inv.cpp	0048cea0		D2Client/UI/inv.cpp
+000bd1ea	000bd3c4	474	D2Client::UI::Inv::sFormatDurabilityText		00484e90		D2Client/UI/inv.cpp
+000bd3c4	000bd4a2	222	D2Client::UI::Inv::sFormatStackCountText		00484ff0		D2Client/UI/inv.cpp
+000bd4a2	000bd695	499	D2Client::UI::Inv::sFormatEtherealSocketedText	D2Client/UI/inv.cpp	00484b10		D2Client/UI/inv.cpp
+000bd695	000bd788	243	D2Client::UI::Inv::sFormatReqDexText		00485170		D2Client/UI/inv.cpp
+000bd788	000bd87b	243	D2Client::UI::Inv::sFormatReqStrText		004850a0		D2Client/UI/inv.cpp
+000bd87b	000be49b	3104	D2Client::UI::Inv::PrintfBuffer		00485410		D2Client/UI/inv.cpp
+000be4b0	000be6de	558	D2Client::UI::Inv::sFormatAttackSpeedText		004861d0		D2Client/UI/inv.cpp
+000be6de	000be922	580	D2Client::UI::Inv::sFormatDefenseRangeText		00485d40		D2Client/UI/inv.cpp
+000be922	000beae1	447	D2Client::UI::Inv::sFormatBlockChanceText		00485be0		D2Client/UI/inv.cpp
+000beae1	000bee6e	909	D2Client::UI::Inv::FormatArmorClassText		00485ee0		D2Client/UI/inv.cpp
+000bee6e	000bef90	290	D2Client::UI::Inv::sAppendQuanity		00486100		D2Client/UI/inv.cpp
+000bef90	000bf2a5	789	D2Client::UI::Inv::sCalcWeaponDamageRange		00485240		
+000bf2a5	000bf375	208	D2Client::UI::Inv::sDrawItemSolidBackground		004839d0		
 000bf380	000bf3a7	39	D2Client::FUN_000bf380				
-000bf3a7	000bf3e0	57	D2Client::UI::ui::UI_LoadLevelUpPanelImages		004a6460		
-000bf3e0	000bf429	73	D2Client::UI::ui::UI_FreeLevelUpPanelImages		004a6480		
-000bf429	000bf533	266	D2Client::UI::ui::UI_UpdateNewStatSkillIcons		004a64c0		
-000bf533	000bf59a	103	D2Client::UI::ui::UI_IsMouseOnStatButton		004a6580		
-000bf59a	000bf5f9	95	D2Client::UI::ui::UI_GetNewStatPointsCount		004a65e0		
-000bf5f9	000bf662	105	D2Client::UI::ui::UI_IsMouseOnSkillButton		004a6630		
-000bf662	000bf6c1	95	D2Client::UI::ui::UI_GetNewSkillPointsCount		004a6690		
-000bf6c1	000bf7a0	223	D2Client::UI::ui::INPUT_StatScreenButtonDown		004a66e0		
-000bf7a0	000bf87f	223	D2Client::UI::ui::INPUT_SkillTreeButtonDown		004a6790		
-000bf87f	000bf98c	269	D2Client::UI::ui::INPUT_StatScreenButtonUp		004a6840		
-000bf98c	000bfa99	269	D2Client::UI::ui::INPUT_SkillTreeButtonUp		004a6920		
-000bfa99	000bfb96	253	D2Client::UI::ui::UI_DrawLevelUpButtonLeft		004a6a70		
-000bfb96	000bfeb5	799	D2Client::UI::ui::DRAW_UI_NewStatPoints_II		004a6b30		
-000bfeb5	000bffb2	253	D2Client::UI::ui::UI_DrawLevelUpButtonRight		004a6da0		
-000bffb2	000c02b2	768	D2Client::UI::ui::Draw_UI_NewStatPoints		004a6e60		
+000bf3a7	000bf3e0	57	D2Client::UI::ui::LoadLevelUpPanelImages		004a6460		
+000bf3e0	000bf429	73	D2Client::UI::ui::FreeLevelUpPanelImages		004a6480		
+000bf429	000bf533	266	D2Client::UI::ui::UpdateNewStatSkillIcons		004a64c0		
+000bf533	000bf59a	103	D2Client::UI::ui::IsMouseOnStatButton		004a6580		
+000bf59a	000bf5f9	95	D2Client::UI::ui::GetNewStatPointsCount		004a65e0		
+000bf5f9	000bf662	105	D2Client::UI::ui::IsMouseOnSkillButton		004a6630		
+000bf662	000bf6c1	95	D2Client::UI::ui::GetNewSkillPointsCount		004a6690		
+000bf6c1	000bf7a0	223	D2Client::UI::ui::InputStatScreenButtonDown		004a66e0		
+000bf7a0	000bf87f	223	D2Client::UI::ui::InputSkillTreeButtonDown		004a6790		
+000bf87f	000bf98c	269	D2Client::UI::ui::InputStatScreenButtonUp		004a6840		
+000bf98c	000bfa99	269	D2Client::UI::ui::InputSkillTreeButtonUp		004a6920		
+000bfa99	000bfb96	253	D2Client::UI::ui::DrawLevelUpButtonLeft		004a6a70		
+000bfb96	000bfeb5	799	D2Client::UI::ui::DrawNewStatPointsII		004a6b30		
+000bfeb5	000bffb2	253	D2Client::UI::ui::DrawLevelUpButtonRight		004a6da0		
+000bffb2	000c02b2	768	D2Client::UI::ui::DrawUINewStatPoints		004a6e60		
 000c02b2	000c031e	108	D2Client::UNIT::Object::TEXT_InitializeMessageLog		004be020		
 000c031e	000c034b	45	D2Client::UNIT::Object::TEXT_CleanupMessageLog		004be060		
 000c034c	000c0351	5	UIWidget::Destructor		004be080		
@@ -3363,482 +3363,482 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000c1e10	000c1e29	25	ListBoxWrapper::Clear		004bee10		
 000c1e2a	000c1e4a	32	ListBoxWrapper::OnMouseWheel		004bee20		
 000c1e4c	000c2002	438	D2Client::UI::SkillDesc::DamageToUndeadText		004e48b0		
-000c2002	000c210d	267	D2Client::UI::SkillDesc::SKILLDESC_FormatMagicPrefixDesc		004e6720		
-000c210d	000c229b	398	D2Client::UI::SkillDesc::SKILLDESC_AppendStatBuffText		004e6410		
-000c229b	000c234c	177	D2Client::UI::SkillDesc::SKILLDESC_FormatMagicSuffixDesc		004e67d0		
-000c234c	000c28e9	1437	D2Client::UI::SkillDesc::SKILLDESC_BuildMagicAffixDesc		004e6850		
-000c28e9	000c4e3a	9553	D2Client::UI::SkillDesc::SKILLDESC_BuildStatBuffDesc		004e60a0		
-000c4f44	000c50a9	357	D2Client::UI::SkillDesc::SKILLDESC_AppendItemBuffText		004e6560		
-000c50a9	000c519b	242	D2Client::UI::SkillDesc::SKILLDESC_AppendSetBonusTextByStateValue		004e6680		
-000c519b	000c5259	190	D2Client::UI::SkillDesc::SKILLDESC_CalcStatGroupValue		004e4c50		
+000c2002	000c210d	267	D2Client::UI::SkillDesc::FormatMagicPrefixDesc		004e6720		
+000c210d	000c229b	398	D2Client::UI::SkillDesc::AppendStatBuffText		004e6410		
+000c229b	000c234c	177	D2Client::UI::SkillDesc::FormatMagicSuffixDesc		004e67d0		
+000c234c	000c28e9	1437	D2Client::UI::SkillDesc::BuildMagicAffixDesc		004e6850		
+000c28e9	000c4e3a	9553	D2Client::UI::SkillDesc::BuildStatBuffDesc		004e60a0		
+000c4f44	000c50a9	357	D2Client::UI::SkillDesc::AppendItemBuffText		004e6560		
+000c50a9	000c519b	242	D2Client::UI::SkillDesc::AppendSetBonusTextByStateValue		004e6680		
+000c519b	000c5259	190	D2Client::UI::SkillDesc::sCalcStatGroupValue		004e4c50		
 000c525c	000c5293	55	D2Client::UI::Inv::INV_GetInteractedNpcUnit		00488400		
 000c5293	000c52a4	17	D2Client::UI::npcmenu::GetInteractedUnitClassId		004b1670		
 000c52a4	000c52ad	9	D2Client::FUN_000c52a4			0	
-000c52ad	000c52f9	76	D2Client::UI::npcmenu::NPCMENU_CloseAndResetAll		004b3de0		
+000c52ad	000c52f9	76	D2Client::UI::npcmenu::CloseAndResetAll		004b3de0		
 000c52f9	000c5302	9	D2Client::FUN_000c52f9			0	
-000c5302	000c53af	173	D2Client::UI::npcmenu::NPCMENU_FindNextUnhandledMessage		004b1830		
-000c53af	000c5986	1495	D2Client::UI::npcmenu::NPCMENU_HandleTradePacket		004b6390		
-000c5986	000c5ca6	800	D2Client::UI::npcmenu::DRAW_UI_NPC_INTERACTION		004b4380		
-000c5ca6	000c5d97	241	D2Client::UI::npcmenu::NPCMENU_CloseAllDialogs		004b2110		
-000c5d97	000c5ddc	69	D2Client::UI::npcmenu::NPCMENU_CancelShopTransaction		004b2900		D2Client/UI/npcmenu.cpp
+000c5302	000c53af	173	D2Client::UI::npcmenu::FindNextUnhandledMessage		004b1830		
+000c53af	000c5986	1495	D2Client::UI::npcmenu::HandleTradePacket		004b6390		
+000c5986	000c5ca6	800	D2Client::UI::npcmenu::DrawInteraction		004b4380		
+000c5ca6	000c5d97	241	D2Client::UI::npcmenu::CloseAllDialogs		004b2110		
+000c5d97	000c5ddc	69	D2Client::UI::npcmenu::CancelShopTransaction		004b2900		D2Client/UI/npcmenu.cpp
 000c5ddc	000c5e1c	64	D2Client::UI::npcmenu::SubmitItem		004b2370		D2Client/UI/npcmenu.cpp
-000c5e1c	000c5ea3	135	D2Client::UI::npcmenu::Merc::MERC_ClearHireInventory		004b3790		D2Client/UI/npcmenu.cpp
-000c5ea3	000c5ec5	34	D2Client::UI::npcmenu::Merc::NET_D2GS_CLIENT_Incoming0x4F_INITMERCENARYLIST		004b3290		D2Client/UI/npcmenu.cpp
+000c5e1c	000c5ea3	135	D2Client::UI::npcmenu::Merc::ClearHireInventory		004b3790		D2Client/UI/npcmenu.cpp
+000c5ea3	000c5ec5	34	D2Client::UI::npcmenu::Merc::SCmdInitMercenaryList		004b3290		D2Client/UI/npcmenu.cpp
 000c5ec5	000c5f25	96	D2Client::UI::npcmenu::Merc::NPCMENU_PlayNpcSound		004b3830		D2Client/UI/npcmenu.cpp
-000c5f25	000c5f91	108	D2Client::UI::npcmenu::NPCMENU_ValidateNpcForShop		004b2390		D2Client/UI/npcmenu.cpp
-000c5f91	000c60c7	310	D2Client::UI::npcmenu::NPCMENU_Initialize		004b23e0		D2Client/UI/npcmenu.cpp
-000c60c7	000c624e	391	D2Client::UI::npcmenu::NPCMENU_Cleanup		004b24a0		D2Client/UI/npcmenu.cpp
-000c624e	000c632c	222	D2Client::UI::npcmenu::NPCMENU_HandlePlayerInteractionEnd		004b3e10		D2Client/UI/npcmenu.cpp
-000c632c	000c6441	277	D2Client::UI::npcmenu::NPCMENU_SelectRandomDialogOption		004b1680		
+000c5f25	000c5f91	108	D2Client::UI::npcmenu::CheckNpcForShop		004b2390		D2Client/UI/npcmenu.cpp
+000c5f91	000c60c7	310	D2Client::UI::npcmenu::Init		004b23e0		D2Client/UI/npcmenu.cpp
+000c60c7	000c624e	391	D2Client::UI::npcmenu::Shutdown		004b24a0		D2Client/UI/npcmenu.cpp
+000c624e	000c632c	222	D2Client::UI::npcmenu::HandlePlayerInteractionEnd		004b3e10		D2Client/UI/npcmenu.cpp
+000c632c	000c6441	277	D2Client::UI::npcmenu::SelectRandomDialogOption		004b1680		
 000c6441	000c6570	303	D2Client::NPCMENU_EndNpcInteraction		004b3c20		
-000c6570	000c65eb	123	D2Client::UI::npcmenu::NPCMENU_SetTransactionMode		004b25c0		
+000c6570	000c65eb	123	D2Client::UI::npcmenu::SetTransactionMode		004b25c0		
 000c65eb	000c6621	54	D2Client::UI::npcmenu::QuestHandeling		004b2620		
-000c6621	000c66f1	208	D2Client::UI::npcmenu::NPCMENU_HandleQuestItemPacket		004b5320		
+000c6621	000c66f1	208	D2Client::UI::npcmenu::HandleQuestItemPacket		004b5320		
 000c670c	000c6737	43	D2Client::FUN_000c670c			0	
-000c6737	000c6f93	2140	D2Client::UI::ui::UI_HandleNpcInteractionPacket		004b6dd0		
-000c6f93	000c7347	948	D2Client::UI::npcmenu::NPCMENU_OnScrollComplete		004b6a30		
+000c6737	000c6f93	2140	D2Client::UI::ui::HandleNpcInteractionPacket		004b6dd0		
+000c6f93	000c7347	948	D2Client::UI::npcmenu::OnScrollComplete		004b6a30		
 000c7347	000c7707	960	D2Client::NPCMENU_BeginNpcInteraction		004b66b0		
 000c7707	000c7710	9	D2Client::UI::npcmenu::FUN_000c7707		004b2640		D2Client/UI/npcmenu.cpp
 000c7710	000c778e	126	D2Client::UI::npcmenu::CloseNPCInteract		004b3f10		D2Client/UI/npcmenu.cpp
 000c778e	000c7c19	1163	D2Client::UI::npcmenu::ShopAction	D2Client/UI/npcmenu.cpp	004b3870		D2Client/UI/npcmenu.cpp
-000c7c19	000c7cdd	196	D2Client::UI::npcmenu::NPCMENU_CanItemBeRepaired		004b1f80		D2Client/UI/npcmenu.cpp
-000c7cdd	000c80e7	1034	D2Client::UI::npcmenu::NPCMENU_ExecuteShopTransaction		004b2650		D2Client/UI/npcmenu.cpp
-000c80e7	000c85c7	1248	D2Client::UI::npcmenu::NPCMENU_ShowTransactionConfirmDialog		004b2f50		D2Client/UI/npcmenu.cpp
-000c85dc	000c860d	49	D2Client::UI::npcmenu::NPCMENU_OnCursorItemRemoved		004b29e0		D2Client/UI/npcmenu.cpp
-000c860d	000c8690	131	D2Client::UI::npcmenu::NPCMENU_HandleTransactionComplete		004b2940		D2Client/UI/npcmenu.cpp
-000c8690	000c86c1	49	D2Client::UI::npcmenu::NPCMENU_OnItemRemovedFromContainer		004b2a00		D2Client/UI/npcmenu.cpp
-000c86c1	000c86f2	49	D2Client::UI::npcmenu::NPCMENU_OnItemUnequip		004b2a20		D2Client/UI/npcmenu.cpp
+000c7c19	000c7cdd	196	D2Client::UI::npcmenu::sCanItemBeRepaired		004b1f80		D2Client/UI/npcmenu.cpp
+000c7cdd	000c80e7	1034	D2Client::UI::npcmenu::ExecuteShopTransaction		004b2650		D2Client/UI/npcmenu.cpp
+000c80e7	000c85c7	1248	D2Client::UI::npcmenu::ShowTransactionConfirmDialog		004b2f50		D2Client/UI/npcmenu.cpp
+000c85dc	000c860d	49	D2Client::UI::npcmenu::OnCursorItemRemoved		004b29e0		D2Client/UI/npcmenu.cpp
+000c860d	000c8690	131	D2Client::UI::npcmenu::HandleTransactionComplete		004b2940		D2Client/UI/npcmenu.cpp
+000c8690	000c86c1	49	D2Client::UI::npcmenu::OnItemRemovedFromContainer		004b2a00		D2Client/UI/npcmenu.cpp
+000c86c1	000c86f2	49	D2Client::UI::npcmenu::OnItemUnequip		004b2a20		D2Client/UI/npcmenu.cpp
 000c86f2	000c86fb	9	D2Client::UI::npcmenu::FUN_000c86f2			0	D2Client/UI/npcmenu.cpp
-000c86fb	000c872d	50	D2Client::UI::npcmenu::NPCMENU_OnItemPutInContainer		004b2a40		D2Client/UI/npcmenu.cpp
-000c872d	000c8736	9	D2Client::UI::npcmenu::NPCMENU_OnItemPutInBelt		004b2a60		D2Client/UI/npcmenu.cpp
-000c8736	000c8797	97	D2Client::UI::npcmenu::NPCMENU_OnItemInShop		004b2a80		D2Client/UI/npcmenu.cpp
-000c8797	000c8c82	1259	D2Client::UI::npcmenu::NPCMENU_CalculateItemTransactionCost	D2Client/UI/npcmenu.cpp	004b2ad0		D2Client/UI/npcmenu.cpp
-000c8c82	000c8c9d	27	D2Client::UI::npcmenu::NPCMENU_IsShopActive		004b2e20		D2Client/UI/npcmenu.cpp
+000c86fb	000c872d	50	D2Client::UI::npcmenu::OnItemPutInContainer		004b2a40		D2Client/UI/npcmenu.cpp
+000c872d	000c8736	9	D2Client::UI::npcmenu::OnItemPutInBelt		004b2a60		D2Client/UI/npcmenu.cpp
+000c8736	000c8797	97	D2Client::UI::npcmenu::OnItemInShop		004b2a80		D2Client/UI/npcmenu.cpp
+000c8797	000c8c82	1259	D2Client::UI::npcmenu::CalcItemTransactionCost	D2Client/UI/npcmenu.cpp	004b2ad0		D2Client/UI/npcmenu.cpp
+000c8c82	000c8c9d	27	D2Client::UI::npcmenu::IsShopActive		004b2e20		D2Client/UI/npcmenu.cpp
 000c8c9d	000c8cb9	28	D2Client::UI::npcmenu::GetInteractedUnitGuid		004b3230		D2Client/UI/npcmenu.cpp
 000c8cb9	000c8cfd	68	D2Client::UI::npcmenu::Merc::AddMercForHireToGlobalList		004b3240		D2Client/UI/npcmenu.cpp
 000c8cfd	000c8d0e	17	D2Client::UI::npcmenu::Merc::GetQuestInfo		004b32d0		D2Client/UI/npcmenu.cpp
 000c8d0e	000c8d1f	17	D2Client::UI::npcmenu::Merc::NPCMENU_GetMercHireCost		004b32e0		D2Client/UI/npcmenu.cpp
 000c8d1f	000c8d61	66	D2Client::UI::npcmenu::Merc::ResetNPCSpeeches		004b32f0		D2Client/UI/npcmenu.cpp
-000c8d62	000c8d6b	9	D2Client::UI::npcmenu::Merc::NPCMENU_SetSelectedMercIndex		004b3340		D2Client/UI/npcmenu.cpp
-000c8d6b	000c8d93	40	D2Client::UI::npcmenu::Merc::NPCMENU_MercItemFoundCb		004b3360		D2Client/UI/npcmenu.cpp
-000c8d93	000c8f70	477	D2Client::UI::npcmenu::Merc::NPCMENU_HandleMercListPacket		004b3380		D2Client/UI/npcmenu.cpp
-000c8f70	000c8fa3	51	D2Client::UI::npcmenu::NPCMENU_CloseScrollAndInteraction		004b3d10		
+000c8d62	000c8d6b	9	D2Client::UI::npcmenu::Merc::SetSelectedMercIndex		004b3340		D2Client/UI/npcmenu.cpp
+000c8d6b	000c8d93	40	D2Client::UI::npcmenu::Merc::MercItemFoundCallback		004b3360		D2Client/UI/npcmenu.cpp
+000c8d93	000c8f70	477	D2Client::UI::npcmenu::Merc::HandleMercListPacket		004b3380		D2Client/UI/npcmenu.cpp
+000c8f70	000c8fa3	51	D2Client::UI::npcmenu::CloseScrollAndInteraction		004b3d10		
 000c8fa3	000c8ff0	77	D2Client::UI::npcmenu::Merc::NPCMENU_IsShopOrMercOpen		004b3470		D2Client/UI/npcmenu.cpp
 000c8ff0	000c9031	65	D2Client::UI::npcmenu::Merc::NPCMENU_IsInShopTransaction		004b34a0		D2Client/UI/npcmenu.cpp
-000c9031	000c9042	17	D2Client::UI::npcmenu::NPCMENU_GetCurrentShopMode		004b3500		D2Client/UI/npcmenu.cpp
+000c9031	000c9042	17	D2Client::UI::npcmenu::GetCurrentShopMode		004b3500		D2Client/UI/npcmenu.cpp
 000c9042	000c9090	78	D2Client::UI::npcmenu::Merc::NPCMENU_HandleTradeMoney		004b3510		D2Client/UI/npcmenu.cpp
 000c9090	000c90fb	107	D2Client::UI::npcmenu::SetPlayersMercInfo		004b6980		D2Client/UI/npcmenu.cpp
-000c90fb	000c924e	339	D2Client::UI::npcmenu::NPCMENU_ConfigureMenuOption		004b6440		D2Client/UI/npcmenu.cpp
-000c924e	000c926b	29	D2Client::UI::npcmenu::NPCMENU_RefreshMenuDialog		004b69e0		D2Client/UI/npcmenu.cpp
-000c926b	000c92be	83	D2Client::UI::npcmenu::NPCMENU_MercListDrawCallback		004b5c20		
+000c90fb	000c924e	339	D2Client::UI::npcmenu::sConfigureMenuOption		004b6440		D2Client/UI/npcmenu.cpp
+000c924e	000c926b	29	D2Client::UI::npcmenu::RefreshMenuDialog		004b69e0		D2Client/UI/npcmenu.cpp
+000c926b	000c92be	83	D2Client::UI::npcmenu::MercListDrawCallback		004b5c20		
 000c92be	000c99d3	1813	D2Client::UI::npcmenu::NPCMENU_BuildInteractionDialog		004b4830		D2Client/UI/npcmenu.cpp
 000c99d3	000c9ae0	269	D2Client::UI::npcmenu::NPCMENU_GetDialogScreenPos		004b1c80		D2Client/UI/npcmenu.cpp
-000c9ae0	000c9b17	55	D2Client::UI::npcmenu::NPCMENU_GambleDrawCallback		004b45d0		D2Client/UI/npcmenu.cpp
-000c9b17	000c9b4e	55	D2Client::UI::npcmenu::NPCMENU_GambleMouseCallback		004b4620		D2Client/UI/npcmenu.cpp
+000c9ae0	000c9b17	55	D2Client::UI::npcmenu::GambleDrawCallback		004b45d0		D2Client/UI/npcmenu.cpp
+000c9b17	000c9b4e	55	D2Client::UI::npcmenu::GambleMouseCallback		004b4620		D2Client/UI/npcmenu.cpp
 000c9b4e	000c9bb6	104	D2Client::UI::npcmenu::NPCMENU_GossipOptionCallback		004b6c70		D2Client/UI/npcmenu.cpp
-000c9bb6	000c9ca4	238	D2Client::UI::npcmenu::NPCMENU_TradeOptionCallback		004b42b0		D2Client/UI/npcmenu.cpp
-000c9ca4	000c9d69	197	D2Client::UI::npcmenu::NPCMENU_OpenNpcShop		004b3d40		
-000c9d69	000ca70e	2451	D2Client::UI::npcmenu::NPCMENU_BuildMercHireMenu		004b5c60		
-000ca70e	000ca751	67	D2Client::UI::npcmenu::NPCMENU_WarrivGoWestOptionCallback		004b52c0		D2Client/UI/npcmenu.cpp
+000c9bb6	000c9ca4	238	D2Client::UI::npcmenu::TradeOptionCallback		004b42b0		D2Client/UI/npcmenu.cpp
+000c9ca4	000c9d69	197	D2Client::UI::npcmenu::OpenNpcShop		004b3d40		
+000c9d69	000ca70e	2451	D2Client::UI::npcmenu::BuildMercHireMenu		004b5c60		
+000ca70e	000ca751	67	D2Client::UI::npcmenu::WarrivGoWestOptionCallback		004b52c0		D2Client/UI/npcmenu.cpp
 000ca751	000ca8ea	409	D2Client::UI::npcmenu::NPCMENU_OpenWaypoint		004b2020		D2Client/UI/npcmenu.cpp
-000ca8ea	000ca92d	67	D2Client::UI::npcmenu::NPCMENU_MeshifSailWestOptionCallback		004b5260		D2Client/UI/npcmenu.cpp
-000ca92d	000ca934	7	D2Client::UI::npcmenu::NPCMENU_EmptyDialogDrawHandler		004b1dc0		D2Client/UI/npcmenu.cpp
-000ca934	000caa58	292	D2Client::UI::npcmenu::Merc::NPCMENU_ShowMercResurrectDialog		004b3660		D2Client/UI/npcmenu.cpp
-000caa58	000cabce	374	D2Client::UI::npcmenu::NPCMENU_HireMerc		004b1e80		
+000ca8ea	000ca92d	67	D2Client::UI::npcmenu::MeshifSailWestOptionCallback		004b5260		D2Client/UI/npcmenu.cpp
+000ca92d	000ca934	7	D2Client::UI::npcmenu::EmptyDialogDrawHandler2		004b1dc0		D2Client/UI/npcmenu.cpp
+000ca934	000caa58	292	D2Client::UI::npcmenu::Merc::ShowMercResurrectDialog		004b3660		D2Client/UI/npcmenu.cpp
+000caa58	000cabce	374	D2Client::UI::npcmenu::HireMerc		004b1e80		
 000cabce	000cafec	1054	D2Client::UI::npcmenu::NPCMENU_BuildGossipDialog		004b5890		D2Client/UI/npcmenu.cpp
-000cafec	000cb060	116	D2Client::UI::npcmenu::NPCMENU_MercDrawCallback1		004b5810		D2Client/UI/npcmenu.cpp
-000cb060	000cb0a8	72	D2Client::UI::npcmenu::NPCMENU_CloseGossipDialog		004b4010		D2Client/UI/npcmenu.cpp
-000cb0a8	000cb153	171	D2Client::UI::npcmenu::NPCMENU_CainIdentifyCallback		004b41e0		D2Client/UI/npcmenu.cpp
-000cb153	000cb17c	41	D2Client::UI::npcmenu::NPCMENU_ShowCurrentGossipCallback		004b41c0		D2Client/UI/npcmenu.cpp
-000cb17c	000cb2c7	331	D2Client::UI::npcmenu::NPCMENU_ShowSelectedDialogOption		004b1a80		D2Client/UI/npcmenu.cpp
-000cb2c7	000cb37a	179	D2Client::UI::npcmenu::NPCMENU_ShowGossipDialog		004b1b80		D2Client/UI/npcmenu.cpp
-000cb37a	000cb42d	179	D2Client::UI::npcmenu::NPCMENU_ShowIntroduceDialog		004b1c00		D2Client/UI/npcmenu.cpp
-000cb42d	000cb509	220	D2Client::UI::npcmenu::NPCMENU_ScrollCompleteShowNextMessage		004b18c0		D2Client/UI/npcmenu.cpp
-000cb509	000cb627	286	D2Client::UI::npcmenu::NPCMENU_SendCainIdentifyItems		004b40d0		D2Client/UI/npcmenu.cpp
+000cafec	000cb060	116	D2Client::UI::npcmenu::MercDrawCallback1		004b5810		D2Client/UI/npcmenu.cpp
+000cb060	000cb0a8	72	D2Client::UI::npcmenu::CloseGossipDialog		004b4010		D2Client/UI/npcmenu.cpp
+000cb0a8	000cb153	171	D2Client::UI::npcmenu::CainIdentifyCallback		004b41e0		D2Client/UI/npcmenu.cpp
+000cb153	000cb17c	41	D2Client::UI::npcmenu::ShowCurrentGossipCallback		004b41c0		D2Client/UI/npcmenu.cpp
+000cb17c	000cb2c7	331	D2Client::UI::npcmenu::ShowSelectedDialogOption		004b1a80		D2Client/UI/npcmenu.cpp
+000cb2c7	000cb37a	179	D2Client::UI::npcmenu::ShowGossipDialog		004b1b80		D2Client/UI/npcmenu.cpp
+000cb37a	000cb42d	179	D2Client::UI::npcmenu::ShowIntroduceDialog		004b1c00		D2Client/UI/npcmenu.cpp
+000cb42d	000cb509	220	D2Client::UI::npcmenu::ScrollCompleteShowNextMessage		004b18c0		D2Client/UI/npcmenu.cpp
+000cb509	000cb627	286	D2Client::UI::npcmenu::sSendCainIdentifyItems		004b40d0		D2Client/UI/npcmenu.cpp
 000cb627	000cb771	330	D2Client::UI::npcmenu::NPCMENU_OpenTradeWithNpc		004b1dd0		D2Client/UI/npcmenu.cpp
-000cb771	000cb7c6	85	D2Client::NPCMENU_ConfirmTransactionReturn		004b2f00		D2Client/UI/npcmenu.cpp
-000cb7c6	000cb870	170	D2Client::UI::npcmenu::NPCMENU_ConfirmTransactionCallback		004b2e70		D2Client/UI/npcmenu.cpp
+000cb771	000cb7c6	85	D2Client::ConfirmTransactionReturn		004b2f00		D2Client/UI/npcmenu.cpp
+000cb7c6	000cb870	170	D2Client::UI::npcmenu::ConfirmTransactionCallback		004b2e70		D2Client/UI/npcmenu.cpp
 000cb870	000cb97b	267	D2Client::NPCMENU_GetCurrentMenuId		004b4cf0		D2Client/UI/npcmenu.cpp
-000cb97b	000cb9aa	47	D2Client::UI::npcmenu::NPCMENU_EnableKashyaHireOption		004b6410		D2Client/UI/npcmenu.cpp
-000cb9aa	000cb9d9	47	D2Client::UI::npcmenu::NPCMENU_EnableWarrivGoEastOption		004b65f0		D2Client/UI/npcmenu.cpp
-000cb9d9	000cba08	47	D2Client::UI::npcmenu::NPCMENU_EnableMeshifSailEastOption		004b6620		D2Client/UI/npcmenu.cpp
-000cba08	000cba37	47	D2Client::UI::npcmenu::NPCMENU_EnableCharsiImbueOption		004b3700		D2Client/UI/npcmenu.cpp
-000cba37	000cba66	47	D2Client::UI::npcmenu::NPCMENU_EnableAkaraRespecOption		004b6da0		D2Client/UI/npcmenu.cpp
-000cba66	000cba95	47	D2Client::UI::npcmenu::NPCMENU_EnableLarzukSocketOption		004b3730		D2Client/UI/npcmenu.cpp
-000cba95	000cbac4	47	D2Client::UI::npcmenu::NPCMENU_EnableAnyaPersonalizeOption		004b3760		D2Client/UI/npcmenu.cpp
-000cbac4	000cbaf3	47	D2Client::UI::npcmenu::NPCMENU_EnableQualKehkHireOption		004b6650		D2Client/UI/npcmenu.cpp
-000cbaf3	000cbb31	62	D2Client::UI::npcmenu::NPCMENU_EnableTyraelTravelToHarrogathOption		004b6680		D2Client/UI/npcmenu.cpp
-000cbb31	000cbb74	67	D2Client::UI::npcmenu::NPCMENU_TyraelTravelToHarrogathOptionCallback		004b5200		D2Client/UI/npcmenu.cpp
+000cb97b	000cb9aa	47	D2Client::UI::npcmenu::EnableKashyaHireOption		004b6410		D2Client/UI/npcmenu.cpp
+000cb9aa	000cb9d9	47	D2Client::UI::npcmenu::EnableWarrivGoEastOption		004b65f0		D2Client/UI/npcmenu.cpp
+000cb9d9	000cba08	47	D2Client::UI::npcmenu::EnableMeshifSailEastOption		004b6620		D2Client/UI/npcmenu.cpp
+000cba08	000cba37	47	D2Client::UI::npcmenu::EnableCharsiImbueOption		004b3700		D2Client/UI/npcmenu.cpp
+000cba37	000cba66	47	D2Client::UI::npcmenu::EnableAkaraRespecOption		004b6da0		D2Client/UI/npcmenu.cpp
+000cba66	000cba95	47	D2Client::UI::npcmenu::EnableLarzukSocketOption		004b3730		D2Client/UI/npcmenu.cpp
+000cba95	000cbac4	47	D2Client::UI::npcmenu::EnableAnyaPersonalizeOption		004b3760		D2Client/UI/npcmenu.cpp
+000cbac4	000cbaf3	47	D2Client::UI::npcmenu::EnableQualKehkHireOption		004b6650		D2Client/UI/npcmenu.cpp
+000cbaf3	000cbb31	62	D2Client::UI::npcmenu::EnableTyraelTravelToHarrogathOption		004b6680		D2Client/UI/npcmenu.cpp
+000cbb31	000cbb74	67	D2Client::UI::npcmenu::TyraelTravelToHarrogathOptionCallback		004b5200		D2Client/UI/npcmenu.cpp
 000cbb74	000cbbf0	124	D2Client::UI::npcmenu::FUN_000cbb74		004b35b0		D2Client/UI/npcmenu.cpp
 000cbbf0	000cbe06	534	D2Client::UI::npcmenu::NPCMENU_IdentifyOptionCallback		004b6d10		
 000cbe06	000cbe7a	116	D2Client::UI::npcmenu::NPCMENU_MercDrawCallback2		004b5850		D2Client/UI/npcmenu.cpp
-000cbe7a	000cbec2	72	D2Client::UI::npcmenu::NPCMENU_CloseConfirmDialogAndInteraction		004b4070		D2Client/UI/npcmenu.cpp
-000cbec2	000cbf05	67	D2Client::UI::npcmenu::NPCMENU_ConfirmDialogOkCallback		004b4290		D2Client/UI/npcmenu.cpp
-000cbf05	000cbf48	67	D2Client::UI::npcmenu::NPCMENU_MeshifSailEastOptionCallback		004b51a0		D2Client/UI/npcmenu.cpp
-000cbf48	000cbf8b	67	D2Client::UI::npcmenu::NPCMENU_WarrivGoEastOptionCallback		004b5140		D2Client/UI/npcmenu.cpp
-000cbf8b	000cc282	759	D2Client::UI::npcmenu::NPCMENU_ShowMainMenuDialog		004b4db0		
-000cc282	000cc2dc	90	D2Client::UI::npcmenu::NPCMENU_RepairDrawCallback		004b4670		
-000cc2dc	000cc336	90	D2Client::UI::npcmenu::NPCMENU_RepairMouseCallback		004b46d0		
-000cc336	000cc454	286	D2Client::UI::npcmenu::NPCMENU_TradeDrawCallback		004b4730		
+000cbe7a	000cbec2	72	D2Client::UI::npcmenu::CloseConfirmDialogAndInteraction		004b4070		D2Client/UI/npcmenu.cpp
+000cbec2	000cbf05	67	D2Client::UI::npcmenu::ConfirmDialogOkCallback		004b4290		D2Client/UI/npcmenu.cpp
+000cbf05	000cbf48	67	D2Client::UI::npcmenu::MeshifSailEastOptionCallback		004b51a0		D2Client/UI/npcmenu.cpp
+000cbf48	000cbf8b	67	D2Client::UI::npcmenu::WarrivGoEastOptionCallback		004b5140		D2Client/UI/npcmenu.cpp
+000cbf8b	000cc282	759	D2Client::UI::npcmenu::ShowMainMenuDialog		004b4db0		
+000cc282	000cc2dc	90	D2Client::UI::npcmenu::RepairDrawCallback		004b4670		
+000cc2dc	000cc336	90	D2Client::UI::npcmenu::RepairMouseCallback		004b46d0		
+000cc336	000cc454	286	D2Client::UI::npcmenu::TradeDrawCallback		004b4730		
 000cc460	000cc533	211	D2Client::FUN_000cc460				
-000cc533	000cc609	214	D2Client::UI::ControlConfig::CONTROLCONFIG_Initialize		004a5190		
-000cc609	000cc6fc	243	D2Client::UI::ControlConfig::CONTROLCONFIG_CalculateColumnBounds		004a5060		
-000cc6fc	000cc729	45	D2Client::UI::ControlConfig::CONTROLCONFIG_Cleanup		004a51e0		
-000cc729	000cc803	218	D2Client::UI::ControlConfig::CONTROLCONFIG_OnToggleUI		004a5200		
-000cc803	000cd19f	2460	D2Client::UI::ControlConfig::DRAW_ConfigControlsMenu		004a5270		
-000cd19f	000cd784	1509	D2Client::UI::ControlConfig::UI_UpdateConfigControlsState		004a4ad0		
-000cd784	000cd820	156	D2Client::UI::ControlConfig::UI_GetConfigControlTextColor		004a4fa0		
-000cd820	000cd89c	124	D2Client::UI::ui::UI_IsMouseOnUpArrow		004a4860		
-000cd89c	000cd91e	130	D2Client::UI::ui::UI_IsMouseOnDownArrow		004a48b0		
+000cc533	000cc609	214	D2Client::UI::ControlConfig::ControlConfigInit		004a5190		
+000cc609	000cc6fc	243	D2Client::UI::ControlConfig::ControlConfigCalcColumnBounds		004a5060		
+000cc6fc	000cc729	45	D2Client::UI::ControlConfig::ControlConfigShutdown		004a51e0		
+000cc729	000cc803	218	D2Client::UI::ControlConfig::ControlConfigOnToggleUI		004a5200		
+000cc803	000cd19f	2460	D2Client::UI::ControlConfig::DrawConfigControlsMenu		004a5270		
+000cd19f	000cd784	1509	D2Client::UI::ControlConfig::UpdateConfigControlsState		004a4ad0		
+000cd784	000cd820	156	D2Client::UI::ControlConfig::sGetConfigControlTextColor		004a4fa0		
+000cd820	000cd89c	124	D2Client::UI::ui::sIsMouseOnUpArrow		004a4860		
+000cd89c	000cd91e	130	D2Client::UI::ui::sIsMouseOnDownArrow		004a48b0		
 000cd91e	000cd96d	79	D2Client::UI::ControlConfig::InitConfigUiFlags		004a5980		
-000cd96d	000cdb3d	464	D2Client::UI::ui::INPUT_ConfigMouseDown		004a5f10		
-000cdb3d	000cdbd0	147	D2Client::UI::ui::INPUT_SkillTreeScroll		004a59d0		
+000cd96d	000cdb3d	464	D2Client::UI::ui::InputConfigMouseDown		004a5f10		
+000cdb3d	000cdbd0	147	D2Client::UI::ui::InputSkillTreeScroll		004a59d0		
 000cdbd0	000cdc9d	205	D2Client::CONTROLCONFIG_ScrollList		004a4500		
-000cdc9d	000cdd36	153	D2Client::UI::ui::INPUT_SkillTreeNavigateUp		004a5a40		
-000cdd36	000cde14	222	D2Client::UI::ui::UI_ScrollConfigListHorizontal		004a45c0		
-000cde14	000cdead	153	D2Client::UI::ui::INPUT_SkillTreeNavigateDown		004a5ab0		
-000cdead	000cdf30	131	D2Client::UI::ui::INPUT_ConfigToggleLeft		004a5b30		
-000cdf30	000cdfb3	131	D2Client::UI::ui::INPUT_ConfigToggleRight		004a5b90		
-000cdfb3	000ce063	176	D2Client::UI::ui::INPUT_ConfigConfirmEntry		004a5f70		
-000ce063	000ce105	162	D2Client::UI::ui::UI_ConfigKeyBindModeEnable		004a5d00		
-000ce105	000ce1b5	176	D2Client::UI::ui::INPUT_ConfigAcceptBinding		004a5bf0		
-000ce1b5	000ce245	144	D2Client::UI::ui::INPUT_ConfigCancel		004a5c70		
-000ce245	000ce285	64	D2Client::CONTROLCONFIG_RevertAndClose		004a5040		
-000ce285	000ce2d2	77	D2Client::UI::ui::UI_ConfigKeyBindModeCancelAndRevert		004a5de0		
-000ce2d2	000ce375	163	D2Client::UI::ui::UI_ConfigKeyBindModeDisable		004a5d70		
-000ce375	000ce3b5	64	D2Client::UI::ui::INPUT_ConfigMouseClick		004a6310		
-000ce3b5	000ce42b	118	D2Client::UI::ui::UI_ConfigSetKeyBinding		004a6260		
-000ce42b	000ce482	87	D2Client::UI::ui::INPUT_ConfigMouseButtonHandler		004a6350		
-000ce482	000ce54a	200	D2Client::UI::ui::INPUT_ConfigMouseWheelScroll		004a63b0		
-000ce54a	000ce5af	101	D2Client::UI::ui::INPUT_ConfigScreenOpen		004a6000		
-000ce5af	000ce713	356	D2Client::UI::ui::INPUT_ConfigKeyBind		004a60b0		
-000ce713	000ce7ff	236	D2Client::UI::ui::INPUT_ConfigKeyBindAlternate		004a61a0		
-000ce7ff	000ce830	49	D2Client::UI::ui::UI_GetControlConfigTabIndex		004a47c0		
-000ce830	000ce8ba	138	D2Client::UI::ui::UI_IsMouseInControlConfigArea		004a47f0		
-000ce8ba	000ce919	95	D2Client::UI::ui::UI_GetControlConfigRowAtY		004a4720		
-000ce919	000ce930	23	D2Client::UI::ui::UIAction_ResetKeyBindingsToDefaults		004a5010		
-000ce930	000ce968	56	D2Client::CONTROLCONFIG_SaveAndCancel		004a5020		
+000cdc9d	000cdd36	153	D2Client::UI::ui::InputSkillTreeNavigateUp		004a5a40		
+000cdd36	000cde14	222	D2Client::UI::ui::ScrollConfigListHorizontal		004a45c0		
+000cde14	000cdead	153	D2Client::UI::ui::InputSkillTreeNavigateDown		004a5ab0		
+000cdead	000cdf30	131	D2Client::UI::ui::InputConfigToggleLeft		004a5b30		
+000cdf30	000cdfb3	131	D2Client::UI::ui::InputConfigToggleRight		004a5b90		
+000cdfb3	000ce063	176	D2Client::UI::ui::InputConfigConfirmEntry		004a5f70		
+000ce063	000ce105	162	D2Client::UI::ui::ConfigKeyBindModeEnable		004a5d00		
+000ce105	000ce1b5	176	D2Client::UI::ui::InputConfigAcceptBinding		004a5bf0		
+000ce1b5	000ce245	144	D2Client::UI::ui::InputConfigCancel		004a5c70		
+000ce245	000ce285	64	D2Client::ControlConfigRevertAndClose		004a5040		
+000ce285	000ce2d2	77	D2Client::UI::ui::ConfigKeyBindModeCancelAndRevert		004a5de0		
+000ce2d2	000ce375	163	D2Client::UI::ui::ConfigKeyBindModeDisable		004a5d70		
+000ce375	000ce3b5	64	D2Client::UI::ui::InputConfigMouseClick		004a6310		
+000ce3b5	000ce42b	118	D2Client::UI::ui::ConfigSetKeyBinding		004a6260		
+000ce42b	000ce482	87	D2Client::UI::ui::InputConfigMouseButtonHandler		004a6350		
+000ce482	000ce54a	200	D2Client::UI::ui::InputConfigMouseWheelScroll		004a63b0		
+000ce54a	000ce5af	101	D2Client::UI::ui::InputConfigScreenOpen		004a6000		
+000ce5af	000ce713	356	D2Client::UI::ui::InputConfigKeyBind		004a60b0		
+000ce713	000ce7ff	236	D2Client::UI::ui::InputConfigKeyBindAlternate		004a61a0		
+000ce7ff	000ce830	49	D2Client::UI::ui::sGetControlConfigTabIndex		004a47c0		
+000ce830	000ce8ba	138	D2Client::UI::ui::sIsMouseInControlConfigArea		004a47f0		
+000ce8ba	000ce919	95	D2Client::UI::ui::sGetControlConfigRowAtY		004a4720		
+000ce919	000ce930	23	D2Client::UI::ui::UIActionResetKeyBindingsToDefaults		004a5010		
+000ce930	000ce968	56	D2Client::ControlConfigSaveAndCancel		004a5020		
 000ce970	000ce99e	46	D2Client::FUN_000ce970				
 000ce9a1	000cec2f	654	D2Client::UI::Panel::LoadPanelImages		004967f0		D2Client/UI/panel.cpp
 000cec30	000cee95	613	D2Client::UI::Panel::FreePanelImages		00496990		D2Client/UI/panel.cpp
-000cee95	000cefab	278	D2Client::UI::Panel::PANEL_DrawHostileIndicator		00496b10		D2Client/UI/panel.cpp
-000cefab	000cf130	389	D2Client::UI::Panel::SPELLSEL_DrawSkillIcon		00496be0		D2Client/UI/panel.cpp
-000cf130	000cf2bd	397	D2Client::UI::Panel::PANEL_DrawSkillIcons	D2Client/UI/panel.cpp	00496cf0		D2Client/UI/panel.cpp
-000cf2bd	000cf2f2	53	D2Client::UI::Panel::PANEL_InitStaminaColorLow		00497250		D2Client/UI/panel.cpp
-000cf2f2	000cf327	53	D2Client::UI::Panel::PANEL_InitStaminaColorNormal		00497270		D2Client/UI/panel.cpp
-000cf327	000cf35c	53	D2Client::UI::Panel::PANEL_InitStaminaColorBlue		00497290		D2Client/UI/panel.cpp
-000cf35c	000cf3f7	155	D2Client::UI::Panel::PANEL_InitBeltColors		004972b0		D2Client/UI/panel.cpp
-000cf3f7	000cf409	18	D2Client::UI::Panel::PANEL_GetBeltSlotHoverFlag		004979e0		D2Client/UI/panel.cpp
-000cf409	000cf42d	36	D2Client::UI::Panel::PANEL_CheckBeltUseBlocked		004979f0		D2Client/UI/panel.cpp
-000cf42d	000cf65b	558	D2Client::UI::Panel::DRAW_EquipmentNeedArrows		00497e00		D2Client/UI/panel.cpp
-000cf65b	000cf71e	195	D2Client::UI::Panel::PANEL_DrawBeltSlots		00497c50		D2Client/UI/panel.cpp
-000cf71e	000cf9cb	685	D2Client::UI::Panel::Draw_EquipmentNeedToRepairBody		00497fe0		D2Client/UI/panel.cpp
-000cf9f0	000cfddf	1007	D2Client::UI::Panel::PANEL_DrawPanelLayout		00498120		D2Client/UI/panel.cpp
-000cfddf	000cffc7	488	D2Client::UI::Panel::PANEL_GetSmoothedStatValue		00496dd0		D2Client/UI/panel.cpp
-000cffc7	000d1d94	7629	D2Client::UI::Panel::DRAW_UI_BordersAndOrbsAndFillers	D2Client/UI/panel.cpp	00499450		D2Client/UI/panel.cpp
-000d1dac	000d1fc5	537	D2Client::UI::Panel::INPUT_PanelLeftClickDown		00499500		D2Client/UI/panel.cpp
-000d1fc5	000d209c	215	D2Client::UI::Panel::PANEL_CalculateBeltSlotIndex		00498dc0		D2Client/UI/panel.cpp
-000d209c	000d2683	1511	D2Client::UI::Panel::INPUT_PanelLeftClickUp		004996a0		D2Client/UI/panel.cpp
-000d2683	000d2791	270	D2Client::UI::Panel::ClickBelt		00498870		D2Client/UI/panel.cpp
-000d2791	000d28f7	358	D2Client::UI::Panel::PANEL_UpdatePanelFromMode		00499bb0		D2Client/UI/panel.cpp
-000d28f7	000d2a12	283	D2Client::UI::Panel::CLIENT_HandleBeltMouseDown		00498930		D2Client/UI/panel.cpp
-000d2a12	000d2aed	219	D2Client::UI::Panel::INPUT_PanelRightClick		00499d10		D2Client/UI/panel.cpp
-000d2aed	000d2bb1	196	D2Client::UI::Panel::PANEL_GetBeltBoxAtPoint		004987e0		D2Client/UI/panel.cpp
-000d2bb1	000d2dda	553	D2Client::UI::Panel::ClickBeltRight		00498a90		D2Client/UI/panel.cpp
-000d2dda	000d2df9	31	D2Client::UI::Draw::DRAW_PfHandlerCallback_CloseActivePanels		00498c00		D2Client/UI/panel.cpp
-000d2df9	000d2e04	11	D2Client::UI::Panel::CMD_UseBeltSlot1		00498c50		D2Client/UI/panel.cpp
+000cee95	000cefab	278	D2Client::UI::Panel::DrawHostileIndicator		00496b10		D2Client/UI/panel.cpp
+000cefab	000cf130	389	D2Client::UI::Panel::DrawSkillIcon		00496be0		D2Client/UI/panel.cpp
+000cf130	000cf2bd	397	D2Client::UI::Panel::DrawSkillIcons	D2Client/UI/panel.cpp	00496cf0		D2Client/UI/panel.cpp
+000cf2bd	000cf2f2	53	D2Client::UI::Panel::InitStaminaColorLow		00497250		D2Client/UI/panel.cpp
+000cf2f2	000cf327	53	D2Client::UI::Panel::InitStaminaColorNormal		00497270		D2Client/UI/panel.cpp
+000cf327	000cf35c	53	D2Client::UI::Panel::InitStaminaColorBlue		00497290		D2Client/UI/panel.cpp
+000cf35c	000cf3f7	155	D2Client::UI::Panel::InitBeltColors		004972b0		D2Client/UI/panel.cpp
+000cf3f7	000cf409	18	D2Client::UI::Panel::GetBeltSlotHoverFlag		004979e0		D2Client/UI/panel.cpp
+000cf409	000cf42d	36	D2Client::UI::Panel::CheckBeltUseBlocked		004979f0		D2Client/UI/panel.cpp
+000cf42d	000cf65b	558	D2Client::UI::Panel::DrawEquipmentNeedArrows		00497e00		D2Client/UI/panel.cpp
+000cf65b	000cf71e	195	D2Client::UI::Panel::DrawBeltSlots		00497c50		D2Client/UI/panel.cpp
+000cf71e	000cf9cb	685	D2Client::UI::Panel::DrawEquipmentNeedToRepairBody		00497fe0		D2Client/UI/panel.cpp
+000cf9f0	000cfddf	1007	D2Client::UI::Panel::DrawPanelLayout		00498120		D2Client/UI/panel.cpp
+000cfddf	000cffc7	488	D2Client::UI::Panel::sGetSmoothedStatValue		00496dd0		D2Client/UI/panel.cpp
+000cffc7	000d1d94	7629	D2Client::UI::Panel::DrawBordersAndOrbsAndFillers	D2Client/UI/panel.cpp	00499450		D2Client/UI/panel.cpp
+000d1dac	000d1fc5	537	D2Client::UI::Panel::InputPanelLeftClickDown		00499500		D2Client/UI/panel.cpp
+000d1fc5	000d209c	215	D2Client::UI::Panel::CalcBeltSlotIndex		00498dc0		D2Client/UI/panel.cpp
+000d209c	000d2683	1511	D2Client::UI::Panel::InputPanelLeftClickUp		004996a0		D2Client/UI/panel.cpp
+000d2683	000d2791	270	D2Client::UI::Panel::sClickBelt		00498870		D2Client/UI/panel.cpp
+000d2791	000d28f7	358	D2Client::UI::Panel::UpdatePanelFromMode		00499bb0		D2Client/UI/panel.cpp
+000d28f7	000d2a12	283	D2Client::UI::Panel::sHandleBeltMouseDown		00498930		D2Client/UI/panel.cpp
+000d2a12	000d2aed	219	D2Client::UI::Panel::InputPanelRightClick		00499d10		D2Client/UI/panel.cpp
+000d2aed	000d2bb1	196	D2Client::UI::Panel::sGetBeltBoxAtPoint		004987e0		D2Client/UI/panel.cpp
+000d2bb1	000d2dda	553	D2Client::UI::Panel::sClickBeltRight		00498a90		D2Client/UI/panel.cpp
+000d2dda	000d2df9	31	D2Client::UI::Draw::PfHandlerCallbackCloseActivePanels		00498c00		D2Client/UI/panel.cpp
+000d2df9	000d2e04	11	D2Client::UI::Panel::CmdUseBeltSlot1		00498c50		D2Client/UI/panel.cpp
 000d2e04	000d2e60	92	D2Client::UI::Panel::CMD_UseBeltSlot			0	D2Client/UI/panel.cpp
-000d2e60	000d2e6e	14	D2Client::UI::Panel::CMD_UseBeltSlot2		00498c90		D2Client/UI/panel.cpp
-000d2e6e	000d2e7c	14	D2Client::UI::Panel::CMD_UseBeltSlot3		00498cd0		D2Client/UI/panel.cpp
-000d2e7c	000d2e8a	14	D2Client::UI::Panel::CMD_UseBeltSlot4		00498d10		D2Client/UI/panel.cpp
+000d2e60	000d2e6e	14	D2Client::UI::Panel::CmdUseBeltSlot2		00498c90		D2Client/UI/panel.cpp
+000d2e6e	000d2e7c	14	D2Client::UI::Panel::CmdUseBeltSlot3		00498cd0		D2Client/UI/panel.cpp
+000d2e7c	000d2e8a	14	D2Client::UI::Panel::CmdUseBeltSlot4		00498d10		D2Client/UI/panel.cpp
 000d2e8a	000d2ea7	29	D2Client::UI::Panel::PANEL_SetBeltSlotHoverFlag		00498d50		D2Client/UI/panel.cpp
-000d2ea7	000d2eeb	68	D2Client::UI::Panel::PANEL_ClearBeltSlotHover		00498d60		D2Client/UI/panel.cpp
-000d2eeb	000d2f2c	65	D2Client::UI::Panel::PANEL_SetBeltPanelState		00498d90		D2Client/UI/panel.cpp
-000d2f2c	000d2f4b	31	D2Client::UI::Panel::PANEL_SetBottomPanelGlobals1		00498e80		D2Client/UI/panel.cpp
-000d2f4b	000d2f5d	18	D2Client::UI::Panel::PANEL_SetBottomPanelGlobals2		00498e90		
-000d2f5d	000d2fdd	128	D2Client::UI::Panel::PANEL_HighlightBeltSlot		004978d0		
+000d2ea7	000d2eeb	68	D2Client::UI::Panel::ClearBeltSlotHover		00498d60		D2Client/UI/panel.cpp
+000d2eeb	000d2f2c	65	D2Client::UI::Panel::SetBeltPanelState		00498d90		D2Client/UI/panel.cpp
+000d2f2c	000d2f4b	31	D2Client::UI::Panel::SetBottomPanelGlobals1		00498e80		D2Client/UI/panel.cpp
+000d2f4b	000d2f5d	18	D2Client::UI::Panel::SetBottomPanelGlobals2		00498e90		
+000d2f5d	000d2fdd	128	D2Client::UI::Panel::sHighlightBeltSlot		004978d0		
 000d2fde	000d3013	53	D2Client::UI::Party::SetPartyColors		00499e10		
 000d3013	000d3048	53	D2Client::UI::Party::SetRedToBlack		00499e30		
 000d3048	000d30a1	89	D2Client::UI::Party::FreeAllUiParty	D2Client/UI/Party.cpp	0049a020		D2Client/UI/Party.cpp
 000d30a1	000d334b	682	D2Client::UI::Party::ResetPartyUi	D2Client/UI/Party.cpp	0049a640		D2Client/UI/Party.cpp
-000d334b	000d3404	185	D2Client::UI::Party::UI_CalculateCenteredTextXPosition		0049aaa0		D2Client/UI/Party.cpp
+000d334b	000d3404	185	D2Client::UI::Party::CalcCenteredTextXPosition		0049aaa0		D2Client/UI/Party.cpp
 000d3404	000d4cee	6378	D2Client::UI::Party::PARTY_DrawPartyScreen	D2Client/UI/Party.cpp	0049c3d0		D2Client/UI/Party.cpp
 000d4d2c	000d4d9b	111	D2Client::UI::Party::PARTY_IsMouseInRect		0049aa50		D2Client/UI/Party.cpp
-000d4d9b	000d4f4c	433	D2Client::UI::Party::INPUT_PartyScreenLeftClick		0049bb60		D2Client/UI/Party.cpp
-000d4f4c	000d53cb	1151	D2Client::UI::Party::INPUT_PartyScreenMouseUp		0049bdd0		D2Client/UI/Party.cpp
+000d4d9b	000d4f4c	433	D2Client::UI::Party::InputPartyScreenLeftClick		0049bb60		D2Client/UI/Party.cpp
+000d4f4c	000d53cb	1151	D2Client::UI::Party::InputPartyScreenMouseUp		0049bdd0		D2Client/UI/Party.cpp
 000d53cc	000d5441	117	D2Client::UI::Party::LoadPartyDC6		0049c0a0		D2Client/UI/Party.cpp
 000d5441	000d54de	157	D2Client::UI::Party::FreePartyDC6		0049c0f0		D2Client/UI/Party.cpp
-000d54df	000d5605	294	D2Client::UI::Party::UI_DrawPartyButtonTextWithTooltip		0049af60		D2Client/UI/Party.cpp
-000d5605	000d5818	531	D2Client::UI::Party::ShowToolTipOnPartyButtons		0049aaf0		D2Client/UI/Party.cpp
-000d5818	000d59d0	440	D2Client::UI::Party::UI_DrawPartyMemberName		0049a2c0		D2Client/UI/Party.cpp
-000d59d0	000d5aa8	216	D2Client::UI::Party::UI_DrawPartyButtonLabelText		0049a460		
+000d54df	000d5605	294	D2Client::UI::Party::sDrawPartyButtonTextWithTooltip		0049af60		D2Client/UI/Party.cpp
+000d5605	000d5818	531	D2Client::UI::Party::sShowToolTipOnPartyButtons		0049aaf0		D2Client/UI/Party.cpp
+000d5818	000d59d0	440	D2Client::UI::Party::DrawPartyMemberName		0049a2c0		D2Client/UI/Party.cpp
+000d59d0	000d5aa8	216	D2Client::UI::Party::DrawPartyButtonLabelText		0049a460		
 000d5abc	000d5bf0	308	D2Client::UI::QuestLog::GameOverWtf		004a3410		D2Client/UI/QuestLog.cpp
-000d5bf0	000d5c11	33	D2Client::UI::QuestLog::QUESTLOG_ResetQuestFilterArrays		004a3020		D2Client/UI/QuestLog.cpp
-000d5c11	000d5c1a	9	D2Client::UI::QuestLog::QUESTLOG_FreeQuestImages_Thunk		004a2600		D2Client/UI/QuestLog.cpp
+000d5bf0	000d5c11	33	D2Client::UI::QuestLog::ResetQuestFilterArrays		004a3020		D2Client/UI/QuestLog.cpp
+000d5c11	000d5c1a	9	D2Client::UI::QuestLog::FreeQuestImagesThunk		004a2600		D2Client/UI/QuestLog.cpp
 000d5c1a	000d5cfe	228	D2Client::UI::QuestLog::FreeQuestImages		004a2550		D2Client/UI/QuestLog.cpp
-000d5cfe	000d6916	3096	D2Client::UI::QuestLog::DRAW_UI_Quest	D2Client/UI/QuestLog.cpp	004a34f0		D2Client/UI/QuestLog.cpp
+000d5cfe	000d6916	3096	D2Client::UI::QuestLog::DrawQuest	D2Client/UI/QuestLog.cpp	004a34f0		D2Client/UI/QuestLog.cpp
 000d6938	000d698e	86	D2Client::UI::QuestLog::CloseQuestLogWeird		004a26b0		D2Client/UI/QuestLog.cpp
 000d698e	000d6b91	515	D2Client::UI::QuestLog::LoadQuestimages		004a23d0		
-000d6b91	000d6e1a	649	D2Client::UI::QuestLog::QUESTLOG_LoadQuestIconsForAct		004a3220		
-000d6e1a	000d7890	2678	D2Client::UI::QuestLog::QUESTLOG_PopulateQuestEntry		004a1950		D2Client/UI/QuestLog.cpp
-000d7890	000d7901	113	D2Client::UI::QuestLog::QUESTLOG_AcknowledgeNewQuests		004a2760		D2Client/UI/QuestLog.cpp
-000d7901	000d7b80	639	D2Client::UI::QuestLog::QUESTLOG_OnMouseDown		004a3e40		D2Client/UI/QuestLog.cpp
-000d7b80	000d7d76	502	D2Client::UI::QuestLog::QUESTLOG_SetActiveAct		004a2220		D2Client/UI/QuestLog.cpp
-000d7d88	000d7e0e	134	D2Client::UI::QuestLog::QUESTLOG_HitTestQuestIcon		004a2630		D2Client/UI/QuestLog.cpp
-000d7e0e	000d7fee	480	D2Client::UI::QuestLog::QUESTLOG_OnMouseUp		004a42a0		D2Client/UI/QuestLog.cpp
-000d7fee	000d80ac	190	D2Client::UI::QuestLog::QUESTLOG_ToggleQuestScreen		004a3fe0		D2Client/UI/QuestLog.cpp
-000d80ac	000d80eb	63	D2Client::UI::QuestLog::QUESTLOG_OnCloseClick		004a2840		D2Client/UI/QuestLog.cpp
-000d80eb	000d812a	63	D2Client::UI::QuestLog::QUESTLOG_SetActiveActFromPlayerRoom		004a2300		D2Client/UI/QuestLog.cpp
-000d812a	000d8190	102	D2Client::UI::QuestLog::NET_D2GS_CLIENT_Incoming0x52_QUESTSTATUS		004a40d0		D2Client/UI/QuestLog.cpp
-000d8190	000d81c3	51	D2Client::UI::QuestLog::QUESTLOG_HandleSpecialPacket		004a28a0		D2Client/UI/QuestLog.cpp
-000d81c3	000d8201	62	D2Client::UI::QuestLog::QUESTLOG_CloseAndFreeImages		004a28d0		D2Client/UI/QuestLog.cpp
-000d8201	000d8287	134	D2Client::UI::QuestLog::QUESTLOG_OnQuestLogMouseDown		004a2a20		D2Client/UI/QuestLog.cpp
-000d8287	000d836e	231	D2Client::UI::QuestLog::QUESTLOG_IsPointInQuestLog		004a2970		D2Client/UI/QuestLog.cpp
-000d836e	000d83f9	139	D2Client::UI::QuestLog::QUESTLOG_OnButtonMouseUp		004a4110		D2Client/UI/QuestLog.cpp
-000d83f9	000d864b	594	D2Client::UI::QuestLog::QUESTLOG_DrawQuestLogButton		004a2a80		D2Client/UI/QuestLog.cpp
-000d864b	000d86c9	126	D2Client::UI::QuestLog::QUESTLOG_GetDrawPosition		004a2900		D2Client/UI/QuestLog.cpp
-000d86c9	000d8701	56	D2Client::UI::QuestLog::QUESTLOG_SelectQuestByIndex		004a2c30		
-000d8701	000d8b84	1155	D2Client::UI::QuestLog::QUESTLOG_HandleQuestStatePacket		004a2cb0		
-000d8b98	000d8bb4	28	D2Client::UI::QuestLog::QUESTLOG_ClearMissileFlagCb_Missile146		004a2c70		
-000d8bb4	000d8bd0	28	D2Client::UI::QuestLog::QUESTLOG_ClearMissileFlagCb_Missile527		004a2c90		
+000d6b91	000d6e1a	649	D2Client::UI::QuestLog::LoadQuestIconsForAct		004a3220		
+000d6e1a	000d7890	2678	D2Client::UI::QuestLog::sPopulateQuestEntry		004a1950		D2Client/UI/QuestLog.cpp
+000d7890	000d7901	113	D2Client::UI::QuestLog::AcknowledgeNewQuests		004a2760		D2Client/UI/QuestLog.cpp
+000d7901	000d7b80	639	D2Client::UI::QuestLog::OnMouseDown		004a3e40		D2Client/UI/QuestLog.cpp
+000d7b80	000d7d76	502	D2Client::UI::QuestLog::sSetActiveAct		004a2220		D2Client/UI/QuestLog.cpp
+000d7d88	000d7e0e	134	D2Client::UI::QuestLog::sHitTestQuestIcon		004a2630		D2Client/UI/QuestLog.cpp
+000d7e0e	000d7fee	480	D2Client::UI::QuestLog::OnMouseUp		004a42a0		D2Client/UI/QuestLog.cpp
+000d7fee	000d80ac	190	D2Client::UI::QuestLog::ToggleQuestScreen		004a3fe0		D2Client/UI/QuestLog.cpp
+000d80ac	000d80eb	63	D2Client::UI::QuestLog::OnCloseClick		004a2840		D2Client/UI/QuestLog.cpp
+000d80eb	000d812a	63	D2Client::UI::QuestLog::SetActiveActFromPlayerRoom		004a2300		D2Client/UI/QuestLog.cpp
+000d812a	000d8190	102	D2Client::UI::QuestLog::SCmdQuestStatus		004a40d0		D2Client/UI/QuestLog.cpp
+000d8190	000d81c3	51	D2Client::UI::QuestLog::HandleSpecialPacket		004a28a0		D2Client/UI/QuestLog.cpp
+000d81c3	000d8201	62	D2Client::UI::QuestLog::CloseAndFreeImages		004a28d0		D2Client/UI/QuestLog.cpp
+000d8201	000d8287	134	D2Client::UI::QuestLog::OnQuestLogMouseDown		004a2a20		D2Client/UI/QuestLog.cpp
+000d8287	000d836e	231	D2Client::UI::QuestLog::IsPointInQuestLog		004a2970		D2Client/UI/QuestLog.cpp
+000d836e	000d83f9	139	D2Client::UI::QuestLog::OnButtonMouseUp		004a4110		D2Client/UI/QuestLog.cpp
+000d83f9	000d864b	594	D2Client::UI::QuestLog::DrawQuestLogButton		004a2a80		D2Client/UI/QuestLog.cpp
+000d864b	000d86c9	126	D2Client::UI::QuestLog::sGetDrawPosition		004a2900		D2Client/UI/QuestLog.cpp
+000d86c9	000d8701	56	D2Client::UI::QuestLog::SelectQuestByIndex		004a2c30		
+000d8701	000d8b84	1155	D2Client::UI::QuestLog::HandleQuestStatePacket		004a2cb0		
+000d8b98	000d8bb4	28	D2Client::UI::QuestLog::ClearMissileFlagCallbackMissile146		004a2c70		
+000d8bb4	000d8bd0	28	D2Client::UI::QuestLog::ClearMissileFlagCallbackMissile527		004a2c90		
 000d8bd0	000d8bf1	33	D2Client::UI::QuestLog::QUESTLOG_ClearOpenState1			6	
-000d8bf1	000d8c2e	61	D2Client::UI::QuestLog::QUESTLOG_ResetQuestSelections		004a3050		
-000d8c2e	000d8d5d	303	D2Client::UI::QuestLog::QUESTLOG_IsQuestAvailableForInteraction		004a4180		
-000d8d5d	000d8d92	53	D2Client::UI::QuestLog::QUESTLOG_PlayLevelUpCinematic		004a30a0		
-000d8d92	000d8def	93	D2Client::UI::QuestLog::QUESTLOG_PlayActBossCinematic		004a30c0		
-000d8def	000d8e0a	27	D2Client::UI::QuestLog::QUESTLOG_SetZooSpawnFlag		004a3100		
-000d8e0a	000d8e1c	18	D2Client::UI::QuestLog::QUESTLOG_GetZooSpawnFlag		004a3110		
-000d8e1c	000d8e57	59	D2Client::UI::QuestLog::QUESTLOG_FindZooDummyMonster		004a3120		
-000d8e57	000d8f07	176	D2Client::UI::QuestLog::QUESTLOG_SpawnZooDummyMonsters		004a3150		
-000d8f07	000d8f34	45	D2Client::UI::QuestLog::QUESTLOG_ScrollCompleteCallback_ClearButton		004a27b0		
+000d8bf1	000d8c2e	61	D2Client::UI::QuestLog::ResetQuestSelections2		004a3050		
+000d8c2e	000d8d5d	303	D2Client::UI::QuestLog::IsQuestAvailableForInteraction		004a4180		
+000d8d5d	000d8d92	53	D2Client::UI::QuestLog::PlayLevelUpCinematic		004a30a0		
+000d8d92	000d8def	93	D2Client::UI::QuestLog::PlayActBossCinematic		004a30c0		
+000d8def	000d8e0a	27	D2Client::UI::QuestLog::SetZooSpawnFlag		004a3100		
+000d8e0a	000d8e1c	18	D2Client::UI::QuestLog::GetZooSpawnFlag		004a3110		
+000d8e1c	000d8e57	59	D2Client::UI::QuestLog::FindZooDummyMonster		004a3120		
+000d8e57	000d8f07	176	D2Client::UI::QuestLog::SpawnZooDummyMonsters		004a3150		
+000d8f07	000d8f34	45	D2Client::UI::QuestLog::ScrollCompleteCallbackClearButton		004a27b0		
 000d8f40	000d905d	285	D2Client::FUN_000d8f40				
 000d9060	000d90a1	65	D2Client::UI::EscMenu::ESCMENU_ShowConfirmMenuSave			0	
-000d90a1	000d9262	449	D2Client::UI::EscMenu::ESCMENU_ShowMenu		0047e090		
+000d90a1	000d9262	449	D2Client::UI::EscMenu::ShowMenu		0047e090		
 000d9288	000d929a	18	D2Client::UI::EscMenu::ESCMENU_IsQuitRequested			0	
 000d929a	000d92db	65	D2Client::UI::EscMenu::ESCMENU_ShowConfirmMenuQuit			0	
-000d92db	000d9335	90	D2Client::UI::EscMenu::INPUT_EscMenuMouseDown		0047d7f0		
-000d9335	000d9506	465	D2Client::UI::EscMenu::ESCMENU_HandleSliderDrag		0047d670		
-000d9506	000d955e	88	D2Client::UI::EscMenu::INPUT_EscMenuMouseUp		0047d840		
-000d955e	000d9616	184	D2Client::UI::EscMenu::ESCMENU_GetItemIndexFromMouseY		0047d520		
-000d9616	000d971c	262	D2Client::UI::EscMenu::ESCMENU_ClickMenuItem		0047d5c0		
-000d971c	000d97bb	159	D2Client::UI::EscMenu::INPUT_EscMenuNavigateNext		0047d8a0		
-000d97bb	000d9852	151	D2Client::UI::EscMenu::INPUT_EscMenuNavigatePrev		0047d920		
-000d9852	000d996a	280	D2Client::UI::EscMenu::INPUT_EscMenuOptionDecrease		0047d9a0		
-000d996a	000d9a82	280	D2Client::UI::EscMenu::INPUT_EscMenuOptionIncrease		0047da90		
-000d9a82	000d9aa9	39	D2Client::UI::EscMenu::INPUT_EscMenuExecuteSelection		0047db80		
-000d9aa9	000d9d91	744	D2Client::UI::EscMenu::ESCMENU_LoadLocalizedImages		0047dbce		
-000d9d91	000da00c	635	D2Client::UI::EscMenu::ESCMENU_Initialize		0047dd70		
-000da00c	000da135	297	D2Client::UI::EscMenu::ESCMENU_FreeLoadedImages		0047df00		
-000da135	000da2bb	390	D2Client::UI::EscMenu::ESCMENU_Shutdown		0047dfd0		
-000da2bb	000da331	118	D2Client::UI::EscMenu::ESCMENU_RestoreUIState		0047e200		
-000da331	000daa99	1896	D2Client::UI::EscMenu::DRAW_EscMenu		0047e3d0		
+000d92db	000d9335	90	D2Client::UI::EscMenu::InputEscMenuMouseDown		0047d7f0		
+000d9335	000d9506	465	D2Client::UI::EscMenu::sHandleSliderDrag		0047d670		
+000d9506	000d955e	88	D2Client::UI::EscMenu::InputEscMenuMouseUp		0047d840		
+000d955e	000d9616	184	D2Client::UI::EscMenu::sGetItemIndexFromMouseY		0047d520		
+000d9616	000d971c	262	D2Client::UI::EscMenu::ClickMenuItem		0047d5c0		
+000d971c	000d97bb	159	D2Client::UI::EscMenu::InputEscMenuNavigateNext		0047d8a0		
+000d97bb	000d9852	151	D2Client::UI::EscMenu::InputEscMenuNavigatePrev		0047d920		
+000d9852	000d996a	280	D2Client::UI::EscMenu::InputEscMenuOptionDecrease		0047d9a0		
+000d996a	000d9a82	280	D2Client::UI::EscMenu::InputEscMenuOptionIncrease		0047da90		
+000d9a82	000d9aa9	39	D2Client::UI::EscMenu::InputEscMenuExecuteSelection		0047db80		
+000d9aa9	000d9d91	744	D2Client::UI::EscMenu::LoadLocalizedImages		0047dbce		
+000d9d91	000da00c	635	D2Client::UI::EscMenu::Init		0047dd70		
+000da00c	000da135	297	D2Client::UI::EscMenu::FreeLoadedImages		0047df00		
+000da135	000da2bb	390	D2Client::UI::EscMenu::Shutdown		0047dfd0		
+000da2bb	000da331	118	D2Client::UI::EscMenu::RestoreUIState		0047e200		
+000da331	000daa99	1896	D2Client::UI::EscMenu::DrawEscMenu		0047e3d0		
 000daa99	000daae3	74	D2Client::UI::MiniPanel::SetGlobalAlwaysRun		0047e720		
 000daae3	000dab1f	60	D2Client::UI::MiniPanel::UpdateGlobalAlwaysRun		0047e750		
-000dab1f	000dae51	818	D2Client::UI::MiniPanel::DRAW_UI_MiniPanel		0047f710		
-000dae51	000daf53	258	D2Client::UI::MiniPanel::MINIPANEL_DrawBackground		0047e770		
+000dab1f	000dae51	818	D2Client::UI::MiniPanel::DrawMiniPanel		0047f710		
+000dae51	000daf53	258	D2Client::UI::MiniPanel::sDrawBackground		0047e770		
 000daf53	000db05c	265	D2Client::MINIPANEL_LayoutButtons		0047e8b0		
 000db05c	000db141	229	D2Client::MINIPANEL_DrawButtons		0047e9a0		
 000db141	000db493	850	D2Client::MINIPANEL_DrawButtonTooltip		0047f650		
-000db4b5	000db66a	437	D2Client::UI::MiniPanel::INPUT_MiniPanelMouseUp		0047ed90		
-000db66a	000db8b1	583	D2Client::UI::MiniPanel::MINIPANEL_HandleButtonClick		0047ec50		
-000db8d4	000dba87	435	D2Client::UI::MiniPanel::INPUT_MiniPanelMouseDown		0047ef30		
-000dba87	000dbb0b	132	D2Client::UI::MiniPanel::MINIPANEL_Init		0047f0c0		
-000dbb0b	000dbb8a	127	D2Client::UI::MiniPanel::MINIPANEL_Shutdown		0047f130		
-000dbb8a	000dbbd9	79	D2Client::UI::MiniPanel::MINIPANEL_IsMouseInArea		0047f190		
-000dbbd9	000dbc37	94	D2Client::UI::MiniPanel::SetupMiniPanel		0047f1d0		
-000dbc37	000dbcdd	166	D2Client::UI::MiniPanel::WAYPOINT_IsMouseInMiniPanel		0047f210		
+000db4b5	000db66a	437	D2Client::UI::MiniPanel::InputMiniPanelMouseUp		0047ed90		
+000db66a	000db8b1	583	D2Client::UI::MiniPanel::sHandleButtonClick		0047ec50		
+000db8d4	000dba87	435	D2Client::UI::MiniPanel::InputMiniPanelMouseDown		0047ef30		
+000dba87	000dbb0b	132	D2Client::UI::MiniPanel::Init		0047f0c0		
+000dbb0b	000dbb8a	127	D2Client::UI::MiniPanel::Shutdown		0047f130		
+000dbb8a	000dbbd9	79	D2Client::UI::MiniPanel::IsMouseInArea		0047f190		
+000dbbd9	000dbc37	94	D2Client::UI::MiniPanel::InitMiniPanel		0047f1d0		
+000dbc37	000dbcdd	166	D2Client::UI::MiniPanel::WaypointIsMouseInMiniPanel		0047f210		
 000dbcdd	000dbce7	10	D2Client::FUN_000dbcdd				
 000dbce7	000dbd35	78	D2Client::UI::EscMenu::ESCMENU_SaveMouseSensitivity			4	
 000dbd35	000dbd80	75	D2Client::UI::EscMenu::ESCMENU_LoadMouseSensitivity			11	
 000dbd80	000dbdd4	84	D2Client::FUN_000dbd80		0047f340		
-000dbdd4	000dbe07	51	D2Client::UI::EscMenu::ESCMENU_ShowControlConfig		0047f400		
+000dbdd4	000dbe07	51	D2Client::UI::EscMenu::ShowControlConfig		0047f400		
 000dbe07	000dbe5b	84	D2Client::FUN_000dbe07		0047f3a0		
 000dbe5b	000dbeaf	84	D2Client::UI::EscMenu::ESCMENU_OpenOptionsMenu		0047f2a0		
 000dbeaf	000dbf03	84	D2Client::FUN_000dbeaf		0047f2d0		
 000dbf03	000dbf1a	23	D2Client::FUN_000dbf03		0047f300		
 000dbf1a	000dbf7b	97	D2Client::UI::EscMenu::ESCMENU_QuitToDesktop			1	
 000dbf7b	000dbf9f	36	D2Client::UI::EscMenu::ESCMENU_CancelQuitToDesktop			2	
-000dbf9f	000dc000	97	D2Client::UI::EscMenu::UI_SLIDER_ApplyAutomapFade		0047d3f0		
-000dc000	000dc061	97	D2Client::UI::EscMenu::UI_SLIDER_InitAutomapFade		0047d430		
-000dc061	000dc07d	28	D2Client::UI::EscMenu::UI_SLIDER_ApplyAutomapCenters		0047d470		
-000dc07d	000dc096	25	D2Client::UI::EscMenu::ESCMENU_InitAutomapCenterItem		0047d480		
-000dc096	000dc0b2	28	D2Client::UI::EscMenu::UI_SLIDER_ApplyAutomapParty		0047d490		
-000dc0b2	000dc0cb	25	D2Client::UI::EscMenu::ESCMENU_InitAutomapPartyItem		0047d4a0		
-000dc0cb	000dc0d4	9	D2Client::UI::Automap::AUTOMAP_GetParty_ForEscMenuItem		0047d4b0		
+000dbf9f	000dc000	97	D2Client::UI::EscMenu::SliderApplyAutomapFade		0047d3f0		
+000dc000	000dc061	97	D2Client::UI::EscMenu::SliderInitAutomapFade		0047d430		
+000dc061	000dc07d	28	D2Client::UI::EscMenu::SliderApplyAutomapCenters		0047d470		
+000dc07d	000dc096	25	D2Client::UI::EscMenu::InitAutomapCenterItem		0047d480		
+000dc096	000dc0b2	28	D2Client::UI::EscMenu::SliderApplyAutomapParty		0047d490		
+000dc0b2	000dc0cb	25	D2Client::UI::EscMenu::InitAutomapPartyItem		0047d4a0		
+000dc0cb	000dc0d4	9	D2Client::UI::Automap::GetPartyForEscMenuItem		0047d4b0		
 000dc0d4	000dc0f0	28	D2Client::AUTOMAP_UpdatePartyNamesCallback		0047d4c0		
-000dc0f0	000dc11c	44	D2Client::UI::EscMenu::UI_SLIDER_InitAutomapParty		0047d4d0		
-000dc11c	000dc170	84	D2Client::UI::EscMenu::ESCMENU_SwitchToOptionsMenu		0047f460		
-000dc170	000dc1fa	138	D2Client::UI::EscMenu::UI_SLIDER_ApplyLightQuality		0047cf80		
-000dc1fa	000dc284	138	D2Client::UI::EscMenu::UI_SLIDER_InitLightQuality		0047cfe0		
-000dc284	000dc2d2	78	D2Client::UI::EscMenu::UI_SLIDER_ApplyBlendedShadows		0047d040		
-000dc2d2	000dc320	78	D2Client::UI::EscMenu::UI_SLIDER_InitBlendedShadows		0047d070		
+000dc0f0	000dc11c	44	D2Client::UI::EscMenu::SliderInitAutomapParty		0047d4d0		
+000dc11c	000dc170	84	D2Client::UI::EscMenu::SwitchToOptionsMenu		0047f460		
+000dc170	000dc1fa	138	D2Client::UI::EscMenu::SliderApplyLightQuality		0047cf80		
+000dc1fa	000dc284	138	D2Client::UI::EscMenu::SliderInitLightQuality		0047cfe0		
+000dc284	000dc2d2	78	D2Client::UI::EscMenu::SliderApplyBlendedShadows		0047d040		
+000dc2d2	000dc320	78	D2Client::UI::EscMenu::SliderInitBlendedShadows		0047d070		
 000dc320	000dc329	9	D2gfx::D2GFX::GetPerspectiveCapableForPerspectiveItem		0047d120		
-000dc329	000dc3b1	136	D2Client::UI::EscMenu::UI_SLIDER_ApplyPerspective		0047d130		
-000dc3b1	000dc40a	89	UI_SLIDER_LoadAndApplyPerspective		0047d180		
+000dc329	000dc3b1	136	D2Client::UI::EscMenu::SliderApplyPerspective		0047d130		
+000dc3b1	000dc40a	89	SliderLoadAndApplyPerspective		0047d180		
 000dc40a	000dc413	9	D2gfx::D2GFX::CheckGammaForGammaItem		0047d1f0		
 000dc413	000dc4ae	155	D2Client::UI::EscMenu::StoreGamma		0047d200		
-000dc4ae	000dc564	182	D2Client::UI::EscMenu::UI_SLIDER_InitGamma		0047d230		
-000dc564	000dc619	181	D2Client::UI::EscMenu::UI_SLIDER_ApplyContrast		0047d2b0		
-000dc619	000dc6d0	183	D2Client::UI::EscMenu::UI_SLIDER_InitContrast		0047d2f0		
-000dc6d0	000dc731	97	D2Client::UI::EscMenu::UI_SLIDER_ApplyAutomapMode		0047d370		
-000dc731	000dc792	97	D2Client::UI::EscMenu::UI_SLIDER_InitAutomapMode		0047d3b0		
-000dc792	000dc7e9	87	D2Client::UI::EscMenu::UI_SLIDER_ApplyResolution		0047d0a0		
-000dc7e9	000dc84c	99	D2Client::UI_SLIDER_LoadAndApplyResolution		0047d0e0		
+000dc4ae	000dc564	182	D2Client::UI::EscMenu::SliderInitGamma		0047d230		
+000dc564	000dc619	181	D2Client::UI::EscMenu::SliderApplyContrast		0047d2b0		
+000dc619	000dc6d0	183	D2Client::UI::EscMenu::SliderInitContrast		0047d2f0		
+000dc6d0	000dc731	97	D2Client::UI::EscMenu::SliderApplyAutomapMode		0047d370		
+000dc731	000dc792	97	D2Client::UI::EscMenu::SliderInitAutomapMode		0047d3b0		
+000dc792	000dc7e9	87	D2Client::UI::EscMenu::SliderApplyResolution		0047d0a0		
+000dc7e9	000dc84c	99	D2Client::SliderLoadAndApplyResolution		0047d0e0		
 000dc84c	000dc855	9	D2Client::GAME::Sound::SOUND_IsInitialized_ForSoundVolumeItem		0047cd90		
-000dc855	000dc8cc	119	D2Client::UI::EscMenu::UI_SLIDER_ApplyMasterVolumeFromSlider		0047cda0		
-000dc8cc	000dc93b	111	D2Client::UI::Chat::UI_SLIDER_ApplyMasterVolume		0047cdc0		
+000dc855	000dc8cc	119	D2Client::UI::EscMenu::SliderApplyMasterVolumeFromSlider		0047cda0		
+000dc8cc	000dc93b	111	D2Client::UI::Chat::SliderApplyMasterVolume		0047cdc0		
 000dc93b	000dc944	9	D2Client::GAME::Sound::SOUND_IsInitialized_ForMusicVolumeItem		0047cde0		
-000dc944	000dc9bb	119	D2Client::UI::EscMenu::UI_SLIDER_ApplyMusicVolumeFromSlider		0047cdf0		
-000dc9bb	000dca2a	111	D2Client::UI::Chat::UI_SLIDER_ApplyMusicVolume		0047ce10		
+000dc944	000dc9bb	119	D2Client::UI::EscMenu::SliderApplyMusicVolumeFromSlider		0047cdf0		
+000dc9bb	000dca2a	111	D2Client::UI::Chat::SliderApplyMusicVolume		0047ce10		
 000dca2a	000dca33	9	D2Client::Sound::SOUND_IsDirectSoundAvailable_For3DSoundItem		0047ce30		
 000dca33	000dca3c	9	D2Client::FUN_000dca33		0047ce40		
-000dca3c	000dca55	25	D2Client::UI::Chat::ESCMENU_Init3DSoundItem		0047ce50		
+000dca3c	000dca55	25	D2Client::UI::Chat::Init3DSoundItem		0047ce50		
 000dca55	000dca5e	9	D2Client::Sound::SOUND_IsEaxAvailable_ForEaxItem		0047ceb0		
 000dca5e	000dca67	9	D2Client::FUN_000dca5e		0047cec0		
-000dca67	000dca80	25	D2Client::UI::Chat::ESCMENU_InitEaxSoundItem		0047ced0		
+000dca67	000dca80	25	D2Client::UI::Chat::InitEaxSoundItem		0047ced0		
 000dca80	000dca89	9	D2Client::GAME::Sound::SOUND_Is3DMixerActive_For3DBiasItem		0047ce60		
-000dca89	000dcb00	119	D2Client::UI::EscMenu::UI_SLIDER_ApplyPositionalBiasFromSlider		0047ce70		
-000dcb00	000dcb6f	111	D2Client::UI::Chat::UI_SLIDER_ApplyPositionalBias		0047ce90		
+000dca89	000dcb00	119	D2Client::UI::EscMenu::SliderApplyPositionalBiasFromSlider		0047ce70		
+000dcb00	000dcb6f	111	D2Client::UI::Chat::SliderApplyPositionalBias		0047ce90		
 000dcb6f	000dcb78	9	D2Client::GAME::Sound::SOUND_IsInitialized_ForNpcSpeechItem		0047cee0		
-000dcb78	000dcbde	102	D2Client::UI::Chat::UI_SLIDER_ApplyNpcSpeech		0047cef0		
-000dcbde	000dcc06	40	UI_SLIDER_LoadAndApplyNpcSpeech		0047cf50		
+000dcb78	000dcbde	102	D2Client::UI::Chat::SliderApplyNpcSpeech		0047cef0		
+000dcbde	000dcc06	40	SliderLoadAndApplyNpcSpeech		0047cf50		
 000dcc06	000dcc0f	9	D2Client::GAME::Sound::SOUND_IsInitialized_ForSoundOptionsItem		0047cd80		
 000dcc0f	000dcc63	84	D2Client::UI::EscMenu::ESCMENU_OpenSaveExitMenu		0047f310		
 000dcc63	000dcc82	31	D2Client::FUN_000dcc63			1	
 000dcc82	000dcca1	31	D2Client::FUN_000dcc82			1	
-000dcca1	000dccf5	84	D2Client::UI::EscMenu::ESCMENU_SwitchToMainMenu_alt		0047f430		
+000dcca1	000dccf5	84	D2Client::UI::EscMenu::SwitchToMainMenuAlt		0047f430		
 000dccf5	000dcd49	84	D2Client::FUN_000dccf5			1	
 000dcd49	000dcd60	23	D2Client::FUN_000dcd49			2	
 000dcd60	000dceef	399	D2Client::UI::ShowItems::SHOWITEMS_ResolveLabelOverlap		004c0640		
-000dceef	000dd4d9	1514	D2Client::UI::ShowItems::DRAW_AltItems	D2Client/UI/showitems.cpp	004c0810		D2Client/UI/showitems.cpp
+000dceef	000dd4d9	1514	D2Client::UI::ShowItems::DrawAltItems	D2Client/UI/showitems.cpp	004c0810		D2Client/UI/showitems.cpp
 000dd500	000dd54c	76	D2Client::FUN_000dd500				
-000dd54c	000dd5b5	105	D2Client::UI::SkillDesc::SKILLDESC_GetStatNameString		004e6ce0		
-000dd5b5	000dd6ae	249	D2Client::UI::SkillDesc::SKILLDESC_DrawTwoLineText		004e9870		
-000dd6ae	000e052d	11903	D2Client::UI::SkillDesc::SKILLDESC_ProcessDescLine		004edea0		D2Client/UI/SkillDesc.cpp
-000e065c	000e0721	197	D2Client::UI::SkillDesc::SKILLDESC_FormatSignedRangeOrValue		004e7e70		D2Client/UI/SkillDesc.cpp
+000dd54c	000dd5b5	105	D2Client::UI::SkillDesc::GetStatNameString		004e6ce0		
+000dd5b5	000dd6ae	249	D2Client::UI::SkillDesc::DrawTwoLineText		004e9870		
+000dd6ae	000e052d	11903	D2Client::UI::SkillDesc::ProcessDescLine		004edea0		D2Client/UI/SkillDesc.cpp
+000e065c	000e0721	197	D2Client::UI::SkillDesc::sFormatSignedRangeOrValue		004e7e70		D2Client/UI/SkillDesc.cpp
 000e0721	000e07c5	164	D2Client::UI::SkillDesc::SKILLDESC_AppendLabelValueLine		004e79e0		D2Client/UI/SkillDesc.cpp
 000e07c5	000e0860	155	D2Client::UI::SkillDesc::SKILLDESC_AppendValueLabelLine		004e7c30		D2Client/UI/SkillDesc.cpp
 000e0860	000e08a8	72	D2Client::UI::SkillDesc::SKILLDESC_DescLine8_AppendMana		004ec510		D2Client/UI/SkillDesc.cpp
-000e08a8	000e0b48	672	D2Client::UI::SkillDesc::SKILLDESC_DescLine9_ElemDamage		004ec2e0		D2Client/UI/SkillDesc.cpp
-000e0b48	000e0bcb	131	D2Client::UI::SkillDesc::SKILLDESC_DescLineA_AppendDamageType		004ec220		D2Client/UI/SkillDesc.cpp
-000e0bcb	000e0c2d	98	D2Client::UI::SkillDesc::SKILLDESC_DescLineB_SignedFormat		004edc40		
-000e0c2d	000e0d5f	306	D2Client::UI::SkillDesc::SKILLDESC_FormatValueWithSign		004edb30		
-000e0d5f	000e0e56	247	D2Client::UI::SkillDesc::SKILLDESC_FormatMinMaxRange		004e7f40		D2Client/UI/SkillDesc.cpp
-000e0e56	000e0f66	272	D2Client::UI::SkillDesc::SKILLDESC_FormatDecimalSigned		004e82a0		D2Client/UI/SkillDesc.cpp
-000e0f66	000e1040	218	D2Client::UI::SkillDesc::SKILLDESC_FormatThreeValues		004e81c0		D2Client/UI/SkillDesc.cpp
-000e1040	000e1174	308	D2Client::UI::SkillDesc::SKILLDESC_FormatDamageRange		004e74a0		D2Client/UI/SkillDesc.cpp
+000e08a8	000e0b48	672	D2Client::UI::SkillDesc::sDescLineElemDamage		004ec2e0		D2Client/UI/SkillDesc.cpp
+000e0b48	000e0bcb	131	D2Client::UI::SkillDesc::sDescLineAAppendDamageType		004ec220		D2Client/UI/SkillDesc.cpp
+000e0bcb	000e0c2d	98	D2Client::UI::SkillDesc::sDescLineBSignedFormat		004edc40		
+000e0c2d	000e0d5f	306	D2Client::UI::SkillDesc::sFormatValueWithSign		004edb30		
+000e0d5f	000e0e56	247	D2Client::UI::SkillDesc::sFormatMinMaxRange		004e7f40		D2Client/UI/SkillDesc.cpp
+000e0e56	000e0f66	272	D2Client::UI::SkillDesc::sFormatDecimalSigned		004e82a0		D2Client/UI/SkillDesc.cpp
+000e0f66	000e1040	218	D2Client::UI::SkillDesc::sFormatThreeValues		004e81c0		D2Client/UI/SkillDesc.cpp
+000e1040	000e1174	308	D2Client::UI::SkillDesc::sFormatDamageRange		004e74a0		D2Client/UI/SkillDesc.cpp
 000e1174	000e135a	486	D2Client::UI::SkillDesc::SKILLDESC_AppendFixedPointRangeLine		004e77a0		D2Client/UI/SkillDesc.cpp
 000e135a	000e143a	224	D2Client::UI::SkillDesc::SKILLDESC_AppendLabelRangeLine		004e80f0		D2Client/UI/SkillDesc.cpp
-000e143a	000e155b	289	D2Client::UI::SkillDesc::SKILLDESC_DescLine35_BonusList		004ed3f0		D2Client/UI/SkillDesc.cpp
-000e155b	000e1644	233	D2Client::UI::SkillDesc::SKILLDESC_FormatMinMaxRangeLabelsFirst		004e8020		D2Client/UI/SkillDesc.cpp
-000e1644	000e1749	261	D2Client::UI::SkillDesc::DamgeTypeToText		004ec140		D2Client/UI/SkillDesc.cpp
-000e1749	000e1852	265	D2Client::UI::SkillDesc::SKILLDESC_FormatDecimalWithStrings		004e7a90		D2Client/UI/SkillDesc.cpp
-000e1852	000e1982	304	D2Client::UI::SkillDesc::SKILLDESC_DescLine3F_SignedPctRange		004ec7e0		D2Client/UI/SkillDesc.cpp
+000e143a	000e155b	289	D2Client::UI::SkillDesc::DescLineBonusList		004ed3f0		D2Client/UI/SkillDesc.cpp
+000e155b	000e1644	233	D2Client::UI::SkillDesc::sFormatMinMaxRangeLabelsFirst		004e8020		D2Client/UI/SkillDesc.cpp
+000e1644	000e1749	261	D2Client::UI::SkillDesc::sDamgeTypeToText		004ec140		D2Client/UI/SkillDesc.cpp
+000e1749	000e1852	265	D2Client::UI::SkillDesc::sFormatDecimalWithStrings		004e7a90		D2Client/UI/SkillDesc.cpp
+000e1852	000e1982	304	D2Client::UI::SkillDesc::sDescLine3FSignedPctRange		004ec7e0		D2Client/UI/SkillDesc.cpp
 000e1982	000e19f6	116	D2Client::UI::SkillDesc::SKILLDESC_FormatIntToWide		004e73e0		D2Client/UI/SkillDesc.cpp
-000e19f6	000e1b7a	388	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgType1	D2Client/UI/SkillDesc.cpp	004ea170		D2Client/UI/SkillDesc.cpp
-000e1b7a	000e1bee	116	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgBasic		004ea450		D2Client/UI/SkillDesc.cpp
-000e1bee	000e1cdb	237	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgAuraElem		004ea990		D2Client/UI/SkillDesc.cpp
-000e1cdb	000e1d8f	180	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgDualWield		004eaa30		D2Client/UI/SkillDesc.cpp
-000e1d8f	000e1f65	470	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgElem2H		004ead60		D2Client/UI/SkillDesc.cpp
-000e1f7c	000e220c	656	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgElemental		004e9d20		D2Client/UI/SkillDesc.cpp
-000e2220	000e2564	836	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgWithElem	D2Client/UI/SkillDesc.cpp	004ea010		D2Client/UI/SkillDesc.cpp
-000e2564	000e2752	494	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgPoisonRange	D2Client/UI/SkillDesc.cpp	004eb290		D2Client/UI/SkillDesc.cpp
-000e2768	000e289e	310	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgBow		004eb390		D2Client/UI/SkillDesc.cpp
-000e28b4	000e2b6b	695	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgThrow		004eb460		D2Client/UI/SkillDesc.cpp
-000e2b6b	000e3357	2028	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgKick		004eb640		D2Client/UI/SkillDesc.cpp
-000e336c	000e34df	371	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgFist		004eb830		D2Client/UI/SkillDesc.cpp
-000e34df	000e3566	135	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgSimple		004eb240		D2Client/UI/SkillDesc.cpp
-000e3566	000e36a6	320	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgTrap	D2Client/UI/SkillDesc.cpp	004eb940		D2Client/UI/SkillDesc.cpp
-000e36a6	000e3b0b	1125	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgConversion		004eba30		D2Client/UI/SkillDesc.cpp
-000e3b0b	000e41d0	1733	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgSummon		004ebb50		D2Client/UI/SkillDesc.cpp
-000e41e4	000e448c	680	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgProgressive		004ebd50		D2Client/UI/SkillDesc.cpp
-000e448c	000e44f9	109	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgProgElem		004ec040		D2Client/UI/SkillDesc.cpp
-000e44f9	000e4785	652	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgType3	D2Client/UI/SkillDesc.cpp	004ea310		D2Client/UI/SkillDesc.cpp
-000e4785	000e4909	388	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgType2	D2Client/UI/SkillDesc.cpp	004ea240		D2Client/UI/SkillDesc.cpp
-000e4909	000e4d66	1117	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgAura		004ea790		D2Client/UI/SkillDesc.cpp
-000e4d66	000e502b	709	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgComplex		004eaaa0		D2Client/UI/SkillDesc.cpp
-000e502b	000e521d	498	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgRanged		004eaf90		D2Client/UI/SkillDesc.cpp
-000e521d	000e53f4	471	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgElem2HAlt		004eae70		D2Client/UI/SkillDesc.cpp
-000e5408	000e545f	87	D2Client::UI::SkillDesc::SKILLDESC_CalcEquippedAttackRate		004e9000		D2Client/UI/SkillDesc.cpp
-000e545f	000e54df	128	D2Client::UI::SkillDesc::SKILLDESC_CalcDualWieldWithAR		004e9510		D2Client/UI/SkillDesc.cpp
-000e54df	000e562b	332	D2Client::UI::SkillDesc::SKILLDESC_CalcDualWieldWithARState		004e9590		D2Client/UI/SkillDesc.cpp
-000e562b	000e56aa	127	D2Client::UI::SkillDesc::SKILLDESC_CalcDualWieldSimple		004e95c0		
-000e56aa	000e5831	391	D2Client::UI::SkillDesc::SKILLDESC_CalcCompareAttackRate		004e9040		D2Client/UI/SkillDesc.cpp
-000e5831	000e5e50	1567	D2Client::UI::SkillDesc::SKILLDESC_BuildSkillTooltip		004eef00		D2Client/UI/SkillDesc.cpp
+000e19f6	000e1b7a	388	D2Client::UI::SkillDesc::DrawSkillDmgType1	D2Client/UI/SkillDesc.cpp	004ea170		D2Client/UI/SkillDesc.cpp
+000e1b7a	000e1bee	116	D2Client::UI::SkillDesc::DrawSkillDmgBasic		004ea450		D2Client/UI/SkillDesc.cpp
+000e1bee	000e1cdb	237	D2Client::UI::SkillDesc::DrawSkillDmgAuraElem		004ea990		D2Client/UI/SkillDesc.cpp
+000e1cdb	000e1d8f	180	D2Client::UI::SkillDesc::DrawSkillDmgDualWield		004eaa30		D2Client/UI/SkillDesc.cpp
+000e1d8f	000e1f65	470	D2Client::UI::SkillDesc::DrawSkillDmgElem2H		004ead60		D2Client/UI/SkillDesc.cpp
+000e1f7c	000e220c	656	D2Client::UI::SkillDesc::DrawSkillDmgElemental		004e9d20		D2Client/UI/SkillDesc.cpp
+000e2220	000e2564	836	D2Client::UI::SkillDesc::DrawSkillDmgWithElem	D2Client/UI/SkillDesc.cpp	004ea010		D2Client/UI/SkillDesc.cpp
+000e2564	000e2752	494	D2Client::UI::SkillDesc::DrawSkillDmgPoisonRange	D2Client/UI/SkillDesc.cpp	004eb290		D2Client/UI/SkillDesc.cpp
+000e2768	000e289e	310	D2Client::UI::SkillDesc::DrawSkillDmgBow		004eb390		D2Client/UI/SkillDesc.cpp
+000e28b4	000e2b6b	695	D2Client::UI::SkillDesc::DrawSkillDmgThrow		004eb460		D2Client/UI/SkillDesc.cpp
+000e2b6b	000e3357	2028	D2Client::UI::SkillDesc::DrawSkillDmgKick		004eb640		D2Client/UI/SkillDesc.cpp
+000e336c	000e34df	371	D2Client::UI::SkillDesc::DrawSkillDmgFist		004eb830		D2Client/UI/SkillDesc.cpp
+000e34df	000e3566	135	D2Client::UI::SkillDesc::DrawSkillDmgSimple		004eb240		D2Client/UI/SkillDesc.cpp
+000e3566	000e36a6	320	D2Client::UI::SkillDesc::DrawSkillDmgTrap	D2Client/UI/SkillDesc.cpp	004eb940		D2Client/UI/SkillDesc.cpp
+000e36a6	000e3b0b	1125	D2Client::UI::SkillDesc::DrawSkillDmgConversion		004eba30		D2Client/UI/SkillDesc.cpp
+000e3b0b	000e41d0	1733	D2Client::UI::SkillDesc::DrawSkillDmgSummon		004ebb50		D2Client/UI/SkillDesc.cpp
+000e41e4	000e448c	680	D2Client::UI::SkillDesc::DrawSkillDmgProgressive		004ebd50		D2Client/UI/SkillDesc.cpp
+000e448c	000e44f9	109	D2Client::UI::SkillDesc::DrawSkillDmgProgElem		004ec040		D2Client/UI/SkillDesc.cpp
+000e44f9	000e4785	652	D2Client::UI::SkillDesc::DrawSkillDmgType3	D2Client/UI/SkillDesc.cpp	004ea310		D2Client/UI/SkillDesc.cpp
+000e4785	000e4909	388	D2Client::UI::SkillDesc::DrawSkillDmgType2	D2Client/UI/SkillDesc.cpp	004ea240		D2Client/UI/SkillDesc.cpp
+000e4909	000e4d66	1117	D2Client::UI::SkillDesc::DrawSkillDmgAura		004ea790		D2Client/UI/SkillDesc.cpp
+000e4d66	000e502b	709	D2Client::UI::SkillDesc::DrawSkillDmgComplex		004eaaa0		D2Client/UI/SkillDesc.cpp
+000e502b	000e521d	498	D2Client::UI::SkillDesc::DrawSkillDmgRanged		004eaf90		D2Client/UI/SkillDesc.cpp
+000e521d	000e53f4	471	D2Client::UI::SkillDesc::DrawSkillDmgElem2HAlt		004eae70		D2Client/UI/SkillDesc.cpp
+000e5408	000e545f	87	D2Client::UI::SkillDesc::CalcEquippedAttackRate		004e9000		D2Client/UI/SkillDesc.cpp
+000e545f	000e54df	128	D2Client::UI::SkillDesc::CalcDualWieldWithAR		004e9510		D2Client/UI/SkillDesc.cpp
+000e54df	000e562b	332	D2Client::UI::SkillDesc::CalcDualWieldWithARState		004e9590		D2Client/UI/SkillDesc.cpp
+000e562b	000e56aa	127	D2Client::UI::SkillDesc::CalcDualWieldSimple		004e95c0		
+000e56aa	000e5831	391	D2Client::UI::SkillDesc::CalcCompareAttackRate		004e9040		D2Client/UI/SkillDesc.cpp
+000e5831	000e5e50	1567	D2Client::UI::SkillDesc::BuildSkillTooltip		004eef00		D2Client/UI/SkillDesc.cpp
 000e5e50	000e5eb4	100	D2Client::UI::SkillDesc::SKILLDESC_IsSkillLevelOnlyFromBonus			0	D2Client/UI/SkillDesc.cpp
 000e5eb4	000e5f51	157	D2Client::UI::SkillDesc::SKILLDESC_AppendSkillNameLine			0	D2Client/UI/SkillDesc.cpp
-000e5f51	000e601e	205	D2Client::UI::SkillDesc::SKILLDESC_HasAnyClassSkill		004ed480		D2Client/UI/SkillDesc.cpp
-000e601e	000e65d2	1460	D2Client::UI::SkillDesc::SKILLDESC_BuildSkillTooltip_NoMaxLevelCheck		004ef410		D2Client/UI/SkillDesc.cpp
-000e65d2	000e6927	853	D2Client::UI::SkillDesc::SKILLDESC_BuildSkillShortTooltip		004ef990		D2Client/UI/SkillDesc.cpp
-000e6927	000e7117	2032	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillInfo	D2Client/UI/SkillDesc.cpp	004ed570		D2Client/UI/SkillDesc.cpp
-000e7117	000e719a	131	D2Client::UI::SkillDesc::DRAW_UI_STAT_Damage		004eda20		
-000e719a	000e72e3	329	D2Client::UI::SkillDesc::SKILLDESC_GetSkillBonusText		004eda80		
-000e72e3	000e74af	460	D2Client::UI::SkillDesc::SKILLDESC_CalcDualWieldDamage		004e93a0		
-000e74af	000e74e0	49	D2Client::UI::SkillDesc::SKILLDESC_CalcAttackRateForWeapon		004e8fe0		
-000e74e0	000e7655	373	D2Client::UI::SkillDesc::SKILLDESC_CalcAttackRateBonus		004e8ec0		
-000e7655	000e7758	259	D2Client::UI::SkillDesc::SKILLDESC_GetPrimaryWeapon		004e9260		
-000e7758	000e7863	267	D2Client::UI::SkillDesc::SKILLDESC_GetSecondaryWeapon		004e9300		
-000e7863	000e791b	184	D2Client::UI::SkillDesc::SKILLDESC_DrawElemDamageWithRange		004e9660		
-000e791b	000e7a2e	275	D2Client::UI::SkillDesc::SKILLDESC_DrawDamageNumbers		004e96e0		
+000e5f51	000e601e	205	D2Client::UI::SkillDesc::HasAnyClassSkill		004ed480		D2Client/UI/SkillDesc.cpp
+000e601e	000e65d2	1460	D2Client::UI::SkillDesc::BuildSkillTooltipNoMaxLevelCheck		004ef410		D2Client/UI/SkillDesc.cpp
+000e65d2	000e6927	853	D2Client::UI::SkillDesc::BuildSkillShortTooltip		004ef990		D2Client/UI/SkillDesc.cpp
+000e6927	000e7117	2032	D2Client::UI::SkillDesc::DrawSkillInfo	D2Client/UI/SkillDesc.cpp	004ed570		D2Client/UI/SkillDesc.cpp
+000e7117	000e719a	131	D2Client::UI::SkillDesc::DrawStatDamage		004eda20		
+000e719a	000e72e3	329	D2Client::UI::SkillDesc::GetSkillBonusText		004eda80		
+000e72e3	000e74af	460	D2Client::UI::SkillDesc::sCalcDualWieldDamage		004e93a0		
+000e74af	000e74e0	49	D2Client::UI::SkillDesc::CalcAttackRateForWeapon		004e8fe0		
+000e74e0	000e7655	373	D2Client::UI::SkillDesc::sCalcAttackRateBonus		004e8ec0		
+000e7655	000e7758	259	D2Client::UI::SkillDesc::sGetPrimaryWeapon		004e9260		
+000e7758	000e7863	267	D2Client::UI::SkillDesc::sGetSecondaryWeapon		004e9300		
+000e7863	000e791b	184	D2Client::UI::SkillDesc::sDrawElemDamageWithRange		004e9660		
+000e791b	000e7a2e	275	D2Client::UI::SkillDesc::sDrawDamageNumbers		004e96e0		
 000e7a2e	000e7ab4	134	D2Client::UI::SkillDesc::SKILLDESC_FormatDamageValueOrRange		004e75b0		D2Client/UI/SkillDesc.cpp
-000e7ab4	000e7b1e	106	D2Client::UI::SkillDesc::SKILLDESC_DrawDamageWithRange		004e9610		
-000e7b1e	000e7e82	868	D2Client::UI::SkillDesc::SKILLDESC_CalcWeaponDamageRange		004e86f0		D2Client/UI/SkillDesc.cpp
-000e7e82	000e8367	1253	D2Client::UI::SkillDesc::SKILLDESC_CalcElemDamageRange		004e89a0		D2Client/UI/SkillDesc.cpp
-000e8367	000e85f0	649	D2Client::UI::SkillDesc::SKILLDESC_AccumulateAuraBonusDmg		004e7120		D2Client/UI/SkillDesc.cpp
-000e8604	000e879f	411	D2Client::UI::SkillDesc::SKILLDESC_GetAuraBonusDamage		004e6ff0		D2Client/UI/SkillDesc.cpp
-000e879f	000e88c9	298	D2Client::UI::SkillDesc::SKILLDESC_CalcSkillElemDamage		004e72d0		D2Client/UI/SkillDesc.cpp
-000e88e0	000e8e21	1345	D2Client::UI::SkillDesc::SKILLDESC_CalcAuraDamageRange		004ea4a0		D2Client/UI/SkillDesc.cpp
-000e8e38	000e8fde	422	D2Client::UI::SkillDesc::AdjustDamageByType		004e8d90		
-000e9010	000e929b	651	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgPhysical		004e99f0		
+000e7ab4	000e7b1e	106	D2Client::UI::SkillDesc::DrawDamageWithRange		004e9610		
+000e7b1e	000e7e82	868	D2Client::UI::SkillDesc::sCalcWeaponDamageRange		004e86f0		D2Client/UI/SkillDesc.cpp
+000e7e82	000e8367	1253	D2Client::UI::SkillDesc::CalcElemDamageRange		004e89a0		D2Client/UI/SkillDesc.cpp
+000e8367	000e85f0	649	D2Client::UI::SkillDesc::AccumulateAuraBonusDmg		004e7120		D2Client/UI/SkillDesc.cpp
+000e8604	000e879f	411	D2Client::UI::SkillDesc::GetAuraBonusDamage		004e6ff0		D2Client/UI/SkillDesc.cpp
+000e879f	000e88c9	298	D2Client::UI::SkillDesc::sCalcSkillElemDamage		004e72d0		D2Client/UI/SkillDesc.cpp
+000e88e0	000e8e21	1345	D2Client::UI::SkillDesc::CalcAuraDamageRange		004ea4a0		D2Client/UI/SkillDesc.cpp
+000e8e38	000e8fde	422	D2Client::UI::SkillDesc::sAdjustDamageByType		004e8d90		
+000e9010	000e929b	651	D2Client::UI::SkillDesc::sDrawSkillDmgPhysical		004e99f0		
 000e929b	000e92c8	45	D2Client::UI::SkillDesc::FUN_000e929b			1	D2Client/UI/SkillDesc.cpp
-000e92c8	000e9347	127	D2Client::UI::SkillDesc::SKILLDESC_FormatDecimalValue		004e7430		
-000e9347	000e945f	280	D2Client::UI::SkillDesc::SKILLDESC_FormatMissileDamage		004ec540		
-000e9461	000e9466	5	D2Client::UI::SpellSel::SPELLSEL_ClearWaitingForSkillFlag		004aa8f0		
-000e9466	000e9497	49	D2Client::UI::SpellSel::SPELLSEL_IsWaitingForSkill		004aa900		
-000e9497	000e94d4	61	D2Client::UI::SpellSel::ARCHIVE_LoadSpellsClassSkilltree		004aa920		
-000e94d4	000e9519	69	D2Client::UI::SpellSel::SPELLSEL_FreeSkilltreeGraphic		004aa980		
-000e9519	000e990a	1009	D2Client::UI::SpellSel::DRAW_UI_SkillSkillsWithAvailableSkills		004ac200		
-000e990a	000e9ce0	982	D2Client::UI::SpellSel::SKILLTREE_DrawSkillNode		004abf60		
-000e9ce0	000e9eed	525	D2Client::UI::SpellSel::SKILLTREE_DrawAllSkillNodes		004ac4d0		
+000e92c8	000e9347	127	D2Client::UI::SkillDesc::sFormatDecimalValue		004e7430		
+000e9347	000e945f	280	D2Client::UI::SkillDesc::sFormatMissileDamage		004ec540		
+000e9461	000e9466	5	D2Client::UI::SpellSel::ClearWaitingForSkillFlag2		004aa8f0		
+000e9466	000e9497	49	D2Client::UI::SpellSel::IsWaitingForSkill		004aa900		
+000e9497	000e94d4	61	D2Client::UI::SpellSel::ArchiveLoadSpellsClassSkilltree		004aa920		
+000e94d4	000e9519	69	D2Client::UI::SpellSel::FreeSkilltreeGraphic		004aa980		
+000e9519	000e990a	1009	D2Client::UI::SpellSel::DrawSkillSkillsWithAvailableSkills		004ac200		
+000e990a	000e9ce0	982	D2Client::UI::SpellSel::SkilltreeDrawSkillNode		004abf60		
+000e9ce0	000e9eed	525	D2Client::UI::SpellSel::SkilltreeDrawAllSkillNodes		004ac4d0		
 000e9eed	000e9f22	53	D2Client::UI_CacheBlackPaletteIndex		004ab2f0		
-000e9f23	000eb4f6	5587	D2Client::UI::SpellSel::DRAW_UI_SkillWindow		004ac690		
-000eb514	000ebac6	1458	D2Client::UI::SpellSel::INPUT_SkillTreeLeftClick		004ab7e0		
-000ebac6	000ebb81	187	D2Client::UI::SpellSel::SPELLSEL_GetSkillTreeRowOffset		004aa9c0		
-000ebb9c	000ebbe7	75	D2Client::UI::SpellSel::SPELLSEL_GetSkillTreeColumnOffset		004aaa50		
-000ebbe7	000ebc27	64	D2Client::UI::SpellSel::SKILLTREE_IsMouseOnSkillNode		004ab5f0		
+000e9f23	000eb4f6	5587	D2Client::UI::SpellSel::DrawSkillWindow		004ac690		
+000eb514	000ebac6	1458	D2Client::UI::SpellSel::InputSkillTreeLeftClick		004ab7e0		
+000ebac6	000ebb81	187	D2Client::UI::SpellSel::sGetSkillTreeRowOffset		004aa9c0		
+000ebb9c	000ebbe7	75	D2Client::UI::SpellSel::sGetSkillTreeColumnOffset		004aaa50		
+000ebbe7	000ebc27	64	D2Client::UI::SpellSel::sSkilltreeIsMouseOnSkillNode		004ab5f0		
 000ebc27	000ebff2	971	D2Client::UI::SpellSel::ClickOnScreenSkillWindow		004abc30		
-000ebff2	000ec03e	76	D2Client::UI::SpellSel::SKILLTREE_FreeResources		004abf10		
-000ec03e	000ec2a3	613	D2Client::UI::SpellSel::SPELLSEL_Initialize		004a8a30		
-000ec2a3	000ec331	142	D2Client::UI::SpellSel::SPELLSEL_Cleanup		004a8c00		
-000ec331	000ec3a4	115	D2Client::UI::SpellSel::ARCHIVE_LoadSpellsClassSkillicon		004a8c80		
-000ec3a4	000ec3b8	20	D2Client::UI::SpellSel::SPELLSEL_SetMouseHandFlag		004a8ce0		
-000ec3b8	000ec3ee	54	D2Client::UI::SpellSel::SPELLSEL_GetSkillPalette		004a8d30		
-000ec3ee	000ec5d0	482	D2Client::UI::SpellSel::SPELLSEL_DrawSkillRequirementTooltip		004aa1f0		
+000ebff2	000ec03e	76	D2Client::UI::SpellSel::SkilltreeFreeResources		004abf10		
+000ec03e	000ec2a3	613	D2Client::UI::SpellSel::Init		004a8a30		
+000ec2a3	000ec331	142	D2Client::UI::SpellSel::Shutdown		004a8c00		
+000ec331	000ec3a4	115	D2Client::UI::SpellSel::ArchiveLoadSpellsClassSkillicon		004a8c80		
+000ec3a4	000ec3b8	20	D2Client::UI::SpellSel::SetMouseHandFlag		004a8ce0		
+000ec3b8	000ec3ee	54	D2Client::UI::SpellSel::GetSkillPalette		004a8d30		
+000ec3ee	000ec5d0	482	D2Client::UI::SpellSel::DrawSkillRequirementTooltip		004aa1f0		
 000ec5d0	000ec610	64	D2Client::UI::SpellSel::SPELLSEL_IsMouseOverSkillIcon		004a9e60		
-000ec610	000ec683	115	D2Client::UI::SpellSel::SPELLSEL_DrawSkillTooltip		004a8d50		
-000ec683	000ec7b7	308	D2Client::UI::SpellSel::SPELLSEL_DrawKeyBindingText		004a8df0		
-000ec7b7	000ec9bf	520	D2Client::UI::SpellSel::SPELLSEL_DrawSkillIconWithQuantity		004a9690		
-000ec9bf	000ecef8	1337	D2Client::UI::SpellSel::SPELLSEL_DrawKeyBindingsForLeftHand		004a8ed0		
-000ecef8	000ed411	1305	D2Client::UI::SpellSel::SPELLSEL_DrawKeyBindingsForRightHand		004a9300		
-000ed411	000ed4e7	214	D2Client::UI::SpellSel::SPELLSEL_DrawSkillLevel		004a9260		
-000ed4e7	000ed666	383	D2Client::UI::SpellSel::SPELLSEL_DrawSkillIcon		004a9870		
+000ec610	000ec683	115	D2Client::UI::SpellSel::DrawSkillTooltip		004a8d50		
+000ec683	000ec7b7	308	D2Client::UI::SpellSel::DrawKeyBindingText		004a8df0		
+000ec7b7	000ec9bf	520	D2Client::UI::SpellSel::DrawSkillIconWithQuantity		004a9690		
+000ec9bf	000ecef8	1337	D2Client::UI::SpellSel::sDrawKeyBindingsForLeftHand		004a8ed0		
+000ecef8	000ed411	1305	D2Client::UI::SpellSel::sDrawKeyBindingsForRightHand		004a9300		
+000ed411	000ed4e7	214	D2Client::UI::SpellSel::DrawSkillLevel		004a9260		
+000ed4e7	000ed666	383	D2Client::UI::SpellSel::DrawSkillIcon		004a9870		
 000ed666	000ed6c7	97	D2Client::UI::SpellSel::SPELLSEL_ResetAndLayoutGrids				
-000ed6c7	000ed718	81	D2Client::UI::SpellSel::Unreferenced_004aa680		004aa680		
-000ed718	000ed773	91	D2Client::UI::SpellSel::Unreferenced_004aa6b0		004aa6b0		
-000ed773	000ed7bd	74	D2Client::UI::SpellSel::Unreferenced_004aa6e0		004aa6e0		
-000ed7bd	000ed810	83	D2Client::UI::SpellSel::Unreferenced_004aa710		004aa710		
-000ed810	000edca2	1170	D2Client::UI::SpellSel::SPELLSEL_DrawSkillGrid	D2Client/UI/spellsel.cpp	004aa3a0		D2Client/UI/spellsel.cpp
-000edca2	000edcfc	90	D2Client::UI::SpellSel::SPELLSEL_FindChargedSkill1		004a9a90		D2Client/UI/spellsel.cpp
-000edcfc	000edd56	90	D2Client::UI::SpellSel::SPELLSEL_FindChargedSkill2		004a9ae0		D2Client/UI/spellsel.cpp
-000edd56	000eddb0	90	D2Client::UI::SpellSel::SPELLSEL_FindChargedSkill3		004a9b30		D2Client/UI/spellsel.cpp
-000eddb0	000ede0a	90	D2Client::UI::SpellSel::SPELLSEL_FindChargedSkill4		004a9b80		D2Client/UI/spellsel.cpp
-000ede0a	000edfbe	436	D2Client::UI::SpellSel::INPUT_SpellSelectClick		004a9bd0		D2Client/UI/spellsel.cpp
-000edfbe	000ee07c	190	D2Client::UI::SpellSel::SPELLSEL_CycleRightHandSkills		004aa740		
-000ee07c	000ee117	155	D2Client::UI::SpellSel::SPELLSEL_IsSkillSlotValid		004a9fc0		D2Client/UI/spellsel.cpp
-000ee117	000ee1d3	188	D2Client::UI::SpellSel::SPELLSEL_ActivateSkillSlot		004aa030		D2Client/UI/spellsel.cpp
-000ee1d3	000ee327	340	D2Client::UI::SpellSel::SPELLSEL_ClearChargedSkillBindings		004a9df0		
+000ed6c7	000ed718	81	D2Client::UI::SpellSel::DrawLeftSkillGrid		004aa680		
+000ed718	000ed773	91	D2Client::UI::SpellSel::DrawRightSkillGrid		004aa6b0		
+000ed773	000ed7bd	74	D2Client::UI::SpellSel::DrawLeftSkillGridWithTooltips		004aa6e0		
+000ed7bd	000ed810	83	D2Client::UI::SpellSel::DrawRightSkillGridWithTooltips		004aa710		
+000ed810	000edca2	1170	D2Client::UI::SpellSel::DrawSkillGrid	D2Client/UI/spellsel.cpp	004aa3a0		D2Client/UI/spellsel.cpp
+000edca2	000edcfc	90	D2Client::UI::SpellSel::FindChargedSkill1		004a9a90		D2Client/UI/spellsel.cpp
+000edcfc	000edd56	90	D2Client::UI::SpellSel::FindChargedSkill2		004a9ae0		D2Client/UI/spellsel.cpp
+000edd56	000eddb0	90	D2Client::UI::SpellSel::FindChargedSkill3		004a9b30		D2Client/UI/spellsel.cpp
+000eddb0	000ede0a	90	D2Client::UI::SpellSel::FindChargedSkill4		004a9b80		D2Client/UI/spellsel.cpp
+000ede0a	000edfbe	436	D2Client::UI::SpellSel::InputSpellSelectClick		004a9bd0		D2Client/UI/spellsel.cpp
+000edfbe	000ee07c	190	D2Client::UI::SpellSel::CycleRightHandSkills		004aa740		
+000ee07c	000ee117	155	D2Client::UI::SpellSel::sIsSkillSlotValid		004a9fc0		D2Client/UI/spellsel.cpp
+000ee117	000ee1d3	188	D2Client::UI::SpellSel::ActivateSkillSlot		004aa030		D2Client/UI/spellsel.cpp
+000ee1d3	000ee327	340	D2Client::UI::SpellSel::ClearChargedSkillBindings		004a9df0		
 000ee327	000ee4a9	386	D2Client::UI::SpellSel::SPELLSEL_AssignSkillHotkey			15	
-000ee4a9	000ee4d5	44	D2Client::UI::SpellSel::SPELLSEL_SetSkillSlot		004aa0c0		
+000ee4a9	000ee4d5	44	D2Client::UI::SpellSel::SetSkillSlot		004aa0c0		
 000ee4d6	000ee61f	311	SpinnerImplementation::Constructor		004bc340		
 000ee620	000ee63a	26	SpinnerImplementation::ScalarDeletingDestructor		004bc450		
 000ee63a	000ee643	9	SpinnerImplementation::~SpinnerImplementation			0	
@@ -3874,80 +3874,80 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000eeba8	000eebc8	32	SpinnerWrapper::OnLeftArrow		004bc310		
 000eebc8	000eebe1	25	SpinnerWrapper::GetValue		004bc320		
 000eebe2	000eebfb	25	SpinnerWrapper::GetRepeatDelta		004bc330		
-000eebfc	000eef59	861	D2Client::UI::Text::TEXT_AllocTextBox	D2Client/UI/text.cpp	004a05e0		D2Client/UI/text.cpp
-000eef59	000eeff4	155	D2Client::UI::Text::TEXT_FreeTextBox	D2Client/UI/text.cpp	0049d410		D2Client/UI/text.cpp
-000eeff4	000ef055	97	D2Client::UI::Text::TEXT_InitTextDisplaySettings		0049d440		D2Client/UI/text.cpp
+000eebfc	000eef59	861	D2Client::UI::Text::AllocTextBox	D2Client/UI/text.cpp	004a05e0		D2Client/UI/text.cpp
+000eef59	000eeff4	155	D2Client::UI::Text::FreeTextBox	D2Client/UI/text.cpp	0049d410		D2Client/UI/text.cpp
+000eeff4	000ef055	97	D2Client::UI::Text::InitTextDisplaySettings		0049d440		D2Client/UI/text.cpp
 000ef055	000ef125	208	D2Client::UI::Text::TEXT_FreeAllTextResources	D2Client/UI/text.cpp	004a0680		D2Client/UI/text.cpp
-000ef125	000ef16e	73	D2Client::UI::Text::TEXT_DestroyMessageLogDialog		004a01a0		D2Client/UI/text.cpp
-000ef16e	000ef1d3	101	D2Client::UI::Text::TEXT_FreeScrollDC6Images		0049fe10		D2Client/UI/text.cpp
+000ef125	000ef16e	73	D2Client::UI::Text::FreeMessageLogDialog		004a01a0		D2Client/UI/text.cpp
+000ef16e	000ef1d3	101	D2Client::UI::Text::FreeScrollDC6Images		0049fe10		D2Client/UI/text.cpp
 000ef1d3	000ef23a	103	D2Client::UI::Text::TEXT_FreeScreenMessageList		0049d4d0		D2Client/UI/text.cpp
-000ef23a	000ef278	62	D2Client::UI::Text::TEXT_SetTextDisplayMode		0049d570		D2Client/UI/text.cpp
-000ef278	000ef38e	278	D2Client::UI::Text::TEXT_DrawTextBoxAtPosition		0049d8e0		D2Client/UI/text.cpp
-000ef38e	000ef3a8	26	D2Client::UI::Text::TEXT_OnClickCloseNpcDialog		0049da10		D2Client/UI/text.cpp
-000ef3a8	000ef3bc	20	D2Client::UI::Text::INPUT_TextKeyFilter		004a18c0		D2Client/UI/text.cpp
-000ef3bc	000ef40d	81	D2Client::UI::Text::INPUT_TextKeyHandler		004a1870		D2Client/UI/text.cpp
-000ef40d	000ef483	118	D2Client::UI::Text::INPUT_TextDismiss		004a1770		D2Client/UI/text.cpp
-000ef483	000ef610	397	D2Client::UI::Text::TEXT_HandleEscapeKey	D2Client/UI/text.cpp	004a08c0		D2Client/UI/text.cpp
+000ef23a	000ef278	62	D2Client::UI::Text::SetTextDisplayMode		0049d570		D2Client/UI/text.cpp
+000ef278	000ef38e	278	D2Client::UI::Text::DrawTextBoxAtPosition		0049d8e0		D2Client/UI/text.cpp
+000ef38e	000ef3a8	26	D2Client::UI::Text::OnClickCloseNpcDialog		0049da10		D2Client/UI/text.cpp
+000ef3a8	000ef3bc	20	D2Client::UI::Text::InputTextKeyFilter		004a18c0		D2Client/UI/text.cpp
+000ef3bc	000ef40d	81	D2Client::UI::Text::InputTextKeyHandler		004a1870		D2Client/UI/text.cpp
+000ef40d	000ef483	118	D2Client::UI::Text::InputTextDismiss		004a1770		D2Client/UI/text.cpp
+000ef483	000ef610	397	D2Client::UI::Text::HandleEscapeKey	D2Client/UI/text.cpp	004a08c0		D2Client/UI/text.cpp
 000ef610	000ef691	129	D2Client::UI::Text::TEXT_CloseScrollingTextBox		0049f960		D2Client/UI/text.cpp
 000ef691	000ef719	136	D2Client::UI::Text::TEXT_SetEventHandlersRegistered				D2Client/UI/text.cpp
-000ef719	000ef7e0	199	D2Client::UI::Text::INPUT_TextClickHandler		004a17d0		D2Client/UI/text.cpp
-000ef7e0	000ef807	39	D2Client::UI::Text::TEXT_SetNpcMenuSelection		0049da30		D2Client/UI/text.cpp
-000ef807	000ef819	18	D2Client::UI::Text::TEXT_ClearNpcMenuSelection		0049da50		D2Client/UI/text.cpp
-000ef819	000ef8ce	181	D2Client::UI::Text::TEXT_AllocScreenMessage	D2Client/UI/text.cpp	0049db10		D2Client/UI/text.cpp
-000ef8ce	000efb06	568	D2Client::UI::Text::TEXT_DrawMonsterHoverText		004a0b30		D2Client/UI/text.cpp
+000ef719	000ef7e0	199	D2Client::UI::Text::InputTextClickHandler		004a17d0		D2Client/UI/text.cpp
+000ef7e0	000ef807	39	D2Client::UI::Text::SetNpcMenuSelection		0049da30		D2Client/UI/text.cpp
+000ef807	000ef819	18	D2Client::UI::Text::ClearNpcMenuSelection		0049da50		D2Client/UI/text.cpp
+000ef819	000ef8ce	181	D2Client::UI::Text::AllocScreenMessage	D2Client/UI/text.cpp	0049db10		D2Client/UI/text.cpp
+000ef8ce	000efb06	568	D2Client::UI::Text::DrawMonsterHoverText		004a0b30		D2Client/UI/text.cpp
 000efb06	000efda3	669	D2Client::UI::Text::TEXT_DrawHoverTextBox		004a0a00		D2Client/UI/text.cpp
-000efda3	000efe06	99	D2Client::UI::Text::TEXT_ConvertCharToWideWithLanguage		0049e280		D2Client/UI/text.cpp
-000efe06	000effb9	435	D2Client::UI::Text::TEXT_DrawObjectHoverText		004a0d20		D2Client/UI/text.cpp
-000effb9	000f0e22	3689	D2Client::UI::Text::TEXT_DrawMessageLogAndOverhead	D2Client/UI/text.cpp	004a0e70		D2Client/UI/text.cpp
-000f0e22	000f0eb1	143	D2Client::UI::Text::TEXT_DrawTextBoxWithBorderCheck		0049d9a0		D2Client/UI/text.cpp
-000f0eb2	000f11da	808	D2Client::UI::Text::TEXT_PrintGameString	D2Client/UI/text.cpp	0049e3a0		D2Client/UI/text.cpp
-000f11da	000f1265	139	D2Client::UI::Text::TEXT_InsertScreenMessage		0049dbc0		D2Client/UI/text.cpp
-000f1265	000f12cb	102	D2Client::UI::Text::TEXT_FreeScreenMessage	D2Client/UI/text.cpp	0049d490		D2Client/UI/text.cpp
-000f12cb	000f1365	154	D2Client::UI::Text::TEXT_DrawAllMessageLog		0049e340		D2Client/UI/text.cpp
-000f1365	000f1629	708	D2Client::UI::Text::TEXT_PrintPartyMessage	D2Client/UI/text.cpp	0049e5c0		D2Client/UI/text.cpp
-000f1629	000f1646	29	D2Client::UI::Text::TEXT_SetScrollCompleteCallback		0049e7e0		D2Client/UI/text.cpp
+000efda3	000efe06	99	D2Client::UI::Text::sConvertCharToWideWithLanguage		0049e280		D2Client/UI/text.cpp
+000efe06	000effb9	435	D2Client::UI::Text::DrawObjectHoverText		004a0d20		D2Client/UI/text.cpp
+000effb9	000f0e22	3689	D2Client::UI::Text::DrawMessageLogAndOverhead	D2Client/UI/text.cpp	004a0e70		D2Client/UI/text.cpp
+000f0e22	000f0eb1	143	D2Client::UI::Text::sDrawTextBoxWithBorderCheck		0049d9a0		D2Client/UI/text.cpp
+000f0eb2	000f11da	808	D2Client::UI::Text::PrintGameString	D2Client/UI/text.cpp	0049e3a0		D2Client/UI/text.cpp
+000f11da	000f1265	139	D2Client::UI::Text::InsertScreenMessage		0049dbc0		D2Client/UI/text.cpp
+000f1265	000f12cb	102	D2Client::UI::Text::sFreeScreenMessage	D2Client/UI/text.cpp	0049d490		D2Client/UI/text.cpp
+000f12cb	000f1365	154	D2Client::UI::Text::DrawAllMessageLog		0049e340		D2Client/UI/text.cpp
+000f1365	000f1629	708	D2Client::UI::Text::PrintPartyMessage	D2Client/UI/text.cpp	0049e5c0		D2Client/UI/text.cpp
+000f1629	000f1646	29	D2Client::UI::Text::SetScrollCompleteCallback		0049e7e0		D2Client/UI/text.cpp
 000f1648	000f185e	534	D2Client::UI::Text::TEXT_StartNpcScrollingText		004a10e0		D2Client/UI/text.cpp
 000f185e	000f18bb	93	D2Client::UI::Text::TEXT_StopScrollingTextSound			0	D2Client/UI/text.cpp
-000f18bb	000f1912	87	D2Client::UI::Text::TEXT_SetTextBoxExclusionRect		0049e810		D2Client/UI/text.cpp
+000f18bb	000f1912	87	D2Client::UI::Text::SetTextBoxExclusionRect		0049e810		D2Client/UI/text.cpp
 000f1912	000f1ada	456	D2Client::UI::Text::TEXT_StartScrollingText		004a1320		D2Client/UI/text.cpp
-000f1ada	000f1bbe	228	D2Client::UI::Text::TEXT_ShowStaticTextPopup		004a1510		D2Client/UI/text.cpp
-000f1bbf	000f1c15	86	D2Client::UI::Text::TEXT_GetOverheadSpeakerUnit		0049e8b0		D2Client/UI/text.cpp
-000f1c15	000f2647	2610	D2Client::UI::Text::TEXT_HandleEventMessagePacket		0049eb10		D2Client/UI/text.cpp
-000f26c0	000f285b	411	D2Client::UI::Text::TEXT_HandleOverheadTextPacket		004a1600		
-000f285b	000f289f	68	D2Client::UI::Text::TEXT_FreeHoverText		0049f3d0		D2Client/UI/text.cpp
-000f289f	000f2d24	1157	D2Client::UI::Text::TEXT_ProcessChatMessage		0049f490		D2Client/UI/text.cpp
-000f2d40	000f2dd6	150	D2Client::UI::Text::TEXT_SetUnitHoverText		0049f410		D2Client/UI/text.cpp
-000f2dd6	000f2e23	77	D2Client::UI::Text::TEXT_ClearUnitHoverText		0049f8c0		D2Client/UI/text.cpp
-000f2e23	000f2e34	17	D2Client::UI::Text::TEXT_GetOverheadGlobalPointer		0049f900		D2Client/UI/text.cpp
-000f2e34	000f2e8d	89	D2Client::UI::Text::TEXT_LookupSoundStringIndex		0049f910		D2Client/UI/text.cpp
-000f2e8d	000f2ec9	60	D2Client::UI::Text::TEXT_CloseNpcDialog		004a1730		
-000f2ec9	000f2f52	137	D2Client::UI::Text::TEXT_OnClickCloseQuestScroll		0049fea0		D2Client/UI/text.cpp
+000f1ada	000f1bbe	228	D2Client::UI::Text::ShowStaticTextPopup		004a1510		D2Client/UI/text.cpp
+000f1bbf	000f1c15	86	D2Client::UI::Text::GetOverheadSpeakerUnit		0049e8b0		D2Client/UI/text.cpp
+000f1c15	000f2647	2610	D2Client::UI::Text::HandleEventMessagePacket		0049eb10		D2Client/UI/text.cpp
+000f26c0	000f285b	411	D2Client::UI::Text::HandleOverheadTextPacket		004a1600		
+000f285b	000f289f	68	D2Client::UI::Text::FreeHoverText		0049f3d0		D2Client/UI/text.cpp
+000f289f	000f2d24	1157	D2Client::UI::Text::ProcessChatMessage		0049f490		D2Client/UI/text.cpp
+000f2d40	000f2dd6	150	D2Client::UI::Text::sSetUnitHoverText		0049f410		D2Client/UI/text.cpp
+000f2dd6	000f2e23	77	D2Client::UI::Text::ClearUnitHoverText		0049f8c0		D2Client/UI/text.cpp
+000f2e23	000f2e34	17	D2Client::UI::Text::GetOverheadGlobalPointer		0049f900		D2Client/UI/text.cpp
+000f2e34	000f2e8d	89	D2Client::UI::Text::FindSoundStringIndex		0049f910		D2Client/UI/text.cpp
+000f2e8d	000f2ec9	60	D2Client::UI::Text::CloseNpcDialog		004a1730		
+000f2ec9	000f2f52	137	D2Client::UI::Text::OnClickCloseQuestScroll		0049fea0		D2Client/UI/text.cpp
 000f2f52	000f2f57	5	D2Client::UI::Text::FUN_000f2f52			6	D2Client/UI/text.cpp
-000f2f57	000f2fad	86	D2Client::UI::Text::TEXT_DrawQuestScrollUI		0049ff10		D2Client/UI/text.cpp
-000f2fad	000f332c	895	D2Client::UI::Text::TEXT_DrawQuestScrollAnimation		0049fba0		D2Client/UI/text.cpp
-000f332c	000f35c5	665	D2Client::UI::Text::TEXT_DrawScrollBackground		0049fa10		D2Client/UI/text.cpp
-000f35c5	000f35f7	50	D2Client::UI::Text::TEXT_HandleScrollLinePacket		0049ff60		D2Client/UI/text.cpp
-000f35f7	000f3682	139	D2Client::UI::Text::TEXT_OpenQuestScroll		0049ff90		D2Client/UI/text.cpp
-000f3682	000f369d	27	D2Client::UI::Text::TEXT_IsScrollingTextActive		004a0000		D2Client/UI/text.cpp
-000f369d	000f36c3	38	D2Client::UI::Text::TEXT_FreeChatAndLogMessages		004a0010		D2Client/UI/text.cpp
-000f36c3	000f38bf	508	D2Client::UI::Text::TEXT_OpenMessageLogDialog		004a0050		D2Client/UI/text.cpp
-000f38d1	000f38fd	44	D2Client::UI::Text::TEXT_CloseMessageLogDialog		004a0030		D2Client/UI/text.cpp
-000f38fd	000f391e	33	D2Client::UI::Text::TEXT_ClearChatMessages		004a01e0		D2Client/UI/text.cpp
-000f391e	000f3a28	266	D2Client::UI::Text::TEXT_SetUnitOverheadFromSoundTable		004a0200		D2Client/UI/text.cpp
-000f3a28	000f3a31	9	D2Client::UI::Text::TEXT_HandleEscapeKey_Thunk		004a1760		
-000f3a31	000f3a86	85	D2Client::UI::Text::TEXT_CloseMessageUI		004a02f0		
+000f2f57	000f2fad	86	D2Client::UI::Text::DrawQuestScrollUI		0049ff10		D2Client/UI/text.cpp
+000f2fad	000f332c	895	D2Client::UI::Text::DrawQuestScrollAnimation		0049fba0		D2Client/UI/text.cpp
+000f332c	000f35c5	665	D2Client::UI::Text::DrawScrollBackground		0049fa10		D2Client/UI/text.cpp
+000f35c5	000f35f7	50	D2Client::UI::Text::HandleScrollLinePacket		0049ff60		D2Client/UI/text.cpp
+000f35f7	000f3682	139	D2Client::UI::Text::OpenQuestScroll		0049ff90		D2Client/UI/text.cpp
+000f3682	000f369d	27	D2Client::UI::Text::IsScrollingTextActive		004a0000		D2Client/UI/text.cpp
+000f369d	000f36c3	38	D2Client::UI::Text::FreeChatAndLogMessages		004a0010		D2Client/UI/text.cpp
+000f36c3	000f38bf	508	D2Client::UI::Text::OpenMessageLogDialog		004a0050		D2Client/UI/text.cpp
+000f38d1	000f38fd	44	D2Client::UI::Text::CloseMessageLogDialog		004a0030		D2Client/UI/text.cpp
+000f38fd	000f391e	33	D2Client::UI::Text::ClearChatMessages		004a01e0		D2Client/UI/text.cpp
+000f391e	000f3a28	266	D2Client::UI::Text::SetUnitOverheadFromSoundTable		004a0200		D2Client/UI/text.cpp
+000f3a28	000f3a31	9	D2Client::UI::Text::HandleEscapeKeyThunk		004a1760		
+000f3a31	000f3a86	85	D2Client::UI::Text::CloseMessageUI		004a02f0		
 000f3a86	000f3acd	71	D2Client::UI::Text::TEXT_ReadWideLine		004a0320		
 000f3ad0	000f3afb	43	D2Client::FUN_000f3ad0				
-000f3afc	000f3b11	21	D2Client::UI::ui::UI_ResetTradeGlobals		004b8720		
+000f3afc	000f3b11	21	D2Client::UI::ui::ResetTradeGlobals		004b8720		
 000f3b11	000f3b28	23	D2Client::SHOP_CleanupAssets		004b91f0		
-000f3b28	000f3c52	298	D2Client::UI::ui::UI_CloseTradeWindow		004b8940		
-000f3c52	000f3ef7	677	D2Client::UI::ui::DRAW_UI_TradePrompt		004b8730		
-000f3ef7	000f3f1d	38	D2Client::UI::ui::UI_InitTradeState		004b8920		
-000f3f1e	000f3f38	26	D2Client::UI::ui::TRADE_GetTradeStatus		004b8a10		
+000f3b28	000f3c52	298	D2Client::UI::ui::CloseTradeWindow		004b8940		
+000f3c52	000f3ef7	677	D2Client::UI::ui::DrawTradePrompt		004b8730		
+000f3ef7	000f3f1d	38	D2Client::UI::ui::InitTradeState		004b8920		
+000f3f1e	000f3f38	26	D2Client::UI::ui::TradeGetTradeStatus		004b8a10		
 000f3f38	000f3f90	88	switchD_000f4299::default		004b8cb0		
-000f3f90	000f45ee	1630	D2Client::UI::Trade::NET_D2GS_CLIENT_Incoming0x77_TRADEREQUEST		004b8cf0		
-000f4678	000f46ed	117	D2Client::UI::Trade::TRADE_HandleTradeGoldUpdate		004b9010		
-000f46ed	000f46fe	17	D2Client::UI::Trade::TRADE_GetTradeWindowPtr		004b9060		
+000f3f90	000f45ee	1630	D2Client::UI::Trade::SCmdTradeRequest		004b8cf0		
+000f4678	000f46ed	117	D2Client::UI::Trade::HandleTradeGoldUpdate		004b9010		
+000f46ed	000f46fe	17	D2Client::UI::Trade::GetTradeWindowPtr		004b9060		
 000f46fe	000f4763	101	D2Client::UI::Trade::AcceptTrade		004b9070		
 000f4763	000f47a4	65	D2Client::UI::Trade::CancelTrade		004b90b0		
 000f47a4	000f47c6	34	D2Client::TRADE_HandleTradeComplete		004b90d0		
@@ -3955,105 +3955,105 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000f47d7	000f47e8	17	D2Client::D2CLIENT_GetTradePlayerGoldAmount		004b9100		
 000f47e8	000f489d	181	D2Client::TRADE_SendGoldToPartner		004b9110		
 000f489d	000f4924	135	D2Client::TRADE_IsTradeThrottled		004b9180		
-000f4924	000f49b9	149	D2Client::UI::Trade::TRADE_GetPlayerGoldAmount		004b8a80		
+000f4924	000f49b9	149	D2Client::UI::Trade::GetPlayerGoldAmount		004b8a80		
 000f49b9	000f4a43	138	D2Client::UI::Trade::ConfirmExchange		004b8a30		
-000f4a43	000f4ad8	149	D2Client::UI::Trade::TRADE_GetPartnerGoldAmount		004b8ba0		
+000f4a43	000f4ad8	149	D2Client::UI::Trade::GetPartnerGoldAmount		004b8ba0		
 000f4ae0	000f4b3b	91	D2Client::FUN_000f4ae0				
-000f4b3c	000f4b61	37	D2Client::UI::ui::INPUT_ClearChatMessages		00452090		
-000f4b61	000f4beb	138	D2Client::UI::ui::ARCHIVE_LoadOverlayImageUsedInGame		004520c0		
-000f4beb	000f4ded	514	D2Client::UI::Draw::InitializeUI		00456970		
+000f4b3c	000f4b61	37	D2Client::UI::ui::InputClearChatMessages		00452090		
+000f4b61	000f4beb	138	D2Client::UI::ui::ArchiveLoadOverlayImageUsedInGame		004520c0		
+000f4beb	000f4ded	514	D2Client::UI::Draw::InitUI		00456970		
 000f4df0	000f5366	1398	D2Client::UI::ui::UI_SetUIState		00455f20		D2Client/UI/ui.cpp
 000f5410	000f5546	310	D2Client::UI::Draw::FreeDraw		00456d80		D2Client/UI/ui.cpp
-000f5547	000f5579	50	D2Client::UI::ui::InitializeGlobalsWithColors		00452130		D2Client/UI/ui.cpp
+000f5547	000f5579	50	D2Client::UI::ui::InitGlobalsWithColors		00452130		D2Client/UI/ui.cpp
 000f557a	000f5582	8	D2Client::UI::ui::MoveArgumentToEAX		00452170		D2Client/UI/ui.cpp
-000f5582	000f55c8	70	D2Client::UI::ui::UI_TranslateWideCharacterLookup		00452180		D2Client/UI/ui.cpp
+000f5582	000f55c8	70	D2Client::UI::ui::TranslateWideCharacterLookup		00452180		D2Client/UI/ui.cpp
 000f55c8	000f56af	231	D2Client::UI::ui::AppendAsWideChar		004521c0		D2Client/UI/ui.cpp
-000f56b2	000f576e	188	D2Client::UI::ui::UI_RemoveColorCodesFromString		00452300		D2Client/UI/ui.cpp
-000f5771	000f57e1	112	D2Client::UI::Draw::DRAW_MonsterUnderCursorImmunites		00454a70		
-000f57e1	000f58b6	213	D2Client::UI::Draw::DRAW_CenteredText		004549f0		
-000f58b6	000f5938	130	D2Client::UI::ui::UI_GetUniqueMonsterName		00452580		
-000f5938	000f5a08	208	D2Client::UI::ui::UI_GetMonsterHpBarValue		004525f0		
-000f5a08	000f5e78	1136	D2Client::UI::ui::UI_FormatItemNameWithQuality	D2Client/UI/ui.cpp	004527d0		D2Client/UI/ui.cpp
-000f5e90	000f6e6a	4058	D2Client::UI::Draw::DRAW_UnitUnderMouse		00454f30		D2Client/UI/ui.cpp
-000f6e84	000f7025	417	D2Client::UI::ui::UI_FormatPlayerNameAndStatus		00452af0		D2Client/UI/ui.cpp
-000f7025	000f70d8	179	D2Client::UI::ui::UI_ShowMonsterNameBar		00452be0		D2Client/UI/ui.cpp
-000f70d8	000f7136	94	D2Client::UI::ui::CLIENT_GetLevelNameByLevelId		00453e70		D2Client/UI/ui.cpp
-000f7136	000f7403	717	D2Client::UI::ui::DRAW_Direct_RectFrame		00452e50		D2Client/UI/ui.cpp
-000f7403	000f74ce	203	D2Client::UI::ui::UI_DrawStoredTooltip		00453060		D2Client/UI/ui.cpp
-000f74ce	000f753e	112	D2Client::UI::Draw::DRAW_UnitUModsUnderCursor		004554b0		
-000f753e	000f76ce	400	D2Client::UI::ui::UI_DrawPlayerStateOverlays		00453470		D2Client/UI/ui.cpp
+000f56b2	000f576e	188	D2Client::UI::ui::RemoveColorCodesFromString		00452300		D2Client/UI/ui.cpp
+000f5771	000f57e1	112	D2Client::UI::Draw::DrawMonsterUnderCursorImmunites		00454a70		
+000f57e1	000f58b6	213	D2Client::UI::Draw::sDrawCenteredText		004549f0		
+000f58b6	000f5938	130	D2Client::UI::ui::GetUniqueMonsterName		00452580		
+000f5938	000f5a08	208	D2Client::UI::ui::GetMonsterHpBarValue		004525f0		
+000f5a08	000f5e78	1136	D2Client::UI::ui::FormatItemNameWithQuality	D2Client/UI/ui.cpp	004527d0		D2Client/UI/ui.cpp
+000f5e90	000f6e6a	4058	D2Client::UI::Draw::DrawUnitUnderMouse		00454f30		D2Client/UI/ui.cpp
+000f6e84	000f7025	417	D2Client::UI::ui::sFormatPlayerNameAndStatus		00452af0		D2Client/UI/ui.cpp
+000f7025	000f70d8	179	D2Client::UI::ui::sShowMonsterNameBar		00452be0		D2Client/UI/ui.cpp
+000f70d8	000f7136	94	D2Client::UI::ui::GetLevelNameByLevelId		00453e70		D2Client/UI/ui.cpp
+000f7136	000f7403	717	D2Client::UI::ui::DrawDirectRectFrame		00452e50		D2Client/UI/ui.cpp
+000f7403	000f74ce	203	D2Client::UI::ui::DrawStoredTooltip		00453060		D2Client/UI/ui.cpp
+000f74ce	000f753e	112	D2Client::UI::Draw::DrawUnitUModsUnderCursor		004554b0		
+000f753e	000f76ce	400	D2Client::UI::ui::DrawPlayerStateOverlays		00453470		D2Client/UI/ui.cpp
 000f76ce	000f814d	2687	D2Client::UI::ui::UI_DrawInGameUI		00456ee0		D2Client/UI/ui.cpp
-000f8150	000f81d6	134	D2Client::UI::Draw::UI_CloseActivePanels		00456300		D2Client/UI/ui.cpp
-000f81d6	000f82a0	202	D2Client::UI::ui::UI_DrawArenaKillCount		00453b30		D2Client/UI/ui.cpp
+000f8150	000f81d6	134	D2Client::UI::Draw::CloseActivePanels		00456300		D2Client/UI/ui.cpp
+000f81d6	000f82a0	202	D2Client::UI::ui::DrawArenaKillCount		00453b30		D2Client/UI/ui.cpp
 000f82a0	000f860b	875	D2Client::UI::Draw::SetUiFlagInit		00455720		D2Client/UI/ui.cpp
-000f86a4	000f870b	103	D2Client::UI::ui::UI_RegisterAutoMapEventHandlers		004545c0		D2Client/UI/ui.cpp
-000f870b	000f875c	81	D2Client::UI::Draw::DRAW_RegisterDrawHandlers		00454980		D2Client/UI/ui.cpp
-000f875c	000f88a4	328	D2Client::UI::ui::UI_SetMultipleButtonKeyBindings		00453640		D2Client/UI/ui.cpp
-000f88a4	000f8d99	1269	D2Client::UI::Draw::UI_UnregisterHandlersForPanel		00455ae0		D2Client/UI/ui.cpp
+000f86a4	000f870b	103	D2Client::UI::ui::RegisterAutoMapEventHandlers		004545c0		D2Client/UI/ui.cpp
+000f870b	000f875c	81	D2Client::UI::Draw::DrawRegisterDrawHandlers		00454980		D2Client/UI/ui.cpp
+000f875c	000f88a4	328	D2Client::UI::ui::sSetMultipleButtonKeyBindings		00453640		D2Client/UI/ui.cpp
+000f88a4	000f8d99	1269	D2Client::UI::Draw::UnregisterHandlersForPanel		00455ae0		D2Client/UI/ui.cpp
 000f8e34	000f8e5d	41	D2Client::UI::ui::UI_SetToggleCooldown		00453ae0		D2Client/UI/ui.cpp
-000f8e5d	000f8f5e	257	D2Client::UI::ui::UI_CloseCurrentDialog		00453ee0		D2Client/UI/ui.cpp
+000f8e5d	000f8f5e	257	D2Client::UI::ui::CloseCurrentDialog		00453ee0		D2Client/UI/ui.cpp
 000f8f5e	000f8fa1	67	D2Client::UI::ui::GetUIFlag		004538d0		
-000f8fa1	000f8fb6	21	D2Client::UI::ui::UI_GetFlag		00453a90		D2Client/UI/ui.cpp
-000f8fb6	000f8fc7	17	D2Client::UI::ui::UI_GetCursorIconIndex		00453aa0		D2Client/UI/ui.cpp
-000f8fc7	000f8fd8	17	D2Client::UI::ui::UI_GetCursorIconDC6		00453ab0		D2Client/UI/ui.cpp
-000f8fd8	000f8ff4	28	D2Client::UI::ui::UI_ClearCursorAnimationState		00453ac0		D2Client/UI/ui.cpp
-000f8ff4	000f9006	18	D2Client::UI::ui::UI_SetCursorAnimationFlag		00453ad0		D2Client/UI/ui.cpp
-000f9006	000f904a	68	D2Client::UI::ui::UI_SendMouseMoveMessage		00453b00		D2Client/UI/ui.cpp
-000f904c	000f9099	77	D2Client::UI::ui::UI_LoadAllPanelAssets		00453d90		D2Client/UI/ui.cpp
-000f9099	000f913c	163	D2Client::UI::ui::UI_FreeAllPanelAssets		00453de0		D2Client/UI/ui.cpp
-000f913c	000f9167	43	D2Client::UI::ui::UI_DropCursorItemOnGround		00453ec0		D2Client/UI/ui.cpp
+000f8fa1	000f8fb6	21	D2Client::UI::ui::GetFlag		00453a90		D2Client/UI/ui.cpp
+000f8fb6	000f8fc7	17	D2Client::UI::ui::GetCursorIconIndex		00453aa0		D2Client/UI/ui.cpp
+000f8fc7	000f8fd8	17	D2Client::UI::ui::GetCursorIconDC6		00453ab0		D2Client/UI/ui.cpp
+000f8fd8	000f8ff4	28	D2Client::UI::ui::ClearCursorAnimationState		00453ac0		D2Client/UI/ui.cpp
+000f8ff4	000f9006	18	D2Client::UI::ui::SetCursorAnimationFlag		00453ad0		D2Client/UI/ui.cpp
+000f9006	000f904a	68	D2Client::UI::ui::SendMouseMoveMessage		00453b00		D2Client/UI/ui.cpp
+000f904c	000f9099	77	D2Client::UI::ui::LoadAllPanelAssets		00453d90		D2Client/UI/ui.cpp
+000f9099	000f913c	163	D2Client::UI::ui::FreeAllPanelAssets		00453de0		D2Client/UI/ui.cpp
+000f913c	000f9167	43	D2Client::UI::ui::DropCursorItemOnGround		00453ec0		D2Client/UI/ui.cpp
 000f9167	000f9672	1291	D2Client::UI::ui::UI_OpenGoldDialog	D2Client/UI/ui.cpp	00454150		D2Client/UI/ui.cpp
-000f96a0	000f96b2	18	D2Client::UI::ui::UI_DialogCloseCallback		00453fc0		D2Client/UI/ui.cpp
+000f96a0	000f96b2	18	D2Client::UI::ui::DialogCloseCallback		00453fc0		D2Client/UI/ui.cpp
 000f96b2	000f979b	233	D2Client::UI::ui::UI_GoldDialogSpinnerCallback		00453fe0		D2Client/UI/ui.cpp
 000f979b	000f97a2	7	D2Client::UI::ui::FUN_000f979b			6	D2Client/UI/ui.cpp
-000f97a2	000f989e	252	D2Client::UI::ui::UI_GoldDialogConfirmCallback		00454080		D2Client/UI/ui.cpp
-000f98b4	000f98c9	21	D2Client::UI::ui::UI_ButtonCallback_CloseDialog		00454140		D2Client/UI/ui.cpp
+000f97a2	000f989e	252	D2Client::UI::ui::GoldDialogConfirmCallback		00454080		D2Client/UI/ui.cpp
+000f98b4	000f98c9	21	D2Client::UI::ui::ButtonCallbackCloseDialog		00454140		D2Client/UI/ui.cpp
 000f98c9	000f993f	118	D2Client::UI::ui::GetBuySellBtnDC6		00454600		D2Client/UI/ui.cpp
-000f9941	000f99cb	138	D2Client::UI::Draw::PALETTE_LoadLoadingScreenPalette		00454740		
+000f9941	000f99cb	138	D2Client::UI::Draw::PaletteLoadLoadingScreenPalette		00454740		
 000f99cb	000f9a93	200	D2Client::UI::Draw::LoadingsScreen		00456550		
 000f9a93	000f9b14	129	D2Client::UI::Draw::CleanupAfterLoadingAct		004547b0		
-000f9b14	000f9dd5	705	D2Client::UI::Draw::Draw_UI_LoadGame		004565e0		
+000f9b14	000f9dd5	705	D2Client::UI::Draw::UILoadGame		004565e0		
 000f9dd5	000f9de9	20	D2Client::UI::Draw::SetActNo		00454790		D2Client/UI/ui.cpp
-000f9dea	000f9dfc	18	D2Client::UI::Draw::DRAW_GetLastPanelId		00454840		
-000f9dfc	000f9e2e	50	D2Client::UI::Draw::DRAW_CheckTickRateLimiter		00454850		D2Client/UI/ui.cpp
-000f9e2e	000f9ee0	178	D2Client::UI::Draw::DRAW_GetVisibleViewportBounds		00454880		
-000f9ee0	000f9ef6	22	D2Client::UI::Draw::DRAW_GetBottomPanelY		00454970		D2Client/UI/ui.cpp
-000f9ef6	000f9f0a	20	D2Client::UI::Draw::DRAW_RefreshNpcDialog		004549b0		D2Client/UI/ui.cpp
-000f9f0a	000f9f25	27	D2Client::UI::Draw::DRAW_IsDialogActive		004549c0		D2Client/UI/ui.cpp
-000f9f25	000f9f83	94	D2Client::UI::ui::UI_SetButtonKeyBinding		004535f0		D2Client/UI/ui.cpp
-000f9f83	000fa1be	571	D2Client::UI::ui::UI_DrawPlayerNameOverhead		00453330		D2Client/UI/ui.cpp
+000f9dea	000f9dfc	18	D2Client::UI::Draw::DrawGetLastPanelId		00454840		
+000f9dfc	000f9e2e	50	D2Client::UI::Draw::DrawCheckTickRateLimiter		00454850		D2Client/UI/ui.cpp
+000f9e2e	000f9ee0	178	D2Client::UI::Draw::DrawGetVisibleViewportBounds		00454880		
+000f9ee0	000f9ef6	22	D2Client::UI::Draw::DrawGetBottomPanelY		00454970		D2Client/UI/ui.cpp
+000f9ef6	000f9f0a	20	D2Client::UI::Draw::DrawRefreshNpcDialog		004549b0		D2Client/UI/ui.cpp
+000f9f0a	000f9f25	27	D2Client::UI::Draw::DrawIsDialogActive		004549c0		D2Client/UI/ui.cpp
+000f9f25	000f9f83	94	D2Client::UI::ui::sSetButtonKeyBinding		004535f0		D2Client/UI/ui.cpp
+000f9f83	000fa1be	571	D2Client::UI::ui::DrawPlayerNameOverhead		00453330		D2Client/UI/ui.cpp
 000fa1c0	000fa22b	107	D2Client::FUN_000fa1c0				
 000fa22c	000fa2a4	120	D2Client::TEXT_InitializeTextSystem		004bf9d0		
-000fa2a4	000fa2fe	90	D2Client::UI::ui::UI_FreeHoradricCubeAssets		004c0100		
-000fa2fe	000fa38a	140	D2Client::UI::ui::UI_CloseHoradricCubeWindow		004c0090		
+000fa2a4	000fa2fe	90	D2Client::UI::ui::FreeHoradricCubeAssets		004c0100		
+000fa2fe	000fa38a	140	D2Client::UI::ui::CloseHoradricCubeWindow		004c0090		
 000fa38a	000fa3ea	96	D2Client::TEXT_SetUnknownFlag		004bfa30		
-000fa3ea	000fa3f3	9	D2Client::UI::ui::thunk_NPCSHOP_IsRepairTabActive		004c0440		
-000fa3f3	000fa4a7	180	D2Client::UI::ui::NPCSHOP_IsRepairTabActive		004c02f0		
-000fa4a7	000fa535	142	D2Client::UI::ui::INPUT_GambleRepairClick		004c04e0		
-000fa535	000fa77e	585	D2Client::UI::ui::NPCSHOP_GetActiveTabIndex		004c0450		
-000fa77e	000fa813	149	D2Client::UI::UseItem::TEXT_HandleItemUse		004bfbc0		
-000fa813	000fa9be	427	D2Client::UI::UseItem::INPUT_UseItemClick	D2Client/UI/UseItem.cpp	004bfc50		D2Client/UI/UseItem.cpp
+000fa3ea	000fa3f3	9	D2Client::UI::ui::NPCShopIsRepairTabActiveThunk		004c0440		
+000fa3f3	000fa4a7	180	D2Client::UI::ui::NPCShopIsRepairTabActive		004c02f0		
+000fa4a7	000fa535	142	D2Client::UI::ui::InputGambleRepairClick		004c04e0		
+000fa535	000fa77e	585	D2Client::UI::ui::sNPCShopGetActiveTabIndex		004c0450		
+000fa77e	000fa813	149	D2Client::UI::UseItem::TextHandleItemUse		004bfbc0		
+000fa813	000fa9be	427	D2Client::UI::UseItem::InputUseItemClick	D2Client/UI/UseItem.cpp	004bfc50		D2Client/UI/UseItem.cpp
 000fa9be	000fa9e1	35	D2Client::UI::UseItem::USEITEM_GetCursorItem			0	D2Client/UI/UseItem.cpp
-000fa9e1	000faaa4	195	D2Client::ITEM_ToggleHandState		004bfa70		D2Client/UI/UseItem.cpp
-000faaa4	000fab45	161	D2Client::UI::ui::PACKET_SendUnitInteraction0x44		004c0150		D2Client/UI/UseItem.cpp
-000fab45	000fab5f	26	D2Client::UI::UseItem::INPUT_UseItemPassthrough		004bfdb0		D2Client/UI/UseItem.cpp
-000fab5f	000fb0b2	1363	D2Client::UI::ui::DRAW_UI_CASH	D2Client/UI/UseItem.cpp	004c01e0		D2Client/UI/UseItem.cpp
-000fb0b2	000fb1d1	287	D2Client::UI::ui::UI_HandleHoradricCubePacket		004c0550		
-000fb1f4	000fb2f5	257	D2Client::UI::ui::UI_ShowHoradricCubeTransmuteDialog		004c0380		
-000fb2f5	000fb317	34	D2Client::UI::ui::UI_OpenHoradricCubeWithNpcInteraction		004c0620		
+000fa9e1	000faaa4	195	D2Client::sItemToggleHandState		004bfa70		D2Client/UI/UseItem.cpp
+000faaa4	000fab45	161	D2Client::UI::ui::PacketSendUnitInteraction0x44		004c0150		D2Client/UI/UseItem.cpp
+000fab45	000fab5f	26	D2Client::UI::UseItem::InputUseItemPassthrough		004bfdb0		D2Client/UI/UseItem.cpp
+000fab5f	000fb0b2	1363	D2Client::UI::ui::DrawCash	D2Client/UI/UseItem.cpp	004c01e0		D2Client/UI/UseItem.cpp
+000fb0b2	000fb1d1	287	D2Client::UI::ui::HandleHoradricCubePacket		004c0550		
+000fb1f4	000fb2f5	257	D2Client::UI::ui::ShowHoradricCubeTransmuteDialog		004c0380		
+000fb2f5	000fb317	34	D2Client::UI::ui::OpenHoradricCubeWithNpcInteraction		004c0620		
 000fb318	000fb31f	7	D2Client::FUN_000fb318				
-000fb320	000fb34a	42	D2Client::UI::Waypoint::InitializeWaypoints		0049c6a0		
+000fb320	000fb34a	42	D2Client::UI::Waypoint::InitWaypoints		0049c6a0		
 000fb34a	000fb3da	144	D2Client::UI::Waypoint::WAYPOINT_FreeResources		0049c700		
-000fb3da	000fb436	92	D2Client::UI::Waypoint::WAYPOINT_SendClosePacket		0049c6c0		
+000fb3da	000fb436	92	D2Client::UI::Waypoint::SendClosePacket		0049c6c0		
 000fb436	000fbcf0	2234	D2Client::UI::Waypoint::WAYPOINT_DrawPanel		0049c9c0		
-000fbd00	000fbd68	104	D2Client::INPUT_WaypointTravel		0049cec0		
+000fbd00	000fbd68	104	D2Client::InputWaypointTravel		0049cec0		
 000fbd68	000fbd71	9	D2Client::FUN_000fbd68			0	
-000fbd71	000fbe19	168	D2Client::UI::Waypoint::WAYPOINT_Init		0049cf90		
-000fbe19	000fbfd2	441	D2Client::UI::Waypoint::WAYPOINT_PopulateList		0049c7f0		
-000fbfd2	000fc18a	440	D2Client::UI::Waypoint::INPUT_WaypointMouseUp		0049d010		
-000fc18a	000fc1e0	86	D2Client::UI::Waypoint::WAYPOINT_GetWaypointIndexFromMouse		0049c510		
+000fbd71	000fbe19	168	D2Client::UI::Waypoint::Init		0049cf90		
+000fbe19	000fbfd2	441	D2Client::UI::Waypoint::PopulateList		0049c7f0		
+000fbfd2	000fc18a	440	D2Client::UI::Waypoint::InputWaypointMouseUp		0049d010		
+000fc18a	000fc1e0	86	D2Client::UI::Waypoint::sGetWaypointIndexFromMouse		0049c510		
 000fc1e0	000fc417	567	D2Client::UI::Waypoint::WAYPOINT_OnMouseDown		0049d160		
-000fc417	000fc5db	452	D2Client::UI::Waypoint::Waypoint_SetWaypointArea		0049c760		
+000fc417	000fc5db	452	D2Client::UI::Waypoint::sSetWaypointArea		0049c760		
 000fc5ec	000fc60e	34	D2Client::UNIT::Player::UNITS_FindClientSideUnit		00463990		
 000fc60e	000fc668	90	D2Client::UNIT::Player::FindUnit		00463940		D2Client/UNIT/CUnit.cpp
 000fc668	000fc68a	34	D2Client::UNIT::Player::UNITS_FindServerSideUnit		004639b0		

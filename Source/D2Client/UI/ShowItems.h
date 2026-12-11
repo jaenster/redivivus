@@ -26,7 +26,7 @@ struct D2GroundItemLabelStrc {
     /* 0x008 */ int nRight;
     /* 0x00C */ int nBottom;
     /* 0x010 */ struct D2UnitStrc * pItem;
-    /* 0x014 */ uint16_t wszName[128]; // filled by UI_FormatItemNameWithQuality with cap 0x100 bytes
+    /* 0x014 */ uint16_t wszName[128]; // filled by FormatItemNameWithQuality with cap 0x100 bytes
     /* 0x114 */ int nColorKey;
     /* 0x118 */ int nDrawPosition;
     /* 0x11C */ int nTextColor;
@@ -38,13 +38,13 @@ namespace D2Client::UI::ShowItems {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-BOOL __fastcall UI_DrawGroundItemTooltip(int * pnX, int * pnY, int * pnRight, int * pnBottom, int32_t nPlacementMode, int32_t nMaxX, int32_t nMinX);
+BOOL __fastcall DrawGroundItemTooltip(int * pnX, int * pnY, int * pnRight, int * pnBottom, int32_t nPlacementMode, int32_t nMaxX, int32_t nMinX);
 // @sourcefile .\UI\showitems.cpp
-void __stdcall DRAW_AltItems();
-struct D2GroundItemLabelStrc * __fastcall Unreferenced_004c0ce0(struct D2GroundItemLabelStrc * pLabel);
-void StaticInit_gaGroundItemLabels();
-void StaticInit_6cade0();
-void StaticFini_Empty_6cb400();
+void __stdcall DrawAltItems();
+struct D2GroundItemLabelStrc * __fastcall ClearLabelName(struct D2GroundItemLabelStrc * pLabel);
+void StaticInitGaGroundItemLabels();
+void StaticInitUnknown1();
+void StaticFiniUnknown1();
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::UI::ShowItems

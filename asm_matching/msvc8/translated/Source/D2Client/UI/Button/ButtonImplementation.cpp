@@ -34,7 +34,7 @@ uint16_t gaButtonDescriptors[4] = { 0x10, 0xd49, 0xa, 0x102e }; D2_GLOBAL_GUARD(
 
 namespace D2Client { namespace UI { namespace Button { namespace ButtonImplementation {
 
-int __fastcall OnMouseMove_Unref_00446880(::ButtonImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
+int __fastcall OnMouseMove2(::ButtonImplementation * pThis, int, D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 

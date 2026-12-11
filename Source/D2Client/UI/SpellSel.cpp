@@ -130,13 +130,13 @@ int Unreferenced_004a8a20() {
 }
 
 // 1.14d mac: 000ec03e
-void __stdcall SPELLSEL_Initialize() {
+void __stdcall Init() {
     // Static local variables (originally global data)
-    static int gaSpellSelKeyBindText[16]; D2_STATIC_GUARD_BSS(gaSpellSelKeyBindText, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gaSpellSelKeyBindText");
-    static uint16_t gawSpellSelLeftSkillSlots[8]; D2_STATIC_GUARD_BSS(gawSpellSelLeftSkillSlots, "D2Client::UI::SpellSel::SPELLSEL_Initialize::gawSpellSelLeftSkillSlots");
+    static int gaSpellSelKeyBindText[16]; D2_STATIC_GUARD_BSS(gaSpellSelKeyBindText, "D2Client::UI::SpellSel::Init::gaSpellSelKeyBindText");
+    static uint16_t gawSpellSelLeftSkillSlots[8]; D2_STATIC_GUARD_BSS(gawSpellSelLeftSkillSlots, "D2Client::UI::SpellSel::Init::gawSpellSelLeftSkillSlots");
 
-    gpSpellSelSkillIconDC6 = ui::ARCHIVE_LoadOverlayImageUsedInGame("Spells\\Skillicon");
-    pSpellsClassSkillicon[nD2PlayerClassID].pD2Archive = ui::ARCHIVE_LoadOverlayImageUsedInGame(pSpellsClassSkillicon[nD2PlayerClassID].szSpelliconPath);
+    gpSpellSelSkillIconDC6 = ui::ArchiveLoadOverlayImageUsedInGame("Spells\\Skillicon");
+    pSpellsClassSkillicon[nD2PlayerClassID].pD2Archive = ui::ArchiveLoadOverlayImageUsedInGame(pSpellsClassSkillicon[nD2PlayerClassID].szSpelliconPath);
 
     int i;
     for (i = 0; i < 16; ++i) {
@@ -165,7 +165,7 @@ void __stdcall SPELLSEL_Initialize() {
     }
 }
 
-void __stdcall SPELLSEL_Cleanup() {
+void __stdcall Shutdown() {
     if (gpSpellSelSkillIconDC6) {
       Core::Archive::DC6_FreeAndDelete(gpSpellSelSkillIconDC6);
       gpSpellSelSkillIconDC6 = 0;
@@ -187,7 +187,7 @@ void __stdcall SPELLSEL_Cleanup() {
 }
 
 // 1.14d mac: 000ec331
-DC6 * __fastcall ARCHIVE_LoadSpellsClassSkillicon(short * pSkillId) {
+DC6 * __fastcall ArchiveLoadSpellsClassSkillicon(short * pSkillId) {
     if (!pSkillId) {
       return pSpellsClassSkillicon[nD2PlayerClassID].pD2Archive;
     }
@@ -197,7 +197,7 @@ DC6 * __fastcall ARCHIVE_LoadSpellsClassSkillicon(short * pSkillId) {
     if (nCharClass >= 0 && nCharClass <= 6) {
       DC6* pNewArchive;
       if (!pSpellsClassSkillicon[nCharClass].pD2Archive) {
-        pNewArchive = ui::ARCHIVE_LoadOverlayImageUsedInGame(pSpellsClassSkillicon[nCharClass].szSpelliconPath);
+        pNewArchive = ui::ArchiveLoadOverlayImageUsedInGame(pSpellsClassSkillicon[nCharClass].szSpelliconPath);
         pSpellsClassSkillicon[nCharClass].pD2Archive = pNewArchive;
       }
 
@@ -208,11 +208,11 @@ DC6 * __fastcall ARCHIVE_LoadSpellsClassSkillicon(short * pSkillId) {
 }
 
 // 1.14d mac: 000ec3a4
-void __fastcall SPELLSEL_SetMouseHandFlag(BOOL bLeftHand) {
+void __fastcall SetMouseHandFlag(BOOL bLeftHand) {
     gbSpellSelMouseHandFlag = bLeftHand;
 }
 
-static uint32_t __stdcall SPELLSEL_IsMouseInRect(int32_t nRectX, int32_t nRectY, int32_t nWidth, int32_t nHeight) {
+static uint32_t __stdcall sIsMouseInRect(int32_t nRectX, int32_t nRectY, int32_t nWidth, int32_t nHeight) {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX >= nRectX && nMouseX <= nRectX + nWidth && nMouseY >= nRectY - nHeight && nMouseY <= nRectY) {
@@ -223,7 +223,7 @@ static uint32_t __stdcall SPELLSEL_IsMouseInRect(int32_t nRectX, int32_t nRectY,
 }
 
 // 1.14d mac: 000ec3b8
-int32_t __fastcall SPELLSEL_GetSkillPalette(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
+int32_t __fastcall GetSkillPalette(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     int32_t nCanUseResult = UNIT::PlrSkills::PLRSKILLS_CanUseSkillCheck(pUnit, pSkill);
     if (nCanUseResult) {
       return 4 + (nCanUseResult != 6 ? -3 : 0);
@@ -233,7 +233,7 @@ int32_t __fastcall SPELLSEL_GetSkillPalette(D2UnitStrc * pUnit, D2SkillStrc * pS
 }
 
 // 1.14d mac: 000ec610
-void __fastcall SPELLSEL_DrawSkillTooltip(short * pSkillId, int32_t bShowExpanded, int32_t nSkillDescId, int32_t nStatId, int32_t nIconX, int32_t nIconY) {
+void __fastcall DrawSkillTooltip(short * pSkillId, int32_t bShowExpanded, int32_t nSkillDescId, int32_t nStatId, int32_t nIconX, int32_t nIconY) {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX < nIconX || nMouseX > nIconX + 0x30 || nMouseY < nIconY - 0x30 || nMouseY > nIconY) {
@@ -248,17 +248,17 @@ void __fastcall SPELLSEL_DrawSkillTooltip(short * pSkillId, int32_t bShowExpande
       return;
     }
 
-    SkillDesc::SKILLDESC_BuildSkillShortTooltip(UNIT::Player::GetPlayerUnit_UI(), *pSkillId, nSkillDescId, nStatId, bShowExpanded, nIconX, nIconY);
+    SkillDesc::BuildSkillShortTooltip(UNIT::Player::GetPlayerUnit_UI(), *pSkillId, nSkillDescId, nStatId, bShowExpanded, nIconX, nIconY);
 }
 
 // 1.14d mac: 000ec683
-void __fastcall SPELLSEL_DrawKeyBindingText(int32_t nCmdIndex, int32_t nX, int32_t nY, int32_t dwColor) {
+void __fastcall DrawKeyBindingText(int32_t nCmdIndex, int32_t nX, int32_t nY, int32_t dwColor) {
     // Static local variables (originally global data)
-    static uint16_t gSpellSelKeyNameBuffer[16] = {}; D2_STATIC_GUARD(gSpellSelKeyNameBuffer, "D2Client::UI::SpellSel::SPELLSEL_DrawKeyBindingText::gSpellSelKeyNameBuffer");
-    static unsigned int gnSpellSelKeyBindTextDrawMode; D2_STATIC_GUARD_BSS(gnSpellSelKeyBindTextDrawMode, "D2Client::UI::SpellSel::SPELLSEL_DrawKeyBindingText::gnSpellSelKeyBindTextDrawMode");
+    static uint16_t gSpellSelKeyNameBuffer[16] = {}; D2_STATIC_GUARD(gSpellSelKeyNameBuffer, "D2Client::UI::SpellSel::DrawKeyBindingText::gSpellSelKeyNameBuffer");
+    static unsigned int gnSpellSelKeyBindTextDrawMode; D2_STATIC_GUARD_BSS(gnSpellSelKeyBindTextDrawMode, "D2Client::UI::SpellSel::DrawKeyBindingText::gnSpellSelKeyBindTextDrawMode");
 
     uint16_t* pTruncEnd;
-    uint16_t uVar1 = CmdTbl::CMD_GetKeyForCommand(nCmdIndex, 1);
+    uint16_t uVar1 = CmdTbl::GetKeyForCommand(nCmdIndex, 1);
     if (uVar1 == 0xffff) {
       return;
     }
@@ -267,7 +267,7 @@ void __fastcall SPELLSEL_DrawKeyBindingText(int32_t nCmdIndex, int32_t nX, int32
       memset(gSpellSelKeyNameBuffer, 0, 16 * sizeof(gSpellSelKeyNameBuffer[0]));
     }
 
-    uint16_t* pWszKeyName = CmdTbl::CMD_GetKeyDescForCommand(nCmdIndex, 1);
+    uint16_t* pWszKeyName = CmdTbl::GetKeyDescForCommand(nCmdIndex, 1);
     int nTextWidth = D2Win::Src::D2WinFont::DrawText0(pWszKeyName);
     if (nTextWidth > 0x28) {
       int32_t nKeyNameLen;
@@ -289,61 +289,61 @@ void __fastcall SPELLSEL_DrawKeyBindingText(int32_t nCmdIndex, int32_t nX, int32
 }
 
 // 1.14d mac: 000ec9bf
-static void __stdcall SPELLSEL_DrawKeyBindingsForLeftHand(int32_t nSlotIndex, short * pSkillId, int32_t nIconX, int32_t nIconY) {
+static void __stdcall sDrawKeyBindingsForLeftHand(int32_t nSlotIndex, short * pSkillId, int32_t nIconX, int32_t nIconY) {
     if (gSpellSelectionSkillIDs[0] == *pSkillId && gSpellSelLeftSkillBindings[0] == nSlotIndex && gSpellSelectionSkillIDs[0] != -1 && gSpellSelRightSkillBindings[0] == 1) {
-      SPELLSEL_DrawKeyBindingText(0xe, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0xe, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[1] == *pSkillId && gSpellSelLeftSkillBindings[1] == nSlotIndex && gSpellSelectionSkillIDs[1] != -1 && gSpellSelRightSkillBindings[1] == 1) {
-      SPELLSEL_DrawKeyBindingText(0xf, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0xf, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[2] == *pSkillId && gSpellSelLeftSkillBindings[2] == nSlotIndex && gSpellSelectionSkillIDs[2] != -1 && gSpellSelRightSkillBindings[2] == 1) {
-      SPELLSEL_DrawKeyBindingText(0x10, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x10, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[3] == *pSkillId && gSpellSelLeftSkillBindings[3] == nSlotIndex && gSpellSelectionSkillIDs[3] != -1 && gSpellSelRightSkillBindings[3] == 1) {
-      SPELLSEL_DrawKeyBindingText(0x11, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x11, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[4] == *pSkillId && gSpellSelLeftSkillBindings[4] == nSlotIndex && gSpellSelectionSkillIDs[4] != -1 && gSpellSelRightSkillBindings[4] == 1) {
-      SPELLSEL_DrawKeyBindingText(0x12, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x12, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[5] == *pSkillId && gSpellSelLeftSkillBindings[5] == nSlotIndex && gSpellSelectionSkillIDs[5] != -1 && gSpellSelRightSkillBindings[5] == 1) {
-      SPELLSEL_DrawKeyBindingText(0x13, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x13, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[6] == *pSkillId && gSpellSelLeftSkillBindings[6] == nSlotIndex && gSpellSelectionSkillIDs[6] != -1 && gSpellSelRightSkillBindings[6] == 1) {
-      SPELLSEL_DrawKeyBindingText(0x14, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x14, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[7] == *pSkillId && gSpellSelLeftSkillBindings[7] == nSlotIndex && gSpellSelectionSkillIDs[7] != -1 && gSpellSelRightSkillBindings[7] == 1) {
-      SPELLSEL_DrawKeyBindingText(0x15, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x15, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[8] == *pSkillId && gSpellSelLeftSkillBindings[8] == nSlotIndex && gSpellSelectionSkillIDs[8] != -1 && gSpellSelRightSkillBindings[8] == 1) {
-      SPELLSEL_DrawKeyBindingText(0x2e, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x2e, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[9] == *pSkillId && gSpellSelLeftSkillBindings[9] == nSlotIndex && gSpellSelectionSkillIDs[9] != -1 && gSpellSelRightSkillBindings[9] == 1) {
-      SPELLSEL_DrawKeyBindingText(0x2f, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x2f, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[10] == *pSkillId && gSpellSelLeftSkillBindings[10] == nSlotIndex && gSpellSelectionSkillIDs[10] != -1 && gSpellSelRightSkillBindings[10] == 1) {
-      SPELLSEL_DrawKeyBindingText(0x30, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x30, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[0xb] == *pSkillId && gSpellSelLeftSkillBindings[0xb] == nSlotIndex && gSpellSelectionSkillIDs[0xb] != -1 && gSpellSelRightSkillBindings[0xb] == 1) {
-      SPELLSEL_DrawKeyBindingText(0x31, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x31, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[0xc] == *pSkillId && gSpellSelLeftSkillBindings[0xc] == nSlotIndex && gSpellSelectionSkillIDs[0xc] != -1 && gSpellSelRightSkillBindings[0xc] == 1) {
-      SPELLSEL_DrawKeyBindingText(0x32, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x32, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[0xd] == *pSkillId && gSpellSelLeftSkillBindings[0xd] == nSlotIndex && gSpellSelectionSkillIDs[0xd] != -1 && gSpellSelRightSkillBindings[0xd] == 1) {
-      SPELLSEL_DrawKeyBindingText(0x33, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x33, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[0xe] == *pSkillId && gSpellSelLeftSkillBindings[0xe] == nSlotIndex && gSpellSelectionSkillIDs[0xe] != -1 && gSpellSelRightSkillBindings[0xe] == 1) {
-      SPELLSEL_DrawKeyBindingText(0x34, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x34, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (!(gSpellSelectionSkillIDs[0xf] == *pSkillId && gSpellSelLeftSkillBindings[0xf] == nSlotIndex && gSpellSelectionSkillIDs[0xf] != -1 && gSpellSelRightSkillBindings[0xf] == 1)) {
       return;
     }
 
-    SPELLSEL_DrawKeyBindingText(0x35, nIconX + 0x22, nIconY - 0x23, 4);
+    DrawKeyBindingText(0x35, nIconX + 0x22, nIconY - 0x23, 4);
 }
 
 // 1.14d mac: 000ed411
-void __thiscall SPELLSEL_DrawSkillLevel(int32_t pThis, int32_t nScreenX, int32_t nIconY) {
+void __thiscall DrawSkillLevel(int32_t pThis, int32_t nScreenX, int32_t nIconY) {
     uint16_t wszLevelBuf[16];
     char szLevelBuf[16];
     memset(wszLevelBuf, 0, 16 * sizeof(wszLevelBuf[0]));
@@ -370,61 +370,61 @@ void __thiscall SPELLSEL_DrawSkillLevel(int32_t pThis, int32_t nScreenX, int32_t
 }
 
 // 1.14d mac: 000ecef8
-static void __stdcall SPELLSEL_DrawKeyBindingsForRightHand(int32_t nSlotIndex, short * pSkillId, int32_t nIconX, int32_t nIconY) {
+static void __stdcall sDrawKeyBindingsForRightHand(int32_t nSlotIndex, short * pSkillId, int32_t nIconX, int32_t nIconY) {
     if (gSpellSelectionSkillIDs[0] == *pSkillId && gSpellSelLeftSkillBindings[0] == nSlotIndex && gSpellSelectionSkillIDs[0] != -1 && !gSpellSelRightSkillBindings[0]) {
-      SPELLSEL_DrawKeyBindingText(0xe, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0xe, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[1] == *pSkillId && gSpellSelLeftSkillBindings[1] == nSlotIndex && gSpellSelectionSkillIDs[1] != -1 && !gSpellSelRightSkillBindings[1]) {
-      SPELLSEL_DrawKeyBindingText(0xf, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0xf, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[2] == *pSkillId && gSpellSelLeftSkillBindings[2] == nSlotIndex && gSpellSelectionSkillIDs[2] != -1 && !gSpellSelRightSkillBindings[2]) {
-      SPELLSEL_DrawKeyBindingText(0x10, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x10, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[3] == *pSkillId && gSpellSelLeftSkillBindings[3] == nSlotIndex && gSpellSelectionSkillIDs[3] != -1 && !gSpellSelRightSkillBindings[3]) {
-      SPELLSEL_DrawKeyBindingText(0x11, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x11, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[4] == *pSkillId && gSpellSelLeftSkillBindings[4] == nSlotIndex && gSpellSelectionSkillIDs[4] != -1 && !gSpellSelRightSkillBindings[4]) {
-      SPELLSEL_DrawKeyBindingText(0x12, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x12, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[5] == *pSkillId && gSpellSelLeftSkillBindings[5] == nSlotIndex && gSpellSelectionSkillIDs[5] != -1 && !gSpellSelRightSkillBindings[5]) {
-      SPELLSEL_DrawKeyBindingText(0x13, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x13, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[6] == *pSkillId && gSpellSelLeftSkillBindings[6] == nSlotIndex && gSpellSelectionSkillIDs[6] != -1 && !gSpellSelRightSkillBindings[6]) {
-      SPELLSEL_DrawKeyBindingText(0x14, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x14, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[7] == *pSkillId && gSpellSelLeftSkillBindings[7] == nSlotIndex && gSpellSelectionSkillIDs[7] != -1 && !gSpellSelRightSkillBindings[7]) {
-      SPELLSEL_DrawKeyBindingText(0x15, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x15, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[8] == *pSkillId && gSpellSelLeftSkillBindings[8] == nSlotIndex && gSpellSelectionSkillIDs[8] != -1 && !gSpellSelRightSkillBindings[8]) {
-      SPELLSEL_DrawKeyBindingText(0x2e, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x2e, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[9] == *pSkillId && gSpellSelLeftSkillBindings[9] == nSlotIndex && gSpellSelectionSkillIDs[9] != -1 && !gSpellSelRightSkillBindings[9]) {
-      SPELLSEL_DrawKeyBindingText(0x2f, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x2f, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[10] == *pSkillId && gSpellSelLeftSkillBindings[10] == nSlotIndex && gSpellSelectionSkillIDs[10] != -1 && !gSpellSelRightSkillBindings[10]) {
-      SPELLSEL_DrawKeyBindingText(0x30, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x30, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[0xb] == *pSkillId && gSpellSelLeftSkillBindings[0xb] == nSlotIndex && gSpellSelectionSkillIDs[0xb] != -1 && !gSpellSelRightSkillBindings[0xb]) {
-      SPELLSEL_DrawKeyBindingText(0x31, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x31, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[0xc] == *pSkillId && gSpellSelLeftSkillBindings[0xc] == nSlotIndex && gSpellSelectionSkillIDs[0xc] != -1 && !gSpellSelRightSkillBindings[0xc]) {
-      SPELLSEL_DrawKeyBindingText(0x32, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x32, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[0xd] == *pSkillId && gSpellSelLeftSkillBindings[0xd] == nSlotIndex && gSpellSelectionSkillIDs[0xd] != -1 && !gSpellSelRightSkillBindings[0xd]) {
-      SPELLSEL_DrawKeyBindingText(0x33, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x33, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (gSpellSelectionSkillIDs[0xe] == *pSkillId && gSpellSelLeftSkillBindings[0xe] == nSlotIndex && gSpellSelectionSkillIDs[0xe] != -1 && !gSpellSelRightSkillBindings[0xe]) {
-      SPELLSEL_DrawKeyBindingText(0x34, nIconX + 0x22, nIconY - 0x23, 4);
+      DrawKeyBindingText(0x34, nIconX + 0x22, nIconY - 0x23, 4);
     }
     if (!(gSpellSelectionSkillIDs[0xf] == *pSkillId && gSpellSelLeftSkillBindings[0xf] == nSlotIndex && gSpellSelectionSkillIDs[0xf] != -1 && !gSpellSelRightSkillBindings[0xf])) {
       return;
     }
 
-    SPELLSEL_DrawKeyBindingText(0x35, nIconX + 0x22, nIconY - 0x23, 4);
+    DrawKeyBindingText(0x35, nIconX + 0x22, nIconY - 0x23, 4);
 }
 
 // 1.14d mac: 000ec7b7
-void __fastcall SPELLSEL_DrawSkillIconWithQuantity(DC6 * pDC6, short * pSkillId, int32_t nSkillId, int32_t nQuantity, GLOBALPALLETE nGlobalPaletteShift, int32_t nSkillIdSlot, int32_t nIconX, int32_t bIsLeftHand) {
+void __fastcall DrawSkillIconWithQuantity(DC6 * pDC6, short * pSkillId, int32_t nSkillId, int32_t nQuantity, GLOBALPALLETE nGlobalPaletteShift, int32_t nSkillIdSlot, int32_t nIconX, int32_t bIsLeftHand) {
     D2UnitStrc* pAltWeapon;
     uint32_t bIsWeaponType;
     int32_t iVar1;
@@ -465,9 +465,9 @@ void __fastcall SPELLSEL_DrawSkillIconWithQuantity(DC6 * pDC6, short * pSkillId,
     sGfxData.nFrameNumber = nIconCel;
     D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nSkillIdSlot, nIconX, -1, DRAW_SOLID, nPalette);
     if (bIsLeftHand) {
-      SPELLSEL_DrawKeyBindingsForLeftHand(nSkillId, pSkillId, nSkillIdSlot, nIconX);
+      sDrawKeyBindingsForLeftHand(nSkillId, pSkillId, nSkillIdSlot, nIconX);
     } else {
-      SPELLSEL_DrawKeyBindingsForRightHand(nSkillId, pSkillId, nSkillIdSlot, nIconX);
+      sDrawKeyBindingsForRightHand(nSkillId, pSkillId, nSkillIdSlot, nIconX);
     }
 
     D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
@@ -516,16 +516,16 @@ void __fastcall SPELLSEL_DrawSkillIconWithQuantity(DC6 * pDC6, short * pSkillId,
       }
     }
 
-    SPELLSEL_DrawSkillLevel(nQuantity, nSkillIdSlot, nIconX);
+    DrawSkillLevel(nQuantity, nSkillIdSlot, nIconX);
 }
 
 // 1.14d mac: 000ed4e7
-void __fastcall SPELLSEL_DrawSkillIcon(short * pSkillId, int32_t nSlotIndex, int32_t nSkillId, GLOBALPALLETE nGlobalPaletteShift, int32_t nIconX, int32_t nIconY, int32_t bIsLeftHand) {
+void __fastcall DrawSkillIcon(short * pSkillId, int32_t nSlotIndex, int32_t nSkillId, GLOBALPALLETE nGlobalPaletteShift, int32_t nIconX, int32_t nIconY, int32_t bIsLeftHand) {
     DC6* pSkillArchive;
     uint32_t nSkillCharClass = D2Common::Skills::GetCharClassFromSkillId(*pSkillId);
     if (nSkillCharClass <= 6) {
       if (!pSpellsClassSkillicon[nSkillCharClass].pD2Archive) {
-        pSpellsClassSkillicon[nSkillCharClass].pD2Archive = ui::ARCHIVE_LoadOverlayImageUsedInGame(pSpellsClassSkillicon[nSkillCharClass].szSpelliconPath);
+        pSpellsClassSkillicon[nSkillCharClass].pD2Archive = ui::ArchiveLoadOverlayImageUsedInGame(pSpellsClassSkillicon[nSkillCharClass].szSpelliconPath);
       }
 
       pSkillArchive = pSpellsClassSkillicon[nSkillCharClass].pD2Archive;
@@ -569,15 +569,15 @@ void __fastcall SPELLSEL_DrawSkillIcon(short * pSkillId, int32_t nSlotIndex, int
     sGfxData.nFrameNumber = nFrame;
     D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nIconX, nIconY, -1, DRAW_SOLID, nGlobalPaletteShift);
     if (bIsLeftHand) {
-      SPELLSEL_DrawKeyBindingsForLeftHand(nSlotIndex, pSkillId, nIconX, nIconY);
-      SPELLSEL_DrawSkillLevel(nSkillId, nIconX, nIconY);
+      sDrawKeyBindingsForLeftHand(nSlotIndex, pSkillId, nIconX, nIconY);
+      DrawSkillLevel(nSkillId, nIconX, nIconY);
     } else {
-      SPELLSEL_DrawKeyBindingsForRightHand(nSlotIndex, pSkillId, nIconX, nIconY);
-      SPELLSEL_DrawSkillLevel(nSkillId, nIconX, nIconY);
+      sDrawKeyBindingsForRightHand(nSlotIndex, pSkillId, nIconX, nIconY);
+      DrawSkillLevel(nSkillId, nIconX, nIconY);
     }
 }
 
-static int32_t __stdcall SPELLSEL_RegisterSkillSlot(int32_t nSlotX, int32_t bLeftHand, int32_t nGridY, D2SkillStrc * pSkill, int32_t nSlotIndex) {
+static int32_t __stdcall sRegisterSkillSlot(int32_t nSlotX, int32_t bLeftHand, int32_t nGridY, D2SkillStrc * pSkill, int32_t nSlotIndex) {
     gSpellSelGridRegion.aSkillGrid[gSpellSelGridRegion.sGridIndex[0]] = nSlotX;
     gSpellSelGridRegion.aSkillGridRow2[gSpellSelGridRegion.sGridIndex[0]] = nSlotIndex;
     eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UI\\spellsel.cpp", 0x23d);
@@ -594,7 +594,7 @@ static int32_t __stdcall SPELLSEL_RegisterSkillSlot(int32_t nSlotX, int32_t bLef
 }
 
 // 1.14d mac: 000edca2
-int __fastcall SPELLSEL_FindChargedSkill1(D2UnitStrc * pUnit, int32_t nTargetSkillId) {
+int __fastcall FindChargedSkill1(D2UnitStrc * pUnit, int32_t nTargetSkillId) {
     D2SkillsTxt* pSkillsTxt;
     int32_t nQuantity;
     if (!pUnit) {
@@ -610,7 +610,7 @@ int __fastcall SPELLSEL_FindChargedSkill1(D2UnitStrc * pUnit, int32_t nTargetSki
 }
 
 // 1.14d mac: 000edcfc
-int __fastcall SPELLSEL_FindChargedSkill2(D2UnitStrc * pUnit, int32_t nTargetSkillId) {
+int __fastcall FindChargedSkill2(D2UnitStrc * pUnit, int32_t nTargetSkillId) {
     D2SkillsTxt* pSkillsTxt;
     int32_t nQuantity;
     if (!pUnit) {
@@ -626,7 +626,7 @@ int __fastcall SPELLSEL_FindChargedSkill2(D2UnitStrc * pUnit, int32_t nTargetSki
 }
 
 // 1.14d mac: 000edd56
-int __fastcall SPELLSEL_FindChargedSkill3(D2UnitStrc * pUnit, int32_t nTargetSkillId) {
+int __fastcall FindChargedSkill3(D2UnitStrc * pUnit, int32_t nTargetSkillId) {
     D2SkillsTxt* pSkillsTxt;
     int32_t nQuantity;
     if (!pUnit) {
@@ -642,7 +642,7 @@ int __fastcall SPELLSEL_FindChargedSkill3(D2UnitStrc * pUnit, int32_t nTargetSki
 }
 
 // 1.14d mac: 000eddb0
-int __fastcall SPELLSEL_FindChargedSkill4(D2UnitStrc * pUnit, int32_t nTargetSkillId) {
+int __fastcall FindChargedSkill4(D2UnitStrc * pUnit, int32_t nTargetSkillId) {
     D2SkillsTxt* pSkillsTxt;
     int32_t nQuantity;
     if (!pUnit) {
@@ -658,7 +658,7 @@ int __fastcall SPELLSEL_FindChargedSkill4(D2UnitStrc * pUnit, int32_t nTargetSki
 }
 
 // 1.14d mac: 000ede0a
-void __stdcall INPUT_SpellSelectClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputSpellSelectClick(D2UIMouseMsgStrc * pMsg) {
     if (!UNIT::Player::GetPlayerUnit_UI()) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ba);
       exit(-1);
@@ -704,7 +704,7 @@ void __stdcall INPUT_SpellSelectClick(D2UIMouseMsgStrc * pMsg) {
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
-static void __stdcall SPELLSEL_ClearSkillBinding(short * pSkillId, int32_t nChargesLeft) {
+static void __stdcall ClearSkillBinding(short * pSkillId, int32_t nChargesLeft) {
     int nByteOffset;
     int nSlotMsgKey;
     int* pSlotSkillId = gSpellSelGridRegion.aLeftHandSlots;
@@ -730,7 +730,7 @@ static void __stdcall SPELLSEL_ClearSkillBinding(short * pSkillId, int32_t nChar
 }
 
 // 1.14d mac: 000ee1d3
-void __stdcall SPELLSEL_ClearChargedSkillBindings() {
+void __stdcall ClearChargedSkillBindings() {
     D2SkillsTxt* pSkillsTxt;
     int32_t nLine;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
@@ -744,14 +744,14 @@ void __stdcall SPELLSEL_ClearChargedSkillBindings() {
       pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
       if (pSkillsTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
         nLine = D2Common::Skills::GetQuantity(pSkill);
-        SPELLSEL_ClearSkillBinding(&pSkillsTxt->skill, nLine);
+        ClearSkillBinding(&pSkillsTxt->skill, nLine);
       }
 
       pSkill = D2Common::Skills::GetNext(pSkill);
     } while (pSkill);
 }
 
-void __fastcall SPELLSEL_HandleSkillSelection(int32_t nSlotIndex) {
+void __fastcall HandleSkillSelection(int32_t nSlotIndex) {
     int nMouseY;
     int nSlotScreenY;
     int nSlotScreenX;
@@ -796,7 +796,7 @@ void __fastcall SPELLSEL_HandleSkillSelection(int32_t nSlotIndex) {
 }
 
 // 1.14d mac: 000ee07c
-static int SPELLSEL_IsSkillSlotValid(int32_t nSlot) {
+static int sIsSkillSlotValid(int32_t nSlot) {
     int nChargesLeft;
     if (gSpellSelectionSkillIDs[nSlot] == -1) {
       return 0;
@@ -826,12 +826,12 @@ static int SPELLSEL_IsSkillSlotValid(int32_t nSlot) {
 }
 
 // 1.14d mac: 000ee117
-void __fastcall SPELLSEL_ActivateSkillSlot(int32_t nSlot) {
+void __fastcall ActivateSkillSlot(int32_t nSlot) {
     if (gSpellSelectionSkillIDs[nSlot] == -1) {
       return;
     }
 
-    int bIsValid = SPELLSEL_IsSkillSlotValid(nSlot);
+    int bIsValid = sIsSkillSlotValid(nSlot);
     if (!bIsValid) {
       return;
     }
@@ -848,13 +848,13 @@ void __fastcall SPELLSEL_ActivateSkillSlot(int32_t nSlot) {
 }
 
 // 1.14d mac: 000ee4a9
-void __fastcall SPELLSEL_SetSkillSlot(int32_t nSlotIndex, int32_t nSkillId, int32_t nRightHandBinding, int32_t nOwnerGUID) {
+void __fastcall SetSkillSlot(int32_t nSlotIndex, int32_t nSkillId, int32_t nRightHandBinding, int32_t nOwnerGUID) {
     gSpellSelectionSkillIDs[nSlotIndex] = nSkillId;
     gSpellSelRightSkillBindings[nSlotIndex] = nRightHandBinding;
     gSpellSelLeftSkillBindings[nSlotIndex] = nOwnerGUID;
 }
 
-static void SPELLSEL_AssignSkillToSlot(int32_t nSlotIndex, int32_t nFreeSlot, int32_t nGridIndex) {
+static void sAssignSkillToSlot(int32_t nSlotIndex, int32_t nFreeSlot, int32_t nGridIndex) {
     if (!(nFreeSlot < 0x10 && gSpellSelectionSkillIDs[nFreeSlot] == -1)) {
       return;
     }
@@ -873,7 +873,7 @@ static void SPELLSEL_AssignSkillToSlot(int32_t nSlotIndex, int32_t nFreeSlot, in
     GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x51, nFreeSlot * 0x10000 + (gSpellSelRightSkillBindings[nFreeSlot] ? 0x8000 : 0) + nGridSkillId, nTargetGUID);
 }
 
-void __stdcall SPELLSEL_AutoBindNonChargedSkills() {
+void __stdcall AutoBindNonChargedSkills() {
     D2SkillsTxt* pSkillsTxt;
     uint32_t _unused_ECX;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
@@ -890,7 +890,7 @@ void __stdcall SPELLSEL_AutoBindNonChargedSkills() {
       if (pSkill) {
         pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
         if (pSkillsTxt && !(pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) && nFreeSlot <= 0xf) {
-          SPELLSEL_AssignSkillToSlot((uint32_t)((uint32_t)((uint32_t)((int32_t)((uint32_t)((uint32_t)_unused_ECX >> 8) << 8) >> 8) & 0xffffffu) << 8 | (uint32_t)(uint8_t)Fog::BitBuffer::gadwBitMasks[4]), nFreeSlot, nGridIdx);
+          sAssignSkillToSlot((uint32_t)((uint32_t)((uint32_t)((int32_t)((uint32_t)((uint32_t)_unused_ECX >> 8) << 8) >> 8) & 0xffffffu) << 8 | (uint32_t)(uint8_t)Fog::BitBuffer::gadwBitMasks[4]), nFreeSlot, nGridIdx);
           nFreeSlot++;
         }
       }
@@ -900,7 +900,7 @@ void __stdcall SPELLSEL_AutoBindNonChargedSkills() {
 }
 
 // 1.14d mac: 000ec3ee
-void __fastcall SPELLSEL_DrawSkillRequirementTooltip(short * pwSkillId, int32_t bMouseOverIn, uint32_t nChargeCount, int32_t nScreenX, int32_t nBoxBottomY) {
+void __fastcall DrawSkillRequirementTooltip(short * pwSkillId, int32_t bMouseOverIn, uint32_t nChargeCount, int32_t nScreenX, int32_t nBoxBottomY) {
     uint16_t wszTooltip[256];
     char szNumBuf[12];
     uint16_t wszNumBuf[10];
@@ -924,8 +924,8 @@ void __fastcall SPELLSEL_DrawSkillRequirementTooltip(short * pwSkillId, int32_t 
       wszTooltip[nMouseX] = L'\0';
     }
 
-    uint16_t wStatName2Idx = SkillDesc::SKILLDESC_GetStatNameString((int)*pSkillId, 0);
-    uint16_t wStatName1Idx = SkillDesc::SKILLDESC_GetStatNameString((int)*pSkillId, 1);
+    uint16_t wStatName2Idx = SkillDesc::GetStatNameString((int)*pSkillId, 0);
+    uint16_t wStatName1Idx = SkillDesc::GetStatNameString((int)*pSkillId, 1);
     uint16_t* pWszStr = D2Lang::StrTable::strtable::GetLocaleString(wStatName1Idx);
     D2Lang::Unicode::UNISYS::strcpy(wszTooltip, pWszStr);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pWszSep);
@@ -953,12 +953,12 @@ void __fastcall SPELLSEL_DrawSkillRequirementTooltip(short * pwSkillId, int32_t 
 }
 
 // 1.14d mac: 000ed810
-void __fastcall SPELLSEL_DrawSkillGrid(D2UnitStrc * pUnit, int32_t nGridStartX, BOOL bWeaponSwap, BOOL bShowTooltips, BOOL bChargedOnly) {
+void __fastcall DrawSkillGrid(D2UnitStrc * pUnit, int32_t nGridStartX, BOOL bWeaponSwap, BOOL bShowTooltips, BOOL bChargedOnly) {
     // Static local variables (originally global data)
-    static int gnSpellSelGridDrawX1; D2_STATIC_GUARD_BSS(gnSpellSelGridDrawX1, "D2Client::UI::SpellSel::SPELLSEL_DrawSkillGrid::gnSpellSelGridDrawX1");
-    static int gnSpellSelGridDrawX2; D2_STATIC_GUARD_BSS(gnSpellSelGridDrawX2, "D2Client::UI::SpellSel::SPELLSEL_DrawSkillGrid::gnSpellSelGridDrawX2");
-    static int gnSpellSelGridDrawX3; D2_STATIC_GUARD_BSS(gnSpellSelGridDrawX3, "D2Client::UI::SpellSel::SPELLSEL_DrawSkillGrid::gnSpellSelGridDrawX3");
-    static int gnSpellSelGridDrawX4; D2_STATIC_GUARD_BSS(gnSpellSelGridDrawX4, "D2Client::UI::SpellSel::SPELLSEL_DrawSkillGrid::gnSpellSelGridDrawX4");
+    static int gnSpellSelGridDrawX1; D2_STATIC_GUARD_BSS(gnSpellSelGridDrawX1, "D2Client::UI::SpellSel::DrawSkillGrid::gnSpellSelGridDrawX1");
+    static int gnSpellSelGridDrawX2; D2_STATIC_GUARD_BSS(gnSpellSelGridDrawX2, "D2Client::UI::SpellSel::DrawSkillGrid::gnSpellSelGridDrawX2");
+    static int gnSpellSelGridDrawX3; D2_STATIC_GUARD_BSS(gnSpellSelGridDrawX3, "D2Client::UI::SpellSel::DrawSkillGrid::gnSpellSelGridDrawX3");
+    static int gnSpellSelGridDrawX4; D2_STATIC_GUARD_BSS(gnSpellSelGridDrawX4, "D2Client::UI::SpellSel::DrawSkillGrid::gnSpellSelGridDrawX4");
 
     int nCurY = Inv::ScreenSizeY - 0x56;
     int nLastRow = 0;
@@ -1033,14 +1033,14 @@ void __fastcall SPELLSEL_DrawSkillGrid(D2UnitStrc * pUnit, int32_t nGridStartX, 
         }
         if (!bShowTooltips) {
           if (!bChargedOnly) {
-            SpellSel::SPELLSEL_DrawSkillIcon(&pSkillsTxt->skill, nOwnerGUID, nChargesLeft, nPalette, nCurX, nCurY, bWeaponSwap);
+            SpellSel::DrawSkillIcon(&pSkillsTxt->skill, nOwnerGUID, nChargesLeft, nPalette, nCurX, nCurY, bWeaponSwap);
           }
-          nCurX = SPELLSEL_RegisterSkillSlot(nCurX, bWeaponSwap, nPalette, pCurSkill, nCurY);
+          nCurX = sRegisterSkillSlot(nCurX, bWeaponSwap, nPalette, pCurSkill, nCurY);
         } else {
           if (!nChargeQty) {
-            SPELLSEL_DrawSkillTooltip(&pSkillsTxt->skill, nPalette, D2Common::Skills::GetSkillLevel(pUnit, pCurSkill, 1), nChargesLeft, nCurX, nCurY);
+            DrawSkillTooltip(&pSkillsTxt->skill, nPalette, D2Common::Skills::GetSkillLevel(pUnit, pCurSkill, 1), nChargesLeft, nCurX, nCurY);
           } else {
-            SPELLSEL_DrawSkillRequirementTooltip(&pSkillsTxt->skill, nPalette, nChargeQty, nCurX, nCurY);
+            DrawSkillRequirementTooltip(&pSkillsTxt->skill, nPalette, nChargeQty, nCurX, nCurY);
           }
           nCurX += nXStep;
         }
@@ -1063,7 +1063,7 @@ void __fastcall SPELLSEL_DrawSkillGrid(D2UnitStrc * pUnit, int32_t nGridStartX, 
 }
 
 // 1.14d mac: 000ed6c7
-void Unreferenced_004aa680() {
+void DrawLeftSkillGrid() {
     if (!gbSpellSelMouseHandFlag) {
       return;
     }
@@ -1072,11 +1072,11 @@ void Unreferenced_004aa680() {
     BOOL bShowTooltips = 0;
     BOOL bWeaponSwap = 1;
     gSpellSelGridRegion.sGridIndex[0] = 0;
-    SPELLSEL_DrawSkillGrid(UNIT::Player::GetPlayerUnit_UI(), 0x50, bWeaponSwap, bShowTooltips, bChargedOnly);
+    DrawSkillGrid(UNIT::Player::GetPlayerUnit_UI(), 0x50, bWeaponSwap, bShowTooltips, bChargedOnly);
 }
 
 // 1.14d mac: 000ed718
-void __fastcall Unreferenced_004aa6b0(BOOL bChargedOnly) {
+void __fastcall DrawRightSkillGrid(BOOL bChargedOnly) {
     if (gbSpellSelMouseHandFlag) {
       return;
     }
@@ -1084,20 +1084,20 @@ void __fastcall Unreferenced_004aa6b0(BOOL bChargedOnly) {
     BOOL bShowTooltips = 0;
     BOOL bWeaponSwap = 0;
     gSpellSelGridRegion.sGridIndex[0] = 0;
-    SPELLSEL_DrawSkillGrid(UNIT::Player::GetPlayerUnit_UI(), ui::ScreenSizeX - 0x80, bWeaponSwap, bShowTooltips, bChargedOnly);
+    DrawSkillGrid(UNIT::Player::GetPlayerUnit_UI(), ui::ScreenSizeX - 0x80, bWeaponSwap, bShowTooltips, bChargedOnly);
 }
 
 // 1.14d mac: 000ed773
-void __stdcall Unreferenced_004aa6e0() {
+void __stdcall DrawLeftSkillGridWithTooltips() {
     if (!gbSpellSelMouseHandFlag) {
       return;
     }
 
-    SPELLSEL_DrawSkillGrid(UNIT::Player::GetPlayerUnit_UI(), 0x50, 1, 1, 0);
+    DrawSkillGrid(UNIT::Player::GetPlayerUnit_UI(), 0x50, 1, 1, 0);
 }
 
 // 1.14d mac: 000ed7bd
-void __stdcall Unreferenced_004aa710() {
+void __stdcall DrawRightSkillGridWithTooltips() {
     if (gbSpellSelMouseHandFlag) {
       return;
     }
@@ -1105,11 +1105,11 @@ void __stdcall Unreferenced_004aa710() {
     BOOL bChargedOnly = 0;
     BOOL bShowTooltips = 1;
     BOOL bWeaponSwap = 0;
-    SPELLSEL_DrawSkillGrid(UNIT::Player::GetPlayerUnit_UI(), ui::ScreenSizeX - 0x80, bWeaponSwap, bShowTooltips, bChargedOnly);
+    DrawSkillGrid(UNIT::Player::GetPlayerUnit_UI(), ui::ScreenSizeX - 0x80, bWeaponSwap, bShowTooltips, bChargedOnly);
 }
 
 // 1.14d mac: 000edfbe
-void __fastcall SPELLSEL_CycleRightHandSkills(int32_t nSteps) {
+void __fastcall CycleRightHandSkills(int32_t nSteps) {
     uint32_t bPlayerDead = UNIT::Player::IsPlayerDead();
     if (bPlayerDead) {
       return;
@@ -1132,7 +1132,7 @@ void __fastcall SPELLSEL_CycleRightHandSkills(int32_t nSteps) {
         nCurSlot = 0;
       }
 
-      if (gSpellSelectionSkillIDs[nCurSlot] != -1 && !gSpellSelRightSkillBindings[nCurSlot] && SPELLSEL_IsSkillSlotValid(nCurSlot)) {
+      if (gSpellSelectionSkillIDs[nCurSlot] != -1 && !gSpellSelRightSkillBindings[nCurSlot] && sIsSkillSlotValid(nCurSlot)) {
         nFoundSlot = nCurSlot;
         if (--nSteps == 0) {
           break;
@@ -1146,10 +1146,10 @@ void __fastcall SPELLSEL_CycleRightHandSkills(int32_t nSteps) {
       return;
     }
 
-    SPELLSEL_ActivateSkillSlot(nFoundSlot);
+    ActivateSkillSlot(nFoundSlot);
 }
 
-void __stdcall SPELLSEL_RenderAllSkillGrids() {
+void __stdcall DrawAllSkillGrids() {
     int nStartX;
     BOOL bIsLeftHand;
     BOOL bIsWeaponSwap;
@@ -1171,7 +1171,7 @@ void __stdcall SPELLSEL_RenderAllSkillGrids() {
       bShowTooltips = 0;
       bIsWeaponSwap = 1;
       gSpellSelGridRegion.sGridIndex[0] = 0;
-      SPELLSEL_DrawSkillGrid(UNIT::Player::GetPlayerUnit_UI(), 0x50, bIsWeaponSwap, bShowTooltips, bIsLeftHand);
+      DrawSkillGrid(UNIT::Player::GetPlayerUnit_UI(), 0x50, bIsWeaponSwap, bShowTooltips, bIsLeftHand);
       if (!gbSpellSelMouseHandFlag) {
         goto draw_right_grid_icons;
       }
@@ -1181,13 +1181,13 @@ void __stdcall SPELLSEL_RenderAllSkillGrids() {
       bShowTooltips = 0;
       bIsWeaponSwap = 0;
       gSpellSelGridRegion.sGridIndex[0] = 0;
-      SPELLSEL_DrawSkillGrid(UNIT::Player::GetPlayerUnit_UI(), ui::ScreenSizeX - 0x80, bIsWeaponSwap, bShowTooltips, bIsLeftHand);
+      DrawSkillGrid(UNIT::Player::GetPlayerUnit_UI(), ui::ScreenSizeX - 0x80, bIsWeaponSwap, bShowTooltips, bIsLeftHand);
       if (!gbSpellSelMouseHandFlag) {
         goto draw_right_grid_tooltips;
       }
     }
 
-    SPELLSEL_DrawSkillGrid(UNIT::Player::GetPlayerUnit_UI(), 0x50, 1, 1, 0);
+    DrawSkillGrid(UNIT::Player::GetPlayerUnit_UI(), 0x50, 1, 1, 0);
     if (gbSpellSelMouseHandFlag) {
       return;
     }
@@ -1196,20 +1196,20 @@ void __stdcall SPELLSEL_RenderAllSkillGrids() {
     bIsLeftHand = 0;
     bShowTooltips = 1;
     bIsWeaponSwap = 0;
-    SPELLSEL_DrawSkillGrid(UNIT::Player::GetPlayerUnit_UI(), ui::ScreenSizeX - 0x80, bIsWeaponSwap, bShowTooltips, bIsLeftHand);
+    DrawSkillGrid(UNIT::Player::GetPlayerUnit_UI(), ui::ScreenSizeX - 0x80, bIsWeaponSwap, bShowTooltips, bIsLeftHand);
 }
 
-void __stdcall SPELLSEL_ClearWaitingForSkillFlag_Unref_004aa8e0() {
+void __stdcall ClearWaitingForSkillFlag() {
     BooleanWaitingForSkillingMaybe = 0;
 }
 
 // 1.14d mac: 000e9461
-void __stdcall SPELLSEL_ClearWaitingForSkillFlag() {
+void __stdcall ClearWaitingForSkillFlag2() {
     BooleanWaitingForSkillingMaybe = 0;
 }
 
 // 1.14d mac: 000e9466
-int __stdcall SPELLSEL_IsWaitingForSkill() {
+int __stdcall IsWaitingForSkill() {
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     if (pUnit) {
       BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable);
@@ -1224,18 +1224,18 @@ int __stdcall SPELLSEL_IsWaitingForSkill() {
 }
 
 // 1.14d mac: 000e9497
-void __stdcall ARCHIVE_LoadSpellsClassSkilltree() {
+void __stdcall ArchiveLoadSpellsClassSkilltree() {
     if (!pSpellsClassSkilltree[nD2PlayerClassID].szSpelliconPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x88);
       exit(-1);
     }
 
-    DC6* pArchive = ui::ARCHIVE_LoadOverlayImageUsedInGame(pSpellsClassSkilltree[nD2PlayerClassID].szSpelliconPath);
+    DC6* pArchive = ui::ArchiveLoadOverlayImageUsedInGame(pSpellsClassSkilltree[nD2PlayerClassID].szSpelliconPath);
     pSpellsClassSkilltree[nD2PlayerClassID].pD2Archive = pArchive;
 }
 
 // 1.14d mac: 000e94d4
-void __stdcall SPELLSEL_FreeSkilltreeGraphic() {
+void __stdcall FreeSkilltreeGraphic() {
     if (!pSpellsClassSkilltree[nD2PlayerClassID].pD2Archive) {
       return;
     }
@@ -1245,7 +1245,7 @@ void __stdcall SPELLSEL_FreeSkilltreeGraphic() {
 }
 
 // 1.14d mac: 000ebac6
-static int32_t SPELLSEL_GetSkillTreeRowOffset(char cSkillRow) {
+static int32_t sGetSkillTreeRowOffset(char cSkillRow) {
     if (cSkillRow == '\x01') {
       return Inv::gnPanelOffsetY - 0x1a2 + Inv::ScreenSizeY;
     }
@@ -1269,7 +1269,7 @@ static int32_t SPELLSEL_GetSkillTreeRowOffset(char cSkillRow) {
 }
 
 // 1.14d mac: 000ebb9c
-static inline int32_t SPELLSEL_GetSkillTreeColumnOffset(char cSkillColumn) {
+static inline int32_t sGetSkillTreeColumnOffset(char cSkillColumn) {
     if (cSkillColumn == '\x01') {
       return ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x131;
     }
@@ -1284,12 +1284,12 @@ static inline int32_t SPELLSEL_GetSkillTreeColumnOffset(char cSkillColumn) {
 }
 
 // codegen-chosen: __stdcall, the row first into its own local, the right edge spelled twice
-static inline void __stdcall SPELLSEL_DrawTabHeader(uint16_t * pThis, int32_t nYOffset) {
+static inline void __stdcall DrawTabHeader(uint16_t * pThis, int32_t nYOffset) {
     const int nTextY = Inv::gnPanelOffsetY + Inv::ScreenSizeY + nYOffset - 0x1e0;
-    ui::UI_DrawTextCentered(WindowSizeX - Inv::gnPanelOffsetX - 0x5a, nTextY, WindowSizeX - Inv::gnPanelOffsetX, pThis, 0);
+    ui::DrawTextCentered(WindowSizeX - Inv::gnPanelOffsetX - 0x5a, nTextY, WindowSizeX - Inv::gnPanelOffsetX, pThis, 0);
 }
 
-void __stdcall SPELLSEL_DrawSkilltreeBackground(DC6 * pDC6, int32_t nSkillTreeTab) {
+void __stdcall DrawSkilltreeBackground(DC6 * pDC6, int32_t nSkillTreeTab) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = pDC6;
@@ -1313,81 +1313,81 @@ void __stdcall SPELLSEL_DrawSkilltreeBackground(DC6 * pDC6, int32_t nSkillTreeTa
     D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
 }
 
-void __stdcall DRAW_UI_SkillsWindow_II() {
-    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1083), 0x19);
-    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1084), 0x25);
-    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1085), 0x31);
+void __stdcall DrawSkillsWindowII() {
+    DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1083), 0x19);
+    DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1084), 0x25);
+    DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1085), 0x31);
     if (nD2PlayerClassID == CLASS_AMAZON) {
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1088), 0x96);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1089), 0xa2);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0xae);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108a), 0x102);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108b), 0x10e);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x11a);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108c), 0x167);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108d), 0x173);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x17f);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1088), 0x96);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1089), 0xa2);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0xae);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108a), 0x102);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108b), 0x10e);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x11a);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108c), 0x167);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108d), 0x173);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x17f);
       return;
     }
     if (nD2PlayerClassID == CLASS_PALADIN) {
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108e), 0x9c);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108f), 0xa8);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1090), 0x108);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108f), 0x114);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1091), 0x172);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x17e);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108e), 0x9c);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108f), 0xa8);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1090), 0x108);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x108f), 0x114);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1091), 0x172);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x17e);
       return;
     }
     if (nD2PlayerClassID == CLASS_NECROMANCER) {
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1092), 0x9c);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0xa8);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1093), 0x102);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1094), 0x10e);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0x11a);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1095), 0x178);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1092), 0x9c);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0xa8);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1093), 0x102);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1094), 0x10e);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0x11a);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1095), 0x178);
       return;
     }
     if (nD2PlayerClassID == CLASS_BARBARIAN) {
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1096), 0xa2);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1097), 0x108);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1098), 0x114);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1097), 0x172);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x17e);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1096), 0xa2);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1097), 0x108);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1098), 0x114);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1097), 0x172);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1086), 0x17e);
       return;
     }
     if (nD2PlayerClassID == CLASS_SORCERESS) {
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1099), 0x9c);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0xa8);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x109a), 0x108);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0x114);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x109b), 0x172);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0x17e);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1099), 0x9c);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0xa8);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x109a), 0x108);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0x114);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x109b), 0x172);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x1087), 0x17e);
       return;
     }
     if (nD2PlayerClassID == CLASS_ASSASSIN) {
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f4), 0x96);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f5), 0xa2);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f2), 0x108);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f3), 0x114);
-      SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f1), 0x172);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f4), 0x96);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f5), 0xa2);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f2), 0x108);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f3), 0x114);
+      DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f1), 0x172);
       return;
     }
     if (nD2PlayerClassID != CLASS_DRUID) {
       return;
     }
 
-    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f0), 0xa2);
-    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57ee), 0x108);
-    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57ef), 0x114);
-    SPELLSEL_DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57ed), 0x172);
+    DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57f0), 0xa2);
+    DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57ee), 0x108);
+    DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57ef), 0x114);
+    DrawTabHeader(D2Lang::StrTable::strtable::GetLocaleString(0x57ed), 0x172);
 }
 
 // 1.14d mac: 000e9eed
-void __stdcall thunk_D2GFX_GetColorFromPalette_C() {
+void __stdcall GetColorFromPaletteCThunk() {
     gnSpellSelTabHighlightColor = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0, 0);
 }
 
-void __stdcall SPELLSEL_DrawTabHighlight(int32_t nCurrentTab) {
+void __stdcall DrawTabHighlight(int32_t nCurrentTab) {
     const int nCurMouseX = Cursor::GetMouseX();
     const int nCurMouseY = Cursor::GetMouseY();
     BOOL bTabHovered = FALSE;
@@ -1448,17 +1448,17 @@ draw:
 
     Engine::Gfx::D2GFX_DrawSolidRectExBySize(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59, nHighlightY + 5, 0x5a, 0x14, (uint32_t)gnSpellSelTabHighlightColor, DRAW_DARKERSOLID);
     if (bBottomTabHovered) {
-      ui::UI_DrawTextCentered(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59, nHighlightY + 0x14, 0x5a, D2Lang::StrTable::strtable::GetLocaleString(0x1082), 0);
+      ui::DrawTextCentered(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59, nHighlightY + 0x14, 0x5a, D2Lang::StrTable::strtable::GetLocaleString(0x1082), 0);
     }
     if (bMiddleTabHovered) {
-      ui::UI_DrawTextCentered(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59, nHighlightY + 0x14, 0x5a, D2Lang::StrTable::strtable::GetLocaleString(0x1081), 0);
+      ui::DrawTextCentered(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59, nHighlightY + 0x14, 0x5a, D2Lang::StrTable::strtable::GetLocaleString(0x1081), 0);
     }
     if (bTopTabHovered) {
-      ui::UI_DrawTextCentered(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59, nHighlightY + 0x14, 0x5a, D2Lang::StrTable::strtable::GetLocaleString(0x1080), 0);
+      ui::DrawTextCentered(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59, nHighlightY + 0x14, 0x5a, D2Lang::StrTable::strtable::GetLocaleString(0x1080), 0);
     }
 }
 
-void __stdcall SKILLTREE_DrawBackground() {
+void __stdcall SkilltreeDrawBackground() {
     // Static local variables (originally global data)
     static int gaSpellSelTabHighlightX[21] = {
     0x0,
@@ -1482,7 +1482,7 @@ void __stdcall SKILLTREE_DrawBackground() {
     -0x95,
     -0xdc,
     -0x95
-}; D2_STATIC_GUARD(gaSpellSelTabHighlightX, "D2Client::UI::SpellSel::SKILLTREE_DrawBackground::gaSpellSelTabHighlightX");
+}; D2_STATIC_GUARD(gaSpellSelTabHighlightX, "D2Client::UI::SpellSel::SkilltreeDrawBackground::gaSpellSelTabHighlightX");
 
     D2GfxDataStrc sGfxData;
     int nTabHighlightX = gaSpellSelTabHighlightX[nSkillTreeActiveTab + (uint32_t)nD2PlayerClassID * 3];
@@ -1503,7 +1503,7 @@ void __stdcall SKILLTREE_DrawBackground() {
 }
 
 // 1.14d mac: 000ebbe7
-static BOOL __stdcall SKILLTREE_IsMouseOnSkillNode(int32_t nNodeScreenX, int32_t nNodeScreenY, int32_t nHitWidth, int32_t nHitHeight) {
+static BOOL __stdcall sSkilltreeIsMouseOnSkillNode(int32_t nNodeScreenX, int32_t nNodeScreenY, int32_t nHitWidth, int32_t nHitHeight) {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX >= nNodeScreenX && nMouseX <= nNodeScreenX + nHitWidth && nMouseY >= nNodeScreenY - nHitHeight && nMouseY <= nNodeScreenY) {
@@ -1513,7 +1513,7 @@ static BOOL __stdcall SKILLTREE_IsMouseOnSkillNode(int32_t nNodeScreenX, int32_t
     return 0;
 }
 
-void __stdcall SKILLTREE_RenderSkillTree() {
+void __stdcall SkilltreeDrawSkillTree() {
     int nMouseX;
     int nMouseY;
     BOOL nScreenY;
@@ -1545,7 +1545,7 @@ void __stdcall SKILLTREE_RenderSkillTree() {
         return;
       }
 
-      nScreenY = SKILLTREE_IsMouseOnSkillNode(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x131, Inv::gnPanelOffsetY - 0x3f + Inv::ScreenSizeY, 0x22, 0x22);
+      nScreenY = sSkilltreeIsMouseOnSkillNode(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x131, Inv::gnPanelOffsetY - 0x3f + Inv::ScreenSizeY, 0x22, 0x22);
       if (!nScreenY) {
         return;
       }
@@ -1555,9 +1555,9 @@ void __stdcall SKILLTREE_RenderSkillTree() {
 
 }
 
-int Unreferenced_004ab7b0() {
+int IsSpellSelThrottleElapsed() {
     // Static local variables (originally global data)
-    static uint32_t gdwSpellSelThrottleTick; D2_STATIC_GUARD_BSS(gdwSpellSelThrottleTick, "D2Client::UI::SpellSel::Unreferenced_004ab7b0::gdwSpellSelThrottleTick");
+    static uint32_t gdwSpellSelThrottleTick; D2_STATIC_GUARD_BSS(gdwSpellSelThrottleTick, "D2Client::UI::SpellSel::IsSpellSelThrottleElapsed::gdwSpellSelThrottleTick");
 
     DWORD DVar1 = GetTickCount();
     if (DVar1 - gdwSpellSelThrottleTick > 1000) {
@@ -1569,10 +1569,10 @@ int Unreferenced_004ab7b0() {
 }
 
 // 1.14d mac: 000eb514
-void __stdcall INPUT_SkillTreeLeftClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputSkillTreeLeftClick(D2UIMouseMsgStrc * pMsg) {
     int nClickX = pMsg->uLParam.sMousePos.nMouseX;
     int nClickY = pMsg->uLParam.sMousePos.nMouseY;
-    if (Panel::PANEL_CalculateBeltSlotIndex(pMsg)) {
+    if (Panel::CalcBeltSlotIndex(pMsg)) {
       return;
     }
 
@@ -1609,9 +1609,9 @@ void __stdcall INPUT_SkillTreeLeftClick(D2UIMouseMsgStrc * pMsg) {
           }
 
           if (nSkillTreeActiveTab == pSkillDesc->skillpage) {
-            int32_t nRowY = SPELLSEL_GetSkillTreeRowOffset(pSkillDesc->skillrow);
+            int32_t nRowY = sGetSkillTreeRowOffset(pSkillDesc->skillrow);
             if (nClickY > nRowY - 0x30 && nClickY < nRowY) {
-              int32_t nColumnX = SPELLSEL_GetSkillTreeColumnOffset(pSkillDesc->skillcolumn);
+              int32_t nColumnX = sGetSkillTreeColumnOffset(pSkillDesc->skillcolumn);
               if (nClickX > nColumnX && nClickX < nColumnX + 0x30 && !gaSpellSelSkillTreeState[i] && !(pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4])) {
                 GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x3c, (int)pSkillTxt->skill, -1);
                 ui::SetUIFlag(UI_SKILLTREE, UI_RESET, 0);
@@ -1654,17 +1654,17 @@ void __stdcall INPUT_SkillTreeLeftClick(D2UIMouseMsgStrc * pMsg) {
     }
 
     if (gnSkillTreeHighlightIndex == 1) {
-      if (SKILLTREE_IsMouseOnSkillNode(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x95, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3f, 0x22, 0x22)) {
+      if (sSkilltreeIsMouseOnSkillNode(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x95, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3f, 0x22, 0x22)) {
         Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         gbSpellSelSkillTreeBackground = 1;
       }
     } else if (gnSkillTreeHighlightIndex == 2) {
-      if (SKILLTREE_IsMouseOnSkillNode(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0xdc, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3f, 0x22, 0x22)) {
+      if (sSkilltreeIsMouseOnSkillNode(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0xdc, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3f, 0x22, 0x22)) {
         Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         gbSpellSelSkillTreeBackground = 1;
       }
     } else if (gnSkillTreeHighlightIndex == 3) {
-      if (SKILLTREE_IsMouseOnSkillNode(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x131, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3f, 0x22, 0x22)) {
+      if (sSkilltreeIsMouseOnSkillNode(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x131, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3f, 0x22, 0x22)) {
         Sound::SOUND_PlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
         gbSpellSelSkillTreeBackground = 1;
       }
@@ -1686,12 +1686,12 @@ void __stdcall INPUT_SkillTreeLeftClick(D2UIMouseMsgStrc * pMsg) {
             continue;
           }
 
-          int32_t nRowY = SPELLSEL_GetSkillTreeRowOffset(pSkillDesc->skillrow);
+          int32_t nRowY = sGetSkillTreeRowOffset(pSkillDesc->skillrow);
           if (nClickY <= nRowY - 0x30 || nClickY >= nRowY) {
             continue;
           }
 
-          int32_t nColumnX = SPELLSEL_GetSkillTreeColumnOffset(pSkillDesc->skillcolumn);
+          int32_t nColumnX = sGetSkillTreeColumnOffset(pSkillDesc->skillcolumn);
           if (nClickX <= nColumnX || nClickX >= nColumnX + 0x30 || gaSpellSelSkillTreeState[i]) {
             continue;
           }
@@ -1732,7 +1732,7 @@ void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
 
     const uint32_t classId = UnitGetClass(pUnit);
     Cursor::UI_HandleCursorMouseUp(pMsg);
-    if (Panel::PANEL_CalculateBeltSlotIndex(pMsg)) {
+    if (Panel::CalcBeltSlotIndex(pMsg)) {
       return;
     }
 
@@ -1747,15 +1747,15 @@ void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
     if (gbSpellSelSkillTreeBackground) {
       gbSpellSelSkillTreeBackground = 0;
       if (gnSkillTreeHighlightIndex == 1) {
-        if (SKILLTREE_IsMouseOnSkillNode(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x95, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3f, 0x22, 0x22)) {
+        if (sSkilltreeIsMouseOnSkillNode(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x95, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3f, 0x22, 0x22)) {
           ui::SetUIFlag(UI_SKILLTREE, UI_TOGGLE, 0);
         }
       } else if (gnSkillTreeHighlightIndex == 2) {
-        if (SKILLTREE_IsMouseOnSkillNode(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0xdc, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3f, 0x22, 0x22)) {
+        if (sSkilltreeIsMouseOnSkillNode(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0xdc, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3f, 0x22, 0x22)) {
           ui::SetUIFlag(UI_SKILLTREE, UI_TOGGLE, 0);
         }
       } else if (gnSkillTreeHighlightIndex == 3) {
-        if (SKILLTREE_IsMouseOnSkillNode(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x131, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3f, 0x22, 0x22)) {
+        if (sSkilltreeIsMouseOnSkillNode(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x131, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3f, 0x22, 0x22)) {
           ui::SetUIFlag(UI_SKILLTREE, UI_TOGGLE, 0);
         }
       }
@@ -1782,9 +1782,9 @@ void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
           }
 
           if (nSkillTreeActiveTab == pSkillDesc->skillpage) {
-            const int32_t nRowY = SPELLSEL_GetSkillTreeRowOffset(pSkillDesc->skillrow);
+            const int32_t nRowY = sGetSkillTreeRowOffset(pSkillDesc->skillrow);
             if (nClickY > nRowY - 0x30 && nClickY < nRowY) {
-              const int32_t nColumnX = SPELLSEL_GetSkillTreeColumnOffset(pSkillDesc->skillcolumn);
+              const int32_t nColumnX = sGetSkillTreeColumnOffset(pSkillDesc->skillcolumn);
               if (nClickX > nColumnX && nClickX < nColumnX + 0x30 && gaSpellSelSkillTreeState[skillIdOfClass] == 1) {
                 // codegen-chosen: an unaffordable skill jumps to the shared release block
                 if (pSkillTxt->skpoints != -1) {
@@ -1806,7 +1806,7 @@ void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
                     nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
                   }
 
-                  if (nSkillLevel <= D2Common::Skills::GetMaxLevelForSkill((int)pSkillTxt->skill) && !SPELLSEL_IsWaitingForSkill()) {
+                  if (nSkillLevel <= D2Common::Skills::GetMaxLevelForSkill((int)pSkillTxt->skill) && !IsWaitingForSkill()) {
                     GAME::Msg::NET_D2GS_CLIENT_Send_SHORT(';', (uint16_t)eSkill);
                     BooleanWaitingForSkillingMaybe = 0;
                   }
@@ -1841,7 +1841,7 @@ void __stdcall ClickOnScreenSkillWindow(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000ebff2
-void __stdcall SKILLTREE_FreeResources() {
+void __stdcall SkilltreeFreeResources() {
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     if (!pUnit) {
       return;
@@ -1865,17 +1865,17 @@ void __stdcall SKILLTREE_FreeResources() {
     } while (nSkillIdx < nSkillCount);
 }
 
-static void __stdcall SKILLTREE_DrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pSkillTxt, int32_t nDisplayLevel, int32_t nSkillIconState, GLOBALPALLETE nGlobalPaletteShift) {
+static void __stdcall SkilltreeDrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pSkillTxt, int32_t nDisplayLevel, int32_t nSkillIconState, GLOBALPALLETE nGlobalPaletteShift) {
     D2SkillDescTxt* pSkillDesc = D2Common::Skills::GetSkillDescriptionInline(eSkill);
     if (!pSkillDesc) {
       return;
     }
 
-    int32_t nRowY = SPELLSEL_GetSkillTreeRowOffset(pSkillDesc->skillrow);
-    int32_t nColumnX = SPELLSEL_GetSkillTreeColumnOffset(pSkillDesc->skillcolumn);
+    int32_t nRowY = sGetSkillTreeRowOffset(pSkillDesc->skillrow);
+    int32_t nColumnX = sGetSkillTreeColumnOffset(pSkillDesc->skillcolumn);
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
-    DC6* pIcons = ARCHIVE_LoadSpellsClassSkillicon(nullptr);
+    DC6* pIcons = ArchiveLoadSpellsClassSkillicon(nullptr);
     uint32_t nFrame = pSkillDesc->iconcel;
     if (nSkillIconState == 1) {
       nFrame++;
@@ -1902,9 +1902,9 @@ static void __stdcall SKILLTREE_DrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pS
     D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nColumnX, nRowY, -1, DRAW_SOLID, nGlobalPaletteShift);
     if (nMouseX > nColumnX && nMouseX < nColumnX + 0x30 && nMouseY > nRowY - 0x30 && nMouseY < nRowY) {
       if (nSkillIconState != -1) {
-        SkillDesc::SKILLDESC_BuildSkillTooltip(UNIT::Player::GetPlayerUnit_UI(), eSkill, nDisplayLevel, 0, nColumnX, nRowY);
+        SkillDesc::BuildSkillTooltip(UNIT::Player::GetPlayerUnit_UI(), eSkill, nDisplayLevel, 0, nColumnX, nRowY);
       } else {
-        SkillDesc::SKILLDESC_BuildSkillTooltip_NoMaxLevelCheck(UNIT::Player::GetPlayerUnit_UI(), eSkill, nDisplayLevel, 0, nColumnX, nRowY);
+        SkillDesc::BuildSkillTooltipNoMaxLevelCheck(UNIT::Player::GetPlayerUnit_UI(), eSkill, nDisplayLevel, 0, nColumnX, nRowY);
       }
     }
 
@@ -1944,7 +1944,7 @@ static void __stdcall SKILLTREE_DrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pS
 }
 
 // 1.14d mac: 000e9519
-void __stdcall DRAW_UI_SkillSkillsWithAvailableSkills() {
+void __stdcall DrawSkillSkillsWithAvailableSkills() {
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     if (!pPlayer) {
       return;
@@ -2023,23 +2023,23 @@ void __stdcall DRAW_UI_SkillSkillsWithAvailableSkills() {
           nBaseLevel = D2Common::Skills::GetSkillLevel(pPlayer, pSkill, 1);
         }
 
-        SKILLTREE_DrawSkillNode(eSkill, pSkillTxt, nBaseLevel, gaSpellSelSkillTreeState[i], gbSpellSelSkillTreeNodeHovered[i]);
+        SkilltreeDrawSkillNode(eSkill, pSkillTxt, nBaseLevel, gaSpellSelSkillTreeState[i], gbSpellSelSkillTreeNodeHovered[i]);
       } else {
         gaSpellSelSkillTreeState[i] = -1;
         gbSpellSelSkillTreeNodeHovered[i] = 5;
         int nBaseLevel;
         D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pPlayer, pSkillTxt->skill, -1);
         if (pSkill && (nBaseLevel = D2Common::Skills::GetSkillLevel(pPlayer, pSkill, 1))) {
-          SKILLTREE_DrawSkillNode(eSkill, pSkillTxt, nBaseLevel, gaSpellSelSkillTreeState[i], gbSpellSelSkillTreeNodeHovered[i]);
+          SkilltreeDrawSkillNode(eSkill, pSkillTxt, nBaseLevel, gaSpellSelSkillTreeState[i], gbSpellSelSkillTreeNodeHovered[i]);
         } else {
-          SKILLTREE_DrawSkillNode(eSkill, pSkillTxt, 0, gaSpellSelSkillTreeState[i], gbSpellSelSkillTreeNodeHovered[i]);
+          SkilltreeDrawSkillNode(eSkill, pSkillTxt, 0, gaSpellSelSkillTreeState[i], gbSpellSelSkillTreeNodeHovered[i]);
         }
       }
     }
 }
 
 // 1.14d mac: 000e9ce0
-void __stdcall SKILLTREE_DrawAllSkillNodes() {
+void __stdcall SkilltreeDrawAllSkillNodes() {
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     if (!pUnit) {
       return;
@@ -2061,7 +2061,7 @@ void __stdcall SKILLTREE_DrawAllSkillNodes() {
       wsprintfA(szLevelBuf, "%d", gnSpellSelSkillTreeOffsetY);
       D2Lang::toUnicode(wszLevelBuf, szLevelBuf, 9);
       const int nRight = ui::ScreenSizeX - Inv::gnPanelOffsetX;
-      ui::UI_DrawTextCentered(nRight - 0x41, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 400, nRight - 0x19, wszLevelBuf, 0);
+      ui::DrawTextCentered(nRight - 0x41, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 400, nRight - 0x19, wszLevelBuf, 0);
     }
 
     for (int nSkillIdx = 0; nSkillIdx < D2Common::Skills::AmountOfSkillsByClassId(D2Common::Units::GetClassId(pUnit)); ++nSkillIdx) {
@@ -2088,49 +2088,49 @@ void __stdcall SKILLTREE_DrawAllSkillNodes() {
         }
       }
 
-      SKILLTREE_DrawSkillNode(eSkill, pSkillTxt, nSkillLevel, gaSpellSelSkillTreeState[nSkillIdx], gbSpellSelSkillTreeNodeHovered[nSkillIdx]);
+      SkilltreeDrawSkillNode(eSkill, pSkillTxt, nSkillLevel, gaSpellSelSkillTreeState[nSkillIdx], gbSpellSelSkillTreeNodeHovered[nSkillIdx]);
     }
 }
 
 // 1.14d mac: 000e9f23
-void __stdcall DRAW_UI_SkillWindow() {
+void __stdcall DrawSkillWindow() {
     // Static local variables (originally global data)
-    static BOOL gbSpellSelSkillTreeScrolling; D2_STATIC_GUARD_BSS(gbSpellSelSkillTreeScrolling, "D2Client::UI::SpellSel::DRAW_UI_SkillWindow::gbSpellSelSkillTreeScrolling");
+    static BOOL gbSpellSelSkillTreeScrolling; D2_STATIC_GUARD_BSS(gbSpellSelSkillTreeScrolling, "D2Client::UI::SpellSel::DrawSkillWindow::gbSpellSelSkillTreeScrolling");
 
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     gnSpellSelSkillTreeClickY = 1;
-    SPELLSEL_DrawSkilltreeBackground(pSpellsClassSkilltree[nD2PlayerClassID].pD2Archive, nSkillTreeActiveTab);
-    DRAW_UI_SkillsWindow_II();
+    DrawSkilltreeBackground(pSpellsClassSkilltree[nD2PlayerClassID].pD2Archive, nSkillTreeActiveTab);
+    DrawSkillsWindowII();
     int32_t nNewSkills = D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_newskills, 0);
     if (nNewSkills > 0) {
       gbSpellSelSkillTreeScrolling = 1;
       gnSpellSelSkillTreeOffsetY = 1;
-      DRAW_UI_SkillSkillsWithAvailableSkills();
+      DrawSkillSkillsWithAvailableSkills();
     } else {
       gbSpellSelSkillTreeScrolling = 0;
       gnSpellSelSkillTreeOffsetY = 0;
-      SKILLTREE_DrawAllSkillNodes();
+      SkilltreeDrawAllSkillNodes();
     }
 
-    SKILLTREE_DrawBackground();
-    SKILLTREE_RenderSkillTree();
-    SPELLSEL_DrawTabHighlight(nSkillTreeActiveTab);
+    SkilltreeDrawBackground();
+    SkilltreeDrawSkillTree();
+    DrawTabHighlight(nSkillTreeActiveTab);
 }
 
-static void * keep_004a8cf0 = (0 ? (SPELLSEL_IsMouseInRect(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004a8cf0 = (0 ? (sIsMouseInRect(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 #if !defined(_WIN32) && D2_OS_MAC
 // 1.14d mac: 000ed666
-// The same grid reset SPELLSEL_Initialize does, followed by the four grid layouts, each of which
+// The same grid reset Init does, followed by the four grid layouts, each of which
 // the Windows build only has as an unreferenced function (004aa680, 004aa6b0, 004aa6e0, 004aa710).
 void __stdcall SPELLSEL_ResetAndLayoutGrids() {
     memset(&gSpellSelGridRegion, 0, sizeof(gSpellSelGridRegion));
     memset(gSpellSelGridRegion.aRightHandSlots, 0xff, sizeof(gSpellSelGridRegion.aRightHandSlots));
-    Unreferenced_004aa680();
-    Unreferenced_004aa6b0(0);
-    Unreferenced_004aa6e0();
-    Unreferenced_004aa710();
+    DrawLeftSkillGrid();
+    DrawRightSkillGrid(0);
+    DrawLeftSkillGridWithTooltips();
+    DrawRightSkillGridWithTooltips();
 }
 #endif
 

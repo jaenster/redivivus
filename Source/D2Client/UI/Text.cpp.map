@@ -19,7 +19,7 @@
       "paramStorage": []
     },
     {
-      "name": "DRAW_SetMouseWorldOffsets",
+      "name": "DrawSetMouseWorldOffsets",
       "address": "0045afe0",
       "lines": [
         {
@@ -29,7 +29,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "DRAW_SetMouseWorldOffsets"
+        "DrawSetMouseWorldOffsets"
       ],
       "dh": "83768d6a",
       "paramStorage": [
@@ -44,16 +44,16 @@
       ]
     },
     {
-      "name": "thunk_TEXT_ClearChatMessages",
+      "name": "ClearChatMessagesThunk",
       "address": "004691b0",
       "lines": [],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_ClearChatMessages"
+        "ClearChatMessages"
       ]
     },
     {
-      "name": "RENDERING_SetCurrentEngineAndIndex",
+      "name": "RenderingSetCurrentEngineAndIndex",
       "address": "004776d0",
       "lines": [
         {
@@ -63,7 +63,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "RENDERING_SetCurrentEngineAndIndex"
+        "RenderingSetCurrentEngineAndIndex"
       ],
       "usedTypes": [
         "pfnTextScrollComplete"
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "name": "TEXT_OnPanelUnregister_NoOp_Unref_004967e0",
+      "name": "OnPanelUnregisterNoOp",
       "address": "004967e0",
       "lines": [
         {
@@ -91,12 +91,12 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_OnPanelUnregister_NoOp_Unref_004967e0"
+        "OnPanelUnregisterNoOp"
       ],
       "dh": "09a4e3ee"
     },
     {
-      "name": "TEXT_OnPanelUnregister_NoOp_Unref_00496980",
+      "name": "OnPanelUnregisterNoOp2",
       "address": "00496980",
       "lines": [
         {
@@ -106,12 +106,12 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_OnPanelUnregister_NoOp_Unref_00496980"
+        "OnPanelUnregisterNoOp2"
       ],
       "dh": "796e99a2"
     },
     {
-      "name": "PARTY_GetPanelInvGoldBtn",
+      "name": "PartyGetPanelInvGoldBtn",
       "address": "0049c160",
       "lines": [
         {
@@ -121,7 +121,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "PARTY_GetPanelInvGoldBtn"
+        "PartyGetPanelInvGoldBtn"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x27_TextStrc"
@@ -129,7 +129,7 @@
       "dh": "9d17ad97"
     },
     {
-      "name": "TEXT_FreeTextLineList",
+      "name": "sFreeTextLineList",
       "address": "0049d370",
       "lines": [
         {
@@ -139,7 +139,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_FreeTextLineList",
+        "sFreeTextLineList",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "name": "TEXT_RecalcTextBoxDimensions",
+      "name": "sRecalcTextBoxDimensions",
       "address": "0049d3c0",
       "lines": [
         {
@@ -178,7 +178,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_RecalcTextBoxDimensions",
+        "sRecalcTextBoxDimensions",
         "DrawText0"
       ],
       "usedTypes": [
@@ -194,7 +194,7 @@
       ]
     },
     {
-      "name": "TEXT_FreeTextBox",
+      "name": "FreeTextBox",
       "address": "0049d410",
       "lines": [
         {
@@ -204,8 +204,8 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_FreeTextBox",
-        "TEXT_FreeTextLineList",
+        "FreeTextBox",
+        "sFreeTextLineList",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -220,7 +220,7 @@
       ]
     },
     {
-      "name": "TEXT_InitTextDisplaySettings",
+      "name": "InitTextDisplaySettings",
       "address": "0049d440",
       "lines": [
         {
@@ -230,7 +230,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_InitTextDisplaySettings",
+        "InitTextDisplaySettings",
         "memset",
         "SRegLoadValue"
       ],
@@ -240,7 +240,7 @@
       "dh": "91f790a0"
     },
     {
-      "name": "TEXT_FreeScreenMessage",
+      "name": "sFreeScreenMessage",
       "address": "0049d490",
       "lines": [
         {
@@ -250,7 +250,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_FreeScreenMessage",
+        "sFreeScreenMessage",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -265,7 +265,7 @@
       ]
     },
     {
-      "name": "TEXT_FreeAllScreenMessages",
+      "name": "FreeAllScreenMessages",
       "address": "0049d4d0",
       "lines": [
         {
@@ -275,7 +275,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_FreeAllScreenMessages",
+        "FreeAllScreenMessages",
         "FreeClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -296,7 +296,7 @@
       ]
     },
     {
-      "name": "TEXT_SetTextDisplayMode",
+      "name": "SetTextDisplayMode",
       "address": "0049d570",
       "lines": [
         {
@@ -306,7 +306,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_SetTextDisplayMode",
+        "SetTextDisplayMode",
         "SRegSaveValue"
       ],
       "usedTypes": [
@@ -321,7 +321,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0049d590",
+      "name": "Unknown1",
       "address": "0049d590",
       "lines": [
         {
@@ -331,7 +331,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "Unreferenced_0049d590"
+        "Unknown1"
       ],
       "dh": "8e100f55",
       "paramStorage": [
@@ -342,7 +342,7 @@
       ]
     },
     {
-      "name": "TEXT_DrawScrollingTextBox",
+      "name": "sDrawScrollingTextBox",
       "address": "0049d5a0",
       "lines": [
         {
@@ -352,13 +352,13 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_DrawScrollingTextBox",
+        "sDrawScrollingTextBox",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SetAndReturnLastFont",
         "D2GFX_DrawSolidRectExBySize",
-        "DRAW_Direct_RectFrame",
+        "DrawDirectRectFrame",
         "D2WinFontDrawText",
         "DrawVerticalCroppedText",
         "GetCurrentFontHeight"
@@ -380,7 +380,7 @@
       ]
     },
     {
-      "name": "TEXT_DrawTextBoxAtPosition",
+      "name": "DrawTextBoxAtPosition",
       "address": "0049d8e0",
       "lines": [
         {
@@ -390,7 +390,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_DrawTextBoxAtPosition",
+        "DrawTextBoxAtPosition",
         "D2GFX_DrawSolidRectExBySize",
         "SetAndReturnLastFont",
         "D2WinFontDrawText"
@@ -417,7 +417,7 @@
       ]
     },
     {
-      "name": "TEXT_DrawTextBoxWithBorderCheck",
+      "name": "sDrawTextBoxWithBorderCheck",
       "address": "0049d9a0",
       "lines": [
         {
@@ -427,9 +427,9 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_DrawTextBoxWithBorderCheck",
-        "DRAW_GetTypeOfBorder",
-        "TEXT_DrawTextBoxAtPosition"
+        "sDrawTextBoxWithBorderCheck",
+        "DrawGetTypeOfBorder",
+        "DrawTextBoxAtPosition"
       ],
       "usedTypes": [
         "D2TextBoxStrc",
@@ -448,7 +448,7 @@
       ]
     },
     {
-      "name": "TEXT_OnClickCloseNpcDialog",
+      "name": "OnClickCloseNpcDialog",
       "address": "0049da10",
       "lines": [
         {
@@ -458,7 +458,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_OnClickCloseNpcDialog",
+        "OnClickCloseNpcDialog",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -473,7 +473,7 @@
       ]
     },
     {
-      "name": "TEXT_SetNpcMenuSelection",
+      "name": "SetNpcMenuSelection",
       "address": "0049da30",
       "lines": [
         {
@@ -483,7 +483,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_SetNpcMenuSelection"
+        "SetNpcMenuSelection"
       ],
       "usedTypes": [
         "D2UnitStrc"
@@ -497,7 +497,7 @@
       ]
     },
     {
-      "name": "TEXT_ClearNpcMenuSelection",
+      "name": "ClearNpcMenuSelection",
       "address": "0049da50",
       "lines": [
         {
@@ -507,12 +507,12 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_ClearNpcMenuSelection"
+        "ClearNpcMenuSelection"
       ],
       "dh": "0af391f5"
     },
     {
-      "name": "Unreferenced_0049da60",
+      "name": "SetTextEventHandlersRegistered",
       "address": "0049da60",
       "lines": [
         {
@@ -522,7 +522,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "Unreferenced_0049da60",
+        "SetTextEventHandlersRegistered",
         "GetHwnd",
         "MESSAGE_UnregisterEventHandlerBatch",
         "GetTickCount",
@@ -537,7 +537,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0049dac0",
+      "name": "Unknown2",
       "address": "0049dac0",
       "lines": [
         {
@@ -547,7 +547,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "Unreferenced_0049dac0"
+        "Unknown2"
       ],
       "usedTypes": [
         "uint8_t"
@@ -561,7 +561,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0049dae0",
+      "name": "CalcOverheadTextBoxPosition",
       "address": "0049dae0",
       "lines": [
         {
@@ -571,7 +571,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "Unreferenced_0049dae0"
+        "CalcOverheadTextBoxPosition"
       ],
       "usedTypes": [
         "D2CoordStrc",
@@ -590,7 +590,7 @@
       ]
     },
     {
-      "name": "TEXT_AllocScreenMessage",
+      "name": "AllocScreenMessage",
       "address": "0049db10",
       "lines": [
         {
@@ -600,7 +600,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_AllocScreenMessage",
+        "AllocScreenMessage",
         "AllocClientMemory",
         "strlen",
         "strcpy"
@@ -619,7 +619,7 @@
       ]
     },
     {
-      "name": "TEXT_InsertScreenMessage",
+      "name": "InsertScreenMessage",
       "address": "0049dbc0",
       "lines": [
         {
@@ -629,9 +629,9 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_InsertScreenMessage",
-        "TEXT_AllocScreenMessage",
-        "TEXT_FreeScreenMessage"
+        "InsertScreenMessage",
+        "AllocScreenMessage",
+        "sFreeScreenMessage"
       ],
       "usedTypes": [
         "ScreenMessage_t"
@@ -645,7 +645,7 @@
       ]
     },
     {
-      "name": "TEXT_DrawChatMessages",
+      "name": "DrawChatMessages",
       "address": "0049dc40",
       "lines": [
         {
@@ -655,10 +655,10 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_DrawChatMessages",
+        "DrawChatMessages",
         "SetAndReturnLastFont",
         "GetUIFlag",
-        "DRAW_GetTypeOfBorder",
+        "DrawGetTypeOfBorder",
         "strlen",
         "GetStringPixelWidthN",
         "D2GFX_DrawSolidRectExBySize",
@@ -678,7 +678,7 @@
       "dh": "961f3b62"
     },
     {
-      "name": "TEXT_DrawPartyMessages",
+      "name": "DrawPartyMessages",
       "address": "0049dee0",
       "lines": [
         {
@@ -688,7 +688,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_DrawPartyMessages",
+        "DrawPartyMessages",
         "SetAndReturnLastFont",
         "GetUIFlag",
         "strlen",
@@ -706,7 +706,7 @@
       "dh": "853c57ed"
     },
     {
-      "name": "TEXT_FindNonOverlappingRect",
+      "name": "sFindNonOverlappingRect",
       "address": "0049e070",
       "lines": [
         {
@@ -716,7 +716,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_FindNonOverlappingRect"
+        "sFindNonOverlappingRect"
       ],
       "usedTypes": [
         "RECT",
@@ -754,7 +754,7 @@
       "namespace": "D2Client::UI::Text"
     },
     {
-      "name": "TEXT_ConvertCharToWideWithLanguage",
+      "name": "sConvertCharToWideWithLanguage",
       "address": "0049e280",
       "lines": [
         {
@@ -764,7 +764,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_ConvertCharToWideWithLanguage",
+        "sConvertCharToWideWithLanguage",
         "GetLanguageCode",
         "win2Unicode"
       ],
@@ -794,7 +794,7 @@
       ]
     },
     {
-      "name": "TEXT_FreeStaticTextBox",
+      "name": "FreeStaticTextBox",
       "address": "0049e300",
       "lines": [
         {
@@ -804,8 +804,8 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_FreeStaticTextBox",
-        "TEXT_FreeTextLineList",
+        "FreeStaticTextBox",
+        "sFreeTextLineList",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -814,7 +814,7 @@
       "dh": "86a9e3c0"
     },
     {
-      "name": "TEXT_DrawAllMessageLog",
+      "name": "DrawAllMessageLog",
       "address": "0049e340",
       "lines": [
         {
@@ -824,7 +824,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_DrawAllMessageLog"
+        "DrawAllMessageLog"
       ],
       "usedTypes": [
         "ScreenMessage_t"
@@ -832,7 +832,7 @@
       "dh": "c2eaf168"
     },
     {
-      "name": "Unreferenced_0049e390",
+      "name": "CalcMessageExpireTime",
       "address": "0049e390",
       "lines": [
         {
@@ -842,13 +842,13 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "Unreferenced_0049e390",
+        "CalcMessageExpireTime",
         "GetTickCount"
       ],
       "dh": "01d0ce73"
     },
     {
-      "name": "TEXT_PrintGameString",
+      "name": "PrintGameString",
       "address": "0049e3a0",
       "lines": [
         {
@@ -858,7 +858,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_PrintGameString",
+        "PrintGameString",
         "AllocClientMemory",
         "GetTickCount",
         "SetAndReturnLastFont",
@@ -870,11 +870,11 @@
         "memset",
         "WideCharToUTF8",
         "GetIgnorelist",
-        "TEXT_InsertScreenMessage",
-        "TEXT_FreeScreenMessage",
+        "InsertScreenMessage",
+        "sFreeScreenMessage",
         "SOUND_PlaySound",
         "GetUIFlag",
-        "TEXT_DrawAllMessageLog"
+        "DrawAllMessageLog"
       ],
       "usedTypes": [
         "D2TextLineStrc",
@@ -900,7 +900,7 @@
       ]
     },
     {
-      "name": "TEXT_PrintPartyMessage",
+      "name": "PrintPartyMessage",
       "address": "0049e5c0",
       "lines": [
         {
@@ -910,7 +910,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_PrintPartyMessage",
+        "PrintPartyMessage",
         "SetAndReturnLastFont",
         "AllocClientMemory",
         "GetTickCount",
@@ -923,10 +923,10 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TEXT_InsertScreenMessage",
-        "TEXT_FreeScreenMessage",
+        "InsertScreenMessage",
+        "sFreeScreenMessage",
         "GetUIFlag",
-        "TEXT_DrawAllMessageLog",
+        "DrawAllMessageLog",
         "SOUND_PlaySound"
       ],
       "usedTypes": [
@@ -951,7 +951,7 @@
       ]
     },
     {
-      "name": "TEXT_SetScrollCompleteCallback",
+      "name": "SetScrollCompleteCallback",
       "address": "0049e7e0",
       "lines": [
         {
@@ -961,7 +961,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_SetScrollCompleteCallback"
+        "SetScrollCompleteCallback"
       ],
       "usedTypes": [
         "pfnTextScrollComplete"
@@ -979,7 +979,7 @@
       ]
     },
     {
-      "name": "TEXT_OnPanelUnregister_NoOp_Unref_0049e7f0",
+      "name": "OnPanelUnregisterNoOp3",
       "address": "0049e7f0",
       "lines": [
         {
@@ -989,12 +989,12 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_OnPanelUnregister_NoOp_Unref_0049e7f0"
+        "OnPanelUnregisterNoOp3"
       ],
       "dh": "85184eff"
     },
     {
-      "name": "TEXT_OnPanelUnregister_NoOp_Unref_0049e800",
+      "name": "OnPanelUnregisterNoOp4",
       "address": "0049e800",
       "lines": [
         {
@@ -1004,12 +1004,12 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_OnPanelUnregister_NoOp_Unref_0049e800"
+        "OnPanelUnregisterNoOp4"
       ],
       "dh": "3225e1f9"
     },
     {
-      "name": "TEXT_SetTextBoxExclusionRect",
+      "name": "SetTextBoxExclusionRect",
       "address": "0049e810",
       "lines": [
         {
@@ -1019,7 +1019,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_SetTextBoxExclusionRect",
+        "SetTextBoxExclusionRect",
         "SELECT_SetExclusionRect",
         "ClearSelectedUnit"
       ],
@@ -1029,7 +1029,7 @@
       "dh": "8c5d815f"
     },
     {
-      "name": "Unreferenced_0049e860",
+      "name": "StopScrollingTextSound",
       "address": "0049e860",
       "lines": [
         {
@@ -1039,14 +1039,14 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "Unreferenced_0049e860",
+        "StopScrollingTextSound",
         "SOUND_StopSound",
         "SOUND_StopChannelGracefully"
       ],
       "dh": "ead65720"
     },
     {
-      "name": "TEXT_GetTextDisplayMode",
+      "name": "GetTextDisplayMode",
       "address": "0049e8a0",
       "lines": [
         {
@@ -1056,7 +1056,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_GetTextDisplayMode"
+        "GetTextDisplayMode"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1064,7 +1064,7 @@
       "dh": "a5d814ae"
     },
     {
-      "name": "TEXT_GetOverheadSpeakerUnit",
+      "name": "GetOverheadSpeakerUnit",
       "address": "0049e8b0",
       "lines": [
         {
@@ -1074,7 +1074,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_GetOverheadSpeakerUnit",
+        "GetOverheadSpeakerUnit",
         "UNITS_FindClientSideUnit"
       ],
       "usedTypes": [
@@ -1083,7 +1083,7 @@
       "dh": "12d3b7c5"
     },
     {
-      "name": "TEXT_FormatEventMessage",
+      "name": "sFormatEventMessage",
       "address": "0049e8f0",
       "lines": [
         {
@@ -1093,7 +1093,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_FormatEventMessage",
+        "sFormatEventMessage",
         "GetRosterByGUID",
         "GetPlayerUnit_UI",
         "GetRosterName",
@@ -1128,7 +1128,7 @@
       ]
     },
     {
-      "name": "TEXT_HandleEventMessagePacket",
+      "name": "HandleEventMessagePacket",
       "address": "0049eb10",
       "lines": [
         {
@@ -1138,13 +1138,13 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_HandleEventMessagePacket",
+        "HandleEventMessagePacket",
         "GetLocaleString",
         "strlen",
         "win2Unicode",
         "strcpy",
         "toUnicode",
-        "TEXT_PrintGameString",
+        "PrintGameString",
         "GetPlayerUnit_UI",
         "GetPlayerRosterName",
         "CONTAINER_InitializeBuffer",
@@ -1152,8 +1152,8 @@
         "MonStatsGetLine",
         "SuperUniquesGetLine",
         "ObjectsGetLine",
-        "TEXT_FormatEventMessage",
-        "TEXT_PrintPartyMessage",
+        "sFormatEventMessage",
+        "PrintPartyMessage",
         "GetCurrentRoom",
         "DrlgEnvInitEnvironment",
         "SetShake",
@@ -1184,7 +1184,7 @@
       ]
     },
     {
-      "name": "TEXT_FreeHoverText",
+      "name": "FreeHoverText",
       "address": "0049f3d0",
       "lines": [
         {
@@ -1194,9 +1194,9 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_FreeHoverText",
+        "FreeHoverText",
         "HoverTextGetTextLineList",
-        "TEXT_FreeTextLineList",
+        "sFreeTextLineList",
         "FreeClientMemory",
         "HoverTextSetTextLineList",
         "Free"
@@ -1214,7 +1214,7 @@
       ]
     },
     {
-      "name": "TEXT_SetUnitHoverText",
+      "name": "sSetUnitHoverText",
       "address": "0049f410",
       "lines": [
         {
@@ -1224,7 +1224,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_SetUnitHoverText",
+        "sSetUnitHoverText",
         "Free",
         "Alloc",
         "SetLanguageCode"
@@ -1256,7 +1256,7 @@
       ]
     },
     {
-      "name": "TEXT_ProcessChatMessage",
+      "name": "ProcessChatMessage",
       "address": "0049f490",
       "lines": [
         {
@@ -1266,23 +1266,23 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_ProcessChatMessage",
+        "ProcessChatMessage",
         "ROSTER_CheckPlayerNotHostile",
         "UNITS_FindClientSideUnit",
         "GetPlayerName",
         "SStrCopy",
         "GetIgnorelist",
-        "TEXT_ConvertCharToWideWithLanguage",
-        "TEXT_PrintGameString",
+        "sConvertCharToWideWithLanguage",
+        "PrintGameString",
         "CONTAINER_InitializeBuffer",
         "win2Unicode",
         "GetLocaleString",
         "sprintf",
-        "UI_RemoveColorCodesFromString",
+        "RemoveColorCodesFromString",
         "strcpy",
         "toUnicode",
         "AppendAsWideChar",
-        "TEXT_SetUnitHoverText",
+        "sSetUnitHoverText",
         "GetLanguageCode",
         "CloseScrollOfWhatever"
       ],
@@ -1304,7 +1304,7 @@
       ]
     },
     {
-      "name": "TEXT_ClearUnitHoverText",
+      "name": "ClearUnitHoverText",
       "address": "0049f8c0",
       "lines": [
         {
@@ -1314,7 +1314,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_ClearUnitHoverText",
+        "ClearUnitHoverText",
         "UNITS_FindClientSideUnit",
         "Free"
       ],
@@ -1331,7 +1331,7 @@
       ]
     },
     {
-      "name": "TEXT_GetOverheadGlobalPointer",
+      "name": "GetOverheadGlobalPointer",
       "address": "0049f900",
       "lines": [
         {
@@ -1341,7 +1341,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_GetOverheadGlobalPointer"
+        "GetOverheadGlobalPointer"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x27_TextStrc"
@@ -1349,7 +1349,7 @@
       "dh": "8b0b3cac"
     },
     {
-      "name": "TEXT_LookupSoundStringIndex",
+      "name": "FindSoundStringIndex",
       "address": "0049f910",
       "lines": [
         {
@@ -1359,7 +1359,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_LookupSoundStringIndex",
+        "FindSoundStringIndex",
         "GetLocaleString"
       ],
       "usedTypes": [
@@ -1375,7 +1375,7 @@
       ]
     },
     {
-      "name": "TEXT_CloseScrollingText",
+      "name": "CloseScrollingText",
       "address": "0049f960",
       "lines": [
         {
@@ -1385,9 +1385,9 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_CloseScrollingText",
+        "CloseScrollingText",
         "SELECT_SetExclusionRect",
-        "TEXT_FreeTextLineList",
+        "sFreeTextLineList",
         "FreeClientMemory",
         "SOUND_StopSound",
         "SOUND_StopChannelGracefully",
@@ -1402,7 +1402,7 @@
       "dh": "342b9b7c"
     },
     {
-      "name": "TEXT_DrawScrollBackground",
+      "name": "DrawScrollBackground",
       "address": "0049fa10",
       "lines": [
         {
@@ -1412,7 +1412,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_DrawScrollBackground",
+        "DrawScrollBackground",
         "DrawSolidRectEx",
         "IMAGE_LoadDC6Ex",
         "memset",
@@ -1426,7 +1426,7 @@
       "dh": "2d1c9e6e"
     },
     {
-      "name": "TEXT_DrawQuestScrollAnimation",
+      "name": "DrawQuestScrollAnimation",
       "address": "0049fba0",
       "lines": [
         {
@@ -1436,10 +1436,10 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_DrawQuestScrollAnimation",
+        "DrawQuestScrollAnimation",
         "GetPlayerUnit_UI",
         "memset",
-        "TEXT_DrawScrollBackground",
+        "DrawScrollBackground",
         "sprintf",
         "IMAGE_LoadDC6Ex",
         "SetAndReturnLastFont",
@@ -1467,7 +1467,7 @@
       ]
     },
     {
-      "name": "TEXT_FreeScrollDC6Images",
+      "name": "FreeScrollDC6Images",
       "address": "0049fe10",
       "lines": [
         {
@@ -1477,13 +1477,13 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_FreeScrollDC6Images",
+        "FreeScrollDC6Images",
         "DC6_FreeAndDelete"
       ],
       "dh": "c9e64fdb"
     },
     {
-      "name": "TEXT_OnEscCloseQuestScroll",
+      "name": "OnEscCloseQuestScroll",
       "address": "0049fe60",
       "lines": [
         {
@@ -1493,10 +1493,10 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_OnEscCloseQuestScroll",
+        "OnEscCloseQuestScroll",
         "SMsgBreakHandlerChain",
         "SetUIFlag",
-        "TEXT_FreeScrollDC6Images"
+        "FreeScrollDC6Images"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -1510,7 +1510,7 @@
       ]
     },
     {
-      "name": "TEXT_OnClickCloseQuestScroll",
+      "name": "OnClickCloseQuestScroll",
       "address": "0049fea0",
       "lines": [
         {
@@ -1520,9 +1520,9 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_OnClickCloseQuestScroll",
+        "OnClickCloseQuestScroll",
         "SetUIFlag",
-        "TEXT_FreeScrollDC6Images",
+        "FreeScrollDC6Images",
         "SMsgBreakHandlerChain",
         "UI_ResetInputState"
       ],
@@ -1538,7 +1538,7 @@
       ]
     },
     {
-      "name": "TEXT_OnPanelUnregister_NoOp",
+      "name": "OnPanelUnregisterNoOp5",
       "address": "0049ff00",
       "lines": [
         {
@@ -1548,12 +1548,12 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_OnPanelUnregister_NoOp"
+        "OnPanelUnregisterNoOp5"
       ],
       "dh": "22231dda"
     },
     {
-      "name": "TEXT_DrawQuestScrollUI",
+      "name": "DrawQuestScrollUI",
       "address": "0049ff10",
       "lines": [
         {
@@ -1563,14 +1563,14 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_DrawQuestScrollUI",
-        "TEXT_DrawQuestScrollAnimation",
-        "TEXT_DrawScrollBackground"
+        "DrawQuestScrollUI",
+        "DrawQuestScrollAnimation",
+        "DrawScrollBackground"
       ],
       "dh": "e401338a"
     },
     {
-      "name": "TEXT_HandleScrollLinePacket",
+      "name": "HandleScrollLinePacket",
       "address": "0049ff60",
       "lines": [
         {
@@ -1580,7 +1580,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_HandleScrollLinePacket"
+        "HandleScrollLinePacket"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x50"
@@ -1594,7 +1594,7 @@
       ]
     },
     {
-      "name": "TEXT_OpenQuestScroll",
+      "name": "OpenQuestScroll",
       "address": "0049ff90",
       "lines": [
         {
@@ -1604,7 +1604,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_OpenQuestScroll",
+        "OpenQuestScroll",
         "SetUIFlag",
         "UI_ResetInputState",
         "NET_D2GS_CLIENT_Send_INT"
@@ -1626,7 +1626,7 @@
       ]
     },
     {
-      "name": "TEXT_IsScrollingTextActive",
+      "name": "IsScrollingTextActive",
       "address": "004a0000",
       "lines": [
         {
@@ -1636,7 +1636,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_IsScrollingTextActive"
+        "IsScrollingTextActive"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1644,7 +1644,7 @@
       "dh": "579d9051"
     },
     {
-      "name": "TEXT_FreeChatAndLogMessages",
+      "name": "FreeChatAndLogMessages",
       "address": "004a0010",
       "lines": [
         {
@@ -1654,13 +1654,13 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_FreeChatAndLogMessages",
-        "TEXT_FreeAllScreenMessages"
+        "FreeChatAndLogMessages",
+        "FreeAllScreenMessages"
       ],
       "dh": "c145ac1f"
     },
     {
-      "name": "TEXT_CloseMessageLogDialog",
+      "name": "CloseMessageLogDialog",
       "address": "004a0030",
       "lines": [
         {
@@ -1670,13 +1670,13 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_CloseMessageLogDialog",
+        "CloseMessageLogDialog",
         "SetUIFlag"
       ],
       "dh": "7255a587"
     },
     {
-      "name": "TEXT_OpenMessageLogDialog",
+      "name": "OpenMessageLogDialog",
       "address": "004a0050",
       "lines": [
         {
@@ -1686,16 +1686,16 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_OpenMessageLogDialog",
+        "OpenMessageLogDialog",
         "AllocDialogStrc",
-        "DIALOG_SetHighlightStyle",
+        "SetHighlightStyle",
         "GetLocaleString",
         "AddStringData",
         "SMemAlloc",
         "Constructor",
         "AllocDialogSub",
-        "TEXT_DrawAllMessageLog",
-        "DIALOG_SetSelectedLine"
+        "DrawAllMessageLog",
+        "SetSelectedLine"
       ],
       "usedTypes": [
         "ListBoxWrapper",
@@ -1708,7 +1708,7 @@
       "dh": "1c2ece94"
     },
     {
-      "name": "TEXT_DestroyMessageLogDialog",
+      "name": "FreeMessageLogDialog",
       "address": "004a01a0",
       "lines": [
         {
@@ -1718,13 +1718,13 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_DestroyMessageLogDialog",
+        "FreeMessageLogDialog",
         "FreeDialogStrc"
       ],
       "dh": "95fd9e49"
     },
     {
-      "name": "TEXT_ClearChatMessages",
+      "name": "ClearChatMessages",
       "address": "004a01e0",
       "lines": [
         {
@@ -1734,12 +1734,12 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_ClearChatMessages"
+        "ClearChatMessages"
       ],
       "dh": "982758ae"
     },
     {
-      "name": "TEXT_SetUnitOverheadFromSoundTable",
+      "name": "SetUnitOverheadFromSoundTable",
       "address": "004a0200",
       "lines": [
         {
@@ -1749,10 +1749,10 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_SetUnitOverheadFromSoundTable",
+        "SetUnitOverheadFromSoundTable",
         "GetLanguageCode",
         "sprintf",
-        "TEXT_SetUnitHoverText"
+        "sSetUnitHoverText"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1771,7 +1771,7 @@
       ]
     },
     {
-      "name": "TEXT_CloseMessageUI",
+      "name": "CloseMessageUI",
       "address": "004a02f0",
       "lines": [
         {
@@ -1781,13 +1781,13 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_CloseMessageUI",
+        "CloseMessageUI",
         "SetUIFlag"
       ],
       "dh": "b6ea3284"
     },
     {
-      "name": "TEXT_ParseMultilineString",
+      "name": "ParseMultilineString",
       "address": "004a0320",
       "lines": [
         {
@@ -1797,7 +1797,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_ParseMultilineString",
+        "ParseMultilineString",
         "memset",
         "AllocClientMemory",
         "strlen",
@@ -1828,7 +1828,7 @@
       ]
     },
     {
-      "name": "TEXT_AllocTextBox",
+      "name": "AllocTextBox",
       "address": "004a05e0",
       "lines": [
         {
@@ -1838,12 +1838,12 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_AllocTextBox",
+        "AllocTextBox",
         "AllocClientMemory",
         "WordWrapString",
-        "TEXT_RecalcTextBoxDimensions",
+        "sRecalcTextBoxDimensions",
         "SetAndReturnLastFont",
-        "TEXT_ParseMultilineString"
+        "ParseMultilineString"
       ],
       "usedTypes": [
         "D2TextBoxStrc",
@@ -1864,7 +1864,7 @@
       ]
     },
     {
-      "name": "TEXT_FreeEverything",
+      "name": "FreeEverything",
       "address": "004a0680",
       "lines": [
         {
@@ -1874,14 +1874,14 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_FreeEverything",
+        "FreeEverything",
         "FreeTxtMessageForPacket0x27",
-        "TEXT_FreeTextLineList",
+        "sFreeTextLineList",
         "FreeClientMemory",
         "FreeDialogStrc",
-        "TEXT_FreeScrollDC6Images",
+        "FreeScrollDC6Images",
         "SELECT_SetExclusionRect",
-        "TEXT_FreeAllScreenMessages"
+        "FreeAllScreenMessages"
       ],
       "usedTypes": [
         "D2TextBoxStrc"
@@ -1889,7 +1889,7 @@
       "dh": "e8813831"
     },
     {
-      "name": "TEXT_UpdateScrollingText",
+      "name": "sUpdateScrollingText",
       "address": "004a0770",
       "lines": [
         {
@@ -1899,15 +1899,15 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_UpdateScrollingText",
+        "sUpdateScrollingText",
         "GetMasterVolume",
         "SOUND_GetSoundByIndex",
-        "TEXT_DrawScrollingTextBox",
-        "TEXT_FreeTextBox",
+        "sDrawScrollingTextBox",
+        "FreeTextBox",
         "SELECT_SetExclusionRect",
-        "TEXT_CloseScrollingText",
-        "NPCMENU_CloseScrollAndInteraction",
-        "UI_UpdateCursorAnimationTimer",
+        "CloseScrollingText",
+        "CloseScrollAndInteraction",
+        "UpdateCursorAnimationTimer",
         "GetHwnd",
         "MESSAGE_UnregisterEventHandlerBatch"
       ],
@@ -1928,7 +1928,7 @@
       ]
     },
     {
-      "name": "TEXT_CloseNpcInteraction",
+      "name": "CloseNpcInteraction",
       "address": "004a0880",
       "lines": [
         {
@@ -1938,15 +1938,15 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_CloseNpcInteraction",
-        "NPCMENU_CloseScrollAndInteraction",
-        "UI_UpdateCursorAnimationTimer",
-        "TEXT_CloseScrollingText"
+        "CloseNpcInteraction",
+        "CloseScrollAndInteraction",
+        "UpdateCursorAnimationTimer",
+        "CloseScrollingText"
       ],
       "dh": "73c82e26"
     },
     {
-      "name": "TEXT_HandleEscapeKey",
+      "name": "HandleEscapeKey",
       "address": "004a08c0",
       "lines": [
         {
@@ -1956,16 +1956,16 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_HandleEscapeKey",
-        "TEXT_CloseScrollingText",
-        "NPCMENU_CloseScrollAndInteraction",
-        "UI_UpdateCursorAnimationTimer",
+        "HandleEscapeKey",
+        "CloseScrollingText",
+        "CloseScrollAndInteraction",
+        "UpdateCursorAnimationTimer",
         "GetHwnd",
         "MESSAGE_UnregisterEventHandlerBatch",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TEXT_FreeTextBox",
+        "FreeTextBox",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -1974,7 +1974,7 @@
       "dh": "a2b20edb"
     },
     {
-      "name": "TEXT_DrawUnitOverheadText",
+      "name": "sDrawUnitOverheadText",
       "address": "004a0a00",
       "lines": [
         {
@@ -1984,17 +1984,17 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_DrawUnitOverheadText",
+        "sDrawUnitOverheadText",
         "GetExpireFrame",
         "Free",
         "SetAndReturnLastFont",
         "AllocClientMemory",
         "WordWrapString",
-        "TEXT_RecalcTextBoxDimensions",
-        "TEXT_FindNonOverlappingRect",
-        "TEXT_FreeTextLineList",
+        "sRecalcTextBoxDimensions",
+        "sFindNonOverlappingRect",
+        "sFreeTextLineList",
         "FreeClientMemory",
-        "TEXT_DrawTextBoxWithBorderCheck"
+        "sDrawTextBoxWithBorderCheck"
       ],
       "usedTypes": [
         "D2HoverTextStrc",
@@ -2028,7 +2028,7 @@
       ]
     },
     {
-      "name": "TEXT_DrawMonsterHoverText",
+      "name": "DrawMonsterHoverText",
       "address": "004a0b30",
       "lines": [
         {
@@ -2038,18 +2038,18 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_DrawMonsterHoverText",
+        "DrawMonsterHoverText",
         "GetScreenCoords",
-        "DRAW_GetTypeOfBorder",
+        "DrawGetTypeOfBorder",
         "TextCopyHoverMessageString",
         "GetLocaleString",
         "CONTAINER_InitializeBuffer",
         "memset",
         "strlen",
         "strncpy",
-        "TEXT_DrawUnitOverheadText",
+        "sDrawUnitOverheadText",
         "GetLanguageCode",
-        "TEXT_ConvertCharToWideWithLanguage"
+        "sConvertCharToWideWithLanguage"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -2067,7 +2067,7 @@
       ]
     },
     {
-      "name": "TEXT_DrawObjectHoverText",
+      "name": "DrawObjectHoverText",
       "address": "004a0d20",
       "lines": [
         {
@@ -2077,16 +2077,16 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_DrawObjectHoverText",
+        "DrawObjectHoverText",
         "GetScreenCoords",
-        "DRAW_GetTypeOfBorder",
+        "DrawGetTypeOfBorder",
         "TextCopyHoverMessageString",
         "GetLocaleString",
         "CONTAINER_InitializeBuffer",
         "memset",
         "strlen",
         "strncpy",
-        "TEXT_DrawUnitOverheadText"
+        "sDrawUnitOverheadText"
       ],
       "usedTypes": [
         "D2HoverTextStrc",
@@ -2104,7 +2104,7 @@
       ]
     },
     {
-      "name": "TEXT_DrawMessageLogAndOverhead",
+      "name": "DrawMessageLogAndOverhead",
       "address": "004a0e70",
       "lines": [
         {
@@ -2114,30 +2114,30 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_DrawMessageLogAndOverhead",
+        "DrawMessageLogAndOverhead",
         "VIEW_GetViewRect",
         "GetCenterXY",
         "CUNIT_IterateServerUnitsWithCallback",
         "CUNIT_IterateMissilesWithCallback",
         "CUNIT_IterateItemsWithCallback",
-        "TEXT_UpdateScrollingText",
+        "sUpdateScrollingText",
         "UNITS_FindClientSideUnit",
         "IsPlayerDead",
         "NET_D2GS_CLIENT_Send_INT_INT",
-        "NPCMENU_ClearHireListAndStopNpcSound",
-        "TEXT_CloseNpcInteraction",
+        "ClearHireListAndStopNpcSound",
+        "CloseNpcInteraction",
         "GetHwnd",
         "MESSAGE_UnregisterEventHandlerBatch",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTickCount",
-        "TEXT_DrawTextBoxWithBorderCheck",
-        "TEXT_FreeStaticTextBox",
+        "sDrawTextBoxWithBorderCheck",
+        "FreeStaticTextBox",
         "GetUIFlag",
-        "TEXT_DrawChatMessages",
-        "TEXT_DrawPartyMessages",
-        "DIALOG_DrawBackground"
+        "DrawChatMessages",
+        "DrawPartyMessages",
+        "DrawBackground"
       ],
       "usedTypes": [
         "D2GameViewStrc",
@@ -2154,7 +2154,7 @@
       ]
     },
     {
-      "name": "TEXT_ShowNpcDialog",
+      "name": "ShowNpcDialog",
       "address": "004a10e0",
       "lines": [
         {
@@ -2164,20 +2164,20 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_ShowNpcDialog",
+        "ShowNpcDialog",
         "UI_ResetInputState",
         "SOUND_StopSound",
         "SOUND_StopChannelGracefully",
-        "TEXT_FreeTextLineList",
+        "sFreeTextLineList",
         "FreeClientMemory",
         "UNITS_FindClientSideUnit",
         "NET_D2GS_CLIENT_Send_INT_INT",
-        "NPCMENU_ClearHireListAndStopNpcSound",
+        "ClearHireListAndStopNpcSound",
         "SELECT_SetExclusionRect",
         "ClearSelectedUnit",
         "SetAndReturnLastFont",
         "GetLocaleString",
-        "TEXT_AllocTextBox",
+        "AllocTextBox",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -2216,7 +2216,7 @@
       ]
     },
     {
-      "name": "TEXT_ShowScrollingText",
+      "name": "ShowScrollingText",
       "address": "004a1320",
       "lines": [
         {
@@ -2226,7 +2226,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_ShowScrollingText",
+        "ShowScrollingText",
         "UI_ResetInputState",
         "SOUND_StopSound",
         "SOUND_StopChannelGracefully",
@@ -2234,7 +2234,7 @@
         "ClearSelectedUnit",
         "SetAndReturnLastFont",
         "GetLocaleString",
-        "TEXT_AllocTextBox",
+        "AllocTextBox",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -2270,7 +2270,7 @@
       ]
     },
     {
-      "name": "TEXT_ShowStaticTextPopup",
+      "name": "ShowStaticTextPopup",
       "address": "004a1510",
       "lines": [
         {
@@ -2280,14 +2280,14 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_ShowStaticTextPopup",
-        "TEXT_FreeTextLineList",
+        "ShowStaticTextPopup",
+        "sFreeTextLineList",
         "FreeClientMemory",
         "GetLocaleString",
         "SetAndReturnLastFont",
         "AllocClientMemory",
         "WordWrapString",
-        "TEXT_RecalcTextBoxDimensions",
+        "sRecalcTextBoxDimensions",
         "strlen",
         "GetTickCount"
       ],
@@ -2307,7 +2307,7 @@
       ]
     },
     {
-      "name": "TEXT_HandleOverheadTextPacket",
+      "name": "HandleOverheadTextPacket",
       "address": "004a1600",
       "lines": [
         {
@@ -2317,7 +2317,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_HandleOverheadTextPacket",
+        "HandleOverheadTextPacket",
         "UNITS_FindClientSideUnit",
         "Free",
         "sprintf",
@@ -2326,8 +2326,8 @@
         "AllocTxtMessageForPacket0x27",
         "StoreMessages",
         "SortMessageList",
-        "TEXT_ShowStaticTextPopup",
-        "TEXT_ShowScrollingText"
+        "ShowStaticTextPopup",
+        "ShowScrollingText"
       ],
       "usedTypes": [
         "D2GSPacketSrv0x27",
@@ -2343,7 +2343,7 @@
       ]
     },
     {
-      "name": "TEXT_CloseNpcDialog",
+      "name": "CloseNpcDialog",
       "address": "004a1730",
       "lines": [
         {
@@ -2353,23 +2353,23 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_CloseNpcDialog",
-        "TEXT_CloseScrollingText",
+        "CloseNpcDialog",
+        "CloseScrollingText",
         "FreeTxtMessageForPacket0x27"
       ],
       "dh": "d17bce37"
     },
     {
-      "name": "TEXT_HandleEscapeKey_Thunk",
+      "name": "HandleEscapeKeyThunk",
       "address": "004a1760",
       "lines": [],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "TEXT_HandleEscapeKey"
+        "HandleEscapeKey"
       ]
     },
     {
-      "name": "INPUT_TextDismiss",
+      "name": "InputTextDismiss",
       "address": "004a1770",
       "lines": [
         {
@@ -2379,10 +2379,10 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "INPUT_TextDismiss",
+        "InputTextDismiss",
         "GetTickCount",
         "SMsgBreakHandlerChain",
-        "TEXT_HandleEscapeKey"
+        "HandleEscapeKey"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -2396,7 +2396,7 @@
       ]
     },
     {
-      "name": "INPUT_TextClickHandler",
+      "name": "InputTextClickHandler",
       "address": "004a17d0",
       "lines": [
         {
@@ -2406,11 +2406,11 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "INPUT_TextClickHandler",
+        "InputTextClickHandler",
         "GetSelectedUnit",
         "UNITS_FindClientSideUnit",
         "SMsgBreakHandlerChain",
-        "INPUT_TextDismiss"
+        "InputTextDismiss"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -2425,7 +2425,7 @@
       ]
     },
     {
-      "name": "INPUT_TextKeyHandler",
+      "name": "InputTextKeyHandler",
       "address": "004a1870",
       "lines": [
         {
@@ -2435,10 +2435,10 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "INPUT_TextKeyHandler",
-        "CMD_IsCommandBound",
-        "CMD_GetKeyForCommand",
-        "INPUT_TextDismiss"
+        "InputTextKeyHandler",
+        "IsCommandBound",
+        "GetKeyForCommand",
+        "InputTextDismiss"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -2454,7 +2454,7 @@
       ]
     },
     {
-      "name": "INPUT_TextKeyFilter",
+      "name": "InputTextKeyFilter",
       "address": "004a18c0",
       "lines": [
         {
@@ -2464,8 +2464,8 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "INPUT_TextKeyFilter",
-        "INPUT_TextKeyHandler"
+        "InputTextKeyFilter",
+        "InputTextKeyHandler"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -2479,7 +2479,7 @@
       ]
     },
     {
-      "name": "_unwindfunclet$?TEXT_OpenMessageLogDialog@Text@UI@D2Client@@YGXXZ$0",
+      "name": "_unwindfunclet$?OpenMessageLogDialog@Text@UI@D2Client@@YGXXZ$0",
       "address": "006ca070",
       "lines": [
         {
@@ -2490,7 +2490,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?TEXT_OpenMessageLogDialog@Text@UI@D2Client@@YGXXZ",
+      "name": "_ehhandler$?OpenMessageLogDialog@Text@UI@D2Client@@YGXXZ",
       "address": "006ca07b",
       "lines": [
         {
@@ -2501,7 +2501,7 @@
       "namespace": ""
     },
     {
-      "name": "StaticInit_gnTextBoxExclusionX",
+      "name": "StaticInitGnTextBoxExclusionX",
       "address": "006cac10",
       "lines": [
         {
@@ -2511,7 +2511,7 @@
       ],
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
-        "StaticInit_gnTextBoxExclusionX"
+        "StaticInitGnTextBoxExclusionX"
       ],
       "dh": "c6a7b859"
     }

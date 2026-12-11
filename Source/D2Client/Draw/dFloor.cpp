@@ -389,7 +389,7 @@ void __thiscall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, D2GameView
     pDrawFloor->bWeatherSplashEnabled = 0;
     pDrawFloor->nRecordingRelated = 0;
     pDrawFloor->uWeatherRelated = (int)(D2Client::Draw::Weather::WEATHER_FloatPassthrough() * 1000.0);
-    uint32_t nBorderType = UI::Path::DRAW_GetTypeOfBorder();
+    uint32_t nBorderType = UI::Path::DrawGetTypeOfBorder();
     pDrawFloor->nWindowBorderType = nBorderType;
     pDrawFloor->pGameView = pGameView;
 
@@ -505,7 +505,7 @@ void __fastcall dRoofDraw(D2GameViewStrc * pGameView) {
     int nOffsetX = 0x50 - pGameView->nCenterX;
     int nOffsetY = -0x50 - pGameView->nCenterY;
     uint32_t nCellCount = pGameView->sWall2.nWall2GridDim * pGameView->sWall2.nWall2GridDim;
-    uint32_t nBorderType = UI::Path::DRAW_GetTypeOfBorder();
+    uint32_t nBorderType = UI::Path::DrawGetTypeOfBorder();
     D2GfxLightExStrc aRoofLightGrid8x8[64];
     D2GfxLightExStrc aRoofLightGrid6x6[36];
 

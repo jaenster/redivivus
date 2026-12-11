@@ -46,33 +46,33 @@ struct D2TextLineStrc;
 #define D2_DEFINED_D2ScreenMessageListStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ScreenMessageListStrc {
     /* 0x00 */ struct ScreenMessage_t * pHead; // singly linked via ScreenMessage_t+0x22
-    /* 0x04 */ uint16_t nCount; // word; TEXT_FreeAllScreenMessages asserts it equals the freed count
+    /* 0x04 */ uint16_t nCount; // word; FreeAllScreenMessages asserts it equals the freed count
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2ScreenMessageListStrc
 #ifndef D2_DEFINED_D2TextBoxStrc
 #define D2_DEFINED_D2TextBoxStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2TextBoxStrc {
-    /* 0x00 */ struct D2TextLineStrc * pLineList; // head of the 8-byte line nodes {WCHAR *pwszLine; next} from TEXT_ParseMultilineString / WordWrapString; freed by TEXT_FreeTextLineList
-    /* 0x04 */ int nLineCount; // line count written by TEXT_ParseMultilineString / WordWrapString
-    /* 0x08 */ int unk0x08; // zeroed by TEXT_RecalcTextBoxDimensions
-    /* 0x0C */ int nScrollRateCopy; // TEXT_RecalcTextBoxDimensions copies nScrollRate here (+8 is zeroed beside it)
-    /* 0x10 */ uint16_t nWidth; // widest line + 0x14 (TEXT_RecalcTextBoxDimensions), 0x145 before the recalc
-    /* 0x12 */ uint16_t nHeight; // nLineCount*0xf + 6 (TEXT_RecalcTextBoxDimensions), 0x70 before the recalc
-    /* 0x14 */ uint16_t nScrollRate; // first text line parsed as a number by TEXT_ParseMultilineString (8 when it is not numeric)
-    /* 0x16 */ int nState; // 0 scrolling (TEXT_ShowScrollingText/ShowNpcDialog), 1 static popup (TEXT_ShowStaticTextPopup), 2 closing (TEXT_UpdateScrollingText)
-    /* 0x1A */ uint32_t dwUnused1A; // zeroed by TEXT_AllocTextBox (non-wrap path); no reader found in the Text module
-    /* 0x1E */ uint32_t dwUnused1E; // zeroed by TEXT_AllocTextBox (non-wrap path); no reader found in the Text module
-    /* 0x22 */ uint32_t dwUnused22; // zeroed by TEXT_AllocTextBox (non-wrap path); no reader found in the Text module
-    /* 0x26 */ uint32_t dwUnused26; // zeroed by TEXT_AllocTextBox (non-wrap path); no reader found in the Text module
-    /* 0x2A */ uint16_t wUnused2A; // zeroed by TEXT_AllocTextBox (non-wrap path); no reader found in the Text module
+    /* 0x00 */ struct D2TextLineStrc * pLineList; // head of the 8-byte line nodes {WCHAR *pwszLine; next} from ParseMultilineString / WordWrapString; freed by sFreeTextLineList
+    /* 0x04 */ int nLineCount; // line count written by ParseMultilineString / WordWrapString
+    /* 0x08 */ int unk0x08; // zeroed by sRecalcTextBoxDimensions
+    /* 0x0C */ int nScrollRateCopy; // sRecalcTextBoxDimensions copies nScrollRate here (+8 is zeroed beside it)
+    /* 0x10 */ uint16_t nWidth; // widest line + 0x14 (sRecalcTextBoxDimensions), 0x145 before the recalc
+    /* 0x12 */ uint16_t nHeight; // nLineCount*0xf + 6 (sRecalcTextBoxDimensions), 0x70 before the recalc
+    /* 0x14 */ uint16_t nScrollRate; // first text line parsed as a number by ParseMultilineString (8 when it is not numeric)
+    /* 0x16 */ int nState; // 0 scrolling (ShowScrollingText/ShowNpcDialog), 1 static popup (ShowStaticTextPopup), 2 closing (sUpdateScrollingText)
+    /* 0x1A */ uint32_t dwUnused1A; // zeroed by AllocTextBox (non-wrap path); no reader found in the Text module
+    /* 0x1E */ uint32_t dwUnused1E; // zeroed by AllocTextBox (non-wrap path); no reader found in the Text module
+    /* 0x22 */ uint32_t dwUnused22; // zeroed by AllocTextBox (non-wrap path); no reader found in the Text module
+    /* 0x26 */ uint32_t dwUnused26; // zeroed by AllocTextBox (non-wrap path); no reader found in the Text module
+    /* 0x2A */ uint16_t wUnused2A; // zeroed by AllocTextBox (non-wrap path); no reader found in the Text module
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2TextBoxStrc
 #ifndef D2_DEFINED_D2TextLineStrc
 #define D2_DEFINED_D2TextLineStrc
 struct D2TextLineStrc {
-    /* 0x00 */ uint16_t * wszLine; // line text; TEXT_FreeTextLineList frees it before the node
+    /* 0x00 */ uint16_t * wszLine; // line text; sFreeTextLineList frees it before the node
     /* 0x04 */ struct D2TextLineStrc * pNext; // next line
 };
 
@@ -82,7 +82,7 @@ struct D2TextLineStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) ScreenMessage_t {
     /* 0x00 */ uint16_t * apwszLines[6]; // Array of up to 6 wide string pointers (one per display line)
     /* 0x18 */ uint16_t nLineCount; // Number of active lines in apwszLines
-    /* 0x1A */ int color; // text colour passed to D2WinFontDrawText; TEXT_AllocScreenMessage copies the dword at +0x1a
+    /* 0x1A */ int color; // text colour passed to D2WinFontDrawText; AllocScreenMessage copies the dword at +0x1a
     /* 0x1E */ uint32_t dwMessageExpiration; // tick when the message expires; set to GetTickCount()+10000
     /* 0x22 */ struct ScreenMessage_t * pNext; // next message; every list walk reads +0x22
 }; D2_PACKED_END
@@ -111,85 +111,85 @@ namespace D2Client::UI::Text {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __fastcall DRAW_SetMouseWorldOffsets(int nXOffset, int nYOffset);
-void __stdcall thunk_TEXT_ClearChatMessages();
-void __fastcall RENDERING_SetCurrentEngineAndIndex(int32_t nEngine, uint32_t nIndex);
-void __stdcall TEXT_OnPanelUnregister_NoOp_Unref_004967e0();
-void __stdcall TEXT_OnPanelUnregister_NoOp_Unref_00496980();
-struct D2GSPacketSrv0x27_TextStrc * __stdcall PARTY_GetPanelInvGoldBtn();
-void __stdcall TEXT_FreeTextBox(struct D2TextBoxStrc * pTextBox);
-void __stdcall TEXT_InitTextDisplaySettings();
-void __stdcall TEXT_FreeAllScreenMessages(struct D2ScreenMessageListStrc * pList);
-void __fastcall TEXT_SetTextDisplayMode(int32_t nDisplayMode);
-int __fastcall Unreferenced_0049d590(int nValue);
-void __fastcall TEXT_DrawTextBoxAtPosition(struct D2TextBoxStrc * pTextBox, int32_t nScreenX, int32_t nScreenY);
-void __stdcall TEXT_OnClickCloseNpcDialog(struct D2UIMouseMsgStrc * pMsg);
-void __fastcall TEXT_SetNpcMenuSelection(struct D2UnitStrc * pUnit);
-void __stdcall TEXT_ClearNpcMenuSelection();
-void __fastcall Unreferenced_0049da60(int bRegister);
-int __fastcall Unreferenced_0049dac0(uint8_t * pData);
-int __fastcall Unreferenced_0049dae0(struct D2TextBoxStrc * pTextBox, struct D2CoordStrc * pCoord);
-struct ScreenMessage_t * __fastcall TEXT_AllocScreenMessage(struct ScreenMessage_t * ppwszText);
-void __fastcall TEXT_InsertScreenMessage(struct ScreenMessage_t * ppwszText);
-void __stdcall TEXT_DrawChatMessages();
-void __stdcall TEXT_DrawPartyMessages();
-void __stdcall TEXT_FreeStaticTextBox();
-void __stdcall TEXT_DrawAllMessageLog();
-int Unreferenced_0049e390();
-void __fastcall TEXT_PrintGameString(uint16_t * wMessage, uint8_t nColor);
-void __fastcall TEXT_PrintPartyMessage(uint16_t * wszText, uint8_t byColor);
-void __fastcall TEXT_SetScrollCompleteCallback(pfnTextScrollComplete pfnCallback, void * pUserParam);
-void __stdcall TEXT_OnPanelUnregister_NoOp_Unref_0049e7f0();
-void __stdcall TEXT_OnPanelUnregister_NoOp_Unref_0049e800();
-void __stdcall TEXT_SetTextBoxExclusionRect();
-void Unreferenced_0049e860();
-uint32_t __stdcall TEXT_GetTextDisplayMode();
-struct D2UnitStrc * __stdcall TEXT_GetOverheadSpeakerUnit();
+void __fastcall DrawSetMouseWorldOffsets(int nXOffset, int nYOffset);
+void __stdcall ClearChatMessagesThunk();
+void __fastcall RenderingSetCurrentEngineAndIndex(int32_t nEngine, uint32_t nIndex);
+void __stdcall OnPanelUnregisterNoOp();
+void __stdcall OnPanelUnregisterNoOp2();
+struct D2GSPacketSrv0x27_TextStrc * __stdcall PartyGetPanelInvGoldBtn();
+void __stdcall FreeTextBox(struct D2TextBoxStrc * pTextBox);
+void __stdcall InitTextDisplaySettings();
+void __stdcall FreeAllScreenMessages(struct D2ScreenMessageListStrc * pList);
+void __fastcall SetTextDisplayMode(int32_t nDisplayMode);
+int __fastcall Unknown1(int nValue);
+void __fastcall DrawTextBoxAtPosition(struct D2TextBoxStrc * pTextBox, int32_t nScreenX, int32_t nScreenY);
+void __stdcall OnClickCloseNpcDialog(struct D2UIMouseMsgStrc * pMsg);
+void __fastcall SetNpcMenuSelection(struct D2UnitStrc * pUnit);
+void __stdcall ClearNpcMenuSelection();
+void __fastcall SetTextEventHandlersRegistered(int bRegister);
+int __fastcall Unknown2(uint8_t * pData);
+int __fastcall CalcOverheadTextBoxPosition(struct D2TextBoxStrc * pTextBox, struct D2CoordStrc * pCoord);
+struct ScreenMessage_t * __fastcall AllocScreenMessage(struct ScreenMessage_t * ppwszText);
+void __fastcall InsertScreenMessage(struct ScreenMessage_t * ppwszText);
+void __stdcall DrawChatMessages();
+void __stdcall DrawPartyMessages();
+void __stdcall FreeStaticTextBox();
+void __stdcall DrawAllMessageLog();
+int CalcMessageExpireTime();
+void __fastcall PrintGameString(uint16_t * wMessage, uint8_t nColor);
+void __fastcall PrintPartyMessage(uint16_t * wszText, uint8_t byColor);
+void __fastcall SetScrollCompleteCallback(pfnTextScrollComplete pfnCallback, void * pUserParam);
+void __stdcall OnPanelUnregisterNoOp3();
+void __stdcall OnPanelUnregisterNoOp4();
+void __stdcall SetTextBoxExclusionRect();
+void StopScrollingTextSound();
+uint32_t __stdcall GetTextDisplayMode();
+struct D2UnitStrc * __stdcall GetOverheadSpeakerUnit();
 // Handles the 0x5a event message packet: switches on pMessageCtx->nMessageType, formats the localized message from the packet's names and argument, and prints it in pMessageCtx->nColor. pEventData is the format argument for message type 0x12, which also shakes the view and plays sound 0x1220.
-void __fastcall TEXT_HandleEventMessagePacket(struct D2Packet0x5aEventStructure * pMessageCtx);
-void __fastcall TEXT_FreeHoverText(struct D2HoverTextStrc * pHover);
+void __fastcall HandleEventMessagePacket(struct D2Packet0x5aEventStructure * pMessageCtx);
+void __fastcall FreeHoverText(struct D2HoverTextStrc * pHover);
 // Converts and displays game message - handles player names, ignore lists, colored text formatting
-void __fastcall TEXT_ProcessChatMessage(struct MessageStrc * pMessage);
-void __fastcall TEXT_ClearUnitHoverText(struct D2GSPacketSrv0x76 * pPacket);
-struct D2GSPacketSrv0x27_TextStrc * __stdcall TEXT_GetOverheadGlobalPointer();
-uint16_t * __fastcall TEXT_LookupSoundStringIndex(uint16_t nSoundId);
-void __stdcall TEXT_CloseScrollingText();
-void __stdcall TEXT_DrawScrollBackground();
-void __stdcall TEXT_DrawQuestScrollAnimation(int32_t bDraw);
-void __stdcall TEXT_FreeScrollDC6Images();
-void __stdcall TEXT_OnEscCloseQuestScroll(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall TEXT_OnClickCloseQuestScroll(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall TEXT_OnPanelUnregister_NoOp();
-void __stdcall TEXT_DrawQuestScrollUI();
-void __fastcall TEXT_HandleScrollLinePacket(struct D2GSPacketSrv0x50 * pPacket);
-void __fastcall TEXT_OpenQuestScroll(struct D2UnitStrc * pUnit, struct D2ItemsTxt * pTextBlock);
-uint32_t __stdcall TEXT_IsScrollingTextActive();
-void __stdcall TEXT_FreeChatAndLogMessages();
-int __stdcall TEXT_CloseMessageLogDialog();
-void __stdcall TEXT_OpenMessageLogDialog();
-void __stdcall TEXT_DestroyMessageLogDialog();
-void __stdcall TEXT_ClearChatMessages();
-void __fastcall TEXT_SetUnitOverheadFromSoundTable(struct D2UnitStrc * pUnitAnim, uint32_t nSoundId);
-void __stdcall TEXT_CloseMessageUI();
-struct D2TextLineStrc * __stdcall TEXT_ParseMultilineString(uint16_t * pwszInput, int * pnLineCount, uint16_t * pnScrollRate);
-struct D2TextBoxStrc * __fastcall TEXT_AllocTextBox(uint16_t * wszText, int32_t nWrapMode);
-void __stdcall TEXT_FreeEverything();
-void __stdcall TEXT_CloseNpcInteraction();
-int __stdcall TEXT_HandleEscapeKey();
-void __fastcall TEXT_DrawMonsterHoverText(struct D2UnitStrc * pUnit);
-void __fastcall TEXT_DrawObjectHoverText(struct D2UnitStrc * pUnit);
-void __fastcall TEXT_DrawMessageLogAndOverhead(struct D2GameViewStrc * pGameView);
-void __fastcall TEXT_ShowNpcDialog(struct D2UnitStrc * pUnit, uint16_t wDialogStringId, uint32_t dwUnused);
-void __fastcall TEXT_ShowScrollingText(uint16_t wDialogStringId, int32_t bAlignToPanel, int32_t bShowImage);
-void __fastcall TEXT_ShowStaticTextPopup(uint16_t wStringId);
-void __fastcall TEXT_HandleOverheadTextPacket(struct D2GSPacketSrv0x27 * pPacket);
-void __stdcall TEXT_CloseNpcDialog();
-int __stdcall TEXT_HandleEscapeKey_Thunk();
-void __stdcall INPUT_TextDismiss(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_TextClickHandler(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_TextKeyHandler(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_TextKeyFilter(struct D2UIMouseMsgStrc * pMsg);
-void StaticInit_gnTextBoxExclusionX();
+void __fastcall ProcessChatMessage(struct MessageStrc * pMessage);
+void __fastcall ClearUnitHoverText(struct D2GSPacketSrv0x76 * pPacket);
+struct D2GSPacketSrv0x27_TextStrc * __stdcall GetOverheadGlobalPointer();
+uint16_t * __fastcall FindSoundStringIndex(uint16_t nSoundId);
+void __stdcall CloseScrollingText();
+void __stdcall DrawScrollBackground();
+void __stdcall DrawQuestScrollAnimation(int32_t bDraw);
+void __stdcall FreeScrollDC6Images();
+void __stdcall OnEscCloseQuestScroll(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall OnClickCloseQuestScroll(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall OnPanelUnregisterNoOp5();
+void __stdcall DrawQuestScrollUI();
+void __fastcall HandleScrollLinePacket(struct D2GSPacketSrv0x50 * pPacket);
+void __fastcall OpenQuestScroll(struct D2UnitStrc * pUnit, struct D2ItemsTxt * pTextBlock);
+uint32_t __stdcall IsScrollingTextActive();
+void __stdcall FreeChatAndLogMessages();
+int __stdcall CloseMessageLogDialog();
+void __stdcall OpenMessageLogDialog();
+void __stdcall FreeMessageLogDialog();
+void __stdcall ClearChatMessages();
+void __fastcall SetUnitOverheadFromSoundTable(struct D2UnitStrc * pUnitAnim, uint32_t nSoundId);
+void __stdcall CloseMessageUI();
+struct D2TextLineStrc * __stdcall ParseMultilineString(uint16_t * pwszInput, int * pnLineCount, uint16_t * pnScrollRate);
+struct D2TextBoxStrc * __fastcall AllocTextBox(uint16_t * wszText, int32_t nWrapMode);
+void __stdcall FreeEverything();
+void __stdcall CloseNpcInteraction();
+int __stdcall HandleEscapeKey();
+void __fastcall DrawMonsterHoverText(struct D2UnitStrc * pUnit);
+void __fastcall DrawObjectHoverText(struct D2UnitStrc * pUnit);
+void __fastcall DrawMessageLogAndOverhead(struct D2GameViewStrc * pGameView);
+void __fastcall ShowNpcDialog(struct D2UnitStrc * pUnit, uint16_t wDialogStringId, uint32_t dwUnused);
+void __fastcall ShowScrollingText(uint16_t wDialogStringId, int32_t bAlignToPanel, int32_t bShowImage);
+void __fastcall ShowStaticTextPopup(uint16_t wStringId);
+void __fastcall HandleOverheadTextPacket(struct D2GSPacketSrv0x27 * pPacket);
+void __stdcall CloseNpcDialog();
+int __stdcall HandleEscapeKeyThunk();
+void __stdcall InputTextDismiss(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputTextClickHandler(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputTextKeyHandler(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputTextKeyFilter(struct D2UIMouseMsgStrc * pMsg);
+void StaticInitGnTextBoxExclusionX();
 #endif // D2_MODULE_D2Client
 // 11 internal functions (defined in .cpp)
 

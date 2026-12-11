@@ -1013,10 +1013,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2TombCanyonPresetRegionStrc {
 #ifndef D2_DEFINED_D2UIConfigTabEntryStrc
 #define D2_DEFINED_D2UIConfigTabEntryStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2UIConfigTabEntryStrc {
-    /* 0x00 */ uint16_t nLabelStringId; // String table SID for this column/tab label - read by CONTROLCONFIG_CalculateColumnBounds and DRAW_ConfigControlsMenu
+    /* 0x00 */ uint16_t nLabelStringId; // String table SID for this column/tab label - read by ControlConfigCalcColumnBounds and DrawConfigControlsMenu
     /* 0x02 */ void (*pfnAction)(); // Function called when this tab's button is clicked (unaligned - the table is packed)
     /* 0x06 */ int nTabId; // Tab identifier (1=keys, 2=mouse, 3=gamepad)
-    /* 0x0A */ int32_t aBounds[4]; // Four ints: left, right, top, bottom of this column, filled in by CONTROLCONFIG_CalculateColumnBounds
+    /* 0x0A */ int32_t aBounds[4]; // Four ints: left, right, top, bottom of this column, filled in by ControlConfigCalcColumnBounds
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2UIConfigTabEntryStrc
 
