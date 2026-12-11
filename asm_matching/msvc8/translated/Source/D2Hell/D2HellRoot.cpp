@@ -71,15 +71,22 @@ static CRITICAL_SECTION gcsErrorHandlerList = {0}; D2_STATIC_GUARD(gcsErrorHandl
 static uint32_t gbFaultHandlerListInitialized = 0; D2_STATIC_GUARD(gbFaultHandlerListInitialized, "gbFaultHandlerListInitialized");
 static pfnFaultError g_pfnFaultErrorCallback = (pfnFaultError)0; D2_STATIC_GUARD(g_pfnFaultErrorCallback, "g_pfnFaultErrorCallback");
 
-// Game.exe's global operator new is Game::Main::OperatorNewShim (00405410). An array new
-// written `new (D2HELL_NEW_ARRAY) T[n]` goes through it, and VC8 emits its checked count multiply
-// (mul/seto/or) the way the original's `new WCHAR[n]` does.
+// Game.exe's global operator new is 00405410 (Source/Game/Main.cpp). Under VC8 it is the real
+// replacement and `D2HELL_NEW WCHAR[n]` is the original's plain `new WCHAR[n]`, which calls it
+// directly. Other compilers keep their own global operator new, so there the array new goes
+// through a tagged placement form to Game::Main::OperatorNewShim, the same function by name;
+// VC8 emits the checked count multiply (mul/seto/or) for both.
 namespace {
 enum D2HellNewArray { D2HELL_NEW_ARRAY };
 }
 inline void * operator new[](size_t nSize, D2HellNewArray) {
     return Game::Main::OperatorNewShim((uint32_t)nSize);
 }
+#if defined(_MSC_VER) && _MSC_VER < 1800
+#define D2HELL_NEW new
+#else
+#define D2HELL_NEW new (D2HELL_NEW_ARRAY)
+#endif
 
 namespace D2Hell {
 
@@ -906,7 +913,7 @@ int32_t __fastcall D2FileVerifySignatureWinTrust(LPCSTR szText) {
     if (szText && *szText != '\0') {
       /* int cchWideChar for MultiByteToWideChar */ /* LPWSTR lpWideCharStr for MultiByteToWideChar */ /* int cbMultiByte for MultiByteToWideChar */ /* LPCSTR lpMultiByteStr for MultiByteToWideChar */ /* DWORD dwFlags for MultiByteToWideChar */ /* UINT CodePage for MultiByteToWideChar */ nVerifyResult = MultiByteToWideChar(0, 0, szText, -1, (LPWSTR)0x0, 0);
       if ((int)nVerifyResult > 0) {
-        pWideStr = new (D2HELL_NEW_ARRAY) WCHAR[nVerifyResult];
+        pWideStr = D2HELL_NEW WCHAR[nVerifyResult];
         /* int cchWideChar for MultiByteToWideChar */ /* LPWSTR lpWideCharStr for MultiByteToWideChar */ /* int cbMultiByte for MultiByteToWideChar */ /* LPCSTR lpMultiByteStr for MultiByteToWideChar */ /* DWORD dwFlags for MultiByteToWideChar */ /* UINT CodePage for MultiByteToWideChar */ MultiByteToWideChar(0, 0, szText, -1, pWideStr, nVerifyResult);
         memset(&sWvtFileInfo, 0, sizeof(sWvtFileInfo));
         sWvtFileInfo.cbStruct = sizeof(sWvtFileInfo);
@@ -981,7 +988,7 @@ bool __fastcall D2FileGetSignerOrganization(LPCSTR szFilePath, LPSTR szOrgOut, i
       return false;
     }
 
-    wszFilePath = new (D2HELL_NEW_ARRAY) WCHAR[nWideLen];
+    wszFilePath = D2HELL_NEW WCHAR[nWideLen];
     MultiByteToWideChar(CP_UTF8, 0, szFilePath, -1, wszFilePath, nWideLen);
     // wszFilePath is never freed: the original has no delete for it.
     bGotOrg = false;
@@ -1005,7 +1012,7 @@ bool __fastcall D2FileGetSignerOrganization(LPCSTR szFilePath, LPSTR szOrgOut, i
               if (pCertContext) {
                 DWORD nOrgChars = CertGetNameStringW(pCertContext, CERT_NAME_ATTR_TYPE, 0, (void*)szOID_ORGANIZATION_NAME, (LPWSTR)nullptr, 0);
                 if (nOrgChars) {
-                  LPWSTR wszOrgName = new (D2HELL_NEW_ARRAY) WCHAR[nOrgChars];
+                  LPWSTR wszOrgName = D2HELL_NEW WCHAR[nOrgChars];
                   if (CertGetNameStringW(pCertContext, CERT_NAME_ATTR_TYPE, 0, (void*)szOID_ORGANIZATION_NAME, wszOrgName, nOrgChars)) {
                     int nAnsiLen = WideCharToMultiByte(CP_UTF8, 0, wszOrgName, -1, (LPSTR)nullptr, 0, (LPCSTR)nullptr, (LPBOOL)nullptr);
                     if (nAnsiLen > 0) {
