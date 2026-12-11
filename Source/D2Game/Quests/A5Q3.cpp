@@ -680,7 +680,7 @@ BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
-        UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetCompleteForPartyMember, nullptr);
+        UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpPartyMemberFunction)SetCompleteForPartyMember, nullptr);
       }
     }
 
@@ -1117,7 +1117,7 @@ static uint32_t sCheckPartyHasScrollOfResistance(D2QuestDataStrc * pQuestData, D
     }
 
     pnQuestSpecificData->bScrollOfResistanceFound = 0;
-    UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestData->pGame, nPartyId, (::fpExecuteOnUnitFunction)CheckPlayerHasScrollOfResistance, nullptr);
+    UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestData->pGame, nPartyId, (::fpPartyMemberFunction)CheckPlayerHasScrollOfResistance, nullptr);
     return (uint32_t)(pnQuestSpecificData->bScrollOfResistanceFound != 0);
 }
 

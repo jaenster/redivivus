@@ -23,6 +23,11 @@ typedef uint32_t eD2UnitStat;
 #define RECON_FPTD_fpExecuteOnUnitFunction
 typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 #endif
+#ifndef RECON_FPTD_fpPartyMemberFunction
+#define RECON_FPTD_fpPartyMemberFunction
+// ExecuteFuncForEveryPartyMember discards the result, and every callback it is given returns void.
+typedef void (__fastcall *fpPartyMemberFunction)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+#endif
 #ifndef RECON_FPTD_pfnPartyMemberFilter
 #define RECON_FPTD_pfnPartyMemberFilter
 typedef void (__fastcall *pfnPartyMemberFilter)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pUserData);
@@ -57,7 +62,7 @@ int __fastcall AddUnitToParty(::SGAMEDATA * pGame, int16_t nPartyId, struct D2Un
 int32_t __fastcall CountPartyControlSubSize(::SGAMEDATA * pGame, int16_t nPartyId);
 BOOL __fastcall CountAliveUnitsLevelSum(int32_t nContext, struct D2UnitStrc * pUnit, int * pLevelSum);
 void __fastcall CountLivingUnitsCallback(int32_t * pContext, struct D2UnitStrc * pUnit, int * pCount);
-void __fastcall ExecuteFuncForEveryPartyMember(::SGAMEDATA * pGame, uint16_t nPartyId, ::fpExecuteOnUnitFunction fpFunction, void * pArgs);
+void __fastcall ExecuteFuncForEveryPartyMember(::SGAMEDATA * pGame, uint16_t nPartyId, ::fpPartyMemberFunction fpFunction, void * pArgs);
 // Calls fpFilter(pGame, pMember, pDataForFunction) once for each party member of pUnit that is in the same level. Looks up pUnit's room and level ID, resolves its party ID, then iterates the party's sub-sub list; for each member found in the unit table whose room maps to the same level ID, invokes the filter callback. Also calls the callback (once, with pUnit itself) if pUnit has no room or no party, acting as a fallback. The callback is __fastcall(pGame@ECX, pUnit@EDX, pUserData@stack) - all three known implementations end in RET 0x4 - and its return value is discarded.
 void __fastcall IteratePartyMembersInSameLevel(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, pfnPartyMemberFilter pfnCallback, void * pArgs);
 // @sourcefile .\UNIT\Party.cpp

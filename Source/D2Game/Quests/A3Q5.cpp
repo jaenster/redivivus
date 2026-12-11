@@ -635,7 +635,7 @@ BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, D2UnitStrc * pUn
       uint16_t nPartyId;
       nPartyId = UNIT::SUnit::GetPartyId(pUnit);
       if (nPartyId != 0xffff) {
-        UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)PartyMemberSetCompleted, nullptr);
+        UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpPartyMemberFunction)PartyMemberSetCompleted, nullptr);
       }
     }
 
@@ -818,7 +818,7 @@ BOOL __fastcall OperateFuncSmashCompellingOrb(D2ObjectOperateFnArg * pOperation)
           pQuestData->fpSequenceFilter(pQuestData);
           uint16_t nPartyId = UNIT::SUnit::GetPartyId(pOperation->pAttacker);
           if (nPartyId != 0xffff) {
-            UNIT::Party::ExecuteFuncForEveryPartyMember(pOperation->sArg.pGame, nPartyId, (::fpExecuteOnUnitFunction)PlayerCompleteKhalimsWill, nullptr);
+            UNIT::Party::ExecuteFuncForEveryPartyMember(pOperation->sArg.pGame, nPartyId, (::fpPartyMemberFunction)PlayerCompleteKhalimsWill, nullptr);
           }
         }
       } else {

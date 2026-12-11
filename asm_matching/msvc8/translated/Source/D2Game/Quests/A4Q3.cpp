@@ -262,7 +262,7 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
                     pA4Q3Data->nItemsToDrop = 1;
                     nAttackerPartyId = UNIT::SUnit::GetPartyId(pOperation->pAttacker);
                     if (nAttackerPartyId != 0xffff) {
-                      UNIT::Party::ExecuteFuncForEveryPartyMember(pOperation->sArg.pGame, nAttackerPartyId, (::fpExecuteOnUnitFunction)PlayerCompleteForgeInAct4, nullptr);
+                      UNIT::Party::ExecuteFuncForEveryPartyMember(pOperation->sArg.pGame, nAttackerPartyId, (::fpPartyMemberFunction)PlayerCompleteForgeInAct4, nullptr);
                     }
 
                     SetStateFlag(pForgeQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q3.cpp", 0x125);

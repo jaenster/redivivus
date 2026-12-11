@@ -349,7 +349,7 @@ BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       return 0;
     }
 
-    UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetDurielCompleteOnPartyMember, nullptr);
+    UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpPartyMemberFunction)SetDurielCompleteOnPartyMember, nullptr);
     return 0;
 }
 
@@ -655,7 +655,7 @@ BOOL __fastcall CheckTombEntryAndPropagate(::SGAMEDATA * pGame, D2UnitStrc * pUn
                          0x49): mark tomb-entered, then propagate to party */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x05);
                 nPartyId = UNIT::SUnit::GetPartyId(pUnit);
                 if (nPartyId != 0xffff) {
-                  UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetTombEntryOnPartyMember, nullptr);
+                  UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpPartyMemberFunction)SetTombEntryOnPartyMember, nullptr);
                 }
               }
             }
@@ -698,7 +698,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
                          mark tomb-entered, then propagate to party */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x05);
                 nPartyId = UNIT::SUnit::GetPartyId(pQuestArgs->pPlayer);
                 if (nPartyId != 0xffff) {
-                  UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestArgs->pGame, nPartyId, (::fpExecuteOnUnitFunction)SetTombEntryOnPartyMember, nullptr);
+                  UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestArgs->pGame, nPartyId, (::fpPartyMemberFunction)SetTombEntryOnPartyMember, nullptr);
                 }
 
                 Unknown4(pQuestData, pQuestArgs, 0x3d);
@@ -1337,7 +1337,7 @@ void __fastcall OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     RemoveQuestItemFromPlayer(pGame, pUnit, 0x2066736d);
     uint16_t nPartyId = UNIT::SUnit::GetPartyId(pUnit);
     if (nPartyId != 0xffff) {
-      UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)CompleteHoradricStaffOnPartyMember, nullptr);
+      UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpPartyMemberFunction)CompleteHoradricStaffOnPartyMember, nullptr);
     }
 
     NotifyPlayersAboutEvent(pGame, 3);

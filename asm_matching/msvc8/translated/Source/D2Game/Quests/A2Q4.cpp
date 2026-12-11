@@ -427,7 +427,7 @@ BOOL __fastcall CheckArcaneAndReward(::SGAMEDATA * pGame, D2UnitStrc * pUnit, vo
             /* SetQuestState Step0x07 - re-set journal sub-state after step clear */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_Step0x07);
             nPartyId = UNIT::SUnit::GetPartyId(pUnit);
             if (nPartyId != 0xffff) {
-              UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetArcaneCompleteOnPartyMember, nullptr);
+              UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpPartyMemberFunction)SetArcaneCompleteOnPartyMember, nullptr);
             }
           }
         }

@@ -368,7 +368,7 @@ BOOL __fastcall CheckRadamentKillAndReward(::SGAMEDATA * pGame, D2UnitStrc * pUn
           SendQuestInfoToUnit(pRadamentRoom->pGame, pPlayerUnit_lcl);
           nPartyId = UNIT::SUnit::GetPartyId(pPartyUnit);
           if (nPartyId != 0xffff) {
-            UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)SetRadamentRewardOnPartyMember, nullptr);
+            UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpPartyMemberFunction)SetRadamentRewardOnPartyMember, nullptr);
           }
         }
       }

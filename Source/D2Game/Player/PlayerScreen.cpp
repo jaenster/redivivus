@@ -355,7 +355,7 @@ void __fastcall SendPlayerPartyInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2U
 // 1.14d mac: 001f68e3
 void __fastcall PartyScreenLeaveParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint32_t dwArg, int * pnError) {
     uint16_t nPartyId = UNIT::SUnit::GetPartyId(pUnit);
-    UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)PartySendPlayerLeftEvent, pUnit);
+    UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpPartyMemberFunction)PartySendPlayerLeftEvent, pUnit);
     UNIT::Party::RemoveUnitFromParty(pGame, pUnit);
 }
 
@@ -405,7 +405,7 @@ static void __stdcall sPartyScreenSetHostileWithParty(::SGAMEDATA * pGame, D2Uni
       return;
     }
 
-    UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)PartyScreenSetHostileForPlayer, pUnit2);
+    UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpPartyMemberFunction)PartyScreenSetHostileForPlayer, pUnit2);
 }
 
 // @sourcefile .\PLAYER\PartyScreen.cpp

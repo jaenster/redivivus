@@ -390,7 +390,7 @@ void __fastcall CountLivingUnitsCallback(int32_t * pContext, D2UnitStrc * pUnit,
 }
 
 // 1.14d mac: 00276faf
-void __fastcall ExecuteFuncForEveryPartyMember(::SGAMEDATA * pGame, uint16_t nPartyId, ::fpExecuteOnUnitFunction fpFunction, void * pArgs) {
+void __fastcall ExecuteFuncForEveryPartyMember(::SGAMEDATA * pGame, uint16_t nPartyId, ::fpPartyMemberFunction fpFunction, void * pArgs) {
     D2UnitStrc* pUnit;
     D2UnitPartyControlSubSub* pSubSub;
     D2UnitPartyControlSub* pFoundSub = sFindPartyControlSub(pGame, nPartyId);

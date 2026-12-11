@@ -895,7 +895,7 @@ BOOL __fastcall CompleteOnEnterTristram(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
             SendQuestInfoToUnit(pGame, pUnit);
             nPartyId = UNIT::SUnit::GetPartyId(pUnit);
             if (nPartyId != 0xffff) {
-              UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpExecuteOnUnitFunction)AutoCompleteForActIPlayer, nullptr);
+              UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpPartyMemberFunction)AutoCompleteForActIPlayer, nullptr);
             }
           }
         }
@@ -1069,7 +1069,7 @@ BOOL __fastcall OperateFuncOpenCainGibbet(D2ObjectOperateFnArg * pOperation) {
         SendQuestInfoToUnit(pOperation->sArg.pGame, pOperation->pAttacker);
         nPartyId = UNIT::SUnit::GetPartyId(pOperation->pAttacker);
         if (nPartyId != 0xffff) {
-          UNIT::Party::ExecuteFuncForEveryPartyMember(pOperation->sArg.pGame, nPartyId, (::fpExecuteOnUnitFunction)AutoCompleteForActIPlayer, nullptr);
+          UNIT::Party::ExecuteFuncForEveryPartyMember(pOperation->sArg.pGame, nPartyId, (::fpPartyMemberFunction)AutoCompleteForActIPlayer, nullptr);
           return 0;
         }
       }
@@ -1308,7 +1308,7 @@ BOOL __fastcall OperateFuncActivateCairnStone(D2ObjectOperateFnArg * pOperation)
       SetStateAndBroadcast(pQuestData, 4, pOperation->pAttacker, (::fpExecuteOnUnitFunction)NotifyQuestStateToPlayer, 1);
       uint16_t nPartyId = UNIT::SUnit::GetPartyId(pOperation->pAttacker);
       if (nPartyId != 0xffff) {
-        UNIT::Party::ExecuteFuncForEveryPartyMember(pOperation->sArg.pGame, nPartyId, (::fpExecuteOnUnitFunction)HandleNpcInteraction, nullptr);
+        UNIT::Party::ExecuteFuncForEveryPartyMember(pOperation->sArg.pGame, nPartyId, (::fpPartyMemberFunction)HandleNpcInteraction, nullptr);
       }
 
       D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_Step0x04);

@@ -144,7 +144,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           pA1Q3Data->nQuestItemCount--;
           nPartyId = UNIT::SUnit::GetPartyId(pQuestArgs->pPlayer);
           if (nPartyId != 0xFFFF) {
-            UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestArgs->pGame, nPartyId, (::fpExecuteOnUnitFunction)AutoCompleteIfHighLevel, nullptr);
+            UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestArgs->pGame, nPartyId, (::fpPartyMemberFunction)AutoCompleteIfHighLevel, nullptr);
           }
           if (pQuestData->bIsNotIntroduction != '\0') {
             if (pQuestData->nStateFlag == 4) {
@@ -545,7 +545,7 @@ static BOOL sCheckPartyHasMalus(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit
     }
 
     pQuestSpecific->bPartyHasMalus = false;
-    UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestData->pGame, nPartyId, (::fpExecuteOnUnitFunction)CheckPlayerHasMalus, nullptr);
+    UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestData->pGame, nPartyId, (::fpPartyMemberFunction)CheckPlayerHasMalus, nullptr);
     return pQuestSpecific->bPartyHasMalus != 0;
 }
 

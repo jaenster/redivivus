@@ -466,7 +466,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
                          (quest climax) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x06);
               nNPCNo = UNIT::SUnit::GetPartyId(pQuestArgs->pPlayer);
               if (nNPCNo != 0xffff) {
-                UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestData->pGame, nNPCNo, (::fpExecuteOnUnitFunction)PlayerCheckInAct3SetStep06, nullptr);
+                UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestData->pGame, nNPCNo, (::fpPartyMemberFunction)PlayerCheckInAct3SetStep06, nullptr);
               }
 
               UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayerCheckBladeQuestCannotComplete);

@@ -749,7 +749,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
     uint16_t nPartyId = UNIT::SUnit::GetPartyId(pUnit);
     if (nPartyId != 0xffff) {
       pLamEsenData->nPlayersWithTome = false;
-      UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestData->pGame, nPartyId, (::fpExecuteOnUnitFunction)CheckPlayerHasTome, nullptr);
+      UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestData->pGame, nPartyId, (::fpPartyMemberFunction)CheckPlayerHasTome, nullptr);
       if (pLamEsenData->nPlayersWithTome) {
         *pbyStatusCode = 2;
         return true;

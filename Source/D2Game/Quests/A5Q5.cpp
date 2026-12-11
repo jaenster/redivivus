@@ -660,7 +660,7 @@ BOOL __fastcall OnAncientsDefeated(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void
             RewardExperienceFromAncients(pGame, pUnit);
             nPlayerPartyId = UNIT::SUnit::GetPartyId(pUnit);
             if (nPlayerPartyId != 0xffff) {
-              UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPlayerPartyId, (::fpExecuteOnUnitFunction)SetCompleteForPartyMember, nullptr);
+              UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPlayerPartyId, (::fpPartyMemberFunction)SetCompleteForPartyMember, nullptr);
             }
           }
         }
