@@ -3,11 +3,10 @@
 // timers, quit, the cross-thread SendMessageA, the display, the clipboard and the rectangles.
 // Every message the window procedure sees is logged.
 //
-// Headless: SDL_VIDEODRIVER=dummy ./user-test (offscreen needs EGL for any window)
-// Live:     ./user-test --live   (a real window; type, click, resize, close it)
+// Headless: SDL_VIDEODRIVER=dummy ./d2_user_test (offscreen needs EGL for any window)
+// Live:     ./d2_user_test --live   (a real window; type, click, resize, close it)
 //
-// Built by build-user-test.sh. With no Kernel side linked it supplies the few Kernel entry
-// points the user layer calls (WIN32POSIX_TEST_KERNEL_STUBS).
+// Built as d2_user_test (cmake/mac-modern.cmake), on the kernel and the rest of the layer.
 #if !defined(_WIN32) && D2_BACKEND_POSIX
 
 #include <SDL3/SDL.h>
@@ -15,42 +14,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#if WIN32POSIX_TEST_KERNEL_STUBS
-static DWORD s_dwLastError;
-extern "C" DWORD GetTickCount() {
-    return (DWORD)SDL_GetTicks();
-}
-extern "C" DWORD GetLastError() {
-    return s_dwLastError;
-}
-extern "C" void SetLastError(DWORD dwErrCode) {
-    s_dwLastError = dwErrCode;
-}
-HGLOBAL GlobalAlloc(UINT uFlags, SIZE_T dwBytes) {
-    (void)uFlags;
-    return SDL_calloc(1, dwBytes ? dwBytes : 1);
-}
-LPVOID GlobalLock(HGLOBAL hMem) {
-    return hMem;
-}
-BOOL GlobalUnlock(HGLOBAL hMem) {
-    (void)hMem;
-    return TRUE;
-}
-HGLOBAL GlobalFree(HGLOBAL hMem) {
-    SDL_free(hMem);
-    return nullptr;
-}
-// The scripted run's file (UserScript.cpp) opens a POSIX path as it is.
-#undef fopen
-FILE* Win32Posix_fopen(const char* szPath, const char* szMode) {
-    return fopen(szPath, szMode);
-}
-static int s_nScaleMode = kWin32PosixScaleSharp;
-int Win32Posix_GetScaleMode(void) {
-    return s_nScaleMode;
-}
-#endif
+#include "Source/StormMac/Win32Posix/Win32PosixMac.h"
 
 // ---- the log ----
 
@@ -265,6 +229,30 @@ static int SendFromThread(void* pArg) {
 
 static const unsigned kClientWidth = 640, kClientHeight = 480;
 
+// Cmd-C, a text event a system may still send for the chord, then Cmd-V.
+static void PushCmdChord() {
+    PushKey(SDL_SCANCODE_LGUI, SDLK_LGUI, true);
+    PushKey(SDL_SCANCODE_C, SDLK_C, true);
+    PushText("c");  // dropped: a Cmd chord types no text
+    PushKey(SDL_SCANCODE_C, SDLK_C, false);
+    PushKey(SDL_SCANCODE_V, SDLK_V, true);
+    PushKey(SDL_SCANCODE_V, SDLK_V, false);
+    PushKey(SDL_SCANCODE_LGUI, SDLK_LGUI, false);
+    Drain();
+}
+
+static void CheckCmdChars() {
+    int nChars = 0;
+    for (int i = 0; i < s_nLog; i++) {
+        if (s_aLog[i].uMsg == 0x0102) {
+            Check(nChars != 0 || s_aLog[i].wParam == 0x03, "Cmd-C is 0x03");
+            Check(nChars != 1 || s_aLog[i].wParam == 0x16, "Cmd-V is 0x16");
+            nChars++;
+        }
+    }
+    Check(nChars == 2, "two characters, no text for the chord");
+}
+
 static int RunTests() {
     WNDCLASSA tClass;
     memset(&tClass, 0, sizeof(tClass));
@@ -373,28 +361,24 @@ static int RunTests() {
     Drain();
     ExpectMsg(0x0102, 0x16, 0x002F0001, "Ctrl+V");
 
-    Begin("keys: Cmd is VK_LWIN; Cmd-X/C/V/A are the Edit menu's characters");
-    PushKey(SDL_SCANCODE_LGUI, SDLK_LGUI, true);
-    PushKey(SDL_SCANCODE_C, SDLK_C, true);
-    PushText("c");  // a system that still sends text for a Cmd chord: dropped
-    PushKey(SDL_SCANCODE_C, SDLK_C, false);
-    PushKey(SDL_SCANCODE_V, SDLK_V, true);
-    PushKey(SDL_SCANCODE_V, SDLK_V, false);
-    PushKey(SDL_SCANCODE_LGUI, SDLK_LGUI, false);
+#if D2_OS_MAC
+    // Command as Ctrl is on by default (UserMac.cpp, a fresh Win32Posix.ini): Cmd is VK_CONTROL.
+    Begin("keys: Cmd is Ctrl by default; Cmd-C/V are the Edit menu's characters");
+    PushCmdChord();
+    ExpectMsg(0x0100, 0x11, 0x001D0001, "Cmd as VK_CONTROL");
+    CheckCmdChars();
+
+    // The application menu's "Command Key as Control" turns it off: Cmd is VK_LWIN.
+    Win32Posix_MacMenuCommand(kMacCommandCmdAsCtrl);
     Drain();
+    Begin("keys: Cmd as itself is VK_LWIN; Cmd-C/V are still the Edit menu's characters");
+    PushCmdChord();
     ExpectMsg(0x0100, 0x5B, 0x015B0001, "VK_LWIN, extended");
     Check(GetKeyState(0x11) >= 0, "Cmd is not Ctrl");
-    {
-        int nChars = 0;
-        for (int i = 0; i < s_nLog; i++) {
-            if (s_aLog[i].uMsg == 0x0102) {
-                Check(nChars != 0 || s_aLog[i].wParam == 0x03, "Cmd-C is 0x03");
-                Check(nChars != 1 || s_aLog[i].wParam == 0x16, "Cmd-V is 0x16");
-                nChars++;
-            }
-        }
-        Check(nChars == 2, "two characters, no text for the chord");
-    }
+    CheckCmdChars();
+    Win32Posix_MacMenuCommand(kMacCommandCmdAsCtrl);
+    Drain();
+#endif
 
     Begin("keys: Alt (Option) and Alt+F4");
     PushKey(SDL_SCANCODE_LALT, SDLK_LALT, true);
@@ -729,13 +713,29 @@ static int RunLive() {
     return 0;
 }
 
+// <unistd.h> and the Win32 surface do not mix (fd_set): the one call needed, declared.
+extern "C" char* mkdtemp(char* szTemplate);
+
 int main(int argc, char** argv) {
     Win32Posix_SetWindowCreateFlags(0);  // no GL context is made here
     if (argc > 1 && strcmp(argv[1], "--live") == 0) {
         return RunLive();
     }
     s_bQuiet = argc > 1 && strcmp(argv[1], "--quiet") == 0;
-    return RunTests();
+    // The settings (Win32Posix.ini: Command as Ctrl, the window's place) in a directory of the
+    // run's own, so the run neither reads nor writes the player's.
+    char szInstall[] = "/tmp/d2_user_test.XXXXXX";
+    if (!mkdtemp(szInstall)) {
+        printf("FAIL mkdtemp\n");
+        return 1;
+    }
+    setenv("D2_INSTALL_DIR", szInstall, 1);
+    int nResult = RunTests();
+    char szIni[sizeof(szInstall) + 32];
+    snprintf(szIni, sizeof(szIni), "%s/Win32Posix.ini", szInstall);
+    remove(szIni);
+    remove(szInstall);
+    return nResult;
 }
 
 #endif  // !defined(_WIN32) && D2_BACKEND_POSIX

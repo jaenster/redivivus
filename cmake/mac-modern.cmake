@@ -337,6 +337,18 @@ if(SDL3_FOUND)
         $<TARGET_OBJECTS:d2_uni_objs> $<TARGET_OBJECTS:d2_win32posix_kernel> ${_posix_rest_objs})
     d2_modern_game_setup(d2_uni_test)
     target_link_libraries(d2_uni_test PRIVATE SDL3::SDL3 ${_posix_frameworks})
+
+    # d2_user_test  the user layer (Source/StormMac/Win32Posix/User*.cpp) on SDL3's dummy video
+    #               driver: SDL events through the pump into WM_* messages packed as Windows packs
+    #               them, the window procedures, timers, quit, cross-thread SendMessageA, the
+    #               display, the clipboard and the rectangles (Tests/UserTest.cpp).
+    add_executable(d2_user_test EXCLUDE_FROM_ALL
+        "${CMAKE_SOURCE_DIR}/Source/StormMac/Win32Posix/Tests/UserTest.cpp"
+        $<TARGET_OBJECTS:d2_win32posix_kernel> ${_posix_rest_objs})
+    d2_win32posix_setup(d2_user_test)
+    target_link_libraries(d2_user_test PRIVATE SDL3::SDL3 ${_posix_frameworks})
+    set_source_files_properties("${CMAKE_SOURCE_DIR}/Source/StormMac/Win32Posix/Tests/UserTest.cpp" PROPERTIES
+        COMPILE_OPTIONS "-include;${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h")
 else()
     message(STATUS "mac-modern: no SDL3 (brew install sdl3); d2_modern and d2_directsound_test are not defined")
 endif()
