@@ -2098,7 +2098,7 @@ D2UnitStrc * __fastcall CreateUnit(eD2UnitType eUnitType, int32_t nClassId, int3
     eUnitAct = D2Common::Drlg::GetActNoFromLevelNumber(nLevelId);
     pAllocUnit->nAct = eUnitAct;
     pAllocUnit->pDrlgAct = pGame->pAct[eUnitAct];
-    pAllocUnit->uSideData.pClientSide.nSfxMode = 0;
+    pAllocUnit->uSideData.pServerSide.pQuestEventList = nullptr;
     if (eUnitType != UNIT_PLAYER) {
       SUnit::SetSeed(pAllocUnit, &pGame->pGameSeed);
       if (eUnitType == UNIT_ITEM) {
@@ -2289,7 +2289,7 @@ void __fastcall FreeServerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       pQuestDataList = pUnit->uSideData.pServerSide.pQuestEventList;
       if (pQuestDataList) {
         Quests::QUESTS::FreeQuestDataList(pGame, pQuestDataList);
-        pUnit->uSideData.pClientSide.nSfxMode = 0;
+        pUnit->uSideData.pServerSide.pQuestEventList = nullptr;
       }
 
       switch (UnitGetType(pUnit)) {

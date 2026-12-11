@@ -384,7 +384,7 @@ static void __stdcall sDispatchToUnit(bool bForce, D2QuestArgStrc * pCall) {
 // Called server-side when any monster dies. Resolves the effective killer (falls back to the first client in SP if killer is null, or traces a minion back to its owner). Checks if the dead monster is a super-unique with a quest-relevant hcIdx or a special class ID (Diablo seal infectors 0xF2/0xF3, Baal 0x220, super-unique 0x187), then dispatches a QUEST_EVENT=8 (monster killed) to the resolved player unit via sDispatchToUnit.
 // 1.14d mac: 00213930
 void __fastcall OnMonsterKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pKiller) {
-    if (!pUnit->uSideData.pClientSide.nSfxMode) {
+    if (!pUnit->uSideData.pServerSide.pQuestEventList) {
       return;
     }
 
