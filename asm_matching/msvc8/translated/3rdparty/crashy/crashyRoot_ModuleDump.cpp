@@ -14,14 +14,14 @@
 #include "Source/D2Common/D2Common.h"
 
 #if defined(_WIN32)
-namespace Fog { namespace Engine { namespace Application {
-static bool DEBUG_EnumerateModulesViaToolhelp32(int * pModuleList);
-}}} // namespace Fog::Engine::Application
+namespace Fog { namespace _3rdparty { namespace crashy { namespace EnumModuleData {
+static D2FogDebugModuleTableStrc * EnumModuleData(D2FogDebugModuleTableStrc * pTable);
+}}}} // namespace Fog::_3rdparty::crashy::EnumModuleData
 
-namespace Fog { namespace Debug {
-static D2FogDebugModuleTableStrc * InitializeDebugInfoTable(D2FogDebugModuleTableStrc * pTable);
+namespace Fog { namespace _3rdparty { namespace crashy {
+static bool EnumModuleDebugInfo_TH32(int * pModuleList);
 
-static void FormatModuleDebugString(char * szText, D2FogDebugModuleEntryStrc * pModule) {
+static void FormatModuleDebugInfo(char * szText, D2FogDebugModuleEntryStrc * pModule) {
     char szGuidStr[40];
     char szTimeStampSuffix[16];
     *szText = '\0';
@@ -34,20 +34,20 @@ static void FormatModuleDebugString(char * szText, D2FogDebugModuleEntryStrc * p
     __snprintf_s(szText, 0x400, -1, "DBG-MODULE<%p %08x \"%s\" \"%s\" %u %s %u %u%s>", pModule->pImageBase, pModule->nImageSize, pModule->szModuleName, pModule->szImagePath, pModule->dwPdbSignature, szGuidStr, pModule->dwPdbAge, pModule->dwImageTimeDateStamp, szTimeStampSuffix);
 }
 
-void __fastcall EnumerateAndDumpAllFunctions(fnCrashOutputLine pOutputCallback, ::Report * pReport) {
+void __fastcall LogModules(fnCrashOutputLine pOutputCallback, ::Fog::_3rdparty::crashy::Report * pReport) {
     D2FogDebugModuleTableStrc sModuleTable;
     char szLine[1024];
-    InitializeDebugInfoTable(&sModuleTable);
+    EnumModuleData::EnumModuleData(&sModuleTable);
     sModuleTable.nCount = 0;
-    if (!Engine::Application::DEBUG_EnumerateModulesViaPsapi((int*)&sModuleTable)) {
-      if (!Engine::Application::DEBUG_EnumerateModulesViaToolhelp32((int*)&sModuleTable)) {
-        Engine::Application::DEBUG_EnumerateModulesViaPEB((int*)&sModuleTable);
+    if (!EnumModuleDebugInfo_PSAPI((int*)&sModuleTable)) {
+      if (!EnumModuleDebugInfo_TH32((int*)&sModuleTable)) {
+        EnumModuleDebugInfo_Undocumented((int*)&sModuleTable);
       }
     }
 
-    qsort(sModuleTable.aEntries, sModuleTable.nCount, sizeof(D2FogDebugModuleEntryStrc), CompareUintDescending);
+    qsort(sModuleTable.aEntries, sModuleTable.nCount, sizeof(D2FogDebugModuleEntryStrc), sModuleCompareProc);
     for (uint32_t i = 0; i < sModuleTable.nCount; i++) {
-      FormatModuleDebugString(szLine, &sModuleTable.aEntries[i]);
+      FormatModuleDebugInfo(szLine, &sModuleTable.aEntries[i]);
       size_t nLength = strlen(szLine);
       if (nLength >= sizeof(szLine) - 1) {
         szLine[sizeof(szLine) - 2] = '\n';
@@ -61,8 +61,13 @@ void __fastcall EnumerateAndDumpAllFunctions(fnCrashOutputLine pOutputCallback, 
     }
 }
 
+}}} // namespace Fog::_3rdparty::crashy
+
+// EnumModuleData's constructor, built as a free function in a namespace named after the class.
+namespace Fog { namespace _3rdparty { namespace crashy { namespace EnumModuleData {
+
 // codegen-chosen: the table handed back, as the original leaves it in eax
-static D2FogDebugModuleTableStrc * InitializeDebugInfoTable(D2FogDebugModuleTableStrc * pTable) {
+static D2FogDebugModuleTableStrc * EnumModuleData(D2FogDebugModuleTableStrc * pTable) {
     D2FogDebugModuleEntryStrc* pEntryBase = pTable->aEntries;
     int nRemaining = 0xff;
     do {
@@ -70,7 +75,7 @@ static D2FogDebugModuleTableStrc * InitializeDebugInfoTable(D2FogDebugModuleTabl
       pEntryBase->nImageSize = 0;
       pEntryBase->dwPdbSignature = 0;
       // codegen-chosen: the GUID cleared through its own pointer, which gives the loop the original's second cursor
-      GUID* const pGuid = &pEntryBase->guidPdb;
+      ::GUID* const pGuid = &pEntryBase->guidPdb;
       pGuid->Data1 = 0;
       pGuid->Data2 = 0;
       pGuid->Data3 = 0;
@@ -86,13 +91,13 @@ static D2FogDebugModuleTableStrc * InitializeDebugInfoTable(D2FogDebugModuleTabl
     } while (nRemaining >= 0);
     return pTable;
 }
-}} // namespace Fog::Debug
+}}}} // namespace Fog::_3rdparty::crashy::EnumModuleData
 
-namespace Fog { namespace Engine { namespace Application {
+namespace Fog { namespace _3rdparty { namespace crashy {
 // The psapi walk: every module handle EnumProcessModules lists, with its base and base name.
 // codegen-chosen: no frame pointer, as the original's psapi walker
 D2_VC8_OPTIMIZE("y", on)
-bool __stdcall DEBUG_EnumerateModulesViaPsapi(int * pModuleList) {
+bool __stdcall EnumModuleDebugInfo_PSAPI(int * pModuleList) {
     struct ModuleInfo {
       DEBUG_ModuleImage * pBase;
       DWORD nSize;
@@ -118,7 +123,7 @@ bool __stdcall DEBUG_EnumerateModulesViaPsapi(int * pModuleList) {
             if (!(*pGetModuleBaseNameW)(hProcess, gaEnumProcessModuleHandles[nIndex], (LPWSTR)wszName, 0x104)) {
               wszName[0] = L'\0';
             }
-            if (!tInfo.pBase->AddModuleToList(pModuleList, (LPCWSTR)wszName, -1)) {
+            if (!tInfo.pBase->ExecuteEnumCallback(pModuleList, (LPCWSTR)wszName, -1)) {
               break;
             }
           }
@@ -135,7 +140,7 @@ bool __stdcall DEBUG_EnumerateModulesViaPsapi(int * pModuleList) {
 D2_VC8_OPTIMIZE_END
 
 D2_VC8_OPTIMIZE("y", on) // codegen-chosen: no frame pointer, as the original's Toolhelp walker
-static bool DEBUG_EnumerateModulesViaToolhelp32(int * pModuleList) {
+static bool EnumModuleDebugInfo_TH32(int * pModuleList) {
     int bHasModule;
     D2_ALIGN8 MODULEENTRY32W moduleEntry; // codegen-chosen: the original realigns this frame to 8
     HANDLE hSnapshot = (HANDLE)CreateToolhelp32Snapshot(8, 0);
@@ -151,7 +156,7 @@ static bool DEBUG_EnumerateModulesViaToolhelp32(int * pModuleList) {
         break;
       }
 
-      bAddOk = ((DEBUG_ModuleImage *)moduleEntry.modBaseAddr)->AddModuleToList(pModuleList, (LPCWSTR)moduleEntry.szModule, -1);
+      bAddOk = ((DEBUG_ModuleImage *)moduleEntry.modBaseAddr)->ExecuteEnumCallback(pModuleList, (LPCWSTR)moduleEntry.szModule, -1);
       if (!bAddOk) {
         break;
       }
@@ -165,23 +170,23 @@ static bool DEBUG_EnumerateModulesViaToolhelp32(int * pModuleList) {
 }
 D2_VC8_OPTIMIZE_END
 
-// Enumerates loaded modules into pModuleList: tries DEBUG_EnumerateModulesViaPsapi, then ...ViaToolhelp32, then tail-jumps to ...ViaPEB; returns the first success in AL.
-// Provenance: asm 00404f20..00404f3f; unreferenced in 1.14d (EnumerateAndDumpAllFunctions inlines the same chain at 00402f1f).
-static bool __stdcall DEBUG_EnumerateModules(int * pModuleList) {
-    bool bVar1 = DEBUG_EnumerateModulesViaPsapi(pModuleList);
+// Enumerates loaded modules into pModuleList: tries EnumModuleDebugInfo_PSAPI, then ...ViaToolhelp32, then tail-jumps to ...ViaPEB; returns the first success in AL.
+// Provenance: asm 00404f20..00404f3f; unreferenced in 1.14d (LogModules inlines the same chain at 00402f1f).
+static bool __stdcall EnumerateModules(int * pModuleList) {
+    bool bVar1 = EnumModuleDebugInfo_PSAPI(pModuleList);
     if (bVar1) {
       return bVar1;
     }
 
-    bVar1 = DEBUG_EnumerateModulesViaToolhelp32(pModuleList);
+    bVar1 = EnumModuleDebugInfo_TH32(pModuleList);
     if (!bVar1) {
-      bVar1 = DEBUG_EnumerateModulesViaPEB(pModuleList);
+      bVar1 = EnumModuleDebugInfo_Undocumented(pModuleList);
       return bVar1;
     }
 
     return bVar1;
 }
 // Keeps the unreferenced 00404f20 in the image, as the original has it.
-static void * keep_00404f20 = (0 ? (DEBUG_EnumerateModules(*(int * *)0), (void *)0) : (void *)0);
-}}} // namespace Fog::Engine::Application
+static void * keep_00404f20 = (0 ? (EnumerateModules(*(int * *)0), (void *)0) : (void *)0);
+}}} // namespace Fog::_3rdparty::crashy
 #endif

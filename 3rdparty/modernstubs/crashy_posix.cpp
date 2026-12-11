@@ -2,10 +2,10 @@
 //
 // Blizzard's crash reporter (3rdParty/crashy) has no public source; the Windows build carries
 // the parts of it Game.exe holds (3rdparty/crashy), on the Win32 file calls. This is the
-// report file alone, with the same behaviour on the POSIX file calls: Open makes
-// <temp>/Blizzard Error/<YYYY-MM-DD HH.MM.SS>/ and opens the named file in it, Printf writes
-// to it, AddAttachment records a path (copying the file into the report directory first when
-// asked), Close and the destructor close it. isDebuggerPresent asks the kernel layer. There
+// report file alone, with the same behaviour on the POSIX file calls: open makes
+// <temp>/Blizzard Error/<YYYY-MM-DD HH.MM.SS>/ and opens the named file in it, printf writes
+// to it, add_attachment records a path (copying the file into the report directory first when
+// asked), close and the destructor close it. IsDebuggerPresent asks the kernel layer. There
 // is no error-reporter process to launch: Fog's POSIX crash path (ErrorManager.cpp,
 // CrashFillupCrashTxt) names the report in the log instead.
 //
@@ -88,6 +88,8 @@ bool StorePath(char* pSlot, size_t nSlotSize, const std::string& s) {
 
 }  // namespace
 
+namespace Fog::_3rdparty::crashy {
+
 Report::Report() {
     pFile = nullptr;
     nAttachmentCount = 0;
@@ -102,8 +104,8 @@ Report::~Report() {
     }
 }
 
-bool Report::Open(char* szFileName) {
-    time_t tNow = time(nullptr);
+bool Report::open(char* szFileName) {
+    time_t tNow = ::time(nullptr);
     struct tm tLocal;
     localtime_r(&tNow, &tLocal);
     char szStamp[32];
@@ -117,7 +119,7 @@ bool Report::Open(char* szFileName) {
     return pFile != nullptr;
 }
 
-int8_t Report::Close() {
+int8_t Report::close() {
     if (pFile) {
         fclose(pFile);
         pFile = nullptr;
@@ -125,11 +127,11 @@ int8_t Report::Close() {
     return 1;
 }
 
-bool Report::IsOpen() {
+bool Report::is_open() {
     return pFile != nullptr;
 }
 
-int8_t Report::AddAttachment(char* szPath, int8_t bCopyToReportDir) {
+int8_t Report::add_attachment(char* szPath, int8_t bCopyToReportDir) {
     const int nSlots = (int)(sizeof(aszAttachmentPaths) / sizeof(aszAttachmentPaths[0]));
     if (nAttachmentCount >= nSlots || !szPath) {
         return 0;
@@ -151,7 +153,7 @@ int8_t Report::AddAttachment(char* szPath, int8_t bCopyToReportDir) {
     return 1;
 }
 
-int32_t Report::Printf(char* szFormat, ...) {
+int32_t Report::printf(char* szFormat, ...) {
     if (!pFile) {
         return 0;
     }
@@ -162,19 +164,17 @@ int32_t Report::Printf(char* szFormat, ...) {
     return nWritten;
 }
 
-namespace Fog::_3rdparty::crashy {
-
 // The thread the crash path treats as the main one (Fog/Debug.cpp), set by the last of the
 // game's static initialisers (Redivivus/d2_static_init.cpp), as 3rdparty/crashy/crashyRoot.cpp
 // and Source/globals/crashy.cpp hold them on Windows.
 uint32_t dwCurrentThreadId = 0;
 
-void __stdcall SetCurrentThreadId() {
-    dwCurrentThreadId = GetCurrentThreadId();
+void __stdcall StaticInitS_mainThread() {
+    dwCurrentThreadId = ::GetCurrentThreadId();
 }
 
-uint32_t __stdcall isDebuggerPresent() {
-    return IsDebuggerPresent() ? 1 : 0;
+uint32_t __stdcall IsDebuggerPresent() {
+    return ::IsDebuggerPresent() ? 1 : 0;
 }
 
 }  // namespace Fog::_3rdparty::crashy

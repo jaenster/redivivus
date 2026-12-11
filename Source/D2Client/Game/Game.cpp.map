@@ -4,24 +4,6 @@
   "file": "Source/D2Client/Game/Game.cpp",
   "functions": [
     {
-      "name": "HasQueuedPrimaryClick",
-      "address": "00402a80",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00402a80"
-        }
-      ],
-      "namespace": "D2Client::GAME::Game",
-      "calledFunctions": [
-        "HasQueuedPrimaryClick"
-      ],
-      "usedTypes": [
-        "uint32_t"
-      ],
-      "dh": "392ed8ac"
-    },
-    {
       "name": "TSIntrusiveListClear",
       "address": "0040f860",
       "lines": [

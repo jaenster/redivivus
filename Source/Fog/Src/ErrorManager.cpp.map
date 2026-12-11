@@ -4,87 +4,6 @@
   "file": "Source/Fog/Src/ErrorManager.cpp",
   "functions": [
     {
-      "name": "Unknown1",
-      "address": "004016b0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004016b0"
-        }
-      ],
-      "namespace": "Fog::Src::ErrorManager",
-      "calledFunctions": [
-        "Unknown1"
-      ],
-      "usedTypes": [
-        "uint32_t"
-      ],
-      "dh": "85c76a93",
-      "paramStorage": [
-        [
-          "dwThreadId",
-          "ECX:4"
-        ],
-        [
-          "hThread",
-          "EDX:4"
-        ]
-      ]
-    },
-    {
-      "name": "FindSymbolFileDefaultCallback",
-      "address": "00402370",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00402370"
-        }
-      ],
-      "namespace": "Fog::Src::ErrorManager",
-      "calledFunctions": [
-        "FindSymbolFileDefaultCallback"
-      ],
-      "dh": "bf7234d0",
-      "paramStorage": [
-        [
-          "szFileName",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pContext",
-          "Stack[0x8]:4"
-        ]
-      ]
-    },
-    {
-      "name": "Unknown2",
-      "address": "00403f50",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00403f50"
-        }
-      ],
-      "namespace": "Fog::Src::ErrorManager",
-      "calledFunctions": [
-        "Unknown2"
-      ],
-      "usedTypes": [
-        "uint32_t"
-      ],
-      "dh": "92262f84",
-      "paramStorage": [
-        [
-          "dwThreadId",
-          "ECX:4"
-        ],
-        [
-          "hThread",
-          "EDX:4"
-        ]
-      ]
-    },
-    {
       "name": "Unknown3",
       "address": "00405a50",
       "lines": [
@@ -95,7 +14,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "Unknown3"
+        "CollectModulesCallback"
       ],
       "usedTypes": [
         "uint32_t"
@@ -307,7 +226,7 @@
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
         "FileToolsWriteOneStringToFile",
-        "Printf"
+        "printf"
       ],
       "usedTypes": [
         "Report"
@@ -394,9 +313,9 @@
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
         "WriteCrashReportProcessInfo",
-        "IsOpen",
+        "is_open",
         "__security_check_cookie",
-        "Printf",
+        "printf",
         "GetModuleFileNameForProcess",
         "strrchr",
         "GetParentProcessId",
@@ -404,7 +323,7 @@
         "GetRegistryLanguage",
         "memset",
         "InitLogFilePathPointers",
-        "AddAttachment"
+        "add_attachment"
       ],
       "usedTypes": [
         "PSID",
@@ -899,23 +818,23 @@
       "calledFunctions": [
         "DumpLog",
         "Constructor",
-        "Open",
+        "open",
         "WriteCrashReportProcessInfo",
-        "Printf",
-        "ILT_GetCurrentThreadId",
-        "CRASH_DumpThreadContext",
-        "CRASH_FormatStackTrace",
-        "CRASH_DumpRegisters",
-        "CRASH_EnumerateThreads",
-        "EnumerateAndDumpAllFunctions",
+        "printf",
+        "GetCurrentThreadId",
+        "LogStackTrace",
+        "LogStackFrames",
+        "LogThreadRegisters",
+        "LogAllThreads",
+        "LogModules",
         "SStrCopy",
         "SStrPack",
-        "CrashDumpWriterThread",
-        "AddAttachment",
-        "Close",
+        "WriteMiniDump",
+        "add_attachment",
+        "close",
         "memset",
-        "ErrorReportingLaunch",
-        "SYSTEM_Win32TerminateProcess",
+        "SubmitReport",
+        "TerminateProcess",
         "Destructor",
         "__security_check_cookie"
       ],
@@ -952,16 +871,16 @@
       "calledFunctions": [
         "CrashFillupCrashTxt",
         "Constructor",
-        "Open",
+        "open",
         "WriteCrashReportProcessInfo",
-        "Printf",
-        "CRASH_DumpThreadContext",
-        "CRASH_DumpRegisters",
-        "CRASH_EnumerateThreads",
-        "AddAttachment",
-        "Close",
+        "printf",
+        "LogStackTrace",
+        "LogThreadRegisters",
+        "LogAllThreads",
+        "add_attachment",
+        "close",
         "memset",
-        "ErrorReportingLaunch",
+        "SubmitReport",
         "Destructor",
         "__security_check_cookie"
       ],
@@ -1050,7 +969,7 @@
         "CheckErrorDuringError",
         "LogWithCategoryVarArgs",
         "ExitOrCrashCleanUpJmp",
-        "isDebuggerPresent",
+        "IsDebuggerPresent",
         "SStrPrintf",
         "StripPathPrefixToRelative",
         "CrashFillupCrashTxt",
@@ -1305,10 +1224,10 @@
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
         "InitErrorManager",
-        "thunk_InitializeDebugSubsystem",
-        "CRASH_SetExceptionHandler",
+        "Initialize",
+        "SetExceptionHandler",
         "GetExecutableDirectory",
-        "SYSTEM_SetGlobalString",
+        "SetSearchPath",
         "sprintf",
         "SStrCopy",
         "IsWindowsNT",

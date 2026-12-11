@@ -179,7 +179,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CrashFrameStrc {
 struct D2CrashReportStrc {
     /* 0x00 */ char * pszExceptionName;
     /* 0x04 */ char * pszMessage; // 512-byte buffer, first byte cleared
-    /* 0x08 */ void * * apFrameAddrs; // EDX of CRASH_FormatStackTrace
+    /* 0x08 */ void * * apFrameAddrs; // EDX of LogStackFrames
     /* 0x0C */ int32_t nNumFrames;
     /* 0x10 */ int32_t nSkipFrames;
     /* 0x14 */ DWORD dwThreadId;
@@ -670,19 +670,12 @@ int32_t __stdcall ReadSigned(struct D2BitBufferStrc * pBitBuffer, int32_t nSize)
 void __stdcall BitBufferEndCurrentByte(struct D2BitBufferStrc * pBitBuffer);
 } // namespace Fog::BitBuffer
 namespace Fog::Debug {
-void __stdcall InitializeDebugSubsystem();
 int __fastcall FreeSymbolsWithRefcount(int32_t bForceCleanup);
 // @sourcefile .\Src\Exceptions.cpp
 BOOL __fastcall LoadPreviousCrashDump(uint8_t * pOutBuffer, int * pnBufferSize);
 } // namespace Fog::Debug
 namespace Fog::File {
 void __stdcall CONTAINER_InitializeBuffer(void * pBuffer, int32_t nTypeSize, int32_t nBufferSize, CONTAINER_TypeInitialValue fpInitValueCallback);
-// Convention __cdecl_ediesi: the destination and its size arrive in EDI/ESI, the format and its arguments on the stack. A model, not custom storage, because the decompiler drops custom register parameters at a varargs call site.
-int STRING_FormatVarArgs(char * szDest, int32_t nDestSize, char * szFormat, ...);
-bool __fastcall FILETOOLS_StartApplicationWithCommandLine_UTF8(LPCSTR lpApplicationName, LPCSTR szCommandLine);
-bool __stdcall FILETOOLS_CheckIfFileExists_UTF8(LPCSTR lpMultiByteStr);
-FILE * __stdcall FILETOOLS_OpenFile_WriteMode_UTF8(LPCSTR lpMultiByteStr);
-bool __stdcall FILETOOLS_CreateFolder_UTF8(LPCSTR szPathName);
 } // namespace Fog::File
 namespace Fog::Memory {
 void InitMemoryManagers(struct D2PoolManagerStrc * pMemory);

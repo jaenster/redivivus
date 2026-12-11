@@ -16,6 +16,11 @@
 
 // Forward declarations
 struct D2BlizzardErrorArgument;
+struct D2CrashFrameStrc;
+struct D2FogAddressInfoStrc;
+struct D2FogDebugModuleEntryStrc;
+struct D2FogDebugModuleTableStrc;
+struct D2SkillsTxt;
 
 // Data types
 #ifndef _WIN32  // provided by the Win32 SDK / CRT on Windows
@@ -34,25 +39,20 @@ struct _MEMORY_BASIC_INFORMATION {
 
 #endif // _WIN32
 
+#include "3rdparty/crashy/crashy.h"
+
+// NDebugHelp::LoadLibrary is an attested name that windows.h defines as a macro (LoadLibraryA).
+// crashy's code calls LoadLibraryW by name and never the macro, so the macro is dropped here.
+#ifdef LoadLibrary
+#undef LoadLibrary
+#endif
+
 namespace Fog::_3rdparty::crashy {
 
 // Function declarations
-uint32_t __stdcall isDebuggerPresent();
-// @wasnamed TerminateProcess - named after the Win32 API it calls; the body read as infinite recursion.
-// @evidence PUSH ECX; CALL GetCurrentProcess [0x006cc13c]; PUSH EAX; CALL TerminateProcess [0x006cc274].
-// ECX is pushed as the second stdcall argument, i.e. uExitCode, and is read before ever being written -
-// it is an incoming register argument that the old __stdcall/0-parameter prototype made invisible.
-// Its single caller, Fog::ErrorManager::DumpLog, sets it at 0040861d with OR ECX,0xffffffff, so the
-// process exits with 0xFFFFFFFF. The convention is __fastcall with that argument explicit.
-// @abi __fastcall(UINT uExitCode @ECX) -> BOOL.
-void __fastcall SYSTEM_Win32TerminateProcess(uint32_t uExitCode);
-DWORD __stdcall ILT_GetCurrentThreadId();
-void __stdcall thunk_InitializeDebugSubsystem();
-void __fastcall SYSTEM_SetGlobalString(char * szText);
-bool __fastcall ErrorReportingLaunch(char * szText, struct D2BlizzardErrorArgument * pArg);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_crashy)
-void __fastcall CRT_LocalTime_Thunk(uint8_t * pLocalTime, uint32_t * pTime);
+void __fastcall localtime_s(uint8_t * pLocalTime, uint32_t * pTime);
 // @wasnamed SYSTEM_GetParentProcessId - it does not return a parent PID.
 // @evidence The Toolhelp record at EBP-0x230 is PROCESSENTRY32W (dwSize 0x22c = 556, memset of
 // 0x228 from +4). The loop stops at the entry whose +8 (th32ProcessID) equals GetCurrentProcessId,
@@ -60,12 +60,53 @@ void __fastcall CRT_LocalTime_Thunk(uint8_t * pLocalTime, uint32_t * pTime);
 // (+0x18). Fog::Src::ErrorManager::GetParentProcessId @ 00407990 does read +0x18 and keeps its name.
 // The offset was only readable once the local was widened to the real struct; before that it was
 // six loose dwords with invented names. No callers, so the rename is local.
-int __stdcall SYSTEM_GetCurrentProcessThreadCount();
-bool __stdcall InternalCheckCorp();
+int __stdcall GetThreadCount();
+bool __stdcall IsHostOnBlizzardInternalNetwork();
 LPCRITICAL_SECTION __stdcall SYSTEM_EnterCriticalSection(LPCRITICAL_SECTION lpCriticalSection);
 void __stdcall LeaveCriticalSection_System();
-void __stdcall SetCurrentThreadId();
+void __stdcall StaticInitS_mainThread();
+void __fastcall FormatFunctionInfo(struct D2CrashFrameStrc * pAddrInfo, struct D2FogAddressInfoStrc * pSymInfo, char * szOutput);
+bool __fastcall CollectModulesCallback(struct D2FogDebugModuleEntryStrc * pSrcEntry, struct D2FogDebugModuleTableStrc * pTable);
+int sModuleCompareProc(LPCVOID pLeft, LPCVOID pRight);
+bool __stdcall EnumModuleDebugInfo_PSAPI(int * pModuleList);
+bool __fastcall EnumModuleDebugInfo_Undocumented(int * pModuleList);
+bool __stdcall GetSymbol(uintptr_t nAddress, struct D2FogAddressInfoStrc * pOutput);
 #endif // D2_MODULE_crashy
-// 3 internal functions (defined in .cpp)
 
 } // namespace Fog::_3rdparty::crashy
+
+// Classes the tree builds as free functions: each namespace is the attested class, each function its
+// member, with the convention the original's code shows (see the definitions).
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_crashy)
+namespace Fog::_3rdparty::crashy::StackFrame {
+uint32_t * __fastcall StackFrame(uint32_t * pStruct);
+} // namespace Fog::_3rdparty::crashy::StackFrame
+namespace Fog::_3rdparty::crashy::ModuleInfo {
+struct D2SkillsTxt * __fastcall ModuleInfo(struct D2SkillsTxt * pSkillsTxt);
+} // namespace Fog::_3rdparty::crashy::ModuleInfo
+#endif
+
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_crashy)
+namespace Fog::_3rdparty::crashy::NDebugHelp {
+bool __stdcall LoadLibrary();
+void __stdcall UnloadLibrary();
+bool __stdcall LoadSymbols();
+void __stdcall UnloadSymbols();
+bool __stdcall EnumerateModules(void * pfnModuleCallback, void * pUserContext);
+BOOL __fastcall SymSetSearchPath(char * szSearchPath);
+BOOL __stdcall SymFindFileInPathProc(char * szFileName, void * pContext);
+int __thiscall SymFindFileInPath(void * pfnFindCallback, char * szSearchPath, char * szFileName, void * nId, uint32_t dwTimestamp, uint32_t nThree, uint32_t dwFlags, char * szFoundFile, void * pUserContext);
+uint64_t __stdcall SymLoadModule64(HANDLE hFile, char * szImageName, char * szModuleName, uint32_t dwBaseOfDll, uint32_t dwSizeOfDll, uint32_t dwBaseHigh);
+uint32_t __stdcall SymUnloadModule64(uint32_t dwBaseOfDll, uint32_t dwBaseHigh);
+bool __stdcall StackWalk64(HANDLE hThread, void * pStackFrame, void * pContextRecord);
+// Write crash dump via background thread - wrapper for MiniDumpWriteDump on Windows
+void __stdcall MiniDumpThreadWrite();
+// lpStartAddress parameter of CreateThread
+DWORD __stdcall MiniDumpThreadProc(void * lpThreadParam);
+void __stdcall Initialize();
+void __stdcall Terminate();
+uint32_t __stdcall IsLoaded();
+bool __stdcall GetDbgHelpModuleAddress(LPVOID * ppBaseOfDll, DWORD * pdwSizeOfImage);
+void __stdcall PurgeSymbols();
+} // namespace Fog::_3rdparty::crashy::NDebugHelp
+#endif

@@ -126,7 +126,6 @@ namespace D2Client { namespace GAME { namespace Game {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-uint32_t __stdcall HasQueuedPrimaryClick();
 void __fastcall TSIntrusiveListClear(struct StormLinkedListStrc * pListHead);
 void __fastcall TSIntrusiveListClear2(struct StormLinkedListStrc * pListHead);
 void __fastcall TSIntrusiveListClear3(struct StormLinkedListStrc * pListHead);

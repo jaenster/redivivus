@@ -205,6 +205,6 @@ extern "C" __attribute__((constructor(200))) void D2RunCppStaticInitializers() {
     D2Trace("staticinit[64] 006cb050");
     Storm::Source::StaticInitGStormCmdListSlash();
     D2Trace("staticinit[65] 006ca6f0");
-    Fog::_3rdparty::crashy::SetCurrentThreadId();
+    Fog::_3rdparty::crashy::StaticInitS_mainThread();
     D2Trace("staticinit all done");
 }

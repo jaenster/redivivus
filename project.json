@@ -779,7 +779,7 @@
         {
           "module": "Fog",
           "via": "import",
-          "evidence": "1.14-only crash reporter (no 1.13d counterpart); it calls Fog's FILETOOLS_*_UTF8 and STRING_* (00401100, 00401220, 00401790), Safesock WSACleanup (004016c0) and InitializeDebugSubsystem (00401640)"
+          "evidence": "1.14-only crash reporter (no 1.13d counterpart); it reads Fog's hDbgHelpDll (UnloadLibrary, 00401c80) and calls Safesock WSACleanup (004016c0); its file and string helpers (00401100, 00401220, 00401790) are its own, in crashy::internal"
         },
         {
           "module": "Storm",

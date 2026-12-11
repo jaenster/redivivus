@@ -179,7 +179,7 @@ typedef _EXCEPTION_DISPOSITION (*pfnEHHandlerRoutine)(EHExceptionRecord * pExcep
 #endif
 #ifndef RECON_FPTD_fnCrashOutputLine
 #define RECON_FPTD_fnCrashOutputLine
-typedef void (__fastcall *fnCrashOutputLine)(::Report * pReport, char * szString);
+typedef void (__fastcall *fnCrashOutputLine)(::Fog::_3rdparty::crashy::Report * pReport, char * szString);
 #endif
 #ifndef RECON_FPTD_pfnCreateToolhelp32Snapshot
 #define RECON_FPTD_pfnCreateToolhelp32Snapshot
@@ -292,7 +292,7 @@ pfnSymSetOptions pSymSetOptions = (pfnSymSetOptions)0; D2_GLOBAL_GUARD(pSymSetOp
 pfnStackWalk pStackWalk = (pfnStackWalk)0; D2_GLOBAL_GUARD(pStackWalk, "Fog::Debug::pStackWalk");
 BOOL bBetterStackCrawls = 0; D2_GLOBAL_GUARD(bBetterStackCrawls, "Fog::Debug::bBetterStackCrawls");
 }} // namespace Fog::Debug
-// The crash-dump request thread InitializeDebugSubsystem starts and ShutdownDebugSubsystem joins.
+// The crash-dump request thread NDebugHelp::Initialize starts and NDebugHelp::Terminate joins.
 
 namespace Fog { namespace Debug {
 

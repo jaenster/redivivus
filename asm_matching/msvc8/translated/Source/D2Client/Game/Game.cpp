@@ -219,10 +219,6 @@ static D2ClientTimerStrc gLoadTimerDurationMs = {0}; D2_STATIC_GUARD(gLoadTimerD
 
 namespace D2Client { namespace GAME { namespace Game {
 
-uint32_t __stdcall HasQueuedPrimaryClick() {
-    return (uint32_t)(Fog::Debug::hDbgHelpDll != (HMODULE)0x0);
-}
-
 void __fastcall TSIntrusiveListClear(StormLinkedListStrc * pListHead) {
     StormLinkStrc* pSVar1 = &pListHead->head;
     pSVar1->pPrevLink = pSVar1;

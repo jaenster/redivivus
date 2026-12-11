@@ -4,7 +4,7 @@
   "file": "3rdparty/crashy/crashyRoot_SKILLSTXT_ZeroOutFields.cpp",
   "functions": [
     {
-      "name": "SKILLSTXT_ZeroOutFields",
+      "name": "ModuleInfo",
       "address": "00402bc0",
       "lines": [
         {
@@ -12,9 +12,9 @@
           "address": "00402bc0"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::ModuleInfo",
       "calledFunctions": [
-        "SKILLSTXT_ZeroOutFields"
+        "Constructor"
       ],
       "usedTypes": [
         "D2SkillsTxt"

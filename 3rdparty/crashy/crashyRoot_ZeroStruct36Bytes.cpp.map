@@ -4,7 +4,7 @@
   "file": "3rdparty/crashy/crashyRoot_ZeroStruct36Bytes.cpp",
   "functions": [
     {
-      "name": "ZeroStruct36Bytes",
+      "name": "StackFrame",
       "address": "00402b60",
       "lines": [
         {
@@ -12,9 +12,9 @@
           "address": "00402b60"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::StackFrame",
       "calledFunctions": [
-        "ZeroStruct36Bytes"
+        "Constructor"
       ],
       "dh": "c815976c",
       "paramStorage": [

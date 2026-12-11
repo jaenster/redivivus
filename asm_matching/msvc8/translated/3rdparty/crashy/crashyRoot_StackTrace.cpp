@@ -5,14 +5,14 @@
 // 00401f10, 004020d0) and the formatter (00402d60) take the conventions LTCG gives them there.
 // crashy's module link cannot: in it the symbol-name lookup takes its address on the stack and its
 // name in ESI. The thread-stack helpers are file-local copies of crashyRoot.cpp's
-// SYSTEM_GetStackRegion and SYSTEM_CaptureThreadContext (00401480, 00401540), which crashyRoot.cpp's
+// GetStackAddresses and GetThreadStackInfo (00401480, 00401540), which crashyRoot.cpp's
 // unwinder calls too.
 
 // codegen-chosen: the describer and the line formatter are file-local, as the original's link has
 // them (a public function of the group is a root and keeps its declared convention), so the
 // headers' declarations of them are renamed away for this unit.
-#define DEBUG_FormatAddressInfo DEBUG_FormatAddressInfo_DeclaredPublic
-#define FormatAddressDebugString FormatAddressDebugString_DeclaredPublic
+#define GetSymbol DEBUG_FormatAddressInfo_DeclaredPublic
+#define FormatFunctionInfo FormatAddressDebugString_DeclaredPublic
 #include "3rdparty/crashy/crashyRoot.h"
 #include "3rdparty/crashy/crashyRoot.modules.h"
 #include "Source/Fog/Fog.h"
@@ -35,8 +35,8 @@
 #include <sys/stat.h>
 #endif
 #include "Source/Storm/Storm.h"
-#undef DEBUG_FormatAddressInfo
-#undef FormatAddressDebugString
+#undef GetSymbol
+#undef FormatFunctionInfo
 
 #if defined(_WIN32)
 // The dbghelp entry points as this unit calls them: the address one 64-bit argument.
@@ -84,7 +84,7 @@ static pfnStackTraceGetSymFromAddr & pStackTraceGetSymFromAddr = *(pfnStackTrace
 static _RTL_CRITICAL_SECTION & lpStackTraceLockEnter = lpCriticalSection_0098a6f0;
 #endif
 
-namespace Fog { namespace Debug {
+namespace Fog { namespace _3rdparty { namespace crashy { namespace NDebugHelp {
 // codegen-chosen: in an unnamed namespace, so the lock's members are inline functions of this unit alone
 namespace {
 class CStackTraceLock {
@@ -133,7 +133,7 @@ static char __stdcall StackTraceThreadStack(int * pStackSize, DWORD dwThreadId, 
     CONTEXT ctx;
     HANDLE hThread = (HANDLE)0x0;
     ctx.ContextFlags = 0x10001;
-    if (GetCurrentThreadId() == dwThreadId) {
+    if (::GetCurrentThreadId() == dwThreadId) {
       RtlCaptureContext(&ctx);
     } else {
       hThread = OpenThread(0x4a, 0, dwThreadId);
@@ -143,7 +143,7 @@ static char __stdcall StackTraceThreadStack(int * pStackSize, DWORD dwThreadId, 
       if (SuspendThread(hThread) == (DWORD)-1) {
         return '\0';
       }
-      if (!GetThreadContext(hThread, &ctx)) {
+      if (!::GetThreadContext(hThread, &ctx)) {
         ResumeThread(hThread);
         CloseHandle(hThread);
         return '\0';
@@ -167,11 +167,11 @@ static char __stdcall StackTraceThreadStack(int * pStackSize, DWORD dwThreadId, 
 }
 
 // codegen-chosen: the name second and the base third, the parameter order of the original's caller
-static __declspec(noinline) bool __stdcall GetModuleInfoForAddress(uintptr_t dwQueryAddr, char * szModuleName, uintptr_t * pdwModuleBase) {
+static __declspec(noinline) bool __stdcall GetAddressModule(uintptr_t dwQueryAddr, char * szModuleName, uintptr_t * pdwModuleBase) {
     szModuleName[0] = '\0';
     *pdwModuleBase = 0;
     CStackTraceLock tLock;
-    if ((hDbgHelpDll || DEBUG_LoadDbgHelp64Apis()) && (bDebugSymbolsInitialized || InitializeDebugSymbols())) {
+    if ((Debug::hDbgHelpDll || LoadLibrary()) && (bDebugSymbolsInitialized || LoadSymbols())) {
       pfnStackTraceGetModuleInfo pfnGetModuleInfo = pStackTraceGetModuleInfo;
       if (pfnGetModuleInfo) {
         IMAGEHLP_MODULE64 sModuleInfo;
@@ -191,11 +191,11 @@ static __declspec(noinline) bool __stdcall GetModuleInfoForAddress(uintptr_t dwQ
 
 // codegen-chosen: the lock entered through its second name and the module info read through its
 // second name, which give this function the original's registers
-static __declspec(noinline) bool __stdcall GetSymbolNameForAddress(char * szSymbolName, DWORD_PTR dwQueryAddr, uint32_t * pdwSymDisplacement) {
+static __declspec(noinline) bool __stdcall GetAddressSymbol(char * szSymbolName, DWORD_PTR dwQueryAddr, uint32_t * pdwSymDisplacement) {
     szSymbolName[0] = '\0';
     *pdwSymDisplacement = 0;
     CStackTraceLock tLock(&lpStackTraceLockEnter);
-    if ((hDbgHelpDll || DEBUG_LoadDbgHelp64Apis()) && (bDebugSymbolsInitialized || InitializeDebugSymbols())) {
+    if ((Debug::hDbgHelpDll || LoadLibrary()) && (bDebugSymbolsInitialized || LoadSymbols())) {
       if (pStackTraceGetSymFromAddr) {
         D2ImagehlpSymbol64BufStrc sSymbol;
         memset(&sSymbol, 0, sizeof(sSymbol));
@@ -223,16 +223,16 @@ static __declspec(noinline) bool __stdcall GetSymbolNameForAddress(char * szSymb
 
 // dbghelp loaded and its symbol handler initialised, loading and initialising as needed.
 static D2_FORCEINLINE bool StackTraceSymbolsReady() {
-    if (!hDbgHelpDll && !DEBUG_LoadDbgHelp64Apis()) {
+    if (!Debug::hDbgHelpDll && !LoadLibrary()) {
       return false;
     }
-    if (!bDebugSymbolsInitialized && !InitializeDebugSymbols()) {
+    if (!bDebugSymbolsInitialized && !LoadSymbols()) {
       return false;
     }
     return true;
 }
 
-static __declspec(noinline) bool __stdcall GetSourceLineForAddress(uintptr_t dwQueryAddr, char * szFileName, uint32_t * pdwLineNumber) {
+static __declspec(noinline) bool __stdcall GetAddressFileAndLine(uintptr_t dwQueryAddr, char * szFileName, uint32_t * pdwLineNumber) {
     DWORD dwDisplacement;
     szFileName[0] = '\0';
     *pdwLineNumber = 0;
@@ -271,10 +271,10 @@ static D2_FORCEINLINE const char * StackTraceFileName(const char * szPath) {
     return pLast ? pLast + 1 : szPath;
 }
 
-}} // namespace Fog::Debug
+}}}} // namespace Fog::_3rdparty::crashy::NDebugHelp
 
-namespace Fog { namespace Engine { namespace Application {
-static __declspec(noinline) bool __stdcall DEBUG_FormatAddressInfo(uintptr_t nAddress, D2FogAddressInfoStrc * pOutput) {
+namespace Fog { namespace _3rdparty { namespace crashy {
+static __declspec(noinline) bool __stdcall GetSymbol(uintptr_t nAddress, D2FogAddressInfoStrc * pOutput) {
     char szPath[0x100];
     uintptr_t nModuleBase;
     pOutput->dwSymbolDisplacement = 0;
@@ -283,22 +283,20 @@ static __declspec(noinline) bool __stdcall DEBUG_FormatAddressInfo(uintptr_t nAd
     pOutput->szSymbol[0] = '\0';
     pOutput->szModule[0] = '\0';
     nModuleBase = 0;
-    if (Debug::GetModuleInfoForAddress(nAddress, szPath, &nModuleBase)) {
-      strncpy_s(pOutput->szModule, sizeof(pOutput->szModule), Debug::StackTraceFileName(szPath), -1);
+    if (NDebugHelp::GetAddressModule(nAddress, szPath, &nModuleBase)) {
+      strncpy_s(pOutput->szModule, sizeof(pOutput->szModule), NDebugHelp::StackTraceFileName(szPath), -1);
     } else {
       pOutput->szModule[0] = '\0';
     }
 
-    Debug::GetSymbolNameForAddress(pOutput->szSymbol, nAddress, &pOutput->dwSymbolDisplacement);
-    Debug::GetSourceLineForAddress(nAddress, szPath, &pOutput->nSourceLine);
-    strncpy_s(pOutput->szSourceFile, sizeof(pOutput->szSourceFile), Debug::StackTraceFileName(szPath), -1);
+    NDebugHelp::GetAddressSymbol(pOutput->szSymbol, nAddress, &pOutput->dwSymbolDisplacement);
+    NDebugHelp::GetAddressFileAndLine(nAddress, szPath, &pOutput->nSourceLine);
+    strncpy_s(pOutput->szSourceFile, sizeof(pOutput->szSourceFile), NDebugHelp::StackTraceFileName(szPath), -1);
     return true;
 }
-}}} // namespace Fog::Engine::Application
 
-namespace Fog { namespace Debug {
 
-static __declspec(noinline) void __fastcall FormatAddressDebugString(D2CrashFrameStrc * pAddrInfo, D2FogAddressInfoStrc * pSymInfo, char * szOutput) {
+static __declspec(noinline) void __fastcall FormatFunctionInfo(D2CrashFrameStrc * pAddrInfo, D2FogAddressInfoStrc * pSymInfo, char * szOutput) {
     char szParamDetail[80];
     szOutput[0] = '\0';
     szParamDetail[0] = '\0';
@@ -324,11 +322,11 @@ static __declspec(noinline) void __fastcall FormatAddressDebugString(D2CrashFram
     }
 }
 
-void __fastcall CRASH_FormatStackTrace(DWORD dwThreadId, D2CrashFrameStrc * aFrameAddrs, int32_t nNumFrames, fnCrashOutputLine pOutputCallback, ::Report * pReport, char bIncludeThreadName, char bIncludeStackInfo) {
+void __fastcall LogStackFrames(DWORD dwThreadId, D2CrashFrameStrc * aFrameAddrs, int32_t nNumFrames, fnCrashOutputLine pOutputCallback, ::Fog::_3rdparty::crashy::Report * pReport, char bIncludeThreadName, char bIncludeStackInfo) {
     char szThreadName[0x80];
     char szLine[0x400];
     if (bIncludeStackInfo) {
-      if (_3rdparty::crashy::dwCurrentThreadId == dwThreadId) {
+      if (dwCurrentThreadId == dwThreadId) {
         strncpy_s(szThreadName, 0x80, "Main Thread", -1);
       } else {
         szThreadName[0] = '\0';
@@ -337,7 +335,7 @@ void __fastcall CRASH_FormatStackTrace(DWORD dwThreadId, D2CrashFrameStrc * aFra
       int nStackSize;
       LPCVOID pStackTop;
       LPCVOID pStackEsp;
-      const char bStack = StackTraceThreadStack(&nStackSize, dwThreadId, &pStackTop, &pStackEsp);
+      const char bStack = NDebugHelp::StackTraceThreadStack(&nStackSize, dwThreadId, &pStackTop, &pStackEsp);
       int nWritten = __snprintf_s(szLine, 0x400, -1, "Thread 0x%08x", dwThreadId);
       if (szThreadName[0]) {
         nWritten += __snprintf_s(szLine + nWritten, 0x400 - nWritten, -1, " \"%s\"", szThreadName);
@@ -351,11 +349,11 @@ void __fastcall CRASH_FormatStackTrace(DWORD dwThreadId, D2CrashFrameStrc * aFra
 
     for (uint32_t i = 0; i < (uint32_t)nNumFrames; ++i) {
       D2FogAddressInfoStrc sAddressInfo;
-      Engine::Application::DEBUG_FormatAddressInfo(aFrameAddrs[i].dwReturnAddr, &sAddressInfo);
+      GetSymbol(aFrameAddrs[i].dwReturnAddr, &sAddressInfo);
       if (!bIncludeThreadName) {
         sAddressInfo.szSymbol[0] = '\0';
       }
-      FormatAddressDebugString(&aFrameAddrs[i], &sAddressInfo, szLine);
+      FormatFunctionInfo(&aFrameAddrs[i], &sAddressInfo, szLine);
       const uint32_t nLineLen = strlen(szLine);
       if (nLineLen >= 0x3ff) {
         szLine[0x3fe] = '\n';
@@ -367,5 +365,5 @@ void __fastcall CRASH_FormatStackTrace(DWORD dwThreadId, D2CrashFrameStrc * aFra
       (*pOutputCallback)(pReport, szLine);
     }
 }
-}} // namespace Fog::Debug
+}}} // namespace Fog::_3rdparty::crashy
 #endif

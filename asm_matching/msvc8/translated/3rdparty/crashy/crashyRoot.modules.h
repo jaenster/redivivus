@@ -20,11 +20,11 @@ typedef DWORD (__stdcall *pfnGetModuleBaseNameW)(HANDLE hProcess, void * hModule
 extern HMODULE gaEnumProcessModuleHandles[1024];
 #endif
 
-namespace Fog { namespace Engine { namespace Application {
-// A loaded module's image, as the walkers hand it to AddModuleToList: the image base travels in
+namespace Fog { namespace _3rdparty { namespace crashy {
+// A loaded module's image, as the walkers hand it to ExecuteEnumCallback: the image base travels in
 // ECX and the rest on the stack, the original's convention for 00404ab0.
 // codegen-chosen: a member function, the declared convention that puts the image base in ECX
 struct DEBUG_ModuleImage {
-  bool AddModuleToList(int * pModuleList, LPCWSTR szModulePath, int32_t nPathLength);
+  bool ExecuteEnumCallback(int * pModuleList, LPCWSTR szModulePath, int32_t nPathLength);
 };
-}}} // namespace Fog::Engine::Application
+}}} // namespace Fog::_3rdparty::crashy

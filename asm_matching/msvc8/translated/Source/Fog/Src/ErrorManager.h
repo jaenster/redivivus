@@ -17,7 +17,7 @@
 // Forward declarations
 struct EHExceptionRecord;
 struct EHRegistrationNode;
-class Report;
+namespace Fog { namespace _3rdparty { namespace crashy { class Report; }}}
 typedef int _EXCEPTION_DISPOSITION;
 #ifndef _WIN32  // provided by the Win32 SDK / CRT on Windows
 struct _CONTEXT;
@@ -64,7 +64,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2BlizzardErrorArgument {
 struct D2CrashReportStrc {
     /* 0x00 */ char * pszExceptionName;
     /* 0x04 */ char * pszMessage; // 512-byte buffer, first byte cleared
-    /* 0x08 */ void * * apFrameAddrs; // EDX of CRASH_FormatStackTrace
+    /* 0x08 */ void * * apFrameAddrs; // EDX of LogStackFrames
     /* 0x0C */ int32_t nNumFrames;
     /* 0x10 */ int32_t nSkipFrames;
     /* 0x14 */ DWORD dwThreadId;
@@ -88,9 +88,6 @@ void UnrecoverableInternalErrorHalt(char * szMessage, void * nAddress, int32_t n
 void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameStrartupInfo);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
-void __fastcall Unknown1(uint32_t dwThreadId, HANDLE hThread);
-BOOL __stdcall FindSymbolFileDefaultCallback(char * szFileName, void * pContext);
-void __fastcall Unknown2(uint32_t dwThreadId, HANDLE hThread);
 void __fastcall Unknown3(uint32_t dwThreadId, HANDLE hThread);
 void __fastcall Unknown4(uint32_t dwThreadId, HANDLE hThread);
 void __fastcall Unknown5(uint32_t dwThreadId, HANDLE hThread);
@@ -98,15 +95,15 @@ void __fastcall Unknown6(uint32_t dwThreadId, HANDLE hThread);
 void __fastcall Unknown7(uint32_t dwThreadId, HANDLE hThread);
 void __fastcall Unknown8(uint32_t dwThreadId, HANDLE hThread);
 void __fastcall Unknown9(uint32_t dwThreadId, HANDLE hThread);
-void __fastcall FileToolsWriteOneStringToFile(::Report * pReport, char * szString);
+void __fastcall FileToolsWriteOneStringToFile(::Fog::_3rdparty::crashy::Report * pReport, char * szString);
 DWORD __fastcall GetParentProcessId(int32_t nProcessId);
 uint8_t __fastcall GetModuleFileNameForProcess(DWORD nProcessId, LPSTR szText, DWORD nBufferSize);
 // Writes process metadata to crash report: application name, inspector tags, admin status via AllocateAndInitializeSid (SECURITY_BUILTIN_DOMAIN_RID + DOMAIN_ALIAS_RID_ADMINS), process/parent/grandparent paths, game/system locale from gaLocaleCodeStrings, and attaches log files (21 slots from InitLogFilePathPointers). Locale lookup uses GetLanguageCode and GetRegistryLanguage.
 #if !defined(_WIN32)
 // The Mac body returns nothing (1.14d mac).
-void __fastcall WriteCrashReportProcessInfo(::Report * pReport);
+void __fastcall WriteCrashReportProcessInfo(::Fog::_3rdparty::crashy::Report * pReport);
 #else
-bool __fastcall WriteCrashReportProcessInfo(::Report * pReport);
+bool __fastcall WriteCrashReportProcessInfo(::Fog::_3rdparty::crashy::Report * pReport);
 #endif
 uint8_t Unknown10();
 void __stdcall InitSystemInfo();
@@ -143,7 +140,7 @@ void __fastcall DumpLog(struct D2CrashReportStrc * pCrashInfo, void * pUserConte
 int __fastcall DumpLog(struct D2CrashReportStrc * pCrashInfo, void * pUserContext);
 #endif
 // Fog's implementation of Storm's Blizzard-error callback: writes Crash.txt (summary, line number,
-// thread context, registers, thread list, attachments) and hands it to ErrorReportingLaunch.
+// thread context, registers, thread list, attachments) and hands it to SubmitReport.
 // @abi __fastcall(char *szSummary @ECX, char *szReason @EDX, char **ppszAttachPaths @Stack[0x4],
 // uint32_t nAttachPathCount @Stack[0x8], uint32_t nLineNumber @Stack[0xc], bool bSilentFlag
 // @Stack[0x10]) -> void.
@@ -160,7 +157,7 @@ int __fastcall DumpLog(struct D2CrashReportStrc * pCrashInfo, void * pUserContex
 // bSilentFlag sets bit 0 of the D2BlizzardErrorArgument flags.
 // @gap The pfnBlizzardError funcdef calls the EDX slot szTitle; this body never reads it, and the
 // caller puts the reason there, so the local name follows the caller. It returns bool although the
-// slot is void: AL holds ErrorReportingLaunch's result across the decrement (mov bl,al / mov al,bl),
+// slot is void: AL holds SubmitReport's result across the decrement (mov bl,al / mov al,bl),
 // and both early exits return false (xor al,al).
 bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag);
 BOOL __fastcall CheckErrorDuringError(char * szText, int32_t nLine, char * szReason);

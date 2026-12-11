@@ -16,10 +16,10 @@
 
 // Forward declarations
 struct D2SkillsTxt;
-class Report;
+namespace Fog { namespace _3rdparty { namespace crashy { class Report; }}}
 #ifndef RECON_FPTD_fnCrashOutputLine
 #define RECON_FPTD_fnCrashOutputLine
-typedef void (__fastcall *fnCrashOutputLine)(::Report * pReport, char * szString);
+typedef void (__fastcall *fnCrashOutputLine)(::Fog::_3rdparty::crashy::Report * pReport, char * szString);
 #endif
 
 #ifndef _WIN32  // provided by the Win32 SDK / CRT on Windows
@@ -127,7 +127,7 @@ struct D2FogModuleNodeStrc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
 #ifndef D2_DEFINED_D2FogAddressInfoStrc
 #define D2_DEFINED_D2FogAddressInfoStrc
-// One resolved return address: DEBUG_FormatAddressInfo fills it, FormatAddressDebugString prints it.
+// One resolved return address: GetSymbol fills it, FormatFunctionInfo prints it.
 struct D2FogAddressInfoStrc {
     /* 0x000 */ char szSymbol[512];
     /* 0x200 */ uint32_t dwSymbolDisplacement;
@@ -433,40 +433,11 @@ struct STACKFRAME {
 namespace Fog { namespace Debug {
 
 // Function declarations
-void __stdcall InitializeDebugSubsystem();
 int __fastcall FreeSymbolsWithRefcount(int32_t bForceCleanup);
 // @sourcefile .\Src\Exceptions.cpp
 BOOL __fastcall LoadPreviousCrashDump(uint8_t * pOutBuffer, int * pnBufferSize);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
-void __stdcall DebugThread();
-// Loads dbghelp.dll once and resolves its 64-bit symbol APIs into globals. Returns true when the library is (already) loaded and every API resolved, in AL.
-bool __stdcall DEBUG_LoadDbgHelp64Apis();
-void __stdcall Unknown1();
-bool __stdcall InitializeDebugSymbols();
-void __stdcall Unknown2();
-bool __stdcall EnumerateLoadedModules(void * pfnModuleCallback, void * pUserContext);
-BOOL __fastcall SetSymbolSearchPath(char * szSearchPath);
-int __fastcall FindSymbolFile(void * pfnFindCallback, int, char * szSearchPath, char * szFileName, void * nId, uint32_t dwTimestamp, uint32_t nThree, uint32_t dwFlags, char * szFoundFile, void * pUserContext);
-uint64_t __stdcall LoadModuleSymbols(HANDLE hFile, char * szImageName, char * szModuleName, uint32_t dwBaseOfDll, uint32_t dwSizeOfDll, uint32_t dwBaseHigh);
-uint32_t __stdcall UnloadModuleSymbols(uint32_t dwBaseOfDll, uint32_t dwBaseHigh);
-bool __stdcall WalkStackFrame(HANDLE hThread, void * pStackFrame, void * pContextRecord);
-// Write crash dump via background thread - wrapper for MiniDumpWriteDump on Windows
-void __stdcall WriteCrashDumpViaThread();
-// lpStartAddress parameter of CreateThread
-DWORD __stdcall DEBUG_CrashDumpRequestThreadProc(void * lpThreadParam);
-bool __fastcall CrashDumpWriterThread(LPCSTR szDumpPath, char * szComment, struct _EXCEPTION_POINTERS * pExceptionPointers, DWORD dwThreadId);
-bool __stdcall DEBUG_GetDbgHelpModuleRange(LPVOID * ppBaseOfDll, DWORD * pdwSizeOfImage);
-void __stdcall CleanupDebugSymbols();
-uint32_t * __fastcall ZeroStruct36Bytes(uint32_t * pStruct);
-struct D2SkillsTxt * __fastcall SKILLSTXT_ZeroOutFields(struct D2SkillsTxt * pSkillsTxt);
-int CompareUintDescending(LPCVOID pLeft, LPCVOID pRight);
-bool __fastcall Unknown3(struct D2FogDebugModuleEntryStrc * pSrcEntry, struct D2FogDebugModuleTableStrc * pTable);
-void __fastcall FormatAddressDebugString(struct D2CrashFrameStrc * pAddrInfo, struct D2FogAddressInfoStrc * pSymInfo, char * szOutput);
-void __fastcall EnumerateAndDumpAllFunctions(fnCrashOutputLine pOutputCallback, ::Report * pReport);
-void __fastcall CRASH_DumpThreadContext(DWORD dwThreadId, void * pContext, fnCrashOutputLine pOutputCallback, ::Report * pReport, char bIncludeThreadName, char bIncludeStackInfo, uint32_t nMaxFrames);
-// Format stack trace for crash dump. Captures thread context if bIncludeThreadName set, iterates frames and calls callback for each formatted address line. If bIncludeStackInfo set, includes stack space usage info.
-void __fastcall CRASH_FormatStackTrace(DWORD dwThreadId, struct D2CrashFrameStrc * aFrameAddrs, int32_t nNumFrames, fnCrashOutputLine pOutputCallback, ::Report * pReport, char bIncludeThreadName, char bIncludeStackInfo);
 int __stdcall UnloadStackCrawlDbgHelp();
 void __fastcall DumpThreadContext(HANDLE hHandle);
 // @sourcefile .\Src\Exceptions.cpp

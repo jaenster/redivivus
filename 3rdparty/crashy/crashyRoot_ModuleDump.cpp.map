@@ -4,7 +4,7 @@
   "file": "3rdparty/crashy/crashyRoot_ModuleDump.cpp",
   "functions": [
     {
-      "name": "FormatModuleDebugString",
+      "name": "FormatModuleDebugInfo",
       "address": "00402c60",
       "lines": [
         {
@@ -12,9 +12,9 @@
           "address": "00402c60"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "FormatModuleDebugString",
+        "FormatModuleDebugInfo",
         "__snprintf_s",
         "__security_check_cookie"
       ],
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "name": "EnumerateAndDumpAllFunctions",
+      "name": "LogModules",
       "address": "00402ee0",
       "lines": [
         {
@@ -43,15 +43,15 @@
           "address": "00402ee0"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "EnumerateAndDumpAllFunctions",
-        "InitializeDebugInfoTable",
-        "DEBUG_EnumerateModulesViaPsapi",
-        "DEBUG_EnumerateModulesViaToolhelp32",
-        "DEBUG_EnumerateModulesViaPEB",
+        "LogModules",
+        "Constructor",
+        "EnumModuleDebugInfo_PSAPI",
+        "EnumModuleDebugInfo_TH32",
+        "EnumModuleDebugInfo_Undocumented",
         "qsort",
-        "FormatModuleDebugString",
+        "FormatModuleDebugInfo",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "name": "InitializeDebugInfoTable",
+      "name": "EnumModuleData",
       "address": "00402fe0",
       "lines": [
         {
@@ -82,9 +82,9 @@
           "address": "00402fe0"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::EnumModuleData",
       "calledFunctions": [
-        "InitializeDebugInfoTable"
+        "Constructor"
       ],
       "usedTypes": [
         "D2FogDebugModuleEntryStrc",
@@ -101,7 +101,7 @@
       ]
     },
     {
-      "name": "DEBUG_EnumerateModulesViaPsapi",
+      "name": "EnumModuleDebugInfo_PSAPI",
       "address": "00404c60",
       "lines": [
         {
@@ -109,9 +109,9 @@
           "address": "00404c60"
         }
       ],
-      "namespace": "Fog::Engine::Application",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "DEBUG_EnumerateModulesViaPsapi",
+        "EnumModuleDebugInfo_PSAPI",
         "DEBUG_AddModuleToList",
         "__security_check_cookie"
       ],
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "name": "DEBUG_EnumerateModulesViaToolhelp32",
+      "name": "EnumModuleDebugInfo_TH32",
       "address": "00404dc0",
       "lines": [
         {
@@ -139,9 +139,9 @@
           "address": "00404dc0"
         }
       ],
-      "namespace": "Fog::Engine::Application",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "DEBUG_EnumerateModulesViaToolhelp32",
+        "EnumModuleDebugInfo_TH32",
         "DEBUG_AddModuleToList",
         "__security_check_cookie"
       ],
@@ -157,7 +157,7 @@
       ]
     },
     {
-      "name": "DEBUG_EnumerateModules",
+      "name": "EnumerateModules",
       "address": "00404f20",
       "lines": [
         {
@@ -165,12 +165,12 @@
           "address": "00404f20"
         }
       ],
-      "namespace": "Fog::Engine::Application",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "DEBUG_EnumerateModules",
-        "DEBUG_EnumerateModulesViaPsapi",
-        "DEBUG_EnumerateModulesViaToolhelp32",
-        "DEBUG_EnumerateModulesViaPEB"
+        "EnumerateModules",
+        "EnumModuleDebugInfo_PSAPI",
+        "EnumModuleDebugInfo_TH32",
+        "EnumModuleDebugInfo_Undocumented"
       ],
       "dh": "8a7aa04e",
       "paramStorage": [

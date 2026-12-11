@@ -4,7 +4,7 @@
   "file": "3rdparty/crashy/crashyRoot.cpp",
   "functions": [
     {
-      "name": "CRT_LocalTime_Thunk",
+      "name": "localtime_s",
       "address": "00401000",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "CRT_LocalTime_Thunk",
+        "localtime_s",
         "_localtime64_s"
       ],
       "usedTypes": [
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "name": "CRT_Time64_Thunk",
+      "name": "time",
       "address": "00401010",
       "lines": [
         {
@@ -43,13 +43,13 @@
       ],
       "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "CRT_Time64_Thunk"
+        "time"
       ],
       "usedTypes": [],
       "paramStorage": []
     },
     {
-      "name": "FILETOOLS_GetTempPath_UTF8",
+      "name": "set_errors_directory",
       "address": "00401020",
       "lines": [
         {
@@ -57,9 +57,9 @@
           "address": "00401020"
         }
       ],
-      "namespace": "Fog::_3rdparty::crashy",
+      "namespace": "Fog::_3rdparty::crashy::Report",
       "calledFunctions": [
-        "FILETOOLS_GetTempPath_UTF8"
+        "set_errors_directory"
       ],
       "dh": "1b89d9ef",
       "paramStorage": [
@@ -78,7 +78,7 @@
           "address": "00401070"
         }
       ],
-      "namespace": "Report",
+      "namespace": "Fog::_3rdparty::crashy::Report",
       "calledFunctions": [
         "Constructor"
       ],
@@ -102,7 +102,7 @@
           "address": "00401090"
         }
       ],
-      "namespace": "Report",
+      "namespace": "Fog::_3rdparty::crashy::Report",
       "calledFunctions": [
         "ScalarDeletingDestructor",
         "fclose",
@@ -133,7 +133,7 @@
           "address": "004010d0"
         }
       ],
-      "namespace": "Report",
+      "namespace": "Fog::_3rdparty::crashy::Report",
       "calledFunctions": [
         "Destructor",
         "fclose"
@@ -150,7 +150,7 @@
       ]
     },
     {
-      "name": "Open",
+      "name": "open",
       "address": "00401100",
       "lines": [
         {
@@ -158,16 +158,16 @@
           "address": "00401100"
         }
       ],
-      "namespace": "Report",
+      "namespace": "Fog::_3rdparty::crashy::Report",
       "calledFunctions": [
-        "Open",
+        "open",
         "_time64",
         "_localtime64_s",
-        "FILETOOLS_GetTempPath_UTF8",
-        "STRING_AppendBlizzardErrorSubfolderToPath",
-        "STRING_FormatVarArgs",
-        "FILETOOLS_CreateFolder_UTF8",
-        "FILETOOLS_OpenFile_WriteMode_UTF8"
+        "GetTempDir",
+        "PathAppend",
+        "snprintf",
+        "MakeDir",
+        "FileOpen"
       ],
       "usedTypes": [
         "FILE",
@@ -188,7 +188,7 @@
       ]
     },
     {
-      "name": "Close",
+      "name": "close",
       "address": "004011f0",
       "lines": [
         {
@@ -196,9 +196,9 @@
           "address": "004011f0"
         }
       ],
-      "namespace": "Report",
+      "namespace": "Fog::_3rdparty::crashy::Report",
       "calledFunctions": [
-        "Close",
+        "close",
         "fclose"
       ],
       "usedTypes": [
@@ -214,7 +214,7 @@
       ]
     },
     {
-      "name": "IsOpen",
+      "name": "is_open",
       "address": "00401210",
       "lines": [
         {
@@ -222,9 +222,9 @@
           "address": "00401210"
         }
       ],
-      "namespace": "Report",
+      "namespace": "Fog::_3rdparty::crashy::Report",
       "calledFunctions": [
-        "IsOpen"
+        "is_open"
       ],
       "usedTypes": [
         "Report"
@@ -238,7 +238,7 @@
       ]
     },
     {
-      "name": "AddAttachment",
+      "name": "add_attachment",
       "address": "00401220",
       "lines": [
         {
@@ -246,12 +246,12 @@
           "address": "00401220"
         }
       ],
-      "namespace": "Report",
+      "namespace": "Fog::_3rdparty::crashy::Report",
       "calledFunctions": [
-        "AddAttachment",
+        "add_attachment",
         "__security_check_cookie",
-        "FILETOOLS_ExtractFilename",
-        "FILETOOLS_CopyFile_UTF8"
+        "FileBasename",
+        "FileCopy"
       ],
       "usedTypes": [
         "Report",
@@ -276,7 +276,7 @@
       ]
     },
     {
-      "name": "Printf",
+      "name": "printf",
       "address": "00401380",
       "lines": [
         {
@@ -284,9 +284,9 @@
           "address": "00401380"
         }
       ],
-      "namespace": "Report",
+      "namespace": "Fog::_3rdparty::crashy::Report",
       "calledFunctions": [
-        "Printf",
+        "printf",
         "vfprintf"
       ],
       "usedTypes": [
@@ -296,7 +296,7 @@
       "dh": "0a043940"
     },
     {
-      "name": "isDebuggerPresent",
+      "name": "IsDebuggerPresent",
       "address": "004013a0",
       "lines": [
         {
@@ -306,7 +306,7 @@
       ],
       "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "isDebuggerPresent"
+        "IsDebuggerPresent"
       ],
       "usedTypes": [
         "uint32_t"
@@ -314,7 +314,7 @@
       "dh": "3551b64a"
     },
     {
-      "name": "SYSTEM_Win32TerminateProcess",
+      "name": "TerminateProcess",
       "address": "004013c0",
       "lines": [
         {
@@ -324,7 +324,7 @@
       ],
       "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "SYSTEM_Win32TerminateProcess"
+        "TerminateProcess"
       ],
       "usedTypes": [
         "uint32_t"
@@ -338,7 +338,7 @@
       ]
     },
     {
-      "name": "SYSTEM_GetCurrentProcessThreadCount",
+      "name": "GetThreadCount",
       "address": "004013d0",
       "lines": [
         {
@@ -348,7 +348,7 @@
       ],
       "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "SYSTEM_GetCurrentProcessThreadCount",
+        "GetThreadCount",
         "memset",
         "__security_check_cookie"
       ],
@@ -358,7 +358,7 @@
       "dh": "d767e2bb"
     },
     {
-      "name": "SYSTEM_GetStackRegion",
+      "name": "GetStackAddresses",
       "address": "00401480",
       "lines": [
         {
@@ -368,7 +368,7 @@
       ],
       "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "SYSTEM_GetStackRegion"
+        "GetStackAddresses"
       ],
       "usedTypes": [
         "_MEMORY_BASIC_INFORMATION",
@@ -391,7 +391,7 @@
       ]
     },
     {
-      "name": "SYSTEM_CaptureThreadContext",
+      "name": "GetThreadStackInfo",
       "address": "00401540",
       "lines": [
         {
@@ -401,8 +401,8 @@
       ],
       "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "SYSTEM_CaptureThreadContext",
-        "SYSTEM_GetStackRegion",
+        "GetThreadStackInfo",
+        "GetStackAddresses",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -430,7 +430,7 @@
       ]
     },
     {
-      "name": "SYSTEM_GetThreadName",
+      "name": "GetThreadName",
       "address": "00401640",
       "lines": [
         {
@@ -440,7 +440,7 @@
       ],
       "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "SYSTEM_GetThreadName",
+        "GetThreadName",
         "strncpy_s"
       ],
       "usedTypes": [
@@ -459,7 +459,7 @@
       ]
     },
     {
-      "name": "SYSTEM_GetMainThreadId",
+      "name": "GetMainThreadId",
       "address": "00401680",
       "lines": [
         {
@@ -469,28 +469,56 @@
       ],
       "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "SYSTEM_GetMainThreadId"
+        "GetMainThreadId"
       ],
       "usedTypes": [],
       "paramStorage": []
     },
     {
-      "name": "ILT_GetCurrentThreadId",
+      "name": "GetCurrentThreadId",
       "address": "00401690",
       "lines": [],
       "namespace": "Fog::_3rdparty::crashy"
     },
     {
-      "name": "thunk_InitializeDebugSubsystem",
+      "name": "Initialize",
       "address": "004016a0",
       "lines": [],
       "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "InitializeDebugSubsystem"
+        "Initialize"
       ]
     },
     {
-      "name": "InternalCheckCorp",
+      "name": "Terminate",
+      "address": "004016b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004016b0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "Terminate"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "85c76a93",
+      "paramStorage": [
+        [
+          "dwThreadId",
+          "ECX:4"
+        ],
+        [
+          "hThread",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "IsHostOnBlizzardInternalNetwork",
       "address": "004016c0",
       "lines": [
         {
@@ -500,7 +528,7 @@
       ],
       "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "InternalCheckCorp",
+        "IsHostOnBlizzardInternalNetwork",
         "__security_check_cookie",
         "WSACleanup"
       ],
@@ -512,7 +540,7 @@
       "dh": "88f17501"
     },
     {
-      "name": "SYSTEM_SetGlobalString",
+      "name": "SetSearchPath",
       "address": "00401740",
       "lines": [
         {
@@ -522,7 +550,7 @@
       ],
       "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "SYSTEM_SetGlobalString"
+        "SetSearchPath"
       ],
       "dh": "60c616c2",
       "paramStorage": [
@@ -533,7 +561,7 @@
       ]
     },
     {
-      "name": "ErrorReportingLaunch",
+      "name": "SubmitReport",
       "address": "00401790",
       "lines": [
         {
@@ -543,11 +571,11 @@
       ],
       "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "ErrorReportingLaunch",
-        "STRING_AppendStringToString",
-        "FILETOOLS_CheckIfFileExists_UTF8",
+        "SubmitReport",
+        "strlcat",
+        "FileExists",
         "memset",
-        "FILETOOLS_StartApplicationWithCommandLine_UTF8",
+        "LaunchApplication",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -635,7 +663,7 @@
       "dh": "edccac54"
     },
     {
-      "name": "DebugThread",
+      "name": "DebuggerSetThreadName",
       "address": "00401a70",
       "lines": [
         {
@@ -643,9 +671,9 @@
           "address": "00401a70"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "DebugThread"
+        "DebuggerSetThreadName"
       ],
       "usedTypes": [
         "EH4_EXCEPTION_REGISTRATION",
@@ -654,7 +682,7 @@
       "dh": "cac4e6d0"
     },
     {
-      "name": "DEBUG_LoadDbgHelp64Apis",
+      "name": "LoadLibrary",
       "address": "00401b00",
       "lines": [
         {
@@ -662,14 +690,14 @@
           "address": "00401b00"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "DEBUG_LoadDbgHelp64Apis"
+        "LoadLibrary"
       ],
       "dh": "f71367be"
     },
     {
-      "name": "Unknown1",
+      "name": "UnloadLibrary",
       "address": "00401c80",
       "lines": [
         {
@@ -677,14 +705,14 @@
           "address": "00401c80"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "Unknown1"
+        "UnloadLibrary"
       ],
       "dh": "55595b0a"
     },
     {
-      "name": "InitializeDebugSymbols",
+      "name": "LoadSymbols",
       "address": "00401cb0",
       "lines": [
         {
@@ -692,9 +720,9 @@
           "address": "00401cb0"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "InitializeDebugSymbols",
+        "LoadSymbols",
         "__security_check_cookie",
         "strrchr",
         "strncpy_s"
@@ -702,7 +730,7 @@
       "dh": "71ae2bb6"
     },
     {
-      "name": "Unknown2",
+      "name": "UnloadSymbols",
       "address": "00401dd0",
       "lines": [
         {
@@ -710,14 +738,14 @@
           "address": "00401dd0"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "Unknown2"
+        "UnloadSymbols"
       ],
       "dh": "27315543"
     },
     {
-      "name": "EnumerateLoadedModules",
+      "name": "EnumerateModules",
       "address": "004021d0",
       "lines": [
         {
@@ -725,10 +753,10 @@
           "address": "004021d0"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "EnumerateLoadedModules",
-        "DEBUG_LoadDbgHelp64Apis"
+        "EnumerateModules",
+        "LoadLibrary"
       ],
       "usedTypes": [
         "pfnEHHandlerRoutine"
@@ -746,7 +774,7 @@
       ]
     },
     {
-      "name": "SetSymbolSearchPath",
+      "name": "SymSetSearchPath",
       "address": "00402280",
       "lines": [
         {
@@ -754,12 +782,12 @@
           "address": "00402280"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "SetSymbolSearchPath",
+        "SymSetSearchPath",
         "strncpy_s",
-        "DEBUG_LoadDbgHelp64Apis",
-        "InitializeDebugSymbols"
+        "LoadLibrary",
+        "LoadSymbols"
       ],
       "usedTypes": [
         "pfnEHHandlerRoutine"
@@ -773,7 +801,32 @@
       ]
     },
     {
-      "name": "FindSymbolFile",
+      "name": "SymFindFileInPathProc",
+      "address": "00402370",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402370"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "SymFindFileInPathProc"
+      ],
+      "dh": "bf7234d0",
+      "paramStorage": [
+        [
+          "szFileName",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pContext",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SymFindFileInPath",
       "address": "00402380",
       "lines": [
         {
@@ -781,11 +834,11 @@
           "address": "00402380"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "FindSymbolFile",
-        "DEBUG_LoadDbgHelp64Apis",
-        "InitializeDebugSymbols"
+        "SymFindFileInPath",
+        "LoadLibrary",
+        "LoadSymbols"
       ],
       "usedTypes": [
         "pfnEHHandlerRoutine",
@@ -832,7 +885,7 @@
       ]
     },
     {
-      "name": "LoadModuleSymbols",
+      "name": "SymLoadModule64",
       "address": "00402460",
       "lines": [
         {
@@ -840,11 +893,11 @@
           "address": "00402460"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "LoadModuleSymbols",
-        "DEBUG_LoadDbgHelp64Apis",
-        "InitializeDebugSymbols"
+        "SymLoadModule64",
+        "LoadLibrary",
+        "LoadSymbols"
       ],
       "usedTypes": [
         "pfnEHHandlerRoutine",
@@ -879,7 +932,7 @@
       ]
     },
     {
-      "name": "UnloadModuleSymbols",
+      "name": "SymUnloadModule64",
       "address": "00402530",
       "lines": [
         {
@@ -887,11 +940,11 @@
           "address": "00402530"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "UnloadModuleSymbols",
-        "DEBUG_LoadDbgHelp64Apis",
-        "InitializeDebugSymbols"
+        "SymUnloadModule64",
+        "LoadLibrary",
+        "LoadSymbols"
       ],
       "usedTypes": [
         "pfnEHHandlerRoutine",
@@ -910,7 +963,7 @@
       ]
     },
     {
-      "name": "WalkStackFrame",
+      "name": "StackWalk64",
       "address": "004025f0",
       "lines": [
         {
@@ -918,11 +971,11 @@
           "address": "004025f0"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "WalkStackFrame",
-        "DEBUG_LoadDbgHelp64Apis",
-        "InitializeDebugSymbols"
+        "StackWalk64",
+        "LoadLibrary",
+        "LoadSymbols"
       ],
       "usedTypes": [
         "pfnEHHandlerRoutine"
@@ -944,7 +997,7 @@
       ]
     },
     {
-      "name": "WriteCrashDumpViaThread",
+      "name": "MiniDumpThreadWrite",
       "address": "004026d0",
       "lines": [
         {
@@ -952,9 +1005,9 @@
           "address": "004026d0"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "WriteCrashDumpViaThread"
+        "MiniDumpThreadWrite"
       ],
       "usedTypes": [
         "D2CrashDumpRequestStrc",
@@ -966,7 +1019,7 @@
       "dh": "715ae0e4"
     },
     {
-      "name": "DEBUG_CrashDumpRequestThreadProc",
+      "name": "MiniDumpThreadProc",
       "address": "004027c0",
       "lines": [
         {
@@ -974,11 +1027,11 @@
           "address": "004027c0"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "DEBUG_CrashDumpRequestThreadProc",
-        "DebugThread",
-        "WriteCrashDumpViaThread",
+        "MiniDumpThreadProc",
+        "DebuggerSetThreadName",
+        "MiniDumpThreadWrite",
         "SetEvent"
       ],
       "dh": "7b7220cc",
@@ -990,7 +1043,7 @@
       ]
     },
     {
-      "name": "CrashDumpWriterThread",
+      "name": "WriteMiniDump",
       "address": "00402820",
       "lines": [
         {
@@ -998,11 +1051,11 @@
           "address": "00402820"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "CrashDumpWriterThread",
+        "WriteMiniDump",
         "__security_check_cookie",
-        "DEBUG_LoadDbgHelp64Apis",
+        "LoadLibrary",
         "SetEvent"
       ],
       "usedTypes": [
@@ -1033,7 +1086,7 @@
       ]
     },
     {
-      "name": "InitializeDebugSubsystem",
+      "name": "Initialize",
       "address": "00402980",
       "lines": [
         {
@@ -1041,14 +1094,14 @@
           "address": "00402980"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "InitializeDebugSubsystem"
+        "Initialize"
       ],
       "dh": "79516405"
     },
     {
-      "name": "ShutdownDebugSubsystem",
+      "name": "Terminate",
       "address": "004029f0",
       "lines": [
         {
@@ -1056,10 +1109,28 @@
           "address": "004029f0"
         }
       ],
-      "namespace": "Fog::Debug"
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp"
     },
     {
-      "name": "DEBUG_GetDbgHelpModuleRange",
+      "name": "IsLoaded",
+      "address": "00402a80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402a80"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "IsLoaded"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "392ed8ac"
+    },
+    {
+      "name": "GetDbgHelpModuleAddress",
       "address": "00402a90",
       "lines": [
         {
@@ -1067,9 +1138,9 @@
           "address": "00402a90"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "DEBUG_GetDbgHelpModuleRange"
+        "GetDbgHelpModuleAddress"
       ],
       "usedTypes": [
         "_MODULEINFO"
@@ -1087,7 +1158,7 @@
       ]
     },
     {
-      "name": "CleanupDebugSymbols",
+      "name": "PurgeSymbols",
       "address": "00402ae0",
       "lines": [
         {
@@ -1095,9 +1166,9 @@
           "address": "00402ae0"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "CleanupDebugSymbols"
+        "PurgeSymbols"
       ],
       "usedTypes": [
         "pfnEHHandlerRoutine"
@@ -1105,7 +1176,7 @@
       "dh": "257d6566"
     },
     {
-      "name": "DEBUG_SetCurrentProcessHandle",
+      "name": "SetProcessHandle",
       "address": "00402b50",
       "lines": [
         {
@@ -1113,10 +1184,10 @@
           "address": "00402b50"
         }
       ],
-      "namespace": "Fog::Debug"
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp"
     },
     {
-      "name": "ZeroStruct16Bytes",
+      "name": "GUID",
       "address": "00402b80",
       "lines": [
         {
@@ -1124,9 +1195,9 @@
           "address": "00402b80"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::GUID",
       "calledFunctions": [
-        "ZeroStruct16Bytes"
+        "Constructor"
       ],
       "dh": "9bd7853a",
       "paramStorage": [
@@ -1137,7 +1208,7 @@
       ]
     },
     {
-      "name": "ZeroStruct16BytesDuplicate",
+      "name": "Zero",
       "address": "00402ba0",
       "lines": [
         {
@@ -1145,9 +1216,9 @@
           "address": "00402ba0"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::GUID",
       "calledFunctions": [
-        "ZeroStruct16BytesDuplicate"
+        "Zero"
       ],
       "dh": "e5d5ef96",
       "paramStorage": [
@@ -1158,7 +1229,7 @@
       ]
     },
     {
-      "name": "CompareUintDescending",
+      "name": "sModuleCompareProc",
       "address": "00402c10",
       "lines": [
         {
@@ -1166,9 +1237,9 @@
           "address": "00402c10"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "CompareUintDescending"
+        "sModuleCompareProc"
       ],
       "dh": "45ef80b3",
       "paramStorage": [
@@ -1220,7 +1291,7 @@
       ]
     },
     {
-      "name": "CRASH_DumpThreadContext",
+      "name": "LogStackTrace",
       "address": "00403070",
       "lines": [
         {
@@ -1228,11 +1299,11 @@
           "address": "00403070"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "CRASH_DumpThreadContext",
-        "DEBUG_UnwindStackFrames",
-        "CRASH_FormatStackTrace"
+        "LogStackTrace",
+        "StackTrace",
+        "LogStackFrames"
       ],
       "usedTypes": [
         "D2CrashFrameStrc",
@@ -1274,7 +1345,7 @@
       ]
     },
     {
-      "name": "CRASH_DumpRegisters",
+      "name": "LogThreadRegisters",
       "address": "004032f0",
       "lines": [
         {
@@ -1282,10 +1353,10 @@
           "address": "004032f0"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "CRASH_DumpRegisters",
-        "DEBUG_CaptureThreadContext",
+        "LogThreadRegisters",
+        "GetThreadContext",
         "__snprintf_s",
         "__security_check_cookie"
       ],
@@ -1313,7 +1384,7 @@
       ]
     },
     {
-      "name": "CRASH_EnumerateThreads",
+      "name": "LogAllThreads",
       "address": "00403a20",
       "lines": [
         {
@@ -1321,10 +1392,10 @@
           "address": "00403a20"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "CRASH_EnumerateThreads",
-        "CRASH_DumpThreadContext"
+        "LogAllThreads",
+        "LogStackTrace"
       ],
       "usedTypes": [
         "Report",
@@ -1349,7 +1420,7 @@
       ]
     },
     {
-      "name": "CRASH_GetExceptionName",
+      "name": "GetExceptionNameWin32",
       "address": "00403ac0",
       "lines": [
         {
@@ -1357,9 +1428,9 @@
           "address": "00403ac0"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "CRASH_GetExceptionName",
+        "GetExceptionNameWin32",
         "strncpy_s"
       ],
       "dh": "59d466d7",
@@ -1375,7 +1446,7 @@
       ]
     },
     {
-      "name": "ERRORMANAGER_UnhandledExceptionFilter",
+      "name": "CrashyExceptionFilter",
       "address": "00403e90",
       "lines": [
         {
@@ -1383,10 +1454,10 @@
           "address": "00403e90"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "ERRORMANAGER_UnhandledExceptionFilter",
-        "CRASH_GetExceptionName",
+        "CrashyExceptionFilter",
+        "GetExceptionNameWin32",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1403,7 +1474,35 @@
       ]
     },
     {
-      "name": "CRASH_SetExceptionHandler",
+      "name": "RaiseException",
+      "address": "00403f50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00403f50"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "RaiseException"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "92262f84",
+      "paramStorage": [
+        [
+          "dwThreadId",
+          "ECX:4"
+        ],
+        [
+          "hThread",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "SetExceptionHandler",
       "address": "00403f60",
       "lines": [
         {
@@ -1411,9 +1510,9 @@
           "address": "00403f60"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "CRASH_SetExceptionHandler"
+        "SetExceptionHandler"
       ],
       "usedTypes": [
         "pfnFogExceptionFilter"
@@ -1435,7 +1534,7 @@
       ]
     },
     {
-      "name": "FILETOOLS_ExtractDirectory",
+      "name": "FileDirname",
       "address": "00403fa0",
       "lines": [
         {
@@ -1443,11 +1542,11 @@
           "address": "00403fa0"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy::internal",
       "calledFunctions": [
-        "FILETOOLS_ExtractDirectory",
+        "FileDirname",
         "strrchr",
-        "STRING_CopyStringBounded"
+        "strlcpy"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1469,7 +1568,7 @@
       ]
     },
     {
-      "name": "FILETOOLS_ExtractFilename",
+      "name": "FileBasename",
       "address": "00404010",
       "lines": [
         {
@@ -1477,9 +1576,9 @@
           "address": "00404010"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy::internal",
       "calledFunctions": [
-        "FILETOOLS_ExtractFilename",
+        "FileBasename",
         "strrchr"
       ],
       "usedTypes": [
@@ -1502,7 +1601,7 @@
       ]
     },
     {
-      "name": "STRING_AppendBlizzardErrorSubfolderToPath",
+      "name": "PathAppend",
       "address": "004040b0",
       "lines": [
         {
@@ -1510,10 +1609,10 @@
           "address": "004040b0"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy::internal",
       "calledFunctions": [
-        "STRING_AppendBlizzardErrorSubfolderToPath",
-        "STRING_CopyStringBounded"
+        "PathAppend",
+        "strlcpy"
       ],
       "dh": "241329e7",
       "paramStorage": [
@@ -1553,7 +1652,7 @@
       ]
     },
     {
-      "name": "STRING_CopyStringBounded",
+      "name": "strlcpy",
       "address": "00404110",
       "lines": [
         {
@@ -1561,9 +1660,9 @@
           "address": "00404110"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy::internal",
       "calledFunctions": [
-        "STRING_CopyStringBounded"
+        "strlcpy"
       ],
       "usedTypes": [
         "int32_t"
@@ -1585,7 +1684,7 @@
       ]
     },
     {
-      "name": "STRING_AppendStringToString",
+      "name": "strlcat",
       "address": "00404150",
       "lines": [
         {
@@ -1593,9 +1692,9 @@
           "address": "00404150"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy::internal",
       "calledFunctions": [
-        "STRING_AppendStringToString"
+        "strlcat"
       ],
       "usedTypes": [
         "int32_t"
@@ -1617,7 +1716,7 @@
       ]
     },
     {
-      "name": "STRING_FormatVaList",
+      "name": "vsnprintf",
       "address": "004041d0",
       "lines": [
         {
@@ -1625,10 +1724,10 @@
           "address": "004041d0"
         }
       ],
-      "namespace": "Fog::File"
+      "namespace": "Fog::_3rdparty::crashy::internal"
     },
     {
-      "name": "STRING_FormatVarArgs",
+      "name": "snprintf",
       "address": "004041f0",
       "lines": [
         {
@@ -1636,9 +1735,9 @@
           "address": "004041f0"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy::internal",
       "calledFunctions": [
-        "STRING_FormatVarArgs",
+        "snprintf",
         "_vsnprintf"
       ],
       "usedTypes": [
@@ -1647,7 +1746,7 @@
       "dh": "8a3d49ff"
     },
     {
-      "name": "FILETOOLS_StartApplicationWithCommandLine_UTF8",
+      "name": "LaunchApplication",
       "address": "00404210",
       "lines": [
         {
@@ -1655,9 +1754,9 @@
           "address": "00404210"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy::internal",
       "calledFunctions": [
-        "FILETOOLS_StartApplicationWithCommandLine_UTF8",
+        "LaunchApplication",
         "memset",
         "__security_check_cookie"
       ],
@@ -1680,7 +1779,7 @@
       ]
     },
     {
-      "name": "FILETOOLS_CheckIfFileExists_UTF8",
+      "name": "FileExists",
       "address": "00404330",
       "lines": [
         {
@@ -1688,9 +1787,9 @@
           "address": "00404330"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy::internal",
       "calledFunctions": [
-        "FILETOOLS_CheckIfFileExists_UTF8",
+        "FileExists",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1707,7 +1806,7 @@
       ]
     },
     {
-      "name": "FILETOOLS_OpenFile_WriteMode_UTF8",
+      "name": "FileOpen",
       "address": "004043c0",
       "lines": [
         {
@@ -1715,9 +1814,9 @@
           "address": "004043c0"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy::internal",
       "calledFunctions": [
-        "FILETOOLS_OpenFile_WriteMode_UTF8",
+        "FileOpen",
         "_wfopen",
         "__security_check_cookie"
       ],
@@ -1735,7 +1834,7 @@
       ]
     },
     {
-      "name": "FILETOOLS_CopyFile_UTF8",
+      "name": "FileCopy",
       "address": "00404450",
       "lines": [
         {
@@ -1743,9 +1842,9 @@
           "address": "00404450"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy::internal",
       "calledFunctions": [
-        "FILETOOLS_CopyFile_UTF8",
+        "FileCopy",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1765,7 +1864,7 @@
       ]
     },
     {
-      "name": "FILETOOLS_GetTempPath_UTF8",
+      "name": "GetTempDir",
       "address": "004044f0",
       "lines": [
         {
@@ -1773,9 +1872,9 @@
           "address": "004044f0"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy::internal",
       "calledFunctions": [
-        "FILETOOLS_GetTempPath_UTF8",
+        "GetTempDir",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1791,7 +1890,7 @@
       ]
     },
     {
-      "name": "FILETOOLS_CreateDirectoryW",
+      "name": "MakeDirRecursive",
       "address": "00404560",
       "lines": [
         {
@@ -1799,9 +1898,9 @@
           "address": "00404560"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy::internal",
       "calledFunctions": [
-        "FILETOOLS_CreateDirectoryW",
+        "MakeDirRecursive",
         "wcsrchr"
       ],
       "dh": "edf6d86f",
@@ -1813,7 +1912,7 @@
       ]
     },
     {
-      "name": "FILETOOLS_CreateFolder_UTF8",
+      "name": "MakeDir",
       "address": "004045f0",
       "lines": [
         {
@@ -1821,11 +1920,11 @@
           "address": "004045f0"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy::internal",
       "calledFunctions": [
-        "FILETOOLS_CreateFolder_UTF8",
+        "MakeDir",
         "__security_check_cookie",
-        "FILETOOLS_CreateDirectoryW"
+        "MakeDirRecursive"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1840,7 +1939,7 @@
       ]
     },
     {
-      "name": "DEBUG_CaptureThreadContext",
+      "name": "GetThreadContext",
       "address": "00404660",
       "lines": [
         {
@@ -1848,9 +1947,9 @@
           "address": "00404660"
         }
       ],
-      "namespace": "Fog::File",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "DEBUG_CaptureThreadContext"
+        "GetThreadContext"
       ],
       "usedTypes": [
         "LPCONTEXT",
@@ -1884,7 +1983,7 @@
       "dh": "2b0249ad"
     },
     {
-      "name": "DEBUG_GetFileNamePart",
+      "name": "GetPathLeaf",
       "address": "004046e0",
       "lines": [
         {
@@ -1892,10 +1991,10 @@
           "address": "004046e0"
         }
       ],
-      "namespace": "Fog::Engine::Application"
+      "namespace": "Fog::_3rdparty::crashy::internal"
     },
     {
-      "name": "DEBUG_GetPEImageType",
+      "name": "CheckPE32",
       "address": "00404730",
       "lines": [
         {
@@ -1903,9 +2002,9 @@
           "address": "00404730"
         }
       ],
-      "namespace": "Fog::Engine::Application",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "DEBUG_GetPEImageType"
+        "CheckPE32"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1919,7 +2018,7 @@
       ]
     },
     {
-      "name": "DEBUG_IsValidDosHeader",
+      "name": "CheckDosHeader",
       "address": "00404760",
       "lines": [
         {
@@ -1927,10 +2026,10 @@
           "address": "00404760"
         }
       ],
-      "namespace": "Fog::Engine::Application"
+      "namespace": "Fog::_3rdparty::crashy"
     },
     {
-      "name": "DEBUG_IsValidNtHeaders",
+      "name": "CheckNtHeaders",
       "address": "00404780",
       "lines": [
         {
@@ -1938,10 +2037,10 @@
           "address": "00404780"
         }
       ],
-      "namespace": "Fog::Engine::Application"
+      "namespace": "Fog::_3rdparty::crashy"
     },
     {
-      "name": "DEBUG_ParsePEDebugDirectory",
+      "name": "GetDebugDirectoryRVA",
       "address": "004047d0",
       "lines": [
         {
@@ -1949,9 +2048,9 @@
           "address": "004047d0"
         }
       ],
-      "namespace": "Fog::Engine::Application",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "DEBUG_ParsePEDebugDirectory"
+        "GetDebugDirectoryRVA"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1997,7 +2096,7 @@
       ]
     },
     {
-      "name": "DEBUG_SetNB10Signature",
+      "name": "CopySignature",
       "address": "00404860",
       "lines": [
         {
@@ -2005,10 +2104,10 @@
           "address": "00404860"
         }
       ],
-      "namespace": "Fog::Engine::Application"
+      "namespace": "Fog::_3rdparty::crashy"
     },
     {
-      "name": "DEBUG_SetRSDSSignature",
+      "name": "CopySignature",
       "address": "00404890",
       "lines": [
         {
@@ -2016,10 +2115,10 @@
           "address": "00404890"
         }
       ],
-      "namespace": "Fog::Engine::Application"
+      "namespace": "Fog::_3rdparty::crashy"
     },
     {
-      "name": "DEBUG_ParseDebugInfoFromMemory",
+      "name": "GetDebugInfo",
       "address": "004048c0",
       "lines": [
         {
@@ -2027,11 +2126,11 @@
           "address": "004048c0"
         }
       ],
-      "namespace": "Fog::Engine::Application",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "DEBUG_ParseDebugInfoFromMemory",
-        "DEBUG_ParseNB01DebugInfo",
-        "DEBUG_ParseRSDSDebugInfo"
+        "GetDebugInfo",
+        "ExtractDebugInfo<CV_INFO_PDB20>",
+        "ExtractDebugInfo<CV_INFO_PDB70>"
       ],
       "usedTypes": [
         "D2FogDebugModuleEntryStrc",
@@ -2055,7 +2154,7 @@
       ]
     },
     {
-      "name": "DEBUG_ParseDebugDataDirectory",
+      "name": "GetFirstDebugInfo",
       "address": "00404900",
       "lines": [
         {
@@ -2063,11 +2162,11 @@
           "address": "00404900"
         }
       ],
-      "namespace": "Fog::Engine::Application",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "DEBUG_ParseDebugDataDirectory",
-        "DEBUG_ParseNB01DebugInfo",
-        "DEBUG_ParseRSDSDebugInfo"
+        "GetFirstDebugInfo",
+        "ExtractDebugInfo<CV_INFO_PDB20>",
+        "ExtractDebugInfo<CV_INFO_PDB70>"
       ],
       "usedTypes": [
         "CV_INFO_PDB70",
@@ -2096,7 +2195,7 @@
       ]
     },
     {
-      "name": "DEBUG_ParseModuleHeaders",
+      "name": "GetModuleDebugInfo",
       "address": "004049a0",
       "lines": [
         {
@@ -2104,12 +2203,12 @@
           "address": "004049a0"
         }
       ],
-      "namespace": "Fog::Engine::Application",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "DEBUG_ParseModuleHeaders",
-        "DEBUG_GetPEImageType",
-        "DEBUG_ParsePEDebugDirectory",
-        "DEBUG_ParseDebugDataDirectory"
+        "GetModuleDebugInfo",
+        "CheckPE32",
+        "GetDebugDirectoryRVA",
+        "GetFirstDebugInfo"
       ],
       "usedTypes": [
         "D2FogDebugModuleEntryStrc",
@@ -2129,7 +2228,7 @@
       ]
     },
     {
-      "name": "AddModuleToList",
+      "name": "ExecuteEnumCallback",
       "address": "00404ab0",
       "lines": [
         {
@@ -2137,11 +2236,11 @@
           "address": "00404ab0"
         }
       ],
-      "namespace": "Fog::Engine::Application::DEBUG_ModuleImage",
+      "namespace": "Fog::_3rdparty::crashy::DEBUG_ModuleImage",
       "calledFunctions": [
         "DEBUG_AddModuleToList",
         "strrchr",
-        "DEBUG_ParseModuleHeaders",
+        "GetModuleDebugInfo",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -2170,7 +2269,7 @@
       ]
     },
     {
-      "name": "DEBUG_EnumerateModulesViaPEB",
+      "name": "EnumModuleDebugInfo_Undocumented",
       "address": "00404e60",
       "lines": [
         {
@@ -2178,9 +2277,9 @@
           "address": "00404e60"
         }
       ],
-      "namespace": "Fog::Engine::Application",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "DEBUG_EnumerateModulesViaPEB",
+        "EnumModuleDebugInfo_Undocumented",
         "DEBUG_AddModuleToList"
       ],
       "usedTypes": [
@@ -2195,7 +2294,7 @@
       ]
     },
     {
-      "name": "DEBUG_ExtractDebugDirectory64",
+      "name": "GetDebugDirectoryDetails<_IMAGE_OPTIONAL_HEADER64*>",
       "address": "00404f40",
       "lines": [
         {
@@ -2203,9 +2302,9 @@
           "address": "00404f40"
         }
       ],
-      "namespace": "Fog::Engine::Application",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "DEBUG_ExtractDebugDirectory64"
+        "GetDebugDirectoryDetails<_IMAGE_OPTIONAL_HEADER64*>"
       ],
       "usedTypes": [
         "uint32_t",
@@ -2232,7 +2331,7 @@
       ]
     },
     {
-      "name": "DEBUG_ExtractDebugDirectory32",
+      "name": "GetDebugDirectoryDetails<_IMAGE_OPTIONAL_HEADER*>",
       "address": "00404f60",
       "lines": [
         {
@@ -2240,9 +2339,9 @@
           "address": "00404f60"
         }
       ],
-      "namespace": "Fog::Engine::Application",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "DEBUG_ExtractDebugDirectory32"
+        "GetDebugDirectoryDetails<_IMAGE_OPTIONAL_HEADER*>"
       ],
       "usedTypes": [
         "IMAGE_OPTIONAL_HEADER32",
@@ -2269,7 +2368,7 @@
       ]
     },
     {
-      "name": "DEBUG_ParseNB01DebugInfo",
+      "name": "ExtractDebugInfo<CV_INFO_PDB20>",
       "address": "00404f80",
       "lines": [
         {
@@ -2277,9 +2376,9 @@
           "address": "00404f80"
         }
       ],
-      "namespace": "Fog::Engine::Application",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "DEBUG_ParseNB01DebugInfo",
+        "ExtractDebugInfo<CV_INFO_PDB20>",
         "strncpy_s"
       ],
       "usedTypes": [
@@ -2300,7 +2399,7 @@
       ]
     },
     {
-      "name": "DEBUG_ParseRSDSDebugInfo",
+      "name": "ExtractDebugInfo<CV_INFO_PDB70>",
       "address": "00404ff0",
       "lines": [
         {
@@ -2308,9 +2407,9 @@
           "address": "00404ff0"
         }
       ],
-      "namespace": "Fog::Engine::Application",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "DEBUG_ParseRSDSDebugInfo",
+        "ExtractDebugInfo<CV_INFO_PDB70>",
         "strncpy_s"
       ],
       "usedTypes": [
@@ -2331,7 +2430,7 @@
       ]
     },
     {
-      "name": "DEBUG_UnwindStackFrames",
+      "name": "StackTrace",
       "address": "00405060",
       "lines": [
         {
@@ -2339,10 +2438,10 @@
           "address": "00405060"
         }
       ],
-      "namespace": "Fog::Engine::Application",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "DEBUG_UnwindStackFrames",
-        "SYSTEM_CaptureThreadContext",
+        "StackTrace",
+        "GetThreadStackInfo",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -2372,7 +2471,7 @@
       ]
     },
     {
-      "name": "_ehhandler$?CleanupDebugSymbols@Debug@Fog@@YGXXZ",
+      "name": "_ehhandler$?PurgeSymbols@NDebugHelp@crashy@_3rdparty@Fog@@YGXXZ",
       "address": "006ca575",
       "lines": [
         {
@@ -2383,7 +2482,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?WriteCrashDumpViaThread@Debug@Fog@@YGXXZ",
+      "name": "_ehhandler$?MiniDumpThreadWrite@NDebugHelp@crashy@_3rdparty@Fog@@YGXXZ",
       "address": "006ca595",
       "lines": [
         {
@@ -2394,7 +2493,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?EnumerateLoadedModules@Debug@Fog@@YG_NPAX0@Z",
+      "name": "_ehhandler$?EnumerateModules@NDebugHelp@crashy@_3rdparty@Fog@@YG_NPAX0@Z",
       "address": "006ca5b5",
       "lines": [
         {
@@ -2405,7 +2504,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?WalkStackFrame@Debug@Fog@@YG_NPAX00@Z",
+      "name": "_ehhandler$?StackWalk64@NDebugHelp@crashy@_3rdparty@Fog@@YG_NPAX00@Z",
       "address": "006ca5d5",
       "lines": [
         {
@@ -2416,7 +2515,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?UnloadModuleSymbols@Debug@Fog@@YGIII@Z",
+      "name": "_ehhandler$?SymUnloadModule64@NDebugHelp@crashy@_3rdparty@Fog@@YGIII@Z",
       "address": "006ca5f5",
       "lines": [
         {
@@ -2427,7 +2526,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?LoadModuleSymbols@Debug@Fog@@YG_KPAXPAD1III@Z",
+      "name": "_ehhandler$?SymLoadModule64@NDebugHelp@crashy@_3rdparty@Fog@@YG_KPAXPAD1III@Z",
       "address": "006ca615",
       "lines": [
         {
@@ -2438,7 +2537,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z",
+      "name": "_ehhandler$?SymFindFileInPath@NDebugHelp@crashy@_3rdparty@Fog@@YIHPAXHPAD10III10@Z",
       "address": "006ca635",
       "lines": [
         {
@@ -2449,7 +2548,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z",
+      "name": "_ehhandler$?SymSetSearchPath@NDebugHelp@crashy@_3rdparty@Fog@@YIHPAD@Z",
       "address": "006ca655",
       "lines": [
         {
@@ -2460,7 +2559,7 @@
       "namespace": ""
     },
     {
-      "name": "SetCurrentThreadId",
+      "name": "StaticInitS_mainThread",
       "address": "006ca6f0",
       "lines": [
         {
@@ -2470,7 +2569,7 @@
       ],
       "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "SetCurrentThreadId"
+        "StaticInitS_mainThread"
       ],
       "dh": "5aac6b3a"
     }

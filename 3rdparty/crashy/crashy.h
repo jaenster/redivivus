@@ -18,11 +18,15 @@
 struct D2BlizzardErrorArgument;
 
 // Data types
+namespace Fog::_3rdparty::crashy {
+
 #ifndef D2_DEFINED_Report
 #define D2_DEFINED_Report
 // crashy's crash report: the Crash.txt it writes, the folder it lives in and the files attached to
 // it. A class with a virtual destructor (RTTI .?AVReport@crashy@@, vftable 006ff984): the compiler
 // stores the vfptr and writes the scalar deleting destructor, its only slot.
+// The member names are the attested ones, lowercase included; inside these members printf names
+// the member, so the C runtime's is ::printf.
 class Report {
 public:
     /* 0x004 */ FILE * pFile;
@@ -33,30 +37,66 @@ public:
 
     Report();
     virtual ~Report();
-    bool Open(char * szFileName);
-    int8_t Close();
-    bool IsOpen();
-    int8_t AddAttachment(char * szPath, int8_t bCopyToReportDir);
-    int32_t Printf(char * szFormat, ...);
+    static bool __stdcall set_errors_directory(char * pSrc);
+    bool open(char * szFileName);
+    int8_t close();
+    bool is_open();
+    int8_t add_attachment(char * szPath, int8_t bCopyToReportDir);
+    int32_t printf(char * szFormat, ...);
 };
 #endif // D2_DEFINED_Report
 
+} // namespace Fog::_3rdparty::crashy
+
+// The line writer the Log* functions hand each formatted line to.
+#ifndef RECON_FPTD_fnCrashOutputLine
+#define RECON_FPTD_fnCrashOutputLine
+typedef void (__fastcall *fnCrashOutputLine)(::Fog::_3rdparty::crashy::Report * pReport, char * szString);
+#endif
+#ifndef RECON_FPTD_pfnFogExceptionFilter
+#define RECON_FPTD_pfnFogExceptionFilter
+struct D2CrashReportStrc;
+#if !defined(_WIN32) && D2_MAC_CARBON
+// The Mac exception callback returns nothing (1.14d mac 002ee625).
+typedef void (__fastcall *pfnFogExceptionFilter)(struct D2CrashReportStrc * pExceptionReport, void * pUserContext);
+#else
+typedef int (__fastcall *pfnFogExceptionFilter)(struct D2CrashReportStrc * pExceptionReport, void * pUserContext);
+#endif
+#endif
+
 // Functions
+// Inside these namespaces IsDebuggerPresent, TerminateProcess and GetCurrentThreadId name crashy's
+// own functions: a call meant for Win32 is written ::IsDebuggerPresent and so on.
+struct D2CrashFrameStrc;
 namespace Fog::_3rdparty::crashy {
-uint32_t __stdcall isDebuggerPresent();
-// @wasnamed TerminateProcess - named after the Win32 API it calls; the body read as infinite recursion.
+uint32_t __stdcall IsDebuggerPresent();
 // @evidence PUSH ECX; CALL GetCurrentProcess [0x006cc13c]; PUSH EAX; CALL TerminateProcess [0x006cc274].
 // ECX is pushed as the second stdcall argument, i.e. uExitCode, and is read before ever being written -
 // it is an incoming register argument that the old __stdcall/0-parameter prototype made invisible.
 // Its single caller, Fog::ErrorManager::DumpLog, sets it at 0040861d with OR ECX,0xffffffff, so the
 // process exits with 0xFFFFFFFF. The convention is __fastcall with that argument explicit.
+// The attested name is the Win32 API's: the body calls ::TerminateProcess, so it does not call itself.
 // @abi __fastcall(UINT uExitCode @ECX) -> BOOL.
-void __fastcall SYSTEM_Win32TerminateProcess(uint32_t uExitCode);
-DWORD __stdcall ILT_GetCurrentThreadId();
-void __stdcall thunk_InitializeDebugSubsystem();
-void __fastcall SYSTEM_SetGlobalString(char * szText);
-bool __fastcall ErrorReportingLaunch(char * szText, struct D2BlizzardErrorArgument * pArg);
+void __fastcall TerminateProcess(uint32_t uExitCode);
+DWORD __stdcall GetCurrentThreadId();
+void __stdcall Initialize();
+void __fastcall SetSearchPath(char * szText);
+bool __fastcall SubmitReport(char * szText, struct D2BlizzardErrorArgument * pArg);
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
+void __fastcall LogModules(fnCrashOutputLine pOutputCallback, Report * pReport);
+void __fastcall LogStackTrace(DWORD dwThreadId, void * pContext, fnCrashOutputLine pOutputCallback, Report * pReport, char bIncludeThreadName, char bIncludeStackInfo, uint32_t nMaxFrames);
+// Format stack trace for crash dump. Captures thread context if bIncludeThreadName set, iterates frames and calls callback for each formatted address line. If bIncludeStackInfo set, includes stack space usage info.
+void __fastcall LogStackFrames(DWORD dwThreadId, struct D2CrashFrameStrc * aFrameAddrs, int32_t nNumFrames, fnCrashOutputLine pOutputCallback, Report * pReport, char bIncludeThreadName, char bIncludeStackInfo);
+void __fastcall LogThreadRegisters(DWORD dwThreadId, fnCrashOutputLine pOutputCallback, Report * pReport);
+void __fastcall LogAllThreads(fnCrashOutputLine pOutputCallback, Report * pReport, DWORD dwSkipThreadId);
+void __fastcall SetExceptionHandler(pfnFogExceptionFilter pfnFilter, void * pContext, uint32_t nUnused);
+#endif
 } // namespace Fog::_3rdparty::crashy
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
+namespace Fog::_3rdparty::crashy::NDebugHelp {
+bool __fastcall WriteMiniDump(LPCSTR szDumpPath, char * szComment, struct _EXCEPTION_POINTERS * pExceptionPointers, DWORD dwThreadId);
+} // namespace Fog::_3rdparty::crashy::NDebugHelp
+#endif
 
 // Globals
 namespace Fog::_3rdparty::crashy {

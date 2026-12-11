@@ -9,12 +9,12 @@
 //
 // Mac-only: compiled by cmake/mac.cmake (d2_mac_link_deps), never by the Windows build.
 // The guard keeps these plain-call declarations out of the VC8 translation, which would
-// otherwise read Report.cpp's __thiscall Open, Close, IsOpen and AddAttachment as __cdecl.
+// otherwise read Report.cpp's __thiscall open, close, is_open and add_attachment as __cdecl.
 #if !defined(_WIN32)
 
 #include "3rdparty/crashy/crashy.h"
 
-typedef void (*CrashyWriteLine)(Report*, char*);
+typedef void (*CrashyWriteLine)(Fog::_3rdparty::crashy::Report*, char*);
 
 extern "C" void D2CRASH_ReportHalt(int nLine, void * nAddress) {
     (void)nLine; (void)nAddress;
@@ -23,39 +23,41 @@ extern "C" void D2CRASH_ReportHalt(int nLine, void * nAddress) {
 namespace Fog { namespace Src { namespace ErrorManager {
 void CRASH_InitCrashReporter() {}
 void CRASHY_Exit(int nExitCode) { (void)nExitCode; }
-void CRASHY_WriteModules(CrashyWriteLine pfnWrite, Report* pReport) { (void)pfnWrite; (void)pReport; }
+void CRASHY_WriteModules(CrashyWriteLine pfnWrite, Fog::_3rdparty::crashy::Report* pReport) { (void)pfnWrite; (void)pReport; }
 unsigned CRASHY_GetCurrentThread() { return 0; }
 void CRASHY_SetCrashCallback(void* pCallback, void* pUserData) { (void)pCallback; (void)pUserData; }
 void CRASHY_WriteFrameBacktrace(unsigned nFrames, void** ppFrames, unsigned nSkip, CrashyWriteLine pfnWrite,
-                                Report* pReport) {
+                                Fog::_3rdparty::crashy::Report* pReport) {
     (void)nFrames; (void)ppFrames; (void)nSkip; (void)pfnWrite; (void)pReport;
 }
-void CRASHY_WriteThreadBacktrace(unsigned nThreadId, void* pContext, CrashyWriteLine pfnWrite, Report* pReport,
+void CRASHY_WriteThreadBacktrace(unsigned nThreadId, void* pContext, CrashyWriteLine pfnWrite, Fog::_3rdparty::crashy::Report* pReport,
                                  char bFlagA, char bFlagB, int nSkip) {
     (void)nThreadId; (void)pContext; (void)pfnWrite; (void)pReport; (void)bFlagA; (void)bFlagB; (void)nSkip;
 }
-void CRASHY_WriteThreadRegisters(unsigned nThreadId, CrashyWriteLine pfnWrite, Report* pReport) {
+void CRASHY_WriteThreadRegisters(unsigned nThreadId, CrashyWriteLine pfnWrite, Fog::_3rdparty::crashy::Report* pReport) {
     (void)nThreadId; (void)pfnWrite; (void)pReport;
 }
-void CRASHY_WriteOtherThreadBacktraces(CrashyWriteLine pfnWrite, Report* pReport, unsigned nSkipThreadId) {
+void CRASHY_WriteOtherThreadBacktraces(CrashyWriteLine pfnWrite, Fog::_3rdparty::crashy::Report* pReport, unsigned nSkipThreadId) {
     (void)pfnWrite; (void)pReport; (void)nSkipThreadId;
 }
 void ErrorReportingSetSupportPath(const char* szPath) { (void)szPath; }
 } } } // namespace Fog::Src::ErrorManager
 
 namespace Fog { namespace _3rdparty { namespace crashy {
-unsigned isDebuggerPresent() { return 0; }
-bool ErrorReportingLaunch(char* szText, D2BlizzardErrorArgument* pArg) { (void)szText; (void)pArg; return false; }
-void SYSTEM_SetGlobalString(char* szText) { (void)szText; }
-void thunk_InitializeDebugSubsystem() {}
+uint32_t __stdcall IsDebuggerPresent() { return 0; }
+bool __fastcall SubmitReport(char* szText, D2BlizzardErrorArgument* pArg) { (void)szText; (void)pArg; return false; }
+void __fastcall SetSearchPath(char* szText) { (void)szText; }
+void __stdcall Initialize() {}
 } } } // namespace Fog::_3rdparty::crashy
 
+namespace Fog { namespace _3rdparty { namespace crashy {
 Report::Report() : pFile(0), nAttachmentCount(0) { szFilePath[0] = '\0'; szReportDir[0] = '\0'; }
 Report::~Report() {}
-int8_t Report::Open(char* szPath) { (void)szPath; return 0; }
-int8_t Report::Close() { return 1; }
-bool Report::IsOpen() { return false; }
-int8_t Report::AddAttachment(char* szPath, int8_t bFlag) { (void)szPath; (void)bFlag; return 0; }
-int32_t Report::Printf(char* szFormat, ...) { (void)szFormat; return 0; }
+bool Report::open(char* szPath) { (void)szPath; return 0; }
+int8_t Report::close() { return 1; }
+bool Report::is_open() { return false; }
+int8_t Report::add_attachment(char* szPath, int8_t bFlag) { (void)szPath; (void)bFlag; return 0; }
+int32_t Report::printf(char* szFormat, ...) { (void)szFormat; return 0; }
+} } } // namespace Fog::_3rdparty::crashy
 
 #endif  // !defined(_WIN32)

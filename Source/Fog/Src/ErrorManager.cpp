@@ -77,18 +77,6 @@ static uint32_t gbFogErrorManagerInitialized = 0; D2_STATIC_GUARD(gbFogErrorMana
 
 namespace Fog::Src::ErrorManager {
 
-void __fastcall Unknown1(uint32_t dwThreadId, HANDLE hThread) {
-
-}
-
-BOOL __stdcall FindSymbolFileDefaultCallback(char * szFileName, void * pContext) {
-    return 0;
-}
-
-void __fastcall Unknown2(uint32_t dwThreadId, HANDLE hThread) {
-
-}
-
 void __fastcall Unknown3(uint32_t dwThreadId, HANDLE hThread) {
 
 }
@@ -124,8 +112,8 @@ void __stdcall CrashGame() {
 }
 
 // 1.14d mac: 002ee3b2
-void __fastcall FileToolsWriteOneStringToFile(::Report * pReport, char * szString) {
-    pReport->Printf("%s", szString);
+void __fastcall FileToolsWriteOneStringToFile(::Fog::_3rdparty::crashy::Report * pReport, char * szString) {
+    pReport->printf("%s", szString);
 }
 
 // Process, token, system-info and exception-pointer queries are Windows-only (the Mac bodies differ: WriteCrashReportProcessInfo, DumpLog and CrashFillupCrashTxt have their own Mac versions). They are under `#if defined(_WIN32)`.
@@ -170,7 +158,7 @@ uint8_t __fastcall GetModuleFileNameForProcess(DWORD nProcessId, LPSTR szText, D
 
 #if defined(_WIN32)
 // Writes process metadata to crash report: application name, inspector tags, admin status via AllocateAndInitializeSid (SECURITY_BUILTIN_DOMAIN_RID + DOMAIN_ALIAS_RID_ADMINS), process/parent/grandparent paths, game/system locale from gaLocaleCodeStrings, and attaches log files (21 slots from InitLogFilePathPointers). Locale lookup uses GetLanguageCode and GetRegistryLanguage.
-bool __fastcall WriteCrashReportProcessInfo(::Report * pReport) {
+bool __fastcall WriteCrashReportProcessInfo(::Fog::_3rdparty::crashy::Report * pReport) {
     // Static local variables (originally global data)
     static char * gaLanguageNames[15] = {
     (char*)"English",
@@ -195,21 +183,21 @@ bool __fastcall WriteCrashReportProcessInfo(::Report * pReport) {
     uint8_t* aLogFilePaths[21];
     PSID pAdminSid;
     _SID_IDENTIFIER_AUTHORITY sNtAuthority;
-    bool bVar1 = pReport->IsOpen();
+    bool bVar1 = pReport->is_open();
     if (!bVar1) {
       return false;
     }
 
-    pReport->Printf("<Application>%s\n", g_szApplicationName);
-    pReport->Printf("<Inspector.ProjectId>%d\n", g_nProjectId);
-    pReport->Printf("<Inspector.Module>%s\n", g_szModuleName);
-    pReport->Printf("<Inspector.Milestone>%s\n", g_szMilestone);
-    pReport->Printf("<Inspector.BuildNumber>%s\n", g_szBuildNumber);
-    pReport->Printf("<Inspector.Platform>%s\n", g_szPlatform);
-    pReport->Printf("<Inspector.IssueType>%s\n", "Exception");
-    pReport->Printf("<Inspector.Priority>%s\n", "1 - Critical");
-    pReport->Printf("<Inspector.PrimaryAssignment>%s\n", g_szPrimaryAssignment);
-    pReport->Printf("<Inspector.Assignments>%s\n", g_szAssignments);
+    pReport->printf("<Application>%s\n", g_szApplicationName);
+    pReport->printf("<Inspector.ProjectId>%d\n", g_nProjectId);
+    pReport->printf("<Inspector.Module>%s\n", g_szModuleName);
+    pReport->printf("<Inspector.Milestone>%s\n", g_szMilestone);
+    pReport->printf("<Inspector.BuildNumber>%s\n", g_szBuildNumber);
+    pReport->printf("<Inspector.Platform>%s\n", g_szPlatform);
+    pReport->printf("<Inspector.IssueType>%s\n", "Exception");
+    pReport->printf("<Inspector.Priority>%s\n", "1 - Critical");
+    pReport->printf("<Inspector.PrimaryAssignment>%s\n", g_szPrimaryAssignment);
+    pReport->printf("<Inspector.Assignments>%s\n", g_szAssignments);
     BOOL bIsAdmin = 0;
     sNtAuthority.Value[0] = '\0';
     sNtAuthority.Value[1] = '\0';
@@ -220,51 +208,51 @@ bool __fastcall WriteCrashReportProcessInfo(::Report * pReport) {
     BOOL BVar3 = AllocateAndInitializeSid(&sNtAuthority, '\x02', 0x20, 0x220, 0, 0, 0, 0, 0, 0, &pAdminSid);
     if (BVar3) {
       /* PBOOL IsMember for CheckTokenMembership */ /* PSID SidToCheck for CheckTokenMembership */ /* HANDLE TokenHandle for CheckTokenMembership */ bIsAdmin = CheckTokenMembership((HANDLE)0x0, pAdminSid, &bIsAdmin);
-      pReport->Printf("<Process.UserIsAdmin> %s\n", bIsAdmin ? (char*)"TRUE" : (char*)"FALSE");
+      pReport->printf("<Process.UserIsAdmin> %s\n", bIsAdmin ? (char*)"TRUE" : (char*)"FALSE");
       /* PSID pSid for FreeSid */ FreeSid(pAdminSid);
     }
 
-    pReport->Printf("<Process.Elevated> %s\n", "UNKNOWN");
+    pReport->printf("<Process.Elevated> %s\n", "UNKNOWN");
     DWORD dwProcessId = GetCurrentProcessId();
     uint8_t bVar2 = GetModuleFileNameForProcess(dwProcessId, gszCrashReportProcessPath, 0x800);
-    pReport->Printf("<Process.Path> %s\n", bVar2 ? gszCrashReportProcessPath : (char*)"Unknown");
+    pReport->printf("<Process.Path> %s\n", bVar2 ? gszCrashReportProcessPath : (char*)"Unknown");
     szProcessName = strrchr(gszCrashReportProcessPath, 0x5c);
     if (!szProcessName || (szProcessName++ , !szProcessName) || !bVar2) {
       szProcessName = "Unknown";
     }
 
-    pReport->Printf("<Process.Name> %s\n", szProcessName);
+    pReport->printf("<Process.Name> %s\n", szProcessName);
     dwProcessId = GetParentProcessId(dwProcessId);
     bVar2 = GetModuleFileNameForProcess(dwProcessId, gszCrashReportProcessPath, 0x800);
-    pReport->Printf("<Process.ParentProcessPath> %s\n", bVar2 ? gszCrashReportProcessPath : (char*)"Unknown");
+    pReport->printf("<Process.ParentProcessPath> %s\n", bVar2 ? gszCrashReportProcessPath : (char*)"Unknown");
     szProcessName = strrchr(gszCrashReportProcessPath, 0x5c);
     if (!szProcessName || (szProcessName++ , !szProcessName) || !bVar2) {
       szProcessName = "Unknown";
     }
 
-    pReport->Printf("<Process.ParentProcessName> %s\n", szProcessName);
+    pReport->printf("<Process.ParentProcessName> %s\n", szProcessName);
     dwProcessId = GetParentProcessId(dwProcessId);
     bVar2 = GetModuleFileNameForProcess(dwProcessId, gszCrashReportProcessPath, 0x800);
-    pReport->Printf("<Process.GrandParentProcessPath> %s\n", bVar2 ? gszCrashReportProcessPath : (char*)"Unknown");
+    pReport->printf("<Process.GrandParentProcessPath> %s\n", bVar2 ? gszCrashReportProcessPath : (char*)"Unknown");
     szProcessName = strrchr(gszCrashReportProcessPath, 0x5c);
     if (!szProcessName || (szProcessName++ , !szProcessName) || !bVar2) {
       szProcessName = "Unknown";
     }
 
-    pReport->Printf("<Process.GrandParentProcessName> %s\n", szProcessName);
+    pReport->printf("<Process.GrandParentProcessName> %s\n", szProcessName);
     uint32_t nSysLocaleIdx = D2Lang::StrTable::strtable::GetLanguageCode();
-    pReport->Printf("<Locale.Game> %s\n", gaLanguageNames[nSysLocaleIdx]);
+    pReport->printf("<Locale.Game> %s\n", gaLanguageNames[nSysLocaleIdx]);
     nSysLocaleIdx = D2Lang::StrTable::strtable::GetRegistryLanguage();
-    pReport->Printf("<Locale.System> %s\n", gaLanguageNames[nSysLocaleIdx]);
-    pReport->Printf("<Game.Type> %s\n", "Client");
-    pReport->Printf("<Game.Build> %s\n", "79b7ae8fe1e97d05d57ebdc4b65bf012d38c797e");
+    pReport->printf("<Locale.System> %s\n", gaLanguageNames[nSysLocaleIdx]);
+    pReport->printf("<Game.Type> %s\n", "Client");
+    pReport->printf("<Game.Build> %s\n", "79b7ae8fe1e97d05d57ebdc4b65bf012d38c797e");
     memset(aLogFilePaths, 0, sizeof(aLogFilePaths));
     LogManager::InitLogFilePathPointers(aLogFilePaths, 0x15);
     uint32_t nLogIdx = 0;
     do {
       szPath = aLogFilePaths[nLogIdx];
       if (szPath && *szPath) {
-        pReport->AddAttachment((char*)szPath, '\x01');
+        pReport->add_attachment((char*)szPath, '\x01');
       }
 
       nLogIdx++;
@@ -281,17 +269,17 @@ void CRASHY_Exit(int nExitCode);
 // 1.14d mac: 000035e9
 uint32_t CRASHY_GetCurrentThread(void);
 // 1.14d mac: 00007d0a
-void CRASHY_WriteModules(fnCrashOutputLine pfnOutput, ::Report* pReport);
+void CRASHY_WriteModules(fnCrashOutputLine pfnOutput, ::Fog::_3rdparty::crashy::Report* pReport);
 // 1.14d mac: 00007d13
-void CRASHY_WriteThreadBacktrace(uint32_t hThread, void* pContext, fnCrashOutputLine pfnOutput, ::Report* pReport,
+void CRASHY_WriteThreadBacktrace(uint32_t hThread, void* pContext, fnCrashOutputLine pfnOutput, ::Fog::_3rdparty::crashy::Report* pReport,
                                  char bIncludeThreadName, char bIncludeStackInfo, int nSkipFrames);
 // 1.14d mac: 00007d53
 void CRASHY_WriteFrameBacktrace(uint32_t hThread, void** apFrameAddrs, uint32_t nCount, fnCrashOutputLine pfnOutput,
-                                ::Report* pReport);
+                                ::Fog::_3rdparty::crashy::Report* pReport);
 // 1.14d mac: 00007deb
-void CRASHY_WriteThreadRegisters(uint32_t hThread, fnCrashOutputLine pfnOutput, ::Report* pReport);
+void CRASHY_WriteThreadRegisters(uint32_t hThread, fnCrashOutputLine pfnOutput, ::Fog::_3rdparty::crashy::Report* pReport);
 // 1.14d mac: 00007df4
-void CRASHY_WriteOtherThreadBacktraces(fnCrashOutputLine pfnOutput, ::Report* pReport, uint32_t hExcludeThread);
+void CRASHY_WriteOtherThreadBacktraces(fnCrashOutputLine pfnOutput, ::Fog::_3rdparty::crashy::Report* pReport, uint32_t hExcludeThread);
 #endif
 #if !defined(_WIN32)
 static char* gaMacLanguageNames[15] = {
@@ -304,35 +292,35 @@ static char* gaMacLanguageNames[15] = {
 // 1.14d mac: 002ee3df
 // The Mac report has no process/admin lines; only the application, inspector tags, both locales and the log attachments.
 // The inspector project id is only written once FOG_InitErrorManager has run (g_nProjectId is set there).
-void __fastcall WriteCrashReportProcessInfo(::Report * pReport) {
+void __fastcall WriteCrashReportProcessInfo(::Fog::_3rdparty::crashy::Report * pReport) {
     uint8_t* aLogFilePaths[21];
-    if (!pReport->IsOpen()) {
+    if (!pReport->is_open()) {
       return;
     }
 
-    pReport->Printf("<Application>%s\n", g_szApplicationName);
-    pReport->Printf("<Inspector.ProjectId>%d\n", g_nProjectId ? 0x108 : 0);
-    pReport->Printf("<Inspector.Module>%s\n", g_szModuleName);
-    pReport->Printf("<Inspector.Milestone>%s\n", g_szMilestone);
-    pReport->Printf("<Inspector.BuildNumber>%s\n", g_szBuildNumber);
-    pReport->Printf("<Inspector.Platform>%s\n", g_szPlatform);
-    pReport->Printf("<Inspector.IssueType>%s\n", "Exception");
-    pReport->Printf("<Inspector.Priority>%s\n", "1 - Critical");
-    pReport->Printf("<Inspector.PrimaryAssignment>%s\n", g_szPrimaryAssignment);
-    pReport->Printf("<Inspector.Assignments>%s\n", g_szAssignments);
+    pReport->printf("<Application>%s\n", g_szApplicationName);
+    pReport->printf("<Inspector.ProjectId>%d\n", g_nProjectId ? 0x108 : 0);
+    pReport->printf("<Inspector.Module>%s\n", g_szModuleName);
+    pReport->printf("<Inspector.Milestone>%s\n", g_szMilestone);
+    pReport->printf("<Inspector.BuildNumber>%s\n", g_szBuildNumber);
+    pReport->printf("<Inspector.Platform>%s\n", g_szPlatform);
+    pReport->printf("<Inspector.IssueType>%s\n", "Exception");
+    pReport->printf("<Inspector.Priority>%s\n", "1 - Critical");
+    pReport->printf("<Inspector.PrimaryAssignment>%s\n", g_szPrimaryAssignment);
+    pReport->printf("<Inspector.Assignments>%s\n", g_szAssignments);
     uint32_t nLocaleIdx = D2Lang::StrTable::strtable::GetLanguageCode();
-    pReport->Printf("<Locale.Game> %s\n", gaMacLanguageNames[nLocaleIdx]);
+    pReport->printf("<Locale.Game> %s\n", gaMacLanguageNames[nLocaleIdx]);
     nLocaleIdx = D2Lang::StrTable::strtable::GetRegistryLanguage();
-    pReport->Printf("<Locale.System> %s\n", gaMacLanguageNames[nLocaleIdx]);
-    pReport->Printf("<Game.Type> %s\n", "Client");
-    pReport->Printf("<Game.Build> %s\n", "79b7ae8fe1e97d05d57ebdc4b65bf012d38c797e");
+    pReport->printf("<Locale.System> %s\n", gaMacLanguageNames[nLocaleIdx]);
+    pReport->printf("<Game.Type> %s\n", "Client");
+    pReport->printf("<Game.Build> %s\n", "79b7ae8fe1e97d05d57ebdc4b65bf012d38c797e");
     memset(aLogFilePaths, 0, sizeof(aLogFilePaths));
     LogManager::InitLogFilePathPointers(aLogFilePaths, 0x15);
     uint32_t nLogIdx = 0;
     do {
       uint8_t* szPath = aLogFilePaths[nLogIdx];
       if (szPath && *szPath) {
-        pReport->AddAttachment((char*)szPath, '\x01');
+        pReport->add_attachment((char*)szPath, '\x01');
       }
 
       nLogIdx++;
@@ -411,7 +399,7 @@ void ExitAtExit() {
 }
 
 // A crash-report line sink that writes the line to the module trace log. Nothing in 1.14d calls it.
-void __fastcall TraceOutputLine(::Report * pReport, char * szLine) {
+void __fastcall TraceOutputLine(::Fog::_3rdparty::crashy::Report * pReport, char * szLine) {
     LogManager::TraceToModuleLog("", szLine);
 }
 
@@ -602,56 +590,56 @@ int __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
     LONG nRecursionGuard = InterlockedIncrement((LONG*)&lpAddend_007076b8);
     if (nRecursionGuard == 0) {
       g_dwErrorState = 1;
-      ::Report crashFile;
-      if (!crashFile.Open("Crash.txt")) {
+      ::Fog::_3rdparty::crashy::Report crashFile;
+      if (!crashFile.open("Crash.txt")) {
         g_dwErrorState = 0;
       } else {
         WriteCrashReportProcessInfo(&crashFile);
-        crashFile.Printf("<Inspector.Summary:>\n%s", pCrashInfo->pszExceptionName);
+        crashFile.printf("<Inspector.Summary:>\n%s", pCrashInfo->pszExceptionName);
         if (*pCrashInfo->pszMessage != '\0') {
-          crashFile.Printf(" (%s)", pCrashInfo->pszMessage);
+          crashFile.printf(" (%s)", pCrashInfo->pszMessage);
         }
 
-        crashFile.Printf("\n<:Inspector.Summary>\n");
-        crashFile.Printf("<Inspector.Assertion:>\n");
+        crashFile.printf("\n<:Inspector.Summary>\n");
+        crashFile.printf("<Inspector.Assertion:>\n");
         uint32_t dwDumpFlags = 0;
         if (!pExceptionContext && !pCrashInfo->apFrameAddrs) {
           dwDumpFlags = pCrashInfo->nSkipFrames;
-          if (pCrashInfo->dwThreadId == _3rdparty::crashy::ILT_GetCurrentThreadId()) {
+          if (pCrashInfo->dwThreadId == _3rdparty::crashy::GetCurrentThreadId()) {
             dwDumpFlags += 2;
           }
         }
         if ((D2CrashFrameStrc*)pCrashInfo->apFrameAddrs) {
-          Debug::CRASH_FormatStackTrace(pCrashInfo->dwThreadId, (D2CrashFrameStrc*)pCrashInfo->apFrameAddrs, pCrashInfo->nNumFrames, FileToolsWriteOneStringToFile, &crashFile, '\0', '\x01');
+          _3rdparty::crashy::LogStackFrames(pCrashInfo->dwThreadId, (D2CrashFrameStrc*)pCrashInfo->apFrameAddrs, pCrashInfo->nNumFrames, FileToolsWriteOneStringToFile, &crashFile, '\0', '\x01');
         } else {
-          Debug::CRASH_DumpThreadContext(pCrashInfo->dwThreadId, pExceptionContext, FileToolsWriteOneStringToFile, &crashFile, '\0', '\x01', dwDumpFlags);
+          _3rdparty::crashy::LogStackTrace(pCrashInfo->dwThreadId, pExceptionContext, FileToolsWriteOneStringToFile, &crashFile, '\0', '\x01', dwDumpFlags);
         }
 
-        crashFile.Printf("<:Inspector.Assertion>\n");
-        crashFile.Printf("Registers:\n");
-        File::CRASH_DumpRegisters(pCrashInfo->dwThreadId, FileToolsWriteOneStringToFile, &crashFile);
-        crashFile.Printf("Threads:\n");
-        File::CRASH_EnumerateThreads(FileToolsWriteOneStringToFile, &crashFile, pCrashInfo->dwThreadId);
-        crashFile.Printf("<Inspector.DebugModules:>\n");
-        Debug::EnumerateAndDumpAllFunctions(FileToolsWriteOneStringToFile, &crashFile);
-        crashFile.Printf("<:Inspector.DebugModules>\n");
-        crashFile.Printf("<Inspector.HashBlock:>\n");
-        crashFile.Printf("DBG-OPTIONS<FunctionsOnly>\n");
+        crashFile.printf("<:Inspector.Assertion>\n");
+        crashFile.printf("Registers:\n");
+        _3rdparty::crashy::LogThreadRegisters(pCrashInfo->dwThreadId, FileToolsWriteOneStringToFile, &crashFile);
+        crashFile.printf("Threads:\n");
+        _3rdparty::crashy::LogAllThreads(FileToolsWriteOneStringToFile, &crashFile, pCrashInfo->dwThreadId);
+        crashFile.printf("<Inspector.DebugModules:>\n");
+        _3rdparty::crashy::LogModules(FileToolsWriteOneStringToFile, &crashFile);
+        crashFile.printf("<:Inspector.DebugModules>\n");
+        crashFile.printf("<Inspector.HashBlock:>\n");
+        crashFile.printf("DBG-OPTIONS<FunctionsOnly>\n");
         if ((D2CrashFrameStrc*)pCrashInfo->apFrameAddrs) {
-          Debug::CRASH_FormatStackTrace(pCrashInfo->dwThreadId, (D2CrashFrameStrc*)pCrashInfo->apFrameAddrs, pCrashInfo->nNumFrames, FileToolsWriteOneStringToFile, &crashFile, '\0', '\0');
+          _3rdparty::crashy::LogStackFrames(pCrashInfo->dwThreadId, (D2CrashFrameStrc*)pCrashInfo->apFrameAddrs, pCrashInfo->nNumFrames, FileToolsWriteOneStringToFile, &crashFile, '\0', '\0');
         } else {
-          Debug::CRASH_DumpThreadContext(pCrashInfo->dwThreadId, pExceptionContext, FileToolsWriteOneStringToFile, &crashFile, '\0', '\0', dwDumpFlags);
+          _3rdparty::crashy::LogStackTrace(pCrashInfo->dwThreadId, pExceptionContext, FileToolsWriteOneStringToFile, &crashFile, '\0', '\0', dwDumpFlags);
         }
 
-        crashFile.Printf("DBG-OPTIONS<>\n");
+        crashFile.printf("DBG-OPTIONS<>\n");
         Storm::Source::SSTR::SStrCopy(gszCrashReportProcessPath, crashFile.szReportDir, 0x800);
         Storm::Source::SSTR::SStrPack(gszCrashReportProcessPath, "/Minidump.dmp", 0x800);
-        if (Debug::CrashDumpWriterThread(gszCrashReportProcessPath, "", pCrashInfo->pExceptionPointers, 0)) {
-          crashFile.AddAttachment(gszCrashReportProcessPath, '\0');
+        if (_3rdparty::crashy::NDebugHelp::WriteMiniDump(gszCrashReportProcessPath, "", pCrashInfo->pExceptionPointers, 0)) {
+          crashFile.add_attachment(gszCrashReportProcessPath, '\0');
         }
 
-        crashFile.Printf("<:Inspector.HashBlock>\n");
-        crashFile.Close();
+        crashFile.printf("<:Inspector.HashBlock>\n");
+        crashFile.close();
         D2BlizzardErrorArgument errorArg;
         memset(&errorArg, 0, sizeof(errorArg));
         errorArg.szProduct = szProduct;
@@ -662,11 +650,11 @@ int __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
           }
         }
 
-        _3rdparty::crashy::ErrorReportingLaunch(crashFile.szFilePath, &errorArg);
+        _3rdparty::crashy::SubmitReport(crashFile.szFilePath, &errorArg);
         g_dwErrorState = 0;
       }
       InterlockedDecrement((LONG*)&lpAddend_007076b8);
-      _3rdparty::crashy::SYSTEM_Win32TerminateProcess(-1);
+      _3rdparty::crashy::TerminateProcess(-1);
     }
 
     return 2;
@@ -680,26 +668,26 @@ void __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
     static int32_t lpAddend_003cec90 = -0x1; D2_STATIC_GUARD(lpAddend_003cec90, "Fog::Src::ErrorManager::DumpLog::lpAddend_003cec90");
 
     D2BlizzardErrorArgument errorArg;
-    ::Report crashFile;
+    ::Fog::_3rdparty::crashy::Report crashFile;
     uint32_t nSkipFrames;
     if (InterlockedIncrement((LONG*)&lpAddend_003cec90) != 0) {
       return;
     }
 
     g_dwErrorState = 1;
-    if (!crashFile.Open("Crash.txt")) {
+    if (!crashFile.open("Crash.txt")) {
       g_dwErrorState = 0;
       InterlockedDecrement((LONG*)&lpAddend_003cec90);
       CRASHY_Exit(-1);
     } else {
       WriteCrashReportProcessInfo(&crashFile);
-      crashFile.Printf("<Inspector.Summary:>\n%s", pCrashInfo->pszExceptionName);
+      crashFile.printf("<Inspector.Summary:>\n%s", pCrashInfo->pszExceptionName);
       if (*pCrashInfo->pszMessage != '\0') {
-        crashFile.Printf(" (%s)", pCrashInfo->pszMessage);
+        crashFile.printf(" (%s)", pCrashInfo->pszMessage);
       }
 
-      crashFile.Printf("\n<:Inspector.Summary>\n");
-      crashFile.Printf("<Inspector.Assertion:>\n");
+      crashFile.printf("\n<:Inspector.Summary>\n");
+      crashFile.printf("<Inspector.Assertion:>\n");
       if (!pCrashInfo->apFrameAddrs) {
         nSkipFrames = pCrashInfo->nSkipFrames;
         if (pCrashInfo->dwThreadId == CRASHY_GetCurrentThread()) {
@@ -711,24 +699,24 @@ void __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
         CRASHY_WriteFrameBacktrace(pCrashInfo->dwThreadId, pCrashInfo->apFrameAddrs, pCrashInfo->nNumFrames, FileToolsWriteOneStringToFile, &crashFile);
       }
 
-      crashFile.Printf("<:Inspector.Assertion>\n");
-      crashFile.Printf("Registers:\n");
+      crashFile.printf("<:Inspector.Assertion>\n");
+      crashFile.printf("Registers:\n");
       CRASHY_WriteThreadRegisters(pCrashInfo->dwThreadId, FileToolsWriteOneStringToFile, &crashFile);
-      crashFile.Printf("Threads:\n");
+      crashFile.printf("Threads:\n");
       CRASHY_WriteOtherThreadBacktraces(FileToolsWriteOneStringToFile, &crashFile, pCrashInfo->dwThreadId);
-      crashFile.Printf("<Inspector.DebugModules:>\n");
+      crashFile.printf("<Inspector.DebugModules:>\n");
       CRASHY_WriteModules(FileToolsWriteOneStringToFile, &crashFile);
-      crashFile.Printf("<:Inspector.DebugModules>\n");
-      crashFile.Printf("<Inspector.HashBlock:>\n");
-      crashFile.Printf("Mac\n%s\n================================================================================\n", pCrashInfo->pszExceptionName);
+      crashFile.printf("<:Inspector.DebugModules>\n");
+      crashFile.printf("<Inspector.HashBlock:>\n");
+      crashFile.printf("Mac\n%s\n================================================================================\n", pCrashInfo->pszExceptionName);
       if (!pCrashInfo->apFrameAddrs) {
         CRASHY_WriteThreadBacktrace(pCrashInfo->dwThreadId, nullptr, FileToolsWriteOneStringToFile, &crashFile, 0, 0, nSkipFrames);
       } else {
         CRASHY_WriteFrameBacktrace(pCrashInfo->dwThreadId, pCrashInfo->apFrameAddrs, pCrashInfo->nNumFrames, FileToolsWriteOneStringToFile, &crashFile);
       }
 
-      crashFile.Printf("<:Inspector.HashBlock>\n");
-      crashFile.Close();
+      crashFile.printf("<:Inspector.HashBlock>\n");
+      crashFile.close();
       memset(&errorArg, 0, sizeof(errorArg));
       errorArg.szProduct = szProduct;
       uint32_t nAttachIndex = 0;
@@ -745,7 +733,7 @@ void __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
         } while ((int)nAttachIndex < crashFile.nAttachmentCount);
       }
 
-      _3rdparty::crashy::ErrorReportingLaunch(crashFile.szFilePath, &errorArg);
+      _3rdparty::crashy::SubmitReport(crashFile.szFilePath, &errorArg);
       g_dwErrorState = 0;
       InterlockedDecrement((LONG*)&lpAddend_003cec90);
       CRASHY_Exit(-1);
@@ -757,7 +745,7 @@ void __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
 
 #if defined(_WIN32)
 // Fog's implementation of Storm's Blizzard-error callback: writes Crash.txt (summary, line number,
-// thread context, registers, thread list, attachments) and hands it to ErrorReportingLaunch.
+// thread context, registers, thread list, attachments) and hands it to SubmitReport.
 // @abi __fastcall(char *szSummary @ECX, char *szReason @EDX, char **ppszAttachPaths @Stack[0x4],
 // uint32_t nAttachPathCount @Stack[0x8], uint32_t nLineNumber @Stack[0xc], bool bSilentFlag
 // @Stack[0x10]) -> void.
@@ -774,13 +762,13 @@ void __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
 // bSilentFlag sets bit 0 of the D2BlizzardErrorArgument flags.
 // @gap The pfnBlizzardError funcdef calls the EDX slot szTitle; this body never reads it, and the
 // caller puts the reason there, so the local name follows the caller. It returns bool although the
-// slot is void: AL holds ErrorReportingLaunch's result across the decrement (mov bl,al / mov al,bl),
+// slot is void: AL holds SubmitReport's result across the decrement (mov bl,al / mov al,bl),
 // and both early exits return false (xor al,al).
 bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag) {
     // Static local variables (originally global data)
     static int32_t lpAddend_007076bc = -0x1; D2_STATIC_GUARD(lpAddend_007076bc, "Fog::Src::ErrorManager::CrashFillupCrashTxt::lpAddend_007076bc");
 
-    ::Report crashFile;
+    ::Fog::_3rdparty::crashy::Report crashFile;
     LONG nRecursionGuard = InterlockedIncrement((LONG*)&lpAddend_007076bc);
     if (nRecursionGuard != 0) {
       g_dwErrorState = 0;
@@ -789,31 +777,31 @@ bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * 
     }
 
     g_dwErrorState = 1;
-    if (!crashFile.Open("Crash.txt")) {
+    if (!crashFile.open("Crash.txt")) {
       g_dwErrorState = 0;
       InterlockedDecrement((LONG*)&lpAddend_007076bc);
       return false;
     }
 
     WriteCrashReportProcessInfo(&crashFile);
-    crashFile.Printf("<Inspector.Summary:>\n%s\n<:Inspector.Summary>\n", szSummary);
+    crashFile.printf("<Inspector.Summary:>\n%s\n<:Inspector.Summary>\n", szSummary);
     if (nLineNumber > 0) {
-      crashFile.Printf("<Inspector.LineNumber>%u\n", nLineNumber);
+      crashFile.printf("<Inspector.LineNumber>%u\n", nLineNumber);
     }
 
-    crashFile.Printf("<Inspector.Assertion:>\n");
+    crashFile.printf("<Inspector.Assertion:>\n");
     DWORD dwThreadId = GetCurrentThreadId();
-    Debug::CRASH_DumpThreadContext(dwThreadId, nullptr, FileToolsWriteOneStringToFile, &crashFile, '\0', '\x01', 4);
-    crashFile.Printf("<:Inspector.Assertion>\n");
-    crashFile.Printf("Registers:\n");
-    File::CRASH_DumpRegisters(dwThreadId, FileToolsWriteOneStringToFile, &crashFile);
-    crashFile.Printf("Threads:\n");
-    File::CRASH_EnumerateThreads(FileToolsWriteOneStringToFile, &crashFile, dwThreadId);
+    _3rdparty::crashy::LogStackTrace(dwThreadId, nullptr, FileToolsWriteOneStringToFile, &crashFile, '\0', '\x01', 4);
+    crashFile.printf("<:Inspector.Assertion>\n");
+    crashFile.printf("Registers:\n");
+    _3rdparty::crashy::LogThreadRegisters(dwThreadId, FileToolsWriteOneStringToFile, &crashFile);
+    crashFile.printf("Threads:\n");
+    _3rdparty::crashy::LogAllThreads(FileToolsWriteOneStringToFile, &crashFile, dwThreadId);
     char** ppszAttachEnd = ppszAttachPaths + nAttachPathCount;
     for (char** ppszAttach = ppszAttachPaths; ppszAttach != ppszAttachEnd; ++ppszAttach) {
-      crashFile.AddAttachment(*ppszAttach, '\x01');
+      crashFile.add_attachment(*ppszAttach, '\x01');
     }
-    crashFile.Close();
+    crashFile.close();
 
     D2BlizzardErrorArgument errorArg;
     memset(&errorArg, 0, sizeof(errorArg));
@@ -828,7 +816,7 @@ bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * 
       }
     }
 
-    bool bLaunched = _3rdparty::crashy::ErrorReportingLaunch(crashFile.szFilePath, &errorArg);
+    bool bLaunched = _3rdparty::crashy::SubmitReport(crashFile.szFilePath, &errorArg);
     g_dwErrorState = 0;
     InterlockedDecrement((LONG*)&lpAddend_007076bc);
     return bLaunched;
@@ -842,29 +830,29 @@ bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * 
     static int32_t lpAddend_003cec94 = -0x1; D2_STATIC_GUARD(lpAddend_003cec94, "Fog::Src::ErrorManager::CrashFillupCrashTxt::lpAddend_003cec94");
 
     D2BlizzardErrorArgument errorArg;
-    ::Report crashFile;
+    ::Fog::_3rdparty::crashy::Report crashFile;
     if (InterlockedIncrement((LONG*)&lpAddend_003cec94) == 0) {
       g_dwErrorState = 1;
-      if (crashFile.Open("Crash.txt")) {
+      if (crashFile.open("Crash.txt")) {
         WriteCrashReportProcessInfo(&crashFile);
-        crashFile.Printf("<Inspector.Summary:>\n%s\n<:Inspector.Summary>\n", szSummary);
+        crashFile.printf("<Inspector.Summary:>\n%s\n<:Inspector.Summary>\n", szSummary);
         if (nLineNumber != 0) {
-          crashFile.Printf("<Inspector.LineNumber>%u\n", nLineNumber);
+          crashFile.printf("<Inspector.LineNumber>%u\n", nLineNumber);
         }
 
-        crashFile.Printf("<Inspector.Assertion:>\n");
+        crashFile.printf("<Inspector.Assertion:>\n");
         DWORD dwThreadId = GetCurrentThreadId();
         CRASHY_WriteThreadBacktrace(dwThreadId, nullptr, FileToolsWriteOneStringToFile, &crashFile, 0, 1, 4);
-        crashFile.Printf("<:Inspector.Assertion>\n");
-        crashFile.Printf("Registers:\n");
+        crashFile.printf("<:Inspector.Assertion>\n");
+        crashFile.printf("Registers:\n");
         CRASHY_WriteThreadRegisters(dwThreadId, FileToolsWriteOneStringToFile, &crashFile);
-        crashFile.Printf("Threads:\n");
+        crashFile.printf("Threads:\n");
         CRASHY_WriteOtherThreadBacktraces(FileToolsWriteOneStringToFile, &crashFile, dwThreadId);
         for (uint32_t nAttach = 0; nAttach != nAttachPathCount; nAttach++) {
-          crashFile.AddAttachment(ppszAttachPaths[nAttach], '\x01');
+          crashFile.add_attachment(ppszAttachPaths[nAttach], '\x01');
         }
 
-        crashFile.Close();
+        crashFile.close();
         memset(&errorArg, 0, sizeof(errorArg));
         errorArg.szProduct = szProduct;
         errorArg.nFlags = bSilentFlag;
@@ -882,7 +870,7 @@ bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * 
           } while ((int)nAttachIndex < crashFile.nAttachmentCount);
         }
 
-        bool bLaunched = _3rdparty::crashy::ErrorReportingLaunch(crashFile.szFilePath, &errorArg);
+        bool bLaunched = _3rdparty::crashy::SubmitReport(crashFile.szFilePath, &errorArg);
         g_dwErrorState = 0;
         InterlockedDecrement((LONG*)&lpAddend_003cec94);
         return bLaunched;
@@ -906,7 +894,7 @@ bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * 
 // and then the report's path in the log and on stderr, where the others launch the error
 // reporter. There are no registers and no other threads' stacks.
 static void CRASH_WriteBacktraceLine(void * pReport, const char * szLine) {
-    ((::Report*)pReport)->Printf("%s\n", szLine);
+    ((::Fog::_3rdparty::crashy::Report*)pReport)->printf("%s\n", szLine);
 }
 
 bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag) {
@@ -914,25 +902,25 @@ bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * 
 
     (void)szReason;
     (void)bSilentFlag;
-    ::Report crashFile;
+    ::Fog::_3rdparty::crashy::Report crashFile;
     bool bWritten = false;
     if (InterlockedIncrement((LONG*)&nReportsInProgress) == 0) {
       g_dwErrorState = 1;
-      if (crashFile.Open((char*)"Crash.txt")) {
+      if (crashFile.open((char*)"Crash.txt")) {
         WriteCrashReportProcessInfo(&crashFile);
-        crashFile.Printf("<Inspector.Summary:>\n%s\n<:Inspector.Summary>\n", szSummary);
+        crashFile.printf("<Inspector.Summary:>\n%s\n<:Inspector.Summary>\n", szSummary);
         if (nLineNumber != 0) {
-          crashFile.Printf("<Inspector.LineNumber>%u\n", nLineNumber);
+          crashFile.printf("<Inspector.LineNumber>%u\n", nLineNumber);
         }
 
-        crashFile.Printf("<Inspector.Assertion:>\n");
+        crashFile.printf("<Inspector.Assertion:>\n");
         POSIX_WriteBacktrace(CRASH_WriteBacktraceLine, &crashFile, 1);
-        crashFile.Printf("<:Inspector.Assertion>\n");
+        crashFile.printf("<:Inspector.Assertion>\n");
         for (uint32_t nAttach = 0; nAttach != nAttachPathCount; nAttach++) {
-          crashFile.AddAttachment(ppszAttachPaths[nAttach], '\x01');
+          crashFile.add_attachment(ppszAttachPaths[nAttach], '\x01');
         }
 
-        crashFile.Close();
+        crashFile.close();
         LogManager::LogFileWriteStringToFile((char*)"[CRASH] report written to %s", crashFile.szFilePath);
         fprintf(stderr, "Diablo II: crash report written to %s\n", crashFile.szFilePath);
         bWritten = true;
@@ -982,7 +970,7 @@ void ErrorHandler(eFOG_ErrorType eErrorType, char * szFile, int32_t nLine, char 
       LogManager::ExitOrCrashCleanUpJmp();
       bIsFatalErrorType = eErrorType == ERROR_AssertionFailure || eErrorType == ERROR_Halt || eErrorType == ERROR_OutOfMemoryError; // steer-ok: the original evaluates the fatal-type test before the debugger check and the message calls
 
-      bDebuggerPresent = _3rdparty::crashy::isDebuggerPresent();
+      bDebuggerPresent = _3rdparty::crashy::IsDebuggerPresent();
       if ((char)bDebuggerPresent == '\0') {
         Storm::Source::SSTR::SStrPrintf(szFormattedReasonBuffer, 0x1000, szReasonFormat, __va);
         nLineSaved = nLine; // steer-ok: the original saves nLine before the StripPathPrefixToRelative call
@@ -5188,11 +5176,11 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
       }
     } else {
       int iBitIdx;
-      _3rdparty::crashy::thunk_InitializeDebugSubsystem();
-      File::CRASH_SetExceptionHandler(DumpLog, nullptr, 0);
+      _3rdparty::crashy::Initialize();
+      _3rdparty::crashy::SetExceptionHandler(DumpLog, nullptr, 0);
       iBitIdx = Source::SFile::GetExecutableDirectory(__frame0.szPathBuffer, 0x1000);
       if (iBitIdx) {
-        _3rdparty::crashy::SYSTEM_SetGlobalString(__frame0.szPathBuffer);
+        _3rdparty::crashy::SetSearchPath(__frame0.szPathBuffer);
       }
 
       g_nProjectId = 0x108;

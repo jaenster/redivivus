@@ -386,7 +386,7 @@ experiment   gained   lost   TUs that gain
   a cookie in the original.
 * **/Oy.** GetInstructionPointer (00408090) matches only without a frame
   pointer; the rest of Fog/Src/ErrorManager needs one. Three Fog/Engine/Application
-  module walkers (00404ab0, 00404c60, 00404dc0) and FILETOOLS_CheckIfFileExists_UTF8
+  module walkers (00404ab0, 00404c60, 00404dc0) and FileExists
   (00404330) also omit the frame in the original. A per-function setting
   (`#pragma optimize("y", on)` in the source), not a TU flag.
 * **/Od.** PaletteLoadFromFile (006009c0) is unoptimised code in the original
@@ -516,9 +516,9 @@ for `/GL` modules). What each step corrects:
 Lost under the module's `/GL` alone, recovered by `/GL-` (below):
 
 ```
-00402b60 ZeroStruct36Bytes        mov eax,ecx; zero 0x24 bytes     ECX in, LTCG gives EAX
-00402bc0 SKILLSTXT_ZeroOutFields  mov eax,ecx; zero a 0x228 entry  ECX in, LTCG gives EAX
-00402c30 Unknown3    copy an entry into the table     ECX/EDX in, LTCG gives EAX/EDX
+00402b60 StackFrame              mov eax,ecx; zero 0x24 bytes     ECX in, LTCG gives EAX
+00402bc0 ModuleInfo              mov eax,ecx; zero a 0x228 entry  ECX in, LTCG gives EAX
+00402c30 CollectModulesCallback copy an entry into the table     ECX/EDX in, LTCG gives EAX/EDX
 ```
 
 Nothing in Game.exe calls or points at them, and LTCG gives every uncalled function a register
@@ -559,7 +559,7 @@ world (zig/src/ltcg.zig `materializeGroup`). Every public function of the group 
 functions still get LTCG's own. The group's code is then cut back into objects and placed and
 compared like any other. A row with `/GL-` in the TU's `tu` row is refused.
 
-Probe on tree 85db7c783: ZeroStruct36Bytes (00402b60) moved from its `/GL-` row to a group of its
+Probe on tree 85db7c783: StackFrame (00402b60) moved from its `/GL-` row to a group of its
 own stays MATCH (ECX in, as declared, where the module link gives an uncalled function EAX), and
 `oracle check crashy` is unchanged otherwise (-0). The `/GL-` row stays: it is the simpler
 explanation and the binary does not tell the two apart. No crashy function not MATCH was won by a
@@ -569,7 +569,7 @@ ParseModuleHeaders 004049a0, AddModuleToList 00404ab0, the module enumerators 00
 group would have to carry the whole cluster.
 
 The stack trace printer's group (tree of 2026-12-10, `ltcg` row `stacktrace`): the original links
-the printer CRASH_FormatStackTrace (00403100), the address describer DEBUG_FormatAddressInfo
+the printer LogStackFrames (00403100), the address describer GetSymbol
 (00405250), the symbol-name lookup GetSymbolNameForAddress (00401f10) and the lookups and
 formatter they call as one `/LTCG` unit with the printer its only root. In crashy's module link the
 symbol-name lookup takes its address on the stack and its name in ESI (OUR-3), the describer

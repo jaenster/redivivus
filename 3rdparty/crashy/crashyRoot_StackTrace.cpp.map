@@ -4,7 +4,7 @@
   "file": "3rdparty/crashy/crashyRoot_StackTrace.cpp",
   "functions": [
     {
-      "name": "GetModuleInfoForAddress",
+      "name": "GetAddressModule",
       "address": "00401df0",
       "lines": [
         {
@@ -12,11 +12,11 @@
           "address": "00401df0"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "GetModuleInfoForAddress",
-        "DEBUG_LoadDbgHelp64Apis",
-        "InitializeDebugSymbols",
+        "GetAddressModule",
+        "LoadLibrary",
+        "LoadSymbols",
         "memset",
         "strncpy_s",
         "__security_check_cookie"
@@ -30,7 +30,7 @@
       "dh": "6e7a617a"
     },
     {
-      "name": "GetSymbolNameForAddress",
+      "name": "GetAddressSymbol",
       "address": "00401f10",
       "lines": [
         {
@@ -38,11 +38,11 @@
           "address": "00401f10"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "GetSymbolNameForAddress",
-        "DEBUG_LoadDbgHelp64Apis",
-        "InitializeDebugSymbols",
+        "GetAddressSymbol",
+        "LoadLibrary",
+        "LoadSymbols",
         "memset",
         "strncpy_s",
         "__security_check_cookie"
@@ -56,7 +56,7 @@
       "dh": "8f1ba7a0"
     },
     {
-      "name": "GetSourceLineForAddress",
+      "name": "GetAddressFileAndLine",
       "address": "004020d0",
       "lines": [
         {
@@ -64,11 +64,11 @@
           "address": "004020d0"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
       "calledFunctions": [
-        "GetSourceLineForAddress",
-        "DEBUG_LoadDbgHelp64Apis",
-        "InitializeDebugSymbols",
+        "GetAddressFileAndLine",
+        "LoadLibrary",
+        "LoadSymbols",
         "strncpy_s"
       ],
       "usedTypes": [
@@ -79,7 +79,7 @@
       "dh": "e7b21ce5"
     },
     {
-      "name": "FormatAddressDebugString",
+      "name": "FormatFunctionInfo",
       "address": "00402d60",
       "lines": [
         {
@@ -87,9 +87,9 @@
           "address": "00402d60"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "FormatAddressDebugString",
+        "FormatFunctionInfo",
         "__snprintf_s",
         "__security_check_cookie"
       ],
@@ -100,7 +100,7 @@
       "dh": "7edbf882"
     },
     {
-      "name": "CRASH_FormatStackTrace",
+      "name": "LogStackFrames",
       "address": "00403100",
       "lines": [
         {
@@ -108,14 +108,14 @@
           "address": "00403100"
         }
       ],
-      "namespace": "Fog::Debug",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "CRASH_FormatStackTrace",
+        "LogStackFrames",
         "strncpy_s",
-        "SYSTEM_CaptureThreadContext",
+        "GetThreadStackInfo",
         "__snprintf_s",
-        "DEBUG_FormatAddressInfo",
-        "FormatAddressDebugString",
+        "GetSymbol",
+        "FormatFunctionInfo",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -128,7 +128,7 @@
       "dh": "459cc8d0"
     },
     {
-      "name": "DEBUG_FormatAddressInfo",
+      "name": "GetSymbol",
       "address": "00405250",
       "lines": [
         {
@@ -136,14 +136,14 @@
           "address": "00405250"
         }
       ],
-      "namespace": "Fog::Engine::Application",
+      "namespace": "Fog::_3rdparty::crashy",
       "calledFunctions": [
-        "DEBUG_FormatAddressInfo",
-        "GetModuleInfoForAddress",
+        "GetSymbol",
+        "GetAddressModule",
         "strrchr",
         "strncpy_s",
-        "GetSymbolNameForAddress",
-        "GetSourceLineForAddress",
+        "GetAddressSymbol",
+        "GetAddressFileAndLine",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -152,7 +152,7 @@
       "dh": "84f1360b"
     },
     {
-      "name": "_unwindfunclet$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z$0",
+      "name": "_unwindfunclet$?GetAddressFileAndLine@NDebugHelp@crashy@_3rdparty@Fog@@YG_NIPADPAI@Z$0",
       "address": "006ca670",
       "lines": [
         {
@@ -163,7 +163,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z",
+      "name": "_ehhandler$?GetAddressFileAndLine@NDebugHelp@crashy@_3rdparty@Fog@@YG_NIPADPAI@Z",
       "address": "006ca675",
       "lines": [
         {
@@ -174,7 +174,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$?GetSymbolNameForAddress@Debug@Fog@@YG_NPADKPAI@Z$0",
+      "name": "_unwindfunclet$?GetAddressSymbol@NDebugHelp@crashy@_3rdparty@Fog@@YG_NPADKPAI@Z$0",
       "address": "006ca690",
       "lines": [
         {
@@ -185,7 +185,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?GetSymbolNameForAddress@Debug@Fog@@YG_NPADKPAI@Z",
+      "name": "_ehhandler$?GetAddressSymbol@NDebugHelp@crashy@_3rdparty@Fog@@YG_NPADKPAI@Z",
       "address": "006ca695",
       "lines": [
         {
@@ -196,7 +196,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPADPAI@Z$0",
+      "name": "_unwindfunclet$?GetAddressModule@NDebugHelp@crashy@_3rdparty@Fog@@YG_NIPADPAI@Z$0",
       "address": "006ca6c0",
       "lines": [
         {
@@ -207,7 +207,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPADPAI@Z",
+      "name": "_ehhandler$?GetAddressModule@NDebugHelp@crashy@_3rdparty@Fog@@YG_NIPADPAI@Z",
       "address": "006ca6c5",
       "lines": [
         {

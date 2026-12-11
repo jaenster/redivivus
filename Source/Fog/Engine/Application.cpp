@@ -8,7 +8,7 @@
 #include "Source/Fog/Engine/Application.data.h"
 #include "Source/D2Headers/D2Arch.h"
 static_assert(sizeof(void*) != 4 || sizeof(D2FogDebugModuleEntryStrc) == 0x228, "module list slots are copied whole: 0x228 bytes on 32-bit");
-static_assert(sizeof(D2FogAddressInfoStrc) == 0x348, "the resolved-address record CRASH_FormatStackTrace keeps in its frame");
+static_assert(sizeof(D2FogAddressInfoStrc) == 0x348, "the resolved-address record LogStackFrames keeps in its frame");
 
 #if D2_ARCH_X86
 #define FOG_CONTEXT_CONTROL 0x10001 // CONTEXT_i386 | CONTEXT_CONTROL

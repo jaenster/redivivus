@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2CrashReportStrc;
-class Report;
+namespace Fog::_3rdparty::crashy { class Report; }
 #ifndef _WIN32  // provided by the Win32 SDK / CRT on Windows
 struct _EXCEPTION_POINTERS;
 #endif // _WIN32
@@ -26,7 +26,7 @@ typedef void (__fastcall *CONTAINER_TypeInitialValue)(void * pBuffer);
 #endif
 #ifndef RECON_FPTD_fnCrashOutputLine
 #define RECON_FPTD_fnCrashOutputLine
-typedef void (__fastcall *fnCrashOutputLine)(::Report * pReport, char * szString);
+typedef void (__fastcall *fnCrashOutputLine)(::Fog::_3rdparty::crashy::Report * pReport, char * szString);
 #endif
 #ifndef RECON_FPTD_pfnFogExceptionFilter
 #define RECON_FPTD_pfnFogExceptionFilter
@@ -97,35 +97,6 @@ namespace Fog::File {
 
 // Function declarations
 void __stdcall CONTAINER_InitializeBuffer(void * pBuffer, int32_t nTypeSize, int32_t nBufferSize, CONTAINER_TypeInitialValue fpInitValueCallback);
-// Convention __cdecl_ediesi: the destination and its size arrive in EDI/ESI, the format and its arguments on the stack. A model, not custom storage, because the decompiler drops custom register parameters at a varargs call site.
-int STRING_FormatVarArgs(char * szDest, int32_t nDestSize, char * szFormat, ...);
-bool __fastcall FILETOOLS_StartApplicationWithCommandLine_UTF8(LPCSTR lpApplicationName, LPCSTR szCommandLine);
-bool __stdcall FILETOOLS_CheckIfFileExists_UTF8(LPCSTR lpMultiByteStr);
-FILE * __stdcall FILETOOLS_OpenFile_WriteMode_UTF8(LPCSTR lpMultiByteStr);
-bool __stdcall FILETOOLS_CreateFolder_UTF8(LPCSTR szPathName);
-// Module-private: no other module references these
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
-void __fastcall CRASH_DumpRegisters(DWORD dwThreadId, fnCrashOutputLine pOutputCallback, ::Report * pReport);
-void __fastcall CRASH_EnumerateThreads(fnCrashOutputLine pOutputCallback, ::Report * pReport, DWORD dwSkipThreadId);
-// FOG top-level unhandled-exception filter (SetUnhandledExceptionFilter target) — shows the Blizzard "application encountered an unexpected error" crash dialog.
-// It returns LONG: 00403eb0 XOR EAX,EAX reaches the RET 0x4 at
-// 00403ec0 and 00403f3a MOV EAX,ECX reaches the one at 00403f49, so EAX carries the filter disposition
-// on both paths. A filter declared void leaves that disposition unspecified at run time, not only in the
-// reconstruction. The parameter is _EXCEPTION_POINTERS *, which 00403ec3 MOV EAX,[EBX] / MOV ESI,[EAX]
-// walks as ExceptionRecord -> ExceptionCode.
-LONG __stdcall ERRORMANAGER_UnhandledExceptionFilter(struct _EXCEPTION_POINTERS * pExceptionPointers);
-void __fastcall CRASH_SetExceptionHandler(pfnFogExceptionFilter pfnFilter, void * pContext, uint32_t nUnused);
-// Recursively creates a directory path (CreateDirectoryW, then split at the last separator and
-// retry).
-// @evidence lpPathName was LPCWSTR and is written through: the body stores L'\0' over the last
-// separator, recurses, then restores L'\\'. A const pointer is wrong for that buffer, so the
-// parameter and the two wcsrchr results are LPWSTR.
-// The retype is also what lets the emitted tree type them: the generator rewrites every
-// WCHAR/wchar_t/wchar16/unicode to uint16_t (D2's own wide strings are ushort in decompiled bodies),
-// so a wcsrchr result inferred as wchar_t * came out as uint16_t * while the parameter stayed
-// LPCWSTR - half of a designed rewrite. LPWSTR is outside that rewrite set, so both sides now agree.
-bool __fastcall FILETOOLS_CreateDirectoryW(LPWSTR lpPathName);
-#endif // D2_MODULE_Fog
 // 5 internal functions (defined in .cpp)
 
 } // namespace Fog::File

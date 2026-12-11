@@ -70,7 +70,7 @@ void StaticInitGStormCmdListBackslash();
 void StaticInitGStormCmdListSlash();
 }
 namespace Fog::_3rdparty::crashy {
-void __stdcall SetCurrentThreadId();
+void __stdcall StaticInitS_mainThread();
 }
 
 // The entries of the 1.14d initialiser table (006cc618) that belong to the linked
@@ -94,5 +94,5 @@ extern "C" __attribute__((constructor(200))) void D2VideoTestRunStaticInitialize
     D2Hell::StaticInitGFaultHandlerList();
     Storm::Source::StaticInitGStormCmdListBackslash();
     Storm::Source::StaticInitGStormCmdListSlash();
-    Fog::_3rdparty::crashy::SetCurrentThreadId();
+    Fog::_3rdparty::crashy::StaticInitS_mainThread();
 }

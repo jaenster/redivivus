@@ -98,6 +98,6 @@ extern "C" __attribute__((constructor(200))) void D2RunServerStaticInitializers(
     D2Trace("server staticinit[64] 006cb050");
     Storm::Source::StaticInitGStormCmdListSlash();
     D2Trace("server staticinit[65] 006ca6f0");
-    Fog::_3rdparty::crashy::SetCurrentThreadId();
+    Fog::_3rdparty::crashy::StaticInitS_mainThread();
     D2Trace("server staticinit all done");
 }

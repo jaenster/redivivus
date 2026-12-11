@@ -236,7 +236,7 @@ first arguments in ECX and EDX and pops what `__fastcall` leaves on the
 stack (LeaveCriticalSectionSafesock, 0040dde0). Reading a register as an
 argument takes care: VC8 reserves a 4-byte local with `push ecx`, and
 `cpuid` reads ECX, so neither is evidence of an ECX argument (the classifier's
-live-in analysis discounts both; DEBUG_CrashDumpRequestThreadProc,
+live-in analysis discounts both; MiniDumpThreadProc,
 004027c0, and DetectCpuVendor, 0040e250, take none).
 
 **Parameters typed by what the function reads** (`fix_paramtype.py`).
