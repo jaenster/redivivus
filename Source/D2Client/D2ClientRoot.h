@@ -137,7 +137,7 @@ void __fastcall AUTOMAP_UpdatePartyNamesCallback(struct D2EscMenuItemStrc * pIte
 // The ECX slot that carries a function pointer was one variable holding three callees with two
 // different conventions - fpRequiredUserAction (BOOL __cdecl(void)), UI_ShowPopupDialog and
 // NET_D2GS_CLIENT_Send_0x6D_PING (void __stdcall(void)). Typing it void * split it into two register
-// variables with disjoint live ranges: pfnCallback, which reaches MPQ_LoadVideoMpqFiles, and pfFrame,
+// variables with disjoint live ranges: pfnCallback, which reaches MPQLoadVideoMpqFiles, and pfFrame,
 // which reaches PlayCutScene and only ever holds PING or 0. void * is the honest type for both -
 // it is what PlayCutScene declares for the parameter - and no call is made through either slot
 // here.

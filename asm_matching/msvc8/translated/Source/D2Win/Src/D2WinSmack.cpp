@@ -42,7 +42,7 @@ namespace D2Win { namespace Src { namespace D2WinSmack {
 
 // Calculates title prefix index based on character class and gender. Used for cinematics and titles. Class < 4 maps to index 0, < 8 to 1, < 12 to 2, else 3. If bIsExpansion non-zero and index > 0, adds 3.
 // 1.14d mac: 00042233
-char * __stdcall D2COMP_GetTitleFromProgress(int nCharClass, int32_t nActsCompleted, int32_t bHardcore, int32_t bIsExpansion) {
+char * __stdcall D2CompGetTitleFromProgress(int nCharClass, int32_t nActsCompleted, int32_t bHardcore, int32_t bIsExpansion) {
     uint32_t nTitleIndex;
     bool bSignedGreaterOrEqual;
     if (bIsExpansion) {
@@ -75,13 +75,13 @@ char * __stdcall D2COMP_GetTitleFromProgress(int nCharClass, int32_t nActsComple
     if (bHardcore && nTitleIndex) {
       nTitleIndex += 3;
     }
-    char* pszTitlePrefix = D2Comp::D2COMP_GetTitlePrefix(nCharClass, nTitleIndex, bIsExpansion);
+    char* pszTitlePrefix = D2Comp::GetTitlePrefix(nCharClass, nTitleIndex, bIsExpansion);
     return pszTitlePrefix;
 }
 
 // Loads and decodes Smacker video file into D2WinSmack control. Copies file path to field 0x40, closes previous smacker context, decodes new smacker to field 0x140. Stores path in global gpSmackerVideoBuffer and flags in gbSmackerVideoFlags.
 // 1.14d mac: 0004d123
-BOOL __stdcall D2WINSMACK_LoadAndDecodeSmacker(::D2WinSmack * pSmack, char * szFilePath, int32_t nFlags) {
+BOOL __stdcall LoadAndDecodeSmacker(::D2WinSmack * pSmack, char * szFilePath, int32_t nFlags) {
     if (pSmack->sControl.neD2FormType != FORM_Smack) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
       exit(-1);
@@ -97,7 +97,7 @@ BOOL __stdcall D2WINSMACK_LoadAndDecodeSmacker(::D2WinSmack * pSmack, char * szF
 
 // Closes smacker context and optionally deletes temporary file. Checks form type is FORM_Smack (9), closes smacker context at pContext field, deletes file at field 0x40 if gbSmackerKeepTempFile is zero.
 // 1.14d mac: 0004d1cc
-BOOL __stdcall D2WINSMACK_CloseAndDeleteFile(::D2WinSmack * pSmack) {
+BOOL __stdcall CloseAndDeleteFile(::D2WinSmack * pSmack) {
     if (pSmack->sControl.neD2FormType != FORM_Smack) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x66);
       exit(-1);
@@ -112,7 +112,7 @@ BOOL __stdcall D2WINSMACK_CloseAndDeleteFile(::D2WinSmack * pSmack) {
 }
 
 // Sets the smacker control's position: nPosX/nPosY go to the control header's dwPosX/dwPosY (+0x0C/+0x10) and to the smacker frame's draw position (+0x148/+0x14C). The size is not touched. Validates form type is FORM_Smack.
-BOOL __stdcall D2WINSMACK_SetPosition(::D2WinSmack * pSmack, int32_t nPosX, int32_t nPosY) {
+BOOL __stdcall SetPosition(::D2WinSmack * pSmack, int32_t nPosX, int32_t nPosY) {
     if (pSmack->sControl.neD2FormType != FORM_Smack) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b);
       exit(-1);
@@ -126,18 +126,18 @@ BOOL __stdcall D2WINSMACK_SetPosition(::D2WinSmack * pSmack, int32_t nPosX, int3
 }
 
 // 1.14d mac: 0004d230
-BOOL __fastcall FORMS_DestroyD2WinSmack(::D2WinSmack * pSmack) {
+BOOL __fastcall FormsFreeD2WinSmack(::D2WinSmack * pSmack) {
     if (pSmack->sControl.neD2FormType != FORM_Smack) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c);
       exit(-1);
     }
 
-    D2WINSMACK_CloseAndDeleteFile(pSmack);
-    return D2WinMain::FORMS_DestroyControl(&pSmack->sControl);
+    CloseAndDeleteFile(pSmack);
+    return D2WinMain::FormsFreeControl(&pSmack->sControl);
 }
 
 // 1.14d mac: 0004d278
-void __stdcall D2WINSMACK_SetKeepTempFile() {
+void __stdcall SetKeepTempFile() {
     gbSmackerKeepTempFile = 1;
 }
 
@@ -152,7 +152,7 @@ BOOL __fastcall Draw(::D2WinSmack * pSmack) {
     if (Fog::BitBuffer::gadwBitMasks[2] & uVar1 && Fog::BitBuffer::gadwBitMasks[0] & uVar1) {
       if (gbSmackerKeepTempFile) {
         if (gpSmackerVideoBuffer[0] != '\0') {
-          D2WINSMACK_LoadAndDecodeSmacker(pSmack, gpSmackerVideoBuffer, (uint32_t)gbSmackerVideoFlags);
+          LoadAndDecodeSmacker(pSmack, gpSmackerVideoBuffer, (uint32_t)gbSmackerVideoFlags);
         }
 
         gbSmackerKeepTempFile = 0;
@@ -210,7 +210,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     memset(&pSmack->sSmackerCtx, 0, offsetof(D2SmackerContextStrc, nX));
     pSmack->sSmackerCtx.nX = (nWidth - 0x1d4) / 2 + nPosX;
     pSmack->sSmackerCtx.nY = (nHeight - 0x3c) / 2 + nPosY;
-    D2WinMain::FORMS_AddControlToGlobalList(&pSmack->sControl);
+    D2WinMain::FormsAddControlToGlobalList(&pSmack->sControl);
     return pSmack;
 }
 

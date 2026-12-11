@@ -4,7 +4,7 @@
   "file": "Source/D2Sound/Sound.cpp",
   "functions": [
     {
-      "name": "SOUND_ReleaseEAXInterfaces",
+      "name": "ReleaseEAXInterfaces",
       "address": "00513af0",
       "lines": [
         {
@@ -15,12 +15,12 @@
       "namespace": "D2Sound::Sound",
       "calledFunctions": [
         "Release",
-        "SOUND_ReleaseEAXInterfaces"
+        "ReleaseEAXInterfaces"
       ],
       "dh": "da837f1b"
     },
     {
-      "name": "SOUND_ApplyEAXEnvironment",
+      "name": "ApplyEAXEnvironment",
       "address": "00513c50",
       "lines": [
         {
@@ -30,8 +30,8 @@
       ],
       "namespace": "D2Sound::Sound",
       "calledFunctions": [
-        "SOUND_ApplyEAXEnvironment",
-        "SOUNDSMP_ClampAttenuation"
+        "ApplyEAXEnvironment",
+        "ClampAttenuation"
       ],
       "usedTypes": [
         "D2FloatIntUnion",
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "name": "SOUND_ShutdownDirectSound",
+      "name": "ShutdownDirectSound",
       "address": "00514060",
       "lines": [
         {
@@ -56,16 +56,16 @@
       ],
       "namespace": "D2Sound::Sound",
       "calledFunctions": [
-        "SOUND_ShutdownDirectSound",
-        "SOUNDSMP_SetGlobalVolume",
-        "SOUND_FreeMusicBuffer",
-        "SOUND_StopSoundThread",
-        "SOUND_ReleaseEAXInterfaces"
+        "ShutdownDirectSound",
+        "SetGlobalVolume",
+        "FreeMusicBuffer",
+        "StopSoundThread",
+        "ReleaseEAXInterfaces"
       ],
       "dh": "fd3b392e"
     },
     {
-      "name": "SOUND_InitDirectSound",
+      "name": "InitDirectSound",
       "address": "005140d0",
       "lines": [
         {
@@ -75,22 +75,22 @@
       ],
       "namespace": "D2Sound::Sound",
       "calledFunctions": [
-        "SOUND_InitDirectSound",
+        "InitDirectSound",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUND_GetDirectSoundErrorString",
+        "GetDirectSoundErrorString",
         "LOGFILE_WriteStringToFile",
-        "SOUND_ShutdownDirectSound",
+        "ShutdownDirectSound",
         "GetHwnd",
-        "SOUNDSMP_InitWaveFormat",
-        "SOUND_ToggleEAXEnvironmentPreset",
-        "SOUND_ReleaseEAXInterfaces",
-        "SOUNDSMP_ClearBuffer",
-        "SOUNDSMP_CreateSoundThread",
-        "SOUND_InitMusicBuffer",
-        "SOUND_LoadRegistrySettings",
-        "SOUNDSMP_SetGlobalVolume"
+        "InitWaveFormat",
+        "ToggleEAXEnvironmentPreset",
+        "ReleaseEAXInterfaces",
+        "ClearBuffer",
+        "CreateSoundThread",
+        "InitMusicBuffer",
+        "LoadRegistrySettings",
+        "SetGlobalVolume"
       ],
       "usedTypes": [
         "DSBCAPS",
@@ -102,7 +102,7 @@
       "dh": "632300e3"
     },
     {
-      "name": "SOUND_Initialize",
+      "name": "Init",
       "address": "00514530",
       "lines": [
         {
@@ -112,9 +112,9 @@
       ],
       "namespace": "D2Sound::Sound",
       "calledFunctions": [
-        "SOUND_Initialize",
-        "SOUNDUTIL_GetFileVersionInfo",
-        "SOUND_InitDirectSound",
+        "Init",
+        "D2SoundUntilGetFileVersionInfo",
+        "InitDirectSound",
         "LOGFILE_WriteStringToFile"
       ],
       "usedTypes": [

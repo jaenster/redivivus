@@ -4,7 +4,7 @@
   "file": "Source/D2Win/Forms.cpp",
   "functions": [
     {
-      "name": "D2WIN_RegisterWindowHandler",
+      "name": "RegisterWindowHandler",
       "address": "00506c40",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Win::Forms",
       "calledFunctions": [
-        "D2WIN_RegisterWindowHandler",
+        "RegisterWindowHandler",
         "SMsgRegisterCommand",
         "SMsgRegisterKeyUp",
         "SMsgRegisterKeyDown",
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "name": "D2WIN_UnregisterWindowHandler",
+      "name": "UnregisterWindowHandler",
       "address": "00506cf0",
       "lines": [
         {
@@ -57,7 +57,7 @@
       ],
       "namespace": "D2Win::Forms",
       "calledFunctions": [
-        "D2WIN_UnregisterWindowHandler",
+        "UnregisterWindowHandler",
         "SMsgUnregisterCommand",
         "SMsgUnregisterKeyUp",
         "SMsgUnregisterKeyDown",
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "name": "D2WIN_RegisterWindowHandlerArray",
+      "name": "RegisterWindowHandlerArray",
       "address": "00506da0",
       "lines": [
         {
@@ -101,8 +101,8 @@
       ],
       "namespace": "D2Win::Forms",
       "calledFunctions": [
-        "D2WIN_RegisterWindowHandlerArray",
-        "D2WIN_RegisterWindowHandler",
+        "RegisterWindowHandlerArray",
+        "RegisterWindowHandler",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "name": "D2WIN_UnregisterWindowHandlerArray",
+      "name": "UnregisterWindowHandlerArray",
       "address": "00506e00",
       "lines": [
         {
@@ -138,8 +138,8 @@
       ],
       "namespace": "D2Win::Forms",
       "calledFunctions": [
-        "D2WIN_UnregisterWindowHandlerArray",
-        "D2WIN_UnregisterWindowHandler",
+        "UnregisterWindowHandlerArray",
+        "UnregisterWindowHandler",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -165,7 +165,7 @@
       ]
     },
     {
-      "name": "D2WINLIST_AddListItemFromCharName",
+      "name": "AddListItemFromCharName",
       "address": "005077f0",
       "lines": [
         {
@@ -175,9 +175,9 @@
       ],
       "namespace": "D2Win::Forms",
       "calledFunctions": [
-        "D2WINLIST_AddListItemFromCharName",
+        "AddListItemFromCharName",
         "win2Unicode",
-        "D2WINLIST_AddListItem"
+        "AddListItem"
       ],
       "usedTypes": [
         "D2WinList",
@@ -219,7 +219,7 @@
       ]
     },
     {
-      "name": "PROGRESSBAR_SetProgress",
+      "name": "ProgressBarSetProgress",
       "address": "00507d70",
       "lines": [
         {
@@ -229,7 +229,7 @@
       ],
       "namespace": "D2Win::Forms",
       "calledFunctions": [
-        "PROGRESSBAR_SetProgress",
+        "ProgressBarSetProgress",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

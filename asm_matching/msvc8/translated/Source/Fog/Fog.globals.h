@@ -16,9 +16,9 @@
 #include "Source/D2Headers/d2_platform.h"
 
 namespace Fog { namespace BitBuffer {
-// Bit masks 1<<n for n=0..31 (0x1..0x80000000); 622 references, used with OR to set a bit and TEST/AND to test one (e.g. D2WINMAIN_SetControlVisible 004f96f8); InitErrorManager checks every entry against 1<<n at startup (00408e58).
+// Bit masks 1<<n for n=0..31 (0x1..0x80000000); 622 references, used with OR to set a bit and TEST/AND to test one (e.g. SetControlVisible 004f96f8); InitErrorManager checks every entry against 1<<n at startup (00408e58).
 extern uint32_t gadwBitMasks[32];
-// Inverted bit masks ~(1<<n) for n=0..31 (0xfffffffe..0x7fffffff); 37 of the 38 references AND with it to clear a bit (e.g. D2WINMAIN_SetControlVisible 004f9701); the 38th is the startup self-check CMP in InitErrorManager (00408e63).
+// Inverted bit masks ~(1<<n) for n=0..31 (0xfffffffe..0x7fffffff); 37 of the 38 references AND with it to clear a bit (e.g. SetControlVisible 004f9701); the 38th is the startup self-check CMP in InitErrorManager (00408e63).
 extern uint32_t gadwInvBitMasks[32];
 }} // namespace Fog::BitBuffer
 namespace Fog { namespace Debug {

@@ -4,7 +4,7 @@
   "file": "Source/D2Win/Src/D2WinPopup.cpp",
   "functions": [
     {
-      "name": "D2WINPOPUP_Destroy",
+      "name": "Free",
       "address": "005085a0",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Win::Src::D2WinPopup",
       "calledFunctions": [
-        "D2WINPOPUP_Destroy",
-        "FORMS_DestroyControl"
+        "Free",
+        "FormsFreeControl"
       ],
       "dh": "77a3230b"
     },
     {
-      "name": "D2WINPOPUP_IsActiveAndVisible",
+      "name": "IsActiveAndVisible",
       "address": "005085c0",
       "lines": [
         {
@@ -30,7 +30,7 @@
       ],
       "namespace": "D2Win::Src::D2WinPopup",
       "calledFunctions": [
-        "D2WINPOPUP_IsActiveAndVisible",
+        "IsActiveAndVisible",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -41,7 +41,7 @@
       "dh": "508b1b8f"
     },
     {
-      "name": "D2WINPOPUP_AddMessage",
+      "name": "AddMessage",
       "address": "00508610",
       "lines": [
         {
@@ -51,12 +51,12 @@
       ],
       "namespace": "D2Win::Src::D2WinPopup",
       "calledFunctions": [
-        "D2WINPOPUP_AddMessage",
+        "AddMessage",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SetAndReturnLastFont",
-        "DRAW_text0"
+        "DrawText0"
       ],
       "usedTypes": [
         "D2WinPopup",
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "D2WINPOPUP_HandleClick",
+      "name": "HandleClick",
       "address": "005086a0",
       "lines": [
         {
@@ -82,7 +82,7 @@
       ],
       "namespace": "D2Win::Src::D2WinPopup",
       "calledFunctions": [
-        "D2WINPOPUP_HandleClick",
+        "HandleClick",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -143,11 +143,11 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2GFX_GetColorFromCurrentPallete",
+        "GetColorFromCurrentPallete",
         "DrawRectEx",
         "DrawSolidRectEx",
         "SetAndReturnLastFont",
-        "DRAW_text"
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "D2WinPopup",
@@ -175,10 +175,10 @@
       "namespace": "D2Win::Src::D2WinPopup",
       "calledFunctions": [
         "D2WinPopup",
-        "FORMS_DestroyControl",
+        "FormsFreeControl",
         "AllocClientMemory",
         "memset",
-        "FORMS_AddControlToGlobalList"
+        "FormsAddControlToGlobalList"
       ],
       "usedTypes": [
         "D2WinPopup"

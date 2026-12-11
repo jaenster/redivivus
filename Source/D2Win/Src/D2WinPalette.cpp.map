@@ -4,7 +4,7 @@
   "file": "Source/D2Win/Src/D2WinPalette.cpp",
   "functions": [
     {
-      "name": "D2WINPALETTE_LoadPalettes",
+      "name": "LoadPalettes",
       "address": "004fb010",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Win::Src::D2WinPalette",
       "calledFunctions": [
-        "D2WINPALETTE_LoadPalettes",
+        "LoadPalettes",
         "SetPaletteTable"
       ],
       "usedTypes": [
@@ -24,7 +24,7 @@
       "dh": "f544efc5"
     },
     {
-      "name": "D2WINPAL_GetActPalettePointer",
+      "name": "GetActPalettePointer",
       "address": "004fb0c0",
       "lines": [
         {
@@ -34,7 +34,7 @@
       ],
       "namespace": "D2Win::Src::D2WinPalette",
       "calledFunctions": [
-        "D2WINPAL_GetActPalettePointer"
+        "GetActPalettePointer"
       ],
       "usedTypes": [
         "int32_t",
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "name": "DRAW_SetOrReloadPalleteMain",
+      "name": "DrawSetOrReloadPalleteMain",
       "address": "004fb0d0",
       "lines": [
         {
@@ -59,14 +59,14 @@
       ],
       "namespace": "D2Win::Src::D2WinPalette",
       "calledFunctions": [
-        "DRAW_SetOrReloadPalleteMain",
+        "DrawSetOrReloadPalleteMain",
         "GetTickCount",
         "SetPalette"
       ],
       "dh": "6fdc0019"
     },
     {
-      "name": "D2WINPALETTE_SetPaletteIndex",
+      "name": "SetPaletteIndex",
       "address": "004fb130",
       "lines": [
         {
@@ -76,7 +76,7 @@
       ],
       "namespace": "D2Win::Src::D2WinPalette",
       "calledFunctions": [
-        "D2WINPALETTE_SetPaletteIndex",
+        "SetPaletteIndex",
         "GetTickCount",
         "SetPalette"
       ],
@@ -92,7 +92,7 @@
       ]
     },
     {
-      "name": "D2GFX_GetColorFromCurrentPallete",
+      "name": "GetColorFromCurrentPallete",
       "address": "004fb180",
       "lines": [
         {
@@ -102,7 +102,7 @@
       ],
       "namespace": "D2Win::Src::D2WinPalette",
       "calledFunctions": [
-        "D2GFX_GetColorFromCurrentPallete",
+        "GetColorFromCurrentPallete",
         "FindNearestPaletteIndex"
       ],
       "usedTypes": [
@@ -125,7 +125,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004fb1b0",
+      "name": "ApplyCurrentPalette",
       "address": "004fb1b0",
       "lines": [
         {
@@ -135,13 +135,13 @@
       ],
       "namespace": "D2Win::Src::D2WinPalette",
       "calledFunctions": [
-        "Unreferenced_004fb1b0",
+        "ApplyCurrentPalette",
         "SetPalette"
       ],
       "dh": "f3e8bb3c"
     },
     {
-      "name": "D2WINPAL_CopyPalette",
+      "name": "CopyPalette",
       "address": "004fb1c0",
       "lines": [
         {
@@ -151,7 +151,7 @@
       ],
       "namespace": "D2Win::Src::D2WinPalette",
       "calledFunctions": [
-        "D2WINPAL_CopyPalette",
+        "CopyPalette",
         "memcpy"
       ],
       "dh": "4e953fae",
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "name": "D2WINPAL_LoadPaletteFiles",
+      "name": "LoadPaletteFiles",
       "address": "004fb1e0",
       "lines": [
         {
@@ -173,12 +173,12 @@
       ],
       "namespace": "D2Win::Src::D2WinPalette",
       "calledFunctions": [
-        "D2WINPAL_LoadPaletteFiles",
-        "ReturnZero",
+        "LoadPaletteFiles",
+        "GetMemoryPool",
         "D2FILE_AllocAndLoadD2File",
         "memcpy",
         "FindNearestPaletteIndex",
-        "D2WINPALETTE_LoadPalettes",
+        "LoadPalettes",
         "SetPalette",
         "FreeClientMemory"
       ],
@@ -202,7 +202,7 @@
       ]
     },
     {
-      "name": "D2WINPAL_LoadActPalette",
+      "name": "LoadActPalette",
       "address": "004fb480",
       "lines": [
         {
@@ -212,9 +212,9 @@
       ],
       "namespace": "D2Win::Src::D2WinPalette",
       "calledFunctions": [
-        "D2WINPAL_LoadActPalette",
+        "LoadActPalette",
         "sprintf",
-        "D2WINPAL_LoadPaletteFiles",
+        "LoadPaletteFiles",
         "SetPalette"
       ],
       "usedTypes": [
@@ -241,8 +241,8 @@
       "namespace": "D2Win::Src::D2WinPalette",
       "calledFunctions": [
         "LoadPalette",
-        "D2WINPAL_LoadPaletteFiles",
-        "D2COMP_InitEmblemColorTables"
+        "LoadPaletteFiles",
+        "InitEmblemColorTables"
       ],
       "dh": "ed0c6b86",
       "paramStorage": [
@@ -257,7 +257,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_SetCompactLineSpacing",
+      "name": "SetCompactLineSpacing",
       "address": "004fb590",
       "lines": [
         {
@@ -267,7 +267,7 @@
       ],
       "namespace": "D2Win::Src::D2WinPalette",
       "calledFunctions": [
-        "D2WINTEXTBOX_SetCompactLineSpacing"
+        "SetCompactLineSpacing"
       ],
       "dh": "ddb8b7ee",
       "paramStorage": [

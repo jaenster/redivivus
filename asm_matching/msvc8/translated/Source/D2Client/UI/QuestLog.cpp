@@ -1794,7 +1794,7 @@ void __stdcall QUESTLOG_DrawQuestLogButton() {
     uint16_t* pText;
     pText = D2Lang::StrTable::strtable::GetLocaleString(0xf58);
     int32_t nTextWidth;
-    nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pText);
+    nTextWidth = D2Win::Src::D2WinFont::DrawText0(pText);
     int iVar2;
     iVar2 = nImageWidth / 2 - nTextWidth / 2 + 1 + gaQuestLogPanelRects[nDrawPos].nLeft;
     int nTextX;
@@ -1805,7 +1805,7 @@ void __stdcall QUESTLOG_DrawQuestLogButton() {
       iVar2 += (ui::ScreenSizeX - 0x280) / 2;
     }
 
-    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xf58), iVar2, nTextX, 0, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xf58), iVar2, nTextX, 0, 0);
     nTextX = gaQuestLogPanelRects[nDrawPos].nLeft;
     iVar2 = gaQuestLogPanelRects[nDrawPos].nBottom - 0x1e0 + Inv::ScreenSizeY;
     nDrawPos = Path::DRAW_GetTypeOfBorder();
@@ -2559,15 +2559,15 @@ void __stdcall DRAW_UI_Quest() {
       if (nFound != -1 && gQuestLog.aQuestLogEntries[nFound].bVisible) {
         if (gQuestLog.aQuestLogEntries[nFound].wTitleStringId != 0xe8c) {
           uint16_t* pwszTitle = D2Lang::StrTable::strtable::GetLocaleString(gQuestLog.aQuestLogEntries[nFound].wTitleStringId);
-          D2Win::Src::D2WinFont::DRAW_text(pwszTitle, Inv::gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(pwszTitle) / 2 + 0xa0, gQuestUIDescInitC - Inv::gnPanelOffsetY, 0, 0);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(pwszTitle, Inv::gnPanelOffsetX - D2Win::Src::D2WinFont::DrawText0(pwszTitle) / 2 + 0xa0, gQuestUIDescInitC - Inv::gnPanelOffsetY, 0, 0);
         }
         if (!gQuestLog.bQuestLogButtonDown && gQuestLog.aQuestLogEntries[nFound].wszDescription[0]) {
           int nLineCount;
-          D2TextLineStrc* pLine = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(gQuestLog.aQuestLogEntries[nFound].wszDescription, &nLineCount, 0x10e);
+          D2TextLineStrc* pLine = D2Win::Src::D2WinFont::WordWrapString(gQuestLog.aQuestLogEntries[nFound].wszDescription, &nLineCount, 0x10e);
           if (pLine) {
             int nLine = 0;
             do {
-              D2Win::Src::D2WinFont::DRAW_text(pLine->wszLine, Inv::gnPanelOffsetX + gQuestUIDescInitD, nLine * 0x14 - Inv::gnPanelOffsetY + gQuestUIDescInitE, 0, 0);
+              D2Win::Src::D2WinFont::D2WinFontDrawText(pLine->wszLine, Inv::gnPanelOffsetX + gQuestUIDescInitD, nLine * 0x14 - Inv::gnPanelOffsetY + gQuestUIDescInitE, 0, 0);
               D2TextLineStrc* pNext = pLine->pNext;
               D2_FREE_AT(pLine->wszLine, ".\\UI\\QuestLog.cpp", 0x8d1);
               D2_FREE_AT(pLine, ".\\UI\\QuestLog.cpp", 0x8d2);
@@ -2589,7 +2589,7 @@ void __stdcall DRAW_UI_Quest() {
     if (nMouseX >= 0x116 && nMouseX <= 0x139 && nMouseY >= 0x188 && nMouseY <= 0x1a9) {
       D2Win::Src::D2WinFont::SetAndReturnLastFont(9);
       uint16_t* pwszHelp = D2Lang::StrTable::strtable::GetLocaleString(0x1030);
-      D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszHelp, Inv::gnPanelOffsetX + 0x128, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x5f, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(pwszHelp, Inv::gnPanelOffsetX + 0x128, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x5f, 0, 1);
     }
 
     sGfxData.pDC6 = gQuestLog.questlast;
@@ -2598,7 +2598,7 @@ void __stdcall DRAW_UI_Quest() {
     if (nMouseX >= 0xe6 && nMouseX <= 0x103 && nMouseY >= 0x187 && nMouseY <= 0x1a7) {
       uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0xe88);
       D2Win::Src::D2WinFont::SetAndReturnLastFont(9);
-      D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszText, Inv::gnPanelOffsetX + 0xf1, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x5f, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(pwszText, Inv::gnPanelOffsetX + 0xf1, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x5f, 0, 1);
     }
 }
 

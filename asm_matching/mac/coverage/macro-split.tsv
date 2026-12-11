@@ -62,7 +62,7 @@ Source/D2Client/Message.cpp	101	CARBON	Mac: MAC_ProcessEvents (MacShell)
 Source/D2Client/Message.cpp	107	NOTWIN	Win: TranslateAcceleratorA with ghAccelTable, which only LoadAcceleratorsA of the LNG PE DLL fills: no PE DLL off Windows
 Source/D2Client/Message.h	35	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): no-layer fallback tagMSG; Mac gets it from Win32MacUser.h (
 Source/D2Client/Renderer/Direct3D.cpp	19	NOTWIN	Win: RENDERER_D3D_CloseRegistryKey RegCloseKey (registry)
-Source/D2Client/Sound/Sound.cpp	631	MAC	Mac: SOUND_IsClientSampleActive (shared SOUNDSMP_GetStatus), SOUND_Inc/DecreaseOffsetA/B; no Carbon
+Source/D2Client/Sound/Sound.cpp	631	MAC	Mac: SOUND_IsClientSampleActive (shared GetStatus), SOUND_Inc/DecreaseOffsetA/B; no Carbon
 Source/D2Client/Sound/Sound.h	159	CARBON	struct layout: D2SoundSmpStrc pDS3DBuffer/pEaxInterface absent in Win32Mac DirectSound emulation (0x58 bytes)
 Source/D2Client/Sound/SoundInst.cpp	1190	MAC	Mac: SOUND_IsStreamChannelSampleActive walks channel list; no Carbon
 Source/D2Client/Source/ClientEngine.cpp	2396	NOTWIN	Win: WARDEN_FreeModuleLibraries thunk (Warden)
@@ -200,7 +200,7 @@ Source/D2MCPClient/Src/McpConnect.cpp	492	CARBON	Mac: CreateThread 7-arg Win32Ma
 Source/D2Multi/OOGUtilities.cpp	207	NOTWIN	Win: LAUNCHER_ReadRegistryValue RegOpenKeyExA/RegQueryValueExA/RegCloseKey
 Source/D2Multi/OOGUtilities.cpp	255	MAC	Mac: tests only bit 0 of gnMCPConnectionRestoreResult; HasPeerName both sides; no Carbon
 Source/D2Multi/OOGUtilities.cpp	276	NOTWIN	Mac: STORM_LaunchURL (Win32MacUser.h, Win32PosixShell.h); Win: registry .html lookup + CreateProcessA. Guard now !defined(_WIN32) (was D2_MAC_CARBON in the code)
-Source/D2Multi/OOGUtilities.cpp	3378	MAC	Mac: EDITBOX_Cb_OOGUTIL_FilterGameNameChar, D2WINTEXTBOX_SetSelectedLine
+Source/D2Multi/OOGUtilities.cpp	3378	MAC	Mac: EDITBOX_Cb_OOGUTIL_FilterGameNameChar, SetSelectedLine
 Source/D2Multi/Src/ChatDlg.cpp	80	CARBON	Mac: decl MAC_ConvertTextToUnicode (MacShell GameSetup.cpp)
 Source/D2Multi/Src/ChatDlg.cpp	2521	CARBON	Mac: GetDateFormat (Win32MacKernel.h) + MAC_ConvertTextToUnicode (MacShell); Win: GetDateFormatA/MultiByteToWideChar(GetACP)
 Source/D2Multi/Src/ChatDlg.cpp	2564	NOTWIN	Win: _allmul MSVC helper for FILETIME; Mac: portable uint64 arithmetic
@@ -231,36 +231,36 @@ Source/D2Rave/Src/raveSprite.cpp	16	CARBON	Mac PPC: QuickDraw 3D RAVE (QA*), Dra
 Source/D2Rave/Src/raveVertex.cpp	8	CARBON	Mac PPC: QuickDraw 3D RAVE (QA*), DrawSprocket, D2Rave renderer internals
 Source/D2Rave/Src/raveWall.cpp	12	CARBON	Mac PPC: QuickDraw 3D RAVE (QA*), DrawSprocket, D2Rave renderer internals
 Source/D2Sound/D2SoundRoot.cpp	13	CARBON	Mac: gbSoundHardwareAccelerationOff byte, no driver scan (Win32Mac DirectSound); Win: gnSoundHardwareAcceleration
-Source/D2Sound/D2SoundRoot.cpp	24	NOTWIN	Win: SOUND_DetectLegacySoundDrivers DirectSoundEnumerate callback matching Win9x .VXD driver names
+Source/D2Sound/D2SoundRoot.cpp	24	NOTWIN	Win: DetectLegacySoundDrivers DirectSoundEnumerate callback matching Win9x .VXD driver names
 Source/D2Sound/D2SoundRoot.cpp	72	CARBON	Mac: no primary-buffer 3D mode (Win32Mac DirectSound); Win: gbDSoundPrimaryBufferMode
 Source/D2Sound/D2SoundRoot.cpp	87	CARBON	Mac: quality byte doubled, EAX2-only (Win32Mac DirectSound shape); Win: gnSoundQualityMode
-Source/D2Sound/D2SoundRoot.cpp	95	CARBON	Win: SOUND_GetEAXEnabledFlag; Mac drops it, Win32Mac has no EAX set on samples
+Source/D2Sound/D2SoundRoot.cpp	95	CARBON	Win: GetEAXEnabledFlag; Mac drops it, Win32Mac has no EAX set on samples
 Source/D2Sound/D2SoundRoot.cpp	103	CARBON	Mac: gbSoundHardwareAccelerationOff^1 (Win32Mac DirectSound); Win: gnSoundHardwareAcceleration
 Source/D2Sound/D2SoundUntil.cpp	147	NOTWIN	Win: CreateFileMappingA/MapViewOfFile + VerQueryValueA reading a VXD/PE version resource
-Source/D2Sound/D2SoundUntil.cpp	271	MAC	Mac: SOUND_FreeAllSoundSmps loop over SOUND_sD2SoundSmp_Free (Windows inlines); calls nothing Carbon
+Source/D2Sound/D2SoundUntil.cpp	271	MAC	Mac: SOUND_FreeAllSoundSmps loop over D2SoundSmpFree (Windows inlines); calls nothing Carbon
 Source/D2Sound/Sound.cpp	24	CARBON	Win: gpEAXInterface1 IDirectSound3DBuffer; Win32Mac DirectSound has no 3D buffer
 Source/D2Sound/Sound.cpp	33	CARBON	Mac: byte flags, no primary-buffer/driver-scan vars (Win32Mac DirectSound); Win: BOOL/uint32 set
 Source/D2Sound/Sound.cpp	58	CARBON	Win: gpEAXInterface1->Release (IDirectSound3DBuffer absent in Win32Mac)
-Source/D2Sound/Sound.cpp	80	CARBON	Win: EAX1 IKsPropertySet::Set + SOUNDSMP_ClampAttenuation; Win32Mac offers EAX2 only
+Source/D2Sound/Sound.cpp	80	CARBON	Win: EAX1 IKsPropertySet::Set + ClampAttenuation; Win32Mac offers EAX2 only
 Source/D2Sound/Sound.cpp	88	CARBON	SOUND_EAX_SET_IS_EAX2 macro: Mac byte flag vs ==2, follows Win32Mac EAX2-only shape
-Source/D2Sound/Sound.cpp	137	CARBON	Mac: SOUND_InitDirectSound without 3D buffer/driver delay (Win32MacDirectSound.h); Win: DirectSoundCreate, QueryInterface 3D
-Source/D2Sound/Sound.cpp	381	MIXED	split: Mac SOUND_Initialize CARBON (D2_MAC_CARBON); in the Windows one the VXD driver scan locals and code defined(_WIN32), the retry ladder for any !CARBON build. Mac: retry ladder (Win32Mac DS); Win: DirectSoundEnumerateA, GetWindowsDirectoryA, VXD version scan + retry ladder
+Source/D2Sound/Sound.cpp	137	CARBON	Mac: InitDirectSound without 3D buffer/driver delay (Win32MacDirectSound.h); Win: DirectSoundCreate, QueryInterface 3D
+Source/D2Sound/Sound.cpp	381	MIXED	split: Mac Init CARBON (D2_MAC_CARBON); in the Windows one the VXD driver scan locals and code defined(_WIN32), the retry ladder for any !CARBON build. Mac: retry ladder (Win32Mac DS); Win: DirectSoundEnumerateA, GetWindowsDirectoryA, VXD version scan + retry ladder
 Source/D2Sound/Sound.data.h	25	CARBON	Mac: bool externs for 3D/quality/EAX flags (Win32Mac DS shape); Win: BOOL + g_bSoundDriverScanComplete
 Source/D2Sound/Sound.h	20	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): fwd-declares WAVEFORMATEX for non-Win non-Mac.
 Source/D2Sound/Sound.h	45	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): defines packed WAVEFORMATEX for non-Win non-Mac.
 Source/D2Sound/Src/D2SoundFast.cpp	76	MAC	Mac: SOUND_AMBIENT_ENTRY_COUNT compile-time sizeof (clang folds the count); calls nothing Carbon
-Source/D2Sound/Src/D2SoundFast.cpp	88	MAC	Mac: folded ambient count check in SOUND_GetAmbientSoundEntry; Win: runtime count compare; both portable
-Source/D2Sound/Src/D2SoundFast.cpp	137	MAC	Mac: SOUND_ResetAmbientSoundFlags loop over compile-time count; portable, 1.14d Mac shape
-Source/D2Sound/Src/D2SoundFast.cpp	226	MAC	Mac: SOUND_PlayNextAmbientSound via SOUNDSTRM_PlayMusicFile, rand(); portable 1.14d Mac shape
+Source/D2Sound/Src/D2SoundFast.cpp	88	MAC	Mac: folded ambient count check in sGetAmbientSoundEntry; Win: runtime count compare; both portable
+Source/D2Sound/Src/D2SoundFast.cpp	137	MAC	Mac: ResetAmbientSoundFlags loop over compile-time count; portable, 1.14d Mac shape
+Source/D2Sound/Src/D2SoundFast.cpp	226	MAC	Mac: PlayNextAmbientSound via SOUNDSTRM_PlayMusicFile, rand(); portable 1.14d Mac shape
 Source/D2Sound/Src/D2SoundFast.cpp	403	MAC	SOUND_MIXER_TYPE_COUNT 4 on Mac vs 3: the Mac 'Sound Mixer' pref limit (SRegLoadValue)
 Source/D2Sound/Src/D2SoundSmp.cpp	30	CARBON	static_assert D2SoundSmpStrc 0x58 on Mac vs 0x60: no 3D/EAX pointers, Win32Mac DirectSound shape
-Source/D2Sound/Src/D2SoundSmp.cpp	195	CARBON	Mac: SOUNDSMP_CreateSoundBuffer without 3D caps/QueryInterface (Win32Mac DS, clang fastcc); Win: QueryInterface/QuerySupport
+Source/D2Sound/Src/D2SoundSmp.cpp	195	CARBON	Mac: sCreateSoundBuffer without 3D caps/QueryInterface (Win32Mac DS, clang fastcc); Win: QueryInterface/QuerySupport
 Source/D2Sound/Src/D2SoundSmp.cpp	459	CARBON	Win: pDS3DBuffer->SetPosition; Win32Mac DirectSound has no IDirectSound3DBuffer
 Source/D2Sound/Src/D2SoundSmp.cpp	530	CARBON	Win: pEaxInterface IKsPropertySet::Set obstruction; Win32Mac sample has no EAX set
-Source/D2Sound/Src/D2SoundSmp.cpp	555	CARBON	Win: SOUND_GetEAXEnabledFlag + IKsPropertySet::Set room level; Win32Mac sample has no EAX set
+Source/D2Sound/Src/D2SoundSmp.cpp	555	CARBON	Win: GetEAXEnabledFlag + IKsPropertySet::Set room level; Win32Mac sample has no EAX set
 Source/D2Sound/Src/D2SoundSmp.cpp	783	CARBON	Win: Release pEaxInterface/pDS3DBuffer; Win32Mac sample holds only the sound buffer
 Source/D2Sound/Src/D2SoundSmp.cpp	825	CARBON	Win: IDirectSound3DBuffer local; Win32Mac has no 3D buffer
-Source/D2Sound/Src/D2SoundSmp.cpp	856	CARBON	Mac: SOUNDSMP_SetPan(0x80); Win: SetMaxDistance/SetMinDistance/Set3DPosition (3D buffer absent in Win32Mac)
+Source/D2Sound/Src/D2SoundSmp.cpp	856	CARBON	Mac: SetPan(0x80); Win: SetMaxDistance/SetMinDistance/Set3DPosition (3D buffer absent in Win32Mac)
 Source/D2Sound/Src/D2SoundSmp.cpp	915	CARBON	Mac: Wnd_ReturnZero (Win32Mac IsIconic stub); Win: IsIconic
 Source/D2Sound/Src/D2SoundSmp.cpp	1038	CARBON	Mac: Win32Mac 7-arg CreateThread with thread name; Win: CreateThread
 Source/D2Sound/Src/D2SoundStrm.cpp	9	MAC	Mac: SOUNDSTRM_PlayMusicFile, Mac unit placement of the play step; portable SOUNDSMP_* calls only
@@ -277,7 +277,7 @@ Source/D2Win/Src/D2WinEditBox.cpp	116	MIXED	split: Scrap Manager Get/SetClipboar
 Source/D2Win/Src/D2WinEditBox.cpp	191	CARBON	Win: clipboard OpenClipboard/GetClipboardData/SetClipboardData/GlobalAlloc; nested in else of D2WinEditBox.cpp:116
 Source/D2Win/Src/D2WinEditBox.h	73	MAC	Mac: decl D2WINEDITBOX_HandleMenuCommand (Edit menu Cmd-X/C/V)
 Source/D2Win/Src/D2WinMain.cpp	40	CARBON	Mac: #include MacShell/MacShell.h
-Source/D2Win/Src/D2WinMain.cpp	845	CARBON	Mac: empty D2WIN_HandleSystemCommand; Win: SC_ handling MonitorFromWindow/GetMonitorInfoA/SetWindowPos/GetWindowPlacement
+Source/D2Win/Src/D2WinMain.cpp	845	CARBON	Mac: empty HandleSystemCommand; Win: SC_ handling MonitorFromWindow/GetMonitorInfoA/SetWindowPos/GetWindowPlacement
 Source/D2Win/Src/D2WinMain.cpp	1157	MAC	Mac: D2WIN_HandleEditMenuCommand -> D2WINEDITBOX_HandleMenuCommand, SMsgBreakHandlerChain
 Source/D2Win/Src/D2WinMain.cpp	1340	CARBON	Mac: MAC_ProcessEvents (MacShell)
 Source/D2Win/Src/D2WinMain.cpp	1399	CARBON	Win: tagTRACKMOUSEEVENT local for TrackMouseEvent (Win32Mac lacks it)
@@ -501,7 +501,7 @@ Source/Game/Main.cpp	1037	CARBON	Mac: FOG_MacGetBlizzardSupportPath (MacShell.h)
 Source/Game/Main.cpp	1048	CARBON	Mac: FOpenResolveMacPath (Win32Mac Win32_Paths.cpp); Win: fopen
 Source/Game/Main.cpp	1065	CARBON	Mac: FOpenResolveMacPath (Win32Mac Win32_Paths.cpp); Win: fopen
 Source/Game/Main.cpp	1080	CARBON	Mac: MAC_GetSharedSupportPath, MACSEC_IsBlizzardSigned, MAC_SpawnProcess (MacShell); Win: D2FILE_VerifyFileSignature/CreateProcess
-Source/Game/Main.cpp	1129	CARBON	Mac: GetIndString, ParamText "\p", StopAlert, Str255 (Toolbox); Win: MessageBoxA_InsertPlayDisc callbacks
+Source/Game/Main.cpp	1129	CARBON	Mac: GetIndString, ParamText "\p", StopAlert, Str255 (Toolbox); Win: MessageBoxAInsertPlayDisc callbacks
 Source/Game/Main.cpp	1155	MAC	Mac branch: OpenGL-only renderer row (Mac 1.14d 0019ebbe); no layer calls
 Source/Game/Main.cpp	1187	CARBON	MAC_ResetVideoSettingsAndExit (MacShell unknown_display.cpp)
 Source/Game/Main.cpp	1192	CARBON	MAC_ApplyDisplayModuleSettings (MacShell unknown_display.cpp)

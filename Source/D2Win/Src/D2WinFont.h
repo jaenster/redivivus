@@ -25,7 +25,7 @@ struct D2FontGlyphStrc;
 #ifndef D2_DEFINED_D2FontCacheEntryStrc
 #define D2_DEFINED_D2FontCacheEntryStrc
 struct D2FontCacheEntryStrc {
-    /* 0x00 */ struct DC6 * pFontDC6; // struct DC6* font sprite image, freed by IMAGE_FreeImage
+    /* 0x00 */ struct DC6 * pFontDC6; // struct DC6* font sprite image, freed by ImageFreeImage
     /* 0x04 */ void * pFontTable; // Allocated font table/cache data, freed by FreeClientMemory
     /* 0x08 */ struct D2FontTableHeaderStrc * pFontTableHeader; // The loaded font .tbl (same buffer as pFontTable): +8 glyph count, +0xa line height
     /* 0x0C */ struct D2FontGlyphStrc * pGlyphs; // Glyph array of the loaded .tbl, pFontTableHeader + 0xc (was misnamed szFontTablePath: it is not a path)
@@ -45,7 +45,7 @@ struct D2FontGlyphStrc {
 #define D2_DEFINED_D2FontTableHeaderStrc
 struct D2FontTableHeaderStrc {
     /* 0x00 */ uint8_t abUnverified[8]; // signature and version bytes; no 1.14d reader found
-    /* 0x08 */ uint16_t nGlyphCount; // glyph entries after the header (binary search bound in D2WINFONT_LookupGlyphEntry)
+    /* 0x08 */ uint16_t nGlyphCount; // glyph entries after the header (binary search bound in FindGlyphEntry)
     /* 0x0A */ uint8_t nLineHeight; // read by every line-height computation in D2WinFont
     /* 0x0B */ uint8_t nUnverified0b;
 };
@@ -77,52 +77,52 @@ namespace D2Win::Src::D2WinFont {
 
 // Function declarations
 // @sourcefile .\Src\D2WinFont.cpp
-void __stdcall D2WINFONT_FreeFontCache();
-int32_t __fastcall D2WINFONT_GetStringPixelWidthN(uint16_t * pwszString, int32_t nMaxChars);
-int32_t __fastcall DRAW_text0(uint16_t * wszText);
-uint32_t __stdcall D2WINFONT_GetCurrentFontHeight();
+void __stdcall FreeFontCache();
+int32_t __fastcall GetStringPixelWidthN(uint16_t * pwszString, int32_t nMaxChars);
+int32_t __fastcall DrawText0(uint16_t * wszText);
+uint32_t __stdcall GetCurrentFontHeight();
 // Renders wide string with vertical crop region (startY, endY). Used for scrollable text boxes. Handles color codes, image glyphs (0xFFÿ prefix), newlines. Checks renderer mode and applies vertical clipping per glyph.
-void __fastcall D2WINFONT_DrawVerticalCroppedText(uint16_t * wszText, int32_t nX, uint32_t nY, int32_t nUnused, int32_t nCropStartY, int32_t nCropHeight);
-void __fastcall TEXT_TooltipSetAttributes(uint16_t * wszBuffer, int32_t nTooltipX, int32_t nTooltipY, int32_t nTooltipColor, int32_t nCenterFlag);
-// Sets tooltip attributes (text, position, size, alignment) and custom field 0x810. Wrapper around TEXT_TooltipSetAttributes.
-void __fastcall D2WINFONT_SetTooltipAttributesWithCustomField(uint16_t * wszText, int32_t nX, int32_t nY, int32_t nColor, int32_t nAlignment, int32_t nBarFill);
-void __fastcall DRAW_text(uint16_t * wMessage, int32_t nX, int32_t nY, int32_t dwColor, BOOL bMultiLineCenter);
+void __fastcall DrawVerticalCroppedText(uint16_t * wszText, int32_t nX, uint32_t nY, int32_t nUnused, int32_t nCropStartY, int32_t nCropHeight);
+void __fastcall TextTooltipSetAttributes(uint16_t * wszBuffer, int32_t nTooltipX, int32_t nTooltipY, int32_t nTooltipColor, int32_t nCenterFlag);
+// Sets tooltip attributes (text, position, size, alignment) and custom field 0x810. Wrapper around TextTooltipSetAttributes.
+void __fastcall SetTooltipAttributesWithCustomField(uint16_t * wszText, int32_t nX, int32_t nY, int32_t nColor, int32_t nAlignment, int32_t nBarFill);
+void __fastcall D2WinFontDrawText(uint16_t * wMessage, int32_t nX, int32_t nY, int32_t dwColor, BOOL bMultiLineCenter);
 // Draws text with background rectangle. Calculates text dimensions, clamps to screen bounds, draws solid rect, then renders centered text. Used for tooltips and popups.
-void __fastcall D2WINFONT_DrawTextWithBackgroundRect(uint16_t * wszText, uint32_t nX, int32_t nY, DWORD dwBackgroundColor, DRAWMODE eDrawMode, GLOBALPALLETE eGlobalPalette);
-void __fastcall TEXT_CalcTextDimensions(uint16_t * szBuffer, int * nSizeX, int * nSizeY);
+void __fastcall DrawTextWithBackgroundRect(uint16_t * wszText, uint32_t nX, int32_t nY, DWORD dwBackgroundColor, DRAWMODE eDrawMode, GLOBALPALLETE eGlobalPalette);
+void __fastcall TextCalcTextDimensions(uint16_t * szBuffer, int * nSizeX, int * nSizeY);
 // Validates character code against font character set bitmask. Uses table at aFontNames[14+]. Returns 1 if character is valid in current font, 0 otherwise. 0xFF always returns 0 (reserved for color codes).
-BOOL __fastcall D2WINFONT_IsFontCharacterValid(uint8_t nCharCode);
-void __fastcall IMAGE_DrawDC6ImageOnScreen(struct DC6 * pDC6, int32_t nPosX, int32_t nPoxY, int32_t nAlignment, DRAWMODE eDrawMode, GLOBALPALLETE nGlobalPaletteShift);
+BOOL __fastcall IsFontCharacterValid(uint8_t nCharCode);
+void __fastcall ImageDrawDC6ImageOnScreen(struct DC6 * pDC6, int32_t nPosX, int32_t nPoxY, int32_t nAlignment, DRAWMODE eDrawMode, GLOBALPALLETE nGlobalPaletteShift);
 // @sourcefile .\Src\D2WinFont.cpp
-void __fastcall D2WINFONT_FreeWordWrapList(void * * ppNodeList);
+void __fastcall FreeWordWrapList(void * * ppNodeList);
 // @sourcefile .\Src\D2WinFont.cpp
-struct D2TextLineStrc * __fastcall D2WINFONT_WordWrapString(uint16_t * wszText, int * pnLineCount, int32_t nMaxWidth);
+struct D2TextLineStrc * __fastcall WordWrapString(uint16_t * wszText, int * pnLineCount, int32_t nMaxWidth);
 int32_t __fastcall SetAndReturnLastFont(int32_t nFontId);
-void __stdcall Draw_UnitNameUnderCursor();
+void __stdcall DrawUnitNameUnderCursor();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
-struct D2FontGlyphStrc * __fastcall FONT_GetCharWidthCallback(uint16_t wCharCode);
-struct D2FontGlyphStrc * __fastcall D2WINFONT_LookupGlyphEntry(uint16_t wCharCode);
-int32_t __fastcall D2WINFONT_GetStringPixelWidth(uint16_t * pwszString, int32_t nSize);
+struct D2FontGlyphStrc * __fastcall FontGetCharWidthCallback(uint16_t wCharCode);
+struct D2FontGlyphStrc * __fastcall FindGlyphEntry(uint16_t wCharCode);
+int32_t __fastcall GetStringPixelWidth(uint16_t * pwszString, int32_t nSize);
 // Right-to-left text renderer (for RTL languages). Draws glyphs from right edge backwards with horizontal bounds checking. Processes color codes, newlines. Returns pointer to last glyph data.
-void __fastcall D2WINFONT_DrawTickerText(uint16_t * wszText, int32_t nXStart, int32_t nY, GLOBALPALLETE eGlobalPalette, uint32_t nScrollOffsetX, uint32_t nClipWidth);
+void __fastcall DrawTickerText(uint16_t * wszText, int32_t nXStart, int32_t nY, GLOBALPALLETE eGlobalPalette, uint32_t nScrollOffsetX, uint32_t nClipWidth);
 // Draws text with optional background box. If bDrawBackground is non-zero, calculates text width and adds 8px padding. Forwards to DrawWideStringWithDrawMode.
-void __fastcall D2WINFONT_DrawTextWithOptionalBackground(uint16_t * wszText, int32_t nX, int32_t nY, GLOBALPALLETE eGlobalPalette, int32_t bDrawBackground, DRAWMODE eDrawMode);
+void __fastcall DrawTextWithOptionalBackground(uint16_t * wszText, int32_t nX, int32_t nY, GLOBALPALLETE eGlobalPalette, int32_t bDrawBackground, DRAWMODE eDrawMode);
 // Thunk/wrapper for DrawWideStringSimple. Direct passthrough.
-void __fastcall D2WINFONT_DrawWideStringSimpleThunk(uint16_t * wszText, int32_t nX, int32_t nY);
+void __fastcall DrawWideStringSimpleThunk(uint16_t * wszText, int32_t nX, int32_t nY);
 // Draws text with simple background rect (no padding). Clamps to screen bounds, draws solid rect exactly text width, renders text. Simpler variant of DrawTextWithBackgroundRect.
-void __fastcall D2WINFONT_DrawTextWithSimpleBackground(uint16_t * wszText, int32_t nX, int32_t nY, DWORD dwBackgroundColor, DRAWMODE eDrawMode, GLOBALPALLETE eGlobalPalette);
+void __fastcall DrawTextWithSimpleBackground(uint16_t * wszText, int32_t nX, int32_t nY, DWORD dwBackgroundColor, DRAWMODE eDrawMode, GLOBALPALLETE eGlobalPalette);
 // Draws text with background rect offset by -4px horizontally. Calculates text height, clamps to screen, draws inset rectangle, renders text. Used for UI tooltips with padding.
-void __fastcall D2WINFONT_DrawTextWithOffsetBackground(uint16_t * wszText, int32_t nX, int32_t nY, int32_t nWidth, DWORD dwBackgroundColor, DRAWMODE eDrawMode, GLOBALPALLETE eGlobalPalette);
+void __fastcall DrawTextWithOffsetBackground(uint16_t * wszText, int32_t nX, int32_t nY, int32_t nWidth, DWORD dwBackgroundColor, DRAWMODE eDrawMode, GLOBALPALLETE eGlobalPalette);
 // Draws text with background progress bar. If nProgressPercent is non-zero, draws filled portion in dark color. Calculates text dimensions, clamps to screen, draws layered rectangles (filled + unfilled), renders centered text.
-void __fastcall D2WINFONT_DrawTextWithProgressBar(uint16_t * wszText, int nX, int32_t nY, GLOBALPALLETE eGlobalPalette, uint32_t nAlignMode, int32_t nProgressPercent);
+void __fastcall DrawTextWithProgressBar(uint16_t * wszText, int nX, int32_t nY, GLOBALPALLETE eGlobalPalette, uint32_t nAlignMode, int32_t nProgressPercent);
 // @sourcefile .\Src\D2WinFont.cpp
-struct D2TextLineStrc * __stdcall D2WINFONT_AllocWordWrapNode(uint16_t * pwszText, uint32_t nSize, int32_t bTrimLeadingSpace);
-intptr_t __fastcall Unreferenced_00502c40(intptr_t param_1);
-void __stdcall D2WINFONT_InitFontSystem();
-void StaticInit_DisplayedTooltip();
-void StaticInit_gwFontHeightDefault();
-void StaticInit_gnFontTableCharWidthCache();
+struct D2TextLineStrc * __stdcall AllocWordWrapNode(uint16_t * pwszText, uint32_t nSize, int32_t bTrimLeadingSpace);
+intptr_t __fastcall Unknown1(intptr_t param_1);
+void __stdcall InitFontSystem();
+void StaticInitDisplayedTooltip();
+void StaticInitGwFontHeightDefault();
+void StaticInitGnFontTableCharWidthCache();
 #endif // D2_MODULE_D2Win
 // 10 internal functions (defined in .cpp)
 

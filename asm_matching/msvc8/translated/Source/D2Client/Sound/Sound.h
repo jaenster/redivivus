@@ -174,15 +174,15 @@ struct D2SoundSmpStrc {
     /* 0x30 */ uint32_t nLoopEnd; // loop end offset (0xFFFFFFFF = no loop)
     /* 0x34 */ int32_t dwFlags; // creation flags (bit0=stereo, bit1=3D, bit2=EAX)
     /* 0x38 */ int32_t nVolume; // current volume level
-    /* 0x3C */ float fEaxObstruction; // EAX obstruction level (float). SOUNDSMP_SetEaxObstruction stores fParam here and, at EAX quality 2, sets gEAXPropertyGuid_Obstruction with (1.0-fParam) clamped 0..1; SOUNDSMP_SetVolume attenuates by (1 - this)
-    /* 0x40 */ int bLooping; // was pDS3DBufferAlt; never called through - zeroed by SOUNDSMP_Reset, gates write-pos wraparound in SOUNDSMP_WriteToBuffer
+    /* 0x3C */ float fEaxObstruction; // EAX obstruction level (float). SetEaxObstruction stores fParam here and, at EAX quality 2, sets gEAXPropertyGuid_Obstruction with (1.0-fParam) clamped 0..1; SetVolume attenuates by (1 - this)
+    /* 0x40 */ int bLooping; // was pDS3DBufferAlt; never called through - zeroed by D2SoundSmpReset, gates write-pos wraparound in WriteToBuffer
     /* 0x44 */ uint32_t nMinBufSize; // minimum buffer size threshold
     /* 0x48 */ struct D2MPQFileStrc * pStreamFile; // SFile async-stream handle; SFILE_CancelAsyncRequestsForHandle/CloseFileWrapper/GetStreamInfo
-    /* 0x4C */ uint32_t bFadeActive; // size 0x60 established by memset(this,0,0x60) in SOUNDSMP_ReleaseInterfaces
-    /* 0x50 */ int32_t nFadeStartVolume; // size 0x60 established by memset(this,0,0x60) in SOUNDSMP_ReleaseInterfaces
-    /* 0x54 */ int32_t nFadeTargetVolume; // size 0x60 established by memset(this,0,0x60) in SOUNDSMP_ReleaseInterfaces
-    /* 0x58 */ int32_t nFadeStartTick; // size 0x60 established by memset(this,0,0x60) in SOUNDSMP_ReleaseInterfaces
-    /* 0x5C */ int32_t nFadeEndTick; // size 0x60 established by memset(this,0,0x60) in SOUNDSMP_ReleaseInterfaces
+    /* 0x4C */ uint32_t bFadeActive; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
+    /* 0x50 */ int32_t nFadeStartVolume; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
+    /* 0x54 */ int32_t nFadeTargetVolume; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
+    /* 0x58 */ int32_t nFadeStartTick; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
+    /* 0x5C */ int32_t nFadeEndTick; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
 };
 
 #endif // D2_DEFINED_D2SoundSmpStrc

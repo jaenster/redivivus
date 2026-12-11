@@ -336,7 +336,7 @@
         "UI_GetNewStatPointsCount",
         "GetUIFlag",
         "GetLocaleString",
-        "TEXT_TooltipSetAttributes",
+        "TextTooltipSetAttributes",
         "DrawImage"
       ],
       "usedTypes": [
@@ -365,15 +365,15 @@
         "CELCMP_GetDC6BlockFromGfxData",
         "GetDC6Width",
         "GetLocaleString",
-        "DRAW_text0",
-        "DRAW_text",
+        "DrawText0",
+        "D2WinFontDrawText",
         "DrawImage",
         "UI_GetNewStatPointsCount",
         "GetMouseY",
         "GetMouseX",
         "UI_IsMouseOnStatButton",
         "GetUIFlag",
-        "TEXT_TooltipSetAttributes"
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -426,7 +426,7 @@
         "UI_GetNewSkillPointsCount",
         "GetUIFlag",
         "GetLocaleString",
-        "TEXT_TooltipSetAttributes",
+        "TextTooltipSetAttributes",
         "DrawImage"
       ],
       "usedTypes": [
@@ -455,15 +455,15 @@
         "CELCMP_GetDC6BlockFromGfxData",
         "GetDC6Width",
         "GetLocaleString",
-        "DRAW_text0",
-        "DRAW_text",
+        "DrawText0",
+        "D2WinFontDrawText",
         "DrawImage",
         "UI_GetNewSkillPointsCount",
         "GetMouseY",
         "GetMouseX",
         "UI_IsMouseOnSkillButton",
         "GetUIFlag",
-        "TEXT_TooltipSetAttributes"
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "D2GfxDataStrc",

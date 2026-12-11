@@ -19,9 +19,9 @@ BOOL __stdcall CHATDLG_DestroyFormsAndJoinGame(D2ControlMsg * pControlMsg) {
     ChatDlg::CHATDLG_DestroyAllForms();
     OOGUtilities::gpChatFormList = 0x3;
     OOGUtilities::UIMENU_JoinGame();
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
     return 1;
 }
 
@@ -31,9 +31,9 @@ BOOL __stdcall CHATDLG_DestroyFormsAndJoinGame(D2ControlMsg * pControlMsg) {
 BOOL __stdcall CHATDLG_DestroyFormsAndOpenCreateGameDialog(D2ControlMsg * pControlMsg) {
     ChatDlg::CHATDLG_DestroyAllForms();
     OOGUtilities::OOGUTIL_OpenCreateGameDialog();
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
     return 1;
 }
 

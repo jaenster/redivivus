@@ -1090,7 +1090,7 @@ void __stdcall TEXT_InitializeTextSystem() {
 }
 
 void __stdcall TEXT_SetUnknownFlag(D2UIMouseMsgStrc * pMsg) {
-    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(nullptr, -1, -1, 0, 0);
+    D2Win::Src::D2WinFont::TextTooltipSetAttributes(nullptr, -1, -1, 0, 0);
     UI::Panel::PANEL_CalculateBeltSlotIndex(pMsg);
     if (UI::ui::gnPlayerCashDisplay != 1) {
       return;

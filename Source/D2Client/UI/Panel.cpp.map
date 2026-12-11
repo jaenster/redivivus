@@ -321,7 +321,7 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "PANEL_InitStaminaColorLow",
-        "D2GFX_GetColorFromCurrentPallete"
+        "GetColorFromCurrentPallete"
       ],
       "dh": "d08c43cf"
     },
@@ -337,7 +337,7 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "PANEL_InitStaminaColorNormal",
-        "D2GFX_GetColorFromCurrentPallete"
+        "GetColorFromCurrentPallete"
       ],
       "dh": "936b5dad"
     },
@@ -353,7 +353,7 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "PANEL_InitStaminaColorBlue",
-        "D2GFX_GetColorFromCurrentPallete"
+        "GetColorFromCurrentPallete"
       ],
       "dh": "754c9ad6"
     },
@@ -369,7 +369,7 @@
       "namespace": "D2Client::UI::Panel",
       "calledFunctions": [
         "PANEL_InitBeltColors",
-        "D2GFX_GetColorFromCurrentPallete"
+        "GetColorFromCurrentPallete"
       ],
       "dh": "f7f01bbc"
     },
@@ -392,7 +392,7 @@
         "CMD_GetKeyDescForCommand",
         "sprintf",
         "toUnicode",
-        "TEXT_TooltipSetAttributes"
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "WCHAR"
@@ -466,7 +466,7 @@
         "GetPlayerUnit_UI",
         "PANEL_GetSmoothedStatValue",
         "STATLIST_GetMaxStaminaFromUnit",
-        "D2GFX_GetColorFromCurrentPallete",
+        "GetColorFromCurrentPallete",
         "ITEMSTATS_CheckUnitHasStateFlagIndex",
         "D2GFX_DrawSolidRectExBySize",
         "GetMouseX",
@@ -474,7 +474,7 @@
         "UNIT_GetUnitState",
         "GetLocaleString",
         "sprintf",
-        "TEXT_TooltipSetAttributes"
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -660,7 +660,7 @@
         "CONTAINER_InitializeBuffer",
         "NPCMENU_CalculateItemTransactionCost",
         "GetLocaleString",
-        "TEXT_TooltipSetAttributes"
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -832,8 +832,8 @@
         "GetLocaleString",
         "sprintf",
         "toUnicode",
-        "DRAW_text0",
-        "DRAW_text",
+        "DrawText0",
+        "D2WinFontDrawText",
         "STATLIST_GetMaxManaFromUnit"
       ],
       "usedTypes": [
@@ -876,7 +876,7 @@
         "GetMouseY",
         "GetUIFlag",
         "GetLocaleString",
-        "TEXT_TooltipSetAttributes"
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1413,7 +1413,7 @@
         "GetMouseY",
         "GetLocaleString",
         "sprintf",
-        "TEXT_TooltipSetAttributes",
+        "TextTooltipSetAttributes",
         "TXT_Experience_GetMaxLevel",
         "DrawLine"
       ],
@@ -1456,15 +1456,15 @@
         "PlayerIsUnInterruptable",
         "PANEL_InitBeltColors",
         "GetInvRectFromBeltsTxt",
-        "D2GFX_GetColorFromCurrentPallete",
+        "GetColorFromCurrentPallete",
         "D2GFX_DrawSolidRectExBySize",
         "DrawItemGfx",
         "CMD_GetKeyForCommand",
         "CMD_GetKeyDescForCommand",
         "strcpy",
         "strlen",
-        "DRAW_text0",
-        "DRAW_text",
+        "DrawText0",
+        "D2WinFontDrawText",
         "CLIENT_HandleBeltSlotClick"
       ],
       "usedTypes": [

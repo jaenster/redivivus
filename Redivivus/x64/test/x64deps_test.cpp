@@ -163,7 +163,7 @@ static void TestSmack(const char* pszFile) {
 
 // --- IJL ------------------------------------------------------------------
 // A 0x4e40-byte block as the game allocates, zeroed, filled the way
-// D2WIN_SaveScreenshotToFile fills it: RGB rows padded to 4 bytes, quality 100.
+// sSaveScreenshotToFile fills it: RGB rows padded to 4 bytes, quality 100.
 static void TestIjl() {
     const int nW = 203, nH = 120;  // odd width: exercises DIBPadBytes
     uint32_t nPad = ((nW * 3 + 3) & ~3u) - nW * 3;

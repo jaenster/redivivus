@@ -1503,14 +1503,14 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006dc970	7	7	.rdata	?	s_Font16_006dc970			strlit	use	string	MATCH		-1	0	7	untyped string, 0 code and 1 data uses in the original; 1 of 1 uses agree
 006dc978	6	6	.rdata	?	s_Font8_006dc978			strlit	use	string	MATCH		-1	0	6	untyped string, 0 code and 1 data uses in the original; 1 of 1 uses agree
 006dc980	56	56	.rdata	D2Win	aFontNames	?aFontNames@_FONT@D2Win@@3PAPAXA	Source/D2Win/Src/D2WinFont	data	name	pointer[14]	MATCH		-1	0	56	
-006dc9b8	32	32	.rdata	D2Win	gaFontCharValidBits	?gaFontCharValidBits@?1??D2WINFONT_IsFontCharacterValid@D2WinFont@Src@D2Win@@YIHE@Z@4PAIA	Source/D2Win/Src/D2WinFont	data	name	uint32_t[8]	MATCH		-1	0	32	
+006dc9b8	32	32	.rdata	D2Win	gaFontCharValidBits	?gaFontCharValidBits@?1??IsFontCharacterValid@D2WinFont@Src@D2Win@@YIHE@Z@4PAIA	Source/D2Win/Src/D2WinFont	data	name	uint32_t[8]	MATCH		-1	0	32	
 006dc9d8	4	4	.rdata	D2Win	szKOR	?szKOR@_FONT@D2Win@@3PADA	Source/D2Win/Src/D2WinFont	data	name	char[4]	MATCH		-1	0	4	
 006dc9e0	7	7	.rdata	D2Win	s__s__s__006dc9e0			strlit	use	string	MATCH		-1	0	7	untyped string, 2 code and 0 data uses in the original; 2 of 2 uses agree
 006dc9e8	5	5	.rdata	D2Win	s_Font_006dc9e8			strlit	use	string	MATCH		-1	0	5	untyped string, 2 code and 0 data uses in the original; 2 of 2 uses agree
 006dc9f0	11	11	.rdata	D2Win	s__s_s_s_tbl_006dc9f0			strlit	use	string	MATCH		-1	0	11	untyped string, 3 code and 0 data uses in the original; 3 of 3 uses agree
 006dc9fc	20	20	.rdata	D2Win	s___Src_D2WinFont_cpp_006dc9fc			strlit	use	string	MATCH		-1	0	20	untyped string, 11 code and 0 data uses in the original; 11 of 11 uses agree
 006dca10	29	29	.rdata	D2Win	s__s_UI_Font_MonsterIndicators_006dca10			strlit	use	string	MATCH		-1	0	29	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
-006dca60	448	448	.rdata	D2Win	gaComponentValidationData	?gaComponentValidationData@?1??D2COMP_ValidateComponentType@D2Comp@Src@D2Win@@YGEIE@Z@4PAEA	Source/D2Win/Src/D2Comp	data	name	byte[448]	MATCH		-1	0	448	
+006dca60	448	448	.rdata	D2Win	gaComponentValidationData	?gaComponentValidationData@?1??sCheckComponentType@D2Comp@Src@D2Win@@YGEIE@Z@4PAEA	Source/D2Win/Src/D2Comp	data	name	byte[448]	MATCH		-1	0	448	
 006dcc20	17	17	.rdata	D2Win	s___Src_D2Comp_cpp_006dcc20			strlit	use	TerminatedCString	MATCH		-1	0	17	untyped string, 28 code and 0 data uses in the original; 28 of 28 uses agree
 006dcc34	18	18	.rdata	D2Win	s_DATA_GLOBAL_CHARS_006dcc34			strlit	use	TerminatedCString	MATCH		-1	0	18	untyped string, 3 code and 0 data uses in the original; 3 of 3 uses agree
 006dcc48	4	4	.rdata	D2Win	gnStringTruncateConstant	?gnStringTruncateConstant@@3IA	Source/D2Win/Src/D2Comp	data	name	undefined4	MATCH		-1	0	4	
@@ -1564,7 +1564,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006dce44	11	11	.rdata	D2Win	s_Destroyer__006dce44			strlit	use	string	MATCH		-1	0	11	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006dce50	11	11	.rdata	D2Win	s_Patriarch__006dce50			strlit	use	string	MATCH		-1	0	11	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006dce5c	8	8	.rdata	D2Win	s_Slayer__006dce5c			strlit	use	string	MATCH		-1	0	8	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
-006dce64	4	4	.rdata	D2Win	gnItemQuality_Set	?gnItemQuality_Set@?1??D2COMP_DrawUnitNameAndTitle@D2Comp@Src@D2Win@@YIHPAUD2CharSelCompStrc@@@Z@4HA	Source/D2Win/Src/D2Comp	data	name	int	MATCH		-1	0	4	
+006dce64	4	4	.rdata	D2Win	gnItemQuality_Set	?gnItemQuality_Set@?1??DrawUnitNameAndTitle@D2Comp@Src@D2Win@@YIHPAUD2CharSelCompStrc@@@Z@4HA	Source/D2Win/Src/D2Comp	data	name	int	MATCH		-1	0	4	
 006dce68	3	3	.rdata	D2Win	gnItemQuality_Unique			strlit	use	char[3]	MATCH		-1	0	3	typed string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006dce6c	13	13	.rdata	D2Win	s_Warcraft_III_006dce6c			strlit	use	string	MATCH		-1	0	13	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006dce7c	14	14	.rdata	D2Win	s_Frozen_Throne_006dce7c			strlit	use	string	MATCH		-1	0	14	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
@@ -6943,7 +6943,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0072dbc0	60	60	.data	D2gfx	gaGroundTileSrcPointers	?gaGroundTileSrcPointers@D2GFX@D2gfx@@3PAHA	Source/globals/D2gfx	data	name	int[15]	MATCH		-1	0	60	
 0072dbfc	4	4	.data	D2gfx	fnFillYTableCookie	?fnFillYTableCookie@?1??FillYBufferTable@D2gfx@@YIXPAXHHH@Z@4IA	Source/D2gfx/D2GfxHelperStrc	data	name	undefined4	MATCH		-1	0	4	
 0072dc3c	4	4	.data	D2Win	gbCursorVisible	_gbCursorVisible	Source/D2Win/Src/D2WinMain	data	name	undefined4	MATCH		-1	0	4	
-0072dc40	4	4	.data	D2Win	gnScreenshotSequenceIndex	?gnScreenshotSequenceIndex@?1??D2WIN_SaveScreenshotToFile@D2WinMain@Src@D2Win@@YGXPAEPBDHH@Z@4IA	Source/D2Win/Src/D2WinMain	data	name	undefined4	MATCH		-1	0	4	
+0072dc40	4	4	.data	D2Win	gnScreenshotSequenceIndex	?gnScreenshotSequenceIndex@?1??sSaveScreenshotToFile@D2WinMain@Src@D2Win@@YGXPAEPBDHH@Z@4IA	Source/D2Win/Src/D2WinMain	data	name	undefined4	MATCH		-1	0	4	
 0072dc44	4	4	.data	D2Win	gbWindowIsActive	_gbWindowIsActive	Source/D2Win/Src/D2WinMain	data	name	undefined4	MATCH		-1	0	4	
 0072dc48	396	396	.data	D2Win	gaUIWindowHandlers	?gaUIWindowHandlers@@3PAUD2WinWndHandlerStrc@@A	Source/D2Win/Src/D2WinMain	data	name	D2WinWndHandlerStrc[33]	MATCH		-1	0	396	
 0072ddd4	4	4	.data	D2Win	gbMessageLoopActive	_gbMessageLoopActive	Source/D2Win/Src/D2WinMain	data	name	undefined4	MATCH		-1	0	4	
@@ -6953,15 +6953,15 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0072e000	4	4	.data	D2Win	gnFontIdSmall	_gnFontIdSmall	Source/D2Win/Src/D2WinFont	data	name	undefined4	MATCH		-1	0	4	
 0072e004	4	4	.data	D2Win	gnFontIdLarge	_gnFontIdLarge	Source/D2Win/Src/D2WinFont	data	name	undefined4	MATCH		-1	0	4	
 0072e008	4	4	.data	D2Win	gnFontIdBody	_gnFontIdBody	Source/D2Win/Src/D2WinFont	data	name	undefined4	MATCH		-1	0	4	
-0072e04c	4	4	.data	D2Win	gnD2CompLoadedSize0	?gnD2CompLoadedSize0@?1??D2COMP_ValidateAndLoadCOFForUnit@D2Comp@Src@D2Win@@YAHPAUD2CharSelCompStrc@@@Z@4IA	Source/D2Win/Src/D2Comp	data	name	undefined4	MATCH		-1	0	4	
+0072e04c	4	4	.data	D2Win	gnD2CompLoadedSize0	?gnD2CompLoadedSize0@?1??sCheckAndLoadCOFForUnit@D2Comp@Src@D2Win@@YAHPAUD2CharSelCompStrc@@@Z@4IA	Source/D2Win/Src/D2Comp	data	name	undefined4	MATCH		-1	0	4	
 0072e050	100	100	.data	D2Win	gaCompCharClassTokens	_gaCompCharClassTokens	Source/D2Win/Src/D2Comp	data	name	uint[25]	MATCH		-1	0	100	
 0072e0b4	4	4	.data	D2Win	gnD2CompCOFLayerCount	_gnD2CompCOFLayerCount	Source/D2Win/Src/D2Comp	data	name	undefined4	MATCH		-1	0	4	
 0072e0b8	80	80	.data	D2Win	gaCompAnimModeTokens	_gaCompAnimModeTokens	Source/D2Win/Src/D2Comp	data	name	uint32_t[20]	MATCH		-1	0	80	
-0072e108	64	64	.data	D2Win	gaCompCompositTokens	?gaCompCompositTokens@?1??D2COMP_PopulateComponentFromCOF@D2Comp@Src@D2Win@@YIXPAUD2CharSelCompStrc@@PAUD2GfxDataStrc@@@Z@4PAHA	Source/D2Win/Src/D2Comp	data	name	int[16]	MATCH		-1	0	64	
+0072e108	64	64	.data	D2Win	gaCompCompositTokens	?gaCompCompositTokens@?1??PopulateComponentFromCOF@D2Comp@Src@D2Win@@YIXPAUD2CharSelCompStrc@@PAUD2GfxDataStrc@@@Z@4PAHA	Source/D2Win/Src/D2Comp	data	name	int[16]	MATCH		-1	0	64	
 0072e15c	60	60	.data	D2Win	gaCompWeaponClassTokens	?gaCompWeaponClassTokens@D2Comp@Src@D2Win@@3PAIA	Source/D2Win/Src/D2Comp	data	name	uint32_t[15]	MATCH		-1	0	60	
-0072e198	4	4	.data	D2Win	gnD2CompCOFBuffer0	?gnD2CompCOFBuffer0@?1??D2COMP_ValidateAndLoadCOFForUnit@D2Comp@Src@D2Win@@YAHPAUD2CharSelCompStrc@@@Z@4IA	Source/D2Win/Src/D2Comp	data	name	undefined4	MATCH		-1	0	4	
-0072e19c	30	30	.data	D2Win	gbD2CompColorInitR	?gbD2CompColorInitR@?1??D2COMP_InitEmblemColorTables@D2Comp@Src@D2Win@@YGXXZ@4PAEA	Source/D2Win/Src/D2Comp	data	name	byte[30]	MATCH		-1	0	30	
-0072e1bc	30	30	.data	D2Win	gbCompItemEmblemColorTableTemp3	?gbCompItemEmblemColorTableTemp3@?1??D2COMP_InitEmblemColorTables@D2Comp@Src@D2Win@@YGXXZ@4PAEA	Source/D2Win/Src/D2Comp	data	name	byte[30]	MATCH		-1	0	30	
+0072e198	4	4	.data	D2Win	gnD2CompCOFBuffer0	?gnD2CompCOFBuffer0@?1??sCheckAndLoadCOFForUnit@D2Comp@Src@D2Win@@YAHPAUD2CharSelCompStrc@@@Z@4IA	Source/D2Win/Src/D2Comp	data	name	undefined4	MATCH		-1	0	4	
+0072e19c	30	30	.data	D2Win	gbD2CompColorInitR	?gbD2CompColorInitR@?1??InitEmblemColorTables@D2Comp@Src@D2Win@@YGXXZ@4PAEA	Source/D2Win/Src/D2Comp	data	name	byte[30]	MATCH		-1	0	30	
+0072e1bc	30	30	.data	D2Win	gbCompItemEmblemColorTableTemp3	?gbCompItemEmblemColorTableTemp3@?1??InitEmblemColorTables@D2Comp@Src@D2Win@@YGXXZ@4PAEA	Source/D2Win/Src/D2Comp	data	name	byte[30]	MATCH		-1	0	30	
 0072e1e0	3396	3396	.data	D2Win	gaCompDefaultCompositeItems	_gaCompDefaultCompositeItems	Source/D2Win/Src/D2Comp	data	name	D2CompCharacterCompositeItemStrc[283]	MATCH		-1	0	3396	
 0072ef2c	4	4	.data	D2Win	gbLoadBinFiles	?gbLoadBinFiles@?1??LoadTxt@D2Comp@Src@D2Win@@YGPAXPAUD2PoolManagerStrc@@PADPAUD2BinFieldInputStrc@@PAIH@Z@4IA	Source/D2Win/Src/D2Comp	data	name	undefined4	MATCH		-1	0	4	
 0072ef30	56	60	.data	D2Win	gaCompWeaponClassByCodeIndex	_gaCompWeaponClassByCodeIndex	Source/D2Win/Src/D2Comp	data	name	int[14]	MATCH		-1	0	56	
@@ -9032,7 +9032,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007d5458	288	288	.bss	D2gfx	gaPaletteBlendEntries	_gaPaletteBlendEntries	Source/D2gfx/Src/D2GFX	data	name	BYTE *[72]	MATCH		-1	0	288	
 007d5578	4	4	.bss	D2gfx	gpPaletteBlendLookupTable	?gpPaletteBlendLookupTable@D2gfx@@3PAPAEA	Source/globals/D2gfx	data	name	BYTE * *	MATCH		-1	0	4	
 007d557c	4	4	.bss	D2gfx	gnLastRenderBufferWidth	?gnLastRenderBufferWidth@?1??FillYBufferTable@D2gfx@@YIXPAXHHH@Z@4IA	Source/D2gfx/D2GfxHelperStrc	data	name	undefined4	MATCH		-1	0	4	
-007d5580	16	16	.bss	D2Win	gWindowRect	?gWindowRect@?1??D2GFX_SetVideoMode@D2GFX@D2Win@@YGHH@Z@4UtagRECT@@A	Source/D2Win/D2GFX	data	name	RECT	MATCH		-1	0	16	
+007d5580	16	16	.bss	D2Win	gWindowRect	?gWindowRect@?1??SetVideoMode@D2GFX@D2Win@@YGHH@Z@4UtagRECT@@A	Source/D2Win/D2GFX	data	name	RECT	MATCH		-1	0	16	
 007d5590	4	4	.bss	D2Win	D2GFX_eRendererMode	?D2GFX_eRendererMode@D2WinMain@Src@D2Win@@3IA	Source/D2Win/Src/D2WinMain	data	name	eD2RendererMode	MATCH		-1	0	4	
 007d5594	4	4	.bss	D2Win	gpCursorDC6	_gpCursorDC6	Source/D2Win/Src/D2WinMain	data	name	DC6 *	MATCH		-1	0	4	
 007d5598	4	4	.bss	D2Win	gnCursorDrawPosX	?gnCursorDrawPosX@?1??DrawCursorOOG@D2WinMain@Src@D2Win@@YGXXZ@4HA	Source/D2Win/Src/D2WinMain	data	name	int32_t	MATCH		-1	0	4	
@@ -9058,8 +9058,8 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007d55ec	4	4	.bss	D2Win	gpfnExitCallback	?gpfnExitCallback@@3P6GXXZA	Source/D2Win/Src/D2WinMain	data	name	pfnVoidNoArgCallback *	MATCH		-1	0	4	
 007d55f0	4	4	.bss	D2Win	gbMouseInWindow	_gbMouseInWindow	Source/D2Win/Src/D2WinMain	data	name	undefined4	MATCH		-1	0	4	
 007d55f4	4	4	.bss	D2Win	ghwndMsgHook	_ghwndMsgHook	Source/D2Win/Src/D2WinMain	data	name	undefined4	MATCH		-1	0	4	
-007d55f8	4	4	.bss	D2Win	gnSavedMusicVolume	?gnSavedMusicVolume@?1??D2WIN_HandleActivation@D2WinMain@Src@D2Win@@YGXPAUD2UIMouseMsgStrc@@@Z@4IA	Source/D2Win/Src/D2WinMain	data	name	undefined4	MATCH		-1	0	4	
-007d55fc	4	4	.bss	D2Win	gbWindowDeactivated	?gbWindowDeactivated@?1??D2WIN_HandleActivation@D2WinMain@Src@D2Win@@YGXPAUD2UIMouseMsgStrc@@@Z@4IA	Source/D2Win/Src/D2WinMain	data	name	undefined4	MATCH		-1	0	4	
+007d55f8	4	4	.bss	D2Win	gnSavedMusicVolume	?gnSavedMusicVolume@?1??HandleActivation@D2WinMain@Src@D2Win@@YGXPAUD2UIMouseMsgStrc@@@Z@4IA	Source/D2Win/Src/D2WinMain	data	name	undefined4	MATCH		-1	0	4	
+007d55fc	4	4	.bss	D2Win	gbWindowDeactivated	?gbWindowDeactivated@?1??HandleActivation@D2WinMain@Src@D2Win@@YGXPAUD2UIMouseMsgStrc@@@Z@4IA	Source/D2Win/Src/D2WinMain	data	name	undefined4	MATCH		-1	0	4	
 007d5600	4	4	.bss	D2Win	gdwLastScreenshotTick	_gdwLastScreenshotTick	Source/D2Win/Src/D2WinMain	data	name	uint	MATCH		-1	0	4	
 007d5604	4	4	.bss	D2Win	MPQ_d2Xmusic	?MPQ_d2Xmusic@D2WinArchive@Src@D2Win@@3PAUD2FogArchiveStrc@@A	Source/globals/D2Win	data	name	D2FogArchiveStrc *	MATCH		-1	0	4	
 007d5608	4	4	.bss	D2Win	MPQ_d2sfx	?MPQ_d2sfx@D2WinArchive@Src@D2Win@@3PAUD2FogArchiveStrc@@A	Source/globals/D2Win	data	name	D2FogArchiveStrc *	MATCH		-1	0	4	
@@ -9091,11 +9091,11 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00841b68	4	4	.bss	D2Win	gbGammaShiftActive	_gbGammaShiftActive	Source/D2Win/Src/D2WinPalette	data	name	undefined4	MATCH		-1	0	4	
 00841b6c	4	4	.bss	D2Win	gdwPaletteShiftStartTick	_gdwPaletteShiftStartTick	Source/D2Win/Src/D2WinPalette	data	name	uint	MATCH		-1	0	4	
 00841b70	4	4	.bss	D2Win	gbCompactLineSpacingMode	?gbCompactLineSpacingMode@D2WinTextBox@Src@D2Win@@3IA	Source/globals/D2Win	data	name	undefined4	MATCH		-1	0	4	
-00841b74	4	4	.bss	D2Win	gnTimerNextFireTick	?gnTimerNextFireTick@?1??D2WINTIMER_UpdateRepeating@D2WinTimer@Src@D2Win@@YIHPAU2@@Z@4IA	Source/D2Win/Src/D2WinTimer	data	name	undefined4	MATCH		-1	0	4	
+00841b74	4	4	.bss	D2Win	gnTimerNextFireTick	?gnTimerNextFireTick@?1??UpdateRepeating@D2WinTimer@Src@D2Win@@YIHPAU2@@Z@4IA	Source/D2Win/Src/D2WinTimer	data	name	undefined4	MATCH		-1	0	4	
 00841b78	4	4	.bss	D2Win	gpLastClickedEditBoxControl	?gpLastClickedEditBoxControl@?1??PushFlag0x8@D2WinEditBox@Src@D2Win@@YGHPAUD2ControlMsg@@@Z@4PAXA	Source/D2Win/Src/D2WinEditBox	data	name	void *	MATCH		-1	0	4	
 00841b7c	4	4	.bss	D2Win	gdwLastEditBoxClickTick	?gdwLastEditBoxClickTick@?1??PushFlag0x8@D2WinEditBox@Src@D2Win@@YGHPAUD2ControlMsg@@@Z@4IA	Source/D2Win/Src/D2WinEditBox	data	name	uint	MATCH		-1	0	4	
-00841b80	512	512	.bss	D2Win	gszClipboardTextBuffer	?gszClipboardTextBuffer@?1??D2WINEDITBOX_GetClipboardText@D2WinEditBox@Src@D2Win@@YGPADXZ@4PADA	Source/D2Win/Src/D2WinEditBox	data	name	char[512]	MATCH		-1	0	512	
-00841d80	4	4	.bss	D2Win	ghClipboardMem	?ghClipboardMem@?1??D2WINEDITBOX_SetClipboardText@D2WinEditBox@Src@D2Win@@YIHPAD@Z@4PAXA	Source/D2Win/Src/D2WinEditBox	data	name	HANDLE	MATCH		-1	0	4	
+00841b80	512	512	.bss	D2Win	gszClipboardTextBuffer	?gszClipboardTextBuffer@?1??GetClipboardText@D2WinEditBox@Src@D2Win@@YGPADXZ@4PADA	Source/D2Win/Src/D2WinEditBox	data	name	char[512]	MATCH		-1	0	512	
+00841d80	4	4	.bss	D2Win	ghClipboardMem	?ghClipboardMem@?1??SetClipboardText@D2WinEditBox@Src@D2Win@@YIHPAD@Z@4PAXA	Source/D2Win/Src/D2WinEditBox	data	name	HANDLE	MATCH		-1	0	4	
 00841d88	4	4	.bss	D2Win	gppDC6FontCache	_gppDC6FontCache	Source/D2Win/Src/D2WinFont	data	name	DC6 * *	MATCH		-1	0	4	
 00841d8c	8	8	.bss	D2Win	sLanguageCode	?sLanguageCode@_FONT@D2Win@@3PADA	Source/D2Win/Src/D2WinFont	data	name	char[8]	MATCH		-1	0	8	
 00841da0	4	4	.bss	D2Win	gpfnFontGetCharWidth	_gpfnFontGetCharWidth	Source/D2Win/Src/D2WinFont	data	name	pfnFontGetGlyphEntry *	MATCH		-1	0	4	
@@ -9109,16 +9109,16 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 008426e0	4	4	.bss	D2Win	gwFontHeightDefault	_gwFontHeightDefault	Source/D2Win/Src/D2WinFont	data	name	uint16_t[2]	MATCH		-1	0	4	
 008426ec	4	4	.bss	D2Win	nD2CompItemsSize	?nD2CompItemsSize@D2Comp@Src@D2Win@@3HA	Source/D2Win/Src/D2Comp	data	name	int	MATCH		-1	0	4	
 008426f0	4	4	.bss	D2Win	pD2CompItems	?pD2CompItems@D2Comp@Src@D2Win@@3PAUD2ItemsTxt@@A	Source/D2Win/Src/D2Comp	data	name	D2ItemsTxt *	MATCH		-1	0	4	
-008426f4	4	4	.bss	D2Win	pD2CompItemsCopy	?pD2CompItemsCopy@?1??D2COMP_AllocTxt_Items@D2Comp@Src@D2Win@@YIXPAUD2PoolManagerStrc@@@Z@4PAUD2ItemsTxt@@A	Source/D2Win/Src/D2Comp	data	name	D2ItemsTxt *	MATCH		-1	0	4	
-008426f8	4	4	.bss	D2Win	nD2CompWeaponsSize	?nD2CompWeaponsSize@?1??D2COMP_AllocTxt_Items@D2Comp@Src@D2Win@@YIXPAUD2PoolManagerStrc@@@Z@4IA	Source/D2Win/Src/D2Comp	data	name	size_t	MATCH		-1	0	4	
-008426fc	4	4	.bss	D2Win	pD2CompWeapons	?pD2CompWeapons@?1??D2COMP_AllocTxt_Items@D2Comp@Src@D2Win@@YIXPAUD2PoolManagerStrc@@@Z@4PAUD2ItemsTxt@@A	Source/D2Win/Src/D2Comp	data	name	D2ItemsTxt *	MATCH		-1	0	4	
-00842700	4	4	.bss	D2Win	nD2CompArmorSize	?nD2CompArmorSize@?1??D2COMP_AllocTxt_Items@D2Comp@Src@D2Win@@YIXPAUD2PoolManagerStrc@@@Z@4IA	Source/D2Win/Src/D2Comp	data	name	size_t	MATCH		-1	0	4	
+008426f4	4	4	.bss	D2Win	pD2CompItemsCopy	?pD2CompItemsCopy@?1??AllocTxtItems@D2Comp@Src@D2Win@@YIXPAUD2PoolManagerStrc@@@Z@4PAUD2ItemsTxt@@A	Source/D2Win/Src/D2Comp	data	name	D2ItemsTxt *	MATCH		-1	0	4	
+008426f8	4	4	.bss	D2Win	nD2CompWeaponsSize	?nD2CompWeaponsSize@?1??AllocTxtItems@D2Comp@Src@D2Win@@YIXPAUD2PoolManagerStrc@@@Z@4IA	Source/D2Win/Src/D2Comp	data	name	size_t	MATCH		-1	0	4	
+008426fc	4	4	.bss	D2Win	pD2CompWeapons	?pD2CompWeapons@?1??AllocTxtItems@D2Comp@Src@D2Win@@YIXPAUD2PoolManagerStrc@@@Z@4PAUD2ItemsTxt@@A	Source/D2Win/Src/D2Comp	data	name	D2ItemsTxt *	MATCH		-1	0	4	
+00842700	4	4	.bss	D2Win	nD2CompArmorSize	?nD2CompArmorSize@?1??AllocTxtItems@D2Comp@Src@D2Win@@YIXPAUD2PoolManagerStrc@@@Z@4IA	Source/D2Win/Src/D2Comp	data	name	size_t	MATCH		-1	0	4	
 00842704	4	4	.bss	D2Win	pD2CompArmor	?pD2CompArmor@@3PAUD2ItemsTxt@@A	Source/D2Win/Src/D2Comp	data	name	D2ItemsTxt *	MATCH		-1	0	4	
-00842708	4	4	.bss	D2Win	nD2CompMiscSize	?nD2CompMiscSize@?1??D2COMP_AllocTxt_Items@D2Comp@Src@D2Win@@YIXPAUD2PoolManagerStrc@@@Z@4IA	Source/D2Win/Src/D2Comp	data	name	size_t	MATCH		-1	0	4	
+00842708	4	4	.bss	D2Win	nD2CompMiscSize	?nD2CompMiscSize@?1??AllocTxtItems@D2Comp@Src@D2Win@@YIXPAUD2PoolManagerStrc@@@Z@4IA	Source/D2Win/Src/D2Comp	data	name	size_t	MATCH		-1	0	4	
 0084270c	4	4	.bss	D2Win	pD2CompItemsShortStructure	?pD2CompItemsShortStructure@@3PAFA	Source/D2Win/Src/D2Comp	data	name	short *	MATCH		-1	0	4	
 00842710	241920	241920	.bss	D2Win	gaItemPaletteTransformData	?gaItemPaletteTransformData@@3PAEA	Source/D2Win/Src/D2Comp	data	name	byte[241920]	MATCH		-1	0	241920	
 0087d810	12	12	.bss	D2Win	gaGlideEmblemPrimaryColorTableEntries	_gaGlideEmblemPrimaryColorTableEntries	Source/D2Win/Src/D2Comp	data	name	byte[12]	MATCH		-1	0	12	
-0087d81c	4	4	.bss	D2Win	gpHitClassTxt	?gpHitClassTxt@?1??D2COMP_AllocTxt_EverythingItems@D2Comp@Src@D2Win@@YGXXZ@4PAXA	Source/D2Win/Src/D2Comp	data	name	void *	MATCH		-1	0	4	
+0087d81c	4	4	.bss	D2Win	gpHitClassTxt	?gpHitClassTxt@?1??AllocTxtEverythingItems@D2Comp@Src@D2Win@@YGXXZ@4PAXA	Source/D2Win/Src/D2Comp	data	name	void *	MATCH		-1	0	4	
 0087d820	4	4	.bss	D2Win	gnHitClassTxtLinkHandle	_gnHitClassTxtLinkHandle	Source/D2Win/Src/D2Comp	data	name	D2TxtLinkStrc *32	MATCH		-1	0	4	
 0087d824	4	4	.bss	D2Win	pD2CompItemsLinker	_pD2CompItemsLinker	Source/D2Win/Src/D2Comp	data	name	D2TxtLinkStrc *	MATCH		-1	0	4	
 0087d828	4	4	.bss	D2Win	gnItemTypesCacheHandle	_gnItemTypesCacheHandle	Source/D2Win/Src/D2Comp	data	name	D2TxtLinkStrc *32	MATCH		-1	0	4	
@@ -9130,14 +9130,14 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0087e82c	12	12	.bss	D2Win	gaGlideEmblemSecondaryColorTableEntries	_gaGlideEmblemSecondaryColorTableEntries	Source/D2Win/Src/D2Comp	data	name	byte[12]	MATCH		-1	0	12	
 0087e838	4	4	.bss	D2Win	gpCompositeUnitListHead	_gpCompositeUnitListHead	Source/D2Win/Src/D2Comp	data	name	D2CharSelCompStrc *32	MATCH		-1	0	4	
 0087e83c	4	4	.bss	D2Win	gpCOFCacheHead	_gpCOFCacheHead	Source/D2Win/Src/D2Comp	data	name	D2CompCofCacheEntryStrc *	MATCH		-1	0	4	
-0087e840	4	4	.bss	D2Win	gnUniqueCursorAnimTick	?gnUniqueCursorAnimTick@?1??D2COMP_DrawCompositeUnit@D2Comp@Src@D2Win@@YIXPAUD2CharSelCompStrc@@H@Z@4IA	Source/D2Win/Src/D2Comp	data	name	undefined4	MATCH		-1	0	4	
+0087e840	4	4	.bss	D2Win	gnUniqueCursorAnimTick	?gnUniqueCursorAnimTick@?1??DrawCompositeUnit@D2Comp@Src@D2Win@@YIXPAUD2CharSelCompStrc@@H@Z@4IA	Source/D2Win/Src/D2Comp	data	name	undefined4	MATCH		-1	0	4	
 0087e844	4	4	.bss	D2Win	gpUniqueCursorDC6	_gpUniqueCursorDC6	Source/D2Win/Src/D2Comp	data	name	DC6 *	MATCH		-1	0	4	
 0087e848	4	4	.bss	D2Win	gnUniqueCursorMaxFrames	_gnUniqueCursorMaxFrames	Source/D2Win/Src/D2Comp	data	name	int	MATCH		-1	0	4	
-0087e84c	4	4	.bss	D2Win	gnUniqueCursorFrame	?gnUniqueCursorFrame@?1??D2COMP_DrawCompositeUnit@D2Comp@Src@D2Win@@YIXPAUD2CharSelCompStrc@@H@Z@4HA	Source/D2Win/Src/D2Comp	data	name	int	MATCH		-1	0	4	
+0087e84c	4	4	.bss	D2Win	gnUniqueCursorFrame	?gnUniqueCursorFrame@?1??DrawCompositeUnit@D2Comp@Src@D2Win@@YIXPAUD2CharSelCompStrc@@H@Z@4HA	Source/D2Win/Src/D2Comp	data	name	int	MATCH		-1	0	4	
 0087e850	4	4	.bss	D2Win	gpPentaSpinCursorDC6	_gpPentaSpinCursorDC6	Source/D2Win/Src/D2Comp	data	name	DC6 *	MATCH		-1	0	4	
 0087e854	4	4	.bss	D2Win	gnPentaSpinCursorMaxFrames	_gnPentaSpinCursorMaxFrames	Source/D2Win/Src/D2Comp	data	name	int	MATCH		-1	0	4	
-0087e858	4	4	.bss	D2Win	gnPentaSpinCursorFrame	?gnPentaSpinCursorFrame@?1??D2COMP_DrawCompositeUnit@D2Comp@Src@D2Win@@YIXPAUD2CharSelCompStrc@@H@Z@4HA	Source/D2Win/Src/D2Comp	data	name	int	MATCH		-1	0	4	
-0087e85c	4	4	.bss	D2Win	gbD2CompItemsAllocated	?gbD2CompItemsAllocated@?1??D2COMP_AllocTxt_EverythingItems@D2Comp@Src@D2Win@@YGXXZ@4IA	Source/D2Win/Src/D2Comp	data	name	undefined4	MATCH		-1	0	4	
+0087e858	4	4	.bss	D2Win	gnPentaSpinCursorFrame	?gnPentaSpinCursorFrame@?1??DrawCompositeUnit@D2Comp@Src@D2Win@@YIXPAUD2CharSelCompStrc@@H@Z@4HA	Source/D2Win/Src/D2Comp	data	name	int	MATCH		-1	0	4	
+0087e85c	4	4	.bss	D2Win	gbD2CompItemsAllocated	?gbD2CompItemsAllocated@?1??AllocTxtEverythingItems@D2Comp@Src@D2Win@@YGXXZ@4IA	Source/D2Win/Src/D2Comp	data	name	undefined4	MATCH		-1	0	4	
 0087e860	260	260	.bss	D2Win	gpSmackerVideoBuffer	?gpSmackerVideoBuffer@@3PADA	Source/D2Win/Src/D2WinSmack	data	name	char[260]	MATCH		-1	0	260	
 0087e964	1	4	.bss	D2Win	gbSmackerVideoFlags	?gbSmackerVideoFlags@@3EA	Source/D2Win/Src/D2WinSmack	data	name	undefined1	MATCH		-1	0	1	
 0087e968	4	4	.bss	D2Win	gbSmackerKeepTempFile	?gbSmackerKeepTempFile@D2WinSmack@Src@D2Win@@3IA	Source/D2Win/Src/D2WinSmack	data	name	undefined4	MATCH		-1	0	4	
@@ -9294,7 +9294,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 008816d4	4	4	.bss	D2DDraw	gdwBinkVideoLastClickTick	?gdwBinkVideoLastClickTick@?1??BinkPlayVideoFile@DirectDraw@Renderer@D2DDraw@@YIXPADHP6GXXZ@Z@4IA	Source/D2DDraw/Renderer/DirectDraw	data	name	uint	MATCH		-1	0	4	
 008816d8	4	4	.bss	D2Sound	gpDirectSoundEAXInterface	?gpDirectSoundEAXInterface@Sound@D2Sound@@3PAUIKsPropertySet@@A	Source/globals/D2Sound	data	name	IKsPropertySet *	MATCH		-1	0	4	
 008816dc	4	4	.bss	D2Sound	gbSoundInBackground	_gbSoundInBackground	Source/D2Sound/Sound	data	name	BOOL	MATCH		-1	0	4	
-008816e0	96	96	.bss	D2Sound	gDSoundCapsBuffer	?gDSoundCapsBuffer@?1??SOUND_InitDirectSound@Sound@D2Sound@@YGXXZ@4UDSCAPS@@A	Source/D2Sound/Sound	data	name	DSCAPS	MATCH		-1	0	96	
+008816e0	96	96	.bss	D2Sound	gDSoundCapsBuffer	?gDSoundCapsBuffer@?1??InitDirectSound@Sound@D2Sound@@YGXXZ@4UDSCAPS@@A	Source/D2Sound/Sound	data	name	DSCAPS	MATCH		-1	0	96	
 00881740	4	4	.bss	D2Sound	gpEAXInterface1	_gpEAXInterface1	Source/D2Sound/Sound	data	name	IDirectSound3DBuffer *	MATCH		-1	0	4	
 00881744	4	4	.bss	D2Sound	gpEAXInterface2	_gpEAXInterface2	Source/D2Sound/Sound	data	name	IDirectSoundBuffer *	MATCH		-1	0	4	
 00881748	4	4	.bss	D2Sound	gpDSoundPrimaryBuffer	_gpDSoundPrimaryBuffer	Source/D2Sound/Sound	data	name	IDirectSoundBuffer *	MATCH		-1	0	4	
@@ -9314,7 +9314,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00881794	4	4	.bss	D2Sound	gpMusicStreamBuffer	?gpMusicStreamBuffer@D2SoundFast@Src@D2Sound@@3PAUD2SoundSmpStrc@@A	Source/globals/D2Sound	data	name	D2SoundSmpStrc *32	MATCH		-1	0	4	
 00881798	4	4	.bss	D2Sound	gnMusicEnabled	_gnMusicEnabled	Source/D2Sound/Src/D2SoundFast	data	name	undefined4	MATCH		-1	0	4	
 0088179c	4	4	.bss	D2Sound	gbSoundFastPathActive	_gbSoundFastPathActive	Source/D2Sound/Src/D2SoundFast	data	name	undefined4	MATCH		-1	0	4	
-008817a0	4	4	.bss	D2Sound	gnMusicBufferSize	?gnMusicBufferSize@?1??SOUND_InitMusicBuffer@Sound@D2Sound@@YIXH@Z@4IA	Source/D2Sound/Sound	data	name	undefined4	MATCH		-1	0	4	
+008817a0	4	4	.bss	D2Sound	gnMusicBufferSize	?gnMusicBufferSize@?1??InitMusicBuffer@Sound@D2Sound@@YIXH@Z@4IA	Source/D2Sound/Sound	data	name	undefined4	MATCH		-1	0	4	
 008817a4	4	4	.bss	D2Sound	gnAmbientSoundLanguageCode	?gnAmbientSoundLanguageCode@D2SoundFast@Src@D2Sound@@3IA	Source/D2Sound/Src/D2SoundFast	data	name	undefined4	MATCH		-1	0	4	
 008817a8	4	4	.bss	D2Sound	gbAmbientSoundLangInitialized	?gbAmbientSoundLangInitialized@D2SoundFast@Src@D2Sound@@3IA	Source/D2Sound/Src/D2SoundFast	data	name	undefined4	MATCH		-1	0	4	
 008817ac	4	4	.bss	D2Sound	g_nSoundMixerType	_g_nSoundMixerType	Source/D2Sound/Src/D2SoundFast	data	name	undefined4	MATCH		-1	0	4	
@@ -9332,7 +9332,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00881808	4	4	.bss	D2Sound	gpSoundSampleList	_gpSoundSampleList	Source/D2Sound/Src/D2SoundSmp	data	name	D2SoundListNodeStrc *	MATCH		-1	0	4	
 0088180c	4	4	.bss	D2Sound	ghSoundThreadStopEvent	?ghSoundThreadStopEvent@@3PAXA	Source/D2Sound/Src/D2SoundSmp	data	name	HANDLE	MATCH		-1	0	4	
 00881810	4	4	.bss	D2Sound	ghSoundThread	?ghSoundThread@@3PAXA	Source/D2Sound/Src/D2SoundSmp	data	name	HANDLE	MATCH		-1	0	4	
-00881814	4	4	.bss	D2Sound	gbWindowIsMinimized	?gbWindowIsMinimized@?1??D2SOUNDSMP_SoundUpdateThreadProc@D2SoundSmp@Src@D2Sound@@YGKPAX@Z@4IA	Source/D2Sound/Src/D2SoundSmp	data	name	undefined4	MATCH		-1	0	4	
+00881814	4	4	.bss	D2Sound	gbWindowIsMinimized	?gbWindowIsMinimized@?1??SoundUpdateThreadProc@D2SoundSmp@Src@D2Sound@@YGKPAX@Z@4IA	Source/D2Sound/Src/D2SoundSmp	data	name	undefined4	MATCH		-1	0	4	
 00881818	24	24	.bss	D2Hell	gcsErrorHandlerList	_gcsErrorHandlerList	Source/D2Hell/D2HellRoot	data	name	CRITICAL_SECTION	MATCH		-1	0	24	
 00881830	4	4	.bss	D2Hell	gbFaultHandlerListInitialized	_gbFaultHandlerListInitialized	Source/D2Hell/D2HellRoot	data	name	undefined4	MATCH		-1	0	4	
 00881834	4	4	.bss	D2Hell	g_pfnFaultErrorCallback	_g_pfnFaultErrorCallback	Source/D2Hell/D2HellRoot	data	name	pfnFaultError *	MATCH		-1	0	4	

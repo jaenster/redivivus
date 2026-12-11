@@ -73,9 +73,9 @@ void FLAMINGLOGO_Shutdown(void);
 void FLAMINGLOGO_DrawFrame(ControlRef pControl);
 namespace D2Win::Src::D2WinMain {
 // 1.14d mac: 0004b543
-void D2WINMAIN_SetCursorVisible(int bVisible);
+void SetCursorVisible(int bVisible);
 }
-using D2Win::Src::D2WinMain::D2WINMAIN_SetCursorVisible;
+using D2Win::Src::D2WinMain::SetCursorVisible;
 namespace D2Client {
 namespace Cursor {
 // 1.14d mac: 0006328d
@@ -85,12 +85,12 @@ void CURSOR_SetOverrideValue(int nValue);
 struct D2IniConfigStrc;
 namespace D2Win::Src::D2WinArchive {
 // 1.14d mac: 00042c23
-BOOL MPQ_LoadAllMediaMpqFiles(int (*pfnUserAction1)(), int (*pfnUserAction2)(), int nFlags, D2IniConfigStrc* pIni);
+BOOL MPQLoadAllMediaMpqFiles(int (*pfnUserAction1)(), int (*pfnUserAction2)(), int nFlags, D2IniConfigStrc* pIni);
 // 1.14d mac: 00042ab4
-void MPQ_UnloadAllMediaMpqFiles(void);
+void MPQUnloadAllMediaMpqFiles(void);
 }
-using D2Win::Src::D2WinArchive::MPQ_LoadAllMediaMpqFiles;
-using D2Win::Src::D2WinArchive::MPQ_UnloadAllMediaMpqFiles;
+using D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles;
+using D2Win::Src::D2WinArchive::MPQUnloadAllMediaMpqFiles;
 namespace Fog {
 // 1.14d mac: 002edc4a
 BOOL D2CheckExpansionGame(void);
@@ -201,7 +201,7 @@ void MAC_ShowAboutDialog(void) {
     GetPort(&pSavedPort);
     SetPortWindowPort(GetDialogWindow(pDialog));
     ShowWindow(GetDialogWindow(pDialog));
-    D2WINMAIN_SetCursorVisible(0);
+    SetCursorVisible(0);
     D2Client::Cursor::CURSOR_SetOverrideValue(0);
     MAC_BeginModalDialog(pDialog, 0);
     DialogItemIndex nItemHit;
@@ -223,7 +223,7 @@ void MAC_ShowAboutDialog(void) {
     if (bResLoad) {
         SetResLoad(true);
     }
-    D2WINMAIN_SetCursorVisible(1);
+    SetCursorVisible(1);
     D2Client::Cursor::CURSOR_SetOverrideValue(1);
     g_pMacAppProcs->apfn[27]();
 }
@@ -325,8 +325,8 @@ bool MAC_PromptForGameDisc(void) {
 // 1.14d mac: 0019acd3
 // Whether the media MPQs load (they are unloaded again).
 Boolean MAC_CanLoadMediaMpqs(void) {
-    if (MPQ_LoadAllMediaMpqFiles(NULL, NULL, 1, NULL)) {
-        MPQ_UnloadAllMediaMpqFiles();
+    if (MPQLoadAllMediaMpqFiles(NULL, NULL, 1, NULL)) {
+        MPQUnloadAllMediaMpqFiles();
         return 1;
     }
     return 0;

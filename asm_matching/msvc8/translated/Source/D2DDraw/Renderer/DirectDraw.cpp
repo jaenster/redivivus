@@ -1233,10 +1233,10 @@ void __fastcall BinkPlayVideoFile(char * szFileName, int32_t nParam, fnBinkFrame
         }
 
         if (gpBinkVideoDirectDraw) {
-          D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0);
+          D2Sound::Src::D2SoundSmp::SetGlobalVolume(0);
           BinkClose(gpBinkVideoDirectDraw);
           /* HANDLE hObject for CloseHandle */ CloseHandle(pFileHandle);
-          D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0xff);
+          D2Sound::Src::D2SoundSmp::SetGlobalVolume(0xff);
           gpBinkVideoDirectDraw = 0;
         }
         if (!gbBinkDDrawVideoExitRequested) {

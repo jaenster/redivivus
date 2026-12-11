@@ -487,7 +487,7 @@ static void __fastcall DRAW_UI_StatWindow_III(int32_t nX, int32_t nY, int32_t nV
       D2Lang::Unicode::UNISYS::sprintf(0x80, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0x2778), D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr), nValue);
     }
 
-    D2Win::Src::D2WinFont::D2WINFONT_DrawTextWithBackgroundRect(wszMessage, Inv::gnPanelOffsetX + 0x8b, Inv::gnPanelOffsetY - 0x13b + Inv::ScreenSizeY, (uint32_t)gbUIStatWindowDrawFlag, DRAW_LESSTRANSPARENT, 0);
+    D2Win::Src::D2WinFont::DrawTextWithBackgroundRect(wszMessage, Inv::gnPanelOffsetX + 0x8b, Inv::gnPanelOffsetY - 0x13b + Inv::ScreenSizeY, (uint32_t)gbUIStatWindowDrawFlag, DRAW_LESSTRANSPARENT, 0);
 }
 
 static int32_t __stdcall CHAR_AddClassToHitFactor(D2UnitStrc * pUnit, int32_t nValue) {
@@ -827,7 +827,7 @@ static void __stdcall DRAW_UI_StatWindow_II(int32_t bUpperEnabled, int32_t bLowe
     Engine::Gfx::D2GFX_DrawSolidRectExBySize(gaStatWindowRowLayout[nBtnIndex * 6] + Inv::gnPanelOffsetX, gaStatWindowRowLayout[nBtnIndex * 6 + 1] + Inv::gnPanelOffsetY - 0x1e0 + Inv::ScreenSizeY, 0x9b, 0x1e, (uint32_t)gbUIStatWindowDrawFlag, DRAW_LESSTRANSPARENT);
     int nY = gaStatWindowRowLayout[nBtnIndex * 6 + 3] + Inv::gnPanelOffsetY - 0x1e0 + Inv::ScreenSizeY; // steer-ok: the original loads the y row before the x row, both ahead of the GetLocaleString call; argument order is unspecified
     int nX = gaStatWindowRowLayout[nBtnIndex * 6 + 2] + Inv::gnPanelOffsetX;
-    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x103f), nX, nY, 0, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x103f), nX, nY, 0, 0);
     int nMonsterIdx = GAME::Select::SELECT_GetConstant13_X();
     D2MonStatsTxt* pMonStatsTxt = nMonsterIdx >= 0 && nMonsterIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterIdx : nullptr;
     if (!pMonStatsTxt) {
@@ -839,7 +839,7 @@ static void __stdcall DRAW_UI_StatWindow_II(int32_t bUpperEnabled, int32_t bLowe
     
     
     D2Lang::Unicode::UNISYS::sprintf(0x80, wszMonNameTooltip, (uint16_t*)(D2Lang::StrTable::strtable::GetLocaleString(0x2777)), (uint16_t*)(D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr)), nValue);
-    D2Win::Src::D2WinFont::DRAW_text(wszMonNameTooltip, gaStatWindowRowLayout[nBtnIndex * 6 + 4] + Inv::gnPanelOffsetX, gaStatWindowRowLayout[nBtnIndex * 6 + 5] + Inv::gnPanelOffsetY - 0x1e0 + Inv::ScreenSizeY, 0, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(wszMonNameTooltip, gaStatWindowRowLayout[nBtnIndex * 6 + 4] + Inv::gnPanelOffsetX, gaStatWindowRowLayout[nBtnIndex * 6 + 5] + Inv::gnPanelOffsetY - 0x1e0 + Inv::ScreenSizeY, 0, 0);
     return;
 }
 
@@ -856,12 +856,12 @@ static void __stdcall DRAW_UI_StatWindow_II(int32_t bUpperEnabled, int32_t bLowe
 // the other objects call, as the Mac's character panel does.
 D2_INLINE void __fastcall UI_DrawTextCentered(int32_t nPositionXStart, int32_t nPositionY, int32_t nPositionXEnd, uint16_t * wszMessage, int32_t dwColor) {
     int nRegionWidth = nPositionXEnd - nPositionXStart + 1;
-    int32_t nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszMessage);
+    int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszMessage);
     if (nTextWidth < nRegionWidth) {
       nPositionXStart += nRegionWidth - nTextWidth >> 1;
     }
 
-    D2Win::Src::D2WinFont::DRAW_text(wszMessage, nPositionXStart, nPositionY, dwColor, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(wszMessage, nPositionXStart, nPositionY, dwColor, 0);
 }
 
 // 1.14d mac: 0009ca3d
@@ -998,7 +998,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
     if (nMouseX >= Inv::gnPanelOffsetX + 0x80 && nMouseX <= Inv::gnPanelOffsetX + 0xa0 && nMouseY >= Inv::gnPanelOffsetY - 0x5c + Inv::ScreenSizeY && nMouseY <= Inv::gnPanelOffsetY - 0x3c + Inv::ScreenSizeY) {
-      D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), Inv::gnPanelOffsetX + 0x8f, Inv::gnPanelOffsetY - 0x5f + Inv::ScreenSizeY, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), Inv::gnPanelOffsetX + 0x8f, Inv::gnPanelOffsetY - 0x5f + Inv::ScreenSizeY, 0, 1);
     }
 
     if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, UNITSTAT_statpts, 0)) {
@@ -1313,7 +1313,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
         if (nValue >= 1000) {
           nNewFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0);
         } else {
-          D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(wszText, &nTextWidth, &nTextHeight);
+          D2Win::Src::D2WinFont::TextCalcTextDimensions(wszText, &nTextWidth, &nTextHeight);
           if (nTextWidth < gaStatPanelRows[nRow].nX2 - gaStatPanelRows[nRow].nX1) {
             goto draw_value;
           }

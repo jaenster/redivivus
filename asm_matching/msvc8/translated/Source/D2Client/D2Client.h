@@ -3075,15 +3075,15 @@ struct D2SoundSmpStrc {
     /* 0x30 */ uint32_t nLoopEnd; // loop end offset (0xFFFFFFFF = no loop)
     /* 0x34 */ int32_t dwFlags; // creation flags (bit0=stereo, bit1=3D, bit2=EAX)
     /* 0x38 */ int32_t nVolume; // current volume level
-    /* 0x3C */ float fEaxObstruction; // EAX obstruction level (float). SOUNDSMP_SetEaxObstruction stores fParam here and, at EAX quality 2, sets gEAXPropertyGuid_Obstruction with (1.0-fParam) clamped 0..1; SOUNDSMP_SetVolume attenuates by (1 - this)
-    /* 0x40 */ int bLooping; // was pDS3DBufferAlt; never called through - zeroed by SOUNDSMP_Reset, gates write-pos wraparound in SOUNDSMP_WriteToBuffer
+    /* 0x3C */ float fEaxObstruction; // EAX obstruction level (float). SetEaxObstruction stores fParam here and, at EAX quality 2, sets gEAXPropertyGuid_Obstruction with (1.0-fParam) clamped 0..1; SetVolume attenuates by (1 - this)
+    /* 0x40 */ int bLooping; // was pDS3DBufferAlt; never called through - zeroed by D2SoundSmpReset, gates write-pos wraparound in WriteToBuffer
     /* 0x44 */ uint32_t nMinBufSize; // minimum buffer size threshold
     /* 0x48 */ struct D2MPQFileStrc * pStreamFile; // SFile async-stream handle; SFILE_CancelAsyncRequestsForHandle/CloseFileWrapper/GetStreamInfo
-    /* 0x4C */ uint32_t bFadeActive; // size 0x60 established by memset(this,0,0x60) in SOUNDSMP_ReleaseInterfaces
-    /* 0x50 */ int32_t nFadeStartVolume; // size 0x60 established by memset(this,0,0x60) in SOUNDSMP_ReleaseInterfaces
-    /* 0x54 */ int32_t nFadeTargetVolume; // size 0x60 established by memset(this,0,0x60) in SOUNDSMP_ReleaseInterfaces
-    /* 0x58 */ int32_t nFadeStartTick; // size 0x60 established by memset(this,0,0x60) in SOUNDSMP_ReleaseInterfaces
-    /* 0x5C */ int32_t nFadeEndTick; // size 0x60 established by memset(this,0,0x60) in SOUNDSMP_ReleaseInterfaces
+    /* 0x4C */ uint32_t bFadeActive; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
+    /* 0x50 */ int32_t nFadeStartVolume; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
+    /* 0x54 */ int32_t nFadeTargetVolume; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
+    /* 0x58 */ int32_t nFadeStartTick; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
+    /* 0x5C */ int32_t nFadeEndTick; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
 };
 #endif // D2_DEFINED_D2SoundSmpStrc
 #ifndef D2_DEFINED_D2SoundStringKeyStrc
@@ -3173,8 +3173,8 @@ struct D2SpriteCache {
 #ifndef D2_DEFINED_D2TextBoxStrc
 #define D2_DEFINED_D2TextBoxStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2TextBoxStrc {
-    /* 0x00 */ struct D2TextLineStrc * pLineList; // head of the 8-byte line nodes {WCHAR *pwszLine; next} from TEXT_ParseMultilineString / D2WINFONT_WordWrapString; freed by TEXT_FreeTextLineList
-    /* 0x04 */ int nLineCount; // line count written by TEXT_ParseMultilineString / D2WINFONT_WordWrapString
+    /* 0x00 */ struct D2TextLineStrc * pLineList; // head of the 8-byte line nodes {WCHAR *pwszLine; next} from TEXT_ParseMultilineString / WordWrapString; freed by TEXT_FreeTextLineList
+    /* 0x04 */ int nLineCount; // line count written by TEXT_ParseMultilineString / WordWrapString
     /* 0x08 */ int unk0x08; // zeroed by TEXT_RecalcTextBoxDimensions
     /* 0x0C */ int nScrollRateCopy; // TEXT_RecalcTextBoxDimensions copies nScrollRate here (+8 is zeroed beside it)
     /* 0x10 */ uint16_t nWidth; // widest line + 0x14 (TEXT_RecalcTextBoxDimensions), 0x145 before the recalc
@@ -3619,7 +3619,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct MCPPacketSrv0x04 {
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct ScreenMessage_t {
     /* 0x00 */ uint16_t * apwszLines[6]; // Array of up to 6 wide string pointers (one per display line)
     /* 0x18 */ uint16_t nLineCount; // Number of active lines in apwszLines
-    /* 0x1A */ int color; // text colour passed to DRAW_text; TEXT_AllocScreenMessage copies the dword at +0x1a
+    /* 0x1A */ int color; // text colour passed to D2WinFontDrawText; TEXT_AllocScreenMessage copies the dword at +0x1a
     /* 0x1E */ uint32_t dwMessageExpiration; // tick when the message expires; set to GetTickCount()+10000
     /* 0x22 */ struct ScreenMessage_t * pNext; // next message; every list walk reads +0x22
 }; __pragma(pack(pop)) D2_PACKED_END

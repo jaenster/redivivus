@@ -289,7 +289,7 @@ probe links `crt1.10.6.o`, whose `start` calls `main`, as the original's entry d
 
 - A Blizzard function the binary has under another name was bound, not duplicated: the caller names
   the function the tree already ports (`SLogSetIndent`, `Storm_ReturnTrue`, `MACCURSOR_CallGuardProc`,
-  `SOUNDSMP_GetStatus`, `ESCMENU_ShowConfirmMenuQuit`, `SFilePrioritizeRequest` ...), or, where the
+  `GetStatus`, `ESCMENU_ShowConfirmMenuQuit`, `SFilePrioritizeRequest` ...), or, where the
   caller passes fewer arguments than the port declares (the stubs that ignore them), the declaration
   carries an `__asm__` label naming the port's symbol.
 - Data the tree declared and never defined is defined at its Mac address with the contents read from

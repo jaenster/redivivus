@@ -6,27 +6,27 @@
 # win_addr  the Windows twin for shared-unpaired where one was found
 # evidence  one line. mac-only means no Windows equivalent was found by name or body lookup, not a proof of absence
 addr	class	win_addr	evidence
-0003e8d4	shared-unpaired	00500300	Wrapper calling FORMS_DestroyControl; win FORMS_DestroyD2WinAnimImage (00500300) does the same single call
-0003ec2a	shared-unpaired	00503640	COF cache lookup, DATA\GLOBAL CHARS/MONSTERS path build, same halt lines 0x4ca/0x4d8/0x4dc/0x4e2 as win D2COMP_GetOrLoadCOF
-0004374f	shared-unpaired	005011f0	Asserts FORM_Button line 0x259, skips WM_CHAR, hotkey match then fpPush and fpMouse; win D2WINBUTTON_HandleHotkey same logic
-00044dd6	shared-unpaired	004fdaa0	Asserts non-null and FORM_EditBox (lines 0x6e/0x70) then FORMS_DestroyControl; win FORMS_DestroyD2WinEditBox same asserts
+0003e8d4	shared-unpaired	00500300	Wrapper calling FormsFreeControl; win FormsFreeD2WinAnimImage (00500300) does the same single call
+0003ec2a	shared-unpaired	00503640	COF cache lookup, DATA\GLOBAL CHARS/MONSTERS path build, same halt lines 0x4ca/0x4d8/0x4dc/0x4e2 as win sGetOrLoadCOF
+0004374f	shared-unpaired	005011f0	Asserts FORM_Button line 0x259, skips WM_CHAR, hotkey match then fpPush and fpMouse; win HandleHotkey same logic
+00044dd6	shared-unpaired	004fdaa0	Asserts non-null and FORM_EditBox (lines 0x6e/0x70) then FormsFreeControl; win FormsFreeD2WinEditBox same asserts
 00044f0d	mac-only		Mac Scrap Manager: _GetCurrentScrap, _GetScrapFlavorSize and _GetScrapFlavorData for TEXT flavor
 00044f92	mac-only		Mac Scrap Manager: _ClearCurrentScrap and _PutScrapFlavor
 00045e02	mac-only		Maps Mac Edit-menu command ids 0x300-0x3A6 to control keys and calls HandleKeyPress
-00047008	shared-unpaired	004fe770	D2WINEDITBOX_FilterDigitChar: same '0'..'9' filter, same 3-arg edit-box filter slot
-00048ec0	compiler		Static initialiser merging the Windows StaticInit_DisplayedTooltip and StaticInit_gwFontHeightDefault
-000496df	shared-unpaired	004fd0f0	Wrapper calling FORMS_DestroyControl; win FORMS_DestroyD2WinImage (004fd0f0) same single call
-000496e8	shared-unpaired	004fd100	Wrapper calling FORMS_DestroyControl; win FORMS_DestroyD2WinImageEx (004fd100) same single call
-0004a28c	shared-unpaired	004f8fc0	win INIT_SetWndProcBGlobalPointer stores the same pWndProcB global and returns 1
-0004a5dd	shared-unpaired	004f9180	win D2WINMAIN_SetExitCallback stores gpfnExitCallback (read by MessagePump on both)
+00047008	shared-unpaired	004fe770	FilterDigitChar: same '0'..'9' filter, same 3-arg edit-box filter slot
+00048ec0	compiler		Static initialiser merging the Windows StaticInitDisplayedTooltip and StaticInitGwFontHeightDefault
+000496df	shared-unpaired	004fd0f0	Wrapper calling FormsFreeControl; win FormsFreeD2WinImage (004fd0f0) same single call
+000496e8	shared-unpaired	004fd100	Wrapper calling FormsFreeControl; win FormsFreeD2WinImageEx (004fd100) same single call
+0004a28c	shared-unpaired	004f8fc0	win InitSetWndProcBGlobalPointer stores the same pWndProcB global and returns 1
+0004a5dd	shared-unpaired	004f9180	win SetExitCallback stores gpfnExitCallback (read by MessagePump on both)
 0004b1c7	mac-only		Stores argument in one global; no verified win twin or inlining caller found
 0004bcf9	mac-only		Forwards Mac Edit-menu commands to the focused edit box, then SMsgBreakHandlerChain
-0004c43a	shared-unpaired	004fb1c0	D2WINPAL_CopyPalette: memcpy 0x3100 from gPaletteDataBase
-0004c6e6	shared-unpaired	00507db0	FORMS_DestroyD2WinProgressBar: single FORMS_DestroyControl call
-0004d1cc	shared-unpaired	00506990	D2WINSMACK_CloseAndDeleteFile: same form-type halt line 0x66, CloseSmacker, DeleteFile unless keep flag
-0004d230	shared-unpaired	00506a40	FORMS_DestroyD2WinSmack: halt line 0x8c, CloseAndDeleteFile, FORMS_DestroyControl
-0004d278	shared-unpaired	00506a80	D2WINSMACK_SetKeepTempFile: sets the keep flag
-0004f947	shared-unpaired	004fd820	Wrapper calling FORMS_DestroyControl; win FORMS_DestroyD2WinTimer (004fd820) same single call
+0004c43a	shared-unpaired	004fb1c0	CopyPalette: memcpy 0x3100 from gPaletteDataBase
+0004c6e6	shared-unpaired	00507db0	FormsFreeD2WinProgressBar: single FormsFreeControl call
+0004d1cc	shared-unpaired	00506990	CloseAndDeleteFile: same form-type halt line 0x66, CloseSmacker, DeleteFile unless keep flag
+0004d230	shared-unpaired	00506a40	FormsFreeD2WinSmack: halt line 0x8c, CloseAndDeleteFile, FormsFreeControl
+0004d278	shared-unpaired	00506a80	SetKeepTempFile: sets the keep flag
+0004f947	shared-unpaired	004fd820	Wrapper calling FormsFreeControl; win FormsFreeD2WinTimer (004fd820) same single call
 00051ce8	shared-unpaired	00521220	NET_SID_CLIENT_Incoming_AuthInfo: same string-count check inlined (null count of the tail)
 00054809	shared-unpaired	0051e5f0	recv loop until nLen bytes, 0 on error or close; win NET_RecvExact (0051e5f0) same loop
 00054860	compiler		Static initialiser: CRITSECT_Init plus __cxa_atexit registration of CRITSECT_Destroy
@@ -93,7 +93,7 @@ addr	class	win_addr	evidence
 0006f127	shared-unpaired	0044c930	GAMEDATA_SetDrawFunction: stores index and gapfnClientDrawProcs[index]
 0006fd13	shared-unpaired	0044cf20	server loop thread: same job as Win QSERVER_CooperativeThreadMain (351B vs 471B); no Mac thread API in summary
 0006ff06	shared-unpaired	0044d100	same job as Win DrawBetaScreen (529B); body uses D2GFX, DC6 loads and Storm::Win32Mac::GetTickCount (shared Storm layer)
-0007021d	shared-unpaired	0044d390	GAMEDATA_GetCenteredTextX: strtable string copy, DRAW_text0 width, centerX - width/2
+0007021d	shared-unpaired	0044d390	GAMEDATA_GetCenteredTextX: strtable string copy, DrawText0 width, centerX - width/2
 000702d6	shared-unpaired	0044e770	same job as Win DRAW_Congratz (1235B); body uses D2GFX, DC6, palette loads and shared strings, no Mac API
 000714ea	shared-unpaired	0044d9f0	LoadDataForGame: win LoadDataForGame iterates the 52-entry ClientInitFunctions table; mac has the loop outlined (skips 0x2b,0x30) [med confidence]
 00071604	shared-unpaired	0044daf0	getter, same job as Win GetFPSSkip (6B vs 17B Mac); no Mac API
@@ -161,7 +161,7 @@ addr	class	win_addr	evidence
 0009b88d	shared-unpaired	0045a7f0	Win AUTOMAP_DrawXMarker 0045a7f0: MiniMapType nudge, 12-segment X polyline; same body
 0009b92e	shared-unpaired	00459440	Win AUTOMAP_DrawCellTree 00459440: recursive AVL cell traversal, clip rect, fade modes, DrawSprite6; same job
 0009c4de	compiler		RTTI destructor forwarding to UIWidget::Destructor
-0009c5fe	shared-unpaired	00500c20	Win D2WINBUTTON_IsPointInside 00500c20: rect hit test on button pos/size; same job, different struct offsets
+0009c5fe	shared-unpaired	00500c20	Win sIsPointInside 00500c20: rect hit test on button pos/size; same job, different struct offsets
 0009c76a	compiler		ButtonWrapper destructor forwarder
 0009c7a4	mac-only		forwards args to ButtonWrapper::Constructor; no verified Win twin
 0009ca3d	shared-unpaired	004a7d00	DRAW_UI_StatWindow_I (plus its static helpers inlined): statpts btn, 15 stat labels, resist/defense/damage text; fatal lines 0x1d6/0xec/0x15c and string ids 0xfeb/0x2777 all in Win char.cpp; Win size 3136 vs mac 6337 [med confidence]
@@ -184,7 +184,7 @@ addr	class	win_addr	evidence
 000a4e88	compiler		RTTI destructor forwarding to EditBoxImplementation::Destructor
 000a597c	compiler		EditBoxWrapper destructor forwarder
 000a59b6	mac-only		forwards args to EditBoxWrapper::Constructor; no verified Win twin
-000a5d2d	shared-unpaired	004953c0	HELP_CenterTextAndGetX: string lookup, copy to 100-wchar buf, DRAW_text0/2, return center-width
+000a5d2d	shared-unpaired	004953c0	HELP_CenterTextAndGetX: string lookup, copy to 100-wchar buf, DrawText0/2, return center-width
 000a8680	shared-unpaired	004967aa	HELP_SetUIVarW/HELP_OnEscapeOrSpace (inlined gbMiniPanel reset)
 000a8b3d	shared-unpaired	004952b0	INPUT_HelpScrollButtonDown (rect test inlined, same 0x23/0x24 box)
 000a9df8	shared-unpaired		inlined in INPUT_HireableHireClick 004936e0, UI_HandleHirelingTooltipHoverTimer 00493760, INPUT_HireableLongPress 004938e0: Win source repeats the gnHireIconDrawX..+0x2e, y 0x18..0x3c test inline at those three sites [med confidence]
@@ -679,7 +679,7 @@ addr	class	win_addr	evidence
 002c7f07	shared-unpaired	004359d0	win fAPPMODE_launcher_ReturnAppMode_Caller: same start-menu pick by nScreenToShow, same sound loads, same halt line 0x125a; IMAGE_LoadPredefinedImages/IMAGE_FreePredefinedImages are inlined on the Mac
 002c96e5	shared-unpaired	00431050	win MAINMENU_DisplayCredits (with MAINMENU_LoadCreditsFile 00430cd0 inlined) parses the same credits file (same halt lines 0x138b..0x146f); the Mac file name MacCredits.txt is under D2_OS_MAC in the shared loader
 002c9eb7	mac-only		expansion-CD dialog wrapper with MessagePump and FORMS_DestroyList; no verified win twin
-002c9f0f	mac-only		CD-poll callback using MPQ_UnloadAllMediaMpqFiles; no verified win twin
+002c9f0f	mac-only		CD-poll callback using MPQUnloadAllMediaMpqFiles; no verified win twin
 002cb34c	shared-unpaired	0042fce0	MAINMENU_CheckFileExists: SFileOpenFileEx probe used by MAINMENU_GetLocalizedFilePath
 002cb38e	shared-unpaired	0042e630	Unreferenced_0042e630: *pChar < 0x80 && isalpha
 002cbd10	compiler	006ca980	StaticInit_gbChatLobbyInitialize (with 006ca960): SStrHash of Game Time and Header at start-up
@@ -717,19 +717,19 @@ addr	class	win_addr	evidence
 002dcaeb	shared-unpaired	00449920	COMCALLBACK_DetectCDKeyInMessage inlines the toupper and xor of the key digit
 002de00a	shared-unpaired	0052b250	NET_SetPlayersCount: forwards to the QServer per-IP connection limit setter (SetPerIpConnectionLimit 006be4a0)
 002de030	shared-unpaired	0052b280	NET_HACK_SetUseQServerHack: forwards to QServer SetHackMode
-002e76d5	shared-unpaired	00513b90	Windows SOUND_GetSoundQualityFlag exists at 00513b90 under the same name; 20-byte getter
+002e76d5	shared-unpaired	00513b90	Windows GetSoundQualityFlag exists at 00513b90 under the same name; 20-byte getter
 002e76e9	mac-only		returns DAT_00552e05 ^ 1; accessor, no verified win twin
-002e8f8c	shared-unpaired	00515890	Windows SOUNDSMP_SetPan at 00515890 (named in pairer neighbours); dB pan conversion then buffer SetPan
-002e9049	shared-unpaired	00515a90	Windows SOUNDSMP_SetEaxObstruction at 00515a90 under the same name; null-check then field store
-002e93bd	shared-unpaired	00515740	win SOUNDSMP_GetStatus same GetStatus under the sound critical section, same halt line 0x2b0
-002e9432	shared-unpaired	00515860	same-name Windows function 00515860 (SOUNDSMP_GetVolume); was: SOUNDSMP_GetVolume accessor with fp_fatal null assert; no verified win twin
+002e8f8c	shared-unpaired	00515890	Windows SetPan at 00515890 (named in pairer neighbours); dB pan conversion then buffer SetPan
+002e9049	shared-unpaired	00515a90	Windows SetEaxObstruction at 00515a90 under the same name; null-check then field store
+002e93bd	shared-unpaired	00515740	win GetStatus same GetStatus under the sound critical section, same halt line 0x2b0
+002e9432	shared-unpaired	00515860	same-name Windows function 00515860 (GetVolume); was: GetVolume accessor with fp_fatal null assert; no verified win twin
 002e9470	mac-only		null-check-only helper for sample and buffer; no verified win twin
 002e95bc	mac-only		null-check-only helper for sample; no verified win twin
-002e9952	mac-only		music stream open path via SOUNDSMP_OpenAndStreamFile; win twin not verified
-002e9cce	shared-unpaired	00514920	Windows SOUND_GetMusicEnabled exists at 00514920; 17-byte getter of the music-enabled setting
-002e9cdf	shared-unpaired	005165f0	SOUNDSMP_ClampVolume: log10 attenuation in hundredths of a decibel
-002e9ee5	shared-unpaired	00516830	SOUNDSMP_CalculateVolumeAndPan: distance to volume and pan
-002ea0da	mac-only		frees sound-sample list heads via SOUND_sD2SoundSmp_Free; no verified win twin
+002e9952	mac-only		music stream open path via OpenAndStreamFile; win twin not verified
+002e9cce	shared-unpaired	00514920	Windows GetMusicEnabled exists at 00514920; 17-byte getter of the music-enabled setting
+002e9cdf	shared-unpaired	005165f0	ClampVolume: log10 attenuation in hundredths of a decibel
+002e9ee5	shared-unpaired	00516830	CalcVolumeAndPan: distance to volume and pan
+002ea0da	mac-only		frees sound-sample list heads via D2SoundSmpFree; no verified win twin
 002ed89d	shared-unpaired	006bc3a0	ReceiveLoopCallback: socket receive framing loop (D2QSSocket.cpp neighbours tagged)
 002edfed	shared-unpaired	006bcc90	GetDataArrayEntryOrHalt: halting wrapper around the handle lookup
 002ee03b	shared-unpaired	006bcc10	GetDataArrayEntry: index and serial check of a handle

@@ -60,75 +60,75 @@ struct IDirectSoundVtbl {
 
 // Functions
 namespace D2Sound {
-struct IDirectSound * __stdcall SOUND_GetDirectSoundDevice();
-DWORD __stdcall SOUND_GetPrimaryBufferModeFlag();
-DWORD __stdcall SOUND_GetSound3DFlag();
+struct IDirectSound * __stdcall GetDirectSoundDevice();
+DWORD __stdcall GetPrimaryBufferModeFlag();
+DWORD __stdcall GetSound3DFlag();
 } // namespace D2Sound
 namespace D2Sound { namespace D2SoundUntil {
 // NOTE: Register params: pListHead (ECX): void *, pItem (EDX): void *
-void __fastcall SOUND_sD2SoundSmp_Alloc(void * pListHead, intptr_t pItem);
-void __fastcall SOUND_sD2SoundSmp_Free(struct D2SoundListNodeStrc * * ppListHead, intptr_t nSearchValue);
-BOOL __fastcall SOUNDUTIL_FindInLinkedList(struct D2SoundListNodeStrc * pNode, intptr_t nSearchValue);
-void __fastcall SOUNDUTIL_FreeLinkedList(struct D2SoundListNodeStrc * * ppListHead);
-void __fastcall SOUNDUTIL_AppendToLinkedList(struct D2SoundListNodeStrc * * ppListHead, intptr_t dwNodeValue);
+void __fastcall D2SoundSmpAlloc(void * pListHead, intptr_t pItem);
+void __fastcall D2SoundSmpFree(struct D2SoundListNodeStrc * * ppListHead, intptr_t nSearchValue);
+BOOL __fastcall FindInLinkedList(struct D2SoundListNodeStrc * pNode, intptr_t nSearchValue);
+void __fastcall FreeLinkedList(struct D2SoundListNodeStrc * * ppListHead);
+void __fastcall AppendToLinkedList(struct D2SoundListNodeStrc * * ppListHead, intptr_t dwNodeValue);
 }} // namespace D2Sound::D2SoundUntil
 namespace D2Sound { namespace Sound {
 // Applies EAX environment parameters to gpDirectSoundEAXInterface. Two modes: gnSoundQualityMode==1 (simple: vol/distance/flags), ==2 (full: 14 reverb properties including decay, reflections, room size). Calls Set() on EAX property GUIDs for each param.
-void __fastcall SOUND_ApplyEAXEnvironment(struct D2SoundEaxEnvironStrc * pEnviron);
-void __stdcall SOUND_ShutdownDirectSound();
-void __fastcall SOUND_Initialize(uint32_t dwLanguageCode, BOOL bSoundInBackground);
+void __fastcall ApplyEAXEnvironment(struct D2SoundEaxEnvironStrc * pEnviron);
+void __stdcall ShutdownDirectSound();
+void __fastcall Init(uint32_t dwLanguageCode, BOOL bSoundInBackground);
 }} // namespace D2Sound::Sound
 namespace D2Sound { namespace Src { namespace D2SoundFast {
-BOOL __stdcall SOUND_IsAmbientStreaming();
-void __fastcall SOUND_SetMusicEnabled(int32_t nEnabled);
+BOOL __stdcall IsAmbientStreaming();
+void __fastcall SetMusicEnabled(int32_t nEnabled);
 void __stdcall SOUND_StopMusic();
 void __stdcall SOUND_FadeOutMusic();
-int32_t __stdcall SOUND_GetSoundMixer();
+int32_t __stdcall GetSoundMixer();
 int32_t __fastcall SOUND_SetSoundMixer(int32_t nMixerType);
-int __stdcall SOUND_GetMasterVolume();
+int __stdcall GetMasterVolume();
 int32_t __fastcall SOUND_SetMasterVolume(int32_t nVolume);
-int __stdcall SOUND_GetMusicVolume();
-int32_t __fastcall SOUND_SetMusicVolume(int32_t nVolume);
-int __stdcall SOUND_GetPositionalBias();
-int32_t __fastcall SOUND_SetPositionalBias(int32_t nBias);
-int __stdcall SOUND_GetNpcSpeech();
-int32_t __fastcall SOUND_SetNpcSpeech(int32_t nNpcSpeech);
-int __stdcall SOUND_GetOptionsMusic();
-int32_t __fastcall SOUND_SetOptionsMusic(int32_t nOptionsMusic);
-void __stdcall SOUND_InitSoundEffectBuffers();
+int __stdcall GetMusicVolume();
+int32_t __fastcall SetMusicVolume(int32_t nVolume);
+int __stdcall GetPositionalBias();
+int32_t __fastcall SetPositionalBias(int32_t nBias);
+int __stdcall GetNpcSpeech();
+int32_t __fastcall SetNpcSpeech(int32_t nNpcSpeech);
+int __stdcall GetOptionsMusic();
+int32_t __fastcall SetOptionsMusic(int32_t nOptionsMusic);
+void __stdcall InitSoundEffectBuffers();
 // @sourcefile .\Src\D2SoundFast.cpp
-void __fastcall SOUND_LoadWavFile(char * szText);
-void __fastcall SOUND_PlaySoundEffect(uint8_t * szSoundFile);
-BOOL __stdcall SOUND_IsAnySoundEffectPlaying();
-void __stdcall SOUND_FadeOutAllSoundEffects();
-int __stdcall SOUND_IsSoundEffectsInitialized();
+void __fastcall LoadWavFile(char * szText);
+void __fastcall PlaySoundEffect(uint8_t * szSoundFile);
+BOOL __stdcall IsAnySoundEffectPlaying();
+void __stdcall FadeOutAllSoundEffects();
+int __stdcall IsSoundEffectsInitialized();
 // @sourcefile .\Src\D2SoundFast.cpp
-void __stdcall SOUND_FreeSoundEffectBuffers();
+void __stdcall FreeSoundEffectBuffers();
 }}} // namespace D2Sound::Src::D2SoundFast
 namespace D2Sound { namespace Src { namespace D2SoundSmp {
 // @sourcefile .\Src\D2SoundSmp.cpp
 struct D2SoundSmpStrc * __fastcall CallSounds(uint32_t nSoundFlags, uint32_t dwSampleParam);
-BOOL __fastcall SOUNDSMP_LoadWavDataIntoBuffer(struct D2SoundSmpStrc * ppSoundSmp, int * pWavData, uint32_t nWavDataSize);
-BOOL __fastcall SOUNDSMP_Play(struct D2SoundSmpStrc * ppSoundSmp);
-int32_t __fastcall SOUNDSMP_IsPlaying(struct D2SoundSmpStrc * pSound);
-uint32_t __fastcall SOUNDSMP_GetStatus(struct D2SoundSmpStrc * ppSoundSmp);
-void __fastcall SOUNDSMP_SetVolume(struct D2SoundSmpStrc * ppSoundSmp, int nVolume);
-void __fastcall SOUNDSMP_SetPan(struct D2SoundSmpStrc * ppSoundSmp, int32_t nPan);
-void __fastcall SOUNDSMP_Set3DPosition(struct D2SoundSmpStrc * pThis, int, float nSoundHandle, float fY, float pD2SoundsTxt);
-uint32_t __fastcall SOUNDSMP_GetStreamProgress(struct D2SoundSmpStrc * pSound);
-void __fastcall SOUNDSMP_SetFrequency(struct D2SoundSmpStrc * pSound, BOOL bLoop);
-void __fastcall SOUNDSMP_SetMinDistance(struct D2SoundSmpStrc * pSound, uint32_t nMinBufSize);
-void __fastcall SOUNDSMP_SetEaxObstruction(struct D2SoundSmpStrc * pSoundSmp, float fObstruction);
+BOOL __fastcall LoadWavDataIntoBuffer(struct D2SoundSmpStrc * ppSoundSmp, int * pWavData, uint32_t nWavDataSize);
+BOOL __fastcall Play(struct D2SoundSmpStrc * ppSoundSmp);
+int32_t __fastcall IsPlaying(struct D2SoundSmpStrc * pSound);
+uint32_t __fastcall GetStatus(struct D2SoundSmpStrc * ppSoundSmp);
+void __fastcall SetVolume(struct D2SoundSmpStrc * ppSoundSmp, int nVolume);
+void __fastcall SetPan(struct D2SoundSmpStrc * ppSoundSmp, int32_t nPan);
+void __fastcall Set3DPosition(struct D2SoundSmpStrc * pThis, int, float nSoundHandle, float fY, float pD2SoundsTxt);
+uint32_t __fastcall GetStreamProgress(struct D2SoundSmpStrc * pSound);
+void __fastcall SetFrequency(struct D2SoundSmpStrc * pSound, BOOL bLoop);
+void __fastcall SetMinDistance(struct D2SoundSmpStrc * pSound, uint32_t nMinBufSize);
+void __fastcall SetEaxObstruction(struct D2SoundSmpStrc * pSoundSmp, float fObstruction);
 // Set the EAX room-level obstruction on the 3D sound buffer; clamps to -10000 for DS3D or passes a float to the EAX property set
-void __fastcall SOUNDSMP_SetEaxRoomLevel(struct D2SoundSmpStrc * pSoundSmp, float fParam);
-uint32_t __fastcall SOUNDSMP_IsStreaming(struct D2SoundSmpStrc * pSound);
-void __fastcall SOUNDSMP_SetGlobalVolume(uint32_t nVolume);
-BOOL __fastcall SOUNDSMP_OpenAndStreamFile(struct D2SoundSmpStrc * pSoundSmp, char * szText, int32_t nLooping, int32_t bIsLooping);
-void __fastcall SOUNDSMP_Stop(struct D2SoundSmpStrc * ppnParam);
-void __fastcall CleanupSoundBuffer(uint32_t nFadeTimeMs);
+void __fastcall SetEaxRoomLevel(struct D2SoundSmpStrc * pSoundSmp, float fParam);
+uint32_t __fastcall IsStreaming(struct D2SoundSmpStrc * pSound);
+void __fastcall SetGlobalVolume(uint32_t nVolume);
+BOOL __fastcall OpenAndStreamFile(struct D2SoundSmpStrc * pSoundSmp, char * szText, int32_t nLooping, int32_t bIsLooping);
+void __fastcall Stop(struct D2SoundSmpStrc * ppnParam);
+void __fastcall FreeSoundBuffer(uint32_t nFadeTimeMs);
 // @sourcefile .\Src\D2SoundSmp.cpp
-void __fastcall SOUNDSMP_Destroy(struct D2SoundSmpStrc * pSoundSmp);
-void __fastcall SOUNDSMP_Reset(struct D2SoundSmpStrc * pSoundSmp);
-int * __fastcall SOUNDSMP_ParseWavHeader(int * pWavData, uint32_t * pDataSize, WAVEFORMATEX * pWavFormat);
-void __fastcall SOUNDSMP_CalculateVolumeAndPan(uint32_t * pnVolume, uint32_t * pnPan, float fDeltaX, float fDeltaY, float fDeltaZ);
+void __fastcall Free(struct D2SoundSmpStrc * pSoundSmp);
+void __fastcall D2SoundSmpReset(struct D2SoundSmpStrc * pSoundSmp);
+int * __fastcall ParseWavHeader(int * pWavData, uint32_t * pDataSize, WAVEFORMATEX * pWavFormat);
+void __fastcall CalcVolumeAndPan(uint32_t * pnVolume, uint32_t * pnPan, float fDeltaX, float fDeltaY, float fDeltaZ);
 }}} // namespace D2Sound::Src::D2SoundSmp

@@ -650,7 +650,7 @@ static int RunTests() {
         GlobalUnlock(hMem);
         Check(SetClipboardData(CF_TEXT, hMem) != nullptr, "SetClipboardData");
         CloseClipboard();
-        GlobalFree(hMem);  // as D2WINEDITBOX_SetClipboardText does, later
+        GlobalFree(hMem);  // as SetClipboardText does, later
         char* szUtf8 = SDL_GetClipboardText();
         Check(szUtf8 && strcmp(szUtf8, "caf\xC3\xA9") == 0, "SDL holds it as UTF-8");
         SDL_free(szUtf8);

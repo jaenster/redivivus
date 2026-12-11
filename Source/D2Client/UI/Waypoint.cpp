@@ -479,24 +479,24 @@ void __stdcall DRAW_UI_Waypoint() {
         D2gfx::D2GFX::DrawImage(&sGfxData, gaWaypointRowLayout[nRow].nIconX + Inv::gnPanelOffsetX, gaWaypointRowLayout[nRow].nIconY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
       }
 
-      D2Win::Src::D2WinFont::DRAW_text(ui::CLIENT_GetLevelNameByLevelId(gaWaypointListEntries[nRow].eLevelId), gaWaypointRowLayout[nRow].nTextX + Inv::gnPanelOffsetX, gaWaypointRowLayout[nRow].nTextY - Inv::gnPanelOffsetY, nColor, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(ui::CLIENT_GetLevelNameByLevelId(gaWaypointListEntries[nRow].eLevelId), gaWaypointRowLayout[nRow].nTextX + Inv::gnPanelOffsetX, gaWaypointRowLayout[nRow].nTextY - Inv::gnPanelOffsetY, nColor, 0);
     }
 
     if (WAYPOINT_IsOnCloseButton(nMouseX, nMouseY)) {
       uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1022);
-      int nWidth = D2Win::Src::D2WinFont::DRAW_text0(pwszText);
+      int nWidth = D2Win::Src::D2WinFont::DrawText0(pwszText);
       D2gfx::D2GFX::DrawSolidRectEx(Inv::gnPanelOffsetX - nWidth / 2 + 0x11f, 0x172 - Inv::gnPanelOffsetY, nWidth / 2 + Inv::gnPanelOffsetX + 0x126, 0x183 - Inv::gnPanelOffsetY, 0, DRAW_LESSTRANSPARENT);
-      D2Win::Src::D2WinFont::DRAW_text(pwszText, Inv::gnPanelOffsetX - nWidth / 2 + 0x124, 0x181 - Inv::gnPanelOffsetY, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(pwszText, Inv::gnPanelOffsetX - nWidth / 2 + 0x124, 0x181 - Inv::gnPanelOffsetY, 0, 0);
     }
 
     if (!NoOtherWaypointAvailableBool) {
       uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0xf97);
-      int nWidth = D2Win::Src::D2WinFont::DRAW_text0(pwszText);
-      D2Win::Src::D2WinFont::DRAW_text(pwszText, Inv::gnPanelOffsetX - nWidth / 2 + 0xa0, 0x30 - Inv::gnPanelOffsetY, 0, 0);
+      int nWidth = D2Win::Src::D2WinFont::DrawText0(pwszText);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(pwszText, Inv::gnPanelOffsetX - nWidth / 2 + 0xa0, 0x30 - Inv::gnPanelOffsetY, 0, 0);
     } else {
       uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0xf96);
-      int nWidth = D2Win::Src::D2WinFont::DRAW_text0(pwszText);
-      D2Win::Src::D2WinFont::DRAW_text(pwszText, Inv::gnPanelOffsetX - nWidth / 2 + 0xa0, 0x30 - Inv::gnPanelOffsetY, 0, 0);
+      int nWidth = D2Win::Src::D2WinFont::DrawText0(pwszText);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(pwszText, Inv::gnPanelOffsetX - nWidth / 2 + 0xa0, 0x30 - Inv::gnPanelOffsetY, 0, 0);
     }
 }
 

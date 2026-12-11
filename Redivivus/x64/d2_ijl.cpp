@@ -1,5 +1,5 @@
 // The Intel JPEG Library (ijl11.dll) for the 64-bit build: the three entry
-// points the screenshot writer calls (D2WinMain.cpp D2WIN_SaveScreenshotToFile,
+// points the screenshot writer calls (D2WinMain.cpp sSaveScreenshotToFile,
 // 004fa010): ijlInit, ijlWrite(IJL_JFILE_WRITEWHOLEIMAGE), ijlFree. The JPEG is
 // encoded by stb_image_write (3rdparty/stb).
 //

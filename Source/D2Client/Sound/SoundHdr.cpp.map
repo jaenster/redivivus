@@ -365,7 +365,7 @@
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
         "TXT_AllocTxt_sounds_soundenviron",
-        "ReturnZero",
+        "GetMemoryPool",
         "D2FILE_AllocAndLoadD2File",
         "CreateBinFieldExcelAndFillData",
         "GetLinesCountFromBinFieldExcel",
@@ -401,13 +401,13 @@
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
         "SOUNDHDR_Init",
-        "SOUND_GetDirectSoundDevice",
+        "GetDirectSoundDevice",
         "TXT_AllocTxt_sounds_soundenviron",
         "SOUND_SetBackgroundSoundsActive",
         "SOUND_PauseAll",
         "WALL2_ResetAmbientSound",
         "SOUND_ClearGlobalState",
-        "SOUNDSMP_SetGlobalVolume"
+        "SetGlobalVolume"
       ],
       "usedTypes": [
         "IDirectSound"
@@ -493,7 +493,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUND_sD2SoundSmp_Free",
+        "D2SoundSmpFree",
         "Free",
         "FreeClientMemory"
       ],
@@ -669,8 +669,8 @@
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
         "SOUNDHDR_UpdateLRUTimestamp",
-        "SOUND_sD2SoundSmp_Free",
-        "SOUNDUTIL_AppendToLinkedList"
+        "D2SoundSmpFree",
+        "AppendToLinkedList"
       ],
       "usedTypes": [
         "D2SoundsTxt",
@@ -713,7 +713,7 @@
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
         "SOUNDHDR_ShutdownCleanup",
-        "SOUND_GetDirectSoundDevice",
+        "GetDirectSoundDevice",
         "CleanUpGame",
         "SOUND_ShutdownSystem",
         "SOUND_ResumeAll",
@@ -743,7 +743,7 @@
         "ErrorManagerFGetFileSize",
         "ErrorManagerFCloseFile",
         "SOUNDHDR_EvictLeastRecentlyUsed",
-        "ReturnZero",
+        "GetMemoryPool",
         "D2FILE_AllocAndLoadD2File",
         "SOUNDHDR_UpdateLRUTimestamp",
         "SOUND_ParseStreamWavHeader",
@@ -956,12 +956,12 @@
         "sprintf",
         "Cleanup",
         "WALL2_ResetAmbientSound",
-        "MPQ_UnloadAllMediaMpqFiles",
+        "MPQUnloadAllMediaMpqFiles",
         "GetInstallPath",
         "SetPendingExitCutsceneId",
         "SetExitCutscenePlayed",
         "LOADER_SetConnectionLostFlag",
-        "MPQ_LoadVideoMpqFiles",
+        "MPQLoadVideoMpqFiles",
         "SOUND_LocalizeSoundPath",
         "DRAW_WORLD_ClearWarpFadeTimer",
         "SetUIFlag",
@@ -969,9 +969,9 @@
         "PlayCutScene",
         "GetResolutionMode",
         "SetResolutionModeWithEndCutScene",
-        "D2WINPAL_LoadActPalette",
+        "LoadActPalette",
         "D2CLIENT_ExitGame",
-        "MPQ_LoadAllMediaMpqFiles"
+        "MPQLoadAllMediaMpqFiles"
       ],
       "usedTypes": [
         "int32_t"

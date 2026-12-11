@@ -92,7 +92,7 @@
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
         "InitializeHealthBarColors",
-        "D2GFX_GetColorFromCurrentPallete"
+        "GetColorFromCurrentPallete"
       ],
       "usedTypes": [
         "int32_t"
@@ -133,8 +133,8 @@
       "calledFunctions": [
         "DrawHirelingName",
         "SetAndReturnLastFont",
-        "DRAW_text0",
-        "DRAW_text"
+        "DrawText0",
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "WCHAR",
@@ -250,9 +250,9 @@
         "toUnicode",
         "strncpy",
         "strlen",
-        "DRAW_text0",
+        "DrawText0",
         "SetAndReturnLastFont",
-        "DRAW_text"
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "WCHAR",
@@ -600,7 +600,7 @@
         "DrawHealthBar",
         "GetRosterHP",
         "GetRosterPerHPPercent",
-        "D2GFX_GetColorFromCurrentPallete",
+        "GetColorFromCurrentPallete",
         "DrawSolidRectEx"
       ],
       "usedTypes": [
@@ -932,7 +932,7 @@
         "CMD_GetKeyDescForCommand",
         "sprintf",
         "toUnicode",
-        "TEXT_TooltipSetAttributes"
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "D2UnitStrc",

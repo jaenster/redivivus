@@ -1677,7 +1677,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         lstrcpynA(reply, "{\"ok\":\"click\"}", replyMax); return;
     }
     // A click is DOWN then UP three frames later. The in-game left button is not an event
-    // the game acts on directly - INPUT_FormMouseHandler only sets gnWinMainState, and the
+    // the game acts on directly - InputFormMouseHandler only sets gnWinMainState, and the
     // game loop polls that - so a 3-frame press can be missed entirely. `down`/`up` let a
     // test hold the button across as many frames as it takes.
     if (sscanf(line, "down %d %d", &x, &y) == 2) {
@@ -2694,7 +2694,7 @@ extern "C" void D2CONTROL_Pump(void) {
         } else if (a.kind == 1) {
             // The game's own capture: it reads the real back buffer, so it sees exactly
             // what was rendered - no PrintWindow, no foreground, no DPI scaling to undo.
-            D2Win::Src::D2WinMain::D2WIN_TakeThrottledScreenshot(a.path);
+            D2Win::Src::D2WinMain::TakeThrottledScreenshot(a.path);
         } else {
             D2Win::Src::D2WinMain::WndProc(hWnd, a.msg, a.wp, a.lp);
         }

@@ -5866,7 +5866,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004f4ec0	004f4f39	D2Client::SKILLS::SKILLSCLT_ValidateSkillAndMissile	Source/D2Client/SKILLS	sourcemap	43	43	0	1.000	MATCH	1 refs unverified	121	0
 004f4f40	004f4fe4	D2Client::SKILLS::SKILLSCLT_CalcChargeSkillDuration	Source/D2Client/SKILLS	sourcemap	53	53	0	1.000	MATCH	1 refs unverified	137	0
 004f4ff0	004f5017	D2gfx::D2GFX::D2GFX_SelectRendererInline	Source/D2gfx/Src/D2GFX	exact	12	12	0	1.000	MATCH	2 refs unverified	39	0
-004f5020	004f5030	D2Win::Src::D2WinMain::D2WINMAIN_ClearCurrentRenderedFunctions	Source/D2Win/Src/D2WinMain	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	16	0
+004f5020	004f5030	D2Win::Src::D2WinMain::ClearCurrentRenderedFuncs	Source/D2Win/Src/D2WinMain	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	16	0
 004f5030	004f5035	D2gfx::D2GFX::ResetViewportThunk	Source/D2gfx/Src/D2GFX	sourcemap	1	1	0	1.000	MATCH		5	0
 004f5040	004f5045	D2gfx::D2GFX::Unknown1	Source/D2gfx/Src/D2GFX	sourcemap	2	2	0	1.000	MATCH		5	0
 004f5050	004f5134	D2gfx::D2GFX::Release	Source/D2gfx/Src/D2GFX	sourcemap	54	54	0	1.000	MATCH	6 refs unverified	203	0
@@ -5988,363 +5988,363 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004f8e90	004f8e9b	D2gfx::D2GFX::SetBlendPaletteTable	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
 004f8ea0	004f8f08	D2gfx::D2GFX::InitWindowSize	Source/D2gfx/Src/D2GFX	sourcemap	32	32	0	1.000	MATCH	2 refs unverified	104	0
 004f8f10	004f8fb2	D2Win::D2GFX::CreateWindowWithChecks	Source/D2Win/D2GFX	sourcemap	45	45	0	1.000	MATCH	16 refs unverified	162	0
-004f8fc0	004f8fd4	D2Win::D2GFX::INIT_SetWndProcBGlobalPointer	Source/D2Win/D2GFX	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	20	0
-004f8fe0	004f902d	D2Win::D2GFX::UI_Init	Source/D2Win/D2GFX	sourcemap	16	16	0	1.000	MATCH	3 refs unverified	77	0
-004f9030	004f904e	D2Win::D2GFX::D2GFX_ShutdownSpriteCacheAndWindow	Source/D2Win/D2GFX	sourcemap	8	8	0	1.000	MATCH	2 refs unverified	30	0
+004f8fc0	004f8fd4	D2Win::D2GFX::InitSetWndProcBGlobalPointer	Source/D2Win/D2GFX	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	20	0
+004f8fe0	004f902d	D2Win::D2GFX::UIInit	Source/D2Win/D2GFX	sourcemap	16	16	0	1.000	MATCH	3 refs unverified	77	0
+004f9030	004f904e	D2Win::D2GFX::ShutdownSpriteCacheAndWindow	Source/D2Win/D2GFX	sourcemap	8	8	0	1.000	MATCH	2 refs unverified	30	0
 004f9050	004f905f	D2Win::D2GFX::BeginCutSceneAtResolutionMode0	Source/D2Win/D2GFX	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	15	0
 004f9060	004f909b	D2Win::D2GFX::SetResolutionModeWithEndCutScene	Source/D2Win/D2GFX	sourcemap	21	21	0	1.000	MATCH	1 refs unverified	59	0
-004f90a0	004f912c	D2Win::D2GFX::D2GFX_SetVideoMode	Source/D2Win/D2GFX	sourcemap	40	40	0	1.000	MATCH	6 refs unverified	140	0
-004f9130	004f9135	D2Win::D2GFX::thunk_D2GFX_ClearCaches	Source/D2Win/D2GFX	sourcemap	1	1	0	1.000	MATCH		5	0
-004f9140	004f9154	D2Win::Src::D2WinMain::D2WINMAIN_SetBackgroundDC6	Source/D2Win/Src/D2WinMain	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	20	0
-004f9160	004f9174	D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6	Source/D2Win/Src/D2WinMain	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	20	0
-004f9180	004f918f	D2Win::Src::D2WinMain::D2WINMAIN_SetExitCallback	Source/D2Win/Src/D2WinMain	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-004f9190	004f91a0	D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag	Source/D2Win/Src/D2WinMain	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	16	0
-004f91a0	004f91b5	D2Win::Src::D2WinMain::D2WINMAIN_SetControlField4	Source/D2Win/Src/D2WinMain	sourcemap	8	8	0	1.000	MATCH		21	0
-004f91c0	004f91fb	D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl	Source/D2Win/Src/D2WinMain	sourcemap	20	20	0	1.000	MATCH	3 refs unverified	59	0
-004f9200	004f9206	D2Win::Src::D2WinMain::FORMS_GetFormTextAndEditBox	Source/D2Win/Src/D2WinMain	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-004f9210	004f924b	D2Win::Src::D2WinMain::FORMS_AddControlToGlobalList	Source/D2Win/Src/D2WinMain	sourcemap	20	20	0	1.000	MATCH	2 refs unverified	59	0
-004f9250	004f9284	D2Win::Src::D2WinMain::FORMS_AppendFormToDestroyQueue	Source/D2Win/Src/D2WinMain	sourcemap	15	15	0	1.000	MATCH	2 refs unverified	52	0
-004f9290	004f9305	D2Win::Src::D2WinMain::D2WINMAIN_FreeLeadingFormControls	Source/D2Win/Src/D2WinMain	sourcemap	36	36	0	1.000	MATCH	6 refs unverified	117	0
-004f9310	004f93bc	D2Win::Src::D2WinMain::FORMS_DestroyControl	Source/D2Win/Src/D2WinMain	sourcemap	55	55	0	1.000	MATCH	11 refs unverified	172	0
-004f93c0	004f95c0	D2Win::Src::D2WinMain::FORMS_CreateAnyForm	Source/D2Win/Src/D2WinMain	sourcemap	196	196	0	1.000	MATCH		457	0
-004f95c0	004f96ec	D2Win::Src::D2WinMain::FORMS_DestroyAnyForm	Source/D2Win/Src/D2WinMain	sourcemap	83	83	0	1.000	MATCH		246	0
-004f96f0	004f970b	D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible	Source/D2Win/Src/D2WinMain	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	27	0
-004f9710	004f973d	D2Win::Src::D2WinMain::D2WINMAIN_GetControlVisible	Source/D2Win/Src/D2WinMain	sourcemap	13	13	0	0.923	MATCH	2 refs unverified	45	0
-004f9740	004f977a	D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive	Source/D2Win/Src/D2WinMain	sourcemap	18	18	0	0.944	MATCH	3 refs unverified	58	0
-004f9780	004f97ad	D2Win::Src::D2WinMain::D2WINMAIN_IsControlActive	Source/D2Win/Src/D2WinMain	sourcemap	13	13	0	0.923	MATCH	2 refs unverified	45	0
-004f97b0	004f97ce	D2Win::Src::D2WinMain::D2WINMAIN_TestMouseInRect	Source/D2Win/Src/D2WinMain	sourcemap	11	11	0	1.000	MATCH	2 refs unverified	30	0
-004f97d0	004f97d6	D2Win::Src::D2WinMain::FORMS_GetFormTextAndEditBox_Unref_004f97d0	Source/D2Win/Src/D2WinMain	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+004f90a0	004f912c	D2Win::D2GFX::SetVideoMode	Source/D2Win/D2GFX	sourcemap	40	40	0	1.000	MATCH	6 refs unverified	140	0
+004f9130	004f9135	D2Win::D2GFX::ClearCachesThunk	Source/D2Win/D2GFX	sourcemap	1	1	0	1.000	MATCH		5	0
+004f9140	004f9154	D2Win::Src::D2WinMain::SetBackgroundDC6	Source/D2Win/Src/D2WinMain	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	20	0
+004f9160	004f9174	D2Win::Src::D2WinMain::SetCursorDC6	Source/D2Win/Src/D2WinMain	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	20	0
+004f9180	004f918f	D2Win::Src::D2WinMain::SetExitCallback	Source/D2Win/Src/D2WinMain	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+004f9190	004f91a0	D2Win::Src::D2WinMain::ClearMessageLoopFlag	Source/D2Win/Src/D2WinMain	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	16	0
+004f91a0	004f91b5	D2Win::Src::D2WinMain::SetControlField4	Source/D2Win/Src/D2WinMain	sourcemap	8	8	0	1.000	MATCH		21	0
+004f91c0	004f91fb	D2Win::Src::D2WinMain::SetFocusedControl	Source/D2Win/Src/D2WinMain	sourcemap	20	20	0	1.000	MATCH	3 refs unverified	59	0
+004f9200	004f9206	D2Win::Src::D2WinMain::FormsGetFormTextAndEditBox	Source/D2Win/Src/D2WinMain	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+004f9210	004f924b	D2Win::Src::D2WinMain::FormsAddControlToGlobalList	Source/D2Win/Src/D2WinMain	sourcemap	20	20	0	1.000	MATCH	2 refs unverified	59	0
+004f9250	004f9284	D2Win::Src::D2WinMain::FormsAppendFormToDestroyQueue	Source/D2Win/Src/D2WinMain	sourcemap	15	15	0	1.000	MATCH	2 refs unverified	52	0
+004f9290	004f9305	D2Win::Src::D2WinMain::FreeLeadingFormControls	Source/D2Win/Src/D2WinMain	sourcemap	36	36	0	1.000	MATCH	6 refs unverified	117	0
+004f9310	004f93bc	D2Win::Src::D2WinMain::FormsFreeControl	Source/D2Win/Src/D2WinMain	sourcemap	55	55	0	1.000	MATCH	11 refs unverified	172	0
+004f93c0	004f95c0	D2Win::Src::D2WinMain::FormsCreateAnyForm	Source/D2Win/Src/D2WinMain	sourcemap	196	196	0	1.000	MATCH		457	0
+004f95c0	004f96ec	D2Win::Src::D2WinMain::FormsFreeAnyForm	Source/D2Win/Src/D2WinMain	sourcemap	83	83	0	1.000	MATCH		246	0
+004f96f0	004f970b	D2Win::Src::D2WinMain::SetControlVisible	Source/D2Win/Src/D2WinMain	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	27	0
+004f9710	004f973d	D2Win::Src::D2WinMain::GetControlVisible	Source/D2Win/Src/D2WinMain	sourcemap	13	13	0	0.923	MATCH	2 refs unverified	45	0
+004f9740	004f977a	D2Win::Src::D2WinMain::SetControlActive	Source/D2Win/Src/D2WinMain	sourcemap	18	18	0	0.944	MATCH	3 refs unverified	58	0
+004f9780	004f97ad	D2Win::Src::D2WinMain::IsControlActive	Source/D2Win/Src/D2WinMain	sourcemap	13	13	0	0.923	MATCH	2 refs unverified	45	0
+004f97b0	004f97ce	D2Win::Src::D2WinMain::TestMouseInRect	Source/D2Win/Src/D2WinMain	sourcemap	11	11	0	1.000	MATCH	2 refs unverified	30	0
+004f97d0	004f97d6	D2Win::Src::D2WinMain::FormsGetFormTextAndEditBox2	Source/D2Win/Src/D2WinMain	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 004f97e0	004f986a	D2Win::Src::D2WinMain::DrawCursorOOG	Source/D2Win/Src/D2WinMain	sourcemap	50	50	0	1.000	MATCH	7 refs unverified	138	0
-004f9870	004f98dd	D2Win::Src::D2WinMain::DRAW_UI_Sprites	Source/D2Win/Src/D2WinMain	sourcemap	41	41	0	1.000	MATCH		109	0
-004f98e0	004f9a71	D2Win::Src::D2WinMain::RENDERER_DrawOutOfGameScene	Source/D2Win/Src/D2WinMain	sourcemap	131	131	0	1.000	MATCH	8 refs unverified	401	0
+004f9870	004f98dd	D2Win::Src::D2WinMain::DrawUISprites	Source/D2Win/Src/D2WinMain	sourcemap	41	41	0	1.000	MATCH		109	0
+004f98e0	004f9a71	D2Win::Src::D2WinMain::RendererDrawOutOfGameScene	Source/D2Win/Src/D2WinMain	sourcemap	131	131	0	1.000	MATCH	8 refs unverified	401	0
 004f9a80	004f9b2a	D2Win::Src::D2WinMain::WndProc	Source/D2Win/Src/D2WinMain	sourcemap	76	76	0	1.000	MATCH	3 refs unverified	170	0
-004f9b30	004f9b52	D2Win::Src::D2WinMain::Unreferenced_004f9b30	Source/D2Win/Src/D2WinMain	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	34	0
-004f9b60	004f9be7	D2Win::Src::D2WinMain::INPUT_FormKeyHandler	Source/D2Win/Src/D2WinMain	sourcemap	52	52	0	1.000	MATCH	6 refs unverified	135	0
-004f9bf0	004f9c77	D2Win::Src::D2WinMain::INPUT_FormKeyDownHandler	Source/D2Win/Src/D2WinMain	sourcemap	52	52	0	1.000	MATCH	6 refs unverified	135	0
-004f9c80	004f9c93	D2Win::Src::D2WinMain::INPUT_CtrlKeyDown	Source/D2Win/Src/D2WinMain	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	19	0
-004f9ca0	004f9cb3	D2Win::Src::D2WinMain::INPUT_CtrlKeyUp	Source/D2Win/Src/D2WinMain	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	19	0
-004f9cc0	004f9f1c	D2Win::Src::D2WinMain::D2WIN_HandleSystemCommand	Source/D2Win/Src/D2WinMain	sourcemap	200	200	0	1.000	MATCH	4 refs unverified	604	0
-004f9f20	004f9fb0	D2Win::Src::D2WinMain::D2WIN_HandleActivation	Source/D2Win/Src/D2WinMain	sourcemap	40	40	0	1.000	MATCH	7 refs unverified	144	0
-004f9fb0	004fa0bd	D2Win::Src::D2WinMain::D2WIN_SaveScreenshotToFile	Source/D2Win/Src/D2WinMain	sourcemap	71	71	0	1.000	MATCH	2 refs unverified	269	0
-004fa0c0	004fa157	D2Win::Src::D2WinMain::D2WIN_TakeThrottledScreenshot	Source/D2Win/Src/D2WinMain	sourcemap	54	54	0	1.000	MATCH	2 refs unverified	151	0
-004fa160	004fa1b0	D2Win::Src::D2WinMain::D2WIN_ToggleMusicOptions	Source/D2Win/Src/D2WinMain	sourcemap	22	22	0	1.000	MATCH	1 refs unverified	80	0
-004fa1b0	004fa1f2	D2Win::Src::D2WinMain::Unreferenced_004fa1b0	Source/D2Win/Src/D2WinMain	sourcemap	34	34	0	1.000	MATCH		66	0
-004fa200	004fa33c	D2Win::Src::D2WinMain::D2WIN_FindClosestControlToMouse	Source/D2Win/Src/D2WinMain	sourcemap	141	141	0	1.000	MATCH	2 refs unverified	316	0
-004fa340	004fa40b	D2Win::Src::D2WinMain::INPUT_FormMouseWheel	Source/D2Win/Src/D2WinMain	sourcemap	79	79	0	1.000	MATCH	4 refs unverified	203	0
-004fa410	004fa41f	D2Win::Src::D2WinMain::D2WINMAIN_SetCursorVisible	Source/D2Win/Src/D2WinMain	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+004f9b30	004f9b52	D2Win::Src::D2WinMain::IsControlInFormList	Source/D2Win/Src/D2WinMain	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	34	0
+004f9b60	004f9be7	D2Win::Src::D2WinMain::InputFormKeyHandler	Source/D2Win/Src/D2WinMain	sourcemap	52	52	0	1.000	MATCH	6 refs unverified	135	0
+004f9bf0	004f9c77	D2Win::Src::D2WinMain::InputFormKeyDownHandler	Source/D2Win/Src/D2WinMain	sourcemap	52	52	0	1.000	MATCH	6 refs unverified	135	0
+004f9c80	004f9c93	D2Win::Src::D2WinMain::InputCtrlKeyDown	Source/D2Win/Src/D2WinMain	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	19	0
+004f9ca0	004f9cb3	D2Win::Src::D2WinMain::InputCtrlKeyUp	Source/D2Win/Src/D2WinMain	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	19	0
+004f9cc0	004f9f1c	D2Win::Src::D2WinMain::HandleSystemCommand	Source/D2Win/Src/D2WinMain	sourcemap	200	200	0	1.000	MATCH	4 refs unverified	604	0
+004f9f20	004f9fb0	D2Win::Src::D2WinMain::HandleActivation	Source/D2Win/Src/D2WinMain	sourcemap	40	40	0	1.000	MATCH	7 refs unverified	144	0
+004f9fb0	004fa0bd	D2Win::Src::D2WinMain::sSaveScreenshotToFile	Source/D2Win/Src/D2WinMain	sourcemap	71	71	0	1.000	MATCH	2 refs unverified	269	0
+004fa0c0	004fa157	D2Win::Src::D2WinMain::TakeThrottledScreenshot	Source/D2Win/Src/D2WinMain	sourcemap	54	54	0	1.000	MATCH	2 refs unverified	151	0
+004fa160	004fa1b0	D2Win::Src::D2WinMain::ToggleMusicOptions	Source/D2Win/Src/D2WinMain	sourcemap	22	22	0	1.000	MATCH	1 refs unverified	80	0
+004fa1b0	004fa1f2	D2Win::Src::D2WinMain::IsPointInControl	Source/D2Win/Src/D2WinMain	sourcemap	34	34	0	1.000	MATCH		66	0
+004fa200	004fa33c	D2Win::Src::D2WinMain::FindClosestControlToMouse	Source/D2Win/Src/D2WinMain	sourcemap	141	141	0	1.000	MATCH	2 refs unverified	316	0
+004fa340	004fa40b	D2Win::Src::D2WinMain::InputFormMouseWheel	Source/D2Win/Src/D2WinMain	sourcemap	79	79	0	1.000	MATCH	4 refs unverified	203	0
+004fa410	004fa41f	D2Win::Src::D2WinMain::SetCursorVisible	Source/D2Win/Src/D2WinMain	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
 004fa420	004fa446	D2Win::Src::D2WinMain::SetUnsetFlag0x08	Source/D2Win/Src/D2WinMain	sourcemap	13	13	0	1.000	MATCH	2 refs unverified	38	0
-004fa450	004fa45f	D2Win::Src::D2WinMain::CONTROL_SetEscapeButton	Source/D2Win/Src/D2WinMain	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-004fa460	004fa466	D2Win::Src::D2WinMain::D2WINMAIN_IsMouseButtonDown	Source/D2Win/Src/D2WinMain	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-004fa470	004fa48d	D2Win::Src::D2WinMain::FORMS_SetGlobalFormImage	Source/D2Win/Src/D2WinMain	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	29	0
-004fa490	004fa4a4	D2Win::Src::D2WinMain::CONTROL_GetType	Source/D2Win/Src/D2WinMain	sourcemap	10	10	0	1.000	MATCH		20	0
-004fa4b0	004fa4b6	D2Win::Src::D2WinMain::D2WINMAIN_GetFormImage	Source/D2Win/Src/D2WinMain	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-004fa4c0	004fa4e8	D2Win::Src::D2WinMain::D2WIN_HandleCursorHide	Source/D2Win/Src/D2WinMain	sourcemap	17	17	0	1.000	MATCH	1 refs unverified	40	0
-004fa4f0	004fa51f	D2Win::Src::D2WinMain::D2WIN_HandleMouseLeave	Source/D2Win/Src/D2WinMain	sourcemap	16	16	0	1.000	MATCH	3 refs unverified	47	0
-004fa520	004fa54e	D2Win::Src::D2WinMain::D2GFX_PreSetupBeforeCreatingWindow	Source/D2Win/Src/D2WinMain	sourcemap	18	18	0	1.000	MATCH	1 refs unverified	46	0
+004fa450	004fa45f	D2Win::Src::D2WinMain::ControlSetEscapeButton	Source/D2Win/Src/D2WinMain	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+004fa460	004fa466	D2Win::Src::D2WinMain::IsMouseButtonDown	Source/D2Win/Src/D2WinMain	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+004fa470	004fa48d	D2Win::Src::D2WinMain::FormsSetGlobalFormImage	Source/D2Win/Src/D2WinMain	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	29	0
+004fa490	004fa4a4	D2Win::Src::D2WinMain::ControlGetType	Source/D2Win/Src/D2WinMain	sourcemap	10	10	0	1.000	MATCH		20	0
+004fa4b0	004fa4b6	D2Win::Src::D2WinMain::GetFormImage	Source/D2Win/Src/D2WinMain	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+004fa4c0	004fa4e8	D2Win::Src::D2WinMain::HandleCursorHide	Source/D2Win/Src/D2WinMain	sourcemap	17	17	0	1.000	MATCH	1 refs unverified	40	0
+004fa4f0	004fa51f	D2Win::Src::D2WinMain::HandleMouseLeave	Source/D2Win/Src/D2WinMain	sourcemap	16	16	0	1.000	MATCH	3 refs unverified	47	0
+004fa520	004fa54e	D2Win::Src::D2WinMain::PreSetupBeforeCreatingWindow	Source/D2Win/Src/D2WinMain	sourcemap	18	18	0	1.000	MATCH	1 refs unverified	46	0
 004fa550	004fa582	D2Win::Src::D2WinMain::FreeInGameGFX	Source/D2Win/Src/D2WinMain	sourcemap	11	11	0	1.000	MATCH	2 refs unverified	50	0
 004fa590	004fa6a9	D2Win::Src::D2WinMain::MessagePump	Source/D2Win/Src/D2WinMain	sourcemap	89	89	0	1.000	MATCH	9 refs unverified	281	0
-004fa6b0	004fa75d	D2Win::Src::D2WinMain::MOUSE_CaptureMousePosition	Source/D2Win/Src/D2WinMain	sourcemap	58	58	0	1.000	MATCH	5 refs unverified	173	0
-004fa760	004fa79f	D2Win::Src::D2WinMain::INPUT_FormEscapeKey	Source/D2Win/Src/D2WinMain	sourcemap	25	25	0	1.000	MATCH	2 refs unverified	63	0
+004fa6b0	004fa75d	D2Win::Src::D2WinMain::MouseCaptureMousePosition	Source/D2Win/Src/D2WinMain	sourcemap	58	58	0	1.000	MATCH	5 refs unverified	173	0
+004fa760	004fa79f	D2Win::Src::D2WinMain::InputFormEscapeKey	Source/D2Win/Src/D2WinMain	sourcemap	25	25	0	1.000	MATCH	2 refs unverified	63	0
 004fa7a0	004fa833	D2Win::Src::D2WinMain::TakeScreenshot	Source/D2Win/Src/D2WinMain	sourcemap	52	52	0	1.000	MATCH	2 refs unverified	147	0
-004fa840	004fa85d	D2Win::Src::D2WinMain::D2WIN_TakeScreenshotMsgHandler	Source/D2Win/Src/D2WinMain	sourcemap	8	8	0	1.000	MATCH		29	0
-004fa860	004fa9a4	D2Win::Src::D2WinMain::INPUT_FormMouseHandler	Source/D2Win/Src/D2WinMain	sourcemap	98	98	0	1.000	MATCH	12 refs unverified	302	0
-004fa9b0	004faa3e	D2Win::Src::D2WinArchive::IMAGE_LoadDC6	Source/D2Win/Src/D2WinArchive	sourcemap	54	54	0	1.000	MATCH		139	0
-004faa40	004faad2	D2Win::Src::D2WinArchive::D2WINARCHIVE_LoadImageFromArchive	Source/D2Win/Src/D2WinArchive	sourcemap	57	57	0	1.000	MATCH		146	0
-004faae0	004faaff	D2Win::Src::D2WinArchive::IMAGE_FreeImage	Source/D2Win/Src/D2WinArchive	sourcemap	13	13	0	1.000	MATCH		31	0
-004fab00	004fab23	D2Win::Src::D2WinArchive::MessageBoxA_InsertExpansionDisc	Source/D2Win/Src/D2WinArchive	sourcemap	11	11	0	1.000	MATCH		35	0
-004fab30	004fab53	D2Win::Src::D2WinArchive::MessageBoxA_InsertPlayDisc	Source/D2Win/Src/D2WinArchive	sourcemap	11	11	0	1.000	MATCH		35	0
-004fab60	004fab83	D2Win::Src::D2WinArchive::Unreferenced_004fab60	Source/D2Win/Src/D2WinArchive	sourcemap	11	11	0	1.000	MATCH		35	0
-004fab90	004fac74	D2Win::Src::D2WinArchive::MPQ_LoadAllDataMpqFiles	Source/D2Win/Src/D2WinArchive	sourcemap	60	60	0	1.000	MATCH	11 refs unverified	228	0
-004fac80	004fac83	D2Win::Src::D2WinArchive::ReturnZero	Source/D2Win/Src/D2WinArchive	sourcemap	2	2	0	1.000	MATCH		3	0
-004fac90	004fad10	D2Win::Src::D2WinArchive::D2WINARCHIVE_GetArchiveHandle	Source/D2Win/Src/D2WinArchive	sourcemap	41	41	0	1.000	MATCH		128	0
-004fad10	004fad6f	D2Win::Src::D2WinArchive::MPQ_LoadVideoMpqFiles	Source/D2Win/Src/D2WinArchive	sourcemap	38	38	0	1.000	MATCH	2 refs unverified	95	0
-004fad70	004fadf3	D2Win::Src::D2WinArchive::MPQ_UnloadAllMediaMpqFiles	Source/D2Win/Src/D2WinArchive	sourcemap	34	34	0	1.000	MATCH	12 refs unverified	131	0
-004fae00	004faeb1	D2Win::Src::D2WinArchive::MPQ_UnloadAllDataMpqFiles	Source/D2Win/Src/D2WinArchive	sourcemap	44	44	0	1.000	MATCH	16 refs unverified	177	0
-004faec0	004fb008	D2Win::Src::D2WinArchive::MPQ_LoadAllMediaMpqFiles	Source/D2Win/Src/D2WinArchive	sourcemap	91	91	0	1.000	MATCH	15 refs unverified	328	0
-004fb010	004fb0b2	D2Win::Src::D2WinPalette::D2WINPALETTE_LoadPalettes	Source/D2Win/Src/D2WinPalette	sourcemap	34	34	0	1.000	MATCH	14 refs unverified	159	0
-004fb0c0	004fb0cb	D2Win::Src::D2WinPalette::D2WINPAL_GetActPalettePointer	Source/D2Win/Src/D2WinPalette	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	11	0
-004fb0d0	004fb130	D2Win::Src::D2WinPalette::DRAW_SetOrReloadPalleteMain	Source/D2Win/Src/D2WinPalette	sourcemap	23	23	0	1.000	MATCH	9 refs unverified	96	0
-004fb130	004fb17f	D2Win::Src::D2WinPalette::D2WINPALETTE_SetPaletteIndex	Source/D2Win/Src/D2WinPalette	sourcemap	16	16	0	1.000	MATCH	8 refs unverified	79	0
-004fb180	004fb1a5	D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete	Source/D2Win/Src/D2WinPalette	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	37	0
-004fb1b0	004fb1bb	D2Win::Src::D2WinPalette::Unreferenced_004fb1b0	Source/D2Win/Src/D2WinPalette	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
-004fb1c0	004fb1d4	D2Win::Src::D2WinPalette::D2WINPAL_CopyPalette	Source/D2Win/Src/D2WinPalette	sourcemap	6	6	0	1.000	MATCH	2 refs unverified	20	0
-004fb1e0	004fb479	D2Win::Src::D2WinPalette::D2WINPAL_LoadPaletteFiles	Source/D2Win/Src/D2WinPalette	sourcemap	178	178	0	1.000	MATCH	26 refs unverified	642	0
-004fb480	004fb500	D2Win::Src::D2WinPalette::D2WINPAL_LoadActPalette	Source/D2Win/Src/D2WinPalette	sourcemap	39	39	0	1.000	MATCH	1 refs unverified	128	0
+004fa840	004fa85d	D2Win::Src::D2WinMain::TakeScreenshotMsgHandler	Source/D2Win/Src/D2WinMain	sourcemap	8	8	0	1.000	MATCH		29	0
+004fa860	004fa9a4	D2Win::Src::D2WinMain::InputFormMouseHandler	Source/D2Win/Src/D2WinMain	sourcemap	98	98	0	1.000	MATCH	12 refs unverified	302	0
+004fa9b0	004faa3e	D2Win::Src::D2WinArchive::ImageLoadDC6	Source/D2Win/Src/D2WinArchive	sourcemap	54	54	0	1.000	MATCH		139	0
+004faa40	004faad2	D2Win::Src::D2WinArchive::LoadImageFromArchive	Source/D2Win/Src/D2WinArchive	sourcemap	57	57	0	1.000	MATCH		146	0
+004faae0	004faaff	D2Win::Src::D2WinArchive::ImageFreeImage	Source/D2Win/Src/D2WinArchive	sourcemap	13	13	0	1.000	MATCH		31	0
+004fab00	004fab23	D2Win::Src::D2WinArchive::MessageBoxAInsertExpansionDisc	Source/D2Win/Src/D2WinArchive	sourcemap	11	11	0	1.000	MATCH		35	0
+004fab30	004fab53	D2Win::Src::D2WinArchive::MessageBoxAInsertPlayDisc	Source/D2Win/Src/D2WinArchive	sourcemap	11	11	0	1.000	MATCH		35	0
+004fab60	004fab83	D2Win::Src::D2WinArchive::MessageBoxAInsertCinematicsDisc	Source/D2Win/Src/D2WinArchive	sourcemap	11	11	0	1.000	MATCH		35	0
+004fab90	004fac74	D2Win::Src::D2WinArchive::MPQLoadAllDataMpqFiles	Source/D2Win/Src/D2WinArchive	sourcemap	60	60	0	1.000	MATCH	11 refs unverified	228	0
+004fac80	004fac83	D2Win::Src::D2WinArchive::GetMemoryPool	Source/D2Win/Src/D2WinArchive	sourcemap	2	2	0	1.000	MATCH		3	0
+004fac90	004fad10	D2Win::Src::D2WinArchive::GetArchiveHandle	Source/D2Win/Src/D2WinArchive	sourcemap	41	41	0	1.000	MATCH		128	0
+004fad10	004fad6f	D2Win::Src::D2WinArchive::MPQLoadVideoMpqFiles	Source/D2Win/Src/D2WinArchive	sourcemap	38	38	0	1.000	MATCH	2 refs unverified	95	0
+004fad70	004fadf3	D2Win::Src::D2WinArchive::MPQUnloadAllMediaMpqFiles	Source/D2Win/Src/D2WinArchive	sourcemap	34	34	0	1.000	MATCH	12 refs unverified	131	0
+004fae00	004faeb1	D2Win::Src::D2WinArchive::MPQUnloadAllDataMpqFiles	Source/D2Win/Src/D2WinArchive	sourcemap	44	44	0	1.000	MATCH	16 refs unverified	177	0
+004faec0	004fb008	D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles	Source/D2Win/Src/D2WinArchive	sourcemap	91	91	0	1.000	MATCH	15 refs unverified	328	0
+004fb010	004fb0b2	D2Win::Src::D2WinPalette::LoadPalettes	Source/D2Win/Src/D2WinPalette	sourcemap	34	34	0	1.000	MATCH	14 refs unverified	159	0
+004fb0c0	004fb0cb	D2Win::Src::D2WinPalette::GetActPalettePointer	Source/D2Win/Src/D2WinPalette	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	11	0
+004fb0d0	004fb130	D2Win::Src::D2WinPalette::DrawSetOrReloadPalleteMain	Source/D2Win/Src/D2WinPalette	sourcemap	23	23	0	1.000	MATCH	9 refs unverified	96	0
+004fb130	004fb17f	D2Win::Src::D2WinPalette::SetPaletteIndex	Source/D2Win/Src/D2WinPalette	sourcemap	16	16	0	1.000	MATCH	8 refs unverified	79	0
+004fb180	004fb1a5	D2Win::Src::D2WinPalette::GetColorFromCurrentPallete	Source/D2Win/Src/D2WinPalette	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	37	0
+004fb1b0	004fb1bb	D2Win::Src::D2WinPalette::ApplyCurrentPalette	Source/D2Win/Src/D2WinPalette	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	11	0
+004fb1c0	004fb1d4	D2Win::Src::D2WinPalette::CopyPalette	Source/D2Win/Src/D2WinPalette	sourcemap	6	6	0	1.000	MATCH	2 refs unverified	20	0
+004fb1e0	004fb479	D2Win::Src::D2WinPalette::LoadPaletteFiles	Source/D2Win/Src/D2WinPalette	sourcemap	178	178	0	1.000	MATCH	26 refs unverified	642	0
+004fb480	004fb500	D2Win::Src::D2WinPalette::LoadActPalette	Source/D2Win/Src/D2WinPalette	sourcemap	39	39	0	1.000	MATCH	1 refs unverified	128	0
 004fb500	004fb588	D2Win::Src::D2WinPalette::LoadPalette	Source/D2Win/Src/D2WinPalette	sourcemap	41	41	0	1.000	MATCH		136	0
-004fb590	004fb597	D2Win::Src::D2WinPalette::D2WINTEXTBOX_SetCompactLineSpacing	Source/D2Win/Src/D2WinPalette	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
-004fb5a0	004fb698	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ComputeLineSpacingForLanguage	Source/D2Win/Src/D2WinTextBox	sourcemap	72	72	0	1.000	MATCH	11 refs unverified	248	0
-004fb6a0	004fb73e	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines	Source/D2Win/Src/D2WinTextBox	sourcemap	61	61	0	0.984	MATCH	1 refs unverified	158	0
-004fb740	004fb78a	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLinePadding	Source/D2Win/Src/D2WinTextBox	sourcemap	22	22	0	0.955	MATCH	1 refs unverified	74	0
-004fb790	004fb870	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineCellTextW	Source/D2Win/Src/D2WinTextBox	sourcemap	72	72	0	0.986	MATCH	1 refs unverified	224	0
-004fb870	004fb90a	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearLineRow	Source/D2Win/Src/D2WinTextBox	sourcemap	55	55	0	0.982	MATCH	1 refs unverified	154	0
-004fb910	004fb943	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetLineCount	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	51	0
-004fb950	004fb983	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetScrollPosition	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	51	0
-004fb990	004fb9c3	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLine	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	51	0
-004fb9d0	004fba29	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetSelectedLine	Source/D2Win/Src/D2WinTextBox	sourcemap	33	33	0	0.970	MATCH	1 refs unverified	89	0
-004fba30	004fbaa4	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine	Source/D2Win/Src/D2WinTextBox	sourcemap	43	43	0	0.977	MATCH	1 refs unverified	116	0
-004fbab0	004fbb25	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetVisibleLineCount	Source/D2Win/Src/D2WinTextBox	sourcemap	38	38	0	0.974	MATCH	1 refs unverified	117	0
-004fbb30	004fbb8a	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLineText	Source/D2Win/Src/D2WinTextBox	sourcemap	33	33	0	0.970	MATCH	1 refs unverified	90	0
-004fbb90	004fbc17	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetLineCellValue	Source/D2Win/Src/D2WinTextBox	sourcemap	51	51	0	0.980	MATCH	1 refs unverified	135	0
-004fbc20	004fbc77	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetColumnCount	Source/D2Win/Src/D2WinTextBox	sourcemap	28	28	0	0.964	MATCH	1 refs unverified	87	0
-004fbc80	004fbccd	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetColumnWidth	Source/D2Win/Src/D2WinTextBox	sourcemap	26	26	0	0.962	MATCH	1 refs unverified	77	0
-004fbcd0	004fbd18	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetColumnAlignment	Source/D2Win/Src/D2WinTextBox	sourcemap	24	24	0	0.958	MATCH	1 refs unverified	72	0
-004fbd20	004fbd67	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetLastLineIndex	Source/D2Win/Src/D2WinTextBox	sourcemap	25	25	0	0.960	MATCH	1 refs unverified	71	0
-004fbd70	004fbdc0	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetActive	Source/D2Win/Src/D2WinTextBox	sourcemap	29	29	0	0.966	MATCH	1 refs unverified	80	0
-004fbdc0	004fbde0	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_Unused_HaltLine814	Source/D2Win/Src/D2WinTextBox	sourcemap	9	9	0	0.889	MATCH	1 refs unverified	32	0
-004fbde0	004fbe89	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineColor	Source/D2Win/Src/D2WinTextBox	sourcemap	60	60	0	0.983	MATCH	1 refs unverified	169	0
-004fbe90	004fbed3	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetVisibleLinesFromScroll	Source/D2Win/Src/D2WinTextBox	sourcemap	23	23	0	0.957	MATCH	1 refs unverified	67	0
-004fbee0	004fbf2b	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_TruncateStringToFitWidth	Source/D2Win/Src/D2WinTextBox	sourcemap	33	33	0	1.000	MATCH		75	0
+004fb590	004fb597	D2Win::Src::D2WinPalette::SetCompactLineSpacing	Source/D2Win/Src/D2WinPalette	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
+004fb5a0	004fb698	D2Win::Src::D2WinTextBox::sCalcLineSpacingForLanguage	Source/D2Win/Src/D2WinTextBox	sourcemap	72	72	0	1.000	MATCH	11 refs unverified	248	0
+004fb6a0	004fb73e	D2Win::Src::D2WinTextBox::ClearAllLines	Source/D2Win/Src/D2WinTextBox	sourcemap	61	61	0	0.984	MATCH	1 refs unverified	158	0
+004fb740	004fb78a	D2Win::Src::D2WinTextBox::SetLinePadding	Source/D2Win/Src/D2WinTextBox	sourcemap	22	22	0	0.955	MATCH	1 refs unverified	74	0
+004fb790	004fb870	D2Win::Src::D2WinTextBox::SetLineCellTextW	Source/D2Win/Src/D2WinTextBox	sourcemap	72	72	0	0.986	MATCH	1 refs unverified	224	0
+004fb870	004fb90a	D2Win::Src::D2WinTextBox::ClearLineRow	Source/D2Win/Src/D2WinTextBox	sourcemap	55	55	0	0.982	MATCH	1 refs unverified	154	0
+004fb910	004fb943	D2Win::Src::D2WinTextBox::GetLineCount	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	51	0
+004fb950	004fb983	D2Win::Src::D2WinTextBox::GetScrollPosition	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	51	0
+004fb990	004fb9c3	D2Win::Src::D2WinTextBox::GetSelectedLine	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	51	0
+004fb9d0	004fba29	D2Win::Src::D2WinTextBox::SetSelectedLine	Source/D2Win/Src/D2WinTextBox	sourcemap	33	33	0	0.970	MATCH	1 refs unverified	89	0
+004fba30	004fbaa4	D2Win::Src::D2WinTextBox::ScrollToLine	Source/D2Win/Src/D2WinTextBox	sourcemap	43	43	0	0.977	MATCH	1 refs unverified	116	0
+004fbab0	004fbb25	D2Win::Src::D2WinTextBox::GetVisibleLineCount	Source/D2Win/Src/D2WinTextBox	sourcemap	38	38	0	0.974	MATCH	1 refs unverified	117	0
+004fbb30	004fbb8a	D2Win::Src::D2WinTextBox::GetSelectedLineText	Source/D2Win/Src/D2WinTextBox	sourcemap	33	33	0	0.970	MATCH	1 refs unverified	90	0
+004fbb90	004fbc17	D2Win::Src::D2WinTextBox::GetLineCellValue	Source/D2Win/Src/D2WinTextBox	sourcemap	51	51	0	0.980	MATCH	1 refs unverified	135	0
+004fbc20	004fbc77	D2Win::Src::D2WinTextBox::SetColumnCount	Source/D2Win/Src/D2WinTextBox	sourcemap	28	28	0	0.964	MATCH	1 refs unverified	87	0
+004fbc80	004fbccd	D2Win::Src::D2WinTextBox::SetColumnWidth	Source/D2Win/Src/D2WinTextBox	sourcemap	26	26	0	0.962	MATCH	1 refs unverified	77	0
+004fbcd0	004fbd18	D2Win::Src::D2WinTextBox::SetColumnAlignment	Source/D2Win/Src/D2WinTextBox	sourcemap	24	24	0	0.958	MATCH	1 refs unverified	72	0
+004fbd20	004fbd67	D2Win::Src::D2WinTextBox::GetLastLineIndex	Source/D2Win/Src/D2WinTextBox	sourcemap	25	25	0	0.960	MATCH	1 refs unverified	71	0
+004fbd70	004fbdc0	D2Win::Src::D2WinTextBox::SetActive	Source/D2Win/Src/D2WinTextBox	sourcemap	29	29	0	0.966	MATCH	1 refs unverified	80	0
+004fbdc0	004fbde0	D2Win::Src::D2WinTextBox::HaltLine814	Source/D2Win/Src/D2WinTextBox	sourcemap	9	9	0	0.889	MATCH	1 refs unverified	32	0
+004fbde0	004fbe89	D2Win::Src::D2WinTextBox::SetLineColor	Source/D2Win/Src/D2WinTextBox	sourcemap	60	60	0	0.983	MATCH	1 refs unverified	169	0
+004fbe90	004fbed3	D2Win::Src::D2WinTextBox::sGetVisibleLinesFromScroll	Source/D2Win/Src/D2WinTextBox	sourcemap	23	23	0	0.957	MATCH	1 refs unverified	67	0
+004fbee0	004fbf2b	D2Win::Src::D2WinTextBox::sTruncateStringToFitWidth	Source/D2Win/Src/D2WinTextBox	sourcemap	33	33	0	1.000	MATCH		75	0
 004fbf30	004fc2ed	D2Win::Src::D2WinTextBox::Draw	Source/D2Win/Src/D2WinTextBox	sourcemap	323	323	0	0.997	MATCH	3 refs unverified	950	0
 004fc2f0	004fc3ed	D2Win::Src::D2WinTextBox::Push	Source/D2Win/Src/D2WinTextBox	sourcemap	86	86	0	0.988	MATCH	4 refs unverified	253	0
 004fc3f0	004fc5a0	D2Win::Src::D2WinTextBox::Key	Source/D2Win/Src/D2WinTextBox	sourcemap	144	144	0	0.993	MATCH	3 refs unverified	400	0
-004fc5a0	004fc5da	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetScrollbarMaxValue	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	58	0
-004fc5e0	004fc61a	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetScrollbarMaxRange	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	58	0
-004fc620	004fc65a	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_RefreshScrollbar	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	58	0
-004fc660	004fc69a	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetScrollbarPosition	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	58	0
-004fc6a0	004fc6da	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetScrollbarLinkedTextBox	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	58	0
-004fc6e0	004fc71a	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetScrollbarCallbackB	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	58	0
-004fc720	004fc75a	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetScrollbarStyle	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	58	0
-004fc760	004fc79a	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetScrollbarStyle	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	58	0
+004fc5a0	004fc5da	D2Win::Src::D2WinTextBox::GetScrollbarMaxValue	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	58	0
+004fc5e0	004fc61a	D2Win::Src::D2WinTextBox::SetScrollbarMaxRange	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	58	0
+004fc620	004fc65a	D2Win::Src::D2WinTextBox::RefreshScrollbar	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	58	0
+004fc660	004fc69a	D2Win::Src::D2WinTextBox::SetScrollbarPosition	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	58	0
+004fc6a0	004fc6da	D2Win::Src::D2WinTextBox::SetScrollbarLinkedTextBox	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	58	0
+004fc6e0	004fc71a	D2Win::Src::D2WinTextBox::SetScrollbarCallbackB	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	58	0
+004fc720	004fc75a	D2Win::Src::D2WinTextBox::SetScrollbarStyle	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	58	0
+004fc760	004fc79a	D2Win::Src::D2WinTextBox::GetScrollbarStyle	Source/D2Win/Src/D2WinTextBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	58	0
 004fc7a0	004fc952	D2Win::#0Src::D2WinTextBox	Source/D2Win/Src/D2WinTextBox	sourcemap	140	140	0	1.000	MATCH	3 refs unverified	434	0
-004fc960	004fc9b0	D2Win::Src::D2WinTextBox::FORMS_DestroyD2WinTextBox	Source/D2Win/Src/D2WinTextBox	sourcemap	26	26	0	0.962	MATCH	1 refs unverified	80	0
+004fc960	004fc9b0	D2Win::Src::D2WinTextBox::FormsFreeD2WinTextBox	Source/D2Win/Src/D2WinTextBox	sourcemap	26	26	0	0.962	MATCH	1 refs unverified	80	0
 004fc9b0	004fcc38	D2Win::Src::D2WinTextBox::SetText	Source/D2Win/Src/D2WinTextBox	sourcemap	205	205	0	0.995	MATCH	1 refs unverified	648	0
-004fcc40	004fcd34	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_AddLines	Source/D2Win/Src/D2WinTextBox	sourcemap	81	81	0	0.988	MATCH	1 refs unverified	244	0
-004fcd40	004fcd89	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineCellTextA	Source/D2Win/Src/D2WinTextBox	sourcemap	25	25	0	1.000	MATCH		73	0
-004fcd90	004fcd99	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineCellTextWDirect	Source/D2Win/Src/D2WinTextBox	sourcemap	4	4	0	1.000	MATCH		9	0
-004fcda0	004fcf7e	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_WordWrapAndSetText	Source/D2Win/Src/D2WinTextBox	sourcemap	156	156	0	0.994	MATCH	1 refs unverified	477	0
-004fcf80	004fcfe8	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple	Source/D2Win/Src/D2WinTextBox	sourcemap	34	34	0	0.971	MATCH	1 refs unverified	104	0
-004fcff0	004fd05c	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi	Source/D2Win/Src/D2WinTextBox	sourcemap	35	35	0	0.971	MATCH	1 refs unverified	108	0
-004fd060	004fd06c	D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW	Source/D2Win/Src/D2WinImage	sourcemap	5	5	0	1.000	MATCH		12	0
-004fd070	004fd0ac	D2Win::Src::D2WinImage::D2WINIMAGE_SetCellFileAndHitAreas	Source/D2Win/Src/D2WinImage	sourcemap	20	20	0	0.950	MATCH	1 refs unverified	60	0
-004fd0b0	004fd0ec	D2Win::Src::D2WinImage::D2WINIMAGE_SetPosition	Source/D2Win/Src/D2WinImage	sourcemap	20	20	0	0.950	MATCH	1 refs unverified	60	0
-004fd0f0	004fd0f7	D2Win::Src::D2WinImage::FORMS_DestroyD2WinImage	Source/D2Win/Src/D2WinImage	sourcemap	3	3	0	1.000	MATCH		7	0
-004fd100	004fd107	D2Win::Src::D2WinImage::FORMS_DestroyD2WinImageEx	Source/D2Win/Src/D2WinImage	sourcemap	3	3	0	1.000	MATCH		7	0
-004fd110	004fd163	D2Win::Src::D2WinImage::D2WINIMAGE_SetFrame	Source/D2Win/Src/D2WinImage	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	83	0
-004fd170	004fd1aa	D2Win::Src::D2WinImage::D2WINIMAGE_SetDrawModeSolid	Source/D2Win/Src/D2WinImage	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	58	0
-004fd1b0	004fd1e7	D2Win::Src::D2WinImage::D2WINIMAGE_GetFrameCount	Source/D2Win/Src/D2WinImage	sourcemap	18	18	0	0.944	MATCH	1 refs unverified	55	0
+004fcc40	004fcd34	D2Win::Src::D2WinTextBox::AddLines	Source/D2Win/Src/D2WinTextBox	sourcemap	81	81	0	0.988	MATCH	1 refs unverified	244	0
+004fcd40	004fcd89	D2Win::Src::D2WinTextBox::SetLineCellTextA	Source/D2Win/Src/D2WinTextBox	sourcemap	25	25	0	1.000	MATCH		73	0
+004fcd90	004fcd99	D2Win::Src::D2WinTextBox::SetLineCellTextWDirect	Source/D2Win/Src/D2WinTextBox	sourcemap	4	4	0	1.000	MATCH		9	0
+004fcda0	004fcf7e	D2Win::Src::D2WinTextBox::WordWrapAndSetText	Source/D2Win/Src/D2WinTextBox	sourcemap	156	156	0	0.994	MATCH	1 refs unverified	477	0
+004fcf80	004fcfe8	D2Win::Src::D2WinTextBox::SetTextFromAnsiSimple	Source/D2Win/Src/D2WinTextBox	sourcemap	34	34	0	0.971	MATCH	1 refs unverified	104	0
+004fcff0	004fd05c	D2Win::Src::D2WinTextBox::SetTextFromAnsi	Source/D2Win/Src/D2WinTextBox	sourcemap	35	35	0	0.971	MATCH	1 refs unverified	108	0
+004fd060	004fd06c	D2Win::Src::D2WinImage::SetTextW	Source/D2Win/Src/D2WinImage	sourcemap	5	5	0	1.000	MATCH		12	0
+004fd070	004fd0ac	D2Win::Src::D2WinImage::SetCellFileAndHitAreas	Source/D2Win/Src/D2WinImage	sourcemap	20	20	0	0.950	MATCH	1 refs unverified	60	0
+004fd0b0	004fd0ec	D2Win::Src::D2WinImage::SetPosition	Source/D2Win/Src/D2WinImage	sourcemap	20	20	0	0.950	MATCH	1 refs unverified	60	0
+004fd0f0	004fd0f7	D2Win::Src::D2WinImage::FormsFreeD2WinImage	Source/D2Win/Src/D2WinImage	sourcemap	3	3	0	1.000	MATCH		7	0
+004fd100	004fd107	D2Win::Src::D2WinImage::FormsFreeD2WinImageEx	Source/D2Win/Src/D2WinImage	sourcemap	3	3	0	1.000	MATCH		7	0
+004fd110	004fd163	D2Win::Src::D2WinImage::SetFrame	Source/D2Win/Src/D2WinImage	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	83	0
+004fd170	004fd1aa	D2Win::Src::D2WinImage::SetDrawModeSolid	Source/D2Win/Src/D2WinImage	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	58	0
+004fd1b0	004fd1e7	D2Win::Src::D2WinImage::GetFrameCount	Source/D2Win/Src/D2WinImage	sourcemap	18	18	0	0.944	MATCH	1 refs unverified	55	0
 004fd1f0	004fd338	D2Win::Src::D2WinImage::Draw	Source/D2Win/Src/D2WinImage	bracket	111	111	0	0.991	MATCH	3 refs unverified	328	0
-004fd340	004fd461	D2Win::Src::D2WinImage::D2WinImage_Draw	Source/D2Win/Src/D2WinImage	sourcemap	115	115	0	1.000	MATCH		289	0
+004fd340	004fd461	D2Win::Src::D2WinImage::sD2WinImageDraw	Source/D2Win/Src/D2WinImage	sourcemap	115	115	0	1.000	MATCH		289	0
 004fd470	004fd59b	D2Win::Src::D2WinImage::Draw	Source/D2Win/Src/D2WinImage	bracket	102	102	0	0.990	MATCH	1 refs unverified	293	0
 004fd5a0	004fd5ca	D2Win::Src::D2WinImage::D2WINIMAGE_IsPointInHitArea	Source/D2Win/Src/D2WinImage	sourcemap	20	20	0	1.000	MATCH		42	0
 004fd5d0	004fd6bc	D2Win::Src::D2WinImage::Push	Source/D2Win/Src/D2WinImage	sourcemap	92	92	0	0.989	MATCH	5 refs unverified	236	0
 004fd6c0	004fd762	D2Win::#0Src::D2WinImage	Source/D2Win/Src/D2WinImage	sourcemap	54	54	0	1.000	MATCH	2 refs unverified	162	0
-004fd770	004fd818	D2Win::Src::D2WinImage::D2WINIMAGE_CreateImageEx	Source/D2Win/Src/D2WinImage	sourcemap	58	58	0	1.000	MATCH	2 refs unverified	168	0
-004fd820	004fd827	D2Win::Src::D2WinTimer::FORMS_DestroyD2WinTimer	Source/D2Win/Src/D2WinTimer	sourcemap	3	3	0	1.000	MATCH		7	0
-004fd830	004fd859	D2Win::Src::D2WinTimer::D2WINTIMER_DisableSpaceKey	Source/D2Win/Src/D2WinTimer	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	41	0
+004fd770	004fd818	D2Win::Src::D2WinImage::CreateImageEx	Source/D2Win/Src/D2WinImage	sourcemap	58	58	0	1.000	MATCH	2 refs unverified	168	0
+004fd820	004fd827	D2Win::Src::D2WinTimer::FormsFreeD2WinTimer	Source/D2Win/Src/D2WinTimer	sourcemap	3	3	0	1.000	MATCH		7	0
+004fd830	004fd859	D2Win::Src::D2WinTimer::DisableSpaceKey	Source/D2Win/Src/D2WinTimer	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	41	0
 004fd860	004fd8e6	D2Win::Src::D2WinTimer::DrawEx	Source/D2Win/Src/D2WinTimer	sourcemap	51	51	0	0.980	MATCH	3 refs unverified	134	0
-004fd8f0	004fd96b	D2Win::Src::D2WinTimer::D2WINTIMER_UpdateRepeating	Source/D2Win/Src/D2WinTimer	sourcemap	46	46	0	0.978	MATCH	5 refs unverified	123	0
+004fd8f0	004fd96b	D2Win::Src::D2WinTimer::UpdateRepeating	Source/D2Win/Src/D2WinTimer	sourcemap	46	46	0	0.978	MATCH	5 refs unverified	123	0
 004fd970	004fd9c4	D2Win::Src::D2WinTimer::Key	Source/D2Win/Src/D2WinTimer	sourcemap	29	29	0	0.966	MATCH	1 refs unverified	84	0
 004fd9d0	004fda43	D2Win::#0Src::D2WinTimer	Source/D2Win/Src/D2WinTimer	sourcemap	36	36	0	1.000	MATCH	2 refs unverified	115	0
-004fda50	004fda79	D2Win::Src::D2WinTimer::D2WINTIMER_SetRepeating	Source/D2Win/Src/D2WinTimer	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	41	0
-004fda80	004fda98	D2Win::Src::D2WinEditBox::D2WINEDITBOX_GetTextLength	Source/D2Win/Src/D2WinEditBox	sourcemap	10	10	0	1.000	MATCH		24	0
-004fdaa0	004fdad0	D2Win::Src::D2WinEditBox::FORMS_DestroyD2WinEditBox	Source/D2Win/Src/D2WinEditBox	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	48	0
-004fdad0	004fdb00	D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetFilterCallback	Source/D2Win/Src/D2WinEditBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
-004fdb00	004fdb36	D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetChangeCallback	Source/D2Win/Src/D2WinEditBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	54	0
-004fdb40	004fdba3	D2Win::Src::D2WinEditBox::D2WINEDITBOX_GetClipboardText	Source/D2Win/Src/D2WinEditBox	sourcemap	32	32	0	0.969	MATCH	3 refs unverified	99	0
-004fdbb0	004fdc65	D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetClipboardText	Source/D2Win/Src/D2WinEditBox	sourcemap	61	61	0	1.000	MATCH	6 refs unverified	181	0
-004fdc70	004fdcb5	D2Win::Src::D2WinEditBox::D2WINEDITBOX_HasSelection	Source/D2Win/Src/D2WinEditBox	sourcemap	23	23	0	0.957	MATCH	1 refs unverified	69	0
-004fdcc0	004fdcfe	D2Win::Src::D2WinEditBox::D2WINEDITBOX_ClearSelection	Source/D2Win/Src/D2WinEditBox	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	62	0
-004fdd00	004fdd46	D2Win::Src::D2WinEditBox::D2WINEDITBOX_SelectAll	Source/D2Win/Src/D2WinEditBox	sourcemap	22	22	0	0.955	MATCH	1 refs unverified	70	0
-004fdd50	004fdd83	D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetMaxLength	Source/D2Win/Src/D2WinEditBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	51	0
-004fdd90	004fddc3	D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue	Source/D2Win/Src/D2WinEditBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	51	0
-004fddd0	004fde23	D2Win::Src::D2WinEditBox::D2WINEDITBOX_LinkTabOrder	Source/D2Win/Src/D2WinEditBox	sourcemap	25	25	0	0.960	MATCH	1 refs unverified	83	0
-004fde30	004fdfea	D2Win::Src::D2WinEditBox::D2WINEDITBOX_GetTextHeight	Source/D2Win/Src/D2WinEditBox	sourcemap	135	135	0	0.993	MATCH	1 refs unverified	442	0
-004fdff0	004fe34c	D2Win::Src::D2WinEditBox::D2WINEDITBOX_GetCaretPosition	Source/D2Win/Src/D2WinEditBox	sourcemap	277	277	0	0.996	MATCH	1 refs unverified	855	0
+004fda50	004fda79	D2Win::Src::D2WinTimer::SetRepeating	Source/D2Win/Src/D2WinTimer	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	41	0
+004fda80	004fda98	D2Win::Src::D2WinEditBox::GetTextLength	Source/D2Win/Src/D2WinEditBox	sourcemap	10	10	0	1.000	MATCH		24	0
+004fdaa0	004fdad0	D2Win::Src::D2WinEditBox::FormsFreeD2WinEditBox	Source/D2Win/Src/D2WinEditBox	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	48	0
+004fdad0	004fdb00	D2Win::Src::D2WinEditBox::SetFilterCallback	Source/D2Win/Src/D2WinEditBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
+004fdb00	004fdb36	D2Win::Src::D2WinEditBox::SetChangeCallback	Source/D2Win/Src/D2WinEditBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	54	0
+004fdb40	004fdba3	D2Win::Src::D2WinEditBox::GetClipboardText	Source/D2Win/Src/D2WinEditBox	sourcemap	32	32	0	0.969	MATCH	3 refs unverified	99	0
+004fdbb0	004fdc65	D2Win::Src::D2WinEditBox::SetClipboardText	Source/D2Win/Src/D2WinEditBox	sourcemap	61	61	0	1.000	MATCH	6 refs unverified	181	0
+004fdc70	004fdcb5	D2Win::Src::D2WinEditBox::sHasSelection	Source/D2Win/Src/D2WinEditBox	sourcemap	23	23	0	0.957	MATCH	1 refs unverified	69	0
+004fdcc0	004fdcfe	D2Win::Src::D2WinEditBox::ClearSelection	Source/D2Win/Src/D2WinEditBox	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	62	0
+004fdd00	004fdd46	D2Win::Src::D2WinEditBox::SelectAll	Source/D2Win/Src/D2WinEditBox	sourcemap	22	22	0	0.955	MATCH	1 refs unverified	70	0
+004fdd50	004fdd83	D2Win::Src::D2WinEditBox::SetMaxLength	Source/D2Win/Src/D2WinEditBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	51	0
+004fdd90	004fddc3	D2Win::Src::D2WinEditBox::FormsTextInputGetValue	Source/D2Win/Src/D2WinEditBox	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	51	0
+004fddd0	004fde23	D2Win::Src::D2WinEditBox::LinkTabOrder	Source/D2Win/Src/D2WinEditBox	sourcemap	25	25	0	0.960	MATCH	1 refs unverified	83	0
+004fde30	004fdfea	D2Win::Src::D2WinEditBox::sGetTextHeight	Source/D2Win/Src/D2WinEditBox	sourcemap	135	135	0	0.993	MATCH	1 refs unverified	442	0
+004fdff0	004fe34c	D2Win::Src::D2WinEditBox::sGetCaretPosition	Source/D2Win/Src/D2WinEditBox	sourcemap	277	277	0	0.996	MATCH	1 refs unverified	855	0
 004fe350	004fe3a9	D2Win::Src::D2WinEditBox::Mouse	Source/D2Win/Src/D2WinEditBox	sourcemap	27	27	0	0.963	MATCH	1 refs unverified	89	0
-004fe3b0	004fe708	D2Win::Src::D2WinEditBox::D2WINEDITBOX_PlaceCaretAtPoint	Source/D2Win/Src/D2WinEditBox	sourcemap	259	259	0	0.996	MATCH	3 refs unverified	850	0
+004fe3b0	004fe708	D2Win::Src::D2WinEditBox::PlaceCaretAtPoint	Source/D2Win/Src/D2WinEditBox	sourcemap	259	259	0	0.996	MATCH	3 refs unverified	850	0
 004fe710	004fe770	D2Win::Src::D2WinEditBox::Push	Source/D2Win/Src/D2WinEditBox	sourcemap	33	33	0	0.970	MATCH	3 refs unverified	96	0
-004fe770	004fe78f	D2Win::Src::D2WinEditBox::D2WINEDITBOX_FilterDigitChar	Source/D2Win/Src/D2WinEditBox	sourcemap	14	14	0	1.000	MATCH		31	0
-004fe790	004fe7b7	D2Win::Src::D2WinEditBox::D2WINEDITBOX_FilterLetterChar	Source/D2Win/Src/D2WinEditBox	sourcemap	18	18	0	1.000	MATCH		39	0
-004fe7c0	004fe9e4	D2Win::Src::D2WinEditBox::D2WINEDITBOX_UpdateCursorPosition	Source/D2Win/Src/D2WinEditBox	sourcemap	185	185	0	1.000	MATCH		539	0
-004fe9f0	004fead5	D2Win::Src::D2WinEditBox::D2WINEDITBOX_HandleDelete	Source/D2Win/Src/D2WinEditBox	sourcemap	73	73	0	0.986	MATCH	1 refs unverified	229	0
-004feae0	004ff050	D2Win::Src::D2WinEditBox::D2WINEDITBOX_HandleKeyPress	Source/D2Win/Src/D2WinEditBox	sourcemap	410	410	0	0.998	MATCH	5 refs unverified	1346	0
-004ff050	004ff599	D2Win::Src::D2WinEditBox::D2WINEDITBOX_HandleKeyDown	Source/D2Win/Src/D2WinEditBox	sourcemap	359	359	0	0.997	MATCH	14 refs unverified	1143	0
-004ff5a0	004ff617	D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextWide	Source/D2Win/Src/D2WinEditBox	sourcemap	41	41	0	0.976	MATCH	1 refs unverified	119	0
+004fe770	004fe78f	D2Win::Src::D2WinEditBox::FilterDigitChar	Source/D2Win/Src/D2WinEditBox	sourcemap	14	14	0	1.000	MATCH		31	0
+004fe790	004fe7b7	D2Win::Src::D2WinEditBox::FilterLetterChar	Source/D2Win/Src/D2WinEditBox	sourcemap	18	18	0	1.000	MATCH		39	0
+004fe7c0	004fe9e4	D2Win::Src::D2WinEditBox::sUpdateCursorPosition	Source/D2Win/Src/D2WinEditBox	sourcemap	185	185	0	1.000	MATCH		539	0
+004fe9f0	004fead5	D2Win::Src::D2WinEditBox::sHandleDelete	Source/D2Win/Src/D2WinEditBox	sourcemap	73	73	0	0.986	MATCH	1 refs unverified	229	0
+004feae0	004ff050	D2Win::Src::D2WinEditBox::HandleKeyPress	Source/D2Win/Src/D2WinEditBox	sourcemap	410	410	0	0.998	MATCH	5 refs unverified	1346	0
+004ff050	004ff599	D2Win::Src::D2WinEditBox::HandleKeyDown	Source/D2Win/Src/D2WinEditBox	sourcemap	359	359	0	0.997	MATCH	14 refs unverified	1143	0
+004ff5a0	004ff617	D2Win::Src::D2WinEditBox::SetTextWide	Source/D2Win/Src/D2WinEditBox	sourcemap	41	41	0	0.976	MATCH	1 refs unverified	119	0
 004ff620	004ffbe1	D2Win::Src::D2WinEditBox::Draw	Source/D2Win/Src/D2WinEditBox	sourcemap	437	437	0	0.998	MATCH	3 refs unverified	1473	0
 004ffbf0	004ffe0e	D2Win::Src::D2WinEditBox::PushFlag0x8	Source/D2Win/Src/D2WinEditBox	sourcemap	167	167	0	0.994	MATCH	9 refs unverified	542	0
-004ffe10	004ffe4f	D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextFromAnsi	Source/D2Win/Src/D2WinEditBox	sourcemap	21	21	0	1.000	MATCH		63	0
+004ffe10	004ffe4f	D2Win::Src::D2WinEditBox::SetTextFromAnsi	Source/D2Win/Src/D2WinEditBox	sourcemap	21	21	0	1.000	MATCH		63	0
 004ffe50	005001c1	D2Win::Src::D2WinEditBox::DrawFlag0x8	Source/D2Win/Src/D2WinEditBox	sourcemap	275	275	0	0.996	MATCH	3 refs unverified	881	0
 005001d0	005002fa	D2Win::#0Src::D2WinEditBox	Source/D2Win/Src/D2WinEditBox	sourcemap	88	88	0	1.000	MATCH	2 refs unverified	298	0
-00500300	00500307	D2Win::FORMS_DestroyD2WinAnimImage	Source/D2Win/D2WinAnimImage	sourcemap	3	3	0	1.000	MATCH		7	0
-00500310	00500335	D2Win::D2WINANIMIMAGE_GetCurrentState	Source/D2Win/D2WinAnimImage	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	37	0
-00500340	0050039f	D2Win::D2WINANIMIMAGE_TryAdvanceToPlaying	Source/D2Win/D2WinAnimImage	sourcemap	32	32	0	0.969	MATCH	1 refs unverified	95	0
-005003a0	00500474	D2Win::D2WINANIMIMAGE_HitTest	Source/D2Win/D2WinAnimImage	sourcemap	85	85	0	0.988	MATCH	3 refs unverified	212	0
-00500480	005005a1	D2Win::D2WINANIMIMAGE_UpdateFrame	Source/D2Win/D2WinAnimImage	sourcemap	105	105	0	0.990	MATCH	1 refs unverified	289	0
+00500300	00500307	D2Win::FormsFreeD2WinAnimImage	Source/D2Win/D2WinAnimImage	sourcemap	3	3	0	1.000	MATCH		7	0
+00500310	00500335	D2Win::GetCurrentState	Source/D2Win/D2WinAnimImage	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	37	0
+00500340	0050039f	D2Win::TryAdvanceToPlaying	Source/D2Win/D2WinAnimImage	sourcemap	32	32	0	0.969	MATCH	1 refs unverified	95	0
+005003a0	00500474	D2Win::HitTest	Source/D2Win/D2WinAnimImage	sourcemap	85	85	0	0.988	MATCH	3 refs unverified	212	0
+00500480	005005a1	D2Win::sUpdateFrame	Source/D2Win/D2WinAnimImage	sourcemap	105	105	0	0.990	MATCH	1 refs unverified	289	0
 005005b0	00500782	D2Win::Draw	Source/D2Win/D2WinAnimImage	sourcemap	175	175	0	0.994	MATCH	1 refs unverified	466	0
 00500790	0050080d	D2Win::Push	Source/D2Win/D2WinAnimImage	sourcemap	46	46	0	0.978	MATCH	1 refs unverified	125	0
-00500810	00500849	D2Win::D2WINANIMIMAGE_SetAnimate	Source/D2Win/D2WinAnimImage	sourcemap	18	18	0	0.944	MATCH	1 refs unverified	57	0
+00500810	00500849	D2Win::SetAnimate	Source/D2Win/D2WinAnimImage	sourcemap	18	18	0	0.944	MATCH	1 refs unverified	57	0
 00500850	00500928	D2Win::D2WinAnimImage	Source/D2Win/D2WinAnimImage	sourcemap	72	72	0	1.000	MATCH	2 refs unverified	216	0
-00500930	00500958	D2Win::Src::D2WinButton::FORMS_DestroyD2WinButton	Source/D2Win/Src/D2WinButton	sourcemap	13	13	0	0.923	MATCH	1 refs unverified	40	0
-00500960	00500996	D2Win::Src::D2WinButton::D2WINBUTTON_IsPressed	Source/D2Win/Src/D2WinButton	sourcemap	18	18	0	0.944	MATCH	1 refs unverified	54	0
-005009a0	005009c8	D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed	Source/D2Win/Src/D2WinButton	sourcemap	13	13	0	0.923	MATCH	1 refs unverified	40	0
-005009d0	00500a12	D2Win::Src::D2WinButton::D2WINBUTTON_SetTextWithFont	Source/D2Win/Src/D2WinButton	sourcemap	20	20	0	0.950	MATCH	1 refs unverified	66	0
-00500a20	00500a6d	D2Win::Src::D2WinButton::D2WINBUTTON_SetLocalizedTextWithFont	Source/D2Win/Src/D2WinButton	sourcemap	25	25	0	0.960	MATCH	1 refs unverified	77	0
-00500a70	00500ab0	D2Win::Src::D2WinButton::D2WINBUTTON_SetBounds	Source/D2Win/Src/D2WinButton	sourcemap	21	21	0	0.952	MATCH	1 refs unverified	64	0
-00500ab0	00500b19	D2Win::Src::D2WinButton::D2WINBUTTON_InvokeClickCallback	Source/D2Win/Src/D2WinButton	sourcemap	38	38	0	0.974	MATCH	3 refs unverified	105	0
-00500b20	00500b48	D2Win::Src::D2WinButton::D2WINBUTTON_SetImageIndex	Source/D2Win/Src/D2WinButton	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	40	0
-00500b50	00500be9	D2Win::Src::D2WinButton::D2WINBUTTON_HandleMouseWheel	Source/D2Win/Src/D2WinButton	sourcemap	51	51	0	0.980	MATCH	5 refs unverified	153	0
-00500bf0	00500c1b	D2Win::Src::D2WinButton::D2WINBUTTON_SetCustomData	Source/D2Win/Src/D2WinButton	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	43	0
-00500c20	00500c4b	D2Win::Src::D2WinButton::D2WINBUTTON_IsPointInside	Source/D2Win/Src/D2WinButton	sourcemap	20	20	0	1.000	MATCH		43	0
-00500c50	00500da1	D2Win::Src::D2WinButton::D2WINBUTTON_DrawText	Source/D2Win/Src/D2WinButton	sourcemap	123	123	0	1.000	MATCH		337	0
+00500930	00500958	D2Win::Src::D2WinButton::FormsFreeD2WinButton	Source/D2Win/Src/D2WinButton	sourcemap	13	13	0	0.923	MATCH	1 refs unverified	40	0
+00500960	00500996	D2Win::Src::D2WinButton::IsPressed	Source/D2Win/Src/D2WinButton	sourcemap	18	18	0	0.944	MATCH	1 refs unverified	54	0
+005009a0	005009c8	D2Win::Src::D2WinButton::SetPressed	Source/D2Win/Src/D2WinButton	sourcemap	13	13	0	0.923	MATCH	1 refs unverified	40	0
+005009d0	00500a12	D2Win::Src::D2WinButton::SetTextWithFont	Source/D2Win/Src/D2WinButton	sourcemap	20	20	0	0.950	MATCH	1 refs unverified	66	0
+00500a20	00500a6d	D2Win::Src::D2WinButton::SetLocalizedTextWithFont	Source/D2Win/Src/D2WinButton	sourcemap	25	25	0	0.960	MATCH	1 refs unverified	77	0
+00500a70	00500ab0	D2Win::Src::D2WinButton::SetBounds	Source/D2Win/Src/D2WinButton	sourcemap	21	21	0	0.952	MATCH	1 refs unverified	64	0
+00500ab0	00500b19	D2Win::Src::D2WinButton::InvokeClickCallback	Source/D2Win/Src/D2WinButton	sourcemap	38	38	0	0.974	MATCH	3 refs unverified	105	0
+00500b20	00500b48	D2Win::Src::D2WinButton::SetImageIndex	Source/D2Win/Src/D2WinButton	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	40	0
+00500b50	00500be9	D2Win::Src::D2WinButton::HandleMouseWheel	Source/D2Win/Src/D2WinButton	sourcemap	51	51	0	0.980	MATCH	5 refs unverified	153	0
+00500bf0	00500c1b	D2Win::Src::D2WinButton::SetCustomData	Source/D2Win/Src/D2WinButton	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	43	0
+00500c20	00500c4b	D2Win::Src::D2WinButton::sIsPointInside	Source/D2Win/Src/D2WinButton	sourcemap	20	20	0	1.000	MATCH		43	0
+00500c50	00500da1	D2Win::Src::D2WinButton::D2WinButtonDrawText	Source/D2Win/Src/D2WinButton	sourcemap	123	123	0	1.000	MATCH		337	0
 00500db0	00501088	D2Win::Src::D2WinButton::Draw	Source/D2Win/Src/D2WinButton	sourcemap	226	226	0	0.996	MATCH	11 refs unverified	728	0
 00501090	0050114e	D2Win::Src::D2WinButton::Push	Source/D2Win/Src/D2WinButton	sourcemap	64	64	0	0.984	MATCH	4 refs unverified	190	0
 00501150	005011e7	D2Win::Src::D2WinButton::Mouse	Source/D2Win/Src/D2WinButton	sourcemap	49	49	0	0.980	MATCH	7 refs unverified	151	0
-005011f0	00501287	D2Win::Src::D2WinButton::D2WINBUTTON_HandleHotkey	Source/D2Win/Src/D2WinButton	sourcemap	53	53	0	0.981	MATCH	4 refs unverified	151	0
+005011f0	00501287	D2Win::Src::D2WinButton::HandleHotkey	Source/D2Win/Src/D2WinButton	sourcemap	53	53	0	0.981	MATCH	4 refs unverified	151	0
 00501290	0050139e	D2Win::#0Src::D2WinButton	Source/D2Win/Src/D2WinButton	sourcemap	85	85	0	1.000	MATCH	2 refs unverified	270	0
-005013a0	00501481	D2Win::Src::D2WinFont::D2WINFONT_BuildFontPath	Source/D2Win/Src/D2WinFont	sourcemap	73	73	0	0.986	MATCH	7 refs unverified	225	0
-00501490	00501574	D2Win::Src::D2WinFont::GetFontTablePath	Source/D2Win/Src/D2WinFont	sourcemap	73	73	0	0.986	MATCH	7 refs unverified	228	0
-00501580	005015ef	D2Win::Src::D2WinFont::InitFontCache	Source/D2Win/Src/D2WinFont	sourcemap	37	37	0	1.000	MATCH	4 refs unverified	111	0
-005015f0	00501648	D2Win::Src::D2WinFont::D2WINFONT_FreeFontCache	Source/D2Win/Src/D2WinFont	sourcemap	23	23	0	1.000	MATCH	4 refs unverified	88	0
-00501650	00501681	D2Win::Src::D2WinFont::FONT_GetCharWidthCallback	Source/D2Win/Src/D2WinFont	sourcemap	13	13	0	1.000	MATCH	3 refs unverified	49	0
-00501690	00501727	D2Win::Src::D2WinFont::D2WINFONT_LookupGlyphEntry	Source/D2Win/Src/D2WinFont	sourcemap	58	58	0	1.000	MATCH	2 refs unverified	151	0
-00501730	005017c2	D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN	Source/D2Win/Src/D2WinFont	sourcemap	57	57	0	1.000	MATCH	1 refs unverified	146	0
-005017d0	00501817	D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidth	Source/D2Win/Src/D2WinFont	sourcemap	32	32	0	1.000	MATCH	1 refs unverified	71	0
-00501820	00501832	D2Win::Src::D2WinFont::DRAW_text0	Source/D2Win/Src/D2WinFont	sourcemap	7	7	0	1.000	MATCH		18	0
-00501840	0050190b	D2Win::Src::D2WinFont::TEXT_CalculateTextWidth	Source/D2Win/Src/D2WinFont	sourcemap	75	75	0	0.987	MATCH	5 refs unverified	203	0
-00501910	005019be	D2Win::Src::D2WinFont::D2WINFONT_GetFirstLinePixelWidth	Source/D2Win/Src/D2WinFont	sourcemap	64	64	0	0.984	MATCH	5 refs unverified	174	0
-005019c0	00501a37	D2Win::Src::D2WinFont::TEXT_CalculateTextHeight	Source/D2Win/Src/D2WinFont	sourcemap	37	37	0	0.973	MATCH	4 refs unverified	119	0
-00501a40	00501a54	D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight	Source/D2Win/Src/D2WinFont	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	20	0
-00501a60	00501a7d	D2Win::Src::D2WinFont::D2WINFONT_DrawSolidRectFromBottomLeft	Source/D2Win/Src/D2WinFont	sourcemap	15	15	0	1.000	MATCH		29	0
-00501a80	00501c2c	D2Win::Src::D2WinFont::D2WINFONT_DrawWideString	Source/D2Win/Src/D2WinFont	sourcemap	143	143	0	1.000	MATCH	7 refs unverified	428	0
-00501c30	00501de4	D2Win::Src::D2WinFont::D2WINFONT_DrawWideStringWithDrawMode	Source/D2Win/Src/D2WinFont	sourcemap	145	145	0	1.000	MATCH	6 refs unverified	436	0
-00501df0	00501fd9	D2Win::Src::D2WinFont::D2WINFONT_DrawVerticalCroppedText	Source/D2Win/Src/D2WinFont	sourcemap	159	159	0	1.000	MATCH	10 refs unverified	482	0
-00501fe0	00502183	D2Win::Src::D2WinFont::D2WINFONT_DrawTickerText	Source/D2Win/Src/D2WinFont	sourcemap	137	137	0	1.000	MATCH	6 refs unverified	419	0
-00502190	00502273	D2Win::Src::D2WinFont::D2WINFONT_DrawWideStringSimple	Source/D2Win/Src/D2WinFont	sourcemap	80	80	0	1.000	MATCH	4 refs unverified	227	0
-00502280	005022eb	D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes	Source/D2Win/Src/D2WinFont	sourcemap	32	32	0	1.000	MATCH	7 refs unverified	107	0
-005022f0	00502311	D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField	Source/D2Win/Src/D2WinFont	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	33	0
-00502320	00502357	D2Win::Src::D2WinFont::DRAW_text	Source/D2Win/Src/D2WinFont	sourcemap	28	28	0	1.000	MATCH		55	0
-00502360	0050239a	D2Win::Src::D2WinFont::D2WINFONT_DrawTextWithOptionalBackground	Source/D2Win/Src/D2WinFont	sourcemap	29	29	0	1.000	MATCH		58	0
-005023a0	005023af	D2Win::Src::D2WinFont::D2WINFONT_DrawWideStringSimpleThunk	Source/D2Win/Src/D2WinFont	sourcemap	6	6	0	1.000	MATCH		15	0
-005023b0	0050247f	D2Win::Src::D2WinFont::D2WINFONT_DrawTextWithBackgroundRect	Source/D2Win/Src/D2WinFont	sourcemap	86	86	0	1.000	MATCH	2 refs unverified	207	0
-00502480	0050251b	D2Win::Src::D2WinFont::D2WINFONT_DrawTextWithSimpleBackground	Source/D2Win/Src/D2WinFont	sourcemap	66	66	0	1.000	MATCH	2 refs unverified	155	0
-00502520	00502542	D2Win::Src::D2WinFont::TEXT_CalcTextDimensions	Source/D2Win/Src/D2WinFont	sourcemap	16	16	0	1.000	MATCH		34	0
-00502550	005025b9	D2Win::Src::D2WinFont::D2WINFONT_IsFontCharacterValid	Source/D2Win/Src/D2WinFont	sourcemap	35	33	0	0.765	OUR-2		84	12
-005025c0	0050267a	D2Win::Src::D2WinFont::D2WINFONT_DrawTextWithOffsetBackground	Source/D2Win/Src/D2WinFont	sourcemap	77	77	0	1.000	MATCH	2 refs unverified	186	0
-00502680	00502748	D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen	Source/D2Win/Src/D2WinFont	sourcemap	85	85	0	1.000	MATCH		197	0
-00502750	00502894	D2Win::Src::D2WinFont::D2WINFONT_DrawTextWithProgressBar	Source/D2Win/Src/D2WinFont	sourcemap	130	130	0	1.000	MATCH	4 refs unverified	324	0
-005028a0	005028da	D2Win::Src::D2WinFont::D2WINFONT_FreeWordWrapList	Source/D2Win/Src/D2WinFont	sourcemap	22	22	0	1.000	MATCH		58	0
-005028e0	00502962	D2Win::Src::D2WinFont::D2WINFONT_AllocWordWrapNode	Source/D2Win/Src/D2WinFont	sourcemap	45	45	0	1.000	MATCH		130	0
-00502970	00502c3c	D2Win::Src::D2WinFont::D2WINFONT_WordWrapString	Source/D2Win/Src/D2WinFont	sourcemap	246	246	0	1.000	MATCH		708	0
-00502c40	00502c52	D2Win::Src::D2WinFont::Unreferenced_00502c40	Source/D2Win/Src/D2WinFont	sourcemap	9	9	0	1.000	MATCH		18	0
-00502c60	00502ee4	D2Win::Src::D2WinFont::D2WINFONT_InitFontSystem	Source/D2Win/Src/D2WinFont	sourcemap	122	122	0	0.943	MATCH	52 refs unverified	614	0
+005013a0	00501481	D2Win::Src::D2WinFont::sBuildFontPath	Source/D2Win/Src/D2WinFont	sourcemap	73	73	0	0.986	MATCH	7 refs unverified	225	0
+00501490	00501574	D2Win::Src::D2WinFont::sGetFontTablePath	Source/D2Win/Src/D2WinFont	sourcemap	73	73	0	0.986	MATCH	7 refs unverified	228	0
+00501580	005015ef	D2Win::Src::D2WinFont::sInitFontCache	Source/D2Win/Src/D2WinFont	sourcemap	37	37	0	1.000	MATCH	4 refs unverified	111	0
+005015f0	00501648	D2Win::Src::D2WinFont::FreeFontCache	Source/D2Win/Src/D2WinFont	sourcemap	23	23	0	1.000	MATCH	4 refs unverified	88	0
+00501650	00501681	D2Win::Src::D2WinFont::FontGetCharWidthCallback	Source/D2Win/Src/D2WinFont	sourcemap	13	13	0	1.000	MATCH	3 refs unverified	49	0
+00501690	00501727	D2Win::Src::D2WinFont::FindGlyphEntry	Source/D2Win/Src/D2WinFont	sourcemap	58	58	0	1.000	MATCH	2 refs unverified	151	0
+00501730	005017c2	D2Win::Src::D2WinFont::GetStringPixelWidthN	Source/D2Win/Src/D2WinFont	sourcemap	57	57	0	1.000	MATCH	1 refs unverified	146	0
+005017d0	00501817	D2Win::Src::D2WinFont::GetStringPixelWidth	Source/D2Win/Src/D2WinFont	sourcemap	32	32	0	1.000	MATCH	1 refs unverified	71	0
+00501820	00501832	D2Win::Src::D2WinFont::DrawText0	Source/D2Win/Src/D2WinFont	sourcemap	7	7	0	1.000	MATCH		18	0
+00501840	0050190b	D2Win::Src::D2WinFont::sTextCalcTextWidth	Source/D2Win/Src/D2WinFont	sourcemap	75	75	0	0.987	MATCH	5 refs unverified	203	0
+00501910	005019be	D2Win::Src::D2WinFont::sGetFirstLinePixelWidth	Source/D2Win/Src/D2WinFont	sourcemap	64	64	0	0.984	MATCH	5 refs unverified	174	0
+005019c0	00501a37	D2Win::Src::D2WinFont::sTextCalcTextHeight	Source/D2Win/Src/D2WinFont	sourcemap	37	37	0	0.973	MATCH	4 refs unverified	119	0
+00501a40	00501a54	D2Win::Src::D2WinFont::GetCurrentFontHeight	Source/D2Win/Src/D2WinFont	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	20	0
+00501a60	00501a7d	D2Win::Src::D2WinFont::sDrawSolidRectFromBottomLeft	Source/D2Win/Src/D2WinFont	sourcemap	15	15	0	1.000	MATCH		29	0
+00501a80	00501c2c	D2Win::Src::D2WinFont::sDrawWideString	Source/D2Win/Src/D2WinFont	sourcemap	143	143	0	1.000	MATCH	7 refs unverified	428	0
+00501c30	00501de4	D2Win::Src::D2WinFont::sDrawWideStringWithDrawMode	Source/D2Win/Src/D2WinFont	sourcemap	145	145	0	1.000	MATCH	6 refs unverified	436	0
+00501df0	00501fd9	D2Win::Src::D2WinFont::DrawVerticalCroppedText	Source/D2Win/Src/D2WinFont	sourcemap	159	159	0	1.000	MATCH	10 refs unverified	482	0
+00501fe0	00502183	D2Win::Src::D2WinFont::DrawTickerText	Source/D2Win/Src/D2WinFont	sourcemap	137	137	0	1.000	MATCH	6 refs unverified	419	0
+00502190	00502273	D2Win::Src::D2WinFont::sDrawWideStringSimple	Source/D2Win/Src/D2WinFont	sourcemap	80	80	0	1.000	MATCH	4 refs unverified	227	0
+00502280	005022eb	D2Win::Src::D2WinFont::TextTooltipSetAttributes	Source/D2Win/Src/D2WinFont	sourcemap	32	32	0	1.000	MATCH	7 refs unverified	107	0
+005022f0	00502311	D2Win::Src::D2WinFont::SetTooltipAttributesWithCustomField	Source/D2Win/Src/D2WinFont	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	33	0
+00502320	00502357	D2Win::Src::D2WinFont::D2WinFontDrawText	Source/D2Win/Src/D2WinFont	sourcemap	28	28	0	1.000	MATCH		55	0
+00502360	0050239a	D2Win::Src::D2WinFont::DrawTextWithOptionalBackground	Source/D2Win/Src/D2WinFont	sourcemap	29	29	0	1.000	MATCH		58	0
+005023a0	005023af	D2Win::Src::D2WinFont::DrawWideStringSimpleThunk	Source/D2Win/Src/D2WinFont	sourcemap	6	6	0	1.000	MATCH		15	0
+005023b0	0050247f	D2Win::Src::D2WinFont::DrawTextWithBackgroundRect	Source/D2Win/Src/D2WinFont	sourcemap	86	86	0	1.000	MATCH	2 refs unverified	207	0
+00502480	0050251b	D2Win::Src::D2WinFont::DrawTextWithSimpleBackground	Source/D2Win/Src/D2WinFont	sourcemap	66	66	0	1.000	MATCH	2 refs unverified	155	0
+00502520	00502542	D2Win::Src::D2WinFont::TextCalcTextDimensions	Source/D2Win/Src/D2WinFont	sourcemap	16	16	0	1.000	MATCH		34	0
+00502550	005025b9	D2Win::Src::D2WinFont::IsFontCharacterValid	Source/D2Win/Src/D2WinFont	sourcemap	35	33	0	0.765	OUR-2		84	12
+005025c0	0050267a	D2Win::Src::D2WinFont::DrawTextWithOffsetBackground	Source/D2Win/Src/D2WinFont	sourcemap	77	77	0	1.000	MATCH	2 refs unverified	186	0
+00502680	00502748	D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen	Source/D2Win/Src/D2WinFont	sourcemap	85	85	0	1.000	MATCH		197	0
+00502750	00502894	D2Win::Src::D2WinFont::DrawTextWithProgressBar	Source/D2Win/Src/D2WinFont	sourcemap	130	130	0	1.000	MATCH	4 refs unverified	324	0
+005028a0	005028da	D2Win::Src::D2WinFont::FreeWordWrapList	Source/D2Win/Src/D2WinFont	sourcemap	22	22	0	1.000	MATCH		58	0
+005028e0	00502962	D2Win::Src::D2WinFont::AllocWordWrapNode	Source/D2Win/Src/D2WinFont	sourcemap	45	45	0	1.000	MATCH		130	0
+00502970	00502c3c	D2Win::Src::D2WinFont::WordWrapString	Source/D2Win/Src/D2WinFont	sourcemap	246	246	0	1.000	MATCH		708	0
+00502c40	00502c52	D2Win::Src::D2WinFont::Unknown1	Source/D2Win/Src/D2WinFont	sourcemap	9	9	0	1.000	MATCH		18	0
+00502c60	00502ee4	D2Win::Src::D2WinFont::InitFontSystem	Source/D2Win/Src/D2WinFont	sourcemap	122	122	0	0.943	MATCH	52 refs unverified	614	0
 00502ef0	00502ff9	D2Win::Src::D2WinFont::SetAndReturnLastFont	Source/D2Win/Src/D2WinFont	sourcemap	83	83	0	1.000	MATCH	14 refs unverified	265	0
-00503000	005031c8	D2Win::Src::D2WinFont::Draw_UnitNameUnderCursor	Source/D2Win/Src/D2WinFont	sourcemap	159	159	0	1.000	MATCH	17 refs unverified	456	0
-005031d0	00503214	D2Win::Src::D2Comp::D2COMP_PadStringTo4Chars	Source/D2Win/Src/D2Comp	sourcemap	29	29	0	1.000	MATCH		68	0
-00503220	00503244	D2Win::Src::D2Comp::D2COMP_AssertNotNull	Source/D2Win/Src/D2Comp	sourcemap	11	11	0	0.909	MATCH	1 refs unverified	36	0
-00503250	005032a1	D2Win::Src::D2Comp::D2COMP_LoadAndValidateCOFFile	Source/D2Win/Src/D2Comp	sourcemap	25	25	0	0.960	MATCH	1 refs unverified	81	0
-005032b0	00503304	D2Win::Src::D2Comp::D2COMP_ValidateCOFLayerData	Source/D2Win/Src/D2Comp	sourcemap	29	29	0	0.966	MATCH	1 refs unverified	84	0
+00503000	005031c8	D2Win::Src::D2WinFont::DrawUnitNameUnderCursor	Source/D2Win/Src/D2WinFont	sourcemap	159	159	0	1.000	MATCH	17 refs unverified	456	0
+005031d0	00503214	D2Win::Src::D2Comp::sPadStringTo4Chars	Source/D2Win/Src/D2Comp	sourcemap	29	29	0	1.000	MATCH		68	0
+00503220	00503244	D2Win::Src::D2Comp::sAssertNotNull	Source/D2Win/Src/D2Comp	sourcemap	11	11	0	0.909	MATCH	1 refs unverified	36	0
+00503250	005032a1	D2Win::Src::D2Comp::sLoadAndCheckCOFFile	Source/D2Win/Src/D2Comp	sourcemap	25	25	0	0.960	MATCH	1 refs unverified	81	0
+005032b0	00503304	D2Win::Src::D2Comp::sCheckCOFLayerData	Source/D2Win/Src/D2Comp	sourcemap	29	29	0	0.966	MATCH	1 refs unverified	84	0
 00503310	0050333d	D2Win::Src::D2Comp::D2COMP_FindCOFCacheEntry	Source/D2Win/Src/D2Comp	sourcemap	17	17	0	1.000	MATCH	1 refs unverified	45	0
-00503340	00503404	D2Win::Src::D2Comp::D2COMP_FindOrAllocCOFCacheEntry	Source/D2Win/Src/D2Comp	sourcemap	64	64	0	0.984	MATCH	4 refs unverified	196	0
-00503410	005034ac	D2Win::Src::D2Comp::D2COMP_ReleaseCOFCacheEntry	Source/D2Win/Src/D2Comp	sourcemap	52	52	0	0.981	MATCH	3 refs unverified	156	0
-005034b0	005035ea	D2Win::Src::D2Comp::D2COMP_BuildCOFFilePath	Source/D2Win/Src/D2Comp	sourcemap	111	111	0	0.991	MATCH	4 refs unverified	314	0
-005035f0	00503636	D2Win::Src::D2Comp::D2COMP_FindCOFEntryByModeAndWeapon	Source/D2Win/Src/D2Comp	sourcemap	24	24	0	0.958	MATCH	1 refs unverified	70	0
-00503640	00503738	D2Win::Src::D2Comp::D2COMP_GetOrLoadCOF	Source/D2Win/Src/D2Comp	sourcemap	80	80	0	0.988	MATCH	1 refs unverified	248	0
-00503740	00503895	D2Win::Src::D2Comp::D2COMP_PopulateComponentFromCOF	Source/D2Win/Src/D2Comp	sourcemap	107	107	0	0.991	MATCH	6 refs unverified	341	0
-005038a0	005038c3	D2Win::Src::D2Comp::D2COMP_InitComponentEntry	Source/D2Win/Src/D2Comp	sourcemap	13	13	0	1.000	MATCH		35	0
-005038d0	00503916	D2Win::Src::D2Comp::D2COMP_GetPaletteTransformTable	Source/D2Win/Src/D2Comp	sourcemap	27	27	0	1.000	MATCH	2 refs unverified	70	0
-00503920	0050396f	D2Win::Src::D2Comp::D2COMP_ValidateComponentType	Source/D2Win/Src/D2Comp	sourcemap	25	25	0	0.960	MATCH	2 refs unverified	79	0
-00503970	00503a41	D2Win::Src::D2Comp::D2COMP_LoadLayerSpritesAndCalcHeight	Source/D2Win/Src/D2Comp	sourcemap	72	72	0	0.986	MATCH	1 refs unverified	209	0
-00503a50	00503b9d	D2Win::Src::D2Comp::D2COMP_DrawUnitShadow	Source/D2Win/Src/D2Comp	sourcemap	115	115	0	0.991	MATCH	4 refs unverified	333	0
-00503ba0	00503eb5	D2Win::Src::D2Comp::D2COMP_DrawCompositeUnit	Source/D2Win/Src/D2Comp	sourcemap	249	249	0	0.992	MATCH	22 refs unverified	785	0
-00503ec0	00503f6e	D2Win::Src::D2Comp::D2COMP_TruncateStringToFitWidth	Source/D2Win/Src/D2Comp	sourcemap	57	57	0	1.000	MATCH		174	0
+00503340	00503404	D2Win::Src::D2Comp::sFindOrAllocCOFCacheEntry	Source/D2Win/Src/D2Comp	sourcemap	64	64	0	0.984	MATCH	4 refs unverified	196	0
+00503410	005034ac	D2Win::Src::D2Comp::sReleaseCOFCacheEntry	Source/D2Win/Src/D2Comp	sourcemap	52	52	0	0.981	MATCH	3 refs unverified	156	0
+005034b0	005035ea	D2Win::Src::D2Comp::sBuildCOFFilePath	Source/D2Win/Src/D2Comp	sourcemap	111	111	0	0.991	MATCH	4 refs unverified	314	0
+005035f0	00503636	D2Win::Src::D2Comp::sFindCOFEntryByModeAndWeapon	Source/D2Win/Src/D2Comp	sourcemap	24	24	0	0.958	MATCH	1 refs unverified	70	0
+00503640	00503738	D2Win::Src::D2Comp::sGetOrLoadCOF	Source/D2Win/Src/D2Comp	sourcemap	80	80	0	0.988	MATCH	1 refs unverified	248	0
+00503740	00503895	D2Win::Src::D2Comp::PopulateComponentFromCOF	Source/D2Win/Src/D2Comp	sourcemap	107	107	0	0.991	MATCH	6 refs unverified	341	0
+005038a0	005038c3	D2Win::Src::D2Comp::sInitComponentEntry	Source/D2Win/Src/D2Comp	sourcemap	13	13	0	1.000	MATCH		35	0
+005038d0	00503916	D2Win::Src::D2Comp::GetPaletteTransformTable	Source/D2Win/Src/D2Comp	sourcemap	27	27	0	1.000	MATCH	2 refs unverified	70	0
+00503920	0050396f	D2Win::Src::D2Comp::sCheckComponentType	Source/D2Win/Src/D2Comp	sourcemap	25	25	0	0.960	MATCH	2 refs unverified	79	0
+00503970	00503a41	D2Win::Src::D2Comp::sLoadLayerSpritesAndCalcHeight	Source/D2Win/Src/D2Comp	sourcemap	72	72	0	0.986	MATCH	1 refs unverified	209	0
+00503a50	00503b9d	D2Win::Src::D2Comp::DrawUnitShadow	Source/D2Win/Src/D2Comp	sourcemap	115	115	0	0.991	MATCH	4 refs unverified	333	0
+00503ba0	00503eb5	D2Win::Src::D2Comp::DrawCompositeUnit	Source/D2Win/Src/D2Comp	sourcemap	249	249	0	0.992	MATCH	22 refs unverified	785	0
+00503ec0	00503f6e	D2Win::Src::D2Comp::TruncateStringToFitWidth	Source/D2Win/Src/D2Comp	sourcemap	57	57	0	1.000	MATCH		174	0
 00503f70	00503f9e	D2Win::Src::D2Comp::D2COMP_IsMaleTitleClass	Source/D2Win/Src/D2Comp	sourcemap	8	8	0	1.000	MATCH		28	0
-00503fa0	00504020	D2Win::Src::D2Comp::D2COMP_AddTextLineToLayout	Source/D2Win/Src/D2Comp	sourcemap	47	47	0	0.979	MATCH	1 refs unverified	128	0
-00504020	00504032	D2Win::Src::D2Comp::D2COMP_ZeroBuffer512	Source/D2Win/Src/D2Comp	sourcemap	9	9	0	1.000	MATCH		18	0
-00504040	00504100	D2Win::Src::D2Comp::D2COMP_ValidateAndLoadCOFForUnit	Source/D2Win/Src/D2Comp	sourcemap	53	53	0	0.981	MATCH	6 refs unverified	192	0
-00504100	00504169	D2Win::Src::D2Comp::D2COMP_UnlinkCompositeUnit	Source/D2Win/Src/D2Comp	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	105	0
-00504170	005041b0	D2Win::Src::D2Comp::D2COMP_AllocSmallClientBlock	Source/D2Win/Src/D2Comp	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	64	0
-005041b0	00504268	D2Win::Src::D2Comp::D2COMP_DestroyCompositeUnit	Source/D2Win/Src/D2Comp	sourcemap	60	60	0	0.983	MATCH	1 refs unverified	184	0
-00504270	005042e9	D2Win::Src::D2Comp::D2COMP_SetUnitDisplayStrings	Source/D2Win/Src/D2Comp	sourcemap	33	33	0	0.970	MATCH	1 refs unverified	121	0
-005042f0	00504366	D2Win::Src::D2Comp::D2COMP_SetAnimationMode	Source/D2Win/Src/D2Comp	sourcemap	41	41	0	0.976	MATCH	1 refs unverified	118	0
-00504370	005043a3	D2Win::Src::D2Comp::D2COMP_GetWeaponClassCodeIndex	Source/D2Win/Src/D2Comp	sourcemap	18	18	0	0.944	MATCH	3 refs unverified	51	0
-005043b0	005043cd	D2Win::Src::D2Comp::D2COMP_FreeServerMemory	Source/D2Win/Src/D2Comp	sourcemap	10	10	0	1.000	MATCH		29	0
+00503fa0	00504020	D2Win::Src::D2Comp::AddTextLineToLayout	Source/D2Win/Src/D2Comp	sourcemap	47	47	0	0.979	MATCH	1 refs unverified	128	0
+00504020	00504032	D2Win::Src::D2Comp::ZeroBuffer512	Source/D2Win/Src/D2Comp	sourcemap	9	9	0	1.000	MATCH		18	0
+00504040	00504100	D2Win::Src::D2Comp::sCheckAndLoadCOFForUnit	Source/D2Win/Src/D2Comp	sourcemap	53	53	0	0.981	MATCH	6 refs unverified	192	0
+00504100	00504169	D2Win::Src::D2Comp::UnlinkCompositeUnit	Source/D2Win/Src/D2Comp	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	105	0
+00504170	005041b0	D2Win::Src::D2Comp::AllocSmallClientBlock	Source/D2Win/Src/D2Comp	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	64	0
+005041b0	00504268	D2Win::Src::D2Comp::DestroyCompositeUnit	Source/D2Win/Src/D2Comp	sourcemap	60	60	0	0.983	MATCH	1 refs unverified	184	0
+00504270	005042e9	D2Win::Src::D2Comp::SetUnitDisplayStrings	Source/D2Win/Src/D2Comp	sourcemap	33	33	0	0.970	MATCH	1 refs unverified	121	0
+005042f0	00504366	D2Win::Src::D2Comp::SetAnimationMode	Source/D2Win/Src/D2Comp	sourcemap	41	41	0	0.976	MATCH	1 refs unverified	118	0
+00504370	005043a3	D2Win::Src::D2Comp::GetWeaponClassCodeIndex	Source/D2Win/Src/D2Comp	sourcemap	18	18	0	0.944	MATCH	3 refs unverified	51	0
+005043b0	005043cd	D2Win::Src::D2Comp::FreeServerMemory	Source/D2Win/Src/D2Comp	sourcemap	10	10	0	1.000	MATCH		29	0
 005043d0	005043d3	D2DDraw::Renderer::DirectDraw::PerspectiveScalePosition2	Source/D2DDraw/Renderer/DirectDraw	sourcemap	1	1	0	1.000	MATCH		3	0
-005043e0	0050442d	D2Win::Src::D2Comp::D2COMP_LoadExcelTxtFile	Source/D2Win/Src/D2Comp	sourcemap	23	23	0	1.000	MATCH		77	0
+005043e0	0050442d	D2Win::Src::D2Comp::LoadExcelTxtFile	Source/D2Win/Src/D2Comp	sourcemap	23	23	0	1.000	MATCH		77	0
 00504430	00504568	D2Win::Src::D2Comp::LoadTxt	Source/D2Win/Src/D2Comp	sourcemap	106	106	0	0.991	MATCH	3 refs unverified	312	0
-00504570	00504912	D2Win::Src::D2Comp::D2COMP_AllocTxt_Items	Source/D2Win/Src/D2Comp	sourcemap	211	211	0	1.000	MATCH	32 refs unverified	930	0
-00504920	005049c4	D2Win::Src::D2Comp::D2COMP_LoadItemTypesTxt	Source/D2Win/Src/D2Comp	sourcemap	44	44	0	1.000	MATCH	4 refs unverified	164	0
-005049d0	00504a1c	D2Win::Src::D2Comp::Unreferenced_005049d0	Source/D2Win/Src/D2Comp	sourcemap	19	19	0	1.000	MATCH	6 refs unverified	76	0
-00504a20	00504ae1	D2Win::Src::D2Comp::D2COMP_IsItemTypeDescendant	Source/D2Win/Src/D2Comp	sourcemap	66	66	0	0.985	MATCH	2 refs unverified	190	0
-00504af0	00504d2d	D2Win::Src::D2Comp::D2COMP_ResolveWeaponClass	Source/D2Win/Src/D2Comp	sourcemap	227	227	0	1.000	MATCH	10 refs unverified	573	0
-00504d30	00504d5d	D2Win::Src::D2Comp::D2COMP_SetSelectionAndAuraImages	Source/D2Win/Src/D2Comp	sourcemap	14	14	0	1.000	MATCH	4 refs unverified	45	0
-00504d60	00504f7e	D2Win::Src::D2Comp::D2COMP_ValidateEquippedItemForClass	Source/D2Win/Src/D2Comp	sourcemap	186	186	0	1.000	MATCH	21 refs unverified	542	0
-00504f80	005050f6	D2Win::Src::D2Comp::D2COMP_CreateCompositeUnit	Source/D2Win/Src/D2Comp	sourcemap	118	118	0	0.992	MATCH	6 refs unverified	374	0
-00505100	00505144	D2Win::Src::D2Comp::D2COMP_FreeAllCompositeUnits	Source/D2Win/Src/D2Comp	sourcemap	22	22	0	1.000	MATCH	2 refs unverified	68	0
-00505150	00505156	D2Win::Src::D2Comp::D2COMP_GetCompositeUnitListHead	Source/D2Win/Src/D2Comp	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00505160	00505193	D2Win::Src::D2Comp::D2COMP_GetNextCompositeUnit	Source/D2Win/Src/D2Comp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	51	0
-005051a0	005051f9	D2Win::Src::D2Comp::D2COMP_SetAnimationSpeed	Source/D2Win/Src/D2Comp	sourcemap	35	35	0	0.971	MATCH	1 refs unverified	89	0
-00505200	00505230	D2Win::Src::D2Comp::D2COMP_GetNumDirections	Source/D2Win/Src/D2Comp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
-00505230	00505260	D2Win::Src::D2Comp::D2COMP_GetNumFrames	Source/D2Win/Src/D2Comp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
-00505260	005052ab	D2Win::Src::D2Comp::D2COMP_SetCurrentFrame	Source/D2Win/Src/D2Comp	sourcemap	27	27	0	0.963	MATCH	1 refs unverified	75	0
-005052b0	005052e3	D2Win::Src::D2Comp::D2COMP_SetScreenX	Source/D2Win/Src/D2Comp	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	51	0
-005052f0	00505323	D2Win::Src::D2Comp::D2COMP_SetScreenY	Source/D2Win/Src/D2Comp	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	51	0
-00505330	0050535f	D2Win::Src::D2Comp::D2COMP_GetFlags	Source/D2Win/Src/D2Comp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	47	0
-00505360	00505392	D2Win::Src::D2Comp::D2COMP_SetFlags	Source/D2Win/Src/D2Comp	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	50	0
-005053a0	0050546b	D2Win::Src::D2Comp::D2COMP_LoadGuildEmblemIcon	Source/D2Win/Src/D2Comp	sourcemap	60	60	0	0.983	MATCH	3 refs unverified	203	0
-00505470	0050554f	D2Win::Src::D2Comp::D2COMP_LoadItemPaletteFile	Source/D2Win/Src/D2Comp	sourcemap	75	75	0	0.973	MATCH	3 refs unverified	220	0
-00505550	005055c8	D2Win::Src::D2Comp::D2COMP_LoadAllItemPalettes	Source/D2Win/Src/D2Comp	sourcemap	24	24	0	1.000	MATCH		120	0
-005055d0	0050563a	D2Win::Src::D2Comp::D2COMP_InitEmblemColorTables	Source/D2Win/Src/D2Comp	sourcemap	35	35	0	1.000	MATCH	6 refs unverified	106	0
-00505640	00505804	D2Win::Src::D2Comp::D2COMP_GetTitlePrefix	Source/D2Win/Src/D2Comp	sourcemap	93	93	0	0.989	MATCH	1 refs unverified	314	0
-00505810	00505a80	D2Win::Src::D2Comp::D2COMP_DrawUnitNameAndTitle	Source/D2Win/Src/D2Comp	sourcemap	169	169	0	0.976	MATCH	7 refs unverified	624	0
-00505a80	00505ff8	D2Win::Src::D2Comp::DRAW_OOG_ChannelPlayers	Source/D2Win/Src/D2Comp	sourcemap	421	421	0	0.995	MATCH	3 refs unverified	1400	0
-00506000	005066b4	D2Win::Src::D2Comp::D2COMP_AllocTxt_EverythingItems	Source/D2Win/Src/D2Comp	sourcemap	350	350	0	0.997	MATCH	39 refs unverified	1716	0
+00504570	00504912	D2Win::Src::D2Comp::AllocTxtItems	Source/D2Win/Src/D2Comp	sourcemap	211	211	0	1.000	MATCH	32 refs unverified	930	0
+00504920	005049c4	D2Win::Src::D2Comp::LoadItemTypesTxt	Source/D2Win/Src/D2Comp	sourcemap	44	44	0	1.000	MATCH	4 refs unverified	164	0
+005049d0	00504a1c	D2Win::Src::D2Comp::FreeTxtLinks	Source/D2Win/Src/D2Comp	sourcemap	19	19	0	1.000	MATCH	6 refs unverified	76	0
+00504a20	00504ae1	D2Win::Src::D2Comp::IsItemTypeDescendant	Source/D2Win/Src/D2Comp	sourcemap	66	66	0	0.985	MATCH	2 refs unverified	190	0
+00504af0	00504d2d	D2Win::Src::D2Comp::sResolveWeaponClass	Source/D2Win/Src/D2Comp	sourcemap	227	227	0	1.000	MATCH	10 refs unverified	573	0
+00504d30	00504d5d	D2Win::Src::D2Comp::SetSelectionAndAuraImages	Source/D2Win/Src/D2Comp	sourcemap	14	14	0	1.000	MATCH	4 refs unverified	45	0
+00504d60	00504f7e	D2Win::Src::D2Comp::sCheckEquippedItemForClass	Source/D2Win/Src/D2Comp	sourcemap	186	186	0	1.000	MATCH	21 refs unverified	542	0
+00504f80	005050f6	D2Win::Src::D2Comp::CreateCompositeUnit	Source/D2Win/Src/D2Comp	sourcemap	118	118	0	0.992	MATCH	6 refs unverified	374	0
+00505100	00505144	D2Win::Src::D2Comp::FreeAllCompositeUnits	Source/D2Win/Src/D2Comp	sourcemap	22	22	0	1.000	MATCH	2 refs unverified	68	0
+00505150	00505156	D2Win::Src::D2Comp::GetCompositeUnitListHead	Source/D2Win/Src/D2Comp	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00505160	00505193	D2Win::Src::D2Comp::GetNextCompositeUnit	Source/D2Win/Src/D2Comp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	51	0
+005051a0	005051f9	D2Win::Src::D2Comp::SetAnimationSpeed	Source/D2Win/Src/D2Comp	sourcemap	35	35	0	0.971	MATCH	1 refs unverified	89	0
+00505200	00505230	D2Win::Src::D2Comp::GetNumDirections	Source/D2Win/Src/D2Comp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
+00505230	00505260	D2Win::Src::D2Comp::GetNumFrames	Source/D2Win/Src/D2Comp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
+00505260	005052ab	D2Win::Src::D2Comp::SetCurrentFrame	Source/D2Win/Src/D2Comp	sourcemap	27	27	0	0.963	MATCH	1 refs unverified	75	0
+005052b0	005052e3	D2Win::Src::D2Comp::SetScreenX	Source/D2Win/Src/D2Comp	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	51	0
+005052f0	00505323	D2Win::Src::D2Comp::SetScreenY	Source/D2Win/Src/D2Comp	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	51	0
+00505330	0050535f	D2Win::Src::D2Comp::GetFlags	Source/D2Win/Src/D2Comp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	47	0
+00505360	00505392	D2Win::Src::D2Comp::SetFlags	Source/D2Win/Src/D2Comp	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	50	0
+005053a0	0050546b	D2Win::Src::D2Comp::LoadGuildEmblemIcon	Source/D2Win/Src/D2Comp	sourcemap	60	60	0	0.983	MATCH	3 refs unverified	203	0
+00505470	0050554f	D2Win::Src::D2Comp::sLoadItemPaletteFile	Source/D2Win/Src/D2Comp	sourcemap	75	75	0	0.973	MATCH	3 refs unverified	220	0
+00505550	005055c8	D2Win::Src::D2Comp::LoadAllItemPalettes	Source/D2Win/Src/D2Comp	sourcemap	24	24	0	1.000	MATCH		120	0
+005055d0	0050563a	D2Win::Src::D2Comp::InitEmblemColorTables	Source/D2Win/Src/D2Comp	sourcemap	35	35	0	1.000	MATCH	6 refs unverified	106	0
+00505640	00505804	D2Win::Src::D2Comp::GetTitlePrefix	Source/D2Win/Src/D2Comp	sourcemap	93	93	0	0.989	MATCH	1 refs unverified	314	0
+00505810	00505a80	D2Win::Src::D2Comp::DrawUnitNameAndTitle	Source/D2Win/Src/D2Comp	sourcemap	169	169	0	0.976	MATCH	7 refs unverified	624	0
+00505a80	00505ff8	D2Win::Src::D2Comp::DrawOOGChannelPlayers	Source/D2Win/Src/D2Comp	sourcemap	421	421	0	0.995	MATCH	3 refs unverified	1400	0
+00506000	005066b4	D2Win::Src::D2Comp::AllocTxtEverythingItems	Source/D2Win/Src/D2Comp	sourcemap	350	350	0	0.997	MATCH	39 refs unverified	1716	0
 005066c0	00506897	D2Win::Src::D2Comp::AllocCharSelectComponent	Source/D2Win/Src/D2Comp	sourcemap	149	149	0	0.993	MATCH	9 refs unverified	471	0
-005068a0	00506907	D2Win::Src::D2WinSmack::D2COMP_GetTitleFromProgress	Source/D2Win/Src/D2WinSmack	sourcemap	42	42	0	1.000	MATCH		103	0
-00506910	0050698e	D2Win::Src::D2WinSmack::D2WINSMACK_LoadAndDecodeSmacker	Source/D2Win/Src/D2WinSmack	sourcemap	44	44	0	0.977	MATCH	3 refs unverified	126	0
-00506990	005069e1	D2Win::Src::D2WinSmack::D2WINSMACK_CloseAndDeleteFile	Source/D2Win/Src/D2WinSmack	sourcemap	26	26	0	0.962	MATCH	2 refs unverified	81	0
-005069f0	00506a38	D2Win::Src::D2WinSmack::D2WINSMACK_SetPosition	Source/D2Win/Src/D2WinSmack	sourcemap	22	22	0	0.955	MATCH	1 refs unverified	72	0
-00506a40	00506a75	D2Win::Src::D2WinSmack::FORMS_DestroyD2WinSmack	Source/D2Win/Src/D2WinSmack	sourcemap	18	18	0	0.944	MATCH	1 refs unverified	53	0
-00506a80	00506a8b	D2Win::Src::D2WinSmack::D2WINSMACK_SetKeepTempFile	Source/D2Win/Src/D2WinSmack	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
+005068a0	00506907	D2Win::Src::D2WinSmack::D2CompGetTitleFromProgress	Source/D2Win/Src/D2WinSmack	sourcemap	42	42	0	1.000	MATCH		103	0
+00506910	0050698e	D2Win::Src::D2WinSmack::LoadAndDecodeSmacker	Source/D2Win/Src/D2WinSmack	sourcemap	44	44	0	0.977	MATCH	3 refs unverified	126	0
+00506990	005069e1	D2Win::Src::D2WinSmack::CloseAndDeleteFile	Source/D2Win/Src/D2WinSmack	sourcemap	26	26	0	0.962	MATCH	2 refs unverified	81	0
+005069f0	00506a38	D2Win::Src::D2WinSmack::SetPosition	Source/D2Win/Src/D2WinSmack	sourcemap	22	22	0	0.955	MATCH	1 refs unverified	72	0
+00506a40	00506a75	D2Win::Src::D2WinSmack::FormsFreeD2WinSmack	Source/D2Win/Src/D2WinSmack	sourcemap	18	18	0	0.944	MATCH	1 refs unverified	53	0
+00506a80	00506a8b	D2Win::Src::D2WinSmack::SetKeepTempFile	Source/D2Win/Src/D2WinSmack	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
 00506a90	00506b10	D2Win::Src::D2WinSmack::Draw	Source/D2Win/Src/D2WinSmack	sourcemap	36	36	0	0.972	MATCH	8 refs unverified	128	0
 00506b10	00506b63	D2Win::Src::D2WinSmack::Push	Source/D2Win/Src/D2WinSmack	sourcemap	29	29	0	0.966	MATCH	3 refs unverified	83	0
 00506b70	00506c31	D2Win::#0Src::D2WinSmack	Source/D2Win/Src/D2WinSmack	sourcemap	63	63	0	1.000	MATCH	2 refs unverified	193	0
-00506c40	00506ce8	D2Win::Forms::D2WIN_RegisterWindowHandler	Source/D2Win/Forms	sourcemap	59	59	0	0.983	MATCH	1 refs unverified	152	0
-00506cf0	00506d98	D2Win::Forms::D2WIN_UnregisterWindowHandler	Source/D2Win/Forms	sourcemap	59	59	0	0.983	MATCH	1 refs unverified	152	0
-00506da0	00506df2	D2Win::Forms::D2WIN_RegisterWindowHandlerArray	Source/D2Win/Forms	sourcemap	35	35	0	0.971	MATCH	1 refs unverified	82	0
-00506e00	00506e52	D2Win::Forms::D2WIN_UnregisterWindowHandlerArray	Source/D2Win/Forms	sourcemap	35	35	0	0.971	MATCH	1 refs unverified	82	0
-00506e60	00506eb6	D2Win::Src::D2WinList::FORMS_DestroyD2WinList	Source/D2Win/Src/D2WinList	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	86	0
-00506ec0	00506ffa	D2Win::Src::D2WinList::D2WINLIST_AddListItem	Source/D2Win/Src/D2WinList	sourcemap	93	93	0	0.989	MATCH	1 refs unverified	314	0
-00507000	0050704d	D2Win::Src::D2WinList::D2WINLIST_GetSelectedIndex	Source/D2Win/Src/D2WinList	sourcemap	27	27	0	0.963	MATCH	1 refs unverified	77	0
-00507050	0050709b	D2Win::Src::D2WinList::D2WINLIST_GetEntryByIndex	Source/D2Win/Src/D2WinList	sourcemap	29	29	0	0.966	MATCH	1 refs unverified	75	0
-005070a0	005070c8	D2Win::Src::D2WinList::D2WINLIST_GetItemCount	Source/D2Win/Src/D2WinList	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	40	0
-005070d0	00507131	D2Win::Src::D2WinList::D2WINLIST_LoadPentSpinCursor	Source/D2Win/Src/D2WinList	sourcemap	26	26	0	0.962	MATCH	3 refs unverified	97	0
-00507140	00507156	D2Win::Src::D2WinList::D2WINLIST_FreePentSpinCursor	Source/D2Win/Src/D2WinList	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	22	0
+00506c40	00506ce8	D2Win::Forms::RegisterWindowHandler	Source/D2Win/Forms	sourcemap	59	59	0	0.983	MATCH	1 refs unverified	152	0
+00506cf0	00506d98	D2Win::Forms::UnregisterWindowHandler	Source/D2Win/Forms	sourcemap	59	59	0	0.983	MATCH	1 refs unverified	152	0
+00506da0	00506df2	D2Win::Forms::RegisterWindowHandlerArray	Source/D2Win/Forms	sourcemap	35	35	0	0.971	MATCH	1 refs unverified	82	0
+00506e00	00506e52	D2Win::Forms::UnregisterWindowHandlerArray	Source/D2Win/Forms	sourcemap	35	35	0	0.971	MATCH	1 refs unverified	82	0
+00506e60	00506eb6	D2Win::Src::D2WinList::FormsFreeD2WinList	Source/D2Win/Src/D2WinList	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	86	0
+00506ec0	00506ffa	D2Win::Src::D2WinList::AddListItem	Source/D2Win/Src/D2WinList	sourcemap	93	93	0	0.989	MATCH	1 refs unverified	314	0
+00507000	0050704d	D2Win::Src::D2WinList::GetSelectedIndex	Source/D2Win/Src/D2WinList	sourcemap	27	27	0	0.963	MATCH	1 refs unverified	77	0
+00507050	0050709b	D2Win::Src::D2WinList::GetEntryByIndex	Source/D2Win/Src/D2WinList	sourcemap	29	29	0	0.966	MATCH	1 refs unverified	75	0
+005070a0	005070c8	D2Win::Src::D2WinList::GetItemCount	Source/D2Win/Src/D2WinList	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	40	0
+005070d0	00507131	D2Win::Src::D2WinList::LoadPentSpinCursor	Source/D2Win/Src/D2WinList	sourcemap	26	26	0	0.962	MATCH	3 refs unverified	97	0
+00507140	00507156	D2Win::Src::D2WinList::FreePentSpinCursor	Source/D2Win/Src/D2WinList	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	22	0
 00507160	005072e5	D2Win::Src::D2WinList::Draw	Source/D2Win/Src/D2WinList	sourcemap	129	129	0	0.992	MATCH	2 refs unverified	389	0
 005072f0	005073a7	D2Win::Src::D2WinList::Push	Source/D2Win/Src/D2WinList	sourcemap	61	61	0	0.984	MATCH	5 refs unverified	183	0
 005073b0	00507414	D2Win::Src::D2WinList::ListCheck	Source/D2Win/Src/D2WinList	sourcemap	33	33	0	0.970	MATCH	1 refs unverified	100	0
 00507420	005075d6	D2Win::Src::D2WinList::Key	Source/D2Win/Src/D2WinList	sourcemap	158	158	0	0.994	MATCH	1 refs unverified	435	0
 005075e0	005077ea	D2Win::#0Src::D2WinList	Source/D2Win/Src/D2WinList	sourcemap	150	150	0	0.993	MATCH	5 refs unverified	511	0
-005077f0	00507845	D2Win::Forms::D2WINLIST_AddListItemFromCharName	Source/D2Win/Forms	sourcemap	31	31	0	1.000	MATCH		85	0
-00507850	00507899	D2Win::Src::D2WinAccountList::D2WINACCOUNTLIST_FreeAllEntries	Source/D2Win/Src/D2WinAccountList	sourcemap	25	25	0	0.960	MATCH	1 refs unverified	73	0
-005078a0	005078f6	D2Win::Src::D2WinAccountList::D2WINACCOUNTLIST_AddAccount	Source/D2Win/Src/D2WinAccountList	sourcemap	33	33	0	0.970	MATCH	1 refs unverified	86	0
-00507900	005079b8	D2Win::Src::D2WinAccountList::D2WINACCOUNTLIST_RemoveAccount	Source/D2Win/Src/D2WinAccountList	sourcemap	74	74	0	0.986	MATCH	1 refs unverified	184	0
-005079c0	00507a07	D2Win::Src::D2WinAccountList::D2WINACCOUNTLIST_GetSelectedAccountName	Source/D2Win/Src/D2WinAccountList	sourcemap	24	24	0	0.958	MATCH	1 refs unverified	68	0
+005077f0	00507845	D2Win::Forms::AddListItemFromCharName	Source/D2Win/Forms	sourcemap	31	31	0	1.000	MATCH		85	0
+00507850	00507899	D2Win::Src::D2WinAccountList::FreeAllEntries	Source/D2Win/Src/D2WinAccountList	sourcemap	25	25	0	0.960	MATCH	1 refs unverified	73	0
+005078a0	005078f6	D2Win::Src::D2WinAccountList::AddAccount	Source/D2Win/Src/D2WinAccountList	sourcemap	33	33	0	0.970	MATCH	1 refs unverified	86	0
+00507900	005079b8	D2Win::Src::D2WinAccountList::RemoveAccount	Source/D2Win/Src/D2WinAccountList	sourcemap	74	74	0	0.986	MATCH	1 refs unverified	184	0
+005079c0	00507a07	D2Win::Src::D2WinAccountList::GetSelectedAccountName	Source/D2Win/Src/D2WinAccountList	sourcemap	24	24	0	0.958	MATCH	1 refs unverified	68	0
 00507a10	00507ae2	D2Win::Src::D2WinAccountList::Push	Source/D2Win/Src/D2WinAccountList	sourcemap	76	76	0	0.987	MATCH	5 refs unverified	210	0
-00507af0	00507b21	D2Win::Src::D2WinAccountList::FORMS_DestroyD2WinAccountList	Source/D2Win/Src/D2WinAccountList	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	49	0
+00507af0	00507b21	D2Win::Src::D2WinAccountList::FormsFreeD2WinAccountList	Source/D2Win/Src/D2WinAccountList	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	49	0
 00507b30	00507c9f	D2Win::Src::D2WinAccountList::Draw	Source/D2Win/Src/D2WinAccountList	sourcemap	123	123	0	0.992	MATCH	3 refs unverified	367	0
 00507ca0	00507d65	D2Win::#0Src::D2WinAccountList	Source/D2Win/Src/D2WinAccountList	sourcemap	72	72	0	1.000	MATCH	2 refs unverified	197	0
-00507d70	00507da6	D2Win::Forms::PROGRESSBAR_SetProgress	Source/D2Win/Forms	sourcemap	18	18	0	0.944	MATCH	1 refs unverified	54	0
-00507db0	00507db7	D2Win::Src::D2WinProgressBar::FORMS_DestroyD2WinProgressBar	Source/D2Win/Src/D2WinProgressBar	sourcemap	3	3	0	1.000	MATCH		7	0
+00507d70	00507da6	D2Win::Forms::ProgressBarSetProgress	Source/D2Win/Forms	sourcemap	18	18	0	0.944	MATCH	1 refs unverified	54	0
+00507db0	00507db7	D2Win::Src::D2WinProgressBar::FormsFreeD2WinProgressBar	Source/D2Win/Src/D2WinProgressBar	sourcemap	3	3	0	1.000	MATCH		7	0
 00507dc0	00507e48	D2Win::Src::D2WinProgressBar::Draw	Source/D2Win/Src/D2WinProgressBar	sourcemap	55	55	0	0.982	MATCH	4 refs unverified	136	0
 00507e50	00507edd	D2Win::#0Src::D2WinProgressBar	Source/D2Win/Src/D2WinProgressBar	sourcemap	52	52	0	1.000	MATCH	2 refs unverified	141	0
-00507ee0	00507ee7	D2Win::Src::D2WinScrollbar::FORMS_DestroyD2WinScrollbar	Source/D2Win/Src/D2WinScrollbar	sourcemap	3	3	0	1.000	MATCH		7	0
-00507ef0	00507f15	D2Win::Src::D2WinScrollbar::D2WINSCROLLBAR_GetMaxValue	Source/D2Win/Src/D2WinScrollbar	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	37	0
-00507f20	00507f56	D2Win::Src::D2WinScrollbar::D2WINSCROLLBAR_SetMaxValue	Source/D2Win/Src/D2WinScrollbar	sourcemap	18	18	0	0.944	MATCH	1 refs unverified	54	0
-00507f60	00507f93	D2Win::Src::D2WinScrollbar::D2WINSCROLLBAR_SetPosition	Source/D2Win/Src/D2WinScrollbar	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	51	0
-00507fa0	00507fc5	D2Win::Src::D2WinScrollbar::D2WINSCROLLBAR_GetPosition	Source/D2Win/Src/D2WinScrollbar	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	37	0
-00507fd0	00507ffa	D2Win::Src::D2WinScrollbar::D2WINSCROLLBAR_SetLinkedTextBox	Source/D2Win/Src/D2WinScrollbar	sourcemap	13	13	0	0.923	MATCH	1 refs unverified	42	0
-00508000	0050802d	D2Win::Src::D2WinScrollbar::D2WINSCROLLBAR_SetChangeCallback	Source/D2Win/Src/D2WinScrollbar	sourcemap	13	13	0	0.923	MATCH	1 refs unverified	45	0
-00508030	005080bf	D2Win::Src::D2WinScrollbar::D2WINSCROLLBAR_HandleMouseWheel	Source/D2Win/Src/D2WinScrollbar	sourcemap	52	52	0	0.981	MATCH	1 refs unverified	143	0
-005080c0	005080e8	D2Win::Src::D2WinScrollbar::D2WINSCROLLBAR_SetStyle	Source/D2Win/Src/D2WinScrollbar	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	40	0
-005080f0	00508118	D2Win::Src::D2WinScrollbar::D2WINSCROLLBAR_GetStyle	Source/D2Win/Src/D2WinScrollbar	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	40	0
+00507ee0	00507ee7	D2Win::Src::D2WinScrollbar::FormsFreeD2WinScrollbar	Source/D2Win/Src/D2WinScrollbar	sourcemap	3	3	0	1.000	MATCH		7	0
+00507ef0	00507f15	D2Win::Src::D2WinScrollbar::GetMaxValue	Source/D2Win/Src/D2WinScrollbar	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	37	0
+00507f20	00507f56	D2Win::Src::D2WinScrollbar::SetMaxValue	Source/D2Win/Src/D2WinScrollbar	sourcemap	18	18	0	0.944	MATCH	1 refs unverified	54	0
+00507f60	00507f93	D2Win::Src::D2WinScrollbar::SetPosition	Source/D2Win/Src/D2WinScrollbar	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	51	0
+00507fa0	00507fc5	D2Win::Src::D2WinScrollbar::GetPosition	Source/D2Win/Src/D2WinScrollbar	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	37	0
+00507fd0	00507ffa	D2Win::Src::D2WinScrollbar::SetLinkedTextBox	Source/D2Win/Src/D2WinScrollbar	sourcemap	13	13	0	0.923	MATCH	1 refs unverified	42	0
+00508000	0050802d	D2Win::Src::D2WinScrollbar::SetChangeCallback	Source/D2Win/Src/D2WinScrollbar	sourcemap	13	13	0	0.923	MATCH	1 refs unverified	45	0
+00508030	005080bf	D2Win::Src::D2WinScrollbar::HandleMouseWheel	Source/D2Win/Src/D2WinScrollbar	sourcemap	52	52	0	0.981	MATCH	1 refs unverified	143	0
+005080c0	005080e8	D2Win::Src::D2WinScrollbar::SetStyle	Source/D2Win/Src/D2WinScrollbar	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	40	0
+005080f0	00508118	D2Win::Src::D2WinScrollbar::GetStyle	Source/D2Win/Src/D2WinScrollbar	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	40	0
 00508120	00508301	D2Win::Src::D2WinScrollbar::Push	Source/D2Win/Src/D2WinScrollbar	sourcemap	178	178	0	0.994	MATCH	5 refs unverified	481	0
 00508310	00508365	D2Win::Src::D2WinScrollbar::Mouse	Source/D2Win/Src/D2WinScrollbar	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	85	0
 00508370	005084ec	D2Win::Src::D2WinScrollbar::Draw	Source/D2Win/Src/D2WinScrollbar	sourcemap	132	132	0	0.992	MATCH	3 refs unverified	380	0
 005084f0	0050859b	D2Win::#0Src::D2WinScrollbar	Source/D2Win/Src/D2WinScrollbar	sourcemap	59	59	0	1.000	MATCH	2 refs unverified	171	0
-005085a0	005085bd	D2Win::Src::D2WinPopup::D2WINPOPUP_Destroy	Source/D2Win/Src/D2WinPopup	sourcemap	8	8	0	1.000	MATCH	2 refs unverified	29	0
-005085c0	00508606	D2Win::Src::D2WinPopup::D2WINPOPUP_IsActiveAndVisible	Source/D2Win/Src/D2WinPopup	sourcemap	22	22	0	0.955	MATCH	4 refs unverified	70	0
-00508610	0050869b	D2Win::Src::D2WinPopup::D2WINPOPUP_AddMessage	Source/D2Win/Src/D2WinPopup	sourcemap	49	49	0	0.980	MATCH	2 refs unverified	139	0
-005086a0	00508708	D2Win::Src::D2WinPopup::D2WINPOPUP_HandleClick	Source/D2Win/Src/D2WinPopup	sourcemap	28	28	0	0.964	MATCH	4 refs unverified	104	0
+005085a0	005085bd	D2Win::Src::D2WinPopup::Free	Source/D2Win/Src/D2WinPopup	sourcemap	8	8	0	1.000	MATCH	2 refs unverified	29	0
+005085c0	00508606	D2Win::Src::D2WinPopup::IsActiveAndVisible	Source/D2Win/Src/D2WinPopup	sourcemap	22	22	0	0.955	MATCH	4 refs unverified	70	0
+00508610	0050869b	D2Win::Src::D2WinPopup::AddMessage	Source/D2Win/Src/D2WinPopup	sourcemap	49	49	0	0.980	MATCH	2 refs unverified	139	0
+005086a0	00508708	D2Win::Src::D2WinPopup::HandleClick	Source/D2Win/Src/D2WinPopup	sourcemap	28	28	0	0.964	MATCH	4 refs unverified	104	0
 00508710	0050879a	D2Win::Src::D2WinPopup::DrawEx	Source/D2Win/Src/D2WinPopup	sourcemap	43	43	0	0.977	MATCH	5 refs unverified	138	0
 005087a0	005088b2	D2Win::Src::D2WinPopup::Draw	Source/D2Win/Src/D2WinPopup	sourcemap	98	98	0	0.990	MATCH	3 refs unverified	274	0
 005088c0	0050896a	D2Win::#0Src::D2WinPopup	Source/D2Win/Src/D2WinPopup	sourcemap	47	47	0	1.000	MATCH	8 refs unverified	170	0
@@ -6575,111 +6575,111 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005135f0	005136e6	D2DDraw::Renderer::DirectDraw::PlayerSmacker	Source/D2DDraw/Renderer/DirectDraw	sourcemap	78	78	0	1.000	MATCH	7 refs unverified	246	0
 005136f0	005137de	D2DDraw::Renderer::DirectDraw::BinkDrawVideoFrame	Source/D2DDraw/Renderer/DirectDraw	sourcemap	77	77	0	0.987	MATCH	13 refs unverified	238	0
 005137e0	00513a1d	D2DDraw::Renderer::DirectDraw::BinkPlayVideoFile	Source/D2DDraw/Renderer/DirectDraw	sourcemap	165	165	0	1.000	MATCH	23 refs unverified	573	0
-00513a20	00513ad4	D2Sound::SOUND_DetectLegacySoundDrivers	Source/D2Sound/D2SoundRoot	sourcemap	55	55	0	1.000	MATCH	7 refs unverified	180	0
-00513ae0	00513ae6	D2Sound::SOUND_GetLanguageCode	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00513af0	00513b42	D2Sound::Sound::SOUND_ReleaseEAXInterfaces	Source/D2Sound/Sound	sourcemap	25	25	0	1.000	MATCH	6 refs unverified	82	0
-00513b50	00513b56	D2Sound::SOUND_GetDirectSoundDevice	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00513b60	00513b66	D2Sound::SOUND_GetPrimaryBufferModeFlag	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00513b70	00513b76	D2Sound::SOUND_GetSound3DFlag	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00513a20	00513ad4	D2Sound::DetectLegacySoundDrivers	Source/D2Sound/D2SoundRoot	sourcemap	55	55	0	1.000	MATCH	7 refs unverified	180	0
+00513ae0	00513ae6	D2Sound::GetLanguageCode	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00513af0	00513b42	D2Sound::Sound::ReleaseEAXInterfaces	Source/D2Sound/Sound	sourcemap	25	25	0	1.000	MATCH	6 refs unverified	82	0
+00513b50	00513b56	D2Sound::GetDirectSoundDevice	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00513b60	00513b66	D2Sound::GetPrimaryBufferModeFlag	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00513b70	00513b76	D2Sound::GetSound3DFlag	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00513b80	00513b83	D2DDraw::Renderer::DirectDraw::ActivateWindow2	Source/D2DDraw/Renderer/DirectDraw	sourcemap	2	2	0	1.000	MATCH		3	0
-00513b90	00513b96	D2Sound::SOUND_GetSoundQualityFlag	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00513ba0	00513ba6	D2Sound::SOUND_GetEAXEnabledFlag	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00513bb0	00513bb6	D2Sound::SOUND_GetHardwareAccelerationFlag	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00513bc0	00513c47	D2Sound::SOUND_ToggleEAXEnvironmentPreset	Source/D2Sound/D2SoundRoot	sourcemap	54	54	0	1.000	MATCH	6 refs unverified	135	0
-00513c50	00513ec7	D2Sound::Sound::SOUND_ApplyEAXEnvironment	Source/D2Sound/Sound	sourcemap	241	241	0	1.000	MATCH	41 refs unverified	631	0
-00513ed0	00514033	D2Sound::SOUND_GetDirectSoundErrorString	Source/D2Sound/D2SoundRoot	sourcemap	69	69	0	1.000	MATCH		238	0
+00513b90	00513b96	D2Sound::GetSoundQualityFlag	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00513ba0	00513ba6	D2Sound::GetEAXEnabledFlag	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00513bb0	00513bb6	D2Sound::GetHardwareAccelerationFlag	Source/D2Sound/D2SoundRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00513bc0	00513c47	D2Sound::ToggleEAXEnvironmentPreset	Source/D2Sound/D2SoundRoot	sourcemap	54	54	0	1.000	MATCH	6 refs unverified	135	0
+00513c50	00513ec7	D2Sound::Sound::ApplyEAXEnvironment	Source/D2Sound/Sound	sourcemap	241	241	0	1.000	MATCH	41 refs unverified	631	0
+00513ed0	00514033	D2Sound::GetDirectSoundErrorString	Source/D2Sound/D2SoundRoot	sourcemap	69	69	0	1.000	MATCH		238	0
 00514040	00514041	D2DDraw::Renderer::DirectDraw::SetDefaultPerspectiveFactor2	Source/D2DDraw/Renderer/DirectDraw	sourcemap	1	1	0	1.000	MATCH		1	0
 00514050	00514051	D2DDraw::Renderer::DirectDraw::SetDefaultPerspectiveFactor3	Source/D2DDraw/Renderer/DirectDraw	sourcemap	1	1	0	1.000	MATCH		1	0
-00514060	005140c8	D2Sound::Sound::SOUND_ShutdownDirectSound	Source/D2Sound/Sound	sourcemap	31	31	0	1.000	MATCH	8 refs unverified	104	0
-005140d0	00514523	D2Sound::Sound::SOUND_InitDirectSound	Source/D2Sound/Sound	sourcemap	347	347	0	0.997	MATCH	52 refs unverified	1107	0
-00514530	0051470a	D2Sound::Sound::SOUND_Initialize	Source/D2Sound/Sound	sourcemap	131	131	0	0.992	MATCH	19 refs unverified	474	0
-00514710	00514776	D2Sound::Src::D2SoundFast::SOUND_GetAmbientSoundEntry	Source/D2Sound/Src/D2SoundFast	sourcemap	25	25	0	0.960	MATCH	9 refs unverified	102	0
-00514780	005147a7	D2Sound::Sound::SOUND_InitMusicBuffer	Source/D2Sound/Src/D2SoundFast	sourcemap	9	9	0	1.000	MATCH	3 refs unverified	39	0
-005147b0	005147ce	D2Sound::Sound::SOUND_FreeMusicBuffer	Source/D2Sound/Src/D2SoundFast	sourcemap	6	6	0	1.000	MATCH	2 refs unverified	30	0
+00514060	005140c8	D2Sound::Sound::ShutdownDirectSound	Source/D2Sound/Sound	sourcemap	31	31	0	1.000	MATCH	8 refs unverified	104	0
+005140d0	00514523	D2Sound::Sound::InitDirectSound	Source/D2Sound/Sound	sourcemap	347	347	0	0.997	MATCH	52 refs unverified	1107	0
+00514530	0051470a	D2Sound::Sound::Init	Source/D2Sound/Sound	sourcemap	131	131	0	0.992	MATCH	19 refs unverified	474	0
+00514710	00514776	D2Sound::Src::D2SoundFast::sGetAmbientSoundEntry	Source/D2Sound/Src/D2SoundFast	sourcemap	25	25	0	0.960	MATCH	9 refs unverified	102	0
+00514780	005147a7	D2Sound::Sound::InitMusicBuffer	Source/D2Sound/Src/D2SoundFast	sourcemap	9	9	0	1.000	MATCH	3 refs unverified	39	0
+005147b0	005147ce	D2Sound::Sound::FreeMusicBuffer	Source/D2Sound/Src/D2SoundFast	sourcemap	6	6	0	1.000	MATCH	2 refs unverified	30	0
 005147d0	00514837	D2Sound::Src::D2SoundFast::SOUNDSTRM_PlayMusicFile	Source/D2Sound/Src/D2SoundFast	sourcemap	35	35	0	1.000	MATCH	5 refs unverified	103	0
-00514840	0051485c	D2Sound::Src::D2SoundFast::SOUND_IsAmbientStreaming	Source/D2Sound/Src/D2SoundFast	sourcemap	10	10	0	1.000	MATCH	1 refs unverified	28	0
-00514860	005148e3	D2Sound::Src::D2SoundFast::SOUND_ResetAmbientSoundFlags	Source/D2Sound/Src/D2SoundFast	sourcemap	36	36	0	0.972	MATCH	10 refs unverified	131	0
-005148f0	00514917	D2Sound::Src::D2SoundFast::SOUND_SetMusicEnabled	Source/D2Sound/Src/D2SoundFast	sourcemap	11	11	0	1.000	MATCH	3 refs unverified	39	0
-00514920	00514926	D2Sound::Src::D2SoundFast::SOUND_GetMusicEnabled	Source/D2Sound/Src/D2SoundFast	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00514840	0051485c	D2Sound::Src::D2SoundFast::IsAmbientStreaming	Source/D2Sound/Src/D2SoundFast	sourcemap	10	10	0	1.000	MATCH	1 refs unverified	28	0
+00514860	005148e3	D2Sound::Src::D2SoundFast::ResetAmbientSoundFlags	Source/D2Sound/Src/D2SoundFast	sourcemap	36	36	0	0.972	MATCH	10 refs unverified	131	0
+005148f0	00514917	D2Sound::Src::D2SoundFast::SetMusicEnabled	Source/D2Sound/Src/D2SoundFast	sourcemap	11	11	0	1.000	MATCH	3 refs unverified	39	0
+00514920	00514926	D2Sound::Src::D2SoundFast::GetMusicEnabled	Source/D2Sound/Src/D2SoundFast	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00514930	00514959	D2Sound::Src::D2SoundFast::SOUND_StopMusic	Source/D2Sound/Src/D2SoundFast	sourcemap	10	10	0	1.000	MATCH	3 refs unverified	41	0
 00514960	00514990	D2Sound::Src::D2SoundFast::SOUND_FadeOutMusic	Source/D2Sound/Src/D2SoundFast	sourcemap	12	12	0	1.000	MATCH	3 refs unverified	48	0
-00514990	00514b5e	D2Sound::Src::D2SoundFast::SOUND_PlayNextAmbientSound	Source/D2Sound/Src/D2SoundFast	sourcemap	134	134	0	0.993	MATCH	27 refs unverified	462	0
-00514b60	00514c83	D2Sound::Src::D2SoundFast::SOUND_LoadRegistrySettings	Source/D2Sound/Src/D2SoundFast	sourcemap	85	85	0	1.000	MATCH	12 refs unverified	291	0
-00514c90	00514c96	D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer	Source/D2Sound/Src/D2SoundFast	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00514990	00514b5e	D2Sound::Src::D2SoundFast::PlayNextAmbientSound	Source/D2Sound/Src/D2SoundFast	sourcemap	134	134	0	0.993	MATCH	27 refs unverified	462	0
+00514b60	00514c83	D2Sound::Src::D2SoundFast::LoadRegistrySettings	Source/D2Sound/Src/D2SoundFast	sourcemap	85	85	0	1.000	MATCH	12 refs unverified	291	0
+00514c90	00514c96	D2Sound::Src::D2SoundFast::GetSoundMixer	Source/D2Sound/Src/D2SoundFast	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00514ca0	00514cbf	D2Sound::Src::D2SoundFast::SOUND_SetSoundMixer	Source/D2Sound/Src/D2SoundFast	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	31	0
-00514cc0	00514cc6	D2Sound::Src::D2SoundFast::SOUND_GetMasterVolume	Source/D2Sound/Src/D2SoundFast	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00514cc0	00514cc6	D2Sound::Src::D2SoundFast::GetMasterVolume	Source/D2Sound/Src/D2SoundFast	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00514cd0	00514cef	D2Sound::Src::D2SoundFast::SOUND_SetMasterVolume	Source/D2Sound/Src/D2SoundFast	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	31	0
-00514cf0	00514cf6	D2Sound::Src::D2SoundFast::SOUND_GetMusicVolume	Source/D2Sound/Src/D2SoundFast	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00514d00	00514d1f	D2Sound::Src::D2SoundFast::SOUND_SetMusicVolume	Source/D2Sound/Src/D2SoundFast	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	31	0
-00514d20	00514d26	D2Sound::Src::D2SoundFast::SOUND_GetPositionalBias	Source/D2Sound/Src/D2SoundFast	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00514d30	00514d4f	D2Sound::Src::D2SoundFast::SOUND_SetPositionalBias	Source/D2Sound/Src/D2SoundFast	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	31	0
-00514d50	00514d56	D2Sound::Src::D2SoundFast::SOUND_GetNpcSpeech	Source/D2Sound/Src/D2SoundFast	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00514d60	00514d7f	D2Sound::Src::D2SoundFast::SOUND_SetNpcSpeech	Source/D2Sound/Src/D2SoundFast	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	31	0
-00514d80	00514d86	D2Sound::Src::D2SoundFast::SOUND_GetOptionsMusic	Source/D2Sound/Src/D2SoundFast	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00514d90	00514daf	D2Sound::Src::D2SoundFast::SOUND_SetOptionsMusic	Source/D2Sound/Src/D2SoundFast	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	31	0
-00514db0	00514e0a	D2Sound::Src::D2SoundFast::SOUND_InitSoundEffectBuffers	Source/D2Sound/Src/D2SoundFast	sourcemap	24	24	0	1.000	MATCH	4 refs unverified	90	0
-00514e10	00514eb2	D2Sound::Src::D2SoundFast::SOUND_LoadWavFile	Source/D2Sound/Src/D2SoundFast	sourcemap	55	55	0	1.000	MATCH	3 refs unverified	162	0
-00514ec0	00514fb0	D2Sound::Src::D2SoundFast::SOUND_PlaySoundEffect	Source/D2Sound/Src/D2SoundFast	sourcemap	77	77	0	1.000	MATCH	8 refs unverified	227	0
-00514fb0	00514fe1	D2Sound::Src::D2SoundFast::SOUND_IsAnySoundEffectPlaying	Source/D2Sound/Src/D2SoundFast	sourcemap	18	18	0	1.000	MATCH	3 refs unverified	49	0
-00514ff0	00515014	D2Sound::Src::D2SoundFast::Unreferenced_00514ff0	Source/D2Sound/Src/D2SoundFast	sourcemap	12	12	0	1.000	MATCH	3 refs unverified	36	0
-00515020	00515056	D2Sound::Src::D2SoundFast::SOUND_FadeOutAllSoundEffects	Source/D2Sound/Src/D2SoundFast	sourcemap	18	18	0	1.000	MATCH	3 refs unverified	54	0
-00515060	00515066	D2Sound::Src::D2SoundFast::SOUND_IsSoundEffectsInitialized	Source/D2Sound/Src/D2SoundFast	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00515070	00515110	D2Sound::Src::D2SoundFast::SOUND_FreeSoundEffectBuffers	Source/D2Sound/Src/D2SoundFast	sourcemap	43	43	0	1.000	MATCH	10 refs unverified	160	0
-00515110	00515111	D2Sound::Src::D2SoundFast::Unreferenced_00515110	Source/D2Sound/Src/D2SoundFast	sourcemap	1	1	0	1.000	MATCH		1	0
-00515120	00515176	D2Sound::Sound::SOUND_StopSoundThread	Source/D2Sound/Src/D2SoundSmp	sourcemap	23	23	0	1.000	MATCH	7 refs unverified	86	0
-00515180	005152f4	D2Sound::Src::D2SoundSmp::SOUNDSMP_WriteToBuffer	Source/D2Sound/Src/D2SoundSmp	sourcemap	142	142	0	0.993	MATCH	5 refs unverified	372	0
-00515300	005153b1	D2Sound::Src::D2SoundSmp::SOUNDSMP_ClearBuffer	Source/D2Sound/Src/D2SoundSmp	sourcemap	69	69	0	0.986	MATCH	4 refs unverified	177	0
-005153c0	00515529	D2Sound::Src::D2SoundSmp::SOUNDSMP_CreateSoundBuffer	Source/D2Sound/Src/D2SoundSmp	sourcemap	142	142	0	1.000	MATCH	5 refs unverified	361	0
+00514cf0	00514cf6	D2Sound::Src::D2SoundFast::GetMusicVolume	Source/D2Sound/Src/D2SoundFast	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00514d00	00514d1f	D2Sound::Src::D2SoundFast::SetMusicVolume	Source/D2Sound/Src/D2SoundFast	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	31	0
+00514d20	00514d26	D2Sound::Src::D2SoundFast::GetPositionalBias	Source/D2Sound/Src/D2SoundFast	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00514d30	00514d4f	D2Sound::Src::D2SoundFast::SetPositionalBias	Source/D2Sound/Src/D2SoundFast	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	31	0
+00514d50	00514d56	D2Sound::Src::D2SoundFast::GetNpcSpeech	Source/D2Sound/Src/D2SoundFast	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00514d60	00514d7f	D2Sound::Src::D2SoundFast::SetNpcSpeech	Source/D2Sound/Src/D2SoundFast	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	31	0
+00514d80	00514d86	D2Sound::Src::D2SoundFast::GetOptionsMusic	Source/D2Sound/Src/D2SoundFast	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00514d90	00514daf	D2Sound::Src::D2SoundFast::SetOptionsMusic	Source/D2Sound/Src/D2SoundFast	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	31	0
+00514db0	00514e0a	D2Sound::Src::D2SoundFast::InitSoundEffectBuffers	Source/D2Sound/Src/D2SoundFast	sourcemap	24	24	0	1.000	MATCH	4 refs unverified	90	0
+00514e10	00514eb2	D2Sound::Src::D2SoundFast::LoadWavFile	Source/D2Sound/Src/D2SoundFast	sourcemap	55	55	0	1.000	MATCH	3 refs unverified	162	0
+00514ec0	00514fb0	D2Sound::Src::D2SoundFast::PlaySoundEffect	Source/D2Sound/Src/D2SoundFast	sourcemap	77	77	0	1.000	MATCH	8 refs unverified	227	0
+00514fb0	00514fe1	D2Sound::Src::D2SoundFast::IsAnySoundEffectPlaying	Source/D2Sound/Src/D2SoundFast	sourcemap	18	18	0	1.000	MATCH	3 refs unverified	49	0
+00514ff0	00515014	D2Sound::Src::D2SoundFast::StopAllSoundEffects	Source/D2Sound/Src/D2SoundFast	sourcemap	12	12	0	1.000	MATCH	3 refs unverified	36	0
+00515020	00515056	D2Sound::Src::D2SoundFast::FadeOutAllSoundEffects	Source/D2Sound/Src/D2SoundFast	sourcemap	18	18	0	1.000	MATCH	3 refs unverified	54	0
+00515060	00515066	D2Sound::Src::D2SoundFast::IsSoundEffectsInitialized	Source/D2Sound/Src/D2SoundFast	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00515070	00515110	D2Sound::Src::D2SoundFast::FreeSoundEffectBuffers	Source/D2Sound/Src/D2SoundFast	sourcemap	43	43	0	1.000	MATCH	10 refs unverified	160	0
+00515110	00515111	D2Sound::Src::D2SoundFast::Unknown1	Source/D2Sound/Src/D2SoundFast	sourcemap	1	1	0	1.000	MATCH		1	0
+00515120	00515176	D2Sound::Sound::StopSoundThread	Source/D2Sound/Src/D2SoundSmp	sourcemap	23	23	0	1.000	MATCH	7 refs unverified	86	0
+00515180	005152f4	D2Sound::Src::D2SoundSmp::WriteToBuffer	Source/D2Sound/Src/D2SoundSmp	sourcemap	142	142	0	0.993	MATCH	5 refs unverified	372	0
+00515300	005153b1	D2Sound::Src::D2SoundSmp::ClearBuffer	Source/D2Sound/Src/D2SoundSmp	sourcemap	69	69	0	0.986	MATCH	4 refs unverified	177	0
+005153c0	00515529	D2Sound::Src::D2SoundSmp::sCreateSoundBuffer	Source/D2Sound/Src/D2SoundSmp	sourcemap	142	142	0	1.000	MATCH	5 refs unverified	361	0
 00515530	005155c2	D2Sound::Src::D2SoundSmp::CallSounds	Source/D2Sound/Src/D2SoundSmp	sourcemap	50	50	0	1.000	MATCH	4 refs unverified	146	0
-005155d0	0051569a	D2Sound::Src::D2SoundSmp::SOUNDSMP_LoadWavDataIntoBuffer	Source/D2Sound/Src/D2SoundSmp	sourcemap	64	64	0	0.984	MATCH	3 refs unverified	202	0
-005156a0	00515708	D2Sound::Src::D2SoundSmp::SOUNDSMP_Play	Source/D2Sound/Src/D2SoundSmp	sourcemap	34	34	0	0.971	MATCH	3 refs unverified	104	0
-00515710	0051573d	D2Sound::Src::D2SoundSmp::SOUNDSMP_IsPlaying	Source/D2Sound/Src/D2SoundSmp	sourcemap	15	15	0	0.933	MATCH	1 refs unverified	45	0
-00515740	005157b0	D2Sound::Src::D2SoundSmp::SOUNDSMP_GetStatus	Source/D2Sound/Src/D2SoundSmp	sourcemap	42	42	0	0.976	MATCH	3 refs unverified	112	0
-005157b0	00515857	D2Sound::Src::D2SoundSmp::SOUNDSMP_SetVolume	Source/D2Sound/Src/D2SoundSmp	sourcemap	59	59	0	0.983	MATCH	5 refs unverified	167	0
-00515860	00515887	D2Sound::Src::D2SoundSmp::SOUNDSMP_GetVolume	Source/D2Sound/Src/D2SoundSmp	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	39	0
-00515890	0051594b	D2Sound::Src::D2SoundSmp::SOUNDSMP_SetPan	Source/D2Sound/Src/D2SoundSmp	sourcemap	72	72	0	0.986	MATCH	5 refs unverified	187	0
-00515950	005159aa	D2Sound::Src::D2SoundSmp::SOUNDSMP_Set3DPosition	Source/D2Sound/Src/D2SoundSmp	sourcemap	32	32	0	0.969	MATCH	1 refs unverified	90	0
-005159b0	00515a27	D2Sound::Src::D2SoundSmp::SOUNDSMP_GetStreamProgress	Source/D2Sound/Src/D2SoundSmp	sourcemap	42	42	0	0.976	MATCH	4 refs unverified	119	0
-00515a30	00515a57	D2Sound::Src::D2SoundSmp::SOUNDSMP_SetFrequency	Source/D2Sound/Src/D2SoundSmp	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	39	0
-00515a60	00515a87	D2Sound::Src::D2SoundSmp::SOUNDSMP_SetMinDistance	Source/D2Sound/Src/D2SoundSmp	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	39	0
-00515a90	00515b33	D2Sound::Src::D2SoundSmp::SOUNDSMP_SetEaxObstruction	Source/D2Sound/Src/D2SoundSmp	sourcemap	60	60	0	0.983	MATCH	3 refs unverified	163	0
-00515b40	00515c25	D2Sound::Src::D2SoundSmp::SOUNDSMP_SetEaxRoomLevel	Source/D2Sound/Src/D2SoundSmp	sourcemap	86	86	0	0.988	MATCH	6 refs unverified	229	0
-00515c30	00515c5c	D2Sound::Src::D2SoundSmp::SOUNDSMP_IsStreaming	Source/D2Sound/Src/D2SoundSmp	sourcemap	14	14	0	0.929	MATCH	1 refs unverified	44	0
-00515c60	00515cd2	D2Sound::Src::D2SoundSmp::SOUNDSMP_StartFade	Source/D2Sound/Src/D2SoundSmp	sourcemap	36	36	0	0.972	MATCH	3 refs unverified	114	0
-00515ce0	00515d5f	D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume	Source/D2Sound/Src/D2SoundSmp	sourcemap	37	37	0	0.973	MATCH	6 refs unverified	127	0
-00515d60	00515d70	D2Sound::Src::D2SoundSmp::SOUNDSMP_GetEffectiveVolume	Source/D2Sound/Src/D2SoundSmp	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	16	0
-00515d70	00515e32	D2Sound::Src::D2SoundSmp::SOUNDSMP_OpenAndStreamFile	Source/D2Sound/Src/D2SoundSmp	sourcemap	62	62	0	0.984	MATCH	4 refs unverified	194	0
-00515e40	00515eb1	D2Sound::Src::D2SoundSmp::SOUNDSMP_CancelStream	Source/D2Sound/Src/D2SoundSmp	sourcemap	35	35	0	0.971	MATCH	3 refs unverified	113	0
+005155d0	0051569a	D2Sound::Src::D2SoundSmp::LoadWavDataIntoBuffer	Source/D2Sound/Src/D2SoundSmp	sourcemap	64	64	0	0.984	MATCH	3 refs unverified	202	0
+005156a0	00515708	D2Sound::Src::D2SoundSmp::Play	Source/D2Sound/Src/D2SoundSmp	sourcemap	34	34	0	0.971	MATCH	3 refs unverified	104	0
+00515710	0051573d	D2Sound::Src::D2SoundSmp::IsPlaying	Source/D2Sound/Src/D2SoundSmp	sourcemap	15	15	0	0.933	MATCH	1 refs unverified	45	0
+00515740	005157b0	D2Sound::Src::D2SoundSmp::GetStatus	Source/D2Sound/Src/D2SoundSmp	sourcemap	42	42	0	0.976	MATCH	3 refs unverified	112	0
+005157b0	00515857	D2Sound::Src::D2SoundSmp::SetVolume	Source/D2Sound/Src/D2SoundSmp	sourcemap	59	59	0	0.983	MATCH	5 refs unverified	167	0
+00515860	00515887	D2Sound::Src::D2SoundSmp::GetVolume	Source/D2Sound/Src/D2SoundSmp	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	39	0
+00515890	0051594b	D2Sound::Src::D2SoundSmp::SetPan	Source/D2Sound/Src/D2SoundSmp	sourcemap	72	72	0	0.986	MATCH	5 refs unverified	187	0
+00515950	005159aa	D2Sound::Src::D2SoundSmp::Set3DPosition	Source/D2Sound/Src/D2SoundSmp	sourcemap	32	32	0	0.969	MATCH	1 refs unverified	90	0
+005159b0	00515a27	D2Sound::Src::D2SoundSmp::GetStreamProgress	Source/D2Sound/Src/D2SoundSmp	sourcemap	42	42	0	0.976	MATCH	4 refs unverified	119	0
+00515a30	00515a57	D2Sound::Src::D2SoundSmp::SetFrequency	Source/D2Sound/Src/D2SoundSmp	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	39	0
+00515a60	00515a87	D2Sound::Src::D2SoundSmp::SetMinDistance	Source/D2Sound/Src/D2SoundSmp	sourcemap	12	12	0	0.917	MATCH	1 refs unverified	39	0
+00515a90	00515b33	D2Sound::Src::D2SoundSmp::SetEaxObstruction	Source/D2Sound/Src/D2SoundSmp	sourcemap	60	60	0	0.983	MATCH	3 refs unverified	163	0
+00515b40	00515c25	D2Sound::Src::D2SoundSmp::SetEaxRoomLevel	Source/D2Sound/Src/D2SoundSmp	sourcemap	86	86	0	0.988	MATCH	6 refs unverified	229	0
+00515c30	00515c5c	D2Sound::Src::D2SoundSmp::IsStreaming	Source/D2Sound/Src/D2SoundSmp	sourcemap	14	14	0	0.929	MATCH	1 refs unverified	44	0
+00515c60	00515cd2	D2Sound::Src::D2SoundSmp::StartFade	Source/D2Sound/Src/D2SoundSmp	sourcemap	36	36	0	0.972	MATCH	3 refs unverified	114	0
+00515ce0	00515d5f	D2Sound::Src::D2SoundSmp::SetGlobalVolume	Source/D2Sound/Src/D2SoundSmp	sourcemap	37	37	0	0.973	MATCH	6 refs unverified	127	0
+00515d60	00515d70	D2Sound::Src::D2SoundSmp::GetEffectiveVolume	Source/D2Sound/Src/D2SoundSmp	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	16	0
+00515d70	00515e32	D2Sound::Src::D2SoundSmp::OpenAndStreamFile	Source/D2Sound/Src/D2SoundSmp	sourcemap	62	62	0	0.984	MATCH	4 refs unverified	194	0
+00515e40	00515eb1	D2Sound::Src::D2SoundSmp::CancelStream	Source/D2Sound/Src/D2SoundSmp	sourcemap	35	35	0	0.971	MATCH	3 refs unverified	113	0
 00515ec0	00515ec1	Bnclient::Debug::DEBUG_Trace_Unref_00515ec0	Source/Bnclient/Debug	sourcemap	1	1	0	1.000	MATCH		1	0
 00515ed0	00515ed1	Bnclient::Debug::DEBUG_Trace_Unref_00515ed0	Source/Bnclient/Debug	sourcemap	1	1	0	1.000	MATCH		1	0
-00515ee0	00515f42	D2Sound::Src::D2SoundSmp::SOUNDSMP_Stop	Source/D2Sound/Src/D2SoundSmp	sourcemap	31	31	0	0.968	MATCH	3 refs unverified	98	0
-00515f50	00515fcd	D2Sound::Src::D2SoundSmp::CleanupSoundBuffer	Source/D2Sound/Src/D2SoundSmp	sourcemap	48	48	0	0.979	MATCH	2 refs unverified	125	0
-00515fd0	0051606f	D2Sound::Src::D2SoundSmp::SOUNDSMP_CheckBufferLost	Source/D2Sound/Src/D2SoundSmp	sourcemap	59	59	0	0.983	MATCH	4 refs unverified	159	0
-00516070	005160c5	D2Sound::Src::D2SoundSmp::SOUNDSMP_ReleaseInterfaces	Source/D2Sound/Src/D2SoundSmp	sourcemap	32	32	0	1.000	MATCH		85	0
-005160d0	00516132	D2Sound::Src::D2SoundSmp::SOUNDSMP_Destroy	Source/D2Sound/Src/D2SoundSmp	sourcemap	27	27	0	0.963	MATCH	4 refs unverified	98	0
-00516140	0051624f	D2Sound::Src::D2SoundSmp::SOUNDSMP_Reset	Source/D2Sound/Src/D2SoundSmp	sourcemap	96	96	0	0.990	MATCH	5 refs unverified	271	0
-00516250	00516503	D2Sound::Src::D2SoundSmp::D2SOUNDSMP_SoundUpdateThreadProc	Source/D2Sound/Src/D2SoundSmp	sourcemap	223	223	0	0.996	MATCH	13 refs unverified	691	0
-00516510	0051656f	D2Sound::Src::D2SoundSmp::SOUNDSMP_CreateSoundThread	Source/D2Sound/Src/D2SoundSmp	sourcemap	31	31	0	0.968	MATCH	4 refs unverified	95	0
-00516570	00516585	D2Sound::Src::D2SoundSmp::SOUNDSMP_LogVolumeToLinear	Source/D2Sound/D2SoundUntil	sourcemap	8	8	0	1.000	MATCH	1 refs unverified	21	0
-00516590	005165a8	D2Sound::Src::D2SoundSmp::SOUNDSMP_LinearToLogVolume	Source/D2Sound/D2SoundUntil	sourcemap	9	9	0	1.000	MATCH		24	0
-005165b0	005165c3	D2Sound::Src::D2SoundSmp::SOUNDSMP_LogToLinearNoParam	Source/D2Sound/D2SoundUntil	sourcemap	8	8	0	1.000	MATCH	1 refs unverified	19	0
-005165d0	005165e6	D2Sound::Src::D2SoundSmp::SOUNDSMP_LinearToLogNoParam	Source/D2Sound/D2SoundUntil	sourcemap	9	9	0	1.000	MATCH		22	0
-005165f0	00516666	D2Sound::Src::D2SoundSmp::SOUNDSMP_ClampVolume	Source/D2Sound/D2SoundUntil	sourcemap	48	48	0	1.000	MATCH	4 refs unverified	118	0
-00516670	005166cd	D2Sound::Src::D2SoundSmp::SOUNDSMP_ClampAttenuation	Source/D2Sound/D2SoundUntil	sourcemap	33	33	0	1.000	MATCH	5 refs unverified	93	0
-005166d0	00516713	D2Sound::Src::D2SoundSmp::SOUNDSMP_FindWavChunk	Source/D2Sound/D2SoundUntil	sourcemap	32	32	0	1.000	MATCH		67	0
-00516720	00516755	D2Sound::Src::D2SoundSmp::SOUNDSMP_InitWaveFormat	Source/D2Sound/D2SoundUntil	sourcemap	14	14	0	1.000	MATCH		53	0
-00516760	00516824	D2Sound::Src::D2SoundSmp::SOUNDSMP_ParseWavHeader	Source/D2Sound/D2SoundUntil	sourcemap	75	75	0	1.000	MATCH		196	0
-00516830	0051694f	D2Sound::Src::D2SoundSmp::SOUNDSMP_CalculateVolumeAndPan	Source/D2Sound/D2SoundUntil	sourcemap	93	93	0	1.000	MATCH	16 refs unverified	287	0
-00516950	0051697f	D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Alloc	Source/D2Sound/D2SoundUntil	sourcemap	19	19	0	1.000	MATCH		47	0
-00516980	005169c5	D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Free	Source/D2Sound/D2SoundUntil	sourcemap	32	32	0	1.000	MATCH		69	0
-005169d0	005169e8	D2Sound::D2SoundUntil::SOUNDUTIL_FindInLinkedList	Source/D2Sound/D2SoundUntil	sourcemap	11	11	0	1.000	MATCH		24	0
-005169f0	00516a01	D2Sound::D2SoundUntil::Unreferenced_005169f0	Source/D2Sound/D2SoundUntil	sourcemap	8	8	0	1.000	MATCH		17	0
-00516a10	00516a67	D2Sound::D2SoundUntil::SOUNDUTIL_FreeLinkedList	Source/D2Sound/D2SoundUntil	sourcemap	36	36	0	1.000	MATCH		87	0
-00516a70	00516ab8	D2Sound::D2SoundUntil::SOUNDUTIL_AppendToLinkedList	Source/D2Sound/D2SoundUntil	sourcemap	30	30	0	1.000	MATCH		72	0
-00516ac0	00516c39	D2Sound::D2SoundUntil::SOUNDUTIL_ReadVersionResource	Source/D2Sound/D2SoundUntil	sourcemap	131	131	0	0.992	MATCH	3 refs unverified	377	0
-00516c40	00516c79	D2Sound::D2SoundUntil::SOUNDUTIL_GetVersionResourceSize	Source/D2Sound/D2SoundUntil	sourcemap	22	22	0	1.000	MATCH		57	0
-00516c80	00516c99	D2Sound::D2SoundUntil::SOUNDUTIL_ReadVersionResourceToBuffer	Source/D2Sound/D2SoundUntil	sourcemap	11	11	0	1.000	MATCH		25	0
-00516ca0	00516d8b	D2Sound::D2SoundUntil::SOUNDUTIL_GetFileVersionInfo	Source/D2Sound/D2SoundUntil	sourcemap	91	91	0	1.000	MATCH	1 refs unverified	235	0
+00515ee0	00515f42	D2Sound::Src::D2SoundSmp::Stop	Source/D2Sound/Src/D2SoundSmp	sourcemap	31	31	0	0.968	MATCH	3 refs unverified	98	0
+00515f50	00515fcd	D2Sound::Src::D2SoundSmp::FreeSoundBuffer	Source/D2Sound/Src/D2SoundSmp	sourcemap	48	48	0	0.979	MATCH	2 refs unverified	125	0
+00515fd0	0051606f	D2Sound::Src::D2SoundSmp::CheckBufferLost	Source/D2Sound/Src/D2SoundSmp	sourcemap	59	59	0	0.983	MATCH	4 refs unverified	159	0
+00516070	005160c5	D2Sound::Src::D2SoundSmp::sReleaseInterfaces	Source/D2Sound/Src/D2SoundSmp	sourcemap	32	32	0	1.000	MATCH		85	0
+005160d0	00516132	D2Sound::Src::D2SoundSmp::Free	Source/D2Sound/Src/D2SoundSmp	sourcemap	27	27	0	0.963	MATCH	4 refs unverified	98	0
+00516140	0051624f	D2Sound::Src::D2SoundSmp::D2SoundSmpReset	Source/D2Sound/Src/D2SoundSmp	sourcemap	96	96	0	0.990	MATCH	5 refs unverified	271	0
+00516250	00516503	D2Sound::Src::D2SoundSmp::SoundUpdateThreadProc	Source/D2Sound/Src/D2SoundSmp	sourcemap	223	223	0	0.996	MATCH	13 refs unverified	691	0
+00516510	0051656f	D2Sound::Src::D2SoundSmp::CreateSoundThread	Source/D2Sound/Src/D2SoundSmp	sourcemap	31	31	0	0.968	MATCH	4 refs unverified	95	0
+00516570	00516585	D2Sound::Src::D2SoundSmp::LogVolumeToLinear	Source/D2Sound/D2SoundUntil	sourcemap	8	8	0	1.000	MATCH	1 refs unverified	21	0
+00516590	005165a8	D2Sound::Src::D2SoundSmp::LinearToLogVolume	Source/D2Sound/D2SoundUntil	sourcemap	9	9	0	1.000	MATCH		24	0
+005165b0	005165c3	D2Sound::Src::D2SoundSmp::LogToLinearNoParam	Source/D2Sound/D2SoundUntil	sourcemap	8	8	0	1.000	MATCH	1 refs unverified	19	0
+005165d0	005165e6	D2Sound::Src::D2SoundSmp::LinearToLogNoParam	Source/D2Sound/D2SoundUntil	sourcemap	9	9	0	1.000	MATCH		22	0
+005165f0	00516666	D2Sound::Src::D2SoundSmp::ClampVolume	Source/D2Sound/D2SoundUntil	sourcemap	48	48	0	1.000	MATCH	4 refs unverified	118	0
+00516670	005166cd	D2Sound::Src::D2SoundSmp::ClampAttenuation	Source/D2Sound/D2SoundUntil	sourcemap	33	33	0	1.000	MATCH	5 refs unverified	93	0
+005166d0	00516713	D2Sound::Src::D2SoundSmp::sFindWavChunk	Source/D2Sound/D2SoundUntil	sourcemap	32	32	0	1.000	MATCH		67	0
+00516720	00516755	D2Sound::Src::D2SoundSmp::InitWaveFormat	Source/D2Sound/D2SoundUntil	sourcemap	14	14	0	1.000	MATCH		53	0
+00516760	00516824	D2Sound::Src::D2SoundSmp::ParseWavHeader	Source/D2Sound/D2SoundUntil	sourcemap	75	75	0	1.000	MATCH		196	0
+00516830	0051694f	D2Sound::Src::D2SoundSmp::CalcVolumeAndPan	Source/D2Sound/D2SoundUntil	sourcemap	93	93	0	1.000	MATCH	16 refs unverified	287	0
+00516950	0051697f	D2Sound::D2SoundUntil::D2SoundSmpAlloc	Source/D2Sound/D2SoundUntil	sourcemap	19	19	0	1.000	MATCH		47	0
+00516980	005169c5	D2Sound::D2SoundUntil::D2SoundSmpFree	Source/D2Sound/D2SoundUntil	sourcemap	32	32	0	1.000	MATCH		69	0
+005169d0	005169e8	D2Sound::D2SoundUntil::FindInLinkedList	Source/D2Sound/D2SoundUntil	sourcemap	11	11	0	1.000	MATCH		24	0
+005169f0	00516a01	D2Sound::D2SoundUntil::GetLinkedListCount	Source/D2Sound/D2SoundUntil	sourcemap	8	8	0	1.000	MATCH		17	0
+00516a10	00516a67	D2Sound::D2SoundUntil::FreeLinkedList	Source/D2Sound/D2SoundUntil	sourcemap	36	36	0	1.000	MATCH		87	0
+00516a70	00516ab8	D2Sound::D2SoundUntil::AppendToLinkedList	Source/D2Sound/D2SoundUntil	sourcemap	30	30	0	1.000	MATCH		72	0
+00516ac0	00516c39	D2Sound::D2SoundUntil::ReadVersionResource	Source/D2Sound/D2SoundUntil	sourcemap	131	131	0	0.992	MATCH	3 refs unverified	377	0
+00516c40	00516c79	D2Sound::D2SoundUntil::GetVersionResourceSize	Source/D2Sound/D2SoundUntil	sourcemap	22	22	0	1.000	MATCH		57	0
+00516c80	00516c99	D2Sound::D2SoundUntil::ReadVersionResourceToBuffer	Source/D2Sound/D2SoundUntil	sourcemap	11	11	0	1.000	MATCH		25	0
+00516ca0	00516d8b	D2Sound::D2SoundUntil::D2SoundUntilGetFileVersionInfo	Source/D2Sound/D2SoundUntil	sourcemap	91	91	0	1.000	MATCH	1 refs unverified	235	0
 00516d8b	00516de1	D2Hell::D2FILE_CreateProcess	Source/D2Hell/D2HellRoot	sourcemap	41	41	0	1.000	MATCH		86	0
 00516de1	00516e46	D2Hell::D2FILE_VerifyFileSignature	Source/D2Hell/D2HellRoot	sourcemap	37	37	0	1.000	MATCH	2 refs unverified	101	0
 00516e46	00516e84	D2Hell::CheckIfFileExists	Source/D2Hell/D2HellRoot	sourcemap	26	26	0	1.000	MATCH		62	0
@@ -15627,9 +15627,9 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006cadf0	006cadfb	D2gfx::D2GFX::StaticInitGpszWindowClassName	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	2 refs unverified	11	0
 006cae00	006cae0b	D2gfx::D2GFX::StaticInitWindowClassName	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	2 refs unverified	11	0
 006cae10	006cae1b	D2gfx::D2GFX::StaticInitGpszWindowTitle	Source/D2gfx/Src/D2GFX	sourcemap	3	3	0	1.000	MATCH	2 refs unverified	11	0
-006cae20	006cae31	D2Win::Src::D2WinFont::StaticInit_DisplayedTooltip	Source/D2Win/Src/D2WinFont	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	17	0
-006cae40	006cae4f	D2Win::Src::D2WinFont::StaticInit_gwFontHeightDefault	Source/D2Win/Src/D2WinFont	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	15	0
-006cae50	006cae5f	D2Win::Src::D2WinFont::StaticInit_gnFontTableCharWidthCache	Source/D2Win/Src/D2WinFont	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	15	0
+006cae20	006cae31	D2Win::Src::D2WinFont::StaticInitDisplayedTooltip	Source/D2Win/Src/D2WinFont	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	17	0
+006cae40	006cae4f	D2Win::Src::D2WinFont::StaticInitGwFontHeightDefault	Source/D2Win/Src/D2WinFont	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	15	0
+006cae50	006cae5f	D2Win::Src::D2WinFont::StaticInitGnFontTableCharWidthCache	Source/D2Win/Src/D2WinFont	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	15	0
 006cae5f	006cae77	D2Hell::StaticInit_gFaultHandlerList	Source/D2Hell/D2HellRoot	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	24	0
 006cae80	006cae97	Bnclient::Bnet::StaticInit_6cae80	Source/Bnclient/Bnet	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	23	0
 006caea0	006caeb7	Bnclient::Cache::StaticInit_CriticalSection_00881894	Source/Bnclient/Cache	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	23	0

@@ -2111,7 +2111,7 @@ void __stdcall AUTOMAP_DrawGamePassword() {
       D2Lang::Unicode::UNISYS::toUnicode(wszPasswordLine, wPassWide);
       bMultiLineCenter = 0;
       dwColor = 4;
-      D2Win::Src::D2WinFont::DRAW_text(wszPasswordLine, SpellSel::WindowSizeX - D2Win::Src::D2WinFont::DRAW_text0(wszPasswordLine) - 0x10, AUTOMAP_TextHeightOffset, dwColor, bMultiLineCenter);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(wszPasswordLine, SpellSel::WindowSizeX - D2Win::Src::D2WinFont::DrawText0(wszPasswordLine) - 0x10, AUTOMAP_TextHeightOffset, dwColor, bMultiLineCenter);
       AUTOMAP_TextHeightOffset += 0x10;
     }
 
@@ -2127,7 +2127,7 @@ void __stdcall AUTOMAP_DrawGamePassword() {
     D2Lang::Unicode::UNISYS::toUnicode(wszPasswordLine, wPassWide);
     bMultiLineCenter = 0;
     dwColor = 4;
-    D2Win::Src::D2WinFont::DRAW_text(wszPasswordLine, SpellSel::WindowSizeX - D2Win::Src::D2WinFont::DRAW_text0(wszPasswordLine) - 0x10, AUTOMAP_TextHeightOffset, dwColor, bMultiLineCenter);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(wszPasswordLine, SpellSel::WindowSizeX - D2Win::Src::D2WinFont::DrawText0(wszPasswordLine) - 0x10, AUTOMAP_TextHeightOffset, dwColor, bMultiLineCenter);
     AUTOMAP_TextHeightOffset += 0x10;
 }
 
@@ -2143,7 +2143,7 @@ void __stdcall AUTOMAP_DrawExpansionTag() {
     BOOL bMultiLineCenter = 0;
     int32_t dwColor = 4;
     nY = AUTOMAP_TextHeightOffset;
-    D2Win::Src::D2WinFont::DRAW_text(wText, SpellSel::WindowSizeX - D2Win::Src::D2WinFont::DRAW_text0(wText) - 0x10, nY, dwColor, bMultiLineCenter);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(wText, SpellSel::WindowSizeX - D2Win::Src::D2WinFont::DrawText0(wText) - 0x10, nY, dwColor, bMultiLineCenter);
     AUTOMAP_TextHeightOffset += 0x10;
 }
 
@@ -2158,7 +2158,7 @@ void __stdcall AUTOMAP_DrawLevelName() {
     BOOL bMultiLineCenter = 0;
     int32_t dwColor = 4;
     int nY = AUTOMAP_TextHeightOffset;
-    D2Win::Src::D2WinFont::DRAW_text(wMessage, SpellSel::WindowSizeX - D2Win::Src::D2WinFont::DRAW_text0(wMessage) - 0x10, nY, dwColor, bMultiLineCenter);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(wMessage, SpellSel::WindowSizeX - D2Win::Src::D2WinFont::DrawText0(wMessage) - 0x10, nY, dwColor, bMultiLineCenter);
     AUTOMAP_TextHeightOffset += 0x10;
 }
 
@@ -2173,8 +2173,8 @@ void __stdcall AUTOMAP_DrawVersion() {
 
     Storm::Source::SSTR::SStrPrintf(szVersionUtf8, 100, "v %d.%d%c", 1, 0xe, 'd');
     D2Lang::toUnicode(aWStack_130, szVersionUtf8, 100);
-    int32_t nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(aWStack_130);
-    D2Win::Src::D2WinFont::DRAW_text(aWStack_130, SpellSel::WindowSizeX - nTextWidth - 0x10, AUTOMAP_TextHeightOffset, 4, 0);
+    int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(aWStack_130);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(aWStack_130, SpellSel::WindowSizeX - nTextWidth - 0x10, AUTOMAP_TextHeightOffset, 4, 0);
     AUTOMAP_TextHeightOffset += 0x10;
 }
 
@@ -2191,7 +2191,7 @@ void __stdcall AUTOMAP_DrawServerIP() {
     BOOL bMultiLineCenter = 0;
     int32_t dwColor = 4;
     nY = AUTOMAP_TextHeightOffset;
-    D2Win::Src::D2WinFont::DRAW_text(wIpWide, SpellSel::WindowSizeX - D2Win::Src::D2WinFont::DRAW_text0(wIpWide) - 0x10, nY, dwColor, bMultiLineCenter);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(wIpWide, SpellSel::WindowSizeX - D2Win::Src::D2WinFont::DrawText0(wIpWide) - 0x10, nY, dwColor, bMultiLineCenter);
     AUTOMAP_TextHeightOffset += 0x10;
 }
 
@@ -2229,7 +2229,7 @@ void __stdcall AUTOMAP_DrawDifficulty() {
 
     pZeroFill = D2Lang::StrTable::strtable::GetLocaleString(nDiffStringId);
     D2Lang::Unicode::UNISYS::sprintf(300, wText, D2Lang::StrTable::strtable::GetLocaleString(0x1057), pZeroFill);
-    D2Win::Src::D2WinFont::DRAW_text(wText, SpellSel::WindowSizeX - D2Win::Src::D2WinFont::DRAW_text0(wText) - 0x10, AUTOMAP_TextHeightOffset, 4, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(wText, SpellSel::WindowSizeX - D2Win::Src::D2WinFont::DrawText0(wText) - 0x10, AUTOMAP_TextHeightOffset, 4, 0);
     AUTOMAP_TextHeightOffset += 0x10;
     return;
 }
@@ -2496,17 +2496,17 @@ void __stdcall AUTOMAP_InitPaletteColors() {
     static uint8_t nAutoMapColorPortal; D2_STATIC_GUARD_BSS(nAutoMapColorPortal, "D2Client::UI::Automap::AUTOMAP_InitPaletteColors::nAutoMapColorPortal");
     static uint8_t nAutoMapColorGreen; D2_STATIC_GUARD_BSS(nAutoMapColorGreen, "D2Client::UI::Automap::AUTOMAP_InitPaletteColors::nAutoMapColorGreen");
 
-    nAutoMapColorSelf = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0, 0xff);
-    nAutoMapColorHostile = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0xff, 0, 0);
-    nAutoMapColorCorpse = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0xff, 0, 0xff);
-    nAutoMapColorParty = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0xff, 0);
-    nAutoMapColorMerc = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0x44, 0x70, 0x74);
-    nAutoMapColorPartyPet = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0x48, 0xa0, 0x34);
-    nAutoMapColorNPC = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0xf4, 0xf4, 0xf4);
-    nAutoMapColorGray = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0x80, 0x80, 0x80);
-    nAutoMapColorShrine = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0xf4, 0xf4, 0);
-    nAutoMapColorPortal = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0, 0xff);
-    nAutoMapColorGreen = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0xff, 0);
+    nAutoMapColorSelf = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0, 0xff);
+    nAutoMapColorHostile = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xff, 0, 0);
+    nAutoMapColorCorpse = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xff, 0, 0xff);
+    nAutoMapColorParty = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0xff, 0);
+    nAutoMapColorMerc = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0x44, 0x70, 0x74);
+    nAutoMapColorPartyPet = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0x48, 0xa0, 0x34);
+    nAutoMapColorNPC = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xf4, 0xf4, 0xf4);
+    nAutoMapColorGray = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0x80, 0x80, 0x80);
+    nAutoMapColorShrine = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xf4, 0xf4, 0);
+    nAutoMapColorPortal = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0, 0xff);
+    nAutoMapColorGreen = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0xff, 0);
 }
 
 // 1.14d mac: 0009b1f9
@@ -2550,7 +2550,7 @@ static void __stdcall AUTOMAP_DrawTextCentered(uint8_t byColor, char * szText, i
     memset(wTextWide, 0, 0x2e);
     D2Lang::toUnicode(wTextWide, szText, 0x17);
     uint32_t dwColor = (uint32_t)byColor;
-    D2Win::Src::D2WinFont::DRAW_text(wTextWide, nCenterX - D2Win::Src::D2WinFont::DRAW_text0(wTextWide) / 2, nBaseY - 10, dwColor, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(wTextWide, nCenterX - D2Win::Src::D2WinFont::DrawText0(wTextWide) / 2, nBaseY - 10, dwColor, 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
 
@@ -2625,7 +2625,7 @@ static void AUTOMAP_DrawUnitMarker(D2UnitStrc * pUnit) {
         if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), interact)) {
           int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
           uint16_t* wszName = UNIT::CUnit::GetName(pUnit);
-          D2Win::Src::D2WinFont::DRAW_text(wszName, nX - D2Win::Src::D2WinFont::DRAW_text0(wszName) / 2, nY - 10, 4, 0);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(wszName, nX - D2Win::Src::D2WinFont::DrawText0(wszName) / 2, nY - 10, 4, 0);
           D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
         }
 
@@ -2657,7 +2657,7 @@ static void AUTOMAP_DrawUnitMarker(D2UnitStrc * pUnit) {
         if (AutoMapPartyNames && pUnit && UnitGetClass(pUnit) == 0x10b) {
           int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
           uint16_t* wszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xcf3);
-          D2Win::Src::D2WinFont::DRAW_text(wszLabel, nX - D2Win::Src::D2WinFont::DRAW_text0(wszLabel) / 2, nY - 10, nColor, 0);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(wszLabel, nX - D2Win::Src::D2WinFont::DrawText0(wszLabel) / 2, nY - 10, nColor, 0);
           D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
         } else {
           AUTOMAP_DrawXMarker(nX, nColor, nY);

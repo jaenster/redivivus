@@ -303,15 +303,15 @@ void __fastcall MISC_PrepareWeatherOverlay(eD2LevelId eLevel) {
     for (; nGradientIndex < 12; ++nGradientIndex) {
       int nDayStep = nDayGradient / 12;
       nColor = 0x62 - nDayStep;
-      gWeatherPaletteDayColors[nGradientIndex] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(nColor, nColor + 0x19, nColor);
+      gWeatherPaletteDayColors[nGradientIndex] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(nColor, nColor + 0x19, nColor);
       nColor = 0x2d - nGradientIndex * 40 / 12;
-      gWeatherPaletteRain1Colors[nGradientIndex] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(nColor, nColor + 10, nColor);
+      gWeatherPaletteRain1Colors[nGradientIndex] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(nColor, nColor + 10, nColor);
       nColor = 0x19 - nMudGradient / 12;
-      gWeatherPaletteMudDuskColors[nGradientIndex] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(nColor, nColor + 5, nColor);
+      gWeatherPaletteMudDuskColors[nGradientIndex] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(nColor, nColor + 5, nColor);
       nColor = nDayStep + 0x78;
-      gWeatherPaletteLightingNightColors[nGradientIndex] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(nColor, nColor, nColor);
+      gWeatherPaletteLightingNightColors[nGradientIndex] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(nColor, nColor, nColor);
       nColor = nDayStep + 0xaa;
-      gWeatherPaletteLightingSoftwareColors[nGradientIndex] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(nColor, nColor, nColor);
+      gWeatherPaletteLightingSoftwareColors[nGradientIndex] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(nColor, nColor, nColor);
       nMudGradient += 24;
       nDayGradient += 80;
     }

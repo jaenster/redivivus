@@ -74,11 +74,11 @@
         "D2GFX_DrawSolidRectExBySize",
         "SetAndReturnLastFont",
         "win2Unicode",
-        "DRAW_text0",
+        "DrawText0",
         "strlen",
-        "DRAW_text",
+        "D2WinFontDrawText",
         "strcpy",
-        "D2WINFONT_WordWrapString",
+        "WordWrapString",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -342,9 +342,9 @@
         "OnChar",
         "SMsgBreakHandlerChain",
         "isdigit",
-        "D2WINFONT_IsFontCharacterValid",
+        "IsFontCharacterValid",
         "SetAndReturnLastFont",
-        "D2WINFONT_WordWrapString",
+        "WordWrapString",
         "FreeClientMemory",
         "strlen",
         "WideCharToUTF8",
@@ -1209,7 +1209,7 @@
         "memset",
         "SetAndReturnLastFont",
         "win2Unicode",
-        "DRAW_text0"
+        "DrawText0"
       ],
       "usedTypes": [
         "DC6",

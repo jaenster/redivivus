@@ -501,10 +501,10 @@ void __fastcall PlayBinkVideo(char * szVideoPath, int nAudioMode, fnBinkFrameCal
         while (true) {
           if (gbBinkVideoShouldStop && GetTickCount() >= dwStopTick || gnRenderState || bSkipRequested) {
             if (gpBinkVideoD3D) {
-              D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0);
+              D2Sound::Src::D2SoundSmp::SetGlobalVolume(0);
               BinkClose(gpBinkVideoD3D);
               CloseHandle(hVideoFile);
-              D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0xff);
+              D2Sound::Src::D2SoundSmp::SetGlobalVolume(0xff);
               gpBinkVideoD3D = 0;
             }
             if (!gbBinkVideoExitProcess) {

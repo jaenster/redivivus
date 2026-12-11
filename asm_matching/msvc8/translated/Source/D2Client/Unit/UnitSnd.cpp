@@ -2808,7 +2808,7 @@ static inline void * * __stdcall UNITSND_GetSfxDataListHead(D2UnitStrc * pUnit) 
 
 // 1.14d mac: 00128de2
 void __fastcall AllocUnitSfxData(D2UnitStrc * pUnit, int32_t nChannelHandle) {
-    D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Alloc((void*)UNITSND_GetSfxDataListHead(pUnit), nChannelHandle);
+    D2Sound::D2SoundUntil::D2SoundSmpAlloc((void*)UNITSND_GetSfxDataListHead(pUnit), nChannelHandle);
 }
 
 // 1.14d mac: 00128e43
@@ -2818,7 +2818,7 @@ void __fastcall FreeSfxData(D2UnitStrc * pUnit, int32_t nSearchValue) {
       exit(-1);
     }
 
-    D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Free(&pUnit->uSideData.pClientSide.pUnitSfxData, nSearchValue);
+    D2Sound::D2SoundUntil::D2SoundSmpFree(&pUnit->uSideData.pClientSide.pUnitSfxData, nSearchValue);
 }
 
 // 1.14d mac: 00128e65

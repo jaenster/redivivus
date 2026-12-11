@@ -1743,7 +1743,7 @@ static void __stdcall SKILLDESC_DrawDamageNumbers(int32_t nMinDamage, int32_t nM
     SKILLDESC_FormatDamageRangeWithCalc(0, nMinDamage, nMaxDamage, wszDmgTextW16);
     int nTextWidth = 0;
     int nTextHeight = 0;
-    D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(wszDmgTextW16, &nTextWidth, &nTextHeight);
+    D2Win::Src::D2WinFont::TextCalcTextDimensions(wszDmgTextW16, &nTextWidth, &nTextHeight);
     nTextWidth = nTextWidth * 0xb / 7;
     if (nTextWidth > nXEnd - nXStart) {
       D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
@@ -3339,7 +3339,7 @@ void __stdcall SKILLDESC_DescLine35_BonusList(int nChargedSkill, uint16_t wLabel
     D2Lang::Unicode::UNISYS::sprintf(100, wszBonusText, D2Lang::StrTable::strtable::GetLocaleString(0x1058), nChargedSkill);
     D2Lang::Unicode::UNISYS::toUnicode(wszBonusText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
     D2Lang::Unicode::UNISYS::toUnicode(wszBonusText, D2Lang::StrTable::strtable::GetLocaleString(wLabelStringId));
-    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszBonusText, ui::ScreenSizeX - 0x80, Inv::ScreenSizeY - 0x34, 0, 1);
+    D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszBonusText, ui::ScreenSizeX - 0x80, Inv::ScreenSizeY - 0x34, 0, 1);
 }
 
 // 1.14d mac: 000e5f51
@@ -4277,8 +4277,8 @@ void __fastcall SKILLDESC_BuildSkillTooltip(D2UnitStrc * pUnit, eD2Skills eSkill
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1114));
     }
 
-    D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(wszTooltip, &nTooltipWidth, &nTooltipHeight);
-    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, nScreenX - 0x18, nTooltipHeight + 3 + nScreenY, 0, 0);
+    D2Win::Src::D2WinFont::TextCalcTextDimensions(wszTooltip, &nTooltipWidth, &nTooltipHeight);
+    D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltip, nScreenX - 0x18, nTooltipHeight + 3 + nScreenY, 0, 0);
 }
 
 static inline D2SkillsTxt* SKILLDESC_GetSkillsTxt(eD2Skills eSkill) {
@@ -4441,8 +4441,8 @@ void __fastcall SKILLDESC_BuildSkillTooltip_NoMaxLevelCheck(D2UnitStrc * pUnit, 
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1114));
     }
 
-    D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(wszTooltip, &nTooltipWidth, &nTooltipHeight);
-    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, nScreenX, nTooltipHeight + nScreenY + 3, 1, 0);
+    D2Win::Src::D2WinFont::TextCalcTextDimensions(wszTooltip, &nTooltipWidth, &nTooltipHeight);
+    D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltip, nScreenX, nTooltipHeight + nScreenY + 3, 1, 0);
 }
 
 // 1.14d mac: 000e65d2
@@ -4532,8 +4532,8 @@ void __fastcall SKILLDESC_BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills e
 
     pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wStrId);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, pWszLocale);
-    D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(wszTooltipBuf, &nTooltipWidth, &nTooltipHeight);
-    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltipBuf, nScreenX, nTooltipHeight + 3 + nScreenY, nParam1, 0);
+    D2Win::Src::D2WinFont::TextCalcTextDimensions(wszTooltipBuf, &nTooltipWidth, &nTooltipHeight);
+    D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltipBuf, nScreenX, nTooltipHeight + 3 + nScreenY, nParam1, 0);
 }
 
 static void * keep_004e7480 = (0 ? (SKILLDESC_FormatIntOrDecimal(*(uint16_t * *)0, *(int32_t *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);

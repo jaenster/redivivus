@@ -4,7 +4,7 @@
   "file": "Source/D2Win/Src/D2WinEditBox.cpp",
   "functions": [
     {
-      "name": "D2WINEDITBOX_GetTextLength",
+      "name": "GetTextLength",
       "address": "004fda80",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_GetTextLength"
+        "GetTextLength"
       ],
       "usedTypes": [
         "uint16_t",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "FORMS_DestroyD2WinEditBox",
+      "name": "FormsFreeD2WinEditBox",
       "address": "004fdaa0",
       "lines": [
         {
@@ -39,8 +39,8 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "FORMS_DestroyD2WinEditBox",
-        "FORMS_DestroyControl",
+        "FormsFreeD2WinEditBox",
+        "FormsFreeControl",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -58,7 +58,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_SetFilterCallback",
+      "name": "SetFilterCallback",
       "address": "004fdad0",
       "lines": [
         {
@@ -68,7 +68,7 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_SetFilterCallback",
+        "SetFilterCallback",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_SetChangeCallback",
+      "name": "SetChangeCallback",
       "address": "004fdb00",
       "lines": [
         {
@@ -101,7 +101,7 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_SetChangeCallback",
+        "SetChangeCallback",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_GetClipboardText",
+      "name": "GetClipboardText",
       "address": "004fdb40",
       "lines": [
         {
@@ -134,14 +134,14 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_GetClipboardText",
+        "GetClipboardText",
         "GetHwnd",
         "strncpy"
       ],
       "dh": "434e9ac5"
     },
     {
-      "name": "D2WINEDITBOX_SetClipboardText",
+      "name": "SetClipboardText",
       "address": "004fdbb0",
       "lines": [
         {
@@ -151,7 +151,7 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_SetClipboardText",
+        "SetClipboardText",
         "GetHwnd",
         "memcpy"
       ],
@@ -164,7 +164,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_HasSelection",
+      "name": "sHasSelection",
       "address": "004fdc70",
       "lines": [
         {
@@ -174,7 +174,7 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_HasSelection",
+        "sHasSelection",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -192,7 +192,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_ClearSelection",
+      "name": "ClearSelection",
       "address": "004fdcc0",
       "lines": [
         {
@@ -202,7 +202,7 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_ClearSelection",
+        "ClearSelection",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -220,7 +220,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_SelectAll",
+      "name": "SelectAll",
       "address": "004fdd00",
       "lines": [
         {
@@ -231,7 +231,7 @@
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
         "strlen",
-        "D2WINEDITBOX_SelectAll",
+        "SelectAll",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -249,7 +249,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_SetMaxLength",
+      "name": "SetMaxLength",
       "address": "004fdd50",
       "lines": [
         {
@@ -259,7 +259,7 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_SetMaxLength",
+        "SetMaxLength",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -282,7 +282,7 @@
       ]
     },
     {
-      "name": "FORMS_TextInput_GetValue",
+      "name": "FormsTextInputGetValue",
       "address": "004fdd90",
       "lines": [
         {
@@ -292,7 +292,7 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -311,7 +311,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_LinkTabOrder",
+      "name": "LinkTabOrder",
       "address": "004fddd0",
       "lines": [
         {
@@ -321,7 +321,7 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_LinkTabOrder",
+        "LinkTabOrder",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -343,7 +343,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_GetTextHeight",
+      "name": "sGetTextHeight",
       "address": "004fde30",
       "lines": [
         {
@@ -353,11 +353,11 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_GetTextHeight",
+        "sGetTextHeight",
         "SetAndReturnLastFont",
-        "D2WINFONT_GetCurrentFontHeight",
+        "GetCurrentFontHeight",
         "win2Unicode",
-        "D2WINFONT_GetStringPixelWidth",
+        "GetStringPixelWidth",
         "WideToMultiByte",
         "memset",
         "GetInstructionPointer",
@@ -382,7 +382,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_GetCaretPosition",
+      "name": "sGetCaretPosition",
       "address": "004fdff0",
       "lines": [
         {
@@ -392,12 +392,12 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_GetCaretPosition",
+        "sGetCaretPosition",
         "SetAndReturnLastFont",
-        "D2WINFONT_GetCurrentFontHeight",
+        "GetCurrentFontHeight",
         "strcpy",
         "win2Unicode",
-        "D2WINFONT_GetStringPixelWidth",
+        "GetStringPixelWidth",
         "WideToMultiByte",
         "memset",
         "GetInstructionPointer",
@@ -454,7 +454,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_PlaceCaretAtPoint",
+      "name": "PlaceCaretAtPoint",
       "address": "004fe3b0",
       "lines": [
         {
@@ -464,21 +464,21 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_PlaceCaretAtPoint",
+        "PlaceCaretAtPoint",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2WINMAIN_SetFocusedControl",
+        "SetFocusedControl",
         "SetAndReturnLastFont",
         "CONTAINER_InitializeBuffer",
         "win2Unicode",
-        "DRAW_text0",
+        "DrawText0",
         "WideToMultiByte",
-        "D2WINFONT_GetCurrentFontHeight",
+        "GetCurrentFontHeight",
         "strlen",
         "memset",
-        "D2WINFONT_GetStringPixelWidth",
-        "D2WINEDITBOX_ClearSelection"
+        "GetStringPixelWidth",
+        "ClearSelection"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -516,7 +516,7 @@
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
         "Push",
-        "D2WINEDITBOX_PlaceCaretAtPoint",
+        "PlaceCaretAtPoint",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -535,7 +535,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_FilterDigitChar",
+      "name": "FilterDigitChar",
       "address": "004fe770",
       "lines": [
         {
@@ -545,7 +545,7 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_FilterDigitChar"
+        "FilterDigitChar"
       ],
       "dh": "94658695",
       "paramStorage": [
@@ -564,7 +564,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_FilterLetterChar",
+      "name": "FilterLetterChar",
       "address": "004fe790",
       "lines": [
         {
@@ -574,7 +574,7 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_FilterLetterChar"
+        "FilterLetterChar"
       ],
       "dh": "41d0a773",
       "paramStorage": [
@@ -593,7 +593,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_UpdateCursorPosition",
+      "name": "sUpdateCursorPosition",
       "address": "004fe7c0",
       "lines": [
         {
@@ -603,13 +603,13 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_UpdateCursorPosition",
+        "sUpdateCursorPosition",
         "SetAndReturnLastFont",
         "strlen",
         "strcpy",
         "win2Unicode",
-        "DRAW_text0",
-        "D2WINFONT_GetStringPixelWidth"
+        "DrawText0",
+        "GetStringPixelWidth"
       ],
       "usedTypes": [
         "D2WinEditBox",
@@ -626,7 +626,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_HandleDelete",
+      "name": "sHandleDelete",
       "address": "004fe9f0",
       "lines": [
         {
@@ -636,12 +636,12 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_HandleDelete",
+        "sHandleDelete",
         "strncpy",
         "strcpy",
         "toUnicode",
         "strlen",
-        "D2WINEDITBOX_ClearSelection",
+        "ClearSelection",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -660,7 +660,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_HandleKeyPress",
+      "name": "HandleKeyPress",
       "address": "004feae0",
       "lines": [
         {
@@ -670,27 +670,27 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_HandleKeyPress",
+        "HandleKeyPress",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2WINFONT_IsFontCharacterValid",
-        "D2WINEDITBOX_GetTextLength",
-        "D2WINEDITBOX_HasSelection",
-        "D2WINEDITBOX_HandleDelete",
+        "IsFontCharacterValid",
+        "GetTextLength",
+        "sHasSelection",
+        "sHandleDelete",
         "strlen",
         "CONTAINER_InitializeBuffer",
         "strcpy",
         "WideToMultiByte",
         "win2Unicode",
-        "D2WINEDITBOX_ClearSelection",
-        "D2WINEDITBOX_SelectAll",
-        "D2WINEDITBOX_SetClipboardText",
-        "D2WINEDITBOX_GetClipboardText",
+        "ClearSelection",
+        "SelectAll",
+        "SetClipboardText",
+        "GetClipboardText",
         "strncpy",
         "toUnicode",
-        "D2WINEDITBOX_GetTextHeight",
-        "D2WINEDITBOX_UpdateCursorPosition"
+        "sGetTextHeight",
+        "sUpdateCursorPosition"
       ],
       "usedTypes": [
         "D2WinEditBox",
@@ -712,7 +712,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_HandleKeyDown",
+      "name": "HandleKeyDown",
       "address": "004ff050",
       "lines": [
         {
@@ -722,21 +722,21 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_HandleKeyDown",
+        "HandleKeyDown",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2WINEDITBOX_HasSelection",
-        "D2WINEDITBOX_HandleDelete",
-        "D2WINEDITBOX_ClearSelection",
+        "sHasSelection",
+        "sHandleDelete",
+        "ClearSelection",
         "strlen",
         "memmove",
-        "D2WINMAIN_SetFocusedControl",
-        "D2WINEDITBOX_SelectAll",
-        "D2WINEDITBOX_GetCaretPosition",
-        "D2WINFONT_GetCurrentFontHeight",
-        "D2WINEDITBOX_PlaceCaretAtPoint",
-        "D2WINEDITBOX_UpdateCursorPosition"
+        "SetFocusedControl",
+        "SelectAll",
+        "sGetCaretPosition",
+        "GetCurrentFontHeight",
+        "PlaceCaretAtPoint",
+        "sUpdateCursorPosition"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -759,7 +759,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_SetTextWide",
+      "name": "SetTextWide",
       "address": "004ff5a0",
       "lines": [
         {
@@ -769,10 +769,10 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_SetTextWide",
+        "SetTextWide",
         "strlen",
         "strcpy",
-        "D2WINEDITBOX_UpdateCursorPosition",
+        "sUpdateCursorPosition",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -809,22 +809,22 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2WINMAIN_IsMouseButtonDown",
+        "IsMouseButtonDown",
         "Push",
         "CONTAINER_InitializeBuffer",
         "SetAndReturnLastFont",
-        "D2WINFONT_GetCurrentFontHeight",
+        "GetCurrentFontHeight",
         "strcpy",
-        "D2GFX_GetColorFromCurrentPallete",
+        "GetColorFromCurrentPallete",
         "win2Unicode",
-        "D2WINFONT_GetStringPixelWidth",
-        "FORMS_GetFormTextAndEditBox",
+        "GetStringPixelWidth",
+        "FormsGetFormTextAndEditBox",
         "GetTickCount",
         "WideToMultiByte",
-        "DRAW_text",
+        "D2WinFontDrawText",
         "memset",
         "strncpy",
-        "TEXT_CalcTextDimensions",
+        "TextCalcTextDimensions",
         "DrawSolidRectEx"
       ],
       "usedTypes": [
@@ -858,14 +858,14 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2WINMAIN_SetFocusedControl",
+        "SetFocusedControl",
         "GetTickCount",
-        "D2WINEDITBOX_SelectAll",
+        "SelectAll",
         "SetAndReturnLastFont",
         "strlen",
-        "D2WINEDITBOX_UpdateCursorPosition",
-        "D2WINFONT_GetStringPixelWidth",
-        "D2WINEDITBOX_ClearSelection"
+        "sUpdateCursorPosition",
+        "GetStringPixelWidth",
+        "ClearSelection"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -883,7 +883,7 @@
       ]
     },
     {
-      "name": "D2WINEDITBOX_SetTextFromAnsi",
+      "name": "SetTextFromAnsi",
       "address": "004ffe10",
       "lines": [
         {
@@ -893,9 +893,9 @@
       ],
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
-        "D2WINEDITBOX_SetTextFromAnsi",
+        "SetTextFromAnsi",
         "win2Unicode",
-        "D2WINEDITBOX_SetTextWide"
+        "SetTextWide"
       ],
       "usedTypes": [
         "D2WinEditBox",
@@ -925,7 +925,7 @@
       "namespace": "D2Win::Src::D2WinEditBox",
       "calledFunctions": [
         "DrawFlag0x8",
-        "D2WINMAIN_IsMouseButtonDown",
+        "IsMouseButtonDown",
         "PushFlag0x8",
         "CONTAINER_InitializeBuffer",
         "memset",
@@ -934,15 +934,15 @@
         "strncpy",
         "strlen",
         "win2Unicode",
-        "D2WINEDITBOX_HasSelection",
-        "DRAW_text",
-        "D2GFX_GetColorFromCurrentPallete",
+        "sHasSelection",
+        "D2WinFontDrawText",
+        "GetColorFromCurrentPallete",
         "strcpy",
-        "TEXT_CalcTextDimensions",
-        "D2WINFONT_DrawTextWithSimpleBackground",
-        "FORMS_GetFormTextAndEditBox",
+        "TextCalcTextDimensions",
+        "DrawTextWithSimpleBackground",
+        "FormsGetFormTextAndEditBox",
         "GetTickCount",
-        "D2WINFONT_GetStringPixelWidth",
+        "GetStringPixelWidth",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -979,7 +979,7 @@
         "D2WinEditBox",
         "AllocClientMemory",
         "memset",
-        "FORMS_AddControlToGlobalList"
+        "FormsAddControlToGlobalList"
       ],
       "usedTypes": [
         "D2WinEditBox",

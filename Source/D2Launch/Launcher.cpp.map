@@ -122,7 +122,7 @@
         "LAUNCHER_CheckRevisionAndShowDialog",
         "LAUNCHER_GetPatchDownloadFlag",
         "MAINMENU_UpdateProgressBar",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "dh": "1a6e1bde",
       "paramStorage": [
@@ -144,7 +144,7 @@
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
         "LAUNCHER_HandleBnetConnect_1",
-        "D2WINMAIN_ClearMessageLoopFlag",
+        "ClearMessageLoopFlag",
         "MAINMENU_GetGlobalValue2"
       ],
       "usedTypes": [
@@ -170,7 +170,7 @@
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
         "LAUNCHER_PumpChangePasswordResponse",
-        "D2WINMAIN_ClearMessageLoopFlag",
+        "ClearMessageLoopFlag",
         "MAINMENU_GetGlobalValue2"
       ],
       "usedTypes": [
@@ -299,7 +299,7 @@
         "LAUNCHER_GetPatchDownloadFlag",
         "UIMENU_MainMenu",
         "SRegSaveValue",
-        "D2GFX_ShutdownSpriteCacheAndWindow",
+        "ShutdownSpriteCacheAndWindow",
         "SaveAndUnload",
         "FORMS_DestroyListJmp"
       ],

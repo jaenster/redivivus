@@ -608,7 +608,7 @@ static void CHAT_DrawCursor(int32_t nPosY, int32_t nPosX, int32_t nColor) {
     static unsigned int gnIMECursorBlinkTime; D2_STATIC_GUARD_BSS(gnIMECursorBlinkTime, "D2Client::UI::Chat::CHAT_DrawCursor::gnIMECursorBlinkTime");
 
     if (gnIMECursorVisible == 1) {
-      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xd4c), nPosX + 0x83, nPosY, nColor, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xd4c), nPosX + 0x83, nPosY, nColor, 0);
     }
 
     DWORD dwTickCount = GetTickCount();
@@ -642,16 +642,16 @@ void __stdcall CHAT_DrawIMEComposition(int32_t nPosX, int32_t nPosY) {
     int32_t nY = nPosY;
     int32_t nLen = D2Lang::Unicode::UNISYS::strlen(gwcImeCompositionBuffer);
     if (nLen) {
-      nWidthComposition = D2Win::Src::D2WinFont::DRAW_text0(gwcImeCompositionBuffer);
+      nWidthComposition = D2Win::Src::D2WinFont::DrawText0(gwcImeCompositionBuffer);
       if (nWidthComposition - 0x83 + nX > ui::ScreenSizeX - 0x109) {
         nX = 0x83;
         nY += 0xf;
       }
 
-      D2Win::Src::D2WinFont::DRAW_text(gwcImeCompositionBuffer, nX, nY, 4, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(gwcImeCompositionBuffer, nX, nY, 4, 0);
     }
 
-    nLen = D2Win::Src::D2WinFont::DRAW_text0(gwcIMECompositionString);
+    nLen = D2Win::Src::D2WinFont::DrawText0(gwcIMECompositionString);
     int32_t nLenString = D2Lang::Unicode::UNISYS::strlen(gwcIMECompositionString);
     if (nLenString) {
       if (nLen + nX - 0x83 + nWidthComposition > ui::ScreenSizeX - 0x109) {
@@ -659,7 +659,7 @@ void __stdcall CHAT_DrawIMEComposition(int32_t nPosX, int32_t nPosY) {
         nY += 0xf;
       }
 
-      D2Win::Src::D2WinFont::DRAW_text(gwcIMECompositionString, nX + nWidthComposition, nY, 4, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(gwcIMECompositionString, nX + nWidthComposition, nY, 4, 0);
     }
 
     CHAT_DrawCursor(nY, nLen + nX - 0x83 + nWidthComposition, 4);
@@ -692,7 +692,7 @@ void __stdcall CHAT_DrawIMECandidates() {
     }
 
     int32_t nDisplayNumber = 0;
-    const int32_t nFontHeight = D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight();
+    const int32_t nFontHeight = D2Win::Src::D2WinFont::GetCurrentFontHeight();
     for (int32_t i = nFirst; i < nLast; ++i) {
       const char* szCandidate = (const char*)pCandidateList + pCandidateList->dwOffset[i];
       ++nDisplayNumber;
@@ -703,14 +703,14 @@ void __stdcall CHAT_DrawIMECandidates() {
       char szNumberPrefix[20];
       sprintf(szNumberPrefix, "%d: ", nDisplayNumber);
       D2Lang::Unicode::UNISYS::win2Unicode(wszNumberPrefix, szNumberPrefix, _countof(wszNumberPrefix));
-      D2Win::Src::D2WinFont::DRAW_text(wszNumberPrefix, 20, nPosY + Inv::ScreenSizeY - 0x170, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(wszNumberPrefix, 20, nPosY + Inv::ScreenSizeY - 0x170, 0, 0);
 
       uint16_t wszCandidate[256];
       for (size_t j = 0; j < _countof(wszCandidate); ++j) {
         wszCandidate[j] = 0;
       }
       if (MultiByteToWideChar(0, 1, szCandidate, -1, (LPWSTR)wszCandidate, 0x101)) {
-        D2Win::Src::D2WinFont::DRAW_text(wszCandidate, 0x1e, nPosY + Inv::ScreenSizeY - 0x170, 0, 0);
+        D2Win::Src::D2WinFont::D2WinFontDrawText(wszCandidate, 0x1e, nPosY + Inv::ScreenSizeY - 0x170, 0, 0);
       }
 
       if (nPosY > 0x118) {
@@ -729,20 +729,20 @@ void __stdcall DRAW_UI_ChatInput() {
       switch (gnIMEInputMode) {
         case 0:
           D2Lang::Unicode::UNISYS::win2Unicode(wszModeLabel, "Alphanumeric", _countof(wszModeLabel));
-          D2Win::Src::D2WinFont::DRAW_text(wszModeLabel, 0x14, Inv::ScreenSizeY - 0x80, 0, 0);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(wszModeLabel, 0x14, Inv::ScreenSizeY - 0x80, 0, 0);
           break;
         case 4:
         case 5:
           wszModeLabel[1] = 0x6f22;
           wszModeLabel[2] = 0;
-          D2Win::Src::D2WinFont::DRAW_text(wszModeLabel, 0x14, Inv::ScreenSizeY - 0x80, 0, 0);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(wszModeLabel, 0x14, Inv::ScreenSizeY - 0x80, 0, 0);
           CHAT_DrawIMECandidates();
           break;
         case 1:
           wszModeLabel[0] = 0xd55c;
           wszModeLabel[1] = 0xae00;
           wszModeLabel[2] = 0;
-          D2Win::Src::D2WinFont::DRAW_text(wszModeLabel, 0x14, Inv::ScreenSizeY - 0x80, 0, 0);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(wszModeLabel, 0x14, Inv::ScreenSizeY - 0x80, 0, 0);
           break;
         case 2:
         case 3:
@@ -750,7 +750,7 @@ void __stdcall DRAW_UI_ChatInput() {
           wszModeLabel[1] = 0x672c;
           wszModeLabel[2] = 0x8a9e;
           wszModeLabel[3] = 0;
-          D2Win::Src::D2WinFont::DRAW_text(wszModeLabel, 0x14, Inv::ScreenSizeY - 0x80, 0, 0);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(wszModeLabel, 0x14, Inv::ScreenSizeY - 0x80, 0, 0);
           break;
       }
     }
@@ -771,25 +771,25 @@ void __stdcall DRAW_UI_ChatInput() {
       D2Lang::Unicode::UNISYS::strncpy(wszInputCopy, gwszChatInputText, 0x100);
 
       int nLineCount;
-      D2TextLineStrc* pWrapList = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(wszInputCopy, &nLineCount, ui::ScreenSizeX - 0x109);
+      D2TextLineStrc* pWrapList = D2Win::Src::D2WinFont::WordWrapString(wszInputCopy, &nLineCount, ui::ScreenSizeX - 0x109);
       D2TextLineStrc* pWrapLine = pWrapList;
       int32_t nLineIdx = 0;
       while (pWrapLine) {
         nCursorLineIdx = nLineIdx;
         if (nLineIdx < 3) {
-          D2Win::Src::D2WinFont::DRAW_text(pWrapLine->wszLine, 0x83, 15 * nLineIdx + Inv::ScreenSizeY - 0x58, 0, 0);
-          nCursorX = D2Win::Src::D2WinFont::DRAW_text0(pWrapLine->wszLine);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(pWrapLine->wszLine, 0x83, 15 * nLineIdx + Inv::ScreenSizeY - 0x58, 0, 0);
+          nCursorX = D2Win::Src::D2WinFont::DrawText0(pWrapLine->wszLine);
         }
 
         D2TextLineStrc* pWrapNext = pWrapLine->pNext;
         if (!pWrapNext && gbChatInputEnabled && gaChatInputBuffer) {
-          CHAT_DrawIMEComposition(D2Win::Src::D2WinFont::DRAW_text0(pWrapLine->wszLine) + 0x83, 15 * nLineIdx + Inv::ScreenSizeY - 0x58);
+          CHAT_DrawIMEComposition(D2Win::Src::D2WinFont::DrawText0(pWrapLine->wszLine) + 0x83, 15 * nLineIdx + Inv::ScreenSizeY - 0x58);
         }
 
         ++nLineIdx;
         pWrapLine = pWrapNext;
       }
-      D2Win::Src::D2WinFont::D2WINFONT_FreeWordWrapList((void**)pWrapList);
+      D2Win::Src::D2WinFont::FreeWordWrapList((void**)pWrapList);
 
       if (nLineIdx > 0) {
         nCursorLineIdx = nLineIdx - 1 > 2 ? 2 : nLineIdx - 1;
@@ -1455,7 +1455,7 @@ void __stdcall INPUT_HandleChatCharInput(D2UIMouseMsgStrc * pMsg) {
         break;
       }
       default: {
-        if (!gbChatInputEnabled && !D2Win::Src::D2WinFont::D2WINFONT_IsFontCharacterValid((uint8_t)pMsg->nWParam)) {
+        if (!gbChatInputEnabled && !D2Win::Src::D2WinFont::IsFontCharacterValid((uint8_t)pMsg->nWParam)) {
           break;
         }
         if (gnChatInputTextCursorPosition >= 0xff || nTextLength >= 0xff) {
@@ -1464,26 +1464,26 @@ void __stdcall INPUT_HandleChatCharInput(D2UIMouseMsgStrc * pMsg) {
 
         int32_t nSavedFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
         uint32_t nWrapLineCount;
-        D2TextLineStrc* pWrapList = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(gwszChatInputText, (int*)&nWrapLineCount, ui::ScreenSizeX - 0x109);
+        D2TextLineStrc* pWrapList = D2Win::Src::D2WinFont::WordWrapString(gwszChatInputText, (int*)&nWrapLineCount, ui::ScreenSizeX - 0x109);
         int nLineWidth = 0;
         for (D2TextLineStrc* pLine = pWrapList; pLine;) {
           D2TextLineStrc* pNext = pLine->pNext;
-          nLineWidth = D2Win::Src::D2WinFont::DRAW_text0(pLine->wszLine);
+          nLineWidth = D2Win::Src::D2WinFont::DrawText0(pLine->wszLine);
           pLine = pNext;
         }
 
-        D2Win::Src::D2WinFont::D2WINFONT_FreeWordWrapList((void**)&pWrapList->wszLine);
+        D2Win::Src::D2WinFont::FreeWordWrapList((void**)&pWrapList->wszLine);
         if (nWrapLineCount <= 3 && (nWrapLineCount != 3 || nLineWidth <= ui::ScreenSizeX - 0x113)) {
           gwszChatInputText[nTextLength] = (uint16_t)pMsg->nWParam;
-          pWrapList = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(gwszChatInputText, (int*)&nWrapLineCount, ui::ScreenSizeX - 0x109);
+          pWrapList = D2Win::Src::D2WinFont::WordWrapString(gwszChatInputText, (int*)&nWrapLineCount, ui::ScreenSizeX - 0x109);
           nLineWidth = 0;
           for (D2TextLineStrc* pLine = pWrapList; pLine;) {
             D2TextLineStrc* pNext = pLine->pNext;
-            nLineWidth = D2Win::Src::D2WinFont::DRAW_text0(pLine->wszLine);
+            nLineWidth = D2Win::Src::D2WinFont::DrawText0(pLine->wszLine);
             pLine = pNext;
           }
 
-          D2Win::Src::D2WinFont::D2WINFONT_FreeWordWrapList((void**)&pWrapList->wszLine);
+          D2Win::Src::D2WinFont::FreeWordWrapList((void**)&pWrapList->wszLine);
           if (nWrapLineCount != 3 || nLineWidth < ui::ScreenSizeX - 0x113) {
             gnChatInputTextCursorPosition++;
           }

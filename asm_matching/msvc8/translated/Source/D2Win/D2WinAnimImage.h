@@ -43,20 +43,20 @@ namespace D2Win {
 
 // Function declarations
 // Returns the current animation state (field 0x14) from D2WinAnimImage. Validates form type is FORM_Image (2).
-int32_t __fastcall D2WINANIMIMAGE_GetCurrentState(::D2WinAnimImage * pAnimImage);
+int32_t __fastcall GetCurrentState(::D2WinAnimImage * pAnimImage);
 // Attempts to transition animation from state 3 (loaded) to state 4 (playing). Resets frame counter and updates tick timestamp. Returns 1 if transitioned, 0 if already playing or stopped.
-BOOL __fastcall D2WINANIMIMAGE_TryAdvanceToPlaying(::D2WinAnimImage * pAnimImage);
+BOOL __fastcall TryAdvanceToPlaying(::D2WinAnimImage * pAnimImage);
 BOOL __fastcall Draw(::D2WinAnimImage * pAnimImage);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 // Sets bAnimate (+0x5c): while it is 0, Draw keeps nCurrentFrame where it is. Returns 1; halts if the control is not FORM_Image.
 // Provenance: asm 00500810 (RET 8); callers pass 0 for create-account forms 6 and 7 (004303a2, 004325c5).
-BOOL __stdcall D2WINANIMIMAGE_SetAnimate(::D2WinAnimImage * pAnimImage, BOOL bAnimate);
+BOOL __stdcall SetAnimate(::D2WinAnimImage * pAnimImage, BOOL bAnimate);
 // @sourcefile .\D2WinAnimImage.cpp
 ::D2WinAnimImage * __fastcall D2WinAnimImage(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, struct DC6 * pDC6, int32_t nStaticFrameDelay, OnPress pfnOnPress, struct FORMS_AnimFrameStrc * pAnimFrames, DRAWMODE eDrawMode, fpD2WinAnimImageNotify pfnOnStateChange);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
-BOOL __fastcall FORMS_DestroyD2WinAnimImage(::D2WinAnimImage * pWinAnimImage);
-BOOL __fastcall D2WINANIMIMAGE_HitTest(::D2WinAnimImage * pAnimImage);
+BOOL __fastcall FormsFreeD2WinAnimImage(::D2WinAnimImage * pWinAnimImage);
+BOOL __fastcall HitTest(::D2WinAnimImage * pAnimImage);
 #endif // D2_MODULE_D2Win
 // 1 internal function (defined in .cpp)
 

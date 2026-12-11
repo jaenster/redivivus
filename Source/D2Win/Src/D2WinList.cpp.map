@@ -4,7 +4,7 @@
   "file": "Source/D2Win/Src/D2WinList.cpp",
   "functions": [
     {
-      "name": "FORMS_DestroyD2WinList",
+      "name": "FormsFreeD2WinList",
       "address": "00506e60",
       "lines": [
         {
@@ -14,12 +14,12 @@
       ],
       "namespace": "D2Win::Src::D2WinList",
       "calledFunctions": [
-        "FORMS_DestroyD2WinList",
+        "FormsFreeD2WinList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeClientMemory",
-        "FORMS_DestroyControl"
+        "FormsFreeControl"
       ],
       "usedTypes": [
         "D2WinList",
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "name": "D2WINLIST_AddListItem",
+      "name": "AddListItem",
       "address": "00506ec0",
       "lines": [
         {
@@ -45,12 +45,12 @@
       ],
       "namespace": "D2Win::Src::D2WinList",
       "calledFunctions": [
-        "D2WINLIST_AddListItem",
+        "AddListItem",
         "SetAndReturnLastFont",
         "AllocClientMemory",
         "strlen",
         "strcpy",
-        "TEXT_CalcTextDimensions",
+        "TextCalcTextDimensions",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "name": "D2WINLIST_GetSelectedIndex",
+      "name": "GetSelectedIndex",
       "address": "00507000",
       "lines": [
         {
@@ -106,7 +106,7 @@
       ],
       "namespace": "D2Win::Src::D2WinList",
       "calledFunctions": [
-        "D2WINLIST_GetSelectedIndex",
+        "GetSelectedIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "name": "D2WINLIST_GetEntryByIndex",
+      "name": "GetEntryByIndex",
       "address": "00507050",
       "lines": [
         {
@@ -133,7 +133,7 @@
       ],
       "namespace": "D2Win::Src::D2WinList",
       "calledFunctions": [
-        "D2WINLIST_GetEntryByIndex",
+        "GetEntryByIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -155,7 +155,7 @@
       ]
     },
     {
-      "name": "D2WINLIST_GetItemCount",
+      "name": "GetItemCount",
       "address": "005070a0",
       "lines": [
         {
@@ -165,7 +165,7 @@
       ],
       "namespace": "D2Win::Src::D2WinList",
       "calledFunctions": [
-        "D2WINLIST_GetItemCount",
+        "GetItemCount",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -182,7 +182,7 @@
       ]
     },
     {
-      "name": "D2WINLIST_LoadPentSpinCursor",
+      "name": "LoadPentSpinCursor",
       "address": "005070d0",
       "lines": [
         {
@@ -192,11 +192,11 @@
       ],
       "namespace": "D2Win::Src::D2WinList",
       "calledFunctions": [
-        "D2WINLIST_LoadPentSpinCursor",
+        "LoadPentSpinCursor",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "IMAGE_LoadDC6"
+        "ImageLoadDC6"
       ],
       "usedTypes": [
         "int32_t"
@@ -204,7 +204,7 @@
       "dh": "a918a1f5"
     },
     {
-      "name": "D2WINLIST_FreePentSpinCursor",
+      "name": "FreePentSpinCursor",
       "address": "00507140",
       "lines": [
         {
@@ -214,8 +214,8 @@
       ],
       "namespace": "D2Win::Src::D2WinList",
       "calledFunctions": [
-        "D2WINLIST_FreePentSpinCursor",
-        "IMAGE_FreeImage"
+        "FreePentSpinCursor",
+        "ImageFreeImage"
       ],
       "dh": "d9c5bfbc"
     },
@@ -234,7 +234,7 @@
         "SetAndReturnLastFont",
         "memset",
         "DrawImage",
-        "DRAW_text",
+        "D2WinFontDrawText",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -329,7 +329,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2WINMAIN_SetFocusedControl"
+        "SetFocusedControl"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -367,8 +367,8 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "strcpy",
-        "TEXT_CalcTextDimensions",
-        "FORMS_AddControlToGlobalList"
+        "TextCalcTextDimensions",
+        "FormsAddControlToGlobalList"
       ],
       "usedTypes": [
         "D2WinList",

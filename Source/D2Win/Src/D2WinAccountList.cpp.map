@@ -4,7 +4,7 @@
   "file": "Source/D2Win/Src/D2WinAccountList.cpp",
   "functions": [
     {
-      "name": "D2WINACCOUNTLIST_FreeAllEntries",
+      "name": "FreeAllEntries",
       "address": "00507850",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Win::Src::D2WinAccountList",
       "calledFunctions": [
-        "D2WINACCOUNTLIST_FreeAllEntries",
+        "FreeAllEntries",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "name": "D2WINACCOUNTLIST_AddAccount",
+      "name": "AddAccount",
       "address": "005078a0",
       "lines": [
         {
@@ -44,7 +44,7 @@
       ],
       "namespace": "D2Win::Src::D2WinAccountList",
       "calledFunctions": [
-        "D2WINACCOUNTLIST_AddAccount",
+        "AddAccount",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -69,7 +69,7 @@
       ]
     },
     {
-      "name": "D2WINACCOUNTLIST_RemoveAccount",
+      "name": "RemoveAccount",
       "address": "00507900",
       "lines": [
         {
@@ -79,7 +79,7 @@
       ],
       "namespace": "D2Win::Src::D2WinAccountList",
       "calledFunctions": [
-        "D2WINACCOUNTLIST_RemoveAccount",
+        "RemoveAccount",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -104,7 +104,7 @@
       ]
     },
     {
-      "name": "D2WINACCOUNTLIST_GetSelectedAccountName",
+      "name": "GetSelectedAccountName",
       "address": "005079c0",
       "lines": [
         {
@@ -114,7 +114,7 @@
       ],
       "namespace": "D2Win::Src::D2WinAccountList",
       "calledFunctions": [
-        "D2WINACCOUNTLIST_GetSelectedAccountName",
+        "GetSelectedAccountName",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -166,7 +166,7 @@
       ]
     },
     {
-      "name": "FORMS_DestroyD2WinAccountList",
+      "name": "FormsFreeD2WinAccountList",
       "address": "00507af0",
       "lines": [
         {
@@ -176,12 +176,12 @@
       ],
       "namespace": "D2Win::Src::D2WinAccountList",
       "calledFunctions": [
-        "FORMS_DestroyD2WinAccountList",
+        "FormsFreeD2WinAccountList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2WINACCOUNTLIST_FreeAllEntries",
-        "FORMS_DestroyControl"
+        "FreeAllEntries",
+        "FormsFreeControl"
       ],
       "usedTypes": [
         "D2WinAccountList",
@@ -212,10 +212,10 @@
         "exit",
         "SetAndReturnLastFont",
         "CONTAINER_InitializeBuffer",
-        "D2WINFONT_GetCurrentFontHeight",
+        "GetCurrentFontHeight",
         "DrawSolidRectEx",
         "win2Unicode",
-        "DRAW_text"
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "D2WinAccountList",
@@ -246,7 +246,7 @@
         "D2WinAccountList",
         "AllocClientMemory",
         "memset",
-        "FORMS_AddControlToGlobalList"
+        "FormsAddControlToGlobalList"
       ],
       "usedTypes": [
         "D2WinAccountList",

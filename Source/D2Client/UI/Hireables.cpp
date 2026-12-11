@@ -152,9 +152,9 @@ void __fastcall InitializeHealthBarColors(int32_t nForce) {
       HealthBarColorsInitialized = true;
     }
 
-    HealthBarGreen = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0x80, 0);
-    HealthBarYellowish = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0xc0, 0xc0, 0);
-    HealthBarRed = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0xff, 0, 0);
+    HealthBarGreen = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0x80, 0);
+    HealthBarYellowish = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xc0, 0xc0, 0);
+    HealthBarRed = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xff, 0, 0);
 }
 
 void __stdcall UnsetHealthBarInitialize() {
@@ -165,20 +165,20 @@ void __stdcall UnsetHealthBarInitialize() {
 static void __stdcall DrawHirelingName(int32_t nX, int32_t nY, int32_t nColor, uint16_t * lwMessage) {
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
     uint16_t* pwszTrunc = lwMessage + 0x1f;
-    int nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(lwMessage);
+    int nTextWidth = D2Win::Src::D2WinFont::DrawText0(lwMessage);
     while (nTextWidth > 0x42) {
       pwszTrunc--;
       *pwszTrunc = L'\0';
-      nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(lwMessage);
+      nTextWidth = D2Win::Src::D2WinFont::DrawText0(lwMessage);
     }
 
-    int32_t nFinalWidth = D2Win::Src::D2WinFont::DRAW_text0(lwMessage) / 2;
+    int32_t nFinalWidth = D2Win::Src::D2WinFont::DrawText0(lwMessage) / 2;
     nX += 0x16 - nFinalWidth;
     if (nX < 0) {
       nX = 0;
     }
 
-    D2Win::Src::D2WinFont::DRAW_text(lwMessage, nX, nY, nColor, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(lwMessage, nX, nY, nColor, 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
 
@@ -225,15 +225,15 @@ void __stdcall UI_DrawSummonCount(int32_t nSummonCount, int32_t nDrawPositionX) 
     wszSummonCountText[31] = 0;
     int32_t nStrLen = D2Lang::Unicode::UNISYS::strlen(wszSummonCountText);
     uint16_t* pwszTrunc = wszSummonCountText + nStrLen;
-    int nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszSummonCountText);
+    int nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszSummonCountText);
     while (nTextWidth > 0x2e) {
       pwszTrunc--;
       *pwszTrunc = L'\0';
-      nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszSummonCountText);
+      nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszSummonCountText);
     }
 
     nStrLen = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
-    D2Win::Src::D2WinFont::DRAW_text(wszSummonCountText, nDrawPositionX + 8, 0x37, 0, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(wszSummonCountText, nDrawPositionX + 8, 0x37, 0, 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nStrLen);
 }
 
@@ -615,9 +615,9 @@ static void __stdcall DrawHealthBar(uint32_t nRosterGUID, uint32_t nPetType, int
     int nBarEndX = nHpPercent * 46 / 100 + nX;
     if (!HealthBarColorsInitialized) {
       HealthBarColorsInitialized = true;
-      HealthBarGreen = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0x80, 0);
-      HealthBarYellowish = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0xc0, 0xc0, 0);
-      HealthBarRed = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0xff, 0, 0);
+      HealthBarGreen = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0x80, 0);
+      HealthBarYellowish = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xc0, 0xc0, 0);
+      HealthBarRed = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xff, 0, 0);
     }
 
     uint8_t nColor = HealthBarGreen;
@@ -867,7 +867,7 @@ void __stdcall UI_DrawHireableIcons() {
         D2Lang::Unicode::UNISYS::sprintf(0x100, wszTooltip, pwszFormat, CmdTbl::CMD_GetKeyDescForCommand(0x36, 1));
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pwszMiddle);
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pwszSuffix);
-        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, gnHireIconDrawX, gnHireIconDrawY + 0x24, 0, 0);
+        D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltip, gnHireIconDrawX, gnHireIconDrawY + 0x24, 0, 0);
       }
     } else {
       gnHireIconHoverX = 0;

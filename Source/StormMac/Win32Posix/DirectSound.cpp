@@ -13,7 +13,7 @@
 // Manager's chunks - a cursor that moves a chunk at a time, Stop rewinding, Play restarting a
 // one-shot from the top - this layer does what DirectSound does, because the modern build takes
 // D2Sound's Windows path: the samples are ring buffers played looping and refilled from the
-// play cursor (SOUNDSMP_WriteToBuffer, D2SOUNDSMP_SoundUpdateThreadProc), so the cursor moves
+// play cursor (WriteToBuffer, SoundUpdateThreadProc), so the cursor moves
 // frame by frame, wraps, and stays put across Stop.
 //
 // The mixer: every playing secondary buffer is resampled (linear) to the primary format's rate,
@@ -21,7 +21,7 @@
 // device. The play cursor is the mix position: the bytes before it have been consumed, so the
 // write cursor is the same point.
 //
-// 3D: D2Sound's 3D mixer (SOUND_InitDirectSound) wants a device that reports at least 16
+// 3D: D2Sound's 3D mixer (InitDirectSound) wants a device that reports at least 16
 // hardware 3D buffers (DSCAPS.dwMaxHw3DAllBuffers, 1.14d 0051424e) and then makes its 3D
 // samples DSBCAPS_LOCHARDWARE | DSBCAPS_CTRL3D (0x14, 1.14d 00515429). A sound card with 3D
 // voices (or DSOAL on a current Windows) answers that; a current Windows without one reports 0
@@ -33,8 +33,8 @@
 // "no virtualization" 3D algorithm: the azimuth in the listener's horizontal plane, so a source
 // at 90 degrees left plays from the left speaker only and the vertical axis only counts for
 // the distance. How far the other side drops in between is this layer's choice: its level is
-// 1 - |sin(azimuth)|, the law D2Sound's own stereo pan follows (SOUNDSMP_CalculateVolumeAndPan
-// and SOUNDSMP_SetPan: the far side's amplitude falls linearly with the offset). Settings made
+// 1 - |sin(azimuth)|, the law D2Sound's own stereo pan follows (CalcVolumeAndPan
+// and SetPan: the far side's amplitude falls linearly with the offset). Settings made
 // with DS3D_DEFERRED wait for CommitDeferredSettings. The velocities and the Doppler factor are
 // kept but shift no pitch (the game sets no velocity). There is no EAX property set.
 //

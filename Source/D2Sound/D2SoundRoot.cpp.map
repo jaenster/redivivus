@@ -4,7 +4,7 @@
   "file": "Source/D2Sound/D2SoundRoot.cpp",
   "functions": [
     {
-      "name": "SOUND_DetectLegacySoundDrivers",
+      "name": "DetectLegacySoundDrivers",
       "address": "00513a20",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Sound",
       "calledFunctions": [
-        "SOUND_DetectLegacySoundDrivers"
+        "DetectLegacySoundDrivers"
       ],
       "dh": "56ff57f1",
       "paramStorage": [
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "name": "SOUND_GetLanguageCode",
+      "name": "GetLanguageCode",
       "address": "00513ae0",
       "lines": [
         {
@@ -47,12 +47,12 @@
       ],
       "namespace": "D2Sound",
       "calledFunctions": [
-        "SOUND_GetLanguageCode"
+        "GetLanguageCode"
       ],
       "dh": "056ac722"
     },
     {
-      "name": "SOUND_GetDirectSoundDevice",
+      "name": "GetDirectSoundDevice",
       "address": "00513b50",
       "lines": [
         {
@@ -62,7 +62,7 @@
       ],
       "namespace": "D2Sound",
       "calledFunctions": [
-        "SOUND_GetDirectSoundDevice"
+        "GetDirectSoundDevice"
       ],
       "usedTypes": [
         "IDirectSound"
@@ -70,7 +70,7 @@
       "dh": "65b408d9"
     },
     {
-      "name": "SOUND_GetPrimaryBufferModeFlag",
+      "name": "GetPrimaryBufferModeFlag",
       "address": "00513b60",
       "lines": [
         {
@@ -80,12 +80,12 @@
       ],
       "namespace": "D2Sound",
       "calledFunctions": [
-        "SOUND_GetPrimaryBufferModeFlag"
+        "GetPrimaryBufferModeFlag"
       ],
       "dh": "eca902d3"
     },
     {
-      "name": "SOUND_GetSound3DFlag",
+      "name": "GetSound3DFlag",
       "address": "00513b70",
       "lines": [
         {
@@ -95,12 +95,12 @@
       ],
       "namespace": "D2Sound",
       "calledFunctions": [
-        "SOUND_GetSound3DFlag"
+        "GetSound3DFlag"
       ],
       "dh": "3b46ea94"
     },
     {
-      "name": "SOUND_GetSoundQualityFlag",
+      "name": "GetSoundQualityFlag",
       "address": "00513b90",
       "lines": [
         {
@@ -110,12 +110,12 @@
       ],
       "namespace": "D2Sound",
       "calledFunctions": [
-        "SOUND_GetSoundQualityFlag"
+        "GetSoundQualityFlag"
       ],
       "dh": "757b8fa6"
     },
     {
-      "name": "SOUND_GetEAXEnabledFlag",
+      "name": "GetEAXEnabledFlag",
       "address": "00513ba0",
       "lines": [
         {
@@ -125,12 +125,12 @@
       ],
       "namespace": "D2Sound",
       "calledFunctions": [
-        "SOUND_GetEAXEnabledFlag"
+        "GetEAXEnabledFlag"
       ],
       "dh": "34cfaa6c"
     },
     {
-      "name": "SOUND_GetHardwareAccelerationFlag",
+      "name": "GetHardwareAccelerationFlag",
       "address": "00513bb0",
       "lines": [
         {
@@ -140,12 +140,12 @@
       ],
       "namespace": "D2Sound",
       "calledFunctions": [
-        "SOUND_GetHardwareAccelerationFlag"
+        "GetHardwareAccelerationFlag"
       ],
       "dh": "702556d2"
     },
     {
-      "name": "SOUND_ToggleEAXEnvironmentPreset",
+      "name": "ToggleEAXEnvironmentPreset",
       "address": "00513bc0",
       "lines": [
         {
@@ -155,7 +155,7 @@
       ],
       "namespace": "D2Sound",
       "calledFunctions": [
-        "SOUND_ToggleEAXEnvironmentPreset"
+        "ToggleEAXEnvironmentPreset"
       ],
       "usedTypes": [
         "uint8_t"
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "name": "SOUND_GetDirectSoundErrorString",
+      "name": "GetDirectSoundErrorString",
       "address": "00513ed0",
       "lines": [
         {
@@ -179,7 +179,7 @@
       ],
       "namespace": "D2Sound",
       "calledFunctions": [
-        "SOUND_GetDirectSoundErrorString"
+        "GetDirectSoundErrorString"
       ],
       "dh": "d8354cc0",
       "paramStorage": [

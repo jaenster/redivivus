@@ -16,7 +16,7 @@
       "calledFunctions": [
         "SOUND_GetChannelArray",
         "memset",
-        "SOUND_sD2SoundSmp_Alloc"
+        "D2SoundSmpAlloc"
       ],
       "usedTypes": [
         "D2SoundChannelStrc"
@@ -101,9 +101,9 @@
       "namespace": "D2Client::Sound",
       "calledFunctions": [
         "SOUND_ReleaseChannel",
-        "SOUND_sD2SoundSmp_Free",
+        "D2SoundSmpFree",
         "FreeSfxData",
-        "SOUNDUTIL_FreeLinkedList",
+        "FreeLinkedList",
         "SOUND_StopAndDetach",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -260,7 +260,7 @@
       "calledFunctions": [
         "SOUND_SetChannelProperties",
         "TXT_sounds_GetLineBySoundId",
-        "SOUNDUTIL_FindInLinkedList"
+        "FindInLinkedList"
       ],
       "usedTypes": [
         "D2SoundChannelStrc",
@@ -295,7 +295,7 @@
       "namespace": "D2Client::Sound",
       "calledFunctions": [
         "SOUND_FindActiveStreamChannel",
-        "SOUNDUTIL_FindInLinkedList"
+        "FindInLinkedList"
       ],
       "usedTypes": [
         "D2SoundChannelStrc",
@@ -512,7 +512,7 @@
         "SOUND_CalculateUnitDirection",
         "SOUND_CalculateUnitDistance",
         "GetPlayerUnit_UI",
-        "SOUND_sD2SoundSmp_Alloc",
+        "D2SoundSmpAlloc",
         "AllocUnitSfxData"
       ],
       "usedTypes": [
@@ -994,12 +994,12 @@
         "RollRandomNumber",
         "SOUND_PlaySound",
         "SOUND_StopAndDetach",
-        "SOUND_GetMasterVolume",
+        "GetMasterVolume",
         "TXT_sounds_GetLineBySoundId",
         "SOUNDHDR_GetGlobal0",
         "SOUNDHDR_GetGlobal1",
-        "SOUND_GetMusicVolume",
-        "SOUND_sD2SoundSmp_Alloc",
+        "GetMusicVolume",
+        "D2SoundSmpAlloc",
         "SOUND_CalculateUnitDirection",
         "CalculateHypotenusePowered",
         "GetPlayerUnit_UI",
@@ -1014,7 +1014,7 @@
         "SOUND_UpdateChannelParams",
         "SOUNDHDR_UpdateLRUTimestamp",
         "SOUND_ReleaseChannel",
-        "SOUNDUTIL_FreeLinkedList",
+        "FreeLinkedList",
         "CLIENT_GetD2GSGameType",
         "UI_GetFlag",
         "GetInstructionPointer",
@@ -1087,7 +1087,7 @@
         "exit",
         "FreeSfxData",
         "TXT_sounds_GetLineBySoundId",
-        "SOUND_sD2SoundSmp_Free",
+        "D2SoundSmpFree",
         "SOUND_StopUnitSound"
       ],
       "usedTypes": [

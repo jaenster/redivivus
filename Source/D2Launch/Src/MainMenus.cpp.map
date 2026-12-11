@@ -310,7 +310,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "IMAGE_LoadPredefinedImages",
-        "IMAGE_LoadDC6",
+        "ImageLoadDC6",
         "D2CheckExpansionGame",
         "sprintf"
       ],
@@ -328,7 +328,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "IMAGE_FreePredefinedImages",
-        "IMAGE_FreeImage",
+        "ImageFreeImage",
         "D2CheckExpansionGame"
       ],
       "usedTypes": [
@@ -393,7 +393,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "FORMS_CreateAnyForm"
+        "FormsCreateAnyForm"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -419,7 +419,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "FORMS_DestroyList",
-        "FORMS_DestroyAnyForm"
+        "FormsFreeAnyForm"
       ],
       "usedTypes": [
         "D2ControlStrc *"
@@ -441,7 +441,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "FORMS_CreateAnyForm"
+        "FormsCreateAnyForm"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -467,12 +467,12 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "FORMS_DestroyLists",
-        "FORMS_DestroyAnyForm",
-        "D2WINMAIN_SetBackgroundDC6",
+        "FormsFreeAnyForm",
+        "SetBackgroundDC6",
         "D2GFX_SetPaletteForDraw",
         "CHARSEL_DestroyAllCharEntries",
         "CHARSEL_FreeCachedRealmData",
-        "D2WINMAIN_SetCursorVisible"
+        "SetCursorVisible"
       ],
       "usedTypes": [
         "D2ControlStrc *"
@@ -496,9 +496,9 @@
         "exit",
         "FORMS_DestroyList",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
-        "D2WINTEXTBOX_SetTextW"
+        "SetTextW"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -587,10 +587,10 @@
         "UIMENU_PleaseWaitWithCancelButton",
         "FORMS_DestroyList",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
-        "D2WINTEXTBOX_SetTextW"
+        "SetTextW"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -614,9 +614,9 @@
         "MAINMENU_OnPressShowBnetConnectFailedPopup",
         "FORMS_DestroyList",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple"
+        "SetTextFromAnsiSimple"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -643,10 +643,10 @@
         "UIMENU_PleaseWaitWithWorkingCancelButton",
         "FORMS_DestroyList",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
-        "D2WINTEXTBOX_SetTextW"
+        "SetTextW"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -678,13 +678,13 @@
         "UIMENU_DownloadingPatch",
         "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
         "FORMS_CreateAnyFormFromListExEx",
-        "D2WINIMAGE_SetDrawModeSolid",
+        "SetDrawModeSolid",
         "GetLocaleString",
         "SetText",
-        "D2WINIMAGE_GetFrameCount",
-        "D2WINIMAGE_SetFrame",
+        "GetFrameCount",
+        "SetFrame",
         "sprintf",
-        "D2WINTEXTBOX_SetTextFromAnsi"
+        "SetTextFromAnsi"
       ],
       "usedTypes": [
         "D2WinTextBox",
@@ -705,11 +705,11 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_UpdateProgressBar",
-        "D2WINTEXTBOX_ClearAllLines",
-        "D2WINIMAGE_GetFrameCount",
-        "D2WINIMAGE_SetFrame",
+        "ClearAllLines",
+        "GetFrameCount",
+        "SetFrame",
         "sprintf",
-        "D2WINTEXTBOX_SetTextFromAnsi"
+        "SetTextFromAnsi"
       ],
       "dh": "233c0fbe"
     },
@@ -809,9 +809,9 @@
         "SStrCopy",
         "toUnicode",
         "SetText",
-        "D2WINMAIN_SetCursorVisible",
-        "SOUND_GetOptionsMusic",
-        "SOUND_SetMusicEnabled"
+        "SetCursorVisible",
+        "GetOptionsMusic",
+        "SetMusicEnabled"
       ],
       "usedTypes": [
         "D2WinTextBox",
@@ -898,7 +898,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_CloseAndLaunchCharSelect",
-        "SOUND_FadeOutAllSoundEffects",
+        "FadeOutAllSoundEffects",
         "FORMS_DestroyLists",
         "UIMENU_CharacterSelectAllGameTypes"
       ],
@@ -1099,11 +1099,11 @@
       "calledFunctions": [
         "MAINMENU_UpdateIPAddressDisplay",
         "GetLocalIp",
-        "D2WINTEXTBOX_ClearAllLines",
+        "ClearAllLines",
         "GetLocaleString",
-        "D2WINTEXTBOX_SetTextW",
-        "D2WINMAIN_SetControlVisible",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple"
+        "SetTextW",
+        "SetControlVisible",
+        "SetTextFromAnsiSimple"
       ],
       "usedTypes": [
         "WCHAR"
@@ -1152,11 +1152,11 @@
         "D2GFX_SetPaletteForDraw",
         "FORMS_CreateAnyFormFromListExEx",
         "GetLocaleString",
-        "D2WINTEXTBOX_SetTextW",
-        "D2WINMAIN_SetControlActive",
-        "CONTROL_SetEscapeButton",
-        "D2WINTIMER_DisableSpaceKey",
-        "D2WINTIMER_SetRepeating",
+        "SetTextW",
+        "SetControlActive",
+        "ControlSetEscapeButton",
+        "DisableSpaceKey",
+        "SetRepeating",
         "MAINMENU_UpdateIPAddressDisplay"
       ],
       "usedTypes": [
@@ -1178,7 +1178,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_DisableControlIfDataNonZero",
-        "D2WINMAIN_SetControlActive"
+        "SetControlActive"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1203,7 +1203,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_DisableControlIfDataNonZero2",
-        "D2WINMAIN_SetControlActive"
+        "SetControlActive"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1231,14 +1231,14 @@
         "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
         "FORMS_CreateAnyFormFromListExEx",
         "GetLocaleString",
-        "D2WINTEXTBOX_SetTextW",
+        "SetTextW",
         "D2CheckExpansionGame",
         "SetText",
-        "D2WINEDITBOX_SetFilterCallback",
-        "D2WINEDITBOX_SetMaxLength",
-        "D2WINEDITBOX_SetTextFromAnsi",
-        "D2WINMAIN_SetFocusedControl",
-        "D2WINEDITBOX_LinkTabOrder"
+        "SetFilterCallback",
+        "SetMaxLength",
+        "SetTextFromAnsi",
+        "SetFocusedControl",
+        "LinkTabOrder"
       ],
       "usedTypes": [
         "D2WinEditBox",
@@ -1262,7 +1262,7 @@
         "UIMENU_BackgroundAndExpansionText",
         "FORMS_DestroyLists",
         "FORMS_CreateAnyFormFromListExEx",
-        "D2WINANIMIMAGE_SetAnimate",
+        "SetAnimate",
         "D2GFX_SetPaletteForDraw"
       ],
       "usedTypes": [
@@ -1307,7 +1307,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_PollRevisionCheckPump",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "dh": "2a6fec4b",
       "paramStorage": [
@@ -1354,9 +1354,9 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_ScrollListExUp",
-        "CONTROL_GetType",
-        "D2WINTEXTBOX_GetScrollPosition",
-        "D2WINTEXTBOX_ScrollToLine",
+        "ControlGetType",
+        "GetScrollPosition",
+        "ScrollToLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1387,9 +1387,9 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_ScrollListExDown",
-        "CONTROL_GetType",
-        "D2WINTEXTBOX_GetScrollPosition",
-        "D2WINTEXTBOX_ScrollToLine",
+        "ControlGetType",
+        "GetScrollPosition",
+        "ScrollToLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1421,7 +1421,7 @@
       "calledFunctions": [
         "UIMENU_AreYouSureToCreateHardcoreCharacter",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
         "SetText"
@@ -1446,7 +1446,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_ValidateCharacterName",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "WideCharToUTF8"
       ],
       "usedTypes": [
@@ -1506,10 +1506,10 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_ValidateCharacterNameCallback",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "strlen",
         "WideCharToUTF8",
-        "D2WINMAIN_SetControlVisible"
+        "SetControlVisible"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1529,9 +1529,9 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_ValidatePasswordChangeForm",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "strlen",
-        "D2WINMAIN_SetControlVisible"
+        "SetControlVisible"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1600,7 +1600,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_SetClassDescriptionTooltip",
-        "D2WINTEXTBOX_ClearAllLines",
+        "ClearAllLines",
         "GetLocaleString",
         "SetText"
       ],
@@ -2019,7 +2019,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_OnPressGotoCharacterSelect",
-        "SOUND_FadeOutAllSoundEffects",
+        "FadeOutAllSoundEffects",
         "FORMS_DestroyLists",
         "UIMENU_CharacterSelectAllGameTypes"
       ],
@@ -2072,8 +2072,8 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_AppendCreditsEnd",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple",
-        "D2WINTEXTBOX_GetScrollPosition"
+        "SetTextFromAnsiSimple",
+        "GetScrollPosition"
       ],
       "dh": "e4726b4b"
     },
@@ -2132,8 +2132,8 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_SyncCreditsColumns",
-        "D2WINTEXTBOX_GetScrollPosition",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple"
+        "GetScrollPosition",
+        "SetTextFromAnsiSimple"
       ],
       "dh": "79cd36ff"
     },
@@ -2149,7 +2149,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "Unreferenced_00431020",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple"
+        "SetTextFromAnsiSimple"
       ],
       "dh": "233e16b5"
     },
@@ -2165,7 +2165,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "Unreferenced_00431040",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple"
+        "SetTextFromAnsiSimple"
       ],
       "dh": "d0c51312"
     },
@@ -2185,14 +2185,14 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple",
+        "SetTextFromAnsiSimple",
         "MAINMENU_AppendCreditsEnd",
         "FreeClientMemory",
         "strcpy",
         "SetText",
         "strlen",
         "isalpha",
-        "D2WINTEXTBOX_SetTextW",
+        "SetTextW",
         "MAINMENU_SyncCreditsColumns"
       ],
       "usedTypes": [
@@ -2225,10 +2225,10 @@
         "D2GFX_SetPaletteForDraw",
         "FORMS_CreateAnyFormFromListExEx",
         "D2CheckExpansionGame",
-        "D2WINTIMER_DisableSpaceKey",
-        "D2WINTIMER_SetRepeating",
+        "DisableSpaceKey",
+        "SetRepeating",
         "MAINMENU_DisplayCredits",
-        "D2WINTEXTBOX_ScrollToLine"
+        "ScrollToLine"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2279,9 +2279,9 @@
         "D2GFX_SetPaletteForDraw",
         "FORMS_CreateAnyFormFromListExEx",
         "GetLocaleString",
-        "D2WINTEXTBOX_SetTextW",
-        "D2WINMAIN_SetControlVisible",
-        "D2WINBUTTON_SetTextWithFont"
+        "SetTextW",
+        "SetControlVisible",
+        "SetTextWithFont"
       ],
       "usedTypes": [
         "D2WinButton",
@@ -2311,7 +2311,7 @@
         "UIMENU_PleaseInsertExpansionCdWithNotWorkingCancelButton",
         "FORMS_DestroyList",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
         "SetText"
@@ -2344,9 +2344,9 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_ShowCinematicsMenu",
-        "CleanupSoundBuffer",
+        "FreeSoundBuffer",
         "SOUND_StopMusic",
-        "SOUNDSMP_SetGlobalVolume",
+        "SetGlobalVolume",
         "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
         "SRegLoadString",
         "sprintf",
@@ -2355,8 +2355,8 @@
         "D2CheckExpansionGame",
         "FORMS_CreateAnyFormFromListExEx",
         "GetLocaleString",
-        "D2WINTEXTBOX_SetTextW",
-        "D2WINMAIN_SetControlVisible",
+        "SetTextW",
+        "SetControlVisible",
         "UIMENU_SelectCinematics"
       ],
       "usedTypes": [
@@ -2516,7 +2516,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_PollDisconnectFlagPump",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "dh": "23b49a28",
       "paramStorage": [
@@ -2540,7 +2540,7 @@
         "UIMENU_PleaseInsertCinematicDiscWithCancelAndNotWorkingOkButtons",
         "FORMS_DestroyList",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
         "SetText"
@@ -2644,7 +2644,7 @@
         "memset",
         "sprintf",
         "strlen",
-        "D2WINBUTTON_SetTextWithFont"
+        "SetTextWithFont"
       ],
       "usedTypes": [
         "D2BNetGatewayAccessStr",
@@ -2665,8 +2665,8 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_CleanupSoundAndClearMessageLoop",
-        "CleanupSoundBuffer",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "FreeSoundBuffer",
+        "ClearMessageLoopFlag"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2720,7 +2720,7 @@
       "calledFunctions": [
         "MAINMENU_HandleNetworkPacket",
         "NET_D2GS_CLIENT_ExtractPacketSize_from0xAE",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "dh": "6e87acfa",
       "paramStorage": [
@@ -2742,7 +2742,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_ClearLoopFlagPump",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "dh": "d2f37588",
       "paramStorage": [
@@ -2765,16 +2765,16 @@
       "calledFunctions": [
         "UIMENU_TCPIPAddressInput",
         "D2GFX_SetPaletteForDraw",
-        "FORMS_DestroyAnyForm",
+        "FormsFreeAnyForm",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "GetLocaleString",
-        "D2WINTEXTBOX_SetTextW",
+        "SetTextW",
         "SRegLoadString",
-        "D2WINEDITBOX_SetTextFromAnsi",
-        "D2WINMAIN_SetFocusedControl",
-        "D2WINEDITBOX_SelectAll",
-        "CONTROL_SetEscapeButton"
+        "SetTextFromAnsi",
+        "SetFocusedControl",
+        "SelectAll",
+        "ControlSetEscapeButton"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2801,8 +2801,8 @@
         "MAINMENU_OnPressStartTcpIpTimer",
         "FORMS_DestroyList",
         "FORMS_CreateAnyFormFromListExEx",
-        "D2WINTIMER_DisableSpaceKey",
-        "D2WINTIMER_SetRepeating"
+        "DisableSpaceKey",
+        "SetRepeating"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2828,7 +2828,7 @@
       "calledFunctions": [
         "MAINMENU_CreateGameServerThreadPump",
         "CreateThreadClientSocketOrSingleplayer",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "dh": "1f325576",
       "paramStorage": [
@@ -2874,7 +2874,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_OnPressGotoCharacterSelect_Unref_00431f50",
-        "SOUND_FadeOutAllSoundEffects",
+        "FadeOutAllSoundEffects",
         "FORMS_DestroyLists",
         "UIMENU_CharacterSelectAllGameTypes"
       ],
@@ -2902,7 +2902,7 @@
       "calledFunctions": [
         "MAINMENU_CheckCharacterSaveFileExists",
         "GetAndCreateSavePath",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "WideCharToUTF8",
         "sprintf",
         "CreateFileAThunk",
@@ -2925,7 +2925,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_OnPressGotoCharacterSelect_Unref_00432020",
-        "SOUND_FadeOutAllSoundEffects",
+        "FadeOutAllSoundEffects",
         "FORMS_DestroyLists",
         "UIMENU_CharacterSelectAllGameTypes"
       ],
@@ -2952,7 +2952,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_OnPressGotoCharacterSelect_Unref_00432040",
-        "SOUND_FadeOutAllSoundEffects",
+        "FadeOutAllSoundEffects",
         "FORMS_DestroyLists",
         "UIMENU_CharacterSelectAllGameTypes"
       ],
@@ -3003,7 +3003,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_SaveAccountAndPasswordToINI",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "WideToMultiByte",
         "SStrHashHT",
         "SStrLen"
@@ -3040,14 +3040,14 @@
         "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
         "FORMS_CreateAnyFormFromListExEx",
         "GetLocaleString",
-        "D2WINTEXTBOX_SetTextW",
+        "SetTextW",
         "D2CheckExpansionGame",
         "SetText",
-        "D2WINEDITBOX_SetFilterCallback",
-        "D2WINEDITBOX_SetMaxLength",
-        "D2WINEDITBOX_SetTextFromAnsi",
-        "D2WINMAIN_SetFocusedControl",
-        "D2WINEDITBOX_LinkTabOrder"
+        "SetFilterCallback",
+        "SetMaxLength",
+        "SetTextFromAnsi",
+        "SetFocusedControl",
+        "LinkTabOrder"
       ],
       "usedTypes": [
         "D2WinEditBox",
@@ -3094,7 +3094,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_OnPressSaveAccountNameAndShowDisconnected",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "WideToMultiByte",
         "UIMENU_YouWereDisconnectedFromBattleNet2"
       ],
@@ -3193,7 +3193,7 @@
       "calledFunctions": [
         "MAINMENU_PollMCPThreadStatusPump",
         "MAINMENU_PollMCPThreadStatus",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "usedTypes": [
         "uint32_t"
@@ -3258,14 +3258,14 @@
         "UIMENU_PleaseReadAfterCreatingAccount",
         "FORMS_DestroyLists",
         "FORMS_CreateAnyFormFromListExEx",
-        "D2WINANIMIMAGE_SetAnimate",
+        "SetAnimate",
         "D2GFX_SetPaletteForDraw",
         "FORMS_CreateAnyFormFromList",
         "GetLocaleString",
         "SetText",
         "SetAndReturnLastFont",
-        "D2WINFONT_GetCurrentFontHeight",
-        "D2WINTEXTBOX_SetLinePadding"
+        "GetCurrentFontHeight",
+        "SetLinePadding"
       ],
       "usedTypes": [
         "D2WinAnimImage",
@@ -3288,7 +3288,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "IMAGE_LoadPredefinedImagesEx",
-        "IMAGE_LoadDC6",
+        "ImageLoadDC6",
         "D2CheckExpansionGame"
       ],
       "dh": "d4b0a89c"
@@ -3353,7 +3353,7 @@
         "MCPSTATE_GetConnectionEstablished",
         "HasPeerName",
         "MCPSTATE_SetConnectionEstablished",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "usedTypes": [
         "int32_t"
@@ -3382,7 +3382,7 @@
         "MCPSTATE_GetCharLogonSuccess",
         "HasPeerName",
         "MCPSTATE_SetCharLogonSuccess",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "usedTypes": [
         "int32_t"
@@ -3411,7 +3411,7 @@
         "MCPSTATE_GetJoinGameSuccess",
         "HasPeerName",
         "MCPSTATE_SetJoinGameSuccess",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "usedTypes": [
         "int32_t"
@@ -3440,7 +3440,7 @@
         "MCPSTATE_GetCreateGameSuccess",
         "HasPeerName",
         "MCPSTATE_SetCreateGameSuccess",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "usedTypes": [
         "int32_t"
@@ -3508,7 +3508,7 @@
         "UIMENU_CreatePopupWithContent",
         "FORMS_DestroyList",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "MAINMENU_SetMultilineText"
       ],
@@ -3548,7 +3548,7 @@
         "UIMENU_CreatePopupWithContentAndFooter",
         "FORMS_DestroyList",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "MAINMENU_SetMultilineText"
       ],
@@ -3592,7 +3592,7 @@
         "UIMENU_CrashingCantTestIt",
         "FORMS_DestroyList",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "MAINMENU_SetMultilineText"
       ],
@@ -3640,7 +3640,7 @@
         "MAINMENU_ShowPopupDialog",
         "FORMS_DestroyList",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "MAINMENU_SetMultilineText"
       ],
@@ -3741,7 +3741,7 @@
         "UIMENU_CreateSmallPopup",
         "FORMS_DestroyList",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "MAINMENU_SetMultilineText"
       ],
@@ -3858,12 +3858,12 @@
         "D2CheckExpansionGame",
         "FORMS_CreateAnyFormFromListExEx",
         "UIMENU_ShowRealmNameOnButton",
-        "D2WINARCHIVE_GetArchiveHandle",
-        "D2WINMAIN_SetControlVisible",
+        "GetArchiveHandle",
+        "SetControlVisible",
         "SStrPrintf",
-        "D2WINTEXTBOX_SetTextFromAnsi",
-        "SOUND_GetOptionsMusic",
-        "SOUND_SetMusicEnabled"
+        "SetTextFromAnsi",
+        "GetOptionsMusic",
+        "SetMusicEnabled"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -3902,10 +3902,10 @@
         "CRYPTO_ByteSwap16Array",
         "win2Unicode",
         "FreeClientMemory",
-        "D2WINTEXTBOX_ScrollToLine",
+        "ScrollToLine",
         "SetText",
         "memset",
-        "DRAW_text0",
+        "DrawText0",
         "strlen",
         "CheckLineBreakPosition"
       ],
@@ -3972,18 +3972,18 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "ClickOnClassCreate",
-        "D2WINANIMIMAGE_GetCurrentState",
+        "GetCurrentState",
         "D2CheckExpansionGame",
-        "D2WINANIMIMAGE_TryAdvanceToPlaying",
-        "SOUND_FadeOutAllSoundEffects",
-        "SOUND_PlaySoundEffect",
+        "TryAdvanceToPlaying",
+        "FadeOutAllSoundEffects",
+        "PlaySoundEffect",
         "MAINMENU_SetClassDescriptionTooltip",
         "MAINMENU_SetDruidDescription",
         "MAINMENU_SetAssassinDescription",
         "MAINMENU_SetSelectedClassInINI",
-        "D2WINMAIN_SetControlActive",
-        "D2WINMAIN_SetFocusedControl",
-        "D2WINBUTTON_SetPressed"
+        "SetControlActive",
+        "SetFocusedControl",
+        "SetPressed"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -4045,7 +4045,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_OnPressCreditsEndCheck",
-        "D2WINTEXTBOX_GetScrollPosition",
+        "GetScrollPosition",
         "UIMENU_MainMenu"
       ],
       "usedTypes": [
@@ -4074,7 +4074,7 @@
         "fpInsertPlayCd",
         "FORMS_DestroyList",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
         "SetText",
@@ -4119,9 +4119,9 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_OnPressPlayIntroCinematic",
-        "MPQ_UnloadAllMediaMpqFiles",
-        "MPQ_LoadVideoMpqFiles",
-        "MPQ_LoadAllMediaMpqFiles",
+        "MPQUnloadAllMediaMpqFiles",
+        "MPQLoadVideoMpqFiles",
+        "MPQLoadAllMediaMpqFiles",
         "UIMENU_PlayCutScene"
       ],
       "usedTypes": [
@@ -4147,9 +4147,9 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_OnPressPlayAct2StartCinematic",
-        "MPQ_UnloadAllMediaMpqFiles",
-        "MPQ_LoadVideoMpqFiles",
-        "MPQ_LoadAllMediaMpqFiles",
+        "MPQUnloadAllMediaMpqFiles",
+        "MPQLoadVideoMpqFiles",
+        "MPQLoadAllMediaMpqFiles",
         "UIMENU_PlayCutScene"
       ],
       "usedTypes": [
@@ -4175,9 +4175,9 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_OnPressPlayAct3StartCinematic",
-        "MPQ_UnloadAllMediaMpqFiles",
-        "MPQ_LoadVideoMpqFiles",
-        "MPQ_LoadAllMediaMpqFiles",
+        "MPQUnloadAllMediaMpqFiles",
+        "MPQLoadVideoMpqFiles",
+        "MPQLoadAllMediaMpqFiles",
         "UIMENU_PlayCutScene"
       ],
       "usedTypes": [
@@ -4203,9 +4203,9 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_OnPressPlayAct4StartCinematic",
-        "MPQ_UnloadAllMediaMpqFiles",
-        "MPQ_LoadVideoMpqFiles",
-        "MPQ_LoadAllMediaMpqFiles",
+        "MPQUnloadAllMediaMpqFiles",
+        "MPQLoadVideoMpqFiles",
+        "MPQLoadAllMediaMpqFiles",
         "UIMENU_PlayCutScene"
       ],
       "usedTypes": [
@@ -4231,9 +4231,9 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_OnPressPlayAct4EndCinematic",
-        "MPQ_UnloadAllMediaMpqFiles",
-        "MPQ_LoadVideoMpqFiles",
-        "MPQ_LoadAllMediaMpqFiles",
+        "MPQUnloadAllMediaMpqFiles",
+        "MPQLoadVideoMpqFiles",
+        "MPQLoadAllMediaMpqFiles",
         "UIMENU_PlayCutScene"
       ],
       "usedTypes": [
@@ -4259,8 +4259,8 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_OnPressPlayExpansionIntroCinematic",
-        "MPQ_UnloadAllMediaMpqFiles",
-        "MPQ_LoadAllMediaMpqFiles",
+        "MPQUnloadAllMediaMpqFiles",
+        "MPQLoadAllMediaMpqFiles",
         "UIMENU_PlayCutScene"
       ],
       "usedTypes": [
@@ -4286,8 +4286,8 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_OnPressPlayExpansionOutroCinematic",
-        "MPQ_UnloadAllMediaMpqFiles",
-        "MPQ_LoadAllMediaMpqFiles",
+        "MPQUnloadAllMediaMpqFiles",
+        "MPQLoadAllMediaMpqFiles",
         "UIMENU_PlayCutScene"
       ],
       "usedTypes": [
@@ -4313,10 +4313,10 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_OnPressReloadMediaMpqAndReturnToMainMenu",
-        "MPQ_UnloadAllMediaMpqFiles",
-        "MPQ_LoadAllMediaMpqFiles",
-        "SOUND_GetOptionsMusic",
-        "SOUND_SetMusicEnabled",
+        "MPQUnloadAllMediaMpqFiles",
+        "MPQLoadAllMediaMpqFiles",
+        "GetOptionsMusic",
+        "SetMusicEnabled",
         "UIMENU_MainMenu"
       ],
       "usedTypes": [
@@ -4345,13 +4345,13 @@
         "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
         "FORMS_CreateAnyFormFromListExEx",
         "GetLocaleString",
-        "D2WINTEXTBOX_SetTextW",
+        "SetTextW",
         "Name",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple",
-        "D2WINTEXTBOX_GetScrollPosition",
-        "D2WINTEXTBOX_GetVisibleLineCount",
-        "D2WINTEXTBOX_ScrollToLine",
-        "D2WINTEXTBOX_SetSelectedLine",
+        "SetTextFromAnsiSimple",
+        "GetScrollPosition",
+        "GetVisibleLineCount",
+        "ScrollToLine",
+        "SetSelectedLine",
         "UIMENU_ShowRealmNameOnButton"
       ],
       "usedTypes": [
@@ -4381,7 +4381,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "StorePreferedRealmAgain",
-        "D2WINTEXTBOX_GetSelectedLine",
+        "GetSelectedLine",
         "SetCurGateway",
         "Realm",
         "SRegSaveString",
@@ -4414,8 +4414,8 @@
       "calledFunctions": [
         "MAINMENU_OnPressDestroyListsAndReturnToMainMenu",
         "FORMS_DestroyLists",
-        "SOUND_GetOptionsMusic",
-        "SOUND_SetMusicEnabled",
+        "GetOptionsMusic",
+        "SetMusicEnabled",
         "UIMENU_MainMenu"
       ],
       "usedTypes": [
@@ -4441,13 +4441,13 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "UIMENU_ConnectToServerCallback",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "WideCharToUTF8",
         "strncpy",
         "SRegSaveString",
         "sscanf",
         "InetNameToIp",
-        "D2WINEDITBOX_SetTextFromAnsi",
+        "SetTextFromAnsi",
         "UIMENU_PleaseWaitWithCancelButton",
         "MessagePump",
         "NET_D2GS_ConnectToServer",
@@ -4455,7 +4455,7 @@
         "FORMS_DestroyList",
         "GetLocaleString",
         "MAINMENU_ShowPopupDialog",
-        "SOUND_FadeOutAllSoundEffects",
+        "FadeOutAllSoundEffects",
         "FORMS_DestroyLists",
         "UIMENU_CharacterSelectAllGameTypes"
       ],
@@ -4575,7 +4575,7 @@
         "win2Unicode",
         "FreeMCP",
         "sprintf",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "usedTypes": [
         "D2CharSelStrc",
@@ -4700,9 +4700,9 @@
         "GetAndCreateSavePath",
         "UIMENU_ShowTermsOfService",
         "GetLocaleString",
-        "FORMS_DestroyAnyForm",
-        "FORMS_CreateAnyForm",
-        "FORMS_SetGlobalFormImage",
+        "FormsFreeAnyForm",
+        "FormsCreateAnyForm",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "MAINMENU_SetMultilineText",
         "GetInstructionPointer",
@@ -4766,7 +4766,7 @@
         "MAINMENU_HandlePasswordChange",
         "UIMENU_YouWereDisconnectedFromBattleNet2",
         "MAINMENU_SaveAccountAndPasswordToINI",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "WideToMultiByte",
         "strlen",
         "CompareWideStringsNoCase",
@@ -4806,7 +4806,7 @@
         "UIMENU_AnotherSmallPopupWithContentAndSomeKindofTypeSelection",
         "FORMS_DestroyList",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "MAINMENU_SetMultilineText"
       ],
@@ -4873,7 +4873,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2WINMAIN_SetCursorVisible",
+        "SetCursorVisible",
         "FORMS_DestroyLists",
         "GetAndDispatchAllPossible",
         "BeginCutSceneAtResolutionMode0",
@@ -4915,19 +4915,19 @@
         "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
         "FORMS_CreateAnyFormFromListExEx",
         "GetLocaleString",
-        "D2WINTEXTBOX_SetTextW",
+        "SetTextW",
         "D2CheckExpansionGame",
         "SetText",
-        "D2WINEDITBOX_SetMaxLength",
-        "D2WINEDITBOX_SetChangeCallback",
-        "D2WINEDITBOX_SetFilterCallback",
+        "SetMaxLength",
+        "SetChangeCallback",
+        "SetFilterCallback",
         "SRegLoadString",
-        "D2WINEDITBOX_SetTextFromAnsi",
-        "D2WINMAIN_SetFocusedControl",
-        "D2WINEDITBOX_LinkTabOrder",
+        "SetTextFromAnsi",
+        "SetFocusedControl",
+        "LinkTabOrder",
         "MAINMENU_ValidatePasswordChangeForm",
-        "SOUND_GetOptionsMusic",
-        "SOUND_SetMusicEnabled"
+        "GetOptionsMusic",
+        "SetMusicEnabled"
       ],
       "usedTypes": [
         "D2WinEditBox",
@@ -4956,14 +4956,14 @@
         "FORMS_CreateAnyFormFromListExEx",
         "GetLocaleString",
         "SetText",
-        "D2WINTEXTBOX_SetLinePadding",
-        "CONTROL_SetEscapeButton",
-        "D2WINEDITBOX_SetMaxLength",
-        "D2WINEDITBOX_SetFilterCallback",
-        "D2WINEDITBOX_SetChangeCallback",
+        "SetLinePadding",
+        "ControlSetEscapeButton",
+        "SetMaxLength",
+        "SetFilterCallback",
+        "SetChangeCallback",
         "D2CheckExpansionGame",
-        "D2WINMAIN_SetControlActive",
-        "D2WINMAIN_SetControlVisible",
+        "SetControlActive",
+        "SetControlVisible",
         "MAINMENU_ValidateCharacterNameCallback"
       ],
       "usedTypes": [
@@ -4986,18 +4986,18 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "fAPPMODE_launcher_ReturnAppMode_Caller",
-        "UI_Init",
+        "UIInit",
         "D2CheckExpansionGame",
-        "ReturnZero",
+        "GetMemoryPool",
         "TablesLoadStrings",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "IMAGE_LoadPredefinedImages",
-        "D2WINMAIN_SetCursorDC6",
-        "SOUND_InitSoundEffectBuffers",
-        "SOUND_LoadWavFile",
-        "D2GFX_SetVideoMode",
+        "SetCursorDC6",
+        "InitSoundEffectBuffers",
+        "LoadWavFile",
+        "SetVideoMode",
         "UIMENU_CharacterSelectAllGameTypes",
         "LAUNCHER_InitNetworkLobbyQueue",
         "UIMENU_TCPIPOptions",
@@ -5006,11 +5006,11 @@
         "UIMENU_MainMenu",
         "SRegLoadValue",
         "UIMENU_MainMenuAgain",
-        "D2WINMAIN_SetExitCallback",
+        "SetExitCallback",
         "MessagePump",
-        "SOUND_FadeOutAllSoundEffects",
-        "SOUND_IsAnySoundEffectPlaying",
-        "SOUND_FreeSoundEffectBuffers",
+        "FadeOutAllSoundEffects",
+        "IsAnySoundEffectPlaying",
+        "FreeSoundEffectBuffers",
         "FORMS_DestroyLists",
         "IMAGE_FreePredefinedImages",
         "StringTableFreeStringTables",
@@ -5043,7 +5043,7 @@
       "calledFunctions": [
         "MAINMENU_OnPressSinglePlayer",
         "SAVEFILE_FindAllSaveFiles",
-        "SOUND_FadeOutAllSoundEffects",
+        "FadeOutAllSoundEffects",
         "FORMS_DestroyLists",
         "UIMENU_CharacterSelectAllGameTypes",
         "UIMENU_CreateHeroSinglePlayer"
@@ -5197,7 +5197,7 @@
         "toUnicode",
         "LAUNCHER_MarkCharacterHardcore",
         "SStrCopy",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "usedTypes": [
         "WCHAR",
@@ -5221,11 +5221,11 @@
       "calledFunctions": [
         "MAINMENU_OnPressLogIn",
         "UIMENU_MainMenu",
-        "D2WINMAIN_GetControlVisible",
+        "GetControlVisible",
         "MAINMENU_SaveAccountAndPasswordToINI",
         "EnterEmailMessagePumper",
         "SRegSaveString",
-        "SOUND_FadeOutAllSoundEffects",
+        "FadeOutAllSoundEffects",
         "FORMS_DestroyLists",
         "UIMENU_CharacterSelectAllGameTypes",
         "SAVEFILE_FindAllSaveFiles",
@@ -5284,7 +5284,7 @@
         "UIMENU_MainMenuAgain",
         "SRegSaveString",
         "SAVEFILE_FindAllSaveFiles",
-        "SOUND_FadeOutAllSoundEffects",
+        "FadeOutAllSoundEffects",
         "FORMS_DestroyLists",
         "UIMENU_CharacterSelectAllGameTypes",
         "UIMENU_CreateHeroSinglePlayer"
@@ -5390,7 +5390,7 @@
         "LAUNCHER_MarkCharacterHardcore",
         "LAUNCHER_InitNewCharacterSaveFile",
         "LAUNCHER_WriteSaveFileToD2s",
-        "D2WINMAIN_ClearMessageLoopFlag",
+        "ClearMessageLoopFlag",
         "NET_MCP_CLIENT_HandleCharCreation"
       ],
       "usedTypes": [
@@ -5445,14 +5445,14 @@
         "MAINMENU_CheckCharacterSaveFileExists",
         "GetLocaleString",
         "UIMENU_CreateSmallPopup",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "WideCharToUTF8",
         "sprintf",
         "UIMENU_AreYouSureToCreateHardcoreCharacter",
         "FORMS_DestroyLists",
         "LAUNCHER_InitNewCharacterSaveFile",
         "LAUNCHER_WriteSaveFileToD2s",
-        "D2WINMAIN_ClearMessageLoopFlag",
+        "ClearMessageLoopFlag",
         "LAUNCHER_MarkCharacterHardcore",
         "FreeMCP",
         "SMemCopy",
@@ -5478,7 +5478,7 @@
         "MAINMENU_OnSubmitCreateBattleNetAccount",
         "UIMENU_MainMenuAgain",
         "MAINMENU_SaveAccountAndPasswordToINI",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "strlen",
         "CompareWideStringsNoCase",
         "UIMENU_PleaseReadAfterCreatingAccount",
@@ -5511,11 +5511,11 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_OnPressCreateCharacterOk",
-        "D2WINMAIN_GetControlVisible",
+        "GetControlVisible",
         "GetAndCreateSavePath",
         "GetLocaleString",
         "UIMENU_CreateSmallPopup",
-        "D2WINMAIN_SetControlVisible",
+        "SetControlVisible",
         "UIMENU_ConfirmCreateCharacter"
       ],
       "usedTypes": [
@@ -5558,12 +5558,12 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_BnetConnectionProgress",
-        "D2WINTEXTBOX_ClearAllLines",
+        "ClearAllLines",
         "GetLocaleString",
         "SetText",
         "GetTickCount",
         "sprintf",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple"
+        "SetTextFromAnsiSimple"
       ],
       "usedTypes": [
         "WCHAR",
@@ -5636,7 +5636,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_OnPressAcceptEmailAddress",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -5661,9 +5661,9 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_EnterEmailCleanup",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "strlen",
-        "D2WINMAIN_SetControlVisible"
+        "SetControlVisible"
       ],
       "usedTypes": [
         "WCHAR",
@@ -5709,10 +5709,10 @@
         "FORMS_CreateAnyFormFromListExEx",
         "GetLocaleString",
         "SetText",
-        "D2WINTEXTBOX_SetTextW",
-        "D2WINEDITBOX_SetChangeCallback",
-        "D2WINMAIN_SetFocusedControl",
-        "D2WINEDITBOX_LinkTabOrder",
+        "SetTextW",
+        "SetChangeCallback",
+        "SetFocusedControl",
+        "LinkTabOrder",
         "MAINMENU_EnterEmailCleanup"
       ],
       "usedTypes": [
@@ -5770,11 +5770,11 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_ShowDisconnectMessage",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "strlen",
         "WideCharToUTF8",
         "MAINMENU_IsValidEmailAddress",
-        "D2WINMAIN_SetControlVisible"
+        "SetControlVisible"
       ],
       "usedTypes": [
         "WCHAR",
@@ -5821,13 +5821,13 @@
         "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
         "FORMS_CreateAnyFormFromListExEx",
         "SetText",
-        "D2WINTEXTBOX_SetTextW",
-        "D2WINEDITBOX_SetMaxLength",
-        "D2WINEDITBOX_SetFilterCallback",
-        "D2WINEDITBOX_SetChangeCallback",
-        "D2WINEDITBOX_SetTextFromAnsi",
-        "D2WINMAIN_SetFocusedControl",
-        "D2WINEDITBOX_LinkTabOrder",
+        "SetTextW",
+        "SetMaxLength",
+        "SetFilterCallback",
+        "SetChangeCallback",
+        "SetTextFromAnsi",
+        "SetFocusedControl",
+        "LinkTabOrder",
         "MAINMENU_ShowDisconnectMessage"
       ],
       "usedTypes": [
@@ -5949,11 +5949,11 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_ShowDisconnectMessage2",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "strlen",
         "WideCharToUTF8",
         "MAINMENU_IsValidEmailAddress",
-        "D2WINMAIN_SetControlVisible"
+        "SetControlVisible"
       ],
       "usedTypes": [
         "WCHAR",
@@ -6000,13 +6000,13 @@
         "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
         "FORMS_CreateAnyFormFromListExEx",
         "SetText",
-        "D2WINTEXTBOX_SetTextW",
-        "D2WINEDITBOX_SetTextFromAnsi",
-        "D2WINEDITBOX_SetMaxLength",
-        "D2WINEDITBOX_SetFilterCallback",
-        "D2WINEDITBOX_SetChangeCallback",
-        "D2WINMAIN_SetFocusedControl",
-        "D2WINEDITBOX_LinkTabOrder",
+        "SetTextW",
+        "SetTextFromAnsi",
+        "SetMaxLength",
+        "SetFilterCallback",
+        "SetChangeCallback",
+        "SetFocusedControl",
+        "LinkTabOrder",
         "MAINMENU_ShowDisconnectMessage2"
       ],
       "usedTypes": [
@@ -6055,7 +6055,7 @@
         "LAUNCHER_BnetConnectionPollCallback",
         "MAINMENU_BnetConnectionProgress",
         "LAUNCHER_ClearBusyFlag",
-        "D2WINMAIN_ClearMessageLoopFlag",
+        "ClearMessageLoopFlag",
         "LAUNCHER_GetBusyFlag"
       ],
       "dh": "48ee70a5",
@@ -6082,7 +6082,7 @@
         "FORMS_DestroyList",
         "MAINMENU_SetGlobalFlag",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
         "SetText",
@@ -6109,13 +6109,13 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_OnPressSubmitEmailAddress",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "StringCompareWideStrings",
         "GetLocaleString",
         "MAINMENU_CreateMessageBox",
         "WideCharToUTF8",
         "MAINMENU_IsValidEmailAddress",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -6194,8 +6194,8 @@
       "calledFunctions": [
         "MAINMENU_HandleEmailChange",
         "UIMENU_YouWereDisconnectedFromBattleNet2",
-        "D2WINMAIN_GetControlVisible",
-        "FORMS_TextInput_GetValue",
+        "GetControlVisible",
+        "FormsTextInputGetValue",
         "StringCompareWideStrings",
         "WideCharToUTF8",
         "UIMENU_MainMenuAgain",
@@ -6231,8 +6231,8 @@
       "calledFunctions": [
         "MAINMENU_OnSubmitResetPassword",
         "UIMENU_YouWereDisconnectedFromBattleNet2",
-        "D2WINMAIN_GetControlVisible",
-        "FORMS_TextInput_GetValue",
+        "GetControlVisible",
+        "FormsTextInputGetValue",
         "WideCharToUTF8",
         "GetLocaleString",
         "MAINMENU_CreateMessageBox",
@@ -6347,7 +6347,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "LAUNCHER_PollBNConnectionPump",
-        "D2WINMAIN_ClearMessageLoopFlag",
+        "ClearMessageLoopFlag",
         "MAINMENU_GetGlobalValue2"
       ],
       "dh": "9e5137b8",

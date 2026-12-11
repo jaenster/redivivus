@@ -4,7 +4,7 @@
   "file": "Source/D2Win/Src/D2WinTextBox.cpp",
   "functions": [
     {
-      "name": "D2WINTEXTBOX_ComputeLineSpacingForLanguage",
+      "name": "sCalcLineSpacingForLanguage",
       "address": "004fb5a0",
       "lines": [
         {
@@ -14,10 +14,10 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_ComputeLineSpacingForLanguage",
+        "sCalcLineSpacingForLanguage",
         "GetLanguageCode",
         "SetAndReturnLastFont",
-        "D2WINFONT_GetCurrentFontHeight"
+        "GetCurrentFontHeight"
       ],
       "usedTypes": [
         "int32_t",
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_ClearAllLines",
+      "name": "ClearAllLines",
       "address": "004fb6a0",
       "lines": [
         {
@@ -42,7 +42,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_ClearAllLines",
+        "ClearAllLines",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_SetLinePadding",
+      "name": "SetLinePadding",
       "address": "004fb740",
       "lines": [
         {
@@ -72,7 +72,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_SetLinePadding",
+        "SetLinePadding",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_SetLineCellTextW",
+      "name": "SetLineCellTextW",
       "address": "004fb790",
       "lines": [
         {
@@ -108,7 +108,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_SetLineCellTextW",
+        "SetLineCellTextW",
         "CONTAINER_InitializeBuffer",
         "strcpy",
         "strlen",
@@ -144,7 +144,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_ClearLineRow",
+      "name": "ClearLineRow",
       "address": "004fb870",
       "lines": [
         {
@@ -154,7 +154,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_ClearLineRow",
+        "ClearLineRow",
         "FreeClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -178,7 +178,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_GetLineCount",
+      "name": "GetLineCount",
       "address": "004fb910",
       "lines": [
         {
@@ -188,7 +188,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_GetLineCount",
+        "GetLineCount",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -206,7 +206,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_GetScrollPosition",
+      "name": "GetScrollPosition",
       "address": "004fb950",
       "lines": [
         {
@@ -216,7 +216,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_GetScrollPosition",
+        "GetScrollPosition",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -234,7 +234,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_GetSelectedLine",
+      "name": "GetSelectedLine",
       "address": "004fb990",
       "lines": [
         {
@@ -244,7 +244,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_GetSelectedLine",
+        "GetSelectedLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -262,7 +262,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_SetSelectedLine",
+      "name": "SetSelectedLine",
       "address": "004fb9d0",
       "lines": [
         {
@@ -272,7 +272,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_SetSelectedLine",
+        "SetSelectedLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -294,7 +294,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_ScrollToLine",
+      "name": "ScrollToLine",
       "address": "004fba30",
       "lines": [
         {
@@ -304,8 +304,8 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_ScrollToLine",
-        "D2WINSCROLLBAR_SetPosition",
+        "ScrollToLine",
+        "SetPosition",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -328,7 +328,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_GetVisibleLineCount",
+      "name": "GetVisibleLineCount",
       "address": "004fbab0",
       "lines": [
         {
@@ -338,10 +338,10 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_GetVisibleLineCount",
+        "GetVisibleLineCount",
         "SetAndReturnLastFont",
-        "D2WINTEXTBOX_ComputeLineSpacingForLanguage",
-        "D2WINFONT_GetCurrentFontHeight",
+        "sCalcLineSpacingForLanguage",
+        "GetCurrentFontHeight",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -360,7 +360,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_GetSelectedLineText",
+      "name": "GetSelectedLineText",
       "address": "004fbb30",
       "lines": [
         {
@@ -370,7 +370,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_GetSelectedLineText",
+        "GetSelectedLineText",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -390,7 +390,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_GetLineCellValue",
+      "name": "GetLineCellValue",
       "address": "004fbb90",
       "lines": [
         {
@@ -400,7 +400,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_GetLineCellValue",
+        "GetLineCellValue",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -428,7 +428,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_SetColumnCount",
+      "name": "SetColumnCount",
       "address": "004fbc20",
       "lines": [
         {
@@ -438,7 +438,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_SetColumnCount",
+        "SetColumnCount",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -460,7 +460,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_SetColumnWidth",
+      "name": "SetColumnWidth",
       "address": "004fbc80",
       "lines": [
         {
@@ -470,7 +470,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_SetColumnWidth",
+        "SetColumnWidth",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -496,7 +496,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_SetColumnAlignment",
+      "name": "SetColumnAlignment",
       "address": "004fbcd0",
       "lines": [
         {
@@ -506,7 +506,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_SetColumnAlignment",
+        "SetColumnAlignment",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -532,7 +532,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_GetLastLineIndex",
+      "name": "GetLastLineIndex",
       "address": "004fbd20",
       "lines": [
         {
@@ -542,7 +542,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_GetLastLineIndex",
+        "GetLastLineIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -561,7 +561,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_SetActive",
+      "name": "SetActive",
       "address": "004fbd70",
       "lines": [
         {
@@ -571,8 +571,8 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_SetActive",
-        "D2WINMAIN_SetControlActive",
+        "SetActive",
+        "SetControlActive",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -593,7 +593,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_Unused_HaltLine814",
+      "name": "HaltLine814",
       "address": "004fbdc0",
       "lines": [
         {
@@ -603,7 +603,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_Unused_HaltLine814",
+        "HaltLine814",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -611,7 +611,7 @@
       "dh": "d097d7fa"
     },
     {
-      "name": "D2WINTEXTBOX_SetLineColor",
+      "name": "SetLineColor",
       "address": "004fbde0",
       "lines": [
         {
@@ -621,7 +621,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_SetLineColor",
+        "SetLineColor",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -648,7 +648,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_GetVisibleLinesFromScroll",
+      "name": "sGetVisibleLinesFromScroll",
       "address": "004fbe90",
       "lines": [
         {
@@ -658,7 +658,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_GetVisibleLinesFromScroll",
+        "sGetVisibleLinesFromScroll",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -677,7 +677,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_TruncateStringToFitWidth",
+      "name": "sTruncateStringToFitWidth",
       "address": "004fbee0",
       "lines": [
         {
@@ -687,9 +687,9 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_TruncateStringToFitWidth",
+        "sTruncateStringToFitWidth",
         "strlen",
-        "D2WINFONT_GetStringPixelWidth"
+        "GetStringPixelWidth"
       ],
       "usedTypes": [
         "WCHAR",
@@ -719,18 +719,18 @@
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
         "Draw",
-        "D2GFX_GetColorFromCurrentPallete",
+        "GetColorFromCurrentPallete",
         "memset",
         "DrawImage",
-        "D2WINTEXTBOX_ComputeLineSpacingForLanguage",
+        "sCalcLineSpacingForLanguage",
         "SetAndReturnLastFont",
-        "D2WINFONT_GetCurrentFontHeight",
-        "DRAW_text0",
+        "GetCurrentFontHeight",
+        "DrawText0",
         "strcpy",
-        "D2WINTEXTBOX_TruncateStringToFitWidth",
-        "D2WINFONT_DrawTextWithOffsetBackground",
-        "DRAW_text",
-        "D2WINFONT_DrawTickerText",
+        "sTruncateStringToFitWidth",
+        "DrawTextWithOffsetBackground",
+        "D2WinFontDrawText",
+        "DrawTickerText",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -766,8 +766,8 @@
       "calledFunctions": [
         "Push",
         "SetAndReturnLastFont",
-        "D2WINTEXTBOX_ComputeLineSpacingForLanguage",
-        "D2WINFONT_GetCurrentFontHeight",
+        "sCalcLineSpacingForLanguage",
+        "GetCurrentFontHeight",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -801,9 +801,9 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "FORMS_GetFormTextAndEditBox",
-        "D2WINTEXTBOX_GetVisibleLineCount",
-        "D2WINTEXTBOX_ScrollToLine"
+        "FormsGetFormTextAndEditBox",
+        "GetVisibleLineCount",
+        "ScrollToLine"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -821,7 +821,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_GetScrollbarMaxValue",
+      "name": "GetScrollbarMaxValue",
       "address": "004fc5a0",
       "lines": [
         {
@@ -831,8 +831,8 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_GetScrollbarMaxValue",
-        "D2WINSCROLLBAR_GetMaxValue",
+        "GetScrollbarMaxValue",
+        "GetMaxValue",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -849,7 +849,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_SetScrollbarMaxRange",
+      "name": "SetScrollbarMaxRange",
       "address": "004fc5e0",
       "lines": [
         {
@@ -859,8 +859,8 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_SetScrollbarMaxRange",
-        "D2WINSCROLLBAR_SetMaxValue",
+        "SetScrollbarMaxRange",
+        "SetMaxValue",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -883,7 +883,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_RefreshScrollbar",
+      "name": "RefreshScrollbar",
       "address": "004fc620",
       "lines": [
         {
@@ -893,8 +893,8 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_RefreshScrollbar",
-        "D2WINSCROLLBAR_GetPosition",
+        "RefreshScrollbar",
+        "GetPosition",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -912,7 +912,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_SetScrollbarPosition",
+      "name": "SetScrollbarPosition",
       "address": "004fc660",
       "lines": [
         {
@@ -922,8 +922,8 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_SetScrollbarPosition",
-        "D2WINSCROLLBAR_SetPosition",
+        "SetScrollbarPosition",
+        "SetPosition",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -945,7 +945,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_SetScrollbarLinkedTextBox",
+      "name": "SetScrollbarLinkedTextBox",
       "address": "004fc6a0",
       "lines": [
         {
@@ -955,8 +955,8 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINSCROLLBAR_SetLinkedTextBox",
-        "D2WINTEXTBOX_SetScrollbarLinkedTextBox",
+        "SetLinkedTextBox",
+        "SetScrollbarLinkedTextBox",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -978,7 +978,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_SetScrollbarCallbackB",
+      "name": "SetScrollbarCallbackB",
       "address": "004fc6e0",
       "lines": [
         {
@@ -988,9 +988,9 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINSCROLLBAR_SetChangeCallback",
+        "SetChangeCallback",
         "MAINMENU_CharSelScrollbarCallback",
-        "D2WINTEXTBOX_SetScrollbarCallbackB",
+        "SetScrollbarCallbackB",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1013,7 +1013,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_SetScrollbarStyle",
+      "name": "SetScrollbarStyle",
       "address": "004fc720",
       "lines": [
         {
@@ -1023,8 +1023,8 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_SetScrollbarStyle",
-        "D2WINSCROLLBAR_SetStyle",
+        "SetScrollbarStyle",
+        "SetStyle",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1046,7 +1046,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_GetScrollbarStyle",
+      "name": "GetScrollbarStyle",
       "address": "004fc760",
       "lines": [
         {
@@ -1056,8 +1056,8 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_GetScrollbarStyle",
-        "D2WINSCROLLBAR_GetStyle",
+        "GetScrollbarStyle",
+        "GetStyle",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1087,12 +1087,12 @@
         "D2WinTextBox",
         "AllocClientMemory",
         "memset",
-        "D2WINTEXTBOX_ComputeLineSpacingForLanguage",
+        "sCalcLineSpacingForLanguage",
         "D2WinScrollbar",
-        "D2WINSCROLLBAR_SetLinkedTextBox",
-        "D2WINTEXTBOX_GetVisibleLineCount",
-        "D2WINSCROLLBAR_SetStyle",
-        "FORMS_AddControlToGlobalList"
+        "SetLinkedTextBox",
+        "GetVisibleLineCount",
+        "SetStyle",
+        "FormsAddControlToGlobalList"
       ],
       "usedTypes": [
         "D2WinScrollbar",
@@ -1151,7 +1151,7 @@
       ]
     },
     {
-      "name": "FORMS_DestroyD2WinTextBox",
+      "name": "FormsFreeD2WinTextBox",
       "address": "004fc960",
       "lines": [
         {
@@ -1161,10 +1161,10 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "FORMS_DestroyD2WinTextBox",
-        "FORMS_DestroyD2WinScrollbar",
-        "D2WINTEXTBOX_ClearAllLines",
-        "FORMS_DestroyControl",
+        "FormsFreeD2WinTextBox",
+        "FormsFreeD2WinScrollbar",
+        "ClearAllLines",
+        "FormsFreeControl",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1197,17 +1197,17 @@
         "isspace",
         "SetAndReturnLastFont",
         "CONTAINER_InitializeBuffer",
-        "DRAW_text0",
-        "D2WINFONT_GetStringPixelWidth",
-        "D2WINTEXTBOX_WordWrapAndSetText",
+        "DrawText0",
+        "GetStringPixelWidth",
+        "WordWrapAndSetText",
         "AllocClientMemory",
         "strlen",
-        "D2WINTEXTBOX_GetVisibleLineCount",
-        "D2WINTEXTBOX_GetVisibleLinesFromScroll",
-        "D2WINSCROLLBAR_GetMaxValue",
-        "D2WINSCROLLBAR_GetPosition",
-        "D2WINSCROLLBAR_SetMaxValue",
-        "D2WINSCROLLBAR_SetPosition",
+        "GetVisibleLineCount",
+        "sGetVisibleLinesFromScroll",
+        "GetMaxValue",
+        "GetPosition",
+        "SetMaxValue",
+        "SetPosition",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1244,7 +1244,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_AddLines",
+      "name": "AddLines",
       "address": "004fcc40",
       "lines": [
         {
@@ -1254,12 +1254,12 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_AddLines",
+        "AddLines",
         "strlen",
         "AllocClientMemory",
         "strcpy",
-        "D2WINTEXTBOX_GetVisibleLineCount",
-        "D2WINSCROLLBAR_SetMaxValue",
+        "GetVisibleLineCount",
+        "SetMaxValue",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1295,7 +1295,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_SetLineCellTextA",
+      "name": "SetLineCellTextA",
       "address": "004fcd40",
       "lines": [
         {
@@ -1305,9 +1305,9 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_SetLineCellTextA",
+        "SetLineCellTextA",
         "win2Unicode",
-        "D2WINTEXTBOX_SetLineCellTextW"
+        "SetLineCellTextW"
       ],
       "usedTypes": [
         "D2WinTextBox",
@@ -1335,7 +1335,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_SetLineCellTextWDirect",
+      "name": "SetLineCellTextWDirect",
       "address": "004fcd90",
       "lines": [
         {
@@ -1345,8 +1345,8 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_SetLineCellTextWDirect",
-        "D2WINTEXTBOX_SetLineCellTextW"
+        "SetLineCellTextWDirect",
+        "SetLineCellTextW"
       ],
       "usedTypes": [
         "D2WinTextBox",
@@ -1374,7 +1374,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_WordWrapAndSetText",
+      "name": "WordWrapAndSetText",
       "address": "004fcda0",
       "lines": [
         {
@@ -1384,13 +1384,13 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_WordWrapAndSetText",
+        "WordWrapAndSetText",
         "CONTAINER_InitializeBuffer",
-        "DRAW_text0",
+        "DrawText0",
         "SMemAlloc",
         "strcpy",
         "strlen",
-        "D2WINFONT_GetStringPixelWidth",
+        "GetStringPixelWidth",
         "strncpy",
         "SMemFree",
         "SetText",
@@ -1424,7 +1424,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_SetTextFromAnsiSimple",
+      "name": "SetTextFromAnsiSimple",
       "address": "004fcf80",
       "lines": [
         {
@@ -1434,7 +1434,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_SetTextFromAnsiSimple",
+        "SetTextFromAnsiSimple",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1459,7 +1459,7 @@
       ]
     },
     {
-      "name": "D2WINTEXTBOX_SetTextFromAnsi",
+      "name": "SetTextFromAnsi",
       "address": "004fcff0",
       "lines": [
         {
@@ -1469,7 +1469,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
-        "D2WINTEXTBOX_SetTextFromAnsi",
+        "SetTextFromAnsi",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",

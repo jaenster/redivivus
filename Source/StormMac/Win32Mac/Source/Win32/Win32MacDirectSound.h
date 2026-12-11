@@ -2,9 +2,9 @@
 //
 // The Mac build has no COM: IDirectSound, IDirectSoundBuffer and IKsPropertySet are the
 // layer's own records, with no vtable, and each method is a function the caller calls
-// directly with the object as its first argument. D2Sound's SOUNDSMP_Play calls
-// IDirectSoundBuffer_Play at 002e92c2 (call 00033344), SOUNDSMP_SetVolume calls
-// IDirectSoundBuffer_SetVolume at 002e9156, SOUNDSMP_ClearBuffer IDirectSoundBuffer_Unlock at
+// directly with the object as its first argument. D2Sound's Play calls
+// IDirectSoundBuffer_Play at 002e92c2 (call 00033344), SetVolume calls
+// IDirectSoundBuffer_SetVolume at 002e9156, ClearBuffer IDirectSoundBuffer_Unlock at
 // 002e8bfb; no caller loads a method from the object. The callers pass the full Win32 argument
 // lists (Unlock five, CreateSoundBuffer four), which the methods declare here whether or not
 // they read them.

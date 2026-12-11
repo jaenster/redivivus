@@ -30,8 +30,8 @@ typedef BOOL (__fastcall *Draw)(D2ControlStrc * pControl);
 namespace D2Win { namespace Src { namespace D2WinProgressBar {
 
 // 1.14d mac: 0004c6e6
-BOOL __fastcall FORMS_DestroyD2WinProgressBar(::D2WinProgressBar * pProgressBar) {
-    return D2WinMain::FORMS_DestroyControl(&pProgressBar->sControl);
+BOOL __fastcall FormsFreeD2WinProgressBar(::D2WinProgressBar * pProgressBar) {
+    return D2WinMain::FormsFreeControl(&pProgressBar->sControl);
 }
 
 // 1.14d mac: 0004c633 D2Win::Src::D2WinProgressBar::Draw
@@ -49,7 +49,7 @@ BOOL __fastcall Draw(::D2WinProgressBar * pProgressBar) {
     uint32_t uVar1 = pProgressBar->sControl.dwState;
     if (Fog::BitBuffer::gadwBitMasks[2] & uVar1 && Fog::BitBuffer::gadwBitMasks[0] & uVar1) {
       int nYStart;
-      bVar2 = D2WinPalette::D2GFX_GetColorFromCurrentPallete(0xff, 0, 0);
+      bVar2 = D2WinPalette::GetColorFromCurrentPallete(0xff, 0, 0);
       nYStart = pProgressBar->sControl.dwPosY;
       nXStart = pProgressBar->sControl.dwPosX;
       *(uint8_t*)&dwColor = bVar2;
@@ -82,7 +82,7 @@ BOOL __fastcall Draw(::D2WinProgressBar * pProgressBar) {
     pNewBar->sControl.fpListCheck = 0;
     pNewBar->sControl.fpKey = 0;
     pNewBar->sControl.fpOnPress = 0;
-    D2WinMain::FORMS_AddControlToGlobalList(&pNewBar->sControl);
+    D2WinMain::FormsAddControlToGlobalList(&pNewBar->sControl);
     return pNewBar;
 }
 

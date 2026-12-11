@@ -145,8 +145,8 @@
         "DrawTruncatedText",
         "strcpy",
         "strlen",
-        "D2WINFONT_GetStringPixelWidthN",
-        "DRAW_text"
+        "GetStringPixelWidthN",
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "ListBoxImplementation",

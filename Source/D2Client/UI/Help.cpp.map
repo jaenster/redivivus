@@ -362,8 +362,8 @@
         "CMD_GetKeyDescForCommand",
         "sprintf",
         "toUnicode",
-        "DRAW_text0",
-        "DRAW_text"
+        "DrawText0",
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "WCHAR",
@@ -466,7 +466,7 @@
         "HELP_CenterTextAndGetX",
         "GetLocaleString",
         "strcpy",
-        "DRAW_text0"
+        "DrawText0"
       ],
       "usedTypes": [
         "WCHAR",
@@ -499,8 +499,8 @@
         "DRAW_UI_HelpXpac",
         "GetLocaleString",
         "strcpy",
-        "DRAW_text0",
-        "DRAW_text",
+        "DrawText0",
+        "D2WinFontDrawText",
         "SetAndReturnLastFont",
         "CMD_GetKeyNameForCommand",
         "sprintf"
@@ -525,8 +525,8 @@
         "DRAW_UI_HelpClassic",
         "GetLocaleString",
         "strcpy",
-        "DRAW_text0",
-        "DRAW_text",
+        "DrawText0",
+        "D2WinFontDrawText",
         "SetAndReturnLastFont",
         "CMD_GetKeyNameForCommand",
         "sprintf"

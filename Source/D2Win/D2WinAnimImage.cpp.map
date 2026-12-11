@@ -4,7 +4,7 @@
   "file": "Source/D2Win/D2WinAnimImage.cpp",
   "functions": [
     {
-      "name": "FORMS_DestroyD2WinAnimImage",
+      "name": "FormsFreeD2WinAnimImage",
       "address": "00500300",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Win::D2WinAnimImage",
       "calledFunctions": [
-        "FORMS_DestroyD2WinAnimImage",
-        "FORMS_DestroyControl"
+        "FormsFreeD2WinAnimImage",
+        "FormsFreeControl"
       ],
       "usedTypes": [
         "D2WinAnimImage"
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "D2WINANIMIMAGE_GetCurrentState",
+      "name": "GetCurrentState",
       "address": "00500310",
       "lines": [
         {
@@ -39,7 +39,7 @@
       ],
       "namespace": "D2Win::D2WinAnimImage",
       "calledFunctions": [
-        "D2WINANIMIMAGE_GetCurrentState",
+        "GetCurrentState",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "name": "D2WINANIMIMAGE_TryAdvanceToPlaying",
+      "name": "TryAdvanceToPlaying",
       "address": "00500340",
       "lines": [
         {
@@ -67,7 +67,7 @@
       ],
       "namespace": "D2Win::D2WinAnimImage",
       "calledFunctions": [
-        "D2WINANIMIMAGE_TryAdvanceToPlaying",
+        "TryAdvanceToPlaying",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "name": "D2WINANIMIMAGE_HitTest",
+      "name": "HitTest",
       "address": "005003a0",
       "lines": [
         {
@@ -96,7 +96,7 @@
       ],
       "namespace": "D2Win::D2WinAnimImage",
       "calledFunctions": [
-        "D2WINANIMIMAGE_HitTest",
+        "HitTest",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "name": "D2WINANIMIMAGE_UpdateFrame",
+      "name": "sUpdateFrame",
       "address": "00500480",
       "lines": [
         {
@@ -134,11 +134,11 @@
       ],
       "namespace": "D2Win::D2WinAnimImage",
       "calledFunctions": [
-        "D2WINANIMIMAGE_UpdateFrame",
+        "sUpdateFrame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2WINANIMIMAGE_HitTest",
+        "HitTest",
         "ImageGetFramesCount",
         "GetTickCount"
       ],
@@ -174,7 +174,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
-        "D2WINANIMIMAGE_UpdateFrame",
+        "sUpdateFrame",
         "ImageGetFramesCount",
         "CELCMP_GetDC6BlockFromGfxData",
         "GetDC6OffsetY",
@@ -232,7 +232,7 @@
       ]
     },
     {
-      "name": "D2WINANIMIMAGE_SetAnimate",
+      "name": "SetAnimate",
       "address": "00500810",
       "lines": [
         {
@@ -242,7 +242,7 @@
       ],
       "namespace": "D2Win::D2WinAnimImage",
       "calledFunctions": [
-        "D2WINANIMIMAGE_SetAnimate",
+        "SetAnimate",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -278,7 +278,7 @@
         "AllocClientMemory",
         "memset",
         "GetTickCount",
-        "FORMS_AddControlToGlobalList"
+        "FormsAddControlToGlobalList"
       ],
       "usedTypes": [
         "D2WinAnimImage",

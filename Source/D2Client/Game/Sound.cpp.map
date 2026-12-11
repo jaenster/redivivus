@@ -63,7 +63,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUNDSMP_ParseWavHeader"
+        "ParseWavHeader"
       ],
       "usedTypes": [
         "D2SoundsTxt",
@@ -92,9 +92,9 @@
       "calledFunctions": [
         "SOUND_SetEaxEnvironment",
         "GetSoundEnvironLine",
-        "SOUND_GetSoundMixer",
-        "SOUND_GetSound3DFlag",
-        "SOUND_ApplyEAXEnvironment"
+        "GetSoundMixer",
+        "GetSound3DFlag",
+        "ApplyEAXEnvironment"
       ],
       "usedTypes": [
         "D2SoundEaxEnvironStrc",
@@ -174,8 +174,8 @@
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
         "SOUND_StopAndDetach",
-        "SOUNDSMP_GetStreamProgress",
-        "SOUNDSMP_Stop"
+        "GetStreamProgress",
+        "Stop"
       ],
       "usedTypes": [
         "D2ClientSoundChannelStrc",
@@ -201,10 +201,10 @@
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
         "CleanUpGame",
-        "SOUND_GetDirectSoundDevice",
-        "SOUNDSMP_SetGlobalVolume",
-        "SOUNDSMP_GetStreamProgress",
-        "SOUNDSMP_Stop"
+        "GetDirectSoundDevice",
+        "SetGlobalVolume",
+        "GetStreamProgress",
+        "Stop"
       ],
       "usedTypes": [
         "D2SoundChannelStrc *",
@@ -256,8 +256,8 @@
       "calledFunctions": [
         "SOUND_UpdateNonLoopingStreams",
         "TXT_sounds_GetLineBySoundId",
-        "SOUNDSMP_IsPlaying",
-        "SOUNDSMP_IsStreaming",
+        "IsPlaying",
+        "IsStreaming",
         "SOUND_StopAndDetach"
       ],
       "usedTypes": [
@@ -280,7 +280,7 @@
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
         "SOUND_GetStreamProgress",
-        "SOUNDSMP_GetStreamProgress"
+        "GetStreamProgress"
       ],
       "usedTypes": [
         "D2ClientSoundChannelStrc",
@@ -306,7 +306,7 @@
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
         "SOUND_GetSoundMixer_Thunk",
-        "SOUND_GetSoundMixer"
+        "GetSoundMixer"
       ],
       "dh": "0543c1cf"
     },
@@ -322,7 +322,7 @@
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
         "SOUND_Is3DMixerActive",
-        "SOUND_GetSoundMixer"
+        "GetSoundMixer"
       ],
       "usedTypes": [
         "int32_t"
@@ -341,7 +341,7 @@
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
         "SOUND_IsEaxMixerActive",
-        "SOUND_GetSoundMixer"
+        "GetSoundMixer"
       ],
       "usedTypes": [
         "int32_t",
@@ -361,7 +361,7 @@
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
         "SOUND_FindPlayingByIdSafe",
-        "SOUNDSMP_IsPlaying"
+        "IsPlaying"
       ],
       "usedTypes": [
         "D2ClientSoundChannelStrc",
@@ -387,7 +387,7 @@
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
         "SOUND_GetPlaybackStatus",
-        "SOUNDSMP_GetStatus"
+        "GetStatus"
       ],
       "usedTypes": [
         "int *",
@@ -414,7 +414,7 @@
       "calledFunctions": [
         "SOUND_ShutdownAudio",
         "CleanUpGame",
-        "SOUNDSMP_Destroy"
+        "Free"
       ],
       "usedTypes": [
         "D2ClientSoundChannelStrc"
@@ -433,7 +433,7 @@
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
         "SOUND_InitStreamChannels",
-        "SOUND_GetDirectSoundDevice",
+        "GetDirectSoundDevice",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -466,10 +466,10 @@
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
         "SOUND_FindAvailableChannel",
-        "SOUNDSMP_IsPlaying",
+        "IsPlaying",
         "SOUND_IsChannelAvailable",
-        "SOUNDSMP_GetStreamProgress",
-        "SOUNDSMP_Stop"
+        "GetStreamProgress",
+        "Stop"
       ],
       "usedTypes": [
         "D2ClientSoundChannelStrc",
@@ -508,16 +508,16 @@
         "TXT_sounds_GetLineBySoundId",
         "SOUNDHDR_GetFalloffMin",
         "SOUNDHDR_GetFalloffMax",
-        "SOUND_GetMusicVolume",
-        "SOUND_GetMasterVolume",
-        "SOUND_GetSoundMixer",
-        "SOUND_GetPositionalBias",
+        "GetMusicVolume",
+        "GetMasterVolume",
+        "GetSoundMixer",
+        "GetPositionalBias",
         "CalculateHypotenuse",
-        "SOUNDSMP_CalculateVolumeAndPan",
-        "SOUNDSMP_SetPan",
-        "SOUNDSMP_Set3DPosition",
-        "SOUNDSMP_SetEaxObstruction",
-        "SOUNDSMP_SetVolume"
+        "CalcVolumeAndPan",
+        "SetPan",
+        "Set3DPosition",
+        "SetEaxObstruction",
+        "SetVolume"
       ],
       "usedTypes": [
         "D2ClientSoundChannelStrc",
@@ -548,11 +548,11 @@
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
         "SOUND_SetSoundMixer",
-        "SOUND_GetPrimaryBufferModeFlag",
-        "SOUND_GetSound3DFlag",
+        "GetPrimaryBufferModeFlag",
+        "GetSound3DFlag",
         "SOUND_ShutdownAudio",
         "SOUND_InitStreamChannels",
-        "SOUND_GetSoundMixer"
+        "GetSoundMixer"
       ],
       "usedTypes": [
         "int32_t"
@@ -577,9 +577,9 @@
       "namespace": "D2Client::GAME::Sound",
       "calledFunctions": [
         "SOUND_SetBackgroundSoundsActive",
-        "SOUND_GetSoundMixer",
-        "SOUND_GetPrimaryBufferModeFlag",
-        "SOUND_GetSound3DFlag",
+        "GetSoundMixer",
+        "GetPrimaryBufferModeFlag",
+        "GetSound3DFlag",
         "SOUND_ShutdownAudio",
         "SOUND_InitStreamChannels",
         "SOUND_SetSoundMixer"
@@ -620,17 +620,17 @@
         "SOUNDHDR_RandomizeSoundFromGroup",
         "SOUND_FindPlayingByIdSafe",
         "SOUNDHDR_LoadSoundFile",
-        "SOUND_GetSoundMixer",
+        "GetSoundMixer",
         "SOUND_FindAvailableChannel",
-        "SOUNDSMP_Reset",
-        "SOUNDSMP_SetFrequency",
-        "SOUNDSMP_SetMinDistance",
-        "SOUNDSMP_LoadWavDataIntoBuffer",
-        "SOUNDSMP_SetEaxRoomLevel",
+        "D2SoundSmpReset",
+        "SetFrequency",
+        "SetMinDistance",
+        "LoadWavDataIntoBuffer",
+        "SetEaxRoomLevel",
         "SOUND_UpdateChannelParams",
-        "SOUNDSMP_Play",
+        "Play",
         "SOUNDHDR_BuildSoundPath",
-        "SOUNDSMP_OpenAndStreamFile"
+        "OpenAndStreamFile"
       ],
       "usedTypes": [
         "D2ClientSoundChannelStrc",

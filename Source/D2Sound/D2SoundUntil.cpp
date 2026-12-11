@@ -27,36 +27,36 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2SoundListNodeStrc) == 0x8, "D2_NE
 // follow D2SoundSmp.cpp's last function in 1.14d (00516570..00516950) and D2SoundStrm.cpp's on
 // the Mac (002e9cdf..002e9ffc), with no assert of their own, in both builds right before this
 // file's first function, whose assert is at line 213.
-// SOUNDSMP_SetVolume reloads the buffer after SOUNDSMP_ClampVolume, which VC8 does only for a
+// SetVolume reloads the buffer after ClampVolume, which VC8 does only for a
 // callee outside the caller's object. They keep their D2SoundSmp names.
 // 006deb10, the 100.0f the distance is clamped to (D2SoundSmp.cpp): read from memory, so VC8 does not fold the clamp into the near test
 extern float gnSoundQuality_Low;
 
 namespace D2Sound::Src::D2SoundSmp {
 
-float __stdcall SOUNDSMP_LogVolumeToLinear(float fVolume) {
+float __stdcall LogVolumeToLinear(float fVolume) {
     long double fVar1 = log((double)fVolume);
     return (float)fVar1;
 }
 
-float __stdcall SOUNDSMP_LinearToLogVolume(float fLinearValue, float fScale) {
+float __stdcall LinearToLogVolume(float fLinearValue, float fScale) {
     long double fVar1 = pow((double)fLinearValue, (double)fScale);
     return (float)fVar1;
 }
 
-float SOUNDSMP_LogToLinearNoParam(float fValue) {
+float LogToLinearNoParam(float fValue) {
     long double fVar1 = log((double)fValue);
     return (float)fVar1;
 }
 
-float SOUNDSMP_LinearToLogNoParam(float fValue, float fValue2) {
+float LinearToLogNoParam(float fValue, float fValue2) {
     long double fVar1 = pow((double)fValue, (double)fValue2);
     return (float)fVar1;
 }
 
 // No register arguments: EAX is first written by FNSTSW AX at 00516607 and only carries the x87 status word (1.14d asm).
 // 1.14d mac: 002e9cdf
-float __stdcall SOUNDSMP_ClampVolume(float fValue, float fMax, float fInput) {
+float __stdcall ClampVolume(float fValue, float fMax, float fInput) {
     long double fVar1 = (long double)fInput;
     if (fVar1 <= (long double)fValue + (long double)9.999999747378752e-05) {
       return -10000.0;
@@ -78,7 +78,7 @@ float __stdcall SOUNDSMP_ClampVolume(float fValue, float fMax, float fInput) {
     return (float)(fVar1 * (long double)-2000.0);
 }
 
-float __stdcall SOUNDSMP_ClampAttenuation(float fMillibels) {
+float __stdcall ClampAttenuation(float fMillibels) {
     long double fVar1 = (long double)fMillibels;
     if ((long double)0.0 < fVar1 + (long double)9.999999747378752e-05) {
       return 1.0;
@@ -91,7 +91,7 @@ float __stdcall SOUNDSMP_ClampAttenuation(float fMillibels) {
     return (float)fLinearGain;
 }
 
-static int * __stdcall SOUNDSMP_FindWavChunk(int * pChunkHeader, uint32_t * pRemainingSize, int32_t nChunkId, uint32_t * pChunkSize) {
+static int * __stdcall sFindWavChunk(int * pChunkHeader, uint32_t * pRemainingSize, int32_t nChunkId, uint32_t * pChunkSize) {
     while (*pRemainingSize >= 8) {
       *pRemainingSize -= 8;
       uint32_t dwRemainingSize = *pRemainingSize;
@@ -114,7 +114,7 @@ static int * __stdcall SOUNDSMP_FindWavChunk(int * pChunkHeader, uint32_t * pRem
 }
 
 // 1.14d mac: 002e9d7d
-void __fastcall SOUNDSMP_InitWaveFormat(WAVEFORMATEX * pWaveFormat, WORD nChannels) {
+void __fastcall InitWaveFormat(WAVEFORMATEX * pWaveFormat, WORD nChannels) {
     memset(pWaveFormat, 0, sizeof(*pWaveFormat));
     pWaveFormat->nBlockAlign = nChannels * 2;
     pWaveFormat->wFormatTag = 1;
@@ -124,7 +124,7 @@ void __fastcall SOUNDSMP_InitWaveFormat(WAVEFORMATEX * pWaveFormat, WORD nChanne
     pWaveFormat->nAvgBytesPerSec = (uint32_t)(uint16_t)(nChannels * 2) * 0x5622;
 }
 
-int * __fastcall SOUNDSMP_ParseWavHeader(int * pWavData, uint32_t * pDataSize, WAVEFORMATEX * pWavFormat) {
+int * __fastcall ParseWavHeader(int * pWavData, uint32_t * pDataSize, WAVEFORMATEX * pWavFormat) {
     if (*pDataSize < 0x20) {
       return nullptr;
     }
@@ -135,7 +135,7 @@ int * __fastcall SOUNDSMP_ParseWavHeader(int * pWavData, uint32_t * pDataSize, W
     }
 
     uint32_t nChunkSize = 0;
-    int* pChunk = SOUNDSMP_FindWavChunk(pWavData + 3, pDataSize, 0x20746d66, &nChunkSize);
+    int* pChunk = sFindWavChunk(pWavData + 3, pDataSize, 0x20746d66, &nChunkSize);
     if (!pChunk) {
       return nullptr;
     }
@@ -156,7 +156,7 @@ int * __fastcall SOUNDSMP_ParseWavHeader(int * pWavData, uint32_t * pDataSize, W
     pWavFormat->nBlockAlign = pChunkFormat->nBlockAlign;
     pWavFormat->wBitsPerSample = pChunkFormat->wBitsPerSample;
     pWavFormat->cbSize = 0;
-    pChunk = SOUNDSMP_FindWavChunk(pChunk, pDataSize, 0x61746164, &nChunkSize);
+    pChunk = sFindWavChunk(pChunk, pDataSize, 0x61746164, &nChunkSize);
     if (pChunk && *pDataSize >= nChunkSize) {
       *pDataSize = nChunkSize;
       return pChunk;
@@ -198,7 +198,7 @@ static D2_FORCEINLINE float SOUNDSMP_GetAttenuation(float fDistance) {
 }
 
 // 1.14d mac: 002e9ee5
-void __fastcall SOUNDSMP_CalculateVolumeAndPan(uint32_t * pnVolume, uint32_t * pnPan, float fDeltaX, float fDeltaY, float fDeltaZ) {
+void __fastcall CalcVolumeAndPan(uint32_t * pnVolume, uint32_t * pnPan, float fDeltaX, float fDeltaY, float fDeltaZ) {
     // codegen-chosen: volatile stores through the parameter slots, which the original reuses for the distance and the pan
     *(volatile float*)&fDeltaY = SOUNDSMP_GetDistance(fDeltaX, fDeltaY, fDeltaZ);
     const float fAttenuation = SOUNDSMP_GetAttenuation(*(volatile float*)&fDeltaY);
@@ -226,7 +226,7 @@ namespace D2Sound::D2SoundUntil {
 
 // NOTE: Register params: pListHead (ECX): void *, pItem (EDX): void *
 // 1.14d mac: 002e9ffc
-void __fastcall SOUND_sD2SoundSmp_Alloc(void * pListHead, intptr_t pItem) {
+void __fastcall D2SoundSmpAlloc(void * pListHead, intptr_t pItem) {
     intptr_t* pNewNode = (intptr_t*)D2_ALLOC_AT(sizeof(D2SoundListNodeStrc), ".\\Src\\D2SoundUtil.cpp", 0xd5);
     memset(pNewNode, 0, sizeof(D2SoundListNodeStrc));
     intptr_t dwOldHead = *(intptr_t*)pListHead;
@@ -236,7 +236,7 @@ void __fastcall SOUND_sD2SoundSmp_Alloc(void * pListHead, intptr_t pItem) {
 }
 
 // 1.14d mac: 002ea056
-D2_INLINE void __fastcall SOUND_sD2SoundSmp_Free(D2SoundListNodeStrc * * ppListHead, intptr_t nSearchValue) {
+D2_INLINE void __fastcall D2SoundSmpFree(D2SoundListNodeStrc * * ppListHead, intptr_t nSearchValue) {
     D2SoundListNodeStrc* pPrev = nullptr;
     for (D2SoundListNodeStrc* pNode = *ppListHead; pNode; pNode = pNode->pNext) {
       // the loop condition already holds pNode; the repeated test is what VC8 needs to lay the loop out as the original
@@ -257,7 +257,7 @@ D2_INLINE void __fastcall SOUND_sD2SoundSmp_Free(D2SoundListNodeStrc * * ppListH
 }
 
 // 1.14d mac: 002ea0b9
-BOOL __fastcall SOUNDUTIL_FindInLinkedList(D2SoundListNodeStrc * pNode, intptr_t nSearchValue) {
+BOOL __fastcall FindInLinkedList(D2SoundListNodeStrc * pNode, intptr_t nSearchValue) {
     while (true) {
       if (!pNode) {
         return 0;
@@ -272,7 +272,7 @@ BOOL __fastcall SOUNDUTIL_FindInLinkedList(D2SoundListNodeStrc * pNode, intptr_t
     return 1;
 }
 
-int __fastcall Unreferenced_005169f0(D2SoundListNodeStrc * pList) {
+int __fastcall GetLinkedListCount(D2SoundListNodeStrc * pList) {
     int iVar1 = 0;
     for (; pList; pList = pList->pNext) {
       iVar1++;
@@ -282,14 +282,14 @@ int __fastcall Unreferenced_005169f0(D2SoundListNodeStrc * pList) {
 }
 
 // 1.14d mac: 002ea0da
-void __fastcall SOUNDUTIL_FreeLinkedList(D2SoundListNodeStrc * * ppListHead) {
+void __fastcall FreeLinkedList(D2SoundListNodeStrc * * ppListHead) {
     while (*ppListHead) {
-      SOUND_sD2SoundSmp_Free(ppListHead, (intptr_t)(*ppListHead)->nItemKey);
+      D2SoundSmpFree(ppListHead, (intptr_t)(*ppListHead)->nItemKey);
     }
 }
 
 // 1.14d mac: 002ea100
-void __fastcall SOUNDUTIL_AppendToLinkedList(D2SoundListNodeStrc * * ppListHead, intptr_t dwNodeValue) {
+void __fastcall AppendToLinkedList(D2SoundListNodeStrc * * ppListHead, intptr_t dwNodeValue) {
     D2SoundListNodeStrc* pNewNode = D2_NEW_AT(D2SoundListNodeStrc, ".\\Src\\D2SoundUtil.cpp", 0x120);
     memset(pNewNode, 0, sizeof(*pNewNode));
     pNewNode->nItemKey = dwNodeValue;
@@ -306,7 +306,7 @@ void __fastcall SOUNDUTIL_AppendToLinkedList(D2SoundListNodeStrc * * ppListHead,
 // Maps file szText read-only and copies the size-prefixed blob located at image base + the dword at e_lfanew header (signature dword 0x454c 'LE', checked at 00516b61) +0xb8 (size at +8, data at +0xc) into pBuffer; returns TRUE on success, last error 0x7a when *pnBufferSize is too small.
 // Not in the 1.14d Mac binary: it reads the version resource of a Windows driver file.
 #if defined(_WIN32)
-BOOL __fastcall SOUNDUTIL_ReadVersionResource(LPCSTR szText, uint32_t * pnBufferSize, void * pBuffer) {
+BOOL __fastcall ReadVersionResource(LPCSTR szText, uint32_t * pnBufferSize, void * pBuffer) {
     HANDLE hFile = nullptr;
     HANDLE hMapping = nullptr;
     LPVOID pView = nullptr;
@@ -388,9 +388,9 @@ leave_try:;
     return bSuccess;
 }
 
-inline uint32_t __fastcall SOUNDUTIL_GetVersionResourceSize(LPCSTR szText) {
+inline uint32_t __fastcall GetVersionResourceSize(LPCSTR szText) {
     uint32_t nResourceSize = 0;
-    if (!SOUNDUTIL_ReadVersionResource(szText, &nResourceSize, nullptr) && GetLastError() == ERROR_INSUFFICIENT_BUFFER) {
+    if (!ReadVersionResource(szText, &nResourceSize, nullptr) && GetLastError() == ERROR_INSUFFICIENT_BUFFER) {
       SetLastError(0);
       return nResourceSize;
     }
@@ -398,18 +398,18 @@ inline uint32_t __fastcall SOUNDUTIL_GetVersionResourceSize(LPCSTR szText) {
     return 0;
 }
 
-inline BOOL __fastcall SOUNDUTIL_ReadVersionResourceToBuffer(LPCSTR szText, uint32_t nBufferSize, void * pBuffer) {
-    return SOUNDUTIL_ReadVersionResource(szText, &nBufferSize, pBuffer);
+inline BOOL __fastcall ReadVersionResourceToBuffer(LPCSTR szText, uint32_t nBufferSize, void * pBuffer) {
+    return ReadVersionResource(szText, &nBufferSize, pBuffer);
 }
 
-BOOL __fastcall SOUNDUTIL_GetFileVersionInfo(LPCSTR szText, uint32_t * pnFileVerProduct, uint32_t * pnFileVerMS, uint32_t * pnFileVerLS) {
-    uint32_t nResourceSize = SOUNDUTIL_GetVersionResourceSize(szText);
+BOOL __fastcall D2SoundUntilGetFileVersionInfo(LPCSTR szText, uint32_t * pnFileVerProduct, uint32_t * pnFileVerMS, uint32_t * pnFileVerLS) {
+    uint32_t nResourceSize = GetVersionResourceSize(szText);
     if (!nResourceSize) {
       return 0;
     }
 
     void* pBlock = D2_ALLOC_AT(nResourceSize, ".\\Src\\D2SoundUtil.cpp", 0x21c);
-    if (!SOUNDUTIL_ReadVersionResourceToBuffer(szText, nResourceSize, pBlock)) {
+    if (!ReadVersionResourceToBuffer(szText, nResourceSize, pBlock)) {
       D2_FREE_AT(pBlock, ".\\Src\\D2SoundUtil.cpp", 0x221);
       return 0;
     }

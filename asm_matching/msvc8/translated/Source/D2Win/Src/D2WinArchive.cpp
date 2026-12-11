@@ -22,7 +22,7 @@ namespace D2Win { namespace Src { namespace D2WinArchive {
 
 // @sourcefile .\Src\D2WinArchive.cpp
 // 1.14d mac: 0004272d
-DC6 * __fastcall IMAGE_LoadDC6(char * szFilename, BOOL bUseDccExtension) {
+DC6 * __fastcall ImageLoadDC6(char * szFilename, BOOL bUseDccExtension) {
     char szFullPath[260];
     strcpy(szFullPath, szFilename);
     strcat(szFullPath, D2CMP::SRC::SpriteCache::ImageReturnImageExtension(bUseDccExtension));
@@ -33,7 +33,7 @@ DC6 * __fastcall IMAGE_LoadDC6(char * szFilename, BOOL bUseDccExtension) {
 }
 
 // @sourcefile .\Src\D2WinArchive.cpp
-int * __fastcall D2WINARCHIVE_LoadImageFromArchive(char * szText, uint32_t * pnSize, BOOL bUseDccExtension) {
+int * __fastcall LoadImageFromArchive(char * szText, uint32_t * pnSize, BOOL bUseDccExtension) {
     char szFilePath[260];
     strcpy(szFilePath, szText);
     strcat(szFilePath, D2CMP::SRC::SpriteCache::ImageReturnImageExtension(bUseDccExtension));
@@ -45,7 +45,7 @@ int * __fastcall D2WINARCHIVE_LoadImageFromArchive(char * szText, uint32_t * pnS
 
 // @sourcefile .\Src\D2WinArchive.cpp
 // 1.14d mac: 000427eb
-void __fastcall IMAGE_FreeImage(DC6 * pDC6) {
+void __fastcall ImageFreeImage(DC6 * pDC6) {
     D2CMP::SRC::CelCmp::DeleteCellFile(pDC6);
     if (!pDC6) {
       return;
@@ -54,7 +54,7 @@ void __fastcall IMAGE_FreeImage(DC6 * pDC6) {
     D2_FREE_AT(pDC6, ".\\Src\\D2WinArchive.cpp", 0x5c);
 }
 
-BOOL MessageBoxA_InsertExpansionDisc() {
+BOOL MessageBoxAInsertExpansionDisc() {
     UINT uType = 0x31;
     char* lpCaption = "Diablo II";
     char* lpText = "Insert Expansion Disc";
@@ -62,7 +62,7 @@ BOOL MessageBoxA_InsertExpansionDisc() {
     return (uint32_t)(nMsgBoxResult == 1);
 }
 
-BOOL __stdcall MessageBoxA_InsertPlayDisc() {
+BOOL __stdcall MessageBoxAInsertPlayDisc() {
     UINT uType = 0x31;
     char* lpCaption = "Diablo II";
     char* lpText = "Insert Play Disc";
@@ -70,7 +70,7 @@ BOOL __stdcall MessageBoxA_InsertPlayDisc() {
     return (uint32_t)(nMsgBoxResult == 1);
 }
 
-int Unreferenced_004fab60() {
+int MessageBoxAInsertCinematicsDisc() {
     UINT uType = 0x31;
     char* lpCaption = "Diablo II";
     char* lpText = "Insert Cinematics Disc";
@@ -79,7 +79,7 @@ int Unreferenced_004fab60() {
 }
 
 // 1.14d mac: 00042831
-BOOL __stdcall MPQ_LoadAllDataMpqFiles() {
+BOOL __stdcall MPQLoadAllDataMpqFiles() {
     D2WinArchive::MPQ_d2data = D2Hell::ARCHIVE_LoadMPQ("d2data.mpq", 0, nullptr, 1000);
     MPQ_d2sfx = D2Hell::ARCHIVE_LoadMPQ("d2sfx.mpq", 0, nullptr, 1000);
     MPQ_d2speech = D2Hell::ARCHIVE_LoadMPQ("d2speech.mpq", 0, nullptr, 1000);
@@ -106,12 +106,12 @@ BOOL __stdcall MPQ_LoadAllDataMpqFiles() {
 }
 
 // 1.14d mac: 00042b6d
-D2PoolManagerStrc * __stdcall ReturnZero() {
+D2PoolManagerStrc * __stdcall GetMemoryPool() {
     return nullptr;
 }
 
 // 1.14d mac: 00042b74
-uint32_t __stdcall D2WINARCHIVE_GetArchiveHandle() {
+uint32_t __stdcall GetArchiveHandle() {
     char szInstallPath[260];
     Fog::Source::SFile::GetInstallPath(szInstallPath, 0x104);
     Storm::Source::SSTR::SStrPack(szInstallPath, "d2char.mpq", 0x104);
@@ -131,7 +131,7 @@ uint32_t __stdcall D2WINARCHIVE_GetArchiveHandle() {
 }
 
 // 1.14d mac: 00042ded
-BOOL __fastcall MPQ_LoadVideoMpqFiles(::fpRequiredUserAction nfpRequiredUserAction, int32_t nZero, BOOL bExpansion) {
+BOOL __fastcall MPQLoadVideoMpqFiles(::fpRequiredUserAction nfpRequiredUserAction, int32_t nZero, BOOL bExpansion) {
     BOOL bDirectMode = Fog::Source::SFile::GetUseDirectCommand();
     if (bDirectMode) {
       nfpRequiredUserAction = 0;
@@ -151,7 +151,7 @@ BOOL __fastcall MPQ_LoadVideoMpqFiles(::fpRequiredUserAction nfpRequiredUserActi
     return 1;
 }
 
-void __stdcall MPQ_UnloadAllMediaMpqFiles() {
+void __stdcall MPQUnloadAllMediaMpqFiles() {
     if (MPQ_d2music) {
       D2Hell::ARCHIVE_FreeMpqFile(MPQ_d2music);
       MPQ_d2music = 0;
@@ -181,7 +181,7 @@ void __stdcall MPQ_UnloadAllMediaMpqFiles() {
 }
 
 // 1.14d mac: 000429bf
-void __stdcall MPQ_UnloadAllDataMpqFiles() {
+void __stdcall MPQUnloadAllDataMpqFiles() {
     if (D2WinArchive::MPQ_d2data) {
       D2Hell::ARCHIVE_FreeMpqFile(D2WinArchive::MPQ_d2data);
       D2WinArchive::MPQ_d2data = 0;
@@ -215,10 +215,10 @@ void __stdcall MPQ_UnloadAllDataMpqFiles() {
       D2WinArchive::MPQ_patch_d2 = 0;
     }
 
-    MPQ_UnloadAllMediaMpqFiles();
+    MPQUnloadAllMediaMpqFiles();
 }
 
-BOOL __fastcall MPQ_LoadAllMediaMpqFiles(::fpRequiredUserAction fpInsertPlayCd, ::fpRequiredUserAction fpInsertExpansionCd, int32_t nZero, D2IniConfigStrc * D2IniData) {
+BOOL __fastcall MPQLoadAllMediaMpqFiles(::fpRequiredUserAction fpInsertPlayCd, ::fpRequiredUserAction fpInsertExpansionCd, int32_t nZero, D2IniConfigStrc * D2IniData) {
     if (Fog::Source::SFile::GetUseDirectCommand()) {
       fpInsertPlayCd = 0;
       fpInsertExpansionCd = 0;
@@ -242,7 +242,7 @@ BOOL __fastcall MPQ_LoadAllMediaMpqFiles(::fpRequiredUserAction fpInsertPlayCd, 
     }
 
     if (!bLoaded) {
-      MPQ_UnloadAllMediaMpqFiles();
+      MPQUnloadAllMediaMpqFiles();
       return 0;
     }
 

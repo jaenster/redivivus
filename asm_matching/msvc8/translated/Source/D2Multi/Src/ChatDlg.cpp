@@ -1725,117 +1725,117 @@ int __fastcall Unreferenced_0043cc20(int param_1) {
     return param_1 & 4;
 }
 
-// Loads all predefined DC6 image resources for the Battle.net launcher UI. Constructs resource paths using sprintf into a reusable buffer, then loads each DC6 file via IMAGE_LoadDC6 and stores the pointers in global variables (PTR_0077bc*). Resources include popup backgrounds, buttons, tabs for each character class, scrollbars, and selection/squelch auras.
+// Loads all predefined DC6 image resources for the Battle.net launcher UI. Constructs resource paths using sprintf into a reusable buffer, then loads each DC6 file via ImageLoadDC6 and stores the pointers in global variables (PTR_0077bc*). Resources include popup backgrounds, buttons, tabs for each character class, scrollbars, and selection/squelch auras.
 // 1.14d mac: 002ceb18
 void __stdcall IMAGE_LoadPredefinedImagesExEx() {
     char szPathBuffer[260];
     sprintf(szPathBuffer, "%s\\UI\\FrontEnd\\PopUpLargest2", "DATA\\GLOBAL");
-    gpDC6PopUpLargest2 = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6PopUpLargest2 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\FrontEnd\\MediumButtonBlank2", "DATA\\GLOBAL");
-    gpDC6MediumButtonBlank2 = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6MediumButtonBlank2 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\bnet", "DATA\\GLOBAL");
-    gpDC6BnetBackground = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6BnetBackground = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\waitingroombkgd", "DATA\\GLOBAL");
-    gpDC6WaitingRoomBackground = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6WaitingRoomBackground = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\CURSOR\\ohand", "DATA\\GLOBAL");
-    gpDC6CursorOpenHand = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6CursorOpenHand = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\CURSOR\\lrotate", "DATA\\GLOBAL");
-    gpDC6CursorLRotate = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6CursorLRotate = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\scrollbar", "DATA\\GLOBAL");
-    gpDC6ChatScrollbar = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6ChatScrollbar = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\FRONTEND\\joingamescrollbars", "DATA\\GLOBAL");
-    gpDC6JoinGameScrollbar = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6JoinGameScrollbar = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\chatleftbuttons", "DATA\\GLOBAL");
-    gpDC6ChatLeftButtons1 = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6ChatLeftButtons1 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\chatleftbuttons1", "DATA\\GLOBAL");
-    gpDC6ChatLeftButtons2 = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6ChatLeftButtons2 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\chatleftbuttons2", "DATA\\GLOBAL");
-    gpDC6ChatLeftButtons3 = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6ChatLeftButtons3 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\chatrightbuttons", "DATA\\GLOBAL");
-    gpDC6ChatRightTopButtonsAlt = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6ChatRightTopButtonsAlt = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\chatrighttopbuttons", "DATA\\GLOBAL");
-    gpDC6ChatRightTopButtons = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6ChatRightTopButtons = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\chatarrows", "DATA\\GLOBAL");
-    gpDC6ChatArrows = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6ChatArrows = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\joingamebckg", "DATA\\GLOBAL");
-    DCC_JoinGame = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    DCC_JoinGame = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\GameButtonBlank", "DATA\\GLOBAL");
-    gpDC6GameButtonBlank = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6GameButtonBlank = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\joingameclickbox", "DATA\\GLOBAL");
-    gpDC6JoinGameClickBox = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6JoinGameClickBox = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\numberarrows", "DATA\\GLOBAL");
-    gpDC6NumberArrows1 = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6NumberArrows1 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\numberarrows", "DATA\\GLOBAL");
-    gpDC6NumberArrows2 = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6NumberArrows2 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\numberarrows", "DATA\\GLOBAL");
-    gpDC6NumberArrows3 = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6NumberArrows3 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\numberarrows", "DATA\\GLOBAL");
-    gpDC6NumberArrows4 = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6NumberArrows4 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\numbergreyarrows", "DATA\\GLOBAL");
-    gpDC6NumberGreyArrows = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6NumberGreyArrows = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\GreyLevelBox", "DATA\\GLOBAL");
-    gpDC6GreyLevelBox = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6GreyLevelBox = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\createjoinbckg", "DATA\\GLOBAL");
-    gpDC6CreateJoinBckg = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6CreateJoinBckg = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\okaybutton", "DATA\\GLOBAL");
-    gpDC6OkayButton = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6OkayButton = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\creategamebckg", "DATA\\GLOBAL");
-    gpDC6CreateGameBckg = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6CreateGameBckg = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\creategamebutton", "DATA\\GLOBAL");
-    gpDC6CreateGameButton = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6CreateGameButton = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\widebuttonblank", "DATA\\GLOBAL");
-    gpDC6WideButtonBlank = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6WideButtonBlank = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\CancelButtonBlank", "DATA\\GLOBAL");
-    gpLauncherImageResource2 = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpLauncherImageResource2 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\yesnobuttonblank", "DATA\\GLOBAL");
-    gpDC6YesNoButtonBlank = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6YesNoButtonBlank = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\D2logoBlackBnet", "DATA\\GLOBAL");
-    gpDC6D2LogoBlackBnet = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6D2LogoBlackBnet = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\D2logoBnet", "DATA\\GLOBAL");
-    gpDC6D2LogoBnet = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6D2LogoBnet = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\blankbckg2", "DATA\\GLOBAL");
-    gpDC6BlankBckg2 = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6BlankBckg2 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\gembutton", "DATA\\GLOBAL");
-    gpDC6GemButton = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6GemButton = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\LadderChoiceEXP", "DATA\\GLOBAL");
-    gpDC6LadderChoiceEXP = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6LadderChoiceEXP = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\HardcoreLadderBckg", "DATA\\GLOBAL");
-    gpDC6HardcoreLadderBckg = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6HardcoreLadderBckg = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\PlayerProfileBckg", "DATA\\GLOBAL");
-    gpDC6PlayerProfileBckg2 = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6PlayerProfileBckg2 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\PlayerProfileBckg", "DATA\\GLOBAL");
-    gpDC6PlayerProfileBckg = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6PlayerProfileBckg = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\HelpBckg", "DATA\\GLOBAL");
-    gpDC6HelpBckg = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6HelpBckg = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\radiobutton", "DATA\\GLOBAL");
-    gpDC6RadioButton = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6RadioButton = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     sprintf(szPathBuffer, "%s\\UI\\BIGMENU\\radiobuttonGrey", "DATA\\GLOBAL");
-    gpDC6RadioButtonGrey = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6RadioButtonGrey = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\PopUpOK", "DATA\\GLOBAL");
-    gpDC6PopUpOk = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6PopUpOk = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\CancelButtonBlank", "DATA\\GLOBAL");
-    gpDC6CancelButtonBlankAlt = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6CancelButtonBlankAlt = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\overalltab", "DATA\\GLOBAL");
-    gpDC6OverallTab = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6OverallTab = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\amazontab", "DATA\\GLOBAL");
-    gpDC6AmazonTab = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6AmazonTab = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\sorceresstab", "DATA\\GLOBAL");
-    gpDC6SorceressTab = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6SorceressTab = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\necromancertab", "DATA\\GLOBAL");
-    gpDC6NecromancerTab = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6NecromancerTab = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\paladintab", "DATA\\GLOBAL");
-    gpDC6PaladinTab = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6PaladinTab = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\barbariantab", "DATA\\GLOBAL");
-    gpDC6BarbarianTab = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6BarbarianTab = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\druidtab", "DATA\\GLOBAL");
-    gpDC6DruidTab = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6DruidTab = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\ui\\BIGMENU\\assassintab", "DATA\\GLOBAL");
-    gpDC6AssassinTab = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6AssassinTab = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\UncompOverlays\\SquelchAura", "DATA\\GLOBAL");
-    gpDC6SquelchAura = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
+    gpDC6SquelchAura = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPathBuffer, "%s\\UncompOverlays\\SelectAura", "DATA\\GLOBAL");
-    gpDC6SelectAura = D2Win::Src::D2WinArchive::IMAGE_LoadDC6(szPathBuffer, 0);
-    D2Win::Src::D2Comp::D2COMP_SetSelectionAndAuraImages(gpDC6SquelchAura, gpDC6SelectAura);
+    gpDC6SelectAura = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
+    D2Win::Src::D2Comp::SetSelectionAndAuraImages(gpDC6SquelchAura, gpDC6SelectAura);
 }
 
 // 1.14d mac: 002cf49c
@@ -1844,222 +1844,222 @@ void __stdcall LAUNCHER_FreeLauncherImages() {
     static DC6 * gpDC6Unidentified_0077bc24; D2_STATIC_GUARD_BSS(gpDC6Unidentified_0077bc24, "D2Multi::ChatDlg::LAUNCHER_FreeLauncherImages::gpDC6Unidentified_0077bc24");
 
     if (gpDC6PopUpLargest2) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6PopUpLargest2);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6PopUpLargest2);
       gpDC6PopUpLargest2 = 0;
     }
     if (gpDC6MediumButtonBlank2) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6MediumButtonBlank2);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6MediumButtonBlank2);
       gpDC6MediumButtonBlank2 = 0;
     }
     if (gpDC6BnetBackground) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6BnetBackground);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6BnetBackground);
       gpDC6BnetBackground = 0;
     }
     if (gpDC6WaitingRoomBackground) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6WaitingRoomBackground);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6WaitingRoomBackground);
       gpDC6WaitingRoomBackground = 0;
     }
     if (gpDC6CursorOpenHand) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6CursorOpenHand);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6CursorOpenHand);
       gpDC6CursorOpenHand = 0;
     }
     if (gpDC6CursorLRotate) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6CursorLRotate);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6CursorLRotate);
       gpDC6CursorLRotate = 0;
     }
     if (gpDC6ChatScrollbar) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6ChatScrollbar);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6ChatScrollbar);
       gpDC6ChatScrollbar = 0;
     }
     if (gpDC6JoinGameScrollbar) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6JoinGameScrollbar);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6JoinGameScrollbar);
       gpDC6JoinGameScrollbar = 0;
     }
     if (gpDC6ChatLeftButtons1) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6ChatLeftButtons1);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6ChatLeftButtons1);
       gpDC6ChatLeftButtons1 = 0;
     }
     if (gpDC6ChatLeftButtons2) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6ChatLeftButtons2);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6ChatLeftButtons2);
       gpDC6ChatLeftButtons2 = 0;
     }
     if (gpDC6ChatLeftButtons3) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6ChatLeftButtons3);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6ChatLeftButtons3);
       gpDC6ChatLeftButtons3 = 0;
     }
     if (gpDC6ChatRightTopButtonsAlt) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6ChatRightTopButtonsAlt);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6ChatRightTopButtonsAlt);
       gpDC6ChatRightTopButtonsAlt = 0;
     }
     if (gpDC6ChatRightTopButtons) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6ChatRightTopButtons);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6ChatRightTopButtons);
       gpDC6ChatRightTopButtons = 0;
     }
     if (gpDC6ChatArrows) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6ChatArrows);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6ChatArrows);
       gpDC6ChatArrows = 0;
     }
     if (DCC_JoinGame) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(DCC_JoinGame);
+      D2Win::Src::D2WinArchive::ImageFreeImage(DCC_JoinGame);
       DCC_JoinGame = 0;
     }
     if (gpDC6GameButtonBlank) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6GameButtonBlank);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6GameButtonBlank);
       gpDC6GameButtonBlank = 0;
     }
     if (gpDC6JoinGameClickBox) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6JoinGameClickBox);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6JoinGameClickBox);
       gpDC6JoinGameClickBox = 0;
     }
     if (gpDC6NumberArrows1) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6NumberArrows1);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6NumberArrows1);
       gpDC6NumberArrows1 = 0;
     }
     if (gpDC6NumberArrows2) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6NumberArrows2);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6NumberArrows2);
       gpDC6NumberArrows2 = 0;
     }
     if (gpDC6NumberArrows3) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6NumberArrows3);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6NumberArrows3);
       gpDC6NumberArrows3 = 0;
     }
     if (gpDC6NumberArrows4) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6NumberArrows4);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6NumberArrows4);
       gpDC6NumberArrows4 = 0;
     }
     if (gpDC6NumberGreyArrows) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6NumberGreyArrows);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6NumberGreyArrows);
       gpDC6NumberGreyArrows = 0;
     }
     if (gpDC6GreyLevelBox) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6GreyLevelBox);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6GreyLevelBox);
       gpDC6GreyLevelBox = 0;
     }
     if (gpDC6CreateJoinBckg) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6CreateJoinBckg);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6CreateJoinBckg);
       gpDC6CreateJoinBckg = 0;
     }
     if (gpDC6OkayButton) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6OkayButton);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6OkayButton);
       gpDC6OkayButton = 0;
     }
     if (gpDC6CreateGameBckg) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6CreateGameBckg);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6CreateGameBckg);
       gpDC6CreateGameBckg = 0;
     }
     if (gpDC6CreateGameButton) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6CreateGameButton);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6CreateGameButton);
       gpDC6CreateGameButton = 0;
     }
     if (gpDC6Unidentified_0077bc24) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6Unidentified_0077bc24);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6Unidentified_0077bc24);
       gpDC6Unidentified_0077bc24 = 0;
     }
     if (gpDC6WideButtonBlank) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6WideButtonBlank);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6WideButtonBlank);
       gpDC6WideButtonBlank = 0;
     }
     if (gpLauncherImageResource2) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpLauncherImageResource2);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpLauncherImageResource2);
       gpLauncherImageResource2 = 0;
     }
     if (gpDC6YesNoButtonBlank) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6YesNoButtonBlank);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6YesNoButtonBlank);
       gpDC6YesNoButtonBlank = 0;
     }
     if (gpDC6D2LogoBlackBnet) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6D2LogoBlackBnet);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6D2LogoBlackBnet);
       gpDC6D2LogoBlackBnet = 0;
     }
     if (gpDC6D2LogoBnet) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6D2LogoBnet);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6D2LogoBnet);
       gpDC6D2LogoBnet = 0;
     }
     if (gpDC6BlankBckg2) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6BlankBckg2);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6BlankBckg2);
       gpDC6BlankBckg2 = 0;
     }
     if (gpDC6GemButton) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6GemButton);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6GemButton);
       gpDC6GemButton = 0;
     }
     if (gpDC6LadderChoiceEXP) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6LadderChoiceEXP);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6LadderChoiceEXP);
       gpDC6LadderChoiceEXP = 0;
     }
     if (gpDC6HardcoreLadderBckg) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6HardcoreLadderBckg);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6HardcoreLadderBckg);
       gpDC6HardcoreLadderBckg = 0;
     }
     if (gpDC6PlayerProfileBckg) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6PlayerProfileBckg);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6PlayerProfileBckg);
       gpDC6PlayerProfileBckg = 0;
     }
     if (gpDC6HelpBckg) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6HelpBckg);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6HelpBckg);
       gpDC6HelpBckg = 0;
     }
     if (gpDC6PlayerProfileBckg2) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6PlayerProfileBckg2);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6PlayerProfileBckg2);
       gpDC6PlayerProfileBckg2 = 0;
     }
     if (gpDC6RadioButton) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6RadioButton);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6RadioButton);
       gpDC6RadioButton = 0;
     }
     if (gpDC6RadioButtonGrey) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6RadioButtonGrey);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6RadioButtonGrey);
       gpDC6RadioButton = 0;
     }
     if (gpDC6PopUpOk) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6PopUpOk);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6PopUpOk);
       gpDC6PopUpOk = 0;
     }
     if (gpDC6CancelButtonBlankAlt) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6CancelButtonBlankAlt);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6CancelButtonBlankAlt);
       gpDC6CancelButtonBlankAlt = 0;
     }
     if (gpDC6OverallTab) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6OverallTab);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6OverallTab);
       gpDC6OverallTab = 0;
     }
     if (gpDC6AmazonTab) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6AmazonTab);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6AmazonTab);
       gpDC6AmazonTab = 0;
     }
     if (gpDC6SorceressTab) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6SorceressTab);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6SorceressTab);
       gpDC6SorceressTab = 0;
     }
     if (gpDC6NecromancerTab) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6NecromancerTab);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6NecromancerTab);
       gpDC6NecromancerTab = 0;
     }
     if (gpDC6PaladinTab) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6PaladinTab);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6PaladinTab);
       gpDC6PaladinTab = 0;
     }
     if (gpDC6BarbarianTab) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6BarbarianTab);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6BarbarianTab);
       gpDC6BarbarianTab = 0;
     }
     if (gpDC6DruidTab) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6DruidTab);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6DruidTab);
       gpDC6DruidTab = 0;
     }
     if (gpDC6AssassinTab) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6AssassinTab);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6AssassinTab);
       gpDC6AssassinTab = 0;
     }
     if (gpDC6SquelchAura) {
-      D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6SquelchAura);
+      D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6SquelchAura);
       gpDC6SquelchAura = 0;
     }
     if (!gpDC6SelectAura) {
       return;
     }
 
-    D2Win::Src::D2WinArchive::IMAGE_FreeImage(gpDC6SelectAura);
+    D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6SelectAura);
     gpDC6SelectAura = 0;
 }
 
@@ -2069,7 +2069,7 @@ void __stdcall LAUNCHER_RestoreFocusToControl() {
       return;
     }
 
-    D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(&gpChatDlgInputEditBox->sControl);
+    D2Win::Src::D2WinMain::SetFocusedControl(&gpChatDlgInputEditBox->sControl);
 }
 
 }} // namespace D2Multi::ChatDlg
@@ -2157,11 +2157,11 @@ static uint32_t __stdcall LAUNCHER_ReadRegistryValue(LPCSTR szSubKey, LPCSTR szV
 
 namespace D2Multi { namespace ChatDlg {
 
-// Sets the active state of the game-list cache control pGameListCache via D2WINMAIN_SetControlActive. Returns TRUE (MOV EAX,1 at 0043dadd); the caller ignores it.
+// Sets the active state of the game-list cache control pGameListCache via SetControlActive. Returns TRUE (MOV EAX,1 at 0043dadd); the caller ignores it.
 // Provenance: asm 0043dad0; one caller, UIMENU_WaitInLine.
 // 1.14d mac: 002cfab8
 BOOL __fastcall LAUNCHER_SetGameListCacheActive(BOOL bActive) {
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(&pGameListCache->sControl, bActive);
+    D2Win::Src::D2WinMain::SetControlActive(&pGameListCache->sControl, bActive);
     return 1;
 }
 
@@ -2170,7 +2170,7 @@ BOOL __fastcall LAUNCHER_SetGameListCacheActive(BOOL bActive) {
 namespace D2Multi { namespace OOGUtilities {
 
 int __stdcall OOG_DisableControlCallback(D2ControlMsg * pControlMsg) {
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(&pGameListCache->sControl, 1);
+    D2Win::Src::D2WinMain::SetControlActive(&pGameListCache->sControl, 1);
     return 1;
 }
 
@@ -2184,20 +2184,20 @@ BOOL __stdcall CHATDLG_IsLobbyInitialized() {
 }
 
 void __stdcall LAUNCHER_DestroyLauncherForms() {
-    D2Win::Src::D2WinMain::FORMS_DestroyAnyForm(&gpCtlChannelDlgBackground);
-    D2Win::Src::D2WinMain::FORMS_DestroyAnyForm((D2ControlStrc**)&gpCtlChannelDlgTitle);
-    D2Win::Src::D2WinMain::FORMS_DestroyAnyForm((D2ControlStrc**)&gpCtlChannelNameLabel);
-    D2Win::Src::D2WinMain::FORMS_DestroyAnyForm((D2ControlStrc**)&gpCtlChannelListLabel);
-    D2Win::Src::D2WinMain::FORMS_DestroyAnyForm(&gpCtlChannelOkButton);
-    D2Win::Src::D2WinMain::FORMS_DestroyAnyForm(&gpCtlChannelDlgCancelButton);
-    D2Win::Src::D2WinMain::FORMS_DestroyAnyForm((D2ControlStrc**)&gpCtlChannelNameEditBox);
-    D2Win::Src::D2WinMain::FORMS_DestroyAnyForm((D2ControlStrc**)&gpCtlChannelList);
-    D2Win::Src::D2WinMain::CONTROL_SetEscapeButton(gpLobbyForm0.pCtlLobbyGameModePanel);
+    D2Win::Src::D2WinMain::FormsFreeAnyForm(&gpCtlChannelDlgBackground);
+    D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpCtlChannelDlgTitle);
+    D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpCtlChannelNameLabel);
+    D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpCtlChannelListLabel);
+    D2Win::Src::D2WinMain::FormsFreeAnyForm(&gpCtlChannelOkButton);
+    D2Win::Src::D2WinMain::FormsFreeAnyForm(&gpCtlChannelDlgCancelButton);
+    D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpCtlChannelNameEditBox);
+    D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpCtlChannelList);
+    D2Win::Src::D2WinMain::ControlSetEscapeButton(gpLobbyForm0.pCtlLobbyGameModePanel);
     if (!gpChatDlgInputEditBox) {
       return;
     }
 
-    D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(&gpChatDlgInputEditBox->sControl);
+    D2Win::Src::D2WinMain::SetFocusedControl(&gpChatDlgInputEditBox->sControl);
 }
 
 }} // namespace D2Multi::ChatDlg
@@ -2218,10 +2218,10 @@ namespace D2Multi { namespace ChatDlg {
 
 namespace D2Multi { namespace OOGUtilities {
 
-// Edit-box key filter installed via D2WINEDITBOX_SetMaxLength @004fdad0 (set site 00441087) into D2WinEditBox+0x268 (fpFilterCallback). Clears the TCP/IP game-list selection then returns 1. Signature proven by RET 0xc (3 stack args, callee cleans).
+// Edit-box key filter installed via SetMaxLength @004fdad0 (set site 00441087) into D2WinEditBox+0x268 (fpFilterCallback). Clears the TCP/IP game-list selection then returns 1. Signature proven by RET 0xc (3 stack args, callee cleans).
 // 1.14d mac: 002d471f
 int __stdcall EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar) {
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetSelectedLine(gpCtlChannelList, -1);
+    D2Win::Src::D2WinTextBox::SetSelectedLine(gpCtlChannelList, -1);
     return 1;
 }
 
@@ -2229,7 +2229,7 @@ int __stdcall OOG_WaitMCPThreadDonePump(int nFrameIndex) {
     DWORD DVar1 = 0;
     DVar1 = WaitForSingleObject(D2MCPClient::McpConnect::GetMCPThread(), DVar1);
     if (!DVar1 || gnMCPConnectionRestoreResult) {
-      D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+      D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     }
 
     return 1;
@@ -2255,7 +2255,7 @@ int __stdcall OOG_PollMCPCharLogonPump(int nFrameIndex) {
 #endif
 
     D2MCPClient::McpConnect::MCPSTATE_SetCharLogonSuccess(0);
-    D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+    D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
 
@@ -2290,15 +2290,15 @@ static void LAUNCHER_AllocCharSelectComponent(D2IniConfigStrc * pCharInfo) {
       return;
     }
 
-    D2Win::Src::D2Comp::D2COMP_SetScreenX(gpChatDlgCharSelCompositeUnit, 0x42);
-    D2Win::Src::D2Comp::D2COMP_SetScreenY(gpChatDlgCharSelCompositeUnit, 0x23b);
-    D2Win::Src::D2Comp::D2COMP_SetAnimationSpeed(gpChatDlgCharSelCompositeUnit, 0);
-    D2Win::Src::D2Comp::D2COMP_SetCurrentFrame(gpChatDlgCharSelCompositeUnit, 0);
+    D2Win::Src::D2Comp::SetScreenX(gpChatDlgCharSelCompositeUnit, 0x42);
+    D2Win::Src::D2Comp::SetScreenY(gpChatDlgCharSelCompositeUnit, 0x23b);
+    D2Win::Src::D2Comp::SetAnimationSpeed(gpChatDlgCharSelCompositeUnit, 0);
+    D2Win::Src::D2Comp::SetCurrentFrame(gpChatDlgCharSelCompositeUnit, 0);
 }
 
 void Unreferenced_0043dce0() {
     if (gpChatDlgCharSelCompositeUnit) {
-      D2Win::Src::D2Comp::D2COMP_DestroyCompositeUnit(gpChatDlgCharSelCompositeUnit, 1);
+      D2Win::Src::D2Comp::DestroyCompositeUnit(gpChatDlgCharSelCompositeUnit, 1);
     }
 
     gpChatDlgCharSelCompositeUnit = 0;
@@ -2354,21 +2354,21 @@ void __stdcall UIMENU_CantTestItBeacuseItCrash() {
     for (int i = 0; i < 17; i++) {
       apLobbySlots[i] = 0;
     }
-    gpLobbyForm0.pCtlLobbyCreateButton = (::D2WinButton*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 6);
-    gpLobbyForm0.pCtlLobbyChannelButton = (::D2WinButton*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 7);
-    gpLobbyForm0.pCtlLobbyJoinButton = (::D2WinButton*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 8);
-    gpLobbyForm0.pCtlLobbyLadderButton = (::D2WinButton*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 9);
-    gpLobbyForm0.pCtlLobbyGameModePanel = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 10);
-    gpLobbyForm0.pCtlLobbyUnknownPanel = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0xf);
-    gpLobbyForm0.pCtlLobbyLadderMode = (::D2WinSmack*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x10);
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyChannelButton->sControl, 0);
+    gpLobbyForm0.pCtlLobbyCreateButton = (::D2WinButton*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 6);
+    gpLobbyForm0.pCtlLobbyChannelButton = (::D2WinButton*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 7);
+    gpLobbyForm0.pCtlLobbyJoinButton = (::D2WinButton*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 8);
+    gpLobbyForm0.pCtlLobbyLadderButton = (::D2WinButton*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 9);
+    gpLobbyForm0.pCtlLobbyGameModePanel = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 10);
+    gpLobbyForm0.pCtlLobbyUnknownPanel = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0xf);
+    gpLobbyForm0.pCtlLobbyLadderMode = (::D2WinSmack*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x10);
+    D2Win::Src::D2WinMain::SetControlVisible(&gpLobbyForm0.pCtlLobbyChannelButton->sControl, 0);
     FORMS_PredefinedFormStrc* pFormDef = OOGUtilities::gaPredefinedForms_b + 0x11;
     for (int i = 0; i <= 1; i++) {
-      gpCtlLobbyChat[i] = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(pFormDef);
+      gpCtlLobbyChat[i] = D2Win::Src::D2WinMain::FormsCreateAnyForm(pFormDef);
       pFormDef++;
     }
 
-    gpCtlConfirmDialog = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x13);
+    gpCtlConfirmDialog = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x13);
     // codegen-chosen: the character record read once, ahead of the buffers, for the title lookup
     D2IniConfigStrc* pCharData = OOGUtilities::D2IniData_multiplayer;
     // codegen-chosen: wide buffers of a one-field character type whose constructor clears it, as the original's arrays are
@@ -2380,13 +2380,13 @@ void __stdcall UIMENU_CantTestItBeacuseItCrash() {
     const int nExpansionMask = pCharData->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion;
     const int nHardcoreMask = pCharData->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore;
     const int nProgress = pCharData->eCTEMP_eD2PlayerStatus >> 8 & 0x1f;
-    char* szTitle = D2Win::Src::D2WinSmack::D2COMP_GetTitleFromProgress(pCharData->eCTEMP_eD2PlayerClassID, nProgress, nHardcoreMask, nExpansionMask);
+    char* szTitle = D2Win::Src::D2WinSmack::D2CompGetTitleFromProgress(pCharData->eCTEMP_eD2PlayerClassID, nProgress, nHardcoreMask, nExpansionMask);
     if (szTitle) {
       strcat(szText, szTitle);
     }
 
     strcat(szText, OOGUtilities::D2IniData_multiplayer->szNAME);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpCtlConfirmDialog, szText, OOGUtilities::D2IniData_multiplayer->neD2PlayerStatus >> 2 & 1);
+    D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpCtlConfirmDialog, szText, OOGUtilities::D2IniData_multiplayer->neD2PlayerStatus >> 2 & 1);
     LAUNCHER_GetDifficultyNameStringId(OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerClassID, wszClassName);
     ChatDlgWideChar aLevelLine[100];
     uint16_t* wszLevelLine = &aLevelLine[0].wChar;
@@ -2416,7 +2416,7 @@ void __stdcall UIMENU_CantTestItBeacuseItCrash() {
         break;
     }
 
-    BattleNetNews = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x17);
+    BattleNetNews = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x17);
     if (BattleNetNews) {
       /* Battle.net News Updates */ D2Win::Src::D2WinTextBox::SetText(BattleNetNews, D2Lang::StrTable::strtable::GetLocaleString(0x2b73), 3, false, 0);
     }
@@ -2427,7 +2427,7 @@ void __stdcall CHATDLG_DestroyLobbyChatForms() {
     D2ControlStrc** pForm = gpCtlLobbyChat;
     do {
       if (*pForm) {
-        D2Win::Src::D2WinMain::FORMS_DestroyAnyForm(pForm);
+        D2Win::Src::D2WinMain::FormsFreeAnyForm(pForm);
         *pForm = 0;
       }
 
@@ -2438,7 +2438,7 @@ void __stdcall CHATDLG_DestroyLobbyChatForms() {
       return;
     }
 
-    D2Win::Src::D2WinMain::FORMS_DestroyAnyForm((D2ControlStrc**)&gpCtlConfirmDialog);
+    D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpCtlConfirmDialog);
     gpCtlConfirmDialog = 0;
 }
 
@@ -2463,16 +2463,16 @@ static void __stdcall CHATDLG_AddMultiLineText(::D2WinTextBox * pTextBox, int32_
           *szText = '\0';
           szText++;
         }
-        D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(pTextBox, pcLine, nColor);
+        D2Win::Src::D2WinTextBox::SetTextFromAnsi(pTextBox, pcLine, nColor);
         if (bAddBlankLine) {
-          D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(pTextBox, "", nColor);
+          D2Win::Src::D2WinTextBox::SetTextFromAnsi(pTextBox, "", nColor);
         }
         if (pcNewlinePos) {
           *pcNewlinePos = '\n';
         }
       }
     } else {
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(pTextBox, "", nColor);
+      D2Win::Src::D2WinTextBox::SetTextFromAnsi(pTextBox, "", nColor);
     }
 }
 
@@ -2565,7 +2565,7 @@ void __stdcall CHATDLG_ProcessPendingMessages() {
         break;
       }
       if (pMemoryToFree->nLength) {
-        D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(gpChatMessagesTextBox);
+        D2Win::Src::D2WinTextBox::ClearAllLines(gpChatMessagesTextBox);
       }
       if (pMemoryToFree->pszText) {
         CHATDLG_AddMultiLineText(gpChatMessagesTextBox, 0, pMemoryToFree->pszText, pMemoryToFree->nColor);
@@ -2575,7 +2575,7 @@ void __stdcall CHATDLG_ProcessPendingMessages() {
       }
 
       D2_FREE_AT(pMemoryToFree, ".\\Src\\ChatDlg.cpp", 0xc39);
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(gpChatMessagesTextBox, 0);
+      D2Win::Src::D2WinTextBox::ScrollToLine(gpChatMessagesTextBox, 0);
     }
 }
 
@@ -2675,20 +2675,20 @@ BOOL __fastcall CHATDLG_AppendTextToTextBox_ForComCallback(uint16_t * wszText, i
 // 1.14d mac: 002d2288
 int __fastcall FORMS_DisplayBattleNetNews(uint16_t * wszText) {
     if (BattleNetNews) {
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(BattleNetNews);
+      D2Win::Src::D2WinTextBox::ClearAllLines(BattleNetNews);
       D2Win::Src::D2WinTextBox::SetText(BattleNetNews, wszText, 3, false, 0);
     }
 
     return 1;
 }
 
-// Shows gpCtlChannelOkButton only while gpCtlChannelNameEditBox holds a non-empty name: D2WINMAIN_SetControlVisible(gpCtlChannelOkButton, name non-empty). Run by that edit box's change callback and once at the end of OOGUTIL_OpenChannelDialog.
+// Shows gpCtlChannelOkButton only while gpCtlChannelNameEditBox holds a non-empty name: SetControlVisible(gpCtlChannelOkButton, name non-empty). Run by that edit box's change callback and once at the end of OOGUTIL_OpenChannelDialog.
 // Provenance: asm 0043e660..0043e6b6; change callback installed at 00441097, tail jump at 004411d7.
 // 1.14d mac: 002d4760
 void __stdcall CHATDLG_UpdateChannelOkButtonState() {
     char szText[32];
     char cCur;
-    uint16_t* pwszInput = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlChannelNameEditBox->sControl);
+    uint16_t* pwszInput = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlChannelNameEditBox->sControl);
     BOOL bHasText = 0;
     if (pwszInput) {
       char* pcCur;
@@ -2698,7 +2698,7 @@ void __stdcall CHATDLG_UpdateChannelOkButtonState() {
       }
     }
 
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(gpCtlChannelOkButton, bHasText);
+    D2Win::Src::D2WinMain::SetControlVisible(gpCtlChannelOkButton, bHasText);
 }
 
 }} // namespace D2Multi::ChatDlg
@@ -2708,7 +2708,7 @@ namespace D2Multi { namespace OOG {
 // 1.14d mac: 002cfbac
 int __stdcall OOGUTIL_DrawCallback_SetModeAndClearMsgLoop(D2ControlMsg * pControlMsg) {
     gnOpenBNetMode = 4;
-    D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+    D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
 
@@ -2855,7 +2855,7 @@ static D2ControlStrc * FORMS_CreateAnyFormFromListEx(int32_t nFormIndex) {
       exit(-1);
     }
 
-    D2ControlStrc* pForm = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + nFormIndex);
+    D2ControlStrc* pForm = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + nFormIndex);
     FORMS_pListEx[FORMS_nListExCount] = pForm;
     FORMS_nListExCount++;
     return pForm;
@@ -2868,14 +2868,14 @@ void __stdcall FORMS_DestroyListEx() {
       D2ControlStrc** pForm;
       pForm = FORMS_pListEx;
       do {
-        D2Win::Src::D2WinMain::FORMS_DestroyAnyForm(pForm);
+        D2Win::Src::D2WinMain::FormsFreeAnyForm(pForm);
         nIndex++;
         pForm++;
       } while (nIndex < FORMS_nListExCount);
     }
 
     FORMS_nListExCount = 0;
-    D2Win::Src::D2WinMain::CONTROL_SetEscapeButton(gpLobbyForm0.pCtlLobbyGameModePanel);
+    D2Win::Src::D2WinMain::ControlSetEscapeButton(gpLobbyForm0.pCtlLobbyGameModePanel);
     gdwGameJoinRequestTick = 0;
 }
 
@@ -2883,7 +2883,7 @@ void __stdcall FORMS_DestroyListEx() {
 void __fastcall UIMENU_DrawTitleAndSubtitleOnCenterScreen(uint16_t * wszTitle, uint16_t * wszSubTitle) {
     FORMS_DestroyListEx();
     D2ControlStrc* pForm = FORMS_CreateAnyFormFromListEx(0x25);
-    D2Win::Src::D2WinMain::FORMS_SetGlobalFormImage(pForm, 0);
+    D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pForm, 0);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pForm, 1);
     pForm = FORMS_CreateAnyFormFromListEx(0x27);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pForm, 1);
@@ -2917,35 +2917,35 @@ void __stdcall CHATDLG_OpenLadderTypeMenu() {
     FORMS_CreateAnyFormFromListEx(0x5d);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x5e);
     uint16_t* pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c5);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pTextBox, pwszLabel);
+    D2Win::Src::D2WinImage::SetTextW(pTextBox, pwszLabel);
     FORMS_CreateAnyFormFromListEx(0x5f);
     FORMS_CreateAnyFormFromListEx(0x61);
     FORMS_CreateAnyFormFromListEx(0x62);
     FORMS_CreateAnyFormFromListEx(99);
     D2ControlStrc* pControl = FORMS_CreateAnyFormFromListEx(100);
-    D2Win::Src::D2WinMain::CONTROL_SetEscapeButton(pControl);
+    D2Win::Src::D2WinMain::ControlSetEscapeButton(pControl);
 }
 
 // 1.14d mac: 002d2e22
 int __stdcall CHATDLG_UpdateButtonVisibility() {
     uint32_t bConfirmJoinVisible;
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
     if (!(OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Died) || !(OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore)) {
-      D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyCreateButton->sControl, 1);
-      D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyJoinButton->sControl, 1);
+      D2Win::Src::D2WinMain::SetControlVisible(&gpLobbyForm0.pCtlLobbyCreateButton->sControl, 1);
+      D2Win::Src::D2WinMain::SetControlVisible(&gpLobbyForm0.pCtlLobbyJoinButton->sControl, 1);
     }
     if (OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
       bConfirmJoinVisible = 1;
-      D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyChannelButton->sControl, bConfirmJoinVisible);
+      D2Win::Src::D2WinMain::SetControlVisible(&gpLobbyForm0.pCtlLobbyChannelButton->sControl, bConfirmJoinVisible);
     } else {
       bConfirmJoinVisible = (uint32_t)!gbLobbyInitialized;
-      D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyChannelButton->sControl, bConfirmJoinVisible);
+      D2Win::Src::D2WinMain::SetControlVisible(&gpLobbyForm0.pCtlLobbyChannelButton->sControl, bConfirmJoinVisible);
     }
 
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyLadderButton->sControl, (uint32_t)!gbIsChannelScreen);
+    D2Win::Src::D2WinMain::SetControlVisible(&gpLobbyForm0.pCtlLobbyLadderButton->sControl, (uint32_t)!gbIsChannelScreen);
     return 1;
 }
 
@@ -3031,71 +3031,71 @@ void __stdcall UIMENU_LadderBoard_PrintClassButtonLabels() {
     D2Lang::Unicode::UNISYS::win2Unicode(awszCharNames + 0x20, "DRU", 0x10);
     D2Lang::Unicode::UNISYS::win2Unicode(awszCharNames, "ASN", 0x10);
     gpCtlLadderBtnOverall = (::D2WinButton*)FORMS_CreateAnyFormFromListEx(0x6e);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnOverall, 1);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnOverall, 1);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x76);
     uint16_t* pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14ce);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pTextBox, pwszLabel);
+    D2Win::Src::D2WinImage::SetTextW(pTextBox, pwszLabel);
     gpCtlLadderBtnAmazon = (::D2WinButton*)FORMS_CreateAnyFormFromListEx(0x6f);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnAmazon, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnAmazon, 0);
     pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x77);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pTextBox, awszCharNames + 0x50);
+    D2Win::Src::D2WinImage::SetTextW(pTextBox, awszCharNames + 0x50);
     gpCtlLadderBtnSorceress = (::D2WinButton*)FORMS_CreateAnyFormFromListEx(0x70);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnSorceress, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnSorceress, 0);
     pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x78);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pTextBox, awszCharNames + 0x10);
+    D2Win::Src::D2WinImage::SetTextW(pTextBox, awszCharNames + 0x10);
     gpCtlLadderBtnNecromancer = (::D2WinButton*)FORMS_CreateAnyFormFromListEx(0x71);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnNecromancer, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnNecromancer, 0);
     pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x79);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pTextBox, awszCharNames + 0x30);
+    D2Win::Src::D2WinImage::SetTextW(pTextBox, awszCharNames + 0x30);
     gpCtlLadderBtnPaladin = (::D2WinButton*)FORMS_CreateAnyFormFromListEx(0x72);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnPaladin, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnPaladin, 0);
     pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x7a);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pTextBox, awszCharNames + 0x60);
+    D2Win::Src::D2WinImage::SetTextW(pTextBox, awszCharNames + 0x60);
     gpCtlLadderBtnBarbarian = (::D2WinButton*)FORMS_CreateAnyFormFromListEx(0x73);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnBarbarian, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnBarbarian, 0);
     pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x7b);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pTextBox, awszCharNames + 0x40);
+    D2Win::Src::D2WinImage::SetTextW(pTextBox, awszCharNames + 0x40);
     if (!gbLadderExpansionEnabled) {
       return;
     }
 
     gpCtlLadderBtnDruid = (::D2WinButton*)FORMS_CreateAnyFormFromListEx(0x74);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnDruid, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnDruid, 0);
     pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x7c);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pTextBox, awszCharNames + 0x20);
+    D2Win::Src::D2WinImage::SetTextW(pTextBox, awszCharNames + 0x20);
     gpCtlLadderBtnAssassin = (::D2WinButton*)FORMS_CreateAnyFormFromListEx(0x75);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnAssassin, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnAssassin, 0);
     pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x7d);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pTextBox, awszCharNames);
+    D2Win::Src::D2WinImage::SetTextW(pTextBox, awszCharNames);
 }
 
 // 1.14d mac: 002d4091
 void __stdcall CHATDLG_DisableAllLadderButtons() {
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnOverall, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnAmazon, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnSorceress, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnNecromancer, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnPaladin, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnBarbarian, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnOverall, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnAmazon, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnSorceress, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnNecromancer, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnPaladin, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnBarbarian, 0);
     if (!gbLadderExpansionEnabled) {
       return;
     }
 
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnDruid, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnAssassin, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnDruid, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnAssassin, 0);
 }
 
 // 1.14d mac: 002d415e
 void __stdcall CHATDLG_ClearLadderBoard() {
     uint16_t awszDash[2];
     char szDash[2];
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(g_pLadderBoardTextBox);
+    D2Win::Src::D2WinTextBox::ClearAllLines(g_pLadderBoardTextBox);
     awszDash[0] = L'\0';
     awszDash[1] = 0;
     sprintf(szDash, "-");
     D2Lang::Unicode::UNISYS::win2Unicode(awszDash, szDash, 2);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_AddLines(g_pLadderBoardTextBox, awszDash, gnLadderListRowCount, 4, false);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(g_pLadderBoardTextBox, 0);
+    D2Win::Src::D2WinTextBox::AddLines(g_pLadderBoardTextBox, awszDash, gnLadderListRowCount, 4, false);
+    D2Win::Src::D2WinTextBox::ScrollToLine(g_pLadderBoardTextBox, 0);
     gnLadderScrollPos = -2;
 }
 
@@ -3125,7 +3125,7 @@ static int32_t __stdcall CHATDLG_GetLadderFilterForTab(int32_t nLadderTab, uint3
 // 1.14d mac: 002ce4d6
 BOOL __stdcall CHATDLG_OnPressLadderOverall(D2ControlMsg * pControlMsg) {
     CHATDLG_DisableAllLadderButtons();
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnOverall, 1);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnOverall, 1);
     if (g_nLadderFilterMode != 9 && g_nLadderFilterMode) {
       int32_t nFilterMode;
       gnLadderListRowCount = 1000;
@@ -3144,7 +3144,7 @@ BOOL __stdcall CHATDLG_OnPressLadderOverall(D2ControlMsg * pControlMsg) {
 // 1.14d mac: 002ce544
 BOOL __stdcall CHATDLG_OnPressLadderAmazon(D2ControlMsg * pControlMsg) {
     CHATDLG_DisableAllLadderButtons();
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnAmazon, 1);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnAmazon, 1);
     if (g_nLadderFilterMode != 10 && g_nLadderFilterMode != 1) {
       int32_t nFilterMode;
       gnLadderListRowCount = 200;
@@ -3163,7 +3163,7 @@ BOOL __stdcall CHATDLG_OnPressLadderAmazon(D2ControlMsg * pControlMsg) {
 // 1.14d mac: 002ce5b5
 BOOL __stdcall CHATDLG_OnPressLadderSorceress(D2ControlMsg * pControlMsg) {
     CHATDLG_DisableAllLadderButtons();
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnSorceress, 1);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnSorceress, 1);
     if (g_nLadderFilterMode != 0xb && g_nLadderFilterMode != 2) {
       int32_t nFilterMode;
       gnLadderListRowCount = 200;
@@ -3182,7 +3182,7 @@ BOOL __stdcall CHATDLG_OnPressLadderSorceress(D2ControlMsg * pControlMsg) {
 // 1.14d mac: 002ce626
 BOOL __stdcall CHATDLG_OnPressLadderNecromancer(D2ControlMsg * pControlMsg) {
     CHATDLG_DisableAllLadderButtons();
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnNecromancer, 1);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnNecromancer, 1);
     if (g_nLadderFilterMode != 0xc && g_nLadderFilterMode != 3) {
       int32_t nFilterMode;
       gnLadderListRowCount = 200;
@@ -3201,7 +3201,7 @@ BOOL __stdcall CHATDLG_OnPressLadderNecromancer(D2ControlMsg * pControlMsg) {
 // 1.14d mac: 002ce697
 BOOL __stdcall CHATDLG_OnPressLadderPaladin(D2ControlMsg * pControlMsg) {
     CHATDLG_DisableAllLadderButtons();
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnPaladin, 1);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnPaladin, 1);
     if (g_nLadderFilterMode != 0xd && g_nLadderFilterMode != 4) {
       int32_t nFilterMode;
       gnLadderListRowCount = 200;
@@ -3220,7 +3220,7 @@ BOOL __stdcall CHATDLG_OnPressLadderPaladin(D2ControlMsg * pControlMsg) {
 // 1.14d mac: 002ce708
 BOOL __stdcall CHATDLG_OnPressLadderBarbarian(D2ControlMsg * pControlMsg) {
     CHATDLG_DisableAllLadderButtons();
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnBarbarian, 1);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnBarbarian, 1);
     if (g_nLadderFilterMode != 0xe && g_nLadderFilterMode != 5) {
       int32_t nFilterMode;
       gnLadderListRowCount = 200;
@@ -3239,7 +3239,7 @@ BOOL __stdcall CHATDLG_OnPressLadderBarbarian(D2ControlMsg * pControlMsg) {
 // 1.14d mac: 002ce779
 BOOL __stdcall CHATDLG_OnPressLadderDruid(D2ControlMsg * pControlMsg) {
     CHATDLG_DisableAllLadderButtons();
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnDruid, 1);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnDruid, 1);
     if (g_nLadderFilterMode != 0xf && g_nLadderFilterMode != 6) {
       int32_t nFilterMode;
       gnLadderListRowCount = 200;
@@ -3258,7 +3258,7 @@ BOOL __stdcall CHATDLG_OnPressLadderDruid(D2ControlMsg * pControlMsg) {
 // 1.14d mac: 002ce7ea
 BOOL __stdcall CHATDLG_OnPressLadderAssassin(D2ControlMsg * pControlMsg) {
     CHATDLG_DisableAllLadderButtons();
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnAssassin, 1);
+    D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnAssassin, 1);
     if (g_nLadderFilterMode != 0x10 && g_nLadderFilterMode != 7) {
       int32_t nFilterMode;
       gnLadderListRowCount = 200;
@@ -3296,8 +3296,8 @@ static void CHATDLG_AppendChatToHistory(char * szText) {
 }
 
 void __fastcall CHATDLG_SetControlParent(D2ControlStrc * pControl) {
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlField4(pControl, gpDC6RadioButtonGrey);
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(pControl, 0);
+    D2Win::Src::D2WinMain::SetControlField4(pControl, gpDC6RadioButtonGrey);
+    D2Win::Src::D2WinMain::SetControlVisible(pControl, 0);
 }
 
 }} // namespace D2Multi::ChatDlg
@@ -3324,7 +3324,7 @@ int __stdcall CHATDLG_PollUserProfileReply(int nFrameIndex) {
     anBufferSizes[2] = 200;
     int bReplyStored = pNetworkUnknown->pfnGetStoredReadUserData(3, 1, gapszProfileReadBuffers, anBufferSizes);
     if (bReplyStored || gbChatOptionButtonState) {
-      D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+      D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     }
 
     return 1;
@@ -3349,11 +3349,11 @@ static inline void CHATDLG_PrintChatText(uint16_t* pwszText, int nColor) {
 // 1.14d mac: 002cdfdf
 BOOL __stdcall CHATDLG_ToggleLadderNews(D2ControlMsg * pControlMsg) {
     if (gbLadderNewsExpanded) {
-      D2Win::Src::D2WinButton::D2WINBUTTON_SetImageIndex(gpCtlLobbyLadderNewsToggle, 0);
+      D2Win::Src::D2WinButton::SetImageIndex(gpCtlLobbyLadderNewsToggle, 0);
       gbLadderNewsExpanded = 0;
       CHATDLG_PrintChatText(D2Lang::StrTable::strtable::GetLocaleString(0x14d7), 0xb);
     } else {
-      D2Win::Src::D2WinButton::D2WINBUTTON_SetImageIndex(gpCtlLobbyLadderNewsToggle, 2);
+      D2Win::Src::D2WinButton::SetImageIndex(gpCtlLobbyLadderNewsToggle, 2);
       gbLadderNewsExpanded = 1;
       if (rand() % 1000 == 0) {
         CHATDLG_PrintChatText(D2Lang::StrTable::strtable::GetLocaleString(0x14d8), 0xb);
@@ -3414,7 +3414,7 @@ void __stdcall CHATDLG_RefreshGameNameDisplay() {
       bActive = 0;
     }
 
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(ghWndGameNameEditBox, bActive);
+    D2Win::Src::D2WinMain::SetControlActive(ghWndGameNameEditBox, bActive);
     D2Lang::Unicode::UNISYS::StringConvertCharToWchar(awszGameNames, aszGameNames, 0x200);
     D2Win::Src::D2WinTextBox::SetText(pGameListCache, awszGameNames, 1, false, 0);
 }
@@ -3465,8 +3465,8 @@ void __stdcall CHATDLG_DestroyAllForms() {
     FORMS_DestroyListEx();
     OOGUtilities::OOGUTIL_CloseProfileDialog();
     g_pLadderBoardTextBox = 0;
-    D2Win::Src::D2WinMain::FORMS_DestroyAnyForm((D2ControlStrc**)&gpControlJoinGameError);
-    D2Win::Src::D2WinMain::FORMS_DestroyAnyForm(&gpChatDlgMainControl);
+    D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpControlJoinGameError);
+    D2Win::Src::D2WinMain::FormsFreeAnyForm(&gpChatDlgMainControl);
     if (OOGUtilities::gnGameListFilterState == 1) {
       OOGUtilities::OOGUTIL_DestroyChatCommandsDialog();
     }
@@ -3477,7 +3477,7 @@ void __stdcall CHATDLG_DestroyAllForms() {
       return;
     }
 
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(&pGameListCache->sControl, 1);
+    D2Win::Src::D2WinMain::SetControlActive(&pGameListCache->sControl, 1);
 }
 
 D2_INLINE BOOL __stdcall CHATDLG_SetDestroyCallback(uint32_t dwUnused, ChatDlgCallback pfnCallback) {
@@ -3497,9 +3497,9 @@ namespace D2Multi {
 
 // 1.14d mac: 002cdc4c
 BOOL __stdcall CHATDLG_DestroyFormsAndShowLadder(D2ControlMsg * pControlMsg) {
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
     ChatDlg::CHATDLG_DestroyAllForms();
     ChatDlg::CHATDLG_OpenLadderTypeMenu();
     return 1;
@@ -3516,7 +3516,7 @@ int __stdcall CHATDLG_HandleTabCompletion(::D2WinEditBox * pEditBox, int nSize, 
       char szChannelName[256];
       char szArgPrefix[256];
       char szArgRemainder[256];
-      uint16_t* pwszInput = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpChatDlgInputEditBox->sControl);
+      uint16_t* pwszInput = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpChatDlgInputEditBox->sControl);
       if (pwszInput && gpCurrentChatRoomContext) {
         OOGUtilities::OOGUTIL_CopyChannelName(gpCurrentChatRoomContext->szUsername, szChannelName);
         uint16_t wszResult[256];
@@ -3533,7 +3533,7 @@ int __stdcall CHATDLG_HandleTabCompletion(::D2WinEditBox * pEditBox, int nSize, 
         szArgRemainder[nTextLength - nSize] = '\0';
         sprintf(szInputText, "%s%s%s", szArgPrefix, szChannelName, szArgRemainder);
         D2Lang::Unicode::UNISYS::win2Unicode(wszResult, szInputText, 0x100);
-        D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextWide(gpChatDlgInputEditBox, wszResult);
+        D2Win::Src::D2WinEditBox::SetTextWide(gpChatDlgInputEditBox, wszResult);
       }
       return 0;
     }
@@ -3544,7 +3544,7 @@ int __stdcall CHATDLG_HandleTabCompletion(::D2WinEditBox * pEditBox, int nSize, 
         if (gnChatTabCompletionIndex >= gnChatHistoryEntryCount) {
           gnChatTabCompletionIndex = 0;
         }
-        D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextFromAnsi(gpChatDlgInputEditBox, gaChatDlgHistoryBuffer[gnChatTabCompletionIndex]);
+        D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpChatDlgInputEditBox, gaChatDlgHistoryBuffer[gnChatTabCompletionIndex]);
       }
       return 0;
     }
@@ -3556,25 +3556,25 @@ int __stdcall CHATDLG_HandleTabCompletion(::D2WinEditBox * pEditBox, int nSize, 
 int __fastcall UIMENU_DrawSpecificJoinGameError(uint16_t * wszText, ChatDlgCallback pfnCallback) {
     CHATDLG_DestroyAllForms();
     if (pGameListCache) {
-      D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(&pGameListCache->sControl, 0);
+      D2Win::Src::D2WinMain::SetControlActive(&pGameListCache->sControl, 0);
     }
 
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
-    gpControlJoinGameError = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x1d);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(gpControlJoinGameError, wszText);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
+    gpControlJoinGameError = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x1d);
+    D2Win::Src::D2WinImage::SetTextW(gpControlJoinGameError, wszText);
     gpfnChatDlgCallback = pfnCallback;
     return 1;
 }
 
 void __stdcall CHATDLG_ResetButtonsAndForms() {
     CHATDLG_DestroyAllForms();
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
     OOGUtilities::gpChatFormList = 0;
 }
 
@@ -3589,27 +3589,27 @@ void __stdcall CHATDLG_CreateAllForms() {
     sprintf(szRealmCharName, "%s,%s", OOGUtilities::D2IniData_multiplayer->szCharacterRealm, OOGUtilities::D2IniData_multiplayer->szNAME);
     CHATDLG_DestroyLobbyChatForms();
     if (gpChatDlgCharSelCompositeUnit) {
-      D2Win::Src::D2Comp::D2COMP_DestroyCompositeUnit(gpChatDlgCharSelCompositeUnit, 1);
+      D2Win::Src::D2Comp::DestroyCompositeUnit(gpChatDlgCharSelCompositeUnit, 1);
     }
 
     gpChatDlgCharSelCompositeUnit = 0;
-    D2Win::Src::D2WinMain::D2WINMAIN_SetBackgroundDC6(gpDC6BnetBackground);
-    gpLobbyForm0.pLobbyForm0 = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b);
-    gpLobbyForm0.pLobbyForm1 = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 1);
-    gpLobbyForm0.pLobbyForm2 = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 2);
-    gpLobbyForm0.pLobbyForm3 = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 3);
-    gpLobbyForm0.pLobbyForm4 = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 4);
-    gpLobbyForm0.pLobbyForm5 = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 5);
-    gpLobbyForm0.pCtlLobbyUserListPrevPageButton = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0xb);
-    gpLobbyForm0.pCtlLobbyUserListNextPageButton = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0xc);
-    gpLobbyForm0.pCtlLobbyUserListPrevLineButton = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0xd);
-    gpLobbyForm0.pCtlLobbyUserListNextLineButton = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0xe);
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyChannelButton->sControl, 1);
-    gpChatDlgInputEditBox = (::D2WinEditBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x16);
-    D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetFilterCallback(gpChatDlgInputEditBox, (fpD2WinEditBoxFilter)CHATDLG_HandleTabCompletion);
-    D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetChangeCallback(gpChatDlgInputEditBox, ComCallback::EDITBOX_Cb_COMCALLBACK_ClearChannelUserList);
-    D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(&gpChatDlgInputEditBox->sControl);
-    D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetMaxLength(gpChatDlgInputEditBox, 200);
+    D2Win::Src::D2WinMain::SetBackgroundDC6(gpDC6BnetBackground);
+    gpLobbyForm0.pLobbyForm0 = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b);
+    gpLobbyForm0.pLobbyForm1 = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 1);
+    gpLobbyForm0.pLobbyForm2 = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 2);
+    gpLobbyForm0.pLobbyForm3 = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 3);
+    gpLobbyForm0.pLobbyForm4 = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 4);
+    gpLobbyForm0.pLobbyForm5 = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 5);
+    gpLobbyForm0.pCtlLobbyUserListPrevPageButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0xb);
+    gpLobbyForm0.pCtlLobbyUserListNextPageButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0xc);
+    gpLobbyForm0.pCtlLobbyUserListPrevLineButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0xd);
+    gpLobbyForm0.pCtlLobbyUserListNextLineButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0xe);
+    D2Win::Src::D2WinMain::SetControlVisible(&gpLobbyForm0.pCtlLobbyChannelButton->sControl, 1);
+    gpChatDlgInputEditBox = (::D2WinEditBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x16);
+    D2Win::Src::D2WinEditBox::SetFilterCallback(gpChatDlgInputEditBox, (fpD2WinEditBoxFilter)CHATDLG_HandleTabCompletion);
+    D2Win::Src::D2WinEditBox::SetChangeCallback(gpChatDlgInputEditBox, ComCallback::EDITBOX_Cb_COMCALLBACK_ClearChannelUserList);
+    D2Win::Src::D2WinMain::SetFocusedControl(&gpChatDlgInputEditBox->sControl);
+    D2Win::Src::D2WinEditBox::SetMaxLength(gpChatDlgInputEditBox, 200);
     ComCallback::COMCALLBACK_ClearChannelUserList();
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(gpLobbyForm0.pCtlLobbyUserListPrevPageButton, 1);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(gpLobbyForm0.pCtlLobbyUserListNextPageButton, 1);
@@ -3625,14 +3625,14 @@ void __stdcall CHATDLG_CreateAllForms() {
       ppButtonSlot++;
     } while (nYPos < 700);
 
-    gpCtlLobbyAccountList = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x14);
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(gpCtlLobbyAccountList, 0);
-    gpCtlLobbyLadderNewsToggle = (::D2WinButton*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x1c);
+    gpCtlLobbyAccountList = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x14);
+    D2Win::Src::D2WinMain::SetControlActive(gpCtlLobbyAccountList, 0);
+    gpCtlLobbyLadderNewsToggle = (::D2WinButton*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x1c);
     if (!gbLadderNewsExpanded) {
       return;
     }
 
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetImageIndex(gpCtlLobbyLadderNewsToggle, 2);
+    D2Win::Src::D2WinButton::SetImageIndex(gpCtlLobbyLadderNewsToggle, 2);
 }
 
 // Battle.net game creation and joining functions - handle both realm and open bnet modes
@@ -3673,8 +3673,8 @@ uint32_t __fastcall OOGMENU_CreateGame(mcp0x03data * pMcpData, char * szServerIp
     OOGUtilities::D2IniData_multiplayer->nGAMETYPE = GAMETYPE_OBNET_HOST;
     strcpy(OOGUtilities::D2IniData_multiplayer->szSERVERIP, szServerIp);
     gnOpenBNetMode = 1;
-    D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(nullptr);
-    D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+    D2Win::Src::D2WinMain::SetCursorDC6(nullptr);
+    D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
 
@@ -3695,7 +3695,7 @@ BOOL __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPa
 
         D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x04_JoinGame(szGameName, szPassword, CreateJoinGameRequestId);
         OOGUtilities::LastGameRequestId = CreateJoinGameRequestId;
-        D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(&pGameListCache->sControl, 1);
+        D2Win::Src::D2WinMain::SetControlActive(&pGameListCache->sControl, 1);
         return TRUE;
       }
 
@@ -3707,8 +3707,8 @@ BOOL __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPa
     OOGUtilities::D2IniData_multiplayer->nGAMETYPE = GAMETYPE_OBNET_JOIN;
     strcpy(OOGUtilities::D2IniData_multiplayer->szSERVERIP, szServerIp);
     gnOpenBNetMode = 1;
-    D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(nullptr);
-    D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+    D2Win::Src::D2WinMain::SetCursorDC6(nullptr);
+    D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return TRUE;
 }
 
@@ -3724,7 +3724,7 @@ int __stdcall EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState(void * pUnknown) {
 // Provenance: asm 00440120..00440137 (RET 4); FORMS_CreateAnyFormFromListEx ids from its callers.
 // 1.14d mac: 002ce189
 BOOL __stdcall CHATDLG_OnPressChatWarningCancel(D2ControlMsg * pControlMsg) {
-    D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextWide(gpChatDlgInputEditBox, nullptr);
+    D2Win::Src::D2WinEditBox::SetTextWide(gpChatDlgInputEditBox, nullptr);
     FORMS_DestroyListEx();
     return 1;
 }
@@ -3733,7 +3733,7 @@ BOOL __stdcall CHATDLG_OnPressChatWarningCancel(D2ControlMsg * pControlMsg) {
 void __fastcall UIMENU_DrawTitleOnCenterSmaller(uint16_t * wszTitle, ChatDlgCallback pCallback) {
     FORMS_DestroyListEx();
     D2ControlStrc* pForm = FORMS_CreateAnyFormFromListEx(0x21);
-    D2Win::Src::D2WinMain::FORMS_SetGlobalFormImage(pForm, 0);
+    D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pForm, 0);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pForm, 1);
     pForm = FORMS_CreateAnyFormFromListEx(0x22);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pForm, 1);
@@ -3747,7 +3747,7 @@ void __fastcall UIMENU_DrawTitleOnCenterSmaller(uint16_t * wszTitle, ChatDlgCall
 void __fastcall UIMENU_PrintSmallTitleOnCenterScreen(uint16_t * wszText, ChatDlgCallback pCallback) {
     FORMS_DestroyListEx();
     D2ControlStrc* pForm = FORMS_CreateAnyFormFromListEx(0x21);
-    D2Win::Src::D2WinMain::FORMS_SetGlobalFormImage(pForm, 0);
+    D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pForm, 0);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pForm, 1);
     pForm = FORMS_CreateAnyFormFromListEx(0x23);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pForm, 1);
@@ -3772,9 +3772,9 @@ BOOL __stdcall CHATDLG_OnPressCloseDialog(D2ControlMsg * pControlMsg) {
 // Provenance: asm 00440260 (RET 4); FORMS_CreateAnyFormFromListEx(0x6d) at 004406fb.
 // 1.14d mac: 002ce472
 BOOL __stdcall CHATDLG_OnPressCloseLadderBoard(D2ControlMsg * pControlMsg) {
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
     CHATDLG_DestroyAllForms();
     CHATDLG_OpenLadderTypeMenu();
     return 1;
@@ -3783,12 +3783,12 @@ BOOL __stdcall CHATDLG_OnPressCloseLadderBoard(D2ControlMsg * pControlMsg) {
 BOOL __stdcall CHATDLG_UpdateChatRoomList() {
     bool bMatch;
     char szCell[256];
-    int32_t nScrollPos = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetScrollPosition(g_pLadderBoardTextBox);
-    int32_t nVisibleLines = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetVisibleLineCount(g_pLadderBoardTextBox);
+    int32_t nScrollPos = D2Win::Src::D2WinTextBox::GetScrollPosition(g_pLadderBoardTextBox);
+    int32_t nVisibleLines = D2Win::Src::D2WinTextBox::GetVisibleLineCount(g_pLadderBoardTextBox);
     int32_t nEndLine = nVisibleLines + nScrollPos < gnLadderListRowCount ? nVisibleLines + nScrollPos : gnLadderListRowCount;
     while (nScrollPos < nEndLine) {
       uint16_t* pwszCell;
-      pwszCell = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetLineCellValue(g_pLadderBoardTextBox, nScrollPos, 0);
+      pwszCell = D2Win::Src::D2WinTextBox::GetLineCellValue(g_pLadderBoardTextBox, nScrollPos, 0);
       D2Lang::Unicode::UNISYS::WideToMultiByte(szCell, (uint16_t*)pwszCell, 0x100);
       bMatch = !strcmp(szCell, "-");
       if (bMatch) {
@@ -3883,7 +3883,7 @@ void __fastcall CHATDLG_HandleChatListClick(int32_t nStartRank, int32_t nRankCou
       return;
     }
     if (gnLadderBoardSelectedRank == -1) {
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(g_pLadderBoardTextBox, nStartRank);
+      D2Win::Src::D2WinTextBox::ScrollToLine(g_pLadderBoardTextBox, nStartRank);
       gnLadderRequestedCharIndex = nStartRank;
       gnLadderScrollPos = nStartRank;
       gnLadderBoardSelectedRank = nStartRank;
@@ -3910,26 +3910,26 @@ void __fastcall CHATDLG_HandleChatListClick(int32_t nStartRank, int32_t nRankCou
         nCopyLen = (dwCharStats & 0x10 | 0x40) >> 4;
       }
 
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearLineRow(g_pLadderBoardTextBox, nStartRank);
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineColor(g_pLadderBoardTextBox, nStartRank, nCopyLen);
+      D2Win::Src::D2WinTextBox::ClearLineRow(g_pLadderBoardTextBox, nStartRank);
+      D2Win::Src::D2WinTextBox::SetLineColor(g_pLadderBoardTextBox, nStartRank, nCopyLen);
       nNextRank = nStartRank + 1;
       _itoa(nNextRank, szNumBuf, 10);
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineCellTextA(g_pLadderBoardTextBox, szNumBuf, nStartRank, 0);
+      D2Win::Src::D2WinTextBox::SetLineCellTextA(g_pLadderBoardTextBox, szNumBuf, nStartRank, 0);
       sRowBuf.szName[0] = '\0';
-      pbCopySrc = D2Win::Src::D2WinSmack::D2COMP_GetTitleFromProgress(nClass, dwCharStats >> 8 & 0x1f, dwCharStats & 0x20, dwCharStats & 0x40);
+      pbCopySrc = D2Win::Src::D2WinSmack::D2CompGetTitleFromProgress(nClass, dwCharStats >> 8 & 0x1f, dwCharStats & 0x20, dwCharStats & 0x40);
       if (pbCopySrc) {
         strcat(sRowBuf.szName, pbCopySrc);
       }
 
       strcat(sRowBuf.szName, (char*)pbEntry);
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineCellTextA(g_pLadderBoardTextBox, sRowBuf.szName, nStartRank, 1);
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineCellTextA(g_pLadderBoardTextBox, gaszPlayerClassTokens[nClass], nStartRank, 2);
+      D2Win::Src::D2WinTextBox::SetLineCellTextA(g_pLadderBoardTextBox, sRowBuf.szName, nStartRank, 1);
+      D2Win::Src::D2WinTextBox::SetLineCellTextA(g_pLadderBoardTextBox, gaszPlayerClassTokens[nClass], nStartRank, 2);
       _itoa(nLevel, szNumBuf, 10);
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineCellTextA(g_pLadderBoardTextBox, szNumBuf, nStartRank, 3);
+      D2Win::Src::D2WinTextBox::SetLineCellTextA(g_pLadderBoardTextBox, szNumBuf, nStartRank, 3);
       for (nCmp = 0; nCmp < 0x80; nCmp++) { ((uint32_t*)sRowBuf.wszCell)[nCmp] = 0; }
 
       D2Lang::StrTable::strtable::FormatUInt64WithAbbrev(sRowBuf.wszCell, *(uint64_t*)(pbEntry - 0xc), 0xff);
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineCellTextWDirect(g_pLadderBoardTextBox, sRowBuf.wszCell, nStartRank, 4);
+      D2Win::Src::D2WinTextBox::SetLineCellTextWDirect(g_pLadderBoardTextBox, sRowBuf.wszCell, nStartRank, 4);
       pbEntry += nEntryStride;
       nStartRank = nNextRank;
     } while (nNextRank < nEndRank);
@@ -3939,7 +3939,7 @@ void __fastcall CHATDLG_HandleChatListClick(int32_t nStartRank, int32_t nRankCou
 void __stdcall UIMENU_LadderBoard_PrintClassesAndTableHeaders() {
     UIMENU_LadderBoard_PrintClassButtonLabels();
     D2ControlStrc* pForm = FORMS_CreateAnyFormFromListEx(0x6d);
-    D2Win::Src::D2WinMain::CONTROL_SetEscapeButton(pForm);
+    D2Win::Src::D2WinMain::ControlSetEscapeButton(pForm);
     ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x67);
     uint16_t* pwszLabel;
     if (D2Lang::StrTable::strtable::GetLanguageCode() == 3) {
@@ -3947,35 +3947,35 @@ void __stdcall UIMENU_LadderBoard_PrintClassesAndTableHeaders() {
     } else {
       pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c8);
     }
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pHeaderBox, pwszLabel);
+    D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x68);
     pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c9);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pHeaderBox, pwszLabel);
+    D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x69);
     pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14ca);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pHeaderBox, pwszLabel);
+    D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x6b);
     pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14cc);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pHeaderBox, pwszLabel);
+    D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x6a);
     pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xfd9);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pHeaderBox, pwszLabel);
+    D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     g_pLadderBoardTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x6c);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetScrollbarStyle(g_pLadderBoardTextBox, 0x10);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetColumnCount(g_pLadderBoardTextBox, 5);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLinePadding(g_pLadderBoardTextBox, 0, -6);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetColumnWidth(g_pLadderBoardTextBox, 0, 0);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetColumnAlignment(g_pLadderBoardTextBox, 0, 0x10);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetColumnWidth(g_pLadderBoardTextBox, 1, 0x23);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetColumnWidth(g_pLadderBoardTextBox, 2, 0xa5);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetColumnWidth(g_pLadderBoardTextBox, 3, 0xc3);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetColumnAlignment(g_pLadderBoardTextBox, 3, 0x10);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetColumnWidth(g_pLadderBoardTextBox, 4, 0xdc);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetColumnAlignment(g_pLadderBoardTextBox, 4, 0x10);
+    D2Win::Src::D2WinTextBox::SetScrollbarStyle(g_pLadderBoardTextBox, 0x10);
+    D2Win::Src::D2WinTextBox::SetColumnCount(g_pLadderBoardTextBox, 5);
+    D2Win::Src::D2WinTextBox::SetLinePadding(g_pLadderBoardTextBox, 0, -6);
+    D2Win::Src::D2WinTextBox::SetColumnWidth(g_pLadderBoardTextBox, 0, 0);
+    D2Win::Src::D2WinTextBox::SetColumnAlignment(g_pLadderBoardTextBox, 0, 0x10);
+    D2Win::Src::D2WinTextBox::SetColumnWidth(g_pLadderBoardTextBox, 1, 0x23);
+    D2Win::Src::D2WinTextBox::SetColumnWidth(g_pLadderBoardTextBox, 2, 0xa5);
+    D2Win::Src::D2WinTextBox::SetColumnWidth(g_pLadderBoardTextBox, 3, 0xc3);
+    D2Win::Src::D2WinTextBox::SetColumnAlignment(g_pLadderBoardTextBox, 3, 0x10);
+    D2Win::Src::D2WinTextBox::SetColumnWidth(g_pLadderBoardTextBox, 4, 0xdc);
+    D2Win::Src::D2WinTextBox::SetColumnAlignment(g_pLadderBoardTextBox, 4, 0x10);
     CHATDLG_ClearLadderBoard();
     ::D2WinTimer* pTimer = (::D2WinTimer*)FORMS_CreateAnyFormFromListEx(0x80);
-    D2Win::Src::D2WinTimer::D2WINTIMER_DisableSpaceKey(pTimer);
-    D2Win::Src::D2WinTimer::D2WINTIMER_SetRepeating(pTimer);
+    D2Win::Src::D2WinTimer::DisableSpaceKey(pTimer);
+    D2Win::Src::D2WinTimer::SetRepeating(pTimer);
     gszLadderCharNameFilter[0] = '\0';
 }
 
@@ -4006,7 +4006,7 @@ void __stdcall CHATDLG_OpenLadderClassicSoftcore() {
     FORMS_CreateAnyFormFromListEx(0x65);
     ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x66);
     pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c5);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pHeaderBox, pwszLabel);
+    D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     UIMENU_LadderBoard_PrintClassesAndTableHeaders();
     gnLadderScrollPos = -2;
     gnLadderCurrentFilterMode = 0x23;
@@ -4042,7 +4042,7 @@ void __stdcall CHATDLG_OpenLadderClassicHardcore() {
     FORMS_CreateAnyFormFromListEx(0x65);
     ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x66);
     pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c6);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pHeaderBox, pwszLabel);
+    D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     UIMENU_LadderBoard_PrintClassesAndTableHeaders();
     gnLadderScrollPos = -2;
     gnLadderCurrentFilterMode = 0x23;
@@ -4078,7 +4078,7 @@ void __stdcall CHATDLG_OpenLadderExpansionSoftcore() {
     FORMS_CreateAnyFormFromListEx(0x65);
     ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x66);
     pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x276a);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pHeaderBox, pwszLabel);
+    D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     UIMENU_LadderBoard_PrintClassesAndTableHeaders();
     gnLadderScrollPos = -2;
     gnLadderCurrentFilterMode = 0x23;
@@ -4114,7 +4114,7 @@ void __stdcall CHATDLG_OpenLadderExpansionHardcore() {
     FORMS_CreateAnyFormFromListEx(0x65);
     ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x66);
     pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x276b);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(pHeaderBox, pwszLabel);
+    D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     UIMENU_LadderBoard_PrintClassesAndTableHeaders();
     gnLadderScrollPos = -2;
     gnLadderCurrentFilterMode = 0x23;
@@ -4225,7 +4225,7 @@ BOOL __stdcall CHATDLG_ShowGatewaySelectTitle(D2ControlMsg * pControlMsg) {
     uint16_t* wszText = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
     ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(wszText, nullptr);
     gnOpenBNetMode = 4;
-    D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+    D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
 
@@ -4308,32 +4308,32 @@ void __stdcall OOGUTIL_OpenChannelDialog() {
     int nCmpResult;
     char* szChannelName;
     uint8_t* pbCmpB;
-    gpCtlChannelDlgBackground = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms_b + 0x38);
-    gpCtlChannelDlgTitle = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms_b + 0x39);
+    gpCtlChannelDlgBackground = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x38);
+    gpCtlChannelDlgTitle = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x39);
     uint16_t* pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x148d);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(gpCtlChannelDlgTitle, pwszLabel);
-    gpCtlChannelNameLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms_b + 0x3a);
+    D2Win::Src::D2WinImage::SetTextW(gpCtlChannelDlgTitle, pwszLabel);
+    gpCtlChannelNameLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x3a);
     pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x148e);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(gpCtlChannelNameLabel, pwszLabel);
-    gpCtlChannelListLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms_b + 0x3b);
+    D2Win::Src::D2WinImage::SetTextW(gpCtlChannelNameLabel, pwszLabel);
+    gpCtlChannelListLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x3b);
     pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x148f);
-    D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(gpCtlChannelListLabel, pwszLabel);
-    gpCtlChannelOkButton = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms_b + 0x3f);
-    gpCtlChannelDlgCancelButton = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms_b + 100);
-    D2Win::Src::D2WinMain::CONTROL_SetEscapeButton(gpCtlChannelDlgCancelButton);
-    gpCtlChannelNameEditBox = (::D2WinEditBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms_b + 0x3c);
-    D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetMaxLength(gpCtlChannelNameEditBox, 0x20);
-    D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetFilterCallback(gpCtlChannelNameEditBox, EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine);
-    D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetChangeCallback(gpCtlChannelNameEditBox, ChatDlg::EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState);
-    gpCtlChannelList = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms_b + 0x3e);
+    D2Win::Src::D2WinImage::SetTextW(gpCtlChannelListLabel, pwszLabel);
+    gpCtlChannelOkButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x3f);
+    gpCtlChannelDlgCancelButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 100);
+    D2Win::Src::D2WinMain::ControlSetEscapeButton(gpCtlChannelDlgCancelButton);
+    gpCtlChannelNameEditBox = (::D2WinEditBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x3c);
+    D2Win::Src::D2WinEditBox::SetMaxLength(gpCtlChannelNameEditBox, 0x20);
+    D2Win::Src::D2WinEditBox::SetFilterCallback(gpCtlChannelNameEditBox, EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine);
+    D2Win::Src::D2WinEditBox::SetChangeCallback(gpCtlChannelNameEditBox, ChatDlg::EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState);
+    gpCtlChannelList = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x3e);
     uint8_t* pbChannelList = (uint8_t*)pNetworkUnknown->pfnSendGetChannelList((uint8_t)(char)D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & 0x20);
     if (D2IniData_multiplayer->szFirstChannel[0]) {
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpCtlChannelList, D2IniData_multiplayer->szFirstChannel);
+      D2Win::Src::D2WinTextBox::SetTextFromAnsiSimple(gpCtlChannelList, D2IniData_multiplayer->szFirstChannel);
     }
     if (D2IniData_multiplayer->szChannel[0]) {
       nCmpResult = strcmp(D2IniData_multiplayer->szFirstChannel, D2IniData_multiplayer->szChannel);
       if (nCmpResult) {
-        D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpCtlChannelList, D2IniData_multiplayer->szChannel);
+        D2Win::Src::D2WinTextBox::SetTextFromAnsiSimple(gpCtlChannelList, D2IniData_multiplayer->szChannel);
       }
     }
 
@@ -4342,10 +4342,10 @@ void __stdcall OOGUTIL_OpenChannelDialog() {
       uint8_t* pbCmpA;
       if (!byCur) {
         szChannelName = ComCallback::COMCALLBACK_GetCurrentChannelName();
-        D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextFromAnsi(gpCtlChannelNameEditBox, szChannelName);
-        D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(&gpCtlChannelNameEditBox->sControl);
-        D2Win::Src::D2WinEditBox::D2WINEDITBOX_SelectAll(gpCtlChannelNameEditBox);
-        D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(gpCtlChannelList, 0);
+        D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpCtlChannelNameEditBox, szChannelName);
+        D2Win::Src::D2WinMain::SetFocusedControl(&gpCtlChannelNameEditBox->sControl);
+        D2Win::Src::D2WinEditBox::SelectAll(gpCtlChannelNameEditBox);
+        D2Win::Src::D2WinTextBox::ScrollToLine(gpCtlChannelList, 0);
         ChatDlg::CHATDLG_UpdateChannelOkButtonState();
         return;
       }
@@ -4353,7 +4353,7 @@ void __stdcall OOGUTIL_OpenChannelDialog() {
       pbCmpA = (uint8_t*)D2IniData_multiplayer->szChannel;
       pbCmpB = pbChannelList;
       if (!*pbCmpA || (nCmpResult = strcmp((char*)pbCmpB, (char*)pbCmpA) , nCmpResult != 0)) {
-        D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpCtlChannelList, (char*)pbChannelList);
+        D2Win::Src::D2WinTextBox::SetTextFromAnsiSimple(gpCtlChannelList, (char*)pbChannelList);
       }
 
       byCur = *pbChannelList;
@@ -4371,21 +4371,21 @@ void __stdcall OOGUTIL_OpenChannelDialog() {
 void __fastcall OOGUTIL_JoinChannelAndDestroyForms(char * szChannelName) {
     pNetworkUnknown->pfnSendJoinChannel(szChannelName, 0, 0);
     ChatDlg::CHATDLG_DestroyAllForms();
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
     gpChatFormList = 0;
 }
 
 // 1.14d mac: 002ce1d4
 int __stdcall OOGUTIL_JoinChannelFromInput(D2ControlStrc * dwUnused) {
-    BOOL bVisible = D2Win::Src::D2WinMain::D2WINMAIN_GetControlVisible(gpCtlChannelOkButton);
+    BOOL bVisible = D2Win::Src::D2WinMain::GetControlVisible(gpCtlChannelOkButton);
     if (!bVisible) {
       return 0;
     }
 
-    uint16_t* pwszInput = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlChannelNameEditBox->sControl);
+    uint16_t* pwszInput = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlChannelNameEditBox->sControl);
     if (pwszInput) {
       char szChannel[256];
       D2Lang::Unicode::UNISYS::WideToMultiByte(szChannel, (uint16_t*)pwszInput, 0x100);
@@ -4439,13 +4439,13 @@ static inline BOOL OOGUTIL_IsChannelListDoubleClick(int32_t nSelectedLine) {
 
 // 1.14d mac: 002ce27c
 int __stdcall OOGUTIL_HandleChannelListDoubleClick(D2ControlMsg * pControlMsg) {
-    int32_t nSelectedLine = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLine(gpCtlChannelList);
+    int32_t nSelectedLine = D2Win::Src::D2WinTextBox::GetSelectedLine(gpCtlChannelList);
     if (nSelectedLine == -1) {
       return 0;
     }
 
     if (pControlMsg->uMsg == 0x201 && OOGUTIL_IsChannelListDoubleClick(nSelectedLine)) {
-      uint16_t* pwszChannelName = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlChannelNameEditBox->sControl);
+      uint16_t* pwszChannelName = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlChannelNameEditBox->sControl);
       if (pwszChannelName) {
         char szChannelName[256];
         D2Lang::Unicode::UNISYS::WideToMultiByte(szChannelName, pwszChannelName, sizeof(szChannelName));
@@ -4455,10 +4455,10 @@ int __stdcall OOGUTIL_HandleChannelListDoubleClick(D2ControlMsg * pControlMsg) {
       return 0;
     }
 
-    uint16_t* pwszLineText = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLineText(gpCtlChannelList);
+    uint16_t* pwszLineText = D2Win::Src::D2WinTextBox::GetSelectedLineText(gpCtlChannelList);
     if (pwszLineText) {
-      D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextWide(gpCtlChannelNameEditBox, pwszLineText);
-      D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(nullptr);
+      D2Win::Src::D2WinEditBox::SetTextWide(gpCtlChannelNameEditBox, pwszLineText);
+      D2Win::Src::D2WinMain::SetFocusedControl(nullptr);
     }
 
     return 0;
@@ -4480,7 +4480,7 @@ void __stdcall AbleToJoinGameOrBanned(int32_t bBanned) {
       /* No new games can be created right now, Please Join a game or try later. */ pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x2b0c);
       ChatDlg::UIMENU_DrawSpecificJoinGameError(pwszMessage, OOG_DisableControlCallback);
       if (pGameListCache) {
-        D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(&pGameListCache->sControl, 0);
+        D2Win::Src::D2WinMain::SetControlActive(&pGameListCache->sControl, 0);
         return;
       }
     } else {
@@ -4488,13 +4488,13 @@ void __stdcall AbleToJoinGameOrBanned(int32_t bBanned) {
         ChatDlg::CHATDLG_DestroyAllForms();
       }
       if (!(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Died) || !(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore)) {
-        D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyCreateButton->sControl, 1);
-        D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyJoinButton->sControl, 1);
+        D2Win::Src::D2WinMain::SetControlVisible(&gpLobbyForm0.pCtlLobbyCreateButton->sControl, 1);
+        D2Win::Src::D2WinMain::SetControlVisible(&gpLobbyForm0.pCtlLobbyJoinButton->sControl, 1);
       }
 
-      D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyLadderButton->sControl, (uint32_t)!gbIsChannelScreen);
+      D2Win::Src::D2WinMain::SetControlVisible(&gpLobbyForm0.pCtlLobbyLadderButton->sControl, (uint32_t)!gbIsChannelScreen);
       if (pGameListCache) {
-        D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(&pGameListCache->sControl, 1);
+        D2Win::Src::D2WinMain::SetControlActive(&pGameListCache->sControl, 1);
       }
     }
 }
@@ -4525,10 +4525,10 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
 
     tagRECT rcCursor;
     SetRect(&rcCursor, 0x91, 0xb, 0x28f, 0x47);
-    if (D2Win::Src::D2WinMain::D2WINMAIN_TestMouseInRect(&rcCursor)) {
-      D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(gpDC6CursorLRotate);
+    if (D2Win::Src::D2WinMain::TestMouseInRect(&rcCursor)) {
+      D2Win::Src::D2WinMain::SetCursorDC6(gpDC6CursorLRotate);
     } else {
-      D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(gpDC6CursorOpenHand);
+      D2Win::Src::D2WinMain::SetCursorDC6(gpDC6CursorOpenHand);
     }
 
     if (gpChatFormList == 2 && gdwGameJoinRequestTick > 0) {
@@ -4597,8 +4597,8 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
 
                   gnOpenBNetMode = 1;
                   pNetworkUnknown->pfnSendNotifyJoin(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword);
-                  D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(nullptr);
-                  D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+                  D2Win::Src::D2WinMain::SetCursorDC6(nullptr);
+                  D2Win::Src::D2WinMain::ClearMessageLoopFlag();
                   return 1;
                 }
                 case 0x2a:
@@ -4823,7 +4823,7 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     D2LobbyControlsStrc* ppFormIter;
     char szRealmAndName[256];
     GetTickCount();
-    if (!D2Lang::StrTable::strtable::TablesLoadStrings(D2Win::Src::D2WinArchive::ReturnZero(), nullptr, Fog::D2CheckExpansionGame())) {
+    if (!D2Lang::StrTable::strtable::TablesLoadStrings(D2Win::Src::D2WinArchive::GetMemoryPool(), nullptr, Fog::D2CheckExpansionGame())) {
       return 1;
     }
 
@@ -4840,36 +4840,36 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
       gnOpenBNetMode = 4;
     } else {
     IMAGE_LoadPredefinedImagesExEx();
-    D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(gpDC6CursorOpenHand);
+    D2Win::Src::D2WinMain::SetCursorDC6(gpDC6CursorOpenHand);
     gpChatMessagesTextBox = 0;
     if (OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
-      D2Win::Src::D2WinMain::D2WINMAIN_SetBackgroundDC6(gpDC6BnetBackground);
+      D2Win::Src::D2WinMain::SetBackgroundDC6(gpDC6BnetBackground);
     } else {
-      D2Win::Src::D2WinMain::D2WINMAIN_SetBackgroundDC6(gpDC6WaitingRoomBackground);
+      D2Win::Src::D2WinMain::SetBackgroundDC6(gpDC6WaitingRoomBackground);
     }
     if (OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
       ppFormIter = &gpLobbyForm0;
       pPredefFormIter = OOGUtilities::gaPredefinedForms_b;
       do {
-        pCreatedForm = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(pPredefFormIter);
+        pCreatedForm = D2Win::Src::D2WinMain::FormsCreateAnyForm(pPredefFormIter);
         ppFormIter->pLobbyForm0 = pCreatedForm;
         pPredefFormIter++;
         ppFormIter = (D2LobbyControlsStrc*)&ppFormIter->pLobbyForm1;
       } while ((intptr_t)pPredefFormIter < (intptr_t)(OOGUtilities::gaPredefinedForms_b + 17));
 
-      BattleNetNews = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x17);
+      BattleNetNews = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x17);
     } else {
       UIMENU_CantTestItBeacuseItCrash();
       LAUNCHER_AllocCharSelectComponent(pD2IniConfig);
     }
 
-    gpChatMessagesTextBox = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x15);
+    gpChatMessagesTextBox = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x15);
     if (OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
-      gpChatDlgInputEditBox = (::D2WinEditBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x16);
-      D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetFilterCallback(gpChatDlgInputEditBox, (fpD2WinEditBoxFilter)CHATDLG_HandleTabCompletion);
-      D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetChangeCallback(gpChatDlgInputEditBox, ComCallback::EDITBOX_Cb_COMCALLBACK_ClearChannelUserList);
-      D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl(&gpChatDlgInputEditBox->sControl);
-      D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetMaxLength(gpChatDlgInputEditBox, 200);
+      gpChatDlgInputEditBox = (::D2WinEditBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x16);
+      D2Win::Src::D2WinEditBox::SetFilterCallback(gpChatDlgInputEditBox, (fpD2WinEditBoxFilter)CHATDLG_HandleTabCompletion);
+      D2Win::Src::D2WinEditBox::SetChangeCallback(gpChatDlgInputEditBox, ComCallback::EDITBOX_Cb_COMCALLBACK_ClearChannelUserList);
+      D2Win::Src::D2WinMain::SetFocusedControl(&gpChatDlgInputEditBox->sControl);
+      D2Win::Src::D2WinEditBox::SetMaxLength(gpChatDlgInputEditBox, 200);
       ComCallback::COMCALLBACK_ClearChannelUserList();
       D2Win::Src::D2WinMain::SetUnsetFlag0x08(gpLobbyForm0.pCtlLobbyUserListPrevPageButton, 1);
       D2Win::Src::D2WinMain::SetUnsetFlag0x08(gpLobbyForm0.pCtlLobbyUserListNextPageButton, 1);
@@ -4884,44 +4884,44 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
         ppUserListBtn++;
       } while (nX < 700);
 
-      gpCtlLobbyAccountList = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x14);
-      D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(gpCtlLobbyAccountList, 0);
-      gpCtlLobbyLadderNewsToggle = (::D2WinButton*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x1c);
+      gpCtlLobbyAccountList = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x14);
+      D2Win::Src::D2WinMain::SetControlActive(gpCtlLobbyAccountList, 0);
+      gpCtlLobbyLadderNewsToggle = (::D2WinButton*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x1c);
       if (gbLadderNewsExpanded) {
-        D2Win::Src::D2WinButton::D2WINBUTTON_SetImageIndex(gpCtlLobbyLadderNewsToggle, 2);
+        D2Win::Src::D2WinButton::SetImageIndex(gpCtlLobbyLadderNewsToggle, 2);
       }
     }
 
     CHATDLG_ClearChatHistory();
     CHATDLG_DestroyAllForms();
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
     OOGUtilities::gpChatFormList = 0;
-    D2ControlStrc* pGameListForm = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x18);
-    ghWndGameNameEditBox = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x19);
-    pGameListCache = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x1a);
+    D2ControlStrc* pGameListForm = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x18);
+    ghWndGameNameEditBox = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x19);
+    pGameListCache = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x1a);
     D2MCPClient::McpConnect::MCPCONNECT_SetMessageCallback(CHATDLG_StorePlayerName);
     D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x12_MOTD();
     CHATDLG_RefreshGameNameDisplay();
-    D2ControlStrc* pGameInfoForm = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x1b);
+    D2ControlStrc* pGameInfoForm = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x1b);
     if (OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Died && OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
-      D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyCreateButton->sControl, 0);
-      D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyJoinButton->sControl, 0);
+      D2Win::Src::D2WinMain::SetControlVisible(&gpLobbyForm0.pCtlLobbyCreateButton->sControl, 0);
+      D2Win::Src::D2WinMain::SetControlVisible(&gpLobbyForm0.pCtlLobbyJoinButton->sControl, 0);
     }
 
-    D2Win::Src::D2WinMain::CONTROL_SetEscapeButton(gpLobbyForm0.pCtlLobbyGameModePanel);
+    D2Win::Src::D2WinMain::ControlSetEscapeButton(gpLobbyForm0.pCtlLobbyGameModePanel);
     gnLobbyTabCompletionIndex = '\0';
     gnOogReplyCommandIndex = 0;
-    D2Sound::Src::D2SoundFast::SOUND_InitSoundEffectBuffers();
-    D2Sound::Src::D2SoundFast::SOUND_LoadWavFile("data\\global\\sfx\\cursor\\button.wav");
-    if (D2Sound::Src::D2SoundFast::SOUND_GetOptionsMusic()) {
-      D2Sound::Src::D2SoundFast::SOUND_SetMusicEnabled(1);
+    D2Sound::Src::D2SoundFast::InitSoundEffectBuffers();
+    D2Sound::Src::D2SoundFast::LoadWavFile("data\\global\\sfx\\cursor\\button.wav");
+    if (D2Sound::Src::D2SoundFast::GetOptionsMusic()) {
+      D2Sound::Src::D2SoundFast::SetMusicEnabled(1);
     }
 
     gbIsChannelScreen = (uint32_t)(OOGUtilities::D2IniData_multiplayer->nScreenToShow == 4);
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyLadderButton->sControl, (uint32_t)!gbIsChannelScreen);
+    D2Win::Src::D2WinMain::SetControlVisible(&gpLobbyForm0.pCtlLobbyLadderButton->sControl, (uint32_t)!gbIsChannelScreen);
     if (OOGUtilities::OOGMENU_RestoreMCPConnection()) {
       sprintf(szRealmAndName, "%s,%s", pD2IniConfig->szCharacterRealm, pD2IniConfig->szNAME);
       dwFlags = 0;
@@ -4967,42 +4967,42 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     }
 
     GetTickCount();
-    D2Sound::Src::D2SoundFast::SOUND_FreeSoundEffectBuffers();
+    D2Sound::Src::D2SoundFast::FreeSoundEffectBuffers();
     ComCallback::COMCALLBACK_ClearAllChannelUsers();
-    D2Win::Src::D2Comp::D2COMP_FreeAllCompositeUnits();
+    D2Win::Src::D2Comp::FreeAllCompositeUnits();
     CHATDLG_DestroyAllForms();
     CHATDLG_FreePlayerNameList();
-    D2Win::Src::D2WinMain::FORMS_DestroyAnyForm((D2ControlStrc**)&gpChatMessagesTextBox);
+    D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpChatMessagesTextBox);
     if (BattleNetNews) {
-      D2Win::Src::D2WinMain::FORMS_DestroyAnyForm((D2ControlStrc**)&BattleNetNews);
+      D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&BattleNetNews);
     }
 
-    D2Win::Src::D2WinMain::FORMS_DestroyAnyForm(&pGameListForm);
-    D2Win::Src::D2WinMain::FORMS_DestroyAnyForm(&pGameInfoForm);
-    D2Win::Src::D2WinMain::FORMS_DestroyAnyForm(&ghWndGameNameEditBox);
-    D2Win::Src::D2WinMain::FORMS_DestroyAnyForm((D2ControlStrc**)&pGameListCache);
+    D2Win::Src::D2WinMain::FormsFreeAnyForm(&pGameListForm);
+    D2Win::Src::D2WinMain::FormsFreeAnyForm(&pGameInfoForm);
+    D2Win::Src::D2WinMain::FormsFreeAnyForm(&ghWndGameNameEditBox);
+    D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&pGameListCache);
     if (gpCtlLobbyLadderNewsToggle) {
-      D2Win::Src::D2WinMain::FORMS_DestroyAnyForm((D2ControlStrc**)&gpCtlLobbyLadderNewsToggle);
+      D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpCtlLobbyLadderNewsToggle);
     }
     if (gpChatDlgInputEditBox) {
-      D2Win::Src::D2WinMain::FORMS_DestroyAnyForm((D2ControlStrc**)&gpChatDlgInputEditBox);
+      D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpChatDlgInputEditBox);
     }
 
     ppUserListBtn = gaChatUserListButtonArray;
     do {
       if (*ppUserListBtn) {
-        D2Win::Src::D2WinMain::FORMS_DestroyAnyForm((D2ControlStrc**)ppUserListBtn);
+        D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)ppUserListBtn);
       }
 
       *ppUserListBtn = 0;
       ppUserListBtn++;
     } while ((intptr_t)ppUserListBtn < (intptr_t)((char*)&gaChatUserListButtonArray + sizeof(gaChatUserListButtonArray)));
 
-    D2Win::Src::D2WinMain::FORMS_DestroyAnyForm(&gpCtlLobbyAccountList);
+    D2Win::Src::D2WinMain::FormsFreeAnyForm(&gpCtlLobbyAccountList);
     ppFormIter = &gpLobbyForm0;
     do {
       if (ppFormIter->pLobbyForm0) {
-        D2Win::Src::D2WinMain::FORMS_DestroyAnyForm(&ppFormIter->pLobbyForm0);
+        D2Win::Src::D2WinMain::FormsFreeAnyForm(&ppFormIter->pLobbyForm0);
       }
 
       ppFormIter->pLobbyForm0 = 0;
@@ -5013,7 +5013,7 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
       pForm = gpCtlLobbyChat;
       do {
         if (*pForm) {
-          D2Win::Src::D2WinMain::FORMS_DestroyAnyForm(pForm);
+          D2Win::Src::D2WinMain::FormsFreeAnyForm(pForm);
           *pForm = 0;
         }
 
@@ -5021,13 +5021,13 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
       } while ((intptr_t)pForm <= (intptr_t)&gpCtlLobbyChat[1]);
 
       if (gpCtlConfirmDialog) {
-        D2Win::Src::D2WinMain::FORMS_DestroyAnyForm((D2ControlStrc**)&gpCtlConfirmDialog);
+        D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpCtlConfirmDialog);
         gpCtlConfirmDialog = 0;
       }
     }
 
-    D2Win::Src::D2WinMain::D2WINMAIN_SetBackgroundDC6(nullptr);
-    D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(nullptr);
+    D2Win::Src::D2WinMain::SetBackgroundDC6(nullptr);
+    D2Win::Src::D2WinMain::SetCursorDC6(nullptr);
     LAUNCHER_FreeLauncherImages();
     }
     D2Lang::StrTable::strtable::StringTableFreeStringTables();
@@ -5041,8 +5041,8 @@ namespace D2Multi { namespace OOGUtilities {
 // 1.14d mac: 002d21fe
 int32_t __fastcall fAPPMODE_multiplayer_ReturnAppMode_Caller(D2IniConfigStrc * pD2IniConfig) {
     D2IniData_multiplayer = pD2IniConfig;
-    D2Win::D2GFX::UI_Init();
-    D2Win::D2GFX::D2GFX_SetVideoMode(1);
+    D2Win::D2GFX::UIInit();
+    D2Win::D2GFX::SetVideoMode(1);
     ChatDlg::CHATDLG_RunChatLobbyScreen(pD2IniConfig);
     D2Win::Src::D2WinMain::FreeInGameGFX();
     return gnOpenBNetMode;
@@ -5141,9 +5141,9 @@ namespace D2Multi {
 // Provenance: asm 00442370; fpOnPressCallback of record 0070cfa0.
 // 1.14d mac: 002cd9a0
 BOOL __stdcall CHATDLG_DestroyFormsAndOpenChannelDialog(D2ControlMsg * pControlMsg) {
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
-    D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
+    D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
     ChatDlg::CHATDLG_DestroyAllForms();
     OOGUtilities::OOGUTIL_OpenChannelDialog();
     return 1;
@@ -5293,11 +5293,11 @@ int __stdcall CHAT_SendOutOfGameMessage() {
       ComCallback::COMCALLBACK_BroadcastChatMessage(gszOogChatInputBuffer);
     }
 
-    D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextWide(gpChatDlgInputEditBox, nullptr);
-    int32_t nVisibleLines = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetVisibleLineCount(gpChatMessagesTextBox);
-    int32_t nTotalLines = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetLineCount(gpChatMessagesTextBox);
+    D2Win::Src::D2WinEditBox::SetTextWide(gpChatDlgInputEditBox, nullptr);
+    int32_t nVisibleLines = D2Win::Src::D2WinTextBox::GetVisibleLineCount(gpChatMessagesTextBox);
+    int32_t nTotalLines = D2Win::Src::D2WinTextBox::GetLineCount(gpChatMessagesTextBox);
     if (nTotalLines > nVisibleLines) {
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(gpChatMessagesTextBox, nTotalLines - nVisibleLines);
+      D2Win::Src::D2WinTextBox::ScrollToLine(gpChatMessagesTextBox, nTotalLines - nVisibleLines);
     }
 
     return 1;

@@ -106,12 +106,12 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2WinButton {
     /* 0x000 */ D2ControlStrc sControl;
     /* 0x040 */ int nButtonFlags; // Button behaviour flags. Bits 0x3 (either bit): Push fires fpOnPress on mouse down (00501118), Mouse skips the release and the release callback (0050119b), Draw pins bPressedInside to 1 while pressed (00500e02). Bit1 0x2 additionally toggles bPressed/bPressedInside on each Push (005010d4). Bit2 0x4 skips button.wav (0050110a). Bits 3-6 unverified (scroll_up, scroll_down, transparent, hotkey_label). From asm of D2WINBUTTON Push/Mouse/Draw.
     /* 0x044 */ BOOL bPressed; // Set by Push (mouse down; toggled for flag bit1 buttons), cleared by Mouse (mouse up) unless nButtonFlags & 3. Was pDC6Hover: never a DC6, only 0/1.
-    /* 0x048 */ BOOL bPressedInside; // Set with bPressed; while held Draw refreshes it from D2WINBUTTON_IsPointInside unless nButtonFlags & 3 (then pinned to 1); Mouse fires fpOnPress on release only if set. Was pDC6Click: never a DC6, only 0/1.
+    /* 0x048 */ BOOL bPressedInside; // Set with bPressed; while held Draw refreshes it from sIsPointInside unless nButtonFlags & 3 (then pinned to 1); Mouse fires fpOnPress on release only if set. Was pDC6Click: never a DC6, only 0/1.
     /* 0x04C */ int nClickAnimState; // Click animation counter: 0=idle, 1=clicked, 2=releasing
-    /* 0x050 */ int nHotkeyVK; // Hotkey virtual-key code (0 = none). A key message other than WM_CHAR (0x102) whose wParam equals it runs fpPush then fpMouse, i.e. a click (D2WINBUTTON_HandleHotkey 0050122d); set from D2WinButton nHotkeyVK (0050133a), which also installs that handler as fpKey only when non-zero.
+    /* 0x050 */ int nHotkeyVK; // Hotkey virtual-key code (0 = none). A key message other than WM_CHAR (0x102) whose wParam equals it runs fpPush then fpMouse, i.e. a click (HandleHotkey 0050122d); set from D2WinButton nHotkeyVK (0050133a), which also installs that handler as fpKey only when non-zero.
     /* 0x054 */ int nFrameOffsetSecondary; // Additional frame offset for secondary/alternate image set
     /* 0x058 */ int nFrameOffsetDisabled; // Frame offset when button is disabled/not hovering
-    /* 0x05C */ int nCurrentImageIndex; // Current active image/frame index (set via D2WINBUTTON_SetImageIndex)
+    /* 0x05C */ int nCurrentImageIndex; // Current active image/frame index (set via SetImageIndex)
     /* 0x060 */ int nFontId; // Font ID for label text rendering
     /* 0x064 */ uint16_t wszLabel[256]; // Wide-char label text buffer (512 bytes, set via SetTextWithFont or SetLocalizedTextWithFont)
     /* 0x264 */ int nTextColor; // Text color index for label rendering
@@ -129,15 +129,15 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct FORMS_PredefinedFormStrc {
     /* 0x18 */ int nLabelAsLocaleStringId;
     /* 0x1C */ struct DC6 * * pDC6;
     /* 0x20 */ BOOL (__stdcall *fpOnPressCallback)(struct D2ControlMsg *);
-    /* 0x24 */ void * pTypeArg1; // Constructor argument whose meaning depends on neD2FormType (FORMS_CreateAnyForm): EditBox = fpD2WinEditBoxSubmit* submit callback (e.g. OOGUTIL_SendChatMessageWide); Image = struct D2WinImageHitArea*; AnimImage = FORMS_AnimFrameStrc[5] state table, D2WinAnimImage pAnimFrames (e.g. gaCharSelectAnimFramesAmazon); TextBox = int[3] scrollbar geometry x,y,height (gaMultiTextBoxScrollbarGeom*); Button = initial image index 0/2/4/6 (D2WinButton nCurrentImageIndex); List = item array. Unused (0) for the other types.
-    /* 0x28 */ void * pTypeArg2; // Constructor argument whose meaning depends on neD2FormType (FORMS_CreateAnyForm): EditBox = font id pair (gaMenuFormFontParams*); Image = Key* handler; AnimImage = fpD2WinAnimImageNotify* (e.g. MAINMENU_SetAmazonDescription); TextBox = font params (gaMenuFormFontParams*/gaMultiFormFontParams*); Button = Mouse* hover callback (e.g. MAINMENU_DisableControlIfDataNonZero); List = font id pointer; AccountList = font data. Unused (0) for the other types.
+    /* 0x24 */ void * pTypeArg1; // Constructor argument whose meaning depends on neD2FormType (FormsCreateAnyForm): EditBox = fpD2WinEditBoxSubmit* submit callback (e.g. OOGUTIL_SendChatMessageWide); Image = struct D2WinImageHitArea*; AnimImage = FORMS_AnimFrameStrc[5] state table, D2WinAnimImage pAnimFrames (e.g. gaCharSelectAnimFramesAmazon); TextBox = int[3] scrollbar geometry x,y,height (gaMultiTextBoxScrollbarGeom*); Button = initial image index 0/2/4/6 (D2WinButton nCurrentImageIndex); List = item array. Unused (0) for the other types.
+    /* 0x28 */ void * pTypeArg2; // Constructor argument whose meaning depends on neD2FormType (FormsCreateAnyForm): EditBox = font id pair (gaMenuFormFontParams*); Image = Key* handler; AnimImage = fpD2WinAnimImageNotify* (e.g. MAINMENU_SetAmazonDescription); TextBox = font params (gaMenuFormFontParams*/gaMultiFormFontParams*); Button = Mouse* hover callback (e.g. MAINMENU_DisableControlIfDataNonZero); List = font id pointer; AccountList = font data. Unused (0) for the other types.
     /* 0x2C */ uint32_t nFlagsOrType; // Button = nButtonFlags (D2WinButton +0x40 bit flags: 0, 1, 2, 4, 6, 8, 0x10, 0x20, 0x40 occur); uint32 flags/count for TextBox/EditBox/AccountList
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_DEFINED_FORMS_PredefinedFormStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2WinSmack {
     /* 0x000 */ D2ControlStrc sControl;
-    /* 0x040 */ char szFilePath[256]; // strncpy(pSmack->szFilePath, szFilePath, 0x100) at D2WINSMACK_LoadAndDecodeSmacker 00506938; runs exactly to sSmackerCtx at 0x140
+    /* 0x040 */ char szFilePath[256]; // strncpy(pSmack->szFilePath, szFilePath, 0x100) at LoadAndDecodeSmacker 00506938; runs exactly to sSmackerCtx at 0x140
     /* 0x140 */ D2SmackerContextStrc sSmackerCtx; // embedded smacker context buffer (hSmack+eMode+nX+nY)
 }; __pragma(pack(pop)) D2_PACKED_END
 
@@ -154,7 +154,7 @@ BOOL __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPa
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Multi)
 void __fastcall LAUNCHER_StringManipUtility(char * szText, char cSeparator, int32_t bFindLast);
 int __fastcall Unreferenced_0043cc20(int param_1);
-// Loads all predefined DC6 image resources for the Battle.net launcher UI. Constructs resource paths using sprintf into a reusable buffer, then loads each DC6 file via IMAGE_LoadDC6 and stores the pointers in global variables (PTR_0077bc*). Resources include popup backgrounds, buttons, tabs for each character class, scrollbars, and selection/squelch auras.
+// Loads all predefined DC6 image resources for the Battle.net launcher UI. Constructs resource paths using sprintf into a reusable buffer, then loads each DC6 file via ImageLoadDC6 and stores the pointers in global variables (PTR_0077bc*). Resources include popup backgrounds, buttons, tabs for each character class, scrollbars, and selection/squelch auras.
 void __stdcall IMAGE_LoadPredefinedImagesExEx();
 void __stdcall LAUNCHER_FreeLauncherImages();
 void __stdcall LAUNCHER_RestoreFocusToControl();
@@ -171,7 +171,7 @@ BOOL __stdcall CHATDLG_OnPressUserListPrevLine(struct D2ControlMsg * pControlMsg
 // OnPress of the chat-lobby user-list line-forward button gpCtlLobbyUserListNextLineButton: COMCALLBACK_ScrollChannelUserList(1); returns 1.
 // Provenance: asm 0043da30 (RET 4); fpOnPressCallback of form record 0070d0f0 (FORM_Button), created in CHATDLG_CreateAllForms at 0043fd15.
 BOOL __stdcall CHATDLG_OnPressUserListNextLine(struct D2ControlMsg * pControlMsg);
-// Sets the active state of the game-list cache control pGameListCache via D2WINMAIN_SetControlActive. Returns TRUE (MOV EAX,1 at 0043dadd); the caller ignores it.
+// Sets the active state of the game-list cache control pGameListCache via SetControlActive. Returns TRUE (MOV EAX,1 at 0043dadd); the caller ignores it.
 // Provenance: asm 0043dad0; one caller, UIMENU_WaitInLine.
 BOOL __fastcall LAUNCHER_SetGameListCacheActive(BOOL bActive);
 BOOL __stdcall CHATDLG_IsLobbyInitialized();
@@ -191,7 +191,7 @@ int __stdcall CHATDLG_EnqueueClearMessage();
 int __fastcall CHATDLG_AppendTextToTextBox(uint16_t * wszText, int32_t nLineStyle);
 BOOL __fastcall CHATDLG_AppendTextToTextBox_ForComCallback(uint16_t * wszText, int32_t nLineStyle);
 int __fastcall FORMS_DisplayBattleNetNews(uint16_t * wszText);
-// Shows gpCtlChannelOkButton only while gpCtlChannelNameEditBox holds a non-empty name: D2WINMAIN_SetControlVisible(gpCtlChannelOkButton, name non-empty). Run by that edit box's change callback and once at the end of OOGUTIL_OpenChannelDialog.
+// Shows gpCtlChannelOkButton only while gpCtlChannelNameEditBox holds a non-empty name: SetControlVisible(gpCtlChannelOkButton, name non-empty). Run by that edit box's change callback and once at the end of OOGUTIL_OpenChannelDialog.
 // Provenance: asm 0043e660..0043e6b6; change callback installed at 00441097, tail jump at 004411d7.
 void __stdcall CHATDLG_UpdateChannelOkButtonState();
 BOOL __stdcall CHATDLG_DetectCDKeyInString(char * szText);

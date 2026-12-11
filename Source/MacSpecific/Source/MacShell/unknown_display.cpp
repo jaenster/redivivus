@@ -108,7 +108,7 @@ using D2Client::GAME::Rendering::CLIENT_SetRendererMode;
 namespace D2Win {
 namespace Src {
 namespace D2WinSmack {
-void D2WINSMACK_SetKeepTempFile(void);
+void SetKeepTempFile(void);
 }
 }
 }
@@ -230,7 +230,7 @@ int FUN_0019c96e(Boolean bFullScreen) {
         if (!D2GFX_SwitchModule(g_nMacVideoMode, 0, 2))
             MAC_ResetVideoSettingsAndExit();
     }
-    D2Win::Src::D2WinSmack::D2WINSMACK_SetKeepTempFile();
+    D2Win::Src::D2WinSmack::SetKeepTempFile();
     return 1;
 }
 

@@ -309,12 +309,12 @@ int D2Win_SetTextFont(int nFont);                                               
 void D2Win_DrawText(const Unicode * wszText, int nX, int nY, int nColor, BOOL bCentered); // 1.10b 1004a400
 #else
 // The same three calls in the 1.14d tree: D2Lang's char-to-wide copy, D2Win's font switch and
-// its text draw (DRAW_text takes the same colour and centring arguments).
+// its text draw (D2WinFontDrawText takes the same colour and centring arguments).
 namespace D2Lang::Unicode::UNISYS {
 uint16_t * __fastcall StringConvertCharToWchar(uint16_t * pwszBuffer, char * pszBuffer, int32_t nSize);
 }
 namespace D2Win::Src::D2WinFont {
-void __fastcall DRAW_text(uint16_t * wMessage, int32_t nX, int32_t nY, int32_t dwColor, BOOL bMultiLineCenter);
+void __fastcall D2WinFontDrawText(uint16_t * wMessage, int32_t nX, int32_t nY, int32_t dwColor, BOOL bMultiLineCenter);
 int32_t __fastcall SetAndReturnLastFont(int32_t nFontId);
 }
 static_assert(sizeof(Unicode) == sizeof(uint16_t), "a D2Lang character is one 16-bit unit");
@@ -326,7 +326,7 @@ inline int D2Win_SetTextFont(int nFont) {
     return D2Win::Src::D2WinFont::SetAndReturnLastFont(nFont);
 }
 inline void D2Win_DrawText(const Unicode * wszText, int nX, int nY, int nColor, BOOL bCentered) {
-    D2Win::Src::D2WinFont::DRAW_text((uint16_t *)wszText, nX, nY, nColor, bCentered);
+    D2Win::Src::D2WinFont::D2WinFontDrawText((uint16_t *)wszText, nX, nY, nColor, bCentered);
 }
 #endif
 

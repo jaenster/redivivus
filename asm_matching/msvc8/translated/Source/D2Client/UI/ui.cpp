@@ -3101,7 +3101,7 @@ void __fastcall UI_StoreGlobalTooltipText(uint16_t * wszText, int32_t nScreenX, 
 }
 
 void __fastcall UI_SetTooltipAttributesWithCustomField(uint16_t * wszText, int32_t nX, int32_t nY, int32_t nColor, int32_t nAlignment, int32_t nBarFill) {
-    D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(wszText, nX, nY, nColor, nAlignment, nBarFill);
+    D2Win::Src::D2WinFont::SetTooltipAttributesWithCustomField(wszText, nX, nY, nColor, nAlignment, nBarFill);
 }
 
 void __fastcall UI_StoreGlobalUIText(uint16_t * wszText, DWORD dwTextColor) {
@@ -3334,7 +3334,7 @@ void __fastcall UI_FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszT
       D2Lang::Unicode::UNISYS::toUnicode(wszName, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
       D2Lang::Unicode::UNISYS::toUnicode(wszName, wszBaseName);
       if (!wszText) {
-        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY, nColor, 1);
+        D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY, nColor, 1);
         return;
       }
 
@@ -3351,7 +3351,7 @@ void __fastcall UI_FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszT
       Fog::File::CONTAINER_InitializeBuffer(&wszItemName[1], sizeof(wszItemName[0]), _countof(wszItemName) - 1, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       Inv::GetItemName(pUnit, wszItemName, 0x100);
       if (!wszText) {
-        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszItemName, nHealthBarScreenX, gnMercenaryHealthBarScreenY, nColor, 1);
+        D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszItemName, nHealthBarScreenX, gnMercenaryHealthBarScreenY, nColor, 1);
         return;
       }
 
@@ -3435,7 +3435,7 @@ static void __stdcall UI_ShowMonsterNameBar(D2UnitStrc * pUnit, int32_t bStoreMo
         return;
       }
     } else {
-      D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(pwszMonsterName, nScreenX, nScreenY, 0, 1, anGuidAndHpBar[1]);
+      D2Win::Src::D2WinFont::SetTooltipAttributesWithCustomField(pwszMonsterName, nScreenX, nScreenY, 0, 1, anGuidAndHpBar[1]);
     }
 }
 
@@ -3573,8 +3573,8 @@ void __stdcall UI_DrawStoredTooltip() {
       return;
     }
 
-    const int nWidth = D2Win::Src::D2WinFont::DRAW_text0(UNICODE_007a2c80) + 8;
-    const int nMinY = D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight() + 7;
+    const int nWidth = D2Win::Src::D2WinFont::DrawText0(UNICODE_007a2c80) + 8;
+    const int nMinY = D2Win::Src::D2WinFont::GetCurrentFontHeight() + 7;
     int nDrawX = gnTooltipScreenX - (nWidth >> 1);
     int nDrawY = gnTooltipScreenY + 2;
     if (nDrawX < 0) {
@@ -3592,7 +3592,7 @@ void __stdcall UI_DrawStoredTooltip() {
       nDrawY = nMaxY;
     }
 
-    D2Win::Src::D2WinFont::DRAW_text(UNICODE_007a2c80, nDrawX, nDrawY - 2, 0, 1);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(UNICODE_007a2c80, nDrawX, nDrawY - 2, 0, 1);
     memset(UNICODE_007a2c80, 0, 0xa0);
 }
 
@@ -3615,7 +3615,7 @@ void __stdcall DRAW_UI_DeathMessage() {
         gpDC6YouDiedHardcoreImage = Core::Archive::IMAGE_LoadDC6Ex(szImagePath, 0);
       }
       if (gpDC6YouDiedHardcoreImage) {
-        D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(gpDC6YouDiedHardcoreImage, ScreenSizeX / 2, nY, 1, DRAW_SOLID, PALETTE_RED);
+        D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen(gpDC6YouDiedHardcoreImage, ScreenSizeX / 2, nY, 1, DRAW_SOLID, PALETTE_RED);
       }
 
       nY += 0x30;
@@ -3625,7 +3625,7 @@ void __stdcall DRAW_UI_DeathMessage() {
         gpDC6DeathInstructionImage = Core::Archive::IMAGE_LoadDC6Ex(szImagePath, 0);
       }
       if (gpDC6DeathInstructionImage) {
-        D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(gpDC6DeathInstructionImage, ScreenSizeX / 2, nY, 1, DRAW_SOLID, PALETTE_RED);
+        D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen(gpDC6DeathInstructionImage, ScreenSizeX / 2, nY, 1, DRAW_SOLID, PALETTE_RED);
       }
 
       for (int i = 0; i < _countof(wszDeathMessage); i++) {
@@ -3643,18 +3643,18 @@ void __stdcall DRAW_UI_DeathMessage() {
       nY += 0x30;
       D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
       {
-        const int nWidth = D2Win::Src::D2WinFont::DRAW_text0(wszDeathMessage);
-        D2Win::Src::D2WinFont::DRAW_text(wszDeathMessage, SpellSel::WindowSizeX / 2 - nWidth / 2, nY, 1, 1);
+        const int nWidth = D2Win::Src::D2WinFont::DrawText0(wszDeathMessage);
+        D2Win::Src::D2WinFont::D2WinFontDrawText(wszDeathMessage, SpellSel::WindowSizeX / 2 - nWidth / 2, nY, 1, 1);
       }
 
 difficulty_message:
       if (GAME::Game::GetDificulity() > DIFFICULTY_NORMAL && !ClientModeInGame::CLIENTMODE_IsHardcoreCharacter()) {
         D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
-        const int nWidth = D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString(0x13e7));
+        const int nWidth = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(0x13e7));
         // codegen-chosen: the column computed before the row advances
         const int nX = SpellSel::WindowSizeX / 2 - nWidth / 2;
         nY += 0x30;
-        D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x13e7), nX, nY, 1, 1);
+        D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13e7), nX, nY, 1, 1);
       }
     } else {
       gbDeathMessageActive = 0;
@@ -4105,7 +4105,7 @@ void __stdcall UI_DrawArenaKillCount() {
     Fog::File::CONTAINER_InitializeBuffer(wszScoreText, 2, 0xc, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szScoreText, "%d", nArenaScore);
     D2Lang::Unicode::UNISYS::win2Unicode(wszScoreText, szScoreText, 0xc);
-    D2Win::Src::D2WinFont::DRAW_text(wszScoreText, 600, 0x19, 4, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(wszScoreText, 600, 0x19, 4, 0);
 }
 
 void __stdcall UI_DrawPartyRoster() {
@@ -4125,7 +4125,7 @@ void __stdcall UI_DrawPartyRoster() {
     int32_t nArenaScoreOrTemp;
     Engine::Gfx::D2GFX_DrawSolidRectExBySize(0x78, 0x1e, 400, 0x15e, 0, DRAW_VERYTRANSPARENT);
     D2RosterStrc* pRoster = GAME::Roster::GetNextRosterPlayer(nullptr);
-    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xfa4), 0x96, 0x37, 4, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xfa4), 0x96, 0x37, 4, 0);
     int nRowBaseY = gnPartyRosterRowHeight * 2 + 0x1e;
     while (pRoster) {
       uint16_t nPartyId;
@@ -4135,7 +4135,7 @@ void __stdcall UI_DrawPartyRoster() {
       D2Lang::Unicode::UNISYS::win2Unicode(wszRosterName, pszRosterName, 0x10);
       nRowY = nRowBaseY + 0x19;
       wszRosterName[15] = 0;
-      D2Win::Src::D2WinFont::DRAW_text(wszRosterName, 0x96, nRowY, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(wszRosterName, 0x96, nRowY, 0, 0);
       for (int iFill = 0; iFill < 20; iFill++) {
         wszPartyText[iFill] = L'\0';
       }
@@ -4156,14 +4156,14 @@ void __stdcall UI_DrawPartyRoster() {
         pwszPartyLabel = wszPartyText;
       }
 
-      D2Win::Src::D2WinFont::DRAW_text(pwszPartyLabel, 0x140, nRowY, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(pwszPartyLabel, 0x140, nRowY, 0, 0);
       nArenaScoreOrTemp = CLIENT_IsArenaLevel();
       if (nArenaScoreOrTemp) {
         memset(wszScoreText, 0, 12 * sizeof(wszScoreText[0]));
         nArenaScoreOrTemp = GAME::Roster::ROSTER_GetArenaScore(pRoster);
         /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szScoreText, "%d", nArenaScoreOrTemp);
         D2Lang::Unicode::UNISYS::win2Unicode(wszScoreText, szScoreText, 0xc);
-        D2Win::Src::D2WinFont::DRAW_text(wszScoreText, 0x82, nRowY, 4, 0);
+        D2Win::Src::D2WinFont::D2WinFontDrawText(wszScoreText, 0x82, nRowY, 4, 0);
       }
 
       pRoster = GAME::Roster::GetNextRosterPlayer(pRoster);
@@ -4465,7 +4465,7 @@ void __fastcall UI_ShowGoldTransactionDialog(int32_t nTransactionType) {
         D2Lang::Unicode::UNISYS::strcpy(wszPromptText, pwszPrompt);
     }
 
-    pWordWrapLine = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(wszPromptText, &nWordWrapLineCount, 200);
+    pWordWrapLine = D2Win::Src::D2WinFont::WordWrapString(wszPromptText, &nWordWrapLineCount, 200);
     while (pWordWrapLine) {
         Dialog::AddStringData(Dialog::gpDialog, pWordWrapLine->wszLine, 0x18, 0, 4, 1, nullptr, 0);
         pNextWordWrapLine = pWordWrapLine->pNext;
@@ -4585,7 +4585,7 @@ void __stdcall CleanupAfterLoadingAct() {
     if (gpLoadingScreenDC6) {
       Core::Archive::DC6_FreeAndDelete(gpLoadingScreenDC6);
       gpLoadingScreenDC6 = 0;
-      D2Win::Src::D2WinPalette::D2WINPAL_LoadActPalette((uint8_t)nLoadedActNo);
+      D2Win::Src::D2WinPalette::LoadActPalette((uint8_t)nLoadedActNo);
       D2CMP::Pallete::PaletteSetAct(nLoadedActNo);
       Automap::AUTOMAP_InitPaletteColors();
       Inv::InitializeColors();
@@ -4691,8 +4691,8 @@ static void __stdcall DRAW_CenteredText(int32_t nFontId, int32_t nY, DWORD dwCol
 
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(nFontId);
     D2Lang::Unicode::UNISYS::strcpy(wszBuf, wszText);
-    int nX = (anBounds[0] + anBounds[2] >> 1) - (D2Win::Src::D2WinFont::DRAW_text0(wszBuf) >> 1);
-    D2Win::Src::D2WinFont::DRAW_text(wszBuf, nX, nY, dwColor, 1);
+    int nX = (anBounds[0] + anBounds[2] >> 1) - (D2Win::Src::D2WinFont::DrawText0(wszBuf) >> 1);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(wszBuf, nX, nY, dwColor, 1);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
 
@@ -4703,11 +4703,11 @@ void __stdcall DRAW_MonsterUnderCursorImmunites() {
       return;
     }
 
-    uint32_t nFontHeight = D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight();
+    uint32_t nFontHeight = D2Win::Src::D2WinFont::GetCurrentFontHeight();
     int32_t nY = nFontHeight + 0x27;
     DRAW_CenteredText(6, nY, gnImmunityText1Color, (uint16_t*)gU16ImmunityStringBuffer1);
     if (gU16ImmunityStringBuffer1[0] || gnMonsterHealthBarValue[0]) {
-      nFontHeight = D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight();
+      nFontHeight = D2Win::Src::D2WinFont::GetCurrentFontHeight();
       nY += nFontHeight;
     }
 
@@ -4770,8 +4770,8 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
       }
       int anViewportBounds[4];
       if (DRAW_GetVisibleViewportBounds(anViewportBounds)) {
-        const int nX = ((anViewportBounds[2] + anViewportBounds[0]) >> 1) - (D2Win::Src::D2WinFont::DRAW_text0(wszNameBuf) >> 1);
-        D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(wszNameBuf, nX, 0x20, nNameColor, 0, nHpBarValue);
+        const int nX = ((anViewportBounds[2] + anViewportBounds[0]) >> 1) - (D2Win::Src::D2WinFont::DrawText0(wszNameBuf) >> 1);
+        D2Win::Src::D2WinFont::SetTooltipAttributesWithCustomField(wszNameBuf, nX, 0x20, nNameColor, 0, nHpBarValue);
         if (!bDead) {
           D2MonStatsTxt* pMonStatsLine = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(!pUnit ? -1 : UnitGetClass(pUnit));
           uint16_t wMonTypeStrId = 0;
@@ -4807,7 +4807,7 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
         if (pMonStats2) {
           gnMercenaryHealthBarScreenY -= pMonStats2->pixHeight;
         }
-        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(UNIT::CUnit::GetName(pUnit), nHealthBarScreenX, gnMercenaryHealthBarScreenY, 0, 1);
+        D2Win::Src::D2WinFont::TextTooltipSetAttributes(UNIT::CUnit::GetName(pUnit), nHealthBarScreenX, gnMercenaryHealthBarScreenY, 0, 1);
       }
     }
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nFontId);
@@ -4860,7 +4860,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
         int nHpBarValue;
         int bIsPartied;
         UI_FormatPlayerNameAndStatus(pUnit, wszName, 0x80, &nHpBarValue, &bIsPartied);
-        D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(wszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY - 0x48, bIsPartied, 1, nHpBarValue);
+        D2Win::Src::D2WinFont::SetTooltipAttributesWithCustomField(wszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY - 0x48, bIsPartied, 1, nHpBarValue);
         return;
       }
       case UNIT_ITEM:
@@ -4884,7 +4884,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
                   return;
                 }
 
-                D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(wszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY - 0x48, bIsPartied, 1, nHpBarValue);
+                D2Win::Src::D2WinFont::SetTooltipAttributesWithCustomField(wszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY - 0x48, bIsPartied, 1, nHpBarValue);
                 return;
               }
             }
@@ -4945,7 +4945,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
             }
           }
 
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszText, nHealthBarScreenX, gnMercenaryHealthBarScreenY + nNameOffset, 0, 1);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszText, nHealthBarScreenX, gnMercenaryHealthBarScreenY + nNameOffset, 0, 1);
           return;
         }
         if (nSubClass & 0x80) {
@@ -4963,11 +4963,11 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
           D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
           D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
           D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::GetStringByKey((uint8_t*)pLevelsTxt->LevelName));
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszLine, nHealthBarScreenX, gnMercenaryHealthBarScreenY + nNameOffset, 0, 1);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszLine, nHealthBarScreenX, gnMercenaryHealthBarScreenY + nNameOffset, 0, 1);
           return;
         }
 
-        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY + nNameOffset, 0, 1);
+        D2Win::Src::D2WinFont::TextTooltipSetAttributes(pwszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY + nNameOffset, 0, 1);
         return;
       }
       case UNIT_WARP: {
@@ -4999,7 +4999,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
         }
 
         D2Lang::Unicode::UNISYS::strncpy(wszWarpName, pwszWarpName, 199);
-        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszWarpName, nX, nY, 0, 1);
+        D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszWarpName, nX, nY, 0, 1);
         return;
       }
     }
@@ -5028,7 +5028,7 @@ void __stdcall DRAW_UnitUModsUnderCursor() {
       dwColor = 3;
     }
 
-    uint32_t nFontHeight = D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight();
+    uint32_t nFontHeight = D2Win::Src::D2WinFont::GetCurrentFontHeight();
     nFontHeight += 0x27;
     DRAW_CenteredText(6, nFontHeight, dwColor, (uint16_t*)gnMonsterHealthBarValue);
 }
@@ -5131,7 +5131,7 @@ void __stdcall DRAW_Overlay_EnteringAreaX() {
           DC6_EnteredAreaName = Core::Archive::IMAGE_LoadDC6Ex(szDC6Path, 0);
         }
 
-        D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(DC6_EnteredAreaName, ScreenSizeX / 2, Inv::ScreenSizeY / 2 - 0x8c, 1, DRAW_SOLID, PALETTE_RED);
+        D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen(DC6_EnteredAreaName, ScreenSizeX / 2, Inv::ScreenSizeY / 2 - 0x8c, 1, DRAW_SOLID, PALETTE_RED);
       }
     }
 }
@@ -5812,7 +5812,7 @@ void __fastcall Draw_UI_LoadGame(int32_t bAdvanceFrame) {
 
     {
       BOOL bSceneBegun;
-      D2Win::Src::D2WinPalette::DRAW_SetOrReloadPalleteMain();
+      D2Win::Src::D2WinPalette::DrawSetOrReloadPalleteMain();
       bSceneBegun = D2gfx::D2GFX::BeginScene(1, 0, 0, 0);
       if (bSceneBegun) {
         if (!gpLoadingScreenDC6) {
@@ -5824,8 +5824,8 @@ void __fastcall Draw_UI_LoadGame(int32_t bAdvanceFrame) {
         }
         if (eGameType == GAMETYPE_OBNET_HOST || eGameType == GAMETYPE_LAN_HOST || eGameType == GAMETYPE_OBNET_JOIN || eGameType == GAMETYPE_LAN_JOIN) {
           if (!gbLoadBarColorInitialized) {
-            gbLoadBarColorInitialized = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0x60, 0, 0);
-            gbLoadBarOutlineColor = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0xff, 0xff, 0);
+            gbLoadBarColorInitialized = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0x60, 0, 0);
+            gbLoadBarOutlineColor = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xff, 0xff, 0);
           }
           if (!gbLoadScreenLevelLoadInProgress) {
             D2gfx::D2GFX::DrawSolidRectEx(ui::ScreenSizeX / 2 - 0x82, Inv::ScreenSizeY / 2 + 0x9e, ui::ScreenSizeX / 2 + 0x82, Inv::ScreenSizeY / 2 + 0xb2, (uint32_t)gbLoadBarOutlineColor, DRAW_TRANSPARENT);
@@ -6119,7 +6119,7 @@ void __stdcall FreeDraw() {
       SpellSel::SPELLSEL_FreeSkilltreeGraphic();
     }
 
-    D2Win::Src::D2WinFont::D2WINFONT_FreeFontCache();
+    D2Win::Src::D2WinFont::FreeFontCache();
     Text::TEXT_FreeEverything();
     MiniPanel::MINIPANEL_Shutdown();
     Help::FreeHelpBorder();
@@ -6192,7 +6192,7 @@ void __fastcall DRAW_UI(D2GameViewStrc * pGameView) {
       Inv::gnPanelOffsetY = 0;
     }
 
-    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(nullptr, 0, 0, 0, 0);
+    D2Win::Src::D2WinFont::TextTooltipSetAttributes(nullptr, 0, 0, 0, 0);
     /* Render ingame ESC menu */ gU16ImmunityStringBuffer1[0] = 0;
     ui::gU16ImmunityStringBuffer2[0] = 0;
     if (GFX_bShowUIFlag.EscMenu) {
@@ -6386,7 +6386,7 @@ void __fastcall DRAW_UI(D2GameViewStrc * pGameView) {
 
     Panel::PANEL_DrawHostileIndicator();
     Text::TEXT_DrawMessageLogAndOverhead(pGameView);
-    D2Win::Src::D2WinFont::Draw_UnitNameUnderCursor();
+    D2Win::Src::D2WinFont::DrawUnitNameUnderCursor();
     ui::DRAW_MonsterUnderCursorImmunites();
     ui::UI_DrawStoredTooltip();
     ui::DRAW_UnitUModsUnderCursor();

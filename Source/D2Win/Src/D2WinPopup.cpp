@@ -41,11 +41,11 @@ typedef BOOL (__fastcall *DrawEx)(D2ControlStrc * pControl);
 
 namespace D2Win::Src::D2WinPopup {
 
-// Destroys the global popup control if it exists. Calls FORMS_DestroyControl and clears the global pointer.
-BOOL __stdcall D2WINPOPUP_Destroy() {
+// Destroys the global popup control if it exists. Calls FormsFreeControl and clears the global pointer.
+BOOL __stdcall Free() {
     BOOL pDestroyResult = 0;
     if (gpD2WinPopupControl) {
-      pDestroyResult = D2WinMain::FORMS_DestroyControl(&gpD2WinPopupControl->sControl);
+      pDestroyResult = D2WinMain::FormsFreeControl(&gpD2WinPopupControl->sControl);
       gpD2WinPopupControl = 0;
     }
 
@@ -54,7 +54,7 @@ BOOL __stdcall D2WINPOPUP_Destroy() {
 
 // Returns TRUE if the popup control exists, is of type FORM_Popup (0xb), is active (state & 4), and is visible (state & 1). Used to check if popup is ready for interaction.
 // 1.14d mac: 0004c499
-BOOL __stdcall D2WINPOPUP_IsActiveAndVisible() {
+BOOL __stdcall IsActiveAndVisible() {
     if (gpD2WinPopupControl) {
       uint32_t uVar1;
       if (gpD2WinPopupControl->sControl.neD2FormType != FORM_Popup) {
@@ -72,7 +72,7 @@ BOOL __stdcall D2WINPOPUP_IsActiveAndVisible() {
 }
 
 // Adds a message entry to the popup. Validates message count (max 8), copies 132-byte message data into next slot, calculates text width using font 1, updates popup width/height. Returns TRUE on success.
-BOOL __stdcall D2WINPOPUP_AddMessage(D2WinPopupEntry * pEntry) {
+BOOL __stdcall AddMessage(D2WinPopupEntry * pEntry) {
     ::D2WinPopup* pPopup = gpD2WinPopupControl;
     if (pPopup->sControl.neD2FormType != FORM_Popup) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x74);
@@ -84,7 +84,7 @@ BOOL __stdcall D2WINPOPUP_AddMessage(D2WinPopupEntry * pEntry) {
 
     pPopup->wszMessages[pPopup->nMessageCount] = *pEntry;
     D2WinFont::SetAndReturnLastFont(1);
-    int32_t nWidth = D2WinFont::DRAW_text0(pEntry->wszText);
+    int32_t nWidth = D2WinFont::DrawText0(pEntry->wszText);
     pPopup->sControl.dwSizeX = pPopup->sControl.dwSizeX > nWidth ? pPopup->sControl.dwSizeX : nWidth;
     pPopup->nMessageCount++;
     pPopup->sControl.dwSizeY = pPopup->nMessageCount * 0x14;
@@ -92,7 +92,7 @@ BOOL __stdcall D2WINPOPUP_AddMessage(D2WinPopupEntry * pEntry) {
 }
 
 // Handles click event on popup. Validates popup state, checks if a message is selected (nSelectedIndex != -1), retrieves callback function pointer for selected message, executes callback if present.
-BOOL __stdcall D2WINPOPUP_HandleClick(D2UIMouseMsgStrc * pMsg) {
+BOOL __stdcall HandleClick(D2UIMouseMsgStrc * pMsg) {
     pfnVoidNoArgCallback pfnCallback;
     if (gpD2WinPopupControl->sControl.neD2FormType != FORM_Popup) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x90);
@@ -144,13 +144,13 @@ BOOL __fastcall Draw(::D2WinPopup * pPopup) {
       return 0;
     }
 
-    const uint8_t nFillColor = D2WinPalette::D2GFX_GetColorFromCurrentPallete(0x3f, 0x3f, 0x3f);
+    const uint8_t nFillColor = D2WinPalette::GetColorFromCurrentPallete(0x3f, 0x3f, 0x3f);
     RECT sPopupRect = { pPopup->sControl.dwPosX - 5, pPopup->sControl.dwPosY - pPopup->sControl.dwSizeY - 5, pPopup->sControl.dwPosX + pPopup->sControl.dwSizeX + 5, pPopup->sControl.dwPosY + 5 };
     D2gfx::D2GFX::DrawRectEx(&sPopupRect, 0xff);
     D2gfx::D2GFX::DrawSolidRectEx(sPopupRect.left, sPopupRect.bottom, sPopupRect.right, sPopupRect.top, nFillColor, DRAW_LESSTRANSPARENT);
     D2WinFont::SetAndReturnLastFont(1);
     for (int nMsg = 0; nMsg < pPopup->nMessageCount; ++nMsg) {
-      D2WinFont::DRAW_text(pPopup->wszMessages[nMsg].wszText, pPopup->sControl.dwPosX, pPopup->sControl.dwPosY + 20 * (nMsg - pPopup->nMessageCount + 1), nMsg == pPopup->bCentered ? 3 : 0, 0);
+      D2WinFont::D2WinFontDrawText(pPopup->wszMessages[nMsg].wszText, pPopup->sControl.dwPosX, pPopup->sControl.dwPosY + 20 * (nMsg - pPopup->nMessageCount + 1), nMsg == pPopup->bCentered ? 3 : 0, 0);
     }
 
     return 1;
@@ -158,7 +158,7 @@ BOOL __fastcall Draw(::D2WinPopup * pPopup) {
 
 void __stdcall D2WinPopup() {
     if (gpD2WinPopupControl) {
-      D2WinMain::FORMS_DestroyControl(&gpD2WinPopupControl->sControl);
+      D2WinMain::FormsFreeControl(&gpD2WinPopupControl->sControl);
       gpD2WinPopupControl = 0;
     }
 
@@ -179,7 +179,7 @@ void __stdcall D2WinPopup() {
     pNewPopup->sControl.fpKey = 0;
     pNewPopup->sControl.fpOnPress = 0;
     pNewPopup->bCentered = -1;
-    D2WinMain::FORMS_AddControlToGlobalList(&pNewPopup->sControl);
+    D2WinMain::FormsAddControlToGlobalList(&pNewPopup->sControl);
     gpD2WinPopupControl = pNewPopup;
 }
 

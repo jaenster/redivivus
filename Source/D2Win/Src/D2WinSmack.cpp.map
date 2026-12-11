@@ -4,7 +4,7 @@
   "file": "Source/D2Win/Src/D2WinSmack.cpp",
   "functions": [
     {
-      "name": "D2COMP_GetTitleFromProgress",
+      "name": "D2CompGetTitleFromProgress",
       "address": "005068a0",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Win::Src::D2WinSmack",
       "calledFunctions": [
-        "D2COMP_GetTitleFromProgress",
-        "D2COMP_GetTitlePrefix"
+        "D2CompGetTitleFromProgress",
+        "GetTitlePrefix"
       ],
       "usedTypes": [
         "int32_t",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "name": "D2WINSMACK_LoadAndDecodeSmacker",
+      "name": "LoadAndDecodeSmacker",
       "address": "00506910",
       "lines": [
         {
@@ -52,7 +52,7 @@
       ],
       "namespace": "D2Win::Src::D2WinSmack",
       "calledFunctions": [
-        "D2WINSMACK_LoadAndDecodeSmacker",
+        "LoadAndDecodeSmacker",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "name": "D2WINSMACK_CloseAndDeleteFile",
+      "name": "CloseAndDeleteFile",
       "address": "00506990",
       "lines": [
         {
@@ -91,7 +91,7 @@
       ],
       "namespace": "D2Win::Src::D2WinSmack",
       "calledFunctions": [
-        "D2WINSMACK_CloseAndDeleteFile",
+        "CloseAndDeleteFile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "name": "D2WINSMACK_SetPosition",
+      "name": "SetPosition",
       "address": "005069f0",
       "lines": [
         {
@@ -120,7 +120,7 @@
       ],
       "namespace": "D2Win::Src::D2WinSmack",
       "calledFunctions": [
-        "D2WINSMACK_SetPosition",
+        "SetPosition",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "name": "FORMS_DestroyD2WinSmack",
+      "name": "FormsFreeD2WinSmack",
       "address": "00506a40",
       "lines": [
         {
@@ -156,12 +156,12 @@
       ],
       "namespace": "D2Win::Src::D2WinSmack",
       "calledFunctions": [
-        "FORMS_DestroyD2WinSmack",
+        "FormsFreeD2WinSmack",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2WINSMACK_CloseAndDeleteFile",
-        "FORMS_DestroyControl"
+        "CloseAndDeleteFile",
+        "FormsFreeControl"
       ],
       "usedTypes": [
         "D2WinSmack",
@@ -176,7 +176,7 @@
       ]
     },
     {
-      "name": "D2WINSMACK_SetKeepTempFile",
+      "name": "SetKeepTempFile",
       "address": "00506a80",
       "lines": [
         {
@@ -186,7 +186,7 @@
       ],
       "namespace": "D2Win::Src::D2WinSmack",
       "calledFunctions": [
-        "D2WINSMACK_SetKeepTempFile"
+        "SetKeepTempFile"
       ],
       "dh": "bf622368"
     },
@@ -205,7 +205,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2WINSMACK_LoadAndDecodeSmacker",
+        "LoadAndDecodeSmacker",
         "PlayerSmacker"
       ],
       "usedTypes": [
@@ -264,7 +264,7 @@
         "D2WinSmack",
         "AllocClientMemory",
         "memset",
-        "FORMS_AddControlToGlobalList"
+        "FormsAddControlToGlobalList"
       ],
       "usedTypes": [
         "D2WinSmack",

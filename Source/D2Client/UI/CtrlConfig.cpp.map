@@ -589,7 +589,7 @@
         "CONTROLCONFIG_CalculateColumnBounds",
         "SetAndReturnLastFont",
         "GetLocaleString",
-        "DRAW_text0"
+        "DrawText0"
       ],
       "usedTypes": [
         "WCHAR",
@@ -685,13 +685,13 @@
         "D2GFX_DrawSolidRectExBySize",
         "DRAW_Direct_RectFrame",
         "GetLocaleString",
-        "DRAW_text",
+        "D2WinFontDrawText",
         "UI_GetConfigControlTextColor",
         "CMD_GetKeyNameForCommand",
         "memset",
         "DrawImage",
         "GetTickCount",
-        "DRAW_text0"
+        "DrawText0"
       ],
       "usedTypes": [
         "D2GfxDataStrc",

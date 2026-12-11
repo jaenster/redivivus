@@ -563,25 +563,25 @@ void __stdcall PANEL_DrawManaOrb() {
 
 // 1.14d mac: 000cf2bd
 void __stdcall PANEL_InitStaminaColorLow() {
-    gbyPanelStaminaColorLow = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0xff, 0, 0);
+    gbyPanelStaminaColorLow = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xff, 0, 0);
 }
 
 // 1.14d mac: 000cf2f2
 void __stdcall PANEL_InitStaminaColorNormal() {
-    gbyPanelStaminaColorNormal = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0xf4, 0xc0, 0x4c);
+    gbyPanelStaminaColorNormal = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xf4, 0xc0, 0x4c);
 }
 
 // 1.14d mac: 000cf327
 void __stdcall PANEL_InitStaminaColorBlue() {
-    gbyPanelStaminaColorBlue = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0, 0xff);
+    gbyPanelStaminaColorBlue = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0, 0xff);
 }
 
 // 1.14d mac: 000cf35c
 void __stdcall PANEL_InitBeltColors() {
-    gaPanelBeltColors[0] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0x80, 0, 0);
-    gaPanelBeltColors[1] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0x80, 0);
-    gaPanelBeltColors[2] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0, 0x80);
-    gaPanelBeltColors[3] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0x80, 0x80, 0);
+    gaPanelBeltColors[0] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0x80, 0, 0);
+    gaPanelBeltColors[1] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0x80, 0);
+    gaPanelBeltColors[2] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0, 0x80);
+    gaPanelBeltColors[3] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0x80, 0x80, 0);
 }
 
 void __stdcall PANEL_ShowRunButtonTooltip() {
@@ -614,7 +614,7 @@ void __stdcall PANEL_ShowRunButtonTooltip() {
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyLine);
     }
 
-    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, ui::ScreenSizeX / 2 - 0x91, Inv::ScreenSizeY - 0x17, 0, 1);
+    D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltip, ui::ScreenSizeX / 2 - 0x91, Inv::ScreenSizeY - 0x17, 0, 1);
 }
 
 static BOOL PANEL_IsMouseInRunButton(int32_t nMouseX, int32_t nMouseY) {
@@ -664,9 +664,9 @@ void __stdcall PANEL_DrawStaminaBar() {
     int32_t nMaxStamina;
     nMaxStamina = D2Common::Stats::StatsEx::STATLIST_GetMaxStaminaFromUnit(pUnit);
     if (!gbyPanelStaminaColorLow) {
-      gbyPanelStaminaColorLow = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0xff, 0, 0);
-      gbyPanelStaminaColorNormal = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0xf4, 0xc0, 0x4c);
-      gbyPanelStaminaColorBlue = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0, 0xff);
+      gbyPanelStaminaColorLow = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xff, 0, 0);
+      gbyPanelStaminaColorNormal = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xf4, 0xc0, 0x4c);
+      gbyPanelStaminaColorBlue = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0, 0xff);
     }
 
     uint32_t byBarColor = gbyPanelStaminaColorNormal;
@@ -714,7 +714,7 @@ void __stdcall PANEL_DrawStaminaBar() {
     }
 
     D2Lang::Unicode::UNISYS::sprintf(100, wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1044), nCurStaminaUnits, nMaxStaminaUnits);
-    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, ui::ScreenSizeX / 2 - 0x4c, Inv::ScreenSizeY - 0x34, nCurStamina, 1);
+    D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltip, ui::ScreenSizeX / 2 - 0x4c, Inv::ScreenSizeY - 0x34, nCurStamina, 1);
 }
 
 static BOOL PANEL_IsMouseInMenuButton(int32_t nMouseX, int32_t nMouseY) {
@@ -907,7 +907,7 @@ void __stdcall PANEL_DrawExperienceBar() {
       }
     }
 
-    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, gnBeltTooltipX, gnBeltTooltipY, 0, 1);
+    D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltip, gnBeltTooltipX, gnBeltTooltipY, 0, 1);
 }
 
 void __stdcall PANEL_DrawBeltSlots(int32_t nFrameNumber) {
@@ -1193,16 +1193,16 @@ void __stdcall PANEL_DrawPanelLayout() {
 
       D2Lang::Unicode::UNISYS::sprintf(100, wszHpFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x1045), nLife, nMaxLife);
       D2Lang::Unicode::UNISYS::toUnicode(wszHpText, wszHpFormatted);
-      const int nHalfWidth = D2Win::Src::D2WinFont::DRAW_text0(wszHpText) / 2;
-      D2Win::Src::D2WinFont::DRAW_text(wszHpText, 0x41 - nHalfWidth, Inv::ScreenSizeY - 0x5f, 0, 0);
+      const int nHalfWidth = D2Win::Src::D2WinFont::DrawText0(wszHpText) / 2;
+      D2Win::Src::D2WinFont::D2WinFontDrawText(wszHpText, 0x41 - nHalfWidth, Inv::ScreenSizeY - 0x5f, 0, 0);
     }
 
     if (bShowmpText || nMouseX >= ui::ScreenSizeX - 0x6f && nMouseX <= ui::ScreenSizeX - 0x1f && nMouseY >= Inv::ScreenSizeY - 0x4b && nMouseY <= Inv::ScreenSizeY - 0xf) {
       int nMana = PANEL_GetSmoothedStatValue(UNITSTAT_mana) >> 8;
       D2Lang::Unicode::UNISYS::sprintf(100, wszMpFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x1046), nMana, D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pPlayer) >> 8);
       D2Lang::Unicode::UNISYS::toUnicode(wszMpText, wszMpFormatted);
-      const int nHalfWidth = D2Win::Src::D2WinFont::DRAW_text0(wszMpText) / 2;
-      D2Win::Src::D2WinFont::DRAW_text(wszMpText, ui::ScreenSizeX - nHalfWidth - 0x50, Inv::ScreenSizeY - 0x5f, 0, 0);
+      const int nHalfWidth = D2Win::Src::D2WinFont::DrawText0(wszMpText) / 2;
+      D2Win::Src::D2WinFont::D2WinFontDrawText(wszMpText, ui::ScreenSizeX - nHalfWidth - 0x50, Inv::ScreenSizeY - 0x5f, 0, 0);
     }
 }
 
@@ -1225,9 +1225,9 @@ void __stdcall PANEL_DrawLife() {
     }
 
     if (ui::GetUIFlag(UI_MINIPANEL)) {
-      D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1048), ui::ScreenSizeX / 2 - 1, Inv::ScreenSizeY - 0x27, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1048), ui::ScreenSizeX / 2 - 1, Inv::ScreenSizeY - 0x27, 0, 1);
     } else {
-      D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1047), ui::ScreenSizeX / 2 - 1, Inv::ScreenSizeY - 0x27, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1047), ui::ScreenSizeX / 2 - 1, Inv::ScreenSizeY - 0x27, 0, 1);
     }
 }
 
@@ -1659,7 +1659,7 @@ void __stdcall PANEL_DrawGoldAmount() {
 
     if (nMouseX >= ui::ScreenSizeX / 2 - 0x92 && nMouseX <= ui::ScreenSizeX / 2 - 0x17 && nMouseY >= Inv::ScreenSizeY - 0x2b && nMouseY <= Inv::ScreenSizeY - 0x22) {
       D2Lang::Unicode::UNISYS::sprintf(100, awsTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1043), nCurrentExp, nNextLevelExp);
-      D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(awsTooltip, ui::ScreenSizeX / 2 - 0x92, Inv::ScreenSizeY - 0x33, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(awsTooltip, ui::ScreenSizeX / 2 - 0x92, Inv::ScreenSizeY - 0x33, 0, 1);
     }
     if (!nBarWidth) {
       return;
@@ -1806,10 +1806,10 @@ void __stdcall PANEL_DrawBottomPanel() {
               PANEL_InitBeltColors();
             }
           } else {
-            gaPanelBeltColors[0] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0x80, 0, 0);
-            gaPanelBeltColors[1] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0x80, 0);
-            gaPanelBeltColors[2] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0, 0x80);
-            gaPanelBeltColors[3] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0x80, 0x80, 0);
+            gaPanelBeltColors[0] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0x80, 0, 0);
+            gaPanelBeltColors[1] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0x80, 0);
+            gaPanelBeltColors[2] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0, 0x80);
+            gaPanelBeltColors[3] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0x80, 0x80, 0);
             D2Common::DATATBLS::BeltsTbls::GetInvRectFromBeltsTxt(gnBeltPanelState, Inv::nScreenMode, aRectRed, nBeltState);
             nDrawY = aRectRed[0];
             nRectYorW = aRectRed[2];
@@ -1831,17 +1831,17 @@ void __stdcall PANEL_DrawBottomPanel() {
                 pwsKeyDesc = CmdTbl::CMD_GetKeyDescForCommand(gaaBeltSlotHotkeyCommands[nSlotIndex], 1);
                 D2Lang::Unicode::UNISYS::strcpy(awsHotkeyText, pwsKeyDesc);
                 nRectXorLen = D2Lang::Unicode::UNISYS::strlen(awsHotkeyText);
-                nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(awsHotkeyText);
+                nTextWidth = D2Win::Src::D2WinFont::DrawText0(awsHotkeyText);
                 if (nTextWidth > 0x1c) {
                   pwsKeyDesc = awsHotkeyText + nRectXorLen;
                   do {
                     *pwsKeyDesc = L'\0';
                     pwsKeyDesc--;
-                    nRectXorLen = D2Win::Src::D2WinFont::DRAW_text0(awsHotkeyText);
+                    nRectXorLen = D2Win::Src::D2WinFont::DrawText0(awsHotkeyText);
                   } while (nRectXorLen > 0x1c);
                 }
 
-                D2Win::Src::D2WinFont::DRAW_text(awsHotkeyText, aRectItem[0] + 2, aRectItem[3] - 2, 4, 0);
+                D2Win::Src::D2WinFont::D2WinFontDrawText(awsHotkeyText, aRectItem[0] + 2, aRectItem[3] - 2, 4, 0);
               }
             }
           }

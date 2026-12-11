@@ -1042,7 +1042,7 @@ void __fastcall DIALOG_DrawBackground(D2DialogStrc * pDialog) {
             }
           }
 
-          D2Win::Src::D2WinFont::DRAW_text(pDialog->aStringData[nStringIdx].szString, nBottom, nColor_lcl, nFont, 0);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(pDialog->aStringData[nStringIdx].szString, nBottom, nColor_lcl, nFont, 0);
           nYAccum += pDialog->aStringData[nStringIdx].nYPos;
           nStringIdx++;
         } while (nStringIdx < pDialog->nSubCounter);
@@ -1098,7 +1098,7 @@ void __fastcall DIALOG_SetHighlightStyle(D2DialogStrc * pDialog, int32_t nStyle)
 static void DIALOG_CenterStringLine(D2DialogStrc * pDialog, int32_t nIndex) {
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(pDialog->aStringData[nIndex].nFont);
-    int32_t nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pDialog->aStringData[nIndex].szString);
+    int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(pDialog->aStringData[nIndex].szString);
     int nBgWidth = pDialog->nBackgroundWidth;
     if (nTextWidth >= nBgWidth) {
       pDialog->aStringData[nIndex].nXOffset = 0;
@@ -1121,7 +1121,7 @@ void __fastcall DIALOG_RecalculateLayout(D2DialogStrc * pDialog) {
     int32_t nFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     int nNonClickableCount = 0;
     for (int i = 0; i < pDialog->nSubCounter; i++) {
-      int32_t nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pDialog->aStringData[i].szString);
+      int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(pDialog->aStringData[i].szString);
       if (nTextWidth > nMaxTextWidth) {
         nMaxTextWidth = nTextWidth;
       }

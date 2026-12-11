@@ -42,13 +42,13 @@ void thunk__strstr(char * szText1, char * szText2) {
 
 uint32_t MAINMENU_ShowBnetConnectionError() {
     D2ControlStrc* pDVar1 = MainMenus::FORMS_CreateAnyFormFromList(0xde);
-    D2Win::Src::D2WinMain::FORMS_SetGlobalFormImage(pDVar1, 1);
+    D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pDVar1, 1);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pDVar1, 1);
     pDVar1 = MainMenus::FORMS_CreateAnyFormFromList(0xfd);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pDVar1, 1);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromList(0xfe);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
-    D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(pTextBox, "Can\'t connect to Battle.Net. Try again later.");
+    D2Win::Src::D2WinTextBox::SetTextFromAnsiSimple(pTextBox, "Can\'t connect to Battle.Net. Try again later.");
     return 1;
 }
 
@@ -84,7 +84,7 @@ BOOL __stdcall MAINMENU_ConnectViaTCPIPAndSelectChar(D2ControlMsg * pControlMsg)
     if (!bHasSaveFiles) {
       MainMenus::UIMENU_CreateHeroSinglePlayer();
     } else {
-      D2Sound::Src::D2SoundFast::SOUND_FadeOutAllSoundEffects();
+      D2Sound::Src::D2SoundFast::FadeOutAllSoundEffects();
       MainMenus::FORMS_DestroyLists();
       CharSel::UIMENU_CharacterSelectAllGameTypes();
     }
@@ -94,7 +94,7 @@ BOOL __stdcall MAINMENU_ConnectViaTCPIPAndSelectChar(D2ControlMsg * pControlMsg)
 
 BOOL __stdcall MAINMENU_OnPressSkipEmailAddress(D2ControlStrc * pControl) {
     Launcher::gpBNetCallbacks->pfnSendSetEmail("");
-    D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+    D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
 

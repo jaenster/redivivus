@@ -122,7 +122,7 @@ void __fastcall CLIENT_SetScreenResolution(DWORD RequestedScreenModeMaybe) {
     UI::SpellSel::WindowSizeX = UI::ui::ScreenSizeX;
     UI::ui::WindowSizeY = UI::Inv::ScreenSizeY - 0x28;
     gbScreenResolutionChangeInitInProgress = UI::ui::ScreenSizeX;
-    D2Win::D2GFX::D2GFX_SetVideoMode(RequestedScreenModeMaybe);
+    D2Win::D2GFX::SetVideoMode(RequestedScreenModeMaybe);
     uint32_t nBorderType = UI::Path::DRAW_GetTypeOfBorder();
     UI::Path::TypeOfUiOverlayOverWorld(nBorderType);
     UI::Automap::AUTOMAP_CenterOnPlayer(1);

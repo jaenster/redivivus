@@ -104,7 +104,7 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 004c0550	D2Client::UI::ui::UI_HandleHoradricCubePacket	D2Client/UI/ui	object	ebx	D2Client/GAME/SCmd:1		
 004db7b0	D2Client::Engine::GfxUtil::GFXUTIL_BuildCofParams	D2Client/Engine/GfxUtil	object	eax+ecx+edx	D2Client/D2Client:5	.\ENGINE\GfxUtil.cpp	
 004f5570	D2gfx::D2GFX::GetWindowSizeByResolutionMode	D2gfx/D2GFX	object	ebx+edi	D2Win/Src/D2WinMain:2		
-00515950	D2Sound::Src::D2SoundSmp::SOUNDSMP_Set3DPosition	D2Sound/Src/D2SoundSmp	convention	ecx	D2Client/GAME/Sound:1		
+00515950	D2Sound::Src::D2SoundSmp::Set3DPosition	D2Sound/Src/D2SoundSmp	convention	ecx	D2Client/GAME/Sound:1		
 00517df5	D2FILE_CleanupCryptHandles	Storm/_unnamespaced	object	ebx	Bnclient/Bnclient:1		
 00517fd0	Bnclient::BNGatewayAccess::Nth	Bnclient/BNGatewayAccess	convention	ecx			
 00518190	Bnclient::BNGatewayAccess::GetGatewayList	Bnclient/BNGatewayAccess	convention	ecx		.\BNetGW.cpp	

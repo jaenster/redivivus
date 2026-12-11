@@ -27,14 +27,14 @@ BOOL __fastcall Draw(::D2WinPopup * pPopup);
 void __stdcall D2WinPopup();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
-// Destroys the global popup control if it exists. Calls FORMS_DestroyControl and clears the global pointer.
-BOOL __stdcall D2WINPOPUP_Destroy();
+// Destroys the global popup control if it exists. Calls FormsFreeControl and clears the global pointer.
+BOOL __stdcall Free();
 // Returns TRUE if the popup control exists, is of type FORM_Popup (0xb), is active (state & 4), and is visible (state & 1). Used to check if popup is ready for interaction.
-BOOL __stdcall D2WINPOPUP_IsActiveAndVisible();
+BOOL __stdcall IsActiveAndVisible();
 // Adds a message entry to the popup. Validates message count (max 8), copies 132-byte message data into next slot, calculates text width using font 1, updates popup width/height. Returns TRUE on success.
-BOOL __stdcall D2WINPOPUP_AddMessage(struct D2WinPopupEntry * pEntry);
+BOOL __stdcall AddMessage(struct D2WinPopupEntry * pEntry);
 // Handles click event on popup. Validates popup state, checks if a message is selected (nSelectedIndex != -1), retrieves callback function pointer for selected message, executes callback if present.
-BOOL __stdcall D2WINPOPUP_HandleClick(struct D2UIMouseMsgStrc * pMsg);
+BOOL __stdcall HandleClick(struct D2UIMouseMsgStrc * pMsg);
 #endif // D2_MODULE_D2Win
 
 } // namespace D2Win::Src::D2WinPopup

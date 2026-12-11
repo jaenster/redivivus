@@ -1171,7 +1171,7 @@
         "toUnicode",
         "SetAndReturnLastFont",
         "strlen",
-        "DRAW_text0"
+        "DrawText0"
       ],
       "usedTypes": [
         "D2UnitStrc",

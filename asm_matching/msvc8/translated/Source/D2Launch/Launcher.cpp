@@ -103,7 +103,7 @@ int __stdcall LAUNCHER_CheckRevisionAndShowDialog(int nFrameIndex) {
       }
     }
 
-    D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+    D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
 
@@ -112,7 +112,7 @@ int __stdcall LAUNCHER_HandleBnetConnect_1(int nFrameIndex) {
     uint32_t dwResponseCtx;
     BOOL bIsConnected = gpBNetCallbacks->pfnWaitForCreateAccountResponse(&dwResponseCtx);
     if (bIsConnected) {
-      D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+      D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     }
     if (!gnBusyFlag) {
       bIsConnected = gpBNetCallbacks->pfnIsSocketConnected();
@@ -125,7 +125,7 @@ int __stdcall LAUNCHER_HandleBnetConnect_1(int nFrameIndex) {
     }
 
     gpBNetCallbacks->pfnDisconnect();
-    D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+    D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
 
@@ -134,7 +134,7 @@ int __stdcall LAUNCHER_PumpChangePasswordResponse(int nFrameIndex) {
     uint32_t dwResponseCtx;
     BOOL bIsConnected = gpBNetCallbacks->pfnWaitForChangePasswordResponse(&dwResponseCtx);
     if (bIsConnected) {
-      D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+      D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     }
     if (!gnBusyFlag) {
       bIsConnected = gpBNetCallbacks->pfnIsSocketConnected();
@@ -147,7 +147,7 @@ int __stdcall LAUNCHER_PumpChangePasswordResponse(int nFrameIndex) {
     }
 
     gpBNetCallbacks->pfnDisconnect();
-    D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag();
+    D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
 
@@ -479,7 +479,7 @@ uint32_t __stdcall CLIENT_ConnectToBattleNet() {
         PostMessage(D2gfx::D2GFX::GetHwnd(), 0x10, 0, 0);
         return 0;
 #else
-        D2Win::D2GFX::D2GFX_ShutdownSpriteCacheAndWindow();
+        D2Win::D2GFX::ShutdownSpriteCacheAndWindow();
         gpBNetCallbacks->pfnDisconnect();
         gnBNetConnectInProgress = 0;
         pGatewayAccess = (D2BNetGatewayAccessStr*)gpBNetCallbacks->pfnBnetLoadAndReturn();

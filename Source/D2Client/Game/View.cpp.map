@@ -253,7 +253,7 @@
       "namespace": "D2Client::GAME::View",
       "calledFunctions": [
         "VIEW_InitLookupTables",
-        "D2WINPAL_CopyPalette",
+        "CopyPalette",
         "VIEW_AllocPalettePointerTable",
         "VIEW_AllocByteTable",
         "VIEW_AllocPalettePointerTable2",
@@ -629,7 +629,7 @@
         "SEED_InitDefault",
         "SEED_GenerateRandomSeed",
         "InitSeed_Param_666",
-        "D2GFX_GetColorFromCurrentPallete",
+        "GetColorFromCurrentPallete",
         "VIEW_GenerateRandomViewParams",
         "DrawLine",
         "GetTickCount"
@@ -927,7 +927,7 @@
       "namespace": "D2Client::Sound",
       "calledFunctions": [
         "SOUND_IsDirectSoundAvailable",
-        "SOUND_GetPrimaryBufferModeFlag"
+        "GetPrimaryBufferModeFlag"
       ],
       "dh": "6bed95b1"
     },
@@ -943,7 +943,7 @@
       "namespace": "D2Client::Sound",
       "calledFunctions": [
         "SOUND_IsEaxAvailable",
-        "SOUND_GetSound3DFlag"
+        "GetSound3DFlag"
       ],
       "dh": "b2aeaeb5"
     }

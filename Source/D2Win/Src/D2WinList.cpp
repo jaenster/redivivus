@@ -51,7 +51,7 @@ DC6 * gpPentSpinCursorDC6 = 0; D2_GLOBAL_GUARD(gpPentSpinCursorDC6, "gpPentSpinC
 namespace D2Win::Src::D2WinList {
 
 // 1.14d mac: 00049f3e
-BOOL __fastcall FORMS_DestroyD2WinList(::D2WinList * pList) {
+BOOL __fastcall FormsFreeD2WinList(::D2WinList * pList) {
     D2WinListEntry* pNextEntry;
     if (pList->sControl.neD2FormType != FORM_List) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x80);
@@ -65,11 +65,11 @@ BOOL __fastcall FORMS_DestroyD2WinList(::D2WinList * pList) {
       pEntry = pNextEntry;
     }
 
-    return D2WinMain::FORMS_DestroyControl(&pList->sControl);
+    return D2WinMain::FormsFreeControl(&pList->sControl);
 }
 
 // Adds item to D2WinList control. Allocates 0x224 byte entry, copies text (max 256 chars), calculates text width, updates max list width. Appends to linked list or prepends based on bPrepend flag. Updates item count and optional selection index.
-void __fastcall D2WINLIST_AddListItem(::D2WinList * pList, uint16_t * wszText, fpListEntryCallback nItemData, uint8_t bItemFlags, int32_t nUserData, int32_t bPrepend, int32_t bSelect) {
+void __fastcall AddListItem(::D2WinList * pList, uint16_t * wszText, fpListEntryCallback nItemData, uint8_t bItemFlags, int32_t nUserData, int32_t bPrepend, int32_t bSelect) {
     int nTextHeight;
     int pTextWidth;
     int32_t nLine;
@@ -90,7 +90,7 @@ void __fastcall D2WINLIST_AddListItem(::D2WinList * pList, uint16_t * wszText, f
       }
 
       D2Lang::Unicode::UNISYS::strcpy(pNewEntry->wszText, wszText);
-      D2WinFont::TEXT_CalcTextDimensions(wszText, &pTextWidth, &nTextHeight);
+      D2WinFont::TextCalcTextDimensions(wszText, &pTextWidth, &nTextHeight);
       pTextWidth += 8;
       if (pTextWidth > pList->sEntriesControl.nMaxTextWidth) {
         pList->sEntriesControl.nMaxTextWidth = pTextWidth;
@@ -136,7 +136,7 @@ void __fastcall D2WINLIST_AddListItem(::D2WinList * pList, uint16_t * wszText, f
 
 // Returns the position of pSelectedEntry in the entry chain (pNext), or -1 when nothing is selected; halts (D2WinList.cpp line 210, ptListData->eType == D2WIN_LIST) on a non-list control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __fastcall D2WINLIST_GetSelectedIndex(::D2WinList * pList) {
+int __fastcall GetSelectedIndex(::D2WinList * pList) {
     if (pList->sControl.neD2FormType != FORM_List) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd2);
       exit(-1);
@@ -162,7 +162,7 @@ int __fastcall D2WINLIST_GetSelectedIndex(::D2WinList * pList) {
 
 // Returns entry nIndex of the list (walks pNext from pFirstEntry), or NULL; halts (D2WinList.cpp line 229, eType == D2WIN_LIST) on a non-list control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-D2WinListEntry * __fastcall D2WINLIST_GetEntryByIndex(::D2WinList * pList, int nIndex) {
+D2WinListEntry * __fastcall GetEntryByIndex(::D2WinList * pList, int nIndex) {
     if (pList->sControl.neD2FormType != FORM_List) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5);
       exit(-1);
@@ -186,9 +186,9 @@ D2WinListEntry * __fastcall D2WINLIST_GetEntryByIndex(::D2WinList * pList, int n
     return pDVar1;
 }
 
-// Returns the list's item count (+0x50 sEntriesControl.nItemCount, incremented by D2WINLIST_AddListItem); halts (D2WinList.cpp line 248, eType == D2WIN_LIST) on a non-list control.
+// Returns the list's item count (+0x50 sEntriesControl.nItemCount, incremented by AddListItem); halts (D2WinList.cpp line 248, eType == D2WIN_LIST) on a non-list control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __fastcall D2WINLIST_GetItemCount(::D2WinList * pList) {
+int __fastcall GetItemCount(::D2WinList * pList) {
     if (pList->sControl.neD2FormType != FORM_List) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf8);
       exit(-1);
@@ -198,7 +198,7 @@ int __fastcall D2WINLIST_GetItemCount(::D2WinList * pList) {
 }
 
 // Loads pentagram spinner cursor for list scrolling. Loads DC6 from DATA\GLOBAL\UI\CURSOR\Pentspin and stores in global gpPentSpinCursorDC6. Errors if already loaded.
-void __stdcall D2WINLIST_LoadPentSpinCursor() {
+void __stdcall LoadPentSpinCursor() {
     char szPentSpinCursorPath[260];
     if (gpPentSpinCursorDC6) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x103);
@@ -206,12 +206,12 @@ void __stdcall D2WINLIST_LoadPentSpinCursor() {
     }
 
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPentSpinCursorPath, "%s\\UI\\CURSOR\\Pentspin", "DATA\\GLOBAL");
-    gpPentSpinCursorDC6 = D2WinArchive::IMAGE_LoadDC6(szPentSpinCursorPath, 0);
+    gpPentSpinCursorDC6 = D2WinArchive::ImageLoadDC6(szPentSpinCursorPath, 0);
 }
 
 // Frees pentagram spinner cursor. Releases DC6 at gpPentSpinCursorDC6 and sets to NULL.
-void __stdcall D2WINLIST_FreePentSpinCursor() {
-    D2WinArchive::IMAGE_FreeImage(gpPentSpinCursorDC6);
+void __stdcall FreePentSpinCursor() {
+    D2WinArchive::ImageFreeImage(gpPentSpinCursorDC6);
     gpPentSpinCursorDC6 = 0;
 }
 
@@ -251,7 +251,7 @@ BOOL __fastcall Draw(::D2WinList * pList) {
         D2gfx::D2GFX::DrawImage(&sGfxData, nRightX, nCursorY, -1, DRAW_SOLID, nullptr);
       }
 
-      D2WinFont::DRAW_text(pEntry->wszText, nTextX, nY, 0, 0);
+      D2WinFont::D2WinFontDrawText(pEntry->wszText, nTextX, nY, 0, 0);
       pEntry->nLeft = pList->sControl.dwPosX;
       pEntry->nRight = pList->sControl.dwSizeX + pEntry->nLeft;
       pEntry->nTop = nY - pList->sEntriesControl.nRowPadding - pList->sEntriesControl.nFontHeight;
@@ -342,7 +342,7 @@ BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
 
     switch (pControlMsg->wParam) {
       case 0xd: {
-        D2WinMain::D2WINMAIN_SetFocusedControl(nullptr);
+        D2WinMain::SetFocusedControl(nullptr);
         fpListEntryCallback pfnOnActivate = pList->sEntriesControl.pSelectedEntry->pfnOnActivate;
         if (pfnOnActivate) {
           return pfnOnActivate(pControlMsg);
@@ -378,7 +378,7 @@ BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
           }
         }
 
-        D2WinMain::D2WINMAIN_SetFocusedControl(nullptr);
+        D2WinMain::SetFocusedControl(nullptr);
         return 1;
       }
       case 0x28: {
@@ -403,7 +403,7 @@ BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
           }
         }
 
-        D2WinMain::D2WINMAIN_SetFocusedControl(nullptr);
+        D2WinMain::SetFocusedControl(nullptr);
         return 1;
       }
     }
@@ -488,7 +488,7 @@ static_assert(sizeof(void*) != 4 || sizeof(D2WinListItemDefStrc) == 0x10, "list 
 
       int nTextWidth;
       int nTextHeight;
-      D2WinFont::TEXT_CalcTextDimensions(wszLocaleStr, &nTextWidth, &nTextHeight);
+      D2WinFont::TextCalcTextDimensions(wszLocaleStr, &nTextWidth, &nTextHeight);
       nTextWidth += 8;
       if (nTextWidth > pList->sEntriesControl.nMaxTextWidth) {
         pList->sEntriesControl.nMaxTextWidth = nTextWidth;
@@ -519,7 +519,7 @@ static_assert(sizeof(void*) != 4 || sizeof(D2WinListItemDefStrc) == 0x10, "list 
 
     D2WinFont::SetAndReturnLastFont(1);
     pList->sEntriesControl.pSelectedEntry = pList->sEntriesControl.pFirstEntry;
-    D2WinMain::FORMS_AddControlToGlobalList(&pList->sControl);
+    D2WinMain::FormsAddControlToGlobalList(&pList->sControl);
     return pList;
 }
 

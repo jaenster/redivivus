@@ -87,80 +87,80 @@ namespace D2Win::Src::D2WinMain {
 
 // Function declarations
 // Sets gnWindowInitState background DC6 pointer, returns 1
-BOOL __stdcall D2WINMAIN_SetBackgroundDC6(struct DC6 * pBackgroundDC6);
+BOOL __stdcall SetBackgroundDC6(struct DC6 * pBackgroundDC6);
 // Sets gpCursorDC6 cursor DC6 pointer, returns 1
-BOOL __stdcall D2WINMAIN_SetCursorDC6(struct DC6 * pCursorDC6);
+BOOL __stdcall SetCursorDC6(struct DC6 * pCursorDC6);
 // Sets gpfnExitCallback exit callback function pointer
-void __stdcall D2WINMAIN_SetExitCallback(pfnVoidNoArgCallback pfnExitCallback);
+void __stdcall SetExitCallback(pfnVoidNoArgCallback pfnExitCallback);
 // Clears gbMessageLoopActive message loop flag to 0, returns 1
-BOOL __stdcall D2WINMAIN_ClearMessageLoopFlag();
+BOOL __stdcall ClearMessageLoopFlag();
 // Sets control field at offset +4 to specified value, returns 1
-BOOL __stdcall D2WINMAIN_SetControlField4(struct D2ControlStrc * pControl, struct DC6 * dwValue);
+BOOL __stdcall SetControlField4(struct D2ControlStrc * pControl, struct DC6 * dwValue);
 // Sets pFormSecond to the specified control, defocusing previous control if different
-BOOL __stdcall D2WINMAIN_SetFocusedControl(struct D2ControlStrc * pControl);
-struct D2ControlStrc * __stdcall FORMS_CreateAnyForm(struct FORMS_PredefinedFormStrc * pForm);
-BOOL __stdcall FORMS_DestroyAnyForm(struct D2ControlStrc * * pForm);
+BOOL __stdcall SetFocusedControl(struct D2ControlStrc * pControl);
+struct D2ControlStrc * __stdcall FormsCreateAnyForm(struct FORMS_PredefinedFormStrc * pForm);
+BOOL __stdcall FormsFreeAnyForm(struct D2ControlStrc * * pForm);
 // Sets or clears bit 0 of control flags (offset +8), controlling visibility/enabled state
-void __fastcall D2WINMAIN_SetControlVisible(struct D2ControlStrc * pControl, BOOL bVisible);
+void __fastcall SetControlVisible(struct D2ControlStrc * pControl, BOOL bVisible);
 // Returns bit 0 of control flags (offset +8), checking visibility/enabled state. Halts on null pointer.
-BOOL __fastcall D2WINMAIN_GetControlVisible(struct D2ControlStrc * pControl);
+BOOL __fastcall GetControlVisible(struct D2ControlStrc * pControl);
 // Sets (bActive != 0) or clears bit 2 (gadwBitMasks[2] = 4) of pControl->dwState (+0x8); halts (line 844) on NULL.
 // Every control constructor sets this bit and every control Draw/Push/Key/Mouse handler skips the control while it is clear, so it is the active flag (drawn and takes input), not a disabled flag.
 // Provenance: asm 004f9740..004f9779; set at creation e.g. 005012d3 (D2WinButton), tested e.g. 005010c1 (button Push), 004fbf71 (textbox Draw).
-void __fastcall D2WINMAIN_SetControlActive(struct D2ControlStrc * pControl, BOOL bActive);
+void __fastcall SetControlActive(struct D2ControlStrc * pControl, BOOL bActive);
 // Tests if the current mouse position (gptMouse) is inside the specified RECT using PtInRect
-BOOL __stdcall D2WINMAIN_TestMouseInRect(RECT * pRect);
-void __stdcall RENDERER_DrawOutOfGameScene();
+BOOL __stdcall TestMouseInRect(RECT * pRect);
+void __stdcall RendererDrawOutOfGameScene();
 // Sets gbCursorVisible cursor visibility flag
-void __stdcall D2WINMAIN_SetCursorVisible(BOOL bVisible);
+void __stdcall SetCursorVisible(BOOL bVisible);
 void __stdcall SetUnsetFlag0x08(struct D2ControlStrc * pControl, int32_t bSet);
 // Sets pFormFourth global to the specified control
-void __stdcall CONTROL_SetEscapeButton(struct D2ControlStrc * pButton);
-BOOL __stdcall FORMS_SetGlobalFormImage(struct D2ControlStrc * pControl, int32_t nInitialFormState);
+void __stdcall ControlSetEscapeButton(struct D2ControlStrc * pButton);
+BOOL __stdcall FormsSetGlobalFormImage(struct D2ControlStrc * pControl, int32_t nInitialFormState);
 // Returns first element from linked list (dereferences pointer if non-null)
-eD2FormType __stdcall CONTROL_GetType(struct D2ControlStrc * pControl);
-BOOL __stdcall D2GFX_PreSetupBeforeCreatingWindow(HINSTANCE hInstance, eD2RendererMode eRenderedMode, BOOL bWindowed, BOOL bDontUseCompression);
+eD2FormType __stdcall ControlGetType(struct D2ControlStrc * pControl);
+BOOL __stdcall PreSetupBeforeCreatingWindow(HINSTANCE hInstance, eD2RendererMode eRenderedMode, BOOL bWindowed, BOOL bDontUseCompression);
 BOOL __stdcall FreeInGameGFX();
 BOOL __stdcall MessagePump(pfnFramePump pfnFrameCallback);
 // @sourcefile .\Src\D2WinMain.cpp
 void __stdcall TakeScreenshot();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
-BOOL __stdcall D2WINMAIN_ClearCurrentRenderedFunctions();
-::D2WinEditBox * __stdcall FORMS_GetFormTextAndEditBox();
-BOOL __stdcall FORMS_AddControlToGlobalList(struct D2ControlStrc * pControl);
-BOOL __fastcall FORMS_AppendFormToDestroyQueue(struct D2ControlStrc * pControl);
+BOOL __stdcall ClearCurrentRenderedFuncs();
+::D2WinEditBox * __stdcall FormsGetFormTextAndEditBox();
+BOOL __stdcall FormsAddControlToGlobalList(struct D2ControlStrc * pControl);
+BOOL __fastcall FormsAppendFormToDestroyQueue(struct D2ControlStrc * pControl);
 // @sourcefile .\Src\D2WinMain.cpp
-BOOL __stdcall D2WINMAIN_FreeLeadingFormControls();
-BOOL __stdcall FORMS_DestroyControl(struct D2ControlStrc * pControl);
-// Returns pControl->dwState & gadwBitMasks[2], the active bit D2WINMAIN_SetControlActive sets; halts (line 858) on NULL.
+BOOL __stdcall FreeLeadingFormControls();
+BOOL __stdcall FormsFreeControl(struct D2ControlStrc * pControl);
+// Returns pControl->dwState & gadwBitMasks[2], the active bit SetControlActive sets; halts (line 858) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-BOOL __fastcall D2WINMAIN_IsControlActive(struct D2ControlStrc * pControl);
-uint32_t __stdcall FORMS_GetFormTextAndEditBox_Unref_004f97d0();
+BOOL __fastcall IsControlActive(struct D2ControlStrc * pControl);
+uint32_t __stdcall FormsGetFormTextAndEditBox2();
 void __stdcall DrawCursorOOG();
-void __stdcall DRAW_UI_Sprites();
+void __stdcall DrawUISprites();
 LRESULT __stdcall WndProc(HWND hWnd, uint32_t uMsg, WPARAM nWParam, LPARAM lParam);
-int __fastcall Unreferenced_004f9b30(struct D2ControlStrc * pControl);
-void __stdcall INPUT_FormKeyHandler(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_FormKeyDownHandler(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_CtrlKeyDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_CtrlKeyUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall D2WIN_HandleSystemCommand(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall D2WIN_HandleActivation(struct D2UIMouseMsgStrc * pMsg);
+int __fastcall IsControlInFormList(struct D2ControlStrc * pControl);
+void __stdcall InputFormKeyHandler(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputFormKeyDownHandler(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputCtrlKeyDown(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputCtrlKeyUp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall HandleSystemCommand(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall HandleActivation(struct D2UIMouseMsgStrc * pMsg);
 // @sourcefile .\Src\D2WinMain.cpp
-void __fastcall D2WIN_TakeThrottledScreenshot(LPCSTR szFileName);
-void __stdcall D2WIN_ToggleMusicOptions(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_FormMouseWheel(struct D2UIMouseMsgStrc * pMsg);
+void __fastcall TakeThrottledScreenshot(LPCSTR szFileName);
+void __stdcall ToggleMusicOptions(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputFormMouseWheel(struct D2UIMouseMsgStrc * pMsg);
 // Returns gnWinMainState global value
-uint32_t __stdcall D2WINMAIN_IsMouseButtonDown();
+uint32_t __stdcall IsMouseButtonDown();
 // Returns pFormImage global control pointer
-struct D2ControlStrc * __stdcall D2WINMAIN_GetFormImage();
-void __stdcall D2WIN_HandleCursorHide(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall D2WIN_HandleMouseLeave(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall MOUSE_CaptureMousePosition(struct D2UIMouseMsgStrc * phWnd);
-void __stdcall INPUT_FormEscapeKey(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall D2WIN_TakeScreenshotMsgHandler(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall INPUT_FormMouseHandler(struct D2UIMouseMsgStrc * pMsg);
+struct D2ControlStrc * __stdcall GetFormImage();
+void __stdcall HandleCursorHide(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall HandleMouseLeave(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall MouseCaptureMousePosition(struct D2UIMouseMsgStrc * phWnd);
+void __stdcall InputFormEscapeKey(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall TakeScreenshotMsgHandler(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputFormMouseHandler(struct D2UIMouseMsgStrc * pMsg);
 #endif // D2_MODULE_D2Win
 // 2 internal functions (defined in .cpp)
 

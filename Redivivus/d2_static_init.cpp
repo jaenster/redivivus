@@ -166,11 +166,11 @@ extern "C" __attribute__((constructor(200))) void D2RunCppStaticInitializers() {
     D2Trace("staticinit[46] 006cae10");
     D2gfx::D2GFX::StaticInitGpszWindowTitle();
     D2Trace("staticinit[47] 006cae20");
-    D2Win::Src::D2WinFont::StaticInit_DisplayedTooltip();
+    D2Win::Src::D2WinFont::StaticInitDisplayedTooltip();
     D2Trace("staticinit[48] 006cae40");
-    D2Win::Src::D2WinFont::StaticInit_gwFontHeightDefault();
+    D2Win::Src::D2WinFont::StaticInitGwFontHeightDefault();
     D2Trace("staticinit[49] 006cae50");
-    D2Win::Src::D2WinFont::StaticInit_gnFontTableCharWidthCache();
+    D2Win::Src::D2WinFont::StaticInitGnFontTableCharWidthCache();
     D2Trace("staticinit[50] 006cae5f");
     // Renamed in Ghidra once the 12-byte list head at 0072fa14 was identified as the
     // fault-handler list (server v892). This file is hand-written, so the new name has

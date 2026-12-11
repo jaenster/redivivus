@@ -443,7 +443,7 @@
         "GetUseDirectCommand",
         "SFileOpenFileEx",
         "GetTickCount",
-        "SOUNDSMP_SetGlobalVolume",
+        "SetGlobalVolume",
         "exit",
         "DrawBinkVideoFrame"
       ],

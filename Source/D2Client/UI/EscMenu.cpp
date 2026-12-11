@@ -58659,7 +58659,7 @@ void __fastcall UI_SLIDER_ApplyMasterVolumeFromSlider(D2EscMenuItemStrc * pItem,
 
 // 1.14d mac: 000dc8cc
 void __fastcall UI_SLIDER_ApplyMasterVolume(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
-    int nCurrentVolume = D2Sound::Src::D2SoundFast::SOUND_GetMasterVolume();
+    int nCurrentVolume = D2Sound::Src::D2SoundFast::GetMasterVolume();
     int32_t nSliderValue = UI_SLIDER_GetValueFromPosition(0, 100, pItem, nCurrentVolume);
     pItem->nImageIndex = nSliderValue;
 }
@@ -58667,12 +58667,12 @@ void __fastcall UI_SLIDER_ApplyMasterVolume(D2EscMenuItemStrc * pItem, D2UIMouse
 // 1.14d mac: 000dc944
 void __fastcall UI_SLIDER_ApplyMusicVolumeFromSlider(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
     uint32_t nVolume = UI_SLIDER_GetPositionFromValue(pItem, 0, 100);
-    D2Sound::Src::D2SoundFast::SOUND_SetMusicVolume(nVolume);
+    D2Sound::Src::D2SoundFast::SetMusicVolume(nVolume);
 }
 
 // 1.14d mac: 000dc9bb
 void __fastcall UI_SLIDER_ApplyMusicVolume(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
-    int nCurrentVolume = D2Sound::Src::D2SoundFast::SOUND_GetMusicVolume();
+    int nCurrentVolume = D2Sound::Src::D2SoundFast::GetMusicVolume();
     int32_t nSliderValue = UI_SLIDER_GetValueFromPosition(0, 100, pItem, nCurrentVolume);
     pItem->nImageIndex = nSliderValue;
 }
@@ -58688,12 +58688,12 @@ void __fastcall ESCMENU_Init3DSoundItem(D2EscMenuItemStrc * pItem, D2UIMouseMsgS
 // 1.14d mac: 000dca89
 void __fastcall UI_SLIDER_ApplyPositionalBiasFromSlider(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
     uint32_t nBias = UI_SLIDER_GetPositionFromValue(pItem, 0, 100);
-    D2Sound::Src::D2SoundFast::SOUND_SetPositionalBias(nBias);
+    D2Sound::Src::D2SoundFast::SetPositionalBias(nBias);
 }
 
 // 1.14d mac: 000dcb00
 void __fastcall UI_SLIDER_ApplyPositionalBias(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
-    int nCurrentBias = D2Sound::Src::D2SoundFast::SOUND_GetPositionalBias();
+    int nCurrentBias = D2Sound::Src::D2SoundFast::GetPositionalBias();
     int32_t nSliderValue = UI_SLIDER_GetValueFromPosition(0, 100, pItem, nCurrentBias);
     pItem->nImageIndex = nSliderValue;
 }
@@ -58706,7 +58706,7 @@ void __fastcall ESCMENU_InitEaxSoundItem(D2EscMenuItemStrc * pItem, D2UIMouseMsg
 
 // 1.14d mac: 000dcb78
 void __fastcall UI_SLIDER_ApplyNpcSpeech(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
-    D2Sound::Src::D2SoundFast::SOUND_SetNpcSpeech(pItem->nImageIndex);
+    D2Sound::Src::D2SoundFast::SetNpcSpeech(pItem->nImageIndex);
     int nSpeechVal = pItem->nImageIndex;
     switch (nSpeechVal) {
       default:
@@ -58741,7 +58741,7 @@ void __fastcall UI_SLIDER_ApplyNpcSpeech(D2EscMenuItemStrc * pItem, D2UIMouseMsg
 }
 
 void __fastcall UI_SLIDER_LoadAndApplyNpcSpeech(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
-    int nNpcSpeech = D2Sound::Src::D2SoundFast::SOUND_GetNpcSpeech();
+    int nNpcSpeech = D2Sound::Src::D2SoundFast::GetNpcSpeech();
     pItem->nImageIndex = nNpcSpeech;
     BOOL BVar1 = GAME::Sound::SOUND_IsInitializedDup();
     if (!BVar1) {
@@ -59558,7 +59558,7 @@ void __stdcall ESCMENU_DrawProgressBar(D2EscMenuItemStrc * pMenuItem, int32_t nB
       nDecorationFrame = 1;
     }
 
-    D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(*pbSelected ? gpEscMenuOptBarCDC6 : gpEscMenuOptBarDC6, nDecorationX, nScreenY, nDecorationFrame, eDrawMode, -1);
+    D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen(*pbSelected ? gpEscMenuOptBarCDC6 : gpEscMenuOptBarDC6, nDecorationX, nScreenY, nDecorationFrame, eDrawMode, -1);
 
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
@@ -59624,15 +59624,15 @@ void __stdcall DRAW_EscMenu() {
       switch (gpEscMenuCurrentTable[nItemIndex].nMenuItemType) {
         case -1:
         case 0:
-          D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(gpEscMenuCurrentTable[nItemIndex].pDC6Main, ui::ScreenSizeX / 2, nItemBottomY, 1, eDrawMode, -1);
+          D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen(gpEscMenuCurrentTable[nItemIndex].pDC6Main, ui::ScreenSizeX / 2, nItemBottomY, 1, eDrawMode, -1);
           break;
         case 1:
-          D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(gpEscMenuCurrentTable[nItemIndex].pDC6Main, ui::ScreenSizeX / 2 - 0xe6, nItemBottomY, 0, eDrawMode, -1);
-          D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(gpEscMenuCurrentTable[nItemIndex].pDC6SubImages[gpEscMenuCurrentTable[nItemIndex].nImageIndex], ui::ScreenSizeX / 2 + 0xe6, nItemBottomY, 2, eDrawMode, -1);
+          D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen(gpEscMenuCurrentTable[nItemIndex].pDC6Main, ui::ScreenSizeX / 2 - 0xe6, nItemBottomY, 0, eDrawMode, -1);
+          D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen(gpEscMenuCurrentTable[nItemIndex].pDC6SubImages[gpEscMenuCurrentTable[nItemIndex].nImageIndex], ui::ScreenSizeX / 2 + 0xe6, nItemBottomY, 2, eDrawMode, -1);
           break;
         case 2:
           if (gpEscMenuCurrentTable[nItemIndex].pDC6Main) {
-            D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen(gpEscMenuCurrentTable[nItemIndex].pDC6Main, ui::ScreenSizeX / 2 - 0xe6, nItemBottomY, 0, eDrawMode, -1);
+            D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen(gpEscMenuCurrentTable[nItemIndex].pDC6Main, ui::ScreenSizeX / 2 - 0xe6, nItemBottomY, 0, eDrawMode, -1);
           }
           ESCMENU_DrawProgressBar(&gpEscMenuCurrentTable[nItemIndex], nItemY, eDrawMode, !gpEscMenuCurrentTable[nItemIndex].pDC6Main);
           break;

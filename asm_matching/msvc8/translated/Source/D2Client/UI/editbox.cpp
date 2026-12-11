@@ -221,35 +221,35 @@ void __fastcall Draw(::EditBoxImplementation * pThis, int) {
 
     if (pThis->nMaxLines == 1) {
       int nStart = 0;
-      if (D2Win::Src::D2WinFont::DRAW_text0(pThis->wszString) > pThis->nWidth) {
+      if (D2Win::Src::D2WinFont::DrawText0(pThis->wszString) > pThis->nWidth) {
         const int nLength = D2Lang::Unicode::UNISYS::strlen(pThis->wszString);
         for (nStart = 0; nStart < nLength; ++nStart) {
-          if (D2Win::Src::D2WinFont::DRAW_text0(&pThis->wszString[nStart]) <= pThis->nWidth) {
+          if (D2Win::Src::D2WinFont::DrawText0(&pThis->wszString[nStart]) <= pThis->nWidth) {
             break;
           }
         }
       }
 
-      D2Win::Src::D2WinFont::DRAW_text(&pThis->wszString[nStart], pThis->nTextX, pThis->nTextY, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(&pThis->wszString[nStart], pThis->nTextX, pThis->nTextY, 0, 0);
       if (pThis->nCursorPos < (int)pThis->nMaxLength && pThis->bCursorVisible && pThis->nCursorPos <= pThis->nTextLength) {
         if (D2Lang::Unicode::UNISYS::strlen(&pThis->wszString[nStart])) {
           D2Lang::Unicode::UNISYS::strcpy(pThis->wszScratch, pThis->wszString);
           pThis->wszScratch[pThis->nCursorPos] = L'\0';
-          D2Win::Src::D2WinFont::DRAW_text(szCursorWchar, D2Win::Src::D2WinFont::DRAW_text0(pThis->wszScratch) + pThis->nTextX, pThis->nTextY, 0, 0);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(szCursorWchar, D2Win::Src::D2WinFont::DrawText0(pThis->wszScratch) + pThis->nTextX, pThis->nTextY, 0, 0);
         } else {
-          D2Win::Src::D2WinFont::DRAW_text(szCursorWchar, pThis->nTextX, pThis->nTextY, 0, 0);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(szCursorWchar, pThis->nTextX, pThis->nTextY, 0, 0);
         }
       }
       return;
     }
 
     int nLineCount;
-    D2TextLineStrc* pLine = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(pThis->wszString, &nLineCount, pThis->nWidth);
+    D2TextLineStrc* pLine = D2Win::Src::D2WinFont::WordWrapString(pThis->wszString, &nLineCount, pThis->nWidth);
     int nLine = 0;
     int nChars = 0;
     int bDone = 0;
     while (pLine) {
-      D2Win::Src::D2WinFont::DRAW_text(pLine->wszLine, pThis->nTextX, pThis->nTextY + 20 * nLine, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(pLine->wszLine, pThis->nTextX, pThis->nTextY + 20 * nLine, 0, 0);
       const int nLength = D2Lang::Unicode::UNISYS::strlen(pLine->wszLine);
       D2TextLineStrc* pNext = pLine->pNext;
       nChars += nLength;
@@ -266,9 +266,9 @@ void __fastcall Draw(::EditBoxImplementation * pThis, int) {
           }
           D2Lang::Unicode::UNISYS::strcpy(szLineBuf, pLine->wszLine);
           szLineBuf[nColumn] = L'\0';
-          D2Win::Src::D2WinFont::DRAW_text(szCursorWchar, D2Win::Src::D2WinFont::DRAW_text0(szLineBuf) + pThis->nTextX, pThis->nTextY + 20 * (nLine - 1), 0, 0);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(szCursorWchar, D2Win::Src::D2WinFont::DrawText0(szLineBuf) + pThis->nTextX, pThis->nTextY + 20 * (nLine - 1), 0, 0);
         } else {
-          D2Win::Src::D2WinFont::DRAW_text(szCursorWchar, pThis->nTextX, pThis->nTextY + 20 * (nLine - 1), 0, 0);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(szCursorWchar, pThis->nTextX, pThis->nTextY + 20 * (nLine - 1), 0, 0);
         }
       }
       D2_FREE_AT(pLine->wszLine, ".\\UI\\editbox.cpp", 0x103);
@@ -276,7 +276,7 @@ void __fastcall Draw(::EditBoxImplementation * pThis, int) {
       pLine = pNext;
     }
     if (!nLine && pThis->bCursorVisible) {
-      D2Win::Src::D2WinFont::DRAW_text(szCursorWchar, pThis->nTextX, pThis->nTextY, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(szCursorWchar, pThis->nTextX, pThis->nTextY, 0, 0);
     }
 }
 
@@ -435,7 +435,7 @@ int __fastcall OnChar(::EditBoxImplementation * pThis, int, D2UIMouseMsgStrc * p
         }
         if (pThis->nTextLength) {
           D2Win::Src::D2WinFont::SetAndReturnLastFont(pThis->nFont);
-          pMemoryToFree = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(pThis->wszString, &nLineCount, pThis->nWidth);
+          pMemoryToFree = D2Win::Src::D2WinFont::WordWrapString(pThis->wszString, &nLineCount, pThis->nWidth);
           while (pMemoryToFree) {
             pNextWordWrapNode = pMemoryToFree->pNext;
             D2_FREE_AT(pMemoryToFree->wszLine, ".\\UI\\editbox.cpp", 0x203);
@@ -481,7 +481,7 @@ int __fastcall OnChar(::EditBoxImplementation * pThis, int, D2UIMouseMsgStrc * p
         goto apply_char;
       }
 
-      bIsValidChar = D2Win::Src::D2WinFont::D2WINFONT_IsFontCharacterValid(nCharCode);
+      bIsValidChar = D2Win::Src::D2WinFont::IsFontCharacterValid(nCharCode);
       if (nCharCode != 0xd && nCharCode != 0x1b) {
         goto apply_char;
       }
@@ -696,7 +696,7 @@ EditBoxImplementationClass::EditBoxImplementationClass(int nPosX, int nPosY, int
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nFont);
     D2Lang::Unicode::UNISYS::win2Unicode(wszDigits, szDigits, _countof(szDigits));
     if (nWidth <= 0) {
-      this->nWidth = D2Win::Src::D2WinFont::DRAW_text0(wszDigits) / 10 * (nMaxLength + 2);
+      this->nWidth = D2Win::Src::D2WinFont::DrawText0(wszDigits) / 10 * (nMaxLength + 2);
     } else {
       this->nWidth = nWidth;
     }

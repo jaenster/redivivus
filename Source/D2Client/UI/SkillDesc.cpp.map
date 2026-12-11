@@ -2380,7 +2380,7 @@
       "calledFunctions": [
         "SKILLDESC_DrawDamageNumbers",
         "toUnicode",
-        "TEXT_CalcTextDimensions",
+        "TextCalcTextDimensions",
         "SetAndReturnLastFont",
         "UI_DrawTextCentered"
       ],
@@ -5059,7 +5059,7 @@
         "GetLocaleString",
         "sprintf",
         "toUnicode",
-        "TEXT_TooltipSetAttributes"
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "WCHAR",
@@ -5591,8 +5591,8 @@
         "toUnicode",
         "AppendAsWideChar",
         "SKILLDESC_HasAnyClassSkill",
-        "TEXT_CalcTextDimensions",
-        "TEXT_TooltipSetAttributes"
+        "TextCalcTextDimensions",
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -5652,8 +5652,8 @@
         "toUnicode",
         "AppendAsWideChar",
         "SKILLDESC_HasAnyClassSkill",
-        "TEXT_CalcTextDimensions",
-        "TEXT_TooltipSetAttributes"
+        "TextCalcTextDimensions",
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -5709,8 +5709,8 @@
         "SKILLDESC_ProcessDescLine",
         "toUnicode",
         "toUnicode",
-        "TEXT_CalcTextDimensions",
-        "TEXT_TooltipSetAttributes"
+        "TextCalcTextDimensions",
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "D2SkillsTxt",

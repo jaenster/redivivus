@@ -85,7 +85,7 @@ namespace D2Multi { namespace OOGUtilities {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Multi)
 int __stdcall OOG_DisableControlCallback(struct D2ControlMsg * pControlMsg);
-// Edit-box key filter installed via D2WINEDITBOX_SetMaxLength @004fdad0 (set site 00441087) into D2WinEditBox+0x268 (fpFilterCallback). Clears the TCP/IP game-list selection then returns 1. Signature proven by RET 0xc (3 stack args, callee cleans).
+// Edit-box key filter installed via SetMaxLength @004fdad0 (set site 00441087) into D2WinEditBox+0x268 (fpFilterCallback). Clears the TCP/IP game-list selection then returns 1. Signature proven by RET 0xc (3 stack args, callee cleans).
 int __stdcall EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar);
 int __stdcall OOG_WaitMCPThreadDonePump(int nFrameIndex);
 int __stdcall OOG_PollMCPCharLogonPump(int nFrameIndex);
@@ -157,13 +157,13 @@ int __stdcall OOGUTIL_ProcessGameListEntry(struct D2ControlStrc * pControl);
 // OnPress handler that does nothing and returns 1.
 // Provenance: asm 00443c10 (MOV EAX,1; RET 4); fpOnPressCallback of the four 15x16 FORM_Button records 0070d7e0, 0070d810, 0070d840, 0070d870 (gaPredefinedForms_b).
 BOOL __stdcall OOGUTIL_OnPressNoAction(struct D2ControlMsg * pControlMsg);
-// OnPress handler of the create-game Normal difficulty button gUIGameListDifficultyNormalButton (FORM_Button, toggle flag 0x2): presses it and releases the Nightmare and Hell buttons with D2WINBUTTON_SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 0; returns 1.
+// OnPress handler of the create-game Normal difficulty button gUIGameListDifficultyNormalButton (FORM_Button, toggle flag 0x2): presses it and releases the Nightmare and Hell buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 0; returns 1.
 // Provenance: asm 00443c20..00443c62 (RET 4); fpOnPressCallback of form record 0070dd50, which had no function.
 BOOL __stdcall OOGUTIL_OnPressDifficultyNormal(struct D2ControlMsg * pControlMsg);
-// OnPress handler of the create-game Nightmare difficulty button gUIGameListDifficultyNightmareButton (FORM_Button, toggle flag 0x2): presses it and releases the Normal and Hell buttons with D2WINBUTTON_SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 1; returns 1.
+// OnPress handler of the create-game Nightmare difficulty button gUIGameListDifficultyNightmareButton (FORM_Button, toggle flag 0x2): presses it and releases the Normal and Hell buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 1; returns 1.
 // Provenance: asm 00443c70..00443cb5 (RET 4); fpOnPressCallback of form record 0070dd80, which had no function.
 BOOL __stdcall OOGUTIL_OnPressDifficultyNightmare(struct D2ControlMsg * pControlMsg);
-// OnPress handler of the create-game Hell difficulty button gUIGameListDifficultyHellButton (FORM_Button, toggle flag 0x2): presses it and releases the Normal and Nightmare buttons with D2WINBUTTON_SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 2; returns 1.
+// OnPress handler of the create-game Hell difficulty button gUIGameListDifficultyHellButton (FORM_Button, toggle flag 0x2): presses it and releases the Normal and Nightmare buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 2; returns 1.
 // Provenance: asm 00443cc0..00443d05 (RET 4); fpOnPressCallback of form record 0070ddb0, which had no function.
 BOOL __stdcall OOGUTIL_OnPressDifficultyHell(struct D2ControlMsg * pControlMsg);
 void __stdcall UIMENU_PlayerProfileLabels();

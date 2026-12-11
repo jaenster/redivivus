@@ -34,7 +34,7 @@
         "GetMouseY",
         "DRAW_IsDialogActive",
         "GetLocaleString",
-        "TEXT_TooltipSetAttributes",
+        "TextTooltipSetAttributes",
         "GetPlayerUnit_UI",
         "UNITS_GetRoom",
         "IsPlayerDead",

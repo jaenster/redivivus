@@ -4,7 +4,7 @@
   "file": "Source/D2Sound/D2SoundUntil.cpp",
   "functions": [
     {
-      "name": "SOUNDSMP_LogVolumeToLinear",
+      "name": "LogVolumeToLinear",
       "address": "00516570",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_LogVolumeToLinear",
+        "LogVolumeToLinear",
         "CRT_CILog"
       ],
       "dh": "72bb512b",
@@ -26,7 +26,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_LinearToLogVolume",
+      "name": "LinearToLogVolume",
       "address": "00516590",
       "lines": [
         {
@@ -36,7 +36,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_LinearToLogVolume",
+        "LinearToLogVolume",
         "CRT_CIPow"
       ],
       "dh": "ed86bac7",
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_LogToLinearNoParam",
+      "name": "LogToLinearNoParam",
       "address": "005165b0",
       "lines": [
         {
@@ -62,7 +62,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_LogToLinearNoParam",
+        "LogToLinearNoParam",
         "CRT_CILog"
       ],
       "dh": "06b018e3",
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_LinearToLogNoParam",
+      "name": "LinearToLogNoParam",
       "address": "005165d0",
       "lines": [
         {
@@ -84,7 +84,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_LinearToLogNoParam",
+        "LinearToLogNoParam",
         "CRT_CIPow"
       ],
       "dh": "59b4f975",
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_ClampVolume",
+      "name": "ClampVolume",
       "address": "005165f0",
       "lines": [
         {
@@ -110,7 +110,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_ClampVolume",
+        "ClampVolume",
         "CRT_CILog10"
       ],
       "dh": "a969edd0",
@@ -130,7 +130,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_ClampAttenuation",
+      "name": "ClampAttenuation",
       "address": "00516670",
       "lines": [
         {
@@ -140,7 +140,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_ClampAttenuation",
+        "ClampAttenuation",
         "CRT_CIPow"
       ],
       "dh": "39259e9d",
@@ -152,7 +152,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_FindWavChunk",
+      "name": "sFindWavChunk",
       "address": "005166d0",
       "lines": [
         {
@@ -162,7 +162,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_FindWavChunk"
+        "sFindWavChunk"
       ],
       "usedTypes": [
         "int32_t",
@@ -189,7 +189,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_InitWaveFormat",
+      "name": "InitWaveFormat",
       "address": "00516720",
       "lines": [
         {
@@ -199,7 +199,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_InitWaveFormat"
+        "InitWaveFormat"
       ],
       "usedTypes": [
         "WAVEFORMATEX"
@@ -217,7 +217,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_ParseWavHeader",
+      "name": "ParseWavHeader",
       "address": "00516760",
       "lines": [
         {
@@ -227,8 +227,8 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_ParseWavHeader",
-        "SOUNDSMP_FindWavChunk"
+        "ParseWavHeader",
+        "sFindWavChunk"
       ],
       "usedTypes": [
         "WAVEFORMATEX",
@@ -251,7 +251,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_CalculateVolumeAndPan",
+      "name": "CalcVolumeAndPan",
       "address": "00516830",
       "lines": [
         {
@@ -261,7 +261,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_CalculateVolumeAndPan",
+        "CalcVolumeAndPan",
         "__CIsqrt",
         "CRT_CILog",
         "CRT_CIPow"
@@ -294,7 +294,7 @@
       ]
     },
     {
-      "name": "SOUND_sD2SoundSmp_Alloc",
+      "name": "D2SoundSmpAlloc",
       "address": "00516950",
       "lines": [
         {
@@ -304,7 +304,7 @@
       ],
       "namespace": "D2Sound::D2SoundUntil",
       "calledFunctions": [
-        "SOUND_sD2SoundSmp_Alloc",
+        "D2SoundSmpAlloc",
         "AllocClientMemory"
       ],
       "usedTypes": [
@@ -323,7 +323,7 @@
       ]
     },
     {
-      "name": "SOUND_sD2SoundSmp_Free",
+      "name": "D2SoundSmpFree",
       "address": "00516980",
       "lines": [
         {
@@ -333,7 +333,7 @@
       ],
       "namespace": "D2Sound::D2SoundUntil",
       "calledFunctions": [
-        "SOUND_sD2SoundSmp_Free",
+        "D2SoundSmpFree",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -354,7 +354,7 @@
       ]
     },
     {
-      "name": "SOUNDUTIL_FindInLinkedList",
+      "name": "FindInLinkedList",
       "address": "005169d0",
       "lines": [
         {
@@ -364,7 +364,7 @@
       ],
       "namespace": "D2Sound::D2SoundUntil",
       "calledFunctions": [
-        "SOUNDUTIL_FindInLinkedList"
+        "FindInLinkedList"
       ],
       "usedTypes": [
         "D2SoundListNodeStrc",
@@ -383,7 +383,7 @@
       ]
     },
     {
-      "name": "Unreferenced_005169f0",
+      "name": "GetLinkedListCount",
       "address": "005169f0",
       "lines": [
         {
@@ -393,7 +393,7 @@
       ],
       "namespace": "D2Sound::D2SoundUntil",
       "calledFunctions": [
-        "Unreferenced_005169f0"
+        "GetLinkedListCount"
       ],
       "usedTypes": [
         "D2SoundListNodeStrc"
@@ -407,7 +407,7 @@
       ]
     },
     {
-      "name": "SOUNDUTIL_FreeLinkedList",
+      "name": "FreeLinkedList",
       "address": "00516a10",
       "lines": [
         {
@@ -417,7 +417,7 @@
       ],
       "namespace": "D2Sound::D2SoundUntil",
       "calledFunctions": [
-        "SOUNDUTIL_FreeLinkedList",
+        "FreeLinkedList",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -433,7 +433,7 @@
       ]
     },
     {
-      "name": "SOUNDUTIL_AppendToLinkedList",
+      "name": "AppendToLinkedList",
       "address": "00516a70",
       "lines": [
         {
@@ -443,7 +443,7 @@
       ],
       "namespace": "D2Sound::D2SoundUntil",
       "calledFunctions": [
-        "SOUNDUTIL_AppendToLinkedList",
+        "AppendToLinkedList",
         "AllocClientMemory"
       ],
       "usedTypes": [
@@ -464,7 +464,7 @@
       ]
     },
     {
-      "name": "SOUNDUTIL_ReadVersionResource",
+      "name": "ReadVersionResource",
       "address": "00516ac0",
       "lines": [
         {
@@ -474,7 +474,7 @@
       ],
       "namespace": "D2Sound::D2SoundUntil",
       "calledFunctions": [
-        "SOUNDUTIL_ReadVersionResource",
+        "ReadVersionResource",
         "memset",
         "memcpy"
       ],
@@ -499,7 +499,7 @@
       ]
     },
     {
-      "name": "SOUNDUTIL_GetVersionResourceSize",
+      "name": "GetVersionResourceSize",
       "address": "00516c40",
       "lines": [
         {
@@ -509,8 +509,8 @@
       ],
       "namespace": "D2Sound::D2SoundUntil",
       "calledFunctions": [
-        "SOUNDUTIL_GetVersionResourceSize",
-        "SOUNDUTIL_ReadVersionResource"
+        "GetVersionResourceSize",
+        "ReadVersionResource"
       ],
       "usedTypes": [
         "uint32_t"
@@ -524,7 +524,7 @@
       ]
     },
     {
-      "name": "SOUNDUTIL_ReadVersionResourceToBuffer",
+      "name": "ReadVersionResourceToBuffer",
       "address": "00516c80",
       "lines": [
         {
@@ -534,8 +534,8 @@
       ],
       "namespace": "D2Sound::D2SoundUntil",
       "calledFunctions": [
-        "SOUNDUTIL_ReadVersionResourceToBuffer",
-        "SOUNDUTIL_ReadVersionResource"
+        "ReadVersionResourceToBuffer",
+        "ReadVersionResource"
       ],
       "usedTypes": [
         "uint32_t"
@@ -557,7 +557,7 @@
       ]
     },
     {
-      "name": "SOUNDUTIL_GetFileVersionInfo",
+      "name": "D2SoundUntilGetFileVersionInfo",
       "address": "00516ca0",
       "lines": [
         {
@@ -567,8 +567,8 @@
       ],
       "namespace": "D2Sound::D2SoundUntil",
       "calledFunctions": [
-        "SOUNDUTIL_GetFileVersionInfo",
-        "SOUNDUTIL_ReadVersionResource",
+        "D2SoundUntilGetFileVersionInfo",
+        "ReadVersionResource",
         "AllocClientMemory",
         "FreeClientMemory"
       ],

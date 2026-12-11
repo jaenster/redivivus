@@ -298,9 +298,9 @@
         "GetBuySellBtnDC6",
         "DRLGROOM_GetLevelIdFromRoom",
         "CLIENT_GetLevelNameByLevelId",
-        "DRAW_text",
+        "D2WinFontDrawText",
         "GetLocaleString",
-        "DRAW_text0",
+        "DrawText0",
         "DrawSolidRectEx"
       ],
       "usedTypes": [

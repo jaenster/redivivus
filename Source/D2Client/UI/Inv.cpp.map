@@ -43,7 +43,7 @@
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
         "InitializeColors",
-        "D2GFX_GetColorFromCurrentPallete"
+        "GetColorFromCurrentPallete"
       ],
       "dh": "608aaf7f"
     },
@@ -2592,11 +2592,11 @@
         "CLIENT_CheckExpansion",
         "INV_IsMouseInRect",
         "GetLocaleString",
-        "TEXT_TooltipSetAttributes",
-        "DRAW_text0",
+        "TextTooltipSetAttributes",
+        "DrawText0",
         "SStrPrintf",
         "win2Unicode",
-        "DRAW_text",
+        "D2WinFontDrawText",
         "DrawImage"
       ],
       "usedTypes": [
@@ -2640,9 +2640,9 @@
         "GetBuySellBtnDC6",
         "SetAndReturnLastFont",
         "GetLocaleString",
-        "DRAW_text0",
+        "DrawText0",
         "NPCMENU_GetCurrentShopMode",
-        "DRAW_text"
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -2673,7 +2673,7 @@
         "ITEMS_CalculateRepairAllCost",
         "GetLocaleString",
         "sprintf",
-        "TEXT_TooltipSetAttributes"
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -3174,7 +3174,7 @@
         "INV_HandleTradeMouseMove",
         "INV_HandleMouseMove",
         "INV_ResetHoverAndContextState",
-        "TEXT_TooltipSetAttributes"
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -3506,7 +3506,7 @@
       "calledFunctions": [
         "INV_HandleStashMouseMove",
         "IsInBankPageScreenRange",
-        "TEXT_TooltipSetAttributes",
+        "TextTooltipSetAttributes",
         "INV_HandleMouseMove"
       ],
       "usedTypes": [
@@ -3855,7 +3855,7 @@
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
         "INV_HandleCubeMouseMove",
-        "TEXT_TooltipSetAttributes",
+        "TextTooltipSetAttributes",
         "INV_HandleMouseMove"
       ],
       "usedTypes": [
@@ -4264,8 +4264,8 @@
         "SetAndReturnLastFont",
         "GetName",
         "strncpy",
-        "DRAW_text0",
-        "DRAW_text"
+        "DrawText0",
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4296,7 +4296,7 @@
         "GetLocaleString",
         "strncpy",
         "UI_AppendColorCodeToString",
-        "DRAW_text",
+        "D2WinFontDrawText",
         "UI_DrawTextCentered"
       ],
       "usedTypes": [
@@ -4347,9 +4347,9 @@
         "STATES_HasRpRedFlagState",
         "CLIENT_CheckExpansion",
         "UIFormatNumberWithCommas",
-        "TEXT_CalcTextDimensions",
-        "DRAW_text0",
-        "DRAW_text",
+        "TextCalcTextDimensions",
+        "DrawText0",
+        "D2WinFontDrawText",
         "UI_DrawTextCentered"
       ],
       "usedTypes": [
@@ -4702,7 +4702,7 @@
         "memset",
         "DrawImage",
         "SetAndReturnLastFont",
-        "DRAW_text"
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -4968,8 +4968,8 @@
         "MoveArgumentToEAX",
         "INV_FormatItemTooltipWithCost",
         "strcpy",
-        "TEXT_CalcTextDimensions",
-        "TEXT_TooltipSetAttributes",
+        "TextCalcTextDimensions",
+        "TextTooltipSetAttributes",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -5040,8 +5040,8 @@
         "wsprintf",
         "NPCMENU_CalculateItemTransactionCost",
         "MoveArgumentToEAX",
-        "TEXT_CalcTextDimensions",
-        "TEXT_TooltipSetAttributes"
+        "TextCalcTextDimensions",
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -5085,8 +5085,8 @@
         "GetItemName",
         "MoveArgumentToEAX",
         "INV_FormatItemTooltipWithCost",
-        "TEXT_CalcTextDimensions",
-        "TEXT_TooltipSetAttributes",
+        "TextCalcTextDimensions",
+        "TextTooltipSetAttributes",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -5118,7 +5118,7 @@
         "GetUIFlag",
         "GetMouseX",
         "GetMouseY",
-        "TEXT_TooltipSetAttributes",
+        "TextTooltipSetAttributes",
         "NPCMENU_IsAnyNpcDialogOpen",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
@@ -5176,7 +5176,7 @@
         "INV_FormatItemTooltipWithCost",
         "MoveArgumentToEAX",
         "strlen",
-        "TEXT_CalcTextDimensions"
+        "TextCalcTextDimensions"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -5229,12 +5229,12 @@
         "CONTAINER_InitializeBuffer",
         "GetLocaleString",
         "sprintf",
-        "DRAW_text",
+        "D2WinFontDrawText",
         "DRAW_UI_InventoryContent",
         "GetBuySellBtnDC6",
         "INV_GetGoldButtonY",
         "INV_GetGoldButtonX",
-        "DRAW_text0",
+        "DrawText0",
         "GAMEDATA_GetExitFlag3",
         "IsPlayerDead",
         "SetUIFlag",
@@ -5243,7 +5243,7 @@
         "SetAndReturnLastFont",
         "INV_IsMouseOverTransmuteBtn",
         "CheckSomeCoords",
-        "TEXT_TooltipSetAttributes",
+        "TextTooltipSetAttributes",
         "InitializeiInventoryPages",
         "D2CheckExpansionGame",
         "INVENTORY_GetItemByGridOffset",

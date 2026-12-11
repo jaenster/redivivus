@@ -35,7 +35,7 @@
       ]
     },
     {
-      "name": "INIT_SetWndProcBGlobalPointer",
+      "name": "InitSetWndProcBGlobalPointer",
       "address": "004f8fc0",
       "lines": [
         {
@@ -45,7 +45,7 @@
       ],
       "namespace": "D2Win::D2GFX",
       "calledFunctions": [
-        "INIT_SetWndProcBGlobalPointer"
+        "InitSetWndProcBGlobalPointer"
       ],
       "usedTypes": [
         "WndProcB"
@@ -59,7 +59,7 @@
       ]
     },
     {
-      "name": "UI_Init",
+      "name": "UIInit",
       "address": "004f8fe0",
       "lines": [
         {
@@ -69,14 +69,14 @@
       ],
       "namespace": "D2Win::D2GFX",
       "calledFunctions": [
-        "UI_Init",
-        "D2WINFONT_InitFontSystem",
+        "UIInit",
+        "InitFontSystem",
         "SetAndReturnLastFont",
-        "D2WINLIST_LoadPentSpinCursor",
-        "D2COMP_LoadAllItemPalettes",
+        "LoadPentSpinCursor",
+        "LoadAllItemPalettes",
         "GetHwnd",
-        "D2WIN_RegisterWindowHandlerArray",
-        "D2WINPAL_LoadActPalette"
+        "RegisterWindowHandlerArray",
+        "LoadActPalette"
       ],
       "usedTypes": [
         "int32_t"
@@ -84,7 +84,7 @@
       "dh": "aa47b7fa"
     },
     {
-      "name": "D2GFX_ShutdownSpriteCacheAndWindow",
+      "name": "ShutdownSpriteCacheAndWindow",
       "address": "004f9030",
       "lines": [
         {
@@ -94,7 +94,7 @@
       ],
       "namespace": "D2Win::D2GFX",
       "calledFunctions": [
-        "D2GFX_ShutdownSpriteCacheAndWindow",
+        "ShutdownSpriteCacheAndWindow",
         "Shutdown",
         "D2GfxDestroyWindow"
       ],
@@ -144,7 +144,7 @@
       ]
     },
     {
-      "name": "D2GFX_SetVideoMode",
+      "name": "SetVideoMode",
       "address": "004f90a0",
       "lines": [
         {
@@ -154,14 +154,14 @@
       ],
       "namespace": "D2Win::D2GFX",
       "calledFunctions": [
-        "D2GFX_SetVideoMode",
+        "SetVideoMode",
         "GetHwnd",
         "GetScreenSize",
         "Shutdown",
         "ResizeWindow",
         "LOGFILE_WriteStringToFile",
         "exit",
-        "D2WINPALETTE_SetPaletteIndex",
+        "SetPaletteIndex",
         "GfxInitCelDataCache"
       ],
       "usedTypes": [
@@ -176,7 +176,7 @@
       ]
     },
     {
-      "name": "thunk_D2GFX_ClearCaches",
+      "name": "ClearCachesThunk",
       "address": "004f9130",
       "lines": [],
       "namespace": "D2Win::D2GFX",

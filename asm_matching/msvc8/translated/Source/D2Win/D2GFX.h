@@ -24,9 +24,9 @@ namespace D2Win { namespace D2GFX {
 
 // Function declarations
 BOOL __stdcall CreateWindowWithChecks(BOOL bWindowed, int32_t nResolutionMode);
-int __stdcall INIT_SetWndProcBGlobalPointer(::WndProcB pWndProcB);
-BOOL __stdcall UI_Init();
-BOOL __stdcall D2GFX_ShutdownSpriteCacheAndWindow();
+int __stdcall InitSetWndProcBGlobalPointer(::WndProcB pWndProcB);
+BOOL __stdcall UIInit();
+BOOL __stdcall ShutdownSpriteCacheAndWindow();
 // The whole body is two instructions - MOV dword ptr [gnResolutionMode],0x0 then
 // JMP 004f5d60 - i.e. it forces resolution mode 0 and tail-calls the dispatcher. It is the
 // entry point the cutscene players use (PlaysBlizzardNorthCutScene, UIMENU_PlayCutScene,
@@ -36,9 +36,9 @@ BOOL __stdcall D2GFX_ShutdownSpriteCacheAndWindow();
 // (BeginCutScene).
 DWORD __stdcall BeginCutSceneAtResolutionMode0();
 void __stdcall SetResolutionModeWithEndCutScene(int32_t nResolutionMode);
-BOOL __stdcall D2GFX_SetVideoMode(int32_t nResolutionMode);
+BOOL __stdcall SetVideoMode(int32_t nResolutionMode);
 // @wasnamed ClearCaches - one name on two different functions.
 // @evidence Body is one instruction: JMP 0x004f5d50. Thunk sharing its target's name.
-void __stdcall thunk_D2GFX_ClearCaches();
+void __stdcall ClearCachesThunk();
 
 }} // namespace D2Win::D2GFX

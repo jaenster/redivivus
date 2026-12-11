@@ -81,9 +81,9 @@
       "calledFunctions": [
         "MAINMENU_ShowBnetConnectionError",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple"
+        "SetTextFromAnsiSimple"
       ],
       "dh": "c58c1921"
     },
@@ -152,7 +152,7 @@
         "GetLocalIp",
         "SAVEFILE_FindAllSaveFiles",
         "UIMENU_CreateHeroSinglePlayer",
-        "SOUND_FadeOutAllSoundEffects",
+        "FadeOutAllSoundEffects",
         "FORMS_DestroyLists",
         "UIMENU_CharacterSelectAllGameTypes"
       ],
@@ -179,7 +179,7 @@
       "namespace": "D2Launch",
       "calledFunctions": [
         "MAINMENU_OnPressSkipEmailAddress",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "usedTypes": [
         "D2ControlStrc"

@@ -4,7 +4,7 @@
   "file": "Source/D2Win/Src/D2WinTimer.cpp",
   "functions": [
     {
-      "name": "FORMS_DestroyD2WinTimer",
+      "name": "FormsFreeD2WinTimer",
       "address": "004fd820",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Win::Src::D2WinTimer",
       "calledFunctions": [
-        "FORMS_DestroyD2WinTimer",
-        "FORMS_DestroyControl"
+        "FormsFreeD2WinTimer",
+        "FormsFreeControl"
       ],
       "usedTypes": [
         "D2WinTimer"
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "D2WINTIMER_DisableSpaceKey",
+      "name": "DisableSpaceKey",
       "address": "004fd830",
       "lines": [
         {
@@ -39,7 +39,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTimer",
       "calledFunctions": [
-        "D2WINTIMER_DisableSpaceKey",
+        "DisableSpaceKey",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -87,7 +87,7 @@
       ]
     },
     {
-      "name": "D2WINTIMER_UpdateRepeating",
+      "name": "UpdateRepeating",
       "address": "004fd8f0",
       "lines": [
         {
@@ -97,7 +97,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTimer",
       "calledFunctions": [
-        "D2WINTIMER_UpdateRepeating",
+        "UpdateRepeating",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -162,7 +162,7 @@
         "AllocClientMemory",
         "memset",
         "GetTickCount",
-        "FORMS_AddControlToGlobalList"
+        "FormsAddControlToGlobalList"
       ],
       "usedTypes": [
         "D2WinTimer",
@@ -182,7 +182,7 @@
       ]
     },
     {
-      "name": "D2WINTIMER_SetRepeating",
+      "name": "SetRepeating",
       "address": "004fda50",
       "lines": [
         {
@@ -192,7 +192,7 @@
       ],
       "namespace": "D2Win::Src::D2WinTimer",
       "calledFunctions": [
-        "D2WINTIMER_SetRepeating",
+        "SetRepeating",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

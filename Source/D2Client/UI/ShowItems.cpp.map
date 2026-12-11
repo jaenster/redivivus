@@ -74,7 +74,7 @@
         "GetMouseX",
         "GetMouseY",
         "DRLGROOM_GetAdjacentRoomsList",
-        "D2GFX_GetColorFromCurrentPallete",
+        "GetColorFromCurrentPallete",
         "GetScreenX",
         "DRAW_GetWorldOffsetX",
         "DRAW_GetWorldOffsetY",
@@ -85,9 +85,9 @@
         "AdjustPerspectivePosition",
         "DRAW_GetTypeOfBorder",
         "UI_FormatItemNameWithQuality",
-        "TEXT_CalcTextDimensions",
+        "TextCalcTextDimensions",
         "UI_DrawGroundItemTooltip",
-        "TEXT_TooltipSetAttributes",
+        "TextTooltipSetAttributes",
         "ClearSelectedUnit",
         "SELECT_UpdateUnitSelection",
         "GetItemQuality",
@@ -95,7 +95,7 @@
         "ITEM_GetItemsTxt_bHasInv",
         "ITEM_GetMaxSockCount",
         "TXT_Items_GetLine",
-        "D2WINFONT_DrawTextWithBackgroundRect"
+        "DrawTextWithBackgroundRect"
       ],
       "usedTypes": [
         "D2ItemsTxt",

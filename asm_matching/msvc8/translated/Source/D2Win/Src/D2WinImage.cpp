@@ -45,11 +45,11 @@ typedef BOOL (__fastcall *Draw)(D2ControlStrc * pControl);
 namespace D2Win { namespace Src { namespace D2WinImage {
 
 // 1.14d mac: 0004e8bf
-void __fastcall D2WINTEXTBOX_SetTextW(::D2WinTextBox * pTextBox, uint16_t * wszText) {
+void __fastcall SetTextW(::D2WinTextBox * pTextBox, uint16_t * wszText) {
     D2WinTextBox::SetText(pTextBox, wszText, 4, false, 0);
 }
 
-BOOL __stdcall D2WINIMAGE_SetCellFileAndHitAreas(::D2WinImage * pImage, DC6 * pDC6, D2WinImageHitArea * pHitAreas) {
+BOOL __stdcall SetCellFileAndHitAreas(::D2WinImage * pImage, DC6 * pDC6, D2WinImageHitArea * pHitAreas) {
     if (pImage->sControl.neD2FormType != FORM_Image) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f);
       exit(-1);
@@ -62,7 +62,7 @@ BOOL __stdcall D2WINIMAGE_SetCellFileAndHitAreas(::D2WinImage * pImage, DC6 * pD
 
 // Sets the image control's position: writes nPosX/nPosY to sControl +0xc/+0x10; halts unless the control type is 2 (image); returns TRUE.
 // The asm stores both arguments to [EAX+0xc]/[EAX+0x10] (004fd0dd/004fd0e0).
-BOOL __stdcall D2WINIMAGE_SetPosition(::D2WinImage * pImage, int32_t nPosX, int32_t nPosY) {
+BOOL __stdcall SetPosition(::D2WinImage * pImage, int32_t nPosX, int32_t nPosY) {
     if (pImage->sControl.neD2FormType != FORM_Image) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
       exit(-1);
@@ -74,18 +74,18 @@ BOOL __stdcall D2WINIMAGE_SetPosition(::D2WinImage * pImage, int32_t nPosX, int3
 }
 
 // 1.14d mac: 000496df
-BOOL __fastcall FORMS_DestroyD2WinImage(::D2WinImage * pWinImage) {
-    return D2WinMain::FORMS_DestroyControl(&pWinImage->sControl);
+BOOL __fastcall FormsFreeD2WinImage(::D2WinImage * pWinImage) {
+    return D2WinMain::FormsFreeControl(&pWinImage->sControl);
 }
 
 // 1.14d mac: 000496e8
-BOOL __fastcall FORMS_DestroyD2WinImageEx(D2WinImageEx * pWinImageEx) {
-    return D2WinMain::FORMS_DestroyControl((D2ControlStrc*)pWinImageEx);
+BOOL __fastcall FormsFreeD2WinImageEx(D2WinImageEx * pWinImageEx) {
+    return D2WinMain::FormsFreeControl((D2ControlStrc*)pWinImageEx);
 }
 
 // Sets nFrame (+0x40), clamped to [0, ImageGetFramesCount(pCellFile)-1]; halts unless the control type is 2 (image); returns TRUE.
 // The asm clamps the argument and stores it to [ESI+0x40] (004fd156).
-BOOL __stdcall D2WINIMAGE_SetFrame(::D2WinImage * pImage, int32_t nFrame) {
+BOOL __stdcall SetFrame(::D2WinImage * pImage, int32_t nFrame) {
     int32_t nLine;
     if (pImage->sControl.neD2FormType != FORM_Image) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b);
@@ -107,7 +107,7 @@ BOOL __stdcall D2WINIMAGE_SetFrame(::D2WinImage * pImage, int32_t nFrame) {
 // Sets eDrawMode (+0x44) to DRAW_SOLID; the second argument is never read (the only caller passes DRAW_LIGHTTRANSPARENT, Mac 1.14d also stores 5); halts unless the control type is 2 (image); returns TRUE.
 // The asm stores the constant 5 to [EAX+0x44] (004fd19a).
 // 1.14d mac: 00049754
-BOOL __stdcall D2WINIMAGE_SetDrawModeSolid(::D2WinImage * pImage, DRAWMODE eDrawModeIgnored) {
+BOOL __stdcall SetDrawModeSolid(::D2WinImage * pImage, DRAWMODE eDrawModeIgnored) {
     if (pImage->sControl.neD2FormType != FORM_Image) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9d);
       exit(-1);
@@ -117,7 +117,7 @@ BOOL __stdcall D2WINIMAGE_SetDrawModeSolid(::D2WinImage * pImage, DRAWMODE eDraw
     return 1;
 }
 
-int __stdcall D2WINIMAGE_GetFrameCount(::D2WinImage * pImage) {
+int __stdcall GetFrameCount(::D2WinImage * pImage) {
     int32_t nLine;
     if (pImage->sControl.neD2FormType != FORM_Image) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa9);
@@ -167,7 +167,7 @@ BOOL __fastcall Draw(::D2WinImage * pImage) {
     return TRUE;
 }
 
-static void __stdcall D2WinImage_Draw(D2GfxTileRectStrc * pScreenRect, D2GfxTileRectStrc * pDstRect, D2GfxDataStrc * pGfxData) {
+static void __stdcall sD2WinImageDraw(D2GfxTileRectStrc * pScreenRect, D2GfxTileRectStrc * pDstRect, D2GfxDataStrc * pGfxData) {
     int nSrcWidth = pDstRect->nX1 - pDstRect->nX0;
     int nDstWidth = pScreenRect->nX1 - pScreenRect->nX0;
     int nSrcHeight = pDstRect->nY1 - pDstRect->nY0;
@@ -242,7 +242,7 @@ BOOL __fastcall Draw(D2WinImageEx * pImageEx) {
         sScreenRect.nY1 = nScreenY[nRow + 1];
         sUVRect.nX0 = nU[nColumn];
         sUVRect.nX1 = nU[nColumn + 1];
-        D2WinImage_Draw(&sScreenRect, &sUVRect, &sGfxData);
+        sD2WinImageDraw(&sScreenRect, &sUVRect, &sGfxData);
       }
     }
 
@@ -310,13 +310,13 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     pNewImage->pHitAreas = pHitAreas;
     pNewImage->nFrame = 0;
     pNewImage->eDrawMode = DRAW_SOLID;
-    D2WinMain::FORMS_AddControlToGlobalList(&pNewImage->sControl);
+    D2WinMain::FormsAddControlToGlobalList(&pNewImage->sControl);
     return pNewImage;
 }
 
 // @sourcefile .\Src\D2WinImage.cpp
 // 1.14d mac: 00049228
-D2WinImageEx * __fastcall D2WINIMAGE_CreateImageEx(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, DC6 * pDC6, int32_t nBorderX, int32_t nBorderY) {
+D2WinImageEx * __fastcall CreateImageEx(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, DC6 * pDC6, int32_t nBorderX, int32_t nBorderY) {
     D2WinImageEx* pNewImageEx = D2_NEW_AT(D2WinImageEx, ".\\Src\\D2WinImage.cpp", 0x3b);
     memset(pNewImageEx, 0, sizeof(*pNewImageEx));
     pNewImageEx->sImage.sControl.neD2FormType = FORM_Image;
@@ -339,7 +339,7 @@ D2WinImageEx * __fastcall D2WINIMAGE_CreateImageEx(int32_t nPosX, int32_t nPosY,
     pNewImageEx->sImage.eDrawMode = DRAW_SOLID;
     pNewImageEx->nBorderX = nBorderX;
     pNewImageEx->nBorderY = nBorderY;
-    D2WinMain::FORMS_AddControlToGlobalList((D2ControlStrc*)pNewImageEx);
+    D2WinMain::FormsAddControlToGlobalList((D2ControlStrc*)pNewImageEx);
     return pNewImageEx;
 }
 

@@ -16,7 +16,7 @@
       "calledFunctions": [
         "IMAGE_LoadDC6Ex",
         "ImageReturnImageExtension",
-        "ReturnZero",
+        "GetMemoryPool",
         "D2FILE_AllocAndLoadD2File",
         "FixupPointersAndPrepare"
       ],
@@ -51,7 +51,7 @@
       "calledFunctions": [
         "IMAGE_LoadWeatherDC6ToPointer",
         "ImageReturnImageExtension",
-        "ReturnZero",
+        "GetMemoryPool",
         "D2FILE_AllocAndLoadD2File",
         "FixupPointersAndPrepare"
       ],

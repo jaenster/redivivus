@@ -903,7 +903,7 @@ void __stdcall CONTROLCONFIG_CalculateColumnBounds() {
     const int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
     // codegen-chosen: the panel geometry recomputed per column; the column count divides unsigned
     for (uint32_t i = 0; i < 3; i++) {
-      const int nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString(g_UIConfigTabTable[i].nLabelStringId));
+      const int nTextWidth = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(g_UIConfigTabTable[i].nLabelStringId));
       const int nColumnWidth = (UI_GetConfigPanelRight() - UI_GetConfigPanelLeft()) / (sizeof(g_UIConfigTabTable) / sizeof(g_UIConfigTabTable[0]));
       g_UIConfigTabTable[i].aBounds[0] = nColumnWidth * i + UI_GetConfigPanelLeft() + nColumnWidth / 2 - nTextWidth / 2 - 10;
       g_UIConfigTabTable[i].aBounds[1] = nColumnWidth * i + UI_GetConfigPanelLeft() + nColumnWidth / 2 + nTextWidth / 2 + 10;
@@ -995,9 +995,9 @@ void __stdcall DRAW_ConfigControlsMenu() {
     rcFrame.top = UI_CONFIG_PANEL_TOP + 0x143;
     DRAW_Direct_RectFrame(&rcFrame);
 
-    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xf51), UI_CONFIG_PANEL_LEFT + 0x12, UI_CONFIG_PANEL_TOP + 0x1e, 4, 0);
-    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xf52), UI_CONFIG_PANEL_LEFT + 0x12 + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3, UI_CONFIG_PANEL_TOP + 0x1e, 4, 0);
-    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xf53), UI_CONFIG_PANEL_LEFT + 0x12 + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3 * 2, UI_CONFIG_PANEL_TOP + 0x1e, 4, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xf51), UI_CONFIG_PANEL_LEFT + 0x12, UI_CONFIG_PANEL_TOP + 0x1e, 4, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xf52), UI_CONFIG_PANEL_LEFT + 0x12 + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3, UI_CONFIG_PANEL_TOP + 0x1e, 4, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xf53), UI_CONFIG_PANEL_LEFT + 0x12 + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3 * 2, UI_CONFIG_PANEL_TOP + 0x1e, 4, 0);
 
     int nRow = 0;
     while (nRow < ((UI_CONFIG_PANEL_TOP + 0x136) - (UI_CONFIG_PANEL_TOP + 0x28)) / 0x12 && nRow < gnUICtrlConfigTotalRows) {
@@ -1017,16 +1017,16 @@ void __stdcall DRAW_ConfigControlsMenu() {
 
       if (nIndex == g_ControlConfigUIState) {
         Engine::Gfx::D2GFX_DrawSolidRectExBySize(UI_CONFIG_PANEL_LEFT + 0x12, nRowY + 1, (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3 * 3, 0x12, 0, DRAW_TRANSPARENT);
-        D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(gpStatDescriptorTable[nIndex].wStrId), UI_CONFIG_PANEL_LEFT + 0x1e, nRowY + 0x12, gbUICtrlConfigKeyBindMode ? 3 : 0, 0);
+        D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(gpStatDescriptorTable[nIndex].wStrId), UI_CONFIG_PANEL_LEFT + 0x1e, nRowY + 0x12, gbUICtrlConfigKeyBindMode ? 3 : 0, 0);
       } else {
-        D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(gpStatDescriptorTable[nIndex].wStrId), UI_CONFIG_PANEL_LEFT + 0x1e, nRowY + 0x12, 0, 0);
+        D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(gpStatDescriptorTable[nIndex].wStrId), UI_CONFIG_PANEL_LEFT + 0x1e, nRowY + 0x12, 0, 0);
       }
 
       if (bShowKeyBind || !nConfigControlSelected) {
-        D2Win::Src::D2WinFont::DRAW_text(CmdTbl::CMD_GetKeyNameForCommand(gpStatDescriptorTable[nIndex].nCmdIndex, 1), UI_CONFIG_PANEL_LEFT + 0x1e + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3, nRowY + 0x12, UI_GetConfigControlTextColor(nIndex, 1), 0);
+        D2Win::Src::D2WinFont::D2WinFontDrawText(CmdTbl::CMD_GetKeyNameForCommand(gpStatDescriptorTable[nIndex].nCmdIndex, 1), UI_CONFIG_PANEL_LEFT + 0x1e + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3, nRowY + 0x12, UI_GetConfigControlTextColor(nIndex, 1), 0);
       }
       if (bShowKeyBind || nConfigControlSelected) {
-        D2Win::Src::D2WinFont::DRAW_text(CmdTbl::CMD_GetKeyNameForCommand(gpStatDescriptorTable[nIndex].nCmdIndex, 0), UI_CONFIG_PANEL_LEFT + 0x1e + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3 * 2, nRowY + 0x12, UI_GetConfigControlTextColor(nIndex, 0), 0);
+        D2Win::Src::D2WinFont::D2WinFontDrawText(CmdTbl::CMD_GetKeyNameForCommand(gpStatDescriptorTable[nIndex].nCmdIndex, 0), UI_CONFIG_PANEL_LEFT + 0x1e + (ScreenSizeX - UI_CONFIG_PANEL_LEFT * 2 - 0x31) / 3 * 2, nRowY + 0x12, UI_GetConfigControlTextColor(nIndex, 0), 0);
       }
     }
 
@@ -1065,14 +1065,14 @@ void __stdcall DRAW_ConfigControlsMenu() {
         nColor = 4;
       }
 
-      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(g_UIConfigTabTable[nButton].nLabelStringId), g_UIConfigTabTable[nButton].aBounds[0] + 10, UI_CONFIG_PANEL_TOP + UI_CONFIG_PANEL_HEIGHT - 0x12, nColor, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(g_UIConfigTabTable[nButton].nLabelStringId), g_UIConfigTabTable[nButton].aBounds[0] + 10, UI_CONFIG_PANEL_TOP + UI_CONFIG_PANEL_HEIGHT - 0x12, nColor, 0);
     }
 
     if (GetTickCount() < gdwUICtrlConfigKeyBindTimestamp + 2000) {
       int nCenterX = ScreenSizeX / 2;
       int nTextY = UI_CONFIG_PANEL_TOP + UI_CONFIG_PANEL_HEIGHT + 0x1e;
-      int nTextX = nCenterX - D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString((uint16_t)gnUICtrlConfigPendingKeyStrId)) / 2;
-      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString((uint16_t)gnUICtrlConfigPendingKeyStrId), nTextX, nTextY, 1, 1);
+      int nTextX = nCenterX - D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString((uint16_t)gnUICtrlConfigPendingKeyStrId)) / 2;
+      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString((uint16_t)gnUICtrlConfigPendingKeyStrId), nTextX, nTextY, 1, 1);
     }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);

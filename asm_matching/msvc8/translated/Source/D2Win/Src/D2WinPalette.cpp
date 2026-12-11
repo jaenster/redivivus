@@ -40,7 +40,7 @@ static unsigned int gdwPaletteShiftStartTick = {0}; D2_STATIC_GUARD(gdwPaletteSh
 namespace D2Win { namespace Src { namespace D2WinPalette {
 
 // Builds the 72-entry palette pointer table on the stack and hands it to SetPaletteTable. The table is one contiguous array: [0..2] the three act1 palette planes, [3..51] the 49 gamma/data palettes, [52..64] the 13 transpose palettes, [65..71] act2/act5/neutral/units/index-counter/menu-in-game palettes. GetPalettePointer indexes it at +0x00..+0x11c.
-void __stdcall D2WINPALETTE_LoadPalettes() {
+void __stdcall LoadPalettes() {
     void* aPaletteTable[72];
     aPaletteTable[0] = gPaletteAct1;
     aPaletteTable[1] = gPaletteAct1 + 0x10000;
@@ -72,12 +72,12 @@ void __stdcall D2WINPALETTE_LoadPalettes() {
 }
 
 // 1.14d mac: 0004c266
-uint8_t * __fastcall D2WINPAL_GetActPalettePointer(int32_t nPaletteIndex) {
+uint8_t * __fastcall GetActPalettePointer(int32_t nPaletteIndex) {
     return gPaletteAct1Outdoor + nPaletteIndex * 0x100;
 }
 
 // 1.14d mac: 0004c27e
-void __stdcall DRAW_SetOrReloadPalleteMain() {
+void __stdcall DrawSetOrReloadPalleteMain() {
     if (!gbPaletteGammaShiftEnabled) {
       return;
     }
@@ -103,7 +103,7 @@ void __stdcall DRAW_SetOrReloadPalleteMain() {
 }
 
 // 1.14d mac: 0004c2f5
-void __fastcall D2WINPALETTE_SetPaletteIndex(int32_t bEnableGammaShift) {
+void __fastcall SetPaletteIndex(int32_t bEnableGammaShift) {
     if (bEnableGammaShift) {
       gbGammaShiftActive = 1;
       gdwPaletteShiftStartTick = GetTickCount();
@@ -118,24 +118,24 @@ void __fastcall D2WINPALETTE_SetPaletteIndex(int32_t bEnableGammaShift) {
 }
 
 // 1.14d mac: 0004c3f8
-D2_INLINE uint8_t __stdcall D2GFX_GetColorFromCurrentPallete(uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
+D2_INLINE uint8_t __stdcall GetColorFromCurrentPallete(uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
     return D2CMP::Draw::FindNearestPaletteIndex(MostLikelyCurrentPalletePtr, 0x100, nRed, nGreen, nBlue);
 }
 
-void __stdcall Unreferenced_004fb1b0() {
+void __stdcall ApplyCurrentPalette() {
     D2gfx::D2GFX::SetPalette(MostLikelyCurrentPalletePtr);
 }
 
 // 1.14d mac: 0004c43a
-void __fastcall D2WINPAL_CopyPalette(void * pDest) {
+void __fastcall CopyPalette(void * pDest) {
     memcpy(pDest, gPaletteDataBase, 0x3100);
 }
 
 // @sourcefile .\Src\D2WinPalette.cpp
 // 1.14d mac: 0004be0d
-BOOL __stdcall D2WINPAL_LoadPaletteFiles(char * szText1, char * szText2) {
+BOOL __stdcall LoadPaletteFiles(char * szText1, char * szText2) {
     PALETTEENTRY aPalette[256];
-    uint8_t* pDatFile = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(D2WinArchive::ReturnZero(), szText1, 0, ".\\Src\\D2WinPalette.cpp", 99);
+    uint8_t* pDatFile = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(D2WinArchive::GetMemoryPool(), szText1, 0, ".\\Src\\D2WinPalette.cpp", 99);
     uint8_t* pColor = pDatFile;
     for (uint32_t i = 0; i < 256; ++i) {
       aPalette[i].peRed = *pColor++;
@@ -144,7 +144,7 @@ BOOL __stdcall D2WINPAL_LoadPaletteFiles(char * szText1, char * szText2) {
       aPalette[i].peFlags = 0;
     }
 
-    uint8_t* pTables = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(D2WinArchive::ReturnZero(), szText2, 0, ".\\Src\\D2WinPalette.cpp", 0x72);
+    uint8_t* pTables = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(D2WinArchive::GetMemoryPool(), szText2, 0, ".\\Src\\D2WinPalette.cpp", 0x72);
     memcpy(MostLikelyCurrentPalletePtr, pTables, sizeof(MostLikelyCurrentPalletePtr));
     memcpy(gPaletteAct1, pTables + 0x3500, sizeof(gPaletteAct1));
     memcpy(gPaletteDataBase, pTables + 0x400, sizeof(gPaletteDataBase));
@@ -169,12 +169,12 @@ BOOL __stdcall D2WINPAL_LoadPaletteFiles(char * szText1, char * szText2) {
       int nScaledGreen = 170 * pEntry->peGreen / 100;
       int nGreen = D2_MIN(255, nScaledGreen);
       int nBlue = D2_MIN(255, 170 * pEntry->peBlue / 100);
-      gPaletteMenuInGame[i] = D2GFX_GetColorFromCurrentPallete(nRed, nGreen, nBlue);
-      gPaletteDataMenuInGame[i] = D2GFX_GetColorFromCurrentPallete(pEntry->peRed, 0, 0);
+      gPaletteMenuInGame[i] = GetColorFromCurrentPallete(nRed, nGreen, nBlue);
+      gPaletteDataMenuInGame[i] = GetColorFromCurrentPallete(pEntry->peRed, 0, 0);
       ++pEntry;
     }
 
-    D2WINPALETTE_LoadPalettes();
+    LoadPalettes();
     D2gfx::D2GFX::SetPalette(MostLikelyCurrentPalletePtr);
     D2_FREE_AT(pDatFile, ".\\Src\\D2WinPalette.cpp", 0x96);
     D2_FREE_AT(pTables, ".\\Src\\D2WinPalette.cpp", 0x99);
@@ -182,7 +182,7 @@ BOOL __stdcall D2WINPAL_LoadPaletteFiles(char * szText1, char * szText2) {
 }
 
 // 1.14d mac: 0004bd41
-BOOL __fastcall D2WINPAL_LoadActPalette(uint8_t nAct) {
+BOOL __fastcall LoadActPalette(uint8_t nAct) {
     char szDatPath[260];
     char szPl2Path[260];
     int32_t nActIndex = nAct + 1;
@@ -192,7 +192,7 @@ BOOL __fastcall D2WINPAL_LoadActPalette(uint8_t nAct) {
 
     sprintf(szDatPath, "%s\\palette\\act%d\\%s", "DATA\\GLOBAL", nActIndex, "pal.dat");
     sprintf(szPl2Path, "%s\\palette\\act%d\\%s", "DATA\\GLOBAL", nActIndex, "pal.pl2");
-    BOOL nResult = D2WINPAL_LoadPaletteFiles(szDatPath, szPl2Path);
+    BOOL nResult = LoadPaletteFiles(szDatPath, szPl2Path);
     D2gfx::D2GFX::SetPalette(MostLikelyCurrentPalletePtr);
     return nResult;
 }
@@ -204,17 +204,17 @@ int __stdcall LoadPalette(char * szDatFile, char * szPl2File) {
       char szPl2FullPath[260];
       /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPl2FullPath, "%s\\%s", "DATA\\GLOBAL", "palette\\act1\\pal.dat");
       /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szDatFullPath, "%s\\%s", "DATA\\GLOBAL", "palette\\act1\\pal.pl2");
-      D2WINPAL_LoadPaletteFiles(szPl2FullPath, szDatFullPath);
+      LoadPaletteFiles(szPl2FullPath, szDatFullPath);
     } else {
-      D2WINPAL_LoadPaletteFiles(szDatFile, szPl2File);
+      LoadPaletteFiles(szDatFile, szPl2File);
     }
 
-    D2Comp::D2COMP_InitEmblemColorTables();
+    D2Comp::InitEmblemColorTables();
     return 1;
 }
 
 // 1.14d mac: 0004d28c
-void __fastcall D2WINTEXTBOX_SetCompactLineSpacing(BOOL bCompactLineSpacingMode) {
+void __fastcall SetCompactLineSpacing(BOOL bCompactLineSpacingMode) {
     D2WinTextBox::gbCompactLineSpacingMode = bCompactLineSpacingMode;
 }
 

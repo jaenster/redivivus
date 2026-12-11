@@ -26,11 +26,11 @@ struct D2WinListEntries {
     /* 0x04 */ int nFontHeight; // INT_ARRAY_006dd024[nFontId] (8/16/30/42); row pitch is nFontHeight + 2 * nRowPadding (Draw 005072b1, ctor); was pDC6
     /* 0x08 */ int nRowPadding; // nFontHeight >> 2 (ctor); was dwState
     /* 0x0C */ int nTopIndex; // index of the first visible entry: Draw skips this many, Key scrolls it to keep nSelectedIndex in view; was dwPosX
-    /* 0x10 */ int nItemCount; // entry count, incremented per added entry (ctor, D2WINLIST_AddListItem); D2WINLIST_GetItemCount returns it; was dwPosY
+    /* 0x10 */ int nItemCount; // entry count, incremented per added entry (ctor, AddListItem); GetItemCount returns it; was dwPosY
     /* 0x14 */ int nSelectedIndex; // index of pSelectedEntry; -1 after the ctor, recomputed by Key, count - 1 when AddListItem selects the new entry; was dwSizeX
     /* 0x18 */ int nMaxVisibleIndex; // visible rows - 1: nSizeY / row pitch - 1 (ctor); Key keeps nSelectedIndex - nTopIndex <= this; was dwSizeY
     /* 0x1C */ int nCursorFrame; // frame of the pentagram spin cursor drawn beside the selection, cycles 0..7 (Draw); was fpDraw
-    /* 0x20 */ int32_t nMaxTextWidth; // widest entry, updated by D2WINLIST_AddListItem
+    /* 0x20 */ int32_t nMaxTextWidth; // widest entry, updated by AddListItem
     /* 0x24 */ struct D2WinListEntry * pFirstEntry; // head of the D2WinListEntry chain
     /* 0x28 */ struct D2WinListEntry * pSelectedEntry;
 };

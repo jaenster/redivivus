@@ -294,7 +294,7 @@
       "calledFunctions": [
         "CHAT_DrawCursor",
         "GetLocaleString",
-        "DRAW_text",
+        "D2WinFontDrawText",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -360,8 +360,8 @@
       "calledFunctions": [
         "CHAT_DrawIMEComposition",
         "strlen",
-        "DRAW_text0",
-        "DRAW_text",
+        "DrawText0",
+        "D2WinFontDrawText",
         "CHAT_DrawCursor"
       ],
       "usedTypes": [
@@ -391,10 +391,10 @@
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
         "CHAT_DrawIMECandidates",
-        "D2WINFONT_GetCurrentFontHeight",
+        "GetCurrentFontHeight",
         "sprintf",
         "win2Unicode",
-        "DRAW_text"
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "LPCANDIDATELIST",
@@ -417,7 +417,7 @@
         "DRAW_UI_ChatInput",
         "SetAndReturnLastFont",
         "win2Unicode",
-        "DRAW_text",
+        "D2WinFontDrawText",
         "CHAT_DrawIMECandidates",
         "D2GFX_DrawSolidRectExBySize",
         "GAMEDATA_GetExitFlag3",
@@ -425,9 +425,9 @@
         "strlen",
         "CHAT_DrawIMEComposition",
         "strncpy",
-        "D2WINFONT_WordWrapString",
-        "DRAW_text0",
-        "D2WINFONT_FreeWordWrapList",
+        "WordWrapString",
+        "DrawText0",
+        "FreeWordWrapList",
         "CHAT_DrawCursor"
       ],
       "usedTypes": [
@@ -941,11 +941,11 @@
         "isspace",
         "CHAT_AddToHistory",
         "ChatCommandProcessor",
-        "D2WINFONT_IsFontCharacterValid",
+        "IsFontCharacterValid",
         "SetAndReturnLastFont",
-        "D2WINFONT_WordWrapString",
-        "DRAW_text0",
-        "D2WINFONT_FreeWordWrapList",
+        "WordWrapString",
+        "DrawText0",
+        "FreeWordWrapList",
         "SetUIFlag",
         "SMsgBreakHandlerChain"
       ],

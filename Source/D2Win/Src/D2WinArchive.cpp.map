@@ -4,7 +4,7 @@
   "file": "Source/D2Win/Src/D2WinArchive.cpp",
   "functions": [
     {
-      "name": "IMAGE_LoadDC6",
+      "name": "ImageLoadDC6",
       "address": "004fa9b0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
-        "IMAGE_LoadDC6",
+        "ImageLoadDC6",
         "ImageReturnImageExtension",
         "D2FILE_AllocAndLoadD2File",
         "FixupPointersAndPrepare"
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "name": "D2WINARCHIVE_LoadImageFromArchive",
+      "name": "LoadImageFromArchive",
       "address": "004faa40",
       "lines": [
         {
@@ -46,7 +46,7 @@
       ],
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
-        "D2WINARCHIVE_LoadImageFromArchive",
+        "LoadImageFromArchive",
         "ImageReturnImageExtension",
         "D2FILE_AllocAndLoadD2File",
         "FixupPointersAndPrepare"
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "IMAGE_FreeImage",
+      "name": "ImageFreeImage",
       "address": "004faae0",
       "lines": [
         {
@@ -82,7 +82,7 @@
       ],
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
-        "IMAGE_FreeImage",
+        "ImageFreeImage",
         "DeleteCellFile",
         "FreeClientMemory"
       ],
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "name": "MessageBoxA_InsertExpansionDisc",
+      "name": "MessageBoxAInsertExpansionDisc",
       "address": "004fab00",
       "lines": [
         {
@@ -108,13 +108,13 @@
       ],
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
-        "MessageBoxA_InsertExpansionDisc",
+        "MessageBoxAInsertExpansionDisc",
         "GetHwnd"
       ],
       "dh": "ddf5dc18"
     },
     {
-      "name": "MessageBoxA_InsertPlayDisc",
+      "name": "MessageBoxAInsertPlayDisc",
       "address": "004fab30",
       "lines": [
         {
@@ -124,13 +124,13 @@
       ],
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
-        "MessageBoxA_InsertPlayDisc",
+        "MessageBoxAInsertPlayDisc",
         "GetHwnd"
       ],
       "dh": "df86e2f1"
     },
     {
-      "name": "Unreferenced_004fab60",
+      "name": "MessageBoxAInsertCinematicsDisc",
       "address": "004fab60",
       "lines": [
         {
@@ -140,13 +140,13 @@
       ],
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
-        "Unreferenced_004fab60",
+        "MessageBoxAInsertCinematicsDisc",
         "GetHwnd"
       ],
       "dh": "60f6c29c"
     },
     {
-      "name": "MPQ_LoadAllDataMpqFiles",
+      "name": "MPQLoadAllDataMpqFiles",
       "address": "004fab90",
       "lines": [
         {
@@ -156,7 +156,7 @@
       ],
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
-        "MPQ_LoadAllDataMpqFiles",
+        "MPQLoadAllDataMpqFiles",
         "ARCHIVE_LoadMPQ",
         "GetUseDirectCommand",
         "D2CheckExpansionGame"
@@ -164,7 +164,7 @@
       "dh": "39be6fab"
     },
     {
-      "name": "ReturnZero",
+      "name": "GetMemoryPool",
       "address": "004fac80",
       "lines": [
         {
@@ -174,7 +174,7 @@
       ],
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
-        "ReturnZero"
+        "GetMemoryPool"
       ],
       "usedTypes": [
         "D2PoolManagerStrc"
@@ -182,7 +182,7 @@
       "dh": "69858976"
     },
     {
-      "name": "D2WINARCHIVE_GetArchiveHandle",
+      "name": "GetArchiveHandle",
       "address": "004fac90",
       "lines": [
         {
@@ -192,7 +192,7 @@
       ],
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
-        "D2WINARCHIVE_GetArchiveHandle",
+        "GetArchiveHandle",
         "GetInstallPath",
         "SStrPack",
         "SStrCopy",
@@ -204,7 +204,7 @@
       "dh": "64e67458"
     },
     {
-      "name": "MPQ_LoadVideoMpqFiles",
+      "name": "MPQLoadVideoMpqFiles",
       "address": "004fad10",
       "lines": [
         {
@@ -214,7 +214,7 @@
       ],
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
-        "MPQ_LoadVideoMpqFiles",
+        "MPQLoadVideoMpqFiles",
         "GetUseDirectCommand",
         "ARCHIVE_LoadMPQ"
       ],
@@ -239,7 +239,7 @@
       ]
     },
     {
-      "name": "MPQ_UnloadAllMediaMpqFiles",
+      "name": "MPQUnloadAllMediaMpqFiles",
       "address": "004fad70",
       "lines": [
         {
@@ -249,13 +249,13 @@
       ],
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
-        "MPQ_UnloadAllMediaMpqFiles",
+        "MPQUnloadAllMediaMpqFiles",
         "ARCHIVE_FreeMpqFile"
       ],
       "dh": "8c3ccfa1"
     },
     {
-      "name": "MPQ_UnloadAllDataMpqFiles",
+      "name": "MPQUnloadAllDataMpqFiles",
       "address": "004fae00",
       "lines": [
         {
@@ -265,14 +265,14 @@
       ],
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
-        "MPQ_UnloadAllDataMpqFiles",
+        "MPQUnloadAllDataMpqFiles",
         "ARCHIVE_FreeMpqFile",
-        "MPQ_UnloadAllMediaMpqFiles"
+        "MPQUnloadAllMediaMpqFiles"
       ],
       "dh": "3b861aa1"
     },
     {
-      "name": "MPQ_LoadAllMediaMpqFiles",
+      "name": "MPQLoadAllMediaMpqFiles",
       "address": "004faec0",
       "lines": [
         {
@@ -282,11 +282,11 @@
       ],
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
-        "MPQ_LoadAllMediaMpqFiles",
+        "MPQLoadAllMediaMpqFiles",
         "GetUseDirectCommand",
         "D2CheckExpansionGame",
         "ARCHIVE_LoadMPQ",
-        "MPQ_UnloadAllMediaMpqFiles"
+        "MPQUnloadAllMediaMpqFiles"
       ],
       "usedTypes": [
         "D2FogArchiveStrc",

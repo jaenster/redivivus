@@ -778,7 +778,7 @@ static void __stdcall MINIPANEL_ShowTooltip(int32_t nX, int32_t nY, int32_t nBut
       }
     }
 
-    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, nX - 3, nY - 0x1a, 0, 1);
+    D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltip, nX - 3, nY - 0x1a, 0, 1);
 }
 
 // 1.14d mac: 000db141

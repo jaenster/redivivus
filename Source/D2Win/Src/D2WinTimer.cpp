@@ -32,12 +32,12 @@ typedef BOOL (__fastcall *DrawEx)(D2ControlStrc * pControl);
 namespace D2Win::Src::D2WinTimer {
 
 // 1.14d mac: 0004f947
-BOOL __fastcall FORMS_DestroyD2WinTimer(::D2WinTimer * pTimer) {
-    return D2WinMain::FORMS_DestroyControl(&pTimer->sControl);
+BOOL __fastcall FormsFreeD2WinTimer(::D2WinTimer * pTimer) {
+    return D2WinMain::FormsFreeControl(&pTimer->sControl);
 }
 
 // 1.14d mac: 0004f950
-void __fastcall D2WINTIMER_DisableSpaceKey(::D2WinTimer * pTimer) {
+void __fastcall DisableSpaceKey(::D2WinTimer * pTimer) {
     if (pTimer->sControl.neD2FormType != FORM_Timer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b);
       exit(-1);
@@ -72,9 +72,9 @@ BOOL __fastcall DrawEx(::D2WinTimer * pTimer) {
 }
 
 // 1.14d mac: 0004f9d8
-int __fastcall D2WINTIMER_UpdateRepeating(::D2WinTimer * pTimer) {
+int __fastcall UpdateRepeating(::D2WinTimer * pTimer) {
     // Static local variables (originally global data)
-    static uint32_t gnTimerNextFireTick; D2_STATIC_GUARD_BSS(gnTimerNextFireTick, "D2Win::Src::D2WinTimer::D2WINTIMER_UpdateRepeating::gnTimerNextFireTick");
+    static uint32_t gnTimerNextFireTick; D2_STATIC_GUARD_BSS(gnTimerNextFireTick, "D2Win::Src::D2WinTimer::UpdateRepeating::gnTimerNextFireTick");
 
     DWORD dwTickCount;
     D2ControlMsg pCallbackArg;
@@ -139,18 +139,18 @@ BOOL __stdcall Key(D2ControlMsg * pTimer) {
     pTimer->sControl.pNext = 0;
     pTimer->sControl.fpOnPress = pfnOnPress;
     pTimer->sControl.fpKey = D2WinTimer::Key;
-    D2WinMain::FORMS_AddControlToGlobalList(&pTimer->sControl);
+    D2WinMain::FormsAddControlToGlobalList(&pTimer->sControl);
     return pTimer;
 }
 
 // 1.14d mac: 0004f993
-void __fastcall D2WINTIMER_SetRepeating(::D2WinTimer * pTimer) {
+void __fastcall SetRepeating(::D2WinTimer * pTimer) {
     if (pTimer->sControl.neD2FormType != FORM_Timer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45);
       exit(-1);
     }
 
-    pTimer->sControl.fpDrawEx = (::DrawEx)D2WINTIMER_UpdateRepeating;
+    pTimer->sControl.fpDrawEx = (::DrawEx)UpdateRepeating;
 }
 
 } // namespace D2Win::Src::D2WinTimer

@@ -1313,7 +1313,7 @@
         "SFileOpenFileEx",
         "GetTickCount",
         "BinkDrawVideoFrame",
-        "SOUNDSMP_SetGlobalVolume",
+        "SetGlobalVolume",
         "exit"
       ],
       "usedTypes": [

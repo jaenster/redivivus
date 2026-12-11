@@ -26,7 +26,7 @@ typedef void (__stdcall *pfnVoidNoArgCallback)();
 #define D2_DEFINED_D2WinPopupEntry
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2WinPopupEntry {
     /* 0x00 */ uint16_t wszText[64];
-    /* 0x80 */ void (__stdcall *pfnOnClick)(); // called with no arguments by D2WINPOPUP_HandleClick
+    /* 0x80 */ void (__stdcall *pfnOnClick)(); // called with no arguments by HandleClick
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_DEFINED_D2WinPopupEntry

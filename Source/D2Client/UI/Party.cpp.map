@@ -15,7 +15,7 @@
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
         "SetPartyColors",
-        "D2GFX_GetColorFromCurrentPallete"
+        "GetColorFromCurrentPallete"
       ],
       "dh": "aacb12de"
     },
@@ -31,7 +31,7 @@
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
         "SetRedToBlack",
-        "D2GFX_GetColorFromCurrentPallete"
+        "GetColorFromCurrentPallete"
       ],
       "dh": "d01c528a"
     },
@@ -300,9 +300,9 @@
       "calledFunctions": [
         "UI_DrawPartyMemberName",
         "toUnicode",
-        "DRAW_text0",
+        "DrawText0",
         "toUnicode",
-        "DRAW_text"
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "WCHAR",
@@ -341,7 +341,7 @@
       "calledFunctions": [
         "UI_DrawPartyMemberClass",
         "GetLocaleString",
-        "DRAW_text"
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "WCHAR",
@@ -504,7 +504,7 @@
         "GetFlag",
         "GetNextRosterPlayer",
         "GetRosterLevel",
-        "D2GFX_GetColorFromCurrentPallete",
+        "GetColorFromCurrentPallete",
         "D2GFX_DrawSolidRectExBySize"
       ],
       "usedTypes": [
@@ -537,11 +537,11 @@
         "UI_DrawPartyMemberLevelName",
         "CLIENT_GetLevelNameByLevelId",
         "strcpy",
-        "DRAW_text0",
+        "DrawText0",
         "strlen",
         "toUnicode",
         "toUnicode",
-        "DRAW_text"
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "D2UiPartyStrc",
@@ -660,7 +660,7 @@
         "UI_CalculateCenteredTextXPosition",
         "GetLocaleString",
         "strcpy",
-        "DRAW_text0"
+        "DrawText0"
       ],
       "usedTypes": [
         "WCHAR",
@@ -693,7 +693,7 @@
         "ShowToolTipOnPartyButtons",
         "GetLocaleString",
         "strcpy",
-        "DRAW_text0",
+        "DrawText0",
         "D2GFX_DrawSolidRectExBySize"
       ],
       "usedTypes": [
@@ -734,16 +734,16 @@
       "calledFunctions": [
         "DRAW_UI_PartyWindow_II",
         "GetNextRosterPlayer",
-        "D2GFX_GetColorFromCurrentPallete",
+        "GetColorFromCurrentPallete",
         "GetRosterPartyId",
         "GetMouseX",
         "GetMouseY",
         "ShowToolTipOnPartyButtons",
         "UI_CalculateCenteredTextXPosition",
         "GetLocaleString",
-        "DRAW_text",
+        "D2WinFontDrawText",
         "strcpy",
-        "DRAW_text0"
+        "DrawText0"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -769,7 +769,7 @@
         "ShowToolTipOnPartyButtons",
         "UI_CalculateCenteredTextXPosition",
         "GetLocaleString",
-        "DRAW_text"
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "WCHAR",
@@ -832,9 +832,9 @@
         "strcpy",
         "sprintf",
         "CLIENTMODE_IsHardcoreCharacter",
-        "DRAW_text0",
+        "DrawText0",
         "D2GFX_DrawSolidRectExBySize",
-        "DRAW_text"
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -866,7 +866,7 @@
         "GetNextRosterPlayer",
         "GetPlayerUnit_UI",
         "UNITS_GetRoom",
-        "D2GFX_GetColorFromCurrentPallete",
+        "GetColorFromCurrentPallete",
         "DRLGROOM_IsRoomInTown",
         "GetMouseX",
         "GetMouseY",
@@ -874,8 +874,8 @@
         "ShowToolTipOnPartyButtons",
         "GetLocaleString",
         "strcpy",
-        "DRAW_text0",
-        "DRAW_text",
+        "DrawText0",
+        "D2WinFontDrawText",
         "UI_CalculateCenteredTextXPosition",
         "ROSTER_GetHostileFlag",
         "UI_DrawPartyButtonTextWithTooltip",
@@ -1122,7 +1122,7 @@
         "strncpy",
         "toUnicode",
         "win2Unicode",
-        "DRAW_text"
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1199,7 +1199,7 @@
         "GetMouseX",
         "GetMouseY",
         "GetLocaleString",
-        "TEXT_TooltipSetAttributes"
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "WCHAR",

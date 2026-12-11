@@ -1763,7 +1763,7 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "TEXT_SetUnknownFlag",
-        "TEXT_TooltipSetAttributes",
+        "TextTooltipSetAttributes",
         "PANEL_CalculateBeltSlotIndex",
         "INV_HandleInventoryMouseMove"
       ],

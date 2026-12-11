@@ -50,13 +50,13 @@ void __stdcall DRAW_UI_TradePrompt() {
       bIsDialogActive = DRAW_IsDialogActive();
       if (!bIsDialogActive) {
         if (nMouseX2 >= Inv::gnPanelOffsetX + 0x111 && nMouseX2 <= Inv::gnPanelOffsetX + 0x133 && nMouseY >= 0xa8 - Inv::gnPanelOffsetY && nMouseY <= 0xca - Inv::gnPanelOffsetY) {
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1023), Inv::gnPanelOffsetX + 0xef, 0xa7 - Inv::gnPanelOffsetY, 0, 0);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1023), Inv::gnPanelOffsetX + 0xef, 0xa7 - Inv::gnPanelOffsetY, 0, 0);
         }
         if (nMouseX2 >= Inv::gnPanelOffsetX + 0xdd && nMouseX2 <= Inv::gnPanelOffsetX + 0xff && nMouseY >= 0x17f - Inv::gnPanelOffsetY && nMouseY <= 0x1a1 - Inv::gnPanelOffsetY) {
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1023), Inv::gnPanelOffsetX + 0xbb, 0x17e - Inv::gnPanelOffsetY, 0, 0);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1023), Inv::gnPanelOffsetX + 0xbb, 0x17e - Inv::gnPanelOffsetY, 0, 0);
         }
         if (nMouseX2 >= Inv::gnPanelOffsetX + 0x111 && nMouseX2 <= Inv::gnPanelOffsetX + 0x133 && nMouseY >= 0x17f - Inv::gnPanelOffsetY && nMouseY <= 0x1a1 - Inv::gnPanelOffsetY) {
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1022), Inv::gnPanelOffsetX + 0x107, 0x17e - Inv::gnPanelOffsetY, 0, 0);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1022), Inv::gnPanelOffsetX + 0x107, 0x17e - Inv::gnPanelOffsetY, 0, 0);
         }
       }
     }

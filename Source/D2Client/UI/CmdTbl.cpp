@@ -1111,7 +1111,7 @@ void __stdcall CMD_LoadDefaultKeyBindings(DWORD bUseInstallDir) {
     int nLine;
     nLine = 0x51e;
     pScan = ".\\UI\\CmdTbl.cpp";
-    pKeyData = (D2CmdTbl_Line0x50f*)D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::ReturnZero(), szPath, 0, pScan, nLine);
+    pKeyData = (D2CmdTbl_Line0x50f*)D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, 0, pScan, nLine);
     apply_key_data:
     if (pKeyData) {
       if (pKeyData->wMagic == 0x5357 && pKeyData->wVersion == 0x25 && pKeyData->wSize == 0x47a) {

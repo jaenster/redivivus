@@ -4,7 +4,7 @@
   "file": "Source/D2Sound/Src/D2SoundSmp.cpp",
   "functions": [
     {
-      "name": "SOUND_StopSoundThread",
+      "name": "StopSoundThread",
       "address": "00515120",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "D2Sound::Sound",
       "calledFunctions": [
-        "SOUND_StopSoundThread",
+        "StopSoundThread",
         "SetEvent"
       ],
       "dh": "1ce9ac02"
     },
     {
-      "name": "SOUNDSMP_WriteToBuffer",
+      "name": "WriteToBuffer",
       "address": "00515180",
       "lines": [
         {
@@ -30,7 +30,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_WriteToBuffer",
+        "WriteToBuffer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_ClearBuffer",
+      "name": "ClearBuffer",
       "address": "00515300",
       "lines": [
         {
@@ -74,7 +74,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_ClearBuffer",
+        "ClearBuffer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -101,7 +101,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_CreateSoundBuffer",
+      "name": "sCreateSoundBuffer",
       "address": "005153c0",
       "lines": [
         {
@@ -111,11 +111,11 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_CreateSoundBuffer",
-        "SOUNDSMP_InitWaveFormat",
-        "SOUND_GetDirectSoundDevice",
-        "SOUND_GetSound3DFlag",
-        "SOUND_GetSoundQualityFlag"
+        "sCreateSoundBuffer",
+        "InitWaveFormat",
+        "GetDirectSoundDevice",
+        "GetSound3DFlag",
+        "GetSoundQualityFlag"
       ],
       "usedTypes": [
         "D2SoundSmpStrc",
@@ -150,11 +150,11 @@
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
         "CallSounds",
-        "SOUND_GetPrimaryBufferModeFlag",
+        "GetPrimaryBufferModeFlag",
         "AllocClientMemory",
         "memset",
-        "SOUNDSMP_CreateSoundBuffer",
-        "SOUND_sD2SoundSmp_Alloc",
+        "sCreateSoundBuffer",
+        "D2SoundSmpAlloc",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -174,7 +174,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_LoadWavDataIntoBuffer",
+      "name": "LoadWavDataIntoBuffer",
       "address": "005155d0",
       "lines": [
         {
@@ -184,9 +184,9 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_LoadWavDataIntoBuffer",
-        "SOUNDSMP_ParseWavHeader",
-        "SOUNDSMP_WriteToBuffer",
+        "LoadWavDataIntoBuffer",
+        "ParseWavHeader",
+        "WriteToBuffer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -215,7 +215,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_Play",
+      "name": "Play",
       "address": "005156a0",
       "lines": [
         {
@@ -225,7 +225,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_Play",
+        "Play",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -243,7 +243,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_IsPlaying",
+      "name": "IsPlaying",
       "address": "00515710",
       "lines": [
         {
@@ -253,7 +253,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_IsPlaying",
+        "IsPlaying",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -271,7 +271,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_GetStatus",
+      "name": "GetStatus",
       "address": "00515740",
       "lines": [
         {
@@ -281,7 +281,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_GetStatus",
+        "GetStatus",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -300,7 +300,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_SetVolume",
+      "name": "SetVolume",
       "address": "005157b0",
       "lines": [
         {
@@ -310,12 +310,12 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_SetVolume",
+        "SetVolume",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUND_GetSoundQualityFlag",
-        "SOUNDSMP_ClampVolume"
+        "GetSoundQualityFlag",
+        "ClampVolume"
       ],
       "usedTypes": [
         "D2SoundSmpStrc"
@@ -333,7 +333,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_GetVolume",
+      "name": "GetVolume",
       "address": "00515860",
       "lines": [
         {
@@ -343,7 +343,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_GetVolume",
+        "GetVolume",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -360,7 +360,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_SetPan",
+      "name": "SetPan",
       "address": "00515890",
       "lines": [
         {
@@ -370,11 +370,11 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_SetPan",
+        "SetPan",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUNDSMP_ClampVolume"
+        "ClampVolume"
       ],
       "usedTypes": [
         "D2SoundSmpStrc",
@@ -393,7 +393,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_Set3DPosition",
+      "name": "Set3DPosition",
       "address": "00515950",
       "lines": [
         {
@@ -403,7 +403,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_Set3DPosition",
+        "Set3DPosition",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -433,7 +433,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_GetStreamProgress",
+      "name": "GetStreamProgress",
       "address": "005159b0",
       "lines": [
         {
@@ -443,7 +443,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_GetStreamProgress",
+        "GetStreamProgress",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -463,7 +463,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_SetFrequency",
+      "name": "SetFrequency",
       "address": "00515a30",
       "lines": [
         {
@@ -473,7 +473,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_SetFrequency",
+        "SetFrequency",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -495,7 +495,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_SetMinDistance",
+      "name": "SetMinDistance",
       "address": "00515a60",
       "lines": [
         {
@@ -505,7 +505,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_SetMinDistance",
+        "SetMinDistance",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -528,7 +528,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_SetEaxObstruction",
+      "name": "SetEaxObstruction",
       "address": "00515a90",
       "lines": [
         {
@@ -538,12 +538,12 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_SetEaxObstruction",
+        "SetEaxObstruction",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUND_GetSoundQualityFlag",
-        "SOUNDSMP_ClampVolume"
+        "GetSoundQualityFlag",
+        "ClampVolume"
       ],
       "usedTypes": [
         "D2SoundSmpStrc",
@@ -562,7 +562,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_SetEaxRoomLevel",
+      "name": "SetEaxRoomLevel",
       "address": "00515b40",
       "lines": [
         {
@@ -572,13 +572,13 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_SetEaxRoomLevel",
+        "SetEaxRoomLevel",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUND_GetEAXEnabledFlag",
-        "SOUND_GetSoundQualityFlag",
-        "SOUNDSMP_ClampVolume"
+        "GetEAXEnabledFlag",
+        "GetSoundQualityFlag",
+        "ClampVolume"
       ],
       "usedTypes": [
         "D2SoundSmpStrc",
@@ -597,7 +597,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_IsStreaming",
+      "name": "IsStreaming",
       "address": "00515c30",
       "lines": [
         {
@@ -607,7 +607,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_IsStreaming",
+        "IsStreaming",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -626,7 +626,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_StartFade",
+      "name": "StartFade",
       "address": "00515c60",
       "lines": [
         {
@@ -636,11 +636,11 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_StartFade",
+        "StartFade",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUND_GetDirectSoundDevice",
+        "GetDirectSoundDevice",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -665,7 +665,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_SetGlobalVolume",
+      "name": "SetGlobalVolume",
       "address": "00515ce0",
       "lines": [
         {
@@ -675,12 +675,12 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_SetGlobalVolume",
-        "SOUND_GetDirectSoundDevice",
+        "SetGlobalVolume",
+        "GetDirectSoundDevice",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUNDSMP_SetVolume"
+        "SetVolume"
       ],
       "usedTypes": [
         "D2SoundSmpStrc",
@@ -697,7 +697,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_GetEffectiveVolume",
+      "name": "GetEffectiveVolume",
       "address": "00515d60",
       "lines": [
         {
@@ -707,8 +707,8 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_GetEffectiveVolume",
-        "SOUND_GetDirectSoundDevice"
+        "GetEffectiveVolume",
+        "GetDirectSoundDevice"
       ],
       "usedTypes": [
         "IDirectSound",
@@ -717,7 +717,7 @@
       "dh": "2995aa71"
     },
     {
-      "name": "SOUNDSMP_OpenAndStreamFile",
+      "name": "OpenAndStreamFile",
       "address": "00515d70",
       "lines": [
         {
@@ -727,7 +727,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_OpenAndStreamFile",
+        "OpenAndStreamFile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -761,7 +761,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_CancelStream",
+      "name": "CancelStream",
       "address": "00515e40",
       "lines": [
         {
@@ -771,7 +771,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_CancelStream",
+        "CancelStream",
         "SFileDdaEnd",
         "ErrorManagerFCloseFile",
         "GetInstructionPointer",
@@ -791,7 +791,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_Stop",
+      "name": "Stop",
       "address": "00515ee0",
       "lines": [
         {
@@ -801,8 +801,8 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_Stop",
-        "SOUNDSMP_CancelStream",
+        "Stop",
+        "CancelStream",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -820,7 +820,7 @@
       ]
     },
     {
-      "name": "CleanupSoundBuffer",
+      "name": "FreeSoundBuffer",
       "address": "00515f50",
       "lines": [
         {
@@ -830,12 +830,12 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "CleanupSoundBuffer",
-        "SOUND_GetDirectSoundDevice",
+        "FreeSoundBuffer",
+        "GetDirectSoundDevice",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUNDSMP_SetGlobalVolume"
+        "SetGlobalVolume"
       ],
       "usedTypes": [
         "IDirectSound",
@@ -851,7 +851,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_CheckBufferLost",
+      "name": "CheckBufferLost",
       "address": "00515fd0",
       "lines": [
         {
@@ -861,11 +861,11 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_CheckBufferLost",
+        "CheckBufferLost",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUNDSMP_Stop"
+        "Stop"
       ],
       "usedTypes": [
         "D2SoundSmpStrc",
@@ -880,7 +880,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_ReleaseInterfaces",
+      "name": "sReleaseInterfaces",
       "address": "00516070",
       "lines": [
         {
@@ -890,8 +890,8 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_ReleaseInterfaces",
-        "SOUNDSMP_Stop",
+        "sReleaseInterfaces",
+        "Stop",
         "memset"
       ],
       "usedTypes": [
@@ -907,7 +907,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_Destroy",
+      "name": "Free",
       "address": "005160d0",
       "lines": [
         {
@@ -917,12 +917,12 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_Destroy",
+        "Free",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUNDSMP_ReleaseInterfaces",
-        "SOUND_sD2SoundSmp_Free",
+        "sReleaseInterfaces",
+        "D2SoundSmpFree",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -938,7 +938,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_Reset",
+      "name": "D2SoundSmpReset",
       "address": "00516140",
       "lines": [
         {
@@ -948,13 +948,13 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_Reset",
-        "SOUND_GetHardwareAccelerationFlag",
-        "SOUNDSMP_ReleaseInterfaces",
-        "SOUNDSMP_CreateSoundBuffer",
-        "SOUNDSMP_Set3DPosition",
-        "SOUNDSMP_SetEaxObstruction",
-        "SOUNDSMP_SetVolume",
+        "D2SoundSmpReset",
+        "GetHardwareAccelerationFlag",
+        "sReleaseInterfaces",
+        "sCreateSoundBuffer",
+        "Set3DPosition",
+        "SetEaxObstruction",
+        "SetVolume",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -972,7 +972,7 @@
       ]
     },
     {
-      "name": "D2SOUNDSMP_SoundUpdateThreadProc",
+      "name": "SoundUpdateThreadProc",
       "address": "00516250",
       "lines": [
         {
@@ -982,17 +982,17 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "D2SOUNDSMP_SoundUpdateThreadProc",
+        "SoundUpdateThreadProc",
         "GetHwnd",
-        "SOUND_GetMusicEnabled",
-        "SOUND_IsAmbientStreaming",
-        "SOUND_PlayNextAmbientSound",
-        "SOUNDSMP_CheckBufferLost",
-        "SOUNDSMP_SetVolume",
+        "GetMusicEnabled",
+        "IsAmbientStreaming",
+        "PlayNextAmbientSound",
+        "CheckBufferLost",
+        "SetVolume",
         "GetTickCount",
-        "SOUNDSMP_CancelStream",
-        "SOUNDSMP_WriteToBuffer",
-        "SOUNDSMP_ClearBuffer",
+        "CancelStream",
+        "WriteToBuffer",
+        "ClearBuffer",
         "SFileDdaGetPos",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1013,7 +1013,7 @@
       ]
     },
     {
-      "name": "SOUNDSMP_CreateSoundThread",
+      "name": "CreateSoundThread",
       "address": "00516510",
       "lines": [
         {
@@ -1023,7 +1023,7 @@
       ],
       "namespace": "D2Sound::Src::D2SoundSmp",
       "calledFunctions": [
-        "SOUNDSMP_CreateSoundThread",
+        "CreateSoundThread",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

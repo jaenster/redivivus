@@ -95,7 +95,7 @@ void OGL_DrawString(int nX, int nY, char * szFormat, char * va) {
     __bzero(local_614, 0x400);
     D2Lang::toUnicode((uint16_t*)local_614, local_214, 0x200);
     int32_t nFontId = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
-    D2Win::Src::D2WinFont::DRAW_text((uint16_t*)local_614, nX, nY + 0xc, 0, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText((uint16_t*)local_614, nX, nY + 0xc, 0, 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nFontId);
     if (*(int*)puVar1 == local_14) {
       return;

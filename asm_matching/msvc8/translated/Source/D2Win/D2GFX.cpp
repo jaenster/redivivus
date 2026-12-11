@@ -54,26 +54,26 @@ BOOL __stdcall CreateWindowWithChecks(BOOL bWindowed, int32_t nResolutionMode) {
 }
 
 // 1.14d mac: 0004a28c
-int __stdcall INIT_SetWndProcBGlobalPointer(::WndProcB pWndProcB) {
+int __stdcall InitSetWndProcBGlobalPointer(::WndProcB pWndProcB) {
     D2GFX::pWndProcB = pWndProcB;
     return 1;
 }
 
-BOOL __stdcall UI_Init() {
-    Src::D2WinFont::D2WINFONT_InitFontSystem();
+BOOL __stdcall UIInit() {
+    Src::D2WinFont::InitFontSystem();
     Src::D2WinFont::SetAndReturnLastFont(1);
-    Src::D2WinList::D2WINLIST_LoadPentSpinCursor();
-    Src::D2Comp::D2COMP_LoadAllItemPalettes();
+    Src::D2WinList::LoadPentSpinCursor();
+    Src::D2Comp::LoadAllItemPalettes();
     int32_t nMsgCount = 0x21;
     pWndProcB = 0;
-    Forms::D2WIN_RegisterWindowHandlerArray(D2gfx::D2GFX::GetHwnd(), gaUIWindowHandlers, nMsgCount);
-    Src::D2WinPalette::D2WINPAL_LoadActPalette(0);
+    Forms::RegisterWindowHandlerArray(D2gfx::D2GFX::GetHwnd(), gaUIWindowHandlers, nMsgCount);
+    Src::D2WinPalette::LoadActPalette(0);
     gpfnExitCallback = 0;
     return 1;
 }
 
 // 1.14d mac: 0004a317
-BOOL __stdcall D2GFX_ShutdownSpriteCacheAndWindow() {
+BOOL __stdcall ShutdownSpriteCacheAndWindow() {
     gbGfxWindowCreated = 0;
     ghwndD2GFX_CachedWindow = (HWND)0x0;
     D2CMP::SRC::SpriteCache::Shutdown(1);
@@ -109,10 +109,10 @@ void __stdcall SetResolutionModeWithEndCutScene(int32_t nResolutionMode) {
 }
 
 // 1.14d mac: 0004a4dc
-BOOL __stdcall D2GFX_SetVideoMode(int32_t nResolutionMode) {
+BOOL __stdcall SetVideoMode(int32_t nResolutionMode) {
     // Static local variables (originally global data)
     // also labelled: WindowRect, lpRect_007d5580
-static RECT gWindowRect = {0}; D2_STATIC_GUARD(gWindowRect, "D2Win::D2GFX::D2GFX_SetVideoMode::gWindowRect");
+static RECT gWindowRect = {0}; D2_STATIC_GUARD(gWindowRect, "D2Win::D2GFX::SetVideoMode::gWindowRect");
 
     if (!gnResolutionMode && !gWindowRect.right) {
       HWND hWndResult;
@@ -129,13 +129,13 @@ static RECT gWindowRect = {0}; D2_STATIC_GUARD(gWindowRect, "D2Win::D2GFX::D2GFX
       exit(-1);
     }
 
-    Src::D2WinPalette::D2WINPALETTE_SetPaletteIndex(0);
+    Src::D2WinPalette::SetPaletteIndex(0);
     D2CMP::SRC::SpriteCache::GfxInitCelDataCache(nullptr, 0x800000, 0x7d000, 0);
     return 1;
 }
 
 // JMP thunk
-void __stdcall thunk_D2GFX_ClearCaches() {
+void __stdcall ClearCachesThunk() {
     ::D2gfx::D2GFX::ClearCaches();
 }
 

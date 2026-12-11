@@ -15,13 +15,13 @@
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
         "COMCALLBACK_HandleBannerAdFile",
-        "D2WINSMACK_CloseAndDeleteFile",
+        "CloseAndDeleteFile",
         "CreateFileAThunk",
         "WriteFileThunk",
         "Win32CloseHandle",
         "strrchr",
         "tolower",
-        "D2WINSMACK_LoadAndDecodeSmacker",
+        "LoadAndDecodeSmacker",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -49,7 +49,7 @@
         "Unreferenced_00446ca0",
         "strrchr",
         "tolower",
-        "D2WINSMACK_LoadAndDecodeSmacker"
+        "LoadAndDecodeSmacker"
       ],
       "dh": "9cf89e18"
     },
@@ -183,7 +183,7 @@
         "SStrCopy",
         "memcpy",
         "AppendWideStringN",
-        "D2COMP_SetUnitDisplayStrings"
+        "SetUnitDisplayStrings"
       ],
       "usedTypes": [
         "D2ChannelUserStrc",
@@ -246,8 +246,8 @@
         "SStrChr",
         "_stricmp",
         "memcpy",
-        "D2COMP_GetFlags",
-        "D2COMP_GetTitlePrefix"
+        "GetFlags",
+        "GetTitlePrefix"
       ],
       "usedTypes": [
         "D2ChannelUserStrc",
@@ -380,10 +380,10 @@
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
         "COMCALLBACK_ClearChannelUserList",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "strlen",
-        "D2WINMAIN_SetControlVisible",
-        "D2COMP_GetFlags"
+        "SetControlVisible",
+        "GetFlags"
       ],
       "usedTypes": [
         "WCHAR",
@@ -605,8 +605,8 @@
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
         "COMCALLBACK_UpdateChannelUserList",
-        "D2COMP_SetScreenX",
-        "D2COMP_SetFlags"
+        "SetScreenX",
+        "SetFlags"
       ],
       "usedTypes": [
         "D2ChannelUserStrc",
@@ -634,7 +634,7 @@
         "COMCALLBACK_CreateChannelUser",
         "SStrCopy",
         "D2CheckExpansionGame",
-        "D2COMP_CreateCompositeUnit",
+        "CreateCompositeUnit",
         "COMCALLBACK_FormatChannelUserData",
         "COMCALLBACK_UpdateChannelUserList"
       ],
@@ -678,8 +678,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2COMP_GetFlags",
-        "D2COMP_SetFlags",
+        "GetFlags",
+        "SetFlags",
         "CHATDLG_IsLobbyInitialized",
         "COMCALLBACK_ClearChannelUserList"
       ],
@@ -1273,7 +1273,7 @@
       "calledFunctions": [
         "COMCALLBACK_ScrollChannelUserList",
         "COMCALLBACK_UpdateChannelUserList",
-        "D2WINMAIN_SetControlVisible"
+        "SetControlVisible"
       ],
       "usedTypes": [
         "int32_t",
@@ -1308,8 +1308,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2COMP_GetFlags",
-        "D2COMP_SetFlags",
+        "GetFlags",
+        "SetFlags",
         "COMCALLBACK_ClearChannelUserList"
       ],
       "usedTypes": [
@@ -1345,7 +1345,7 @@
         "COMCALLBACK_ClearChannelListView",
         "GetLocaleString",
         "UIMENU_DrawTitleOnCenterSmaller",
-        "D2WINEDITBOX_SetTextWide",
+        "SetTextWide",
         "SStrCmpI",
         "MISC_GetIgnorelist"
       ],
@@ -1381,7 +1381,7 @@
         "COMCALLBACK_ClearChannelListView",
         "GetLocaleString",
         "UIMENU_DrawTitleOnCenterSmaller",
-        "D2WINEDITBOX_SetTextWide",
+        "SetTextWide",
         "MISC_GetIgnorelist"
       ],
       "usedTypes": [
@@ -1416,13 +1416,13 @@
         "COMCALLBACK_CreateChannelUser",
         "D2CheckExpansionGame",
         "AllocCharSelectComponent",
-        "D2COMP_SetScreenY",
-        "D2COMP_SetAnimationSpeed",
+        "SetScreenY",
+        "SetAnimationSpeed",
         "GetTickCount",
         "srand",
-        "D2COMP_GetNumFrames",
+        "GetNumFrames",
         "rand",
-        "D2COMP_SetCurrentFrame",
+        "SetCurrentFrame",
         "COMCALLBACK_FormatChannelUserData",
         "COMCALLBACK_AddOrUpdateChannelUser",
         "sprintf",
@@ -1620,7 +1620,7 @@
         "strchr",
         "PrintChannelText",
         "COMCALLBACK_ClearChannelListView",
-        "D2COMP_DestroyCompositeUnit",
+        "DestroyCompositeUnit",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -1649,7 +1649,7 @@
       "calledFunctions": [
         "COMCALLBACK_ClearAllChannelUsers",
         "COMCALLBACK_ClearChannelListView",
-        "D2COMP_DestroyCompositeUnit",
+        "DestroyCompositeUnit",
         "FreeClientMemory",
         "sprintf",
         "win2Unicode",
@@ -1716,8 +1716,8 @@
         "StringConvertCharToWchar",
         "OOGUTIL_AppendChatText",
         "CHATDLG_AppendTextToTextBox_ForComCallback",
-        "D2WINMAIN_SetControlVisible",
-        "D2WINMAIN_SetControlActive",
+        "SetControlVisible",
+        "SetControlActive",
         "COMCALLBACK_ClearAllChannelUsers"
       ],
       "usedTypes": [

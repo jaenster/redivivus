@@ -1082,19 +1082,19 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
     Fog::Src::D2Net::SentPacketLogClear();
     if (geModState != APPMODE_server) {
 #if D2_TARGET_CLIENT
-      bMpqLoaded = D2Win::Src::D2WinArchive::MPQ_LoadAllDataMpqFiles();
+      bMpqLoaded = D2Win::Src::D2WinArchive::MPQLoadAllDataMpqFiles();
 #if !defined(_WIN32) && D2_MAC_CARBON
-      if (!bMpqLoaded || (bMpqLoaded = D2Win::Src::D2WinArchive::MPQ_LoadAllMediaMpqFiles((::fpRequiredUserAction)0, (::fpRequiredUserAction)0, 0, pD2IniData) , !bMpqLoaded)) {
+      if (!bMpqLoaded || (bMpqLoaded = D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)0, (::fpRequiredUserAction)0, 0, pD2IniData) , !bMpqLoaded)) {
         Str255 szMpqError;
         GetIndString(szMpqError, 200, 0xd);
         ParamText(szMpqError, "\p", "\p", "\p");
         StopAlert(0x211, 0);
-        D2Win::Src::D2WinArchive::MPQ_UnloadAllDataMpqFiles();
+        D2Win::Src::D2WinArchive::MPQUnloadAllDataMpqFiles();
         return 0;
       }
 #else
-      if (!bMpqLoaded || (bMpqLoaded = D2Win::Src::D2WinArchive::MPQ_LoadAllMediaMpqFiles((::fpRequiredUserAction)D2Win::Src::D2WinArchive::MessageBoxA_InsertPlayDisc, (::fpRequiredUserAction)D2Win::Src::D2WinArchive::MessageBoxA_InsertExpansionDisc, 0, pD2IniData) , !bMpqLoaded)) {
-        D2Win::Src::D2WinArchive::MPQ_UnloadAllDataMpqFiles();
+      if (!bMpqLoaded || (bMpqLoaded = D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)D2Win::Src::D2WinArchive::MessageBoxAInsertPlayDisc, (::fpRequiredUserAction)D2Win::Src::D2WinArchive::MessageBoxAInsertExpansionDisc, 0, pD2IniData) , !bMpqLoaded)) {
+        D2Win::Src::D2WinArchive::MPQUnloadAllDataMpqFiles();
         return 0;
       }
 #endif
@@ -1151,7 +1151,7 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
     if (geModState != APPMODE_server) {
 #if D2_TARGET_CLIENT
       HWND hWnd;
-      bMpqLoaded = D2Win::Src::D2WinMain::D2GFX_PreSetupBeforeCreatingWindow(hInstance, eD2ApplicationModeAndRenderer, bWindowed, (uint32_t)!pD2IniData->bNOCOMPRESS);
+      bMpqLoaded = D2Win::Src::D2WinMain::PreSetupBeforeCreatingWindow(hInstance, eD2ApplicationModeAndRenderer, bWindowed, (uint32_t)!pD2IniData->bNOCOMPRESS);
       if (!bMpqLoaded) {
 #if !defined(_WIN32) && D2_MAC_CARBON
         MAC_ResetVideoSettingsAndExit();
@@ -1225,7 +1225,7 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
     }
 #if D2_TARGET_CLIENT
     if (!pD2IniData->bNOSOUND && geModState != APPMODE_server) {
-      D2Sound::Sound::SOUND_Initialize(*(uint32_t*)pD2IniData->bD2ExpMpqExistsOrLanugageCode, (uint32_t)pD2IniData->bSOUNDBKG);
+      D2Sound::Sound::Init(*(uint32_t*)pD2IniData->bD2ExpMpqExistsOrLanugageCode, (uint32_t)pD2IniData->bSOUNDBKG);
       bSoundInit = 1;
     }
 #elif D2_TARGET_SERVER
@@ -1237,11 +1237,11 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
       if (geModState == APPMODE_server) {
 #if D2_TARGET_CLIENT
         if (bSoundInit) {
-          D2Sound::Sound::SOUND_ShutdownDirectSound();
+          D2Sound::Sound::ShutdownDirectSound();
           bSoundInit = 0;
         }
         if (bWindowCreated) {
-          D2Win::D2GFX::D2GFX_ShutdownSpriteCacheAndWindow();
+          D2Win::D2GFX::ShutdownSpriteCacheAndWindow();
           D2gfx::D2GFX::Release();
           bWindowCreated = 0;
         }
@@ -1256,14 +1256,14 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
 
 #if D2_TARGET_CLIENT
     if (bSoundInit) {
-      D2Sound::Sound::SOUND_ShutdownDirectSound();
+      D2Sound::Sound::ShutdownDirectSound();
     }
     if (bWindowCreated) {
-      D2Win::D2GFX::D2GFX_ShutdownSpriteCacheAndWindow();
+      D2Win::D2GFX::ShutdownSpriteCacheAndWindow();
       D2gfx::D2GFX::Release();
     }
 
-    D2Win::Src::D2WinArchive::MPQ_UnloadAllDataMpqFiles();
+    D2Win::Src::D2WinArchive::MPQUnloadAllDataMpqFiles();
 #elif D2_TARGET_SERVER
 #else
 #error "Main.cpp: define exactly one of D2_TARGET_CLIENT or D2_TARGET_SERVER"

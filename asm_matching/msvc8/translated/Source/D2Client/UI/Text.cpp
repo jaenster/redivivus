@@ -2342,9 +2342,9 @@ static void TEXT_RecalcTextBoxDimensions(D2TextBoxStrc * pTextBox) {
     pTextBox->unk0x08 = 0;
     TEXT_ResetScrollRate(pTextBox);
     for (; pDVar1; pDVar1 = pDVar1->pNext) {
-      nWidth = D2Win::Src::D2WinFont::DRAW_text0(pDVar1->wszLine);
+      nWidth = D2Win::Src::D2WinFont::DrawText0(pDVar1->wszLine);
       if (nMaxWidth <= nWidth) {
-        nMaxWidth = D2Win::Src::D2WinFont::DRAW_text0(pDVar1->wszLine);
+        nMaxWidth = D2Win::Src::D2WinFont::DrawText0(pDVar1->wszLine);
       }
     }
 
@@ -2434,7 +2434,7 @@ D2_INLINE int __fastcall Unreferenced_0049d590(int nValue) {
 // codegen-chosen: a forced-inline draw taking the crop as arguments, which the original computes ahead of the visibility test
 static D2_FORCEINLINE void TEXT_DrawCroppedScrollLine(D2TextLineStrc * pLine, int nY, int nColor, int nCropStart, int nCropHeight) {
     if (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible) {
-      D2Win::Src::D2WinFont::D2WINFONT_DrawVerticalCroppedText(pLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY, nColor, nCropStart, nCropHeight);
+      D2Win::Src::D2WinFont::DrawVerticalCroppedText(pLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY, nColor, nCropStart, nCropHeight);
     }
 }
 
@@ -2495,7 +2495,7 @@ static BOOL TEXT_DrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
         if (nPos < 0x17800) {
           int nY = Unreferenced_0049d590(nPos);
           if (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible) {
-            D2Win::Src::D2WinFont::DRAW_text(pLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY, 0, 0);
+            D2Win::Src::D2WinFont::D2WinFontDrawText(pLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY, 0, 0);
           }
 
           if (!pFirstLine) {
@@ -2534,7 +2534,7 @@ static BOOL TEXT_DrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
         if (pNextLine) {
           int nY = Unreferenced_0049d590(nLastPos + 0x400);
           int nCropStart = nY - 0x5e;
-          int nFontHeight = D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight();
+          int nFontHeight = D2Win::Src::D2WinFont::GetCurrentFontHeight();
           if (nCropStart < nFontHeight) {
             const int nCropFirst = nCropStart;
             nCropStart = nFontHeight - nCropStart;
@@ -2556,7 +2556,7 @@ static BOOL TEXT_DrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
         int nY = Unreferenced_0049d590(nTailPos + 0x400);
         int nHeight = nY < 0x12 ? nY : 0x12;
         if (nHeight && (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible)) {
-          D2Win::Src::D2WinFont::D2WINFONT_DrawVerticalCroppedText(pTailLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY, 3, 0, nHeight);
+          D2Win::Src::D2WinFont::DrawVerticalCroppedText(pTailLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY, 3, 0, nHeight);
         }
       }
     }
@@ -2593,7 +2593,7 @@ void __fastcall TEXT_DrawTextBoxAtPosition(D2TextBoxStrc * pTextBox, int32_t nSc
     int nLineIdx = 0;
     int32_t nSavedFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
     for (; nLineIdx < nLineCount && pCurLine; nLineIdx++) {
-      D2Win::Src::D2WinFont::DRAW_text(pCurLine->wszLine, nScreenX + 10, (nLineIdx - nLineCount + pTextBox->nLineCount) * 0xf + 0x12 + nScreenY, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(pCurLine->wszLine, nScreenX + 10, (nLineIdx - nLineCount + pTextBox->nLineCount) * 0xf + 0x12 + nScreenY, 0, 0);
       pCurLine = pCurLine->pNext;
     }
 
@@ -2785,15 +2785,15 @@ void __stdcall TEXT_DrawChatMessages() {
           }
           D2Lang::Unicode::UNISYS::strcpy(awszBuffer, pMessage->apwszLines[i]);
           int nWrapLineCount;
-          D2TextLineStrc* pWrapNode = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(awszBuffer, &nWrapLineCount, 300);
+          D2TextLineStrc* pWrapNode = D2Win::Src::D2WinFont::WordWrapString(awszBuffer, &nWrapLineCount, 300);
           if (pWrapNode) {
             int32_t nScreenY = 15 * nLineIdx + nBaseY;
             do {
               D2TextLineStrc* pNextNode = pWrapNode->pNext;
-              int32_t nPixelWidth = D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN(pWrapNode->wszLine, D2Lang::Unicode::UNISYS::strlen(pWrapNode->wszLine));
+              int32_t nPixelWidth = D2Win::Src::D2WinFont::GetStringPixelWidthN(pWrapNode->wszLine, D2Lang::Unicode::UNISYS::strlen(pWrapNode->wszLine));
               if (nPixelWidth) {
                 Engine::Gfx::D2GFX_DrawSolidRectExBySize(nScreenX - 5, nScreenY - 0xe, nPixelWidth + 10, 0x10, 0, DRAW_TRANSPARENT);
-                D2Win::Src::D2WinFont::DRAW_text(pWrapNode->wszLine, nScreenX, nScreenY, pMessage->color, 0);
+                D2Win::Src::D2WinFont::D2WinFontDrawText(pWrapNode->wszLine, nScreenX, nScreenY, pMessage->color, 0);
                 ++nLineIdx;
                 nScreenY += 15;
               }
@@ -2804,10 +2804,10 @@ void __stdcall TEXT_DrawChatMessages() {
             } while (pWrapNode);
           }
         } else {
-          int32_t nPixelWidth = D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN(pMessage->apwszLines[i], D2Lang::Unicode::UNISYS::strlen(pMessage->apwszLines[i]));
+          int32_t nPixelWidth = D2Win::Src::D2WinFont::GetStringPixelWidthN(pMessage->apwszLines[i], D2Lang::Unicode::UNISYS::strlen(pMessage->apwszLines[i]));
           if (nPixelWidth) {
             Engine::Gfx::D2GFX_DrawSolidRectExBySize(nScreenX - 4, 15 * nLineIdx + nBaseY - 0xe, nPixelWidth + 8, 0x10, 0, DRAW_TRANSPARENT);
-            D2Win::Src::D2WinFont::DRAW_text(pMessage->apwszLines[i], nScreenX, 15 * nLineIdx + nBaseY, pMessage->color, 0);
+            D2Win::Src::D2WinFont::D2WinFontDrawText(pMessage->apwszLines[i], nScreenX, 15 * nLineIdx + nBaseY, pMessage->color, 0);
             ++nLineIdx;
           }
         }
@@ -2861,8 +2861,8 @@ void __stdcall TEXT_DrawPartyMessages() {
       do {
         for (int32_t i = 0; i < 6; ++i) {
           if (pMessage->apwszLines[i]) {
-            Engine::Gfx::D2GFX_DrawSolidRectExBySize(nScreenX - 5, Inv::ScreenSizeY - 25 * nBoxRow - i * 25 / 2 - 0x81, D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN(pMessage->apwszLines[i], D2Lang::Unicode::UNISYS::strlen(pMessage->apwszLines[i])) + 10, 0x10, 0, DRAW_TRANSPARENT);
-            D2Win::Src::D2WinFont::DRAW_text(pMessage->apwszLines[i], nScreenX, Inv::ScreenSizeY + 25 * nTextRow - i * 25 / 2 - 0x73, pMessage->color, 0);
+            Engine::Gfx::D2GFX_DrawSolidRectExBySize(nScreenX - 5, Inv::ScreenSizeY - 25 * nBoxRow - i * 25 / 2 - 0x81, D2Win::Src::D2WinFont::GetStringPixelWidthN(pMessage->apwszLines[i], D2Lang::Unicode::UNISYS::strlen(pMessage->apwszLines[i])) + 10, 0x10, 0, DRAW_TRANSPARENT);
+            D2Win::Src::D2WinFont::D2WinFontDrawText(pMessage->apwszLines[i], nScreenX, Inv::ScreenSizeY + 25 * nTextRow - i * 25 / 2 - 0x73, pMessage->color, 0);
           }
         }
         pMessage = pMessage->pNext;
@@ -3040,7 +3040,7 @@ void __fastcall TEXT_PrintGameString(uint16_t * wMessage, uint8_t nColor) {
     pNewMsg->dwMessageExpiration = GetTickCount() + 10000;
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
     uint32_t nWrapCount;
-    D2TextLineStrc* pLine = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(wMessage, (int*)&nWrapCount, ui::ScreenSizeX - 0x46);
+    D2TextLineStrc* pLine = D2Win::Src::D2WinFont::WordWrapString(wMessage, (int*)&nWrapCount, ui::ScreenSizeX - 0x46);
     uint32_t nLineCount = nWrapCount;
     if (nWrapCount > 6) {
       nLineCount = 6;
@@ -3130,7 +3130,7 @@ void __fastcall TEXT_PrintPartyMessage(uint16_t * wszText, uint8_t byColor) {
     pNewMsg->nLineCount = 0;
     int nOffset = 0;
     while (true) {
-      while (nLineLen > 0 && D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN(pwszText + nOffset, nLineLen) > ui::ScreenSizeX - 0x46) {
+      while (nLineLen > 0 && D2Win::Src::D2WinFont::GetStringPixelWidthN(pwszText + nOffset, nLineLen) > ui::ScreenSizeX - 0x46) {
         nLineLen--;
       }
 
@@ -6282,7 +6282,7 @@ D2TextLineStrc * __stdcall TEXT_ParseMultilineString(uint16_t * wszText, int * p
       }
 
       const int32_t nLineWStrLen = D2Lang::Unicode::UNISYS::strlen(wszLineBuf);
-      if (D2Win::Src::D2WinFont::DRAW_text0(wszLineBuf) >= 0x134) {
+      if (D2Win::Src::D2WinFont::DrawText0(wszLineBuf) >= 0x134) {
         char szMessage[80];
         wsprintfA(szMessage, "line %d of string is too long", *pnLineCount);
       }
@@ -6307,7 +6307,7 @@ D2TextBoxStrc * __fastcall TEXT_AllocTextBox(uint16_t * wszText, int32_t nWrapMo
     D2TextLineStrc* pParsedLines;
     D2TextBoxStrc* pTextBox = D2_NEW_AT(D2TextBoxStrc, ".\\UI\\text.cpp", 0x65d);
     if (nWrapMode == 3) {
-      pParsedLines = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(wszText, &pTextBox->nLineCount, 0xb4);
+      pParsedLines = D2Win::Src::D2WinFont::WordWrapString(wszText, &pTextBox->nLineCount, 0xb4);
       pTextBox->pLineList = pParsedLines;
     } else {
       int32_t nSavedFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(8);
@@ -6368,7 +6368,7 @@ static int __stdcall TEXT_UpdateScrollingText(int32_t bClose, D2TextBoxStrc * pT
       return 0;
     }
 
-    int nHandlerCount = D2Sound::Src::D2SoundFast::SOUND_GetMasterVolume();
+    int nHandlerCount = D2Sound::Src::D2SoundFast::GetMasterVolume();
     if (gTextState.pTextScrollBoxBuffer) {
       int nSoundPlaying;
       nSoundPlaying = Sound::SOUND_GetSoundByIndex(gTextState.pTextScrollBoxBuffer);
@@ -6490,7 +6490,7 @@ static void __stdcall TEXT_DrawUnitOverheadText(uint16_t * wszText, D2UnitStrc *
 
     int32_t nSavedFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
     D2TextBoxStrc* pTextBox = D2_NEW_AT(D2TextBoxStrc, ".\\UI\\text.cpp", 0x65d);
-    pTextBox->pLineList = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(wszText, &pTextBox->nLineCount, 0xb4);
+    pTextBox->pLineList = D2Win::Src::D2WinFont::WordWrapString(wszText, &pTextBox->nLineCount, 0xb4);
     TEXT_RecalcTextBoxDimensions(pTextBox);
     pScreenPos[0] -= pTextBox->nWidth >> 1;
     pScreenPos[1] -= 50;
@@ -6878,7 +6878,7 @@ void __fastcall TEXT_ShowStaticTextPopup(uint16_t wStringId) {
     uint16_t* wszString = D2Lang::StrTable::strtable::GetLocaleString(wStringId);
     int32_t nSavedFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
     D2TextBoxStrc* ppTextBox = D2_NEW_AT(D2TextBoxStrc, ".\\UI\\text.cpp", 0x65d);
-    D2TextLineStrc* pWrappedText = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(wszString, &ppTextBox->nLineCount, 0xb4);
+    D2TextLineStrc* pWrappedText = D2Win::Src::D2WinFont::WordWrapString(wszString, &ppTextBox->nLineCount, 0xb4);
     ppTextBox->pLineList = pWrappedText;
     TEXT_RecalcTextBoxDimensions(ppTextBox);
     gpStaticTextPopup = ppTextBox;

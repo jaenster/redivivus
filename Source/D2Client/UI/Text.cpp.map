@@ -179,7 +179,7 @@
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
         "TEXT_RecalcTextBoxDimensions",
-        "DRAW_text0"
+        "DrawText0"
       ],
       "usedTypes": [
         "D2TextBoxStrc",
@@ -359,9 +359,9 @@
         "SetAndReturnLastFont",
         "D2GFX_DrawSolidRectExBySize",
         "DRAW_Direct_RectFrame",
-        "DRAW_text",
-        "D2WINFONT_DrawVerticalCroppedText",
-        "D2WINFONT_GetCurrentFontHeight"
+        "D2WinFontDrawText",
+        "DrawVerticalCroppedText",
+        "GetCurrentFontHeight"
       ],
       "usedTypes": [
         "D2TextBoxStrc",
@@ -393,7 +393,7 @@
         "TEXT_DrawTextBoxAtPosition",
         "D2GFX_DrawSolidRectExBySize",
         "SetAndReturnLastFont",
-        "DRAW_text"
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "D2TextBoxStrc",
@@ -660,11 +660,11 @@
         "GetUIFlag",
         "DRAW_GetTypeOfBorder",
         "strlen",
-        "D2WINFONT_GetStringPixelWidthN",
+        "GetStringPixelWidthN",
         "D2GFX_DrawSolidRectExBySize",
-        "DRAW_text",
+        "D2WinFontDrawText",
         "strcpy",
-        "D2WINFONT_WordWrapString",
+        "WordWrapString",
         "FreeClientMemory",
         "GetTickCount"
       ],
@@ -692,9 +692,9 @@
         "SetAndReturnLastFont",
         "GetUIFlag",
         "strlen",
-        "D2WINFONT_GetStringPixelWidthN",
+        "GetStringPixelWidthN",
         "D2GFX_DrawSolidRectExBySize",
-        "DRAW_text",
+        "D2WinFontDrawText",
         "GetTickCount",
         "FreeClientMemory"
       ],
@@ -862,7 +862,7 @@
         "AllocClientMemory",
         "GetTickCount",
         "SetAndReturnLastFont",
-        "D2WINFONT_WordWrapString",
+        "WordWrapString",
         "FreeClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -915,7 +915,7 @@
         "AllocClientMemory",
         "GetTickCount",
         "strlen",
-        "D2WINFONT_GetStringPixelWidthN",
+        "GetStringPixelWidthN",
         "CheckLineBreakPosition",
         "WideCharToUTF8",
         "memset",
@@ -1802,7 +1802,7 @@
         "AllocClientMemory",
         "strlen",
         "WideCharToUTF8",
-        "DRAW_text0",
+        "DrawText0",
         "strcpy"
       ],
       "usedTypes": [
@@ -1840,7 +1840,7 @@
       "calledFunctions": [
         "TEXT_AllocTextBox",
         "AllocClientMemory",
-        "D2WINFONT_WordWrapString",
+        "WordWrapString",
         "TEXT_RecalcTextBoxDimensions",
         "SetAndReturnLastFont",
         "TEXT_ParseMultilineString"
@@ -1900,7 +1900,7 @@
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
         "TEXT_UpdateScrollingText",
-        "SOUND_GetMasterVolume",
+        "GetMasterVolume",
         "SOUND_GetSoundByIndex",
         "TEXT_DrawScrollingTextBox",
         "TEXT_FreeTextBox",
@@ -1989,7 +1989,7 @@
         "Free",
         "SetAndReturnLastFont",
         "AllocClientMemory",
-        "D2WINFONT_WordWrapString",
+        "WordWrapString",
         "TEXT_RecalcTextBoxDimensions",
         "TEXT_FindNonOverlappingRect",
         "TEXT_FreeTextLineList",
@@ -2286,7 +2286,7 @@
         "GetLocaleString",
         "SetAndReturnLastFont",
         "AllocClientMemory",
-        "D2WINFONT_WordWrapString",
+        "WordWrapString",
         "TEXT_RecalcTextBoxDimensions",
         "strlen",
         "GetTickCount"

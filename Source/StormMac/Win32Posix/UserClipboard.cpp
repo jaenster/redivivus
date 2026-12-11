@@ -1,6 +1,6 @@
 // Win32Posix: the clipboard on SDL3. CF_TEXT only, in Windows-1252 on the game's side and
 // UTF-8 on SDL's. SetClipboardData copies the text out at once: the game frees its own
-// handle afterwards (D2WINEDITBOX_SetClipboardText). GetClipboardData hands out a handle the
+// handle afterwards (SetClipboardText). GetClipboardData hands out a handle the
 // clipboard owns, as Windows does; it is freed when the clipboard is emptied or read again.
 #include "Source/StormMac/Win32Posix/UserInternal.h"
 

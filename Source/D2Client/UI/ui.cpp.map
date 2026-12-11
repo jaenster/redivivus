@@ -668,7 +668,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "UI_SetTooltipAttributesWithCustomField",
-        "D2WINFONT_SetTooltipAttributesWithCustomField"
+        "SetTooltipAttributesWithCustomField"
       ],
       "usedTypes": [
         "WCHAR",
@@ -881,7 +881,7 @@
         "strcpy",
         "GetLocaleString",
         "toUnicode",
-        "TEXT_TooltipSetAttributes",
+        "TextTooltipSetAttributes",
         "AppendAsWideChar",
         "strlen",
         "CONTAINER_InitializeBuffer",
@@ -981,7 +981,7 @@
         "GetInteractedUnitGuid",
         "UI_GetMonsterHpBarValue",
         "GetName",
-        "D2WINFONT_SetTooltipAttributesWithCustomField",
+        "SetTooltipAttributesWithCustomField",
         "strcpy"
       ],
       "usedTypes": [
@@ -1122,9 +1122,9 @@
       "calledFunctions": [
         "UI_DrawStoredTooltip",
         "strlen",
-        "DRAW_text0",
-        "D2WINFONT_GetCurrentFontHeight",
-        "DRAW_text",
+        "DrawText0",
+        "GetCurrentFontHeight",
+        "D2WinFontDrawText",
         "memset"
       ],
       "usedTypes": [
@@ -1150,15 +1150,15 @@
         "TablesGetLangAbbreviation",
         "sprintf",
         "IMAGE_LoadDC6Ex",
-        "IMAGE_DrawDC6ImageOnScreen",
+        "ImageDrawDC6ImageOnScreen",
         "CLIENTMODE_IsHardcoreCharacter",
         "STATSEX_GetCurrentStat",
         "GetLocaleString",
         "sprintf",
         "strcpy",
         "SetAndReturnLastFont",
-        "DRAW_text0",
-        "DRAW_text",
+        "DrawText0",
+        "D2WinFontDrawText",
         "GetDificulity"
       ],
       "usedTypes": [
@@ -1564,7 +1564,7 @@
         "ROSTER_GetArenaScore",
         "CONTAINER_InitializeBuffer",
         "win2Unicode",
-        "DRAW_text"
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "D2RosterStrc",
@@ -1589,7 +1589,7 @@
         "D2GFX_DrawSolidRectExBySize",
         "GetNextRosterPlayer",
         "GetLocaleString",
-        "DRAW_text",
+        "D2WinFontDrawText",
         "GetRosterName",
         "win2Unicode",
         "GetRosterPartyId",
@@ -1849,7 +1849,7 @@
         "GetLocaleString",
         "sprintf",
         "strcpy",
-        "D2WINFONT_WordWrapString",
+        "WordWrapString",
         "AddStringData",
         "FreeClientMemory",
         "SMemAlloc",
@@ -2055,7 +2055,7 @@
       "calledFunctions": [
         "CleanupAfterLoadingAct",
         "DC6_FreeAndDelete",
-        "D2WINPAL_LoadActPalette",
+        "LoadActPalette",
         "PaletteSetAct",
         "AUTOMAP_InitPaletteColors",
         "InitializeColors",
@@ -2250,8 +2250,8 @@
         "DRAW_GetVisibleViewportBounds",
         "SetAndReturnLastFont",
         "strcpy",
-        "DRAW_text0",
-        "DRAW_text"
+        "DrawText0",
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "WCHAR",
@@ -2291,7 +2291,7 @@
       "calledFunctions": [
         "DRAW_MonsterUnderCursorImmunites",
         "GetSelectedUnit",
-        "D2WINFONT_GetCurrentFontHeight",
+        "GetCurrentFontHeight",
         "DRAW_CenteredText"
       ],
       "usedTypes": [
@@ -2328,8 +2328,8 @@
         "IsMonsterUnique",
         "IsMonsterChampion",
         "DRAW_GetVisibleViewportBounds",
-        "DRAW_text0",
-        "D2WINFONT_SetTooltipAttributesWithCustomField",
+        "DrawText0",
+        "SetTooltipAttributesWithCustomField",
         "TXT_MonStats_GetLine",
         "IsDemon",
         "MONSTER_IsMonsterUndead",
@@ -2338,7 +2338,7 @@
         "UI_BuildUberBossImmunityString",
         "GetInteractedUnitGuid",
         "TEXT_IsScrollingTextActive",
-        "TEXT_TooltipSetAttributes"
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "D2MonStats2Txt",
@@ -2384,7 +2384,7 @@
         "AdjustPerspectivePosition",
         "CONTAINER_InitializeBuffer",
         "UI_FormatPlayerNameAndStatus",
-        "D2WINFONT_SetTooltipAttributesWithCustomField",
+        "SetTooltipAttributesWithCustomField",
         "TXT_MonStats_GetLine",
         "GetLocaleString",
         "SetSuperUniqueName",
@@ -2404,7 +2404,7 @@
         "sprintf",
         "win2Unicode",
         "toUnicode",
-        "TEXT_TooltipSetAttributes",
+        "TextTooltipSetAttributes",
         "UNITS_GetRoom",
         "DRLGROOM_GetLevelIdFromRoom",
         "TXT_Levels_GetLine",
@@ -2453,7 +2453,7 @@
         "GetSelectedUnit",
         "IsMonsterUnique",
         "IsMonsterChampion",
-        "D2WINFONT_GetCurrentFontHeight",
+        "GetCurrentFontHeight",
         "DRAW_CenteredText"
       ],
       "usedTypes": [
@@ -2487,7 +2487,7 @@
         "TablesGetLangAbbreviation",
         "GetQuestAvailabilityByIndex",
         "IMAGE_LoadDC6Ex",
-        "IMAGE_DrawDC6ImageOnScreen"
+        "ImageDrawDC6ImageOnScreen"
       ],
       "usedTypes": [
         "D2LevelsTxt",
@@ -2729,13 +2729,13 @@
         "ClearScreen",
         "CLIENT_GetD2GSGameType",
         "GAMEDATA_SendPeriodicPing",
-        "DRAW_SetOrReloadPalleteMain",
+        "DrawSetOrReloadPalleteMain",
         "BeginScene",
         "LoadingsScreen",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2GFX_GetColorFromCurrentPallete",
+        "GetColorFromCurrentPallete",
         "DrawSolidRectEx",
         "LOADING_GetProgressRatio",
         "D2GFX_DrawSolidRectExBySize",
@@ -2878,7 +2878,7 @@
         "FreePanelImages",
         "SPELLSEL_Cleanup",
         "SPELLSEL_FreeSkilltreeGraphic",
-        "D2WINFONT_FreeFontCache",
+        "FreeFontCache",
         "TEXT_FreeEverything",
         "MINIPANEL_Shutdown",
         "FreeHelpBorder",
@@ -2919,7 +2919,7 @@
       "calledFunctions": [
         "DRAW_UI",
         "GetResolutionMode",
-        "TEXT_TooltipSetAttributes",
+        "TextTooltipSetAttributes",
         "DRAW_EscMenu",
         "DRAW_ConfigControlsMenu",
         "GetSelectedUnit",
@@ -2985,7 +2985,7 @@
         "DRAW_UI_CASH",
         "PANEL_DrawHostileIndicator",
         "TEXT_DrawMessageLogAndOverhead",
-        "Draw_UnitNameUnderCursor",
+        "DrawUnitNameUnderCursor",
         "DRAW_MonsterUnderCursorImmunites",
         "UI_DrawStoredTooltip",
         "DRAW_UnitUModsUnderCursor",

@@ -232,7 +232,7 @@ void __stdcall DRAW_AltItems() {
     D2RoomStrc** pRoomList;
     uint32_t nRoomCount;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pPlayerRoom, &pRoomList, (int*)&nRoomCount);
-    const uint8_t bColorKey = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0x40, 0x80);
+    const uint8_t bColorKey = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0x40, 0x80);
     gItemDrawFlags = 0;
     BOOL bFoundMatch = FALSE;
     for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
@@ -291,7 +291,7 @@ void __stdcall DRAW_AltItems() {
         ui::UI_FormatItemNameWithQuality(pItem, pLabel->wszName, 0x100);
         int nWidth;
         int nTop;
-        D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(pLabel->wszName, &nWidth, &nTop);
+        D2Win::Src::D2WinFont::TextCalcTextDimensions(pLabel->wszName, &nWidth, &nTop);
         nWidth += 8;
         nTop = nY - nTop + 4;
         nX -= nWidth >> 1;
@@ -326,7 +326,7 @@ void __stdcall DRAW_AltItems() {
           pLabel->nColorKey = (uint32_t)bColorKey;
           pLabel->nDrawPosition = 5;
           pLabel->nTextColor = 0;
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(nullptr, 0, 0, 0, 0);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(nullptr, 0, 0, 0, 0);
           GAME::Select::ClearSelectedUnit();
           bFoundMatch = TRUE;
         } else {
@@ -373,12 +373,12 @@ void __stdcall DRAW_AltItems() {
 
     for (int i = 0; i < gItemDrawFlags; i++) {
       D2GroundItemLabelStrc* pLabel = &gaGroundItemLabels[i];
-      D2Win::Src::D2WinFont::D2WINFONT_DrawTextWithBackgroundRect(pLabel->wszName, pLabel->nLeft, pLabel->nBottom, pLabel->nColorKey, pLabel->nDrawPosition, pLabel->nTextColor);
+      D2Win::Src::D2WinFont::DrawTextWithBackgroundRect(pLabel->wszName, pLabel->nLeft, pLabel->nBottom, pLabel->nColorKey, pLabel->nDrawPosition, pLabel->nTextColor);
     }
 
     if (!bFoundMatch) {
       GAME::Select::ClearSelectedUnit();
-      D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(nullptr, 0, 0, 0, 0);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(nullptr, 0, 0, 0, 0);
     }
 }
 

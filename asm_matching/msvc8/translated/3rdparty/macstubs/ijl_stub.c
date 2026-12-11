@@ -1,6 +1,6 @@
 /* LINK STUB, not Intel's JPEG Library (ijl; proprietary, nothing of it is vendored here).
  *
- * D2WIN_SaveScreenshotToFile, a shared unit, writes its JPEG through ijl11.dll on Windows. The
+ * sSaveScreenshotToFile, a shared unit, writes its JPEG through ijl11.dll on Windows. The
  * Mac link only needs its three references to resolve. Each returns a non-zero IJLERR, so the
  * screenshot path reports an error instead of writing a file.
  *

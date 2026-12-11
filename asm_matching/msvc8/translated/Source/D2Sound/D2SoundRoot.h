@@ -20,19 +20,19 @@ struct IDirectSound;
 namespace D2Sound {
 
 // Function declarations
-struct IDirectSound * __stdcall SOUND_GetDirectSoundDevice();
-DWORD __stdcall SOUND_GetPrimaryBufferModeFlag();
-DWORD __stdcall SOUND_GetSound3DFlag();
+struct IDirectSound * __stdcall GetDirectSoundDevice();
+DWORD __stdcall GetPrimaryBufferModeFlag();
+DWORD __stdcall GetSound3DFlag();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Sound)
-BOOL __stdcall SOUND_DetectLegacySoundDrivers(int nUnused, char * szDeviceName, char * szDriverVxd, DWORD dwUnused);
-DWORD __stdcall SOUND_GetLanguageCode();
-DWORD __stdcall SOUND_GetSoundQualityFlag();
-DWORD __stdcall SOUND_GetEAXEnabledFlag();
-DWORD __stdcall SOUND_GetHardwareAccelerationFlag();
+BOOL __stdcall DetectLegacySoundDrivers(int nUnused, char * szDeviceName, char * szDriverVxd, DWORD dwUnused);
+DWORD __stdcall GetLanguageCode();
+DWORD __stdcall GetSoundQualityFlag();
+DWORD __stdcall GetEAXEnabledFlag();
+DWORD __stdcall GetHardwareAccelerationFlag();
 // Toggles EAX environment preset. Sets gpDirectSoundEAXInterface property based on param (1=generic, else=custom -10000 volume). Calls IDirectSound3DListener::Set() with EAX property GUIDs. Returns success flag.
-BOOL __fastcall SOUND_ToggleEAXEnvironmentPreset(int nPresetType);
-char * __fastcall SOUND_GetDirectSoundErrorString(int hResult);
+BOOL __fastcall ToggleEAXEnvironmentPreset(int nPresetType);
+char * __fastcall GetDirectSoundErrorString(int hResult);
 #endif // D2_MODULE_D2Sound
 
 } // namespace D2Sound

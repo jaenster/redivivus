@@ -324,10 +324,10 @@
       "namespace": "D2Client::Sound",
       "calledFunctions": [
         "SOUND_ToggleSoundMixerBinary",
-        "SOUND_GetSoundMixer",
-        "CleanupSoundBuffer",
+        "GetSoundMixer",
+        "FreeSoundBuffer",
         "SOUND_SetSoundMixer",
-        "SOUNDSMP_SetGlobalVolume"
+        "SetGlobalVolume"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -357,10 +357,10 @@
       "namespace": "D2Client::Sound",
       "calledFunctions": [
         "SOUND_CycleSoundMixerMode",
-        "SOUND_GetSoundMixer",
-        "CleanupSoundBuffer",
+        "GetSoundMixer",
+        "FreeSoundBuffer",
         "SOUND_SetSoundMixer",
-        "SOUNDSMP_SetGlobalVolume"
+        "SetGlobalVolume"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",

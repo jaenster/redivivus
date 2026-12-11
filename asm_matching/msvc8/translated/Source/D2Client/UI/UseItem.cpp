@@ -249,9 +249,9 @@ void __stdcall TEXT_DrawCashDisplay() {
             }
 
             uint16_t* pwszTooltip = D2Lang::StrTable::strtable::GetLocaleString(nStringId);
-            int nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pwszTooltip);
-            Engine::Gfx::D2GFX_DrawSolidRectExBySize(pTab->nTooltipX - nTextWidth / 2 + 10, pTab->nTooltipY - D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight() - 0x2a, nTextWidth + 0xc, D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight() + 6, 0, DRAW_LESSTRANSPARENT);
-            D2Win::Src::D2WinFont::DRAW_text(pwszTooltip, pTab->nTooltipX - nTextWidth / 2 + 0x10, pTab->nTooltipY - 0x26, 0, 0);
+            int nTextWidth = D2Win::Src::D2WinFont::DrawText0(pwszTooltip);
+            Engine::Gfx::D2GFX_DrawSolidRectExBySize(pTab->nTooltipX - nTextWidth / 2 + 10, pTab->nTooltipY - D2Win::Src::D2WinFont::GetCurrentFontHeight() - 0x2a, nTextWidth + 0xc, D2Win::Src::D2WinFont::GetCurrentFontHeight() + 6, 0, DRAW_LESSTRANSPARENT);
+            D2Win::Src::D2WinFont::D2WinFontDrawText(pwszTooltip, pTab->nTooltipX - nTextWidth / 2 + 0x10, pTab->nTooltipY - 0x26, 0, 0);
           }
         }
       }
@@ -266,12 +266,12 @@ void __stdcall TEXT_DrawCashDisplay() {
 
         uint16_t* pwszPanelText = D2Lang::StrTable::strtable::GetLocaleString(nStringId);
         int nLineCount;
-        D2TextLineStrc* pLine = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(pwszPanelText, &nLineCount, 300);
+        D2TextLineStrc* pLine = D2Win::Src::D2WinFont::WordWrapString(pwszPanelText, &nLineCount, 300);
         if (pLine) {
           int nY = 0x1e;
           do {
-            int nLineWidth = D2Win::Src::D2WinFont::DRAW_text0(pLine->wszLine);
-            D2Win::Src::D2WinFont::DRAW_text(pLine->wszLine, 0xa0 - nLineWidth / 2, nY, 4, 0);
+            int nLineWidth = D2Win::Src::D2WinFont::DrawText0(pLine->wszLine);
+            D2Win::Src::D2WinFont::D2WinFontDrawText(pLine->wszLine, 0xa0 - nLineWidth / 2, nY, 4, 0);
             D2TextLineStrc* pNext = pLine->pNext;
             D2_FREE_AT(pLine->wszLine, ".\\UI\\UseItem.cpp", 0x2c3);
             D2_FREE_AT(pLine, ".\\UI\\UseItem.cpp", 0x2c4);

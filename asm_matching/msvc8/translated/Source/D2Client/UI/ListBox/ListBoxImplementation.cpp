@@ -186,22 +186,22 @@ void __fastcall DrawTruncatedText(::ListBoxImplementation * pThis, int, uint16_t
 
     D2Lang::Unicode::UNISYS::strcpy(wszWorkBuffer, wszText);
     int32_t nPixelWidth = D2Lang::Unicode::UNISYS::strlen(wszWorkBuffer);
-    nPixelWidth = D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN((uint16_t*)wszWorkBuffer, nPixelWidth);
+    nPixelWidth = D2Win::Src::D2WinFont::GetStringPixelWidthN((uint16_t*)wszWorkBuffer, nPixelWidth);
     if (nPixelWidth < pThis->nWidth - 0x32) {
-      D2Win::Src::D2WinFont::DRAW_text(wszWorkBuffer, nX, nY, nColor, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(wszWorkBuffer, nX, nY, nColor, 0);
       return;
     }
 
     nPixelWidth = D2Lang::Unicode::UNISYS::strlen(wszWorkBuffer);
-    nPixelWidth = D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN((uint16_t*)wszWorkBuffer, nPixelWidth);
+    nPixelWidth = D2Win::Src::D2WinFont::GetStringPixelWidthN((uint16_t*)wszWorkBuffer, nPixelWidth);
     while (nPixelWidth > pThis->nWidth - 0x32) {
       nPixelWidth = D2Lang::Unicode::UNISYS::strlen(wszWorkBuffer);
       wszWorkBuffer[nPixelWidth - 1] = L'\0';
       nPixelWidth = D2Lang::Unicode::UNISYS::strlen(wszWorkBuffer);
-      nPixelWidth = D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN((uint16_t*)wszWorkBuffer, nPixelWidth);
+      nPixelWidth = D2Win::Src::D2WinFont::GetStringPixelWidthN((uint16_t*)wszWorkBuffer, nPixelWidth);
     }
 
-    D2Win::Src::D2WinFont::DRAW_text(wszWorkBuffer, nX, nY, nColor, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(wszWorkBuffer, nX, nY, nColor, 0);
 }
 
 // 1.14d mac: 000c109c D2Client::UI::ListBox::ListBoxImplementation::AddItem

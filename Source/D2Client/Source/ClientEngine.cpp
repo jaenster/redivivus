@@ -1060,8 +1060,8 @@ void DRAW_Overlay_SecondsLeftToGame() {
 
     D2Lang::Unicode::UNISYS::sprintf(0x100, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x13e9), gnGameEndTime - nHighResTime);
     int32_t nSavedFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
-    int32_t nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszText);
-    D2Win::Src::D2WinFont::DRAW_text(wszText, UI::ui::ScreenSizeX / 2 - nTextWidth / 2, 0x177, 9, 1);
+    int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszText);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(wszText, UI::ui::ScreenSizeX / 2 - nTextWidth / 2, 0x177, 9, 1);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nSavedFont);
 }
 

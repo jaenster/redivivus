@@ -48,11 +48,11 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2WinEditBox {
     /* 0x25C */ int32_t nCursorIndex; // cursor index in wszText; HandleKeyPress sets it to the insertion point, SetTextWide to the end, UpdateCursorPosition keeps it inside the scroll window
     /* 0x260 */ uint32_t nFlags; // nParam flags controlling draw/push variant (bit3=flag0x8)
     /* 0x264 */ void (__stdcall *pfnSubmit)(uint16_t *); // called with wszText on Enter and NULL on Escape (D2WINEDITBOX_HandleKeyRelease 004ff3b8/004ff3ef); set from the ctor's 8th argument
-    /* 0x268 */ int (__stdcall *fpFilterCallback)(::D2WinEditBox *, int, char *); // Key filter, args (pEditBox, nPos, char *pKey); 0 rejects the key. Set by D2WINEDITBOX_SetFilterCallback (004fdad0). Called at 004feb65, 004febdf, 004fecf2 (HandleKeyPress) and 004ff1f6 (HandleKeyRelease).
-    /* 0x26C */ int (__stdcall *fpChangeCallback)(void *); // Change notification, called with a single literal 0 at 004ff014, 004ff4b2 and 004ff60c; return value unused. Set by D2WINEDITBOX_SetChangeCallback (004fdb00).
+    /* 0x268 */ int (__stdcall *fpFilterCallback)(::D2WinEditBox *, int, char *); // Key filter, args (pEditBox, nPos, char *pKey); 0 rejects the key. Set by SetFilterCallback (004fdad0). Called at 004feb65, 004febdf, 004fecf2 (HandleKeyPress) and 004ff1f6 (HandleKeyRelease).
+    /* 0x26C */ int (__stdcall *fpChangeCallback)(void *); // Change notification, called with a single literal 0 at 004ff014, 004ff4b2 and 004ff60c; return value unused. Set by SetChangeCallback (004fdb00).
     /* 0x270 */ uint32_t nFontId; // Font id selected via D2WinFont::SetAndReturnLastFont before measuring text; from pdwParam[0] on create, 1 if pdwParam is null
     /* 0x274 */ uint32_t nMaxValue; // Max value from pdwParam[1]; 0 if pdwParam is null
-    /* 0x278 */ struct D2WinEditBox * pNextTabEditBox; // next edit box in tab order: Tab walks this chain (HandleKeyRelease 004ff410); set by D2WINEDITBOX_LinkTabOrder
-    /* 0x27C */ struct D2WinEditBox * pPrevTabEditBox; // previous edit box in tab order: Shift+Tab walks this chain (HandleKeyRelease 004ff456); set by D2WINEDITBOX_LinkTabOrder
+    /* 0x278 */ struct D2WinEditBox * pNextTabEditBox; // next edit box in tab order: Tab walks this chain (HandleKeyRelease 004ff410); set by LinkTabOrder
+    /* 0x27C */ struct D2WinEditBox * pPrevTabEditBox; // previous edit box in tab order: Shift+Tab walks this chain (HandleKeyRelease 004ff456); set by LinkTabOrder
     /* 0x280 */ uint32_t bPendingPush; // Non-zero triggers Push() from Draw(); cleared when not focused
 }; __pragma(pack(pop)) D2_PACKED_END

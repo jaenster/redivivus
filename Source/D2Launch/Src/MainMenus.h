@@ -63,10 +63,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2WinAnimImage {
     /* 0x44 */ int nStaticFrameDelay; // Frame delay in 40 ms units for an image without pAnimFrames (sControl.pDC6 frames advance every nStaticFrameDelay*1000/25 ms, 00500674); unused when pAnimFrames is set (the row's nFrameDelay is used). Form records b2/b3 give 1. Was pDC6Overlay: never a DC6.
     /* 0x48 */ DWORD dwAnimStartTick; // GetTickCount() when the current state's animation started; set at creation (005008e8) and on each state change (Push, UpdateFrame, TryAdvanceToPlaying). Was nAnimPosX.
     /* 0x4C */ int nCurrentFrame; // Frame drawn this tick (sGfxData.nFrameNumber in Draw); recomputed from (GetTickCount() - dwAnimStartTick) / (row nFrameDelay * 40 ms), wrapping while the state loops, clamped to the last frame in states 2 and 4; reset to 0 on every state change. Was dwAnimStartTick.
-    /* 0x50 */ int nAnimState; // Row of pAnimFrames in use: 0 idle, 1 mouse over (DrawAnim hit test), 2 set by a press from 1 and becomes 3 when its frames run out, 4 set by a press or TryAdvanceToPlaying from 3 and becomes 1 when its frames run out. Read by D2WINANIMIMAGE_GetCurrentState. Was nAnimPosY.
+    /* 0x50 */ int nAnimState; // Row of pAnimFrames in use: 0 idle, 1 mouse over (DrawAnim hit test), 2 set by a press from 1 and becomes 3 when its frames run out, 4 set by a press or TryAdvanceToPlaying from 3 and becomes 1 when its frames run out. Read by GetCurrentState. Was nAnimPosY.
     /* 0x54 */ DRAWMODE eDrawMode; // DRAWMODE for the base image (DrawImage eDrawMode in Draw); the constructor stores DRAW_SOLID (5) when given 0 (005008fe). Was nFrameIntervalMs.
-    /* 0x58 */ void (__stdcall *pfnOnStateChange)(void *); // Not a frame index. D2WINANIMIMAGE_UpdateFrame @00500480 does MOV EAX,[ESI+0x58]; TEST EAX,EAX; LEA EDX,[EBP-0x24]; PUSH EDX; CALL EAX (005004df-005004f3) - a null-checked 1-arg stdcall on a stack notify block.
-    /* 0x5C */ BOOL bAnimate; // Draw advances nCurrentFrame only while non-zero; 1 at creation (00500911), written by D2WINANIMIMAGE_SetAnimate. Was bLooping.
+    /* 0x58 */ void (__stdcall *pfnOnStateChange)(void *); // Not a frame index. sUpdateFrame @00500480 does MOV EAX,[ESI+0x58]; TEST EAX,EAX; LEA EDX,[EBP-0x24]; PUSH EDX; CALL EAX (005004df-005004f3) - a null-checked 1-arg stdcall on a stack notify block.
+    /* 0x5C */ BOOL bAnimate; // Draw advances nCurrentFrame only while non-zero; 1 at creation (00500911), written by SetAnimate. Was bLooping.
 }; D2_PACKED_END
 
 #ifndef D2_DEFINED_D2WinAnimImageNotifyStrc
@@ -75,8 +75,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2WinAnimImage {
 // D2ControlMsg to the same handlers, so the slots follow that packed layout on every ABI.
 D2_PACKED_BEGIN struct __attribute__((packed)) D2WinAnimImageNotifyStrc {
     /* 0x00 */ struct D2WinAnimImage * pAnimImage; // Written from ESI at 005004e7 (MOV [EBP-0x24],ESI) - the animation being notified
-    /* 0x04 */ uint32_t unk_04; // Not written by the only producer D2WINANIMIMAGE_UpdateFrame @00500480
-    /* 0x08 */ WPARAM unk_08; // Not written by the only producer D2WINANIMIMAGE_UpdateFrame @00500480
+    /* 0x04 */ uint32_t unk_04; // Not written by the only producer sUpdateFrame @00500480
+    /* 0x08 */ WPARAM unk_08; // Not written by the only producer sUpdateFrame @00500480
     /* 0x0C */ BOOL bStateIsOne; // Written from ECX at 005004ea (SETZ CL on EAX==1) - the new animation state equals 1
 }; D2_PACKED_END
 
@@ -109,7 +109,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ControlMsg {
     /* 0x08 */ WPARAM wParam;
     /* 0x0C */ D2UIMsgLParamUnion uLParam; // LPARAM; same slot as D2UIMouseMsgStrc.uLParam
     /* 0x10 */ uint32_t nCmdCode; // WM_COMMAND notification code; same slot as D2UIMouseMsgStrc.nCmdCode
-    /* 0x14 */ uint32_t dwReserved; // Zeroed by the stack builders (D2WINBUTTON_HandleMouseWheel); no forms handler reads it
+    /* 0x14 */ uint32_t dwReserved; // Zeroed by the stack builders (HandleMouseWheel); no forms handler reads it
     /* 0x18 */ uint32_t bHandled; // Handler sets 1 to mark the message consumed
     /* 0x1C */ uint32_t dwResult; // Handler result
 }; D2_PACKED_END
@@ -135,7 +135,7 @@ uint16_t * __thiscall CRYPTO_ByteSwap64Array(uint16_t * pwIn, uint16_t * pwOut);
 void __fastcall MAINMENU_SetGlobalValue1(pfnUIMenuInstance pfnMenuInstance);
 void __fastcall MAINMENU_SetGlobalFlag(int32_t nValue);
 BOOL __stdcall MAINMENU_GetMainMenuUIActive();
-// Loads all predefined DC6 image resources for main menus and UI elements. Constructs file paths using wsprintfA into a stack buffer, then loads 40+ DC6 images (buttons, backgrounds, popups) via IMAGE_LoadDC6. Expansion detection switches between classic and expansion asset paths for 8 conditional images.
+// Loads all predefined DC6 image resources for main menus and UI elements. Constructs file paths using wsprintfA into a stack buffer, then loads 40+ DC6 images (buttons, backgrounds, popups) via ImageLoadDC6. Expansion detection switches between classic and expansion asset paths for 8 conditional images.
 void __stdcall IMAGE_LoadPredefinedImages();
 void __stdcall IMAGE_FreePredefinedImages();
 // Loads a palette pair (.dat and .pl2 files) for rendering. Constructs full paths by prepending "DATA\\GLOBAL\\" to the input filenames, checks if the palette is "palette\\fechar\\pal.dat" via string comparison, sets global flag gnIsFecharPalette accordingly, then calls D2Win palette loader with the constructed paths.
@@ -171,12 +171,12 @@ uint32_t __stdcall MAINMENU_CheckBattleNetIPFlag();
 void __stdcall UIMENU_MainScreenBeforeMenu();
 void __stdcall MAINMENU_CloseAndLaunchCharSelect();
 int __stdcall MAINMENU_ValidateCharNameChar(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar);
-// Edit-box key filter installed via D2WINEDITBOX_SetMaxLength @004fdad0 into D2WinEditBox+0x268 (fpFilterCallback, fpD2WinEditBoxFilter). Body is MOV EAX,1 / RET 0xc - accepts every character. Signature proven by RET 0xc (3 stack args, callee cleans) and by the funcdef of the slot it is stored into.
+// Edit-box key filter installed via SetMaxLength @004fdad0 into D2WinEditBox+0x268 (fpFilterCallback, fpD2WinEditBoxFilter). Body is MOV EAX,1 / RET 0xc - accepts every character. Signature proven by RET 0xc (3 stack args, callee cleans) and by the funcdef of the slot it is stored into.
 int __stdcall MAINMENUS_EditBoxFilter_ReturnTrue_ForMainMenuAgain(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar);
 int __stdcall MAINMENU_ValidateGameNameChar(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar);
 // Tail-JMP thunk to MAINMENU_ValidateCharNameChar @0042fde0; propagates that function's EAX result. Installed as the edit-box key filter (D2WinEditBox+0x268) for the char-select account and password fields. Return type was void, which discarded the accept/reject result.
 int __stdcall MAINMENUS_EditBoxFilter_ValidateCharName_ForBnetDisconnect(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar);
-// Edit-box key filter installed via D2WINEDITBOX_SetMaxLength @004fdad0 into D2WinEditBox+0x268 (fpFilterCallback, fpD2WinEditBoxFilter). Body is MOV EAX,1 / RET 0xc - accepts every character. Signature proven by RET 0xc (3 stack args, callee cleans).
+// Edit-box key filter installed via SetMaxLength @004fdad0 into D2WinEditBox+0x268 (fpFilterCallback, fpD2WinEditBoxFilter). Body is MOV EAX,1 / RET 0xc - accepts every character. Signature proven by RET 0xc (3 stack args, callee cleans).
 int __stdcall MAINMENUS_EditBoxFilter_ReturnTrue_ForBnetAccountForms(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar);
 void __fastcall MAINMENU_SetGlobalValue3(uint32_t bShowBNetRealmPanel);
 void __stdcall MAINMENU_UpdateIPAddressDisplay();

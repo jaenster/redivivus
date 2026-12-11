@@ -225,7 +225,7 @@ void __stdcall VIEW_InitLookupTables() {
       exit(-1);
     }
 
-    D2Win::Src::D2WinPalette::D2WINPAL_CopyPalette(gPaletteTransitionTable);
+    D2Win::Src::D2WinPalette::CopyPalette(gPaletteTransitionTable);
     gpViewPalPointerTable32x8 = VIEW_AllocPalettePointerTable(0x20, 8);
     gpViewPalByteTable32x16 = VIEW_AllocByteTable(0x20, 0x10);
     gpViewPalByteTable16x32 = VIEW_AllocByteTable(0x20, 0x20);
@@ -443,7 +443,7 @@ void __stdcall DRAW_Overlay_ArcaneStars() {
         if (nBlue > 0xff) {
           nBlue = 0xff;
         }
-        gaArcaneStarColorTable[nShade] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(nRed, nGreen, nBlue);
+        gaArcaneStarColorTable[nShade] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(nRed, nGreen, nBlue);
       }
 
       for (int i = 0; i < 0x100; ++i) {
@@ -886,7 +886,7 @@ BOOL __stdcall SOUND_IsDirectSoundAvailable() {
       return 0;
     }
 
-    DWORD DVar1 = D2Sound::SOUND_GetPrimaryBufferModeFlag();
+    DWORD DVar1 = D2Sound::GetPrimaryBufferModeFlag();
     return DVar1;
 }
 
@@ -896,7 +896,7 @@ BOOL __stdcall SOUND_IsEaxAvailable() {
       return 0;
     }
 
-    DWORD DVar1 = D2Sound::SOUND_GetSound3DFlag();
+    DWORD DVar1 = D2Sound::GetSound3DFlag();
     return DVar1;
 }
 

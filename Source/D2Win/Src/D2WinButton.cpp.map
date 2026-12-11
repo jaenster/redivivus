@@ -4,7 +4,7 @@
   "file": "Source/D2Win/Src/D2WinButton.cpp",
   "functions": [
     {
-      "name": "FORMS_DestroyD2WinButton",
+      "name": "FormsFreeD2WinButton",
       "address": "00500930",
       "lines": [
         {
@@ -14,11 +14,11 @@
       ],
       "namespace": "D2Win::Src::D2WinButton",
       "calledFunctions": [
-        "FORMS_DestroyD2WinButton",
+        "FormsFreeD2WinButton",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "FORMS_DestroyControl"
+        "FormsFreeControl"
       ],
       "usedTypes": [
         "D2WinButton",
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "name": "D2WINBUTTON_IsPressed",
+      "name": "IsPressed",
       "address": "00500960",
       "lines": [
         {
@@ -43,7 +43,7 @@
       ],
       "namespace": "D2Win::Src::D2WinButton",
       "calledFunctions": [
-        "D2WINBUTTON_IsPressed",
+        "IsPressed",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "name": "D2WINBUTTON_SetPressed",
+      "name": "SetPressed",
       "address": "005009a0",
       "lines": [
         {
@@ -71,7 +71,7 @@
       ],
       "namespace": "D2Win::Src::D2WinButton",
       "calledFunctions": [
-        "D2WINBUTTON_SetPressed",
+        "SetPressed",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "name": "D2WINBUTTON_SetTextWithFont",
+      "name": "SetTextWithFont",
       "address": "005009d0",
       "lines": [
         {
@@ -103,7 +103,7 @@
       ],
       "namespace": "D2Win::Src::D2WinButton",
       "calledFunctions": [
-        "D2WINBUTTON_SetTextWithFont",
+        "SetTextWithFont",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -135,7 +135,7 @@
       ]
     },
     {
-      "name": "D2WINBUTTON_SetLocalizedTextWithFont",
+      "name": "SetLocalizedTextWithFont",
       "address": "00500a20",
       "lines": [
         {
@@ -145,7 +145,7 @@
       ],
       "namespace": "D2Win::Src::D2WinButton",
       "calledFunctions": [
-        "D2WINBUTTON_SetLocalizedTextWithFont",
+        "SetLocalizedTextWithFont",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -179,7 +179,7 @@
       ]
     },
     {
-      "name": "D2WINBUTTON_SetBounds",
+      "name": "SetBounds",
       "address": "00500a70",
       "lines": [
         {
@@ -189,7 +189,7 @@
       ],
       "namespace": "D2Win::Src::D2WinButton",
       "calledFunctions": [
-        "D2WINBUTTON_SetBounds",
+        "SetBounds",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -223,7 +223,7 @@
       ]
     },
     {
-      "name": "D2WINBUTTON_InvokeClickCallback",
+      "name": "InvokeClickCallback",
       "address": "00500ab0",
       "lines": [
         {
@@ -233,7 +233,7 @@
       ],
       "namespace": "D2Win::Src::D2WinButton",
       "calledFunctions": [
-        "D2WINBUTTON_InvokeClickCallback",
+        "InvokeClickCallback",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -251,7 +251,7 @@
       ]
     },
     {
-      "name": "D2WINBUTTON_SetImageIndex",
+      "name": "SetImageIndex",
       "address": "00500b20",
       "lines": [
         {
@@ -261,7 +261,7 @@
       ],
       "namespace": "D2Win::Src::D2WinButton",
       "calledFunctions": [
-        "D2WINBUTTON_SetImageIndex",
+        "SetImageIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -283,7 +283,7 @@
       ]
     },
     {
-      "name": "D2WINBUTTON_HandleMouseWheel",
+      "name": "HandleMouseWheel",
       "address": "00500b50",
       "lines": [
         {
@@ -293,7 +293,7 @@
       ],
       "namespace": "D2Win::Src::D2WinButton",
       "calledFunctions": [
-        "D2WINBUTTON_HandleMouseWheel",
+        "HandleMouseWheel",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -317,7 +317,7 @@
       ]
     },
     {
-      "name": "D2WINBUTTON_SetCustomData",
+      "name": "SetCustomData",
       "address": "00500bf0",
       "lines": [
         {
@@ -327,7 +327,7 @@
       ],
       "namespace": "D2Win::Src::D2WinButton",
       "calledFunctions": [
-        "D2WINBUTTON_SetCustomData",
+        "SetCustomData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -349,7 +349,7 @@
       ]
     },
     {
-      "name": "D2WINBUTTON_IsPointInside",
+      "name": "sIsPointInside",
       "address": "00500c20",
       "lines": [
         {
@@ -359,7 +359,7 @@
       ],
       "namespace": "D2Win::Src::D2WinButton",
       "calledFunctions": [
-        "D2WINBUTTON_IsPointInside"
+        "sIsPointInside"
       ],
       "usedTypes": [
         "D2WinButton",
@@ -382,7 +382,7 @@
       ]
     },
     {
-      "name": "D2WINBUTTON_DrawText",
+      "name": "D2WinButtonDrawText",
       "address": "00500c50",
       "lines": [
         {
@@ -392,12 +392,12 @@
       ],
       "namespace": "D2Win::Src::D2WinButton",
       "calledFunctions": [
-        "D2WINBUTTON_DrawText",
+        "D2WinButtonDrawText",
         "SetAndReturnLastFont",
-        "D2WINFONT_GetCurrentFontHeight",
-        "DRAW_text0",
+        "GetCurrentFontHeight",
+        "DrawText0",
         "GetLocaleString",
-        "D2WINFONT_DrawTextWithOptionalBackground"
+        "DrawTextWithOptionalBackground"
       ],
       "usedTypes": [
         "D2WinButton",
@@ -434,11 +434,11 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2WINBUTTON_IsPointInside",
+        "sIsPointInside",
         "memset",
         "DrawImage",
-        "D2WINBUTTON_DrawText",
-        "D2WINMAIN_GetFormImage"
+        "D2WinButtonDrawText",
+        "GetFormImage"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -472,7 +472,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUND_PlaySoundEffect"
+        "PlaySoundEffect"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -521,7 +521,7 @@
       ]
     },
     {
-      "name": "D2WINBUTTON_HandleHotkey",
+      "name": "HandleHotkey",
       "address": "005011f0",
       "lines": [
         {
@@ -531,7 +531,7 @@
       ],
       "namespace": "D2Win::Src::D2WinButton",
       "calledFunctions": [
-        "D2WINBUTTON_HandleHotkey",
+        "HandleHotkey",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -565,7 +565,7 @@
         "memset",
         "GetLocaleString",
         "strcpy",
-        "FORMS_AddControlToGlobalList"
+        "FormsAddControlToGlobalList"
       ],
       "usedTypes": [
         "D2WinButton",

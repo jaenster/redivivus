@@ -325,11 +325,11 @@ void __stdcall InitializeiInventoryPages() {
 
 // 1.14d mac: 000ab875
 void __stdcall InitializeColors() {
-    gaInvHighlightColors[0] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0x80, 0, 0);
-    gaInvHighlightColors[1] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0x80, 0);
-    gaInvHighlightColors[2] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0, 0x80);
-    gaInvHighlightColors[3] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0x80, 0x80, 0);
-    gaInvHighlightColors[4] = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0x80, 0x40, 0x40);
+    gaInvHighlightColors[0] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0x80, 0, 0);
+    gaInvHighlightColors[1] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0x80, 0);
+    gaInvHighlightColors[2] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0, 0x80);
+    gaInvHighlightColors[3] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0x80, 0x80, 0);
+    gaInvHighlightColors[4] = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0x80, 0x40, 0x40);
 }
 
 // 1.14d mac: 000bf2a5
@@ -3642,11 +3642,11 @@ void __fastcall DRAW_UI_INVENTORY_Gold(int32_t nGoldPanelMode) {
         nCoinFrame = gnInvStashGold != 0;
         if (GAME::Game::CLIENT_CheckExpansion()) {
           if (INV_IsMouseInRect(gnPanelOffsetX + 0x49, ScreenSizeY + gnPanelOffsetY - 0x1b6, 0x14, 0x12)) {
-            D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x101c), gnPanelOffsetX + 0x35, ScreenSizeY + gnPanelOffsetY - 0x1ca, 0, 0);
+            D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x101c), gnPanelOffsetX + 0x35, ScreenSizeY + gnPanelOffsetY - 0x1ca, 0, 0);
           }
         } else {
           if (INV_IsMouseInRect(gnPanelOffsetX + 0x49, ScreenSizeY + gnPanelOffsetY - 0xf2, 0x14, 0x12)) {
-            D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x101c), gnPanelOffsetX + 0x35, ScreenSizeY + gnPanelOffsetY - 0x106, 0, 0);
+            D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x101c), gnPanelOffsetX + 0x35, ScreenSizeY + gnPanelOffsetY - 0x106, 0, 0);
           }
         }
         break;
@@ -3662,7 +3662,7 @@ void __fastcall DRAW_UI_INVENTORY_Gold(int32_t nGoldPanelMode) {
 
       default:
         nGoldAmount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_goldbank, 0);
-        nTextX = D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString(0xcf3)) + gnPanelOffsetX + 0x15;
+        nTextX = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(0xcf3)) + gnPanelOffsetX + 0x15;
         nTextY = ScreenSizeY + gnPanelOffsetY - 0x6a;
         nCoinX = 0;
         nCoinY = 0;
@@ -3679,9 +3679,9 @@ void __fastcall DRAW_UI_INVENTORY_Gold(int32_t nGoldPanelMode) {
       Storm::Source::SSTR::SStrPrintf(szGoldAmountBuffer, 0x14, "%d", nGoldAmount);
       D2Lang::Unicode::UNISYS::win2Unicode(wszGoldText, szGoldAmountBuffer, 0x13);
       if (nGoldPanelMode == 2) {
-        nTextX = gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(wszGoldText) + 0xc6;
+        nTextX = gnPanelOffsetX - D2Win::Src::D2WinFont::DrawText0(wszGoldText) + 0xc6;
       }
-      D2Win::Src::D2WinFont::DRAW_text(wszGoldText, nTextX, nTextY, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(wszGoldText, nTextX, nTextY, 0, 0);
     }
 
     switch (nGoldPanelMode) {
@@ -3708,7 +3708,7 @@ void __fastcall DRAW_UI_INVENTORY_Gold(int32_t nGoldPanelMode) {
         break;
 
       default:
-        D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0xcf3), gnPanelOffsetX + 0x15, nTextY, 0, 0);
+        D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xcf3), gnPanelOffsetX + 0x15, nTextY, 0, 0);
         break;
     }
 
@@ -3763,7 +3763,7 @@ void __stdcall DRAW_UI_Inventory_DrawShop() {
 
       if (gaNpcShopTabs[i].nHasItems) {
         uint16_t* pwszTabText = D2Lang::StrTable::strtable::GetLocaleString(gaNpcShopTabs[i].nStringId);
-        int32_t nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pwszTabText);
+        int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(pwszTabText);
         sGfxData.pDC6 = UI_GFX;
         if (nColor == 4) {
           sGfxData.nFrameNumber = i;
@@ -3773,7 +3773,7 @@ void __stdcall DRAW_UI_Inventory_DrawShop() {
 
         D2gfx::D2GFX::DrawImage(&sGfxData, i * 0x50 + gnPanelOffsetX, ScreenSizeY + gnPanelOffsetY - 0x1c1, -1, DRAW_SOLID, nullptr);
         if (!npcmenu::NPCMENU_GetCurrentShopMode()) {
-          D2Win::Src::D2WinFont::DRAW_text(pwszTabText, gaNpcShopTabs[i].nTextX - nTextWidth / 2 + gnPanelOffsetX, gaNpcShopTabs[i].nTextY + gnPanelOffsetY + ScreenSizeY - 0x1e0, nColor, 0);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(pwszTabText, gaNpcShopTabs[i].nTextX - nTextWidth / 2 + gnPanelOffsetX, gaNpcShopTabs[i].nTextY + gnPanelOffsetY + ScreenSizeY - 0x1e0, nColor, 0);
         }
       }
     }
@@ -3817,11 +3817,11 @@ void __stdcall INV_DrawNpcButtonTooltip() {
         nNpcTypeId = UnitGetClass(pNpcUnit);
         nRepairAllCost = D2Common::ITEMS::Items::ITEMS_CalculateRepairAllCost(nullptr, pUnit, nNpcTypeId, (uint32_t)GAME::Game::GetDificulity(), npcmenu::GetQuestInfo(), 0);
         D2Lang::Unicode::UNISYS::sprintf(0x100, wszTooltipText, D2Lang::StrTable::strtable::GetLocaleString(0x276f), nRepairAllCost);
-        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltipText, NPCButtonArray[nButtonIdx + CurrentNpcButtonSelection * 4] + gnPanelOffsetX, gnPanelOffsetY - 100 + ScreenSizeY, 0, 0);
+        D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltipText, NPCButtonArray[nButtonIdx + CurrentNpcButtonSelection * 4] + gnPanelOffsetX, gnPanelOffsetY - 100 + ScreenSizeY, 0, 0);
         return;
       }
     } else {
-      D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(gaNpcShopButtons[nButtonIdx].wStringId), NPCButtonArray[nButtonIdx + CurrentNpcButtonSelection * 4] + gnPanelOffsetX, gnPanelOffsetY - 100 + ScreenSizeY, 0, 0);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(gaNpcShopButtons[nButtonIdx].wStringId), NPCButtonArray[nButtonIdx + CurrentNpcButtonSelection * 4] + gnPanelOffsetX, gnPanelOffsetY - 100 + ScreenSizeY, 0, 0);
     }
 }
 
@@ -4258,7 +4258,7 @@ void __stdcall INV_HandleTradeMouseMove(D2UIMouseMsgStrc * pMsg) {
     }
 
     INV_ResetHoverAndContextState();
-    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(nullptr, -1, -1, 0, 0);
+    D2Win::Src::D2WinFont::TextTooltipSetAttributes(nullptr, -1, -1, 0, 0);
 }
 
 // Handles left-click in trade window. Sets/clears gbInventoryDragInProgress based on cursor state. Picks up item from trade grid or places item, sends trade update packet to partner.
@@ -4539,7 +4539,7 @@ void __stdcall INV_HandleStashMouseMove(D2UIMouseMsgStrc * pMsg) {
         gbInvBodySlotUnderCursorExists = 0;
         pItemToDescribe = nullptr;
         gpInvHoveredItem = nullptr;
-        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(nullptr, -1, -1, 0, 0);
+        D2Win::Src::D2WinFont::TextTooltipSetAttributes(nullptr, -1, -1, 0, 0);
         return;
       }
     }
@@ -4857,7 +4857,7 @@ void __stdcall INV_HandleCubeMouseMove(D2UIMouseMsgStrc * pMsg) {
       gbInvBodySlotUnderCursorExists = 0;
       pItemToDescribe = 0;
       gpInvHoveredItem = 0;
-      D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(nullptr, -1, -1, 0, 0);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(nullptr, -1, -1, 0, 0);
     }
 }
 
@@ -5223,14 +5223,14 @@ void __stdcall INV_DrawHirelingName(D2UnitStrc * pUnit) {
     D2Lang::Unicode::UNISYS::strncpy(wszNameBuf, UNIT::CUnit::GetName(pUnit), 0x20);
     wszNameBuf[31] = 0;
     uint16_t* pwTruncate = wszNameBuf + 0x1f;
-    int nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszNameBuf);
+    int nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszNameBuf);
     while (nTextWidth > 0xa0) {
       pwTruncate--;
       *pwTruncate = L'\0';
-      nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszNameBuf);
+      nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszNameBuf);
     }
 
-    D2Win::Src::D2WinFont::DRAW_text(wszNameBuf, gnPanelOffsetX + 0xf, 0xd6 - gnPanelOffsetY, 0, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(wszNameBuf, gnPanelOffsetX + 0xf, 0xd6 - gnPanelOffsetY, 0, 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
 
@@ -5330,7 +5330,7 @@ void __stdcall INV_DrawHirelingStatLabels() {
       } else if (nCenterWidth) {
         ui::UI_DrawTextCentered(nX, nY, nCenterWidth, wszLabel, 0);
       } else {
-        D2Win::Src::D2WinFont::DRAW_text(wszLabel, nX, nY, 0, 0);
+        D2Win::Src::D2WinFont::D2WinFontDrawText(wszLabel, nX, nY, 0, 0);
       }
     }
 
@@ -5622,16 +5622,16 @@ static void INV_DrawHirelingStats(D2UnitStrc * pUnit) {
       D2Win::Src::D2WinFont::SetAndReturnLastFont(0);
       int nTextWidth = 0;
       int nTextHeight = 0;
-      D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(wszStatText, &nTextWidth, &nTextHeight);
+      D2Win::Src::D2WinFont::TextCalcTextDimensions(wszStatText, &nTextWidth, &nTextHeight);
       if (gaHirelingStatRows[nRow * 5 + 3] && nTextWidth > gaHirelingStatRows[nRow * 5 + 3]) {
         D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
         nY++;
       }
 
       if (!gaHirelingStatRows[nRow * 5]) {
-        D2Win::Src::D2WinFont::DRAW_text(wszStatText, nRightX - D2Win::Src::D2WinFont::DRAW_text0(wszStatText), nY, nColor, 0);
+        D2Win::Src::D2WinFont::D2WinFontDrawText(wszStatText, nRightX - D2Win::Src::D2WinFont::DrawText0(wszStatText), nY, nColor, 0);
       } else if (!gaHirelingStatRows[nRow * 5 + 1]) {
-        D2Win::Src::D2WinFont::DRAW_text(wszStatText, nLeftX, nY, nColor, 0);
+        D2Win::Src::D2WinFont::D2WinFontDrawText(wszStatText, nLeftX, nY, nColor, 0);
       } else {
         ui::UI_DrawTextCentered(nLeftX, nY, nRightX, wszStatText, nColor);
       }
@@ -5987,7 +5987,7 @@ void __stdcall INV_DrawRecipeScroll() {
     sGfxData.nFrameNumber = 3;
     D2gfx::D2GFX::DrawImage(&sGfxData, gnPanelOffsetX + 0x100, gnPanelOffsetY - 0x30 + ScreenSizeY, -1, DRAW_SOLID, nullptr);
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(4);
-    D2Win::Src::D2WinFont::DRAW_text(gpInvRecipeScrollImage, gnPanelOffsetX + 0x50, 0x82 - gnPanelOffsetY, gbInvRecipeScrollOpen, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(gpInvRecipeScrollImage, gnPanelOffsetX + 0x50, 0x82 - gnPanelOffsetY, gbInvRecipeScrollOpen, 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
 
@@ -6562,11 +6562,11 @@ void __stdcall INV_ShowBookTooltip() {
         }
 
         ui::MoveArgumentToEAX(wszTooltip);
-        D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(wszTooltip, &nTextWidth, &nTooltipHeight);
+        D2Win::Src::D2WinFont::TextCalcTextDimensions(wszTooltip, &nTextWidth, &nTooltipHeight);
         if (gaInventoryState - nTooltipHeight > 0) {
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, gaInventoryItemSlots, gaInventoryState, 0, 0);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltip, gaInventoryItemSlots, gaInventoryState, 0, 0);
         } else {
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, nInventoryContextMode, pInventoryContextUi + nTooltipHeight, 0, 0);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltip, nInventoryContextMode, pInventoryContextUi + nTooltipHeight, 0, 0);
         }
         return;
       }
@@ -6890,13 +6890,13 @@ void __fastcall ITEM_BuildSetItemTooltip(D2UnitStrc * pUnit) {
     ui::MoveArgumentToEAX(wszTooltip);
     int nTextWidth;
     int nTextHeight;
-    D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(wszTooltip, &nTextWidth, &nTextHeight);
+    D2Win::Src::D2WinFont::TextCalcTextDimensions(wszTooltip, &nTextWidth, &nTextHeight);
     if (gaInventoryState - nTextHeight > 0) {
-      D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, gaInventoryItemSlots, gaInventoryState, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltip, gaInventoryItemSlots, gaInventoryState, 0, 1);
       return;
     }
 
-    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, nInventoryContextMode, nTextHeight + pInventoryContextUi, 0, 1);
+    D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltip, nInventoryContextMode, nTextHeight + pInventoryContextUi, 0, 1);
 }
 
 // Displays tooltip for transmogrifiable items showing the target item type they will transform into. Checks item's bTransmogrify flag, looks up dwTMogType from ItemsTxt, formats tooltip with "Transforms into:" string followed by target item name, and positions tooltip based on current inventory page and screen coordinates.
@@ -6968,13 +6968,13 @@ void __stdcall INV_ShowTransmogrifyTooltip() {
         }
 
         ui::MoveArgumentToEAX(&__frame0.wszFullTooltip);
-        D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(&__frame0.wszFullTooltip, &__frame0.iTextWidth, aTextHeight);
+        D2Win::Src::D2WinFont::TextCalcTextDimensions(&__frame0.wszFullTooltip, &__frame0.iTextWidth, aTextHeight);
         if (gaInventoryState - aTextHeight[0] > 0) {
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(&__frame0.wszFullTooltip, gaInventoryItemSlots, gaInventoryState, 0, 0);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(&__frame0.wszFullTooltip, gaInventoryItemSlots, gaInventoryState, 0, 0);
           return;
         }
 
-        D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(&__frame0.wszFullTooltip, nInventoryContextMode, pInventoryContextUi + aTextHeight[0], 0, 0);
+        D2Win::Src::D2WinFont::TextTooltipSetAttributes(&__frame0.wszFullTooltip, nInventoryContextMode, pInventoryContextUi + aTextHeight[0], 0, 0);
         return;
       }
     }
@@ -7100,13 +7100,13 @@ void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
     if (!bBeltHover) {
       if (ui::GetUIFlag(UI_MERCINV)) {
         if (INV_IsMouseInRect(gnPanelOffsetX + 0x110, ScreenSizeY + gnPanelOffsetY - 0x3f, 0x20, 0x20)) {
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), gnPanelOffsetX + 0x11f, gnPanelOffsetY + ScreenSizeY - 0x62, 0, 1);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), gnPanelOffsetX + 0x11f, gnPanelOffsetY + ScreenSizeY - 0x62, 0, 1);
         }
       }
 
       if (ui::GetUIFlag(UI_INVENTORY) || ui::GetUIFlag(UI_MPTRADE) || ui::GetUIFlag(UI_STASH) || ui::GetUIFlag(UI_NPCSHOP) || ui::GetUIFlag(UI_ANVIL) || ui::GetUIFlag(UI_CUBE)) {
         if (INV_IsMouseInRect(ui::ScreenSizeX - gnPanelOffsetX - 0x12e, ScreenSizeY + gnPanelOffsetY - 0x40, 0x20, 0x20)) {
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - gnPanelOffsetX - 0x11f, ScreenSizeY + (gnPanelOffsetY - 0x63), 0, 1);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - gnPanelOffsetX - 0x11f, ScreenSizeY + (gnPanelOffsetY - 0x63), 0, 1);
         }
 
         if (INV_IsMouseInRect(ui::ScreenSizeX - gnPanelOffsetX - 0xed, gnPanelOffsetY + ScreenSizeY - 0x45, 0x14, 0x12) && !npcmenu::NPCMENU_IsAnyNpcDialogOpen()) {
@@ -7125,7 +7125,7 @@ void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
               break;
           }
 
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(wStringId), ui::ScreenSizeX - gnPanelOffsetX - 0xde, ScreenSizeY + (gnPanelOffsetY - 0x59), 0, 1);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(wStringId), ui::ScreenSizeX - gnPanelOffsetX - 0xde, ScreenSizeY + (gnPanelOffsetY - 0x59), 0, 1);
         }
 
         if (Fog::D2CheckExpansionGame() && GAME::Game::CLIENT_CheckExpansion() && INV_IsMouseOverWeaponSwapSlot(Cursor::GetMouseX(), Cursor::GetMouseY())) {
@@ -7145,7 +7145,7 @@ void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
             nTipX = 600;
           }
 
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszWeaponSwapTip, nTipX + gnPanelOffsetX, 0x15 - gnPanelOffsetY, 0, 1);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszWeaponSwapTip, nTipX + gnPanelOffsetX, 0x15 - gnPanelOffsetY, 0, 1);
         }
       }
     }
@@ -7209,11 +7209,11 @@ void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
           D2Lang::Unicode::UNISYS::toUnicode(wszWorkBuf, szItemName);
           ui::AppendAsWideChar(wszWorkBuf, 0);
           INV_FormatItemTooltipWithCost(wszWorkBuf, szItemDescription);
-          D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(szItemDescription, &nTextWidth, &nTextHeight);
+          D2Win::Src::D2WinFont::TextCalcTextDimensions(szItemDescription, &nTextWidth, &nTextHeight);
           if (gaInventoryState - nTextHeight > 0) {
-            D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(szItemDescription, gaInventoryItemSlots, gaInventoryState, 0, 1);
+            D2Win::Src::D2WinFont::TextTooltipSetAttributes(szItemDescription, gaInventoryItemSlots, gaInventoryState, 0, 1);
           } else {
-            D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(szItemDescription, nInventoryContextMode, pInventoryContextUi + nTextHeight, 0, 1);
+            D2Win::Src::D2WinFont::TextTooltipSetAttributes(szItemDescription, nInventoryContextMode, pInventoryContextUi + nTextHeight, 0, 1);
           }
           return;
         }
@@ -7418,11 +7418,11 @@ void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
           szItemDescription[_countof(szItemDescription) - 1] = L'\0';
         }
 
-        D2Win::Src::D2WinFont::TEXT_CalcTextDimensions(szItemDescription, &nTextWidth, &nTextHeight);
+        D2Win::Src::D2WinFont::TextCalcTextDimensions(szItemDescription, &nTextWidth, &nTextHeight);
         if (gaInventoryState - nTextHeight > 0) {
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(szItemDescription, gaInventoryItemSlots, gaInventoryState, nTooltipArg, 1);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(szItemDescription, gaInventoryItemSlots, gaInventoryState, nTooltipArg, 1);
         } else {
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(szItemDescription, nInventoryContextMode, pInventoryContextUi + nTextHeight, nTooltipArg, 1);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(szItemDescription, nInventoryContextMode, pInventoryContextUi + nTextHeight, nTooltipArg, 1);
         }
       }
     }
@@ -7523,10 +7523,10 @@ void __stdcall DRAW_UI_Inventory() {
           D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
           if (INV_IsMouseOverTransmuteBtn(nMouseX, nMouseY)) {
             uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1030);
-            D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszText, gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(pwszText) / 2 + 0x121, ScreenSizeY + gnPanelOffsetY - 0x64, 0, 0);
+            D2Win::Src::D2WinFont::TextTooltipSetAttributes(pwszText, gnPanelOffsetX - D2Win::Src::D2WinFont::DrawText0(pwszText) / 2 + 0x121, ScreenSizeY + gnPanelOffsetY - 0x64, 0, 0);
           } else if (CheckSomeCoords(nMouseX, nMouseY)) {
             uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0xd0d);
-            D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszText, gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(pwszText) / 2 + 0x9e, ScreenSizeY + gnPanelOffsetY - 0xdf, 0, 0);
+            D2Win::Src::D2WinFont::TextTooltipSetAttributes(pwszText, gnPanelOffsetX - D2Win::Src::D2WinFont::DrawText0(pwszText) / 2 + 0x9e, ScreenSizeY + gnPanelOffsetY - 0xdf, 0, 0);
           }
         } else {
           ui::SetUIFlag(UI_CUBE, UI_RESET, 0);
@@ -7557,9 +7557,9 @@ void __stdcall DRAW_UI_Inventory() {
         Fog::File::CONTAINER_InitializeBuffer(wszGoldLimit, 2, 100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         D2Lang::Unicode::UNISYS::sprintf(100, wszGoldLimit, D2Lang::StrTable::strtable::GetLocaleString(0xfd3), nGoldLimit);
         if (GAME::Game::CLIENT_CheckExpansion()) {
-          D2Win::Src::D2WinFont::DRAW_text(wszGoldLimit, gnPanelOffsetX + 0x4e, ScreenSizeY + gnPanelOffsetY - 0x19f, 0, 0);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(wszGoldLimit, gnPanelOffsetX + 0x4e, ScreenSizeY + gnPanelOffsetY - 0x19f, 0, 0);
         } else {
-          D2Win::Src::D2WinFont::DRAW_text(wszGoldLimit, gnPanelOffsetX + 0x4e, ScreenSizeY + gnPanelOffsetY - 0xdb, 0, 0);
+          D2Win::Src::D2WinFont::D2WinFontDrawText(wszGoldLimit, gnPanelOffsetX + 0x4e, ScreenSizeY + gnPanelOffsetY - 0xdb, 0, 0);
         }
 
         uint8_t nPrevPage = CurrentInventoryPage;
@@ -7578,7 +7578,7 @@ void __stdcall DRAW_UI_Inventory() {
         int nButtonLeft = !GAME::Game::CLIENT_CheckExpansion() ? gnPanelOffsetX + 0x113 : gnPanelOffsetX + 0x110;
         if (nCursorX >= nButtonLeft && nCursorX <= INV_GetGoldButtonX() + 0x28 && nCursorY >= INV_GetGoldButtonY() - 0x23 && nCursorY <= INV_GetGoldButtonY() + 5) {
           uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1030);
-          D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(pwszText, INV_GetGoldButtonX() - D2Win::Src::D2WinFont::DRAW_text0(pwszText) / 2 + 12, INV_GetGoldButtonY() - 0x23, 0, 0);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(pwszText, INV_GetGoldButtonX() - D2Win::Src::D2WinFont::DrawText0(pwszText) / 2 + 12, INV_GetGoldButtonY() - 0x23, 0, 0);
         }
         break;
       }
@@ -7764,34 +7764,34 @@ void __stdcall DRAW_UI_Inventory() {
       Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x17, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       D2Lang::Unicode::UNISYS::strcpy(wszName, (uint16_t*)Trade::TRADE_GetTradeWindowPtr());
       int nLength = D2Lang::Unicode::UNISYS::strlen(wszName);
-      while (D2Win::Src::D2WinFont::DRAW_text0(wszName) > 0x70) {
+      while (D2Win::Src::D2WinFont::DrawText0(wszName) > 0x70) {
         wszName[nLength] = L'\0';
         nLength--;
       }
-      D2Win::Src::D2WinFont::DRAW_text(wszName, gnPanelOffsetX + 0x19, 0x1b - gnPanelOffsetY, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(wszName, gnPanelOffsetX + 0x19, 0x1b - gnPanelOffsetY, 0, 0);
 
       D2Lang::Unicode::UNISYS::strcpy(wszName, wszPlayerName);
       nLength = D2Lang::Unicode::UNISYS::strlen(wszName);
-      while (D2Win::Src::D2WinFont::DRAW_text0(wszName) > 0x70) {
+      while (D2Win::Src::D2WinFont::DrawText0(wszName) > 0x70) {
         wszName[nLength] = L'\0';
         nLength--;
       }
-      D2Win::Src::D2WinFont::DRAW_text(wszName, gnPanelOffsetX + 0x19, 0xf2 - gnPanelOffsetY, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(wszName, gnPanelOffsetX + 0x19, 0xf2 - gnPanelOffsetY, 0, 0);
 
-      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x8a7), gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString(0x8a7)) / 2 + 0xbb, 0x1b - gnPanelOffsetY, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x8a7), gnPanelOffsetX - D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(0x8a7)) / 2 + 0xbb, 0x1b - gnPanelOffsetY, 0, 0);
 
       uint16_t wszGold[0xf];
       Fog::File::CONTAINER_InitializeBuffer(wszGold, 2, 0xf, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       char szGold[16];
       Storm::Source::SSTR::SStrPrintf(szGold, 0xf, "%d", D2CLIENT_GetTradeAcceptedFlags());
       D2Lang::Unicode::UNISYS::win2Unicode(wszGold, szGold, 0xf);
-      D2Win::Src::D2WinFont::DRAW_text(wszGold, gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(wszGold) + 0x124, 0x1b - gnPanelOffsetY, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(wszGold, gnPanelOffsetX - D2Win::Src::D2WinFont::DrawText0(wszGold) + 0x124, 0x1b - gnPanelOffsetY, 0, 0);
 
-      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x8a7), gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString(0x8a7)) / 2 + 0xbb, 0xf2 - gnPanelOffsetY, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x8a7), gnPanelOffsetX - D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(0x8a7)) / 2 + 0xbb, 0xf2 - gnPanelOffsetY, 0, 0);
 
       Storm::Source::SSTR::SStrPrintf(szGold, 0xf, "%d", D2CLIENT_GetTradePlayerGoldAmount());
       D2Lang::Unicode::UNISYS::win2Unicode(wszGold, szGold, 0xf);
-      D2Win::Src::D2WinFont::DRAW_text(wszGold, gnPanelOffsetX - D2Win::Src::D2WinFont::DRAW_text0(wszGold) + 0x124, 0xf2 - gnPanelOffsetY, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(wszGold, gnPanelOffsetX - D2Win::Src::D2WinFont::DrawText0(wszGold) + 0x124, 0xf2 - gnPanelOffsetY, 0, 0);
     }
 
     uint8_t nPrevPage = CurrentInventoryPage;

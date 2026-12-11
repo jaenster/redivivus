@@ -4,7 +4,7 @@
   "file": "Source/D2Win/Src/D2WinProgressBar.cpp",
   "functions": [
     {
-      "name": "FORMS_DestroyD2WinProgressBar",
+      "name": "FormsFreeD2WinProgressBar",
       "address": "00507db0",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Win::Src::D2WinProgressBar",
       "calledFunctions": [
-        "FORMS_DestroyD2WinProgressBar",
-        "FORMS_DestroyControl"
+        "FormsFreeD2WinProgressBar",
+        "FormsFreeControl"
       ],
       "usedTypes": [
         "D2WinProgressBar"
@@ -43,7 +43,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2GFX_GetColorFromCurrentPallete",
+        "GetColorFromCurrentPallete",
         "DrawSolidRectEx"
       ],
       "usedTypes": [
@@ -72,7 +72,7 @@
         "D2WinProgressBar",
         "AllocClientMemory",
         "memset",
-        "FORMS_AddControlToGlobalList"
+        "FormsAddControlToGlobalList"
       ],
       "usedTypes": [
         "D2WinProgressBar",

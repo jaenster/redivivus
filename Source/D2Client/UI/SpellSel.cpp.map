@@ -233,10 +233,10 @@
         "SPELLSEL_DrawKeyBindingText",
         "CMD_GetKeyForCommand",
         "CMD_GetKeyDescForCommand",
-        "DRAW_text0",
+        "DrawText0",
         "strncpy",
         "strlen",
-        "DRAW_text"
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "int32_t",
@@ -314,8 +314,8 @@
         "_itoa",
         "toUnicode",
         "strlen",
-        "DRAW_text0",
-        "DRAW_text"
+        "DrawText0",
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1003,7 +1003,7 @@
         "strcpy",
         "toUnicode",
         "toUnicode",
-        "TEXT_TooltipSetAttributes"
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1450,7 +1450,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "thunk_D2GFX_GetColorFromPalette_C",
-        "D2GFX_GetColorFromCurrentPallete"
+        "GetColorFromCurrentPallete"
       ],
       "dh": "1b83e90d"
     },
@@ -1468,7 +1468,7 @@
         "SPELLSEL_DrawTabHighlight",
         "GetMouseX",
         "GetMouseY",
-        "D2GFX_GetColorFromCurrentPallete",
+        "GetColorFromCurrentPallete",
         "SetAndReturnLastFont",
         "D2GFX_DrawSolidRectExBySize",
         "GetLocaleString",
@@ -1561,7 +1561,7 @@
         "GetMouseY",
         "SKILLTREE_IsMouseOnSkillNode",
         "GetLocaleString",
-        "TEXT_TooltipSetAttributes"
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1731,7 +1731,7 @@
         "SKILLDESC_BuildSkillTooltip",
         "toUnicode",
         "SetAndReturnLastFont",
-        "DRAW_text"
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -1787,7 +1787,7 @@
         "SERVER_GetUnitStat",
         "toUnicode",
         "UNIT_GetUnitState",
-        "DRAW_text",
+        "D2WinFontDrawText",
         "AmountOfSkillsByClassId",
         "SKILLS_GetClassSkillByIndex",
         "SkillCalculateIfWeCanSkillThisSkill",

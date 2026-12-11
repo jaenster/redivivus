@@ -403,16 +403,16 @@ int32_t __stdcall fAPPMODE_client_ReturnAppMode(HMODULE hModule, D2IniConfigStrc
     }
 
 #endif
-    D2Win::D2GFX::UI_Init();
-    D2Win::D2GFX::INIT_SetWndProcBGlobalPointer((::WndProcB)_Message::WndProcB);
+    D2Win::D2GFX::UIInit();
+    D2Win::D2GFX::InitSetWndProcBGlobalPointer((::WndProcB)_Message::WndProcB);
     bIsExpansion = Fog::D2CheckExpansionGame();
-    int bStringsLoaded = D2Lang::StrTable::strtable::TablesLoadStrings(D2Win::Src::D2WinArchive::ReturnZero(), nullptr, bIsExpansion);
+    int bStringsLoaded = D2Lang::StrTable::strtable::TablesLoadStrings(D2Win::Src::D2WinArchive::GetMemoryPool(), nullptr, bIsExpansion);
     if (!bStringsLoaded) {
       return 0;
     }
 
     D2Lang::StrTable::strtable::TablesGetLangAbbreviation((char*)&pIniDataSlot, 0);
-    D2Common::DATATBLS::DataTbls::TXT_InitTxtFiles(D2Win::Src::D2WinArchive::ReturnZero(), 0, pIniData->nGAMETYPE == GAMETYPE_OBNET_HOST);
+    D2Common::DATATBLS::DataTbls::TXT_InitTxtFiles(D2Win::Src::D2WinArchive::GetMemoryPool(), 0, pIniData->nGAMETYPE == GAMETYPE_OBNET_HOST);
     gdwAppMode = APPMODE_SAVE;
     gbQuitGame = 1;
     do {

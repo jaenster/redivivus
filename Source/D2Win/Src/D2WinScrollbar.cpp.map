@@ -4,7 +4,7 @@
   "file": "Source/D2Win/Src/D2WinScrollbar.cpp",
   "functions": [
     {
-      "name": "FORMS_DestroyD2WinScrollbar",
+      "name": "FormsFreeD2WinScrollbar",
       "address": "00507ee0",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2Win::Src::D2WinScrollbar",
       "calledFunctions": [
-        "FORMS_DestroyD2WinScrollbar",
-        "FORMS_DestroyControl"
+        "FormsFreeD2WinScrollbar",
+        "FormsFreeControl"
       ],
       "usedTypes": [
         "D2WinScrollbar"
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "D2WINSCROLLBAR_GetMaxValue",
+      "name": "GetMaxValue",
       "address": "00507ef0",
       "lines": [
         {
@@ -39,7 +39,7 @@
       ],
       "namespace": "D2Win::Src::D2WinScrollbar",
       "calledFunctions": [
-        "D2WINSCROLLBAR_GetMaxValue",
+        "GetMaxValue",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "name": "D2WINSCROLLBAR_SetMaxValue",
+      "name": "SetMaxValue",
       "address": "00507f20",
       "lines": [
         {
@@ -67,7 +67,7 @@
       ],
       "namespace": "D2Win::Src::D2WinScrollbar",
       "calledFunctions": [
-        "D2WINSCROLLBAR_SetMaxValue",
+        "SetMaxValue",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "name": "D2WINSCROLLBAR_SetPosition",
+      "name": "SetPosition",
       "address": "00507f60",
       "lines": [
         {
@@ -100,7 +100,7 @@
       ],
       "namespace": "D2Win::Src::D2WinScrollbar",
       "calledFunctions": [
-        "D2WINSCROLLBAR_SetPosition",
+        "SetPosition",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -122,7 +122,7 @@
       ]
     },
     {
-      "name": "D2WINSCROLLBAR_GetPosition",
+      "name": "GetPosition",
       "address": "00507fa0",
       "lines": [
         {
@@ -132,7 +132,7 @@
       ],
       "namespace": "D2Win::Src::D2WinScrollbar",
       "calledFunctions": [
-        "D2WINSCROLLBAR_GetPosition",
+        "GetPosition",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -150,7 +150,7 @@
       ]
     },
     {
-      "name": "D2WINSCROLLBAR_SetLinkedTextBox",
+      "name": "SetLinkedTextBox",
       "address": "00507fd0",
       "lines": [
         {
@@ -160,7 +160,7 @@
       ],
       "namespace": "D2Win::Src::D2WinScrollbar",
       "calledFunctions": [
-        "D2WINSCROLLBAR_SetLinkedTextBox",
+        "SetLinkedTextBox",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -183,7 +183,7 @@
       ]
     },
     {
-      "name": "D2WINSCROLLBAR_SetChangeCallback",
+      "name": "SetChangeCallback",
       "address": "00508000",
       "lines": [
         {
@@ -193,7 +193,7 @@
       ],
       "namespace": "D2Win::Src::D2WinScrollbar",
       "calledFunctions": [
-        "D2WINSCROLLBAR_SetChangeCallback",
+        "SetChangeCallback",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -216,7 +216,7 @@
       ]
     },
     {
-      "name": "D2WINSCROLLBAR_HandleMouseWheel",
+      "name": "HandleMouseWheel",
       "address": "00508030",
       "lines": [
         {
@@ -226,11 +226,11 @@
       ],
       "namespace": "D2Win::Src::D2WinScrollbar",
       "calledFunctions": [
-        "D2WINSCROLLBAR_HandleMouseWheel",
+        "HandleMouseWheel",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2WINTEXTBOX_ScrollToLine"
+        "ScrollToLine"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -254,7 +254,7 @@
       ]
     },
     {
-      "name": "D2WINSCROLLBAR_SetStyle",
+      "name": "SetStyle",
       "address": "005080c0",
       "lines": [
         {
@@ -264,7 +264,7 @@
       ],
       "namespace": "D2Win::Src::D2WinScrollbar",
       "calledFunctions": [
-        "D2WINSCROLLBAR_SetStyle",
+        "SetStyle",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -286,7 +286,7 @@
       ]
     },
     {
-      "name": "D2WINSCROLLBAR_GetStyle",
+      "name": "GetStyle",
       "address": "005080f0",
       "lines": [
         {
@@ -296,7 +296,7 @@
       ],
       "namespace": "D2Win::Src::D2WinScrollbar",
       "calledFunctions": [
-        "D2WINSCROLLBAR_GetStyle",
+        "GetStyle",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -328,7 +328,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2WINTEXTBOX_ScrollToLine"
+        "ScrollToLine"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -384,7 +384,7 @@
       "namespace": "D2Win::Src::D2WinScrollbar",
       "calledFunctions": [
         "Draw",
-        "D2WINMAIN_IsMouseButtonDown",
+        "IsMouseButtonDown",
         "Push",
         "memset",
         "DrawImage",
@@ -422,7 +422,7 @@
         "D2WinScrollbar",
         "AllocClientMemory",
         "memset",
-        "FORMS_AddControlToGlobalList"
+        "FormsAddControlToGlobalList"
       ],
       "usedTypes": [
         "D2WinScrollbar",

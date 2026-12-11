@@ -17,7 +17,7 @@
         "CHATDLG_DestroyFormsAndJoinGame",
         "CHATDLG_DestroyAllForms",
         "UIMENU_JoinGame",
-        "D2WINBUTTON_SetPressed"
+        "SetPressed"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -44,7 +44,7 @@
         "CHATDLG_DestroyFormsAndOpenCreateGameDialog",
         "CHATDLG_DestroyAllForms",
         "OOGUTIL_OpenCreateGameDialog",
-        "D2WINBUTTON_SetPressed"
+        "SetPressed"
       ],
       "usedTypes": [
         "D2ControlMsg"

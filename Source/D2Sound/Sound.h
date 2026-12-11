@@ -63,18 +63,18 @@ namespace D2Sound::Sound {
 
 // Function declarations
 // Applies EAX environment parameters to gpDirectSoundEAXInterface. Two modes: gnSoundQualityMode==1 (simple: vol/distance/flags), ==2 (full: 14 reverb properties including decay, reflections, room size). Calls Set() on EAX property GUIDs for each param.
-void __fastcall SOUND_ApplyEAXEnvironment(struct D2SoundEaxEnvironStrc * pEnviron);
-void __stdcall SOUND_ShutdownDirectSound();
-void __fastcall SOUND_Initialize(uint32_t dwLanguageCode, BOOL bSoundInBackground);
+void __fastcall ApplyEAXEnvironment(struct D2SoundEaxEnvironStrc * pEnviron);
+void __stdcall ShutdownDirectSound();
+void __fastcall Init(uint32_t dwLanguageCode, BOOL bSoundInBackground);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Sound)
 // Releases EAX interface objects. Calls Release() on gpDirectSoundEAXInterface and two related EAX globals (gpEAXInterface1, gpEAXInterface2), nulling pointers after release. Part of DirectSound shutdown sequence.
-void __stdcall SOUND_ReleaseEAXInterfaces();
+void __stdcall ReleaseEAXInterfaces();
 // Initializes DirectSound 8 with EAX 3.0 support - creates primary buffer, configures format, tests environment presets
-void __stdcall SOUND_InitDirectSound();
-void __fastcall SOUND_InitMusicBuffer(BOOL bSoundInBackground);
-void __stdcall SOUND_FreeMusicBuffer();
-void __stdcall SOUND_StopSoundThread();
+void __stdcall InitDirectSound();
+void __fastcall InitMusicBuffer(BOOL bSoundInBackground);
+void __stdcall FreeMusicBuffer();
+void __stdcall StopSoundThread();
 #endif // D2_MODULE_D2Sound
 
 } // namespace D2Sound::Sound

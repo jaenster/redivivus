@@ -85,7 +85,7 @@
       "calledFunctions": [
         "CLIENT_SetScreenResolution",
         "GetResolutionMode",
-        "D2GFX_SetVideoMode",
+        "SetVideoMode",
         "DRAW_GetTypeOfBorder",
         "TypeOfUiOverlayOverWorld",
         "AUTOMAP_CenterOnPlayer",

@@ -394,8 +394,8 @@ addr	name	reason_class	detail
 0003e0a0	REGISTRY_StaticInitHashTables	pic-ref	Static init stores hit s_pSharedPrefsURL-offsets in orig but SREG_GetUserPrefsFolder-offsets in ours; atexit dtor and vtable addresses taken as lea fn in orig vs mov of &sym in ours.
 0003e294	STORM_AtExitRuntimeTerminate	unverified-ref	1 reference(s) only one side can resolve; every other instruction identical; 1 reference(s) only one side can resolve; every other instruction identical
 0003e2d0	STORM_StaticInitRuntime	unverified-ref	1 reference(s) only one side can resolve; every other instruction identical; 1 reference(s) only one side can resolve; every other instruction identical
-00044f0d	D2Win::Src::D2WinEditBox::D2WINEDITBOX_GetClipboardText	pic-ref	same instructions; unverifiable ? / D2WINEDITBOX_GetClipboardText+0
-00044f92	D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetClipboardText	regalloc	same instructions modulo register choice and PIC references
+00044f0d	D2Win::Src::D2WinEditBox::GetClipboardText	pic-ref	same instructions; unverifiable ? / GetClipboardText+0
+00044f92	D2Win::Src::D2WinEditBox::SetClipboardText	regalloc	same instructions modulo register choice and PIC references
 00045e02	D2Win::Src::D2WinEditBox::D2WINEDITBOX_HandleMenuCommand	regalloc	the original is an internal function with register arguments (ECX, EDX); ours is external and loads them from the stack, differing from instruction 6
 0004bcf9	D2Win::D2WIN_HandleEditMenuCommand	regalloc	scratch register for the saved pointer is edx here, ecx in the original
 0005e6ac	D2Client::CLIENT_SetRendererMode	data-guess	the second global is the renderer-mode global's neighbour in the original; ours stores the paired CurrentRendingEngine
@@ -637,9 +637,9 @@ addr	name	reason_class	detail
 002e6e00	D2OpenGL::COGLAGPTextures::CreateTexture	regalloc	bucket-table lea order matches; bucket index and tex width/height swap esi/edi/ebx
 002e6fa4	D2OpenGL::COGLAGPTextures::COGLAGPTEXTURES_AcquireSlot	pic-ref	static cursor at s_bOSChecked+99ce in orig is symbolised as COGLAGPTEXTURES_AcquireSlot+0 in ours; table base _INT_ARRAY_00334c70 differs
 002e70fc	D2OpenGL::OGL_MacGetDisplayDevice	sched	orig computes the two float sums (x+w, y+h) before DMGetFirstScreenDevice; clang sinks them after the call and widens the conversions
-002e76e9	D2Sound::SOUND_GetHardwareAccelerationFlag	data-guess	ours returns the constant 1; the original reads the renderer state flag at DAT_00552b78+0x28d and inverts it
-002e9470	D2Sound::Src::D2SoundSmp::SOUNDSMP_Set3DPosition	semantic-guess	the halt path calls _exit where the original calls FOG_GetFramePointer and fp_fatal (Unrecoverable internal error); callees differ: orig-only [FOG_GetFramePointer fp_fatal] ours-only [_exit]
-002e95bc	D2Sound::Src::D2SoundSmp::SOUNDSMP_SetEaxRoomLevel	semantic-guess	the halt path calls _exit where the original calls FOG_GetFramePointer and fp_fatal (Unrecoverable internal error); callees differ: orig-only [FOG_GetFramePointer fp_fatal] ours-only [_exit]
+002e76e9	D2Sound::GetHardwareAccelerationFlag	data-guess	ours returns the constant 1; the original reads the renderer state flag at DAT_00552b78+0x28d and inverts it
+002e9470	D2Sound::Src::D2SoundSmp::Set3DPosition	semantic-guess	the halt path calls _exit where the original calls FOG_GetFramePointer and fp_fatal (Unrecoverable internal error); callees differ: orig-only [FOG_GetFramePointer fp_fatal] ours-only [_exit]
+002e95bc	D2Sound::Src::D2SoundSmp::SetEaxRoomLevel	semantic-guess	the halt path calls _exit where the original calls FOG_GetFramePointer and fp_fatal (Unrecoverable internal error); callees differ: orig-only [FOG_GetFramePointer fp_fatal] ours-only [_exit]
 002e9952	D2Sound::D2SoundStrm::SOUNDSTRM_PlayMusicFile	pic-ref	gpMusicStreamBuffer is reached by direct PIC in the original (same unit); ours loads it through a non-lazy pointer from Source/globals/D2Sound.cpp and keeps the pointer in esi, so every read is one indirection deeper
 002eed78	Fog::ErrorManager::FOG_InitErrorManager	stack-layout	frame is 0x42c against the original 0x41c: the original keeps the Gestalt result and the 0x400 support-path buffer in one 0x1c-byte-smaller frame; the callees it reaches are thunks on the Mac (crash init, pool init, log timer) that our direct calls skip
 002ef7cd	Fog::ErrorManager::FOG_MacGetBlizzardSupportPath	regalloc	same calls; the original keeps the PIC base in ebx and the buffer pointer in edi, ours uses edi and esi (76 vs 74 insns)

@@ -2124,7 +2124,7 @@
         "LVLTBLS_GetNoPer",
         "SetPerspectiveCapable",
         "TXT_Levels_GetLine",
-        "D2WINPAL_LoadActPalette",
+        "LoadActPalette",
         "PaletteSetAct",
         "PATH_GetCollisionMaskAt",
         "GetUnitSizeX",

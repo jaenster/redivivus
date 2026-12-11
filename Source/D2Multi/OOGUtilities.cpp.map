@@ -21,7 +21,7 @@
         "exit",
         "WideToMultiByte",
         "strtok",
-        "D2WINEDITBOX_SetTextWide",
+        "SetTextWide",
         "OOGUTIL_SendChatMessage"
       ],
       "usedTypes": [
@@ -153,18 +153,18 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGMENU_RefreshGameListDisplay",
-        "D2WINTEXTBOX_GetSelectedLineText",
+        "GetSelectedLineText",
         "WideToMultiByte",
-        "D2WINTEXTBOX_GetScrollPosition",
-        "D2WINTEXTBOX_ClearAllLines",
+        "GetScrollPosition",
+        "ClearAllLines",
         "HasPeerName",
         "memcpy",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple",
-        "D2WINTEXTBOX_GetLastLineIndex",
+        "SetTextFromAnsiSimple",
+        "GetLastLineIndex",
         "_itoa",
-        "D2WINTEXTBOX_SetLineCellTextA",
-        "D2WINTEXTBOX_ScrollToLine",
-        "D2WINTEXTBOX_SetSelectedLine"
+        "SetLineCellTextA",
+        "ScrollToLine",
+        "SetSelectedLine"
       ],
       "usedTypes": [
         "WCHAR",
@@ -232,11 +232,11 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_ShowGameListEntryDetails",
-        "D2WINTEXTBOX_ClearAllLines",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple",
-        "D2WINTEXTBOX_ScrollToLine",
-        "D2WINEDITBOX_SetTextFromAnsi",
-        "D2WINMAIN_SetFocusedControl"
+        "ClearAllLines",
+        "SetTextFromAnsiSimple",
+        "ScrollToLine",
+        "SetTextFromAnsi",
+        "SetFocusedControl"
       ],
       "usedTypes": [
         "int32_t"
@@ -261,11 +261,11 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGMENU_DisplayGameDetails",
-        "D2WINTEXTBOX_ClearAllLines",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple",
+        "ClearAllLines",
+        "SetTextFromAnsiSimple",
         "sprintf",
-        "D2WINTEXTBOX_SetTextFromAnsi",
-        "D2WINTEXTBOX_ScrollToLine"
+        "SetTextFromAnsi",
+        "ScrollToLine"
       ],
       "usedTypes": [
         "D2McpGameInfoStrc",
@@ -293,8 +293,8 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "UIMENU_DestroyLobbyAndJoinGameForms",
-        "FORMS_DestroyAnyForm",
-        "CONTROL_SetEscapeButton"
+        "FormsFreeAnyForm",
+        "ControlSetEscapeButton"
       ],
       "dh": "9ef47463"
     },
@@ -313,7 +313,7 @@
         "SRegLoadValue",
         "SRegSaveValue",
         "sprintf",
-        "D2WINEDITBOX_SetTextFromAnsi"
+        "SetTextFromAnsi"
       ],
       "usedTypes": [
         "int32_t"
@@ -332,8 +332,8 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_UpdateGameListFilter",
-        "FORMS_DestroyAnyForm",
-        "CONTROL_SetEscapeButton",
+        "FormsFreeAnyForm",
+        "ControlSetEscapeButton",
         "LAUNCHER_RestoreFocusToControl"
       ],
       "dh": "5c77938d"
@@ -350,7 +350,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_ParseMaxPlayersEditBox",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "WideCharToUTF8"
       ],
       "usedTypes": [
@@ -370,7 +370,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_Unused4",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "WideCharToUTF8"
       ],
       "usedTypes": [
@@ -390,10 +390,10 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_OnPressMaxPlayersUp",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "WideCharToUTF8",
         "sprintf",
-        "D2WINEDITBOX_SetTextFromAnsi"
+        "SetTextFromAnsi"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -419,10 +419,10 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_OnPressMaxPlayersDown",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "WideCharToUTF8",
         "sprintf",
-        "D2WINEDITBOX_SetTextFromAnsi"
+        "SetTextFromAnsi"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -448,10 +448,10 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_OnPressLevelRestrictionUp",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "WideCharToUTF8",
         "sprintf",
-        "D2WINEDITBOX_SetTextFromAnsi"
+        "SetTextFromAnsi"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -477,10 +477,10 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_OnPressLevelRestrictionDown",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "WideCharToUTF8",
         "sprintf",
-        "D2WINEDITBOX_SetTextFromAnsi"
+        "SetTextFromAnsi"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -593,13 +593,13 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_RefreshGameList",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "WideToMultiByte",
         "HasPeerName",
         "sprintf",
-        "D2WINEDITBOX_SetTextFromAnsi",
-        "D2WINBUTTON_IsPressed",
-        "D2WINMAIN_SetControlVisible"
+        "SetTextFromAnsi",
+        "IsPressed",
+        "SetControlVisible"
       ],
       "usedTypes": [
         "WCHAR",
@@ -619,9 +619,9 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_SetJoinGameError",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "WideToMultiByte",
-        "D2WINMAIN_SetControlVisible"
+        "SetControlVisible"
       ],
       "usedTypes": [
         "WCHAR"
@@ -640,7 +640,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_EnterChatPumpCallback",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "usedTypes": [
         "uint32_t"
@@ -690,7 +690,7 @@
         "getIsMPCJoinSuccesfull",
         "GetD2GSGameToken",
         "GetD2GSJoinResult",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "usedTypes": [
         "int32_t"
@@ -780,8 +780,8 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_ProcessGameListEntry",
-        "D2WINMAIN_GetControlVisible",
-        "FORMS_TextInput_GetValue",
+        "GetControlVisible",
+        "FormsTextInputGetValue",
         "WideToMultiByte",
         "SMemTitleCaseString",
         "HasPeerName",
@@ -844,7 +844,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_OnPressDifficultyNormal",
-        "D2WINBUTTON_SetPressed"
+        "SetPressed"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -869,7 +869,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_OnPressDifficultyNightmare",
-        "D2WINBUTTON_SetPressed"
+        "SetPressed"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -894,7 +894,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_OnPressDifficultyHell",
-        "D2WINBUTTON_SetPressed"
+        "SetPressed"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -949,9 +949,9 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "UIMENU_PlayerProfileLabels",
-        "FORMS_CreateAnyForm",
+        "FormsCreateAnyForm",
         "GetLocaleString",
-        "D2WINTEXTBOX_SetTextW"
+        "SetTextW"
       ],
       "usedTypes": [
         "WCHAR"
@@ -970,8 +970,8 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_CloseProfileDialog",
-        "FORMS_DestroyAnyForm",
-        "CONTROL_SetEscapeButton",
+        "FormsFreeAnyForm",
+        "ControlSetEscapeButton",
         "LAUNCHER_RestoreFocusToControl"
       ],
       "usedTypes": [
@@ -1068,7 +1068,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_OnPressProfileOK",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "WideToMultiByte",
         "CHATDLG_SendProfileData",
         "OOGUTIL_CloseProfileDialog"
@@ -1100,13 +1100,13 @@
         "UIMENU_DialogWindowChatCommands",
         "CHATDLG_DestroyAllForms",
         "CHATDLG_IsLobbyInitialized",
-        "D2WINBUTTON_SetPressed",
-        "FORMS_CreateAnyForm",
+        "SetPressed",
+        "FormsCreateAnyForm",
         "GetLocaleString",
-        "D2WINTEXTBOX_SetTextW",
-        "D2WINTEXTBOX_SetTextFromAnsi",
-        "CONTROL_SetEscapeButton",
-        "D2WINTEXTBOX_ScrollToLine"
+        "SetTextW",
+        "SetTextFromAnsi",
+        "ControlSetEscapeButton",
+        "ScrollToLine"
       ],
       "usedTypes": [
         "WCHAR"
@@ -1126,8 +1126,8 @@
       "calledFunctions": [
         "UIMENU_DialogWindowChatCommands",
         "OOGUTIL_DestroyChatCommandsDialog",
-        "FORMS_DestroyAnyForm",
-        "CONTROL_SetEscapeButton"
+        "FormsFreeAnyForm",
+        "ControlSetEscapeButton"
       ],
       "dh": "690d2bea"
     },
@@ -1143,7 +1143,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_RequestGameListFromServer",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple",
+        "SetTextFromAnsiSimple",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1190,7 +1190,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_SendGamePassword",
-        "D2WINTEXTBOX_SetSelectedLine",
+        "SetSelectedLine",
         "OOGUTIL_SendPasswordPacket"
       ],
       "dh": "34f001a4",
@@ -1243,17 +1243,17 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_HandleGameCreation",
-        "D2WINTEXTBOX_GetSelectedLine",
-        "D2WINTEXTBOX_ClearAllLines",
+        "GetSelectedLine",
+        "ClearAllLines",
         "GetTickCount",
         "OOGUTIL_ProcessGameListEntry",
         "HasPeerName",
         "OOGUTIL_ShowGameListEntryDetails",
-        "D2WINTEXTBOX_GetSelectedLineText",
+        "GetSelectedLineText",
         "WideToMultiByte",
         "OOGUTIL_SetPendingJoinGame",
-        "D2WINEDITBOX_SetTextWide",
-        "D2WINMAIN_SetFocusedControl"
+        "SetTextWide",
+        "SetFocusedControl"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1281,9 +1281,9 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_UpdateLevelRestrictionControls",
-        "D2WINBUTTON_IsPressed",
-        "D2WINMAIN_SetControlActive",
-        "D2WINMAIN_SetControlVisible",
+        "IsPressed",
+        "SetControlActive",
+        "SetControlVisible",
         "GetLocaleString",
         "SetText",
         "OOGUTIL_RefreshGameList"
@@ -1309,10 +1309,10 @@
         "OOGUTIL_LoadLevelRestrictionSetting",
         "SRegLoadValue",
         "SRegSaveValue",
-        "D2WINBUTTON_SetPressed",
+        "SetPressed",
         "OOGUTIL_UpdateLevelRestrictionControls",
         "SStrPrintf",
-        "D2WINEDITBOX_SetTextFromAnsi"
+        "SetTextFromAnsi"
       ],
       "dh": "6cfb4ad1"
     },
@@ -1328,17 +1328,17 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "UIMENU_WaitInLine",
-        "FORMS_CreateAnyForm",
+        "FormsCreateAnyForm",
         "GetLocaleString",
-        "D2WINTEXTBOX_SetTextW",
-        "D2WINTEXTBOX_SetTextFromAnsi",
+        "SetTextW",
+        "SetTextFromAnsi",
         "MCPSTATE_GetJoinTimestamp",
         "sprintf",
         "toUnicode",
         "strcpy",
         "toUnicode",
         "win2Unicode",
-        "CONTROL_SetEscapeButton",
+        "ControlSetEscapeButton",
         "LAUNCHER_SetGameListCacheActive"
       ],
       "usedTypes": [
@@ -1385,9 +1385,9 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_OnPressLevelRestrictionCheckbox",
-        "D2WINBUTTON_IsPressed",
-        "D2WINMAIN_SetControlActive",
-        "D2WINMAIN_SetControlVisible",
+        "IsPressed",
+        "SetControlActive",
+        "SetControlVisible",
         "GetLocaleString",
         "SetText",
         "OOGUTIL_RefreshGameList"
@@ -1484,11 +1484,11 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "NET_MCP_CLIENT_PrepareGameCreatePacket",
-        "D2WINMAIN_GetControlVisible",
-        "FORMS_TextInput_GetValue",
+        "GetControlVisible",
+        "FormsTextInputGetValue",
         "WideToMultiByte",
         "HasPeerName",
-        "D2WINBUTTON_IsPressed",
+        "IsPressed",
         "SMemTitleCaseString",
         "SStrCopy",
         "GetLocaleString",
@@ -1532,18 +1532,18 @@
       "calledFunctions": [
         "COMCALLBACK_HandleUserListClick",
         "OOGUTIL_CreateEditProfileDialog",
-        "D2WINBUTTON_SetPressed",
+        "SetPressed",
         "CHATDLG_ReadUserProfile",
         "CHATDLG_DestroyAllForms",
-        "FORMS_CreateAnyForm",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple",
-        "D2WINEDITBOX_SetTextFromAnsi",
-        "D2WINEDITBOX_SetMaxLength",
-        "CONTROL_SetEscapeButton",
+        "FormsCreateAnyForm",
+        "SetTextFromAnsiSimple",
+        "SetTextFromAnsi",
+        "SetMaxLength",
+        "ControlSetEscapeButton",
         "UIMENU_PlayerProfileLabels",
-        "D2WINEDITBOX_LinkTabOrder",
-        "D2WINMAIN_SetFocusedControl",
-        "D2WINEDITBOX_SelectAll",
+        "LinkTabOrder",
+        "SetFocusedControl",
+        "SelectAll",
         "OOGUTIL_SetProfileUser"
       ],
       "usedTypes": [
@@ -1579,13 +1579,13 @@
         "COMCALLBACK_HandleUserListClick",
         "OOGUTIL_CreateViewProfileDialog",
         "OOGUTIL_GetAccountName",
-        "D2WINBUTTON_SetPressed",
+        "SetPressed",
         "CHATDLG_ReadUserProfile",
         "CHATDLG_DestroyAllForms",
-        "FORMS_CreateAnyForm",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple",
+        "FormsCreateAnyForm",
+        "SetTextFromAnsiSimple",
         "strtok",
-        "CONTROL_SetEscapeButton",
+        "ControlSetEscapeButton",
         "UIMENU_PlayerProfileLabels",
         "LAUNCHER_RestoreFocusToControl",
         "OOGUTIL_SetProfileUser"
@@ -1630,19 +1630,19 @@
         "isServerDown",
         "GetLocaleString",
         "UIMENU_DrawSpecificJoinGameError",
-        "FORMS_CreateAnyForm",
-        "D2WINTEXTBOX_SetTextW",
-        "CONTROL_SetEscapeButton",
-        "D2WINEDITBOX_SetMaxLength",
-        "D2WINEDITBOX_SetFilterCallback",
-        "D2WINEDITBOX_SetChangeCallback",
-        "D2WINEDITBOX_LinkTabOrder",
+        "FormsCreateAnyForm",
+        "SetTextW",
+        "ControlSetEscapeButton",
+        "SetMaxLength",
+        "SetFilterCallback",
+        "SetChangeCallback",
+        "LinkTabOrder",
         "HasPeerName",
-        "D2WINTEXTBOX_SetColumnCount",
-        "D2WINTEXTBOX_SetColumnWidth",
+        "SetColumnCount",
+        "SetColumnWidth",
         "GetTickCount",
         "OOGMENU_RequestGameList",
-        "D2WINMAIN_SetFocusedControl",
+        "SetFocusedControl",
         "OOGUTIL_SetJoinGameError"
       ],
       "usedTypes": [
@@ -1669,26 +1669,26 @@
         "UIMENU_DrawSpecificJoinGameError",
         "getIsMPCJoinSuccesfull",
         "UIMENU_WaitInLine",
-        "FORMS_CreateAnyForm",
-        "D2WINTEXTBOX_SetTextW",
-        "CONTROL_SetEscapeButton",
-        "D2WINEDITBOX_SetMaxLength",
-        "D2WINEDITBOX_SetFilterCallback",
-        "D2WINEDITBOX_SetChangeCallback",
+        "FormsCreateAnyForm",
+        "SetTextW",
+        "ControlSetEscapeButton",
+        "SetMaxLength",
+        "SetFilterCallback",
+        "SetChangeCallback",
         "sprintf",
-        "D2WINEDITBOX_LinkTabOrder",
+        "LinkTabOrder",
         "SetText",
-        "D2WINMAIN_SetControlActive",
-        "D2WINMAIN_SetControlVisible",
-        "D2WINEDITBOX_SetTextFromAnsi",
-        "D2WINBUTTON_SetPressed",
-        "D2WINBUTTON_SetImageIndex",
+        "SetControlActive",
+        "SetControlVisible",
+        "SetTextFromAnsi",
+        "SetPressed",
+        "SetImageIndex",
         "OOGUTIL_LoadLevelRestrictionSetting",
         "OOGUTIL_LoadMaxPlayersSetting",
         "SRegLoadValue",
         "SRegSaveValue",
         "CHATDLG_SetControlParent",
-        "D2WINMAIN_SetFocusedControl",
+        "SetFocusedControl",
         "OOGUTIL_OnPressLevelRestrictionCheckbox"
       ],
       "usedTypes": [
@@ -1790,7 +1790,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_ValidateUsername1",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "strlen",
         "WideToMultiByte",
         "OOGUTIL_SendChatMessage"
@@ -1820,7 +1820,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_ValidateUsername2",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "strlen",
         "WideToMultiByte",
         "OOGUTIL_SendChatMessage"
@@ -1850,7 +1850,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_ValidateUsername3",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "strlen",
         "WideToMultiByte",
         "GetTickCount",
@@ -1886,7 +1886,7 @@
         "sprintf",
         "GetLocaleString",
         "UIMENU_DrawTitleOnCenterSmaller",
-        "D2WINEDITBOX_SetTextWide"
+        "SetTextWide"
       ],
       "usedTypes": [
         "WCHAR",

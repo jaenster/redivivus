@@ -457,7 +457,7 @@ void __fastcall WALL2_UpdateAmbientMusic(uint32_t nTickCount) {
       }
     }
 
-    BOOL bHasVolume = D2Sound::Src::D2SoundFast::SOUND_GetMasterVolume() && D2Sound::Src::D2SoundFast::SOUND_GetMusicVolume() ? TRUE : FALSE;
+    BOOL bHasVolume = D2Sound::Src::D2SoundFast::GetMasterVolume() && D2Sound::Src::D2SoundFast::GetMusicVolume() ? TRUE : FALSE;
     BOOL bChangeSong = FALSE;
     if (!geCutsceneAmbientMusicSoundId) {
       bChangeSong = TRUE;

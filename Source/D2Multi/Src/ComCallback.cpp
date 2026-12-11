@@ -350,7 +350,7 @@ static int COMCALLBACK_HandleBannerAdFile(D2BnBannerAdMsgStrc * pBannerAdData) {
     char szTempFileName[260];
     char szTempPath[260];
     DWORD dwBytesWritten;
-    D2Win::Src::D2WinSmack::D2WINSMACK_CloseAndDeleteFile(gpLobbyForm0.pCtlLobbyLadderMode);
+    D2Win::Src::D2WinSmack::CloseAndDeleteFile(gpLobbyForm0.pCtlLobbyLadderMode);
     DWORD dwTempPathLen = GetTempPathA(0x104, szTempPath);
     if (!dwTempPathLen) {
       strcpy(szTempPath, ".");
@@ -368,7 +368,7 @@ static int COMCALLBACK_HandleBannerAdFile(D2BnBannerAdMsgStrc * pBannerAdData) {
 
       pszExtension = strrchr(pBannerAdData->szFileName, '.') + 1;
       nExtChar = tolower(*pszExtension);
-      D2Win::Src::D2WinSmack::D2WINSMACK_LoadAndDecodeSmacker(gpLobbyForm0.pCtlLobbyLadderMode, szTempFileName, nExtChar);
+      D2Win::Src::D2WinSmack::LoadAndDecodeSmacker(gpLobbyForm0.pCtlLobbyLadderMode, szTempFileName, nExtChar);
       strcpy(lpFileName_00798e30, szTempFileName);
     }
 
@@ -384,7 +384,7 @@ int Unreferenced_00446ca0() {
     }
     if (GetFileAttributesA(lpFileName_00798e30) != -1) {
       char* pExtension = strrchr(lpFileName_00798e30, 0x2e) + 1;
-      D2Win::Src::D2WinSmack::D2WINSMACK_LoadAndDecodeSmacker(gpLobbyForm0.pCtlLobbyLadderMode, lpFileName_00798e30, tolower((int)*pExtension));
+      D2Win::Src::D2WinSmack::LoadAndDecodeSmacker(gpLobbyForm0.pCtlLobbyLadderMode, lpFileName_00798e30, tolower((int)*pExtension));
       return 1;
     }
 
@@ -655,7 +655,7 @@ reset_char_data:
     return byPortraitId;
 }
 
-// Formats D2ChannelUserStrc data for display: splits clan*charname, converts to wide strings, extracts realm name, calls D2COMP_SetUnitDisplayStrings with portrait/name/realm/clan strings.
+// Formats D2ChannelUserStrc data for display: splits clan*charname, converts to wide strings, extracts realm name, calls SetUnitDisplayStrings with portrait/name/realm/clan strings.
 // 1.14d mac: 002d729b
 static void COMCALLBACK_FormatChannelUserData(D2ChannelUserStrc * pChannelUser) {
     char* pCharName;
@@ -719,7 +719,7 @@ static void COMCALLBACK_FormatChannelUserData(D2ChannelUserStrc * pChannelUser) 
       wCharLevel = *(uint16_t*)(pChannelUser->pad_0x87 + 1);
     }
 
-    D2Win::Src::D2Comp::D2COMP_SetUnitDisplayStrings(pChannelUser->pComposite, wszDisplayName, wszClanNameW, wszRealmName, wszClanTag, (uint32_t)wCharLevel, nProductTag);
+    D2Win::Src::D2Comp::SetUnitDisplayStrings(pChannelUser->pComposite, wszDisplayName, wszClanNameW, wszRealmName, wszClanTag, (uint32_t)wCharLevel, nProductTag);
 }
 
 // The account part of a Battle.net user name "Character*Account": the text after the '*', or the whole name when it has none.
@@ -817,9 +817,9 @@ void __fastcall COMCALLBACK_FormatChatMessage(char * szText1, char * szText2, ch
       }
 
       if (pUserListNode) {
-        uint32_t dwFlags = D2Win::Src::D2Comp::D2COMP_GetFlags(pUserListNode->pComposite);
+        uint32_t dwFlags = D2Win::Src::D2Comp::GetFlags(pUserListNode->pComposite);
         if (Fog::BitBuffer::gadwBitMasks[6] & dwFlags || Fog::BitBuffer::gadwBitMasks[7] & dwFlags) {
-          Storm::Source::SSTR::SStrCopy(szText2, D2Win::Src::D2Comp::D2COMP_GetTitlePrefix((uint32_t)pUserListNode->nCharClassId, (dwFlags >> 5 & 1) * 3 + (dwFlags >> 7 & 1) * 2 + (dwFlags >> 6 & 1), dwFlags >> 0xc & 1), 0x7fffffff);
+          Storm::Source::SSTR::SStrCopy(szText2, D2Win::Src::D2Comp::GetTitlePrefix((uint32_t)pUserListNode->nCharClassId, (dwFlags >> 5 & 1) * 3 + (dwFlags >> 7 & 1) * 2 + (dwFlags >> 6 & 1), dwFlags >> 0xc & 1), 0x7fffffff);
         }
       }
 
@@ -868,7 +868,7 @@ static int32_t COMCALLBACK_CheckUserListFlags(uint32_t * pnEventData) {
 void __stdcall COMCALLBACK_ClearChannelUserList() {
     uint32_t dwCompFlags;
     uint16_t* wszString;
-    wszString = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpChatDlgInputEditBox->sControl);
+    wszString = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpChatDlgInputEditBox->sControl);
     BOOL bVisible;
     bVisible = 0;
     if (wszString) {
@@ -879,20 +879,20 @@ void __stdcall COMCALLBACK_ClearChannelUserList() {
       }
     }
 
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(gpLobbyForm0.pLobbyForm5, bVisible);
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(gpLobbyForm0.pLobbyForm0, bVisible);
+    D2Win::Src::D2WinMain::SetControlVisible(gpLobbyForm0.pLobbyForm5, bVisible);
+    D2Win::Src::D2WinMain::SetControlVisible(gpLobbyForm0.pLobbyForm0, bVisible);
     if (!gpCurrentChatRoomContext || !bVisible) {
       bVisible = 0;
     } else {
       bVisible = 1;
     }
 
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(gpLobbyForm0.pLobbyForm1, bVisible);
+    D2Win::Src::D2WinMain::SetControlVisible(gpLobbyForm0.pLobbyForm1, bVisible);
     uint32_t dwFlags;
     dwFlags = 0;
     if (gpCurrentChatRoomContext) {
       if (gpCurrentChatRoomContext->pComposite) {
-        dwCompFlags = D2Win::Src::D2Comp::D2COMP_GetFlags(gpCurrentChatRoomContext->pComposite);
+        dwCompFlags = D2Win::Src::D2Comp::GetFlags(gpCurrentChatRoomContext->pComposite);
         dwFlags = Fog::BitBuffer::gadwBitMasks[9] & dwCompFlags;
       }
       if (gpCurrentChatRoomContext && !dwFlags) {
@@ -903,13 +903,13 @@ void __stdcall COMCALLBACK_ClearChannelUserList() {
 
     bVisible = 0;
     set_squelch_buttons:
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(gpLobbyForm0.pLobbyForm3, bVisible);
+    D2Win::Src::D2WinMain::SetControlVisible(gpLobbyForm0.pLobbyForm3, bVisible);
     if (gpCurrentChatRoomContext && dwFlags) {
-      D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(gpLobbyForm0.pLobbyForm4, 1);
+      D2Win::Src::D2WinMain::SetControlVisible(gpLobbyForm0.pLobbyForm4, 1);
       return;
     }
 
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(gpLobbyForm0.pLobbyForm4, 0);
+    D2Win::Src::D2WinMain::SetControlVisible(gpLobbyForm0.pLobbyForm4, 0);
 }
 
 // 1.14d mac: 002d6b97
@@ -1172,7 +1172,7 @@ void __stdcall COMCALLBACK_UpdateChannelUserList() {
         uint32_t dwState;
         uint32_t dwStatusFlags;
         if (nIndex >= gnChannelUserListScrollOffset && nIndex < gnChannelUserListScrollOffset + 0xb) {
-          D2Win::Src::D2Comp::D2COMP_SetScreenX(pUser->pComposite, nScreenY);
+          D2Win::Src::D2Comp::SetScreenX(pUser->pComposite, nScreenY);
           dwState = 0xf;
           COMCALLBACK_SET_STATE_BIT(dwState, 0xb, pUser->nStatusFlags & 9);
           const uint16_t nUserFlags = pUser->nFlags;
@@ -1211,7 +1211,7 @@ void __stdcall COMCALLBACK_UpdateChannelUserList() {
           COMCALLBACK_SET_STATE_BIT(dwState, 9, dwStatusFlags & 0x20);
           COMCALLBACK_SET_STATE_BIT(dwState, 10, pUser == gpCurrentChatRoomContext);
         }
-        D2Win::Src::D2Comp::D2COMP_SetFlags(pUser->pComposite, dwState);
+        D2Win::Src::D2Comp::SetFlags(pUser->pComposite, dwState);
         nIndex++;
         pUser = pUser->pNext;
       } while (pUser);
@@ -1229,7 +1229,7 @@ static void __stdcall COMCALLBACK_AddUserToChannelList(D2ChannelUserStrc * pChan
       nPaletteShift = 1;
     }
 
-    D2Win::Src::D2Comp::D2COMP_CreateCompositeUnit(pChannelUser->pComposite, nCharClass, nPaletteShift, pChannelUser->pbCharData, pChannelUser->szCharItems);
+    D2Win::Src::D2Comp::CreateCompositeUnit(pChannelUser->pComposite, nCharClass, nPaletteShift, pChannelUser->pbCharData, pChannelUser->szCharItems);
     COMCALLBACK_FormatChannelUserData(pChannelUser);
     COMCALLBACK_UpdateChannelUserList();
 }
@@ -1243,8 +1243,8 @@ void __stdcall COMCALLBACK_ClearChannelListView() {
         exit(-1);
       }
 
-      dwFlags = D2Win::Src::D2Comp::D2COMP_GetFlags(gpCurrentChatRoomContext->pComposite);
-      D2Win::Src::D2Comp::D2COMP_SetFlags(gpCurrentChatRoomContext->pComposite, Fog::BitBuffer::gadwInvBitMasks[10] & dwFlags);
+      dwFlags = D2Win::Src::D2Comp::GetFlags(gpCurrentChatRoomContext->pComposite);
+      D2Win::Src::D2Comp::SetFlags(gpCurrentChatRoomContext->pComposite, Fog::BitBuffer::gadwInvBitMasks[10] & dwFlags);
       gpCurrentChatRoomContext = 0;
       gnCurrentChannelContextId = -1;
     }
@@ -1670,10 +1670,10 @@ void __fastcall COMCALLBACK_ScrollChannelUserList(int32_t nScrollDelta) {
       COMCALLBACK_UpdateChannelUserList();
     }
 
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(gpLobbyForm0.pCtlLobbyUserListPrevPageButton, bShowUpArrows);
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(gpLobbyForm0.pCtlLobbyUserListNextPageButton, bShowDownArrows);
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(gpLobbyForm0.pCtlLobbyUserListPrevLineButton, bShowUpArrows);
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(gpLobbyForm0.pCtlLobbyUserListNextLineButton, bShowDownArrows);
+    D2Win::Src::D2WinMain::SetControlVisible(gpLobbyForm0.pCtlLobbyUserListPrevPageButton, bShowUpArrows);
+    D2Win::Src::D2WinMain::SetControlVisible(gpLobbyForm0.pCtlLobbyUserListNextPageButton, bShowDownArrows);
+    D2Win::Src::D2WinMain::SetControlVisible(gpLobbyForm0.pCtlLobbyUserListPrevLineButton, bShowUpArrows);
+    D2Win::Src::D2WinMain::SetControlVisible(gpLobbyForm0.pCtlLobbyUserListNextLineButton, bShowDownArrows);
 }
 
 // 1.14d mac: 002d4ff8
@@ -1733,8 +1733,8 @@ BOOL __stdcall COMCALLBACK_HandleUserListClick(D2ControlMsg * pnClickMsg) {
               exit(-1);
             }
 
-            uint32_t dwCompFlags = D2Win::Src::D2Comp::D2COMP_GetFlags(pUser->pComposite);
-            D2Win::Src::D2Comp::D2COMP_SetFlags(pUser->pComposite, Fog::BitBuffer::gadwBitMasks[10] | dwCompFlags);
+            uint32_t dwCompFlags = D2Win::Src::D2Comp::GetFlags(pUser->pComposite);
+            D2Win::Src::D2Comp::SetFlags(pUser->pComposite, Fog::BitBuffer::gadwBitMasks[10] | dwCompFlags);
             gpCurrentChatRoomContext = pUser;
             gnCurrentChannelContextId = nUserIndex;
             gbLastChatSendTickPadding = dwTick;
@@ -1780,7 +1780,7 @@ BOOL __stdcall COMCALLBACK_HandleGameListError1(D2ControlMsg * pControlMsg) {
     }
 
     pNetworkUnknown->pfnSendChatCommand((uint8_t*)szSquelchCommand);
-    D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextWide(gpChatDlgInputEditBox, nullptr);
+    D2Win::Src::D2WinEditBox::SetTextWide(gpChatDlgInputEditBox, nullptr);
     pchScan = Storm::Source::SSTR::SStrChr(szUsername, '*');
     if (!pchScan || (pchScan++ , *pchScan == '\0')) {
       pchScan = szUsername;
@@ -1826,7 +1826,7 @@ BOOL __stdcall COMCALLBACK_HandleGameListError2(D2ControlMsg * pControlMsg) {
     }
 
     pNetworkUnknown->pfnSendChatCommand(szSquelchCommand);
-    D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextWide(gpChatDlgInputEditBox, nullptr);
+    D2Win::Src::D2WinEditBox::SetTextWide(gpChatDlgInputEditBox, nullptr);
     ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
     pIgnoreList->RemoveByPattern(szUsername);
     return 1;
@@ -1881,15 +1881,15 @@ D2ChannelUserStrc * __stdcall COMCALLBACK_CreateChannelUserEntry(char * szUserna
       exit(-1);
     }
 
-    D2Win::Src::D2Comp::D2COMP_SetScreenY(pUser->pComposite, 0x23b);
-    D2Win::Src::D2Comp::D2COMP_SetAnimationSpeed(pUser->pComposite, 0);
+    D2Win::Src::D2Comp::SetScreenY(pUser->pComposite, 0x23b);
+    D2Win::Src::D2Comp::SetAnimationSpeed(pUser->pComposite, 0);
     if (!gbChannelUserSeedInitialized) {
       srand(GetTickCount());
       gbChannelUserSeedInitialized = 1;
     }
 
-    int nFrames = D2Win::Src::D2Comp::D2COMP_GetNumFrames(pUser->pComposite) << 8;
-    D2Win::Src::D2Comp::D2COMP_SetCurrentFrame(pUser->pComposite, rand() % nFrames);
+    int nFrames = D2Win::Src::D2Comp::GetNumFrames(pUser->pComposite) << 8;
+    D2Win::Src::D2Comp::SetCurrentFrame(pUser->pComposite, rand() % nFrames);
     COMCALLBACK_FormatChannelUserData(pUser);
     if (gpChannelUserListHead) {
       D2ChannelUserStrc* pTail = gpChannelUserListHead;
@@ -1987,7 +1987,7 @@ void __stdcall COMCALLBACK_RemoveChannelUser(char * szUsername) {
         COMCALLBACK_ClearChannelListView();
       }
 
-      D2Win::Src::D2Comp::D2COMP_DestroyCompositeUnit(pUser->pComposite, 1);
+      D2Win::Src::D2Comp::DestroyCompositeUnit(pUser->pComposite, 1);
       pUser->pComposite = 0;
       D2_FREE_AT(pUser, ".\\Src\\ComCallback.cpp", 0x7fe);
     }
@@ -2015,7 +2015,7 @@ void __stdcall COMCALLBACK_ClearAllChannelUsers() {
     D2ChannelUserStrc* pMemoryToFree = gpChannelUserListHead;
     while (pMemoryToFree) {
       pNextUser = pMemoryToFree->pNext;
-      D2Win::Src::D2Comp::D2COMP_DestroyCompositeUnit(pMemoryToFree->pComposite, 1);
+      D2Win::Src::D2Comp::DestroyCompositeUnit(pMemoryToFree->pComposite, 1);
       pMemoryToFree->pComposite = 0;
       D2_FREE_AT(pMemoryToFree, ".\\Src\\ComCallback.cpp", 0x822);
       pMemoryToFree = pNextUser;
@@ -2073,11 +2073,11 @@ BOOL __fastcall COMCALLBACK_HandleJoinedChannel(uint32_t dwCbArg1, uint32_t dwCb
 
     ::D2WinButton** ppChatUserBtn = gaChatUserListButtonArray;
     do {
-      D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&(*ppChatUserBtn)->sControl, 1);
+      D2Win::Src::D2WinMain::SetControlVisible(&(*ppChatUserBtn)->sControl, 1);
       ppChatUserBtn++;
     } while ((intptr_t)ppChatUserBtn < (intptr_t)((char*)&gaChatUserListButtonArray + sizeof(gaChatUserListButtonArray)));
 
-    D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(gpCtlLobbyAccountList, 0);
+    D2Win::Src::D2WinMain::SetControlActive(gpCtlLobbyAccountList, 0);
     COMCALLBACK_ClearAllChannelUsers();
     return 1;
 }

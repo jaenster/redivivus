@@ -12,7 +12,7 @@
 
 
 #if !defined(_WIN32) && D2_MAC_CARBON
-// The 1.14d Mac keeps the inverse as a byte nothing writes: SOUND_GetHardwareAccelerationFlag (002e76e9)
+// The 1.14d Mac keeps the inverse as a byte nothing writes: GetHardwareAccelerationFlag (002e76e9)
 // returns it XOR 1, and the Mac has no driver scan to clear it.
 static bool gbSoundHardwareAccelerationOff = false; D2_STATIC_GUARD(gbSoundHardwareAccelerationOff, "gbSoundHardwareAccelerationOff");
 #else
@@ -23,7 +23,7 @@ namespace D2Sound {
 
 // Not in the 1.14d Mac binary: the DirectSoundEnumerate callback of the Windows driver scan.
 #if defined(_WIN32)
-BOOL __stdcall SOUND_DetectLegacySoundDrivers(int nUnused, char * szDeviceName, char * szDriverVxd, DWORD dwUnused) {
+BOOL __stdcall DetectLegacySoundDrivers(int nUnused, char * szDeviceName, char * szDriverVxd, DWORD dwUnused) {
     if (!nUnused || g_bSoundDriverScanComplete) {
       return 1;
     }
@@ -58,18 +58,18 @@ BOOL __stdcall SOUND_DetectLegacySoundDrivers(int nUnused, char * szDeviceName, 
 }
 #endif
 
-DWORD __stdcall SOUND_GetLanguageCode() {
+DWORD __stdcall GetLanguageCode() {
     return LanguageCode;
 }
 
 // 1.14d mac: 002e76ab
-IDirectSound * __stdcall SOUND_GetDirectSoundDevice() {
+IDirectSound * __stdcall GetDirectSoundDevice() {
     return gpDirectSound;
 }
 
 // 1.14d mac: 002e76bc
 // The Mac has no primary-buffer 3D mode.
-DWORD __stdcall SOUND_GetPrimaryBufferModeFlag() {
+DWORD __stdcall GetPrimaryBufferModeFlag() {
 #if !defined(_WIN32) && D2_MAC_CARBON
     return 0;
 #else
@@ -78,13 +78,13 @@ DWORD __stdcall SOUND_GetPrimaryBufferModeFlag() {
 }
 
 // 1.14d mac: 002e76c3
-DWORD __stdcall SOUND_GetSound3DFlag() {
+DWORD __stdcall GetSound3DFlag() {
     return gbSound3DEnabled;
 }
 
 // 1.14d mac: 002e76d5
 // On the Mac the quality is a byte that is set only for EAX 2; the getter doubles it.
-DWORD __stdcall SOUND_GetSoundQualityFlag() {
+DWORD __stdcall GetSoundQualityFlag() {
 #if !defined(_WIN32) && D2_MAC_CARBON
     return gnSoundQualityMode * 2;
 #else
@@ -92,15 +92,15 @@ DWORD __stdcall SOUND_GetSoundQualityFlag() {
 #endif
 }
 
-// Not in the 1.14d Mac binary: its only reader, SOUNDSMP_SetEaxRoomLevel, does not read it there.
+// Not in the 1.14d Mac binary: its only reader, SetEaxRoomLevel, does not read it there.
 #if !(!defined(_WIN32) && D2_MAC_CARBON)
-DWORD __stdcall SOUND_GetEAXEnabledFlag() {
+DWORD __stdcall GetEAXEnabledFlag() {
     return g_bEAXEnabled;
 }
 #endif
 
 // 1.14d mac: 002e76e9
-DWORD __stdcall SOUND_GetHardwareAccelerationFlag() {
+DWORD __stdcall GetHardwareAccelerationFlag() {
 #if !defined(_WIN32) && D2_MAC_CARBON
     return gbSoundHardwareAccelerationOff ^ 1;
 #else
@@ -110,7 +110,7 @@ DWORD __stdcall SOUND_GetHardwareAccelerationFlag() {
 
 // Toggles EAX environment preset. Sets gpDirectSoundEAXInterface property based on param (1=generic, else=custom -10000 volume). Calls IDirectSound3DListener::Set() with EAX property GUIDs. Returns success flag.
 // 1.14d mac: 002e76fe
-BOOL __fastcall SOUND_ToggleEAXEnvironmentPreset(int nPresetType) {
+BOOL __fastcall ToggleEAXEnvironmentPreset(int nPresetType) {
     HRESULT hResult;
     if (!Sound::gpDirectSoundEAXInterface) {
       return 0;
@@ -139,7 +139,7 @@ BOOL __fastcall SOUND_ToggleEAXEnvironmentPreset(int nPresetType) {
 }
 
 // 1.14d mac: 002e7bbd
-char * __fastcall SOUND_GetDirectSoundErrorString(int hResult) {
+char * __fastcall GetDirectSoundErrorString(int hResult) {
     switch (hResult) {
       case -0x7787fff6:
         return "DSERR_ALLOCATED";

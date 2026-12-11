@@ -475,7 +475,7 @@
         "Win32CloseHandle",
         "AllocServerMemory",
         "sprintf",
-        "ReturnZero",
+        "GetMemoryPool",
         "D2FILE_AllocAndLoadD2File",
         "FreeClientMemory"
       ],

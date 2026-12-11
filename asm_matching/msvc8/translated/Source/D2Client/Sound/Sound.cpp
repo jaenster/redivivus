@@ -92,20 +92,20 @@ int32_t __fastcall SOUND_ToggleSoundMixerBinary() {
     }
 
     InterlockedIncrement(&lpAddend_007c8a74);
-    int32_t nMixer = D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer();
+    int32_t nMixer = D2Sound::Src::D2SoundFast::GetSoundMixer();
     int32_t nNewMixer;
     if (!nMixer) {
       nNewMixer = 1;
     } else {
       nNewMixer = 0;
     }
-    D2Sound::Src::D2SoundSmp::CleanupSoundBuffer(0xb4);
+    D2Sound::Src::D2SoundSmp::FreeSoundBuffer(0xb4);
     BOOL bResult = GAME::Sound::SOUND_SetSoundMixer(nNewMixer);
     if (!bResult) {
       GAME::Sound::SOUND_SetSoundMixer(nMixer);
     }
 
-    D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0xff);
+    D2Sound::Src::D2SoundSmp::SetGlobalVolume(0xff);
     InterlockedDecrement(&lpAddend_007c8a74);
     return bResult;
 }
@@ -117,20 +117,20 @@ int32_t __fastcall SOUND_CycleSoundMixerMode() {
     }
 
     InterlockedIncrement(&lpAddend_007c8a74);
-    int32_t nMixer = D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer();
+    int32_t nMixer = D2Sound::Src::D2SoundFast::GetSoundMixer();
     int32_t nNewMixer;
     if (nMixer == 2) {
       nNewMixer = 1;
     } else {
       nNewMixer = 2;
     }
-    D2Sound::Src::D2SoundSmp::CleanupSoundBuffer(0xb4);
+    D2Sound::Src::D2SoundSmp::FreeSoundBuffer(0xb4);
     BOOL bResult = GAME::Sound::SOUND_SetSoundMixer(nNewMixer);
     if (!bResult) {
       GAME::Sound::SOUND_SetSoundMixer(nMixer);
     }
 
-    D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0xff);
+    D2Sound::Src::D2SoundSmp::SetGlobalVolume(0xff);
     InterlockedDecrement(&lpAddend_007c8a74);
     return bResult;
 }
@@ -363,7 +363,7 @@ void __fastcall SOUND_UpdateEnvironmentAmbience(int32_t nTick) {
 }} // namespace D2Client::Sound
 
 #if !defined(_WIN32) && D2_OS_MAC
-namespace D2Sound { namespace Src { namespace D2SoundSmp { uint32_t __fastcall SOUNDSMP_GetStatus(struct D2SoundSmpStrc * ppSoundSmp); }}}
+namespace D2Sound { namespace Src { namespace D2SoundSmp { uint32_t __fastcall GetStatus(struct D2SoundSmpStrc * ppSoundSmp); }}}
 
 namespace D2Client { namespace Sound {
 
@@ -377,7 +377,7 @@ BOOL __stdcall SOUND_IsClientSampleActive(D2ClientSoundChannelStrc * pSound) {
     if (!pSound || !pSound->pSoundSmp) {
       return 0;
     }
-    return D2Sound::Src::D2SoundSmp::SOUNDSMP_GetStatus((D2SoundSmpStrc*)pSound->pSoundSmp);
+    return D2Sound::Src::D2SoundSmp::GetStatus((D2SoundSmpStrc*)pSound->pSoundSmp);
 }
 
 // 1.14d mac: 000978f8

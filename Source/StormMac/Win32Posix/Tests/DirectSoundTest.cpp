@@ -438,7 +438,7 @@ void TestSpatial(DS* pDS, IDirectSound* pDevice, DSB* pPrimary) {
     if (!p3D || !pListener) {
         return;
     }
-    // SOUNDSMP_Reset's distances.
+    // D2SoundSmpReset's distances.
     p3D->SetMaxDistance(100.0f, 0);
     p3D->SetMinDistance(2.0f, 0);
     pBuffer->Play(0, 0, 1);

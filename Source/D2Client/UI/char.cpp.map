@@ -15,8 +15,8 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "UI_DrawTextCentered",
-        "DRAW_text0",
-        "DRAW_text"
+        "DrawText0",
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "WCHAR",
@@ -102,7 +102,7 @@
         "exit",
         "GetLocaleString",
         "sprintf",
-        "D2WINFONT_DrawTextWithBackgroundRect"
+        "DrawTextWithBackgroundRect"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -442,7 +442,7 @@
         "SetRedToBlack",
         "D2GFX_DrawSolidRectExBySize",
         "GetLocaleString",
-        "DRAW_text",
+        "D2WinFontDrawText",
         "SELECT_GetConstant13_X",
         "sprintf",
         "GetInstructionPointer",
@@ -491,11 +491,11 @@
         "GetMouseX",
         "GetMouseY",
         "GetLocaleString",
-        "TEXT_TooltipSetAttributes",
+        "TextTooltipSetAttributes",
         "SERVER_GetUnitStat",
         "SetAndReturnLastFont",
-        "DRAW_text0",
-        "DRAW_text",
+        "DrawText0",
+        "D2WinFontDrawText",
         "win2Unicode",
         "strncpy",
         "strlen",
@@ -530,7 +530,7 @@
         "STATES_HasRpBlueFlagState",
         "STATES_HasRpRedFlagState",
         "CLIENT_CheckExpansion",
-        "TEXT_CalcTextDimensions"
+        "TextCalcTextDimensions"
       ],
       "usedTypes": [
         "D2DifficultyLevelsTxt",

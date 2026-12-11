@@ -679,7 +679,7 @@ void __stdcall HandleMouseButtonEvent(D2UIMouseMsgStrc * pMouseEvent) {
       UI::ui::SetUIFlag(UI_HOLDALT, UI_RESET, 0);
       gClickModifierDown = 0;
       Select::ClearSelectedUnit();
-      D2Win::Src::D2WinPalette::D2WINPALETTE_SetPaletteIndex(0);
+      D2Win::Src::D2WinPalette::SetPaletteIndex(0);
     } else {
       uint32_t vKey = UI::CmdTbl::CMD_IsCommandBound(0x22, 1);
       if (vKey) {
@@ -926,7 +926,7 @@ void __fastcall InGameDraw(int32_t bSkipCursor) {
       return;
     }
 
-    D2Win::Src::D2WinPalette::DRAW_SetOrReloadPalleteMain();
+    D2Win::Src::D2WinPalette::DrawSetOrReloadPalleteMain();
     UI::Path::DRAW_UpdateMouseWorldOffsets();
     uint32_t eBorderType = UI::Path::DRAW_GetTypeOfBorder();
     if (eBorderType != 3) {
@@ -934,7 +934,7 @@ void __fastcall InGameDraw(int32_t bSkipCursor) {
     }
 
     UI::Draw::DRAW_UI(D2GameView);
-    D2Win::Src::D2WinMain::RENDERER_DrawOutOfGameScene();
+    D2Win::Src::D2WinMain::RendererDrawOutOfGameScene();
     UI::ui::nullSub_CharonGameDraw(10, 10);
     if (!bSkipCursor) {
       Cursor::DrawCursor();
@@ -1025,24 +1025,24 @@ void __stdcall DrawLoadingMessage() {
     }
 
     draw_message:
-    nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wMessage);
+    nTextWidth = D2Win::Src::D2WinFont::DrawText0(wMessage);
     if (nTextWidth < UI::SpellSel::WindowSizeX - 0x28) {
-      D2Win::Src::D2WinFont::DRAW_text(wMessage, UI::SpellSel::WindowSizeX - nTextWidth >> 1, 200, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(wMessage, UI::SpellSel::WindowSizeX - nTextWidth >> 1, 200, 0, 0);
     } else {
       D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
-      pLineList = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(wMessage, (int*)&nLineCount, 600);
+      pLineList = D2Win::Src::D2WinFont::WordWrapString(wMessage, (int*)&nLineCount, 600);
       pLine = pLineList;
       for (iLine = 0; iLine < nLineCount; iLine++) {
-        nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pLine->wszLine);
+        nTextWidth = D2Win::Src::D2WinFont::DrawText0(pLine->wszLine);
         nLineX = UI::SpellSel::WindowSizeX - nTextWidth >> 1;
-        D2Win::Src::D2WinFont::DRAW_text(pLine->wszLine, nLineX, D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight() * iLine * 2 + 200, 0, 0);
+        D2Win::Src::D2WinFont::D2WinFontDrawText(pLine->wszLine, nLineX, D2Win::Src::D2WinFont::GetCurrentFontHeight() * iLine * 2 + 200, 0, 0);
         pLine = pLine->pNext;
       }
 
-      D2Win::Src::D2WinFont::D2WINFONT_FreeWordWrapList((void**)&pLineList->wszLine);
+      D2Win::Src::D2WinFont::FreeWordWrapList((void**)&pLineList->wszLine);
     }
 
-    D2Win::Src::D2WinMain::RENDERER_DrawOutOfGameScene();
+    D2Win::Src::D2WinMain::RendererDrawOutOfGameScene();
     D2gfx::D2GFX::EndScene();
 }
 
@@ -1301,7 +1301,7 @@ uint32_t __stdcall DrawBetaScreen(uint32_t dwUnused) {
           pLoadedImage = Core::Archive::IMAGE_LoadDC6Ex(szImagePath, 0);
           gBetaScreenEntries[gBetaScreenIndex].cachedImage = pLoadedImage;
           gBetaScreenEntries[gBetaScreenIndex].lastLoadTick = GetTickCount();
-          D2Win::Src::D2WinPalette::D2WINPAL_LoadActPalette(gBetaScreenEntries[gBetaScreenIndex].paletteIndex);
+          D2Win::Src::D2WinPalette::LoadActPalette(gBetaScreenEntries[gBetaScreenIndex].paletteIndex);
         }
 
         memset(&sGfxData, 0, sizeof(sGfxData));
@@ -1389,7 +1389,7 @@ int32_t __fastcall GAMEDATA_GetCenteredTextX(uint16_t nStringId, int32_t nCenter
 
     uint16_t* pSourceStr = D2Lang::StrTable::strtable::GetLocaleString(nStringId);
     D2Lang::Unicode::UNISYS::strcpy(wszText, pSourceStr);
-    int32_t nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszText) / 2;
+    int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszText) / 2;
     return nCenterX - nTextWidth;
 }
 
@@ -1404,16 +1404,16 @@ void __stdcall GAMEDATA_DrawLoadingScreenText() {
     uint16_t* pClearPtr = D2Lang::StrTable::strtable::GetLocaleString(0x13ea);
     D2Lang::Unicode::UNISYS::strcpy(wszText, pClearPtr);
     int32_t nTextWidth;
-    int32_t nTextX = nCenterX - D2Win::Src::D2WinFont::DRAW_text0(wszText) / 2;
+    int32_t nTextX = nCenterX - D2Win::Src::D2WinFont::DrawText0(wszText) / 2;
     int32_t nTextY = 0x3e;
     if (gClientGameData.CLIENT_bExpansion) {
       nTextY = 100;
     }
 
-    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x13ea), nTextX, nTextY, 4, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13ea), nTextX, nTextY, 4, 0);
     if (!gClientGameData.CLIENT_bExpansion) {
       nTextWidth = GAMEDATA_GetCenteredTextX(0x13eb, UI::ui::ScreenSizeX / 2);
-      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x13eb), nTextWidth, 0x6b, 4, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13eb), nTextWidth, 0x6b, 4, 0);
     }
 
     nTextWidth = 0xe8;
@@ -1428,8 +1428,8 @@ void __stdcall GAMEDATA_DrawLoadingScreenText() {
 
     pClearPtr = D2Lang::StrTable::strtable::GetLocaleString(0x13ec);
     D2Lang::Unicode::UNISYS::strcpy(wszText, pClearPtr);
-    nTextX = nCenterX - D2Win::Src::D2WinFont::DRAW_text0(wszText) / 2;
-    D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x13ec), nTextX, nTextWidth, 4, 0);
+    nTextX = nCenterX - D2Win::Src::D2WinFont::DrawText0(wszText) / 2;
+    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13ec), nTextX, nTextWidth, 4, 0);
 }
 
 // Set gExitCutscenePlayed flag.
@@ -2309,9 +2309,9 @@ void __stdcall GAMEDATA_DrawCharacterPortrait() {
 
     strcpy(sText.szName, pIniData->szNAME);
     D2Lang::toUnicode(awcName, sText.szName, 0x40);
-    int32_t nHalfWidth = D2Win::Src::D2WinFont::DRAW_text0(awcName) / 2;
+    int32_t nHalfWidth = D2Win::Src::D2WinFont::DrawText0(awcName) / 2;
     int32_t nTextX = UI::ui::ScreenSizeX / 2 - nHalfWidth;
-    D2Win::Src::D2WinFont::DRAW_text(awcName, nTextX, 0xbb, 4, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(awcName, nTextX, 0xbb, 4, 0);
     int ePlayerStatus = pIniData->eCTEMP_eD2PlayerStatus;
     uint8_t nClassId = nD2PlayerClassID;
     uint32_t nHardcore = ePlayerStatus & PLAYERSTATUS_Hardcore;
@@ -2325,23 +2325,23 @@ void __stdcall GAMEDATA_DrawCharacterPortrait() {
     if (nDifficulty == 0) {
       nTitleIndex = (nExpansion != 0) + 4;
       if (nHardcore) {
-        pSrcChar = D2Win::Src::D2WinSmack::D2COMP_GetTitleFromProgress(nClassId, nTitleIndex, nHardcore, nExpansion);
+        pSrcChar = D2Win::Src::D2WinSmack::D2CompGetTitleFromProgress(nClassId, nTitleIndex, nHardcore, nExpansion);
       } else {
-        pSrcChar = D2Win::Src::D2WinSmack::D2COMP_GetTitleFromProgress(nClassId, nTitleIndex, 0, nExpansion);
+        pSrcChar = D2Win::Src::D2WinSmack::D2CompGetTitleFromProgress(nClassId, nTitleIndex, 0, nExpansion);
       }
     } else if (nDifficulty == 1) {
       nTitleIndex = (nExpansion != 0) * 2 + 8;
       if (nHardcore) {
-        pSrcChar = D2Win::Src::D2WinSmack::D2COMP_GetTitleFromProgress(nClassId, nTitleIndex, nHardcore, nExpansion);
+        pSrcChar = D2Win::Src::D2WinSmack::D2CompGetTitleFromProgress(nClassId, nTitleIndex, nHardcore, nExpansion);
       } else {
-        pSrcChar = D2Win::Src::D2WinSmack::D2COMP_GetTitleFromProgress(nClassId, nTitleIndex, 0, nExpansion);
+        pSrcChar = D2Win::Src::D2WinSmack::D2CompGetTitleFromProgress(nClassId, nTitleIndex, 0, nExpansion);
       }
     } else if (nDifficulty == 2) {
       nTitleIndex = (nExpansion ? 3 : 0) + 12;
       if (nHardcore) {
-        pSrcChar = D2Win::Src::D2WinSmack::D2COMP_GetTitleFromProgress(nClassId, nTitleIndex, nHardcore, nExpansion);
+        pSrcChar = D2Win::Src::D2WinSmack::D2CompGetTitleFromProgress(nClassId, nTitleIndex, nHardcore, nExpansion);
       } else {
-        pSrcChar = D2Win::Src::D2WinSmack::D2COMP_GetTitleFromProgress(nClassId, nTitleIndex, 0, nExpansion);
+        pSrcChar = D2Win::Src::D2WinSmack::D2CompGetTitleFromProgress(nClassId, nTitleIndex, 0, nExpansion);
       }
     } else {
       return;
@@ -2354,14 +2354,14 @@ void __stdcall GAMEDATA_DrawCharacterPortrait() {
     strcpy(sText.szTitle, pSrcChar);
     strcat(sText.szTitle, sText.szName);
     D2Lang::toUnicode(awcTitle, sText.szTitle, 0x40);
-    nHalfWidth = D2Win::Src::D2WinFont::DRAW_text0(awcTitle) / 2;
+    nHalfWidth = D2Win::Src::D2WinFont::DrawText0(awcTitle) / 2;
     nTextX = UI::ui::ScreenSizeX / 2 - nHalfWidth;
     int32_t nY = 0x115;
     if (gClientGameData.CLIENT_bExpansion) {
       nY = 0x165;
     }
 
-    D2Win::Src::D2WinFont::DRAW_text(awcTitle, nTextX, nY, 4, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(awcTitle, nTextX, nY, 4, 0);
 }
 
 // End-game congrats screen; caches images in `gD2QServer.congratsBgImage`/`congratsOkButton` and uses `gD2QServer.frameSkipLevel` to decide whether to skip frames.
@@ -2404,7 +2404,7 @@ uint32_t __stdcall DRAW_Congratz(uint32_t dwUnused) {
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.pDC6 = gpCongratsBgDC6;
       sGfxData.nDirection = 0;
-      D2Win::Src::D2WinPalette::DRAW_SetOrReloadPalleteMain();
+      D2Win::Src::D2WinPalette::DrawSetOrReloadPalleteMain();
       sGfxData.nFrameNumber = 0;
       if (!gClientGameData.CLIENT_bExpansion) {
         D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x100, -1, DRAW_SOLID, nullptr);
@@ -2463,7 +2463,7 @@ uint32_t __stdcall DRAW_Congratz(uint32_t dwUnused) {
         nFrameOffset = 2;
       }
 
-      D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x13ee), nQueryResult - nFrameOffset, UI::Inv::ScreenSizeY - 0x58 + nFrameOffset, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13ee), nQueryResult - nFrameOffset, UI::Inv::ScreenSizeY - 0x58 + nFrameOffset, 0, 0);
       Cursor::DrawCursor();
       D2gfx::D2GFX::EndScene();
     }
@@ -2666,10 +2666,10 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
     if (ServerLoadingComplete) {
       UNIT::Player::PLAYER_ClearRecursionClick();
       Select::SELECT_UpdateSelectedUnit();
-      if (D2Sound::Src::D2SoundFast::SOUND_IsAmbientStreaming()) {
-        D2Sound::Src::D2SoundSmp::CleanupSoundBuffer(0xb4);
+      if (D2Sound::Src::D2SoundFast::IsAmbientStreaming()) {
+        D2Sound::Src::D2SoundSmp::FreeSoundBuffer(0xb4);
         D2Sound::Src::D2SoundFast::SOUND_StopMusic();
-        D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0xff);
+        D2Sound::Src::D2SoundSmp::SetGlobalVolume(0xff);
       }
 
       if (!gnFrameSkipCounter) {
@@ -2696,7 +2696,7 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
     }
 
     Warden::WARDEN_Cleanup();
-    D2Win::Src::D2WinPalette::D2WINPAL_LoadActPalette(0);
+    D2Win::Src::D2WinPalette::LoadActPalette(0);
     UI::ui::UI_CloseActivePanels(1, 0);
     if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER || eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
       D2Game::GAME::Server::QSERVER_ShutdownAllGames();
@@ -2936,7 +2936,7 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
 
     _Message::MessageGameLoop((::fpGameLoopFunction)CLIENT_GameLoopFrame);
     GetTickCount();
-    D2Sound::Src::D2SoundSmp::CleanupSoundBuffer(0xb4);
+    D2Sound::Src::D2SoundSmp::FreeSoundBuffer(0xb4);
     D2Client::Sound::SoundHdr::Cleanup();
     uint32_t bLoadTimerActive = Timer_IsActiveAndUpdate(&gLoadTimerDurationMs);
     if (bLoadTimerActive && !gShowEndGameCutscene && !gExitCutsceneState.cutscenePlayed) {
@@ -3010,7 +3010,7 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
     // manager, which only OGL_OpenOpenGLWindow makes again, and the menus' 1<->2 resolution
     // change does not reopen the window, so the next menu image drew through a NULL manager.
 #else
-    D2Win::D2GFX::thunk_D2GFX_ClearCaches();
+    D2Win::D2GFX::ClearCachesThunk();
 #endif
     ClientModeInGame::ClientAppModeQueue(APPMODE_EXITGAME);
     if (gShowEndGameCongrats) {

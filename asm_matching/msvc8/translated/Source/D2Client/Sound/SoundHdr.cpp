@@ -362,7 +362,7 @@ void __stdcall TXT_AllocTxt_sounds_soundenviron() {
       nLine = 0x101;
       pD2File = ".\\Sound\\SoundHdr.cpp";
       pFileSize = &nFileSize;
-      pD2File = (char*)D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::ReturnZero(), szPath, pFileSize, pD2File, nLine);
+      pD2File = (char*)D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, pFileSize, pD2File, nLine);
       pBinExcel = Fog::Src::Excel::CreateBinFieldExcelAndFillData(pD2File, nFileSize);
       nTxtSoundsSize = Fog::Src::Excel::GetLinesCountFromBinFieldExcel(pBinExcel);
       pSounds = (D2SoundsTxt*)D2_ALLOC_AT(nTxtSoundsSize * sizeof(D2SoundsTxt), ".\\Sound\\SoundHdr.cpp", 0x106);
@@ -374,7 +374,7 @@ void __stdcall TXT_AllocTxt_sounds_soundenviron() {
       nLine = 0x10d;
       pD2File = ".\\Sound\\SoundHdr.cpp";
       pFileSize = &nFileSize;
-      pD2File = (char*)D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::ReturnZero(), szPath, pFileSize, pD2File, nLine);
+      pD2File = (char*)D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, pFileSize, pD2File, nLine);
       pBinExcel = Fog::Src::Excel::CreateBinFieldExcelAndFillData(pD2File, nFileSize);
       nTxtSoundEnvironSize = Fog::Src::Excel::GetLinesCountFromBinFieldExcel(pBinExcel);
       pSoundEnviron = (D2SoundEnvironTxt*)D2_ALLOC_AT(nTxtSoundEnvironSize * sizeof(D2SoundEnvironTxt), ".\\Sound\\SoundHdr.cpp", 0x112);
@@ -444,7 +444,7 @@ void __stdcall TXT_AllocTxt_sounds_soundenviron() {
 
 // 1.14d mac: 00094e23
 void __fastcall SOUNDHDR_Init(BOOL bBackgroundActive) {
-    IDirectSound* nSpeakerCfg = D2Sound::SOUND_GetDirectSoundDevice();
+    IDirectSound* nSpeakerCfg = D2Sound::GetDirectSoundDevice();
     if (!nSpeakerCfg) {
       return;
     }
@@ -454,7 +454,7 @@ void __fastcall SOUNDHDR_Init(BOOL bBackgroundActive) {
     SOUND_PauseAll();
     GAME::Wall2::WALL2_ResetAmbientSound();
     SOUND_ClearGlobalState();
-    D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0xff);
+    D2Sound::Src::D2SoundSmp::SetGlobalVolume(0xff);
     gnCurrentGameAudioVolume = 0;
     gdwLastSoundAsyncLoadTick = 0;
     gnSoundEvictedAudioVolume = 0;
@@ -532,7 +532,7 @@ void __fastcall SOUNDHDR_FreeSoundBuffer(int32_t nSoundId) {
     }
 
     gnSoundBufferBytesLoaded -= pSound->nSoundDataBytes;
-    D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Free(&gpSoundLRUListHead, nSoundId);
+    D2Sound::D2SoundUntil::D2SoundSmpFree(&gpSoundLRUListHead, nSoundId);
     pSound->nLRUTimestamp = 0;
     if (pSound->pAsyncData) {
       Fog::Src::AsyncData::Free((D2AsyncData_Line0x128*)pSound->pAsyncData);
@@ -698,8 +698,8 @@ void __fastcall SOUNDHDR_BuildSoundPath(int32_t nSoundId, char * pszOutPath) {
 void __fastcall SOUNDHDR_UpdateLRUTimestamp(int32_t nSoundId) {
     D2SoundsTxt* pSound = !pTxtSounds || nSoundId < 0 || nSoundId >= nTxtSoundsSize ? 0 : pTxtSounds + nSoundId;
     pSound->nLRUTimestamp = gnCurrentGameAudioVolume;
-    D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Free(&gpSoundLRUListHead, nSoundId);
-    D2Sound::D2SoundUntil::SOUNDUTIL_AppendToLinkedList(&gpSoundLRUListHead, nSoundId);
+    D2Sound::D2SoundUntil::D2SoundSmpFree(&gpSoundLRUListHead, nSoundId);
+    D2Sound::D2SoundUntil::AppendToLinkedList(&gpSoundLRUListHead, nSoundId);
 }
 
 // @sourcefile .\Sound\SoundHdr.cpp
@@ -726,7 +726,7 @@ void __stdcall SOUNDHDR_Shutdown() {
 
 // 1.14d mac: 0009525a
 void __stdcall SOUNDHDR_ShutdownCleanup() {
-    IDirectSound* nSpeakerCfg = D2Sound::SOUND_GetDirectSoundDevice();
+    IDirectSound* nSpeakerCfg = D2Sound::GetDirectSoundDevice();
     if (!nSpeakerCfg) {
       return;
     }
@@ -789,7 +789,7 @@ void __fastcall SOUNDHDR_LoadSoundFile(int32_t nSoundId, int32_t bForceSync, int
     }
 
     if (bForceSync) {
-      pSound->pSoundDataBuffer = D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::ReturnZero(), szPath, (uint32_t*)&pSound->nSoundDataBytes, ".\\Sound\\SoundHdr.cpp", 0x301);
+      pSound->pSoundDataBuffer = D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, (uint32_t*)&pSound->nSoundDataBytes, ".\\Sound\\SoundHdr.cpp", 0x301);
       if (!pSound->pSoundDataBuffer || !pSound->nSoundDataBytes) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x302);
         exit(-1);
@@ -1008,7 +1008,7 @@ static void SOUND_LocalizeSoundPath(char * pszOutPath, char * szFormat, char * p
 // The ECX slot that carries a function pointer was one variable holding three callees with two
 // different conventions - fpRequiredUserAction (BOOL __cdecl(void)), UI_ShowPopupDialog and
 // NET_D2GS_CLIENT_Send_0x6D_PING (void __stdcall(void)). Typing it void * split it into two register
-// variables with disjoint live ranges: pfnCallback, which reaches MPQ_LoadVideoMpqFiles, and pfFrame,
+// variables with disjoint live ranges: pfnCallback, which reaches MPQLoadVideoMpqFiles, and pfFrame,
 // which reaches PlayCutScene and only ever holds PING or 0. void * is the honest type for both -
 // it is what PlayCutScene declares for the parameter - and no call is made through either slot
 // here.
@@ -1056,7 +1056,7 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
 
     Sound::SoundHdr::Cleanup();
     GAME::Wall2::WALL2_ResetAmbientSound();
-    D2Win::Src::D2WinArchive::MPQ_UnloadAllMediaMpqFiles();
+    D2Win::Src::D2WinArchive::MPQUnloadAllMediaMpqFiles();
 
     bExpansion = 0;
     bCutscenePlayed = bVideoLoaded = 0;
@@ -1078,7 +1078,7 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
     }
 
     Engine::LOADER_SetConnectionLostFlag(bExpansion);
-    if (D2Win::Src::D2WinArchive::MPQ_LoadVideoMpqFiles(bExpansion ? (::fpRequiredUserAction)Engine::fpRequiredUserAction : (::fpRequiredUserAction)(void*)Engine::UI_ShowPopupDialog, 0, bExpansion)) {
+    if (D2Win::Src::D2WinArchive::MPQLoadVideoMpqFiles(bExpansion ? (::fpRequiredUserAction)Engine::fpRequiredUserAction : (::fpRequiredUserAction)(void*)Engine::UI_ShowPopupDialog, 0, bExpansion)) {
       bVideoLoaded = 1;
       if (gdwSoundHeaderCacheIndex[nCutsceneId].bHasAltSoundPath) {
         SOUND_LocalizeSoundPath(szSoundPath, "%s\\video\\%s\\%s", szVideoPath);
@@ -1107,14 +1107,14 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
 
     if (geCutsceneCurrentSoundId) {
       if (bVideoLoaded) {
-        D2Win::Src::D2WinArchive::MPQ_UnloadAllMediaMpqFiles();
+        D2Win::Src::D2WinArchive::MPQUnloadAllMediaMpqFiles();
       }
       if (bCutscenePlayed) {
         D2Win::D2GFX::SetResolutionModeWithEndCutScene(D2gfx::D2GFX::GetResolutionMode());
       }
 
       Engine::LOADER_SetConnectionLostFlag(1);
-      if (D2Win::Src::D2WinArchive::MPQ_LoadVideoMpqFiles((::fpRequiredUserAction)Engine::fpRequiredUserAction, 0, 1)) {
+      if (D2Win::Src::D2WinArchive::MPQLoadVideoMpqFiles((::fpRequiredUserAction)Engine::fpRequiredUserAction, 0, 1)) {
         nCutsceneId = 6;
         if (gbLoggerStateInactive) {
           sprintf(szVideoPath, gdwSoundHeaderCacheIndex[nCutsceneId].pszVideoPath, "640x292");
@@ -1139,7 +1139,7 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
       UI::ui::SetUIFlag(UI_NODRAW, UI_RESET, 0);
       bExitCutsceneActive = 0;
       geCutsceneCurrentSoundId = 0;
-      D2Win::Src::D2WinPalette::D2WINPAL_LoadActPalette(4);
+      D2Win::Src::D2WinPalette::LoadActPalette(4);
     }
 
     GAME::Msg::NET_D2GS_CLIENT_Send_CMD(0x48);
@@ -1155,8 +1155,8 @@ expansion_missing:
       ((void (__fastcall *)())&GAME::Game::D2CLIENT_ExitGame)();
     }
 
-    D2Win::Src::D2WinArchive::MPQ_UnloadAllMediaMpqFiles();
-    D2Win::Src::D2WinArchive::MPQ_LoadAllMediaMpqFiles((::fpRequiredUserAction)Engine::fpRequiredUserAction, (::fpRequiredUserAction)Engine::LOADER_RunInsertDiscPopup, 0, ClientModeInGame::D2IniData_client);
+    D2Win::Src::D2WinArchive::MPQUnloadAllMediaMpqFiles();
+    D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)Engine::fpRequiredUserAction, (::fpRequiredUserAction)Engine::LOADER_RunInsertDiscPopup, 0, ClientModeInGame::D2IniData_client);
     gbItemDescDirtyFlag = 0;
 }
 

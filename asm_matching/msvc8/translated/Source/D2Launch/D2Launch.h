@@ -126,7 +126,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ControlMsg {
     /* 0x08 */ WPARAM wParam;
     /* 0x0C */ D2UIMsgLParamUnion uLParam; // LPARAM; same slot as D2UIMouseMsgStrc.uLParam
     /* 0x10 */ uint32_t nCmdCode; // WM_COMMAND notification code; same slot as D2UIMouseMsgStrc.nCmdCode
-    /* 0x14 */ uint32_t dwReserved; // Zeroed by the stack builders (D2WINBUTTON_HandleMouseWheel); no forms handler reads it
+    /* 0x14 */ uint32_t dwReserved; // Zeroed by the stack builders (HandleMouseWheel); no forms handler reads it
     /* 0x18 */ uint32_t bHandled; // Handler sets 1 to mark the message consumed
     /* 0x1C */ uint32_t dwResult; // Handler result
 }; __pragma(pack(pop)) D2_PACKED_END
@@ -146,8 +146,8 @@ struct D2RealmCharListCacheEntryStrc {
 // D2ControlMsg to the same handlers, so the slots follow that packed layout on every ABI.
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2WinAnimImageNotifyStrc {
     /* 0x00 */ struct D2WinAnimImage * pAnimImage; // Written from ESI at 005004e7 (MOV [EBP-0x24],ESI) - the animation being notified
-    /* 0x04 */ uint32_t unk_04; // Not written by the only producer D2WINANIMIMAGE_UpdateFrame @00500480
-    /* 0x08 */ WPARAM unk_08; // Not written by the only producer D2WINANIMIMAGE_UpdateFrame @00500480
+    /* 0x04 */ uint32_t unk_04; // Not written by the only producer sUpdateFrame @00500480
+    /* 0x08 */ WPARAM unk_08; // Not written by the only producer sUpdateFrame @00500480
     /* 0x0C */ BOOL bStateIsOne; // Written from ECX at 005004ea (SETZ CL on EAX==1) - the new animation state equals 1
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2WinAnimImageNotifyStrc

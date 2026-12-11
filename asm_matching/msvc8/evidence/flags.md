@@ -303,7 +303,7 @@ Not a flag but the compile context, measured the same way. VC8 breaks some
 ties in scheduling and register allocation by the symbol numbers the front
 end hands out in declaration order, modulo 64: a function's code can change
 when nothing but the number of declarations ahead of a symbol it refers to
-does. D2COMP_DestroyCompositeUnit (005041b0) matched on tree ece1012 and
+does. DestroyCompositeUnit (005041b0) matched on tree ece1012 and
 stopped matching on 674b9c2, its TU untouched: that commit removed
 declarations from headers the precompiled header includes. On the bench
 (`oracle snippet`), `extern int` declarations inserted ahead of its TU's code
@@ -312,7 +312,7 @@ period 64 (68 and 132 match, 64 and 128 differ) - and so do function
 declarations and a struct, while macros, comments and declarations after the
 function do not. The symbol that matters is the `""` literal its assertion
 pushes: declarations inserted before that literal's first use (in
-D2COMP_AssertNotNull) flip it, declarations after it do not, and creating the
+sAssertNotNull) flip it, declarations after it do not, and creating the
 literal first makes the inserted declarations inert. It matched again, its
 TU still untouched, once `fix_static --demote` put five functions'
 declarations back into headers the precompiled header includes.
@@ -330,7 +330,7 @@ k     MATCH a   MATCH b   only a   only b
 At k = 64, 159 of the tree's 14266 functions still compile differently
 (`oracle objdiff`; the residue is not the only input for a few), all of them
 differing from the original either way; at 16 and 32 the one function
-gained is D2COMP_DestroyCompositeUnit. The effect is
+gained is DestroyCompositeUnit. The effect is
 real and rare: it decides about one function's match, and it is not
 adopted - a phase tuned per TU would fit a free parameter per object for
 almost nothing.
@@ -338,7 +338,7 @@ almost nothing.
 What it does settle:
 
 * **The precompiled header is not codegen-neutral in the strict sense.** It
-  numbers the symbols differently: without it, D2COMP_DestroyCompositeUnit
+  numbers the symbols differently: without it, DestroyCompositeUnit
   matches, and its matching and differing residues are exactly those under
   the PCH shifted by 25. A PCH build is one phase among 64, as good as any;
   the 19 objects build.py's docstring cites as identical with and without it

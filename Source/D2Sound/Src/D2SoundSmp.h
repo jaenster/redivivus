@@ -79,51 +79,51 @@ namespace D2Sound::Src::D2SoundSmp {
 // Function declarations
 // @sourcefile .\Src\D2SoundSmp.cpp
 struct D2SoundSmpStrc * __fastcall CallSounds(uint32_t nSoundFlags, uint32_t dwSampleParam);
-BOOL __fastcall SOUNDSMP_LoadWavDataIntoBuffer(struct D2SoundSmpStrc * ppSoundSmp, int * pWavData, uint32_t nWavDataSize);
-BOOL __fastcall SOUNDSMP_Play(struct D2SoundSmpStrc * ppSoundSmp);
-int32_t __fastcall SOUNDSMP_IsPlaying(struct D2SoundSmpStrc * pSound);
-uint32_t __fastcall SOUNDSMP_GetStatus(struct D2SoundSmpStrc * ppSoundSmp);
-void __fastcall SOUNDSMP_SetVolume(struct D2SoundSmpStrc * ppSoundSmp, int nVolume);
-void __fastcall SOUNDSMP_SetPan(struct D2SoundSmpStrc * ppSoundSmp, int32_t nPan);
-void __thiscall SOUNDSMP_Set3DPosition(struct D2SoundSmpStrc * pThis, float nSoundHandle, float fY, float pD2SoundsTxt);
-uint32_t __fastcall SOUNDSMP_GetStreamProgress(struct D2SoundSmpStrc * pSound);
-void __fastcall SOUNDSMP_SetFrequency(struct D2SoundSmpStrc * pSound, BOOL bLoop);
-void __fastcall SOUNDSMP_SetMinDistance(struct D2SoundSmpStrc * pSound, uint32_t nMinBufSize);
-void __fastcall SOUNDSMP_SetEaxObstruction(struct D2SoundSmpStrc * pSoundSmp, float fObstruction);
+BOOL __fastcall LoadWavDataIntoBuffer(struct D2SoundSmpStrc * ppSoundSmp, int * pWavData, uint32_t nWavDataSize);
+BOOL __fastcall Play(struct D2SoundSmpStrc * ppSoundSmp);
+int32_t __fastcall IsPlaying(struct D2SoundSmpStrc * pSound);
+uint32_t __fastcall GetStatus(struct D2SoundSmpStrc * ppSoundSmp);
+void __fastcall SetVolume(struct D2SoundSmpStrc * ppSoundSmp, int nVolume);
+void __fastcall SetPan(struct D2SoundSmpStrc * ppSoundSmp, int32_t nPan);
+void __thiscall Set3DPosition(struct D2SoundSmpStrc * pThis, float nSoundHandle, float fY, float pD2SoundsTxt);
+uint32_t __fastcall GetStreamProgress(struct D2SoundSmpStrc * pSound);
+void __fastcall SetFrequency(struct D2SoundSmpStrc * pSound, BOOL bLoop);
+void __fastcall SetMinDistance(struct D2SoundSmpStrc * pSound, uint32_t nMinBufSize);
+void __fastcall SetEaxObstruction(struct D2SoundSmpStrc * pSoundSmp, float fObstruction);
 // Set the EAX room-level obstruction on the 3D sound buffer; clamps to -10000 for DS3D or passes a float to the EAX property set
-void __fastcall SOUNDSMP_SetEaxRoomLevel(struct D2SoundSmpStrc * pSoundSmp, float fParam);
-uint32_t __fastcall SOUNDSMP_IsStreaming(struct D2SoundSmpStrc * pSound);
-void __fastcall SOUNDSMP_SetGlobalVolume(uint32_t nVolume);
-BOOL __fastcall SOUNDSMP_OpenAndStreamFile(struct D2SoundSmpStrc * pSoundSmp, char * szText, int32_t nLooping, int32_t bIsLooping);
-void __fastcall SOUNDSMP_Stop(struct D2SoundSmpStrc * ppnParam);
-void __fastcall CleanupSoundBuffer(uint32_t nFadeTimeMs);
+void __fastcall SetEaxRoomLevel(struct D2SoundSmpStrc * pSoundSmp, float fParam);
+uint32_t __fastcall IsStreaming(struct D2SoundSmpStrc * pSound);
+void __fastcall SetGlobalVolume(uint32_t nVolume);
+BOOL __fastcall OpenAndStreamFile(struct D2SoundSmpStrc * pSoundSmp, char * szText, int32_t nLooping, int32_t bIsLooping);
+void __fastcall Stop(struct D2SoundSmpStrc * ppnParam);
+void __fastcall FreeSoundBuffer(uint32_t nFadeTimeMs);
 // @sourcefile .\Src\D2SoundSmp.cpp
-void __fastcall SOUNDSMP_Destroy(struct D2SoundSmpStrc * pSoundSmp);
-void __fastcall SOUNDSMP_Reset(struct D2SoundSmpStrc * pSoundSmp);
-int * __fastcall SOUNDSMP_ParseWavHeader(int * pWavData, uint32_t * pDataSize, WAVEFORMATEX * pWavFormat);
-void __fastcall SOUNDSMP_CalculateVolumeAndPan(uint32_t * pnVolume, uint32_t * pnPan, float fDeltaX, float fDeltaY, float fDeltaZ);
+void __fastcall Free(struct D2SoundSmpStrc * pSoundSmp);
+void __fastcall D2SoundSmpReset(struct D2SoundSmpStrc * pSoundSmp);
+int * __fastcall ParseWavHeader(int * pWavData, uint32_t * pDataSize, WAVEFORMATEX * pWavFormat);
+void __fastcall CalcVolumeAndPan(uint32_t * pnVolume, uint32_t * pnPan, float fDeltaX, float fDeltaY, float fDeltaZ);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Sound)
-BOOL __fastcall SOUNDSMP_WriteToBuffer(struct D2SoundSmpStrc * pSoundSmp, uint32_t nSrcPos, uint32_t nLockOffset, uint32_t nBytesToWrite);
-BOOL __fastcall SOUNDSMP_ClearBuffer(struct IDirectSoundBuffer * pSoundSmp, DWORD dwWriteOffset, uint32_t nBytesToClear);
-// Returns pSoundSmp->nVolume, the value SOUNDSMP_SetVolume stores; halts (line 740) on NULL.
+BOOL __fastcall WriteToBuffer(struct D2SoundSmpStrc * pSoundSmp, uint32_t nSrcPos, uint32_t nLockOffset, uint32_t nBytesToWrite);
+BOOL __fastcall ClearBuffer(struct IDirectSoundBuffer * pSoundSmp, DWORD dwWriteOffset, uint32_t nBytesToClear);
+// Returns pSoundSmp->nVolume, the value SetVolume stores; halts (line 740) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __fastcall SOUNDSMP_GetVolume(struct D2SoundSmpStrc * pSoundSmp);
-void __fastcall SOUNDSMP_StartFade(struct D2SoundSmpStrc * pSoundSmp, uint32_t dwTargetVolume, int32_t nFadeDuration);
-uint32_t __stdcall SOUNDSMP_GetEffectiveVolume();
-void __fastcall SOUNDSMP_CancelStream(struct D2SoundSmpStrc * ppnParam);
-BOOL __fastcall SOUNDSMP_CheckBufferLost(struct D2SoundSmpStrc * ppnParam);
+int __fastcall GetVolume(struct D2SoundSmpStrc * pSoundSmp);
+void __fastcall StartFade(struct D2SoundSmpStrc * pSoundSmp, uint32_t dwTargetVolume, int32_t nFadeDuration);
+uint32_t __stdcall GetEffectiveVolume();
+void __fastcall CancelStream(struct D2SoundSmpStrc * ppnParam);
+BOOL __fastcall CheckBufferLost(struct D2SoundSmpStrc * ppnParam);
 // lpStartAddress parameter of CreateThread
-DWORD __stdcall D2SOUNDSMP_SoundUpdateThreadProc(void * lpThreadParam);
-void __stdcall SOUNDSMP_CreateSoundThread();
-float __stdcall SOUNDSMP_LogVolumeToLinear(float fVolume);
-float __stdcall SOUNDSMP_LinearToLogVolume(float fLinearValue, float fScale);
-float SOUNDSMP_LogToLinearNoParam(float fValue);
-float SOUNDSMP_LinearToLogNoParam(float fValue, float fValue2);
+DWORD __stdcall SoundUpdateThreadProc(void * lpThreadParam);
+void __stdcall CreateSoundThread();
+float __stdcall LogVolumeToLinear(float fVolume);
+float __stdcall LinearToLogVolume(float fLinearValue, float fScale);
+float LogToLinearNoParam(float fValue);
+float LinearToLogNoParam(float fValue, float fValue2);
 // No register arguments: EAX is first written by FNSTSW AX at 00516607 and only carries the x87 status word (1.14d asm).
-float __stdcall SOUNDSMP_ClampVolume(float fValue, float fMax, float fInput);
-float __stdcall SOUNDSMP_ClampAttenuation(float fMillibels);
-void __fastcall SOUNDSMP_InitWaveFormat(WAVEFORMATEX * pWaveFormat, WORD nChannels);
+float __stdcall ClampVolume(float fValue, float fMax, float fInput);
+float __stdcall ClampAttenuation(float fMillibels);
+void __fastcall InitWaveFormat(WAVEFORMATEX * pWaveFormat, WORD nChannels);
 #endif // D2_MODULE_D2Sound
 // 3 internal functions (defined in .cpp)
 

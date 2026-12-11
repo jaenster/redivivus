@@ -339,9 +339,9 @@ void OGL_PlayVideoFile(char * szFile, int nResolutionMode, BYTE * pBuffer, int n
         goto LAB_002dee0c;
         LAB_002dedd0:
         if (HBINK_00552584) {
-          D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0);
+          D2Sound::Src::D2SoundSmp::SetGlobalVolume(0);
           BinkClose(HBINK_00552584);
-          D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0xff);
+          D2Sound::Src::D2SoundSmp::SetGlobalVolume(0xff);
           LAB_002dee02:
           HBINK_00552584 = (HBINK)0x0;
         }

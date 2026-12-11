@@ -268,7 +268,7 @@ void __fastcall SPELLSEL_DrawKeyBindingText(int32_t nCmdIndex, int32_t nX, int32
     }
 
     uint16_t* pWszKeyName = CmdTbl::CMD_GetKeyDescForCommand(nCmdIndex, 1);
-    int nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pWszKeyName);
+    int nTextWidth = D2Win::Src::D2WinFont::DrawText0(pWszKeyName);
     if (nTextWidth > 0x28) {
       int32_t nKeyNameLen;
       D2Lang::Unicode::UNISYS::strncpy(gSpellSelKeyNameBuffer, pWszKeyName, 0x10);
@@ -278,14 +278,14 @@ void __fastcall SPELLSEL_DrawKeyBindingText(int32_t nCmdIndex, int32_t nX, int32
       do {
         pTruncEnd--;
         *pTruncEnd = L'\0';
-        nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(gSpellSelKeyNameBuffer);
+        nTextWidth = D2Win::Src::D2WinFont::DrawText0(gSpellSelKeyNameBuffer);
       } while (nTextWidth > 0x28);
     }
     if (nTextWidth > 0xd) {
       nX += 0xd - nTextWidth;
     }
 
-    D2Win::Src::D2WinFont::DRAW_text(pWszKeyName, nX, nY, dwColor, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(pWszKeyName, nX, nY, dwColor, 0);
 }
 
 // 1.14d mac: 000ec9bf
@@ -354,19 +354,19 @@ void __thiscall SPELLSEL_DrawSkillLevel(int32_t pThis, int32_t nScreenX, int32_t
     int32_t nTextWidth2 = 0x10;
     D2Lang::toUnicode(wszLevelBuf, _itoa(pThis, szLevelBuf, 10), nTextWidth2);
     nTextWidth2 = D2Lang::Unicode::UNISYS::strlen(wszLevelBuf);
-    int32_t nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszLevelBuf);
+    int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszLevelBuf);
     if (nTextWidth > 0x28) {
       uint16_t* pWcharEnd;
       pWcharEnd = wszLevelBuf + nTextWidth2;
       do {
         *pWcharEnd = L'\0';
         pWcharEnd--;
-        nTextWidth2 = D2Win::Src::D2WinFont::DRAW_text0(wszLevelBuf);
+        nTextWidth2 = D2Win::Src::D2WinFont::DrawText0(wszLevelBuf);
       } while (nTextWidth2 > 0x28);
     }
 
-    D2Win::Src::D2WinFont::DRAW_text0(wszLevelBuf);
-    D2Win::Src::D2WinFont::DRAW_text(wszLevelBuf, nScreenX + 4, nIconY - 1, 3, 0);
+    D2Win::Src::D2WinFont::DrawText0(wszLevelBuf);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(wszLevelBuf, nScreenX + 4, nIconY - 1, 3, 0);
 }
 
 // 1.14d mac: 000ecef8
@@ -949,7 +949,7 @@ void __fastcall SPELLSEL_DrawSkillRequirementTooltip(short * pwSkillId, int32_t 
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pWszSep);
     pWszStr = D2Lang::StrTable::strtable::GetLocaleString(wStatName2Idx);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pWszStr);
-    D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, nScreenX, nBoxBottomY - 0x32, bMouseOverIn, 1);
+    D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltip, nScreenX, nBoxBottomY - 0x32, bMouseOverIn, 1);
 }
 
 // 1.14d mac: 000ed810
@@ -1384,7 +1384,7 @@ void __stdcall DRAW_UI_SkillsWindow_II() {
 
 // 1.14d mac: 000e9eed
 void __stdcall thunk_D2GFX_GetColorFromPalette_C() {
-    gnSpellSelTabHighlightColor = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0, 0);
+    gnSpellSelTabHighlightColor = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0, 0);
 }
 
 void __stdcall SPELLSEL_DrawTabHighlight(int32_t nCurrentTab) {
@@ -1399,7 +1399,7 @@ void __stdcall SPELLSEL_DrawTabHighlight(int32_t nCurrentTab) {
     // codegen-chosen: the three hover results share their tails through labels, as the original lays them out once each
     // codegen-chosen: the re-tests of nCurrentTab before each tail are never true; they jump back to recompute and set the block order
 recompute:
-    gnSpellSelTabHighlightColor = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0, 0);
+    gnSpellSelTabHighlightColor = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0, 0);
     if (nCurMouseX >= ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59 && nCurMouseX <= ui::ScreenSizeX - Inv::gnPanelOffsetX + 1) {
       if (nCurrentTab == 1) {
         if (nCurMouseY <= Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x9c && nCurMouseY >= Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x108) {
@@ -1529,7 +1529,7 @@ void __stdcall SKILLTREE_RenderSkillTree() {
         return;
       }
 
-      D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x86, Inv::gnPanelOffsetY - 0x62 + Inv::ScreenSizeY, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x86, Inv::gnPanelOffsetY - 0x62 + Inv::ScreenSizeY, 0, 1);
     } else if (gnSkillTreeHighlightIndex == 2) {
       nTooltipY = Inv::gnPanelOffsetY - 0x3f + Inv::ScreenSizeY;
       nScreenX = ui::ScreenSizeX - Inv::gnPanelOffsetX - 0xdc;
@@ -1539,7 +1539,7 @@ void __stdcall SKILLTREE_RenderSkillTree() {
         return;
       }
 
-      D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - Inv::gnPanelOffsetX - 0xcd, Inv::gnPanelOffsetY - 0x62 + Inv::ScreenSizeY, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - Inv::gnPanelOffsetX - 0xcd, Inv::gnPanelOffsetY - 0x62 + Inv::ScreenSizeY, 0, 1);
     } else {
       if (gnSkillTreeHighlightIndex != 3) {
         return;
@@ -1550,7 +1550,7 @@ void __stdcall SKILLTREE_RenderSkillTree() {
         return;
       }
 
-      D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x122, Inv::gnPanelOffsetY - 0x62 + Inv::ScreenSizeY, 0, 1);
+      D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1030), ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x122, Inv::gnPanelOffsetY - 0x62 + Inv::ScreenSizeY, 0, 1);
     }
 
 }
@@ -1939,7 +1939,7 @@ static void __stdcall SKILLTREE_DrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pS
         nColor = 1;
       }
 
-      D2Win::Src::D2WinFont::DRAW_text(wszLevel, nColumnX + 0x30, nRowY + 0xc, nColor, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(wszLevel, nColumnX + 0x30, nRowY + 0xc, nColor, 0);
     }
 }
 
@@ -1967,9 +1967,9 @@ void __stdcall DRAW_UI_SkillSkillsWithAvailableSkills() {
     D2Lang::toUnicode(wszNewSkills, szNewSkills, 9);
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     if ((pUnit && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable)) || BooleanWaitingForSkillingMaybe) {
-      D2Win::Src::D2WinFont::DRAW_text(wszNewSkills, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x34, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 400, 1, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(wszNewSkills, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x34, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 400, 1, 0);
     } else {
-      D2Win::Src::D2WinFont::DRAW_text(wszNewSkills, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x34, Inv::gnPanelOffsetY + Inv::ScreenSizeY - 400, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(wszNewSkills, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x34, Inv::gnPanelOffsetY + Inv::ScreenSizeY - 400, 0, 0);
     }
 
     BOOL bCanSkill;

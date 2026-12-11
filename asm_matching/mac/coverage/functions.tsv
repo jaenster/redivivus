@@ -1207,75 +1207,75 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0003e75e	0003e7e2	132	D2Win::D2WinAnimImage::Push		00500790		D2Win/D2WinAnimImage.cpp
 0003e7e2	0003e8d4	242	D2Win::D2WinAnimImage::DrawAnim		005003a0		
 0003e8d4	0003e8dd	9	D2Win::Src::D2WinAnimImage::D2WINANIMIMAGE_Destroy		00500300		D2Win/D2WinAnimImage.cpp
-0003e8dd	0003e91c	63	D2Win::D2WinAnimImage::D2WINANIMIMAGE_GetCurrentState		00500310		
-0003e91c	0003e987	107	D2Win::D2WinAnimImage::D2WINANIMIMAGE_TryAdvanceToPlaying		00500340		D2Win/D2WinAnimImage.cpp
+0003e8dd	0003e91c	63	D2Win::D2WinAnimImage::GetCurrentState		00500310		
+0003e91c	0003e987	107	D2Win::D2WinAnimImage::TryAdvanceToPlaying		00500340		D2Win/D2WinAnimImage.cpp
 0003e987	0003e9d2	75	D2Win::D2WinAnimImage::D2WINANIMIMAGE_SetImageIndex		00500810		
 0003e9d4	0003ec2a	598	D2Win::Src::D2Comp::D2COMP_ResolveLayerTokens		00503740		
-0003ec2a	0003f088	1118	D2Win::Src::D2Comp::D2COMP_GetOrLoadCOF	D2Win/Src/D2Comp.cpp	00503640		D2Win/Src/D2Comp.cpp
+0003ec2a	0003f088	1118	D2Win::Src::D2Comp::sGetOrLoadCOF	D2Win/Src/D2Comp.cpp	00503640		D2Win/Src/D2Comp.cpp
 0003f088	0003f0c4	60	D2Win::Src::D2Comp::D2COMP_GetCOFHeader		00503220		D2Win/Src/D2Comp.cpp
-0003f0c4	0003f3f8	820	D2Win::Src::D2Comp::D2COMP_DrawUnitShadow		00503a50		D2Win/Src/D2Comp.cpp
-0003f3f8	0003f458	96	D2Win::Src::D2Comp::D2COMP_FindCOFEntryByModeAndWeapon		005035f0		D2Win/Src/D2Comp.cpp
-0003f458	0003f4db	131	D2Win::Src::D2Comp::D2COMP_ValidateCOFLayerData		005032b0		D2Win/Src/D2Comp.cpp
-0003f4db	0003fa6c	1425	D2Win::Src::D2Comp::D2COMP_DrawCompositeUnit		00503ba0		D2Win/Src/D2Comp.cpp
-0003fa6c	0003fe26	954	D2Win::Src::D2Comp::D2COMP_DrawUnitNameAndTitle		00505810		D2Win/Src/D2Comp.cpp
-0003fe26	0003fe9e	120	D2Win::Src::D2Comp::D2COMP_GetTitlePrefix		00505640		D2Win/Src/D2Comp.cpp
-0003fe9e	00040594	1782	D2Win::Src::D2Comp::DRAW_OOG_ChannelPlayers		00505a80		
-000405b0	00040658	168	D2Win::Src::D2Comp::D2COMP_AddTextLineToLayout		00503fa0		D2Win/Src/D2Comp.cpp
-00040658	0004086a	530	D2Win::Src::D2Comp::D2COMP_DestroyCompositeUnit	D2Win/Src/D2Comp.cpp	005041b0		D2Win/Src/D2Comp.cpp
+0003f0c4	0003f3f8	820	D2Win::Src::D2Comp::DrawUnitShadow		00503a50		D2Win/Src/D2Comp.cpp
+0003f3f8	0003f458	96	D2Win::Src::D2Comp::sFindCOFEntryByModeAndWeapon		005035f0		D2Win/Src/D2Comp.cpp
+0003f458	0003f4db	131	D2Win::Src::D2Comp::sCheckCOFLayerData		005032b0		D2Win/Src/D2Comp.cpp
+0003f4db	0003fa6c	1425	D2Win::Src::D2Comp::DrawCompositeUnit		00503ba0		D2Win/Src/D2Comp.cpp
+0003fa6c	0003fe26	954	D2Win::Src::D2Comp::DrawUnitNameAndTitle		00505810		D2Win/Src/D2Comp.cpp
+0003fe26	0003fe9e	120	D2Win::Src::D2Comp::GetTitlePrefix		00505640		D2Win/Src/D2Comp.cpp
+0003fe9e	00040594	1782	D2Win::Src::D2Comp::DrawOOGChannelPlayers		00505a80		
+000405b0	00040658	168	D2Win::Src::D2Comp::AddTextLineToLayout		00503fa0		D2Win/Src/D2Comp.cpp
+00040658	0004086a	530	D2Win::Src::D2Comp::DestroyCompositeUnit	D2Win/Src/D2Comp.cpp	005041b0		D2Win/Src/D2Comp.cpp
 0004086a	0004090d	163	D2Win::Src::D2Comp::D2COMP_SetComponentStrings		00504270		D2Win/Src/D2Comp.cpp
-0004090d	0004098d	128	D2Win::Src::D2Comp::D2COMP_SetAnimationMode		005042f0		
+0004090d	0004098d	128	D2Win::Src::D2Comp::SetAnimationMode		005042f0		
 0004098e	00040a7f	241	D2Win::Src::D2Comp::D2COMP_LoadExcelBin	D2Win/Src/D2Comp.cpp	00504430		D2Win/Src/D2Comp.cpp
-00040a7f	00040da9	810	D2Win::Src::D2Comp::D2COMP_AllocTxt_Items	D2Win/Src/D2Comp.cpp	00504570		D2Win/Src/D2Comp.cpp
+00040a7f	00040da9	810	D2Win::Src::D2Comp::AllocTxtItems	D2Win/Src/D2Comp.cpp	00504570		D2Win/Src/D2Comp.cpp
 00040daa	00040e8c	226	D2Win::Src::D2Comp::D2COMP_CheckItemTypeEquiv		00504a20		D2Win/Src/D2Comp.cpp
-00040e8c	00040ecb	63	D2Win::Src::D2Comp::D2COMP_SetSelectionAndAuraImages		00504d30		D2Win/Src/D2Comp.cpp
+00040e8c	00040ecb	63	D2Win::Src::D2Comp::SetSelectionAndAuraImages		00504d30		D2Win/Src/D2Comp.cpp
 00040ecb	000414bf	1524	D2Win::Src::D2Comp::AllocCharSelectComponent	D2Win/Src/D2Comp.cpp	005066c0		D2Win/Src/D2Comp.cpp
 000414bf	00041531	114	D2Win::D2Comp::D2COMP_AllocZeroedBlock	D2Win/Src/D2Comp.cpp	00504170		D2Win/Src/D2Comp.cpp
-00041531	00041752	545	D2Win::Src::D2Comp::D2COMP_ResolveWeaponClass		00504af0		D2Win/Src/D2Comp.cpp
-00041752	00041ada	904	D2Win::Src::D2Comp::D2COMP_ValidateEquippedItemForClass		00504d60		D2Win/Src/D2Comp.cpp
-00041ada	00041bf0	278	D2Win::Src::D2Comp::D2COMP_ValidateAndLoadCOFForUnit		00504040		D2Win/Src/D2Comp.cpp
-00041bf0	00041d07	279	D2Win::Src::D2Comp::D2COMP_CreateCompositeUnit		00504f80		D2Win/Src/D2Comp.cpp
-00041d07	00041d79	114	D2Win::Src::D2Comp::D2COMP_FreeAllCompositeUnits	D2Win/Src/D2Comp.cpp	00505100		D2Win/Src/D2Comp.cpp
-00041d79	00041d8a	17	D2Win::Src::D2Comp::D2COMP_GetCompositeUnitListHead		00505150		D2Win/Src/D2Comp.cpp
-00041d8a	00041dcb	65	D2Win::Src::D2Comp::D2COMP_GetNextCompositeUnit		00505160		D2Win/Src/D2Comp.cpp
-00041dcb	00041e17	76	D2Win::Src::D2Comp::D2COMP_SetAnimationSpeed		005051a0		D2Win/Src/D2Comp.cpp
-00041e1a	00041e58	62	D2Win::Src::D2Comp::D2COMP_GetNumFrames		00505230		D2Win/Src/D2Comp.cpp
-00041e58	00041ead	85	D2Win::Src::D2Comp::D2COMP_SetCurrentFrame		00505260		D2Win/Src/D2Comp.cpp
-00041ead	00041ef0	67	D2Win::Src::D2Comp::D2COMP_SetScreenX		005052b0		D2Win/Src/D2Comp.cpp
-00041ef0	00041f33	67	D2Win::Src::D2Comp::D2COMP_SetScreenY		005052f0		D2Win/Src/D2Comp.cpp
-00041f33	00041f70	61	D2Win::Src::D2Comp::D2COMP_GetFlags		00505330		D2Win/Src/D2Comp.cpp
-00041f70	00041fb2	66	D2Win::Src::D2Comp::D2COMP_SetFlags		00505360		D2Win/Src/D2Comp.cpp
-00041fb2	00042042	144	D2Win::Src::D2Comp::D2COMP_LoadAllItemPalettes		00505550		D2Win/Src/D2Comp.cpp
-00042042	000421a6	356	D2Win::Src::D2Comp::D2COMP_LoadItemPaletteFile		00505470		
-000421a6	00042233	141	D2Win::Src::D2Comp::D2COMP_InitEmblemColorTables		005055d0		D2Win/Src/D2Comp.cpp
+00041531	00041752	545	D2Win::Src::D2Comp::sResolveWeaponClass		00504af0		D2Win/Src/D2Comp.cpp
+00041752	00041ada	904	D2Win::Src::D2Comp::sCheckEquippedItemForClass		00504d60		D2Win/Src/D2Comp.cpp
+00041ada	00041bf0	278	D2Win::Src::D2Comp::sCheckAndLoadCOFForUnit		00504040		D2Win/Src/D2Comp.cpp
+00041bf0	00041d07	279	D2Win::Src::D2Comp::CreateCompositeUnit		00504f80		D2Win/Src/D2Comp.cpp
+00041d07	00041d79	114	D2Win::Src::D2Comp::FreeAllCompositeUnits	D2Win/Src/D2Comp.cpp	00505100		D2Win/Src/D2Comp.cpp
+00041d79	00041d8a	17	D2Win::Src::D2Comp::GetCompositeUnitListHead		00505150		D2Win/Src/D2Comp.cpp
+00041d8a	00041dcb	65	D2Win::Src::D2Comp::GetNextCompositeUnit		00505160		D2Win/Src/D2Comp.cpp
+00041dcb	00041e17	76	D2Win::Src::D2Comp::SetAnimationSpeed		005051a0		D2Win/Src/D2Comp.cpp
+00041e1a	00041e58	62	D2Win::Src::D2Comp::GetNumFrames		00505230		D2Win/Src/D2Comp.cpp
+00041e58	00041ead	85	D2Win::Src::D2Comp::SetCurrentFrame		00505260		D2Win/Src/D2Comp.cpp
+00041ead	00041ef0	67	D2Win::Src::D2Comp::SetScreenX		005052b0		D2Win/Src/D2Comp.cpp
+00041ef0	00041f33	67	D2Win::Src::D2Comp::SetScreenY		005052f0		D2Win/Src/D2Comp.cpp
+00041f33	00041f70	61	D2Win::Src::D2Comp::GetFlags		00505330		D2Win/Src/D2Comp.cpp
+00041f70	00041fb2	66	D2Win::Src::D2Comp::SetFlags		00505360		D2Win/Src/D2Comp.cpp
+00041fb2	00042042	144	D2Win::Src::D2Comp::LoadAllItemPalettes		00505550		D2Win/Src/D2Comp.cpp
+00042042	000421a6	356	D2Win::Src::D2Comp::sLoadItemPaletteFile		00505470		
+000421a6	00042233	141	D2Win::Src::D2Comp::InitEmblemColorTables		005055d0		D2Win/Src/D2Comp.cpp
 00042233	000422a7	116	D2Win::Src::D2WinSmack::D2WINSMACK_GetTitlePrefixIndexFromClass		005068a0		
 000422a7	0004239f	248	D2Win::Src::D2WinAccountList::D2WinAccountList	D2Win/Src/D2WinAccountList.cpp	00507ca0		D2Win/Src/D2WinAccountList.cpp
 0004239f	000425ad	526	D2Win::Src::D2WinAccountList::Draw		00507b30		
 000425ad	00042677	202	D2Win::Src::D2WinAccountList::Push		00507a10		
-00042677	000426bf	72	D2Win::Src::D2WinAccountList::FORMS_DestroyD2WinAccountList		00507af0		
-000426bf	0004272d	110	D2Win::Src::D2WinAccountList::D2WINACCOUNTLIST_FreeAllEntries	D2Win/Src/D2WinAccountList.cpp	00507850		D2Win/Src/D2WinAccountList.cpp
-0004272d	000427eb	190	D2Win::Src::D2WinArchive::IMAGE_LoadDC6	D2Win/Src/D2WinArchive.cpp	004fa9b0		D2Win/Src/D2WinArchive.cpp
-000427eb	00042831	70	D2Win::Src::D2WinArchive::IMAGE_FreeImage	D2Win/Src/D2WinArchive.cpp	004faae0		D2Win/Src/D2WinArchive.cpp
-00042831	000429bf	398	D2Win::Src::D2WinArchive::MPQ_LoadAllDataMpqFiles		004fab90		
-000429bf	00042ab4	245	D2Win::Src::D2WinArchive::MPQ_UnloadAllDataMpqFiles		004fae00		
-00042ab4	00042b6d	185	D2Win::Src::D2WinArchive::MPQ_UnloadAllMediaMpqFiles		004fad70		
-00042b6d	00042b74	7	D2Win::Src::D2WinArchive::ReturnZero		004fac80		
-00042b74	00042c23	175	D2Win::Src::D2WinArchive::D2WINARCHIVE_GetArchiveHandle		004fac90		
-00042c23	00042ded	458	D2Win::Src::D2WinArchive::MPQ_LoadAllMediaMpqFiles		004faec0		
-00042ded	00042e6f	130	D2Win::Src::D2WinArchive::MPQ_LoadVideoMpqFiles		004fad10		
+00042677	000426bf	72	D2Win::Src::D2WinAccountList::FormsFreeD2WinAccountList		00507af0		
+000426bf	0004272d	110	D2Win::Src::D2WinAccountList::FreeAllEntries	D2Win/Src/D2WinAccountList.cpp	00507850		D2Win/Src/D2WinAccountList.cpp
+0004272d	000427eb	190	D2Win::Src::D2WinArchive::ImageLoadDC6	D2Win/Src/D2WinArchive.cpp	004fa9b0		D2Win/Src/D2WinArchive.cpp
+000427eb	00042831	70	D2Win::Src::D2WinArchive::ImageFreeImage	D2Win/Src/D2WinArchive.cpp	004faae0		D2Win/Src/D2WinArchive.cpp
+00042831	000429bf	398	D2Win::Src::D2WinArchive::MPQLoadAllDataMpqFiles		004fab90		
+000429bf	00042ab4	245	D2Win::Src::D2WinArchive::MPQUnloadAllDataMpqFiles		004fae00		
+00042ab4	00042b6d	185	D2Win::Src::D2WinArchive::MPQUnloadAllMediaMpqFiles		004fad70		
+00042b6d	00042b74	7	D2Win::Src::D2WinArchive::GetMemoryPool		004fac80		
+00042b74	00042c23	175	D2Win::Src::D2WinArchive::GetArchiveHandle		004fac90		
+00042c23	00042ded	458	D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles		004faec0		
+00042ded	00042e6f	130	D2Win::Src::D2WinArchive::MPQLoadVideoMpqFiles		004fad10		
 00042e6f	00042fc3	340	D2Win::Src::D2WinButton::D2WinButton	D2Win/Src/D2WinButton.cpp	00501290		D2Win/Src/D2WinButton.cpp
 00042fc3	00043589	1478	D2Win::Src::D2WinButton::Draw		00500db0		D2Win/Src/D2WinButton.cpp
 00043589	00043683	250	D2Win::Src::D2WinButton::Push		00501090		
 00043683	0004374f	204	D2Win::Src::D2WinButton::Mouse		00501150		D2Win/Src/D2WinButton.cpp
-0004374f	00043804	181	D2Win::Src::D2WinButton::D2WINBUTTON_HandleHotkey		005011f0		D2Win/Src/D2WinButton.cpp
+0004374f	00043804	181	D2Win::Src::D2WinButton::HandleHotkey		005011f0		D2Win/Src/D2WinButton.cpp
 00043804	00043842	62	D2Win::Src::D2WinButton::D2WINBUTTON_Destroy		00500930		D2Win/Src/D2WinButton.cpp
-00043842	00043890	78	D2Win::Src::D2WinButton::D2WINBUTTON_IsPressed		00500960		
-00043890	000438d9	73	D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed		005009a0		
-000438d9	0004393a	97	D2Win::Src::D2WinButton::D2WINBUTTON_SetTextWithFont		005009d0		
-0004393a	00043992	88	D2Win::Src::D2WinButton::D2WINBUTTON_SetBounds		00500a70		
-00043992	00043a05	115	D2Win::Src::D2WinButton::D2WINBUTTON_InvokeClickCallback		00500ab0		
-00043a05	00043a4b	70	D2Win::Src::D2WinButton::D2WINBUTTON_SetImageIndex		00500b20		
-00043a4b	00043ae7	156	D2Win::Src::D2WinButton::D2WINBUTTON_HandleMouseWheel		00500b50		D2Win/Src/D2WinButton.cpp
-00043ae7	00043b30	73	D2Win::Src::D2WinButton::D2WINBUTTON_SetCustomData		00500bf0		
+00043842	00043890	78	D2Win::Src::D2WinButton::IsPressed		00500960		
+00043890	000438d9	73	D2Win::Src::D2WinButton::SetPressed		005009a0		
+000438d9	0004393a	97	D2Win::Src::D2WinButton::SetTextWithFont		005009d0		
+0004393a	00043992	88	D2Win::Src::D2WinButton::SetBounds		00500a70		
+00043992	00043a05	115	D2Win::Src::D2WinButton::InvokeClickCallback		00500ab0		
+00043a05	00043a4b	70	D2Win::Src::D2WinButton::SetImageIndex		00500b20		
+00043a4b	00043ae7	156	D2Win::Src::D2WinButton::HandleMouseWheel		00500b50		D2Win/Src/D2WinButton.cpp
+00043ae7	00043b30	73	D2Win::Src::D2WinButton::SetCustomData		00500bf0		
 00043b30	00043ca6	374	D2Win::Src::D2WinEditBox::D2WinEditBox	D2Win/Src/D2WinEditBox.cpp	005001d0		D2Win/Src/D2WinEditBox.cpp
 00043ca6	000445b3	2317	D2Win::Src::D2WinEditBox::Draw		004ff620		D2Win/Src/D2WinEditBox.cpp
 000445b3	00044a6a	1207	D2Win::Src::D2WinEditBox::DrawFlag0x8		004ffe50		D2Win/Src/D2WinEditBox.cpp
@@ -1283,142 +1283,142 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 00044af3	00044d5b	616	D2Win::Src::D2WinEditBox::PushFlag0x8		004ffbf0		
 00044d5b	00044dd6	123	D2Win::Src::D2WinEditBox::Mouse		004fe350		
 00044dd6	00044e39	99	D2Win::D2WinEditBox::D2WINEDITBOX_Destroy		004fdaa0		D2Win/Src/D2WinEditBox.cpp
-00044e39	00044ea3	106	D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetMaxLength		004fdad0		
+00044e39	00044ea3	106	D2Win::Src::D2WinEditBox::SetMaxLength		004fdad0		
 00044ea3	00044f0d	106	D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetInputMode		004fdb00		
-00044f0d	00044f92	133	D2Win::Src::D2WinEditBox::D2WINEDITBOX_GetClipboardText			8	D2Win/Src/D2WinEditBox.cpp
-00044f92	00044ffa	104	D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetClipboardText			8	D2Win/Src/D2WinEditBox.cpp
+00044f0d	00044f92	133	D2Win::Src::D2WinEditBox::GetClipboardText			8	D2Win/Src/D2WinEditBox.cpp
+00044f92	00044ffa	104	D2Win::Src::D2WinEditBox::SetClipboardText			8	D2Win/Src/D2WinEditBox.cpp
 00044ffa	00045067	109	D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetFocus		004fdcc0		
 00045067	000450db	116	D2Win::Src::D2WinEditBox::D2WINEDITBOX_ClearText		004fdd00		
-000450db	000459b4	2265	D2Win::Src::D2WinEditBox::D2WINEDITBOX_HandleKeyPress		004feae0		D2Win/Src/D2WinEditBox.cpp
+000450db	000459b4	2265	D2Win::Src::D2WinEditBox::HandleKeyPress		004feae0		D2Win/Src/D2WinEditBox.cpp
 000459b4	00045a25	113	D2Win::Src::D2WinEditBox::D2WINEDITBOX_HasText		004fdc70		D2Win/Src/D2WinEditBox.cpp
-00045a25	00045b77	338	D2Win::Src::D2WinEditBox::D2WINEDITBOX_HandleDelete		004fe9f0		
-00045b77	00045e02	651	D2Win::Src::D2WinEditBox::D2WINEDITBOX_UpdateCursorPosition		004fe7c0		
+00045a25	00045b77	338	D2Win::Src::D2WinEditBox::sHandleDelete		004fe9f0		
+00045b77	00045e02	651	D2Win::Src::D2WinEditBox::sUpdateCursorPosition		004fe7c0		
 00045e02	00045e9c	154	D2Win::Src::D2WinEditBox::D2WINEDITBOX_HandleMenuCommand			0	D2Win/Src/D2WinEditBox.cpp
 00045eac	00046401	1365	D2Win::Src::D2WinEditBox::D2WINEDITBOX_HandleKeyRelease		004ff050		
 00046454	00046912	1214	D2Win::Src::D2WinEditBox::D2WINEDITBOX_HandleTextSelection		004fdff0		
 00046912	00046d5c	1098	D2Win::Src::D2WinEditBox::D2WINEDITBOX_CreateControl		004fe3b0		
 00046d5c	00046dc3	103	D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetPasswordMode		004fdd50		
 00046dc3	00046e36	115	D2Win::Src::D2WinEditBox::StoreLastKnownIpTcpIp		004ffe10		
-00046e36	00046eed	183	D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextWide		004ff5a0		
-00046eed	00046f51	100	D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue		004fdd90		
-00046f51	00047008	183	D2Win::Src::D2WinEditBox::D2WINEDITBOX_LinkTabOrder		004fddd0		
+00046e36	00046eed	183	D2Win::Src::D2WinEditBox::SetTextWide		004ff5a0		
+00046eed	00046f51	100	D2Win::Src::D2WinEditBox::FormsTextInputGetValue		004fdd90		
+00046f51	00047008	183	D2Win::Src::D2WinEditBox::LinkTabOrder		004fddd0		
 00047008	0004701b	19	D2Win::D2WIN_IsDigitChar		004fe770		
-0004701c	000472cb	687	D2Win::Src::D2WinFont::D2WINFONT_InitFontSystem		00502c60		
-000472e8	00047327	63	D2Win::Src::D2WinFont::FONT_GetCharWidthCallback		00501650		D2Win/Src/D2WinFont.cpp
-00047327	000473cf	168	D2Win::Src::D2WinFont::D2WINFONT_LookupGlyphEntry		00501690		D2Win/Src/D2WinFont.cpp
-000473cf	000474ec	285	D2Win::Src::D2WinFont::D2WINFONT_BuildFontPath		005013a0		D2Win/Src/D2WinFont.cpp
-000474ec	00047651	357	D2Win::Src::D2WinFont::InitFontCache	D2Win/Src/D2WinFont.cpp	00501580		D2Win/Src/D2WinFont.cpp
-00047651	000476db	138	D2Win::Src::D2WinFont::D2WINFONT_FreeFontCache	D2Win/Src/D2WinFont.cpp	005015f0		D2Win/Src/D2WinFont.cpp
+0004701c	000472cb	687	D2Win::Src::D2WinFont::InitFontSystem		00502c60		
+000472e8	00047327	63	D2Win::Src::D2WinFont::FontGetCharWidthCallback		00501650		D2Win/Src/D2WinFont.cpp
+00047327	000473cf	168	D2Win::Src::D2WinFont::FindGlyphEntry		00501690		D2Win/Src/D2WinFont.cpp
+000473cf	000474ec	285	D2Win::Src::D2WinFont::sBuildFontPath		005013a0		D2Win/Src/D2WinFont.cpp
+000474ec	00047651	357	D2Win::Src::D2WinFont::sInitFontCache	D2Win/Src/D2WinFont.cpp	00501580		D2Win/Src/D2WinFont.cpp
+00047651	000476db	138	D2Win::Src::D2WinFont::FreeFontCache	D2Win/Src/D2WinFont.cpp	005015f0		D2Win/Src/D2WinFont.cpp
 000476db	0004781b	320	D2Win::Src::D2WinFont::SetAndReturnLastFont		00502ef0		D2Win/Src/D2WinFont.cpp
-0004781b	000478ad	146	D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN		00501730		D2Win/Src/D2WinFont.cpp
-000478ad	00047910	99	D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidth		005017d0		D2Win/Src/D2WinFont.cpp
-00047910	00047934	36	D2Win::Src::D2WinFont::DRAW_text0		00501820		D2Win/Src/D2WinFont.cpp
-00047934	00047954	32	D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight		00501a40		D2Win/Src/D2WinFont.cpp
-00047954	00047bd0	636	D2Win::Src::D2WinFont::D2WINFONT_DrawVerticalCroppedText		00501df0		D2Win/Src/D2WinFont.cpp
+0004781b	000478ad	146	D2Win::Src::D2WinFont::GetStringPixelWidthN		00501730		D2Win/Src/D2WinFont.cpp
+000478ad	00047910	99	D2Win::Src::D2WinFont::GetStringPixelWidth		005017d0		D2Win/Src/D2WinFont.cpp
+00047910	00047934	36	D2Win::Src::D2WinFont::DrawText0		00501820		D2Win/Src/D2WinFont.cpp
+00047934	00047954	32	D2Win::Src::D2WinFont::GetCurrentFontHeight		00501a40		D2Win/Src/D2WinFont.cpp
+00047954	00047bd0	636	D2Win::Src::D2WinFont::DrawVerticalCroppedText		00501df0		D2Win/Src/D2WinFont.cpp
 00047bd0	00047d81	433	D2Win::Src::D2WinFont::D2WINFONT_DrawWideStringRightToLeft		00501fe0		D2Win/Src/D2WinFont.cpp
-00047d81	00047ff3	626	D2Win::Src::D2WinFont::Draw_UnitNameUnderCursor		00503000		D2Win/Src/D2WinFont.cpp
-00047ff3	000480ef	252	D2Win::Src::D2WinFont::TEXT_CalculateTextWidth		00501840		D2Win/Src/D2WinFont.cpp
-000480ef	0004817d	142	D2Win::Src::D2WinFont::TEXT_CalculateTextHeight		005019c0		D2Win/Src/D2WinFont.cpp
-0004817d	00048370	499	D2Win::Src::D2WinFont::D2WINFONT_DrawWideString		00501a80		D2Win/Src/D2WinFont.cpp
-00048370	000483f5	133	D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes		00502280		D2Win/Src/D2WinFont.cpp
-000483f5	00048438	67	D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField		005022f0		D2Win/Src/D2WinFont.cpp
-00048438	00048480	72	D2Win::Src::D2WinFont::DRAW_text		00502320		D2Win/Src/D2WinFont.cpp
-00048480	00048688	520	D2Win::Src::D2WinFont::D2WINFONT_DrawTextWithOptionalBackground		00502360		D2Win/Src/D2WinFont.cpp
-00048689	0004876f	230	D2Win::Src::D2WinFont::D2WINFONT_DrawTextWithBackgroundRect		005023b0		D2Win/Src/D2WinFont.cpp
-0004876f	00048836	199	D2Win::Src::D2WinFont::D2WINFONT_DrawTextWithSimpleBackground		00502480		D2Win/Src/D2WinFont.cpp
-00048836	0004885c	38	D2Win::Src::D2WinFont::TEXT_CalcTextDimensions		00502520		D2Win/Src/D2WinFont.cpp
-0004885c	0004888d	49	D2Win::Src::D2WinFont::D2WINFONT_IsFontCharacterValid		00502550		D2Win/Src/D2WinFont.cpp
-0004888d	00048970	227	D2Win::Src::D2WinFont::D2WINFONT_DrawTextWithOffsetBackground		005025c0		D2Win/Src/D2WinFont.cpp
-00048970	00048a71	257	D2Win::Src::D2WinFont::IMAGE_DrawDC6ImageOnScreen		00502680		D2Win/Src/D2WinFont.cpp
-00048a74	00048adb	103	D2Win::Src::D2WinFont::D2WINFONT_FreeWordWrapList	D2Win/Src/D2WinFont.cpp	005028a0		D2Win/Src/D2WinFont.cpp
-00048adb	00048d48	621	D2Win::Src::D2WinFont::D2WINFONT_WordWrapString		00502970		D2Win/Src/D2WinFont.cpp
-00048d48	00048dea	162	D2Win::Src::D2WinFont::D2WINFONT_AllocWordWrapNode	D2Win/Src/D2WinFont.cpp	005028e0		D2Win/Src/D2WinFont.cpp
-00048dea	00048eb3	201	D2Win::Src::D2WinFont::D2WINFONT_GetFirstLinePixelWidth		00501910		D2Win/Src/D2WinFont.cpp
+00047d81	00047ff3	626	D2Win::Src::D2WinFont::DrawUnitNameUnderCursor		00503000		D2Win/Src/D2WinFont.cpp
+00047ff3	000480ef	252	D2Win::Src::D2WinFont::sTextCalcTextWidth		00501840		D2Win/Src/D2WinFont.cpp
+000480ef	0004817d	142	D2Win::Src::D2WinFont::sTextCalcTextHeight		005019c0		D2Win/Src/D2WinFont.cpp
+0004817d	00048370	499	D2Win::Src::D2WinFont::sDrawWideString		00501a80		D2Win/Src/D2WinFont.cpp
+00048370	000483f5	133	D2Win::Src::D2WinFont::TextTooltipSetAttributes		00502280		D2Win/Src/D2WinFont.cpp
+000483f5	00048438	67	D2Win::Src::D2WinFont::SetTooltipAttributesWithCustomField		005022f0		D2Win/Src/D2WinFont.cpp
+00048438	00048480	72	D2Win::Src::D2WinFont::D2WinFontDrawText		00502320		D2Win/Src/D2WinFont.cpp
+00048480	00048688	520	D2Win::Src::D2WinFont::DrawTextWithOptionalBackground		00502360		D2Win/Src/D2WinFont.cpp
+00048689	0004876f	230	D2Win::Src::D2WinFont::DrawTextWithBackgroundRect		005023b0		D2Win/Src/D2WinFont.cpp
+0004876f	00048836	199	D2Win::Src::D2WinFont::DrawTextWithSimpleBackground		00502480		D2Win/Src/D2WinFont.cpp
+00048836	0004885c	38	D2Win::Src::D2WinFont::TextCalcTextDimensions		00502520		D2Win/Src/D2WinFont.cpp
+0004885c	0004888d	49	D2Win::Src::D2WinFont::IsFontCharacterValid		00502550		D2Win/Src/D2WinFont.cpp
+0004888d	00048970	227	D2Win::Src::D2WinFont::DrawTextWithOffsetBackground		005025c0		D2Win/Src/D2WinFont.cpp
+00048970	00048a71	257	D2Win::Src::D2WinFont::ImageDrawDC6ImageOnScreen		00502680		D2Win/Src/D2WinFont.cpp
+00048a74	00048adb	103	D2Win::Src::D2WinFont::FreeWordWrapList	D2Win/Src/D2WinFont.cpp	005028a0		D2Win/Src/D2WinFont.cpp
+00048adb	00048d48	621	D2Win::Src::D2WinFont::WordWrapString		00502970		D2Win/Src/D2WinFont.cpp
+00048d48	00048dea	162	D2Win::Src::D2WinFont::AllocWordWrapNode	D2Win/Src/D2WinFont.cpp	005028e0		D2Win/Src/D2WinFont.cpp
+00048dea	00048eb3	201	D2Win::Src::D2WinFont::sGetFirstLinePixelWidth		00501910		D2Win/Src/D2WinFont.cpp
 00048ec0	00048efd	61	D2Win::D2WIN_StaticInitTooltipGlobals				
 00048efd	00048fd0	211	D2Win::Src::D2WinImage::D2WinImage	D2Win/Src/D2WinImage.cpp	004fd6c0		D2Win/Src/D2WinImage.cpp
 00048fd0	0004915e	398	D2Win::Src::D2WinImage::Draw		004fd1f0		
 0004915e	00049228	202	D2Win::Src::D2WinImage::Push		004fd5d0		
 00049228	0004930a	226	D2Win::Forms::D2WinImageEx::D2WinImageEx	D2Win/Src/D2WinImage.cpp	004fd770		D2Win/Src/D2WinImage.cpp
 0004930a	0004968e	900	D2Win::Forms::D2WinImageEx::Draw		004fd470		
-0004968e	000496df	81	D2Win::Src::D2WinImage::D2WINIMAGE_SetPosition		004fd0b0		
+0004968e	000496df	81	D2Win::Src::D2WinImage::SetPosition		004fd0b0		
 000496df	000496e8	9	D2Win::D2WinImage::D2WINIMAGE_Destroy		004fd0f0		D2Win/Src/D2WinImage.cpp
 000496e8	000496f1	9	D2Win::D2WinImage::D2WINIMAGE_DestroyImageEx		004fd100		D2Win/Src/D2WinImage.cpp
-000496f1	00049754	99	D2Win::Src::D2WinImage::D2WINIMAGE_SetFrame		004fd110		
-00049754	0004979c	72	D2Win::Src::D2WinImage::D2WINIMAGE_SetDrawModeSolid		004fd170		
+000496f1	00049754	99	D2Win::Src::D2WinImage::SetFrame		004fd110		
+00049754	0004979c	72	D2Win::Src::D2WinImage::SetDrawModeSolid		004fd170		
 0004979c	000497e3	71	D2Win::Src::D2WinImage::D2WINIMAGE_StopAnimation		004fd1b0		
 000497e3	00049a45	610	D2Win::Src::D2WinList::D2WinList	D2Win/Src/D2WinList.cpp	005075e0		D2Win/Src/D2WinList.cpp
 00049a45	00049c36	497	D2Win::Src::D2WinList::Draw		00507160		
 00049c36	00049d12	220	D2Win::Src::D2WinList::Push		005072f0		D2Win/Src/D2WinList.cpp
 00049d12	00049d87	117	D2Win::Src::D2WinList::ListCheck		005073b0		
 00049d87	00049f3e	439	D2Win::Src::D2WinList::Key		00507420		
-00049f3e	00049fb3	117	D2Win::Src::D2WinList::FORMS_DestroyD2WinList	D2Win/Src/D2WinList.cpp	00506e60		D2Win/Src/D2WinList.cpp
-00049fb3	0004a04a	151	D2Win::Src::D2WinList::D2WINLIST_LoadPentSpinCursor		005070d0		
-0004a04a	0004a073	41	D2Win::Src::D2WinList::D2WINLIST_FreePentSpinCursor		00507140		D2Win/Src/D2WinList.cpp
-0004a074	0004a0b5	65	D2Win::Src::D2WinMain::D2GFX_PreSetupBeforeCreatingWindow		004fa520		D2Win/Src/D2WinMain.cpp
+00049f3e	00049fb3	117	D2Win::Src::D2WinList::FormsFreeD2WinList	D2Win/Src/D2WinList.cpp	00506e60		D2Win/Src/D2WinList.cpp
+00049fb3	0004a04a	151	D2Win::Src::D2WinList::LoadPentSpinCursor		005070d0		
+0004a04a	0004a073	41	D2Win::Src::D2WinList::FreePentSpinCursor		00507140		D2Win/Src/D2WinList.cpp
+0004a074	0004a0b5	65	D2Win::Src::D2WinMain::PreSetupBeforeCreatingWindow		004fa520		D2Win/Src/D2WinMain.cpp
 0004a0b5	0004a19f	234	D2Win::Src::D2WinMain::WndProc		004f9a80		D2Win/Src/D2WinMain.cpp
 0004a19f	0004a28c	237	D2gfx::D2GFX::CreateWindowWithChecks		004f8f10		D2Win/Src/D2WinMain.cpp
 0004a28c	0004a2a5	25	D2Win::Src::D2WinMain::D2WINMAIN_SetWndProcB		004f8fc0		D2Win/Src/D2WinMain.cpp
-0004a2a5	0004a317	114	D2Win::D2GFX::UI_Init		004f8fe0		D2Win/Src/D2WinMain.cpp
+0004a2a5	0004a317	114	D2Win::D2GFX::UIInit		004f8fe0		D2Win/Src/D2WinMain.cpp
 0004a317	0004a352	59	D2Win::D2GFX::D2GFX_CheckVideoMode		004f9030		D2Win/Src/D2WinMain.cpp
 0004a352	0004a36b	25	D2Win::D2GFX::BeginCutSceneAtResolutionMode0		004f9050		D2Win/Src/D2WinMain.cpp
 0004a36b	0004a3cf	100	D2Win::D2GFX::SetResolutionModeWithEndCutScene		004f9060		D2Win/Src/D2WinMain.cpp
 0004a3cf	0004a41f	80	D2Win::Src::D2WinMain::FreeInGameGFX		004fa550		D2Win/Src/D2WinMain.cpp
-0004a41f	0004a4dc	189	D2Win::Src::D2WinMain::D2WINMAIN_FreeLeadingFormControls	D2Win/Src/D2WinMain.cpp	004f9290		D2Win/Src/D2WinMain.cpp
-0004a4dc	0004a5aa	206	D2Win::D2GFX::D2GFX_SetVideoMode		004f90a0		D2Win/Src/D2WinMain.cpp
-0004a5ab	0004a5c4	25	D2Win::Src::D2WinMain::D2WINMAIN_SetBackgroundDC6		004f9140		D2Win/Src/D2WinMain.cpp
-0004a5c4	0004a5dd	25	D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6		004f9160		
-0004a5dd	0004a5f1	20	D2Win::Src::D2WinMain::D2WINMAIN_SetExitCallback		004f9180		D2Win/Src/D2WinMain.cpp
-0004a5f1	0004a60b	26	D2Win::Src::D2WinMain::D2WINMAIN_ClearMessageLoopFlag		004f9190		D2Win/Src/D2WinMain.cpp
+0004a41f	0004a4dc	189	D2Win::Src::D2WinMain::FreeLeadingFormControls	D2Win/Src/D2WinMain.cpp	004f9290		D2Win/Src/D2WinMain.cpp
+0004a4dc	0004a5aa	206	D2Win::D2GFX::SetVideoMode		004f90a0		D2Win/Src/D2WinMain.cpp
+0004a5ab	0004a5c4	25	D2Win::Src::D2WinMain::SetBackgroundDC6		004f9140		D2Win/Src/D2WinMain.cpp
+0004a5c4	0004a5dd	25	D2Win::Src::D2WinMain::SetCursorDC6		004f9160		
+0004a5dd	0004a5f1	20	D2Win::Src::D2WinMain::SetExitCallback		004f9180		D2Win/Src/D2WinMain.cpp
+0004a5f1	0004a60b	26	D2Win::Src::D2WinMain::ClearMessageLoopFlag		004f9190		D2Win/Src/D2WinMain.cpp
 0004a60b	0004a77f	372	D2Win::Src::D2WinMain::MessagePump		004fa590		D2Win/Src/D2WinMain.cpp
-0004a77f	0004a998	537	D2Win::Src::D2WinMain::RENDERER_DrawOutOfGameScene		004f98e0		D2Win/Src/D2WinMain.cpp
-0004a998	0004a9ab	19	D2Win::Src::D2WinMain::D2WINMAIN_SetControlField4		004f91a0		D2Win/Src/D2WinMain.cpp
-0004a9ab	0004a9e4	57	D2Win::Src::D2WinMain::D2WINMAIN_SetFocusedControl		004f91c0		D2Win/Src/D2WinMain.cpp
-0004a9e4	0004a9f5	17	D2Win::Src::D2WinMain::FORMS_GetFormTextAndEditBox		004f9200		D2Win/Src/D2WinMain.cpp
-0004a9f5	0004aa26	49	D2Win::Src::D2WinMain::FORMS_AddControlToGlobalList		004f9210		D2Win/Src/D2WinMain.cpp
-0004aa26	0004ab11	235	D2Win::Src::D2WinMain::FORMS_DestroyControl		004f9310		D2Win/Src/D2WinMain.cpp
-0004ab11	0004ae7f	878	D2Win::Src::D2WinMain::FORMS_CreateAnyForm		004f93c0		D2Win/Src/D2WinMain.cpp
-0004aeb4	0004af6f	187	D2Win::Src::D2WinMain::FORMS_DestroyAnyForm		004f95c0		D2Win/Src/D2WinMain.cpp
-0004afa4	0004afd5	49	D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible		004f96f0		D2Win/Src/D2WinMain.cpp
-0004afd5	0004b01b	70	D2Win::Src::D2WinMain::D2WINMAIN_GetControlVisible		004f9710		D2Win/Src/D2WinMain.cpp
+0004a77f	0004a998	537	D2Win::Src::D2WinMain::RendererDrawOutOfGameScene		004f98e0		D2Win/Src/D2WinMain.cpp
+0004a998	0004a9ab	19	D2Win::Src::D2WinMain::SetControlField4		004f91a0		D2Win/Src/D2WinMain.cpp
+0004a9ab	0004a9e4	57	D2Win::Src::D2WinMain::SetFocusedControl		004f91c0		D2Win/Src/D2WinMain.cpp
+0004a9e4	0004a9f5	17	D2Win::Src::D2WinMain::FormsGetFormTextAndEditBox		004f9200		D2Win/Src/D2WinMain.cpp
+0004a9f5	0004aa26	49	D2Win::Src::D2WinMain::FormsAddControlToGlobalList		004f9210		D2Win/Src/D2WinMain.cpp
+0004aa26	0004ab11	235	D2Win::Src::D2WinMain::FormsFreeControl		004f9310		D2Win/Src/D2WinMain.cpp
+0004ab11	0004ae7f	878	D2Win::Src::D2WinMain::FormsCreateAnyForm		004f93c0		D2Win/Src/D2WinMain.cpp
+0004aeb4	0004af6f	187	D2Win::Src::D2WinMain::FormsFreeAnyForm		004f95c0		D2Win/Src/D2WinMain.cpp
+0004afa4	0004afd5	49	D2Win::Src::D2WinMain::SetControlVisible		004f96f0		D2Win/Src/D2WinMain.cpp
+0004afd5	0004b01b	70	D2Win::Src::D2WinMain::GetControlVisible		004f9710		D2Win/Src/D2WinMain.cpp
 0004b01b	0004b079	94	D2Win::Src::D2WinMain::D2WINMAIN_SetControlDisabled		004f9740		D2Win/Src/D2WinMain.cpp
-0004b07c	0004b0b0	52	D2Win::Src::D2WinMain::D2WINMAIN_TestMouseInRect		004f97b0		D2Win/Src/D2WinMain.cpp
+0004b07c	0004b0b0	52	D2Win::Src::D2WinMain::TestMouseInRect		004f97b0		D2Win/Src/D2WinMain.cpp
 0004b0b1	0004b153	162	D2Win::Src::D2WinMain::DrawCursorOOG		004f97e0		D2Win/Src/D2WinMain.cpp
-0004b153	0004b1c7	116	D2Win::Src::D2WinMain::DRAW_UI_Sprites		004f9870		D2Win/Src/D2WinMain.cpp
+0004b153	0004b1c7	116	D2Win::Src::D2WinMain::DrawUISprites		004f9870		D2Win/Src/D2WinMain.cpp
 0004b1c7	0004b1db	20	D2Win::Src::D2WinMain::D2WINMAIN_SetActivationCallback			6	D2Win/Src/D2WinMain.cpp
 0004b1db	0004b1f2	23	D2Win::Src::D2WinMain::TakeScreenshot		004fa7a0		D2Win/Src/D2WinMain.cpp
-0004b1f2	0004b543	849	D2Win::Src::D2WinMain::D2WIN_TakeThrottledScreenshot	D2Win/Src/D2WinMain.cpp	004fa0c0		D2Win/Src/D2WinMain.cpp
-0004b543	0004b557	20	D2Win::Src::D2WinMain::D2WINMAIN_SetCursorVisible		004fa410		D2Win/Src/D2WinMain.cpp
+0004b1f2	0004b543	849	D2Win::Src::D2WinMain::TakeThrottledScreenshot	D2Win/Src/D2WinMain.cpp	004fa0c0		D2Win/Src/D2WinMain.cpp
+0004b543	0004b557	20	D2Win::Src::D2WinMain::SetCursorVisible		004fa410		D2Win/Src/D2WinMain.cpp
 0004b557	0004b585	46	D2Win::Src::D2WinMain::SetUnsetFlag0x08		004fa420		D2Win/Src/D2WinMain.cpp
 0004b585	0004b599	20	D2Win::Src::D2WinMain::D2WINMAIN_SetFormFourth		004fa450		D2Win/Src/D2WinMain.cpp
 0004b599	0004b5aa	17	D2Win::Src::D2WinMain::D2WINMAIN_GetWinMainState		004fa460		D2Win/Src/D2WinMain.cpp
-0004b5aa	0004b5cc	34	D2Win::Src::D2WinMain::FORMS_SetGlobalFormImage		004fa470		D2Win/Src/D2WinMain.cpp
+0004b5aa	0004b5cc	34	D2Win::Src::D2WinMain::FormsSetGlobalFormImage		004fa470		D2Win/Src/D2WinMain.cpp
 0004b5cc	0004b5de	18	D2Win::Src::D2WinMain::D2WINMAIN_GetFirstElement		004fa490		D2Win/Src/D2WinMain.cpp
-0004b5de	0004b5ef	17	D2Win::Src::D2WinMain::D2WINMAIN_GetFormImage		004fa4b0		D2Win/Src/D2WinMain.cpp
-0004b5ef	0004b683	148	D2Win::Src::D2WinMain::MOUSE_CaptureMousePosition		004fa6b0		D2Win/Src/D2WinMain.cpp
-0004b683	0004b6c1	62	D2Win::Src::D2WinMain::D2WIN_HandleCursorHide		004fa4c0		D2Win/Src/D2WinMain.cpp
-0004b6c1	0004b7fa	313	D2Win::Src::D2WinMain::INPUT_FormMouseHandler		004fa860		D2Win/Src/D2WinMain.cpp
-0004b810	0004b8c0	176	D2Win::Src::D2WinMain::INPUT_FormKeyHandler		004f9b60		D2Win/Src/D2WinMain.cpp
+0004b5de	0004b5ef	17	D2Win::Src::D2WinMain::GetFormImage		004fa4b0		D2Win/Src/D2WinMain.cpp
+0004b5ef	0004b683	148	D2Win::Src::D2WinMain::MouseCaptureMousePosition		004fa6b0		D2Win/Src/D2WinMain.cpp
+0004b683	0004b6c1	62	D2Win::Src::D2WinMain::HandleCursorHide		004fa4c0		D2Win/Src/D2WinMain.cpp
+0004b6c1	0004b7fa	313	D2Win::Src::D2WinMain::InputFormMouseHandler		004fa860		D2Win/Src/D2WinMain.cpp
+0004b810	0004b8c0	176	D2Win::Src::D2WinMain::InputFormKeyHandler		004f9b60		D2Win/Src/D2WinMain.cpp
 0004b8c0	0004b970	176	D2Win::Src::D2WinMain::INPUT_FormKeyUpHandler		004f9bf0		D2Win/Src/D2WinMain.cpp
 0004b970	0004b9ba	74	D2Win::Src::D2WinMain::INPUT_FormTabKey		004fa760		D2Win/Src/D2WinMain.cpp
 0004b9ba	0004b9d3	25	D2Win::Src::D2WinMain::INPUT_FormActivate		004f9c80		D2Win/Src/D2WinMain.cpp
-0004b9d3	0004ba39	102	D2Win::Src::D2WinMain::D2WIN_ToggleMusicOptions		004fa160		D2Win/Src/D2WinMain.cpp
-0004ba39	0004ba8d	84	D2Win::Src::D2WinMain::D2WIN_HandleActivation		004f9f20		
-0004ba8d	0004ba92	5	D2Win::Src::D2WinMain::D2WIN_HandleSystemCommand		004f9cc0		
-0004ba92	0004baba	40	D2Win::Src::D2WinMain::D2WIN_TakeScreenshotMsgHandler		004fa840		
+0004b9d3	0004ba39	102	D2Win::Src::D2WinMain::ToggleMusicOptions		004fa160		D2Win/Src/D2WinMain.cpp
+0004ba39	0004ba8d	84	D2Win::Src::D2WinMain::HandleActivation		004f9f20		
+0004ba8d	0004ba92	5	D2Win::Src::D2WinMain::HandleSystemCommand		004f9cc0		
+0004ba92	0004baba	40	D2Win::Src::D2WinMain::TakeScreenshotMsgHandler		004fa840		
 0004baba	0004bad3	25	D2Win::Src::D2WinMain::INPUT_FormDeactivate		004f9ca0		
-0004bad3	0004bcf9	550	D2Win::Src::D2WinMain::INPUT_FormMouseWheel		004fa340		
+0004bad3	0004bcf9	550	D2Win::Src::D2WinMain::InputFormMouseWheel		004fa340		
 0004bcf9	0004bd41	72	D2Win::D2WIN_HandleEditMenuCommand			24	
-0004bd41	0004be0d	204	D2Win::Src::D2WinPalette::D2WINPAL_LoadActPalette		004fb480		
-0004be0d	0004c266	1113	D2Win::Src::D2WinPalette::D2WINPAL_LoadPaletteFiles	D2Win/Src/D2WinPalette.cpp	004fb1e0		D2Win/Src/D2WinPalette.cpp
-0004c266	0004c27e	24	D2Win::Src::D2WinPalette::D2WINPAL_GetActPalettePointer		004fb0c0		
-0004c27e	0004c2f5	119	D2Win::Src::D2WinPalette::DRAW_SetOrReloadPalleteMain		004fb0d0		
-0004c2f5	0004c349	84	D2Win::Src::D2WinPalette::D2WINPALETTE_SetPaletteIndex		004fb130		
+0004bd41	0004be0d	204	D2Win::Src::D2WinPalette::LoadActPalette		004fb480		
+0004be0d	0004c266	1113	D2Win::Src::D2WinPalette::LoadPaletteFiles	D2Win/Src/D2WinPalette.cpp	004fb1e0		D2Win/Src/D2WinPalette.cpp
+0004c266	0004c27e	24	D2Win::Src::D2WinPalette::GetActPalettePointer		004fb0c0		
+0004c27e	0004c2f5	119	D2Win::Src::D2WinPalette::DrawSetOrReloadPalleteMain		004fb0d0		
+0004c2f5	0004c349	84	D2Win::Src::D2WinPalette::SetPaletteIndex		004fb130		
 0004c349	0004c3f8	175	D2Win::Src::D2WinPalette::LoadPalette		004fb500		
-0004c3f8	0004c43a	66	D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete		004fb180		
+0004c3f8	0004c43a	66	D2Win::Src::D2WinPalette::GetColorFromCurrentPallete		004fb180		
 0004c43a	0004c468	46	D2Win::D2WIN_CopyPaletteData		004fb1c0		
-0004c468	0004c499	49	D2Win::Src::D2WinPopup::D2WINPOPUP_Destroy		005085a0		
-0004c499	0004c4f6	93	D2Win::Src::D2WinPopup::D2WINPOPUP_IsActiveAndVisible		005085c0		
-0004c4f6	0004c56c	118	D2Win::Src::D2WinPopup::D2WINPOPUP_HandleClick		005086a0		
+0004c468	0004c499	49	D2Win::Src::D2WinPopup::Free		005085a0		
+0004c499	0004c4f6	93	D2Win::Src::D2WinPopup::IsActiveAndVisible		005085c0		
+0004c4f6	0004c56c	118	D2Win::Src::D2WinPopup::HandleClick		005086a0		
 0004c56c	0004c633	199	D2Win::Src::D2WinProgressBar::D2WinProgressBar	D2Win/Src/D2WinProgressBar.cpp	00507e50		D2Win/Src/D2WinProgressBar.cpp
 0004c633	0004c6e6	179	D2Win::Src::D2WinProgressBar::Draw		00507dc0		
 0004c6e6	0004c6ef	9	D2Win::D2WINPROGRESSBAR_Destroy		00507db0		
@@ -1426,15 +1426,15 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0004c7e2	0004ca0f	557	D2Win::Src::D2WinScrollbar::Draw		00508370		
 0004ca0f	0004cc06	503	D2Win::Src::D2WinScrollbar::Push		00508120		
 0004cc06	0004cc72	108	D2Win::Src::D2WinScrollbar::Mouse		00508310		
-0004cc72	0004cc7b	9	D2Win::Src::D2WinScrollbar::FORMS_DestroyD2WinScrollbar		00507ee0		D2Win/Src/D2WinScrollbar.cpp
-0004cc7b	0004ccba	63	D2Win::Src::D2WinScrollbar::D2WINSCROLLBAR_GetMaxValue		00507ef0		D2Win/Src/D2WinScrollbar.cpp
-0004ccba	0004cd0c	82	D2Win::Src::D2WinScrollbar::D2WINSCROLLBAR_SetMaxValue		00507f20		
-0004cd0c	0004cd5f	83	D2Win::Src::D2WinScrollbar::D2WINSCROLLBAR_SetPosition		00507f60		
-0004cd5f	0004cd9e	63	D2Win::Src::D2WinScrollbar::D2WINSCROLLBAR_GetPosition		00507fa0		
-0004cd9e	0004cde9	75	D2Win::Src::D2WinScrollbar::D2WINSCROLLBAR_SetLinkedTextBox		00507fd0		
-0004cde9	0004ce34	75	D2Win::Src::D2WinScrollbar::D2WINSCROLLBAR_SetChangeCallback		00508000		
-0004ce34	0004cede	170	D2Win::Src::D2WinScrollbar::D2WINSCROLLBAR_HandleMouseWheel		00508030		D2Win/Src/D2WinScrollbar.cpp
-0004cede	0004cf24	70	D2Win::Src::D2WinScrollbar::D2WINSCROLLBAR_SetStyle		005080c0		
+0004cc72	0004cc7b	9	D2Win::Src::D2WinScrollbar::FormsFreeD2WinScrollbar		00507ee0		D2Win/Src/D2WinScrollbar.cpp
+0004cc7b	0004ccba	63	D2Win::Src::D2WinScrollbar::GetMaxValue		00507ef0		D2Win/Src/D2WinScrollbar.cpp
+0004ccba	0004cd0c	82	D2Win::Src::D2WinScrollbar::SetMaxValue		00507f20		
+0004cd0c	0004cd5f	83	D2Win::Src::D2WinScrollbar::SetPosition		00507f60		
+0004cd5f	0004cd9e	63	D2Win::Src::D2WinScrollbar::GetPosition		00507fa0		
+0004cd9e	0004cde9	75	D2Win::Src::D2WinScrollbar::SetLinkedTextBox		00507fd0		
+0004cde9	0004ce34	75	D2Win::Src::D2WinScrollbar::SetChangeCallback		00508000		
+0004ce34	0004cede	170	D2Win::Src::D2WinScrollbar::HandleMouseWheel		00508030		D2Win/Src/D2WinScrollbar.cpp
+0004cede	0004cf24	70	D2Win::Src::D2WinScrollbar::SetStyle		005080c0		
 0004cf24	0004d029	261	D2Win::Src::D2WinSmack::D2WinSmack	D2Win/Src/D2WinSmack.cpp	00506b70		D2Win/Src/D2WinSmack.cpp
 0004d029	0004d0c2	153	D2Win::Src::D2WinSmack::Draw		00506a90		
 0004d0c2	0004d123	97	D2Win::Src::D2WinSmack::Push		00506b10		
@@ -1447,49 +1447,49 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0004d4b9	0004daf4	1595	D2Win::Src::D2WinTextBox::Draw		004fbf30		D2Win/Src/D2WinTextBox.cpp
 0004daf4	0004dc03	271	D2Win::Src::D2WinTextBox::Push		004fc2f0		D2Win/Src/D2WinTextBox.cpp
 0004dc03	0004dd6f	364	D2Win::Src::D2WinTextBox::Key		004fc3f0		D2Win/Src/D2WinTextBox.cpp
-0004dd90	0004de99	265	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ComputeLineSpacingForLanguage		004fb5a0		D2Win/Src/D2WinTextBox.cpp
-0004de99	0004df38	159	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetVisibleLineCount		004fbab0		D2Win/Src/D2WinTextBox.cpp
-0004df38	0004dfb5	125	D2Win::Src::D2WinTextBox::FORMS_DestroyD2WinTextBox		004fc960		D2Win/Src/D2WinTextBox.cpp
-0004dfb5	0004e08d	216	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines	D2Win/Src/D2WinTextBox.cpp	004fb6a0		D2Win/Src/D2WinTextBox.cpp
-0004e08d	0004e105	120	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLinePadding		004fb740		D2Win/Src/D2WinTextBox.cpp
-0004e105	0004e1b5	176	D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextFromAnsiSimple		004fcf80		D2Win/Src/D2WinTextBox.cpp
+0004dd90	0004de99	265	D2Win::Src::D2WinTextBox::sCalcLineSpacingForLanguage		004fb5a0		D2Win/Src/D2WinTextBox.cpp
+0004de99	0004df38	159	D2Win::Src::D2WinTextBox::GetVisibleLineCount		004fbab0		D2Win/Src/D2WinTextBox.cpp
+0004df38	0004dfb5	125	D2Win::Src::D2WinTextBox::FormsFreeD2WinTextBox		004fc960		D2Win/Src/D2WinTextBox.cpp
+0004dfb5	0004e08d	216	D2Win::Src::D2WinTextBox::ClearAllLines	D2Win/Src/D2WinTextBox.cpp	004fb6a0		D2Win/Src/D2WinTextBox.cpp
+0004e08d	0004e105	120	D2Win::Src::D2WinTextBox::SetLinePadding		004fb740		D2Win/Src/D2WinTextBox.cpp
+0004e105	0004e1b5	176	D2Win::Src::D2WinImage::SetTextFromAnsiSimple		004fcf80		D2Win/Src/D2WinTextBox.cpp
 0004e1b5	0004e80a	1621	D2Win::Src::D2WinTextBox::SetText	D2Win/Src/D2WinTextBox.cpp	004fc9b0		D2Win/Src/D2WinTextBox.cpp
-0004e80a	0004e8bf	181	D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextFromAnsi		004fcff0		D2Win/Src/D2WinTextBox.cpp
-0004e8bf	0004e8f9	58	D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW		004fd060		D2Win/Src/D2WinTextBox.cpp
-0004e8f9	0004ea50	343	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_AddLines	D2Win/Src/D2WinTextBox.cpp	004fcc40		D2Win/Src/D2WinTextBox.cpp
-0004ea50	0004ead1	129	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineCellTextA		004fcd40		D2Win/Src/D2WinTextBox.cpp
-0004ead1	0004ec40	367	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineCellTextW	D2Win/Src/D2WinTextBox.cpp	004fb790		D2Win/Src/D2WinTextBox.cpp
-0004ec40	0004ec70	48	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineCellTextWDirect		004fcd90		D2Win/Src/D2WinTextBox.cpp
-0004ec70	0004eda1	305	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearLineRow	D2Win/Src/D2WinTextBox.cpp	004fb870		D2Win/Src/D2WinTextBox.cpp
-0004eda1	0004ee03	98	D2Win::D2WinTextBox::D2WINTEXTBOX_GetLineCount		004fb910		D2Win/Src/D2WinTextBox.cpp
-0004ee03	0004ee65	98	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetScrollPosition		004fb950		D2Win/Src/D2WinTextBox.cpp
-0004ee65	0004eec7	98	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLine		004fb990		D2Win/Src/D2WinTextBox.cpp
-0004eec7	0004ef42	123	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetSelectedLine		004fb9d0		D2Win/Src/D2WinTextBox.cpp
-0004ef42	0004efeb	169	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine		004fba30		D2Win/Src/D2WinTextBox.cpp
-0004efeb	0004f070	133	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLineText		004fbb30		D2Win/Src/D2WinTextBox.cpp
-0004f070	0004f18d	285	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetLineCellValue		004fbb90		D2Win/Src/D2WinTextBox.cpp
-0004f18d	0004f248	187	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetColumnCount		004fbc20		D2Win/Src/D2WinTextBox.cpp
-0004f248	0004f2db	147	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetColumnWidth		004fbc80		D2Win/Src/D2WinTextBox.cpp
-0004f2db	0004f369	142	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetColumnAlignment		004fbcd0		D2Win/Src/D2WinTextBox.cpp
-0004f369	0004f3e0	119	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetLastLineIndex		004fbd20		D2Win/Src/D2WinTextBox.cpp
-0004f3e0	0004f4fa	282	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineColor		004fbde0		D2Win/Src/D2WinTextBox.cpp
-0004f4fb	0004f571	118	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetScrollbarMaxRange		004fc5e0		D2Win/Src/D2WinTextBox.cpp
-0004f571	0004f5de	109	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_RefreshScrollbar		004fc620		D2Win/Src/D2WinTextBox.cpp
-0004f5de	0004f654	118	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetScrollbarPosition		004fc660		D2Win/Src/D2WinTextBox.cpp
+0004e80a	0004e8bf	181	D2Win::Src::D2WinImage::SetTextFromAnsi		004fcff0		D2Win/Src/D2WinTextBox.cpp
+0004e8bf	0004e8f9	58	D2Win::Src::D2WinImage::SetTextW		004fd060		D2Win/Src/D2WinTextBox.cpp
+0004e8f9	0004ea50	343	D2Win::Src::D2WinTextBox::AddLines	D2Win/Src/D2WinTextBox.cpp	004fcc40		D2Win/Src/D2WinTextBox.cpp
+0004ea50	0004ead1	129	D2Win::Src::D2WinTextBox::SetLineCellTextA		004fcd40		D2Win/Src/D2WinTextBox.cpp
+0004ead1	0004ec40	367	D2Win::Src::D2WinTextBox::SetLineCellTextW	D2Win/Src/D2WinTextBox.cpp	004fb790		D2Win/Src/D2WinTextBox.cpp
+0004ec40	0004ec70	48	D2Win::Src::D2WinTextBox::SetLineCellTextWDirect		004fcd90		D2Win/Src/D2WinTextBox.cpp
+0004ec70	0004eda1	305	D2Win::Src::D2WinTextBox::ClearLineRow	D2Win/Src/D2WinTextBox.cpp	004fb870		D2Win/Src/D2WinTextBox.cpp
+0004eda1	0004ee03	98	D2Win::D2WinTextBox::GetLineCount		004fb910		D2Win/Src/D2WinTextBox.cpp
+0004ee03	0004ee65	98	D2Win::Src::D2WinTextBox::GetScrollPosition		004fb950		D2Win/Src/D2WinTextBox.cpp
+0004ee65	0004eec7	98	D2Win::Src::D2WinTextBox::GetSelectedLine		004fb990		D2Win/Src/D2WinTextBox.cpp
+0004eec7	0004ef42	123	D2Win::Src::D2WinTextBox::SetSelectedLine		004fb9d0		D2Win/Src/D2WinTextBox.cpp
+0004ef42	0004efeb	169	D2Win::Src::D2WinTextBox::ScrollToLine		004fba30		D2Win/Src/D2WinTextBox.cpp
+0004efeb	0004f070	133	D2Win::Src::D2WinTextBox::GetSelectedLineText		004fbb30		D2Win/Src/D2WinTextBox.cpp
+0004f070	0004f18d	285	D2Win::Src::D2WinTextBox::GetLineCellValue		004fbb90		D2Win/Src/D2WinTextBox.cpp
+0004f18d	0004f248	187	D2Win::Src::D2WinTextBox::SetColumnCount		004fbc20		D2Win/Src/D2WinTextBox.cpp
+0004f248	0004f2db	147	D2Win::Src::D2WinTextBox::SetColumnWidth		004fbc80		D2Win/Src/D2WinTextBox.cpp
+0004f2db	0004f369	142	D2Win::Src::D2WinTextBox::SetColumnAlignment		004fbcd0		D2Win/Src/D2WinTextBox.cpp
+0004f369	0004f3e0	119	D2Win::Src::D2WinTextBox::GetLastLineIndex		004fbd20		D2Win/Src/D2WinTextBox.cpp
+0004f3e0	0004f4fa	282	D2Win::Src::D2WinTextBox::SetLineColor		004fbde0		D2Win/Src/D2WinTextBox.cpp
+0004f4fb	0004f571	118	D2Win::Src::D2WinTextBox::SetScrollbarMaxRange		004fc5e0		D2Win/Src/D2WinTextBox.cpp
+0004f571	0004f5de	109	D2Win::Src::D2WinTextBox::RefreshScrollbar		004fc620		D2Win/Src/D2WinTextBox.cpp
+0004f5de	0004f654	118	D2Win::Src::D2WinTextBox::SetScrollbarPosition		004fc660		D2Win/Src/D2WinTextBox.cpp
 0004f654	0004f6ca	118	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetScrollbarCallbackA		004fc6a0		D2Win/Src/D2WinTextBox.cpp
-0004f6ca	0004f740	118	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetScrollbarCallbackB		004fc6e0		D2Win/Src/D2WinTextBox.cpp
-0004f740	0004f7b6	118	D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetScrollbarStyle		004fc720		D2Win/Src/D2WinTextBox.cpp
+0004f6ca	0004f740	118	D2Win::Src::D2WinTextBox::SetScrollbarCallbackB		004fc6e0		D2Win/Src/D2WinTextBox.cpp
+0004f740	0004f7b6	118	D2Win::Src::D2WinTextBox::SetScrollbarStyle		004fc720		D2Win/Src/D2WinTextBox.cpp
 0004f7b6	0004f851	155	D2Win::Src::D2WinTimer::D2WinTimer	D2Win/Src/D2WinTimer.cpp	004fd9d0		D2Win/Src/D2WinTimer.cpp
 0004f851	0004f8e3	146	D2Win::Src::D2WinTimer::DrawEx		004fd860		D2Win/Src/D2WinTimer.cpp
 0004f8e3	0004f947	100	D2Win::Src::D2WinTimer::Key		004fd970		
 0004f947	0004f950	9	D2Win::Src::D2WinTimer::D2WINTIMER_Destroy		004fd820		D2Win/Src/D2WinTimer.cpp
 0004f950	0004f993	67	D2Win::Src::D2WinTimer::D2WINTIMER_Start		004fd830		
-0004f993	0004f9d8	69	D2Win::Src::D2WinTimer::D2WINTIMER_SetRepeating		004fda50		
+0004f993	0004f9d8	69	D2Win::Src::D2WinTimer::SetRepeating		004fda50		
 0004f9d8	0004fa5e	134	D2Win::Src::D2WinTimer::D2WINTIMER_GetElapsed		004fd8f0		
-0004fa60	0004fb74	276	D2Win::Forms::D2WIN_RegisterWindowHandler		00506c40		
-0004fb84	0004fc98	276	D2Win::Forms::D2WIN_UnregisterWindowHandler		00506cf0		
-0004fca8	0004fd14	108	D2Win::Forms::D2WIN_RegisterWindowHandlerArray		00506da0		
-0004fd14	0004fd80	108	D2Win::Forms::D2WIN_UnregisterWindowHandlerArray		00506e00		
+0004fa60	0004fb74	276	D2Win::Forms::RegisterWindowHandler		00506c40		
+0004fb84	0004fc98	276	D2Win::Forms::UnregisterWindowHandler		00506cf0		
+0004fca8	0004fd14	108	D2Win::Forms::RegisterWindowHandlerArray		00506da0		
+0004fd14	0004fd80	108	D2Win::Forms::UnregisterWindowHandlerArray		00506e00		
 0004fd80	0004fdb3	51	Bnclient::_net_sid::NET_SID_CLIENT_SetChannelName		00520630		
 0004fdb3	0004fdc4	17	Bnclient::_net_sid::NET_SID_CLIENT_GetChannelNamePtr		00520650		
 0004fdc4	0004fdee	42	Bnclient::_net_sid::NET_SID_CLIENT_Incoming_ChatEvent		00520660		
@@ -10932,91 +10932,91 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002e6e00	002e6fa4	420	D2OpenGL::COGLAGPTextures::CreateTexture				
 002e6fa4	002e70fb	343	D2OpenGL::COGLAGPTextures::COGLAGPTEXTURES_AcquireSlot				
 002e70fc	002e71af	179	D2OpenGL::OGL_MacGetDisplayDevice				
-002e71af	002e71c0	17	D2Sound::SOUND_GetLanguageCode		00513ae0		
-002e71c0	002e7227	103	D2Sound::Sound::SOUND_Initialize		00514530		
-002e7227	002e75d9	946	D2Sound::Sound::SOUND_InitDirectSound		005140d0		
-002e75d9	002e7662	137	D2Sound::Sound::SOUND_ShutdownDirectSound		00514060		
-002e7662	002e76ab	73	D2Sound::Sound::SOUND_ReleaseEAXInterfaces		00513af0		
-002e76ab	002e76bc	17	D2Sound::SOUND_GetDirectSoundDevice		00513b50		
-002e76bc	002e76c3	7	D2Sound::SOUND_GetPrimaryBufferModeFlag		00513b60		
-002e76c3	002e76d5	18	D2Sound::SOUND_GetSound3DFlag		00513b70		
-002e76d5	002e76e9	20	SOUND_GetSoundQualityFlag		00513b90		
-002e76e9	002e76fe	21	D2Sound::SOUND_GetHardwareAccelerationFlag			5	
-002e76fe	002e77fe	256	D2Sound::SOUND_ToggleEAXEnvironmentPreset		00513bc0		
-002e77fe	002e7bbd	959	D2Sound::Sound::SOUND_ApplyEAXEnvironment		00513c50		
-002e7bbd	002e7d7b	446	D2Sound::SOUND_GetDirectSoundErrorString		00513ed0		
-002e7d7b	002e7df1	118	D2Sound::Src::D2SoundFast::SOUND_InitSoundEffectBuffers		00514db0		
-002e7df1	002e7ed1	224	D2Sound::Src::D2SoundFast::SOUND_FreeSoundEffectBuffers	D2Sound/Src/D2SoundFast.cpp	00515070		D2Sound/Src/D2SoundFast.cpp
-002e7ed1	002e7fa4	211	D2Sound::Src::D2SoundFast::SOUND_LoadWavFile	D2Sound/Src/D2SoundFast.cpp	00514e10		D2Sound/Src/D2SoundFast.cpp
-002e7fa4	002e806d	201	D2Sound::Src::D2SoundFast::SOUND_PlaySoundEffect		00514ec0		D2Sound/Src/D2SoundFast.cpp
-002e806d	002e80b6	73	D2Sound::Src::D2SoundFast::SOUND_IsAnySoundEffectPlaying		00514fb0		D2Sound/Src/D2SoundFast.cpp
-002e80b6	002e810e	88	D2Sound::Src::D2SoundFast::SOUND_FadeOutAllSoundEffects		00515020		D2Sound/Src/D2SoundFast.cpp
-002e810e	002e8120	18	D2Sound::Src::D2SoundFast::SOUND_IsSoundEffectsInitialized		00515060		D2Sound/Src/D2SoundFast.cpp
-002e8120	002e829c	380	D2Sound::Src::D2SoundFast::SOUND_LoadRegistrySettings		00514b60		
-002e829c	002e82ad	17	D2Sound::Src::D2SoundFast::SOUND_GetSoundMixer		00514c90		
+002e71af	002e71c0	17	D2Sound::GetLanguageCode		00513ae0		
+002e71c0	002e7227	103	D2Sound::Sound::Init		00514530		
+002e7227	002e75d9	946	D2Sound::Sound::InitDirectSound		005140d0		
+002e75d9	002e7662	137	D2Sound::Sound::ShutdownDirectSound		00514060		
+002e7662	002e76ab	73	D2Sound::Sound::ReleaseEAXInterfaces		00513af0		
+002e76ab	002e76bc	17	D2Sound::GetDirectSoundDevice		00513b50		
+002e76bc	002e76c3	7	D2Sound::GetPrimaryBufferModeFlag		00513b60		
+002e76c3	002e76d5	18	D2Sound::GetSound3DFlag		00513b70		
+002e76d5	002e76e9	20	GetSoundQualityFlag		00513b90		
+002e76e9	002e76fe	21	D2Sound::GetHardwareAccelerationFlag			5	
+002e76fe	002e77fe	256	D2Sound::ToggleEAXEnvironmentPreset		00513bc0		
+002e77fe	002e7bbd	959	D2Sound::Sound::ApplyEAXEnvironment		00513c50		
+002e7bbd	002e7d7b	446	D2Sound::GetDirectSoundErrorString		00513ed0		
+002e7d7b	002e7df1	118	D2Sound::Src::D2SoundFast::InitSoundEffectBuffers		00514db0		
+002e7df1	002e7ed1	224	D2Sound::Src::D2SoundFast::FreeSoundEffectBuffers	D2Sound/Src/D2SoundFast.cpp	00515070		D2Sound/Src/D2SoundFast.cpp
+002e7ed1	002e7fa4	211	D2Sound::Src::D2SoundFast::LoadWavFile	D2Sound/Src/D2SoundFast.cpp	00514e10		D2Sound/Src/D2SoundFast.cpp
+002e7fa4	002e806d	201	D2Sound::Src::D2SoundFast::PlaySoundEffect		00514ec0		D2Sound/Src/D2SoundFast.cpp
+002e806d	002e80b6	73	D2Sound::Src::D2SoundFast::IsAnySoundEffectPlaying		00514fb0		D2Sound/Src/D2SoundFast.cpp
+002e80b6	002e810e	88	D2Sound::Src::D2SoundFast::FadeOutAllSoundEffects		00515020		D2Sound/Src/D2SoundFast.cpp
+002e810e	002e8120	18	D2Sound::Src::D2SoundFast::IsSoundEffectsInitialized		00515060		D2Sound/Src/D2SoundFast.cpp
+002e8120	002e829c	380	D2Sound::Src::D2SoundFast::LoadRegistrySettings		00514b60		
+002e829c	002e82ad	17	D2Sound::Src::D2SoundFast::GetSoundMixer		00514c90		
 002e82ad	002e82f1	68	D2Sound::Src::D2SoundFast::SOUND_SetSoundMixer		00514ca0		
-002e82f1	002e8302	17	D2Sound::Src::D2SoundFast::SOUND_GetMasterVolume		00514cc0		
+002e82f1	002e8302	17	D2Sound::Src::D2SoundFast::GetMasterVolume		00514cc0		
 002e8302	002e8346	68	D2Sound::Src::D2SoundFast::SOUND_SetMasterVolume		00514cd0		
-002e8346	002e8357	17	D2Sound::Src::D2SoundFast::SOUND_GetMusicVolume		00514cf0		
-002e8357	002e839b	68	D2Sound::Src::D2SoundFast::SOUND_SetMusicVolume		00514d00		
-002e839b	002e83ac	17	D2Sound::Src::D2SoundFast::SOUND_GetPositionalBias		00514d20		
-002e83ac	002e83f0	68	D2Sound::Src::D2SoundFast::SOUND_SetPositionalBias		00514d30		
-002e83f0	002e8401	17	D2Sound::Src::D2SoundFast::SOUND_GetNpcSpeech		00514d50		
-002e8401	002e8445	68	D2Sound::Src::D2SoundFast::SOUND_SetNpcSpeech		00514d60		
-002e8445	002e8456	17	D2Sound::Src::D2SoundFast::SOUND_GetOptionsMusic		00514d80		
-002e8456	002e849a	68	D2Sound::Src::D2SoundFast::SOUND_SetOptionsMusic		00514d90		
-002e849a	002e8547	173	D2Sound::Src::D2SoundSmp::SOUNDSMP_CreateSoundThread		00516510		
-002e8547	002e87df	664	D2Sound::Src::D2SoundSmp::D2SOUNDSMP_SoundUpdateThreadProc		00516250		
-002e87df	002e8856	119	D2Sound::Sound::SOUND_StopSoundThread		00515120		
-002e8856	002e8a1a	452	D2Sound::SOUNDSMP_WriteToBuffer		00515180		
-002e8a1a	002e8ac3	169	D2Sound::Src::D2SoundSmp::SOUNDSMP_CheckBufferLost		00515fd0		
-002e8ac3	002e8b38	117	D2Sound::Src::D2SoundSmp::SOUNDSMP_Stop		00515ee0		D2Sound/Src/D2SoundSmp.cpp
-002e8b38	002e8c21	233	D2Sound::SOUNDSMP_ClearBuffer		00515300		D2Sound/Src/D2SoundSmp.cpp
+002e8346	002e8357	17	D2Sound::Src::D2SoundFast::GetMusicVolume		00514cf0		
+002e8357	002e839b	68	D2Sound::Src::D2SoundFast::SetMusicVolume		00514d00		
+002e839b	002e83ac	17	D2Sound::Src::D2SoundFast::GetPositionalBias		00514d20		
+002e83ac	002e83f0	68	D2Sound::Src::D2SoundFast::SetPositionalBias		00514d30		
+002e83f0	002e8401	17	D2Sound::Src::D2SoundFast::GetNpcSpeech		00514d50		
+002e8401	002e8445	68	D2Sound::Src::D2SoundFast::SetNpcSpeech		00514d60		
+002e8445	002e8456	17	D2Sound::Src::D2SoundFast::GetOptionsMusic		00514d80		
+002e8456	002e849a	68	D2Sound::Src::D2SoundFast::SetOptionsMusic		00514d90		
+002e849a	002e8547	173	D2Sound::Src::D2SoundSmp::CreateSoundThread		00516510		
+002e8547	002e87df	664	D2Sound::Src::D2SoundSmp::SoundUpdateThreadProc		00516250		
+002e87df	002e8856	119	D2Sound::Sound::StopSoundThread		00515120		
+002e8856	002e8a1a	452	D2Sound::WriteToBuffer		00515180		
+002e8a1a	002e8ac3	169	D2Sound::Src::D2SoundSmp::CheckBufferLost		00515fd0		
+002e8ac3	002e8b38	117	D2Sound::Src::D2SoundSmp::Stop		00515ee0		D2Sound/Src/D2SoundSmp.cpp
+002e8b38	002e8c21	233	D2Sound::ClearBuffer		00515300		D2Sound/Src/D2SoundSmp.cpp
 002e8c21	002e8cf1	208	D2Sound::Src::D2SoundSmp::CallSounds	D2Sound/Src/D2SoundSmp.cpp	00515530		D2Sound/Src/D2SoundSmp.cpp
-002e8cf1	002e8db5	196	D2Sound::SOUNDSMP_CreateSoundBuffer		005153c0		
-002e8db5	002e8e43	142	D2Sound::Src::D2SoundSmp::SOUNDSMP_Destroy	D2Sound/Src/D2SoundSmp.cpp	005160d0		D2Sound/Src/D2SoundSmp.cpp
-002e8e43	002e8e7e	59	D2Sound::Src::D2SoundSmp::SOUNDSMP_ReleaseInterfaces		00516070		D2Sound/Src/D2SoundSmp.cpp
-002e8e7e	002e8f8c	270	D2Sound::Src::D2SoundSmp::SOUNDSMP_Reset		00516140		D2Sound/Src/D2SoundSmp.cpp
-002e8f8c	002e9049	189	D2Sound::Src::D2SoundSmp::SOUNDSMP_SetPan		00515890		D2Sound/Src/D2SoundSmp.cpp
-002e9049	002e908e	69	D2Sound::D2SoundSmp::SOUNDSMP_SetEaxObstruction		00515a90		D2Sound/Src/D2SoundSmp.cpp
-002e908e	002e9163	213	D2Sound::Src::D2SoundSmp::SOUNDSMP_SetVolume		005157b0		D2Sound/Src/D2SoundSmp.cpp
-002e9163	002e9263	256	D2Sound::Src::D2SoundSmp::SOUNDSMP_LoadWavDataIntoBuffer		005155d0		D2Sound/Src/D2SoundSmp.cpp
-002e9263	002e92f2	143	D2Sound::Src::D2SoundSmp::SOUNDSMP_Play		005156a0		D2Sound/Src/D2SoundSmp.cpp
-002e92f2	002e937a	136	D2Sound::Src::D2SoundSmp::SOUNDSMP_CancelStream		00515e40		D2Sound/Src/D2SoundSmp.cpp
-002e937a	002e93bd	67	D2Sound::Src::D2SoundSmp::SOUNDSMP_IsPlaying		00515710		D2Sound/Src/D2SoundSmp.cpp
-002e93bd	002e9432	117	D2Sound::Src::D2SoundSmp::SOUNDSMP_GetStatus		00515740		D2Sound/Src/D2SoundSmp.cpp
-002e9432	002e9470	62	D2Sound::D2SoundSmp::SOUNDSMP_GetVolume		00515860		D2Sound/Src/D2SoundSmp.cpp
-002e9470	002e94ae	62	D2Sound::Src::D2SoundSmp::SOUNDSMP_Set3DPosition			9	D2Sound/Src/D2SoundSmp.cpp
-002e94ae	002e9536	136	D2Sound::Src::D2SoundSmp::SOUNDSMP_GetStreamProgress		005159b0		D2Sound/Src/D2SoundSmp.cpp
-002e9536	002e9579	67	D2Sound::Src::D2SoundSmp::SOUNDSMP_SetFrequency		00515a30		D2Sound/Src/D2SoundSmp.cpp
-002e9579	002e95bc	67	D2Sound::Src::D2SoundSmp::SOUNDSMP_SetMinDistance		00515a60		D2Sound/Src/D2SoundSmp.cpp
-002e95bc	002e95f4	56	D2Sound::Src::D2SoundSmp::SOUNDSMP_SetEaxRoomLevel			2	D2Sound/Src/D2SoundSmp.cpp
-002e95f4	002e9639	69	D2Sound::Src::D2SoundSmp::SOUNDSMP_IsStreaming		00515c30		D2Sound/Src/D2SoundSmp.cpp
-002e9639	002e96c6	141	D2Sound::Src::D2SoundSmp::CleanupSoundBuffer		00515f50		D2Sound/Src/D2SoundSmp.cpp
-002e96c6	002e96e5	31	D2Sound::Src::D2SoundSmp::SOUNDSMP_GetEffectiveVolume		00515d60		D2Sound/Src/D2SoundSmp.cpp
-002e96e5	002e9778	147	D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume		00515ce0		D2Sound/Src/D2SoundSmp.cpp
-002e9778	002e97f7	127	D2Sound::Src::D2SoundSmp::SOUNDSMP_StartFade		00515c60		
-002e97f7	002e98dc	229	D2Sound::Src::D2SoundSmp::SOUNDSMP_OpenAndStreamFile		00515d70		
-002e98dc	002e9921	69	D2Sound::Sound::SOUND_InitMusicBuffer		00514780		
-002e9921	002e9952	49	D2Sound::Sound::SOUND_FreeMusicBuffer		005147b0		D2Sound/Src/D2SoundStrm.cpp
+002e8cf1	002e8db5	196	D2Sound::sCreateSoundBuffer		005153c0		
+002e8db5	002e8e43	142	D2Sound::Src::D2SoundSmp::Free	D2Sound/Src/D2SoundSmp.cpp	005160d0		D2Sound/Src/D2SoundSmp.cpp
+002e8e43	002e8e7e	59	D2Sound::Src::D2SoundSmp::sReleaseInterfaces		00516070		D2Sound/Src/D2SoundSmp.cpp
+002e8e7e	002e8f8c	270	D2Sound::Src::D2SoundSmp::D2SoundSmpReset		00516140		D2Sound/Src/D2SoundSmp.cpp
+002e8f8c	002e9049	189	D2Sound::Src::D2SoundSmp::SetPan		00515890		D2Sound/Src/D2SoundSmp.cpp
+002e9049	002e908e	69	D2Sound::D2SoundSmp::SetEaxObstruction		00515a90		D2Sound/Src/D2SoundSmp.cpp
+002e908e	002e9163	213	D2Sound::Src::D2SoundSmp::SetVolume		005157b0		D2Sound/Src/D2SoundSmp.cpp
+002e9163	002e9263	256	D2Sound::Src::D2SoundSmp::LoadWavDataIntoBuffer		005155d0		D2Sound/Src/D2SoundSmp.cpp
+002e9263	002e92f2	143	D2Sound::Src::D2SoundSmp::Play		005156a0		D2Sound/Src/D2SoundSmp.cpp
+002e92f2	002e937a	136	D2Sound::Src::D2SoundSmp::CancelStream		00515e40		D2Sound/Src/D2SoundSmp.cpp
+002e937a	002e93bd	67	D2Sound::Src::D2SoundSmp::IsPlaying		00515710		D2Sound/Src/D2SoundSmp.cpp
+002e93bd	002e9432	117	D2Sound::Src::D2SoundSmp::GetStatus		00515740		D2Sound/Src/D2SoundSmp.cpp
+002e9432	002e9470	62	D2Sound::D2SoundSmp::GetVolume		00515860		D2Sound/Src/D2SoundSmp.cpp
+002e9470	002e94ae	62	D2Sound::Src::D2SoundSmp::Set3DPosition			9	D2Sound/Src/D2SoundSmp.cpp
+002e94ae	002e9536	136	D2Sound::Src::D2SoundSmp::GetStreamProgress		005159b0		D2Sound/Src/D2SoundSmp.cpp
+002e9536	002e9579	67	D2Sound::Src::D2SoundSmp::SetFrequency		00515a30		D2Sound/Src/D2SoundSmp.cpp
+002e9579	002e95bc	67	D2Sound::Src::D2SoundSmp::SetMinDistance		00515a60		D2Sound/Src/D2SoundSmp.cpp
+002e95bc	002e95f4	56	D2Sound::Src::D2SoundSmp::SetEaxRoomLevel			2	D2Sound/Src/D2SoundSmp.cpp
+002e95f4	002e9639	69	D2Sound::Src::D2SoundSmp::IsStreaming		00515c30		D2Sound/Src/D2SoundSmp.cpp
+002e9639	002e96c6	141	D2Sound::Src::D2SoundSmp::FreeSoundBuffer		00515f50		D2Sound/Src/D2SoundSmp.cpp
+002e96c6	002e96e5	31	D2Sound::Src::D2SoundSmp::GetEffectiveVolume		00515d60		D2Sound/Src/D2SoundSmp.cpp
+002e96e5	002e9778	147	D2Sound::Src::D2SoundSmp::SetGlobalVolume		00515ce0		D2Sound/Src/D2SoundSmp.cpp
+002e9778	002e97f7	127	D2Sound::Src::D2SoundSmp::StartFade		00515c60		
+002e97f7	002e98dc	229	D2Sound::Src::D2SoundSmp::OpenAndStreamFile		00515d70		
+002e98dc	002e9921	69	D2Sound::Sound::InitMusicBuffer		00514780		
+002e9921	002e9952	49	D2Sound::Sound::FreeMusicBuffer		005147b0		D2Sound/Src/D2SoundStrm.cpp
 002e9952	002e99e9	151	D2Sound::D2SoundStrm::SOUNDSTRM_PlayMusicFile			0	D2Sound/Src/D2SoundStrm.cpp
 002e99e9	002e9a28	63	D2Sound::Src::D2SoundFast::SOUND_StopMusic		00514930		
-002e9a28	002e9a73	75	D2Sound::Src::D2SoundFast::SOUND_SetMusicEnabled		005148f0		
+002e9a28	002e9a73	75	D2Sound::Src::D2SoundFast::SetMusicEnabled		005148f0		
 002e9a73	002e9ac4	81	D2Sound::Src::D2SoundFast::SOUND_FadeOutMusic		00514960		
-002e9ac4	002e9af1	45	D2Sound::Src::D2SoundFast::SOUND_IsAmbientStreaming		00514840		
-002e9af1	002e9c5b	362	D2Sound::Src::D2SoundFast::SOUND_PlayNextAmbientSound		00514990		
-002e9c5b	002e9cce	115	D2Sound::Src::D2SoundFast::SOUND_GetAmbientSoundEntry		00514710		
-002e9cce	002e9cdf	17	D2Sound::Src::D2SoundFast::SOUND_GetMusicEnabled		00514920		
-002e9cdf	002e9d7d	158	D2Sound::Src::D2SoundSmp::SOUNDSMP_ClampVolume		005165f0		
-002e9d7d	002e9dc9	76	D2Sound::Src::D2SoundSmp::SOUNDSMP_InitWaveFormat		00516720		
-002e9dc9	002e9e9f	214	D2Sound::Src::D2SoundSmp::SOUNDSMP_ParseWavHeader		00516760		
-002e9e9f	002e9ee5	70	D2Sound::Src::D2SoundSmp::SOUNDSMP_FindWavChunk		005166d0		
+002e9ac4	002e9af1	45	D2Sound::Src::D2SoundFast::IsAmbientStreaming		00514840		
+002e9af1	002e9c5b	362	D2Sound::Src::D2SoundFast::PlayNextAmbientSound		00514990		
+002e9c5b	002e9cce	115	D2Sound::Src::D2SoundFast::sGetAmbientSoundEntry		00514710		
+002e9cce	002e9cdf	17	D2Sound::Src::D2SoundFast::GetMusicEnabled		00514920		
+002e9cdf	002e9d7d	158	D2Sound::Src::D2SoundSmp::ClampVolume		005165f0		
+002e9d7d	002e9dc9	76	D2Sound::Src::D2SoundSmp::InitWaveFormat		00516720		
+002e9dc9	002e9e9f	214	D2Sound::Src::D2SoundSmp::ParseWavHeader		00516760		
+002e9e9f	002e9ee5	70	D2Sound::Src::D2SoundSmp::sFindWavChunk		005166d0		
 002e9ee5	002e9ffc	279	D2Sound::SOUND_ComputeVolumeAndPanFromPosition		00516830		
-002e9ffc	002ea056	90	D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Alloc	D2Sound/Src/D2SoundUtil.cpp	00516950		D2Sound/Src/D2SoundUtil.cpp
-002ea056	002ea0b9	99	D2Sound::D2SoundUntil::SOUND_sD2SoundSmp_Free	D2Sound/Src/D2SoundUtil.cpp	00516980		D2Sound/Src/D2SoundUtil.cpp
-002ea0b9	002ea0da	33	D2Sound::D2SoundUntil::SOUNDUTIL_FindInLinkedList		005169d0		D2Sound/Src/D2SoundUtil.cpp
+002e9ffc	002ea056	90	D2Sound::D2SoundUntil::D2SoundSmpAlloc	D2Sound/Src/D2SoundUtil.cpp	00516950		D2Sound/Src/D2SoundUtil.cpp
+002ea056	002ea0b9	99	D2Sound::D2SoundUntil::D2SoundSmpFree	D2Sound/Src/D2SoundUtil.cpp	00516980		D2Sound/Src/D2SoundUtil.cpp
+002ea0b9	002ea0da	33	D2Sound::D2SoundUntil::FindInLinkedList		005169d0		D2Sound/Src/D2SoundUtil.cpp
 002ea0da	002ea100	38	D2Sound::D2SoundUtil::SOUND_FreeAllSoundSmps			1	D2Sound/Src/D2SoundUtil.cpp
-002ea100	002ea169	105	D2Sound::D2SoundUntil::SOUNDUTIL_AppendToLinkedList	D2Sound/Src/D2SoundUtil.cpp	00516a70		D2Sound/Src/D2SoundUtil.cpp
+002ea100	002ea169	105	D2Sound::D2SoundUntil::AppendToLinkedList	D2Sound/Src/D2SoundUtil.cpp	00516a70		D2Sound/Src/D2SoundUtil.cpp
 002ea169	002ea270	263	Fog::Src::AsyncData::AllocAsyncData	Fog/Src/AsyncData.cpp	0040a390		Fog/Src/AsyncData.cpp
 002ea270	002ea315	165	Fog::Src::AsyncData::FreeAsyncData	Fog/Src/AsyncData.cpp	0040a440		Fog/Src/AsyncData.cpp
 002ea315	002ea3c8	179	Fog::Src::AsyncData::CancelAndCleanup	Fog/Src/AsyncData.cpp	0040a4c0		Fog/Src/AsyncData.cpp

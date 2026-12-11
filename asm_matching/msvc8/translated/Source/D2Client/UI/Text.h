@@ -53,8 +53,8 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ScreenMessageListStrc {
 #ifndef D2_DEFINED_D2TextBoxStrc
 #define D2_DEFINED_D2TextBoxStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2TextBoxStrc {
-    /* 0x00 */ struct D2TextLineStrc * pLineList; // head of the 8-byte line nodes {WCHAR *pwszLine; next} from TEXT_ParseMultilineString / D2WINFONT_WordWrapString; freed by TEXT_FreeTextLineList
-    /* 0x04 */ int nLineCount; // line count written by TEXT_ParseMultilineString / D2WINFONT_WordWrapString
+    /* 0x00 */ struct D2TextLineStrc * pLineList; // head of the 8-byte line nodes {WCHAR *pwszLine; next} from TEXT_ParseMultilineString / WordWrapString; freed by TEXT_FreeTextLineList
+    /* 0x04 */ int nLineCount; // line count written by TEXT_ParseMultilineString / WordWrapString
     /* 0x08 */ int unk0x08; // zeroed by TEXT_RecalcTextBoxDimensions
     /* 0x0C */ int nScrollRateCopy; // TEXT_RecalcTextBoxDimensions copies nScrollRate here (+8 is zeroed beside it)
     /* 0x10 */ uint16_t nWidth; // widest line + 0x14 (TEXT_RecalcTextBoxDimensions), 0x145 before the recalc
@@ -82,7 +82,7 @@ struct D2TextLineStrc {
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct ScreenMessage_t {
     /* 0x00 */ uint16_t * apwszLines[6]; // Array of up to 6 wide string pointers (one per display line)
     /* 0x18 */ uint16_t nLineCount; // Number of active lines in apwszLines
-    /* 0x1A */ int color; // text colour passed to DRAW_text; TEXT_AllocScreenMessage copies the dword at +0x1a
+    /* 0x1A */ int color; // text colour passed to D2WinFontDrawText; TEXT_AllocScreenMessage copies the dword at +0x1a
     /* 0x1E */ uint32_t dwMessageExpiration; // tick when the message expires; set to GetTickCount()+10000
     /* 0x22 */ struct ScreenMessage_t * pNext; // next message; every list walk reads +0x22
 }; __pragma(pack(pop)) D2_PACKED_END

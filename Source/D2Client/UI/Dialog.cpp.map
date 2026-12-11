@@ -904,7 +904,7 @@
         "DrawImage",
         "SetAndReturnLastFont",
         "UI_GetCursorIconDC6",
-        "DRAW_text",
+        "D2WinFontDrawText",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1001,7 +1001,7 @@
       "calledFunctions": [
         "DIALOG_CenterStringLine",
         "SetAndReturnLastFont",
-        "DRAW_text0"
+        "DrawText0"
       ],
       "usedTypes": [
         "D2DialogStrc",
@@ -1032,7 +1032,7 @@
       "calledFunctions": [
         "DIALOG_RecalculateLayout",
         "SetAndReturnLastFont",
-        "DRAW_text0",
+        "DrawText0",
         "DIALOG_CenterStringLine",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

@@ -4,7 +4,7 @@
   "file": "Source/D2Win/Src/D2WinMain.cpp",
   "functions": [
     {
-      "name": "D2WINMAIN_ClearCurrentRenderedFunctions",
+      "name": "ClearCurrentRenderedFuncs",
       "address": "004f5020",
       "lines": [
         {
@@ -14,12 +14,12 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WINMAIN_ClearCurrentRenderedFunctions"
+        "ClearCurrentRenderedFuncs"
       ],
       "dh": "62392b61"
     },
     {
-      "name": "D2WINMAIN_SetBackgroundDC6",
+      "name": "SetBackgroundDC6",
       "address": "004f9140",
       "lines": [
         {
@@ -29,7 +29,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WINMAIN_SetBackgroundDC6"
+        "SetBackgroundDC6"
       ],
       "usedTypes": [
         "DC6"
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "name": "D2WINMAIN_SetCursorDC6",
+      "name": "SetCursorDC6",
       "address": "004f9160",
       "lines": [
         {
@@ -53,7 +53,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WINMAIN_SetCursorDC6"
+        "SetCursorDC6"
       ],
       "usedTypes": [
         "DC6"
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "name": "D2WINMAIN_SetExitCallback",
+      "name": "SetExitCallback",
       "address": "004f9180",
       "lines": [
         {
@@ -77,7 +77,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WINMAIN_SetExitCallback"
+        "SetExitCallback"
       ],
       "usedTypes": [
         "pfnVoidNoArgCallback"
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "name": "D2WINMAIN_ClearMessageLoopFlag",
+      "name": "ClearMessageLoopFlag",
       "address": "004f9190",
       "lines": [
         {
@@ -101,12 +101,12 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "dh": "8ebfd98c"
     },
     {
-      "name": "D2WINMAIN_SetControlField4",
+      "name": "SetControlField4",
       "address": "004f91a0",
       "lines": [
         {
@@ -116,7 +116,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WINMAIN_SetControlField4"
+        "SetControlField4"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -135,7 +135,7 @@
       ]
     },
     {
-      "name": "D2WINMAIN_SetFocusedControl",
+      "name": "SetFocusedControl",
       "address": "004f91c0",
       "lines": [
         {
@@ -145,8 +145,8 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WINMAIN_SetFocusedControl",
-        "D2WINEDITBOX_ClearSelection"
+        "SetFocusedControl",
+        "ClearSelection"
       ],
       "usedTypes": [
         "D2ControlStrc"
@@ -160,7 +160,7 @@
       ]
     },
     {
-      "name": "FORMS_GetFormTextAndEditBox",
+      "name": "FormsGetFormTextAndEditBox",
       "address": "004f9200",
       "lines": [
         {
@@ -170,7 +170,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "FORMS_GetFormTextAndEditBox"
+        "FormsGetFormTextAndEditBox"
       ],
       "usedTypes": [
         "D2WinEditBox"
@@ -178,7 +178,7 @@
       "dh": "ab1d2f10"
     },
     {
-      "name": "FORMS_AddControlToGlobalList",
+      "name": "FormsAddControlToGlobalList",
       "address": "004f9210",
       "lines": [
         {
@@ -188,7 +188,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "FORMS_AddControlToGlobalList"
+        "FormsAddControlToGlobalList"
       ],
       "usedTypes": [
         "D2ControlStrc"
@@ -202,7 +202,7 @@
       ]
     },
     {
-      "name": "FORMS_AppendFormToDestroyQueue",
+      "name": "FormsAppendFormToDestroyQueue",
       "address": "004f9250",
       "lines": [
         {
@@ -212,7 +212,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "FORMS_AppendFormToDestroyQueue"
+        "FormsAppendFormToDestroyQueue"
       ],
       "usedTypes": [
         "D2ControlStrc"
@@ -226,7 +226,7 @@
       ]
     },
     {
-      "name": "D2WINMAIN_FreeLeadingFormControls",
+      "name": "FreeLeadingFormControls",
       "address": "004f9290",
       "lines": [
         {
@@ -236,13 +236,13 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WINMAIN_FreeLeadingFormControls",
+        "FreeLeadingFormControls",
         "FreeClientMemory"
       ],
       "dh": "a7154c9e"
     },
     {
-      "name": "FORMS_DestroyControl",
+      "name": "FormsFreeControl",
       "address": "004f9310",
       "lines": [
         {
@@ -252,8 +252,8 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "FORMS_DestroyControl",
-        "FORMS_AppendFormToDestroyQueue"
+        "FormsFreeControl",
+        "FormsAppendFormToDestroyQueue"
       ],
       "usedTypes": [
         "D2ControlStrc"
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "name": "FORMS_CreateAnyForm",
+      "name": "FormsCreateAnyForm",
       "address": "004f93c0",
       "lines": [
         {
@@ -277,7 +277,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "FORMS_CreateAnyForm",
+        "FormsCreateAnyForm",
         "D2WinEditBox",
         "D2WinImage",
         "D2WinAnimImage",
@@ -289,7 +289,7 @@
         "D2WinSmack",
         "D2WinProgressBar",
         "D2WinAccountList",
-        "D2WINIMAGE_CreateImageEx"
+        "CreateImageEx"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -306,7 +306,7 @@
       ]
     },
     {
-      "name": "FORMS_DestroyAnyForm",
+      "name": "FormsFreeAnyForm",
       "address": "004f95c0",
       "lines": [
         {
@@ -316,19 +316,19 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "FORMS_DestroyAnyForm",
-        "FORMS_DestroyD2WinEditBox",
-        "FORMS_DestroyD2WinImage",
-        "FORMS_DestroyD2WinAnimImage",
-        "FORMS_DestroyD2WinTextBox",
-        "FORMS_DestroyD2WinScrollbar",
-        "FORMS_DestroyD2WinButton",
-        "FORMS_DestroyD2WinList",
-        "FORMS_DestroyD2WinTimer",
-        "FORMS_DestroyD2WinSmack",
-        "FORMS_DestroyD2WinProgressBar",
-        "FORMS_DestroyD2WinAccountList",
-        "FORMS_DestroyD2WinImageEx"
+        "FormsFreeAnyForm",
+        "FormsFreeD2WinEditBox",
+        "FormsFreeD2WinImage",
+        "FormsFreeD2WinAnimImage",
+        "FormsFreeD2WinTextBox",
+        "FormsFreeD2WinScrollbar",
+        "FormsFreeD2WinButton",
+        "FormsFreeD2WinList",
+        "FormsFreeD2WinTimer",
+        "FormsFreeD2WinSmack",
+        "FormsFreeD2WinProgressBar",
+        "FormsFreeD2WinAccountList",
+        "FormsFreeD2WinImageEx"
       ],
       "usedTypes": [
         "D2ControlStrc *",
@@ -343,7 +343,7 @@
       ]
     },
     {
-      "name": "D2WINMAIN_SetControlVisible",
+      "name": "SetControlVisible",
       "address": "004f96f0",
       "lines": [
         {
@@ -353,7 +353,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WINMAIN_SetControlVisible"
+        "SetControlVisible"
       ],
       "usedTypes": [
         "D2ControlStrc"
@@ -371,7 +371,7 @@
       ]
     },
     {
-      "name": "D2WINMAIN_GetControlVisible",
+      "name": "GetControlVisible",
       "address": "004f9710",
       "lines": [
         {
@@ -381,7 +381,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WINMAIN_GetControlVisible",
+        "GetControlVisible",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -399,7 +399,7 @@
       ]
     },
     {
-      "name": "D2WINMAIN_SetControlActive",
+      "name": "SetControlActive",
       "address": "004f9740",
       "lines": [
         {
@@ -409,7 +409,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WINMAIN_SetControlActive",
+        "SetControlActive",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -431,7 +431,7 @@
       ]
     },
     {
-      "name": "D2WINMAIN_IsControlActive",
+      "name": "IsControlActive",
       "address": "004f9780",
       "lines": [
         {
@@ -441,7 +441,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WINMAIN_IsControlActive",
+        "IsControlActive",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -458,7 +458,7 @@
       ]
     },
     {
-      "name": "D2WINMAIN_TestMouseInRect",
+      "name": "TestMouseInRect",
       "address": "004f97b0",
       "lines": [
         {
@@ -468,7 +468,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WINMAIN_TestMouseInRect"
+        "TestMouseInRect"
       ],
       "usedTypes": [
         "RECT"
@@ -482,7 +482,7 @@
       ]
     },
     {
-      "name": "FORMS_GetFormTextAndEditBox_Unref_004f97d0",
+      "name": "FormsGetFormTextAndEditBox2",
       "address": "004f97d0",
       "lines": [
         {
@@ -492,7 +492,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "FORMS_GetFormTextAndEditBox_Unref_004f97d0"
+        "FormsGetFormTextAndEditBox2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -520,7 +520,7 @@
       "dh": "29e025eb"
     },
     {
-      "name": "DRAW_UI_Sprites",
+      "name": "DrawUISprites",
       "address": "004f9870",
       "lines": [
         {
@@ -530,13 +530,13 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "DRAW_UI_Sprites",
-        "D2COMP_GetCompositeUnitListHead",
-        "D2COMP_GetNextCompositeUnit",
-        "D2COMP_DrawUnitShadow",
-        "D2COMP_DrawCompositeUnit",
-        "D2COMP_DrawUnitNameAndTitle",
-        "DRAW_OOG_ChannelPlayers"
+        "DrawUISprites",
+        "GetCompositeUnitListHead",
+        "GetNextCompositeUnit",
+        "DrawUnitShadow",
+        "DrawCompositeUnit",
+        "DrawUnitNameAndTitle",
+        "DrawOOGChannelPlayers"
       ],
       "usedTypes": [
         "D2CharSelCompStrc"
@@ -544,7 +544,7 @@
       "dh": "5ec3779a"
     },
     {
-      "name": "RENDERER_DrawOutOfGameScene",
+      "name": "RendererDrawOutOfGameScene",
       "address": "004f98e0",
       "lines": [
         {
@@ -554,18 +554,18 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "RENDERER_DrawOutOfGameScene",
+        "RendererDrawOutOfGameScene",
         "EndCutSceneReturnSceneState",
         "GetScreenSize",
         "BeginScene",
         "ClearScreen",
         "memset",
         "DrawImage",
-        "DRAW_UI_Sprites",
+        "DrawUISprites",
         "DrawSolidRectAlpha",
         "DrawCursorOOG",
         "EndScene",
-        "D2WINMAIN_FreeLeadingFormControls"
+        "FreeLeadingFormControls"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -613,7 +613,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004f9b30",
+      "name": "IsControlInFormList",
       "address": "004f9b30",
       "lines": [
         {
@@ -623,7 +623,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "Unreferenced_004f9b30"
+        "IsControlInFormList"
       ],
       "usedTypes": [
         "D2ControlStrc"
@@ -637,7 +637,7 @@
       ]
     },
     {
-      "name": "INPUT_FormKeyHandler",
+      "name": "InputFormKeyHandler",
       "address": "004f9b60",
       "lines": [
         {
@@ -647,8 +647,8 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "INPUT_FormKeyHandler",
-        "D2WINEDITBOX_HandleKeyPress",
+        "InputFormKeyHandler",
+        "HandleKeyPress",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -665,7 +665,7 @@
       ]
     },
     {
-      "name": "INPUT_FormKeyDownHandler",
+      "name": "InputFormKeyDownHandler",
       "address": "004f9bf0",
       "lines": [
         {
@@ -675,8 +675,8 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "INPUT_FormKeyDownHandler",
-        "D2WINEDITBOX_HandleKeyDown",
+        "InputFormKeyDownHandler",
+        "HandleKeyDown",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -693,7 +693,7 @@
       ]
     },
     {
-      "name": "INPUT_CtrlKeyDown",
+      "name": "InputCtrlKeyDown",
       "address": "004f9c80",
       "lines": [
         {
@@ -703,7 +703,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "INPUT_CtrlKeyDown",
+        "InputCtrlKeyDown",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -718,7 +718,7 @@
       ]
     },
     {
-      "name": "INPUT_CtrlKeyUp",
+      "name": "InputCtrlKeyUp",
       "address": "004f9ca0",
       "lines": [
         {
@@ -728,7 +728,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "INPUT_CtrlKeyUp",
+        "InputCtrlKeyUp",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -743,7 +743,7 @@
       ]
     },
     {
-      "name": "D2WIN_HandleSystemCommand",
+      "name": "HandleSystemCommand",
       "address": "004f9cc0",
       "lines": [
         {
@@ -753,7 +753,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WIN_HandleSystemCommand",
+        "HandleSystemCommand",
         "IsFullscreen",
         "GetHwnd",
         "GetResolutionMode",
@@ -779,7 +779,7 @@
       ]
     },
     {
-      "name": "D2WIN_HandleActivation",
+      "name": "HandleActivation",
       "address": "004f9f20",
       "lines": [
         {
@@ -789,12 +789,12 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WIN_HandleActivation",
-        "SOUND_GetMusicVolume",
+        "HandleActivation",
+        "GetMusicVolume",
         "OnActivationChange",
         "GetErrorState",
-        "D2WINPALETTE_SetPaletteIndex",
-        "SOUND_SetMusicVolume",
+        "SetPaletteIndex",
+        "SetMusicVolume",
         "CheckCutScene",
         "EndCutSceneReturnSceneState"
       ],
@@ -811,7 +811,7 @@
       ]
     },
     {
-      "name": "D2WIN_SaveScreenshotToFile",
+      "name": "sSaveScreenshotToFile",
       "address": "004f9fb0",
       "lines": [
         {
@@ -821,7 +821,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WIN_SaveScreenshotToFile",
+        "sSaveScreenshotToFile",
         "sprintf",
         "CreateFileAThunk",
         "Win32CloseHandle",
@@ -853,7 +853,7 @@
       ]
     },
     {
-      "name": "D2WIN_TakeThrottledScreenshot",
+      "name": "TakeThrottledScreenshot",
       "address": "004fa0c0",
       "lines": [
         {
@@ -863,12 +863,12 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WIN_TakeThrottledScreenshot",
+        "TakeThrottledScreenshot",
         "GetTickCount",
         "GetScreenSize",
         "AllocClientMemory",
         "GetBackBuffer",
-        "D2WIN_SaveScreenshotToFile",
+        "sSaveScreenshotToFile",
         "FreeClientMemory"
       ],
       "dh": "ec96c758",
@@ -880,7 +880,7 @@
       ]
     },
     {
-      "name": "D2WIN_ToggleMusicOptions",
+      "name": "ToggleMusicOptions",
       "address": "004fa160",
       "lines": [
         {
@@ -890,12 +890,12 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WIN_ToggleMusicOptions",
-        "SOUND_IsSoundEffectsInitialized",
-        "SOUND_GetOptionsMusic",
-        "SOUND_SetMusicEnabled",
+        "ToggleMusicOptions",
+        "IsSoundEffectsInitialized",
+        "GetOptionsMusic",
+        "SetMusicEnabled",
         "SOUND_FadeOutMusic",
-        "SOUND_SetOptionsMusic"
+        "SetOptionsMusic"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc"
@@ -909,7 +909,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004fa1b0",
+      "name": "IsPointInControl",
       "address": "004fa1b0",
       "lines": [
         {
@@ -919,7 +919,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "Unreferenced_004fa1b0"
+        "IsPointInControl"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -938,7 +938,7 @@
       ]
     },
     {
-      "name": "D2WIN_FindClosestControlToMouse",
+      "name": "FindClosestControlToMouse",
       "address": "004fa200",
       "lines": [
         {
@@ -948,7 +948,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WIN_FindClosestControlToMouse"
+        "FindClosestControlToMouse"
       ],
       "usedTypes": [
         "D2ControlStrc"
@@ -966,7 +966,7 @@
       ]
     },
     {
-      "name": "INPUT_FormMouseWheel",
+      "name": "InputFormMouseWheel",
       "address": "004fa340",
       "lines": [
         {
@@ -976,12 +976,12 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "INPUT_FormMouseWheel",
-        "D2WINPOPUP_IsActiveAndVisible",
-        "D2WINSCROLLBAR_GetMaxValue",
-        "D2WIN_FindClosestControlToMouse",
-        "D2WINSCROLLBAR_HandleMouseWheel",
-        "D2WINBUTTON_HandleMouseWheel",
+        "InputFormMouseWheel",
+        "IsActiveAndVisible",
+        "GetMaxValue",
+        "FindClosestControlToMouse",
+        "HandleMouseWheel",
+        "HandleMouseWheel",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
@@ -999,7 +999,7 @@
       ]
     },
     {
-      "name": "D2WINMAIN_SetCursorVisible",
+      "name": "SetCursorVisible",
       "address": "004fa410",
       "lines": [
         {
@@ -1009,7 +1009,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WINMAIN_SetCursorVisible"
+        "SetCursorVisible"
       ],
       "dh": "cfe1fa9e",
       "paramStorage": [
@@ -1049,7 +1049,7 @@
       ]
     },
     {
-      "name": "CONTROL_SetEscapeButton",
+      "name": "ControlSetEscapeButton",
       "address": "004fa450",
       "lines": [
         {
@@ -1059,7 +1059,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "CONTROL_SetEscapeButton"
+        "ControlSetEscapeButton"
       ],
       "usedTypes": [
         "D2ControlStrc"
@@ -1073,7 +1073,7 @@
       ]
     },
     {
-      "name": "D2WINMAIN_IsMouseButtonDown",
+      "name": "IsMouseButtonDown",
       "address": "004fa460",
       "lines": [
         {
@@ -1083,7 +1083,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WINMAIN_IsMouseButtonDown"
+        "IsMouseButtonDown"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1091,7 +1091,7 @@
       "dh": "d969537d"
     },
     {
-      "name": "FORMS_SetGlobalFormImage",
+      "name": "FormsSetGlobalFormImage",
       "address": "004fa470",
       "lines": [
         {
@@ -1101,7 +1101,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "FORMS_SetGlobalFormImage"
+        "FormsSetGlobalFormImage"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -1120,7 +1120,7 @@
       ]
     },
     {
-      "name": "CONTROL_GetType",
+      "name": "ControlGetType",
       "address": "004fa490",
       "lines": [
         {
@@ -1130,7 +1130,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "CONTROL_GetType"
+        "ControlGetType"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -1145,7 +1145,7 @@
       ]
     },
     {
-      "name": "D2WINMAIN_GetFormImage",
+      "name": "GetFormImage",
       "address": "004fa4b0",
       "lines": [
         {
@@ -1155,7 +1155,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WINMAIN_GetFormImage"
+        "GetFormImage"
       ],
       "usedTypes": [
         "D2ControlStrc"
@@ -1163,7 +1163,7 @@
       "dh": "de7ba827"
     },
     {
-      "name": "D2WIN_HandleCursorHide",
+      "name": "HandleCursorHide",
       "address": "004fa4c0",
       "lines": [
         {
@@ -1173,7 +1173,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WIN_HandleCursorHide",
+        "HandleCursorHide",
         "UpdateOSCursorVisibilty"
       ],
       "usedTypes": [
@@ -1188,7 +1188,7 @@
       ]
     },
     {
-      "name": "D2WIN_HandleMouseLeave",
+      "name": "HandleMouseLeave",
       "address": "004fa4f0",
       "lines": [
         {
@@ -1198,7 +1198,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WIN_HandleMouseLeave",
+        "HandleMouseLeave",
         "UpdateOSCursorVisibilty"
       ],
       "usedTypes": [
@@ -1213,7 +1213,7 @@
       ]
     },
     {
-      "name": "D2GFX_PreSetupBeforeCreatingWindow",
+      "name": "PreSetupBeforeCreatingWindow",
       "address": "004fa520",
       "lines": [
         {
@@ -1223,7 +1223,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2GFX_PreSetupBeforeCreatingWindow",
+        "PreSetupBeforeCreatingWindow",
         "SetCompressedDataGlobalAndSaveItToRegistry",
         "Init"
       ],
@@ -1262,11 +1262,11 @@
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
         "FreeInGameGFX",
-        "D2WINMAIN_FreeLeadingFormControls",
-        "D2WINLIST_FreePentSpinCursor",
-        "D2WINFONT_FreeFontCache",
+        "FreeLeadingFormControls",
+        "FreePentSpinCursor",
+        "FreeFontCache",
         "GetHwnd",
-        "D2WIN_UnregisterWindowHandlerArray"
+        "UnregisterWindowHandlerArray"
       ],
       "usedTypes": [
         "int32_t"
@@ -1286,7 +1286,7 @@
       "calledFunctions": [
         "MessagePump",
         "GetTickCount",
-        "RENDERER_DrawOutOfGameScene"
+        "RendererDrawOutOfGameScene"
       ],
       "usedTypes": [
         "pfnFramePump",
@@ -1302,7 +1302,7 @@
       ]
     },
     {
-      "name": "MOUSE_CaptureMousePosition",
+      "name": "MouseCaptureMousePosition",
       "address": "004fa6b0",
       "lines": [
         {
@@ -1312,7 +1312,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "MOUSE_CaptureMousePosition",
+        "MouseCaptureMousePosition",
         "UpdateOSCursorVisibilty",
         "GetScreenSize",
         "IsWindowActive"
@@ -1331,7 +1331,7 @@
       ]
     },
     {
-      "name": "INPUT_FormEscapeKey",
+      "name": "InputFormEscapeKey",
       "address": "004fa760",
       "lines": [
         {
@@ -1341,10 +1341,10 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "INPUT_FormEscapeKey",
-        "D2WINBUTTON_InvokeClickCallback",
+        "InputFormEscapeKey",
+        "InvokeClickCallback",
         "SMsgBreakHandlerChain",
-        "INPUT_FormKeyDownHandler"
+        "InputFormKeyDownHandler"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -1374,13 +1374,13 @@
         "GetScreenSize",
         "AllocClientMemory",
         "GetBackBuffer",
-        "D2WIN_SaveScreenshotToFile",
+        "sSaveScreenshotToFile",
         "FreeClientMemory"
       ],
       "dh": "7f97d811"
     },
     {
-      "name": "D2WIN_TakeScreenshotMsgHandler",
+      "name": "TakeScreenshotMsgHandler",
       "address": "004fa840",
       "lines": [
         {
@@ -1390,7 +1390,7 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "D2WIN_TakeScreenshotMsgHandler",
+        "TakeScreenshotMsgHandler",
         "TakeScreenshot"
       ],
       "usedTypes": [
@@ -1405,7 +1405,7 @@
       ]
     },
     {
-      "name": "INPUT_FormMouseHandler",
+      "name": "InputFormMouseHandler",
       "address": "004fa860",
       "lines": [
         {
@@ -1415,11 +1415,11 @@
       ],
       "namespace": "D2Win::Src::D2WinMain",
       "calledFunctions": [
-        "INPUT_FormMouseHandler",
-        "MOUSE_CaptureMousePosition",
-        "D2WINPOPUP_IsActiveAndVisible",
-        "D2WINPOPUP_HandleClick",
-        "D2WINPOPUP_Destroy",
+        "InputFormMouseHandler",
+        "MouseCaptureMousePosition",
+        "IsActiveAndVisible",
+        "HandleClick",
+        "Free",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [

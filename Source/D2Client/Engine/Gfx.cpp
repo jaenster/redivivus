@@ -329,7 +329,7 @@ static void * __stdcall GFX_LoadCofFile(D2CofCacheStrc * pTextureCache, char * s
       memset(pEntry, 0, sizeof(*pEntry));
       pEntry->dwFlags |= 1;
       strcpy(pEntry->szName, szFilename);
-      pEntry->pFileData = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::ReturnZero(), szPath, &pEntry->nFileSize, ".\\ENGINE\\Gfx.cpp", 0xe0);
+      pEntry->pFileData = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, &pEntry->nFileSize, ".\\ENGINE\\Gfx.cpp", 0xe0);
       if (!pEntry->pFileData) {
         return nullptr;
       }
@@ -360,7 +360,7 @@ static void __stdcall GFX_LoadAndHashCofArchive(char * szPath, D2CofCacheStrc * 
 
     int32_t nSrcLine = 0x10b;
     char* pNameEnd = ".\\ENGINE\\Gfx.cpp";
-    D2CofTextureCacheEntryStrc* pEntry = (D2CofTextureCacheEntryStrc*)D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::ReturnZero(), szPath, (uint32_t*)&pCache->nCacheEntryCount, pNameEnd, nSrcLine);
+    D2CofTextureCacheEntryStrc* pEntry = (D2CofTextureCacheEntryStrc*)D2Hell::D2FILE_AllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, (uint32_t*)&pCache->nCacheEntryCount, pNameEnd, nSrcLine);
     pCache->pCacheMemory = pEntry;
     if (!pEntry) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10c);
@@ -1199,10 +1199,10 @@ static uint8_t GFX_GetUnitHealthBarColor(D2UnitStrc * pUnit) {
     static BOOL BOOL_007a8924; D2_STATIC_GUARD_BSS(BOOL_007a8924, "D2Client::Engine::Gfx::GFX_GetUnitHealthBarColor::BOOL_007a8924");
 
     if (!BOOL_007a8924) {
-      gbHealthBarColorGreen = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0xc0, 0);
-      gbHealthBarColorYellow = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0xe0, 0xe0, 0);
-      gbHealthBarColorRed = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0xe0, 0, 0);
-      gbHealthBarColorBlue = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0, 0xc0);
+      gbHealthBarColorGreen = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0xc0, 0);
+      gbHealthBarColorYellow = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xe0, 0xe0, 0);
+      gbHealthBarColorRed = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0xe0, 0, 0);
+      gbHealthBarColorBlue = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0, 0xc0);
       BOOL_007a8924 = 1;
     }
 
@@ -2003,7 +2003,7 @@ void __fastcall GFX_InitCofSystem(int nCofCacheMemLimit) {
     size_t nMonSpriteTableSize = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize * 0xa0;
     g_pMonsterSpriteCofStatusTable = (D2MonsterCofStatusEntryStrc*)D2_ALLOC_POOL_AT(nullptr, nMonSpriteTableSize, ".\\ENGINE\\Gfx.cpp", 0x7e1);
     memset(g_pMonsterSpriteCofStatusTable, 0, nMonSpriteTableSize);
-    gnGfxDirectionCountCache = D2Win::Src::D2WinArchive::D2WINARCHIVE_GetArchiveHandle();
+    gnGfxDirectionCountCache = D2Win::Src::D2WinArchive::GetArchiveHandle();
     GfxUtil::InitializeModeTokens();
 }
 
@@ -2602,7 +2602,7 @@ static BOOL __stdcall GFX_DrawUnitComponents(int32_t nWorldX, uint32_t nLightCol
     D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrameMetricX, &nFrameMetricY);
     D2GamePalShiftGreenBloodStrc* pPalShift = nullptr;
     if (pUnit->uSideData.pClientSide.nPaletteIndex) {
-      pPalShift = (D2GamePalShiftGreenBloodStrc*)D2Win::Src::D2WinPalette::D2WINPAL_GetActPalettePointer(pUnit->uSideData.pClientSide.nPaletteIndex - 1);
+      pPalShift = (D2GamePalShiftGreenBloodStrc*)D2Win::Src::D2WinPalette::GetActPalettePointer(pUnit->uSideData.pClientSide.nPaletteIndex - 1);
     }
 
     D2InventoryStrc* pInventory;
@@ -3161,7 +3161,7 @@ BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t n
     const int nPaletteIndex = pUnit->uSideData.pClientSide.nPaletteIndex;
     D2GamePalShiftGreenBloodStrc* pPaletteShift = nullptr;
     if (nPaletteIndex && pUnit != UNIT::Player::GetPlayerUnit_UI()) {
-      pPaletteShift = (D2GamePalShiftGreenBloodStrc*)D2Win::Src::D2WinPalette::D2WINPAL_GetActPalettePointer(nPaletteIndex - 1);
+      pPaletteShift = (D2GamePalShiftGreenBloodStrc*)D2Win::Src::D2WinPalette::GetActPalettePointer(nPaletteIndex - 1);
     }
 
     uint32_t nCelDirection = nDirection;

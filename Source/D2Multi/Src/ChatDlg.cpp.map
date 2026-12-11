@@ -110,8 +110,8 @@
       "calledFunctions": [
         "IMAGE_LoadPredefinedImagesExEx",
         "sprintf",
-        "IMAGE_LoadDC6",
-        "D2COMP_SetSelectionAndAuraImages"
+        "ImageLoadDC6",
+        "SetSelectionAndAuraImages"
       ],
       "dh": "5b16a0ed"
     },
@@ -127,7 +127,7 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "LAUNCHER_FreeLauncherImages",
-        "IMAGE_FreeImage"
+        "ImageFreeImage"
       ],
       "dh": "5034dff8"
     },
@@ -143,7 +143,7 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "LAUNCHER_RestoreFocusToControl",
-        "D2WINMAIN_SetFocusedControl"
+        "SetFocusedControl"
       ],
       "dh": "2d01d2f3"
     },
@@ -352,7 +352,7 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "LAUNCHER_SetGameListCacheActive",
-        "D2WINMAIN_SetControlActive"
+        "SetControlActive"
       ],
       "dh": "7c9524de",
       "paramStorage": [
@@ -374,7 +374,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOG_DisableControlCallback",
-        "D2WINMAIN_SetControlActive"
+        "SetControlActive"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -414,9 +414,9 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "LAUNCHER_DestroyLauncherForms",
-        "FORMS_DestroyAnyForm",
-        "CONTROL_SetEscapeButton",
-        "D2WINMAIN_SetFocusedControl"
+        "FormsFreeAnyForm",
+        "ControlSetEscapeButton",
+        "SetFocusedControl"
       ],
       "dh": "76a08b14"
     },
@@ -454,7 +454,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine",
-        "D2WINTEXTBOX_SetSelectedLine"
+        "SetSelectedLine"
       ],
       "usedTypes": [
         "D2WinEditBox"
@@ -488,7 +488,7 @@
       "calledFunctions": [
         "OOG_WaitMCPThreadDonePump",
         "GetMCPThread",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "dh": "64304652",
       "paramStorage": [
@@ -514,7 +514,7 @@
         "MCPSTATE_GetCharLogonSuccess",
         "HasPeerName",
         "MCPSTATE_SetCharLogonSuccess",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "usedTypes": [
         "int32_t"
@@ -560,10 +560,10 @@
         "LAUNCHER_AllocCharSelectComponent",
         "D2CheckExpansionGame",
         "AllocCharSelectComponent",
-        "D2COMP_SetScreenX",
-        "D2COMP_SetScreenY",
-        "D2COMP_SetAnimationSpeed",
-        "D2COMP_SetCurrentFrame"
+        "SetScreenX",
+        "SetScreenY",
+        "SetAnimationSpeed",
+        "SetCurrentFrame"
       ],
       "usedTypes": [
         "int32_t",
@@ -589,7 +589,7 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "Unreferenced_0043dce0",
-        "D2COMP_DestroyCompositeUnit"
+        "DestroyCompositeUnit"
       ],
       "dh": "f9c02700"
     },
@@ -636,10 +636,10 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "UIMENU_CantTestItBeacuseItCrash",
-        "FORMS_CreateAnyForm",
-        "D2WINMAIN_SetControlVisible",
-        "D2COMP_GetTitleFromProgress",
-        "D2WINTEXTBOX_SetTextFromAnsi",
+        "FormsCreateAnyForm",
+        "SetControlVisible",
+        "D2CompGetTitleFromProgress",
+        "SetTextFromAnsi",
         "LAUNCHER_GetDifficultyNameStringId",
         "sprintf",
         "win2Unicode",
@@ -673,7 +673,7 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "CHATDLG_DestroyLobbyChatForms",
-        "FORMS_DestroyAnyForm"
+        "FormsFreeAnyForm"
       ],
       "usedTypes": [
         "D2ControlStrc *"
@@ -692,7 +692,7 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "CHATDLG_AddMultiLineText",
-        "D2WINTEXTBOX_SetTextFromAnsi"
+        "SetTextFromAnsi"
       ],
       "usedTypes": [
         "D2WinTextBox",
@@ -874,10 +874,10 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "CHATDLG_ProcessPendingMessages",
-        "D2WINTEXTBOX_ClearAllLines",
+        "ClearAllLines",
         "CHATDLG_AddMultiLineText",
         "FreeClientMemory",
-        "D2WINTEXTBOX_ScrollToLine"
+        "ScrollToLine"
       ],
       "usedTypes": [
         "D2ChatDlgUnknown_0x10"
@@ -1048,7 +1048,7 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "FORMS_DisplayBattleNetNews",
-        "D2WINTEXTBOX_ClearAllLines",
+        "ClearAllLines",
         "SetText"
       ],
       "usedTypes": [
@@ -1073,9 +1073,9 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "D2WINMAIN_SetControlVisible",
+        "SetControlVisible",
         "CHATDLG_UpdateChannelOkButtonState",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "WideToMultiByte"
       ],
       "usedTypes": [
@@ -1095,7 +1095,7 @@
       "namespace": "D2Multi::OOG",
       "calledFunctions": [
         "OOGUTIL_DrawCallback_SetModeAndClearMsgLoop",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1245,7 +1245,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "FORMS_CreateAnyForm"
+        "FormsCreateAnyForm"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -1271,8 +1271,8 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "FORMS_DestroyListEx",
-        "FORMS_DestroyAnyForm",
-        "CONTROL_SetEscapeButton"
+        "FormsFreeAnyForm",
+        "ControlSetEscapeButton"
       ],
       "usedTypes": [
         "D2ControlStrc *"
@@ -1293,7 +1293,7 @@
         "UIMENU_DrawTitleAndSubtitleOnCenterScreen",
         "FORMS_DestroyListEx",
         "FORMS_CreateAnyFormFromListEx",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "SetText"
       ],
@@ -1378,8 +1378,8 @@
         "CHATDLG_OpenLadderTypeMenu",
         "FORMS_CreateAnyFormFromListEx",
         "GetLocaleString",
-        "D2WINTEXTBOX_SetTextW",
-        "CONTROL_SetEscapeButton"
+        "SetTextW",
+        "ControlSetEscapeButton"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -1400,8 +1400,8 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "CHATDLG_UpdateButtonVisibility",
-        "D2WINBUTTON_SetPressed",
-        "D2WINMAIN_SetControlVisible"
+        "SetPressed",
+        "SetControlVisible"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1548,9 +1548,9 @@
         "UIMENU_LadderBoard_PrintClassButtonLabels",
         "win2Unicode",
         "FORMS_CreateAnyFormFromListEx",
-        "D2WINBUTTON_SetPressed",
+        "SetPressed",
         "GetLocaleString",
-        "D2WINTEXTBOX_SetTextW"
+        "SetTextW"
       ],
       "usedTypes": [
         "D2WinTextBox",
@@ -1570,7 +1570,7 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "CHATDLG_DisableAllLadderButtons",
-        "D2WINBUTTON_SetPressed"
+        "SetPressed"
       ],
       "dh": "9c245c0b"
     },
@@ -1586,11 +1586,11 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "CHATDLG_ClearLadderBoard",
-        "D2WINTEXTBOX_ClearAllLines",
+        "ClearAllLines",
         "sprintf",
         "win2Unicode",
-        "D2WINTEXTBOX_AddLines",
-        "D2WINTEXTBOX_ScrollToLine"
+        "AddLines",
+        "ScrollToLine"
       ],
       "usedTypes": [
         "WCHAR"
@@ -1644,7 +1644,7 @@
         "UIMENU_LadderBoard_PrintClassButtonLabels",
         "CHATDLG_OnPressLadderOverall",
         "CHATDLG_DisableAllLadderButtons",
-        "D2WINBUTTON_SetPressed",
+        "SetPressed",
         "CHATDLG_ClearLadderBoard"
       ],
       "usedTypes": [
@@ -1674,7 +1674,7 @@
         "UIMENU_LadderBoard_PrintClassButtonLabels",
         "CHATDLG_OnPressLadderAmazon",
         "CHATDLG_DisableAllLadderButtons",
-        "D2WINBUTTON_SetPressed",
+        "SetPressed",
         "CHATDLG_ClearLadderBoard"
       ],
       "usedTypes": [
@@ -1704,7 +1704,7 @@
         "UIMENU_LadderBoard_PrintClassButtonLabels",
         "CHATDLG_OnPressLadderSorceress",
         "CHATDLG_DisableAllLadderButtons",
-        "D2WINBUTTON_SetPressed",
+        "SetPressed",
         "CHATDLG_ClearLadderBoard"
       ],
       "usedTypes": [
@@ -1734,7 +1734,7 @@
         "UIMENU_LadderBoard_PrintClassButtonLabels",
         "CHATDLG_OnPressLadderNecromancer",
         "CHATDLG_DisableAllLadderButtons",
-        "D2WINBUTTON_SetPressed",
+        "SetPressed",
         "CHATDLG_ClearLadderBoard"
       ],
       "usedTypes": [
@@ -1764,7 +1764,7 @@
         "UIMENU_LadderBoard_PrintClassButtonLabels",
         "CHATDLG_OnPressLadderPaladin",
         "CHATDLG_DisableAllLadderButtons",
-        "D2WINBUTTON_SetPressed",
+        "SetPressed",
         "CHATDLG_ClearLadderBoard"
       ],
       "usedTypes": [
@@ -1794,7 +1794,7 @@
         "UIMENU_LadderBoard_PrintClassButtonLabels",
         "CHATDLG_OnPressLadderBarbarian",
         "CHATDLG_DisableAllLadderButtons",
-        "D2WINBUTTON_SetPressed",
+        "SetPressed",
         "CHATDLG_ClearLadderBoard"
       ],
       "usedTypes": [
@@ -1824,7 +1824,7 @@
         "UIMENU_LadderBoard_PrintClassButtonLabels",
         "CHATDLG_OnPressLadderDruid",
         "CHATDLG_DisableAllLadderButtons",
-        "D2WINBUTTON_SetPressed",
+        "SetPressed",
         "CHATDLG_ClearLadderBoard"
       ],
       "usedTypes": [
@@ -1854,7 +1854,7 @@
         "UIMENU_LadderBoard_PrintClassButtonLabels",
         "CHATDLG_OnPressLadderAssassin",
         "CHATDLG_DisableAllLadderButtons",
-        "D2WINBUTTON_SetPressed",
+        "SetPressed",
         "CHATDLG_ClearLadderBoard"
       ],
       "usedTypes": [
@@ -1921,8 +1921,8 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "CHATDLG_SetControlParent",
-        "D2WINMAIN_SetControlField4",
-        "D2WINMAIN_SetControlVisible"
+        "SetControlField4",
+        "SetControlVisible"
       ],
       "usedTypes": [
         "D2ControlStrc"
@@ -1971,7 +1971,7 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "CHATDLG_PollUserProfileReply",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "dh": "b2a68788",
       "paramStorage": [
@@ -2029,7 +2029,7 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "CHATDLG_ToggleLadderNews",
-        "D2WINBUTTON_SetImageIndex",
+        "SetImageIndex",
         "rand",
         "CONTAINER_InitializeBuffer",
         "toUnicode",
@@ -2087,7 +2087,7 @@
       "calledFunctions": [
         "CHATDLG_RefreshGameNameDisplay",
         "strncat",
-        "D2WINMAIN_SetControlActive",
+        "SetControlActive",
         "StringConvertCharToWchar",
         "SetText"
       ],
@@ -2206,9 +2206,9 @@
         "LAUNCHER_DestroyLauncherForms",
         "FORMS_DestroyListEx",
         "OOGUTIL_CloseProfileDialog",
-        "FORMS_DestroyAnyForm",
+        "FormsFreeAnyForm",
         "OOGUTIL_DestroyChatCommandsDialog",
-        "D2WINMAIN_SetControlActive"
+        "SetControlActive"
       ],
       "dh": "bedbf62f"
     },
@@ -2257,7 +2257,7 @@
       "namespace": "D2Multi",
       "calledFunctions": [
         "CHATDLG_DestroyFormsAndShowLadder",
-        "D2WINBUTTON_SetPressed",
+        "SetPressed",
         "CHATDLG_DestroyAllForms",
         "CHATDLG_OpenLadderTypeMenu"
       ],
@@ -2284,15 +2284,15 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "CHATDLG_HandleTabCompletion",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "OOGUTIL_CopyChannelName",
         "CONTAINER_InitializeBuffer",
         "WideToMultiByte",
         "strncpy",
         "sprintf",
         "win2Unicode",
-        "D2WINEDITBOX_SetTextWide",
-        "D2WINEDITBOX_SetTextFromAnsi"
+        "SetTextWide",
+        "SetTextFromAnsi"
       ],
       "usedTypes": [
         "WCHAR"
@@ -2326,10 +2326,10 @@
       "calledFunctions": [
         "UIMENU_DrawSpecificJoinGameError",
         "CHATDLG_DestroyAllForms",
-        "D2WINMAIN_SetControlActive",
-        "D2WINBUTTON_SetPressed",
-        "FORMS_CreateAnyForm",
-        "D2WINTEXTBOX_SetTextW"
+        "SetControlActive",
+        "SetPressed",
+        "FormsCreateAnyForm",
+        "SetTextW"
       ],
       "usedTypes": [
         "ChatDlgCallback",
@@ -2360,7 +2360,7 @@
       "calledFunctions": [
         "CHATDLG_ResetButtonsAndForms",
         "CHATDLG_DestroyAllForms",
-        "D2WINBUTTON_SetPressed"
+        "SetPressed"
       ],
       "dh": "194b275f"
     },
@@ -2378,19 +2378,19 @@
         "CHATDLG_CreateAllForms",
         "sprintf",
         "CHATDLG_DestroyLobbyChatForms",
-        "D2COMP_DestroyCompositeUnit",
-        "D2WINMAIN_SetBackgroundDC6",
-        "FORMS_CreateAnyForm",
-        "D2WINMAIN_SetControlVisible",
-        "D2WINEDITBOX_SetFilterCallback",
-        "D2WINEDITBOX_SetChangeCallback",
-        "D2WINMAIN_SetFocusedControl",
-        "D2WINEDITBOX_SetMaxLength",
+        "DestroyCompositeUnit",
+        "SetBackgroundDC6",
+        "FormsCreateAnyForm",
+        "SetControlVisible",
+        "SetFilterCallback",
+        "SetChangeCallback",
+        "SetFocusedControl",
+        "SetMaxLength",
         "COMCALLBACK_ClearChannelUserList",
         "SetUnsetFlag0x08",
         "D2WinButton",
-        "D2WINMAIN_SetControlActive",
-        "D2WINBUTTON_SetImageIndex"
+        "SetControlActive",
+        "SetImageIndex"
       ],
       "usedTypes": [
         "D2WinButton",
@@ -2419,8 +2419,8 @@
         "NET_MCP_CLIENT_Send_0x03_CreateGame",
         "GetLocaleString",
         "UIMENU_DrawSpecificJoinGameError",
-        "D2WINMAIN_SetCursorDC6",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "SetCursorDC6",
+        "ClearMessageLoopFlag"
       ],
       "usedTypes": [
         "WCHAR",
@@ -2459,11 +2459,11 @@
         "CHATDLG_DestroyAllForms",
         "HasPeerName",
         "NET_MCP_CLIENT_Send_0x04_JoinGame",
-        "D2WINMAIN_SetControlActive",
+        "SetControlActive",
         "GetLocaleString",
         "UIMENU_DrawSpecificJoinGameError",
-        "D2WINMAIN_SetCursorDC6",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "SetCursorDC6",
+        "ClearMessageLoopFlag"
       ],
       "usedTypes": [
         "WCHAR",
@@ -2524,7 +2524,7 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "CHATDLG_OnPressChatWarningCancel",
-        "D2WINEDITBOX_SetTextWide",
+        "SetTextWide",
         "FORMS_DestroyListEx"
       ],
       "usedTypes": [
@@ -2552,7 +2552,7 @@
         "UIMENU_DrawTitleOnCenterSmaller",
         "FORMS_DestroyListEx",
         "FORMS_CreateAnyFormFromListEx",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "SetText"
       ],
@@ -2588,7 +2588,7 @@
         "UIMENU_PrintSmallTitleOnCenterScreen",
         "FORMS_DestroyListEx",
         "FORMS_CreateAnyFormFromListEx",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "SetText",
         "GetTickCount"
@@ -2651,7 +2651,7 @@
       "calledFunctions": [
         "FORMS_CreateAnyFormFromListEx",
         "CHATDLG_OnPressCloseLadderBoard",
-        "D2WINBUTTON_SetPressed",
+        "SetPressed",
         "CHATDLG_DestroyAllForms",
         "CHATDLG_OpenLadderTypeMenu"
       ],
@@ -2678,9 +2678,9 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "CHATDLG_UpdateChatRoomList",
-        "D2WINTEXTBOX_GetScrollPosition",
-        "D2WINTEXTBOX_GetVisibleLineCount",
-        "D2WINTEXTBOX_GetLineCellValue",
+        "GetScrollPosition",
+        "GetVisibleLineCount",
+        "GetLineCellValue",
         "WideToMultiByte"
       ],
       "usedTypes": [
@@ -2757,14 +2757,14 @@
         "win2Unicode",
         "sprintf",
         "UIMENU_DrawSpecificJoinGameError",
-        "D2WINTEXTBOX_ScrollToLine",
-        "D2WINTEXTBOX_ClearLineRow",
-        "D2WINTEXTBOX_SetLineColor",
+        "ScrollToLine",
+        "ClearLineRow",
+        "SetLineColor",
         "_itoa",
-        "D2WINTEXTBOX_SetLineCellTextA",
-        "D2COMP_GetTitleFromProgress",
+        "SetLineCellTextA",
+        "D2CompGetTitleFromProgress",
         "FormatUInt64WithAbbrev",
-        "D2WINTEXTBOX_SetLineCellTextWDirect"
+        "SetLineCellTextWDirect"
       ],
       "usedTypes": [
         "D2LadderRowBufStrc",
@@ -2811,18 +2811,18 @@
         "UIMENU_LadderBoard_PrintClassesAndTableHeaders",
         "UIMENU_LadderBoard_PrintClassButtonLabels",
         "FORMS_CreateAnyFormFromListEx",
-        "CONTROL_SetEscapeButton",
+        "ControlSetEscapeButton",
         "GetLanguageCode",
         "GetLocaleString",
-        "D2WINTEXTBOX_SetTextW",
-        "D2WINTEXTBOX_SetScrollbarStyle",
-        "D2WINTEXTBOX_SetColumnCount",
-        "D2WINTEXTBOX_SetLinePadding",
-        "D2WINTEXTBOX_SetColumnWidth",
-        "D2WINTEXTBOX_SetColumnAlignment",
+        "SetTextW",
+        "SetScrollbarStyle",
+        "SetColumnCount",
+        "SetLinePadding",
+        "SetColumnWidth",
+        "SetColumnAlignment",
         "CHATDLG_ClearLadderBoard",
-        "D2WINTIMER_DisableSpaceKey",
-        "D2WINTIMER_SetRepeating"
+        "DisableSpaceKey",
+        "SetRepeating"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -2850,7 +2850,7 @@
         "GetLocaleString",
         "UIMENU_DrawSpecificJoinGameError",
         "FORMS_CreateAnyFormFromListEx",
-        "D2WINTEXTBOX_SetTextW",
+        "SetTextW",
         "UIMENU_LadderBoard_PrintClassesAndTableHeaders",
         "MCPCONNECT_SetGameListCallbacks"
       ],
@@ -2877,7 +2877,7 @@
         "GetLocaleString",
         "UIMENU_DrawSpecificJoinGameError",
         "FORMS_CreateAnyFormFromListEx",
-        "D2WINTEXTBOX_SetTextW",
+        "SetTextW",
         "UIMENU_LadderBoard_PrintClassesAndTableHeaders",
         "MCPCONNECT_SetGameListCallbacks"
       ],
@@ -2904,7 +2904,7 @@
         "GetLocaleString",
         "UIMENU_DrawSpecificJoinGameError",
         "FORMS_CreateAnyFormFromListEx",
-        "D2WINTEXTBOX_SetTextW",
+        "SetTextW",
         "UIMENU_LadderBoard_PrintClassesAndTableHeaders",
         "MCPCONNECT_SetGameListCallbacks"
       ],
@@ -2931,7 +2931,7 @@
         "GetLocaleString",
         "UIMENU_DrawSpecificJoinGameError",
         "FORMS_CreateAnyFormFromListEx",
-        "D2WINTEXTBOX_SetTextW",
+        "SetTextW",
         "UIMENU_LadderBoard_PrintClassesAndTableHeaders",
         "MCPCONNECT_SetGameListCallbacks"
       ],
@@ -3111,7 +3111,7 @@
         "CHATDLG_ShowGatewaySelectTitle",
         "GetLocaleString",
         "UIMENU_PrintSmallTitleOnCenterScreen",
-        "D2WINMAIN_ClearMessageLoopFlag"
+        "ClearMessageLoopFlag"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -3171,19 +3171,19 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_OpenChannelDialog",
-        "FORMS_CreateAnyForm",
+        "FormsCreateAnyForm",
         "GetLocaleString",
-        "D2WINTEXTBOX_SetTextW",
-        "CONTROL_SetEscapeButton",
-        "D2WINEDITBOX_SetMaxLength",
-        "D2WINEDITBOX_SetFilterCallback",
-        "D2WINEDITBOX_SetChangeCallback",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple",
+        "SetTextW",
+        "ControlSetEscapeButton",
+        "SetMaxLength",
+        "SetFilterCallback",
+        "SetChangeCallback",
+        "SetTextFromAnsiSimple",
         "COMCALLBACK_GetCurrentChannelName",
-        "D2WINEDITBOX_SetTextFromAnsi",
-        "D2WINMAIN_SetFocusedControl",
-        "D2WINEDITBOX_SelectAll",
-        "D2WINTEXTBOX_ScrollToLine",
+        "SetTextFromAnsi",
+        "SetFocusedControl",
+        "SelectAll",
+        "ScrollToLine",
         "CHATDLG_UpdateChannelOkButtonState"
       ],
       "usedTypes": [
@@ -3205,7 +3205,7 @@
       "calledFunctions": [
         "OOGUTIL_JoinChannelAndDestroyForms",
         "CHATDLG_DestroyAllForms",
-        "D2WINBUTTON_SetPressed"
+        "SetPressed"
       ],
       "dh": "3327698f",
       "paramStorage": [
@@ -3227,8 +3227,8 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_JoinChannelFromInput",
-        "D2WINMAIN_GetControlVisible",
-        "FORMS_TextInput_GetValue",
+        "GetControlVisible",
+        "FormsTextInputGetValue",
         "WideToMultiByte",
         "OOGUTIL_JoinChannelAndDestroyForms"
       ],
@@ -3288,14 +3288,14 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_HandleChannelListDoubleClick",
-        "D2WINTEXTBOX_GetSelectedLine",
+        "GetSelectedLine",
         "GetTickCount",
-        "FORMS_TextInput_GetValue",
+        "FormsTextInputGetValue",
         "WideToMultiByte",
         "OOGUTIL_JoinChannelAndDestroyForms",
-        "D2WINTEXTBOX_GetSelectedLineText",
-        "D2WINEDITBOX_SetTextWide",
-        "D2WINMAIN_SetFocusedControl"
+        "GetSelectedLineText",
+        "SetTextWide",
+        "SetFocusedControl"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -3324,8 +3324,8 @@
       "calledFunctions": [
         "AbleToJoinGameOrBanned",
         "CHATDLG_DestroyAllForms",
-        "D2WINMAIN_SetControlVisible",
-        "D2WINMAIN_SetControlActive",
+        "SetControlVisible",
+        "SetControlActive",
         "HasPeerName",
         "GetLocaleString",
         "UIMENU_DrawTitleOnCenterSmaller",
@@ -3372,8 +3372,8 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "JoinOrCreateGame",
-        "D2WINMAIN_TestMouseInRect",
-        "D2WINMAIN_SetCursorDC6",
+        "TestMouseInRect",
+        "SetCursorDC6",
         "GetTickCount",
         "GetLocaleString",
         "UIMENU_DrawSpecificJoinGameError",
@@ -3386,7 +3386,7 @@
         "GetD2GSGameToken",
         "MCPCONNECT_GetD2GSGameHash",
         "GetD2GSConnectIp",
-        "D2WINMAIN_ClearMessageLoopFlag",
+        "ClearMessageLoopFlag",
         "MCPCONNECT_GetCharSelectBuffer",
         "OOGMENU_RefreshGameListDisplay",
         "MCPCONNECT_ClearCharSelectBuffer",
@@ -3458,39 +3458,39 @@
         "CHATDLG_RunChatLobbyScreen",
         "GetTickCount",
         "D2CheckExpansionGame",
-        "ReturnZero",
+        "GetMemoryPool",
         "TablesLoadStrings",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "StringTableFreeStringTables",
         "IMAGE_LoadPredefinedImagesExEx",
-        "D2WINMAIN_SetCursorDC6",
-        "D2WINMAIN_SetBackgroundDC6",
+        "SetCursorDC6",
+        "SetBackgroundDC6",
         "UIMENU_CantTestItBeacuseItCrash",
         "LAUNCHER_AllocCharSelectComponent",
-        "FORMS_CreateAnyForm",
-        "D2WINEDITBOX_SetFilterCallback",
-        "D2WINEDITBOX_SetChangeCallback",
-        "D2WINMAIN_SetFocusedControl",
-        "D2WINEDITBOX_SetMaxLength",
+        "FormsCreateAnyForm",
+        "SetFilterCallback",
+        "SetChangeCallback",
+        "SetFocusedControl",
+        "SetMaxLength",
         "COMCALLBACK_ClearChannelUserList",
         "SetUnsetFlag0x08",
         "D2WinButton",
-        "D2WINMAIN_SetControlActive",
-        "D2WINBUTTON_SetImageIndex",
+        "SetControlActive",
+        "SetImageIndex",
         "CHATDLG_ClearChatHistory",
         "CHATDLG_DestroyAllForms",
-        "D2WINBUTTON_SetPressed",
+        "SetPressed",
         "MCPCONNECT_SetMessageCallback",
         "NET_MCP_CLIENT_Send_0x12_MOTD",
         "CHATDLG_RefreshGameNameDisplay",
-        "D2WINMAIN_SetControlVisible",
-        "CONTROL_SetEscapeButton",
-        "SOUND_InitSoundEffectBuffers",
-        "SOUND_LoadWavFile",
-        "SOUND_GetOptionsMusic",
-        "SOUND_SetMusicEnabled",
+        "SetControlVisible",
+        "ControlSetEscapeButton",
+        "InitSoundEffectBuffers",
+        "LoadWavFile",
+        "GetOptionsMusic",
+        "SetMusicEnabled",
         "OOGMENU_RestoreMCPConnection",
         "LOGFILE_WriteStringToFile",
         "sprintf",
@@ -3499,11 +3499,11 @@
         "getIsMPCJoinSuccesfull",
         "NET_MCP_CLIENT_Send_0x13_CancelGameCreate",
         "FreeMCP",
-        "SOUND_FreeSoundEffectBuffers",
+        "FreeSoundEffectBuffers",
         "COMCALLBACK_ClearAllChannelUsers",
-        "D2COMP_FreeAllCompositeUnits",
+        "FreeAllCompositeUnits",
         "CHATDLG_FreePlayerNameList",
-        "FORMS_DestroyAnyForm",
+        "FormsFreeAnyForm",
         "LAUNCHER_FreeLauncherImages"
       ],
       "usedTypes": [
@@ -3538,8 +3538,8 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "fAPPMODE_multiplayer_ReturnAppMode_Caller",
-        "UI_Init",
-        "D2GFX_SetVideoMode",
+        "UIInit",
+        "SetVideoMode",
         "CHATDLG_RunChatLobbyScreen",
         "FreeInGameGFX"
       ],
@@ -3631,7 +3631,7 @@
       "namespace": "D2Multi",
       "calledFunctions": [
         "CHATDLG_DestroyFormsAndOpenChannelDialog",
-        "D2WINBUTTON_SetPressed",
+        "SetPressed",
         "CHATDLG_DestroyAllForms",
         "OOGUTIL_OpenChannelDialog"
       ],
@@ -3708,10 +3708,10 @@
         "GetLocaleString",
         "UIMENU_DrawTitleOnCenterSmaller",
         "COMCALLBACK_BroadcastChatMessage",
-        "D2WINEDITBOX_SetTextWide",
-        "D2WINTEXTBOX_GetVisibleLineCount",
-        "D2WINTEXTBOX_GetLineCount",
-        "D2WINTEXTBOX_ScrollToLine"
+        "SetTextWide",
+        "GetVisibleLineCount",
+        "GetLineCount",
+        "ScrollToLine"
       ],
       "usedTypes": [
         "WCHAR",

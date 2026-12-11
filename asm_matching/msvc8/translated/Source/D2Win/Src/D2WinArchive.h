@@ -27,23 +27,23 @@ namespace D2Win { namespace Src { namespace D2WinArchive {
 
 // Function declarations
 // @sourcefile .\Src\D2WinArchive.cpp
-struct DC6 * __fastcall IMAGE_LoadDC6(char * szFilename, BOOL bUseDccExtension);
+struct DC6 * __fastcall ImageLoadDC6(char * szFilename, BOOL bUseDccExtension);
 // @sourcefile .\Src\D2WinArchive.cpp
-void __fastcall IMAGE_FreeImage(struct DC6 * pDC6);
-BOOL MessageBoxA_InsertExpansionDisc();
-BOOL __stdcall MessageBoxA_InsertPlayDisc();
-BOOL __stdcall MPQ_LoadAllDataMpqFiles();
-struct D2PoolManagerStrc * __stdcall ReturnZero();
-uint32_t __stdcall D2WINARCHIVE_GetArchiveHandle();
-BOOL __fastcall MPQ_LoadVideoMpqFiles(::fpRequiredUserAction nfpRequiredUserAction, int32_t nZero, BOOL bExpansion);
-void __stdcall MPQ_UnloadAllMediaMpqFiles();
-void __stdcall MPQ_UnloadAllDataMpqFiles();
-BOOL __fastcall MPQ_LoadAllMediaMpqFiles(::fpRequiredUserAction fpInsertPlayCd, ::fpRequiredUserAction fpInsertExpansionCd, int32_t nZero, struct D2IniConfigStrc * D2IniData);
+void __fastcall ImageFreeImage(struct DC6 * pDC6);
+BOOL MessageBoxAInsertExpansionDisc();
+BOOL __stdcall MessageBoxAInsertPlayDisc();
+BOOL __stdcall MPQLoadAllDataMpqFiles();
+struct D2PoolManagerStrc * __stdcall GetMemoryPool();
+uint32_t __stdcall GetArchiveHandle();
+BOOL __fastcall MPQLoadVideoMpqFiles(::fpRequiredUserAction nfpRequiredUserAction, int32_t nZero, BOOL bExpansion);
+void __stdcall MPQUnloadAllMediaMpqFiles();
+void __stdcall MPQUnloadAllDataMpqFiles();
+BOOL __fastcall MPQLoadAllMediaMpqFiles(::fpRequiredUserAction fpInsertPlayCd, ::fpRequiredUserAction fpInsertExpansionCd, int32_t nZero, struct D2IniConfigStrc * D2IniData);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
 // @sourcefile .\Src\D2WinArchive.cpp
-int * __fastcall D2WINARCHIVE_LoadImageFromArchive(char * szText, uint32_t * pnSize, BOOL bUseDccExtension);
-int Unreferenced_004fab60();
+int * __fastcall LoadImageFromArchive(char * szText, uint32_t * pnSize, BOOL bUseDccExtension);
+int MessageBoxAInsertCinematicsDisc();
 #endif // D2_MODULE_D2Win
 
 }}} // namespace D2Win::Src::D2WinArchive

@@ -398,10 +398,10 @@ open_failed:
     }
 
     if (gpBinkVideoGlide) {
-      D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0);
+      D2Sound::Src::D2SoundSmp::SetGlobalVolume(0);
       BinkClose(gpBinkVideoGlide);
       CloseHandle(hFile);
-      D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0xff);
+      D2Sound::Src::D2SoundSmp::SetGlobalVolume(0xff);
       gpBinkVideoGlide = 0;
     }
 }

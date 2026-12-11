@@ -448,7 +448,7 @@
         "CMD_GetKeyNameForCommand",
         "sprintf",
         "toUnicode",
-        "TEXT_TooltipSetAttributes"
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "WCHAR",

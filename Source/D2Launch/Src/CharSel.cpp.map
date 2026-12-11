@@ -166,7 +166,7 @@
       "calledFunctions": [
         "UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08"
       ],
       "dh": "df88b297"
@@ -183,7 +183,7 @@
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
         "CHARSEL_ResetRealmLineColors",
-        "D2WINTEXTBOX_SetLineColor"
+        "SetLineColor"
       ]
     },
     {
@@ -201,7 +201,7 @@
         "MAINMENU_GetRealmCount",
         "MAINMENU_GetRealmName",
         "SStrCmpI",
-        "D2WINTEXTBOX_SetLineColor"
+        "SetLineColor"
       ],
       "usedTypes": [
         "int32_t"
@@ -342,7 +342,7 @@
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
         "CHARSEL_DestroySelectedChar",
-        "D2COMP_DestroyCompositeUnit",
+        "DestroyCompositeUnit",
         "FreeClientMemory"
       ],
       "dh": "2cffc8d5"
@@ -385,16 +385,16 @@
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
         "DRAW_LocalCharsInSelectionScreen",
-        "D2WINTEXTBOX_ClearAllLines",
+        "ClearAllLines",
         "GetLanguageCode",
-        "D2WINTEXTBOX_SetLinePadding",
-        "D2COMP_SetFlags",
-        "D2COMP_SetScreenX",
-        "D2COMP_SetScreenY",
+        "SetLinePadding",
+        "SetFlags",
+        "SetScreenX",
+        "SetScreenY",
         "GetLocaleString",
         "SetText",
-        "D2COMP_GetTitleFromProgress",
-        "D2WINTEXTBOX_SetTextFromAnsi",
+        "D2CompGetTitleFromProgress",
+        "SetTextFromAnsi",
         "sprintf",
         "CHARSEL_GetClassNameString",
         "win2Unicode",
@@ -431,21 +431,21 @@
         "DRAW_LocalCharsInSelectionScreen",
         "GetLocaleString",
         "WideCharToUTF8",
-        "D2WINMAIN_SetControlActive",
-        "D2WINTEXTBOX_ClearAllLines",
+        "SetControlActive",
+        "ClearAllLines",
         "GetLanguageCode",
-        "D2WINTEXTBOX_SetLinePadding",
-        "D2COMP_SetFlags",
-        "D2COMP_SetScreenX",
-        "D2COMP_SetScreenY",
-        "D2WINIMAGE_SetPosition",
+        "SetLinePadding",
+        "SetFlags",
+        "SetScreenX",
+        "SetScreenY",
+        "SetPosition",
         "SetText",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2COMP_GetTitleFromProgress",
+        "D2CompGetTitleFromProgress",
         "sprintf",
-        "D2WINTEXTBOX_SetTextFromAnsi",
+        "SetTextFromAnsi",
         "CHARSEL_GetClassNameString",
         "win2Unicode",
         "strcpy",
@@ -491,9 +491,9 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "D2COMP_SetAnimationSpeed",
-        "D2COMP_SetCurrentFrame",
-        "D2COMP_SetAnimationMode",
+        "SetAnimationSpeed",
+        "SetCurrentFrame",
+        "SetAnimationMode",
         "DRAW_LocalCharsInSelectionScreen0"
       ],
       "usedTypes": [
@@ -540,7 +540,7 @@
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
         "CHARSEL_DestroyAllCharEntries",
-        "D2COMP_DestroyCompositeUnit",
+        "DestroyCompositeUnit",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -605,11 +605,11 @@
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
         "CHARSEL_UpdateSelectionExpansion",
-        "D2WINIMAGE_SetPosition",
-        "D2WINMAIN_SetControlActive",
-        "D2WINMAIN_SetControlVisible",
-        "D2WINTEXTBOX_ClearAllLines",
-        "D2WINTEXTBOX_SetTextFromAnsi"
+        "SetPosition",
+        "SetControlActive",
+        "SetControlVisible",
+        "ClearAllLines",
+        "SetTextFromAnsi"
       ],
       "usedTypes": [
         "D2CharSelStrc",
@@ -631,25 +631,25 @@
         "CHARSEL_UpdateSelectedCharDisplay",
         "D2CheckExpansionGame",
         "CHARSEL_UpdateSelectionExpansion",
-        "D2WINMAIN_SetControlVisible",
-        "D2WINIMAGE_SetPosition",
-        "D2WINMAIN_SetControlActive",
-        "D2COMP_DestroyCompositeUnit",
+        "SetControlVisible",
+        "SetPosition",
+        "SetControlActive",
+        "DestroyCompositeUnit",
         "FreeClientMemory",
         "AllocClientMemory",
         "SMemCopy",
-        "D2WINTEXTBOX_ClearAllLines",
+        "ClearAllLines",
         "CHARSEL_ClassHasAlternateDeath",
         "AllocCharSelectComponent",
-        "D2COMP_SetAnimationSpeed",
-        "D2COMP_SetCurrentFrame",
-        "D2COMP_SetAnimationMode",
-        "D2COMP_SetScreenX",
-        "D2COMP_SetScreenY",
-        "D2COMP_SetFlags",
+        "SetAnimationSpeed",
+        "SetCurrentFrame",
+        "SetAnimationMode",
+        "SetScreenX",
+        "SetScreenY",
+        "SetFlags",
         "CONTAINER_InitializeBuffer",
         "sprintf",
-        "D2WINTEXTBOX_SetTextFromAnsi",
+        "SetTextFromAnsi",
         "CHARSEL_GetClassNameString",
         "win2Unicode",
         "GetLocaleString",
@@ -687,11 +687,11 @@
         "UIMENU_SelectDifficultySinglePlayerOrTcpip",
         "FORMS_DestroyList",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
         "SetText",
-        "D2WINMAIN_SetControlVisible"
+        "SetControlVisible"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -725,7 +725,7 @@
       "calledFunctions": [
         "SelectCharHandler",
         "thunk_UIMENU_CreateHeroSinglePlayer",
-        "D2WINTEXTBOX_ClearAllLines",
+        "ClearAllLines",
         "GetLocaleString",
         "SetText",
         "D2CheckExpansionGame",
@@ -874,7 +874,7 @@
         "D2CheckExpansionGame",
         "FORMS_DestroyList",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
         "SetText"
@@ -933,7 +933,7 @@
         "UIMENU_AreYouSureWouWantToDeleteThisCharacter",
         "FORMS_DestroyList",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
         "SetText"
@@ -1061,7 +1061,7 @@
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
         "MAINMENU_CharSelScrollbarCallback",
-        "D2WINTEXTBOX_RefreshScrollbar",
+        "RefreshScrollbar",
         "DRAW_LocalCharsInSelectionScreen0",
         "CHARSEL_UpdateSelectedCharDisplay"
       ],
@@ -1088,8 +1088,8 @@
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
         "CHARSEL_ScrollCharList",
-        "D2WINTEXTBOX_RefreshScrollbar",
-        "D2WINTEXTBOX_SetScrollbarPosition"
+        "RefreshScrollbar",
+        "SetScrollbarPosition"
       ],
       "usedTypes": [
         "int32_t"
@@ -1170,11 +1170,11 @@
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
         "CHARSEL_SetStatusMessage",
-        "D2WINTEXTBOX_ClearAllLines",
+        "ClearAllLines",
         "GetLocaleString",
         "SetText",
-        "D2WINMAIN_SetControlVisible",
-        "D2WINTEXTBOX_SetLineColor"
+        "SetControlVisible",
+        "SetLineColor"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1201,7 +1201,7 @@
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
         "CHARSEL_ShowWaitTimeout",
-        "D2WINTEXTBOX_ClearAllLines",
+        "ClearAllLines",
         "GetTickCount",
         "GetLocaleString",
         "SetText"
@@ -1228,8 +1228,8 @@
         "MAINMENU_GetRealmCount",
         "LAUNCHER_DisconnectFromBnet",
         "FORMS_CreateAnyFormFromListExEx",
-        "D2WINTIMER_DisableSpaceKey",
-        "D2WINTIMER_SetRepeating",
+        "DisableSpaceKey",
+        "SetRepeating",
         "GetLocaleString",
         "SetText",
         "SRegLoadString",
@@ -1266,9 +1266,9 @@
         "WideCharToUTF8",
         "strcpy",
         "AllocCharSelectComponent",
-        "D2COMP_SetAnimationSpeed",
-        "D2COMP_SetCurrentFrame",
-        "D2COMP_SetAnimationMode",
+        "SetAnimationSpeed",
+        "SetCurrentFrame",
+        "SetAnimationMode",
         "DRAW_LocalCharsInSelectionScreen0"
       ],
       "usedTypes": [
@@ -1352,11 +1352,11 @@
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
         "CHARSEL_ClearCharDetailUI",
-        "D2COMP_DestroyCompositeUnit",
+        "DestroyCompositeUnit",
         "FreeClientMemory",
-        "D2WINTEXTBOX_ClearAllLines",
-        "D2WINMAIN_SetControlVisible",
-        "D2WINMAIN_SetControlActive",
+        "ClearAllLines",
+        "SetControlVisible",
+        "SetControlActive",
         "D2CheckExpansionGame"
       ],
       "dh": "a164862d"
@@ -1373,7 +1373,7 @@
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
         "CHARSEL_ResetCharListUI",
-        "D2WINMAIN_SetControlVisible",
+        "SetControlVisible",
         "D2CheckExpansionGame",
         "CHARSEL_UpdateSelectedCharDisplay"
       ],
@@ -1410,17 +1410,17 @@
         "UIMENU_ChangeHavingMultipleRealmsAsia123",
         "D2CheckExpansionGame",
         "FORMS_CreateAnyFormFromList",
-        "FORMS_SetGlobalFormImage",
+        "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide",
         "GetLocaleString",
         "SetText",
-        "D2WINTEXTBOX_SetLinePadding",
+        "SetLinePadding",
         "MAINMENU_GetRealmCount",
         "MAINMENU_GetRealmName",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple",
+        "SetTextFromAnsiSimple",
         "SStrCmpI",
-        "D2WINTEXTBOX_SetSelectedLine",
+        "SetSelectedLine",
         "CHARSEL_ClearCharDetailUI"
       ],
       "usedTypes": [
@@ -1567,7 +1567,7 @@
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
         "CHARSEL_OnPressPumpRealmCharListLoad",
-        "D2WINTEXTBOX_SetLineColor",
+        "SetLineColor",
         "CHARSEL_SelectRealmInDropdown",
         "MAINMENU_ConnectToRealm",
         "GetTickCount",
@@ -1606,7 +1606,7 @@
       "calledFunctions": [
         "CHARSEL_RequestRealmCharList",
         "CHARSEL_DestroyAllCharEntries",
-        "D2WINMAIN_SetControlVisible",
+        "SetControlVisible",
         "SStrHash",
         "GetTickCount",
         "GetLocaleString",
@@ -1638,8 +1638,8 @@
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
         "CHARSEL_LoadCharList",
-        "D2WINTEXTBOX_ClearAllLines",
-        "D2WINTEXTBOX_SetTextFromAnsi",
+        "ClearAllLines",
+        "SetTextFromAnsi",
         "CHARSEL_RequestRealmCharList",
         "CHARSEL_UpdateSelectedCharDisplay",
         "DRAW_LocalCharsInSelectionScreen0",
@@ -1671,18 +1671,18 @@
         "FORMS_DestroyLists",
         "D2GFX_SetPaletteForDraw",
         "FORMS_CreateAnyFormFromListExEx",
-        "D2WINBUTTON_SetCustomData",
-        "D2WINTEXTBOX_SetScrollbarLinkedTextBox",
-        "D2WINTEXTBOX_SetScrollbarCallbackB",
+        "SetCustomData",
+        "SetScrollbarLinkedTextBox",
+        "SetScrollbarCallbackB",
         "D2CheckExpansionGame",
-        "D2WINTEXTBOX_SetTextFromAnsiSimple",
-        "D2WINTEXTBOX_SetCompactLineSpacing",
+        "SetTextFromAnsiSimple",
+        "SetCompactLineSpacing",
         "CHARSEL_InitRealmSelection",
-        "D2WINMAIN_SetControlVisible",
+        "SetControlVisible",
         "CHARSEL_LoadCharList",
-        "D2WINTEXTBOX_SetScrollbarMaxRange",
-        "SOUND_GetOptionsMusic",
-        "SOUND_SetMusicEnabled"
+        "SetScrollbarMaxRange",
+        "GetOptionsMusic",
+        "SetMusicEnabled"
       ],
       "usedTypes": [
         "D2WinTextBox",
@@ -1705,7 +1705,7 @@
         "D2CheckExpansionGame",
         "CHARSEL_InitCharSelScreen",
         "FORMS_DestroyLists",
-        "D2WINMAIN_SetBackgroundDC6",
+        "SetBackgroundDC6",
         "D2GFX_SetPaletteForDraw",
         "MAINMENU_QueryAndBuildRealmList",
         "MAINMENU_GetRealmCount",
@@ -1713,12 +1713,12 @@
         "GetLocaleString",
         "MAINMENU_ShowPopupWithCancel",
         "FORMS_CreateAnyFormFromListExEx",
-        "D2WINTIMER_DisableSpaceKey",
-        "D2WINTIMER_SetRepeating",
-        "D2WINMAIN_SetControlVisible",
-        "D2WINMAIN_SetControlActive",
-        "D2WINTEXTBOX_SetCompactLineSpacing",
-        "D2WINBUTTON_SetBounds",
+        "DisableSpaceKey",
+        "SetRepeating",
+        "SetControlVisible",
+        "SetControlActive",
+        "SetCompactLineSpacing",
+        "SetBounds",
         "SetText",
         "SRegLoadString",
         "CHARSEL_FindRealmByName",
@@ -1727,8 +1727,8 @@
         "SRegSaveString",
         "MAINMENU_GetRealmName",
         "CHARSEL_LoadCharList",
-        "SOUND_GetOptionsMusic",
-        "SOUND_SetMusicEnabled"
+        "GetOptionsMusic",
+        "SetMusicEnabled"
       ],
       "usedTypes": [
         "D2BNetGatewayAccessStr",
@@ -1796,7 +1796,7 @@
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
         "CHARSEL_HandleRealmChange",
-        "D2WINTEXTBOX_GetSelectedLineText",
+        "GetSelectedLineText",
         "WideCharToUTF8",
         "CHARSEL_LoadCharList",
         "CHARSEL_ClearCharDetailUI",
@@ -1841,7 +1841,7 @@
         "MAINMENU_ShowPopupWithCancel",
         "DRAW_LocalCharsInSelectionScreen0",
         "FORMS_DestroyList",
-        "D2WINMAIN_SetControlVisible"
+        "SetControlVisible"
       ],
       "usedTypes": [
         "D2CharSelStrc",

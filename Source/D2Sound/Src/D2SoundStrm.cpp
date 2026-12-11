@@ -1,9 +1,9 @@
 // The music stream's play step. The 1.14d Mac binary places it in D2SoundStrm.cpp: the
 // streaming functions (002e9778..002e9cce) sit after D2SoundSmp.cpp and before D2SoundUtil.cpp,
 // a unit of their own apart from D2SoundFast.cpp (002e7df1..), and the Windows asserts in
-// SOUND_GetAmbientSoundEntry and its inlined copies name D2Sound/Src/D2SoundStrm.cpp. Here the
+// sGetAmbientSoundEntry and its inlined copies name D2Sound/Src/D2SoundStrm.cpp. Here the
 // rest of that unit is still shared with Windows in D2SoundFast.cpp; only this Mac-only
-// function lives at its own path. Windows expands it in SOUND_PlayNextAmbientSound and keeps an
+// function lives at its own path. Windows expands it in PlayNextAmbientSound and keeps an
 // uncalled out-of-line copy (005147d0), defined in D2SoundFast.cpp, so this file compiles away there.
 
 #if !defined(_WIN32) && D2_OS_MAC
@@ -18,10 +18,10 @@ using D2SoundFast::gpMusicStreamBuffer;
 
 // 1.14d mac: 002e9952
 BOOL SOUNDSTRM_PlayMusicFile(char * szFile, int32_t bIsLooping) {
-    if (gpMusicStreamBuffer && D2SoundSmp::SOUNDSMP_GetEffectiveVolume() && !D2SoundSmp::SOUNDSMP_IsStreaming(gpMusicStreamBuffer) && szFile) {
-      D2SoundSmp::SOUNDSMP_Reset(gpMusicStreamBuffer);
-      D2SoundSmp::SOUNDSMP_SetVolume(gpMusicStreamBuffer, 0x6e);
-      if (D2SoundSmp::SOUNDSMP_OpenAndStreamFile(gpMusicStreamBuffer, szFile, 0, bIsLooping)) {
+    if (gpMusicStreamBuffer && D2SoundSmp::GetEffectiveVolume() && !D2SoundSmp::IsStreaming(gpMusicStreamBuffer) && szFile) {
+      D2SoundSmp::D2SoundSmpReset(gpMusicStreamBuffer);
+      D2SoundSmp::SetVolume(gpMusicStreamBuffer, 0x6e);
+      if (D2SoundSmp::OpenAndStreamFile(gpMusicStreamBuffer, szFile, 0, bIsLooping)) {
         return 1;
       }
     }

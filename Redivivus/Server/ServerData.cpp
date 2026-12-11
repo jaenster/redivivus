@@ -6,7 +6,7 @@
 //
 // The data MPQs are opened with D2Hell's archive functions directly, as Blizzard's 1.00
 // D2Server did (Source/D2Server/Core/CharServ.cpp, LoadMPQArchives). ApplicationMain
-// skips D2Win's MPQ_LoadAllDataMpqFiles for APPMODE_server, and D2Win is not linked here.
+// skips D2Win's MPQLoadAllDataMpqFiles for APPMODE_server, and D2Win is not linked here.
 #if defined(_WIN32)
 #include <windows.h>
 #endif
@@ -20,7 +20,7 @@
 #include "Redivivus/Server/ServerData.h"
 #include "Redivivus/Server/ServerInternal.h"
 
-// Game.exe keeps the handles of the archives it opened in D2Win (MPQ_LoadAllDataMpqFiles,
+// Game.exe keeps the handles of the archives it opened in D2Win (MPQLoadAllDataMpqFiles,
 // 004fab90), and code outside D2Win reads them to learn which archives are open:
 // Redivivus/d2_patch.cpp checks the levels table against an open d2data.mpq without
 // patch_d2.mpq. D2Win is not linked here, so the server, which opens those archives
@@ -36,7 +36,7 @@ namespace {
 
 // The data archives a server reads. d2sfx, d2speech and the media archives hold sound,
 // speech and graphics; nothing on the server side opens them. Priorities are the ones
-// MPQ_LoadAllDataMpqFiles (004fab90) gives each archive.
+// MPQLoadAllDataMpqFiles (004fab90) gives each archive.
 struct ServerArchive {
     const char * szName;
     int32_t nPriority;

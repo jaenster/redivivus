@@ -4,7 +4,7 @@
   "file": "Source/D2Win/Src/D2WinImage.cpp",
   "functions": [
     {
-      "name": "D2WINTEXTBOX_SetTextW",
+      "name": "SetTextW",
       "address": "004fd060",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Win::Src::D2WinImage",
       "calledFunctions": [
-        "D2WINTEXTBOX_SetTextW",
+        "SetTextW",
         "SetText"
       ],
       "usedTypes": [
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "name": "D2WINIMAGE_SetCellFileAndHitAreas",
+      "name": "SetCellFileAndHitAreas",
       "address": "004fd070",
       "lines": [
         {
@@ -44,7 +44,7 @@
       ],
       "namespace": "D2Win::Src::D2WinImage",
       "calledFunctions": [
-        "D2WINIMAGE_SetCellFileAndHitAreas",
+        "SetCellFileAndHitAreas",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "D2WINIMAGE_SetPosition",
+      "name": "SetPosition",
       "address": "004fd0b0",
       "lines": [
         {
@@ -82,7 +82,7 @@
       ],
       "namespace": "D2Win::Src::D2WinImage",
       "calledFunctions": [
-        "D2WINIMAGE_SetPosition",
+        "SetPosition",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -108,7 +108,7 @@
       ]
     },
     {
-      "name": "FORMS_DestroyD2WinImage",
+      "name": "FormsFreeD2WinImage",
       "address": "004fd0f0",
       "lines": [
         {
@@ -118,8 +118,8 @@
       ],
       "namespace": "D2Win::Src::D2WinImage",
       "calledFunctions": [
-        "FORMS_DestroyD2WinImage",
-        "FORMS_DestroyControl"
+        "FormsFreeD2WinImage",
+        "FormsFreeControl"
       ],
       "usedTypes": [
         "D2WinImage"
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "name": "FORMS_DestroyD2WinImageEx",
+      "name": "FormsFreeD2WinImageEx",
       "address": "004fd100",
       "lines": [
         {
@@ -143,8 +143,8 @@
       ],
       "namespace": "D2Win::Src::D2WinImage",
       "calledFunctions": [
-        "FORMS_DestroyD2WinImageEx",
-        "FORMS_DestroyControl"
+        "FormsFreeD2WinImageEx",
+        "FormsFreeControl"
       ],
       "usedTypes": [
         "D2WinImageEx"
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "name": "D2WINIMAGE_SetFrame",
+      "name": "SetFrame",
       "address": "004fd110",
       "lines": [
         {
@@ -169,7 +169,7 @@
       "namespace": "D2Win::Src::D2WinImage",
       "calledFunctions": [
         "ImageGetFramesCount",
-        "D2WINIMAGE_SetFrame",
+        "SetFrame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -191,7 +191,7 @@
       ]
     },
     {
-      "name": "D2WINIMAGE_SetDrawModeSolid",
+      "name": "SetDrawModeSolid",
       "address": "004fd170",
       "lines": [
         {
@@ -201,7 +201,7 @@
       ],
       "namespace": "D2Win::Src::D2WinImage",
       "calledFunctions": [
-        "D2WINIMAGE_SetDrawModeSolid",
+        "SetDrawModeSolid",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -224,7 +224,7 @@
       ]
     },
     {
-      "name": "D2WINIMAGE_GetFrameCount",
+      "name": "GetFrameCount",
       "address": "004fd1b0",
       "lines": [
         {
@@ -234,7 +234,7 @@
       ],
       "namespace": "D2Win::Src::D2WinImage",
       "calledFunctions": [
-        "D2WINIMAGE_GetFrameCount",
+        "GetFrameCount",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -283,7 +283,7 @@
       ]
     },
     {
-      "name": "D2WinImage_Draw",
+      "name": "sD2WinImageDraw",
       "address": "004fd340",
       "lines": [
         {
@@ -293,7 +293,7 @@
       ],
       "namespace": "D2Win::Src::D2WinImage",
       "calledFunctions": [
-        "D2WinImage_Draw",
+        "sD2WinImageDraw",
         "DrawSprite6"
       ],
       "usedTypes": [
@@ -329,7 +329,7 @@
       "calledFunctions": [
         "Draw",
         "memset",
-        "D2WinImage_Draw",
+        "sD2WinImageDraw",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -424,7 +424,7 @@
         "D2WinImage",
         "AllocClientMemory",
         "memset",
-        "FORMS_AddControlToGlobalList"
+        "FormsAddControlToGlobalList"
       ],
       "usedTypes": [
         "D2WinImage",
@@ -472,7 +472,7 @@
       ]
     },
     {
-      "name": "D2WINIMAGE_CreateImageEx",
+      "name": "CreateImageEx",
       "address": "004fd770",
       "lines": [
         {
@@ -482,10 +482,10 @@
       ],
       "namespace": "D2Win::Src::D2WinImage",
       "calledFunctions": [
-        "D2WINIMAGE_CreateImageEx",
+        "CreateImageEx",
         "AllocClientMemory",
         "memset",
-        "FORMS_AddControlToGlobalList"
+        "FormsAddControlToGlobalList"
       ],
       "usedTypes": [
         "D2WinImageEx",

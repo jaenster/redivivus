@@ -117,7 +117,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "UI_SLIDER_ApplyMasterVolume",
-        "SOUND_GetMasterVolume",
+        "GetMasterVolume",
         "UI_SLIDER_GetValueFromPosition"
       ],
       "usedTypes": [
@@ -150,7 +150,7 @@
       "calledFunctions": [
         "UI_SLIDER_ApplyMusicVolumeFromSlider",
         "UI_SLIDER_GetPositionFromValue",
-        "SOUND_SetMusicVolume"
+        "SetMusicVolume"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -180,7 +180,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "UI_SLIDER_ApplyMusicVolume",
-        "SOUND_GetMusicVolume",
+        "GetMusicVolume",
         "UI_SLIDER_GetValueFromPosition"
       ],
       "usedTypes": [
@@ -243,7 +243,7 @@
       "calledFunctions": [
         "UI_SLIDER_ApplyPositionalBiasFromSlider",
         "UI_SLIDER_GetPositionFromValue",
-        "SOUND_SetPositionalBias"
+        "SetPositionalBias"
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
@@ -273,7 +273,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "UI_SLIDER_ApplyPositionalBias",
-        "SOUND_GetPositionalBias",
+        "GetPositionalBias",
         "UI_SLIDER_GetValueFromPosition"
       ],
       "usedTypes": [
@@ -336,7 +336,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "UI_SLIDER_ApplyNpcSpeech",
-        "SOUND_SetNpcSpeech",
+        "SetNpcSpeech",
         "WARDEN_SetGlobalFlag",
         "TEXT_SetTextDisplayMode"
       ],
@@ -368,7 +368,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "UI_SLIDER_LoadAndApplyNpcSpeech",
-        "SOUND_GetNpcSpeech",
+        "GetNpcSpeech",
         "SOUND_IsInitializedDup",
         "UI_SLIDER_ApplyNpcSpeech"
       ],
@@ -1618,7 +1618,7 @@
       "calledFunctions": [
         "ESCMENU_DrawProgressBar",
         "D2GFX_DrawSolidRectExBySize",
-        "IMAGE_DrawDC6ImageOnScreen",
+        "ImageDrawDC6ImageOnScreen",
         "memset",
         "DrawImage"
       ],
@@ -1666,7 +1666,7 @@
         "ESCMENU_GetItemIndexFromMouseY",
         "ESCMENU_HandleSliderDrag",
         "D2CheckExpansionGame",
-        "IMAGE_DrawDC6ImageOnScreen",
+        "ImageDrawDC6ImageOnScreen",
         "ESCMENU_DrawProgressBar",
         "memset",
         "UI_GetCursorIconIndex",

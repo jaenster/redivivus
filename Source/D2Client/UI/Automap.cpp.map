@@ -1397,8 +1397,8 @@
         "GetLocaleString",
         "strcpy",
         "toUnicode",
-        "DRAW_text0",
-        "DRAW_text",
+        "DrawText0",
+        "D2WinFontDrawText",
         "CLIENTMODE_GetGamePasswordPart2"
       ],
       "usedTypes": [
@@ -1421,8 +1421,8 @@
         "AUTOMAP_DrawExpansionTag",
         "GetLocaleString",
         "strcpy",
-        "DRAW_text0",
-        "DRAW_text"
+        "DrawText0",
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1445,8 +1445,8 @@
         "GetCurrentRoom",
         "DRLGROOM_GetLevelIdFromRoom",
         "CLIENT_GetLevelNameByLevelId",
-        "DRAW_text0",
-        "DRAW_text"
+        "DrawText0",
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "D2RoomStrc",
@@ -1470,8 +1470,8 @@
         "AUTOMAP_DrawVersion",
         "SStrPrintf",
         "toUnicode",
-        "DRAW_text0",
-        "DRAW_text"
+        "DrawText0",
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1493,8 +1493,8 @@
         "AUTOMAP_DrawServerIP",
         "GetLocalIp",
         "toUnicode",
-        "DRAW_text0",
-        "DRAW_text"
+        "DrawText0",
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1518,8 +1518,8 @@
         "GetLocaleString",
         "strlen",
         "sprintf",
-        "DRAW_text0",
-        "DRAW_text",
+        "DrawText0",
+        "D2WinFontDrawText",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1628,7 +1628,7 @@
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
         "AUTOMAP_InitPaletteColors",
-        "D2GFX_GetColorFromCurrentPallete"
+        "GetColorFromCurrentPallete"
       ],
       "dh": "90687968"
     },
@@ -1688,8 +1688,8 @@
         "SetAndReturnLastFont",
         "memset",
         "toUnicode",
-        "DRAW_text0",
-        "DRAW_text"
+        "DrawText0",
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1774,8 +1774,8 @@
         "AUTOMAP_DrawTextCentered",
         "SetAndReturnLastFont",
         "GetLocaleString",
-        "DRAW_text0",
-        "DRAW_text",
+        "DrawText0",
+        "D2WinFontDrawText",
         "TXT_MonStats_GetFlagsByBitOffset",
         "GetName",
         "SKILLS_GetStateTransformGfx",

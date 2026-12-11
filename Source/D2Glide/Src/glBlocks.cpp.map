@@ -231,7 +231,7 @@
         "SFileOpenFileEx",
         "GetTickCount",
         "DrawBinkVideoFrame",
-        "SOUNDSMP_SetGlobalVolume"
+        "SetGlobalVolume"
       ],
       "usedTypes": [
         "fnBinkFrameCallback",

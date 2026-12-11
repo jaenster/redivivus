@@ -1343,7 +1343,7 @@ void __fastcall MONUNIQUE_DispatchModAttack(D2UnitStrc * pUnit, D2UnitStrc * pUn
     MONUNIQUE_DispatchModifierByIndex(pUnit, pUnit2, 4);
 }
 
-// Builds the localized display name string (into wszText) for a unique/champion monster by concatenating its rolled affix string-table entries (mods stored in the monster's UnitData pWaypoint array) plus an optional title/suffix string id. Minions get a simpler "<suffix> minion of <owner>" form (string ids 0xf9b/0xc95). For regular uniques it sets font 6, appends the suffix then each modifier's localized word (separated by gnMonsterUniqueNameBuffer), bounded by nPrefixId-1 max characters and a ~0x1e0-pixel width budget measured via DRAW_text0, then restores the prior font. No-op for non-monsters or monsters without unit data; class ids 0x2c0-0x2c5 skip the modifier loop.
+// Builds the localized display name string (into wszText) for a unique/champion monster by concatenating its rolled affix string-table entries (mods stored in the monster's UnitData pWaypoint array) plus an optional title/suffix string id. Minions get a simpler "<suffix> minion of <owner>" form (string ids 0xf9b/0xc95). For regular uniques it sets font 6, appends the suffix then each modifier's localized word (separated by gnMonsterUniqueNameBuffer), bounded by nPrefixId-1 max characters and a ~0x1e0-pixel width budget measured via DrawText0, then restores the prior font. No-op for non-monsters or monsters without unit data; class ids 0x2c0-0x2c5 skip the modifier loop.
 // 1.14d mac: 0011d5f0
 void __fastcall MONSTER_BuildUniqueName(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nPrefixId, uint16_t nSuffixId) {
     // Static local variables (originally global data)
@@ -1428,7 +1428,7 @@ void __fastcall MONSTER_BuildUniqueName(D2UnitStrc * pUnit, uint16_t * wszText, 
       nWordCount = 1;
       D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(nSuffixId));
       nTotalWideLen = D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::GetLocaleString(nSuffixId));
-      nTotalPixelWidth = D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString(nSuffixId));
+      nTotalPixelWidth = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(nSuffixId));
     }
 
     switch (UnitGetClass(pUnit)) {
@@ -1450,14 +1450,14 @@ void __fastcall MONSTER_BuildUniqueName(D2UnitStrc * pUnit, uint16_t * wszText, 
       if (nWordCount && nTotalWideLen + 1 < nPrefixId - 1) {
         D2Lang::Unicode::UNISYS::toUnicode(wszText, gnMonsterUniqueNameBuffer);
         nTotalWideLen++;
-        nTotalPixelWidth += D2Win::Src::D2WinFont::DRAW_text0(gnMonsterUniqueNameBuffer);
+        nTotalPixelWidth += D2Win::Src::D2WinFont::DrawText0(gnMonsterUniqueNameBuffer);
       }
 
       if (nTotalWideLen < nPrefixId - 1) {
         uint16_t* wszModName = D2Lang::StrTable::strtable::GetLocaleString(gwMonsterSoundTableSize[nModId]);
         if (D2Lang::Unicode::UNISYS::strlen(wszModName) + nTotalWideLen < nPrefixId - 1) {
           nTotalWideLen += D2Lang::Unicode::UNISYS::strlen(wszModName);
-          nTotalPixelWidth += D2Win::Src::D2WinFont::DRAW_text0(wszModName);
+          nTotalPixelWidth += D2Win::Src::D2WinFont::DrawText0(wszModName);
           D2Lang::Unicode::UNISYS::toUnicode(wszText, wszModName);
           nWordCount++;
         }

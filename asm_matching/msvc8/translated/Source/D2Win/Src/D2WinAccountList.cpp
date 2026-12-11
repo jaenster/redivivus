@@ -39,7 +39,7 @@ namespace D2Win { namespace Src { namespace D2WinAccountList {
 
 // Frees all account list entries. Validates form type FORM_AccountList (8), iterates linked list at field 0x40, frees each 0x34-offset node.
 // 1.14d mac: 000426bf
-void __fastcall D2WINACCOUNTLIST_FreeAllEntries(::D2WinAccountList * pAccountList) {
+void __fastcall FreeAllEntries(::D2WinAccountList * pAccountList) {
     D2WinAccountListEntry* pNextEntry;
     if (pAccountList->sControl.neD2FormType != FORM_AccountList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d);
@@ -55,7 +55,7 @@ void __fastcall D2WINACCOUNTLIST_FreeAllEntries(::D2WinAccountList * pAccountLis
 }
 
 // Adds account name to account list. Allocates 0x38 byte entry, copies account name (max 50 chars), prepends to linked list at field 0x10. Validates form type FORM_AccountList (12).
-void __fastcall D2WINACCOUNTLIST_AddAccount(::D2WinAccountList * pAccountList, char * szAccountName) {
+void __fastcall AddAccount(::D2WinAccountList * pAccountList, char * szAccountName) {
     if (pAccountList->sControl.neD2FormType != FORM_AccountList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72);
       exit(-1);
@@ -68,7 +68,7 @@ void __fastcall D2WINACCOUNTLIST_AddAccount(::D2WinAccountList * pAccountList, c
 }
 
 // Removes account from list by name. Linear search through linked list, strcmp comparison, unlinks and frees matching entry. Clears selected account field 0x11 if it was removed. Returns 1 if found, 0 otherwise.
-BOOL __fastcall D2WINACCOUNTLIST_RemoveAccount(::D2WinAccountList * pAccountList, char * szAccountName) {
+BOOL __fastcall RemoveAccount(::D2WinAccountList * pAccountList, char * szAccountName) {
     uint8_t* pbyEntryChar;
     int nCmpResult;
     uint8_t* pSearchStr;
@@ -111,7 +111,7 @@ BOOL __fastcall D2WINACCOUNTLIST_RemoveAccount(::D2WinAccountList * pAccountList
 
 // Copies the name of the selected entry (+0x44, the one Draw highlights) into szDest; FALSE when none is selected. Halts (D2WinAccountList.cpp line 185, eType == D2WIN_ACCOUNTLIST) on a wrong control type.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-BOOL __fastcall D2WINACCOUNTLIST_GetSelectedAccountName(::D2WinAccountList * pAccountList, char * szDest) {
+BOOL __fastcall GetSelectedAccountName(::D2WinAccountList * pAccountList, char * szDest) {
     char cChar;
     if (pAccountList->sControl.neD2FormType != FORM_AccountList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb9);
@@ -170,14 +170,14 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
 }
 
 // 1.14d mac: 00042677
-BOOL __fastcall FORMS_DestroyD2WinAccountList(::D2WinAccountList * pAccountList) {
+BOOL __fastcall FormsFreeD2WinAccountList(::D2WinAccountList * pAccountList) {
     if (pAccountList->sControl.neD2FormType != FORM_AccountList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50);
       exit(-1);
     }
 
-    D2WINACCOUNTLIST_FreeAllEntries(pAccountList);
-    return D2WinMain::FORMS_DestroyControl(&pAccountList->sControl);
+    FreeAllEntries(pAccountList);
+    return D2WinMain::FormsFreeControl(&pAccountList->sControl);
 }
 
 // 1.14d mac: 0004239f D2Win::Src::D2WinAccountList::Draw
@@ -195,14 +195,14 @@ BOOL __fastcall Draw(::D2WinAccountList * pAccountList) {
       int i = 0;
       int nPosX = pAccountList->sControl.dwPosX;
       D2WinAccountListEntry* pEntry = pAccountList->pFirstEntry;
-      int nBaseY = D2WinFont::D2WINFONT_GetCurrentFontHeight() + (pAccountList->sControl.dwPosY - pAccountList->sControl.dwSizeY);
+      int nBaseY = D2WinFont::GetCurrentFontHeight() + (pAccountList->sControl.dwPosY - pAccountList->sControl.dwSizeY);
       for (; pEntry; pEntry = pEntry->pNext, i++) {
         if (i >= pAccountList->nTopIndex && i < pAccountList->nTopIndex + 0x18) {
           int nX = nPosX + i % 6 * 0x78;
           int nY = nBaseY + i / 6 * 0x14;
           D2gfx::D2GFX::DrawSolidRectEx(nX, nY - 0xe, nX + 0x1c, nY, 0x55, DRAW_SOLID);
           D2Lang::Unicode::UNISYS::win2Unicode(wszAccountName, pEntry->szAccountName, 0x100);
-          D2WinFont::DRAW_text(wszAccountName, nX + 0x20, nY, 0, 0);
+          D2WinFont::D2WinFontDrawText(wszAccountName, nX + 0x20, nY, 0, 0);
           if (pEntry == pAccountList->pSelectedEntry) {
             D2gfx::D2GFX::DrawSolidRectEx(nX - 1, nY - 0x10, nX + 0x76, nY + 1, 0xff, DRAW_TRANSPARENT);
           }
@@ -247,7 +247,7 @@ BOOL __fastcall Draw(::D2WinAccountList * pAccountList) {
       pNewList->nFontData1 = 0;
     }
 
-    D2WinMain::FORMS_AddControlToGlobalList(&pNewList->sControl);
+    D2WinMain::FormsAddControlToGlobalList(&pNewList->sControl);
     return pNewList;
 }
 

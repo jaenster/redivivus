@@ -43,13 +43,13 @@ typedef BOOL (__fastcall *Draw)(D2ControlStrc * pControl);
 namespace D2Win {
 
 // 1.14d mac: 0003e8d4
-BOOL __fastcall FORMS_DestroyD2WinAnimImage(::D2WinAnimImage * pWinAnimImage) {
-    return Src::D2WinMain::FORMS_DestroyControl(&pWinAnimImage->sControl);
+BOOL __fastcall FormsFreeD2WinAnimImage(::D2WinAnimImage * pWinAnimImage) {
+    return Src::D2WinMain::FormsFreeControl(&pWinAnimImage->sControl);
 }
 
 // Returns the current animation state (field 0x14) from D2WinAnimImage. Validates form type is FORM_Image (2).
 // 1.14d mac: 0003e8dd
-int32_t __fastcall D2WINANIMIMAGE_GetCurrentState(::D2WinAnimImage * pAnimImage) {
+int32_t __fastcall GetCurrentState(::D2WinAnimImage * pAnimImage) {
     if (pAnimImage->sControl.neD2FormType != FORM_Image) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50);
       exit(-1);
@@ -60,7 +60,7 @@ int32_t __fastcall D2WINANIMIMAGE_GetCurrentState(::D2WinAnimImage * pAnimImage)
 
 // Attempts to transition animation from state 3 (loaded) to state 4 (playing). Resets frame counter and updates tick timestamp. Returns 1 if transitioned, 0 if already playing or stopped.
 // 1.14d mac: 0003e91c
-BOOL __fastcall D2WINANIMIMAGE_TryAdvanceToPlaying(::D2WinAnimImage * pAnimImage) {
+BOOL __fastcall TryAdvanceToPlaying(::D2WinAnimImage * pAnimImage) {
     DWORD dwTick;
     if (pAnimImage->sControl.neD2FormType != FORM_Image) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c);
@@ -81,7 +81,7 @@ BOOL __fastcall D2WINANIMIMAGE_TryAdvanceToPlaying(::D2WinAnimImage * pAnimImage
 }
 
 // 1.14d mac: 0003e7e2
-BOOL __fastcall D2WINANIMIMAGE_HitTest(::D2WinAnimImage * pAnimImage) {
+BOOL __fastcall HitTest(::D2WinAnimImage * pAnimImage) {
     D2GfxDataStrc sGfxData;
     int nPosX;
     int nPosY;
@@ -116,7 +116,7 @@ BOOL __fastcall D2WINANIMIMAGE_HitTest(::D2WinAnimImage * pAnimImage) {
 }
 
 // Per-frame animation update. Advances frame counter, handles state transitions (looping vs one-shot), invokes frame change callbacks. Returns 1 on success.
-static BOOL D2WINANIMIMAGE_UpdateFrame(::D2WinAnimImage * pAnimImage) {
+static BOOL sUpdateFrame(::D2WinAnimImage * pAnimImage) {
     if (pAnimImage->sControl.neD2FormType != FORM_Image) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9a);
       exit(-1);
@@ -128,7 +128,7 @@ static BOOL D2WINANIMIMAGE_UpdateFrame(::D2WinAnimImage * pAnimImage) {
     int nAnimState = pAnimImage->nAnimState;
     int nPrevAnimState = nAnimState;
     if (nAnimState == 0 || nAnimState == 1) {
-      nAnimState = D2WINANIMIMAGE_HitTest(pAnimImage) != 0;
+      nAnimState = HitTest(pAnimImage) != 0;
       pAnimImage->nAnimState = nAnimState;
       if (nPrevAnimState != nAnimState) {
         D2ControlMsg sMsg;
@@ -203,7 +203,7 @@ BOOL __fastcall Draw(::D2WinAnimImage * pAnimImage) {
 
     int32_t nPosX = pAnimImage->sControl.dwPosX;
     int32_t nPosY = pAnimImage->sControl.dwPosY;
-    D2WINANIMIMAGE_UpdateFrame(pAnimImage);
+    sUpdateFrame(pAnimImage);
     FORMS_AnimFrameStrc* eFrameType = pAnimImage->pAnimFrames;
     DC6* pDC6 = 0;
     DC6* pOverlayDC6 = 0;
@@ -306,7 +306,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
 // Sets bAnimate (+0x5c): while it is 0, Draw keeps nCurrentFrame where it is. Returns 1; halts if the control is not FORM_Image.
 // Provenance: asm 00500810 (RET 8); callers pass 0 for create-account forms 6 and 7 (004303a2, 004325c5).
 // 1.14d mac: 0003e987
-BOOL __stdcall D2WINANIMIMAGE_SetAnimate(::D2WinAnimImage * pAnimImage, BOOL bAnimate) {
+BOOL __stdcall SetAnimate(::D2WinAnimImage * pAnimImage, BOOL bAnimate) {
     if (pAnimImage->sControl.neD2FormType != FORM_Image) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x183);
       exit(-1);
@@ -346,7 +346,7 @@ BOOL __stdcall D2WINANIMIMAGE_SetAnimate(::D2WinAnimImage * pAnimImage, BOOL bAn
     pNewAnimImage->dwAnimStartTick = dwTick;
     pNewAnimImage->nAnimState = 0;
     if (pAnimFrames) {
-      pNewAnimImage->sControl.fpHitTest = (DrawAnim)D2WINANIMIMAGE_HitTest;
+      pNewAnimImage->sControl.fpHitTest = (DrawAnim)HitTest;
     }
     if (eDrawMode == DRAW_VERYTRANSPARENT) {
       pNewAnimImage->eDrawMode = DRAW_SOLID;
@@ -356,7 +356,7 @@ BOOL __stdcall D2WINANIMIMAGE_SetAnimate(::D2WinAnimImage * pAnimImage, BOOL bAn
 
     pNewAnimImage->pfnOnStateChange = pfnOnStateChange;
     pNewAnimImage->bAnimate = 1;
-    Src::D2WinMain::FORMS_AddControlToGlobalList(&pNewAnimImage->sControl);
+    Src::D2WinMain::FormsAddControlToGlobalList(&pNewAnimImage->sControl);
     return pNewAnimImage;
 }
 

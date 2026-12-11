@@ -4,7 +4,7 @@
   "file": "Source/D2Win/Src/D2Comp.cpp",
   "functions": [
     {
-      "name": "D2COMP_PadStringTo4Chars",
+      "name": "sPadStringTo4Chars",
       "address": "005031d0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_PadStringTo4Chars"
+        "sPadStringTo4Chars"
       ],
       "dh": "2f87ea43",
       "paramStorage": [
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "D2COMP_AssertNotNull",
+      "name": "sAssertNotNull",
       "address": "00503220",
       "lines": [
         {
@@ -39,7 +39,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_AssertNotNull",
+        "sAssertNotNull",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "name": "D2COMP_LoadAndValidateCOFFile",
+      "name": "sLoadAndCheckCOFFile",
       "address": "00503250",
       "lines": [
         {
@@ -66,8 +66,8 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_LoadAndValidateCOFFile",
-        "ReturnZero",
+        "sLoadAndCheckCOFFile",
+        "GetMemoryPool",
         "D2FILE_AllocAndLoadD2File",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -92,7 +92,7 @@
       ]
     },
     {
-      "name": "D2COMP_ValidateCOFLayerData",
+      "name": "sCheckCOFLayerData",
       "address": "005032b0",
       "lines": [
         {
@@ -102,7 +102,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_ValidateCOFLayerData",
+        "sCheckCOFLayerData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -157,7 +157,7 @@
       ]
     },
     {
-      "name": "D2COMP_FindOrAllocCOFCacheEntry",
+      "name": "sFindOrAllocCOFCacheEntry",
       "address": "00503340",
       "lines": [
         {
@@ -167,9 +167,9 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_FindOrAllocCOFCacheEntry",
+        "sFindOrAllocCOFCacheEntry",
         "AllocClientMemory",
-        "D2COMP_LoadAndValidateCOFFile",
+        "sLoadAndCheckCOFFile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -201,7 +201,7 @@
       ]
     },
     {
-      "name": "D2COMP_ReleaseCOFCacheEntry",
+      "name": "sReleaseCOFCacheEntry",
       "address": "00503410",
       "lines": [
         {
@@ -211,7 +211,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_ReleaseCOFCacheEntry",
+        "sReleaseCOFCacheEntry",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -234,7 +234,7 @@
       ]
     },
     {
-      "name": "D2COMP_BuildCOFFilePath",
+      "name": "sBuildCOFFilePath",
       "address": "005034b0",
       "lines": [
         {
@@ -244,7 +244,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_BuildCOFFilePath",
+        "sBuildCOFFilePath",
         "ArchiveOpenD2FileWrap",
         "ErrorManagerFCloseFile",
         "GetInstructionPointer",
@@ -277,7 +277,7 @@
       ]
     },
     {
-      "name": "D2COMP_FindCOFEntryByModeAndWeapon",
+      "name": "sFindCOFEntryByModeAndWeapon",
       "address": "005035f0",
       "lines": [
         {
@@ -287,7 +287,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_FindCOFEntryByModeAndWeapon",
+        "sFindCOFEntryByModeAndWeapon",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -315,7 +315,7 @@
       ]
     },
     {
-      "name": "D2COMP_GetOrLoadCOF",
+      "name": "sGetOrLoadCOF",
       "address": "00503640",
       "lines": [
         {
@@ -325,12 +325,12 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_GetOrLoadCOF",
-        "D2COMP_FindCOFEntryByModeAndWeapon",
+        "sGetOrLoadCOF",
+        "sFindCOFEntryByModeAndWeapon",
         "memset",
-        "D2COMP_BuildCOFFilePath",
+        "sBuildCOFFilePath",
         "AllocClientMemory",
-        "D2COMP_FindOrAllocCOFCacheEntry",
+        "sFindOrAllocCOFCacheEntry",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -364,7 +364,7 @@
       ]
     },
     {
-      "name": "D2COMP_PopulateComponentFromCOF",
+      "name": "PopulateComponentFromCOF",
       "address": "00503740",
       "lines": [
         {
@@ -374,9 +374,9 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_PopulateComponentFromCOF",
-        "D2COMP_GetOrLoadCOF",
-        "D2COMP_PadStringTo4Chars",
+        "PopulateComponentFromCOF",
+        "sGetOrLoadCOF",
+        "sPadStringTo4Chars",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -401,7 +401,7 @@
       ]
     },
     {
-      "name": "D2COMP_InitComponentEntry",
+      "name": "sInitComponentEntry",
       "address": "005038a0",
       "lines": [
         {
@@ -411,8 +411,8 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_InitComponentEntry",
-        "D2COMP_PopulateComponentFromCOF"
+        "sInitComponentEntry",
+        "PopulateComponentFromCOF"
       ],
       "usedTypes": [
         "D2CharSelCompStrc",
@@ -450,7 +450,7 @@
       ]
     },
     {
-      "name": "D2COMP_GetPaletteTransformTable",
+      "name": "GetPaletteTransformTable",
       "address": "005038d0",
       "lines": [
         {
@@ -460,7 +460,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_GetPaletteTransformTable"
+        "GetPaletteTransformTable"
       ],
       "usedTypes": [
         "uint32_t",
@@ -475,7 +475,7 @@
       ]
     },
     {
-      "name": "D2COMP_ValidateComponentType",
+      "name": "sCheckComponentType",
       "address": "00503920",
       "lines": [
         {
@@ -485,7 +485,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_ValidateComponentType",
+        "sCheckComponentType",
         "D2MEM_FindLowestSetBit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -509,7 +509,7 @@
       ]
     },
     {
-      "name": "D2COMP_LoadLayerSpritesAndCalcHeight",
+      "name": "sLoadLayerSpritesAndCalcHeight",
       "address": "00503970",
       "lines": [
         {
@@ -519,12 +519,12 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_LoadLayerSpritesAndCalcHeight",
+        "sLoadLayerSpritesAndCalcHeight",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
-        "D2COMP_PopulateComponentFromCOF",
+        "PopulateComponentFromCOF",
         "GetOrLoadSprite",
         "GetDC6OffsetY"
       ],
@@ -564,7 +564,7 @@
       ]
     },
     {
-      "name": "D2COMP_DrawUnitShadow",
+      "name": "DrawUnitShadow",
       "address": "00503a50",
       "lines": [
         {
@@ -574,13 +574,13 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_DrawUnitShadow",
-        "D2COMP_FindCOFEntryByModeAndWeapon",
-        "D2COMP_AssertNotNull",
-        "D2COMP_ValidateCOFLayerData",
-        "D2COMP_LoadLayerSpritesAndCalcHeight",
+        "DrawUnitShadow",
+        "sFindCOFEntryByModeAndWeapon",
+        "sAssertNotNull",
+        "sCheckCOFLayerData",
+        "sLoadLayerSpritesAndCalcHeight",
         "memset",
-        "D2COMP_InitComponentEntry",
+        "sInitComponentEntry",
         "DrawShadow",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -603,7 +603,7 @@
       ]
     },
     {
-      "name": "D2COMP_DrawCompositeUnit",
+      "name": "DrawCompositeUnit",
       "address": "00503ba0",
       "lines": [
         {
@@ -613,15 +613,15 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_DrawCompositeUnit",
+        "DrawCompositeUnit",
         "memset",
         "DrawImage",
-        "D2COMP_FindCOFEntryByModeAndWeapon",
-        "D2COMP_AssertNotNull",
-        "D2COMP_ValidateCOFLayerData",
-        "D2COMP_ValidateComponentType",
-        "D2COMP_PopulateComponentFromCOF",
-        "D2COMP_GetPaletteTransformTable",
+        "sFindCOFEntryByModeAndWeapon",
+        "sAssertNotNull",
+        "sCheckCOFLayerData",
+        "sCheckComponentType",
+        "PopulateComponentFromCOF",
+        "GetPaletteTransformTable",
         "GetTickCount",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -651,7 +651,7 @@
       ]
     },
     {
-      "name": "D2COMP_TruncateStringToFitWidth",
+      "name": "TruncateStringToFitWidth",
       "address": "00503ec0",
       "lines": [
         {
@@ -661,9 +661,9 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_TruncateStringToFitWidth",
+        "TruncateStringToFitWidth",
         "WideToMultiByte",
-        "D2WINFONT_GetStringPixelWidth",
+        "GetStringPixelWidth",
         "win2Unicode"
       ],
       "usedTypes": [
@@ -704,7 +704,7 @@
       ]
     },
     {
-      "name": "D2COMP_AddTextLineToLayout",
+      "name": "AddTextLineToLayout",
       "address": "00503fa0",
       "lines": [
         {
@@ -714,12 +714,12 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_AddTextLineToLayout",
+        "AddTextLineToLayout",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "strcpy",
-        "TEXT_CalcTextDimensions"
+        "TextCalcTextDimensions"
       ],
       "usedTypes": [
         "WCHAR",
@@ -751,7 +751,7 @@
       ]
     },
     {
-      "name": "D2COMP_ZeroBuffer512",
+      "name": "ZeroBuffer512",
       "address": "00504020",
       "lines": [
         {
@@ -761,7 +761,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_ZeroBuffer512"
+        "ZeroBuffer512"
       ],
       "usedTypes": [
         "int32_t",
@@ -776,7 +776,7 @@
       ]
     },
     {
-      "name": "D2COMP_ValidateAndLoadCOFForUnit",
+      "name": "sCheckAndLoadCOFForUnit",
       "address": "00504040",
       "lines": [
         {
@@ -786,8 +786,8 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_ValidateAndLoadCOFForUnit",
-        "D2COMP_GetOrLoadCOF",
+        "sCheckAndLoadCOFForUnit",
+        "sGetOrLoadCOF",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -806,7 +806,7 @@
       ]
     },
     {
-      "name": "D2COMP_UnlinkCompositeUnit",
+      "name": "UnlinkCompositeUnit",
       "address": "00504100",
       "lines": [
         {
@@ -816,7 +816,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_UnlinkCompositeUnit",
+        "UnlinkCompositeUnit",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -832,7 +832,7 @@
       ]
     },
     {
-      "name": "D2COMP_AllocSmallClientBlock",
+      "name": "AllocSmallClientBlock",
       "address": "00504170",
       "lines": [
         {
@@ -842,7 +842,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_AllocSmallClientBlock",
+        "AllocSmallClientBlock",
         "AllocClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -854,7 +854,7 @@
       "dh": "0add135a"
     },
     {
-      "name": "D2COMP_DestroyCompositeUnit",
+      "name": "DestroyCompositeUnit",
       "address": "005041b0",
       "lines": [
         {
@@ -864,11 +864,11 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_DestroyCompositeUnit",
-        "D2COMP_ReleaseCOFCacheEntry",
+        "DestroyCompositeUnit",
+        "sReleaseCOFCacheEntry",
         "FreeClientMemory",
-        "IMAGE_FreeImage",
-        "D2COMP_UnlinkCompositeUnit",
+        "ImageFreeImage",
+        "UnlinkCompositeUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -892,7 +892,7 @@
       ]
     },
     {
-      "name": "D2COMP_SetUnitDisplayStrings",
+      "name": "SetUnitDisplayStrings",
       "address": "00504270",
       "lines": [
         {
@@ -902,7 +902,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_SetUnitDisplayStrings",
+        "SetUnitDisplayStrings",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -946,7 +946,7 @@
       ]
     },
     {
-      "name": "D2COMP_SetAnimationMode",
+      "name": "SetAnimationMode",
       "address": "005042f0",
       "lines": [
         {
@@ -956,7 +956,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_SetAnimationMode",
+        "SetAnimationMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -980,7 +980,7 @@
       ]
     },
     {
-      "name": "D2COMP_GetWeaponClassCodeIndex",
+      "name": "GetWeaponClassCodeIndex",
       "address": "00504370",
       "lines": [
         {
@@ -990,7 +990,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_GetWeaponClassCodeIndex"
+        "GetWeaponClassCodeIndex"
       ],
       "usedTypes": [
         "int32_t",
@@ -1005,7 +1005,7 @@
       ]
     },
     {
-      "name": "D2COMP_FreeServerMemory",
+      "name": "FreeServerMemory",
       "address": "005043b0",
       "lines": [
         {
@@ -1015,7 +1015,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_FreeServerMemory",
+        "FreeServerMemory",
         "FreeServerMemory"
       ],
       "dh": "a77a810f",
@@ -1027,7 +1027,7 @@
       ]
     },
     {
-      "name": "D2COMP_LoadExcelTxtFile",
+      "name": "LoadExcelTxtFile",
       "address": "005043e0",
       "lines": [
         {
@@ -1037,7 +1037,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_LoadExcelTxtFile",
+        "LoadExcelTxtFile",
         "D2FILE_AllocAndLoadD2File"
       ],
       "usedTypes": [
@@ -1077,7 +1077,7 @@
       "calledFunctions": [
         "LoadTxt",
         "_stricmp",
-        "D2COMP_LoadExcelTxtFile",
+        "LoadExcelTxtFile",
         "D2FILE_AllocAndLoadD2File",
         "CreateBinFieldExcelAndFillData",
         "GetLinesCountFromBinFieldExcel",
@@ -1121,7 +1121,7 @@
       ]
     },
     {
-      "name": "D2COMP_AllocTxt_Items",
+      "name": "AllocTxtItems",
       "address": "00504570",
       "lines": [
         {
@@ -1131,7 +1131,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_AllocTxt_Items",
+        "AllocTxtItems",
         "LoadTxt",
         "AllocServerMemory",
         "memcpy",
@@ -1154,7 +1154,7 @@
       ]
     },
     {
-      "name": "D2COMP_LoadItemTypesTxt",
+      "name": "LoadItemTypesTxt",
       "address": "00504920",
       "lines": [
         {
@@ -1164,7 +1164,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_LoadItemTypesTxt",
+        "LoadItemTypesTxt",
         "CreateTxtLinkStrc",
         "LoadTxt"
       ],
@@ -1181,7 +1181,7 @@
       ]
     },
     {
-      "name": "Unreferenced_005049d0",
+      "name": "FreeTxtLinks",
       "address": "005049d0",
       "lines": [
         {
@@ -1191,13 +1191,13 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "Unreferenced_005049d0",
+        "FreeTxtLinks",
         "FreeTxtLink"
       ],
       "dh": "611f295e"
     },
     {
-      "name": "D2COMP_IsItemTypeDescendant",
+      "name": "IsItemTypeDescendant",
       "address": "00504a20",
       "lines": [
         {
@@ -1207,7 +1207,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_IsItemTypeDescendant",
+        "IsItemTypeDescendant",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1228,7 +1228,7 @@
       ]
     },
     {
-      "name": "D2COMP_ResolveWeaponClass",
+      "name": "sResolveWeaponClass",
       "address": "00504af0",
       "lines": [
         {
@@ -1238,8 +1238,8 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_ResolveWeaponClass",
-        "D2COMP_IsItemTypeDescendant"
+        "sResolveWeaponClass",
+        "IsItemTypeDescendant"
       ],
       "usedTypes": [
         "int32_t",
@@ -1258,7 +1258,7 @@
       ]
     },
     {
-      "name": "D2COMP_SetSelectionAndAuraImages",
+      "name": "SetSelectionAndAuraImages",
       "address": "00504d30",
       "lines": [
         {
@@ -1268,7 +1268,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_SetSelectionAndAuraImages",
+        "SetSelectionAndAuraImages",
         "ImageGetFramesCount"
       ],
       "usedTypes": [
@@ -1287,7 +1287,7 @@
       ]
     },
     {
-      "name": "D2COMP_ValidateEquippedItemForClass",
+      "name": "sCheckEquippedItemForClass",
       "address": "00504d60",
       "lines": [
         {
@@ -1297,8 +1297,8 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_ValidateEquippedItemForClass",
-        "D2COMP_IsItemTypeDescendant"
+        "sCheckEquippedItemForClass",
+        "IsItemTypeDescendant"
       ],
       "usedTypes": [
         "D2CompCharacterCompositeItemStrc",
@@ -1318,7 +1318,7 @@
       ]
     },
     {
-      "name": "D2COMP_CreateCompositeUnit",
+      "name": "CreateCompositeUnit",
       "address": "00504f80",
       "lines": [
         {
@@ -1328,12 +1328,12 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_CreateCompositeUnit",
+        "CreateCompositeUnit",
         "AllocClientMemory",
-        "D2COMP_ResolveWeaponClass",
-        "D2COMP_ValidateEquippedItemForClass",
-        "D2COMP_ValidateAndLoadCOFForUnit",
-        "D2COMP_SetAnimationMode",
+        "sResolveWeaponClass",
+        "sCheckEquippedItemForClass",
+        "sCheckAndLoadCOFForUnit",
+        "SetAnimationMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1369,7 +1369,7 @@
       ]
     },
     {
-      "name": "D2COMP_FreeAllCompositeUnits",
+      "name": "FreeAllCompositeUnits",
       "address": "00505100",
       "lines": [
         {
@@ -1379,14 +1379,14 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_FreeAllCompositeUnits",
-        "D2COMP_DestroyCompositeUnit",
+        "FreeAllCompositeUnits",
+        "DestroyCompositeUnit",
         "FreeClientMemory"
       ],
       "dh": "61ff5100"
     },
     {
-      "name": "D2COMP_GetCompositeUnitListHead",
+      "name": "GetCompositeUnitListHead",
       "address": "00505150",
       "lines": [
         {
@@ -1396,7 +1396,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_GetCompositeUnitListHead"
+        "GetCompositeUnitListHead"
       ],
       "usedTypes": [
         "D2CharSelCompStrc"
@@ -1404,7 +1404,7 @@
       "dh": "8a0bdc8c"
     },
     {
-      "name": "D2COMP_GetNextCompositeUnit",
+      "name": "GetNextCompositeUnit",
       "address": "00505160",
       "lines": [
         {
@@ -1414,7 +1414,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_GetNextCompositeUnit",
+        "GetNextCompositeUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1432,7 +1432,7 @@
       ]
     },
     {
-      "name": "D2COMP_SetAnimationSpeed",
+      "name": "SetAnimationSpeed",
       "address": "005051a0",
       "lines": [
         {
@@ -1442,7 +1442,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_SetAnimationSpeed",
+        "SetAnimationSpeed",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1465,7 +1465,7 @@
       ]
     },
     {
-      "name": "D2COMP_GetNumDirections",
+      "name": "GetNumDirections",
       "address": "00505200",
       "lines": [
         {
@@ -1475,7 +1475,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_GetNumDirections",
+        "GetNumDirections",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1494,7 +1494,7 @@
       ]
     },
     {
-      "name": "D2COMP_GetNumFrames",
+      "name": "GetNumFrames",
       "address": "00505230",
       "lines": [
         {
@@ -1504,7 +1504,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_GetNumFrames",
+        "GetNumFrames",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1522,7 +1522,7 @@
       ]
     },
     {
-      "name": "D2COMP_SetCurrentFrame",
+      "name": "SetCurrentFrame",
       "address": "00505260",
       "lines": [
         {
@@ -1532,7 +1532,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_SetCurrentFrame",
+        "SetCurrentFrame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1555,7 +1555,7 @@
       ]
     },
     {
-      "name": "D2COMP_SetScreenX",
+      "name": "SetScreenX",
       "address": "005052b0",
       "lines": [
         {
@@ -1565,7 +1565,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_SetScreenX",
+        "SetScreenX",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1587,7 +1587,7 @@
       ]
     },
     {
-      "name": "D2COMP_SetScreenY",
+      "name": "SetScreenY",
       "address": "005052f0",
       "lines": [
         {
@@ -1597,7 +1597,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_SetScreenY",
+        "SetScreenY",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1619,7 +1619,7 @@
       ]
     },
     {
-      "name": "D2COMP_GetFlags",
+      "name": "GetFlags",
       "address": "00505330",
       "lines": [
         {
@@ -1629,7 +1629,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_GetFlags",
+        "GetFlags",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1648,7 +1648,7 @@
       ]
     },
     {
-      "name": "D2COMP_SetFlags",
+      "name": "SetFlags",
       "address": "00505360",
       "lines": [
         {
@@ -1658,7 +1658,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_SetFlags",
+        "SetFlags",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1681,7 +1681,7 @@
       ]
     },
     {
-      "name": "D2COMP_LoadGuildEmblemIcon",
+      "name": "LoadGuildEmblemIcon",
       "address": "005053a0",
       "lines": [
         {
@@ -1691,11 +1691,11 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_LoadGuildEmblemIcon",
+        "LoadGuildEmblemIcon",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "IMAGE_LoadDC6"
+        "ImageLoadDC6"
       ],
       "usedTypes": [
         "D2CharSelCompStrc",
@@ -1724,7 +1724,7 @@
       ]
     },
     {
-      "name": "D2COMP_LoadItemPaletteFile",
+      "name": "sLoadItemPaletteFile",
       "address": "00505470",
       "lines": [
         {
@@ -1734,7 +1734,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_LoadItemPaletteFile",
+        "sLoadItemPaletteFile",
         "CheckIfFileExists",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1760,7 +1760,7 @@
       ]
     },
     {
-      "name": "D2COMP_LoadAllItemPalettes",
+      "name": "LoadAllItemPalettes",
       "address": "00505550",
       "lines": [
         {
@@ -1770,13 +1770,13 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_LoadAllItemPalettes",
-        "D2COMP_LoadItemPaletteFile"
+        "LoadAllItemPalettes",
+        "sLoadItemPaletteFile"
       ],
       "dh": "221e47a5"
     },
     {
-      "name": "D2COMP_InitEmblemColorTables",
+      "name": "InitEmblemColorTables",
       "address": "005055d0",
       "lines": [
         {
@@ -1786,8 +1786,8 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_InitEmblemColorTables",
-        "D2GFX_GetColorFromCurrentPallete"
+        "InitEmblemColorTables",
+        "GetColorFromCurrentPallete"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1795,7 +1795,7 @@
       "dh": "3ceb11e8"
     },
     {
-      "name": "D2COMP_GetTitlePrefix",
+      "name": "GetTitlePrefix",
       "address": "00505640",
       "lines": [
         {
@@ -1805,7 +1805,7 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_GetTitlePrefix"
+        "GetTitlePrefix"
       ],
       "usedTypes": [
         "int32_t",
@@ -1828,7 +1828,7 @@
       ]
     },
     {
-      "name": "D2COMP_DrawUnitNameAndTitle",
+      "name": "DrawUnitNameAndTitle",
       "address": "00505810",
       "lines": [
         {
@@ -1838,21 +1838,21 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_DrawUnitNameAndTitle",
+        "DrawUnitNameAndTitle",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "strcpy",
-        "D2COMP_GetTitlePrefix",
+        "GetTitlePrefix",
         "win2Unicode",
         "memset",
         "toUnicode",
         "strlen",
         "toUnicode",
         "SetAndReturnLastFont",
-        "D2COMP_TruncateStringToFitWidth",
-        "TEXT_CalcTextDimensions",
-        "DRAW_text"
+        "TruncateStringToFitWidth",
+        "TextCalcTextDimensions",
+        "D2WinFontDrawText"
       ],
       "usedTypes": [
         "D2CharSelCompStrc",
@@ -1869,7 +1869,7 @@
       ]
     },
     {
-      "name": "DRAW_OOG_ChannelPlayers",
+      "name": "DrawOOGChannelPlayers",
       "address": "00505a80",
       "lines": [
         {
@@ -1879,18 +1879,18 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "DRAW_OOG_ChannelPlayers",
-        "D2WINMAIN_TestMouseInRect",
+        "DrawOOGChannelPlayers",
+        "TestMouseInRect",
         "CONTAINER_InitializeBuffer",
         "SetAndReturnLastFont",
         "toUnicode",
-        "D2COMP_AddTextLineToLayout",
+        "AddTextLineToLayout",
         "memset",
         "GetLocaleString",
         "sprintf",
         "toUnicode",
         "DrawSolidRectEx",
-        "DRAW_text",
+        "D2WinFontDrawText",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1913,7 +1913,7 @@
       ]
     },
     {
-      "name": "D2COMP_AllocTxt_EverythingItems",
+      "name": "AllocTxtEverythingItems",
       "address": "00506000",
       "lines": [
         {
@@ -1923,13 +1923,13 @@
       ],
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
-        "D2COMP_AllocTxt_EverythingItems",
+        "AllocTxtEverythingItems",
         "memset",
         "CreateTxtLinkStrc",
-        "ReturnZero",
+        "GetMemoryPool",
         "LoadTxt",
-        "D2COMP_AllocTxt_Items",
-        "D2COMP_IsItemTypeDescendant"
+        "AllocTxtItems",
+        "IsItemTypeDescendant"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -1955,11 +1955,11 @@
         "AllocCharSelectComponent",
         "AllocClientMemory",
         "memset",
-        "D2COMP_AllocTxt_EverythingItems",
-        "D2COMP_ResolveWeaponClass",
-        "D2COMP_ValidateEquippedItemForClass",
-        "D2COMP_ValidateAndLoadCOFForUnit",
-        "D2COMP_SetAnimationMode",
+        "AllocTxtEverythingItems",
+        "sResolveWeaponClass",
+        "sCheckEquippedItemForClass",
+        "sCheckAndLoadCOFForUnit",
+        "SetAnimationMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

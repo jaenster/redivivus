@@ -4,7 +4,7 @@
   "file": "Source/D2Win/Src/D2WinFont.cpp",
   "functions": [
     {
-      "name": "D2WINFONT_BuildFontPath",
+      "name": "sBuildFontPath",
       "address": "005013a0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_BuildFontPath",
+        "sBuildFontPath",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "name": "GetFontTablePath",
+      "name": "sGetFontTablePath",
       "address": "00501490",
       "lines": [
         {
@@ -49,7 +49,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "GetFontTablePath",
+        "sGetFontTablePath",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "name": "InitFontCache",
+      "name": "sInitFontCache",
       "address": "00501580",
       "lines": [
         {
@@ -84,10 +84,10 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "InitFontCache",
-        "GetFontTablePath",
+        "sInitFontCache",
+        "sGetFontTablePath",
         "FreeClientMemory",
-        "ReturnZero",
+        "GetMemoryPool",
         "D2FILE_AllocAndLoadD2File"
       ],
       "usedTypes": [
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_FreeFontCache",
+      "name": "FreeFontCache",
       "address": "005015f0",
       "lines": [
         {
@@ -115,8 +115,8 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_FreeFontCache",
-        "IMAGE_FreeImage",
+        "FreeFontCache",
+        "ImageFreeImage",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -125,7 +125,7 @@
       "dh": "45b25cbf"
     },
     {
-      "name": "FONT_GetCharWidthCallback",
+      "name": "FontGetCharWidthCallback",
       "address": "00501650",
       "lines": [
         {
@@ -135,7 +135,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "FONT_GetCharWidthCallback"
+        "FontGetCharWidthCallback"
       ],
       "usedTypes": [
         "D2FontGlyphStrc",
@@ -150,7 +150,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_LookupGlyphEntry",
+      "name": "FindGlyphEntry",
       "address": "00501690",
       "lines": [
         {
@@ -160,7 +160,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_LookupGlyphEntry"
+        "FindGlyphEntry"
       ],
       "usedTypes": [
         "D2FontGlyphStrc",
@@ -175,7 +175,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_GetStringPixelWidthN",
+      "name": "GetStringPixelWidthN",
       "address": "00501730",
       "lines": [
         {
@@ -185,7 +185,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_GetStringPixelWidthN"
+        "GetStringPixelWidthN"
       ],
       "usedTypes": [
         "D2FontGlyphStrc",
@@ -205,7 +205,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_GetStringPixelWidth",
+      "name": "GetStringPixelWidth",
       "address": "005017d0",
       "lines": [
         {
@@ -215,7 +215,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_GetStringPixelWidth"
+        "GetStringPixelWidth"
       ],
       "usedTypes": [
         "D2FontGlyphStrc",
@@ -235,7 +235,7 @@
       ]
     },
     {
-      "name": "DRAW_text0",
+      "name": "DrawText0",
       "address": "00501820",
       "lines": [
         {
@@ -245,9 +245,9 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "DRAW_text0",
+        "DrawText0",
         "strlen",
-        "D2WINFONT_GetStringPixelWidth"
+        "GetStringPixelWidth"
       ],
       "usedTypes": [
         "WCHAR",
@@ -262,7 +262,7 @@
       ]
     },
     {
-      "name": "TEXT_CalculateTextWidth",
+      "name": "sTextCalcTextWidth",
       "address": "00501840",
       "lines": [
         {
@@ -272,7 +272,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "TEXT_CalculateTextWidth",
+        "sTextCalcTextWidth",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -293,7 +293,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_GetFirstLinePixelWidth",
+      "name": "sGetFirstLinePixelWidth",
       "address": "00501910",
       "lines": [
         {
@@ -303,7 +303,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_GetFirstLinePixelWidth",
+        "sGetFirstLinePixelWidth",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -324,7 +324,7 @@
       ]
     },
     {
-      "name": "TEXT_CalculateTextHeight",
+      "name": "sTextCalcTextHeight",
       "address": "005019c0",
       "lines": [
         {
@@ -334,7 +334,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "TEXT_CalculateTextHeight",
+        "sTextCalcTextHeight",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -353,7 +353,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_GetCurrentFontHeight",
+      "name": "GetCurrentFontHeight",
       "address": "00501a40",
       "lines": [
         {
@@ -363,7 +363,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_GetCurrentFontHeight"
+        "GetCurrentFontHeight"
       ],
       "usedTypes": [
         "uint32_t"
@@ -371,7 +371,7 @@
       "dh": "a542738b"
     },
     {
-      "name": "D2WINFONT_DrawSolidRectFromBottomLeft",
+      "name": "sDrawSolidRectFromBottomLeft",
       "address": "00501a60",
       "lines": [
         {
@@ -381,7 +381,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_DrawSolidRectFromBottomLeft",
+        "sDrawSolidRectFromBottomLeft",
         "DrawSolidRectEx"
       ],
       "usedTypes": [
@@ -418,7 +418,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_DrawWideString",
+      "name": "sDrawWideString",
       "address": "00501a80",
       "lines": [
         {
@@ -428,9 +428,9 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_DrawWideString",
+        "sDrawWideString",
         "strlen",
-        "D2WINFONT_GetFirstLinePixelWidth",
+        "sGetFirstLinePixelWidth",
         "memset",
         "CompareWideStringsN",
         "DrawShiftedImage"
@@ -471,7 +471,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_DrawWideStringWithDrawMode",
+      "name": "sDrawWideStringWithDrawMode",
       "address": "00501c30",
       "lines": [
         {
@@ -481,9 +481,9 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_DrawWideStringWithDrawMode",
+        "sDrawWideStringWithDrawMode",
         "strlen",
-        "D2WINFONT_GetFirstLinePixelWidth",
+        "sGetFirstLinePixelWidth",
         "memset",
         "CompareWideStringsN",
         "DrawShiftedImage"
@@ -529,7 +529,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_DrawVerticalCroppedText",
+      "name": "DrawVerticalCroppedText",
       "address": "00501df0",
       "lines": [
         {
@@ -539,7 +539,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_DrawVerticalCroppedText",
+        "DrawVerticalCroppedText",
         "GetRendererMode",
         "strlen",
         "memset",
@@ -587,7 +587,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_DrawTickerText",
+      "name": "DrawTickerText",
       "address": "00501fe0",
       "lines": [
         {
@@ -597,7 +597,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_DrawTickerText",
+        "DrawTickerText",
         "strlen",
         "memset",
         "CompareWideStringsN",
@@ -640,7 +640,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_DrawWideStringSimple",
+      "name": "sDrawWideStringSimple",
       "address": "00502190",
       "lines": [
         {
@@ -650,7 +650,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_DrawWideStringSimple",
+        "sDrawWideStringSimple",
         "strlen",
         "memset",
         "DrawImage"
@@ -678,7 +678,7 @@
       ]
     },
     {
-      "name": "TEXT_TooltipSetAttributes",
+      "name": "TextTooltipSetAttributes",
       "address": "00502280",
       "lines": [
         {
@@ -688,7 +688,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "TEXT_TooltipSetAttributes",
+        "TextTooltipSetAttributes",
         "strlen",
         "strcpy",
         "memset"
@@ -722,7 +722,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_SetTooltipAttributesWithCustomField",
+      "name": "SetTooltipAttributesWithCustomField",
       "address": "005022f0",
       "lines": [
         {
@@ -732,8 +732,8 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_SetTooltipAttributesWithCustomField",
-        "TEXT_TooltipSetAttributes"
+        "SetTooltipAttributesWithCustomField",
+        "TextTooltipSetAttributes"
       ],
       "usedTypes": [
         "WCHAR",
@@ -768,7 +768,7 @@
       ]
     },
     {
-      "name": "DRAW_text",
+      "name": "D2WinFontDrawText",
       "address": "00502320",
       "lines": [
         {
@@ -778,9 +778,9 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "DRAW_text",
-        "TEXT_CalculateTextWidth",
-        "D2WINFONT_DrawWideString"
+        "D2WinFontDrawText",
+        "sTextCalcTextWidth",
+        "sDrawWideString"
       ],
       "usedTypes": [
         "int32_t",
@@ -811,7 +811,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_DrawTextWithOptionalBackground",
+      "name": "DrawTextWithOptionalBackground",
       "address": "00502360",
       "lines": [
         {
@@ -821,10 +821,10 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_DrawTextWithOptionalBackground",
-        "TEXT_CalculateTextWidth",
+        "DrawTextWithOptionalBackground",
+        "sTextCalcTextWidth",
         "STATLIST_SetUnitStat",
-        "D2WINFONT_DrawWideStringWithDrawMode"
+        "sDrawWideStringWithDrawMode"
       ],
       "usedTypes": [
         "DRAWMODE",
@@ -861,7 +861,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_DrawWideStringSimpleThunk",
+      "name": "DrawWideStringSimpleThunk",
       "address": "005023a0",
       "lines": [
         {
@@ -871,8 +871,8 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_DrawWideStringSimpleThunk",
-        "D2WINFONT_DrawWideStringSimple"
+        "DrawWideStringSimpleThunk",
+        "sDrawWideStringSimple"
       ],
       "usedTypes": [
         "WCHAR",
@@ -895,7 +895,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_DrawTextWithBackgroundRect",
+      "name": "DrawTextWithBackgroundRect",
       "address": "005023b0",
       "lines": [
         {
@@ -905,12 +905,12 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_DrawTextWithBackgroundRect",
-        "TEXT_CalculateTextWidth",
-        "TEXT_CalculateTextHeight",
+        "DrawTextWithBackgroundRect",
+        "sTextCalcTextWidth",
+        "sTextCalcTextHeight",
         "GetScreenSize",
         "DrawSolidRectEx",
-        "D2WINFONT_DrawWideString"
+        "sDrawWideString"
       ],
       "usedTypes": [
         "DRAWMODE",
@@ -948,7 +948,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_DrawTextWithSimpleBackground",
+      "name": "DrawTextWithSimpleBackground",
       "address": "00502480",
       "lines": [
         {
@@ -958,11 +958,11 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_DrawTextWithSimpleBackground",
-        "TEXT_CalculateTextWidth",
+        "DrawTextWithSimpleBackground",
+        "sTextCalcTextWidth",
         "GetScreenSize",
         "DrawSolidRectEx",
-        "D2WINFONT_DrawWideString"
+        "sDrawWideString"
       ],
       "usedTypes": [
         "DRAWMODE",
@@ -1000,7 +1000,7 @@
       ]
     },
     {
-      "name": "TEXT_CalcTextDimensions",
+      "name": "TextCalcTextDimensions",
       "address": "00502520",
       "lines": [
         {
@@ -1010,9 +1010,9 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "TEXT_CalcTextDimensions",
-        "TEXT_CalculateTextWidth",
-        "TEXT_CalculateTextHeight"
+        "TextCalcTextDimensions",
+        "sTextCalcTextWidth",
+        "sTextCalcTextHeight"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1035,7 +1035,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_IsFontCharacterValid",
+      "name": "IsFontCharacterValid",
       "address": "00502550",
       "lines": [
         {
@@ -1045,7 +1045,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_IsFontCharacterValid",
+        "IsFontCharacterValid",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1063,7 +1063,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_DrawTextWithOffsetBackground",
+      "name": "DrawTextWithOffsetBackground",
       "address": "005025c0",
       "lines": [
         {
@@ -1073,11 +1073,11 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_DrawTextWithOffsetBackground",
-        "TEXT_CalculateTextHeight",
+        "DrawTextWithOffsetBackground",
+        "sTextCalcTextHeight",
         "GetScreenSize",
         "DrawSolidRectEx",
-        "D2WINFONT_DrawWideString"
+        "sDrawWideString"
       ],
       "usedTypes": [
         "DRAWMODE",
@@ -1119,7 +1119,7 @@
       ]
     },
     {
-      "name": "IMAGE_DrawDC6ImageOnScreen",
+      "name": "ImageDrawDC6ImageOnScreen",
       "address": "00502680",
       "lines": [
         {
@@ -1129,7 +1129,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "IMAGE_DrawDC6ImageOnScreen",
+        "ImageDrawDC6ImageOnScreen",
         "ImageGetFramesCount",
         "memset",
         "CELCMP_GetDC6BlockFromGfxData",
@@ -1175,7 +1175,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_DrawTextWithProgressBar",
+      "name": "DrawTextWithProgressBar",
       "address": "00502750",
       "lines": [
         {
@@ -1185,14 +1185,14 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_DrawTextWithProgressBar",
+        "DrawTextWithProgressBar",
         "strlen",
-        "TEXT_CalculateTextWidth",
-        "TEXT_CalculateTextHeight",
+        "sTextCalcTextWidth",
+        "sTextCalcTextHeight",
         "GetScreenSize",
-        "D2GFX_GetColorFromCurrentPallete",
+        "GetColorFromCurrentPallete",
         "DrawSolidRectEx",
-        "D2WINFONT_DrawWideString"
+        "sDrawWideString"
       ],
       "usedTypes": [
         "GLOBALPALLETE",
@@ -1229,7 +1229,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_FreeWordWrapList",
+      "name": "FreeWordWrapList",
       "address": "005028a0",
       "lines": [
         {
@@ -1239,7 +1239,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_FreeWordWrapList",
+        "FreeWordWrapList",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -1254,7 +1254,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_AllocWordWrapNode",
+      "name": "AllocWordWrapNode",
       "address": "005028e0",
       "lines": [
         {
@@ -1264,7 +1264,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_AllocWordWrapNode",
+        "AllocWordWrapNode",
         "AllocClientMemory",
         "isspace",
         "strncpy"
@@ -1291,7 +1291,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_WordWrapString",
+      "name": "WordWrapString",
       "address": "00502970",
       "lines": [
         {
@@ -1301,14 +1301,14 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_WordWrapString",
+        "WordWrapString",
         "strlen",
-        "D2WINFONT_GetStringPixelWidthN",
+        "GetStringPixelWidthN",
         "AllocClientMemory",
         "strncpy",
         "CheckLineBreakPosition",
         "isspace",
-        "D2WINFONT_AllocWordWrapNode"
+        "AllocWordWrapNode"
       ],
       "usedTypes": [
         "D2TextLineStrc",
@@ -1332,7 +1332,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00502c40",
+      "name": "Unknown1",
       "address": "00502c40",
       "lines": [
         {
@@ -1342,7 +1342,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "Unreferenced_00502c40"
+        "Unknown1"
       ],
       "dh": "b0cb49ad",
       "paramStorage": [
@@ -1353,7 +1353,7 @@
       ]
     },
     {
-      "name": "D2WINFONT_InitFontSystem",
+      "name": "InitFontSystem",
       "address": "00502c60",
       "lines": [
         {
@@ -1363,11 +1363,11 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "D2WINFONT_InitFontSystem",
+        "InitFontSystem",
         "GetLanguageCode",
-        "D2WINFONT_BuildFontPath",
-        "IMAGE_LoadDC6",
-        "InitFontCache",
+        "sBuildFontPath",
+        "ImageLoadDC6",
+        "sInitFontCache",
         "memset",
         "toUnicode"
       ],
@@ -1389,10 +1389,10 @@
       "calledFunctions": [
         "SetAndReturnLastFont",
         "GetTickCount",
-        "D2WINFONT_BuildFontPath",
-        "IMAGE_LoadDC6",
-        "InitFontCache",
-        "IMAGE_FreeImage"
+        "sBuildFontPath",
+        "ImageLoadDC6",
+        "sInitFontCache",
+        "ImageFreeImage"
       ],
       "usedTypes": [
         "D2FontCacheEntryStrc",
@@ -1409,7 +1409,7 @@
       ]
     },
     {
-      "name": "Draw_UnitNameUnderCursor",
+      "name": "DrawUnitNameUnderCursor",
       "address": "00503000",
       "lines": [
         {
@@ -1419,15 +1419,15 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "Draw_UnitNameUnderCursor",
+        "DrawUnitNameUnderCursor",
         "strlen",
-        "TEXT_CalculateTextWidth",
-        "TEXT_CalculateTextHeight",
+        "sTextCalcTextWidth",
+        "sTextCalcTextHeight",
         "GetScreenSize",
         "SetAndReturnLastFont",
         "DrawSolidRectEx",
-        "D2GFX_GetColorFromCurrentPallete",
-        "D2WINFONT_DrawWideString"
+        "GetColorFromCurrentPallete",
+        "sDrawWideString"
       ],
       "usedTypes": [
         "int32_t",
@@ -1436,7 +1436,7 @@
       "dh": "c0c2b61c"
     },
     {
-      "name": "StaticInit_DisplayedTooltip",
+      "name": "StaticInitDisplayedTooltip",
       "address": "006cae20",
       "lines": [
         {
@@ -1446,12 +1446,12 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "StaticInit_DisplayedTooltip"
+        "StaticInitDisplayedTooltip"
       ],
       "dh": "45b265b1"
     },
     {
-      "name": "StaticInit_gwFontHeightDefault",
+      "name": "StaticInitGwFontHeightDefault",
       "address": "006cae40",
       "lines": [
         {
@@ -1461,12 +1461,12 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "StaticInit_gwFontHeightDefault"
+        "StaticInitGwFontHeightDefault"
       ],
       "dh": "760be268"
     },
     {
-      "name": "StaticInit_gnFontTableCharWidthCache",
+      "name": "StaticInitGnFontTableCharWidthCache",
       "address": "006cae50",
       "lines": [
         {
@@ -1476,7 +1476,7 @@
       ],
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
-        "StaticInit_gnFontTableCharWidthCache"
+        "StaticInitGnFontTableCharWidthCache"
       ],
       "dh": "2f56ad6f"
     }

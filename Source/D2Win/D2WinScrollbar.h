@@ -28,14 +28,14 @@ struct D2WinTextBox;
 // Data types
 D2_PACKED_BEGIN struct __attribute__((packed)) D2WinScrollbar {
     /* 0x00 */ D2ControlStrc sControl;
-    /* 0x40 */ int32_t bUpArrowPressed; // 0x40 (dword idx 0x10). Set to 1 on wheel-up in D2WINSCROLLBAR_HandleMouseWheel; zeroed in ctor.
-    /* 0x44 */ int32_t bDownArrowPressed; // 0x44 (dword idx 0x11). Set to 1 on wheel-down in D2WINSCROLLBAR_HandleMouseWheel; zeroed in ctor.
+    /* 0x40 */ int32_t bUpArrowPressed; // 0x40 (dword idx 0x10). Set to 1 on wheel-up in HandleMouseWheel; zeroed in ctor.
+    /* 0x44 */ int32_t bDownArrowPressed; // 0x44 (dword idx 0x11). Set to 1 on wheel-down in HandleMouseWheel; zeroed in ctor.
     /* 0x48 */ int32_t nMaxValue; // 0x48 (dword idx 0x12). Returned by GetMaxValue, written by SetMaxValue, upper clamp bound in HandleMouseWheel.
     /* 0x4C */ int32_t nPosition; // 0x4c (dword idx 0x13). Get/SetPosition; incremented/decremented by wheel and clamped to [0, nMaxValue].
     /* 0x50 */ int32_t nStyle; // 0x50 (dword idx 0x14). Get/SetStyle.
-    /* 0x54 */ struct D2WinTextBox * pLinkedTextBox; // 0x54 (dword idx 0x15). SetLinkedTextBox; passed to D2WINTEXTBOX_ScrollToLine when non-NULL.
+    /* 0x54 */ struct D2WinTextBox * pLinkedTextBox; // 0x54 (dword idx 0x15). SetLinkedTextBox; passed to ScrollToLine when non-NULL.
     /* 0x58 */ int32_t nWheelLockFlag; // 0x58 (dword idx 0x16). ONLY evidence: HandleMouseWheel does all its work under `if (field_0x58 == 0)`. Not zeroed by the ctor. Exact meaning unconfirmed.
-    /* 0x5C */ void (__stdcall *pfnOnChange)(struct D2UIMouseMsgStrc *); // Called with one argument (the D2UnderMouseStrc) from D2WINSCROLLBAR_HandleMouseWheel @00508030; return unused.
+    /* 0x5C */ void (__stdcall *pfnOnChange)(struct D2UIMouseMsgStrc *); // Called with one argument (the D2UnderMouseStrc) from HandleMouseWheel @00508030; return unused.
 }; D2_PACKED_END
 
 #ifndef D2_DEFINED_D2WinTextBoxListStateStrc

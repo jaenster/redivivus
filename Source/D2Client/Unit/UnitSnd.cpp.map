@@ -358,7 +358,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUND_sD2SoundSmp_Alloc"
+        "D2SoundSmpAlloc"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -391,7 +391,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SOUND_sD2SoundSmp_Free"
+        "D2SoundSmpFree"
       ],
       "usedTypes": [
         "D2UnitStrc",

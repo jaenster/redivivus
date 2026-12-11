@@ -1020,7 +1020,7 @@ HWND SetActiveWindow(HWND hWnd) {
     g.hActive = hWnd;
     // The first window activated makes the application the active one, and Windows says so
     // there and then, WM_ACTIVATEAPP before WM_NCACTIVATE (the game's ShowWindow). Left to the
-    // focus event SDL posts later, it reached D2WIN_HandleActivation after the game had
+    // focus event SDL posts later, it reached HandleActivation after the game had
     // installed it, with no deactivation before: the music volume it restores was still 0, and
     // the saved "Music Volume" became 0.
     if (!g.bAppActive) {

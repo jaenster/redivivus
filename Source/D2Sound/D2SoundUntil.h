@@ -42,19 +42,19 @@ namespace D2Sound::D2SoundUntil {
 
 // Function declarations
 // NOTE: Register params: pListHead (ECX): void *, pItem (EDX): void *
-void __fastcall SOUND_sD2SoundSmp_Alloc(void * pListHead, intptr_t pItem);
-void __fastcall SOUND_sD2SoundSmp_Free(struct D2SoundListNodeStrc * * ppListHead, intptr_t nSearchValue);
-BOOL __fastcall SOUNDUTIL_FindInLinkedList(struct D2SoundListNodeStrc * pNode, intptr_t nSearchValue);
-void __fastcall SOUNDUTIL_FreeLinkedList(struct D2SoundListNodeStrc * * ppListHead);
-void __fastcall SOUNDUTIL_AppendToLinkedList(struct D2SoundListNodeStrc * * ppListHead, intptr_t dwNodeValue);
+void __fastcall D2SoundSmpAlloc(void * pListHead, intptr_t pItem);
+void __fastcall D2SoundSmpFree(struct D2SoundListNodeStrc * * ppListHead, intptr_t nSearchValue);
+BOOL __fastcall FindInLinkedList(struct D2SoundListNodeStrc * pNode, intptr_t nSearchValue);
+void __fastcall FreeLinkedList(struct D2SoundListNodeStrc * * ppListHead);
+void __fastcall AppendToLinkedList(struct D2SoundListNodeStrc * * ppListHead, intptr_t dwNodeValue);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Sound)
-int __fastcall Unreferenced_005169f0(struct D2SoundListNodeStrc * pList);
+int __fastcall GetLinkedListCount(struct D2SoundListNodeStrc * pList);
 // Maps file szText read-only and copies the size-prefixed blob located at image base + the dword at e_lfanew header (signature dword 0x454c 'LE', checked at 00516b61) +0xb8 (size at +8, data at +0xc) into pBuffer; returns TRUE on success, last error 0x7a when *pnBufferSize is too small.
-BOOL __fastcall SOUNDUTIL_ReadVersionResource(LPCSTR szText, uint32_t * pnBufferSize, void * pBuffer);
-uint32_t __fastcall SOUNDUTIL_GetVersionResourceSize(LPCSTR szText);
-BOOL __fastcall SOUNDUTIL_ReadVersionResourceToBuffer(LPCSTR szText, uint32_t nBufferSize, void * pBuffer);
-BOOL __fastcall SOUNDUTIL_GetFileVersionInfo(LPCSTR szText, uint32_t * pnFileVerProduct, uint32_t * pnFileVerMS, uint32_t * pnFileVerLS);
+BOOL __fastcall ReadVersionResource(LPCSTR szText, uint32_t * pnBufferSize, void * pBuffer);
+uint32_t __fastcall GetVersionResourceSize(LPCSTR szText);
+BOOL __fastcall ReadVersionResourceToBuffer(LPCSTR szText, uint32_t nBufferSize, void * pBuffer);
+BOOL __fastcall D2SoundUntilGetFileVersionInfo(LPCSTR szText, uint32_t * pnFileVerProduct, uint32_t * pnFileVerMS, uint32_t * pnFileVerLS);
 #endif // D2_MODULE_D2Sound
 
 } // namespace D2Sound::D2SoundUntil
