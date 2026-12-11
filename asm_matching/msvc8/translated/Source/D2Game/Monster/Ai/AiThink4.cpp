@@ -7878,11 +7878,12 @@ void __fastcall InitNpcBarb(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
 // 1.14d mac: 002ae167
 void __fastcall ThinkNpcBarb(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     int nPosX;
+    int bSide = 0;
     D2SeedStrc newSeed;
     int nAiParam;
-    int nDistToTarget = pAiParam->nDistanceToTarget;
     int bEngaged = pAiParam->bEngagedInCombat;
     D2UnitStrc* pTarget = pAiParam->pTarget;
+    int nDistToTarget = pAiParam->nDistanceToTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     if (pUnit->nNodeTableIndex == 0xb) {
       GAME::Targets::AddNodeToTable(pGame, pUnit, nullptr, 8);
@@ -7931,20 +7932,19 @@ void __fastcall ThinkNpcBarb(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamS
     }
 
     nSeedCalc4 = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
+    bSide = (uint32_t)nSeedCalc4 & 1;
     uint64_t uSeedCalc1 = (nSeedCalc4 & 0xffffffff) * 0x6ac690c5 + (nSeedCalc4 >> 0x20);
     newSeed = D2_SEED_NEXT_VAL(uSeedCalc1);
-    uint32_t nSeedLow3 = newSeed.nSeedLow;
     pUnit->sSeed = newSeed;
-    bWalkResult = CommandWalkToCoords(pGame, pUnit, (int)((uint32_t)uSeedCalc1 % 0x14) - 10 + nPosX, ((nSeedCalc4 & 1) != 0 ? 0x1U : 0xffffffff) * -0x1e + nSeedLow3 / 0x14 * -0x14 + nSeedLow3 - 10 + nAiParam);
+    bWalkResult = CommandWalkToCoords(pGame, pUnit, (int)((uint32_t)uSeedCalc1 % 0x14) - 10 + nPosX, (bSide ? 1 : -1) * -0x1e + newSeed.nSeedLow % 0x14 - 10 + nAiParam);
     if (bWalkResult) {
       return;
     }
 
     uSeedCalc1 = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
     newSeed = D2_SEED_NEXT_VAL(uSeedCalc1);
-    pUnit->sSeed.nSeedHigh = newSeed.nSeedHigh;
-    pUnit->sSeed.nSeedLow = newSeed.nSeedLow;
-    bWalkResult = CommandWalkToCoords(pGame, pUnit, (int)((uint32_t)uSeedCalc1 % 0x14) - 10 + nPosX, ((uint32_t)!(nSeedCalc4 & 1) * 2 - 1) * -0x1e + (int)(newSeed.nSeedLow / 0x14) * -0x14 + newSeed.nSeedLow - 10 + nAiParam);
+    pUnit->sSeed = newSeed;
+    bWalkResult = CommandWalkToCoords(pGame, pUnit, (int)((uint32_t)uSeedCalc1 % 0x14) - 10 + nPosX, (!bSide ? 1 : -1) * -0x1e + newSeed.nSeedLow % 0x14 - 10 + nAiParam);
     if (bWalkResult) {
       return;
     }
