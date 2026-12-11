@@ -128,51 +128,57 @@ uint32_t __stdcall SStrHash(char * pszText, uint8_t bCaseSensitive, uint32_t nSe
     abort();
 }
 
+// The names as C and the Itanium ABI spell them; Mach-O puts an underscore before each, ELF none.
+#if defined(__APPLE__)
+#define UNI_TEST_SYMBOL(sym) "_" sym
+#else
+#define UNI_TEST_SYMBOL(sym) sym
+#endif
 #define UNI_TEST_UNREACHED(id, sym)                                                                \
-    extern "C" void id() __asm__(sym);                                                             \
+    extern "C" void id() __asm__(UNI_TEST_SYMBOL(sym));                                            \
     extern "C" void id() {                                                                         \
         Unreached(sym);                                                                            \
     }
 #define UNI_TEST_DATA(id, sym)                                                                     \
-    extern "C" unsigned char id[256] __asm__(sym);                                                 \
+    extern "C" unsigned char id[256] __asm__(UNI_TEST_SYMBOL(sym));                                \
     alignas(16) unsigned char id[256] = {};
 
-UNI_TEST_UNREACHED(UniTestUnreached0, "__ZN11TSHashTableI7CELLIST12HASHKEY_NONEE3PtrEjPS1_")
-UNI_TEST_UNREACHED(UniTestUnreached1, "__ZN11TSHashTableI7CELLIST12HASHKEY_NONEE6UnlinkEPS0_")
-UNI_TEST_UNREACHED(UniTestUnreached2, "__ZN16TSHashTableReuseI7CELLIST12HASHKEY_NONELi0EE10DestructorEv")
-UNI_TEST_UNREACHED(UniTestUnreached3, "__ZN16TSHashTableReuseI7CELLIST12HASHKEY_NONELi0EE11ConstructorEv")
-UNI_TEST_UNREACHED(UniTestUnreached4, "__ZN3Fog6Memory16FreeClientMemoryEPvPcii")
-UNI_TEST_UNREACHED(UniTestUnreached5, "__ZN3Fog6Memory17AllocClientMemoryEmPcii")
-UNI_TEST_UNREACHED(UniTestUnreached6, "__ZN3Fog6Source5SFile19GetUseDirectCommandEv")
-UNI_TEST_UNREACHED(UniTestUnreached7, "__ZN5D2CMP14CountRunLengthEPcS0_iPiPj")
-UNI_TEST_UNREACHED(UniTestUnreached8, "__ZN5D2CMP28SubtileCountRunLengthForByteEPcS0_ciPiPj")
-UNI_TEST_UNREACHED(UniTestUnreached9, "__ZN5D2CMP3SRC11SpriteCache20SetFreeEntryCallbackEPFvPvE")
-UNI_TEST_UNREACHED(UniTestUnreached10, "__ZN5D2CMP3SRC3Raw15CreateCelFramesEP7CELLISTP3DC6")
-UNI_TEST_UNREACHED(UniTestUnreached11, "__ZN5D2Win3Src9D2WinFont20SetAndReturnLastFontEi")
-UNI_TEST_UNREACHED(UniTestUnreached12, "__ZN5D2Win3Src9D2WinFont17D2WinFontDrawTextEPtiiii")
-UNI_TEST_UNREACHED(UniTestUnreached13, "__ZN5Storm6Source4SBMP15SBmpDecodeImageEiPvjS2_PhiPjS4_S4_")
-UNI_TEST_UNREACHED(UniTestUnreached14, "__ZN5Storm6Source4SMem8SMemFreeEPvPcij")
-UNI_TEST_UNREACHED(UniTestUnreached16, "__ZN5Storm6Source5SFile15SFileLoadFileExEP13D2ArchiveStrcPcPPvPjjjP11_OVERLAPPED")
-UNI_TEST_UNREACHED(UniTestUnreached17, "__ZN5Storm6Source5SFile15SFileOpenFileExEP13D2ArchiveStrcPcjPPv")
-UNI_TEST_UNREACHED(UniTestUnreached18, "__ZN6D2Hell13D2MemCopyRowsEPcPhiiij")
-UNI_TEST_UNREACHED(UniTestUnreached19, "__ZN6D2Lang7Unicode6UNISYS24StringConvertCharToWcharEPtPci")
-UNI_TEST_UNREACHED(UniTestUnreached20, "__ZN6TSListI9TCELENTRY9TSGetLinkIS0_EE5ClearEv")
-UNI_TEST_UNREACHED(UniTestUnreached21, "_BinkClose")
-UNI_TEST_UNREACHED(UniTestUnreached22, "_BinkCopyToBuffer")
-UNI_TEST_UNREACHED(UniTestUnreached23, "_BinkDoFrame")
-UNI_TEST_UNREACHED(UniTestUnreached24, "_BinkNextFrame")
-UNI_TEST_UNREACHED(UniTestUnreached25, "_BinkOpen")
-UNI_TEST_UNREACHED(UniTestUnreached26, "_BinkOpenDirectSound")
-UNI_TEST_UNREACHED(UniTestUnreached27, "_BinkSetSoundSystem")
-UNI_TEST_UNREACHED(UniTestUnreached28, "_BinkWait")
-UNI_TEST_UNREACHED(UniTestUnreached29, "_SmackClose")
-UNI_TEST_UNREACHED(UniTestUnreached30, "_SmackDoFrame")
-UNI_TEST_UNREACHED(UniTestUnreached31, "_SmackNextFrame")
-UNI_TEST_UNREACHED(UniTestUnreached32, "_SmackOpen")
-UNI_TEST_UNREACHED(UniTestUnreached33, "_SmackToBuffer")
-UNI_TEST_UNREACHED(UniTestUnreached34, "_SmackWait")
-UNI_TEST_DATA(gUniTestData0, "__ZN17TSExportTableSyncI7CELLISTP10HCELLIST__P16HLOCKEDCELLIST__9CCritSectLi0EE7vftableE")
-UNI_TEST_DATA(gUniTestData4, "_gnSSystemOption3")
+UNI_TEST_UNREACHED(UniTestUnreached0, "_ZN11TSHashTableI7CELLIST12HASHKEY_NONEE3PtrEjPS1_")
+UNI_TEST_UNREACHED(UniTestUnreached1, "_ZN11TSHashTableI7CELLIST12HASHKEY_NONEE6UnlinkEPS0_")
+UNI_TEST_UNREACHED(UniTestUnreached2, "_ZN16TSHashTableReuseI7CELLIST12HASHKEY_NONELi0EE10DestructorEv")
+UNI_TEST_UNREACHED(UniTestUnreached3, "_ZN16TSHashTableReuseI7CELLIST12HASHKEY_NONELi0EE11ConstructorEv")
+UNI_TEST_UNREACHED(UniTestUnreached4, "_ZN3Fog6Memory16FreeClientMemoryEPvPcii")
+UNI_TEST_UNREACHED(UniTestUnreached5, "_ZN3Fog6Memory17AllocClientMemoryEmPcii")
+UNI_TEST_UNREACHED(UniTestUnreached6, "_ZN3Fog6Source5SFile19GetUseDirectCommandEv")
+UNI_TEST_UNREACHED(UniTestUnreached7, "_ZN5D2CMP14CountRunLengthEPcS0_iPiPj")
+UNI_TEST_UNREACHED(UniTestUnreached8, "_ZN5D2CMP28SubtileCountRunLengthForByteEPcS0_ciPiPj")
+UNI_TEST_UNREACHED(UniTestUnreached9, "_ZN5D2CMP3SRC11SpriteCache20SetFreeEntryCallbackEPFvPvE")
+UNI_TEST_UNREACHED(UniTestUnreached10, "_ZN5D2CMP3SRC3Raw15CreateCelFramesEP7CELLISTP3DC6")
+UNI_TEST_UNREACHED(UniTestUnreached11, "_ZN5D2Win3Src9D2WinFont20SetAndReturnLastFontEi")
+UNI_TEST_UNREACHED(UniTestUnreached12, "_ZN5D2Win3Src9D2WinFont17D2WinFontDrawTextEPtiiii")
+UNI_TEST_UNREACHED(UniTestUnreached13, "_ZN5Storm6Source4SBMP15SBmpDecodeImageEiPvjS2_PhiPjS4_S4_")
+UNI_TEST_UNREACHED(UniTestUnreached14, "_ZN5Storm6Source4SMem8SMemFreeEPvPcij")
+UNI_TEST_UNREACHED(UniTestUnreached16, "_ZN5Storm6Source5SFile15SFileLoadFileExEP13D2ArchiveStrcPcPPvPjjjP11_OVERLAPPED")
+UNI_TEST_UNREACHED(UniTestUnreached17, "_ZN5Storm6Source5SFile15SFileOpenFileExEP13D2ArchiveStrcPcjPPv")
+UNI_TEST_UNREACHED(UniTestUnreached18, "_ZN6D2Hell13D2MemCopyRowsEPcPhiiij")
+UNI_TEST_UNREACHED(UniTestUnreached19, "_ZN6D2Lang7Unicode6UNISYS24StringConvertCharToWcharEPtPci")
+UNI_TEST_UNREACHED(UniTestUnreached20, "_ZN6TSListI9TCELENTRY9TSGetLinkIS0_EE5ClearEv")
+UNI_TEST_UNREACHED(UniTestUnreached21, "BinkClose")
+UNI_TEST_UNREACHED(UniTestUnreached22, "BinkCopyToBuffer")
+UNI_TEST_UNREACHED(UniTestUnreached23, "BinkDoFrame")
+UNI_TEST_UNREACHED(UniTestUnreached24, "BinkNextFrame")
+UNI_TEST_UNREACHED(UniTestUnreached25, "BinkOpen")
+UNI_TEST_UNREACHED(UniTestUnreached26, "BinkOpenDirectSound")
+UNI_TEST_UNREACHED(UniTestUnreached27, "BinkSetSoundSystem")
+UNI_TEST_UNREACHED(UniTestUnreached28, "BinkWait")
+UNI_TEST_UNREACHED(UniTestUnreached29, "SmackClose")
+UNI_TEST_UNREACHED(UniTestUnreached30, "SmackDoFrame")
+UNI_TEST_UNREACHED(UniTestUnreached31, "SmackNextFrame")
+UNI_TEST_UNREACHED(UniTestUnreached32, "SmackOpen")
+UNI_TEST_UNREACHED(UniTestUnreached33, "SmackToBuffer")
+UNI_TEST_UNREACHED(UniTestUnreached34, "SmackWait")
+UNI_TEST_DATA(gUniTestData0, "_ZN17TSExportTableSyncI7CELLISTP10HCELLIST__P16HLOCKEDCELLIST__9CCritSectLi0EE7vftableE")
+UNI_TEST_DATA(gUniTestData4, "gnSSystemOption3")
 
 // ---- the checks ----
 
