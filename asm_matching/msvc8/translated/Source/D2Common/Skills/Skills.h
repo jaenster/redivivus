@@ -167,10 +167,11 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2HirelingTxt {
     /* 0x0D2 */ uint8_t hiredesc;
     /* 0x0D3 */ char namefirst[32];
     /* 0x0F3 */ char namelast[32];
-    /* 0x113 */ uint8_t field_0x113;
+    /* 0x113 */ char namelastNul; // the NUL CompileTxt writes after column namelast
     /* 0x114 */ uint16_t nNameFirst;
     /* 0x116 */ uint16_t nNameLast;
 }; __pragma(pack(pop)) D2_PACKED_END
+static_assert(sizeof(D2HirelingTxt) == 0x118, "D2HirelingTxt is 0x118 bytes");
 
 #endif // D2_DEFINED_D2HirelingTxt
 #ifndef D2_DEFINED_D2HitClassTxt
@@ -577,7 +578,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2PetTypeTxt {
     /* 0x0E */ uint8_t icontype;
     /* 0x0F */ char baseicon[32];
     /* 0x2F */ char micon[4][32];
-    /* 0xAF */ uint8_t field_0xaf;
+    /* 0xAF */ char micon4Nul; // the NUL CompileTxt writes after column micon4
     /* 0xB0 */ uint8_t field_0xb0;
     /* 0xB1 */ uint8_t field_0xb1;
     /* 0xB2 */ short mclass[4];
@@ -586,6 +587,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2PetTypeTxt {
     /* 0xBC */ int nSkillIndexCounter;
     /* 0xC0 */ short nSkillId[16];
 }; __pragma(pack(pop)) D2_PACKED_END
+static_assert(sizeof(void*) != 4 || sizeof(D2PetTypeTxt) == 0xE0, "D2PetTypeTxt is 0xE0 bytes");
 
 #endif // D2_DEFINED_D2PetTypeTxt
 #ifndef D2_DEFINED_D2PlayerClassTxt

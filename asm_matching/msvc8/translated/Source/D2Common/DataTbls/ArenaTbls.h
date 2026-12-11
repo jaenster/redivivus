@@ -47,7 +47,7 @@ struct D2CharItemStrc {
 #endif // D2_DEFINED_D2CharItemStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2CharTemplateTxt {
     /* 0x00 */ char Name[29];
-    /* 0x1D */ uint8_t field_0x1d;
+    /* 0x1D */ char NameNul; // the NUL CompileTxt writes after column Name
     /* 0x1E */ uint8_t _class; // CharTemplate.txt column 'class' - character class id, linked through pTxtPlayerClassLink (FIELDTYPE_CODE_CHAR). Unsigned: GetClassFromCharTemplateTxt reads it with MOVZX (00665809). Underscore-prefixed: 'class' is a C++ keyword.
     /* 0x1F */ uint8_t level; // Unsigned: sBuildCharTemplateLevelIndex reads it with MOVZX (00664b36) as an index into sgCharTemplateLevelIndex.
     /* 0x20 */ char act;
@@ -67,6 +67,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2CharTemplateTxt {
     /* 0x54 */ int SkillLevel[9];
     /* 0x78 */ D2CharItemStrc pItems[15];
 }; __pragma(pack(pop)) D2_PACKED_END
+static_assert(sizeof(void*) != 4 || sizeof(D2CharTemplateTxt) == 0xF0, "D2CharTemplateTxt is 0xF0 bytes");
 
 namespace D2Common { namespace DATATBLS { namespace ArenaTbls {
 
