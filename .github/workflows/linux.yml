@@ -2,10 +2,12 @@ name: linux
 
 # The native Linux build (cmake/linux-clang.cmake, cmake/linux-modern.cmake): clang, SDL3, the
 # Win32Posix layer and D2OpenGL on libGL, for x86_64 and arm64. Each job builds the game
-# (d2_modern) and the native dedicated server (d2host), runs the Win32Posix layer's tests headless, builds the server library (redivivus_server, shared and
-# static) and runs its C test, checks that the server links no SDL, starts d2host (also in a
-# slim container), and packs a tarball. No MPQs, so neither the game nor a server that listens is
-# run here: the library's test checks its API contract and skips the part that needs the data.
+# (d2_modern), the native dedicated server (d2host), the server library (redivivus_server, shared
+# and static) and every registered test (d2_tests), runs the tests with ctest headless, checks
+# that the server links no SDL, starts d2host without data (also in a slim container), and packs
+# a tarball. The tests that read the tables get a trimmed 1.14d data set (the MPQs, checked by
+# hash, never committed): the engine and map generation tests, and the library's C test, which
+# runs a server and plays joins over TCP.
 on:
   push:
     paths:
@@ -32,6 +34,8 @@ concurrency:
 env:
   # Ubuntu 24.04 packages no SDL3: it is built from its release, once per version and runner.
   SDL_VERSION: 3.4.12
+  RD_TEST_DATA_URL: https://files.typeguru.nl/diablo/minimal/114d/windows/d2-1.14d-minimal-windows.tgz
+  RD_TEST_DATA_SHA256: 9fe888ab22c9134161d097e866838c900ac9123152e9b54e6615b1e897f71278
 
 jobs:
   linux:
@@ -78,28 +82,40 @@ jobs:
           key: ccache-linux-${{ matrix.arch }}-${{ github.sha }}
           restore-keys: ccache-linux-${{ matrix.arch }}-
 
+      # The trimmed 1.14d data set (the MPQs and Game.exe, 14 MB): fetched once per hash.
+      - name: Restore the test data
+        id: test-data
+        uses: actions/cache@v4
+        with:
+          path: ~/d2-test-data
+          key: d2-test-data-${{ env.RD_TEST_DATA_SHA256 }}
+
+      - name: Fetch the test data (not committed; checked by hash)
+        if: steps.test-data.outputs.cache-hit != 'true'
+        run: |
+          tgz="$RUNNER_TEMP/d2-test-data.tgz"
+          curl -sfL --retry 3 "$RD_TEST_DATA_URL" -o "$tgz"
+          echo "$RD_TEST_DATA_SHA256  $tgz" | sha256sum -c -
+          mkdir -p "$HOME/d2-test-data"
+          tar xzf "$tgz" -C "$HOME/d2-test-data"
+          rm "$tgz"
+
       - name: Configure
         run: |
           cmake -G Ninja -S . -B build-linux \
             -DCMAKE_TOOLCHAIN_FILE=cmake/linux-clang.cmake -DCMAKE_PREFIX_PATH="$HOME/sdl3" \
-            -DREDIVIVUS_SERVER=ON \
+            -DREDIVIVUS_SERVER=ON -DREDIVIVUS_TEST_DATA_DIR="$HOME/d2-test-data" \
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache
 
       - name: Build the game, the server and the tests
         run: |
           export CCACHE_DIR=$HOME/.cache/ccache CCACHE_MAXSIZE=2G CCACHE_COMPRESS=true
-          ninja -C build-linux d2_modern d2host \
-            d2_win32posix_test d2_win32posix_crt_test d2_sockets_test d2_smem_test d2_fogmem_test d2_scomp_test d2_mpqdir_test \
-            redivivus_server redivivus_server_static redivivus_server_test redivivus_server_test_shared
+          ninja -C build-linux d2_modern d2host redivivus_server redivivus_server_static d2_tests
 
-      - name: The Win32Posix layer's tests
-        env:
-          SDL_VIDEODRIVER: dummy
-          SDL_AUDIODRIVER: dummy
-        run: |
-          for t in d2_win32posix_test d2_win32posix_crt_test d2_sockets_test d2_smem_test d2_fogmem_test d2_scomp_test d2_mpqdir_test; do
-            echo "== $t"; "build-linux/$t"
-          done
+      # Every registered test (cmake/tests.cmake), headless on SDL's dummy drivers: the layer's
+      # unit tests and, on the data set, the engine, map generation and server library tests.
+      - name: Run the tests
+        run: ctest --test-dir build-linux --output-on-failure --timeout 900 -j 4
 
       # The server is headless: d2host, the shared library, the static library and the tests
       # link no SDL (nor any display or audio library), only the C and C++ runtimes.
@@ -121,21 +137,14 @@ jobs:
           fi
           exit $status
 
-      # The library exports its API and nothing else; its test runs against the static and the
-      # shared build. Without MPQs it checks the contract and says what it skipped.
-      - name: The server library and its test
+      # The library exports its API and nothing else (its test ran with the others above).
+      - name: The server library exports
         run: |
           nm -D --defined-only build-linux/libredivivus_server.so | awk '{print $3}' | grep -vx '_init\|_fini' | sort > exports.txt
           grep '^rd_' Redivivus/Server/redivivus_server.syms | sort > expected.txt
           diff -u expected.txt exports.txt
-          mkdir -p "$RUNNER_TEMP/rdtest-home"
-          for t in redivivus_server_test redivivus_server_test_shared; do
-            echo "== $t"
-            XDG_DATA_HOME="$RUNNER_TEMP/rdtest-home" timeout 120 "build-linux/$t" | tee rdtest.log
-            grep -q '^PASS' rdtest.log
-          done
 
-      # Without the MPQs the server stops at its data load: what is checked is that it starts,
+      # Without the MPQs (none are given to it here) the server stops at its data load: what is checked is that it starts,
       # reaches the load and leaves with its own message rather than a fault.
       - name: d2host starts
         run: |
