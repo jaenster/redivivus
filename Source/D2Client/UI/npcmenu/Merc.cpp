@@ -86,7 +86,7 @@ void __fastcall SetSelectedMercIndex(uint16_t wMercNameId) {
 
 // 1.14d mac: 000c8d6b
 void __fastcall MercItemFoundCallback(D2UnitStrc * pUnit) {
-    if (!(pUnit && UnitGetClass(pUnit) == 0x13e && pUnit->eAnimMode.ePlayerMode == Walk)) {
+    if (!(pUnit && UnitGetClass(pUnit) == 0x13e && UnitGetMode(pUnit) == Walk)) {
       return;
     }
 

@@ -425,7 +425,7 @@ BOOL __fastcall OperateFuncUseMalus(D2ObjectOperateFnArg * pOperation) {
     if (!pDVar1) {
       ePlayerAnimMode = eD2ObjectAnimMode_ns::Neutral;
     } else {
-      ePlayerAnimMode = pDVar1->eAnimMode.ePlayerMode;
+      ePlayerAnimMode = UnitGetMode(pDVar1);
     }
     if (pQuestData->bIsNotIntroduction == '\0') {
       D2Common::Units::ChangeAnimMode(pDVar1, 2);

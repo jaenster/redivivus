@@ -1872,7 +1872,7 @@ void __fastcall RemoveTradeItemMabye(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
       D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
       pNext = D2Common::INVENTORY::Inventory::GetNextItem(pNode);
       if (pItem && UnitGetType(pItem) == UNIT_ITEM) {
-        if (pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Container) {
+        if (UnitGetMode(pItem) == eD2ItemAnimMode_ns::Container) {
           ITEMS::ItemMode::ResetBookScrollSkillQuantity(pUnit, pItem);
         }
 

@@ -810,7 +810,7 @@ static void __stdcall ActivateAllSealsKillChaos(D2QuestDataA4Q2Strc * pQuestSpec
         while (pUnit = pNextUnit) {
           pNextUnit = pUnit->pRoomNext;
           if (UnitGetType(pUnit) == UNIT_MONSTER && UnitGetClass(pUnit) != 0xf3) {
-            bMonDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+            bMonDead = UnitIsDead(pUnit);
             if (!bMonDead) {
               nMonAlignment = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
               if (!nMonAlignment) {
@@ -991,7 +991,7 @@ void __fastcall InitFuncSeal(D2ObjectInitFnArg * pInitArg) {
 // 1.14d mac: 002377b9
 BOOL __fastcall OperateFuncDiabloSealActivateKillChaos(D2ObjectOperateFnArg * pOperation) {
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;
-    if (!pVictim || pVictim->eAnimMode.ePlayerMode == Death) {
+    if (!pVictim || UnitGetMode(pVictim) == Death) {
       D2Common::Units::ChangeAnimMode(pVictim, 1);
       D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       ::SGAMEDATA* pGame = pOperation->sArg.pGame;

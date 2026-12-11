@@ -427,7 +427,7 @@ BOOL __fastcall SetRewardForPlayersInTower(::SGAMEDATA * pGame, D2UnitStrc * pUn
 BOOL __fastcall OperateFuncReadTowerTome(D2ObjectOperateFnArg * pOperation) {
     ::SGAMEDATA* pGame;
     D2UnitStrc* pUnit = pOperation->sArg.pVictim;
-    if (!pUnit || pUnit->eAnimMode.ePlayerMode == Death) {
+    if (!pUnit || UnitGetMode(pUnit) == Death) {
       D2ObjectsTxt* pObjectsTxt;
       D2Common::Units::ChangeAnimMode(pUnit, 1);
       pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);

@@ -945,7 +945,7 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
         break;
       case UNIT_ITEM:
         if (FlagBit_D2UnitStrc_eUnitFlags_4(pUnit)) {
-          if (pUnit->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Ground && D2Common::Units::CheckFlags(pUnit, UNITFLAG_SENDREFRESHMSG)) {
+          if (UnitGetMode(pUnit) == eD2ItemAnimMode_ns::Ground && D2Common::Units::CheckFlags(pUnit, UNITFLAG_SENDREFRESHMSG)) {
             GAME::SCmd::SendItemDroppedToGround(pClient, pPlayer, pUnit, 0);
           } else {
             GAME::SCmd::SendItemAddToGround(pClient, pUnit, 0);
@@ -953,7 +953,7 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
         }
         break;
       case UNIT_OBJECT:
-        GAME::SCmd::SendNewObject(pClient, 0x51, UNIT_OBJECT, UnitGetId(pUnit), UnitGetClass(pUnit), ptCoords.x, ptCoords.y, pUnit->eAnimMode.eObjectMode, pUnit->pUnitData.pUnitDataObject->nShrineId);
+        GAME::SCmd::SendNewObject(pClient, 0x51, UNIT_OBJECT, UnitGetId(pUnit), UnitGetClass(pUnit), ptCoords.x, ptCoords.y, UnitGetMode(pUnit), pUnit->pUnitData.pUnitDataObject->nShrineId);
         if (pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->SubClass & 4) {
           GAME::SCmd::SendSetWarpDest(pClient, pUnit);
           if ((int16_t)nClassId == 0x3b) {
@@ -969,7 +969,7 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
         }
         break;
       case UNIT_MONSTER:
-        if (!SUnit::CheckForModeZeroDeath(pUnit) || !D2Common::DATATBLS::ItemStats::StatesHasHideFlagState(pUnit)) {
+        if (!UnitIsDead(pUnit) || !D2Common::DATATBLS::ItemStats::StatesHasHideFlagState(pUnit)) {
           GAME::SCmd::SendAddMonster(pClient, pUnit);
           D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, (uint16_t)(ptCoords.x + ptCoords.y), 0);
           if (UnitGetClass(pUnit) == MonsterUnitHut) {
@@ -1009,7 +1009,7 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
         PLAYER::PlayerMsg::SendInitUpdateAttributes(pUnit, pClient);
-        if (SUnit::CheckForModeZeroDeath(pUnit) && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_playerbody)) {
+        if (UnitIsDead(pUnit) && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_playerbody)) {
           D2UnitStrc* pOwner = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, D2Common::INVENTORY::Inventory::GetOwnerGUID(!pUnit ? nullptr : pUnit->pInventory));
           if (!pOwner) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb8);

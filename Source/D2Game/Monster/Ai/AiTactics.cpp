@@ -349,7 +349,7 @@ void __fastcall PlanNextAiMove(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t 
     if (!nFrames) {
       nFrames = 1;
     }
-    if (!pUnit || pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Neutral) {
+    if (!pUnit || UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Neutral) {
       D2ModeChangeStrc killInfo;
       MonsterMode::MonmodeInitModeChange(pUnit, eD2MonsterAnimMode_ns::Neutral, &killInfo);
       killInfo.pTargetUnit = pUnit;
@@ -619,7 +619,7 @@ D2UnitStrc * __fastcall GetAliveKillerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUn
     switch (UnitGetType(pKillerUnit)) {
       case UNIT_PLAYER:
         {
-          if (pKillerUnit->eAnimMode.ePlayerMode != Death && pKillerUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
+          if (UnitGetMode(pKillerUnit) != Death && UnitGetMode(pKillerUnit) != eD2PlayerAnimMode_ns::Dead) {
             return pKillerUnit;
           }
 
@@ -627,7 +627,7 @@ D2UnitStrc * __fastcall GetAliveKillerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUn
         }
       case UNIT_MONSTER:
         {
-          if (pKillerUnit->eAnimMode.ePlayerMode != Death && pKillerUnit->eAnimMode.ePlayerMode != Kick) {
+          if (UnitGetMode(pKillerUnit) != Death && UnitGetMode(pKillerUnit) != Kick) {
             bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pKillerUnit);
             return bCanAttack ? (D2UnitStrc*)pKillerUnit : nullptr;
           }

@@ -1031,7 +1031,7 @@ static void __stdcall sPetsRemoveDeadPets(D2UnitStrc * pUnit, D2UnitDataPlayerPe
           while (pPetNode = pNextNode) {
             pNextNode = pPetNode->pNext;
             pPetUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pPetNode->nPetGUID);
-            if (!pPetUnit || (bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pPetUnit) , bIsDead != 0)) {
+            if (!pPetUnit || (bIsDead = UnitIsDead(pPetUnit) , bIsDead != 0)) {
               RemovePetByGuidAndNotify(pGame, pUnit, pPetNode->nPetGUID, 0);
             }
           }

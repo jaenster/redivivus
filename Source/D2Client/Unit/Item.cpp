@@ -593,7 +593,7 @@ static void sRecalcAllEquippedItemsEBX(D2UnitStrc * pUnit) {
         }
 
         D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_DISABLED, 0);
-        sReequipItemOnBody(pUnit, pItem->eAnimMode.ePlayerMode, D2Common::Units::GetItemComponent(pUnit, pItem), pItem);
+        sReequipItemOnBody(pUnit, UnitGetMode(pItem), D2Common::Units::GetItemComponent(pUnit, pItem), pItem);
         bMore = TRUE;
         bChanged = TRUE;
       }
@@ -742,13 +742,13 @@ void __fastcall SetAnimModeAndPlace(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int3
     if (nAnimMode >= 7) {
       return;
     }
-    if ((pUnit->eAnimMode.ePlayerMode == TownNeutral || pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run) && nAnimMode != 5 && nAnimMode != 3) {
+    if ((UnitGetMode(pUnit) == TownNeutral || UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run) && nAnimMode != 5 && nAnimMode != 3) {
       D2Common::Units::RemoveCollisionVector(pUnit);
     }
 
     pUnit->eAnimMode.ePlayerMode = nAnimMode;
     D2Common::Unit::DrlgRoomClearUnitRoomLink(pUnit);
-    switch (pUnit->eAnimMode.ePlayerMode) {
+    switch (UnitGetMode(pUnit)) {
       case TownNeutral:
         D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
       D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
@@ -831,7 +831,7 @@ void __fastcall UpdateItemAnimation(D2UnitStrc * pUnit) {
 
     {
       uint32_t bAtEndOfCycle;
-      switch (pUnit->eAnimMode.ePlayerMode) {
+      switch (UnitGetMode(pUnit)) {
         case TownNeutral:
           bAtEndOfCycle = D2Common::Units::IsAtEndOfFrameCycle(pUnit);
         if (bAtEndOfCycle) {
@@ -1287,7 +1287,7 @@ void __fastcall HandleItemRepairBreak(D2GSPacketSrv0x7D * pPacket) {
 
     *(uint8_t*)(char*)&nItemComponent = D2Common::Units::GetItemComponent(pUnit, pItem);
     nItemComponent = (uint32_t)(uint8_t)nItemComponent;
-    eD2PlayerAnimMode eAnimMode = pItem->eAnimMode.ePlayerMode;
+    eD2PlayerAnimMode eAnimMode = UnitGetMode(pItem);
     if (pPacket->dwItemState == 0x100) {
       D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEMFLAG_BROKEN, pPacket->dwBrokenFlag);
       Units::IfPlayer(pUnit);
@@ -1425,7 +1425,7 @@ void __fastcall HandleItemAddToGround(uint8_t * pBytes) {
     }
 
     RemoveUninterruptableState(pItem);
-    if (pItem->eAnimMode.eItemMode != Ground) {
+    if (UnitGetMode(pItem) != Ground) {
       return;
     }
 
@@ -1510,7 +1510,7 @@ void __fastcall HandleItemOnGround(uint8_t * pBuffer) {
     D2UnitStrc* pItem = CUnit::UnitGetFromId(*(int32_t*)(pBuffer + 4), UNIT_ITEM);
     /* Remove item from player if found */ if (pItem) {
       eD2BodyLoc eBodyLoc;
-      switch (pItem->eAnimMode.eItemMode) {
+      switch (UnitGetMode(pItem)) {
         case Container:
           {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x3fd);
@@ -2486,11 +2486,11 @@ void __fastcall HandleItemSwapInContainer(uint8_t * pPacket) {
     if (!pFoundItem) {
       return;
     }
-    if (pFoundItem->eAnimMode.ePlayerMode == Death) {
+    if (UnitGetMode(pFoundItem) == Death) {
       sHandleSwapContainerOldItem(pPacket, &stItemDetails);
       return;
     }
-    if (pFoundItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::GetHit) {
+    if (UnitGetMode(pFoundItem) != eD2PlayerAnimMode_ns::GetHit) {
       return;
     }
 
@@ -2704,11 +2704,11 @@ void __fastcall HandleItemSwapInBelt(uint8_t * pBytes) {
     if (!pFoundItem) {
       return;
     }
-    if (pFoundItem->eAnimMode.ePlayerMode == Walk) {
+    if (UnitGetMode(pFoundItem) == Walk) {
       HandleSwapBeltOldItem(pBytes, &stItemDetails);
       return;
     }
-    if (pFoundItem->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::GetHit) {
+    if (UnitGetMode(pFoundItem) != eD2PlayerAnimMode_ns::GetHit) {
       return;
     }
 

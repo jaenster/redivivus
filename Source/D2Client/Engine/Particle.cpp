@@ -287,7 +287,7 @@ void __stdcall UpdatePosition(D2UnitStrc * pUnit) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a9);
               exit(-1);
             }
-            if (pOwner->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Death || pOwner->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead) {
+            if (UnitGetMode(pOwner) == eD2MonsterAnimMode_ns::Death || UnitGetMode(pOwner) == eD2MonsterAnimMode_ns::Dead) {
               return;
             }
           case UNIT_MONSTER:

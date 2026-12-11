@@ -452,7 +452,7 @@ BOOL __fastcall SrvDoFuncAttachOrDetachFromHost(::SGAMEDATA * pGame, D2UnitStrc 
       return 0;
     }
 
-    bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit_00);
+    bIsDead = UnitIsDead(pUnit_00);
     if (bIsDead) {
       return 0;
     }
@@ -618,7 +618,7 @@ BOOL __fastcall SrvDoFuncConditionalTransformOrBuff(::SGAMEDATA * pGame, D2UnitS
     }
 
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    if (pTarget && !UNIT::SUnit::CheckForModeZeroDeath(pTarget)) {
+    if (pTarget && !UnitIsDead(pTarget)) {
       const int nType = pTarget ? UnitGetType(pTarget) : UNIT_COUNT;
       int bSkip = 1;
       if (nType == UNIT_MONSTER && D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pTarget)) == 0x1c5) {
@@ -670,7 +670,7 @@ BOOL __fastcall CanImpregnateTarget(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
       return 0;
     }
 
-    BOOL bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pTarget);
+    BOOL bIsDead = UnitIsDead(pTarget);
     if (bIsDead) {
       return 0;
     }
@@ -721,7 +721,7 @@ void __fastcall OnDeathSpawnExpire(D2UnitStrc * pUnit, eD2States eState, D2StatL
       }
     }
 
-    BOOL bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    BOOL bIsDead = UnitIsDead(pUnit);
     if (!bIsDead) {
       return;
     }

@@ -973,7 +973,7 @@ void __fastcall ThinkSiegeTower(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    if ((!pOwner || UNIT::SUnit::CheckForModeZeroDeath(pOwner)) && pTarget) {
+    if ((!pOwner || UnitIsDead(pOwner)) && pTarget) {
       sParam.nMaxDistSq = 0x190;
       sParam.nUnused04 = 0;
       D2UnitStrc* pImp = (D2UnitStrc*)ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sParam, (fpMonsterAiForEach)FindUnassignedImpInRange, 1);
@@ -1089,7 +1089,7 @@ void __fastcall ThinkMinion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
       if (nAiCmd->nCmdArg[0] == 1 && nAiCmd->nCmdArg[3] > pGame->dwGameFrame) {
         pUnit_00 = UNIT::SUnit::FindUnitFromTable(pGame, nAiCmd->nCmdArg[1], nAiCmd->nCmdArg[2]);
         if (pUnit_00) {
-          bOwnerDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit_00);
+          bOwnerDead = UnitIsDead(pUnit_00);
           if (!bOwnerDead) {
             bHasAiTarget = TRUE;
             if (pTarget != pUnit_00) {
@@ -1542,7 +1542,7 @@ void __fastcall ThinkSpecialMounting(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 
     D2MonStatsTxt* pMountMonStats[2] = { D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(492), D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(493) };
     D2SeedStrc* pSeed = &pUnit->sSeed;
-    if (nDistance > 24 || UNIT::SUnit::CheckForModeZeroDeath(pOwner) || D2Common::Stats::StatsEx::StatsGetAlignment(pOwner) || !pAiGeneral->nArgs[1]) {
+    if (nDistance > 24 || UnitIsDead(pOwner) || D2Common::Stats::StatsEx::StatsGetAlignment(pOwner) || !pAiGeneral->nArgs[1]) {
       CastSkillAtRandomOffset(pUnit, pMountMonStats[0]->aip[1][pGame->nDifficulty], pMountMonStats[0]->aSkill[0], pMountMonStats[0]->aSkMode[0]);
       Ai::AiGeneral::GetAiGeneralFromUnitInline(pUnit)->nArgs[0] = -1;
       return;
@@ -1593,7 +1593,7 @@ void __fastcall ThinkImp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc 
       // codegen-chosen: the summoner GUID as its own temporary
       const int nSwitchTargetGUID = pAiGeneral->nArgs[0];
       D2UnitStrc* pSwitchTarget = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, (uint32_t)nSwitchTargetGUID);
-      if (!pSwitchTarget || UNIT::SUnit::CheckForModeZeroDeath(pSwitchTarget) || UNIT::SUnit::GetOwnerUnit(pGame, pSwitchTarget) || D2Common::Stats::StatsEx::StatsGetAlignment(pSwitchTarget)) {
+      if (!pSwitchTarget || UnitIsDead(pSwitchTarget) || UNIT::SUnit::GetOwnerUnit(pGame, pSwitchTarget) || D2Common::Stats::StatsEx::StatsGetAlignment(pSwitchTarget)) {
         Ai::AiGeneral::GetAiGeneralFromUnitInline(pUnit)->nArgs[0] = -1;
       } else {
         if (GetDistanceBetween(pUnit, pSwitchTarget) > apImpMonStats[1]->aip[0][pGame->nDifficulty] * apImpMonStats[1]->aip[0][pGame->nDifficulty]) {
@@ -1818,7 +1818,7 @@ int32_t __fastcall HirelingFollowOwnerAction(::SGAMEDATA * pGame, D2UnitStrc * p
 
     D2SeedStrc* pSeed = &pMerc->sSeed;
     D2DynamicPathStrc* pOwnerPath = pOwner->pPath.pDynamicPath;
-    eD2PlayerAnimMode eOwnerMode = pOwner->eAnimMode.ePlayerMode;
+    eD2PlayerAnimMode eOwnerMode = UnitGetMode(pOwner);
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOwner);
     int32_t nOwnerTargetX = D2Common::PATH::DynamicPath::GetXSP3(pOwnerPath);
     int32_t nOwnerTargetY = D2Common::PATH::DynamicPath::GetYSP3(pOwnerPath);
@@ -2015,7 +2015,7 @@ int32_t __fastcall PetExecuteMovementBehavior(::SGAMEDATA * pGame, D2UnitStrc * 
     D2UnitStrc* pUnit = pPet;
     D2SeedStrc* pSeed = &pUnit->sSeed;
     D2DynamicPathStrc* pOwnerPath = pOwner->pPath.pDynamicPath;
-    eD2PlayerAnimMode eOwnerMode = pOwner->eAnimMode.ePlayerMode;
+    eD2PlayerAnimMode eOwnerMode = UnitGetMode(pOwner);
     uint32_t nTargetX = 0;
     uint32_t nTargetY = 0;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOwner);
@@ -2247,7 +2247,7 @@ int __fastcall PetEvaluateMovementPriority(::SGAMEDATA * pGame, D2UnitStrc * pUn
     int32_t nBehaviorMode;
     nBehaviorMode = AI::GetDistance(pUnit, pOwner);
     eD2PlayerAnimMode eOwnerAnimMode;
-    eOwnerAnimMode = pOwner->eAnimMode.ePlayerMode;
+    eOwnerAnimMode = UnitGetMode(pOwner);
     D2UnitDataPlayerStrc* pOwnerData;
     pOwnerData = D2Common::Units::GetPlayerData(pOwner);
     int32_t nPetCount;
@@ -2764,7 +2764,7 @@ void __fastcall ThinkHireable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
     }
 
     uint32_t nDistance = AI::GetDistance(pUnit, pOwner);
-    uint32_t nOwnerMode = pOwner->eAnimMode.ePlayerMode;
+    uint32_t nOwnerMode = UnitGetMode(pOwner);
     if (nDistance > 100) {
       HirelingFollowOwnerAction(pGame, pOwner, pUnit, 3, 0, 0, 0);
       return;
@@ -3759,7 +3759,7 @@ bool __fastcall ExecuteAiCommands(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
 
     eD2MonsterAnimMode eAnimModeCmd = pCmd->nCmdArg[1];
     if (eAnimModeCmd != Death) {
-      eD2MonsterAnimMode eUnitAnimMode = !pUnit ? Death : pUnit->eAnimMode.ePlayerMode;
+      eD2MonsterAnimMode eUnitAnimMode = !pUnit ? Death : UnitGetMode(pUnit);
       if (eUnitAnimMode == eAnimModeCmd) {
         PlanNextAiMove(pGame, pUnit, 0x32);
         return true;
@@ -4213,7 +4213,7 @@ void __fastcall ThinkNpcOutOfTown(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     }
 
     D2MonsterAiCmdStrc* pPhaseCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 3, 0);
-    if (!(!pUnit || pUnit->eAnimMode.ePlayerMode != Kick)) {
+    if (!(!pUnit || UnitGetMode(pUnit) != Kick)) {
       return;
     }
 
@@ -4295,7 +4295,7 @@ void __fastcall ThinkGoodNpcRanged(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
       goto idle_short;
     }
 
-    if (pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Neutral) {
+    if (UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Neutral) {
       idle_short:
       PlanNextAiMove(pGame, pUnit, 5);
       return;
@@ -5114,7 +5114,7 @@ D2UnitStrc * __fastcall SelectTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, in
         D2UnitStrc* pCandidate = pNode->pUnit;
         if (pUnit2(pUnit, pCandidate)) {
           int nRisk;
-          if (pCandidate && pCandidate->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead && pCandidate->eAnimMode.ePlayerMode != Death) {
+          if (pCandidate && UnitGetMode(pCandidate) != eD2PlayerAnimMode_ns::Dead && UnitGetMode(pCandidate) != Death) {
             nRisk = CalcRiskAncientsAndDiablo(pGame, pUnit, pCandidate, pAi);
           } else {
             nRisk = 0;
@@ -6070,7 +6070,7 @@ void __fastcall ThinkInvisoPet(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     int nAiParam = (int)pMonStats->aip[0][pGame->nDifficulty];
-    BOOL bOwnerRunning = (!pOwner ? Death : pOwner->eAnimMode.ePlayerMode) == eD2PlayerAnimMode_ns::Run;
+    BOOL bOwnerRunning = (!pOwner ? Death : UnitGetMode(pOwner)) == eD2PlayerAnimMode_ns::Run;
     if (bOwnerRunning) {
       nAiParam = (int)(nAiParam / 2);
     }
@@ -6542,7 +6542,7 @@ uint32_t __fastcall IsValidResurrectionTarget(D2UnitStrc * pUnit, D2UnitStrc * p
       return 0;
     }
 
-    BOOL bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit2);
+    BOOL bIsDead = UnitIsDead(pUnit2);
     if (bIsDead) {
       return 0;
     }
@@ -6583,7 +6583,7 @@ D2UnitStrc * __fastcall ShadowMasterScanCallback(::SGAMEDATA * pGame, D2UnitStrc
       return 0;
     }
 
-    BOOL bIsAlly = UNIT::SUnit::CheckForModeZeroDeath(pOtherUnit);
+    BOOL bIsAlly = UnitIsDead(pOtherUnit);
     if (!(!bIsAlly && pOtherUnit)) {
       return 0;
     }
@@ -6838,7 +6838,7 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     if (pOwner) {
       pOwnerTarget = UNIT::SUnit::GetTargetEx(pGame, pOwner);
       if (pOwnerTarget) {
-        if (!UNIT::SUnit::CheckForModeZeroDeath(pOwnerTarget) && UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pOwnerTarget)) {
+        if (!UnitIsDead(pOwnerTarget) && UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pOwnerTarget)) {
           pTarget = pOwnerTarget;
         } else {
           pOwnerTarget = nullptr;
@@ -6890,7 +6890,7 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       }
       if (!IsValidResurrectionTarget(pUnit, pTarget)) {
         D2UnitStrc* pTargetOwner = Ai::AiGeneral::GetOwnerUnit(pTarget);
-        if (pTargetOwner && !UNIT::SUnit::CheckForModeZeroDeath(pTargetOwner) && GetDistanceBetween(pUnit, pTargetOwner) < 1024) {
+        if (pTargetOwner && !UnitIsDead(pTargetOwner) && GetDistanceBetween(pUnit, pTargetOwner) < 1024) {
           pTarget = pTargetOwner;
         }
       }
@@ -7300,7 +7300,7 @@ void __fastcall ThinkCycleOfLife(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
     if (D2Common::Collision::GetCollisionDistance(pUnit, pOwner) >= pMonStats->aip[4][pGame->nDifficulty] && PetExecuteMovementBehavior(pGame, pOwner, pUnit, 3, 0, 0, 6)) {
       return;
     }
-    if (pTarget && UNIT::SUnit::CheckForModeZeroDeath(pTarget)) {
+    if (pTarget && UnitIsDead(pTarget)) {
       pTarget = nullptr;
       bEngaged = 0;
     }
@@ -7543,7 +7543,7 @@ void __fastcall ThinkDruidWolfSpiritWolf(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       }
     }
 
-    const eD2PlayerAnimMode eOwnerMode = pOwner->eAnimMode.ePlayerMode;
+    const eD2PlayerAnimMode eOwnerMode = UnitGetMode(pOwner);
     if (nOwnerDistance > pMonStats->aip[2][pGame->nDifficulty]) {
       if (eOwnerMode == Walk || eOwnerMode == TownWalk) {
         if (PetExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, 0, 0)) {
@@ -7659,7 +7659,7 @@ void __fastcall ThinkDruidWolfFenris(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       return;
     }
 
-    eD2PlayerAnimMode eOwnerMode = pOwner->eAnimMode.ePlayerMode;
+    eD2PlayerAnimMode eOwnerMode = UnitGetMode(pOwner);
     if (nOwnerDistance > nMaxDistance) {
       if (eOwnerMode == eD2PlayerAnimMode_ns::Run) {
         PetExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 1, 100, 0);
@@ -7748,7 +7748,7 @@ void __fastcall ThinkDruidBear(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
 
     pAiGeneral->nArgs[2] = GetGUIDInline(pOwner);
     const int nDistance = AI::GetDistance(pUnit, pOwner);
-    const eD2PlayerAnimMode eOwnerMode = pOwner->eAnimMode.ePlayerMode;
+    const eD2PlayerAnimMode eOwnerMode = UnitGetMode(pOwner);
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     if (nDistance > 50) {
       PetExecuteMovementBehavior(pGame, pOwner, pUnit, 3, 0, 0, 0);
@@ -7844,7 +7844,7 @@ void __fastcall ThinkTotem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStr
       return;
     }
 
-    const eD2PlayerAnimMode eOwnerMode = pOwner->eAnimMode.ePlayerMode;
+    const eD2PlayerAnimMode eOwnerMode = UnitGetMode(pOwner);
     if (nDistToOwner > pMonStats->aip[3][pGame->nDifficulty]) {
       if ((eOwnerMode == Walk || eOwnerMode == TownWalk) && PetExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, 0, 0)
         || eOwnerMode == eD2PlayerAnimMode_ns::Run && PetExecuteMovementBehavior(pGame, pOwner, pUnit, 0, 0, 60, 0)) {
@@ -8690,10 +8690,10 @@ void __fastcall ThinkBaalTaunt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
       BOOL bTargetNeutral = FALSE;
       switch (UnitGetType(pTarget)) {
         case UNIT_PLAYER:
-          bTargetNeutral = pTarget->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral;
+          bTargetNeutral = UnitGetMode(pTarget) == eD2PlayerAnimMode_ns::Neutral;
           break;
         case UNIT_MONSTER:
-          bTargetNeutral = pTarget->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Neutral;
+          bTargetNeutral = UnitGetMode(pTarget) == eD2MonsterAnimMode_ns::Neutral;
           break;
       }
 
@@ -8728,7 +8728,7 @@ void __fastcall ThinkBaalTaunt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
 // 1.14d mac: 002b06ac
 void __fastcall ThinkBaalTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    if (!pOwner || UNIT::SUnit::CheckForModeZeroDeath(pOwner)) {
+    if (!pOwner || UnitIsDead(pOwner)) {
       UNIT::SUnitDmg::KillMonster(pGame, pUnit, nullptr, 1);
       return;
     }

@@ -151,7 +151,7 @@ void __fastcall SendUpdateToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Cl
       exit(-1);
     }
 
-    eD2MonsterAnimMode eAnimMode = pUnit->eAnimMode.ePlayerMode;
+    eD2MonsterAnimMode eAnimMode = UnitGetMode(pUnit);
     const int* pModeFields = &gaUnitModeUpdateFields[eAnimMode * 6];
     D2UnitStrc* pTargetUnit = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if ((pTargetUnit && !GAME::Clients::IsUnitNearClient(pTargetUnit, pClientSide)) || !pModeFields[0]) {

@@ -578,10 +578,10 @@ void __fastcall InitAnimFrame(D2UnitStrc * pUnit) {
 
     pUnit->nActionFrame = 0;
     BOOL bIsSequenceMode = 0;
-    if (UnitGetType(pUnit) == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Sequence) {
+    if (UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Sequence) {
       bIsSequenceMode = 1;
     }
-    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Skill2 || bIsSequenceMode) {
+    if (UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Skill2 || bIsSequenceMode) {
       pSeqTxt = D2Common::Merc::GetSequenceTxt(pUnit);
       if (pSeqTxt) {
         D2Common::Units::InitSequence(pUnit);
@@ -595,7 +595,7 @@ void __fastcall InitAnimFrame(D2UnitStrc * pUnit) {
     if (pUnit->pPath.pStaticPath) {
       D2Common::Units::UpdateAnimSpeed(pUnit, ".\\UNIT\\SUnit.cpp", 0x578);
     } else {
-      D2Common::Units::SetAnimData(pUnit, UnitGetType(pUnit), UnitGetClass(pUnit), pUnit->eAnimMode.ePlayerMode);
+      D2Common::Units::SetAnimData(pUnit, UnitGetType(pUnit), UnitGetClass(pUnit), UnitGetMode(pUnit));
     }
 
     pUnit->nFrameCount = pUnit->pAnimData->nFrames << 8;
@@ -635,7 +635,7 @@ void __fastcall GetTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       if (pFreshLookup != pCachedTarget) {
         D2Common::PATH::DynamicPath::SetTarget(pDynamicPath_00, nullptr);
       }
-      if (!(pFreshLookup && UnitGetType(pFreshLookup) == UNIT_ITEM && (pFreshLookup->eAnimMode.ePlayerMode == Walk || pFreshLookup->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral))) {
+      if (!(pFreshLookup && UnitGetType(pFreshLookup) == UNIT_ITEM && (UnitGetMode(pFreshLookup) == Walk || UnitGetMode(pFreshLookup) == eD2PlayerAnimMode_ns::Neutral))) {
         return;
       }
 
@@ -1265,12 +1265,12 @@ BOOL __fastcall CheckForModeZeroDeath(D2UnitStrc * pUnit) {
 
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
-        if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Death || pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
+        if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Death || UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
           return 1;
         }
         return 0;
       case UNIT_MONSTER:
-        if (pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Death || pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead) {
+        if (UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Death || UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Dead) {
           return 1;
         }
         return 0;
@@ -1637,7 +1637,7 @@ void __fastcall PlaceUnitInRoom(D2UnitStrc * pUnit, int32_t nX, int32_t nY, ::SG
       case UNIT_OBJECT:
         pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(UnitGetClass(pUnit));
       D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
-      if (pObjectsTxt->HasCollision[pUnit->eAnimMode.eObjectMode]) {
+      if (pObjectsTxt->HasCollision[UnitGetMode(pUnit)]) {
         D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
       }
       if (!pRoom) {
@@ -1648,7 +1648,7 @@ void __fastcall PlaceUnitInRoom(D2UnitStrc * pUnit, int32_t nX, int32_t nY, ::SG
       D2Common::Unit::DrlgRoomAddUnitToRoom(pUnit, pRoom);
       break;
       case UNIT_ITEM:
-        if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run) {
+        if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run) {
           D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
           D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
           if (pRoom) {
@@ -1708,7 +1708,7 @@ void __fastcall RelocateUnitToRoom(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ro
         pUnit->pPath.pStaticPath = nullptr;
         D2Common::PATH::DynamicPath::AllocDynamicPath(pGame->pMemoryPool, pRoom, nX, nY, pUnit, 0);
         PLAYER::Player::MoveToLocationWithTimeout(pGame, pUnit, nX, nY);
-        if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead || pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Death) {
+        if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead || UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Death) {
           D2Common::PATH::DynamicPath::RemoveUnitCollision(pUnit, 1);
           D2Common::PATH::DynamicPath::SetUnitCollisionPattern(pUnit, COLLISION_PATTERN_SMALL_NO_PRESENCE);
           D2Common::PATH::DynamicPath::ChangeCollisionType(pUnit->pPath.pDynamicPath, COLLIDE_CORPSE);
@@ -1734,7 +1734,7 @@ void __fastcall RelocateUnitToRoom(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ro
       case UNIT_OBJECT: {
         D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(UnitGetClass(pUnit));
         D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
-        if (pObjectsTxt->HasCollision[pUnit->eAnimMode.eObjectMode]) {
+        if (pObjectsTxt->HasCollision[UnitGetMode(pUnit)]) {
           D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
         }
 
@@ -1742,7 +1742,7 @@ void __fastcall RelocateUnitToRoom(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ro
         break;
       }
       case UNIT_ITEM:
-        if (pUnit->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Ground) {
+        if (UnitGetMode(pUnit) == eD2ItemAnimMode_ns::Ground) {
           D2Common::Units::InitStaticPath(pUnit, pRoom, nX, nY);
           D2Common::Units::BlockCollisionPath(pUnit, pRoom, nX, nY);
           D2Common::Unit::DrlgRoomAddUnitToRoom(pUnit, pRoom);
@@ -2183,7 +2183,7 @@ D2UnitStrc * __fastcall CreateUnit(eD2UnitType eUnitType, int32_t nClassId, int3
     switch (eUnitType) {
       case UNIT_PLAYER:
         {
-          if (pAllocUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead || pAllocUnit->eAnimMode.ePlayerMode == Death) {
+          if (UnitGetMode(pAllocUnit) == eD2PlayerAnimMode_ns::Dead || UnitGetMode(pAllocUnit) == Death) {
             D2Common::PATH::DynamicPath::RemoveUnitCollision(pAllocUnit, 1);
             D2Common::PATH::DynamicPath::SetUnitCollisionPattern(pAllocUnit, 5);
             D2Common::PATH::DynamicPath::ChangeCollisionType(pAllocUnit->pPath.pDynamicPath, 0x8000);

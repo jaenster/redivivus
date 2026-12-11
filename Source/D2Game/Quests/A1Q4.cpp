@@ -1034,7 +1034,7 @@ BOOL __fastcall OperateFuncOpenCainGibbet(D2ObjectOperateFnArg * pOperation) {
       D2UnitStrc* pUnit;
       pPlayerData = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
       pUnit = pOperation->sArg.pVictim;
-      if (!pUnit || pUnit->eAnimMode.ePlayerMode == Death) {
+      if (!pUnit || UnitGetMode(pUnit) == Death) {
         D2Common::Units::ChangeAnimMode(pUnit, 1);
         pGame = pOperation->sArg.pGame;
         GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pPlayerData->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
@@ -1102,7 +1102,7 @@ void __fastcall InitFuncCairnStone(D2ObjectInitFnArg * pInitArg) {
 
       D2Common::Units::ChangeAnimMode(pInitArg->pObject, Opened);
     } else {
-      if (pInitArg->pObject && pInitArg->pObject->eAnimMode.eObjectMode == Opened) {
+      if (pInitArg->pObject && UnitGetMode(pInitArg->pObject) == Opened) {
         return;
       }
 
@@ -1222,7 +1222,7 @@ BOOL __fastcall OperateFuncActivateCairnStone(D2ObjectOperateFnArg * pOperation)
 
     (&pSubData->nUnitGUID)[pSubData->nStoneIndex] = GetGUIDInline(pOperation->sArg.pVictim);
     pSubData->nStoneIndex++;
-    if (pOperation->sArg.pVictim && pOperation->sArg.pVictim->eAnimMode.eObjectMode != eD2ObjectAnimMode_ns::Neutral) {
+    if (pOperation->sArg.pVictim && UnitGetMode(pOperation->sArg.pVictim) != eD2ObjectAnimMode_ns::Neutral) {
       return 0;
     }
 
@@ -1328,7 +1328,7 @@ BOOL __fastcall OperateFuncActivateInifussTree(D2ObjectOperateFnArg * pOperation
     }
 
     D2BitBufferStrc* pBitBuffer;
-    if (pOperation->sArg.pVictim && pOperation->sArg.pVictim->eAnimMode.eObjectMode != eD2ObjectAnimMode_ns::Neutral
+    if (pOperation->sArg.pVictim && UnitGetMode(pOperation->sArg.pVictim) != eD2ObjectAnimMode_ns::Neutral
         || D2Common::QuestRecord::GetQuestState(pBitBuffer = GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker), QUEST_TheSearchForCain, QUESTSTATE_Completed) == 1
         || D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits) == 1) {
       return 0;
@@ -1544,7 +1544,7 @@ void __fastcall InitFuncInifussTree(D2ObjectInitFnArg * pInitArg) {
     }
 
     D2UnitStrc* pUnit = pInitArg->pObject;
-    if (!(!pUnit || pUnit->eAnimMode.ePlayerMode != Walk)) {
+    if (!(!pUnit || UnitGetMode(pUnit) != Walk)) {
       return;
     }
 
@@ -1563,7 +1563,7 @@ void __fastcall InitFuncInvisibleObject(D2ObjectInitFnArg * pInitArg) {
     }
 
     D2UnitStrc* pUnit = pInitArg->pObject;
-    if (!(!pUnit || pUnit->eAnimMode.ePlayerMode != Walk)) {
+    if (!(!pUnit || UnitGetMode(pUnit) != Walk)) {
       return;
     }
 
@@ -1715,7 +1715,7 @@ void __fastcall UpdateCainPortalInTown(D2QuestDataStrc * pQuestData, D2UnitStrc 
     if (!pUnit) {
       eUnitAnimMode = Death;
     } else {
-      eUnitAnimMode = pUnit->eAnimMode.ePlayerMode;
+      eUnitAnimMode = UnitGetMode(pUnit);
     }
 
     switch (eUnitAnimMode) {

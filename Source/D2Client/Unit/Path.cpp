@@ -217,7 +217,7 @@ int CalcPingDelay() {
 // codegen-chosen: the animation mode read through a forced-inline null-tested accessor, as the original expands it
 static D2_FORCEINLINE int32_t PATH_GetAnimModeForced(D2UnitStrc * pUnit) {
     if (pUnit) {
-      return (int32_t)pUnit->eAnimMode.ePlayerMode;
+      return (int32_t)UnitGetMode(pUnit);
     }
     return 0;
 }

@@ -716,7 +716,7 @@ int32_t __fastcall SetHotkey(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nH
 void __fastcall CountLivingPlayerInLevelCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2LevelPlayerCountArgStrc * pArgs) {
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eRoomLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (!(eRoomLevelId == pArgs->eLevelId && pUnit && pUnit->eAnimMode.ePlayerMode != Death && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead)) {
+    if (!(eRoomLevelId == pArgs->eLevelId && pUnit && UnitGetMode(pUnit) != Death && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Dead)) {
       return;
     }
 
@@ -741,7 +741,7 @@ void __fastcall CountLivingPlayersCallback(::SGAMEDATA * pGame, D2UnitStrc * pUn
     BOOL _hasModeZero;
     bool hasModeZero;
     DWORD PlayerCountRelated;
-    _hasModeZero = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    _hasModeZero = UnitIsDead(pUnit);
     if (_hasModeZero) {
       return;
     }

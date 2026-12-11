@@ -488,7 +488,7 @@ void __fastcall ThinkFallen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
       return;
     }
 
-    eD2MonsterAnimMode eAnimMode = pUnit->eAnimMode.eMonsterMode;
+    eD2MonsterAnimMode eAnimMode = UnitGetMode(pUnit);
     if (eAnimMode == Death || eAnimMode == eD2MonsterAnimMode_ns::Dead) {
       return;
     }
@@ -508,7 +508,7 @@ void __fastcall ThinkFallen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamSt
       uint32_t* pDeadGUID = (*ppAdjacentRooms)->nLastDeadGUIDs;
       for (int i = 0; i < 4; i++, pDeadGUID++) {
         D2UnitStrc* pCorpse = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, *pDeadGUID);
-        if (pCorpse && pCorpse->eAnimMode.ePlayerMode == Death && (uint32_t)GetCollisionDistanceFromXY(pCorpse, nPosX, nPosY) < 0xf) {
+        if (pCorpse && UnitGetMode(pCorpse) == Death && (uint32_t)GetCollisionDistanceFromXY(pCorpse, nPosX, nPosY) < 0xf) {
           pAiGeneral->nArgs[0] = 1;
           Ai::AiGeneral::FreeAi(pGame, pUnit);
           SetPathOverrides(pUnit, 0, 0x32, '\0');
@@ -1706,7 +1706,7 @@ D2UnitStrc * __fastcall FindMonsterToResurrect(::SGAMEDATA * dwUnused, D2UnitStr
     }
 
     pScan->nInRangeCount++;
-    if (pCandidate->eAnimMode.ePlayerMode == Kick) {
+    if (UnitGetMode(pCandidate) == Kick) {
       bIsAlly = D2Common::DATATBLS::ItemStats::StatesHasHideFlagState(pCandidate);
       if (!bIsAlly) {
         pScan->nMatchCount++;
@@ -1717,7 +1717,7 @@ D2UnitStrc * __fastcall FindMonsterToResurrect(::SGAMEDATA * dwUnused, D2UnitStr
 
     bIsAlly = D2Common::Stats::StatsEx::StatsGetCurrentStat(pCandidate, UNITSTAT_hitpoints, 0);
     nDistance = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pCandidate);
-    if (nDistance != bIsAlly && pCandidate->eAnimMode.ePlayerMode != Death) {
+    if (nDistance != bIsAlly && UnitGetMode(pCandidate) != Death) {
       pScan->nMatchCount++;
       pScan->pDamagedAlly = pCandidate;
     }
@@ -2327,7 +2327,7 @@ void __fastcall ThinkWillOWisp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPara
       }
 
       PlanNextAiMove(pGame, pUnit, 337 - pGame->dwGameFrame % 337);
-      if (pTarget && UnitGetType(pTarget) == UNIT_PLAYER && !UNIT::SUnit::CheckForModeZeroDeath(pTarget)) {
+      if (pTarget && UnitGetType(pTarget) == UNIT_PLAYER && !UnitIsDead(pTarget)) {
         int32_t nExpireFrame = pGame->dwGameFrame + 1728000;
         D2StatListExStrc* pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, GetTypeInline(pTarget), GetGUIDInline(pTarget));
         if (pStatList) {
@@ -2802,7 +2802,7 @@ void __fastcall ThinkVampire(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamS
 // 1.14d mac: 00293c41
 void __fastcall BatDemonAiHandleThrowCompletion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     D2AiGeneralStrc* pMonsterAiGeneral = pAiParam->pMonsterAiGeneral;
-    if (pUnit && pUnit->eAnimMode.ePlayerMode == Throw) {
+    if (pUnit && UnitGetMode(pUnit) == Throw) {
       pMonsterAiGeneral->nArgs[0] = 1;
       RestartAiThink(pGame, pUnit, 1);
       return;
@@ -3999,7 +3999,7 @@ D2UnitStrc * __fastcall CollectMephistoTargetInfo(::SGAMEDATA * pGame, D2UnitStr
     int nHitpoints;
     if (pUnit != pTarget) {
       BOOL bIsDead;
-      bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pTarget);
+      bIsDead = UnitIsDead(pTarget);
       if (!bIsDead && pTarget && FlagBit_D2UnitStrc_eUnitFlags_2(pTarget)) {
         bCanAttack = UNIT::SUnit::CheckIfCanAttackTarget(pGame, pUnit, pTarget);
         if (bCanAttack) {
@@ -4268,7 +4268,7 @@ D2UnitStrc * __fastcall BaalFindRandomTargetPlayer(::SGAMEDATA * pGame, D2UnitSt
     for (int32_t nPlayerIdx = 0; nPlayerIdx < 8; ++nPlayerIdx) {
       if (pCurUnitNode) {
         D2UnitStrc* pPlayer = pCurUnitNode->pUnit;
-        if (D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pPlayer)) == eSelfLevel && !UNIT::SUnit::CheckForModeZeroDeath(pPlayer)) {
+        if (D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pPlayer)) == eSelfLevel && !UnitIsDead(pPlayer)) {
           const uint32_t nDistToSelf = GetCollisionDistanceFromXY(pPlayer, nSelfX, nSelfY);
           if (nDistToSelf < 1020) {
             if (!pPlayer || UnitGetType(pPlayer) != UNIT_PLAYER) {
@@ -4674,7 +4674,7 @@ void __fastcall ThinkTentacle(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
       return;
     }
 
-    eD2PlayerAnimMode eOwnerAnimMode = pOwner->eAnimMode.ePlayerMode;
+    eD2PlayerAnimMode eOwnerAnimMode = UnitGetMode(pOwner);
     if (eOwnerAnimMode == Kick && (int32_t)(D2_SeedRoll(pSeed) % 100) < 0x28) {
       UNIT::SUnitDmg::KillMonster(pGame, pUnit, UNIT::SUnit::GetTargetEx(pGame, pOwner), 1);
       return;
@@ -4976,7 +4976,7 @@ D2UnitStrc * __fastcall FetishShamanFindFetishCallback(::SGAMEDATA * pGame, D2Un
     if (nClassId > pScan->nMaxScanRadius) {
       return 0;
     }
-    if (pCandidateUnit->eAnimMode.ePlayerMode != Kick) {
+    if (UnitGetMode(pCandidateUnit) != Kick) {
       pScan->nLivingCount++;
       if (nClassId < pScan->nNearestLivingDistance) {
         pScan->pNearestLiving = pCandidateUnit;
@@ -5368,7 +5368,7 @@ void __fastcall ThinkRegurgitator(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
 
     if (pAiGeneral->nArgs[0] == 2) {
       pCorpse = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pAiGeneral->nArgs[1]);
-      if (pCorpse && pCorpse->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead) {
+      if (pCorpse && UnitGetMode(pCorpse) == eD2MonsterAnimMode_ns::Dead) {
         if (GetDistanceBetween(pUnit, pCorpse) > 4) {
           if (pAiGeneral->nArgs[2] < 6) {
             CommandWalkToUnitMinStep(pGame, pUnit, pCorpse, 1);
@@ -5396,7 +5396,7 @@ void __fastcall ThinkRegurgitator(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
 
     if (pAiGeneral->nArgs[0] == 3) {
       pCorpse = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pAiGeneral->nArgs[1]);
-      if (pMonStats->aSkill[0] >= 0 && pCorpse && pCorpse->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead) {
+      if (pMonStats->aSkill[0] >= 0 && pCorpse && UnitGetMode(pCorpse) == eD2MonsterAnimMode_ns::Dead) {
         UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], pCorpse, 0, 0);
         pAiGeneral->nArgs[0] = 4;
         return;
@@ -5788,7 +5788,7 @@ void __fastcall ThinkEvilHole(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParam
     if (!pUnit) {
       eAnimMode = Death;
     } else {
-      eAnimMode = pUnit->eAnimMode.eMonsterMode;
+      eAnimMode = UnitGetMode(pUnit);
     }
 
     if (pAiGeneral->nArgs[0] <= 0) {

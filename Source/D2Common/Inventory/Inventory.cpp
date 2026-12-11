@@ -4574,7 +4574,7 @@ void __stdcall SaveCharAppearance(D2UnitStrc * pUnit, char * pArray1, char * pAr
     }
 
     do {
-      if (UnitGetType(pItem) == UNIT_ITEM && pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Equipment) {
+      if (UnitGetType(pItem) == UNIT_ITEM && UnitGetMode(pItem) == eD2ItemAnimMode_ns::Equipment) {
         D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassIdInline(pItem));
         if (!pItemsTxt) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1446);

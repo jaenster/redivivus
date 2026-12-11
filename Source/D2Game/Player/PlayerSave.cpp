@@ -205,7 +205,7 @@ int __fastcall PlrSaveRestoreItemFromSaveData(::SGAMEDATA * pGame, D2UnitStrc * 
       return 0xc;
     }
 
-    switch (pItem->eAnimMode.eItemMode) {
+    switch (UnitGetMode(pItem)) {
       case Container: {
         D2Common::Units::ChangeAnimMode(pItem, Cursor);
         uint32_t nX = pItemUnknownStructure->nPosX;
@@ -278,7 +278,7 @@ int __fastcall PlrSaveRestoreItemToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     if (!pSourceItem) {
       eAnimMode = Container;
     } else {
-      eAnimMode = pSourceItem->eAnimMode.ePlayerMode;
+      eAnimMode = UnitGetMode(pSourceItem);
     }
 
     switch (eAnimMode) {
@@ -347,7 +347,7 @@ static int __stdcall sPlrSaveRestoreEquippedItem(::SGAMEDATA * pGame, D2UnknownI
       return 0xd;
     }
 
-    switch (pItem->eAnimMode.eItemMode) {
+    switch (UnitGetMode(pItem)) {
       case Container: {
         D2Common::Units::ChangeAnimMode(pItem, Cursor);
         uint32_t nX = pItemUnknownStructure->nPosX;

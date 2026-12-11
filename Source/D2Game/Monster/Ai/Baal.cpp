@@ -148,7 +148,7 @@ static D2UnitStrc * __stdcall sSelectTargetBaal(::SGAMEDATA * pGame, int * pBest
         D2UnitStrc* pCandidate = pNode->pUnit;
         if (pUnit(pUnit2, pCandidate)) {
           int nRisk;
-          if (pCandidate && pCandidate->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead && pCandidate->eAnimMode.ePlayerMode != Death) {
+          if (pCandidate && UnitGetMode(pCandidate) != eD2PlayerAnimMode_ns::Dead && UnitGetMode(pCandidate) != Death) {
             nRisk = sRiskAssignmentBaal(pUnit2, pCandidate, pAnchorData);
           } else {
             nRisk = 0;
@@ -614,7 +614,7 @@ static int32_t __stdcall sEvaluateCombatAction(D2UnitStrc * pUnit, ::SGAMEDATA *
 
 // 1.14d mac: 0019f900
 void __fastcall CountLivingMinions(D2UnitStrc * pMinion, D2UnitStrc * * ppSelf, int * pnCount) {
-    if (!(pMinion != *ppSelf && pMinion && pMinion->eAnimMode.ePlayerMode != Death && pMinion->eAnimMode.ePlayerMode != Kick)) {
+    if (!(pMinion != *ppSelf && pMinion && UnitGetMode(pMinion) != Death && UnitGetMode(pMinion) != Kick)) {
       return;
     }
 
@@ -631,7 +631,7 @@ static bool __stdcall sSpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGene
     }
 
     D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    if (pOwner && !UNIT::SUnit::CheckForModeZeroDeath(pOwner)) {
+    if (pOwner && !UnitIsDead(pOwner)) {
       return false;
     }
 
@@ -937,7 +937,7 @@ void __fastcall ThinkBaalCrabClone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
     D2UnitStrc* pOwner;
     pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (pOwner) {
-      bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pOwner);
+      bIsDead = UnitIsDead(pOwner);
       if (bIsDead) {
         goto kill_self;
       }
@@ -946,7 +946,7 @@ void __fastcall ThinkBaalCrabClone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
     pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
     if (pOwner) {
       D2MonsterAiCmdStrc* pAiCmd;
-      bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pOwner);
+      bIsDead = UnitIsDead(pOwner);
       if (!bIsDead) {
         nCandidateCount = 0;
         nBestScore = 0;

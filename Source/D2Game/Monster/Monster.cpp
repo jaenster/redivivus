@@ -146,7 +146,7 @@ void __fastcall SetVelocityAndTransition(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     } else {
       int32_t nClassId;
       nClassId = UnitGetClass(pUnit);
-      nUnitMode = pUnit->eAnimMode.eMonsterMode;
+      nUnitMode = UnitGetMode(pUnit);
       if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
         pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
         goto set_velocity_and_transition;
@@ -234,7 +234,7 @@ void __fastcall RescheduleThink(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    eD2MonsterAnimMode eMonAnimMode = pUnit->eAnimMode.eMonsterMode;
+    eD2MonsterAnimMode eMonAnimMode = UnitGetMode(pUnit);
     if (eMonAnimMode == eD2MonsterAnimMode_ns::Neutral) {
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
       GAME::Event::SetEvent(pGame, pUnit, 2, pGame->dwGameFrame + 2, 0, 0);
@@ -451,7 +451,7 @@ void __fastcall KillAllInLevel(::SGAMEDATA * pGame, int32_t nAltMonClassId, int3
         while (pUnit = pNextUnit) {
           pNextUnit = pUnit->pRoomNext;
           if (UnitGetType(pUnit) == UNIT_MONSTER && (UnitGetClass(pUnit) == nTargetClassId || UnitGetClass(pUnit) == nAltMonClassId2)) {
-            BVar1 = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+            BVar1 = UnitIsDead(pUnit);
             if (!BVar1) {
               nMonAlignment = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
               if (!nMonAlignment) {
@@ -696,7 +696,7 @@ void __fastcall FillDataMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2UnitS
         pUnit->pUnitData.pUnitDataMonster->eLevelId = eRoomLevelId;
       }
 
-      eAnimMode = pUnit->eAnimMode.ePlayerMode;
+      eAnimMode = UnitGetMode(pUnit);
       if (eAnimMode != Death && eAnimMode != eD2MonsterAnimMode_ns::Dead) {
         Quests::QUESTS::AttachToUnit(pGame, pUnit, pRoom, 1);
         UNIT::SUnit::InitAnimFrame(pUnit);

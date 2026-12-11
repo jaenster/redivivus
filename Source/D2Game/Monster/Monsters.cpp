@@ -2175,7 +2175,7 @@ void __fastcall CastAmplifyDamageOnHit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
 // 1.14d mac: 001e6e47
 void __fastcall OnDeathScheduleDelayed(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
-    if (!(bShouldTrigger && (!pUnit || pUnit->eAnimMode.ePlayerMode == Death))) {
+    if (!(bShouldTrigger && (!pUnit || UnitGetMode(pUnit) == Death))) {
       return;
     }
 
@@ -2431,7 +2431,7 @@ void __fastcall CastLightningUniqueBolts(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
 // 1.14d mac: 001e7987
 void __fastcall CastLightningUniqueBoltsIfNotGetHit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
-    if (!(bShouldTrigger && (!pUnit || pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Run))) {
+    if (!(bShouldTrigger && (!pUnit || UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Run))) {
       return;
     }
 
@@ -2489,7 +2489,7 @@ void __fastcall KillWithMinions(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, void * 
     D2ModeChangeStrc sKillStrc;
     Ai::AiGeneral::FreeAiOfMinions(pUnit);
     Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, -1, UNIT_MONSTER, 0, 0);
-    if (!(pUnit && pUnit->eAnimMode.ePlayerMode != Death)) {
+    if (!(pUnit && UnitGetMode(pUnit) != Death)) {
       return;
     }
 
@@ -2501,7 +2501,7 @@ void __fastcall KillWithMinions(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, void * 
 // 1.14d mac: 001e7664
 void __fastcall OnDeathKillOwnerAndMinions(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
     D2ModeChangeStrc sOwnerKillStrc;
-    if (!(!pUnit || pUnit->eAnimMode.ePlayerMode == Death)) {
+    if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
       return;
     }
 
@@ -2711,7 +2711,7 @@ void __fastcall StealPotionFromBelt(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
     for (int i = 0; i < 0x10; i++) {
       D2UnitStrc* pBeltItem = D2Common::INVENTORY::Inventory::GetItemInBeltSlot(pInventory, i);
       if (pBeltItem) {
-        if (UnitGetType(pBeltItem) != UNIT_ITEM || pBeltItem->eAnimMode.ePlayerMode != Walk) {
+        if (UnitGetType(pBeltItem) != UNIT_ITEM || UnitGetMode(pBeltItem) != Walk) {
           return;
         }
 
@@ -2745,46 +2745,46 @@ void __fastcall DispatchSpecialDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
     // codegen-chosen: the class id switched on unsigned and every arm tests the mode through a null guard, as the original does.
     switch (!pUnit ? (uint32_t)-1 : (uint32_t)UnitGetClass(pUnit)) {
       case MonsterUnitAndariel:
-        if ((!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) == Death) {
+        if ((!pUnit ? Death : UnitGetMode(pUnit)) == Death) {
           Monster::AI::QuestFxAndarielDeath(pGame, pUnit);
         }
         break;
       case MonsterUnitRadament:
-        if ((!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) == Death) {
+        if ((!pUnit ? Death : UnitGetMode(pUnit)) == Death) {
           Monster::AI::QuestFxRadamentDeath(pGame, pUnit);
         }
         break;
       case MonsterUnitMephisto:
-        if ((!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) == Death) {
+        if ((!pUnit ? Death : UnitGetMode(pUnit)) == Death) {
           Monster::AI::MephistoSpawnDeathMissile(pGame, pUnit);
         }
         break;
       case MonsterUnitIzual:
-        if ((!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) == Death) {
+        if ((!pUnit ? Death : UnitGetMode(pUnit)) == Death) {
           Monster::AI::QuestFxIzualDeath(pGame, pUnit);
         }
         break;
       case MonsterUnitBloodraven:
-        if ((!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) == Death) {
+        if ((!pUnit ? Death : UnitGetMode(pUnit)) == Death) {
           Monster::AI::QuestFxBloodRavenDeath(pGame, pUnit);
         }
         break;
       case MonsterUnitTownguard2 | MonsterUnitHorror:
       case MonsterUnitTownguard2 | MonsterUnitZombie:
       case MonsterUnitTownguard2 | MonsterUnitHungryDead:
-        if ((!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) == Death) {
+        if ((!pUnit ? Death : UnitGetMode(pUnit)) == Death) {
           Monster::AI::QuestFxAncientsDeath();
         }
         break;
       case MonsterUnitOverSeer:
-        if ((!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) == Death) {
+        if ((!pUnit ? Death : UnitGetMode(pUnit)) == Death) {
           Monster::AI::QuestFxShenkDeath(pGame, pUnit);
         }
         break;
       case MonsterUnitUberMephisto:
       case MonsterUnitUberDiablo:
       case MonsterUnitUberBaal:
-        if ((!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) == Death) {
+        if ((!pUnit ? Death : UnitGetMode(pUnit)) == Death) {
           Monster::AI::UberTristramCheckDeathAndDropLoot(pGame, pUnit);
         }
         break;
@@ -2896,7 +2896,7 @@ void __fastcall MissileSplitOnHit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint3
 
 // 1.14d mac: 001e7728
 void __fastcall LightningEnchantedModeChange(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger) {
-    if (!(bShouldTrigger && pUnit && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run)) {
+    if (!(bShouldTrigger && pUnit && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run)) {
       return;
     }
 
@@ -2905,7 +2905,7 @@ void __fastcall LightningEnchantedModeChange(::SGAMEDATA * pGame, D2UnitStrc * p
 
 // 1.14d mac: 001e7227
 void __fastcall ScheduleDeathEvent(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nEventId, int32_t bShouldTrigger) {
-    if (!((bShouldTrigger || nEventId != 0x12) && (!pUnit || pUnit->eAnimMode.ePlayerMode == Death))) {
+    if (!((bShouldTrigger || nEventId != 0x12) && (!pUnit || UnitGetMode(pUnit) == Death))) {
       return;
     }
 
@@ -2916,7 +2916,7 @@ void __fastcall ScheduleDeathEvent(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int3
 void __fastcall OnDeathTryScheduleRevive(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
     D2MonStatsTxt* pMonStatsTxt;
     int32_t nClassIdTmp;
-    if (!(!pUnit || pUnit->eAnimMode.ePlayerMode == Death)) {
+    if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
       return;
     }
 
@@ -2947,7 +2947,7 @@ void __fastcall SelfResurrect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t 
     int nClassId;
     D2MonStatsTxt* pMonStatsTxt = !pUnit || (nClassId = UnitGetClass(pUnit) , nClassId < 0) || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? 0 : D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
-    _bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    _bIsDead = UnitIsDead(pUnit);
     if (!_bIsDead) {
       return;
     }
@@ -2998,7 +2998,7 @@ void __fastcall SelfResurrect(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t 
 // MonUMod handler, only reached through g_MonsterUModHandlerTable row 35. On death (or no unit) sets STATE_shatter.
 // 1.14d mac: 001e93d5
 void __fastcall ShatterOnDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t nUnused) {
-    if (!(!pUnit || pUnit->eAnimMode.ePlayerMode == Death)) {
+    if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
       return;
     }
 
@@ -3010,7 +3010,7 @@ void __fastcall HandleMinionDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint3
     BOOL _bIsDead;
     bool bIsDead;
     D2ModeChangeStrc sKillStrc;
-    _bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    _bIsDead = UnitIsDead(pUnit);
     if (_bIsDead) {
       return;
     }
@@ -3135,7 +3135,7 @@ void __fastcall HandleModeTransition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ui
     eD2MonsterAnimMode eAnimMode;
     if (pUnit) {
       D2ModeChangeStrc sKillStrc;
-      eAnimMode = pUnit->eAnimMode.eMonsterMode;
+      eAnimMode = UnitGetMode(pUnit);
       if (eAnimMode == eD2MonsterAnimMode_ns::GetHit) {
         Monster::MonsterMode::MonmodeInitModeChange(pUnit, Death, &sKillStrc);
         Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sKillStrc, 1);
@@ -3205,7 +3205,7 @@ void __fastcall SuicideExplosion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32
 // MonUMod handler, only reached through g_MonsterUModHandlerTable row 40. On death (or no unit) spawns monster 0x227 and sets STATE_corpse_nodraw.
 // 1.14d mac: 001e9405
 void __fastcall SpawnWormOnDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t nParam2) {
-    if (!(!pUnit || pUnit->eAnimMode.ePlayerMode == Death)) {
+    if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
       return;
     }
 
@@ -3216,7 +3216,7 @@ void __fastcall SpawnWormOnDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32
 // MonUMod handler, only reached through g_MonsterUModHandlerTable row 41. While alive: MONSTERAI_TriggerMageThink, then event 7 in 75 frames.
 // 1.14d mac: 001e9466
 void __fastcall MonumodUpdateAlwaysRunAi(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique) {
-    BOOL BVar1 = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    BOOL BVar1 = UnitIsDead(pUnit);
     if (BVar1) {
       return;
     }

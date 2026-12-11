@@ -1594,7 +1594,7 @@ BOOL __stdcall RemoveUnitCollision(D2UnitStrc * pUnit, int32_t bForce) {
     switch (eUnitType) {
       case UNIT_PLAYER:
         if (pUnit) {
-          eAnimMode = pUnit->eAnimMode.ePlayerMode;
+          eAnimMode = UnitGetMode(pUnit);
           if (eAnimMode != eD2PlayerAnimMode_ns::Dead && eAnimMode != Death) {
             goto remove_type_collision;
           }
@@ -1602,7 +1602,7 @@ BOOL __stdcall RemoveUnitCollision(D2UnitStrc * pUnit, int32_t bForce) {
         break;
       case UNIT_MONSTER:
         if (pUnit) {
-          eAnimMode = pUnit->eAnimMode.ePlayerMode;
+          eAnimMode = UnitGetMode(pUnit);
           if (eAnimMode != Kick && eAnimMode != Death) {
             goto remove_type_collision;
           }

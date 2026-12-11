@@ -2007,7 +2007,7 @@ static void __stdcall sHandleStatChangeEffect(D2UnitStrc * pUnit, eD2UnitStat eU
 
     switch (eUnitStat) {
       case UNITSTAT_hitpoints:
-        if (nValue && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
+        if (nValue && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
           UNIT::UnitMode::SetAnimMode(pUnit, TownNeutral);
           UNIT::CUnit::ClearDeadSetAttackable(pUnit);
           return;
@@ -2265,7 +2265,7 @@ void __fastcall SCmdPlayerCommonStatChangeBig(char * pBytes) {
     }
 
     UNIT::Path::MoveUnitToPoint(pUnit, sDecoded.nX, sDecoded.nY, 0, (uint16_t)(sDecoded.nX + nDeltaX), (uint16_t)(sDecoded.nY + nDeltaY));
-    if (!(nHitpoints && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead)) {
+    if (!(nHitpoints && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead)) {
       return;
     }
 
@@ -2318,7 +2318,7 @@ void __fastcall SCmdPlayerCommonStatChangeMedium(char * pBytes) {
     }
 
     UNIT::Path::MoveUnitToPoint(pUnit, sDecoded.nX, sDecoded.nY, 0, (uint16_t)(sDecoded.nX + nDeltaX), (uint16_t)(sDecoded.nY + nDeltaY));
-    if (nHitpoints && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
+    if (nHitpoints && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
       UNIT::UnitMode::SetAnimMode(pUnit, TownNeutral);
       UNIT::CUnit::ClearDeadSetAttackable(pUnit);
     }

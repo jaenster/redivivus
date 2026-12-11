@@ -196,7 +196,7 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
 
         pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nForgeObjClassId);
         pQuestItem = pOperation->sArg.pVictim;
-        eForgeMode = !pQuestItem ? eD2ObjectAnimMode_ns::Neutral : pQuestItem->eAnimMode.eObjectMode;
+        eForgeMode = !pQuestItem ? eD2ObjectAnimMode_ns::Neutral : UnitGetMode(pQuestItem);
 
         switch (eForgeMode) {
           case eD2ObjectAnimMode_ns::Neutral:

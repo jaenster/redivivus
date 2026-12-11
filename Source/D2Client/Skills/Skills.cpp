@@ -815,7 +815,7 @@ static int32_t sCanTargetDeadMonster(D2UnitStrc * pUnit, eD2Skills eSkills) {
 
     if (pSkillTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
       const eD2UnitType eUnitType = UnitGetType(pTarget);
-      if (eUnitType == UNIT_MONSTER && pTarget->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead) {
+      if (eUnitType == UNIT_MONSTER && UnitGetMode(pTarget) == eD2MonsterAnimMode_ns::Dead) {
         return (uint32_t)((pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) != 0);
       }
 
@@ -886,7 +886,7 @@ uint32_t __fastcall CheckTarget(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_
         if (!(nTargetFlags & 1)) {
           return 0;
         }
-      ePlayerMode = pUnit2->eAnimMode.ePlayerMode;
+      ePlayerMode = UnitGetMode(pUnit2);
       if (nTargetFlags & 0x1000) {
         bShouldReturn = ePlayerMode == eD2PlayerAnimMode_ns::Dead;
         if (!bShouldReturn) {
@@ -909,7 +909,7 @@ uint32_t __fastcall CheckTarget(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint32_
         if (!(nTargetFlags & 2)) {
           return 0;
         }
-      eAnimMode = pUnit2->eAnimMode.ePlayerMode;
+      eAnimMode = UnitGetMode(pUnit2);
       if (nTargetFlags & 0x1000) {
         if (eAnimMode != Kick) {
           return 0;

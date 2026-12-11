@@ -2317,12 +2317,12 @@ void __fastcall SendAddMonster(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     tPacket.nLifePercent = Monsters::GetHpPercent128(pUnit);
     D2BitBufferStrc bitBuffer;
     Fog::BitBuffer::InitBitBuffer(&bitBuffer, tPacket.aBitStream, sizeof(tPacket.aBitStream));
-    if (pUnit->eAnimMode.ePlayerMode == eD2MonsterAnimMode_ns::Skill1) {
-      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, pUnit->eAnimMode.ePlayerMode, 4);
-    } else if (pUnit->eAnimMode.ePlayerMode == eD2MonsterAnimMode_ns::Skill2) {
-      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, pUnit->eAnimMode.ePlayerMode, 4);
-    } else if (pUnit->eAnimMode.ePlayerMode == eD2MonsterAnimMode_ns::Dead || pUnit->eAnimMode.ePlayerMode == Death) {
-      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, pUnit->eAnimMode.ePlayerMode, 4);
+    if (UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Skill1) {
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, UnitGetMode(pUnit), 4);
+    } else if (UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Skill2) {
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, UnitGetMode(pUnit), 4);
+    } else if (UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Dead || UnitGetMode(pUnit) == Death) {
+      Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, UnitGetMode(pUnit), 4);
     } else {
       Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, eD2MonsterAnimMode_ns::Neutral, 4);
     }

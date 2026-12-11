@@ -322,7 +322,7 @@ void __fastcall JoinRoomSetup(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nX
     BOOL_007a5260 = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
     D2Common::Units::ChangeAnimMode(pUnit, 5);
     pUnit->eUnitFlags = pUnit->eUnitFlags & ~UNITFLAG_DRAWSHADOW | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
-    if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead || pUnit->eAnimMode.ePlayerMode == Death) {
+    if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead || UnitGetMode(pUnit) == Death) {
       D2Common::PATH::DynamicPath::RemoveUnitCollision(pUnit, 1);
       D2Common::PATH::DynamicPath::SetUnitCollisionPattern(pUnit, 5);
       D2Common::PATH::DynamicPath::ChangeCollisionType(pUnit->pPath.pDynamicPath, 0x8000);
@@ -425,7 +425,7 @@ static void sResolvePlayerCollision(D2UnitStrc * pUnit) {
     if (!pUnit) {
       eAnimMode = Death;
     } else {
-      eAnimMode = pUnit->eAnimMode.ePlayerMode;
+      eAnimMode = UnitGetMode(pUnit);
     }
 
     switch (eAnimMode) {
@@ -642,7 +642,7 @@ D2_INLINE BOOL __fastcall PlayerMessage(int32_t nMessageType, D2UnitStrc * pUnit
     }
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    if (pUnit->eAnimMode.ePlayerMode == KnockBack) {
+    if (UnitGetMode(pUnit) == KnockBack) {
       if (!eNeutralMode) {
         return 1;
       }
@@ -1318,7 +1318,7 @@ static void sInputContinuePlayerMovement(D2UnderMouseStrc * pMouse) {
     }
 
     int nSkillActionMode;
-    switch (pUnit->eAnimMode.ePlayerMode) {
+    switch (UnitGetMode(pUnit)) {
       case eD2PlayerAnimMode_ns::Run:
         nSkillActionMode = 3;
         break;
@@ -1385,7 +1385,7 @@ static BOOL __stdcall sCalcMovementTarget(D2UnitStrc * pPlayerUnit, D2UnderMouse
     pMouseCtx->nY = sSrcCoord.nY + nDeltaY;
     const uint32_t nEntryIndex = GAME::Game::GetEntryIndex();
     if (UnitGetType(pPlayerUnit) == UNIT_PLAYER && (pMouseCtx->flags & 8)) {
-      switch (pPlayerUnit->eAnimMode.ePlayerMode) {
+      switch (UnitGetMode(pPlayerUnit)) {
         case eD2PlayerAnimMode_ns::Walk:
         case eD2PlayerAnimMode_ns::Run:
         case eD2PlayerAnimMode_ns::TownWalk:
@@ -1631,7 +1631,7 @@ BOOL __fastcall IsUnitNotMoving(D2UnderMouseStrc * pUnderMouse) {
       if (!pPlayer) {
         return 1;
       }
-      const eD2PlayerAnimMode eMode = pPlayer->eAnimMode.ePlayerMode;
+      const eD2PlayerAnimMode eMode = UnitGetMode(pPlayer);
       if (eMode == Walk || eMode == eD2PlayerAnimMode_ns::Run || eMode == TownWalk) {
         return 0;
       }
@@ -2073,7 +2073,7 @@ BOOL __fastcall GetMercAppearanceBytes(uint32_t * pAppearanceOut, uint32_t nBufS
 // Teleports a player unit to a new room/position (via PATH_CheckCollisionFlags) and, if the unit was in a movement mode, re-issues the appropriate walk/run PlayerMessage to resume movement toward the previous target unit or coordinates.
 // 1.14d mac: 00122cf2
 void __fastcall WarpPlayerAndContinueMove(D2UnitStrc * pUnit, D2RoomStrc * pRoom, uint16_t nNewX, uint16_t nNewY) {
-    eD2PlayerAnimMode eAnimMode = pUnit->eAnimMode.ePlayerMode;
+    eD2PlayerAnimMode eAnimMode = UnitGetMode(pUnit);
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     D2UnitStrc* pTargetUnit = 0;
     int bWasMoveMode = 0;
@@ -2238,7 +2238,7 @@ void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     BOOL bStepDone = FALSE;
-    if (gaPlayerModeAttribs[pUnit->eAnimMode.ePlayerMode].nStepMode == 1) {
+    if (gaPlayerModeAttribs[UnitGetMode(pUnit)].nStepMode == 1) {
       bStepDone = Path::StepAndCreateTrailEffects(pUnit);
       if (pUnit == GetPlayerUnitUI()) {
         sUpdateUnitRoomPops(pUnit);
@@ -2246,7 +2246,7 @@ void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
 
       UnitSnd::PlayUnitFootstepSound(pUnit);
     }
-    if (gaPlayerModeAttribs[pUnit->eAnimMode.ePlayerMode].nStepMode == 2) {
+    if (gaPlayerModeAttribs[UnitGetMode(pUnit)].nStepMode == 2) {
       D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
       if (pSkill) {
         uint32_t dwSkillFlags = D2Common::Skills::GetFlags(pSkill);
@@ -2270,7 +2270,7 @@ void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
       }
     }
 
-    switch (gaPlayerModeAttribs[pUnit->eAnimMode.ePlayerMode].nFrameAdvanceMode) {
+    switch (gaPlayerModeAttribs[UnitGetMode(pUnit)].nFrameAdvanceMode) {
       case 0:
         D2Common::Units::AdvanceAnimFrame(pUnit);
         break;
@@ -2293,12 +2293,12 @@ void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
         break;
     }
 
-    if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Sequence && FlagBit_D2UnitStrc_eUnitFlags_14(pUnit)) {
+    if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Sequence && FlagBit_D2UnitStrc_eUnitFlags_14(pUnit)) {
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
     }
 
     BOOL bModeDone;
-    switch (gaPlayerModeAttribs[pUnit->eAnimMode.ePlayerMode].nCompleteMode) {
+    switch (gaPlayerModeAttribs[UnitGetMode(pUnit)].nCompleteMode) {
       case 1:
         bModeDone = bStepDone;
         break;
@@ -2312,7 +2312,7 @@ void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
     }
 
     if (bModeDone) {
-      if (pUnit->eAnimMode.ePlayerMode == KnockBack) {
+      if (UnitGetMode(pUnit) == KnockBack) {
         D2ServerMessageHandleStrc tMessage;
         memset(&tMessage, 0, sizeof(tMessage));
         tMessage.nSkillId = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
@@ -2335,7 +2335,7 @@ void __fastcall UnitProcessPlayerModeSimulation(D2UnitStrc * pUnit) {
     }
 
     D2Common::PATH::DynamicPath::InterpolateDirection(pDynamicPath);
-    if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run) {
+    if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run) {
       sCancelRunAndWalk(pUnit);
     }
 

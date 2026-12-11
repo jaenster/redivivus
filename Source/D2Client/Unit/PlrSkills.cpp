@@ -41,9 +41,9 @@ static BOOL sStatesIsUnitTransformable(D2UnitStrc * pUnit) {
 
     switch (eUnitType) {
       case UNIT_PLAYER:
-        return (!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) == eD2PlayerAnimMode_ns::Sequence;
+        return (!pUnit ? Death : UnitGetMode(pUnit)) == eD2PlayerAnimMode_ns::Sequence;
       case UNIT_MONSTER:
-        return (!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) == eD2PlayerAnimMode_ns::Skill2;
+        return (!pUnit ? Death : UnitGetMode(pUnit)) == eD2PlayerAnimMode_ns::Skill2;
       default:
         return 0;
     }
@@ -274,7 +274,7 @@ void __fastcall SetFuncChangeClass(D2UnitStrc * pUnit, eD2States eState) {
     }
 
     int nMonClassId = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_shortparam1, 0);
-    eD2PlayerAnimMode ePrevAnimMode = pUnit->eAnimMode.ePlayerMode;
+    eD2PlayerAnimMode ePrevAnimMode = UnitGetMode(pUnit);
     Monster::TransformToClassId(pUnit, nMonClassId);
     if (ePrevAnimMode == eD2PlayerAnimMode_ns::Attack2) {
       UnitMode::SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Attack2);
@@ -965,7 +965,7 @@ static void sStatesResetUnitGfxAndMode(D2UnitStrc * pUnit) {
     Engine::Gfx::FreeAllModesGfxInfo(pUnit);
     if (pUnit) {
       if (UnitGetType(pUnit) == UNIT_PLAYER) {
-        if (pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Sequence) {
+        if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Sequence) {
           return;
         }
       } else if (UnitGetType(pUnit) != UNIT_MONSTER) {
@@ -989,7 +989,7 @@ void __fastcall StatesSetStateOnUnit(D2UnitStrc * pUnit, eD2States eState) {
     if (!pDVar1) {
       return;
     }
-    if (pDVar1->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7] && (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->eAnimMode.ePlayerMode == Kick || UnitGetType(pUnit) == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead)) {
+    if (pDVar1->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7] && (UnitGetType(pUnit) == UNIT_MONSTER && UnitGetMode(pUnit) == Kick || UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead)) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 1);
       return;
     }
@@ -1162,7 +1162,7 @@ void __fastcall StatesDispatchSetFunc(D2UnitStrc * pUnit, eD2States eState) {
 }; D2_STATIC_GUARD(STATESSETFUNC, "D2Client::UNIT::PlrSkills::StatesDispatchSetFunc::STATESSETFUNC");
 
     D2StatesTxt* pDVar1 = pUnit && (int)eState >= 0 && (int)eState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
-    if (!(pDVar1 && (!(pDVar1->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) || (UnitGetType(pUnit) != UNIT_MONSTER || pUnit->eAnimMode.ePlayerMode != Kick) && (UnitGetType(pUnit) != UNIT_PLAYER || pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead)))) {
+    if (!(pDVar1 && (!(pDVar1->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) || (UnitGetType(pUnit) != UNIT_MONSTER || UnitGetMode(pUnit) != Kick) && (UnitGetType(pUnit) != UNIT_PLAYER || UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Dead)))) {
       return;
     }
     if (pDVar1->setfunc >= 0 && pDVar1->setfunc < 0x1f && STATESSETFUNC[pDVar1->setfunc]) {

@@ -350,7 +350,7 @@ void __fastcall FreeMonsterMode(::SGAMEDATA * pGame, D2MonsterPathParamStrc * pP
 
 // Inline: the game expands it in MonmodeProcessSkillCast; the copy at 005a64f0 has no callers.
 static inline BOOL __fastcall IsActionFrame(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Sequence) {
+    if (pUnit && UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Sequence) {
       return ::D2Common::Units::CheckFlagsInline(pUnit, UNITFLAG_SKSRVDOFUNC);
     }
     if (pUnit->nActionFrame == 1) {
@@ -623,7 +623,7 @@ void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, D2UnitStrc * pUnit, in
       UNIT::SUnitMsg::QueueUnitLifePercent(pUnit, nHpPct);
       D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_last_sent_hp_pct, nHpPct, 0);
     }
-    if (nHp || !pUnit || pUnit->eAnimMode.ePlayerMode == Death || pUnit->eAnimMode.ePlayerMode == Kick) {
+    if (nHp || !pUnit || UnitGetMode(pUnit) == Death || UnitGetMode(pUnit) == Kick) {
       return;
     }
 
@@ -868,7 +868,7 @@ static void sApplyDeathAreaDamage(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2UnitStrc* pTarget;
     D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     for (pTarget = pRoom->pUnitList; pTarget; pTarget = pTarget->pRoomNext) {
-      if (GetTypeInline(pTarget) == UNIT_PLAYER && pTarget->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
+      if (GetTypeInline(pTarget) == UNIT_PLAYER && UnitGetMode(pTarget) != eD2PlayerAnimMode_ns::Dead) {
         nDamage = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
         if (nDamage <= 2) {
           _bInRange = D2Common::Units::TestCollisionBetweenInteractingUnits(pTarget, pUnit, 0x3c01);
@@ -1053,7 +1053,7 @@ BOOL __fastcall MonmodeUpdateDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // 1.14d mac: 001dcd18
 BOOL __fastcall MonmodeStartDead(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill) {
     D2UnitStrc* pUnit = pMonsterKill->pUnit;
-    if (pUnit && pUnit->eAnimMode.ePlayerMode != Death) {
+    if (pUnit && UnitGetMode(pUnit) != Death) {
       sOnDeath(pMonsterKill->nAnimatedMode1, pGame, pUnit);
     }
 
@@ -1161,7 +1161,7 @@ BOOL __fastcall MonmodeStartRunning(::SGAMEDATA * pGame, D2ModeChangeStrc * pMon
 // 1.14d mac: 001dcb59
 BOOL __fastcall MonmodeStartGetHit(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonsterKill) {
     D2UnitStrc* pUnit = pMonsterKill->pUnit;
-    if (!(pUnit && pUnit->eAnimMode.ePlayerMode != Death && pUnit->eAnimMode.ePlayerMode != Kick)) {
+    if (!(pUnit && UnitGetMode(pUnit) != Death && UnitGetMode(pUnit) != Kick)) {
       return 1;
     }
 
@@ -1287,7 +1287,7 @@ BOOL __fastcall MonmodeStartKnockback(::SGAMEDATA * pGame, D2ModeChangeStrc * pM
     if (!bStatFlagSet) {
       return 0;
     }
-    if (pUnit && pUnit->eAnimMode.ePlayerMode != Death) {
+    if (pUnit && UnitGetMode(pUnit) != Death) {
       D2DynamicPathStrc* pDynamicPath;
       pDynamicPath = pUnit->pPath.pDynamicPath;
       D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 8);
@@ -1515,7 +1515,7 @@ static BOOL __stdcall sMonmodeRequestNeutral(::SGAMEDATA * pGame, eD2MonsterAnim
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
     if (eAnimMode != Death && eAnimMode != eD2MonsterAnimMode_ns::Dead) {
       BOOL bIsModeZeroDeath;
-      bIsModeZeroDeath = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+      bIsModeZeroDeath = UnitIsDead(pUnit);
       if (bIsModeZeroDeath) {
         return 1;
       }
@@ -1531,7 +1531,7 @@ static BOOL __stdcall sMonmodeRequestNeutral(::SGAMEDATA * pGame, eD2MonsterAnim
 
 // 1.14d mac: 001db128
 void __fastcall MonmodeEventModeUpdate(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
-    int nCurrentAnimMode = !pUnit ? 0 : pUnit->eAnimMode.eMonsterMode;
+    int nCurrentAnimMode = !pUnit ? 0 : UnitGetMode(pUnit);
     D2MonModeTableRowStrc* pDropHandler = MonmodeGetModeTableRow(pUnit, nCurrentAnimMode);
     if (!pDropHandler) {
       sMonmodeRequestNeutral(pGame, nCurrentAnimMode, pUnit);
@@ -1548,7 +1548,7 @@ void __fastcall MonmodeEventModeUpdate(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
 // 1.14d mac: 001db1da
 void __fastcall MonmodeEventEndAnimation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
-    eD2MonsterAnimMode eUnitAnimMode = !pUnit ? Death : pUnit->eAnimMode.eMonsterMode;
+    eD2MonsterAnimMode eUnitAnimMode = !pUnit ? Death : UnitGetMode(pUnit);
     D2MonModeTableRowStrc* pDropHandler = MonmodeGetModeTableRow(pUnit, eUnitAnimMode);
     if (!pDropHandler) {
       sMonmodeRequestNeutral(pGame, eUnitAnimMode, pUnit);
@@ -1580,17 +1580,17 @@ int32_t __stdcall ExecuteLifecycleTransition(::SGAMEDATA * pGame, D2ModeChangeSt
 
     if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
       UNIT::SUnit::SetUninterruptableState(pUnit, 0);
-      if (UNIT::SUnit::CheckForModeZeroDeath(pUnit)) {
+      if (UnitIsDead(pUnit)) {
         return 1;
       }
     }
 
-    if (!UNIT::SUnit::CheckForModeZeroDeath(pUnit)) {
+    if (!UnitIsDead(pUnit)) {
       D2Common::PATH::DynamicPath::AddUnitCollision(pUnit);
     }
 
-    if (pUnit->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Neutral) {
-      MonsterMode::SetAiState(pUnit, pUnit->eAnimMode.eMonsterMode);
+    if (UnitGetMode(pUnit) != eD2MonsterAnimMode_ns::Neutral) {
+      MonsterMode::SetAiState(pUnit, UnitGetMode(pUnit));
     }
 
     D2MonsterPathParamStrc* pAiParams = nullptr;
@@ -1622,7 +1622,7 @@ int32_t __stdcall ExecuteLifecycleTransition(::SGAMEDATA * pGame, D2ModeChangeSt
     const BOOL bStarted = pHandler->pfnStart(pGame, pMonsterKill);
     if (!bStarted) {
       D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-      if (eTargetMode != eD2MonsterAnimMode_ns::Death && eTargetMode != eD2MonsterAnimMode_ns::Dead && UNIT::SUnit::CheckForModeZeroDeath(pUnit)) {
+      if (eTargetMode != eD2MonsterAnimMode_ns::Death && eTargetMode != eD2MonsterAnimMode_ns::Dead && UnitIsDead(pUnit)) {
         return 1;
       }
 
@@ -1636,7 +1636,7 @@ int32_t __stdcall ExecuteLifecycleTransition(::SGAMEDATA * pGame, D2ModeChangeSt
     }
 
     Monsters::DispatchUModModeChange(pGame, pUnit);
-    const eD2MonsterAnimMode eActualAnimMode = pUnit->eAnimMode.eMonsterMode;
+    const eD2MonsterAnimMode eActualAnimMode = UnitGetMode(pUnit);
     if (bResetSkillOnSameMode && eTargetMode == eActualAnimMode) {
       D2Common::Units::SetCurrentSkill(pUnit, nullptr);
     }

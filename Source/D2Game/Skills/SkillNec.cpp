@@ -163,7 +163,7 @@ uint32_t __fastcall CheckCorpseTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       return 0;
     }
 
-    bCheckResult = UNIT::SUnit::CheckForModeZeroDeath(pCorpse);
+    bCheckResult = UnitIsDead(pCorpse);
     if (bCheckResult) {
       return 0;
     }
@@ -204,7 +204,7 @@ BOOL __fastcall SrvStFuncIsGroundItemForIronGolem(::SGAMEDATA * pGame, D2UnitStr
     if (UnitGetType(pTarget) != UNIT_ITEM) {
       return 0;
     }
-    if (pTarget->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Run) {
+    if (UnitGetMode(pTarget) != eD2PlayerAnimMode_ns::Run) {
       return 0;
     }
 
@@ -233,7 +233,7 @@ static BOOL sCorpseConsumedCheck(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    bIsCorpse = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    bIsCorpse = UnitIsDead(pUnit);
     if (!bIsCorpse) {
       return 0;
     }
@@ -350,7 +350,7 @@ uint32_t __fastcall CheckAttackableTarget(::SGAMEDATA * pGame, D2UnitStrc * pUni
     if (!FlagBit_D2UnitStrc_eUnitFlags_1(pTarget)) {
       return 0;
     }
-    if (UNIT::SUnit::CheckForModeZeroDeath(pTarget)) {
+    if (UnitIsDead(pTarget)) {
       return 0;
     }
 
@@ -704,7 +704,7 @@ uint32_t __fastcall CheckReviveTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       return 0;
     }
 
-    BOOL bCheckResult = UNIT::SUnit::CheckForModeZeroDeath(pCorpse);
+    BOOL bCheckResult = UnitIsDead(pCorpse);
     if (bCheckResult) {
       return 0;
     }
@@ -1804,7 +1804,7 @@ BOOL __fastcall ItemEventAuraThornsWithLifeSteal(::SGAMEDATA * pGame, uint32_t n
     if (UnitGetType(pUnit) != UNIT_PLAYER && UnitGetType(pUnit) != UNIT_MONSTER) {
       return 0;
     }
-    if (UNIT::SUnit::CheckForModeZeroDeath(pUnit) || !pDamage || pDamage->dwPhysDamage <= 0) {
+    if (UnitIsDead(pUnit) || !pDamage || pDamage->dwPhysDamage <= 0) {
       return 0;
     }
 
@@ -1872,7 +1872,7 @@ BOOL __fastcall ItemEventAuraThornsWithLifeSteal(::SGAMEDATA * pGame, uint32_t n
     }
 
     D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
-    if (pOwner && UNIT::SUnit::CheckForModeZeroDeath(pOwner) || UNIT::SUnit::CheckForModeZeroDeath(pUnit)) {
+    if (pOwner && UnitIsDead(pOwner) || UnitIsDead(pUnit)) {
       return 1;
     }
 
@@ -1911,7 +1911,7 @@ BOOL __fastcall ItemEventAuraHealTarget(::SGAMEDATA * pGame, uint32_t nUnitEvent
       return 0;
     }
 
-    BOOL bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pSkillLvlCast);
+    BOOL bIsDead = UnitIsDead(pSkillLvlCast);
     if (!(!bIsDead && pDamage && pDamage->dwPhysDamage > 0)) {
       return 0;
     }
@@ -2090,13 +2090,13 @@ BOOL __fastcall ItemEventBloodGolemLifeSteal(::SGAMEDATA * pGame, uint32_t nUnit
 
     D2UnitStrc* pOwnerUnit = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (pOwnerUnit) {
-      bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pOwnerUnit);
+      bIsDead = UnitIsDead(pOwnerUnit);
       if (bIsDead) {
         return 0;
       }
     }
 
-    bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    bIsDead = UnitIsDead(pUnit);
     if (bIsDead) {
       return 0;
     }
@@ -2154,7 +2154,7 @@ BOOL __fastcall ItemEventBloodGolemShareDamage(::SGAMEDATA * pGame, uint32_t nUn
       return 0;
     }
 
-    BOOL bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit_00);
+    BOOL bIsDead = UnitIsDead(pUnit_00);
     if (bIsDead) {
       return 0;
     }

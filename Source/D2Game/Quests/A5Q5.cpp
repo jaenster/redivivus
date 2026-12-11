@@ -239,7 +239,7 @@ void __fastcall SpawnAncientTimer(D2QuestDataStrc * pQuestData, D2UnitStrc * pUn
     POINT sSpawnPos;
     int nAncientSlot;
     D2QuestDataA5Q5Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q5;
-    if (!((!pUnit || pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::GetHit) && pQuestSpecificData->nSpawnedAncientCount < 3)) {
+    if (!((!pUnit || UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::GetHit) && pQuestSpecificData->nSpawnedAncientCount < 3)) {
       return;
     }
     if (!pUnit) {
@@ -285,7 +285,7 @@ void __fastcall SpawnAncientTimer(D2QuestDataStrc * pQuestData, D2UnitStrc * pUn
       GAME::Event::SetEvent(pQuestDataLocal->pGame, pUnit, 7, pQuestDataLocal->pGame->dwGameFrame + 10, 0, 0);
       return;
     }
-    if (!pUnit || pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::GetHit) {
+    if (!pUnit || UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::GetHit) {
       D2Common::Units::ChangeAnimMode(pUnit, 4);
       pQuestSpecificData->anStatueMode[nAncientSlot] = 4;
     }
@@ -1222,7 +1222,7 @@ BOOL __fastcall OperateFuncAncientsAltarActivate(D2ObjectOperateFnArg * pOperati
       D2QuestDataA5Q5Strc* pQuestSpecificData;
       pUnit = pOperation->sArg.pVictim;
       pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q5;
-      if (pUnit && pUnit->eAnimMode.ePlayerMode != Death) {
+      if (pUnit && UnitGetMode(pUnit) != Death) {
         return 0;
       }
 
@@ -1247,7 +1247,7 @@ BOOL __fastcall OperateFuncAncientsAltarActivate(D2ObjectOperateFnArg * pOperati
       }
 
       pUnit = pOperation->sArg.pVictim;
-      if (!pUnit || pUnit->eAnimMode.ePlayerMode == Death) {
+      if (!pUnit || UnitGetMode(pUnit) == Death) {
         D2Common::Units::ChangeAnimMode(pUnit, 1);
         pQuestSpecificData->nAltarObjectMode = 2;
       }
@@ -1285,7 +1285,7 @@ BOOL __fastcall OperateFuncWorldstonePortalActivate(D2ObjectOperateFnArg * pOper
       if (!pUnit) {
         eAnimMode = eD2ObjectAnimMode_ns::Neutral;
       } else {
-        eAnimMode = pUnit->eAnimMode.ePlayerMode;
+        eAnimMode = UnitGetMode(pUnit);
       }
 
       switch (eAnimMode) {
@@ -1317,7 +1317,7 @@ BOOL __fastcall CountLivingPlayersOnSummit(::SGAMEDATA * pGame, D2UnitStrc * pUn
     if (pRoom) {
       eD2LevelId eLevel;
       eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-      if (eLevel == LEVEL_ArreatSummit && pUnit && pUnit->eAnimMode.ePlayerMode != Death && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
+      if (eLevel == LEVEL_ArreatSummit && pUnit && UnitGetMode(pUnit) != Death && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Dead) {
         pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RiteOfPassage);
         pQuestData->pQuestSpecificData.pA5Q5->nPlayersOnSummit++;
       }
@@ -1419,7 +1419,7 @@ BOOL __fastcall OperateFuncWorldstoneStairPortal(D2ObjectOperateFnArg * pOperati
     if (!pUnit) {
       eAnimMode = eD2ObjectAnimMode_ns::Neutral;
     } else {
-      eAnimMode = pUnit->eAnimMode.ePlayerMode;
+      eAnimMode = UnitGetMode(pUnit);
     }
 
     switch (eAnimMode) {

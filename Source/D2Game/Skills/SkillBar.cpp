@@ -320,7 +320,7 @@ BOOL __fastcall CallbackFindTargetForTaunt(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return 0;
     }
 
-    bCorpseConsumed = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    bCorpseConsumed = UnitIsDead(pUnit);
     if (bCorpseConsumed) {
       return 0;
     }
@@ -690,7 +690,7 @@ void __fastcall StateCallbackWhirlwind(D2UnitStrc * pUnit, eD2States eState, D2S
     int32_t nRemoveFlag = 1;
     eD2States eExpireState = eState;
     UNIT::SUnitEvent::RemoveEventsByQueueAndOwner(UNIT::SUnit::GetGamePointer(pUnit), pUnit, nRemoveFlag, eExpireState);
-    BOOL bIsAlive = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    BOOL bIsAlive = UnitIsDead(pUnit);
     if (bIsAlive) {
       uint32_t bStateActive;
       bStateActive = D2Common::DATATBLS::ItemStats::StatesDoesStateStayOnDeath(pUnit, eState);
@@ -970,7 +970,7 @@ BOOL __fastcall SrvDoFuncWhirlwind(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2S
       DeactivateAndRestoreCollision(pGame, pUnit, pSkill, eSkill, nX, nY);
       return 1;
     }
-    if (!(nSkillFlags & 1) || UNIT::SUnit::CheckForModeZeroDeath(pUnit)) {
+    if (!(nSkillFlags & 1) || UnitIsDead(pUnit)) {
       return 0;
     }
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
@@ -1243,7 +1243,7 @@ BOOL __fastcall SrvStFuncLeap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills
         D2Common::Skills::SetParam4(pSkill, -1);
       } else {
         sInitChargeTarget(pGame2, pTarget, pSkill, pUnit);
-        nResult = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+        nResult = UnitIsDead(pUnit);
         if (nResult) {
           return 0;
         }

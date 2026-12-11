@@ -355,7 +355,7 @@ void __fastcall SetFrozenArmorState(D2UnitStrc * pUnit, eD2States eState, D2Stat
     int32_t nAuraTargetFlag = 1;
     eD2States pStateArg = eState;
     UNIT::SUnitEvent::RemoveEventsByQueueAndOwner(UNIT::SUnit::GetGamePointer(pUnit), pUnit, nAuraTargetFlag, pStateArg);
-    BOOL bIsModeZeroDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
+    BOOL bIsModeZeroDead = UnitIsDead(pUnit);
     if (bIsModeZeroDead) {
       uint32_t bIsStateActive;
       bIsStateActive = D2Common::DATATBLS::ItemStats::StatesDoesStateStayOnDeath(pUnit, eState);

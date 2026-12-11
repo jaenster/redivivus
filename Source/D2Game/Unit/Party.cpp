@@ -366,7 +366,7 @@ int32_t __fastcall CountPartyControlSubSize(::SGAMEDATA * pGame, int16_t nPartyI
 }
 
 BOOL __fastcall CountAliveUnitsLevelSum(int32_t nContext, D2UnitStrc * pUnit, int * pLevelSum) {
-    BOOL bIsDead = SUnit::CheckForModeZeroDeath(pUnit);
+    BOOL bIsDead = UnitIsDead(pUnit);
     if (!bIsDead) {
       bIsDead = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
       *pLevelSum += bIsDead;
@@ -381,7 +381,7 @@ void __fastcall CountLivingUnitsCallback(int32_t * pContext, D2UnitStrc * pUnit,
       return;
     }
 
-    BOOL bIsDead = SUnit::CheckForModeZeroDeath(pUnit);
+    BOOL bIsDead = UnitIsDead(pUnit);
     if (bIsDead) {
       return;
     }

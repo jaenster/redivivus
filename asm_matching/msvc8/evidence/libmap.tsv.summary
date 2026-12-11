@@ -1,11 +1,11 @@
-libcmt.lib + libcpmt.lib functions (sp1): 8540, of which our image links 0 (no linker map: /Users/jaenster/code/re/diablo2/d2-surveys/naming/wt-oracle/asm_matching/msvc8/build-exe/d2recon-vc8.map)
-original functions the funcmap leaves unpaired: 883 (146234 bytes)
+libcmt.lib + libcpmt.lib functions (sp1): 8540, of which our image links 0 (no linker map: /Users/jaenster/code/re/diablo2/oracle/lanes/r24/wt-names/asm_matching/msvc8/build-exe/d2recon-vc8.map)
+original functions the funcmap leaves unpaired: 875 (146094 bytes)
 paired with a library function: 632 (127333 bytes), of which our image links 0
   lib-exact     512
   lib-order      81
   lib-similar    39
   lib-votes       0
-still unpaired: 244 (18901 bytes)
+still unpaired: 236 (18761 bytes)
   among the library code (00681a48..006b00a0): 174 (18352 bytes)
   import thunks (jmp [__imp_X], made by the linker): 53 (318 bytes)
-  elsewhere: 17 (231 bytes)
+  elsewhere: 9 (91 bytes)
