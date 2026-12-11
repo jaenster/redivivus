@@ -690,7 +690,16 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->pNpcMessages = A1Q3::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nQuestIdReal = QUEST_ToolsOfTheTrade;
+#if defined(_WIN64) || defined(__x86_64__) || defined(__aarch64__)
+    // A5Q3's CheckPlayerHasScrollOfResistance sets its found-flag through this block at the A5Q3
+    // offset, past the end (1.14d does it too). 32-bit keeps the original 0xA4 block and the stray
+    // write; 64-bit pads the block to cover that byte, so the write stays inside memory it owns
+    // instead of landing on the heap. Nothing reads the byte here, as on 32-bit.
+    const size_t nA1Q3BlockSize = offsetof(D2QuestDataA5Q3Strc, bScrollOfResistanceFound) + 1 > sizeof(D2QuestDataA1Q3Strc) ? offsetof(D2QuestDataA5Q3Strc, bScrollOfResistanceFound) + 1 : sizeof(D2QuestDataA1Q3Strc);
+    D2QuestDataA1Q3Strc* pQuestSpecificData = (D2QuestDataA1Q3Strc*)D2_ALLOC_POOL_AT(pSVar1->pMemoryPool, nA1Q3BlockSize, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q3.cpp", 0x3ae);
+#else
     D2QuestDataA1Q3Strc* pQuestSpecificData = D2_NEW_POOL_AT(pSVar1->pMemoryPool, D2QuestDataA1Q3Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q3.cpp", 0x3ae);
+#endif
     pQuestData->pQuestSpecificData.pA1Q3 = pQuestSpecificData;
     pQuestData->nStateFlag = 0;
     pQuestData->fpStatusFilter = StatusFilter;
