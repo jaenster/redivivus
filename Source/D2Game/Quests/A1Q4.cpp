@@ -32,6 +32,20 @@ using ::D2Common::Units::GetClassIdInline;
 
 static_assert(sizeof(void*) != 4 || sizeof(::D2QuestDataA1Q4Strc) == 0x1bc, "D2_NEW_AT(D2QuestDataA1Q4Strc): the 32-bit layout must be the 0x1bc bytes 1.14d allocates");
 
+// The first 0x24 bytes of the A1Q4 block: the stone order, the stones operated so far and the GUID
+// of each stone as it is operated. D2QuestDataA1Q4Strc does not describe this range (its sSub starts
+// at 0x18, inside the GUIDs), so the Cairn Stones code reads it through this view. No pointer in it,
+// so it is the same on every target.
+struct D2QuestDataA1Q4StonesStrc {
+    /* 0x00 */ int16_t aStones[5];
+    /* 0x0A */ uint16_t field_0x0A;
+    /* 0x0C */ uint16_t nStoneIndex;
+    /* 0x0E */ uint16_t field_0x0E;
+    /* 0x10 */ int32_t nStoneGUIDs[5];
+};
+static_assert(sizeof(D2QuestDataA1Q4StonesStrc) == 0x24 && offsetof(D2QuestDataA1Q4StonesStrc, nStoneIndex) == 0x0c && offsetof(D2QuestDataA1Q4StonesStrc, nStoneGUIDs) == 0x10, "D2QuestDataA1Q4StonesStrc: the 1.14d offsets");
+static_assert(offsetof(::D2QuestDataA1Q4Strc, sSub) == 0x18, "D2QuestDataA1Q4Strc: no pointer before sSub, so it sits at 0x18 on every target");
+
 
 #ifndef RECON_FPTD_fpExecuteOnUnitFunction
 #define RECON_FPTD_fpExecuteOnUnitFunction
@@ -713,12 +727,8 @@ void __fastcall CallbackUnknown1(D2QuestDataStrc * pQuestData, D2QuestArgStrc * 
 // nStoneIndex to 0. Called lazily the first time the puzzle is touched (bStonesRolled).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
 // 1.14d mac: 0021a374
-void __fastcall RollStonesOrder(D2QuestDataA1Q4Strc * pQuestSpecificData) {
-    // The stone order (aStones, nStoneIndex, the stone GUIDs at 0x10) sits in the first 0x24 bytes
-    // of the A1Q4 object, which the A1Q4 struct does not describe; that range has no pointer, so the
-    // sub-struct view at the object base is the same on every arch. Every field past it is read
-    // through pA1Q4->sSub, which moves with the struct.
-    D2QuestDataA1Q4SubStrc* pSubData = (D2QuestDataA1Q4SubStrc*)((D2QuestDataStrc*)pQuestSpecificData)->pQuestSpecificData.pA1Q4;
+void __fastcall RollStonesOrder(D2QuestDataStrc * pQuestData) {
+    D2QuestDataA1Q4StonesStrc* pSubData = (D2QuestDataA1Q4StonesStrc*)pQuestData->pQuestSpecificData.pA1Q4;
     memset(pSubData->aStones, 0, sizeof(pSubData->aStones));
     pSubData->nStoneIndex = 0;
     int aStoneClassIds[5];
@@ -729,13 +739,13 @@ void __fastcall RollStonesOrder(D2QuestDataA1Q4Strc * pQuestSpecificData) {
     aStoneClassIds[4] = 0x15;
     int nStonesPlaced = 0;
     int nStoneSlots = 5;
-    D2SeedStrc* pSeed = GetQuestControlSeed(pQuestSpecificData->pGame);
+    D2SeedStrc* pSeed = GetQuestControlSeed(pQuestData->pGame);
     do {
       uint32_t nSlot = D2_SeedRoll(pSeed) % nStoneSlots;
       if (!pSubData->aStones[nSlot]) {
         char szDebugBuf[80];
         sprintf(szDebugBuf, "stone %d is class %d", nSlot, aStoneClassIds[nStonesPlaced]);
-        DebugPrint(pQuestSpecificData->pGame, szDebugBuf, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x531);
+        DebugPrint(pQuestData->pGame, szDebugBuf, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x531);
         pSubData->aStones[nSlot] = (int16_t)aStoneClassIds[nStonesPlaced];
         nStonesPlaced++;
       }
@@ -1158,11 +1168,10 @@ BOOL __fastcall OperateFuncActivateCairnStone(D2ObjectOperateFnArg * pOperation)
     }
 
     D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4;
-    // The stone order and the five stone GUIDs (from nUnitGUID at 0x10) sit at the object base; see RollStonesOrder.
-    D2QuestDataA1Q4SubStrc* pSubData = (D2QuestDataA1Q4SubStrc*)pA1Q4Data;
+    D2QuestDataA1Q4StonesStrc* pSubData = (D2QuestDataA1Q4StonesStrc*)pA1Q4Data;
     if (!pA1Q4Data->sSub.bStoneOrderRolled) {
       pA1Q4Data->sSub.bStoneOrderRolled = true;
-      RollStonesOrder((D2QuestDataA1Q4Strc*)pQuestData);
+      RollStonesOrder(pQuestData);
     }
 
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker);
@@ -1220,7 +1229,7 @@ BOOL __fastcall OperateFuncActivateCairnStone(D2ObjectOperateFnArg * pOperation)
       return 0;
     }
 
-    (&pSubData->nUnitGUID)[pSubData->nStoneIndex] = GetGUIDInline(pOperation->sArg.pVictim);
+    pSubData->nStoneGUIDs[pSubData->nStoneIndex] = GetGUIDInline(pOperation->sArg.pVictim);
     pSubData->nStoneIndex++;
     if (pOperation->sArg.pVictim && UnitGetMode(pOperation->sArg.pVictim) != eD2ObjectAnimMode_ns::Neutral) {
       return 0;
@@ -1257,7 +1266,7 @@ BOOL __fastcall OperateFuncActivateCairnStone(D2ObjectOperateFnArg * pOperation)
     ptStonePos.y = 0;
     for (int i = 0; i < 5; i++) {
       if (pSubData->aStones[i] == 0x15) {
-        D2UnitStrc* pStone = UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_OBJECT, (&pSubData->nUnitGUID)[i]);
+        D2UnitStrc* pStone = UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_OBJECT, pSubData->nStoneGUIDs[i]);
         if (pStone && UnitGetClass(pStone) == 0x15) {
           D2Common::Units::GetCoords(pStone, &ptStonePos);
         }
@@ -1372,15 +1381,15 @@ BOOL __fastcall OperateFuncActivateInifussTree(D2ObjectOperateFnArg * pOperation
 void __fastcall SendStonesOrderToClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     int i;
     D2SCmdQuestDataStrc sPacket;
-    D2QuestDataA1Q4SubStrc* pSubData;
-    D2QuestDataA1Q4Strc* pQuestSpecificData = (D2QuestDataA1Q4Strc*)GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSearchForCain);
-    if (pQuestSpecificData) {
+    D2QuestDataA1Q4StonesStrc* pSubData;
+    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSearchForCain);
+    if (pQuestData) {
       D2ClientStrc* pClient;
-      D2QuestDataA1Q4Strc* pA1Q4Data = ((D2QuestDataStrc*)pQuestSpecificData)->pQuestSpecificData.pA1Q4;
-      pSubData = (D2QuestDataA1Q4SubStrc*)pA1Q4Data;
+      D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4;
+      pSubData = (D2QuestDataA1Q4StonesStrc*)pA1Q4Data;
       if (!pA1Q4Data->sSub.bStoneOrderRolled) {
         pA1Q4Data->sSub.bStoneOrderRolled = true;
-        RollStonesOrder(pQuestSpecificData);
+        RollStonesOrder(pQuestData);
       }
 
       sPacket.nPacketId = 'P';

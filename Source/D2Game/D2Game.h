@@ -1424,7 +1424,7 @@ struct D2QuestDataA1Q4SubStrc {
 #define D2_DEFINED_D2QuestDataA1Q4Strc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA1Q4Strc {
     /* 0x000 */ uint32_t nQuestStep; // Current quest progression step
-    /* 0x004 */ struct SGAMEDATA * pGame; // Pointer to game instance
+    /* 0x004 */ int32_t field_0x04; // stone order [2..3], not a pointer (RollStonesOrder takes the quest, not this block)
     /* 0x008 */ uint8_t field_0x08;
     /* 0x009 */ bool bCainSaved; // Cain has been rescued
     /* 0x00A */ uint8_t field_0x0A;

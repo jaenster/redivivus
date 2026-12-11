@@ -128,7 +128,7 @@ void __fastcall CallbackUnknown1(struct D2QuestDataStrc * pQuestData, struct D2Q
 // sub-struct aStones[5] with distinct stone classIds in random sequence and resets
 // nStoneIndex to 0. Called lazily the first time the puzzle is touched (bStonesRolled).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
-void __fastcall RollStonesOrder(struct D2QuestDataA1Q4Strc * pQuestSpecificData);
+void __fastcall RollStonesOrder(struct D2QuestDataStrc * pQuestData);
 // A1Q4 — SetRescueTrigger: stores the rescued-Cain trigger unit GUID into the
 // quest sub-struct (or -1 if none) and sets the rescue-armed flag (0x31). Setter only.
 void __fastcall SetRescueTrigger(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
