@@ -6,7 +6,7 @@
 #include "Source/D2Win/D2Win.h"
 #include "Source/D2Win/DC6.h"
 #include "Source/D2Win/DC6Block.h"
-#include "3rdparty/crashy/Report.h"
+#include "3rdparty/crashy/include/crashy/crashy.h"
 #include "Source/Storm/Storm.h"
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Bnclient/BnSend.h"

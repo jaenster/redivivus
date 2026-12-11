@@ -1,0 +1,207 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "3rdparty/crashy/src/win/BlizzardError.cpp",
+  "functions": [
+    {
+      "name": "IsDebuggerPresent",
+      "address": "004013a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004013a0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "IsDebuggerPresent"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "3551b64a"
+    },
+    {
+      "name": "TerminateProcess",
+      "address": "004013c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004013c0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "TerminateProcess"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "ee9d5cc0",
+      "paramStorage": [
+        [
+          "uExitCode",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "GetThreadCount",
+      "address": "004013d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004013d0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "GetThreadCount",
+        "memset",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "PROCESSENTRY32W"
+      ],
+      "dh": "d767e2bb"
+    },
+    {
+      "name": "GetStackAddresses",
+      "address": "00401480",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401480"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "GetStackAddresses"
+      ],
+      "usedTypes": [
+        "_MEMORY_BASIC_INFORMATION",
+        "uint8_t"
+      ],
+      "dh": "dd4670a6",
+      "paramStorage": [
+        [
+          "ppStackBase",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pAddress",
+          "EAX:4"
+        ],
+        [
+          "ppStackTop",
+          "EBX:4"
+        ]
+      ]
+    },
+    {
+      "name": "GetThreadStackInfo",
+      "address": "00401540",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401540"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "GetThreadStackInfo",
+        "GetStackAddresses",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "CONTEXT",
+        "uint32_t"
+      ],
+      "dh": "58a47ee0",
+      "paramStorage": [
+        [
+          "pnStackTop",
+          "ECX:4"
+        ],
+        [
+          "dwThreadId",
+          "EDX:4"
+        ],
+        [
+          "pStackSize",
+          "Stack[0x4]:4"
+        ],
+        [
+          "ppEsp",
+          "EDI:4"
+        ]
+      ]
+    },
+    {
+      "name": "GetThreadName",
+      "address": "00401640",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401640"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "GetThreadName",
+        "strncpy_s"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "2d996b15",
+      "paramStorage": [
+        [
+          "wThreadId",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pBuffer",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "GetMainThreadId",
+      "address": "00401680",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401680"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "GetMainThreadId"
+      ],
+      "usedTypes": [],
+      "paramStorage": []
+    },
+    {
+      "name": "GetCurrentThreadId",
+      "address": "00401690",
+      "lines": [],
+      "namespace": "Fog::_3rdparty::crashy"
+    },
+    {
+      "name": "StaticInitS_mainThread",
+      "address": "006ca6f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca6f0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "StaticInitS_mainThread"
+      ],
+      "dh": "5aac6b3a"
+    }
+  ]
+}

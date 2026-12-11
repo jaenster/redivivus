@@ -4,7 +4,7 @@
 #include "Source/D2Client/ButtonWrapper.h"
 #include "Source/D2Client/UI/Button/ButtonImplementation.h"
 #include "Source/D2Client/UI/EscMenu.h"
-#include "3rdparty/crashy/Report.h"
+#include "3rdparty/crashy/include/crashy/crashy.h"
 #include "Source/Storm/Storm.h"
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Bnclient/BnSend.h"

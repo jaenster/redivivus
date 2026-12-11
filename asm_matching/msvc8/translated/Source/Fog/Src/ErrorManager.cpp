@@ -2,8 +2,8 @@
 
 #include "Source/Fog/Src/ErrorManager.h"
 #include "Source/D2Lang/StrTable/strtable.h"
-#include "3rdparty/crashy/crashyRoot.h"
-#include "3rdparty/crashy/Report.h"
+#include "3rdparty/crashy/src/Utils.h"
+#include "3rdparty/crashy/include/crashy/crashy.h"
 #include "Source/Fog/Debug.h"
 #include "Source/Fog/File.h"
 #include "Source/Fog/Memory.h"

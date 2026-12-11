@@ -1,0 +1,658 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "3rdparty/crashy/src/win/DebugHelp.cpp",
+  "functions": [
+    {
+      "name": "SYSTEM_EnterCriticalSection",
+      "address": "00401a40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401a40"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "SYSTEM_EnterCriticalSection"
+      ],
+      "usedTypes": [
+        "LPCRITICAL_SECTION"
+      ],
+      "dh": "0a8db65c",
+      "paramStorage": [
+        [
+          "lpCriticalSection",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "LeaveCriticalSection_System",
+      "address": "00401a60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401a60"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "LeaveCriticalSection_System"
+      ],
+      "dh": "edccac54"
+    },
+    {
+      "name": "DebuggerSetThreadName",
+      "address": "00401a70",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401a70"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "DebuggerSetThreadName"
+      ],
+      "usedTypes": [
+        "EH4_EXCEPTION_REGISTRATION",
+        "THREADNAME_INFO"
+      ],
+      "dh": "cac4e6d0"
+    },
+    {
+      "name": "LoadLibrary",
+      "address": "00401b00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401b00"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "LoadLibrary"
+      ],
+      "dh": "f71367be"
+    },
+    {
+      "name": "UnloadLibrary",
+      "address": "00401c80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401c80"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "UnloadLibrary"
+      ],
+      "dh": "55595b0a"
+    },
+    {
+      "name": "LoadSymbols",
+      "address": "00401cb0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401cb0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "LoadSymbols",
+        "__security_check_cookie",
+        "strrchr",
+        "strncpy_s"
+      ],
+      "dh": "71ae2bb6"
+    },
+    {
+      "name": "UnloadSymbols",
+      "address": "00401dd0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401dd0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "UnloadSymbols"
+      ],
+      "dh": "27315543"
+    },
+    {
+      "name": "EnumerateModules",
+      "address": "004021d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004021d0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "EnumerateModules",
+        "LoadLibrary"
+      ],
+      "usedTypes": [
+        "pfnEHHandlerRoutine"
+      ],
+      "dh": "d7204888",
+      "paramStorage": [
+        [
+          "pfnModuleCallback",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pUserContext",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SymSetSearchPath",
+      "address": "00402280",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402280"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "SymSetSearchPath",
+        "strncpy_s",
+        "LoadLibrary",
+        "LoadSymbols"
+      ],
+      "usedTypes": [
+        "pfnEHHandlerRoutine"
+      ],
+      "dh": "3357f5f1",
+      "paramStorage": [
+        [
+          "szSearchPath",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "SymFindFileInPathProc",
+      "address": "00402370",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402370"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "SymFindFileInPathProc"
+      ],
+      "dh": "bf7234d0",
+      "paramStorage": [
+        [
+          "szFileName",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pContext",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SymFindFileInPath",
+      "address": "00402380",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402380"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "SymFindFileInPath",
+        "LoadLibrary",
+        "LoadSymbols"
+      ],
+      "usedTypes": [
+        "pfnEHHandlerRoutine",
+        "uint32_t"
+      ],
+      "dh": "4aabc780",
+      "paramStorage": [
+        [
+          "pfnFindCallback",
+          "ECX:4"
+        ],
+        [
+          "szSearchPath",
+          "Stack[0x4]:4"
+        ],
+        [
+          "szFileName",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nId",
+          "Stack[0xc]:4"
+        ],
+        [
+          "dwTimestamp",
+          "Stack[0x10]:4"
+        ],
+        [
+          "nThree",
+          "Stack[0x14]:4"
+        ],
+        [
+          "dwFlags",
+          "Stack[0x18]:4"
+        ],
+        [
+          "szFoundFile",
+          "Stack[0x1c]:4"
+        ],
+        [
+          "pUserContext",
+          "Stack[0x20]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SymLoadModule64",
+      "address": "00402460",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402460"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "SymLoadModule64",
+        "LoadLibrary",
+        "LoadSymbols"
+      ],
+      "usedTypes": [
+        "pfnEHHandlerRoutine",
+        "uint32_t"
+      ],
+      "dh": "49d139f0",
+      "paramStorage": [
+        [
+          "hFile",
+          "Stack[0x4]:4"
+        ],
+        [
+          "szImageName",
+          "Stack[0x8]:4"
+        ],
+        [
+          "szModuleName",
+          "Stack[0xc]:4"
+        ],
+        [
+          "dwBaseOfDll",
+          "Stack[0x10]:4"
+        ],
+        [
+          "dwSizeOfDll",
+          "Stack[0x14]:4"
+        ],
+        [
+          "dwBaseHigh",
+          "Stack[0x18]:4"
+        ]
+      ]
+    },
+    {
+      "name": "SymUnloadModule64",
+      "address": "00402530",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402530"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "SymUnloadModule64",
+        "LoadLibrary",
+        "LoadSymbols"
+      ],
+      "usedTypes": [
+        "pfnEHHandlerRoutine",
+        "uint32_t"
+      ],
+      "dh": "86edbf70",
+      "paramStorage": [
+        [
+          "dwBaseOfDll",
+          "Stack[0x4]:4"
+        ],
+        [
+          "dwBaseHigh",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "StackWalk64",
+      "address": "004025f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004025f0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "StackWalk64",
+        "LoadLibrary",
+        "LoadSymbols"
+      ],
+      "usedTypes": [
+        "pfnEHHandlerRoutine"
+      ],
+      "dh": "24b8646d",
+      "paramStorage": [
+        [
+          "hThread",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pStackFrame",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pContextRecord",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
+      "name": "MiniDumpThreadWrite",
+      "address": "004026d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004026d0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "MiniDumpThreadWrite"
+      ],
+      "usedTypes": [
+        "D2CrashDumpRequestStrc",
+        "MINIDUMP_EXCEPTION_INFORMATION",
+        "_EXCEPTION_POINTERS *",
+        "pfnEHHandlerRoutine",
+        "uint32_t"
+      ],
+      "dh": "715ae0e4"
+    },
+    {
+      "name": "MiniDumpThreadProc",
+      "address": "004027c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004027c0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "MiniDumpThreadProc",
+        "DebuggerSetThreadName",
+        "MiniDumpThreadWrite",
+        "SetEvent"
+      ],
+      "dh": "7b7220cc",
+      "paramStorage": [
+        [
+          "lpThreadParam",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "WriteMiniDump",
+      "address": "00402820",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402820"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "WriteMiniDump",
+        "__security_check_cookie",
+        "LoadLibrary",
+        "SetEvent"
+      ],
+      "usedTypes": [
+        "D2CrashDumpRequestStrc",
+        "WCHAR",
+        "_EXCEPTION_POINTERS",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "b451183d",
+      "paramStorage": [
+        [
+          "szDumpPath",
+          "ECX:4"
+        ],
+        [
+          "pExceptionPtrs",
+          "EDX:4"
+        ],
+        [
+          "nEventHandle",
+          "Stack[0x4]:4"
+        ],
+        [
+          "dwThreadId",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "Initialize",
+      "address": "00402980",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402980"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "Initialize"
+      ],
+      "dh": "79516405"
+    },
+    {
+      "name": "Terminate",
+      "address": "004029f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004029f0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp"
+    },
+    {
+      "name": "IsLoaded",
+      "address": "00402a80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402a80"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "IsLoaded"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "392ed8ac"
+    },
+    {
+      "name": "GetDbgHelpModuleAddress",
+      "address": "00402a90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402a90"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "GetDbgHelpModuleAddress"
+      ],
+      "usedTypes": [
+        "_MODULEINFO"
+      ],
+      "dh": "98dcda0f",
+      "paramStorage": [
+        [
+          "ppBaseOfDll",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pdwSizeOfImage",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "PurgeSymbols",
+      "address": "00402ae0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402ae0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp",
+      "calledFunctions": [
+        "PurgeSymbols"
+      ],
+      "usedTypes": [
+        "pfnEHHandlerRoutine"
+      ],
+      "dh": "257d6566"
+    },
+    {
+      "name": "SetProcessHandle",
+      "address": "00402b50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402b50"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::NDebugHelp"
+    },
+    {
+      "name": "_ehhandler$?PurgeSymbols@NDebugHelp@crashy@_3rdparty@Fog@@YGXXZ",
+      "address": "006ca575",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca575"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?MiniDumpThreadWrite@NDebugHelp@crashy@_3rdparty@Fog@@YGXXZ",
+      "address": "006ca595",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca595"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?EnumerateModules@NDebugHelp@crashy@_3rdparty@Fog@@YG_NPAX0@Z",
+      "address": "006ca5b5",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca5b5"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?StackWalk64@NDebugHelp@crashy@_3rdparty@Fog@@YG_NPAX00@Z",
+      "address": "006ca5d5",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca5d5"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?SymUnloadModule64@NDebugHelp@crashy@_3rdparty@Fog@@YGIII@Z",
+      "address": "006ca5f5",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca5f5"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?SymLoadModule64@NDebugHelp@crashy@_3rdparty@Fog@@YG_KPAXPAD1III@Z",
+      "address": "006ca615",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca615"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?SymFindFileInPath@NDebugHelp@crashy@_3rdparty@Fog@@YIHPAXHPAD10III10@Z",
+      "address": "006ca635",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca635"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?SymSetSearchPath@NDebugHelp@crashy@_3rdparty@Fog@@YIHPAD@Z",
+      "address": "006ca655",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca655"
+        }
+      ],
+      "namespace": ""
+    }
+  ]
+}

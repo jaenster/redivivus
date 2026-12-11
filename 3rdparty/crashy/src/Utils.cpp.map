@@ -1,0 +1,189 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "3rdparty/crashy/src/Utils.cpp",
+  "functions": [
+    {
+      "name": "FileDirname",
+      "address": "00403fa0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00403fa0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::internal",
+      "calledFunctions": [
+        "FileDirname",
+        "strrchr",
+        "strlcpy"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "978916cf",
+      "paramStorage": [
+        [
+          "szDest",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nDestSize",
+          "EBX:4"
+        ],
+        [
+          "szSrcPath",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "FileBasename",
+      "address": "00404010",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404010"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::internal",
+      "calledFunctions": [
+        "FileBasename",
+        "strrchr"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "1f4f4c14",
+      "paramStorage": [
+        [
+          "szDest",
+          "Stack[0x4]:4"
+        ],
+        [
+          "szSrcPath",
+          "EAX:4"
+        ],
+        [
+          "nDestSize",
+          "EBX:4"
+        ]
+      ]
+    },
+    {
+      "name": "PathAppend",
+      "address": "004040b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004040b0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::internal",
+      "calledFunctions": [
+        "PathAppend",
+        "strlcpy"
+      ],
+      "dh": "241329e7",
+      "paramStorage": [
+        [
+          "szPath",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "Unknown1",
+      "address": "00404100",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404100"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "Unknown1",
+        "wcsrchr"
+      ],
+      "usedTypes": [
+        "wchar_t"
+      ],
+      "dh": "9f32c9bf",
+      "paramStorage": [
+        [
+          "szString",
+          "ECX:4"
+        ],
+        [
+          "wChar",
+          "AX:2"
+        ]
+      ]
+    },
+    {
+      "name": "strlcpy",
+      "address": "00404110",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404110"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::internal",
+      "calledFunctions": [
+        "strlcpy"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "d7b8b7d4",
+      "paramStorage": [
+        [
+          "nDestSize",
+          "ECX:4"
+        ],
+        [
+          "szDest",
+          "EDX:4"
+        ],
+        [
+          "szSrc",
+          "EDI:4"
+        ]
+      ]
+    },
+    {
+      "name": "strlcat",
+      "address": "00404150",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404150"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::internal",
+      "calledFunctions": [
+        "strlcat"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "49aa5334",
+      "paramStorage": [
+        [
+          "szDest",
+          "ECX:4"
+        ],
+        [
+          "nDestSize",
+          "EAX:4"
+        ],
+        [
+          "szSrc",
+          "Stack[0x4]:4"
+        ]
+      ]
+    }
+  ]
+}

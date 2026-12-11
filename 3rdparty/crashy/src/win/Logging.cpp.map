@@ -1,0 +1,240 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "3rdparty/crashy/src/win/Logging.cpp",
+  "functions": [
+    {
+      "name": "GUID",
+      "address": "00402b80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402b80"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::GUID",
+      "calledFunctions": [
+        "Constructor"
+      ],
+      "dh": "9bd7853a",
+      "paramStorage": [
+        [
+          "pStruct",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "Zero",
+      "address": "00402ba0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402ba0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::GUID",
+      "calledFunctions": [
+        "Zero"
+      ],
+      "dh": "e5d5ef96",
+      "paramStorage": [
+        [
+          "pStruct",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "sModuleCompareProc",
+      "address": "00402c10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402c10"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "sModuleCompareProc"
+      ],
+      "dh": "45ef80b3",
+      "paramStorage": [
+        [
+          "pLeft",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pRight",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "CONTAINER_InitializeBuffer",
+      "address": "00403040",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00403040"
+        }
+      ],
+      "namespace": "Fog::File",
+      "calledFunctions": [
+        "CONTAINER_InitializeBuffer"
+      ],
+      "usedTypes": [
+        "CONTAINER_TypeInitialValue",
+        "int32_t"
+      ],
+      "dh": "466756ff",
+      "paramStorage": [
+        [
+          "pBuffer",
+          "Stack[0x4]:4"
+        ],
+        [
+          "nTypeSize",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nBufferSize",
+          "Stack[0xc]:4"
+        ],
+        [
+          "fpInitValueCallback",
+          "Stack[0x10]:4"
+        ]
+      ]
+    },
+    {
+      "name": "LogStackTrace",
+      "address": "00403070",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00403070"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "LogStackTrace",
+        "StackTrace",
+        "LogStackFrames"
+      ],
+      "usedTypes": [
+        "D2CrashFrameStrc",
+        "Report",
+        "fnCrashOutputLine",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "852f149b",
+      "paramStorage": [
+        [
+          "dwThreadId",
+          "ECX:4"
+        ],
+        [
+          "pContext",
+          "EDX:4"
+        ],
+        [
+          "pOutputCallback",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pReport",
+          "Stack[0x8]:4"
+        ],
+        [
+          "bIncludeThreadName",
+          "Stack[0xc]:1"
+        ],
+        [
+          "bIncludeStackInfo",
+          "Stack[0x10]:1"
+        ],
+        [
+          "nMaxFrames",
+          "Stack[0x14]:4"
+        ]
+      ]
+    },
+    {
+      "name": "LogThreadRegisters",
+      "address": "004032f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004032f0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "LogThreadRegisters",
+        "GetThreadContext",
+        "__snprintf_s",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "CONTEXT",
+        "CRASH_DumpRegisters_Slotm6e",
+        "Report",
+        "fnCrashOutputLine",
+        "uint32_t"
+      ],
+      "dh": "b296e3a4",
+      "paramStorage": [
+        [
+          "dwThreadId",
+          "ECX:4"
+        ],
+        [
+          "pOutputCallback",
+          "EDX:4"
+        ],
+        [
+          "pReport",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "LogAllThreads",
+      "address": "00403a20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00403a20"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "LogAllThreads",
+        "LogStackTrace"
+      ],
+      "usedTypes": [
+        "Report",
+        "THREADENTRY",
+        "fnCrashOutputLine",
+        "uint32_t"
+      ],
+      "dh": "aef6e267",
+      "paramStorage": [
+        [
+          "pOutputCallback",
+          "ECX:4"
+        ],
+        [
+          "pReport",
+          "EDX:4"
+        ],
+        [
+          "dwSkipThreadId",
+          "Stack[0x4]:4"
+        ]
+      ]
+    }
+  ]
+}

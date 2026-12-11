@@ -5,7 +5,7 @@
 
 #include "3rdparty/crashy/crashy.globals.h"
 #include "Source/D2Headers/d2_platform.h"
-#include "3rdparty/crashy/Report.h"
+#include "3rdparty/crashy/include/crashy/crashy.h"
 
 namespace Storm { namespace Source { namespace SFile {
 extern uint8_t RTTI_Type_Descriptor;

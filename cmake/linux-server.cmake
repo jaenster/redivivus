@@ -40,10 +40,12 @@ foreach(m IN LISTS D2_LINUX_SERVER_MODULES)
         list(APPEND _srv_sources "${CMAKE_SOURCE_DIR}/Source/globals/${m}.cpp")
     endif()
     if(m STREQUAL "Fog")
-        # 3rdparty/crashy/crashyRoot.cpp is one 1.14d object: crashy's report file and process calls
-        # (Windows only; 3rdparty/modernstubs stands in) and the Fog crash, symbol and file helpers that
-        # share the object with them, which every build needs.
-        list(APPEND _srv_sources "${CMAKE_SOURCE_DIR}/3rdparty/crashy/crashyRoot.cpp")
+        # crashy's source files (3rdparty/crashy/src): its report file and process calls (Windows only;
+        # 3rdparty/modernstubs stands in) and the Fog crash, symbol and file helpers that sit among them,
+        # which every build needs.
+        foreach(_crashy_unit inspectorreport win/BlizzardError BlizzardError win/DebugHelp win/Logging win/Exception Utils win/Utils win/Context win/Module win/StackTrace)
+            list(APPEND _srv_sources "${CMAKE_SOURCE_DIR}/3rdparty/crashy/src/${_crashy_unit}.cpp")
+        endforeach()
     endif()
     add_library(d2srv_${m} STATIC EXCLUDE_FROM_ALL ${_srv_sources})
     d2_linux_server_setup(d2srv_${m})

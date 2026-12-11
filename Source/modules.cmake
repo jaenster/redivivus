@@ -29,7 +29,7 @@ set(D2_MODULE_crashy_KIND "3rdparty")
 set(D2_MODULE_crashy_DEPENDS Fog Storm)
 set(D2_MODULE_crashy_IMPORTS Fog Storm)
 set(D2_MODULE_crashy_LOADS )
-set(D2_MODULE_crashy_PUBLIC "3rdparty/crashy/crashy.h")
+set(D2_MODULE_crashy_PUBLIC "3rdparty/crashy/include/crashy/crashy.h")
 set(D2_MODULE_crashy_SEES crashy Fog Storm D2Hell D2Headers Redivivus)
 set(D2_MODULE_crashy_EXCEPTIONS )
 set(D2_MODULE_crashy_STRICT OFF)
@@ -37,7 +37,17 @@ set(D2_MODULE_crashy_GENERATED ON)
 set(D2_MODULE_crashy_DATA "Source/globals/crashy.cpp")
 set(D2_MODULE_crashy_UNIT_ORDER "original-address")
 set(D2_MODULE_crashy_UNITS
-    3rdparty/crashy/crashyRoot.cpp  # 00401000 (outside the module's runs), 4 runs
+    3rdparty/crashy/src/inspectorreport.cpp  # 00401000
+    3rdparty/crashy/src/win/BlizzardError.cpp  # 004013a0
+    3rdparty/crashy/src/BlizzardError.cpp  # 004016a0
+    3rdparty/crashy/src/win/DebugHelp.cpp  # 00401a40
+    3rdparty/crashy/src/win/Logging.cpp  # 00402b60
+    3rdparty/crashy/src/win/Exception.cpp  # 00403ac0
+    3rdparty/crashy/src/Utils.cpp  # 00403fa0
+    3rdparty/crashy/src/win/Utils.cpp  # 004041d0
+    3rdparty/crashy/src/win/Context.cpp  # 00404660
+    3rdparty/crashy/src/win/Module.cpp  # 004046d0
+    3rdparty/crashy/src/win/StackTrace.cpp  # 00405060
 )
 
 # Fog -> Storm (import): 1.13d Fog import table: 32 symbol(s) from Storm; also in 1.13c, 1.10f

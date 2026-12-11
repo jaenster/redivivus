@@ -19,7 +19,7 @@
 #include "Redivivus/d2_trace.h"
 #include "Source/Fog/Src/LogManager.h"
 #include "Source/Storm/Source/SSystem.h"
-#include "3rdparty/crashy/crashyRoot.h"
+#include "3rdparty/crashy/src/Utils.h"
 #include "Source/D2Hell/D2HellRoot.h"
 #include "Source/D2CMP/Src/CelCmp.h"
 #include "Source/D2Common/Drlg/Preset.h"

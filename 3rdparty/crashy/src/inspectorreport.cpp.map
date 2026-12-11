@@ -1,0 +1,299 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "3rdparty/crashy/src/inspectorreport.cpp",
+  "functions": [
+    {
+      "name": "localtime_s",
+      "address": "00401000",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401000"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "localtime_s",
+        "_localtime64_s"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "a7ff6474",
+      "paramStorage": [
+        [
+          "pLocalTime",
+          "ECX:4"
+        ],
+        [
+          "pTime",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "time",
+      "address": "00401010",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401010"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "time"
+      ],
+      "usedTypes": [],
+      "paramStorage": []
+    },
+    {
+      "name": "set_errors_directory",
+      "address": "00401020",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401020"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::Report",
+      "calledFunctions": [
+        "set_errors_directory"
+      ],
+      "dh": "1b89d9ef",
+      "paramStorage": [
+        [
+          "pSrc",
+          "EDI:4"
+        ]
+      ]
+    },
+    {
+      "name": "Report",
+      "address": "00401070",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401070"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::Report",
+      "calledFunctions": [
+        "Constructor"
+      ],
+      "usedTypes": [
+        "Report"
+      ],
+      "dh": "dbeb0f8e",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ]
+      ]
+    },
+    {
+      "name": "`scalar deleting dtor`",
+      "address": "00401090",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401090"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::Report",
+      "calledFunctions": [
+        "ScalarDeletingDestructor",
+        "fclose",
+        "OperatorDeleteShim"
+      ],
+      "usedTypes": [
+        "Report",
+        "uint32_t"
+      ],
+      "dh": "b7737b2f",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "nFlags",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "~Report",
+      "address": "004010d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004010d0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::Report",
+      "calledFunctions": [
+        "Destructor",
+        "fclose"
+      ],
+      "usedTypes": [
+        "Report"
+      ],
+      "dh": "a2503255",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ]
+      ]
+    },
+    {
+      "name": "open",
+      "address": "00401100",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401100"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::Report",
+      "calledFunctions": [
+        "open",
+        "_time64",
+        "_localtime64_s",
+        "GetTempDir",
+        "PathAppend",
+        "snprintf",
+        "MakeDir",
+        "FileOpen"
+      ],
+      "usedTypes": [
+        "FILE",
+        "Report",
+        "__time64_t",
+        "int8_t"
+      ],
+      "dh": "ffcfc44c",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ],
+        [
+          "szFileName",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "close",
+      "address": "004011f0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004011f0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::Report",
+      "calledFunctions": [
+        "close",
+        "fclose"
+      ],
+      "usedTypes": [
+        "Report",
+        "int8_t"
+      ],
+      "dh": "d6c55b8c",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ]
+      ]
+    },
+    {
+      "name": "is_open",
+      "address": "00401210",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401210"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::Report",
+      "calledFunctions": [
+        "is_open"
+      ],
+      "usedTypes": [
+        "Report"
+      ],
+      "dh": "610c43b5",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4 (auto)"
+        ]
+      ]
+    },
+    {
+      "name": "add_attachment",
+      "address": "00401220",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401220"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::Report",
+      "calledFunctions": [
+        "add_attachment",
+        "__security_check_cookie",
+        "FileBasename",
+        "FileCopy"
+      ],
+      "usedTypes": [
+        "Report",
+        "char[1024]",
+        "int8_t",
+        "uint32_t"
+      ],
+      "dh": "bdc0e3e7",
+      "paramStorage": [
+        [
+          "pThis",
+          "ECX:4"
+        ],
+        [
+          "szPath",
+          "Stack[0x4]:4"
+        ],
+        [
+          "bCopyToReportDir",
+          "Stack[0x8]:1"
+        ]
+      ]
+    },
+    {
+      "name": "printf",
+      "address": "00401380",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401380"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::Report",
+      "calledFunctions": [
+        "printf",
+        "vfprintf"
+      ],
+      "usedTypes": [
+        "Report",
+        "int32_t"
+      ],
+      "dh": "0a043940"
+    }
+  ]
+}

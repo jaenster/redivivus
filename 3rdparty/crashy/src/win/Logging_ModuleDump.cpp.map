@@ -1,0 +1,184 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "3rdparty/crashy/src/win/Logging_ModuleDump.cpp",
+  "functions": [
+    {
+      "name": "FormatModuleDebugInfo",
+      "address": "00402c60",
+      "lines": [
+        {
+          "line": 24,
+          "address": "00402c60"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "FormatModuleDebugInfo",
+        "__snprintf_s",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "D2FogDebugModuleEntryStrc",
+        "uint32_t"
+      ],
+      "dh": "ac5e55d4",
+      "paramStorage": [
+        [
+          "szText",
+          "EDI:4"
+        ],
+        [
+          "pModule",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "LogModules",
+      "address": "00402ee0",
+      "lines": [
+        {
+          "line": 37,
+          "address": "00402ee0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "LogModules",
+        "Constructor",
+        "EnumModuleDebugInfo_PSAPI",
+        "EnumModuleDebugInfo_TH32",
+        "EnumModuleDebugInfo_Undocumented",
+        "qsort",
+        "FormatModuleDebugInfo",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "D2FogDebugModuleEntryStrc",
+        "D2FogDebugModuleTableStrc",
+        "Report",
+        "fnCrashOutputLine",
+        "uint32_t"
+      ],
+      "dh": "22408e30",
+      "paramStorage": [
+        [
+          "pOutputCallback",
+          "ECX:4"
+        ],
+        [
+          "pReport",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "EnumModuleData",
+      "address": "00402fe0",
+      "lines": [
+        {
+          "line": 65,
+          "address": "00402fe0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::EnumModuleData",
+      "calledFunctions": [
+        "Constructor"
+      ],
+      "usedTypes": [
+        "D2FogDebugModuleEntryStrc",
+        "D2FogDebugModuleTableStrc",
+        "uint16_t",
+        "uint8_t"
+      ],
+      "dh": "8378b94e",
+      "paramStorage": [
+        [
+          "pTable",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "EnumModuleDebugInfo_PSAPI",
+      "address": "00404c60",
+      "lines": [
+        {
+          "line": 95,
+          "address": "00404c60"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "EnumModuleDebugInfo_PSAPI",
+        "DEBUG_AddModuleToList",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "WCHAR",
+        "pfnEnumProcessModules",
+        "pfnGetModuleBaseNameW",
+        "pfnGetModuleInformation",
+        "uint32_t"
+      ],
+      "dh": "42d74364",
+      "paramStorage": [
+        [
+          "pModuleList",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "EnumModuleDebugInfo_TH32",
+      "address": "00404dc0",
+      "lines": [
+        {
+          "line": 138,
+          "address": "00404dc0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "EnumModuleDebugInfo_TH32",
+        "DEBUG_AddModuleToList",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "MODULEENTRY32W"
+      ],
+      "dh": "12231ce6",
+      "paramStorage": [
+        [
+          "pModuleList",
+          "EDI:4"
+        ]
+      ]
+    },
+    {
+      "name": "EnumerateModules",
+      "address": "00404f20",
+      "lines": [
+        {
+          "line": 170,
+          "address": "00404f20"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "EnumerateModules",
+        "EnumModuleDebugInfo_PSAPI",
+        "EnumModuleDebugInfo_TH32",
+        "EnumModuleDebugInfo_Undocumented"
+      ],
+      "dh": "8a7aa04e",
+      "paramStorage": [
+        [
+          "pModuleList",
+          "EAX:4"
+        ]
+      ]
+    }
+  ]
+}

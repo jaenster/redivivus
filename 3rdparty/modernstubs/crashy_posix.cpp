@@ -26,8 +26,8 @@
 
 #include "Source/StormMac/Win32Posix/Win32PosixKernelPriv.h"
 
-#include "3rdparty/crashy/Report.h"
-#include "3rdparty/crashy/crashyRoot.h"
+#include "3rdparty/crashy/include/crashy/crashy.h"
+#include "3rdparty/crashy/src/Utils.h"
 #include "3rdparty/crashy/crashy.globals.h"
 
 namespace {

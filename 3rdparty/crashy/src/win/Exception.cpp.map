@@ -1,0 +1,121 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "3rdparty/crashy/src/win/Exception.cpp",
+  "functions": [
+    {
+      "name": "GetExceptionNameWin32",
+      "address": "00403ac0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00403ac0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "GetExceptionNameWin32",
+        "strncpy_s"
+      ],
+      "dh": "59d466d7",
+      "paramStorage": [
+        [
+          "szText",
+          "EDI:4"
+        ],
+        [
+          "dwExceptionCode",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "CrashyExceptionFilter",
+      "address": "00403e90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00403e90"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "CrashyExceptionFilter",
+        "GetExceptionNameWin32",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "D2CrashReportStrc",
+        "_EXCEPTION_POINTERS",
+        "uint32_t"
+      ],
+      "dh": "89aa9c8b",
+      "paramStorage": [
+        [
+          "pExceptionPointers",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "RaiseException",
+      "address": "00403f50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00403f50"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "RaiseException"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "92262f84",
+      "paramStorage": [
+        [
+          "dwThreadId",
+          "ECX:4"
+        ],
+        [
+          "hThread",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "SetExceptionHandler",
+      "address": "00403f60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00403f60"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "SetExceptionHandler"
+      ],
+      "usedTypes": [
+        "pfnFogExceptionFilter"
+      ],
+      "dh": "70320148",
+      "paramStorage": [
+        [
+          "pfnFilter",
+          "ECX:4"
+        ],
+        [
+          "pContext",
+          "EDX:4"
+        ],
+        [
+          "nUnused",
+          "Stack[0x4]:4"
+        ]
+      ]
+    }
+  ]
+}

@@ -14,7 +14,7 @@
 #include "Source/D2Win/DC6Block.h"
 #include "Source/D2gfx/D2gfx.public.h"
 #include "Source/D2gfx/Src/D2GFX.h"
-#include "3rdparty/crashy/Report.h"
+#include "3rdparty/crashy/include/crashy/crashy.h"
 #include "Source/Fog/Fog.h"
 #include "Source/Fog/SMem.h"
 #include "Source/Storm/Storm.h"

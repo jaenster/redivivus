@@ -1,0 +1,48 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "3rdparty/crashy/src/win/StackTrace.cpp",
+  "functions": [
+    {
+      "name": "StackTrace",
+      "address": "00405060",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00405060"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "StackTrace",
+        "GetThreadStackInfo",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "CONTEXT",
+        "D2CrashFrameStrc",
+        "EH4_EXCEPTION_REGISTRATION",
+        "uint32_t"
+      ],
+      "dh": "ac2432e9",
+      "paramStorage": [
+        [
+          "pContext",
+          "ECX:4"
+        ],
+        [
+          "dwThreadId",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pFrameArray",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nSkipFrames",
+          "Stack[0xc]:4"
+        ]
+      ]
+    }
+  ]
+}

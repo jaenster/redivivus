@@ -1,0 +1,150 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "3rdparty/crashy/src/BlizzardError.cpp",
+  "functions": [
+    {
+      "name": "Initialize",
+      "address": "004016a0",
+      "lines": [],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "Initialize"
+      ]
+    },
+    {
+      "name": "Terminate",
+      "address": "004016b0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004016b0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "Terminate"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "85c76a93",
+      "paramStorage": [
+        [
+          "dwThreadId",
+          "ECX:4"
+        ],
+        [
+          "hThread",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "IsHostOnBlizzardInternalNetwork",
+      "address": "004016c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004016c0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "IsHostOnBlizzardInternalNetwork",
+        "__security_check_cookie",
+        "WSACleanup"
+      ],
+      "usedTypes": [
+        "WSADATA",
+        "hostent",
+        "uint32_t"
+      ],
+      "dh": "88f17501"
+    },
+    {
+      "name": "SetSearchPath",
+      "address": "00401740",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401740"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "SetSearchPath"
+      ],
+      "dh": "60c616c2",
+      "paramStorage": [
+        [
+          "szText",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "SubmitReport",
+      "address": "00401790",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401790"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "SubmitReport",
+        "strlcat",
+        "FileExists",
+        "memset",
+        "LaunchApplication",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "D2BlizzardErrorArgument",
+        "char *",
+        "uint32_t"
+      ],
+      "dh": "532a0ea6",
+      "paramStorage": [
+        [
+          "szText",
+          "ECX:4"
+        ],
+        [
+          "pArg",
+          "EDX:4"
+        ]
+      ]
+    },
+    {
+      "name": "strrchr",
+      "address": "00401a30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401a30"
+        }
+      ],
+      "namespace": "",
+      "calledFunctions": [
+        "strrchr"
+      ],
+      "usedTypes": [
+        "int32_t"
+      ],
+      "dh": "b91cfdfb",
+      "paramStorage": [
+        [
+          "_Str",
+          "Stack[0x4]:4"
+        ],
+        [
+          "_Ch",
+          "Stack[0x8]:4"
+        ]
+      ]
+    }
+  ]
+}

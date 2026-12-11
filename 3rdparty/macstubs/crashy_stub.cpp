@@ -12,7 +12,7 @@
 // otherwise read Report.cpp's __thiscall open, close, is_open and add_attachment as __cdecl.
 #if !defined(_WIN32)
 
-#include "3rdparty/crashy/crashy.h"
+#include "3rdparty/crashy/include/crashy/crashy.h"
 
 typedef void (*CrashyWriteLine)(Fog::_3rdparty::crashy::Report*, char*);
 

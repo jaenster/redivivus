@@ -25,7 +25,7 @@
 #include "Source/Bnclient/SRP/SRP.h"
 #include "Source/Fog/Src/LogManager.h"
 #include "Source/Storm/Source/SSystem.h"
-#include "3rdparty/crashy/crashyRoot.h"
+#include "3rdparty/crashy/src/Utils.h"
 #include "Source/D2Multi/Src/ChatDlg.h"
 #include "Source/D2Hell/D2HellRoot.h"
 #include "Source/Bnclient/BnDownload.h"

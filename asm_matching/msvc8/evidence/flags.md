@@ -463,7 +463,8 @@ D2Common's 00633f40, 0064d0d0) is no exclusion for the oracle: the other 29
 
 ## /GL for crashy - DONE, adopted for crashy
 
-crashy (one object, 3rdparty/crashy/crashyRoot.cpp, 00401000..00405250) was built `/GL`. The
+crashy (3rdparty/crashy/src, 00401000..00405250; one object in the tree until it was split into its
+source files) was built `/GL`. The
 evidence is in its dbghelp wrappers, which each hold an empty `CDbgHelpLock` (enter the critical
 section in the constructor, leave it in the destructor):
 
@@ -506,7 +507,7 @@ for `/GL` modules). What each step corrects:
   (`push ebp; mov ebp,esp; pop ebp; jmp strrchr`); LTCG's own would take EAX/ECX. ltcg.zig now
   adds, for each inline COMDAT a `/GL` unit defines that an ordinary object of the build defines
   too, the first such object to the `/LTCG` link (a donor), so the cut holds the copy link.exe
-  keeps. crashyRoot's `ILT_strrchr` wrapper is gone; the source map names 00401a30 `strrchr`.
+  keeps. crashy's `ILT_strrchr` wrapper is gone; the source map names 00401a30 `strrchr`.
   (Ghidra still calls it ILT_strrchr.)
 * **LoadModuleSymbols (00402460) returns SymLoadModule64's DWORD64.** The original keeps EDX in
   EDI across LeaveCriticalSection and zeroes EDX on the failure path. With the lock slot gone the
@@ -533,8 +534,8 @@ crashy holds an expanded copy of either constructor or the append. Net +5 at the
 
 Inventing the non-`/GL` translation unit that used them (the structs' constructors and the append
 as header inlines, and a use of each) would be steering. What the binary does show is that their
-code is ordinary code, so each now sits in a file of its own beside crashyRoot.cpp
-(`crashyRoot_<Function>.cpp`) with a `tu` row of `/GL-`: compiled as an ordinary object of
+code is ordinary code, so each now sits in a file of its own beside its source file
+(`src/win/Logging_<Function>.cpp`) with a `tu` row of `/GL-`: compiled as an ordinary object of
 crashy, outside its `/LTCG` link. Measured `oracle check crashy` on tree c30529b8f: +3 (00402b60,
 00402bc0, 00402c30), -0. The other crashy functions not MATCH were tried the same way on the
 bench (`oracle snippet`, which compiles crashy without `/GL`, with `/Ob2`, `/GS-`, `/Oy`, `/EHa`,
@@ -576,7 +577,7 @@ symbol-name lookup takes its address on the stack and its name in ESI (OUR-3), t
 differs in 348 bytes and the printer by two instructions. In a group of their own all three match,
 given three things the group alone cannot supply:
 
-* The dbghelp entry points take the address as one 64-bit argument (crashyRoot.cpp's x86 typedefs
+* The dbghelp entry points take the address as one 64-bit argument (src/win/WinUtils.h's x86 typedefs
   pass two DWORDs). Its zero high half is what the original keeps in ESI; with two DWORDs LTCG
   gives the lookup another convention (bench: cl /GL and link /LTCG of the unit alone).
 * The lookup enters the lock and calls SymGetModuleInfo64 through second names of the lock and the
@@ -590,9 +591,9 @@ given three things the group alone cannot supply:
   references (zig/src/ltcg.zig).
 
 The printer, the describer, the three lookups (00401df0, 00401f10, 004020d0) and the line formatter
-(00402d60) live in the group's unit (3rdparty/crashy/crashyRoot_StackTrace.cpp), the describer and
+(00402d60) live in the group's unit (3rdparty/crashy/src/win/Logging_StackTrace.cpp), the describer and
 the formatter file-local as in the original; the thread-stack helpers (00401480, 00401540) stay in
-crashyRoot.cpp, whose unwinder calls them, and the unit has file-local copies of them. /Ob2 is not
+src/win/BlizzardError.cpp, the unwinder in src/win/StackTrace.cpp calls them, and the unit has file-local copies of them. /Ob2 is not
 needed (the filename helper and the symbol-engine check are forced inline).
 
 ## Per-function settings - DONE: a pragma where one exists, else a file of its own

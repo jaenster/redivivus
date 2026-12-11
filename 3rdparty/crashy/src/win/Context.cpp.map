@@ -1,0 +1,36 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "3rdparty/crashy/src/win/Context.cpp",
+  "functions": [
+    {
+      "name": "GetThreadContext",
+      "address": "00404660",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404660"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "GetThreadContext"
+      ],
+      "usedTypes": [
+        "LPCONTEXT",
+        "uint32_t"
+      ],
+      "dh": "6cc62a72",
+      "paramStorage": [
+        [
+          "dwThreadId",
+          "ECX:4"
+        ],
+        [
+          "pContext",
+          "EAX:4"
+        ]
+      ]
+    }
+  ]
+}

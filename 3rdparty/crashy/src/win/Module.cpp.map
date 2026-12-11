@@ -1,0 +1,469 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "3rdparty/crashy/src/win/Module.cpp",
+  "functions": [
+    {
+      "name": "Unknown1",
+      "address": "004046d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004046d0"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "Unknown1"
+      ],
+      "dh": "2b0249ad"
+    },
+    {
+      "name": "GetPathLeaf",
+      "address": "004046e0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004046e0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::internal"
+    },
+    {
+      "name": "CheckPE32",
+      "address": "00404730",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404730"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "CheckPE32"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "31f4d202",
+      "paramStorage": [
+        [
+          "nMagic",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "CheckDosHeader",
+      "address": "00404760",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404760"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy"
+    },
+    {
+      "name": "CheckNtHeaders",
+      "address": "00404780",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404780"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy"
+    },
+    {
+      "name": "GetDebugDirectoryRVA",
+      "address": "004047d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004047d0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "GetDebugDirectoryRVA"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "ce3ee64b",
+      "paramStorage": [
+        [
+          "pnSize",
+          "EDX:4"
+        ],
+        [
+          "pnRVA",
+          "ESI:4"
+        ],
+        [
+          "pOptHeader",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "DEBUG_IsValidDebugDirectorySize",
+      "address": "00404850",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404850"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_IsValidDebugDirectorySize"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "fa654950",
+      "paramStorage": [
+        [
+          "nDirSize",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "CopySignature",
+      "address": "00404860",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404860"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy"
+    },
+    {
+      "name": "CopySignature",
+      "address": "00404890",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404890"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy"
+    },
+    {
+      "name": "GetDebugInfo",
+      "address": "004048c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004048c0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "GetDebugInfo",
+        "ExtractDebugInfo<CV_INFO_PDB20>",
+        "ExtractDebugInfo<CV_INFO_PDB70>"
+      ],
+      "usedTypes": [
+        "D2FogDebugModuleEntryStrc",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "5d865809",
+      "paramStorage": [
+        [
+          "nDataSize",
+          "EAX:4"
+        ],
+        [
+          "pDebugData",
+          "EDX:4"
+        ],
+        [
+          "pModuleInfoOut",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "GetFirstDebugInfo",
+      "address": "00404900",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404900"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "GetFirstDebugInfo",
+        "ExtractDebugInfo<CV_INFO_PDB20>",
+        "ExtractDebugInfo<CV_INFO_PDB70>"
+      ],
+      "usedTypes": [
+        "CV_INFO_PDB70",
+        "D2FogDebugModuleEntryStrc",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "ea7e47c8",
+      "paramStorage": [
+        [
+          "nCount",
+          "ECX:4"
+        ],
+        [
+          "nBaseAddress",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pDirEntries",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pOutput",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "GetModuleDebugInfo",
+      "address": "004049a0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004049a0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "GetModuleDebugInfo",
+        "CheckPE32",
+        "GetDebugDirectoryRVA",
+        "GetFirstDebugInfo"
+      ],
+      "usedTypes": [
+        "D2FogDebugModuleEntryStrc",
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "f1dc63f0",
+      "paramStorage": [
+        [
+          "ppModuleBase",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pModuleBase",
+          "EDI:4"
+        ]
+      ]
+    },
+    {
+      "name": "ExecuteEnumCallback",
+      "address": "00404ab0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404ab0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy::DEBUG_ModuleImage",
+      "calledFunctions": [
+        "DEBUG_AddModuleToList",
+        "strrchr",
+        "GetModuleDebugInfo",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "D2DebugModuleInfo",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "96ef6c3d",
+      "paramStorage": [
+        [
+          "pModuleList",
+          "Stack[0x4]:4"
+        ],
+        [
+          "szModulePath",
+          "Stack[0x8]:4"
+        ],
+        [
+          "nPathLength",
+          "Stack[0xc]:4"
+        ],
+        [
+          "pModuleBase",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "EnumModuleDebugInfo_Undocumented",
+      "address": "00404e60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404e60"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "EnumModuleDebugInfo_Undocumented",
+        "DEBUG_AddModuleToList"
+      ],
+      "usedTypes": [
+        "EH4_EXCEPTION_REGISTRATION"
+      ],
+      "dh": "d25c2857",
+      "paramStorage": [
+        [
+          "pModuleList",
+          "ECX:4"
+        ]
+      ]
+    },
+    {
+      "name": "GetDebugDirectoryDetails<_IMAGE_OPTIONAL_HEADER64*>",
+      "address": "00404f40",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404f40"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "GetDebugDirectoryDetails<_IMAGE_OPTIONAL_HEADER64*>"
+      ],
+      "usedTypes": [
+        "uint32_t",
+        "uint8_t"
+      ],
+      "dh": "e99bc65a",
+      "paramStorage": [
+        [
+          "dwParam",
+          "ECX:4"
+        ],
+        [
+          "pnRVA",
+          "EDX:4"
+        ],
+        [
+          "pnSize",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pOptHeader",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "GetDebugDirectoryDetails<_IMAGE_OPTIONAL_HEADER*>",
+      "address": "00404f60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404f60"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "GetDebugDirectoryDetails<_IMAGE_OPTIONAL_HEADER*>"
+      ],
+      "usedTypes": [
+        "IMAGE_OPTIONAL_HEADER32",
+        "uint32_t"
+      ],
+      "dh": "c93f1949",
+      "paramStorage": [
+        [
+          "dwUnused",
+          "ECX:4"
+        ],
+        [
+          "pnRVA",
+          "EDX:4"
+        ],
+        [
+          "pnSize",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pOptHeader",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
+      "name": "ExtractDebugInfo<CV_INFO_PDB20>",
+      "address": "00404f80",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404f80"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "ExtractDebugInfo<CV_INFO_PDB20>",
+        "strncpy_s"
+      ],
+      "usedTypes": [
+        "CV_INFO_PDB20",
+        "D2FogDebugModuleEntryStrc",
+        "uint8_t"
+      ],
+      "dh": "47b00a97",
+      "paramStorage": [
+        [
+          "pDebugRecord",
+          "EDI:4"
+        ],
+        [
+          "pModuleInfo",
+          "ESI:4"
+        ]
+      ]
+    },
+    {
+      "name": "ExtractDebugInfo<CV_INFO_PDB70>",
+      "address": "00404ff0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00404ff0"
+        }
+      ],
+      "namespace": "Fog::_3rdparty::crashy",
+      "calledFunctions": [
+        "ExtractDebugInfo<CV_INFO_PDB70>",
+        "strncpy_s"
+      ],
+      "usedTypes": [
+        "CV_INFO_PDB70",
+        "D2FogDebugModuleEntryStrc",
+        "uint8_t"
+      ],
+      "dh": "5d5585ef",
+      "paramStorage": [
+        [
+          "pDebugRecord",
+          "EDI:4"
+        ],
+        [
+          "pModuleInfo",
+          "ESI:4"
+        ]
+      ]
+    }
+  ]
+}
